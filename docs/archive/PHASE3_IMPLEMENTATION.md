@@ -274,8 +274,8 @@ All Phase 3 pages follow the governance rules established in Stage 3:
 
 ## Related Documentation
 
-- [`docs/PHASE3_PLAN.md`](PHASE3_PLAN.md) — epic breakdown and sub-issue tracking
-- [`docs/PHASE3_IMPLEMENTATION_GUIDE.md`](PHASE3_IMPLEMENTATION_GUIDE.md) — API reference
-- [`docs/LIHTC_DEAL_PREDICTOR.md`](LIHTC_DEAL_PREDICTOR.md) — base predictor documentation
-- [`.github/WORKFLOW_TROUBLESHOOTING.md`](../.github/WORKFLOW_TROUBLESHOOTING.md) — workflow failure guide
-- [`CHANGELOG.md`](../CHANGELOG.md) — release history
+- [`docs/PHASE3_PLAN.md`](../PHASE3_PLAN.md) — epic breakdown and sub-issue tracking
+- [`docs/PHASE3_IMPLEMENTATION_GUIDE.md`](../PHASE3_IMPLEMENTATION_GUIDE.md) — API reference
+- [`docs/LIHTC_DEAL_PREDICTOR.md`](../LIHTC_DEAL_PREDICTOR.md) — base predictor documentation
+- [`.github/WORKFLOW_TROUBLESHOOTING.md`](../../.github/WORKFLOW_TROUBLESHOOTING.md) — workflow failure guide
+- [`CHANGELOG.md`](../../CHANGELOG.md) — release history

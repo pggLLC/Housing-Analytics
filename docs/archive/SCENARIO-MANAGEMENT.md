@@ -14,7 +14,7 @@ A **scenario** is a named set of three percentages of the State Demography Offic
 | `deaths_pct` | Deaths, as a percentage of SDO's forecast deaths | 100 |
 | `migration_pct` | Net migration (people moving in minus people moving out), as a percentage of SDO's forecast, at every age | 100 |
 
-See [Projection Methodology](PROJECTION-METHODOLOGY.md#scenario-builder) for how the model applies them.
+See [Projection Methodology](../PROJECTION-METHODOLOGY.md#scenario-builder) for how the model applies them.
 
 ---
 
@@ -34,7 +34,7 @@ Until 2026-10-20 the presets were one fixed set of inputs for every place (500, 
 
 ## Creating a Custom Scenario
 
-1. Open the **[Scenario Builder](../hna-scenario-builder.html)** and load a county, town or CDP
+1. Open the **[Scenario Builder](../../hna-scenario-builder.html)** and load a county, town or CDP
 2. Use the **sliders** to set:
    - People moving in, net (0% – 200% of SDO's forecast; the page shows SDO's number of people a year beside it)
    - Births (50% – 150%)
@@ -147,6 +147,6 @@ Up to **20** custom scenarios can be saved. When the limit is reached, saving a 
 
 ## See Also
 
-- [Projection Methodology](PROJECTION-METHODOLOGY.md) — cohort-component model documentation
-- [Data Sources](DATA-SOURCES.md) — DOLA, FRED, and ACS attribution
+- [Projection Methodology](../PROJECTION-METHODOLOGY.md) — cohort-component model documentation
+- [Data Sources](../DATA-SOURCES.md) — DOLA, FRED, and ACS attribution
 - [Workflow Setup](WORKFLOW-SETUP.md) — how to regenerate scenario data server-side

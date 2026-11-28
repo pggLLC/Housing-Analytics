@@ -48,7 +48,7 @@ If you see `CENSUS_API_KEY: NOT SET`, the key is missing from Secrets.
 | `build-hna-data.yml` | Sat 07:23 UTC | Fetches ACS + DOLA + LEHD data; generates HNA projections |
 | `market_data_build.yml` | Sat 05:23 UTC | Fetches tract-level ACS data; rebuilds LIHTC GeoJSON |
 | `fetch-fred-data.yml` | (varies) | Fetches FRED economic indicator series |
-| `fetch-chas-data.yml` | Manual only | CHAS browser/cache refresh; see [runbook](runbooks/chas-manual-refresh.md) |
+| `fetch-chas-data.yml` | Manual only | CHAS browser/cache refresh; see [runbook](../runbooks/chas-manual-refresh.md) |
 | `cache-hud-gis-data.yml` | Mon 04:00 UTC | Fetches HUD QCT/DDA GeoJSON data |
 | `fetch-chfa-lihtc.yml` | Sun 05:49 UTC | Fetches CHFA LIHTC project data |
 
@@ -168,6 +168,6 @@ When adding a new data workflow:
 
 ## See Also
 
-- [WORKFLOW_TROUBLESHOOTING.md](../.github/WORKFLOW_TROUBLESHOOTING.md) — detailed per-workflow failure guides
-- [DATA-SOURCES.md](DATA-SOURCES.md) — data source attribution and refresh schedules
-- [Projection Methodology](PROJECTION-METHODOLOGY.md) — how projections are computed
+- [WORKFLOW_TROUBLESHOOTING.md](../../.github/WORKFLOW_TROUBLESHOOTING.md) — detailed per-workflow failure guides
+- [DATA-SOURCES.md](../DATA-SOURCES.md) — data source attribution and refresh schedules
+- [Projection Methodology](../PROJECTION-METHODOLOGY.md) — how projections are computed

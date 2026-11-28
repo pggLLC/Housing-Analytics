@@ -185,7 +185,7 @@ The PMA pipeline ingests data from seven core categories plus eight Phase 3 bulk
 **Source:** HUD Comprehensive Housing Affordability Strategy  
 **Output:** `data/hna/chas_affordability_gap.json`  
 **Fetch script:** `scripts/fetch_chas.py`  
-**Workflow:** `fetch-chas-data.yml` (manual dispatch only; [browser/cache runbook](runbooks/chas-manual-refresh.md))
+**Workflow:** `fetch-chas-data.yml` (manual dispatch only; [browser/cache runbook](../runbooks/chas-manual-refresh.md))
 
 ### Key Fields
 

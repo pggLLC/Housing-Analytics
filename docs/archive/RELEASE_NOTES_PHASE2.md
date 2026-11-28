@@ -9,7 +9,7 @@
 ## Overview
 
 Phase 2 delivers three improvements to the Primary Market Analysis (PMA) tool
-on [`market-analysis.html`](../market-analysis.html):
+on [`market-analysis.html`](../../market-analysis.html):
 
 | # | What was fixed/added |
 |---|---------------------|
