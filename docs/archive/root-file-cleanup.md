@@ -94,5 +94,5 @@ truly redundant root files (`CHANGED_FILES.txt`, `DEPLOYMENT-GUIDE.txt`,
 
 ## Related
 
-- Earlier quarantine actions: [`docs/repo-audit-summary.md`](repo-audit-summary.md)
-- Architecture docs: [`docs/data-architecture.md`](data-architecture.md)
+- Earlier quarantine actions: [`docs/repo-audit-summary.md`](../repo-audit-summary.md)
+- Architecture docs: [`docs/data-architecture.md`](../data-architecture.md)
