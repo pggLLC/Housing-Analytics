@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28T23:19:04.317218Z",
+  "generated": "2026-11-28T23:49:45.521041Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -1209,7 +1209,7 @@
     "data/glossary.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 86089
+      "bytes": 86125
     },
     "data/hmda/co-county-aggregates.json": {
       "featureCount": 64,
