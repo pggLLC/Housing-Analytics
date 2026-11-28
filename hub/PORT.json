@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "fd21793872f57fa3968861ffc8eda3cd93539980",
+  "commit": "1995c3ff8fd2a599f1f4fb39a4dc7164e687f47f",
   "dirty": false
  },
  "files": {
@@ -118,7 +118,7 @@
   "hub/rent-income.css": "2f703dc314e61cf4783e1f2d5e9acdbae2cf0c7f9cad28149d81b8dbe44f267a",
   "hub/rent-income.js": "ad5c5ad8a1d8c64848fd92096ab91cfd249a21b377e5da03b54dcccca4f4d63d",
   "hub/report.js": "8592e92722550a739e3278371821c832d56896c7fadb99335793b9f58a60d8fb",
-  "hub/route-catalog.json": "998123a8488252f36ac32d4c1482081a1ee85f2b9418a906a721ca48b9accdb8",
+  "hub/route-catalog.json": "3b4717121c01ca028cdc5d58ecb6f9c186b8157aa6e8c471ca8224c985540622",
   "hub/sale-deal.js": "29b6a8f36f294b1ced8cbb6400b4366aaec8d1b27bb82aeb28ce310d38bcb34d",
   "hub/shell.css": "f2efc3f1dc7228937041424009fcb648378b172cad336719ca5e38dbeea96fa1",
   "hub/shell.js": "dbbcf03cde95a95f4b578c9e81dab8d167d24c340e60dbd01770a7ec1e2737b7",
@@ -160,7 +160,7 @@
   "js/hna/combined-geo.js": "e9334633975820a3b5baa22a3338661341bb8d1fe26838715f32fdfe56f51e3f",
   "js/county-measures.js": "952802e06d99dacbf87bc4857ac5089d728841c04658ce515b540295a0e4bab2",
   "js/utils/format-money.js": "738c5f3b1aeec8083bdc4c4657aef725bec276e4f80b5687cf0a0169f460e615",
-  "js/hna/ownership-finance.js": "4813779c448377e9c5c43fe54e54d6483821b6130a5bce8f7bbe4eda16feb65b",
+  "js/hna/ownership-finance.js": "3ec8e6ca95737224b2433ea992f19c8b8f680fdad1ad660ca6731ad4ad52fab5",
   "js/hna/hna-utils.js": "010df852eb752e1d28fc4d43794ee8b4b3cda4162949610454876e1ddaf1f10e",
   "js/mix-check.js": "34802c186a18e089d05c7ee5b736c3409427b485ad5c26db874153c353d7efaa",
   "js/mix-check-inputs.js": "84b2ef0f714b800d8f552db186ccc522c907b7e5afa5461ea40d3b49d306cb84",
@@ -169,9 +169,9 @@
   "js/local-incentives-data.js": "f1ad486017680b9af8781485def973e6f3294634c0ae96542c7e0a27cebc55a5",
   "js/components/land-value-tool.js": "7b09e07196dee1ca12ac289b071d3d45e8e527d7f3df93223868bbec865c926f",
   "js/land-comps.js": "f44d06e4a206699667d7ae316db1a65dbffe75a8364b2316c5a91bab55afad4f",
-  "js/data-source-inventory.js": "003bef0af632c8b106eccac420c92986b4401487efc354d4e3bd299e68de76fa",
+  "js/data-source-inventory.js": "4f6da675b861a3695ec9119455ee27c8d16840763d6b7531d6b686a62c819820",
   "js/provenance-label.js": "3ff209e63e783bef704042871c665727bcd9f49bec3e5c84a5f1a3118e589b05",
-  "js/hna/hna-ownership-need.js": "328bf12fea31ff26482b4c0234b8a1a4f4fcbecc161daceef239464db2429cff",
+  "js/hna/hna-ownership-need.js": "7e3e3d127d9a8939b51628dc1e339493c5de5e243b31974715baeeb9b174ac72",
   "js/hna/ownership-resale.js": "cc92b329b502d004c28449772649f21d39aa673efdfb4378ca8e9c0b7e5b2f93",
   "js/market-analysis-scoring.js": "52d5d11761f42bab2bd8788cb1aa02c23522389bcd2929443faddc0725170bb3",
   "js/workflow/recommendation-contract.js": "b81280d97ecb14effc32c68a4b00d504293632e858e8ccd0b4ce418daee3c7df",
