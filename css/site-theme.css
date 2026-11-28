@@ -166,6 +166,11 @@
   --good-dim:     rgba(4,120,87,.10);
   --warn:         #a84608;
   --warn-dim:     rgba(168,70,8,.10);
+  /* Older names a few pages still use (Colorado deep dive, HNA compare). They were
+     defined only in css/unused/styles.css, which no page loaded, so they drew no color. */
+  --color-success: var(--good);
+  --color-warning: var(--warn);
+  --color-error:   var(--bad);
   --bad:          #991b1b;
   /* F133 — Paired "on-{good,warn,bad,info}" tokens. Each semantic color
      pairs a dark-bg/light-bg flip across themes; the on-token gives the
