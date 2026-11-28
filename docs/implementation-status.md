@@ -174,7 +174,7 @@
 | `docs/PMA_SCORING.md` | 🔧 Needs Refactor | PMA scoring methodology (5-dimension model with formulas). **Doc/code mismatch:** describes a 5-dimension model while `site-selection-score.js` implements a 6-component model — needs reconciliation |
 | `docs/GIS_DATA_MODEL.md` | ✅ Implemented | GIS data architecture: folder structure, entity schemas (Jurisdiction, Site, PMA) |
 | `docs/SITE_AUDIT_GIS.md` | ✅ Implemented | Complete 23-page inventory with map/JS/data/failure-mode matrix |
-| `docs/repo-audit.md` | ✅ Implemented | Repository audit: unused files, legacy artifacts, cleanup recommendations |
+| `docs/archive/repo-audit.md` | ✅ Implemented | Repository audit: unused files, legacy artifacts, cleanup recommendations |
 | `docs/components.html` | ✅ Implemented | Living component library/styleguide HTML page |
 | `docs/EXAMPLE-USAGE.html` | 📦 Legacy | Old-style LIHTC usage example; not referenced in navigation |
 
@@ -243,7 +243,7 @@
 | `DEPLOYMENT-GUIDE.txt` | ✅ Implemented | Deployment guide |
 | `HOUSING-NEEDS-ASSESSMENT-USER-GUIDE.md` | ✅ Implemented | HNA user guide |
 | `SETUP-DATA-SOURCES.md` | ✅ Implemented | Data source setup instructions |
-| `TEST-CHECKLIST.md` | ✅ Implemented | Manual test checklist |
+| `docs/archive/TEST-CHECKLIST.md` | ✅ Implemented | Manual test checklist |
 | `CHANGELOG.md` | ✅ Implemented | Change log |
 | `COPILOT_PR_CHECK_PROMPT.md` | ✅ Implemented | Copilot PR review prompt |
 | `CHANGED_FILES.txt` | 📦 Legacy | Process artifact; safe to remove if no longer used |

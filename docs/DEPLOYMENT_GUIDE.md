@@ -110,7 +110,7 @@ After GitHub Pages finishes publishing (typically 1–3 minutes):
    - Open the **Network** tab, reload the page, and confirm all resources return `200 OK`.
 
 5. **Run the automated monitor** (optional but recommended)
-   - See `AUTOMATION_SETUP_GUIDE.md` for instructions to run the link checker against the live URL.
+   - See `docs/archive/AUTOMATION_SETUP_GUIDE.md` (archived) for instructions to run the link checker against the live URL.
 
 ---
 

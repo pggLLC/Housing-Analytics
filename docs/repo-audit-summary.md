@@ -103,8 +103,8 @@ See `docs/LIHTC_HISTORICAL_METHODOLOGY.md` for the full architecture.
 
 | Document | Change |
 |----------|--------|
-| `docs/QUICK-REFERENCE.md` | Replaced `responsive-nav.js/css` references with `mobile-menu.js` |
-| `docs/IMPLEMENTATION-GUIDE.md` | Updated Quick Start and File Summary sections |
+| `docs/archive/QUICK-REFERENCE.md` | Replaced `responsive-nav.js/css` references with `mobile-menu.js` |
+| `docs/archive/IMPLEMENTATION-GUIDE.md` | Updated Quick Start and File Summary sections |
 | `docs/DEPLOYMENT_GUIDE.md` | Removed `responsive-nav.css` from directory tree |
 | `docs/implementation-status.md` | Marked `responsive-nav.css` as archived |
 | `docs/LIHTC_HISTORICAL_METHODOLOGY.md` | Added canonical data flow table and architecture section |
@@ -147,7 +147,7 @@ the email address. See: https://docs.github.com/en/authentication/keeping-your-a
 3. **Policy briefs** — Run `generate_policy_briefs.py` after feeds are active
 4. **Browser DevTools console check** on `dashboard.html`, `colorado-deep-dive.html`,
    `housing-needs-assessment.html`, `LIHTC-dashboard.html`
-5. **Verify fix scripts** — Run fix scripts marked as "Keep" in `docs/fix-scripts-audit.md`
+5. **Verify fix scripts** — Run fix scripts marked as "Keep" in `docs/archive/fix-scripts-audit.md`
    to confirm their target data is correct
 
 ## Actionable Recommendations
@@ -172,7 +172,7 @@ the email address. See: https://docs.github.com/en/authentication/keeping-your-a
 | Document | Purpose |
 |----------|---------|
 | `docs/alerts-pipeline.md` | Full operational guide: how to configure feeds, run scripts, understand empty-state behavior, policy brief schema |
-| `docs/root-file-cleanup.md` | Audit of root-level guide/checklist files — decision and rationale for each |
+| `docs/archive/root-file-cleanup.md` | Audit of root-level guide/checklist files — decision and rationale for each |
 
 ### Pipeline Status (Current)
 

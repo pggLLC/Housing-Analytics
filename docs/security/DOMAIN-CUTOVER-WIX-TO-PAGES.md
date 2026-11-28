@@ -1,3 +1,5 @@
+> **Outdated (28 Nov 2026).** The domain cutover is done: cohoanalytics.com is served from GitHub Pages and DNS stays at Wix. Kept for the record; do not apply these steps.
+
 # Domain Cutover: cohoanalytics.com (Wix → GitHub Pages)
 
 > **Supersedes** the earlier "GoDaddy → Cloudflare" draft. This runbook reflects the

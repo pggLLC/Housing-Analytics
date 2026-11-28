@@ -216,4 +216,4 @@ Both test files exit with code 0 on success, non-zero on failure. No additional 
 
 ---
 
-*This module is part of the COHO Analytics Phase 2 implementation. See `docs/IMPLEMENTATION-GUIDE.md` for the full Phase 2 architecture overview.*
+*This module is part of the COHO Analytics Phase 2 implementation. See `docs/archive/IMPLEMENTATION-GUIDE.md` (archived) for the full Phase 2 architecture overview.*
