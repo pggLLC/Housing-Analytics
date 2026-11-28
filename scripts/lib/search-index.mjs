@@ -38,8 +38,6 @@ export const SEARCH_HIDDEN = new Map([
   ['docs/DESIGN-SYSTEM.md', 'style rules for contributors'],
   ['docs/SITE_STATE_USAGE.md', 'code notes for page state'],
   ['docs/SCORECARD-V2.md', 'internal design notes'],
-  ['docs/PMA_DATA_ENHANCEMENTS.md', 'internal data backlog'],
-  ['docs/METHODOLOGY-GAPS-2026-05-21.md', 'internal review notes'],
 ]);
 
 // Plain words readers type for a page whose own text says it another way. Scored like an old name.
