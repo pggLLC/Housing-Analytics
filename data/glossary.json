@@ -1298,8 +1298,8 @@
       ],
       "definition": "This site's 0–100 reading of how well a market supports new affordable rentals, not a CHFA score. Five parts are weighted: Demand 30%, Competitive Density 25%, Rent Pressure 15%, Market Tightness 15% and Workforce 15%. A part with no data is dropped and the rest reweighted. Scores read Strong from 80, Moderate from 60, Marginal from 40 and Weak below.",
       "source": {
-        "name": "This site's Market Analysis scoring notes",
-        "url": "https://cohoanalytics.com/docs/PMA_SCORING.md"
+        "name": "This site's Market Analysis scoring code",
+        "url": "https://cohoanalytics.com/js/market-analysis-scoring.js"
       },
       "checked": "2026-11-13"
     },
@@ -1328,8 +1328,8 @@
       "label": "Market tightness",
       "definition": "A part of this site's PMA score, 15% of the total, read from the rental vacancy rate after for-rent homes in seasonal markets are discounted. No vacancy scores 100, and 10% or more scores 0, since a tight market leases new homes quickly. Where no rental vacancy rate exists, total vacancy, taken as 5% if unknown, scores 0 at 12%.",
       "source": {
-        "name": "This site's Market Analysis scoring notes",
-        "url": "https://cohoanalytics.com/docs/PMA_SCORING.md"
+        "name": "This site's Market Analysis scoring code",
+        "url": "https://cohoanalytics.com/js/market-analysis-scoring.js"
       },
       "checked": "2026-11-13"
     },
@@ -1348,8 +1348,8 @@
       "definition": "A part of this site's PMA score, 15% of the total, shown there as Workforce. It averages two inputs: the balance of jobs and homes in the market area, from Census LODES, and household income against the county's AMI. A missing input is left out, but no LODES match reads a neutral 50. Three planned inputs wait for real data.",
       "autolink": false,
       "source": {
-        "name": "This site's Market Analysis scoring notes",
-        "url": "https://cohoanalytics.com/docs/PMA_SCORING.md"
+        "name": "This site's Market Analysis scoring code",
+        "url": "https://cohoanalytics.com/js/market-analysis-scoring.js"
       },
       "checked": "2026-11-13"
     },
@@ -1358,8 +1358,8 @@
       "label": "Competitive supply share",
       "definition": "A proposed project's share of the competing affordable homes it would lease up against: its homes divided by those homes plus the competing ones on record. It is not a capture rate, which divides by renter households. This site shows it from observed records only and gives no risk rating while that inventory is incomplete.",
       "source": {
-        "name": "This site's Market Analysis scoring notes",
-        "url": "https://cohoanalytics.com/docs/PMA_SCORING.md"
+        "name": "This site's Market Analysis scoring code",
+        "url": "https://cohoanalytics.com/js/market-analysis-scoring.js"
       },
       "checked": "2026-11-13"
     },

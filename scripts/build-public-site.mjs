@@ -67,15 +67,8 @@ const PUBLIC_DOCS = new Set([
   'docs/DESIGN-SYSTEM.md',
   'docs/LIHTC_FEASIBILITY_CALCULATOR.md',
   'docs/LIHTC-METHODOLOGY.md',
-  'docs/MARKET_ANALYSIS_METHOD.md',
-  'docs/METHODOLOGY-GAPS-2026-05-21.md',
-  'docs/PMA_CONFIDENCE_NOTES.md',
-  'docs/PMA_DATA_ENHANCEMENTS.md',
-  'docs/PMA_SCORING.md',
-  'docs/PMA_SITE_SELECTION.md',
   'docs/PROJECTION-METHODOLOGY.md',
   'docs/SCORECARD-V2.md',
-  'docs/SITE_SELECTION_SCORING.md',
   'docs/SITE_STATE_USAGE.md'
 ]);
 
