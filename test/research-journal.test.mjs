@@ -117,13 +117,13 @@ function dom() {
 const SAMPLE = {
   id: 'x', last_verified: '2026-11-29', review_by: '2026-12-13', cadence: 'every 2 weeks',
   journal: [
-    { date: '2026-10-01', kind: 'new', text: 'An older fact that a source published.', quote: 'Old words.', source: 'Agency', link: 'https://example.gov/a', read: '2026-10-02' },
-    { date: '2026-11-29', kind: 'recheck', text: 'Nothing new found on the agency page.', source: 'Agency', link: 'https://example.gov/', read: '2026-11-29' },
+    { date: '2026-10-01', kind: 'new', text: 'An older fact that a source published.', quote: 'Old words.', source: 'Agency', link: 'https://example.org/a', read: '2026-10-02' },
+    { date: '2026-11-29', kind: 'recheck', text: 'Nothing new found on the agency page.', source: 'Agency', link: 'https://example.org/', read: '2026-11-29' },
     { date: 'not a date', kind: 'new', text: 'An undated entry is never shown.' },
     { date: '2026-11-19', kind: 'change', text: 'The rule changed <b>today</b>.', quote: 'New words.', source: 'Agency', link: 'javascript:alert(1)', read: '2026-11-20' },
   ],
-  players: [{ name: 'Agency', role: 'Writes the rule.', link: 'https://example.gov/' }],
-  watch: [{ what: 'A final rule', status: 'Not yet.', link: 'https://example.gov/w', link_text: 'Agency page' }],
+  players: [{ name: 'Agency', role: 'Writes the rule.', link: 'https://example.org/' }],
+  watch: [{ what: 'A final rule', status: 'Not yet.', link: 'https://example.org/w', link_text: 'Agency page' }],
   open_questions: ['When the rule is final.'],
 };
 
