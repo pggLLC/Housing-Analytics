@@ -504,8 +504,13 @@
     if (rs && rs.rows && rs.rows.length) {
       w.heading('Resale limits compared', 2);
       w.table(T(['Resale rule', 'Program', 'Buy price', 'Highest resale price', 'Stays affordable?'], rs.rows.map(function (x) {
-        return [x.label, x.sourceProgram || '', money(x.purchasePrice), x.unavailableReason ? 'not available' : money(x.maxResalePrice), x.unavailableReason ? clean(x.unavailableReason) : (x.preservationLabel || '')];
+        // A price with a qualification (e.g. selling costs left out) carries a mark and its note below (Codex P2, #3072).
+        var price = x.unavailableReason ? 'not available' : money(x.maxResalePrice) + (x.priceNote ? ' *' : '');
+        return [x.label, x.sourceProgram || '', money(x.purchasePrice), price, x.unavailableReason ? clean(x.unavailableReason) : (x.preservationLabel || '')];
       })));
+      var notes = [];
+      rs.rows.forEach(function (x) { if (!x.unavailableReason && x.priceNote && notes.indexOf(x.priceNote) < 0) notes.push(x.priceNote); });
+      notes.forEach(function (n) { w.para(clean('* ' + n), 8, 'bold', [150, 60, 20], 0, 4); });
       var yrs = rs.rows[0] && rs.rows[0].holdingPeriodYears;
       if (yrs) w.para(clean('Resale prices are after ' + yrs + ' years of ownership. The rules are compared, not ranked.'), 8, 'normal', [80, 80, 80], 0, 4);
     }

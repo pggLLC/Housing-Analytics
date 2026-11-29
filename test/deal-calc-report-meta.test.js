@@ -215,6 +215,15 @@ async function test(name,fn){try{await fn();console.log('  PASS '+name);}catch(e
     const at=text.indexOf('\nDevelopment cost\n'),sec=text.slice(at,text.indexOf('Total development cost',at));
     assert(/Not yet itemized/.test(sec),'the unitemized cost has its own row: '+sec);
   });
+  await test('a resale price that leaves out selling costs keeps its note in the report (Codex P2, #3072)',async()=>{
+    const p=await openPage('',subject,{jurisdiction:fruta});assert.deepEqual(p.errors,[]);setField(p,'dc-mode-ownership',true);
+    const pdf=mockPdf(p);await p.w.__DealCalcShare.exportPdf();pdf.assertSupported();assert(pdf.saved);
+    const text=pdf.calls.filter(c=>c.method==='text').map(c=>[].concat(c.args[0]).join(' ')).join('\n');
+    const at=text.indexOf('Resale limits compared');assert(at>0,'non-vacuous: the resale table is in the report');
+    const sec=text.slice(at,at+3000);
+    assert(/Before selling costs/.test(sec),'the selling-cost note is beside the resale prices: '+sec.slice(0,1200));
+    assert(/\$[\d,]+ \*/.test(sec),'the qualified price carries its mark');
+  });
   await test('unavailable ownership figure stays absent and has its reason in both exports',async()=>{
     const p=await openPage('');setField(p,'dc-mode-ownership',true);
     const snapshot=plain(p.w.__DealCalcShare.buildSnapshot());agreement(p,snapshot);
