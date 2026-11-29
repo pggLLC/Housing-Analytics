@@ -681,6 +681,153 @@
    "open_questions": [
     "How many Colorado projects of 50 or more homes have been permitted under the 2% rule so far."
    ]
+  },
+  {
+   "id": "federal-rule-changes",
+   "type": "article",
+   "page": "article-federal-rule-changes.html",
+   "title": "Federal Rule Changes That Would Help Affordable Housing",
+   "last_verified": "2026-11-29",
+   "review_by": "2026-12-29",
+   "cadence": "monthly",
+   "source_url": "https://www.federalregister.gov/agencies/housing-and-urban-development-department",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "Since the article's 6 to 9 November check, the Federal Register shows no HUD rule putting the ROAD Act's HOME or CDBG changes into effect and no new HUD Build America, Buy America waiver for small projects.",
+     "source": "Federal Register",
+     "link": "https://www.federalregister.gov/agencies/housing-and-urban-development-department",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-11-24",
+     "kind": "new",
+     "text": "HUD asked for comments on renewing the paperwork for the Housing Finance Agency Risk-Sharing program (change 3 in the article). Comments are due December 24, 2026.",
+     "quote": "HUD is seeking approval from the Office of Management and Budget (OMB) for the information collection described below.",
+     "source": "HUD, 30-day notice, HFA Risk-Sharing Program",
+     "link": "https://www.federalregister.gov/documents/2026/11/24/2026-23878/30-day-notice-of-proposed-information-collection-housing-finance-agency-risk-sharing-program",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-11-05",
+     "kind": "new",
+     "text": "The IRS set the 2027 state credit ceiling at $3.53 per resident, or $4,082,400 if greater, with the permanent 12% increase already included.",
+     "quote": "For calendar year 2027, the amount used under § 42(h)(3)(C)(ii) to calculate the State housing credit ceiling for the low-income housing credit is the greater of (1) $3.53 multiplied by the State population, or (2) $4,082,400.",
+     "source": "IRS, Rev. Proc. 2026-35, section 3.08",
+     "link": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-07-11",
+     "kind": "new",
+     "text": "The ROAD to Housing Act became Public Law 119-101 without the President's signature. Most of it still needs HUD rules.",
+     "quote": "Sent to Archivist of the United States unsigned.",
+     "source": "GovInfo bill status, H.R. 6644",
+     "link": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6644.xml",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "HUD (U.S. Department of Housing and Urban Development)",
+     "role": "Writes the HOME, CDBG, Build America Buy America and Risk-Sharing rules the article ranks.",
+     "link": "https://www.hud.gov/"
+    },
+    {
+     "name": "U.S. Department of the Treasury and IRS",
+     "role": "Set tax credit amounts and would run any bond-purchase program.",
+     "link": "https://home.treasury.gov/"
+    },
+    {
+     "name": "USDA Rural Development",
+     "role": "Runs the Section 515 and 538 rural rental programs.",
+     "link": "https://www.rd.usda.gov/"
+    },
+    {
+     "name": "Congress",
+     "role": "Needed for the changes the article marks as needing a new law."
+    }
+   ],
+   "watch": [
+    {
+     "what": "HUD rules for the ROAD Act HOME and CDBG changes",
+     "status": "None yet; HOME environmental-review rules are due by July 11, 2027.",
+     "link": "https://www.federalregister.gov/agencies/housing-and-urban-development-department",
+     "link_text": "HUD in the Federal Register"
+    },
+    {
+     "what": "HFA Risk-Sharing paperwork renewal",
+     "status": "Comments due December 24, 2026.",
+     "link": "https://www.federalregister.gov/documents/2026/11/24/2026-23878/30-day-notice-of-proposed-information-collection-housing-finance-agency-risk-sharing-program",
+     "link_text": "HUD notice"
+    }
+   ],
+   "open_questions": [
+    "Whether HUD widens its small-project Build America, Buy America waiver before it expires in November 2027.",
+    "Whether fiscal 2027 appropriations fund the USDA rural rate tools the article ranks first."
+   ]
+  },
+  {
+   "id": "ahcia",
+   "type": "article",
+   "page": "lihtc-enhancement-ahcia.html",
+   "title": "Affordable Housing Credit Improvement Act (AHCIA)",
+   "last_verified": "2026-11-29",
+   "review_by": "2026-12-29",
+   "cadence": "monthly",
+   "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2725.xml",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "Bill status still shows no action on H.R. 2725 or S. 1515 after referral to committee. Neither is law.",
+     "source": "GovInfo bill status (Congress.gov data)",
+     "link": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2725.xml",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2025-07-04",
+     "kind": "change",
+     "text": "Public Law 119-21 enacted two AHCIA ideas on its own: the permanent 12% ceiling increase and the 25% bond test.",
+     "quote": "PERMANENT ENHANCEMENT OF LOW-INCOME HOUSING TAX CREDIT.",
+     "source": "Public Law 119-21, section 70422",
+     "link": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2025-04-08",
+     "kind": "new",
+     "text": "H.R. 2725 was introduced and sent to the Ways and Means Committee.",
+     "quote": "Referred to the House Committee on Ways and Means.",
+     "source": "GovInfo bill status, H.R. 2725",
+     "link": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2725.xml",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "House Committee on Ways and Means",
+     "role": "Holds H.R. 2725.",
+     "link": "https://waysandmeans.house.gov/"
+    },
+    {
+     "name": "Senate Committee on Finance",
+     "role": "Holds S. 1515.",
+     "link": "https://www.finance.senate.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "Committee action, or AHCIA provisions added to another tax bill",
+     "status": "None as of November 29, 2026.",
+     "link": "https://www.govinfo.gov/app/collection/billstatus",
+     "link_text": "GovInfo bill status"
+    }
+   ],
+   "open_questions": [
+    "Whether any remaining AHCIA provision rides on a 2027 tax bill."
+   ]
   }
  ]
 }
