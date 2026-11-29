@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T00:55:16.821Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T01:56:09.082Z. Do not edit by hand.
 
 ---
 
@@ -2060,7 +2060,7 @@
 
 ## Test Files
 
-814 test files found.
+815 test files found.
 
 | File | Size |
 |------|------|
@@ -2382,6 +2382,7 @@
 | `test/hna-orphan-charts-wired.test.js` | 5.4 KB |
 | `test/hna-ownership-need.test.js` | 24.3 KB |
 | `test/hna-ownership-strategy.test.js` | 14.5 KB |
+| `test/hna-pdf-charts-drawn.test.js` | 7.0 KB |
 | `test/hna-phase2-stubs-wired.test.js` | 8.0 KB |
 | `test/hna-phone-speed-f9.test.js` | 11.5 KB |
 | `test/hna-profile-fetch-batches.test.js` | 5.2 KB |
