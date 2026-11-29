@@ -532,7 +532,6 @@ output[id$="-v"], .stress-slider output { font-variant-numeric: tabular-nums; fo
 .ps-body .actions button { min-height: 44px; }
 .ps-map-canvas { height: min(55dvh, 22rem); border: 1px solid var(--line); border-radius: 8px; }
 /* The ground more than 50 miles past Colorado's border, greyed out on a Leaflet map too wide to stop there (site/map-base.js). */
-.leaflet-container path.co-frame-mask { fill: var(--grey); fill-opacity: .7; }
 .ps-status { font-weight: 600; min-height: 1.4em; }
 .ps-radius { display: grid; gap: .25rem; margin: 0; border: 1px solid var(--line); border-radius: 8px; padding: .4rem .8rem .6rem; }
 .ps-radius label { display: flex; gap: .5rem; align-items: center; min-height: 36px; }

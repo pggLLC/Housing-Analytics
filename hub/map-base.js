@@ -276,8 +276,8 @@
     var L = global.L, K = global.LabMap;
     if (!L || !K || !map || map.__coFrame) return map;
     map.__coFrame = true;
-    var B = K.BOX, M = K.LIMIT, mask = null;
-    var limit = L.latLngBounds([[M.s, M.w], [M.n, M.e]]), state = L.latLngBounds([[B.s, B.w], [B.n, B.e]]);
+    var M = K.LIMIT;
+    var limit = L.latLngBounds([[M.s, M.w], [M.n, M.e]]);
     map.setMaxBounds(limit);
     map.options.maxBoundsViscosity = 1;
     // A floor set later (setMinZoom) is kept, but never below the measured one.
@@ -288,15 +288,13 @@
       if (!size.x || !size.y) return;
       var snap = map.options.zoomSnap;
       map.options.minZoom = 0; map.options.zoomSnap = 0;
-      var whole = map.getBoundsZoom(state, false), inside = map.getBoundsZoom(limit, true);
+      var inside = map.getBoundsZoom(limit, true);
       map.options.zoomSnap = snap;
-      // Nothing past the 50-mile line shows, unless the map's shape would then cut off part of the state:
-      // the whole state wins and the ground past the line is greyed out.
-      floor = Math.min(whole, inside);
+      // The whole window stays inside the 50-mile line. On a tall phone or a very wide window that means
+      // a closer view of part of the state; pan for the rest (paul, 29 Nov 2026: "If the phone needs a
+      // closer zoom that is fine, I just don't want to be able to scroll out beyond the state").
+      floor = inside;
       setMin.call(map, Math.max(ownMin, floor));
-      if (whole < inside && !mask) mask = L.polygon([[[85, -180], [85, 180], [-85, 180], [-85, -180]],
-        [[limit.getSouth(), limit.getWest()], [limit.getNorth(), limit.getWest()], [limit.getNorth(), limit.getEast()], [limit.getSouth(), limit.getEast()]]],
-        { interactive: false, stroke: false, fillOpacity: 0.7, className: 'co-frame-mask' }).addTo(map);
     }
     map.on('resize', fit);
     map.whenReady(fit);
