@@ -1304,6 +1304,27 @@ if HAS_FOLIUM:
         def js(self) -> str:
             return _street_backup_js(self.layer.get_name(), self._parent.get_name())
 
+    class _CoFrame(MacroElement):
+        """Load the site's map config after Leaflet and frame the map to Colorado.
+
+        A map child, so its header lands after folium's Leaflet scripts and its
+        script runs after the map exists (a root-script element would run first).
+        """
+
+        _template = Template(
+            "{% macro header(this, kwargs) %}"
+            '<script src="/js/config/basemaps.js"></script>'
+            "{% endmacro %}"
+            "{% macro script(this, kwargs) %}"
+            "if (window.COHOBasemaps && COHOBasemaps.coFrame) "
+            "COHOBasemaps.coFrame({{ this._parent.get_name() }});"
+            "{% endmacro %}"
+        )
+
+        def __init__(self) -> None:
+            super().__init__()
+            self._name = "CoFrame"
+
 
 def _make_choropleth_map(
     geojson: Any,
@@ -1342,7 +1363,6 @@ def _make_choropleth_map(
     # site's coFrame() then measures the farthest-out zoom for the frame's size.
     m = folium.Map(location=list(center), zoom_start=zoom, tiles=None, max_bounds=True,
                    min_lat=36.27, max_lat=41.73, min_lon=-109.99, max_lon=-101.11)
-    m.get_root().header.add_child(folium.Element('<script src="/js/config/basemaps.js"></script>'))
     streets = folium.TileLayer(
         tiles="https://tile.openstreetmap.org/{z}/{x}/{y}.png",
         attr=_OSM_ATTR, name="Streets (OpenStreetMap)",
@@ -1402,8 +1422,7 @@ def _make_choropleth_map(
     tooltip_layer.add_to(m)
 
     folium.LayerControl().add_to(m)
-    m.get_root().script.add_child(folium.Element(
-        "if (window.COHOBasemaps && COHOBasemaps.coFrame) COHOBasemaps.coFrame(%s);" % m.get_name()))
+    _CoFrame().add_to(m)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     m.save(str(out_path))
