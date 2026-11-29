@@ -68,6 +68,11 @@ const state = (tab) => tab.evaluate(() => {
     list: [...document.querySelectorAll('#dcq-list li')].map((l) => l.textContent),
     live: Object.fromEntries(['dc-equity-price', 'dc-vacancy', 'dc-rate', 'dc-term', 'dc-dcr', 'dc-deferred-pct', 'dc-prop-tax', 'dc-rep-reserve']
       .map((id) => [id, document.getElementById(id).value])),
+    // The selects' chosen options and the operating cost the calculator's own CHFA check reports.
+    chosen: Object.fromEntries(['dc-tax-exempt', 'dc-boost-designation', 'dc-rent-limit-regime'].map((id) => {
+      const e = document.getElementById(id); return [id, e.options[e.selectedIndex].textContent.replace(/\s+/g, ' ').trim()];
+    })),
+    opex: ([...document.querySelectorAll('#dc-checks-list li[data-check]')].map((li) => /Operating cost per home/i.test(li.textContent) && /This deal: (\$[\d,]+)/.exec(li.textContent)).find(Boolean) || [])[1] || null,
     sources: t('dcq-sources'), checksSum: t('dcq-checks-sum'), summary: t('dc-checks-summary'),
     listed: document.querySelectorAll('#dcq-checks li').length,
     notPass: document.querySelectorAll('#dc-checks-list li[data-status]:not([data-status="pass"])').length,
@@ -90,8 +95,12 @@ try {
     ['Debt coverage the lender wants', Number(s.live['dc-dcr']).toFixed(2) + 'x'], ['Developer fee deferred, at most', s.live['dc-deferred-pct'] + '%'],
     ['Property tax', money(s.live['dc-prop-tax'])], ['Replacement reserve', money(s.live['dc-rep-reserve'])]];
   want.forEach(([k, v]) => ok(s.list.some((l) => l.startsWith(k + ': ') && l.includes(v)), `assumption "${k}" does not show ${v}: ${s.list.join(' | ')}`));
-  ['Operating cost before reserves', 'Property tax exemption', '30% basis boost', 'Rent limits'].forEach((k) =>
-    ok(s.list.some((l) => l.startsWith(k)), `assumption "${k}" is missing`));
+  // The four read from the calculator's own selects and its CHFA operating-cost check, compared by value.
+  const derived = (st) => [['Operating cost before reserves', st.opex], ['Property tax exemption', st.chosen['dc-tax-exempt']],
+    ['30% basis boost', st.chosen['dc-boost-designation']], ['Rent limits', st.chosen['dc-rent-limit-regime']]];
+  ok(/^\$[\d,]+$/.test(s.opex || ''), 'the calculator reports no operating cost per home');
+  derived(s).forEach(([k, v]) => ok(s.list.some((l) => l.startsWith(k) && l.endsWith(': ' + v) || l.startsWith(k) && l.includes(': ' + v + ' ')),
+    `assumption "${k}" does not show the calculator's ${v}: ${s.list.join(' | ')}`));
   // What sits behind the gap: the full calculator's own figures and checks.
   ok(s.sources.includes(s.gap) && s.sources.includes(s.gapPct), `the sources list leaves out the gap or its share (${s.sources})`);
   ok(/Soft loans and grants: none entered/.test(s.sources), 'the sources list does not say no soft loans or grants are entered');
@@ -112,12 +121,17 @@ try {
   ok(!s.quick && s.mount && s.box, 'the full-calculator button did not open the full calculator');
   ok(s.hiddenFull === 0 && s.inert === 0, `after one tap ${s.hiddenFull} blocks stay hidden and ${s.inert} inert`);
   // An edit made there shows in the assumptions on the way back.
-  await setInput(tab, 'dc-rate', '7.25'); await setInput(tab, 'dc-equity-price', '0.88'); await tab.waitForTimeout(1500);
+  await setInput(tab, 'dc-rate', '7.25'); await setInput(tab, 'dc-equity-price', '0.88');
+  await setInput(tab, 'dc-boost-designation', 'qct'); await setInput(tab, 'dc-tax-exempt', '50'); await setInput(tab, 'dc-op-utilities', '1600');
+  await tab.waitForTimeout(1500);
   await tab.click('.dcq-btn'); await tab.waitForTimeout(600);
   s = await state(tab);
   ok(s.quick && s.list.some((l) => /First mortgage rate: 7\.25%/.test(l)) && s.list.some((l) => /Credit price: \$0\.88/.test(l)),
     'the assumptions do not follow an edit in the full calculator: ' + s.list.join(' | '));
   ok(s.quickGap === s.gap, `after full-calculator edits the gaps differ (${s.quickGap}, ${s.gap})`);
+  ok(s.chosen['dc-boost-designation'] !== 'No boost' && s.chosen['dc-tax-exempt'] !== 'None (0%)' && s.opex !== '$6,300', 'the edits did not reach the calculator');
+  derived(s).forEach(([k, v]) => ok(s.list.some((l) => l.startsWith(k) && l.endsWith(': ' + v) || l.startsWith(k) && l.includes(': ' + v + ' ')),
+    `after an edit, assumption "${k}" does not show the calculator's ${v}: ${s.list.join(' | ')}`));
 
   // "See every deal check" opens the full calculator at the checks.
   await tab.click('#dcq-see-checks');
