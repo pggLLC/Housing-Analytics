@@ -16,3 +16,15 @@ Where things are. Only the method notes in `PUBLIC_DOCS` (`scripts/build-public-
 | `GENERATED-INVENTORY.md`, `implementation-status.md`, `repo-audit-summary.md`, `DATA_SOURCES_TABLE.md`, `data-architecture.md`, `data-sources-audit.md`, `SITE-DESIGN-AUDIT.md` | Written or stamped by `scripts/sync-docs.mjs`; don't edit by hand |
 | `archive/` | Finished plans, old audits and handoffs. History, not instructions |
 | `security/DOMAIN-CUTOVER-WIX-TO-PAGES.md` | Outdated. The cutover is done; don't apply it |
+
+## Repo root, beyond docs/
+
+| Folder or file | What it holds |
+|---|---|
+| `test/` | JavaScript tests (`npm run test:ci` and the single-file `node test/...` checks) |
+| `tests/` | Python tests (pytest). Two folders because the two runners grew up separately; moving them would touch CI, so they stay |
+| `scripts/` | Build, data and audit scripts; map in `scripts/README.md` |
+| `tools/` | Three stand-alone checkers (contrast, links, preflight). The accessibility workflow calls `tools/contrast-checker.js` by path, so they stay here |
+| `hub/` | The lab's hub files, written by the lab's port script. Don't edit by hand; `hub/PORT.json` records what was built from what |
+| `sitemap.xml` (root) | Not what Google gets. The public build writes the served site map from the pages themselves (`generateSitemap()` in `scripts/build-public-site.mjs`). Several tests read this copy, so it stays |
+| Root `*.html` | Three generations of pages: the five `*-hub.html` pages, old addresses that forward to a hub view (`MOVED_PAGES` and `GUIDE_PAGES` in `js/path-resolver.js`), and a few standalone pages. Names stay as they are so saved links keep working |

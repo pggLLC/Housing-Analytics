@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Not served. The public build writes the live site map from the pages themselves (generateSitemap in scripts/build-public-site.mjs). Tests read this copy. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://cohoanalytics.com/</loc>

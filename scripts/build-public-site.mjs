@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { contentChangedDate, isArticle, isScriptDrawn, isStampable, parseHistory, stampPage, visibleText } from './lib/page-dates.mjs';
 import { isSensitive } from './lib/public-sensitive-patterns.mjs';
 import { SHORT_PAGES, shortPage } from './lib/member-short-pages.mjs';
+import { LANDING_PAGES, landingPage } from './lib/tool-landing-pages.mjs';
 import { briefRecords, countyRecords, fundingProgramRecords, glossaryRecords, markdownRecord, pageRecords, redirectAlias, SEARCH_HIDDEN } from './lib/search-index.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -214,6 +215,11 @@ async function main() {
   }
 
   await filterPublicManifests();
+  // Short real pages for the most-searched tools, at explore/<name>, so search engines can list them
+  // (scripts/lib/tool-landing-pages.mjs). Old addresses and their forwards are untouched.
+  await mkdir(path.join(DIST, 'explore'), { recursive: true });
+  const domain = await publicDomain();
+  for (const name of LANDING_PAGES.keys()) await writeFile(path.join(DIST, 'explore', name), landingPage(name, domain));
   await injectStructuredData();
   await stampPageDates();
   // After the date stamp, so the index holds the words the served page shows.
