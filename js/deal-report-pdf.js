@@ -657,7 +657,7 @@
       ['Credit equity'].concat(mixes.map(function (x) { return f(x, 'equity', money); })),
       ['Funding gap'].concat(mixes.map(function (x) { return f(x, 'gap', money); })),
       ['Break-even occupancy'].concat(mixes.map(function (x) { return f(x, 'breakEven', function (v) { return pct(v); }); })),
-      ['Debt coverage if vacancy rises 5 points'].concat(mixes.map(function (x) { return f(x, 'vac5', times); }))
+      ['Debt coverage if vacancy rises ' + (c.stressPp || 5) + ' points'].concat(mixes.map(function (x) { return f(x, 'vac5', times); }))
     ];
     w.table(T(head, rows));
     w.heading('In one line each', 3);
@@ -678,7 +678,7 @@
       (x.capture.rows || []).forEach(function (r) {
         if (r.renters == null) { capRows.push([r.band + '% AMI', 'all', count(r.homes), 'not counted', '']); return; }
         capRows.push([r.band + '% AMI', 'all sizes', count(r.homes), count(r.renters), Number.isFinite(r.share) ? pct(r.share) : 'no renters']);
-        r.sizes.forEach(function (z) { capRows.push(['', bedroomWord(z.size.toUpperCase()), count(z.homes), count(z.renters), Number.isFinite(z.share) ? pct(z.share) : 'no renters']); });
+        r.sizes.forEach(function (z) { capRows.push(['', bedroomWord(z.size.toUpperCase()), count(z.homes), z.renters == null ? 'not counted' : count(z.renters), z.renters == null ? '' : Number.isFinite(z.share) ? pct(z.share) : 'no renters']); });
       });
       if (capRows.length) {
         w.heading('Can the market fill it?', 3);
@@ -690,7 +690,7 @@
       if (x.figures) w.kv([
         ['Year-1 net operating income', money(x.figures.noi)], ['Mortgage it supports', money(x.figures.mortgage)],
         ['Funding gap', money(x.figures.gap)], ['Debt coverage, year 1', times(x.figures.dscr)],
-        ['Debt coverage if vacancy rises 5 points', times(x.figures.vac5)], ['Break-even occupancy', pct(x.figures.breakEven)]
+        ['Debt coverage if vacancy rises ' + (c.stressPp || 5) + ' points', times(x.figures.vac5)], ['Break-even occupancy', pct(x.figures.breakEven)]
       ].map(function (p) { return [clean(p[0]), clean(p[1])]; }));
     });
 

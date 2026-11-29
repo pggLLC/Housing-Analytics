@@ -59,8 +59,12 @@
         : offered.reduce(function (t, k) { return t + (counts[k] || 0); }, 0);
       if (renters == null) { rows.push({ band: b, homes: homes, renters: null, share: null, sizes: [] }); return; }
       var share = renters > 0 ? homes / renters : Infinity;
+      // By size, from the same engine count for the sizes offered, so the size rows agree with the band row.
+      var bySize = typeof local.bySizeFor === 'function' ? local.bySizeFor(b, offered) : null;
+      var per = bySize || counts;
       rows.push({ band: b, homes: homes, renters: renters, share: share, sizes: offered.map(function (k) {
-        return { size: k, homes: m[k], renters: counts[k] || 0, share: counts[k] > 0 ? m[k] / counts[k] : Infinity };
+        var n = per[k] == null ? null : Math.max(0, per[k]);
+        return { size: k, homes: m[k], renters: n, share: n == null ? null : n > 0 ? m[k] / n : Infinity };
       }) });
       if (max == null || share > max.share) max = { band: b, share: share };
     });
@@ -100,7 +104,7 @@
     }
     var risk = [];
     if (f && num(f.vac5)) {
-      risk.push('If vacancy rises 5 points, debt coverage is ' + times(f.vac5) +
+      risk.push('If vacancy rises ' + PP + ' points, debt coverage is ' + times(f.vac5) +
         (f.vac5 >= (f.dscrTarget || 1.2) ? ', still at the ' + times(f.dscrTarget || 1.2) + ' the loan was sized to.'
           : f.vac5 >= 1 ? ': the loan is still paid, with little to spare.' : ': rent no longer covers the loan payment.'));
     }
@@ -116,20 +120,27 @@
     return { serves: serves, pencils: pencils, risk: risk.join(' ') };
   }
 
-  var LIMITS = [
+  function limits() { return [
     'Renters are counted across the whole county unless a market area is saved for it. Inside a real market area round a site, the shares are higher.',
-    'Vacancy is your input, not a forecast for the site. The 5-point stress shows how much room each mix has.',
+    'Vacancy is your input, not a forecast for the site. The ' + PP + '-point stress shows how much room each mix has.',
     'Rental assistance (vouchers) is not counted, so mixes with many homes at 30% AMI look weaker than they would with it.',
     'Every other input (cost, credit price, rate, expenses) is the deal as entered above, the same for every mix.',
     'Bedroom sizes follow the renters who qualify in each band, so they lean to smaller homes where most qualifying renters are one- or two-person households. A family deal may want more two- and three-bedroom homes: change them after picking a mix.',
     'The 10% capture line is the calculator\'s starting rule, not a published CHFA standard.'
-  ];
+  ]; }
 
   // The sweet spot (paul, 29 Nov 2026: "if you serve the need what's the sweet spot for operational projections"):
   // the most homes at 30% and 50% AMI, in the local shortfall's proportions, for which rent still covers the loan
   // payment if vacancy rises 5 points, with each deeper band within 10% of the renters who qualify. Worked down from
   // the most-need mix one home at a time with the calculator's own engine.
   var STRESS_FLOOR = 1;
+  // The vacancy stress, in points, as set under the calculator's constants (dc-const-vac-stress; the engine's
+  // stress.vac5 uses it). Read when the mixes are worked out, so every sentence names the stress actually used.
+  var PP = 5;
+  function readPp() {
+    var e = document.getElementById('dc-const-vac-stress'), v = e && e.value !== '' ? Number(e.value) : 5;
+    return num(v) ? v : null;
+  }
   // The gap a deal can expect one state gap award to fill (paul, 29 Nov 2026, "do it all" on a gap limit for
   // "pencils"). Default: the DOH conditional gap award in the 2027 Round One pilot of CHFA's adopted 2027-28 QAP,
   // per home and per application (data/policy/co-developer-funding-guide.json, coordinated-gap-pilot). Editable.
@@ -168,7 +179,7 @@
         if (gv > gapLimit.total) { limit = 'gap'; continue; }
       }
       return { key: 'sweet', name: 'Need that pencils', units: units, deepMax: deepMax, limit: k === deepMax ? null : limit,
-          rule: 'The most homes at 30% and 50% AMI (in the local shortfall\'s proportions) for which rent still covers the loan payment if vacancy rises 5 points, each deeper band stays within 10% of the renters who qualify' +
+          rule: 'The most homes at 30% and 50% AMI (in the local shortfall\'s proportions) for which rent still covers the loan payment if vacancy rises ' + PP + ' points, each deeper band stays within 10% of the renters who qualify' +
             (gapLimit ? ', and the funding gap is no more than ' + money(gapLimit.total) + ' (' + money(gapLimit.perHome) + ' a home' + (gapLimit.edited ? '' : ', up to ' + money(GAP_AWARD.perApplication) + ' per application: the ' + GAP_AWARD.source) + ')' : '') + '; the rest at 60% AMI.',
           gapLimit: gapLimit };
     }
@@ -187,17 +198,17 @@
     }
     if (spot) {
       var sd = (spot.units[30] || 0) + (spot.units[50] || 0);
-      out += sd >= deep ? ' Here even the most-need mix keeps rent covering the loan if vacancy rises 5 points, so the need that pencils is the most-need mix itself.'
-        : ' The need that pencils here is ' + sd + ' homes at 30% or 50% AMI (' + (spot.units[30] || 0) + ' and ' + (spot.units[50] || 0) + '): the most for which rent still covers the loan payment if vacancy rises 5 points, each deeper band stays within 10% of the renters who qualify' + (spot.gapLimit ? ' and the gap stays within ' + money(spot.gapLimit.total) : '') + '. ' +
+      out += sd >= deep ? ' Here even the most-need mix keeps rent covering the loan if vacancy rises ' + PP + ' points, so the need that pencils is the most-need mix itself.'
+        : ' The need that pencils here is ' + sd + ' homes at 30% or 50% AMI (' + (spot.units[30] || 0) + ' and ' + (spot.units[50] || 0) + '): the most for which rent still covers the loan payment if vacancy rises ' + PP + ' points, each deeper band stays within 10% of the renters who qualify' + (spot.gapLimit ? ' and the gap stays within ' + money(spot.gapLimit.total) : '') + '. ' +
           (spot.limit === 'capture' ? 'What stops it going deeper here is the market, not the money: one more deep home would need more than 10% of the renters who qualify for it.'
-            : spot.limit === 'coverage' ? 'Deeper than that, rent no longer covers the loan if vacancy rises 5 points, so the deal leans on rental assistance or an operating reserve.'
+            : spot.limit === 'coverage' ? 'Deeper than that, rent no longer covers the loan if vacancy rises ' + PP + ' points, so the deal leans on rental assistance or an operating reserve.'
             : spot.limit === 'gap' ? 'Deeper than that, the funding gap passes ' + money(spot.gapLimit.total) + ', what ' + (spot.gapLimit.edited ? 'you set as the gap money available' : 'one state gap award covers (' + GAP_AWARD.source + ')') + ', so the deal needs more soft money than that.'
               : 'Deeper than that, the calculator could not work out debt coverage, so whether more deep homes pay their way is not known.');
     } else if (unknown === 'capture') out += ' Where the need stops paying its way is not shown: the renters who qualify could not be counted, so the 10% capture test cannot be checked.';
     else if (unknown) out += ' Where the need stops paying its way could not be worked out: the calculator could not work out debt coverage for these mixes; check the inputs it flags above.';
     else if (none && none.none === 'unknown') out += ' Where the need stops paying its way could not be worked out: the calculator could not work out the funding gap or debt coverage for the deeper mixes; check the inputs it flags above.';
-    else if (none && none.none === 'gap') out += ' No mix keeps the funding gap within ' + money(none.gapLimit.total) + ' while rent still covers the loan if vacancy rises 5 points; the deal needs more gap money, or lower cost, before any mix pencils.';
-    else out += ' No mix keeps rent covering the loan payment if vacancy rises 5 points; the cost, rate or expenses need to change before any mix pays its way.';
+    else if (none && none.none === 'gap') out += ' No mix keeps the funding gap within ' + money(none.gapLimit.total) + ' while rent still covers the loan if vacancy rises ' + PP + ' points; the deal needs more gap money, or lower cost, before any mix pencils.';
+    else out += ' No mix keeps rent covering the loan payment if vacancy rises ' + PP + ' points; the cost, rate or expenses need to change before any mix pays its way.';
     out += ' The calculator uses the same vacancy for every mix; in practice homes at 30% AMI often fill fastest and stay full, which it does not credit.';
     return out;
   }
@@ -215,6 +226,8 @@
     if (total <= 0) return Promise.resolve({ unavailable: 'Every home is in a band outside 30 to 60% AMI, so there is nothing to share out.' });
     var fips = DC.countyFips && DC.countyFips();
     if (!fips) return Promise.resolve({ unavailable: 'Pick a county first.' });
+    PP = readPp();
+    if (!num(PP) || PP <= 0) return Promise.resolve({ unavailable: 'The vacancy stress under the calculator\'s constants is ' + (num(PP) ? 'set to 0' : 'blank') + ', so whether a mix holds up if vacancy rises cannot be tested. Set it above 0 first.' });
     var need = DC.localNeed();
     if (!need || need.unavailable) return Promise.resolve({ unavailable: (need && need.unavailable) || 'No local need record.' });
     var getLocal = MT && typeof MT.localMix === 'function' ? MT.localMix(String(fips), BANDS) : Promise.resolve(null);
@@ -245,7 +258,7 @@
       var found = !!(spot && !unknown && !none);
       if (found) mixes.splice(1, 0, work(spot));
       return { mixes: mixes, need: need, local: local, total: total, kept: kept, all: all, tradeoff: tradeoff(mixes, found, unknown, none),
-        area: local && local.area ? local.area : null, vacancy: (document.getElementById('dc-vacancy') || {}).value || null, limits: LIMITS.slice() };
+        area: local && local.area ? local.area : null, vacancy: (document.getElementById('dc-vacancy') || {}).value || null, limits: limits(), stressPp: PP };
     });
   }
 
@@ -269,7 +282,7 @@
       row('Year-1 net operating income', function (x) { return f(x, 'noi', money); }),
       row('Mortgage it supports', function (x) { return f(x, 'mortgage', money); }),
       row('Funding gap', function (x) { return f(x, 'gap', money); }),
-      row('Debt coverage if vacancy rises 5 points', function (x) { return f(x, 'vac5', times); })
+      row('Debt coverage if vacancy rises ' + PP + ' points', function (x) { return f(x, 'vac5', times); })
     ].join('');
   }
   function render(box, c) {
@@ -361,6 +374,6 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
-  global.DcMixOptions = { compare: compare, plans: plans, sized: sized, sweetSpot: sweetSpot, tradeoff: tradeoff, capture: capture, explain: explain, LIMITS: LIMITS, STRESS_FLOOR: STRESS_FLOOR, GAP_AWARD: GAP_AWARD,
+  global.DcMixOptions = { compare: compare, plans: plans, sized: sized, sweetSpot: sweetSpot, tradeoff: tradeoff, capture: capture, explain: explain, limits: limits, STRESS_FLOOR: STRESS_FLOOR, GAP_AWARD: GAP_AWARD,
     last: function () { return last; } };
 })(window);

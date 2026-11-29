@@ -136,11 +136,13 @@ try {
   // up the three-size split; and no qualifying renters is a lease-up risk, not "not counted".
   const capChk = await tab.evaluate(() => {
     const M = window.DcMixOptions;
-    const local = { byBand: { 30: { '1br': 6, '2br': 6, '3br': 3 } }, poolFor: (b, sizes) => (sizes.join() === '1br' ? 10 : 15) };
+    const local = { byBand: { 30: { '1br': 6, '2br': 6, '3br': 3 } }, poolFor: (b, sizes) => (sizes.join() === '1br' ? 10 : 15),
+      bySizeFor: (b, sizes) => (sizes.join() === '1br' ? { '1br': 10 } : { '1br': 6, '2br': 6, '3br': 3 }) };
     const one = M.capture({ 30: { '1br': 1 } }, local).rows[0];
     const none = M.explain({ units: { 30: 0, 50: 0, 60: 60 }, all: 60, capture: { max: { band: 60, share: Infinity } }, figures: { noi: 1, mortgage: 1, equity: 1, gap: 1, vac5: 1.1 } }).risk;
-    return { renters: one.renters, share: one.share, none };
+    return { renters: one.renters, share: one.share, sizeRenters: one.sizes[0].renters, sizeShare: one.sizes[0].share, none };
   });
+  ok(capChk.sizeRenters === 10 && capChk.sizeShare === 0.1, `the size row agrees with the band row (${capChk.sizeRenters}, ${capChk.sizeShare})`);
   ok(capChk.renters === 10 && capChk.share === 0.1, `capture uses the engine's count for the sizes offered (${capChk.renters}, ${capChk.share})`);
   ok(/no renters in the area qualify/.test(capChk.none), 'no qualifying renters is named as a lease-up risk: ' + capChk.none);
 
@@ -157,6 +159,17 @@ try {
   ok(lim.limit === 'capture' && /the market, not the money/.test(lim.words) && !/rental assistance/.test(lim.words), `a capture-limited mix says the market stops it, not money (${JSON.stringify(lim.units)}): ${lim.words}`);
   ok(lim.noCount && lim.noCount.unknown === 'capture', 'no renter count: the need that pencils is not certified');
   ok(bal.key === 'sweet' && /the funding gap passes \$2,500,000/.test(c.tradeoff) && /DOH conditional gap award/.test(c.tradeoff), 'in Mesa, the gap award is what stops it going deeper: ' + c.tradeoff);
+
+  // Codex, HA #3073: the wording follows the vacancy stress set under the constants; at 0 nothing is certified.
+  const stressTxt = await tab.evaluate(async () => {
+    const e = document.getElementById('dc-const-vac-stress'), was = e.value;
+    e.value = '8'; const a = await window.DcMixOptions.compare();
+    e.value = '0'; const z = await window.DcMixOptions.compare();
+    e.value = was;
+    return { pp: a.stressPp, t: a.tradeoff, zero: z.unavailable || '' };
+  });
+  ok(stressTxt.pp === 8 && /rises 8 points/.test(stressTxt.t) && !/rises 5 points/.test(stressTxt.t), 'an 8-point stress is named as 8 points: ' + stressTxt.t.slice(0, 200));
+  ok(/set to 0/.test(stressTxt.zero), 'a 0-point stress certifies nothing: ' + stressTxt.zero);
 
   // Codex, HA #3073: an unknown gap is not "no gap".
   const words = await tab.evaluate(() => window.DcMixOptions.explain({ units: { 30: 6, 50: 12, 60: 42 }, all: 60, figures: { noi: 1, mortgage: 1, equity: 1, gap: null } }).pencils);
