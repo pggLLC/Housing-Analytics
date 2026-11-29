@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T18:00:27.457Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T18:38:09.981Z. Do not edit by hand.
 
 ---
 
@@ -2060,7 +2060,7 @@
 
 ## Test Files
 
-822 test files found.
+820 test files found.
 
 | File | Size |
 |------|------|
@@ -2080,7 +2080,6 @@
 | `test/ami-gap-contract.test.js` | 14.7 KB |
 | `test/ami-gap-evidence-language.test.js` | 4.8 KB |
 | `test/ami-gap-sign-convention.test.js` | 4.9 KB |
-| `test/analytics.test.js` | 18.2 KB |
 | `test/answer-first-screen.test.js` | 1.9 KB |
 | `test/api-config-wrapper-url-sanitization.test.js` | 3.0 KB |
 | `test/aria-list-ownership.test.js` | 2.1 KB |
@@ -2451,7 +2450,7 @@
 | `test/insights-market-pulse.test.mjs` | 7.5 KB |
 | `test/insights-nav-labels.test.mjs` | 7.6 KB |
 | `test/insights-workflow-links.test.js` | 10.2 KB |
-| `test/integration/analytics.test.js` | 16.6 KB |
+| `test/integration/analytics.test.js` | 4.7 KB |
 | `test/integration/economic-indicators.test.js` | 12.2 KB |
 | `test/integration/hna-ranking.test.js` | 12.4 KB |
 | `test/integration/housing-needs-assessment.test.js` | 34.7 KB |
@@ -2641,7 +2640,6 @@
 | `test/qct-dda-designation-unknown.test.js` | 10.0 KB |
 | `test/qct-dda-embedded-agreement.test.js` | 8.3 KB |
 | `test/qct-dda-same-origin.test.js` | 3.1 KB |
-| `test/query-builder.test.js` | 14.6 KB |
 | `test/ranking-index-augmentation-present.test.js` | 9.6 KB |
 | `test/ranking-index-county-lihtc.test.js` | 4.7 KB |
 | `test/ranking-index-no-coerced-zeros.test.js` | 10.1 KB |
