@@ -9,8 +9,11 @@
 // is a failed load marked signin; (b) a page served for a data file is too;
 // (c) any other failure is failed, not signin, and a second init at the same
 // site loads; (d) loading is reported while the files are on the way; (e) a
-// late answer for an earlier site does not overwrite the newer one; (f) the run
-// handler and fetch-helper read it.
+// late answer for an earlier site does not overwrite the newer one; (f) in
+// jsdom, Run Analysis on an empty picker stops in every state, starts the load
+// again only after a failure that was not the sign-in, and its sign-in alert
+// agrees with the line under the score; fetch-helper's banner gives sign-in
+// advice on 401/403 only. Copy is not pinned (AGENTS.md, Guards).
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -54,6 +57,68 @@ const quiet = console.log; console.log = () => {};
 const FRUITA = { lat: 39.16707, lon: -108.71178 };
 const BAYFIELD = { lat: 37.23419, lon: -107.59467 };
 
+// Load js/pma-ui-controller.js in jsdom with a stub picker in each load state, place the site, press Run Analysis and
+// record the alert, any picker.init calls, any run, and the line under the score after the failure handler.
+async function runPage() {
+  const { JSDOM } = require('jsdom');
+  const src = fs.readFileSync(path.join(ROOT, 'js/pma-ui-controller.js'), 'utf8');
+  const states = {
+    idle: { state: 'idle' }, ready: { state: 'ready', lat: 1, lon: 1 }, loading: { state: 'loading', lat: 1, lon: 1 },
+    signin: { state: 'failed', lat: 1, lon: 1, signin: true }, retry: { state: 'failed', lat: 1, lon: 1, signin: false }
+  };
+  const out = {};
+  for (const [k, st] of Object.entries(states)) {
+    const dom = new JSDOM('<!doctype html><body><div id="pmaScoreTier"></div><div id="pmaScoreBoundary"></div>' +
+      '<div id="pmaScoreCircle"></div><span id="pmaSiteCoords">39.16707, -108.71178</span>' +
+      '<input id="pmaProposedUnits" value="40"><button id="pmaRunBtn"></button></body>',
+      { url: 'http://localhost/deal-market-analysis.html', runScripts: 'outside-only' });
+    const w = dom.window;
+    w.console.log = w.console.warn = w.console.error = w.console.info = () => {};
+    const r = { alert: null, inits: [], ran: 0 };
+    w.alert = (m) => { r.alert = r.alert || m; };
+    w.confirm = () => false;
+    let failInit = null;
+    w.PMATractPicker = {
+      getSelectedGeoids: () => [], getCount: () => 0, loadState: () => st, getRationale: () => '',
+      init: (map, lat, lon) => { r.inits.push([lat, lon]); return new Promise((res, rej) => { failInit = rej; }); }
+    };
+    w.PMAEngine = { _map: () => ({}), runAnalysis: () => { r.ran++; } };
+    w.eval(src);
+    w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
+    w.document.getElementById('pmaRunBtn').click();
+    // The line under the score for the same failure, as the picker's failure handler writes it.
+    if (st.state === 'failed') {
+      const keep = w.PMATractPicker.loadState;
+      w.PMATractPicker.loadState = () => st;
+      w.PMATractPicker.init = () => Promise.reject(Object.assign(new Error('x'), { signin: st.signin }));
+      w.PMAUIController.beginTractPma(39.16707, -108.71178);
+      await new Promise((res) => setTimeout(res, 0));
+      r.tier = w.document.getElementById('pmaScoreTier').textContent;
+      w.PMATractPicker.loadState = keep;
+    }
+    r.window = w;
+    out[k] = r;
+  }
+  return out;
+}
+
+async function bannerFor(codes) {
+  const { JSDOM } = require('jsdom');
+  const src = fs.readFileSync(path.join(ROOT, 'js/fetch-helper.js'), 'utf8');
+  const out = {};
+  for (const code of codes) {
+    const dom = new JSDOM('<!doctype html><body></body>', { url: 'http://localhost/x.html', runScripts: 'outside-only' });
+    const w = dom.window;
+    w.console.error = () => {};
+    w.setTimeout = (fn) => { fn(); return 0; };
+    w.fetch = () => Promise.resolve({ ok: false, status: code, json: () => Promise.resolve({}) });
+    w.eval(src);
+    await w.safeFetchJSON('data/x.json').catch(() => null);
+    out[code] = (w.document.getElementById('_fetch-error-banner') || {}).textContent;
+  }
+  return out;
+}
+
 (async () => {
   assert.deepEqual(P.loadState(), { state: 'idle' }, 'idle before any load');
 
@@ -96,16 +161,32 @@ const BAYFIELD = { lat: 37.23419, lon: -107.59467 };
   await Promise.all([first, second]);
   assert.equal(Q.loadState().lat, BAYFIELD.lat, 'the earlier site, answering late, does not take over');
 
-  // (f) the page reads it
-  const ui = fs.readFileSync(path.join(ROOT, 'js/pma-ui-controller.js'), 'utf8');
-  assert(/picker\.loadState\(\)/.test(ui) && /SIGNIN_RAN_OUT/.test(ui) && /still loading/.test(ui),
-    'Run Analysis says loading / sign-in ran out / loading again before "Tract picker is empty"');
-  assert(ui.indexOf('picker.loadState ? picker.loadState()') < ui.lastIndexOf("alert('Tract picker is empty"),
-    'the load check comes before the empty-picker alert');
-  const fh = fs.readFileSync(path.join(ROOT, 'js/fetch-helper.js'), 'utf8');
-  assert(/res\.status === 401 \|\| res\.status === 403/.test(fh) && /sign-in may have run out/.test(fh),
-    'the data banner says the sign-in may have run out on a 401 or 403');
-
+  // (f) Run Analysis with an empty picker, in jsdom against js/pma-ui-controller.js: what it does in each load state.
+  // The copy is the page's choice; what is pinned is the behaviour (which state stops the run, which one starts the
+  // load again at the site) and one agreement: the alert for a sign-in that ran out says the same as the line the page
+  // writes under the score for that failure, so the two places cannot tell the reader different things.
   console.log = quiet;
+  const runs = await runPage();
+  const empty = runs.idle.alert;
+  assert(empty && runs.ready.alert === empty, 'an empty picker that loaded (or never started) keeps the "add tracts" alert');
+  for (const k of ['loading', 'signin', 'retry']) {
+    assert(runs[k].alert && runs[k].alert !== empty, k + ': Run Analysis says something other than "add tracts"');
+    assert.equal(runs[k].ran, 0, k + ': nothing runs on an empty picker');
+  }
+  assert.notEqual(runs.loading.alert, runs.signin.alert);
+  assert.notEqual(runs.signin.alert, runs.retry.alert);
+  assert.deepEqual(runs.retry.inits, [[39.16707, -108.71178]], 'a failed load that was not the sign-in is started again at the site');
+  assert.deepEqual(runs.loading.inits, [], 'a load still on its way is left to finish');
+  assert.deepEqual(runs.signin.inits, [], 'a sign-in that ran out is not retried (it would fail the same way)');
+  assert.equal(runs.signin.alert, runs.signin.tier, 'the sign-in alert and the line under the score say the same thing');
+  assert(runs.signin.tier && runs.signin.tier !== runs.retry.tier, 'the line under the score names the sign-in only when that was the cause');
+
+  // fetch-helper: a 401 or 403 data file gets the sign-in advice in the banner; any other failure keeps the default.
+  const banners = await bannerFor([401, 403, 500]);
+  assert.equal(banners[401], banners[403], '401 and 403 read the same');
+  assert.notEqual(banners[401], banners[500], 'a sign-in failure is not reported as a plain data error');
+  assert.equal(banners[500].replace(/^.*? — /, ''), 'Some content may be unavailable. Check the console for details.',
+    'other failures keep the banner they had');
+
   console.log('pma-tract-picker-load-state: ok');
 })().catch((e) => { console.log = quiet; console.error(e); process.exit(1); });
