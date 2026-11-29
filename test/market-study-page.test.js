@@ -296,6 +296,17 @@ numericClone.querySelectorAll('.ms-assistance-residual').forEach((node) => node.
 numericClone.querySelectorAll('#ms-s1 td.ms-affordability-gap').forEach((gapCell) => {
   gapCell.previousElementSibling.remove(); gapCell.remove();
 });
+// The AMI comparison's Homes and band cells must agree with the scenario's income mix (source,
+// not snapshot), so the snapshot below leaves the Homes cells out and a mix change needs no hash edit.
+const amiRows = [...defaultDom.mount.querySelectorAll('#ms-s1 table[aria-label="AMI comparison"] tbody tr')];
+assert.strictEqual(amiRows.length, scenarios[0].program.ami_mix.length, 'one AMI comparison row per income band');
+amiRows.forEach((row, i) => {
+  const band = scenarios[0].program.ami_mix[i];
+  const cells = row.querySelectorAll('td');
+  assert.strictEqual(text(cells[0]).trim(), String(band.count), `AMI row ${i + 1} homes match the scenario`);
+  assert.strictEqual(text(cells[1]).trim(), `${Math.round(band.band[0] * 100)}%–${Math.round(band.band[1] * 100)}%`, `AMI row ${i + 1} band matches the scenario`);
+});
+numericClone.querySelectorAll('#ms-s1 table[aria-label="AMI comparison"] tbody tr').forEach((row) => row.querySelector('td').remove());
 const numericText = text(numericClone);
 const numericTokens = (numericText.match(/\$\d[\d,]*(?:\.\d+)?/g) || []).concat(numericText.match(/-?\d+(?:\.\d+)?%/g) || []);
 // The one token added since #1514 is APCHA's improvement cap. Pin what it
@@ -316,10 +327,9 @@ assert.strictEqual(numericTokens.length, 100, 'only residual shortfalls may add 
 // 2026-10-20: S4 no longer charges a public appreciation share on top of the
 // fixed-appreciation formula, so its share line reads $0, the subsidy split
 // reads $50,000 / $50,000, and owner net reads $179,374, the S3 figure.
-// 2026-11-29: the built-in example became a made-up project (paul: "strip the example"). Its income mix
-// moved from 10/15/15/10 to 12/13/15/10 homes, so the two income-band tokens that carry those counts
-// changed (1070% -> 1270%, 1580% -> 1380%); the other 97 tokens are unchanged.
-assert.strictEqual(crypto.createHash('sha256').update(JSON.stringify(numericTokens)).digest('hex'), '2f9ed1f35ba5e789550b6e43c9117c5d316bd6a67a6c244d2b50f7dcf042e121', 'pre-existing rendered money and percentage tokens must match current main');
+// 2026-11-29: the AMI comparison's Homes cells left the snapshot (checked against the scenario above).
+// The hash is the same on main with the old example and here with the new one, so no other token moved.
+assert.strictEqual(crypto.createHash('sha256').update(JSON.stringify(numericTokens)).digest('hex'), 'a92074509f856b0326b85c06c3cb88ba5c4a06264556c22c451166f79e5c2707', 'pre-existing rendered money and percentage tokens must match current main');
 function productionGuard(moduleSource) {
   const lower = moduleSource.toLowerCase();
   ['recom' + 'mended', 'pref' + 'erred', 'win' + 'ner', 'best option', 'merit score'].forEach((term) => {
