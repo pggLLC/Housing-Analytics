@@ -636,7 +636,8 @@
       (o.gets && o.gets.length ? '<ul>' + o.gets.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>' : '') +
       '<div class="actions">' + (o.free || []).map(function (f) { return '<a class="button-link" href="' + esc(f.href) + '">' + esc(f.label) + '</a>'; }).join('') +
       '<a class="button-link' + ((o.free || []).length ? ' secondary' : '') + '" href="' + esc(to) + '">Member sign in</a>' +
-      '<a class="button-link secondary" href="mailto:info@cohoanalytics.com?subject=Member%20access">Ask about member access</a></div></section>';
+      // A visitor without a sign-in asks through the request page, which says what members get (29 Nov 2026).
+      '<a class="button-link secondary" href="#/request-access">Request member access</a></div></section>';
   }
 
   // Other lab modules (homes.js) add their views here before the first render.

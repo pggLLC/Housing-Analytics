@@ -66,7 +66,7 @@
     el.innerHTML = '<p class="ma-kicker member-tag-row">' + TAG + '</p><h2 id="' + esc(o.id) + '">' + esc(o.title) + '</h2>' +
       '<p>' + esc(o.what) + '</p><ul>' + o.gets.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>' +
       '<div class="actions"><a class="button-link" data-member-signin href="' + esc(to) + '">Member sign in</a>' +
-      '<a class="button-link secondary" href="mailto:info@cohoanalytics.com?subject=Member%20access">Ask about member access</a></div>';
+      '<a class="button-link secondary" href="index.html#/request-access">Request member access</a></div>';
     return el;
   }
 

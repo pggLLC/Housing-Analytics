@@ -23,13 +23,17 @@
   ];
   var ICON = { map: 'map', file: 'report', sheet: 'sheet', pin: 'place' };
 
+  function tiles() {
+    return '<ul class="ma-tiles">' + OFFER.map(function (o) {
+      return '<li><span class="ma-icon">' + global.LabIcon.svg(ICON[o[0]]) + '</span><h3>' + esc(o[1]) + '</h3><p>' + esc(o[2]) + '</p></li>';
+    }).join('') + '</ul>';
+  }
+
   function panel() {
     return '<section class="ma-panel" aria-labelledby="ma-h"><div class="ma-head"><p class="ma-kicker">For developers and housing teams</p>' +
       '<h2 id="ma-h">Member access: the tools behind a deal</h2>' +
       '<p>The public pages show need and market for any place. Members get the site-level work that goes into an application.</p></div>' +
-      '<ul class="ma-tiles">' + OFFER.map(function (o) {
-        return '<li><span class="ma-icon">' + global.LabIcon.svg(ICON[o[0]]) + '</span><h3>' + esc(o[1]) + '</h3><p>' + esc(o[2]) + '</p></li>';
-      }).join('') + '</ul>' +
+      tiles() +
       '<div class="ma-cta"><a class="button-link" href="' + ROUTE + '">Request a quote</a>' +
       '<a class="button-link secondary" href="#/members">See member tools</a>' +
       '<p class="note">Tell us your sites and timeline. We reply with a scope and quote. Seats and project work are quoted per team.</p></div></section>';
@@ -174,7 +178,16 @@
       kind: 'tool', crumbs: [{ label: 'Home', href: '#/' }, { label: 'Member tools', href: '#/members' }, { label: 'Request a quote' }],
       title: 'Request a quote for member access',
       answer: 'Tell us your sites, what you need and when. We reply with a scope, a schedule and a quote for your team.'
-    }) + '<div class="rq-wrap">' + form(p) + '<div class="rq-out"></div></div>';
+    }) +
+      // What the request is for, on the page itself (paul, 29 Nov 2026: "build the request page"): the member tools,
+      // how pricing works, and that the free pages stay free. No price: quotes are per team, after the request.
+      '<section class="ma-panel rq-offer" aria-labelledby="rq-offer-h"><div class="ma-head"><p class="ma-kicker">What members get</p>' +
+      '<h2 id="rq-offer-h">The site-level work behind an application</h2></div>' + tiles() +
+      '<ul class="rq-terms"><li><b>Pricing:</b> quoted per team after we read your request. Seats and project work are priced separately.</li>' +
+      '<li><b>Free stays free:</b> every town and county page, the Deal Calculator and the market check need no sign-in.</li>' +
+      '<li><b>Conflicts:</b> we check every request for conflicts of interest before we reply.</li></ul></section>' +
+      '<h2 class="rq-form-h">Your request</h2>' +
+      '<div class="rq-wrap">' + form(p) + '<div class="rq-out"></div></div>';
   }
 
   // The shell's submit handler stops every form from leaving the page; this one then reads the quote form.
