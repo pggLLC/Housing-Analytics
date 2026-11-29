@@ -129,7 +129,6 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | [`pma-justification.js`](./js__pma-justification.md) | js/pma-justification. | 6 |
 | [`pma-opportunities.js`](./js__pma-opportunities.md) | js/pma-opportunities. | 9 |
 | [`pma-parcel-zoning.js`](./js__pma-parcel-zoning.md) | js/pma-parcel-zoning. | 5 |
-| [`pma-provenance.js`](./js__pma-provenance.md) | js/pma-provenance. | 6 |
 | [`pma-schools.js`](./js__pma-schools.md) | js/pma-schools. | 6 |
 | [`pma-tract-picker.js`](./js__pma-tract-picker.md) | js/pma-tract-picker. | 13 |
 | [`pma-transit.js`](./js__pma-transit.md) | js/pma-transit. | 11 |
@@ -155,16 +154,6 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | [`ui-interactions.js`](./js__ui-interactions.md) | ui-interactions. | 0 |
 | [`workflow-state-api.js`](./js__workflow-state-api.md) | workflow-state-api. | 0 |
 | [`workflow-state-core.js`](./js__workflow-state-core.md) | workflow-state-core. | 11 |
-
-## `js/analytics/`
-
-| Module | Summary | Symbols |
-|---|---|---:|
-| [`analytics-charts.js`](./js__analytics__analytics-charts.md) | js/analytics/analytics-charts. | 4 |
-| [`comparison-panel.js`](./js__analytics__comparison-panel.md) | js/analytics/comparison-panel. | 1 |
-| [`filtered-export.js`](./js__analytics__filtered-export.md) | js/analytics/filtered-export. | 1 |
-| [`metric-calculator.js`](./js__analytics__metric-calculator.md) | js/analytics/metric-calculator. | 1 |
-| [`query-builder.js`](./js__analytics__query-builder.md) | js/analytics/query-builder. | 1 |
 
 ## `js/comparative-analysis/`
 
