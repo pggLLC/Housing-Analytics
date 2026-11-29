@@ -530,7 +530,8 @@
         _selected.size + ' pre-selected near ' + lat.toFixed(4) + ',' + lon.toFixed(4));
 
       return { selected: Array.from(_selected), visible: nearby.length };
-    }, function (err) {
+    }).catch(function (err) {
+      // After the step above, so a file that loads but cannot be drawn counts as a failed load too.
       if (gen === _loadGen) _load = { state: 'failed', lat: lat, lon: lon, signin: !!(err && err.signin) };
       throw err;
     });

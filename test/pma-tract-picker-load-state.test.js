@@ -31,6 +31,7 @@ global.fetch = (url) => {
   const tracts = /tract_boundaries_co\.geojson/.test(url);
   if (tracts && mode === '401') return Promise.resolve({ ok: false, status: 401, headers: { get: () => 'text/html' } });
   if (tracts && mode === 'html') return Promise.resolve({ ok: true, status: 200, headers: { get: () => 'text/html; charset=utf-8' }, json: () => Promise.reject(new SyntaxError('<')) });
+  if (tracts && mode === 'bad') return Promise.resolve({ ok: true, status: 200, headers: { get: () => 'application/json' }, json: () => Promise.resolve({ features: {} }) });
   if (tracts && mode === '503') return Promise.resolve({ ok: false, status: 503, headers: { get: () => '' } });
   if (tracts && mode === 'hold') return new Promise((resolve) => { hold = () => resolve(okRes(url)); });
   return Promise.resolve(okRes(url));
@@ -139,14 +140,21 @@ async function bannerFor(codes) {
   mode = '503';
   await assert.rejects(P.init(map, FRUITA.lat, FRUITA.lon));
   assert.deepEqual(P.loadState(), { state: 'failed', lat: FRUITA.lat, lon: FRUITA.lon, signin: false });
+  // a file that loads but cannot be drawn is a failed load too, not one still loading
+  mode = 'bad';
+  await assert.rejects(P.init(map, FRUITA.lat, FRUITA.lon));
+  assert.deepEqual(P.loadState(), { state: 'failed', lat: FRUITA.lat, lon: FRUITA.lon, signin: false });
+  delete require.cache[require.resolve(path.join(ROOT, 'js/pma-tract-picker.js'))];
+  require(path.join(ROOT, 'js/pma-tract-picker.js'));
+  const P2 = global.PMATractPicker;
   mode = 'ok';
-  await P.init(map, FRUITA.lat, FRUITA.lon);
-  assert.equal(P.loadState().state, 'ready');
-  assert(P.getCount() > 0, 'a second load at the same site fills the picker');
+  await P2.init(map, FRUITA.lat, FRUITA.lon);
+  assert.equal(P2.loadState().state, 'ready');
+  assert(P2.getCount() > 0, 'a second load at the same site fills the picker');
 
   // (d) loading, and (e) a late answer for an earlier site is ignored
-  P.clear(map);
-  assert.deepEqual(P.loadState(), { state: 'idle' }, 'clear() resets the state');
+  P2.clear(map);
+  assert.deepEqual(P2.loadState(), { state: 'idle' }, 'clear() resets the state');
   // The boundaries are cached after the first good load, so drop the cache by reloading the module.
   delete require.cache[require.resolve(path.join(ROOT, 'js/pma-tract-picker.js'))];
   require(path.join(ROOT, 'js/pma-tract-picker.js'));
