@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T18:38:09.981Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T18:41:22.280Z. Do not edit by hand.
 
 ---
 
@@ -91,7 +91,7 @@
 | `sunday-digest.html` | Sunday Digest | COHO Analytics | 4.2 KB |
 | `terms-of-use.html` | Terms of Use | COHO Analytics | 8.9 KB |
 | `where-housing-money-goes.html` | Where Colorado's Housing Money Goes | COHO Analytics | 3.4 KB |
-| `working-paper.html` | Instrumenting Housing Need | COHO Analytics | 77.3 KB |
+| `working-paper.html` | Instrumenting Housing Need | COHO Analytics | 77.2 KB |
 
 ---
 
@@ -327,10 +327,10 @@
 | `data/discovery-reports/latest.json` | 299.3 KB | ✅ | — |
 | `data/entitled-land/findings.json` | 2.1 KB | ✅ | — |
 | `data/environmental/epa-superfund-co.json` | 333.4 KB | ✅ | — |
-| `data/fixtures/fruita-commons-broad-income.scenario.json` | 5.1 KB | ✅ | — |
-| `data/fixtures/fruita-commons-compact.scenario.json` | 5.0 KB | ✅ | — |
-| `data/fixtures/fruita-commons-family.scenario.json` | 4.9 KB | ✅ | — |
-| `data/fixtures/fruita-commons.scenario.json` | 4.8 KB | ✅ | — |
+| `data/fixtures/example-for-sale-broad-income.scenario.json` | 7.0 KB | ✅ | — |
+| `data/fixtures/example-for-sale-compact.scenario.json` | 6.6 KB | ✅ | — |
+| `data/fixtures/example-for-sale-family.scenario.json` | 6.6 KB | ✅ | — |
+| `data/fixtures/example-for-sale.scenario.json` | 6.5 KB | ✅ | — |
 | `data/fred-data.json` | 1.25 MB | ✅ | — |
 | `data/glossary.json` | 84.1 KB | ✅ | — |
 | `data/hmda/co-county-aggregates.json` | 274.3 KB | ✅ | — |
@@ -2253,7 +2253,7 @@
 | `test/econ-dash-co-unemployment.test.js` | 1021 B |
 | `test/econ-dash-series-labels.test.js` | 975 B |
 | `test/econ-dash-yoy-change.test.js` | 5.1 KB |
-| `test/effective-demand.test.js` | 6.8 KB |
+| `test/effective-demand.test.js` | 6.9 KB |
 | `test/election-figures.test.mjs` | 2.8 KB |
 | `test/energy-retrofit-funding.test.js` | 5.7 KB |
 | `test/entitled-land-findings.test.mjs` | 2.0 KB |
@@ -2298,7 +2298,7 @@
 | `test/fixtures/predictor-policy.cjs` | 1.5 KB |
 | `test/fixtures/workflow-cancelled-runs.json` | 2.5 KB |
 | `test/for-sale-example-label.test.js` | 2.1 KB |
-| `test/for-sale-study-follows-jurisdiction.test.mjs` | 34.7 KB |
+| `test/for-sale-study-follows-jurisdiction.test.mjs` | 34.8 KB |
 | `test/forecast-error-band.test.js` | 9.8 KB |
 | `test/foreclosure-performance.test.js` | 6.8 KB |
 | `test/forest-service-leases-brief.test.mjs` | 8.2 KB |
@@ -2495,7 +2495,7 @@
 | `test/market-geography-binding.test.mjs` | 17.9 KB |
 | `test/market-jurisdiction-clears.test.js` | 22.2 KB |
 | `test/market-site-point-persisted.test.js` | 11.7 KB |
-| `test/market-study-page.test.js` | 25.3 KB |
+| `test/market-study-page.test.js` | 26.5 KB |
 | `test/market-study-report.test.js` | 30.6 KB |
 | `test/market-types.test.mjs` | 10.9 KB |
 | `test/mcm-palette.test.js` | 1.2 KB |

@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-11-29T18:38:49.686Z",
+    "generated_at": "2026-11-29T18:41:53.659Z",
     "root": "data/",
     "file_count": 2002,
-    "total_size_bytes": 232553905,
+    "total_size_bytes": 232560875,
     "kinds": {
       "json": 1953,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-11-29T18:38:45.177Z",
+      "mtime": "2026-11-29T18:41:50.384Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6727,10 +6727,10 @@
       "geometry_type": "Polygon"
     },
     {
-      "path": "fixtures/fruita-commons-broad-income.scenario.json",
+      "path": "fixtures/example-for-sale-broad-income.scenario.json",
       "kind": "json",
-      "size_bytes": 5273,
-      "mtime": "2026-10-20T14:15:42.007Z",
+      "size_bytes": 7118,
+      "mtime": "2026-11-29T18:40:20.909Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -6758,10 +6758,10 @@
       ]
     },
     {
-      "path": "fixtures/fruita-commons-compact.scenario.json",
+      "path": "fixtures/example-for-sale-compact.scenario.json",
       "kind": "json",
-      "size_bytes": 5071,
-      "mtime": "2026-10-20T14:15:42.008Z",
+      "size_bytes": 6784,
+      "mtime": "2026-11-29T18:40:20.909Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -6789,10 +6789,10 @@
       ]
     },
     {
-      "path": "fixtures/fruita-commons-family.scenario.json",
+      "path": "fixtures/example-for-sale-family.scenario.json",
       "kind": "json",
-      "size_bytes": 5063,
-      "mtime": "2026-10-20T14:15:42.008Z",
+      "size_bytes": 6776,
+      "mtime": "2026-11-29T18:40:20.909Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -6820,10 +6820,10 @@
       ]
     },
     {
-      "path": "fixtures/fruita-commons.scenario.json",
+      "path": "fixtures/example-for-sale.scenario.json",
       "kind": "json",
-      "size_bytes": 4947,
-      "mtime": "2026-10-20T14:15:42.008Z",
+      "size_bytes": 6644,
+      "mtime": "2026-11-29T18:40:20.909Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -39265,8 +39265,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16183,
-      "mtime": "2026-11-29T18:38:47.236Z",
+      "size_bytes": 16185,
+      "mtime": "2026-11-29T18:41:52.050Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39290,7 +39290,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6274,
-      "mtime": "2026-11-29T18:38:46.800Z",
+      "mtime": "2026-11-29T18:41:51.670Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",

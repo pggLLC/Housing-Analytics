@@ -1,10 +1,10 @@
 {
-  "generated": "2026-11-29T18:38:52.890329Z",
+  "generated": "2026-11-29T18:41:56.557816Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1012806
+      "bytes": 1012814
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -1181,25 +1181,25 @@
       "placeholder": false,
       "bytes": 2118
     },
-    "data/fixtures/fruita-commons-broad-income.scenario.json": {
+    "data/fixtures/example-for-sale-broad-income.scenario.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5273
+      "bytes": 7118
     },
-    "data/fixtures/fruita-commons-compact.scenario.json": {
+    "data/fixtures/example-for-sale-compact.scenario.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5071
+      "bytes": 6784
     },
-    "data/fixtures/fruita-commons-family.scenario.json": {
+    "data/fixtures/example-for-sale-family.scenario.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5063
+      "bytes": 6776
     },
-    "data/fixtures/fruita-commons.scenario.json": {
+    "data/fixtures/example-for-sale.scenario.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 4947
+      "bytes": 6644
     },
     "data/fred-data.json": {
       "featureCount": 0,
@@ -9144,7 +9144,7 @@
     "data/paper/figures.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 16183
+      "bytes": 16185
     },
     "data/paper/model-parameters.json": {
       "featureCount": 0,
