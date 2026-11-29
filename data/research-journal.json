@@ -511,6 +511,120 @@
    "open_questions": [
     "Whether any of the remaining provisions ride on a 2027 tax bill."
    ]
+  },
+  {
+   "id": "hb24-1175-rofr-rofo-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=hb24-1175-rofr-rofo-2026",
+   "title": "Colorado's local-government right of first refusal and right of first offer",
+   "last_verified": "2026-11-29",
+   "review_by": "2027-02-28",
+   "cadence": "quarterly",
+   "source_url": "https://leg.colorado.gov/bills/HB24-1175",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "Re-read the signed session law; a web search found no 2025 or 2026 bill that amends sections 29-4-1201 to 29-4-1208.",
+     "source": "Colorado General Assembly, 2024 Session Laws chapter 286",
+     "link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/sl/2024a_sl_286.pdf",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2024-05-30",
+     "kind": "new",
+     "text": "The Governor approved HB24-1175, giving cities, towns and counties a right of first refusal on covenant-restricted rentals of 5 or more units and a right of first offer on other rentals of 15 to 100 units. It took effect August 7, 2024.",
+     "quote": "THE LOCAL GOVERNMENT FOR THE JURISDICTION IN WHICH A QUALIFYING PROPERTY IS LOCATED HAS A RIGHT OF FIRST REFUSAL TO PURCHASE THE QUALIFYING PROPERTY WITH A MATCHED OFFER.",
+     "source": "2024 Session Laws chapter 286, section 29-4-1202(2)(a)",
+     "link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/sl/2024a_sl_286.pdf",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado cities, towns and counties",
+     "role": "Hold the rights and decide whether to preserve or waive them within 14 days of notice."
+    },
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Receives the seller's notices before a covenant-restricted property's last affordability restriction expires.",
+     "link": "https://www.chfainfo.com/"
+    },
+    {
+     "name": "Colorado General Assembly",
+     "role": "Would have to pass a bill to change the rights.",
+     "link": "https://leg.colorado.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "A 2027 bill amending sections 29-4-1201 to 29-4-1208",
+     "status": "None found as of November 29, 2026; the 2027 session opens in January.",
+     "link": "https://leg.colorado.gov/bills/HB24-1175",
+     "link_text": "HB24-1175 bill page"
+    },
+    {
+     "what": "Local governments that use the right",
+     "status": "COHO has not verified a Colorado purchase made under it.",
+     "link": "https://cl.cobar.org/features/new-law-gives-local-governments-rights-to-purchase-multifamily-rental-properties/",
+     "link_text": "Colorado Lawyer overview"
+    }
+   ],
+   "open_questions": [
+    "Which Colorado local governments have used either right, and on what properties."
+   ]
+  },
+  {
+   "id": "minneapolis-fed-hpop-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=minneapolis-fed-hpop-2026",
+   "title": "New person-based homeownership measure (HPOP)",
+   "last_verified": "2026-11-29",
+   "review_by": "2027-02-28",
+   "cadence": "quarterly",
+   "source_url": "https://www.minneapolisfed.org/community-development-and-engagement/data-and-resources/homeowners-to-population-data",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "The data page still offers estimates for 2006 through 2024; no 2025 update yet.",
+     "source": "Federal Reserve Bank of Minneapolis",
+     "link": "https://www.minneapolisfed.org/community-development-and-engagement/data-and-resources/homeowners-to-population-data",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-07-15",
+     "kind": "new",
+     "text": "The Minneapolis Fed published the homeowners-to-population ratio, a person-based measure that counts the share of adults who own their home.",
+     "quote": "The HPOP answers the question: What share of the adult population owns their home?",
+     "source": "Federal Reserve Bank of Minneapolis, HPOP data page",
+     "link": "https://www.minneapolisfed.org/community-development-and-engagement/data-and-resources/homeowners-to-population-data",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "Federal Reserve Bank of Minneapolis",
+     "role": "Publishes HPOP estimates by state and demographic group.",
+     "link": "https://www.minneapolisfed.org/"
+    },
+    {
+     "name": "U.S. Census Bureau",
+     "role": "Publishes the American Community Survey microdata HPOP is built from.",
+     "link": "https://www.census.gov/programs-surveys/acs"
+    }
+   ],
+   "watch": [
+    {
+     "what": "HPOP estimates for 2025",
+     "status": "Would follow the 2025 ACS one-year microdata.",
+     "link": "https://www.minneapolisfed.org/community-development-and-engagement/data-and-resources/homeowners-to-population-data",
+     "link_text": "HPOP data page"
+    }
+   ],
+   "open_questions": [
+    "What Colorado's HPOP is, and how far it sits below the state's owner-occupancy rate."
+   ]
   }
  ]
 }
