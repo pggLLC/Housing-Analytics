@@ -490,8 +490,12 @@
         return '<section id="g-' + esc(s.id) + '" tabindex="-1"' + (s.lang ? ' lang="' + esc(s.lang) + '"' : '') + '><h2>' + esc(s.title) + '</h2>' + toEn + (ins[s.id] ? ins[s.id](folded(s, conf), params) : folded(s, conf)) +
           (s.liveFilled && !ins[s.id] ? '<p class="callout live-filled"><a href="' + esc(g.live) + '">More figures for this part in the full guide</a>.</p>' : '') + '</section>';
       }).join('') +
+      // The research journal (HA js/components/research-journal.js, data/research-journal.json): what has changed
+      // since the guide was written, who is involved, where to look next. Hidden unless the catalog entry has a record.
+      (ce ? '<section id="g-journal" class="guide-journal" data-journal-id="' + esc(ce.id) + '" data-journal-manual hidden></section>' : '') +
       T.next('Next', conf.next) +
       '</article></div>';
+    if (ce) setTimeout(journal, 0);
     // A section named in the hash (from the contents list) is scrolled to after the page draws.
     var at = params.get('at');
     // A wide table scrolls sideways inside its box; the box takes keyboard focus so it can be scrolled without a mouse,
@@ -534,6 +538,29 @@
   // One read of the two files for every page that asks; a page that asks while the read is under way gets the
   // same answer when it comes (a guide opened, then Financials before the files arrive).
   var HELP = { files: null, waiting: null };
+  // Draws the journal into the guide's #g-journal with the live page's own module, read from the pinned site.
+  var JOURNAL = { state: '' };
+  function journal() {
+    var node = document.getElementById('g-journal');
+    if (!node) return;
+    var V = global.LAB_VENDOR || '';
+    var draw = function () {
+      global.ResearchJournal.mount(node, { fetch: function (u) { return fetch(V + u); } });
+    };
+    if (global.ResearchJournal) return draw();
+    if (JOURNAL.state === 'loading') { (JOURNAL.waiting = JOURNAL.waiting || []).push(journal); return; }
+    if (JOURNAL.state === 'failed') return;
+    JOURNAL.state = 'loading';
+    var el = document.createElement('script');
+    el.src = V + 'js/components/research-journal.js';
+    el.onload = function () {
+      JOURNAL.state = global.ResearchJournal ? 'ready' : 'failed';
+      if (global.ResearchJournal) { journal(); (JOURNAL.waiting || []).splice(0).forEach(function (f) { f(); }); }
+    };
+    el.onerror = function () { JOURNAL.state = 'failed'; };
+    document.body.appendChild(el);
+  }
+
   function helpFiles(then) {
     if (HELP.files) return then(HELP.files);
     if (HELP.waiting) { HELP.waiting.push(then); return; }

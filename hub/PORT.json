@@ -21,12 +21,12 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "e1dc839d76e8f4a29b2eeb1a95294bf5fd22726c",
+  "commit": "8a96fe5bda637966914884d1a3986cf7323cea5b",
   "dirty": false
  },
  "files": {
-  "data-hub.html": "cd5daf85bf43c0353803f0b464beca877488681b048b91d9ef284df66fe25276",
-  "deal-hub.html": "bba464a866199179dd1052388bb07c513b93314b29171a5cde00501002540ad3",
+  "data-hub.html": "e0bd5e949922cce81d5e227555e06928b56a900759ca89c69e973ab850ba848e",
+  "deal-hub.html": "bad8add0aac734754d799af29e8d374c71104aa56ae0875be535bf263d53a024",
   "hub/access.js": "01a6639c7f1e9bf92e583f33ea50d95bdc69d81695afe34772966e77de3035b7",
   "hub/attract-housing.css": "28bcd998512f3ce04d0a3e094e614dbfa727e9266f6765bdef65484515887161",
   "hub/attract-housing.js": "eb9f85d22889e47b69a01e9664ed943777817b47a54a59cd0acd10b89571aec1",
@@ -74,7 +74,7 @@
   "hub/finder.js": "c4a9e153655fd2b5c1b42210b54f1c1cccd04598038dd89a1c9608a06a556335",
   "hub/geocode.js": "5615576798dbf832fe8cd0acc5122bd42a71f515a5ae47a444240df7e97558ac",
   "hub/guide-extract.js": "785e4f6de491110d8cd776c734bd2068cd9e39a0a3883043261bc7c16e422c82",
-  "hub/guide.js": "e07e9cea8d74337bf0990b7930586fbe4d9a1d33cf9030809dee550723f11541",
+  "hub/guide.js": "66d21eb2df5167d07e782ec0769f305644ba3751765f19b100828fa9fd153222",
   "hub/hna-dola.js": "fbd5032131872fdd0b9ba6bd5b3015ee19dd6756abdd48caaa7143048f64cdc7",
   "hub/hna.js": "6c93e23096c02b3db9dc1ae15791d3146ddf528e34d662f871c7dda578ff3aad",
   "hub/home.css": "95390929038ed3f235c38435b574b5825e1fd1949dd8c5ddebce899a755a0bda",
@@ -118,7 +118,7 @@
   "hub/rent-income.css": "2f703dc314e61cf4783e1f2d5e9acdbae2cf0c7f9cad28149d81b8dbe44f267a",
   "hub/rent-income.js": "ad5c5ad8a1d8c64848fd92096ab91cfd249a21b377e5da03b54dcccca4f4d63d",
   "hub/report.js": "8592e92722550a739e3278371821c832d56896c7fadb99335793b9f58a60d8fb",
-  "hub/route-catalog.json": "3b4717121c01ca028cdc5d58ecb6f9c186b8157aa6e8c471ca8224c985540622",
+  "hub/route-catalog.json": "0742159e5f3fbe8d7e31294415baab5859cb90136436f09863175341cd34fcbf",
   "hub/sale-deal.js": "29b6a8f36f294b1ced8cbb6400b4366aaec8d1b27bb82aeb28ce310d38bcb34d",
   "hub/shell.css": "68112d32ac716b3f0544619b2ee30349fd8fe91760edc7146ab826db736118c3",
   "hub/shell.js": "2fc80651bd6cde612f3136af9b015425d981be6611e1294f219f7e4da0c8a548",
@@ -139,10 +139,10 @@
   "hub/viz.js": "2d8148ba65f8c4a47b1a26e2d0273ce41226f8ffe4b0641e459f621ea6212332",
   "hub/walk-bike.css": "3585a8a901f75a73a5ca304ab3a90d6b78562dac77471efd0e7ecd4d06ead2ea",
   "hub/walk-bike.js": "df4c43fcc0a19d745252bfa395761618e1c5d6d5a1ebd06fac397b844283c40e",
-  "index.html": "3677bbee0e7977d575f1ec5193f8383d65cda05e508a1a651f1274c87c7dc8e3",
-  "opportunities-hub.html": "b2478a154a23b6e2408f2232f74b5622dc70706a8c5137c6e604f0b81d1b9d96",
-  "places-hub.html": "cbde61d6a5a65066d6864ee214dad9da1f994234324b168071d0ad6f1cafafe3",
-  "policy-hub.html": "45c36216f5a5c4e3f66fe9a275a3559e730fd69e9784ae1a953d3cd7a48f4bfe"
+  "index.html": "b26262b1a16b3140e92441c0367dc304d3026431df52aa8b536c017fe6d3159f",
+  "opportunities-hub.html": "0f308e5d866b65e1a87433bbd66941a69ee84d44a0a29984cf48c61565a55ac3",
+  "places-hub.html": "397f06f637f1b2162ec65207b6446be1b5e8c920b6b059cc10cf30fa88bded7a",
+  "policy-hub.html": "0eedf97162e8616f37a2fe1e904d5b627bbe08ae0ed27e3929affe6cd4702f85"
  },
  "engines": {
   "js/deal-calculator-math.js": "305fc93936feecf0756732ccf52046adfc2af113ab232abe4769b7ff83701612",
@@ -196,6 +196,7 @@
   "js/fred-commodities.js": "d1c9dfc423de4bcbc2c3028f7f8f2be2b8f5dd4765f78016fd03eefc6442e145",
   "js/components/equity-pricing.js": "7d8ba1c5c408b51949f6605dfa0cfb8a09f4c74e5d32f3518c3452a63a4240bf",
   "js/components/market-pulse.js": "46c29a2f5ede3d77b03f6b255b2cc56dee869130f61d908ddd7dead9c663d8c9",
+  "js/components/research-journal.js": "8c7f5a859cb04b4cb161c63d3895c9836214725a2e36c424411d5ca85909b317",
   "js/components/lihtc-by-year.js": "2af4c9a02163f4d4ae72264be71180b643126ca76c6f6df1b194d56ec1611299",
   "js/lihtc-project-size.js": "e721b94b612a04b6b0c606ae84f92b03b486d0d5b886e286ee96081565c9566f",
   "js/historical-trends.js": "4086bcbf04f4cacd874bfd820cc6cec597a73d79608f5ca99cdb63e0bfc6a056",
