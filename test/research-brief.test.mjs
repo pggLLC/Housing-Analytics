@@ -161,6 +161,8 @@ test('the full brief, published/verified dates, and sections are shown in readin
   assert.equal(normalize([...doc.querySelectorAll('#brief-implications p')].map((p) => p.textContent).join(' ')), normalize(feeBrief.implications));
   assert.deepEqual([...doc.querySelectorAll('#brief-content > section')].map((node) => node.id), [
     'brief-takeaway', 'brief-summary', 'brief-implications', 'brief-dataset', 'brief-limitations',
+    // The journal's mount (js/components/research-journal.js): hidden unless the brief has a journal record.
+    'brief-journal',
     'brief-sources', 'brief-related', 'brief-appendix',
   ]);
   const firstSentences = feeBrief.summary.split(/(?<=\.)\s+(?=[A-Z])/).slice(0, 2).join(' ');
