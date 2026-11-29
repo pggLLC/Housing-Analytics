@@ -144,9 +144,11 @@
       (vintage ? ' <span class="news-local-src">(' + esc(vintage) + ')</span>' : '') + ' · ' + link;
   }
   // The line's spot: filled at once when the digest is in hand, otherwise when its row comes into view.
-  function newsLocal(x) {
+  // brief: a later story about a place already described above gets only its link (paul, 29 Nov: no repeats on a page).
+  function newsLocal(x, brief) {
     var p = x.places && x.places[0];
     if (!p || !p.geoid) return '';
+    if (brief) return '<p class="news-local"><a href="#/place/' + esc(encodeURIComponent(p.geoid)) + '">' + esc(p.name || 'This place') + ' housing needs</a></p>';
     var e = newsDigests[p.geoid], done = e && e.doc !== undefined;
     return '<p class="news-local" data-geoid="' + esc(p.geoid) + '" data-name="' + esc(p.name || '') + '" data-type="' + esc(p.type || '') + '"' +
       (done ? ' data-filled="' + (e.doc ? 'yes' : 'no-data') + '">' + newsLocalLine(e.doc, p) : '>') + '</p>';
@@ -236,10 +238,13 @@
       (checkChips.filter(Boolean).length > 1 ? '<nav class="dm-chips" aria-label="Outlet check"><p class="news-pick-label">Outlet check</p><ul>' + checkChips.join('') + '</ul></nav>' : '');
     var pick = pickRows ? '<section id="nw-pick" class="news-pick" aria-label="Narrow the headlines">' + pickRows +
       (narrowed ? '<p class="chapter-finding" role="status">' + (picked.length ? 'Showing ' + num(picked.length) + ' of ' + num(st.length) + ' headlines' : 'No headlines match') + ': ' + esc(pickedNames.join(', ')) + '. <a id="nw-all" href="' + esc(to({ np: '', nc: '' })) + '">Show all headlines</a></p>' : '') + '</section>' : '';
-    var stories = picked.map(function (x) { return { date: x.date, title: x.title, link: storyLink(x), said: storySaid(x), source: x.source, check: check(x), where: (x.places || []).map(function (p) { return p.name; }).concat(x.places && x.places.length ? [] : x.regions || []).join(', ') || 'Statewide', local: newsLocal(x) }; });
+    var stories = picked.map(function (x) { return { date: x.date, title: x.title, link: storyLink(x), said: storySaid(x), source: x.source, check: check(x), where: (x.places || []).map(function (p) { return p.name; }).concat(x.places && x.places.length ? [] : x.regions || []).join(', ') || 'Statewide', local: newsLocal(x), brief: newsLocal(x, true), geoid: x.places && x.places[0] && x.places[0].geoid }; });
     var byMonth = UI.tally(st, function (x) { return x.date && x.date.slice(0, 7); }).sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
     var outlets = UI.tally(st, function (x) { return x.source; }).length;
-    var top = stories.slice(0, 8);
+    // In the top stories, a place's figures show once; a later story about it gets only the link. The table keeps
+    // every row's line, since a sort or filter can show any row alone.
+    var seenPlace = {};
+    var top = stories.slice(0, 8).map(function (r) { var again = !!(r.geoid && seenPlace[r.geoid]); if (r.geoid) seenPlace[r.geoid] = true; return again ? Object.assign({}, r, { local: r.brief }) : r; });
     newsFillSoon();
     return T.head({
       kind: 'data', crumbs: T.trail('policy', 'Housing news'), title: 'Housing news',
