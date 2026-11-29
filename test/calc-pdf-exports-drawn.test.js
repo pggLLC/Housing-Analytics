@@ -85,7 +85,6 @@ async function inspect(page) {
 
 // Every figure the screen shows (money, percent) as it would be read off the page.
 const norm = (t) => String(t).replace(/[−–—]/g, '-').replace(/\s+/g, ' ');
-const FIG = /-?\$-?[\d,]+(?:\.\d+)?[KMB]?|\b\d+(?:\.\d+)?%/g;
 
 // The deal report: real text, every table, charts as pictures, a small file.
 function checkReport(label, r, screen) {
@@ -95,6 +94,10 @@ function checkReport(label, r, screen) {
   for (const h of screen.headings) assert.ok(text.includes(h), `${label}: section "${h}" is in the report`);
   const lower = text.toLowerCase();
   for (const t of screen.tableHeads) assert.ok(lower.includes(t.toLowerCase()), `${label}: table column "${t}" is in the report`);
+  for (const sl of screen.sliders) {
+    const at = text.indexOf(sl.name);
+    assert.ok(at !== -1 && text.slice(at, at + sl.name.length + 40).includes(sl.value), `${label}: slider "${sl.name}" is in the report with its setting ${sl.value}`);
+  }
   const missing = screen.figures.filter((f) => !text.includes(f));
   assert.ok(screen.figures.length > 100, `${label}: the screen figures were read (${screen.figures.length})`);
   assert.ok(missing.length <= Math.ceil(screen.figures.length * 0.03),
@@ -109,7 +112,7 @@ function checkReport(label, r, screen) {
   assert.ok(/Open this deal in the Deal Calculator/.test(text), `${label}: the cover links back to the deal`);
   assert.ok(/Page 1 of \d+/.test(text), `${label}: pages are numbered`);
   if (process.env.DEBUG_PDF) console.log('missing:', missing.join(' | '));
-  console.log(`  ok  ${label}: ${r.pages.length} pages of text, ${imgs.length} charts drawn, ${screen.figures.length - missing.length}/${screen.figures.length} screen figures, ${(r.bytes / 1048576).toFixed(2)} MB of pictures`);
+  console.log(`  ok  ${label}: ${r.pages.length} pages of text, ${imgs.length} charts drawn, ${screen.figures.length - missing.length}/${screen.figures.length} screen figures, ${screen.sliders.length} slider settings, ${(r.bytes / 1048576).toFixed(2)} MB of pictures`);
 }
 
 // The screenshot PDF, kept as the fallback if the report cannot be built.
@@ -158,6 +161,9 @@ function checkScreenshot(label, r, expectPt) {
     await page.selectOption('#dc-county-select', county);
     await page.waitForTimeout(2500);
 
+    // Open the folded sections that hold sliders (stress test, waterfall), as a person checking them would.
+    await page.evaluate(() => document.querySelectorAll('main details').forEach((d) => { if (d.querySelector('input[type=range]')) d.open = true; }));
+    await page.waitForTimeout(800);
     // What the screen shows, read the way the report cleans text for a PDF font.
     const screen = await page.evaluate(() => {
       const clean = window.DealReportPdf.clean;
@@ -169,9 +175,15 @@ function checkScreenshot(label, r, expectPt) {
       const figures = Array.from(new Set((clean(main.innerText).replace(/[−]/g, '-').match(/-?\$-?[\d,]+(?:\.\d+)?[KMB]?|\b\d+(?:\.\d+)?%/g) || [])));
       const charts = Array.from(main.querySelectorAll('canvas')).filter(seen).length
         + Array.from(main.querySelectorAll('svg')).filter((v) => { const r = v.getBoundingClientRect(); return seen(v) && r.width >= 120 && r.height >= 60; }).length;
-      return { headings, tableHeads, figures, charts };
+      // Every visible slider, by its label as shown ("LIHTC equity price stress: $0.82/credit").
+      const sliders = Array.from(main.querySelectorAll('input[type=range]')).filter(seen).map((r) => {
+        const l = (r.labels && r.labels[0]) || r.closest('label');
+        const v = l && (l.querySelector('strong[id$="-label"]') || l.querySelector('strong'));
+        return l && v ? { name: clean(l.innerText).split(':')[0].replace(/\s+/g, ' ').trim(), value: clean(v.innerText).trim() } : null;
+      }).filter(Boolean);
+      return { headings, tableHeads, figures, charts, sliders };
     });
-    assert.ok(screen.headings.length >= 3 && screen.tableHeads.length >= 10 && screen.charts >= 1, `the screen was read (${JSON.stringify({ h: screen.headings.length, t: screen.tableHeads.length, c: screen.charts })})`);
+    assert.ok(screen.headings.length >= 3 && screen.tableHeads.length >= 10 && screen.charts >= 1 && screen.sliders.length >= 3, `the screen was read (${JSON.stringify({ h: screen.headings.length, t: screen.tableHeads.length, c: screen.charts, s: screen.sliders.length })})`);
 
     // "Export PDF" (results panel) and "Download PDF" (share bar) both make the deal report.
     await page.evaluate(() => { window.__pdfs.length = 0; });

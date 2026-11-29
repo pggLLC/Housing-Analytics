@@ -107,8 +107,8 @@
     return out;
   }
   function controlLabel(el) {
-    var id = el.id, lab = null;
-    if (id) { try { lab = el.ownerDocument.querySelector('label[for="' + id.replace(/"/g, '\\"') + '"]'); } catch (_) { lab = null; } }
+    var lab = null;
+    if (el.labels && el.labels.length) lab = el.labels[0];
     if (!lab) lab = el.closest('label');
     var text = lab ? oneLine(ownText(lab)) : '';
     // The control's own name is often the fuller one ("1br units at 20% AMI" beside "1br units").
@@ -206,6 +206,15 @@
         return;
       }
       if (CONTROL.test(tag)) {
+        if (tag === 'INPUT' && (el.getAttribute('type') || '').toLowerCase() === 'range') {
+          // A slider: its label shows the setting as the page formats it
+          // ("LIHTC equity price stress: $0.82/credit"); print that line.
+          var rl = (el.labels && el.labels[0]) || el.closest('label');
+          var rt = rl ? oneLine(ownText(rl)).replace(/\s+([/%])/g, '$1') : '';
+          if (rt && /\d/.test(rt)) { flushPairs(); text(rt); }
+          else { if (!pairs) pairs = []; pairs.push([rt || controlLabel(el) || 'Setting', oneLine(String(el.value))]); }
+          return;
+        }
         var v = controlValue(el);
         if (v == null) return;
         var l = controlLabel(el);
