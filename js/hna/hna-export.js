@@ -227,9 +227,16 @@
     if (!el) return '';
     // Glossary terms carry their definition in a hidden pop-up inside the
     // element (js/glossary.js). textContent would paste it into the sentence.
+    return _textNoPopups(el);
+  }
+
+  // An element's text without the glossary pop-ups inside it. Card labels, sub-notes and source lines carry them
+  // too: the PDF's home value card read "Zillow ZHVIZillow Home Value IndexZillow's estimate of ..." (29 Nov).
+  function _textNoPopups(el) {
+    if (!el) return '';
     var clone = el.cloneNode(true);
     Array.prototype.forEach.call(clone.querySelectorAll('.gl-tooltip-popup'), function (n) { n.remove(); });
-    return clone.textContent.replace(/\s+/g, ' ').trim();
+    return String(clone.textContent || '').replace(/\s+/g, ' ').trim();
   }
 
   function _slugifyFilenamePart(value) {
@@ -355,7 +362,7 @@
     var el = document.getElementById(id);
     var card = el && el.closest ? el.closest('.stat') : null;
     var k = card ? card.querySelector('.k') : null;
-    var text = k ? _stripInfoGlyphs(k.textContent) : '';
+    var text = k ? _stripInfoGlyphs(_textNoPopups(k)) : '';
     return text || fallback;
   }
 
@@ -364,7 +371,7 @@
     var el = document.getElementById(id);
     var card = el && el.closest ? el.closest('.stat') : null;
     var s = card ? card.querySelector('.s') : null;
-    return s ? s.textContent.replace(/\s+/g, ' ').trim() : '';
+    return _textNoPopups(s);
   }
 
   /* What the downloads do not carry. The page has about 60 sections; the
@@ -515,7 +522,7 @@
    * (round-three review, 2026-11-10). */
   function _srcOf(id, fallback) {
     var el = document.getElementById(id);
-    var t = el ? String(el.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    var t = _textNoPopups(el);
     return t && t !== '\u2014' ? t : fallback;
   }
 
@@ -1273,6 +1280,8 @@
             anim: c.options.animation,
             dpr:  c.options.devicePixelRatio,
           });
+          // Same as drawChart below: a pending animation would put off the resize and redraw.
+          if (typeof c.stop === 'function') c.stop();
           c.options.animation = false;
           c.options.devicePixelRatio = TARGET_DPR;
           c.resize();
@@ -1281,7 +1290,8 @@
       });
       // Give the browser one paint cycle to commit the re-render before
       // html2canvas reads the canvases.
-      await new Promise(function (r) { requestAnimationFrame(function () { setTimeout(r, 50); }); });
+      // A held-back animation frame must not stall the download, so a timer stands in after 500 ms.
+      await new Promise(function (r) { requestAnimationFrame(function () { setTimeout(r, 50); }); setTimeout(r, 500); });
 
       var canvas;
       try {
@@ -1755,6 +1765,12 @@
           if (chartInst) {
             savedDpr = chartInst.options.devicePixelRatio;
             savedAnim = chartInst.options.animation;
+            // Finish any animation still waiting to run. While one is pending, Chart.js puts off resize() and
+            // update() until the next animation frame, and a browser may hold those frames back (a tab in the
+            // background, or the place page's report frame that sits out of sight). The chart was then grabbed
+            // before it was ever drawn, so the PDF carried blank charts (paul, 29 Nov). stop() ends the pending
+            // animation, so the resize and redraw below happen at once.
+            if (typeof chartInst.stop === 'function') chartInst.stop();
             chartInst.options.devicePixelRatio = 3;
             chartInst.options.animation = false;
             chartInst.resize();

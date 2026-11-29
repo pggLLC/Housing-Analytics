@@ -1,10 +1,10 @@
 {
-  "generated_from_commit": "adec12659",
+  "generated_from_commit": "a58838e4f",
   "repo": {
     "ref": "origin/main",
     "first_commit": "2026-02-20",
     "last_commit": "2026-11-28",
-    "total_commits": 10313,
+    "total_commits": 10315,
     "partial_month": "2026-11",
     "commits_by_month": [
       {
@@ -54,8 +54,8 @@
       },
       {
         "month": "2026-11",
-        "commits": 1196,
-        "pct_of_peak": 76.5
+        "commits": 1198,
+        "pct_of_peak": 76.6
       }
     ]
   },
@@ -73,7 +73,7 @@
     "cdps": 210,
     "place_pages": 484,
     "scheduled_workflows": 71,
-    "test_files": 733,
+    "test_files": 734,
     "absence_test_cases": 323,
     "absence_tests": 127,
     "lihtc_features": 926
@@ -251,7 +251,7 @@
     ]
   },
   "scope": {
-    "hand_written_lines": 528810,
+    "hand_written_lines": 528940,
     "generated_place_page_lines": 287254,
     "top_level_pages": 82,
     "html_nonblank_lines": 53284,
@@ -320,7 +320,7 @@
     }
   },
   "methods": {
-    "extracted_at_commit": "adec12659",
+    "extracted_at_commit": "a58838e4f",
     "ranking": {
       "source_file": "scripts/hna/build_ranking_index.py",
       "axis_weights": {
