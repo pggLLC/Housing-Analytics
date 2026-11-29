@@ -1,10 +1,10 @@
 {
  "meta": {
   "boundary_search_miles": 10.0,
-  "generated": "2026-11-22T13:42:15Z",
+  "generated": "2026-11-29T14:39:10Z",
   "source": "scripts/market/build_transit_zone_by_geography.py (#1937)",
   "stops_file": "data/amenities/transit_stops_statewide_co.geojson",
-  "stops_generated": "2026-11-22T13:38:38Z",
+  "stops_generated": "2026-11-29T14:35:26Z",
   "radius_miles": 2,
   "radius_source": "data/policy/thiz-map-status.json",
   "qap_tod_miles": 0.5,
@@ -48,10 +48,10 @@
    "any_full_is_exact": null,
    "half_mile_full_is_exact": null,
    "max_boundary_vertex_distance_to_confirmed_stop_miles": null,
-   "share_within_radius_confirmed": 0.0528,
-   "share_within_radius_any": 0.0528,
-   "share_within_half_mile_confirmed": 0.0047,
-   "confirmed_stops_inside": 8,
+   "share_within_radius_confirmed": 0.0706,
+   "share_within_radius_any": 0.0706,
+   "share_within_half_mile_confirmed": 0.0107,
+   "confirmed_stops_inside": 31,
    "nearest_confirmed_stop": {
     "name": "Mosca Pit Stop",
     "agency": "MVT",
@@ -327,7 +327,7 @@
   "08023": {
    "name": "Costilla County",
    "type": "county",
-   "nearest_confirmed_stop_to_boundary_miles": null,
+   "nearest_confirmed_stop_to_boundary_miles": 9.415,
    "zero_is_exact": true,
    "half_mile_zero_is_exact": true,
    "full_is_exact": null,
@@ -339,9 +339,9 @@
    "share_within_half_mile_confirmed": 0.0,
    "confirmed_stops_inside": 0,
    "nearest_confirmed_stop": {
-    "name": "Alamosa - Loaf N Jug",
-    "agency": "Bustang Outrider",
-    "distance_miles": 27.15
+    "name": "Advantage Treatment Centers",
+    "agency": "The SLV Freedom Company",
+    "distance_miles": 26.99
    },
    "samples": 1593,
    "centre": [
@@ -1738,13 +1738,13 @@
    "any_full_is_exact": null,
    "half_mile_full_is_exact": null,
    "max_boundary_vertex_distance_to_confirmed_stop_miles": null,
-   "share_within_radius_confirmed": 0.9232,
-   "share_within_radius_any": 0.9232,
-   "share_within_half_mile_confirmed": 0.1743,
-   "confirmed_stops_inside": 5,
+   "share_within_radius_confirmed": 0.9594,
+   "share_within_radius_any": 0.9594,
+   "share_within_half_mile_confirmed": 0.5219,
+   "confirmed_stops_inside": 27,
    "nearest_confirmed_stop": {
-    "name": "Alamosa - Student Union",
-    "agency": "Bustang Outrider",
+    "name": "Adams State University",
+    "agency": "The SLV Freedom Company",
     "distance_miles": 0.21
    },
    "samples": 912,

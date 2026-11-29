@@ -467,21 +467,19 @@
     }).join('') + '</ul></section>';
   }
 
-  // Owners beside renters (paul, 15 Nov). Colorado only, like the rent card above it.
+  // Owners beside renters (paul, 15 Nov). Colorado only, like the rent card above it. The bar box that repeated the
+  // card's own value and income came out (paul, 29 Nov: a repeat stays only if it adds detail); its Census note moved
+  // into the card's sentence and its sources stay in the footer.
   function ownCard(f) {
     if (!f || !fin(f.priceRatio)) return '';
-    var r = f.priceRatio, wInc = (100 / r).toFixed(1);
+    var r = f.priceRatio, gap = ownGap(f);
     return '<section class="ri-card hw-own" aria-label="Home prices against income in Colorado"><div class="ri-text"><p class="ri-kick">Colorado · Owners</p>' +
       '<h3 class="ri-h">A typical home costs ' + r.toFixed(1) + ' years of a typical income</h3>' +
-      '<p>The typical owner’s home in Colorado is valued at <strong>$' + num(f.value) + '</strong>. The typical household earns <strong>$' + num(f.income) + '</strong> a year.</p>' +
+      '<p>The typical owner’s home in Colorado is valued at <strong>$' + num(f.value) + '</strong>. The typical household earns <strong>$' + num(f.income) + '</strong> a year. Home values are what owners told the Census Bureau their home is worth, not a sale price.</p>' +
       '<div class="ri-take"><p class="ri-big">' + r.toFixed(1) + '×</p><p>income, for the typical home. Buyers also need a down payment, and the monthly cost moves with mortgage rates.</p></div>' +
-      ownGap(f) + '</div>' +
-      '<div class="ri-viz"><p class="ri-vt">Typical home value against typical household income, 2020–2024</p>' +
-      '<div class="ri-cmp-wrap" role="img" aria-label="' + esc('Colorado, 2020–2024: typical home value $' + num(f.value) + ', typical household income $' + num(f.income) + ' a year, ' + r.toFixed(1) + ' times.') + '">' +
-      '<div class="ri-cmp"><span class="ri-t">Typical home value</span><b>$' + num(f.value) + '</b><span class="ri-bar ri-rent" style="width:100%"></span></div>' +
-      '<div class="ri-cmp"><span class="ri-t">Typical household income, one year</span><b>$' + num(f.income) + '</b><span class="ri-bar ri-inc" style="width:' + wInc + '%"></span></div></div>' +
-      '<p class="ri-lnote">This compares two medians. Home values are what owners told the Census Bureau their home is worth; it is not a sale price.</p></div>' +
-      '<div class="ri-foot"><p class="metric-source">Source: <a href="' + HSRC.dp04 + '">ACS 2020–2024 5-year, DP04</a> (median value, owner-occupied homes) and <a href="' + HSRC.dp03 + '">DP03</a> (median household income), Colorado.</p>' +
+      gap + '</div>' +
+      // One source line per card: with the income gap shown, its source names DP03 too.
+      '<div class="ri-foot">' + (gap ? '' : '<p class="metric-source">Source: <a href="' + HSRC.dp04 + '">ACS 2020–2024 5-year, DP04</a> (median value, owner-occupied homes) and <a href="' + HSRC.dp03 + '">DP03</a> (median household income), Colorado.</p>') +
       '<p class="ri-more-link"><a href="#/for-sale">What each income can pay for a home, town by town →</a></p></div></section>';
   }
 
@@ -494,7 +492,7 @@
       '<li><span class="hh-tag hh-tag-owners">Buying</span> The typical home takes about <strong>$' + num(g.buy) + '</strong> a year. Renter households, the would-be first-time buyers, earn <strong>$' + num(f.incRenter) + '</strong>: <strong>$' + num(global.LabTpl.short(g.buy, f.incRenter)) + '</strong> short. Owner households earn $' + num(f.incOwner) + '.</li>' +
       (g.rent ? '<li><span class="hh-tag hh-tag-renters">Renting</span> The typical rent ($' + num(f.rentMed) + ' a month) takes about <strong>$' + num(g.rent) + '</strong> a year. Renter households earn $' + num(f.incRenter) + (global.LabTpl.short(g.rent, f.incRenter) ? ': <strong>$' + num(global.LabTpl.short(g.rent, f.incRenter)) + '</strong> short.' : ', enough.') + '</li>' : '') + '</ul>' +
       '<p class="ri-lnote">Buying at ' + (g.rate ? (g.rate * 100).toFixed(2) + '%' : 'today’s rate') + ' for 30 years (Freddie Mac, week of ' + esc(g.week || '') + '), ' + Math.round((g.down || 0.1) * 100) + '% down, with taxes, insurance and mortgage insurance, at 30% of income. Renting at 30% of income. Typical means the median. These are two prices against two incomes, not a count of homes.</p>' +
-      '<p class="metric-source">Source: <a href="' + HSRC.b25119 + '">ACS ' + esc(f.tenureYears || '2020–2024') + ' 5-year, B25119</a> (median income of renter and owner households), <a href="' + HSRC.dp04 + '">DP04</a> (median value and rent), <a href="https://www.freddiemac.com/pmms">Freddie Mac PMMS</a>, week of ' + esc(g.week || '') + '.</p></div>';
+      '<p class="metric-source">Source: <a href="' + HSRC.b25119 + '">ACS ' + esc(f.tenureYears || '2020–2024') + ' 5-year, B25119</a> (median income of renter and owner households), <a href="' + HSRC.dp04 + '">DP04</a> (median value and rent), <a href="' + HSRC.dp03 + '">DP03</a> (median household income), <a href="https://www.freddiemac.com/pmms">Freddie Mac PMMS</a>, week of ' + esc(g.week || '') + '.</p></div>';
   }
 
   // Every hub and tool, read from the menus so it never drifts from them (paul, 15 Nov: an inventory on Home).

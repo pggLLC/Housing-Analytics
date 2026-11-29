@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-11-28T16:43:30Z",
+    "generatedAt": "2026-11-29T14:39:28Z",
     "version": "1.0",
     "totalCounties": 64,
     "totalPlaces": 272,
@@ -22,9 +22,9 @@
       "source": "data/amenities/transit_stops_statewide_co.geojson",
       "selection": "scripts/lib/transit_stops.py",
       "radius_miles": 3,
-      "confirmed_stops": 12964,
+      "confirmed_stops": 12987,
       "openstreetmap_fallback_candidates": 1127,
-      "stops_content_sha256": "3fb457ac871a779d2a5bf5d59a230dd89daf1874bc020fb5059ad87ac6a36d74",
+      "stops_content_sha256": "0262ed0adafb85bcda3cd12ead2700199776f294f8ebe58b523ab2621ff81378",
       "note": "Transit part of amenity_access_score: confirmed public scheduled stops (CDOT and/or an agency feed; no private shuttles, no demand-response). A place with none within radius_miles but an OpenStreetMap-only stop there is scored on the OpenStreetMap-only stops; metrics.transit_stop_basis says which. School-bus names and school-service tags are excluded from both classes by the shared selection rule."
     },
     "recencyAugmentedAt": "2026-06-09",
@@ -52194,10 +52194,10 @@
       "gapPercentile": 72,
       "rank": 298,
       "transitZone": {
-        "share_within_radius_confirmed": 0.9232,
-        "share_within_radius_any": 0.9232,
-        "share_within_half_mile_confirmed": 0.1743,
-        "confirmed_stops_inside": 5,
+        "share_within_radius_confirmed": 0.9594,
+        "share_within_radius_any": 0.9594,
+        "share_within_half_mile_confirmed": 0.5219,
+        "confirmed_stops_inside": 27,
         "zero_is_exact": null,
         "half_mile_zero_is_exact": null,
         "full_is_exact": null,
@@ -52206,8 +52206,8 @@
         "nearest_confirmed_stop_to_boundary_miles": null,
         "max_boundary_vertex_distance_to_confirmed_stop_miles": null,
         "nearest_confirmed_stop": {
-          "name": "Alamosa - Student Union",
-          "agency": "Bustang Outrider",
+          "name": "Adams State University",
+          "agency": "The SLV Freedom Company",
           "distance_miles": 0.21
         },
         "unavailableReason": null
@@ -67233,10 +67233,10 @@
       "gapPercentile": 41.3,
       "rank": 386,
       "transitZone": {
-        "share_within_radius_confirmed": 0.0528,
-        "share_within_radius_any": 0.0528,
-        "share_within_half_mile_confirmed": 0.0047,
-        "confirmed_stops_inside": 8,
+        "share_within_radius_confirmed": 0.0706,
+        "share_within_radius_any": 0.0706,
+        "share_within_half_mile_confirmed": 0.0107,
+        "confirmed_stops_inside": 31,
         "zero_is_exact": null,
         "half_mile_zero_is_exact": null,
         "full_is_exact": null,
@@ -70989,12 +70989,12 @@
         "full_is_exact": null,
         "any_full_is_exact": null,
         "half_mile_full_is_exact": null,
-        "nearest_confirmed_stop_to_boundary_miles": null,
+        "nearest_confirmed_stop_to_boundary_miles": 9.415,
         "max_boundary_vertex_distance_to_confirmed_stop_miles": null,
         "nearest_confirmed_stop": {
-          "name": "Alamosa - Loaf N Jug",
-          "agency": "Bustang Outrider",
-          "distance_miles": 27.15
+          "name": "Advantage Treatment Centers",
+          "agency": "The SLV Freedom Company",
+          "distance_miles": 26.99
         },
         "unavailableReason": null
       }

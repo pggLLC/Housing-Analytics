@@ -748,7 +748,9 @@
         also: [{ label: 'Commuting across Colorado', href: '#/opportunity/commuting' + (isCounty ? '' : '?town=' + encodeURIComponent(geoid) + '&at=cj-town') }] });
     }
 
-    // The place against its county on six measures, each marked better, worse or similar in words.
+    // The place against its county on six measures, each marked better, worse or similar in words. The chart's own
+    // "Show the numbers" table carries the difference column; the second, always-open copy of the same rates and its
+    // repeated source line came out (paul, 29 Nov: repeat only when it adds detail).
     function versusCounty() {
       var CC = global.HNACountyComparison;
       if (!Viz || !CC || isCounty || !fips || fips === geoid) return '';
@@ -769,13 +771,10 @@
         if (t && !srcs.some(function (y) { return y[0] === t; })) srcs.push([t, u]);
       }); });
       return '<h2>How this place compares to its county</h2><p>A county average hides its own spread. These are the same rates, worked the same way, for ' + esc(placeShort) + ' and ' + esc(countyName) + '.</p>' +
-        Viz.dotPairs({ title: placeShort + ' against ' + countyName, scope: '', answer: ans, rows: rows.map(function (r) { return r.slice(0, 4); }), placeName: placeShort, placeShort: placeShort, countyName: countyName,
+        Viz.dotPairs({ title: placeShort + ' against ' + countyName, scope: '', answer: ans, rows: rows.map(function (r) { return r.slice(0, 4).concat([CC.formatDelta(r[4].delta)]); }), placeName: placeShort, placeShort: placeShort, countyName: countyName,
           note: 'Rates only: a town usually has fewer households than its county, so counts compare little. A consolidated city and county, such as Denver or Broomfield, is the same land seen twice. Differences are in percentage points. Renter share and multifamily share describe the market and are not ranked.' +
             (res.skipped.length ? ' Not compared: ' + res.skipped.map(function (k) { return k.label.charAt(0).toLowerCase() + k.label.slice(1) + ' (' + k.reason + ')'; }).join('; ') + '.' : ''),
-          source: Pl.srcLine(srcs) }) +
-        '<div class="table-scroll"><table><caption>The same rates as a table</caption><thead><tr><th scope="col">Measure</th><th scope="col">' + esc(placeShort) + '</th><th scope="col">' + esc(countyName) + '</th><th scope="col" title="Place minus county, in percentage points">Difference</th><th scope="col">Reading</th></tr></thead><tbody>' +
-        rows.map(function (r) { return '<tr><th scope="row"' + (r[4].tip ? ' title="' + esc(r[4].tip) + '"' : '') + '>' + esc(r[0]) + '</th><td>' + pct(r[1]) + '</td><td>' + pct(r[2]) + '</td><td>' + esc(CC.formatDelta(r[4].delta)) + '</td><td>' + esc(r[3]) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
-        '<p class="metric-source">' + Pl.srcLine(srcs) + '</p>';
+          source: Pl.srcLine(srcs) });
     }
 
     // Three rents on one dollar scale: HUD's 2-bedroom Fair Market Rent for the county, the median rent

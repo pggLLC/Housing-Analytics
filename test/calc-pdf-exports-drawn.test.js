@@ -140,7 +140,11 @@ function checkScreenshot(label, r, expectPt) {
     const im = imgs[0];
     coverPt += im.h;
     assert.equal(im.y, 0, `${label}: page ${i + 1} image starts at the top of the page`);
-    assert.ok(im.ink > 0.01, `${label}: page ${i + 1} is drawn, not blank (${(im.ink * 100).toFixed(1)}% ink)`);
+    // The last page may be a short strip (under an inch) of the page's bottom margin, depending on where the page height
+    // falls against a page break (it did once the member mix card joined the page, 29 Nov 2026); every other page must carry ink.
+    const tail = i === imagePages.length - 1 && im.h < 72;
+    // A sparse stretch of light input boxes can fall alone on a phone page (about 0.9% ink); a blank page draws none.
+    assert.ok(tail || im.ink > 0.005, `${label}: page ${i + 1} is drawn, not blank (${(im.ink * 100).toFixed(1)}% ink)`);
   });
   assert.ok(Math.abs(coverPt - expectPt) < 2, `${label}: the pages cover the whole capture (${coverPt.toFixed(0)} pt of ${expectPt.toFixed(0)} pt)`);
   assert.ok(r.bytes < MAX_IMAGE_BYTES, `${label}: page images total ${(r.bytes / 1048576).toFixed(1)} MB, under ${MAX_IMAGE_BYTES / 1048576} MB`);
