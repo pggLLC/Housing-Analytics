@@ -22,7 +22,7 @@ Every example below is already present in `data/hna/local-resources.json`.
 - **Examples:** Fruita Housing Authority, Grand Junction Housing Authority (GJHA), Denver Housing Authority, Aurora Housing Authority, Housing Authority of the City of Salida.
 - **Jurisdiction:** the municipality (and, by agreement, nearby areas).
 - **Strengths:** closest alignment with local land-use, entitlement, and public land; direct pipeline to municipal land contribution and fee waivers; simplest governance.
-- **Limits:** footprint and tax base are the single municipality; buyer pool and funding scale are local. *(Fruita Commons sits here — small municipal authority, which raises the capacity question in §5.)*
+- **Limits:** footprint and tax base are the single municipality; buyer pool and funding scale are local. *(Most small-town authorities sit here, which raises the capacity question in §4.)*
 
 ### Type B — County housing authority
 - **Examples:** Boulder County Housing Authority, Garfield County Housing Authority, Arapahoe County Housing Authority, Jefferson County Housing Authority.
@@ -70,12 +70,12 @@ Every example below is already present in `data/hna/local-resources.json`.
 
 ---
 
-## 4. What this means for Fruita Commons
+## 4. What this means for a small municipal authority
 
-- **Fruita Housing Authority is a Type A municipal authority** — well-aligned to Fruita land and entitlement, but small; it delivered the LIHTC rental **The Fruita Mews** as a limited partnership with a private developer (named in the Fruita jurisdiction brief), which is the normal way a small authority accesses developer capacity.
-- **The land-retention hypothesis (Model A, 99-yr ground lease) is squarely within its powers** and is where its tax-exemption and land-contribution strengths are decisive.
-- **Capacity and stewardship are the open questions**, not powers. A small municipal authority may lack in-house master-developer or perpetual resale-administration capacity. Options the tool should surface: (a) partner with a **Type C/D regional or public-developer authority** (a Grand Valley/GJHA/Mesa arrangement) for bonding and scale; (b) contract stewardship to **HRWC** or a **CLT** (Type F); (c) use an LLC/nonprofit affiliate for the LIHTC-style GP role, as Housing Catalyst / Boulder Housing Partners do.
-- **"FHA" in this project = Fruita Housing Authority**, not the Federal Housing Administration mortgage — keep them separate in every output.
+- **A Type A municipal authority** is well aligned to its own town's land and entitlement, but small. Small authorities usually reach developer capacity by partnering, for example as general partner of a tax credit limited partnership with a private developer.
+- **Public land retention (Model A, a long ground lease) sits squarely within its powers**, and is where its tax exemption and land contribution matter most.
+- **Capacity and stewardship are the open questions**, not powers. A small authority may lack in-house master-developer or long-term resale administration capacity. Options the tool should surface: (a) partner with a **Type C/D regional or public-developer authority** for bonding and scale; (b) contract stewardship to a **land trust or regional nonprofit** (Type F); (c) use an LLC or nonprofit affiliate for the general partner role, as Housing Catalyst and Boulder Housing Partners do.
+- **"FHA" can mean a local housing authority's initials** as well as the Federal Housing Administration mortgage. Keep them separate in every output.
 
 ---
 

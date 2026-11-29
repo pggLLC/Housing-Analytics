@@ -10,10 +10,10 @@ const Finance = require('../js/hna/ownership-finance.js');
 const stewardshipProviders = require('../data/policy/stewardship-providers.json');
 
 const names = [
-  'fruita-commons.scenario.json',
-  'fruita-commons-compact.scenario.json',
-  'fruita-commons-family.scenario.json',
-  'fruita-commons-broad-income.scenario.json',
+  'example-for-sale.scenario.json',
+  'example-for-sale-compact.scenario.json',
+  'example-for-sale-family.scenario.json',
+  'example-for-sale-broad-income.scenario.json',
 ];
 const docs = names.map((name) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data/fixtures', name), 'utf8')));
 const [baseline, compact, family, broad] = docs;
@@ -23,10 +23,10 @@ assert.equal(Scenario.load(JSON.stringify(baseline)).schema, 'project-scenario/v
 
 assert.equal(baseline.program.total_units.value, 50);
 assert.deepEqual(baseline.program.unit_mix.map((row) => [row.bedrooms, row.count, row.sqft_range]), [
-  [1, 4, [750, 850]], [2, 22, [950, 1100]], [3, 22, [1200, 1350]], [4, 2, [1400, 1550]],
+  [1, 6, [750, 850]], [2, 20, [950, 1100]], [3, 20, [1200, 1350]], [4, 4, [1400, 1550]],
 ]);
 assert.deepEqual(baseline.program.ami_mix.map((row) => [row.band, row.count]), [
-  [[0.70, 0.80], 10], [[0.80, 0.90], 15], [[0.90, 1.00], 15], [[1.00, 1.20], 10],
+  [[0.70, 0.80], 12], [[0.80, 0.90], 13], [[0.90, 1.00], 15], [[1.00, 1.20], 10],
 ]);
 
 function clone(value) { return JSON.parse(JSON.stringify(value)); }
@@ -47,7 +47,7 @@ rejected((doc) => { doc.partners[0].role = 'investor'; });
 rejected((doc) => { doc.partners[1].is_commitment = true; });
 rejected((doc) => { doc.partners.push(clone(doc.partners[0])); });
 rejected((doc) => { doc.partners[2].verify = false; });
-rejected((doc) => { doc.partners.push({ role: 'developer', name: 'Indibuild', provider_id: null, is_commitment: true, classification: 'user_entered' }); });
+rejected((doc) => { doc.partners.push({ role: 'developer', name: 'Example developer', provider_id: null, is_commitment: true, classification: 'user_entered' }); });
 const bogusProvider = clone(baseline);
 bogusProvider.partners[1].provider_id = 'bogus';
 assert.equal(Scenario.validate(bogusProvider), true, 'registry lookup is skipped when registries are absent');
@@ -158,7 +158,7 @@ const fixtureText = names.map((name) => fs.readFileSync(path.join(ROOT, 'data/fi
 assert.equal(/94100|87\.3|82\.2|\b(?:53[6-9]|5[4-8]\d|59[0-4])000\b/.test(fixtureText), false);
 assert.equal(/forecast|capture rate|absorption|sellout|time-phasing|\bcommitted\b|\bguaranteed\b/i.test(fixtureText), false);
 const productionJs = fs.readdirSync(path.join(ROOT, 'js'), { recursive: true }).filter((name) => name.endsWith('.js')).map((name) => fs.readFileSync(path.join(ROOT, 'js', name), 'utf8')).join('\n');
-assert.equal(/486295|489439|97600|fruita-commons(?:-compact|-family|-broad-income)?\.scenario\.json/.test(productionJs), false);
+assert.equal(/486295|489439|97600|example-for-sale(?:-compact|-family|-broad-income)?\.scenario\.json/.test(productionJs), false);
 const moduleSource = fs.readFileSync(path.join(ROOT, 'js/project-market-study/project-scenario.js'), 'utf8');
 assert.equal(/fetch\s*\(/.test(moduleSource), false);
 

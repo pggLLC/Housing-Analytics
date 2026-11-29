@@ -148,7 +148,7 @@ test('every flagged county renders its sourced value and review note on all thre
       const baseline = geography.localBaseline;
       assert.deepEqual(baseline.home_value.review_flag, row.review_flag);
       const data = {
-        scenarios: [json('data/fixtures/fruita-commons.scenario.json')],
+        scenarios: [json('data/fixtures/example-for-sale.scenario.json')],
         conventions: json('data/policy/resale-conventions.json'), localBaseline: baseline, geography
       };
       const model = Page.buildModel(data, {});

@@ -13,8 +13,8 @@ const EffectiveDemand = require('../js/project-market-study/effective-demand.js'
 const conventions = require('../data/policy/resale-conventions.json');
 
 const scenarioNames = [
-  'fruita-commons.scenario.json', 'fruita-commons-compact.scenario.json',
-  'fruita-commons-family.scenario.json', 'fruita-commons-broad-income.scenario.json'
+  'example-for-sale.scenario.json', 'example-for-sale-compact.scenario.json',
+  'example-for-sale-family.scenario.json', 'example-for-sale-broad-income.scenario.json'
 ];
 const scenarios = scenarioNames.map((name) => require(path.join(ROOT, 'data/fixtures', name)));
 function ownershipNeedModule() {
