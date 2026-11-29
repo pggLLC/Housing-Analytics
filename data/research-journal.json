@@ -345,7 +345,7 @@
     {
      "name": "Colorado Department of Local Affairs (DOLA)",
      "role": "Receives Colorado's private activity bond volume cap.",
-     "link": "https://dlg.colorado.gov/private-activity-bonds"
+     "link": "https://doh.colorado.gov/private-activity-bonds"
     },
     {
      "name": "Colorado Housing and Finance Authority (CHFA)",
@@ -362,8 +362,8 @@
     {
      "what": "Colorado's 2027 bond cap and how it is split",
      "status": "Not yet confirmed from DOLA or CHFA for 2027.",
-     "link": "https://dlg.colorado.gov/private-activity-bonds",
-     "link_text": "DOLA private activity bonds"
+     "link": "https://doh.colorado.gov/private-activity-bonds",
+     "link_text": "DOLA Division of Housing: private activity bonds"
     }
    ],
    "open_questions": [
