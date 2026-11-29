@@ -8705,6 +8705,17 @@
     applyMix: applyMix,
     splitByShares: function (units, counts, sizes) { return _splitByShares(units, counts, sizes); },
     countyFips: function () { return _countyFips; },
+    // Homes in the bands a mix leaves alone (20%, 70%, 80% AMI and any other band outside 30-60%), so a mix replaces
+    // only the 30-60% homes and the deal's total stays the same (Codex, HA #3073).
+    keptHomes: function () {
+      return DEAL_AMI_BANDS.filter(function (t) { return MIX_TIERS.indexOf(t) < 0; }).reduce(function (sum, t) {
+        var chk = document.getElementById('dc-chk-' + t);
+        if (!chk || !chk.checked) return sum;
+        var split = SPLIT_BR_TYPES.reduce(function (a, br) { var e = document.getElementById('dc-units-' + t + '-' + br); return a + Math.max(0, parseInt(e && e.value, 10) || 0); }, 0);
+        var e = document.getElementById('dc-units-' + t);
+        return sum + (split > 0 ? split : Math.max(0, parseInt(e && e.value, 10) || 0));
+      }, 0);
+    },
     mixSource: function (o) { return countySource(o); },
     getPermanentFinancing: function () { return _lastPermanentFinancing == null ? null : JSON.parse(JSON.stringify(_lastPermanentFinancing)); },
     getDohSchedules: function () { return _lastDohSchedules == null ? null : JSON.parse(JSON.stringify(_lastDohSchedules)); },

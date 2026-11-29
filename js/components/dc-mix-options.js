@@ -20,7 +20,6 @@
   var SIZES = ['1br', '2br', '3br'];
   var CAP = { 30: 0.10, 50: 0.20 };   // Balanced: the most of the deal's homes at each deeper band
   var GOOD = 0.10;                     // the calculator's capture starting rule (dc-market-test.js GOOD)
-  var SIZE_LABEL = { '1br': '1BR', '2br': '2BR', '3br': '3BR' };
 
   function num(v) { return typeof v === 'number' && isFinite(v); }
   function money(v) { return num(v) ? (v < 0 ? '-$' : '$') + Math.round(Math.abs(v)).toLocaleString('en-US') : 'not available'; }
@@ -95,12 +94,16 @@
     if (!deep && !mid) serves = 'All ' + total + ' homes are for households earning up to 60% of area median income. No home is set aside for households below that.';
     else serves = deep + ' of the ' + total + ' homes (' + pct(deep / total) + ') are for households at or below 30% of area median income, the renters the area is shortest of' +
       (mid ? ', and ' + mid + ' are at 50% AMI' : '') + '.' + (m.units[60] ? ' ' + m.units[60] + ' are at 60% AMI.' : '');
+    if (m.kept) serves += ' The other ' + m.kept + ' homes stay at the bands entered for them (outside 30 to 60% AMI).';
     var f = m.figures, pencils;
     if (!f) pencils = 'The calculator could not work this mix out: ' + (m.reason || 'a figure it needs is missing') + '.';
     else {
-      pencils = 'Year-1 net operating income of ' + money(f.noi) + ' supports a first mortgage of ' + money(f.mortgage) + '. ';
-      pencils += num(f.gap) && f.gap > 0.5 ? 'With the credit equity of ' + money(f.equity) + ', ' + money(f.gap) + ' is still to be found (' + money(f.gap / total) + ' a home).'
-        : 'With the credit equity of ' + money(f.equity) + ', the sources cover the cost: no gap.';
+      pencils = num(f.noi) && num(f.mortgage) ? 'Year-1 net operating income of ' + money(f.noi) + ' supports a first mortgage of ' + money(f.mortgage) + '. '
+        : 'The calculator could not work out the income or the mortgage for this mix; check the inputs it flags above. ';
+      // An unknown gap is not a zero gap (AGENTS.md): say "no gap" only for a worked-out zero.
+      if (!num(f.gap)) pencils += 'The funding gap could not be worked out, so whether the sources cover the cost is not known; check the inputs the calculator flags above.';
+      else if (f.gap > 0.5) pencils += 'With the credit equity of ' + money(f.equity) + ', ' + money(f.gap) + ' is still to be found (' + money(f.gap / m.all) + ' a home).';
+      else pencils += 'With the credit equity of ' + money(f.equity) + ', the sources cover the cost: no gap.';
     }
     var risk = [];
     if (f && num(f.vac5)) {
@@ -109,7 +112,7 @@
           : f.vac5 >= 1 ? ': the loan is still paid, with little to spare.' : ': rent no longer covers the loan payment.'));
     }
     var mx = m.capture && m.capture.max;
-    if (mx && num(mx.share) && isFinite(mx.share)) {
+    if (mx && num(mx.share) && Number.isFinite(mx.share)) {
       risk.push(mx.share <= GOOD ? 'Lease-up: the highest band needs ' + pct(mx.share) + ' of the renters who qualify for it, within the 10% starting rule.'
         : 'Lease-up: the ' + mx.band + '% band needs ' + pct(mx.share) + ' of the renters who qualify for it, over the 10% starting rule. Expect a slower lease-up and questions from CHFA\'s market analyst.');
     }
@@ -131,8 +134,12 @@
     var DC = global.__DealCalc, MT = global.DcMarketTest;
     if (!DC || !DC.localNeed || !DC.computeWithMix) return Promise.resolve({ unavailable: 'The calculator is still loading.' });
     var totalEl = document.getElementById('dc-units');
-    var total = Math.max(0, parseInt(totalEl && totalEl.value, 10) || 0);
-    if (!total) return Promise.resolve({ unavailable: 'Enter the number of homes first.' });
+    var all = Math.max(0, parseInt(totalEl && totalEl.value, 10) || 0);
+    if (!all) return Promise.resolve({ unavailable: 'Enter the number of homes first.' });
+    // Homes at other bands (20%, 70%, 80% AMI) stay as entered; the mixes share out the rest.
+    var kept = DC.keptHomes ? DC.keptHomes() : 0;
+    var total = all - kept;
+    if (total <= 0) return Promise.resolve({ unavailable: 'Every home is in a band outside 30 to 60% AMI, so there is nothing to share out.' });
     var fips = DC.countyFips && DC.countyFips();
     if (!fips) return Promise.resolve({ unavailable: 'Pick a county first.' });
     var need = DC.localNeed();
@@ -141,6 +148,7 @@
     return Promise.resolve(getLocal).then(function (local) {
       if (local && local.unavailable) local = null;
       var mixes = plans(total, need, local).map(function (p) {
+        p.all = all; p.kept = kept;
         p.mix = sized(p.units, local, DC);
         p.capture = capture(p.mix, local);
         var r = DC.computeWithMix(p.mix);
@@ -158,7 +166,7 @@
         p.explain = explain(p);
         return p;
       });
-      return { mixes: mixes, need: need, local: local, total: total,
+      return { mixes: mixes, need: need, local: local, total: total, kept: kept, all: all,
         area: local && local.area ? local.area : null, vacancy: (document.getElementById('dc-vacancy') || {}).value || null, limits: LIMITS.slice() };
     });
   }
@@ -171,7 +179,7 @@
     var f = function (x, k, fmt) { return x.figures ? fmt(x.figures[k]) : 'not available'; };
     return [
       row('Homes at 30 / 50 / 60% AMI', function (x) { return BANDS.map(function (b) { return x.units[b] || 0; }).join(' / '); }),
-      row('Highest capture, by band', function (x) { var mx = x.capture.max; return mx && isFinite(mx.share) ? pct(mx.share) + ' (' + mx.band + '%)' : 'not counted'; }),
+      row('Highest capture, by band', function (x) { var mx = x.capture.max; return mx && Number.isFinite(mx.share) ? pct(mx.share) + ' (' + mx.band + '%)' : 'not counted'; }),
       row('Year-1 net operating income', function (x) { return f(x, 'noi', money); }),
       row('Mortgage it supports', function (x) { return f(x, 'mortgage', money); }),
       row('Funding gap', function (x) { return f(x, 'gap', money); }),

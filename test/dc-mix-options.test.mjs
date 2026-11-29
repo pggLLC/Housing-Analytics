@@ -115,6 +115,10 @@ try {
   ok(page.tiers.join() === [30, 50, 60].map((b) => bal.units[b]).join(), `"Use this mix" sets the tiers (${page.tiers.join()})`);
   for (const k of ['noi', 'mortgage', 'gap', 'vac5']) ok(Math.abs(page[k] - bal.figures[k]) < 0.01, `Balanced ${k}: the comparison (${bal.figures[k]}) is the calculator's own result (${page[k]})`);
 
+  // Codex, HA #3073: an unknown gap is not "no gap".
+  const words = await tab.evaluate(() => window.DcMixOptions.explain({ units: { 30: 6, 50: 12, 60: 42 }, all: 60, figures: { noi: 1, mortgage: 1, equity: 1, gap: null } }).pencils);
+  ok(!/no gap/.test(words) && /could not be worked out/.test(words), 'an unknown gap is said to be unknown, not "no gap": ' + words);
+
   // The comparison PDF.
   await tab.evaluate(() => { window.__pdfs.length = 0; });
   await tab.click('#dc-mix-options [data-mix-pdf]');
@@ -130,6 +134,28 @@ try {
   for (const l of c.limits) ok(text.includes(l.slice(0, 60)), 'the PDF carries the limit: ' + l.slice(0, 60));
   const want = await tab.evaluate(() => window.__DealCalcShare.buildSnapshot().url);
   ok(doc.links.some((l) => l.page === 1 && l.url === want), 'the PDF links back to this deal');
+  // Codex, HA #3073: homes at other bands (here 80% AMI) stay as entered; the mixes share out only the rest, so the
+  // deal's homes still add up and its rents can still be worked out.
+  await tab.evaluate(() => {
+    const set = (id, v) => { const e = document.getElementById(id); if (e.type === 'checkbox') e.checked = v; else e.value = String(v); e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); };
+    set('dc-chk-80', true); set('dc-units-80', 10);
+  });
+  await tab.waitForTimeout(1200);
+  await tab.click('#dc-mix-options [data-mix-run]');
+  await tab.waitForFunction((t) => { const l = window.DcMixOptions.last(); return l && l.kept === 10; }, null, { timeout: 30000 });
+  const k = await tab.evaluate(() => JSON.parse(JSON.stringify(window.DcMixOptions.last())));
+  ok(k.total === total - 10 && k.all === total, `with 10 homes at 80% AMI, the mixes share out ${k.total} of ${k.all}`);
+  // With homes above 60% AMI the deal needs floor space to work out the credit (the lower of the unit and floor-space
+  // fractions), so the gap is unknown here: the words must say so, not "no gap".
+  for (const m of k.mixes) {
+    ok(m.figures && typeof m.figures.rents === 'number', `${m.name} with 80% homes kept: rents worked out`);
+    ok(typeof m.figures.gap === 'number' || (/could not be worked out/.test(m.explain.pencils) && !/no gap/.test(m.explain.pencils)), `${m.name}: an unknown gap is said to be unknown (${m.explain.pencils})`);
+  }
+  await tab.click('#dc-mix-options [data-mix-use="workforce"]');
+  await tab.waitForTimeout(1500);
+  const kd = await tab.evaluate(() => ({ u80: Number(document.getElementById('dc-units-80').value), u60: Number(document.getElementById('dc-units-60').value),
+    rents: window.__DealCalc.getOutputRecords(window.__DealCalc.getResult(), 'rental').annualRents }));
+  ok(kd.u80 === 10 && kd.u60 === total - 10 && kd.rents && !kd.rents.unavailableReason, `"Use this mix" keeps the 80% homes and the deal still prices (${JSON.stringify(kd)})`);
   ok(doc.pages >= 5 && doc.pages <= 8, `a short PDF (${doc.pages} pages)`);
   ok(!errors.length, 'page errors: ' + errors.slice(0, 3).join(' | '));
   await ctx.close();

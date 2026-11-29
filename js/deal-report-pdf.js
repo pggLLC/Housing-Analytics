@@ -634,9 +634,9 @@
     var pdf = new JsPDF({ orientation: 'p', unit: 'pt', format: 'letter', compress: true });
     var w = new Writer(pdf);
     var f = function (x, k, fmt) { return x.figures ? fmt(x.figures[k]) : 'not available'; };
-    var cap = function (x) { var m = x.capture && x.capture.max; return m && num(m.share) && isFinite(m.share) ? pct(m.share) + ' (' + m.band + '% AMI)' : 'not counted'; };
+    var cap = function (x) { var m = x.capture && x.capture.max; return m && num(m.share) && Number.isFinite(m.share) ? pct(m.share) + ' (' + m.band + '% AMI)' : 'not counted'; };
     w.para('Income mix comparison', 18, 'bold', [12, 60, 45], 0, 2);
-    w.para(clean(c.total + ' rental homes in ' + (opts.place || 'the selected county') + ', set three ways at 30, 50 and 60% of area median income. Made ' +
+    w.para(clean((c.all || c.total) + ' rental homes in ' + (opts.place || 'the selected county') + ', ' + (c.kept ? c.total + ' of them ' : '') + 'set three ways at 30, 50 and 60% of area median income' + (c.kept ? ' (the other ' + c.kept + ' stay as entered)' : '') + '. Made ' +
       new Date().toLocaleString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) + '.'), 9.5, 'normal', [70, 70, 70], 0, 2);
     if (opts.link) {
       w.font(8.5, 'normal', [20, 80, 160]);
@@ -676,8 +676,8 @@
       var capRows = [];
       (x.capture.rows || []).forEach(function (r) {
         if (r.renters == null) { capRows.push([r.band + '% AMI', 'all', count(r.homes), 'not counted', '']); return; }
-        capRows.push([r.band + '% AMI', 'all sizes', count(r.homes), count(r.renters), isFinite(r.share) ? pct(r.share) : 'no renters']);
-        r.sizes.forEach(function (z) { capRows.push(['', bedroomWord(z.size.toUpperCase()), count(z.homes), count(z.renters), isFinite(z.share) ? pct(z.share) : 'no renters']); });
+        capRows.push([r.band + '% AMI', 'all sizes', count(r.homes), count(r.renters), Number.isFinite(r.share) ? pct(r.share) : 'no renters']);
+        r.sizes.forEach(function (z) { capRows.push(['', bedroomWord(z.size.toUpperCase()), count(z.homes), count(z.renters), Number.isFinite(z.share) ? pct(z.share) : 'no renters']); });
       });
       if (capRows.length) {
         w.heading('Can the market fill it?', 3);
