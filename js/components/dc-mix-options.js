@@ -130,10 +130,23 @@
   // payment if vacancy rises 5 points, with each deeper band within 10% of the renters who qualify. Worked down from
   // the most-need mix one home at a time with the calculator's own engine.
   var STRESS_FLOOR = 1;
+  // The gap a deal can expect one state gap award to fill (paul, 29 Nov 2026, "do it all" on a gap limit for
+  // "pencils"). Default: the DOH conditional gap award in the 2027 Round One pilot of CHFA's adopted 2027-28 QAP,
+  // per home and per application (data/policy/co-developer-funding-guide.json, coordinated-gap-pilot). Editable.
+  var GAP_AWARD = { perHome: 45000, perApplication: 2500000,
+    source: 'DOH conditional gap award, 2027 Round One pilot in CHFA\'s adopted 2027-28 QAP',
+    url: 'https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US' };
+  function gapLimitFor(all) {
+    var e = document.getElementById('dc-mix-gap-per-home');
+    var per = e && e.value !== '' ? Number(e.value) : GAP_AWARD.perHome;
+    if (!num(per) || per < 0) return null;
+    var edited = per !== GAP_AWARD.perHome;
+    return { perHome: per, total: edited ? per * all : Math.min(per * all, GAP_AWARD.perApplication), edited: edited };
+  }
   // Returns the mix with limit 'capture' or 'coverage' (what stops one more deep home), null if no mix keeps
   // coverage, or { unknown: 'capture' | 'coverage' } when a test could not be worked out (AGENTS.md: unknown is not
   // a pass or a fail).
-  function sweetSpot(total, most, local, DC) {
+  function sweetSpot(total, most, local, DC, gapLimit) {
     var deepMax = (most[30] || 0) + (most[50] || 0), r30 = deepMax ? (most[30] || 0) / deepMax : 1, known = false, limit = null;
     if (deepMax > 0 && !(local && local.byBand)) return { unknown: 'capture' };
     for (var k = deepMax; k >= 0; k--) {
@@ -147,16 +160,22 @@
       var v = r.stress && r.stress.vac5 && r.stress.vac5.dscr;
       if (!num(v)) { limit = limit || 'unknown'; continue; }
       known = true;
-      if (v >= STRESS_FLOOR) {
-        return { key: 'sweet', name: 'Need that pencils', units: units, deepMax: deepMax, limit: k === deepMax ? null : limit,
-          rule: 'The most homes at 30% and 50% AMI (in the local shortfall\'s proportions) for which rent still covers the loan payment if vacancy rises 5 points, with each deeper band within 10% of the renters who qualify; the rest at 60% AMI.' };
+      if (v < STRESS_FLOOR) { limit = 'coverage'; continue; }
+      if (gapLimit && DC.getOutputRecords) {
+        var g = DC.getOutputRecords(r, 'rental').fundingGap;
+        var gv = g && !g.unavailableReason ? g.value : null;
+        if (!num(gv)) { limit = 'unknown'; continue; }
+        if (gv > gapLimit.total) { limit = 'gap'; continue; }
       }
-      limit = 'coverage';
+      return { key: 'sweet', name: 'Need that pencils', units: units, deepMax: deepMax, limit: k === deepMax ? null : limit,
+          rule: 'The most homes at 30% and 50% AMI (in the local shortfall\'s proportions) for which rent still covers the loan payment if vacancy rises 5 points, each deeper band stays within 10% of the renters who qualify' +
+            (gapLimit ? ', and the funding gap is no more than ' + money(gapLimit.total) + ' (' + money(gapLimit.perHome) + ' a home' + (gapLimit.edited ? '' : ', up to ' + money(GAP_AWARD.perApplication) + ' per application: the ' + GAP_AWARD.source) + ')' : '') + '; the rest at 60% AMI.',
+          gapLimit: gapLimit };
     }
-    return known ? null : { unknown: 'coverage' };
+    return known ? { none: limit, gapLimit: gapLimit } : { unknown: 'coverage' };
   }
   // The tradeoff between serving the need and operating income, in plain words, from the mixes' own figures.
-  function tradeoff(mixes, found, unknown) {
+  function tradeoff(mixes, found, unknown, none) {
     var need = mixes[0], wf = mixes[mixes.length - 1], spot = found ? mixes[1] : null;
     var deep = (need.units[30] || 0) + (need.units[50] || 0);
     var out = 'Serving the need and earning operating income pull against each other.';
@@ -169,12 +188,15 @@
     if (spot) {
       var sd = (spot.units[30] || 0) + (spot.units[50] || 0);
       out += sd >= deep ? ' Here even the most-need mix keeps rent covering the loan if vacancy rises 5 points, so the need that pencils is the most-need mix itself.'
-        : ' The need that pencils here is ' + sd + ' homes at 30% or 50% AMI (' + (spot.units[30] || 0) + ' and ' + (spot.units[50] || 0) + '): the most for which rent still covers the loan payment if vacancy rises 5 points and each deeper band stays within 10% of the renters who qualify. ' +
+        : ' The need that pencils here is ' + sd + ' homes at 30% or 50% AMI (' + (spot.units[30] || 0) + ' and ' + (spot.units[50] || 0) + '): the most for which rent still covers the loan payment if vacancy rises 5 points, each deeper band stays within 10% of the renters who qualify' + (spot.gapLimit ? ' and the gap stays within ' + money(spot.gapLimit.total) : '') + '. ' +
           (spot.limit === 'capture' ? 'What stops it going deeper here is the market, not the money: one more deep home would need more than 10% of the renters who qualify for it.'
             : spot.limit === 'coverage' ? 'Deeper than that, rent no longer covers the loan if vacancy rises 5 points, so the deal leans on rental assistance or an operating reserve.'
+            : spot.limit === 'gap' ? 'Deeper than that, the funding gap passes ' + money(spot.gapLimit.total) + ', what ' + (spot.gapLimit.edited ? 'you set as the gap money available' : 'one state gap award covers (' + GAP_AWARD.source + ')') + ', so the deal needs more soft money than that.'
               : 'Deeper than that, the calculator could not work out debt coverage, so whether more deep homes pay their way is not known.');
     } else if (unknown === 'capture') out += ' Where the need stops paying its way is not shown: the renters who qualify could not be counted, so the 10% capture test cannot be checked.';
     else if (unknown) out += ' Where the need stops paying its way could not be worked out: the calculator could not work out debt coverage for these mixes; check the inputs it flags above.';
+    else if (none && none.none === 'unknown') out += ' Where the need stops paying its way could not be worked out: the calculator could not work out the funding gap or debt coverage for the deeper mixes; check the inputs it flags above.';
+    else if (none && none.none === 'gap') out += ' No mix keeps the funding gap within ' + money(none.gapLimit.total) + ' while rent still covers the loan if vacancy rises 5 points; the deal needs more gap money, or lower cost, before any mix pencils.';
     else out += ' No mix keeps rent covering the loan payment if vacancy rises 5 points; the cost, rate or expenses need to change before any mix pays its way.';
     out += ' The calculator uses the same vacancy for every mix; in practice homes at 30% AMI often fill fastest and stay full, which it does not credit.';
     return out;
@@ -218,10 +240,11 @@
         return p;
       }
       var mixes = plans(total, need).map(work);
-      var spot = sweetSpot(total, mixes[0].units, local, DC);
-      var unknown = spot && spot.unknown ? spot.unknown : null;
-      if (spot && !unknown) mixes.splice(1, 0, work(spot));
-      return { mixes: mixes, need: need, local: local, total: total, kept: kept, all: all, tradeoff: tradeoff(mixes, !!spot && !unknown, unknown),
+      var spot = sweetSpot(total, mixes[0].units, local, DC, gapLimitFor(all));
+      var unknown = spot && spot.unknown ? spot.unknown : null, none = spot && spot.none !== undefined ? spot : null;
+      var found = !!(spot && !unknown && !none);
+      if (found) mixes.splice(1, 0, work(spot));
+      return { mixes: mixes, need: need, local: local, total: total, kept: kept, all: all, tradeoff: tradeoff(mixes, found, unknown, none),
         area: local && local.area ? local.area : null, vacancy: (document.getElementById('dc-vacancy') || {}).value || null, limits: LIMITS.slice() };
     });
   }
@@ -290,6 +313,8 @@
     box.id = 'dc-mix-options';
     box.style.cssText = 'margin:.4rem 0 .6rem;padding:.5rem .6rem;border:1px solid var(--border);border-radius:6px;background:var(--bg2);font-size:.8125rem;line-height:1.45;';
     box.innerHTML = '<div data-mix-body><p style="margin:0 0 .35rem;"><strong>Compare income mixes.</strong> The same deal with its homes set three ways (most need, the most need that still pencils, and the best pro forma): capture, income, mortgage, gap and the vacancy stress for each, and where serving the need stops paying its way. Nothing changes until you pick one.</p>' +
+      '<p style="margin:0 0 .4rem;"><label for="dc-mix-gap-per-home">Gap money you can expect, per home</label> <input id="dc-mix-gap-per-home" type="number" min="0" step="1000" value="' + GAP_AWARD.perHome + '" style="width:8rem;"> ' +
+      '<small style="display:block;color:var(--muted);">Used to test "pencils". Default: the <a href="' + GAP_AWARD.url + '" target="_blank" rel="noopener">' + esc(GAP_AWARD.source) + '</a>, ' + money(GAP_AWARD.perHome) + ' a home up to ' + money(GAP_AWARD.perApplication) + ' per application. Change it to the gap money you expect.</small></p>' +
       '<button type="button" data-mix-run class="dc-mix-btn">Compare mixes</button> <span data-mix-status role="status"></span><div data-mix-out></div></div>';
     anchor.parentNode.insertBefore(box, anchor.nextSibling);
     if (!document.getElementById('dc-mix-style')) {
@@ -313,6 +338,12 @@
       } else if (t.closest('[data-mix-use]')) useMix(t.closest('[data-mix-use]').getAttribute('data-mix-use'));
       else if (t.closest('[data-mix-pdf]')) pdf();
     });
+    box.addEventListener('change', function (e) {
+      if (!e.target || e.target.id !== 'dc-mix-gap-per-home' || !last) return;
+      last = null;
+      var out = box.querySelector('[data-mix-out]');
+      if (out) out.innerHTML = '<p role="status" data-mix-stale style="margin:.4rem 0 0;">The gap money changed. Compare again to see the mixes with it.</p>';
+    });
     document.addEventListener('deal-calc:updated', function () {
       if (!last || last.unavailable || last.sig === signature()) return;
       last = null;
@@ -330,6 +361,6 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
-  global.DcMixOptions = { compare: compare, plans: plans, sized: sized, sweetSpot: sweetSpot, tradeoff: tradeoff, capture: capture, explain: explain, LIMITS: LIMITS, STRESS_FLOOR: STRESS_FLOOR,
+  global.DcMixOptions = { compare: compare, plans: plans, sized: sized, sweetSpot: sweetSpot, tradeoff: tradeoff, capture: capture, explain: explain, LIMITS: LIMITS, STRESS_FLOOR: STRESS_FLOOR, GAP_AWARD: GAP_AWARD,
     last: function () { return last; } };
 })(window);

@@ -102,9 +102,13 @@ try {
   const oneMore = await tab.evaluate(async ([u, dm, n30]) => {
     const DC = window.__DealCalc, M = window.DcMixOptions, local = await window.DcMarketTest.localMix(DC.countyFips(), [30, 50, 60]);
     const k = u[30] + u[50] + 1, a = Math.round(k * n30 / dm), units = { 30: a, 50: k - a, 60: u[60] - 1 };
-    return DC.computeWithMix(M.sized(units, local, DC)).stress.vac5.dscr;
+    const r = DC.computeWithMix(M.sized(units, local, DC));
+    return { vac5: r.stress.vac5.dscr, gap: DC.getOutputRecords(r, 'rental').fundingGap.value };
   }, [bal.units, deepN, need.units[30]]);
-  ok(oneMore < 1, `one more deep home and coverage with 5 points more vacancy falls under 1.00x (${oneMore})`);
+  // The gap limit (paul, "do it all"): the DOH pilot gap award, per home up to a cap per application.
+  const gapCap = Math.min(45000 * total, 2500000);
+  ok(bal.figures.gap <= gapCap, `the need that pencils keeps the gap within the state gap award (${bal.figures.gap} <= ${gapCap})`);
+  ok(oneMore.vac5 < 1 || oneMore.gap > gapCap, `one more deep home and it no longer pencils (${JSON.stringify(oneMore)})`);
   ok(wf.units[60] === total && !wf.units[30] && !wf.units[50], 'best pro forma puts every home at 60%');
   ok(need.figures.gap > bal.figures.gap && bal.figures.gap >= wf.figures.gap, `non-vacuous: the deeper the mix, the bigger the gap (${need.figures.gap}, ${bal.figures.gap}, ${wf.figures.gap})`);
   ok(/pull against each other/.test(c.tradeoff) && c.tradeoff.includes(String(deepB) + ' homes at 30% or 50% AMI'), 'the tradeoff is set out in words: ' + c.tradeoff);
@@ -152,7 +156,7 @@ try {
   });
   ok(lim.limit === 'capture' && /the market, not the money/.test(lim.words) && !/rental assistance/.test(lim.words), `a capture-limited mix says the market stops it, not money (${JSON.stringify(lim.units)}): ${lim.words}`);
   ok(lim.noCount && lim.noCount.unknown === 'capture', 'no renter count: the need that pencils is not certified');
-  ok(bal.key === 'sweet' && /rental assistance or an operating reserve/.test(c.tradeoff), 'in Mesa, coverage is what stops it going deeper');
+  ok(bal.key === 'sweet' && /the funding gap passes \$2,500,000/.test(c.tradeoff) && /DOH conditional gap award/.test(c.tradeoff), 'in Mesa, the gap award is what stops it going deeper: ' + c.tradeoff);
 
   // Codex, HA #3073: an unknown gap is not "no gap".
   const words = await tab.evaluate(() => window.DcMixOptions.explain({ units: { 30: 6, 50: 12, 60: 42 }, all: 60, figures: { noi: 1, mortgage: 1, equity: 1, gap: null } }).pencils);
@@ -191,6 +195,7 @@ try {
   ok(k.total === total - 10 && k.all === total, `with 10 homes at 80% AMI, the mixes share out ${k.total} of ${k.all}`);
   // With homes above 60% AMI the deal needs floor space to work out the credit (the lower of the unit and floor-space
   // fractions), so the gap is unknown here: the words must say so, not "no gap".
+  ok(!/No mix keeps/.test(k.tradeoff), 'an unknown gap is not reported as no mix penciling: ' + k.tradeoff);
   for (const m of k.mixes) {
     ok(m.figures && typeof m.figures.rents === 'number', `${m.name} with 80% homes kept: rents worked out`);
     ok(typeof m.figures.gap === 'number' || (/could not be worked out/.test(m.explain.pencils) && !/no gap/.test(m.explain.pencils)), `${m.name}: an unknown gap is said to be unknown (${m.explain.pencils})`);
