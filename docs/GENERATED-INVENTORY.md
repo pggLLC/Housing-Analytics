@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T16:54:03.341Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T18:00:27.457Z. Do not edit by hand.
 
 ---
 
@@ -2217,7 +2217,7 @@
 | `test/deal-calculator-member-place.test.mjs` | 8.7 KB |
 | `test/deal-calculator-phone-quick.test.mjs` | 12.4 KB |
 | `test/deal-calculator-rent-link.test.js` | 5.8 KB |
-| `test/deal-calculator-shell.test.mjs` | 10.4 KB |
+| `test/deal-calculator-shell.test.mjs` | 13.0 KB |
 | `test/deal-cost-basis.test.js` | 58.2 KB |
 | `test/deal-credit-stack.test.js` | 8.5 KB |
 | `test/deal-deferred-fee-order.test.js` | 6.8 KB |
