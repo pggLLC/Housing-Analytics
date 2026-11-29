@@ -103,11 +103,14 @@ export function landingPage(file, domain) {
   li { margin: .25rem 0; }
   footer { border-top: 1px solid var(--line, #E2E8F0); padding-top: 1rem; padding-bottom: 2rem; font-size: .95rem; }
   footer a { color: var(--pine, #1B4D3E); margin-right: 1rem; }
+  .skip-link { position: absolute; left: -9999px; top: .5rem; background: var(--paper, #F9F9F6); color: var(--pine, #1B4D3E); padding: .5rem .8rem; border-radius: 6px; font-weight: 700; }
+  .skip-link:focus { left: .5rem; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header><a href="/">COHO Analytics</a></header>
-<main>
+<main id="main-content">
 <p class="kicker">Colorado housing</p>
 <h1>${esc(p.title)}</h1>
 <p class="lede">${esc(p.lede)}</p>
