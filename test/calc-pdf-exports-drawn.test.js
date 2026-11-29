@@ -211,6 +211,18 @@ function checkScreenshot(label, r, expectPt) {
     checkReport('Download PDF, local bedroom mix', mixedR, mixed);
     assert.ok(!/starting setting/.test(norm(mixedR.text.join(' '))), 'no default-size note once a local mix is set');
 
+    // Market-rate rents carry no credits: the report must not say the deal is financed with them (Codex P2, #3072).
+    await page.selectOption('#dc-rent-limit-regime', 'market');
+    await page.waitForTimeout(1500);
+    await page.evaluate(() => { window.__pdfs.length = 0; });
+    await page.click('#dc-share-pdf');
+    await page.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: +(process.env.PDF_TIMEOUT || 120000), polling: 500 });
+    const mkt = norm((await inspect(page)).text.join(' '));
+    assert.ok(/financed with no tax credits/.test(mkt) && !/financed with 9% competitive credits/.test(mkt), 'market-rate rents: the report claims no credit financing');
+    await page.selectOption('#dc-rent-limit-regime', 'chfa_lihtc');
+    await page.waitForTimeout(1500);
+    console.log('  ok  market-rate rents: no credit financing claimed');
+
     // If the report cannot be built, both buttons still give a whole, drawn screenshot PDF.
     // Record, at the moment each PDF captures the page, whether every chart on it is drawn.
     await page.evaluate(() => {

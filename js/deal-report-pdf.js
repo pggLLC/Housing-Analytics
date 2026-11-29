@@ -269,13 +269,16 @@
   function rentalBody(w, s) {
     var r = s.result, o = s.outputs, pf = s.snapshot.permanentFinancing || null;
     var units = r.units, tdc = r.tdc;
-    var credit = r.creditType === 4 || r.creditType === '4' ? '4% credits with tax-exempt bonds' : '9% competitive credits';
+    // Market-rate, HOME and other non-LIHTC rent regimes carry no federal credits (Codex P2, #3072).
+    var lihtc = r.chfaRegime !== false;
+    var credit = !lihtc ? 'no tax credits (the rents chosen are not LIHTC rents)'
+      : r.creditType == 4 ? '4% credits with tax-exempt bonds' : '9% competitive credits';
 
     w.heading('The deal at a glance', 2);
     var lead = count(units) + ' rental ' + plural(units, 'home', 'homes') + ' in ' + s.place + ', financed with ' + credit + '. ';
     if (num(r.fundingGap) && r.fundingGap > 0.5) {
       var covered = pf && pf.totals ? money(pf.totals.totalSources) : null;
-      lead += (covered ? 'Credit equity, the first mortgage and the other sources cover ' + covered + ' of the ' + shown(o, 'totalDevelopmentCost') + ' cost, leaving a funding gap of ' :
+      lead += (covered ? (lihtc ? 'Credit equity, the first mortgage and the other sources' : 'The mortgage and the other sources') + ' cover ' + covered + ' of the ' + shown(o, 'totalDevelopmentCost') + ' cost, leaving a funding gap of ' :
         'After every source there is a funding gap of ') + shown(o, 'fundingGap') +
         (num(r.gapPct) ? ' (' + pct(r.gapPct) + ' of cost).' : '.');
     } else if (num(r.fundingGap)) {
@@ -288,7 +291,7 @@
       ['Total development cost', shown(o, 'totalDevelopmentCost')],
       ['Homes', count(units)],
       ['Cost per home', num(tdc) && units > 0 ? money(tdc / units) : 'not available'],
-      ['Credit type', r.creditType == 4 ? '4% with bonds' : '9% competitive'],
+      ['Credit type', !lihtc ? 'none (not LIHTC rents)' : r.creditType == 4 ? '4% with bonds' : '9% competitive'],
       ['Annual federal credit', shown(o, 'annualCredits')],
       ['Credit equity', shown(o, 'creditEquity')],
       ['First mortgage', shown(o, 'firstMortgage')],
@@ -354,7 +357,8 @@
       add('Federal credit equity, 9%', tc.nine); add('Federal credit equity, 4%', tc.four);
       add('State credit equity', tc.state); add(tc.addedLabel || 'Other credit equity', tc.added); add('Historic credit equity', tc.historic);
       (pf.hardMortgages || []).forEach(function (m) { add(m.label || 'Mortgage', m.principal); });
-      ['government', 'other', 'historic', 'owner', 'unclassified'].forEach(function (k) {
+      // Historic credit sources are already in taxCredit.historic above (Codex P2, #3072).
+      ['government', 'other', 'owner', 'unclassified'].forEach(function (k) {
         (pf[k] || []).forEach(function (m) { add(m.label || m.program || m.name || 'Other source', num(m.principal) ? m.principal : m.amount); });
       });
       add('Deferred developer fee', pf.deferredDevFee);
@@ -384,17 +388,22 @@
       op.push(['Property tax', money(-y1.propTax)]);
       op.push(['Net operating income', shown(o, 'stabilizedNoi')]);
       op.push(['First mortgage payments', money(-y1.seniorDebtService)]);
-      if (num(y1.debtService) && num(y1.seniorDebtService) && Math.abs(y1.debtService - y1.seniorDebtService) >= 0.5) op.push(['Other loan payments', money(-(y1.debtService - y1.seniorDebtService))]);
+      if (num(y1.debtService) && num(y1.seniorDebtService) && Math.abs(y1.debtService - y1.seniorDebtService) >= 0.5) op.push(['Other must-pay loan payments', money(-(y1.debtService - y1.seniorDebtService))]);
+      // Everything else the engine takes out before cash flow, so the budget adds up (Codex P2, #3072).
+      [['bridgeDebtService', 'Bridge loan payments'], ['assetMgmtFee', 'Asset management fee'], ['contingentPaid', 'Cash-flow loan payments']].forEach(function (d) {
+        if (num(y1[d[0]]) && Math.abs(y1[d[0]]) >= 0.5) op.push([d[1], money(-y1[d[0]])]);
+      });
       op.push(['Cash flow after debt', money(y1.cashFlow)]);
       var ot = T(null, op);
       ot.rows.forEach(function (row) { if (/^(Effective income|Net operating income|Cash flow after debt)$/.test(row[0].text)) row.forEach(function (c) { c.strong = true; }); });
       w.table(ot);
 
       w.heading(proj.length + '-year cash flow', 2);
-      w.table(T(['Year', 'Effective income', 'Expenses', 'Net operating income', 'Debt payments', 'Cash flow', 'Debt coverage'],
+      w.table(T(['Year', 'Effective income', 'Expenses', 'Net operating income', 'Loan payments and fees', 'Cash flow', 'Debt coverage'],
         proj.map(function (y) {
           if (y.unavailableReason) return [String(y.year), 'not available', '', '', '', '', ''];
-          return [String(y.year), money(y.egi), money(y.opex + y.repReserve + y.propTax), money(y.noi), money(y.debtService), money(y.cashFlow), times(y.dscr)];
+          var paid = y.debtService + (y.bridgeDebtService || 0) + (y.assetMgmtFee || 0) + (y.contingentPaid || 0);
+          return [String(y.year), money(y.egi), money(y.opex + y.repReserve + y.propTax), money(y.noi), money(paid), money(y.cashFlow), times(y.dscr)];
         })));
       var ex = r.exit || {};
       if (num(ex.resale)) {
