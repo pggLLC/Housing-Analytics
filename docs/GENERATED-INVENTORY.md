@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-28T23:49:10.525Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T00:55:16.821Z. Do not edit by hand.
 
 ---
 
@@ -70,7 +70,7 @@
 | `local-incentives.html` | Local Housing Incentives | COHO Analytics | 9.6 KB |
 | `market-analysis.html` | Market Analysis | COHO Analytics | 159.9 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
-| `member-sign-in.html` | Member sign in | COHO Analytics | 8.7 KB |
+| `member-sign-in.html` | Member sign in | COHO Analytics | 8.8 KB |
 | `methods.html` | Computational Methods | COHO Analytics | 101.3 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 7.6 KB |
@@ -79,7 +79,7 @@
 | `policy-briefs.html` | Housing News | COHO Analytics | 53.6 KB |
 | `policy-hub.html` | Policy and research · COHO Analytics | 7.6 KB |
 | `preservation.html` | Preservation Inventory | COHO Analytics | 16.7 KB |
-| `privacy-policy.html` | Privacy Policy | COHO Analytics | 10.7 KB |
+| `privacy-policy.html` | Privacy Policy | COHO Analytics | 12.4 KB |
 | `recommendation.html` | Recommendation | COHO Analytics | 15.2 KB |
 | `regional.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `research-brief.html` | Research Brief | COHO Analytics | 31.6 KB |
