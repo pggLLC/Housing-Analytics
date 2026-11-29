@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-11-29T12:19:20.168Z",
+    "generated_at": "2026-11-29T14:17:00.814Z",
     "root": "data/",
     "file_count": 2002,
     "total_size_bytes": 232539482,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-11-29T11:58:47.382Z",
+      "mtime": "2026-11-29T14:16:57.734Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6854,7 +6854,7 @@
       "path": "fred-data.json",
       "kind": "json",
       "size_bytes": 1314121,
-      "mtime": "2026-11-28T14:07:02.514Z",
+      "mtime": "2026-11-29T14:16:17.806Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -37204,7 +37204,7 @@
       "path": "manifest.json",
       "kind": "json",
       "size_bytes": 254352,
-      "mtime": "2026-11-29T11:57:44.412Z",
+      "mtime": "2026-11-29T14:16:18.031Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39266,7 +39266,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16185,
-      "mtime": "2026-11-29T11:58:49.761Z",
+      "mtime": "2026-11-29T14:16:59.186Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39290,7 +39290,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6274,
-      "mtime": "2026-11-29T11:58:49.177Z",
+      "mtime": "2026-11-29T14:16:58.837Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
