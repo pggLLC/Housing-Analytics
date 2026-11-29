@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T22:15:22.086Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T22:32:33.991Z. Do not edit by hand.
 
 ---
 
@@ -2061,7 +2061,7 @@
 
 ## Test Files
 
-821 test files found.
+822 test files found.
 
 | File | Size |
 |------|------|
@@ -2599,6 +2599,7 @@
 | `test/pma-small-area-confidence.test.js` | 1.9 KB |
 | `test/pma-suppressed-acs-not-zero.test.js` | 17.7 KB |
 | `test/pma-tract-display.test.js` | 8.4 KB |
+| `test/pma-tract-picker-load-state.test.js` | 11.1 KB |
 | `test/pma-transit-stops.test.js` | 30.4 KB |
 | `test/pma-transit.test.js` | 15.9 KB |
 | `test/pma-utility-not-measured.test.js` | 2.3 KB |
