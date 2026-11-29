@@ -151,6 +151,18 @@
         p.all = all; p.kept = kept;
         p.mix = sized(p.units, local, DC);
         p.capture = capture(p.mix, local);
+        // Balanced promises each deeper band stays within 10% of the renters who qualify for the sizes it is built
+        // in. Sizing can leave a size out (and its renters with it), so check again after sizing and move any excess
+        // home to 60% AMI (Codex, HA #3073: one 30% home against six one-bedroom renters in a small county).
+        if (p.key === 'balanced') {
+          for (var guard = 0; guard < 500; guard++) {
+            var over = p.capture.rows.filter(function (r) { return r.band < 60 && r.share != null && r.share > GOOD && p.units[r.band] > 0; })[0];
+            if (!over) break;
+            p.units[over.band] -= 1; p.units[60] += 1;
+            p.mix = sized(p.units, local, DC);
+            p.capture = capture(p.mix, local);
+          }
+        }
         var r = DC.computeWithMix(p.mix);
         if (!r) { p.reason = 'the homes come from a Market Analysis schedule, not the tiers'; p.explain = explain(p); return p; }
         var o = DC.getOutputRecords(r, 'rental');
@@ -173,6 +185,14 @@
 
   // ── On the page ──────────────────────────────────────────────────────────────
   var last = null;
+  // What the comparison was worked out from: every deal input except the 30-60% AMI homes the mixes set (Codex,
+  // HA #3073). If any of it changes, the comparison is cleared rather than shown against a different deal.
+  function signature() {
+    return Array.prototype.map.call(document.querySelectorAll('input,select,textarea'), function (e) {
+      if (!e.id || /^d[cq]-(units-(30|40|50|60)|split-(30|40|50|60)|chk-(30|40|50|60)|br-(30|40|50|60))\b/.test(e.id) || e.closest('#dc-mix-options')) return '';
+      return e.id + '=' + (e.type === 'checkbox' || e.type === 'radio' ? e.checked : e.value);
+    }).join('|');
+  }
   function figureRows(c) {
     var m = c.mixes;
     function row(label, fn) { return '<tr><th scope="row">' + esc(label) + '</th>' + m.map(function (x) { return '<td>' + esc(fn(x)) + '</td>'; }).join('') + '</tr>'; }
@@ -215,9 +235,8 @@
   }
   function pdf() {
     if (!last || last.unavailable || !global.jspdf || !global.DealReportPdf || !global.DealReportPdf.buildMixComparison) return;
-    var share = global.__DealCalcShare, link = null;
-    try { link = share && share.buildSnapshot ? share.buildSnapshot().url : null; } catch (_) { link = null; }
-    var doc = global.DealReportPdf.buildMixComparison(global.jspdf.jsPDF, { comparison: last, link: link, place: last.need.label });
+    // The link opens the deal as it stood when the mixes were worked out, so it reproduces every figure in the PDF.
+    var doc = global.DealReportPdf.buildMixComparison(global.jspdf.jsPDF, { comparison: last, link: last.link || null, place: last.need.label });
     global.DealReportPdf.finish(doc, 'COHO Analytics income mix comparison');
     doc.save('income-mix-comparison.pdf');
   }
@@ -245,9 +264,18 @@
       if (t.closest('[data-mix-run]')) {
         var out = box.querySelector('[data-mix-out]');
         out.innerHTML = '<p role="status">Working out three mixes…</p>';
-        compare().then(function (c) { last = c; render(box, c); }, function (err) { out.innerHTML = '<p role="status">The comparison could not be made: ' + esc(err && err.message || err) + '</p>'; });
+        var sig = signature(), link = null;
+        try { link = global.__DealCalcShare && global.__DealCalcShare.buildSnapshot ? global.__DealCalcShare.buildSnapshot().url : null; } catch (_) { link = null; }
+        compare().then(function (c) { c.sig = sig; c.link = link; last = c; render(box, c); }, function (err) { out.innerHTML = '<p role="status">The comparison could not be made: ' + esc(err && err.message || err) + '</p>'; });
       } else if (t.closest('[data-mix-use]')) useMix(t.closest('[data-mix-use]').getAttribute('data-mix-use'));
       else if (t.closest('[data-mix-pdf]')) pdf();
+    });
+    document.addEventListener('deal-calc:updated', function () {
+      if (!last || last.unavailable || last.sig === signature()) return;
+      last = null;
+      var out = box.querySelector('[data-mix-out]'), st = box.querySelector('[data-mix-status]');
+      if (st) st.textContent = '';
+      if (out) out.innerHTML = '<p role="status" data-mix-stale style="margin:.4rem 0 0;">The deal changed after these mixes were worked out. Compare again to see them for the deal as it is now.</p>';
     });
   }
   function boot() {

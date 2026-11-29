@@ -79,6 +79,7 @@ try {
   await tab.click('#dc-mix-options [data-mix-run]');
   await tab.waitForSelector('#dc-mix-options table', { timeout: 60000 });
   const c = await tab.evaluate(() => JSON.parse(JSON.stringify(window.DcMixOptions.last())));
+  const wantLink = await tab.evaluate(() => window.__DealCalcShare.buildSnapshot().url);
   ok(!c.unavailable && c.mixes.length === 3, 'three mixes: ' + (c.unavailable || ''));
   ok(c.mixes.map((m) => m.key).join() === 'need,balanced,workforce', 'the mixes are most need, balanced, workforce');
   const total = c.total;
@@ -132,8 +133,13 @@ try {
     for (const k of ['noi', 'mortgage', 'gap']) ok(text.includes(money(m.figures[k])), `the PDF shows ${m.name} ${k} ${money(m.figures[k])}`);
   }
   for (const l of c.limits) ok(text.includes(l.slice(0, 60)), 'the PDF carries the limit: ' + l.slice(0, 60));
-  const want = await tab.evaluate(() => window.__DealCalcShare.buildSnapshot().url);
-  ok(doc.links.some((l) => l.page === 1 && l.url === want), 'the PDF links back to this deal');
+  ok(doc.links.some((l) => l.page === 1 && l.url === wantLink), 'the PDF links to the deal as it stood when the mixes were worked out');
+  // Codex, HA #3073: change another input (the loan rate) and the comparison is cleared, not shown against the new deal.
+  await tab.evaluate(() => { const e = document.getElementById('dc-rate'); e.value = String(Number(e.value) + 0.5); e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); });
+  await tab.waitForTimeout(1500);
+  const stale = await tab.evaluate(() => ({ last: window.DcMixOptions.last(), note: !!document.querySelector('#dc-mix-options [data-mix-stale]'), table: !!document.querySelector('#dc-mix-options table') }));
+  ok(stale.last === null && stale.note && !stale.table, `a changed deal clears the comparison (${JSON.stringify(stale)})`);
+
   // Codex, HA #3073: homes at other bands (here 80% AMI) stay as entered; the mixes share out only the rest, so the
   // deal's homes still add up and its rents can still be worked out.
   await tab.evaluate(() => {
@@ -156,6 +162,16 @@ try {
   const kd = await tab.evaluate(() => ({ u80: Number(document.getElementById('dc-units-80').value), u60: Number(document.getElementById('dc-units-60').value),
     rents: window.__DealCalc.getOutputRecords(window.__DealCalc.getResult(), 'rental').annualRents }));
   ok(kd.u80 === 10 && kd.u60 === total - 10 && kd.rents && !kd.rents.unavailableReason, `"Use this mix" keeps the 80% homes and the deal still prices (${JSON.stringify(kd)})`);
+  // Codex, HA #3073: in a small county (San Juan) sizing can leave a size out; Balanced still keeps each deeper band
+  // within 10% of the renters who qualify for the sizes it is built in.
+  await tab.evaluate(() => { const set = (id, v) => { const e = document.getElementById(id); e.checked = v; e.dispatchEvent(new Event('change', { bubbles: true })); }; set('dc-chk-80', false); });
+  await tab.selectOption('#dq-county', '08111');
+  await tab.waitForTimeout(4000);
+  await tab.click('#dc-mix-options [data-mix-run]');
+  await tab.waitForFunction(() => { const l = window.DcMixOptions.last(); return l && (l.unavailable || l.need.label !== undefined) && /San Juan/.test(l.need ? l.need.label : ''); }, null, { timeout: 30000 });
+  const sj = await tab.evaluate(() => JSON.parse(JSON.stringify(window.DcMixOptions.last().mixes[1])));
+  ok(sj.capture.rows.filter((r) => r.band < 60).every((r) => r.share <= 0.10), `San Juan Balanced: deeper bands within 10% (${JSON.stringify(sj.capture.rows.map((r) => [r.band, r.homes, r.renters]))})`);
+
   ok(doc.pages >= 5 && doc.pages <= 8, `a short PDF (${doc.pages} pages)`);
   ok(!errors.length, 'page errors: ' + errors.slice(0, 3).join(' | '));
   await ctx.close();
