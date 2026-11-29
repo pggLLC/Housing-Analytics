@@ -6587,10 +6587,18 @@
     if (!bands.length || !fips) return;
     function say(html) { if (!metaEl) return; var p = document.createElement('p'); p.style.margin = '.35rem 0 0'; p.innerHTML = html; metaEl.appendChild(p); }
     if (!MT || typeof MT.localMix !== 'function') { say('Bedroom sizes left as they were: the local renter count is not on this page.'); return; }
-    var stamp = bands.map(function (b) { return b + ':' + unitsByBand[b]; }).join(',');
+    // Snapshot the band totals and every bedroom-size cell; any edit while the count runs wins.
+    function entries() {
+      return bands.map(function (b) {
+        return [''].concat(SPLIT_BR_TYPES.map(function (br) { return '-' + br; })).map(function (sfx) {
+          var el = document.getElementById('dc-units-' + b + sfx); return b + sfx + ':' + (el ? el.value : '');
+        }).join(',');
+      }).join(';');
+    }
+    var stamp = entries();
     MT.localMix(String(fips), bands).then(function (mix) {
-      // The person changed the county or the homes while the count ran: leave their entries alone.
-      if (_countyFips !== fips || bands.map(function (b) { var el = document.getElementById('dc-units-' + b); return b + ':' + (el ? el.value : ''); }).join(',') !== stamp) return;
+      // The person changed the county, the homes or a size while the count ran: leave their entries alone.
+      if (_countyFips !== fips || entries() !== stamp) return;
       if (!mix || mix.unavailable) { say('Bedroom sizes left as they were: ' + _esc(mix && mix.unavailable || 'the renter count is unavailable') + '.'); return; }
       var sizes = ['1br', '2br', '3br'], lines = [], skipped = [];
       var origin = countySource({ source: 'COHO count of renters who qualify, the CHFA market-study way (HUD CHAS 2018-2022 scaled to Census ACS 2020-2024 renters; CHFA 2026 income limits)',

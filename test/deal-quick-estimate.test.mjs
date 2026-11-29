@@ -303,6 +303,31 @@ try {
     await w.ctx.close();
   }
 
+  // A size typed while the renter count is still loading wins over the late count (Codex P2, #3072).
+  {
+    const w = await open(browser);
+    const t = w.tab;
+    await t.selectOption('#dq-county', MESA);
+    await settle(t);
+    await t.evaluate(() => {
+      const MT = window.DcMarketTest, real = MT.localMix.bind(MT);
+      window.__mixGate = new Promise((go) => { window.__mixGo = go; });
+      MT.localMix = (...a) => window.__mixGate.then(() => real(...a));
+    });
+    await t.evaluate(() => document.getElementById('dc-ami-prefill').click());
+    await t.waitForTimeout(300);
+    const band = await t.evaluate(() => [30, 50, 60].find((p) => Number(document.getElementById('dc-units-' + p).value) > 0));
+    ok(!!band, 'non-vacuous: the pre-fill set a tier before the count came back (' + band + '%)');
+    await t.fill('#dc-units-' + band + '-3br', '2');
+    await t.dispatchEvent('#dc-units-' + band + '-3br', 'input');
+    await t.evaluate(() => window.__mixGo());
+    await t.waitForTimeout(4000);
+    ok(await t.$eval('#dc-units-' + band + '-3br', (u) => u.value) === '2', 'the size typed while the count loaded is kept');
+    ok(!/Bedroom sizes from local renters/.test(await t.$eval('#dc-ami-prefill-meta', (m) => m.textContent)), 'the late count does not claim the sizes');
+    ok(w.errors.length === 0, 'no page errors: ' + w.errors.slice(0, 3).join(' | '));
+    await w.ctx.close();
+  }
+
   // paul's walkthrough, 27 Nov 2026 ("I'm getting errors", "even when they match"): Mesa, $20.2M, 9%, one home at
   // 20% (3 bedrooms) and one at 70% beside the default 60. The 70% home earns no credit under the 40-60 election,
   // so the law needs floor space (26 U.S.C. 42(c)(1)(B)). The panel must say why, take the floor space or the

@@ -122,7 +122,7 @@ async function expected(page) {
       .forEach((k) => { if (o[k] && o[k].display && !o[k].unavailableReason) figures[k] = o[k].display; });
     const size = (b) => { const m = /^(\d)BR$/i.exec(b); return m ? m[1] + '-bedroom' : 'studio'; };
     return { figures, years: r.projection.years,
-      rows: r.pricedRows.filter((x) => x.units > 0).map((x) => ({ tier: x.tier === 'market' ? 'Market rate' : x.tier + '% AMI', size: size(x.bedrooms), units: x.units, rent: x.contractRent })),
+      rows: r.pricedRows.filter((x) => x.units > 0).map((x) => ({ tier: x.tier === 'market' ? 'Market rate' : x.tier + '% AMI', size: size(x.bedrooms), units: x.units, rent: x.contractRent != null ? x.contractRent : x.rent })),
       headings: ['The deal at a glance', 'Homes and rents', 'Sources and uses', 'Operating budget, year 1', 'Main assumptions'] };
   });
 }
@@ -222,6 +222,22 @@ function checkScreenshot(label, r, expectPt) {
     await page.selectOption('#dc-rent-limit-regime', 'chfa_lihtc');
     await page.waitForTimeout(1500);
     console.log('  ok  market-rate rents: no credit financing claimed');
+
+    // Unrestricted homes carry their rent in the engine's `rent` field; the report must print it (Codex P2, #3072).
+    const baseUnits = await page.inputValue('#dc-units');
+    await page.fill('#dc-units', String(+baseUnits + 10));
+    await page.dispatchEvent('#dc-units', 'input'); await page.dispatchEvent('#dc-units', 'change');
+    await page.waitForTimeout(1500);
+    const withMkt = await expected(page);
+    const mktRows = withMkt.rows.filter((x) => x.tier === 'Market rate');
+    assert.ok(mktRows.length && mktRows.every((x) => typeof x.rent === 'number'), 'the calculator prices the unrestricted homes');
+    await page.evaluate(() => { window.__pdfs.length = 0; });
+    await page.click('#dc-share-pdf');
+    await page.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: +(process.env.PDF_TIMEOUT || 120000), polling: 500 });
+    checkReport('Download PDF, with unrestricted homes', await inspect(page), withMkt);
+    await page.fill('#dc-units', baseUnits);
+    await page.dispatchEvent('#dc-units', 'input'); await page.dispatchEvent('#dc-units', 'change');
+    await page.waitForTimeout(1500);
 
     // If the report cannot be built, both buttons still give a whole, drawn screenshot PDF.
     // Record, at the moment each PDF captures the page, whether every chart on it is drawn.

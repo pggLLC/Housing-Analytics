@@ -308,9 +308,11 @@
     if (rows.length) {
       var totalHomes = 0, totalRent = 0;
       var body = rows.map(function (x) {
-        var yr = num(x.contractRent) ? x.contractRent * 12 * x.units : null;
+        // Market-rate rows carry their rent in `rent`; restricted rows in `contractRent`.
+        var mo = num(x.contractRent) ? x.contractRent : (num(x.rent) ? x.rent : null);
+        var yr = mo != null ? mo * 12 * x.units : null;
         totalHomes += x.units; if (yr != null) totalRent += yr;
-        return [tierWord(x.tier), bedroomWord(x.bedrooms), count(x.units), money(x.contractRent), money(yr)];
+        return [tierWord(x.tier), bedroomWord(x.bedrooms), count(x.units), money(mo), money(yr)];
       });
       var totalRow = ['Total', '', count(totalHomes), '', shown(o, 'annualRents')];
       var tb = T(['Income limit', 'Size', 'Homes', 'Rent a month', 'Rent a year'], body.concat([totalRow]));
