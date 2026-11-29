@@ -130,24 +130,30 @@
   // payment if vacancy rises 5 points, with each deeper band within 10% of the renters who qualify. Worked down from
   // the most-need mix one home at a time with the calculator's own engine.
   var STRESS_FLOOR = 1;
+  // Returns the mix with limit 'capture' or 'coverage' (what stops one more deep home), null if no mix keeps
+  // coverage, or { unknown: 'capture' | 'coverage' } when a test could not be worked out (AGENTS.md: unknown is not
+  // a pass or a fail).
   function sweetSpot(total, most, local, DC) {
-    var deepMax = (most[30] || 0) + (most[50] || 0), r30 = deepMax ? (most[30] || 0) / deepMax : 1, known = false;
+    var deepMax = (most[30] || 0) + (most[50] || 0), r30 = deepMax ? (most[30] || 0) / deepMax : 1, known = false, limit = null;
+    if (deepMax > 0 && !(local && local.byBand)) return { unknown: 'capture' };
     for (var k = deepMax; k >= 0; k--) {
       var units = { 30: Math.round(k * r30) };
       units[50] = k - units[30]; units[60] = total - k;
-      var cap = capture(sized(units, local, DC), local);
-      if (cap.rows.some(function (r) { return r.band < 60 && r.share != null && r.share > GOOD; })) continue;
+      var deepRows = capture(sized(units, local, DC), local).rows.filter(function (r) { return r.band < 60; });
+      if (deepRows.some(function (r) { return r.share == null; })) return { unknown: 'capture' };
+      if (deepRows.some(function (r) { return r.share > GOOD; })) { limit = 'capture'; continue; }
       var r = DC.computeWithMix(sized(units, local, DC));
       if (!r) return null;
       var v = r.stress && r.stress.vac5 && r.stress.vac5.dscr;
-      if (num(v)) known = true;
-      if (num(v) && v >= STRESS_FLOOR) {
-        return { key: 'sweet', name: 'Need that pencils', units: units, deepMax: deepMax,
+      if (!num(v)) { limit = limit || 'unknown'; continue; }
+      known = true;
+      if (v >= STRESS_FLOOR) {
+        return { key: 'sweet', name: 'Need that pencils', units: units, deepMax: deepMax, limit: k === deepMax ? null : limit,
           rule: 'The most homes at 30% and 50% AMI (in the local shortfall\'s proportions) for which rent still covers the loan payment if vacancy rises 5 points, with each deeper band within 10% of the renters who qualify; the rest at 60% AMI.' };
       }
+      limit = 'coverage';
     }
-    // Not found is only "no mix pencils" if coverage was worked out; otherwise it is not known (AGENTS.md).
-    return known ? null : { unknown: true };
+    return known ? null : { unknown: 'coverage' };
   }
   // The tradeoff between serving the need and operating income, in plain words, from the mixes' own figures.
   function tradeoff(mixes, found, unknown) {
@@ -163,8 +169,12 @@
     if (spot) {
       var sd = (spot.units[30] || 0) + (spot.units[50] || 0);
       out += sd >= deep ? ' Here even the most-need mix keeps rent covering the loan if vacancy rises 5 points, so the need that pencils is the most-need mix itself.'
-        : ' The need that pencils here is ' + sd + ' homes at 30% or 50% AMI (' + (spot.units[30] || 0) + ' and ' + (spot.units[50] || 0) + '): the most for which rent still covers the loan payment if vacancy rises 5 points. Deeper than that, the deal leans on rental assistance or an operating reserve.';
-    } else if (unknown) out += ' Where the need stops paying its way could not be worked out: the calculator could not work out debt coverage for these mixes; check the inputs it flags above.';
+        : ' The need that pencils here is ' + sd + ' homes at 30% or 50% AMI (' + (spot.units[30] || 0) + ' and ' + (spot.units[50] || 0) + '): the most for which rent still covers the loan payment if vacancy rises 5 points and each deeper band stays within 10% of the renters who qualify. ' +
+          (spot.limit === 'capture' ? 'What stops it going deeper here is the market, not the money: one more deep home would need more than 10% of the renters who qualify for it.'
+            : spot.limit === 'coverage' ? 'Deeper than that, rent no longer covers the loan if vacancy rises 5 points, so the deal leans on rental assistance or an operating reserve.'
+              : 'Deeper than that, the calculator could not work out debt coverage, so whether more deep homes pay their way is not known.');
+    } else if (unknown === 'capture') out += ' Where the need stops paying its way is not shown: the renters who qualify could not be counted, so the 10% capture test cannot be checked.';
+    else if (unknown) out += ' Where the need stops paying its way could not be worked out: the calculator could not work out debt coverage for these mixes; check the inputs it flags above.';
     else out += ' No mix keeps rent covering the loan payment if vacancy rises 5 points; the cost, rate or expenses need to change before any mix pays its way.';
     out += ' The calculator uses the same vacancy for every mix; in practice homes at 30% AMI often fill fastest and stay full, which it does not credit.';
     return out;
@@ -209,7 +219,7 @@
       }
       var mixes = plans(total, need).map(work);
       var spot = sweetSpot(total, mixes[0].units, local, DC);
-      var unknown = !!(spot && spot.unknown);
+      var unknown = spot && spot.unknown ? spot.unknown : null;
       if (spot && !unknown) mixes.splice(1, 0, work(spot));
       return { mixes: mixes, need: need, local: local, total: total, kept: kept, all: all, tradeoff: tradeoff(mixes, !!spot && !unknown, unknown),
         area: local && local.area ? local.area : null, vacancy: (document.getElementById('dc-vacancy') || {}).value || null, limits: LIMITS.slice() };
@@ -320,6 +330,6 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
-  global.DcMixOptions = { compare: compare, plans: plans, sized: sized, capture: capture, explain: explain, LIMITS: LIMITS, STRESS_FLOOR: STRESS_FLOOR,
+  global.DcMixOptions = { compare: compare, plans: plans, sized: sized, sweetSpot: sweetSpot, tradeoff: tradeoff, capture: capture, explain: explain, LIMITS: LIMITS, STRESS_FLOOR: STRESS_FLOOR,
     last: function () { return last; } };
 })(window);

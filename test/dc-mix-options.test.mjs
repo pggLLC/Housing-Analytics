@@ -140,6 +140,20 @@ try {
   ok(capChk.renters === 10 && capChk.share === 0.1, `capture uses the engine's count for the sizes offered (${capChk.renters}, ${capChk.share})`);
   ok(/no renters in the area qualify/.test(capChk.none), 'no qualifying renters is named as a lease-up risk: ' + capChk.none);
 
+  // Codex, HA #3073: say which test stops the need going deeper, and do not certify a mix when capture is unknown.
+  const lim = await tab.evaluate(() => {
+    const M = window.DcMixOptions, real = window.__DealCalc;
+    const rich = { splitByShares: real.splitByShares, computeWithMix: () => ({ stress: { vac5: { dscr: 1.2 } } }) };
+    const local = { byBand: { 30: { '1br': 4, '2br': 4, '3br': 2 }, 50: { '1br': 4, '2br': 4, '3br': 2 }, 60: { '1br': 400, '2br': 400, '3br': 200 } }, poolFor: () => 10 };
+    const capLimited = M.sweetSpot(60, { 30: 40, 50: 20, 60: 0 }, local, rich);
+    const noCount = M.sweetSpot(60, { 30: 40, 50: 20, 60: 0 }, null, rich);
+    const words = M.tradeoff([{ units: { 30: 40, 50: 20, 60: 0 } }, Object.assign({}, capLimited), { units: { 30: 0, 50: 0, 60: 60 } }], true, null);
+    return { limit: capLimited && capLimited.limit, units: capLimited && capLimited.units, noCount, words };
+  });
+  ok(lim.limit === 'capture' && /the market, not the money/.test(lim.words) && !/rental assistance/.test(lim.words), `a capture-limited mix says the market stops it, not money (${JSON.stringify(lim.units)}): ${lim.words}`);
+  ok(lim.noCount && lim.noCount.unknown === 'capture', 'no renter count: the need that pencils is not certified');
+  ok(bal.key === 'sweet' && /rental assistance or an operating reserve/.test(c.tradeoff), 'in Mesa, coverage is what stops it going deeper');
+
   // Codex, HA #3073: an unknown gap is not "no gap".
   const words = await tab.evaluate(() => window.DcMixOptions.explain({ units: { 30: 6, 50: 12, 60: 42 }, all: 60, figures: { noi: 1, mortgage: 1, equity: 1, gap: null } }).pencils);
   ok(!/no gap/.test(words) && /could not be worked out/.test(words), 'an unknown gap is said to be unknown, not "no gap": ' + words);
