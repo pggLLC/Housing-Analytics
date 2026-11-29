@@ -176,6 +176,10 @@ try {
   // Codex, HA #3073: rounded bands add up to the homes in the deal (Crested Butte's 58/2/0 shortfall, 15 homes).
   const cb = await tab.evaluate(() => window.DcMixOptions.plans(15, { gaps: { 30: 58, 50: 2, 60: 0 }, total: 60, label: 'test' })[0].units);
   ok(cb[30] + cb[50] + cb[60] === 15 && cb[60] >= 0, 'most need keeps to the 15 homes: ' + JSON.stringify(cb));
+  // Codex, HA #3073: a studio or 4BR fallback band is counted as homes, and its capture is unknown, not skipped.
+  const fb = await tab.evaluate(() => JSON.parse(JSON.stringify(window.DcMixOptions.capture({ 30: { studio: 40 }, 50: { '4br': 20 }, 60: {} },
+    { byBand: { 30: { '1br': 0, '2br': 0, '3br': 0 }, 50: { '1br': 0, '2br': 0, '3br': 0 } }, poolFor: () => 0, bySizeFor: () => ({}) }))));
+  ok(fb.rows.length === 2 && fb.rows.every((r) => r.homes > 0 && r.renters === null), 'studio and 4BR fallback bands keep their homes, with capture unknown: ' + JSON.stringify(fb.rows));
   // Codex, HA #3073: an unknown gap is not "no gap".
   const words = await tab.evaluate(() => window.DcMixOptions.explain({ units: { 30: 6, 50: 12, 60: 42 }, all: 60, figures: { noi: 1, mortgage: 1, equity: 1, gap: null } }).pencils);
   ok(!/no gap/.test(words) && /could not be worked out/.test(words), 'an unknown gap is said to be unknown, not "no gap": ' + words);

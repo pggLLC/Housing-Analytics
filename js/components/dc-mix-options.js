@@ -26,7 +26,6 @@
   function pct(v) { return num(v) ? (Math.round(v * 1000) / 10).toFixed(1).replace(/\.0$/, '') + '%' : 'not available'; }
   function times(v) { return num(v) ? v.toFixed(2) + 'x' : 'not available'; }
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function sum(o) { return SIZES.reduce(function (t, k) { return t + (o && o[k] > 0 ? o[k] : 0); }, 0); }
 
   // Homes per band -> homes per band and size. counts = renters per size in each band; a band with no count keeps
   // the tier's own single size (dc-br-<band>).
@@ -48,10 +47,14 @@
   function capture(mix, local) {
     var rows = [], max = null;
     BANDS.forEach(function (b) {
-      var m = mix[b] || {}, homes = sum(m);
+      // Every size the band's homes come in, including a studio or 4BR fallback (Codex, HA #3073).
+      var m = mix[b] || {}, all = Object.keys(m).filter(function (k) { return m[k] > 0; });
+      var homes = all.reduce(function (t, k) { return t + m[k]; }, 0);
       if (!homes) return;
       var counts = local && local.byBand && local.byBand[b];
-      if (!counts) { rows.push({ band: b, homes: homes, renters: null, share: null, sizes: [] }); return; }
+      // Renters are counted for 1 to 3 bedrooms only, so a band with other sizes has no capture we can certify.
+      var uncounted = all.some(function (k) { return SIZES.indexOf(k) < 0; });
+      if (!counts || uncounted) { rows.push({ band: b, homes: homes, renters: null, share: null, sizes: [] }); return; }
       var offered = SIZES.filter(function (k) { return m[k] > 0; });
       // The band's renters for the sizes its homes come in, counted by the engine for just those sizes; the
       // three-size split is only a fallback.
