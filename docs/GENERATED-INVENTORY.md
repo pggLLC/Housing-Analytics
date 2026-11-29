@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T03:24:40.093Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T03:32:50.325Z. Do not edit by hand.
 
 ---
 
@@ -91,7 +91,7 @@
 | `sunday-digest.html` | Sunday Digest | COHO Analytics | 4.2 KB |
 | `terms-of-use.html` | Terms of Use | COHO Analytics | 8.9 KB |
 | `where-housing-money-goes.html` | Where Colorado's Housing Money Goes | COHO Analytics | 3.4 KB |
-| `working-paper.html` | Instrumenting Housing Need | COHO Analytics | 77.3 KB |
+| `working-paper.html` | Instrumenting Housing Need | COHO Analytics | 77.2 KB |
 
 ---
 
@@ -2060,7 +2060,7 @@
 
 ## Test Files
 
-819 test files found.
+820 test files found.
 
 | File | Size |
 |------|------|
@@ -2415,6 +2415,7 @@
 | `test/hna-unknown-geoid.test.js` | 2.8 KB |
 | `test/hna-view-content-parity.test.js` | 6.9 KB |
 | `test/hna-workflow-autosave.test.js` | 4.2 KB |
+| `test/hna-zero-population-wording.test.js` | 3.1 KB |
 | `test/home-answer-card.test.js` | 11.9 KB |
 | `test/home-jurisdiction-search.test.js` | 8.7 KB |
 | `test/home-need-map-legend-colors.test.js` | 4.1 KB |
