@@ -722,8 +722,10 @@
     });
     window.print();
   }
-  function appendReportPages(pdf, report) {
+  // footerSpace: room kept free at the foot of each page for a page footer (the deal report has one).
+  function appendReportPages(pdf, report, footerSpace) {
     var margin = 40, pageW = pdf.internal.pageSize.getWidth(), pageH = pdf.internal.pageSize.getHeight();
+    var bottom = pageH - margin - (footerSpace || 0);
     var y = margin;
     pdf.addPage();
     function write(text, size) {
@@ -731,19 +733,36 @@
       // Standard PDF fonts do not cover these mathematical Unicode glyphs.
       var printable = String(text).replace(/[‐‑‒–—−]/g, '-').replace(/≤/g, '<=').replace(/≥/g, '>=');
       pdf.splitTextToSize(printable, pageW - margin * 2).forEach(function (line) {
-        if (y + size > pageH - margin) { pdf.addPage(); y = margin; }
+        if (y + size > bottom) { pdf.addPage(); y = margin; }
         pdf.text(line, margin, y); y += size * 1.4;
       });
       y += 8;
     }
     reportSections(report).forEach(function (section) {
-      if (y + 50 > pageH - margin) { pdf.addPage(); y = margin; }
+      if (y + 50 > bottom) { pdf.addPage(); y = margin; }
       write(section.heading, 14);
       (section.entries.length ? section.entries : [{ text: section.empty }]).forEach(function (entry) { write(entry.text, 10); });
     });
   }
 
-  // ── Public — Export PDF (html2canvas + jsPDF; print fallback) ─────────
+  // The place as a reader says it: the county's name without the HUD area suffix.
+  function _reportPlace() {
+    var sel = document.getElementById('dc-county-select');
+    var t = sel && sel.selectedIndex > 0 && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
+    return t ? t.split(/\s+[-–—]\s+/)[0] : 'the selected county';
+  }
+  // The report's second line: place, deal type and when it was made.
+  function _reportSubtitle() {
+    var parts = [];
+    var sel = document.getElementById('dc-county-select');
+    var county = sel && sel.selectedIndex > 0 && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
+    parts.push(county ? county : 'No county picked');
+    parts.push(_dealMode() === 'ownership' ? 'For-sale ownership deal' : 'Rental (LIHTC) deal');
+    parts.push('Made ' + new Date().toLocaleString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }));
+    return parts.join('  |  ');
+  }
+
+  // ── Public — Export PDF (deal report; page picture, then print, as fallbacks) ─────────
   async function exportPdf(filename) {
     var outFile = filename || 'deal-calculator-scenario.pdf';
     var btn = document.getElementById('dc-share-pdf');
@@ -751,7 +770,7 @@
     try {
       snapshot = buildSnapshot();
       if (btn) btn.disabled = true;
-      if (!window.html2canvas || !window.jspdf) {
+      if (!window.jspdf || (!window.DealReportPdf && !window.html2canvas)) {
         _showShareToast('PDF libs not loaded — using print dialog', 'warn');
         printReport(snapshot.reportMeta);
         return;
@@ -759,6 +778,30 @@
       _showShareToast('Generating PDF…', 'info');
       var jsPDF = window.jspdf.jsPDF;
       var node = document.querySelector('main') || document.body;
+      // The deal report: the page written out as text and real tables
+      // (js/deal-report-pdf.js). The page picture below is the fallback.
+      if (window.DealReportPdf) {
+        try {
+          var report = (await window.DealReportPdf.build(jsPDF, {
+            title: 'Deal Calculator report',
+            subtitle: _reportSubtitle(),
+            place: _reportPlace(),
+            link: snapshot.url,
+            snapshot: snapshot,
+            sections: reportSections(snapshot.reportMeta)
+          })).pdf;
+          if (snapshot.rentLimits && typeof report.setProperties === 'function') {
+            report.setProperties({ title: 'Deal Calculator report', subject: JSON.stringify({ rentLimits: snapshot.rentLimits, utilityAllowance: snapshot.utilityAllowance, rentSchedule: snapshot.rentSchedule }) });
+          }
+          window.DealReportPdf.finish(report, 'COHO Analytics Deal Calculator report');
+          report.save(outFile);
+          _showShareToast('PDF downloaded ✓');
+          return;
+        } catch (reportErr) {
+          console.warn('[DealCalc] deal report PDF failed; making a page picture instead', reportErr);
+          if (!window.html2canvas) throw reportErr;
+        }
+      }
       var bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#ffffff';
       var rentLimits = snapshot.rentLimits;
       // Draw every chart now: a background tab holds back the animation frame
@@ -770,7 +813,11 @@
           try { ch.stop(); ch.resize(); ch.update('none'); } catch (_) { /* keep exporting */ }
         });
       }
-      var canvas = await window.html2canvas(node, { scale: 1.5, useCORS: true, backgroundColor: bg });
+      // A browser canvas comes back blank past about 32,000 px a side (65,535 in
+      // Chromium); on a phone this page is ~47,000 px tall, so cap the scale; on a phone or
+      // tablet also keep the whole capture under 16 million pixels (iPhone Safari).
+      var tall = Math.max(1, node.scrollHeight || (node.getBoundingClientRect ? node.getBoundingClientRect().height : 0) || 1);
+      var canvas = await window.html2canvas(node, { scale: Math.min(1.5, 30000 / tall, window.innerWidth < 800 ? Math.sqrt(16000000 / (tall * Math.max(1, node.scrollWidth || 1))) : Infinity), useCORS: true, backgroundColor: bg });
       var pdf = new jsPDF({ orientation: 'p', unit: 'pt', format: 'letter' });
       if (rentLimits && typeof pdf.setProperties === 'function') {
         pdf.setProperties({ subject: JSON.stringify({ rentLimits: rentLimits, utilityAllowance: snapshot.utilityAllowance, rentSchedule: snapshot.rentSchedule }) });

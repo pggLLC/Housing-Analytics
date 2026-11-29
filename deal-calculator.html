@@ -148,6 +148,7 @@
   <script defer src="js/vendor/html2canvas-pro.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script defer src="js/deal-calculator-report-meta.js"></script>
+  <script defer src="js/deal-report-pdf.js"></script>
   <script defer src="js/deal-calculator-share.js"></script>
   <!-- "Continue in Financials": after the share script, whose link settings it carries. -->
   <script defer src="js/components/calc-financials-link.js"></script>
@@ -1183,7 +1184,12 @@
             window.removeEventListener('afterprint', cleanup);
           };
           window.addEventListener('afterprint', cleanup);
-          if (window.ExportPanel) {
+          var share = window.__DealCalcShare;
+          if (share && typeof share.exportPdf === 'function' && window.DealReportPdf) {
+            // The same deal report as "Download PDF" (text and real tables).
+            var stamp = new Date().toISOString().slice(0, 10);
+            share.exportPdf('coho-pro-forma-' + stamp + '.pdf').then(cleanup, cleanup);
+          } else if (window.ExportPanel) {
             // A PDF download fires no afterprint, so take the page out of
             // print layout once the file is made (or the print fallback runs).
             var made = ExportPanel.exportDeal({});

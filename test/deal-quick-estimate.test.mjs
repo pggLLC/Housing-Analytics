@@ -267,8 +267,9 @@ try {
     await w.ctx.close();
   }
 
-  // A bedroom row left open while the full calculator's "Pre-fill from local need" sets new tier totals and clears
-  // their sizes (Codex, #3046): the new totals stand, the row closes, and "One size" can't zero the tier.
+  // A bedroom row left open while the full calculator's "Pre-fill from local need" sets new tier totals (Codex, #3046).
+  // Since 29 Nov 2026 the pre-fill also splits each tier by bedroom size from local renters (paul): the new totals
+  // stand, the split adds up to each tier, and the quick view shows the same split.
   {
     const w = await open(browser);
     const t = w.tab;
@@ -278,21 +279,52 @@ try {
     for (const p of [30, 50, 60]) await t.click('#dq-more-' + p);
     const all0 = await v('dc-units');
     await t.evaluate(() => document.getElementById('dc-ami-prefill').click());
+    await t.waitForFunction(() => /Bedroom sizes/.test(document.getElementById('dc-ami-prefill-meta').textContent), null, { timeout: 60000, polling: 300 });
     await settle(t);
+    const SIZES = ['studio', '1br', '2br', '3br', '4br'];
     const filled = [];
     for (const p of [30, 50, 60]) {
       const n = Number(await v('dc-units-' + p));
-      const cleared = await t.evaluate((q) => ['studio', '1br', '2br', '3br', '4br'].every((b) => !(Number(document.getElementById('dc-units-' + q + '-' + b).value) > 0)), p);
-      if (n > 0 && cleared) filled.push({ p, n });
+      const split = await t.evaluate((q) => ['studio', '1br', '2br', '3br', '4br'].map((b) => Number(document.getElementById('dc-units-' + q + '-' + b).value) || 0), p);
+      if (n > 0) filled.push({ p, n, split });
     }
-    ok(filled.length > 0, 'non-vacuous: the local-need pre-fill put homes in a tier and cleared its sizes: ' + JSON.stringify(filled) + ' ' + await t.$eval('#dc-ami-prefill-meta', (m) => m.textContent));
+    ok(filled.length > 0, 'non-vacuous: the local-need pre-fill put homes in a tier: ' + await t.$eval('#dc-ami-prefill-meta', (m) => m.textContent));
     for (const f of filled) {
-      if (await t.$eval('#dq-split-' + f.p, (r) => !r.hidden)) await t.click('#dq-split-' + f.p + ' button[data-dq-act="close"]');
-      ok(await t.$eval('#dq-split-' + f.p, (r) => r.hidden) && Number(await v('dq-units-' + f.p)) === f.n && Number(await v('dc-units-' + f.p)) === f.n,
-        'the pre-filled ' + f.p + '% count (' + f.n + ') stands and its row is closed (' + await v('dc-units-' + f.p) + ')');
+      ok(f.split.reduce((a, c) => a + c, 0) === f.n, 'the ' + f.p + '% sizes add up to its ' + f.n + ' homes (' + f.split.join('/') + ')');
+      ok(Number(await v('dq-units-' + f.p)) === f.n && Number(await v('dc-units-' + f.p)) === f.n,
+        'the pre-filled ' + f.p + '% count (' + f.n + ') stands in both views (' + await v('dq-units-' + f.p) + ')');
+      for (let i = 0; i < SIZES.length; i++) {
+        const q = await t.$('#dq-split-' + f.p + '-' + SIZES[i]);
+        if (q) ok(Number(await q.inputValue()) === f.split[i], 'the quick view shows the ' + f.p + '% ' + SIZES[i] + ' count (' + f.split[i] + ')');
+      }
     }
     ok(await v('dc-units') === all0, 'Total Units is the pre-fill\'s own total (' + await v('dc-units') + ', was ' + all0 + ')');
     ok(w.errors.length === 0, 'no page errors with the pre-fill: ' + w.errors.slice(0, 3).join(' | '));
+    await w.ctx.close();
+  }
+
+  // A size typed while the renter count is still loading wins over the late count (Codex P2, #3072).
+  {
+    const w = await open(browser);
+    const t = w.tab;
+    await t.selectOption('#dq-county', MESA);
+    await settle(t);
+    await t.evaluate(() => {
+      const MT = window.DcMarketTest, real = MT.localMix.bind(MT);
+      window.__mixGate = new Promise((go) => { window.__mixGo = go; });
+      MT.localMix = (...a) => window.__mixGate.then(() => real(...a));
+    });
+    await t.evaluate(() => document.getElementById('dc-ami-prefill').click());
+    await t.waitForTimeout(300);
+    const band = await t.evaluate(() => [30, 50, 60].find((p) => Number(document.getElementById('dc-units-' + p).value) > 0));
+    ok(!!band, 'non-vacuous: the pre-fill set a tier before the count came back (' + band + '%)');
+    await t.fill('#dc-units-' + band + '-3br', '2');
+    await t.dispatchEvent('#dc-units-' + band + '-3br', 'input');
+    await t.evaluate(() => window.__mixGo());
+    await t.waitForTimeout(4000);
+    ok(await t.$eval('#dc-units-' + band + '-3br', (u) => u.value) === '2', 'the size typed while the count loaded is kept');
+    ok(!/Bedroom sizes from local renters/.test(await t.$eval('#dc-ami-prefill-meta', (m) => m.textContent)), 'the late count does not claim the sizes');
+    ok(w.errors.length === 0, 'no page errors: ' + w.errors.slice(0, 3).join(' | '));
     await w.ctx.close();
   }
 

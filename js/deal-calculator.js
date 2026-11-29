@@ -6561,6 +6561,64 @@
         setTimeout(function () { inp.style.outline = ''; }, 2500);
       });
     }
+    _prefillBedroomMix({ 30: u30, 50: u50, 60: u60 }, metaEl);
+  }
+
+  // "Pre-fill from local need" also splits each band's homes by bedroom size (paul, 29 Nov 2026), in proportion
+  // to the renters in that band whom each size fits: the same CHFA-method count as "Can the market fill these
+  // homes?" (js/components/dc-market-test.js). 1 to 3 bedrooms, CHFA's default sizes. Largest remainders keep
+  // each band's total. A band whose renters cannot be counted keeps its single size, and the note says why.
+  var SIZE_WORD = { '1br': 'one-bedroom', '2br': 'two-bedroom', '3br': 'three-bedroom' };
+  function _esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function _splitByShares(units, counts, sizes) {
+    var total = sizes.reduce(function (t, k) { return t + (counts[k] > 0 ? counts[k] : 0); }, 0);
+    if (!(total > 0) || !(units > 0)) return null;
+    var raw = sizes.map(function (k) { return units * (counts[k] > 0 ? counts[k] : 0) / total; });
+    var out = raw.map(Math.floor), left = units - out.reduce(function (a, b) { return a + b; }, 0);
+    raw.map(function (v, i) { return { i: i, r: v - Math.floor(v) }; }).sort(function (a, b) { return b.r - a.r || a.i - b.i; })
+      .slice(0, left).forEach(function (x) { out[x.i] += 1; });
+    var res = {}; sizes.forEach(function (k, i) { res[k] = out[i]; });
+    return res;
+  }
+  function _prefillBedroomMix(unitsByBand, metaEl) {
+    var MT = window.DcMarketTest;
+    var fips = _countyFips;
+    var bands = Object.keys(unitsByBand).map(Number).filter(function (b) { return unitsByBand[b] > 0; });
+    if (!bands.length || !fips) return;
+    function say(html) { if (!metaEl) return; var p = document.createElement('p'); p.style.margin = '.35rem 0 0'; p.innerHTML = html; metaEl.appendChild(p); }
+    if (!MT || typeof MT.localMix !== 'function') { say('Bedroom sizes left as they were: the local renter count is not on this page.'); return; }
+    // Snapshot the band totals and every bedroom-size cell; any edit while the count runs wins.
+    function entries() {
+      return bands.map(function (b) {
+        return [''].concat(SPLIT_BR_TYPES.map(function (br) { return '-' + br; })).map(function (sfx) {
+          var el = document.getElementById('dc-units-' + b + sfx); return b + sfx + ':' + (el ? el.value : '');
+        }).join(',');
+      }).join(';');
+    }
+    var stamp = entries();
+    MT.localMix(String(fips), bands).then(function (mix) {
+      // The person changed the county, the homes or a size while the count ran: leave their entries alone.
+      if (_countyFips !== fips || entries() !== stamp) return;
+      if (!mix || mix.unavailable) { say('Bedroom sizes left as they were: ' + _esc(mix && mix.unavailable || 'the renter count is unavailable') + '.'); return; }
+      var sizes = ['1br', '2br', '3br'], lines = [], skipped = [];
+      var origin = countySource({ source: 'COHO count of renters who qualify, the CHFA market-study way (HUD CHAS 2018-2022 scaled to Census ACS 2020-2024 renters; CHFA 2026 income limits)',
+        sourceUrl: 'data/market/chfa_renter_demand_co.json', vintage: 'CHAS 2018-2022 · ACS 2020-2024', geography: mix.area,
+        why: 'Homes in this band split by bedroom size in proportion to the band\'s qualifying renters whom each size fits (CHFA: 1BR 1-2 people, 2BR 2-3, 3BR 3-5). A starting mix, not a market study.' });
+      bands.forEach(function (b) {
+        var split = _splitByShares(unitsByBand[b], mix.byBand[b] || {}, sizes);
+        if (!split) { skipped.push(b + '% AMI'); return; }
+        SPLIT_BR_TYPES.forEach(function (br) {
+          var el = document.getElementById('dc-units-' + b + '-' + br);
+          if (!el) return;
+          el.value = String(split[br] || 0);
+          markSource(el, origin, true);
+          prefillEvents(el);
+        });
+        lines.push(b + '% AMI: ' + sizes.filter(function (k) { return split[k] > 0; }).map(function (k) { return split[k] + ' ' + SIZE_WORD[k]; }).join(', '));
+      });
+      if (lines.length) say('<strong>Bedroom sizes from local renters</strong> (' + _esc(mix.area) + '), split in proportion to the renters in each band whom each size fits: ' + _esc(lines.join('; ')) + '. Change any of them in the size columns.');
+      if (skipped.length) say('Bedroom sizes left as they were for ' + _esc(skipped.join(', ')) + ': no renters in that band could be counted here.');
+    });
   }
 
   function _renderAmiGapInfo(fips, placeGeoid) {
@@ -6989,6 +7047,14 @@
       return r.json();
     }).then(function (data) {
       _amiGapData = data;
+      // A deal restored from a file or link may have picked its county before
+      // this arrived: give the gap panel and the concept recommendation their
+      // area need now, as picking the county by hand does.
+      var sel = document.getElementById('dc-county-select');
+      if (sel && sel.value) {
+        _renderAmiGapInfo(sel.value, _getActivePlaceGeoid(sel.value));
+        _runDealPredictor(sel.value);
+      }
     }).catch(function () {
       console.warn('[deal-calculator] AMI gap data unavailable');
       if (window.CohoToast) window.CohoToast.show('AMI gap data unavailable — some affordability context may be missing.', 'warn');

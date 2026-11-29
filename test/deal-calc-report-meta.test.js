@@ -98,7 +98,8 @@ function mockPdf(p, onCapture) {
   p.w.jspdf={jsPDF:pdf.jsPDF};
   return pdf;
 }
-const compact=value=>String(value).replace(/\s/g,'').replace(/[‐‑‒–—−]/g,'-').replace(/≤/g,'<=').replace(/≥/g,'>=');
+// Thousands separators are presentation: the report writes 20000000 as 20,000,000.
+const compact=value=>String(value).replace(/\s/g,'').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/[‐‑‒–—−]/g,'-').replace(/≤/g,'<=').replace(/≥/g,'>=');
 function textAgreement(content,report) {
   const contains=value=>assert(compact(content).includes(compact(value)),'export omits '+value);
   for(const source of report.sources) {
@@ -113,19 +114,40 @@ function textAgreement(content,report) {
   for(const figure of report.methodology) {contains(figure.what);contains(figure.how);contains(figure.withYourNumbers.text);if(figure.caveats)contains(figure.caveats);}
   contains(report.limitations);
 }
+// Both PDF paths carry the same captured record: the deal report (js/deal-report-pdf.js, text
+// and tables), and the page-picture PDF it falls back to. The report runs first: it captures no
+// screenshot, so onCapture (which edits the page mid-capture) fires only on the picture path.
 async function pdfAgreement(p, snapshot, onCapture) {
+  const content=await onePdf(p,snapshot,onCapture,'report');
+  await onePdf(p,snapshot,onCapture,'picture');
+  return content;
+}
+async function onePdf(p, snapshot, onCapture, mode) {
+  const reportPdf=p.w.DealReportPdf;
+  assert(reportPdf,'the deal report module is loaded');
+  if(mode==='picture')p.w.DealReportPdf=undefined;
   const original=p.w.DealCalculatorReportMeta.buildReportMeta;let builds=0;
   p.w.DealCalculatorReportMeta.buildReportMeta=()=>{builds++;return original();};
   const pdf=mockPdf(p,onCapture);let prints=0;p.w.print=()=>{prints++;};
-  await p.w.__DealCalcShare.exportPdf();p.w.DealCalculatorReportMeta.buildReportMeta=original;
-  pdf.assertSupported();assert(pdf.saved,'PDF must finish, not silently fall back');assert.equal(prints,0);assert.equal(builds,1,'capture one report at click time');
+  try{await p.w.__DealCalcShare.exportPdf();}finally{p.w.DealCalculatorReportMeta.buildReportMeta=original;p.w.DealReportPdf=reportPdf;}
+  pdf.assertSupported();assert(pdf.saved,mode+': PDF must finish, not silently fall back');assert.equal(prints,0);assert.equal(builds,1,mode+': capture one report at click time');
   const texts=pdf.calls.filter(c=>c.method==='text'),images=pdf.calls.filter(c=>c.method==='addImage');
-  assert(texts.length>0 && images.length>1,'screenshot and text pages actually rendered');
-  assert(texts.every(c=>c.page>images[images.length-1].page),'disclosures follow screenshot pages');
-  assert(new Set(texts.map(c=>c.page)).size>1,'long real assumptions paginate');
-  assert(texts.every(c=>c.args[2]>=40 && c.args[2]+c.fontSize<=752),'no text below printable area');
+  if(mode==='picture'){
+    assert(texts.length>0 && images.length>1,'screenshot and text pages actually rendered');
+    assert(texts.every(c=>c.page>images[images.length-1].page),'disclosures follow screenshot pages');
+  } else {
+    assert(texts.some(c=>/Deal Calculator report/.test(c.args[0])),'report: cover title written as text');
+    assert(pdf.calls.some(c=>c.method==='textWithLink' && /^https?:/.test(c.args[3] && c.args[3].url)),'report: cover links back to the deal');
+    assert(texts.some(c=>/^Page 1 of \d+$/.test(c.args[0])),'report: pages are numbered');
+    // The footer (title, page number) has its own band: no other line runs into it.
+    const footerY=Math.min(...texts.filter(c=>/^Page \d+ of \d+$/.test(c.args[0])).map(c=>c.args[2]));
+    const low=texts.filter(c=>c.args[2]<footerY && c.args[2]+c.fontSize>footerY-10);
+    assert.equal(low.length,0,'report: body and disclosure lines stay clear of the footer: '+low.slice(0,3).map(c=>c.page+'@'+c.args[2]+' '+String(c.args[0]).slice(0,40)).join(' | '));
+  }
+  assert(new Set(texts.map(c=>c.page)).size>1,mode+': long real assumptions paginate');
+  assert(texts.every(c=>c.args[2]>=40 && c.args[2]+c.fontSize<=752),mode+': no text below printable area');
   textAgreement(texts.map(c=>c.args[0]).join('\n'),snapshot.reportMeta);
-  assert.deepEqual(JSON.parse(pdf.properties.subject).rentSchedule,snapshot.rentSchedule,'keep PDF subject');
+  assert.deepEqual(JSON.parse(pdf.properties.subject).rentSchedule,snapshot.rentSchedule,mode+': keep PDF subject');
   return texts.map(c=>c.args[0]).join('\n');
 }
 let failed=0;
@@ -164,6 +186,44 @@ async function test(name,fn){try{await fn();console.log('  PASS '+name);}catch(e
     assert.equal(block.querySelector('b,script,a'),null,'sender text is not interpreted as HTML or a link');
     assert([...p.d.querySelectorAll('style')].some(s=>s.textContent.includes('@media print')&&s.textContent.includes('#dc-print-report-meta{display:block!important')),'disclosures become visible when printed');
   });
+  await test('the sources table adds up, and says so when financing is above cost (Codex P2, #3072)',async()=>{
+    const p=await openPage('',subject,{jurisdiction:fruta});assert.deepEqual(p.errors,[]);
+    const run=async(extra)=>{
+      const real=p.w.DealReportPdf.build;let tdc=null;
+      p.w.DealReportPdf.build=(J,opts)=>{const pf=opts.snapshot&&opts.snapshot.permanentFinancing;tdc=opts.result&&opts.result.tdc||null;
+        if(extra&&pf){pf.hardMortgages=(pf.hardMortgages||[]).concat([{label:'Test loan',principal:extra}]);}return real(J,opts);};
+      const pdf=mockPdf(p);try{await p.w.__DealCalcShare.exportPdf();}finally{p.w.DealReportPdf.build=real;}
+      pdf.assertSupported();assert(pdf.saved);
+      return pdf.calls.filter(c=>c.method==='text').map(c=>[].concat(c.args[0]).join(' ')).join('\n');
+    };
+    const plainText=await run(0);
+    assert(/Sources and uses/.test(plainText),'non-vacuous: the sources table is in the report');
+    // This subject deal lists less than its cost (no credits, gap not worked out): the table must say so, not print cost as the total.
+    const sec=plainText.slice(plainText.indexOf('\nSources\n'),plainText.indexOf('Operating budget'));
+    assert(!/\nTotal\n\$20,000,000\n/.test(sec),'the sources total is not the cost when the rows fall short: '+sec);
+    assert(/less than the development cost/.test(sec),'the shortfall is said in words: '+sec);
+    const over=await run(50000000);
+    assert(/Test loan/.test(over),'non-vacuous: the extra loan is listed');
+    assert(/more than the development cost/.test(over),'the report says the sources are above cost: '+over.slice(over.indexOf('Sources'),over.indexOf('Sources')+600));
+  });
+  await test('the ownership cost table shows cost above the itemized budget (Codex P2, #3072)',async()=>{
+    const p=await openPage('',subject,{jurisdiction:fruta});assert.deepEqual(p.errors,[]);
+    setField(p,'dc-tdc','25000000');setField(p,'dc-mode-ownership',true);
+    const r=p.w.__DealCalc.getResult();assert(r.budget&&r.budget.notItemized>0,'non-vacuous: part of the cost is not itemized ('+(r.budget&&r.budget.notItemized)+')');
+    const pdf=mockPdf(p);await p.w.__DealCalcShare.exportPdf();pdf.assertSupported();assert(pdf.saved);
+    const text=pdf.calls.filter(c=>c.method==='text').map(c=>[].concat(c.args[0]).join(' ')).join('\n');
+    const at=text.indexOf('\nDevelopment cost\n'),sec=text.slice(at,text.indexOf('Total development cost',at));
+    assert(/Not yet itemized/.test(sec),'the unitemized cost has its own row: '+sec);
+  });
+  await test('a resale price that leaves out selling costs keeps its note in the report (Codex P2, #3072)',async()=>{
+    const p=await openPage('',subject,{jurisdiction:fruta});assert.deepEqual(p.errors,[]);setField(p,'dc-mode-ownership',true);
+    const pdf=mockPdf(p);await p.w.__DealCalcShare.exportPdf();pdf.assertSupported();assert(pdf.saved);
+    const text=pdf.calls.filter(c=>c.method==='text').map(c=>[].concat(c.args[0]).join(' ')).join('\n');
+    const at=text.indexOf('Resale limits compared');assert(at>0,'non-vacuous: the resale table is in the report');
+    const sec=text.slice(at,at+3000);
+    assert(/Before selling costs/.test(sec),'the selling-cost note is beside the resale prices: '+sec.slice(0,1200));
+    assert(/\$[\d,]+ \*/.test(sec),'the qualified price carries its mark');
+  });
   await test('unavailable ownership figure stays absent and has its reason in both exports',async()=>{
     const p=await openPage('');setField(p,'dc-mode-ownership',true);
     const snapshot=plain(p.w.__DealCalcShare.buildSnapshot());agreement(p,snapshot);
@@ -185,8 +245,10 @@ async function test(name,fn){try{await fn();console.log('  PASS '+name);}catch(e
     const content=pdf.calls.filter(c=>c.method==='text').map(c=>c.args[0]).join('\n');
     for(const section of empty) assert(compact(content).includes(compact(section.empty)),'empty section is explicit');
     builds=0;p.w.html2canvas=async()=>{throw new Error('fixture capture failure');};
+    // The report fails too, so the last resort (print) runs.
+    const reportPdf=p.w.DealReportPdf;p.w.DealReportPdf={build:async()=>{throw new Error('fixture report failure');},finish(){}};
     let printed;p.w.print=()=>{printed=p.d.getElementById('dc-print-report-meta').textContent;};
-    await p.w.__DealCalcShare.exportPdf();assert.equal(builds,1);textAgreement(printed,report);
+    await p.w.__DealCalcShare.exportPdf();p.w.DealReportPdf=reportPdf;assert.equal(builds,1);textAgreement(printed,report);
     for(const section of empty)assert(printed.includes(section.empty));
   });
   for(const [section,count] of Object.entries(totals))assert(count>0,section+' checked non-zero records');
