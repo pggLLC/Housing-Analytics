@@ -92,12 +92,27 @@ try {
     await tab.waitForTimeout(1500);
     const pre = await tab.evaluate(() => ({
       notice: [...document.querySelectorAll('.wf-next-action--skipped')].filter((n) => n.getClientRects().length).length,
-      need: [...document.querySelectorAll('#dcStepBar [data-sp-need]')].map((b) => b.textContent).join('|'),
+      need: [...document.querySelectorAll('#dcStepBar [data-sp-need]')].map((b) => b.textContent),
+      // The field the button must name: the quick start's County field, by its own label's words.
+      field: (() => { const f = document.getElementById('dq-county'), l = f && f.closest('label'); return l ? l.firstChild.textContent.trim() : ''; })(),
       star: (() => { const w = document.getElementById('coho-watchlist-panel'); return w && w.getClientRects().length ? 1 : 0; })(),
     }));
     ok(pre.notice === 0, `deal-calculator.html at ${width}px: "Choose a jurisdiction first" shows before a county`);
-    ok(/^Pick your county/.test(pre.need), `deal-calculator.html at ${width}px: the bar's button does not say "Pick your county" (${pre.need})`);
+    // Pin the agreement, not the copy (AGENTS.md): every bar button names the field it opens, and only that field.
+    ok(pre.field && pre.need.length > 0, `deal-calculator.html at ${width}px: no bar button or County field to compare (${JSON.stringify(pre)})`);
+    for (const t of pre.need) {
+      ok(t.toLowerCase().includes(pre.field.toLowerCase()) && !/town/i.test(t), `deal-calculator.html at ${width}px: the bar's button "${t}" does not name the "${pre.field}" field it opens`);
+    }
     ok(pre.star === 0, `deal-calculator.html at ${width}px: the empty watchlist star shows with nothing to save`);
+    // A tap on the button lands on that field, on this page.
+    const before = tab.url();
+    await tab.locator('#dcStepBar [data-sp-need]').first().click();
+    await tab.waitForTimeout(400);
+    const landed = await tab.evaluate(() => document.activeElement && document.activeElement.id);
+    ok(landed === 'dq-county' && tab.url() === before, `deal-calculator.html at ${width}px: the bar's button went to ${landed} at ${tab.url()}, not the County field`);
+    // The hidden star comes back once the page has a place to save (Codex on #3082).
+    const starBack = await tab.evaluate(() => { history.replaceState(null, '', location.pathname + '?geoid=08077'); window.dispatchEvent(new PopStateEvent('popstate')); const w = document.getElementById('coho-watchlist-panel'); const on = !!(w && w.getClientRects().length); history.replaceState(null, '', location.pathname); window.dispatchEvent(new PopStateEvent('popstate')); return on; });
+    ok(starBack, `deal-calculator.html at ${width}px: the watchlist star stays hidden after the page gains a place to save`);
     await tab.selectOption('#dq-county', '08077');
     await tab.waitForTimeout(1500);
     // On a phone the page opens in quick mode (paul, 29 Nov 2026); open the full calculator to measure its columns.

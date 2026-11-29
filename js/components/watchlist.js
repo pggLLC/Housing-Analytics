@@ -381,6 +381,11 @@
     }
     _refresh();
     onChange(_refresh);
+    // The corner star hides while there is nothing to show (see _refresh), so it must come back the moment the page
+    // gains a place to save: a jurisdiction picked on this page, or a project loaded (Codex on #3082).
+    ['workflow:step-updated', 'workflow:project-loaded', 'hna:geography-changed', 'popstate', 'hashchange'].forEach(function (ev) {
+      (ev === 'popstate' || ev === 'hashchange' ? window : document).addEventListener(ev, _refresh);
+    });
     document.addEventListener('watchlist:changed', _refresh);
   }
 
