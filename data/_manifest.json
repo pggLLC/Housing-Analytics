@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-11-29T20:16:12.057Z",
+    "generated_at": "2026-11-29T20:57:44.193Z",
     "root": "data/",
     "file_count": 2003,
-    "total_size_bytes": 232574813,
+    "total_size_bytes": 232586571,
     "kinds": {
       "json": 1954,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-11-29T20:16:07.835Z",
+      "mtime": "2026-11-29T20:57:40.363Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -39265,8 +39265,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16183,
-      "mtime": "2026-11-29T20:16:09.808Z",
+      "size_bytes": 16185,
+      "mtime": "2026-11-29T20:57:42.315Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39290,7 +39290,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6274,
-      "mtime": "2026-11-29T20:16:09.345Z",
+      "mtime": "2026-11-29T20:57:41.874Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -42767,8 +42767,8 @@
     {
       "path": "policy_briefs_curated.json",
       "kind": "json",
-      "size_bytes": 449452,
-      "mtime": "2026-11-29T19:54:59.277Z",
+      "size_bytes": 449516,
+      "mtime": "2026-11-29T20:55:55.816Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43110,8 +43110,8 @@
     {
       "path": "research-journal.json",
       "kind": "json",
-      "size_bytes": 13370,
-      "mtime": "2026-11-29T19:54:59.284Z",
+      "size_bytes": 25062,
+      "mtime": "2026-11-29T20:55:55.828Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -43120,7 +43120,7 @@
       ],
       "key_count": 3,
       "primary_array_key": "entries",
-      "primary_array_length": 2,
+      "primary_array_length": 6,
       "primary_array_first_keys": [
         "id",
         "type",
