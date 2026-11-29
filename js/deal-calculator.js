@@ -1878,7 +1878,7 @@
     _allowanceSourceChanged = true;
   }
 
-  function resolveUtilityAllowance() {
+  function resolveUtilityAllowance(fields) {
     var limits = window.ChfaRentLimits;
     var subjectProject = window.SubjectProject;
     if (_sharedUtilityAllowance && _sharedUtilityAllowance.regime !== rentLimitRegime()) clearSharedUtilityAllowance();
@@ -1889,7 +1889,7 @@
     var allowance = _sharedUtilityAllowance ? _sharedUtilityAllowance.allowance
       : limits.allowanceByBedroom(subjectProject && typeof subjectProject.get === 'function' ? subjectProject.get() : null, _countyFips);
     if (allowance.applied) {
-      var mix = collectBedroomMix();
+      var mix = collectBedroomMix(fields);
       var missing = SPLIT_BR_TYPES.find(function (br) { return mix[br] > 0 && allowance.perBedroom[RENT_BEDROOMS[br]] == null; });
       if (missing) return { applied: false, reason: 'allowance_bedroom_missing:' + RENT_BEDROOMS[missing] };
     }
@@ -4595,7 +4595,10 @@
   }
 
   /** Units by bedroom type across every checked AMI tier (split rows win over the tier dropdown). */
-  function collectBedroomMix() {
+  // fields (optional): read a hypothetical grid (computeWithMix) instead of the page.
+  function collectBedroomMix(fields) {
+    var val = function (id) { if (fields) return fields[id]; var e = document.getElementById(id); return e ? e.value : undefined; };
+    var on = function (id) { if (fields) return fields[id] === true || fields[id] === 'true'; var e = document.getElementById(id); return !!(e && e.checked); };
     var mix = {};
     SPLIT_BR_TYPES.forEach(function (b) { mix[b] = 0; });
     if (_resolvedDealMix && _resolvedDealMix.available) {
@@ -4606,19 +4609,15 @@
       return mix;
     }
     DEAL_AMI_BANDS.forEach(function (pct) {
-      var chk = document.getElementById('dc-chk-' + pct);
-      if (!chk || !chk.checked) return;
+      if (!on('dc-chk-' + pct)) return;
       var splitTotal = 0;
       SPLIT_BR_TYPES.forEach(function (br) {
-        var el = document.getElementById('dc-units-' + pct + '-' + br);
-        var n = parseInt(el && el.value, 10);
+        var n = parseInt(val('dc-units-' + pct + '-' + br), 10);
         if (isFinite(n) && n > 0) { mix[br] += n; splitTotal += n; }
       });
       if (splitTotal > 0) return;
-      var uInput = document.getElementById('dc-units-' + pct);
-      var brSel = document.getElementById('dc-br-' + pct);
-      var u = parseInt(uInput && uInput.value, 10);
-      var br = (brSel && brSel.value) || '2br';
+      var u = parseInt(val('dc-units-' + pct), 10);
+      var br = val('dc-br-' + pct) || '2br';
       if (isFinite(u) && u > 0 && mix.hasOwnProperty(br)) mix[br] += u;
     });
     return mix;
@@ -6623,6 +6622,8 @@
     if (!mix || (_resolvedDealMix && _resolvedDealMix.available)) return null;
     var inputs = readDealInputs();
     _mixFields(inputs.fields, mix);
+    // The allowance depends on which sizes are offered, so resolve it for this mix, as recalculate() does after "Use" (Codex).
+    inputs.utilityAllowance = resolveUtilityAllowance(inputs.fields);
     return JSON.parse(JSON.stringify(dealEngine().computeDeal(inputs)));
   }
   // Put a mix on the page, each count marked with where it came from, as the pre-fill does.

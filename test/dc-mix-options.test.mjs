@@ -239,6 +239,27 @@ try {
   ok(sj.capture.rows.filter((r) => r.band < 60).every((r) => r.share <= 0.10), `San Juan need that pencils: deeper bands within 10% (${JSON.stringify(sj.capture.rows.map((r) => [r.band, r.homes, r.renters]))})`);
 
   ok(doc.pages >= 5 && doc.pages <= 8, `a short PDF (${doc.pages} pages)`);
+  // Codex, HA #3073: the utility allowance depends on the sizes offered, so a mix is worked out with the allowance for
+  // its own sizes. With no studio allowance and an all-studio page, a 1BR/2BR mix must price the same in the comparison and after "Use".
+  const ua = await tab.evaluate(async () => {
+    const L = window.ChfaRentLimits, orig = L.allowanceByBedroom, DC = window.__DealCalc;
+    // A stand-in allowance with none for studios (allowances come from a subject project the test has none of).
+    L.allowanceByBedroom = () => ({ applied: true, reason: null, basis: { method: 'test', reference: null, effectiveDate: null },
+      perBedroom: { efficiency: null, '1BR': 100, '2BR': 120, '3BR': 140, '4BR': 160 }, feesPerBedroom: { efficiency: 0, '1BR': 0, '2BR': 0, '3BR': 0, '4BR': 0 } });
+    const n = Number(document.getElementById('dc-units').value) || 0;
+    // The page starts all studios (no allowance can apply), and the mix offers 1BR and 2BR (the allowance applies).
+    DC.applyMix({ 60: { studio: n } });
+    await new Promise((res) => setTimeout(res, 1200));
+    const a = Math.floor(n / 2), mix = { 60: { '1br': a, '2br': n - a } };
+    const rent = (r) => { const o = DC.getOutputRecords(r, 'rental').annualRents; return o && o.value; };
+    const before = rent(DC.computeWithMix(mix));
+    DC.applyMix(mix);
+    await new Promise((res) => setTimeout(res, 1200));
+    const after = rent(DC.getResult());
+    L.allowanceByBedroom = orig;
+    return { before, after, n };
+  });
+  ok(ua.n > 0 && typeof ua.before === 'number' && ua.before === ua.after, `a 1BR/2BR mix from an all-studio page prices the same in the comparison and after "Use" (${JSON.stringify(ua)})`);
   ok(!errors.length, 'page errors: ' + errors.slice(0, 3).join(' | '));
   await ctx.close();
 } finally {
