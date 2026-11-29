@@ -37,6 +37,8 @@ export function isStampable(relPath) {
   if (p === '404.html' || p === 'og-card.html' || p === 'places/_template.html') return false;
   if (p === 'research-brief.html') return false;
   if (p.startsWith('assets/')) return false;
+  // The build's own short tool pages (scripts/lib/tool-landing-pages.mjs): no figures and no git history.
+  if (p.startsWith('explore/')) return false;
   return true;
 }
 
