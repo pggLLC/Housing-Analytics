@@ -352,8 +352,8 @@
     var ut = T(['Uses', 'Amount', 'Share'], uses);
     ut.rows[ut.rows.length - 1].forEach(function (c) { c.strong = true; });
     w.table(ut);
-    var src = [];
-    function add(label, v) { if (num(v) && Math.abs(v) >= 0.5) src.push([label, money(v), num(tdc) && tdc > 0 ? (v / tdc < 0.0005 ? 'under 0.1%' : pct(v / tdc)) : '']); }
+    var src = [], srcSum = 0;
+    function add(label, v) { if (num(v) && Math.abs(v) >= 0.5) srcSum += v; if (num(v) && Math.abs(v) >= 0.5) src.push([label, money(v), num(tdc) && tdc > 0 ? (v / tdc < 0.0005 ? 'under 0.1%' : pct(v / tdc)) : '']); }
     if (pf) {
       var tc = pf.taxCredit || {};
       add('Federal credit equity, 9%', tc.nine); add('Federal credit equity, 4%', tc.four);
@@ -369,10 +369,19 @@
       add('Credit equity', r.equity); add('First mortgage', r.mortgage); add('Deferred developer fee', r.deferredDevFee);
       if (num(r.fundingGap) && r.fundingGap > 0.5) add('Funding gap (not yet sourced)', r.fundingGap);
     }
-    src.push(['Total', shown(o, 'totalDevelopmentCost'), '100%']);
+    // The total is the sum of the rows above, so the table always adds up; any difference from cost is said in words (Codex P2, #3072).
+    var srcOff = num(tdc) && tdc > 0 ? srcSum - tdc : 0;
+    if (Math.abs(srcOff) < 1) src.push(['Total', shown(o, 'totalDevelopmentCost'), '100%']);
+    else src.push(['Total', money(srcSum), num(tdc) && tdc > 0 ? pct(srcSum / tdc) : '']);
     var st = T(['Sources', 'Amount', 'Share'], src);
     st.rows[st.rows.length - 1].forEach(function (c) { c.strong = true; });
     w.table(st);
+    if (Math.abs(srcOff) >= 1) {
+      w.para(clean(srcOff > 0
+        ? 'The sources entered come to ' + money(srcSum) + ', ' + money(srcOff) + ' more than the development cost of ' + money(tdc) + '. A lender or investor will expect the sources to be cut back to the cost.'
+        : 'The sources listed come to ' + money(srcSum) + ', ' + money(-srcOff) + ' less than the development cost of ' + money(tdc) + '.' +
+          (o.fundingGap && o.fundingGap.unavailableReason ? ' The funding gap is not counted because it could not be worked out: ' + oneLine(o.fundingGap.unavailableReason) : '')), 9, 'bold', [150, 60, 20], 0, 4);
+    }
 
     // Operating budget and cash flow.
     var proj = r.projection && r.projection.rows;

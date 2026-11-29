@@ -186,6 +186,26 @@ async function test(name,fn){try{await fn();console.log('  PASS '+name);}catch(e
     assert.equal(block.querySelector('b,script,a'),null,'sender text is not interpreted as HTML or a link');
     assert([...p.d.querySelectorAll('style')].some(s=>s.textContent.includes('@media print')&&s.textContent.includes('#dc-print-report-meta{display:block!important')),'disclosures become visible when printed');
   });
+  await test('the sources table adds up, and says so when financing is above cost (Codex P2, #3072)',async()=>{
+    const p=await openPage('',subject,{jurisdiction:fruta});assert.deepEqual(p.errors,[]);
+    const run=async(extra)=>{
+      const real=p.w.DealReportPdf.build;let tdc=null;
+      p.w.DealReportPdf.build=(J,opts)=>{const pf=opts.snapshot&&opts.snapshot.permanentFinancing;tdc=opts.result&&opts.result.tdc||null;
+        if(extra&&pf){pf.hardMortgages=(pf.hardMortgages||[]).concat([{label:'Test loan',principal:extra}]);}return real(J,opts);};
+      const pdf=mockPdf(p);try{await p.w.__DealCalcShare.exportPdf();}finally{p.w.DealReportPdf.build=real;}
+      pdf.assertSupported();assert(pdf.saved);
+      return pdf.calls.filter(c=>c.method==='text').map(c=>[].concat(c.args[0]).join(' ')).join('\n');
+    };
+    const plainText=await run(0);
+    assert(/Sources and uses/.test(plainText),'non-vacuous: the sources table is in the report');
+    // This subject deal lists less than its cost (no credits, gap not worked out): the table must say so, not print cost as the total.
+    const sec=plainText.slice(plainText.indexOf('\nSources\n'),plainText.indexOf('Operating budget'));
+    assert(!/\nTotal\n\$20,000,000\n/.test(sec),'the sources total is not the cost when the rows fall short: '+sec);
+    assert(/less than the development cost/.test(sec),'the shortfall is said in words: '+sec);
+    const over=await run(50000000);
+    assert(/Test loan/.test(over),'non-vacuous: the extra loan is listed');
+    assert(/more than the development cost/.test(over),'the report says the sources are above cost: '+over.slice(over.indexOf('Sources'),over.indexOf('Sources')+600));
+  });
   await test('unavailable ownership figure stays absent and has its reason in both exports',async()=>{
     const p=await openPage('');setField(p,'dc-mode-ownership',true);
     const snapshot=plain(p.w.__DealCalcShare.buildSnapshot());agreement(p,snapshot);
