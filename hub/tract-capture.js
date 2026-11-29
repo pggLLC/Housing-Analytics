@@ -1369,6 +1369,7 @@
     needLeaflet().then(function (L) {
       if (b.map) return;
       var map = b.map = L.map(host, { zoomControl: true, attributionControl: true, tap: true });
+      if (global.LabMapBase) global.LabMapBase.coFrame(map);
       var streets = L.tileLayer(OSM.url, { attribution: OSM.attribution, maxZoom: OSM.maxZoom, referrerPolicy: 'origin' }).addTo(map);
       var sat = L.tileLayer(SAT.url, { attribution: SAT.attribution, maxZoom: SAT.maxZoom });
       L.control.layers({ Streets: streets, Satellite: sat }, null, { collapsed: false, position: 'topright' }).addTo(map);

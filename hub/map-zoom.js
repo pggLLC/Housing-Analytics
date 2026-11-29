@@ -51,16 +51,21 @@
     });
     var dots = Array.prototype.slice.call(svg.querySelectorAll('circle[data-tip]'));
     var sized = svg.getAttribute('data-map') === 'data' ? [] : Array.prototype.slice.call(svg.querySelectorAll('circle')).filter(function (c) {
-      return !c.closest('.mk-cities, [data-geo-size]') && isFinite(parseFloat(c.getAttribute('r')));
+      return !c.closest('.mk-cities, [data-geo-size], [data-mk-anchor]') && isFinite(parseFloat(c.getAttribute('r')));
     }).map(function (c) { return [c, parseFloat(c.getAttribute('r'))]; });
     // Shaped marks (squares, triangles from the map kit) shrink with the circles about their own centres, so
     // marks sized by a value stay comparable across shapes at every zoom.
     var shaped = svg.getAttribute('data-map') === 'data' ? [] : Array.prototype.slice.call(svg.querySelectorAll('path.mk-g')).filter(function (g) {
-      return !g.closest('.mk-cities, [data-geo-size]') && typeof g.getBBox === 'function';
+      return !g.closest('.mk-cities, [data-geo-size], [data-mk-anchor]') && typeof g.getBBox === 'function';
     }).map(function (g) {
       var b; try { b = g.getBBox(); } catch (_) { return null; }
       return b && (b.width || b.height) ? [g, b.x + b.width / 2, b.y + b.height / 2] : null;
-    }).filter(Boolean);
+    }).filter(Boolean).concat(Array.prototype.slice.call(svg.querySelectorAll('[data-mk-anchor]')).map(function (g) {
+      // A numbered badge (or other group) that rides above a dot shrinks toward the dot it names, so it stays
+      // beside it and keeps its size on screen at every zoom.
+      var a = g.getAttribute('data-mk-anchor').split(' ').map(Number);
+      return a.length === 2 && a.every(isFinite) ? [g, a[0], a[1]] : null;
+    }).filter(Boolean));
 
     svg.classList.add('pm-zoomable');
     var tip = doc.createElement('div');

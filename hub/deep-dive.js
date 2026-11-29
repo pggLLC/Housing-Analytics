@@ -101,6 +101,9 @@
       if (fill === NONE) { fill = mk.none; hasNone = true; }
       return '<path d="' + shape(f.geometry) + '" fill="' + fill + '" stroke="' + (o.picked === k ? 'var(--ink)' : 'var(--map-edge)') + '" stroke-width="' + (o.picked === k ? 2 : 0.8) + '"><title>' + esc(o.label(k, v)) + '</title></path>';
     }).join('');
+    // A picked county opens the map on it and its neighbours (paul, 29 Nov 2026); Reset shows the whole state.
+    var pickedF = o.picked ? o.features.filter(function (f) { return f.properties.GEOID === o.picked; })[0] : null;
+    var zoomAttr = pickedF ? K.focusAttr(K.corners(pickedF.geometry), { pad: 0.35, miles: 70 }) : '';
     var thinN = o.thin ? o.features.filter(function (f) { return o.thin[f.properties.GEOID]; }).length : 0;
     var thin = thinN ? K.thinLayer(o.features, o.thin, mk) : '';
     var dots = (o.dots || []).map(function (d) {
@@ -117,7 +120,7 @@
     if (hasNone || legend.some(function (l) { return l[0] === NONE; })) items.push('<li>' + K.KEY_NONE + esc((legend.filter(function (l) { return l[0] === NONE; })[0] || [0, 'Not published'])[1]) + '</li>');
     if (thinN) items.push('<li>' + K.KEY_THIN + 'Under ' + num(K.THIN) + ' homes: wide survey margin (' + thinN + ')</li>');
     return '<figure class="dd-map"><figcaption>' + (o.kicker ? '<span class="dd-kicker">' + esc(o.kicker) + '</span>' : '') + '<strong>' + esc(o.title) + '</strong>' + (o.note ? '<span class="note">' + esc(o.note) + '</span>' : '') + '</figcaption>' +
-      '<div class="pm-frame"><svg viewBox="0 0 ' + MAP_W + ' ' + MAP_H + '" role="img" aria-label="' + esc(global.LabTpl ? (global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(o.title, String(o.alt || '').replace(/^Source: /, '').replace(/\.$/, '')) : o.title) + '">' + mk.defs + paths + thin + dots + (o.inset ? K.metroBox() : '') + K.cities() + '</svg></div>' +
+      '<div class="pm-frame"><svg viewBox="0 0 ' + MAP_W + ' ' + MAP_H + '"' + zoomAttr + ' role="img" aria-label="' + esc(global.LabTpl ? (global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(o.title, String(o.alt || '').replace(/^Source: /, '').replace(/\.$/, '')) : o.title) + '">' + mk.defs + paths + thin + dots + (o.inset ? K.metroBox() : '') + K.cities() + '</svg></div>' +
       (items.length ? '<ul class="dd-legend">' + items.join('') + '</ul>' : '') +
       // Map kit part 3: the Denver metro close-up, with the same dots drawn larger.
       (o.inset ? K.inset({ features: o.features, dots: (o.dots || []).map(function (d) { return { lon: d.lon, lat: d.lat, r: (d.r || 2.4) * 2.4, fill: d.fill || 'var(--rust)', label: esc(d.label), shape: d.shape, attrs: ' fill-opacity="' + (d.opacity || '.8') + '"' }; }) }) : '') +

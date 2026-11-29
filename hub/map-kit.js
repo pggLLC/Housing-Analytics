@@ -177,5 +177,40 @@
       '<g class="mk-inset-counties">' + outline + '</g>' + dots + labels + '</svg></div></div>';
   }
 
-  global.LabMap = { METRO: METRO, METRO_CITIES: METRO_CITIES, metroBox: metroBox, inset: inset, inMetro: inMetro, THIN: THIN, thinSet: thinSet, marks: marks, KEY_NONE: KEY_NONE, KEY_THIN: KEY_THIN, classes: classes, glyph: glyph, glyphKey: glyphKey, thinLayer: thinLayer, BOX: BOX, W: W, H: H, x: x, y: y, pt: pt, ring: ring, path: path, polys: polys, CITIES: CITIES, cities: cities, fit: fit, fitAll: fitAll };
+  // ---- map kit part 4: a statewide map with one place or region in focus opens on it (paul, 29 Nov 2026) ----
+  // focus(points, o): the frame around [lon, lat] points, padded by o.pad (share of the box, default 0.3 a
+  // side) and at least o.miles across (default 90), in the statewide map's shape. Gives "x y w h" for the
+  // svg's data-zoom, so site/map-zoom.js opens the map there and Reset shows the whole state; '' when the
+  // frame would be most of the state anyway. Map units per mile: W over the state's width in miles
+  // (7.02 degrees of longitude x 53.8 miles a degree at 39 N).
+  // The outer line no map may show past (paul's map rule, 29 Nov 2026): the state's box plus 50 miles, 0.72
+  // degrees of latitude and 50 / 53.8 = 0.93 degrees of longitude. The Leaflet maps use it (site/map-base.js).
+  var LIMIT = { w: BOX.w - 0.93, e: BOX.e + 0.93, s: BOX.s - 0.72, n: BOX.n + 0.72 };
+  var PER_MILE = W / ((BOX.e - BOX.w) * 69.17 * Math.cos(39 * Math.PI / 180));
+  function focus(points, o) {
+    o = o || {};
+    var ps = (points || []).filter(function (p) { return p && isFinite(p[0]) && isFinite(p[1]) && p[0] >= BOX.w - 1 && p[0] <= BOX.e + 1 && p[1] >= BOX.s - 1 && p[1] <= BOX.n + 1; });
+    if (!ps.length) return '';
+    var xs = ps.map(function (p) { return x(p[0]); }), ys = ps.map(function (p) { return y(p[1]); });
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var pad = 1 + 2 * (o.pad == null ? 0.3 : o.pad);
+    var w = Math.max((x1 - x0) * pad, (y1 - y0) * pad * W / H, (o.miles || 90) * PER_MILE);
+    if (w >= W * 0.8) return '';
+    var h = w * H / W;
+    var cx = Math.min(W - w / 2, Math.max(w / 2, (x0 + x1) / 2)), cy = Math.min(H - h / 2, Math.max(h / 2, (y0 + y1) / 2));
+    return [cx - w / 2, cy - h / 2, w, h].map(function (n) { return +n.toFixed(1); }).join(' ');
+  }
+  // The svg attribute for it, or nothing.
+  function focusAttr(points, o) { var z = focus(points, o); return z ? ' data-zoom="' + z + '"' : ''; }
+  // Whether a place sits in or near the Denver metro close-up's box (within about 25 miles): a map in focus
+  // elsewhere (the Western Slope, the San Luis Valley) has no use for the close-up.
+  function nearMetro(lon, lat) { return lon >= METRO.w - 0.45 && lon <= METRO.e + 0.45 && lat >= METRO.s - 0.36 && lat <= METRO.n + 0.36; }
+  // The ring and bounding box of a county or other GeoJSON shape, as [lon, lat] corner points for focus().
+  function corners(g) {
+    var w = Infinity, e = -Infinity, s = Infinity, n = -Infinity;
+    polys(g).forEach(function (pg) { pg.forEach(function (r) { r.forEach(function (c) { w = Math.min(w, c[0]); e = Math.max(e, c[0]); s = Math.min(s, c[1]); n = Math.max(n, c[1]); }); }); });
+    return isFinite(w) ? [[w, s], [e, n]] : [];
+  }
+
+  global.LabMap = { LIMIT: LIMIT, focus: focus, focusAttr: focusAttr, nearMetro: nearMetro, corners: corners, PER_MILE: PER_MILE, METRO: METRO, METRO_CITIES: METRO_CITIES, metroBox: metroBox, inset: inset, inMetro: inMetro, THIN: THIN, thinSet: thinSet, marks: marks, KEY_NONE: KEY_NONE, KEY_THIN: KEY_THIN, classes: classes, glyph: glyph, glyphKey: glyphKey, thinLayer: thinLayer, BOX: BOX, W: W, H: H, x: x, y: y, pt: pt, ring: ring, path: path, polys: polys, CITIES: CITIES, cities: cities, fit: fit, fitAll: fitAll };
 })(typeof window !== 'undefined' ? window : this);

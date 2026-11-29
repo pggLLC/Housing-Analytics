@@ -75,6 +75,15 @@
         return '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + to[0] + '" y2="' + to[1] + '" stroke-width="' + (1.5 + 6 * f[1] / max).toFixed(1) + '"><title>' + esc(bare(f[0]) + ' to ' + bare(sel.name) + ': ' + num(f[1]) + ' workers') + '</title></line>';
       }).join('') + '</g>';
     }
+    // A picked town opens the map on it and the towns that send it the most workers (paul, 29 Nov 2026), and a
+    // town away from Denver drops the Denver metro close-up. Reset shows the whole state.
+    var zoomAttr = '', metro = true;
+    if (sel) {
+      var near = [[sel.lon, sel.lat]];
+      sel.from.slice(0, 6).forEach(function (f) { var o = byName[String(f[0]).toLowerCase()]; if (o) near.push([o.lon, o.lat]); });
+      zoomAttr = K.focusAttr(near);
+      metro = K.nearMetro(sel.lon, sel.lat);
+    }
     var dots = list.slice().sort(function (a, b) { return b.jobs - a.jobs; }).map(function (p) {
       var c = xy(p.lon, p.lat), r = Math.max(3, Math.min(13, 1.5 + Math.sqrt(p.jobs) / 24)).toFixed(1);
       var t = bare(p.name) + ': ' + pct(p.far, p.jobs) + ' of ' + num(p.jobs) + ' jobs held by people living 20 to 60 miles away';
@@ -84,14 +93,14 @@
       '<figcaption><span class="cc-kicker">Share of each town’s jobs held by people living 20 to 60 miles away</span><strong>' + esc((function () {
         var t = list.slice().sort(function (a, b) { return farShare(b) - farShare(a); });
         return t.length > 1 ? 'Statewide, people living 20 to 60 miles away hold the most jobs in ' + bare(t[0].name) + ' (' + pct(t[0].far, t[0].jobs) + ') and ' + bare(t[1].name) + ' (' + pct(t[1].far, t[1].jobs) + ')' : 'Share of each town’s jobs held by people living 20 to 60 miles away';
-      })()) + '</strong><span class="note">' + (sel ? 'This headline is for all of Colorado. ' + esc(bare(sel.name)) + ' is outlined, with lines from the towns that send it the most workers; its own numbers are above. ' : '') + 'One dot per town with 200 or more jobs, sized by its jobs. Select a dot, or pick a town above, to see its numbers and the towns that send it the most workers.</span></figcaption>' +
-      '<div class="pm-frame"><svg viewBox="0 0 ' + MAP_W + ' ' + MAP_H + '" role="group" aria-label="Colorado towns shaded by the share of jobs held by people living 20 to 60 miles away">' +
-      '<g class="pm-counties is-quiet">' + outline + '</g>' + flows + '<g class="pm-layer cj-dots">' + dots + '</g>' + K.metroBox() + K.cities() + '</svg></div>' +
+      })()) + '</strong><span class="note">' + (sel ? 'This headline is for all of Colorado. ' + esc(bare(sel.name)) + ' is outlined, with lines from the towns that send it the most workers; its own numbers are above. ' + (zoomAttr ? 'The map opens around it; Reset shows all of Colorado. ' : '') : '') + 'One dot per town with 200 or more jobs, sized by its jobs. Select a dot, or pick a town above, to see its numbers and the towns that send it the most workers.</span></figcaption>' +
+      '<div class="pm-frame"><svg viewBox="0 0 ' + MAP_W + ' ' + MAP_H + '"' + zoomAttr + ' role="group" aria-label="Colorado towns shaded by the share of jobs held by people living 20 to 60 miles away">' +
+      '<g class="pm-counties is-quiet">' + outline + '</g>' + flows + '<g class="pm-layer cj-dots">' + dots + '</g>' + (metro ? K.metroBox() : '') + K.cities() + '</svg></div>' +
       '<ul class="lb-key">' + BINS.map(function (b) { return '<li><span class="pm-key" style="background:' + b.color + '" aria-hidden="true"></span>' + esc(b.label) + ' <b>' + num(list.filter(function (p) { return binFor(farShare(p)) === b; }).length) + '</b></li>'; }).join('') + '</ul>' +
       // Map kit part 3: the Denver metro close-up, the same towns and shares.
-      K.inset({ features: d.counties.features, groups: [{ cls: 'cj-dots', dots: list.slice().sort(function (a, b) { return b.jobs - a.jobs; }).map(function (p) {
+      (!metro ? '' : K.inset({ features: d.counties.features, groups: [{ cls: 'cj-dots', dots: list.slice().sort(function (a, b) { return b.jobs - a.jobs; }).map(function (p) {
         return { lon: p.lon, lat: p.lat, r: Math.max(4, Math.min(16, 2 + Math.sqrt(p.jobs) / 18)), fill: binFor(farShare(p)).color, href: esc(townHref(p.geoid)), label: esc(bare(p.name) + ': ' + pct(p.far, p.jobs) + ' of ' + num(p.jobs) + ' jobs held by people living 20 to 60 miles away') };
-      }) }] }) +
+      }) }] })) +
       '<p class="note">County outlines: US Census TIGER. Towns are placed at the point the commute file gives.</p>' +
       (global.LabVizData ? global.LabVizData.block('Share of each town’s jobs held by people living 20 to 60 miles away', ['Town', 'Jobs', 'Held by people living 20 to 60 miles away', 'Share (%)'],
         list.slice().sort(function (a, b) { return b.jobs - a.jobs; }).map(function (p) { return [bare(p.name), p.jobs, p.far, p.jobs ? Math.round(p.far / p.jobs * 1000) / 10 : null]; })) : '') + '</figure>';
