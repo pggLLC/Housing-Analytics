@@ -1184,7 +1184,11 @@
           };
           window.addEventListener('afterprint', cleanup);
           if (window.ExportPanel) {
-            ExportPanel.exportDeal({});
+            // A PDF download fires no afterprint, so take the page out of
+            // print layout once the file is made (or the print fallback runs).
+            var made = ExportPanel.exportDeal({});
+            if (made && typeof made.then === 'function') made.then(cleanup, cleanup);
+            else cleanup();
           } else {
             // Small delay lets the CSS class take effect before the print
             // dialog snapshots the page.

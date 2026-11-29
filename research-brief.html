@@ -47,6 +47,8 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .brief-reader .brief-figure figcaption { font-size: var(--small); color: var(--muted); margin-top: var(--sp2); max-width: 640px; }
     .brief-reader .brief-steps { margin: var(--sp4) 0; }
     .brief-reader .brief-steps figcaption { font-weight: 700; margin-bottom: var(--sp2); }
+    /* Sources run past nine, so leave room for two-digit numbers at phone width. */
+    #brief-sources ol { padding-left: 2.4em; }
     .brief-reader .brief-steps ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: var(--sp3); counter-reset: step; }
     .brief-reader .brief-steps li { margin: 0; padding: var(--sp3); border: 1px solid var(--border); border-radius: var(--radius); border-top-width: 4px; border-top-color: color-mix(in srgb, var(--accent) 40%, var(--border)); background: var(--bg2); line-height: 1.5; }
     .brief-reader .brief-steps li + li { margin-top: 0; }
@@ -430,8 +432,12 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
           var details = [source.source, source.date].filter(Boolean).join(' · ');
           if (details) el('p', details, li, 'brief-meta');
         });
-        var related = section('brief-related', 'Related data');
-        link(related, 'Download the data behind this brief (JSON)', brief.related_data);
+        // data/audit/ is a working folder the public build does not serve (scripts/build-public-site.mjs
+        // BLOCKED_PATHS), so a brief that points there gets no dead download link.
+        if (brief.related_data && !/^(?:\.?\/)*data\/audit(?:\/|$)/i.test(String(brief.related_data).trim())) {
+          var related = section('brief-related', 'Related data');
+          link(related, 'Download the data behind this brief (JSON)', brief.related_data);
+        }
         var appendix = section('brief-appendix', 'Technical appendix');
         var methods = articles.filter(function (source) {
           var url = safeUrl(source.link);

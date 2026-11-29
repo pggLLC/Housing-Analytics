@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-28T23:49:10.525Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T02:46:38.128Z. Do not edit by hand.
 
 ---
 
@@ -70,7 +70,7 @@
 | `local-incentives.html` | Local Housing Incentives | COHO Analytics | 9.6 KB |
 | `market-analysis.html` | Market Analysis | COHO Analytics | 159.9 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
-| `member-sign-in.html` | Member sign in | COHO Analytics | 8.7 KB |
+| `member-sign-in.html` | Member sign in | COHO Analytics | 8.8 KB |
 | `methods.html` | Computational Methods | COHO Analytics | 101.3 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 7.6 KB |
@@ -79,7 +79,7 @@
 | `policy-briefs.html` | Housing News | COHO Analytics | 53.6 KB |
 | `policy-hub.html` | Policy and research · COHO Analytics | 7.6 KB |
 | `preservation.html` | Preservation Inventory | COHO Analytics | 16.7 KB |
-| `privacy-policy.html` | Privacy Policy | COHO Analytics | 10.7 KB |
+| `privacy-policy.html` | Privacy Policy | COHO Analytics | 12.4 KB |
 | `recommendation.html` | Recommendation | COHO Analytics | 15.2 KB |
 | `regional.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `research-brief.html` | Research Brief | COHO Analytics | 31.6 KB |
@@ -2060,7 +2060,7 @@
 
 ## Test Files
 
-814 test files found.
+815 test files found.
 
 | File | Size |
 |------|------|
@@ -2366,14 +2366,14 @@
 | `test/hna-gap-summary-sources.test.js` | 5.1 KB |
 | `test/hna-geography-provenance.test.js` | 6.2 KB |
 | `test/hna-home-value-absence.test.js` | 4.8 KB |
-| `test/hna-home-value-cascade.test.js` | 17.5 KB |
+| `test/hna-home-value-cascade.test.js` | 17.8 KB |
 | `test/hna-home-value-small-town.test.mjs` | 6.2 KB |
 | `test/hna-household-demand-place-scaling.test.js` | 7.7 KB |
 | `test/hna-household-type-missing.test.js` | 8.3 KB |
 | `test/hna-jurisdiction-normalization.test.js` | 6.1 KB |
 | `test/hna-labor-market-renderers.test.js` | 4.0 KB |
 | `test/hna-lehd-partial-flows.test.js` | 2.8 KB |
-| `test/hna-like-for-like-comparisons.test.js` | 8.8 KB |
+| `test/hna-like-for-like-comparisons.test.js` | 9.0 KB |
 | `test/hna-live-region-and-load-order.test.js` | 3.7 KB |
 | `test/hna-market-call.test.js` | 8.9 KB |
 | `test/hna-mode-share.test.js` | 3.6 KB |
@@ -2382,6 +2382,7 @@
 | `test/hna-orphan-charts-wired.test.js` | 5.4 KB |
 | `test/hna-ownership-need.test.js` | 24.3 KB |
 | `test/hna-ownership-strategy.test.js` | 14.5 KB |
+| `test/hna-pdf-charts-drawn.test.js` | 7.0 KB |
 | `test/hna-phase2-stubs-wired.test.js` | 8.0 KB |
 | `test/hna-phone-speed-f9.test.js` | 11.5 KB |
 | `test/hna-profile-fetch-batches.test.js` | 5.2 KB |
@@ -2500,7 +2501,7 @@
 | `test/methods-spec-sources.test.mjs` | 6.3 KB |
 | `test/metric-semantics-wording.test.js` | 5.4 KB |
 | `test/metric-trust-map-metadata.test.js` | 1.6 KB |
-| `test/metric-truth-crosssurface.test.js` | 8.1 KB |
+| `test/metric-truth-crosssurface.test.js` | 8.2 KB |
 | `test/mi-supply-co-vs-national.test.js` | 3.9 KB |
 | `test/mix-check-recommenders.test.mjs` | 16.1 KB |
 | `test/mix-check.test.mjs` | 7.8 KB |
