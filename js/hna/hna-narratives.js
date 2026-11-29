@@ -418,13 +418,19 @@
 
   function _intro(ctx) {
     var name = _esc(_stripSuffix(ctx.label));
-    var size = _sizeBand(ctx.pop);
+    // A place of a few dozen people can come out of the Census survey with
+    // no residents sampled (Wolcott, Carbonate and eight others in 2020-2024).
+    // Say that in words, not "a small ... with 0 residents".
+    var noneSampled = ctx.pop === 0;
+    var size = noneSampled ? null : _sizeBand(ctx.pop);
     var juris = ctx.geoType === 'cdp'
       ? 'unincorporated community (census-designated place)'
       : _juris(ctx.geoType, ctx.label);
     var noun = (size ? size + ' ' : '') + juris;
     var county = (ctx.containingCountyName && ctx.geoType !== 'county') ? ' in ' + _esc(ctx.containingCountyName) : '';
-    var pop = ctx.pop != null
+    var pop = noneSampled
+      ? ', where the Census survey sampled no residents' + _cite(_profileAcsLabel(ctx))
+      : ctx.pop != null
       ? ' with ' + _fmtInt(ctx.pop) + ' residents' + _cite(_profileAcsLabel(ctx))
       : '';
     return _p('hna-narrative-intro', name + ' is ' + _article(noun) + ' ' + noun + county + pop + '.');
