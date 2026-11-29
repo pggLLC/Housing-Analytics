@@ -267,7 +267,44 @@
     });
   }
 
-  global.LabMapBase = { attach: attach, geoOf: geoOf, tileSet: tileSet, BASES: BASES, BACKUP: BACKUP, chosen: chosen, KEY: KEY,
+  // ---- Colorado frame for the Leaflet maps (site picker, market area): paul's map rule, no map zooms or
+  // pans out past about 50 miles beyond the Colorado border. Housing-Analytics js/config/basemaps.js
+  // coFrame() does the same for the older pages; keep the two alike. 50 miles is 0.72 degrees of latitude
+  // and about 0.93 degrees of longitude at Colorado's latitude (69.17 x cos 39 = 53.8 miles a degree); the
+  // state's box and the line both come from site/map-kit.js (LabMap.BOX, LabMap.LIMIT).
+  function coFrame(map) {
+    var L = global.L, K = global.LabMap;
+    if (!L || !K || !map || map.__coFrame) return map;
+    map.__coFrame = true;
+    var B = K.BOX, M = K.LIMIT, mask = null;
+    var limit = L.latLngBounds([[M.s, M.w], [M.n, M.e]]), state = L.latLngBounds([[B.s, B.w], [B.n, B.e]]);
+    map.setMaxBounds(limit);
+    map.options.maxBoundsViscosity = 1;
+    // A floor set later (setMinZoom) is kept, but never below the measured one.
+    var ownMin = 0, floor = 0, setMin = L.Map.prototype.setMinZoom;
+    map.setMinZoom = function (z) { ownMin = z || 0; return setMin.call(map, Math.max(ownMin, floor)); };
+    function fit() {
+      var size = map.getSize();
+      if (!size.x || !size.y) return;
+      var snap = map.options.zoomSnap;
+      map.options.minZoom = 0; map.options.zoomSnap = 0;
+      var whole = map.getBoundsZoom(state, false), inside = map.getBoundsZoom(limit, true);
+      map.options.zoomSnap = snap;
+      // Nothing past the 50-mile line shows, unless the map's shape would then cut off part of the state:
+      // the whole state wins and the ground past the line is greyed out.
+      floor = Math.min(whole, inside);
+      setMin.call(map, Math.max(ownMin, floor));
+      if (whole < inside && !mask) mask = L.polygon([[[85, -180], [85, 180], [-85, 180], [-85, -180]],
+        [[limit.getSouth(), limit.getWest()], [limit.getNorth(), limit.getWest()], [limit.getNorth(), limit.getEast()], [limit.getSouth(), limit.getEast()]]],
+        { interactive: false, stroke: false, fillOpacity: 0.7, className: 'co-frame-mask' }).addTo(map);
+    }
+    map.on('resize', fit);
+    map.whenReady(fit);
+    fit();
+    return map;
+  }
+
+  global.LabMapBase = { coFrame: coFrame, attach: attach, geoOf: geoOf, tileSet: tileSet, BASES: BASES, BACKUP: BACKUP, chosen: chosen, KEY: KEY,
     // How many maps are held (qa/map-kit.test.js checks it never outgrows the maps on the page).
     held: function () { return maps.length; } };
 })(typeof window !== 'undefined' ? window : this);

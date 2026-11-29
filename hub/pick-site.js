@@ -189,6 +189,7 @@
       return needLeaflet().then(function (L) {
         if (done) return;
         map = L.map(box.querySelector('.ps-map-canvas'), { zoomControl: true, tap: true }).setView(point ? [point.lat, point.lon] : [39.0, -105.55], point ? 13 : 6);
+        if (global.LabMapBase) global.LabMapBase.coFrame(map);
         var streets = L.tileLayer(OSM.url, { attribution: OSM.attribution, maxZoom: OSM.maxZoom }).addTo(map);
         var sat = L.tileLayer(SAT.url, { attribution: SAT.attribution, maxZoom: SAT.maxZoom });
         L.control.layers({ Streets: streets, Satellite: sat }, null, { collapsed: false }).addTo(map);
