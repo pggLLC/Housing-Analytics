@@ -4,21 +4,14 @@
  * Dependencies: window.HNAUtils, window.HNAState, window.PlaceChas (optional)
  * Exposes: window.HNANarratives
  *
- * F215 — Executive-summary narrative. Replaces the single placeholder
- * paragraph at the top of the HNA with a 4-paragraph data-derived
- * narrative built from values already in the loaded profile, CHAS,
- * and ranking-index. Mirrors the structure professional HNAs
- * (Points Consulting, Root Policy Research) use to lead each
- * jurisdiction-level report:
- *   1. Where this jurisdiction sits + headline cost-burden framing
- *   2. Deep-need concentration vs broad distribution
- *   3. Income / rent / home-value math at the 30%-rule line
- *   4. 20-year projection + supply implications
+ * F215 — Executive-summary narrative built from values already in the
+ * loaded profile, CHAS, and ranking-index. Template-driven, not
+ * free-form: variables flow from data, and the phrasing is a small
+ * library of sentence pieces so every jurisdiction reads consistently
+ * and stays data-correct on the next CHAS/ACS refresh.
  *
- * Template-driven, not free-form. Variables flow from data; the
- * phrasing is a small library of pre-written sentence pieces so
- * every jurisdiction reads consistently and stays data-correct on
- * the next CHAS/ACS refresh.
+ * Style (29 Nov 2026): plain findings in the manner of the Colorado
+ * Housing Needs Assessment (DOLA, Nov 2026). See "Writing style" below.
  */
 (function () {
   'use strict';
@@ -348,183 +341,217 @@
     return            { word: 'well above',  delta: d };
   }
 
-  // ── Paragraph builders ──────────────────────────────────────────
+  // ── Writing style ───────────────────────────────────────────────
   //
-  // F215b — Lead with the acute finding, not the comparator.
+  // Plain report prose, modelled on the Colorado Housing Needs Assessment
+  // (DOLA, November 2026): each finding opens with one short bold
+  // sentence that states it, then gives the figures in plain sentences,
+  // each followed by its source in parentheses. Renter and owner figures
+  // are labelled as such. Caveats (why two surveys differ, what a forecast
+  // covers, a stale vintage) go to the Notes at the end, not inside a
+  // finding. No dashes as punctuation, no symbols in place of words
+  // ("30% or more", not "≥30%"), and no source codes or confidence tags
+  // in the prose (paul, 29 Nov 2026: the summary "sounds AI, not like the
+  // state HNA prose").
   //
-  // The original paragraph 1 opened with "renter burden X% sits well
-  // below Colorado" — which reads like a status report from a place
-  // that's solved housing. For most CO jurisdictions, even a sub-CO-
-  // average headline rate masks an acute concentration of need at the
-  // bottom income tier (Fruita: 98% of ≤30% AMI are cost-burdened
-  // while the headline runs 36%). An HNA is supposed to motivate
-  // action — burying the deep-need finding inside paragraph 2 made
-  // the page read as reassurance instead of evidence.
-  //
-  // New structure:
-  //   Para 1 = jurisdiction + LEAD WITH THE MOST ACUTE SIGNAL
-  //   Para 2 = comparator + severe burden + owner side (the context
-  //            that frames why the headline rate doesn't tell the
-  //            whole story)
-  //   Para 3 / 4 = unchanged
-  //
-  // "Most acute signal" picks (in order): deep-need rate ≥60% →
-  // severe renter burden ≥25% → overall burden materially above CO →
-  // factual baseline.
+  // Order (F215b, lead with the acute finding):
+  //   intro: where the place is and how many people live there
+  //   1. lowest-income renters, when 60% or more of them are cost burdened
+  //   2. renters overall, against the state, plus severe burden
+  //   3. homeowners
+  //   4. rent and home price against the local median income
+  //   5. 20-year household growth
+  //   6. housing stock
+  //   Notes
 
-  function _pickAcuteLead(ctx) {
-    if (ctx.ami30BurdenPct != null && ctx.ami30BurdenPct >= 60) {
-      var rate = _fmtPct(ctx.ami30BurdenPct, 0);
-      var framing = ctx.ami30BurdenPct >= 85
-        ? 'Nearly all of the community’s lowest-income renters are cost-burdened'
-        : ctx.ami30BurdenPct >= 70
-          ? 'The community’s lowest-income renters carry the highest cost burden'
-          : 'Housing affordability is most concentrated at the lower end of the income distribution';
-      return '<strong>' + framing + ' — ' + rate +
-        ' of renter households earning &#8804;30% AMI are cost-burdened</strong>, ' +
-        'a workforce-housing pattern that community-wide averages can understate.';
-    }
-    if (ctx.renterCb50 != null && ctx.renterCb50 >= 25) {
-      return '<strong>Severe renter cost burden is broadly documented — ' + _fmtPct(ctx.renterCb50) +
-        ' of renters pay 50% or more of their income on rent</strong> (' + CHAS_LABEL + '), ' +
-        'a meaningful share of the community’s renter base navigating tight household budgets.' +
-        (ctx.acsSeverePct != null
-          ? ' The Census count on this page gives ' + _fmtPct(ctx.acsSeverePct) + (ctx.acsSevereLabel ? ' (' + ctx.acsSevereLabel + ')' : '') + '; the two are different surveys and years.'
-          : '');
-    }
-    var basis = _cb30Basis(ctx);
-    if (ctx.renterCb30 != null && basis.co == null) {
-      return 'Renter cost burden runs at ' + _fmtPct(ctx.renterCb30) + ' overall (' + basis.label + '), ' +
-        'with the community’s lower income tiers carrying a larger share of that burden.';
-    }
-    if (ctx.renterCb30 != null && ctx.renterCb30 >= basis.co + 5) {
-      return '<strong>Renter cost burden here runs above the Colorado average — ' +
-        _fmtPct(ctx.renterCb30) + ' vs ' + _fmtPct(basis.co) + ' statewide (' + basis.label + ')</strong>, ' +
-        'one indicator the local rental market has tightened relative to wages.';
-    }
-    if (ctx.renterCb30 != null && ctx.renterCb30 <= basis.co - 5) {
-      return 'Renter cost burden runs at ' + _fmtPct(ctx.renterCb30) +
-        ' overall, below the Colorado average (' + _fmtPct(basis.co) + ', ' + basis.label + '), ' +
-        'with the community’s lower income tiers carrying a larger share of that burden.';
-    }
-    if (ctx.renterCb30 != null) {
-      return 'Renter cost burden runs at ' + _fmtPct(ctx.renterCb30) +
-        ' overall — close to the Colorado average (' + _fmtPct(basis.co) + ', ' + basis.label + '), ' +
-        'with the community’s lower income tiers carrying a larger share of that burden.';
-    }
-    return null;
+  function _cite(label) { return label ? ' (' + label + ')' : ''; }
+  function _p(cls, html) { return '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + html + '</p>'; }
+  function _finding(headline, body) {
+    return _p('hna-finding', (headline ? '<strong>' + headline + '</strong> ' : '') + body);
   }
+  // ACS label for figures read straight off the profile (population,
+  // rent, income, structure type).
+  function _profileAcsLabel(ctx) {
+    return (ctx.acsSeries && ctx.acsYear != null) ? _acsPeriodLabel(ctx.acsSeries, ctx.acsYear) : 'ACS';
+  }
+  // "ACS 2020-2024 5-year" (the shared home-value label) reads as
+  // "ACS 5-year 2020–2024", the form every other citation here uses.
+  function _cleanAcs(s) {
+    return String(s || '').replace(/ACS (\d{4})-(\d{4}) 5-year/, 'ACS 5-year $1–$2')
+      .replace(/ACS (\d{4}) 1-year/, 'ACS 1-year $1');
+  }
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+    'August', 'September', 'October', 'November', 'December'];
+  function _monthYear(iso) {
+    var m = /^(\d{4})-(\d{2})/.exec(String(iso || ''));
+    if (!m) return _cleanAcs(iso);
+    var mi = Number(m[2]) - 1;
+    return (MONTHS[mi] || '') + ' ' + m[1];
+  }
+  // The home value's source as a citation: who, what and when. The shared
+  // sourceText ("Zillow ZHVI city index · 2026-10-31 · high") stays on the
+  // page's value card; here the confidence grade and any review flag move
+  // to the Notes.
+  function _homeValueCitation(info) {
+    if (!info) return '';
+    var src = info.source;
+    var when = info.display ? _monthYear(info.asOf) : _cleanAcs(info.asOf);
+    if (src === 'zhvi') return 'Zillow Home Value Index for the city, ' + when;
+    if (src === 'county_zhvi_adjusted') return 'county Zillow Home Value Index adjusted with ACS, ' + when;
+    if (src === 'fhfa_county_hpi_anchor') return 'ACS value carried forward with the FHFA county house price index, ' + when;
+    if (src === 'acs_raw') return _cleanAcs(info.asOf).indexOf('ACS') === 0 ? _cleanAcs(info.asOf) : 'ACS, ' + when;
+    if (src === 'DP04_0089E') return _cleanAcs(info.asOf);
+    return (info.sourceLabel || 'source not recorded') + ', ' + when;
+  }
+  function _homeValueNote(info) {
+    if (!info || !info.display) return null;
+    var parts = [];
+    if (info.lowConfidence) {
+      parts.push('The median home value is a low-confidence estimate' +
+        (info.source !== 'zhvi' ? ': no current Zillow index is published for this place.' : '.'));
+    }
+    if (info.display.review_flag && info.display.review_flag.note) parts.push(_esc(info.display.review_flag.note));
+    return parts.length ? parts.join(' ') : null;
+  }
+  function _article(word) { return /^[aeiou]/i.test(String(word || '')) ? 'an' : 'a'; }
+  function _possessive(name) { return /s$/i.test(name) ? name + '’' : name + '’s'; }
 
-  function _para1Headline(ctx) {
+  function _intro(ctx) {
+    var name = _esc(_stripSuffix(ctx.label));
     var size = _sizeBand(ctx.pop);
-    var juris = _juris(ctx.geoType, ctx.label);
-    var countyClause = (ctx.containingCountyName && ctx.geoType !== 'county')
-      ? ' in ' + _esc(ctx.containingCountyName)
+    var juris = ctx.geoType === 'cdp'
+      ? 'unincorporated community (census-designated place)'
+      : _juris(ctx.geoType, ctx.label);
+    var noun = (size ? size + ' ' : '') + juris;
+    var county = (ctx.containingCountyName && ctx.geoType !== 'county') ? ' in ' + _esc(ctx.containingCountyName) : '';
+    var pop = ctx.pop != null
+      ? ' with ' + _fmtInt(ctx.pop) + ' residents' + _cite(_profileAcsLabel(ctx))
       : '';
-    var popClause = ctx.pop != null ? ' (pop. ' + _fmtInt(ctx.pop) + ')' : '';
-    var sizeWord = size ? size + ' ' : '';
-    var lead = _pickAcuteLead(ctx);
-    if (!lead) return null;
-    return '<p><strong>' + _esc(_stripSuffix(ctx.label)) + ' is a ' + sizeWord + juris +
-           countyClause + popClause + '.</strong> ' + lead + '</p>';
+    return _p('hna-narrative-intro', name + ' is ' + _article(noun) + ' ' + noun + county + pop + '.');
   }
 
-  function _para2DeepNeed(ctx) {
-    // Now serves as the "context" paragraph that frames the headline
-    // rate + adds the severe + owner-side dimensions. Reframes the
-    // comparator without making it the headline.
-    var lines = [];
+  // 1. Lowest-income renters (CHAS income tier).
+  function _findingDeepNeed(ctx) {
+    if (ctx.ami30BurdenPct == null || ctx.ami30BurdenPct < 60) return null;
+    var headline = ctx.ami30BurdenPct >= 85
+      ? 'Nearly all of the lowest-income renters are cost burdened.'
+      : ctx.ami30BurdenPct >= 70
+        ? 'The lowest-income renters carry the heaviest cost burden.'
+        : 'Cost burden is concentrated among the lowest-income renters.';
+    return _finding(headline,
+      'Among renter households earning 30% or less of the area median income (AMI), ' +
+      _fmtPct(ctx.ami30BurdenPct, 0) + ' spend 30% or more of their income on housing' + _cite(CHAS_LABEL) + '. ' +
+      'Community-wide averages can hide this.');
+  }
+
+  // 2. Renters overall, with severe burden.
+  function _findingRenters(ctx, notes, ledWithDeepNeed) {
+    if (ctx.renterCb30 == null && ctx.renterCb50 == null) return null;
+    var sentences = [];
+    var headline = null;
     if (ctx.renterCb30 != null) {
       var basis = _cb30Basis(ctx);
-      var cmpCo = _compareBurden(ctx.renterCb30, basis.co);
-      // Phrase the comparator as context, not as accomplishment.
-      var coFrag;
-      if (cmpCo.delta < -4)      coFrag = 'lower than the Colorado average';
-      else if (cmpCo.delta > 4)  coFrag = 'higher than the Colorado average';
-      else                       coFrag = 'in line with the Colorado average';
-      var suffix = ctx.ami30BurdenPct != null && ctx.ami30BurdenPct >= 60
-        ? ' — and as the lead finding shows, the burden is most concentrated at the lowest income band.'
-        : ', with the lower income bands carrying a larger share of the documented need.';
-      lines.push(basis.co == null
-        ? 'Overall renter burden runs at ' + _fmtPct(ctx.renterCb30) + ' (' + basis.label +
-          '; no Colorado figure for the same period is on file, so it is not compared)' + suffix
-        : 'Overall renter burden runs at ' + _fmtPct(ctx.renterCb30) +
-          ', ' + coFrag + ' (' + _fmtPct(basis.co) + ', both ' + basis.label + ')' + suffix);
+      if (basis.co == null) {
+        sentences.push('Of all renter households, ' + _fmtPct(ctx.renterCb30) +
+          ' spend 30% or more of their income on housing' + _cite(basis.label) + '.');
+        notes.push('No Colorado renter figure for ' + basis.label + ' is on file, so the renter share is not compared with the state.');
+      } else {
+        var d = _compareBurden(ctx.renterCb30, basis.co).delta;
+        var word = d < -4 ? 'lower than' : d > 4 ? 'higher than' : 'in line with';
+        headline = d < -4
+          ? 'Fewer renters are cost burdened here than statewide.'
+          : d > 4
+            ? 'More renters are cost burdened here than statewide.'
+            : 'Renter cost burden is in line with the state.';
+        sentences.push('Of all renter households, ' + _fmtPct(ctx.renterCb30) +
+          ' spend 30% or more of their income on housing, ' + word + ' the Colorado average of ' +
+          _fmtPct(basis.co) + ' (both ' + basis.label + ').');
+      }
     }
     if (ctx.renterCb50 != null) {
-      // Only add the severe row when the LEAD wasn't the severe-burden
-      // framing (otherwise we'd repeat ourselves).
-      var ledWithSevere = ctx.ami30BurdenPct == null || ctx.ami30BurdenPct < 60;
-      if (!ledWithSevere || ctx.renterCb50 < 25) {
-        lines.push(
-          'Severe renter burden (paying ≥50% of income on rent) runs at ' +
-          _fmtPct(ctx.renterCb50) + ' locally vs ' + _fmtPct(CO_RENTER_CB50) + ' statewide (both ' + CHAS_LABEL + ').' +
-          (ctx.acsSeverePct != null
-            ? ' The Census count on this page gives ' + _fmtPct(ctx.acsSeverePct) +
-              (ctx.acsSevereHouseholds != null ? ' (' + Number(ctx.acsSevereHouseholds).toLocaleString('en-US') + ' households' + (ctx.acsSevereLabel ? ', ' + ctx.acsSevereLabel : '') + ')' : '') +
-              '; the two are different surveys and years.'
-            : '')
-        );
+      if (!ledWithDeepNeed && ctx.renterCb50 >= 25) headline = 'Severe renter cost burden is widespread.';
+      sentences.push('Severe burden, spending 50% or more of income on housing, affects ' +
+        _fmtPct(ctx.renterCb50) + ' of renter households, against ' + _fmtPct(CO_RENTER_CB50) +
+        ' statewide (both ' + CHAS_LABEL + ').');
+      if (ctx.acsSeverePct != null) {
+        notes.push('The Census count of renters spending 50% or more of income on rent is ' +
+          _fmtPct(ctx.acsSeverePct) +
+          (ctx.acsSevereHouseholds != null || ctx.acsSevereLabel
+            ? ' (' + [ctx.acsSevereHouseholds != null ? Number(ctx.acsSevereHouseholds).toLocaleString('en-US') + ' households' : null,
+                      ctx.acsSevereLabel ? _cleanAcs(ctx.acsSevereLabel) : null].filter(Boolean).join(', ') + ')'
+            : '') +
+          '. It differs from the HUD figure because the two come from different surveys and years.');
       }
     }
-    if (ctx.ownerCb30 != null) {
-      lines.push(
-        'On the owner side, ' + _fmtPct(ctx.ownerCb30) +
-        ' of homeowners spend at least 30% of income on housing costs (mortgage + tax + insurance + utilities).'
-      );
-    }
-    if (!lines.length) return null;
-    return '<p>' + lines.join(' ') + '</p>';
+    return _finding(headline, sentences.join(' '));
   }
 
-  function _para3IncomeMath(ctx) {
-    var parts = [];
+  // 3. Homeowners (CHAS).
+  function _findingOwners(ctx) {
+    if (ctx.ownerCb30 == null) return null;
+    return _finding('Homeowners face cost burden too.',
+      'Of homeowner households, ' + _fmtPct(ctx.ownerCb30) +
+      ' spend 30% or more of their income on housing costs, including mortgage, property tax, insurance and utilities' +
+      _cite(CHAS_LABEL) + '.');
+  }
+
+  // 4. Rent and home price against the median household income.
+  function _findingAffordability(ctx, notes) {
+    var acs = _profileAcsLabel(ctx);
+    var sentences = [];
+    var rentOk = null, buyOk = null;
     if (ctx.medianRent != null) {
       var incomeNeededRent = Math.round(ctx.medianRent * 12 / 0.30);
-      var rentVsIncome = '';
-      if (ctx.medianIncome != null && incomeNeededRent != null) {
+      sentences.push('Median gross rent is ' + _fmtMoney(ctx.medianRent) + ' a month' + _cite(acs) + '.');
+      var rentLine = 'To keep that rent under 30% of income, a renter household needs ' + _fmtMoney(incomeNeededRent) + ' a year';
+      if (ctx.medianIncome != null) {
         var diff = ctx.medianIncome - incomeNeededRent;
-        if (diff > 0) rentVsIncome = ' — below the local median household income of ' + _fmtMoney(ctx.medianIncome) + '.';
-        else          rentVsIncome = ' — above the local median household income of ' + _fmtMoney(ctx.medianIncome) +
-                                     ', a ' + _fmtMoney(Math.abs(diff)) + ' gap.';
+        rentOk = diff > 0;
+        rentLine += rentOk
+          ? ', less than the local median household income of ' + _fmtMoney(ctx.medianIncome) + _cite(acs) + '.'
+          : ', ' + _fmtMoney(Math.abs(diff)) + ' more than the local median household income of ' + _fmtMoney(ctx.medianIncome) + _cite(acs) + '.';
+      } else {
+        rentLine += '.';
       }
-      parts.push(
-        '<strong>Median rent ' + _fmtMoney(ctx.medianRent) + '/month</strong> requires an annual household income of ' +
-        _fmtMoney(incomeNeededRent) + ' to stay under the 30% rule' + rentVsIncome
-      );
+      sentences.push(rentLine);
     }
-    if (ctx.medianHomeVal != null && !(ctx.medianHomeValueInfo && ctx.medianHomeValueInfo.suppressIncomeToOwn)) {
+    var info = ctx.medianHomeValueInfo;
+    if (ctx.medianHomeVal != null && !(info && info.suppressIncomeToOwn)) {
+      sentences.push('The median home value is ' + _fmtMoney(ctx.medianHomeVal) + _cite(_esc(_homeValueCitation(info))) + '.');
       var incomeNeededHome = _incomeNeededForHomeValue(ctx.medianHomeVal);
-      var homeClause = '.';
       if (incomeNeededHome != null) {
+        var buyLine = 'Buying a home at that price takes a household income of about ' + _fmtMoney(incomeNeededHome) +
+          ' at current mortgage rates';
         if (ctx.medianIncome != null) {
           var diff2 = incomeNeededHome - ctx.medianIncome;
-          homeClause = diff2 > 0
-            ? ', roughly ' + _fmtMoney(diff2) + ' above the local median.'
-            : ', within reach of the local median.';
+          buyOk = diff2 <= 0;
+          buyLine += buyOk ? ', within reach of the local median income.' : ', ' + _fmtMoney(diff2) + ' more than the local median.';
+        } else {
+          buyLine += '.';
         }
-        homeClause = ' requires roughly ' + _fmtMoney(incomeNeededHome) +
-          ' in income to afford the mortgage at current rates' + homeClause;
+        sentences.push(buyLine);
       }
-      var homeSourceText = ctx.medianHomeValueInfo && ctx.medianHomeValueInfo.sourceText
-        ? ctx.medianHomeValueInfo.sourceText
-        : 'home-value cascade';
-      parts.push(
-        '<strong>Median home value ' + _fmtMoney(ctx.medianHomeVal) + ' (' + _esc(homeSourceText) + ')</strong>' +
-        homeClause
-      );
+      var hvNote = _homeValueNote(info);
+      if (hvNote) notes.push(hvNote);
     }
-    // FHFA caveat — the ACS 2020-2024 home value lags the live market.
-    // When 10-year HPI change > 50%, surface it as a stale-vintage warning.
+    // FHFA caveat: the ACS 2020-2024 home value lags the live market.
     if (ctx.hpiChange10y != null && ctx.hpiChange10y > 0.5 && ctx.medianHomeVal != null) {
-      var hpiPct = (ctx.hpiChange10y * 100).toFixed(0);
-      parts.push(
-        '<em>Caveat:</em> FHFA reports county-level home prices rose ' + hpiPct +
-        '% over the past decade; the ACS home-value distribution shown below reflects 2020–2024 and sits below this current-market figure.'
-      );
+      notes.push('FHFA reports county-level home prices rose ' + (ctx.hpiChange10y * 100).toFixed(0) +
+        '% over the past decade; the ACS home-value distribution shown below reflects 2020–2024 and sits below this current-market figure.');
     }
-    if (!parts.length) return null;
-    return '<p>' + parts.join(' ') + '</p>';
+    if (!sentences.length) return null;
+    var headline = null;
+    if (rentOk != null && buyOk != null) {
+      headline = rentOk && !buyOk ? 'A median-income household can afford the median rent but not the median home.'
+        : !rentOk && !buyOk ? 'A median-income household can afford neither the median rent nor the median home.'
+        : rentOk && buyOk ? 'A median-income household can afford both the median rent and the median home.'
+        : 'A median-income household can afford the median home but not the median rent.';
+    } else if (rentOk != null) {
+      headline = rentOk ? 'A median-income household can afford the median rent.' : 'The median rent is out of reach of a median-income household.';
+    } else if (buyOk != null) {
+      headline = buyOk ? 'A median-income household can afford the median home.' : 'The median home is out of reach of a median-income household.';
+    }
+    return _finding(headline, sentences.join(' '));
   }
 
   // The State Demography Office forecasts counties only. A town's figure is
@@ -532,54 +559,57 @@
   // forecast" next to the town's name read as the county's own number.
   function _forecastSource(ctx) {
     var isPlace = ctx.geoType === 'place' || ctx.geoType === 'cdp';
-    if (!isPlace) return 'from the State Demography Office\u2019s county forecast';
-    var county = ctx.containingCountyName || 'its county';
-    return 'this community\u2019s share of ' + county + '\u2019s growth in the State Demography Office forecast, which covers counties only';
+    if (!isPlace) return 'State Demography Office county forecast';
+    return 'State Demography Office, share of ' + _esc(ctx.containingCountyName || 'county') + ' forecast';
   }
 
-  function _para4Forward(ctx) {
-    if (ctx.pop == null && ctx.pop20yr == null) return null;
-    var parts = [];
-    if (ctx.pop != null && ctx.pop20yr != null && ctx.avgHhSize) {
-      var deltaPop = ctx.pop20yr - ctx.pop;
-      var deltaHh = Math.round(deltaPop / ctx.avgHhSize);
-      var pctGrowth = ((deltaPop / ctx.pop) * 100).toFixed(1);
-      var direction = deltaPop > 0 ? 'growth' : 'contraction';
-      parts.push(
-        '<strong>20-year population projection of ' + _fmtInt(ctx.pop20yr) + '</strong> implies ' +
-        (deltaPop > 0 ? 'roughly ' : 'a net loss of ~') + _fmtInt(Math.abs(deltaHh)) + ' ' +
-        (deltaPop > 0 ? 'new' : 'fewer') + ' households at current average household size (' + ctx.avgHhSize.toFixed(2) + '), ' +
-        _aOrAn(pctGrowth) + ' ' + pctGrowth + '% ' + direction + ' from today (' + _forecastSource(ctx) + '). ' +
-        // The homes-needed figure on the same page is a different count (it
-        // comes from projected households at a target vacancy), and the two
-        // read as a contradiction when neither says so (trust sweep, 2026-10-18).
-        'This count holds household size at today’s level; the homes-needed estimate uses its own household and vacancy assumptions, so the two differ.'
-      );
+  // 5. 20-year growth.
+  function _findingGrowth(ctx, notes) {
+    if (ctx.pop == null || ctx.pop20yr == null || !ctx.avgHhSize) return null;
+    var name = _esc(_stripSuffix(ctx.label));
+    var deltaPop = ctx.pop20yr - ctx.pop;
+    var deltaHh = Math.round(deltaPop / ctx.avgHhSize);
+    var pctGrowth = ((deltaPop / ctx.pop) * 100).toFixed(1);
+    var grow = deltaPop > 0;
+    var hh = _fmtInt(Math.abs(deltaHh));
+    var headline = name + ' is projected to ' + (grow ? 'add' : 'lose') + ' about ' + hh + ' households over 20 years.';
+    var body = 'The population is projected to ' + (grow ? 'reach ' : 'fall to ') + _fmtInt(ctx.pop20yr) + ', ' +
+      (grow ? 'up ' : 'down ') + String(Math.abs(Number(pctGrowth)).toFixed(1)) + '% from today' + _cite(_forecastSource(ctx)) + '. ' +
+      'At today’s household size of ' + ctx.avgHhSize.toFixed(2) + ' people, that is about ' + hh + ' ' +
+      (grow ? 'more' : 'fewer') + ' households.';
+    var isPlace = ctx.geoType === 'place' || ctx.geoType === 'cdp';
+    if (isPlace) {
+      notes.push('The State Demography Office forecasts counties only. ' + _possessive(name) + ' projection is its share of ' +
+        _esc(ctx.containingCountyName || 'its county') + '’s forecast growth.');
     }
-    if (ctx.pctSfDetached != null && ctx.pctMultifamily != null) {
-      // Sentence templates differ per dominance tier so verb agreement
-      // stays clean (no "is leans single-family" combos).
-      var dominanceSentence = ctx.pctSfDetached >= 70
-        ? 'Local housing stock is single-family-dominant'
-        : ctx.pctSfDetached >= 50
-          ? 'Local housing stock leans single-family'
-          : 'Local housing stock is relatively diversified';
-      parts.push(
-        dominanceSentence + ' (' + _fmtPct(ctx.pctSfDetached) +
-        ' single-family detached, ' + _fmtPct(ctx.pctMultifamily) + ' multifamily 5+ units), ' +
-        'so meeting projected demand without density shift or infill is mechanically constrained.'
-      );
+    // The homes-needed figure on the same page is a different count (it
+    // comes from projected households at a target vacancy), and the two
+    // read as a contradiction when neither says so (trust sweep, 2026-10-18).
+    notes.push('The household count holds household size at today’s level. The homes-needed estimate elsewhere in this report uses its own household and vacancy assumptions, so the two differ.');
+    return _finding(headline, body);
+  }
+
+  // 6. Housing stock.
+  function _findingStock(ctx) {
+    if (ctx.pctSfDetached == null || ctx.pctMultifamily == null) return null;
+    var headline = ctx.pctSfDetached >= 70
+      ? 'Most homes are single-family houses.'
+      : ctx.pctSfDetached >= 50
+        ? 'Homes lean toward single-family houses.'
+        : 'The housing stock is mixed.';
+    var body = 'Single-family detached homes make up ' + _fmtPct(ctx.pctSfDetached) +
+      ' of housing units, and buildings with five or more units make up ' + _fmtPct(ctx.pctMultifamily) +
+      _cite(_profileAcsLabel(ctx)) + '.';
+    var growing = ctx.pop != null && ctx.pop20yr != null && ctx.pop20yr > ctx.pop;
+    if (ctx.pctSfDetached >= 70 && growing) {
+      body += ' Housing the projected growth will depend on infill and more apartment and townhome construction.';
     }
-    if (!parts.length) return null;
-    return '<p>' + parts.join(' ') + '</p>';
+    return _finding(headline, body);
   }
 
   // F222 — Disclose when CHAS burden figures came from a county
-  // fallback rather than the selected place. The renter_cb*/owner_cb*
-  // and AMI-tier rates that drive the rest of the narrative are
-  // structurally county-sourced in that case; render a one-line
-  // italicized note so the reader doesn't read place-level commentary
-  // off county-level figures.
+  // fallback rather than the selected place, at the top so the reader
+  // doesn't read place-level commentary off county-level figures.
   function _renderDisclosure(ctx) {
     if (ctx.chasSourceIsPlace !== false) return null; // null OR true → no note
     var county;
@@ -592,37 +622,48 @@
       county = 'the parent county';
     }
     return '<p class="hna-narrative-disclosure" style="font-size:1em;color:var(--muted);font-style:italic;margin:.25rem 0 .75rem">' +
-      '<strong>Note:</strong> Place-level ' + (ctx.renterCb30FromRanking ? 'HUD CHAS ' : '') +
-      'cost-burden data is unavailable for ' +
-      _esc(_stripSuffix(ctx.label)) + '; ' +
-      (ctx.renterCb30FromRanking ? 'severe-burden and income-tier figures' : 'burden figures') +
-      ' below reference ' + county +
-      ' (HUD CHAS does not publish for sub-county geographies under reliability thresholds).' +
+      '<strong>Note:</strong> HUD CHAS does not publish reliable cost-burden data for ' +
+      _esc(_stripSuffix(ctx.label)) + ', so the ' +
+      (ctx.renterCb30FromRanking ? 'severe-burden, homeowner and income-tier figures' : 'cost-burden figures') +
+      ' below are for ' + county + '.' +
       '</p>';
+  }
+
+  function _renderNotes(notes) {
+    if (!notes.length) return null;
+    return '<div class="hna-narrative-notes" style="font-size:.92em;color:var(--muted)">' +
+      _p('hna-narrative-notes-head', '<strong>Notes</strong>') +
+      notes.map(function (n, i) { return _p('hna-narrative-note', (i + 1) + '. ' + n); }).join('') +
+      '</div>';
   }
 
   // ── Public ───────────────────────────────────────────────────────
   function buildExecutiveSummary(profile, label) {
     var ctx = _gatherContext(profile, label);
     if (!ctx) return null;
-    var paras = [
-      _renderDisclosure(ctx), // F222 — top of narrative, before headline
-      _para1Headline(ctx),
-      _para2DeepNeed(ctx),
-      _para3IncomeMath(ctx),
-      _para4Forward(ctx),
+    var notes = [];
+    var deep = _findingDeepNeed(ctx);
+    var findings = [
+      deep,
+      _findingRenters(ctx, notes, !!deep),
+      _findingOwners(ctx),
+      _findingAffordability(ctx, notes),
+      _findingGrowth(ctx, notes),
+      _findingStock(ctx),
     ].filter(Boolean);
-    if (!paras.length) return null;
+    if (!findings.length) return null;
+    var paras = [_renderDisclosure(ctx), _intro(ctx)].concat(findings, [_renderNotes(notes)]).filter(Boolean);
     // Wrap so callers can innerHTML directly. Marker class lets CSS
     // style the templated narrative distinctly from the generic
     // placeholder text it replaces.
     return '<div class="hna-narrative-html">' + paras.join('') + '</div>';
   }
 
+
   window.HNANarratives = {
     buildExecutiveSummary: buildExecutiveSummary,
     // F215 — also expose context + ranking cache for debug/testing.
-    _internals: { gatherContext: _gatherContext, loadRanking: _loadRanking, rankingEntryFor: _rankingEntryFor },
+    _internals: { gatherContext: _gatherContext, loadRanking: _loadRanking, rankingEntryFor: _rankingEntryFor, homeValueCitation: _homeValueCitation },
     // Legacy passthroughs (preserved from earlier stub) — keep so any
     // code that imported window.HNANarratives.* didn't break.
     lihtcSourceInfo: function(source) { return window.HNAUtils && window.HNAUtils.lihtcSourceInfo ? window.HNAUtils.lihtcSourceInfo(source) : null; },

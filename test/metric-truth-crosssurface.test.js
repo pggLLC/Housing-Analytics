@@ -119,7 +119,8 @@ assert(!fruita.narrative.includes(money(Math.round(fruita.raw * 0.20))), 'narrat
     const narrative = window.HNANarratives.buildExecutiveSummary(profile, 'Fruita');
     [homeTakeaway, affordabilityTakeaway, narrative].forEach((html, idx) => {
       assert(html && html.includes(money(info.value)), 'PITI-null surface #' + idx + ' still renders resolved home value');
-      assert(html.includes(info.sourceText), 'PITI-null surface #' + idx + ' still renders resolved source text');
+      const src = idx === 2 ? window.HNANarratives._internals.homeValueCitation(info) : info.sourceText;
+      assert(html.includes(src), 'PITI-null surface #' + idx + ' still renders resolved source text');
     });
     assert(!narrative.includes('requires roughly'), 'PITI-null narrative omits the purchase-income verdict clause');
   } finally {

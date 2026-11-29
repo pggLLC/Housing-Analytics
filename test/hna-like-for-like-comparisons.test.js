@@ -72,7 +72,7 @@ function takeaways() {
       if (typeof pcb !== 'number' || !profile) continue;
       const html = w.HNANarratives.buildExecutiveSummary(Object.assign({}, profile, { _geoid: row.geoid, _geoType: row.type }), row.name);
       const t = text(html);
-      const m = t.match(/Overall renter burden runs at ([\d.]+)%[^.]*?\(([\d.]+)%, both ([^)]+)\)/);
+      const m = t.match(/Of all renter households, ([\d.]+)% spend 30% or more[^(]*?the Colorado average of ([\d.]+)% \(both ([^)]+)\)/);
       if (!m) continue;
       assert.equal(Number(m[1]), pcb, `${row.geoid}: overall share is not the ranking index's ACS figure`);
       // The state figure from the same ACS period as the local share.
@@ -98,11 +98,11 @@ function takeaways() {
     ];
     for (const [g, name, type, word] of expected) {
       const t = text(w.HNANarratives.buildExecutiveSummary(Object.assign({}, summaryFor(g), { _geoid: g, _geoType: type }), name));
-      assert(new RegExp('Overall renter burden runs at [\\d.]+%, ' + word + ' the Colorado average').test(t), `${name}: expected "${word}": ${t.match(/Overall renter burden[^.]*/)}`);
+      assert(new RegExp('Of all renter households, [\\d.]+% spend 30% or more of their income on housing, ' + word + ' the Colorado average').test(t), `${name}: expected "${word}": ${t.match(/Of all renter households[^.]*\.\d[^.]*/)}`);
     }
     // A period with no state figure on file is stated, not compared.
     const odd = text(w.HNANarratives.buildExecutiveSummary(Object.assign({}, summaryFor('08077'), { _geoid: '08077', _geoType: 'county', _acsSeries: 'acs1', _acsYear: 2019 }), 'Mesa County'));
-    assert(/ACS 1-year 2019; no Colorado figure for the same period/.test(odd), odd.match(/Overall renter burden[^.]*/));
+    assert(/\(ACS 1-year 2019\)/.test(odd) && /No Colorado renter figure for ACS 1-year 2019 is on file/.test(odd) && !/Colorado average of/.test(odd), odd);
   });
 
   await test('the rent-burden takeaway uses the same overall share and names each source', () => {
