@@ -479,6 +479,8 @@
     var uses = labels.filter(function (g) { return num(groups[g.id]) && groups[g.id] > 0; }).map(function (g) { return [g.label, money(groups[g.id])]; });
     if (uses.length) {
       w.heading('Development cost', 2);
+      // Cost above the itemized budget is shown, so the rows add up to the total (Codex P2, #3072).
+      if (r.budget && num(r.budget.notItemized) && r.budget.notItemized > 0) uses.push(['Not yet itemized', money(r.budget.notItemized)]);
       uses.push(['Total development cost', money(r.tdc)]);
       var ut = T(['Use', 'Amount'], uses);
       ut.rows[ut.rows.length - 1].forEach(function (c) { c.strong = true; });

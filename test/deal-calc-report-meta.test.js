@@ -206,6 +206,15 @@ async function test(name,fn){try{await fn();console.log('  PASS '+name);}catch(e
     assert(/Test loan/.test(over),'non-vacuous: the extra loan is listed');
     assert(/more than the development cost/.test(over),'the report says the sources are above cost: '+over.slice(over.indexOf('Sources'),over.indexOf('Sources')+600));
   });
+  await test('the ownership cost table shows cost above the itemized budget (Codex P2, #3072)',async()=>{
+    const p=await openPage('',subject,{jurisdiction:fruta});assert.deepEqual(p.errors,[]);
+    setField(p,'dc-tdc','25000000');setField(p,'dc-mode-ownership',true);
+    const r=p.w.__DealCalc.getResult();assert(r.budget&&r.budget.notItemized>0,'non-vacuous: part of the cost is not itemized ('+(r.budget&&r.budget.notItemized)+')');
+    const pdf=mockPdf(p);await p.w.__DealCalcShare.exportPdf();pdf.assertSupported();assert(pdf.saved);
+    const text=pdf.calls.filter(c=>c.method==='text').map(c=>[].concat(c.args[0]).join(' ')).join('\n');
+    const at=text.indexOf('\nDevelopment cost\n'),sec=text.slice(at,text.indexOf('Total development cost',at));
+    assert(/Not yet itemized/.test(sec),'the unitemized cost has its own row: '+sec);
+  });
   await test('unavailable ownership figure stays absent and has its reason in both exports',async()=>{
     const p=await openPage('');setField(p,'dc-mode-ownership',true);
     const snapshot=plain(p.w.__DealCalcShare.buildSnapshot());agreement(p,snapshot);
