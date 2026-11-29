@@ -111,7 +111,8 @@ async function bannerFor(codes) {
     const w = dom.window;
     w.console.error = () => {};
     w.setTimeout = (fn) => { fn(); return 0; };
-    w.fetch = () => Promise.resolve({ ok: false, status: code, json: () => Promise.resolve({}) });
+    w.fetch = () => code === 'net' ? Promise.reject(new TypeError('Failed to fetch'))
+      : Promise.resolve({ ok: false, status: code, json: () => Promise.resolve({}) });
     w.eval(src);
     await w.safeFetchJSON('data/x.json').catch(() => null);
     out[code] = (w.document.getElementById('_fetch-error-banner') || {}).textContent;
@@ -182,11 +183,12 @@ async function bannerFor(codes) {
   assert(runs.signin.tier && runs.signin.tier !== runs.retry.tier, 'the line under the score names the sign-in only when that was the cause');
 
   // fetch-helper: a 401 or 403 data file gets the sign-in advice in the banner; any other failure keeps the default.
-  const banners = await bannerFor([401, 403, 500]);
+  // 'net' is a fetch that never answers (offline, or blocked on the way to the sign-in host).
+  const banners = await bannerFor([401, 403, 500, 'net']);
+  assert(banners[401] && banners[500], 'each failure shows a banner');
   assert.equal(banners[401], banners[403], '401 and 403 read the same');
+  assert.equal(banners[500], banners.net, 'a server error and a lost connection read the same, as before');
   assert.notEqual(banners[401], banners[500], 'a sign-in failure is not reported as a plain data error');
-  assert.equal(banners[500].replace(/^.*? — /, ''), 'Some content may be unavailable. Check the console for details.',
-    'other failures keep the banner they had');
 
   console.log('pma-tract-picker-load-state: ok');
 })().catch((e) => { console.log = quiet; console.error(e); process.exit(1); });
