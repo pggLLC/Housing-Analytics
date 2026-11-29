@@ -328,6 +328,9 @@
       if (summaryEl) summaryEl.setAttribute('aria-label', 'Watchlist, ' + arr.length + ' saved');
       if (!bodyEl) return;
       var addCurrentHtml = _addCurrentBtn();
+      // Nothing saved and nothing on this page to save: the corner star would only read "(0)" over the page's
+      // text (Deal Calculator before a county, 29 Nov 2026 review), so it stays out of the way until it has a use.
+      root.style.display = (!arr.length && !addCurrentHtml) ? 'none' : '';
       if (!arr.length) {
         bodyEl.innerHTML = addCurrentHtml +
           '<p style="color:var(--muted);font-size:.8125rem;margin:0;">No saved jurisdictions yet. ' +

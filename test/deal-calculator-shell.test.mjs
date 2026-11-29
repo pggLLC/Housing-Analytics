@@ -87,6 +87,17 @@ try {
     });
     await tab.goto(`${ORIGIN}/deal-calculator.html`, { waitUntil: 'load', timeout: 90000 });
     await tab.waitForSelector('#dq-county option[value="08077"]', { state: 'attached', timeout: 60000 });
+    // Before a county: one prompt, in one word (29 Nov 2026 review). No "Choose a jurisdiction first" notice sending
+    // people off the page, the bar's button names the quick start's County field, and no empty "★ (0)" corner chip.
+    await tab.waitForTimeout(1500);
+    const pre = await tab.evaluate(() => ({
+      notice: [...document.querySelectorAll('.wf-next-action--skipped')].filter((n) => n.getClientRects().length).length,
+      need: [...document.querySelectorAll('#dcStepBar [data-sp-need]')].map((b) => b.textContent).join('|'),
+      star: (() => { const w = document.getElementById('coho-watchlist-panel'); return w && w.getClientRects().length ? 1 : 0; })(),
+    }));
+    ok(pre.notice === 0, `deal-calculator.html at ${width}px: "Choose a jurisdiction first" shows before a county`);
+    ok(/^Pick your county/.test(pre.need), `deal-calculator.html at ${width}px: the bar's button does not say "Pick your county" (${pre.need})`);
+    ok(pre.star === 0, `deal-calculator.html at ${width}px: the empty watchlist star shows with nothing to save`);
     await tab.selectOption('#dq-county', '08077');
     await tab.waitForTimeout(1500);
     // On a phone the page opens in quick mode (paul, 29 Nov 2026); open the full calculator to measure its columns.
