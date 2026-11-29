@@ -1,0 +1,243 @@
+{
+ "schema": "research-journal/1",
+ "meta": {
+  "title": "Research journal",
+  "updated": "2026-11-29",
+  "method": "One record per research brief (its id in data/policy_briefs_curated.json) or research article (its id in data/insights/catalog.json). Each journal entry is dated and says what changed; a new or changed fact carries the source's own words (quote), a link and the date it was read. A recheck that found nothing new is logged too, so last_verified is the date of the newest recheck. Players are organizations only: named people stay on member pages. Figures follow the site's figure-change rule: a journal entry records what a source says; it does not change a figure elsewhere on the site.",
+  "cadence": {
+   "every 2 weeks": "rules being written, programs being set up, bills in session",
+   "monthly": "laws in force, research findings",
+   "quarterly": "design and how-to"
+  },
+  "kinds": {
+   "new": "something new from a source",
+   "change": "a status or rule changed",
+   "recheck": "a recheck; nothing new unless the text says so"
+  }
+ },
+ "entries": [
+  {
+   "id": "hb26-1065-thiz-qap-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=hb26-1065-thiz-qap-2026",
+   "title": "HB26-1065 and Colorado's Transit Zone credit",
+   "last_verified": "2026-11-29",
+   "review_by": "2026-12-13",
+   "cadence": "every 2 weeks",
+   "source_url": "https://www.chfainfo.com/rental-housing/housing-credit/colorado-state-affordable-housing-tax-credit",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "Found CHFA's adopted 2027 Transit Zone Credit Allocation Plan, which this brief had still described as not final. The brief now says it is adopted. OEDIT's program page did not load, so whether OEDIT has posted separate program guidelines is unconfirmed.",
+     "source": "CHFA, State Credit, TOC Credit, TZ Credit",
+     "link": "https://www.chfainfo.com/rental-housing/housing-credit/colorado-state-affordable-housing-tax-credit",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-11-19",
+     "kind": "change",
+     "text": "CHFA's Board adopted the 2027 Transit Zone Credit Allocation Plan. A project inside a zone can receive the credit only alongside a 9% award with standard state credit, or a 4% award with accelerated and standard state credit. It is awarded in place of standard state credit, at the amounts the 2027–28 QAP sets.",
+     "quote": "This plan was adopted by the Colorado Housing and Finance Authority Board of Directors on November 19, 2026.",
+     "source": "CHFA, 2027 TZ Credit Allocation Plan",
+     "link": "https://www.chfainfo.com/getContentAsset/6081f7e6-306f-4a76-bf5d-a11602227d52/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-TZ-Credit-Allocation-Plan.pdf?language=en-US",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-11-03",
+     "kind": "new",
+     "text": "OEDIT published the Transit and Housing Investment Zone map, listing 10,980 existing and planned facilities, most of them bus stops. COHO's site check now reads its zones.",
+     "quote": "Location in a Zone is an eligibility requirement for the Transit Zone Credit through Colorado Housing and Finance Authority (CHFA) and for the State sales tax increment financing through the Transit Investment Zone Program",
+     "source": "OEDIT, Transit and Housing Investment Zone map",
+     "link": "https://experience.arcgis.com/experience/e6147b1935764243814c801b14d6d411",
+     "read": "2026-11-03"
+    },
+    {
+     "date": "2026-10-30",
+     "kind": "change",
+     "text": "CHFA posted the adopted 2027–28 QAP (Board adoption 25 September, Governor's approval 23 October). It pairs a fixed amount of standard state credit or Transit Zone credit with each 9% award.",
+     "quote": "CHFA will pair, if requested, a fixed amount of $650,000 in 2027 and $675,000 in 2028 of standard annual state credit or Transit Zone (TZ) credit where eligible, with federal 9 percent Housing Tax Credit Applications.",
+     "source": "CHFA, 2027–2028 Qualified Allocation Plan",
+     "link": "https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US",
+     "read": "2026-10-30"
+    },
+    {
+     "date": "2026-10-28",
+     "kind": "new",
+     "text": "CHFA's hearing page announced a public hearing on the draft 2027 Transit Zone Credit Allocation Plan for 2 November (first seen on this date).",
+     "quote": "The hearing for the draft 2027 TZ Credit Allocation Plan will be held virtually on Monday, November 2, 2026, from 3:00pm to 4:00pm via Zoom.",
+     "source": "CHFA, public hearings",
+     "link": "https://www.chfainfo.com/rental-housing/housing-credit/qap-hearing",
+     "read": "2026-10-28"
+    },
+    {
+     "date": "2026-05-27",
+     "kind": "new",
+     "text": "HB26-1065 became law and took effect. A Transit Zone is the area within two miles of a transportation facility on OEDIT's map.",
+     "quote": "the area within two miles of a transportation facility as identified by the office in the transit and housing investment zones map",
+     "source": "Session Laws of Colorado 2026, chapter 157",
+     "link": "https://leg.colorado.gov/laws/session-laws/HB26-1065/157/download",
+     "read": "2026-10-22"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado General Assembly",
+     "role": "Passed HB26-1065: the credit, its yearly cap and the 2027–2033 window.",
+     "link": "https://leg.colorado.gov/bills/HB26-1065"
+    },
+    {
+     "name": "OEDIT (Colorado Office of Economic Development and International Trade)",
+     "role": "Draws and updates the zone map and runs the zone program.",
+     "link": "https://oedit.colorado.gov/programs-and-funding/transit-and-housing-investment-zone-program"
+    },
+    {
+     "name": "CHFA (Colorado Housing and Finance Authority)",
+     "role": "Awards the credit under its 2027–28 QAP and its Transit Zone Credit Allocation Plan.",
+     "link": "https://www.chfainfo.com/rental-housing/housing-credit/colorado-state-affordable-housing-tax-credit"
+    },
+    {
+     "name": "Governor's office",
+     "role": "Approves CHFA's QAP."
+    },
+    {
+     "name": "Transit agencies (RTD, CDOT Bustang, local systems)",
+     "role": "Their stops and stations are the facilities OEDIT's map draws zones around."
+    }
+   ],
+   "watch": [
+    {
+     "what": "OEDIT program guidelines",
+     "status": "Not confirmed as posted; OEDIT's program page did not load on 29 November 2026.",
+     "link": "https://oedit.colorado.gov/programs-and-funding/transit-and-housing-investment-zone-program",
+     "link_text": "OEDIT program page"
+    },
+    {
+     "what": "Map changes",
+     "status": "OEDIT says the map data may change, so a site near a zone edge should be rechecked before applying.",
+     "link": "https://experience.arcgis.com/experience/e6147b1935764243814c801b14d6d411",
+     "link_text": "OEDIT zone map"
+    },
+    {
+     "what": "First awards",
+     "status": "Applications follow the QAP's 2027 dates; awards are announced with CHFA's housing credit rounds.",
+     "link": "https://www.chfainfo.com/rental-housing/housing-credit/colorado-state-affordable-housing-tax-credit",
+     "link_text": "CHFA state credit page"
+    },
+    {
+     "what": "Changes to the plan",
+     "status": "CHFA's Board may amend the Transit Zone plan after public review and comment.",
+     "link": "https://www.chfainfo.com/getContentAsset/6081f7e6-306f-4a76-bf5d-a11602227d52/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-TZ-Credit-Allocation-Plan.pdf?language=en-US",
+     "link_text": "2027 TZ Credit Allocation Plan"
+    }
+   ],
+   "open_questions": [
+    "Whether OEDIT's program guidelines add requirements beyond the map.",
+    "How CHFA chooses among eligible zone projects when requests exceed the credit available: the plan defers to the QAP's process."
+   ]
+  },
+  {
+   "id": "fair-housing-rollback",
+   "type": "article",
+   "page": "article-fair-housing-rollback.html",
+   "title": "Fair Housing Without the Rulebook",
+   "last_verified": "2026-11-29",
+   "review_by": "2026-12-13",
+   "cadence": "every 2 weeks",
+   "source_url": "https://www.federalregister.gov/agencies/housing-and-urban-development-department",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "The Federal Register shows no final rule on either disparate-impact proposal (RIN 2529-AB09) and no final rule replacing the 2025 interim rule on affirmatively furthering fair housing (RIN 2529-AB08).",
+     "source": "Federal Register",
+     "link": "https://www.federalregister.gov",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-10-17",
+     "kind": "recheck",
+     "text": "No final rule in the Federal Register on either proposal.",
+     "source": "Federal Register",
+     "link": "https://www.federalregister.gov",
+     "read": "2026-10-17"
+    },
+    {
+     "date": "2026-10-09",
+     "kind": "change",
+     "text": "The reopened comment period on HUD's disparate-impact proposals closed.",
+     "quote": "This rule reopens the public comment period of HUD's January 2026 proposed rule on disparate-impact liability; HUD will only consider comments on topics related to this supplemental notice of proposed rulemaking during the reopened comment period.",
+     "source": "HUD, supplemental notice of proposed rulemaking",
+     "link": "https://www.federalregister.gov/documents/2026/08/10/2026-16228/huds-implementation-of-the-fair-housing-acts-disparate-impact-standard-amendments-to-huds-title-vi",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-08-10",
+     "kind": "new",
+     "text": "HUD proposed removing disparate-impact liability from its Title VI rules, which bind recipients of HUD funding.",
+     "quote": "Through this rule, HUD is proposing to remove provisions in HUD's Title VI implementing regulations that impose disparate-impact liability on recipients of HUD Federal financial assistance.",
+     "source": "HUD, supplemental notice of proposed rulemaking",
+     "link": "https://www.federalregister.gov/documents/2026/08/10/2026-16228/huds-implementation-of-the-fair-housing-acts-disparate-impact-standard-amendments-to-huds-title-vi",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-01-14",
+     "kind": "new",
+     "text": "HUD proposed removing its Fair Housing Act disparate-impact rule and leaving the question to the courts.",
+     "quote": "Through this rulemaking, HUD is proposing to remove its discriminatory effects regulations and leaving to courts questions related to interpretations of disparate impact liability under the Fair Housing Act.",
+     "source": "HUD, proposed rule",
+     "link": "https://www.federalregister.gov/documents/2026/01/14/2026-00590/huds-implementation-of-the-fair-housing-acts-disparate-impact-standard",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2025-03-03",
+     "kind": "change",
+     "text": "HUD's interim final rule replaced the 2021 fair housing planning rule and dropped the Analysis of Impediments requirement, without mandating a replacement method.",
+     "quote": "This interim final rule does not, however, reinstate the obligation to conduct an Analysis of Impediments or mandate any specific fair housing planning mechanism; program participants must continue to affirmatively further fair housing as and to the extent required by the Fair Housing Act.",
+     "source": "HUD, interim final rule",
+     "link": "https://www.federalregister.gov/documents/2025/03/03/2025-03360/affirmatively-furthering-fair-housing-revisions",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "HUD (U.S. Department of Housing and Urban Development)",
+     "role": "Writes the fair housing rules and decides whether the proposals become final.",
+     "link": "https://www.hud.gov/"
+    },
+    {
+     "name": "The White House",
+     "role": "Executive Order 14281 (April 2025) directs agencies to stop using the disparate-impact standard.",
+     "link": "https://www.federalregister.gov/documents/2025/04/28/2025-07378/restoring-equality-of-opportunity-and-meritocracy"
+    },
+    {
+     "name": "Colorado Civil Rights Division",
+     "role": "Takes housing discrimination complaints under Colorado law, a state route that does not depend on the federal rules.",
+     "link": "https://ccrd.colorado.gov/the-complaint-process"
+    },
+    {
+     "name": "Federal courts",
+     "role": "Would decide disparate-impact questions if HUD's rule is removed."
+    }
+   ],
+   "watch": [
+    {
+     "what": "A final disparate-impact rule",
+     "status": "Would appear in the Federal Register under RIN 2529-AB09.",
+     "link": "https://www.federalregister.gov/documents/search?conditions%5Bregulation_id_number%5D=2529-AB09",
+     "link_text": "Federal Register search for RIN 2529-AB09"
+    },
+    {
+     "what": "A final fair housing planning rule",
+     "status": "The 2025 interim rule (RIN 2529-AB08) has not been followed by a final rule.",
+     "link": "https://www.federalregister.gov/documents/search?conditions%5Bregulation_id_number%5D=2529-AB08",
+     "link_text": "Federal Register search for RIN 2529-AB08"
+    }
+   ],
+   "open_questions": [
+    "Whether HUD finalizes either disparate-impact proposal, and in what form.",
+    "Whether courts or Colorado law fill the gap if the federal rule is removed."
+   ]
+  }
+ ]
+}

@@ -63,6 +63,9 @@ export const FILES = [
     checked: (r) => r.verification && r.verification.checked, source: (r) => r.source && r.source.url },
   { file: 'data/policy/tariffs-construction-costs.json', key: 'production', title: 'Tariffs: production and home building', page: 'research-brief.html?id=tariffs-construction-costs-2026', name: (r) => r.title,
     checked: (r) => r.verification && r.verification.checked, source: (r) => r.source && r.source.url },
+  // Research journal: one record per research brief or research article, each with
+  // last_verified (its newest recheck) and review_by (js/components/research-journal.js).
+  { file: 'data/research-journal.json', key: 'entries', title: 'Research journal (briefs and articles)', page: 'insights.html', name: (r) => r.title },
   { file: 'data/policy/local-support.json', key: 'jurisdictions', title: 'Local support (plans and council record)', page: 'lihtc-opportunity-finder.html', name: (r) => r.jurisdiction,
     checked: (r) => r.checked, source: (r) => (r.sources_checked || [])[0] },
 ];

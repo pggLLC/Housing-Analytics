@@ -404,6 +404,18 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
           if (item.note) el('p', item.note, node, 'brief-note');
         });
       }
+      // The brief's dated journal (data/research-journal.json, js/components/research-journal.js): what changed,
+      // who is involved, where to look next. A brief with no journal record shows nothing here.
+      function journal(brief) {
+        var mount = el('section', undefined, host);
+        mount.id = 'brief-journal';
+        mount.hidden = true;
+        mount.setAttribute('data-journal-id', brief.id);
+        mount.setAttribute('data-journal-manual', '');
+        var ready = window.ResearchJournal ? Promise.resolve() : loadAsset('js/components/research-journal.js');
+        ready.then(function () { return window.ResearchJournal && window.ResearchJournal.mount(mount); })
+          .catch(function () { mount.hidden = true; });
+      }
       function render(brief, fees) {
         var header = el('header', undefined, host);
         el('h1', brief.title, header);
@@ -423,6 +435,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
         paragraphs(section('brief-implications', 'Practical implications'), brief.implications);
         renderSections(brief);
         if (fees) renderFees(fees);
+        journal(brief);
         var sources = section('brief-sources', 'Sources');
         var list = el('ol', undefined, sources);
         var articles = Array.isArray(brief.articles) ? brief.articles : [];
