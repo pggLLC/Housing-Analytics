@@ -828,6 +828,186 @@
    "open_questions": [
     "Whether any remaining AHCIA provision rides on a 2027 tax bill."
    ]
+  },
+  {
+   "id": "co-fee-reductions-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=co-fee-reductions-2026",
+   "title": "Colorado fee reductions for affordable housing",
+   "last_verified": "2026-11-29",
+   "review_by": "2027-02-28",
+   "cadence": "quarterly",
+   "source_url": "https://colorado.public.law/statutes/crs_29-20-104.5",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "Re-read C.R.S. 29-20-104.5(5): a local government may still waive impact fees for low- or moderate-income or affordable employee housing, but is not required to. This check covers the state law only; the 48 local programs in the dataset were last verified September 26, 2026.",
+     "source": "C.R.S. 29-20-104.5 (colorado.public.law reproduction)",
+     "link": "https://colorado.public.law/statutes/crs_29-20-104.5",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado cities, towns and counties",
+     "role": "Decide whether to waive, defer or repay their own fees."
+    },
+    {
+     "name": "Special districts (water, sanitation, fire)",
+     "role": "Charge their own tap and impact fees and hold their own power to waive them."
+    },
+    {
+     "name": "Colorado General Assembly",
+     "role": "Sets the state rules on impact fees.",
+     "link": "https://leg.colorado.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "Changes to local fee programs",
+     "status": "Each of the 48 jurisdictions is due a recheck; the dataset was verified September 26, 2026.",
+     "link": "https://cohoanalytics.com/data/policy/fee-reductions.json",
+     "link_text": "Fee reductions dataset"
+    }
+   ],
+   "open_questions": [
+    "Which jurisdictions changed their fee relief after September 2026."
+   ]
+  },
+  {
+   "id": "shared-equity-for-sale-rental-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=shared-equity-for-sale-rental-2026",
+   "title": "Shared equity in Colorado",
+   "last_verified": "2026-11-29",
+   "review_by": "2027-02-28",
+   "cadence": "quarterly",
+   "source_url": "https://www.ecfr.gov/current/title-24/subtitle-A/part-92/subpart-F/section-92.254",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "The eCFR shows the federal HOME resale and recapture rule (24 CFR 92.254) last amended April 20, 2025; no later change.",
+     "source": "eCFR, 24 CFR 92.254",
+     "link": "https://www.ecfr.gov/current/title-24/subtitle-A/part-92/subpart-F/section-92.254",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "HUD (U.S. Department of Housing and Urban Development)",
+     "role": "Sets the HOME resale and recapture rules that federally funded shared-equity homes follow.",
+     "link": "https://www.hud.gov/"
+    },
+    {
+     "name": "Colorado community land trusts and housing authorities",
+     "role": "Write and enforce the deed restrictions and ground leases."
+    }
+   ],
+   "watch": [
+    {
+     "what": "Any change to 24 CFR 92.254",
+     "status": "None since April 20, 2025.",
+     "link": "https://www.ecfr.gov/current/title-24/subtitle-A/part-92/subpart-F/section-92.254",
+     "link_text": "eCFR 92.254"
+    }
+   ],
+   "open_questions": [
+    "How many Colorado shared-equity homes resold in 2026, and at what share of market price."
+   ]
+  },
+  {
+   "id": "neuro-inclusive-housing-colorado-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=neuro-inclusive-housing-colorado-2026",
+   "title": "Neuro-inclusive housing in Colorado",
+   "last_verified": "2026-11-29",
+   "review_by": "2027-02-28",
+   "cadence": "quarterly",
+   "source_url": "https://www.ecfr.gov/current/title-42/section-441.301",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "The eCFR shows the federal home and community-based settings rule (42 CFR 441.301) last amended July 9, 2024; no later change. Colorado's waiver pages could not be read by an automated check, so state figures were not rechecked.",
+     "source": "eCFR, 42 CFR 441.301",
+     "link": "https://www.ecfr.gov/current/title-42/section-441.301",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado Department of Health Care Policy and Financing (HCPF)",
+     "role": "Runs the Medicaid waivers that pay for support, but not rent.",
+     "link": "https://hcpf.colorado.gov/developmental-disabilities-waiver-dd"
+    },
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Scores neuro-inclusive set-asides in its Qualified Allocation Plan.",
+     "link": "https://www.chfainfo.com/"
+    },
+    {
+     "name": "Centers for Medicare & Medicaid Services (CMS)",
+     "role": "Writes the federal settings rule.",
+     "link": "https://www.cms.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "The developmental disabilities waiver waitlist",
+     "status": "Not rechecked; HCPF's site refuses automated reads.",
+     "link": "https://hcpf.colorado.gov/developmental-disabilities-waiver-dd",
+     "link_text": "HCPF DD waiver"
+    }
+   ],
+   "open_questions": [
+    "Whether the 2027 state budget adds waiver enrollments."
+   ]
+  },
+  {
+   "id": "workforce-housing-without-tax-credits-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=workforce-housing-without-tax-credits-2026",
+   "title": "Local workforce housing without tax credits",
+   "last_verified": "2026-11-29",
+   "review_by": "2027-02-28",
+   "cadence": "quarterly",
+   "source_url": "https://leg.colorado.gov/sites/default/files/2022a_1117_signed.pdf",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "Re-read HB22-1117 as signed: county lodging taxes and local marketing district taxes may still pay for housing for the tourism-related workforce. This check covers the state law only, not each local program in the brief.",
+     "source": "Colorado General Assembly, HB22-1117 (signed)",
+     "link": "https://leg.colorado.gov/sites/default/files/2022a_1117_signed.pdf",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "Resort towns and counties",
+     "role": "Run deed-restriction buy-downs and workforce rental programs."
+    },
+    {
+     "name": "Colorado voters",
+     "role": "Approve the local taxes that pay for these programs."
+    },
+    {
+     "name": "Colorado General Assembly",
+     "role": "Sets what local lodging taxes may pay for.",
+     "link": "https://leg.colorado.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "November 2026 local ballot measures that fund workforce housing",
+     "status": "Not yet compiled by COHO."
+    }
+   ],
+   "open_questions": [
+    "Which local programs changed their 2027 budgets or rules."
+   ]
   }
  ]
 }
