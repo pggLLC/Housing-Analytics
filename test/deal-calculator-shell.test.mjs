@@ -89,6 +89,9 @@ try {
     await tab.waitForSelector('#dq-county option[value="08077"]', { state: 'attached', timeout: 60000 });
     await tab.selectOption('#dq-county', '08077');
     await tab.waitForTimeout(1500);
+    // On a phone the page opens in quick mode (paul, 29 Nov 2026); open the full calculator to measure its columns.
+    await tab.evaluate(() => { if (document.body.classList.contains('dcq-quick')) document.querySelector('.dcq-btn').click(); });
+    await tab.waitForTimeout(300);
     const m = await tab.evaluate(() => ({
       here: (document.querySelector('#dcStepBar .sp-here') || {}).textContent || '',
       hereStep: ((document.querySelector('#dcStepBar .sp-here') || {}).closest ? document.querySelector('#dcStepBar .sp-here').closest('li, a, div').textContent : ''),

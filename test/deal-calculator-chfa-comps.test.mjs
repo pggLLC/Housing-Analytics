@@ -60,6 +60,8 @@ async function open(width, gate) {
   await tab.goto(ORIGIN + '/deal-calculator.html?classic=1', { waitUntil: 'load', timeout: 90000 });
   await tab.waitForFunction(() => document.getElementById('dc-chfa-comps-details')
     && document.getElementById('dc-county-select') && document.getElementById('dc-county-select').options.length > 60, null, { timeout: 60000 });
+  // On a phone the page opens in quick mode (paul, 29 Nov 2026); open the full calculator, where the county picker sits.
+  await tab.evaluate(() => { if (document.body.classList.contains('dcq-quick')) document.querySelector('.dcq-btn').click(); });
   await tab.waitForTimeout(600);
   return { ctx, tab, errors };
 }

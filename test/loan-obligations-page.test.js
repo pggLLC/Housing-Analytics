@@ -17,6 +17,7 @@ async function run() {
       const errors=[]; page.on('pageerror',e=>errors.push(e.message));
       await routeInvented(page);
       await page.goto('http://example.org/deal-calculator.html',{waitUntil:'networkidle'});
+      await page.evaluate(() => { const b = document.querySelector('.dcq-btn'); if (b && document.body.classList.contains('dcq-quick')) b.click(); }); // phone quick mode (29 Nov 2026): open the full calculator
       await page.selectOption('#dc-county-select','08001');
       await page.selectOption('#dc-senior-mode','entered');
       await page.fill('#dc-senior-amount','4000000');
@@ -44,6 +45,7 @@ async function run() {
       assert.equal(v.snapshot.outputs.allMustPayDebtService.value,v.r.allMustPayDebtService);
       const recipient=await browser.newPage(); await routeInvented(recipient);
       await recipient.goto(v.snapshot.url,{waitUntil:'networkidle'});
+      await recipient.evaluate(() => { const b = document.querySelector('.dcq-btn'); if (b && document.body.classList.contains('dcq-quick')) b.click(); }); // phone quick mode (29 Nov 2026): open the full calculator
       await recipient.waitForFunction(()=>window.__DealCalc.getResult().totalLoanPrincipal===1000000 && window.__DealCalc.getResult().mortgage===4000000);
       const restored=await recipient.evaluate(()=>({r:window.__DealCalc.getResult(),tr:window.DealCalcSoftTranches()}));
       assert.equal(restored.r.allMustPayDSCR,v.r.allMustPayDSCR);

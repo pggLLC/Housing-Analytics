@@ -20,6 +20,7 @@ async function run() {
       const errors = []; page.on('pageerror', e => errors.push(e.message));
       await routeInvented(page, { origin: MEMBER_ORIGIN });
       await page.goto(MEMBER_ORIGIN + '/' + name, { waitUntil: 'networkidle' });
+      await page.evaluate(() => { const b = document.querySelector('.dcq-btn'); if (b && document.body.classList.contains('dcq-quick')) b.click(); }); // phone quick mode (29 Nov 2026): open the full calculator
       await page.waitForFunction(() => window.__DealCalc && window.__DealCalc.getResult());
       await page.selectOption('#dc-county-select', '08001');
       assert.equal(await page.locator('#dc-ls-panel').count(), 1, name + ': one panel');

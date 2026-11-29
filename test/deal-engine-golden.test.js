@@ -25,6 +25,7 @@ async function run() {
       page.on('pageerror', error => errors.push(error.message));
       await routeInvented(page);
       await page.goto('http://example.org/deal-calculator.html', { waitUntil: 'networkidle' });
+      await page.evaluate(() => { const b = document.querySelector('.dcq-btn'); if (b && document.body.classList.contains('dcq-quick')) b.click(); }); // phone quick mode (29 Nov 2026): open the full calculator
       await page.waitForFunction(() => [...document.querySelectorAll('#dc-county-select option')].some(o => o.value === '08001'));
       await page.selectOption('#dc-county-select', '08001');
       if (scenario === 'B') {
@@ -89,6 +90,7 @@ async function run() {
         const page = await browser.newPage({ viewport: { width, height: 900 } });
         await routeInvented(page);
         await page.goto('http://example.org/' + name, { waitUntil: 'networkidle' });
+        await page.evaluate(() => { const b = document.querySelector('.dcq-btn'); if (b && document.body.classList.contains('dcq-quick')) b.click(); }); // phone quick mode (29 Nov 2026): open the full calculator
         await page.waitForFunction(() => window.__DealCalc && window.__DealCalc.getResult());
         // Use the page's county control, never a private project's saved state.
         await page.selectOption('#dc-county-select', '08001');
