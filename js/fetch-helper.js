@@ -65,7 +65,7 @@
    * Show a persistent red error banner at the top of the page.
    * Safe to call multiple times — only one banner is created.
    */
-  function showErrorBanner(message) {
+  function showErrorBanner(message, advice) {
     if (document.getElementById('_fetch-error-banner')) return;
     function attach() {
       var div = document.createElement('div');
@@ -76,8 +76,8 @@
         'background:#a93226', 'color:#fff', 'padding:10px 16px',
         'font:bold 14px/1.4 sans-serif', 'text-align:center'
       ].join(';');
-      div.textContent = '⚠ Data load error: ' + message +
-        ' — Some content may be unavailable. Check the console for details.';
+      div.textContent = '⚠ Data load error: ' + message + ' — ' +
+        (advice || 'Some content may be unavailable. Check the console for details.');
       document.body.insertBefore(div, document.body.firstChild);
     }
     if (document.body) {
@@ -242,7 +242,12 @@
         fetch(url, fetchOptions)
           .then(function (res) {
             if (timer) clearTimeout(timer);
-            if (!res.ok) throw new Error('HTTP ' + res.status + ' for ' + url);
+            if (!res.ok) {
+              var httpErr = new Error('HTTP ' + res.status + ' for ' + url);
+              // The member site answers a sign-in that ran out with 401 or 403.
+              if (res.status === 401 || res.status === 403) httpErr.signin = true;
+              throw httpErr;
+            }
             return res.json();
           })
           .then(function (data) {
@@ -269,7 +274,11 @@
                 timestamp: new Date().toISOString()
               });
               if (!background) {
-                showErrorBanner(pathLabel);
+                if (err && err.signin) {
+                  showErrorBanner(pathLabel, 'Your sign-in may have run out while this page was open. Reload the page to sign in again.');
+                } else {
+                  showErrorBanner(pathLabel);
+                }
                 updateStatusPanel('Failed to load ' + pathLabel);
               }
               reject(err);

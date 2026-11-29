@@ -90,6 +90,8 @@
   var _townCache        = null;       // Promise of { places, homes } or null parts
   var _home             = null;       // { siteTract, town: {geoid, name, tracts[]} } for the last init
   var _readyAt          = null;       // { lat, lon } of the last init that finished loading, or null
+  var _load             = { state: 'idle' };  // the last init: idle | loading | ready | failed (see loadState)
+  var _loadGen          = 0;          // bumped by each init, so a late answer for an earlier site is ignored
   var _barriersCache    = null;       // { features, generated }, or false when the file failed
   var _nf               = _nfOff();   // natural-feature option state (see getNaturalFeatures)
   var _nfGen            = 0;          // bumped on off/clear, so a late proposal is dropped
@@ -143,10 +145,23 @@
     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
 
+  // On the member site a sign-in that ran out while the page was open answers a data file with the sign-in page
+  // (401 or 403, or a redirect to it), not the file. The error says so (err.signin), so the page can tell the reader to
+  // reload and sign in, rather than to click tracts that never drew (paul, 29 Nov 2026: "TRACK PICKER IS EMPTY?").
   function _fetchJSON(url) {
     var fetcher = (window.fetchWithBase) ? window.fetchWithBase : window.fetch.bind(window);
     return fetcher(url).then(function (r) {
-      if (!r || !r.ok) throw new Error('fetch failed: ' + url);
+      if (!r || !r.ok) {
+        var err = new Error('fetch failed: ' + url + (r ? ' (HTTP ' + r.status + ')' : ''));
+        if (r && (r.status === 401 || r.status === 403)) err.signin = true;
+        throw err;
+      }
+      var type = (r.headers && r.headers.get && r.headers.get('Content-Type')) || '';
+      if (/text\/html/i.test(type)) {
+        var html = new Error('fetch failed: ' + url + ' answered with a page, not data');
+        html.signin = true;
+        throw html;
+      }
       return r.json();
     });
   }
@@ -396,6 +411,8 @@
     clear(map);
     _siteCenter = { lat: lat, lon: lon };
     _onChange   = onChange || null;
+    var gen = ++_loadGen;
+    _load = { state: 'loading', lat: lat, lon: lon };
 
     return Promise.all([_loadData(), _loadTownData()]).then(function (both) {
       var data = both[0], townData = both[1] || {};
@@ -507,11 +524,15 @@
       if (typeof _onChange === 'function') _onChange(Array.from(_selected));
 
       _readyAt = { lat: lat, lon: lon };
+      if (gen === _loadGen) _load = { state: 'ready', lat: lat, lon: lon };
 
       console.log('[PMATractPicker] init: ' + nearby.length + ' visible, ' +
         _selected.size + ' pre-selected near ' + lat.toFixed(4) + ',' + lon.toFixed(4));
 
       return { selected: Array.from(_selected), visible: nearby.length };
+    }, function (err) {
+      if (gen === _loadGen) _load = { state: 'failed', lat: lat, lon: lon, signin: !!(err && err.signin) };
+      throw err;
     });
   }
 
@@ -647,6 +668,8 @@
     _siteCenter   = null;
     _home         = null;
     _readyAt      = null;
+    _load         = { state: 'idle' };
+    _loadGen++;
     _nf           = _nfOff();
     _nfGen++;
   }
@@ -713,6 +736,16 @@
   // (js/components/ma-site-link.js), not on the selection count.
   function readyAt() {
     return _readyAt ? { lat: _readyAt.lat, lon: _readyAt.lon } : null;
+  }
+
+  // How the last init went: { state: 'idle' } before any, else 'loading', 'ready' or 'failed' with its site, and on a
+  // failure signin: true when the files came back as the member sign-in page. Run Analysis reads this, so an empty
+  // picker that is still loading, or that never loaded, is not reported as one the reader has to fill.
+  function loadState() {
+    var o = { state: _load.state };
+    if (_load.state !== 'idle') { o.lat = _load.lat; o.lon = _load.lon; }
+    if (_load.state === 'failed') o.signin = !!_load.signin;
+    return o;
   }
 
   /**
@@ -1004,6 +1037,7 @@
     getSelectedGeoids:   getSelectedGeoids,
     getCount:            getCount,
     readyAt:             readyAt,
+    loadState:           loadState,
     clearSelection:      clearSelection,
     setSelection:        setSelection,
     getBoundary:         getBoundary,
