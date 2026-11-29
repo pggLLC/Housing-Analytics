@@ -34,13 +34,13 @@ const MAX_REPORT_BYTES = 5 * 1024 * 1024;
 const PDF_STUB = `
   window.__pdfs = [];
   window.jspdf = { jsPDF: function () {
-    var doc = { pages: [[]], text: [], pageText: [0] }; var cur = 0;
+    var doc = { pages: [[]], text: [], pageText: [0], links: [] }; var cur = 0;
     var api = {
       internal: { pageSize: { getWidth: function () { return 612; }, getHeight: function () { return 792; } }, getNumberOfPages: function () { return doc.pages.length; } },
       addPage: function () { doc.pages.push([]); doc.pageText.push(0); cur = doc.pages.length - 1; return api; },
       addImage: function (d, fmt, x, y, w, h) { doc.pages[cur].push({ data: String(d), fmt: fmt, y: y, h: h }); return api; },
       text: function (t) { doc.text.push(Array.isArray(t) ? t.join(' ') : String(t)); doc.pageText[cur] += 1; return api; },
-      textWithLink: function (t) { doc.text.push(String(t)); doc.pageText[cur] += 1; return api; },
+      textWithLink: function (t, x, y, o) { doc.text.push(String(t)); doc.links.push({ page: cur + 1, url: o && o.url }); doc.pageText[cur] += 1; return api; },
       setPage: function (n) { cur = n - 1; return api; },
       splitTextToSize: function (t) { return [String(t)]; },
       getTextWidth: function (t) { return String(t).length * 5; },
@@ -77,7 +77,7 @@ async function inspect(page) {
       }
       pages.push(out);
     }
-    return { name: doc.name, pages, bytes, text: doc.text, pageText: doc.pageText };
+    return { name: doc.name, pages, bytes, text: doc.text, pageText: doc.pageText, links: doc.links };
   });
 }
 
@@ -107,7 +107,10 @@ function checkReport(label, r, want) {
   assert.ok(!/\(worked example\)|\[illustrative\]|\[assumption\]/.test(body), `${label}: no input-by-input lines in the body`);
   assert.equal(r.pages.flat().length, 0, `${label}: no page pictures`);
   assert.ok(r.bytes < MAX_REPORT_BYTES, `${label}: under ${MAX_REPORT_BYTES / 1048576} MB`);
-  assert.ok(/Open this deal in the Deal Calculator/.test(text), `${label}: the cover links back to the deal`);
+  // The cover link must open this deal: its target is the calculator's own share link for the deal (Codex P1, #3072).
+  const cover = (r.links || []).filter((l) => l.page === 1);
+  assert.ok(cover.length > 0, `${label}: the cover carries a link`);
+  assert.ok(cover.some((l) => l.url === want.url), `${label}: the cover link opens this deal (${cover.map((l) => l.url).join(', ')} vs ${want.url})`);
   assert.ok(/Page 1 of \d+/.test(text), `${label}: pages are numbered`);
   assert.ok(r.pages.length <= 12, `${label}: a short report (${r.pages.length} pages with the appendix)`);
   console.log(`  ok  ${label}: ${r.pages.length} pages, ${Object.keys(want.figures).length} key figures, ${want.rows.length} home rows, ${want.years}-year cash flow, appendix`);
@@ -121,7 +124,7 @@ async function expected(page) {
     ['totalDevelopmentCost', 'annualCredits', 'creditEquity', 'firstMortgage', 'deferredDeveloperFee', 'fundingGap', 'dscr', 'breakEvenOccupancy', 'annualRents', 'stabilizedNoi']
       .forEach((k) => { if (o[k] && o[k].display && !o[k].unavailableReason) figures[k] = o[k].display; });
     const size = (b) => { const m = /^(\d)BR$/i.exec(b); return m ? m[1] + '-bedroom' : 'studio'; };
-    return { figures, years: r.projection.years,
+    return { figures, years: r.projection.years, url: window.__DealCalcShare.buildSnapshot().url,
       rows: r.pricedRows.filter((x) => x.units > 0).map((x) => ({ tier: x.tier === 'market' ? 'Market rate' : x.tier + '% AMI', size: size(x.bedrooms), units: x.units, rent: x.contractRent != null ? x.contractRent : x.rent })),
       headings: ['The deal at a glance', 'Homes and rents', 'Sources and uses', 'Operating budget, year 1', 'Main assumptions'] };
   });
