@@ -74,8 +74,13 @@
   // Most need and best pro forma, as homes per band (the need that pencils is found by sweetSpot).
   function plans(total, need) {
     var g = need.gaps, T = need.total;
-    var n30 = Math.round(total * (g['30'] || 0) / T), n50 = Math.round(total * (g['50'] || 0) / T);
-    var most = { 30: n30, 50: n50, 60: Math.max(0, total - n30 - n50) };
+    // Largest remainder, so the rounded bands always add up to the homes in the deal (Codex, HA #3073).
+    var w30 = (g['30'] || 0) / T, w50 = (g['50'] || 0) / T;
+    var raw = { 30: total * w30, 50: total * w50, 60: Math.max(0, total * (1 - w30 - w50)) };
+    var most = { 30: Math.floor(raw[30]), 50: Math.floor(raw[50]), 60: Math.floor(raw[60]) };
+    var left = total - most[30] - most[50] - most[60];
+    BANDS.slice().sort(function (a, b) { return (raw[b] - most[b]) - (raw[a] - most[a]) || a - b; })
+      .forEach(function (b) { if (left > 0) { most[b]++; left--; } });
     return [
       { key: 'need', name: 'Most need', units: most,
         rule: 'Homes in proportion to the local shortfall at each band (' + need.label + '), as "Pre-fill from local need" sets them.' },
