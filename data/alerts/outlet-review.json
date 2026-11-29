@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated": "2026-11-28T12:06:29Z",
+    "generated": "2026-11-29T12:19:16Z",
     "method": "Housing News publishers not in data/alerts/outlet-register.json. Their stories show with an \"Unverified outlet\" tag until the outlet is ticked in the \"Outlets to review\" issue.",
     "week": {
-      "since": "2026-11-22",
+      "since": "2026-11-23",
       "checked": 38,
-      "unverified": 5,
+      "unverified": 4,
       "weak": 2
     }
   },
@@ -507,6 +507,24 @@
         }
       ],
       "first_listed": "2026-11-18"
+    },
+    {
+      "id": "87afe1637f",
+      "name": "The Independent",
+      "domains": [
+        "independent.co.uk"
+      ],
+      "stories": 1,
+      "first_seen": "2026-09-04",
+      "last_seen": "2026-09-04",
+      "headlines": [
+        {
+          "title": "Ski town Vail is building a $189 million housing complex just to give workers an affordable place to live",
+          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxObzUyakpfQ2lGM0pGeW9vQWpWRzhLN2d0ZVZISVJySFFESmRJTzZFTEp3MVpIVnJfN3I5SDZVQk1OTGZUaG8yc2RfRk5HaVlrN0VGRzFualhNeXF2eDQ3YjRfbkl4cnlQMC12VkF3LU5XZTgwUkxmTVRralJBLTF4TUNSWmZDZXpJYWRSdHBnLWtwZ1p0QnNGZlRxcGN5VF95ekEtaXJQR0lZaHM?oc=5",
+          "date": "2026-09-04"
+        }
+      ],
+      "first_listed": "2026-11-29"
     }
   ]
 }
