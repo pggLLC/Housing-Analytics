@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T02:53:32.911Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T03:24:40.093Z. Do not edit by hand.
 
 ---
 
@@ -37,7 +37,7 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.0 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.1 KB |
-| `deal-calculator.html` | Deal Calculator | COHO Analytics | 84.8 KB |
+| `deal-calculator.html` | Deal Calculator | COHO Analytics | 99.7 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 8.9 KB |
 | `deal-market-analysis.html` | Market Analysis · COHO Analytics | 162.1 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 16.8 KB |
@@ -2060,7 +2060,7 @@
 
 ## Test Files
 
-818 test files found.
+819 test files found.
 
 | File | Size |
 |------|------|
@@ -2185,7 +2185,7 @@
 | `test/deal-calc-doh-schedules-page.test.js` | 12.1 KB |
 | `test/deal-calc-equity-pricing.test.js` | 8.2 KB |
 | `test/deal-calc-for-sale-feasibility.test.js` | 17.6 KB |
-| `test/deal-calc-lender-schedules-page.test.js` | 4.3 KB |
+| `test/deal-calc-lender-schedules-page.test.js` | 4.5 KB |
 | `test/deal-calc-manual-market-rent.test.js` | 17.6 KB |
 | `test/deal-calc-minimum-set-aside.test.js` | 7.4 KB |
 | `test/deal-calc-mortgage-math.test.js` | 1.4 KB |
@@ -2209,20 +2209,21 @@
 | `test/deal-calc-unit-size-derivation.test.js` | 10.2 KB |
 | `test/deal-calc-workflow-prefill.test.js` | 6.8 KB |
 | `test/deal-calculator-banner-url-first.test.js` | 5.1 KB |
-| `test/deal-calculator-chfa-comps.test.mjs` | 8.2 KB |
+| `test/deal-calculator-chfa-comps.test.mjs` | 8.4 KB |
 | `test/deal-calculator-glossary.test.js` | 3.3 KB |
-| `test/deal-calculator-member-gate.test.mjs` | 9.4 KB |
+| `test/deal-calculator-member-gate.test.mjs` | 9.6 KB |
 | `test/deal-calculator-member-place.test.mjs` | 8.7 KB |
+| `test/deal-calculator-phone-quick.test.mjs` | 12.4 KB |
 | `test/deal-calculator-rent-link.test.js` | 5.8 KB |
-| `test/deal-calculator-shell.test.mjs` | 10.1 KB |
+| `test/deal-calculator-shell.test.mjs` | 10.4 KB |
 | `test/deal-cost-basis.test.js` | 58.2 KB |
 | `test/deal-credit-stack.test.js` | 8.5 KB |
 | `test/deal-deferred-fee-order.test.js` | 6.8 KB |
 | `test/deal-doh-schedules.test.js` | 27.5 KB |
-| `test/deal-engine-golden.test.js` | 8.4 KB |
+| `test/deal-engine-golden.test.js` | 8.8 KB |
 | `test/deal-engine-rent-cut-floor.test.js` | 3.2 KB |
 | `test/deal-engine-signed-rent-growth.test.js` | 3.5 KB |
-| `test/deal-engine-surfaces.test.js` | 14.0 KB |
+| `test/deal-engine-surfaces.test.js` | 14.1 KB |
 | `test/deal-engine.test.js` | 8.2 KB |
 | `test/deal-file.test.mjs` | 16.4 KB |
 | `test/deal-gap-handoff.test.js` | 6.0 KB |
@@ -2476,7 +2477,7 @@
 | `test/lihtc-practice-claims.test.js` | 5.9 KB |
 | `test/lihtc-project-size.test.js` | 6.8 KB |
 | `test/livability-brief.test.mjs` | 10.9 KB |
-| `test/loan-obligations-page.test.js` | 5.8 KB |
+| `test/loan-obligations-page.test.js` | 6.2 KB |
 | `test/loan-obligations.test.js` | 8.1 KB |
 | `test/local-incentives.test.mjs` | 18.1 KB |
 | `test/local-players.test.mjs` | 7.2 KB |
@@ -2608,7 +2609,7 @@
 | `test/policy-timeline-series.test.js` | 23.9 KB |
 | `test/policy-watch-rail.test.mjs` | 13.7 KB |
 | `test/polymarket-resolved.test.js` | 25.3 KB |
-| `test/predictor-policy-browser.test.js` | 8.4 KB |
+| `test/predictor-policy-browser.test.js` | 8.6 KB |
 | `test/predictor-policy.test.js` | 4.1 KB |
 | `test/preservation.test.js` | 16.8 KB |
 | `test/pro-forma.test.js` | 2.9 KB |
