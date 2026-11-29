@@ -412,7 +412,12 @@
       // One page-sized JPEG slice per page (as js/deal-calculator-share.js does).
       // Placing one PNG of the whole page again on every page made a
       // ~490 MB file for the Deal Calculator, or failed outright.
-      return global.html2canvas(node, { scale: 2, useCORS: true, backgroundColor: bg })
+      // A browser canvas comes back blank past about 32,000 px a side (65,535 in
+      // Chromium): a phone-width calculator is ~47,000 px tall, so the scale is
+      // capped to keep the capture under 30,000 px, and on a phone or tablet
+      // under 16 million pixels in all (iPhone Safari's limit).
+      var tall = Math.max(1, node.scrollHeight || node.getBoundingClientRect().height || 1);
+      return global.html2canvas(node, { scale: Math.min(2, 30000 / tall, global.innerWidth < 800 ? Math.sqrt(16000000 / (tall * Math.max(1, node.scrollWidth || 1))) : Infinity), useCORS: true, backgroundColor: bg })
         .then(function (canvas) {
           var pdf     = new jsPDF({ orientation: 'p', unit: 'pt', format: 'letter' });
           var pageW   = pdf.internal.pageSize.getWidth();

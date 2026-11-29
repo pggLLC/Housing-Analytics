@@ -201,6 +201,7 @@ function checkScreenshot(label, r, expectPt) {
     // If the report cannot be built, both buttons still give a whole, drawn screenshot PDF.
     // Record, at the moment each PDF captures the page, whether every chart on it is drawn.
     await page.evaluate(() => {
+      window.__report = window.DealReportPdf; window.__realBuild = window.DealReportPdf.build;
       window.DealReportPdf.build = function () { return Promise.reject(new Error('report unavailable (test)')); };
       const real = window.html2canvas;
       window.__chartsAtCapture = [];
@@ -236,6 +237,25 @@ function checkScreenshot(label, r, expectPt) {
       assert.ok(charts.length >= 1, `capture ${i + 1} includes the calculator's chart`);
       charts.forEach((c) => assert.ok(c.ink > 20, `${i ? 'Export PDF' : 'Download PDF'} fallback: chart ${c.id} is drawn when the page is captured, not blank`));
     });
+    // A phone (29 Nov 2026 file check): at 390 px the calculator is ~47,000 px tall. The page
+    // picture went past what a browser canvas holds and came out as 108-118 blank pages.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(1500);
+    if (!(await page.isVisible('#dc-county-select')) && (await page.$('.dcq-btn'))) { await page.click('.dcq-btn'); await page.waitForTimeout(1500); }
+    const phoneTall = await page.$eval('main', (m) => m.scrollHeight);
+    assert.ok(phoneTall > 30000, `the phone layout is the tall case (${phoneTall} px)`);
+    await page.evaluate(() => { window.DealReportPdf = undefined; window.__pdfs.length = 0; });
+    await page.click('#dc-share-pdf');
+    await page.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: +(process.env.PDF_TIMEOUT || 120000), polling: 500 });
+    checkScreenshot('Download PDF fallback on a phone', await inspect(page), await page.evaluate(() => window.__capturePt));
+    await page.evaluate(() => { window.DealReportPdf = window.__report; window.DealReportPdf.build = window.__realBuild; window.__pdfs.length = 0; });
+    await page.click('#dc-share-pdf');
+    await page.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: +(process.env.PDF_TIMEOUT || 120000), polling: 500 });
+    const phone = await inspect(page);
+    assert.ok(phone.pages.length >= 5 && phone.pages.length < 60, `report on a phone: a sensible page count (${phone.pages.length})`);
+    phone.pageText.forEach((n, i) => assert.ok(n > 0, `report on a phone: page ${i + 1} has text`));
+    phone.pages.flat().forEach((im, i) => assert.ok(im.ink > 0.01, `report on a phone: picture ${i + 1} is drawn`));
+    console.log(`  ok  on a phone (${phoneTall} px tall): fallback ${'drawn'}, report ${phone.pages.length} pages of text`);
     assert.deepEqual(errors, [], 'no page errors');
     console.log(`  ok  fallback charts drawn at capture (${captures[0].length} and ${captures[1].length}), with animation frames held back`);
   } finally {
