@@ -181,19 +181,19 @@
   function render(box, c) {
     var out = box.querySelector('[data-mix-out]');
     if (c.unavailable) { out.innerHTML = '<p role="status">' + esc(c.unavailable) + '</p>'; return; }
-    var html = '<div style="overflow-x:auto;"><table class="dc-mix-table" style="width:100%;border-collapse:collapse;font-size:.8125rem;">' +
+    var html = '<div style="overflow-x:auto;"><table data-no-sort class="dc-mix-table" aria-label="Three income mixes side by side" style="width:100%;border-collapse:collapse;font-size:.8125rem;">' +
       '<thead><tr><th scope="col"></th>' + c.mixes.map(function (x) { return '<th scope="col">' + esc(x.name) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       figureRows(c) + '<tr><th scope="row"></th>' + c.mixes.map(function (x) {
-        return '<td><button type="button" data-mix-use="' + esc(x.key) + '"' + (x.figures ? '' : ' disabled') + ' style="min-height:36px;">Use this mix</button></td>';
+        return '<td><button type="button" data-mix-use="' + esc(x.key) + '"' + (x.figures ? '' : ' disabled') + ' class="dc-mix-btn">Use this mix</button></td>';
       }).join('') + '</tr></tbody></table></div>';
     html += c.mixes.map(function (x) {
-      return '<details style="margin-top:.4rem;"><summary><strong>' + esc(x.name) + ':</strong> why it matters</summary>' +
+      return '<details style="margin-top:.4rem;"><summary><span><strong>' + esc(x.name) + ':</strong> why it matters</span></summary>' +
         '<p style="margin:.3rem 0;">' + esc(x.rule) + '</p><p style="margin:.3rem 0;">' + esc(x.explain.serves) + '</p>' +
         '<p style="margin:.3rem 0;">' + esc(x.explain.pencils) + '</p>' + (x.explain.risk ? '<p style="margin:.3rem 0;">' + esc(x.explain.risk) + '</p>' : '') + '</details>';
     }).join('');
-    html += '<details style="margin-top:.4rem;"><summary>How far to trust these numbers</summary><ul style="margin:.3rem 0;padding-left:1.1rem;">' +
+    html += '<details style="margin-top:.4rem;"><summary><span>How far to trust these numbers</span></summary><ul style="margin:.3rem 0;padding-left:1.1rem;">' +
       c.limits.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></details>';
-    html += '<p style="margin:.5rem 0 0;"><button type="button" data-mix-pdf style="min-height:40px;">Download comparison (PDF)</button></p>';
+    html += '<p style="margin:.5rem 0 0;"><button type="button" data-mix-pdf class="dc-mix-btn">Download comparison (PDF)</button></p>';
     out.innerHTML = html;
   }
   function useMix(key) {
@@ -220,8 +220,18 @@
     box.id = 'dc-mix-options';
     box.style.cssText = 'margin:.4rem 0 .6rem;padding:.5rem .6rem;border:1px solid var(--border);border-radius:6px;background:var(--bg2);font-size:.8125rem;line-height:1.45;';
     box.innerHTML = '<div data-mix-body><p style="margin:0 0 .35rem;"><strong>Compare income mixes.</strong> The same deal with its homes set three ways (most need, balanced, workforce): capture, income, mortgage, gap and the vacancy stress for each. Nothing changes until you pick one.</p>' +
-      '<button type="button" data-mix-run style="min-height:36px;">Compare three mixes</button> <span data-mix-status role="status"></span><div data-mix-out></div></div>';
+      '<button type="button" data-mix-run class="dc-mix-btn">Compare three mixes</button> <span data-mix-status role="status"></span><div data-mix-out></div></div>';
     anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    if (!document.getElementById('dc-mix-style')) {
+      // The site's table and summary styles are for full-width tables and accordions; this panel is small.
+      var st = document.createElement('style');
+      st.id = 'dc-mix-style';
+      st.textContent = '#dc-mix-options .dc-mix-btn{min-height:36px;padding:.3rem .65rem;font-size:.8125rem;font-weight:600;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:6px;cursor:pointer;}' +
+        '#dc-mix-options .dc-mix-table th,#dc-mix-options .dc-mix-table td{text-align:left;text-transform:none;letter-spacing:normal;font-size:.8125rem;font-weight:400;padding:.3rem .4rem;vertical-align:top;}' +
+        '#dc-mix-options .dc-mix-table thead th,#dc-mix-options .dc-mix-table th[scope=row]{font-weight:600;}' +
+        '#dc-mix-options details>summary{padding:.45rem .6rem;font-size:.8125rem;font-weight:400;}';
+      document.head.appendChild(st);
+    }
     box.addEventListener('click', function (e) {
       var t = e.target;
       if (t.closest('[data-mix-run]')) {
