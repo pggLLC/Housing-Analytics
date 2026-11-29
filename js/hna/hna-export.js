@@ -1273,6 +1273,8 @@
             anim: c.options.animation,
             dpr:  c.options.devicePixelRatio,
           });
+          // Same as drawChart below: a pending animation would put off the resize and redraw.
+          if (typeof c.stop === 'function') c.stop();
           c.options.animation = false;
           c.options.devicePixelRatio = TARGET_DPR;
           c.resize();
@@ -1281,7 +1283,8 @@
       });
       // Give the browser one paint cycle to commit the re-render before
       // html2canvas reads the canvases.
-      await new Promise(function (r) { requestAnimationFrame(function () { setTimeout(r, 50); }); });
+      // A held-back animation frame must not stall the download, so a timer stands in after 500 ms.
+      await new Promise(function (r) { requestAnimationFrame(function () { setTimeout(r, 50); }); setTimeout(r, 500); });
 
       var canvas;
       try {
@@ -1755,6 +1758,12 @@
           if (chartInst) {
             savedDpr = chartInst.options.devicePixelRatio;
             savedAnim = chartInst.options.animation;
+            // Finish any animation still waiting to run. While one is pending, Chart.js puts off resize() and
+            // update() until the next animation frame, and a browser may hold those frames back (a tab in the
+            // background, or the place page's report frame that sits out of sight). The chart was then grabbed
+            // before it was ever drawn, so the PDF carried blank charts (paul, 29 Nov). stop() ends the pending
+            // animation, so the resize and redraw below happen at once.
+            if (typeof chartInst.stop === 'function') chartInst.stop();
             chartInst.options.devicePixelRatio = 3;
             chartInst.options.animation = false;
             chartInst.resize();
