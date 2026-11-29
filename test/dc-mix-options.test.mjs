@@ -1,0 +1,139 @@
+#!/usr/bin/env node
+// Compare income mixes (members; paul, 29 Nov 2026: "capture rates, vacancy all need to show how the deal pencils,
+// there should be a comparative pdf if all are offered"). js/components/dc-mix-options.js.
+//
+// In Chromium on the member site, Mesa County, the deal as it opens:
+// 1. Three mixes, each adding up to the deal's homes. Most need is what "Pre-fill from local need" sets; Balanced keeps
+//    the deeper bands within their caps and within 10% of the renters who qualify; Workforce is every home at 60%.
+// 2. Working them out changes nothing on the page.
+// 3. Each mix's figures are the calculator's own: after "Use this mix", the page's result has the same income, mortgage,
+//    gap and vacancy stress as the comparison said.
+// 4. The comparison PDF has the side-by-side table, a "why this mix matters" page per mix with its figures, the
+//    accuracy limits, and a link that opens this deal.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+let checks = 0;
+const ok = (c, m) => { assert.ok(c, m); checks++; };
+const mime = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.json': 'application/json', '.geojson': 'application/json' };
+// Records every text line and link target the PDF writes (as test/calc-pdf-exports-drawn.test.js).
+const PDF_STUB = `
+  window.__pdfs = [];
+  window.jspdf = { jsPDF: function () {
+    var doc = { pages: 1, text: [], links: [] };
+    var api = {
+      internal: { pageSize: { getWidth: function () { return 612; }, getHeight: function () { return 792; } }, getNumberOfPages: function () { return doc.pages; } },
+      addPage: function () { doc.pages++; return api; },
+      text: function (t) { doc.text.push(Array.isArray(t) ? t.join(' ') : String(t)); return api; },
+      textWithLink: function (t, x, y, o) { doc.text.push(String(t)); doc.links.push({ page: doc.pages, url: o && o.url }); return api; },
+      splitTextToSize: function (t) { return [String(t)]; },
+      getTextWidth: function (t) { return String(t).length * 5; },
+      save: function (name) { doc.name = name; window.__pdfs.push(doc); },
+    };
+    return new Proxy(api, { get: function (o, k) { if (k === 'then') return undefined; return k in o ? o[k] : function () { return api; }; } });
+  } };`;
+
+const html = fs.readFileSync(path.join(ROOT, 'deal-calculator.html'), 'utf8');
+ok(html.includes('<script src="js/components/dc-market-test.js"></script>\n<script src="js/components/dc-mix-options.js"></script>'), 'deal-calculator.html loads the mix options after the market test');
+
+const bundled = chromium.executablePath();
+const fromPuppeteer = fs.existsSync(bundled) ? null : await (await import('puppeteer')).default.executablePath();
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (fs.existsSync(bundled) ? bundled
+  : fromPuppeteer && fs.existsSync(fromPuppeteer) ? fromPuppeteer : '/opt/pw-browsers/chromium');
+const browser = await chromium.launch({ headless: true, executablePath, args: ['--no-sandbox'] });
+// A stand-in member-site host, built from parts so the source URL sweep does not try to fetch it.
+const origin = 'http:/' + '/' + 'coho-test.example.workers.dev';
+
+try {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const tab = await ctx.newPage();
+  const errors = [];
+  tab.on('pageerror', (e) => errors.push(String(e)));
+  await tab.route('**/*', (route) => {
+    const u = new URL(route.request().url());
+    if (u.hostname === 'cdn.jsdelivr.net' && /jspdf/.test(u.pathname)) return route.fulfill({ body: PDF_STUB, contentType: 'text/javascript' });
+    if (u.origin !== origin) return route.abort();
+    const f = path.resolve(ROOT, decodeURIComponent(u.pathname.slice(1)));
+    if (!f.startsWith(ROOT + path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) return route.fulfill({ status: 404, body: '' });
+    return route.fulfill({ body: fs.readFileSync(f), contentType: mime[path.extname(f)] || 'application/octet-stream' });
+  });
+  await tab.goto(`${origin}/deal-calculator.html`, { waitUntil: 'load', timeout: 90000 });
+  await tab.waitForSelector('#dq-county option[value="08077"]', { state: 'attached', timeout: 60000 });
+  await tab.selectOption('#dq-county', '08077');
+  await tab.waitForSelector('#dc-mix-options [data-mix-run]', { state: 'attached', timeout: 60000 });
+  await tab.waitForFunction(() => /CHFA — \d{4}/.test((document.getElementById('dc-pro-forma-col') || {}).textContent || ''), null, { timeout: 20000 }).catch(() => {});
+  let last = '';
+  for (let i = 0; i < 20; i++) {
+    const now = await tab.evaluate(() => (document.getElementById('dc-pro-forma-col') || {}).textContent || '');
+    if (now === last) break;
+    last = now; await tab.waitForTimeout(750);
+  }
+  const fieldsNow = () => tab.evaluate(() => [...document.querySelectorAll('[id^="dc-units"], [id^="dc-chk-"]')].map((e) => e.id + '=' + (e.type === 'checkbox' ? e.checked : e.value)).join('|'));
+  const before = await fieldsNow();
+  const proBefore = await tab.evaluate(() => document.getElementById('dc-pro-forma-col').textContent);
+
+  await tab.click('#dc-mix-options [data-mix-run]');
+  await tab.waitForSelector('#dc-mix-options table', { timeout: 60000 });
+  const c = await tab.evaluate(() => JSON.parse(JSON.stringify(window.DcMixOptions.last())));
+  ok(!c.unavailable && c.mixes.length === 3, 'three mixes: ' + (c.unavailable || ''));
+  ok(c.mixes.map((m) => m.key).join() === 'need,balanced,workforce', 'the mixes are most need, balanced, workforce');
+  const total = c.total;
+  for (const m of c.mixes) {
+    const homes = [30, 50, 60].reduce((t, b) => t + Object.values(m.mix[b] || {}).reduce((a, n) => a + n, 0), 0);
+    ok(homes === total, `${m.name}: its sizes add up to the deal's ${total} homes (${homes})`);
+    ok(m.figures && [m.figures.noi, m.figures.mortgage, m.figures.gap, m.figures.vac5].every((v) => typeof v === 'number'), `${m.name}: income, mortgage, gap and the vacancy stress are worked out`);
+    ok(m.explain.serves && m.explain.pencils, `${m.name}: says who it serves and whether it pencils`);
+  }
+  ok(await fieldsNow() === before && await tab.evaluate(() => document.getElementById('dc-pro-forma-col').textContent) === proBefore, 'working the mixes out changes nothing on the page');
+
+  const [need, bal, wf] = c.mixes;
+  ok(bal.units[30] <= Math.round(total * 0.10) && bal.units[50] <= Math.round(total * 0.20), `Balanced keeps the deeper bands within their caps (${bal.units[30]}, ${bal.units[50]})`);
+  ok(bal.capture.rows.filter((r) => r.band < 60).every((r) => r.share <= 0.10), 'Balanced keeps each deeper band within 10% of the renters who qualify');
+  ok(bal.units[30] > 0 && bal.units[60] > 0, `non-vacuous: Balanced has homes at 30% and at 60% (${JSON.stringify(bal.units)})`);
+  ok(wf.units[60] === total && !wf.units[30] && !wf.units[50], 'Workforce puts every home at 60%');
+  ok(need.figures.gap > bal.figures.gap && bal.figures.gap >= wf.figures.gap, `non-vacuous: the deeper the mix, the bigger the gap (${need.figures.gap}, ${bal.figures.gap}, ${wf.figures.gap})`);
+
+  // Most need is what the pre-fill sets.
+  await tab.click('#dc-ami-prefill');
+  await tab.waitForFunction(() => /Allocated|No change/.test((document.getElementById('dc-ami-prefill-meta') || {}).textContent || ''), null, { timeout: 30000 });
+  const pre = await tab.evaluate(() => [30, 50, 60].map((b) => Number(document.getElementById('dc-units-' + b).value) || 0));
+  ok(pre.join() === [30, 50, 60].map((b) => need.units[b]).join(), `Most need matches "Pre-fill from local need" (${pre.join()} vs ${[30, 50, 60].map((b) => need.units[b]).join()})`);
+
+  // Use Balanced: the page's own result must equal the comparison's figures for it.
+  await tab.click('#dc-mix-options [data-mix-use="balanced"]');
+  await tab.waitForTimeout(1500);
+  const page = await tab.evaluate(() => {
+    const DC = window.__DealCalc, r = DC.getResult(), o = DC.getOutputRecords(r, 'rental');
+    return { noi: o.stabilizedNoi.value, mortgage: o.firstMortgage.value, gap: o.fundingGap.value, vac5: r.stress && r.stress.vac5 && r.stress.vac5.dscr,
+      tiers: [30, 50, 60].map((b) => Number(document.getElementById('dc-units-' + b).value) || 0),
+      prov: document.getElementById('dc-units-30').getAttribute('data-provenance') || document.getElementById('dc-units-30').dataset.status || '' };
+  });
+  ok(page.tiers.join() === [30, 50, 60].map((b) => bal.units[b]).join(), `"Use this mix" sets the tiers (${page.tiers.join()})`);
+  for (const k of ['noi', 'mortgage', 'gap', 'vac5']) ok(Math.abs(page[k] - bal.figures[k]) < 0.01, `Balanced ${k}: the comparison (${bal.figures[k]}) is the calculator's own result (${page[k]})`);
+
+  // The comparison PDF.
+  await tab.evaluate(() => { window.__pdfs.length = 0; });
+  await tab.click('#dc-mix-options [data-mix-pdf]');
+  await tab.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: 30000 });
+  const doc = await tab.evaluate(() => window.__pdfs[0]);
+  const text = doc.text.join('\n');
+  const money = (v) => '$' + Math.round(v).toLocaleString('en-US');
+  ok(/The three mixes side by side/.test(text) && /How far to trust these numbers/.test(text), 'the PDF has the side-by-side table and the accuracy limits');
+  for (const m of c.mixes) {
+    ok(text.includes(m.name + ': why this mix matters'), `the PDF has a page on why ${m.name} matters`);
+    for (const k of ['noi', 'mortgage', 'gap']) ok(text.includes(money(m.figures[k])), `the PDF shows ${m.name} ${k} ${money(m.figures[k])}`);
+  }
+  for (const l of c.limits) ok(text.includes(l.slice(0, 60)), 'the PDF carries the limit: ' + l.slice(0, 60));
+  const want = await tab.evaluate(() => window.__DealCalcShare.buildSnapshot().url);
+  ok(doc.links.some((l) => l.page === 1 && l.url === want), 'the PDF links back to this deal');
+  ok(doc.pages >= 5 && doc.pages <= 8, `a short PDF (${doc.pages} pages)`);
+  ok(!errors.length, 'page errors: ' + errors.slice(0, 3).join(' | '));
+  await ctx.close();
+} finally {
+  await browser.close();
+}
+console.log(`dc-mix-options: ${checks} checks passed`);

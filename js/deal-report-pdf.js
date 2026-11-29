@@ -626,8 +626,85 @@
     // Wrapped: a promise that resolves with the jsPDF object itself would ask it for .then.
     return { pdf: pdf };
   }
+  // ── Income mix comparison (members; js/components/dc-mix-options.js) ──────────
+  // One page compares the three mixes; then a page each on why the mix matters, its homes and capture; then how far
+  // to trust the numbers. Every figure is the calculator's own result for that mix.
+  function buildMixComparison(JsPDF, opts) {
+    var c = opts.comparison, mixes = c.mixes;
+    var pdf = new JsPDF({ orientation: 'p', unit: 'pt', format: 'letter', compress: true });
+    var w = new Writer(pdf);
+    var f = function (x, k, fmt) { return x.figures ? fmt(x.figures[k]) : 'not available'; };
+    var cap = function (x) { var m = x.capture && x.capture.max; return m && num(m.share) && isFinite(m.share) ? pct(m.share) + ' (' + m.band + '% AMI)' : 'not counted'; };
+    w.para('Income mix comparison', 18, 'bold', [12, 60, 45], 0, 2);
+    w.para(clean(c.total + ' rental homes in ' + (opts.place || 'the selected county') + ', set three ways at 30, 50 and 60% of area median income. Made ' +
+      new Date().toLocaleString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) + '.'), 9.5, 'normal', [70, 70, 70], 0, 2);
+    if (opts.link) {
+      w.font(8.5, 'normal', [20, 80, 160]);
+      pdf.textWithLink('Open this deal in the Deal Calculator', w.x, w.y + 8.5, { url: opts.link });
+      w.y += 14;
+    }
+    w.para('Everything else (cost, credit price, rate, expenses, vacancy of ' + clean(c.vacancy || '?') + '%) is the deal as entered, the same for all three. A screening estimate, not underwriting or a market study.', 8, 'italic', [90, 90, 90], 0, 6);
+    w.rule();
+    w.heading('The three mixes side by side', 2);
+    var head = [''].concat(mixes.map(function (x) { return x.name; }));
+    var rows = [
+      ['Homes at 30 / 50 / 60% AMI'].concat(mixes.map(function (x) { return [30, 50, 60].map(function (b) { return x.units[b] || 0; }).join(' / '); })),
+      ['Highest capture, by band'].concat(mixes.map(cap)),
+      ['Rent a year, all homes'].concat(mixes.map(function (x) { return f(x, 'rents', money); })),
+      ['Year-1 net operating income'].concat(mixes.map(function (x) { return f(x, 'noi', money); })),
+      ['Mortgage it supports'].concat(mixes.map(function (x) { return f(x, 'mortgage', money); })),
+      ['Credit equity'].concat(mixes.map(function (x) { return f(x, 'equity', money); })),
+      ['Funding gap'].concat(mixes.map(function (x) { return f(x, 'gap', money); })),
+      ['Break-even occupancy'].concat(mixes.map(function (x) { return f(x, 'breakEven', function (v) { return pct(v); }); })),
+      ['Debt coverage if vacancy rises 5 points'].concat(mixes.map(function (x) { return f(x, 'vac5', times); }))
+    ];
+    w.table(T(head, rows));
+    w.heading('In one line each', 3);
+    mixes.forEach(function (x) { w.para(clean(x.name + ': ' + x.explain.pencils), 9, 'normal', null, 0, 3); });
+
+    mixes.forEach(function (x) {
+      w.newPage();
+      w.heading(clean(x.name + ': why this mix matters'), 1);
+      w.para(clean(x.rule), 9, 'italic', [80, 80, 80], 0, 6);
+      w.heading('Who it serves', 3); w.para(clean(x.explain.serves), 9.5, 'normal', null, 0, 4);
+      w.heading('Does it pencil?', 3); w.para(clean(x.explain.pencils), 9.5, 'normal', null, 0, 4);
+      if (x.explain.risk) { w.heading('What could go wrong', 3); w.para(clean(x.explain.risk), 9.5, 'normal', null, 0, 4); }
+      if (x.rows && x.rows.length) {
+        w.heading('Homes and rents', 3);
+        w.table(T(['Income limit', 'Size', 'Homes', 'Rent a month'], x.rows.map(function (r) { return [tierWord(r.tier), bedroomWord(r.bedrooms), count(r.units), money(r.rent)]; })));
+      }
+      var capRows = [];
+      (x.capture.rows || []).forEach(function (r) {
+        if (r.renters == null) { capRows.push([r.band + '% AMI', 'all', count(r.homes), 'not counted', '']); return; }
+        capRows.push([r.band + '% AMI', 'all sizes', count(r.homes), count(r.renters), isFinite(r.share) ? pct(r.share) : 'no renters']);
+        r.sizes.forEach(function (z) { capRows.push(['', bedroomWord(z.size.toUpperCase()), count(z.homes), count(z.renters), isFinite(z.share) ? pct(z.share) : 'no renters']); });
+      });
+      if (capRows.length) {
+        w.heading('Can the market fill it?', 3);
+        var ct = T(['Band', 'Size', 'Homes', 'Renters who qualify', 'Share'], capRows);
+        w.table(ct);
+        w.para(clean('Renters counted in ' + (c.area || 'the whole county') + ', the CHFA market-study way (HUD CHAS 2018-2022 scaled to Census ACS 2020-2024 renters; CHFA 2026 income limits; 1BR 1-2 people, 2BR 2-3, 3BR 3-5).'), 7.5, 'normal', [80, 80, 80], 0, 4);
+      }
+      if (x.figures) w.room(60);
+      if (x.figures) w.kv([
+        ['Year-1 net operating income', money(x.figures.noi)], ['Mortgage it supports', money(x.figures.mortgage)],
+        ['Funding gap', money(x.figures.gap)], ['Debt coverage, year 1', times(x.figures.dscr)],
+        ['Debt coverage if vacancy rises 5 points', times(x.figures.vac5)], ['Break-even occupancy', pct(x.figures.breakEven)]
+      ].map(function (p) { return [clean(p[0]), clean(p[1])]; }));
+    });
+
+    w.newPage();
+    w.heading('How far to trust these numbers', 1);
+    (c.limits || []).forEach(function (l) { w.para(clean('- ' + l), 9.5, 'normal', null, 0, 4); });
+    w.heading('Sources', 3);
+    w.para(clean('Local shortfall: ' + c.need.source + ' (' + c.need.vintage + '), ' + c.need.label + ', ' + c.need.sourceUrl + '.'), 8.5, 'normal', null, 0, 3);
+    w.para('Renters who qualify: COHO count the CHFA market-study way, data/market/chfa_renter_demand_co.json.', 8.5, 'normal', null, 0, 3);
+    w.para('Rents, income, mortgage, gap and stress: the COHO Deal Calculator engine (js/deal-engine.js) with the deal as entered.', 8.5, 'normal', null, 0, 3);
+    return pdf;
+  }
+
   function finish(pdf, title) { footer(pdf, title || 'COHO Analytics Deal Calculator'); }
 
   // FOOTER_SPACE: what other writers keep free at the foot of a page so finish()'s footer has room.
-  global.DealReportPdf = { build: build, finish: finish, clean: clean, FOOTER_SPACE: FOOTER };
+  global.DealReportPdf = { build: build, buildMixComparison: buildMixComparison, finish: finish, clean: clean, FOOTER_SPACE: FOOTER };
 })(typeof window !== 'undefined' ? window : globalThis);

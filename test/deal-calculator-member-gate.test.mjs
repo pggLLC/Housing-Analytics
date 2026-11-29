@@ -69,6 +69,8 @@ async function open(origin, width) {
       lsInputs: panel ? panel.querySelectorAll('input,select').length : 0,
       saveA: vis(document.getElementById('dcSaveAsA')),
       saveAExists: !!document.getElementById('dcSaveAsA'),
+      mixRun: vis(document.querySelector('#dc-mix-options [data-mix-run]')),
+      mixRunExists: !!document.querySelector('#dc-mix-options [data-mix-run]'),
       // The figures outside the gated parts (the lender panel sits inside the pro forma column): every dollar amount,
       // coverage ratio and percentage, in order. (Source lines are left out: when the CHFA tables arrive varies by run.)
       figures: ['dc-pro-forma-col', 'dc-capital-stack-col'].map((id) => {
@@ -107,16 +109,18 @@ try {
     const memberHost = 'coho-test.example.workers.dev';
     const mem = await open('http:/' + '/' + memberHost, width);
     const w = `at ${width}px`;
-    ok(pub.m.cards.join() === 'lender-schedules,scenario-compare' || pub.m.cards.sort().join() === 'lender-schedules,scenario-compare', `public ${w}: cards shown ${pub.m.cards.join()}`);
+    // Compare income mixes joined them on 29 Nov 2026 (paul, "Members only").
+    ok(pub.m.cards.slice().sort().join() === 'lender-schedules,mix-options,scenario-compare', `public ${w}: cards shown ${pub.m.cards.join()}`);
     ok(pub.m.links.every((h) => h.startsWith('https://coho-backend.communityplanner.workers.dev/deal-calculator.html')), `public ${w}: member links ${pub.m.links.join(' ')}`);
     ok(new Set(pub.m.heads).size === pub.m.heads.length, `public ${w}: two cards share a heading id`);
     ok(!pub.m.lsLegend && !pub.m.saveA, `public ${w}: the lender schedules or the Save as Scenario buttons still show`);
     ok(pub.m.lsInputs > 5 && pub.m.saveAExists, `public ${w}: the gated controls were removed instead of hidden (${pub.m.lsInputs} inputs)`);
     ok(pub.m.carry && pub.m.carry.after === pub.m.carry.want && pub.m.carry.after !== pub.m.carry.before, `public ${w}: the member link does not carry the deal as edited (${pub.m.carry && pub.m.carry.after.slice(0, 120)})`);
     ok(mem.m.cards.length === 0, `member site ${w}: a member card shows (${mem.m.cards.join()})`);
-    ok(pub.m.cardTags === 2 && pub.m.openTags === 0, `public ${w}: each card carries the Member tag (${pub.m.cardTags}, open ${pub.m.openTags})`);
-    ok(mem.m.openTags === 2, `member site ${w}: the open lender schedules and scenario comparison keep the Member tag (${mem.m.openTags})`);
+    ok(pub.m.cardTags === 3 && pub.m.openTags === 0, `public ${w}: each card carries the Member tag (${pub.m.cardTags}, open ${pub.m.openTags})`);
+    ok(mem.m.openTags === 3, `member site ${w}: the open lender schedules, scenario comparison and mix comparison keep the Member tag (${mem.m.openTags})`);
     ok(mem.m.lsLegend && mem.m.saveA, `member site ${w}: the lender schedules or the scenario buttons did not draw`);
+    ok(!pub.m.mixRun && pub.m.mixRunExists && mem.m.mixRun, `${w}: Compare income mixes is not hidden on the public site and open on the member site (${pub.m.mixRun}, ${pub.m.mixRunExists}, ${mem.m.mixRun})`);
     if (pub.m.figures !== mem.m.figures) { const a = pub.m.figures, b = mem.m.figures; let i = 0; while (a[i] === b[i]) i++; console.error('first difference:', JSON.stringify(a.slice(i - 80, i + 120)), '|', JSON.stringify(b.slice(i - 80, i + 120))); }
     ok(pub.m.figures.split(' ').length > 50 && pub.m.figures === mem.m.figures, `${w}: the pro forma or capital stack differs between the public and member views`);
     ok(pub.m.sw <= width && mem.m.sw <= width, `${w}: the page scrolls sideways (${pub.m.sw}, ${mem.m.sw})`);
