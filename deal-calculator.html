@@ -1336,5 +1336,229 @@
 <!-- The market test (workbook piece 7): the site's own renter count, then the panel in #dc-market-test-mount. -->
 <script src="js/market-analysis-scoring.js"></script>
 <script src="js/components/dc-market-test.js"></script>
+<!-- Phone quick mode (paul, 29 Nov 2026: "the phone should allow them to just fill in standards for quick
+     calculations, note assumptions", and "the user should be able to select to do the full calculator if they want").
+     At 600px and below a rental deal opens as the quick estimate: the five answers above, their results, and the
+     standard assumptions behind them, read live from the full calculator's own inputs. Above them, what sits behind
+     the gap, read from the full calculator's own results: the sources and the gap's share of the cost, every deal
+     check that does not pass, and the calculator's own notes on the credit limit and the utility allowance (paul,
+     29 Nov 2026: "make sure this isn't just a quick fix but a true help"). One button opens the full
+     calculator, and the choice is kept for the visit. The full calculator is the page as it was, every block open, so
+     every input, result, export, save and share is one tap away (checked 29 Nov 2026). Nothing is removed and no
+     figure, formula, input default or export changes: the full calculator is still on the page and still calculates; quick mode only hides it. Exports,
+     printing, for-sale mode and links into the full calculator open it first. Desktop is unchanged. -->
+<style>
+  .dcq-box { display: none; }
+  @media screen and (max-width: 600px) {
+    .dcq-quick .dcq-full { display: none !important; }
+    .dcq-box { display: block; margin: 0 0 12px; padding: 12px 14px; background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); }
+    .dcq-box h2, .dcq-box h3 { font-size: 1rem; margin: 0 0 .4rem; }
+    .dcq-box h3 { margin-top: .9rem; }
+    .dcq-box p.dcq-sum { font-size: .9rem; color: var(--text); font-weight: 600; margin: .5rem 0 .25rem; }
+    .dcq-box .dcq-st { font-weight: 700; }
+    .dcq-box .dcq-st-fail { color: var(--bad, #b91c1c); }
+    .dcq-box .dcq-st-look { color: var(--warn, #b45309); }
+    .dcq-box .dcq-st-na { color: var(--muted); }
+    .dcq-box .dcq-detail { display: block; color: var(--muted); font-size: .85rem; }
+    .dcq-link { display: block; width: 100%; min-height: 44px; padding: .5rem 0; font: inherit; font-size: .9rem; font-weight: 600;
+      text-align: left; color: var(--link, var(--accent)); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+    .dcq-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .dcq-box ul { margin: 0 0 .6rem; padding-left: 1.1rem; font-size: .9rem; }
+    .dcq-box li { margin: .15rem 0; }
+    .dcq-box p { font-size: .85rem; color: var(--muted); margin: 0 0 .6rem; }
+    .dcq-btn { display: block; width: 100%; min-height: 44px; padding: .6rem .9rem; font: inherit; font-weight: 600;
+      text-align: left; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+    .dcq-btn { border-color: var(--accent); color: var(--accent); }
+    .dcq-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  }
+  @media print {
+    .dcq-quick .dcq-full { display: revert !important; }
+    .dcq-box { display: none !important; }
+  }
+  .dc-print-mode .dcq-box { display: none !important; }
+</style>
+<script>
+(function () {
+  'use strict';
+  var MQ = window.matchMedia && window.matchMedia('(max-width: 600px)');
+  if (!MQ || !MQ.matches) return;
+  var KEY = 'dc-phone-full';
+  // The standard assumptions a quick estimate rests on: each read from the full calculator's own input, never a copy.
+  var ASSUMPTIONS = [
+    ['dc-equity-price', 'Credit price', function (v) { return '$' + Number(v).toFixed(2) + ' per $1 of credit'; }],
+    ['dc-vacancy', 'Vacancy', function (v) { return v + '%'; }],
+    ['dc-rate', 'First mortgage rate', function (v) { return Number(v).toFixed(2) + '%'; }],
+    ['dc-term', 'Mortgage paid off over', function (v) { return v + ' years'; }],
+    ['dc-dcr', 'Debt coverage the lender wants', function (v) { return Number(v).toFixed(2) + 'x'; }],
+    ['dc-deferred-pct', 'Developer fee deferred, at most', function (v) { return v + '%'; }],
+    ['dc-prop-tax', 'Property tax', function (v) { return '$' + Number(v).toLocaleString('en-US') + ' per home a year'; }],
+    ['dc-rep-reserve', 'Replacement reserve', function (v) { return '$' + Number(v).toLocaleString('en-US') + ' per home a year'; }],
+    ['dc-tax-exempt', 'Property tax exemption', null],
+    ['dc-boost-designation', '30% basis boost (QCT or DDA)', null],
+    ['dc-rent-limit-regime', 'Rent limits', null]
+  ];
+  // A select's chosen option, as the full calculator shows it.
+  function chosen(el) { var o = el.options && el.options[el.selectedIndex]; return o ? o.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function txt(id) { var e = document.getElementById(id); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function shown(id) { var e = document.getElementById(id); return !!(e && !e.hidden && e.textContent.trim()); }
+  var box, btn, list, behind;
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  // Opening the full calculator redraws it, which moves what is above the target. Scroll to it, then keep it in place
+  // while the layout settles (up to 2 seconds), unless the reader touches or scrolls the page first.
+  function scrollToSettled(el) {
+    var stop = false, tries = 0, last = null;
+    function quit() { stop = true; }
+    ['touchstart', 'wheel', 'keydown'].forEach(function (t) { window.addEventListener(t, quit, { once: true, passive: true }); });
+    (function go() {
+      if (stop) return;
+      // Where the target sits on the page (not in the window, which moves while a smooth scroll runs).
+      var at = el.getBoundingClientRect().top + window.scrollY;
+      if (last === null || Math.abs(at - last) > 2) el.scrollIntoView({ block: 'start' });
+      last = at;
+      if (++tries < 14) setTimeout(go, 150);
+    }());
+  }
+  function isFull() { return !document.body.classList.contains('dcq-quick'); }
+  function setFull(full, remember) {
+    document.body.classList.toggle('dcq-quick', !full);
+    if (btn) {
+      btn.setAttribute('aria-expanded', full ? 'true' : 'false');
+      btn.textContent = full ? 'Back to the quick estimate' : 'Open the full calculator: every cost, rent and loan line, and for-sale deals';
+    }
+    if (remember) { try { sessionStorage.setItem(KEY, full ? '1' : '0'); } catch (e) {} }
+    if (full) {
+      // Charts drawn while hidden get their real width now.
+      window.dispatchEvent(new Event('resize'));
+      try { if (window.__DealCalc && window.__DealCalc.recalculate) window.__DealCalc.recalculate(); } catch (e) {}
+    }
+  }
+  function openAll() { setFull(true, false); }
+  function ownership() { var r = document.getElementById('dc-mode-ownership'); return !!(r && r.checked); }
+  function drawAssumptions() {
+    if (!list) return;
+    var items = ASSUMPTIONS.map(function (a) {
+      var el = document.getElementById(a[0]);
+      if (!el) return '';
+      var v = a[2] ? (el.value === '' || isNaN(Number(el.value)) ? '' : a[2](el.value)) : chosen(el);
+      return v ? '<li>' + esc(a[1]) + ': <strong>' + esc(v) + '</strong></li>' : '';
+    });
+    // Operating cost per home, as the full calculator's own CHFA check reports it.
+    Array.prototype.some.call(document.querySelectorAll('#dc-checks-list li[data-check]'), function (li) {
+      var m = /Operating cost per home/i.test(li.textContent) && /This deal: (\$[\d,]+)/.exec(li.textContent);
+      if (m) items.splice(6, 0, '<li>Operating cost before reserves: <strong>' + esc(m[1]) + ' per home a year</strong></li>');
+      return !!m;
+    });
+    list.innerHTML = items.join('');
+  }
+  // What sits behind the gap: the full calculator's own sources, deal checks and notes. No figure is worked out here.
+  function drawBehind() {
+    if (!behind) return;
+    var gap = txt('dc-su-gap');
+    var src = [['Credit equity', 'dc-su-equity'], ['State credit equity', 'dc-su-state'], [txt('dc-su-added-label') || 'Added credit equity', 'dc-su-added'],
+      ['First mortgage', 'dc-su-mortgage'], ['Developer fee paid later from cash flow', 'dc-su-deferred']];
+    var lines = src.map(function (s) {
+      var v = txt(s[1]);
+      return v && v !== '$0' && v !== '—' ? '<li>' + esc(s[0]) + ': <strong>' + esc(v) + '</strong></li>' : '';
+    });
+    var soft = txt('dc-su-impact-label'), softAmt = txt('dc-su-impact-ds');
+    lines.push(/\(0 /.test(soft) || !softAmt || softAmt === '$0' ? '<li>Soft loans and grants: <strong>none entered</strong> (add them in the full calculator)</li>'
+      : '<li>Soft loans and grants: <strong>' + esc(softAmt) + '</strong></li>');
+    var pct = txt('dc-su-gap-pct');
+    if (/\$/.test(gap)) lines.push('<li>Gap left to fill: <strong>' + esc(gap) + '</strong>' + (/%/.test(pct) ? ' (' + esc(pct) + ' of the cost)' : '') + '</li>');
+    behind.querySelector('#dcq-sources').innerHTML = lines.join('');
+
+    var sum = txt('dc-checks-summary'), rows = [];
+    Array.prototype.forEach.call(document.querySelectorAll('#dc-checks-list li[data-status]'), function (li) {
+      var st = li.getAttribute('data-status');
+      if (st === 'pass') return;
+      var label = li.querySelector('strong'), parts = li.querySelectorAll(':scope > span:last-child > span');
+      var word = parts[0] ? parts[0].textContent : '', detail = parts[1] && parts[1].style.display === 'block' ? parts[1].textContent : '';
+      rows.push('<li><strong>' + esc(label ? label.textContent : '') + '</strong> <span class="dcq-st dcq-st-' + esc(st) + '">' + esc(word) + '</span>' +
+        (detail ? '<span class="dcq-detail">' + esc(detail) + '</span>' : '') + '</li>');
+    });
+    behind.querySelector('#dcq-checks-sum').textContent = sum;
+    behind.querySelector('#dcq-checks').innerHTML = rows.join('');
+
+    var notes = [];
+    if (shown('dc-boost-sizing')) notes.push(txt('dc-boost-sizing'));
+    if (/^Upper bound/i.test(txt('dc-rent-allowance-status'))) notes.push('Rents here are an upper bound: no utility allowance is taken off yet, so the real gap is likely larger. Set the allowance in Market Analysis or in the full calculator.');
+    behind.querySelector('#dcq-notes').innerHTML = notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('');
+    behind.querySelector('#dcq-notes-wrap').hidden = !notes.length;
+  }
+  function init() {
+    var quick = document.getElementById('dcQuick');
+    var mount = document.getElementById('dealCalcMount');
+    var main = document.querySelector('main');
+    if (!quick || !mount || !main) return;
+    // Everything the quick estimate does not need: the full calculator and what follows it, except Save.
+    var wrap = mount.parentNode, mark = [mount, document.getElementById('dc-market-test-mount')];
+    var n = wrap; while (n.parentNode !== main) n = n.parentNode;
+    for (var s = n.nextElementSibling; s; s = s.nextElementSibling) if (s.id !== 'dcSavePanel' && s.tagName !== 'SCRIPT') mark.push(s);
+    mark.forEach(function (el) { if (el) el.classList.add('dcq-full'); });
+
+    box = document.createElement('section');
+    box.setAttribute('data-html2canvas-ignore', '');
+    box.setAttribute('data-dc-mode', 'rental');
+    box.setAttribute('aria-labelledby', 'dcq-title');
+    box.className = 'dcq-box no-glossary';
+    box.innerHTML = '<h2 id="dcq-title">What sits behind this gap</h2>' +
+      '<div id="dcq-behind"><ul id="dcq-sources"></ul>' +
+      '<p id="dcq-checks-sum" class="dcq-sum"></p><ul id="dcq-checks"></ul>' +
+      '<button type="button" class="dcq-link" id="dcq-see-checks" aria-controls="dc-checks-panel">See every deal check, with CHFA’s rule for each</button>' +
+      '<div id="dcq-notes-wrap" hidden><p class="dcq-sum">Worth knowing</p><ul id="dcq-notes"></ul></div></div>' +
+      '<h3>Standard assumptions in this quick estimate</h3>' +
+      '<ul id="dcq-list"></ul>' +
+      '<p>Costs follow the example budget’s split, operating costs use the calculator’s standard lines, and each income limit is priced as 2-bedroom homes unless you change it. Change any of these in the full calculator.</p>' +
+      '<button type="button" class="dcq-btn" aria-controls="dealCalcMount"></button>';
+    quick.parentNode.insertBefore(box, quick.nextSibling);
+    list = box.querySelector('#dcq-list');
+    behind = box.querySelector('#dcq-behind');
+    box.querySelector('#dcq-see-checks').addEventListener('click', function () {
+      setFull(true, true);
+      var panel = document.getElementById('dc-checks-panel');
+      if (panel) { panel.open = true; scrollToSettled(panel); }
+    });
+    btn = box.querySelector('.dcq-btn');
+    btn.addEventListener('click', function () { setFull(!isFull(), true); if (isFull()) scrollToSettled(mount); });
+
+
+    var kept = null; try { kept = sessionStorage.getItem(KEY); } catch (e) {}
+    // A link from another page to a control in the full calculator (e.g. article-pricing.html#dc-equity-price) opens it
+    // (Codex P2, HA #3066). Share-link fragments (#v=1&...) name no element and leave the choice as it was.
+    function hashTarget() {
+      var id = (location.hash || '').slice(1);
+      try { id = decodeURIComponent(id); } catch (e) {}
+      var t = id && /^[A-Za-z][\w-]*$/.test(id) && document.getElementById(id);
+      return !!(t && t.closest('.dcq-full'));
+    }
+    setFull(kept === '1' || ownership() || hashTarget(), false);
+    window.addEventListener('hashchange', function () { if (!isFull() && hashTarget()) setFull(true, false); });
+    drawAssumptions(); drawBehind();
+    document.addEventListener('deal-calc:updated', function () { drawAssumptions(); drawBehind(); if (ownership() && !isFull()) setFull(true, false); });
+    document.addEventListener('change', function (e) { if (e.target && e.target.name === 'dc-deal-mode' && ownership()) setFull(true, false); });
+    // Links into the full calculator open it; the "start here" link goes to the quick answers instead.
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || isFull()) return;
+      var id = a.getAttribute('href').slice(1);
+      if (id === 'dc-inputs-col') { e.preventDefault(); quick.scrollIntoView({ block: 'start' }); return; }
+      var t = id && document.getElementById(id);
+      if (t && t.closest('.dcq-full')) setFull(true, false);
+    });
+  }
+  // Widened past the phone breakpoint (rotation, a resized window): the CSS shows everything, so the page leaves
+  // quick mode too (Codex P2, HA #3066). The share-bar PDF skips the phone-only controls via data-html2canvas-ignore.
+  var onWide = function (e) { if (!e.matches) openAll(); };
+  if (MQ.addEventListener) MQ.addEventListener('change', onWide); else if (MQ.addListener) MQ.addListener(onWide);
+  // Exports and printing see the whole page, exactly as before.
+  window.addEventListener('beforeprint', openAll);
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('#dcExportBtn, #dc-share-pdf');
+    if (b) openAll();
+  }, true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+}());
+</script>
 </body>
 </html>

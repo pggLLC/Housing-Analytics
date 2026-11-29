@@ -648,6 +648,9 @@ async function auditFlow(browser, baseUrl, flow, viewport) {
   // quality, sources & integrations" disclosure) is misreported as blank.
   await page.evaluate(() => {
     document.querySelectorAll('details:not([open])').forEach((d) => { d.open = true; });
+    // Same reason for the Deal Calculator's phone quick mode (29 Nov 2026): at phone width it opens as the quick
+    // estimate with the full calculator one button away. Open it, as a <details> is opened above.
+    document.querySelectorAll('body.dcq-quick .dcq-btn').forEach((b) => { b.click(); });
   });
 
   const title = await page.title().catch(() => '');

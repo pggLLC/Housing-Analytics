@@ -26,6 +26,7 @@ async function open(browser, width, sources) {
     return route.fulfill({ body: fs.readFileSync(file), contentType: mime[path.extname(file)] || 'application/octet-stream' });
   });
   await page.goto('http://example.org/deal-calculator.html', { waitUntil: 'networkidle' });
+  await page.evaluate(() => { const b = document.querySelector('.dcq-btn'); if (b && document.body.classList.contains('dcq-quick')) b.click(); }); // phone quick mode (29 Nov 2026): open the full calculator
   await page.waitForFunction(() => [...document.querySelectorAll('#dc-county-select option')].some(o => o.value === '08001'));
   await page.selectOption('#dc-county-select', '08001');
   if (sources['data/policy/soft-funding-status.json']) await page.waitForSelector('[data-predictor-missing]');
