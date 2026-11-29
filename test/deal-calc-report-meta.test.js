@@ -138,6 +138,10 @@ async function onePdf(p, snapshot, onCapture, mode) {
     assert(texts.some(c=>/Deal Calculator report/.test(c.args[0])),'report: cover title written as text');
     assert(pdf.calls.some(c=>c.method==='textWithLink' && /^https?:/.test(c.args[3] && c.args[3].url)),'report: cover links back to the deal');
     assert(texts.some(c=>/^Page 1 of \d+$/.test(c.args[0])),'report: pages are numbered');
+    // The footer (title, page number) has its own band: no other line runs into it.
+    const footerY=Math.min(...texts.filter(c=>/^Page \d+ of \d+$/.test(c.args[0])).map(c=>c.args[2]));
+    const low=texts.filter(c=>c.args[2]<footerY && c.args[2]+c.fontSize>footerY-10);
+    assert.equal(low.length,0,'report: body and disclosure lines stay clear of the footer: '+low.slice(0,3).map(c=>c.page+'@'+c.args[2]+' '+String(c.args[0]).slice(0,40)).join(' | '));
   }
   assert(new Set(texts.map(c=>c.page)).size>1,mode+': long real assumptions paginate');
   assert(texts.every(c=>c.args[2]>=40 && c.args[2]+c.fontSize<=752),mode+': no text below printable area');

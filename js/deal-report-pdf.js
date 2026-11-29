@@ -594,5 +594,6 @@
   }
   function finish(pdf, title) { footer(pdf, title || 'COHO Analytics Deal Calculator'); }
 
-  global.DealReportPdf = { build: build, finish: finish, read: read, clean: clean };
+  // FOOTER_SPACE: what other writers keep free at the foot of a page so finish()'s footer has room.
+  global.DealReportPdf = { build: build, finish: finish, read: read, clean: clean, FOOTER_SPACE: FOOTER };
 })(typeof window !== 'undefined' ? window : globalThis);

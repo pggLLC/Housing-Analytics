@@ -722,8 +722,10 @@
     });
     window.print();
   }
-  function appendReportPages(pdf, report) {
+  // footerSpace: room kept free at the foot of each page for a page footer (the deal report has one).
+  function appendReportPages(pdf, report, footerSpace) {
     var margin = 40, pageW = pdf.internal.pageSize.getWidth(), pageH = pdf.internal.pageSize.getHeight();
+    var bottom = pageH - margin - (footerSpace || 0);
     var y = margin;
     pdf.addPage();
     function write(text, size) {
@@ -731,13 +733,13 @@
       // Standard PDF fonts do not cover these mathematical Unicode glyphs.
       var printable = String(text).replace(/[‐‑‒–—−]/g, '-').replace(/≤/g, '<=').replace(/≥/g, '>=');
       pdf.splitTextToSize(printable, pageW - margin * 2).forEach(function (line) {
-        if (y + size > pageH - margin) { pdf.addPage(); y = margin; }
+        if (y + size > bottom) { pdf.addPage(); y = margin; }
         pdf.text(line, margin, y); y += size * 1.4;
       });
       y += 8;
     }
     reportSections(report).forEach(function (section) {
-      if (y + 50 > pageH - margin) { pdf.addPage(); y = margin; }
+      if (y + 50 > bottom) { pdf.addPage(); y = margin; }
       write(section.heading, 14);
       (section.entries.length ? section.entries : [{ text: section.empty }]).forEach(function (entry) { write(entry.text, 10); });
     });
@@ -783,7 +785,7 @@
           if (snapshot.rentLimits && typeof report.setProperties === 'function') {
             report.setProperties({ title: 'Deal Calculator report', subject: JSON.stringify({ rentLimits: snapshot.rentLimits, utilityAllowance: snapshot.utilityAllowance, rentSchedule: snapshot.rentSchedule }) });
           }
-          appendReportPages(report, snapshot.reportMeta);
+          appendReportPages(report, snapshot.reportMeta, window.DealReportPdf.FOOTER_SPACE);
           window.DealReportPdf.finish(report, 'COHO Analytics Deal Calculator report');
           report.save(outFile);
           _showShareToast('PDF downloaded ✓');
