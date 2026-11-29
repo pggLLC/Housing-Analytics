@@ -5,8 +5,10 @@
 // chapters are unchanged, one tab away.
 // Every figure is read from the files the needs assessment already reads (the HNA digest and summary, the county
 // forecast and the AMI gap file); the only arithmetic is sums, differences and rounding for prose. Each figure names
-// its survey and years from the digest's own as_of. The state assessment's regional figures in the trial are left
-// out until paul decides the state comparison proposals (P1 to P9).
+// its survey and years from the digest's own as_of. The state assessment's regional ten-year figure sits under
+// "Homes needed" (paul, 29 Nov 2026, "build the state method labels", move 3 of the site scorecard): one line that says
+// COHO and the state use the same forecast, names the county's region and quotes its figure from Table 12. The other
+// state comparison proposals (P1 to P9) still wait on paul.
 // Towns keep the Overview as their first tab: the forecast and the AMI gap file are county files.
 (function (global) {
   'use strict';
@@ -42,6 +44,32 @@
     var label = (metric && metric.as_of) || fallback;
     label = String(label).replace(/^ACS (\d{4})-(\d{4}) 5-year$/, 'Census ACS $1–$2').replace(/^HUD CHAS (\d{4})-(\d{4})$/, 'HUD CHAS $1–$2');
     return url ? '<a href="' + esc(url) + '">' + esc(label) + '</a>' : esc(label);
+  }
+  // Colorado Housing Needs Assessment, Statewide Analysis (DOLA, November 2026), Table 12, p. 73: "Additional Colorado
+  // Housing Needs by Tenure, 2026 to 2036", Total Housing Units 25,025 / 18,825 / 264,500 / 6,000, statewide 314,350.
+  // "Source: State Demography Office projections. Note: Does not include excess rental supply in Region III."
+  // Region membership from the same report's regional chapters; Region IV is every county not listed here.
+  var STATE_HNA_URL = 'https://cdola.colorado.gov/press-release/dola-releases-first-ever-statewide-housing-needs-assessment';
+  var STATE_REGIONS = {
+    I: { need: 25025, counties: ['Mesa', 'Garfield', 'Montrose', 'Delta', 'Routt', 'Moffat', 'San Miguel', 'Rio Blanco', 'Ouray'] },
+    II: { need: 18825, counties: ['Eagle', 'Summit', 'Pitkin', 'Grand', 'Jackson', 'Lake', 'Park', 'Chaffee', 'Gunnison', 'Fremont', 'Custer',
+      'Huerfano', 'Hinsdale', 'San Juan', 'Dolores', 'Montezuma', 'La Plata', 'Archuleta'] },
+    III: { need: 264500, counties: ['Denver', 'Adams', 'Arapahoe', 'Jefferson', 'Douglas', 'Boulder', 'Broomfield', 'Larimer', 'Weld', 'El Paso',
+      'Pueblo', 'Teller', 'Clear Creek', 'Gilpin'] },
+    IV: { need: 6000, counties: null }
+  };
+  function stateRegion(county) {
+    var n = String(county).replace(/ County$/, '');
+    return ['I', 'II', 'III'].filter(function (r) { return STATE_REGIONS[r].counties.indexOf(n) > -1; })[0] || 'IV';
+  }
+  function stateLine(short, g) {
+    var r = stateRegion(short);
+    return '<p class="note pb-state">Same forecast as the state: this uses the State Demography Office’s 2025 forecast, as ' +
+      '<a href="' + STATE_HNA_URL + '">Colorado’s statewide Housing Needs Assessment</a> (DOLA, November 2026) does. That report gives its ' +
+      'need figures for four regions, not single counties. ' + esc(short) + ' is in its Region ' + r + ', which it says needs ' + num(STATE_REGIONS[r].need) +
+      ' more homes from 2026 to 2036 (Table 12, p. 73' + (r === 'III' ? '; the report notes this figure does not subtract the region’s extra rental supply' : '') +
+      '). A local government’s own needs assessment follows DOLA’s method: members see it worked for ' + esc(short) + ' on the ' +
+      '<a href="#/place/' + esc(g) + '/dola">State check</a> tab.</p>';
   }
   var CHAS_URL = 'https://www.huduser.gov/portal/datasets/cp.html', SDO_URL = 'https://demography.dola.colorado.gov/', HUD_URL = 'https://www.huduser.gov/portal/datasets/il.html';
 
@@ -124,6 +152,7 @@
           '<ul><li>' + num(grow10) + ' for ' + (fin(hh26) && fin(hh36) ? num(hh36 - hh26) + ' ' : '') + 'new households, with room for people to move.</li>' +
           (lost10 != null ? '<li>' + num(lost10) + ' to replace homes that wear out or are torn down.</li>' : '<li>' + noRep.trim() + '</li>') +
           (ownShare != null ? '<li>About ' + about(need10 * ownShare) + ' owner homes and ' + about(need10 * (1 - ownShare)) + ' rental homes, if new households own and rent like today’s.</li>' : '') + '</ul>') +
+      stateLine(short, g) +
       (short30 > 0 ? '<p><strong>On top of that, today’s shortage:</strong> at least ' + num(short30) + ' rental homes for renter households at 30% of area median income or less (renters only). It is a minimum: it assumes every home priced for them goes to them.</p>' : '') +
       '<details class="pb-fold"><summary>How this works, and other ways to count</summary><ul>' +
         '<li>We take the forecast’s new households and add enough homes to leave about 5 in every 100 empty so people can move, then add homes lost to age (yearly loss rates by building age, from the Census year-built count).</li>' +

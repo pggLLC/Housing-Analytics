@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "1995c3ff8fd2a599f1f4fb39a4dc7164e687f47f",
+  "commit": "ce156eaed8418896b635955ead4b9616ad8d4050",
   "dirty": false
  },
  "files": {
@@ -104,7 +104,7 @@
   "hub/palette.css": "2a061cebdf05a17653c8f53e0f82b2d64e664f97dcc7076e07c10231e4b63161",
   "hub/pick-site.js": "f117a18b6d92658449be0c11e1853d6a27b46e427b0e03ee007c83b7a14e593f",
   "hub/pipeline.js": "8d59934c2cd081e69df36e2fc159b5cf8ac1bc68963d05efca202049575e1ac7",
-  "hub/place-brief.js": "3a8f7b083020796f715267eca0582bcb0509b400fcb7103cf9cc257cbbd5bb9d",
+  "hub/place-brief.js": "8af6f3c6bbecea01f42f3415f7d5ced4f33f3372830da3156922bfdc38083437",
   "hub/place-list.js": "a4410f06be16d7f716696726f8393e9babe3e7973227cfcbd04ea1339c729f95",
   "hub/places-combine.js": "b3d53321409c2dd780df591f1871cdd1cc299f7e465e2d726fce08c988dbcdf0",
   "hub/places-more.js": "4a061ff19556ebd3c452a86c561815fdfd0cfbba53fd2f2e6423c2db5287fa35",
@@ -152,7 +152,7 @@
   "js/deal-lender-schedules.js": "c3ae73613dc02b2044db86d3a678348880e01f62a4c182a2bee0d97693882769",
   "js/deal-permanent-financing.js": "266f3886192b1f40391b87371d7b79bd545471b0913661c566426db1b98c9c2f",
   "js/deal-doh-schedules.js": "c994b2d33b25effda4990eb8d7c4a1275f1bde88cf0e4c22e1b862fae225d012",
-  "js/deal-engine.js": "61436cc432e8ece61b04cc900e67540c7a72b9ac5fa12e2020e3948b9aaff733",
+  "js/deal-engine.js": "3a717364f48413223c8106df02a226052e52475b115493f48f0bfec9e58cbeae",
   "js/components/zori-rent-utils.js": "abc03b5eede8deafb6b9dc4e435e45a7833359b45d75fd2339976c2d95141c3d",
   "js/hna/geography-provenance.js": "72b4721bff6f5b7ff369229d69c3c2e7e62962cfeeb417ad2cc802403c3a9919",
   "js/home-jurisdiction-search.js": "8e64e5572c2645f2c57c97764525709855cca35470a2af512cf65b9fb8b9cd2f",
@@ -169,7 +169,7 @@
   "js/local-incentives-data.js": "f1ad486017680b9af8781485def973e6f3294634c0ae96542c7e0a27cebc55a5",
   "js/components/land-value-tool.js": "7b09e07196dee1ca12ac289b071d3d45e8e527d7f3df93223868bbec865c926f",
   "js/land-comps.js": "f44d06e4a206699667d7ae316db1a65dbffe75a8364b2316c5a91bab55afad4f",
-  "js/data-source-inventory.js": "4f6da675b861a3695ec9119455ee27c8d16840763d6b7531d6b686a62c819820",
+  "js/data-source-inventory.js": "94e606bfb36fb6ab58e13a35674ab7b2aabda3b57e4abf9e8988cb233ff51432",
   "js/provenance-label.js": "3ff209e63e783bef704042871c665727bcd9f49bec3e5c84a5f1a3118e589b05",
   "js/hna/hna-ownership-need.js": "7e3e3d127d9a8939b51628dc1e339493c5de5e243b31974715baeeb9b174ac72",
   "js/hna/ownership-resale.js": "cc92b329b502d004c28449772649f21d39aa673efdfb4378ca8e9c0b7e5b2f93",
