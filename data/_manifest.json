@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-11-29T19:27:40.799Z",
+    "generated_at": "2026-11-29T19:55:47.102Z",
     "root": "data/",
-    "file_count": 2002,
-    "total_size_bytes": 232560900,
+    "file_count": 2003,
+    "total_size_bytes": 232574698,
     "kinds": {
-      "json": 1953,
+      "json": 1954,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-11-29T19:27:37.609Z",
+      "mtime": "2026-11-29T19:55:43.487Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -39266,7 +39266,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16185,
-      "mtime": "2026-11-29T19:27:39.274Z",
+      "mtime": "2026-11-29T19:55:45.100Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39290,7 +39290,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6274,
-      "mtime": "2026-11-29T19:27:38.880Z",
+      "mtime": "2026-11-29T19:55:44.723Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -42538,8 +42538,8 @@
     {
       "path": "policy/tax-credit-legislation.json",
       "kind": "json",
-      "size_bytes": 41768,
-      "mtime": "2026-11-18T15:40:29.461Z",
+      "size_bytes": 41934,
+      "mtime": "2026-11-29T19:54:59.267Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -42767,8 +42767,8 @@
     {
       "path": "policy_briefs_curated.json",
       "kind": "json",
-      "size_bytes": 449190,
-      "mtime": "2026-11-29T19:26:05.870Z",
+      "size_bytes": 449452,
+      "mtime": "2026-11-29T19:54:59.277Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43106,6 +43106,35 @@
       "primary_array_key": null,
       "primary_array_length": null,
       "primary_array_first_keys": null
+    },
+    {
+      "path": "research-journal.json",
+      "kind": "json",
+      "size_bytes": 13370,
+      "mtime": "2026-11-29T19:54:59.284Z",
+      "shape": "object",
+      "keys": [
+        "schema",
+        "meta",
+        "entries"
+      ],
+      "key_count": 3,
+      "primary_array_key": "entries",
+      "primary_array_length": 2,
+      "primary_array_first_keys": [
+        "id",
+        "type",
+        "page",
+        "title",
+        "last_verified",
+        "review_by",
+        "cadence",
+        "source_url",
+        "journal",
+        "players",
+        "watch",
+        "open_questions"
+      ]
     },
     {
       "path": "resort-workforce-housing-programs.json",
