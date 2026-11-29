@@ -2817,7 +2817,7 @@
       const p = document.createElement('p');
       p.className = 'hna-narrative-evidence';
       p.innerHTML = '<strong>Low evidence:</strong> the burden figures in this summary rest on ' + _escText(ev.why) + ', so read them as uncertain.';
-      const lead = wrap.querySelector('p:not(.hna-narrative-disclosure)');
+      const lead = wrap.querySelector('p.hna-finding') || wrap.querySelector('p:not(.hna-narrative-disclosure)');
       if (lead && lead.nextSibling) wrap.insertBefore(p, lead.nextSibling); else wrap.appendChild(p);
     }
   }

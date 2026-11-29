@@ -239,6 +239,32 @@
     return String(clone.textContent || '').replace(/\s+/g, ' ').trim();
   }
 
+  // The summary narrative as paragraphs, each with its bold lead sentence
+  // split out, so the PDF keeps the page's paragraph breaks. Joining the
+  // element's textContent ran paragraphs together ("understate.Overall",
+  // paul, 29 Nov 2026).
+  function _elParagraphs(id) {
+    var el = document.getElementById(id);
+    if (!el) return [];
+    var clone = el.cloneNode(true);
+    Array.prototype.forEach.call(clone.querySelectorAll('.gl-tooltip-popup'), function (n) { n.remove(); });
+    var clean = function (t) { return String(t || '').replace(/\s+/g, ' ').trim(); };
+    var ps = clone.querySelectorAll('p');
+    if (!ps.length) { var whole = clean(clone.textContent); return whole ? [{ kind: '', head: '', body: whole }] : []; }
+    var out = [];
+    Array.prototype.forEach.call(ps, function (p) {
+      var head = '';
+      var first = p.firstElementChild;
+      if (first && first.tagName === 'STRONG' && p.classList.contains('hna-finding') && !clean(p.textContent.slice(0, p.textContent.indexOf(first.textContent)))) {
+        head = clean(first.textContent);
+        first.remove();
+      }
+      var body = clean(p.textContent);
+      if (head || body) out.push({ kind: p.className || '', head: head, body: body });
+    });
+    return out;
+  }
+
   function _slugifyFilenamePart(value) {
     return String(value || '')
       .normalize('NFKD')
@@ -1218,7 +1244,8 @@
         hasIncompleteData:   idxRec.hasIncompleteData || false,
         nullCriticalMetrics: idxRec.nullCriticalMetrics || 0,
       } : null,
-      narrative: _elText('execNarrative'),
+      narrative: _elParagraphs('execNarrative').map(function (q) { return (q.head ? q.head + ' ' : '') + q.body; }).join('\n\n'),
+      narrativeParts: _elParagraphs('execNarrative'),
     };
   }
 
@@ -1667,6 +1694,36 @@
         y += (wrapped.length * 12) + 8;
       }
 
+      // The summary narrative, one paragraph at a time: each finding's lead
+      // sentence in bold on its own line, then its figures; the notes small
+      // and muted, as on the page.
+      function drawSummaryParagraphs(parts) {
+        for (const q of parts) {
+          const isNote = /hna-narrative-note|hna-narrative-disclosure/.test(q.kind);
+          const size = isNote ? 9 : 10;
+          const lh = isNote ? 11 : 12;
+          pdf.setFontSize(size);
+          const headLines = q.head ? (pdf.setFont('helvetica', 'bold'), pdf.splitTextToSize(q.head, CONTENT_W)) : [];
+          pdf.setFont('helvetica', 'normal');
+          const bodyLines = q.body ? pdf.splitTextToSize(q.body, CONTENT_W) : [];
+          newPageIfNeeded((headLines.length + bodyLines.length) * lh + 6);
+          pdf.setTextColor.apply(pdf, isNote ? COLOR_MUTED : COLOR_INK);
+          if (headLines.length) {
+            pdf.setFont('helvetica', 'bold');
+            pdf.text(headLines, MARGIN, y);
+            y += headLines.length * lh;
+            pdf.setFont('helvetica', 'normal');
+          }
+          if (bodyLines.length) {
+            pdf.text(bodyLines, MARGIN, y);
+            y += bodyLines.length * lh;
+          }
+          y += isNote ? 3 : 7;
+        }
+        pdf.setTextColor.apply(pdf, COLOR_INK);
+        y += 4;
+      }
+
       function drawStatGrid(stats) {
         // 3-column grid. Each cell: label (small caps, muted) + value (bold).
         const cells = stats.filter(s => s && s.value != null && s.value !== '' && s.value !== '—');
@@ -1883,7 +1940,9 @@
       ];
       for (const m of meta) { pdf.text(m, MARGIN, y); y += 13; }
       y += 14;
-      if (data.narrative) {
+      if (data.narrativeParts && data.narrativeParts.length) {
+        drawSummaryParagraphs(data.narrativeParts);
+      } else if (data.narrative) {
         drawNarrative(data.narrative);
       }
 

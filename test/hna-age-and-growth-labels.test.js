@@ -82,7 +82,7 @@ function summaryFor(geoid) {
       const hh = profile && Number(profile.DP02_0016E);
       if (!profile || !(pop20 > 0) || !(hh > 0) || !(Number(profile.DP05_0001E) > 0)) continue;
       const html = w.HNANarratives.buildExecutiveSummary(Object.assign({}, profile, { _geoid: row.geoid, _geoType: row.type }), row.name);
-      const para = text(html).split(/(?=20-year population projection)/)[1];
+      const para = text(html).split(/(?=is projected to (?:add|lose) about)/)[1];
       assert(para, `${row.geoid}: no 20-year sentence`);
       const want = fmtInt(Math.abs(Math.round((pop20 - Number(profile.DP05_0001E)) / hh)));
       assert(para.includes(want + ' '), `${row.geoid}: household count is not (projection - population) / ${hh} = ${want}: ${para.slice(0, 200)}`);
