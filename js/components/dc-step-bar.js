@@ -28,10 +28,12 @@
     return name ? { geoid: sel.value, label: name } : null;
   }
 
-  // The notice the calculator does not need once it has a county; it comes back if the county is cleared.
-  function notice(hasCounty) {
+  // The notice the calculator never needs: its quick start has its own County field, and the bar's
+  // "Pick your county" button goes straight to it. The notice sent people off this page to pick a place, a third
+  // prompt for the same thing in a different word (29 Nov 2026 review, paul "do 1 then 3 then 2").
+  function notice() {
     Array.prototype.forEach.call(document.querySelectorAll('.wf-next-action--skipped'), function (n) {
-      n.style.display = hasCounty ? 'none' : '';
+      n.style.display = 'none';
     });
   }
 
@@ -63,11 +65,34 @@
     try { var q = new URLSearchParams(location.search); return !!(q.get('geoid') || q.get('fips')); } catch (e) { return false; }
   }
 
+  // The bar's "Pick your town or county" button: on this page it says county (the calculator works by county) and
+  // goes to the quick start's County field, not off to Places. hub/step-bar.js finds a page's picker only inside
+  // #main, and this page's main is #main-content, so the button is handled here (29 Nov 2026 review).
+  function countyField() {
+    var f = document.getElementById('dq-county') || document.getElementById('dc-county-select');
+    return f && f.getClientRects().length ? f : null;
+  }
+  function needWords() {
+    Array.prototype.forEach.call(el.querySelectorAll('[data-sp-need]'), function (b) {
+      var t = String(b.textContent || '');
+      if (/town or county/.test(t)) b.textContent = t.replace('Pick your town or county', 'Pick your county');
+    });
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest && ev.target.closest('[data-sp-need]'), f = t && countyField();
+    if (!f) return;
+    ev.preventDefault(); ev.stopPropagation();
+    f.scrollIntoView({ block: 'center' });
+    try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); }
+  }, true);
+  if (window.MutationObserver) new MutationObserver(needWords).observe(el, { childList: true, subtree: true, characterData: true });
+
   var shown = '';
   function draw() {
     var p = picked();
-    notice(!!p);
+    notice();
     banner();
+    needWords();
     var w = Step.working && Step.working();
     // The kept place stays the bar's place while the calculator is on it, or on the county it is in (Fruita and
     // Mesa County): the bar names the town, and the kept place is not narrowed or widened to the county.
@@ -96,7 +121,7 @@
   window.addEventListener('load', function () { setTimeout(draw, 0); setTimeout(draw, 1500); });
   if (window.MutationObserver) {
     var main = document.getElementById('main-content');
-    if (main) new MutationObserver(function () { if (Array.prototype.some.call(document.querySelectorAll('.wf-next-action--skipped'), function (n) { return n.style.display !== 'none'; }) && picked()) notice(true); banner(); })
+    if (main) new MutationObserver(function () { if (Array.prototype.some.call(document.querySelectorAll('.wf-next-action--skipped'), function (n) { return n.style.display !== 'none'; })) notice(); banner(); })
       .observe(main, { childList: true, subtree: true });
   }
 })();
