@@ -395,15 +395,17 @@
       // One page-sized JPEG slice per page (as js/deal-calculator-share.js does).
       // Placing one PNG of the whole page again on every page made a
       // ~490 MB file for the Deal Calculator, or failed outright.
-      return global.html2canvas(node, { scale: 1.5, useCORS: true, backgroundColor: bg })
+      return global.html2canvas(node, { scale: 2, useCORS: true, backgroundColor: bg })
         .then(function (canvas) {
           var pdf     = new jsPDF({ orientation: 'p', unit: 'pt', format: 'letter' });
           var pageW   = pdf.internal.pageSize.getWidth();
           var pageH   = pdf.internal.pageSize.getHeight();
           var ratio   = pageW / canvas.width;
-          var sliceH  = Math.floor(canvas.width * (pageH / pageW));
-          for (var top = 0, pageNo = 0; top < canvas.height; top += sliceH, pageNo++) {
-            var h = Math.min(sliceH, canvas.height - top);
+          // Exact page height in canvas pixels; page edges are rounded from it
+          // so they land where the old whole-image placement put them.
+          var pagePx  = canvas.width * (pageH / pageW);
+          for (var pageNo = 0, top = 0; top < canvas.height; pageNo++, top = Math.round(pageNo * pagePx)) {
+            var h = Math.min(Math.round((pageNo + 1) * pagePx), canvas.height) - top;
             var slice = document.createElement('canvas');
             slice.width = canvas.width;
             slice.height = h;

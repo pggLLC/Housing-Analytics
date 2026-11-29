@@ -51,14 +51,16 @@ test('Deal Calculator PDF is page-sized JPEG slices, and exportDeal returns a pr
   const made = ExportPanel.exportDeal({});
   assert.equal(typeof (made && made.then), 'function', 'exportDeal must return a promise so the page can leave print layout');
   await made;
-  const sliceH = Math.floor(1200 * (792 / 612));
-  const pages = Math.ceil(9000 / sliceH);
+  const pagePx = 1200 * (792 / 612);
+  const pages = Math.ceil(9000 / pagePx);
   assert.equal(saved().pages, pages);
   assert.equal(added.length, pages, 'one image per page');
   for (const img of added) {
     assert.equal(img.fmt, 'JPEG');
     assert.equal(img.y, 0, 'each page draws its own slice from the top, not the whole capture offset');
-    assert.ok(img.h <= 792 + 0.01, 'a slice is no taller than a page');
+    assert.ok(img.h <= 792 + 612 / 1200, 'a slice is no taller than a page (to within one rounded pixel)');
   }
+  const total = added.reduce((t, img) => t + img.h, 0);
+  assert.ok(Math.abs(total - 9000 * (612 / 1200)) < 0.01, 'the slices cover the whole capture, nothing lost or repeated');
   assert.equal(prints(), 0);
 });
