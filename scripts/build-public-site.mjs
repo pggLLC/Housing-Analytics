@@ -437,6 +437,13 @@ async function generateSitemap() {
   const domain = await publicDomain();
   const base = `https://${domain}/`;
   const skip = new Set(['404.html', 'places/_template.html']);
+  // An old address that forwards to a hub view (js/path-resolver.js MOVED_PAGES) is not a page of its own:
+  // search engines follow it to the hub, so listing it only adds "page with redirect" noise (paul, 29 Nov).
+  const resolver = await readFile(path.join(DIST, 'js/path-resolver.js'), 'utf8');
+  const movedBlock = /var MOVED_PAGES = (\{[^;]*\});/.exec(resolver);
+  if (!movedBlock) throw new Error('sitemap: MOVED_PAGES not found in js/path-resolver.js');
+  const moved = new Set([...movedBlock[1].matchAll(/^\s*'([^']+\.html)'\s*:/gm)].map((m) => m[1]));
+  if (moved.size < 10) throw new Error(`sitemap: only ${moved.size} forwarded pages read from MOVED_PAGES`);
   const urls = [];
   const lastChanged = await loadPageDates();
   // Unknown (shallow clone, untracked file) omits <lastmod>, which the sitemap
@@ -451,7 +458,7 @@ async function generateSitemap() {
         await walk(childRel);
         continue;
       }
-      if (!entry.name.endsWith('.html') || skip.has(toPosix(childRel)) || SEARCH_HIDDEN.has(toPosix(childRel))) continue;
+      if (!entry.name.endsWith('.html') || skip.has(toPosix(childRel)) || SEARCH_HIDDEN.has(toPosix(childRel)) || moved.has(toPosix(childRel))) continue;
       const html = await readFile(path.join(DIST, childRel), 'utf8');
       if (/<meta[^>]+http-equiv=["']?refresh/i.test(html)) continue;
       // A page that asks not to be indexed (the deprecated census dashboard,
