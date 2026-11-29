@@ -276,11 +276,10 @@
   .home-rent .ri-card:not(.hw-own) > .ri-viz { grid-column: 2; grid-row: 1 / span 2; }
   .home-rent .ri-card:not(.hw-own) > .ri-longer { grid-column: 1; grid-row: 2; align-self: start; }
   .home-rent .hw-own { grid-template-rows: none; align-content: start; row-gap: .25rem; }
-  .home-rent .hw-own > .ri-viz, .home-rent .hw-own > .ri-foot { margin-top: .75rem; }
+  .home-rent .hw-own > .ri-foot { margin-top: .75rem; }
   .home-rent .hw-own > .ri-text { display: contents; }
   .home-rent .hw-own > .ri-text > * { grid-column: 1; }
   .home-rent .hw-own .ri-owngap { grid-column: 2; grid-row: 1 / span 6; align-self: start; }
-  .home-rent .hw-own > .ri-viz { grid-column: 1; }
   .home-rent .hw-own > .ri-foot { grid-column: 1 / -1; }
 }
 @media (max-width: 767px) {

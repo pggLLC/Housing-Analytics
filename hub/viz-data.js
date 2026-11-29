@@ -88,7 +88,9 @@
       return { cols: cols, rows: s.years.map(function (y, i) { return [y].concat(have.map(function (a) { return a[i]; })); }) };
     }
     if (name === 'dotPairs' && o.rows) {
-      return { cols: ['Measure', plain(o.placeName) || 'Place', plain(o.countyName) || 'County', 'Verdict'], rows: o.rows.map(function (r) { return r.slice(0, 4); }) };
+      var dif = o.rows.some(function (r) { return r.length > 4; });
+      return { cols: ['Measure', plain(o.placeName) || 'Place', plain(o.countyName) || 'County'].concat(dif ? ['Difference'] : [], ['Verdict']),
+        rows: o.rows.map(function (r) { return dif ? [r[0], r[1], r[2], r[4], r[3]] : r.slice(0, 4); }) };
     }
     if (name === 'pyramid' && o.rows) return { cols: ['Age', 'Men', 'Women'], rows: o.rows.map(function (r) { return r.slice(0, 3); }) };
     if (name === 'indexLine' && o.points) return { cols: ['Month', plain(o.unit) || 'Index'], rows: o.points.map(function (p) { return [p[0], p[1]]; }) };
