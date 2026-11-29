@@ -33,6 +33,12 @@ function createJsPdfMock({ width = 612, height = 792, wrapText = false } = {}) {
       const columns = Math.max(1, Math.floor(availableWidth / (fontSize * .6)));
       return lines.flatMap(line => line.match(new RegExp('.{1,' + columns + '}', 'gu')) || ['']);
     };
+    // Helvetica is about half an em per character: close enough to lay out tables.
+    pdf.getTextWidth = value => String(value == null ? '' : value).length * fontSize * .5;
+    pdf.textWithLink = (value, ...args) => {
+      text.push(String(value == null ? '' : value));
+      record('textWithLink', [value, ...args]); return instance;
+    };
     pdf.text = (...args) => {
       (Array.isArray(args[0]) ? args[0] : [args[0]]).forEach(value => text.push(String(value == null ? '' : value)));
       record('text', args); return instance;

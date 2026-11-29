@@ -19,7 +19,7 @@
  * page, so the report cannot disagree with the screen. Anything hidden on
  * screen is left out, as the screenshot left it out.
  *
- * window.DealReportPdf.build(jsPDF, { root, title, subtitle, link }) -> pdf
+ * window.DealReportPdf.build(jsPDF, { root, title, subtitle, link }) -> Promise<{ pdf }>
  * The caller adds any closing pages and saves the file.
  */
 (function (global) {
@@ -450,8 +450,8 @@
     for (var i = 1; i <= n; i++) {
       pdf.setPage(i);
       pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7.5); pdf.setTextColor(110, 110, 110);
-      pdf.text(clean(title), PAGE_MARGIN, H - PAGE_MARGIN + 6);
-      pdf.text('Page ' + i + ' of ' + n, W - PAGE_MARGIN, H - PAGE_MARGIN + 6, { align: 'right' });
+      pdf.text(clean(title), PAGE_MARGIN, H - PAGE_MARGIN - 8);
+      pdf.text('Page ' + i + ' of ' + n, W - PAGE_MARGIN, H - PAGE_MARGIN - 8, { align: 'right' });
     }
   }
 
@@ -589,7 +589,8 @@
       else if (b.t === 'rule') w.rule();
     });
     pdf.__dealReport = { blocks: count, writer: w };
-    return pdf;
+    // Wrapped: a promise that resolves with the jsPDF object itself would ask it for .then.
+    return { pdf: pdf };
   }
   function finish(pdf, title) { footer(pdf, title || 'COHO Analytics Deal Calculator'); }
 

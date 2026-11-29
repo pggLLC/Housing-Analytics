@@ -113,19 +113,36 @@ function textAgreement(content,report) {
   for(const figure of report.methodology) {contains(figure.what);contains(figure.how);contains(figure.withYourNumbers.text);if(figure.caveats)contains(figure.caveats);}
   contains(report.limitations);
 }
+// Both PDF paths carry the same captured record: the deal report (js/deal-report-pdf.js, text
+// and tables), and the page-picture PDF it falls back to. The report runs first: it captures no
+// screenshot, so onCapture (which edits the page mid-capture) fires only on the picture path.
 async function pdfAgreement(p, snapshot, onCapture) {
+  const content=await onePdf(p,snapshot,onCapture,'report');
+  await onePdf(p,snapshot,onCapture,'picture');
+  return content;
+}
+async function onePdf(p, snapshot, onCapture, mode) {
+  const reportPdf=p.w.DealReportPdf;
+  assert(reportPdf,'the deal report module is loaded');
+  if(mode==='picture')p.w.DealReportPdf=undefined;
   const original=p.w.DealCalculatorReportMeta.buildReportMeta;let builds=0;
   p.w.DealCalculatorReportMeta.buildReportMeta=()=>{builds++;return original();};
   const pdf=mockPdf(p,onCapture);let prints=0;p.w.print=()=>{prints++;};
-  await p.w.__DealCalcShare.exportPdf();p.w.DealCalculatorReportMeta.buildReportMeta=original;
-  pdf.assertSupported();assert(pdf.saved,'PDF must finish, not silently fall back');assert.equal(prints,0);assert.equal(builds,1,'capture one report at click time');
+  try{await p.w.__DealCalcShare.exportPdf();}finally{p.w.DealCalculatorReportMeta.buildReportMeta=original;p.w.DealReportPdf=reportPdf;}
+  pdf.assertSupported();assert(pdf.saved,mode+': PDF must finish, not silently fall back');assert.equal(prints,0);assert.equal(builds,1,mode+': capture one report at click time');
   const texts=pdf.calls.filter(c=>c.method==='text'),images=pdf.calls.filter(c=>c.method==='addImage');
-  assert(texts.length>0 && images.length>1,'screenshot and text pages actually rendered');
-  assert(texts.every(c=>c.page>images[images.length-1].page),'disclosures follow screenshot pages');
-  assert(new Set(texts.map(c=>c.page)).size>1,'long real assumptions paginate');
-  assert(texts.every(c=>c.args[2]>=40 && c.args[2]+c.fontSize<=752),'no text below printable area');
+  if(mode==='picture'){
+    assert(texts.length>0 && images.length>1,'screenshot and text pages actually rendered');
+    assert(texts.every(c=>c.page>images[images.length-1].page),'disclosures follow screenshot pages');
+  } else {
+    assert(texts.some(c=>/Deal Calculator report/.test(c.args[0])),'report: cover title written as text');
+    assert(pdf.calls.some(c=>c.method==='textWithLink' && /^https?:/.test(c.args[3] && c.args[3].url)),'report: cover links back to the deal');
+    assert(texts.some(c=>/^Page 1 of \d+$/.test(c.args[0])),'report: pages are numbered');
+  }
+  assert(new Set(texts.map(c=>c.page)).size>1,mode+': long real assumptions paginate');
+  assert(texts.every(c=>c.args[2]>=40 && c.args[2]+c.fontSize<=752),mode+': no text below printable area');
   textAgreement(texts.map(c=>c.args[0]).join('\n'),snapshot.reportMeta);
-  assert.deepEqual(JSON.parse(pdf.properties.subject).rentSchedule,snapshot.rentSchedule,'keep PDF subject');
+  assert.deepEqual(JSON.parse(pdf.properties.subject).rentSchedule,snapshot.rentSchedule,mode+': keep PDF subject');
   return texts.map(c=>c.args[0]).join('\n');
 }
 let failed=0;
@@ -185,8 +202,10 @@ async function test(name,fn){try{await fn();console.log('  PASS '+name);}catch(e
     const content=pdf.calls.filter(c=>c.method==='text').map(c=>c.args[0]).join('\n');
     for(const section of empty) assert(compact(content).includes(compact(section.empty)),'empty section is explicit');
     builds=0;p.w.html2canvas=async()=>{throw new Error('fixture capture failure');};
+    // The report fails too, so the last resort (print) runs.
+    const reportPdf=p.w.DealReportPdf;p.w.DealReportPdf={build:async()=>{throw new Error('fixture report failure');},finish(){}};
     let printed;p.w.print=()=>{printed=p.d.getElementById('dc-print-report-meta').textContent;};
-    await p.w.__DealCalcShare.exportPdf();assert.equal(builds,1);textAgreement(printed,report);
+    await p.w.__DealCalcShare.exportPdf();p.w.DealReportPdf=reportPdf;assert.equal(builds,1);textAgreement(printed,report);
     for(const section of empty)assert(printed.includes(section.empty));
   });
   for(const [section,count] of Object.entries(totals))assert(count>0,section+' checked non-zero records');

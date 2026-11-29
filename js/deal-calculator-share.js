@@ -774,12 +774,12 @@
       // (js/deal-report-pdf.js). The page picture below is the fallback.
       if (window.DealReportPdf) {
         try {
-          var report = await window.DealReportPdf.build(jsPDF, {
+          var report = (await window.DealReportPdf.build(jsPDF, {
             root: node,
             title: 'Deal Calculator report',
             subtitle: _reportSubtitle(),
             link: snapshot.url
-          });
+          })).pdf;
           if (snapshot.rentLimits && typeof report.setProperties === 'function') {
             report.setProperties({ title: 'Deal Calculator report', subject: JSON.stringify({ rentLimits: snapshot.rentLimits, utilityAllowance: snapshot.utilityAllowance, rentSchedule: snapshot.rentSchedule }) });
           }
