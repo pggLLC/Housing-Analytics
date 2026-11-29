@@ -1460,6 +1460,8 @@
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'dcpf-btn'; b.setAttribute('aria-controls', el.id);
       b.setAttribute('data-html2canvas-ignore', '');
+      // A block hidden in quick mode hides its button too (Codex P2, HA #3066).
+      if (el.closest('.dcq-full')) b.classList.add('dcq-full');
       el.parentNode.insertBefore(b, el.nextSibling);
       var f = { el: el, btn: b, label: t[1] };
       b.addEventListener('click', function () {
