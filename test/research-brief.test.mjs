@@ -319,12 +319,13 @@ test('every brief data download points to a file the public build serves (no dat
 });
 
 test('equivalent spellings of a data/audit/ path (./, /) get no download link either', async (t) => {
-  const audit = FEED.briefs.find((b) => /data\/audit\//.test(b.related_data || ''));
-  assert.ok(audit, 'no brief points at data/audit/; nothing to vary');
-  for (const prefix of ['./', '/', '././']) {
+  // Fixture, not live content: any brief, given an unserved data/audit/ path.
+  const brief = FEED.briefs.find((b) => b.is_curated) || FEED.briefs[0];
+  assert.ok(brief, 'the feed has no brief to use as a fixture');
+  for (const prefix of ['', './', '/', '././']) {
     const feed = structuredClone(FEED);
-    feed.briefs.find((b) => b.id === audit.id).related_data = prefix + audit.related_data;
-    const { doc } = await runPage(t, { id: audit.id, feed });
+    feed.briefs.find((b) => b.id === brief.id).related_data = prefix + 'data/audit/chfa-qap-watch.json';
+    const { doc } = await runPage(t, { id: brief.id, feed });
     assert.equal(doc.querySelector('#brief-related'), null, prefix + ' spelling still links an unserved file');
   }
 });
