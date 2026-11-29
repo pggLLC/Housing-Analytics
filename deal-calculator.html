@@ -1371,7 +1371,8 @@
 <script>
 (function () {
   'use strict';
-  if (!window.matchMedia || !window.matchMedia('(max-width: 600px)').matches) return;
+  var MQ = window.matchMedia && window.matchMedia('(max-width: 600px)');
+  if (!MQ || !MQ.matches) return;
   var KEY = 'dc-phone-full';
   // The standard assumptions a quick estimate rests on: each read from the full calculator's own input, never a copy.
   var ASSUMPTIONS = [
@@ -1439,6 +1440,7 @@
 
     box = document.createElement('section');
     box.className = 'dcq-box';
+    box.setAttribute('data-html2canvas-ignore', '');
     box.setAttribute('data-dc-mode', 'rental');
     box.setAttribute('aria-labelledby', 'dcq-title');
     box.innerHTML = '<h2 id="dcq-title">Standard assumptions in this quick estimate</h2>' +
@@ -1457,6 +1459,7 @@
       if (!el.id) el.id = 'dcpf-' + i;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'dcpf-btn'; b.setAttribute('aria-controls', el.id);
+      b.setAttribute('data-html2canvas-ignore', '');
       el.parentNode.insertBefore(b, el.nextSibling);
       var f = { el: el, btn: b, label: t[1] };
       b.addEventListener('click', function () {
@@ -1482,6 +1485,10 @@
       if (t && t.closest('.dcq-full')) setFull(true, false);
     });
   }
+  // Widened past the phone breakpoint (rotation, a resized window): the CSS shows everything, so no block may stay
+  // inert or folded (Codex P2, HA #3066). The share-bar PDF skips the phone-only controls via data-html2canvas-ignore.
+  var onWide = function (e) { if (!e.matches) openAll(); };
+  if (MQ.addEventListener) MQ.addEventListener('change', onWide); else if (MQ.addListener) MQ.addListener(onWide);
   // Exports and printing see the whole page, exactly as before.
   window.addEventListener('beforeprint', openAll);
   document.addEventListener('click', function (e) {
