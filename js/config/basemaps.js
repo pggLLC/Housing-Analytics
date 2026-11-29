@@ -179,18 +179,17 @@
   // place keeps its own view; this only sets the outer limit. Opt out with L.map(el, { coBounds: false }).
   // Colorado: 36.99 to 41.01 N, 109.06 to 102.04 W. 50 miles is 0.72 degrees of latitude and about 0.93
   // degrees of longitude at Colorado's latitude (69.17 x cos 39 = 53.8 miles a degree).
-  var CO_BOX = [[36.99, -109.06], [41.01, -102.04]];
   var CO_LIMIT = [[36.99 - 0.72, -109.06 - 0.93], [41.01 + 0.72, -102.04 + 0.93]];
   function coFrame(map) {
     var L = global.L;
     if (!L || !map || map.__coFrame || (map.options && map.options.coBounds === false)) return map;
     map.__coFrame = true;
-    var limit = L.latLngBounds(CO_LIMIT), state = L.latLngBounds(CO_BOX);
+    var limit = L.latLngBounds(CO_LIMIT);
     var own = map.options.maxBounds ? L.latLngBounds(map.options.maxBounds) : null;
     if (!own || !limit.contains(own)) map.setMaxBounds(limit);
     if (!Object.prototype.hasOwnProperty.call(map.options, 'maxBoundsViscosity')) map.options.maxBoundsViscosity = 1;
     var ownMin = Object.prototype.hasOwnProperty.call(map.options, 'minZoom') ? map.options.minZoom || 0 : 0;
-    var floor = 0, mask = null, setMin = L.Map.prototype.setMinZoom;
+    var floor = 0, setMin = L.Map.prototype.setMinZoom;
     // A page's own floor (setMinZoom, now or later) is kept, but never below the measured one.
     map.setMinZoom = function (z) { ownMin = z || 0; return setMin.call(map, Math.max(ownMin, floor)); };
     function fit() {
@@ -199,18 +198,14 @@
       // Measure unsnapped, from no floor, so a wider window can zoom out again.
       var snap = map.options.zoomSnap;
       map.options.minZoom = 0; map.options.zoomSnap = 0;
-      var whole = map.getBoundsZoom(state, false), inside = map.getBoundsZoom(limit, true);
+      var inside = map.getBoundsZoom(limit, true);
       map.options.zoomSnap = snap;
-      // The farthest-out view: nothing past the 50-mile line shows, unless the map is so wide or so tall
-      // that the whole state would not fit; then the whole state wins and the ground past the line is
-      // greyed out, so it never reads as part of the map.
-      floor = Math.min(whole, inside);
+      // The farthest-out view keeps the whole window inside the 50-mile line. On a tall phone or a very
+      // wide window that means a closer view of part of the state; pan for the rest (paul, 29 Nov 2026:
+      // "If the phone needs a closer zoom that is fine, I just don't want to be able to scroll out
+      // beyond the state").
+      floor = inside;
       setMin.call(map, Math.max(ownMin, floor));
-      if (whole < inside && !mask) {
-        mask = L.polygon([[[85, -180], [85, 180], [-85, 180], [-85, -180]],
-          [[limit.getSouth(), limit.getWest()], [limit.getNorth(), limit.getWest()], [limit.getNorth(), limit.getEast()], [limit.getSouth(), limit.getEast()]]],
-          { interactive: false, stroke: false, fillColor: '#9aa0a6', fillOpacity: 0.7, className: 'co-frame-mask' }).addTo(map);
-      }
     }
     map.on('resize', fit);
     map.whenReady(fit);
