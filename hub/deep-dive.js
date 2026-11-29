@@ -104,6 +104,8 @@
     // A picked county opens the map on it and its neighbours (paul, 29 Nov 2026); Reset shows the whole state.
     var pickedF = o.picked ? o.features.filter(function (f) { return f.properties.GEOID === o.picked; })[0] : null;
     var zoomAttr = pickedF ? K.focusAttr(K.corners(pickedF.geometry), { pad: 0.35, miles: 70 }) : '';
+    // A map opened on one county has no Denver close-up: it is already close in (paul, 29 Nov 2026).
+    var showInset = o.inset && !pickedF;
     var thinN = o.thin ? o.features.filter(function (f) { return o.thin[f.properties.GEOID]; }).length : 0;
     var thin = thinN ? K.thinLayer(o.features, o.thin, mk) : '';
     var dots = (o.dots || []).map(function (d) {
@@ -120,10 +122,10 @@
     if (hasNone || legend.some(function (l) { return l[0] === NONE; })) items.push('<li>' + K.KEY_NONE + esc((legend.filter(function (l) { return l[0] === NONE; })[0] || [0, 'Not published'])[1]) + '</li>');
     if (thinN) items.push('<li>' + K.KEY_THIN + 'Under ' + num(K.THIN) + ' homes: wide survey margin (' + thinN + ')</li>');
     return '<figure class="dd-map"><figcaption>' + (o.kicker ? '<span class="dd-kicker">' + esc(o.kicker) + '</span>' : '') + '<strong>' + esc(o.title) + '</strong>' + (o.note ? '<span class="note">' + esc(o.note) + '</span>' : '') + '</figcaption>' +
-      '<div class="pm-frame"><svg viewBox="0 0 ' + MAP_W + ' ' + MAP_H + '"' + zoomAttr + ' role="img" aria-label="' + esc(global.LabTpl ? (global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(o.title, String(o.alt || '').replace(/^Source: /, '').replace(/\.$/, '')) : o.title) + '">' + mk.defs + paths + thin + dots + (o.inset ? K.metroBox() : '') + K.cities() + '</svg></div>' +
+      '<div class="pm-frame"><svg viewBox="0 0 ' + MAP_W + ' ' + MAP_H + '"' + zoomAttr + ' role="img" aria-label="' + esc(global.LabTpl ? (global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(o.title, String(o.alt || '').replace(/^Source: /, '').replace(/\.$/, '')) : o.title) + '">' + mk.defs + paths + thin + dots + (showInset ? K.metroBox() : '') + K.cities() + '</svg></div>' +
       (items.length ? '<ul class="dd-legend">' + items.join('') + '</ul>' : '') +
       // Map kit part 3: the Denver metro close-up, with the same dots drawn larger.
-      (o.inset ? K.inset({ features: o.features, dots: (o.dots || []).map(function (d) { return { lon: d.lon, lat: d.lat, r: (d.r || 2.4) * 2.4, fill: d.fill || 'var(--rust)', label: esc(d.label), shape: d.shape, attrs: ' fill-opacity="' + (d.opacity || '.8') + '"' }; }) }) : '') +
+      (showInset ? K.inset({ features: o.features, dots: (o.dots || []).map(function (d) { return { lon: d.lon, lat: d.lat, r: (d.r || 2.4) * 2.4, fill: d.fill || 'var(--rust)', label: esc(d.label), shape: d.shape, attrs: ' fill-opacity="' + (d.opacity || '.8') + '"' }; }) }) : '') +
       (o.source ? '<p class="metric-source">Source: ' + o.source + '</p>' : '') + mapTable(o) + '</figure>';
   }
   // "Show the numbers" for a map: one row per county (or per dot when the dots carry the figures), in the map's own words.
@@ -486,7 +488,9 @@
   // (Census, ACS subject definitions). The county map below is the household measure (outside messaging review, 18 Nov 2026).
   var RATIO_BANDS = [[25, 'var(--map-1)', 'Under 25%'], [30, 'var(--map-2)', '25–29%'], [50, 'var(--map-4)', '30–49%'], [Infinity, 'var(--map-5)', '50% or more']];
   var BURDEN_BANDS = [[0.4, 'var(--map-1)', 'Under 40%'], [0.5, 'var(--map-2)', '40–50%'], [0.6, 'var(--map-4)', '50–60%'], [Infinity, 'var(--map-5)', 'Over 60%']];
-  function geography(d) {
+  function geography(d, params) {
+    // The county picked on the overview map (?map=) focuses these maps too, and drops the Denver close-up (paul, 29 Nov 2026).
+    var picked = params && params.get ? params.get('map') || '' : '';
     var at = {}; d.cent.tracts.forEach(function (c) { at[c.geoid] = c; });
     var counts = RATIO_BANDS.map(function () { return 0; }), dots = [];
     d.tracts.tracts.forEach(function (t) {
@@ -509,13 +513,13 @@
         sec('ratio-map', 'Median rent as a share of median income, by tract', '<p>Each dot is a Colorado census tract, colored by a year of median gross rent against median household income (owners and renters together). It compares two medians; it is not the share of income any renter pays. The county map below counts renters who pay over 30%.</p>' +
           coMap({ features: d.bounds.features, fill: function () { return 'var(--track)'; }, label: function (k) { return names[k] + ' County'; }, kicker: 'Median rent as a share of median income, by tract',
             title: 'In ' + num(counts[2] + counts[3]) + ' of ' + num(dots.length) + ' Colorado tracts, median rent takes 30% or more of median income; in ' + num(counts[3]) + ', half or more',
-            note: num(dots.length) + ' tracts with both figures, ACS ' + d.tracts.meta.vintage + ' 5-year. Darker means rent takes more of income.', inset: true, alt: 'Source: ACS ' + d.tracts.meta.vintage + ' 5-year.',
+            note: num(dots.length) + ' tracts with both figures, ACS ' + d.tracts.meta.vintage + ' 5-year. Darker means rent takes more of income.', inset: true, picked: picked, alt: 'Source: ACS ' + d.tracts.meta.vintage + ' 5-year.',
             dots: dots, legend: RATIO_BANDS.map(function (b) { return [b[1], b[2]]; }) }) +
           UI.bars('Tracts in each band', 'Median gross rent × 12 ÷ median household income', RATIO_BANDS.map(function (b, i) { return [b[2], counts[i]]; }), num, 'homes') +
           src(d.tracts.meta.source + ', ' + d.tracts.meta.vintage + ' (B25064, B19013); tract points from TIGER', 'https://data.census.gov/', 'built ' + day(d.tracts.meta.generated)), 3) +
         sec('burden-map', 'Cost burden map: share of renters paying more than 30% of income', '<p>The share of renter households spending more than 30% of income on housing, by county. Darker counties have more cost-burdened renters, and a greater need for affordable homes.</p>' +
           coMap({ features: d.bounds.features, fill: function (k) { return bColor(burden[k]); }, label: function (k) { return names[k] + ' County: ' + (burden[k] == null ? 'not published' : share(burden[k]) + ' of renters cost-burdened'); },
-            thin: K.thinSet(d.cdemo, d.bounds.features), kicker: 'Renters paying more than 30% of income, by county', title: burdenTitle, alt: 'Source: HUD CHAS ' + d.chas.meta.vintage + '.',
+            thin: K.thinSet(d.cdemo, d.bounds.features), picked: picked, kicker: 'Renters paying more than 30% of income, by county', title: burdenTitle, alt: 'Source: HUD CHAS ' + d.chas.meta.vintage + '.',
             legend: BURDEN_BANDS.map(function (b) { var n = Object.keys(burden).filter(function (k) { return burden[k] != null && bColor(burden[k]) === b[1]; }).length; return [b[1], b[2] + ' (' + n + ')']; }).concat([[NONE, 'Not published']]) }) +
           fold('Every county’s share', '64 counties, sortable', UI.table('dd-burden', 'Cost-burdened renter share by county (HUD CHAS ' + d.chas.meta.vintage + ')', [{ key: 'county', label: 'County' }, { key: 'v', label: 'Renters paying 30%+', num: true, fmt: function (v) { return share(v); } }],
             Object.keys(chas).map(function (k) { return { county: chas[k].name, v: burden[k] }; }), { noun: 'counties', placeholder: 'County' })) +
