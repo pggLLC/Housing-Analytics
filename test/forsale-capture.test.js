@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, '..');
 const ProjectScenario = require('../js/project-market-study/project-scenario.js');
 const EffectiveDemand = require('../js/project-market-study/effective-demand.js');
 const ForsaleCapture = require('../js/project-market-study/forsale-capture.js');
-const scenario = require('../data/fixtures/fruita-commons.scenario.json');
+const scenario = require('../data/fixtures/example-for-sale.scenario.json');
 
 function ownershipNeed() {
   const context = { window: {} };

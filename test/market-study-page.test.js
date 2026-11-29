@@ -21,8 +21,8 @@ const conventions = require('../data/policy/resale-conventions.json');
 const landDataset = require('../data/policy/land-disposition-models.json');
 
 const scenarioNames = [
-  'fruita-commons.scenario.json', 'fruita-commons-compact.scenario.json',
-  'fruita-commons-family.scenario.json', 'fruita-commons-broad-income.scenario.json'
+  'example-for-sale.scenario.json', 'example-for-sale-compact.scenario.json',
+  'example-for-sale-family.scenario.json', 'example-for-sale-broad-income.scenario.json'
 ];
 const scenarios = scenarioNames.map((name) => require(path.join(ROOT, 'data/fixtures', name)));
 
@@ -316,7 +316,10 @@ assert.strictEqual(numericTokens.length, 100, 'only residual shortfalls may add 
 // 2026-10-20: S4 no longer charges a public appreciation share on top of the
 // fixed-appreciation formula, so its share line reads $0, the subsidy split
 // reads $50,000 / $50,000, and owner net reads $179,374, the S3 figure.
-assert.strictEqual(crypto.createHash('sha256').update(JSON.stringify(numericTokens)).digest('hex'), '6ec18a9062c98f62676e3e12df371c8c6a2a3c5963514279369249b6c56e649a', 'pre-existing rendered money and percentage tokens must match current main');
+// 2026-11-29: the built-in example became a made-up project (paul: "strip the example"). Its income mix
+// moved from 10/15/15/10 to 12/13/15/10 homes, so the two income-band tokens that carry those counts
+// changed (1070% -> 1270%, 1580% -> 1380%); the other 97 tokens are unchanged.
+assert.strictEqual(crypto.createHash('sha256').update(JSON.stringify(numericTokens)).digest('hex'), '2f9ed1f35ba5e789550b6e43c9117c5d316bd6a67a6c244d2b50f7dcf042e121', 'pre-existing rendered money and percentage tokens must match current main');
 function productionGuard(moduleSource) {
   const lower = moduleSource.toLowerCase();
   ['recom' + 'mended', 'pref' + 'erred', 'win' + 'ner', 'best option', 'merit score'].forEach((term) => {

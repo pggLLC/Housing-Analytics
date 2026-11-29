@@ -194,7 +194,7 @@ test('a place with households but no home value loses one row, not the page', ()
 
   // The page still derives — the gap column goes to "Owner input required"
   // rather than the whole study refusing to render.
-  const scenario = json('data/fixtures/fruita-commons.scenario.json');
+  const scenario = json('data/fixtures/example-for-sale.scenario.json');
   const derived = ProjectScenario.derive(scenario, OwnershipFinance, { localBaseline: result.localBaseline });
   assert.ok(derived.bands.length > 0, 'derive() produced no bands');
   assert.deepStrictEqual([...new Set(derived.bands.map((b) => b.gapVsLocalPrice))], [null],
@@ -230,7 +230,7 @@ test("a live jurisdiction's true home value no longer takes the page down", () =
   assert.ok(inBand.length > 0,
     'no place sits in the rejected band any more; if that is permanent this guard can go');
 
-  const scenario = json('data/fixtures/fruita-commons.scenario.json');
+  const scenario = json('data/fixtures/example-for-sale.scenario.json');
   const broken = [];
   for (const geoid of inBand) {
     const baseline = StudyGeography.localBaseline({ geoid, geoLevel: 'place', name: 'In band' }, DATA);
@@ -244,14 +244,14 @@ test("a live jurisdiction's true home value no longer takes the page down", () =
 test('the fixtures are still walked for the figures that earned the check', () => {
   // The other half. Relaxing the live path must not relax the fixture path —
   // that check exists because those numbers could not be traced to a source.
-  const scenario = json('data/fixtures/fruita-commons.scenario.json');
+  const scenario = json('data/fixtures/example-for-sale.scenario.json');
   const tampered = JSON.parse(JSON.stringify(scenario));
   tampered.local_baseline.ami_4person.value = 94100;
   assert.throws(() => ProjectScenario.validate(tampered),
     'an untraced figure is once again accepted in a shipped fixture');
 
-  const fixtureText = ['fruita-commons', 'fruita-commons-compact',
-    'fruita-commons-family', 'fruita-commons-broad-income']
+  const fixtureText = ['example-for-sale', 'example-for-sale-compact',
+    'example-for-sale-family', 'example-for-sale-broad-income']
     .map((name) => read(`data/fixtures/${name}.scenario.json`)).join('\n');
   assert.ok(!/94100|87\.3|82\.2/.test(fixtureText),
     'an untraced figure is present in the shipped fixtures');
@@ -259,7 +259,7 @@ test('the fixtures are still walked for the figures that earned the check', () =
 
 /* ── What the reader sees ────────────────────────────────────────────────── */
 
-const scenarios = ['fruita-commons', 'fruita-commons-compact', 'fruita-commons-family', 'fruita-commons-broad-income']
+const scenarios = ['example-for-sale', 'example-for-sale-compact', 'example-for-sale-family', 'example-for-sale-broad-income']
   .map((name) => json(`data/fixtures/${name}.scenario.json`));
 const conventions = json('data/policy/resale-conventions.json');
 

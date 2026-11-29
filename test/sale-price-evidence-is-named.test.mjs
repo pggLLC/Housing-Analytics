@@ -199,8 +199,8 @@ test('an uncovered place never borrows a figure from anywhere', () => {
 
 /* ── What the reader sees ───────────────────────────────────────────────── */
 
-const scenarios = ['fruita-commons', 'fruita-commons-compact', 'fruita-commons-family',
-  'fruita-commons-broad-income'].map((n) => json(`data/fixtures/${n}.scenario.json`));
+const scenarios = ['example-for-sale', 'example-for-sale-compact', 'example-for-sale-family',
+  'example-for-sale-broad-income'].map((n) => json(`data/fixtures/${n}.scenario.json`));
 const conventions = json('data/policy/resale-conventions.json');
 
 function renderFor(geoid, name) {
