@@ -24,19 +24,29 @@ const text = (html) => { const t = doc.createElement('template'); t.innerHTML = 
   vm.runInContext(read('js/hna/hna-narratives.js'), w);
   await w.HNANarratives._internals.loadRanking();
 
-  let zero = 0; let worded = 0;
+  const check = (profile, row) => {
+    const t = text(w.HNANarratives.buildExecutiveSummary(Object.assign({}, profile, { _geoid: row.geoid, _geoType: row.type }), row.name));
+    assert(!/pop\. 0\b|\bwith 0 residents\b/.test(t), `${row.geoid} ${row.name}: summary says "0 residents": ${t.slice(0, 160)}`);
+    assert(!/is a small /.test(t), `${row.geoid} ${row.name}: a place with no residents sampled is called small: ${t.slice(0, 160)}`);
+    assert(/sampled no residents/.test(t), `${row.geoid} ${row.name}: the summary does not say no residents were sampled: ${t.slice(0, 160)}`);
+  };
+
+  // A controlled fixture, so the check runs even after a data refresh in which no place reads 0:
+  // the first place with a summary, its population set to 0.
+  let scanned = 0; let zero = 0; let fixture = null;
   for (const row of RANKING.rankings) {
     const f = path.join(ROOT, 'data/hna/summary', row.geoid + '.json');
     if (!fs.existsSync(f)) continue;
     const profile = JSON.parse(fs.readFileSync(f, 'utf8')).acsProfile;
-    if (!profile || Number(profile.DP05_0001E) !== 0) continue;
+    if (!profile) continue;
+    scanned += 1;
+    if (!fixture && (row.type === 'cdp' || row.type === 'place')) fixture = { profile: Object.assign({}, profile, { DP05_0001E: 0 }), row };
+    if (Number(profile.DP05_0001E) !== 0) continue;
     zero += 1;
-    const t = text(w.HNANarratives.buildExecutiveSummary(Object.assign({}, profile, { _geoid: row.geoid, _geoType: row.type }), row.name));
-    assert(!/pop\. 0\b|\bwith 0 residents\b/.test(t), `${row.geoid} ${row.name}: summary says "0 residents": ${t.slice(0, 160)}`);
-    assert(!/is a small /.test(t), `${row.geoid} ${row.name}: a place with no residents sampled is called small: ${t.slice(0, 160)}`);
-    if (/sampled no residents/.test(t)) worded += 1;
+    check(profile, row);
   }
-  assert(zero >= 1, 'the data has places the survey sampled no residents in (the check has something to check)');
-  assert.equal(worded, zero, `every headline says in words that no residents were sampled (${worded} of ${zero})`);
-  console.log(`  ok  ${zero} places with 0 residents sampled: each headline says so in words, none says "0 residents" or "small"`);
+  assert(scanned > 100, `only ${scanned} place summaries were read; the scan lost its data`);
+  assert(fixture, 'a place summary to build the fixture from');
+  check(fixture.profile, fixture.row);
+  console.log(`  ok  ${scanned} summaries scanned; ${zero} real places plus one fixture with 0 residents sampled say so in words, none says "0 residents" or "small"`);
 })().catch((e) => { console.error(e.message || e); process.exit(1); });
