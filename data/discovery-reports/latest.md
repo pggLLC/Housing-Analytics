@@ -1,6 +1,6 @@
 # Data Source Discovery Report
 
-**Scan timestamp:** 2026-11-28T16:07:50.484Z
+**Scan timestamp:** 2026-11-29T16:12:03.838Z
 
 ## Summary
 
@@ -34,14 +34,14 @@
 - `data/affordable-housing/property-aliases.json` (1 KB)
 - `data/affordable-housing/property-websites.json` (31 KB)
 - `data/affordable-housing/regrid-parcels-by-place.json` (1 KB)
-- `data/alerts/alerts_archive.json` (3158 KB)
+- `data/alerts/alerts_archive.json` (3182 KB)
 - `data/alerts/outlet-decisions.json` (6 KB)
 - `data/alerts/outlet-register.json` (31 KB)
-- `data/alerts/outlet-review.json` (22 KB)
+- `data/alerts/outlet-review.json` (23 KB)
 - `data/alerts/owner-news.json` (0 KB)
 - `data/amenities/parks_co.geojson` (1247 KB)
 - `data/amenities/transit_stops_co.geojson` (2342 KB)
-- `data/amenities/transit_stops_statewide_co.geojson` (3871 KB)
+- `data/amenities/transit_stops_statewide_co.geojson` (3877 KB)
 - `data/audit/chfa-qap-watch.json` (3487 KB)
 - `data/audit/funding-watch.json` (699 KB)
 - `data/audit/quarantine-candidates.json` (0 KB)
@@ -226,12 +226,12 @@
 - `data/derived/funding-map.json` (1590 KB)
 - `data/derived/funding-vs-need.json` (135 KB)
 - `data/derived/market-analysis/market_demand.json` (8 KB)
-- `data/derived/market-analysis/neighborhood_access.json` (3957 KB)
+- `data/derived/market-analysis/neighborhood_access.json` (3961 KB)
 - `data/derived/market-analysis/site_opportunities.json` (9 KB)
 - `data/derived/market-analysis/subsidy_layers.json` (2 KB)
 - `data/discovery-reports/latest.json` (299 KB)
 - `data/entitled-land/findings.json` (2 KB)
-- `data/environmental/epa-superfund-co.json` (324 KB)
+- `data/environmental/epa-superfund-co.json` (333 KB)
 - `data/environmental/fema-flood-co.geojson` (2 KB)
 - `data/fixtures/fruita-commons-broad-income.scenario.json` (5 KB)
 - `data/fixtures/fruita-commons-compact.scenario.json` (5 KB)
@@ -1713,7 +1713,7 @@
 - `data/hna/summary/0886750.json` (4 KB)
 - `data/hna/tenure-income.json` (76 KB)
 - `data/hna/transit-zone-by-geography.json` (390 KB)
-- `data/hna/transit-zone-map.json` (439 KB)
+- `data/hna/transit-zone-map.json` (440 KB)
 - `data/hna/vacancy-status.json` (458 KB)
 - `data/hna/workforce-ami-crosswalk.json` (60 KB)
 - `data/hna/workforce-need.json` (350 KB)
@@ -1964,11 +1964,11 @@
 - `data/policy/unit-size-standards.json` (5 KB)
 - `data/policy/vacancy-tax.json` (45 KB)
 - `data/policy/where-to-build-context.json` (34 KB)
-- `data/policy_briefs.json` (932 KB)
+- `data/policy_briefs.json` (922 KB)
 - `data/policy_briefs_curated.json` (439 KB)
 - `data/polymarket-curated.json` (6 KB)
 - `data/polymarket-data.json` (20 KB)
-- `data/polymarket-history.json` (251 KB)
+- `data/polymarket-history.json` (253 KB)
 - `data/processed/co_county_housing_indicators.geojson` (447 KB)
 - `data/processed/rent_burden_crosscheck.json` (650 KB)
 - `data/provenance/deal-calculator.json` (3 KB)
@@ -1992,4 +1992,4 @@
 
 ## ⏳ Aging Sources
 
-- undefined — 300 days since last update
+- undefined — 301 days since last update
