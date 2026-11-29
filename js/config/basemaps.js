@@ -190,12 +190,12 @@
     if (!own || !limit.contains(own)) map.setMaxBounds(limit);
     if (!Object.prototype.hasOwnProperty.call(map.options, 'maxBoundsViscosity')) map.options.maxBoundsViscosity = 1;
     var ownMin = Object.prototype.hasOwnProperty.call(map.options, 'minZoom') ? map.options.minZoom || 0 : 0;
-    var lastSet = null, mask = null;
+    var floor = 0, mask = null, setMin = L.Map.prototype.setMinZoom;
+    // A page's own floor (setMinZoom, now or later) is kept, but never below the measured one.
+    map.setMinZoom = function (z) { ownMin = z || 0; return setMin.call(map, Math.max(ownMin, floor)); };
     function fit() {
       var size = map.getSize();
       if (!size.x || !size.y) return;
-      // A page that raised its own floor since (setMinZoom) keeps it.
-      if (lastSet !== null && map.options.minZoom !== lastSet) ownMin = map.options.minZoom || 0;
       // Measure unsnapped, from no floor, so a wider window can zoom out again.
       var snap = map.options.zoomSnap;
       map.options.minZoom = 0; map.options.zoomSnap = 0;
@@ -204,8 +204,8 @@
       // The farthest-out view: nothing past the 50-mile line shows, unless the map is so wide or so tall
       // that the whole state would not fit; then the whole state wins and the ground past the line is
       // greyed out, so it never reads as part of the map.
-      lastSet = Math.max(ownMin, Math.min(whole, inside));
-      map.setMinZoom(lastSet);
+      floor = Math.min(whole, inside);
+      setMin.call(map, Math.max(ownMin, floor));
       if (whole < inside && !mask) {
         mask = L.polygon([[[85, -180], [85, 180], [-85, 180], [-85, -180]],
           [[limit.getSouth(), limit.getWest()], [limit.getNorth(), limit.getWest()], [limit.getNorth(), limit.getEast()], [limit.getSouth(), limit.getEast()]]],
