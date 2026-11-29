@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T20:57:47.471827Z",
+  "generated": "2026-11-29T21:23:57.315860Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9909,7 +9909,7 @@
     "data/research-journal.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 25062
+      "bytes": 32402
     },
     "data/resort-workforce-housing-programs.json": {
       "featureCount": 0,
