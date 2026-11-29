@@ -145,7 +145,8 @@
       }
     });
     return { pool: pool, bySize: bySize, tracts: tl.length, unavailable: unavailable,
-      poolFor: function (b, br) { return value(count(b, br)); } };
+      poolFor: function (b, br) { return value(count(b, br)); },
+      bySizeFor: function (b, br) { var q = count(b, br); return q && q.value != null ? (q.byBedroom || null) : null; } };
   }
 
   // The bands a weak band can step down to (the unit grid's bands up to 80% that CHFA's table carries for the
@@ -258,7 +259,9 @@
       if (cnt.unavailable) return { unavailable: cnt.unavailable };
       var out = {};
       bands.forEach(function (b) { out[b] = cnt.bySize[b] || {}; });
-      return { byBand: out, area: area.label, tracts: cnt.tracts };
+      // poolFor(band, sizes): the engine's own count for the sizes a mix actually offers (Codex, HA #3073: the
+      // three-size split does not add up to it when a size is left out).
+      return { byBand: out, area: area.label, tracts: cnt.tracts, poolFor: cnt.poolFor, bySizeFor: cnt.bySizeFor };
     });
   };
   function county() {
