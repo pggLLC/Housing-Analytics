@@ -255,7 +255,7 @@
     Array.prototype.forEach.call(ps, function (p) {
       var head = '';
       var first = p.firstElementChild;
-      if (first && first.tagName === 'STRONG' && !clean(p.textContent.slice(0, p.textContent.indexOf(first.textContent)))) {
+      if (first && first.tagName === 'STRONG' && p.classList.contains('hna-finding') && !clean(p.textContent.slice(0, p.textContent.indexOf(first.textContent)))) {
         head = clean(first.textContent);
         first.remove();
       }

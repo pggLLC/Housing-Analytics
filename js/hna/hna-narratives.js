@@ -468,6 +468,12 @@
           _fmtPct(basis.co) + ' (both ' + basis.label + ').');
       }
     }
+    // The old lead said the lower income tiers carry more of the burden; say
+    // it with the tier's own figure when the deep-need finding did not.
+    if (!ledWithDeepNeed && ctx.ami30BurdenPct != null) {
+      sentences.push('Among renter households earning 30% or less of the area median income (AMI), ' +
+        _fmtPct(ctx.ami30BurdenPct, 0) + ' spend 30% or more of their income on housing' + _cite(CHAS_LABEL) + '.');
+    }
     if (ctx.renterCb50 != null) {
       if (!ledWithDeepNeed && ctx.renterCb50 >= 25) headline = 'Severe renter cost burden is widespread.';
       sentences.push('Severe burden, spending 50% or more of income on housing, affects ' +
@@ -525,7 +531,11 @@
         if (ctx.medianIncome != null) {
           var diff2 = incomeNeededHome - ctx.medianIncome;
           buyOk = diff2 <= 0;
-          buyLine += buyOk ? ', within reach of the local median income.' : ', ' + _fmtMoney(diff2) + ' more than the local median.';
+          // With no rent sentence, the median income has not been stated yet.
+          var medianWords = ctx.medianRent == null
+            ? 'the local median household income of ' + _fmtMoney(ctx.medianIncome) + _cite(acs)
+            : 'the local median';
+          buyLine += buyOk ? ', within reach of ' + medianWords + '.' : ', ' + _fmtMoney(diff2) + ' more than ' + medianWords + '.';
         } else {
           buyLine += '.';
         }
