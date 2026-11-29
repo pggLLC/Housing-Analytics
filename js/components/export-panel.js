@@ -334,7 +334,7 @@
      * @param {Object} [options]
      */
     exportDeal: function (options) {
-      ExportPanel._exportPdf('coho-pro-forma-' + _dateStamp() + '.pdf', options);
+      return ExportPanel._exportPdf('coho-pro-forma-' + _dateStamp() + '.pdf', options);
     },
 
     /**
@@ -392,26 +392,33 @@
         bg = '#ffffff';
       }
 
-      global.html2canvas(node, { scale: 2, useCORS: true, backgroundColor: bg })
+      // One page-sized JPEG slice per page (as js/deal-calculator-share.js does).
+      // Placing one PNG of the whole page again on every page made a
+      // ~490 MB file for the Deal Calculator, or failed outright.
+      return global.html2canvas(node, { scale: 1.5, useCORS: true, backgroundColor: bg })
         .then(function (canvas) {
-          var imgData = canvas.toDataURL('image/png');
           var pdf     = new jsPDF({ orientation: 'p', unit: 'pt', format: 'letter' });
           var pageW   = pdf.internal.pageSize.getWidth();
           var pageH   = pdf.internal.pageSize.getHeight();
-          var imgW    = pageW;
-          var imgH    = canvas.height * (pageW / canvas.width);
-
-          pdf.addImage(imgData, 'PNG', 0, 0, imgW, imgH);
-
-          var remaining = imgH - pageH;
-          var offset    = 0;
-          while (remaining > 0) {
-            pdf.addPage();
-            offset    += pageH;
-            pdf.addImage(imgData, 'PNG', 0, -offset, imgW, imgH);
-            remaining -= pageH;
+          var ratio   = pageW / canvas.width;
+          var sliceH  = Math.floor(canvas.width * (pageH / pageW));
+          for (var top = 0, pageNo = 0; top < canvas.height; top += sliceH, pageNo++) {
+            var h = Math.min(sliceH, canvas.height - top);
+            var slice = document.createElement('canvas');
+            slice.width = canvas.width;
+            slice.height = h;
+            var sctx = slice.getContext && slice.getContext('2d');
+            if (pageNo > 0) pdf.addPage();
+            if (!sctx) {
+              // No 2D canvas (a test DOM): place the whole capture, offset per page.
+              pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, -top * ratio, pageW, canvas.height * ratio);
+              continue;
+            }
+            sctx.fillStyle = bg || '#ffffff';
+            sctx.fillRect(0, 0, slice.width, h);
+            sctx.drawImage(canvas, 0, top, canvas.width, h, 0, 0, canvas.width, h);
+            pdf.addImage(slice.toDataURL('image/jpeg', 0.85), 'JPEG', 0, 0, pageW, h * ratio);
           }
-
           pdf.save(filename);
         })
         ['catch'](function (e) {
