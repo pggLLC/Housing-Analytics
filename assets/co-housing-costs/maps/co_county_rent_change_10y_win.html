@@ -67,6 +67,7 @@
                         }
                     </style>
             
+    <script src="/js/config/basemaps.js"></script>
 </head>
 <body>
     
@@ -85,12 +86,12 @@
                     ...{
   "maxBounds": [
 [
--90,
--180,
+36.27,
+-109.99,
 ],
 [
-90,
-180,
+41.73,
+-101.11,
 ],
 ],
   "zoom": 6,
@@ -356,6 +357,8 @@
 }
             ).addTo(map_1cd1ee7e7b59d6364b73a9e3158ff693);
 
+        
+            if (window.COHOBasemaps && COHOBasemaps.coFrame) COHOBasemaps.coFrame(map_1cd1ee7e7b59d6364b73a9e3158ff693);
         
 </script>
 </html>
