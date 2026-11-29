@@ -1332,35 +1332,61 @@
 <!-- The market test (workbook piece 7): the site's own renter count, then the panel in #dc-market-test-mount. -->
 <script src="js/market-analysis-scoring.js"></script>
 <script src="js/components/dc-market-test.js"></script>
-<!-- Phone folds (paul, 29 Nov 2026, "shorten the phone calculator"): at 600px and below, six context and reference
-     blocks start folded to a short preview with a "Show all" button. Nothing is removed and no figure,
-     formula or export changes: each block still renders at full width (so its charts draw), it is only clipped, and
-     printing, Export PDF and the PDF share button open every fold first. Desktop is unchanged. -->
+<!-- Phone quick mode and folds (paul, 29 Nov 2026: "the phone should allow them to just fill in standards for quick
+     calculations, note assumptions", and "the user should be able to select to do the full calculator if they want").
+     At 600px and below a rental deal opens as the quick estimate: the five answers above, their results, and the
+     standard assumptions behind them, read live from the full calculator's own inputs. One button opens the full
+     calculator, and the choice is kept for the visit. In the full calculator, six context and reference blocks start
+     folded to a short preview with a "Show all" button. Nothing is removed and no figure, formula, input default or
+     export changes: the full calculator is still on the page and still calculates; quick mode only hides it. Exports,
+     printing, for-sale mode and links into the full calculator open it first. Desktop is unchanged. -->
 <style>
+  .dcq-box, .dcpf-btn { display: none; }
   @media screen and (max-width: 600px) {
+    .dcq-quick .dcq-full { display: none !important; }
+    .dcq-box { display: block; margin: 0 0 12px; padding: 12px 14px; background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); }
+    .dcq-box h2 { font-size: 1rem; margin: 0 0 .4rem; }
+    .dcq-box ul { margin: 0 0 .6rem; padding-left: 1.1rem; font-size: .9rem; }
+    .dcq-box li { margin: .15rem 0; }
+    .dcq-box p { font-size: .85rem; color: var(--muted); margin: 0 0 .6rem; }
+    .dcq-btn, .dcpf-btn { display: block; width: 100%; min-height: 44px; padding: .6rem .9rem; font: inherit; font-weight: 600;
+      text-align: left; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+    .dcq-btn { border-color: var(--accent); color: var(--accent); }
+    .dcpf-btn { margin: .5rem 0 1rem; }
+    .dcq-btn:focus-visible, .dcpf-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
     .dcpf-closed { max-height: 9.5rem; overflow: hidden; position: relative; }
     .dcpf-closed::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4rem;
       background: linear-gradient(to bottom, transparent, var(--bg, #fff)); pointer-events: none; }
   }
-  .dcpf-btn { display: none; }
-  @media screen and (max-width: 600px) {
-    .dcpf-btn { display: block; width: 100%; min-height: 44px; margin: .5rem 0 1rem; padding: .6rem .9rem; font: inherit;
-      font-weight: 600; text-align: left; color: var(--text); background: var(--card); border: 1px solid var(--border);
-      border-radius: 8px; cursor: pointer; }
-    .dcpf-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  }
   [hidden] + .dcpf-btn { display: none !important; }
-  @media print { .dcpf-closed { max-height: none !important; overflow: visible !important; } .dcpf-closed::after, .dcpf-btn { display: none !important; } }
+  @media print {
+    .dcq-quick .dcq-full { display: revert !important; }
+    .dcpf-closed { max-height: none !important; overflow: visible !important; }
+    .dcpf-closed::after, .dcpf-btn, .dcq-box { display: none !important; }
+  }
   .dc-print-mode .dcpf-closed { max-height: none !important; overflow: visible !important; }
-  .dc-print-mode .dcpf-closed::after, .dc-print-mode .dcpf-btn { display: none !important; }
+  .dc-print-mode .dcpf-closed::after, .dc-print-mode .dcpf-btn, .dc-print-mode .dcq-box { display: none !important; }
 </style>
 <script>
 (function () {
   'use strict';
   if (!window.matchMedia || !window.matchMedia('(max-width: 600px)').matches) return;
+  var KEY = 'dc-phone-full';
+  // The standard assumptions a quick estimate rests on: each read from the full calculator's own input, never a copy.
+  var ASSUMPTIONS = [
+    ['dc-equity-price', 'Credit price', function (v) { return '$' + Number(v).toFixed(2) + ' per $1 of credit'; }],
+    ['dc-vacancy', 'Vacancy', function (v) { return v + '%'; }],
+    ['dc-rate', 'First mortgage rate', function (v) { return Number(v).toFixed(2) + '%'; }],
+    ['dc-term', 'Mortgage paid off over', function (v) { return v + ' years'; }],
+    ['dc-dcr', 'Debt coverage the lender wants', function (v) { return Number(v).toFixed(2) + 'x'; }],
+    ['dc-deferred-pct', 'Developer fee deferred, at most', function (v) { return v + '%'; }],
+    ['dc-prop-tax', 'Property tax', function (v) { return '$' + Number(v).toLocaleString('en-US') + ' per home a year'; }],
+    ['dc-rep-reserve', 'Replacement reserve', function (v) { return '$' + Number(v).toLocaleString('en-US') + ' per home a year'; }]
+  ];
   // Context and reference only. The deal inputs, results, capital stack, deal checks, partnership split and the
   // operating projection are never folded. Rent vs buy is a market-context side calculator, one tap away.
-  var TARGETS = [
+  var FOLDS = [
     ['#dc-funding-context-card', 'Jurisdiction funding context'],
     ['#dcAboutAndContext', 'About this page and rent context'],
     ['#rvbCalculator', 'Rent vs buy breakeven'],
@@ -1368,33 +1394,92 @@
     ['#hosPanel', 'Housing Outcome Score'],
     ['section[aria-labelledby="dcSoftFundingHeading"]', 'Soft-funding program reference']
   ];
-  var folds = [];
-  function setOpen(f, open) {
+  var folds = [], box, btn, list;
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function setFold(f, open) {
     f.el.classList.toggle('dcpf-closed', !open);
     if (open) f.el.removeAttribute('inert'); else f.el.setAttribute('inert', '');
     f.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     f.btn.textContent = (open ? 'Show less: ' : 'Show all: ') + f.label;
   }
-  function openAll() { folds.forEach(function (f) { setOpen(f, true); }); }
+  function isFull() { return !document.body.classList.contains('dcq-quick'); }
+  function setFull(full, remember) {
+    document.body.classList.toggle('dcq-quick', !full);
+    if (btn) {
+      btn.setAttribute('aria-expanded', full ? 'true' : 'false');
+      btn.textContent = full ? 'Back to the quick estimate' : 'Open the full calculator: every cost, rent and loan line, and for-sale deals';
+    }
+    if (remember) { try { sessionStorage.setItem(KEY, full ? '1' : '0'); } catch (e) {} }
+    if (full) {
+      // Charts drawn while hidden get their real width now.
+      window.dispatchEvent(new Event('resize'));
+      try { if (window.__DealCalc && window.__DealCalc.recalculate) window.__DealCalc.recalculate(); } catch (e) {}
+    }
+  }
+  function openAll() { folds.forEach(function (f) { setFold(f, true); }); setFull(true, false); }
+  function ownership() { var r = document.getElementById('dc-mode-ownership'); return !!(r && r.checked); }
+  function drawAssumptions() {
+    if (!list) return;
+    list.innerHTML = ASSUMPTIONS.map(function (a) {
+      var el = document.getElementById(a[0]);
+      if (!el || el.value === '' || isNaN(Number(el.value))) return '';
+      return '<li>' + esc(a[1]) + ': <strong>' + esc(a[2](el.value)) + '</strong></li>';
+    }).join('');
+  }
   function init() {
-    TARGETS.forEach(function (t, i) {
+    var quick = document.getElementById('dcQuick');
+    var mount = document.getElementById('dealCalcMount');
+    var main = document.querySelector('main');
+    if (!quick || !mount || !main) return;
+    // Everything the quick estimate does not need: the full calculator and what follows it, except Save.
+    var wrap = mount.parentNode, mark = [mount, document.getElementById('dc-market-test-mount')];
+    var n = wrap; while (n.parentNode !== main) n = n.parentNode;
+    for (var s = n.nextElementSibling; s; s = s.nextElementSibling) if (s.id !== 'dcSavePanel' && s.tagName !== 'SCRIPT') mark.push(s);
+    mark.forEach(function (el) { if (el) el.classList.add('dcq-full'); });
+
+    box = document.createElement('section');
+    box.className = 'dcq-box';
+    box.setAttribute('data-dc-mode', 'rental');
+    box.setAttribute('aria-labelledby', 'dcq-title');
+    box.innerHTML = '<h2 id="dcq-title">Standard assumptions in this quick estimate</h2>' +
+      '<ul id="dcq-list"></ul>' +
+      '<p>Costs follow the example budget’s split, operating costs use the calculator’s standard lines, and each income limit is priced as 2-bedroom homes unless you change it. Rent limits are the published limits for the county picked. Change any of these in the full calculator.</p>' +
+      '<button type="button" class="dcq-btn" aria-controls="dealCalcMount"></button>';
+    quick.parentNode.insertBefore(box, quick.nextSibling);
+    list = box.querySelector('#dcq-list');
+    btn = box.querySelector('.dcq-btn');
+    btn.addEventListener('click', function () { setFull(!isFull(), true); if (isFull()) mount.scrollIntoView({ block: 'start' }); });
+
+    FOLDS.forEach(function (t, i) {
       var el = document.querySelector(t[0]);
       if (!el || el.dataset.dcpf) return;
       el.dataset.dcpf = '1';
       if (!el.id) el.id = 'dcpf-' + i;
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'dcpf-btn';
-      btn.setAttribute('aria-controls', el.id);
-      el.parentNode.insertBefore(btn, el.nextSibling);
-      var f = { el: el, btn: btn, label: t[1] };
-      btn.addEventListener('click', function () {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'dcpf-btn'; b.setAttribute('aria-controls', el.id);
+      el.parentNode.insertBefore(b, el.nextSibling);
+      var f = { el: el, btn: b, label: t[1] };
+      b.addEventListener('click', function () {
         var opening = el.classList.contains('dcpf-closed');
-        setOpen(f, opening);
+        setFold(f, opening);
         if (!opening) el.scrollIntoView({ block: 'nearest' });
       });
-      folds.push(f);
-      setOpen(f, false);
+      folds.push(f); setFold(f, false);
+    });
+
+    var kept = null; try { kept = sessionStorage.getItem(KEY); } catch (e) {}
+    setFull(kept === '1' || ownership(), false);
+    drawAssumptions();
+    document.addEventListener('deal-calc:updated', function () { drawAssumptions(); if (ownership() && !isFull()) setFull(true, false); });
+    document.addEventListener('change', function (e) { if (e.target && e.target.name === 'dc-deal-mode' && ownership()) setFull(true, false); });
+    // Links into the full calculator open it; the "start here" link goes to the quick answers instead.
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || isFull()) return;
+      var id = a.getAttribute('href').slice(1);
+      if (id === 'dc-inputs-col') { e.preventDefault(); quick.scrollIntoView({ block: 'start' }); return; }
+      var t = id && document.getElementById(id);
+      if (t && t.closest('.dcq-full')) setFull(true, false);
     });
   }
   // Exports and printing see the whole page, exactly as before.

@@ -51,6 +51,8 @@ async function run() {
       const errors = []; page.on('pageerror', e => errors.push(e.message));
       await routeInvented(page);
       await page.goto('http://example.org/deal-calculator.html', { waitUntil: 'networkidle' });
+      // A phone opens as the quick estimate (paul, 29 Nov 2026); this test drives the full calculator, so open it.
+      if (width <= 600) await page.click('.dcq-btn');
       await page.selectOption('#dc-county-select', '08001');
       // Use 4% credits, a real soft-debt payment and manual deferred fee to expose
       // the former 9% fallback / empty-ID reads and omitted funding sources.
