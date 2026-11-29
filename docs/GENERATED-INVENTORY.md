@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T14:31:02.896Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T15:04:41.223Z. Do not edit by hand.
 
 ---
 
@@ -321,7 +321,7 @@
 | `data/derived/funding-map.json` | 1.55 MB | ✅ | — |
 | `data/derived/funding-vs-need.json` | 135.2 KB | ✅ | — |
 | `data/derived/market-analysis/market_demand.json` | 8.1 KB | ✅ | — |
-| `data/derived/market-analysis/neighborhood_access.json` | 3.86 MB | ✅ | — |
+| `data/derived/market-analysis/neighborhood_access.json` | 3.87 MB | ✅ | — |
 | `data/derived/market-analysis/site_opportunities.json` | 9.3 KB | ✅ | — |
 | `data/derived/market-analysis/subsidy_layers.json` | 1.8 KB | ✅ | — |
 | `data/discovery-reports/latest.json` | 299.3 KB | ✅ | — |
@@ -1798,7 +1798,7 @@
 | `data/hna/summary/0886750.json` | 4.4 KB | ✅ | — |
 | `data/hna/tenure-income.json` | 76.0 KB | ✅ | — |
 | `data/hna/transit-zone-by-geography.json` | 390.0 KB | ✅ | — |
-| `data/hna/transit-zone-map.json` | 438.7 KB | ✅ | — |
+| `data/hna/transit-zone-map.json` | 439.9 KB | ✅ | — |
 | `data/hna/vacancy-status.json` | 458.0 KB | ✅ | — |
 | `data/hna/workforce-ami-crosswalk.json` | 59.6 KB | ✅ | — |
 | `data/hna/workforce-need.json` | 350.3 KB | ✅ | — |
@@ -1883,7 +1883,7 @@
 | `data/market/tract_drive_bands_co.json` | 2.54 MB | ✅ | — |
 | `data/market/tract_drive_times_co.json` | 3.60 MB | ✅ | — |
 | `data/market/tract_school_districts_co.json` | 46.6 KB | ✅ | — |
-| `data/market/transit_stops_coverage_co.json` | 230.7 KB | ✅ | — |
+| `data/market/transit_stops_coverage_co.json` | 230.9 KB | ✅ | — |
 | `data/market/travel_time_matrix_co.json` | 4.23 MB | ✅ | — |
 | `data/market/unfunded-application-points.json` | 56.4 KB | ✅ | — |
 | `data/market/walk_bike_access_co.json` | 1.11 MB | ✅ | — |
@@ -2037,7 +2037,7 @@
 | `data/policy_briefs_curated.json` | 438.6 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
 | `data/polymarket-data.json` | 20.0 KB | ✅ | — |
-| `data/polymarket-history.json` | 250.8 KB | ✅ | — |
+| `data/polymarket-history.json` | 252.9 KB | ✅ | — |
 | `data/processed/rent_burden_crosscheck.json` | 650.1 KB | ✅ | — |
 | `data/provenance/deal-calculator.json` | 3.0 KB | ✅ | — |
 | `data/provenance/hna-scenario-builder.json` | 4.1 KB | ✅ | — |
