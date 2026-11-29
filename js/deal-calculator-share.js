@@ -761,6 +761,15 @@
       var node = document.querySelector('main') || document.body;
       var bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#ffffff';
       var rentLimits = snapshot.rentLimits;
+      // Draw every chart now: a background tab holds back the animation frame
+      // Chart.js waits for, so the capture could take a blank chart.
+      if (window.Chart && window.Chart.instances) {
+        Object.keys(window.Chart.instances).forEach(function (k) {
+          var ch = window.Chart.instances[k];
+          if (!ch || !ch.canvas || !node.contains(ch.canvas)) return;
+          try { ch.stop(); ch.resize(); ch.update('none'); } catch (_) { /* keep exporting */ }
+        });
+      }
       var canvas = await window.html2canvas(node, { scale: 1.5, useCORS: true, backgroundColor: bg });
       var pdf = new jsPDF({ orientation: 'p', unit: 'pt', format: 'letter' });
       if (rentLimits && typeof pdf.setProperties === 'function') {

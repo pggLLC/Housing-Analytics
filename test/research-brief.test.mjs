@@ -181,7 +181,8 @@ test('all articles are linked, with related data and the Markdown technical appe
     assert.ok(brief.articles.length > 1, 'need multiple source links to exercise the original omission');
     assert.deepEqual(links.map((a) => a.href), brief.articles.map((article) => new URL(article.link, window.location.href).href));
     assert.deepEqual(links.map((a) => a.textContent), brief.articles.map((article) => article.title));
-    assert.equal(doc.querySelector('#brief-related a').href, new URL(brief.related_data, window.location.href).href);
+    if (/^(?:\.?\/)*data\/audit(?:\/|$)/i.test(brief.related_data)) assert.equal(doc.querySelector('#brief-related'), null, 'unserved data/audit/ file linked');
+    else assert.equal(doc.querySelector('#brief-related a').href, new URL(brief.related_data, window.location.href).href);
     const methods = brief.articles.filter((article) => new URL(article.link).pathname.endsWith('.md'));
     assert.deepEqual([...doc.querySelectorAll('#brief-appendix a')].map((a) => a.href), methods.map((article) => article.link));
   }
@@ -299,4 +300,32 @@ test('print control calls window.print, and the reader loads the shared head/nav
   assert.equal(doc.getElementById('brief-print').hidden, false);
   doc.getElementById('brief-print').click();
   assert.equal(prints(), 1);
+});
+
+test('every brief data download points to a file the public build serves (no data/audit/ dead link)', async (t) => {
+  const build = fs.readFileSync(path.join(ROOT, 'scripts/build-public-site.mjs'), 'utf8');
+  const blocked = [...build.slice(build.indexOf('const BLOCKED_PATHS')).split('];')[0].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  assert.ok(blocked.includes('data/audit'), 'the build no longer blocks data/audit; revisit this test');
+  const isBlocked = (p) => blocked.some((b) => p === b || p.startsWith(b + '/'));
+  for (const brief of FEED.briefs) {
+    const raw = brief.related_data;
+    if (!raw || /^https?:/i.test(raw)) continue;
+    const rel = path.posix.normalize(String(raw).trim()).replace(/^(?:\.\/|\/)+/, '');
+    const { doc } = await runPage(t, { id: brief.id });
+    const a = [...doc.querySelectorAll('#brief-related a')].find((link) => /data behind this brief/i.test(link.textContent));
+    if (isBlocked(rel)) assert.equal(a, undefined, `${brief.id} links ${rel}, which cohoanalytics.com does not serve`);
+    else assert.ok(fs.existsSync(path.join(ROOT, rel)), `${brief.id} links missing file ${rel}`);
+  }
+});
+
+test('equivalent spellings of a data/audit/ path (./, /) get no download link either', async (t) => {
+  // Fixture, not live content: any brief, given an unserved data/audit/ path.
+  const brief = FEED.briefs.find((b) => b.is_curated) || FEED.briefs[0];
+  assert.ok(brief, 'the feed has no brief to use as a fixture');
+  for (const prefix of ['', './', '/', '././']) {
+    const feed = structuredClone(FEED);
+    feed.briefs.find((b) => b.id === brief.id).related_data = prefix + 'data/audit/chfa-qap-watch.json';
+    const { doc } = await runPage(t, { id: brief.id, feed });
+    assert.equal(doc.querySelector('#brief-related'), null, prefix + ' spelling still links an unserved file');
+  }
 });
