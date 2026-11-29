@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T03:51:22.918Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T11:58:06.524Z. Do not edit by hand.
 
 ---
 
@@ -37,7 +37,7 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.0 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.1 KB |
-| `deal-calculator.html` | Deal Calculator | COHO Analytics | 99.7 KB |
+| `deal-calculator.html` | Deal Calculator | COHO Analytics | 100.1 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 8.9 KB |
 | `deal-market-analysis.html` | Market Analysis · COHO Analytics | 162.1 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 16.8 KB |
@@ -2060,7 +2060,7 @@
 
 ## Test Files
 
-820 test files found.
+821 test files found.
 
 | File | Size |
 |------|------|
@@ -2106,7 +2106,7 @@
 | `test/bridge-token-guidance.test.js` | 3.9 KB |
 | `test/buyer-assistance-programs.test.js` | 2.6 KB |
 | `test/caching.test.js` | 7.3 KB |
-| `test/calc-pdf-exports-drawn.test.js` | 9.9 KB |
+| `test/calc-pdf-exports-drawn.test.js` | 21.3 KB |
 | `test/canonical-geography-contract.test.js` | 6.9 KB |
 | `test/capture-relocation.test.mjs` | 7.1 KB |
 | `test/car-estimate-disclosure.test.js` | 5.3 KB |
@@ -2199,7 +2199,8 @@
 | `test/deal-calc-pre-county-reason.test.js` | 980 B |
 | `test/deal-calc-provenance.test.js` | 16.9 KB |
 | `test/deal-calc-rent-programs.test.js` | 11.1 KB |
-| `test/deal-calc-report-meta.test.js` | 14.7 KB |
+| `test/deal-calc-reopen-slow-area-data.test.js` | 4.6 KB |
+| `test/deal-calc-report-meta.test.js` | 19.8 KB |
 | `test/deal-calc-sale-sizing.test.js` | 9.1 KB |
 | `test/deal-calc-schedule.test.js` | 25.2 KB |
 | `test/deal-calc-screening-apply.test.js` | 6.6 KB |
@@ -2230,7 +2231,7 @@
 | `test/deal-lender-schedules.test.js` | 21.9 KB |
 | `test/deal-operating-budget.test.js` | 10.8 KB |
 | `test/deal-permanent-financing.test.js` | 14.0 KB |
-| `test/deal-quick-estimate.test.mjs` | 28.3 KB |
+| `test/deal-quick-estimate.test.mjs` | 30.1 KB |
 | `test/deal-recommenders-mix-check.test.mjs` | 14.1 KB |
 | `test/deal-review-checks.test.js` | 7.7 KB |
 | `test/deal-surface-dom-guard.test.mjs` | 4.5 KB |
@@ -2339,7 +2340,7 @@
 | `test/helpers/deal-engine-l1-expected.cjs` | 1.2 KB |
 | `test/helpers/deal-engine-p-expected.cjs` | 2.6 KB |
 | `test/helpers/deal-engine-page.cjs` | 1.9 KB |
-| `test/helpers/jspdf-mock.cjs` | 2.8 KB |
+| `test/helpers/jspdf-mock.cjs` | 3.1 KB |
 | `test/helpers/render-home.js` | 11.4 KB |
 | `test/helpers/share-link.cjs` | 655 B |
 | `test/historical-trends-real-data.test.js` | 16.6 KB |
