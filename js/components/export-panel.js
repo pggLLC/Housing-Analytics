@@ -75,6 +75,17 @@
 
   /* ── Date stamp helper ───────────────────────────────────────────────────── */
 
+  /** Stop each Chart.js chart inside node and draw it at once (no animation frame needed). */
+  function _settleCharts(node) {
+    var C = global.Chart;
+    if (!C || !C.instances || !node) return;
+    Object.keys(C.instances).forEach(function (k) {
+      var ch = C.instances[k];
+      if (!ch || !ch.canvas || !node.contains(ch.canvas)) return;
+      try { ch.stop(); ch.resize(); ch.update('none'); } catch (_) { /* keep exporting */ }
+    });
+  }
+
   function _dateStamp() {
     var d  = new Date();
     var mm = d.getMonth() + 1;
@@ -391,6 +402,12 @@
       } catch (_) {
         bg = '#ffffff';
       }
+
+      // Draw every chart now, at its current size. A browser holds back animation
+      // frames in a background tab, and Chart.js puts off resize and redraw until
+      // one comes, so a capture could take a blank or stale chart (as HA #3067
+      // found in the summary report).
+      _settleCharts(node);
 
       // One page-sized JPEG slice per page (as js/deal-calculator-share.js does).
       // Placing one PNG of the whole page again on every page made a
