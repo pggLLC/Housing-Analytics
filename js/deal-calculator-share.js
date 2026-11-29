@@ -809,7 +809,7 @@
       // A browser canvas comes back blank past about 32,000 px a side (65,535 in
       // Chromium); on a phone this page is ~47,000 px tall, so cap the scale; on a phone or
       // tablet also keep the whole capture under 16 million pixels (iPhone Safari).
-      var tall = Math.max(1, node.scrollHeight || node.getBoundingClientRect().height || 1);
+      var tall = Math.max(1, node.scrollHeight || (node.getBoundingClientRect ? node.getBoundingClientRect().height : 0) || 1);
       var canvas = await window.html2canvas(node, { scale: Math.min(1.5, 30000 / tall, window.innerWidth < 800 ? Math.sqrt(16000000 / (tall * Math.max(1, node.scrollWidth || 1))) : Infinity), useCORS: true, backgroundColor: bg });
       var pdf = new jsPDF({ orientation: 'p', unit: 'pt', format: 'letter' });
       if (rentLimits && typeof pdf.setProperties === 'function') {

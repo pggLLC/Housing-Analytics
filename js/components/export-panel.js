@@ -416,7 +416,7 @@
       // Chromium): a phone-width calculator is ~47,000 px tall, so the scale is
       // capped to keep the capture under 30,000 px, and on a phone or tablet
       // under 16 million pixels in all (iPhone Safari's limit).
-      var tall = Math.max(1, node.scrollHeight || node.getBoundingClientRect().height || 1);
+      var tall = Math.max(1, node.scrollHeight || (node.getBoundingClientRect ? node.getBoundingClientRect().height : 0) || 1);
       return global.html2canvas(node, { scale: Math.min(2, 30000 / tall, global.innerWidth < 800 ? Math.sqrt(16000000 / (tall * Math.max(1, node.scrollWidth || 1))) : Infinity), useCORS: true, backgroundColor: bg })
         .then(function (canvas) {
           var pdf     = new jsPDF({ orientation: 'p', unit: 'pt', format: 'letter' });
