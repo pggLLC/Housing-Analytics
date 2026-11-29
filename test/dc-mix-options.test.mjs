@@ -3,8 +3,10 @@
 // there should be a comparative pdf if all are offered"). js/components/dc-mix-options.js.
 //
 // In Chromium on the member site, Mesa County, the deal as it opens:
-// 1. Three mixes, each adding up to the deal's homes. Most need is what "Pre-fill from local need" sets; Balanced keeps
-//    the deeper bands within their caps and within 10% of the renters who qualify; Workforce is every home at 60%.
+// 1. Three mixes (paul: "one pro forma, one the need and one making the deal pencil while meeting the need"), each
+//    adding up to the deal's homes. Most need is what "Pre-fill from local need" sets; the need that pencils is the
+//    most homes at 30/50% AMI for which coverage stays at 1.00x with 5 points more vacancy (one more and it does not),
+//    each deeper band within 10% of the renters who qualify; best pro forma is every home at 60%.
 // 2. Working them out changes nothing on the page.
 // 3. Each mix's figures are the calculator's own: after "Use this mix", the page's result has the same income, mortgage,
 //    gap and vacancy stress as the comparison said.
@@ -81,7 +83,7 @@ try {
   const c = await tab.evaluate(() => JSON.parse(JSON.stringify(window.DcMixOptions.last())));
   const wantLink = await tab.evaluate(() => window.__DealCalcShare.buildSnapshot().url);
   ok(!c.unavailable && c.mixes.length === 3, 'three mixes: ' + (c.unavailable || ''));
-  ok(c.mixes.map((m) => m.key).join() === 'need,balanced,workforce', 'the mixes are most need, balanced, workforce');
+  ok(c.mixes.map((m) => m.key).join() === 'need,sweet,workforce', 'the mixes are most need, the need that pencils, best pro forma');
   const total = c.total;
   for (const m of c.mixes) {
     const homes = [30, 50, 60].reduce((t, b) => t + Object.values(m.mix[b] || {}).reduce((a, n) => a + n, 0), 0);
@@ -92,11 +94,21 @@ try {
   ok(await fieldsNow() === before && await tab.evaluate(() => document.getElementById('dc-pro-forma-col').textContent) === proBefore, 'working the mixes out changes nothing on the page');
 
   const [need, bal, wf] = c.mixes;
-  ok(bal.units[30] <= Math.round(total * 0.10) && bal.units[50] <= Math.round(total * 0.20), `Balanced keeps the deeper bands within their caps (${bal.units[30]}, ${bal.units[50]})`);
-  ok(bal.capture.rows.filter((r) => r.band < 60).every((r) => r.share <= 0.10), 'Balanced keeps each deeper band within 10% of the renters who qualify');
-  ok(bal.units[30] > 0 && bal.units[60] > 0, `non-vacuous: Balanced has homes at 30% and at 60% (${JSON.stringify(bal.units)})`);
-  ok(wf.units[60] === total && !wf.units[30] && !wf.units[50], 'Workforce puts every home at 60%');
+  ok(bal.figures.vac5 >= 1, `the need that pencils keeps coverage at 1.00x with 5 points more vacancy (${bal.figures.vac5})`);
+  ok(bal.capture.rows.filter((r) => r.band < 60).every((r) => r.share <= 0.10), 'the need that pencils keeps each deeper band within 10% of the renters who qualify');
+  const deepB = bal.units[30] + bal.units[50], deepN = need.units[30] + need.units[50];
+  ok(deepB > 0 && deepB < deepN && bal.units[60] > 0, `non-vacuous: it serves some of the need but less than most need (${JSON.stringify(bal.units)} vs ${JSON.stringify(need.units)})`);
+  // One more deep home (in the same proportions) and it no longer pencils: this is the most, not just some.
+  const oneMore = await tab.evaluate(async ([u, dm, n30]) => {
+    const DC = window.__DealCalc, M = window.DcMixOptions, local = await window.DcMarketTest.localMix(DC.countyFips(), [30, 50, 60]);
+    const k = u[30] + u[50] + 1, a = Math.round(k * n30 / dm), units = { 30: a, 50: k - a, 60: u[60] - 1 };
+    return DC.computeWithMix(M.sized(units, local, DC)).stress.vac5.dscr;
+  }, [bal.units, deepN, need.units[30]]);
+  ok(oneMore < 1, `one more deep home and coverage with 5 points more vacancy falls under 1.00x (${oneMore})`);
+  ok(wf.units[60] === total && !wf.units[30] && !wf.units[50], 'best pro forma puts every home at 60%');
   ok(need.figures.gap > bal.figures.gap && bal.figures.gap >= wf.figures.gap, `non-vacuous: the deeper the mix, the bigger the gap (${need.figures.gap}, ${bal.figures.gap}, ${wf.figures.gap})`);
+  ok(/pull against each other/.test(c.tradeoff) && c.tradeoff.includes(String(deepB) + ' homes at 30% or 50% AMI'), 'the tradeoff is set out in words: ' + c.tradeoff);
+  ok(await tab.evaluate(() => !!document.querySelector('#dc-mix-options [data-mix-tradeoff]')), 'the tradeoff shows on the page');
 
   // Most need is what the pre-fill sets.
   await tab.click('#dc-ami-prefill');
@@ -104,8 +116,8 @@ try {
   const pre = await tab.evaluate(() => [30, 50, 60].map((b) => Number(document.getElementById('dc-units-' + b).value) || 0));
   ok(pre.join() === [30, 50, 60].map((b) => need.units[b]).join(), `Most need matches "Pre-fill from local need" (${pre.join()} vs ${[30, 50, 60].map((b) => need.units[b]).join()})`);
 
-  // Use Balanced: the page's own result must equal the comparison's figures for it.
-  await tab.click('#dc-mix-options [data-mix-use="balanced"]');
+  // Use the need that pencils: the page's own result must equal the comparison's figures for it.
+  await tab.click('#dc-mix-options [data-mix-use="sweet"]');
   await tab.waitForTimeout(1500);
   const page = await tab.evaluate(() => {
     const DC = window.__DealCalc, r = DC.getResult(), o = DC.getOutputRecords(r, 'rental');
@@ -114,7 +126,7 @@ try {
       prov: document.getElementById('dc-units-30').getAttribute('data-provenance') || document.getElementById('dc-units-30').dataset.status || '' };
   });
   ok(page.tiers.join() === [30, 50, 60].map((b) => bal.units[b]).join(), `"Use this mix" sets the tiers (${page.tiers.join()})`);
-  for (const k of ['noi', 'mortgage', 'gap', 'vac5']) ok(Math.abs(page[k] - bal.figures[k]) < 0.01, `Balanced ${k}: the comparison (${bal.figures[k]}) is the calculator's own result (${page[k]})`);
+  for (const k of ['noi', 'mortgage', 'gap', 'vac5']) ok(Math.abs(page[k] - bal.figures[k]) < 0.01, `need that pencils ${k}: the comparison (${bal.figures[k]}) is the calculator's own result (${page[k]})`);
 
   // Codex, HA #3073: an unknown gap is not "no gap".
   const words = await tab.evaluate(() => window.DcMixOptions.explain({ units: { 30: 6, 50: 12, 60: 42 }, all: 60, figures: { noi: 1, mortgage: 1, equity: 1, gap: null } }).pencils);
@@ -127,7 +139,7 @@ try {
   const doc = await tab.evaluate(() => window.__pdfs[0]);
   const text = doc.text.join('\n');
   const money = (v) => '$' + Math.round(v).toLocaleString('en-US');
-  ok(/The three mixes side by side/.test(text) && /How far to trust these numbers/.test(text), 'the PDF has the side-by-side table and the accuracy limits');
+  ok(/The three mixes side by side/.test(text) && /Serving the need against the pro forma/.test(text) && /How far to trust these numbers/.test(text), 'the PDF has the side-by-side table and the accuracy limits');
   for (const m of c.mixes) {
     ok(text.includes(m.name + ': why this mix matters'), `the PDF has a page on why ${m.name} matters`);
     for (const k of ['noi', 'mortgage', 'gap']) ok(text.includes(money(m.figures[k])), `the PDF shows ${m.name} ${k} ${money(m.figures[k])}`);
@@ -162,15 +174,20 @@ try {
   const kd = await tab.evaluate(() => ({ u80: Number(document.getElementById('dc-units-80').value), u60: Number(document.getElementById('dc-units-60').value),
     rents: window.__DealCalc.getOutputRecords(window.__DealCalc.getResult(), 'rental').annualRents }));
   ok(kd.u80 === 10 && kd.u60 === total - 10 && kd.rents && !kd.rents.unavailableReason, `"Use this mix" keeps the 80% homes and the deal still prices (${JSON.stringify(kd)})`);
-  // Codex, HA #3073: in a small county (San Juan) sizing can leave a size out; Balanced still keeps each deeper band
+  // Codex, HA #3073: in a small county (San Juan) sizing can leave a size out; the need that pencils still keeps each deeper band
   // within 10% of the renters who qualify for the sizes it is built in.
-  await tab.evaluate(() => { const set = (id, v) => { const e = document.getElementById(id); e.checked = v; e.dispatchEvent(new Event('change', { bubbles: true })); }; set('dc-chk-80', false); });
+  await tab.evaluate(() => { const set = (id, v) => { const e = document.getElementById(id); e.checked = v; e.dispatchEvent(new Event('change', { bubbles: true })); }; set('dc-chk-80', false); const u = document.getElementById('dc-units-80'); u.value = '0'; u.dispatchEvent(new Event('change', { bubbles: true })); });
+  // Back to every home at 60% so the deal adds up again before the county changes.
+  await tab.click('#dc-mix-options [data-mix-run]');
+  await tab.waitForFunction(() => window.DcMixOptions.last() && window.DcMixOptions.last().kept === 0, null, { timeout: 30000 });
+  await tab.click('#dc-mix-options [data-mix-use="workforce"]');
   await tab.selectOption('#dq-county', '08111');
   await tab.waitForTimeout(4000);
   await tab.click('#dc-mix-options [data-mix-run]');
   await tab.waitForFunction(() => { const l = window.DcMixOptions.last(); return l && (l.unavailable || l.need.label !== undefined) && /San Juan/.test(l.need ? l.need.label : ''); }, null, { timeout: 30000 });
   const sj = await tab.evaluate(() => JSON.parse(JSON.stringify(window.DcMixOptions.last().mixes[1])));
-  ok(sj.capture.rows.filter((r) => r.band < 60).every((r) => r.share <= 0.10), `San Juan Balanced: deeper bands within 10% (${JSON.stringify(sj.capture.rows.map((r) => [r.band, r.homes, r.renters]))})`);
+  ok(sj.key === "sweet", "San Juan: a need that pencils is found (" + sj.key + ")");
+  ok(sj.capture.rows.filter((r) => r.band < 60).every((r) => r.share <= 0.10), `San Juan need that pencils: deeper bands within 10% (${JSON.stringify(sj.capture.rows.map((r) => [r.band, r.homes, r.renters]))})`);
 
   ok(doc.pages >= 5 && doc.pages <= 8, `a short PDF (${doc.pages} pages)`);
   ok(!errors.length, 'page errors: ' + errors.slice(0, 3).join(' | '));

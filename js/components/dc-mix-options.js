@@ -2,11 +2,12 @@
  * Compare income mixes (members; paul, 29 Nov 2026: "capture rates, vacancy all need to show how the deal pencils,
  * there should be a comparative pdf if all are offered"; members only, his pick the same day).
  *
- * The same deal, worked out by the calculator's own engine for three ways to set its homes at 30, 50 and 60% AMI:
+ * The same deal, worked out by the calculator's own engine for three ways to set its homes at 30, 50 and 60% AMI
+ * (paul, 29 Nov 2026: "three scenarios, one pro forma, one the need and one making the deal pencil while meeting the need"):
  *   - Most need: in proportion to the local shortfall at each band (what "Pre-fill from local need" sets);
- *   - Balanced: deeper homes capped at a share of the deal (CAP below, shown on screen), each band kept at or under
- *     10% of the renters who qualify for it, the rest at 60%;
- *   - Workforce: every home at 60%.
+ *   - Need that pencils: the most homes at 30% and 50% AMI, in the same proportions, for which rent still covers the
+ *     loan payment if vacancy rises 5 points, each deeper band within 10% of the renters who qualify (sweetSpot below);
+ *   - Best pro forma: every home at 60%.
  * Each band's homes are split by bedroom size in proportion to the renters in that band whom each size fits (the
  * CHFA-method count in js/components/dc-market-test.js). For each mix: capture by band and size, year-1 income, the
  * mortgage it supports, the gap, and debt coverage when vacancy rises 5 points (the engine's own stress test).
@@ -18,7 +19,6 @@
   'use strict';
   var BANDS = [30, 50, 60];
   var SIZES = ['1br', '2br', '3br'];
-  var CAP = { 30: 0.10, 50: 0.20 };   // Balanced: the most of the deal's homes at each deeper band
   var GOOD = 0.10;                     // the calculator's capture starting rule (dc-market-test.js GOOD)
 
   function num(v) { return typeof v === 'number' && isFinite(v); }
@@ -63,26 +63,15 @@
     return { rows: rows, max: max };
   }
 
-  // The three mixes, as homes per band.
-  function plans(total, need, local) {
+  // Most need and best pro forma, as homes per band (the need that pencils is found by sweetSpot).
+  function plans(total, need) {
     var g = need.gaps, T = need.total;
     var n30 = Math.round(total * (g['30'] || 0) / T), n50 = Math.round(total * (g['50'] || 0) / T);
     var most = { 30: n30, 50: n50, 60: Math.max(0, total - n30 - n50) };
-    // Balanced: no more deep homes than the need mix has, within the caps, and each deeper band at or under 10%
-    // of the renters who qualify for it.
-    var b30 = Math.min(Math.round(total * CAP[30]), most[30]);
-    var b50 = Math.min(Math.round(total * CAP[50]), most[30] + most[50] - b30);
-    function pool(b) { var c = local && local.byBand && local.byBand[b]; return c ? sum(c) : null; }
-    var p30 = pool(30), p50 = pool(50);
-    if (p30 != null) b30 = Math.min(b30, Math.floor(p30 * GOOD));
-    if (p50 != null) b50 = Math.min(b50, Math.floor(p50 * GOOD));
-    var balanced = { 30: b30, 50: b50, 60: Math.max(0, total - b30 - b50) };
     return [
       { key: 'need', name: 'Most need', units: most,
         rule: 'Homes in proportion to the local shortfall at each band (' + need.label + '), as "Pre-fill from local need" sets them.' },
-      { key: 'balanced', name: 'Balanced', units: balanced,
-        rule: 'At most ' + Math.round(CAP[30] * 100) + '% of the homes at 30% AMI and ' + Math.round(CAP[50] * 100) + '% at 50% AMI, no more than the local shortfall calls for, each band within 10% of the renters who qualify for it; the rest at 60% AMI.' },
-      { key: 'workforce', name: 'Workforce', units: { 30: 0, 50: 0, 60: total }, rule: 'Every home at 60% AMI.' }
+      { key: 'workforce', name: 'Best pro forma', units: { 30: 0, 50: 0, 60: total }, rule: 'Every home at 60% AMI: the most rent and the largest mortgage the deal can carry.' }
     ];
   }
 
@@ -124,12 +113,57 @@
     'Renters are counted across the whole county unless a market area is saved for it. Inside a real market area round a site, the shares are higher.',
     'Vacancy is your input, not a forecast for the site. The 5-point stress shows how much room each mix has.',
     'Rental assistance (vouchers) is not counted, so mixes with many homes at 30% AMI look weaker than they would with it.',
-    'Every other input (cost, credit price, rate, expenses) is the deal as entered above, the same for all three mixes.',
+    'Every other input (cost, credit price, rate, expenses) is the deal as entered above, the same for every mix.',
     'Bedroom sizes follow the renters who qualify in each band, so they lean to smaller homes where most qualifying renters are one- or two-person households. A family deal may want more two- and three-bedroom homes: change them after picking a mix.',
     'The 10% capture line is the calculator\'s starting rule, not a published CHFA standard.'
   ];
 
-  // Work the three mixes out. Resolves { mixes, need, local, total } or { unavailable }.
+  // The sweet spot (paul, 29 Nov 2026: "if you serve the need what's the sweet spot for operational projections"):
+  // the most homes at 30% and 50% AMI, in the local shortfall's proportions, for which rent still covers the loan
+  // payment if vacancy rises 5 points, with each deeper band within 10% of the renters who qualify. Worked down from
+  // the most-need mix one home at a time with the calculator's own engine.
+  var STRESS_FLOOR = 1;
+  function sweetSpot(total, most, local, DC) {
+    var deepMax = (most[30] || 0) + (most[50] || 0), r30 = deepMax ? (most[30] || 0) / deepMax : 1, known = false;
+    for (var k = deepMax; k >= 0; k--) {
+      var units = { 30: Math.round(k * r30) };
+      units[50] = k - units[30]; units[60] = total - k;
+      var cap = capture(sized(units, local, DC), local);
+      if (cap.rows.some(function (r) { return r.band < 60 && r.share != null && r.share > GOOD; })) continue;
+      var r = DC.computeWithMix(sized(units, local, DC));
+      if (!r) return null;
+      var v = r.stress && r.stress.vac5 && r.stress.vac5.dscr;
+      if (num(v)) known = true;
+      if (num(v) && v >= STRESS_FLOOR) {
+        return { key: 'sweet', name: 'Need that pencils', units: units, deepMax: deepMax,
+          rule: 'The most homes at 30% and 50% AMI (in the local shortfall\'s proportions) for which rent still covers the loan payment if vacancy rises 5 points, with each deeper band within 10% of the renters who qualify; the rest at 60% AMI.' };
+      }
+    }
+    // Not found is only "no mix pencils" if coverage was worked out; otherwise it is not known (AGENTS.md).
+    return known ? null : { unknown: true };
+  }
+  // The tradeoff between serving the need and operating income, in plain words, from the mixes' own figures.
+  function tradeoff(mixes, found, unknown) {
+    var need = mixes[0], wf = mixes[mixes.length - 1], spot = found ? mixes[1] : null;
+    var deep = (need.units[30] || 0) + (need.units[50] || 0);
+    var out = 'Serving the need and earning operating income pull against each other.';
+    if (deep > 0 && need.figures && wf.figures && num(need.figures.rents) && num(wf.figures.rents)) {
+      out += ' Each home moved from 60% AMI down to 30% or 50% serves a household the area is shortest of, but brings in about ' +
+        money((wf.figures.rents - need.figures.rents) / deep) + ' less rent a year';
+      out += num(need.figures.mortgage) && num(wf.figures.mortgage) ? ', supports about ' + money((wf.figures.mortgage - need.figures.mortgage) / deep) + ' less mortgage' : '';
+      out += num(need.figures.gap) && num(wf.figures.gap) ? ' and adds about ' + money((need.figures.gap - wf.figures.gap) / deep) + ' to the funding gap.' : '.';
+    }
+    if (spot) {
+      var sd = (spot.units[30] || 0) + (spot.units[50] || 0);
+      out += sd >= deep ? ' Here even the most-need mix keeps rent covering the loan if vacancy rises 5 points, so the need that pencils is the most-need mix itself.'
+        : ' The need that pencils here is ' + sd + ' homes at 30% or 50% AMI (' + (spot.units[30] || 0) + ' and ' + (spot.units[50] || 0) + '): the most for which rent still covers the loan payment if vacancy rises 5 points. Deeper than that, the deal leans on rental assistance or an operating reserve.';
+    } else if (unknown) out += ' Where the need stops paying its way could not be worked out: the calculator could not work out debt coverage for these mixes; check the inputs it flags above.';
+    else out += ' No mix keeps rent covering the loan payment if vacancy rises 5 points; the cost, rate or expenses need to change before any mix pays its way.';
+    out += ' The calculator uses the same vacancy for every mix; in practice homes at 30% AMI often fill fastest and stay full, which it does not credit.';
+    return out;
+  }
+
+  // Work the mixes out. Resolves { mixes, need, local, total } or { unavailable }.
   function compare() {
     var DC = global.__DealCalc, MT = global.DcMarketTest;
     if (!DC || !DC.localNeed || !DC.computeWithMix) return Promise.resolve({ unavailable: 'The calculator is still loading.' });
@@ -147,22 +181,10 @@
     var getLocal = MT && typeof MT.localMix === 'function' ? MT.localMix(String(fips), BANDS) : Promise.resolve(null);
     return Promise.resolve(getLocal).then(function (local) {
       if (local && local.unavailable) local = null;
-      var mixes = plans(total, need, local).map(function (p) {
+      function work(p) {
         p.all = all; p.kept = kept;
         p.mix = sized(p.units, local, DC);
         p.capture = capture(p.mix, local);
-        // Balanced promises each deeper band stays within 10% of the renters who qualify for the sizes it is built
-        // in. Sizing can leave a size out (and its renters with it), so check again after sizing and move any excess
-        // home to 60% AMI (Codex, HA #3073: one 30% home against six one-bedroom renters in a small county).
-        if (p.key === 'balanced') {
-          for (var guard = 0; guard < 500; guard++) {
-            var over = p.capture.rows.filter(function (r) { return r.band < 60 && r.share != null && r.share > GOOD && p.units[r.band] > 0; })[0];
-            if (!over) break;
-            p.units[over.band] -= 1; p.units[60] += 1;
-            p.mix = sized(p.units, local, DC);
-            p.capture = capture(p.mix, local);
-          }
-        }
         var r = DC.computeWithMix(p.mix);
         if (!r) { p.reason = 'the homes come from a Market Analysis schedule, not the tiers'; p.explain = explain(p); return p; }
         var o = DC.getOutputRecords(r, 'rental');
@@ -177,8 +199,12 @@
           dscrTarget: stress.base && num(stress.base.dscr) ? stress.base.dscr : null };
         p.explain = explain(p);
         return p;
-      });
-      return { mixes: mixes, need: need, local: local, total: total, kept: kept, all: all,
+      }
+      var mixes = plans(total, need).map(work);
+      var spot = sweetSpot(total, mixes[0].units, local, DC);
+      var unknown = !!(spot && spot.unknown);
+      if (spot && !unknown) mixes.splice(1, 0, work(spot));
+      return { mixes: mixes, need: need, local: local, total: total, kept: kept, all: all, tradeoff: tradeoff(mixes, !!spot && !unknown, unknown),
         area: local && local.area ? local.area : null, vacancy: (document.getElementById('dc-vacancy') || {}).value || null, limits: LIMITS.slice() };
     });
   }
@@ -209,7 +235,7 @@
   function render(box, c) {
     var out = box.querySelector('[data-mix-out]');
     if (c.unavailable) { out.innerHTML = '<p role="status">' + esc(c.unavailable) + '</p>'; return; }
-    var html = '<div style="overflow-x:auto;"><table data-no-sort class="dc-mix-table" aria-label="Three income mixes side by side" style="width:100%;border-collapse:collapse;font-size:.8125rem;">' +
+    var html = (c.tradeoff ? '<p data-mix-tradeoff style="margin:.5rem 0 .4rem;">' + esc(c.tradeoff) + '</p>' : '') + '<div style="overflow-x:auto;"><table data-no-sort class="dc-mix-table" aria-label="Income mixes side by side" style="width:100%;border-collapse:collapse;font-size:.8125rem;">' +
       '<thead><tr><th scope="col"></th>' + c.mixes.map(function (x) { return '<th scope="col">' + esc(x.name) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       figureRows(c) + '<tr><th scope="row"></th>' + c.mixes.map(function (x) {
         return '<td><button type="button" data-mix-use="' + esc(x.key) + '"' + (x.figures ? '' : ' disabled') + ' class="dc-mix-btn">Use this mix</button></td>';
@@ -246,8 +272,8 @@
     var box = document.createElement('div');
     box.id = 'dc-mix-options';
     box.style.cssText = 'margin:.4rem 0 .6rem;padding:.5rem .6rem;border:1px solid var(--border);border-radius:6px;background:var(--bg2);font-size:.8125rem;line-height:1.45;';
-    box.innerHTML = '<div data-mix-body><p style="margin:0 0 .35rem;"><strong>Compare income mixes.</strong> The same deal with its homes set three ways (most need, balanced, workforce): capture, income, mortgage, gap and the vacancy stress for each. Nothing changes until you pick one.</p>' +
-      '<button type="button" data-mix-run class="dc-mix-btn">Compare three mixes</button> <span data-mix-status role="status"></span><div data-mix-out></div></div>';
+    box.innerHTML = '<div data-mix-body><p style="margin:0 0 .35rem;"><strong>Compare income mixes.</strong> The same deal with its homes set three ways (most need, the most need that still pencils, and the best pro forma): capture, income, mortgage, gap and the vacancy stress for each, and where serving the need stops paying its way. Nothing changes until you pick one.</p>' +
+      '<button type="button" data-mix-run class="dc-mix-btn">Compare mixes</button> <span data-mix-status role="status"></span><div data-mix-out></div></div>';
     anchor.parentNode.insertBefore(box, anchor.nextSibling);
     if (!document.getElementById('dc-mix-style')) {
       // The site's table and summary styles are for full-width tables and accordions; this panel is small.
@@ -263,7 +289,7 @@
       var t = e.target;
       if (t.closest('[data-mix-run]')) {
         var out = box.querySelector('[data-mix-out]');
-        out.innerHTML = '<p role="status">Working out three mixes…</p>';
+        out.innerHTML = '<p role="status">Working out the mixes…</p>';
         var sig = signature(), link = null;
         try { link = global.__DealCalcShare && global.__DealCalcShare.buildSnapshot ? global.__DealCalcShare.buildSnapshot().url : null; } catch (_) { link = null; }
         compare().then(function (c) { c.sig = sig; c.link = link; last = c; render(box, c); }, function (err) { out.innerHTML = '<p role="status">The comparison could not be made: ' + esc(err && err.message || err) + '</p>'; });
@@ -287,6 +313,6 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
-  global.DcMixOptions = { compare: compare, plans: plans, capture: capture, explain: explain, LIMITS: LIMITS, CAP: CAP,
+  global.DcMixOptions = { compare: compare, plans: plans, sized: sized, capture: capture, explain: explain, LIMITS: LIMITS, STRESS_FLOOR: STRESS_FLOOR,
     last: function () { return last; } };
 })(window);

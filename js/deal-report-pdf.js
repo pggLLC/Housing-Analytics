@@ -627,7 +627,7 @@
     return { pdf: pdf };
   }
   // ── Income mix comparison (members; js/components/dc-mix-options.js) ──────────
-  // One page compares the three mixes; then a page each on why the mix matters, its homes and capture; then how far
+  // One page sets out the tradeoff and compares the three mixes (most need, the need that pencils, best pro forma); then a page each on why the mix matters, its homes and capture; then how far
   // to trust the numbers. Every figure is the calculator's own result for that mix.
   function buildMixComparison(JsPDF, opts) {
     var c = opts.comparison, mixes = c.mixes;
@@ -645,6 +645,7 @@
     }
     w.para('Everything else (cost, credit price, rate, expenses, vacancy of ' + clean(c.vacancy || '?') + '%) is the deal as entered, the same for all three. A screening estimate, not underwriting or a market study.', 8, 'italic', [90, 90, 90], 0, 6);
     w.rule();
+    if (c.tradeoff) { w.heading('Serving the need against the pro forma', 2); w.para(clean(c.tradeoff), 9.5, 'normal', null, 0, 6); }
     w.heading('The three mixes side by side', 2);
     var head = [''].concat(mixes.map(function (x) { return x.name; }));
     var rows = [

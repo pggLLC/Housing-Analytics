@@ -100,7 +100,7 @@
 
   var MIXES = {
     key: 'mix-options', id: 'dc-member-mix-h', title: 'Compare income mixes',
-    what: 'The same deal with its homes set three ways (most need, balanced, workforce), and whether each one pencils.',
+    what: 'The same deal with its homes set three ways (most need, the most need that still pencils, and the best pro forma), and where serving the need stops paying its way.',
     gets: ['Capture by band and size, year-1 income, the mortgage, the gap and a vacancy stress for each mix', 'A page on why each mix matters, and a comparison PDF', 'One click to make a mix the deal above']
   };
 
