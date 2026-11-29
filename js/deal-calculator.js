@@ -6989,6 +6989,14 @@
       return r.json();
     }).then(function (data) {
       _amiGapData = data;
+      // A deal restored from a file or link may have picked its county before
+      // this arrived: give the gap panel and the concept recommendation their
+      // area need now, as picking the county by hand does.
+      var sel = document.getElementById('dc-county-select');
+      if (sel && sel.value) {
+        _renderAmiGapInfo(sel.value, _getActivePlaceGeoid(sel.value));
+        _runDealPredictor(sel.value);
+      }
     }).catch(function () {
       console.warn('[deal-calculator] AMI gap data unavailable');
       if (window.CohoToast) window.CohoToast.show('AMI gap data unavailable — some affordability context may be missing.', 'warn');
