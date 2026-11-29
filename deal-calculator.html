@@ -1332,5 +1332,79 @@
 <!-- The market test (workbook piece 7): the site's own renter count, then the panel in #dc-market-test-mount. -->
 <script src="js/market-analysis-scoring.js"></script>
 <script src="js/components/dc-market-test.js"></script>
+<!-- Phone folds (paul, 29 Nov 2026, "shorten the phone calculator"): at 600px and below, six context and reference
+     blocks start folded to a short preview with a "Show all" button. Nothing is removed and no figure,
+     formula or export changes: each block still renders at full width (so its charts draw), it is only clipped, and
+     printing, Export PDF and the PDF share button open every fold first. Desktop is unchanged. -->
+<style>
+  @media screen and (max-width: 600px) {
+    .dcpf-closed { max-height: 9.5rem; overflow: hidden; position: relative; }
+    .dcpf-closed::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4rem;
+      background: linear-gradient(to bottom, transparent, var(--bg, #fff)); pointer-events: none; }
+  }
+  .dcpf-btn { display: none; }
+  @media screen and (max-width: 600px) {
+    .dcpf-btn { display: block; width: 100%; min-height: 44px; margin: .5rem 0 1rem; padding: .6rem .9rem; font: inherit;
+      font-weight: 600; text-align: left; color: var(--text); background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; cursor: pointer; }
+    .dcpf-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  }
+  [hidden] + .dcpf-btn { display: none !important; }
+  @media print { .dcpf-closed { max-height: none !important; overflow: visible !important; } .dcpf-closed::after, .dcpf-btn { display: none !important; } }
+  .dc-print-mode .dcpf-closed { max-height: none !important; overflow: visible !important; }
+  .dc-print-mode .dcpf-closed::after, .dc-print-mode .dcpf-btn { display: none !important; }
+</style>
+<script>
+(function () {
+  'use strict';
+  if (!window.matchMedia || !window.matchMedia('(max-width: 600px)').matches) return;
+  // Context and reference only. The deal inputs, results, capital stack, deal checks, partnership split and the
+  // operating projection are never folded. Rent vs buy is a market-context side calculator, one tap away.
+  var TARGETS = [
+    ['#dc-funding-context-card', 'Jurisdiction funding context'],
+    ['#dcAboutAndContext', 'About this page and rent context'],
+    ['#rvbCalculator', 'Rent vs buy breakeven'],
+    ['section[aria-labelledby="tornadoHeading"]', 'Scenario sensitivity'],
+    ['#hosPanel', 'Housing Outcome Score'],
+    ['section[aria-labelledby="dcSoftFundingHeading"]', 'Soft-funding program reference']
+  ];
+  var folds = [];
+  function setOpen(f, open) {
+    f.el.classList.toggle('dcpf-closed', !open);
+    if (open) f.el.removeAttribute('inert'); else f.el.setAttribute('inert', '');
+    f.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    f.btn.textContent = (open ? 'Show less: ' : 'Show all: ') + f.label;
+  }
+  function openAll() { folds.forEach(function (f) { setOpen(f, true); }); }
+  function init() {
+    TARGETS.forEach(function (t, i) {
+      var el = document.querySelector(t[0]);
+      if (!el || el.dataset.dcpf) return;
+      el.dataset.dcpf = '1';
+      if (!el.id) el.id = 'dcpf-' + i;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dcpf-btn';
+      btn.setAttribute('aria-controls', el.id);
+      el.parentNode.insertBefore(btn, el.nextSibling);
+      var f = { el: el, btn: btn, label: t[1] };
+      btn.addEventListener('click', function () {
+        var opening = el.classList.contains('dcpf-closed');
+        setOpen(f, opening);
+        if (!opening) el.scrollIntoView({ block: 'nearest' });
+      });
+      folds.push(f);
+      setOpen(f, false);
+    });
+  }
+  // Exports and printing see the whole page, exactly as before.
+  window.addEventListener('beforeprint', openAll);
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('#dcExportBtn, #dc-share-pdf');
+    if (b) openAll();
+  }, true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+}());
+</script>
 </body>
 </html>
