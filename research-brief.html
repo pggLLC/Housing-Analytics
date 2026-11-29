@@ -434,7 +434,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
         });
         // data/audit/ is a working folder the public build does not serve (scripts/build-public-site.mjs
         // BLOCKED_PATHS), so a brief that points there gets no dead download link.
-        if (brief.related_data && !/^data\/audit\//.test(String(brief.related_data))) {
+        if (brief.related_data && !/^(?:\.?\/)*data\/audit(?:\/|$)/i.test(String(brief.related_data).trim())) {
           var related = section('brief-related', 'Related data');
           link(related, 'Download the data behind this brief (JSON)', brief.related_data);
         }
