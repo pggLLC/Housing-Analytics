@@ -24,9 +24,11 @@ const FRUITA = '0828745';
 const PDF_STUB = `
   window.__images = [];
   window.__saved = [];
+  window.__text = [];
   window.jspdf = { jsPDF: function () {
     var api = {
       internal: { pageSize: { getWidth: function () { return 612; }, getHeight: function () { return 792; } }, getNumberOfPages: function () { return 1; } },
+      text: function (t) { window.__text.push(Array.isArray(t) ? t.join(' ') : String(t)); return api; },
       addImage: function (d) { if (typeof d === 'string') window.__images.push(d); return api; },
       splitTextToSize: function (t) { return [String(t)]; },
       getTextWidth: function (t) { return String(t).length * 5; },
@@ -63,6 +65,13 @@ const PDF_STUB = `
     await page.waitForFunction(() => window.Chart && Object.values(window.Chart.instances || {}).length >= 5, null, { timeout: 30000, polling: 300 });
 
     const result = await page.evaluate(async () => {
+      // Whether js/glossary.js wraps a term in a card's source line depends on what was on screen when it swept,
+      // so wrap one here the way it does: the home value card's source, as in paul's Fruita PDF (29 Nov).
+      const src = document.getElementById('statHomeValueSrc');
+      if (src && !src.querySelector('.gl-tooltip-popup')) {
+        src.innerHTML = src.innerHTML.replace('ZHVI', '<abbr class="gl-tooltip-trigger" tabindex="0" aria-label="Zillow Home Value Index" data-glossary-term="ZHVI">ZHVI' +
+          '<span class="gl-tooltip-popup" aria-hidden="true"><strong>Zillow Home Value Index</strong>Zillow\'s estimate of the typical home value in an area.</span></abbr>');
+      }
       await window.__HNA_exportPdf();
       const out = [];
       for (const u of window.__images) {
@@ -82,7 +91,7 @@ const PDF_STUB = `
           im.src = u;
         }));
       }
-      return { saved: window.__saved, images: out };
+      return { saved: window.__saved, images: out, text: window.__text.join('\n') };
     });
 
     assert.equal(result.saved.length, 1, 'one PDF is written');
@@ -90,6 +99,13 @@ const PDF_STUB = `
     result.images.forEach((im, i) => {
       assert.ok(im.ink > 500, `chart ${i + 1} of ${result.images.length} is drawn, not blank (${im.w}x${im.h}, ${im.ink} painted samples)`);
     });
+    // Glossary pop-ups stay out of the file's text: the home value card's source once read
+    // "Zillow ZHVIZillow Home Value IndexZillow's estimate of the typical home value in an area." (29 Nov).
+    const leaks = await page.evaluate(() => Array.from(document.querySelectorAll('.gl-tooltip-popup'))
+      .map((n) => String(n.textContent || '').replace(/\s+/g, ' ').trim()).filter((t) => t.length > 25));
+    assert.ok(leaks.length > 0, 'the page has glossary pop-ups to check against');
+    for (const t of leaks) assert.ok(!result.text.replace(/\s+/g, ' ').includes(t), `the PDF text should not carry the glossary pop-up "${t.slice(0, 60)}"`);
+    console.log(`  ok  no glossary pop-up text (${leaks.length} checked) in the PDF`);
     console.log(`  ok  ${result.images.length} of ${result.images.length} PDF charts drawn with animation frames held back`);
   } finally {
     await browser.close();
