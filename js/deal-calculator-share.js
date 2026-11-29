@@ -743,7 +743,18 @@
     });
   }
 
-  // ── Public — Export PDF (html2canvas + jsPDF; print fallback) ─────────
+  // The report's second line: place, deal type and when it was made.
+  function _reportSubtitle() {
+    var parts = [];
+    var sel = document.getElementById('dc-county-select');
+    var county = sel && sel.selectedIndex > 0 && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
+    parts.push(county ? county : 'No county picked');
+    parts.push(_dealMode() === 'ownership' ? 'For-sale ownership deal' : 'Rental (LIHTC) deal');
+    parts.push('Made ' + new Date().toLocaleString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }));
+    return parts.join('  |  ');
+  }
+
+  // ── Public — Export PDF (deal report; page picture, then print, as fallbacks) ─────────
   async function exportPdf(filename) {
     var outFile = filename || 'deal-calculator-scenario.pdf';
     var btn = document.getElementById('dc-share-pdf');
@@ -751,7 +762,7 @@
     try {
       snapshot = buildSnapshot();
       if (btn) btn.disabled = true;
-      if (!window.html2canvas || !window.jspdf) {
+      if (!window.jspdf || (!window.DealReportPdf && !window.html2canvas)) {
         _showShareToast('PDF libs not loaded — using print dialog', 'warn');
         printReport(snapshot.reportMeta);
         return;
@@ -759,6 +770,29 @@
       _showShareToast('Generating PDF…', 'info');
       var jsPDF = window.jspdf.jsPDF;
       var node = document.querySelector('main') || document.body;
+      // The deal report: the page written out as text and real tables
+      // (js/deal-report-pdf.js). The page picture below is the fallback.
+      if (window.DealReportPdf) {
+        try {
+          var report = await window.DealReportPdf.build(jsPDF, {
+            root: node,
+            title: 'Deal Calculator report',
+            subtitle: _reportSubtitle(),
+            link: snapshot.url
+          });
+          if (snapshot.rentLimits && typeof report.setProperties === 'function') {
+            report.setProperties({ title: 'Deal Calculator report', subject: JSON.stringify({ rentLimits: snapshot.rentLimits, utilityAllowance: snapshot.utilityAllowance, rentSchedule: snapshot.rentSchedule }) });
+          }
+          appendReportPages(report, snapshot.reportMeta);
+          window.DealReportPdf.finish(report, 'COHO Analytics Deal Calculator report');
+          report.save(outFile);
+          _showShareToast('PDF downloaded ✓');
+          return;
+        } catch (reportErr) {
+          console.warn('[DealCalc] deal report PDF failed; making a page picture instead', reportErr);
+          if (!window.html2canvas) throw reportErr;
+        }
+      }
       var bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#ffffff';
       var rentLimits = snapshot.rentLimits;
       // Draw every chart now: a background tab holds back the animation frame
