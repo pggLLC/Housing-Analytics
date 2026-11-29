@@ -53,7 +53,11 @@
       var counts = local && local.byBand && local.byBand[b];
       if (!counts) { rows.push({ band: b, homes: homes, renters: null, share: null, sizes: [] }); return; }
       var offered = SIZES.filter(function (k) { return m[k] > 0; });
-      var renters = offered.reduce(function (t, k) { return t + (counts[k] || 0); }, 0);
+      // The band's renters for the sizes its homes come in, counted by the engine for just those sizes; the
+      // three-size split is only a fallback.
+      var renters = typeof local.poolFor === 'function' ? local.poolFor(b, offered)
+        : offered.reduce(function (t, k) { return t + (counts[k] || 0); }, 0);
+      if (renters == null) { rows.push({ band: b, homes: homes, renters: null, share: null, sizes: [] }); return; }
       var share = renters > 0 ? homes / renters : Infinity;
       rows.push({ band: b, homes: homes, renters: renters, share: share, sizes: offered.map(function (k) {
         return { size: k, homes: m[k], renters: counts[k] || 0, share: counts[k] > 0 ? m[k] / counts[k] : Infinity };
@@ -101,7 +105,10 @@
           : f.vac5 >= 1 ? ': the loan is still paid, with little to spare.' : ': rent no longer covers the loan payment.'));
     }
     var mx = m.capture && m.capture.max;
-    if (mx && num(mx.share) && Number.isFinite(mx.share)) {
+    // No renters who qualify is a measured lack of demand, not a missing count (Codex, HA #3073).
+    if (mx && mx.share === Infinity) {
+      risk.push('Lease-up: no renters in the area qualify for the ' + mx.band + '% AMI homes in the sizes offered, so the count gives no support for filling them.');
+    } else if (mx && num(mx.share) && Number.isFinite(mx.share)) {
       risk.push(mx.share <= GOOD ? 'Lease-up: the highest band needs ' + pct(mx.share) + ' of the renters who qualify for it, within the 10% starting rule.'
         : 'Lease-up: the ' + mx.band + '% band needs ' + pct(mx.share) + ' of the renters who qualify for it, over the 10% starting rule. Expect a slower lease-up and questions from CHFA\'s market analyst.');
     }
@@ -225,7 +232,7 @@
     var f = function (x, k, fmt) { return x.figures ? fmt(x.figures[k]) : 'not available'; };
     return [
       row('Homes at 30 / 50 / 60% AMI', function (x) { return BANDS.map(function (b) { return x.units[b] || 0; }).join(' / '); }),
-      row('Highest capture, by band', function (x) { var mx = x.capture.max; return mx && Number.isFinite(mx.share) ? pct(mx.share) + ' (' + mx.band + '%)' : 'not counted'; }),
+      row('Highest capture, by band', function (x) { var mx = x.capture.max; return mx && mx.share === Infinity ? 'No renters qualify (' + mx.band + '%)' : mx && Number.isFinite(mx.share) ? pct(mx.share) + ' (' + mx.band + '%)' : 'not counted'; }),
       row('Year-1 net operating income', function (x) { return f(x, 'noi', money); }),
       row('Mortgage it supports', function (x) { return f(x, 'mortgage', money); }),
       row('Funding gap', function (x) { return f(x, 'gap', money); }),

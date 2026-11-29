@@ -128,6 +128,18 @@ try {
   ok(page.tiers.join() === [30, 50, 60].map((b) => bal.units[b]).join(), `"Use this mix" sets the tiers (${page.tiers.join()})`);
   for (const k of ['noi', 'mortgage', 'gap', 'vac5']) ok(Math.abs(page[k] - bal.figures[k]) < 0.01, `need that pencils ${k}: the comparison (${bal.figures[k]}) is the calculator's own result (${page[k]})`);
 
+  // Codex, HA #3073: capture counts the renters for the sizes a band actually offers with the engine, not by adding
+  // up the three-size split; and no qualifying renters is a lease-up risk, not "not counted".
+  const capChk = await tab.evaluate(() => {
+    const M = window.DcMixOptions;
+    const local = { byBand: { 30: { '1br': 6, '2br': 6, '3br': 3 } }, poolFor: (b, sizes) => (sizes.join() === '1br' ? 10 : 15) };
+    const one = M.capture({ 30: { '1br': 1 } }, local).rows[0];
+    const none = M.explain({ units: { 30: 0, 50: 0, 60: 60 }, all: 60, capture: { max: { band: 60, share: Infinity } }, figures: { noi: 1, mortgage: 1, equity: 1, gap: 1, vac5: 1.1 } }).risk;
+    return { renters: one.renters, share: one.share, none };
+  });
+  ok(capChk.renters === 10 && capChk.share === 0.1, `capture uses the engine's count for the sizes offered (${capChk.renters}, ${capChk.share})`);
+  ok(/no renters in the area qualify/.test(capChk.none), 'no qualifying renters is named as a lease-up risk: ' + capChk.none);
+
   // Codex, HA #3073: an unknown gap is not "no gap".
   const words = await tab.evaluate(() => window.DcMixOptions.explain({ units: { 30: 6, 50: 12, 60: 42 }, all: 60, figures: { noi: 1, mortgage: 1, equity: 1, gap: null } }).pencils);
   ok(!/no gap/.test(words) && /could not be worked out/.test(words), 'an unknown gap is said to be unknown, not "no gap": ' + words);

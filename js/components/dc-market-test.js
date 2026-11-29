@@ -258,7 +258,9 @@
       if (cnt.unavailable) return { unavailable: cnt.unavailable };
       var out = {};
       bands.forEach(function (b) { out[b] = cnt.bySize[b] || {}; });
-      return { byBand: out, area: area.label, tracts: cnt.tracts };
+      // poolFor(band, sizes): the engine's own count for the sizes a mix actually offers (Codex, HA #3073: the
+      // three-size split does not add up to it when a size is left out).
+      return { byBand: out, area: area.label, tracts: cnt.tracts, poolFor: cnt.poolFor };
     });
   };
   function county() {

@@ -634,7 +634,7 @@
     var pdf = new JsPDF({ orientation: 'p', unit: 'pt', format: 'letter', compress: true });
     var w = new Writer(pdf);
     var f = function (x, k, fmt) { return x.figures ? fmt(x.figures[k]) : 'not available'; };
-    var cap = function (x) { var m = x.capture && x.capture.max; return m && num(m.share) && Number.isFinite(m.share) ? pct(m.share) + ' (' + m.band + '% AMI)' : 'not counted'; };
+    var cap = function (x) { var m = x.capture && x.capture.max; return m && m.share === Infinity ? 'No renters qualify (' + m.band + '% AMI)' : m && num(m.share) && Number.isFinite(m.share) ? pct(m.share) + ' (' + m.band + '% AMI)' : 'not counted'; };
     w.para('Income mix comparison', 18, 'bold', [12, 60, 45], 0, 2);
     w.para(clean((c.all || c.total) + ' rental homes in ' + (opts.place || 'the selected county') + ', ' + (c.kept ? c.total + ' of them ' : '') + 'set three ways at 30, 50 and 60% of area median income' + (c.kept ? ' (the other ' + c.kept + ' stay as entered)' : '') + '. Made ' +
       new Date().toLocaleString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) + '.'), 9.5, 'normal', [70, 70, 70], 0, 2);
