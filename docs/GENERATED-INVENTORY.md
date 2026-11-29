@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T01:56:09.082Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-29T02:46:38.128Z. Do not edit by hand.
 
 ---
 
@@ -2366,14 +2366,14 @@
 | `test/hna-gap-summary-sources.test.js` | 5.1 KB |
 | `test/hna-geography-provenance.test.js` | 6.2 KB |
 | `test/hna-home-value-absence.test.js` | 4.8 KB |
-| `test/hna-home-value-cascade.test.js` | 17.5 KB |
+| `test/hna-home-value-cascade.test.js` | 17.8 KB |
 | `test/hna-home-value-small-town.test.mjs` | 6.2 KB |
 | `test/hna-household-demand-place-scaling.test.js` | 7.7 KB |
 | `test/hna-household-type-missing.test.js` | 8.3 KB |
 | `test/hna-jurisdiction-normalization.test.js` | 6.1 KB |
 | `test/hna-labor-market-renderers.test.js` | 4.0 KB |
 | `test/hna-lehd-partial-flows.test.js` | 2.8 KB |
-| `test/hna-like-for-like-comparisons.test.js` | 8.8 KB |
+| `test/hna-like-for-like-comparisons.test.js` | 9.0 KB |
 | `test/hna-live-region-and-load-order.test.js` | 3.7 KB |
 | `test/hna-market-call.test.js` | 8.9 KB |
 | `test/hna-mode-share.test.js` | 3.6 KB |
@@ -2501,7 +2501,7 @@
 | `test/methods-spec-sources.test.mjs` | 6.3 KB |
 | `test/metric-semantics-wording.test.js` | 5.4 KB |
 | `test/metric-trust-map-metadata.test.js` | 1.6 KB |
-| `test/metric-truth-crosssurface.test.js` | 8.1 KB |
+| `test/metric-truth-crosssurface.test.js` | 8.2 KB |
 | `test/mi-supply-co-vs-national.test.js` | 3.9 KB |
 | `test/mix-check-recommenders.test.mjs` | 16.1 KB |
 | `test/mix-check.test.mjs` | 7.8 KB |
