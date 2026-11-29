@@ -169,6 +169,8 @@ try {
     return { pp: a.stressPp, t: a.tradeoff, zero: z.unavailable || '' };
   });
   ok(stressTxt.pp === 8 && /rises 8 points/.test(stressTxt.t) && !/rises 5 points/.test(stressTxt.t), 'an 8-point stress is named as 8 points: ' + stressTxt.t.slice(0, 200));
+  const badGap = await tab.evaluate(async () => { const e = document.getElementById('dc-mix-gap-per-home'), was = e.value; e.value = '-5'; const r = await window.DcMixOptions.compare(); e.value = was; return r.unavailable || ''; });
+  ok(/must be a number, 0 or more/.test(badGap), 'a negative gap limit is refused, not treated as no limit: ' + badGap);
   ok(/set to 0/.test(stressTxt.zero), 'a 0-point stress certifies nothing: ' + stressTxt.zero);
 
   // Codex, HA #3073: an unknown gap is not "no gap".

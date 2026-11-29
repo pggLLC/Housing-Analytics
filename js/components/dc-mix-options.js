@@ -226,6 +226,8 @@
     if (total <= 0) return Promise.resolve({ unavailable: 'Every home is in a band outside 30 to 60% AMI, so there is nothing to share out.' });
     var fips = DC.countyFips && DC.countyFips();
     if (!fips) return Promise.resolve({ unavailable: 'Pick a county first.' });
+    var gl = gapLimitFor(all);
+    if (!gl) return Promise.resolve({ unavailable: 'The gap money per home must be a number, 0 or more. Fix it, then compare again.' });
     PP = readPp();
     if (!num(PP) || PP <= 0) return Promise.resolve({ unavailable: 'The vacancy stress under the calculator\'s constants is ' + (num(PP) ? 'set to 0' : 'blank') + ', so whether a mix holds up if vacancy rises cannot be tested. Set it above 0 first.' });
     var need = DC.localNeed();
@@ -253,7 +255,7 @@
         return p;
       }
       var mixes = plans(total, need).map(work);
-      var spot = sweetSpot(total, mixes[0].units, local, DC, gapLimitFor(all));
+      var spot = sweetSpot(total, mixes[0].units, local, DC, gl);
       var unknown = spot && spot.unknown ? spot.unknown : null, none = spot && spot.none !== undefined ? spot : null;
       var found = !!(spot && !unknown && !none);
       if (found) mixes.splice(1, 0, work(spot));
