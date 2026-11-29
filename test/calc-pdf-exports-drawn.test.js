@@ -12,11 +12,9 @@
 // PDF buttons, records what goes into each file (jsPDF is a stand-in that keeps
 // every line of text and every picture) and then reads it back.
 //
-// Both buttons make the deal report (js/deal-report-pdf.js, 29 Nov 2026):
-//   - every page has text; every section heading and table column is there;
-//   - every figure the screen shows is in the report as text (3% slack for
-//     chart axis labels, which travel inside the chart picture);
-//   - each chart is a picture, drawn, not blank; the file stays small.
+// Both buttons make the deal report (js/deal-report-pdf.js, 29 Nov 2026): a short
+// written report checked against the calculator's own results (checkReport), with
+// "Pre-fill from local need" splitting the homes by bedroom size from local renters.
 // If the report cannot be built, each button falls back to a page picture PDF:
 //   - every page carries one image, and every image is painted, not blank;
 //   - the pages cover the whole capture, nothing cut or repeated;
@@ -83,36 +81,50 @@ async function inspect(page) {
   });
 }
 
-// Every figure the screen shows (money, percent) as it would be read off the page.
 const norm = (t) => String(t).replace(/[−–—]/g, '-').replace(/\s+/g, ' ');
+const money = (v) => '$' + Math.round(v).toLocaleString('en-US');
 
-// The deal report: real text, every table, charts as pictures, a small file.
-function checkReport(label, r, screen) {
+// The deal report (29 Nov 2026 rewrite): a short written report, then an appendix with every input.
+//   - the body names the deal's key figures exactly as the calculator shows them;
+//   - every home row is there: income limit, size, homes, rent;
+//   - the cash flow covers the hold period, year by year, and stops there;
+//   - no "0 (worked example)" or "[illustrative]" lines in the body: those belong to the appendix;
+//   - every page has text, the cover links back, pages are numbered, no pictures, a short file.
+function checkReport(label, r, want) {
   const text = norm(r.text.join('\n'));
-  assert.ok(r.pages.length >= 5, `${label}: the report has the whole calculator (got ${r.pages.length} pages)`);
+  const cut = text.indexOf('Appendix: sources, inputs and methods');
+  assert.ok(cut > 0, `${label}: the appendix with every input is there`);
+  const body = text.slice(0, cut);
   r.pageText.forEach((n, i) => assert.ok(n > 0, `${label}: page ${i + 1} has text, not blank`));
-  for (const h of screen.headings) assert.ok(text.includes(h), `${label}: section "${h}" is in the report`);
-  const lower = text.toLowerCase();
-  for (const t of screen.tableHeads) assert.ok(lower.includes(t.toLowerCase()), `${label}: table column "${t}" is in the report`);
-  for (const sl of screen.sliders) {
-    const at = text.indexOf(sl.name);
-    assert.ok(at !== -1 && text.slice(at, at + sl.name.length + 40).includes(sl.value), `${label}: slider "${sl.name}" is in the report with its setting ${sl.value}`);
+  for (const h of want.headings) assert.ok(body.includes(h), `${label}: section "${h}" is in the report`);
+  for (const [k, v] of Object.entries(want.figures)) assert.ok(body.includes(v), `${label}: ${k} ${v} is in the report as the calculator shows it`);
+  for (const row of want.rows) {
+    const line = [row.tier, row.size, String(row.units), money(row.rent)].join(' ');
+    assert.ok(body.includes(line), `${label}: home row "${line}" is in the report`);
   }
-  const missing = screen.figures.filter((f) => !text.includes(f));
-  assert.ok(screen.figures.length > 100, `${label}: the screen figures were read (${screen.figures.length})`);
-  assert.ok(missing.length <= Math.ceil(screen.figures.length * 0.03),
-    `${label}: every figure on screen is in the report as text (missing ${missing.length} of ${screen.figures.length}: ${missing.slice(0, 12).join(', ')})`);
-  const imgs = r.pages.flat();
-  assert.ok(imgs.length >= screen.charts, `${label}: each chart on screen is in the report (${imgs.length} pictures, ${screen.charts} charts)`);
-  imgs.forEach((im, i) => {
-    assert.ok(im.w > 0, `${label}: picture ${i + 1} opens`);
-    assert.ok(im.ink > 0.01, `${label}: picture ${i + 1} is drawn, not blank (${(im.ink * 100).toFixed(1)}% ink)`);
-  });
-  assert.ok(r.bytes < MAX_REPORT_BYTES, `${label}: pictures total ${(r.bytes / 1048576).toFixed(2)} MB, under ${MAX_REPORT_BYTES / 1048576} MB`);
+  for (let y = 1; y <= want.years; y++) assert.ok(new RegExp('(^|\\s)' + y + ' \\$').test(body), `${label}: cash flow year ${y} is in the report`);
+  assert.ok(!new RegExp('(^|\\s)' + (want.years + 1) + ' \\$[\\d,]+ \\$').test(body), `${label}: the cash flow stops at the hold period (${want.years} years)`);
+  assert.ok(!/\(worked example\)|\[illustrative\]|\[assumption\]/.test(body), `${label}: no input-by-input lines in the body`);
+  assert.equal(r.pages.flat().length, 0, `${label}: no page pictures`);
+  assert.ok(r.bytes < MAX_REPORT_BYTES, `${label}: under ${MAX_REPORT_BYTES / 1048576} MB`);
   assert.ok(/Open this deal in the Deal Calculator/.test(text), `${label}: the cover links back to the deal`);
   assert.ok(/Page 1 of \d+/.test(text), `${label}: pages are numbered`);
-  if (process.env.DEBUG_PDF) console.log('missing:', missing.join(' | '));
-  console.log(`  ok  ${label}: ${r.pages.length} pages of text, ${imgs.length} charts drawn, ${screen.figures.length - missing.length}/${screen.figures.length} screen figures, ${screen.sliders.length} slider settings, ${(r.bytes / 1048576).toFixed(2)} MB of pictures`);
+  assert.ok(r.pages.length <= 12, `${label}: a short report (${r.pages.length} pages with the appendix)`);
+  console.log(`  ok  ${label}: ${r.pages.length} pages, ${Object.keys(want.figures).length} key figures, ${want.rows.length} home rows, ${want.years}-year cash flow, appendix`);
+}
+
+// What the calculator shows: its own display text for each key figure, its home rows and its hold period.
+async function expected(page) {
+  return page.evaluate(() => {
+    const DC = window.__DealCalc, r = DC.getResult(), o = DC.getOutputRecords(r, 'rental');
+    const figures = {};
+    ['totalDevelopmentCost', 'annualCredits', 'creditEquity', 'firstMortgage', 'deferredDeveloperFee', 'fundingGap', 'dscr', 'breakEvenOccupancy', 'annualRents', 'stabilizedNoi']
+      .forEach((k) => { if (o[k] && o[k].display && !o[k].unavailableReason) figures[k] = o[k].display; });
+    const size = (b) => { const m = /^(\d)BR$/i.exec(b); return m ? m[1] + '-bedroom' : 'studio'; };
+    return { figures, years: r.projection.years,
+      rows: r.pricedRows.filter((x) => x.units > 0).map((x) => ({ tier: x.tier === 'market' ? 'Market rate' : x.tier + '% AMI', size: size(x.bedrooms), units: x.units, rent: x.contractRent })),
+      headings: ['The deal at a glance', 'Homes and rents', 'Sources and uses', 'Operating budget, year 1', 'Main assumptions'] };
+  });
 }
 
 // The screenshot PDF, kept as the fallback if the report cannot be built.
@@ -161,42 +173,43 @@ function checkScreenshot(label, r, expectPt) {
     await page.selectOption('#dc-county-select', county);
     await page.waitForTimeout(2500);
 
-    // Open the folded sections that hold sliders (stress test, waterfall), as a person checking them would.
-    await page.evaluate(() => document.querySelectorAll('main details').forEach((d) => { if (d.querySelector('input[type=range]')) d.open = true; }));
-    await page.waitForTimeout(800);
-    // What the screen shows, read the way the report cleans text for a PDF font.
-    const screen = await page.evaluate(() => {
-      const clean = window.DealReportPdf.clean;
-      const main = document.querySelector('main');
-      const seen = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[aria-hidden="true"]'); };
-      const headings = Array.from(main.querySelectorAll('h2')).filter(seen).map((h) => clean(h.innerText).replace(/\s+/g, ' ').trim()).filter((t) => t.length > 3);
-      const tableHeads = Array.from(new Set(Array.from(main.querySelectorAll('table')).filter(seen).flatMap((t) => t.rows[0] ? Array.from(t.rows[0].cells) : [])
-        .map((c) => clean(c.innerText).replace(/\s+/g, ' ').trim()).filter((t) => t.length > 1)));
-      const figures = Array.from(new Set((clean(main.innerText).replace(/[−]/g, '-').match(/-?\$-?[\d,]+(?:\.\d+)?[KMB]?|\b\d+(?:\.\d+)?%/g) || [])));
-      const charts = Array.from(main.querySelectorAll('canvas')).filter(seen).length
-        + Array.from(main.querySelectorAll('svg')).filter((v) => { const r = v.getBoundingClientRect(); return seen(v) && r.width >= 120 && r.height >= 60; }).length;
-      // Every visible slider, by its label as shown ("LIHTC equity price stress: $0.82/credit").
-      const sliders = Array.from(main.querySelectorAll('input[type=range]')).filter(seen).map((r) => {
-        const l = (r.labels && r.labels[0]) || r.closest('label');
-        const v = l && (l.querySelector('strong[id$="-label"]') || l.querySelector('strong'));
-        return l && v ? { name: clean(l.innerText).split(':')[0].replace(/\s+/g, ' ').trim(), value: clean(v.innerText).trim() } : null;
-      }).filter(Boolean);
-      return { headings, tableHeads, figures, charts, sliders };
-    });
-    assert.ok(screen.headings.length >= 3 && screen.tableHeads.length >= 10 && screen.charts >= 1 && screen.sliders.length >= 3, `the screen was read (${JSON.stringify({ h: screen.headings.length, t: screen.tableHeads.length, c: screen.charts, s: screen.sliders.length })})`);
+    const want = await expected(page);
+    assert.ok(Object.keys(want.figures).length >= 8 && want.rows.length >= 1, 'the calculator results were read');
 
     // "Export PDF" (results panel) and "Download PDF" (share bar) both make the deal report.
     await page.evaluate(() => { window.__pdfs.length = 0; });
     await page.click('#dcExportBtn');
     await page.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: +(process.env.PDF_TIMEOUT || 120000), polling: 500 });
-    checkReport('Export PDF', await inspect(page), screen);
+    checkReport('Export PDF', await inspect(page), want);
     await page.waitForFunction(() => !document.body.classList.contains('dc-print-mode'), null, { timeout: 5000, polling: 200 })
       .catch(() => assert.fail('Export PDF leaves the page in print layout'));
 
     await page.evaluate(() => { window.__pdfs.length = 0; });
     await page.click('#dc-share-pdf');
     await page.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: +(process.env.PDF_TIMEOUT || 120000), polling: 500 });
-    checkReport('Download PDF', await inspect(page), screen);
+    checkReport('Download PDF', await inspect(page), want);
+
+    // The worked example has every home at 2 bedrooms, and the report says that is the starting setting.
+    assert.ok(/starting setting, not a mix drawn from local need/.test(norm((await inspect(page)).text.join(' '))), 'a single default size is called out');
+    // "Pre-fill from local need" also splits each band by bedroom size from the local renter count (paul, 29 Nov 2026).
+    await page.click('#dc-ami-prefill');
+    await page.waitForFunction(() => /Bedroom sizes from local renters/.test(document.getElementById('dc-ami-prefill-meta').textContent), null, { timeout: 60000, polling: 300 });
+    await page.waitForTimeout(1500);
+    const mix = await page.evaluate(() => [30, 40, 50, 60].map((t) => {
+      const units = +document.getElementById('dc-units-' + t).value || 0;
+      const split = ['studio', '1br', '2br', '3br', '4br'].map((b) => +document.getElementById('dc-units-' + t + '-' + b).value || 0);
+      return { t, units, split, sum: split.reduce((a, b) => a + b, 0), prov: document.getElementById('dc-units-' + t + '-1br').getAttribute('data-provenance') };
+    }));
+    mix.forEach((m) => assert.equal(m.sum, m.units ? m.units : 0, `${m.t}% AMI: the bedroom split adds up to the band's ${m.units} homes`));
+    assert.ok(mix.some((m) => m.split.filter((n) => n > 0).length > 1), 'at least one band gets more than one size');
+    assert.ok(mix.filter((m) => m.units).every((m) => m.prov === 'data'), 'each split is marked with its source');
+    const mixed = await expected(page);
+    await page.evaluate(() => { window.__pdfs.length = 0; });
+    await page.click('#dc-share-pdf');
+    await page.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: +(process.env.PDF_TIMEOUT || 120000), polling: 500 });
+    const mixedR = await inspect(page);
+    checkReport('Download PDF, local bedroom mix', mixedR, mixed);
+    assert.ok(!/starting setting/.test(norm(mixedR.text.join(' '))), 'no default-size note once a local mix is set');
 
     // If the report cannot be built, both buttons still give a whole, drawn screenshot PDF.
     // Record, at the moment each PDF captures the page, whether every chart on it is drawn.
@@ -252,7 +265,7 @@ function checkScreenshot(label, r, expectPt) {
     await page.click('#dc-share-pdf');
     await page.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: +(process.env.PDF_TIMEOUT || 120000), polling: 500 });
     const phone = await inspect(page);
-    assert.ok(phone.pages.length >= 5 && phone.pages.length < 60, `report on a phone: a sensible page count (${phone.pages.length})`);
+    assert.ok(phone.pages.length >= 3 && phone.pages.length <= 12, `report on a phone: a sensible page count (${phone.pages.length})`);
     phone.pageText.forEach((n, i) => assert.ok(n > 0, `report on a phone: page ${i + 1} has text`));
     phone.pages.flat().forEach((im, i) => assert.ok(im.ink > 0.01, `report on a phone: picture ${i + 1} is drawn`));
     console.log(`  ok  on a phone (${phoneTall} px tall): fallback ${'drawn'}, report ${phone.pages.length} pages of text`);

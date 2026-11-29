@@ -745,6 +745,12 @@
     });
   }
 
+  // The place as a reader says it: the county's name without the HUD area suffix.
+  function _reportPlace() {
+    var sel = document.getElementById('dc-county-select');
+    var t = sel && sel.selectedIndex > 0 && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
+    return t ? t.split(/\s+[-–—]\s+/)[0] : 'the selected county';
+  }
   // The report's second line: place, deal type and when it was made.
   function _reportSubtitle() {
     var parts = [];
@@ -777,15 +783,16 @@
       if (window.DealReportPdf) {
         try {
           var report = (await window.DealReportPdf.build(jsPDF, {
-            root: node,
             title: 'Deal Calculator report',
             subtitle: _reportSubtitle(),
-            link: snapshot.url
+            place: _reportPlace(),
+            link: snapshot.url,
+            snapshot: snapshot,
+            sections: reportSections(snapshot.reportMeta)
           })).pdf;
           if (snapshot.rentLimits && typeof report.setProperties === 'function') {
             report.setProperties({ title: 'Deal Calculator report', subject: JSON.stringify({ rentLimits: snapshot.rentLimits, utilityAllowance: snapshot.utilityAllowance, rentSchedule: snapshot.rentSchedule }) });
           }
-          appendReportPages(report, snapshot.reportMeta, window.DealReportPdf.FOOTER_SPACE);
           window.DealReportPdf.finish(report, 'COHO Analytics Deal Calculator report');
           report.save(outFile);
           _showShareToast('PDF downloaded ✓');

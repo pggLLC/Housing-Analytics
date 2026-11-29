@@ -98,7 +98,8 @@ function mockPdf(p, onCapture) {
   p.w.jspdf={jsPDF:pdf.jsPDF};
   return pdf;
 }
-const compact=value=>String(value).replace(/\s/g,'').replace(/[‐‑‒–—−]/g,'-').replace(/≤/g,'<=').replace(/≥/g,'>=');
+// Thousands separators are presentation: the report writes 20000000 as 20,000,000.
+const compact=value=>String(value).replace(/\s/g,'').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/[‐‑‒–—−]/g,'-').replace(/≤/g,'<=').replace(/≥/g,'>=');
 function textAgreement(content,report) {
   const contains=value=>assert(compact(content).includes(compact(value)),'export omits '+value);
   for(const source of report.sources) {

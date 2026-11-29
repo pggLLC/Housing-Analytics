@@ -1,26 +1,22 @@
 /**
- * Deal Calculator report PDF: the calculator as a document, not a picture.
+ * Deal Calculator report PDF: a short written report of the deal, not a
+ * printout of the page.
  *
- * Why (QA/QC, 29 Nov 2026): both calculator PDFs were screenshots of the
- * page cut into letter-size strips. Wide tables were cut off at the right
- * edge, lines were split across pages, the text could not be searched or
- * copied, and the file ran to 7-11 MB (486 MB before HA #3068).
+ * Why (29 Nov 2026): the calculator PDFs were screenshots cut into page strips
+ * (blank on phones, 7-11 MB). A first text version printed every label and
+ * help line on the page, which read as machine output (paul, 29 Nov). This
+ * writes what a reader needs, in this order:
+ *   - the deal at a glance: one plain paragraph and the key figures;
+ *   - rental: homes and rents by income limit and size, sources and uses, the
+ *     year-1 operating budget, the cash flow and the main assumptions;
+ *   - for-sale: what a buyer can pay, the cost, how the gap might be paid and
+ *     the resale rules compared;
+ *   - an appendix with every input and its source, word for word from the
+ *     deal file's report record.
+ * Blank and zero lines are left out. It computes nothing new: figures are the
+ * calculator's own results, and the page's own display text where it has one.
  *
- * What this does: it reads what the page shows, in page order, and writes
- * it to the PDF as text:
- *   - headings, paragraphs and list items as wrapped text;
- *   - every visible table as a real table that wraps its cells, fits the page
- *     width, and repeats its header row on each new page;
- *   - each input as "label: value", grouped into two-column lists;
- *   - closed sections as their one-line summary (as on screen);
- *   - charts as images, drawn first so none can come out blank.
- *
- * It computes nothing. Every figure is the text the calculator put on the
- * page, so the report cannot disagree with the screen. Anything hidden on
- * screen is left out, as the screenshot left it out.
- *
- * window.DealReportPdf.build(jsPDF, { root, title, subtitle, link }) -> Promise<{ pdf }>
- * The caller adds any closing pages and saves the file.
+ * window.DealReportPdf.build(jsPDF, { title, subtitle, link, place, snapshot, sections }) -> Promise<{ pdf }>
  */
 (function (global) {
   'use strict';
@@ -30,7 +26,6 @@
   var BODY_PT = 9;
   var LINE = 1.32;
 
-  // Standard PDF fonts (WinAnsi) do not carry these characters.
   var GLYPHS = [
     [/[‐-―−]/g, '-'], [/[‘’‛′]/g, "'"], [/[“”″]/g, '"'],
     [/…/g, '...'], [/[•▪●◦]/g, '-'], [/≤/g, '<='], [/≥/g, '>='],
@@ -47,227 +42,6 @@
     return t.replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim();
   }
   function oneLine(s) { return clean(s).replace(/\s*\n\s*/g, ' ').trim(); }
-  // A table cell keeps its own line breaks (a figure under its label).
-  function cellLines(s) { return clean(s).split(/\n+/).map(function (l) { return l.replace(/\s+/g, ' ').trim(); }).filter(Boolean).join('\n'); }
-  // Read text as written: a style that shows it in capitals is undone first,
-  // so a long note in a heading cell does not print in shouting capitals.
-  function caseText(el) {
-    if (global.getComputedStyle(el).textTransform === 'none') return el.innerText;
-    var prev = el.style.getPropertyValue('text-transform'), prio = el.style.getPropertyPriority('text-transform');
-    el.style.setProperty('text-transform', 'none', 'important');
-    try { return el.innerText; } finally { el.style.setProperty('text-transform', prev, prio); if (!prev) el.style.removeProperty('text-transform'); }
-  }
-
-  // ── Reading the page ─────────────────────────────────────────────────
-  function shown(el) {
-    if (!el || el.nodeType !== 1) return false;
-    if (el.hidden || el.getAttribute('aria-hidden') === 'true') return false;
-    var cs = global.getComputedStyle(el);
-    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.visibility === 'collapse') return false;
-    if (cs.position === 'absolute' || cs.position === 'fixed') {
-      // Visually hidden helper text (sr-only) and pop-ups.
-      var r = el.getBoundingClientRect();
-      if (r.width <= 2 || r.height <= 2) return false;
-      if (/tooltip|popup|popover/i.test(el.className && el.className.baseVal == null ? el.className : '')) return false;
-    }
-    var rect = el.getBoundingClientRect();
-    return rect.width > 0 || rect.height > 0 || el.tagName === 'DETAILS';
-  }
-  var SKIP = /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|BUTTON|NAV|DIALOG|IFRAME|OBJECT|EMBED|VIDEO|AUDIO|LINK|META)$/;
-  var CONTROL = /^(INPUT|SELECT|TEXTAREA)$/;
-  var HEADING = /^H[1-6]$/;
-  var BLOCKISH = /^(DIV|SECTION|ARTICLE|ASIDE|HEADER|FOOTER|MAIN|P|UL|OL|LI|DL|DT|DD|FORM|FIELDSET|LEGEND|FIGURE|FIGCAPTION|BLOCKQUOTE|PRE|H[1-6]|TABLE|DETAILS|SUMMARY|LABEL|HR|CANVAS|SVG)$/;
-
-  function controlValue(el) {
-    var tag = el.tagName;
-    var type = (el.getAttribute('type') || '').toLowerCase();
-    if (tag === 'INPUT' && /^(hidden|button|submit|reset|file|image|range|search)$/.test(type)) return null;
-    if (tag === 'SELECT') {
-      var o = el.options[el.selectedIndex];
-      return o ? oneLine(o.text) : '';
-    }
-    if (type === 'checkbox' || type === 'radio') return el.checked ? 'Yes' : 'No';
-    var v = el.value != null && el.value !== '' ? el.value : (el.getAttribute('placeholder') ? '(blank: ' + el.getAttribute('placeholder') + ')' : '(blank)');
-    // Group the digits of a large plain number, as the results show them ("20,000,000").
-    if (type === 'number' && /^-?\d{5,}(\.\d+)?$/.test(String(v)) && !/zip|fips|year|geoid/i.test(el.id + ' ' + (el.name || ''))) {
-      var parts = String(v).split('.');
-      v = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (parts[1] ? '.' + parts[1] : '');
-    }
-    return oneLine(v);
-  }
-  // Visible words inside a label, without its controls, buttons or pop-ups.
-  function ownText(node) {
-    var out = '';
-    Array.prototype.forEach.call(node.childNodes, function (n) {
-      if (n.nodeType === 3) { out += n.nodeValue; return; }
-      if (n.nodeType !== 1 || SKIP.test(n.tagName) || CONTROL.test(n.tagName)) return;
-      if (!shown(n) || /gl-tooltip-popup|sr-only|visually-hidden/.test(String(n.className))) return;
-      out += ' ' + ownText(n) + ' ';
-    });
-    return out;
-  }
-  function controlLabel(el) {
-    var lab = null;
-    if (el.labels && el.labels.length) lab = el.labels[0];
-    if (!lab) lab = el.closest('label');
-    var text = lab ? oneLine(ownText(lab)) : '';
-    // The control's own name is often the fuller one ("1br units at 20% AMI" beside "1br units").
-    var aria = oneLine(el.getAttribute('aria-label') || '');
-    if (aria && (!text || (aria.length > text.length && aria.toLowerCase().indexOf(text.toLowerCase()) !== -1))) text = aria;
-    if (!text) text = oneLine(el.getAttribute('title') || '');
-    if (!text) {
-      var lb = el.getAttribute('aria-labelledby');
-      if (lb) text = oneLine(lb.split(/\s+/).map(function (i) { var n = el.ownerDocument.getElementById(i); return n ? n.textContent : ''; }).join(' '));
-    }
-    return text.replace(/[:\s]+$/, '');
-  }
-  // Where the value came from, as the badge beside the control says ("Worked example", "CHFA LIHTC").
-  function provenanceNote(el) {
-    var b = el.id ? el.ownerDocument.getElementById(el.id + '-prov') : null;
-    if (!b || !shown(b)) return '';
-    return oneLine(b.innerText);
-  }
-
-  // Whether the element holds something the walk must handle on its own.
-  function holdsStructure(el) {
-    return !!el.querySelector('h1,h2,h3,h4,h5,h6,table,canvas,svg,input,select,textarea,details,ul,ol,p,section,article,hr,dl,figure,blockquote,pre,div');
-  }
-  function tableRows(table) {
-    var rows = [];
-    var headRows = 0;
-    Array.prototype.forEach.call(table.rows, function (tr) {
-      if (!shown(tr)) return;
-      var cells = [];
-      var header = tr.parentNode && tr.parentNode.tagName === 'THEAD';
-      Array.prototype.forEach.call(tr.cells, function (td) {
-        if (!shown(td) && td.getBoundingClientRect().width === 0) return;
-        var own = header ? td.innerText : caseText(td);
-        var txt = td.querySelector('input,select,textarea')
-          ? oneLine(Array.prototype.map.call(td.querySelectorAll('input,select,textarea'), controlValue).filter(function (v) { return v != null; }).join(' ') + ' ' + own)
-          : cellLines(own);
-        var span = Math.max(1, td.colSpan || 1);
-        // A row label is bold; a long note in that place reads as plain text.
-        var bold = td.tagName === 'TH' && (header || txt.length <= 80);
-        cells.push({ text: txt, span: span, head: bold, lead: !bold && td.tagName === 'TH' ? txt.split('\n')[0] : null });
-      });
-      if (!cells.length) return;
-      if (header && rows.length === headRows) headRows++;
-      rows.push(cells);
-    });
-    if (!headRows && rows.length > 1 && rows[0].every(function (c) { return c.head; })) headRows = 1;
-    return { rows: rows, headRows: headRows };
-  }
-
-  function read(root, svgImages) {
-    var blocks = [];
-    var pairs = null;
-    function flushPairs() { if (pairs && pairs.length) blocks.push({ t: 'kv', pairs: pairs }); pairs = null; }
-    function text(t, opts) {
-      var s = clean(t);
-      if (!s) return;
-      flushPairs();
-      var last = blocks[blocks.length - 1];
-      // Labels that sit beside a control already printed as "label: value".
-      if (last && last.t === 'p' && last.text === s) return;
-      blocks.push(Object.assign({ t: 'p', text: s }, opts || {}));
-    }
-    function visit(el) {
-      if (el.nodeType === 3) { text(el.nodeValue); return; }
-      if (el.nodeType !== 1 || SKIP.test(el.tagName)) return;
-      if (el.tagName === 'svg' || el.tagName === 'SVG') {
-        // A chart drawn in SVG goes in as a picture; icons are left out.
-        var png = svgImages && svgImages.get(el);
-        if (png) { flushPairs(); blocks.push({ t: 'img', data: png.data, w: png.w, h: png.h, label: el.getAttribute('aria-label') || '' }); }
-        return;
-      }
-      if (!shown(el)) return;
-      if (el.classList && (el.classList.contains('gl-tooltip-popup') || el.classList.contains('sr-only') || el.classList.contains('visually-hidden'))) return;
-      var tag = el.tagName.toUpperCase();
-      if (HEADING.test(tag)) {
-        flushPairs();
-        var h = oneLine(el.innerText);
-        if (h) blocks.push({ t: 'h', level: Math.min(4, +tag.charAt(1)), text: h });
-        return;
-      }
-      if (tag === 'TABLE') {
-        flushPairs();
-        var cap = el.caption ? oneLine(el.caption.innerText) : '';
-        if (cap) blocks.push({ t: 'p', text: cap, bold: true });
-        var tr = tableRows(el);
-        if (tr.rows.length) blocks.push({ t: 'table', rows: tr.rows, headRows: tr.headRows });
-        return;
-      }
-      if (tag === 'CANVAS') {
-        flushPairs();
-        var r = el.getBoundingClientRect();
-        try {
-          if (el.width > 0 && el.height > 0) blocks.push({ t: 'img', data: el.toDataURL('image/png'), w: r.width, h: r.height, label: el.getAttribute('aria-label') || '' });
-        } catch (_) { /* a tainted canvas is left out */ }
-        return;
-      }
-      if (CONTROL.test(tag)) {
-        if (tag === 'INPUT' && (el.getAttribute('type') || '').toLowerCase() === 'range') {
-          // A slider: its label shows the setting as the page formats it
-          // (label text plus its live value); print that line.
-          var rl = (el.labels && el.labels[0]) || el.closest('label');
-          var rt = rl ? oneLine(ownText(rl)).replace(/\s+([/%])/g, '$1') : '';
-          if (rt && /\d/.test(rt)) { flushPairs(); text(rt); }
-          else { if (!pairs) pairs = []; pairs.push([rt || controlLabel(el) || 'Setting', oneLine(String(el.value))]); }
-          return;
-        }
-        var v = controlValue(el);
-        if (v == null) return;
-        var l = controlLabel(el);
-        var note = provenanceNote(el);
-        if (!pairs) pairs = [];
-        pairs.push([l || 'Value', note ? v + ' (' + note.toLowerCase() + ')' : v]);
-        return;
-      }
-      if (tag === 'LABEL') {
-        // A label is printed with its control. Its other text, if any, follows.
-        Array.prototype.forEach.call(el.childNodes, function (n) {
-          if (n.nodeType === 1 && (CONTROL.test(n.tagName) || n.querySelector && n.querySelector('input,select,textarea'))) visit(n);
-        });
-        if (!el.querySelector('input,select,textarea') && !el.htmlFor) text(el.innerText);
-        return;
-      }
-      if (tag === 'DETAILS') {
-        var sum = el.querySelector(':scope > summary');
-        if (sum) { flushPairs(); var st = oneLine(sum.innerText); if (st) blocks.push({ t: 'p', text: st, bold: true, summary: !el.open }); }
-        if (!el.open) return;
-        Array.prototype.forEach.call(el.childNodes, function (n) { if (n !== sum) visit(n); });
-        return;
-      }
-      if (tag === 'HR') { flushPairs(); blocks.push({ t: 'rule' }); return; }
-      if (tag === 'LI') {
-        if (!holdsStructure(el)) { text(el.innerText, { bullet: true }); return; }
-      }
-      if (!holdsStructure(el) && !el.querySelector('label')) {
-        // A leaf block: its text as the page lays it out.
-        var block = BLOCKISH.test(tag) || global.getComputedStyle(el).display !== 'inline';
-        if (block) { text(el.innerText, tag === 'SMALL' || /muted|note|caption|hint/i.test(String(el.className)) ? { small: true } : null); return; }
-      }
-      // Mixed content: inline runs of text between child blocks are paragraphs.
-      var run = '';
-      function flushRun() { if (oneLine(run)) text(run); run = ''; }
-      Array.prototype.forEach.call(el.childNodes, function (n) {
-        if (n.nodeType === 3) { run += n.nodeValue; return; }
-        if (n.nodeType !== 1 || SKIP.test(n.tagName)) return;
-        var nt = n.tagName.toUpperCase();
-        var inline = !BLOCKISH.test(nt) && !CONTROL.test(nt) && nt !== 'CANVAS' && typeof n.innerText === 'string'
-          && shown(n) && global.getComputedStyle(n).display.indexOf('inline') === 0 && !holdsStructure(n);
-        if (inline) { run += n.innerText; return; }
-        flushRun();
-        visit(n);
-      });
-      flushRun();
-    }
-    visit(root);
-    flushPairs();
-    return blocks;
-  }
-
-  // ── Writing the PDF ──────────────────────────────────────────────────
   function Writer(pdf) {
     this.pdf = pdf;
     this.W = pdf.internal.pageSize.getWidth();
@@ -397,7 +171,7 @@
           ls = lead.concat(rest ? pdf.splitTextToSize(rest, Math.max(4, w - pad * 2)) : []);
           leadN = lead.length;
         }
-        lines.push({ x: col, w: w, ls: ls, head: c.head || bold, leadN: leadN });
+        lines.push({ x: col, w: w, ls: ls, head: c.head || bold, strong: c.strong, leadN: leadN });
         h = Math.max(h, ls.length);
         col += c.span;
       });
@@ -408,7 +182,7 @@
       if (shade) { pdf.setFillColor(236, 242, 239); pdf.rect(self.x, self.y, self.width, L.h, 'F'); }
       var cx = self.x;
       L.cells.forEach(function (c) {
-        self.font(size, c.head ? 'bold' : 'normal');
+        self.font(size, c.head || c.strong ? 'bold' : 'normal');
         var numeric = /^[-+($]*[\d.,]+[%x)]?(\/\w+)?$|^\$[\d.,]+[KMB]?$/.test((c.ls[0] || '').trim());
         c.ls.forEach(function (ln, j) {
           if (c.leadN) self.font(size, j < c.leadN ? 'bold' : 'normal');
@@ -455,115 +229,360 @@
     }
   }
 
-  // Draw every Chart.js chart in root now, at its current size: a browser
-  // holds back the animation frame Chart.js waits for in a background tab.
-  function settleCharts(root) {
-    var C = global.Chart;
-    if (!C || !C.instances) return;
-    Object.keys(C.instances).forEach(function (k) {
-      var ch = C.instances[k];
-      if (!ch || !ch.canvas || !root.contains(ch.canvas)) return;
-      try { ch.stop(); ch.resize(); ch.update('none'); } catch (_) { /* keep going */ }
-    });
+  // ── Formatting ───────────────────────────────────────────────────────
+  function num(v) { return typeof v === 'number' && isFinite(v); }
+  function money(v) {
+    if (!num(v)) return 'not available';
+    var r = Math.round(v);
+    return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('en-US');
   }
-
-  // SVG charts as PNG. The page styles SVG through CSS variables, which a
-  // standalone SVG image cannot see, so each part carries its computed style.
-  var SVG_STYLE = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-opacity', 'opacity',
-    'font-size', 'font-family', 'font-weight', 'text-anchor', 'dominant-baseline', 'visibility', 'display'];
-  function svgToPng(svg) {
-    var r = svg.getBoundingClientRect();
-    var clone = svg.cloneNode(true);
-    var src = [svg].concat(Array.prototype.slice.call(svg.querySelectorAll('*')));
-    var dst = [clone].concat(Array.prototype.slice.call(clone.querySelectorAll('*')));
-    src.forEach(function (n, i) {
-      var cs = global.getComputedStyle(n), d = dst[i];
-      if (!d || !d.setAttribute) return;
-      var style = SVG_STYLE.map(function (k) { var v = cs.getPropertyValue(k); return v ? k + ':' + v : ''; }).filter(Boolean).join(';');
-      d.setAttribute('style', style);
-    });
-    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-    clone.setAttribute('width', r.width);
-    clone.setAttribute('height', r.height);
-    var xml = new XMLSerializer().serializeToString(clone);
-    var url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
-    return new Promise(function (resolve) {
-      var img = new Image();
-      var done = false;
-      var timer = setTimeout(function () { if (!done) { done = true; resolve(null); } }, 3000);
-      img.onload = function () {
-        if (done) return; done = true; clearTimeout(timer);
-        try {
-          var c = document.createElement('canvas'), k = 2;
-          c.width = Math.round(r.width * k); c.height = Math.round(r.height * k);
-          var x = c.getContext('2d');
-          x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height);
-          x.drawImage(img, 0, 0, c.width, c.height);
-          resolve({ data: c.toDataURL('image/png'), w: r.width, h: r.height });
-        } catch (_) { resolve(null); }
-      };
-      img.onerror = function () { if (!done) { done = true; clearTimeout(timer); resolve(null); } };
-      img.src = url;
-    });
+  function count(v) { return num(v) ? Math.round(v).toLocaleString('en-US') : 'not available'; }
+  function pct(v, d) { return num(v) ? (v * 100).toFixed(d == null ? 1 : d).replace(/\.0+$/, '') + '%' : 'not available'; }
+  function times(v) { return num(v) ? v.toFixed(2) + 'x' : 'not available'; }
+  // The text the page shows for an output (its own rounding), else "not available" with the page's reason.
+  function shown(outputs, key) {
+    var o = outputs && outputs[key];
+    if (!o) return 'not available';
+    if (o.unavailableReason) return 'not available';
+    if (o.display != null && o.display !== '') return clean(o.display);
+    return 'not available';
   }
-  function chartSvgs(root) {
-    return Array.prototype.filter.call(root.querySelectorAll('svg'), function (svg) {
-      var r = svg.getBoundingClientRect();
-      if (r.width < 120 || r.height < 60) return false;
-      for (var n = svg; n && n !== root; n = n.parentElement) { if (!shown(n)) return false; }
-      return true;
+  function T(head, rows, opts) {
+    var out = { headRows: head ? 1 : 0, rows: [] };
+    if (head) out.rows.push(head.map(function (h) { return { text: clean(h), span: 1, head: true }; }));
+    rows.forEach(function (r) {
+      out.rows.push(r.map(function (c, i) {
+        return { text: clean(c), span: 1, head: !!(opts && opts.boldRows && opts.boldRows.indexOf(r) !== -1) || (opts && opts.firstBold && i === 0 && false) };
+      }));
     });
-  }
-
-  // Label lines followed by their figure ("Funding gap" then "$2,551,754")
-  // become "label: value" pairs, as the result cards show them side by side.
-  var FIGURE = /^(?:[-+]?\(?\$?-?[\d,]+(?:\.\d+)?\)?\s*(?:%|x|[KMB]|per unit|\/mo|\/yr|years?)?|Year \d+|Not entered|Yes|No)$/i;
-  function labelLike(t) { return t.length <= 70 && !/[.:!?]$/.test(t) && !FIGURE.test(t); }
-  function pairFigures(blocks) {
-    var out = [];
-    function addPairs(pairs) {
-      var last = out[out.length - 1];
-      if (last && last.t === 'kv') last.pairs = last.pairs.concat(pairs);
-      else out.push({ t: 'kv', pairs: pairs });
-    }
-    for (var i = 0; i < blocks.length; i++) {
-      var b = blocks[i], nx = blocks[i + 1];
-      // One block of alternating label and figure lines (a result card).
-      if (b.t === 'p' && !b.bullet && !b.bold && b.text.indexOf('\n') !== -1) {
-        var lines = b.text.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
-        var ok = lines.length >= 2 && lines.length % 2 === 0 && lines.every(function (ln, k) { return k % 2 ? FIGURE.test(ln) : labelLike(ln); });
-        if (ok) {
-          var pr = [];
-          for (var k = 0; k < lines.length; k += 2) pr.push([lines[k], lines[k + 1]]);
-          addPairs(pr);
-          continue;
-        }
-      }
-      var isLabel = b.t === 'p' && !b.bullet && !b.bold && b.text.length <= 70 && !/[.:!?]$/.test(b.text) && !FIGURE.test(b.text);
-      if (isLabel && nx && nx.t === 'p' && FIGURE.test(nx.text)) {
-        addPairs([[b.text, nx.text]]);
-        i++;
-        continue;
-      }
-      out.push(b);
-    }
     return out;
+  }
+  function plural(n, one, many) { return n === 1 ? one : many; }
+  function bedroomWord(b) {
+    var m = /^(\d)BR$/i.exec(b || '');
+    if (m) return m[1] + '-bedroom';
+    return /studio|0br/i.test(b || '') ? 'studio' : String(b || '');
+  }
+  function tierWord(t) { return t === 'market' ? 'Market rate' : t + '% AMI'; }
+
+  // ── Rental (LIHTC) report ────────────────────────────────────────────
+  function rentalBody(w, s) {
+    var r = s.result, o = s.outputs, pf = s.snapshot.permanentFinancing || null;
+    var units = r.units, tdc = r.tdc;
+    var credit = r.creditType === 4 || r.creditType === '4' ? '4% credits with tax-exempt bonds' : '9% competitive credits';
+
+    w.heading('The deal at a glance', 2);
+    var lead = count(units) + ' rental ' + plural(units, 'home', 'homes') + ' in ' + s.place + ', financed with ' + credit + '. ';
+    if (num(r.fundingGap) && r.fundingGap > 0.5) {
+      var covered = pf && pf.totals ? money(pf.totals.totalSources) : null;
+      lead += (covered ? 'Credit equity, the first mortgage and the other sources cover ' + covered + ' of the ' + shown(o, 'totalDevelopmentCost') + ' cost, leaving a funding gap of ' :
+        'After every source there is a funding gap of ') + shown(o, 'fundingGap') +
+        (num(r.gapPct) ? ' (' + pct(r.gapPct) + ' of cost).' : '.');
+    } else if (num(r.fundingGap)) {
+      lead += 'The sources cover the full ' + shown(o, 'totalDevelopmentCost') + ' cost, with no funding gap.';
+    } else {
+      lead += 'The funding gap is not available: ' + shown(o, 'fundingGap') + '.';
+    }
+    w.para(clean(lead), 10, 'normal', null, 0, 6);
+    w.kv([
+      ['Total development cost', shown(o, 'totalDevelopmentCost')],
+      ['Homes', count(units)],
+      ['Cost per home', num(tdc) && units > 0 ? money(tdc / units) : 'not available'],
+      ['Credit type', r.creditType == 4 ? '4% with bonds' : '9% competitive'],
+      ['Annual federal credit', shown(o, 'annualCredits')],
+      ['Credit equity', shown(o, 'creditEquity')],
+      ['First mortgage', shown(o, 'firstMortgage')],
+      ['Deferred developer fee', shown(o, 'deferredDeveloperFee')],
+      ['Funding gap', shown(o, 'fundingGap')],
+      ['Debt coverage, year 1', shown(o, 'dscr')],
+      ['Break-even occupancy', shown(o, 'breakEvenOccupancy')],
+      ['Net proceeds at sale, year ' + ((r.exit && r.exit.holdYears) || 15), shown(o, 'netExitProceeds')]
+    ].map(function (p) { return [clean(p[0]), clean(p[1])]; }));
+
+    // Homes and rents.
+    w.heading('Homes and rents', 2);
+    var rows = (r.pricedRows || []).filter(function (x) { return x && x.units > 0; });
+    if (rows.length) {
+      var totalHomes = 0, totalRent = 0;
+      var body = rows.map(function (x) {
+        var yr = num(x.contractRent) ? x.contractRent * 12 * x.units : null;
+        totalHomes += x.units; if (yr != null) totalRent += yr;
+        return [tierWord(x.tier), bedroomWord(x.bedrooms), count(x.units), money(x.contractRent), money(yr)];
+      });
+      var totalRow = ['Total', '', count(totalHomes), '', shown(o, 'annualRents')];
+      var tb = T(['Income limit', 'Size', 'Homes', 'Rent a month', 'Rent a year'], body.concat([totalRow]));
+      tb.rows[tb.rows.length - 1].forEach(function (c) { c.strong = true; });
+      w.table(tb);
+      var sizes = {}; rows.forEach(function (x) { sizes[x.bedrooms] = true; });
+      var sizeList = Object.keys(sizes);
+      var prov = (s.snapshot.inputProvenance && s.snapshot.inputProvenance.fields) || {};
+      var defaultSize = rows.every(function (x) {
+        if (x.tier === 'market') return true;
+        var f = prov['dc-br-' + x.tier];
+        return !f || f[0] === 'assumption';
+      });
+      var gridUsed = r.gridBedrooms && Object.keys(r.gridBedrooms).some(function (k) { return r.gridBedrooms[k] > 0; }) &&
+        rows.some(function (x) { var f = prov['dc-units-' + x.tier + '-' + String(x.bedrooms).toLowerCase()]; return f && f[0] !== 'assumption' && f[0] !== 'illustrative'; });
+      if (sizeList.length === 1 && defaultSize && !gridUsed) {
+        w.para(clean('Every home is a ' + bedroomWord(sizeList[0]) + '. That is the calculator\'s starting setting, not a mix drawn from local need. ' +
+          'Set the sizes under AMI Mix & Units per Tier, then make this report again.'), 9, 'bold', [150, 60, 20], 0, 4);
+      }
+      var rl = s.snapshot.rentLimits || {}, ua = s.snapshot.utilityAllowance || {};
+      w.para(clean('Rent a month is what the tenant pays' + (rl.source ? ', from ' + rl.source + (rl.tableYear ? ' (' + rl.tableYear + ')' : '') : '') +
+        (ua.applied ? ', less the utility allowance.' : '. No utility allowance is deducted.') +
+        ' Rent a year assumes every home is let all year; vacancy is taken off in the operating budget.'), 8, 'normal', [80, 80, 80], 0, 4);
+    } else {
+      w.para('No homes are entered at any income limit, so there are no rents to show.', 9);
+    }
+
+    // Sources and uses.
+    w.heading('Sources and uses', 2);
+    var groups = (r.budget && r.budget.groups) || {};
+    var labels = (global.DealCostBasis && global.DealCostBasis.GROUPS) || Object.keys(groups).map(function (k) { return { id: k, label: k }; });
+    var uses = labels.filter(function (g) { return num(groups[g.id]) && groups[g.id] > 0; }).map(function (g) {
+      return [g.label, money(groups[g.id]), num(tdc) && tdc > 0 ? pct(groups[g.id] / tdc) : ''];
+    });
+    if (r.budget && num(r.budget.notItemized) && r.budget.notItemized > 0) uses.push(['Not yet itemized', money(r.budget.notItemized), pct(r.budget.notItemized / tdc)]);
+    uses.push(['Total development cost', shown(o, 'totalDevelopmentCost'), '100%']);
+    var ut = T(['Uses', 'Amount', 'Share'], uses);
+    ut.rows[ut.rows.length - 1].forEach(function (c) { c.strong = true; });
+    w.table(ut);
+    var src = [];
+    function add(label, v) { if (num(v) && Math.abs(v) >= 0.5) src.push([label, money(v), num(tdc) && tdc > 0 ? (v / tdc < 0.0005 ? 'under 0.1%' : pct(v / tdc)) : '']); }
+    if (pf) {
+      var tc = pf.taxCredit || {};
+      add('Federal credit equity, 9%', tc.nine); add('Federal credit equity, 4%', tc.four);
+      add('State credit equity', tc.state); add(tc.addedLabel || 'Other credit equity', tc.added); add('Historic credit equity', tc.historic);
+      (pf.hardMortgages || []).forEach(function (m) { add(m.label || 'Mortgage', m.principal); });
+      ['government', 'other', 'historic', 'owner', 'unclassified'].forEach(function (k) {
+        (pf[k] || []).forEach(function (m) { add(m.label || m.program || m.name || 'Other source', num(m.principal) ? m.principal : m.amount); });
+      });
+      add('Deferred developer fee', pf.deferredDevFee);
+      if (num(pf.totals && pf.totals.gap) && pf.totals.gap > 0.5) add('Funding gap (not yet sourced)', pf.totals.gap);
+    } else {
+      add('Credit equity', r.equity); add('First mortgage', r.mortgage); add('Deferred developer fee', r.deferredDevFee);
+      if (num(r.fundingGap) && r.fundingGap > 0.5) add('Funding gap (not yet sourced)', r.fundingGap);
+    }
+    src.push(['Total', shown(o, 'totalDevelopmentCost'), '100%']);
+    var st = T(['Sources', 'Amount', 'Share'], src);
+    st.rows[st.rows.length - 1].forEach(function (c) { c.strong = true; });
+    w.table(st);
+
+    // Operating budget and cash flow.
+    var proj = r.projection && r.projection.rows;
+    // The model runs past the hold period for the loan schedule; the report shows the hold period.
+    if (proj && num(r.projection.years)) proj = proj.slice(0, r.projection.years);
+    if (proj && proj.length) {
+      var y1 = proj[0];
+      w.heading('Operating budget, year 1', 2);
+      var op = [['Rent from all homes', money(y1.grossRents)]];
+      if (num(y1.otherIncome) && y1.otherIncome) op.push(['Other income', money(y1.otherIncome)]);
+      op.push(['Less vacancy' + (num(r.vacancyRate) ? ' (' + pct(r.vacancyRate) + ')' : ''), money(-y1.vacancyLoss)]);
+      op.push(['Effective income', money(y1.egi)]);
+      op.push(['Operating expenses' + (r.operatingSummary && num(r.operatingSummary.perUnitMonth) ? ' (' + money(r.operatingSummary.perUnitMonth) + ' a home a month)' : ''), money(-y1.opex)]);
+      op.push(['Replacement reserves', money(-y1.repReserve)]);
+      op.push(['Property tax', money(-y1.propTax)]);
+      op.push(['Net operating income', shown(o, 'stabilizedNoi')]);
+      op.push(['First mortgage payments', money(-y1.seniorDebtService)]);
+      if (num(y1.debtService) && num(y1.seniorDebtService) && Math.abs(y1.debtService - y1.seniorDebtService) >= 0.5) op.push(['Other loan payments', money(-(y1.debtService - y1.seniorDebtService))]);
+      op.push(['Cash flow after debt', money(y1.cashFlow)]);
+      var ot = T(null, op);
+      ot.rows.forEach(function (row) { if (/^(Effective income|Net operating income|Cash flow after debt)$/.test(row[0].text)) row.forEach(function (c) { c.strong = true; }); });
+      w.table(ot);
+
+      w.heading(proj.length + '-year cash flow', 2);
+      w.table(T(['Year', 'Effective income', 'Expenses', 'Net operating income', 'Debt payments', 'Cash flow', 'Debt coverage'],
+        proj.map(function (y) {
+          if (y.unavailableReason) return [String(y.year), 'not available', '', '', '', '', ''];
+          return [String(y.year), money(y.egi), money(y.opex + y.repReserve + y.propTax), money(y.noi), money(y.debtService), money(y.cashFlow), times(y.dscr)];
+        })));
+      var ex = r.exit || {};
+      if (num(ex.resale)) {
+        w.para(clean('At a sale in year ' + ex.holdYears + ', at a ' + pct(ex.exitCap) + ' cap rate, the property is worth about ' + shown(o, 'resaleValue') +
+          '; after paying off ' + shown(o, 'firstMortgageAtExit') + ' of first mortgage' + (num(ex.softBal) && ex.softBal > 0 ? ' and ' + shown(o, 'softDebtAtExit') + ' of soft loans' : '') +
+          ', ' + shown(o, 'netExitProceeds') + ' is left.'), 9, 'normal', null, 0, 4);
+      }
+    }
+
+    w.heading('Main assumptions', 2);
+    w.kv([
+      ['Credit pricing', num(r.equityPrice) ? '$' + r.equityPrice.toFixed(2) + ' per credit' : 'not available'],
+      ['Mortgage rate', num(r.interestRate) ? r.interestRate.toFixed(2) + '%' : 'not available'],
+      ['Mortgage term', num(r.term) ? r.term + ' years' : 'not available'],
+      ['Debt coverage the lender requires', num(r.dcr) ? times(r.dcr) : 'not available'],
+      ['Developer fee', num(r.devfeePct) ? pct(r.devfeePct) + ' of cost (' + shown(o, 'developerFee') + ')' : shown(o, 'developerFee')],
+      ['Vacancy', pct(r.vacancyRate)],
+      ['Rent growth a year', r.exit ? pct(r.exit.rentGrowth) : 'not available'],
+      ['Expense growth a year', r.exit ? pct(r.exit.expGrowth) : 'not available'],
+      ['Set-aside election', r.minimumSetAsideElection || 'not available'],
+      ['Share of homes that earn credits', pct(r.applicableFraction)]
+    ].map(function (p) { return [clean(p[0]), clean(p[1])]; }));
+    w.para('Every input, and where each one came from, is listed at the end of this report.', 8, 'italic', [90, 90, 90], 0, 4);
+  }
+
+  // ── For-sale ownership report ────────────────────────────────────────
+  function ownershipBody(w, s) {
+    var r = s.result, o = s.outputs, f = r.forSale || {};
+    var units = r.units;
+    w.heading('The deal at a glance', 2);
+    var lead = count(units) + ' for-sale ' + plural(units, 'home', 'homes') + ' in ' + s.place + ', priced for buyers at ' + pct(f.targetAmiPct, 0) + ' of area median income. ';
+    if (num(f.subsidyGapPerUnit) && f.subsidyGapPerUnit > 0.5) {
+      lead += 'Each home costs ' + shown(o, 'costPerUnit') + ' to build; that buyer can pay ' + shown(o, 'maxAffordablePrice') +
+        ', so each home needs ' + shown(o, 'subsidyGapPerUnit') + ' of subsidy, ' + shown(o, 'totalOwnershipGap') + ' in all.';
+    } else if (num(f.subsidyGapPerUnit)) {
+      lead += 'Each home costs ' + shown(o, 'costPerUnit') + ' to build and that buyer can pay ' + shown(o, 'maxAffordablePrice') + ', so no subsidy is needed.';
+    } else {
+      lead += 'The subsidy per home is not available: ' + shown(o, 'subsidyGapPerUnit') + '.';
+    }
+    w.para(clean(lead), 10, 'normal', null, 0, 6);
+    w.kv([
+      ['Total development cost', money(r.tdc)],
+      ['Homes', count(units)],
+      ['Cost per home', shown(o, 'costPerUnit')],
+      ['Cost per square foot', shown(o, 'costPerGrossSf')],
+      ['Buyer income target', pct(f.targetAmiPct, 0) + ' AMI' + (num(f.ami4Person) ? ' (100% AMI, family of four: ' + money(f.ami4Person) + ')' : '')],
+      ['Price that buyer can pay', shown(o, 'maxAffordablePrice')],
+      ['Subsidy needed per home', shown(o, 'subsidyGapPerUnit')],
+      ['Subsidy needed, all homes', shown(o, 'totalOwnershipGap')]
+    ].map(function (p) { return [clean(p[0]), clean(p[1])]; }));
+
+    var sizes = Array.prototype.map.call(document.querySelectorAll('#dc-size-results .dc-size-out'), function (p) { return oneLine(p.innerText || p.textContent); }).filter(Boolean);
+    if (sizes.length) {
+      w.heading('What a buyer can pay, by home size', 2);
+      sizes.forEach(function (t) { w.para(clean(t), 9, 'normal', null, 8, 2); });
+      var note = document.getElementById('dc-size-cost-ref');
+      if (note && oneLine(note.textContent)) w.para(clean(oneLine(note.textContent)), 8, 'normal', [80, 80, 80], 0, 4);
+    }
+
+    var groups = (r.budget && r.budget.groups) || {};
+    var labels = (global.DealCostBasis && global.DealCostBasis.GROUPS) || [];
+    var uses = labels.filter(function (g) { return num(groups[g.id]) && groups[g.id] > 0; }).map(function (g) { return [g.label, money(groups[g.id])]; });
+    if (uses.length) {
+      w.heading('Development cost', 2);
+      uses.push(['Total development cost', money(r.tdc)]);
+      var ut = T(['Use', 'Amount'], uses);
+      ut.rows[ut.rows.length - 1].forEach(function (c) { c.strong = true; });
+      w.table(ut);
+    }
+
+    var fs = f.developerFundingStack;
+    if (fs) {
+      w.heading('Paying for the gap', 2);
+      if (fs.appliedSources && fs.appliedSources.length) {
+        w.table(T(['Source counted', 'Per home', 'All homes'], fs.appliedSources.map(function (a) {
+          return [a.name || a.id, money(a.appliedAmountPerUnit), num(a.appliedAmountPerUnit) && num(r.units) ? money(a.appliedAmountPerUnit * r.units) : 'not available'];
+        })));
+      } else {
+        w.para('No funding source is counted against the gap yet.', 9);
+      }
+      w.para(clean('Gap left after counted sources: ' + money(fs.residualGapPerUnit) + ' per home, ' + money(fs.residualTotalGap) + ' in all.'), 9, 'bold');
+    }
+
+    var rs = f.ownershipResale;
+    if (rs && rs.rows && rs.rows.length) {
+      w.heading('Resale limits compared', 2);
+      w.table(T(['Resale rule', 'Program', 'Buy price', 'Highest resale price', 'Stays affordable?'], rs.rows.map(function (x) {
+        return [x.label, x.sourceProgram || '', money(x.purchasePrice), x.unavailableReason ? 'not available' : money(x.maxResalePrice), x.unavailableReason ? clean(x.unavailableReason) : (x.preservationLabel || '')];
+      })));
+      var yrs = rs.rows[0] && rs.rows[0].holdingPeriodYears;
+      if (yrs) w.para(clean('Resale prices are after ' + yrs + ' years of ownership. The rules are compared, not ranked.'), 8, 'normal', [80, 80, 80], 0, 4);
+    }
+    w.para('Every input, and where each one came from, is listed at the end of this report.', 8, 'italic', [90, 90, 90], 0, 4);
+  }
+
+  // ── Appendix: every input and its source (the deal file's report record) ──
+  // Written exactly as the record has it (only characters the PDF fonts lack
+  // are swapped), so the report and the deal file always agree.
+  function lite(t) { return String(t == null ? '' : t).replace(/[‐‑‒–—−]/g, '-').replace(/≤/g, '<=').replace(/≥/g, '>='); }
+  // "20000000 [illustrative]" -> "20,000,000 [illustrative]": the record's value, grouped for reading.
+  function figure(t) { return String(t).replace(/(^|[^\d.])([1-9]\d{4,})(?![\d.])/g, function (m, pre, d) { return pre + Number(d).toLocaleString('en-US'); }); }
+  function appendix(w, sections, report) {
+    if (!sections || !sections.length) return;
+    w.newPage();
+    w.heading('Appendix: sources, inputs and methods', 2);
+    w.para('The record behind every figure above, as saved in the deal file.', 8.5, 'italic', [90, 90, 90], 0, 4);
+    sections.forEach(function (sec) {
+      w.heading(lite(sec.heading), 3);
+      var has = sec.entries && sec.entries.length;
+      if (sec.key === 'sources' && has && report && report.sources) {
+        report.sources.forEach(function (src) {
+          w.para(lite(src.source), 8.5, 'bold', null, 0, 1);
+          w.para(lite('Date: ' + (src.vintage == null ? 'not given' : src.vintage) + (src.effectiveDate ? ', effective ' + src.effectiveDate : '') +
+            '  |  Area: ' + (src.geography == null ? 'not given' : src.geography)), 8, 'normal', [70, 70, 70], 8, 1);
+          if (src.sourceUrl) w.para(lite(src.sourceUrl), 7.5, 'normal', [20, 80, 160], 8, 1);
+          var seen = {};
+          (src.fields || []).forEach(function (f) {
+            if (seen[f.definition]) return; seen[f.definition] = true;
+            w.para(lite('- ' + f.definition), 7.5, 'normal', [60, 60, 60], 8, 0);
+          });
+          w.y += 5;
+        });
+        return;
+      }
+      if (sec.key === 'assumptions' && has) {
+        // Budget lines go in one table; inputs left at zero or blank are listed
+        // together. Each definition is still written once, word for word.
+        var names = {}, opNames = {}, incNames = {};
+        ((global.DealCostBasis && global.DealCostBasis.LINE_TEMPLATE) || []).forEach(function (l) { names[l.id] = l.label; });
+        var ob = global.DealOperatingBudget || {};
+        (ob.LINE_TEMPLATE || []).forEach(function (l) { opNames[l.id] = l.label; });
+        (ob.INCOME_TEMPLATE || []).forEach(function (l) { incNames[l.id] = l.label; });
+        var rows = [], idle = {}, lines = {}, order = [], defs = {}, ops = [], opDef = {};
+        sec.entries.forEach(function (e) {
+          var t = lite(e.text), m = /^([\s\S]*): ([^:]*\[\w+\])$/.exec(t);
+          var id = (e.fieldIds && e.fieldIds[0]) || '';
+          var cm = /^dc-cost-([a-z0-9_]+?)(-basis|-eligible|-used)?$/.exec(id);
+          if (m && cm && names[cm[1]]) {
+            var key = cm[2] ? cm[2].slice(1) : 'amount';
+            if (!lines[cm[1]]) { lines[cm[1]] = {}; order.push(cm[1]); }
+            lines[cm[1]][key] = m[2];
+            defs[key] = m[1];
+            return;
+          }
+          var om = /^dc-op-(income-)?([a-z0-9_]+)$/.exec(id);
+          var oname = om && (om[1] ? incNames[om[2]] : opNames[om[2]]);
+          if (m && oname) { ops.push([om[1] ? 'Income: ' + oname : oname, figure(m[2])]); opDef[m[1]] = true; return; }
+          var v = m && /^(0|\(blank\)|) \[(\w+)\]$/.exec(m[2]);
+          if (v) { idle[m[2]] = idle[m[2]] || []; if (idle[m[2]].indexOf(m[1]) === -1) idle[m[2]].push(m[1]); return; }
+          rows.push(m ? [{ text: m[1], span: 1 }, { text: figure(m[2]), span: 1 }] : [{ text: t, span: 2 }]);
+        });
+        if (rows.length) w.table({ headRows: 1, rows: [[{ text: 'Input', span: 1, head: true }, { text: 'Value and basis', span: 1, head: true }]].concat(rows) });
+        Object.keys(idle).forEach(function (k) {
+          w.para(lite('Set to ' + k + ': ' + idle[k].join(' ')), 7.5, 'normal', [70, 70, 70], 0, 4);
+        });
+        if (order.length) {
+          w.heading('Development budget lines', 4);
+          w.table({ headRows: 1, rows: [['Budget line', 'Amount', 'In eligible basis', 'Part in basis', 'Contingency used'].map(function (h) { return { text: h, span: 1, head: true }; })].concat(order.map(function (id) {
+            var l = lines[id];
+            return [names[id], figure(l.amount || '-'), l.basis || '-', figure(l.eligible || '-'), figure(l.used || '-')].map(function (c) { return { text: c, span: 1 }; });
+          })) });
+          var legend = { amount: 'Amount', basis: 'In eligible basis', eligible: 'Part in basis', used: 'Contingency used' };
+          w.para(lite(Object.keys(legend).filter(function (k) { return defs[k]; }).map(function (k) { return legend[k] + ': ' + defs[k]; }).join(' ')), 7.5, 'normal', [70, 70, 70], 0, 4);
+        }
+        if (ops.length) {
+          w.heading('Operating budget lines', 4);
+          w.table({ headRows: 1, rows: [[{ text: 'Line', span: 1, head: true }, { text: 'Per home a year, and basis', span: 1, head: true }]].concat(ops.map(function (r) { return [{ text: r[0], span: 1 }, { text: r[1], span: 1 }]; })) });
+          w.para(lite(Object.keys(opDef).join(' ')), 7.5, 'normal', [70, 70, 70], 0, 4);
+        }
+        return;
+      }
+      (has ? sec.entries : [{ text: sec.empty }]).forEach(function (e) {
+        String(lite(e.text)).split('\n').forEach(function (line, i) { w.para(line, 8, i === 0 && sec.key === 'methodology' ? 'bold' : 'normal', null, i ? 8 : 0, i ? 1 : 2); });
+        w.y += 3;
+      });
+    });
   }
 
   async function build(JsPDF, opts) {
     opts = opts || {};
-    var root = opts.root || document.querySelector('main') || document.body;
-    settleCharts(root);
-    var svgImages = new Map();
-    var svgs = chartSvgs(root);
-    for (var si = 0; si < svgs.length; si++) {
-      var png = await svgToPng(svgs[si]);
-      if (png) svgImages.set(svgs[si], png);
-    }
-    var blocks = pairFigures(read(root, svgImages));
+    var calc = global.__DealCalc;
+    var result = opts.result || (calc && calc.getResult ? calc.getResult() : null);
+    if (!result) throw new Error('No calculator result to report.');
+    var snapshot = opts.snapshot || {};
+    var mode = snapshot.dealMode || 'rental';
+    var outputs = snapshot.outputs || (calc && calc.getOutputRecords ? calc.getOutputRecords(result, mode) : {});
     var pdf = new JsPDF({ orientation: 'p', unit: 'pt', format: 'letter', compress: true });
     var w = new Writer(pdf);
-    // Cover lines.
     w.para(clean(opts.title || 'Deal Calculator report'), 18, 'bold', [12, 60, 45], 0, 2);
     if (opts.subtitle) w.para(clean(opts.subtitle), 9.5, 'normal', [70, 70, 70], 0, 2);
     if (opts.link) {
@@ -571,29 +590,17 @@
       pdf.textWithLink('Open this deal in the Deal Calculator', w.x, w.y + 8.5, { url: opts.link });
       w.y += 14;
     }
-    w.para('Screening estimate from public data and the inputs below. Not a substitute for underwriting or a market study.', 8, 'italic', [90, 90, 90], 0, 6);
+    w.para('A screening estimate from public data and the inputs listed at the end. It is not underwriting, an appraisal or a market study.', 8, 'italic', [90, 90, 90], 0, 6);
     w.rule();
-    var count = { h: 0, p: 0, table: 0, kv: 0, img: 0, rule: 0 };
-    blocks.forEach(function (b) {
-      count[b.t] = (count[b.t] || 0) + 1;
-      if (b.t === 'h') w.heading(b.text, b.level);
-      else if (b.t === 'p') {
-        if (b.bullet) w.para('- ' + b.text, BODY_PT, 'normal', null, 8);
-        else if (b.bold) w.para(b.text, BODY_PT, 'bold', b.summary ? [60, 60, 60] : null);
-        else if (b.small) w.para(b.text, 7.8, 'normal', [80, 80, 80]);
-        else w.para(b.text);
-      }
-      else if (b.t === 'kv') w.kv(b.pairs);
-      else if (b.t === 'table') w.table(b);
-      else if (b.t === 'img') w.image(b);
-      else if (b.t === 'rule') w.rule();
-    });
-    pdf.__dealReport = { blocks: count, writer: w };
+    var s = { result: result, outputs: outputs, snapshot: snapshot, place: clean(opts.place || 'the selected county') };
+    if (mode === 'ownership') ownershipBody(w, s); else rentalBody(w, s);
+    appendix(w, opts.sections, snapshot.reportMeta);
+    pdf.__dealReport = { mode: mode, writer: w };
     // Wrapped: a promise that resolves with the jsPDF object itself would ask it for .then.
     return { pdf: pdf };
   }
   function finish(pdf, title) { footer(pdf, title || 'COHO Analytics Deal Calculator'); }
 
   // FOOTER_SPACE: what other writers keep free at the foot of a page so finish()'s footer has room.
-  global.DealReportPdf = { build: build, finish: finish, read: read, clean: clean, FOOTER_SPACE: FOOTER };
+  global.DealReportPdf = { build: build, finish: finish, clean: clean, FOOTER_SPACE: FOOTER };
 })(typeof window !== 'undefined' ? window : globalThis);
