@@ -208,7 +208,7 @@
       if (CONTROL.test(tag)) {
         if (tag === 'INPUT' && (el.getAttribute('type') || '').toLowerCase() === 'range') {
           // A slider: its label shows the setting as the page formats it
-          // ("LIHTC equity price stress: $0.82/credit"); print that line.
+          // (label text plus its live value); print that line.
           var rl = (el.labels && el.labels[0]) || el.closest('label');
           var rt = rl ? oneLine(ownText(rl)).replace(/\s+([/%])/g, '$1') : '';
           if (rt && /\d/.test(rt)) { flushPairs(); text(rt); }
