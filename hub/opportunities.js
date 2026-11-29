@@ -621,8 +621,9 @@
       answer: 'Which existing affordable homes could be lost, when, and how Colorado keeps them. CHFA lists ' + num(f.pres.length) + ' properties with ' + num(f.presHomes) + ' homes in ' + num(nCounties) + ' counties; ' + esc(byCounty[0][0]) + ' County has the most, ' + num(byCounty[0][1]) + '.',
       meta: '<span class="scope-tag">Scope: Colorado, by property</span> CHFA’s preservation map, with HUD, USDA and tax credit records matched by address, and HUD’s rent subsidy contracts.',
       facts: [
-        { value: num(f.pres.length), label: 'Properties on CHFA’s map, ' + num(f.presHomes) + ' homes', source: SRC, href: PRES_URL },
-        { value: num(nCounties), label: 'Counties with a listed property; ' + num(noCount) + ' properties list no unit count', source: SRC, href: PRES_URL },
+        // The sentence above already gives the property, home and county counts (paul, 29 Nov: no repeats), so the
+        // first tile is the one fact it leaves out.
+        { value: num(noCount), label: 'Properties on CHFA’s map that list no unit count', source: SRC, href: PRES_URL },
         { value: num(sum(y15)), label: 'Tax credit homes reaching year 15 by ' + (THIS_YEAR + 9) + ' (estimate)', source: LIHTC_SRC, href: L.d.lihtc.source },
         { value: num(troubled.length), label: 'HUD-assisted properties HUD flags as troubled, of ' + num(x.hud.length), source: 'HUD Multifamily Assisted', href: HUD_URL },
         { value: num(x.examples.length), label: 'Acquisition and rehab awards in CHFA’s reports', source: 'CHFA award reports', href: AWARDS_URL }
@@ -872,9 +873,8 @@
       answer: 'Since 2024, Colorado has given $' + (m.total_awarded / 1e6).toFixed(1) + ' million' + ' in ' + num(m.award_count) + ' awards to buy land for about ' + num(m.total_estimated_units) + ' future affordable homes in ' + num(townNames.length) + ' towns. The money comes from Proposition 123, the housing fund Colorado voters approved.',
       meta: '<span class="scope-tag">Scope: Colorado, by award</span> ' + esc(m.program) + ', run by ' + esc(m.administrator.split(',')[0]) + '.',
       facts: [
-        { value: num(m.award_count), label: 'Awards in ' + num(lb.rounds.length) + ' rounds', source: 'CHFA award lists, ' + m.generated, href: m.program_url },
-        { value: '$' + (m.total_awarded / 1e6).toFixed(1) + ' million', label: 'Awarded to buy land', source: 'CHFA award lists', href: m.program_url },
-        { value: num(m.total_estimated_units), label: 'Future homes the grantees estimate', source: 'CHFA award lists', href: m.program_url },
+        // The sentence above gives the dollars, awards, homes and towns (paul, 29 Nov: no repeats); the tiles add what it leaves out.
+        { value: num(lb.rounds.length), label: 'Award rounds so far', source: 'CHFA award lists, ' + m.generated, href: m.program_url },
         { value: num((lb.meta.counts || {}).financed || 0), label: 'Awards whose project has later state building money', source: 'COHO status check, ' + ((lb.meta.generated_from || {}).research_checked || ''), href: m.program_url }
       ]
     }) +
