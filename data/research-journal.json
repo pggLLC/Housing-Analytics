@@ -625,6 +625,62 @@
    "open_questions": [
     "What Colorado's HPOP is, and how far it sits below the state's owner-occupancy rate."
    ]
+  },
+  {
+   "id": "livability-universal-design-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=livability-universal-design-2026",
+   "title": "Designing affordable rental housing people can live in",
+   "last_verified": "2026-11-29",
+   "review_by": "2027-02-28",
+   "cadence": "quarterly",
+   "source_url": "https://colorado.public.law/statutes/crs_9-5-105",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "Re-read SB26-109 as signed; the 2% accessible-unit rule for projects of 50 or more homes stands. This check covers the state rule only, not every source in the brief.",
+     "source": "Colorado General Assembly",
+     "link": "https://leg.colorado.gov/bill_files/115906/download",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-05-05",
+     "kind": "change",
+     "text": "SB26-109 was signed. Projects of 50 or more homes must now make at least 2% of their homes accessible units; smaller projects may use any mix to reach their points.",
+     "quote": "AT LEAST TWO PERCENT OF UNITS IN A PROJECT WITH FIFTY OR MORE UNITS MUST BE ACCESSIBLE DWELLING UNITS",
+     "source": "SB26-109, amending C.R.S. 9-5-105",
+     "link": "https://leg.colorado.gov/bill_files/115906/download",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado General Assembly",
+     "role": "Sets the state accessibility floor in C.R.S. 9-5-103 and 9-5-105.",
+     "link": "https://leg.colorado.gov/"
+    },
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Scores accessibility and design in its 2027-28 Qualified Allocation Plan.",
+     "link": "https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US"
+    },
+    {
+     "name": "Local building departments",
+     "role": "Check accessibility points when they review and inspect a project."
+    }
+   ],
+   "watch": [
+    {
+     "what": "Any 2027 bill changing the accessibility point schedule",
+     "status": "None found as of November 29, 2026; the session opens in January.",
+     "link": "https://leg.colorado.gov/",
+     "link_text": "Colorado General Assembly"
+    }
+   ],
+   "open_questions": [
+    "How many Colorado projects of 50 or more homes have been permitted under the 2% rule so far."
+   ]
   }
  ]
 }
