@@ -1,14 +1,14 @@
 {
-  "scanTimestamp": "2026-11-29T16:12:03.838Z",
-  "totalScanned": 2007,
-  "newSourceCount": 1975,
+  "scanTimestamp": "2026-11-30T20:10:51.187Z",
+  "totalScanned": 2008,
+  "newSourceCount": 1976,
   "existingCount": 31,
   "staleCount": 0,
   "agingCount": 1,
   "newSources": [
     {
       "path": "data/_manifest.json",
-      "sizeBytes": 1012806,
+      "sizeBytes": 1013428,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -128,7 +128,7 @@
     },
     {
       "path": "data/alerts/alerts_archive.json",
-      "sizeBytes": 3258642,
+      "sizeBytes": 3335205,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -182,7 +182,7 @@
     },
     {
       "path": "data/audit/funding-watch.json",
-      "sizeBytes": 715389,
+      "sizeBytes": 718040,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -1321,26 +1321,26 @@
       "inFilesManifest": true
     },
     {
-      "path": "data/fixtures/fruita-commons-broad-income.scenario.json",
-      "sizeBytes": 5273,
+      "path": "data/fixtures/example-for-sale-broad-income.scenario.json",
+      "sizeBytes": 7118,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/fixtures/fruita-commons-compact.scenario.json",
-      "sizeBytes": 5071,
+      "path": "data/fixtures/example-for-sale-compact.scenario.json",
+      "sizeBytes": 6784,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/fixtures/fruita-commons-family.scenario.json",
-      "sizeBytes": 5063,
+      "path": "data/fixtures/example-for-sale-family.scenario.json",
+      "sizeBytes": 6776,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/fixtures/fruita-commons.scenario.json",
-      "sizeBytes": 4947,
+      "path": "data/fixtures/example-for-sale.scenario.json",
+      "sizeBytes": 6644,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10886,7 +10886,7 @@
     },
     {
       "path": "data/paper/model-parameters.json",
-      "sizeBytes": 6274,
+      "sizeBytes": 6275,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11336,7 +11336,7 @@
     },
     {
       "path": "data/policy/co-developer-funding-guide.json",
-      "sizeBytes": 436748,
+      "sizeBytes": 441865,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11360,7 +11360,7 @@
     },
     {
       "path": "data/policy/developer-ownership-funding.json",
-      "sizeBytes": 23735,
+      "sizeBytes": 23928,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11534,7 +11534,7 @@
     },
     {
       "path": "data/policy/lihtc-underwriting-rules.json",
-      "sizeBytes": 24296,
+      "sizeBytes": 27069,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11630,7 +11630,7 @@
     },
     {
       "path": "data/policy/soft-funding-status.json",
-      "sizeBytes": 46936,
+      "sizeBytes": 47897,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11660,7 +11660,7 @@
     },
     {
       "path": "data/policy/tax-credit-legislation.json",
-      "sizeBytes": 41768,
+      "sizeBytes": 41934,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11708,13 +11708,13 @@
     },
     {
       "path": "data/policy_briefs.json",
-      "sizeBytes": 944487,
+      "sizeBytes": 943965,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/policy_briefs_curated.json",
-      "sizeBytes": 449173,
+      "sizeBytes": 449516,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11726,13 +11726,13 @@
     },
     {
       "path": "data/polymarket-data.json",
-      "sizeBytes": 20475,
+      "sizeBytes": 20538,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/polymarket-history.json",
-      "sizeBytes": 259005,
+      "sizeBytes": 261241,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11793,6 +11793,12 @@
     {
       "path": "data/reports/repo-link-audit.json",
       "sizeBytes": 2012353,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/research-journal.json",
+      "sizeBytes": 45425,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11862,7 +11868,7 @@
     {
       "path": "data/car-market.json",
       "name": "Colorado Association of Realtors (CAR) — Statewide Market Summary",
-      "daysSince": 301
+      "daysSince": 302
     }
   ]
 }
