@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-11-30T19:24:12.128Z",
+    "generated_at": "2026-11-30T21:03:22.036Z",
     "root": "data/",
     "file_count": 2003,
-    "total_size_bytes": 232697007,
+    "total_size_bytes": 232698741,
     "kinds": {
       "json": 1954,
       "geojson": 35,
@@ -14,8 +14,8 @@
     {
       "path": "_qa-status.json",
       "kind": "json",
-      "size_bytes": 7520,
-      "mtime": "2026-11-29T16:53:46.947Z",
+      "size_bytes": 7519,
+      "mtime": "2026-11-30T21:01:34.772Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-11-30T18:41:52.701Z",
+      "mtime": "2026-11-30T21:03:18.254Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6637,8 +6637,8 @@
     {
       "path": "discovery-reports/latest.json",
       "kind": "json",
-      "size_bytes": 306505,
-      "mtime": "2026-11-29T16:53:47.058Z",
+      "size_bytes": 306657,
+      "mtime": "2026-11-30T21:01:34.881Z",
       "shape": "object",
       "keys": [
         "scanTimestamp",
@@ -6653,7 +6653,7 @@
       ],
       "key_count": 9,
       "primary_array_key": "newSources",
-      "primary_array_length": 1975,
+      "primary_array_length": 1976,
       "primary_array_first_keys": [
         "path",
         "sizeBytes",
@@ -37204,7 +37204,7 @@
       "path": "manifest.json",
       "kind": "json",
       "size_bytes": 254477,
-      "mtime": "2026-11-29T20:15:17.002Z",
+      "mtime": "2026-11-30T21:02:43.322Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39265,8 +39265,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16185,
-      "mtime": "2026-11-30T19:01:36.203Z",
+      "size_bytes": 16187,
+      "mtime": "2026-11-30T21:03:20.175Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39290,7 +39290,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-11-30T19:01:35.803Z",
+      "mtime": "2026-11-30T21:03:19.734Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -41976,8 +41976,8 @@
     {
       "path": "policy/lihtc-assumptions.json",
       "kind": "json",
-      "size_bytes": 5065,
-      "mtime": "2026-10-20T13:37:48.333Z",
+      "size_bytes": 4994,
+      "mtime": "2026-11-30T21:01:35.420Z",
       "shape": "object",
       "keys": [
         "version",
@@ -41987,15 +41987,15 @@
         "hardCostPerUnit",
         "softCostPct",
         "devFeePct",
-        "debtServiceCoverageRatio",
         "permRateSpreadOverTreasury",
         "permanentDebtAmortYears",
-        "operatingExpensePerUnit",
         "softFundingByGeography",
         "conceptTypicalMixes",
-        "competitiveSaturation"
+        "competitiveSaturation",
+        "creditTypeThresholds",
+        "basisBoost"
       ],
-      "key_count": 18,
+      "key_count": 16,
       "primary_array_key": null,
       "primary_array_length": null,
       "primary_array_first_keys": null
@@ -42003,8 +42003,8 @@
     {
       "path": "policy/lihtc-underwriting-rules.json",
       "kind": "json",
-      "size_bytes": 27069,
-      "mtime": "2026-11-30T18:40:28.586Z",
+      "size_bytes": 28721,
+      "mtime": "2026-11-30T21:01:35.421Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -42012,9 +42012,10 @@
         "meta",
         "sources",
         "rules",
-        "drafts"
+        "drafts",
+        "coho_assumptions"
       ],
-      "key_count": 6,
+      "key_count": 7,
       "primary_array_key": null,
       "primary_array_length": null,
       "primary_array_first_keys": null
