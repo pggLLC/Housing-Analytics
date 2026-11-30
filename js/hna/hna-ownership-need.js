@@ -621,14 +621,11 @@
     // A side whose inputs are missing has no tier: "Not measured", never a low reading built from zeros.
     var rentalTier = renterMissing ? NOT_MEASURED : tierFromScore(rentalScore);
     var ownershipTier = ownerMissing ? NOT_MEASURED : tierFromScore(ownershipScore);
-    if (renterMissing) {
-      rentalInputs.renterCostBurdenedShare = null;
-      rentalInputs.severeRenterCostBurdenedShare = null;
-    }
-    if (ownerMissing) {
-      ownershipInputs.ownerCostBurdenedShare = null;
-      ownershipInputs.severeOwnerCostBurdenedShare = null;
-    }
+    // Each share is null only when its own count or base is missing; a measured share stays (Codex #3100).
+    if (chas.renterHouseholds == null || chas.renterCostBurdened == null) rentalInputs.renterCostBurdenedShare = null;
+    if (chas.renterHouseholds == null || chas.severeRenterCostBurdened == null) rentalInputs.severeRenterCostBurdenedShare = null;
+    if (chas.ownerHouseholds == null || chas.ownerCostBurdened == null) ownershipInputs.ownerCostBurdenedShare = null;
+    if (chas.ownerHouseholds == null || chas.severeOwnerCostBurdened == null) ownershipInputs.severeOwnerCostBurdenedShare = null;
     var rentalHigh = tierRank(rentalTier) >= tierRank('High');
     var ownershipHigh = tierRank(ownershipTier) >= tierRank('High');
     var fitLow = tierRank(fitTier) <= tierRank('Low');

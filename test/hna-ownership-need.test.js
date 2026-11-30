@@ -566,6 +566,26 @@ test('with renter burden measured the same record reads a mix, so the missing ca
   assert.notStrictEqual(out.tenureMixRecommendation, 'Insufficient data - verify locally');
   assert.notStrictEqual(out.rentalPressure.tier, 'Not measured');
 });
+// Codex #3100: only severe renter burden missing keeps the measured ordinary-burden share (800 of 1,000 = 80%).
+test('one missing burden metric leaves the other share measured', () => {
+  const e = fixtureEntry({ renter: 1000, owner: 1000, renterCb30: 800, renterCb50: 400, ownerCb30: 600, ownerCb50: 300, modOwnerCb: 250, modRenter: 400 });
+  ['renter_cb50_count', 'renter_cb50_share'].forEach((k) => { e.summary[k] = null; });
+  Object.values(e.renter_hh_by_ami).forEach((b) => { b.cost_burdened_50pct = null; b.pct_cost_burdened_50 = null; });
+  const out = compute({ geographyName: 'Severe missing', geoLevel: 'place', placeChasEntry: e, amiGapEntry: amiGap, homeValueEntry: { value: 450000, source: 'test' } });
+  assert.strictEqual(out.renterCostBurdened, 800);
+  assert.strictEqual(out.rentalPressure.inputs.renterCostBurdenedShare, 0.8, 'the measured share stays');
+  assert.strictEqual(out.rentalPressure.inputs.severeRenterCostBurdenedShare, null, 'the missing share is null');
+  assert.strictEqual(out.rentalPressure.tier, 'Not measured');
+});
+test('the detail panel shows a missing share as a dash, not 0.0%', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '../js/hna/hna-renderers.js'), 'utf8');
+  const body = /function _ownFmtPct\(v\) \{([\s\S]*?)\n  \}/.exec(src)[1];
+  const fmt = new Function('U', 'return function (v) {' + body + '}')(() => null);
+  assert.strictEqual(fmt(null), '—');
+  assert.strictEqual(fmt(undefined), '—');
+  assert.strictEqual(fmt(0.8), '80.0%');
+  assert.strictEqual(fmt(0), '0.0%');
+});
 
 if (failed) {
   console.error(`\nAffordable Ownership Need: ${passed} passed, ${failed} failed`);

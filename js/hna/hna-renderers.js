@@ -5726,6 +5726,8 @@
   }
 
   function _ownFmtPct(v) {
+    // Missing is not zero: Number(null) is 0, so test for null first.
+    if (v === null || v === undefined || v === '') return '—';
     var n = Number(v);
     if (!Number.isFinite(n)) return '—';
     return U() && U().fmtPct ? U().fmtPct(n * 100) : (n * 100).toFixed(1) + '%';
