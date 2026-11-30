@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "8a96fe5bda637966914884d1a3986cf7323cea5b",
+  "commit": "996e8c38316b9a7b74379eb13e38d652663265a1",
   "dirty": false
  },
  "files": {
@@ -60,7 +60,7 @@
   "hub/deal-town.js": "ff1d569519879d746c28fc8bd1ba4fdcadd3d084893bbcdceacb4b99b239a998",
   "hub/deals.js": "c69b7548489d8f49cf56c1eb7081cd4a00bfd7dac89d97eef32fdacaf5a8abf4",
   "hub/deep-dive.css": "92b76ff0fc6aa72e72dad971fcc9394d3eacb581e75db038b01700b625fcc606",
-  "hub/deep-dive.js": "7515d9bc0f76a4ba13ccb862a184a7c14624999f9646fc92b6f84d0e919d7243",
+  "hub/deep-dive.js": "88aa883ac310c3e5a96ed53de791bc672a31b96b81c2d6e643555c1fe53d2a1b",
   "hub/design-guide.css": "0af1c6a4375ac1f7c859c36191b1602b85915ed8ac8b75a8d6a0e8e00fbe02a9",
   "hub/design-guide.js": "b3bd0f04a18f7edb601aba413bab4e9c50fb94ee58bfa9514b3bc97ca3320fa3",
   "hub/economy.css": "14b63caacc0eaaeb5551e8b0c16aacac064418ca1445d665be1f0b05a9c1e364",
@@ -179,11 +179,11 @@
   "js/data-quality-check.js": "1922da9fa9e90c2422409cc9e902bc3b68b9cb7c939ddfc720bf78d632595578",
   "js/agency-funding-model.js": "84b49273471bfe302f485841b6f58e0df07ad497586f0858b6b8d85f05319796",
   "js/rent-vs-buy-breakeven.js": "32a8c7d1e91038a15655e0848f993b009488295ecfded2d293c01c1b04b049d3",
-  "js/components/funding-context-card.js": "0ab4c308f64c59a241b0bca3ea9bc50c74ba7204415360cbcb7470975b8bbe49",
+  "js/components/funding-context-card.js": "42b6fd7d5d6579d6e36f0da67819df1971bd97afc56184e5d673a80470063103",
   "js/projections/cohort-component-model.js": "3b91421b1b318eeb40962c12d215b86110cdf4a37b498bbd1683bc00e09f13f9",
   "js/projections/scenario-presets.js": "7aeb4427212c3ab4cf53fbe059558036d9e23a58bb670be74c81427b0a10148e",
   "js/projections/scenario-builder.js": "9f1d24b10444aef7ec973234b01c1e0e583537a81f1c34d8b3a3cdda20eab9bf",
-  "js/funding-fit.js": "35fda3858754ef61e5ca545c8249f2bfe0b4363465a68fd7222de5427ac0219d",
+  "js/funding-fit.js": "3505d8975f6463891a9c58211165570631471ae0754b574e1206937d24d35571",
   "js/rent-burden-reliability.js": "ae1d7778480c15398136b07fdace2ef2ef8c5ecdd829558cf118cee30fb74c8b",
   "js/hna/need-scorecard.js": "50d485abc81d7697a987a323957cd9cd173843ad5736eb501a6eede9a01f4ffb",
   "js/components/table-sort.js": "935f4d86fab04528543560faf8ccf0f77229320b9283a0cf197259cd39e855f7",
