@@ -6110,8 +6110,8 @@
       var left = 'Leaves out ' + gc.pending.length + ' pending source' + (gc.pending.length === 1 ? '' : 's') + ' (' + fmt(gc.pending.reduce(function (a, p) { return a + p.amount; }, 0)) + '). ';
       var sameGap = isFinite(amt) && isFinite(gap) && Math.abs(amt - gap) < 1;
       var fills = [];
-      if (isFinite(gc.equityRise) && gc.equityRise >= 1) fills.push('credit equity rises ' + fmt(gc.equityRise));
-      if (isFinite(gc.deferredFeeRise) && gc.deferredFeeRise >= 1) fills.push('the deferred fee rises ' + fmt(gc.deferredFeeRise));
+      if (Number.isFinite(gc.equityRise) && gc.equityRise >= 1) fills.push('credit equity rises ' + fmt(gc.equityRise));
+      if (Number.isFinite(gc.deferredFeeRise) && gc.deferredFeeRise >= 1) fills.push('the deferred fee rises ' + fmt(gc.deferredFeeRise));
       if (note) note.textContent = left + (sameGap
         ? 'The gap does not change: without them ' + (fills.length ? fills.join(' and ') : 'other sources cover it') + '.'
         : 'The gap above assumes they come through.') + ' Mark a source Committed once it is awarded.';
