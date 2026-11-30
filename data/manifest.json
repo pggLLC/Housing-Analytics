@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T18:05:36.474936Z",
+  "generated": "2026-11-30T18:41:58.735999Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9689,7 +9689,7 @@
     "data/policy/lihtc-underwriting-rules.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 24296
+      "bytes": 27069
     },
     "data/policy/local-commitment.json": {
       "featureCount": 0,
@@ -9764,7 +9764,7 @@
     "data/policy/soft-funding-status.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 47596
+      "bytes": 47897
     },
     "data/policy/state-housing-laws.json": {
       "featureCount": 0,

@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-30T18:05:00.380Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-11-30T18:41:26.090Z. Do not edit by hand.
 
 ---
 
@@ -2006,7 +2006,7 @@
 | `data/policy/land-disposition-models.json` | 20.5 KB | ✅ | — |
 | `data/policy/leading-signals.json` | 212.7 KB | ✅ | — |
 | `data/policy/lihtc-assumptions.json` | 4.9 KB | ✅ | — |
-| `data/policy/lihtc-underwriting-rules.json` | 23.7 KB | ✅ | — |
+| `data/policy/lihtc-underwriting-rules.json` | 26.4 KB | ✅ | — |
 | `data/policy/local-commitment.json` | 64.1 KB | ✅ | — |
 | `data/policy/local-housing-funds.json` | 152.3 KB | ✅ | — |
 | `data/policy/local-support.json` | 154.9 KB | ✅ | — |
@@ -2021,7 +2021,7 @@
 | `data/policy/resale-conventions.json` | 7.6 KB | ✅ | — |
 | `data/policy/research-orgs-housing.json` | 7.8 KB | ✅ | — |
 | `data/policy/resident-services.json` | 36.8 KB | ✅ | — |
-| `data/policy/soft-funding-status.json` | 46.5 KB | ✅ | — |
+| `data/policy/soft-funding-status.json` | 46.8 KB | ✅ | — |
 | `data/policy/state-housing-laws.json` | 195.0 KB | ✅ | — |
 | `data/policy/stewardship-providers.json` | 1.8 KB | ✅ | — |
 | `data/policy/tariffs-construction-costs.json` | 32.3 KB | ✅ | — |
@@ -2061,7 +2061,7 @@
 
 ## Test Files
 
-823 test files found.
+824 test files found.
 
 | File | Size |
 |------|------|
@@ -2081,6 +2081,7 @@
 | `test/ami-gap-contract.test.js` | 14.7 KB |
 | `test/ami-gap-evidence-language.test.js` | 4.8 KB |
 | `test/ami-gap-sign-convention.test.js` | 4.9 KB |
+| `test/ami-mix-income-average.test.js` | 2.5 KB |
 | `test/answer-first-screen.test.js` | 1.9 KB |
 | `test/api-config-wrapper-url-sanitization.test.js` | 3.0 KB |
 | `test/aria-list-ownership.test.js` | 2.1 KB |
@@ -2387,7 +2388,7 @@
 | `test/hna-need-reconciliation.test.js` | 29.1 KB |
 | `test/hna-one-next-and-scope-words.test.js` | 10.4 KB |
 | `test/hna-orphan-charts-wired.test.js` | 5.4 KB |
-| `test/hna-ownership-need.test.js` | 24.3 KB |
+| `test/hna-ownership-need.test.js` | 28.7 KB |
 | `test/hna-ownership-strategy.test.js` | 14.5 KB |
 | `test/hna-pdf-charts-drawn.test.js` | 7.0 KB |
 | `test/hna-phase2-stubs-wired.test.js` | 8.0 KB |
@@ -2475,7 +2476,7 @@
 | `test/lighthouse-audit.js` | 4.6 KB |
 | `test/lihtc-award-year-not-pis.test.js` | 10.2 KB |
 | `test/lihtc-deal-predictor-backtest.test.js` | 6.0 KB |
-| `test/lihtc-deal-predictor.test.js` | 12.9 KB |
+| `test/lihtc-deal-predictor.test.js` | 13.5 KB |
 | `test/lihtc-guide-accuracy.test.js` | 5.9 KB |
 | `test/lihtc-opportunity-finder-zori-capture.test.js` | 8.8 KB |
 | `test/lihtc-practice-claims.test.js` | 5.9 KB |
@@ -2700,7 +2701,7 @@
 | `test/smoke-market-analysis.test.js` | 40.1 KB |
 | `test/smoke.test.js` | 10.1 KB |
 | `test/soft-funding-availability.test.js` | 5.1 KB |
-| `test/soft-funding-terms.test.js` | 7.8 KB |
+| `test/soft-funding-terms.test.js` | 7.9 KB |
 | `test/soft-funding-tracker.test.js` | 16.8 KB |
 | `test/source-badge-dated.test.js` | 3.0 KB |
 | `test/source-maintenance-declarations.test.js` | 8.9 KB |
