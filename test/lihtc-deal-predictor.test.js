@@ -327,8 +327,20 @@ group('9. No hidden state money (Codex model audit F5, 30 Nov 2026)', () => {
   test('the stack counts only the sources it lists', () => {
     const st = Predictor.predictConcept(baseInputs({ softFundingAvailable: 500000 })).indicativeCapitalStack;
     assert.equal(st.stateSoft, 0, 'no state gap money is assumed before an award');
-    const listed = st.equity + st.localSoft + st.deferredFee + st.firstMortgage + st.gap;
-    assert.ok(Math.abs(listed - st.totalDevelopmentCost) <= 3, 'listed rows + gap = cost (' + listed + ' vs ' + st.totalDevelopmentCost + ')');
+    const listed = st.equity + st.localSoft + st.deferredFee + st.leftForMortgage;
+    assert.ok(Math.abs(listed - st.totalDevelopmentCost) <= 3, 'listed rows + what is left = cost (' + listed + ' vs ' + st.totalDevelopmentCost + ')');
+  });
+});
+
+group('10. No mortgage without income (deal math deep dive, 30 Nov 2026, finding 2)', () => {
+  test('the card does not size a first mortgage from cost: it has no rents or operating costs (QAP 4.C.5)', () => {
+    const st = Predictor.predictConcept(baseInputs({ softFundingAvailable: 500000 })).indicativeCapitalStack;
+    assert.equal(st.firstMortgage, null, 'no mortgage from a share of cost');
+    assert.equal(st.gap, null, 'no gap after an unsized mortgage');
+    assert.equal(st.unavailableReason, 'mortgage_needs_income');
+    assert.ok(st.leftForMortgage > 0, 'non-vacuous: something is left for the mortgage to cover');
+    const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'js', 'lihtc-deal-predictor.js'), 'utf8');
+    assert.ok(!/totalCost \* 0\.35/.test(src), 'the 35%-of-cost mortgage is gone');
   });
 });
 

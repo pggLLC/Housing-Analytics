@@ -866,11 +866,17 @@
     // Until 30 Nov 2026 this card added min(10% of cost, $2M) of state money to its sources without listing it in the
     // stack it shows (Codex model audit F5). stateSoft stays in the result, at zero, for older readers.
     var stateSoft    = 0;
-    var deferred     = devFee * 0.50;
+    // Deferred fee up to the Deal Calculator's starting cap (dc-deferred-pct, 40% of the fee).
+    var deferred     = devFee * 0.40;
     var totalSources = localSoft === null ? null : equity + localSoft + deferred;
-    var gap          = totalSources === null ? null : Math.max(0, totalCost - totalSources);
-    var firstMortgage = gap === null ? null : Math.min(gap, totalCost * 0.35);
-    gap = gap === null ? null : Math.max(0, gap - firstMortgage);
+    // What is left for the first mortgage and any other source. The card has no rents or operating costs, so it
+    // cannot size a mortgage: CHFA sizes must-pay debt on net operating income at 1.15 coverage or more (2027-2028
+    // QAP 4.C.5). Until 30 Nov 2026 this card set the mortgage at 35% of total cost whatever the income (deal math
+    // deep dive, finding 2), about twice what a typical rural deal's income carries. Now the mortgage and the gap
+    // after it are unavailable here, and the Deal Calculator sizes them.
+    var beforeMortgage = totalSources === null ? null : Math.max(0, totalCost - totalSources);
+    var firstMortgage = null;
+    var gap = null;
 
     return {
       totalDevelopmentCost: Math.round(totalCost),
@@ -882,8 +888,9 @@
       localSoft:            localSoft === null ? null : Math.round(localSoft),
       stateSoft:            Math.round(stateSoft),
       deferredFee:          Math.round(deferred),
-      gap:                  gap === null ? null : Math.round(gap),
-      unavailableReason:    localSoft === null ? 'soft_funding_missing' : null,
+      leftForMortgage:      beforeMortgage === null ? null : Math.round(beforeMortgage),
+      gap:                  gap,
+      unavailableReason:    localSoft === null ? 'soft_funding_missing' : 'mortgage_needs_income',
       hardCostPerUnit:      hardCostPU,
       hardCostSource:       hcResult.source,
       hardCostMultiplier:   hcResult.multiplier

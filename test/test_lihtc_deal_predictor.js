@@ -126,11 +126,11 @@ test('indicativeCapitalStack has all required fields when the invented funding a
   var stack = rec.indicativeCapitalStack;
   assert(typeof stack.totalDevelopmentCost === 'number', 'totalDevelopmentCost is number');
   assert(typeof stack.equity        === 'number', 'equity is number');
-  assert(typeof stack.firstMortgage === 'number', 'firstMortgage is number');
+  assert(stack.firstMortgage === null, 'firstMortgage is not sized from cost (no rents on the card; deal math deep dive finding 2)');
   assert(typeof stack.localSoft     === 'number', 'localSoft is number');
   assert(typeof stack.stateSoft     === 'number', 'stateSoft is number');
   assert(typeof stack.deferredFee   === 'number', 'deferredFee is number');
-  assert(typeof stack.gap           === 'number', 'gap is number');
+  assert(stack.gap === null && typeof stack.leftForMortgage === 'number', 'what is left for the mortgage is a number; the gap after it is unavailable');
 });
 
 test('capital stack totalDevelopmentCost > 0', () => {

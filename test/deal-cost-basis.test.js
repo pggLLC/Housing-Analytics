@@ -850,5 +850,39 @@ test('cost lines saved before the DOH layout load into the DOH lines with the sa
   assert.equal(s.eligible, 750000 + 900000);
 });
 
+// Deal math deep dive (30 Nov 2026), finding 1: CHFA 2027-28 QAP 3.P.1, "the total six-year allocation of state
+// credits is 30 percent of Qualified Basis", unless CHFA approves an increase "with justification". INVENTED deal:
+// 48 homes, $17,000,000 qualified basis, 2027 Round Two at the pilot limits ($1,000,000 accelerated + $675,000 standard).
+test('state credit is held to 30% of qualified basis over six years unless CHFA approved more (QAP 3.P.1)', () => {
+  const rule = rules.rules.state_credit_term;
+  assert.match(rule.quote, /30 percent of Qualified Basis/, 'the share comes from the quoted QAP text');
+  assert.equal(rule.qualified_basis_share, 0.3);
+  const args = { annual: 1000000, standardAnnual: 675000, price: 0.72, creditType: '4', units: 48, path: 'round_two', awarded: true, rules,
+    qapYear: '2027', pilotGapFunds: 'yes', qualifiedBasis: 17000000 };
+  const capped = cb.stateCredit(args);
+  assert.equal(round(capped.allowedAnnual), 850000, '0.30 x $17.0M / 6 years');
+  assert.equal(round(capped.equity), round(850000 * 6 * 0.72));
+  assert.equal(capped.qbCapApplied, true);
+  assert.match(capped.capReason, /30% of qualified basis/);
+  // Each stream keeps its share of the held total.
+  assert.equal(round(capped.streams.reduce((a, r) => a + r.allowedAnnual, 0)), 850000);
+  // An approved increase lifts the 30% hold; the 3.L dollar limits still apply.
+  const raised = cb.stateCredit(Object.assign({}, args, { qbIncreaseApproved: true }));
+  assert.equal(raised.allowedAnnual, 1675000);
+  assert.equal(raised.qbCapApplied, false);
+  // Below the hold nothing changes.
+  const big = cb.stateCredit(Object.assign({}, args, { qualifiedBasis: 40000000 }));
+  assert.equal(big.allowedAnnual, 1675000);
+  // Unknown qualified basis is unknown state equity, never an uncapped amount.
+  for (const qb of [null, '', NaN]) {
+    const u = cb.stateCredit(Object.assign({}, args, { qualifiedBasis: qb }));
+    assert.equal(u.equity, null, 'qualified basis ' + qb);
+    assert.match(u.reason, /needs the qualified basis/);
+  }
+  // The rule's value drives the result (guard G3): change the share and the hold moves.
+  const r35 = clone(rules); r35.rules.state_credit_term.qualified_basis_share = 0.35;
+  assert.equal(round(cb.stateCredit(Object.assign({}, args, { rules: r35 })).allowedAnnual), round(0.35 * 17000000 / 6));
+});
+
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);

@@ -1290,7 +1290,9 @@
     var equity           = annualCredits * CREDIT_YEARS * equityPrice;
     var stateCredit = cbm.stateCredit({ annual: fields['dc-state-annual'], standardAnnual: fields['dc-state-standard-annual'],
       price: fields['dc-state-price'], fees: fields['dc-state-fees'], awarded: !!fields['dc-state-awarded'], creditType: creditType, path: fields['dc-state-path'] || null, units: units, rules: costRules,
-      qapYear: fields['dc-qap-year'], pilotGapFunds: fields['dc-pilot-gap'] });
+      qapYear: fields['dc-qap-year'], pilotGapFunds: fields['dc-pilot-gap'],
+      // QAP 3.P.1: six-year state credit is 30% of qualified basis unless CHFA approves more.
+      qualifiedBasis: basis.qualifiedBasis, qbIncreaseApproved: !!fields['dc-state-qb-increase'] });
     // No state credit entered is no source; an incomplete one is unknown.
     // The state credit pairs with the federal credit, so outside CHFA LIHTC it is no source either.
     var stateCreditApplies = chfaRegime && stateCredit.entered;
