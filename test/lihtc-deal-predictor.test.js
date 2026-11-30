@@ -323,6 +323,15 @@ group('9. Robustness to bad inputs', () => {
   });
 });
 
+group('9. No hidden state money (Codex model audit F5, 30 Nov 2026)', () => {
+  test('the stack counts only the sources it lists', () => {
+    const st = Predictor.predictConcept(baseInputs({ softFundingAvailable: 500000 })).indicativeCapitalStack;
+    assert.equal(st.stateSoft, 0, 'no state gap money is assumed before an award');
+    const listed = st.equity + st.localSoft + st.deferredFee + st.firstMortgage + st.gap;
+    assert.ok(Math.abs(listed - st.totalDevelopmentCost) <= 3, 'listed rows + gap = cost (' + listed + ' vs ' + st.totalDevelopmentCost + ')');
+  });
+});
+
 /* ── Summary ───────────────────────────────────────────────────────── */
 
 console.log('\n=============================================');
