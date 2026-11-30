@@ -1,5 +1,8 @@
 'use strict';
 // #2118: recorded on main BEFORE extracting arithmetic. Only invented data.
+// This file checks figures did not move, not that they are right (deal math deep dive, 30 Nov 2026: it kept the old
+// accrue-and-defer Prop 123 loan green). A PR that re-records it must name, in its body, the rule and source behind
+// each changed figure; correctness lives in test/deal-math-truth.test.js.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');

@@ -118,6 +118,12 @@ async function test(name, fn) {
     assert.match(r().reason, /which CHFA state credit application/);
     const acc = rules.rules.credit_cap_state_round_two_accelerated.annual_cap, std = rules.rules.credit_cap_state_round_two_standard.annual_cap;
     setField(p, 'dc-state-path', 'round_two');
+    // QAP 3.P.1 holds the six-year state credit to 30% of qualified basis; on this example that binds below the
+    // 3.L limits, so the page holds it there. A CHFA-approved increase lifts the hold to test the 3.L limits alone.
+    assert(r().qbCap > 0 && r().qbCap < acc, 'non-vacuous: the 30% hold binds on the example');
+    assert.equal(r().allowedAnnual, r().qbCap, 'held to 30% of qualified basis');
+    assert.match(r().capReason, /30% of qualified basis/);
+    setField(p, 'dc-state-qb-increase', true);
     assert.equal(r().allowedAnnual, acc);
     setField(p, 'dc-state-standard-annual', 900000);
     assert.equal(r().allowedAnnual, acc + std, 'both Round Two streams count');

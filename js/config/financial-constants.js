@@ -82,7 +82,6 @@
     // ── LIHTC Development Assumptions ───────────────────────────────
     // Source: CHFA QAP 2025 / industry benchmarks
     eligibleBasisPct: 0.80,        // share of TDC that counts as eligible basis
-    dcrMinimum:       1.20,        // debt coverage ratio floor
 
     // ── Data Source Metadata ────────────────────────────────────────
     acsVintage:       '2024',      // ACS 5-year estimates vintage (2025 pending Census release)

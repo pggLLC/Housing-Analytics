@@ -499,9 +499,11 @@
             _row('Equity',        _fmtM(stack.equity)),
             _row('1st Mortgage',  _fmtM(stack.firstMortgage)),
             _row('Local Soft',    _fmtM(stack.localSoft)),
-            (stack.unavailableReason ? '<tr data-unavailable-reason="' + _esc(stack.unavailableReason) + '"><td colspan="2">Local soft-funding amount is missing; mortgage and gap are unavailable.</td></tr>' : ''),
             _row('Deferred Fee',  _fmtM(stack.deferredFee)),
-            (stack.gap == null || stack.gap > 0 ? _row('Gap',    _fmtM(stack.gap)) : ''),
+            _row('Left for mortgage and other sources', _fmtM(stack.leftForMortgage)),
+            (stack.unavailableReason ? '<tr data-unavailable-reason="' + _esc(stack.unavailableReason) + '"><td colspan="2">' + (stack.unavailableReason === 'mortgage_needs_income'
+              ? 'The first mortgage depends on rents and operating costs, which this card does not have. Size it in the Deal Calculator (CHFA needs at least 1.15 debt coverage).'
+              : 'Local soft-funding amount is missing; what is left for the mortgage is unavailable.') + '</td></tr>' : ''),
           '</table>',
         '</div>',
       '</section>',

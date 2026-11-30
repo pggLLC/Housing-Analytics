@@ -919,6 +919,25 @@
       out.streams.push(row);
       allowed += row.allowedAnnual;
     }
+    // QAP 3.P.1: the total six-year state credit is 30 percent of qualified basis, unless CHFA approves an
+    // increase "with justification". The rule's own share and quote set it; an approved increase lifts it.
+    var qbShare = term.rule.qualified_basis_share;
+    out.qbCap = null; out.qbCapApplied = false; out.qbIncrease = !!args.qbIncreaseApproved;
+    if (typeof qbShare === 'number' && qbShare > 0 && args.qualifiedBasis !== undefined) {
+      var qb = num(args.qualifiedBasis);
+      if (qb === null || !Number.isFinite(qb) || qb < 0) {
+        out.reason = 'State credit limit needs the qualified basis: CHFA sets the six-year state credit at ' + Math.round(qbShare * 100) +
+          '% of it (' + term.citation + ').'; return out;
+      }
+      out.qbCap = qbShare * qb / out.years;
+      if (!out.qbIncrease && allowed > out.qbCap) {
+        var scale = allowed > 0 ? out.qbCap / allowed : 0;
+        out.streams.forEach(function (row) { row.allowedAnnual = row.allowedAnnual * scale; });
+        notes.push('State credit held to ' + Math.round(qbShare * 100) + '% of qualified basis over ' + out.years + ' years, ' +
+          money(Math.round(out.qbCap)) + ' a year (' + term.citation + '). Tick the approved-increase box only if CHFA has approved more.');
+        allowed = out.qbCap; out.qbCapApplied = true;
+      }
+    }
     out.allowedAnnual = allowed;
     out.cap = out.streams.length === 1 ? out.streams[0].cap : null;
     out.capReason = notes.length ? notes.join(' ') : null;

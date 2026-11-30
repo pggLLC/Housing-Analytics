@@ -449,7 +449,10 @@
       "source": "S5",
       "location": "Section 3.P.1, PDF page 42",
       "quote": "The APR for new construction and rehabilitation with the total six-year allocation of state credits is 30 percent of Qualified Basis.",
-      "years": 6
+      "increase_quote": "With justification, an increase may be requested for consideration to allow application for standard or accelerated annual state credit maximum under 3.L.",
+      "years": 6,
+      "qualified_basis_share": 0.3,
+      "applies": "Total state credit over the six years is held to 30% of qualified basis unless CHFA approves an increase; the 3.L dollar limits still apply."
     },
     "min_debt_coverage": {
       "status": "adopted",
@@ -547,5 +550,28 @@
       "kind": "review item, not a numeric limit"
     }
   },
-  "drafts": {}
+  "drafts": {},
+  "coho_assumptions": {
+    "note": "COHO's own screening defaults. They are not CHFA rules and carry no published source; each says so on the page. One value each: every calculator copy reads or matches it (test/deal-math-truth.test.js).",
+    "debt_coverage_default": {
+      "value": 1.2,
+      "status": "coho_assumption",
+      "why": "Many permanent lenders size at 1.20 or more. CHFA's minimum is 1.15 for all amortized debt (rules.min_debt_coverage, QAP 4.C.5); the calculator checks every year against that minimum.",
+      "used_by": [
+        "js/deal-calculator.js dc-dcr",
+        "hub/financials.js dc-dcr",
+        "hub/deal-quick.js dcr hint"
+      ]
+    },
+    "operating_cost_example": {
+      "per_unit_annual_before_tax_and_reserve": 5400,
+      "property_tax_per_unit_annual": 900,
+      "status": "coho_assumption",
+      "why": "The calculator's invented example budget (js/deal-operating-budget.js EXAMPLE_BUDGET) and default property tax. CHFA's floor is $4,500 a home a year excluding reserves (rules.pupa_minimum, QAP 4.C.4). No dated Colorado survey sets a typical figure; replace it with the manager's budget.",
+      "used_by": [
+        "js/deal-operating-budget.js EXAMPLE_BUDGET",
+        "hub/financials.js dc-prop-tax"
+      ]
+    }
+  }
 }
