@@ -84,15 +84,15 @@ test('unread, conflicting copies of deal terms stay gone (guard G2)', () => {
   assert.ok(!/totalCost \* 0\.35/.test(read('js/lihtc-deal-predictor.js')), 'no mortgage as a share of cost');
 });
 // Guard G3: an adopted rule that no engine reads is a quote the site does not obey. Each exception says why.
-const NOT_YET_READ = {
-  state_gap_pilot: 'read by hub/deal-quick.js once lab #385 is ported (pilot loan per home and cap)'
-};
+// None today: state_gap_pilot is read by hub/deal-quick.js since the lab #385 + #386 port.
+const NOT_YET_READ = {};
 test('every adopted underwriting rule is read by a deal engine', () => {
   const code = ['js/deal-engine.js', 'js/deal-cost-basis.js', 'js/deal-calculator.js', 'js/mix-check.js', 'hub/deal-quick.js', 'hub/financials.js', 'hub/fin-chapters.js']
     .map(read).join('\n');
   const unread = Object.keys(rules.rules).filter((k) => rules.rules[k].status === 'adopted' && !code.includes(k) && !NOT_YET_READ[k]);
   assert.deepEqual(unread, [], 'adopted rules no engine reads');
   for (const k of Object.keys(NOT_YET_READ)) assert.ok(rules.rules[k], 'exception names a real rule: ' + k);
+  for (const k of Object.keys(NOT_YET_READ)) assert.ok(!code.includes(k), 'exception is stale, the rule is now read: ' + k);
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

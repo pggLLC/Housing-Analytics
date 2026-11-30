@@ -1517,7 +1517,7 @@
         }
       }
       return '<h2>Recommended income mix for a tax credit project</h2>' +
-        '<p><strong>' + esc(rec.label) + '.</strong> Picked from the county’s median income, renter cost burden and vacancy.' +
+        '<p><strong>' + esc(rec.label) + '.</strong> Picked from the county’s median income and renter cost burden.' +
         (rec.totalUnitsNeeded != null ? ' ' + num(rec.totalUnitsNeeded) + ' renter households pay 30% or more of income on rent (ACS 2020-2024 5-year), a count of households under strain, not a production target.' : '') + '</p>' +
         bars('Share of homes by income limit', null, rows, function (x) { return x + '%'; }, 'households', ['Colorado county demographics, ACS 2020-2024 5-year', LINKS.methods], cscope) +
         (why.length ? '<details class="type-more"><summary>Why this mix, band by band</summary><ul>' + why.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>' : '') + check +

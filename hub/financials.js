@@ -199,6 +199,7 @@
       note: 'Starts at $0.72, COHO\u2019s own starting assumption from Colorado tax credit applications. No public source prices the Colorado state credit; replace it with a syndicator\u2019s quote. The full Deal Calculator starts blank.' },
     { id: 'dc-state-fees', group: 'state', label: 'State credit investor fees, total ($)', value: '', step: '1000', min: '0', placeholder: 'none' },
     { id: 'dc-state-awarded', group: 'state', type: CHECK, label: 'CHFA has awarded this state credit (a proposed amount does not count: CHFA sizes it with a three-test calculation this calculator does not model)', value: '' },
+    { id: 'dc-state-qb-increase', group: 'state', type: CHECK, label: 'CHFA approved a state credit above 30% of qualified basis. Without it, the six-year state credit is held to 30% of qualified basis (2027-2028 QAP 3.P.1).', value: '' },
     { id: 'dc-state-payin-closing', group: 'state-payin', label: 'At closing', value: '', step: '1', min: '0', max: '100', placeholder: '\u2014' },
     { id: 'dc-state-payin-completion', group: 'state-payin', label: 'At completion', value: '', step: '1', min: '0', max: '100', placeholder: '\u2014' },
     { id: 'dc-state-payin-stabilization', group: 'state-payin', label: 'At stabilization', value: '', step: '1', min: '0', max: '100', placeholder: '\u2014' },
@@ -283,11 +284,11 @@
     if (!how) return '<p data-program-cap data-cap-source="none">No published project cap. Use the funder\u2019s term sheet or award letter for the amount.</p>';
     return '<p data-program-cap data-cap-source="how">' + esc(how.text) + link(how.url, how.label, how.checked) + '</p>';
   }
-  var SOFT_REFERENCE = { chfa_htf: 'CHFA-HTF', prop123: 'PROP123-AHTF', chfa_cmf: 'CHFA-CMF', dola_htf: 'DOLA-HTF', home: 'HOME-CO', nhtf: 'NHTF-CO', nmtc: 'NMTC-CO' };
+  var SOFT_REFERENCE = { chfa_htf: 'CHFA-HTF', prop123: 'PROP123-LIHTC-GAP', chfa_cmf: 'CHFA-CMF', dola_htf: 'DOLA-HTF', home: 'HOME-CO', nhtf: 'NHTF-CO', nmtc: 'NMTC-CO' };
   var IMPACT_FEE_NOTE = 'C.R.S. 29-20-104.5(5): a local government \"may waive\" an impact fee on low- or moderate-income or affordable employee housing as it defines it — permitted, not required. Subsection (6) allows deferring collection to building permit or certificate of occupancy. Water/sewer taps are often charged by a separate district.';
   // The live page's first row and the row its "Add" button makes.
   function seedTranche() { return { program: 'other', amount: '0', mode: 'loan', loanType: 'amortizing', rate: '3', term: '30', maturity: '30', ioYears: '2', cashflowPayPct: '100', priority: '5', fundSource: '' }; }
-  function addedTranche() { return { program: 'prop123', amount: '0', mode: 'loan', loanType: 'accrue_defer', rate: '0', term: '30', maturity: '30', ioYears: '2', cashflowPayPct: '0', priority: '8', fundSource: 'nonfederal' }; }
+  function addedTranche() { return { program: 'prop123', amount: '0', mode: 'loan', loanType: 'amortizing', rate: '2.5', term: '40', maturity: '40', ioYears: '0', cashflowPayPct: '100', priority: '8', fundSource: 'nonfederal' }; }
   var TRANCHE_KEYS = ['program', 'amount', 'mode', 'loanType', 'rate', 'term', 'maturity', 'ioYears', 'cashflowPayPct', 'priority', 'fundSource'];
   // Finding 6: where each starting value comes from. "rule" cites the adopted rule in the pinned
   // data/policy/lihtc-underwriting-rules.json, with its source link and the file's check date; "tool" is the live
@@ -768,11 +769,23 @@
   function httpsUrl(u) { try { return new URL(u).protocol === 'https:' ? u : ''; } catch (e) { return ''; } }
   // What the program reference publishes for the picked program: the record's own description, cap, terms, source
   // note and check date, with its official page. Nothing here is a COHO estimate.
+  // Prop 123 gap money is must-pay debt at 2.5% (paul 30 Nov 2026): CHFA's 2027-28 pilot with a credit award amortizes over
+  // 40 years (QAP 3.B.9); OEDIT's open round runs up to 30 years, amortizing or interest-only as CHFA underwriting sets
+  // (AHFF guidelines, 18 Oct 2026). Terms the program does not publish are named, not changed.
+  var PROP123_TERMS = 'Prop 123 gap money is must-pay debt at 2.5%. With a CHFA credit award (2027-28 pilot, QAP 3.B.9): 40-year amortizing. ' +
+    'OEDIT open round (guidelines 18 Oct 2026): up to 30 years, amortizing or interest-only as CHFA underwriting sets, balance due at refinance, sale or maturity.';
+  function prop123Terms(t) {
+    if ((t.mode || 'loan') !== 'loan') return '<p data-program-repayment><strong class="over">Prop 123 gap money is a loan, not a grant.</strong> ' + esc(PROP123_TERMS) + '</p>';
+    var type = t.loanType || 'amortizing', rate = Number(t.rate);
+    var off = ['amortizing', 'interest_only', 'io_then_amortizing'].indexOf(type) === -1 || !(Math.abs(rate - 2.5) < 1e-9);
+    return '<p' + (off ? ' data-program-repayment' : '') + '>' + (off ? '<strong class="over">The terms below are not Prop 123’s published terms (' +
+      esc((TYPE_LABEL[type] || type).toLowerCase()) + ' at ' + esc(String(t.rate)) + '%).</strong> ' : '') + esc(PROP123_TERMS) + '</p>';
+  }
   function programReference(t) {
     if (data.soft === undefined) return '<p class="note" role="status">Loading the program reference…</p>';
     if (data.soft === null) return '<p class="note">The program reference did not load.</p>';
     var rec = SOFT_REFERENCE[t.program] && (data.soft.programs || {})[SOFT_REFERENCE[t.program]];
-    var extra = t.program === 'impact_fee_loan' ? '<p class="note">' + esc(IMPACT_FEE_NOTE) + '</p>' : '';
+    var extra = t.program === 'impact_fee_loan' ? '<p class="note">' + esc(IMPACT_FEE_NOTE) + '</p>' : t.program === 'prop123' ? prop123Terms(t) : '';
     if (!rec) return '<div class="prog-ref" data-program-reference="' + esc(t.program) + '"><p class="note" data-unavailable-reason="program_terms_missing">No verified program record. Confirm the terms with the funder.</p>' + amountSource(t, null) + extra + '</div>';
     var timeline = t.program === 'prop123' && data.prop123;
     var url = httpsUrl(timeline && rec.status === 'retired' ? rec.source_url : rec.source_url);
