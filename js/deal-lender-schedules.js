@@ -202,6 +202,8 @@
     function permAfterRate() {
       if (!bp || !sized) return result.mortgage;
       var f = Object.assign({}, fields, { 'dc-rate': String(num(fields['dc-rate']) + bp / 100) });
+      // A tax-exempt permanent loan is sized at its own rate, so the rate shock moves that rate too.
+      if (fields['dc-perm-kind'] === 'tax_exempt' && known(num(fields['dc-te-rate']))) f['dc-te-rate'] = String(num(fields['dc-te-rate']) + bp / 100);
       var r = rerun(f);
       return r && known(r.mortgage) ? r.mortgage : null;
     }

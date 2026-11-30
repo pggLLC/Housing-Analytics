@@ -39,6 +39,8 @@
     'dc-senior-cfpay': 'Percentage of remaining positive cash paid to a contingent senior loan.',
     'dc-dcr': 'Required net operating income divided by annual debt service.',
     'dc-rate': 'Annual interest rate assumed for the permanent mortgage.',
+    'dc-perm-kind': 'Permanent loan type: taxable at the interest rate above, or tax-exempt bonds kept as the permanent loan (4% deals).',
+    'dc-te-rate': 'Annual rate on tax-exempt bonds kept as the permanent loan; no default, enter a lender or issuer quote.',
     'dc-term': 'Permanent mortgage amortization period, in years.',
     'dc-equity-price': 'Dollars of investor equity assumed per dollar of tax credit.',
     'dc-asset-mgmt-fee': 'Asset management fee paid from cash flow in year 1, in dollars a year.',

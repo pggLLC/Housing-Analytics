@@ -1391,11 +1391,23 @@
     // Senior sizing reserves the target coverage capacity for must-pay soft debt.
     // Entered mode keeps the entered principal and reports the resulting coverage.
     var dcr = safeVal('dc-dcr'), interestRate = safeVal('dc-rate'), term = safeVal('dc-term');
-    var debtInputsReason = !known(dcr) || dcr < 1.05 || dcr > 2
+    // Tax-exempt permanent loan (paul, 30 Nov 2026, "ok, include it"): some 4% deals keep part of their
+    // tax-exempt bonds as the permanent loan at a lower rate. Picked, the senior loan is sized at the
+    // tax-exempt rate entered; it has no default, so a blank rate leaves the loan unavailable with a reason.
+    var permLoan = { kind: fields['dc-perm-kind'] === 'tax_exempt' ? 'tax_exempt' : 'taxable', applied: false,
+      rate: known(interestRate) ? interestRate : null, taxableRate: known(interestRate) ? interestRate : null, reason: null };
+    var permReason = null;
+    if (permLoan.kind === 'tax_exempt') {
+      var teRate = safeVal('dc-te-rate');
+      if (creditType !== '4') permLoan.reason = 'Tax-exempt bond permanent loans go with 4% deals; this 9% deal is sized at the taxable rate.';
+      else if (!known(teRate)) permReason = permLoan.reason = 'Enter the tax-exempt permanent rate, or pick a taxable permanent loan.';
+      else { interestRate = teRate; permLoan.applied = true; permLoan.rate = teRate; }
+    }
+    var debtInputsReason = permReason || (!known(dcr) || dcr < 1.05 || dcr > 2
       ? 'DSCR target is out of range; enter 1.05 to 2.00.'
       : !known(interestRate) || interestRate < 3 || interestRate > 12
-        ? 'Senior interest rate is out of range; enter 3% to 12%.'
-        : !Number.isInteger(term) || term < 1 || term > 50 ? 'Enter senior amortization from 1 to 50 whole years.' : loanInputsReason;
+        ? (permLoan.applied ? 'Tax-exempt permanent rate is out of range; enter 3% to 12%.' : 'Senior interest rate is out of range; enter 3% to 12%.')
+        : !Number.isInteger(term) || term < 1 || term > 50 ? 'Enter senior amortization from 1 to 50 whole years.' : loanInputsReason);
     var seniorMode = fields['dc-senior-mode'] === undefined ? 'sized' : fields['dc-senior-mode'];
     var seniorInput = { id: 'senior', program: 'Senior mortgage', senior: true, amount: 1,
       rate: interestRate, term: term,
@@ -1818,6 +1830,7 @@
       totalSoftDebtService: totalSoftDebtService,
       trancheBreakdown: trancheBreakdown,
       tranches: tranches,
+      permLoan: permLoan,
       impactGrant: impactGrant,
       impactDebtService: impactDebtService,
       impactMode: impactMode,
@@ -2062,7 +2075,13 @@
         var committedRun = computeDeal(Object.assign({}, inputs, {
           tranches: tranches.filter(function (t) { return pendingSources.indexOf(t) === -1; }),
           skipSchedules: true, skipCommitted: true }));
+        // What fills the hole when the pending money is left out: a credit sized to need raises equity, and the
+        // deferred fee can grow. Reported so the page can name it, not guess it.
+        var eqOf = function (r) { var v = creditStackTotal(r); return Number.isFinite(v) ? v : null; };
+        var eqNow = eqOf(cleaned), eqCommitted = eqOf(committedRun);
         cleaned.gapCommitted = { gap: committedRun.gap === undefined ? null : committedRun.gap, same: false,
+          equityRise: eqNow !== null && eqCommitted !== null ? eqCommitted - eqNow : null,
+          deferredFeeRise: Number.isFinite(committedRun.deferredDevFee) && Number.isFinite(cleaned.deferredDevFee) ? committedRun.deferredDevFee - cleaned.deferredDevFee : null,
           pending: pendingSources.map(function (t) { return { program: t.program || null, name: t.name || null, amount: loanNumber(t.amount) }; }) };
       }
     }

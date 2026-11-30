@@ -47,6 +47,18 @@ test('credit awarded and no fee deferred: a pending $1.5M cash-flow loan widens 
   close(r.gapCommitted.gap - r.gap, 1500000, 'difference is the pending loan');
 });
 
+test('the gap holds only when something else fills the hole, and the result says what: gap change + equity rise + fee rise = pending loan', () => {
+  // Credit sized to need (no award entered): leaving out a $1.5M cash-flow loan is covered by more credit equity.
+  const r = computeDeal(deal([{ program: 'prop123', amount: 1500000, status: 'pending' }]));
+  const g = r.gapCommitted;
+  assert(Number.isFinite(g.equityRise) && Number.isFinite(g.deferredFeeRise), 'both offsets reported');
+  close((g.gap - r.gap) + g.equityRise + g.deferredFeeRise, 1500000, 'sources still add up without the pending loan');
+  // With the credit awarded and no fee deferred, nothing else can rise: the gap takes all of it.
+  const fixed = computeDeal(deal([{ program: 'prop123', amount: 1500000, status: 'pending' }], { 'dc-deferred-pct': '0', 'dc-credit-awarded': '1000000' }));
+  close(fixed.gapCommitted.equityRise, 0, 'awarded credit does not grow');
+  close(fixed.gapCommitted.deferredFeeRise, 0, 'no fee deferred');
+});
+
 test('a source with no status counts as pending', () => {
   const r = computeDeal(deal([{ program: 'home', amount: 500000 }]));
   assert.equal(r.gapCommitted.same, false);
