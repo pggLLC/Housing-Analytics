@@ -418,7 +418,7 @@ figcaption .geo-chip { align-self: flex-start; }
 .rate-grid td.mid { outline: 3px solid var(--ink); outline-offset: -3px; }
 .rate-grid td[data-covered] { background: var(--geo-local-bg); color: var(--geo-local); }
 /* The sources bar pinned under the header while the full one is out of view (step-bar.js shows it; --live-h makes room). */
-.fin-pin { position: fixed; top: calc(var(--hdr-h, 0px) + var(--sp-top, 0px) + var(--tabs-h, 0px)); left: 0; right: 0; z-index: 49; background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 2px 6px var(--shade-soft); padding: 0 16px .4rem; }
+.fin-pin { position: fixed; top: calc(var(--hdr-h, 0px) + var(--sp-top, 0px) + var(--tabs-h, 0px) - 1px); /* the tab row sits 1px up (templates.css .tabs), so close the gap */ left: 0; right: 0; z-index: 49; background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 2px 6px var(--shade-soft); padding: 0 16px .4rem; }
 .fin-pin[hidden] { display: none; }
 .fin-pin-in { max-width: 72rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: .75rem; }
 .fin-pin-k { margin: 0; font-size: 15px; font-weight: 700; color: var(--rust); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
