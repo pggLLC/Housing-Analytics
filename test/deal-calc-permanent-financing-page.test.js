@@ -115,15 +115,24 @@ async function test(name, fn) {
     assert.equal(val(p, 'dc-senior-lender-type'), 'T', 'the lender key follows the pick');
     assert.equal(amount(p, 'tax_exempt'), money(r.mortgage), 'the mortgage is tax-exempt financing');
     assert.equal(p.w.__DealCalc.getPermanentFinancing().totals.conventional, 0, 'none of it is conventional');
-    // Even if the key is set back by hand, an applied tax-exempt rate is reported as T.
-    setField(p, 'dc-senior-lender-type', 'C');
+    // Switching to 9% stops the tax-exempt rate; the T the pick set goes back to Conventional (Codex P2 #2).
+    setField(p, 'dc-rate-9', true);
     r = p.w.__DealCalc.getResult();
-    assert.equal(amount(p, 'tax_exempt'), money(r.mortgage), 'the schedule follows the applied rate, not a stale key');
-    setField(p, 'dc-senior-lender-type', 'T');
+    assert.equal(r.permLoan.applied, false, '9% is sized at the taxable rate');
+    assert.equal(amount(p, 'conventional'), money(r.mortgage), 'a taxable-rate mortgage is conventional, not tax-exempt');
+    assert.equal(val(p, 'dc-senior-lender-type'), 'C');
+    // Back to 4%: the applied rate is T again.
+    setField(p, 'dc-rate-4', true);
+    r = p.w.__DealCalc.getResult();
+    assert.equal(amount(p, 'tax_exempt'), money(r.mortgage), 'the schedule follows the applied rate');
     setField(p, 'dc-perm-kind', 'taxable');
     r = p.w.__DealCalc.getResult();
-    assert.equal(val(p, 'dc-senior-lender-type'), 'C', 'going back to taxable returns the key it set');
+    assert.equal(val(p, 'dc-senior-lender-type'), 'C', 'going back to taxable leaves no automatic T');
     assert.equal(amount(p, 'conventional'), money(r.mortgage));
+    // A T the user picks by hand is theirs and stays, whatever the permanent-loan pick does.
+    setField(p, 'dc-senior-lender-type', 'T');
+    setField(p, 'dc-rate-9', true);
+    assert.equal(val(p, 'dc-senior-lender-type'), 'T', 'a hand-picked T is kept');
     assert.deepEqual(p.errors, []);
   });
 

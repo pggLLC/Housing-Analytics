@@ -4047,11 +4047,15 @@
     // mortgage Tax-exempt (T); going back to taxable returns a T it set to Conventional (C). The schedule also
     // reads T whenever the engine applied the tax-exempt rate, so the two can never disagree.
     var permKindEl = document.getElementById('dc-perm-kind'), lenderTypeEl = document.getElementById('dc-senior-lender-type');
-    if (permKindEl && lenderTypeEl) permKindEl.addEventListener('change', function () {
-      if (permKindEl.value === 'tax_exempt') lenderTypeEl.value = 'T';
-      else if (lenderTypeEl.value === 'T') lenderTypeEl.value = 'C';
-      recalculate();
-    });
+    if (permKindEl && lenderTypeEl) {
+      permKindEl.addEventListener('change', function () {
+        if (permKindEl.value === 'tax_exempt') { if (lenderTypeEl.value !== 'T') { lenderTypeEl.value = 'T'; lenderTypeEl.dataset.autoT = '1'; } }
+        else if (lenderTypeEl.dataset.autoT === '1') { lenderTypeEl.value = 'C'; delete lenderTypeEl.dataset.autoT; }
+        recalculate();
+      });
+      // A key the user picks is theirs: never reset it automatically.
+      lenderTypeEl.addEventListener('change', function () { delete lenderTypeEl.dataset.autoT; });
+    }
     var gsfApply = document.getElementById('dc-gsf-apply');
     if (gsfApply) gsfApply.addEventListener('click', applyGrossSfEstimate);
     var gsfField = document.getElementById('dc-gross-sf');
@@ -5002,12 +5006,21 @@
       + totalRow('asset_fee', 'Asset management fees', f.assetMgmt)
       + totalRow('bridge', 'Bridge loan debt service', f.bridge) + '</tbody>';
   }
+  // DOH lender key for the first mortgage (Codex P2 x2, #3103). An applied tax-exempt rate is always T. A T the
+  // tax-exempt pick set by itself (data-auto-t) stops counting once the pick no longer applies, for
+  // example after a switch to 9%, and the select goes back to Conventional; a T the user chose stays.
+  function seniorLenderKey(result, entered) {
+    var el = document.getElementById('dc-senior-lender-type');
+    if (result && result.permLoan && result.permLoan.applied) return 'T';
+    if (entered === 'T' && el && el.dataset.autoT === '1' && !(result && result.permLoan && result.permLoan.eligible)) { el.value = 'C'; delete el.dataset.autoT; return 'C'; }
+    return entered;
+  }
   function renderPermanentFinancing(result, fmt) {
     var pf = permanentFinancingModule();
     var rowsEl = document.getElementById('dc-pf-rows');
     if (!pf || !rowsEl) return;
     function val(id) { var e = document.getElementById(id); return e ? String(e.value).trim() : ''; }
-    var s = pf.summarize({ result: result, tranches: result.tranches || [], seniorLenderType: result.permLoan && result.permLoan.applied ? 'T' : val('dc-senior-lender-type'),
+    var s = pf.summarize({ result: result, tranches: result.tranches || [], seniorLenderType: seniorLenderKey(result, val('dc-senior-lender-type')),
       capRatePct: val('dc-pf-cap-rate'), capLvrPct: val('dc-pf-cap-lvr'),
       appraisedValue: val('dc-pf-appraised'), appraisedLvrPct: val('dc-pf-appraised-lvr') });
     _lastPermanentFinancing = pf.exportView(s);
