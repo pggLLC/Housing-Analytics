@@ -103,6 +103,30 @@ async function test(name, fn) {
     assert.deepEqual(p.errors, []);
   });
 
+  // Codex P2 on #3103: a tax-exempt permanent loan is Tax-exempt (T) in DOH's key, never Conventional.
+  await test('tax-exempt bonds kept as the permanent loan put the first mortgage in the tax-exempt row; taxable puts it back', async () => {
+    const p = await openPage('', null, { jurisdiction: fruta });
+    setField(p, 'dc-rate-4', true);
+    setField(p, 'dc-perm-kind', 'tax_exempt');
+    setField(p, 'dc-te-rate', '5.25');
+    let r = p.w.__DealCalc.getResult();
+    assert.equal(r.permLoan.applied, true, 'the engine applied the tax-exempt rate');
+    assert(r.mortgage > 0);
+    assert.equal(val(p, 'dc-senior-lender-type'), 'T', 'the lender key follows the pick');
+    assert.equal(amount(p, 'tax_exempt'), money(r.mortgage), 'the mortgage is tax-exempt financing');
+    assert.equal(p.w.__DealCalc.getPermanentFinancing().totals.conventional, 0, 'none of it is conventional');
+    // Even if the key is set back by hand, an applied tax-exempt rate is reported as T.
+    setField(p, 'dc-senior-lender-type', 'C');
+    r = p.w.__DealCalc.getResult();
+    assert.equal(amount(p, 'tax_exempt'), money(r.mortgage), 'the schedule follows the applied rate, not a stale key');
+    setField(p, 'dc-senior-lender-type', 'T');
+    setField(p, 'dc-perm-kind', 'taxable');
+    r = p.w.__DealCalc.getResult();
+    assert.equal(val(p, 'dc-senior-lender-type'), 'C', 'going back to taxable returns the key it set');
+    assert.equal(amount(p, 'conventional'), money(r.mortgage));
+    assert.deepEqual(p.errors, []);
+  });
+
   await test('a share link and the JSON export carry each tranche\'s DOH group and the lender type; an older link keeps the program default', async () => {
     const sender = await openPage('', null, { jurisdiction: fruta });
     setRow(sender, 0, '.dc-tr-prog', 'prop123');

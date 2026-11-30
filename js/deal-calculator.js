@@ -4043,6 +4043,15 @@
     ['dc-market-rent-mode', 'dc-market-bedroom'].forEach(function (id) {
       document.getElementById(id).addEventListener('change', recalculate);
     });
+    // Tax-exempt permanent loan and DOH's lender key (Codex P2, #3103): picking tax-exempt bonds marks the first
+    // mortgage Tax-exempt (T); going back to taxable returns a T it set to Conventional (C). The schedule also
+    // reads T whenever the engine applied the tax-exempt rate, so the two can never disagree.
+    var permKindEl = document.getElementById('dc-perm-kind'), lenderTypeEl = document.getElementById('dc-senior-lender-type');
+    if (permKindEl && lenderTypeEl) permKindEl.addEventListener('change', function () {
+      if (permKindEl.value === 'tax_exempt') lenderTypeEl.value = 'T';
+      else if (lenderTypeEl.value === 'T') lenderTypeEl.value = 'C';
+      recalculate();
+    });
     var gsfApply = document.getElementById('dc-gsf-apply');
     if (gsfApply) gsfApply.addEventListener('click', applyGrossSfEstimate);
     var gsfField = document.getElementById('dc-gross-sf');
@@ -4998,7 +5007,7 @@
     var rowsEl = document.getElementById('dc-pf-rows');
     if (!pf || !rowsEl) return;
     function val(id) { var e = document.getElementById(id); return e ? String(e.value).trim() : ''; }
-    var s = pf.summarize({ result: result, tranches: result.tranches || [], seniorLenderType: val('dc-senior-lender-type'),
+    var s = pf.summarize({ result: result, tranches: result.tranches || [], seniorLenderType: result.permLoan && result.permLoan.applied ? 'T' : val('dc-senior-lender-type'),
       capRatePct: val('dc-pf-cap-rate'), capLvrPct: val('dc-pf-cap-lvr'),
       appraisedValue: val('dc-pf-appraised'), appraisedLvrPct: val('dc-pf-appraised-lvr') });
     _lastPermanentFinancing = pf.exportView(s);
