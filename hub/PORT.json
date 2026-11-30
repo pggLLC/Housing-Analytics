@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "393bd0fa31aae6592f18e938a75076f4b6cd5964",
+  "commit": "ed3e82cb29ddee849da0ce0c9ae74a8e1c720a99",
   "dirty": false
  },
  "files": {
@@ -55,7 +55,7 @@
   "hub/deal-extras.js": "5cb25e3b7d9d15d6f63b2ac5101fb617e14c4af16c63fee0eb67a5e8459af54a",
   "hub/deal-file.js": "0d379b7557508e1c914846e83c5f6b2b1e7786780674a800205674c7a80c5696",
   "hub/deal-quick-sale.js": "06c884afd1a01c60c38f6bd1bcab2d334e1c5982abf2d99153ba2bcd5cc44525",
-  "hub/deal-quick.js": "f4f6f05584fafc60349b1d112637a2ea90eef51b24822698bd4b7fb39e4981b8",
+  "hub/deal-quick.js": "3672f2f13f2f63742697dfe392159fc690a37f6236b64abf5287feb908469b6a",
   "hub/deal-tool.js": "daa3f0e65b63d02ad7c8c5efb38bdc590a569772de4c7611ebd77591c410ac07",
   "hub/deal-town.js": "ff1d569519879d746c28fc8bd1ba4fdcadd3d084893bbcdceacb4b99b239a998",
   "hub/deals.js": "c69b7548489d8f49cf56c1eb7081cd4a00bfd7dac89d97eef32fdacaf5a8abf4",

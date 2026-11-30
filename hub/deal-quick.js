@@ -61,11 +61,14 @@
     var pc = ctx && ctx.p123 === 'open' ? null : pilotCap(def, ctx);
     if (pc) return { max: pc.max, min: null, rate: pc.terms.rate_pct, url: 'https://www.chfainfo.com/rental-housing/housing-credit',
       rule: 'CHFA’s ' + pc.year + ' ' + pc.round + ' pilot (QAP 3.B.9): ' + money(pc.perUnit) + ' a home, up to ' + money(pc.appMax) + ', offered with a credit award. Must-pay at ' + pc.terms.rate_pct + '% over ' + pc.terms.amortization_years + ' years.',
-      amountCap: pc.appMax, costPct: null, byCost: false, pilot: true };
-    if (def.k === 'p123' && ctx && ctx.p123 === 'open') {
+      amountCap: pc.appMax, costPct: null, byCost: false, pilot: true, years: pc.terms.amortization_years };
+    // No pilot for this credit year and round (QAP 3.B.9 sets 2027 and 2028 only): Prop 123 money then comes from the
+    // open round, on its terms, never the pilot's 40 years (Codex on HA #3102).
+    if (def.k === 'p123' && ctx) {
       var o = softCapProgram(def, softDoc, tdc);
-      o.rate = OPEN_ROUND.rate; o.url = OPEN_ROUND.url; o.open = true;
-      o.rule = 'OEDIT open round (guidelines 18 Oct 2026): 2.5% fixed, up to 30 years, amortizing or interest-only as CHFA underwriting sets, balance due at refinance, sale or maturity; least of 1.05 coverage with the senior loan, 10% of cost or $6,000,000; $400,000 minimum.';
+      o.rate = OPEN_ROUND.rate; o.url = OPEN_ROUND.url; o.open = true; o.years = OPEN_ROUND.years;
+      o.rule = (ctx.p123 === 'open' ? '' : 'CHFA’s pilot does not cover a ' + ctx.year + ' credit, so this uses the open round. ') +
+        'OEDIT open round (guidelines 18 Oct 2026): 2.5% fixed, up to 30 years, amortizing or interest-only as CHFA underwriting sets, balance due at refinance, sale or maturity; least of 1.05 coverage with the senior loan, 10% of cost or $6,000,000; $400,000 minimum.';
       return o;
     }
     return softCapProgram(def, softDoc, tdc);
@@ -407,8 +410,9 @@
       // OEDIT's Prop 123 loan must be repaid from operations (QAP 3.B.9: "must-pay position"), never deferred.
       // Either way it is must-pay: its payments come out of operations and count in the coverage the senior loan is sized to.
       if (d.k === 'p123') {
-        var open = c.open, io = open && q.p123 && q.p123.pay === 'interest_only', yrs = open ? OPEN_ROUND.years : 40;
-        return { id: i + 1, program: d.program, amount: amt, mode: 'loan', rate: c.rate || 2.5, term: yrs, maturity: yrs, ioYears: 0,
+        // Pilot terms only when a pilot rule was found for the year and round; otherwise the open round's (c.years).
+        var open = !c.pilot, io = open && q.p123 && q.p123.pay === 'interest_only', yrs = c.years;
+        return { id: i + 1, program: d.program, amount: amt, mode: 'loan', rate: c.rate != null ? c.rate : OPEN_ROUND.rate, term: yrs, maturity: yrs, ioYears: 0,
           loanType: io ? 'interest_only' : 'amortizing', cashflowPayPct: 100, priority: 6 + i };
       }
       // The others take their repayment from the program record (deal math deep dive, 30 Nov 2026, finding 5): a
