@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-11-30T18:41:55.909Z",
+    "generated_at": "2026-11-30T19:01:38.462Z",
     "root": "data/",
     "file_count": 2003,
-    "total_size_bytes": 232697009,
+    "total_size_bytes": 232697007,
     "kinds": {
       "json": 1954,
       "geojson": 35,
@@ -39265,8 +39265,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16187,
-      "mtime": "2026-11-30T18:41:54.327Z",
+      "size_bytes": 16185,
+      "mtime": "2026-11-30T19:01:36.203Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39290,7 +39290,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-11-30T18:41:53.946Z",
+      "mtime": "2026-11-30T19:01:35.803Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
