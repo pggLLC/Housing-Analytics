@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-11-30T14:05:58.280Z",
+    "generated_at": "2026-11-30T16:05:58.980Z",
     "root": "data/",
     "file_count": 2003,
-    "total_size_bytes": 232682975,
+    "total_size_bytes": 232688948,
     "kinds": {
       "json": 1954,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-11-29T23:28:54.894Z",
+      "mtime": "2026-11-30T16:05:53.934Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -39265,8 +39265,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16185,
-      "mtime": "2026-11-29T23:28:57.196Z",
+      "size_bytes": 16187,
+      "mtime": "2026-11-30T16:05:56.445Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39289,8 +39289,8 @@
     {
       "path": "paper/model-parameters.json",
       "kind": "json",
-      "size_bytes": 6274,
-      "mtime": "2026-11-29T23:28:56.653Z",
+      "size_bytes": 6275,
+      "mtime": "2026-11-30T16:05:55.868Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -41270,8 +41270,8 @@
     {
       "path": "policy/co-developer-funding-guide.json",
       "kind": "json",
-      "size_bytes": 436748,
-      "mtime": "2026-11-18T16:50:08.444Z",
+      "size_bytes": 441865,
+      "mtime": "2026-11-30T16:04:46.745Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -41365,8 +41365,8 @@
     {
       "path": "policy/developer-ownership-funding.json",
       "kind": "json",
-      "size_bytes": 23735,
-      "mtime": "2026-11-25T19:26:55.567Z",
+      "size_bytes": 23928,
+      "mtime": "2026-11-30T16:04:46.745Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -42423,8 +42423,8 @@
     {
       "path": "policy/soft-funding-status.json",
       "kind": "json",
-      "size_bytes": 46936,
-      "mtime": "2026-11-10T13:57:51.439Z",
+      "size_bytes": 47596,
+      "mtime": "2026-11-30T16:04:46.757Z",
       "shape": "object",
       "keys": [
         "lastUpdated",

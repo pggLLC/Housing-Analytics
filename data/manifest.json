@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T14:06:01.427025Z",
+  "generated": "2026-11-30T16:06:03.150247Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9144,12 +9144,12 @@
     "data/paper/figures.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 16185
+      "bytes": 16187
     },
     "data/paper/model-parameters.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 6274
+      "bytes": 6275
     },
     "data/pipeline/content.json": {
       "featureCount": 0,
@@ -9524,7 +9524,7 @@
     "data/policy/co-developer-funding-guide.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 436748
+      "bytes": 441865
     },
     "data/policy/colorado-deal-rules.json": {
       "featureCount": 0,
@@ -9544,7 +9544,7 @@
     "data/policy/developer-ownership-funding.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 23735
+      "bytes": 23928
     },
     "data/policy/fee-reductions.json": {
       "featureCount": 0,
@@ -9764,7 +9764,7 @@
     "data/policy/soft-funding-status.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 46936
+      "bytes": 47596
     },
     "data/policy/state-housing-laws.json": {
       "featureCount": 0,
