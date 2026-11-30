@@ -500,9 +500,10 @@
             _row('1st Mortgage',  _fmtM(stack.firstMortgage)),
             _row('Local Soft',    _fmtM(stack.localSoft)),
             _row('Deferred Fee',  _fmtM(stack.deferredFee)),
-            (stack.unavailableReason === 'soft_funding_missing' ? '<tr data-unavailable-reason="soft_funding_missing"><td colspan="2">Local soft-funding amount is missing; what is left for the mortgage is unavailable.</td></tr>' : ''),
             _row('Left for mortgage and other sources', _fmtM(stack.leftForMortgage)),
-            (stack.unavailableReason === 'mortgage_needs_income' ? '<tr data-unavailable-reason="mortgage_needs_income"><td colspan="2">The first mortgage depends on rents and operating costs, which this card does not have. Size it in the Deal Calculator (CHFA needs at least 1.15 debt coverage).</td></tr>' : ''),
+            (stack.unavailableReason ? '<tr data-unavailable-reason="' + _esc(stack.unavailableReason) + '"><td colspan="2">' + (stack.unavailableReason === 'mortgage_needs_income'
+              ? 'The first mortgage depends on rents and operating costs, which this card does not have. Size it in the Deal Calculator (CHFA needs at least 1.15 debt coverage).'
+              : 'Local soft-funding amount is missing; what is left for the mortgage is unavailable.') + '</td></tr>' : ''),
           '</table>',
         '</div>',
       '</section>',
