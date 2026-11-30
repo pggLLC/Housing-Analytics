@@ -1000,16 +1000,23 @@
         // The caller has already committed to the picker (the previous
         // site's results are hidden and no buffer ran), so a silent failure
         // left an empty picker and a pending card (Codex review of #1888).
-        // Say what failed and what to do instead.
-        _showTractPickerFailure();
+        // Say what failed and what to do instead. A load for an earlier site
+        // that a newer one replaced says nothing.
+        var st = picker.loadState ? picker.loadState() : null;
+        if (st && st.state !== 'failed') return;
+        _showTractPickerFailure(!!(st && st.signin));
       });
     return true;
   }
 
-  function _showTractPickerFailure() {
+  var SIGNIN_RAN_OUT = 'Your member sign-in ran out while this page was open, so the census tracts did not load. '
+    + 'Reload the page to sign in again.';
+
+  function _showTractPickerFailure(signin) {
     var tier = $id('pmaScoreTier');
     if (tier) {
-      tier.textContent = 'Census tract data did not load, so the tract picker could not open. '
+      tier.textContent = signin ? SIGNIN_RAN_OUT
+        : 'Census tract data did not load, so the tract picker could not open. '
         + 'Reload the page to try again, or choose Buffer to screen this site with a radius.';
     }
     var boundary = $id('pmaScoreBoundary');
@@ -1347,6 +1354,25 @@
       if (_method === 'tract') {
         var picker = window.PMATractPicker;
         var picked = picker && picker.getSelectedGeoids ? picker.getSelectedGeoids() : [];
+        // An empty picker that is still loading, or whose files never came,
+        // is not one the reader has to fill: say what happened instead.
+        var load = picker && picker.loadState ? picker.loadState() : null;
+        if ((!picked || !picked.length) && load && (load.state === 'loading' || load.state === 'failed')) {
+          if (load.state === 'loading') {
+            alert('The census tracts are still loading. Press Run Analysis again once they show on the map.');
+          } else if (load.signin) {
+            alert(SIGNIN_RAN_OUT);
+          } else {
+            // Try the files again at this site; the picker fills when they come.
+            _startTractPicker(lat, lon);
+            alert('The census tracts did not load, so they are loading again now. Press Run Analysis once they show on the map. If they still do not show, reload the page.');
+          }
+          if (evt) {
+            evt.preventDefault();
+            evt.stopImmediatePropagation();
+          }
+          return;
+        }
         if (!picked || !picked.length) {
           alert('Tract picker is empty. Click census tracts on the map to add them to the PMA, then run analysis again.');
           if (evt) {

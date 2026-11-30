@@ -142,7 +142,7 @@ test('Deep Dive: the funding group label describes the median split the file com
 
 test('Deep Dive: a ratio of medians is never labelled as household cost burden', () => {
   const dd = read('hub/deep-dive.js');
-  const geo = dd.match(/function geography\(d\) \{[\s\S]*?var chas = d\.chas/)[0];
+  const geo = dd.match(/function geography\(d(?:, params)?\) \{[\s\S]*?var chas = d\.chas/)[0];
   assert.match(geo, /t\.median_gross_rent/);
   assert.match(geo, /t\.median_hh_income/);
   const bands = dd.match(/var RATIO_BANDS = \[[^\n]*\];/)[0];

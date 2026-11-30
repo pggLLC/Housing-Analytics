@@ -54,7 +54,9 @@
     if (o.maxNativeZoom != null) options.maxNativeZoom = o.maxNativeZoom;
     if (o.pane) options.pane = o.pane;
     if (o.opacity != null) options.opacity = o.opacity;
-    return global.L.tileLayer(url, options);
+    var layer = global.L.tileLayer(url, options);
+    layer.on('add', function () { coFrame(layer._map); });
+    return layer;
   }
 
   function esri(service, opts) {
@@ -171,6 +173,54 @@
     return !!(global.matchMedia && global.matchMedia('(prefers-color-scheme: dark)').matches);
   }
   /** OpenStreetMap streets. opts.dark (default: the page's theme) shows them dark. */
+  // ---- Colorado frame (paul's map rule): no map zooms or pans out past about 50 miles beyond the
+  // Colorado border. Every Leaflet map gets it: an init hook when Leaflet is already on the page, and
+  // again from street()/standard() for pages that load Leaflet after this file. A map that opens on one
+  // place keeps its own view; this only sets the outer limit. Opt out with L.map(el, { coBounds: false }).
+  // Colorado: 36.99 to 41.01 N, 109.06 to 102.04 W. 50 miles is 0.72 degrees of latitude and about 0.93
+  // degrees of longitude at Colorado's latitude (69.17 x cos 39 = 53.8 miles a degree).
+  var CO_LIMIT = [[36.99 - 0.72, -109.06 - 0.93], [41.01 + 0.72, -102.04 + 0.93]];
+  function coFrame(map) {
+    var L = global.L;
+    if (!L || !map || map.__coFrame || (map.options && map.options.coBounds === false)) return map;
+    map.__coFrame = true;
+    var limit = L.latLngBounds(CO_LIMIT);
+    var own = map.options.maxBounds ? L.latLngBounds(map.options.maxBounds) : null;
+    if (!own || !limit.contains(own)) map.setMaxBounds(limit);
+    if (!Object.prototype.hasOwnProperty.call(map.options, 'maxBoundsViscosity')) map.options.maxBoundsViscosity = 1;
+    var ownMin = Object.prototype.hasOwnProperty.call(map.options, 'minZoom') ? map.options.minZoom || 0 : 0;
+    var floor = 0, setMin = L.Map.prototype.setMinZoom;
+    // A page's own floor (setMinZoom, now or later) is kept, but never below the measured one.
+    map.setMinZoom = function (z) { ownMin = z || 0; return setMin.call(map, Math.max(ownMin, floor)); };
+    function fit() {
+      var size = map.getSize();
+      if (!size.x || !size.y) return;
+      // Measure unsnapped, from no floor, so a wider window can zoom out again.
+      var snap = map.options.zoomSnap;
+      map.options.minZoom = 0; map.options.zoomSnap = 0;
+      var inside = map.getBoundsZoom(limit, true);
+      map.options.zoomSnap = snap;
+      // The farthest-out view keeps the whole window inside the 50-mile line. On a tall phone or a very
+      // wide window that means a closer view of part of the state; pan for the rest (paul, 29 Nov 2026:
+      // "If the phone needs a closer zoom that is fine, I just don't want to be able to scroll out
+      // beyond the state").
+      floor = inside;
+      setMin.call(map, Math.max(ownMin, floor));
+    }
+    map.on('resize', fit);
+    map.whenReady(fit);
+    fit();
+    return map;
+  }
+  function installCoFrame() {
+    var L = global.L;
+    if (!L || !L.Map || L.Map.__coFrameHook) return;
+    L.Map.__coFrameHook = true;
+    L.Map.addInitHook(function () { coFrame(this); });
+  }
+  installCoFrame();
+  if (global.document && global.document.addEventListener) global.document.addEventListener('DOMContentLoaded', installCoFrame);
+
   function street(opts) {
     var o = opts || {};
     var dark = o.dark == null ? isDark() : !!o.dark;
@@ -192,6 +242,7 @@
     layer.on('remove', function () {
       if (credited) { credited.removeAttribution(BACKUP_ATTR); credited = null; }
     });
+    layer.on('add', function () { coFrame(layer._map); });
     return layer;
   }
   /** Esri World Imagery. */
@@ -199,7 +250,9 @@
     var o = opts || {};
     var options = { attribution: SAT_ATTR, maxZoom: o.maxZoom || DISPLAY_MAX };
     if (o.pane) options.pane = o.pane;
-    return global.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', options);
+    var layer = global.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', options);
+    layer.on('add', function () { coFrame(layer._map); });
+    return layer;
   }
   /**
    * Open a map on the street map and give it the Streets / Satellite switch and a scale bar in miles.
@@ -207,6 +260,7 @@
    */
   function standard(map, opts) {
     var o = opts || {};
+    coFrame(map);
     var base = street(o), sat = satellite(o), layers = { 'Streets (OpenStreetMap)': base, 'Satellite (Esri)': sat };
     Object.keys(o.extra || {}).forEach(function (k) { layers[k] = o.extra[k]; });
     base.addTo(map);
@@ -219,6 +273,8 @@
     street: street,
     satellite: satellite,
     standard: standard,
+    coFrame: coFrame,
+    CO_LIMIT: CO_LIMIT,
     scale: function (map) { return global.L.control.scale({ imperial: true, metric: false, position: 'bottomleft' }).addTo(map); },
     STREET_ATTR: OSM_ATTR,
     SATELLITE_ATTR: SAT_ATTR,

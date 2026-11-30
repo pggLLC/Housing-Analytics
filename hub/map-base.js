@@ -267,7 +267,42 @@
     });
   }
 
-  global.LabMapBase = { attach: attach, geoOf: geoOf, tileSet: tileSet, BASES: BASES, BACKUP: BACKUP, chosen: chosen, KEY: KEY,
+  // ---- Colorado frame for the Leaflet maps (site picker, market area): paul's map rule, no map zooms or
+  // pans out past about 50 miles beyond the Colorado border. Housing-Analytics js/config/basemaps.js
+  // coFrame() does the same for the older pages; keep the two alike. 50 miles is 0.72 degrees of latitude
+  // and about 0.93 degrees of longitude at Colorado's latitude (69.17 x cos 39 = 53.8 miles a degree); the
+  // state's box and the line both come from site/map-kit.js (LabMap.BOX, LabMap.LIMIT).
+  function coFrame(map) {
+    var L = global.L, K = global.LabMap;
+    if (!L || !K || !map || map.__coFrame) return map;
+    map.__coFrame = true;
+    var M = K.LIMIT;
+    var limit = L.latLngBounds([[M.s, M.w], [M.n, M.e]]);
+    map.setMaxBounds(limit);
+    map.options.maxBoundsViscosity = 1;
+    // A floor set later (setMinZoom) is kept, but never below the measured one.
+    var ownMin = 0, floor = 0, setMin = L.Map.prototype.setMinZoom;
+    map.setMinZoom = function (z) { ownMin = z || 0; return setMin.call(map, Math.max(ownMin, floor)); };
+    function fit() {
+      var size = map.getSize();
+      if (!size.x || !size.y) return;
+      var snap = map.options.zoomSnap;
+      map.options.minZoom = 0; map.options.zoomSnap = 0;
+      var inside = map.getBoundsZoom(limit, true);
+      map.options.zoomSnap = snap;
+      // The whole window stays inside the 50-mile line. On a tall phone or a very wide window that means
+      // a closer view of part of the state; pan for the rest (paul, 29 Nov 2026: "If the phone needs a
+      // closer zoom that is fine, I just don't want to be able to scroll out beyond the state").
+      floor = inside;
+      setMin.call(map, Math.max(ownMin, floor));
+    }
+    map.on('resize', fit);
+    map.whenReady(fit);
+    fit();
+    return map;
+  }
+
+  global.LabMapBase = { coFrame: coFrame, attach: attach, geoOf: geoOf, tileSet: tileSet, BASES: BASES, BACKUP: BACKUP, chosen: chosen, KEY: KEY,
     // How many maps are held (qa/map-kit.test.js checks it never outgrows the maps on the page).
     held: function () { return maps.length; } };
 })(typeof window !== 'undefined' ? window : this);

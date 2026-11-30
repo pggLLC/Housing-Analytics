@@ -328,6 +328,9 @@
       if (summaryEl) summaryEl.setAttribute('aria-label', 'Watchlist, ' + arr.length + ' saved');
       if (!bodyEl) return;
       var addCurrentHtml = _addCurrentBtn();
+      // Nothing saved and nothing on this page to save: the corner star would only read "(0)" over the page's
+      // text (Deal Calculator before a county, 29 Nov 2026 review), so it stays out of the way until it has a use.
+      root.style.display = (!arr.length && !addCurrentHtml) ? 'none' : '';
       if (!arr.length) {
         bodyEl.innerHTML = addCurrentHtml +
           '<p style="color:var(--muted);font-size:.8125rem;margin:0;">No saved jurisdictions yet. ' +
@@ -378,6 +381,11 @@
     }
     _refresh();
     onChange(_refresh);
+    // The corner star hides while there is nothing to show (see _refresh), so it must come back the moment the page
+    // gains a place to save: a jurisdiction picked on this page, or a project loaded (Codex on #3082).
+    ['workflow:step-updated', 'workflow:project-loaded', 'hna:geography-changed', 'popstate', 'hashchange'].forEach(function (ev) {
+      (ev === 'popstate' || ev === 'hashchange' ? window : document).addEventListener(ev, _refresh);
+    });
     document.addEventListener('watchlist:changed', _refresh);
   }
 

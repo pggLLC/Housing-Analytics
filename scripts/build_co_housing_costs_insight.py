@@ -1304,6 +1304,27 @@ if HAS_FOLIUM:
         def js(self) -> str:
             return _street_backup_js(self.layer.get_name(), self._parent.get_name())
 
+    class _CoFrame(MacroElement):
+        """Load the site's map config after Leaflet and frame the map to Colorado.
+
+        A map child, so its header lands after folium's Leaflet scripts and its
+        script runs after the map exists (a root-script element would run first).
+        """
+
+        _template = Template(
+            "{% macro header(this, kwargs) %}"
+            '<script src="/js/config/basemaps.js"></script>'
+            "{% endmacro %}"
+            "{% macro script(this, kwargs) %}"
+            "if (window.COHOBasemaps && COHOBasemaps.coFrame) "
+            "COHOBasemaps.coFrame({{ this._parent.get_name() }});"
+            "{% endmacro %}"
+        )
+
+        def __init__(self) -> None:
+            super().__init__()
+            self._name = "CoFrame"
+
 
 def _make_choropleth_map(
     geojson: Any,
@@ -1335,7 +1356,13 @@ def _make_choropleth_map(
     # its credit joins the map when it does. Same layers and credits as the
     # interactive site maps (js/config/basemaps.js). Not CARTO: its keyless
     # tiles now come back with "API KEY REQUIRED" painted across them.
-    m = folium.Map(location=list(center), zoom_start=zoom, tiles=None, max_bounds=True)
+    # paul's map rule (29 Nov 2026): no map zooms or pans out past about 50
+    # miles beyond the Colorado border. max_bounds alone leaves folium's default
+    # of the whole world, so the box is named here (Colorado plus 0.72 degrees of
+    # latitude and 0.93 of longitude, as in js/config/basemaps.js), and the
+    # site's coFrame() then measures the farthest-out zoom for the frame's size.
+    m = folium.Map(location=list(center), zoom_start=zoom, tiles=None, max_bounds=True,
+                   min_lat=36.27, max_lat=41.73, min_lon=-109.99, max_lon=-101.11)
     streets = folium.TileLayer(
         tiles="https://tile.openstreetmap.org/{z}/{x}/{y}.png",
         attr=_OSM_ATTR, name="Streets (OpenStreetMap)",
@@ -1395,6 +1422,7 @@ def _make_choropleth_map(
     tooltip_layer.add_to(m)
 
     folium.LayerControl().add_to(m)
+    _CoFrame().add_to(m)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     m.save(str(out_path))

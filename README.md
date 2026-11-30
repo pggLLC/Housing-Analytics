@@ -1,46 +1,65 @@
 # COHO Analytics
 
-> COHO Analytics is a data-driven decision-support platform for affordable housing professionals — developers, housing authorities, policymakers, and researchers navigating LIHTC allocations, market feasibility, and housing affordability.
+**Colorado housing data, sourced and dated, for the people who plan and build affordable homes.**
 
-[![Deploy to GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-brightgreen)](https://pggllc.github.io/Housing-Analytics/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Open PRs](https://img.shields.io/github/issues-pr/pggLLC/Housing-Analytics)](https://github.com/pggLLC/Housing-Analytics/pulls)
+Live at **[cohoanalytics.com](https://cohoanalytics.com)**. Free to use. MIT licensed.
+
+COHO Analytics answers three questions for any Colorado county, town or census-designated place:
+
+1. **What does this place need?** A housing needs assessment for each of 546 geographies: households by income, cost burden, homes short at each income level, and the state demography forecast.
+2. **Would a project work here?** A deal calculator (sources and uses, tax credits, debt and the gap), a market check with rents and capture, and an opportunity finder for 4% and 9% tax credit deals.
+3. **What is changing?** Tax credit awards, funding programs, legislation, deadlines and dated housing news.
+
+Its readers are town and county staff, housing authorities, developers, lenders and advocates.
+
+## How it is built
+
+- **Static site.** Plain HTML, CSS and JavaScript served by GitHub Pages. There is no framework, bundler or server.
+- **Data is committed, not fetched live.** Scheduled GitHub Actions pull from Census (ACS, CHAS, LEHD, building permits), HUD, DOLA, CHFA, FRED and others, validate the results, and commit JSON to `data/`. Pages read those files.
+- **Every figure carries its source and date.** Missing data is shown as missing, never as zero. Methods are documented on the site's [Methods](https://cohoanalytics.com/methods.html) page.
+- **Member tools are separate.** Gated tools are served from a private repository and are not part of this one.
+
+## Run it locally
+
+```bash
+npm install
+npx http-server . -p 8765 --silent   # then open http://127.0.0.1:8765
+```
+
+There is no build step. Node 22 is what CI uses.
+
+## Test it
+
+```bash
+npm test                 # Node checks: data validation, calculations, page contracts, accessibility guards
+pytest tests/ -v         # Python data-pipeline checks
+```
+
+## Where things live
+
+| Path | What is there |
+|---|---|
+| `*.html`, `places/` | Pages. `places/` holds one static profile per Colorado place. |
+| `hub/` | The shared site shell: navigation, place picker, page components. |
+| `js/` | Page logic and calculation engines (deal engine, needs assessment, market analysis). |
+| `css/` | Site theme and page styles. Design tokens live in `css/site-theme.css`. |
+| `data/` | Committed data files, each with its source and vintage. |
+| `scripts/` | Data pipelines (Node and Python) and audits. |
+| `test/`, `tests/` | Node tests and Python tests. |
+| `.github/workflows/` | Data refreshes, CI checks and deployment. |
+| `docs/` | Methodology, data sources and runbooks. |
+
+**New here?** Read [`GUIDE.md`](GUIDE.md) next: how a number travels from a federal API to the screen, and what will surprise you. [`AGENTS.md`](AGENTS.md) holds the contribution rules. Method write-ups: [deal predictor](docs/guides/deal-predictor.md), [operating pro forma](docs/guides/pro-forma.md), [market area analysis](docs/guides/pma-analysis.md), [data quality](docs/DATA_QUALITY.md).
 
 ---
 
-**New here?** [`GUIDE.md`](GUIDE.md) is the orientation: what this is, how to
-run it, how a number gets from a federal API to the screen, and the handful of
-things that will surprise you. This README is the feature catalogue.
+## Reference
 
----
-
-## Overview
-
-COHO Analytics is a static web application providing comprehensive data insights on:
-- **State LIHTC Allocations** — IRS per-capita cap data, year-over-year comparisons
-- **Colorado Market Deep Dive** — CHFA priorities, Denver metro trends, AMI gap analysis
-- **Economic Indicators** — Federal Reserve FRED data, construction costs, CPI
-- **Legislative Tracker** — AHCIA, CRA expansion, housing policy updates
-- **Regional Analysis** — Multifamily trends, CRA footprints, national allocation maps
-
-## Feature guides
-
-Reference documentation for each of the four analysis modules. Each guide covers what the module does, its inputs, methodology with code anchors, output interpretation, and known limitations.
-
-- [**Deal Predictor**](docs/guides/deal-predictor.md) — recommends 9% / 4% / Either execution with plain-English rationale
-- [**Operating Pro Forma**](docs/guides/pro-forma.md) — 15-year NOI / DSCR / cash-flow projection
-- [**Retired QAP Simulator (archive)**](docs/archive/qap-simulator.md) — removed because the scoring relied on synthesized, unverified award data
-- [**Primary Market Area (PMA) Analysis**](docs/guides/pma-analysis.md) — site-level composite scoring
-
-See also:
-- [`docs/DATA_QUALITY.md`](docs/DATA_QUALITY.md) — data-pipeline freshness, corruption, schema, and workflow-failure signals
-- [`docs/api/`](docs/api/) — auto-generated JSDoc API reference
-- [`docs/reports/test-coverage.md`](docs/reports/test-coverage.md) — weekly test-assertion coverage report
-- [`docs/reports/a11y-baseline-2026.md`](docs/reports/a11y-baseline-2026.md) — WCAG 2.1 AA baseline
+The sections below are the detailed catalogue.
 
 ## Repository inventory
 
-Current tracked inventory: **82 top-level / 577 total HTML pages**, **84 workflows**, **361 JavaScript files under `js/`**, and **546 geographies** (**64 counties / 272 places / 210 CDPs**).
+Current tracked inventory: **82 top-level / 577 total HTML pages**, **84 workflows**, **352 JavaScript files under `js/`**, and **546 geographies** (**64 counties / 272 places / 210 CDPs**).
 
 Run `node scripts/compute-inventory.mjs` to verify these counts locally. CI runs the same check and fails when this line drifts from the tracked files or geography registry.
 

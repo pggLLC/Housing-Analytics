@@ -216,7 +216,12 @@ function assertNarrativeHomeValueAgreement(ctx, profile, label) {
     return;
   }
   assert(html.includes(ctx.window.HNAUtils.fmtMoney(info.value)), `${label}: narrative should use the shared home-value amount`);
-  assert(html.includes(info.sourceText), `${label}: narrative should use the shared home-value source/vintage`);
+  // The narrative cites the same source and vintage in report style
+  // ("Zillow Home Value Index for the city, October 2026"); the raw
+  // sourceText stays on the page's value card.
+  const cite = ctx.window.HNANarratives._internals.homeValueCitation(info);
+  assert(cite && html.includes(cite), `${label}: narrative should cite the shared home-value source/vintage (${cite})`);
+  assert(!/ · /.test(cite), `${label}: citation should not carry the card's dot-separated source tag: ${cite}`);
   assert(!html.includes('ACS 2020–2024'), `${label}: narrative should not carry the old hard-coded ACS vintage`);
 }
 

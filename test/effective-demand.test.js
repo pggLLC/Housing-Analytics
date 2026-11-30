@@ -7,10 +7,10 @@ const vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const EffectiveDemand = require('../js/project-market-study/effective-demand.js');
 const scenarios = [
-  'fruita-commons.scenario.json',
-  'fruita-commons-compact.scenario.json',
-  'fruita-commons-family.scenario.json',
-  'fruita-commons-broad-income.scenario.json'
+  'example-for-sale.scenario.json',
+  'example-for-sale-compact.scenario.json',
+  'example-for-sale-family.scenario.json',
+  'example-for-sale-broad-income.scenario.json'
 ].map((name) => require(path.join(ROOT, 'data/fixtures', name)));
 
 function loadOwnershipNeed() {
@@ -116,7 +116,7 @@ scenarios.forEach((doc) => {
 const source = fs.readFileSync(path.join(ROOT, 'js/project-market-study/effective-demand.js'), 'utf8');
 const banned = ['capture rate', 'capture rates', 'absorption', 'sellout', 'time-phasing', 'forecast', 'will buy', 'qualified buyer', 'mortgage-ready buyers'];
 banned.forEach((term) => assert.ok(!source.toLowerCase().includes(term), `banned module language: ${term}`));
-['Fruita Commons', 'fruita-commons', '486295', '500000'].forEach((term) => assert.ok(!source.includes(term), `fixture value leaked: ${term}`));
+['Fruita Commons', 'fruita-commons', 'example-for-sale', '486295', '500000'].forEach((term) => assert.ok(!source.includes(term), `fixture value leaked: ${term}`));
 
 const pkg = require('../package.json');
 assert.strictEqual(pkg.scripts['test:effective-demand'], 'node test/effective-demand.test.js');

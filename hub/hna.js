@@ -105,7 +105,9 @@
       'county-housing-cost-trends-acs-cohorts': 'Census ACS county estimates, 2009, 2014 and 2024',
       'zillow-zhvi-city-index': 'Zillow home value index, ' + asOf
     }[id] || asOf;
-    return src + (/^(medium|low)$/.test(m.confidence) ? ' · ' + m.confidence + ' confidence' : '');
+    // A note the HNA attaches to a figure (e.g. "Unconfirmed, small town: ...", owner's rule 28 Nov 2026)
+    // is shown with its source, before the confidence so the confidence can still be stripped where needed.
+    return src + (m.note ? ' \u00b7 ' + String(m.note) : '') + (/^(medium|low)$/.test(m.confidence) ? ' · ' + m.confidence + ' confidence' : '');
   }
 
   // What geography a digest value is, read from the digest's own geography_level, source_id and
@@ -239,6 +241,7 @@
   function whyMissing(m) {
     if (!m || m.value != null) return null;
     if (m.unavailable_reason) return m.unavailable_reason;
+    if (m.note) return String(m.note);
     return /^acs/i.test(m.source_id || '') ? 'The Census publishes no figure for this place in this survey.' : 'The source publishes no figure for this place.';
   }
   function missingReasons(digest) {
@@ -484,8 +487,12 @@
       var x = m(key);
       var at = scopeOf(d[key], key, sctx);
       if (at) at.metric = title;
-      return x ? Pl.card(title, fmt(x.value), detail || null, sourceOf(x, ctx), sourceUrl(x, ctx), at)
-        : Pl.card(title, null, [whyMissing(d[key]), detail].filter(Boolean).join(' ') || null, sourceOf(d[key], ctx) || 'Not in the HNA files for this place', d[key] ? sourceUrl(d[key], ctx) : null, at);
+      // A figure's review note (e.g. "Unconfirmed, small town") is shown on the card under the value, where it is
+      // seen without opening Source (owner, 28 Nov 2026), so it is taken out of the source line here.
+      var note = (x || d[key] || {}).note ? String((x || d[key]).note) : '';
+      var src = function (s) { return note ? String(s || '').replace(' \u00b7 ' + note, '') : s; };
+      return x ? Pl.card(title, fmt(x.value), [note, detail].filter(Boolean).join(' ') || null, src(sourceOf(x, ctx)), sourceUrl(x, ctx), at)
+        : Pl.card(title, null, [whyMissing(d[key]), detail].filter(Boolean).join(' ') || null, src(sourceOf(d[key], ctx)) || 'Not in the HNA files for this place', d[key] ? sourceUrl(d[key], ctx) : null, at);
     };
     var word = function (title, key, detail) { return mc(title, key, String, detail).replace('<div class="metric">', '<div class="metric word">'); };
     var pv = function (k) { return p[k] == null || p[k] === '' ? null : Number(p[k]); };
@@ -741,7 +748,9 @@
         also: [{ label: 'Commuting across Colorado', href: '#/opportunity/commuting' + (isCounty ? '' : '?town=' + encodeURIComponent(geoid) + '&at=cj-town') }] });
     }
 
-    // The place against its county on six measures, each marked better, worse or similar in words.
+    // The place against its county on six measures, each marked better, worse or similar in words. The chart's own
+    // "Show the numbers" table carries the difference column; the second, always-open copy of the same rates and its
+    // repeated source line came out (paul, 29 Nov: repeat only when it adds detail).
     function versusCounty() {
       var CC = global.HNACountyComparison;
       if (!Viz || !CC || isCounty || !fips || fips === geoid) return '';
@@ -762,13 +771,10 @@
         if (t && !srcs.some(function (y) { return y[0] === t; })) srcs.push([t, u]);
       }); });
       return '<h2>How this place compares to its county</h2><p>A county average hides its own spread. These are the same rates, worked the same way, for ' + esc(placeShort) + ' and ' + esc(countyName) + '.</p>' +
-        Viz.dotPairs({ title: placeShort + ' against ' + countyName, scope: '', answer: ans, rows: rows.map(function (r) { return r.slice(0, 4); }), placeName: placeShort, placeShort: placeShort, countyName: countyName,
+        Viz.dotPairs({ title: placeShort + ' against ' + countyName, scope: '', answer: ans, rows: rows.map(function (r) { return r.slice(0, 4).concat([CC.formatDelta(r[4].delta)]); }), placeName: placeShort, placeShort: placeShort, countyName: countyName,
           note: 'Rates only: a town usually has fewer households than its county, so counts compare little. A consolidated city and county, such as Denver or Broomfield, is the same land seen twice. Differences are in percentage points. Renter share and multifamily share describe the market and are not ranked.' +
             (res.skipped.length ? ' Not compared: ' + res.skipped.map(function (k) { return k.label.charAt(0).toLowerCase() + k.label.slice(1) + ' (' + k.reason + ')'; }).join('; ') + '.' : ''),
-          source: Pl.srcLine(srcs) }) +
-        '<div class="table-scroll"><table><caption>The same rates as a table</caption><thead><tr><th scope="col">Measure</th><th scope="col">' + esc(placeShort) + '</th><th scope="col">' + esc(countyName) + '</th><th scope="col" title="Place minus county, in percentage points">Difference</th><th scope="col">Reading</th></tr></thead><tbody>' +
-        rows.map(function (r) { return '<tr><th scope="row"' + (r[4].tip ? ' title="' + esc(r[4].tip) + '"' : '') + '>' + esc(r[0]) + '</th><td>' + pct(r[1]) + '</td><td>' + pct(r[2]) + '</td><td>' + esc(CC.formatDelta(r[4].delta)) + '</td><td>' + esc(r[3]) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
-        '<p class="metric-source">' + Pl.srcLine(srcs) + '</p>';
+          source: Pl.srcLine(srcs) });
     }
 
     // Three rents on one dollar scale: HUD's 2-bedroom Fair Market Rent for the county, the median rent
@@ -2691,7 +2697,7 @@
     var current = tabs.filter(function (x) { return x.id === tab; })[0];
     var nav = '<nav class="tabs" aria-label="Housing Needs Assessment chapters"><ul>' + tabs.map(function (x) {
       return '<li><a href="#/place/' + esc(geoid) + (x.id === first ? '' : '/' + x.id) + '"' + (x.id === tab ? ' aria-current="page"' : '') + '>' + esc(x.tab || x.title) +
-        (locked(x.id) ? ' <span class="tab-member">Members</span>' : '') + '</a></li>';
+        (FREE_TABS[x.id] || !Shell.memberTag ? '' : ' ' + Shell.memberTag()) + '</a></li>';
     }).join('') + '</ul></nav>';
     // The county's own page is in the lab too.
     var fips = place && place.rec.containing_county_fips;
@@ -2714,7 +2720,7 @@
       aside: tab === 'summary' ? '' : tools
     }) +
       // The summary is a prose page: no step bar (reorg rule), the chapters one tab away.
-      lifted.strip + (tab === 'summary' ? '' : stepPath(false, null, geoid)) + nav + '<h2 class="tab-title">' + esc(current.title) + '</h2>' + focusTables(lifted.body) +
+      lifted.strip + (tab === 'summary' ? '' : stepPath(false, null, geoid)) + nav + (FREE_TABS[tab] || locked(tab) || !Shell.memberTag ? '' : '<p class="member-tag-row">' + Shell.memberTag() + '</p>') + '<h2 class="tab-title">' + esc(current.title) + '</h2>' + focusTables(lifted.body) +
         (tab === 'summary' ? '<details class="place-about"><summary>About these figures: data strength, ranges and labels</summary>' + tools + '</details>' : '') + downloads(geoid, entry) + (tab === 'overview' ? shareCard(entry, place, county, locator(geoid, entry.label, fips, county, shared.data.counties)) : '') + nextStep(geoid, tab, entry) +
       (global.LabStrength ? global.LabStrength.footnote() : '') +
       '<p class="note">Census figures are survey estimates with margins of error, which are wide for small places. Each figure names its agency, dataset and year. ' +

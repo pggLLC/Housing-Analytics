@@ -145,7 +145,8 @@
       }
     });
     return { pool: pool, bySize: bySize, tracts: tl.length, unavailable: unavailable,
-      poolFor: function (b, br) { return value(count(b, br)); } };
+      poolFor: function (b, br) { return value(count(b, br)); },
+      bySizeFor: function (b, br) { var q = count(b, br); return q && q.value != null ? (q.byBedroom || null) : null; } };
   }
 
   // The bands a weak band can step down to (the unit grid's bands up to 80% that CHFA's table carries for the
@@ -240,6 +241,29 @@
     }).catch(function (e) { failed = 'The renter count did not load (' + (e && e.message ? e.message : 'network error') + '). Reload to try again.'; });
     return loading;
   }
+  // The bedroom split of each band's qualifying renters, for "Pre-fill from local need" (paul, 29 Nov 2026):
+  // the same count as this panel, in the same area (a saved market area for the county, else the whole county),
+  // for 1 to 3 bedroom homes (CHFA's default sizes; singles count for one-bedrooms).
+  // Resolves { byBand: { 30: { '1br': n, '2br': n, '3br': n }, ... }, area, tracts } or { unavailable: reason }.
+  global.DcMarketTest.localMix = function (fips, bands) {
+    var E = global.PMAMarketScoring;
+    if (!E || !E.chfaQualifiedRenters) return Promise.resolve({ unavailable: 'the site\u2019s renter count did not load' });
+    return Promise.resolve(load()).then(function () {
+      if (failed || !data) return { unavailable: failed || 'the renter count did not load' };
+      var saved = savedAreas(safeStorage(), fips);
+      var countyTracts = Object.keys(data.demand.tracts || {}).filter(function (g) { return g.slice(0, 5) === fips; });
+      var area = saved[0] ? { tracts: saved[0].tracts, label: saved[0].label + ' (saved in ' + saved[0].project + ')' } : { tracts: countyTracts, label: 'the whole county' };
+      var sizes = ['1br', '2br', '3br'], byBand = {};
+      bands.forEach(function (b) { byBand[b] = sizes; });
+      var cnt = countRenters(E, data, area.tracts, bands, byBand, sizes);
+      if (cnt.unavailable) return { unavailable: cnt.unavailable };
+      var out = {};
+      bands.forEach(function (b) { out[b] = cnt.bySize[b] || {}; });
+      // poolFor(band, sizes): the engine's own count for the sizes a mix actually offers (Codex, HA #3073: the
+      // three-size split does not add up to it when a size is left out).
+      return { byBand: out, area: area.label, tracts: cnt.tracts, poolFor: cnt.poolFor, bySizeFor: cnt.bySizeFor };
+    });
+  };
   function county() {
     var sel = doc.getElementById('dc-county-select');
     if (!sel || !/^08\d{3}$/.test(sel.value || '')) return null;

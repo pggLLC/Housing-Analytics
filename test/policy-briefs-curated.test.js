@@ -147,7 +147,7 @@ assert.strictEqual(hbBrief.related_data, 'data/policy/tax-credit-legislation.jso
 assert.strictEqual(hb.analysis_url, 'research-brief.html?id=hb26-1065-thiz-qap-2026');
 assert.strictEqual(payload.meta.brief_count, payload.briefs.length);
 assert.match(hbBrief.summary, /in lieu of standard state credit, not in addition to it/i);
-assert.match(hbBrief.summary, /not final until adopted/i);
+assert.match(hbBrief.summary, /adopted the separate 2027 TZ Credit Allocation Plan on November 19, 2026/i);
 assert.match(hbBrief.implications, /do not themselves establish THIZ eligibility/i);
 const hbBriefText = hbBrief.summary + ' ' + hbBrief.implications;
 const statesNoRuralSetAside = (text) =>

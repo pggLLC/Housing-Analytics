@@ -3,7 +3,7 @@
 // schedules and the A/B scenario comparison, as lab #333 did for the deal workspace). js/components/dc-member-gate.js.
 //
 // In Chromium, with Mesa County picked in the quick start:
-// 1. On the public site the lender schedules and the scenario comparison show the "For members" card, with a member
+// 1. On the public site the lender schedules and the scenario comparison show the member card (gold Member tag), with a member
 //    sign-in link to the same page on the member site, and their controls are hidden, not removed.
 // 2. On the member site (*.workers.dev) both draw as before and no card shows.
 // 3. Every figure in the pro forma and the capital stack is the same on both.
@@ -19,6 +19,10 @@ const ok = (c, m) => { assert.ok(c, m); checks++; };
 const mime = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.json': 'application/json', '.geojson': 'application/json' };
 
 const html = fs.readFileSync(path.join(ROOT, 'deal-calculator.html'), 'utf8');
+// The gold Member tag is the hub's (hub/shell.js memberTag, used on every hub page). The calculator's own gate must
+// draw the same tag, so it is read from the hub and compared, not written out here (AGENTS.md: pin the agreement).
+const HUB_TAG = (/function memberTag\(\) \{ return '([^']+)'; \}/.exec(fs.readFileSync(path.join(ROOT, 'hub/shell.js'), 'utf8')) || [])[1];
+ok(!!HUB_TAG && /class="member-tag"/.test(HUB_TAG), 'hub/shell.js memberTag was read');
 ok(html.includes('<script src="js/components/dc-step-bar.js"></script>\n<script src="js/components/dc-member-gate.js"></script>'), 'deal-calculator.html does not load the member gate after the step bar');
 
 // As test/workflow-rail-circles.test.mjs: Playwright's own browser, else Puppeteer's (CI), else this machine's.
@@ -44,6 +48,8 @@ async function open(origin, width) {
   await tab.waitForSelector('#dq-county option[value="08077"]', { state: 'attached', timeout: 60000 });
   await tab.selectOption('#dq-county', '08077');
   await tab.waitForSelector('#dc-ls-panel', { state: 'attached', timeout: 60000 });
+  // On a phone the page opens in quick mode (paul, 29 Nov 2026); open the full calculator, where the member cards sit.
+  await tab.evaluate(() => { if (document.body.classList.contains('dcq-quick')) document.querySelector('.dcq-btn').click(); });
   // Wait until the CHFA tables have loaded and the figures stop changing, so both views are compared settled.
   await tab.waitForFunction(() => /CHFA \u2014 \d{4}/.test((document.getElementById('dc-pro-forma-col') || {}).textContent || ''), null, { timeout: 15000 }).catch(() => {});
   let last = '';
@@ -52,7 +58,7 @@ async function open(origin, width) {
     if (now === last) break;
     last = now; await tab.waitForTimeout(750);
   }
-  const m = await tab.evaluate(() => {
+  const m = await tab.evaluate((hubTag) => {
     const vis = (e) => !!e && e.getClientRects().length > 0;
     const cards = [...document.querySelectorAll('[data-member-card]')];
     const panel = document.getElementById('dc-ls-panel');
@@ -63,6 +69,8 @@ async function open(origin, width) {
       lsInputs: panel ? panel.querySelectorAll('input,select').length : 0,
       saveA: vis(document.getElementById('dcSaveAsA')),
       saveAExists: !!document.getElementById('dcSaveAsA'),
+      mixRun: vis(document.querySelector('#dc-mix-options [data-mix-run]')),
+      mixRunExists: !!document.querySelector('#dc-mix-options [data-mix-run]'),
       // The figures outside the gated parts (the lender panel sits inside the pro forma column): every dollar amount,
       // coverage ratio and percentage, in order. (Source lines are left out: when the CHFA tables arrive varies by run.)
       figures: ['dc-pro-forma-col', 'dc-capital-stack-col'].map((id) => {
@@ -72,8 +80,11 @@ async function open(origin, width) {
       }).join('\n'),
       sw: document.documentElement.scrollWidth,
       heads: [...document.querySelectorAll('[data-member-card] h2')].map((h) => h.id),
+      // The gold Member tag (paul, 28 Nov 2026): on each public card, and kept on each open part on the member site.
+      cardTags: cards.filter(vis).filter((c) => (c.querySelector('.member-tag') || {}).outerHTML === hubTag).length,
+      openTags: [...document.querySelectorAll('[data-member-tag]')].filter(vis).filter((p) => (p.querySelector('.member-tag') || {}).outerHTML === hubTag).length,
     };
-  });
+  }, HUB_TAG);
   // The member link carries the deal as it stands when the link is used (Codex, HA #3019): change an input, then
   // focus the link, and it should match the deal fragment "Copy link" would write now.
   m.carry = await tab.evaluate(() => {
@@ -98,14 +109,18 @@ try {
     const memberHost = 'coho-test.example.workers.dev';
     const mem = await open('http:/' + '/' + memberHost, width);
     const w = `at ${width}px`;
-    ok(pub.m.cards.join() === 'lender-schedules,scenario-compare' || pub.m.cards.sort().join() === 'lender-schedules,scenario-compare', `public ${w}: cards shown ${pub.m.cards.join()}`);
+    // Compare income mixes joined them on 29 Nov 2026 (paul, "Members only").
+    ok(pub.m.cards.slice().sort().join() === 'lender-schedules,mix-options,scenario-compare', `public ${w}: cards shown ${pub.m.cards.join()}`);
     ok(pub.m.links.every((h) => h.startsWith('https://coho-backend.communityplanner.workers.dev/deal-calculator.html')), `public ${w}: member links ${pub.m.links.join(' ')}`);
     ok(new Set(pub.m.heads).size === pub.m.heads.length, `public ${w}: two cards share a heading id`);
     ok(!pub.m.lsLegend && !pub.m.saveA, `public ${w}: the lender schedules or the Save as Scenario buttons still show`);
     ok(pub.m.lsInputs > 5 && pub.m.saveAExists, `public ${w}: the gated controls were removed instead of hidden (${pub.m.lsInputs} inputs)`);
     ok(pub.m.carry && pub.m.carry.after === pub.m.carry.want && pub.m.carry.after !== pub.m.carry.before, `public ${w}: the member link does not carry the deal as edited (${pub.m.carry && pub.m.carry.after.slice(0, 120)})`);
     ok(mem.m.cards.length === 0, `member site ${w}: a member card shows (${mem.m.cards.join()})`);
+    ok(pub.m.cardTags === 3 && pub.m.openTags === 0, `public ${w}: each card carries the Member tag (${pub.m.cardTags}, open ${pub.m.openTags})`);
+    ok(mem.m.openTags === 3, `member site ${w}: the open lender schedules, scenario comparison and mix comparison keep the Member tag (${mem.m.openTags})`);
     ok(mem.m.lsLegend && mem.m.saveA, `member site ${w}: the lender schedules or the scenario buttons did not draw`);
+    ok(!pub.m.mixRun && pub.m.mixRunExists && mem.m.mixRun, `${w}: Compare income mixes is not hidden on the public site and open on the member site (${pub.m.mixRun}, ${pub.m.mixRunExists}, ${mem.m.mixRun})`);
     if (pub.m.figures !== mem.m.figures) { const a = pub.m.figures, b = mem.m.figures; let i = 0; while (a[i] === b[i]) i++; console.error('first difference:', JSON.stringify(a.slice(i - 80, i + 120)), '|', JSON.stringify(b.slice(i - 80, i + 120))); }
     ok(pub.m.figures.split(' ').length > 50 && pub.m.figures === mem.m.figures, `${w}: the pro forma or capital stack differs between the public and member views`);
     ok(pub.m.sw <= width && mem.m.sw <= width, `${w}: the page scrolls sideways (${pub.m.sw}, ${mem.m.sw})`);

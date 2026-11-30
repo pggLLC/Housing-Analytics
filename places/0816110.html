@@ -298,9 +298,9 @@
     <div class="place-grid">
       <div class="place-card">
         <h2>Housing burden (HUD CHAS 2018-22)</h2>
-        <div class="place-stat"><span class="label">Renter cost-burden (>=30%, HUD CHAS 2018-22)</span><span class="value" id="psRenterCb30">—</span></div>
-        <div class="place-stat"><span class="label">Renter severe (>=50%, HUD CHAS 2018-22)</span><span class="value" id="psRenterCb50">—</span></div>
-        <div class="place-stat"><span class="label">Owner cost-burden (>=30%, HUD CHAS 2018-22)</span><span class="value" id="psOwnerCb30">—</span></div>
+        <div class="place-stat"><span class="label">Renters paying 30%+ of income</span><span class="value" id="psRenterCb30">—</span></div>
+        <div class="place-stat"><span class="label">Renters paying 50%+ of income</span><span class="value" id="psRenterCb50">—</span></div>
+        <div class="place-stat"><span class="label">Owners paying 30%+ of income</span><span class="value" id="psOwnerCb30">—</span></div>
         <div class="place-stat"><span class="label">Renter households</span><span class="value" id="psRenterTotal">—</span></div>
         <div class="place-stat"><span class="label">Owner households</span><span class="value" id="psOwnerTotal">—</span></div>
         <p class="place-src">Source: <a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS 2018-2022</a>, tract data apportioned to this place with <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER/Line 2024</a> (<a href="../data/hna/place-chas.json">site copy</a>).</p>
@@ -401,7 +401,8 @@
       var data = JSON.parse(document.getElementById('place-data').textContent);
       function fmt(v) { return v == null ? '—' : Math.round(v).toLocaleString(); }
       function pct(v) { return v == null ? '—' : (v * 100).toFixed(1) + '%'; }
-      function pctChas(v) { return v == null ? '—' : pct(v) + ' (HUD CHAS 2018-22)'; }
+      // The card's heading and source line name HUD CHAS 2018-22 once; the values stay plain numbers (29 Nov 2026 review).
+      function pctChas(v) { return pct(v); }
       function setV(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
       function setVc(id, v, severityClass) {
         var el = document.getElementById(id);

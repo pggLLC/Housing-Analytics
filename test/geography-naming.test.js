@@ -286,7 +286,7 @@ async function test(name, fn) {
   }
   function renderStudy(geography) {
     const doc = new JSDOM('<main id="mount"></main>').window.document;
-    const scenarios = ['fruita-commons', 'fruita-commons-compact', 'fruita-commons-family', 'fruita-commons-broad-income'].map(n => json('data/fixtures/' + n + '.scenario.json'));
+    const scenarios = ['example-for-sale', 'example-for-sale-compact', 'example-for-sale-family', 'example-for-sale-broad-income'].map(n => json('data/fixtures/' + n + '.scenario.json'));
     const data = { scenarios, conventions: json('data/policy/resale-conventions.json'), reportAsOf: scenarios[0].meta.as_of,
       geography, localBaseline: geography.localBaseline, observed: Study.observedFor(geography, scenarios[0], Demand) };
     Page.render(doc.getElementById('mount'), Page.buildModel(data, {}), data);

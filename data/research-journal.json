@@ -1,0 +1,1013 @@
+{
+ "schema": "research-journal/1",
+ "meta": {
+  "title": "Research journal",
+  "updated": "2026-11-29",
+  "method": "One record per research brief (its id in data/policy_briefs_curated.json) or research article (its id in data/insights/catalog.json). Each journal entry is dated and says what changed; a new or changed fact carries the source's own words (quote), a link and the date it was read. A recheck that found nothing new is logged too, so last_verified is the date of the newest recheck. Players are organizations only: named people stay on member pages. Figures follow the site's figure-change rule: a journal entry records what a source says; it does not change a figure elsewhere on the site.",
+  "cadence": {
+   "every 2 weeks": "rules being written, programs being set up, bills in session",
+   "monthly": "laws in force, research findings",
+   "quarterly": "design and how-to"
+  },
+  "kinds": {
+   "new": "something new from a source",
+   "change": "a status or rule changed",
+   "recheck": "a recheck; nothing new unless the text says so"
+  }
+ },
+ "entries": [
+  {
+   "id": "hb26-1065-thiz-qap-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=hb26-1065-thiz-qap-2026",
+   "title": "HB26-1065 and Colorado's Transit Zone credit",
+   "last_verified": "2026-11-29",
+   "review_by": "2026-12-13",
+   "cadence": "every 2 weeks",
+   "source_url": "https://www.chfainfo.com/rental-housing/housing-credit/colorado-state-affordable-housing-tax-credit",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "Found CHFA's adopted 2027 Transit Zone Credit Allocation Plan, which this brief had still described as not final. The brief now says it is adopted. OEDIT's program page did not load, so whether OEDIT has posted separate program guidelines is unconfirmed.",
+     "source": "CHFA, State Credit, TOC Credit, TZ Credit",
+     "link": "https://www.chfainfo.com/rental-housing/housing-credit/colorado-state-affordable-housing-tax-credit",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-11-19",
+     "kind": "change",
+     "text": "CHFA's Board adopted the 2027 Transit Zone Credit Allocation Plan. A project inside a zone can receive the credit only alongside a 9% award with standard state credit, or a 4% award with accelerated and standard state credit. It is awarded in place of standard state credit, at the amounts the 2027–28 QAP sets.",
+     "quote": "This plan was adopted by the Colorado Housing and Finance Authority Board of Directors on November 19, 2026.",
+     "source": "CHFA, 2027 TZ Credit Allocation Plan",
+     "link": "https://www.chfainfo.com/getContentAsset/6081f7e6-306f-4a76-bf5d-a11602227d52/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-TZ-Credit-Allocation-Plan.pdf?language=en-US",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-11-03",
+     "kind": "new",
+     "text": "OEDIT published the Transit and Housing Investment Zone map, listing 10,980 existing and planned facilities, most of them bus stops. COHO's site check now reads its zones.",
+     "quote": "Location in a Zone is an eligibility requirement for the Transit Zone Credit through Colorado Housing and Finance Authority (CHFA) and for the State sales tax increment financing through the Transit Investment Zone Program",
+     "source": "OEDIT, Transit and Housing Investment Zone map",
+     "link": "https://experience.arcgis.com/experience/e6147b1935764243814c801b14d6d411",
+     "read": "2026-11-03"
+    },
+    {
+     "date": "2026-10-30",
+     "kind": "change",
+     "text": "CHFA posted the adopted 2027–28 QAP (Board adoption 25 September, Governor's approval 23 October). It pairs a fixed amount of standard state credit or Transit Zone credit with each 9% award.",
+     "quote": "CHFA will pair, if requested, a fixed amount of $650,000 in 2027 and $675,000 in 2028 of standard annual state credit or Transit Zone (TZ) credit where eligible, with federal 9 percent Housing Tax Credit Applications.",
+     "source": "CHFA, 2027–2028 Qualified Allocation Plan",
+     "link": "https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US",
+     "read": "2026-10-30"
+    },
+    {
+     "date": "2026-10-28",
+     "kind": "new",
+     "text": "CHFA's hearing page announced a public hearing on the draft 2027 Transit Zone Credit Allocation Plan for 2 November (first seen on this date).",
+     "quote": "The hearing for the draft 2027 TZ Credit Allocation Plan will be held virtually on Monday, November 2, 2026, from 3:00pm to 4:00pm via Zoom.",
+     "source": "CHFA, public hearings",
+     "link": "https://www.chfainfo.com/rental-housing/housing-credit/qap-hearing",
+     "read": "2026-10-28"
+    },
+    {
+     "date": "2026-05-27",
+     "kind": "new",
+     "text": "HB26-1065 became law and took effect. A Transit Zone is the area within two miles of a transportation facility on OEDIT's map.",
+     "quote": "the area within two miles of a transportation facility as identified by the office in the transit and housing investment zones map",
+     "source": "Session Laws of Colorado 2026, chapter 157",
+     "link": "https://leg.colorado.gov/laws/session-laws/HB26-1065/157/download",
+     "read": "2026-10-22"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado General Assembly",
+     "role": "Passed HB26-1065: the credit, its yearly cap and the 2027–2033 window.",
+     "link": "https://leg.colorado.gov/bills/HB26-1065"
+    },
+    {
+     "name": "OEDIT (Colorado Office of Economic Development and International Trade)",
+     "role": "Draws and updates the zone map and runs the zone program.",
+     "link": "https://oedit.colorado.gov/programs-and-funding/transit-and-housing-investment-zone-program"
+    },
+    {
+     "name": "CHFA (Colorado Housing and Finance Authority)",
+     "role": "Awards the credit under its 2027–28 QAP and its Transit Zone Credit Allocation Plan.",
+     "link": "https://www.chfainfo.com/rental-housing/housing-credit/colorado-state-affordable-housing-tax-credit"
+    },
+    {
+     "name": "Governor's office",
+     "role": "Approves CHFA's QAP."
+    },
+    {
+     "name": "Transit agencies (RTD, CDOT Bustang, local systems)",
+     "role": "Their stops and stations are the facilities OEDIT's map draws zones around."
+    }
+   ],
+   "watch": [
+    {
+     "what": "OEDIT program guidelines",
+     "status": "Not confirmed as posted; OEDIT's program page did not load on 29 November 2026.",
+     "link": "https://oedit.colorado.gov/programs-and-funding/transit-and-housing-investment-zone-program",
+     "link_text": "OEDIT program page"
+    },
+    {
+     "what": "Map changes",
+     "status": "OEDIT says the map data may change, so a site near a zone edge should be rechecked before applying.",
+     "link": "https://experience.arcgis.com/experience/e6147b1935764243814c801b14d6d411",
+     "link_text": "OEDIT zone map"
+    },
+    {
+     "what": "First awards",
+     "status": "Applications follow the QAP's 2027 dates; awards are announced with CHFA's housing credit rounds.",
+     "link": "https://www.chfainfo.com/rental-housing/housing-credit/colorado-state-affordable-housing-tax-credit",
+     "link_text": "CHFA state credit page"
+    },
+    {
+     "what": "Changes to the plan",
+     "status": "CHFA's Board may amend the Transit Zone plan after public review and comment.",
+     "link": "https://www.chfainfo.com/getContentAsset/6081f7e6-306f-4a76-bf5d-a11602227d52/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-TZ-Credit-Allocation-Plan.pdf?language=en-US",
+     "link_text": "2027 TZ Credit Allocation Plan"
+    }
+   ],
+   "open_questions": [
+    "Whether OEDIT's program guidelines add requirements beyond the map.",
+    "How CHFA chooses among eligible zone projects when requests exceed the credit available: the plan defers to the QAP's process."
+   ]
+  },
+  {
+   "id": "fair-housing-rollback",
+   "type": "article",
+   "page": "article-fair-housing-rollback.html",
+   "title": "Fair Housing Without the Rulebook",
+   "last_verified": "2026-11-29",
+   "review_by": "2026-12-13",
+   "cadence": "every 2 weeks",
+   "source_url": "https://www.federalregister.gov/agencies/housing-and-urban-development-department",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "The Federal Register shows no final rule on either disparate-impact proposal (RIN 2529-AB09) and no final rule replacing the 2025 interim rule on affirmatively furthering fair housing (RIN 2529-AB08).",
+     "source": "Federal Register",
+     "link": "https://www.federalregister.gov",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-10-17",
+     "kind": "recheck",
+     "text": "No final rule in the Federal Register on either proposal.",
+     "source": "Federal Register",
+     "link": "https://www.federalregister.gov",
+     "read": "2026-10-17"
+    },
+    {
+     "date": "2026-10-09",
+     "kind": "change",
+     "text": "The reopened comment period on HUD's disparate-impact proposals closed.",
+     "quote": "This rule reopens the public comment period of HUD's January 2026 proposed rule on disparate-impact liability; HUD will only consider comments on topics related to this supplemental notice of proposed rulemaking during the reopened comment period.",
+     "source": "HUD, supplemental notice of proposed rulemaking",
+     "link": "https://www.federalregister.gov/documents/2026/08/10/2026-16228/huds-implementation-of-the-fair-housing-acts-disparate-impact-standard-amendments-to-huds-title-vi",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-08-10",
+     "kind": "new",
+     "text": "HUD proposed removing disparate-impact liability from its Title VI rules, which bind recipients of HUD funding.",
+     "quote": "Through this rule, HUD is proposing to remove provisions in HUD's Title VI implementing regulations that impose disparate-impact liability on recipients of HUD Federal financial assistance.",
+     "source": "HUD, supplemental notice of proposed rulemaking",
+     "link": "https://www.federalregister.gov/documents/2026/08/10/2026-16228/huds-implementation-of-the-fair-housing-acts-disparate-impact-standard-amendments-to-huds-title-vi",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-01-14",
+     "kind": "new",
+     "text": "HUD proposed removing its Fair Housing Act disparate-impact rule and leaving the question to the courts.",
+     "quote": "Through this rulemaking, HUD is proposing to remove its discriminatory effects regulations and leaving to courts questions related to interpretations of disparate impact liability under the Fair Housing Act.",
+     "source": "HUD, proposed rule",
+     "link": "https://www.federalregister.gov/documents/2026/01/14/2026-00590/huds-implementation-of-the-fair-housing-acts-disparate-impact-standard",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2025-03-03",
+     "kind": "change",
+     "text": "HUD's interim final rule replaced the 2021 fair housing planning rule and dropped the Analysis of Impediments requirement, without mandating a replacement method.",
+     "quote": "This interim final rule does not, however, reinstate the obligation to conduct an Analysis of Impediments or mandate any specific fair housing planning mechanism; program participants must continue to affirmatively further fair housing as and to the extent required by the Fair Housing Act.",
+     "source": "HUD, interim final rule",
+     "link": "https://www.federalregister.gov/documents/2025/03/03/2025-03360/affirmatively-furthering-fair-housing-revisions",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "HUD (U.S. Department of Housing and Urban Development)",
+     "role": "Writes the fair housing rules and decides whether the proposals become final.",
+     "link": "https://www.hud.gov/"
+    },
+    {
+     "name": "The White House",
+     "role": "Executive Order 14281 (April 2025) directs agencies to stop using the disparate-impact standard.",
+     "link": "https://www.federalregister.gov/documents/2025/04/28/2025-07378/restoring-equality-of-opportunity-and-meritocracy"
+    },
+    {
+     "name": "Colorado Civil Rights Division",
+     "role": "Takes housing discrimination complaints under Colorado law, a state route that does not depend on the federal rules.",
+     "link": "https://ccrd.colorado.gov/the-complaint-process"
+    },
+    {
+     "name": "Federal courts",
+     "role": "Would decide disparate-impact questions if HUD's rule is removed."
+    }
+   ],
+   "watch": [
+    {
+     "what": "A final disparate-impact rule",
+     "status": "Would appear in the Federal Register under RIN 2529-AB09.",
+     "link": "https://www.federalregister.gov/documents/search?conditions%5Bregulation_id_number%5D=2529-AB09",
+     "link_text": "Federal Register search for RIN 2529-AB09"
+    },
+    {
+     "what": "A final fair housing planning rule",
+     "status": "The 2025 interim rule (RIN 2529-AB08) has not been followed by a final rule.",
+     "link": "https://www.federalregister.gov/documents/search?conditions%5Bregulation_id_number%5D=2529-AB08",
+     "link_text": "Federal Register search for RIN 2529-AB08"
+    }
+   ],
+   "open_questions": [
+    "Whether HUD finalizes either disparate-impact proposal, and in what form.",
+    "Whether courts or Colorado law fill the gap if the federal rule is removed."
+   ]
+  },
+  {
+   "id": "obbba-lihtc-ceiling-12pct-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=obbba-lihtc-ceiling-12pct-2026",
+   "title": "The permanent 12% increase in the 9% LIHTC state ceiling",
+   "last_verified": "2026-11-29",
+   "review_by": "2027-02-28",
+   "cadence": "quarterly",
+   "source_url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "Section 42(h)(3)(I) still carries the permanent 1.12 multiplier; no later law has changed it.",
+     "source": "U.S. Government Publishing Office (GovInfo)",
+     "link": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-11-05",
+     "kind": "new",
+     "text": "The IRS set the 2027 per-resident and small-state amounts, which already include the 12% increase: $3.53 per resident or $4,082,400, whichever is greater.",
+     "quote": "For calendar year 2027, the amount used under § 42(h)(3)(C)(ii) to calculate the State housing credit ceiling for the low-income housing credit is the greater of (1) $3.53 multiplied by the State population, or (2) $4,082,400.",
+     "source": "IRS, Rev. Proc. 2026-35, section 3.08",
+     "link": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2025-07-04",
+     "kind": "change",
+     "text": "Public Law 119-21 made the 12% ceiling increase permanent for calendar years after 2025.",
+     "quote": "The amendments made by this subsection shall apply to calendar years beginning after December 31, 2025.",
+     "source": "Public Law 119-21, section 70422(a)",
+     "link": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "Internal Revenue Service",
+     "role": "Publishes each year's per-resident and small-state amounts.",
+     "link": "https://www.irs.gov/"
+    },
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Awards Colorado's 9% credits under its Qualified Allocation Plan.",
+     "link": "https://www.chfainfo.com/rental-housing/housing-credit"
+    },
+    {
+     "name": "Congress",
+     "role": "Would have to pass a new law to change the multiplier again."
+    }
+   ],
+   "watch": [
+    {
+     "what": "Colorado's 2027 credit total",
+     "status": "Not yet confirmed from CHFA; it depends on the state population figure and any carried-forward or returned credit.",
+     "link": "https://www.chfainfo.com/rental-housing/housing-credit",
+     "link_text": "CHFA housing credit page"
+    }
+   ],
+   "open_questions": [
+    "What total CHFA will publish for Colorado's 2027 ceiling."
+   ]
+  },
+  {
+   "id": "obbba-lihtc-bond-25pct-test-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=obbba-lihtc-bond-25pct-test-2026",
+   "title": "The 25% bond-financing test for 4% LIHTC buildings",
+   "last_verified": "2026-11-29",
+   "review_by": "2027-02-28",
+   "cadence": "quarterly",
+   "source_url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "Section 42(h)(4)(B) still allows the 25% route; no later law has changed it.",
+     "source": "U.S. Government Publishing Office (GovInfo)",
+     "link": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-11-05",
+     "kind": "new",
+     "text": "The IRS set the 2027 private activity bond volume cap amounts, the bonds that count toward the 25% test: $135 per resident or $410,520,000, whichever is greater.",
+     "quote": "For calendar year 2027, the amounts used under § 146(d) to calculate the State ceiling for the volume cap for private activity bonds is the greater of (1) $135 multiplied by the State population, or (2) $410,520,000.",
+     "source": "IRS, Rev. Proc. 2026-35, section 3.21",
+     "link": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2025-07-04",
+     "kind": "change",
+     "text": "Public Law 119-21 added a second route: 25% bond financing, with at least 5% from bonds issued after 2025.",
+     "quote": "25 percent or more of the aggregate basis of such building and the land on which the building is located is financed by 1 or more obligations described in subparagraph (A)",
+     "source": "Public Law 119-21, section 70422(b)",
+     "link": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado Department of Local Affairs (DOLA)",
+     "role": "Receives Colorado's private activity bond volume cap.",
+     "link": "https://doh.colorado.gov/private-activity-bonds"
+    },
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Issues housing bonds and awards 4% credits.",
+     "link": "https://www.chfainfo.com/rental-housing/housing-credit"
+    },
+    {
+     "name": "Internal Revenue Service",
+     "role": "Publishes each year's volume cap amounts.",
+     "link": "https://www.irs.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "Colorado's 2027 bond cap and how it is split",
+     "status": "Not yet confirmed from DOLA or CHFA for 2027.",
+     "link": "https://doh.colorado.gov/private-activity-bonds",
+     "link_text": "DOLA Division of Housing: private activity bonds"
+    }
+   ],
+   "open_questions": [
+    "Whether the lower test lets CHFA support more 4% buildings in 2027 than in 2026."
+   ]
+  },
+  {
+   "id": "hr6644-road-act-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=hr6644-road-act-2026",
+   "title": "The 21st Century ROAD to Housing Act",
+   "last_verified": "2026-11-29",
+   "review_by": "2026-12-29",
+   "cadence": "monthly",
+   "source_url": "https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=%22ROAD+to+Housing+Act%22",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "A Federal Register search since July 11, 2026 found no HUD rule or notice putting the CDBG construction activity (section 204) or the HOME changes (section 501) into effect.",
+     "source": "Federal Register",
+     "link": "https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=%22ROAD+to+Housing+Act%22",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-10-23",
+     "kind": "new",
+     "text": "Treasury proposed rules for the Act's ban on large institutional investors buying single-family homes. Comments closed November 23, 2026.",
+     "quote": "Section 1001 of the ROAD Act prohibits large institutional investors from purchasing single-family homes, subject to certain exceptions.",
+     "source": "Treasury, proposed rule (RIN 1505-AC96)",
+     "link": "https://www.federalregister.gov/documents/2026/10/23/2026-21675/21st-century-road-to-housing-act-prohibition-on-large-institutional-investor-purchases-of",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-07-11",
+     "kind": "new",
+     "text": "H.R. 6644 became Public Law 119-101 without the President's signature.",
+     "quote": "Sent to Archivist of the United States unsigned.",
+     "source": "GovInfo bill status, H.R. 6644",
+     "link": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6644.xml",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "HUD (U.S. Department of Housing and Urban Development)",
+     "role": "Must put the CDBG and HOME changes into effect; HOME environmental-review rules are due within a year of enactment.",
+     "link": "https://www.hud.gov/"
+    },
+    {
+     "name": "U.S. Department of the Treasury",
+     "role": "Writes the rules for the institutional-investor ban.",
+     "link": "https://home.treasury.gov/"
+    },
+    {
+     "name": "Colorado CDBG and HOME grantees",
+     "role": "Decide whether to use the new construction activity and the HOME changes."
+    }
+   ],
+   "watch": [
+    {
+     "what": "HUD rules for the HOME environmental-review exemptions",
+     "status": "Due within 1 year of July 11, 2026; none found yet.",
+     "link": "https://www.federalregister.gov/agencies/housing-and-urban-development-department",
+     "link_text": "HUD in the Federal Register"
+    },
+    {
+     "what": "A final Treasury investor rule",
+     "status": "Proposed October 23, 2026; comments closed November 23.",
+     "link": "https://www.federalregister.gov/documents/2026/10/23/2026-21675/21st-century-road-to-housing-act-prohibition-on-large-institutional-investor-purchases-of",
+     "link_text": "Treasury proposed rule"
+    }
+   ],
+   "open_questions": [
+    "How HUD will apply the section 204 and section 501 changes.",
+    "Whether any Colorado grantee plans to use CDBG for new affordable construction."
+   ]
+  },
+  {
+   "id": "ahcia-2025-pending-provisions",
+   "type": "brief",
+   "page": "research-brief.html?id=ahcia-2025-pending-provisions",
+   "title": "The Affordable Housing Credit Improvement Act of 2025",
+   "last_verified": "2026-11-29",
+   "review_by": "2026-12-29",
+   "cadence": "monthly",
+   "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2725.xml",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "Bill status still shows no action on either bill after referral to committee. H.R. 2725 has 168 cosponsors and S. 1515 has 41. Neither is law.",
+     "source": "GovInfo bill status (Congress.gov data)",
+     "link": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2725.xml",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2025-07-04",
+     "kind": "change",
+     "text": "Public Law 119-21 enacted two of the bill's ideas separately: the permanent 12% ceiling increase and the 25% bond test. The rest of the bill is still pending.",
+     "quote": "PERMANENT ENHANCEMENT OF LOW-INCOME HOUSING TAX CREDIT.",
+     "source": "Public Law 119-21, section 70422",
+     "link": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2025-04-29",
+     "kind": "new",
+     "text": "The Senate version, S. 1515, was introduced and sent to the Finance Committee.",
+     "quote": "Read twice and referred to the Committee on Finance.",
+     "source": "GovInfo bill status, S. 1515",
+     "link": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1515.xml",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2025-04-08",
+     "kind": "new",
+     "text": "The House version, H.R. 2725, was introduced and sent to the Ways and Means Committee.",
+     "quote": "Referred to the House Committee on Ways and Means.",
+     "source": "GovInfo bill status, H.R. 2725",
+     "link": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2725.xml",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "House Committee on Ways and Means",
+     "role": "Holds H.R. 2725.",
+     "link": "https://waysandmeans.house.gov/"
+    },
+    {
+     "name": "Senate Committee on Finance",
+     "role": "Holds S. 1515.",
+     "link": "https://www.finance.senate.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "Any committee action, or the bill's provisions folded into another tax bill",
+     "status": "None as of November 29, 2026.",
+     "link": "https://www.govinfo.gov/app/collection/billstatus",
+     "link_text": "GovInfo bill status"
+    }
+   ],
+   "open_questions": [
+    "Whether any of the remaining provisions ride on a 2027 tax bill."
+   ]
+  },
+  {
+   "id": "hb24-1175-rofr-rofo-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=hb24-1175-rofr-rofo-2026",
+   "title": "Colorado's local-government right of first refusal and right of first offer",
+   "last_verified": "2026-11-29",
+   "review_by": "2027-02-28",
+   "cadence": "quarterly",
+   "source_url": "https://leg.colorado.gov/bills/HB24-1175",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "Re-read the signed session law; a web search found no 2025 or 2026 bill that amends sections 29-4-1201 to 29-4-1208.",
+     "source": "Colorado General Assembly, 2024 Session Laws chapter 286",
+     "link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/sl/2024a_sl_286.pdf",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2024-05-30",
+     "kind": "new",
+     "text": "The Governor approved HB24-1175, giving cities, towns and counties a right of first refusal on covenant-restricted rentals of 5 or more units and a right of first offer on other rentals of 15 to 100 units. It took effect August 7, 2024.",
+     "quote": "THE LOCAL GOVERNMENT FOR THE JURISDICTION IN WHICH A QUALIFYING PROPERTY IS LOCATED HAS A RIGHT OF FIRST REFUSAL TO PURCHASE THE QUALIFYING PROPERTY WITH A MATCHED OFFER.",
+     "source": "2024 Session Laws chapter 286, section 29-4-1202(2)(a)",
+     "link": "https://leg.colorado.gov/sites/default/files/documents/2024A/bills/sl/2024a_sl_286.pdf",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado cities, towns and counties",
+     "role": "Hold the rights and decide whether to preserve or waive them within 14 days of notice."
+    },
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Receives the seller's notices before a covenant-restricted property's last affordability restriction expires.",
+     "link": "https://www.chfainfo.com/"
+    },
+    {
+     "name": "Colorado General Assembly",
+     "role": "Would have to pass a bill to change the rights.",
+     "link": "https://leg.colorado.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "A 2027 bill amending sections 29-4-1201 to 29-4-1208",
+     "status": "None found as of November 29, 2026; the 2027 session opens in January.",
+     "link": "https://leg.colorado.gov/bills/HB24-1175",
+     "link_text": "HB24-1175 bill page"
+    },
+    {
+     "what": "Local governments that use the right",
+     "status": "COHO has not verified a Colorado purchase made under it.",
+     "link": "https://cl.cobar.org/features/new-law-gives-local-governments-rights-to-purchase-multifamily-rental-properties/",
+     "link_text": "Colorado Lawyer overview"
+    }
+   ],
+   "open_questions": [
+    "Which Colorado local governments have used either right, and on what properties."
+   ]
+  },
+  {
+   "id": "minneapolis-fed-hpop-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=minneapolis-fed-hpop-2026",
+   "title": "New person-based homeownership measure (HPOP)",
+   "last_verified": "2026-11-29",
+   "review_by": "2027-02-28",
+   "cadence": "quarterly",
+   "source_url": "https://www.minneapolisfed.org/community-development-and-engagement/data-and-resources/homeowners-to-population-data",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "The data page still offers estimates for 2006 through 2024; no 2025 update yet.",
+     "source": "Federal Reserve Bank of Minneapolis",
+     "link": "https://www.minneapolisfed.org/community-development-and-engagement/data-and-resources/homeowners-to-population-data",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-07-15",
+     "kind": "new",
+     "text": "The Minneapolis Fed published the homeowners-to-population ratio, a person-based measure that counts the share of adults who own their home.",
+     "quote": "The HPOP answers the question: What share of the adult population owns their home?",
+     "source": "Federal Reserve Bank of Minneapolis, HPOP data page",
+     "link": "https://www.minneapolisfed.org/community-development-and-engagement/data-and-resources/homeowners-to-population-data",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "Federal Reserve Bank of Minneapolis",
+     "role": "Publishes HPOP estimates by state and demographic group.",
+     "link": "https://www.minneapolisfed.org/"
+    },
+    {
+     "name": "U.S. Census Bureau",
+     "role": "Publishes the American Community Survey microdata HPOP is built from.",
+     "link": "https://www.census.gov/programs-surveys/acs"
+    }
+   ],
+   "watch": [
+    {
+     "what": "HPOP estimates for 2025",
+     "status": "Would follow the 2025 ACS one-year microdata.",
+     "link": "https://www.minneapolisfed.org/community-development-and-engagement/data-and-resources/homeowners-to-population-data",
+     "link_text": "HPOP data page"
+    }
+   ],
+   "open_questions": [
+    "What Colorado's HPOP is, and how far it sits below the state's owner-occupancy rate."
+   ]
+  },
+  {
+   "id": "livability-universal-design-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=livability-universal-design-2026",
+   "title": "Designing affordable rental housing people can live in",
+   "last_verified": "2026-11-29",
+   "review_by": "2027-02-28",
+   "cadence": "quarterly",
+   "source_url": "https://colorado.public.law/statutes/crs_9-5-105",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "Re-read SB26-109 as signed; the 2% accessible-unit rule for projects of 50 or more homes stands. This check covers the state rule only, not every source in the brief.",
+     "source": "Colorado General Assembly",
+     "link": "https://leg.colorado.gov/bill_files/115906/download",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-05-05",
+     "kind": "change",
+     "text": "SB26-109 was signed. Projects of 50 or more homes must now make at least 2% of their homes accessible units; smaller projects may use any mix to reach their points.",
+     "quote": "AT LEAST TWO PERCENT OF UNITS IN A PROJECT WITH FIFTY OR MORE UNITS MUST BE ACCESSIBLE DWELLING UNITS",
+     "source": "SB26-109, amending C.R.S. 9-5-105",
+     "link": "https://leg.colorado.gov/bill_files/115906/download",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado General Assembly",
+     "role": "Sets the state accessibility floor in C.R.S. 9-5-103 and 9-5-105.",
+     "link": "https://leg.colorado.gov/"
+    },
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Scores accessibility and design in its 2027-28 Qualified Allocation Plan.",
+     "link": "https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US"
+    },
+    {
+     "name": "Local building departments",
+     "role": "Check accessibility points when they review and inspect a project."
+    }
+   ],
+   "watch": [
+    {
+     "what": "Any 2027 bill changing the accessibility point schedule",
+     "status": "None found as of November 29, 2026; the session opens in January.",
+     "link": "https://leg.colorado.gov/",
+     "link_text": "Colorado General Assembly"
+    }
+   ],
+   "open_questions": [
+    "How many Colorado projects of 50 or more homes have been permitted under the 2% rule so far."
+   ]
+  },
+  {
+   "id": "federal-rule-changes",
+   "type": "article",
+   "page": "article-federal-rule-changes.html",
+   "title": "Federal Rule Changes That Would Help Affordable Housing",
+   "last_verified": "2026-11-29",
+   "review_by": "2026-12-29",
+   "cadence": "monthly",
+   "source_url": "https://www.federalregister.gov/agencies/housing-and-urban-development-department",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "Since the article's 6 to 9 November check, the Federal Register shows no HUD rule putting the ROAD Act's HOME or CDBG changes into effect and no new HUD Build America, Buy America waiver for small projects.",
+     "source": "Federal Register",
+     "link": "https://www.federalregister.gov/agencies/housing-and-urban-development-department",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-11-24",
+     "kind": "new",
+     "text": "HUD asked for comments on renewing the paperwork for the Housing Finance Agency Risk-Sharing program (change 3 in the article). Comments are due December 24, 2026.",
+     "quote": "HUD is seeking approval from the Office of Management and Budget (OMB) for the information collection described below.",
+     "source": "HUD, 30-day notice, HFA Risk-Sharing Program",
+     "link": "https://www.federalregister.gov/documents/2026/11/24/2026-23878/30-day-notice-of-proposed-information-collection-housing-finance-agency-risk-sharing-program",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-11-05",
+     "kind": "new",
+     "text": "The IRS set the 2027 state credit ceiling at $3.53 per resident, or $4,082,400 if greater, with the permanent 12% increase already included.",
+     "quote": "For calendar year 2027, the amount used under § 42(h)(3)(C)(ii) to calculate the State housing credit ceiling for the low-income housing credit is the greater of (1) $3.53 multiplied by the State population, or (2) $4,082,400.",
+     "source": "IRS, Rev. Proc. 2026-35, section 3.08",
+     "link": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2026-07-11",
+     "kind": "new",
+     "text": "The ROAD to Housing Act became Public Law 119-101 without the President's signature. Most of it still needs HUD rules.",
+     "quote": "Sent to Archivist of the United States unsigned.",
+     "source": "GovInfo bill status, H.R. 6644",
+     "link": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6644.xml",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "HUD (U.S. Department of Housing and Urban Development)",
+     "role": "Writes the HOME, CDBG, Build America Buy America and Risk-Sharing rules the article ranks.",
+     "link": "https://www.hud.gov/"
+    },
+    {
+     "name": "U.S. Department of the Treasury and IRS",
+     "role": "Set tax credit amounts and would run any bond-purchase program.",
+     "link": "https://home.treasury.gov/"
+    },
+    {
+     "name": "USDA Rural Development",
+     "role": "Runs the Section 515 and 538 rural rental programs.",
+     "link": "https://www.rd.usda.gov/"
+    },
+    {
+     "name": "Congress",
+     "role": "Needed for the changes the article marks as needing a new law."
+    }
+   ],
+   "watch": [
+    {
+     "what": "HUD rules for the ROAD Act HOME and CDBG changes",
+     "status": "None yet; HOME environmental-review rules are due by July 11, 2027.",
+     "link": "https://www.federalregister.gov/agencies/housing-and-urban-development-department",
+     "link_text": "HUD in the Federal Register"
+    },
+    {
+     "what": "HFA Risk-Sharing paperwork renewal",
+     "status": "Comments due December 24, 2026.",
+     "link": "https://www.federalregister.gov/documents/2026/11/24/2026-23878/30-day-notice-of-proposed-information-collection-housing-finance-agency-risk-sharing-program",
+     "link_text": "HUD notice"
+    }
+   ],
+   "open_questions": [
+    "Whether HUD widens its small-project Build America, Buy America waiver before it expires in November 2027.",
+    "Whether fiscal 2027 appropriations fund the USDA rural rate tools the article ranks first."
+   ]
+  },
+  {
+   "id": "ahcia",
+   "type": "article",
+   "page": "lihtc-enhancement-ahcia.html",
+   "title": "Affordable Housing Credit Improvement Act (AHCIA)",
+   "last_verified": "2026-11-29",
+   "review_by": "2026-12-29",
+   "cadence": "monthly",
+   "source_url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2725.xml",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "Bill status still shows no action on H.R. 2725 or S. 1515 after referral to committee. Neither is law.",
+     "source": "GovInfo bill status (Congress.gov data)",
+     "link": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2725.xml",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2025-07-04",
+     "kind": "change",
+     "text": "Public Law 119-21 enacted two AHCIA ideas on its own: the permanent 12% ceiling increase and the 25% bond test.",
+     "quote": "PERMANENT ENHANCEMENT OF LOW-INCOME HOUSING TAX CREDIT.",
+     "source": "Public Law 119-21, section 70422",
+     "link": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+     "read": "2026-11-29"
+    },
+    {
+     "date": "2025-04-08",
+     "kind": "new",
+     "text": "H.R. 2725 was introduced and sent to the Ways and Means Committee.",
+     "quote": "Referred to the House Committee on Ways and Means.",
+     "source": "GovInfo bill status, H.R. 2725",
+     "link": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2725.xml",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "House Committee on Ways and Means",
+     "role": "Holds H.R. 2725.",
+     "link": "https://waysandmeans.house.gov/"
+    },
+    {
+     "name": "Senate Committee on Finance",
+     "role": "Holds S. 1515.",
+     "link": "https://www.finance.senate.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "Committee action, or AHCIA provisions added to another tax bill",
+     "status": "None as of November 29, 2026.",
+     "link": "https://www.govinfo.gov/app/collection/billstatus",
+     "link_text": "GovInfo bill status"
+    }
+   ],
+   "open_questions": [
+    "Whether any remaining AHCIA provision rides on a 2027 tax bill."
+   ]
+  },
+  {
+   "id": "co-fee-reductions-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=co-fee-reductions-2026",
+   "title": "Colorado fee reductions for affordable housing",
+   "last_verified": "2026-11-29",
+   "review_by": "2027-02-28",
+   "cadence": "quarterly",
+   "source_url": "https://colorado.public.law/statutes/crs_29-20-104.5",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "Re-read C.R.S. 29-20-104.5(5): a local government may still waive impact fees for low- or moderate-income or affordable employee housing, but is not required to. This check covers the state law only; the 48 local programs in the dataset were last verified September 26, 2026.",
+     "source": "C.R.S. 29-20-104.5 (colorado.public.law reproduction)",
+     "link": "https://colorado.public.law/statutes/crs_29-20-104.5",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado cities, towns and counties",
+     "role": "Decide whether to waive, defer or repay their own fees."
+    },
+    {
+     "name": "Special districts (water, sanitation, fire)",
+     "role": "Charge their own tap and impact fees and hold their own power to waive them."
+    },
+    {
+     "name": "Colorado General Assembly",
+     "role": "Sets the state rules on impact fees.",
+     "link": "https://leg.colorado.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "Changes to local fee programs",
+     "status": "Each of the 48 jurisdictions is due a recheck; the dataset was verified September 26, 2026.",
+     "link": "https://cohoanalytics.com/data/policy/fee-reductions.json",
+     "link_text": "Fee reductions dataset"
+    }
+   ],
+   "open_questions": [
+    "Which jurisdictions changed their fee relief after September 2026."
+   ]
+  },
+  {
+   "id": "shared-equity-for-sale-rental-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=shared-equity-for-sale-rental-2026",
+   "title": "Shared equity in Colorado",
+   "last_verified": "2026-11-29",
+   "review_by": "2027-02-28",
+   "cadence": "quarterly",
+   "source_url": "https://www.ecfr.gov/current/title-24/subtitle-A/part-92/subpart-F/section-92.254",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "The eCFR shows the federal HOME resale and recapture rule (24 CFR 92.254) last amended April 20, 2025; no later change.",
+     "source": "eCFR, 24 CFR 92.254",
+     "link": "https://www.ecfr.gov/current/title-24/subtitle-A/part-92/subpart-F/section-92.254",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "HUD (U.S. Department of Housing and Urban Development)",
+     "role": "Sets the HOME resale and recapture rules that federally funded shared-equity homes follow.",
+     "link": "https://www.hud.gov/"
+    },
+    {
+     "name": "Colorado community land trusts and housing authorities",
+     "role": "Write and enforce the deed restrictions and ground leases."
+    }
+   ],
+   "watch": [
+    {
+     "what": "Any change to 24 CFR 92.254",
+     "status": "None since April 20, 2025.",
+     "link": "https://www.ecfr.gov/current/title-24/subtitle-A/part-92/subpart-F/section-92.254",
+     "link_text": "eCFR 92.254"
+    }
+   ],
+   "open_questions": [
+    "How many Colorado shared-equity homes resold in 2026, and at what share of market price."
+   ]
+  },
+  {
+   "id": "neuro-inclusive-housing-colorado-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=neuro-inclusive-housing-colorado-2026",
+   "title": "Neuro-inclusive housing in Colorado",
+   "last_verified": "2026-11-29",
+   "review_by": "2027-02-28",
+   "cadence": "quarterly",
+   "source_url": "https://www.ecfr.gov/current/title-42/section-441.301",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "The eCFR shows the federal home and community-based settings rule (42 CFR 441.301) last amended July 9, 2024; no later change. Colorado's waiver pages could not be read by an automated check, so state figures were not rechecked.",
+     "source": "eCFR, 42 CFR 441.301",
+     "link": "https://www.ecfr.gov/current/title-42/section-441.301",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado Department of Health Care Policy and Financing (HCPF)",
+     "role": "Runs the Medicaid waivers that pay for support, but not rent.",
+     "link": "https://hcpf.colorado.gov/developmental-disabilities-waiver-dd"
+    },
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Scores neuro-inclusive set-asides in its Qualified Allocation Plan.",
+     "link": "https://www.chfainfo.com/"
+    },
+    {
+     "name": "Centers for Medicare & Medicaid Services (CMS)",
+     "role": "Writes the federal settings rule.",
+     "link": "https://www.cms.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "The developmental disabilities waiver waitlist",
+     "status": "Not rechecked; HCPF's site refuses automated reads.",
+     "link": "https://hcpf.colorado.gov/developmental-disabilities-waiver-dd",
+     "link_text": "HCPF DD waiver"
+    }
+   ],
+   "open_questions": [
+    "Whether the 2027 state budget adds waiver enrollments."
+   ]
+  },
+  {
+   "id": "workforce-housing-without-tax-credits-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=workforce-housing-without-tax-credits-2026",
+   "title": "Local workforce housing without tax credits",
+   "last_verified": "2026-11-29",
+   "review_by": "2027-02-28",
+   "cadence": "quarterly",
+   "source_url": "https://leg.colorado.gov/sites/default/files/2022a_1117_signed.pdf",
+   "journal": [
+    {
+     "date": "2026-11-29",
+     "kind": "recheck",
+     "text": "Re-read HB22-1117 as signed: county lodging taxes and local marketing district taxes may still pay for housing for the tourism-related workforce. This check covers the state law only, not each local program in the brief.",
+     "source": "Colorado General Assembly, HB22-1117 (signed)",
+     "link": "https://leg.colorado.gov/sites/default/files/2022a_1117_signed.pdf",
+     "read": "2026-11-29"
+    }
+   ],
+   "players": [
+    {
+     "name": "Resort towns and counties",
+     "role": "Run deed-restriction buy-downs and workforce rental programs."
+    },
+    {
+     "name": "Colorado voters",
+     "role": "Approve the local taxes that pay for these programs."
+    },
+    {
+     "name": "Colorado General Assembly",
+     "role": "Sets what local lodging taxes may pay for.",
+     "link": "https://leg.colorado.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "November 2026 local ballot measures that fund workforce housing",
+     "status": "Not yet compiled by COHO."
+    }
+   ],
+   "open_questions": [
+    "Which local programs changed their 2027 budgets or rules."
+   ]
+  }
+ ]
+}

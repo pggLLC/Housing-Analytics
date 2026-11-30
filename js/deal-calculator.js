@@ -1878,7 +1878,7 @@
     _allowanceSourceChanged = true;
   }
 
-  function resolveUtilityAllowance() {
+  function resolveUtilityAllowance(fields) {
     var limits = window.ChfaRentLimits;
     var subjectProject = window.SubjectProject;
     if (_sharedUtilityAllowance && _sharedUtilityAllowance.regime !== rentLimitRegime()) clearSharedUtilityAllowance();
@@ -1889,7 +1889,7 @@
     var allowance = _sharedUtilityAllowance ? _sharedUtilityAllowance.allowance
       : limits.allowanceByBedroom(subjectProject && typeof subjectProject.get === 'function' ? subjectProject.get() : null, _countyFips);
     if (allowance.applied) {
-      var mix = collectBedroomMix();
+      var mix = collectBedroomMix(fields);
       var missing = SPLIT_BR_TYPES.find(function (br) { return mix[br] > 0 && allowance.perBedroom[RENT_BEDROOMS[br]] == null; });
       if (missing) return { applied: false, reason: 'allowance_bedroom_missing:' + RENT_BEDROOMS[missing] };
     }
@@ -4595,7 +4595,10 @@
   }
 
   /** Units by bedroom type across every checked AMI tier (split rows win over the tier dropdown). */
-  function collectBedroomMix() {
+  // fields (optional): read a hypothetical grid (computeWithMix) instead of the page.
+  function collectBedroomMix(fields) {
+    var val = function (id) { if (fields) return fields[id]; var e = document.getElementById(id); return e ? e.value : undefined; };
+    var on = function (id) { if (fields) return fields[id] === true || fields[id] === 'true'; var e = document.getElementById(id); return !!(e && e.checked); };
     var mix = {};
     SPLIT_BR_TYPES.forEach(function (b) { mix[b] = 0; });
     if (_resolvedDealMix && _resolvedDealMix.available) {
@@ -4606,19 +4609,15 @@
       return mix;
     }
     DEAL_AMI_BANDS.forEach(function (pct) {
-      var chk = document.getElementById('dc-chk-' + pct);
-      if (!chk || !chk.checked) return;
+      if (!on('dc-chk-' + pct)) return;
       var splitTotal = 0;
       SPLIT_BR_TYPES.forEach(function (br) {
-        var el = document.getElementById('dc-units-' + pct + '-' + br);
-        var n = parseInt(el && el.value, 10);
+        var n = parseInt(val('dc-units-' + pct + '-' + br), 10);
         if (isFinite(n) && n > 0) { mix[br] += n; splitTotal += n; }
       });
       if (splitTotal > 0) return;
-      var uInput = document.getElementById('dc-units-' + pct);
-      var brSel = document.getElementById('dc-br-' + pct);
-      var u = parseInt(uInput && uInput.value, 10);
-      var br = (brSel && brSel.value) || '2br';
+      var u = parseInt(val('dc-units-' + pct), 10);
+      var br = val('dc-br-' + pct) || '2br';
       if (isFinite(u) && u > 0 && mix.hasOwnProperty(br)) mix[br] += u;
     });
     return mix;
@@ -6445,6 +6444,32 @@
   // for the selected jurisdiction. Prefers place-level gap when available,
   // falls back to county-level. Workforce/middle-income tiers (70%-120% AMI) are
   // left untouched — the prefill targets the LIHTC pool only.
+  // The local-need record the pre-fill and the mix comparison both use: the place record when a place is
+  // picked, else the county's; its shortfalls at 30, 50 and 60% AMI, its label and its source.
+  function _localNeed() {
+    var placeGeoid = _getActivePlaceGeoid();
+    var place = placeGeoid ? _findAmiGapPlace(placeGeoid) : null;
+    var context = _workflowJurisdictionContext();
+    if (context && context.countyFips && context.countyFips !== _countyFips) place = null;
+    var rec = place || _findAmiGapCounty(_countyFips);
+    var sourceMeta = (place ? _amiGapPlaceData : _amiGapData) && (place ? _amiGapPlaceData : _amiGapData).meta;
+    var series = place ? [rec && rec.households_le_ami_pct, rec && rec.units_priced_affordable_le_ami_pct]
+      : [rec && rec.gap_units_minus_households_le_ami_pct];
+    var complete = rec && sourceMeta && sourceMeta.acs_year && series.every(function (values) {
+      return values && ['30', '50', '60'].every(function (band) {
+        return values[band] != null && values[band] !== '' && Number.isFinite(Number(values[band]));
+      });
+    });
+    if (!complete) return { unavailable: 'No complete local affordability-gap record for this county or place yet.' };
+    var kind = place ? 'place' : 'county';
+    var gaps = _gapTrioFromRecord(rec, kind);
+    var total = (gaps['30'] || 0) + (gaps['50'] || 0) + (gaps['60'] || 0);
+    if (!(total > 0)) return { unavailable: 'The gap record reports no households short of housing at 60% AMI or below.' };
+    return { kind: kind, label: place ? (rec.place_name || 'this place') : (rec.county_name || 'this county'), gaps: gaps, total: total,
+      source: sourceMeta.source || 'Census ACS renter affordability-gap counts', sourceUrl: place ? 'data/co_ami_gap_by_place.json' : 'data/co_ami_gap_by_county.json',
+      vintage: 'ACS ' + sourceMeta.acs_year + ' · HUD FY' + sourceMeta.hud_income_limits_year };
+  }
+
   function _prefillAmiFromGap() {
     var metaEl = document.getElementById('dc-ami-prefill-meta');
     var totalEl = document.getElementById('dc-units');
@@ -6561,6 +6586,105 @@
         setTimeout(function () { inp.style.outline = ''; }, 2500);
       });
     }
+    _prefillBedroomMix({ 30: u30, 50: u50, 60: u60 }, metaEl);
+  }
+
+  // "Pre-fill from local need" also splits each band's homes by bedroom size (paul, 29 Nov 2026), in proportion
+  // to the renters in that band whom each size fits: the same CHFA-method count as "Can the market fill these
+  // homes?" (js/components/dc-market-test.js). 1 to 3 bedrooms, CHFA's default sizes. Largest remainders keep
+  // each band's total. A band whose renters cannot be counted keeps its single size, and the note says why.
+  var SIZE_WORD = { '1br': 'one-bedroom', '2br': 'two-bedroom', '3br': 'three-bedroom' };
+  function _esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function _splitByShares(units, counts, sizes) {
+    var total = sizes.reduce(function (t, k) { return t + (counts[k] > 0 ? counts[k] : 0); }, 0);
+    if (!(total > 0) || !(units > 0)) return null;
+    var raw = sizes.map(function (k) { return units * (counts[k] > 0 ? counts[k] : 0) / total; });
+    var out = raw.map(Math.floor), left = units - out.reduce(function (a, b) { return a + b; }, 0);
+    raw.map(function (v, i) { return { i: i, r: v - Math.floor(v) }; }).sort(function (a, b) { return b.r - a.r || a.i - b.i; })
+      .slice(0, left).forEach(function (x) { out[x.i] += 1; });
+    var res = {}; sizes.forEach(function (k, i) { res[k] = out[i]; });
+    return res;
+  }
+  // Mix options (members, paul 29 Nov 2026): the same deal worked out for a different set of homes, without
+  // touching the page. mix = { 30: { '1br': n, ... }, 40: {...}, 50: {...}, 60: {...} }; tiers 30 to 60 are set
+  // from it, every other tier stays as entered. Null when the homes come from a Market Analysis schedule.
+  var MIX_TIERS = [30, 40, 50, 60];
+  function _mixFields(fields, mix) {
+    MIX_TIERS.forEach(function (t) {
+      var s = mix[t] || {}, tot = 0;
+      SPLIT_BR_TYPES.forEach(function (br) { var n = Math.max(0, Math.round(s[br] || 0)); fields['dc-units-' + t + '-' + br] = String(n); tot += n; });
+      fields['dc-units-' + t] = String(tot);
+      fields['dc-chk-' + t] = tot > 0;
+    });
+    return fields;
+  }
+  function computeWithMix(mix) {
+    if (!mix || (_resolvedDealMix && _resolvedDealMix.available)) return null;
+    var inputs = readDealInputs();
+    _mixFields(inputs.fields, mix);
+    // The allowance depends on which sizes are offered, so resolve it for this mix, as recalculate() does after "Use" (Codex).
+    inputs.utilityAllowance = resolveUtilityAllowance(inputs.fields);
+    return JSON.parse(JSON.stringify(dealEngine().computeDeal(inputs)));
+  }
+  // Put a mix on the page, each count marked with where it came from, as the pre-fill does.
+  function applyMix(mix, origin) {
+    MIX_TIERS.forEach(function (t) {
+      var s = mix[t] || {}, tot = 0;
+      SPLIT_BR_TYPES.forEach(function (br) {
+        var n = Math.max(0, Math.round(s[br] || 0)); tot += n;
+        var el = document.getElementById('dc-units-' + t + '-' + br);
+        if (!el) return;
+        el.value = String(n);
+        if (origin) markSource(el, origin, true);
+        prefillEvents(el);
+      });
+      var inp = document.getElementById('dc-units-' + t), chk = document.getElementById('dc-chk-' + t);
+      if (chk) chk.checked = tot > 0;
+      if (inp) { inp.value = String(tot); if (origin) markSource(inp, origin, true); prefillEvents(inp); }
+      if (chk) chk.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    recalculate();
+  }
+
+  function _prefillBedroomMix(unitsByBand, metaEl) {
+    var MT = window.DcMarketTest;
+    var fips = _countyFips;
+    var bands = Object.keys(unitsByBand).map(Number).filter(function (b) { return unitsByBand[b] > 0; });
+    if (!bands.length || !fips) return;
+    function say(html) { if (!metaEl) return; var p = document.createElement('p'); p.style.margin = '.35rem 0 0'; p.innerHTML = html; metaEl.appendChild(p); }
+    if (!MT || typeof MT.localMix !== 'function') { say('Bedroom sizes left as they were: the local renter count is not on this page.'); return; }
+    // Snapshot the band totals and every bedroom-size cell; any edit while the count runs wins.
+    function entries() {
+      return bands.map(function (b) {
+        return [''].concat(SPLIT_BR_TYPES.map(function (br) { return '-' + br; })).map(function (sfx) {
+          var el = document.getElementById('dc-units-' + b + sfx); return b + sfx + ':' + (el ? el.value : '');
+        }).join(',');
+      }).join(';');
+    }
+    var stamp = entries();
+    MT.localMix(String(fips), bands).then(function (mix) {
+      // The person changed the county, the homes or a size while the count ran: leave their entries alone.
+      if (_countyFips !== fips || entries() !== stamp) return;
+      if (!mix || mix.unavailable) { say('Bedroom sizes left as they were: ' + _esc(mix && mix.unavailable || 'the renter count is unavailable') + '.'); return; }
+      var sizes = ['1br', '2br', '3br'], lines = [], skipped = [];
+      var origin = countySource({ source: 'COHO count of renters who qualify, the CHFA market-study way (HUD CHAS 2018-2022 scaled to Census ACS 2020-2024 renters; CHFA 2026 income limits)',
+        sourceUrl: 'data/market/chfa_renter_demand_co.json', vintage: 'CHAS 2018-2022 · ACS 2020-2024', geography: mix.area,
+        why: 'Homes in this band split by bedroom size in proportion to the band\'s qualifying renters whom each size fits (CHFA: 1BR 1-2 people, 2BR 2-3, 3BR 3-5). A starting mix, not a market study.' });
+      bands.forEach(function (b) {
+        var split = _splitByShares(unitsByBand[b], mix.byBand[b] || {}, sizes);
+        if (!split) { skipped.push(b + '% AMI'); return; }
+        SPLIT_BR_TYPES.forEach(function (br) {
+          var el = document.getElementById('dc-units-' + b + '-' + br);
+          if (!el) return;
+          el.value = String(split[br] || 0);
+          markSource(el, origin, true);
+          prefillEvents(el);
+        });
+        lines.push(b + '% AMI: ' + sizes.filter(function (k) { return split[k] > 0; }).map(function (k) { return split[k] + ' ' + SIZE_WORD[k]; }).join(', '));
+      });
+      if (lines.length) say('<strong>Bedroom sizes from local renters</strong> (' + _esc(mix.area) + '), split in proportion to the renters in each band whom each size fits: ' + _esc(lines.join('; ')) + '. Change any of them in the size columns.');
+      if (skipped.length) say('Bedroom sizes left as they were for ' + _esc(skipped.join(', ')) + ': no renters in that band could be counted here.');
+    });
   }
 
   function _renderAmiGapInfo(fips, placeGeoid) {
@@ -6989,6 +7113,14 @@
       return r.json();
     }).then(function (data) {
       _amiGapData = data;
+      // A deal restored from a file or link may have picked its county before
+      // this arrived: give the gap panel and the concept recommendation their
+      // area need now, as picking the county by hand does.
+      var sel = document.getElementById('dc-county-select');
+      if (sel && sel.value) {
+        _renderAmiGapInfo(sel.value, _getActivePlaceGeoid(sel.value));
+        _runDealPredictor(sel.value);
+      }
     }).catch(function () {
       console.warn('[deal-calculator] AMI gap data unavailable');
       if (window.CohoToast) window.CohoToast.show('AMI gap data unavailable — some affordability context may be missing.', 'warn');
@@ -8568,6 +8700,24 @@
     recalculate: recalculate,
     getResult: getResult,
     getOutputRecords: getOutputRecords,
+    // Mix options (js/components/dc-mix-options.js).
+    localNeed: function () { return _localNeed(); },
+    computeWithMix: computeWithMix,
+    applyMix: applyMix,
+    splitByShares: function (units, counts, sizes) { return _splitByShares(units, counts, sizes); },
+    countyFips: function () { return _countyFips; },
+    // Homes in the bands a mix leaves alone (20%, 70%, 80% AMI and any other band outside 30-60%), so a mix replaces
+    // only the 30-60% homes and the deal's total stays the same (Codex, HA #3073).
+    keptHomes: function () {
+      return DEAL_AMI_BANDS.filter(function (t) { return MIX_TIERS.indexOf(t) < 0; }).reduce(function (sum, t) {
+        var chk = document.getElementById('dc-chk-' + t);
+        if (!chk || !chk.checked) return sum;
+        var split = SPLIT_BR_TYPES.reduce(function (a, br) { var e = document.getElementById('dc-units-' + t + '-' + br); return a + Math.max(0, parseInt(e && e.value, 10) || 0); }, 0);
+        var e = document.getElementById('dc-units-' + t);
+        return sum + (split > 0 ? split : Math.max(0, parseInt(e && e.value, 10) || 0));
+      }, 0);
+    },
+    mixSource: function (o) { return countySource(o); },
     getPermanentFinancing: function () { return _lastPermanentFinancing == null ? null : JSON.parse(JSON.stringify(_lastPermanentFinancing)); },
     getDohSchedules: function () { return _lastDohSchedules == null ? null : JSON.parse(JSON.stringify(_lastDohSchedules)); },
     updateAmiLimitsFromFmr: updateAmiLimitsFromFmr,

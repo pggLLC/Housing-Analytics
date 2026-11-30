@@ -1,13 +1,13 @@
 {
   "meta": {
-    "generated": "2026-10-25T10:11:01.568063+00:00",
+    "generated": "2026-11-29T14:39:15.794792+00:00",
     "source": "OpenStreetMap Overpass API + seed fallback; statewide transit stops (CDOT + agency GTFS; OpenStreetMap-only as a flagged fallback); HIFLD/CDPHE hospitals; CDHS licensed child care facilities; HRSA community health center sites",
     "sources_detail": [
       "grocery_co.geojson: 717 features",
       "healthcare_co.geojson: 1058 features",
       "schools_co.geojson: 2552 features",
       "parks_co.geojson: 3267 features",
-      "transit_stops_statewide_co.geojson: 14091 features",
+      "transit_stops_statewide_co.geojson: 14114 features",
       "hospitals_co.geojson: 121 features",
       "childcare_co.geojson: 2860 features",
       "health_centers_co.geojson: 181 features",
@@ -15,7 +15,7 @@
       "healthcare_co.geojson (pharmacy): 327 features"
     ],
     "note": "Includes grocery, healthcare, school, park, transit_stop, convenience, pharmacy, hospital, childcare, health_center. Refresh sources with scripts/amenities/build_osm_amenities.py, scripts/market/build_transit_stops_co.py, scripts/market/fetch_hospitals.py, scripts/market/fetch_childcare.py and scripts/market/fetch_health_centers.py, then rerun this script.",
-    "record_count": 26391,
+    "record_count": 26414,
     "amenity_types": [
       "grocery",
       "healthcare",
@@ -32,10 +32,10 @@
       "source": "data/amenities/transit_stops_statewide_co.geojson",
       "selection": "scripts/lib/transit_stops.py",
       "rule": "Records: confirmed public scheduled stops (reliability confirmed; not private_shuttle; not demand_response) with transit_stop_basis 'confirmed', and OpenStreetMap-only public stops (not private_shuttle; not demand_response) with transit_stop_basis 'openstreetmap_unconfirmed'. Scoring (js/data-connectors/osm-amenities.js), per analyzed site: the nearest confirmed stop when one is within fallback_radius_miles; otherwise the nearest OpenStreetMap-only stop when one is, flagged as unconfirmed; otherwise the nearest confirmed stop, out of range. School-bus names and school-service tags are excluded from both classes by the shared selection rule.",
-      "stops_content_sha256": "3fb457ac871a779d2a5bf5d59a230dd89daf1874bc020fb5059ad87ac6a36d74",
+      "stops_content_sha256": "0262ed0adafb85bcda3cd12ead2700199776f294f8ebe58b523ab2621ff81378",
       "fallback_radius_miles": 2.0,
       "records_by_basis": {
-        "confirmed": 12964,
+        "confirmed": 12987,
         "openstreetmap_unconfirmed": 1127
       },
       "places_by_basis": {
@@ -135007,6 +135007,167 @@
       "name": "ROCK CREEK & LADY MOON",
       "lat": 40.51613,
       "lon": -105.01105,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "Advantage Treatment Centers",
+      "lat": 37.450444,
+      "lon": -105.868931,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "Womens Home",
+      "lat": 37.461325,
+      "lon": -105.872208,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "La Puente Home",
+      "lat": 37.462556,
+      "lon": -105.865376,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "The Foodbank Network",
+      "lat": 37.464412,
+      "lon": -105.86538,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "Aspen Haven Foundation",
+      "lat": 37.465576,
+      "lon": -105.863697,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "Alamosa Public Library",
+      "lat": 37.470187,
+      "lon": -105.862699,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "Senior Citizens, Inc.",
+      "lat": 37.47311,
+      "lon": -105.864027,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "Valley-Wide Health and Wellness Campus",
+      "lat": 37.469447,
+      "lon": -105.867246,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "Trinidad State College",
+      "lat": 37.468812,
+      "lon": -105.872354,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "Safeway East",
+      "lat": 37.469448,
+      "lon": -105.876237,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "Safeway West",
+      "lat": 37.46945,
+      "lon": -105.876654,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "Adams State University",
+      "lat": 37.473093,
+      "lon": -105.880263,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "SLV Health Stuart Avenue Clinic",
+      "lat": 37.474048,
+      "lon": -105.889474,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "Valley-Wide Dental",
+      "lat": 37.475065,
+      "lon": -105.890786,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "City Market",
+      "lat": 37.47556,
+      "lon": -105.891948,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "Wal-Mart/Porch Light",
+      "lat": 37.481731,
+      "lon": -105.904094,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "Tierra Nueva Apartments",
+      "lat": 37.466354,
+      "lon": -105.896813,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "Family Dollar",
+      "lat": 37.461613,
+      "lon": -105.875793,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "Alamosa County Combined Courts",
+      "lat": 37.445759,
+      "lon": -105.881575,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "SLV Behavioral Health Group",
+      "lat": 37.444725,
+      "lon": -105.879322,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "SLVHC Tiny Homes",
+      "lat": 37.444778,
+      "lon": -105.874388,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "Family Recreation Center",
+      "lat": 37.449266,
+      "lon": -105.874495,
+      "transit_stop_basis": "confirmed"
+    },
+    {
+      "type": "transit_stop",
+      "name": "Hope In The Valley",
+      "lat": 37.455759,
+      "lon": -105.876104,
       "transit_stop_basis": "confirmed"
     },
     {

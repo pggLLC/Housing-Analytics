@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { contentChangedDate, isArticle, isScriptDrawn, isStampable, parseHistory, stampPage, visibleText } from './lib/page-dates.mjs';
 import { isSensitive } from './lib/public-sensitive-patterns.mjs';
 import { SHORT_PAGES, shortPage } from './lib/member-short-pages.mjs';
+import { LANDING_PAGES, landingPage } from './lib/tool-landing-pages.mjs';
 import { briefRecords, countyRecords, fundingProgramRecords, glossaryRecords, markdownRecord, pageRecords, redirectAlias, SEARCH_HIDDEN } from './lib/search-index.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -67,15 +68,8 @@ const PUBLIC_DOCS = new Set([
   'docs/DESIGN-SYSTEM.md',
   'docs/LIHTC_FEASIBILITY_CALCULATOR.md',
   'docs/LIHTC-METHODOLOGY.md',
-  'docs/MARKET_ANALYSIS_METHOD.md',
-  'docs/METHODOLOGY-GAPS-2026-05-21.md',
-  'docs/PMA_CONFIDENCE_NOTES.md',
-  'docs/PMA_DATA_ENHANCEMENTS.md',
-  'docs/PMA_SCORING.md',
-  'docs/PMA_SITE_SELECTION.md',
   'docs/PROJECTION-METHODOLOGY.md',
   'docs/SCORECARD-V2.md',
-  'docs/SITE_SELECTION_SCORING.md',
   'docs/SITE_STATE_USAGE.md'
 ]);
 
@@ -223,6 +217,13 @@ async function main() {
   await filterPublicManifests();
   await injectStructuredData();
   await stampPageDates();
+  // Short real pages for the most-searched tools, at explore/<name>, so search engines can list them
+  // (scripts/lib/tool-landing-pages.mjs). Old addresses and their forwards are untouched.
+  // Written after the date stamp: they carry no figures and have no git history, so they get no "Last updated"
+  // line and no sitemap <lastmod> (an unknown date, not a guessed one), and COHO_REQUIRE_PAGE_DATES still holds.
+  await mkdir(path.join(DIST, 'explore'), { recursive: true });
+  const domain = await publicDomain();
+  for (const name of LANDING_PAGES.keys()) await writeFile(path.join(DIST, 'explore', name), landingPage(name, domain));
   // After the date stamp, so the index holds the words the served page shows.
   await generateSearchIndex();
   await generateSitemap();
@@ -444,6 +445,13 @@ async function generateSitemap() {
   const domain = await publicDomain();
   const base = `https://${domain}/`;
   const skip = new Set(['404.html', 'places/_template.html']);
+  // An old address that forwards to a hub view (js/path-resolver.js MOVED_PAGES) is not a page of its own:
+  // search engines follow it to the hub, so listing it only adds "page with redirect" noise (paul, 29 Nov).
+  const resolver = await readFile(path.join(DIST, 'js/path-resolver.js'), 'utf8');
+  const movedBlock = /var MOVED_PAGES = (\{[^;]*\});/.exec(resolver);
+  if (!movedBlock) throw new Error('sitemap: MOVED_PAGES not found in js/path-resolver.js');
+  const moved = new Set([...movedBlock[1].matchAll(/^\s*'([^']+\.html)'\s*:/gm)].map((m) => m[1]));
+  if (moved.size < 10) throw new Error(`sitemap: only ${moved.size} forwarded pages read from MOVED_PAGES`);
   const urls = [];
   const lastChanged = await loadPageDates();
   // Unknown (shallow clone, untracked file) omits <lastmod>, which the sitemap
@@ -458,7 +466,7 @@ async function generateSitemap() {
         await walk(childRel);
         continue;
       }
-      if (!entry.name.endsWith('.html') || skip.has(toPosix(childRel)) || SEARCH_HIDDEN.has(toPosix(childRel))) continue;
+      if (!entry.name.endsWith('.html') || skip.has(toPosix(childRel)) || SEARCH_HIDDEN.has(toPosix(childRel)) || moved.has(toPosix(childRel))) continue;
       const html = await readFile(path.join(DIST, childRel), 'utf8');
       if (/<meta[^>]+http-equiv=["']?refresh/i.test(html)) continue;
       // A page that asks not to be indexed (the deprecated census dashboard,

@@ -109,6 +109,10 @@
     var outline = feats.map(function (f) {
       var g = f.geometry; return '<path d="' + (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map(function (pg) { return pg.map(function (ring) { return 'M' + ring.map(function (c) { return mx(c[0]) + ' ' + my(c[1]); }).join('L') + 'Z'; }).join(''); }).join('') + '"/>';
     }).join('');
+    // Filtered to one area (a county, a search), the map opens on the places left, and the Denver metro close-up
+    // shows only when some of them are in it (paul, 29 Nov 2026). Reset shows the whole state.
+    var pts = shown.map(function (r) { return [cen[r.g].lng, cen[r.g].lat]; });
+    var zoomAttr = K.focusAttr(pts), metro = pts.some(function (p) { return K.inMetro(p[0], p[1]); });
     var top = shown.slice(0, 8);
     // Biggest first, so small dots sit on top and stay tappable.
     var dots = shown.slice().sort(function (a, b) { return (b.short60 || 0) - (a.short60 || 0); }).map(function (r) {
@@ -118,7 +122,7 @@
     }).join('');
     var nums = top.map(function (r, i) {
       var c = cen[r.g], X = +mx(c.lng), Y = +my(c.lat) - +size(r) - 18;
-      return '<g aria-hidden="true"><circle cx="' + X + '" cy="' + Y + '" r="17" fill="var(--ink)"/><text x="' + X + '" y="' + (Y + 7) + '" font-size="20" font-weight="700" fill="var(--card)" text-anchor="middle">' + (i + 1) + '</text></g>';
+      return '<g aria-hidden="true" data-mk-anchor="' + mx(c.lng) + ' ' + my(c.lat) + '"><circle cx="' + X + '" cy="' + Y + '" r="17" fill="var(--ink)"/><text x="' + X + '" y="' + (Y + 7) + '" font-size="20" font-weight="700" fill="var(--card)" text-anchor="middle">' + (i + 1) + '</text></g>';
     }).join('');
     // Map kit part 2: the finding is the title, and a size key says what the dot sizes mean.
     var big = shown.filter(function (r) { return r.short60 != null; }).sort(function (a, b) { return b.short60 - a.short60; });
@@ -128,15 +132,15 @@
       var r = 3 + 13 * Math.sqrt(v / max) * 0.62, cx = [18, 52, 80][i]; return '<circle cx="' + cx + '" cy="' + (36 - r) + '" r="' + r.toFixed(1) + '" fill="none" stroke="var(--ink)" stroke-width="1.2"/>';
     }).join('') + '</svg><span>' + keyVals.map(num).join(', ') + ' renters short</span></li>';
     return '<figure class="pres-map finder-map"><figcaption><span class="cc-kicker">Where the places are</span><strong>' + esc(finding) + '</strong><span class="note">' + num(shown.length) + ' places as filtered. Bigger dots have more renters short at 60% AMI. Numbers mark the first eight in the list below, sorted by ' + esc(sortedBy.toLowerCase()) + '.</span></figcaption>' +
-      '<div class="pm-frame"><svg viewBox="0 0 ' + MAP_W + ' ' + MAP_H + '" role="group" aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(finding, 'Census ACS, HUD')) + '">' +
-      '<g fill="var(--map-empty)" stroke="var(--card)" stroke-width="1.5">' + outline + '</g>' + dots + nums + K.metroBox() + K.cities() + '</svg></div>' +
+      '<div class="pm-frame"><svg viewBox="0 0 ' + MAP_W + ' ' + MAP_H + '"' + zoomAttr + ' role="group" aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(finding, 'Census ACS, HUD')) + '">' +
+      '<g fill="var(--map-empty)" stroke="var(--card)" stroke-width="1.5">' + outline + '</g>' + dots + nums + (metro ? K.metroBox() : '') + K.cities() + '</svg></div>' +
       '<ul class="mk-legend"><li><i style="background:var(--c-blue)"></i>Basis boost (QCT or DDA)</li><li><i style="background:var(--c-green)"></i>No boost</li><li><i style="background:none;border:2px solid var(--muted)"></i>Thin survey data</li>' + sizeKey + '</ul>' +
       // Map kit part 3: the Denver metro close-up, the same dots at the same sizes, so the Front Range separates.
-      K.inset({ features: feats, dots: shown.slice().sort(function (a, b) { return (b.short60 || 0) - (a.short60 || 0); }).map(function (r) {
+      (!metro ? '' : K.inset({ features: feats, dots: shown.slice().sort(function (a, b) { return (b.short60 || 0) - (a.short60 || 0); }).map(function (r) {
         var c = cen[r.g], thin = r.strength === 'thin', col = r.boost ? 'var(--c-blue)' : 'var(--c-green)';
         return { lon: c.lng, lat: c.lat, r: +size(r) * 1.3, fill: thin ? 'none' : col, href: '#/place/' + esc(r.g), label: esc(r.name + ', ' + r.county + ': ' + (r.short60 == null ? 'renters short not published' : num(r.short60) + ' renters short at 60% AMI')),
           attrs: ' fill-opacity="0.75" stroke="' + col + '" stroke-width="' + (thin ? 2 : 1) + '"' };
-      }) }) +
+      }) })) +
       '<ol class="finder-map-top">' + top.map(function (r) { return '<li><a href="#/place/' + esc(r.g) + '">' + esc(r.name) + '</a> <span class="finder-sub">' + esc(r.county) + (r.short60 == null ? '' : ' · ' + num(r.short60) + ' short at 60%') + '</span></li>'; }).join('') + '</ol>' +
       '<p class="metric-source">' + Pl.srcLine([['Census 2024 Gazetteer place centroids', 'https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html'], ['Census TIGER county boundaries', 'https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html']]) + '</p>' +
       (global.LabVizData ? global.LabVizData.block('Places as filtered', ['Place', 'County', 'Renters short at 60% AMI', 'Basis boost (QCT or DDA)', 'Data strength'],

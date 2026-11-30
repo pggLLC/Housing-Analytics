@@ -75,6 +75,17 @@
 
   /* ── Date stamp helper ───────────────────────────────────────────────────── */
 
+  /** Stop each Chart.js chart inside node and draw it at once (no animation frame needed). */
+  function _settleCharts(node) {
+    var C = global.Chart;
+    if (!C || !C.instances || !node) return;
+    Object.keys(C.instances).forEach(function (k) {
+      var ch = C.instances[k];
+      if (!ch || !ch.canvas || !node.contains(ch.canvas)) return;
+      try { ch.stop(); ch.resize(); ch.update('none'); } catch (_) { /* keep exporting */ }
+    });
+  }
+
   function _dateStamp() {
     var d  = new Date();
     var mm = d.getMonth() + 1;
@@ -334,7 +345,7 @@
      * @param {Object} [options]
      */
     exportDeal: function (options) {
-      ExportPanel._exportPdf('coho-pro-forma-' + _dateStamp() + '.pdf', options);
+      return ExportPanel._exportPdf('coho-pro-forma-' + _dateStamp() + '.pdf', options);
     },
 
     /**
@@ -392,26 +403,46 @@
         bg = '#ffffff';
       }
 
-      global.html2canvas(node, { scale: 2, useCORS: true, backgroundColor: bg })
+      // Draw every chart now, at its current size. A browser holds back animation
+      // frames in a background tab, and Chart.js puts off resize and redraw until
+      // one comes, so a capture could take a blank or stale chart (as HA #3067
+      // found in the summary report).
+      _settleCharts(node);
+
+      // One page-sized JPEG slice per page (as js/deal-calculator-share.js does).
+      // Placing one PNG of the whole page again on every page made a
+      // ~490 MB file for the Deal Calculator, or failed outright.
+      // A browser canvas comes back blank past about 32,000 px a side (65,535 in
+      // Chromium): a phone-width calculator is ~47,000 px tall, so the scale is
+      // capped to keep the capture under 30,000 px, and on a phone or tablet
+      // under 16 million pixels in all (iPhone Safari's limit).
+      var tall = Math.max(1, node.scrollHeight || (node.getBoundingClientRect ? node.getBoundingClientRect().height : 0) || 1);
+      return global.html2canvas(node, { scale: Math.min(2, 30000 / tall, global.innerWidth < 800 ? Math.sqrt(16000000 / (tall * Math.max(1, node.scrollWidth || 1))) : Infinity), useCORS: true, backgroundColor: bg })
         .then(function (canvas) {
-          var imgData = canvas.toDataURL('image/png');
           var pdf     = new jsPDF({ orientation: 'p', unit: 'pt', format: 'letter' });
           var pageW   = pdf.internal.pageSize.getWidth();
           var pageH   = pdf.internal.pageSize.getHeight();
-          var imgW    = pageW;
-          var imgH    = canvas.height * (pageW / canvas.width);
-
-          pdf.addImage(imgData, 'PNG', 0, 0, imgW, imgH);
-
-          var remaining = imgH - pageH;
-          var offset    = 0;
-          while (remaining > 0) {
-            pdf.addPage();
-            offset    += pageH;
-            pdf.addImage(imgData, 'PNG', 0, -offset, imgW, imgH);
-            remaining -= pageH;
+          var ratio   = pageW / canvas.width;
+          // Exact page height in canvas pixels; page edges are rounded from it
+          // so they land where the old whole-image placement put them.
+          var pagePx  = canvas.width * (pageH / pageW);
+          for (var pageNo = 0, top = 0; top < canvas.height; pageNo++, top = Math.round(pageNo * pagePx)) {
+            var h = Math.min(Math.round((pageNo + 1) * pagePx), canvas.height) - top;
+            var slice = document.createElement('canvas');
+            slice.width = canvas.width;
+            slice.height = h;
+            var sctx = slice.getContext && slice.getContext('2d');
+            if (pageNo > 0) pdf.addPage();
+            if (!sctx) {
+              // No 2D canvas (a test DOM): place the whole capture, offset per page.
+              pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, -top * ratio, pageW, canvas.height * ratio);
+              continue;
+            }
+            sctx.fillStyle = bg || '#ffffff';
+            sctx.fillRect(0, 0, slice.width, h);
+            sctx.drawImage(canvas, 0, top, canvas.width, h, 0, 0, canvas.width, h);
+            pdf.addImage(slice.toDataURL('image/jpeg', 0.85), 'JPEG', 0, 0, pageW, h * ratio);
           }
-
           pdf.save(filename);
         })
         ['catch'](function (e) {

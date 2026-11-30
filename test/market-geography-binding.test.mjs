@@ -69,8 +69,8 @@ const MARKET_SOURCES = {
   assessor: json('data/market/parcel_aggregates_co.json')
 };
 const OWNERSHIP_NEED = json('data/hna/ownership-need.json').records;
-const FIXTURE = json('data/fixtures/fruita-commons.scenario.json');
-const scenarios = ['fruita-commons', 'fruita-commons-compact', 'fruita-commons-family', 'fruita-commons-broad-income']
+const FIXTURE = json('data/fixtures/example-for-sale.scenario.json');
+const scenarios = ['example-for-sale', 'example-for-sale-compact', 'example-for-sale-family', 'example-for-sale-broad-income']
   .map((name) => json(`data/fixtures/${name}.scenario.json`));
 const conventions = json('data/policy/resale-conventions.json');
 

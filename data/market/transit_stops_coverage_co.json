@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated": "2026-11-22T13:38:38Z",
+    "generated": "2026-11-29T14:35:26Z",
     "source": "scripts/market/build_transit_stops_co.py",
     "note": "Counts of stops found per source. A county with no stop in any source is listed under counties_without_fixed_stops: that means no fixed-route stop was found, not that the county has no transit (several run demand-response service, which has no stops).",
     "feed_match_m": 30.0,
     "osm_match_m": 60.0,
-    "agency_feeds_used": 68,
+    "agency_feeds_used": 69,
     "agency_feeds_failed": [],
     "dropped_osm_school_transport": {
       "count": 0,
@@ -14,9 +14,9 @@
     }
   },
   "totals": {
-    "stops": 14257,
+    "stops": 14280,
     "cdot": 12280,
-    "agency_feed_only": 850,
+    "agency_feed_only": 873,
     "unconfirmed": 1127
   },
   "counties": [
@@ -33,9 +33,9 @@
       "county_fips": "08003",
       "county": "Alamosa",
       "cdot": 6,
-      "agency_feed_only": 2,
+      "agency_feed_only": 25,
       "unconfirmed": 1,
-      "total": 9,
+      "total": 32,
       "fixed_route_stops_found": true
     },
     {
@@ -1277,6 +1277,16 @@
       "unconfirmed": 0,
       "service": {
         "fixed_route": 3
+      }
+    },
+    {
+      "agency": "The SLV Freedom Company",
+      "operator": "public",
+      "cdot": 0,
+      "agency_feed_only": 23,
+      "unconfirmed": 0,
+      "service": {
+        "fixed_route": 23
       }
     },
     {
@@ -12010,6 +12020,7 @@
       "Steamboat Springs Transit": 2,
       "Summit Stage": 8,
       "The Lift": 3,
+      "The SLV Freedom Company": 23,
       "Town of Mountain Village": 4,
       "Transfort": 16,
       "University of Colorado Boulder": 21,

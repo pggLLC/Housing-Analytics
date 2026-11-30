@@ -51,6 +51,7 @@ assert(isStampable('index.html') && isStampable('places/0828745.html'));
 assert(!isStampable('404.html') && !isStampable('og-card.html') && !isStampable('places/_template.html'));
 assert(!isStampable('assets/co-housing-costs/maps/x.html'), 'iframe map fragments are not pages');
 assert(!isStampable('research-brief.html'), 'the brief reader dates each brief from its own record');
+assert(!isStampable('explore/preservation.html'), 'the build\'s own tool pages carry no figures and have no history to date');
 // Hub shells: script draws every word into an empty #main, so the file date would be wrong (Home went live on
 // 15 Nov 2026 stamped 13 Nov). A comment that mentions <main> is not the page's main; a page with words is not a shell.
 const SHELL = '<!-- The site uses <main id="main-content">; views draw into #main. -->\n<main id="main-content"><div id="main" tabindex="-1"></div></main>';

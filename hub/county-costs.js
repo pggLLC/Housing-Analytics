@@ -578,9 +578,8 @@
     var invDate = String((d.inv.meta || {}).generated_at_utc || '').slice(0, 10);
     var CHFA = link('CHFA, HUD and USDA property records', 'https://www.chfainfo.com/rental-housing/housing-credit/awards') + (invDate ? ', compiled ' + esc(invDate) : '');
 
-    var snapshot = section('mf-snap', 'Snapshot', UI.intro('How much of ' + name + '’s housing is apartments, and how stretched are its renters?',
-      (r.pct_mf != null ? r.pct_mf.toFixed(1) + '% of homes are in buildings of five or more. ' : '') + (r.renter != null ? pct1(r.renter) + ' of households rent' : '') +
-      (r.rent ? ', at a median of ' + money(r.rent) + ' a month' : '') + (r.burdened != null ? ', and ' + pct1(r.burdened) + ' of renters pay 30% or more of income.' : '.')) +
+    // The question, then the cards: the sentence that restated the cards' figures came out (paul, 29 Nov: no repeats).
+    var snapshot = section('mf-snap', 'Snapshot', UI.intro('How much of ' + name + '’s housing is apartments, and how stretched are its renters?') +
       '<div class="metrics">' +
       card('Total homes', num(r.totalHU), yr, acs) +
       card('Homes in buildings of 5+', r.pct_mf == null ? null : pct1(r.pct_mf), r.mf_units != null ? num(r.mf_units) + ' homes' : '', acs) +
