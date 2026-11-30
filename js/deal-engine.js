@@ -2050,6 +2050,22 @@
     }
     var cleaned = clean(result, '');
     cleaned.unavailable = unavailable;
+    // Two gaps (issue #2163 item 3; paul, 30 Nov 2026): the gap above counts every soft source entered;
+    // this one counts only sources marked committed. A source with no status is pending, never committed.
+    // Rerunning the engine (not subtracting) keeps must-pay coverage and basis effects right.
+    if (!inputs.skipCommitted) {
+      var pendingSources = (Array.isArray(tranches) ? tranches : []).filter(function (t) {
+        return t && t.status !== 'committed' && loanNumber(t.amount) > 0;
+      });
+      if (!pendingSources.length) cleaned.gapCommitted = { gap: cleaned.gap === undefined ? null : cleaned.gap, pending: [], same: true };
+      else {
+        var committedRun = computeDeal(Object.assign({}, inputs, {
+          tranches: tranches.filter(function (t) { return pendingSources.indexOf(t) === -1; }),
+          skipSchedules: true, skipCommitted: true }));
+        cleaned.gapCommitted = { gap: committedRun.gap === undefined ? null : committedRun.gap, same: false,
+          pending: pendingSources.map(function (t) { return { program: t.program || null, name: t.name || null, amount: loanNumber(t.amount) }; }) };
+      }
+    }
     // Lender schedules read the finished result; the stress cases run this same
     // engine again with one input changed (and no schedules of their own).
     var lsm = inputs.skipSchedules ? null : lenderSchedulesModule ? lenderSchedulesModule() : null;

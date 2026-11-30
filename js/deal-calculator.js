@@ -4724,6 +4724,14 @@
       var why = v === null ? (ac.reason || 'The funding gap before the added credit is unavailable.') : null;
       records[p[0]] = { value: v, display: v === null ? 'Unavailable — ' + why : (v < 0 ? '-$' : '$') + Math.round(Math.abs(v)).toLocaleString('en-US'), unavailableReason: why };
     });
+    // #2163 item 3: the gap with committed money only travels with the deal when a pending source is entered.
+    var gc = mode !== 'ownership' && result && result.gapCommitted;
+    if (gc && !gc.same) {
+      var gv = Number.isFinite(gc.gap) ? gc.gap : null;
+      var gwhy = gv === null ? ((result.unavailable && result.unavailable.gap) || 'The funding gap is unavailable.') : null;
+      records.fundingGapCommittedOnly = { value: gv, display: gv === null ? 'Unavailable — ' + gwhy : '$' + Math.round(gv).toLocaleString('en-US') +
+        ' (leaves out ' + gc.pending.length + ' pending source' + (gc.pending.length === 1 ? '' : 's') + ')', unavailableReason: gwhy };
+    }
     return records;
   }
 
@@ -6051,6 +6059,32 @@
     if (gapAmtEl && tdc > 0) {
       gapAmtEl.style.color = gap > 0 ? 'var(--chart-7)' : 'var(--accent)';
     }
+
+    // Two gaps (#2163 item 3): the gap above counts pending soft sources too; this row counts committed ones only.
+    (function renderCommittedGap() {
+      // The row exists only while a pending source is entered, so a deal with none reads exactly as before.
+      var row = document.getElementById('dc-su-gap-committed-row'), gapCell = document.getElementById('dc-su-gap');
+      var gc = result.gapCommitted;
+      if (!(gc && !gc.same && gc.pending && gc.pending.length)) { if (row) row.remove(); return; }
+      if (!row) {
+        if (!gapCell || !gapCell.parentNode || !gapCell.parentNode.parentNode) return;
+        row = document.createElement('tr');
+        row.id = 'dc-su-gap-committed-row';
+        row.innerHTML = '<td style="padding:0.3rem 0.25rem;color:var(--muted);">Gap with committed money only<span id="dc-su-gap-committed-note" style="display:block;font-size:var(--tiny);"></span></td>'
+          + '<td id="dc-su-gap-committed" style="text-align:right;font-weight:700;padding:0.3rem 0.25rem;">—</td>'
+          + '<td id="dc-su-gap-committed-pct" style="text-align:right;color:var(--muted);padding:0.3rem 0.25rem;">—</td>';
+        gapCell.parentNode.parentNode.insertBefore(row, gapCell.parentNode.nextSibling);
+      }
+      var amt = numeric(gc.gap), cell = document.getElementById('dc-su-gap-committed'), pctCell = document.getElementById('dc-su-gap-committed-pct');
+      if (cell) { var known = tdc > 0 && isFinite(amt); cell.textContent = known ? fmt(amt) : '—'; cell.style.color = !known ? '' : amt > 0 ? 'var(--chart-7)' : 'var(--accent)'; }
+      if (pctCell) pctCell.textContent = tdc > 0 && isFinite(amt) ? fmtPct(amt / tdc) : '—';
+      var note = document.getElementById('dc-su-gap-committed-note');
+      var left = 'Leaves out ' + gc.pending.length + ' pending source' + (gc.pending.length === 1 ? '' : 's') + ' (' + fmt(gc.pending.reduce(function (a, p) { return a + p.amount; }, 0)) + '). ';
+      var sameGap = isFinite(amt) && isFinite(gap) && Math.abs(amt - gap) < 1;
+      if (note) note.textContent = left + (sameGap
+        ? 'The gap does not change because the model raises the credit request or the deferred fee to cover it; check those rows.'
+        : 'The gap above assumes they come through.') + ' Mark a source Committed once it is awarded.';
+    })();
 
     (function renderExit() {
       if (!document.getElementById('dc-exit-hold') || !document.getElementById('dc-exit-cap')) return;

@@ -296,11 +296,12 @@
       ['Credit equity', shown(o, 'creditEquity')],
       ['First mortgage', shown(o, 'firstMortgage')],
       ['Deferred developer fee', shown(o, 'deferredDeveloperFee')],
-      ['Funding gap', shown(o, 'fundingGap')],
+      ['Funding gap', shown(o, 'fundingGap')]
+    ].concat(o.fundingGapCommittedOnly ? [['Funding gap, committed money only', o.fundingGapCommittedOnly.display]] : []).concat([
       ['Debt coverage, year 1', shown(o, 'dscr')],
       ['Break-even occupancy', shown(o, 'breakEvenOccupancy')],
       ['Net proceeds at sale, year ' + ((r.exit && r.exit.holdYears) || 15), shown(o, 'netExitProceeds')]
-    ].map(function (p) { return [clean(p[0]), clean(p[1])]; }));
+    ]).map(function (p) { return [clean(p[0]), clean(p[1])]; }));
 
     // Homes and rents.
     w.heading('Homes and rents', 2);
