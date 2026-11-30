@@ -35,7 +35,7 @@
   // A program's status says whether a developer can apply now.
   var AVAILABILITY = {
     open: 'open', rolling: 'open',
-    rounds: 'scheduled', annual: 'scheduled',
+    rounds: 'scheduled', annual: 'scheduled', scheduled: 'scheduled',
     closed: 'closed', ended: 'closed'
   };
   var AVAILABILITY_LABELS = {
@@ -54,8 +54,53 @@
     'prop123-committed': 'The jurisdiction must have filed a Proposition 123 commitment.'
   };
 
-  function availability(program) {
-    return AVAILABILITY[program && program.status] || 'check';
+  // A program with dated rounds (program.rounds: [{ label, opens, closes, quote, source }], ISO times with the
+  // Denver offset) takes its status from today's date, not from a stored word that goes stale (Codex model
+  // audit F4, 30 Nov 2026). opens or closes null means not published. Without rounds the stored status stands.
+  // opens_tentative marks a month the page names without a day: that round stays "scheduled" and never reads open
+  // on its own, until a real opening date is recorded (Codex review of #3097).
+  function roundState(program, now) {
+    var rounds = program && Array.isArray(program.rounds) ? program.rounds : null;
+    if (!rounds || !rounds.length) return null;
+    var t = (now instanceof Date ? now : now ? new Date(now) : new Date()).getTime();
+    var open = null, next = null, last = null;
+    rounds.forEach(function (r) {
+      var o = r.opens ? Date.parse(r.opens) : NaN, c = r.closes ? Date.parse(r.closes) : NaN;
+      if (r.opens_tentative || (isFinite(o) && o > t)) { if (!next || (isFinite(o) && o < Date.parse(next.opens))) next = r; return; }
+      if (isFinite(c) && c <= t) { if (!last || c > Date.parse(last.closes)) last = r; return; }
+      if (isFinite(o) || isFinite(c)) open = r;
+    });
+    if (open) return { status: 'open', round: open };
+    if (next) return { status: 'scheduled', round: next };
+    return { status: 'closed', round: last };
+  }
+
+  // The status in force now: from dated rounds when the program has them, else as stored.
+  function currentStatus(program, now) {
+    var r = roundState(program, now);
+    return r ? r.status : program && program.status;
+  }
+
+  function fmtDenver(iso, withTime) {
+    var d = new Date(iso);
+    if (!isFinite(d.getTime())) return '';
+    var o = { timeZone: 'America/Denver', day: 'numeric', month: 'long', year: 'numeric' };
+    if (withTime) { o.hour = 'numeric'; o.minute = '2-digit'; }
+    return d.toLocaleString('en-US', o) + (withTime ? ' MT' : '');
+  }
+
+  // One plain sentence on the round in force, or null for a program without dated rounds.
+  function roundNote(program, now) {
+    var r = roundState(program, now);
+    if (!r || !r.round) return r ? 'No round open now.' : null;
+    var x = r.round, name = x.label ? x.label + ': ' : '';
+    if (r.status === 'open') return name + (x.closes ? 'applications close ' + fmtDenver(x.closes, true) + '.' : 'taking applications; no closing date published.');
+    if (r.status === 'scheduled') return name + 'opens ' + (x.opens_text || fmtDenver(x.opens, false)) + '.';
+    return name + 'closed ' + fmtDenver(x.closes, true) + (x.after ? '; ' + x.after : '') + '.';
+  }
+
+  function availability(program, now) {
+    return AVAILABILITY[currentStatus(program, now)] || 'check';
   }
 
   function isOpenOrScheduled(program) {
@@ -163,6 +208,8 @@
     AVAILABILITY_LABELS: AVAILABILITY_LABELS,
     SCOPE_NOTES: SCOPE_NOTES,
     availability: availability,
+    currentStatus: currentStatus,
+    roundNote: roundNote,
     isOpenOrScheduled: isOpenOrScheduled,
     executionLabel: function (v) {
       if (Array.isArray(v)) return v.map(function (x) { return labelOf(EXECUTIONS, x); }).filter(Boolean).join(' or ') || null;

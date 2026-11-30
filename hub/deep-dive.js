@@ -751,9 +751,11 @@
   // ---------- 9. Funding sources ----------
   var F_FIELDS = [['what_it_funds', 'What it funds'], ['award_size', 'Award size'], ['rate', 'Rate'], ['term', 'Term'], ['ami_restriction', 'AMI restriction'], ['affordability_period', 'Affordability period'],
     ['eligible_applicants', 'Eligible applicants'], ['eligible_projects', 'Eligible projects'], ['application_cycle', 'Application cycle']];
-  var F_STATUS = { open: 'Open', rolling: 'Rolling', annual: 'Annual round', rounds: 'Periodic rounds', closed: 'Closed', watch: 'No round announced', ending: 'Ending', ended: 'Ended' };
+  var F_STATUS = { open: 'Open', rolling: 'Rolling', annual: 'Annual round', rounds: 'Periodic rounds', scheduled: 'Next round scheduled', closed: 'Closed', watch: 'No round announced', ending: 'Ending', ended: 'Ended' };
   var F_TYPE = { tax_credit: 'Tax credit', bond: 'Tax-exempt bonds', loan: 'Loan', insured_loan: 'Insured loan', deferred_loan: 'Deferred loan', forgivable_loan: 'Forgivable loan', grant: 'Grant', equity: 'Equity', guarantee: 'Guarantee', rental_assistance: 'Rental assistance' };
   var F_COMPARE = [['administrator', 'Administrator'], ['status', 'Round'], ['award_size', 'Award size'], ['rate', 'Rate'], ['term', 'Term'], ['ami_restriction', 'AMI restriction'], ['affordability_period', 'Affordability period'], ['application_cycle', 'Application cycle']];
+  // The round in force today from the program's dated rounds (FundingFit.currentStatus), else its stored status.
+  function fStatus(p) { var FF = global.FundingFit, st = FF && FF.currentStatus ? FF.currentStatus(p) : p.status; return F_STATUS[st] || st; }
   function fType(p) { return (Array.isArray(p.funding_type) ? p.funding_type : [p.funding_type]).filter(Boolean).map(function (t) { return F_TYPE[t] || t; }).join(', '); }
   function srcLinks(list) { return (list || []).map(function (s) { return typeof s === 'string' ? ext(s, s.replace(/^https?:\/\/(www\.)?/, '').slice(0, 60)) : ext(s.url, s.label || s.url); }).join(' · '); }
   var fundingJumped = '';
@@ -777,9 +779,10 @@
     var hits = FF ? FF.select(g, { execution: q.execution || null, projectType: q.projectType || null, county: q.county || null, openOnly: q.openOnly, includeSupport: q.includeSupport }) : [];
     var cmpBtn = function (p) { var on = picked.indexOf(p.id) !== -1; return '<button type="button" class="btn-secondary dd-cmp" data-dd-cmp="' + esc(p.id) + '" aria-pressed="' + on + '"' + (!on && picked.length >= 3 ? ' disabled title="Up to three programs side by side"' : '') + '>' + (on ? 'Remove from comparison' : 'Compare this program') + '</button>'; };
     var card = function (p) {
-      var head = esc(p.name) + '<span class="fold-take">' + esc(p.administrator) + ' · ' + esc(fType(p)) + ' · ' + esc(F_STATUS[p.status] || p.status) + '</span>';
+      var head = esc(p.name) + '<span class="fold-take">' + esc(p.administrator) + ' · ' + esc(fType(p)) + ' · ' + esc(fStatus(p)) + '</span>';
       return '<details class="fold dd-fold dd-prog" id="dd-prog-' + esc(p.id) + '"' + (p.id === openId ? ' open' : '') + '><summary><span class="fold-title">' + head + '</span></summary><div>' + cmpBtn(p) +
-        '<p>Official page: ' + ext(p.official_url, p.official_url.replace(/^https?:\/\/(www\.)?/, '')) + '</p><dl class="dd-dl">' +
+        '<p>Official page: ' + ext(p.official_url, p.official_url.replace(/^https?:\/\/(www\.)?/, '')) + '</p>' +
+        (FF && FF.roundNote && FF.roundNote(p) ? '<p class="dd-round"><strong>Round:</strong> ' + esc(FF.roundNote(p)) + '</p>' : '') + '<dl class="dd-dl">' +
         F_FIELDS.map(function (f) { return '<dt>' + esc(f[1]) + '</dt><dd>' + esc(p[f[0]] == null ? 'Not stated' : p[f[0]]) + '</dd>'; }).join('') + '</dl>' +
         '<h4>What to know</h4>' + list((p.key_considerations || []).map(esc)) +
         '<h4>Sources</h4><p>' + srcLinks(p.sources) + '</p>' +
@@ -805,7 +808,7 @@
           ], hits.map(function (h) { return { name: h.program.name, admin: h.program.administrator, avail: FF.AVAILABILITY_LABELS ? FF.AVAILABILITY_LABELS[h.availability] : h.availability, notes: h.notes.join(' ') }; }), { noun: 'programs', placeholder: 'Program' }) + '<p class="metric-source">Source: each program’s own published terms, linked in its detail; checked ' + esc(day(m.last_checked)) + '</p>'
           : '<p role="status" class="note">Loading the funding finder…</p>') +
         sec('df-compare', 'Side by side', cmp.length ? '<div class="table-wrap"><table class="data-table"><caption>Up to three programs side by side</caption><thead><tr><th scope="col">Term</th>' + cmp.map(function (p) { return '<th scope="col">' + esc(p.name) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-            F_COMPARE.map(function (r) { return '<tr><th scope="row">' + esc(r[1]) + '</th>' + cmp.map(function (p) { var v = r[0] === 'status' ? F_STATUS[p.status] || p.status : p[r[0]]; return '<td>' + esc(v == null ? 'Not stated' : v) + '</td>'; }).join('') + '</tr>'; }).join('') +
+            F_COMPARE.map(function (r) { return '<tr><th scope="row">' + esc(r[1]) + '</th>' + cmp.map(function (p) { var v = r[0] === 'status' ? fStatus(p) : p[r[0]]; return '<td>' + esc(v == null ? 'Not stated' : v) + '</td>'; }).join('') + '</tr>'; }).join('') +
             '</tbody></table></div><p><button type="button" class="btn-secondary" data-dd-cmp="">Clear comparison</button></p>' : '<p class="note">Open a program below and choose “Compare this program” to set up to three side by side.</p>', 3)) +
       sec('df-stack', 'How a Colorado deal is usually stacked', '<ol class="dd-list">' + g.stack.map(function (s) { return '<li><strong>' + esc(s.layer) + '.</strong> ' + esc(s.body) + '</li>'; }).join('') + '</ol>') +
       sec('df-consider', 'Major considerations', g.considerations.map(function (c) {
@@ -819,7 +822,7 @@
         }).join('')) +
       sec('df-more', 'More funding, by place and by track', list([
         '<a href="#/places/incentives">Local Housing Incentives</a>: each town’s and county’s own housing funds, fee waivers and land-use tools, with the record each one comes from. This guide lists only the largest city funds.',
-        '<a href="#/deal-calculator">Deal Calculator, ownership mode</a>: the funding sources for deed-restricted for-sale homes, including buy-downs, down payment assistance layering and fee deferrals, applied to a for-sale project’s subsidy gap.',
+        '<a href="#/deal-calculator">Deal Calculator, ownership mode</a>: the funding sources for deed-restricted for-sale homes, including buy-downs, down payment assistance layering and fee deferrals, listed beside a for-sale project’s subsidy gap; only awarded or committed money lowers it.',
         '<a href="#/assistance">Help for Homebuyers</a>: down payment and mortgage help for the households who buy those homes.',
         '<a href="#/places/deep-dive?tab=need">Funding vs Need</a>: what CHFA credits and Prop 123 have actually awarded, county by county, against the need.'
       ])) +

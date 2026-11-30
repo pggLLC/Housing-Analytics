@@ -53,9 +53,9 @@ assert.equal(data.meta.schema_version, 2);
 assert.match(data.meta.deferral_note, /carrying-cost benefit, not a TDC reduction/);
 assert.match(data.meta.methodology, /screening_apply.*potential.*never counted as committed funding; apply_to_gap.*requires awarded or committed/i);
 data.programs.forEach(validateProgram);
-assert.deepEqual(data.programs.filter((program) => program.screening_apply).map((program) => program.id), [
-  'wmrhc-good-deeds-buydown',
-]);
+// No program is counted before an award: the WMRHC Good Deeds buy-down is 30% of the contracted purchase
+// price and needs an eligible buyer and a WMRHC purchase (Codex model audit F1, 30 Nov 2026).
+assert.deepEqual(data.programs.filter((program) => program.screening_apply).map((program) => program.id), []);
 // CHFA buyer assistance is listed with its rule but never counted: the amount depends on the buyer's product,
 // first mortgage and eligibility (Codex launch audit B2, 24 Nov).
 assert.equal(data.programs.find((program) => program.id === 'chfa-dpa-layering').screening_apply, false);
