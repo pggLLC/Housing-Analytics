@@ -1397,8 +1397,6 @@
     var permLoan = { kind: fields['dc-perm-kind'] === 'tax_exempt' ? 'tax_exempt' : 'taxable', applied: false,
       rate: known(interestRate) ? interestRate : null, taxableRate: known(interestRate) ? interestRate : null, reason: null };
     var permReason = null;
-    // eligible: tax-exempt picked on a 4% deal (with or without a rate yet); applied: its rate sized the loan.
-    permLoan.eligible = permLoan.kind === 'tax_exempt' && creditType === '4';
     if (permLoan.kind === 'tax_exempt') {
       var teRate = safeVal('dc-te-rate');
       if (creditType !== '4') permLoan.reason = 'Tax-exempt bond permanent loans go with 4% deals; this 9% deal is sized at the taxable rate.';

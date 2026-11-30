@@ -4043,19 +4043,6 @@
     ['dc-market-rent-mode', 'dc-market-bedroom'].forEach(function (id) {
       document.getElementById(id).addEventListener('change', recalculate);
     });
-    // Tax-exempt permanent loan and DOH's lender key (Codex P2, #3103): picking tax-exempt bonds marks the first
-    // mortgage Tax-exempt (T); going back to taxable returns a T it set to Conventional (C). The schedule also
-    // reads T whenever the engine applied the tax-exempt rate, so the two can never disagree.
-    var permKindEl = document.getElementById('dc-perm-kind'), lenderTypeEl = document.getElementById('dc-senior-lender-type');
-    if (permKindEl && lenderTypeEl) {
-      permKindEl.addEventListener('change', function () {
-        if (permKindEl.value === 'tax_exempt') { if (lenderTypeEl.value !== 'T') { lenderTypeEl.value = 'T'; lenderTypeEl.dataset.autoT = '1'; } }
-        else if (lenderTypeEl.dataset.autoT === '1') { lenderTypeEl.value = 'C'; delete lenderTypeEl.dataset.autoT; }
-        recalculate();
-      });
-      // A key the user picks is theirs: never reset it automatically.
-      lenderTypeEl.addEventListener('change', function () { delete lenderTypeEl.dataset.autoT; });
-    }
     var gsfApply = document.getElementById('dc-gsf-apply');
     if (gsfApply) gsfApply.addEventListener('click', applyGrossSfEstimate);
     var gsfField = document.getElementById('dc-gross-sf');
@@ -5006,14 +4993,11 @@
       + totalRow('asset_fee', 'Asset management fees', f.assetMgmt)
       + totalRow('bridge', 'Bridge loan debt service', f.bridge) + '</tbody>';
   }
-  // DOH lender key for the first mortgage (Codex P2 x2, #3103). An applied tax-exempt rate is always T. A T the
-  // tax-exempt pick set by itself (data-auto-t) stops counting once the pick no longer applies, for
-  // example after a switch to 9%, and the select goes back to Conventional; a T the user chose stays.
+  // DOH lender key for the first mortgage (Codex P2, #3103): derived, never written back to the select. An
+  // applied tax-exempt rate is always Tax-exempt (T); otherwise the key the user picked stands. Nothing is set
+  // automatically, so share links, reopened deals and credit-type switches cannot leave a stale T behind.
   function seniorLenderKey(result, entered) {
-    var el = document.getElementById('dc-senior-lender-type');
-    if (result && result.permLoan && result.permLoan.applied) return 'T';
-    if (entered === 'T' && el && el.dataset.autoT === '1' && !(result && result.permLoan && result.permLoan.eligible)) { el.value = 'C'; delete el.dataset.autoT; return 'C'; }
-    return entered;
+    return result && result.permLoan && result.permLoan.applied ? 'T' : entered;
   }
   function renderPermanentFinancing(result, fmt) {
     var pf = permanentFinancingModule();
@@ -6106,7 +6090,7 @@
       if (!note || wrap.hidden) return;
       var pl = result.permLoan || {};
       var cap = ' Keeping bonds outstanding uses Colorado\'s private activity bond cap, which is limited; this calculator does not check whether cap is available.';
-      note.textContent = pl.applied ? 'The first mortgage is sized at the tax-exempt rate, ' + pl.rate + '%, instead of the ' + pl.taxableRate + '% taxable rate above.' + cap
+      note.textContent = pl.applied ? 'The first mortgage is sized at the tax-exempt rate, ' + pl.rate + '%, instead of the ' + pl.taxableRate + '% taxable rate above, and counts as Tax-exempt (T) in the permanent financing schedule.' + cap
         : (pl.reason || 'No default rate: enter your lender\'s or issuer\'s quote.') + cap;
     })();
 
