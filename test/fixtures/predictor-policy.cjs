@@ -1,7 +1,7 @@
 'use strict';
 // INVENTED records only: no actual program terms, allocations or project data.
 const sources = structuredClone(require('./deal-engine/invented-sources.cjs'));
-const ids = ['CHFA-HTF', 'PROP123-AHTF', 'CHFA-CMF', 'DOLA-HTF', 'HOME-CO', 'NHTF-CO', 'NMTC-CO'];
+const ids = ['CHFA-HTF', 'PROP123-LIHTC-GAP', 'CHFA-CMF', 'DOLA-HTF', 'HOME-CO', 'NHTF-CO', 'NMTC-CO'];
 sources['data/policy/soft-funding-status.json'] = {
   lastUpdated: '2090-02-03', programs: Object.fromEntries(ids.map((id, index) => [id, {
     name: 'Invented ' + id, description: 'Invented description ' + id,

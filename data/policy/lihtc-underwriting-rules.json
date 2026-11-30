@@ -376,6 +376,74 @@
       "ends": "2026-11-30",
       "ends_reason": "The 2025-2026 plan opened this window for September, October and November 2025 and 2026 only; the 2027-2028 plan has no such window."
     },
+    "state_gap_pilot": {
+      "status": "adopted",
+      "source": "S5",
+      "location": "Section 3.B.9, PDF page 28",
+      "quote": "In 2027, OEDIT will pilot a commitment of $25 million for Round One with a fixed loan amount of $40,000 per unit and a maximum of $2.25 million per application. OEDIT will pilot a commitment of $19 million for Round Two with a fixed loan amount of $30,000 per unit and a maximum of $2.6 million per application. [...] Loans will have 2.5 percent interest and a 40-year amortization schedule in either first or subordinate must-pay position.",
+      "doh_quote": "DOH cash flow loans or grants will be eligible for applications with an average Area Median Income (AMI) midpoint of 48 percent or below for Round One and 52 percent or below for Round Two, or that are a Supportive Housing application. [...] DOH loans for for-profit applicants will have 2 percent interest and a term commensurate with senior debt in the application plus six months and will be a cash flow loan. DOH will provide grant funds to nonprofit or public housing authority applicants.",
+      "oedit_terms": {
+        "rate_pct": 2.5,
+        "amortization_years": 40,
+        "repayment": "must_pay"
+      },
+      "doh_terms": {
+        "rate_pct_for_profit": 2,
+        "repayment": "cash_flow",
+        "nonprofit_or_pha": "grant",
+        "ami_midpoint_max": {
+          "round_one": 48,
+          "round_two": 52
+        }
+      },
+      "by_year": {
+        "2027": {
+          "oedit": {
+            "round_one": {
+              "per_unit": 40000,
+              "max": 2250000
+            },
+            "round_two": {
+              "per_unit": 30000,
+              "max": 2600000
+            }
+          },
+          "doh": {
+            "round_one": {
+              "per_unit": 45000,
+              "max": 2500000
+            },
+            "round_two": {
+              "per_unit": 35000,
+              "max": 3200000
+            }
+          }
+        },
+        "2028": {
+          "oedit": {
+            "round_one": {
+              "per_unit": 35000,
+              "max": 2250000
+            },
+            "round_two": {
+              "per_unit": 20000,
+              "max": 2000000
+            }
+          },
+          "doh": {
+            "round_one": {
+              "per_unit": 45000,
+              "max": 2500000
+            },
+            "round_two": {
+              "per_unit": 28000,
+              "max": 2500000
+            }
+          }
+        }
+      },
+      "treated_as": "Round One is the 9% round; Round Two is 4% with state credit. The award is a fixed amount per home up to the per-application maximum, offered only with a credit award. OEDIT money is must-pay debt, so it reduces the first mortgage a project can carry."
+    },
     "state_credit_term": {
       "status": "adopted",
       "source": "S5",

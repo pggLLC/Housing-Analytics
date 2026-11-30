@@ -4342,9 +4342,10 @@
     if (addTrancheBtn) {
       addTrancheBtn.addEventListener('click', function () {
         if (_softTranches.length >= 5) return;  // hard cap — keep UI scannable
-        // F194: new tranches default to surplus-only (0% CF-pay), accrue mode,
-        // priority 8 (mid-stack) — typical for new soft debt added late in capital stack.
-        _softTranches.push({ id: ++_trancheCounter, program: 'prop123', amount: 0, mode: 'loan', rate: 0, term: 30, maturity: 30, ioYears: 2, loanType: 'accrue_defer', cashflowPayPct: 0, priority: 8 });
+        // A new row starts as the Prop 123 (OEDIT) loan on its published terms: must-pay at 2.5% over 40 years
+        // (CHFA 2027-28 QAP 3.B.9, "must-pay position"), priority 8. Until 30 Nov 2026 it started at 0%, accrue and
+        // defer, which treated a must-pay loan as optional to repay (site audit). Change the terms for other programs.
+        _softTranches.push({ id: ++_trancheCounter, program: 'prop123', amount: 0, mode: 'loan', rate: 2.5, term: 40, maturity: 40, ioYears: 0, loanType: 'amortizing', cashflowPayPct: 100, priority: 8 });
         renderSoftTranches();
         recalculate();
       });
@@ -8048,7 +8049,7 @@
   var _softFundingTimelineEvent = null;
   var SOFT_REFERENCE = [
     { k: 'chfa_htf', id: 'CHFA-HTF', name: 'CHFA HTF' },
-    { k: 'prop123', id: 'PROP123-AHTF', name: 'Prop 123' },
+    { k: 'prop123', id: 'PROP123-LIHTC-GAP', name: 'Prop 123' },
     { k: 'local_pha', name: 'Local PHA / Housing Trust' },
     { k: 'chfa_cmf', id: 'CHFA-CMF', name: 'CHFA Capital Magnet Fund' },
     { k: 'dola_htf', id: 'DOLA-HTF', name: 'DOLA HTF' },

@@ -528,6 +528,45 @@ test('deep affordability recommendation stays below 10 percent of real place rec
   assert.ok(deep / total < 0.10, `deep affordability count ${deep}/${total} should be under 10%`);
 });
 
+// Codex model audit F3 (30 Nov 2026): renter burden missing from the record read as zero renter burden and produced
+// "Ownership-supportive strategy". Null, an absent key and empty text are missing; a measured zero is a measurement.
+function renterBurdenMissing(mode) {
+  const e = fixtureEntry({ renter: 1000, owner: 1000, renterCb30: 800, renterCb50: 400, ownerCb30: 600, ownerCb50: 300, modOwnerCb: 250, modRenter: 400 });
+  const blank = mode === 'null' ? null : mode === 'empty' ? '' : mode === 'zero' ? 0 : undefined;
+  ['renter_cb30_count', 'renter_cb50_count', 'renter_cb30_share', 'renter_cb50_share'].forEach((k) => {
+    if (mode === 'absent') delete e.summary[k]; else e.summary[k] = blank;
+  });
+  Object.values(e.renter_hh_by_ami).forEach((b) => ['cost_burdened_30pct', 'cost_burdened_50pct', 'pct_cost_burdened_30', 'pct_cost_burdened_50'].forEach((k) => {
+    if (mode === 'absent') delete b[k]; else b[k] = blank;
+  }));
+  return compute({ geographyName: 'Missing ' + mode, geoLevel: 'place', placeChasEntry: e, amiGapEntry: amiGap, homeValueEntry: { value: 450000, source: 'test' } });
+}
+['null', 'absent', 'empty'].forEach((mode) => test('missing renter burden (' + mode + ') is not zero and draws no tenure conclusion', () => {
+  const out = renterBurdenMissing(mode);
+  assert.strictEqual(out.renterCostBurdened, null, 'renter burden count stays missing');
+  assert.strictEqual(out.severeRenterCostBurdened, null);
+  assert.strictEqual(out.rentalPressure.tier, 'Not measured');
+  assert.strictEqual(out.rentalPressure.inputs.renterCostBurdenedShare, null);
+  assert.strictEqual(out.tenureMixRecommendation, 'Insufficient data - verify locally');
+  assert.notStrictEqual(out.tenureMixRecommendation, 'Ownership-supportive strategy');
+  assert.match(out.recommendationDetail, /renter cost burden/);
+  assert.strictEqual(out.dataQuality, 'Low');
+  assert.ok(out.ownershipPressure.tier && out.ownershipPressure.tier !== 'Not measured', 'owner side still measured');
+  walkNoBadNumbers(out, mode);
+}));
+test('a measured zero renter burden is a measurement, not missing', () => {
+  const out = renterBurdenMissing('zero');
+  assert.strictEqual(out.renterCostBurdened, 0);
+  assert.notStrictEqual(out.rentalPressure.tier, 'Not measured');
+  assert.notStrictEqual(out.tenureMixRecommendation, 'Insufficient data - verify locally');
+});
+test('with renter burden measured the same record reads a mix, so the missing case could flip', () => {
+  const e = fixtureEntry({ renter: 1000, owner: 1000, renterCb30: 800, renterCb50: 400, ownerCb30: 600, ownerCb50: 300, modOwnerCb: 250, modRenter: 400 });
+  const out = compute({ geographyName: 'Measured', geoLevel: 'place', placeChasEntry: e, amiGapEntry: amiGap, homeValueEntry: { value: 450000, source: 'test' } });
+  assert.notStrictEqual(out.tenureMixRecommendation, 'Insufficient data - verify locally');
+  assert.notStrictEqual(out.rentalPressure.tier, 'Not measured');
+});
+
 if (failed) {
   console.error(`\nAffordable Ownership Need: ${passed} passed, ${failed} failed`);
   process.exit(1);

@@ -862,9 +862,12 @@
     var equity       = annualCredit * 10 * equityPrice;
 
     var localSoft    = _optionalNumber(inputs.softFundingAvailable);
-    var stateSoft    = Math.min(totalCost * 0.10, 2000000);
+    // No state gap money is assumed: it comes only with an award (CHFA 2027-28 QAP 3.B.9 pilot or a DOH/OEDIT round).
+    // Until 30 Nov 2026 this card added min(10% of cost, $2M) of state money to its sources without listing it in the
+    // stack it shows (Codex model audit F5). stateSoft stays in the result, at zero, for older readers.
+    var stateSoft    = 0;
     var deferred     = devFee * 0.50;
-    var totalSources = localSoft === null ? null : equity + localSoft + stateSoft + deferred;
+    var totalSources = localSoft === null ? null : equity + localSoft + deferred;
     var gap          = totalSources === null ? null : Math.max(0, totalCost - totalSources);
     var firstMortgage = gap === null ? null : Math.min(gap, totalCost * 0.35);
     gap = gap === null ? null : Math.max(0, gap - firstMortgage);
