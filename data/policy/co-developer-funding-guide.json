@@ -3825,6 +3825,7 @@
         {
           "label": "Round for all projects",
           "opens": "2027-01-01T00:00:00-07:00",
+          "opens_tentative": true,
           "opens_text": "January 2027 (day not published)",
           "closes": null,
           "quote": "As stated in the Fiscal Year 2027 Funding Plan, applications will be accepted for projects, including those not located in Rural or Rural Resort communities, beginning January 2027.",

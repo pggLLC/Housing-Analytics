@@ -409,6 +409,7 @@
       "awarded": null,
       "capacity": null,
       "deadline": "2026-11-30",
+      "closes_at": "2026-11-30T17:00:00-07:00",
       "competitiveness": "low",
       "eligibleExecution": [
         "non-LIHTC"
@@ -753,6 +754,7 @@
       "awarded": null,
       "capacity": null,
       "deadline": "2026-11-10",
+      "closes_at": "2026-11-10T17:00:00-07:00",
       "competitiveness": "moderate",
       "eligibleExecution": [
         "9%",
@@ -792,6 +794,7 @@
       "awarded": null,
       "capacity": null,
       "deadline": "2026-12-16",
+      "closes_at": "2026-12-16T17:00:00-07:00",
       "competitiveness": "moderate",
       "eligibleExecution": [
         "non-LIHTC"

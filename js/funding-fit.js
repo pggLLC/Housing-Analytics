@@ -57,6 +57,8 @@
   // A program with dated rounds (program.rounds: [{ label, opens, closes, quote, source }], ISO times with the
   // Denver offset) takes its status from today's date, not from a stored word that goes stale (Codex model
   // audit F4, 30 Nov 2026). opens or closes null means not published. Without rounds the stored status stands.
+  // opens_tentative marks a month the page names without a day: that round stays "scheduled" and never reads open
+  // on its own, until a real opening date is recorded (Codex review of #3097).
   function roundState(program, now) {
     var rounds = program && Array.isArray(program.rounds) ? program.rounds : null;
     if (!rounds || !rounds.length) return null;
@@ -64,7 +66,7 @@
     var open = null, next = null, last = null;
     rounds.forEach(function (r) {
       var o = r.opens ? Date.parse(r.opens) : NaN, c = r.closes ? Date.parse(r.closes) : NaN;
-      if (isFinite(o) && o > t) { if (!next || o < Date.parse(next.opens)) next = r; return; }
+      if (r.opens_tentative || (isFinite(o) && o > t)) { if (!next || (isFinite(o) && o < Date.parse(next.opens))) next = r; return; }
       if (isFinite(c) && c <= t) { if (!last || c > Date.parse(last.closes)) last = r; return; }
       if (isFinite(o) || isFinite(c)) open = r;
     });

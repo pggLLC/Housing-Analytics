@@ -27,7 +27,9 @@ const cases = [
   ['prop123-ahff-land-banking', '2026-11-30T16:59:00-07:00', 'open'],
   ['prop123-ahff-land-banking', '2026-11-30T17:00:00-07:00', 'scheduled'],
   ['prop123-ahff-land-banking', '2026-12-31T12:00:00-07:00', 'scheduled'],
-  ['prop123-ahff-land-banking', '2027-01-02T12:00:00-07:00', 'open'],
+  // January 2027 is named without a day, so the round stays scheduled until a real date is recorded.
+  ['prop123-ahff-land-banking', '2027-01-02T12:00:00-07:00', 'scheduled'],
+  ['prop123-ahff-land-banking', '2027-02-15T12:00:00-07:00', 'scheduled'],
   ['prop123-ahff-equity', '2026-11-23T12:00:00-07:00', 'scheduled'],
   ['prop123-ahff-equity', '2026-12-16T16:59:00-07:00', 'open'],
   ['prop123-ahff-equity', '2026-12-16T17:00:00-07:00', 'closed'],
@@ -49,6 +51,26 @@ assert.match(F.roundNote(byId('prop123-ahff-lihtc-gap'), at('2026-11-30T09:00:00
 // Programs without rounds keep their stored status.
 assert.equal(F.currentStatus({ status: 'rolling' }, at('2026-11-30T12:00:00-07:00')), 'rolling');
 assert(!F.roundNote({ status: 'rolling' }), 'no round line without rounds');
+
+// The soft-funding catalog closes a record at its exact deadline too (Codex review of #3097), so the tracker never
+// offers Equity after 16 Dec 2026 5pm MT or Land Banking after 30 Nov 2026 5pm MT.
+{
+  const T = require('../js/soft-funding-tracker.js');
+  const soft = require('../data/policy/soft-funding-status.json');
+  for (const [id, before, after] of [['PROP123-EQUITY', '2026-12-16T16:59:00-07:00', '2026-12-16T17:00:00-07:00'],
+    ['PROP123-LBTF', '2026-11-30T16:59:00-07:00', '2026-11-30T17:00:00-07:00']]) {
+    const p = soft.programs[id];
+    assert(p && p.closes_at, id + ' has its exact deadline');
+    assert.equal(T.isConfirmed(p, Date.parse(before)), p.status === 'active', id + ' eligible the minute before');
+    assert.equal(T.isConfirmed(p, Date.parse(after)), false, id + ' not eligible at the deadline');
+  }
+  T.load(soft);
+  T._setNowForTest('2026-12-01T09:00:00-07:00');
+  assert(T.getEligiblePrograms('08031', null, { includeMarket: true }).some((x) => x.key === 'PROP123-EQUITY'), 'Equity offered on 1 Dec (non-vacuous)');
+  T._setNowForTest('2026-12-17T09:00:00-07:00');
+  assert(!T.getEligiblePrograms('08031', null, { includeMarket: true }).some((x) => (x.key || x.id) === 'PROP123-EQUITY'), 'Equity not offered on 17 Dec');
+  T._setNowForTest(null);
+}
 
 // Sabotage: a round whose close is in the past cannot read open.
 const stale = { status: 'open', rounds: [{ opens: '2026-01-01T00:00:00-07:00', closes: '2026-02-01T17:00:00-07:00', quote: 'x'.repeat(20) }] };
