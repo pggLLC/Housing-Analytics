@@ -485,8 +485,8 @@
         '</tr></thead><tbody>' + paired.rows.map(function (r) {
           return '<tr><td style="padding:.25rem;border-bottom:1px solid var(--border);">' + r.name + ' <span style="color:var(--muted)">(' + r.scope + ')</span></td>' +
             '<td style="text-align:right;padding:.25rem;border-bottom:1px solid var(--border);">' + window.HNAUtils.fmtNum(r.total_renter_hh) + '</td>' +
-            '<td style="text-align:right;padding:.25rem;border-bottom:1px solid var(--border);">' + window.HNAUtils.fmtPct((r.renter_cb30_share || 0) * 100) + '</td>' +
-            '<td style="text-align:right;padding:.25rem;border-bottom:1px solid var(--border);">' + window.HNAUtils.fmtPct((r.owner_cb30_share || 0) * 100) + '</td></tr>';
+            '<td style="text-align:right;padding:.25rem;border-bottom:1px solid var(--border);">' + (r.renter_cb30_share == null ? '\u2014' : window.HNAUtils.fmtPct(r.renter_cb30_share * 100)) + '</td>' +
+            '<td style="text-align:right;padding:.25rem;border-bottom:1px solid var(--border);">' + (r.owner_cb30_share == null ? '\u2014' : window.HNAUtils.fmtPct(r.owner_cb30_share * 100)) + '</td></tr>';
         }).join('') + '</tbody></table>' +
         '<div style="margin-top:.25rem;color:var(--muted);">' + paired.note + '</div>';
     } catch (e) {

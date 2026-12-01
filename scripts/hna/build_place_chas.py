@@ -278,10 +278,17 @@ def recompute_summary(agg: dict) -> None:
     #    by luck.
     tr_pub = s['total_renter_hh']
     to_pub = s['total_owner_hh']
-    s['renter_cb30_share'] = round(s['renter_cb30_count'] / tr_pub, 4) if tr_pub else 0.0
-    s['renter_cb50_share'] = round(s['renter_cb50_count'] / tr_pub, 4) if tr_pub else 0.0
-    s['owner_cb30_share']  = round(s['owner_cb30_count']  / to_pub, 4) if to_pub else 0.0
-    s['owner_cb50_share']  = round(s['owner_cb50_count']  / to_pub, 4) if to_pub else 0.0
+    # HUD's place file counts no renters (or no owners) in some small places (Maysville). Their counts stay 0, as
+    # HUD publishes them; the share has no denominator, so it is null with the reason, never 0%.
+    s['renter_cb30_share'] = round(s['renter_cb30_count'] / tr_pub, 4) if tr_pub else None
+    s['renter_cb50_share'] = round(s['renter_cb50_count'] / tr_pub, 4) if tr_pub else None
+    s['owner_cb30_share']  = round(s['owner_cb30_count']  / to_pub, 4) if to_pub else None
+    s['owner_cb50_share']  = round(s['owner_cb50_count']  / to_pub, 4) if to_pub else None
+    unavailable = [k for k, d in (('renter', tr_pub), ('owner', to_pub)) if not d]
+    if unavailable:
+        s['shares_unavailable_reason'] = {k: 'no_households' for k in unavailable}
+    else:
+        s.pop('shares_unavailable_reason', None)
 
 
 def scale_tenure_group(group: dict, factor: float) -> None:
@@ -407,8 +414,9 @@ def _finalize_burden_tier(td: dict) -> dict:
         'total':                round(total, 1),
         'cost_burdened_30pct':  round(cb30, 1),
         'cost_burdened_50pct':  round(cb50, 1),
-        'pct_cost_burdened_30': round(cb30 / total, 4) if total else 0.0,
-        'pct_cost_burdened_50': round(cb50 / total, 4) if total else 0.0,
+        # No households in the tier: the rate is unknown, not zero (AGENTS.md: an unmeasurable quantity is null).
+        'pct_cost_burdened_30': round(cb30 / total, 4) if total else None,
+        'pct_cost_burdened_50': round(cb50 / total, 4) if total else None,
     }
 
 

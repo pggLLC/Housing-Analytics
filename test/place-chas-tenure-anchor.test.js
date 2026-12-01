@@ -50,6 +50,25 @@ for (const [geoid, entry] of Object.entries(placeChas.places || {})) {
     }
   }
 }
+// A share with no households under it is unknown, not 0% (AGENTS.md: null, never 0). Non-vacuous: HUD's file
+// has places with no renters (Maysville).
+let zeroDenoms = 0;
+for (const [geoid, entry] of Object.entries(placeChas.places || {})) {
+  const sm = entry.summary;
+  for (const [side, total, keys] of [['renter', sm.total_renter_hh, ['renter_cb30_share', 'renter_cb50_share']],
+    ['owner', sm.total_owner_hh, ['owner_cb30_share', 'owner_cb50_share']]]) {
+    if (total) continue;
+    zeroDenoms++;
+    for (const k of keys) assert.strictEqual(sm[k], null, `${geoid} ${k} with no ${side} households`);
+    assert.strictEqual((sm.shares_unavailable_reason || {})[side], 'no_households', `${geoid} says why`);
+  }
+  for (const grp of ['renter_hh_by_ami', 'owner_hh_by_ami']) {
+    for (const [tier, t] of Object.entries(entry[grp] || {})) {
+      if (!t.total) assert.ok(t.pct_cost_burdened_30 === null && t.pct_cost_burdened_50 === null, `${geoid} ${grp} ${tier} rate with no households`);
+    }
+  }
+}
+assert.ok(zeroDenoms > 0, 'expected some places where HUD counts no renters or no owners');
 assert.ok(hudCount > 450, `expected nearly every place on HUD's place file, got ${hudCount}`);
 
 // Spot checks against HUD's place file (error-rate sample, 1 Dec 2026).
