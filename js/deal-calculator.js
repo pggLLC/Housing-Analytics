@@ -2842,6 +2842,20 @@
       <fieldset data-dc-mode="rental" style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-bottom:var(--sp3);">
         <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Operating Income &amp; NOI</legend>
 
+        <!-- Housing authority partner: outside the auto-NOI inputs, so it can be answered in either NOI mode (Codex on HA #3105). -->
+        <label style="display:block;margin-bottom:var(--sp2);">
+          <span style="font-size:var(--small);color:var(--muted);">Housing authority partner?</span>
+          <select id="dc-ha-partner"
+            style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);font-size:var(--small);">
+            <option value="">Not answered yet</option>
+            <option value="no">No housing authority partner</option>
+            <option value="slp">Yes, special limited partner (no control)</option>
+            <option value="gp">Yes, general partner or managing member with control</option>
+            <option value="sponsor">Yes, the housing authority is the sponsor</option>
+          </select>
+          <span style="font-size:var(--tiny);color:var(--muted);">Every deal should answer this. Any housing authority ownership interest, even 0.01%, can exempt the low-income share from property tax (C.R.S. 29-4-227(1)(b)). DOH gap money is a grant only when a housing authority or nonprofit controls the owner; otherwise it is a 2% cash-flow loan (QAP 3.B.9). Nothing here changes a figure; the deal checks flag a mismatch.</span>
+        </label>
+
         <!-- Auto-compute NOI toggle -->
         <div style="margin-bottom:var(--sp2);padding:0.5rem 0.75rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);">
           <label style="display:flex;align-items:center;gap:0.5rem;min-height:44px;cursor:pointer;">
@@ -2899,18 +2913,6 @@
             <input id="dc-prop-tax" type="number" min="0" step="50" value="900"
               style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);">
             <span style="font-size:var(--tiny);color:var(--muted);">Initial default $900 is a Front-Range ballpark. <strong>Mill levies vary 3–5× across CO</strong> — check your county assessor before committing to a pro forma.</span>
-          </label>
-          <label style="display:block;margin-bottom:var(--sp2);">
-            <span style="font-size:var(--small);color:var(--muted);">Housing authority partner?</span>
-            <select id="dc-ha-partner"
-              style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);font-size:var(--small);">
-              <option value="">Not answered yet</option>
-              <option value="no">No housing authority partner</option>
-              <option value="slp">Yes, special limited partner (no control)</option>
-              <option value="gp">Yes, general partner or managing member with control</option>
-              <option value="sponsor">Yes, the housing authority is the sponsor</option>
-            </select>
-            <span style="font-size:var(--tiny);color:var(--muted);">Every deal should answer this. Any housing authority ownership interest, even 0.01%, can exempt the low-income share from property tax (C.R.S. 29-4-227(1)(b)). DOH gap money is a grant only when a housing authority or nonprofit controls the owner; otherwise it is a 2% cash-flow loan (QAP 3.B.9). Nothing here changes a figure; the deal checks flag a mismatch.</span>
           </label>
           <label style="display:block;margin-bottom:var(--sp2);">
             <span style="font-size:var(--small);color:var(--muted);">Tax Exemption</span>

@@ -78,8 +78,14 @@ test('the page asks the question, not answered by default, and recalculates on c
   const src = fs.readFileSync(path.join(__dirname, '..', 'js', 'deal-calculator.js'), 'utf8');
   const sel = src.match(/<select id="dc-ha-partner"[\s\S]*?<\/select>/);
   assert.ok(sel, 'select present');
-  assert.match(sel[0], /<option value="">Not answered yet<\/option>/);
+  // The first option is the unanswered state, and the engine reads its value as not answered.
+  const first = sel[0].match(/<option value="([^"]*)"/);
+  assert.equal(first[1], '', 'first option has an empty value');
+  assert.equal(computeDeal(deal({ 'dc-ha-partner': first[1] })).haPartner.answer, null, 'engine reads it as not answered');
   assert.ok(!/selected/.test(sel[0]), 'no option preselected');
+  // Answerable in either NOI mode: not inside the auto-NOI inputs, which hide when NOI is entered by hand.
+  const autoWrapAt = src.indexOf('<div id="dc-noi-auto-wrap">');
+  assert.ok(autoWrapAt > 0 && src.indexOf('<select id="dc-ha-partner"') < autoWrapAt, 'question sits before the auto-NOI wrapper');
   for (const v of ['no', 'slp', 'gp', 'sponsor']) assert.ok(sel[0].includes('value="' + v + '"'), v);
   assert.match(src, /'dc-prop-tax', 'dc-ha-partner', 'dc-tax-exempt'/, 'in the listener list');
   const reg = fs.readFileSync(path.join(__dirname, '..', 'js', 'deal-calculator-input-registry.js'), 'utf8');
