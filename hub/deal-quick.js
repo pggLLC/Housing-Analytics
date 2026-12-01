@@ -48,7 +48,10 @@
   var PILOT_AGENCY = { p123: 'oedit' };
   function pilotCap(def, ctx) {
     var r = ctx && ctx.rules && ctx.rules.rules && ctx.rules.rules.state_gap_pilot, agency = PILOT_AGENCY[def.k];
-    var y = r && agency && r.by_year && r.by_year[String(ctx.year)], round = ctx && ctx.credit === '9' ? 'round_one' : 'round_two';
+    // Round One is the 9% round; Round Two is 4% WITH state credit (state_gap_pilot.treated_as). A 4% deal without the
+    // Round Two state credit has no pilot round (Codex on HA #3102), so ctx.round is null and the open round applies.
+    var y = r && agency && r.by_year && r.by_year[String(ctx.year)], round = ctx && ctx.round;
+    if (!round) return null;
     var t = y && y[agency] && y[agency][round];
     if (!t || !(ctx.units > 0)) return null;
     return { max: Math.min(t.per_unit * ctx.units, t.max), perUnit: t.per_unit, appMax: t.max, year: String(ctx.year),
@@ -67,7 +70,8 @@
     if (def.k === 'p123' && ctx) {
       var o = softCapProgram(def, softDoc, tdc);
       o.rate = OPEN_ROUND.rate; o.url = OPEN_ROUND.url; o.open = true; o.years = OPEN_ROUND.years;
-      o.rule = (ctx.p123 === 'open' ? '' : 'CHFA’s pilot does not cover a ' + ctx.year + ' credit, so this uses the open round. ') +
+      o.rule = (ctx.p123 === 'open' ? '' : ctx.credit === '4' && !ctx.round ? 'CHFA’s pilot covers a 4% deal only in Round Two with state credit, so this uses the open round. ' :
+        'CHFA’s pilot does not cover a ' + ctx.year + ' credit, so this uses the open round. ') +
         'OEDIT open round (guidelines 18 Oct 2026): 2.5% fixed, up to 30 years, amortizing or interest-only as CHFA underwriting sets, balance due at refinance, sale or maturity; least of 1.05 coverage with the senior loan, 10% of cost or $6,000,000; $400,000 minimum.';
       return o;
     }
@@ -400,7 +404,8 @@
   }
 
   function softCtx(q, src) {
-    return { rules: src && src.rules, year: q.year || START.year, credit: q.credit, p123: q.p123 && q.p123.mode === 'open' ? 'open' : 'pilot',
+    var round = q.credit === '9' ? 'round_one' : q.credit === '4' && q.state && q.state.on && q.state.path === 'round_two' ? 'round_two' : null;
+    return { rules: src && src.rules, year: q.year || START.year, credit: q.credit, round: round, p123: q.p123 && q.p123.mode === 'open' ? 'open' : 'pilot',
       units: TIERS.reduce(function (s, t) { return s + (q.tiers[t] > 0 ? Math.round(q.tiers[t]) : 0); }, 0) };
   }
   function tranches(q, src) {
