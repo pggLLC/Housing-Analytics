@@ -131,13 +131,20 @@ for (const [n, type, want] of [[482, 'municipality', '482 municipalities availab
 
   lof.setChasForTest(counties, places);
   const finderDist = lof.buildNeedDistribution();
-  let checked = 0;
+  let checked = 0, unrated = 0;
   const seen = new Set();
   for (const [geoid, rec] of Object.entries(places)) {
     const s = rec.summary;
     if (!s || rec.low_confidence || !(s.total_renter_hh + s.total_owner_hh > 0)) continue;
     const want = pctl(composite(s.total_renter_hh, s.total_owner_hh, s.renter_cb30_share, s.owner_cb30_share, s.renter_cb50_share));
     const got = lof.needScoreFor(null, finderDist, geoid);
+    // HUD's place file counts no renters in some small places; with no renter rate the blend cannot be built
+    // from the place, so it must not claim to be (1 Dec 2026).
+    if (s.renter_cb30_share == null || s.owner_cb30_share == null || s.renter_cb50_share == null) {
+      assert.notEqual(got.source, 'place', `${geoid} has no place renter or owner rate, so its need is not from place CHAS`);
+      unrated++;
+      continue;
+    }
     assert.equal(got.source, 'place', `${geoid} need comes from place CHAS`);
     assert(Math.abs(got.score - want) <= 1, `${geoid} (${rec.name}) need percentile ${got.score} must equal the source-derived ${want}`);
     seen.add(got.score);
