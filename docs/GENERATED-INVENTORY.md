@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-01T01:45:27.648Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-01T02:22:59.218Z. Do not edit by hand.
 
 ---
 
@@ -91,7 +91,7 @@
 | `sunday-digest.html` | Sunday Digest | COHO Analytics | 4.2 KB |
 | `terms-of-use.html` | Terms of Use | COHO Analytics | 8.9 KB |
 | `where-housing-money-goes.html` | Where Colorado's Housing Money Goes | COHO Analytics | 3.4 KB |
-| `working-paper.html` | Instrumenting Housing Need | COHO Analytics | 77.3 KB |
+| `working-paper.html` | Instrumenting Housing Need | COHO Analytics | 77.4 KB |
 
 ---
 
@@ -1897,7 +1897,7 @@
 | `data/multifamily-inventory-co.json` | 100.5 KB | ✅ | — |
 | `data/news-digest/index.json` | 2.9 KB | ✅ | — |
 | `data/paper/compute-footprint.json` | 1.8 KB | ✅ | — |
-| `data/paper/figures.json` | 15.8 KB | ✅ | — |
+| `data/paper/figures.json` | 15.9 KB | ✅ | — |
 | `data/paper/model-parameters.json` | 6.1 KB | ✅ | — |
 | `data/pipeline/content.json` | 41.4 KB | ✅ | — |
 | `data/policy/affordability-models.json` | 14.6 KB | ✅ | — |
@@ -2061,7 +2061,7 @@
 
 ## Test Files
 
-825 test files found.
+828 test files found.
 
 | File | Size |
 |------|------|
@@ -2196,7 +2196,7 @@
 | `test/deal-calc-ownership-actor-labels.test.js` | 6.2 KB |
 | `test/deal-calc-partnership-terms.test.js` | 12.2 KB |
 | `test/deal-calc-perm-rate-hint.test.js` | 6.1 KB |
-| `test/deal-calc-permanent-financing-page.test.js` | 8.6 KB |
+| `test/deal-calc-permanent-financing-page.test.js` | 11.7 KB |
 | `test/deal-calc-permit-cost-context.test.js` | 4.2 KB |
 | `test/deal-calc-pre-county-reason.test.js` | 980 B |
 | `test/deal-calc-provenance.test.js` | 16.9 KB |
@@ -2223,16 +2223,18 @@
 | `test/deal-credit-stack.test.js` | 8.5 KB |
 | `test/deal-deferred-fee-order.test.js` | 6.8 KB |
 | `test/deal-doh-schedules.test.js` | 27.5 KB |
-| `test/deal-engine-golden.test.js` | 9.1 KB |
+| `test/deal-engine-golden.test.js` | 10.0 KB |
 | `test/deal-engine-rent-cut-floor.test.js` | 3.2 KB |
 | `test/deal-engine-signed-rent-growth.test.js` | 3.5 KB |
 | `test/deal-engine-surfaces.test.js` | 14.1 KB |
 | `test/deal-engine.test.js` | 8.2 KB |
 | `test/deal-file.test.mjs` | 16.4 KB |
+| `test/deal-gap-committed.test.js` | 3.9 KB |
 | `test/deal-gap-handoff.test.js` | 6.0 KB |
 | `test/deal-lender-schedules.test.js` | 21.9 KB |
 | `test/deal-math-truth.test.js` | 6.5 KB |
 | `test/deal-operating-budget.test.js` | 10.8 KB |
+| `test/deal-perm-tax-exempt.test.js` | 2.5 KB |
 | `test/deal-permanent-financing.test.js` | 14.0 KB |
 | `test/deal-quick-estimate.test.mjs` | 30.1 KB |
 | `test/deal-recommenders-mix-check.test.mjs` | 14.1 KB |
@@ -2340,6 +2342,7 @@
 | `test/helpers/deal-calculator-page.cjs` | 4.5 KB |
 | `test/helpers/deal-engine-b1-expected.cjs` | 3.7 KB |
 | `test/helpers/deal-engine-g-expected.cjs` | 1.7 KB |
+| `test/helpers/deal-engine-gc-expected.cjs` | 2.3 KB |
 | `test/helpers/deal-engine-inputs.cjs` | 1.4 KB |
 | `test/helpers/deal-engine-l1-expected.cjs` | 1.2 KB |
 | `test/helpers/deal-engine-p-expected.cjs` | 2.6 KB |
