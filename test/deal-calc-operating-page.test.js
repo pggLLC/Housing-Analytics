@@ -44,7 +44,14 @@ async function test(name, fn) {
     assert.deepEqual(inOther, order);
     assert.deepEqual(ob.SEPARATE_LINES.map(l => [l.input, l.before]), [['dc-prop-tax', 'insurance'], ['dc-rep-reserve', 'other_other']]);
     assert.equal(p.w.__DealCalc.getResult().annualOpex, s.perUnitYear * units, 'the engine reads the lines');
-    assert.match(text(p, 'dc-op-example-note'), /invented example/i);
+    // The note agrees with the rules file (Codex, HA #3107): the example, CHFA's floor and the dated sources.
+    const rulesDoc = require('../data/policy/lihtc-underwriting-rules.json');
+    const ex = rulesDoc.coho_assumptions.operating_cost_example, floor = rulesDoc.rules.pupa_minimum.per_unit_annual;
+    const noteEl = p.d.getElementById('dc-op-example-note'), noteText = noteEl.textContent.replace(/\s+/g, ' ');
+    assert.ok(noteText.includes(money(ex.per_unit_annual_before_tax_and_reserve) + ' per unit per year'), 'example matches the rules file');
+    assert.ok(noteText.includes("CHFA's minimum of " + money(floor) + ' a unit excluding reserves'), 'floor matches rules.pupa_minimum');
+    assert.deepEqual([...noteEl.querySelectorAll('a')].map((a) => a.getAttribute('href')), ex.sources.map((x) => x.url), 'links are the recorded sources');
+    assert.match(ex.sources[1].label, /\$5,500/); assert.ok(noteText.includes('about $5,500 a unit'), 'the Round Two figure matches its source label');
     assert.match(text(p, 'dc-op-utilities-note'), /Market Analysis/);
     assert.deepEqual(p.errors, []);
   });
