@@ -3409,7 +3409,8 @@
         "Colorado Newsline",
         "Housing Online",
         "Colorado Politics",
-        "Deseret News"
+        "Deseret News",
+        "Douglas County"
       ],
       "articles": [
         {
@@ -3609,6 +3610,12 @@
           "source": "Colorado Politics",
           "link": "https://www.coloradopolitics.com/2026/11/06/colorado-passes-graduated-income-tax-eliminates-flat-rate/",
           "date": "2026-11-06"
+        },
+        {
+          "title": "2026 General Election official results",
+          "source": "Douglas County Clerk and Recorder",
+          "link": "https://www.douglasco.gov/documents/2026-general-election-official-results.pdf/",
+          "date": "2026-11-20"
         }
       ],
       "alert_count": 0,
@@ -3622,14 +3629,14 @@
           "id": "local-measures-map",
           "heading": "Colorado's local housing measures on one map",
           "paragraphs": [
-            "These are the eight local measures the site tracks: four that raise money for housing or homelessness and four on land use and growth. All counts are unofficial until each county certifies, by November 25."
+            "These are the eight local measures the site tracks: four that raise money for housing or homelessness and four on land use and growth. Douglas County has certified the two Castle Pines counts (official results, read December 1). The other six are still the unofficial November 4 counts, because the other counties' official results could not yet be read."
           ],
           "figure": {
             "src": "assets/briefs/election-2026/local-measures-map.svg",
-            "alt": "Map of Colorado with eight numbered dots. 1 Broomfield 1A, lodging tax for the Housing Authority, too close to call at 50.7% yes. 2 Lakewood 2G, sales tax for public safety including homelessness, failed with 40.4% yes. 3 Cherry Hills Village 2C, local-only zoning in the charter, passed with 84.2% yes. 4 Castle Pines 300, vote required to annex 20 or more acres, passed on a partial count with 71.6% yes. 5 Castle Pines 301, refer recent annexations to voters, passed on a partial count with 64.6% yes. 6 Mt. Crested Butte 2A, short-term rental tax for housing, too close to call at 54.6% yes. 7 Salida 5-H R-2 rezoning, failed with 37.5% yes. 8 San Juan County 1A, lodging tax with 45% to housing and child care, passed with 60.0% yes. Unofficial results as of November 4, 2026.",
-            "caption": "Unofficial results. Blue passed, orange failed, grey too close to call.",
+            "alt": "Map of Colorado with eight numbered dots. 1 Broomfield 1A, lodging tax for the Housing Authority, too close to call at 50.7% yes. 2 Lakewood 2G, sales tax for public safety including homelessness, failed with 40.4% yes. 3 Cherry Hills Village 2C, local-only zoning in the charter, passed with 84.2% yes. 4 Castle Pines 300, vote required to annex 20 or more acres, passed with 71.2% yes (certified). 5 Castle Pines 301, refer recent annexations to voters, passed with 64.2% yes (certified). 6 Mt. Crested Butte 2A, short-term rental tax for housing, too close to call at 54.6% yes. 7 Salida 5-H R-2 rezoning, failed with 37.5% yes. 8 San Juan County 1A, lodging tax with 45% to housing and child care, passed with 60.0% yes. Castle Pines counts are certified (Douglas County official results, read December 1, 2026); the rest are unofficial results as of November 4, 2026.",
+            "caption": "Certified for Castle Pines; unofficial for the rest. Blue passed, orange failed, grey too close to call.",
             "source": {
-              "text": "County results pages (SOS Clarity ENR), read November 4, 2026",
+              "text": "County results pages (SOS Clarity ENR), read November 4, 2026; Douglas County official results, read December 1, 2026",
               "url": "https://results.enr.clarityelections.com/CO/127407/"
             }
           }
@@ -3638,14 +3645,14 @@
           "id": "local-measures-yes-share",
           "heading": "How close each local vote was",
           "paragraphs": [
-            "Lodging and short-term rental taxes in San Juan County, Mt. Crested Butte and Broomfield passed or lead. Lakewood's sales tax, which named homelessness among police and traffic uses without setting aside a share for it, lost. Voters backed local control of land use by wide margins and turned down the one rezoning on the ballot. The Castle Pines counts were partial when read."
+            "Lodging and short-term rental taxes in San Juan County, Mt. Crested Butte and Broomfield passed or lead. Lakewood's sales tax, which named homelessness among police and traffic uses without setting aside a share for it, lost. Voters backed local control of land use by wide margins and turned down the one rezoning on the ballot. Douglas County's certified count confirms both Castle Pines questions passed."
           ],
           "figure": {
             "src": "assets/briefs/election-2026/local-measures-yes-share.svg",
-            "alt": "Bar chart of the yes share. Money measures: San Juan County 1A 60.0% passed; Mt. Crested Butte 2A 54.6% too close; Broomfield 1A 50.7% too close; Lakewood 2G 40.4% failed. Land use: Cherry Hills Village 2C 84.2% passed; Castle Pines 300 71.6% passed (partial count); Castle Pines 301 64.6% passed (partial count); Salida 5-H R-2 37.5% failed. A dashed line marks 50%. Unofficial, November 4, 2026.",
-            "caption": "Unofficial yes share. Each measure needs a simple majority.",
+            "alt": "Bar chart of the yes share. Money measures: San Juan County 1A 60.0% passed; Mt. Crested Butte 2A 54.6% too close; Broomfield 1A 50.7% too close; Lakewood 2G 40.4% failed. Land use: Cherry Hills Village 2C 84.2% passed; Castle Pines 300 71.2% passed (certified); Castle Pines 301 64.2% passed (certified); Salida 5-H R-2 37.5% failed. A dashed line marks 50%. Castle Pines certified December 1, 2026; the rest unofficial as of November 4, 2026.",
+            "caption": "Yes share, certified for Castle Pines and unofficial for the rest. Each measure needs a simple majority.",
             "source": {
-              "text": "County results pages (SOS Clarity ENR), read November 4, 2026",
+              "text": "County results pages (SOS Clarity ENR), read November 4, 2026; Douglas County official results, read December 1, 2026",
               "url": "https://results.enr.clarityelections.com/CO/127407/"
             }
           }
