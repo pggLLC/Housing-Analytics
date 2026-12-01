@@ -177,7 +177,11 @@ try {
     // Mapshaper represents already-degenerate one-point/zero-length lines as
     // null. They did not render before, but retain their original coordinates
     // so simplification never removes geometry from any source feature.
-    if (!feature.geometry) {
+    // A sliver mapshaper collapses comes back as a geometry with no coordinates at all (a 2026-12-01 flood
+    // zones rebuild had three such MultiPolygons); it keeps its source shape too.
+    const emptied = feature.geometry && Array.isArray(feature.geometry.coordinates) && feature.geometry.coordinates.length === 0
+      && original.features[index].geometry && (original.features[index].geometry.coordinates || []).length > 0;
+    if (!feature.geometry || emptied) {
       feature.geometry = original.features[index].geometry;
       restoredDegenerateGeometries += 1;
     }
