@@ -3043,6 +3043,22 @@
           <input id="dc-rate" type="number" min="3" max="12" step="0.01" value="6.5"
             style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);">
         </label>
+        <label style="display:block;margin-bottom:var(--sp2);">
+          <span style="font-size:var(--small);color:var(--muted);">Permanent loan</span>
+          <select id="dc-perm-kind"
+            style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);min-height:44px;">
+            <option value="taxable" selected>Taxable, at the rate above</option>
+            <option value="tax_exempt">Tax-exempt bonds (4% deals)</option>
+          </select>
+        </label>
+        <div id="dc-te-rate-wrap" hidden>
+          <label style="display:block;margin-bottom:var(--sp2);">
+            <span style="font-size:var(--small);color:var(--muted);">Tax-exempt permanent rate (%)</span>
+            <input id="dc-te-rate" type="number" min="3" max="12" step="0.01" placeholder="enter a quote"
+              style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);">
+          </label>
+          <p id="dc-perm-kind-note" style="margin:-0.3rem 0 var(--sp2);font-size:.8125rem;color:var(--muted);line-height:1.4;">No default rate: enter your lender's or issuer's quote. Keeping bonds outstanding uses Colorado's private activity bond cap, which is limited; this calculator does not check whether cap is available.</p>
+        </div>
         <!-- Perm-rate hint: FRED 10-year Treasury + a stated spread, wired by
              _initFreddieBenchmark() at module init. Outside the label above so
              its own spread input is not a second control of that label. -->
@@ -4004,7 +4020,7 @@
     document.getElementById('dc-edit-unit-mix').addEventListener('click', editMixHere);
     const ids = ['dc-unit-mix-source', 'dc-unrepresented-schedule-rows', 'dc-tdc', 'dc-gross-sf', 'dc-res-sf', 'dc-restricted-sf', 'dc-boost-evidence', 'dc-boost-pct', 'dc-building-type', 'dc-units', 'dc-sale-target-ami',
       'dc-rent-cap-studio', 'dc-rent-cap-1br', 'dc-rent-cap-2br', 'dc-rent-cap-3br', 'dc-rent-cap-4br', 'dc-rent-cap-source',
-      'dc-noi', 'dc-dcr', 'dc-rate', 'dc-term', 'dc-equity-price',
+      'dc-noi', 'dc-dcr', 'dc-rate', 'dc-perm-kind', 'dc-te-rate', 'dc-term', 'dc-equity-price',
       'dc-pf-cap-rate', 'dc-pf-cap-lvr', 'dc-pf-appraised', 'dc-pf-appraised-lvr',
       'dc-asset-mgmt-fee', 'dc-asset-mgmt-growth', 'dc-bridge-ds', 'dc-bridge-years',
       'dc-senior-mode', 'dc-senior-lender-type', 'dc-senior-amount', 'dc-senior-type', 'dc-senior-maturity', 'dc-senior-io-years', 'dc-senior-priority', 'dc-senior-cfpay',
@@ -4724,6 +4740,14 @@
       var why = v === null ? (ac.reason || 'The funding gap before the added credit is unavailable.') : null;
       records[p[0]] = { value: v, display: v === null ? 'Unavailable — ' + why : (v < 0 ? '-$' : '$') + Math.round(Math.abs(v)).toLocaleString('en-US'), unavailableReason: why };
     });
+    // #2163 item 3: the gap with committed money only travels with the deal when a pending source is entered.
+    var gc = mode !== 'ownership' && result && result.gapCommitted;
+    if (gc && !gc.same) {
+      var gv = Number.isFinite(gc.gap) ? gc.gap : null;
+      var gwhy = gv === null ? ((result.unavailable && result.unavailable.gap) || 'The funding gap is unavailable.') : null;
+      records.fundingGapCommittedOnly = { value: gv, display: gv === null ? 'Unavailable — ' + gwhy : '$' + Math.round(gv).toLocaleString('en-US') +
+        ' (leaves out ' + gc.pending.length + ' pending source' + (gc.pending.length === 1 ? '' : 's') + ')', unavailableReason: gwhy };
+    }
     return records;
   }
 
@@ -4969,12 +4993,18 @@
       + totalRow('asset_fee', 'Asset management fees', f.assetMgmt)
       + totalRow('bridge', 'Bridge loan debt service', f.bridge) + '</tbody>';
   }
+  // DOH lender key for the first mortgage (Codex P2, #3103): derived, never written back to the select. An
+  // applied tax-exempt rate is always Tax-exempt (T); otherwise the key the user picked stands. Nothing is set
+  // automatically, so share links, reopened deals and credit-type switches cannot leave a stale T behind.
+  function seniorLenderKey(result, entered) {
+    return result && result.permLoan && result.permLoan.applied ? 'T' : entered;
+  }
   function renderPermanentFinancing(result, fmt) {
     var pf = permanentFinancingModule();
     var rowsEl = document.getElementById('dc-pf-rows');
     if (!pf || !rowsEl) return;
     function val(id) { var e = document.getElementById(id); return e ? String(e.value).trim() : ''; }
-    var s = pf.summarize({ result: result, tranches: result.tranches || [], seniorLenderType: val('dc-senior-lender-type'),
+    var s = pf.summarize({ result: result, tranches: result.tranches || [], seniorLenderType: seniorLenderKey(result, val('dc-senior-lender-type')),
       capRatePct: val('dc-pf-cap-rate'), capLvrPct: val('dc-pf-cap-lvr'),
       appraisedValue: val('dc-pf-appraised'), appraisedLvrPct: val('dc-pf-appraised-lvr') });
     _lastPermanentFinancing = pf.exportView(s);
@@ -6051,6 +6081,47 @@
     if (gapAmtEl && tdc > 0) {
       gapAmtEl.style.color = gap > 0 ? 'var(--chart-7)' : 'var(--accent)';
     }
+
+    // Tax-exempt permanent loan: the rate field shows only when picked; the note says what the loan was sized at.
+    (function renderPermKind() {
+      var pick = document.getElementById('dc-perm-kind'), wrap = document.getElementById('dc-te-rate-wrap'), note = document.getElementById('dc-perm-kind-note');
+      if (!pick || !wrap) return;
+      wrap.hidden = pick.value !== 'tax_exempt';
+      if (!note || wrap.hidden) return;
+      var pl = result.permLoan || {};
+      var cap = ' Keeping bonds outstanding uses Colorado\'s private activity bond cap, which is limited; this calculator does not check whether cap is available.';
+      note.textContent = pl.applied ? 'The first mortgage is sized at the tax-exempt rate, ' + pl.rate + '%, instead of the ' + pl.taxableRate + '% taxable rate above, and counts as Tax-exempt (T) in the permanent financing schedule.' + cap
+        : (pl.reason || 'No default rate: enter your lender\'s or issuer\'s quote.') + cap;
+    })();
+
+    // Two gaps (#2163 item 3): the gap above counts pending soft sources too; this row counts committed ones only.
+    (function renderCommittedGap() {
+      // The row exists only while a pending source is entered, so a deal with none reads exactly as before.
+      var row = document.getElementById('dc-su-gap-committed-row'), gapCell = document.getElementById('dc-su-gap');
+      var gc = result.gapCommitted;
+      if (!(gc && !gc.same && gc.pending && gc.pending.length)) { if (row) row.remove(); return; }
+      if (!row) {
+        if (!gapCell || !gapCell.parentNode || !gapCell.parentNode.parentNode) return;
+        row = document.createElement('tr');
+        row.id = 'dc-su-gap-committed-row';
+        row.innerHTML = '<td style="padding:0.3rem 0.25rem;color:var(--muted);">Gap with committed money only<span id="dc-su-gap-committed-note" style="display:block;font-size:var(--tiny);"></span></td>'
+          + '<td id="dc-su-gap-committed" style="text-align:right;font-weight:700;padding:0.3rem 0.25rem;">—</td>'
+          + '<td id="dc-su-gap-committed-pct" style="text-align:right;color:var(--muted);padding:0.3rem 0.25rem;">—</td>';
+        gapCell.parentNode.parentNode.insertBefore(row, gapCell.parentNode.nextSibling);
+      }
+      var amt = numeric(gc.gap), cell = document.getElementById('dc-su-gap-committed'), pctCell = document.getElementById('dc-su-gap-committed-pct');
+      if (cell) { var known = tdc > 0 && isFinite(amt); cell.textContent = known ? fmt(amt) : '—'; cell.style.color = !known ? '' : amt > 0 ? 'var(--chart-7)' : 'var(--accent)'; }
+      if (pctCell) pctCell.textContent = tdc > 0 && isFinite(amt) ? fmtPct(amt / tdc) : '—';
+      var note = document.getElementById('dc-su-gap-committed-note');
+      var left = 'Leaves out ' + gc.pending.length + ' pending source' + (gc.pending.length === 1 ? '' : 's') + ' (' + fmt(gc.pending.reduce(function (a, p) { return a + p.amount; }, 0)) + '). ';
+      var sameGap = isFinite(amt) && isFinite(gap) && Math.abs(amt - gap) < 1;
+      var fills = [];
+      if (Number.isFinite(gc.equityRise) && gc.equityRise >= 1) fills.push('credit equity rises ' + fmt(gc.equityRise));
+      if (Number.isFinite(gc.deferredFeeRise) && gc.deferredFeeRise >= 1) fills.push('the deferred fee rises ' + fmt(gc.deferredFeeRise));
+      if (note) note.textContent = left + (sameGap
+        ? 'The gap does not change: without them ' + (fills.length ? fills.join(' and ') : 'other sources cover it') + '.'
+        : 'The gap above assumes they come through.') + ' Mark a source Committed once it is awarded.';
+    })();
 
     (function renderExit() {
       if (!document.getElementById('dc-exit-hold') || !document.getElementById('dc-exit-cap')) return;

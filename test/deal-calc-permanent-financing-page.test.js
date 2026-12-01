@@ -103,6 +103,58 @@ async function test(name, fn) {
     assert.deepEqual(p.errors, []);
   });
 
+  // Codex P2 x3 on #3103: a tax-exempt permanent loan is Tax-exempt (T) in DOH's key, never Conventional. The key is
+  // derived from the applied rate and never written into the lender select, so no stale T can survive a switch.
+  await test('an applied tax-exempt rate puts the first mortgage in the tax-exempt row; any other state follows the lender select', async () => {
+    const p = await openPage('', null, { jurisdiction: fruta });
+    setField(p, 'dc-rate-4', true);
+    setField(p, 'dc-perm-kind', 'tax_exempt');
+    setField(p, 'dc-te-rate', '5.25');
+    let r = p.w.__DealCalc.getResult();
+    assert.equal(r.permLoan.applied, true, 'the engine applied the tax-exempt rate');
+    assert(r.mortgage > 0);
+    assert.equal(amount(p, 'tax_exempt'), money(r.mortgage), 'the mortgage is tax-exempt financing');
+    assert.equal(p.w.__DealCalc.getPermanentFinancing().totals.conventional, 0, 'none of it is conventional');
+    assert.equal(val(p, 'dc-senior-lender-type'), 'C', 'the user\'s own pick is untouched');
+    assert.match(p.d.getElementById('dc-perm-kind-note').textContent, /Tax-exempt \(T\)/);
+    // 9%: the tax-exempt rate does not apply, so the select's Conventional stands.
+    setField(p, 'dc-rate-9', true);
+    r = p.w.__DealCalc.getResult();
+    assert.equal(r.permLoan.applied, false, '9% is sized at the taxable rate');
+    assert.equal(amount(p, 'conventional'), money(r.mortgage), 'a taxable-rate mortgage is conventional, not tax-exempt');
+    // Back to 4%, then taxable.
+    setField(p, 'dc-rate-4', true);
+    r = p.w.__DealCalc.getResult();
+    assert.equal(amount(p, 'tax_exempt'), money(r.mortgage));
+    setField(p, 'dc-perm-kind', 'taxable');
+    r = p.w.__DealCalc.getResult();
+    assert.equal(amount(p, 'conventional'), money(r.mortgage), 'taxable leaves no tax-exempt row');
+    // A T the user picks by hand is theirs.
+    setField(p, 'dc-senior-lender-type', 'T');
+    r = p.w.__DealCalc.getResult();
+    assert.equal(amount(p, 'tax_exempt'), money(r.mortgage), 'a hand-picked T is kept');
+    assert.deepEqual(p.errors, []);
+  });
+
+  await test('a shared tax-exempt deal reopens tax-exempt, and switching it to taxable makes the mortgage conventional', async () => {
+    const p = await openPage('', null, { jurisdiction: fruta });
+    setField(p, 'dc-rate-4', true);
+    setField(p, 'dc-perm-kind', 'tax_exempt');
+    setField(p, 'dc-te-rate', '5.25');
+    const params = new URLSearchParams(p.w.__DealCalcShare.serialize());
+    assert.equal(params.get('perm-kind'), 'tax_exempt', 'the pick travels with the deal');
+    assert.equal(params.get('te-rate'), '5.25', 'and so does its rate');
+    const q = await openPage('?' + params.toString(), null, { jurisdiction: fruta });
+    let r = q.w.__DealCalc.getResult();
+    assert.equal(r.permLoan.applied, true, 'the reopened deal keeps the tax-exempt rate');
+    assert.equal(amount(q, 'tax_exempt'), money(r.mortgage));
+    setField(q, 'dc-perm-kind', 'taxable');
+    r = q.w.__DealCalc.getResult();
+    assert.equal(r.permLoan.kind, 'taxable');
+    assert.equal(amount(q, 'conventional'), money(r.mortgage), 'no stale T after a share round trip');
+    assert.deepEqual(q.errors, []);
+  });
+
   await test('a share link and the JSON export carry each tranche\'s DOH group and the lender type; an older link keeps the program default', async () => {
     const sender = await openPage('', null, { jurisdiction: fruta });
     setRow(sender, 0, '.dc-tr-prog', 'prop123');
