@@ -34,8 +34,11 @@ const __dirname  = path.dirname(__filename);
 const REPO_ROOT  = path.resolve(__dirname, "..");
 
 const DRY_RUN = process.argv.includes("--dry");
+// --chas-only: refresh only the CHAS blocks from the committed CHAS files, keeping every ACS block as last built.
+// Used when place CHAS changes source (1 Dec 2026: HUD's own place file) without a new ACS pull; needs no API key.
+const CHAS_ONLY = process.argv.includes("--chas-only");
 const CENSUS_API_KEY = process.env.CENSUS_API_KEY;
-if (!CENSUS_API_KEY) {
+if (!CENSUS_API_KEY && !CHAS_ONLY) {
   throw new Error("CENSUS_API_KEY required. Set in environment before running.");
 }
 
@@ -237,7 +240,31 @@ function chasBlockPlace(chas) {
 
 /* ── Main ── */
 
+async function refreshChasOnly() {
+  const [existing, chasCountyJson, placeChasJson] = await Promise.all([
+    fs.readFile(OUTPUT_PATH, "utf8").then(JSON.parse),
+    fs.readFile(CHAS_COUNTY_PATH, "utf8").then(JSON.parse),
+    fs.readFile(PLACE_CHAS_PATH, "utf8").then(JSON.parse),
+  ]);
+  const counties = chasCountyJson.counties || {};
+  const places = placeChasJson.places || {};
+  let n = 0;
+  for (const [geoid, entry] of Object.entries(existing.geos || {})) {
+    const block = entry.geoType === "place" ? chasBlockPlace(places[geoid])
+      : entry.geoType === "county" ? chasBlockCounty(counties[geoid]) : undefined;
+    if (block === undefined) continue;
+    if (entry.renter_cb30) entry.renter_cb30.chas = block ? block.cb30 : null;
+    if (entry.renter_cb50) entry.renter_cb50.chas = block ? block.cb50 : null;
+    n++;
+  }
+  existing.meta.chas_refreshed_from = "data/hna/place-chas.json + data/hna/chas_affordability_gap.json (--chas-only; ACS blocks unchanged)";
+  if (DRY_RUN) { console.log(JSON.stringify(existing.geos["0816495"], null, 2)); return; }
+  await fs.writeFile(OUTPUT_PATH, JSON.stringify(existing, null, 2) + "\n", "utf8");
+  console.log(`[F207b] --chas-only: refreshed CHAS blocks on ${n} geographies in ${OUTPUT_PATH}`);
+}
+
 async function main() {
+  if (CHAS_ONLY) return refreshChasOnly();
   console.log("[F207b] Loading CHAS + ranking-index…");
   const [chasCountyJson, placeChasJson, rankingJson] = await Promise.all([
     fs.readFile(CHAS_COUNTY_PATH, "utf8").then(JSON.parse),

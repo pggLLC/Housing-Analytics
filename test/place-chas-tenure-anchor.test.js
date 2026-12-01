@@ -77,6 +77,19 @@ assert.ok(Math.abs(share('0803620', 'owner_cb30_share') - 0.33) < 0.001, 'Aspen 
 assert.equal(placeChas.places['0849490'].summary.total_renter_hh, 0, 'Maysville: HUD counts no renter households');
 assert.ok(Math.abs(share('0828745', 'renter_cb30_share') - 0.411) < 0.001, 'Fruita renters paying 30%+: HUD 41.1%');
 
+// The reliability strip reads its CHAS rate from the crosscheck file; it must be the place file's own rate
+// (Codex P2 on #3110: Commerce City's strip still judged the old tract-split 0.5184).
+const cross = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/processed/rent_burden_crosscheck.json'), 'utf8')).geos;
+let crossChecked = 0;
+for (const [geoid, entry] of Object.entries(placeChas.places || {})) {
+  const c = cross[geoid];
+  if (!c) continue;
+  crossChecked++;
+  assert.strictEqual(c.renter_cb30.chas.rate, entry.summary.renter_cb30_share, `${geoid} crosscheck CHAS 30% rate is the place file's`);
+  assert.strictEqual(c.renter_cb50.chas.rate, entry.summary.renter_cb50_share, `${geoid} crosscheck CHAS 50% rate is the place file's`);
+}
+assert.ok(crossChecked > 450, 'crosscheck covers the places: ' + crossChecked);
+
 const basaltLookup = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/derived/place_county_lookup.json'), 'utf8'));
 assert.equal(basaltLookup.places['0804935'], '08037', 'Basalt place-county lookup stays anchored to Eagle County');
 
