@@ -651,7 +651,12 @@ function methodsData() {
     // they overcount is unknown. They are reported as their own count and kept
     // out of the share's denominator: dividing by all places would publish
     // every unknown as "not overcounted".
-    out.anchor_places_unmeasured = places.length - anchored.length;
+    // Since December 2026 most places carry HUD's own CHAS place figures
+    // (source 'hud-place-file'): nothing is split from tracts, so the anchor
+    // has nothing to correct and they are neither measured nor unmeasured.
+    const hud = places.filter((p) => p && p.source === 'hud-place-file').length;
+    out.anchor_places_hud = hud;
+    out.anchor_places_unmeasured = places.length - hud - anchored.length;
     out.anchor_overcount_places = over.length;
     out.anchor_overcount_share = anchored.length ? Number((over.length / anchored.length).toFixed(3)) : null;
   }

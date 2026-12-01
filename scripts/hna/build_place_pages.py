@@ -173,7 +173,7 @@ DEFAULT_TEMPLATE = '''<!DOCTYPE html>
         <div class="place-stat"><span class="label">Permitted units (5-yr avg)</span><span class="value" id="psPermitsAvg">—</span></div>
         <div class="place-stat"><span class="label">&nbsp;&nbsp;single-family</span><span class="value" id="psPermitsSf">—</span></div>
         <div class="place-stat"><span class="label">&nbsp;&nbsp;multifamily (2+ units)</span><span class="value" id="psPermitsMf">—</span></div>
-        <div class="place-stat"><span class="label">Projected annual need (10-yr DOLA)</span><span class="value" id="psNeedAnnual">—</span></div>
+        <div class="place-stat"><span class="label">Projected growth need (10-yr DOLA, growth only)</span><span class="value" id="psNeedAnnual">—</span></div>
         <div class="place-stat"><span class="label">Production ÷ need</span><span class="value" id="psNeedRatio">—</span></div>
         <p id="psPermitsNote" style="display:none;margin:.6rem 0 0;font-size:.8rem;color:var(--muted);line-height:1.45"></p>
       </div>
@@ -304,7 +304,7 @@ DEFAULT_TEMPLATE = '''<!DOCTYPE html>
       (function () {
         var note = document.getElementById('psPermitsNote');
         function say(msg) { if (note) { note.textContent = msg; note.style.display = 'block'; } }
-        function one(v) { return v == null ? '—' : (Math.round(v * 10) / 10).toLocaleString(); }
+        function one(v) { return v == null ? '—' : (Math.abs(v) < 10 ? Math.round(v * 10) / 10 : Math.round(v)).toLocaleString(); }
         var p = data.permits;
         if (!p) {
           var cn = data.county_name && data.county_name !== 'Unknown' ? data.county_name + ' County' : 'the county';

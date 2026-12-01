@@ -336,18 +336,22 @@
         <h2 id="m-anchor"><span class="num">03</span> The ACS occupied-household anchor</h2>
         <div class="col">
           <p>
-            Apportionment is geometrically defensible and demographically optimistic. Summed across
-            overlapping tracts it overcounts households in
+            Since December 2026, <span data-figure="methods_data.anchor_places_hud">481</span> of
+            <span data-figure="methods_data.anchor_places_total">482</span> places carry HUD&rsquo;s
+            own CHAS place figures, which are not split from tracts, so this anchor has nothing to
+            correct there. It applies only where HUD publishes no place row. Apportionment is
+            geometrically defensible and demographically optimistic: summed across overlapping tracts
+            it overcounts households in
             <span data-figure="methods_data.anchor_overcount_places">0</span> of the
-            <span data-figure="methods_data.anchor_places_applied">1</span> Colorado places the
+            <span data-figure="methods_data.anchor_places_applied">1</span> apportioned places the
             anchor can be checked against in the current build
             (<span data-figure="methods_data.anchor_overcount_share" data-figure-format="percent">0%</span>:
             the apportioned household total exceeds the ACS occupied total before anchoring), and
-            under the <code>max</code> rule it must. The other
-            <span data-figure="methods_data.anchor_places_unmeasured">481</span> of
-            <span data-figure="methods_data.anchor_places_total">482</span> places lack ACS tenure
-            counts, so whether they overcount is not known. The correction anchors each place's tenure totals to an
-            independent source &mdash; the American Community Survey's occupied-unit counts &mdash;
+            under the <code>max</code> rule it can. A further
+            <span data-figure="methods_data.anchor_places_unmeasured">0</span> apportioned places lack
+            ACS tenure counts, so whether they overcount is not known. The correction anchors each
+            apportioned place's tenure totals to an independent source &mdash; the American Community
+            Survey's occupied-unit counts &mdash;
             and scales the bands to fit.
           </p>
         </div>

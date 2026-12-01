@@ -410,7 +410,7 @@
             </thead>
             <tbody>
               <tr><th scope="row">Geographies</th><td data-figure="inventory.geographies">546</td><td class="lbl"><span data-figure="inventory.counties">64</span> counties &middot; <span data-figure="inventory.incorporated_places">272</span> places &middot; <span data-figure="inventory.cdps">210</span> CDPs</td></tr>
-              <tr><th scope="row">Places with apportioned CHAS detail</th><td data-figure="inventory.places_with_chas">482</td><td class="lbl">Tenure &times; AMI band &times; cost burden</td></tr>
+              <tr><th scope="row">Places with CHAS detail</th><td data-figure="inventory.places_with_chas">482</td><td class="lbl">Tenure &times; AMI band &times; cost burden</td></tr>
               <tr><th scope="row">Data files</th><td data-figure="inventory.data_files" data-figure-format="comma">2,046</td><td class="lbl">Tracked JSON, CSV, GeoJSON and Parquet</td></tr>
               <tr><th scope="row">HTML pages</th><td data-figure="inventory.html_pages_total">577</td><td class="lbl"><span data-figure="inventory.html_pages_toplevel">82</span> top-level; <span data-figure="inventory.place_pages">484</span> generated per place</td></tr>
               <tr><th scope="row">Build &amp; fetch scripts</th><td data-figure="inventory.scripts">404</td><td class="lbl">Python and Node, run on schedule</td></tr>
@@ -479,8 +479,9 @@
           </p>
           <p>
             The system resolves <span data-figure="inventory.places_with_chas">482</span> Colorado
-            places by apportioning tract-level CHAS data through tract-to-place membership, then
-            capping the result against the ACS occupied-household count. Every metric carries a
+            places with HUD&rsquo;s own CHAS place file; since December 2026 tract apportionment,
+            capped against the ACS occupied-household count, fills in only where HUD publishes no
+            place row. Every metric carries a
             <code>geography_level</code>, so a figure that is really the county&rsquo;s own says so
             rather than masquerading as local.
           </p>
@@ -768,6 +769,11 @@
 
         <h3 class="col">6.1 &middot; Area-weighted apportionment over county inheritance</h3>
         <div class="col">
+          <p>
+            <em>Since December 2026 the place figures come from HUD&rsquo;s own CHAS place file.
+            Sections 6.1 and 6.2 record the earlier method, which still fills in where HUD publishes
+            no place row.</em>
+          </p>
           <p>
             HUD CHAS &mdash; the only public source crossing cost burden with AMI band and tenure
             &mdash; publishes at tract level, and municipal boundaries do not follow tracts. The
@@ -1262,7 +1268,7 @@
         </div>
 
         <ul class="wp-sources col">
-          <li><strong>Household and cost-burden detail</strong> &mdash; <code>data/hna/place-chas.json</code>, from HUD CHAS tract data apportioned to places and capped at the ACS occupied-household count.</li>
+          <li><strong>Household and cost-burden detail</strong> &mdash; <code>data/hna/place-chas.json</code>, from HUD&rsquo;s CHAS place file, with tract data apportioned and capped at the ACS occupied-household count only where HUD publishes no place row.</li>
           <li><strong>Geography coverage</strong> &mdash; <code>data/hna/geography-registry.json</code>.</li>
           <li><strong>Income, rent, vacancy, AMI gap</strong> &mdash; ACS 2020&ndash;2024 five-year estimates.</li>
           <li><strong>Median home value</strong> &mdash; Zillow ZHVI city index.</li>
