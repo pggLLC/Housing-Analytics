@@ -283,7 +283,9 @@ test('regional comparison metrics are present, bounded, and source-tagged for co
       }
       assert.strictEqual(metric.as_of, wantAsOf, `${geoid} ${key} as_of`);
     }
-    const sourcePrefix = level === 'county' ? 'hud-chas-county' : 'hud-chas-place-apportioned';
+    // A place on HUD's own CHAS place file is sourced to it; one HUD does not publish stays apportioned.
+    const placeRec = level === 'county' ? null : (readJson(path.join(ROOT, 'data/hna/place-chas.json')).places || {})[geoid];
+    const sourcePrefix = level === 'county' ? 'hud-chas-county' : placeRec && placeRec.source === 'hud-place-file' ? 'hud-chas-place' : 'hud-chas-place-apportioned';
     for (const key of ['pct_ami_lte30', 'pct_ami_31to50', 'pct_ami_51to80', 'pct_ami_gt80']) {
       assert.strictEqual(digest.metrics[key].source_id, sourcePrefix, `${geoid} ${key} source`);
       assert.strictEqual(digest.metrics[key].denominator_key, 'chas_households_with_ami', `${geoid} ${key} denominator`);
