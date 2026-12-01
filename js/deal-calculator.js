@@ -2901,6 +2901,18 @@
             <span style="font-size:var(--tiny);color:var(--muted);">Initial default $900 is a Front-Range ballpark. <strong>Mill levies vary 3–5× across CO</strong> — check your county assessor before committing to a pro forma.</span>
           </label>
           <label style="display:block;margin-bottom:var(--sp2);">
+            <span style="font-size:var(--small);color:var(--muted);">Housing authority partner?</span>
+            <select id="dc-ha-partner"
+              style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);font-size:var(--small);">
+              <option value="">Not answered yet</option>
+              <option value="no">No housing authority partner</option>
+              <option value="slp">Yes, special limited partner (no control)</option>
+              <option value="gp">Yes, general partner or managing member with control</option>
+              <option value="sponsor">Yes, the housing authority is the sponsor</option>
+            </select>
+            <span style="font-size:var(--tiny);color:var(--muted);">Every deal should answer this. Any housing authority ownership interest, even 0.01%, can exempt the low-income share from property tax (C.R.S. 29-4-227(1)(b)). DOH gap money is a grant only when a housing authority or nonprofit controls the owner; otherwise it is a 2% cash-flow loan (QAP 3.B.9). Nothing here changes a figure; the deal checks flag a mismatch.</span>
+          </label>
+          <label style="display:block;margin-bottom:var(--sp2);">
             <span style="font-size:var(--small);color:var(--muted);">Tax Exemption</span>
             <select id="dc-tax-exempt"
               style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);font-size:var(--small);">
@@ -4024,7 +4036,7 @@
       'dc-pf-cap-rate', 'dc-pf-cap-lvr', 'dc-pf-appraised', 'dc-pf-appraised-lvr',
       'dc-asset-mgmt-fee', 'dc-asset-mgmt-growth', 'dc-bridge-ds', 'dc-bridge-years',
       'dc-senior-mode', 'dc-senior-lender-type', 'dc-senior-amount', 'dc-senior-type', 'dc-senior-maturity', 'dc-senior-io-years', 'dc-senior-priority', 'dc-senior-cfpay',
-      'dc-vacancy', 'dc-rep-reserve', 'dc-prop-tax', 'dc-tax-exempt',
+      'dc-vacancy', 'dc-rep-reserve', 'dc-prop-tax', 'dc-ha-partner', 'dc-tax-exempt',
       'dc-own-resale-years', 'dc-own-resale-principal', 'dc-own-resale-costs',
       'dc-own-resale-appreciation', 'dc-gsf-standard', 'dc-gsf-efficiency',
       // (Per-tranche fields wired below via renderSoftTranches.)

@@ -1816,6 +1816,32 @@
     var forSale = inputs.ownership ? computeForSaleFeasibility(Object.assign({ countyFips: inputs.countyFips }, inputs.ownership, {
       tdc: tdc, units: units, grossSf: safeVal('dc-gross-sf')
     })) : null;
+    // Housing authority partner (paul, 30 Nov 2026: "every deal should have that as a question that needs
+    // to be answered"). The answer decides two things the calculator otherwise assumes:
+    //  - property tax: C.R.S. 29-4-227(1)(b) exempts the low-income share of a project owned by an entity in
+    //    which a housing authority has an ownership interest; no minimum share or control is required;
+    //  - DOH gap money: the 2027-28 QAP pilot (3.B.9) gives nonprofits and housing authorities a grant and
+    //    for-profits a 2% cash-flow loan, keyed to the Applicant, which must Control the Owner. A special
+    //    limited partner does not control the owner (DOH SFY 2022-23 report: a for-profit deal with a
+    //    housing authority special limited partner got a loan).
+    // Not answered stays not answered: nothing here changes a figure; the checks list asks the question.
+    var HA_PARTNER_ANSWERS = { no: 'No housing authority partner', slp: 'Housing authority is a special limited partner (no control)',
+      gp: 'Housing authority is a general partner or managing member with control', sponsor: 'Housing authority is the sponsor (Applicant)' };
+    var haAnswer = Object.prototype.hasOwnProperty.call(HA_PARTNER_ANSWERS, fields['dc-ha-partner']) ? fields['dc-ha-partner'] : '';
+    var stateGrants = (tranches || []).filter(function (t) {
+      var amt = loanNumber(t.amount);
+      var isState = t.stateRequest === undefined || t.stateRequest === null ? t.program === 'dola_htf' : !!t.stateRequest;
+      return t.mode === 'grant' && known(amt) && amt > 0 && isState && t.program !== 'prop123';
+    });
+    var haPartner = {
+      answer: haAnswer || null,
+      label: haAnswer ? HA_PARTNER_ANSWERS[haAnswer] : null,
+      ownershipInterest: haAnswer ? haAnswer !== 'no' : null,
+      controls: haAnswer ? (haAnswer === 'gp' || haAnswer === 'sponsor') : null,
+      // Only the computed NOI uses the exemption; a hand-entered NOI already holds whatever tax it assumes.
+      taxExemptPct: autoNoi && known(taxExemptPct) ? taxExemptPct : null,
+      stateGrant: stateGrants.reduce(function (a, t) { return a + loanNumber(t.amount); }, 0)
+    };
     var result = {
       forSale: forSale,
       tdc: tdc,
@@ -1831,6 +1857,7 @@
       trancheBreakdown: trancheBreakdown,
       tranches: tranches,
       permLoan: permLoan,
+      haPartner: haPartner,
       impactGrant: impactGrant,
       impactDebtService: impactDebtService,
       impactMode: impactMode,
@@ -2227,6 +2254,24 @@
     if (short.length) add('reserve_drawn', drawnLabel, 'look', 'Short in ' + short.length + ' year(s); the operating reserve or the sponsor covers it.');
     else if (measured.length < 15) add('reserve_drawn', drawnLabel, 'na', 'Only ' + measured.length + ' of the 15 years can be measured with these inputs (check the projection years and growth rates).');
     else add('reserve_drawn', drawnLabel, 'pass', '');
+    var ha = result.haPartner;
+    if (ha) {
+      var haLabel = 'Housing authority partner answered';
+      var haWhy = 'It decides the property tax exemption (C.R.S. 29-4-227(1)(b)) and whether DOH gap money is a grant or a 2% loan (QAP 3.B.9).';
+      if (!ha.answer) add('ha_partner', haLabel, 'look', 'Answer it: is a housing authority a partner in the owner? ' + haWhy);
+      else add('ha_partner', haLabel, 'pass', ha.label + '.');
+      var exempt = Number.isFinite(ha.taxExemptPct) ? ha.taxExemptPct : null;
+      var taxLabel = 'Property tax exemption matches the housing authority answer';
+      if (ha.answer === 'no' && exempt >= 1) add('ha_tax', taxLabel, 'look', 'Full exemption is a housing authority exemption, but this deal has no housing authority partner. Use the nonprofit route (C.R.S. 39-3-112) or no exemption.', 'C.R.S. 29-4-227(1)(b)');
+      else if (ha.ownershipInterest && exempt === 0) add('ha_tax', taxLabel, 'look', 'A housing authority ownership interest, even 0.01%, can exempt the low-income share; the exemption here is set to none.', 'C.R.S. 29-4-227(1)(b)');
+      else if (ha.answer && exempt !== null) add('ha_tax', taxLabel, 'pass', '', 'C.R.S. 29-4-227(1)(b)');
+      if (ha.stateGrant > 0) {
+        var grantLabel = 'DOH money as a grant fits the ownership';
+        if (!ha.answer) add('ha_doh_grant', grantLabel, 'look', 'This deal has ' + money(ha.stateGrant) + ' of state gap money as a grant. DOH gives a grant only when a housing authority or nonprofit controls the owner; otherwise a 2% cash-flow loan.', 'QAP 3.B.9');
+        else if (!ha.controls) add('ha_doh_grant', grantLabel, 'look', money(ha.stateGrant) + ' of state gap money is entered as a grant, but no housing authority controls the owner. DOH gives a for-profit Applicant a 2% cash-flow loan; a grant needs a housing authority or nonprofit that controls the owner.', 'QAP 3.B.9');
+        else add('ha_doh_grant', grantLabel, 'pass', ha.answer === 'gp' ? 'A shared general partner with a for-profit is not settled by any published rule; confirm with DOH.' : '', 'QAP 3.B.9');
+      }
+    }
     add('market_test', 'Capture and penetration under the healthy lines', 'na', 'Run a market check for this place: capture is worked out there, not in the calculator.');
     var counts = { pass: 0, look: 0, fail: 0, na: 0 };
     items.forEach(function (i) { counts[i.status]++; });
