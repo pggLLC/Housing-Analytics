@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-01T08:05:50.046Z",
+    "generated_at": "2026-12-01T16:05:34.907Z",
     "root": "data/",
     "file_count": 2004,
-    "total_size_bytes": 232357030,
+    "total_size_bytes": 232357106,
     "kinds": {
       "json": 1955,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-01T08:05:45.295Z",
+      "mtime": "2026-12-01T16:05:31.165Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -38419,8 +38419,8 @@
     {
       "path": "market/novogradac-equity-pricing.json",
       "kind": "json",
-      "size_bytes": 17895,
-      "mtime": "2026-11-02T12:29:31.120Z",
+      "size_bytes": 17891,
+      "mtime": "2026-12-01T16:04:04.881Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -39280,8 +39280,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16241,
-      "mtime": "2026-12-01T08:05:47.671Z",
+      "size_bytes": 16272,
+      "mtime": "2026-12-01T16:05:33.064Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39305,7 +39305,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-01T08:05:47.134Z",
+      "mtime": "2026-12-01T16:05:32.626Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -39322,8 +39322,8 @@
     {
       "path": "pipeline/content.json",
       "kind": "json",
-      "size_bytes": 42378,
-      "mtime": "2026-11-25T15:21:11.341Z",
+      "size_bytes": 42427,
+      "mtime": "2026-12-01T16:04:04.882Z",
       "shape": "object",
       "keys": [
         "_meta",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T08:05:54.258335Z",
+  "generated": "2026-12-01T16:05:38.038515Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -8929,7 +8929,7 @@
     "data/market/novogradac-equity-pricing.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 17895
+      "bytes": 17891
     },
     "data/market/opportunity_insights_co.json": {
       "featureCount": 0,
@@ -9149,7 +9149,7 @@
     "data/paper/figures.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 16241
+      "bytes": 16272
     },
     "data/paper/model-parameters.json": {
       "featureCount": 0,
@@ -9159,7 +9159,7 @@
     "data/pipeline/content.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 42378
+      "bytes": 42427
     },
     "data/policy/affordability-models.json": {
       "featureCount": 0,
