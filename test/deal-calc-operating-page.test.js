@@ -44,7 +44,7 @@ async function test(name, fn) {
     assert.deepEqual(inOther, order);
     assert.deepEqual(ob.SEPARATE_LINES.map(l => [l.input, l.before]), [['dc-prop-tax', 'insurance'], ['dc-rep-reserve', 'other_other']]);
     assert.equal(p.w.__DealCalc.getResult().annualOpex, s.perUnitYear * units, 'the engine reads the lines');
-    assert.match(text(p, 'dc-op-example-note'), /invented example/i);
+    assert.match(text(p, 'dc-op-example-note'), /example\b[^]*CHFA[^]*4,500[^]*5,500/i);
     assert.match(text(p, 'dc-op-utilities-note'), /Market Analysis/);
     assert.deepEqual(p.errors, []);
   });

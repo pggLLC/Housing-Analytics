@@ -171,8 +171,11 @@ test('manual NOI keeps a finite OpEx sensitivity read from the budget', () => {
   close(m.tornado.vacHiEgi - r.tornado.vacHiEgi, m.annualOtherIncome * (1 - Math.max(0.01, (r.tornado.vu - 2) / 100)), 'vacancy swing counts other income');
 });
 
-test('the example is labelled invented in the module', () => {
-  assert.match(require('node:fs').readFileSync(require.resolve('../js/deal-operating-budget.js'), 'utf8'), /INVENTED example/);
+test('the example is labelled as an example, not a benchmark, with its Colorado brackets', () => {
+  const src = require('node:fs').readFileSync(require.resolve('../js/deal-operating-budget.js'), 'utf8');
+  assert.match(src, /Example, per unit per year/);
+  assert.match(src, /not a survey benchmark/);
+  assert.match(src, /\$4,500 floor[^]*\$5,500/);
 });
 
 console.log(passed + ' passed, ' + failed + ' failed');

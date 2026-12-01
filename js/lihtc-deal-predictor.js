@@ -90,7 +90,7 @@
     creditRate9Pct:           _coho.creditRate9Pct  || 0.09,
     creditRate4Pct:           _coho.creditRate4Pct  || 0.04,
     equityPrice9Pct:          _coho.equityPrice9Pct || 0.82,
-    equityPrice4Pct:          _coho.equityPrice4Pct || 0.83,
+    equityPrice4Pct:          _coho.equityPrice4Pct || 0.81,
     // Same figure as data/policy/lihtc-assumptions.json hardCostPerUnit.family,
     // so a failed fetch does not swing the cost 27% with nothing on screen.
     hardCostPerUnit:          275000,
@@ -135,8 +135,10 @@
 
   function _applyNovogradacPricingDefaults(doc) {
     var nat = doc && doc.pricing && doc.pricing.national_avg;
+    var co = doc && doc.pricing && doc.pricing.by_state && doc.pricing.by_state.CO;
     var nine = _numOrNull(nat && nat.credit_9pct);
-    var four = _numOrNull(nat && nat.credit_4pct);
+    // 4% starts at Novogradac's Colorado median when published, as the Deal Calculator does (paul, deal math deep dive 2).
+    var four = _numOrNull(co && co.median_all_credits) || _numOrNull(nat && nat.credit_4pct);
     if (!nine || !four) return false;
     DEFAULT_ASSUMPTIONS.equityPrice9Pct = nine;
     DEFAULT_ASSUMPTIONS.equityPrice4Pct = four;
@@ -169,7 +171,7 @@
 
   function _resetPricingDefaultsForTest() {
     DEFAULT_ASSUMPTIONS.equityPrice9Pct = _coho.equityPrice9Pct || 0.82;
-    DEFAULT_ASSUMPTIONS.equityPrice4Pct = _coho.equityPrice4Pct || 0.83;
+    DEFAULT_ASSUMPTIONS.equityPrice4Pct = _coho.equityPrice4Pct || 0.81;
     return _getEquityPricingDefaults();
   }
 

@@ -85,6 +85,9 @@ async function test(name, fn) {
 
   await test('asset management and bridge payments change the rows and the payback year; a blank entry says why', async () => {
     const p = await openPage('', null, { jurisdiction: fruta });
+    // The scenario is sized at 1.20 coverage, so a year of cash covers the $15,000 fee; at the 1.15 default the larger
+    // mortgage leaves less cash than that in year one.
+    setField(p, 'dc-dcr', '1.20');
     const before = p.w.__DealCalc.getResult().exit.dfYr;
     setField(p, 'dc-asset-mgmt-fee', '15000');
     setField(p, 'dc-bridge-ds', '30000'); setField(p, 'dc-bridge-years', '2');

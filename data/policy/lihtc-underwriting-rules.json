@@ -554,9 +554,9 @@
   "coho_assumptions": {
     "note": "COHO's own screening defaults. They are not CHFA rules and carry no published source; each says so on the page. One value each: every calculator copy reads or matches it (test/deal-math-truth.test.js).",
     "debt_coverage_default": {
-      "value": 1.2,
+      "value": 1.15,
       "status": "coho_assumption",
-      "why": "Many permanent lenders size at 1.20 or more. CHFA's minimum is 1.15 for all amortized debt (rules.min_debt_coverage, QAP 4.C.5); the calculator checks every year against that minimum.",
+      "why": "CHFA's minimum for all amortized debt (rules.min_debt_coverage, QAP 4.C.5), used as the default in every COHO tool (paul, deal math deep dive 2: \"1.15 minimum\"). Many permanent lenders size at 1.20 or more; enter the lender's figure.",
       "used_by": [
         "js/deal-calculator.js dc-dcr",
         "hub/financials.js dc-dcr",
@@ -567,7 +567,11 @@
       "per_unit_annual_before_tax_and_reserve": 5400,
       "property_tax_per_unit_annual": 900,
       "status": "coho_assumption",
-      "why": "The calculator's invented example budget (js/deal-operating-budget.js EXAMPLE_BUDGET) and default property tax. CHFA's floor is $4,500 a home a year excluding reserves (rules.pupa_minimum, QAP 4.C.4). No dated Colorado survey sets a typical figure; replace it with the manager's budget.",
+      "why": "The calculator's example budget (js/deal-operating-budget.js EXAMPLE_BUDGET) and default property tax, kept by paul in deal math deep dive 2. Two dated Colorado figures bracket it: CHFA's floor of $4,500 a home a year excluding reserves (rules.pupa_minimum, 2027-28 QAP 4.C.4) and about $5,500 a home in a 2026 CHFA Round Two application (CHFA 2026 HTC Round Two narratives). No Colorado survey publishes a typical figure; replace it with the manager's budget.",
+      "sources": [
+        { "label": "CHFA 2027-2028 QAP, Section 4.C item 4 (minimum $4,500 a home a year excluding reserves)", "url": "https://www.chfainfo.com/rental-housing/housing-credit" },
+        { "label": "CHFA 2026 Housing Tax Credit Round Two application narratives (\"Operating expenses of approx. $5,500/unit\")", "url": "https://www.chfainfo.com/getContentAsset/a3ac77b4-ea89-4f8f-a09b-9427df4aa115/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-HTC-Round-Two-Narratives.pdf?language=en-US" }
+      ],
       "used_by": [
         "js/deal-operating-budget.js EXAMPLE_BUDGET",
         "hub/financials.js dc-prop-tax"

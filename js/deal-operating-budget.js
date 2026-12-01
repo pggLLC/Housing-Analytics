@@ -57,9 +57,9 @@
     ['fees', 'Vending, application and late fees']
   ].map(function (l) { return Object.freeze({ id: l[0], label: l[1] }); }));
 
-  // INVENTED example, per unit per year. It totals $5,400 ($450 a month), the
-  // single operating figure the calculator used before, so every result the
-  // example produced is unchanged. It is not a benchmark.
+  // Example, per unit per year. It totals $5,400 ($450 a month), kept by paul (deal math deep dive 2) between two dated
+  // Colorado figures: CHFA's $4,500 floor (2027-28 QAP 4.C.4) and about $5,500 in a 2026 CHFA Round Two
+  // application. It is not a survey benchmark (lihtc-underwriting-rules.json coho_assumptions).
   var EXAMPLE_BUDGET = Object.freeze({
     management_fee: 700, admin_salaries: 600, legal_accounting: 150, advertising: 50,
     office_supplies: 75, telephone: 75, audit: 100, admin_other: 0,

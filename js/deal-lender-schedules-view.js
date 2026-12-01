@@ -78,7 +78,7 @@
         + field(['dc-after-taxes', 'Exit taxes for the minimum price ($)', 'The investor\'s taxes on the sale. Member tools can estimate them.', 'number', 'min="0" step="1000"', ''])
         + field(['dc-after-refi-rate', 'Refinance rate (%)', '', 'number', 'min="0" max="15" step="0.05"', ''])
         + field(['dc-after-refi-term', 'Refinance amortization (years)', '', 'number', 'min="5" max="40" step="1"', '35'])
-        + field(['dc-after-refi-dcr', 'Refinance coverage (x)', '', 'number', 'min="1" max="2" step="0.05"', '1.20'])
+        + field(['dc-after-refi-dcr', 'Refinance coverage (x)', '', 'number', 'min="1" max="2" step="0.05"', '1.15'])
         + field(['dc-after-refi-cost', 'Refinance costs (% of loan)', '', 'number', 'min="0" max="10" step="0.25"', '2'])
         + field(['dc-after-land-pct', 'Land share of the price (%)', 'Land earns no acquisition credit.', 'number', 'min="0" max="60" step="1"', '10'])
         + field(['dc-after-rehab-per-home', 'Rehabilitation per home ($)', 'For a resyndication.', 'number', 'min="0" max="400000" step="1000"', ''])

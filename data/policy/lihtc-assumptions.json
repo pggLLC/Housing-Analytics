@@ -11,7 +11,7 @@
   },
   "equityPricing": {
     "default9Pct": 0.82,
-    "default4Pct": 0.83,
+    "default4Pct": 0.81,
     "range": [0.75, 1.05],
     "source": "Offline fallback synced to financial-constants.js; live benchmark source is data/market/novogradac-equity-pricing.json",
     "last_verified": "2026-10-20",
