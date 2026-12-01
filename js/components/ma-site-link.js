@@ -17,6 +17,9 @@
  * 0.8 s and 2.5 s), so the map ends on the site, then scrolls to the map, as the page's "Start here" link does.
  * Market check never sends ?auto=1 with a site.
  *
+ * On the member site (*.workers.dev) only, an address with no site in it opens on the member's current site, the one
+ * the member pages keep in this browser (kept() below), with no market area: the 4-mile pick runs as for an older link.
+ *
  * Then it runs the market area analysis (paul, 17 Nov 2026: the site "should [transfer] and run the pma"). With tr=,
  * the tract picker takes Market check's own tracts in place of its 4-mile auto-pick, the rationale box says where
  * they came from, and Run Analysis is pressed, as a person would after drawing the area. The page's own steps still
@@ -34,11 +37,32 @@
     var sp;
     try { sp = new URLSearchParams(location.search); } catch (_) { return null; }
     var m = /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/.exec(sp.get('site') || '');
-    if (!m) return null;
+    if (!m) return sp.has('site') ? null : kept();
     var lat = parseFloat(m[1]), lon = parseFloat(m[2]);
     if (!isFinite(lat) || !isFinite(lon) || lat < CO.latMin || lat > CO.latMax || lon < CO.lonMin || lon > CO.lonMax) return null;
     var tr = String(sp.get('tr') || '').split('.').filter(function (g) { return /^\d{9}$/.test(g); }).map(function (g) { return '08' + g; });
     return { lat: lat, lon: lon, label: String(sp.get('sl') || '').slice(0, 200), tracts: tr.slice(0, 400), areaLabel: String(sp.get('tl') || '').slice(0, 120) };
+  }
+
+  // On the member site only: the address typed straight in, with no site in it, opens on the member's current site, the
+  // one the member pages keep (coho-backend gated/js/whitepaper/member-place.js, key coho-member-site; paul, 1 Dec 2026:
+  // a site picked on one member page "should propagate or be intentionally reselected"). Left alone when the address
+  // names its own point (?lat=, which js/market-analysis.js reads) or a town centre (?auto=1), or a town other than the
+  // site's. The public site keeps no such site, so nothing changes there.
+  var KEPT = 'coho-member-site';
+  function kept() {
+    if (!/\.workers\.dev$/.test(location.hostname)) return null;
+    var p = new URLSearchParams(location.search);
+    if (p.has('lat') || p.has('lon') || p.has('auto')) return null;
+    var k;
+    try { k = JSON.parse(window.localStorage.getItem(KEPT) || 'null'); } catch (_) { return null; }
+    if (!k || typeof k !== 'object') return null;
+    var lat = Number(k.lat), lon = Number(k.lon);
+    if (k.lat == null || k.lon == null || !isFinite(lat) || !isFinite(lon) ||
+        lat < CO.latMin || lat > CO.latMax || lon < CO.lonMin || lon > CO.lonMax) return null;
+    var g = p.get('geoid');
+    if (g && g !== String(k.geoid || '') && g !== String(k.county || '')) return null;
+    return { lat: lat, lon: lon, label: String(k.label || k.name || '').slice(0, 200), tracts: [], areaLabel: '', kept: true };
   }
 
   function press(s) {
@@ -49,7 +73,7 @@
     input.value = s.lat.toFixed(5) + ', ' + s.lon.toFixed(5);
     btn.click();
     if (s.label && status && /^Pin dropped/.test(status.textContent || '')) {
-      status.textContent = 'Site from Market check: ' + s.label + '. ' + status.textContent;
+      status.textContent = (s.kept ? 'Your site: ' : 'Site from Market check: ') + s.label + '. ' + status.textContent;
     }
     run(s);
     // The map is far down the page (about 4,000 px on a phone). Take the reader to it, where the "Start here" link

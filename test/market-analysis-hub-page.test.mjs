@@ -560,9 +560,9 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
   // What it does, in a page with the four controls.
   const { JSDOM } = await import('jsdom');
   const opened = [];
-  const run = async (query, { ready = true, setup } = {}) => {
+  const run = async (query, { ready = true, setup, origin = 'https://example.com' } = {}) => {
     const dom = new JSDOM('<!doctype html><body><input id="pmaAddressInput"><button id="pmaAddressSearchBtn">Find</button><p id="pmaAddressStatus"></p><div id="pmaMap"></div></body>',
-      { runScripts: 'outside-only', url: 'https://example.com/deal-market-analysis.html' + query });
+      { runScripts: 'outside-only', url: origin + '/deal-market-analysis.html' + query });
     const w = dom.window; opened.push(w);
     const pressed = [];
     w.document.getElementById('pmaAddressSearchBtn').addEventListener('click', () => {
@@ -582,6 +582,27 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
   ok(/^Site from Market check: 544 Rood Ave, Grand Junction\. Pin dropped at /.test(a.status()), 'the status should name the address Market check sent: ' + a.status());
   ok((await run('?geoid=0828745')).pressed.length === 0, 'with no site, nothing should be typed or found');
   ok((await run('?site=40.71,-74.01')).pressed.length === 0 && (await run('?site=near+the+river')).pressed.length === 0, 'a point outside Colorado, or not a point, should be left alone');
+  // On the member site, the address typed with no site opens on the member's kept site (paul, 1 Dec 2026), unless the
+  // address names its own point, a town centre or another town. The public site never reads it.
+  const MEMBER = 'https://coho-backend.example.workers.dev';
+  const keep = (v) => (w) => { w.localStorage.setItem('coho-member-site', typeof v === 'string' ? v : JSON.stringify(v)); };
+  const SITE = { lat: 37.22561, lon: -107.59812, label: 'Bayfield test point', geoid: '0805265', county: '08067' };
+  const km = await run('', { origin: MEMBER, setup: keep(SITE) });
+  ok(km.pressed.join('|') === '37.22561, -107.59812', 'on the member site, a plain address should open on the kept site (got ' + km.pressed.join('|') + ')');
+  ok(/^Your site: Bayfield test point\. Pin dropped at /.test(km.status()), 'the status should say it is the member\'s own site: ' + km.status());
+  ok((await run('?geoid=0805265', { origin: MEMBER, setup: keep(SITE) })).pressed.length === 1 &&
+    (await run('?geoid=08067', { origin: MEMBER, setup: keep(SITE) })).pressed.length === 1, 'a link to the site\'s own town or county should still open on the site');
+  ok((await run('?geoid=0828745', { origin: MEMBER, setup: keep(SITE) })).pressed.length === 0, 'a link to another town should not be moved to the kept site');
+  ok((await run('?lat=39.1&lon=-108.5', { origin: MEMBER, setup: keep(SITE) })).pressed.length === 0 &&
+    (await run('?geoid=0805265&auto=1', { origin: MEMBER, setup: keep(SITE) })).pressed.length === 0, 'a link with its own point or a town centre (auto=1) should be left to the page');
+  ok((await run('?site=near+the+river', { origin: MEMBER, setup: keep(SITE) })).pressed.length === 0, 'a link with a site that is not a point should not fall back to the kept site');
+  const sent = await run('?site=39.15887,-108.72898&sl=x', { origin: MEMBER, setup: keep(SITE) });
+  ok(sent.pressed.join('|') === '39.15887, -108.72898', 'a site in the link should win over the kept one');
+  ok((await run('', { setup: keep(SITE) })).pressed.length === 0, 'the public site should never read the member site');
+  ok((await run('', { origin: MEMBER, setup: keep({ geoid: '0805265', name: 'Bayfield' }) })).pressed.length === 0 &&
+    (await run('', { origin: MEMBER, setup: keep({ lat: 40.71, lon: -74.01 }) })).pressed.length === 0 &&
+    (await run('', { origin: MEMBER, setup: keep('{not json') })).pressed.length === 0 &&
+    (await run('', { origin: MEMBER })).pressed.length === 0, 'a kept town with no point, a point outside Colorado, a broken entry or none should be left alone');
   const b = await run('?site=39.15887,-108.72898', { ready: false });
   ok(b.pressed.length === 0, 'nothing should be found before the page\'s data has loaded');
   b.release(); await new Promise(r => setTimeout(r, 50));
