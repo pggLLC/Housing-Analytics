@@ -342,6 +342,22 @@ group('10. No mortgage without income (deal math deep dive, 30 Nov 2026, finding
     const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'js', 'lihtc-deal-predictor.js'), 'utf8');
     assert.ok(!/totalCost \* 0\.35/.test(src), 'the 35%-of-cost mortgage is gone');
   });
+
+  // Deal math deep dive 2 (1 Dec 2026), finding 4. CHFA 2027-28 QAP 3.M.3 developer fee limit: 12% at 51 homes or more,
+  // 15% at 50 or fewer, as data/policy/lihtc-underwriting-rules.json developer_fee_limit carries it.
+  test('the card\'s developer fee follows CHFA\'s size tiers from the rules file (QAP 3.M.3)', () => {
+    const rules = require('../data/policy/lihtc-underwriting-rules.json');
+    const tiers = rules.rules.developer_fee_limit.tiers;
+    assert.equal(tiers.find(t => t.min_units === 51).pct, 0.12);
+    assert.equal(tiers.find(t => t.max_units === 50).pct, 0.15);
+    Predictor._applyUnderwritingRules(rules);
+    const at = n => Predictor.predictConcept(baseInputs({ proposedUnits: n, softFundingAvailable: 0 })).indicativeCapitalStack;
+    assert.equal(at(60).developerFeePct, 0.12, '60 homes: 12%');
+    assert.equal(at(51).developerFeePct, 0.12, '51 homes: 12%');
+    assert.equal(at(50).developerFeePct, 0.15, '50 homes: 15%');
+    assert.equal(at(40).developerFeePct, 0.15, '40 homes: 15%');
+    assert.equal(at(60).stateCreditIncluded, false, 'the stack says it has no state credit');
+  });
 });
 
 /* ── Summary ───────────────────────────────────────────────────────── */

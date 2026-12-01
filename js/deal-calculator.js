@@ -5354,6 +5354,9 @@
       if (cbr.stateCredit.entered) row('State credit allowed (annual)', money(cbr.stateCredit.allowedAnnual, cbr.stateCredit.reason),
         [cbr.stateCredit.capReason, cbr.stateCredit.years ? 'Claimed over the ' + cbr.stateCredit.years + '-year allocation (' + cbr.stateCredit.termCitation + ').' : null,
           cbr.stateCredit.fees ? 'Equity ' + fmt(cbr.stateCredit.grossEquity) + ' less ' + fmt(cbr.stateCredit.fees) + ' investor fees.' : null].filter(Boolean).join(' ') || null);
+      var sgt = cbr.stateCredit.gapTrim;
+      if (sgt && sgt.applied) row('State credit trimmed to the need', fmt(sgt.annualBefore - cbr.stateCredit.allowedAnnual) + ' a year',
+        'The federal credit and the other sources leave ' + fmt(sgt.after) + ' of cost for state credit equity, so the state credit is held to that rather than adding ' + fmt(sgt.before - sgt.after) + ' of surplus. CHFA runs the same gap test on the state credit (' + sgt.citation + '); which credit it trims first is its call.');
     }
 
     heading('Rules');

@@ -1596,6 +1596,26 @@
       // Without the gap calculation the capacity is unknown (QAP 3.M.1), and so is the credit.
       if (basis.creditForEquity === null && !basisUnknownReason) basisUnknownReason = basis.reasons.capacity || null;
     }
+    // The state credit has its own gap test (2027-28 QAP p.33: "The state credit amount calculation will be subject to a
+    // three-test method that is like the Federal Credit method above"), so it is held to the gap the federal equity
+    // leaves after the same other sources Method Two counts. Before deep dive 2 it was never trimmed, and a deal whose
+    // federal credit already closed the gap showed the whole state equity as a surplus (deal math deep dive 2, finding 3).
+    // Which credit CHFA trims first is its call; the total credit equity is the same either way. The state credit only
+    // counts once marked awarded (dc-state-awarded), and CHFA re-runs the gap test at final allocation, so the hold
+    // applies to an award too.
+    stateCredit.gapTrim = { applied: false, before: null, after: null, annualBefore: null, citation: '2027-28 QAP, p.33 (state credit three-test method)' };
+    if (stateCreditApplies && stateCredit.equity !== null && Number.isFinite(stateEquity) && stateEquity > 0
+        && Number.isFinite(equity) && Number.isFinite(otherSources)) {
+      var stateNeed = Math.max(0, tdc - otherSources - equity);
+      if (stateEquity > stateNeed + 0.5) {
+        var stateKeep = stateNeed / stateEquity;
+        stateCredit.gapTrim = { applied: true, before: stateEquity, after: stateNeed, annualBefore: stateCredit.allowedAnnual,
+          citation: stateCredit.gapTrim.citation };
+        ['allowedAnnual', 'grossEquity', 'fees'].forEach(function (k) { if (Number.isFinite(stateCredit[k])) stateCredit[k] = stateCredit[k] * stateKeep; });
+        stateCredit.equity = stateNeed;
+        stateEquity = stateNeed;
+      }
+    }
     var gapBeforeDeferred = tdc - equity - stateEquity - mortgage - impactGrant - totalLoanPrincipal;
     // Equity sized to the gap closes it to within floating-point error; show $0, not $-0.
     if (Math.abs(gapBeforeDeferred) < 0.005) gapBeforeDeferred = 0;
