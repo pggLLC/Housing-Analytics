@@ -366,7 +366,7 @@
         <div class="place-stat"><span class="label">Owners paying 30%+ of income</span><span class="value" id="psOwnerCb30">—</span></div>
         <div class="place-stat"><span class="label">Renter households</span><span class="value" id="psRenterTotal">—</span></div>
         <div class="place-stat"><span class="label">Owner households</span><span class="value" id="psOwnerTotal">—</span></div>
-        <p class="place-src">Source: <a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS 2018-2022</a>, tract data apportioned to this place with <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER/Line 2024</a> (<a href="../data/hna/place-chas.json">site copy</a>).</p>
+        <p class="place-src">Source: <a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS 2018-2022</a>, HUD's own figures for this place (split from census tracts only where HUD publishes no place row) (<a href="../data/hna/place-chas.json">site copy</a>).</p>
       </div>
       <div class="place-card">
         <h2>AMI tier breakdown (renters)</h2>
@@ -386,7 +386,7 @@
             <li><strong>81-100% AMI</strong> — near the median</li>
             <li><strong>&gt;100% AMI</strong> — above the median</li>
           </ul>
-          <p>Counts come from HUD's CHAS file (2018-2022), apportioned to this place from its underlying census tracts (see Methodology). A <strong>0</strong> means CHAS attributes essentially no renter households in that band to this place — common for very small towns.</p>
+          <p>Counts come from HUD's CHAS place file (2018-2022), as HUD publishes them for this place; only where HUD publishes no place row are they split from census tracts (see Methodology). A <strong>0</strong> means HUD counts essentially no renter households in that band in this place — common for very small towns.</p>
         </details>
       </div>
       <div class="place-card">
@@ -394,7 +394,7 @@
         <div class="place-stat"><span class="label">Permitted units (5-yr avg)</span><span class="value" id="psPermitsAvg">—</span></div>
         <div class="place-stat"><span class="label">&nbsp;&nbsp;single-family</span><span class="value" id="psPermitsSf">—</span></div>
         <div class="place-stat"><span class="label">&nbsp;&nbsp;multifamily (2+ units)</span><span class="value" id="psPermitsMf">—</span></div>
-        <div class="place-stat"><span class="label">Projected annual need (10-yr DOLA)</span><span class="value" id="psNeedAnnual">—</span></div>
+        <div class="place-stat"><span class="label">Projected growth need (10-yr DOLA, growth only)</span><span class="value" id="psNeedAnnual">—</span></div>
         <div class="place-stat"><span class="label">Production ÷ need</span><span class="value" id="psNeedRatio">—</span></div>
         <p id="psPermitsNote" style="display:none;margin:.6rem 0 0;font-size:.8rem;color:var(--muted);line-height:1.45"></p>
         <p class="place-src">Sources: <a href="https://www.census.gov/construction/bps/">Census Building Permits Survey, 2016-2025</a> (place files, <a href="../data/hna/permits.json">site copy</a>); need from <a href="https://demography.dola.colorado.gov/">Colorado State Demography Office (DOLA) household forecasts</a>, base year 2024.</p>
@@ -555,7 +555,7 @@
       (function () {
         var note = document.getElementById('psPermitsNote');
         function say(msg) { if (note) { note.textContent = msg; note.style.display = 'block'; } }
-        function one(v) { return v == null ? '—' : (Math.round(v * 10) / 10).toLocaleString(); }
+        function one(v) { return v == null ? '—' : (Math.abs(v) < 10 ? Math.round(v * 10) / 10 : Math.round(v)).toLocaleString(); }
         var p = data.permits;
         if (!p) {
           var cn = data.county_name && data.county_name !== 'Unknown' ? data.county_name + ' County' : 'the county';

@@ -5369,7 +5369,7 @@
     if (b25070) parts.push('ACS ' + U().acsSeriesText(b25070.series, b25070.year) + ' table B25070');
     if (chas) {
       parts.push('HUD CHAS' + (chas.vintage ? ' ' + chas.vintage : '') +
-        (chas.place ? ', apportioned to this place,' : '') + ' for the 50% AMI line only');
+        (chas.place ? ', for this place,' : '') + ' for the 50% AMI line only');
     }
     return parts.length ? 'Sources: ' + escHtml(parts.join(' · ')) + '.' : '';
   }
