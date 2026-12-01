@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-01T04:14:52.869Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-01T04:30:54.629Z. Do not edit by hand.
 
 ---
 
@@ -2181,7 +2181,7 @@
 | `test/deal-calc-absence-semantics.test.js` | 13.6 KB |
 | `test/deal-calc-ami-bands.test.js` | 7.0 KB |
 | `test/deal-calc-correctness.test.js` | 4.7 KB |
-| `test/deal-calc-cost-basis-page.test.js` | 25.5 KB |
+| `test/deal-calc-cost-basis-page.test.js` | 26.4 KB |
 | `test/deal-calc-cost-limit-plan.test.js` | 3.7 KB |
 | `test/deal-calc-credit-stack-page.test.js` | 14.0 KB |
 | `test/deal-calc-doh-schedules-page.test.js` | 12.1 KB |
@@ -2233,7 +2233,7 @@
 | `test/deal-gap-handoff.test.js` | 6.0 KB |
 | `test/deal-ha-partner.test.js` | 5.8 KB |
 | `test/deal-lender-schedules.test.js` | 21.9 KB |
-| `test/deal-math-truth.test.js` | 6.5 KB |
+| `test/deal-math-truth.test.js` | 8.2 KB |
 | `test/deal-operating-budget.test.js` | 10.8 KB |
 | `test/deal-perm-tax-exempt.test.js` | 2.5 KB |
 | `test/deal-permanent-financing.test.js` | 14.0 KB |
@@ -2481,7 +2481,7 @@
 | `test/lighthouse-audit.js` | 4.6 KB |
 | `test/lihtc-award-year-not-pis.test.js` | 10.2 KB |
 | `test/lihtc-deal-predictor-backtest.test.js` | 6.0 KB |
-| `test/lihtc-deal-predictor.test.js` | 14.3 KB |
+| `test/lihtc-deal-predictor.test.js` | 15.4 KB |
 | `test/lihtc-guide-accuracy.test.js` | 5.9 KB |
 | `test/lihtc-opportunity-finder-zori-capture.test.js` | 8.8 KB |
 | `test/lihtc-practice-claims.test.js` | 5.9 KB |
