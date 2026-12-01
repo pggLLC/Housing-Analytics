@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-11-27T11:27:19.457Z",
+    "generated_at": "2026-12-01T23:15:14.312Z",
     "source": "Derived from Census GEOID place names + containing county matched to Zillow city RegionID + CountyName.",
     "latest_zhvi_month": "2026-10-31",
     "count": 281

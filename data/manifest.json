@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-01T21:50:24.354865Z",
+  "generated": "2026-12-01T23:23:18.811755Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1015316
+      "bytes": 1015884
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -244,17 +244,22 @@
     "data/car-market-report-2026-10.json": {
       "featureCount": 64,
       "placeholder": false,
-      "bytes": 71695
+      "bytes": 71771
     },
     "data/car-market-report-2026-11.json": {
       "featureCount": 0,
       "placeholder": false,
       "bytes": 3170
     },
+    "data/car-market-report-2026-12.json": {
+      "featureCount": 0,
+      "placeholder": false,
+      "bytes": 3171
+    },
     "data/car-market-reports.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 482
+      "bytes": 497
     },
     "data/car-market.json": {
       "featureCount": 0,
@@ -8934,7 +8939,7 @@
     "data/market/market-types.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 438114
+      "bytes": 437560
     },
     "data/market/natural_barriers_co.geojson": {
       "featureCount": 43599,
