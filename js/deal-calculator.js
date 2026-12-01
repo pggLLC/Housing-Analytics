@@ -44,7 +44,7 @@
   var _creditRate = _cfg.creditRate9Pct || 0.09;
   var _equityPricingDefaults = {
     credit_9pct: _cfg.equityPrice9Pct || 0.82,
-    credit_4pct: _cfg.equityPrice4Pct || 0.83
+    credit_4pct: _cfg.equityPrice4Pct || 0.81
   };
   var EQUITY_PRICE_DEFAULT = _equityPricingDefaults.credit_9pct;
   var _amiGapData = null;       // cached co_ami_gap_by_county.json
@@ -438,7 +438,8 @@
     if (_equityPriceWritten && current != null) return defaultPrice;
     var shouldUpdate = opts.force || current == null ||
       Math.abs(current - (_cfg.equityPrice9Pct || 0.82)) < 0.0001 ||
-      Math.abs(current - (_cfg.equityPrice4Pct || 0.83)) < 0.0001;
+      Math.abs(current - (_cfg.equityPrice4Pct || 0.81)) < 0.0001 ||
+      Math.abs(current - 0.83) < 0.0001;
     if (shouldUpdate) {
       input.value = defaultPrice.toFixed(2);
       if (window.InputProvenance) window.InputProvenance.mark(input, { status: 'assumption',
@@ -450,10 +451,13 @@
     return defaultPrice;
   }
 
+  // 4% deals start at Novogradac's Colorado median (all credit types) when the file has one, else the national 4%
+  // average (paul, deal math deep dive 2: "colorado"). 9% deals start at the national 9% average.
   function _applyNovogradacPricingDefaults(doc, options) {
     var nat = doc && doc.pricing && doc.pricing.national_avg;
+    var co = doc && doc.pricing && doc.pricing.by_state && doc.pricing.by_state.CO;
     var nine = _numOrNull(nat && nat.credit_9pct);
-    var four = _numOrNull(nat && nat.credit_4pct);
+    var four = _numOrNull(co && co.median_all_credits) || _numOrNull(nat && nat.credit_4pct);
     if (!nine || !four) return false;
     _equityPricingDefaults = {
       credit_9pct: nine,
@@ -2886,7 +2890,7 @@
               style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);">
           </label>
           <p id="dc-op-example-note" role="note" style="margin:0 0 var(--sp2);padding:0.4rem 0.6rem;font-size:var(--tiny);background:rgba(217,119,6,.08);border-left:3px solid var(--warn,#d97706);border-radius:0 4px 4px 0;line-height:1.45;">
-            The operating budget below is an <strong>invented example</strong> ($5,400 per unit per year before taxes and the reserve). Open each group to replace it with your project's figures. The groups and lines follow the Colorado Division of Housing (DOH) Housing Development Analysis spreadsheet.
+            The operating budget below is an <strong>example</strong> ($5,400 per unit per year before taxes and the reserve). Two dated Colorado figures bracket it: CHFA's minimum of $4,500 a unit excluding reserves (<a href="https://www.chfainfo.com/rental-housing/housing-credit">2027-28 QAP 4.C.4</a>) and about $5,500 a unit in a <a href="https://www.chfainfo.com/getContentAsset/a3ac77b4-ea89-4f8f-a09b-9427df4aa115/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-HTC-Round-Two-Narratives.pdf?language=en-US">2026 CHFA Round Two application</a>. No Colorado survey publishes a typical figure. Open each group to replace it with your project's figures. The groups and lines follow the Colorado Division of Housing (DOH) Housing Development Analysis spreadsheet.
           </p>
           <dl id="dc-op-totals" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .75rem;font-size:var(--small);margin:0 0 var(--sp1);">
             <dt>Operating expenses, per unit per year</dt><dd id="dc-op-total" style="margin:0;font-weight:700;font-variant-numeric:tabular-nums;">—</dd>
@@ -3050,7 +3054,7 @@
 
         <label style="display:block;margin-bottom:var(--sp2);">
           <span style="font-size:var(--small);color:var(--muted);">Debt Coverage Ratio (DCR)</span>
-          <input id="dc-dcr" type="number" min="1.05" max="2.0" step="0.05" value="1.20"
+          <input id="dc-dcr" type="number" min="1.05" max="2.0" step="0.05" value="1.15"
             style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);">
         </label>
 
@@ -3209,7 +3213,7 @@
               sized_mortgage = max(0, NOI ÷ DCR_target − must_pay_soft_service) ÷ senior_payment_constant
             </code>
             <p style="font-size:var(--tiny);color:var(--muted);margin:0.4rem 0 0;">
-              DCR target is an input above (default 1.20×; conservative lenders use 1.25×, aggressive 1.15×). The senior payment constant uses the stated repayment type (including payments after any interest-only period). Entered-amount mode retains your principal instead of sizing it.
+              DCR target is an input above (default 1.15×, CHFA’s minimum for amortized debt, QAP 4.C.5; many lenders size at 1.20× or 1.25×). The senior payment constant uses the stated repayment type (including payments after any interest-only period). Entered-amount mode retains your principal instead of sizing it.
             </p>
           </div>
 
@@ -3989,7 +3993,7 @@
         </label>
         <div>
           <span style="color:var(--muted);display:block;margin-bottom:0.25rem;">Debt Coverage Ratio (DCR)</span>
-          <span id="dc-assump-dcr" style="font-weight:700;">1.20</span>
+          <span id="dc-assump-dcr" style="font-weight:700;">1.15</span>
           <span style="color:var(--muted);"> (edit in Debt Sizing Inputs)</span>
         </div>
         <div>

@@ -76,15 +76,15 @@ export const RULES = [
   { fig: 'quarter', files: [GUIDE], pattern: /pricing \(Novogradac's (\d{4}-Q\d) national 9% average/g },
   { value: (F) => thousands(F.eq9 * 1e6), files: [GUIDE], pattern: /<td>\(\$([\d,]+)\)<\/td>\s*<td>Paid in Years 1-2/g },
   { fig: 'quarter', files: [GUIDE], pattern: /\(Novogradac (\d{4}-Q\d) average for 9% credits/g },
-  // Script defaults and fallbacks.
+  // Script defaults and fallbacks. 4% deals start at Novogradac's Colorado median (eqCo), paul's call in deal math deep dive 2.
   { fig: 'eq9', files: ['js/config/financial-constants.js'], pattern: /equityPrice9Pct:\s*(\d\.\d\d),/g },
-  { fig: 'eq4', files: ['js/config/financial-constants.js'], pattern: /equityPrice4Pct:\s*(\d\.\d\d),/g },
+  { fig: 'eqCo', files: ['js/config/financial-constants.js'], pattern: /equityPrice4Pct:\s*(\d\.\d\d),/g },
   { fig: 'quarterWords', files: ['js/config/financial-constants.js'], pattern: /Novogradac LIHTC equity benchmark, (Q\d \d{4})/g },
   { fig: 'eq9', files: ['js/deal-calculator.js', 'js/lihtc-deal-predictor.js'], pattern: /equityPrice9Pct \|\| (\d\.\d\d)/g },
-  { fig: 'eq4', files: ['js/deal-calculator.js', 'js/lihtc-deal-predictor.js'], pattern: /equityPrice4Pct \|\| (\d\.\d\d)/g },
+  { fig: 'eqCo', files: ['js/deal-calculator.js', 'js/lihtc-deal-predictor.js'], pattern: /equityPrice4Pct \|\| (\d\.\d\d)/g },
   { fig: 'eq9', files: ['js/deal-calculator.js'], pattern: /id="dc-equity-price" [^>]*value="(\d\.\d\d)"/g },
   { fig: 'eq9', files: ['data/policy/lihtc-assumptions.json'], pattern: /"default9Pct": (\d\.\d\d)/g },
-  { fig: 'eq4', files: ['data/policy/lihtc-assumptions.json'], pattern: /"default4Pct": (\d\.\d\d)/g },
+  { fig: 'eqCo', files: ['data/policy/lihtc-assumptions.json'], pattern: /"default4Pct": (\d\.\d\d)/g },
   // The stress slider starts at today's price, so its first reading is no change.
   { fig: 'eq9', files: [DC], pattern: /id="dc-stress-equity-price-label"[^>]*>\$(\d\.\d\d)</g },
   { fig: 'eq9', files: [DC], pattern: /id="dc-stress-equity-price" [^>]*value="(\d\.\d\d)"/g },

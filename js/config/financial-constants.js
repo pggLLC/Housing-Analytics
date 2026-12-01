@@ -25,7 +25,7 @@
     // data/market/novogradac-equity-pricing.json at init when available.
     // Source: Novogradac LIHTC equity benchmark, Q2 2026
     equityPrice9Pct: 0.82,         // 9% deals (national average)
-    equityPrice4Pct: 0.83,         // 4%/bond deals (national average)
+    equityPrice4Pct: 0.81,         // 4%/bond deals (Novogradac Colorado median, all credit types; paul, deal math deep dive 2)
 
     // ── AMI Rent Limits (county-resolved) ──────────────────────────
     // Rental ceilings come from ChfaRentLimits.rentCeiling for the selected regime
