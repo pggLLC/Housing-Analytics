@@ -272,6 +272,17 @@ html { overflow-x: clip; }
 .strength-detail[open] { flex-basis: 100%; min-width: 0; max-width: 100%; overflow-x: auto; }
 .strength-why summary { cursor: pointer; color: var(--pine); min-height: 44px; display: inline-flex; align-items: center; gap: .25rem; text-decoration: underline; }
 .strength-why[open] { flex-basis: 100%; }
+/* "About these numbers" on place pages (simplicity check, 1 Dec 2026): one fold for the why, the label key and the
+   margins, beside the rating. */
+.strength-about summary { cursor: pointer; color: var(--pine); min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; }
+.strength-about summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.strength-about[open] { flex-basis: 100%; min-width: 0; max-width: 100%; }
+.strength-about .sa-body { padding: .25rem 0 .5rem; }
+.strength-about .sa-body p { margin: 0 0 .5rem; max-width: 40rem; }
+.strength-about .geo-legend-in { margin: 0 0 .5rem; }
+.page-place .place-tools .strength:has(.strength-about[open]) { flex-basis: 100%; }
+.hna-report-what > summary { cursor: pointer; color: var(--pine); min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; text-decoration: underline; }
+.hna-report-what > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .strength-why p { margin: 0 0 .5rem; max-width: 40rem; }
 .page-place .place-tools .strength:has(.strength-why[open]) { flex-basis: 100%; }
 .strength-strong { border-left-color: var(--good); }
@@ -1346,6 +1357,9 @@ main details > summary { min-height: 44px; box-sizing: border-box; padding-top: 
   html.sp-folded .tabs.tabs-more { position: relative; }
   .tabs a { white-space: nowrap; padding: 0 .6rem; }
   .page-place .place-tools .actions { margin: 0; }
+  /* The rating and "About these numbers" share one line (simplicity check, 1 Dec 2026). */
+  .page-place .place-tools .strength:has(.strength-about) { column-gap: .5rem; padding: 0 .5rem; flex: 1 1 100%; }
+  .page-place .place-tools .strength-about summary { font-size: 14px; }
   .page-place .place-tools .geo-legend { flex: 1 1 auto; }
   .metrics { gap: .5rem; }
   .metric { padding: .75rem; }

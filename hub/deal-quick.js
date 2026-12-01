@@ -60,7 +60,30 @@
   // Open-round LIHTC Gap Finance (AHFF guidelines, 18 Oct 2026): 2.5% fixed, up to 30 years, amortizing or interest-only
   // with the balance due at refinance, sale or maturity; least of 1.05 combined coverage, 10% of cost or $6M; $400K minimum.
   var OPEN_ROUND = { rate: 2.5, years: 30, url: 'https://coloradoaffordablehousingfinancingfund.com/concessionary-debt/lihtc-gap-finance/' };
+  // CHFA's pilot gives one state gap award (2027-28 QAP 3.B.9): DOH when the AMI midpoint is at or under 48% (Round One)
+  // or 52% (Round Two), otherwise OEDIT's Prop 123 loan, which is "eligible for applications that do not meet DOH gap
+  // funding eligibility". Null outside the pilot (no year or round on file). DOH's side holds whichever Prop 123 round
+  // is picked; OEDIT's open round is its own program, so it is never hidden here.
+  function pilotAward(ctx) {
+    var r = ctx && ctx.rules && ctx.rules.rules && ctx.rules.rules.state_gap_pilot;
+    if (!r || !ctx.round || !(ctx.units > 0) || ctx.midpoint == null) return null;
+    var y = r.by_year && r.by_year[String(ctx.year)], line = r.doh_terms && r.doh_terms.ami_midpoint_max && r.doh_terms.ami_midpoint_max[ctx.round];
+    if (!y || !y.doh || !y.doh[ctx.round] || !(line > 0)) return null;
+    var mid = Math.round(ctx.midpoint * 10) / 10;
+    return { agency: ctx.midpoint <= line ? 'doh' : 'oedit', line: line, midpoint: mid, doh: y.doh[ctx.round], terms: r.doh_terms,
+      year: String(ctx.year), round: ctx.round === 'round_one' ? 'Round One' : 'Round Two' };
+  }
   function softCap(def, softDoc, tdc, ctx) {
+    var pa = pilotAward(ctx);
+    if (pa && def.k === 'doh') {
+      if (pa.agency !== 'doh') return { max: 0, ineligible: true, min: null, rate: null, url: 'https://www.chfainfo.com/rental-housing/housing-credit',
+        rule: 'Not in CHFA’s pilot for this deal: its AMI midpoint is ' + pa.midpoint + '%, above DOH’s ' + pa.line + '% line for ' + pa.round + ', so the pilot money is OEDIT’s Prop 123 loan (QAP 3.B.9). A Supportive Housing application also qualifies; otherwise move homes to lower limits to qualify.' };
+      return { max: Math.min(pa.doh.per_unit * ctx.units, pa.doh.max), min: null, rate: pa.terms.rate_pct_for_profit, url: 'https://www.chfainfo.com/rental-housing/housing-credit',
+        rule: 'CHFA’s ' + pa.year + ' ' + pa.round + ' pilot (QAP 3.B.9): ' + money(pa.doh.per_unit) + ' a home, up to ' + money(pa.doh.max) + ', offered with a credit award, because the AMI midpoint is ' + pa.midpoint + '%, at or under DOH’s ' + pa.line + '% line. A ' + pa.terms.rate_pct_for_profit + '% cash-flow loan for a for-profit owner, over the senior loan’s term plus six months; a grant for a nonprofit or housing authority.',
+        amountCap: pa.doh.max, costPct: null, byCost: false, pilot: true, cashFlow: true };
+    }
+    if (pa && def.k === 'p123' && pa.agency === 'doh' && ctx.p123 !== 'open') return { max: 0, ineligible: true, min: null, rate: null, url: 'https://www.chfainfo.com/rental-housing/housing-credit',
+      rule: 'Not in CHFA’s pilot for this deal: its AMI midpoint is ' + pa.midpoint + '%, at or under DOH’s ' + pa.line + '% line for ' + pa.round + ', so the pilot money is DOH’s, and OEDIT’s Prop 123 loan goes only to deals DOH does not cover (QAP 3.B.9). Pick OEDIT’s open round to enter Prop 123 money from it instead.' };
     var pc = ctx && ctx.p123 === 'open' ? null : pilotCap(def, ctx);
     if (pc) return { max: pc.max, min: null, rate: pc.terms.rate_pct, url: 'https://www.chfainfo.com/rental-housing/housing-credit',
       rule: 'CHFA’s ' + pc.year + ' ' + pc.round + ' pilot (QAP 3.B.9): ' + money(pc.perUnit) + ' a home, up to ' + money(pc.appMax) + ', offered with a credit award. Must-pay at ' + pc.terms.rate_pct + '% over ' + pc.terms.amortization_years + ' years.',
@@ -273,21 +296,31 @@
     // A town whose renter figures hold (deal-town.js) counts its own tracts, each by its share inside the town.
     var T = global.LabDealTown, townTracts = T && q.place ? T.mixTracts(q.place, q.county) : null;
     var key = q.county + '|' + (townTracts ? q.place : '') + '|' + tiers.join(',');
-    if (mixCache[key] !== undefined) return mixCache[key];
-    if (!E || !E.chfaQualifiedRenters || !src.demand || !q.county || !tiers.length) return null;
-    var limits = {}; (src.chfa.counties || []).forEach(function (c) { limits[c.fips] = c; });
-    var tracts = townTracts || Object.keys(src.demand.tracts || {}).filter(function (g) { return g.slice(0, 5) === q.county; }).map(function (g) { return { geoid: g }; });
-    var runs = SIZES.map(function (b) { return E.chfaQualifiedRenters(src.demand, limits, tracts, tiers, [b], liveOpts(src)); });
-    if (runs.some(function (r) { return r.value == null; })) return (mixCache[key] = null);
-    var byTier = {}, all = { '1br': 0, '2br': 0, '3br': 0 };
-    tiers.forEach(function (t) {
-      var w = {};
-      SIZES.forEach(function (b, i) { w[b] = runs[i].byTier[t] > 0 ? runs[i].byTier[t] : 0; all[b] += w[b]; });
-      byTier[t] = w;
-    });
+    // Only the renter weights are kept (the slow part); the homes are split again on every call, so a change in how many
+    // homes sit at a limit always reaches the split. Before deep dive 2 the split itself was kept, keyed only on which
+    // limits had homes, so a second edit priced rents on the first split (deal math deep dive 2, finding 2).
+    var wts = mixCache[key];
+    if (wts === undefined) {
+      if (!E || !E.chfaQualifiedRenters || !src.demand || !q.county || !tiers.length) return null;
+      var limits = {}; (src.chfa.counties || []).forEach(function (c) { limits[c.fips] = c; });
+      var tracts = townTracts || Object.keys(src.demand.tracts || {}).filter(function (g) { return g.slice(0, 5) === q.county; }).map(function (g) { return { geoid: g }; });
+      var runs = SIZES.map(function (b) { return E.chfaQualifiedRenters(src.demand, limits, tracts, tiers, [b], liveOpts(src)); });
+      if (runs.some(function (r) { return r.value == null; })) wts = null;
+      else {
+        var byTier = {}, all = { '1br': 0, '2br': 0, '3br': 0 };
+        tiers.forEach(function (t) {
+          var w = {};
+          SIZES.forEach(function (b, i) { w[b] = runs[i].byTier[t] > 0 ? runs[i].byTier[t] : 0; all[b] += w[b]; });
+          byTier[t] = w;
+        });
+        wts = { byTier: byTier, all: all };
+      }
+      mixCache[key] = wts;
+    }
+    if (!wts) return null;
     var out = {};
-    tiers.forEach(function (t) { out[t] = splitHomes(Math.round(q.tiers[t]), byTier[t]) || splitHomes(Math.round(q.tiers[t]), all); });
-    return (mixCache[key] = tiers.every(function (t) { return out[t]; }) ? out : null);
+    tiers.forEach(function (t) { out[t] = splitHomes(Math.round(q.tiers[t]), wts.byTier[t]) || splitHomes(Math.round(q.tiers[t]), wts.all); });
+    return tiers.every(function (t) { return out[t]; }) ? out : null;
   }
   // Homes of each size across the deal, for the note under the picker.
   function sizeTotals(q, mix) {
@@ -395,7 +428,7 @@
       equityPriceDefault: eq, minimumSetAsideElection: '40-60', regime: 'chfa_lihtc',
       // Every home here sits at an income limit, so no market-rate rent is priced.
       perBrMarket: null, manualMarket: { mode: 'zori', note: '', rents: {}, zori: null, source: {} }, hasUnitMixWarning: false,
-      tranches: tranches(q, src),
+      tranches: tranches(q, src, fields['dc-term']),
       costLines: scaledLines(B, q.tdc, q.land), costRules: src.rules,
       operatingLines: (function (ob) { return OB.LINE_TEMPLATE.map(function (t) { return { id: t.id, label: t.label, group: t.group, amount: blank(ob[t.id]) }; }); })(scaledOpex(OB, q.opexMonth > 0 ? q.opexMonth * 12 : null)),
       otherIncomeLines: OB.INCOME_TEMPLATE.map(function (t) { return { id: t.id, label: t.label, amount: blank(OB.EXAMPLE_INCOME[t.id]) }; }),
@@ -405,12 +438,16 @@
 
   function softCtx(q, src) {
     var round = q.credit === '9' ? 'round_one' : q.credit === '4' && q.state && q.state.on && q.state.path === 'round_two' ? 'round_two' : null;
+    var units = TIERS.reduce(function (s, t) { return s + (q.tiers[t] > 0 ? Math.round(q.tiers[t]) : 0); }, 0);
+    // QAP 3.B.9: "The AMI midpoint is the sum of the project's units multiplied by the AMI for each unit divided by the total units."
+    var midpoint = units > 0 ? TIERS.reduce(function (s, t) { return s + (q.tiers[t] > 0 ? Math.round(q.tiers[t]) * Number(t) : 0); }, 0) / units : null;
     return { rules: src && src.rules, year: q.year || START.year, credit: q.credit, round: round, p123: q.p123 && q.p123.mode === 'open' ? 'open' : 'pilot',
-      units: TIERS.reduce(function (s, t) { return s + (q.tiers[t] > 0 ? Math.round(q.tiers[t]) : 0); }, 0) };
+      units: units, midpoint: midpoint };
   }
-  function tranches(q, src) {
+  function tranches(q, src, seniorTerm) {
     var list = SOFT.filter(function (d) { return (q.soft || {})[d.k] > 0; }).map(function (d, i) {
       var c = softCap(d, src.soft, q.tdc, softCtx(q, src)), amt = Math.round(q.soft[d.k]);
+      if (c.ineligible) return null;
       if (c.max != null) amt = Math.min(amt, c.max);
       // OEDIT's Prop 123 loan must be repaid from operations (QAP 3.B.9: "must-pay position"), never deferred.
       // Either way it is must-pay: its payments come out of operations and count in the coverage the senior loan is sized to.
@@ -427,6 +464,15 @@
       // rate is unknown, never 0% (finding 10), and the engine says to enter it.
       var rec = d.id && src.soft && src.soft.programs && src.soft.programs[d.id] || null;
       var typed = (q.softRate || {})[d.k], rate = typed != null && typed !== '' && isFinite(Number(typed)) ? Number(typed) : c.rate != null ? c.rate : d.k === 'doh' ? dohRate(src) : '';
+      // DOH's pilot loan (QAP 3.B.9): "2 percent interest and a term commensurate with senior debt in the application plus
+      // six months and will be a cash flow loan". Half of the cash left each year, as the member pencil models it.
+      if (d.k === 'doh' && c.cashFlow) {
+        // The engine takes whole years (loanTerms), so the six months round up to the next whole year (Codex, HA #3117),
+        // and at most 50, the longest loan it models: a 50-year senior loan leaves the DOH loan at 50, not 51.
+        var st = Number(seniorTerm) > 0 ? Number(seniorTerm) : termDefault(), yrs3 = Math.min(50, Math.ceil(st + 0.5));
+        return { id: i + 1, program: d.program, amount: amt, mode: 'loan', rate: rate, term: yrs3, maturity: yrs3, ioYears: 0,
+          loanType: 'cash_flow', cashflowPayPct: 50, priority: 6 + i };
+      }
       if (rec && rec.repayment === 'must_pay') {
         var yrs2 = rec.term_years > 0 ? rec.term_years : 30;
         return { id: i + 1, program: d.program, amount: amt, mode: 'loan', rate: rate, term: yrs2, maturity: yrs2, ioYears: 0,
@@ -434,7 +480,7 @@
       }
       return { id: i + 1, program: d.program, amount: amt, mode: 'loan', rate: rate, term: 30, maturity: 30, ioYears: 0,
         loanType: 'accrue_defer', cashflowPayPct: 0, priority: 6 + i };
-    });
+    }).filter(function (t) { return t && t.amount > 0; }).map(function (t, i) { t.id = i + 1; return t; });
     return list.length ? list : [{ id: 1, program: 'other', amount: 0, mode: 'loan', rate: 3, term: 30, maturity: 30, ioYears: 2, loanType: 'amortizing', cashflowPayPct: 100, priority: 5 }];
   }
 
@@ -443,6 +489,11 @@
   function dohRate(src) {
     var r = src && src.rules && src.rules.rules && src.rules.rules.state_gap_pilot;
     return r && r.doh_terms && r.doh_terms.rate_pct_for_profit != null ? r.doh_terms.rate_pct_for_profit : '';
+  }
+  // The live calculator's own amortization default, for a loan whose term follows the senior loan's.
+  function termDefault() {
+    var F = global.LabFinancials, f = F && Array.isArray(F.FIELDS) && F.FIELDS.filter(function (x) { return x && x.id === 'dc-term'; })[0];
+    return f && Number(f.value) > 0 ? Number(f.value) : 35;
   }
   // Which gap sources ask for a rate: a must-pay loan with no published rate, and the local source.
   function needsRate(d, src) {
@@ -496,7 +547,7 @@
     });
     (inputs.operatingLines || []).forEach(function (l) { ps.set('op-' + l.id, boxValue(l.amount)); });
     // Soft funding, only when some was entered: program:amount:mode:rate:term:cash flow %:accrue:priority:type:maturity:IO.
-    var tr = (s.soft && SOFT.some(function (d) { return s.soft[d.k] > 0; })) ? inputs.tranches.map(function (t) {
+    var tr = (s.soft && SOFT.some(function (d) { return s.soft[d.k] > 0; })) ? inputs.tranches.filter(function (t) { return t.amount > 0; }).map(function (t) {
       return [t.program, t.amount, t.mode, t.rate, t.term, t.cashflowPayPct, t.loanType === 'accrue_defer' ? 'accrued' : 'current', t.priority, t.loanType, t.maturity, t.ioYears].join(':');
     }).join(';') : '';
     if (tr) ps.set('tr', tr);
@@ -626,6 +677,20 @@
     var tone = key === 'gap' && ok ? global.LabTpl.gapTone(v, tdcNow) : '';
     return '<div data-out="' + key + '"' + (tone ? ' class="tone-' + tone + '"' : '') + (ok ? ' data-value="' + Math.round(v) + '"' : '') + '><dt>' + esc(label) + '</dt><dd' + (ok ? '' : ' class="unavail"') + '><span class="quick-v">' + esc(shown) + '</span>' + (tone ? global.LabTpl.toneBadge(tone) : '') +
       (!ok ? '<p class="why">' + esc(why || 'Not available for these inputs.') + '</p>' : extra ? '<p class="why">' + extra + '</p>' : '') + '</dd></div>';
+  }
+  // Two gaps (paul, 30 Nov 2026; HA #3103): the gap counting only committed money. Every gap source entered in the
+  // quick estimate is an assumption, not yet awarded, so this is the gap without them, from the engine's own rerun
+  // (result.gapCommitted). It names what fills the hole when they are left out, never guesses it.
+  function committedGapCard(r, soft) {
+    var gc = r && r.gapCommitted;
+    if (!(soft > 0) || !gc || gc.same) return '';
+    var v = gc.gap, ok = v != null && isFinite(v);
+    var fills = [];
+    if (gc.equityRise != null && isFinite(gc.equityRise) && gc.equityRise >= 1) fills.push('credit equity rises ' + money(gc.equityRise));
+    if (gc.deferredFeeRise != null && isFinite(gc.deferredFeeRise) && gc.deferredFeeRise >= 1) fills.push('the deferred fee rises ' + money(gc.deferredFeeRise));
+    var extra = 'Without the ' + money(soft) + ' of gap funding entered here, which no program has awarded yet.' +
+      (fills.length ? ' Left out, ' + fills.join(' and ') + '.' : '');
+    return card('gapCommitted', 'Funding gap, committed money only', ok ? Math.max(v, 0) : null, 'Not available for these inputs.', esc(extra));
   }
   function boostLine(r) {
     var b = r.costBasis && r.costBasis.basis && r.costBasis.basis.boost;
@@ -762,7 +827,8 @@
       card('mortgage', 'First mortgage', r.mortgage, why('mortgage')) +
       (soft > 0 ? card('soft', 'Gap funding', soft) : '') +
       card('deferredDevFee', 'Deferred developer fee', r.deferredDevFee, why('deferredDevFee'), 'Up to 40% of the fee, as the full Deal Calculator defers.') +
-      card('gap', 'Funding gap', r.gap, why('gap'), gapExtra);
+      card('gap', 'Funding gap', r.gap, why('gap'), gapExtra) +
+      committedGapCard(r, soft);
     // What pays for the project, as shares of the cost.
     var parts = [['Federal credit equity', r.equity, 'equity'], ['State credit equity', r.stateEquity, 'equity state'], ['First mortgage', r.mortgage, 'mortgage'],
       ['Gap funding', soft, 'soft'], ['Deferred fee', r.deferredDevFee, 'fee'], ['Still to find', r.gap > 0 ? r.gap : 0, 'gap']].filter(function (x) { return known(x[1]) && x[1] > 0; });
@@ -819,8 +885,12 @@
   // The lender and investor terms: closed by default; each field starts at the live page's default and says where it comes from.
   function termsField() {
     var T = q.terms || {}, rate = permRate(data.fred, data.assumptions);
+    // Each box's range is the one the calculator accepts (deal-engine.js); coverage starts at CHFA's 1.15 (paul, deal
+    // math deep dive 2). A typed value outside it still reaches the engine, which says why the loan is unavailable.
+    var LIM = { rate: [3, 12], dcr: [1.15, 2], term: [1, 50], vacancy: [0, 100], reserve: [0, 5000], propTax: [0, 20000] };
     var f = function (key, label, val, step, src) {
-      return '<div class="field-wrap"><label class="field">' + esc(label) + '<input name="quick:term:' + key + '" type="number" min="0" step="' + step + '" inputmode="decimal" value="' + esc(String(T[key] != null && T[key] !== '' ? T[key] : val)) + '"></label>' +
+      var lim = LIM[key] || [0, ''];
+      return '<div class="field-wrap"><label class="field">' + esc(label) + '<input name="quick:term:' + key + '" type="number" min="' + lim[0] + '"' + (lim[1] !== '' ? ' max="' + lim[1] + '"' : '') + ' step="' + step + '" inputmode="decimal" value="' + esc(String(T[key] != null && T[key] !== '' ? T[key] : val)) + '"></label>' +
         '<p class="quick-help-src">' + src + '</p></div>';
     };
     var vac = rule('pro_forma_vacancy'), cov = rule('min_debt_coverage'), hi = rule('high_coverage_credit_reduction'), res = rule('replacement_reserve_minimum');
@@ -829,7 +899,7 @@
     return '<details class="quick-extra quick-terms" data-quick-fold="terms"' + (folds.terms ? ' open' : '') + '><summary>Lender and investor terms</summary>' +
       '<p class="note">For people who have a lender’s or investor’s numbers. Each starts at the full calculator’s default.</p><div class="field-grid">' +
       f('rate', 'Loan rate (%)', rate ? rate.rate : '6.5', '0.05', rate ? '10-year Treasury ' + esc(rate.t10.value.toFixed(2)) + '% on ' + esc(rate.t10.date || '') + ' (<a href="https://fred.stlouisfed.org/series/DGS10">FRED DGS10</a>) plus ' + esc(rate.spread.toFixed(2)) + ' points, a COHO assumption with no published source. Use your lender’s quote.' : 'A COHO default. Use your lender’s quote.') +
-      f('dcr', 'Income for each $1 of loan payment', '1.20', '0.01', 'A COHO default.' + (cov ? ' CHFA minimum: ' + cov.html : '') + (hi ? ' Above 1.30: ' + hi.html : '')) +
+      f('dcr', 'Income for each $1 of loan payment', '1.15', '0.01', 'CHFA’s minimum, used as the default in every COHO tool.' + (cov ? ' CHFA minimum: ' + cov.html : '') + (hi ? ' Above 1.30: ' + hi.html : '')) +
       f('term', 'Loan length (years)', '35', '1', 'A COHO default. Your lender sets it.') +
       f('vacancy', 'Empty homes (% of income)', '7', '0.5', vac ? vac.html : 'A COHO default.') +
       f('reserve', 'Repair savings, $ a home a year', '350', '5', res ? res.html : 'A COHO default.') +
@@ -918,6 +988,8 @@
   function softField() {
     return '<fieldset class="quick-extra"><legend>Gap funding</legend><div class="soft-grid">' + SOFT.map(function (d) {
       var c = softCap(d, data.soft, q.tdc, softCtx(q, data)), v = (q.soft || {})[d.k] || 0, max = c.max || Math.max(5000000, Math.round(q.tdc * 0.25 / 50000) * 50000);
+      if (c.ineligible) return '<div class="field"><span class="field-name">' + esc(d.label) + ': not counted</span><span class="hint">' + esc(c.rule) +
+        (v > 0 ? ' The ' + esc(money(v)) + ' entered is kept but not counted.' : '') + (c.url ? ' <a href="' + esc(c.url) + '">CHFA ↗</a>' : '') + '</span></div>' + (d.k === 'p123' ? p123Field() : '');
       v = Math.min(v, max);
       var band = c.max ? [c.min || 0, c.max] : null, name = 'quick:soft:' + d.k, out = 'quick-soft-' + d.k + '-v';
       return '<label class="field" for="' + name + '">' + sliderName(name, esc(d.label)) + '<output id="' + out + '">' + esc(money(v)) + '</output><input name="' + name + '"' + named(name) + ' type="range" min="0" max="' + max + '" step="25000" value="' + v + '"' + SL().attrs('money', out, band, true) + '>' +
@@ -931,14 +1003,14 @@
         (needsRate(d, data) && v > 0 ? '<label class="field">' + esc(d.label) + ': interest rate (%)<input name="quick:softRate:' + d.k + '" type="number" min="0" max="20" step="0.05" value="' +
           esc(String((q.softRate || {})[d.k] != null ? q.softRate[d.k] : '')) + '" placeholder="from the term sheet"><span class="hint">No published rate. Enter the term sheet’s rate; until then the estimate says the rate is missing rather than assume 0%.</span></label>' : '');
     }).join('') + '</div><p class="note">Prop 123 (OEDIT) money is must-pay debt at 2.5%: with a CHFA award it amortizes over 40 years; in OEDIT\u2019s open round it runs up to 30 years, amortizing or interest-only. Either way its payments lower the first mortgage the deal can carry.' +
-      ' CHFA’s Capital Magnet and Housing Opportunity loans are must-pay too: each amortizes over its published term at the rate you enter, so it also lowers the first mortgage. DOH and local money are entered as loans repaid from sale or refinance, DOH at the 2% CHFA’s pilot sets for a for-profit applicant.</p></fieldset>';
+      ' CHFA’s Capital Magnet and Housing Opportunity loans are must-pay too: each amortizes over its published term at the rate you enter, so it also lowers the first mortgage. With a CHFA award in 2027 or 2028 the state’s pilot money is one award: DOH’s when the AMI midpoint is at or under 48% (Round One) or 52% (Round Two), as a 2% cash-flow loan for a for-profit owner, otherwise OEDIT’s Prop 123 loan (QAP 3.B.9). Local money, and DOH outside the pilot, are entered as loans repaid from sale or refinance.</p></fieldset>';
   }
 
   function foldedExtras(units) {
     var boostNow = { none: 'No boost', dda: 'County DDA', sadda: 'Small Area DDA ZIP', qct: 'Qualified Census Tract', chfa: 'CHFA boost' }[q.boost] || (q.boost === 'auto' ? 'Set from the county' : '');
     var eq = global.LabFinancials && global.LabFinancials.equityDefault ? global.LabFinancials.equityDefault(q.credit, data.equity) : null;
     var fed = q.fedPrice > 0 ? q.fedPrice : eq, st = q.state.price != null && q.state.price !== '' ? Number(q.state.price) : STATE_PRICE;
-    var softSum = Object.keys(q.soft || {}).reduce(function (t, k) { return t + (q.soft[k] || 0); }, 0);
+    var softSum = SOFT.reduce(function (t, d) { return t + (softCap(d, data.soft, q.tdc, softCtx(q, data)).ineligible ? 0 : (q.soft || {})[d.k] || 0); }, 0);
     return fold('boost', '30% basis boost', boostNow, boostField()) +
       fold('state', 'Colorado state credit', q.state.on ? 'On' : 'Off', stateField(units)) +
       fold('price', 'Credit prices', (fed ? 'Federal $' + fed.toFixed(2) : '') + (q.state.on ? ', state $' + st.toFixed(2) : ''), priceField()) +
@@ -979,7 +1051,7 @@
         '<a href="' + esc(data.chfa.meta && data.chfa.meta.source_url || '') + '">' + esc(data.chfa.meta && data.chfa.meta.source || 'CHFA 2026 limits') + '</a>, effective ' + esc(data.chfa.meta && data.chfa.meta.effective_date || '') + '.') + '</div>' +
       (global.LabDealTown ? global.LabDealTown.field({ esc: esc, county: q.county, countyName: countyName(q.county), place: q.place, help: help, render: function () { Shell.render(); } }) : '') +
       '<div class="field-wrap"><label class="field">Total development cost ($)<input name="quick:tdc" type="number" min="0" step="100000" inputmode="numeric" value="' + esc(String(q.tdc)) + '"></label>' +
-        help('tdc', 'Everything it takes to build the homes and open the doors: land, construction, design and permits, financing, the developer fee and reserves. Compare with a similar project in Deal summaries.',
+        help('tdc', 'Everything it takes to build the homes and open the doors: land, construction, design and permits, financing, the developer fee and reserves. Compare with a similar project in Deal summaries. CHFA caps the developer fee inside this total; the cap is quoted below.',
           (rule('developer_fee_limit') ? rule('developer_fee_limit').html : '')) + '</div>' +
       '<fieldset class="field quick-credit"><legend>Credit</legend><label class="radio"><input type="radio" name="quick:credit" value="9"' + (q.credit === '9' ? ' checked' : '') + '> 9% competitive</label>' +
       '<label class="radio"><input type="radio" name="quick:credit" value="4"' + (q.credit === '4' ? ' checked' : '') + '> 4% with bonds</label><p class="hint">' + (q.credit === '4' ? '4% needs tax-exempt bonds. CHFA takes these any time of year; the limit is bond cap.' : '9% is scored against other deals in CHFA application rounds.') + '</p>' +
@@ -1051,9 +1123,9 @@
     Shell.render();
   });
 
-  global.LabDealQuick = { view: view, build: build, pilotCap: pilotCap, tranches: tranches, scaledLines: scaledLines, scaledOpex: scaledOpex, splitHomes: splitHomes, marketMix: marketMix, allowanceFor: allowanceFor, sizeTotals: sizeTotals, permRate: permRate, boostFor: boostFor, designations: designations, stateCap: stateCap, stateGone: stateGone, YEARS: YEARS, softCap: softCap, SOFT: SOFT, TIERS: TIERS, START: START,
+  global.LabDealQuick = { view: view, build: build, pilotCap: pilotCap, pilotAward: pilotAward, softCtx: softCtx, tranches: tranches, scaledLines: scaledLines, scaledOpex: scaledOpex, splitHomes: splitHomes, marketMix: marketMix, allowanceFor: allowanceFor, sizeTotals: sizeTotals, permRate: permRate, boostFor: boostFor, designations: designations, stateCap: stateCap, stateGone: stateGone, YEARS: YEARS, softCap: softCap, SOFT: SOFT, TIERS: TIERS, START: START,
     place: pagePlace, fullTool: fullTool, handoff: handoff, rentalParams: rentalParams, saleParams: saleParams, landProblem: landProblem, adopt: adopt,
-    kind: function () { return kind; },
+    kind: function () { return kind; }, committedGapCard: committedGapCard,
     _inputs: function () { return data && q.county ? build(q, data, mods()) : null; },
     _state: function () { return q; }, _follow: follow, _data: function (d) { data = d; asked = true; },
     _set: function (o) { q = Object.assign(JSON.parse(JSON.stringify(START)), o); } };

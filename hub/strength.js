@@ -69,11 +69,19 @@
       : o.tracts > 1 ? 'Figures shared out from tracts draw on ' + o.tracts + ' tracts.' : '';
     var context = g !== 'strong' && o.county && o.county.href
       ? ' <a href="' + esc(o.county.href) + '">See ' + esc(o.county.name) + '\u2019s figures' + (o.county.live ? ' \u2197' : '') + '</a> for the wider picture.' : '';
+    // Each value carries its unit, so "Share who own 79.9" reads as a share (skeptic read, 1 Dec 2026).
+    function unitOf(name, v) {
+      var n = String(name || '');
+      if (/^(Share|Renters paying|Owners paying)/.test(n)) return v + '%';
+      if (/^Median (household income|home value|gross rent)/.test(n)) return '$' + v;
+      if (/travel time/i.test(n)) return v + ' min';
+      return v;
+    }
     var table = c ? '<details class="strength-detail"><summary>See the margins</summary>' +
       '<div class="table-scroll" role="region" aria-label="Survey margins for ' + esc(o.name) + '" tabindex="0"><table><thead><tr><th scope="col">Figure</th><th scope="col" class="num">Estimate</th><th scope="col" class="num">Margin (90%)</th><th scope="col" class="num">CV</th><th scope="col">Rating</th></tr></thead><tbody>' +
       c.rows.map(function (r) {
-        return '<tr><th scope="row">' + esc(r.name) + '</th><td class="num">' + esc(r.e == null ? '—' : Number(r.e).toLocaleString('en-US')) + '</td>' +
-          '<td class="num">' + esc(r.m == null ? '—' : '±' + Number(r.m).toLocaleString('en-US')) + '</td>' +
+        return '<tr><th scope="row">' + esc(r.name) + '</th><td class="num">' + esc(r.e == null ? '—' : unitOf(r.name, Number(r.e).toLocaleString('en-US'))) + '</td>' +
+          '<td class="num">' + esc(r.m == null ? '—' : '±' + unitOf(r.name, Number(r.m).toLocaleString('en-US'))) + '</td>' +
           '<td class="num">' + esc(r.cv == null ? '—' : (r.cv * 100).toFixed(1) + '%') + '</td>' +
           '<td><span class="tier tier-' + esc(r.t || 'none') + '">' + esc(TIER[r.t] || (r.why ? 'No margin: ' + r.why : 'No margin')) + '</span></td></tr>';
       }).join('') + '</tbody></table></div>' +
@@ -87,6 +95,15 @@
     // commissioner should not read a wide range as a wrong figure). It explains the rating; it hides nothing.
     var why = '<details class="strength-why"><summary aria-label="Why small places have wider ranges"><span aria-hidden="true">\u24d8</span> Why the ranges</summary>' +
       '<p>The Census surveys a sample of homes, and a small place has fewer of them in the sample, so its figures come with wider ranges. A wide range means less certainty, not a wrong figure.</p></details>';
+    // o.fold (place pages, simplicity check, paul 1 Dec 2026: "build the place page and calculator fixes"): one
+    // "About these numbers" fold holds the why, the page's own note (o.about, the label key) and the margins, so the
+    // rating stays in view and the answer sits higher. Nothing in it is removed.
+    if (o.fold) {
+      return '<div class="strength strength-' + g + '" role="note"><p><span class="strength-label">Data strength: ' + WORD[g] + mark + '</span></p>' +
+        '<details class="strength-about"><summary>About these numbers</summary><div class="sa-body">' +
+        '<p class="sa-why"><strong>Why the ranges.</strong> The Census surveys a sample of homes, and a small place has fewer of them in the sample, so its figures come with wider ranges. A wide range means less certainty, not a wrong figure.</p>' +
+        (o.about || '') + table + '</div></details></div>';
+    }
     return '<div class="strength strength-' + g + '" role="note"><p><span class="strength-label">Data strength: ' + WORD[g] + mark + '</span></p>' +
       why + table + '</div>';
   }

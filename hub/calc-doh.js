@@ -76,7 +76,9 @@
   function financing(r, fields) {
     var pf = PF();
     if (!pf || !r) return null;
-    return pf.summarize({ result: r, tranches: r.tranches || [], seniorLenderType: field(fields, 'dc-senior-lender-type'),
+    // As the live page's seniorLenderKey: tax-exempt bonds kept as the permanent loan are a tax-exempt lender (T).
+    var lender = r.permLoan && r.permLoan.applied ? 'T' : field(fields, 'dc-senior-lender-type');
+    return pf.summarize({ result: r, tranches: r.tranches || [], seniorLenderType: lender,
       capRatePct: field(fields, 'dc-pf-cap-rate'), capLvrPct: field(fields, 'dc-pf-cap-lvr'),
       appraisedValue: field(fields, 'dc-pf-appraised'), appraisedLvrPct: field(fields, 'dc-pf-appraised-lvr') });
   }
@@ -252,6 +254,14 @@
       var why = v === null ? (ac.reason || 'The funding gap before the added credit is unavailable.') : null;
       records[p[0]] = { value: v, display: v === null ? 'Unavailable — ' + why : (v < 0 ? '-$' : '$') + Math.round(Math.abs(v)).toLocaleString('en-US'), unavailableReason: why };
     });
+    // As the live page (HA #3103): the gap with committed money only travels with the deal when a pending source is entered.
+    var gc = result && result.gapCommitted;
+    if (gc && !gc.same) {
+      var gv = Number.isFinite(gc.gap) ? gc.gap : null;
+      var gwhy = gv === null ? ((result.unavailable && result.unavailable.gap) || 'The funding gap is unavailable.') : null;
+      records.fundingGapCommittedOnly = { value: gv, display: gv === null ? 'Unavailable — ' + gwhy : '$' + Math.round(gv).toLocaleString('en-US') +
+        ' (leaves out ' + gc.pending.length + ' pending source' + (gc.pending.length === 1 ? '' : 's') + ')', unavailableReason: gwhy };
+    }
     return records;
   }
   // The live page's buildCsv: metric, value, display, unavailable_reason.

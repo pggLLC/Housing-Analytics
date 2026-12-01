@@ -167,7 +167,7 @@
       '<div class="ri-take"><p class="ri-big' + (up ? '' : ' ri-down') + '">' + sgn(o.extra) + '</p><p>a month: ' + (place ? esc(title(x)) + '’s typical rent today is <strong>' : 'today’s rent of <strong>') + m(o.b.r) + '</strong> against <strong>' + m(o.kept) +
       '</strong> if rent had only kept pace with income.</p></div></div>' +
       '<div class="ri-viz"><p class="ri-vt">Median rent against median income, every Census count we have</p>' + line(x, o) +
-      '<p class="ri-lnote">A year of median rent came to <strong>' + sp(o.a) + '</strong> of median household income in ' + nice(o.a.p) + ' and <strong>' + sp(o.b) + '</strong> in ' + nice(o.b.p) + ' (' + pts(o.ds * 100) + '). This compares two medians; it is not the share of income any renter pays.</p>' +
+      '<p class="ri-lnote">A year of median rent came to <strong>' + sp(o.a) + '</strong> of median household income in ' + nice(o.a.p) + ' and <strong>' + sp(o.b) + '</strong> in ' + nice(o.b.p) + ' (' + pts(Math.round(share(o.b) * 1000) / 10 - Math.round(share(o.a) * 1000) / 10) + '). This compares two medians; it is not the share of income any renter pays.</p>' +
       '<div class="ri-cmp-wrap" role="img" aria-label="' + esc(title(x) + ', ' + yrs + ': median rent up ' + pct(o.rp) + ', from ' + m(o.a.r) + ' to ' + m(o.b.r) + ' a month; median household income up ' + pct(o.ip) + ', from ' + m(o.a.i) + ' to ' + m(o.b.i) + ' a year.') + '">' +
       '<p class="ri-vt">How much each grew, ' + yrs + '</p>' +
       '<div class="ri-cmp"><span class="ri-t">Typical rent</span><b>+' + pct(o.rp) + '</b><span class="ri-bar ri-rent" style="width:' + w(o.rp) + '%"></span><span class="ri-n">' + m(o.a.r) + ' → ' + m(o.b.r) + ' a month</span></div>' +

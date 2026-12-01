@@ -278,7 +278,7 @@
       '<p class="fc-q">What will it cost to run, and what does it earn? The budget is per home per year; a blank line is nothing budgeted on it.</p>' +
       facts + '<div class="fc-budget">' + commaBoxes(F().operatingBudget(d, inputs, r)) + '</div>' +
       '<h3>Property tax and replacement reserve</h3><p class="note">Counted in the Division of Housing\u2019s \u201cOther expenses\u201d group above.</p>' +
-      F().fieldGridIds(d, ['dc-rep-reserve', 'dc-prop-tax', 'dc-tax-exempt']) +
+      F().fieldGridIds(d, ['dc-rep-reserve', 'dc-prop-tax', 'dc-tax-exempt', 'dc-ha-partner']) +
       '<details class="fc-more"><summary>Operating projection, year by year</summary>' + F().projectionTable(r) + '</details>' +
       (dohHtml ? '<details class="fc-more"><summary>15-year operating pro forma, DOH layout</summary>' + dohHtml + '</details>' : '') +
       '</section>';
@@ -303,7 +303,7 @@
       '<p class="fc-q">What pays for it? Credit pricing, the first mortgage\u2019s terms, soft sources and the deferred fee. A blank equity price uses the published average.</p>' +
       facts +
       '<h2>Credit price and the deferred fee</h2>' + F().fieldGridIds(d, ['dc-equity-price', 'dc-deferred-pct', 'dc-deferred-auto-balance', 'dc-deferred-repay-cap']) +
-      '<h2>First mortgage terms</h2>' + F().fieldGridIds(d, ['dc-dcr', 'dc-rate', 'dc-perm-spread', 'dc-term']) +
+      '<h2>First mortgage terms</h2>' + F().fieldGridIds(d, ['dc-dcr', 'dc-rate', 'dc-perm-kind', 'dc-te-rate', 'dc-perm-spread', 'dc-term']) +
       F().loanStackInputs(d).replace('<p class="note">The rate, amortization and coverage are under Assumptions.</p>', '<p class="note">The rate, amortization and coverage are under First mortgage terms above.</p>') +
       F().creditInputs(d) +
       '<h2>Exit and projection</h2>' + c.fieldGrid(d, 'exit') +
@@ -479,6 +479,18 @@
       else { o.state = 'misses'; o.value = 'Does not qualify'; o.fix = m.reason + '. Change the homes’ income bands (chapter 2) or the election (chapter 1).'; }
       add(o);
     }());
+    // 8+. The engine's own deal checks (DealEngine.dealChecks) that the seven above do not already cover, shown when
+    // they need a look or fail: the housing authority answer against the tax exemption and a DOH grant, an awarded
+    // 9% credit above the cap, sources or a first mortgage above the cost, and the rest (Codex, HA #3117).
+    var E = global.DealEngine, eng = null;
+    try { eng = E && E.dealChecks && r ? E.dealChecks(r) : null; } catch (e) { eng = null; }
+    var COVERED = { gap: 1, min_dcr: 1, cost_limit: 1, set_aside: 1, market_test: 1 };
+    var CH = { ha_partner: 'operations', ha_tax: 'operations', ha_doh_grant: 'funding', boost: 'costs', chfa_minimums: 'operations' };
+    ((eng && eng.items) || []).forEach(function (it) {
+      if (COVERED[it.id] || (it.status !== 'look' && it.status !== 'fail')) return;
+      add({ id: 'engine-' + it.id, name: it.label, target: 'Passes', source: it.citation || 'Deal Engine check', ch: CH[it.id] || 'funding',
+        state: 'misses', value: it.status === 'fail' ? 'Fails' : 'Needs a look', fix: it.detail || '' });
+    });
     return out;
   }
   function lc(t) { t = String(t); return /^[A-Z][a-z]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; }
@@ -508,7 +520,7 @@
     { id: 'price', label: 'Equity price', down: '$0.05 lower', up: '$0.05 higher', ch: 'funding' },
     { id: 'rate', label: 'First mortgage rate', down: '0.5 point lower', up: '0.5 point higher', ch: 'funding' }
   ];
-  function rerun(inputs, id, dir) {
+  function rerun(inputs, id, dir, r) {
     var f = Object.assign({}, inputs.fields), x = Object.assign({}, inputs, { fields: f, skipSchedules: true });
     if (id === 'cost') {
       var k = 1 + dir * 0.05, sc = function (v) { return v == null || !isFinite(Number(v)) ? v : Number(v) * k; };
@@ -522,8 +534,8 @@
       var pr = num(f['dc-equity-price']); if (pr == null) return null;
       f['dc-equity-price'] = String(Math.round((pr + dir * 0.05) * 100) / 100);
     } else {
-      var rt = num(f['dc-rate']); if (rt == null || rt + dir * 0.5 <= 0) return null;
-      f['dc-rate'] = String(Math.round((rt + dir * 0.5) * 100) / 100);
+      var rk = F().rateField(r), rt = num(f[rk]); if (rt == null || rt + dir * 0.5 <= 0) return null;
+      f[rk] = String(Math.round((rt + dir * 0.5) * 100) / 100);
     }
     return global.DealEngine.computeDeal(x).gap;
   }
@@ -533,7 +545,7 @@
     var r = c.r, rows = [];
     if (r.gap != null && global.DealEngine) CHANGES.forEach(function (ch) {
       [-1, 1].forEach(function (dir) {
-        var g = rerun(c.inputs, ch.id, dir);
+        var g = rerun(c.inputs, ch.id, dir, r);
         if (g != null) rows.push({ ch: ch, dir: dir, gap: g, delta: g - r.gap });
       });
     });
@@ -603,7 +615,7 @@
     if (id === 'homes') return r.units > 0 ? r.units + ' homes, ' + (r.annualRents != null ? money(r.annualRents) + ' scheduled rent a year' : 'rents not available') : 'No homes yet';
     if (id === 'costs') return r.tdc > 0 ? money(r.tdc) + ' total' + (r.units > 0 ? ', ' + money(r.tdc / r.units) + ' a home' : '') : 'No total yet';
     if (id === 'operations') return r.annualOpex != null ? money(r.annualOpex) + ' a year to run; net operating income ' + (r.noi != null ? money(r.noi) : 'not available') : 'No budget yet';
-    if (id === 'funding') return (pr != null ? '$' + pr.toFixed(2) + ' equity price' : 'Equity price not set') + ', ' + String(d.fields['dc-rate']) + '% loan rate, ' + (function (n) { return n === 1 ? '1 soft source' : n + ' soft sources'; }((c.inputs.tranches || []).filter(function (t) { return t.amount > 0; }).length));
+    if (id === 'funding') return (pr != null ? '$' + pr.toFixed(2) + ' equity price' : 'Equity price not set') + ', ' + String(f[F().rateField(r)]) + (F().rateField(r) === 'dc-te-rate' ? '% tax-exempt loan rate, ' : '% loan rate, ') + (function (n) { return n === 1 ? '1 soft source' : n + ' soft sources'; }((c.inputs.tranches || []).filter(function (t) { return t.amount > 0; }).length));
     return '';
   }
   function reviewTable(c, st) {
