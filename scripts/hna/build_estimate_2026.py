@@ -54,6 +54,8 @@ sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import fetch_chas as fc  # noqa: E402  (Table 7 layout)
 
 OUT = os.path.join(HNA, 'estimate-2026.json')
+OUT_TRACTS = os.path.join(HNA, 'estimate-2026-tracts.json')
+TRACT_HOUSING = os.path.join(ROOT, 'data', 'market', 'census2020-place-tract-housing-co.json')
 SDO_MUNI = os.path.join(HNA, 'source', 'sdo_muni_households.json')
 SDO_COUNTY = os.path.join(HNA, 'source', 'dola_household_county.csv')
 ACS = os.path.join(HNA, 'acs-reliability.json')
@@ -376,6 +378,17 @@ def main() -> int:
                 rec['flags'].append('no_sdo_town_estimate')
             places[geoid] = rec
 
+    # Tracts (for the market area tool): household growth from ACS 2020-2024 (centered
+    # on 2022) to 2026, blended by where each tract's 2020 homes sit. The share in an
+    # SDO-estimated town grows with that town (SDO July 2022 to July 2025, then the
+    # county's 2025-2026 forecast); the rest grows with its county (SDO 2022 to 2026).
+    # Renters are assumed to grow with households (each tract keeps its ACS renter
+    # share). The range is the one-year forecast miss for the town or county.
+    tract_doc = build_tracts(cty, towns, fe)
+    with open(sys.argv[sys.argv.index('--out-tracts') + 1] if '--out-tracts' in sys.argv else OUT_TRACTS, 'w', encoding='utf-8') as fh:
+        json.dump(tract_doc, fh, separators=(',', ':'), ensure_ascii=False)
+        fh.write('\n')
+
     doc = {
         'meta': {
             'label': f'{TARGET_YEAR} estimate',
@@ -409,6 +422,58 @@ def main() -> int:
         fh.write('\n')
     print(f'{len(places)} places, {len(counties)} counties; wrote {out_path}')
     return 0
+
+
+def build_tracts(cty: dict, towns: dict, fe: dict) -> dict:
+    th = load(TRACT_HOUSING)
+    tract_units = th['tract_housing_units']
+    town_growth = {}
+    for g, t in towns.items():
+        occ = t.get('occupiedhousingunits') or {}
+        pop = (t.get('householdpopulation') or {}).get('2025')
+        if occ.get(str(ACS_CENTER_YEAR)) and occ.get('2025'):
+            town_growth[g] = (occ['2025'] / occ[str(ACS_CENTER_YEAR)], pop)
+    in_town: dict[str, list] = {}
+    for g, p in th['places'].items():
+        if g not in town_growth:
+            continue
+        for t in p.get('tracts') or []:
+            in_town.setdefault(t['tract_geoid'], []).append((g, t['housing_units']))
+    out = {}
+    for tract, units in sorted(tract_units.items()):
+        cs = cty.get(tract[:5]) or {}
+        if not units or not cs.get(ACS_CENTER_YEAR) or not cs.get(2025) or not cs.get(TARGET_YEAR):
+            continue
+        step = cs[TARGET_YEAR] / cs[2025]
+        c_growth = cs[TARGET_YEAR] / cs[ACS_CENTER_YEAR]
+        c_rel = forecast_rel_error(fe, cs[TARGET_YEAR] * 2.4, 1)
+        f = rel2 = 0.0
+        left = 1.0
+        for g, u in in_town.get(tract, []):
+            share = min(u / units, left)
+            gr, pop = town_growth[g]
+            f += share * gr * step
+            rel2 += (share * forecast_rel_error(fe, pop, 1)) ** 2
+            left -= share
+        f += left * c_growth
+        rel2 += (left * c_rel) ** 2
+        rel = math.sqrt(rel2)
+        out[tract] = [round(f, 4), round(f * (1 - rel), 4), round(f * (1 + rel), 4)]
+    return {
+        'meta': {
+            'label': f'{TARGET_YEAR} estimate',
+            'what': 'Per census tract: [factor, low, high] to carry ACS 2020-2024 households (centered on 2022) '
+                    f'to {TARGET_YEAR}. Multiply a tract\'s ACS renter households by the factor.',
+            'method': 'Blended by where the tract\'s 2020 Census homes sit: the part in an SDO-estimated town grows with '
+                      'that town (SDO July 2022 to July 2025 households, then the county forecast to 2026); the rest '
+                      'with its county (SDO 2022 to 2026). Renters grow with households. Range: one-year forecast miss '
+                      '(data/hna/forecast-error.json, scaled to 90%).',
+            'inputs': ['data/hna/source/sdo_muni_households.json', 'data/hna/source/dola_household_county.csv',
+                       'data/market/census2020-place-tract-housing-co.json', 'data/hna/forecast-error.json'],
+            'tract_count': len(out),
+        },
+        'tracts': out,
+    }
 
 
 def _tier(row, start):

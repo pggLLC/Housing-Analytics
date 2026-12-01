@@ -6,6 +6,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EST = os.path.join(ROOT, 'data', 'hna', 'estimate-2026.json')
+EST_TRACTS = os.path.join(ROOT, 'data', 'hna', 'estimate-2026-tracts.json')
 PLACE_CHAS = os.path.join(ROOT, 'data', 'hna', 'place-chas.json')
 
 
@@ -68,6 +69,18 @@ def test_sourced_chas_figures_are_carried_unchanged():
 def test_file_is_fresh(tmp_path):
     """The committed file matches a rebuild from the committed inputs."""
     out = tmp_path / 'estimate-2026.json'
-    subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'hna', 'build_estimate_2026.py'), '--out', str(out)],
-                   check=True, capture_output=True)
+    out_t = tmp_path / 'estimate-2026-tracts.json'
+    subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'hna', 'build_estimate_2026.py'), '--out', str(out),
+                    '--out-tracts', str(out_t)], check=True, capture_output=True)
     assert json.loads(out.read_text()) == load(EST), 'rerun python3 scripts/hna/build_estimate_2026.py'
+    assert json.loads(out_t.read_text()) == load(EST_TRACTS), 'rerun python3 scripts/hna/build_estimate_2026.py'
+
+
+def test_tract_factors_hold_their_range_and_stay_plausible():
+    d = load(EST_TRACTS)
+    assert d['meta']['tract_count'] > 1400
+    for g, (f, lo, hi) in d['tracts'].items():
+        assert len(g) == 11 and g.startswith('08')
+        assert 0 < lo <= f <= hi, g
+        # Four years of household growth: a tract outside 0.8-1.5 means a broken input, not a fast town.
+        assert 0.8 < f < 1.5, (g, f)
