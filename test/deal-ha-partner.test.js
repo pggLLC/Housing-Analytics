@@ -62,7 +62,11 @@ test('DOH grant: only a controlling housing authority passes; an SLP or no partn
     assert.equal(c.status, want, a || 'blank');
     assert.equal(c.citation, 'QAP 3.B.9');
   }
-  assert.match(check(computeDeal(deal({ 'dc-ha-partner': 'gp' }, [DOH_GRANT])), 'ha_doh_grant').detail, /confirm with DOH/);
+  // A shared general partner passes but needs confirming with DOH, and says so; a sponsor does not.
+  const gp = computeDeal(deal({ 'dc-ha-partner': 'gp' }, [DOH_GRANT]));
+  assert.equal(gp.haPartner.grantNeedsConfirm, true);
+  assert.ok(check(gp, 'ha_doh_grant').detail, 'the shared-GP caveat is shown');
+  assert.equal(computeDeal(deal({ 'dc-ha-partner': 'sponsor' }, [DOH_GRANT])).haPartner.grantNeedsConfirm, false);
 });
 
 test('DOH grant check ignores loans, Prop 123 grants and non-state grants', () => {

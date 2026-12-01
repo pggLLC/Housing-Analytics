@@ -1839,6 +1839,8 @@
       ownershipInterest: haAnswer ? (haAnswer !== 'no' && haAnswer !== 'nonprofit') : null,
       // Who controls the owner, for DOH's grant test: a housing authority (GP or sponsor) or a nonprofit.
       controls: haAnswer ? (haAnswer === 'gp' || haAnswer === 'sponsor' || haAnswer === 'nonprofit') : null,
+      // A general partner shared with a for-profit is not settled by any published DOH rule: the grant needs confirming.
+      grantNeedsConfirm: haAnswer === 'gp',
       // Only the computed NOI uses the exemption; a hand-entered NOI already holds whatever tax it assumes.
       taxExemptPct: autoNoi && known(taxExemptPct) ? taxExemptPct : null,
       stateGrant: stateGrants.reduce(function (a, t) { return a + loanNumber(t.amount); }, 0)
@@ -2270,7 +2272,7 @@
         var grantLabel = 'DOH money as a grant fits the ownership';
         if (!ha.answer) add('ha_doh_grant', grantLabel, 'look', 'This deal has ' + money(ha.stateGrant) + ' of state gap money as a grant. DOH gives a grant only when a housing authority or nonprofit controls the owner; otherwise a 2% cash-flow loan.', 'QAP 3.B.9');
         else if (!ha.controls) add('ha_doh_grant', grantLabel, 'look', money(ha.stateGrant) + ' of state gap money is entered as a grant, but neither a housing authority nor a nonprofit controls the owner. DOH gives a for-profit Applicant a 2% cash-flow loan; a grant needs a housing authority or nonprofit that controls the owner.', 'QAP 3.B.9');
-        else add('ha_doh_grant', grantLabel, 'pass', ha.answer === 'gp' ? 'A shared general partner with a for-profit is not settled by any published rule; confirm with DOH.' : '', 'QAP 3.B.9');
+        else add('ha_doh_grant', grantLabel, 'pass', ha.grantNeedsConfirm ? 'A shared general partner with a for-profit is not settled by any published rule; confirm with DOH.' : '', 'QAP 3.B.9');
       }
     }
     add('market_test', 'Capture and penetration under the healthy lines', 'na', 'Run a market check for this place: capture is worked out there, not in the calculator.');
