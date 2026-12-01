@@ -126,12 +126,12 @@
     }).join('');
     // Map kit part 2: the finding is the title, and a size key says what the dot sizes mean.
     var big = shown.filter(function (r) { return r.short60 != null; }).sort(function (a, b) { return b.short60 - a.short60; });
-    var finding = big.length ? big[0].name + ' has the most renters short at 60% AMI (' + num(big[0].short60) + ')' + (big[1] ? ', then ' + big[1].name + ' (' + num(big[1].short60) + ')' : '') : 'Where the places are';
+    var finding = big.length ? big[0].name + ' has the most renters short at or below 60% AMI (' + num(big[0].short60) + ')' + (big[1] ? ', then ' + big[1].name + ' (' + num(big[1].short60) + ')' : '') : 'Where the places are';
     var keyVals = [max, max / 4, max / 16].map(function (v) { return Math.max(1, Math.round(v / (v > 1000 ? 100 : 10)) * (v > 1000 ? 100 : 10)); });
     var sizeKey = '<li class="mk-size"><svg width="96" height="40" viewBox="0 0 96 40" aria-hidden="true">' + keyVals.map(function (v, i) {
       var r = 3 + 13 * Math.sqrt(v / max) * 0.62, cx = [18, 52, 80][i]; return '<circle cx="' + cx + '" cy="' + (36 - r) + '" r="' + r.toFixed(1) + '" fill="none" stroke="var(--ink)" stroke-width="1.2"/>';
     }).join('') + '</svg><span>' + keyVals.map(num).join(', ') + ' renters short</span></li>';
-    return '<figure class="pres-map finder-map"><figcaption><span class="cc-kicker">Where the places are</span><strong>' + esc(finding) + '</strong><span class="note">' + num(shown.length) + ' places as filtered. Bigger dots have more renters short at 60% AMI. Numbers mark the first eight in the list below, sorted by ' + esc(sortedBy.toLowerCase()) + '.</span></figcaption>' +
+    return '<figure class="pres-map finder-map"><figcaption><span class="cc-kicker">Where the places are</span><strong>' + esc(finding) + '</strong><span class="note">' + num(shown.length) + ' places as filtered. Bigger dots have more renters short at or below 60% AMI. That count never falls below the gap at 30% AMI, so where it matches the 30% count, the whole gap is at the lowest incomes. Numbers mark the first eight in the list below, sorted by ' + esc(sortedBy.toLowerCase()) + '.</span></figcaption>' +
       '<div class="pm-frame"><svg viewBox="0 0 ' + MAP_W + ' ' + MAP_H + '"' + zoomAttr + ' role="group" aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(finding, 'Census ACS, HUD')) + '">' +
       '<g fill="var(--map-empty)" stroke="var(--card)" stroke-width="1.5">' + outline + '</g>' + dots + nums + (metro ? K.metroBox() : '') + K.cities() + '</svg></div>' +
       '<ul class="mk-legend"><li><i style="background:var(--c-blue)"></i>Basis boost (QCT or DDA)</li><li><i style="background:var(--c-green)"></i>No boost</li><li><i style="background:none;border:2px solid var(--muted)"></i>Thin survey data</li>' + sizeKey + '</ul>' +

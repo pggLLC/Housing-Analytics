@@ -15,7 +15,7 @@
   var RENT_BEDROOMS = { studio: 'efficiency', '1br': '1BR', '2br': '2BR', '3br': '3BR', '4br': '4BR' };
   var CONSTANTS = { rentBurdenPct: 0.30, rentStressPct: 0.10, vacStressPp: 0.05, opexStressPct: 0.10, combinedRentPct: 0.05, combinedVacPp: 0.03, combinedOpexPct: 0.05 };
   var CREDIT_RATES = { '9': 0.09, '4': 0.04 };
-  var FALLBACK_EQUITY = { credit_9pct: 0.82, credit_4pct: 0.83 };
+  var FALLBACK_EQUITY = { credit_9pct: 0.82, credit_4pct: 0.81 };
 
   // Every cost line on the live page: the Colorado Division of Housing's nine groups and line names, ids, the
   // starting basis choice and the lines never in basis (DealCostBasis.GROUPS, LINE_TEMPLATE, NEVER_IN_BASIS).
@@ -59,8 +59,16 @@
     { id: 'dc-prop-tax', label: 'Property tax ($ per home per year)', value: '900', step: '10' },
     { id: 'dc-tax-exempt', label: 'Property tax exemption', options: [['0', 'None (0%)'], ['50', 'Partial (50%), nonprofit'], ['100', 'Full (100%), housing authority']], value: '0',
       note: 'Housing authority ownership or a nonprofit partnership may qualify for a property tax exemption. Confirm it with the county assessor.' },
-    { id: 'dc-dcr', label: 'Debt coverage ratio required', value: '1.20', step: '0.01' },
+    // The live page's housing authority question (HA deal checks): it changes no figure; the checks flag a mismatch.
+    { id: 'dc-ha-partner', label: 'Housing authority partner?', options: [['', 'Not answered yet'], ['no', 'No housing authority partner'], ['nonprofit', 'No, but a nonprofit controls the owner'],
+      ['slp', 'Yes, special limited partner (no control)'], ['slp_nonprofit', 'Yes, special limited partner, and a nonprofit controls the owner'], ['gp', 'Yes, general partner or managing member with control'], ['sponsor', 'Yes, the housing authority is the sponsor']], value: '',
+      note: 'Any housing authority ownership interest, even 0.01%, can exempt the low-income share from property tax (C.R.S. 29-4-227(1)(b)). DOH gap money is a grant only when a housing authority or nonprofit controls the owner; otherwise a 2% cash-flow loan (QAP 3.B.9). Nothing here changes a figure.' },
+    { id: 'dc-dcr', label: 'Debt coverage ratio required', value: '1.15', step: '0.01' },
     { id: 'dc-rate', label: 'Permanent loan rate (%)', value: '6.5', step: '0.05' },
+    // The live page's permanent loan type: 4% deals can keep tax-exempt bonds as the permanent loan, at a quoted rate.
+    { id: 'dc-perm-kind', label: 'Permanent loan', options: [['taxable', 'Taxable, at the rate above'], ['tax_exempt', 'Tax-exempt bonds (4% deals)']], value: 'taxable' },
+    { id: 'dc-te-rate', label: 'Tax-exempt permanent rate (%)', value: '', step: '0.01', min: '3', max: '12', placeholder: 'enter a quote',
+      note: 'No default rate: enter your lender\u2019s or issuer\u2019s quote. Keeping bonds outstanding uses Colorado\u2019s private activity bond cap, which this does not check.' },
     // The live page's spread box in its perm-rate hint (calculator move piece C). Blank uses the published assumption.
     { id: 'dc-perm-spread', label: 'Spread over the 10-year Treasury (points)', value: '', step: '0.05', min: '0', max: '5', placeholder: 'COHO assumption',
       note: 'For the rate hint under Most-likely case: the latest 10-year Treasury plus this spread. Blank uses COHO\u2019s screening assumption. The loan rate changes only when you choose the hinted rate there.' },
@@ -97,7 +105,7 @@
       note: 'Cuts rent only on homes at 30% to 50% AMI, after vacancy; other homes and other income are unchanged.' },
     { id: 'dc-stress-leaseup', group: 'stress', label: 'Lease-up to full occupancy', value: '12', min: '6', max: '36', step: '3', fmt: function (v) { return v.toFixed(0) + ' months'; },
       note: 'Occupancy rises in a straight line from empty to full over these months.' },
-    { id: 'dc-stress-dscr-floor', group: 'stress', label: 'Lender\u2019s coverage floor', value: '1.15', min: '1.10', max: '1.40', step: '0.05', fmt: function (v) { return v.toFixed(2) + 'x'; },
+    { id: 'dc-stress-dscr-floor', group: 'stress', label: 'Lender\u2019s coverage floor', value: '1.15', min: '1.15', max: '1.40', step: '0.05', fmt: function (v) { return v.toFixed(2) + 'x'; },
       note: 'CHFA\u2019s minimum is 1.15x, as in the coverage check below. Other lenders may set a higher floor.' }
   ];
 
@@ -152,7 +160,7 @@
     { id: 'dc-after-taxes', group: 'ls-exit', label: 'Exit taxes for the minimum price ($)', value: '', step: '1000', min: '0', placeholder: 'not entered', note: 'The investor\u2019s taxes on the sale.' },
     { id: 'dc-after-refi-rate', group: 'ls-exit', label: 'Refinance rate (%)', value: '', step: '0.05', min: '0', max: '15', placeholder: 'not entered' },
     { id: 'dc-after-refi-term', group: 'ls-exit', label: 'Refinance amortization (years)', value: '35', step: '1', min: '5', max: '40' },
-    { id: 'dc-after-refi-dcr', group: 'ls-exit', label: 'Refinance coverage (x)', value: '1.20', step: '0.05', min: '1', max: '2' },
+    { id: 'dc-after-refi-dcr', group: 'ls-exit', label: 'Refinance coverage (x)', value: '1.15', step: '0.05', min: '1', max: '2' },
     { id: 'dc-after-refi-cost', group: 'ls-exit', label: 'Refinance costs (% of loan)', value: '2', step: '0.25', min: '0', max: '10' },
     { id: 'dc-after-land-pct', group: 'ls-exit', label: 'Land share of the price (%)', value: '10', step: '1', min: '0', max: '60', note: 'Land earns no acquisition credit.' },
     { id: 'dc-after-rehab-per-home', group: 'ls-exit', label: 'Rehabilitation per home ($)', value: '', step: '1000', min: '0', max: '400000', placeholder: 'not entered', note: 'For a resyndication.' },
@@ -307,7 +315,7 @@
     'dc-exit-hold': ['tool'], 'dc-exit-cap': ['tool'], 'pf-rent-growth': ['tool', 'pro_forma_rent_growth'], 'pf-exp-growth': ['tool', 'pro_forma_expense_growth'], 'pf-years': ['tool'],
     'dc-wf-lp-equity': ['agreement'], 'dc-wf-pref': ['agreement'], 'dc-wf-gp-residual': ['agreement'], 'dc-wf-catchup': ['agreement'], 'dc-wf-lp-ops-share': ['agreement'], 'dc-wf-exit': ['agreement'], 'dc-wf-buyout': ['agreement'],
     'dc-stress-equity-price': ['tool'], 'dc-stress-tdc-overrun': ['tool'], 'dc-stress-rent-low': ['tool'], 'dc-stress-leaseup': ['tool'], 'dc-stress-dscr-floor': ['tool', 'min_debt_coverage'],
-    'dc-senior-mode': ['lender'], 'dc-senior-amount': ['lender'], 'dc-senior-type': ['lender'], 'dc-senior-maturity': ['lender'], 'dc-senior-io-years': ['lender'], 'dc-senior-priority': ['lender'], 'dc-senior-cfpay': ['lender'],
+    'dc-perm-kind': ['lender'], 'dc-te-rate': ['lender'], 'dc-senior-mode': ['lender'], 'dc-senior-amount': ['lender'], 'dc-senior-type': ['lender'], 'dc-senior-maturity': ['lender'], 'dc-senior-io-years': ['lender'], 'dc-senior-priority': ['lender'], 'dc-senior-cfpay': ['lender'],
     'dc-bridge-ds': ['lender'], 'dc-bridge-years': ['lender'], 'dc-asset-mgmt-fee': ['agreement'], 'dc-asset-mgmt-growth': ['agreement'],
     'dc-constr-loan': ['lender'], 'dc-constr-rate': ['lender'], 'dc-constr-months': ['lender'], 'dc-constr-draw': ['lender'],
     'dc-fed-payin-closing': ['agreement'], 'dc-fed-payin-completion': ['agreement'], 'dc-fed-payin-stabilization': ['agreement'],
@@ -435,8 +443,11 @@
 
   function equityDefault(creditType, equityDoc) {
     var nat = equityDoc && equityDoc.pricing && equityDoc.pricing.national_avg;
+    var co = equityDoc && equityDoc.pricing && equityDoc.pricing.by_state && equityDoc.pricing.by_state.CO;
     var nine = nat && typeof nat.credit_9pct === 'number' ? nat.credit_9pct : null;
-    var four = nat && typeof nat.credit_4pct === 'number' ? nat.credit_4pct : null;
+    // 4% deals start at Novogradac's Colorado median (all credit types) when published, else the national 4% (paul, deal math deep dive 2).
+    var four = co && typeof co.median_all_credits === 'number' && co.median_all_credits > 0 ? co.median_all_credits
+      : nat && typeof nat.credit_4pct === 'number' ? nat.credit_4pct : null;
     var d = nine && four ? { credit_9pct: nine, credit_4pct: four } : FALLBACK_EQUITY;
     return creditType === '4' ? d.credit_4pct : d.credit_9pct;
   }
@@ -987,15 +998,17 @@
     return '<details class="fin-step" id="' + id + '"' + (id === openStep ? ' open' : '') + '><summary><span class="fs-t">' + esc(title) + '</span>' + (sub ? '<span class="fs-s">' + esc(sub) + '</span>' : '') + '</summary><div class="fs-body">' + body + '</div></details>';
   }
 
+  // The rate the permanent loan is sized at: the tax-exempt quote when the engine applied it (4% deals), else the taxable rate.
+  function rateField(r) { return r && r.permLoan && r.permLoan.applied ? 'dc-te-rate' : 'dc-rate'; }
   function rateGrid(inputs, r) {
-    var baseRate = Number(inputs.fields['dc-rate']), basePrice = Number(inputs.fields['dc-equity-price']);
+    var rk = rateField(r), baseRate = Number(inputs.fields[rk]), basePrice = Number(inputs.fields['dc-equity-price']);
     var h = '<section class="fin-section" aria-labelledby="fin-grid"><h2 id="fin-grid">Interest rate and equity price</h2>';
     if (!isFinite(baseRate) || !isFinite(basePrice) || r.gap == null) return h + '<p class="note">Unavailable \u2014 ' + esc(unavailable(r, 'gap')) + '</p></section>';
     var rates = RATE_STEPS.map(function (x) { return Math.round((baseRate + x) * 100) / 100; }).filter(function (x) { return x > 0; });
     var prices = PRICE_STEPS.map(function (x) { return Math.round((basePrice + x) * 100) / 100; }).filter(function (x) { return x > 0; });
     var cells = rates.map(function (rt) {
       return prices.map(function (pr) {
-        var f = Object.assign({}, inputs.fields); f['dc-rate'] = String(rt); f['dc-equity-price'] = String(pr);
+        var f = Object.assign({}, inputs.fields); f[rk] = String(rt); f['dc-equity-price'] = String(pr);
         var x = global.DealEngine.computeDeal(Object.assign({}, inputs, { fields: f, skipSchedules: true }));
         return { rate: rt, price: pr, gap: x.gap, mortgage: x.mortgage };
       });
@@ -1003,7 +1016,7 @@
     var all = [].concat.apply([], cells).map(function (c) { return c.gap; }).filter(function (g) { return g != null && g > 0; });
     var top = all.length ? Math.max.apply(null, all) : 0;
     var shade = function (g) { return g == null ? '' : g <= 0 ? ' class="covered"' : ' style="--g:' + (top > 0 ? (0.12 + 0.6 * g / top).toFixed(2) : 0) + '"'; };
-    return h + '<p>The funding gap as the permanent loan rate and the equity price move. The loan is re-sized at each rate; the middle cell is the run above.</p>' +
+    return h + '<p>The funding gap as the permanent loan rate and the equity price move. The loan is re-sized at each rate; the middle cell is the run above.' + (rk === 'dc-te-rate' ? ' Rates here are the tax-exempt permanent rate, since the loan is sized on it.' : '') + '</p>' +
       '<div class="table-scroll" role="region" aria-label="Funding gap by interest rate and equity price" tabindex="0"><table class="rate-grid"><caption>Funding gap. Rows: permanent loan rate. Columns: equity price per credit dollar.</caption><thead><tr><th scope="col">Rate</th>' +
       prices.map(function (pr) { return '<th scope="col" class="num">$' + pr.toFixed(2) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       cells.map(function (row) {
@@ -1033,9 +1046,14 @@
         (own ? 'The spread is the one you entered under Loans, credits and terms.' : 'The spread is a COHO screening assumption with no published source: use your lender’s quote, or enter your own spread under Loans, credits and terms.');
     var useRate = hint && isFinite(rate) && Math.abs(rate - hintRate) >= 0.005
       ? ' <button type="button" class="link-button" data-action="use-rate" data-rate="' + hintRate.toFixed(2) + '">Use ' + hintRate.toFixed(2) + '%</button>' : '';
+    // A 4% deal on a tax-exempt loan is sized on that quote, so the summary shows it; the Treasury hint is for the taxable rate.
+    var te = rateField(r) === 'dc-te-rate';
+    var rateRow = te
+      ? ['Tax-exempt permanent loan rate', esc(d.fields['dc-te-rate']) + '%', 'Your tax-exempt lender quote, entered under Loans, credits and terms. The loan is sized on it; the 10-year Treasury hint applies only to a taxable loan.']
+      : ['Permanent loan rate', esc(d.fields['dc-rate']) + '%', rateSource, useRate];
     var rows = [
       ['Equity price', '$' + price.toFixed(2) + ' per credit dollar', priceSource],
-      ['Permanent loan rate', esc(d.fields['dc-rate']) + '%', rateSource, useRate],
+      rateRow,
       ['Coverage the loan is sized to', ratio(r.dcr) || '—', 'Entered under Assumptions. CHFA’s floor is 1.15x.'],
       inputs.resolvedDealMix.available ? ['Rent limits', 'CHFA ' + data.chfa.meta.fiscal_year, 'CHFA rent table effective ' + data.chfa.meta.effective_date + ', applied to the saved rent schedule']
         : ['Rent limits', esc((RENT_REGIMES.filter(function (o) { return o[0] === inputs.regime; })[0] || ['', inputs.regime])[1]), 'Chosen under Homes and rents'],
@@ -1193,7 +1211,7 @@
       : 'Renters counted in ' + areaLabel + '. No site’s market area is saved, so this is the biggest assumption here.' +
         (m.widened ? ' ' + m.widened.label.charAt(0).toUpperCase() + m.widened.label.slice(1) + ' hold too few renters who qualify for these homes, so the count widens to the county.' : '');
     var choice = m.areas.length > 1 ? '<label class="field capture-area"><span>Count renters in</span><select name="capture-area">' + m.areas.map(function (a) {
-      return '<option value="' + esc(a.key) + '"' + (a.key === m.area.key ? ' selected' : '') + '>' + esc(a.label.charAt(0).toUpperCase() + a.label.slice(1)) + '</option>';
+      return '<option value="' + esc(a.key) + '"' + (a.key === m.area.key ? ' selected' : '') + '>' + esc((a.choice || a.label).charAt(0).toUpperCase() + (a.choice || a.label).slice(1)) + '</option>';
     }).join('') + '</select></label>' : '';
     var rows = m.check.rows.map(function (x) {
       return '<tr' + (x.level === 'good' ? '' : ' class="capture-weak"') + '><th scope="row">' + x.band + '%</th><td class="num">' + esc(String(x.homes)) + '</td><td class="num">' + esc(Math.round(x.renters).toLocaleString('en-US')) + '</td><td class="num">' +
@@ -1555,5 +1573,5 @@
     Shell.render();
   });
 
-  global.LabFinancials = { carryNote: carryNote, FIELDS: FIELDS, TRANCHE_KEYS: TRANCHE_KEYS, setAsideStatus: setAsideStatus, SET_ASIDE_HELP: SET_ASIDE_HELP, boostTag: boostTag, basisSection: basisSection, LS_INPUTS: LS_INPUTS, fieldGrid: function (d, g) { return fieldGrid(d, g); }, SOFT_REFERENCE: SOFT_REFERENCE, AMOUNT_SOURCE: AMOUNT_SOURCE, IMPACT_FEE_NOTE: IMPACT_FEE_NOTE, programReference: programReference, _data: data, LOAN_INPUTS: LOAN_INPUTS, SOFT_PROGRAMS: SOFT_PROGRAMS, FEDERAL_FUND_DEFAULTS: FEDERAL_FUND_DEFAULTS, seedTranche: seedTranche, addedTranche: addedTranche, readDraft: readDraft, WF_INPUTS: WF_INPUTS, STRESS_INPUTS: STRESS_INPUTS, RATE_STEPS: RATE_STEPS, PRICE_STEPS: PRICE_STEPS, buildInputs: buildInputs, inputsFor: inputsFor, currentSchedule: currentSchedule, emptyDraft: emptyDraft, draftFor: draftFor, equityDefault: equityDefault, INPUTS: INPUTS, exitSummary: exitSummary, costIds: costIds, lineBasis: lineBasis, costGroupsHtml: costGroupsHtml, fieldGridIds: fieldGridIds, resultCards: resultCards, mostLikely: mostLikely, rateGrid: rateGrid, loanTable: loanTable, stressSliders: stressSliders, waterfallSection: waterfallSection, combinedLabel: combinedLabel, creditInputs: creditInputs, loanStackInputs: loanStackInputs, operatingBudget: function (d, inputs, r) { return operatingBudget(d, inputs, r); }, projectionTable: projectionTable, BASIS_CHOICES: BASIS_CHOICES, money: money, pct: pct, ratio: ratio, programLabel: programLabel, CONSTANTS: CONSTANTS, CREDIT_RATES: CREDIT_RATES, SOURCE_TAGS: SOURCE_TAGS, sourceTag: sourceTag, CREDIT_INPUTS: CREDIT_INPUTS, RENT_CAP_INPUTS: RENT_CAP_INPUTS, rentCapInputs: rentCapInputs, homesByBand: homesByBand, captureSection: captureSection, captureMarket: captureMarket, bedroomsOffered: bedroomsOffered, bedroomsByBand: bedroomsByBand, CHECKBOX_IDS: CHECKBOX_IDS, NOI_INPUTS: NOI_INPUTS, CONST_INPUTS: CONST_INPUTS, constantsFrom: constantsFrom, stressTable: stressTable, rentLimitsFixed: rentLimitsFixed, creditChecks: creditChecks, sourcesUses: sourcesUses, sourcesUsesRows: sourcesUsesRows, unavailable: unavailable };
+  global.LabFinancials = { carryNote: carryNote, FIELDS: FIELDS, TRANCHE_KEYS: TRANCHE_KEYS, setAsideStatus: setAsideStatus, SET_ASIDE_HELP: SET_ASIDE_HELP, boostTag: boostTag, basisSection: basisSection, LS_INPUTS: LS_INPUTS, fieldGrid: function (d, g) { return fieldGrid(d, g); }, SOFT_REFERENCE: SOFT_REFERENCE, AMOUNT_SOURCE: AMOUNT_SOURCE, IMPACT_FEE_NOTE: IMPACT_FEE_NOTE, programReference: programReference, _data: data, LOAN_INPUTS: LOAN_INPUTS, SOFT_PROGRAMS: SOFT_PROGRAMS, FEDERAL_FUND_DEFAULTS: FEDERAL_FUND_DEFAULTS, seedTranche: seedTranche, addedTranche: addedTranche, readDraft: readDraft, WF_INPUTS: WF_INPUTS, STRESS_INPUTS: STRESS_INPUTS, RATE_STEPS: RATE_STEPS, PRICE_STEPS: PRICE_STEPS, buildInputs: buildInputs, inputsFor: inputsFor, currentSchedule: currentSchedule, emptyDraft: emptyDraft, draftFor: draftFor, equityDefault: equityDefault, INPUTS: INPUTS, exitSummary: exitSummary, costIds: costIds, lineBasis: lineBasis, costGroupsHtml: costGroupsHtml, fieldGridIds: fieldGridIds, resultCards: resultCards, mostLikely: mostLikely, rateGrid: rateGrid, rateField: rateField, loanTable: loanTable, stressSliders: stressSliders, waterfallSection: waterfallSection, combinedLabel: combinedLabel, creditInputs: creditInputs, loanStackInputs: loanStackInputs, operatingBudget: function (d, inputs, r) { return operatingBudget(d, inputs, r); }, projectionTable: projectionTable, BASIS_CHOICES: BASIS_CHOICES, money: money, pct: pct, ratio: ratio, programLabel: programLabel, CONSTANTS: CONSTANTS, CREDIT_RATES: CREDIT_RATES, SOURCE_TAGS: SOURCE_TAGS, sourceTag: sourceTag, CREDIT_INPUTS: CREDIT_INPUTS, RENT_CAP_INPUTS: RENT_CAP_INPUTS, rentCapInputs: rentCapInputs, homesByBand: homesByBand, captureSection: captureSection, captureMarket: captureMarket, bedroomsOffered: bedroomsOffered, bedroomsByBand: bedroomsByBand, CHECKBOX_IDS: CHECKBOX_IDS, NOI_INPUTS: NOI_INPUTS, CONST_INPUTS: CONST_INPUTS, constantsFrom: constantsFrom, stressTable: stressTable, rentLimitsFixed: rentLimitsFixed, creditChecks: creditChecks, sourcesUses: sourcesUses, sourcesUsesRows: sourcesUsesRows, unavailable: unavailable };
 })(window);

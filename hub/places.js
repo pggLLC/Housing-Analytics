@@ -256,9 +256,45 @@
   // occupied rental at a band's rent as supply, so a band can show more homes than renters while every one of
   // those homes is rented, often by lower-income renters paying too much (paul 11-15, Fruita check). This line
   // says who is in them. Missing stays missing: no record, no line.
-  function whoRents(f, d, name) {
+  function aaRec(f, d) {
     var aa = d && d.aa, fips = f.rec && f.rec.fips ? String(f.rec.fips) : null;
-    var rec = aa && fips ? (fips.length === 5 ? (aa.counties || {})[fips] : (aa.places || {})[fips]) : null;
+    return aa && fips ? (fips.length === 5 ? (aa.counties || {})[fips] : (aa.places || {})[fips]) : null;
+  }
+  // paul, 1 Dec ("still seem to show more homes than renters ... doesn't say how this is known or how many"): a row
+  // with more homes than renters says, on the row, who HUD counts in homes at that rent. HUD groups rents as up to
+  // 30%, 30-50%, 50-80% and over 80% AMI, so each chart band reads the HUD group it sits in; the first row in a group
+  // carries the count and later rows in the same group point to it. A band that straddles HUD's groups, or a place
+  // with no complete HUD record, keeps the plain note. Missing stays missing.
+  var HUD_RENT = [
+    { key: 'le30', lo: 0, hi: 30, label: 'up to 30% AMI', inLabel: 'at or below 30% AMI', below: [], above: ['30to50', '50to80', '80to100', 'over100'], aboveLabel: 'above 30% AMI' },
+    { key: '30to50', lo: 30, hi: 50, label: '30\u201350% AMI', inLabel: 'at 30\u201350% AMI', below: ['le30'], above: ['50to80', '80to100', 'over100'], belowLabel: 'at or below 30% AMI', aboveLabel: 'above 50% AMI' },
+    { key: '50to80', lo: 50, hi: 80, label: '50\u201380% AMI', inLabel: 'at 50\u201380% AMI', below: ['le30', '30to50'], above: ['80to100', 'over100'], belowLabel: 'at or below 50% AMI', aboveLabel: 'above 80% AMI' },
+    { key: 'over80', lo: 80, hi: Infinity, label: 'over 80% AMI', inLabel: 'above 80% AMI', below: ['le30', '30to50', '50to80'], above: [], belowLabel: 'at or below 80% AMI' }
+  ];
+  function hudRentGroup(rec, from, band) {
+    var lo = from == null ? 0 : Number(from), hi = Number(band);
+    var g = HUD_RENT.filter(function (x) { return lo >= x.lo && hi <= x.hi; })[0];
+    var t = g && rec && rec.homes_by_rent && rec.homes_by_rent[g.key], by = t && t.rented_by;
+    var ok = function (v) { return typeof v === 'number' && isFinite(v) && v >= 0; };
+    if (!by || !['le30', '30to50', '50to80', '80to100', 'over100'].every(function (k) { return ok(by[k]); }) || !ok(t.vacant_for_rent)) return null;
+    var sum = function (ks) { return ks.reduce(function (s, k) { return s + by[k]; }, 0); };
+    var all = sum(['le30', '30to50', '50to80', '80to100', 'over100']) + t.vacant_for_rent;
+    return { g: g, total: all, below: sum(g.below), above: sum(g.above), vacant: t.vacant_for_rent };
+  }
+  function surplusNote(h, pointTo, name) {
+    if (!h) return 'Homes at this price, not spare homes: renters at other incomes rent them';
+    // HUD's count finds no rentals at this rent (small places, rounded counts): say so instead of inventing who rents.
+    if (!h.total) return 'Not spare homes. HUD counts no rentals priced for ' + h.g.label + ' in ' + (name || 'this place') + '. The two counts cover different years and HUD rounds small counts, so they can differ.';
+    if (pointTo) return 'Not spare homes: HUD\u2019s count for rents priced for ' + h.g.label + ' is on the ' + pointTo + ' row above';
+    var who = [], mid = h.total - h.above - h.below - h.vacant;
+    if (h.above) who.push(num(h.above) + ' rented by households ' + h.g.aboveLabel);
+    if (h.below) who.push(num(h.below) + ' by households ' + h.g.belowLabel + ', who likely pay more than 30% of income');
+    if (mid) who.push(num(mid) + ' by households ' + h.g.inLabel);
+    return 'Not spare homes. HUD counts ' + num(h.total) + ' rentals priced for ' + h.g.label + ' in ' + (name || 'this place') +
+      (who.length ? ': ' + who.join('; ') : '') + (h.vacant ? '; ' + num(h.vacant) + ' vacant for rent' : '; none vacant for rent') + '.';
+  }
+  function whoRents(f, d, name) {
+    var aa = d && d.aa, rec = aaRec(f, d);
     var byRent = rec && rec.homes_by_rent, t = byRent && byRent['50to80'];
     if (!t || !t.rented_by) return '';
     var by = t.rented_by, ok = function (v) { return typeof v === 'number' && isFinite(v) && v >= 0; };
@@ -284,6 +320,7 @@
     var cRec = f.rec && d && d.gapCounty && d.gapCounty.counties.filter(function (c) { return c.fips === f.rec.containing_county_fips; })[0];
     var county = cRec && cRec.fips !== f.rec.fips ? { name: cRec.county_name, households: cRec.households_le_ami_pct['30'], homes: cRec.units_priced_affordable_le_ami_pct['30'] } : null;
     var rows = bandsOwn(f.bands);
+    var aRec = aaRec(f, d), seen = {}, hudSrc = d && d.aa ? srcLine([['HUD CHAS' + (d.aa.meta && d.aa.meta.vintage ? ' ' + String(d.aa.meta.vintage).replace('-', '\u2013') : '') + ', Table 15C', SRC.chas]]) : '';
     var max = Math.max.apply(null, rows.map(function (b) { return Math.max(b.households || 0, b.homes || 0); })) || 1;
     var name = f.rec && f.rec.place_name ? f.rec.place_name.replace(/ (town|city|CDP)$/, '') : null;
     var label = function (b) { return b.from == null ? 'Up to ' + b.band + '% AMI' : b.from + '\u2013' + b.band + '% AMI'; };
@@ -309,7 +346,11 @@
       '<div class="gap-rows">' + rows.map(function (b) {
         return '<div class="gap-row"><p class="gap-band">' + esc(label(b)) + '<span class="note">Rent ' + esc(b.fromRent == null ? 'up to ' + money(b.rent) : money(b.fromRent + 1) + '\u2013' + money(b.rent)) + '</span>' +
           '<span class="note gap-cum">At or below: ' + esc(num(b.cumHouseholds)) + (b.cumHouseholds === 1 ? ' renter, ' : ' renters, ') + esc(num(b.cumHomes)) + (b.cumHomes === 1 ? ' home' : ' homes') + '</span>' +
-          (b.households != null && b.homes != null && b.homes > b.households ? '<span class="note gap-surplus">Homes at this price, not spare homes: renters at other incomes rent them</span>' : '') + '</p>' +
+          (b.households != null && b.homes != null && b.homes > b.households ? (function () {
+            var h = hudRentGroup(aRec, b.from, b.band), first = h ? seen[h.g.key] : null;
+            if (h && !first) seen[h.g.key] = label(b);
+            return '<span class="note gap-surplus">' + esc(surplusNote(h, first, name)) + (h && !first ? ' ' + hudSrc : '') + '</span>';
+          })() : '') + '</p>' +
           '<div class="gap-bars">' + bar('households', b.households, 'Renter households', b) + bar('homes', b.homes, 'Homes priced for the band', b) + '</div></div>';
       }).join('') + '</div><p class="metric-source">' + srcLine([['Census ACS 2020\u20132024', SRC.acsGap], ['HUD FY2026 income limits', SRC.hudIl]]) + '</p>' + whoRents(f, d, name) + '</figure>';
   }

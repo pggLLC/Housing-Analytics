@@ -77,7 +77,7 @@
     var cm = d.countyChas.meta || {}, gm = d.amiGapPlace.meta || {}, pm = d.placeChas.meta || {};
     return head + '<p>' + esc(names.join(' + ') + ' combines ' + picked.length + ' jurisdictions. Aggregated values are screening estimates from summed CHAS and AMI-gap inputs; panels that cannot be safely aggregated are marked unavailable.') + '</p>' +
       cards + quality + bands + gapHtml + notAdded +
-      '<p class="source-line"><span>Source</span> <a href="' + CHAS_URL + '">HUD CHAS ' + esc(cm.vintage || '') + '</a>' + (pm.generated_at ? ', towns apportioned from tracts ' + esc(String(pm.generated_at).slice(0, 10)) : '') +
+      '<p class="source-line"><span>Source</span> <a href="' + CHAS_URL + '">HUD CHAS ' + esc(cm.vintage || '') + '</a>' + (pm.generated_at ? ', town figures from HUD’s place table (apportioned from tracts only where HUD publishes no place row) ' + esc(String(pm.generated_at).slice(0, 10)) : '') +
       '; <a href="' + ACS_URL + '">Census ACS 5-year ' + esc(gm.acs_year || '') + '</a> against HUD ' + esc(gm.hud_income_limits_year || '') + ' income limits, built ' + esc(String(gm.generated_at || '').slice(0, 10)) + '</p></section>';
   }
 
