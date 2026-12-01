@@ -191,7 +191,7 @@
     }
     floorBox(active);
     // With no county yet, each result would repeat the same "Pick a county first" reason. Say it once, under the
-    // results, and leave each result blank (simplicity check, 1 Dec 2026). The reasons come back as soon as a county is set.
+    // results, and leave each result blank (simplicity check, 2026-12-01). The reasons come back as soon as a county is set.
     var countySel = $('dc-county-select'), noCounty = !!(countySel && !countySel.value);
     var ask = $('dq-need-county');
     if (ask) put(ask, 'hidden', !noCounty);
