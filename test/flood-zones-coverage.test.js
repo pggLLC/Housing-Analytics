@@ -62,6 +62,17 @@ const thin = tc.filter(([w, s, e, n, c]) => {
   return have < (c >= 20 ? Math.floor(0.98 * c) : c);
 }).map(([w, s, e, n, c]) => `[${w}, ${s}, ${e}, ${n}] FEMA ${c}`);
 ok(!thin.length, `fetched boxes the file has lost polygons from: ${thin.join('; ')}`);
+// By name, not just by count: every polygon FEMA returned for every box is in the file. meta.objectids gives
+// each feature's FEMA OBJECTID in feature order, so a feature removed without its id leaves the lists out of
+// step, and one removed with its id is missing from its box.
+const ids = m.objectids || [];
+ok(ids.length === doc.features.length, `${ids.length} OBJECTIDs for ${doc.features.length} features`);
+const have = new Set(ids);
+const tids = m.tile_objectids || [];
+ok(tids.length === tc.length && tids.every((list, i) => list.length === tc[i][4]),
+  'each box lists as many OBJECTIDs as FEMA counted for it');
+const lost = tids.flat().filter((id) => !have.has(id));
+ok(!lost.length, `${lost.length} polygons FEMA returned are missing from the file: ${lost.slice(0, 10).join(', ')}`);
 // Named places from the 2026-12-01 failure, in plain words: Grand Junction and Fruita sit in cell -109,39 and
 // Durango in -108,37 (the old file held 23 and 126 polygons there).
 ok((cells['-109,39'] || 0) >= 150 && (cells['-108,37'] || 0) >= 600, `Grand Valley ${cells['-109,39']}, Durango area ${cells['-108,37']}`);

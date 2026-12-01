@@ -59,6 +59,9 @@ def test_complete_fetch_writes_full_coverage(mod, monkeypatch):
     assert doc["meta"]["feature_count"] == len(doc["features"]) == doc["meta"]["tiles"]
     # FEMA's count for every box, for the file's own coverage check.
     assert len(doc["meta"]["tile_counts"]) == doc["meta"]["tiles"] and all(c[4] == 1 for c in doc["meta"]["tile_counts"])
+    # Each feature's OBJECTID in feature order, and each box's OBJECTIDs, for the file's check by name.
+    assert doc["meta"]["objectids"] == sorted(doc["meta"]["objectids"]) and len(doc["meta"]["objectids"]) == len(doc["features"])
+    assert sorted(i for ids in doc["meta"]["tile_objectids"] for i in ids) == doc["meta"]["objectids"]
     assert all(f["properties"] == {"FLD_ZONE": "AE", "risk_category": "high", "sfha": True} for f in doc["features"])
 
 

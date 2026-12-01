@@ -144,7 +144,7 @@ def split(box) -> list:
 
 
 def fetch_tile(box, depth: int = 0) -> tuple:
-    """(features, failed boxes, [[w, s, e, n, FEMA's count]] for each complete box).
+    """(features, failed boxes, [([w, s, e, n, FEMA's count], [OBJECTIDs])] for each complete box).
 
     A tile is complete when it returns as many polygons as FEMA counts for it."""
     try:
@@ -152,7 +152,7 @@ def fetch_tile(box, depth: int = 0) -> tuple:
         got = features_in(box) if want else []
         ids = {(f.get("properties") or {}).get("OBJECTID") for f in got}
         if len(ids) >= want:
-            return got, [], [[*box, want]]
+            return got, [], [([*box, want], sorted(i for i in ids if i is not None))]
         problem = f"got {len(ids)} of {want} polygons"
     except Exception as exc:
         problem = str(exc)
@@ -195,8 +195,9 @@ def build(workers: int) -> tuple:
             # The same three fields the committed file and the simplify step keep.
             by_id[oid] = {"type": "Feature", "geometry": f["geometry"],
                           "properties": {"FLD_ZONE": zone, "risk_category": classify_risk(zone), "sfha": True}}
-    features = [by_id[k] for k in sorted(by_id)]
-    return features, failed, len(all_tiles), counted
+    oids = sorted(by_id)
+    features = [by_id[k] for k in oids]
+    return features, failed, len(all_tiles), counted, oids
 
 
 def area(box) -> float:
@@ -209,7 +210,7 @@ def main() -> int:
     args = ap.parse_args()
 
     generated = utc_now()
-    features, failed, n_tiles, counted = build(args.workers)
+    features, failed, n_tiles, counted, oids = build(args.workers)
     covered = 100.0 * (1 - sum(area(b) for b in failed) / area(CO_BBOX))
     if failed or not features:
         log(f"Incomplete: {len(failed)} tile(s) failed ({covered:.1f}% of the state fetched). "
@@ -239,7 +240,11 @@ def main() -> int:
             "tiles": n_tiles,
             # FEMA's own count of high-risk polygons touching each fetched box, so a later check can find a
             # box the file has lost (test/flood-zones-coverage.test.js).
-            "tile_counts": [[round(v, 4) for v in c[:4]] + [c[4]] for c in counted],
+            "tile_counts": [[round(v, 4) for v in c[:4]] + [c[4]] for c, _ in counted],
+            # FEMA's OBJECTID of each feature, in feature order (the simplify step keeps the order), and the
+            # OBJECTIDs each box returned: a polygon lost from the file is missing by name, not just by count.
+            "objectids": oids,
+            "tile_objectids": [ids for _, ids in counted],
             "tile_deg": TILE_DEG,
             "coverage_pct": round(covered, 1),
             "coverage_rule": "Share of the Colorado bounding box whose tiles returned every polygon FEMA counts there. "
