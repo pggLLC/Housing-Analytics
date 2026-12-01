@@ -35,54 +35,40 @@
   <script id="place-data" type="application/json">
 {
   "name": "Dolores",
-  "tract_count": 1,
-  "place_area_sqm": 1931348.4,
+  "source": "hud-place-file",
   "coverage_share": 1.0,
   "low_confidence": false,
-  "source": "population-apportionment",
-  "summary": {
-    "total_renter_hh": 267.9,
-    "total_owner_hh": 243.0,
-    "renter_cb30_count": 160.6,
-    "renter_cb30_share": 0.5995,
-    "renter_cb50_count": 11.5,
-    "renter_cb50_share": 0.0429,
-    "owner_cb30_count": 40.2,
-    "owner_cb30_share": 0.1654,
-    "owner_cb50_count": 19.6,
-    "owner_cb50_share": 0.0807
-  },
   "renter_hh_by_ami": {
     "lte30": {
-      "total": 19.0,
-      "cost_burdened_30pct": 16.2,
-      "cost_burdened_50pct": 11.5,
-      "pct_cost_burdened_30": 0.85,
-      "pct_cost_burdened_50": 0.6
+      "total": 30.0,
+      "cost_burdened_30pct": 24.0,
+      "cost_burdened_50pct": 24.0,
+      "pct_cost_burdened_30": 0.8,
+      "pct_cost_burdened_50": 0.8
     },
     "31to50": {
-      "total": 153.1,
-      "cost_burdened_30pct": 128.7,
+      "total": 265.0,
+      "cost_burdened_30pct": 264.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.8406,
+      "pct_cost_burdened_30": 0.9962,
       "pct_cost_burdened_50": 0.0
     },
     "51to80": {
-      "total": 21.6,
-      "cost_burdened_30pct": 13.8,
+      "total": 10.0,
+      "cost_burdened_30pct": 4.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.6444,
+      "pct_cost_burdened_30": 0.4,
       "pct_cost_burdened_50": 0.0
     },
     "81to100": {
-      "total": 26.4,
-      "cost_burdened_30pct": 1.9,
+      "total": 4.0,
+      "cost_burdened_30pct": 4.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.0727,
+      "pct_cost_burdened_30": 1.0,
       "pct_cost_burdened_50": 0.0
     },
     "100plus": {
-      "total": 47.8,
+      "total": 20.0,
       "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
       "pct_cost_burdened_30": 0.0,
@@ -91,60 +77,55 @@
   },
   "owner_hh_by_ami": {
     "lte30": {
-      "total": 18.0,
-      "cost_burdened_30pct": 12.1,
-      "cost_burdened_50pct": 12.1,
-      "pct_cost_burdened_30": 0.675,
-      "pct_cost_burdened_50": 0.675
+      "total": 10.0,
+      "cost_burdened_30pct": 0.0,
+      "cost_burdened_50pct": 0.0,
+      "pct_cost_burdened_30": 0.0,
+      "pct_cost_burdened_50": 0.0
     },
     "31to50": {
-      "total": 23.6,
-      "cost_burdened_30pct": 6.7,
-      "cost_burdened_50pct": 3.4,
-      "pct_cost_burdened_30": 0.2857,
-      "pct_cost_burdened_50": 0.1429
+      "total": 15.0,
+      "cost_burdened_30pct": 10.0,
+      "cost_burdened_50pct": 0.0,
+      "pct_cost_burdened_30": 0.6667,
+      "pct_cost_burdened_50": 0.0
     },
     "51to80": {
-      "total": 65.3,
-      "cost_burdened_30pct": 7.2,
-      "cost_burdened_50pct": 4.1,
-      "pct_cost_burdened_30": 0.1103,
-      "pct_cost_burdened_50": 0.0621
+      "total": 65.0,
+      "cost_burdened_30pct": 14.0,
+      "cost_burdened_50pct": 14.0,
+      "pct_cost_burdened_30": 0.2154,
+      "pct_cost_burdened_50": 0.2154
     },
     "81to100": {
-      "total": 29.2,
-      "cost_burdened_30pct": 9.9,
+      "total": 30.0,
+      "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.3385,
+      "pct_cost_burdened_30": 0.0,
       "pct_cost_burdened_50": 0.0
     },
     "100plus": {
-      "total": 106.9,
-      "cost_burdened_30pct": 4.3,
+      "total": 80.0,
+      "cost_burdened_30pct": 10.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.04,
+      "pct_cost_burdened_30": 0.125,
       "pct_cost_burdened_50": 0.0
     }
   },
-  "acs_anchor": {
-    "applied": false,
-    "acs_occupied_hh": 511,
-    "base_hh": 362.6,
-    "superseded_by": "tenure_anchor"
+  "summary": {
+    "total_renter_hh": 329.0,
+    "total_owner_hh": 200.0,
+    "renter_cb30_count": 296.0,
+    "renter_cb50_count": 24.0,
+    "owner_cb30_count": 34.0,
+    "owner_cb50_count": 14.0,
+    "renter_cb30_share": 0.8997,
+    "renter_cb50_share": 0.0729,
+    "owner_cb30_share": 0.17,
+    "owner_cb50_share": 0.07
   },
-  "tenure_anchor": {
-    "applied": true,
-    "source": "data/hna/summary DP04_0046E/DP04_0047E place-level tenure",
-    "renter_scale": 2.163,
-    "owner_scale": 1.018,
-    "acs_renter_hh": 268.0,
-    "acs_owner_hh": 243.0,
-    "base_renter_hh_before": 123.9,
-    "base_owner_hh_before": 238.7,
-    "renter_share_before": 0.3417,
-    "renter_share_after": 0.5244,
-    "rates_preserved": true
-  },
+  "tract_count": 1,
+  "place_area_sqm": 1931348.4,
   "chas_meta": {
     "vintage_chas": "2018-2022",
     "coverage_warn_threshold": 0.8
@@ -300,11 +281,11 @@
     "recommendation": "Rental priority",
     "recommendation_detail": "Rental pressure is the clearest signal; ownership-oriented strategies should be secondary unless local verification shows a specific moderate-income path.",
     "data_quality": "High",
-    "renter_cost_burdened": 160.6,
-    "owner_cost_burdened": 40.2,
-    "severe_renter_cost_burdened": 11.5,
-    "moderate_income_renter_households": 48,
-    "moderate_income_owner_cost_burdened": 17.1,
+    "renter_cost_burdened": 296,
+    "owner_cost_burdened": 34,
+    "severe_renter_cost_burdened": 24,
+    "moderate_income_renter_households": 14,
+    "moderate_income_owner_cost_burdened": 14,
     "existing_rental_gap_lte80": 0,
     "rental_pressure_tier": "High",
     "ownership_pressure_tier": "Low",
@@ -337,7 +318,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../places-hub.html#/places">Places and need</a></li><li><a href="index.html">Place profiles</a></li><li><span aria-current="page">Dolores</span></li></ol></nav>
       <p class="profile-county">Colorado · Montezuma County</p>
       <h1>Dolores</h1>
-      <p class="place-sub">Housing need in Dolores: about 511 households, and 60.0% of renters pay 30% or more of their income for housing (HUD’s count of households by income and housing cost, 2018 to 2022).</p>
+      <p class="place-sub">Dolores: about 529 households live here, and 90.0% of renters pay 30% or more of their income for housing (HUD’s count of households by income and housing cost, 2018 to 2022).</p>
       <p class="profile-open"><a class="button-link" href="../places-hub.html#/place/0820770">Full Housing Needs Assessment</a> <span class="note">Six chapters on Dolores, with charts and sources.</span></p>
     </header>
 
@@ -492,6 +473,10 @@
       })();
       var chasMeta = data.chas_meta || {};
       var chasMethods = {
+        'hud-place-file': {
+          label: 'HUD place data',
+          detail: 'HUD publishes these figures for this place directly.'
+        },
         'population-apportionment': {
           label: 'Population-share',
           detail: 'This record uses population-share apportionment.'
@@ -514,14 +499,15 @@
       var lowCoverage = data.low_confidence === true ||
         (Number.isFinite(coverageShare) && Number.isFinite(coverageThreshold) && coverageShare < coverageThreshold);
       setV('psChasVintage', chasMeta.vintage_chas || 'Not available');
-      setV('psSource', 'TIGER 2024 tract join');
+      var hudPlace = data.source === 'hud-place-file';
+      setV('psSource', hudPlace ? 'HUD CHAS place file' : 'TIGER 2024 tract join');
       setV('psChasMethod', chasMethod.label);
       setV('psTracts', data.tract_count);
-      setV('psCoverage', (data.coverage_share * 100).toFixed(1) + '%');
+      setV('psCoverage', hudPlace ? 'Whole place' : (data.coverage_share * 100).toFixed(1) + '%');
       var chasWarning = document.getElementById('psChasWarning');
       if (chasWarning) {
         chasWarning.textContent = 'Place-level HUD CHAS ' + (chasMeta.vintage_chas || 'vintage not available') +
-          ' figures are apportioned from tract data, not measured directly. ' +
+          (hudPlace ? ' figures, as HUD publishes them for this place. ' : ' figures are apportioned from tract data, not measured directly. ') +
           chasMethod.detail +
           (lowCoverage
             ? ' Low coverage: matched tracts cover ' + (coverageShare * 100).toFixed(1) +
@@ -561,7 +547,7 @@
         var r = pvn.ratio_recent_production_to_10yr_need;
         if (r != null) {
           setVc('psNeedRatio', (r > 99 ? '>99' : r.toFixed(2)) + '×', r >= 1 ? 'good' : r >= 0.5 ? 'warn' : 'bad');
-          var closes = r >= 1 ? 'more than covers' : 'covers only ' + Math.round(r * 100) + '% of';
+          var closes = r >= 1 ? 'keeps pace with' : 'covers only ' + Math.round(r * 100) + '% of';
           var needExplain = pvn.need_method === 'place_permit_blend'
             ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by a 50/50 blend of its household share and its share of county building permits' +
               (pvn.blended_share_used != null ? ' (blended share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
@@ -570,7 +556,7 @@
               Math.round((pvn.county_share_used || 0) * 100) + '%)';
           say('At the recent pace (' + one(avg.value) + ' permitted units/yr, ' + (avg.window || '') + '), production ' + closes +
               ' the projected growth need of ' + one(pvn.annual_need_10yr_dola) + ' units/yr over the 10 years from ' + pvn.need_base_year +
-              '. ' + needExplain + '; it excludes existing shortfalls, so treat it as a floor.');
+              '. ' + needExplain + '; it counts growth only, not today\'s shortage, so keeping pace does not mean there is no shortage.');
         } else {
           setV('psNeedRatio', 'n/a');
           say('DOLA projects little or no household growth for this area, so a production-to-need ratio is not meaningful. Recent permitting: ' +

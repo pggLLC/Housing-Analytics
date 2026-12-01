@@ -412,6 +412,41 @@ def _finalize_burden_tier(td: dict) -> dict:
     }
 
 
+
+# HUD publishes CHAS for each place directly (summary level 160). Where a place is in HUD's own place file, that
+# file is the figure: no tract splitting, no ACS anchoring. The 1 Dec 2026 error-rate sample found the tract-split
+# figures more than 10 points off HUD's on renter cost burden for 45% of place pages. Tract apportionment stays
+# only for places HUD's file does not carry.
+HUD_PLACE_T7 = os.path.join(REPO_ROOT, 'data', 'hna', 'source', 'chas', '2018thru2022', 'place-160-Table7.csv')
+
+
+def load_hud_place_records() -> dict:
+    """geoid (7-digit) -> place record in the same shape aggregate_place() returns, from HUD's place Table 7."""
+    import csv
+    sys.path.insert(0, os.path.join(REPO_ROOT, 'scripts'))
+    import fetch_chas as fc  # noqa: E402  (the tract parser: same Table 7 layout at every summary level)
+    out: dict = {}
+    if not os.path.exists(HUD_PLACE_T7):
+        return out
+    with open(HUD_PLACE_T7, newline='', encoding='latin-1') as f:
+        for row in csv.DictReader(f):
+            if str(row.get('st', '')).zfill(2) != '08':
+                continue
+            geoid = '08' + str(row.get('place', '')).zfill(5)
+            def tiers(blocks):
+                res = {}
+                for tier, start in blocks.items():
+                    b = fc._extract_tier_from_block(row, start)
+                    res[tier] = _finalize_burden_tier({'total': float(b['total']),
+                        'cost_burdened_30pct': float(b['mod_burdened'] + b['severely_burdened']),
+                        'cost_burdened_50pct': float(b['severely_burdened'])})
+                return res
+            rec = {'name': row.get('name'), 'source': 'hud-place-file', 'coverage_share': 1.0, 'low_confidence': False,
+                   'renter_hh_by_ami': tiers(fc.RENTER_HAMFI_BLOCKS), 'owner_hh_by_ami': tiers(fc.OWNER_HAMFI_BLOCKS)}
+            recompute_summary(rec)
+            out[geoid] = rec
+    return out
+
 def aggregate_place(
     place_geoid: str,
     place_record: dict,
@@ -621,6 +656,10 @@ def main() -> int:
     if args.limit:
         places_in = dict(list(places_in.items())[: args.limit])
 
+    hud_place = load_hud_place_records()
+    print(f'  HUD place file: {len(hud_place)} Colorado places')
+    hud_used = 0
+
     print('\n── Aggregating place CHAS ──')
     out_places: dict = {}
     skipped = 0
@@ -632,6 +671,13 @@ def main() -> int:
         agg = aggregate_place(geoid, place_record, tract_index, place_pop_map, tract_pop_map)
         if not agg:
             skipped += 1
+            continue
+        hud = hud_place.get(geoid)
+        if hud:
+            # HUD's own place figures replace the tract split; keep the membership facts for the page's notes.
+            out_places[geoid] = dict(hud, name=agg.get('name') or hud['name'], tract_count=agg.get('tract_count'),
+                                     place_area_sqm=agg.get('place_area_sqm', 0))
+            hud_used += 1
             continue
         agg = anchor_to_acs(agg, acs_anchor_map.get(geoid))
         if agg.get('tenure_anchor', {}).get('applied'):
@@ -661,7 +707,9 @@ def main() -> int:
             'source_place_pop': 'data/hna/place-lehd.json (place_pop)',
             'source_tract_pop': 'data/market/acs_tract_metrics_co.json (pop)',
             'source_acs_tenure': 'data/hna/summary/*.json DP04_0046E owner-occupied and DP04_0047E renter-occupied',
-            'method': 'Apportionment weight = min(1.0, max(share_of_tract_area, population_share)), '
+            'method': 'Places in HUD\'s own CHAS place file (summary level 160) use that file directly: no tract '
+                      'apportionment and no ACS anchoring (source "hud-place-file"). Places HUD does not publish use '
+                      'tract apportionment: apportionment weight = min(1.0, max(share_of_tract_area, population_share)), '
                       'where population_share = place_pop × share_of_place_area / tract_pop. '
                       'The MAX matters: for a tract lying mostly inside a place, area-share wins, so this '
                       'is not population-share apportionment despite an earlier version of this string '
@@ -677,6 +725,8 @@ def main() -> int:
             'vintage_chas': tract_doc['meta'].get('vintage', 'unknown'),
             'vintage_tiger': membership_doc['meta'].get('vintage', 0),
             'count_places': len(out_places),
+            'count_hud_place_file': hud_used,
+            'source_hud_place': 'data/hna/source/chas/2018thru2022/place-160-Table7.csv (HUD CHAS 2018-2022, summary level 160)',
             'count_low_confidence': low_conf,
             'count_acs_anchored': anchored,
             'count_tenure_anchored': tenure_anchored,

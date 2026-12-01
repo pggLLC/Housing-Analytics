@@ -2,85 +2,54 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 
+// Place CHAS (1 Dec 2026): wherever HUD publishes a place (CHAS place file, summary level 160), its figures are
+// HUD's own, with no tract split and no ACS tenure anchor. The anchor survives only for places HUD does not publish.
 const ROOT = path.join(__dirname, '..');
 const placeChas = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/place-chas.json'), 'utf8'));
+const csv = fs.readFileSync(path.join(ROOT, 'data/hna/source/chas/2018thru2022/place-160-Table7.csv'), 'latin1').split(/\r?\n/);
 
-function readSummary(geoid) {
-  return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/summary', `${geoid}.json`), 'utf8')).acsProfile || {};
+// HUD's place rows, parsed on their own (quoted names hold commas).
+function parseLine(line) {
+  const out = []; let cur = '', q = false;
+  for (const ch of line) {
+    if (ch === '"') q = !q; else if (ch === ',' && !q) { out.push(cur); cur = ''; } else cur += ch;
+  }
+  out.push(cur); return out;
+}
+const head = parseLine(csv[0]);
+const col = (name) => head.indexOf(name);
+const hud = {};
+for (const line of csv.slice(1)) {
+  if (!line) continue;
+  const r = parseLine(line);
+  if (r[col('st')].padStart(2, '0') !== '08') continue;
+  hud['08' + r[col('place')].padStart(5, '0')] = { renters: +r[col('T7_est108')], owners: +r[col('T7_est2')] };
 }
 
-function renterShare(entry) {
-  const summary = entry.summary || {};
-  const renter = Number(summary.total_renter_hh) || 0;
-  const owner = Number(summary.total_owner_hh) || 0;
-  return renter + owner ? renter / (renter + owner) : null;
-}
-
-function assertNear(actual, expected, tolerance, label) {
-  assert.ok(Number.isFinite(actual), `${label} must be numeric`);
-  assert.ok(
-    Math.abs(actual - expected) <= tolerance,
-    `${label}: expected ${expected}, got ${actual}`
-  );
-}
-
-function assertApplied(geoid) {
-  const entry = placeChas.places[geoid];
-  assert.ok(entry, `${geoid} must exist in place-chas`);
-  assert.equal(entry.tenure_anchor && entry.tenure_anchor.applied, true, `${geoid} must have tenure_anchor.applied`);
-  return entry;
-}
-
-const fixtures = [
-  ['0857400', 'Parachute', 0.493, 0.01],
-  ['0871755', 'Snowmass Village', 0.392, 0.02],
-  ['0864255', 'Rifle', 0.336, 0.02],
-  ['0804935', 'Basalt', 0.407, 0.02],
-];
-
-let appliedCount = 0;
+let hudCount = 0, anchored = 0;
 for (const [geoid, entry] of Object.entries(placeChas.places || {})) {
-  const anchor = entry.tenure_anchor || {};
-  if (!anchor.applied) continue;
-  appliedCount += 1;
-  const profile = readSummary(geoid);
-  const expectedPct = Number(profile.DP04_0047PE) / 100;
-  assert.ok(Number.isFinite(expectedPct), `${geoid} applied anchor must have cached DP04_0047PE`);
-  assertNear(renterShare(entry), expectedPct, 0.01, `${geoid} renter share matches ACS DP04_0047PE`);
+  if (entry.source === 'hud-place-file') {
+    hudCount++;
+    const h = hud[geoid];
+    assert.ok(h, `${geoid} is marked HUD's place file but is not in it`);
+    assert.ok(!(entry.tenure_anchor && entry.tenure_anchor.applied), `${geoid}: HUD's own figures are never re-anchored`);
+    // HUD's renter and owner totals, within HUD's rounding of the tier cells.
+    assert.ok(Math.abs(entry.summary.total_renter_hh - h.renters) <= 25, `${geoid} renters ${entry.summary.total_renter_hh} vs HUD ${h.renters}`);
+    assert.ok(Math.abs(entry.summary.total_owner_hh - h.owners) <= 25, `${geoid} owners ${entry.summary.total_owner_hh} vs HUD ${h.owners}`);
+  } else {
+    assert.ok(!hud[geoid], `${geoid} is in HUD's place file but still uses ${entry.source}`);
+    if (entry.tenure_anchor && entry.tenure_anchor.applied) anchored++;
+  }
 }
-assert.ok(appliedCount > 400, `expected a non-vacuous set of tenure-anchored places, got ${appliedCount}`);
+assert.ok(hudCount > 450, `expected nearly every place on HUD's place file, got ${hudCount}`);
 
-for (const [geoid, label, expected, tolerance] of fixtures) {
-  const entry = assertApplied(geoid);
-  assertNear(renterShare(entry), expected, tolerance, `${label} renter share`);
-}
+// Spot checks against HUD's place file (error-rate sample, 1 Dec 2026).
+const share = (g, k) => placeChas.places[g].summary[k];
+assert.ok(Math.abs(share('0803620', 'owner_cb30_share') - 0.33) < 0.001, 'Aspen owners paying 30%+: HUD 33.0%');
+assert.equal(placeChas.places['0849490'].summary.total_renter_hh, 0, 'Maysville: HUD counts no renter households');
+assert.ok(Math.abs(share('0828745', 'renter_cb30_share') - 0.411) < 0.001, 'Fruita renters paying 30%+: HUD 41.1%');
 
-const parachute = assertApplied('0857400');
-const preservedRates = {
-  lte30: [0.7933, 0.66],
-  '31to50': [0.904, 0.232],
-  '51to80': [0.1892, 0],
-  '81to100': [0, 0],
-  '100plus': [0, 0],
-};
-for (const [tier, [cb30, cb50]] of Object.entries(preservedRates)) {
-  const band = parachute.renter_hh_by_ami[tier];
-  assertNear(band.pct_cost_burdened_30, cb30, 0.0001, `Parachute ${tier} renter cb30 rate preserved`);
-  assertNear(band.pct_cost_burdened_50, cb50, 0.0001, `Parachute ${tier} renter cb50 rate preserved`);
-}
-
-const controls = [
-  ['0803620', 'Aspen', 0.41867],
-  ['0830780', 'Glenwood Springs', 0.421267],
-];
-for (const [geoid, label, beforeShare] of controls) {
-  const entry = assertApplied(geoid);
-  assertNear(renterShare(entry), beforeShare, 0.035, `${label} renter share did not materially move`);
-}
-
-const basaltLookup = JSON.parse(
-  fs.readFileSync(path.join(ROOT, 'data/hna/derived/place_county_lookup.json'), 'utf8')
-);
+const basaltLookup = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/derived/place_county_lookup.json'), 'utf8'));
 assert.equal(basaltLookup.places['0804935'], '08037', 'Basalt place-county lookup stays anchored to Eagle County');
 
-console.log(`place-chas-tenure-anchor: validated ${appliedCount} tenure-anchored places and ${fixtures.length} fixtures`);
+console.log(`place-chas-tenure-anchor: ${hudCount} places on HUD's place file, ${anchored} apportioned places tenure-anchored`);

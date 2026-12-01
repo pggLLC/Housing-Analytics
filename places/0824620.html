@@ -35,54 +35,40 @@
   <script id="place-data" type="application/json">
 {
   "name": "Empire",
-  "tract_count": 1,
-  "place_area_sqm": 761240.0,
+  "source": "hud-place-file",
   "coverage_share": 1.0,
   "low_confidence": false,
-  "source": "population-apportionment",
-  "summary": {
-    "total_renter_hh": 202.0,
-    "total_owner_hh": 182.1,
-    "renter_cb30_count": 117.2,
-    "renter_cb30_share": 0.5802,
-    "renter_cb50_count": 58.7,
-    "renter_cb50_share": 0.2906,
-    "owner_cb30_count": 50.4,
-    "owner_cb30_share": 0.2768,
-    "owner_cb50_count": 36.0,
-    "owner_cb50_share": 0.1977
-  },
   "renter_hh_by_ami": {
     "lte30": {
-      "total": 66.0,
-      "cost_burdened_30pct": 55.9,
-      "cost_burdened_50pct": 54.2,
-      "pct_cost_burdened_30": 0.8483,
-      "pct_cost_burdened_50": 0.8207
+      "total": 25.0,
+      "cost_burdened_30pct": 16.0,
+      "cost_burdened_50pct": 12.0,
+      "pct_cost_burdened_30": 0.64,
+      "pct_cost_burdened_50": 0.48
     },
     "31to50": {
-      "total": 41.0,
-      "cost_burdened_30pct": 27.3,
-      "cost_burdened_50pct": 4.5,
-      "pct_cost_burdened_30": 0.6667,
-      "pct_cost_burdened_50": 0.1111
+      "total": 15.0,
+      "cost_burdened_30pct": 8.0,
+      "cost_burdened_50pct": 0.0,
+      "pct_cost_burdened_30": 0.5333,
+      "pct_cost_burdened_50": 0.0
     },
     "51to80": {
-      "total": 52.3,
-      "cost_burdened_30pct": 34.0,
+      "total": 60.0,
+      "cost_burdened_30pct": 55.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.6522,
+      "pct_cost_burdened_30": 0.9167,
       "pct_cost_burdened_50": 0.0
     },
     "81to100": {
-      "total": 1.7,
+      "total": 4.0,
       "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
       "pct_cost_burdened_30": 0.0,
       "pct_cost_burdened_50": 0.0
     },
     "100plus": {
-      "total": 41.0,
+      "total": 15.0,
       "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
       "pct_cost_burdened_30": 0.0,
@@ -91,60 +77,55 @@
   },
   "owner_hh_by_ami": {
     "lte30": {
-      "total": 31.3,
-      "cost_burdened_30pct": 22.1,
-      "cost_burdened_50pct": 20.5,
-      "pct_cost_burdened_30": 0.7062,
-      "pct_cost_burdened_50": 0.6562
+      "total": 25.0,
+      "cost_burdened_30pct": 30.0,
+      "cost_burdened_50pct": 22.0,
+      "pct_cost_burdened_30": 1.2,
+      "pct_cost_burdened_50": 0.88
     },
     "31to50": {
-      "total": 30.3,
-      "cost_burdened_30pct": 15.5,
-      "cost_burdened_50pct": 12.7,
-      "pct_cost_burdened_30": 0.5097,
-      "pct_cost_burdened_50": 0.4194
+      "total": 35.0,
+      "cost_burdened_30pct": 14.0,
+      "cost_burdened_50pct": 10.0,
+      "pct_cost_burdened_30": 0.4,
+      "pct_cost_burdened_50": 0.2857
     },
     "51to80": {
-      "total": 29.4,
-      "cost_burdened_30pct": 5.1,
-      "cost_burdened_50pct": 2.8,
-      "pct_cost_burdened_30": 0.1733,
-      "pct_cost_burdened_50": 0.0933
+      "total": 25.0,
+      "cost_burdened_30pct": 12.0,
+      "cost_burdened_50pct": 4.0,
+      "pct_cost_burdened_30": 0.48,
+      "pct_cost_burdened_50": 0.16
     },
     "81to100": {
-      "total": 15.7,
-      "cost_burdened_30pct": 2.8,
+      "total": 10.0,
+      "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.175,
+      "pct_cost_burdened_30": 0.0,
       "pct_cost_burdened_50": 0.0
     },
     "100plus": {
-      "total": 75.4,
-      "cost_burdened_30pct": 4.9,
+      "total": 60.0,
+      "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.0649,
+      "pct_cost_burdened_30": 0.0,
       "pct_cost_burdened_50": 0.0
     }
   },
-  "acs_anchor": {
-    "applied": false,
-    "acs_occupied_hh": 384,
-    "base_hh": 360.0,
-    "superseded_by": "tenure_anchor"
+  "summary": {
+    "total_renter_hh": 119.0,
+    "total_owner_hh": 155.0,
+    "renter_cb30_count": 79.0,
+    "renter_cb50_count": 12.0,
+    "owner_cb30_count": 56.0,
+    "owner_cb50_count": 36.0,
+    "renter_cb30_share": 0.6639,
+    "renter_cb50_share": 0.1008,
+    "owner_cb30_share": 0.3613,
+    "owner_cb50_share": 0.2323
   },
-  "tenure_anchor": {
-    "applied": true,
-    "source": "data/hna/summary DP04_0046E/DP04_0047E place-level tenure",
-    "renter_scale": 1.7369,
-    "owner_scale": 0.7468,
-    "acs_renter_hh": 202.0,
-    "acs_owner_hh": 182.0,
-    "base_renter_hh_before": 116.3,
-    "base_owner_hh_before": 243.7,
-    "renter_share_before": 0.3231,
-    "renter_share_after": 0.5259,
-    "rates_preserved": true
-  },
+  "tract_count": 1,
+  "place_area_sqm": 761240.0,
   "chas_meta": {
     "vintage_chas": "2018-2022",
     "coverage_warn_threshold": 0.8
@@ -223,15 +204,15 @@
     "recommendation": "Rental + ownership mix",
     "recommendation_detail": "This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership.",
     "data_quality": "High",
-    "renter_cost_burdened": 117.2,
-    "owner_cost_burdened": 50.4,
-    "severe_renter_cost_burdened": 58.7,
-    "moderate_income_renter_households": 54,
-    "moderate_income_owner_cost_burdened": 7.9,
+    "renter_cost_burdened": 79,
+    "owner_cost_burdened": 56,
+    "severe_renter_cost_burdened": 12,
+    "moderate_income_renter_households": 64,
+    "moderate_income_owner_cost_burdened": 12,
     "existing_rental_gap_lte80": 0,
-    "rental_pressure_tier": "Very High",
-    "ownership_pressure_tier": "High",
-    "ownership_fit_tier": "Low",
+    "rental_pressure_tier": "High",
+    "ownership_pressure_tier": "Very High",
+    "ownership_fit_tier": "Moderate",
     "affordability_classification": "market-attainable",
     "affordability_near_line": null,
     "caveats": [
@@ -260,7 +241,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../places-hub.html#/places">Places and need</a></li><li><a href="index.html">Place profiles</a></li><li><span aria-current="page">Empire</span></li></ol></nav>
       <p class="profile-county">Colorado · Clear Creek County</p>
       <h1>Empire</h1>
-      <p class="place-sub">Housing need in Empire: about 384 households, and 58.0% of renters pay 30% or more of their income for housing (HUD’s count of households by income and housing cost, 2018 to 2022).</p>
+      <p class="place-sub">Empire: about 274 households live here, and 66.4% of renters pay 30% or more of their income for housing (HUD’s count of households by income and housing cost, 2018 to 2022).</p>
       <p class="profile-open"><a class="button-link" href="../places-hub.html#/place/0824620">Full Housing Needs Assessment</a> <span class="note">Six chapters on Empire, with charts and sources.</span></p>
     </header>
 
@@ -415,6 +396,10 @@
       })();
       var chasMeta = data.chas_meta || {};
       var chasMethods = {
+        'hud-place-file': {
+          label: 'HUD place data',
+          detail: 'HUD publishes these figures for this place directly.'
+        },
         'population-apportionment': {
           label: 'Population-share',
           detail: 'This record uses population-share apportionment.'
@@ -437,14 +422,15 @@
       var lowCoverage = data.low_confidence === true ||
         (Number.isFinite(coverageShare) && Number.isFinite(coverageThreshold) && coverageShare < coverageThreshold);
       setV('psChasVintage', chasMeta.vintage_chas || 'Not available');
-      setV('psSource', 'TIGER 2024 tract join');
+      var hudPlace = data.source === 'hud-place-file';
+      setV('psSource', hudPlace ? 'HUD CHAS place file' : 'TIGER 2024 tract join');
       setV('psChasMethod', chasMethod.label);
       setV('psTracts', data.tract_count);
-      setV('psCoverage', (data.coverage_share * 100).toFixed(1) + '%');
+      setV('psCoverage', hudPlace ? 'Whole place' : (data.coverage_share * 100).toFixed(1) + '%');
       var chasWarning = document.getElementById('psChasWarning');
       if (chasWarning) {
         chasWarning.textContent = 'Place-level HUD CHAS ' + (chasMeta.vintage_chas || 'vintage not available') +
-          ' figures are apportioned from tract data, not measured directly. ' +
+          (hudPlace ? ' figures, as HUD publishes them for this place. ' : ' figures are apportioned from tract data, not measured directly. ') +
           chasMethod.detail +
           (lowCoverage
             ? ' Low coverage: matched tracts cover ' + (coverageShare * 100).toFixed(1) +
@@ -484,7 +470,7 @@
         var r = pvn.ratio_recent_production_to_10yr_need;
         if (r != null) {
           setVc('psNeedRatio', (r > 99 ? '>99' : r.toFixed(2)) + '×', r >= 1 ? 'good' : r >= 0.5 ? 'warn' : 'bad');
-          var closes = r >= 1 ? 'more than covers' : 'covers only ' + Math.round(r * 100) + '% of';
+          var closes = r >= 1 ? 'keeps pace with' : 'covers only ' + Math.round(r * 100) + '% of';
           var needExplain = pvn.need_method === 'place_permit_blend'
             ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by a 50/50 blend of its household share and its share of county building permits' +
               (pvn.blended_share_used != null ? ' (blended share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
@@ -493,7 +479,7 @@
               Math.round((pvn.county_share_used || 0) * 100) + '%)';
           say('At the recent pace (' + one(avg.value) + ' permitted units/yr, ' + (avg.window || '') + '), production ' + closes +
               ' the projected growth need of ' + one(pvn.annual_need_10yr_dola) + ' units/yr over the 10 years from ' + pvn.need_base_year +
-              '. ' + needExplain + '; it excludes existing shortfalls, so treat it as a floor.');
+              '. ' + needExplain + '; it counts growth only, not today\'s shortage, so keeping pace does not mean there is no shortage.');
         } else {
           setV('psNeedRatio', 'n/a');
           say('DOLA projects little or no household growth for this area, so a production-to-need ratio is not meaningful. Recent permitting: ' +

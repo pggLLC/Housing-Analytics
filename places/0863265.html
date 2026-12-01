@@ -35,54 +35,40 @@
   <script id="place-data" type="application/json">
 {
   "name": "Red Cliff",
-  "tract_count": 1,
-  "place_area_sqm": 631425.4,
+  "source": "hud-place-file",
   "coverage_share": 1.0,
   "low_confidence": false,
-  "source": "population-apportionment",
-  "summary": {
-    "total_renter_hh": 21.0,
-    "total_owner_hh": 110.0,
-    "renter_cb30_count": 8.3,
-    "renter_cb30_share": 0.3952,
-    "renter_cb50_count": 2.5,
-    "renter_cb50_share": 0.119,
-    "owner_cb30_count": 36.2,
-    "owner_cb30_share": 0.3291,
-    "owner_cb50_count": 20.6,
-    "owner_cb50_share": 0.1873
-  },
   "renter_hh_by_ami": {
     "lte30": {
-      "total": 2.0,
-      "cost_burdened_30pct": 0.5,
-      "cost_burdened_50pct": 0.5,
-      "pct_cost_burdened_30": 0.2667,
-      "pct_cost_burdened_50": 0.2667
+      "total": 0.0,
+      "cost_burdened_30pct": 0.0,
+      "cost_burdened_50pct": 0.0,
+      "pct_cost_burdened_30": 0.0,
+      "pct_cost_burdened_50": 0.0
     },
     "31to50": {
-      "total": 2.0,
-      "cost_burdened_30pct": 2.0,
-      "cost_burdened_50pct": 2.0,
-      "pct_cost_burdened_30": 1.0,
-      "pct_cost_burdened_50": 1.0
+      "total": 0.0,
+      "cost_burdened_30pct": 0.0,
+      "cost_burdened_50pct": 0.0,
+      "pct_cost_burdened_30": 0.0,
+      "pct_cost_burdened_50": 0.0
     },
     "51to80": {
-      "total": 3.9,
-      "cost_burdened_30pct": 3.8,
+      "total": 20.0,
+      "cost_burdened_30pct": 19.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.9667,
+      "pct_cost_burdened_30": 0.95,
       "pct_cost_burdened_50": 0.0
     },
     "81to100": {
-      "total": 2.0,
-      "cost_burdened_30pct": 2.0,
+      "total": 4.0,
+      "cost_burdened_30pct": 4.0,
       "cost_burdened_50pct": 0.0,
       "pct_cost_burdened_30": 1.0,
       "pct_cost_burdened_50": 0.0
     },
     "100plus": {
-      "total": 11.1,
+      "total": 10.0,
       "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
       "pct_cost_burdened_30": 0.0,
@@ -91,60 +77,55 @@
   },
   "owner_hh_by_ami": {
     "lte30": {
-      "total": 16.3,
-      "cost_burdened_30pct": 8.9,
-      "cost_burdened_50pct": 8.9,
-      "pct_cost_burdened_30": 0.5455,
-      "pct_cost_burdened_50": 0.5455
+      "total": 0.0,
+      "cost_burdened_30pct": 0.0,
+      "cost_burdened_50pct": 0.0,
+      "pct_cost_burdened_30": 0.0,
+      "pct_cost_burdened_50": 0.0
     },
     "31to50": {
-      "total": 8.9,
-      "cost_burdened_30pct": 1.2,
-      "cost_burdened_50pct": 1.2,
-      "pct_cost_burdened_30": 0.1333,
-      "pct_cost_burdened_50": 0.1333
+      "total": 10.0,
+      "cost_burdened_30pct": 4.0,
+      "cost_burdened_50pct": 4.0,
+      "pct_cost_burdened_30": 0.4,
+      "pct_cost_burdened_50": 0.4
     },
     "51to80": {
-      "total": 22.3,
-      "cost_burdened_30pct": 12.7,
-      "cost_burdened_50pct": 10.5,
-      "pct_cost_burdened_30": 0.5733,
-      "pct_cost_burdened_50": 0.4667
+      "total": 25.0,
+      "cost_burdened_30pct": 18.0,
+      "cost_burdened_50pct": 10.0,
+      "pct_cost_burdened_30": 0.72,
+      "pct_cost_burdened_50": 0.4
     },
     "81to100": {
-      "total": 13.4,
-      "cost_burdened_30pct": 6.0,
+      "total": 10.0,
+      "cost_burdened_30pct": 4.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.4444,
+      "pct_cost_burdened_30": 0.4,
       "pct_cost_burdened_50": 0.0
     },
     "100plus": {
-      "total": 49.1,
-      "cost_burdened_30pct": 7.4,
+      "total": 45.0,
+      "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.1515,
+      "pct_cost_burdened_30": 0.0,
       "pct_cost_burdened_50": 0.0
     }
   },
-  "acs_anchor": {
-    "applied": false,
-    "acs_occupied_hh": 131,
-    "base_hh": 118.9,
-    "superseded_by": "tenure_anchor"
+  "summary": {
+    "total_renter_hh": 34.0,
+    "total_owner_hh": 90.0,
+    "renter_cb30_count": 23.0,
+    "renter_cb50_count": 0.0,
+    "owner_cb30_count": 26.0,
+    "owner_cb50_count": 14.0,
+    "renter_cb30_share": 0.6765,
+    "renter_cb50_share": 0.0,
+    "owner_cb30_share": 0.2889,
+    "owner_cb50_share": 0.1556
   },
-  "tenure_anchor": {
-    "applied": true,
-    "source": "data/hna/summary DP04_0046E/DP04_0047E place-level tenure",
-    "renter_scale": 0.5833,
-    "owner_scale": 1.3269,
-    "acs_renter_hh": 21.0,
-    "acs_owner_hh": 110.0,
-    "base_renter_hh_before": 36.0,
-    "base_owner_hh_before": 82.9,
-    "renter_share_before": 0.3028,
-    "renter_share_after": 0.1603,
-    "rates_preserved": true
-  },
+  "tract_count": 1,
+  "place_area_sqm": 631425.4,
   "chas_meta": {
     "vintage_chas": "2018-2022",
     "coverage_warn_threshold": 0.8
@@ -295,15 +276,15 @@
     "recommendation": "Ownership-supportive strategy",
     "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
     "data_quality": "High",
-    "renter_cost_burdened": 8.3,
-    "owner_cost_burdened": 36.2,
-    "severe_renter_cost_burdened": 2.5,
-    "moderate_income_renter_households": 5.9,
-    "moderate_income_owner_cost_burdened": 18.7,
+    "renter_cost_burdened": 23,
+    "owner_cost_burdened": 26,
+    "severe_renter_cost_burdened": 0,
+    "moderate_income_renter_households": 24,
+    "moderate_income_owner_cost_burdened": 22,
     "existing_rental_gap_lte80": 0,
-    "rental_pressure_tier": "Low",
+    "rental_pressure_tier": "Moderate",
     "ownership_pressure_tier": "Very High",
-    "ownership_fit_tier": "Moderate",
+    "ownership_fit_tier": "High",
     "affordability_classification": "priced-out",
     "affordability_near_line": null,
     "caveats": [
@@ -332,7 +313,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../places-hub.html#/places">Places and need</a></li><li><a href="index.html">Place profiles</a></li><li><span aria-current="page">Red Cliff</span></li></ol></nav>
       <p class="profile-county">Colorado · Eagle County</p>
       <h1>Red Cliff</h1>
-      <p class="place-sub">Housing need in Red Cliff: about 131 households.</p>
+      <p class="place-sub">Red Cliff: about 124 households live here.</p>
       <p class="profile-open"><a class="button-link" href="../places-hub.html#/place/0863265">Full Housing Needs Assessment</a> <span class="note">Six chapters on Red Cliff, with charts and sources.</span></p>
     </header>
 
@@ -487,6 +468,10 @@
       })();
       var chasMeta = data.chas_meta || {};
       var chasMethods = {
+        'hud-place-file': {
+          label: 'HUD place data',
+          detail: 'HUD publishes these figures for this place directly.'
+        },
         'population-apportionment': {
           label: 'Population-share',
           detail: 'This record uses population-share apportionment.'
@@ -509,14 +494,15 @@
       var lowCoverage = data.low_confidence === true ||
         (Number.isFinite(coverageShare) && Number.isFinite(coverageThreshold) && coverageShare < coverageThreshold);
       setV('psChasVintage', chasMeta.vintage_chas || 'Not available');
-      setV('psSource', 'TIGER 2024 tract join');
+      var hudPlace = data.source === 'hud-place-file';
+      setV('psSource', hudPlace ? 'HUD CHAS place file' : 'TIGER 2024 tract join');
       setV('psChasMethod', chasMethod.label);
       setV('psTracts', data.tract_count);
-      setV('psCoverage', (data.coverage_share * 100).toFixed(1) + '%');
+      setV('psCoverage', hudPlace ? 'Whole place' : (data.coverage_share * 100).toFixed(1) + '%');
       var chasWarning = document.getElementById('psChasWarning');
       if (chasWarning) {
         chasWarning.textContent = 'Place-level HUD CHAS ' + (chasMeta.vintage_chas || 'vintage not available') +
-          ' figures are apportioned from tract data, not measured directly. ' +
+          (hudPlace ? ' figures, as HUD publishes them for this place. ' : ' figures are apportioned from tract data, not measured directly. ') +
           chasMethod.detail +
           (lowCoverage
             ? ' Low coverage: matched tracts cover ' + (coverageShare * 100).toFixed(1) +
@@ -556,7 +542,7 @@
         var r = pvn.ratio_recent_production_to_10yr_need;
         if (r != null) {
           setVc('psNeedRatio', (r > 99 ? '>99' : r.toFixed(2)) + '×', r >= 1 ? 'good' : r >= 0.5 ? 'warn' : 'bad');
-          var closes = r >= 1 ? 'more than covers' : 'covers only ' + Math.round(r * 100) + '% of';
+          var closes = r >= 1 ? 'keeps pace with' : 'covers only ' + Math.round(r * 100) + '% of';
           var needExplain = pvn.need_method === 'place_permit_blend'
             ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by a 50/50 blend of its household share and its share of county building permits' +
               (pvn.blended_share_used != null ? ' (blended share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
@@ -565,7 +551,7 @@
               Math.round((pvn.county_share_used || 0) * 100) + '%)';
           say('At the recent pace (' + one(avg.value) + ' permitted units/yr, ' + (avg.window || '') + '), production ' + closes +
               ' the projected growth need of ' + one(pvn.annual_need_10yr_dola) + ' units/yr over the 10 years from ' + pvn.need_base_year +
-              '. ' + needExplain + '; it excludes existing shortfalls, so treat it as a floor.');
+              '. ' + needExplain + '; it counts growth only, not today\'s shortage, so keeping pace does not mean there is no shortage.');
         } else {
           setV('psNeedRatio', 'n/a');
           say('DOLA projects little or no household growth for this area, so a production-to-need ratio is not meaningful. Recent permitting: ' +

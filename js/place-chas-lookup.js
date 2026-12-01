@@ -116,6 +116,11 @@
     if (!place) return null;
     var meta = metadata();
     var methods = {
+      'hud-place-file': {
+        label: 'HUD place data',
+        fallback: false,
+        text: 'HUD publishes these figures for this place directly (CHAS place file); no tract splitting.',
+      },
       'population-apportionment': {
         label: 'Population-share',
         fallback: false,

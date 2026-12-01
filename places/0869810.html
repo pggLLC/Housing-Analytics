@@ -35,54 +35,40 @@
   <script id="place-data" type="application/json">
 {
   "name": "Sherrelwood",
-  "tract_count": 6,
-  "place_area_sqm": 6374550.7,
+  "source": "hud-place-file",
   "coverage_share": 1.0,
   "low_confidence": false,
-  "source": "population-apportionment",
-  "summary": {
-    "total_renter_hh": 1847.1,
-    "total_owner_hh": 4686.1,
-    "renter_cb30_count": 1131.1,
-    "renter_cb30_share": 0.6124,
-    "renter_cb50_count": 565.9,
-    "renter_cb50_share": 0.3064,
-    "owner_cb30_count": 1513.7,
-    "owner_cb30_share": 0.323,
-    "owner_cb50_count": 625.5,
-    "owner_cb50_share": 0.1335
-  },
   "renter_hh_by_ami": {
     "lte30": {
-      "total": 386.8,
-      "cost_burdened_30pct": 351.6,
-      "cost_burdened_50pct": 332.9,
-      "pct_cost_burdened_30": 0.9091,
-      "pct_cost_burdened_50": 0.8607
+      "total": 380.0,
+      "cost_burdened_30pct": 365.0,
+      "cost_burdened_50pct": 340.0,
+      "pct_cost_burdened_30": 0.9605,
+      "pct_cost_burdened_50": 0.8947
     },
     "31to50": {
-      "total": 665.0,
-      "cost_burdened_30pct": 590.8,
-      "cost_burdened_50pct": 233.0,
-      "pct_cost_burdened_30": 0.8884,
-      "pct_cost_burdened_50": 0.3504
+      "total": 760.0,
+      "cost_burdened_30pct": 675.0,
+      "cost_burdened_50pct": 270.0,
+      "pct_cost_burdened_30": 0.8882,
+      "pct_cost_burdened_50": 0.3553
     },
     "51to80": {
-      "total": 347.9,
-      "cost_burdened_30pct": 188.7,
+      "total": 375.0,
+      "cost_burdened_30pct": 225.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.5426,
+      "pct_cost_burdened_30": 0.6,
       "pct_cost_burdened_50": 0.0
     },
     "81to100": {
-      "total": 110.2,
+      "total": 125.0,
       "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
       "pct_cost_burdened_30": 0.0,
       "pct_cost_burdened_50": 0.0
     },
     "100plus": {
-      "total": 337.2,
+      "total": 350.0,
       "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
       "pct_cost_burdened_30": 0.0,
@@ -91,60 +77,55 @@
   },
   "owner_hh_by_ami": {
     "lte30": {
-      "total": 532.7,
-      "cost_burdened_30pct": 385.2,
-      "cost_burdened_50pct": 322.4,
-      "pct_cost_burdened_30": 0.7231,
-      "pct_cost_burdened_50": 0.6053
+      "total": 510.0,
+      "cost_burdened_30pct": 365.0,
+      "cost_burdened_50pct": 315.0,
+      "pct_cost_burdened_30": 0.7157,
+      "pct_cost_burdened_50": 0.6176
     },
     "31to50": {
-      "total": 701.4,
-      "cost_burdened_30pct": 385.7,
-      "cost_burdened_50pct": 234.8,
-      "pct_cost_burdened_30": 0.5499,
-      "pct_cost_burdened_50": 0.3348
+      "total": 615.0,
+      "cost_burdened_30pct": 310.0,
+      "cost_burdened_50pct": 210.0,
+      "pct_cost_burdened_30": 0.5041,
+      "pct_cost_burdened_50": 0.3415
     },
     "51to80": {
-      "total": 1269.6,
-      "cost_burdened_30pct": 600.9,
-      "cost_burdened_50pct": 51.2,
-      "pct_cost_burdened_30": 0.4733,
-      "pct_cost_burdened_50": 0.0403
+      "total": 1190.0,
+      "cost_burdened_30pct": 535.0,
+      "cost_burdened_50pct": 45.0,
+      "pct_cost_burdened_30": 0.4496,
+      "pct_cost_burdened_50": 0.0378
     },
     "81to100": {
-      "total": 758.2,
-      "cost_burdened_30pct": 122.4,
-      "cost_burdened_50pct": 17.1,
-      "pct_cost_burdened_30": 0.1615,
-      "pct_cost_burdened_50": 0.0225
+      "total": 665.0,
+      "cost_burdened_30pct": 90.0,
+      "cost_burdened_50pct": 15.0,
+      "pct_cost_burdened_30": 0.1353,
+      "pct_cost_burdened_50": 0.0226
     },
     "100plus": {
-      "total": 1424.2,
-      "cost_burdened_30pct": 19.5,
+      "total": 1280.0,
+      "cost_burdened_30pct": 25.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.0136,
+      "pct_cost_burdened_30": 0.0195,
       "pct_cost_burdened_50": 0.0
     }
   },
-  "acs_anchor": {
-    "applied": false,
-    "acs_occupied_hh": 6533,
-    "base_hh": 6580.5,
-    "superseded_by": "tenure_anchor"
+  "summary": {
+    "total_renter_hh": 1990.0,
+    "total_owner_hh": 4260.0,
+    "renter_cb30_count": 1265.0,
+    "renter_cb50_count": 610.0,
+    "owner_cb30_count": 1325.0,
+    "owner_cb50_count": 585.0,
+    "renter_cb30_share": 0.6357,
+    "renter_cb50_share": 0.3065,
+    "owner_cb30_share": 0.311,
+    "owner_cb50_share": 0.1373
   },
-  "tenure_anchor": {
-    "applied": true,
-    "source": "data/hna/summary DP04_0046E/DP04_0047E place-level tenure",
-    "renter_scale": 0.8315,
-    "owner_scale": 1.075,
-    "acs_renter_hh": 1847.0,
-    "acs_owner_hh": 4686.0,
-    "base_renter_hh_before": 2221.4,
-    "base_owner_hh_before": 4359.1,
-    "renter_share_before": 0.3376,
-    "renter_share_after": 0.2827,
-    "rates_preserved": true
-  },
+  "tract_count": 6,
+  "place_area_sqm": 6374550.7,
   "chas_meta": {
     "vintage_chas": "2018-2022",
     "coverage_warn_threshold": 0.8
@@ -234,15 +215,15 @@
     "recommendation": "Rental + ownership mix",
     "recommendation_detail": "This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership.",
     "data_quality": "High",
-    "renter_cost_burdened": 1131.1,
-    "owner_cost_burdened": 1513.7,
-    "severe_renter_cost_burdened": 565.9,
-    "moderate_income_renter_households": 458.1,
-    "moderate_income_owner_cost_burdened": 723.3,
+    "renter_cost_burdened": 1265,
+    "owner_cost_burdened": 1325,
+    "severe_renter_cost_burdened": 610,
+    "moderate_income_renter_households": 500,
+    "moderate_income_owner_cost_burdened": 625,
     "existing_rental_gap_lte80": 0,
     "rental_pressure_tier": "Very High",
     "ownership_pressure_tier": "Very High",
-    "ownership_fit_tier": "Low",
+    "ownership_fit_tier": "Moderate",
     "affordability_classification": "stretch",
     "affordability_near_line": null,
     "caveats": [
@@ -271,7 +252,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../places-hub.html#/places">Places and need</a></li><li><a href="index.html">Place profiles</a></li><li><span aria-current="page">Sherrelwood</span></li></ol></nav>
       <p class="profile-county">Colorado · Adams County</p>
       <h1>Sherrelwood</h1>
-      <p class="place-sub">Housing need in Sherrelwood: about 6,533 households, and 61.2% of renters pay 30% or more of their income for housing (HUD’s count of households by income and housing cost, 2018 to 2022).</p>
+      <p class="place-sub">Sherrelwood: about 6,250 households live here, and 63.6% of renters pay 30% or more of their income for housing (HUD’s count of households by income and housing cost, 2018 to 2022).</p>
       <p class="profile-open"><a class="button-link" href="../places-hub.html#/place/0869810">Full Housing Needs Assessment</a> <span class="note">Six chapters on Sherrelwood, with charts and sources.</span></p>
     </header>
 
@@ -426,6 +407,10 @@
       })();
       var chasMeta = data.chas_meta || {};
       var chasMethods = {
+        'hud-place-file': {
+          label: 'HUD place data',
+          detail: 'HUD publishes these figures for this place directly.'
+        },
         'population-apportionment': {
           label: 'Population-share',
           detail: 'This record uses population-share apportionment.'
@@ -448,14 +433,15 @@
       var lowCoverage = data.low_confidence === true ||
         (Number.isFinite(coverageShare) && Number.isFinite(coverageThreshold) && coverageShare < coverageThreshold);
       setV('psChasVintage', chasMeta.vintage_chas || 'Not available');
-      setV('psSource', 'TIGER 2024 tract join');
+      var hudPlace = data.source === 'hud-place-file';
+      setV('psSource', hudPlace ? 'HUD CHAS place file' : 'TIGER 2024 tract join');
       setV('psChasMethod', chasMethod.label);
       setV('psTracts', data.tract_count);
-      setV('psCoverage', (data.coverage_share * 100).toFixed(1) + '%');
+      setV('psCoverage', hudPlace ? 'Whole place' : (data.coverage_share * 100).toFixed(1) + '%');
       var chasWarning = document.getElementById('psChasWarning');
       if (chasWarning) {
         chasWarning.textContent = 'Place-level HUD CHAS ' + (chasMeta.vintage_chas || 'vintage not available') +
-          ' figures are apportioned from tract data, not measured directly. ' +
+          (hudPlace ? ' figures, as HUD publishes them for this place. ' : ' figures are apportioned from tract data, not measured directly. ') +
           chasMethod.detail +
           (lowCoverage
             ? ' Low coverage: matched tracts cover ' + (coverageShare * 100).toFixed(1) +
@@ -495,7 +481,7 @@
         var r = pvn.ratio_recent_production_to_10yr_need;
         if (r != null) {
           setVc('psNeedRatio', (r > 99 ? '>99' : r.toFixed(2)) + '×', r >= 1 ? 'good' : r >= 0.5 ? 'warn' : 'bad');
-          var closes = r >= 1 ? 'more than covers' : 'covers only ' + Math.round(r * 100) + '% of';
+          var closes = r >= 1 ? 'keeps pace with' : 'covers only ' + Math.round(r * 100) + '% of';
           var needExplain = pvn.need_method === 'place_permit_blend'
             ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by a 50/50 blend of its household share and its share of county building permits' +
               (pvn.blended_share_used != null ? ' (blended share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
@@ -504,7 +490,7 @@
               Math.round((pvn.county_share_used || 0) * 100) + '%)';
           say('At the recent pace (' + one(avg.value) + ' permitted units/yr, ' + (avg.window || '') + '), production ' + closes +
               ' the projected growth need of ' + one(pvn.annual_need_10yr_dola) + ' units/yr over the 10 years from ' + pvn.need_base_year +
-              '. ' + needExplain + '; it excludes existing shortfalls, so treat it as a floor.');
+              '. ' + needExplain + '; it counts growth only, not today\'s shortage, so keeping pace does not mean there is no shortage.');
         } else {
           setV('psNeedRatio', 'n/a');
           say('DOLA projects little or no household growth for this area, so a production-to-need ratio is not meaningful. Recent permitting: ' +

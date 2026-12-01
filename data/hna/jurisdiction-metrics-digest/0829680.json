@@ -1,7 +1,7 @@
 {
   "schema": "jurisdiction-metrics-digest/v1",
   "generated_from": {
-    "ranking_index_generated_at": "2026-11-29T14:39:28Z",
+    "ranking_index_generated_at": "2026-12-01T05:30:28Z",
     "ranking_index_version": "1.0",
     "builder": "scripts/hna/build_jurisdiction_metrics_digest.mjs",
     "economic_bridge": "scripts/hna/economic_housing_bridge.py"
@@ -121,10 +121,10 @@
       "denominator_floor_applied": true
     },
     "pct_renter_severe_burdened": {
-      "value": 29.8,
+      "value": 10.8,
       "geography_level": "place",
       "confidence": "low",
-      "source_id": "hud-chas-place-apportioned",
+      "source_id": "hud-chas-place",
       "as_of": "HUD CHAS 2018-2022",
       "measure_type": "level",
       "denominator_key": "renter_households",
@@ -136,7 +136,7 @@
       "value": null,
       "geography_level": "place",
       "confidence": "low",
-      "source_id": "hud-chas-place-apportioned",
+      "source_id": "hud-chas-place",
       "as_of": "HUD CHAS 2018-2022",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
@@ -177,10 +177,10 @@
       "measure_type": "level"
     },
     "pct_burdened_lte30": {
-      "value": 72.5,
+      "value": 0,
       "geography_level": "place",
       "confidence": "low",
-      "source_id": "hud-chas-place-apportioned",
+      "source_id": "hud-chas-place",
       "as_of": "HUD CHAS 2018-2022",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
@@ -189,10 +189,10 @@
       "denominator_floor_applied": true
     },
     "pct_burdened_31to50": {
-      "value": 78,
+      "value": 40,
       "geography_level": "place",
       "confidence": "low",
-      "source_id": "hud-chas-place-apportioned",
+      "source_id": "hud-chas-place",
       "as_of": "HUD CHAS 2018-2022",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
@@ -201,10 +201,10 @@
       "denominator_floor_applied": true
     },
     "pct_burdened_51to80": {
-      "value": 33.3,
+      "value": 0,
       "geography_level": "place",
       "confidence": "low",
-      "source_id": "hud-chas-place-apportioned",
+      "source_id": "hud-chas-place",
       "as_of": "HUD CHAS 2018-2022",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
@@ -216,7 +216,7 @@
       "value": 0,
       "geography_level": "place",
       "confidence": "low",
-      "source_id": "hud-chas-place-apportioned",
+      "source_id": "hud-chas-place",
       "as_of": "HUD CHAS 2018-2022",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
@@ -225,10 +225,10 @@
       "denominator_floor_applied": true
     },
     "pct_burdened_100plus": {
-      "value": 15.4,
+      "value": 0,
       "geography_level": "place",
       "confidence": "low",
-      "source_id": "hud-chas-place-apportioned",
+      "source_id": "hud-chas-place",
       "as_of": "HUD CHAS 2018-2022",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
@@ -237,10 +237,10 @@
       "denominator_floor_applied": true
     },
     "pct_owner_burdened_30plus": {
-      "value": 19,
+      "value": 41.7,
       "geography_level": "place",
       "confidence": "low",
-      "source_id": "hud-chas-place-apportioned",
+      "source_id": "hud-chas-place",
       "as_of": "HUD CHAS 2018-2022",
       "measure_type": "level",
       "denominator_key": "owner_households",
@@ -285,7 +285,7 @@
       "geography_level": "place",
       "confidence": "missing",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "level"
     },
     "future_units_reading": {
@@ -293,7 +293,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "level"
     },
     "future_units_growth_20yr": {
@@ -559,7 +559,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "resident_gap_pressure_score": {
@@ -567,7 +567,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "workforce_gap_pressure_score": {
@@ -575,11 +575,11 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "cost_burden_pressure_score": {
-      "value": 60.2,
+      "value": 30.3,
       "geography_level": "place",
       "confidence": "low",
       "source_id": "acs-grapi-and-hud-chas-blend",
@@ -591,7 +591,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "future_pressure_score": {
@@ -607,7 +607,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "commuter_pressure_score": {
@@ -627,15 +627,15 @@
       "measure_type": "derived"
     },
     "community_need_core_score": {
-      "value": 37.8,
+      "value": 30.3,
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "community_need_augmented_raw": {
-      "value": 41.5,
+      "value": 33.3,
       "geography_level": "place",
       "confidence": "low",
       "source_id": "acs-profile",
@@ -643,11 +643,11 @@
       "measure_type": "level"
     },
     "community_need_score": {
-      "value": 25.8,
+      "value": 12.2,
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "opportunity_score": {
@@ -659,11 +659,11 @@
       "measure_type": "derived"
     },
     "overall_need_score_raw": {
-      "value": 26.7,
+      "value": 19.2,
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "score_confidence_multiplier": {
@@ -671,15 +671,15 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "overall_need_score": {
-      "value": 23.2,
+      "value": 16.7,
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "latest_lihtc_year": {
@@ -727,7 +727,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "recency_basis": {
@@ -807,7 +807,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "recency_score_4pct": {
@@ -815,7 +815,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "recency_score_state_credit": {
@@ -823,7 +823,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "recency_score_competitive": {
@@ -831,7 +831,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "regional_latest_lihtc_year": {
@@ -879,7 +879,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "regional_recency_score_9pct": {
@@ -887,7 +887,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "regional_recency_score_4pct": {
@@ -895,7 +895,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "regional_recency_score_state_credit": {
@@ -903,7 +903,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "regional_recency_score_competitive": {
@@ -911,7 +911,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "regional_pma_miles": {
@@ -999,50 +999,50 @@
       "measure_type": "level"
     },
     "pct_ami_lte30": {
-      "value": 11,
+      "value": 22.4,
       "geography_level": "place",
       "confidence": "medium",
-      "source_id": "hud-chas-place-apportioned",
+      "source_id": "hud-chas-place",
       "as_of": "HUD CHAS 2018-2022",
       "measure_type": "level",
       "denominator_key": "chas_households_with_ami",
-      "denominator": 109.1,
+      "denominator": 85,
       "min_denominator": 50,
       "denominator_floor_applied": false
     },
     "pct_ami_31to50": {
-      "value": 12.2,
+      "value": 16.5,
       "geography_level": "place",
       "confidence": "medium",
-      "source_id": "hud-chas-place-apportioned",
+      "source_id": "hud-chas-place",
       "as_of": "HUD CHAS 2018-2022",
       "measure_type": "level",
       "denominator_key": "chas_households_with_ami",
-      "denominator": 109.1,
+      "denominator": 85,
       "min_denominator": 50,
       "denominator_floor_applied": false
     },
     "pct_ami_51to80": {
-      "value": 21.5,
+      "value": 22.4,
       "geography_level": "place",
       "confidence": "medium",
-      "source_id": "hud-chas-place-apportioned",
+      "source_id": "hud-chas-place",
       "as_of": "HUD CHAS 2018-2022",
       "measure_type": "level",
       "denominator_key": "chas_households_with_ami",
-      "denominator": 109.1,
+      "denominator": 85,
       "min_denominator": 50,
       "denominator_floor_applied": false
     },
     "pct_ami_gt80": {
-      "value": 55.3,
+      "value": 38.8,
       "geography_level": "place",
       "confidence": "medium",
-      "source_id": "hud-chas-place-apportioned",
+      "source_id": "hud-chas-place",
       "as_of": "HUD CHAS 2018-2022",
       "measure_type": "level",
       "denominator_key": "chas_households_with_ami",
-      "denominator": 109.1,
+      "denominator": 85,
       "min_denominator": 50,
       "denominator_floor_applied": false
     },
@@ -1159,7 +1159,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived",
       "formula_note": "Bounded 0-100 descriptive blend: place home-value pressure (30%), county service-sector share pressure (25%), place commute-ratio pressure (25%), county wage-gap pressure (20%). Not used for ranking."
     },
@@ -1168,7 +1168,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "workforce_housing_commute_pressure": {
@@ -1176,7 +1176,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "workforce_housing_service_sector_pressure": {
@@ -1200,7 +1200,7 @@
       "geography_level": "place",
       "confidence": "missing",
       "source_id": "economic-housing-bridge",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "level",
       "unavailable_reason_code": "median_gross_rent_not_published",
       "unavailable_reason": "The Census publishes no median gross rent for this place, so the rent gap and rent burden cannot be calculated."
@@ -1210,7 +1210,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "level"
     },
     "wage_affordability_rent_burden_pct": {
@@ -1218,7 +1218,7 @@
       "geography_level": "place",
       "confidence": "missing",
       "source_id": "economic-housing-bridge",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "rate",
       "unavailable_reason_code": "median_gross_rent_not_published",
       "unavailable_reason": "The Census publishes no median gross rent for this place, so the rent gap and rent burden cannot be calculated."
@@ -1280,11 +1280,11 @@
       "measure_type": "level"
     },
     "ownership_need_recommendation": {
-      "value": "Verify locally",
+      "value": "Ownership-supportive strategy",
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "ownership_need_data_quality": {
@@ -1292,47 +1292,47 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "level"
     },
     "ownership_need_renter_cost_burdened": {
-      "value": 7.2,
+      "value": 4,
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "level"
     },
     "ownership_need_owner_cost_burdened": {
-      "value": 17.5,
+      "value": 20,
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "level"
     },
     "ownership_need_severe_renter_cost_burdened": {
-      "value": 5.1,
+      "value": 4,
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "level"
     },
     "ownership_need_moderate_income_renter_households": {
-      "value": 6,
+      "value": 19,
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "level"
     },
     "ownership_need_moderate_income_owner_cost_burdened": {
-      "value": 6,
+      "value": 8,
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "level"
     },
     "ownership_need_existing_rental_gap_lte80": {
@@ -1340,7 +1340,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "level"
     },
     "ownership_need_rental_pressure_tier": {
@@ -1348,15 +1348,15 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "ownership_need_ownership_pressure_tier": {
-      "value": "Low",
+      "value": "Very High",
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "ownership_need_ownership_fit_tier": {
@@ -1364,7 +1364,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     },
     "ownership_need_affordability_classification": {
@@ -1372,15 +1372,15 @@
       "geography_level": "place",
       "confidence": "missing",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "level"
     },
     "rank": {
-      "value": 476,
+      "value": 528,
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-11-29T14:39:28Z",
+      "as_of": "2026-12-01T05:30:28Z",
       "measure_type": "derived"
     }
   }

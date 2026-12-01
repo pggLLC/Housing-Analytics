@@ -2634,7 +2634,8 @@
       shown.neededPerYear = annualNeed;
       shown.ratio = ratio;
       setRatio(ratio > 99 ? '>99×' : `${ratio.toFixed(2)}×`);
-      const coverage = ratio >= 1 ? 'more than covers' : `covers ~${Math.round(ratio * 100)}% of`;
+      // Growth only, so "more than covers" read as "no shortage" (1 Dec 2026 head-to-head): say keeps pace with.
+      const coverage = ratio >= 1 ? 'keeps pace with' : `covers ~${Math.round(ratio * 100)}% of`;
       const pace = `Production vs need: recent permitting of ${fmt(avg.value)} units/yr `
         + `(Census BPS ${avg.window}; ${fmt(sf.value || 0)} single-family / ${fmt(mf.value || 0)} multifamily) `
         + `${coverage} the ${fmt(annualNeed)} units/yr needed to reach `;
