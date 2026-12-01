@@ -52,7 +52,12 @@ for (const [geoid, p] of Object.entries(places)) {
     const den = E.projectCaptureDenominator(r);
     // No denominator means the demand data is unavailable, not zero renters.
     const qualified = den && Number.isFinite(Number(den.value)) ? Math.round(Number(den.value)) : null;
-    return { qualified, existing: r.lihtcUnits == null ? null : r.lihtcUnits };
+    // Penetration divides existing tax-credit homes by renters who qualify for any tax-credit tier
+    // (20 to 80% AMI), the engine's own rule (js/market-analysis.js CHFA_PENETRATION_TIERS); capture
+    // divides a new project's homes by renters who qualify for its tier (60% AMI).
+    const anyRaw = den ? (den.penetrationValue != null ? den.penetrationValue : den.value) : null;
+    const any = Number.isFinite(Number(anyRaw)) && anyRaw != null ? Math.round(Number(anyRaw)) : null;
+    return { qualified, qualified_any_tier: any, existing: r.lihtcUnits == null ? null : r.lihtcUnits };
   }, { lat: p.lat, lon: p.lng, miles: MILES });
   if (!got) { missing++; continue; }
   out[geoid] = got;
@@ -63,12 +68,13 @@ server.close();
 const revision = execFileSync('git', ['-C', ROOT, 'rev-parse', 'HEAD']).toString().trim();
 const meta = {
   title: 'Qualifying renter households and existing tax-credit homes within 15 miles of each Colorado place',
-  method: 'Market analysis engine (js/market-analysis.js) run at each place center with a 15-mile market area: qualifying renters are the project capture denominator (60% AMI, 1-3 bedrooms, CHFA Market Study Guide demand rules); existing homes are the tax-credit homes the engine counts in the area.',
+  method: 'Market analysis engine (js/market-analysis.js) run at each place center with a 15-mile market area: qualified is the project capture denominator (renters who qualify at 60% AMI, 1-3 bedrooms, CHFA Market Study Guide demand rules); qualified_any_tier is the penetration denominator (renters who qualify at any tax-credit tier, 20 to 80% AMI); existing homes are the tax-credit homes the engine counts in the area. Each tract counts the share of its homes inside the circle: a town wholly inside counts in full, the rest by land share (2020 Census homes by town and tract).',
+  fields: { qualified: 'capture denominator: renter households qualifying at 60% AMI', qualified_any_tier: 'penetration denominator: renter households qualifying at 20 to 80% AMI', existing: 'existing tax-credit homes in the circle' },
   miles: MILES,
   capture_limit: 0.85,
   capture_limit_source: 'CHFA 2027-2028 QAP (adopted), Section 2.B Market Conditions: capture rates above 85 percent are not accepted without additional data to support demand',
   capture_limit_url: 'https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US',
-  sources: ['data/market/chfa_renter_demand_co.json', 'data/chfa-lihtc.json', 'data/co-place-centroids.json'],
+  sources: ['data/market/chfa_renter_demand_co.json', 'data/chfa-lihtc.json', 'data/co-place-centroids.json', 'data/market/census2020-place-tract-housing-co.json', 'data/market/place_extents_co.json'],
   built_from: revision,
   generated: new Date().toISOString().slice(0, 10),
   places: Object.keys(out).length,
