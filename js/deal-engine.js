@@ -1598,7 +1598,7 @@
     }
     // The state credit has its own gap test (2027-28 QAP p.33: "The state credit amount calculation will be subject to a
     // three-test method that is like the Federal Credit method above"), so it is held to the gap the federal equity
-    // leaves after the same other sources Method Two counts. Until 1 Dec 2026 it was never trimmed, and a deal whose
+    // leaves after the same other sources Method Two counts. Before deep dive 2 it was never trimmed, and a deal whose
     // federal credit already closed the gap showed the whole state equity as a surplus (deal math deep dive 2, finding 3).
     // Which credit CHFA trims first is its call; the total credit equity is the same either way. The state credit only
     // counts once marked awarded (dc-state-awarded), and CHFA re-runs the gap test at final allocation, so the hold

@@ -144,7 +144,7 @@
   }
 
   function _applyUnderwritingRules(doc) {
-    // CHFA 2027-28 QAP 3.M.3 developer fee limit by size: 12% at 51 homes or more, 15% at 50 or fewer. Until 1 Dec 2026
+    // CHFA 2027-28 QAP 3.M.3 developer fee limit by size: 12% at 51 homes or more, 15% at 50 or fewer. Before deep dive 2
     // the card used 15% at every size, about $0.6M too much on a 60-home deal (deal math deep dive 2, finding 4).
     var fee = doc && doc.rules && doc.rules.developer_fee_limit;
     DEFAULT_ASSUMPTIONS.devFeeTiers = fee && fee.status === 'adopted' && Array.isArray(fee.tiers) ? fee.tiers : null;
