@@ -80,7 +80,8 @@ async function openPage(search, savedSubject, options = {}) {
   await waitFor(() => {
     const c = d.getElementById('dc-county-select');
     return c && (c.options.length > 60 || options.missing && options.missing.includes('hud-fmr-income-limits.json'));
-  }, 'the county list to load', 20000, errors.concat(['HudFmr loaded=' + (w.HudFmr && w.HudFmr.isLoaded())]));
+  // A share link's page restores ~30 KB of fields before the list settles: 5 s here, past 20 s on a busy CI runner.
+  }, 'the county list to load', search ? 45000 : 20000, errors.concat(['HudFmr loaded=' + (w.HudFmr && w.HudFmr.isLoaded())]));
   // Hydration fires at 350 ms and may wait on async options; let it settle.
   await sleep(search ? 2500 : 600);
   return { w, d, errors };
