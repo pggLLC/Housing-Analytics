@@ -592,6 +592,19 @@ test('partial household bands give no household total and no tenure conclusion',
   assert.match(out.recommendationDetail, /household count \(income bands incomplete\)/);
   walkNoBadNumbers(out, 'partial total');
 });
+test('both household totals incomplete keep measured burden and the disclosure, not zeros', () => {
+  const out = partialBands('total', ['renter', 'owner']);
+  assert.strictEqual(out.renterHouseholds, null, 'no zero-filled renter total');
+  assert.strictEqual(out.ownerHouseholds, null, 'no zero-filled owner total');
+  assert.strictEqual(out.renterCostBurdened, 800, 'measured renter burden stays');
+  assert.strictEqual(out.ownerCostBurdened, 600, 'measured owner burden stays');
+  assert.strictEqual(out.tenureMixRecommendation, 'Insufficient data - verify locally');
+  assert.match(out.recommendationDetail, /renter household count \(income bands incomplete\)/);
+  assert.match(out.recommendationDetail, /owner household count \(income bands incomplete\)/);
+  assert.notStrictEqual(out.dataQuality, 'Unavailable');
+  assert.strictEqual(out.dataQuality, 'Low');
+  walkNoBadNumbers(out, 'both partial totals');
+});
 test('complete bands with no summary still sum to a measured total', () => {
   const out = partialBands('burden', []);
   assert.notStrictEqual(out.renterCostBurdened, null);

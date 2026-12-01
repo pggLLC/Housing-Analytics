@@ -550,7 +550,10 @@
     input = input || {};
     var caveats = [SCREENING_CAVEAT];
     var chas = normalizeChas(input);
-    if (!chas || (!chas.renterHouseholds && !chas.ownerHouseholds)) return unavailable(input);
+    // Totals left null by incomplete income bands are a partial record, not an absent one: keep
+    // the measured counts and the disclosure instead of the zero-filled fallback (Codex #3113).
+    var bandsIncomplete = !!chas && (chas.missing || []).some(function (m) { return m.indexOf('(income bands incomplete)') !== -1; });
+    if (!chas || (!chas.renterHouseholds && !chas.ownerHouseholds && !bandsIncomplete)) return unavailable(input);
 
     var missing = chas.missing || [];
     var renterMissing = chas.renterHouseholds == null || missing.some(function (m) { return m.indexOf('renter cost burden') === 0; });
