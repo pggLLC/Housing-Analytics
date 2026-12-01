@@ -17,27 +17,31 @@ ok(m.feature_count === doc.features.length, `feature_count ${m.feature_count} ma
 ok(doc.features.every((f) => f.properties && f.properties.sfha === true && f.properties.risk_category === 'high'),
   'every polygon is a high-risk (SFHA) zone, as the environmental screen reads it');
 
-// Polygons whose first vertex falls in a box: a regional floor, so a lost tile shows as a near-empty region.
 // Simplifying can collapse a sliver to nothing; the screen skips those, and they stay rare.
 const rings = (g) => (g && g.coordinates && g.coordinates.length ? (g.type === 'Polygon' ? g.coordinates : g.coordinates[0]) : null);
 const empty = doc.features.filter((f) => !rings(f.geometry)).length;
 ok(empty <= doc.features.length / 1000, `${empty} polygons emptied by simplifying`);
-const inBox = (b) => doc.features.filter((f) => {
-  const r = rings(f.geometry);
-  if (!r) return false;
-  const [x, y] = r[0][0];
-  return x > b[0] && x < b[2] && y > b[1] && y < b[3];
-}).length;
-const regions = {
-  'Grand Valley (Mesa County)': [-109.06, 38.9, -108.2, 39.3],
-  'Durango and Animas valley': [-108.1, 37.1, -107.7, 37.5],
-  'Denver metro': [-105.2, 39.5, -104.7, 39.95],
-  'Arkansas valley (Prowers)': [-102.75, 37.9, -102.04, 38.2],
+// Every 1-degree cell of the state, against half the polygons it held when the file was rebuilt on 2026-12-01
+// from a fetch that checked FEMA's own count for every tile. A lost tile anywhere empties part of a cell and
+// fails here; FEMA map updates move counts far less than half. Keys are floor(lon),floor(lat) of each
+// polygon's first vertex; the 13 cells with under 20 polygons (41 in all) are left out.
+const FLOOR = {
+  '-103,37': 12, '-103,38': 44, '-103,40': 40, '-104,39': 65, '-104,40': 107, '-105,37': 56, '-105,38': 1135,
+  '-105,39': 2019, '-105,40': 554, '-106,38': 206, '-106,39': 2086, '-106,40': 2887, '-107,37': 62, '-107,38': 213,
+  '-107,39': 736, '-107,40': 135, '-108,37': 766, '-108,38': 406, '-108,39': 277, '-108,40': 32, '-109,37': 67,
+  '-109,38': 69, '-109,39': 87, '-109,40': 104,
 };
-// Floors well under today's counts (Grand Valley 300+, Durango 600+, Denver 2,000+, Prowers 90+).
-const floor = { 'Grand Valley (Mesa County)': 150, 'Durango and Animas valley': 300, 'Denver metro': 1000, 'Arkansas valley (Prowers)': 40 };
-for (const [name, b] of Object.entries(regions)) {
-  const n = inBox(b);
-  ok(n >= floor[name], `${name}: ${n} high-risk flood polygons, expected at least ${floor[name]}`);
+const cells = {};
+for (const f of doc.features) {
+  const r = rings(f.geometry);
+  if (!r) continue;
+  const [x, y] = r[0][0];
+  const k = Math.floor(x) + ',' + Math.floor(y);
+  cells[k] = (cells[k] || 0) + 1;
 }
+const short = Object.entries(FLOOR).filter(([k, n]) => (cells[k] || 0) < n).map(([k, n]) => `${k}: ${cells[k] || 0} (floor ${n})`);
+ok(!short.length, `1-degree cells below half their 2026-12-01 count: ${short.join('; ')}`);
+// Named places from the 2026-12-01 failure, in plain words: Grand Junction and Fruita sit in cell -109,39 and
+// Durango in -108,37 (the old file held 23 and 126 polygons there).
+ok((cells['-109,39'] || 0) >= 150 && (cells['-108,37'] || 0) >= 600, `Grand Valley ${cells['-109,39']}, Durango area ${cells['-108,37']}`);
 console.log(`flood zones coverage: ${checks} checks passed`);
