@@ -1,0 +1,73 @@
+"""The 2026 estimate layer: shape, ranges and that it never overwrites a sourced figure."""
+import json
+import os
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EST = os.path.join(ROOT, 'data', 'hna', 'estimate-2026.json')
+PLACE_CHAS = os.path.join(ROOT, 'data', 'hna', 'place-chas.json')
+
+
+def load(p):
+    with open(p, encoding='utf-8') as fh:
+        return json.load(fh)
+
+
+def records():
+    d = load(EST)
+    yield from d['counties'].items()
+    yield from d['places'].items()
+
+
+def test_meta_labels_it_an_estimate_with_inputs_and_limits():
+    m = load(EST)['meta']
+    assert m['label'] == '2026 estimate'
+    assert m['target_year'] == 2026
+    for key in ('households_towns', 'households_counties', 'renter_share', 'income_tiers_and_burden'):
+        assert m['inputs'][key]
+    assert len(m['not_covered']) >= 3
+    assert m['county_count'] == 64
+    assert m['place_count'] > 400
+
+
+def test_every_range_holds_its_estimate():
+    for geoid, r in records():
+        blocks = [r['households']]
+        for tenure in ('renter', 'owner'):
+            t = r.get(tenure) or {}
+            blocks.append(t.get('households'))
+            blocks += [t.get('cost_burdened_30pct'), t.get('cost_burdened_50pct')]
+        for b in filter(None, blocks):
+            assert 0 <= b['low'] <= b['est'] <= b['high'], (geoid, b)
+
+
+def test_tenures_add_to_households_and_burden_never_exceeds_tenure():
+    for geoid, r in records():
+        hh = r['households']['est']
+        rent = r['renter']['households']['est']
+        own = r['owner']['households']['est']
+        assert abs(rent + own - hh) <= 2, geoid
+        for tenure in ('renter', 'owner'):
+            t = r[tenure]
+            if 'cost_burdened_30pct' in t:
+                assert t['cost_burdened_50pct']['est'] <= t['cost_burdened_30pct']['est'] <= t['households']['est'] + 1, geoid
+
+
+def test_sourced_chas_figures_are_carried_unchanged():
+    chas = load(PLACE_CHAS)['places']
+    for geoid, r in load(EST)['places'].items():
+        src = chas[geoid]['summary']
+        if 'chas_2018_2022' not in r['renter']:
+            assert not src['total_renter_hh'], geoid
+            continue
+        assert r['renter']['chas_2018_2022']['households'] == round(src['total_renter_hh']), geoid
+        assert r['renter']['chas_2018_2022']['cost_burdened_30pct'] == round(src['renter_cb30_count']), geoid
+
+
+def test_file_is_fresh(tmp_path):
+    """The committed file matches a rebuild from the committed inputs."""
+    out = tmp_path / 'estimate-2026.json'
+    subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'hna', 'build_estimate_2026.py'), '--out', str(out)],
+                   check=True, capture_output=True)
+    assert json.loads(out.read_text()) == load(EST), 'rerun python3 scripts/hna/build_estimate_2026.py'

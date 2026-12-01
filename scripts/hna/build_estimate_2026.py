@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+"""
+scripts/hna/build_estimate_2026.py — the "2026 estimate" layer: households,
+renters and cost-burdened households carried forward to 2026 from public data.
+
+It never replaces a sourced figure. HUD CHAS 2018-2022 and ACS 2020-2024 stay
+as they are; this file sits beside them, labelled as a modeled estimate, with
+its inputs, dates and a range.
+
+Method (one place or county):
+  1. Households, 2026.
+     Towns:    SDO occupied housing units, July 2025 (V2025 municipal estimate)
+               x county SDO households 2026 / 2025 (V2025 forecast).
+     Counties: SDO households 2026 (V2025 forecast) directly.
+     CDPs (no SDO town estimate): ACS 2020-2024 occupied units (DP04_0046E +
+               DP04_0047E, centered on 2022) x county SDO households 2026 / 2022.
+  2. Renter share: ACS 2020-2024 renter-occupied share (DP04_0047PE), held.
+  3. Income tiers: HUD CHAS 2018-2022 tier shares within each tenure, held.
+     CHAS tiers are measured against each year's HUD area median income, so
+     holding the share assumes incomes kept pace with the median.
+  4. Cost burden: HUD CHAS 2018-2022 burden rate in each tier, applied to the
+     2026 tier counts. Rates stay HUD's; only the counts become 2026.
+
+Range (90%): the published 90% margins (ACS renter share, HUD CHAS burdened
+and total cells) and SDO's one-year forecast miss (data/hna/forecast-error.json,
+two in three, scaled to 90% by 1.645), combined as relative errors in
+quadrature. The range does not cover the assumptions in steps 3 and 4.
+
+Inputs:
+  data/hna/source/sdo_muni_households.json  (scripts/hna/fetch_sdo_muni_households.py)
+  data/hna/source/dola_household_county.csv (SDO V2025, prepared Oct 2026)
+  data/hna/acs-reliability.json             (ACS 2020-2024 5-year, DP04)
+  data/hna/place-chas.json                  (HUD CHAS 2018-2022 place file)
+  data/hna/source/chas/2018thru2022/{place-160,county-050}-Table7.csv (margins)
+  data/hna/forecast-error.json, data/hna/place-tract-membership.json
+
+Writes data/hna/estimate-2026.json (or --out PATH). Not yet in build-hna-data.yml (CI freeze):
+rerun it by hand after any input above changes; tests/test_estimate_2026.py fails until you do.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import math
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+HNA = os.path.join(ROOT, 'data', 'hna')
+sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+import fetch_chas as fc  # noqa: E402  (Table 7 layout)
+
+OUT = os.path.join(HNA, 'estimate-2026.json')
+SDO_MUNI = os.path.join(HNA, 'source', 'sdo_muni_households.json')
+SDO_COUNTY = os.path.join(HNA, 'source', 'dola_household_county.csv')
+ACS = os.path.join(HNA, 'acs-reliability.json')
+PLACE_CHAS = os.path.join(HNA, 'place-chas.json')
+MEMBERSHIP = os.path.join(HNA, 'place-tract-membership.json')
+FORECAST_ERROR = os.path.join(HNA, 'forecast-error.json')
+T7_PLACE = os.path.join(HNA, 'source', 'chas', '2018thru2022', 'place-160-Table7.csv')
+T7_COUNTY = os.path.join(HNA, 'source', 'chas', '2018thru2022', 'county-050-Table7.csv')
+
+TARGET_YEAR = 2026
+ACS_CENTER_YEAR = 2022  # ACS 2020-2024 5-year
+TIERS = ('lte30', '31to50', '51to80', '81to100', '100plus')
+Z90_FROM_TWO_IN_THREE = 1.645  # forecast-error.json covers two in three (about one standard deviation)
+WIDE_RANGE = 0.5  # range wider than half the estimate: flagged
+
+
+def load(path):
+    with open(path, encoding='utf-8') as fh:
+        return json.load(fh)
+
+
+def county_households() -> dict[str, dict[int, float]]:
+    out: dict[str, dict[int, float]] = {}
+    with open(SDO_COUNTY, newline='', encoding='utf-8') as fh:
+        next(fh)  # vintage line
+        for r in csv.DictReader(fh):
+            if r['household_type_id'] != '0' or r['age_group_id'] != '0':
+                continue
+            fips = '08' + r['area_code'].zfill(3)
+            out.setdefault(fips, {})[int(r['year'])] = float(r['total_households'])
+    return out
+
+
+def sdo_county_vintage() -> str:
+    with open(SDO_COUNTY, encoding='utf-8') as fh:
+        return fh.readline().split(',')[0].strip()
+
+
+def t7_margins(path: str, key_fn) -> dict[str, dict]:
+    """Per geography, per tenure: 90% margins for the tenure total and the
+    cost-burdened (>30%) and severely burdened (>50%) counts, from HUD's
+    published cell margins (root of summed squares, the Census approximation)."""
+    out = {}
+    blocks = {'renter': (fc.RENTER_HAMFI_BLOCKS, 108), 'owner': (fc.OWNER_HAMFI_BLOCKS, 2)}
+    with open(path, newline='', encoding='latin-1') as fh:
+        for row in csv.DictReader(fh):
+            if str(row.get('st', '')).zfill(2) != '08':
+                continue
+            rec = {}
+            for tenure, (tier_blocks, total_col) in blocks.items():
+                def m(col):
+                    v = row.get(f'T7_moe{col}')
+                    try:
+                        return float(v)
+                    except (TypeError, ValueError):
+                        return 0.0
+                cb30 = cb50 = 0.0
+                for start in tier_blocks.values():
+                    for _, mod, sev in fc.HH_TYPE_CB_OFFSETS:
+                        cb30 += m(start + mod) ** 2 + m(start + sev) ** 2
+                        cb50 += m(start + sev) ** 2
+                rec[tenure] = {'total_moe': m(total_col), 'cb30_moe': math.sqrt(cb30), 'cb50_moe': math.sqrt(cb50)}
+            out[key_fn(row)] = rec
+    return out
+
+
+def share_moe(x: float, mx: float, y: float, my: float) -> float | None:
+    """Census formula for the margin of a proportion x / y (falls back to the
+    ratio formula when the term under the root goes negative)."""
+    if not y:
+        return None
+    p = x / y
+    inner = mx ** 2 - (p ** 2) * (my ** 2)
+    if inner < 0:
+        inner = mx ** 2 + (p ** 2) * (my ** 2)
+    return math.sqrt(inner) / y
+
+
+def forecast_rel_error(fe: dict, pop: float | None, years_out: int) -> float:
+    idx = 0
+    for i, sc in enumerate(fe['sizeClasses']):
+        if pop is None or (pop >= sc['min'] and (sc['max'] is None or pop < sc['max'])):
+            idx = i
+            break
+    yo = max(1, min(years_out, len(fe['yearsOut'])))
+    return fe['errorPct'][idx][yo - 1] / 100.0 * Z90_FROM_TWO_IN_THREE
+
+
+def rng(est: float, rel: float, cap: float | None = None) -> dict:
+    lo = max(0.0, est * (1 - rel))
+    hi = est * (1 + rel)
+    if cap is not None:
+        hi = min(hi, cap)
+    return {'est': round(est), 'low': round(lo), 'high': round(hi)}
+
+
+def acs_val(geo: dict, field: str) -> tuple[float | None, float | None]:
+    c = geo.get(field) or {}
+    return c.get('e'), c.get('m')
+
+
+def build_one(geoid: str, name: str, chas: dict, margins: dict | None, acs: dict,
+              hh_base: float, hh_base_source: str, hh_rel: float) -> dict | None:
+    renter_pct, renter_pct_moe = acs_val(acs, 'DP04_0047PE')
+    if renter_pct is None or hh_base is None:
+        return None
+    renter_share = renter_pct / 100.0
+    rs_rel = (renter_pct_moe / renter_pct) if renter_pct and renter_pct_moe is not None else 0.0
+    os_rel = (renter_pct_moe / (100 - renter_pct)) if renter_pct < 100 and renter_pct_moe is not None else 0.0
+
+    hh = hh_base
+    out = {
+        'name': name,
+        'households': rng(hh, hh_rel),
+        'households_source': hh_base_source,
+        'renter_share_acs_2020_2024': round(renter_share, 4),
+        'renter_share_moe_90': round((renter_pct_moe or 0) / 100.0, 4),
+    }
+    flags = []
+    for tenure, share, share_rel in (('renter', renter_share, rs_rel), ('owner', 1 - renter_share, os_rel)):
+        tiers = chas.get(f'{tenure}_hh_by_ami') or {}
+        chas_total = sum((tiers.get(t) or {}).get('total') or 0 for t in TIERS)
+        cnt = hh * share
+        cnt_rel = math.hypot(hh_rel, share_rel)
+        block = {'households': rng(cnt, cnt_rel)}
+        # The two surveys can disagree on how many households rent (Telluride: CHAS
+        # 2018-2022 says 520 renters, ACS 2020-2024 about 180). ACS is newer and stays
+        # the central figure; when CHAS's share lands outside the ACS range, the range
+        # is widened to take it in and the place is flagged.
+        chas_all = sum((chas.get(f'{tn}_hh_by_ami') or {}).get(t, {}).get('total') or 0
+                       for tn in ('renter', 'owner') for t in TIERS)
+        if chas_all:
+            alt = hh * chas_total / chas_all
+            lo, hi = block['households']['low'], block['households']['high']
+            if alt < lo or alt > hi:
+                block['households']['low'] = round(min(lo, alt))
+                block['households']['high'] = round(max(hi, alt))
+                block['households']['chas_share_estimate'] = round(alt)
+                cnt_rel = max(cnt_rel, abs(alt - cnt) / cnt if cnt else 0)
+                if f'surveys_disagree_on_tenure' not in flags:
+                    flags.append('surveys_disagree_on_tenure')
+        if not chas_total:
+            block['note'] = 'HUD CHAS has no households in this tenure here'
+            out[tenure] = block
+            continue
+        by_tier = {}
+        cb30 = cb50 = 0.0
+        for t in TIERS:
+            td = tiers.get(t) or {}
+            tshare = (td.get('total') or 0) / chas_total
+            tcount = cnt * tshare
+            r30 = td.get('pct_cost_burdened_30') or 0.0
+            r50 = td.get('pct_cost_burdened_50') or 0.0
+            cb30 += tcount * r30
+            cb50 += tcount * r50
+            by_tier[t] = {'households': round(tcount), 'cost_burdened_30pct': round(tcount * r30),
+                          'cost_burdened_50pct': round(tcount * r50)}
+        chas_cb30 = sum((tiers.get(t) or {}).get('cost_burdened_30pct') or 0 for t in TIERS)
+        chas_cb50 = sum((tiers.get(t) or {}).get('cost_burdened_50pct') or 0 for t in TIERS)
+        # Burden-rate margin from HUD's cells; none published for apportioned places.
+        rate_rel30 = rate_rel50 = None
+        if margins and tenure in margins:
+            mg = margins[tenure]
+            m30 = share_moe(chas_cb30, mg['cb30_moe'], chas_total, mg['total_moe'])
+            m50 = share_moe(chas_cb50, mg['cb50_moe'], chas_total, mg['total_moe'])
+            if m30 is not None and chas_cb30:
+                rate_rel30 = m30 / (chas_cb30 / chas_total)
+            if m50 is not None and chas_cb50:
+                rate_rel50 = m50 / (chas_cb50 / chas_total)
+            block['burden_rate_moe_90'] = round(m30, 4) if m30 is not None else None
+        else:
+            flags.append(f'{tenure}_burden_margin_unpublished')
+        r30 = math.hypot(cnt_rel, rate_rel30 or 0)
+        r50 = math.hypot(cnt_rel, rate_rel50 or 0)
+        block['cost_burdened_30pct'] = rng(cb30, r30, cap=cnt * (1 + cnt_rel))
+        block['cost_burdened_50pct'] = rng(cb50, r50, cap=cnt * (1 + cnt_rel))
+        block['burden_rate_chas_2018_2022'] = round(chas_cb30 / chas_total, 4)
+        block['by_ami'] = by_tier
+        block['chas_2018_2022'] = {'households': round(chas_total), 'cost_burdened_30pct': round(chas_cb30),
+                                   'cost_burdened_50pct': round(chas_cb50)}
+        est = block['cost_burdened_30pct']
+        if est['est'] and (est['high'] - est['low']) / est['est'] > WIDE_RANGE:
+            flags.append(f'{tenure}_wide_range')
+        out[tenure] = block
+    if chas.get('source') and chas['source'] != 'hud-place-file':
+        flags.append('chas_apportioned_from_tracts')
+    out['flags'] = flags
+    return out
+
+
+def main() -> int:
+    out_path = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else OUT
+    sdo = load(SDO_MUNI)
+    cty = county_households()
+    acs = load(ACS)['geos']
+    pchas = load(PLACE_CHAS)['places']
+    members = load(MEMBERSHIP)['places']
+    fe = load(FORECAST_ERROR)
+    county_chas = {}
+    for row in csv.DictReader(open(T7_COUNTY, newline='', encoding='latin-1')):
+        if str(row.get('st', '')).zfill(2) == '08':
+            fips = '08' + str(row['cnty']).zfill(3)
+            county_chas[fips] = {
+                'renter_hh_by_ami': {t: _tier(row, s) for t, s in fc.RENTER_HAMFI_BLOCKS.items()},
+                'owner_hh_by_ami': {t: _tier(row, s) for t, s in fc.OWNER_HAMFI_BLOCKS.items()},
+                'name': row['name'].replace(', Colorado', ''),
+            }
+    pm = t7_margins(T7_PLACE, lambda r: '08' + str(r['place']).zfill(5))
+    cm = t7_margins(T7_COUNTY, lambda r: '08' + str(r['cnty']).zfill(3))
+
+    counties = {}
+    for fips, ch in sorted(county_chas.items()):
+        series = cty.get(fips) or {}
+        hh = series.get(TARGET_YEAR)
+        if hh is None or fips not in acs:
+            continue
+        pop = hh * 2.4
+        rel = forecast_rel_error(fe, pop, TARGET_YEAR - 2025)
+        rec = build_one(fips, ch['name'], ch, cm.get(fips), acs[fips], hh,
+                        f'SDO households {TARGET_YEAR} (V2025 forecast)', rel)
+        if rec:
+            counties[fips] = rec
+
+    places = {}
+    towns = sdo['towns']
+    for geoid, ch in sorted(pchas.items()):
+        if geoid not in acs:
+            continue
+        tracts = (members.get(geoid) or {}).get('tracts') or []
+        if not tracts:
+            continue
+        county = max(tracts, key=lambda t: t.get('share_of_place_area', 0))['tract_geoid'][:5]
+        cs = cty.get(county) or {}
+        town = towns.get(geoid)
+        occ25 = ((town or {}).get('occupiedhousingunits') or {}).get('2025')
+        if occ25 and cs.get(2025) and cs.get(TARGET_YEAR):
+            hh = occ25 * cs[TARGET_YEAR] / cs[2025]
+            pop = ((town.get('householdpopulation') or {}).get('2025'))
+            rel = forecast_rel_error(fe, pop, 1)
+            src = f'SDO town households July 2025 x county SDO growth 2025-{TARGET_YEAR}'
+        else:
+            e46, m46 = acs_val(acs[geoid], 'DP04_0046E')
+            e47, m47 = acs_val(acs[geoid], 'DP04_0047E')
+            if e46 is None or e47 is None or not cs.get(ACS_CENTER_YEAR) or not cs.get(TARGET_YEAR):
+                continue
+            base = e46 + e47
+            hh = base * cs[TARGET_YEAR] / cs[ACS_CENTER_YEAR]
+            acs_rel = math.hypot(m46 or 0, m47 or 0) / base if base else 0
+            rel = math.hypot(acs_rel, forecast_rel_error(fe, base * 2.4, TARGET_YEAR - ACS_CENTER_YEAR))
+            src = f'ACS 2020-2024 households x county SDO growth {ACS_CENTER_YEAR}-{TARGET_YEAR} (no SDO town estimate)'
+        rec = build_one(geoid, ch.get('name'), ch, pm.get(geoid), acs[geoid], hh, src, rel)
+        if rec:
+            rec['county'] = county
+            if not occ25:
+                rec['flags'].append('no_sdo_town_estimate')
+            places[geoid] = rec
+
+    doc = {
+        'meta': {
+            'label': f'{TARGET_YEAR} estimate',
+            'what': f'Households, renters and cost-burdened households carried forward to {TARGET_YEAR}. '
+                    'A modeled estimate shown beside, never instead of, HUD CHAS 2018-2022 and ACS 2020-2024.',
+            'target_year': TARGET_YEAR,
+            'method': __doc__.split('Method (one place or county):')[1].split('Inputs:')[0].strip(),
+            'inputs': {
+                'households_towns': f"{sdo['meta']['source']}, vintage {sdo['meta']['vintage']}, {sdo['meta']['source_page_url']}",
+                'households_counties': f'Colorado State Demography Office county households, {sdo_county_vintage()}',
+                'renter_share': 'U.S. Census Bureau ACS 2020-2024 5-year, DP04_0047PE, 90% margin',
+                'income_tiers_and_burden': 'HUD CHAS 2018-2022 Table 7 (place file summary level 160; county file 050), released 2025',
+                'forecast_error': 'data/hna/forecast-error.json (SDO county estimates 1970-2025, back-tested trend forecasts)',
+            },
+            'range': 'Approximate 90% range from published margins and the one-year forecast miss. '
+                     'It does not cover holding income-tier shares or burden rates at 2018-2022.',
+            'not_covered': [
+                'Incomes are not aged: CHAS tier shares are held, which assumes incomes kept pace with the area median.',
+                'Burden rates are 2018-2022 and do not capture the 2021-2023 rent run-up.',
+                'Moves of households between tracts inside a town are not modeled.',
+            ],
+            'sdo_towns_not_served': sdo['meta'].get('not_served', {}),
+            'place_count': len(places),
+            'county_count': len(counties),
+        },
+        'counties': counties,
+        'places': places,
+    }
+    with open(out_path, 'w', encoding='utf-8') as fh:
+        json.dump(doc, fh, indent=1, ensure_ascii=False)
+        fh.write('\n')
+    print(f'{len(places)} places, {len(counties)} counties; wrote {out_path}')
+    return 0
+
+
+def _tier(row, start):
+    b = fc._extract_tier_from_block(row, start)
+    total = float(b['total'])
+    cb30 = min(float(b['mod_burdened'] + b['severely_burdened']), total)
+    cb50 = min(float(b['severely_burdened']), cb30)
+    return {'total': total, 'cost_burdened_30pct': cb30, 'cost_burdened_50pct': cb50,
+            'pct_cost_burdened_30': cb30 / total if total else None,
+            'pct_cost_burdened_50': cb50 / total if total else None}
+
+
+if __name__ == '__main__':
+    sys.exit(main())
