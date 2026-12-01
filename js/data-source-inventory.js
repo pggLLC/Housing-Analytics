@@ -119,6 +119,24 @@
       ]
     },
     {
+      id: 'hud-assisted-occupancy-co',
+      name: 'HUD-assisted homes: occupancy and wait time — Colorado',
+      category: 'LIHTC / Housing',
+      format: 'JSON',
+      provider: 'HUD / ArcGIS',
+      url: 'https://www.huduser.gov/portal/datasets/assthsg.html',
+      localFile: 'data/market/hud_assisted_occupancy_co.json',
+      lastUpdated: '2026-12-01',
+      updateFrequency: 'Annual (Picture of Subsidized Households)',
+      maxAgeDays: 400,
+      geoUnit: 'Project',
+      coverage: 'Colorado statewide',
+      features: 410,
+      description: 'Occupancy, average wait and average time since move-in at HUD multifamily-assisted properties and public housing developments, from HUD’s Picture of Subsidized Households figures on its public map layers. The market area tool shows them beside CHFA’s capture rate as evidence of demand; they never change the rate. Manager contact details are not kept.',
+      tags: ['hud', 'occupancy', 'waitlist', 'vacancy', 'subsidized-housing', 'colorado'],
+      apiEndpoint: 'https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Multifamily_Properties_Assisted/FeatureServer/0'
+    },
+    {
       id: 'chfa-lihtc',
       name: 'CHFA LIHTC Portfolio',
       category: 'LIHTC / Housing',
