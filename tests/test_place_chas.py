@@ -123,6 +123,12 @@ class TestPerPlaceIntegrity:
             for k in ('renter_cb30_share', 'renter_cb50_share',
                       'owner_cb30_share', 'owner_cb50_share'):
                 v = s[k]
+                if v is None:
+                    # No households in that tenure (HUD's place file): unknown, not 0, and says why.
+                    tenure = k.split('_')[0]
+                    assert not s[f'total_{tenure}_hh'], f'{geoid}: {k} is null but there are {tenure} households'
+                    assert (s.get('shares_unavailable_reason') or {}).get(tenure) == 'no_households', f'{geoid}: {k} null without a reason'
+                    continue
                 assert 0 <= v <= 1, f'{geoid} {p["name"]}: {k}={v} out of [0,1]'
 
     def test_severe_burden_le_moderate_plus_severe(self, place_doc):

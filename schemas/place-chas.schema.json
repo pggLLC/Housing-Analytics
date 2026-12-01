@@ -93,8 +93,8 @@
         },
         "source": {
           "type": "string",
-          "enum": ["population-apportionment", "area-apportionment", "rate-only-fallback"],
-          "description": "Methodology used for this place. population-apportionment is the primary path using place and tract population shares; area-apportionment is the fallback when population inputs are missing; rate-only-fallback is used for tiny rural places where apportionment rounds to zero — rates come from the dominant tract."
+          "enum": ["hud-place-file", "population-apportionment", "area-apportionment", "rate-only-fallback"],
+          "description": "Methodology used for this place. hud-place-file (since 1 Dec 2026) is HUD's own CHAS place table, used wherever HUD publishes the place; otherwise population-apportionment is the path using place and tract population shares; area-apportionment is the fallback when population inputs are missing; rate-only-fallback is used for tiny rural places where apportionment rounds to zero — rates come from the dominant tract."
         },
         "summary": {
           "type": "object",
@@ -115,13 +115,22 @@
             "total_renter_hh":   { "type": "number", "minimum": 0 },
             "total_owner_hh":    { "type": "number", "minimum": 0 },
             "renter_cb30_count": { "type": "number", "minimum": 0 },
-            "renter_cb30_share": { "type": "number", "minimum": 0, "maximum": 1 },
+            "renter_cb30_share": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
             "renter_cb50_count": { "type": "number", "minimum": 0 },
-            "renter_cb50_share": { "type": "number", "minimum": 0, "maximum": 1 },
+            "renter_cb50_share": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
             "owner_cb30_count":  { "type": "number", "minimum": 0 },
-            "owner_cb30_share":  { "type": "number", "minimum": 0, "maximum": 1 },
+            "owner_cb30_share":  { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
             "owner_cb50_count":  { "type": "number", "minimum": 0 },
-            "owner_cb50_share":  { "type": "number", "minimum": 0, "maximum": 1 }
+            "owner_cb50_share":  { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+            "shares_unavailable_reason": {
+              "type": "object",
+              "description": "Present when a tenure has no households (HUD counts none): its shares are null, not 0.",
+              "additionalProperties": false,
+              "properties": {
+                "renter": { "enum": ["no_households"] },
+                "owner":  { "enum": ["no_households"] }
+              }
+            }
           }
         },
         "renter_hh_by_ami": { "$ref": "#/definitions/AmiTenureBlock" },
@@ -154,8 +163,8 @@
         "total":               { "type": "number", "minimum": 0 },
         "cost_burdened_30pct": { "type": "number", "minimum": 0 },
         "cost_burdened_50pct": { "type": "number", "minimum": 0 },
-        "pct_cost_burdened_30": { "type": "number", "minimum": 0, "maximum": 1 },
-        "pct_cost_burdened_50": { "type": "number", "minimum": 0, "maximum": 1 }
+        "pct_cost_burdened_30": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "pct_cost_burdened_50": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
       }
     }
   }
