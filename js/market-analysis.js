@@ -1,6 +1,6 @@
 /**
  * js/market-analysis.js
- * Public Market Analysis (PMA) scoring engine.
+ * Primary market area (PMA) scoring engine.
  *
  * Responsibilities:
  *  - Leaflet map initialization & site marker placement

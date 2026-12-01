@@ -3538,7 +3538,7 @@
             </p>
             <div style="font-weight:700;color:var(--accent);margin:.55rem 0 .25rem;">Operating expenses (PUPA — per-unit per-annum)</div>
             <ul style="margin:.15rem 0 .35rem;padding-left:1.2rem;">
-              <li><strong>Family family (Type V) — CO planning range:</strong> ~$5,800–$7,400 PUPA.</li>
+              <li><strong>Family (Type V) — CO planning range:</strong> ~$5,800–$7,400 PUPA.</li>
               <li><strong>Senior family (Type V) — CO planning range:</strong> ~$5,200–$6,800 PUPA.</li>
               <li><strong>Permanent supportive housing:</strong> ~$7,500–$9,500 PUPA (services + 24/7 staffing).</li>
               <li><strong>Mid-rise / Type III:</strong> add ~$400–$700 PUPA over the Type V baseline for elevator + life-safety maintenance.</li>

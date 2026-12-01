@@ -102,7 +102,7 @@ const FLOWS = [
   {
     name: 'PMA',
     path: '/market-analysis.html?classic=1',   // forwards since 24 Nov 2026 without it
-    mustContain: ['Public Market Analysis', 'screening tool'],
+    mustContain: ['Primary market area (PMA)', 'screening tool'],
     requiredSelectors: ['#pmaMap', '.pma-intro-text'],
     interact: pmaTractDefaultInteraction,
   },
@@ -113,7 +113,7 @@ const FLOWS = [
     // second site waits for its tracts (Codex review of #1888).
     name: 'PMA deferred re-run',
     path: '/market-analysis.html?classic=1',   // forwards since 24 Nov 2026 without it
-    mustContain: ['Public Market Analysis', 'screening tool'],
+    mustContain: ['Primary market area (PMA)', 'screening tool'],
     requiredSelectors: ['#pmaMap'],
     beforeLoad: holdAffordableInventory,
     interact: pmaDeferredRerunInteraction,
@@ -125,7 +125,7 @@ const FLOWS = [
     // the page logs no console error of its own.
     name: 'PMA tract data unavailable',
     path: '/market-analysis.html?classic=1',   // forwards since 24 Nov 2026 without it
-    mustContain: ['Public Market Analysis'],
+    mustContain: ['Primary market area (PMA)'],
     requiredSelectors: ['#pmaMap'],
     beforeLoad: (page) => page.route(/tract_boundaries_co\.geojson/, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{' })),
     interact: pmaTractDataUnavailableInteraction,
