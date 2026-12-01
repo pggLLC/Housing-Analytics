@@ -123,8 +123,8 @@
   }
 
   // Like sumBands, but null unless every band carries the field: a source with no band detail has no total, not zero,
-  // and a total of only the bands that are present would undercount and read as complete (Codex soft-launch check,
-  // 1 Dec 2026). bandsPartial() says when some bands carry it and others do not, so the gap is named, not hidden.
+  // and a total of only the bands that are present would undercount and read as complete (Codex soft-launch check).
+  // bandsPartial() says when some bands carry it and others do not, so the gap is named, not hidden.
   function sumBandsOrNull(map, bands, field) {
     map = map || {};
     var vals = (bands || BANDS).map(function (band) { return num(map[band] && map[band][field]); });
