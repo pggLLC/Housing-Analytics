@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-01T16:13:21.552Z",
+    "generated_at": "2026-12-01T16:19:24.241Z",
     "root": "data/",
     "file_count": 2004,
-    "total_size_bytes": 232357106,
+    "total_size_bytes": 244167803,
     "kinds": {
       "json": 1955,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-01T16:13:18.288Z",
+      "mtime": "2026-12-01T16:19:20.417Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -37958,10 +37958,10 @@
     {
       "path": "market/flood_zones_co.geojson",
       "kind": "geojson",
-      "size_bytes": 6136866,
-      "mtime": "2026-09-25T12:55:18.863Z",
+      "size_bytes": 17947563,
+      "mtime": "2026-12-01T16:17:34.443Z",
       "shape": "geojson",
-      "feature_count": 12537,
+      "feature_count": 24384,
       "property_keys": [
         "FLD_ZONE",
         "risk_category",
@@ -39281,7 +39281,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16272,
-      "mtime": "2026-12-01T16:13:19.889Z",
+      "mtime": "2026-12-01T16:19:22.341Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39305,7 +39305,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-01T16:13:19.515Z",
+      "mtime": "2026-12-01T16:19:21.899Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",

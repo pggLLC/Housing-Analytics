@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-01T16:13:24.041229Z",
+  "generated": "2026-12-01T16:19:27.758598Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1013803
+      "bytes": 1013804
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -8812,9 +8812,9 @@
       "bytes": 34790
     },
     "data/market/flood_zones_co.geojson": {
-      "featureCount": 12537,
+      "featureCount": 24384,
       "placeholder": false,
-      "bytes": 6136866
+      "bytes": 17947563
     },
     "data/market/flood_zones_co.json": {
       "featureCount": 0,

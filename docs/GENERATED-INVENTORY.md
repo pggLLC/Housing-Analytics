@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-01T16:12:48.829Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-01T16:18:45.239Z. Do not edit by hand.
 
 ---
 
@@ -2062,7 +2062,7 @@
 
 ## Test Files
 
-831 test files found.
+833 test files found.
 
 | File | Size |
 |------|------|
@@ -2175,7 +2175,7 @@
 | `test/data-trust-center.test.js` | 4.7 KB |
 | `test/dc-constants.test.js` | 6.9 KB |
 | `test/dc-dscr-stress.test.js` | 6.5 KB |
-| `test/dc-market-test.test.js` | 13.8 KB |
+| `test/dc-market-test.test.js` | 16.1 KB |
 | `test/dc-mix-options.test.mjs` | 23.4 KB |
 | `test/dc-peer-deals.test.js` | 9.3 KB |
 | `test/dc-rent-achievability.test.js` | 6.0 KB |
@@ -2305,6 +2305,7 @@
 | `test/fixtures/pma/pma-calibration-site.json` | 1.3 KB |
 | `test/fixtures/predictor-policy.cjs` | 1.5 KB |
 | `test/fixtures/workflow-cancelled-runs.json` | 2.5 KB |
+| `test/flood-zones-coverage.test.js` | 7.2 KB |
 | `test/for-sale-example-label.test.js` | 2.1 KB |
 | `test/for-sale-study-follows-jurisdiction.test.mjs` | 34.8 KB |
 | `test/forecast-error-band.test.js` | 9.8 KB |
@@ -2847,6 +2848,7 @@
 | `tests/test_epa_sld_walk_index.py` | 2.1 KB |
 | `tests/test_fdic_branches_co.py` | 954 B |
 | `tests/test_fee_reductions.py` | 11.5 KB |
+| `tests/test_fetch_flood_zones.py` | 4.2 KB |
 | `tests/test_fetch_regrid_pipeline_parcels.py` | 7.3 KB |
 | `tests/test_fmr_extractor.py` | 3.4 KB |
 | `tests/test_fmr_parsing.py` | 8.9 KB |
