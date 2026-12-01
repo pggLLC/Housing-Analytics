@@ -198,7 +198,7 @@
     if (!stack || !stack.totalDevelopmentCost) return '';
     return [
       '<details>',
-        '<summary>Indicative Capital Stack</summary>',
+        '<summary>Indicative Capital Stack (before any state credit)</summary>',
         '<table style="margin-top:.35rem;">',
           _trow('Total Dev Cost',  _fmtM(stack.totalDevelopmentCost)),
           _trow('LIHTC Equity',    _fmtM(stack.equity)),

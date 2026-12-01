@@ -493,7 +493,7 @@
           '</p>',
         '</div>',
         '<div>',
-          '<h4 style="margin:0 0 .25rem;font-size:.85rem;">Capital Stack (indicative)</h4>',
+          '<h4 style="margin:0 0 .25rem;font-size:.85rem;">Capital Stack (indicative, before any state credit)</h4>',
           '<table style="font-size:.82rem;border-collapse:collapse;">',
             _row('Total Cost',    _fmtM(stack.totalDevelopmentCost)),
             _row('Equity',        _fmtM(stack.equity)),

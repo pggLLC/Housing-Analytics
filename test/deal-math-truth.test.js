@@ -39,8 +39,28 @@ test('state credit equity is 30% of qualified basis x price when the 3.L amounts
   const held = Math.min(1675000, share * qb / 6);
   assert(held < 1675000, 'non-vacuous: the 30% hold binds on this deal');
   close(r.stateEquity, held * 6 * 0.72, 1, 'state equity');
+  // With CHFA's approved increase the 30% hold lifts, and the state credit's own gap test (below) takes over.
   const raised = computeDeal(deal(Object.assign({}, roundTwo, { 'dc-state-qb-increase': true }), [], 0.04));
-  close(raised.stateEquity, 1675000 * 6 * 0.72, 1, 'with CHFA-approved increase');
+  const t = raised.costBasis.stateCredit.gapTrim;
+  close(t.before, 1675000 * 6 * 0.72, 1, 'with CHFA-approved increase, before the gap test');
+  close(raised.stateEquity, Math.min(t.before, t.after), 1, 'held to the gap');
+});
+
+// Deal math deep dive 2 (1 Dec 2026), finding 3. CHFA 2027-2028 QAP p.33: "The state credit amount calculation will be
+// subject to a three-test method that is like the Federal Credit method above." Like Method Two, the state credit
+// fills no more than the gap the federal equity and the other sources leave, so the sources never pass the cost.
+test('state credit is held to the gap the federal credit leaves, so the sources never exceed the cost (QAP p.33)', () => {
+  const r = computeDeal(deal(Object.assign({}, roundTwo, { 'dc-state-qb-increase': true }), [], 0.04));
+  const t = r.costBasis.stateCredit.gapTrim;
+  assert(t.applied, 'non-vacuous: the full state credit would overfund this deal');
+  const sources = r.equity + r.stateEquity + r.mortgage + r.totalLoanPrincipal + r.totalGrant + r.deferredDevFee;
+  assert(sources <= r.tdc + 1, 'sources ' + sources + ' over cost ' + r.tdc);
+  assert(r.gapBeforeDeferred >= -1, 'no surplus shown: ' + r.gapBeforeDeferred);
+  close(r.costBasis.stateCredit.allowedAnnual, 1675000 * t.after / t.before, 1, 'annual credit trimmed in step');
+  // Where the federal credit and other sources leave more than the state credit, nothing is trimmed.
+  const small = computeDeal(deal(Object.assign({}, roundTwo, { 'dc-state-annual': '100000', 'dc-state-standard-annual': '0' }), [], 0.04));
+  assert(!small.costBasis.stateCredit.gapTrim.applied, 'a state credit under the gap is kept');
+  close(small.stateEquity, 100000 * 6 * 0.72, 1, 'kept whole');
 });
 
 test('a must-pay OEDIT loan shrinks the first mortgage by its payment over the mortgage constant (QAP 3.B.9, 4.C.5)', () => {

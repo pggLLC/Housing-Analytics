@@ -144,11 +144,27 @@
   }
 
   function _applyUnderwritingRules(doc) {
+    // CHFA 2027-28 QAP 3.M.3 developer fee limit by size: 12% at 51 homes or more, 15% at 50 or fewer. Until 1 Dec 2026
+    // the card used 15% at every size, about $0.6M too much on a 60-home deal (deal math deep dive 2, finding 4).
+    var fee = doc && doc.rules && doc.rules.developer_fee_limit;
+    DEFAULT_ASSUMPTIONS.devFeeTiers = fee && fee.status === 'adopted' && Array.isArray(fee.tiers) ? fee.tiers : null;
     var rule = doc && doc.rules && doc.rules.credit_cap_federal_9pct;
     var cap = rule && rule.status === 'adopted' ? _numOrNull(rule.annual_cap) : null;
     if (!cap) return false;
     DEFAULT_ASSUMPTIONS.nineCreditAnnualCap = cap;
     return true;
+  }
+
+  // The developer fee share for a project of this many homes: the rules file's tier when loaded, else the flat default.
+  function _devFeePct(units) {
+    var tiers = DEFAULT_ASSUMPTIONS.devFeeTiers, n = Number(units);
+    if (tiers && Number.isFinite(n) && n > 0) {
+      for (var i = 0; i < tiers.length; i++) {
+        var t = tiers[i];
+        if (n >= (t.min_units || 0) && (t.max_units == null || n <= t.max_units) && Number.isFinite(Number(t.pct))) return Number(t.pct);
+      }
+    }
+    return DEFAULT_ASSUMPTIONS.devFeePct;
   }
 
   function _resetPricingDefaultsForTest() {
@@ -844,7 +860,8 @@
     var hardCost     = hardCostPU * totalUnits;
     var softCost     = hardCost * DEFAULT_ASSUMPTIONS.softCostPct;
     var totalDevCost = hardCost + softCost;
-    var devFee       = totalDevCost * DEFAULT_ASSUMPTIONS.devFeePct;
+    var devFeePct    = _devFeePct(totalUnits);
+    var devFee       = totalDevCost * devFeePct;
     var totalCost    = totalDevCost + devFee;
 
     var equityPrice  = (execution === '4%')
@@ -888,6 +905,9 @@
       localSoft:            localSoft === null ? null : Math.round(localSoft),
       stateSoft:            Math.round(stateSoft),
       deferredFee:          Math.round(deferred),
+      developerFeePct:      devFeePct,
+      // No state credit is in this stack (it comes only with a CHFA award); the label says so.
+      stateCreditIncluded:  false,
       leftForMortgage:      beforeMortgage === null ? null : Math.round(beforeMortgage),
       gap:                  gap,
       unavailableReason:    localSoft === null ? 'soft_funding_missing' : 'mortgage_needs_income',
@@ -955,7 +975,7 @@
     var hardCostPU  = _getHardCostPerUnit(conceptType || 'family', inputs.countyFips || null).value;
     var hardCost    = hardCostPU * units;
     var softCost    = hardCost * DEFAULT_ASSUMPTIONS.softCostPct;
-    var totalCost   = (hardCost + softCost) * (1 + DEFAULT_ASSUMPTIONS.devFeePct);
+    var totalCost   = (hardCost + softCost) * (1 + _devFeePct(units));
     var basisBoost  = (inputs.isQct || inputs.isDda) ? 1.30 : 1.00;
     var creditRate  = (execution === '9%') ? DEFAULT_ASSUMPTIONS.creditRate9Pct : DEFAULT_ASSUMPTIONS.creditRate4Pct;
     // Eligible basis = hard + soft costs (excludes dev fee), consistent with _computeCapitalStack.
