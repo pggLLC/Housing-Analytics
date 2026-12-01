@@ -49,6 +49,9 @@ async function openPage(search, savedSubject, options = {}) {
   // same origin, and the recipient of a share link has none of the sender's.
   try { w.localStorage.clear(); w.sessionStorage.clear(); } catch (_) { /* storage unavailable */ }
   if (savedSubject) w.localStorage.setItem('coho.subjectProject.v1', JSON.stringify(savedSubject));
+  // The page opens as the quick estimate at every width (1 Dec 2026). These tests drive the full calculator, so the
+  // visit starts with it open, as after a press of "Open the full calculator" (the choice the page keeps for the visit).
+  if (!options.quick) w.sessionStorage.setItem('dc-phone-full', '1');
   w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
   // Classic scripts (head and inline) run as parsed; deferred ones after the
   // parse, in order; then DOMContentLoaded. CDN libraries (PDF export) skipped.

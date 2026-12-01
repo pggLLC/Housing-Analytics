@@ -64,6 +64,9 @@ try {
     return route.fulfill({ body: fs.readFileSync(f), contentType: mime[path.extname(f)] || 'application/octet-stream' });
   });
   await tab.goto(`${origin}/deal-calculator.html`, { waitUntil: 'load', timeout: 90000 });
+  // The page opens as the quick estimate at every width (1 Dec 2026); the mix card is in the full calculator, so open it.
+  await tab.waitForSelector('.dcq-btn', { state: 'attached', timeout: 60000 });
+  await tab.evaluate(() => { const b = document.querySelector('.dcq-btn'); if (b && document.body.classList.contains('dcq-quick')) b.click(); });
   await tab.waitForSelector('#dq-county option[value="08077"]', { state: 'attached', timeout: 60000 });
   await tab.selectOption('#dq-county', '08077');
   // This Mesa scenario was recorded at 1.20 coverage, where the gap award is what stops the need going deeper

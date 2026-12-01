@@ -190,10 +190,15 @@
       mix.classList.toggle('dq-unavailable', /exceed/i.test(said));
     }
     floorBox(active);
+    // With no county yet, each result would repeat the same "Pick a county first" reason. Say it once, under the
+    // results, and leave each result blank (simplicity check, 1 Dec 2026). The reasons come back as soon as a county is set.
+    var countySel = $('dc-county-select'), noCounty = !!(countySel && !countySel.value);
+    var ask = $('dq-need-county');
+    if (ask) put(ask, 'hidden', !noCounty);
     OUTPUTS.forEach(function (o) {
       var src = $(o.id), dst = $('dq-out-' + o.id);
       if (!dst) return;
-      var text = src ? src.textContent.replace(/\s+/g, ' ').trim() : '';
+      var text = noCounty ? '' : src ? src.textContent.replace(/\s+/g, ' ').trim() : '';
       put(dst, 'textContent', text || '—');
       dst.classList.toggle('dq-unavailable', /^Unavailable\b/.test(text));
     });
@@ -393,6 +398,7 @@
       '<dl class="dq-out no-glossary" aria-live="polite">' + OUTPUTS.map(function (o) {
         return '<div><dt>' + o.label + '</dt><dd id="dq-out-' + o.id + '">—</dd></div>';
       }).join('') + '</dl>' +
+      '<p id="dq-need-county" class="dq-unavailable" role="status" hidden style="margin:.5rem 0 0;font-size:.9rem;font-weight:600;">Pick a county above to see these four results. The county sets CHFA\u2019s rent and income limits, which the credits, loan and gap all need.</p>' +
       '<p style="margin:.5rem 0 0;font-size:.82rem;color:var(--muted);">A new cost total scales every cost line by the same share. Homes added at an income limit add to total homes. Screening estimate, not underwriting.</p>';
     var style = document.createElement('style');
     style.textContent =
