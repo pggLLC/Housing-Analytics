@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-01T05:30:09Z",
+    "generated_at": "2026-12-01T06:17:31Z",
     "source_tract_chas": "data/market/chas_tract_co.json",
     "source_membership": "data/hna/place-tract-membership.json",
     "source_place_pop": "data/hna/place-lehd.json (place_pop)",
@@ -222,10 +222,10 @@
         },
         "31to50": {
           "total": 35.0,
-          "cost_burdened_30pct": 40.0,
-          "cost_burdened_50pct": 40.0,
-          "pct_cost_burdened_30": 1.1429,
-          "pct_cost_burdened_50": 1.1429
+          "cost_burdened_30pct": 35.0,
+          "cost_burdened_50pct": 35.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "51to80": {
           "total": 35.0,
@@ -289,12 +289,12 @@
       "summary": {
         "total_renter_hh": 140.0,
         "total_owner_hh": 315.0,
-        "renter_cb30_count": 65.0,
-        "renter_cb50_count": 50.0,
+        "renter_cb30_count": 60.0,
+        "renter_cb50_count": 45.0,
         "owner_cb30_count": 75.0,
         "owner_cb50_count": 50.0,
-        "renter_cb30_share": 0.4643,
-        "renter_cb50_share": 0.3571,
+        "renter_cb30_share": 0.4286,
+        "renter_cb50_share": 0.3214,
         "owner_cb30_share": 0.2381,
         "owner_cb50_share": 0.1587
       },
@@ -309,9 +309,9 @@
       "renter_hh_by_ami": {
         "lte30": {
           "total": 15.0,
-          "cost_burdened_30pct": 18.0,
+          "cost_burdened_30pct": 15.0,
           "cost_burdened_50pct": 14.0,
-          "pct_cost_burdened_30": 1.2,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.9333
         },
         "31to50": {
@@ -383,11 +383,11 @@
       "summary": {
         "total_renter_hh": 55.0,
         "total_owner_hh": 150.0,
-        "renter_cb30_count": 18.0,
+        "renter_cb30_count": 15.0,
         "renter_cb50_count": 14.0,
         "owner_cb30_count": 20.0,
         "owner_cb50_count": 4.0,
-        "renter_cb30_share": 0.3273,
+        "renter_cb30_share": 0.2727,
         "renter_cb50_share": 0.2545,
         "owner_cb30_share": 0.1333,
         "owner_cb50_share": 0.0267
@@ -591,9 +591,9 @@
       "renter_hh_by_ami": {
         "lte30": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 4.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 1.0
         },
         "31to50": {
@@ -628,9 +628,9 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 4.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 1.0
         },
         "31to50": {
@@ -665,13 +665,13 @@
       "summary": {
         "total_renter_hh": 52.0,
         "total_owner_hh": 68.0,
-        "renter_cb30_count": 16.0,
+        "renter_cb30_count": 12.0,
         "renter_cb50_count": 4.0,
-        "owner_cb30_count": 20.0,
+        "owner_cb30_count": 16.0,
         "owner_cb50_count": 12.0,
-        "renter_cb30_share": 0.3077,
+        "renter_cb30_share": 0.2308,
         "renter_cb50_share": 0.0769,
-        "owner_cb30_share": 0.2941,
+        "owner_cb30_share": 0.2353,
         "owner_cb50_share": 0.1765
       },
       "tract_count": 1,
@@ -4358,10 +4358,10 @@
         },
         "31to50": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
-          "cost_burdened_50pct": 8.0,
-          "pct_cost_burdened_30": 2.0,
-          "pct_cost_burdened_50": 2.0
+          "cost_burdened_30pct": 4.0,
+          "cost_burdened_50pct": 4.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "51to80": {
           "total": 4.0,
@@ -4388,10 +4388,10 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 15.0,
-          "cost_burdened_30pct": 18.0,
-          "cost_burdened_50pct": 18.0,
-          "pct_cost_burdened_30": 1.2,
-          "pct_cost_burdened_50": 1.2
+          "cost_burdened_30pct": 15.0,
+          "cost_burdened_50pct": 15.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "31to50": {
           "total": 4.0,
@@ -4425,14 +4425,14 @@
       "summary": {
         "total_renter_hh": 12.0,
         "total_owner_hh": 27.0,
-        "renter_cb30_count": 12.0,
-        "renter_cb50_count": 12.0,
-        "owner_cb30_count": 22.0,
-        "owner_cb50_count": 18.0,
-        "renter_cb30_share": 1.0,
-        "renter_cb50_share": 1.0,
-        "owner_cb30_share": 0.8148,
-        "owner_cb50_share": 0.6667
+        "renter_cb30_count": 8.0,
+        "renter_cb50_count": 8.0,
+        "owner_cb30_count": 19.0,
+        "owner_cb50_count": 15.0,
+        "renter_cb30_share": 0.6667,
+        "renter_cb50_share": 0.6667,
+        "owner_cb30_share": 0.7037,
+        "owner_cb50_share": 0.5556
       },
       "tract_count": 1,
       "place_area_sqm": 1389503.4
@@ -5016,9 +5016,9 @@
         },
         "31to50": {
           "total": 70.0,
-          "cost_burdened_30pct": 75.0,
+          "cost_burdened_30pct": 70.0,
           "cost_burdened_50pct": 10.0,
-          "pct_cost_burdened_30": 1.0714,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.1429
         },
         "51to80": {
@@ -5083,11 +5083,11 @@
       "summary": {
         "total_renter_hh": 765.0,
         "total_owner_hh": 1605.0,
-        "renter_cb30_count": 400.0,
+        "renter_cb30_count": 395.0,
         "renter_cb50_count": 160.0,
         "owner_cb30_count": 380.0,
         "owner_cb50_count": 100.0,
-        "renter_cb30_share": 0.5229,
+        "renter_cb30_share": 0.5163,
         "renter_cb50_share": 0.2092,
         "owner_cb30_share": 0.2368,
         "owner_cb50_share": 0.0623
@@ -5298,9 +5298,9 @@
         },
         "31to50": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 0.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.0
         },
         "51to80": {
@@ -5365,11 +5365,11 @@
       "summary": {
         "total_renter_hh": 84.0,
         "total_owner_hh": 134.0,
-        "renter_cb30_count": 47.0,
+        "renter_cb30_count": 43.0,
         "renter_cb50_count": 25.0,
         "owner_cb30_count": 28.0,
         "owner_cb50_count": 8.0,
-        "renter_cb30_share": 0.5595,
+        "renter_cb30_share": 0.5119,
         "renter_cb50_share": 0.2976,
         "owner_cb30_share": 0.209,
         "owner_cb50_share": 0.0597
@@ -5479,10 +5479,10 @@
       "renter_hh_by_ami": {
         "lte30": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
-          "cost_burdened_50pct": 8.0,
-          "pct_cost_burdened_30": 2.0,
-          "pct_cost_burdened_50": 2.0
+          "cost_burdened_30pct": 4.0,
+          "cost_burdened_50pct": 4.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "31to50": {
           "total": 4.0,
@@ -5516,10 +5516,10 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
-          "cost_burdened_50pct": 8.0,
-          "pct_cost_burdened_30": 2.0,
-          "pct_cost_burdened_50": 2.0
+          "cost_burdened_30pct": 4.0,
+          "cost_burdened_50pct": 4.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "31to50": {
           "total": 4.0,
@@ -5553,14 +5553,14 @@
       "summary": {
         "total_renter_hh": 20.0,
         "total_owner_hh": 77.0,
-        "renter_cb30_count": 16.0,
-        "renter_cb50_count": 12.0,
-        "owner_cb30_count": 34.0,
-        "owner_cb50_count": 12.0,
-        "renter_cb30_share": 0.8,
-        "renter_cb50_share": 0.6,
-        "owner_cb30_share": 0.4416,
-        "owner_cb50_share": 0.1558
+        "renter_cb30_count": 12.0,
+        "renter_cb50_count": 8.0,
+        "owner_cb30_count": 30.0,
+        "owner_cb50_count": 8.0,
+        "renter_cb30_share": 0.6,
+        "renter_cb50_share": 0.4,
+        "owner_cb30_share": 0.3896,
+        "owner_cb50_share": 0.1039
       },
       "tract_count": 1,
       "place_area_sqm": 488140.0
@@ -5580,9 +5580,9 @@
         },
         "31to50": {
           "total": 15.0,
-          "cost_burdened_30pct": 18.0,
+          "cost_burdened_30pct": 15.0,
           "cost_burdened_50pct": 10.0,
-          "pct_cost_burdened_30": 1.2,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.6667
         },
         "51to80": {
@@ -5610,9 +5610,9 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 0.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.0
         },
         "31to50": {
@@ -5647,13 +5647,13 @@
       "summary": {
         "total_renter_hh": 110.0,
         "total_owner_hh": 169.0,
-        "renter_cb30_count": 44.0,
+        "renter_cb30_count": 41.0,
         "renter_cb50_count": 18.0,
-        "owner_cb30_count": 34.0,
+        "owner_cb30_count": 30.0,
         "owner_cb50_count": 14.0,
-        "renter_cb30_share": 0.4,
+        "renter_cb30_share": 0.3727,
         "renter_cb50_share": 0.1636,
-        "owner_cb30_share": 0.2012,
+        "owner_cb30_share": 0.1775,
         "owner_cb50_share": 0.0828
       },
       "tract_count": 1,
@@ -5704,16 +5704,16 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 4.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 1.0
         },
         "31to50": {
           "total": 35.0,
-          "cost_burdened_30pct": 37.0,
+          "cost_burdened_30pct": 35.0,
           "cost_burdened_50pct": 23.0,
-          "pct_cost_burdened_30": 1.0571,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.6571
         },
         "51to80": {
@@ -5743,11 +5743,11 @@
         "total_owner_hh": 269.0,
         "renter_cb30_count": 12.0,
         "renter_cb50_count": 4.0,
-        "owner_cb30_count": 110.0,
+        "owner_cb30_count": 104.0,
         "owner_cb50_count": 41.0,
         "renter_cb30_share": 0.1446,
         "renter_cb50_share": 0.0482,
-        "owner_cb30_share": 0.4089,
+        "owner_cb30_share": 0.3866,
         "owner_cb50_share": 0.1524
       },
       "tract_count": 1,
@@ -5761,10 +5761,10 @@
       "renter_hh_by_ami": {
         "lte30": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
-          "cost_burdened_50pct": 8.0,
-          "pct_cost_burdened_30": 2.0,
-          "pct_cost_burdened_50": 2.0
+          "cost_burdened_30pct": 4.0,
+          "cost_burdened_50pct": 4.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "31to50": {
           "total": 4.0,
@@ -5835,12 +5835,12 @@
       "summary": {
         "total_renter_hh": 22.0,
         "total_owner_hh": 58.0,
-        "renter_cb30_count": 12.0,
-        "renter_cb50_count": 8.0,
+        "renter_cb30_count": 8.0,
+        "renter_cb50_count": 4.0,
         "owner_cb30_count": 16.0,
         "owner_cb50_count": 8.0,
-        "renter_cb30_share": 0.5455,
-        "renter_cb50_share": 0.3636,
+        "renter_cb30_share": 0.3636,
+        "renter_cb50_share": 0.1818,
         "owner_cb30_share": 0.2759,
         "owner_cb50_share": 0.1379
       },
@@ -5892,9 +5892,9 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 10.0,
-          "cost_burdened_30pct": 14.0,
+          "cost_burdened_30pct": 10.0,
           "cost_burdened_50pct": 10.0,
-          "pct_cost_burdened_30": 1.4,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 1.0
         },
         "31to50": {
@@ -5931,11 +5931,11 @@
         "total_owner_hh": 74.0,
         "renter_cb30_count": 14.0,
         "renter_cb50_count": 14.0,
-        "owner_cb30_count": 22.0,
+        "owner_cb30_count": 18.0,
         "owner_cb50_count": 14.0,
         "renter_cb30_share": 0.4516,
         "renter_cb50_share": 0.4516,
-        "owner_cb30_share": 0.2973,
+        "owner_cb30_share": 0.2432,
         "owner_cb50_share": 0.1892
       },
       "tract_count": 1,
@@ -6087,9 +6087,9 @@
         },
         "31to50": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 0.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.0
         },
         "51to80": {
@@ -6119,11 +6119,11 @@
         "total_owner_hh": 33.0,
         "renter_cb30_count": 0.0,
         "renter_cb50_count": 0.0,
-        "owner_cb30_count": 12.0,
+        "owner_cb30_count": 8.0,
         "owner_cb50_count": 0.0,
         "renter_cb30_share": 0.0,
         "renter_cb50_share": 0.0,
-        "owner_cb30_share": 0.3636,
+        "owner_cb30_share": 0.2424,
         "owner_cb50_share": 0.0
       },
       "tract_count": 1,
@@ -6456,16 +6456,16 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 10.0,
-          "cost_burdened_30pct": 12.0,
+          "cost_burdened_30pct": 10.0,
           "cost_burdened_50pct": 4.0,
-          "pct_cost_burdened_30": 1.2,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.4
         },
         "31to50": {
           "total": 10.0,
-          "cost_burdened_30pct": 20.0,
+          "cost_burdened_30pct": 10.0,
           "cost_burdened_50pct": 4.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.4
         },
         "51to80": {
@@ -6495,11 +6495,11 @@
         "total_owner_hh": 84.0,
         "renter_cb30_count": 8.0,
         "renter_cb50_count": 8.0,
-        "owner_cb30_count": 46.0,
+        "owner_cb30_count": 34.0,
         "owner_cb50_count": 8.0,
         "renter_cb30_share": 0.4,
         "renter_cb50_share": 0.4,
-        "owner_cb30_share": 0.5476,
+        "owner_cb30_share": 0.4048,
         "owner_cb50_share": 0.0952
       },
       "tract_count": 1,
@@ -9088,10 +9088,10 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
-          "cost_burdened_50pct": 8.0,
-          "pct_cost_burdened_30": 2.0,
-          "pct_cost_burdened_50": 2.0
+          "cost_burdened_30pct": 4.0,
+          "cost_burdened_50pct": 4.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "31to50": {
           "total": 4.0,
@@ -9127,12 +9127,12 @@
         "total_owner_hh": 20.0,
         "renter_cb30_count": 14.0,
         "renter_cb50_count": 0.0,
-        "owner_cb30_count": 12.0,
-        "owner_cb50_count": 8.0,
+        "owner_cb30_count": 8.0,
+        "owner_cb50_count": 4.0,
         "renter_cb30_share": 0.6087,
         "renter_cb50_share": 0.0,
-        "owner_cb30_share": 0.6,
-        "owner_cb50_share": 0.4
+        "owner_cb30_share": 0.4,
+        "owner_cb50_share": 0.2
       },
       "tract_count": 1,
       "place_area_sqm": 2030075.9
@@ -9182,9 +9182,9 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 55.0,
-          "cost_burdened_30pct": 59.0,
+          "cost_burdened_30pct": 55.0,
           "cost_burdened_50pct": 49.0,
-          "pct_cost_burdened_30": 1.0727,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.8909
         },
         "31to50": {
@@ -9221,11 +9221,11 @@
         "total_owner_hh": 509.0,
         "renter_cb30_count": 95.0,
         "renter_cb50_count": 65.0,
-        "owner_cb30_count": 92.0,
+        "owner_cb30_count": 88.0,
         "owner_cb50_count": 49.0,
         "renter_cb30_share": 0.4872,
         "renter_cb50_share": 0.3333,
-        "owner_cb30_share": 0.1807,
+        "owner_cb30_share": 0.1729,
         "owner_cb50_share": 0.0963
       },
       "tract_count": 3,
@@ -9904,10 +9904,10 @@
         },
         "31to50": {
           "total": 10.0,
-          "cost_burdened_30pct": 14.0,
-          "cost_burdened_50pct": 14.0,
-          "pct_cost_burdened_30": 1.4,
-          "pct_cost_burdened_50": 1.4
+          "cost_burdened_30pct": 10.0,
+          "cost_burdened_50pct": 10.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "51to80": {
           "total": 4.0,
@@ -9934,9 +9934,9 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 4.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 1.0
         },
         "31to50": {
@@ -9955,9 +9955,9 @@
         },
         "81to100": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 4.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 1.0
         },
         "100plus": {
@@ -9971,13 +9971,13 @@
       "summary": {
         "total_renter_hh": 24.0,
         "total_owner_hh": 98.0,
-        "renter_cb30_count": 14.0,
-        "renter_cb50_count": 14.0,
-        "owner_cb30_count": 40.0,
+        "renter_cb30_count": 10.0,
+        "renter_cb50_count": 10.0,
+        "owner_cb30_count": 32.0,
         "owner_cb50_count": 12.0,
-        "renter_cb30_share": 0.5833,
-        "renter_cb50_share": 0.5833,
-        "owner_cb30_share": 0.4082,
+        "renter_cb30_share": 0.4167,
+        "renter_cb50_share": 0.4167,
+        "owner_cb30_share": 0.3265,
         "owner_cb50_share": 0.1224
       },
       "tract_count": 2,
@@ -10092,9 +10092,9 @@
         },
         "31to50": {
           "total": 70.0,
-          "cost_burdened_30pct": 75.0,
+          "cost_burdened_30pct": 70.0,
           "cost_burdened_50pct": 30.0,
-          "pct_cost_burdened_30": 1.0714,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.4286
         },
         "51to80": {
@@ -10136,9 +10136,9 @@
         },
         "51to80": {
           "total": 175.0,
-          "cost_burdened_30pct": 180.0,
+          "cost_burdened_30pct": 175.0,
           "cost_burdened_50pct": 0.0,
-          "pct_cost_burdened_30": 1.0286,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.0
         },
         "81to100": {
@@ -10159,13 +10159,13 @@
       "summary": {
         "total_renter_hh": 650.0,
         "total_owner_hh": 1315.0,
-        "renter_cb30_count": 175.0,
+        "renter_cb30_count": 170.0,
         "renter_cb50_count": 30.0,
-        "owner_cb30_count": 420.0,
+        "owner_cb30_count": 415.0,
         "owner_cb50_count": 220.0,
-        "renter_cb30_share": 0.2692,
+        "renter_cb30_share": 0.2615,
         "renter_cb50_share": 0.0462,
-        "owner_cb30_share": 0.3194,
+        "owner_cb30_share": 0.3156,
         "owner_cb50_share": 0.1673
       },
       "tract_count": 4,
@@ -10555,9 +10555,9 @@
       "renter_hh_by_ami": {
         "lte30": {
           "total": 60.0,
-          "cost_burdened_30pct": 64.0,
+          "cost_burdened_30pct": 60.0,
           "cost_burdened_50pct": 60.0,
-          "pct_cost_burdened_30": 1.0667,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 1.0
         },
         "31to50": {
@@ -10629,11 +10629,11 @@
       "summary": {
         "total_renter_hh": 500.0,
         "total_owner_hh": 895.0,
-        "renter_cb30_count": 129.0,
+        "renter_cb30_count": 125.0,
         "renter_cb50_count": 85.0,
         "owner_cb30_count": 129.0,
         "owner_cb50_count": 14.0,
-        "renter_cb30_share": 0.258,
+        "renter_cb30_share": 0.25,
         "renter_cb50_share": 0.17,
         "owner_cb30_share": 0.1441,
         "owner_cb50_share": 0.0156
@@ -11126,9 +11126,9 @@
         },
         "31to50": {
           "total": 10.0,
-          "cost_burdened_30pct": 12.0,
+          "cost_burdened_30pct": 10.0,
           "cost_burdened_50pct": 4.0,
-          "pct_cost_burdened_30": 1.2,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.4
         },
         "51to80": {
@@ -11193,11 +11193,11 @@
       "summary": {
         "total_renter_hh": 58.0,
         "total_owner_hh": 150.0,
-        "renter_cb30_count": 38.0,
+        "renter_cb30_count": 36.0,
         "renter_cb50_count": 26.0,
         "owner_cb30_count": 42.0,
         "owner_cb50_count": 16.0,
-        "renter_cb30_share": 0.6552,
+        "renter_cb30_share": 0.6207,
         "renter_cb50_share": 0.4483,
         "owner_cb30_share": 0.28,
         "owner_cb50_share": 0.1067
@@ -12442,10 +12442,10 @@
         },
         "31to50": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
-          "cost_burdened_50pct": 8.0,
-          "pct_cost_burdened_30": 2.0,
-          "pct_cost_burdened_50": 2.0
+          "cost_burdened_30pct": 4.0,
+          "cost_burdened_50pct": 4.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "51to80": {
           "total": 4.0,
@@ -12509,12 +12509,12 @@
       "summary": {
         "total_renter_hh": 22.0,
         "total_owner_hh": 37.0,
-        "renter_cb30_count": 8.0,
-        "renter_cb50_count": 8.0,
+        "renter_cb30_count": 4.0,
+        "renter_cb50_count": 4.0,
         "owner_cb30_count": 8.0,
         "owner_cb50_count": 8.0,
-        "renter_cb30_share": 0.3636,
-        "renter_cb50_share": 0.3636,
+        "renter_cb30_share": 0.1818,
+        "renter_cb50_share": 0.1818,
         "owner_cb30_share": 0.2162,
         "owner_cb50_share": 0.2162
       },
@@ -12529,10 +12529,10 @@
       "renter_hh_by_ami": {
         "lte30": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
-          "cost_burdened_50pct": 8.0,
-          "pct_cost_burdened_30": 2.0,
-          "pct_cost_burdened_50": 2.0
+          "cost_burdened_30pct": 4.0,
+          "cost_burdened_50pct": 4.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "31to50": {
           "total": 4.0,
@@ -12603,12 +12603,12 @@
       "summary": {
         "total_renter_hh": 20.0,
         "total_owner_hh": 125.0,
-        "renter_cb30_count": 8.0,
-        "renter_cb50_count": 8.0,
+        "renter_cb30_count": 4.0,
+        "renter_cb50_count": 4.0,
         "owner_cb30_count": 36.0,
         "owner_cb50_count": 20.0,
-        "renter_cb30_share": 0.4,
-        "renter_cb50_share": 0.4,
+        "renter_cb30_share": 0.2,
+        "renter_cb50_share": 0.2,
         "owner_cb30_share": 0.288,
         "owner_cb50_share": 0.16
       },
@@ -12724,9 +12724,9 @@
         },
         "31to50": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 4.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 1.0
         },
         "51to80": {
@@ -12791,11 +12791,11 @@
       "summary": {
         "total_renter_hh": 27.0,
         "total_owner_hh": 93.0,
-        "renter_cb30_count": 26.0,
+        "renter_cb30_count": 22.0,
         "renter_cb50_count": 18.0,
         "owner_cb30_count": 28.0,
         "owner_cb50_count": 12.0,
-        "renter_cb30_share": 0.963,
+        "renter_cb30_share": 0.8148,
         "renter_cb50_share": 0.6667,
         "owner_cb30_share": 0.3011,
         "owner_cb50_share": 0.129
@@ -13093,9 +13093,9 @@
       "renter_hh_by_ami": {
         "lte30": {
           "total": 10.0,
-          "cost_burdened_30pct": 12.0,
+          "cost_burdened_30pct": 10.0,
           "cost_burdened_50pct": 8.0,
-          "pct_cost_burdened_30": 1.2,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.8
         },
         "31to50": {
@@ -13167,11 +13167,11 @@
       "summary": {
         "total_renter_hh": 47.0,
         "total_owner_hh": 115.0,
-        "renter_cb30_count": 20.0,
+        "renter_cb30_count": 18.0,
         "renter_cb50_count": 8.0,
         "owner_cb30_count": 4.0,
         "owner_cb50_count": 0.0,
-        "renter_cb30_share": 0.4255,
+        "renter_cb30_share": 0.383,
         "renter_cb50_share": 0.1702,
         "owner_cb30_share": 0.0348,
         "owner_cb50_share": 0.0
@@ -13412,10 +13412,10 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 4.0,
-          "cost_burdened_30pct": 12.0,
-          "cost_burdened_50pct": 8.0,
-          "pct_cost_burdened_30": 3.0,
-          "pct_cost_burdened_50": 2.0
+          "cost_burdened_30pct": 4.0,
+          "cost_burdened_50pct": 4.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "31to50": {
           "total": 25.0,
@@ -13451,12 +13451,12 @@
         "total_owner_hh": 52.0,
         "renter_cb30_count": 0.0,
         "renter_cb50_count": 0.0,
-        "owner_cb30_count": 20.0,
-        "owner_cb50_count": 8.0,
+        "owner_cb30_count": 12.0,
+        "owner_cb50_count": 4.0,
         "renter_cb30_share": 0.0,
         "renter_cb50_share": 0.0,
-        "owner_cb30_share": 0.3846,
-        "owner_cb50_share": 0.1538
+        "owner_cb30_share": 0.2308,
+        "owner_cb50_share": 0.0769
       },
       "tract_count": 2,
       "place_area_sqm": 657546.0
@@ -14785,9 +14785,9 @@
       "renter_hh_by_ami": {
         "lte30": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 0.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.0
         },
         "31to50": {
@@ -14859,11 +14859,11 @@
       "summary": {
         "total_renter_hh": 53.0,
         "total_owner_hh": 200.0,
-        "renter_cb30_count": 12.0,
+        "renter_cb30_count": 8.0,
         "renter_cb50_count": 0.0,
         "owner_cb30_count": 87.0,
         "owner_cb50_count": 61.0,
-        "renter_cb30_share": 0.2264,
+        "renter_cb30_share": 0.1509,
         "renter_cb50_share": 0.0,
         "owner_cb30_share": 0.435,
         "owner_cb50_share": 0.305
@@ -14973,10 +14973,10 @@
       "renter_hh_by_ami": {
         "lte30": {
           "total": 25.0,
-          "cost_burdened_30pct": 30.0,
-          "cost_burdened_50pct": 30.0,
-          "pct_cost_burdened_30": 1.2,
-          "pct_cost_burdened_50": 1.2
+          "cost_burdened_30pct": 25.0,
+          "cost_burdened_50pct": 25.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "31to50": {
           "total": 20.0,
@@ -15017,9 +15017,9 @@
         },
         "31to50": {
           "total": 30.0,
-          "cost_burdened_30pct": 33.0,
+          "cost_burdened_30pct": 30.0,
           "cost_burdened_50pct": 19.0,
-          "pct_cost_burdened_30": 1.1,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.6333
         },
         "51to80": {
@@ -15047,13 +15047,13 @@
       "summary": {
         "total_renter_hh": 65.0,
         "total_owner_hh": 410.0,
-        "renter_cb30_count": 54.0,
-        "renter_cb50_count": 30.0,
-        "owner_cb30_count": 53.0,
+        "renter_cb30_count": 49.0,
+        "renter_cb50_count": 25.0,
+        "owner_cb30_count": 50.0,
         "owner_cb50_count": 39.0,
-        "renter_cb30_share": 0.8308,
-        "renter_cb50_share": 0.4615,
-        "owner_cb30_share": 0.1293,
+        "renter_cb30_share": 0.7538,
+        "renter_cb50_share": 0.3846,
+        "owner_cb30_share": 0.122,
         "owner_cb50_share": 0.0951
       },
       "tract_count": 2,
@@ -15675,9 +15675,9 @@
         },
         "31to50": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 4.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 1.0
         },
         "51to80": {
@@ -15707,11 +15707,11 @@
         "total_owner_hh": 26.0,
         "renter_cb30_count": 12.0,
         "renter_cb50_count": 4.0,
-        "owner_cb30_count": 12.0,
+        "owner_cb30_count": 8.0,
         "owner_cb50_count": 8.0,
         "renter_cb30_share": 0.6667,
         "renter_cb50_share": 0.2222,
-        "owner_cb30_share": 0.4615,
+        "owner_cb30_share": 0.3077,
         "owner_cb50_share": 0.3077
       },
       "tract_count": 1,
@@ -15732,9 +15732,9 @@
         },
         "31to50": {
           "total": 35.0,
-          "cost_burdened_30pct": 40.0,
+          "cost_burdened_30pct": 35.0,
           "cost_burdened_50pct": 15.0,
-          "pct_cost_burdened_30": 1.1429,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.4286
         },
         "51to80": {
@@ -15799,11 +15799,11 @@
       "summary": {
         "total_renter_hh": 195.0,
         "total_owner_hh": 1125.0,
-        "renter_cb30_count": 115.0,
+        "renter_cb30_count": 110.0,
         "renter_cb50_count": 70.0,
         "owner_cb30_count": 193.0,
         "owner_cb50_count": 74.0,
-        "renter_cb30_share": 0.5897,
+        "renter_cb30_share": 0.5641,
         "renter_cb50_share": 0.359,
         "owner_cb30_share": 0.1716,
         "owner_cb50_share": 0.0658
@@ -15826,16 +15826,16 @@
         },
         "31to50": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 0.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.0
         },
         "51to80": {
           "total": 10.0,
-          "cost_burdened_30pct": 12.0,
+          "cost_burdened_30pct": 10.0,
           "cost_burdened_50pct": 0.0,
-          "pct_cost_burdened_30": 1.2,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.0
         },
         "81to100": {
@@ -15893,11 +15893,11 @@
       "summary": {
         "total_renter_hh": 59.0,
         "total_owner_hh": 82.0,
-        "renter_cb30_count": 34.0,
+        "renter_cb30_count": 28.0,
         "renter_cb50_count": 14.0,
         "owner_cb30_count": 32.0,
         "owner_cb50_count": 0.0,
-        "renter_cb30_share": 0.5763,
+        "renter_cb30_share": 0.4746,
         "renter_cb50_share": 0.2373,
         "owner_cb30_share": 0.3902,
         "owner_cb50_share": 0.0
@@ -16326,9 +16326,9 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 25.0,
-          "cost_burdened_30pct": 30.0,
+          "cost_burdened_30pct": 25.0,
           "cost_burdened_50pct": 22.0,
-          "pct_cost_burdened_30": 1.2,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.88
         },
         "31to50": {
@@ -16365,11 +16365,11 @@
         "total_owner_hh": 155.0,
         "renter_cb30_count": 79.0,
         "renter_cb50_count": 12.0,
-        "owner_cb30_count": 56.0,
+        "owner_cb30_count": 51.0,
         "owner_cb50_count": 36.0,
         "renter_cb30_share": 0.6639,
         "renter_cb50_share": 0.1008,
-        "owner_cb30_share": 0.3613,
+        "owner_cb30_share": 0.329,
         "owner_cb50_share": 0.2323
       },
       "tract_count": 1,
@@ -16397,9 +16397,9 @@
         },
         "51to80": {
           "total": 15.0,
-          "cost_burdened_30pct": 20.0,
+          "cost_burdened_30pct": 15.0,
           "cost_burdened_50pct": 0.0,
-          "pct_cost_burdened_30": 1.3333,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.0
         },
         "81to100": {
@@ -16457,11 +16457,11 @@
       "summary": {
         "total_renter_hh": 205.0,
         "total_owner_hh": 375.0,
-        "renter_cb30_count": 125.0,
+        "renter_cb30_count": 120.0,
         "renter_cb50_count": 85.0,
         "owner_cb30_count": 127.0,
         "owner_cb50_count": 89.0,
-        "renter_cb30_share": 0.6098,
+        "renter_cb30_share": 0.5854,
         "renter_cb50_share": 0.4146,
         "owner_cb30_share": 0.3387,
         "owner_cb50_share": 0.2373
@@ -16665,16 +16665,16 @@
       "renter_hh_by_ami": {
         "lte30": {
           "total": 10.0,
-          "cost_burdened_30pct": 16.0,
+          "cost_burdened_30pct": 10.0,
           "cost_burdened_50pct": 8.0,
-          "pct_cost_burdened_30": 1.6,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.8
         },
         "31to50": {
           "total": 15.0,
-          "cost_burdened_30pct": 16.0,
+          "cost_burdened_30pct": 15.0,
           "cost_burdened_50pct": 8.0,
-          "pct_cost_burdened_30": 1.0667,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.5333
         },
         "51to80": {
@@ -16702,9 +16702,9 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 10.0,
-          "cost_burdened_30pct": 16.0,
+          "cost_burdened_30pct": 10.0,
           "cost_burdened_50pct": 8.0,
-          "pct_cost_burdened_30": 1.6,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.8
         },
         "31to50": {
@@ -16739,13 +16739,13 @@
       "summary": {
         "total_renter_hh": 54.0,
         "total_owner_hh": 115.0,
-        "renter_cb30_count": 32.0,
+        "renter_cb30_count": 25.0,
         "renter_cb50_count": 16.0,
-        "owner_cb30_count": 71.0,
+        "owner_cb30_count": 65.0,
         "owner_cb50_count": 16.0,
-        "renter_cb30_share": 0.5926,
+        "renter_cb30_share": 0.463,
         "renter_cb50_share": 0.2963,
-        "owner_cb30_share": 0.6174,
+        "owner_cb30_share": 0.5652,
         "owner_cb50_share": 0.1391
       },
       "tract_count": 1,
@@ -18169,9 +18169,9 @@
       "renter_hh_by_ami": {
         "lte30": {
           "total": 15.0,
-          "cost_burdened_30pct": 16.0,
+          "cost_burdened_30pct": 15.0,
           "cost_burdened_50pct": 8.0,
-          "pct_cost_burdened_30": 1.0667,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.5333
         },
         "31to50": {
@@ -18183,9 +18183,9 @@
         },
         "51to80": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 0.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.0
         },
         "81to100": {
@@ -18243,11 +18243,11 @@
       "summary": {
         "total_renter_hh": 29.0,
         "total_owner_hh": 99.0,
-        "renter_cb30_count": 32.0,
+        "renter_cb30_count": 27.0,
         "renter_cb50_count": 8.0,
         "owner_cb30_count": 40.0,
         "owner_cb50_count": 14.0,
-        "renter_cb30_share": 1.1034,
+        "renter_cb30_share": 0.931,
         "renter_cb50_share": 0.2759,
         "owner_cb30_share": 0.404,
         "owner_cb50_share": 0.1414
@@ -18300,16 +18300,16 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 10.0,
-          "cost_burdened_30pct": 16.0,
-          "cost_burdened_50pct": 12.0,
-          "pct_cost_burdened_30": 1.6,
-          "pct_cost_burdened_50": 1.2
+          "cost_burdened_30pct": 10.0,
+          "cost_burdened_50pct": 10.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "31to50": {
           "total": 10.0,
-          "cost_burdened_30pct": 12.0,
+          "cost_burdened_30pct": 10.0,
           "cost_burdened_50pct": 4.0,
-          "pct_cost_burdened_30": 1.2,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.4
         },
         "51to80": {
@@ -18339,12 +18339,12 @@
         "total_owner_hh": 69.0,
         "renter_cb30_count": 12.0,
         "renter_cb50_count": 0.0,
-        "owner_cb30_count": 36.0,
-        "owner_cb50_count": 20.0,
+        "owner_cb30_count": 28.0,
+        "owner_cb50_count": 18.0,
         "renter_cb30_share": 1.0,
         "renter_cb50_share": 0.0,
-        "owner_cb30_share": 0.5217,
-        "owner_cb50_share": 0.2899
+        "owner_cb30_share": 0.4058,
+        "owner_cb50_share": 0.2609
       },
       "tract_count": 1,
       "place_area_sqm": 1007819.7
@@ -18458,9 +18458,9 @@
         },
         "31to50": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 4.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 1.0
         },
         "51to80": {
@@ -18525,11 +18525,11 @@
       "summary": {
         "total_renter_hh": 78.0,
         "total_owner_hh": 195.0,
-        "renter_cb30_count": 20.0,
+        "renter_cb30_count": 16.0,
         "renter_cb50_count": 12.0,
         "owner_cb30_count": 32.0,
         "owner_cb50_count": 20.0,
-        "renter_cb30_share": 0.2564,
+        "renter_cb30_share": 0.2051,
         "renter_cb50_share": 0.1538,
         "owner_cb30_share": 0.1641,
         "owner_cb50_share": 0.1026
@@ -18770,9 +18770,9 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 55.0,
-          "cost_burdened_30pct": 58.0,
+          "cost_burdened_30pct": 55.0,
           "cost_burdened_50pct": 44.0,
-          "pct_cost_burdened_30": 1.0545,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.8
         },
         "31to50": {
@@ -18809,11 +18809,11 @@
         "total_owner_hh": 255.0,
         "renter_cb30_count": 182.0,
         "renter_cb50_count": 78.0,
-        "owner_cb30_count": 101.0,
+        "owner_cb30_count": 98.0,
         "owner_cb50_count": 58.0,
         "renter_cb30_share": 0.5275,
         "renter_cb50_share": 0.2261,
-        "owner_cb30_share": 0.3961,
+        "owner_cb30_share": 0.3843,
         "owner_cb50_share": 0.2275
       },
       "tract_count": 3,
@@ -20169,9 +20169,9 @@
         },
         "31to50": {
           "total": 4.0,
-          "cost_burdened_30pct": 12.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 4.0,
-          "pct_cost_burdened_30": 3.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 1.0
         },
         "51to80": {
@@ -20236,11 +20236,11 @@
       "summary": {
         "total_renter_hh": 83.0,
         "total_owner_hh": 12.0,
-        "renter_cb30_count": 57.0,
+        "renter_cb30_count": 49.0,
         "renter_cb50_count": 33.0,
         "owner_cb30_count": 8.0,
         "owner_cb50_count": 4.0,
-        "renter_cb30_share": 0.6867,
+        "renter_cb30_share": 0.5904,
         "renter_cb50_share": 0.3976,
         "owner_cb30_share": 0.6667,
         "owner_cb50_share": 0.3333
@@ -23301,9 +23301,9 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 15.0,
-          "cost_burdened_30pct": 18.0,
+          "cost_burdened_30pct": 15.0,
           "cost_burdened_50pct": 8.0,
-          "pct_cost_burdened_30": 1.2,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.5333
         },
         "31to50": {
@@ -23340,11 +23340,11 @@
         "total_owner_hh": 119.0,
         "renter_cb30_count": 51.0,
         "renter_cb50_count": 16.0,
-        "owner_cb30_count": 40.0,
+        "owner_cb30_count": 37.0,
         "owner_cb50_count": 8.0,
         "renter_cb30_share": 0.4636,
         "renter_cb50_share": 0.1455,
-        "owner_cb30_share": 0.3361,
+        "owner_cb30_share": 0.3109,
         "owner_cb50_share": 0.0672
       },
       "tract_count": 1,
@@ -23365,9 +23365,9 @@
         },
         "31to50": {
           "total": 15.0,
-          "cost_burdened_30pct": 19.0,
+          "cost_burdened_30pct": 15.0,
           "cost_burdened_50pct": 15.0,
-          "pct_cost_burdened_30": 1.2667,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 1.0
         },
         "51to80": {
@@ -23432,11 +23432,11 @@
       "summary": {
         "total_renter_hh": 130.0,
         "total_owner_hh": 260.0,
-        "renter_cb30_count": 43.0,
+        "renter_cb30_count": 39.0,
         "renter_cb50_count": 19.0,
         "owner_cb30_count": 95.0,
         "owner_cb50_count": 55.0,
-        "renter_cb30_share": 0.3308,
+        "renter_cb30_share": 0.3,
         "renter_cb50_share": 0.1462,
         "owner_cb30_share": 0.3654,
         "owner_cb50_share": 0.2115
@@ -23771,10 +23771,10 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
-          "cost_burdened_50pct": 8.0,
-          "pct_cost_burdened_30": 2.0,
-          "pct_cost_burdened_50": 2.0
+          "cost_burdened_30pct": 4.0,
+          "cost_burdened_50pct": 4.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "31to50": {
           "total": 10.0,
@@ -23810,12 +23810,12 @@
         "total_owner_hh": 84.0,
         "renter_cb30_count": 8.0,
         "renter_cb50_count": 8.0,
-        "owner_cb30_count": 67.0,
-        "owner_cb50_count": 12.0,
+        "owner_cb30_count": 63.0,
+        "owner_cb50_count": 8.0,
         "renter_cb30_share": 0.8,
         "renter_cb50_share": 0.8,
-        "owner_cb30_share": 0.7976,
-        "owner_cb50_share": 0.1429
+        "owner_cb30_share": 0.75,
+        "owner_cb50_share": 0.0952
       },
       "tract_count": 1,
       "place_area_sqm": 188870.2
@@ -23865,10 +23865,10 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 10.0,
-          "cost_burdened_30pct": 12.0,
-          "cost_burdened_50pct": 12.0,
-          "pct_cost_burdened_30": 1.2,
-          "pct_cost_burdened_50": 1.2
+          "cost_burdened_30pct": 10.0,
+          "cost_burdened_50pct": 10.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "31to50": {
           "total": 10.0,
@@ -23904,12 +23904,12 @@
         "total_owner_hh": 74.0,
         "renter_cb30_count": 8.0,
         "renter_cb50_count": 0.0,
-        "owner_cb30_count": 20.0,
-        "owner_cb50_count": 16.0,
+        "owner_cb30_count": 18.0,
+        "owner_cb50_count": 14.0,
         "renter_cb30_share": 0.6667,
         "renter_cb50_share": 0.0,
-        "owner_cb30_share": 0.2703,
-        "owner_cb50_share": 0.2162
+        "owner_cb30_share": 0.2432,
+        "owner_cb50_share": 0.1892
       },
       "tract_count": 1,
       "place_area_sqm": 4114947.1
@@ -23966,9 +23966,9 @@
         },
         "31to50": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 4.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 1.0
         },
         "51to80": {
@@ -23998,11 +23998,11 @@
         "total_owner_hh": 304.0,
         "renter_cb30_count": 8.0,
         "renter_cb50_count": 8.0,
-        "owner_cb30_count": 81.0,
+        "owner_cb30_count": 77.0,
         "owner_cb50_count": 46.0,
         "renter_cb30_share": 0.6667,
         "renter_cb50_share": 0.6667,
-        "owner_cb30_share": 0.2664,
+        "owner_cb30_share": 0.2533,
         "owner_cb50_share": 0.1513
       },
       "tract_count": 2,
@@ -24429,10 +24429,10 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 10.0,
-          "cost_burdened_30pct": 12.0,
-          "cost_burdened_50pct": 12.0,
-          "pct_cost_burdened_30": 1.2,
-          "pct_cost_burdened_50": 1.2
+          "cost_burdened_30pct": 10.0,
+          "cost_burdened_50pct": 10.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "31to50": {
           "total": 10.0,
@@ -24468,12 +24468,12 @@
         "total_owner_hh": 270.0,
         "renter_cb30_count": 4.0,
         "renter_cb50_count": 4.0,
-        "owner_cb30_count": 40.0,
-        "owner_cb50_count": 28.0,
+        "owner_cb30_count": 38.0,
+        "owner_cb50_count": 26.0,
         "renter_cb30_share": 1.0,
         "renter_cb50_share": 1.0,
-        "owner_cb30_share": 0.1481,
-        "owner_cb50_share": 0.1037
+        "owner_cb30_share": 0.1407,
+        "owner_cb50_share": 0.0963
       },
       "tract_count": 1,
       "place_area_sqm": 3424748.1
@@ -25087,9 +25087,9 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 35.0,
-          "cost_burdened_30pct": 44.0,
+          "cost_burdened_30pct": 35.0,
           "cost_burdened_50pct": 28.0,
-          "pct_cost_burdened_30": 1.2571,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.8
         },
         "31to50": {
@@ -25126,11 +25126,11 @@
         "total_owner_hh": 125.0,
         "renter_cb30_count": 8.0,
         "renter_cb50_count": 4.0,
-        "owner_cb30_count": 56.0,
+        "owner_cb30_count": 47.0,
         "owner_cb50_count": 32.0,
         "renter_cb30_share": 0.25,
         "renter_cb50_share": 0.125,
-        "owner_cb30_share": 0.448,
+        "owner_cb30_share": 0.376,
         "owner_cb50_share": 0.256
       },
       "tract_count": 1,
@@ -25708,10 +25708,10 @@
       "renter_hh_by_ami": {
         "lte30": {
           "total": 50.0,
-          "cost_burdened_30pct": 55.0,
-          "cost_burdened_50pct": 55.0,
-          "pct_cost_burdened_30": 1.1,
-          "pct_cost_burdened_50": 1.1
+          "cost_burdened_30pct": 50.0,
+          "cost_burdened_50pct": 50.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "31to50": {
           "total": 0.0,
@@ -25782,12 +25782,12 @@
       "summary": {
         "total_renter_hh": 245.0,
         "total_owner_hh": 190.0,
-        "renter_cb30_count": 80.0,
-        "renter_cb50_count": 55.0,
+        "renter_cb30_count": 75.0,
+        "renter_cb50_count": 50.0,
         "owner_cb30_count": 34.0,
         "owner_cb50_count": 15.0,
-        "renter_cb30_share": 0.3265,
-        "renter_cb50_share": 0.2245,
+        "renter_cb30_share": 0.3061,
+        "renter_cb50_share": 0.2041,
         "owner_cb30_share": 0.1789,
         "owner_cb50_share": 0.0789
       },
@@ -26554,9 +26554,9 @@
       "renter_hh_by_ami": {
         "lte30": {
           "total": 15.0,
-          "cost_burdened_30pct": 20.0,
+          "cost_burdened_30pct": 15.0,
           "cost_burdened_50pct": 10.0,
-          "pct_cost_burdened_30": 1.3333,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.6667
         },
         "31to50": {
@@ -26628,11 +26628,11 @@
       "summary": {
         "total_renter_hh": 19.0,
         "total_owner_hh": 124.0,
-        "renter_cb30_count": 20.0,
+        "renter_cb30_count": 15.0,
         "renter_cb50_count": 10.0,
         "owner_cb30_count": 28.0,
         "owner_cb50_count": 20.0,
-        "renter_cb30_share": 1.0526,
+        "renter_cb30_share": 0.7895,
         "renter_cb50_share": 0.5263,
         "owner_cb30_share": 0.2258,
         "owner_cb50_share": 0.1613
@@ -28095,9 +28095,9 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 0.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.0
         },
         "31to50": {
@@ -28134,11 +28134,11 @@
         "total_owner_hh": 32.0,
         "renter_cb30_count": 8.0,
         "renter_cb50_count": 0.0,
-        "owner_cb30_count": 8.0,
+        "owner_cb30_count": 4.0,
         "owner_cb50_count": 0.0,
         "renter_cb30_share": 0.5,
         "renter_cb50_share": 0.0,
-        "owner_cb30_share": 0.25,
+        "owner_cb30_share": 0.125,
         "owner_cb50_share": 0.0
       },
       "tract_count": 1,
@@ -28565,10 +28565,10 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 50.0,
-          "cost_burdened_30pct": 55.0,
-          "cost_burdened_50pct": 55.0,
-          "pct_cost_burdened_30": 1.1,
-          "pct_cost_burdened_50": 1.1
+          "cost_burdened_30pct": 50.0,
+          "cost_burdened_50pct": 50.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "31to50": {
           "total": 35.0,
@@ -28604,12 +28604,12 @@
         "total_owner_hh": 1645.0,
         "renter_cb30_count": 0.0,
         "renter_cb50_count": 0.0,
-        "owner_cb30_count": 312.0,
-        "owner_cb50_count": 173.0,
+        "owner_cb30_count": 307.0,
+        "owner_cb50_count": 168.0,
         "renter_cb30_share": 0.0,
         "renter_cb50_share": 0.0,
-        "owner_cb30_share": 0.1897,
-        "owner_cb50_share": 0.1052
+        "owner_cb30_share": 0.1866,
+        "owner_cb50_share": 0.1021
       },
       "tract_count": 3,
       "place_area_sqm": 11522378.4
@@ -28854,9 +28854,9 @@
         },
         "31to50": {
           "total": 45.0,
-          "cost_burdened_30pct": 50.0,
+          "cost_burdened_30pct": 45.0,
           "cost_burdened_50pct": 40.0,
-          "pct_cost_burdened_30": 1.1111,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.8889
         },
         "51to80": {
@@ -28886,11 +28886,11 @@
         "total_owner_hh": 190.0,
         "renter_cb30_count": 55.0,
         "renter_cb50_count": 25.0,
-        "owner_cb30_count": 60.0,
+        "owner_cb30_count": 55.0,
         "owner_cb50_count": 40.0,
         "renter_cb30_share": 1.0,
         "renter_cb50_share": 0.4545,
-        "owner_cb30_share": 0.3158,
+        "owner_cb30_share": 0.2895,
         "owner_cb50_share": 0.2105
       },
       "tract_count": 2,
@@ -29411,10 +29411,10 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 35.0,
-          "cost_burdened_30pct": 40.0,
-          "cost_burdened_50pct": 40.0,
-          "pct_cost_burdened_30": 1.1429,
-          "pct_cost_burdened_50": 1.1429
+          "cost_burdened_30pct": 35.0,
+          "cost_burdened_50pct": 35.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "31to50": {
           "total": 35.0,
@@ -29450,12 +29450,12 @@
         "total_owner_hh": 145.0,
         "renter_cb30_count": 0.0,
         "renter_cb50_count": 0.0,
-        "owner_cb30_count": 75.0,
-        "owner_cb50_count": 40.0,
+        "owner_cb30_count": 70.0,
+        "owner_cb50_count": 35.0,
         "renter_cb30_share": 0.0,
         "renter_cb50_share": 0.0,
-        "owner_cb30_share": 0.5172,
-        "owner_cb50_share": 0.2759
+        "owner_cb30_share": 0.4828,
+        "owner_cb50_share": 0.2414
       },
       "tract_count": 1,
       "place_area_sqm": 80356323.7
@@ -30727,10 +30727,10 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 115.0,
-          "cost_burdened_30pct": 119.0,
-          "cost_burdened_50pct": 119.0,
-          "pct_cost_burdened_30": 1.0348,
-          "pct_cost_burdened_50": 1.0348
+          "cost_burdened_30pct": 115.0,
+          "cost_burdened_50pct": 115.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "31to50": {
           "total": 90.0,
@@ -30766,12 +30766,12 @@
         "total_owner_hh": 905.0,
         "renter_cb30_count": 809.0,
         "renter_cb50_count": 224.0,
-        "owner_cb30_count": 294.0,
-        "owner_cb50_count": 204.0,
+        "owner_cb30_count": 290.0,
+        "owner_cb50_count": 200.0,
         "renter_cb30_share": 0.5697,
         "renter_cb50_share": 0.1577,
-        "owner_cb30_share": 0.3249,
-        "owner_cb50_share": 0.2254
+        "owner_cb30_share": 0.3204,
+        "owner_cb50_share": 0.221
       },
       "tract_count": 3,
       "place_area_sqm": 8105156.8
@@ -31681,9 +31681,9 @@
         },
         "51to80": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 0.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.0
         },
         "81to100": {
@@ -31706,11 +31706,11 @@
         "total_owner_hh": 93.0,
         "renter_cb30_count": 0.0,
         "renter_cb50_count": 0.0,
-        "owner_cb30_count": 22.0,
+        "owner_cb30_count": 18.0,
         "owner_cb50_count": 0.0,
         "renter_cb30_share": 0.0,
         "renter_cb50_share": 0.0,
-        "owner_cb30_share": 0.2366,
+        "owner_cb30_share": 0.1935,
         "owner_cb50_share": 0.0
       },
       "tract_count": 1,
@@ -33148,9 +33148,9 @@
         },
         "51to80": {
           "total": 75.0,
-          "cost_burdened_30pct": 80.0,
+          "cost_burdened_30pct": 75.0,
           "cost_burdened_50pct": 25.0,
-          "pct_cost_burdened_30": 1.0667,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.3333
         },
         "81to100": {
@@ -33208,11 +33208,11 @@
       "summary": {
         "total_renter_hh": 360.0,
         "total_owner_hh": 2160.0,
-        "renter_cb30_count": 275.0,
+        "renter_cb30_count": 270.0,
         "renter_cb50_count": 150.0,
         "owner_cb30_count": 221.0,
         "owner_cb50_count": 118.0,
-        "renter_cb30_share": 0.7639,
+        "renter_cb30_share": 0.75,
         "renter_cb50_share": 0.4167,
         "owner_cb30_share": 0.1023,
         "owner_cb50_share": 0.0546
@@ -33799,9 +33799,9 @@
         },
         "31to50": {
           "total": 4.0,
-          "cost_burdened_30pct": 8.0,
+          "cost_burdened_30pct": 4.0,
           "cost_burdened_50pct": 0.0,
-          "pct_cost_burdened_30": 2.0,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.0
         },
         "51to80": {
@@ -33866,11 +33866,11 @@
       "summary": {
         "total_renter_hh": 8.0,
         "total_owner_hh": 38.0,
-        "renter_cb30_count": 8.0,
+        "renter_cb30_count": 4.0,
         "renter_cb50_count": 0.0,
         "owner_cb30_count": 23.0,
         "owner_cb50_count": 19.0,
-        "renter_cb30_share": 1.0,
+        "renter_cb30_share": 0.5,
         "renter_cb50_share": 0.0,
         "owner_cb30_share": 0.6053,
         "owner_cb50_share": 0.5
@@ -34400,10 +34400,10 @@
         },
         "31to50": {
           "total": 20.0,
-          "cost_burdened_30pct": 24.0,
-          "cost_burdened_50pct": 24.0,
-          "pct_cost_burdened_30": 1.2,
-          "pct_cost_burdened_50": 1.2
+          "cost_burdened_30pct": 20.0,
+          "cost_burdened_50pct": 20.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "51to80": {
           "total": 130.0,
@@ -34432,12 +34432,12 @@
         "total_owner_hh": 395.0,
         "renter_cb30_count": 4.0,
         "renter_cb50_count": 0.0,
-        "owner_cb30_count": 109.0,
-        "owner_cb50_count": 49.0,
+        "owner_cb30_count": 105.0,
+        "owner_cb50_count": 45.0,
         "renter_cb30_share": 0.04,
         "renter_cb50_share": 0.0,
-        "owner_cb30_share": 0.2759,
-        "owner_cb50_share": 0.1241
+        "owner_cb30_share": 0.2658,
+        "owner_cb50_share": 0.1139
       },
       "tract_count": 1,
       "place_area_sqm": 43330775.5
@@ -35991,9 +35991,9 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 95.0,
-          "cost_burdened_30pct": 100.0,
+          "cost_burdened_30pct": 95.0,
           "cost_burdened_50pct": 80.0,
-          "pct_cost_burdened_30": 1.0526,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.8421
         },
         "31to50": {
@@ -36030,11 +36030,11 @@
         "total_owner_hh": 475.0,
         "renter_cb30_count": 0.0,
         "renter_cb50_count": 0.0,
-        "owner_cb30_count": 170.0,
+        "owner_cb30_count": 165.0,
         "owner_cb50_count": 100.0,
         "renter_cb30_share": 0.0,
         "renter_cb50_share": 0.0,
-        "owner_cb30_share": 0.3579,
+        "owner_cb30_share": 0.3474,
         "owner_cb50_share": 0.2105
       },
       "tract_count": 1,
@@ -36062,9 +36062,9 @@
         },
         "51to80": {
           "total": 35.0,
-          "cost_burdened_30pct": 40.0,
+          "cost_burdened_30pct": 35.0,
           "cost_burdened_50pct": 10.0,
-          "pct_cost_burdened_30": 1.1429,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.2857
         },
         "81to100": {
@@ -36122,11 +36122,11 @@
       "summary": {
         "total_renter_hh": 185.0,
         "total_owner_hh": 434.0,
-        "renter_cb30_count": 130.0,
+        "renter_cb30_count": 125.0,
         "renter_cb50_count": 10.0,
         "owner_cb30_count": 24.0,
         "owner_cb50_count": 10.0,
-        "renter_cb30_share": 0.7027,
+        "renter_cb30_share": 0.6757,
         "renter_cb50_share": 0.0541,
         "owner_cb30_share": 0.0553,
         "owner_cb50_share": 0.023
@@ -36576,9 +36576,9 @@
         },
         "81to100": {
           "total": 60.0,
-          "cost_burdened_30pct": 65.0,
+          "cost_burdened_30pct": 60.0,
           "cost_burdened_50pct": 0.0,
-          "pct_cost_burdened_30": 1.0833,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.0
         },
         "100plus": {
@@ -36594,11 +36594,11 @@
         "total_owner_hh": 305.0,
         "renter_cb30_count": 0.0,
         "renter_cb50_count": 0.0,
-        "owner_cb30_count": 90.0,
+        "owner_cb30_count": 85.0,
         "owner_cb50_count": 25.0,
         "renter_cb30_share": 0.0,
         "renter_cb50_share": 0.0,
-        "owner_cb30_share": 0.2951,
+        "owner_cb30_share": 0.2787,
         "owner_cb50_share": 0.082
       },
       "tract_count": 1,
@@ -36858,9 +36858,9 @@
         },
         "81to100": {
           "total": 10.0,
-          "cost_burdened_30pct": 14.0,
+          "cost_burdened_30pct": 10.0,
           "cost_burdened_50pct": 0.0,
-          "pct_cost_burdened_30": 1.4,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.0
         },
         "100plus": {
@@ -36876,11 +36876,11 @@
         "total_owner_hh": 24.0,
         "renter_cb30_count": 0.0,
         "renter_cb50_count": 0.0,
-        "owner_cb30_count": 14.0,
+        "owner_cb30_count": 10.0,
         "owner_cb50_count": 0.0,
         "renter_cb30_share": 0.0,
         "renter_cb50_share": 0.0,
-        "owner_cb30_share": 0.5833,
+        "owner_cb30_share": 0.4167,
         "owner_cb50_share": 0.0
       },
       "tract_count": 1,
@@ -37878,9 +37878,9 @@
         },
         "31to50": {
           "total": 25.0,
-          "cost_burdened_30pct": 30.0,
+          "cost_burdened_30pct": 25.0,
           "cost_burdened_50pct": 15.0,
-          "pct_cost_burdened_30": 1.2,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.6
         },
         "51to80": {
@@ -37910,11 +37910,11 @@
         "total_owner_hh": 160.0,
         "renter_cb30_count": 19.0,
         "renter_cb50_count": 0.0,
-        "owner_cb30_count": 75.0,
+        "owner_cb30_count": 70.0,
         "owner_cb50_count": 15.0,
         "renter_cb30_share": 1.0,
         "renter_cb50_share": 0.0,
-        "owner_cb30_share": 0.4688,
+        "owner_cb30_share": 0.4375,
         "owner_cb50_share": 0.0938
       },
       "tract_count": 1,
@@ -40698,10 +40698,10 @@
         },
         "31to50": {
           "total": 55.0,
-          "cost_burdened_30pct": 60.0,
-          "cost_burdened_50pct": 60.0,
-          "pct_cost_burdened_30": 1.0909,
-          "pct_cost_burdened_50": 1.0909
+          "cost_burdened_30pct": 55.0,
+          "cost_burdened_50pct": 55.0,
+          "pct_cost_burdened_30": 1.0,
+          "pct_cost_burdened_50": 1.0
         },
         "51to80": {
           "total": 15.0,
@@ -40730,12 +40730,12 @@
         "total_owner_hh": 120.0,
         "renter_cb30_count": 0.0,
         "renter_cb50_count": 0.0,
-        "owner_cb30_count": 75.0,
-        "owner_cb50_count": 75.0,
+        "owner_cb30_count": 70.0,
+        "owner_cb50_count": 70.0,
         "renter_cb30_share": 0.0,
         "renter_cb50_share": 0.0,
-        "owner_cb30_share": 0.625,
-        "owner_cb50_share": 0.625
+        "owner_cb30_share": 0.5833,
+        "owner_cb50_share": 0.5833
       },
       "tract_count": 1,
       "place_area_sqm": 3654997.0
@@ -41124,9 +41124,9 @@
       "renter_hh_by_ami": {
         "lte30": {
           "total": 60.0,
-          "cost_burdened_30pct": 64.0,
+          "cost_burdened_30pct": 60.0,
           "cost_burdened_50pct": 4.0,
-          "pct_cost_burdened_30": 1.0667,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.0667
         },
         "31to50": {
@@ -41198,11 +41198,11 @@
       "summary": {
         "total_renter_hh": 135.0,
         "total_owner_hh": 185.0,
-        "renter_cb30_count": 89.0,
+        "renter_cb30_count": 85.0,
         "renter_cb50_count": 4.0,
         "owner_cb30_count": 60.0,
         "owner_cb50_count": 30.0,
-        "renter_cb30_share": 0.6593,
+        "renter_cb30_share": 0.6296,
         "renter_cb50_share": 0.0296,
         "owner_cb30_share": 0.3243,
         "owner_cb50_share": 0.1622
@@ -42665,9 +42665,9 @@
       "owner_hh_by_ami": {
         "lte30": {
           "total": 10.0,
-          "cost_burdened_30pct": 14.0,
+          "cost_burdened_30pct": 10.0,
           "cost_burdened_50pct": 4.0,
-          "pct_cost_burdened_30": 1.4,
+          "pct_cost_burdened_30": 1.0,
           "pct_cost_burdened_50": 0.4
         },
         "31to50": {
@@ -42704,11 +42704,11 @@
         "total_owner_hh": 32.0,
         "renter_cb30_count": 4.0,
         "renter_cb50_count": 0.0,
-        "owner_cb30_count": 14.0,
+        "owner_cb30_count": 10.0,
         "owner_cb50_count": 4.0,
         "renter_cb30_share": 0.2,
         "renter_cb50_share": 0.0,
-        "owner_cb30_share": 0.4375,
+        "owner_cb30_share": 0.3125,
         "owner_cb50_share": 0.125
       },
       "tract_count": 1,

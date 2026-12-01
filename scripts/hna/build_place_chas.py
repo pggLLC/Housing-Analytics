@@ -437,9 +437,14 @@ def load_hud_place_records() -> dict:
                 res = {}
                 for tier, start in blocks.items():
                     b = fc._extract_tier_from_block(row, start)
-                    res[tier] = _finalize_burden_tier({'total': float(b['total']),
-                        'cost_burdened_30pct': float(b['mod_burdened'] + b['severely_burdened']),
-                        'cost_burdened_50pct': float(b['severely_burdened'])})
+                    # HUD rounds every cell on its own, so in a small place the household-type cells can add up
+                    # to more than the tier total (Poncha Springs: 30 severely burdened of 25). Hold the burdened
+                    # counts to HUD's own tier total so no share passes 100%.
+                    total = float(b['total'])
+                    cb30 = min(float(b['mod_burdened'] + b['severely_burdened']), total)
+                    cb50 = min(float(b['severely_burdened']), cb30)
+                    res[tier] = _finalize_burden_tier({'total': total,
+                        'cost_burdened_30pct': cb30, 'cost_burdened_50pct': cb50})
                 return res
             rec = {'name': row.get('name'), 'source': 'hud-place-file', 'coverage_share': 1.0, 'low_confidence': False,
                    'renter_hh_by_ami': tiers(fc.RENTER_HAMFI_BLOCKS), 'owner_hh_by_ami': tiers(fc.OWNER_HAMFI_BLOCKS)}

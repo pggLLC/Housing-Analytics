@@ -41,6 +41,15 @@ for (const [geoid, entry] of Object.entries(placeChas.places || {})) {
     if (entry.tenure_anchor && entry.tenure_anchor.applied) anchored++;
   }
 }
+// HUD rounds each cell on its own; burdened households are held to the tier total so no share passes 100%.
+for (const [geoid, entry] of Object.entries(placeChas.places || {})) {
+  for (const side of ['renter_hh_by_ami', 'owner_hh_by_ami']) {
+    for (const [tier, t] of Object.entries(entry[side] || {})) {
+      assert.ok(t.cost_burdened_30pct <= t.total + 1e-9 && t.cost_burdened_50pct <= t.cost_burdened_30pct + 1e-9,
+        `${geoid} ${side} ${tier}: ${t.cost_burdened_30pct} burdened of ${t.total}`);
+    }
+  }
+}
 assert.ok(hudCount > 450, `expected nearly every place on HUD's place file, got ${hudCount}`);
 
 // Spot checks against HUD's place file (error-rate sample, 1 Dec 2026).
