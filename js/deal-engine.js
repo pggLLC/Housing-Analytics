@@ -2214,6 +2214,22 @@
     var gap = result.gap;
     if (gap === null || gap === undefined) add('gap', 'Sources cover the cost (no gap)', 'na', (result.unavailable && result.unavailable.gap) || 'The gap is not available yet.');
     else add('gap', 'Sources cover the cost (no gap)', gap > 0.5 ? 'fail' : 'pass', gap > 0.5 ? 'Gap of ' + money(gap) + '.' : 'No gap.');
+    // Slider check (deal math deep dive 2): inputs pushed to their ends could leave sources above the cost, an
+    // awarded 9% credit above CHFA's limit, or a mortgage larger than the whole cost, with nothing said. These
+    // only flag what the engine already worked out; no figure changes.
+    var surplus = Number.isFinite(result.gapBeforeDeferred) ? -result.gapBeforeDeferred : null;
+    var trimmedToNeed = !!(cb && cb.basis && cb.basis.gapMethod && cb.basis.gapMethod.binding);
+    if (surplus !== null && surplus > 0.5 && !trimmedToNeed) {
+      add('sources_over_cost', 'Sources no more than the cost', 'look', 'Sources exceed the cost by ' + money(surplus) + '. CHFA sizes the credit to the need (Method Two), so an award or a loan this size would be cut; check the cost, the award and the rents.', 'QAP 3.M.1');
+    }
+    var capB = cb && cb.basis && cb.basis.cap;
+    if (result.creditType !== '4' && capB && capB.applied && Number.isFinite(capB.amount) && cb.basis.creditForEquityBasis === 'awarded'
+        && Number.isFinite(cb.basis.creditForEquity) && cb.basis.creditForEquity > capB.amount + 0.5) {
+      add('federal_cap', 'Awarded 9% credit within CHFA\'s per-project limit', 'fail', 'The award entered, ' + money(cb.basis.creditForEquity) + ' a year, is above CHFA\'s limit of ' + money(capB.amount) + ' a year for one project. Check the award letter.', capB.citation || 'QAP 3.L');
+    }
+    if (Number.isFinite(result.mortgage) && Number.isFinite(result.tdc) && result.tdc > 0 && result.mortgage > result.tdc + 0.5) {
+      add('mortgage_over_cost', 'First mortgage smaller than the whole cost', 'look', 'The first mortgage, ' + money(result.mortgage) + ', is more than the whole cost of ' + money(result.tdc) + '. Rents or operating costs are likely off for this cost.');
+    }
     var tb = cb && cb.basis && cb.basis.gapMethod;
     if (tb && tb.binding && tb.capacityBefore != null && cb.basis.capacity != null) {
       add('surplus', 'Credit not trimmed to the need', 'look', 'At the full credit sources would exceed the cost; CHFA would likely trim the credit by ' + money(tb.capacityBefore - cb.basis.capacity) + ' a year (Method Two).');

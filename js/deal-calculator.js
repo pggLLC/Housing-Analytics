@@ -3054,7 +3054,7 @@
 
         <label style="display:block;margin-bottom:var(--sp2);">
           <span style="font-size:var(--small);color:var(--muted);">Debt Coverage Ratio (DCR)</span>
-          <input id="dc-dcr" type="number" min="1.05" max="2.0" step="0.05" value="1.15"
+          <input id="dc-dcr" type="number" min="1.15" max="2.0" step="0.05" value="1.15"
             style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);">
         </label>
 
