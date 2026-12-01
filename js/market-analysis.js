@@ -553,7 +553,7 @@
     return Math.max(0.1, 1 - 0.9 * (d / miles));
   }
 
-  // Where a tract's homes are, not just its land (1 Dec 2026). A big rural tract's people mostly
+  // Where a tract's homes are, not just its land (2026-12-01). A big rural tract's people mostly
   // live in its town: Meeker holds 1,139 of its tract's 1,969 homes (2020 Census) on a sliver of
   // the tract's 1,984 square miles, so counting the tract by land share alone (a third inside a
   // 15-mile circle round Meeker) dropped two-thirds of Meeker's renters. Each town's homes in the
