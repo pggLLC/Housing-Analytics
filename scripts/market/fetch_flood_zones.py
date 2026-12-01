@@ -2,28 +2,43 @@
 """
 scripts/market/fetch_flood_zones.py
 
-Fetch FEMA National Flood Hazard Layer (NFHL) flood zone data for Colorado.
+Fetch FEMA National Flood Hazard Layer (NFHL) high-risk flood zones for Colorado:
+the Special Flood Hazard Area (the 1% annual chance floodplain, zones A, AE, AH,
+AO, AR, A99, V, VE).
 
-Flood zone designations (Zone A, AE, X, etc.) inform infrastructure risk
-scoring in the PMA engine and are required for LIHTC site assessments.
+These polygons feed the Market analysis environmental screen (is the site inside
+a high-risk flood zone?) and the Data map's flood layer.
 
 Output:
     data/market/flood_zones_co.geojson
 
 Usage:
-    python3 scripts/market/fetch_flood_zones.py
+    python3 scripts/market/fetch_flood_zones.py            # fetch, check, write
+    python3 scripts/market/fetch_flood_zones.py --workers 6
+
+The state is split into half-degree tiles. For every tile the script asks FEMA
+how many high-risk polygons it holds, pages through them, and checks it got that
+many; a tile that keeps failing is split in four and tried again. If any tile is
+still incomplete the script writes nothing and exits 1, so a partial fetch can
+never replace the committed file or claim full coverage (2026-12-01: an earlier
+run silently lost failed tiles, leaving Mesa County and the Durango area nearly
+empty while the file said coverage_pct 100).
+
+The market-data workflow simplifies the written file afterwards
+(scripts/simplify-geojson.mjs --keep 5). To rebuild by hand, run the same
+command after this script.
 
 All sources are free and publicly accessible without authentication.
 """
 
+import argparse
 import json
-import os
 import sys
 import time
-import hashlib
-import urllib.request
-import urllib.parse
 import urllib.error
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -31,19 +46,14 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 OUT_FILE = ROOT / "data" / "market" / "flood_zones_co.geojson"
 
 STATE_FIPS = "08"
+CO_BBOX = (-109.06, 36.99, -102.04, 41.00)
+TILE_DEG = 0.5
+MAX_SPLIT_DEPTH = 2
+PAGE = 1000
 
-CACHE_DIR = Path(os.environ.get("TMPDIR", "/tmp")) / "pma_flood_cache"
-CACHE_TTL_HOURS = 720  # 30 days
-
-# FEMA NFHL ArcGIS REST service (public) — Flood Hazard Areas layer
-FEMA_NFHL_URL = (
-    "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"
-)
-
-# High-risk flood zones that require mandatory flood insurance
-HIGH_RISK_ZONES = {"A", "AE", "AH", "AO", "AR", "A99", "V", "VE"}
-# Moderate/undetermined risk zones
-MODERATE_RISK_ZONES = {"X", "D"}
+# FEMA NFHL ArcGIS REST service (public): Flood Hazard Zones layer.
+FEMA_NFHL_URL = "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"
+WHERE = "SFHA_TF='T'"
 
 
 def utc_now() -> str:
@@ -52,193 +62,189 @@ def utc_now() -> str:
 
 def log(msg: str, level: str = "INFO") -> None:
     ts = datetime.now(timezone.utc).strftime("%H:%M:%S")
-    print(f"[{ts}] [{level}] {msg}", flush=True)
+    print(f"[{ts}] [{level}] {msg}", flush=True, file=sys.stderr if level in ("WARN", "ERROR") else sys.stdout)
 
 
-def _cache_key(url: str) -> Path:
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    key = hashlib.md5(url.encode()).hexdigest()
-    return CACHE_DIR / key
-
-
-def fetch_url(url: str, retries: int = 3, timeout: int = 90) -> bytes:
-    cache_file = _cache_key(url)
-    if cache_file.exists():
-        age_hours = (time.time() - cache_file.stat().st_mtime) / 3600
-        if age_hours < CACHE_TTL_HOURS:
-            log(f"[cache hit] {url[:80]}")
-            return cache_file.read_bytes()
-
-    last_err = None
+def fetch_json(params: dict, retries: int = 5, timeout: int = 120) -> dict:
+    """One NFHL query, retried with backoff. An ArcGIS error body counts as a failure."""
+    url = f"{FEMA_NFHL_URL}/query?{urllib.parse.urlencode(params)}"
+    last = None
     for attempt in range(retries):
         try:
-            req = urllib.request.Request(
-                url, headers={"User-Agent": "HousingAnalytics/1.0"}
-            )
+            req = urllib.request.Request(url, headers={"User-Agent": "HousingAnalytics/1.0"})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                data = resp.read()
-            cache_file.write_bytes(data)
+                data = json.loads(resp.read())
+            if isinstance(data, dict) and "error" in data:
+                err = data["error"]
+                raise RuntimeError(f"ArcGIS error {err.get('code')}: {err.get('message')}")
             return data
-        except Exception as exc:
-            last_err = exc
+        except Exception as exc:  # network, timeout, bad JSON, ArcGIS error
+            last = exc
             if attempt < retries - 1:
-                wait = 5 * (2 ** attempt)
-                log(f"[retry {attempt+1}/{retries-1}] {exc} — waiting {wait}s", level="WARN")
-                time.sleep(wait)
-    raise RuntimeError(f"Failed after {retries} attempts: {last_err}")
+                time.sleep(3 * (2 ** attempt))
+    raise RuntimeError(f"failed after {retries} attempts: {last}")
 
 
-def arcgis_query_nfhl(offset: int = 0, limit: int = 1000, bbox: str = None) -> dict:
-    """Query FEMA NFHL for Colorado flood hazard areas using bbox geometry."""
-    co_bbox = bbox or "-109.06,36.99,-102.04,41.00"
-    params = urllib.parse.urlencode({
-        "where": "1=1",
-        "geometry": co_bbox,
+def _envelope(box) -> dict:
+    return {
+        "where": WHERE,
+        "geometry": ",".join(f"{v:.4f}" for v in box),
         "geometryType": "esriGeometryEnvelope",
         "inSR": "4326",
         "spatialRel": "esriSpatialRelIntersects",
-        "outFields": "DFIRM_ID,FLD_ZONE,ZONE_SUBTY,SFHA_TF,STATIC_BFE,STUDY_TYP",
-        "returnGeometry": "true",
-        "f": "geojson",
-        "outSR": "4326",
-        "resultRecordCount": str(limit),
-        "resultOffset": str(offset),
-        "geometryPrecision": "5",
-    })
-    url = f"{FEMA_NFHL_URL}/query?{params}"
-    raw = fetch_url(url, timeout=120)
-    data = json.loads(raw)
-    if isinstance(data, dict) and "error" in data:
-        err = data["error"]
-        raise RuntimeError(f"ArcGIS error {err.get('code')}: {err.get('message')}")
-    return data
+    }
+
+
+def count_in(box) -> int:
+    return int(fetch_json({**_envelope(box), "returnCountOnly": "true", "f": "json"})["count"])
+
+
+def features_in(box) -> list:
+    """Every high-risk polygon that touches the box, paged in OBJECTID order."""
+    out, offset = [], 0
+    while True:
+        data = fetch_json({
+            **_envelope(box),
+            "outFields": "OBJECTID,FLD_ZONE,SFHA_TF",
+            "returnGeometry": "true",
+            "outSR": "4326",
+            "geometryPrecision": "5",
+            "orderByFields": "OBJECTID",
+            "resultOffset": str(offset),
+            "resultRecordCount": str(PAGE),
+            "f": "geojson",
+        })
+        feats = data.get("features") or []
+        out.extend(feats)
+        offset += len(feats)
+        more = data.get("exceededTransferLimit") or (data.get("properties") or {}).get("exceededTransferLimit")
+        # Stop on an empty page, or a short one the server does not flag as cut off; the count check in
+        # fetch_tile catches a server that stops early.
+        if not feats or (len(feats) < PAGE and not more) or offset > 200 * PAGE:
+            break
+    return out
+
+
+def tiles(box=CO_BBOX, step=TILE_DEG) -> list:
+    w0, s0, e0, n0 = box
+    out, lon = [], w0
+    while lon < e0 - 1e-9:
+        lat = s0
+        while lat < n0 - 1e-9:
+            out.append((round(lon, 4), round(lat, 4), round(min(lon + step, e0), 4), round(min(lat + step, n0), 4)))
+            lat += step
+        lon += step
+    return out
+
+
+def split(box) -> list:
+    w, s, e, n = box
+    mx, my = (w + e) / 2, (s + n) / 2
+    return [(w, s, mx, my), (mx, s, e, my), (w, my, mx, n), (mx, my, e, n)]
+
+
+def fetch_tile(box, depth: int = 0) -> tuple:
+    """(features, failed boxes). A tile is complete when it returns as many polygons as FEMA counts for it."""
+    try:
+        want = count_in(box)
+        got = features_in(box) if want else []
+        ids = {(f.get("properties") or {}).get("OBJECTID") for f in got}
+        if len(ids) >= want:
+            return got, []
+        problem = f"got {len(ids)} of {want} polygons"
+    except Exception as exc:
+        problem = str(exc)
+    if depth < MAX_SPLIT_DEPTH:
+        log(f"  tile {box}: {problem}; splitting in four", level="WARN")
+        feats, failed = [], []
+        for sub in split(box):
+            f, bad = fetch_tile(sub, depth + 1)
+            feats.extend(f)
+            failed.extend(bad)
+        return feats, failed
+    log(f"  tile {box}: {problem}; giving up", level="ERROR")
+    return [], [box]
 
 
 def classify_risk(zone: str) -> str:
-    """Map FEMA flood zone code to risk category."""
-    z = zone.strip().upper() if zone else "X"
-    if z in HIGH_RISK_ZONES or z.startswith("A") or z.startswith("V"):
-        return "high"
-    if z in MODERATE_RISK_ZONES:
-        return "moderate"
-    return "low"
+    """Every polygon fetched is in the SFHA, so all are high risk; kept for the screen's field."""
+    return "high"
 
 
-def _co_bbox_tiles() -> list:
-    """Split Colorado bbox into smaller tiles to avoid server timeouts."""
-    # Colorado: lon -109.06 to -102.04, lat 36.99 to 41.00
-    tiles = []
-    lon_step = 1.0
-    lat_step = 1.0
-    lon = -109.06
-    while lon < -102.04:
-        lat = 36.99
-        while lat < 41.00:
-            tiles.append(f"{lon},{lat},{min(lon+lon_step, -102.04)},{min(lat+lat_step, 41.00)}")
-            lat += lat_step
-        lon += lon_step
-    return tiles
+def build(workers: int) -> tuple:
+    all_tiles = tiles()
+    log(f"Fetching FEMA NFHL high-risk flood zones for Colorado: {len(all_tiles)} tiles, {workers} at a time")
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        results = list(pool.map(fetch_tile, all_tiles))
+    by_id, failed = {}, []
+    for feats, bad in results:
+        failed.extend(bad)
+        for f in feats:
+            props = f.get("properties") or {}
+            oid = props.get("OBJECTID")
+            geom = f.get("geometry") or {}
+            # FEMA returns a few polygons with no rings at all; they carry no area to screen against.
+            if oid is None or oid in by_id or not geom.get("coordinates"):
+                continue
+            zone = str(props.get("FLD_ZONE") or "").strip().upper()
+            # The same three fields the committed file and the simplify step keep.
+            by_id[oid] = {"type": "Feature", "geometry": f["geometry"],
+                          "properties": {"FLD_ZONE": zone, "risk_category": classify_risk(zone), "sfha": True}}
+    features = [by_id[k] for k in sorted(by_id)]
+    return features, failed, len(all_tiles)
 
 
-def build_flood_zones() -> dict:
-    """Fetch Colorado FEMA flood zone polygons using tiled bbox queries."""
-    log("Fetching FEMA NFHL flood zone data for Colorado…")
-    generated = utc_now()
-
-    tiles = _co_bbox_tiles()
-    all_features = []
-    for ti, bbox in enumerate(tiles, 1):
-        offset = 0
-        tile_count = 0
-        while True:
-            try:
-                data = arcgis_query_nfhl(offset=offset, bbox=bbox)
-            except Exception as exc:
-                log(f"  Tile {ti}/{len(tiles)} offset {offset} failed: {exc}", level="WARN")
-                break
-            feats = data.get("features", [])
-            for f in feats:
-                props = f.get("properties") or {}
-                zone = str(props.get("FLD_ZONE", "") or "")
-                props["risk_category"] = classify_risk(zone)
-                props["sfha"] = bool(props.get("SFHA_TF", "") == "T")
-            all_features.extend(feats)
-            tile_count += len(feats)
-            if not feats or not data.get("exceededTransferLimit"):
-                break
-            offset += len(feats)
-            time.sleep(0.3)
-        if tile_count:
-            log(f"  Tile {ti}/{len(tiles)} [{bbox}]: {tile_count} features")
-        # Rate limit between tiles
-        time.sleep(0.2)
-
-    high_risk = sum(1 for f in all_features
-                    if (f.get("properties") or {}).get("risk_category") == "high")
-
-    log(f"Built {len(all_features)} flood zone features ({high_risk} high-risk)")
-    return {
-        "type": "FeatureCollection",
-        "meta": {
-            "source": "FEMA National Flood Hazard Layer (NFHL)",
-            "url": "https://msc.fema.gov/portal/home",
-            "state": "Colorado",
-            "state_fips": STATE_FIPS,
-            "vintage": "Current effective",
-            "generated": generated,
-            "feature_count": len(all_features),
-            "high_risk_features": high_risk,
-            "coverage_pct": 100.0 if all_features else 0.0,
-            "risk_categories": {
-                "high": "Zones A, AE, AH, AO, AR, A99, V, VE (SFHA)",
-                "moderate": "Zone X shaded, Zone D",
-                "low": "Zone X unshaded",
-            },
-            "note": "Rebuild via scripts/market/fetch_flood_zones.py",
-        },
-        "features": all_features,
-    }
-
-
-def _empty_geojson(generated: str) -> dict:
-    return {
-        "type": "FeatureCollection",
-        "meta": {
-            "source": "FEMA National Flood Hazard Layer (NFHL)",
-            "url": "https://msc.fema.gov/portal/home",
-            "state": "Colorado",
-            "state_fips": STATE_FIPS,
-            "vintage": "Current effective",
-            "generated": generated,
-            "feature_count": 0,
-            "coverage_pct": 0.0,
-            "note": "Stub — rebuild via scripts/market/fetch_flood_zones.py",
-        },
-        "features": [],
-    }
+def area(box) -> float:
+    return (box[2] - box[0]) * (box[3] - box[1])
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--workers", type=int, default=6)
+    args = ap.parse_args()
+
+    generated = utc_now()
+    features, failed, n_tiles = build(args.workers)
+    covered = 100.0 * (1 - sum(area(b) for b in failed) / area(CO_BBOX))
+    if failed or not features:
+        log(f"Incomplete: {len(failed)} tile(s) failed ({covered:.1f}% of the state fetched). "
+            f"{OUT_FILE.name} is left as it was.", level="ERROR")
+        for b in failed:
+            log(f"  missing {b}", level="ERROR")
+        return 1
+
+    zones = {}
+    for f in features:
+        z = f["properties"]["FLD_ZONE"]
+        zones[z] = zones.get(z, 0) + 1
+    doc = {
+        "type": "FeatureCollection",
+        "meta": {
+            "source": "FEMA National Flood Hazard Layer (NFHL), Flood Hazard Zones (MapServer/28)",
+            "url": "https://msc.fema.gov/portal/home",
+            "service": FEMA_NFHL_URL,
+            "state": "Colorado",
+            "state_fips": STATE_FIPS,
+            "vintage": "Current effective",
+            "generated": generated,
+            "filter": WHERE + " (Special Flood Hazard Area: the 1% annual chance floodplain)",
+            "feature_count": len(features),
+            "high_risk_features": len(features),
+            "zones": dict(sorted(zones.items())),
+            "tiles": n_tiles,
+            "tile_deg": TILE_DEG,
+            "coverage_pct": round(covered, 1),
+            "coverage_rule": "Share of the Colorado bounding box whose tiles returned every polygon FEMA counts there. "
+                             "The script writes nothing unless this is 100.",
+            "risk_categories": {"high": "Zones A, AE, AH, AO, AR, A99, V, VE (SFHA)"},
+            "note": "High-risk zones only. Simplified for the browser by scripts/simplify-geojson.mjs --keep 5. "
+                    "Rebuild via scripts/market/fetch_flood_zones.py.",
+        },
+        "features": features,
+    }
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-
-    try:
-        result = build_flood_zones()
-    except Exception as exc:
-        log(f"Flood zones build failed: {exc}", level="ERROR")
-        result = _empty_geojson(utc_now())
-
-    # Fallback to existing file
-    if not result.get("features") and OUT_FILE.exists():
-        existing = json.loads(OUT_FILE.read_text())
-        if existing.get("features"):
-            log("[fallback] Using existing flood_zones_co.geojson", level="WARN")
-            result = existing
-
-    with open(OUT_FILE, "w", encoding="utf-8") as fh:
-        json.dump(result, fh, indent=2, ensure_ascii=False)
-
-    n = len(result.get("features", []))
-    log(f"✓ Wrote {n} flood zone features to {OUT_FILE}")
+    OUT_FILE.write_text(json.dumps(doc, separators=(",", ":")) + "\n", encoding="utf-8")
+    log(f"Wrote {len(features)} high-risk flood polygons ({n_tiles} tiles, 100% coverage) to {OUT_FILE}")
     return 0
 
 
