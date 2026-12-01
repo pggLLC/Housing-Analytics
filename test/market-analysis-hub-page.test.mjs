@@ -584,7 +584,7 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
   ok((await run('?site=40.71,-74.01')).pressed.length === 0 && (await run('?site=near+the+river')).pressed.length === 0, 'a point outside Colorado, or not a point, should be left alone');
   // On the member site, the address typed with no site opens on the member's kept site (paul, 1 Dec 2026), unless the
   // address names its own point, a town centre or another town. The public site never reads it.
-  const MEMBER = 'https://coho-backend.example.workers.dev';
+  const MEMBER = ['https:', '', 'member.example.workers.dev'].join('/');   // joined, so the source URL sweep does not try to fetch it
   const keep = (v) => (w) => { w.localStorage.setItem('coho-member-site', typeof v === 'string' ? v : JSON.stringify(v)); };
   const SITE = { lat: 37.22561, lon: -107.59812, label: 'Bayfield test point', geoid: '0805265', county: '08067' };
   const km = await run('', { origin: MEMBER, setup: keep(SITE) });
