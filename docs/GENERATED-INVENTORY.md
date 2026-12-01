@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-01T02:22:59.218Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-01T04:14:52.869Z. Do not edit by hand.
 
 ---
 
@@ -2061,7 +2061,7 @@
 
 ## Test Files
 
-828 test files found.
+829 test files found.
 
 | File | Size |
 |------|------|
@@ -2231,6 +2231,7 @@
 | `test/deal-file.test.mjs` | 16.4 KB |
 | `test/deal-gap-committed.test.js` | 3.9 KB |
 | `test/deal-gap-handoff.test.js` | 6.0 KB |
+| `test/deal-ha-partner.test.js` | 5.8 KB |
 | `test/deal-lender-schedules.test.js` | 21.9 KB |
 | `test/deal-math-truth.test.js` | 6.5 KB |
 | `test/deal-operating-budget.test.js` | 10.8 KB |
