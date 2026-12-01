@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-01T17:39:39.008979Z",
+  "generated": "2026-12-01T19:07:59.135705Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1013804
+      "bytes": 1015309
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -1590,6 +1590,16 @@
       "featureCount": 0,
       "placeholder": false,
       "bytes": 1736
+    },
+    "data/hna/estimate-2026-tracts.json": {
+      "featureCount": 0,
+      "placeholder": false,
+      "bytes": 53355
+    },
+    "data/hna/estimate-2026.json": {
+      "featureCount": 64,
+      "placeholder": false,
+      "bytes": 1371398
     },
     "data/hna/forecast-error.json": {
       "featureCount": 0,
@@ -5771,6 +5781,11 @@
       "placeholder": false,
       "bytes": 433173
     },
+    "data/hna/source/census2020_tenure.json": {
+      "featureCount": 64,
+      "placeholder": false,
+      "bytes": 56329
+    },
     "data/hna/source/census_age_2010_2020.json": {
       "featureCount": 0,
       "placeholder": false,
@@ -5785,6 +5800,11 @@
       "featureCount": 64,
       "placeholder": false,
       "bytes": 107886
+    },
+    "data/hna/source/sdo_muni_households.json": {
+      "featureCount": 0,
+      "placeholder": false,
+      "bytes": 126128
     },
     "data/hna/source/sdo_sources.json": {
       "featureCount": 0,
