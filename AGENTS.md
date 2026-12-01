@@ -227,6 +227,15 @@ not every resident):
 Accuracy fixes come first; this check never blocks one. Real people still decide
 "would act": that is the G3 walkthrough, not this check.
 
+## Skeptic read on every page change
+Checks compare each figure with its source; nothing checks whether a claim says how we know it, whether two figures for the same thing agree, or whether a label means what the industry means by it. The owner kept catching those by hand, so every PR that changes what a visitor sees also gets a skeptic read (owner decision, 2026-12-01, "adopt the skeptic read", after a read of every template found 38 such findings). Read each new or changed claim as a CHFA analyst or a rival consultant would, and answer three questions in the PR body:
+
+1. **How do we know?** The source and method sit next to the claim, in one line, not only in a Source fold below it.
+2. **How many, out of what?** A count with its denominator, in whole units, with the income band or year named.
+3. **Compared to what?** If the site shows another figure for the same thing (another source, another band, another page), the two are reconciled in one line, or one is removed.
+
+Plus three checks on the changed text: no term a newcomer won't know on a first screen without a plain gloss, and industry terms used the industry's way (PMA is primary market area; AMI; QAP); no raw field names, `null`, or "$N million" above a thousand; no repeated or run-together words. The Codex review ask names it: "check each changed claim for how we know, how many, compared to what." It never blocks an accuracy fix, and it is not a CI step while the CI freeze holds.
+
 ## Guards: pin the agreement, not the copy
 A pinned string (`src.includes('some prose')`) is the right tool when the string is **a claim that must be true** — `HUD CHAS 2018-2022` in a vintage disclosure, `null` in an absence rule. It is the wrong tool for **copy whose wording is a choice**: pinning it freezes the choice and says nothing about whether it still agrees with anything else. That is how `Start a Housing Market Study` survived on the homepage one click away from a page calling the same thing a Housing Needs Assessment, both files green (#1742), and how three copy edits requested on 2026-09-22 were each held by a guard asserting the previous sentence (#1746).
 
