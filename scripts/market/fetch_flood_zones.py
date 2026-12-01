@@ -144,26 +144,29 @@ def split(box) -> list:
 
 
 def fetch_tile(box, depth: int = 0) -> tuple:
-    """(features, failed boxes). A tile is complete when it returns as many polygons as FEMA counts for it."""
+    """(features, failed boxes, [[w, s, e, n, FEMA's count]] for each complete box).
+
+    A tile is complete when it returns as many polygons as FEMA counts for it."""
     try:
         want = count_in(box)
         got = features_in(box) if want else []
         ids = {(f.get("properties") or {}).get("OBJECTID") for f in got}
         if len(ids) >= want:
-            return got, []
+            return got, [], [[*box, want]]
         problem = f"got {len(ids)} of {want} polygons"
     except Exception as exc:
         problem = str(exc)
     if depth < MAX_SPLIT_DEPTH:
         log(f"  tile {box}: {problem}; splitting in four", level="WARN")
-        feats, failed = [], []
+        feats, failed, counted = [], [], []
         for sub in split(box):
-            f, bad = fetch_tile(sub, depth + 1)
+            f, bad, cnt = fetch_tile(sub, depth + 1)
             feats.extend(f)
             failed.extend(bad)
-        return feats, failed
+            counted.extend(cnt)
+        return feats, failed, counted
     log(f"  tile {box}: {problem}; giving up", level="ERROR")
-    return [], [box]
+    return [], [box], []
 
 
 def classify_risk(zone: str) -> str:
@@ -177,8 +180,10 @@ def build(workers: int) -> tuple:
     with ThreadPoolExecutor(max_workers=workers) as pool:
         results = list(pool.map(fetch_tile, all_tiles))
     by_id, failed = {}, []
-    for feats, bad in results:
+    counted = []
+    for feats, bad, cnt in results:
         failed.extend(bad)
+        counted.extend(cnt)
         for f in feats:
             props = f.get("properties") or {}
             oid = props.get("OBJECTID")
@@ -191,7 +196,7 @@ def build(workers: int) -> tuple:
             by_id[oid] = {"type": "Feature", "geometry": f["geometry"],
                           "properties": {"FLD_ZONE": zone, "risk_category": classify_risk(zone), "sfha": True}}
     features = [by_id[k] for k in sorted(by_id)]
-    return features, failed, len(all_tiles)
+    return features, failed, len(all_tiles), counted
 
 
 def area(box) -> float:
@@ -204,7 +209,7 @@ def main() -> int:
     args = ap.parse_args()
 
     generated = utc_now()
-    features, failed, n_tiles = build(args.workers)
+    features, failed, n_tiles, counted = build(args.workers)
     covered = 100.0 * (1 - sum(area(b) for b in failed) / area(CO_BBOX))
     if failed or not features:
         log(f"Incomplete: {len(failed)} tile(s) failed ({covered:.1f}% of the state fetched). "
@@ -232,6 +237,9 @@ def main() -> int:
             "high_risk_features": len(features),
             "zones": dict(sorted(zones.items())),
             "tiles": n_tiles,
+            # FEMA's own count of high-risk polygons touching each fetched box, so a later check can find a
+            # box the file has lost (test/flood-zones-coverage.test.js).
+            "tile_counts": [[round(v, 4) for v in c[:4]] + [c[4]] for c in counted],
             "tile_deg": TILE_DEG,
             "coverage_pct": round(covered, 1),
             "coverage_rule": "Share of the Colorado bounding box whose tiles returned every polygon FEMA counts there. "

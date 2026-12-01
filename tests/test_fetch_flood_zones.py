@@ -57,6 +57,8 @@ def test_complete_fetch_writes_full_coverage(mod, monkeypatch):
     doc = json.loads(mod.OUT_FILE.read_text())
     assert doc["meta"]["coverage_pct"] == 100.0
     assert doc["meta"]["feature_count"] == len(doc["features"]) == doc["meta"]["tiles"]
+    # FEMA's count for every box, for the file's own coverage check.
+    assert len(doc["meta"]["tile_counts"]) == doc["meta"]["tiles"] and all(c[4] == 1 for c in doc["meta"]["tile_counts"])
     assert all(f["properties"] == {"FLD_ZONE": "AE", "risk_category": "high", "sfha": True} for f in doc["features"])
 
 
@@ -82,6 +84,7 @@ def test_a_tile_that_fails_once_is_split_and_completed(mod, monkeypatch):
     doc = json.loads(mod.OUT_FILE.read_text())
     assert doc["meta"]["coverage_pct"] == 100.0
     assert doc["meta"]["feature_count"] == doc["meta"]["tiles"] + 3  # the split tile's four quarters
+    assert len(doc["meta"]["tile_counts"]) == doc["meta"]["tiles"] + 3
 
 
 def test_tiles_cover_the_state_once():

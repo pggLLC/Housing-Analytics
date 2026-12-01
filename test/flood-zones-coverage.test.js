@@ -41,6 +41,27 @@ for (const f of doc.features) {
 }
 const short = Object.entries(FLOOR).filter(([k, n]) => (cells[k] || 0) < n).map(([k, n]) => `${k}: ${cells[k] || 0} (floor ${n})`);
 ok(!short.length, `1-degree cells below half their 2026-12-01 count: ${short.join('; ')}`);
+// Every box the fetch read, against FEMA's own count for it at fetch time (meta.tile_counts, written by
+// scripts/market/fetch_flood_zones.py): the file must still hold a polygon touching that box for each one FEMA
+// counted. Simplifying can empty a sliver, so boxes of 20 or more may run 2% short; smaller boxes must be whole.
+const tc = m.tile_counts || [];
+const area = (b) => (b[2] - b[0]) * (b[3] - b[1]);
+ok(tc.length >= m.tiles && Math.abs(tc.reduce((a, b) => a + area(b), 0) - area([-109.06, 36.99, -102.04, 41.0])) < 1e-6,
+  `the fetched boxes cover the state once (${tc.length} boxes)`);
+const boxes = doc.features.map((f) => {
+  const r = rings(f.geometry);
+  if (!r) return null;
+  let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;
+  const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+  for (const p of polys) for (const [x, y] of p[0]) { if (x < w) w = x; if (x > e) e = x; if (y < s) s = y; if (y > n) n = y; }
+  return [w, s, e, n];
+}).filter(Boolean);
+const thin = tc.filter(([w, s, e, n, c]) => {
+  if (!c) return false;
+  const have = boxes.filter((b) => b[0] <= e && b[2] >= w && b[1] <= n && b[3] >= s).length;
+  return have < (c >= 20 ? Math.floor(0.98 * c) : c);
+}).map(([w, s, e, n, c]) => `[${w}, ${s}, ${e}, ${n}] FEMA ${c}`);
+ok(!thin.length, `fetched boxes the file has lost polygons from: ${thin.join('; ')}`);
 // Named places from the 2026-12-01 failure, in plain words: Grand Junction and Fruita sit in cell -109,39 and
 // Durango in -108,37 (the old file held 23 and 126 polygons there).
 ok((cells['-109,39'] || 0) >= 150 && (cells['-108,37'] || 0) >= 600, `Grand Valley ${cells['-109,39']}, Durango area ${cells['-108,37']}`);
