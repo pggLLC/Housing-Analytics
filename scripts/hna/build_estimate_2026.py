@@ -14,7 +14,9 @@ Method (one place or county):
      Counties: SDO households 2026 (V2025 forecast) directly.
      CDPs (no SDO town estimate): ACS 2020-2024 occupied units (DP04_0046E +
                DP04_0047E, centered on 2022) x county SDO households 2026 / 2022.
-  2. Renter share: ACS 2020-2024 renter-occupied share (DP04_0047PE), held.
+  2. Renter share: 2020 Census full count (DHC H4) moved by the county's change
+     to ACS 2020-2024, held inside the town's own measured shares (Census 2020,
+     ACS 2020-2024, CHAS 2018-2022). Counties: ACS 2020-2024 directly.
   3. Income tiers: HUD CHAS 2018-2022 tier shares within each tenure, held.
      CHAS tiers are measured against each year's HUD area median income, so
      holding the share assumes incomes kept pace with the median.
@@ -58,6 +60,7 @@ ACS = os.path.join(HNA, 'acs-reliability.json')
 PLACE_CHAS = os.path.join(HNA, 'place-chas.json')
 MEMBERSHIP = os.path.join(HNA, 'place-tract-membership.json')
 FORECAST_ERROR = os.path.join(HNA, 'forecast-error.json')
+CENSUS_TENURE = os.path.join(HNA, 'source', 'census2020_tenure.json')
 T7_PLACE = os.path.join(HNA, 'source', 'chas', '2018thru2022', 'place-160-Table7.csv')
 T7_COUNTY = os.path.join(HNA, 'source', 'chas', '2018thru2022', 'county-050-Table7.csv')
 
@@ -172,12 +175,47 @@ def product_moe(a: float, ma: float, b: float, mb: float) -> float:
 
 
 def build_one(geoid: str, name: str, chas: dict, margins: dict | None, acs: dict,
-              hh_base: float, hh_base_source: str, hh_rel: float) -> dict | None:
+              hh_base: float, hh_base_source: str, hh_rel: float, census: dict | None = None,
+              county_trend: float | None = None, is_county: bool = False) -> dict | None:
     renter_pct, renter_pct_moe = acs_val(acs, 'DP04_0047PE')
-    if renter_pct is None or hh_base is None:
+    if hh_base is None or (renter_pct is None and not census):
         return None
-    renter_share = renter_pct / 100.0
-    share_m = (renter_pct_moe or 0.0) / 100.0  # same absolute margin for the owner share
+    chas_all = sum((chas.get(f'{tn}_hh_by_ami') or {}).get(t, {}).get('total') or 0
+                   for tn in ('renter', 'owner') for t in TIERS)
+    chas_renter = sum((chas.get('renter_hh_by_ami') or {}).get(t, {}).get('total') or 0 for t in TIERS)
+    shares = {
+        'census_2020': census['renter'] / census['occupied'] if census and census.get('occupied') else None,
+        'acs_2020_2024': renter_pct / 100.0 if renter_pct is not None else None,
+        'chas_2018_2022': chas_renter / chas_all if chas_all else None,
+    }
+    # Renter share follows the practice SDO and Esri use: start from the 2020 Census
+    # full count (no sampling margin) and move it with newer survey data only where
+    # the survey is precise. Towns: Census 2020 town share x (ACS 2020-2024 county
+    # share / Census 2020 county share). Counties: ACS 2020-2024 directly (county
+    # margins are under 2 points). The range runs across all the measured shares.
+    # Without a Census count, ACS leads with its published margin.
+    if county_trend and shares['census_2020'] is not None:
+        lead = 'census_2020_county_trend'
+        # A county trend can come from growth elsewhere in the county (Weld's suburbs,
+        # not Greeley), so the result is held inside what the town's own Census and
+        # surveys measured: never below the lowest or above the highest of them.
+        measured = [v for v in shares.values() if v is not None]
+        shares[lead] = min(max(shares['census_2020'] * county_trend, min(measured)), max(measured))
+    elif shares['acs_2020_2024'] is not None and is_county:
+        lead = 'acs_2020_2024'
+    elif shares['census_2020'] is not None:
+        lead = 'census_2020'
+    else:
+        lead = 'acs_2020_2024'
+    if lead in ('acs_2020_2024',) and not is_county:
+        if shares[lead] is None:
+            return None
+        m = (renter_pct_moe or 0.0) / 100.0
+        share_lo, share_hi = max(0.0, shares[lead] - m), min(1.0, shares[lead] + m)
+    else:
+        others = [v for v in shares.values() if v is not None]
+        share_lo, share_hi = min(others), max(others)
+    renter_share = shares[lead]
 
     hh = hh_base
     hh_m = hh * hh_rel
@@ -185,32 +223,25 @@ def build_one(geoid: str, name: str, chas: dict, margins: dict | None, acs: dict
         'name': name,
         'households': arng(hh, hh_m),
         'households_source': hh_base_source,
-        'renter_share_acs_2020_2024': round(renter_share, 4),
-        'renter_share_moe_90': round(share_m, 4),
+        'renter_share': {k: (round(v, 4) if v is not None else None) for k, v in shares.items()},
+        'renter_share_used': lead,
+        'renter_share_acs_moe_90': round((renter_pct_moe or 0) / 100.0, 4),
     }
     flags = []
-    chas_all = sum((chas.get(f'{tn}_hh_by_ami') or {}).get(t, {}).get('total') or 0
-                   for tn in ('renter', 'owner') for t in TIERS)
-    for tenure, share in (('renter', renter_share), ('owner', 1 - renter_share)):
+    if share_hi - share_lo > 0.10:
+        flags.append('surveys_disagree_on_tenure')
+    for tenure in ('renter', 'owner'):
+        if tenure == 'renter':
+            share, s_lo, s_hi = renter_share, share_lo, share_hi
+        else:
+            share, s_lo, s_hi = 1 - renter_share, 1 - share_hi, 1 - share_lo
         tiers = chas.get(f'{tenure}_hh_by_ami') or {}
         chas_total = sum((tiers.get(t) or {}).get('total') or 0 for t in TIERS)
         cnt = hh * share
-        cnt_m = product_moe(hh, hh_m, share, share_m)
-        block = {'households': arng(cnt, cnt_m)}
-        # The two surveys can disagree on how many households rent (Telluride: CHAS
-        # 2018-2022 says 520 renters, ACS 2020-2024 about 180). ACS is newer and stays
-        # the central figure; when CHAS's share lands outside the ACS range, the range
-        # is widened to take it in and the place is flagged.
-        if chas_all:
-            alt = hh * chas_total / chas_all
-            lo, hi = block['households']['low'], block['households']['high']
-            if alt < lo or alt > hi:
-                block['households']['low'] = round(min(lo, alt))
-                block['households']['high'] = round(max(hi, alt))
-                block['households']['chas_share_estimate'] = round(alt)
-                cnt_m = max(cnt_m, abs(alt - cnt))
-                if 'surveys_disagree_on_tenure' not in flags:
-                    flags.append('surveys_disagree_on_tenure')
+        lo = max(0.0, (hh - hh_m) * s_lo)
+        hi = (hh + hh_m) * s_hi
+        block = {'households': {'est': round(cnt), 'low': round(min(lo, cnt)), 'high': round(max(hi, cnt))}}
+        cnt_m = max(cnt - lo, hi - cnt, product_moe(hh, hh_m, share, 0.0))
         if not chas_total:
             block['note'] = 'HUD CHAS has no households in this tenure here'
             out[tenure] = block
@@ -265,6 +296,7 @@ def main() -> int:
     pchas = load(PLACE_CHAS)['places']
     members = load(MEMBERSHIP)['places']
     fe = load(FORECAST_ERROR)
+    c20 = load(CENSUS_TENURE)
     county_chas = {}
     with open(T7_COUNTY, newline='', encoding='latin-1') as fh:
         county_rows = list(csv.DictReader(fh))
@@ -288,9 +320,17 @@ def main() -> int:
         pop = hh * 2.4
         rel = forecast_rel_error(fe, pop, TARGET_YEAR - 2025)
         rec = build_one(fips, ch['name'], ch, cm.get(fips), acs[fips], hh,
-                        f'SDO households {TARGET_YEAR} (V2025 forecast)', rel)
+                        f'SDO households {TARGET_YEAR} (V2025 forecast)', rel, census=c20['counties'].get(fips),
+                        is_county=True)
         if rec:
             counties[fips] = rec
+
+    # County tenure trend, Census 2020 count to ACS 2020-2024, for the town shares.
+    trend = {}
+    for fips, cc in c20['counties'].items():
+        a = (acs.get(fips) or {}).get('DP04_0047PE') or {}
+        if cc.get('occupied') and cc.get('renter') and a.get('e') is not None:
+            trend[fips] = (a['e'] / 100.0) / (cc['renter'] / cc['occupied'])
 
     places = {}
     towns = sdo['towns']
@@ -326,7 +366,8 @@ def main() -> int:
             acs_rel = math.hypot(m46 or 0, m47 or 0) / base if base else 0
             rel = math.hypot(acs_rel, forecast_rel_error(fe, base * 2.4, TARGET_YEAR - ACS_CENTER_YEAR))
             src = f'ACS 2020-2024 households x county SDO growth {ACS_CENTER_YEAR}-{TARGET_YEAR} (no SDO town estimate)'
-        rec = build_one(geoid, ch.get('name'), ch, pm.get(geoid), acs[geoid], hh, src, rel)
+        rec = build_one(geoid, ch.get('name'), ch, pm.get(geoid), acs[geoid], hh, src, rel,
+                        census=c20['places'].get(geoid), county_trend=trend.get(county))
         if rec:
             rec['county'] = county
             if not occ25:
