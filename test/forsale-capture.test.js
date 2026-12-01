@@ -55,7 +55,7 @@ function scenarioAt(result, months) { return result.scenarios.find((item) => ite
 const funnel = realFunnel();
 // Hand derivation from real ProjectScenario + EffectiveDemand calls: the
 // observed pool is Fruita's CHAS renters at 51-80% plus 81-100% AMI, read here
-// from the data file (343.1 households after the 2020-2024 tract rebuild).
+// from the data file (HUD's own place file since 1 Dec 2026).
 // Ten pass-through stages leave it unchanged; the funnel's contract_fallout
 // share is 0.10, so effective demand = pool * .10.
 const fruitaRenters = require('../data/hna/place-chas.json').places['0828745'].renter_hh_by_ami;
@@ -82,8 +82,19 @@ assert.deepStrictEqual(thirty.totalProjectPenetration.denominator, {
 });
 assert.strictEqual(thirty.poolGrowthAnnual.share, null);
 assert.strictEqual(thirty.poolDepletionModeled, true);
-assert.strictEqual(thirty.annualCaptureRate[2].value, 'not_available');
-assert.strictEqual(thirty.annualCaptureRate[2].reason, 'pool_zero_see_data_limitations');
+// Year three draws on what two years of closings (40) leave of the pool. Fruita's real pool decides which
+// branch applies (HUD's place file, 1 Dec 2026, leaves some); a copy with a pool of 30 always runs dry.
+if (EFFECTIVE - 40 > 0) {
+  close(thirty.annualCaptureRate[2].denominator.value, EFFECTIVE - 40, 'year-three pool');
+  close(thirty.annualCaptureRate[2].value, 10 / (EFFECTIVE - 40), 'year-three capture');
+} else {
+  assert.strictEqual(thirty.annualCaptureRate[2].value, 'not_available');
+}
+const small = clone(funnel); small.effectiveDemand = 30;
+const dry = scenarioAt(ForsaleCapture.run(scenario, small, { selloutMonths: 30, distribution: 'even' }), 30);
+assert.strictEqual(dry.poolDepletionModeled, true);
+assert.strictEqual(dry.annualCaptureRate[2].value, 'not_available');
+assert.strictEqual(dry.annualCaptureRate[2].reason, 'pool_zero_see_data_limitations');
 
 const survivalAssumptions = assumptions();
 survivalAssumptions.contract_fallout.share = 0.85;
