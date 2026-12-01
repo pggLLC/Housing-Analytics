@@ -357,7 +357,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../places-hub.html#/places">Places and need</a></li><li><a href="index.html">Place profiles</a></li><li><span aria-current="page">Central</span></li></ol></nav>
       <p class="profile-county">Colorado · Gilpin County</p>
       <h1>Central</h1>
-      <p class="place-sub">Housing need in Central: about 310 households, and 58.2% of renters pay 30% or more of their income for housing (HUD’s count of households by income and housing cost, 2018 to 2022). This place spans more than one county.</p>
+      <p class="place-sub">Central: about 310 households live here, and 58.2% of renters pay 30% or more of their income for housing (HUD’s count of households by income and housing cost, 2018 to 2022). This place spans more than one county.</p>
       <p class="profile-open"><a class="button-link" href="../places-hub.html#/place/0812900">Full Housing Needs Assessment</a> <span class="note">Six chapters on Central, with charts and sources.</span></p>
     </header>
 
@@ -512,6 +512,10 @@
       })();
       var chasMeta = data.chas_meta || {};
       var chasMethods = {
+        'hud-place-file': {
+          label: 'HUD place data',
+          detail: 'No splitting from census tracts.'
+        },
         'population-apportionment': {
           label: 'Population-share',
           detail: 'This record uses population-share apportionment.'
@@ -534,14 +538,15 @@
       var lowCoverage = data.low_confidence === true ||
         (Number.isFinite(coverageShare) && Number.isFinite(coverageThreshold) && coverageShare < coverageThreshold);
       setV('psChasVintage', chasMeta.vintage_chas || 'Not available');
-      setV('psSource', 'TIGER 2024 tract join');
+      var hudPlace = data.source === 'hud-place-file';
+      setV('psSource', hudPlace ? 'HUD CHAS place file' : 'TIGER 2024 tract join');
       setV('psChasMethod', chasMethod.label);
       setV('psTracts', data.tract_count);
-      setV('psCoverage', (data.coverage_share * 100).toFixed(1) + '%');
+      setV('psCoverage', hudPlace ? 'Whole place' : (data.coverage_share * 100).toFixed(1) + '%');
       var chasWarning = document.getElementById('psChasWarning');
       if (chasWarning) {
         chasWarning.textContent = 'Place-level HUD CHAS ' + (chasMeta.vintage_chas || 'vintage not available') +
-          ' figures are apportioned from tract data, not measured directly. ' +
+          (hudPlace ? ' figures, as HUD publishes them for this place. ' : ' figures are apportioned from tract data, not measured directly. ') +
           chasMethod.detail +
           (lowCoverage
             ? ' Low coverage: matched tracts cover ' + (coverageShare * 100).toFixed(1) +
@@ -581,7 +586,7 @@
         var r = pvn.ratio_recent_production_to_10yr_need;
         if (r != null) {
           setVc('psNeedRatio', (r > 99 ? '>99' : r.toFixed(2)) + '×', r >= 1 ? 'good' : r >= 0.5 ? 'warn' : 'bad');
-          var closes = r >= 1 ? 'more than covers' : 'covers only ' + Math.round(r * 100) + '% of';
+          var closes = r >= 1 ? 'keeps pace with' : 'covers only ' + Math.round(r * 100) + '% of';
           var needExplain = pvn.need_method === 'place_permit_blend'
             ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by a 50/50 blend of its household share and its share of county building permits' +
               (pvn.blended_share_used != null ? ' (blended share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
@@ -590,7 +595,7 @@
               Math.round((pvn.county_share_used || 0) * 100) + '%)';
           say('At the recent pace (' + one(avg.value) + ' permitted units/yr, ' + (avg.window || '') + '), production ' + closes +
               ' the projected growth need of ' + one(pvn.annual_need_10yr_dola) + ' units/yr over the 10 years from ' + pvn.need_base_year +
-              '. ' + needExplain + '; it excludes existing shortfalls, so treat it as a floor.');
+              '. ' + needExplain + '; it counts growth only, not today\'s shortage, so keeping pace does not mean there is no shortage.');
         } else {
           setV('psNeedRatio', 'n/a');
           say('DOLA projects little or no household growth for this area, so a production-to-need ratio is not meaningful. Recent permitting: ' +

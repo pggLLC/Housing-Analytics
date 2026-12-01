@@ -53,7 +53,7 @@
         {
           "file": "scripts/hna/build_place_chas.py",
           "function": "recompute_summary",
-          "sha": "21064116f959b299"
+          "sha": "e89a77b6c1ff5815"
         },
         {
           "file": "scripts/hna/build_place_chas.py",
@@ -63,10 +63,10 @@
         {
           "file": "scripts/hna/build_place_chas.py",
           "function": "_finalize_burden_tier",
-          "sha": "941c7b5f5bc38c43"
+          "sha": "4205d580a2880cee"
         }
       ],
-      "reviewed": "2026-10-10"
+      "reviewed": "2026-12-01"
     },
     {
       "section": "m-affordability",

@@ -35,54 +35,40 @@
   <script id="place-data" type="application/json">
 {
   "name": "Meeker",
-  "tract_count": 1,
-  "place_area_sqm": 9301757.3,
+  "source": "hud-place-file",
   "coverage_share": 1.0,
   "low_confidence": false,
-  "source": "population-apportionment",
-  "summary": {
-    "total_renter_hh": 305.0,
-    "total_owner_hh": 887.1,
-    "renter_cb30_count": 88.7,
-    "renter_cb30_share": 0.2908,
-    "renter_cb50_count": 48.7,
-    "renter_cb50_share": 0.1597,
-    "owner_cb30_count": 181.9,
-    "owner_cb30_share": 0.2051,
-    "owner_cb50_count": 61.6,
-    "owner_cb50_share": 0.0694
-  },
   "renter_hh_by_ami": {
     "lte30": {
-      "total": 61.0,
-      "cost_burdened_30pct": 56.9,
-      "cost_burdened_50pct": 48.7,
+      "total": 75.0,
+      "cost_burdened_30pct": 70.0,
+      "cost_burdened_50pct": 60.0,
       "pct_cost_burdened_30": 0.9333,
       "pct_cost_burdened_50": 0.8
     },
     "31to50": {
-      "total": 28.4,
-      "cost_burdened_30pct": 16.3,
+      "total": 20.0,
+      "cost_burdened_30pct": 20.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.5714,
+      "pct_cost_burdened_30": 1.0,
       "pct_cost_burdened_50": 0.0
     },
     "51to80": {
-      "total": 85.5,
-      "cost_burdened_30pct": 15.5,
+      "total": 85.0,
+      "cost_burdened_30pct": 19.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.181,
+      "pct_cost_burdened_30": 0.2235,
       "pct_cost_burdened_50": 0.0
     },
     "81to100": {
-      "total": 36.6,
+      "total": 35.0,
       "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
       "pct_cost_burdened_30": 0.0,
       "pct_cost_burdened_50": 0.0
     },
     "100plus": {
-      "total": 93.5,
+      "total": 95.0,
       "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
       "pct_cost_burdened_30": 0.0,
@@ -91,60 +77,55 @@
   },
   "owner_hh_by_ami": {
     "lte30": {
-      "total": 66.0,
-      "cost_burdened_30pct": 55.0,
-      "cost_burdened_50pct": 40.3,
-      "pct_cost_burdened_30": 0.8333,
-      "pct_cost_burdened_50": 0.6111
+      "total": 25.0,
+      "cost_burdened_30pct": 24.0,
+      "cost_burdened_50pct": 4.0,
+      "pct_cost_burdened_30": 0.96,
+      "pct_cost_burdened_50": 0.16
     },
     "31to50": {
-      "total": 73.3,
-      "cost_burdened_30pct": 5.9,
-      "cost_burdened_50pct": 3.0,
-      "pct_cost_burdened_30": 0.08,
-      "pct_cost_burdened_50": 0.04
+      "total": 90.0,
+      "cost_burdened_30pct": 8.0,
+      "cost_burdened_50pct": 4.0,
+      "pct_cost_burdened_30": 0.0889,
+      "pct_cost_burdened_50": 0.0444
     },
     "51to80": {
-      "total": 227.3,
-      "cost_burdened_30pct": 84.3,
-      "cost_burdened_50pct": 7.3,
-      "pct_cost_burdened_30": 0.371,
-      "pct_cost_burdened_50": 0.0323
+      "total": 215.0,
+      "cost_burdened_30pct": 54.0,
+      "cost_burdened_50pct": 0.0,
+      "pct_cost_burdened_30": 0.2512,
+      "pct_cost_burdened_50": 0.0
     },
     "81to100": {
-      "total": 51.3,
-      "cost_burdened_30pct": 22.0,
-      "cost_burdened_50pct": 11.0,
-      "pct_cost_burdened_30": 0.4286,
-      "pct_cost_burdened_50": 0.2143
+      "total": 35.0,
+      "cost_burdened_30pct": 30.0,
+      "cost_burdened_50pct": 15.0,
+      "pct_cost_burdened_30": 0.8571,
+      "pct_cost_burdened_50": 0.4286
     },
     "100plus": {
-      "total": 469.2,
-      "cost_burdened_30pct": 14.7,
+      "total": 395.0,
+      "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.0312,
+      "pct_cost_burdened_30": 0.0,
       "pct_cost_burdened_50": 0.0
     }
   },
-  "acs_anchor": {
-    "applied": false,
-    "acs_occupied_hh": 1192,
-    "base_hh": 1092.1,
-    "superseded_by": "tenure_anchor"
+  "summary": {
+    "total_renter_hh": 310.0,
+    "total_owner_hh": 760.0,
+    "renter_cb30_count": 109.0,
+    "renter_cb50_count": 60.0,
+    "owner_cb30_count": 116.0,
+    "owner_cb50_count": 23.0,
+    "renter_cb30_share": 0.3516,
+    "renter_cb50_share": 0.1935,
+    "owner_cb30_share": 0.1526,
+    "owner_cb50_share": 0.0303
   },
-  "tenure_anchor": {
-    "applied": true,
-    "source": "data/hna/summary DP04_0046E/DP04_0047E place-level tenure",
-    "renter_scale": 1.1803,
-    "owner_scale": 1.0639,
-    "acs_renter_hh": 305.0,
-    "acs_owner_hh": 887.0,
-    "base_renter_hh_before": 258.4,
-    "base_owner_hh_before": 833.7,
-    "renter_share_before": 0.2366,
-    "renter_share_after": 0.2559,
-    "rates_preserved": true
-  },
+  "tract_count": 1,
+  "place_area_sqm": 9301757.3,
   "chas_meta": {
     "vintage_chas": "2018-2022",
     "coverage_warn_threshold": 0.8
@@ -293,14 +274,14 @@
     "recommendation": "Verify locally",
     "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
     "data_quality": "High",
-    "renter_cost_burdened": 88.7,
-    "owner_cost_burdened": 181.9,
-    "severe_renter_cost_burdened": 48.7,
-    "moderate_income_renter_households": 122.1,
-    "moderate_income_owner_cost_burdened": 106.3,
+    "renter_cost_burdened": 109,
+    "owner_cost_burdened": 116,
+    "severe_renter_cost_burdened": 60,
+    "moderate_income_renter_households": 120,
+    "moderate_income_owner_cost_burdened": 84,
     "existing_rental_gap_lte80": 0,
-    "rental_pressure_tier": "Low",
-    "ownership_pressure_tier": "Moderate",
+    "rental_pressure_tier": "Moderate",
+    "ownership_pressure_tier": "Low",
     "ownership_fit_tier": "High",
     "affordability_classification": "priced-out",
     "affordability_near_line": null,
@@ -330,7 +311,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../places-hub.html#/places">Places and need</a></li><li><a href="index.html">Place profiles</a></li><li><span aria-current="page">Meeker</span></li></ol></nav>
       <p class="profile-county">Colorado · Rio Blanco County</p>
       <h1>Meeker</h1>
-      <p class="place-sub">Housing need in Meeker: about 1,192 households, and 29.1% of renters pay 30% or more of their income for housing (HUD’s count of households by income and housing cost, 2018 to 2022).</p>
+      <p class="place-sub">Meeker: about 1,070 households live here, and 35.2% of renters pay 30% or more of their income for housing (HUD’s count of households by income and housing cost, 2018 to 2022).</p>
       <p class="profile-open"><a class="button-link" href="../places-hub.html#/place/0849875">Full Housing Needs Assessment</a> <span class="note">Six chapters on Meeker, with charts and sources.</span></p>
     </header>
 
@@ -485,6 +466,10 @@
       })();
       var chasMeta = data.chas_meta || {};
       var chasMethods = {
+        'hud-place-file': {
+          label: 'HUD place data',
+          detail: 'No splitting from census tracts.'
+        },
         'population-apportionment': {
           label: 'Population-share',
           detail: 'This record uses population-share apportionment.'
@@ -507,14 +492,15 @@
       var lowCoverage = data.low_confidence === true ||
         (Number.isFinite(coverageShare) && Number.isFinite(coverageThreshold) && coverageShare < coverageThreshold);
       setV('psChasVintage', chasMeta.vintage_chas || 'Not available');
-      setV('psSource', 'TIGER 2024 tract join');
+      var hudPlace = data.source === 'hud-place-file';
+      setV('psSource', hudPlace ? 'HUD CHAS place file' : 'TIGER 2024 tract join');
       setV('psChasMethod', chasMethod.label);
       setV('psTracts', data.tract_count);
-      setV('psCoverage', (data.coverage_share * 100).toFixed(1) + '%');
+      setV('psCoverage', hudPlace ? 'Whole place' : (data.coverage_share * 100).toFixed(1) + '%');
       var chasWarning = document.getElementById('psChasWarning');
       if (chasWarning) {
         chasWarning.textContent = 'Place-level HUD CHAS ' + (chasMeta.vintage_chas || 'vintage not available') +
-          ' figures are apportioned from tract data, not measured directly. ' +
+          (hudPlace ? ' figures, as HUD publishes them for this place. ' : ' figures are apportioned from tract data, not measured directly. ') +
           chasMethod.detail +
           (lowCoverage
             ? ' Low coverage: matched tracts cover ' + (coverageShare * 100).toFixed(1) +
@@ -554,7 +540,7 @@
         var r = pvn.ratio_recent_production_to_10yr_need;
         if (r != null) {
           setVc('psNeedRatio', (r > 99 ? '>99' : r.toFixed(2)) + '×', r >= 1 ? 'good' : r >= 0.5 ? 'warn' : 'bad');
-          var closes = r >= 1 ? 'more than covers' : 'covers only ' + Math.round(r * 100) + '% of';
+          var closes = r >= 1 ? 'keeps pace with' : 'covers only ' + Math.round(r * 100) + '% of';
           var needExplain = pvn.need_method === 'place_permit_blend'
             ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by a 50/50 blend of its household share and its share of county building permits' +
               (pvn.blended_share_used != null ? ' (blended share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
@@ -563,7 +549,7 @@
               Math.round((pvn.county_share_used || 0) * 100) + '%)';
           say('At the recent pace (' + one(avg.value) + ' permitted units/yr, ' + (avg.window || '') + '), production ' + closes +
               ' the projected growth need of ' + one(pvn.annual_need_10yr_dola) + ' units/yr over the 10 years from ' + pvn.need_base_year +
-              '. ' + needExplain + '; it excludes existing shortfalls, so treat it as a floor.');
+              '. ' + needExplain + '; it counts growth only, not today\'s shortage, so keeping pace does not mean there is no shortage.');
         } else {
           setV('psNeedRatio', 'n/a');
           say('DOLA projects little or no household growth for this area, so a production-to-need ratio is not meaningful. Recent permitting: ' +

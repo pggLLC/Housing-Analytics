@@ -35,54 +35,40 @@
   <script id="place-data" type="application/json">
 {
   "name": "Frisco",
-  "tract_count": 2,
-  "place_area_sqm": 4600510.1,
+  "source": "hud-place-file",
   "coverage_share": 1.0,
   "low_confidence": false,
-  "source": "population-apportionment",
-  "summary": {
-    "total_renter_hh": 415.0,
-    "total_owner_hh": 964.0,
-    "renter_cb30_count": 138.1,
-    "renter_cb30_share": 0.3328,
-    "renter_cb50_count": 116.9,
-    "renter_cb50_share": 0.2817,
-    "owner_cb30_count": 274.0,
-    "owner_cb30_share": 0.2842,
-    "owner_cb50_count": 88.1,
-    "owner_cb50_share": 0.0914
-  },
   "renter_hh_by_ami": {
     "lte30": {
-      "total": 30.2,
-      "cost_burdened_30pct": 30.2,
-      "cost_burdened_50pct": 30.2,
+      "total": 25.0,
+      "cost_burdened_30pct": 25.0,
+      "cost_burdened_50pct": 25.0,
       "pct_cost_burdened_30": 1.0,
       "pct_cost_burdened_50": 1.0
     },
     "31to50": {
-      "total": 48.3,
-      "cost_burdened_30pct": 30.2,
-      "cost_burdened_50pct": 30.2,
+      "total": 40.0,
+      "cost_burdened_30pct": 25.0,
+      "cost_burdened_50pct": 25.0,
       "pct_cost_burdened_30": 0.625,
       "pct_cost_burdened_50": 0.625
     },
     "51to80": {
-      "total": 56.5,
-      "cost_burdened_30pct": 56.5,
-      "cost_burdened_50pct": 56.5,
+      "total": 105.0,
+      "cost_burdened_30pct": 105.0,
+      "cost_burdened_50pct": 105.0,
       "pct_cost_burdened_30": 1.0,
       "pct_cost_burdened_50": 1.0
     },
     "81to100": {
-      "total": 88.8,
-      "cost_burdened_30pct": 21.2,
+      "total": 110.0,
+      "cost_burdened_30pct": 60.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.2392,
+      "pct_cost_burdened_30": 0.5455,
       "pct_cost_burdened_50": 0.0
     },
     "100plus": {
-      "total": 191.2,
+      "total": 320.0,
       "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
       "pct_cost_burdened_30": 0.0,
@@ -91,60 +77,55 @@
   },
   "owner_hh_by_ami": {
     "lte30": {
-      "total": 16.5,
+      "total": 45.0,
       "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
       "pct_cost_burdened_30": 0.0,
       "pct_cost_burdened_50": 0.0
     },
     "31to50": {
-      "total": 153.3,
-      "cost_burdened_30pct": 142.3,
-      "cost_burdened_50pct": 61.0,
-      "pct_cost_burdened_30": 0.9279,
-      "pct_cost_burdened_50": 0.3978
+      "total": 115.0,
+      "cost_burdened_30pct": 90.0,
+      "cost_burdened_50pct": 45.0,
+      "pct_cost_burdened_30": 0.7826,
+      "pct_cost_burdened_50": 0.3913
     },
     "51to80": {
-      "total": 144.6,
-      "cost_burdened_30pct": 67.8,
+      "total": 90.0,
+      "cost_burdened_30pct": 30.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.4685,
+      "pct_cost_burdened_30": 0.3333,
       "pct_cost_burdened_50": 0.0
     },
     "81to100": {
-      "total": 43.1,
-      "cost_burdened_30pct": 9.2,
+      "total": 30.0,
+      "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.2141,
+      "pct_cost_burdened_30": 0.0,
       "pct_cost_burdened_50": 0.0
     },
     "100plus": {
-      "total": 606.5,
-      "cost_burdened_30pct": 54.7,
-      "cost_burdened_50pct": 27.1,
-      "pct_cost_burdened_30": 0.0903,
-      "pct_cost_burdened_50": 0.0447
+      "total": 425.0,
+      "cost_burdened_30pct": 50.0,
+      "cost_burdened_50pct": 20.0,
+      "pct_cost_burdened_30": 0.1176,
+      "pct_cost_burdened_50": 0.0471
     }
   },
-  "acs_anchor": {
-    "applied": false,
-    "acs_occupied_hh": 1379,
-    "base_hh": 1055.2,
-    "superseded_by": "tenure_anchor"
+  "summary": {
+    "total_renter_hh": 600.0,
+    "total_owner_hh": 705.0,
+    "renter_cb30_count": 215.0,
+    "renter_cb50_count": 155.0,
+    "owner_cb30_count": 170.0,
+    "owner_cb50_count": 65.0,
+    "renter_cb30_share": 0.3583,
+    "renter_cb50_share": 0.2583,
+    "owner_cb30_share": 0.2411,
+    "owner_cb50_share": 0.0922
   },
-  "tenure_anchor": {
-    "applied": true,
-    "source": "data/hna/summary DP04_0046E/DP04_0047E place-level tenure",
-    "renter_scale": 1.2071,
-    "owner_scale": 1.3551,
-    "acs_renter_hh": 415.0,
-    "acs_owner_hh": 964.0,
-    "base_renter_hh_before": 343.8,
-    "base_owner_hh_before": 711.4,
-    "renter_share_before": 0.3258,
-    "renter_share_after": 0.3009,
-    "rates_preserved": true
-  },
+  "tract_count": 2,
+  "place_area_sqm": 4600510.1,
   "chas_meta": {
     "vintage_chas": "2018-2022",
     "coverage_warn_threshold": 0.8
@@ -269,17 +250,17 @@
     "geoid": "0828690",
     "name": "Frisco (town)",
     "type": "place",
-    "recommendation": "Ownership-supportive strategy",
-    "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
+    "recommendation": "Verify locally",
+    "recommendation_detail": "Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.",
     "data_quality": "High",
-    "renter_cost_burdened": 138.1,
-    "owner_cost_burdened": 274,
-    "severe_renter_cost_burdened": 116.9,
-    "moderate_income_renter_households": 145.3,
-    "moderate_income_owner_cost_burdened": 77,
+    "renter_cost_burdened": 215,
+    "owner_cost_burdened": 170,
+    "severe_renter_cost_burdened": 155,
+    "moderate_income_renter_households": 215,
+    "moderate_income_owner_cost_burdened": 30,
     "existing_rental_gap_lte80": 0,
-    "rental_pressure_tier": "Moderate",
-    "ownership_pressure_tier": "Very High",
+    "rental_pressure_tier": "High",
+    "ownership_pressure_tier": "Moderate",
     "ownership_fit_tier": "High",
     "affordability_classification": "priced-out",
     "affordability_near_line": null,
@@ -309,7 +290,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../places-hub.html#/places">Places and need</a></li><li><a href="index.html">Place profiles</a></li><li><span aria-current="page">Frisco</span></li></ol></nav>
       <p class="profile-county">Colorado · Summit County</p>
       <h1>Frisco</h1>
-      <p class="place-sub">Housing need in Frisco: about 1,379 households, and 33.3% of renters pay 30% or more of their income for housing (HUD’s count of households by income and housing cost, 2018 to 2022).</p>
+      <p class="place-sub">Frisco: about 1,305 households live here, and 35.8% of renters pay 30% or more of their income for housing (HUD’s count of households by income and housing cost, 2018 to 2022).</p>
       <p class="profile-open"><a class="button-link" href="../places-hub.html#/place/0828690">Full Housing Needs Assessment</a> <span class="note">Six chapters on Frisco, with charts and sources.</span></p>
     </header>
 
@@ -464,6 +445,10 @@
       })();
       var chasMeta = data.chas_meta || {};
       var chasMethods = {
+        'hud-place-file': {
+          label: 'HUD place data',
+          detail: 'No splitting from census tracts.'
+        },
         'population-apportionment': {
           label: 'Population-share',
           detail: 'This record uses population-share apportionment.'
@@ -486,14 +471,15 @@
       var lowCoverage = data.low_confidence === true ||
         (Number.isFinite(coverageShare) && Number.isFinite(coverageThreshold) && coverageShare < coverageThreshold);
       setV('psChasVintage', chasMeta.vintage_chas || 'Not available');
-      setV('psSource', 'TIGER 2024 tract join');
+      var hudPlace = data.source === 'hud-place-file';
+      setV('psSource', hudPlace ? 'HUD CHAS place file' : 'TIGER 2024 tract join');
       setV('psChasMethod', chasMethod.label);
       setV('psTracts', data.tract_count);
-      setV('psCoverage', (data.coverage_share * 100).toFixed(1) + '%');
+      setV('psCoverage', hudPlace ? 'Whole place' : (data.coverage_share * 100).toFixed(1) + '%');
       var chasWarning = document.getElementById('psChasWarning');
       if (chasWarning) {
         chasWarning.textContent = 'Place-level HUD CHAS ' + (chasMeta.vintage_chas || 'vintage not available') +
-          ' figures are apportioned from tract data, not measured directly. ' +
+          (hudPlace ? ' figures, as HUD publishes them for this place. ' : ' figures are apportioned from tract data, not measured directly. ') +
           chasMethod.detail +
           (lowCoverage
             ? ' Low coverage: matched tracts cover ' + (coverageShare * 100).toFixed(1) +
@@ -533,7 +519,7 @@
         var r = pvn.ratio_recent_production_to_10yr_need;
         if (r != null) {
           setVc('psNeedRatio', (r > 99 ? '>99' : r.toFixed(2)) + '×', r >= 1 ? 'good' : r >= 0.5 ? 'warn' : 'bad');
-          var closes = r >= 1 ? 'more than covers' : 'covers only ' + Math.round(r * 100) + '% of';
+          var closes = r >= 1 ? 'keeps pace with' : 'covers only ' + Math.round(r * 100) + '% of';
           var needExplain = pvn.need_method === 'place_permit_blend'
             ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by a 50/50 blend of its household share and its share of county building permits' +
               (pvn.blended_share_used != null ? ' (blended share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
@@ -542,7 +528,7 @@
               Math.round((pvn.county_share_used || 0) * 100) + '%)';
           say('At the recent pace (' + one(avg.value) + ' permitted units/yr, ' + (avg.window || '') + '), production ' + closes +
               ' the projected growth need of ' + one(pvn.annual_need_10yr_dola) + ' units/yr over the 10 years from ' + pvn.need_base_year +
-              '. ' + needExplain + '; it excludes existing shortfalls, so treat it as a floor.');
+              '. ' + needExplain + '; it counts growth only, not today\'s shortage, so keeping pace does not mean there is no shortage.');
         } else {
           setV('psNeedRatio', 'n/a');
           say('DOLA projects little or no household growth for this area, so a production-to-need ratio is not meaningful. Recent permitting: ' +

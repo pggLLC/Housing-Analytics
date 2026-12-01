@@ -52,7 +52,17 @@ function checkProduction(label, d) {
 
 test('a fall in households is said as fewer homes needed, with the digest figure, never a surplus of homes', () => {
   // Non-vacuity on the scan: every control's card and figure is read, whatever the sign today.
-  CONTROLS.forEach((g) => assert.ok(checkProduction(g, digest(g)), g + ': no production card or figure to check'));
+  // A control whose data is too thin for a verdict (Lake City since HUD's own place file, 1 Dec 2026: 53 renter
+  // households) must say so, never "no need"; at least two controls still carry a figure to check.
+  let checked = 0;
+  CONTROLS.forEach((g) => {
+    if (checkProduction(g, digest(g))) { checked++; return; }
+    const c = card(g, 'production');
+    assert.ok(c && c.state === 'insufficient', g + ': no production card or figure to check');
+    assert.match(c.plain, /not enough evidence/i, g + ': thin data is not said as thin');
+    assert.doesNotMatch(c.plain, /no (housing )?need|fewer homes needed|spare homes/i, g + ': thin data reads as no need');
+  });
+  assert.ok(checked >= 2, 'only ' + checked + ' controls carry a production figure');
   // The negative and positive branches on a controlled copy, so a projection refresh cannot make this vacuous.
   const fixture = (v) => { const d = JSON.parse(JSON.stringify(digest('08089'))); d.metrics.future_units_needed_20yr.value = v; if (d.metrics.future_units_growth_20yr) d.metrics.future_units_growth_20yr.value = v; return d; };
   assert.ok(checkProduction('Otero copy at -123', fixture(-123)));

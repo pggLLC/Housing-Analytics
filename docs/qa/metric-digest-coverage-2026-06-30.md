@@ -43,7 +43,8 @@ B1 metric-digest data spine generated from the committed HNA ranking index and p
 | hna-affordable-ownership-need | 6552 |
 | hna-ranking-index-derived | 12558 |
 | hud-chas-county | 768 |
-| hud-chas-place-apportioned | 5784 |
+| hud-chas-place | 5772 |
+| hud-chas-place-apportioned | 12 |
 | hud-qct-dda | 1638 |
 | lehd-lodes-county | 738 |
 | lehd-lodes-county-earnings-bin-estimate | 546 |

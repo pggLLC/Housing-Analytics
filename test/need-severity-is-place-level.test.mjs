@@ -145,11 +145,23 @@ test('an unmeasured component does not depress the score', () => {
   const four = placeRows.map((r) => severity(r.geoid, r.containingCounty))
     .filter((s) => s.composite != null && s.n === 4);
   assert.ok(four.length > 100, 'expected most geographies to have all four components');
-  if (three.length) {
-    const cap = Math.max(...three.map((s) => s.composite));
-    assert.ok(cap > 75,
-      `every 3-component geography scores <= ${cap}; absence is still being summed as zero`);
+  // Every real 3-component geography is the mean of its three, not their sum over four.
+  for (const r of placeRows) {
+    const k = String(r.geoid).padStart(7, '0');
+    const full = scorePolicy(places[k], counties[r.containingCounty], econ[String((counties[r.containingCounty] || {}).name || '').replace(/ County$/, '')], pools, true);
+    if (full.composite == null || full.present !== 3) continue;
+    const ps = [full.pctA, full.pctB, full.pctC, full.pctD].filter((x) => x != null);
+    assert.equal(full.composite, Math.round(ps.reduce((a, x) => a + x, 0) / 3 * 100), k + ': not the mean of its three');
   }
+  // And the cap test on a pool big enough not to depend on which towns happen to have 3 today
+  // (HUD's place file, 1 Dec 2026, left few): drop the county affordability component from every
+  // fully scored place; the top of that 3-component set must still reach the top band.
+  const dropped = placeRows.map((r) => scorePolicy(places[String(r.geoid).padStart(7, '0')], counties[r.containingCounty], null, pools, true))
+    .filter((s) => s.composite != null && s.present === 3);
+  assert.ok(dropped.length > 100, 'expected 100+ places scored on three components once one is dropped');
+  const cap = Math.max(...dropped.map((s) => s.composite));
+  assert.ok(cap > 75,
+    `every 3-component geography scores <= ${cap}; absence is still being summed as zero`);
 });
 
 test('a place is ranked among places, not among counties', () => {

@@ -485,8 +485,8 @@
         '</tr></thead><tbody>' + paired.rows.map(function (r) {
           return '<tr><td style="padding:.25rem;border-bottom:1px solid var(--border);">' + r.name + ' <span style="color:var(--muted)">(' + r.scope + ')</span></td>' +
             '<td style="text-align:right;padding:.25rem;border-bottom:1px solid var(--border);">' + window.HNAUtils.fmtNum(r.total_renter_hh) + '</td>' +
-            '<td style="text-align:right;padding:.25rem;border-bottom:1px solid var(--border);">' + window.HNAUtils.fmtPct((r.renter_cb30_share || 0) * 100) + '</td>' +
-            '<td style="text-align:right;padding:.25rem;border-bottom:1px solid var(--border);">' + window.HNAUtils.fmtPct((r.owner_cb30_share || 0) * 100) + '</td></tr>';
+            '<td style="text-align:right;padding:.25rem;border-bottom:1px solid var(--border);">' + (r.renter_cb30_share == null ? '\u2014' : window.HNAUtils.fmtPct(r.renter_cb30_share * 100)) + '</td>' +
+            '<td style="text-align:right;padding:.25rem;border-bottom:1px solid var(--border);">' + (r.owner_cb30_share == null ? '\u2014' : window.HNAUtils.fmtPct(r.owner_cb30_share * 100)) + '</td></tr>';
         }).join('') + '</tbody></table>' +
         '<div style="margin-top:.25rem;color:var(--muted);">' + paired.note + '</div>';
     } catch (e) {
@@ -2634,7 +2634,8 @@
       shown.neededPerYear = annualNeed;
       shown.ratio = ratio;
       setRatio(ratio > 99 ? '>99×' : `${ratio.toFixed(2)}×`);
-      const coverage = ratio >= 1 ? 'more than covers' : `covers ~${Math.round(ratio * 100)}% of`;
+      // Growth only, so "more than covers" read as "no shortage" (December head-to-head review): say keeps pace with.
+      const coverage = ratio >= 1 ? 'keeps pace with' : `covers ~${Math.round(ratio * 100)}% of`;
       const pace = `Production vs need: recent permitting of ${fmt(avg.value)} units/yr `
         + `(Census BPS ${avg.window}; ${fmt(sf.value || 0)} single-family / ${fmt(mf.value || 0)} multifamily) `
         + `${coverage} the ${fmt(annualNeed)} units/yr needed to reach `;

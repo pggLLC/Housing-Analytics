@@ -237,7 +237,7 @@ function summaryAcs(geoid) {
         const src = m.source_id || '';
         let want = null;
         let cls = null;
-        if (src === 'hud-chas-place-apportioned') { want = CHAS_PLACE; cls = 'chas'; }
+        if (src === 'hud-chas-place-apportioned' || src === 'hud-chas-place') { want = CHAS_PLACE; cls = 'chas'; }
         else if (src === 'hud-chas-county') { want = CHAS_COUNTY; cls = 'chas'; }
         else if (src === 'ami-gap-place-acs') { want = AMI_PLACE; cls = 'ami'; }
         else if (src === 'ami-gap-county-acs') { want = AMI_COUNTY; cls = 'ami'; }

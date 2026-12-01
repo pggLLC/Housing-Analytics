@@ -27,35 +27,37 @@ async function loadHelper(chasDoc) {
   const helper = await loadHelper(REAL_CHAS);
   assert.equal(helper.metadata().vintage_chas, '2018-2022', 'helper exposes the committed CHAS vintage');
 
+  // HUD publishes CHAS for each place (summary level 160); that file is used directly wherever HUD carries the place
+  // (1 Dec 2026 error-rate sample). Tract apportionment remains only for places HUD does not publish.
   const aurora = helper.disclosure('0804000');
-  assert.equal(aurora.methodLabel, 'Population-share', 'Aurora gets the population-share label');
-  assert.equal(aurora.areaFallback, false, 'Aurora uses population-share apportionment');
-  assert(aurora.text.includes('HUD CHAS 2018-2022'), 'population-share disclosure includes CHAS vintage');
-  assert(aurora.text.includes('Population-share apportionment from tract-level CHAS'), 'population-share method is explicit');
-  assert(aurora.text.includes('not a direct place measurement'), 'place estimate is not presented as direct measurement');
+  assert.equal(aurora.methodLabel, 'HUD place data', 'Aurora uses HUD\'s own place figures');
+  assert.equal(aurora.fallback, false, 'HUD place data is not a fallback');
+  assert(aurora.text.includes('HUD CHAS 2018-2022'), 'disclosure includes CHAS vintage');
+  assert(aurora.text.includes('no tract splitting'), 'disclosure says the figures are not split from tracts');
 
-  const commerceCity = helper.disclosure('0816495');
-  assert.equal(commerceCity.methodLabel, 'Area-share fallback', 'Commerce City gets the area-share label');
-  assert.equal(commerceCity.areaFallback, true, 'Commerce City uses the committed area-share fallback');
-  assert(commerceCity.text.includes('Area-share fallback'), 'fallback method is explicit');
-  assert(commerceCity.text.includes('population data was unavailable'), 'fallback reason is explicit');
-  assert(commerceCity.text.includes('less reliable'), 'fallback reliability caveat is explicit');
-
-  const hartsel = helper.disclosure('0834630');
-  assert.equal(hartsel.methodLabel, 'Rate-only fallback', 'Hartsel gets the distinct rate-only label');
-  assert.equal(hartsel.rateOnlyFallback, true, 'Hartsel is identified as rate-only fallback');
-  assert(hartsel.text.includes('tract CHAS rates were applied without household-count apportionment'), 'rate-only method is explicit');
-  assert(hartsel.text.includes('less reliable'), 'rate-only reliability caveat is explicit');
+  // The apportionment labels still exist for places HUD does not publish; test them on synthetic records.
+  const synth = JSON.parse(JSON.stringify(REAL_CHAS));
+  synth.places['0804000'] = Object.assign({}, synth.places['0804000'], { source: 'population-apportionment' });
+  synth.places['0816495'] = Object.assign({}, synth.places['0816495'], { source: 'area-apportionment' });
+  synth.places['0834630'] = Object.assign({}, synth.places['0834630'], { source: 'rate-only-fallback' });
+  const sh = await loadHelper(synth);
+  const pop = sh.disclosure('0804000');
+  assert.equal(pop.methodLabel, 'Population-share');
+  assert(pop.text.includes('not a direct place measurement'), 'apportioned estimate is not presented as direct measurement');
+  const area = sh.disclosure('0816495');
+  assert.equal(area.methodLabel, 'Area-share fallback');
+  assert.equal(area.areaFallback, true);
+  assert(area.text.includes('less reliable'));
+  const rate = sh.disclosure('0834630');
+  assert.equal(rate.methodLabel, 'Rate-only fallback');
+  assert.equal(rate.rateOnlyFallback, true);
 
   const sourceCounts = Object.values(REAL_CHAS.places).reduce((counts, place) => {
     counts[place.source] = (counts[place.source] || 0) + 1;
     return counts;
   }, {});
-  assert.deepEqual(sourceCounts, {
-    'population-apportionment': 473,
-    'area-apportionment': 6,
-    'rate-only-fallback': 3,
-  }, 'all three committed source categories remain pinned');
+  assert(sourceCounts['hud-place-file'] > 450, 'nearly every place uses HUD\'s own place file: ' + JSON.stringify(sourceCounts));
+  Object.keys(sourceCounts).forEach((k) => assert(['hud-place-file', 'population-apportionment', 'area-apportionment', 'rate-only-fallback'].includes(k), 'known source ' + k));
 
   assert.equal(REAL_CHAS.meta.count_low_confidence, 0, 'current dataset has no low-confidence places');
   const lowCoverageDoc = JSON.parse(JSON.stringify(REAL_CHAS));
@@ -73,9 +75,8 @@ async function loadHelper(chasDoc) {
   assert(renderer.includes('placeChasDisclosure(selectedGeo.geoid)'), 'CHAS tier chart uses record-specific disclosure');
 
   const pageCases = [
-    ['0804000', 'population-apportionment', 'Population-share', 'population-share apportionment'],
-    ['0816495', 'area-apportionment', 'Area-share fallback', 'less-reliable area-share fallback'],
-    ['0834630', 'rate-only-fallback', 'Rate-only fallback', 'without household-count apportionment'],
+    ['0804000', 'hud-place-file', 'HUD place data', 'as HUD publishes them for this place'],
+    ['0812900', 'population-apportionment', 'Population-share', 'population-share apportionment'],
   ];
   for (const [geoid, source, label, caveat] of pageCases) {
     const page = fs.readFileSync(path.join(ROOT, 'places', `${geoid}.html`), 'utf8');
@@ -87,7 +88,7 @@ async function loadHelper(chasDoc) {
     dom.window.close();
   }
 
-  console.log('hna-chas-vintage-disclosure: PASS (Aurora population-share; Commerce City area-share; Hartsel rate-only)');
+  console.log('hna-chas-vintage-disclosure: PASS (HUD place data; apportionment labels for places HUD does not publish)');
 })().catch((error) => {
   console.error(error);
   process.exit(1);

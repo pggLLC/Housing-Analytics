@@ -259,9 +259,10 @@
         <div class="col">
           <p>
             HUD's CHAS tables are the only public source crossing cost burden with AMI band and
-            tenure. They publish at tract level. Municipal boundaries do not follow tracts, so every
-            place-level figure in this system is an apportionment, and the weight is the whole
-            argument.
+            tenure. HUD also publishes them for each place, and since December 2026 a place&rsquo;s
+            figures are HUD&rsquo;s own wherever HUD publishes the place (481 of 482 places), with no
+            tract splitting. The apportionment below is kept only for a place HUD does not publish;
+            there, municipal boundaries do not follow tracts and the weight is the whole argument.
           </p>
         </div>
 
@@ -391,7 +392,10 @@ M*(P, b, t)  =  λ_t · M(P, b, t)</code>
           <p>
             Cost burden follows HUD's definition: a household is burdened above 30% of gross income
             for housing, severely burdened above 50%. Both are counted directly in CHAS rather than
-            derived, so the apportionment above carries them without further assumption.
+            derived, so the apportionment above carries them without further assumption. HUD rounds
+            each cell on its own, so in a small place the household-type cells can add up to more
+            than the band total; burdened counts are held to HUD&rsquo;s band total. Where a place has
+            no households in a tenure or band, its share is left blank (null), never 0%.
           </p>
         </div>
 
@@ -1144,11 +1148,12 @@ weighted_avg(F)  =  ───────────────       F* = { f
             <a href="https://mcdc.missouri.edu/applications/geocorr.html">Geocorr</a> and
             <a href="https://www.nhgis.org/geographic-crosswalks">NHGIS</a>, weight by where people
             actually live and form a true partition. They are the sounder method, and they have not
-            been adopted. There is also a simpler route: HUD publishes CHAS for places directly, and
-            this repository now holds those tables for
-            <span data-figure="methods_data.chas_place_table_places">482</span> places. Using them
-            would remove the apportionment for those places. Until that is done, &sect;8.3&rsquo;s
-            warning stands: the weights are not a partition, and place counts must not be summed.
+            been adopted. The simpler route is now taken: HUD publishes CHAS for places directly, this
+            repository holds those tables for
+            <span data-figure="methods_data.chas_place_table_places">482</span> places, and since
+            December 2026 they are used for every place HUD carries. The apportionment, and
+            &sect;8.3&rsquo;s warning that its weights are not a partition, apply only to the place
+            HUD does not publish.
           </p>
 
           <h3>The composite score: percentiles and published weights</h3>

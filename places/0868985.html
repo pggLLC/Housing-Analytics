@@ -35,54 +35,40 @@
   <script id="place-data" type="application/json">
 {
   "name": "Segundo",
-  "tract_count": 1,
-  "place_area_sqm": 1795929.9,
+  "source": "hud-place-file",
   "coverage_share": 1.0,
   "low_confidence": false,
-  "source": "population-apportionment",
-  "summary": {
-    "total_renter_hh": 11.0,
-    "total_owner_hh": 48.1,
-    "renter_cb30_count": 4.8,
-    "renter_cb30_share": 0.4364,
-    "renter_cb50_count": 2.8,
-    "renter_cb50_share": 0.2545,
-    "owner_cb30_count": 15.1,
-    "owner_cb30_share": 0.3139,
-    "owner_cb50_count": 6.5,
-    "owner_cb50_share": 0.1351
-  },
   "renter_hh_by_ami": {
     "lte30": {
-      "total": 4.4,
-      "cost_burdened_30pct": 2.8,
-      "cost_burdened_50pct": 2.4,
-      "pct_cost_burdened_30": 0.6421,
-      "pct_cost_burdened_50": 0.5579
-    },
-    "31to50": {
-      "total": 1.4,
-      "cost_burdened_30pct": 0.6,
-      "cost_burdened_50pct": 0.2,
-      "pct_cost_burdened_30": 0.4,
-      "pct_cost_burdened_50": 0.1333
-    },
-    "51to80": {
-      "total": 3.6,
-      "cost_burdened_30pct": 1.4,
-      "cost_burdened_50pct": 0.2,
-      "pct_cost_burdened_30": 0.3875,
-      "pct_cost_burdened_50": 0.05
-    },
-    "81to100": {
-      "total": 0.7,
+      "total": 0.0,
       "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.0,
+      "pct_cost_burdened_30": null,
+      "pct_cost_burdened_50": null
+    },
+    "31to50": {
+      "total": 0.0,
+      "cost_burdened_30pct": 0.0,
+      "cost_burdened_50pct": 0.0,
+      "pct_cost_burdened_30": null,
+      "pct_cost_burdened_50": null
+    },
+    "51to80": {
+      "total": 15.0,
+      "cost_burdened_30pct": 8.0,
+      "cost_burdened_50pct": 0.0,
+      "pct_cost_burdened_30": 0.5333,
       "pct_cost_burdened_50": 0.0
     },
+    "81to100": {
+      "total": 0.0,
+      "cost_burdened_30pct": 0.0,
+      "cost_burdened_50pct": 0.0,
+      "pct_cost_burdened_30": null,
+      "pct_cost_burdened_50": null
+    },
     "100plus": {
-      "total": 0.9,
+      "total": 4.0,
       "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
       "pct_cost_burdened_30": 0.0,
@@ -91,60 +77,55 @@
   },
   "owner_hh_by_ami": {
     "lte30": {
-      "total": 9.2,
-      "cost_burdened_30pct": 5.8,
-      "cost_burdened_50pct": 4.4,
-      "pct_cost_burdened_30": 0.6258,
-      "pct_cost_burdened_50": 0.471
+      "total": 0.0,
+      "cost_burdened_30pct": 0.0,
+      "cost_burdened_50pct": 0.0,
+      "pct_cost_burdened_30": null,
+      "pct_cost_burdened_50": null
     },
     "31to50": {
-      "total": 4.2,
-      "cost_burdened_30pct": 2.9,
-      "cost_burdened_50pct": 1.5,
-      "pct_cost_burdened_30": 0.6857,
-      "pct_cost_burdened_50": 0.3571
+      "total": 15.0,
+      "cost_burdened_30pct": 4.0,
+      "cost_burdened_50pct": 0.0,
+      "pct_cost_burdened_30": 0.2667,
+      "pct_cost_burdened_50": 0.0
     },
     "51to80": {
-      "total": 6.9,
-      "cost_burdened_30pct": 1.5,
-      "cost_burdened_50pct": 0.6,
-      "pct_cost_burdened_30": 0.2174,
-      "pct_cost_burdened_50": 0.087
+      "total": 4.0,
+      "cost_burdened_30pct": 0.0,
+      "cost_burdened_50pct": 0.0,
+      "pct_cost_burdened_30": 0.0,
+      "pct_cost_burdened_50": 0.0
     },
     "81to100": {
-      "total": 6.0,
-      "cost_burdened_30pct": 2.0,
+      "total": 30.0,
+      "cost_burdened_30pct": 15.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.34,
+      "pct_cost_burdened_30": 0.5,
       "pct_cost_burdened_50": 0.0
     },
     "100plus": {
-      "total": 21.8,
-      "cost_burdened_30pct": 2.9,
+      "total": 10.0,
+      "cost_burdened_30pct": 0.0,
       "cost_burdened_50pct": 0.0,
-      "pct_cost_burdened_30": 0.1342,
+      "pct_cost_burdened_30": 0.0,
       "pct_cost_burdened_50": 0.0
     }
   },
-  "acs_anchor": {
-    "applied": false,
-    "acs_occupied_hh": 59,
-    "base_hh": 58.1,
-    "superseded_by": "tenure_anchor"
+  "summary": {
+    "total_renter_hh": 19.0,
+    "total_owner_hh": 59.0,
+    "renter_cb30_count": 8.0,
+    "renter_cb50_count": 0.0,
+    "owner_cb30_count": 19.0,
+    "owner_cb50_count": 0.0,
+    "renter_cb30_share": 0.4211,
+    "renter_cb50_share": 0.0,
+    "owner_cb30_share": 0.322,
+    "owner_cb50_share": 0.0
   },
-  "tenure_anchor": {
-    "applied": true,
-    "source": "data/hna/summary DP04_0046E/DP04_0047E place-level tenure",
-    "renter_scale": 0.8271,
-    "owner_scale": 1.0714,
-    "acs_renter_hh": 11.0,
-    "acs_owner_hh": 48.0,
-    "base_renter_hh_before": 13.3,
-    "base_owner_hh_before": 44.8,
-    "renter_share_before": 0.2289,
-    "renter_share_after": 0.1861,
-    "rates_preserved": true
-  },
+  "tract_count": 1,
+  "place_area_sqm": 1795929.9,
   "chas_meta": {
     "vintage_chas": "2018-2022",
     "coverage_warn_threshold": 0.8
@@ -199,11 +180,11 @@
     "recommendation": "Ownership-supportive strategy",
     "recommendation_detail": "Owner cost burden and a moderate-income renter base suggest ownership tools may complement rental strategies after local price and assistance checks.",
     "data_quality": "High",
-    "renter_cost_burdened": 4.8,
-    "owner_cost_burdened": 15.1,
-    "severe_renter_cost_burdened": 2.8,
-    "moderate_income_renter_households": 4.3,
-    "moderate_income_owner_cost_burdened": 3.5,
+    "renter_cost_burdened": 8,
+    "owner_cost_burdened": 19,
+    "severe_renter_cost_burdened": 0,
+    "moderate_income_renter_households": 15,
+    "moderate_income_owner_cost_burdened": 15,
     "existing_rental_gap_lte80": 0,
     "rental_pressure_tier": "Moderate",
     "ownership_pressure_tier": "High",
@@ -236,7 +217,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../places-hub.html#/places">Places and need</a></li><li><a href="index.html">Place profiles</a></li><li><span aria-current="page">Segundo</span></li></ol></nav>
       <p class="profile-county">Colorado · Las Animas County</p>
       <h1>Segundo</h1>
-      <p class="place-sub">Housing need in Segundo: about 59 households.</p>
+      <p class="place-sub">Segundo: about 78 households live here.</p>
       <p class="profile-open"><a class="button-link" href="../places-hub.html#/place/0868985">Full Housing Needs Assessment</a> <span class="note">Six chapters on Segundo, with charts and sources.</span></p>
     </header>
 
@@ -391,6 +372,10 @@
       })();
       var chasMeta = data.chas_meta || {};
       var chasMethods = {
+        'hud-place-file': {
+          label: 'HUD place data',
+          detail: 'No splitting from census tracts.'
+        },
         'population-apportionment': {
           label: 'Population-share',
           detail: 'This record uses population-share apportionment.'
@@ -413,14 +398,15 @@
       var lowCoverage = data.low_confidence === true ||
         (Number.isFinite(coverageShare) && Number.isFinite(coverageThreshold) && coverageShare < coverageThreshold);
       setV('psChasVintage', chasMeta.vintage_chas || 'Not available');
-      setV('psSource', 'TIGER 2024 tract join');
+      var hudPlace = data.source === 'hud-place-file';
+      setV('psSource', hudPlace ? 'HUD CHAS place file' : 'TIGER 2024 tract join');
       setV('psChasMethod', chasMethod.label);
       setV('psTracts', data.tract_count);
-      setV('psCoverage', (data.coverage_share * 100).toFixed(1) + '%');
+      setV('psCoverage', hudPlace ? 'Whole place' : (data.coverage_share * 100).toFixed(1) + '%');
       var chasWarning = document.getElementById('psChasWarning');
       if (chasWarning) {
         chasWarning.textContent = 'Place-level HUD CHAS ' + (chasMeta.vintage_chas || 'vintage not available') +
-          ' figures are apportioned from tract data, not measured directly. ' +
+          (hudPlace ? ' figures, as HUD publishes them for this place. ' : ' figures are apportioned from tract data, not measured directly. ') +
           chasMethod.detail +
           (lowCoverage
             ? ' Low coverage: matched tracts cover ' + (coverageShare * 100).toFixed(1) +
@@ -460,7 +446,7 @@
         var r = pvn.ratio_recent_production_to_10yr_need;
         if (r != null) {
           setVc('psNeedRatio', (r > 99 ? '>99' : r.toFixed(2)) + '×', r >= 1 ? 'good' : r >= 0.5 ? 'warn' : 'bad');
-          var closes = r >= 1 ? 'more than covers' : 'covers only ' + Math.round(r * 100) + '% of';
+          var closes = r >= 1 ? 'keeps pace with' : 'covers only ' + Math.round(r * 100) + '% of';
           var needExplain = pvn.need_method === 'place_permit_blend'
             ? 'Need is this community\'s own projection — the county DOLA forecast downscaled by a 50/50 blend of its household share and its share of county building permits' +
               (pvn.blended_share_used != null ? ' (blended share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
@@ -469,7 +455,7 @@
               Math.round((pvn.county_share_used || 0) * 100) + '%)';
           say('At the recent pace (' + one(avg.value) + ' permitted units/yr, ' + (avg.window || '') + '), production ' + closes +
               ' the projected growth need of ' + one(pvn.annual_need_10yr_dola) + ' units/yr over the 10 years from ' + pvn.need_base_year +
-              '. ' + needExplain + '; it excludes existing shortfalls, so treat it as a floor.');
+              '. ' + needExplain + '; it counts growth only, not today\'s shortage, so keeping pace does not mean there is no shortage.');
         } else {
           setV('psNeedRatio', 'n/a');
           say('DOLA projects little or no household growth for this area, so a production-to-need ratio is not meaningful. Recent permitting: ' +
