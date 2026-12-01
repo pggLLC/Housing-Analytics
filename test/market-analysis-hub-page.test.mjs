@@ -582,7 +582,7 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
   ok(/^Site from Market check: 544 Rood Ave, Grand Junction\. Pin dropped at /.test(a.status()), 'the status should name the address Market check sent: ' + a.status());
   ok((await run('?geoid=0828745')).pressed.length === 0, 'with no site, nothing should be typed or found');
   ok((await run('?site=40.71,-74.01')).pressed.length === 0 && (await run('?site=near+the+river')).pressed.length === 0, 'a point outside Colorado, or not a point, should be left alone');
-  // On the member site, the address typed with no site opens on the member's kept site (paul, 1 Dec 2026), unless the
+  // On the member site, the address typed with no site opens on the member's kept site (paul, 2026-12-01), unless the
   // address names its own point, a town centre or another town. The public site never reads it.
   const MEMBER = ['https:', '', 'member.example.workers.dev'].join('/');   // joined, so the source URL sweep does not try to fetch it
   const keep = (v) => (w) => { w.localStorage.setItem('coho-member-site', typeof v === 'string' ? v : JSON.stringify(v)); };

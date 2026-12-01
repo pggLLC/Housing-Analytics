@@ -45,7 +45,7 @@
   }
 
   // On the member site only: the address typed straight in, with no site in it, opens on the member's current site, the
-  // one the member pages keep (coho-backend gated/js/whitepaper/member-place.js, key coho-member-site; paul, 1 Dec 2026:
+  // one the member pages keep (coho-backend gated/js/whitepaper/member-place.js, key coho-member-site; paul, 2026-12-01:
   // a site picked on one member page "should propagate or be intentionally reselected"). Left alone when the address
   // names its own point (?lat=, which js/market-analysis.js reads) or a town centre (?auto=1), or a town other than the
   // site's. The public site keeps no such site, so nothing changes there.
