@@ -31,6 +31,15 @@ const VIEWPORTS = [
   { name: 'mobile', width: 375, height: 844 },
 ];
 
+// The Market Analysis pages must spell PMA out the way the site's glossary does (data/glossary.json, term
+// "PMA"), which follows CHFA's QAP Appendix A. The check reads the glossary, so rewording both agrees and
+// rewording one side fails; capitalization is a style choice and is not compared (AGENTS.md, "pin the
+// agreement, not the copy"; Codex on #3114).
+const GLOSSARY_PMA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'glossary.json'), 'utf8'))
+  .terms?.find?.((t) => t.term === 'PMA');
+if (!GLOSSARY_PMA || !GLOSSARY_PMA.full) throw new Error('data/glossary.json has no PMA term with a "full" spelling');
+const PMA_SPELLED_OUT = { anyCase: `${GLOSSARY_PMA.full} (PMA)`, agreesWith: 'data/glossary.json term PMA' };
+
 const FLOWS = [
   {
     name: 'HNA default',
@@ -102,7 +111,7 @@ const FLOWS = [
   {
     name: 'PMA',
     path: '/market-analysis.html?classic=1',   // forwards since 24 Nov 2026 without it
-    mustContain: ['Public Market Analysis', 'screening tool'],
+    mustContain: [PMA_SPELLED_OUT, 'screening tool'],
     requiredSelectors: ['#pmaMap', '.pma-intro-text'],
     interact: pmaTractDefaultInteraction,
   },
@@ -113,7 +122,7 @@ const FLOWS = [
     // second site waits for its tracts (Codex review of #1888).
     name: 'PMA deferred re-run',
     path: '/market-analysis.html?classic=1',   // forwards since 24 Nov 2026 without it
-    mustContain: ['Public Market Analysis', 'screening tool'],
+    mustContain: [PMA_SPELLED_OUT, 'screening tool'],
     requiredSelectors: ['#pmaMap'],
     beforeLoad: holdAffordableInventory,
     interact: pmaDeferredRerunInteraction,
@@ -125,7 +134,7 @@ const FLOWS = [
     // the page logs no console error of its own.
     name: 'PMA tract data unavailable',
     path: '/market-analysis.html?classic=1',   // forwards since 24 Nov 2026 without it
-    mustContain: ['Public Market Analysis'],
+    mustContain: [PMA_SPELLED_OUT],
     requiredSelectors: ['#pmaMap'],
     beforeLoad: (page) => page.route(/tract_boundaries_co\.geojson/, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{' })),
     interact: pmaTractDataUnavailableInteraction,
@@ -655,7 +664,10 @@ async function auditFlow(browser, baseUrl, flow, viewport) {
 
   const title = await page.title().catch(() => '');
   const bodyText = await page.locator('body').innerText({ timeout: 5000 }).catch(() => '');
-  const missingText = flow.mustContain.filter(text => !bodyText.includes(text));
+  const lowerBody = bodyText.toLowerCase();
+  const missingText = flow.mustContain
+    .filter(text => (typeof text === 'string' ? !bodyText.includes(text) : !lowerBody.includes(text.anyCase.toLowerCase())))
+    .map(text => (typeof text === 'string' ? text : `${text.anyCase} (must agree with ${text.agreesWith})`));
   const missingSelectors = [];
   for (const selector of flow.requiredSelectors) {
     const count = await page.locator(selector).count().catch(() => 0);
