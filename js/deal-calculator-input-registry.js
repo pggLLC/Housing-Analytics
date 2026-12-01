@@ -24,6 +24,7 @@
     'dc-vacancy': 'Share of scheduled revenue lost to vacancy, in percent.',
     'dc-rep-reserve': 'Annual replacement reserve per home.',
     'dc-prop-tax': 'Annual property tax per home before the selected exemption.',
+    'dc-ha-partner': 'Whether a housing authority is a partner in the owner, and its role; decides the property tax exemption and DOH grant or loan. Not answered by default.',
     'dc-tax-exempt': 'Share of property taxes exempted in the scenario.',
     'dc-senior-mode': 'Size the senior loan from NOI or keep an entered principal amount.',
     'dc-senior-lender-type': 'The first mortgage\'s loan type in DOH\'s key: Conventional, Tax-exempt or Federal financing.',
