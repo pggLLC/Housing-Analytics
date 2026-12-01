@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-01T06:18:00.591Z",
+    "generated_at": "2026-12-01T06:53:47.629Z",
     "root": "data/",
-    "file_count": 2003,
-    "total_size_bytes": 232699576,
+    "file_count": 2004,
+    "total_size_bytes": 232736074,
     "kinds": {
-      "json": 1954,
+      "json": 1955,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-01T06:17:56.234Z",
+      "mtime": "2026-12-01T06:53:42.994Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -37943,8 +37943,8 @@
     {
       "path": "market/finder-place-demand.json",
       "kind": "json",
-      "size_bytes": 21767,
-      "mtime": "2026-11-18T16:50:08.240Z",
+      "size_bytes": 34790,
+      "mtime": "2026-12-01T06:51:40.655Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -38509,6 +38509,21 @@
         "data_source",
         "note"
       ]
+    },
+    {
+      "path": "market/place_extents_co.json",
+      "kind": "json",
+      "size_bytes": 23475,
+      "mtime": "2026-12-01T06:51:40.826Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "places"
+      ],
+      "key_count": 2,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
     },
     {
       "path": "market/pma_tract_display_geometry.geojson",
@@ -39266,7 +39281,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16282,
-      "mtime": "2026-12-01T06:17:58.245Z",
+      "mtime": "2026-12-01T06:53:45.294Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39290,7 +39305,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-01T06:17:57.744Z",
+      "mtime": "2026-12-01T06:53:44.776Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",

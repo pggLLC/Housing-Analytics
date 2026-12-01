@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-01T06:17:21.591Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-01T06:53:02.484Z. Do not edit by hand.
 
 ---
 
@@ -97,7 +97,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1955 JSON files found.
+1956 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -1847,7 +1847,7 @@
 | `data/market/dola_rent_survey_co.json` | 730 B | ✅ | — |
 | `data/market/epa_sld_co.json` | 1.09 MB | ✅ | — |
 | `data/market/fhfa_hpi_subcounty_co.json` | 565.6 KB | ✅ | — |
-| `data/market/finder-place-demand.json` | 21.3 KB | ✅ | — |
+| `data/market/finder-place-demand.json` | 34.0 KB | ✅ | — |
 | `data/market/flood_zones_co.json` | 605.2 KB | ✅ | — |
 | `data/market/fmr_co.json` | 22.2 KB | ✅ | — |
 | `data/market/fmr_tract_map_co.json` | 101.2 KB | ✅ | — |
@@ -1865,6 +1865,7 @@
 | `data/market/opportunity_insights_co.json` | 163.3 KB | ✅ | — |
 | `data/market/opportunity_zones_co_2027.json` | 24.1 KB | ✅ | — |
 | `data/market/parcel_aggregates_co.json` | 2.8 KB | ✅ | — |
+| `data/market/place_extents_co.json` | 22.9 KB | ✅ | — |
 | `data/market/principal-employers.json` | 33.6 KB | ✅ | — |
 | `data/market/public-employers.json` | 30.3 KB | ✅ | — |
 | `data/market/public-jobs.json` | 80.9 KB | ✅ | — |
@@ -2061,7 +2062,7 @@
 
 ## Test Files
 
-829 test files found.
+830 test files found.
 
 | File | Size |
 |------|------|
@@ -2287,7 +2288,7 @@
 | `test/financial-copy-agreement.test.js` | 10.9 KB |
 | `test/finder-and-narrative-agree.test.js` | 9.8 KB |
 | `test/finder-chfa-location-points.test.js` | 2.8 KB |
-| `test/finder-thin-data-and-demand.test.js` | 5.1 KB |
+| `test/finder-thin-data-and-demand.test.js` | 5.7 KB |
 | `test/finish-line-holds.test.mjs` | 15.7 KB |
 | `test/fixtures/car-showingtime/202605-0SF.htm` | 1.3 KB |
 | `test/fixtures/car-showingtime/202605-0TC.htm` | 1.1 KB |
@@ -2594,6 +2595,7 @@
 | `test/pma-confidence.test.js` | 9.1 KB |
 | `test/pma-flood-absence.test.js` | 4.7 KB |
 | `test/pma-full-metadata-schedule.test.js` | 3.6 KB |
+| `test/pma-homes-aware-share.test.js` | 5.8 KB |
 | `test/pma-map-integrity.test.js` | 2.3 KB |
 | `test/pma-methodology-language.test.js` | 4.4 KB |
 | `test/pma-narrative-claims.test.js` | 7.7 KB |

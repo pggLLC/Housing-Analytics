@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-01T06:18:03.765704Z",
+  "generated": "2026-12-01T06:53:51.744208Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1013439
+      "bytes": 1013803
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -8809,7 +8809,7 @@
     "data/market/finder-place-demand.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 21767
+      "bytes": 34790
     },
     "data/market/flood_zones_co.geojson": {
       "featureCount": 12537,
@@ -8950,6 +8950,11 @@
       "featureCount": 8,
       "placeholder": false,
       "bytes": 2888
+    },
+    "data/market/place_extents_co.json": {
+      "featureCount": 0,
+      "placeholder": false,
+      "bytes": 23475
     },
     "data/market/pma_tract_display_geometry.geojson": {
       "featureCount": 1447,
