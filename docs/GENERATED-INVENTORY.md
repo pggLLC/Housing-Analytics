@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-01T04:30:54.629Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-01T06:17:21.591Z. Do not edit by hand.
 
 ---
 
@@ -2006,7 +2006,7 @@
 | `data/policy/land-disposition-models.json` | 20.5 KB | ✅ | — |
 | `data/policy/leading-signals.json` | 212.7 KB | ✅ | — |
 | `data/policy/lihtc-assumptions.json` | 4.9 KB | ✅ | — |
-| `data/policy/lihtc-underwriting-rules.json` | 28.0 KB | ✅ | — |
+| `data/policy/lihtc-underwriting-rules.json` | 28.8 KB | ✅ | — |
 | `data/policy/local-commitment.json` | 64.1 KB | ✅ | — |
 | `data/policy/local-housing-funds.json` | 152.3 KB | ✅ | — |
 | `data/policy/local-support.json` | 154.9 KB | ✅ | — |
@@ -2175,7 +2175,7 @@
 | `test/dc-constants.test.js` | 6.9 KB |
 | `test/dc-dscr-stress.test.js` | 6.5 KB |
 | `test/dc-market-test.test.js` | 13.8 KB |
-| `test/dc-mix-options.test.mjs` | 23.0 KB |
+| `test/dc-mix-options.test.mjs` | 23.4 KB |
 | `test/dc-peer-deals.test.js` | 9.3 KB |
 | `test/dc-rent-achievability.test.js` | 6.0 KB |
 | `test/deal-calc-absence-semantics.test.js` | 13.6 KB |
@@ -2184,15 +2184,15 @@
 | `test/deal-calc-cost-basis-page.test.js` | 26.4 KB |
 | `test/deal-calc-cost-limit-plan.test.js` | 3.7 KB |
 | `test/deal-calc-credit-stack-page.test.js` | 14.0 KB |
-| `test/deal-calc-doh-schedules-page.test.js` | 12.1 KB |
-| `test/deal-calc-equity-pricing.test.js` | 8.2 KB |
+| `test/deal-calc-doh-schedules-page.test.js` | 12.3 KB |
+| `test/deal-calc-equity-pricing.test.js` | 8.4 KB |
 | `test/deal-calc-for-sale-feasibility.test.js` | 17.6 KB |
 | `test/deal-calc-lender-schedules-page.test.js` | 4.5 KB |
 | `test/deal-calc-manual-market-rent.test.js` | 17.6 KB |
 | `test/deal-calc-minimum-set-aside.test.js` | 7.4 KB |
 | `test/deal-calc-mortgage-math.test.js` | 1.4 KB |
 | `test/deal-calc-net-rent.test.js` | 26.4 KB |
-| `test/deal-calc-operating-page.test.js` | 7.7 KB |
+| `test/deal-calc-operating-page.test.js` | 8.6 KB |
 | `test/deal-calc-ownership-actor-labels.test.js` | 6.2 KB |
 | `test/deal-calc-partnership-terms.test.js` | 12.2 KB |
 | `test/deal-calc-perm-rate-hint.test.js` | 6.1 KB |
@@ -2223,7 +2223,7 @@
 | `test/deal-credit-stack.test.js` | 8.5 KB |
 | `test/deal-deferred-fee-order.test.js` | 6.8 KB |
 | `test/deal-doh-schedules.test.js` | 27.5 KB |
-| `test/deal-engine-golden.test.js` | 10.0 KB |
+| `test/deal-engine-golden.test.js` | 10.3 KB |
 | `test/deal-engine-rent-cut-floor.test.js` | 3.2 KB |
 | `test/deal-engine-signed-rent-growth.test.js` | 3.5 KB |
 | `test/deal-engine-surfaces.test.js` | 14.1 KB |
@@ -2233,8 +2233,8 @@
 | `test/deal-gap-handoff.test.js` | 6.0 KB |
 | `test/deal-ha-partner.test.js` | 5.8 KB |
 | `test/deal-lender-schedules.test.js` | 21.9 KB |
-| `test/deal-math-truth.test.js` | 8.2 KB |
-| `test/deal-operating-budget.test.js` | 10.8 KB |
+| `test/deal-math-truth.test.js` | 8.8 KB |
+| `test/deal-operating-budget.test.js` | 11.0 KB |
 | `test/deal-perm-tax-exempt.test.js` | 2.5 KB |
 | `test/deal-permanent-financing.test.js` | 14.0 KB |
 | `test/deal-quick-estimate.test.mjs` | 30.1 KB |
