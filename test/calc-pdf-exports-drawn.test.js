@@ -175,6 +175,8 @@ function checkScreenshot(label, r, expectPt) {
     await page.goto(`${ORIGIN}/deal-calculator.html`, { waitUntil: 'load' });
     await page.waitForFunction(() => window.ExportPanel && window.html2canvas && window.jspdf && window.DealReportPdf
       && document.querySelectorAll('#dc-county-select option').length > 10, null, { timeout: 60000, polling: 300 });
+    // The page opens as the quick estimate at every width (1 Dec 2026); this test drives the full calculator, so open it.
+    await page.evaluate(() => { const b = document.querySelector('.dcq-btn'); if (b && document.body.classList.contains('dcq-quick')) b.click(); });
     const county = await page.$$eval('#dc-county-select option', (os) => (os.find((o) => /Mesa/.test(o.text)) || {}).value);
     assert.ok(county, 'Mesa County is in the picker');
     await page.selectOption('#dc-county-select', county);

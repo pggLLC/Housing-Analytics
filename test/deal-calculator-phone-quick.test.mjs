@@ -10,7 +10,8 @@
 //    check that does not pass.
 // 4. Save, share and export stay in view in quick mode.
 // 5. One tap opens the whole full calculator: nothing in it stays hidden or inert.
-// 6. Printing, for-sale mode and a wider window show the full calculator; desktop never sees quick mode.
+// 6. Printing and for-sale mode show the full calculator. Since 1 Dec 2026 (paul, simplicity check) every width opens
+//    as the quick estimate: a wider window keeps the reader's choice, and desktop opens quick with the same button.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -153,22 +154,45 @@ try {
   await tab.waitForTimeout(800);
   ok(!(await state(tab)).quick, 'for-sale mode stayed in the quick estimate');
 
-  // Widening the window leaves quick mode.
+  // Widening the window keeps the reader's choice (quick mode is the same at every width since 1 Dec 2026).
   await tab.evaluate(() => { const r = document.getElementById('dc-mode-rental'); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); });
   await tab.waitForTimeout(600);
   await tab.evaluate(() => { if (!document.body.classList.contains('dcq-quick')) document.querySelector('.dcq-btn').click(); });
   await tab.setViewportSize({ width: 1280, height: 900 }); await tab.waitForTimeout(600);
   s = await state(tab);
-  ok(!s.quick && s.mount && !s.box, 'after widening, quick mode is still on');
+  ok(s.quick && !s.mount && s.box, 'after widening, the quick estimate the reader chose was lost');
   ok(!errors.length, 'page errors at 390px: ' + errors.slice(0, 3).join(' | '));
   await ctx.close();
 
-  // Desktop never sees quick mode.
+  // Desktop opens as the quick estimate too, with the same one-button way into the full calculator.
   const d = await open(1280);
   s = await state(d.tab);
-  ok(!s.quick && s.mount && !s.box, 'desktop shows the quick estimate');
-  ok(!d.errors.length, 'page errors at 1280px: ' + d.errors.slice(0, 3).join(' | '));
+  ok(s.quick && !s.mount && s.box, 'desktop does not open as the quick estimate');
+  ok(d.errors.length === 0, 'page errors at 1280px: ' + d.errors.slice(0, 3).join(' | '));
+  const dg = await d.tab.evaluate(() => ({ gap: (document.getElementById('dq-out-dc-su-gap') || {}).textContent, full: document.getElementById('dc-su-gap').textContent.trim() }));
+  ok(/\$/.test(dg.gap) && dg.gap.replace(/\s+/g, ' ').trim() === dg.full.replace(/\s+/g, ' '), 'desktop quick gap is not the full calculator gap: ' + JSON.stringify(dg));
+  await d.tab.click('.dcq-btn'); await d.tab.waitForTimeout(600);
+  s = await state(d.tab);
+  ok(!s.quick && s.mount, 'the button did not open the full calculator on desktop');
   await d.ctx.close();
+
+  // With no county picked, the four results say so once, not four times.
+  const n = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const nt = await n.newPage();
+  await nt.route('**/*', (route) => {
+    const u = new URL(route.request().url());
+    if (u.origin !== ORIGIN) return route.abort();
+    const f = path.resolve(ROOT, decodeURIComponent(u.pathname.slice(1)));
+    if (!f.startsWith(ROOT + path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) return route.fulfill({ status: 404, body: '' });
+    return route.fulfill({ body: fs.readFileSync(f), contentType: mime[path.extname(f)] || 'application/octet-stream' });
+  });
+  await nt.goto(ORIGIN + '/deal-calculator.html', { waitUntil: 'load', timeout: 90000 });
+  await nt.waitForSelector('#dq-need-county', { state: 'attached', timeout: 60000 });
+  await nt.waitForTimeout(2500);
+  const nc = await nt.evaluate(() => ({ ask: !document.getElementById('dq-need-county').hidden,
+    outs: Array.from(document.querySelectorAll('.dq-out dd')).map((d) => d.textContent.trim()) }));
+  ok(nc.ask && nc.outs.length === 4 && nc.outs.every((t) => t === '—'), 'no-county prompt is not shown once: ' + JSON.stringify(nc));
+  await n.close();
 } finally {
   await browser.close();
 }
