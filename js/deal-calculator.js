@@ -2849,6 +2849,7 @@
             style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);font-size:var(--small);">
             <option value="">Not answered yet</option>
             <option value="no">No housing authority partner</option>
+            <option value="nonprofit">No, but a nonprofit controls the owner</option>
             <option value="slp">Yes, special limited partner (no control)</option>
             <option value="gp">Yes, general partner or managing member with control</option>
             <option value="sponsor">Yes, the housing authority is the sponsor</option>

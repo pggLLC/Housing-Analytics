@@ -1825,7 +1825,7 @@
     //    limited partner does not control the owner (DOH SFY 2022-23 report: a for-profit deal with a
     //    housing authority special limited partner got a loan).
     // Not answered stays not answered: nothing here changes a figure; the checks list asks the question.
-    var HA_PARTNER_ANSWERS = { no: 'No housing authority partner', slp: 'Housing authority is a special limited partner (no control)',
+    var HA_PARTNER_ANSWERS = { no: 'No housing authority partner', nonprofit: 'No housing authority partner; a nonprofit controls the owner', slp: 'Housing authority is a special limited partner (no control)',
       gp: 'Housing authority is a general partner or managing member with control', sponsor: 'Housing authority is the sponsor (Applicant)' };
     var haAnswer = Object.prototype.hasOwnProperty.call(HA_PARTNER_ANSWERS, fields['dc-ha-partner']) ? fields['dc-ha-partner'] : '';
     var stateGrants = (tranches || []).filter(function (t) {
@@ -1836,8 +1836,9 @@
     var haPartner = {
       answer: haAnswer || null,
       label: haAnswer ? HA_PARTNER_ANSWERS[haAnswer] : null,
-      ownershipInterest: haAnswer ? haAnswer !== 'no' : null,
-      controls: haAnswer ? (haAnswer === 'gp' || haAnswer === 'sponsor') : null,
+      ownershipInterest: haAnswer ? (haAnswer !== 'no' && haAnswer !== 'nonprofit') : null,
+      // Who controls the owner, for DOH's grant test: a housing authority (GP or sponsor) or a nonprofit.
+      controls: haAnswer ? (haAnswer === 'gp' || haAnswer === 'sponsor' || haAnswer === 'nonprofit') : null,
       // Only the computed NOI uses the exemption; a hand-entered NOI already holds whatever tax it assumes.
       taxExemptPct: autoNoi && known(taxExemptPct) ? taxExemptPct : null,
       stateGrant: stateGrants.reduce(function (a, t) { return a + loanNumber(t.amount); }, 0)
@@ -2262,13 +2263,13 @@
       else add('ha_partner', haLabel, 'pass', ha.label + '.');
       var exempt = Number.isFinite(ha.taxExemptPct) ? ha.taxExemptPct : null;
       var taxLabel = 'Property tax exemption matches the housing authority answer';
-      if (ha.answer === 'no' && exempt >= 1) add('ha_tax', taxLabel, 'look', 'Full exemption is a housing authority exemption, but this deal has no housing authority partner. Use the nonprofit route (C.R.S. 39-3-112) or no exemption.', 'C.R.S. 29-4-227(1)(b)');
+      if ((ha.answer === 'no' || ha.answer === 'nonprofit') && exempt >= 1) add('ha_tax', taxLabel, 'look', 'Full exemption is a housing authority exemption, but this deal has no housing authority partner. Use the nonprofit route (C.R.S. 39-3-112) or no exemption.', 'C.R.S. 29-4-227(1)(b)');
       else if (ha.ownershipInterest && exempt === 0) add('ha_tax', taxLabel, 'look', 'A housing authority ownership interest, even 0.01%, can exempt the low-income share; the exemption here is set to none.', 'C.R.S. 29-4-227(1)(b)');
       else if (ha.answer && exempt !== null) add('ha_tax', taxLabel, 'pass', '', 'C.R.S. 29-4-227(1)(b)');
       if (ha.stateGrant > 0) {
         var grantLabel = 'DOH money as a grant fits the ownership';
         if (!ha.answer) add('ha_doh_grant', grantLabel, 'look', 'This deal has ' + money(ha.stateGrant) + ' of state gap money as a grant. DOH gives a grant only when a housing authority or nonprofit controls the owner; otherwise a 2% cash-flow loan.', 'QAP 3.B.9');
-        else if (!ha.controls) add('ha_doh_grant', grantLabel, 'look', money(ha.stateGrant) + ' of state gap money is entered as a grant, but no housing authority controls the owner. DOH gives a for-profit Applicant a 2% cash-flow loan; a grant needs a housing authority or nonprofit that controls the owner.', 'QAP 3.B.9');
+        else if (!ha.controls) add('ha_doh_grant', grantLabel, 'look', money(ha.stateGrant) + ' of state gap money is entered as a grant, but neither a housing authority nor a nonprofit controls the owner. DOH gives a for-profit Applicant a 2% cash-flow loan; a grant needs a housing authority or nonprofit that controls the owner.', 'QAP 3.B.9');
         else add('ha_doh_grant', grantLabel, 'pass', ha.answer === 'gp' ? 'A shared general partner with a for-profit is not settled by any published rule; confirm with DOH.' : '', 'QAP 3.B.9');
       }
     }
