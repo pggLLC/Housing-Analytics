@@ -155,6 +155,36 @@ async function test(name, fn) {
     assert.deepEqual(p.errors, []);
   });
 
+  await test('on the page, a saved area that is the whole county is listed once, not beside the county (2026-12-01)', async () => {
+    const all = Object.keys(data.demand.tracts).filter((g) => g.slice(0, 5) === '08077');
+    const p = await openPage('', null, {});
+    p.w.localStorage.setItem('coho-lab.projects', JSON.stringify([{ projectId: 'p1' }, { projectId: 'p2' }]));
+    p.w.localStorage.setItem('coho-lab.project.p1', JSON.stringify({ projectId: 'p1', name: 'Test A', attachments: [
+      { attachmentId: 'a1', kind: 'market-snapshot', attachedAt: '2026-11-27', snapshot: { tracts: all.slice().reverse(), countyFips: '08077', areaLabel: 'All of Mesa County' } },
+      { attachmentId: 'a2', kind: 'market-snapshot', attachedAt: '2026-11-20', snapshot: { tracts: all.slice(0, 4), countyFips: '08077', areaLabel: 'Drive area' } }] }));
+    p.w.localStorage.setItem('coho-lab.project.p2', JSON.stringify({ projectId: 'p2', name: 'Test B', attachments: [
+      { attachmentId: 'b1', kind: 'market-snapshot', attachedAt: '2026-11-25', snapshot: { tracts: all, countyFips: '08077', areaLabel: 'All of Mesa County' } }] }));
+    setField(p, 'dc-county-select', '08077');
+    for (const t of p.w.__DealCalc.getAmiBands()) {
+      p.d.getElementById('dc-chk-' + t).checked = t === 60;
+      p.d.getElementById('dc-units-' + t).value = 0;
+      for (const br of ['studio', '1br', '2br', '3br', '4br']) { const el = p.d.getElementById('dc-units-' + t + '-' + br); if (el) el.value = 0; }
+    }
+    p.d.getElementById('dc-units-60-2br').value = 30;
+    setField(p, 'dc-unit-mix-source', 'manual');
+    setField(p, 'dc-units', 30);
+    const det = p.d.getElementById('dc-market-test');
+    det.open = true;
+    det.dispatchEvent(new p.w.Event('toggle'));
+    const body = p.d.getElementById('dc-mt-body');
+    const end = Date.now() + 20000;
+    while (Date.now() < end && !body.querySelector('select')) await new Promise((r) => setTimeout(r, 100));
+    const opts = Array.from(body.querySelectorAll('#dc-mt-area option'), (o) => o.value);
+    // The newest whole-county area stands for the county; the drive area is a different choice and stays.
+    assert.deepEqual(opts, ['saved:p1:a1', 'saved:p1:a2'], 'choices ' + JSON.stringify(opts));
+    assert.deepEqual(p.errors, []);
+  });
+
   // The panel's state must agree with the capture check run here on the same homes and county, for a deal that
   // passes and one that does not (Codex P1 on #3016: no fixed wording is pinned).
   async function pageCase(name, homes) {

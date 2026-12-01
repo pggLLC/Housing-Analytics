@@ -294,7 +294,15 @@
     if (!data) { say('Counting the renters who qualify in ' + c.name + '…', 'Counting…'); load().then(draw); return; }
     var saved = savedAreas(safeStorage(), c.fips).map(function (a) { a.saved = true; return a; });
     var countyArea = { key: 'county', tracts: Object.keys(data.demand.tracts || {}).filter(function (g) { return g.slice(0, 5) === c.fips; }), label: 'all of ' + c.name };
-    var areas = saved.concat([countyArea]);
+    // Two choices that count the same tracts are one choice: list it once, the newest saved one first, so a
+    // market area saved as the whole county does not sit beside the county (paul, 2026-12-01: "all county twice?").
+    var seen = {}, inDemand = function (g) { return data.demand.tracts && data.demand.tracts[g]; };
+    var areas = saved.concat([countyArea]).filter(function (a) {
+      var k = a.tracts.filter(inDemand).sort().join(',');
+      if (seen[k]) return false;
+      seen[k] = true;
+      return true;
+    });
     var area = areas.filter(function (a) { return a.key === pick; })[0] || areas[0];
     var rec = ((data.limits && data.limits.counties) || []).filter(function (x) { return x.fips === c.fips; })[0];
     var bands = bandsFor(rec, h.byBand);
