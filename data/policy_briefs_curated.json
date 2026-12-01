@@ -2786,15 +2786,16 @@
       "policy_topic": "Local Housing Funds",
       "is_curated": true,
       "source_reviewed": true,
-      "verified": "2026-11-16",
+      "verified": "2026-12-01",
       "takeaway": "Colorado has no state law that lets every town tax empty homes: HB26-1036, which would have allowed that, died in committee on February 9, 2026. Home-rule cities and towns can still ask their own voters, and Boulder's did on November 3, 2026, by passing 2J, a tax on homes occupied 183 days or less a year. The owners of empty homes pay it; renters do not.",
-      "summary": "Boulder voters passed Ballot Issue 2J with 58% in unofficial results. It charges the owner $4,000 a year for a home occupied 183 days or less, rising with inflation but never above $7,000, starting January 1, 2028. The money goes to general city services, not housing. Steamboat Springs drafted a $3,100 tax in 2025, but its council voted 4-3 not to send it to voters. Crested Butte voters turned down a housing tax on non-primary homes in 2021, 448 to 344, and a second version, 2B, was failing in the November 2026 unofficial count. Below, COHO estimates what a tax at Boulder's rate could raise in each home-rule town, using Census counts of second homes and other vacant homes.",
+      "summary": "Boulder voters passed Ballot Issue 2J, 27,126 to 18,386, in Boulder County's certified results. It charges the owner $4,000 a year for a home occupied 183 days or less, rising with inflation but never above $7,000, starting January 1, 2028. The money goes to general city services, not housing. Steamboat Springs drafted a $3,100 tax in 2025, but its council voted 4-3 not to send it to voters. Crested Butte voters turned down a housing tax on non-primary homes in 2021, 448 to 344, and a second version, 2B, was failing in the November 2026 unofficial count. Below, COHO estimates what a tax at Boulder's rate could raise in each home-rule town, using Census counts of second homes and other vacant homes.",
       "implications": "For a town: only a home-rule municipality can levy a vacancy tax today, and only after a TABOR election. A statutory town would have to adopt a home-rule charter first. If the money should go to housing, the ballot question has to say so; Boulder's does not. A tax that works shrinks its own base as owners rent or sell, so it is a shaky base for long-term debt. For renters: the tax falls on owners, and a home with a long-term tenant counts as occupied. Its housing effect is homes coming back onto the rental market. For owners: heirs, owners renovating and older owners in care are in the same Census count as second-home owners, so the exemptions decide who pays.",
       "related_data": "data/policy/vacancy-tax.json",
       "sources": [
         "Colorado General Assembly",
         "Colorado Constitution",
         "City of Boulder",
+        "Boulder County",
         "U.S. Census Bureau, American Community Survey",
         "Colorado news coverage"
       ],
@@ -3254,6 +3255,18 @@
           "link": "https://bouldercolorado.gov/2026-city-boulder-ballot-measures"
         },
         {
+          "title": "2026 General Election Official Summary of Votes",
+          "source": "Boulder County Clerk and Recorder",
+          "date": "2026-11-24",
+          "link": "https://assets.bouldercounty.gov/wp-content/uploads/2026/11/2026G-Boulder-County-Official-Summary-of-Votes.pdf"
+        },
+        {
+          "title": "Official Results for 2026 General Election Posted following successful Risk-Limiting Audit",
+          "source": "Boulder County",
+          "date": "2026-11-24",
+          "link": "https://bouldercounty.gov/news/official-results-for-2026-general-election-posted-following-successful-risk-limiting-audit/"
+        },
+        {
           "title": "City of Boulder voters support three ballot measures",
           "source": "City of Boulder",
           "date": "2026-11-04",
@@ -3340,6 +3353,14 @@
         {
           "link": "https://bouldercolorado.gov/2026-city-boulder-ballot-measures",
           "quote": "by imposing a $4,000 tax on vacant homes that are occupied for 183 days or less per year, with such amount never falling below $4,000 but increasing annually in accordance with the Denver-Aurora-Lakewood consumer price index up to, but never exceeding $7,000"
+        },
+        {
+          "link": "https://assets.bouldercounty.gov/wp-content/uploads/2026/11/2026G-Boulder-County-Official-Summary-of-Votes.pdf",
+          "quote": "City of Boulder Ballot Issue 2J Yes/For 49,531 27,126 4,011 8; City of Boulder Ballot Issue 2J No/Against 49,531 18,386 4,011 8"
+        },
+        {
+          "link": "https://bouldercounty.gov/news/official-results-for-2026-general-election-posted-following-successful-risk-limiting-audit/",
+          "quote": "The 2026 General Election is now certified, and the final official results are now available at BoulderCountyVotes.gov."
         },
         {
           "link": "https://bouldercolorado.gov/news/city-boulder-voters-support-three-ballot-measures-nov-3-2026-election",
