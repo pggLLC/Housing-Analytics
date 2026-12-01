@@ -105,7 +105,7 @@
       note: 'Cuts rent only on homes at 30% to 50% AMI, after vacancy; other homes and other income are unchanged.' },
     { id: 'dc-stress-leaseup', group: 'stress', label: 'Lease-up to full occupancy', value: '12', min: '6', max: '36', step: '3', fmt: function (v) { return v.toFixed(0) + ' months'; },
       note: 'Occupancy rises in a straight line from empty to full over these months.' },
-    { id: 'dc-stress-dscr-floor', group: 'stress', label: 'Lender\u2019s coverage floor', value: '1.15', min: '1.10', max: '1.40', step: '0.05', fmt: function (v) { return v.toFixed(2) + 'x'; },
+    { id: 'dc-stress-dscr-floor', group: 'stress', label: 'Lender\u2019s coverage floor', value: '1.15', min: '1.15', max: '1.40', step: '0.05', fmt: function (v) { return v.toFixed(2) + 'x'; },
       note: 'CHFA\u2019s minimum is 1.15x, as in the coverage check below. Other lenders may set a higher floor.' }
   ];
 
@@ -1046,9 +1046,14 @@
         (own ? 'The spread is the one you entered under Loans, credits and terms.' : 'The spread is a COHO screening assumption with no published source: use your lender’s quote, or enter your own spread under Loans, credits and terms.');
     var useRate = hint && isFinite(rate) && Math.abs(rate - hintRate) >= 0.005
       ? ' <button type="button" class="link-button" data-action="use-rate" data-rate="' + hintRate.toFixed(2) + '">Use ' + hintRate.toFixed(2) + '%</button>' : '';
+    // A 4% deal on a tax-exempt loan is sized on that quote, so the summary shows it; the Treasury hint is for the taxable rate.
+    var te = rateField(r) === 'dc-te-rate';
+    var rateRow = te
+      ? ['Tax-exempt permanent loan rate', esc(d.fields['dc-te-rate']) + '%', 'Your tax-exempt lender quote, entered under Loans, credits and terms. The loan is sized on it; the 10-year Treasury hint applies only to a taxable loan.']
+      : ['Permanent loan rate', esc(d.fields['dc-rate']) + '%', rateSource, useRate];
     var rows = [
       ['Equity price', '$' + price.toFixed(2) + ' per credit dollar', priceSource],
-      ['Permanent loan rate', esc(d.fields['dc-rate']) + '%', rateSource, useRate],
+      rateRow,
       ['Coverage the loan is sized to', ratio(r.dcr) || '—', 'Entered under Assumptions. CHFA’s floor is 1.15x.'],
       inputs.resolvedDealMix.available ? ['Rent limits', 'CHFA ' + data.chfa.meta.fiscal_year, 'CHFA rent table effective ' + data.chfa.meta.effective_date + ', applied to the saved rent schedule']
         : ['Rent limits', esc((RENT_REGIMES.filter(function (o) { return o[0] === inputs.regime; })[0] || ['', inputs.regime])[1]), 'Chosen under Homes and rents'],
