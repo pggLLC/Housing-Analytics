@@ -258,7 +258,7 @@ DEFAULT_TEMPLATE = '''<!DOCTYPE html>
       var chasMethods = {
         'hud-place-file': {
           label: 'HUD place data',
-          detail: 'HUD publishes these figures for this place directly.'
+          detail: 'No splitting from census tracts.'
         },
         'population-apportionment': {
           label: 'Population-share',
