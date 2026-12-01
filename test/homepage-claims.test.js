@@ -200,8 +200,13 @@ for (const tier of ['30', '60']) {
 assert(!/The ACS/.test(gapCards['50'].note), 'the ≤50% row carries no ACS floor');
 assert(/#\/places\/deep-dive/.test(card30.html), 'the ≤30% card links to the deep dive for the ACS count');
 {
-  const deepDive = fs.readFileSync(path.join(ROOT, 'hub', 'deep-dive.js'), 'utf8');
-  assert(deepDive.includes('data/co_ami_gap_by_county.json') && /The ACS count/.test(deepDive), 'the deep dive carries the ACS count Home leaves out');
+  // The page the card links to, drawn as a reader gets it, shows the ACS figures from the data Home left out.
+  const deep = home.text(await home.renderRoute('#/places/deep-dive'));
+  const sw = amiGapData.statewide;
+  for (const [what, v] of [['renter households at or below 30% AMI', sw.households_le_ami_pct['30']], ['homes priced for them', sw.units_priced_affordable_le_ami_pct['30']],
+    ['the ACS shortfall', -sw.gap_units_minus_households_le_ami_pct['30']], ['homes rented for no cash rent', sw.renter_units_no_cash_rent], ['the ACS ≤30% minimum', sw.min_shortfall_matched_le_ami_pct['30']]]) {
+    assert(Number.isFinite(v) && deep.includes(n(v)), `the deep dive shows ${what} from data/co_ami_gap_by_county.json (${n(v)})`);
+  }
 }
 for (const rec of [amiGapData.statewide, ...amiGapData.counties]) {
   const m = rec.min_shortfall_matched_le_ami_pct;
