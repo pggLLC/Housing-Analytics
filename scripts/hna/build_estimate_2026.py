@@ -207,14 +207,16 @@ def build_one(geoid: str, name: str, chas: dict, margins: dict | None, acs: dict
         lead = 'census_2020'
     else:
         lead = 'acs_2020_2024'
-    if lead in ('acs_2020_2024',) and not is_county:
-        if shares[lead] is None:
-            return None
+    if shares[lead] is None:
+        return None
+    others = [v for v in shares.values() if v is not None]
+    share_lo, share_hi = min(others), max(others)
+    if lead == 'acs_2020_2024':
+        # ACS leads (counties, or no Census count): its own published margin is part
+        # of the range, not only the spread between the measured shares.
         m = (renter_pct_moe or 0.0) / 100.0
-        share_lo, share_hi = max(0.0, shares[lead] - m), min(1.0, shares[lead] + m)
-    else:
-        others = [v for v in shares.values() if v is not None]
-        share_lo, share_hi = min(others), max(others)
+        share_lo = max(0.0, min(share_lo, shares[lead] - m))
+        share_hi = min(1.0, max(share_hi, shares[lead] + m))
     renter_share = shares[lead]
 
     hh = hh_base
