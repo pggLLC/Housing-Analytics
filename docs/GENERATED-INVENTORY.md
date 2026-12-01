@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-01T16:18:45.239Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-01T16:26:18.540Z. Do not edit by hand.
 
 ---
 
@@ -37,7 +37,7 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.0 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.1 KB |
-| `deal-calculator.html` | Deal Calculator | COHO Analytics | 100.2 KB |
+| `deal-calculator.html` | Deal Calculator | COHO Analytics | 100.4 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 8.9 KB |
 | `deal-market-analysis.html` | Market Analysis · COHO Analytics | 162.1 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 16.8 KB |
@@ -2108,7 +2108,7 @@
 | `test/bridge-token-guidance.test.js` | 3.9 KB |
 | `test/buyer-assistance-programs.test.js` | 2.6 KB |
 | `test/caching.test.js` | 7.3 KB |
-| `test/calc-pdf-exports-drawn.test.js` | 21.7 KB |
+| `test/calc-pdf-exports-drawn.test.js` | 22.0 KB |
 | `test/canonical-geography-contract.test.js` | 6.9 KB |
 | `test/capture-relocation.test.mjs` | 7.1 KB |
 | `test/car-estimate-disclosure.test.js` | 5.3 KB |
@@ -2176,7 +2176,7 @@
 | `test/dc-constants.test.js` | 6.9 KB |
 | `test/dc-dscr-stress.test.js` | 6.5 KB |
 | `test/dc-market-test.test.js` | 16.1 KB |
-| `test/dc-mix-options.test.mjs` | 23.4 KB |
+| `test/dc-mix-options.test.mjs` | 23.7 KB |
 | `test/dc-peer-deals.test.js` | 9.3 KB |
 | `test/dc-rent-achievability.test.js` | 6.0 KB |
 | `test/deal-calc-absence-semantics.test.js` | 13.6 KB |
@@ -2202,7 +2202,7 @@
 | `test/deal-calc-pre-county-reason.test.js` | 980 B |
 | `test/deal-calc-provenance.test.js` | 16.9 KB |
 | `test/deal-calc-rent-programs.test.js` | 11.1 KB |
-| `test/deal-calc-reopen-slow-area-data.test.js` | 4.6 KB |
+| `test/deal-calc-reopen-slow-area-data.test.js` | 5.1 KB |
 | `test/deal-calc-report-meta.test.js` | 19.8 KB |
 | `test/deal-calc-sale-sizing.test.js` | 9.1 KB |
 | `test/deal-calc-schedule.test.js` | 25.2 KB |
@@ -2216,8 +2216,8 @@
 | `test/deal-calculator-chfa-comps.test.mjs` | 8.4 KB |
 | `test/deal-calculator-glossary.test.js` | 3.3 KB |
 | `test/deal-calculator-member-gate.test.mjs` | 10.0 KB |
-| `test/deal-calculator-member-place.test.mjs` | 8.7 KB |
-| `test/deal-calculator-phone-quick.test.mjs` | 12.4 KB |
+| `test/deal-calculator-member-place.test.mjs` | 8.9 KB |
+| `test/deal-calculator-phone-quick.test.mjs` | 14.4 KB |
 | `test/deal-calculator-rent-link.test.js` | 5.8 KB |
 | `test/deal-calculator-shell.test.mjs` | 13.0 KB |
 | `test/deal-cost-basis.test.js` | 60.5 KB |
@@ -2238,7 +2238,7 @@
 | `test/deal-operating-budget.test.js` | 11.0 KB |
 | `test/deal-perm-tax-exempt.test.js` | 2.5 KB |
 | `test/deal-permanent-financing.test.js` | 14.0 KB |
-| `test/deal-quick-estimate.test.mjs` | 30.1 KB |
+| `test/deal-quick-estimate.test.mjs` | 30.9 KB |
 | `test/deal-recommenders-mix-check.test.mjs` | 14.1 KB |
 | `test/deal-review-checks.test.js` | 7.7 KB |
 | `test/deal-slider-extremes.test.js` | 6.0 KB |
@@ -2343,7 +2343,7 @@
 | `test/hamilton-perry-option.test.js` | 17.7 KB |
 | `test/headship-held-option.test.js` | 13.5 KB |
 | `test/helpers/ci-wiring.js` | 1.9 KB |
-| `test/helpers/deal-calculator-page.cjs` | 4.5 KB |
+| `test/helpers/deal-calculator-page.cjs` | 5.0 KB |
 | `test/helpers/deal-engine-b1-expected.cjs` | 3.7 KB |
 | `test/helpers/deal-engine-g-expected.cjs` | 1.7 KB |
 | `test/helpers/deal-engine-gc-expected.cjs` | 2.3 KB |
