@@ -44,7 +44,7 @@ test('property tax: full exemption with no housing authority is flagged', () => 
 });
 
 test('property tax: an ownership interest with no exemption is flagged, even as an SLP', () => {
-  for (const a of ['slp', 'gp', 'sponsor']) {
+  for (const a of ['slp', 'slp_nonprofit', 'gp', 'sponsor']) {
     assert.equal(check(computeDeal(deal({ 'dc-ha-partner': a, 'dc-tax-exempt': '0' })), 'ha_tax').status, 'look', a);
     assert.equal(check(computeDeal(deal({ 'dc-ha-partner': a, 'dc-tax-exempt': '100' })), 'ha_tax').status, 'pass', a);
   }
@@ -57,7 +57,7 @@ test('property tax check is skipped when NOI is entered by hand', () => {
 
 test('DOH grant: only a controlling housing authority passes; an SLP or no partner is flagged', () => {
   assert.equal(check(computeDeal(deal({})), 'ha_doh_grant'), undefined, 'no state grant, no check');
-  for (const [a, want] of [['', 'look'], ['no', 'look'], ['slp', 'look'], ['gp', 'pass'], ['sponsor', 'pass'], ['nonprofit', 'pass']]) {
+  for (const [a, want] of [['', 'look'], ['no', 'look'], ['slp', 'look'], ['gp', 'pass'], ['sponsor', 'pass'], ['nonprofit', 'pass'], ['slp_nonprofit', 'pass']]) {
     const c = check(computeDeal(deal({ 'dc-ha-partner': a }, [DOH_GRANT])), 'ha_doh_grant');
     assert.equal(c.status, want, a || 'blank');
     assert.equal(c.citation, 'QAP 3.B.9');
@@ -91,7 +91,7 @@ test('the page asks the question, not answered by default, and recalculates on c
   // Answerable in either NOI mode: not inside the auto-NOI inputs, which hide when NOI is entered by hand.
   const autoWrapAt = src.indexOf('<div id="dc-noi-auto-wrap">');
   assert.ok(autoWrapAt > 0 && src.indexOf('<select id="dc-ha-partner"') < autoWrapAt, 'question sits before the auto-NOI wrapper');
-  for (const v of ['no', 'nonprofit', 'slp', 'gp', 'sponsor']) assert.ok(sel[0].includes('value="' + v + '"'), v);
+  for (const v of ['no', 'nonprofit', 'slp', 'slp_nonprofit', 'gp', 'sponsor']) assert.ok(sel[0].includes('value="' + v + '"'), v);
   assert.match(src, /'dc-prop-tax', 'dc-ha-partner', 'dc-tax-exempt'/, 'in the listener list');
   const reg = fs.readFileSync(path.join(__dirname, '..', 'js', 'deal-calculator-input-registry.js'), 'utf8');
   assert.ok(reg.includes("'dc-ha-partner'"), 'registered');

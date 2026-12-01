@@ -1826,6 +1826,7 @@
     //    housing authority special limited partner got a loan).
     // Not answered stays not answered: nothing here changes a figure; the checks list asks the question.
     var HA_PARTNER_ANSWERS = { no: 'No housing authority partner', nonprofit: 'No housing authority partner; a nonprofit controls the owner', slp: 'Housing authority is a special limited partner (no control)',
+      slp_nonprofit: 'Housing authority is a special limited partner; a nonprofit controls the owner',
       gp: 'Housing authority is a general partner or managing member with control', sponsor: 'Housing authority is the sponsor (Applicant)' };
     var haAnswer = Object.prototype.hasOwnProperty.call(HA_PARTNER_ANSWERS, fields['dc-ha-partner']) ? fields['dc-ha-partner'] : '';
     var stateGrants = (tranches || []).filter(function (t) {
@@ -1838,7 +1839,7 @@
       label: haAnswer ? HA_PARTNER_ANSWERS[haAnswer] : null,
       ownershipInterest: haAnswer ? (haAnswer !== 'no' && haAnswer !== 'nonprofit') : null,
       // Who controls the owner, for DOH's grant test: a housing authority (GP or sponsor) or a nonprofit.
-      controls: haAnswer ? (haAnswer === 'gp' || haAnswer === 'sponsor' || haAnswer === 'nonprofit') : null,
+      controls: haAnswer ? (haAnswer === 'gp' || haAnswer === 'sponsor' || haAnswer === 'nonprofit' || haAnswer === 'slp_nonprofit') : null,
       // A general partner shared with a for-profit is not settled by any published DOH rule: the grant needs confirming.
       grantNeedsConfirm: haAnswer === 'gp',
       // Only the computed NOI uses the exemption; a hand-entered NOI already holds whatever tax it assumes.
