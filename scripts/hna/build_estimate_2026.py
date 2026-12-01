@@ -85,6 +85,18 @@ def county_households() -> dict[str, dict[int, float]]:
     return out
 
 
+def blended_series(cty: dict, weights: dict[str, float]) -> dict[int, float]:
+    """Growth index for a town split across counties: each year's county households
+    relative to 2025, averaged by the town's share in each county. Only the
+    ratios between years are used, so the 2025 level of 1.0 is arbitrary."""
+    w = {c: v for c, v in weights.items() if (cty.get(c) or {}).get(2025)}
+    total = sum(w.values())
+    if not total:
+        return {}
+    years = set.intersection(*(set(cty[c]) for c in w))
+    return {y: sum(v * cty[c][y] / cty[c][2025] for c, v in w.items()) / total for y in years}
+
+
 def sdo_county_vintage() -> str:
     with open(SDO_COUNTY, encoding='utf-8') as fh:
         return fh.readline().split(',')[0].strip()
@@ -140,17 +152,23 @@ def forecast_rel_error(fe: dict, pop: float | None, years_out: int) -> float:
     return fe['errorPct'][idx][yo - 1] / 100.0 * Z90_FROM_TWO_IN_THREE
 
 
-def rng(est: float, rel: float, cap: float | None = None) -> dict:
-    lo = max(0.0, est * (1 - rel))
-    hi = est * (1 + rel)
-    if cap is not None:
-        hi = min(hi, cap)
-    return {'est': round(est), 'low': round(lo), 'high': round(hi)}
-
-
 def acs_val(geo: dict, field: str) -> tuple[float | None, float | None]:
     c = geo.get(field) or {}
     return c.get('e'), c.get('m')
+
+
+def arng(est: float, moe: float, cap: float | None = None) -> dict:
+    """Estimate with an absolute 90% margin; a zero estimate keeps its margin."""
+    hi = est + moe
+    if cap is not None:
+        hi = min(hi, cap)
+    return {'est': round(est), 'low': round(max(0.0, est - moe)), 'high': round(max(hi, est))}
+
+
+def product_moe(a: float, ma: float, b: float, mb: float) -> float:
+    """Margin of a x b from absolute margins (Census product formula), so a zero
+    in either factor does not erase the other's margin."""
+    return math.sqrt((a * mb) ** 2 + (b * ma) ** 2)
 
 
 def build_one(geoid: str, name: str, chas: dict, margins: dict | None, acs: dict,
@@ -159,30 +177,30 @@ def build_one(geoid: str, name: str, chas: dict, margins: dict | None, acs: dict
     if renter_pct is None or hh_base is None:
         return None
     renter_share = renter_pct / 100.0
-    rs_rel = (renter_pct_moe / renter_pct) if renter_pct and renter_pct_moe is not None else 0.0
-    os_rel = (renter_pct_moe / (100 - renter_pct)) if renter_pct < 100 and renter_pct_moe is not None else 0.0
+    share_m = (renter_pct_moe or 0.0) / 100.0  # same absolute margin for the owner share
 
     hh = hh_base
+    hh_m = hh * hh_rel
     out = {
         'name': name,
-        'households': rng(hh, hh_rel),
+        'households': arng(hh, hh_m),
         'households_source': hh_base_source,
         'renter_share_acs_2020_2024': round(renter_share, 4),
-        'renter_share_moe_90': round((renter_pct_moe or 0) / 100.0, 4),
+        'renter_share_moe_90': round(share_m, 4),
     }
     flags = []
-    for tenure, share, share_rel in (('renter', renter_share, rs_rel), ('owner', 1 - renter_share, os_rel)):
+    chas_all = sum((chas.get(f'{tn}_hh_by_ami') or {}).get(t, {}).get('total') or 0
+                   for tn in ('renter', 'owner') for t in TIERS)
+    for tenure, share in (('renter', renter_share), ('owner', 1 - renter_share)):
         tiers = chas.get(f'{tenure}_hh_by_ami') or {}
         chas_total = sum((tiers.get(t) or {}).get('total') or 0 for t in TIERS)
         cnt = hh * share
-        cnt_rel = math.hypot(hh_rel, share_rel)
-        block = {'households': rng(cnt, cnt_rel)}
+        cnt_m = product_moe(hh, hh_m, share, share_m)
+        block = {'households': arng(cnt, cnt_m)}
         # The two surveys can disagree on how many households rent (Telluride: CHAS
         # 2018-2022 says 520 renters, ACS 2020-2024 about 180). ACS is newer and stays
         # the central figure; when CHAS's share lands outside the ACS range, the range
         # is widened to take it in and the place is flagged.
-        chas_all = sum((chas.get(f'{tn}_hh_by_ami') or {}).get(t, {}).get('total') or 0
-                       for tn in ('renter', 'owner') for t in TIERS)
         if chas_all:
             alt = hh * chas_total / chas_all
             lo, hi = block['households']['low'], block['households']['high']
@@ -190,8 +208,8 @@ def build_one(geoid: str, name: str, chas: dict, margins: dict | None, acs: dict
                 block['households']['low'] = round(min(lo, alt))
                 block['households']['high'] = round(max(hi, alt))
                 block['households']['chas_share_estimate'] = round(alt)
-                cnt_rel = max(cnt_rel, abs(alt - cnt) / cnt if cnt else 0)
-                if f'surveys_disagree_on_tenure' not in flags:
+                cnt_m = max(cnt_m, abs(alt - cnt))
+                if 'surveys_disagree_on_tenure' not in flags:
                     flags.append('surveys_disagree_on_tenure')
         if not chas_total:
             block['note'] = 'HUD CHAS has no households in this tenure here'
@@ -211,29 +229,26 @@ def build_one(geoid: str, name: str, chas: dict, margins: dict | None, acs: dict
                           'cost_burdened_50pct': round(tcount * r50)}
         chas_cb30 = sum((tiers.get(t) or {}).get('cost_burdened_30pct') or 0 for t in TIERS)
         chas_cb50 = sum((tiers.get(t) or {}).get('cost_burdened_50pct') or 0 for t in TIERS)
+        rate30, rate50 = chas_cb30 / chas_total, chas_cb50 / chas_total
         # Burden-rate margin from HUD's cells; none published for apportioned places.
-        rate_rel30 = rate_rel50 = None
+        m30 = m50 = 0.0
         if margins and tenure in margins:
             mg = margins[tenure]
-            m30 = share_moe(chas_cb30, mg['cb30_moe'], chas_total, mg['total_moe'])
-            m50 = share_moe(chas_cb50, mg['cb50_moe'], chas_total, mg['total_moe'])
-            if m30 is not None and chas_cb30:
-                rate_rel30 = m30 / (chas_cb30 / chas_total)
-            if m50 is not None and chas_cb50:
-                rate_rel50 = m50 / (chas_cb50 / chas_total)
-            block['burden_rate_moe_90'] = round(m30, 4) if m30 is not None else None
+            m30 = share_moe(chas_cb30, mg['cb30_moe'], chas_total, mg['total_moe']) or 0.0
+            m50 = share_moe(chas_cb50, mg['cb50_moe'], chas_total, mg['total_moe']) or 0.0
+            block['burden_rate_moe_90'] = round(m30, 4)
         else:
             flags.append(f'{tenure}_burden_margin_unpublished')
-        r30 = math.hypot(cnt_rel, rate_rel30 or 0)
-        r50 = math.hypot(cnt_rel, rate_rel50 or 0)
-        block['cost_burdened_30pct'] = rng(cb30, r30, cap=cnt * (1 + cnt_rel))
-        block['cost_burdened_50pct'] = rng(cb50, r50, cap=cnt * (1 + cnt_rel))
-        block['burden_rate_chas_2018_2022'] = round(chas_cb30 / chas_total, 4)
+        cap = cnt + cnt_m
+        block['cost_burdened_30pct'] = arng(cb30, product_moe(cnt, cnt_m, rate30, m30), cap=cap)
+        block['cost_burdened_50pct'] = arng(cb50, product_moe(cnt, cnt_m, rate50, m50), cap=cap)
+        block['burden_rate_chas_2018_2022'] = round(rate30, 4)
         block['by_ami'] = by_tier
         block['chas_2018_2022'] = {'households': round(chas_total), 'cost_burdened_30pct': round(chas_cb30),
                                    'cost_burdened_50pct': round(chas_cb50)}
         est = block['cost_burdened_30pct']
-        if est['est'] and (est['high'] - est['low']) / est['est'] > WIDE_RANGE:
+        width = est['high'] - est['low']
+        if (est['est'] and width / est['est'] > WIDE_RANGE) or (not est['est'] and width):
             flags.append(f'{tenure}_wide_range')
         out[tenure] = block
     if chas.get('source') and chas['source'] != 'hud-place-file':
@@ -251,7 +266,9 @@ def main() -> int:
     members = load(MEMBERSHIP)['places']
     fe = load(FORECAST_ERROR)
     county_chas = {}
-    for row in csv.DictReader(open(T7_COUNTY, newline='', encoding='latin-1')):
+    with open(T7_COUNTY, newline='', encoding='latin-1') as fh:
+        county_rows = list(csv.DictReader(fh))
+    for row in county_rows:
         if str(row.get('st', '')).zfill(2) == '08':
             fips = '08' + str(row['cnty']).zfill(3)
             county_chas[fips] = {
@@ -283,8 +300,15 @@ def main() -> int:
         tracts = (members.get(geoid) or {}).get('tracts') or []
         if not tracts:
             continue
-        county = max(tracts, key=lambda t: t.get('share_of_place_area', 0))['tract_geoid'][:5]
-        cs = cty.get(county) or {}
+        # A town in several counties: add up its area share in each county (Longmont is
+        # 81% Boulder over many tracts, 19% Weld), label it with the largest, and weight
+        # the county growth rates by those shares.
+        by_county: dict[str, float] = {}
+        for t in tracts:
+            c = t['tract_geoid'][:5]
+            by_county[c] = by_county.get(c, 0.0) + (t.get('share_of_place_area') or 0.0)
+        county = max(by_county, key=by_county.get)
+        cs = blended_series(cty, by_county)
         town = towns.get(geoid)
         occ25 = ((town or {}).get('occupiedhousingunits') or {}).get('2025')
         if occ25 and cs.get(2025) and cs.get(TARGET_YEAR):
