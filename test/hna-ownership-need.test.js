@@ -566,6 +566,37 @@ test('with renter burden measured the same record reads a mix, so the missing ca
   assert.notStrictEqual(out.tenureMixRecommendation, 'Insufficient data - verify locally');
   assert.notStrictEqual(out.rentalPressure.tier, 'Not measured');
 });
+// Codex soft-launch check (1 Dec 2026): with no summary count, a total built from only the income bands present would
+// undercount and read as complete. Partial bands give no total, the gap is named, and no tenure conclusion is drawn.
+function partialBands(field, sides) {
+  const e = fixtureEntry({ renter: 1000, owner: 1000, renterCb30: 800, renterCb50: 400, ownerCb30: 600, ownerCb50: 300, modOwnerCb: 250, modRenter: 400 });
+  const keys = field === 'total' ? ['total_renter_hh', 'total_owner_hh'] : ['renter_cb30_count', 'renter_cb50_count', 'renter_cb30_share', 'renter_cb50_share', 'owner_cb30_count', 'owner_cb50_count', 'owner_cb30_share', 'owner_cb50_share'];
+  keys.forEach((k) => { delete e.summary[k]; delete e[k]; });
+  sides.forEach((side) => { const b = e[side + '_hh_by_ami']['81to100']; if (field === 'total') delete b.total; else { delete b.cost_burdened_30pct; delete b.cost_burdened_50pct; } });
+  return compute({ geographyName: 'Partial ' + field, geoLevel: 'place', placeChasEntry: e, amiGapEntry: amiGap, homeValueEntry: { value: 450000, source: 'test' } });
+}
+test('partial renter burden bands give no burden total and no tenure conclusion', () => {
+  const out = partialBands('burden', ['renter']);
+  assert.strictEqual(out.renterCostBurdened, null, 'four of five bands are not the renter burden total');
+  assert.strictEqual(out.rentalPressure.tier, 'Not measured');
+  assert.strictEqual(out.tenureMixRecommendation, 'Insufficient data - verify locally');
+  assert.match(out.recommendationDetail, /renter cost burden \(income bands incomplete\)/);
+  assert.strictEqual(out.dataQuality, 'Low');
+  assert.notStrictEqual(out.ownerCostBurdened, null, 'the complete owner side still sums its bands');
+  walkNoBadNumbers(out, 'partial burden');
+});
+test('partial household bands give no household total and no tenure conclusion', () => {
+  const out = partialBands('total', ['renter']);
+  assert.strictEqual(out.renterHouseholds, null);
+  assert.strictEqual(out.tenureMixRecommendation, 'Insufficient data - verify locally');
+  assert.match(out.recommendationDetail, /household count \(income bands incomplete\)/);
+  walkNoBadNumbers(out, 'partial total');
+});
+test('complete bands with no summary still sum to a measured total', () => {
+  const out = partialBands('burden', []);
+  assert.notStrictEqual(out.renterCostBurdened, null);
+  assert.notStrictEqual(out.tenureMixRecommendation, 'Insufficient data - verify locally');
+});
 // Codex #3100: only severe renter burden missing keeps the measured ordinary-burden share (800 of 1,000 = 80%).
 test('one missing burden metric leaves the other share measured', () => {
   const e = fixtureEntry({ renter: 1000, owner: 1000, renterCb30: 800, renterCb50: 400, ownerCb30: 600, ownerCb50: 300, modOwnerCb: 250, modRenter: 400 });

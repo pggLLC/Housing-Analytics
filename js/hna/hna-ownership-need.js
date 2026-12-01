@@ -122,17 +122,19 @@
     }, 0);
   }
 
-  // Like sumBands, but null when no band carries the field: a source with no band detail has no total, not zero.
+  // Like sumBands, but null unless every band carries the field: a source with no band detail has no total, not zero,
+  // and a total of only the bands that are present would undercount and read as complete (Codex soft-launch check,
+  // 1 Dec 2026). bandsPartial() says when some bands carry it and others do not, so the gap is named, not hidden.
   function sumBandsOrNull(map, bands, field) {
     map = map || {};
-    var seen = false;
-    var total = (bands || BANDS).reduce(function (sum, band) {
-      var v = num(map[band] && map[band][field]);
-      if (v == null) return sum;
-      seen = true;
-      return sum + v;
-    }, 0);
-    return seen ? total : null;
+    var vals = (bands || BANDS).map(function (band) { return num(map[band] && map[band][field]); });
+    if (vals.some(function (v) { return v == null; })) return null;
+    return vals.reduce(function (sum, v) { return sum + v; }, 0);
+  }
+  function bandsPartial(map, bands, field) {
+    map = map || {};
+    var have = (bands || BANDS).filter(function (band) { return num(map[band] && map[band][field]) != null; }).length;
+    return have > 0 && have < (bands || BANDS).length;
   }
 
   function hasAllBands(map) {
@@ -255,11 +257,15 @@
     if (severeOwnerCostBurdened == null) severeOwnerCostBurdened = sumBandsOrNull(ownerBands, BANDS, 'cost_burdened_50pct');
 
     // What the source left out, by name. A missing count stays null and is never read as zero (Codex model audit F3).
+    // A count that could only come from income bands, with some bands missing, is named as incomplete.
+    var partialNote = function (bandsMap, fields) {
+      return fields.some(function (f) { return bandsPartial(bandsMap, BANDS, f); }) ? ' (income bands incomplete)' : '';
+    };
     var missing = [];
-    if (renterHouseholds == null) missing.push('renter household count');
-    if (ownerHouseholds == null) missing.push('owner household count');
-    if (renterCostBurdened == null || severeRenterCostBurdened == null) missing.push('renter cost burden');
-    if (ownerCostBurdened == null || severeOwnerCostBurdened == null) missing.push('owner cost burden');
+    if (renterHouseholds == null) missing.push('renter household count' + partialNote(renterBands, ['total']));
+    if (ownerHouseholds == null) missing.push('owner household count' + partialNote(ownerBands, ['total']));
+    if (renterCostBurdened == null || severeRenterCostBurdened == null) missing.push('renter cost burden' + partialNote(renterBands, ['cost_burdened_30pct', 'cost_burdened_50pct']));
+    if (ownerCostBurdened == null || severeOwnerCostBurdened == null) missing.push('owner cost burden' + partialNote(ownerBands, ['cost_burdened_30pct', 'cost_burdened_50pct']));
 
     return {
       entry: entry,
@@ -547,8 +553,8 @@
     if (!chas || (!chas.renterHouseholds && !chas.ownerHouseholds)) return unavailable(input);
 
     var missing = chas.missing || [];
-    var renterMissing = chas.renterHouseholds == null || missing.indexOf('renter cost burden') !== -1;
-    var ownerMissing = chas.ownerHouseholds == null || missing.indexOf('owner cost burden') !== -1;
+    var renterMissing = chas.renterHouseholds == null || missing.some(function (m) { return m.indexOf('renter cost burden') === 0; });
+    var ownerMissing = chas.ownerHouseholds == null || missing.some(function (m) { return m.indexOf('owner cost burden') === 0; });
     var renterShare = chas.renterHouseholds == null || chas.ownerHouseholds == null ? null
       : safeDiv(chas.renterHouseholds, chas.renterHouseholds + chas.ownerHouseholds);
     var renterCb30Share = safeDiv(chas.renterCostBurdened, chas.renterHouseholds);
