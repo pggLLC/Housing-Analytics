@@ -100,7 +100,9 @@ const READY = {
   'colorado-deep-dive.html#tab-history': { selector: '#chfaTable td', min: 20 },
   'colorado-deep-dive.html#tab-state-comparison': { selector: '#cddCoCeiling, [data-equity-price="co"]', min: 2, notText: '—' },
   'market-analysis.html':                { selector: '#pmaMap path', min: 64 },
-  'deal-calculator.html':                { selector: '#dc-county-select option', min: 64 },
+  // The page opens as the quick estimate at every width (1 Dec 2026, HA #3116). `open` presses "Open the full
+  // calculator" first, so the audit still covers every input, with the quick estimate box still on screen above it.
+  'deal-calculator.html':                { selector: '#dc-county-select option', min: 64, open: 'body.dcq-quick .dcq-btn' },
   'land-value.html':                     { selector: '#landValueMount label', min: 5 },
   'housing-legislation-2026.html':       { selector: '#bill-status-cards strong', min: 5 },
   'about.html':                          { selector: '#tool-watch-list li', min: 2 },
@@ -187,6 +189,10 @@ async function auditPage(browser, origin, pagePath, axeScript) {
     }
     if (ready) {
       const min = ready.min || 1;
+      if (ready.open) {
+        await page.waitForSelector(ready.open, { timeout: 20_000 }).catch(() => {});
+        await page.evaluate((sel) => { const b = document.querySelector(sel); if (b) b.click(); }, ready.open);
+      }
       await page.waitForSelector(ready.selector, { timeout: 20_000 }).catch(() => {});
       let found = await countReady(page, ready);
       for (let i = 0; found < min && i < 10; i += 1) {
