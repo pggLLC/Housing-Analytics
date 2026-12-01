@@ -169,7 +169,7 @@ ul.plain li { margin: .4rem 0; }
 .metric-value.unavailable { font-size: 18px; font-weight: 600; color: var(--muted); }
 .metric-detail { font-size: 14px; color: var(--ink); }
 .metric-source { font-size: 13px; color: var(--muted); margin-top: auto; padding-top: .5rem; }
-.metric-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.metric-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 .metric-source a:hover { color: var(--ink); }
 
 .gap-chart { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin: 0 0 1.5rem; }
