@@ -173,6 +173,15 @@ ROUND_DATE_RE = re.compile(
     r'\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b20\d\d-\d{1,2}-\d{1,2}\b|'
     r'\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sep(t(ember)?)?|'
     r'oct(ober)?|nov(ember)?|dec(ember)?)\.?\s+(\d{1,2}|20\d\d)\b', re.I)
+# A round-state word and a date are not enough on their own: "Our offices will be closed
+# November 27 for Thanksgiving" has both. The line must also name the money or the
+# application, and must not be an office or holiday notice (Codex review of #3128).
+ROUND_CONTEXT_RE = re.compile(
+    r'\b(applications?|apply|rounds?|cycles?|funds?|funding|awards?|grants?|loans?|credits?|nofas?|nofos?|'
+    r'lois?|letters? of intent|program|solicitation|rfps?|rfas?)\b', re.I)
+OFFICE_NOTICE_RE = re.compile(
+    r'\b(offices?|holidays?|thanksgiving|christmas|new year\'?s|independence day|memorial day|labor day|'
+    r'veterans day|juneteenth|in observance|observed|operations schedules?|building)\b', re.I)
 ROUND_DOC_RE = re.compile(
     r'\b(guidelines?|allocation plan|application|selections?|awards?|nofas?|nofos?|notice of funding|qap|'
     r'funding plan|round)\b', re.I)
@@ -194,8 +203,11 @@ def drop_cosmetic(lines: dict) -> dict:
 
 def round_change(lines: dict, new_docs: list, removed_docs: list) -> list[str]:
     """The lines and document titles that make a change a round change: a changed line
-    with a round-state word and a date, or a round document added or removed."""
-    out = [x for x in lines['added'] + lines['removed'] if ROUND_STATE_RE.search(x) and ROUND_DATE_RE.search(x)]
+    with a round-state word, a date and a word naming the money or the application (and
+    not an office or holiday notice), or a round document added or removed."""
+    out = [x for x in lines['added'] + lines['removed']
+           if ROUND_STATE_RE.search(x) and ROUND_DATE_RE.search(x) and ROUND_CONTEXT_RE.search(x)
+           and not OFFICE_NOTICE_RE.search(x)]
     out += [f"document: {d['title']}" for d in new_docs + removed_docs if ROUND_DOC_RE.search(d.get('title') or '')]
     return out
 

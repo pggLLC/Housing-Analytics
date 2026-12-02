@@ -1183,3 +1183,19 @@ def test_a_round_change_on_an_open_issue_adds_the_label(tmp_path):
     _stdout, posts = run_issue_script(tmp_path, summary, existing=existing)
     assert [p["kind"] for p in posts] == ["comment", "label"]
     assert posts[1] == {"kind": "label", "issue": 77, "labels": ["funding-watch-round"]}
+
+
+def test_an_office_or_holiday_closure_is_not_a_round_change():
+    """Codex review of #3128: "closed" plus a date is not a round. An office closure
+    moving a day must stay an ordinary change, while a round close moving a day is a
+    round change."""
+    base = run(site(grant="<title>G</title>\n<p>Our offices will be closed November 26, 2026 for Thanksgiving.</p>"))
+    r = run(site(grant="<title>G</title>\n<p>Our offices will be closed November 27, 2026 for Thanksgiving.</p>"),
+            previous=base, now="2026-11-20T05:34:00Z")
+    [ch] = r["changes"]["changed_pages"]
+    assert ch["round_change"] is False
+    assert "last_round_change_at" not in [k for p in r["pages"] if p.get("last_round_change_at") for k in p]
+    base = run(site(grant="<title>G</title>\n<p>The application round will close on December 31, 2026.</p>"))
+    r = run(site(grant="<title>G</title>\n<p>The application round will close on November 30, 2026.</p>"),
+            previous=base, now="2026-11-20T05:34:00Z")
+    assert r["changes"]["changed_pages"][0]["round_change"] is True
