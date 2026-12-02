@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-02T04:33:41.977Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-02T05:10:10.975Z. Do not edit by hand.
 
 ---
 
@@ -14,7 +14,7 @@
 | `LIHTC-dashboard.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `about.html` | About | COHO Analytics | 11.5 KB |
 | `affordable-deal-team.html` | Who Does What in a Colorado Affordable Deal | COHO Analytics | 57.7 KB |
-| `apa-white-paper.html` | Deciding About Housing With Public Data: A White Paper for Planners | COHO Analytics | 48.5 KB |
+| `apa-white-paper.html` | Deciding About Housing With Public Data: A White Paper for Planners | COHO Analytics | 48.4 KB |
 | `article-co-housing-costs.html` | Colorado Housing Costs: County-Level Analysis | COHO Analytics | 44.6 KB |
 | `article-fair-housing-rollback.html` | Fair Housing Without the Rulebook | COHO Analytics | 23.2 KB |
 | `article-federal-rule-changes.html` | Federal Rule Changes That Would Help Affordable Housing | COHO Analytics | 86.2 KB |
@@ -2193,7 +2193,7 @@
 | `test/deal-calc-credit-stack-page.test.js` | 14.0 KB |
 | `test/deal-calc-doh-schedules-page.test.js` | 12.3 KB |
 | `test/deal-calc-equity-pricing.test.js` | 8.4 KB |
-| `test/deal-calc-for-sale-feasibility.test.js` | 17.6 KB |
+| `test/deal-calc-for-sale-feasibility.test.js` | 20.8 KB |
 | `test/deal-calc-lender-schedules-page.test.js` | 4.5 KB |
 | `test/deal-calc-manual-market-rent.test.js` | 17.6 KB |
 | `test/deal-calc-minimum-set-aside.test.js` | 7.4 KB |
@@ -2563,7 +2563,7 @@
 | `test/pages-deploy-watchdog.test.js` | 10.7 KB |
 | `test/paper-figures-fresh.test.js` | 20.6 KB |
 | `test/paper-names-its-author.test.mjs` | 5.7 KB |
-| `test/paper-typed-facts.test.mjs` | 8.4 KB |
+| `test/paper-typed-facts.test.mjs` | 10.6 KB |
 | `test/parcel-source-honesty.test.js` | 5.4 KB |
 | `test/past-migration-option.test.js` | 18.6 KB |
 | `test/pbv-by-pha.test.mjs` | 2.4 KB |
