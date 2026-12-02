@@ -1199,3 +1199,22 @@ def test_an_office_or_holiday_closure_is_not_a_round_change():
     r = run(site(grant="<title>G</title>\n<p>The application round will close on November 30, 2026.</p>"),
             previous=base, now="2026-11-20T05:34:00Z")
     assert r["changes"]["changed_pages"][0]["round_change"] is True
+
+
+def test_a_grant_naming_a_building_or_an_office_can_still_be_a_round_change():
+    """Codex review of #3128: only closure phrases are excluded, not the bare words."""
+    for old, new in [("Large Building Decarbonization grant applications close November 29, 2026.",
+                      "Large Building Decarbonization grant applications close November 30, 2026."),
+                     ("Colorado Energy Office grant applications are due January 15, 2027.",
+                      "Colorado Energy Office grant applications are due January 8, 2027.")]:
+        base = run(site(grant=f"<title>G</title>\n<p>{old}</p>"))
+        r = run(site(grant=f"<title>G</title>\n<p>{new}</p>"), previous=base, now="2026-11-20T05:34:00Z")
+        assert r["changes"]["changed_pages"][0]["round_change"] is True, new
+
+
+def test_a_changed_comparison_is_not_cosmetic():
+    """Codex review of #3128: "<" becoming ">" is a real change."""
+    base = run(site(grant="<title>G</title>\n<p>Loans < $3 million are eligible.</p>"))
+    r = run(site(grant="<title>G</title>\n<p>Loans > $3 million are eligible.</p>"), previous=base,
+            now="2026-11-20T05:34:00Z")
+    assert len(r["changes"]["changed_pages"]) == 1

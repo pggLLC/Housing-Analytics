@@ -179,18 +179,24 @@ ROUND_DATE_RE = re.compile(
 ROUND_CONTEXT_RE = re.compile(
     r'\b(applications?|apply|rounds?|cycles?|funds?|funding|awards?|grants?|loans?|credits?|nofas?|nofos?|'
     r'lois?|letters? of intent|program|solicitation|rfps?|rfas?)\b', re.I)
+# Closure phrases, not bare words: "Large Building Decarbonization grant applications
+# close November 30" and "Colorado Energy Office grants are due" are rounds (Codex
+# review of #3128).
 OFFICE_NOTICE_RE = re.compile(
-    r'\b(offices?|holidays?|thanksgiving|christmas|new year\'?s|independence day|memorial day|labor day|'
-    r'veterans day|juneteenth|in observance|observed|operations schedules?|building)\b', re.I)
+    r'\boffices? (will be |are |is |remain )?closed\b|\bclosed (for|in observance|on account of) |'
+    r'\bin observance of\b|\bholidays?\b|\bthanksgiving\b|\bchristmas\b|\bnew year\'?s (day|eve)\b|'
+    r'\bindependence day\b|\bmemorial day\b|\blabor day\b|\bveterans day\b|\bjuneteenth\b|'
+    r'\boperations schedules?\b', re.I)
 ROUND_DOC_RE = re.compile(
     r'\b(guidelines?|allocation plan|application|selections?|awards?|nofas?|nofos?|notice of funding|qap|'
     r'funding plan|round)\b', re.I)
 
 
 def _norm(line: str) -> str:
-    """A line with case, spacing and punctuation removed: "early July" and "Early July"
-    are the same line."""
-    return re.sub(r'[^a-z0-9$]+', ' ', line.lower()).strip()
+    """A line with case, runs of spaces and a closing period, comma, colon or semicolon
+    removed: "early July 2027" and "Early July 2027." are the same line. Every other
+    character counts, so "< $3 million" and "> $3 million" differ (Codex review of #3128)."""
+    return re.sub(r'\s+', ' ', line.lower()).strip().rstrip('.,;:').strip()
 
 
 def drop_cosmetic(lines: dict) -> dict:
