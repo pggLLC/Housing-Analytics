@@ -1,7 +1,7 @@
 {
-  "lastUpdated": "2026-11-30",
+  "lastUpdated": "2026-12-02",
   "vintage": "2026-Q4",
-  "note": "Program terms checked against the cited official pages on 2026-10-09; 18 records rechecked 2026-10-26 and CEO-IRA-HOME-ENERGY-REBATES on 2026-11-03, and the Prop 123 Land Banking, LIHTC Gap and Equity rounds on 2026-11-30 (see each last_verified). Status 'retired' marks a legacy label no official page establishes, kept so older saved deals still resolve; 'see' names the real program. Null means unpublished, ambiguous or unverified, as explained by source_note. review_by is an internal quarterly review reminder, not a program deadline. Published caps and historical allocations are not available balances.",
+  "note": "Program terms checked against the cited official pages on 2026-10-09; 18 records rechecked 2026-10-26 and CEO-IRA-HOME-ENERGY-REBATES on 2026-11-03, the Prop 123 Land Banking, LIHTC Gap and Equity rounds on 2026-11-30, and the Land Banking rural round closing on 2026-12-02 (see each last_verified). Status 'retired' marks a legacy label no official page establishes, kept so older saved deals still resolve; 'see' names the real program. Null means unpublished, ambiguous or unverified, as explained by source_note. review_by is an internal quarterly review reminder, not a program deadline. Published caps and historical allocations are not available balances.",
   "programs": {
     "CHFA-HTF": {
       "name": "CHFA Housing Trust Fund (retired label: no current CHFA program)",
@@ -438,7 +438,7 @@
       },
       "source_url": "https://coloradoaffordablehousingfinancingfund.com/land-banking/",
       "source_note": "Grants serve local/tribal governments; forgivable loans serve nonprofits. There is no single funding type, interest rate, loan term or repayment for both, so these are left blank. Nonprofit loans accrue 2% deferred interest, waived if milestones are met: zoning/development plan within 5 years and permits/funding within 10. Missed milestones trigger repayment within six months. The cap is also limited to CHFA appraised value. The FY27 allocation is not an uncommitted balance.",
-      "last_verified": "2026-11-30",
+      "last_verified": "2026-12-02",
       "review_by": "2027-01-09"
     },
     "PAB-CO": {
