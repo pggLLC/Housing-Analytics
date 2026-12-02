@@ -187,6 +187,24 @@ ok('the daily audit reports a program whose own page changed after it was last c
   assert.deepEqual(fundingWatchFindings({ watch: null }), [], 'no watch file yet: nothing to report');
 });
 
+ok('the daily audit reports a round change after the last check as high, once per program', () => {
+  const prog = { catalog: 'guide', id: 'prop123-ahff-land-banking', name: 'Land Banking', last_checked: '2026-11-10' };
+  const page = { url: 'https://chfa.localhost/lb', programs: [prog], last_changed_at: '2026-11-21T05:34:00Z',
+    last_round_change_at: '2026-11-21T05:34:00Z' };
+  const findings = fundingWatchFindings({ watch: { pages: [page] } });
+  assert.equal(findings.length, 1, 'the round finding replaces the ordinary page-changed one');
+  assert.equal(findings[0].severity, 'high');
+  assert.match(findings[0].description, /^Land Banking: a round opened, closed, moved a date or posted a round document on its page on 2026-11-21/);
+  // a later ordinary edit does not lower it while the round change is unchecked
+  const later = fundingWatchFindings({ watch: { pages: [{ ...page, last_changed_at: '2026-11-28T05:34:00Z' }] } });
+  assert.equal(later.length, 1); assert.equal(later[0].severity, 'high');
+  // rechecked after the round change, an ordinary later edit is medium again
+  const rechecked = fundingWatchFindings({ watch: { pages: [{ ...page, last_changed_at: '2026-11-28T05:34:00Z',
+    programs: [{ ...prog, last_checked: '2026-11-22' }] }] } });
+  assert.equal(rechecked.length, 1); assert.equal(rechecked[0].severity, 'medium');
+  assert.deepEqual(fundingWatchFindings({ watch: { pages: [{ ...page, programs: [{ ...prog, last_checked: '2026-11-30' }] }] } }), []);
+});
+
 ok('the daily audit reports a program page blocked for days, never as no change', () => {
   const page = { url: 'https://usda.localhost/p', programs: [{ catalog: 'guide', id: 'usda-515', name: 'USDA 515', last_checked: '2026-10-10' }],
     last_changed_at: null, unverifiable: true, first_failed_at: '2026-10-13T05:34:00Z', error: 'HTTP Error 403' };

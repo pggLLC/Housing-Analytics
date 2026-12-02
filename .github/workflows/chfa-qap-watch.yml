@@ -337,7 +337,18 @@ jobs:
               if (cur.length) parts.push(cur.join('\n'));
               return parts;
             }
-            async function post(marker, title, body) {
+            // A round change (a round opened, closed, moved a date or posted a round document)
+            // also carries ROUND_LABEL, so a deal timeline check can find it among the page
+            // edits (2026-12-01: the Land Banking rural close moving from 31 Dec to 30 Nov
+            // reached only an ordinary issue). The label is added to an issue already open
+            // too; a label failure is a warning, never a lost alert.
+            const ROUND_LABEL = 'funding-watch-round';
+            try {
+              await github.rest.issues.createLabel({ owner, repo, name: ROUND_LABEL, color: 'd93f0b', description: 'A funding round opened, closed, moved a date or posted a round document' });
+            } catch (error) {
+              if (error.status !== 422) core.warning(`Could not create label ${ROUND_LABEL}: ${error.message}`);
+            }
+            async function post(marker, title, body, extraLabels = []) {
               const chunks = splitBody(body);
               for (const [k, chunk] of chunks.entries()) {
                 const label = chunks.length > 1 ? `_Part ${k + 1} of ${chunks.length}_\n\n` : '';
@@ -345,12 +356,19 @@ jobs:
                 const existing = open.find(i => i.body && i.body.includes(marker));
                 if (existing) {
                   await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body: text });
+                  if (k === 0 && extraLabels.length) {
+                    try {
+                      await github.rest.issues.addLabels({ owner, repo, issue_number: existing.number, labels: extraLabels });
+                    } catch (error) {
+                      core.warning(`Could not add ${extraLabels.join(', ')} to #${existing.number}: ${error.message}`);
+                    }
+                  }
                 } else {
                   let data;
                   try {
-                    ({ data } = await github.rest.issues.create({ owner, repo, title, body: text, labels: [LABEL] }));
+                    ({ data } = await github.rest.issues.create({ owner, repo, title, body: text, labels: [LABEL, ...extraLabels] }));
                   } catch (error) {
-                    core.warning(`Opening "${title}" with label ${LABEL} failed (${error.message}); opening it without the label.`);
+                    core.warning(`Opening "${title}" with label ${[LABEL, ...extraLabels].join(', ')} failed (${error.message}); opening it without the label.`);
                     ({ data } = await github.rest.issues.create({ owner, repo, title, body: text }));
                   }
                   open.push(data);
@@ -363,7 +381,11 @@ jobs:
             const MAX_PAGE_ISSUES = 15;
             const pageReport = (p) => {
               const who = (p.programs || []).map(q => q.name).join('; ') || p.agency || p.id;
-              const parts = [`# Funding page changed: [${p.id}](${p.url})`, '', `Agency: ${p.agency || 'not recorded'}`, ''];
+              const parts = [p.round_change ? `# Round change: [${p.id}](${p.url})` : `# Funding page changed: [${p.id}](${p.url})`, '', `Agency: ${p.agency || 'not recorded'}`, ''];
+              if (p.round_change) {
+                parts.push('**A round opened, closed, moved a date or posted a round document.** Check every deal timeline and program record that uses this program today. The lines that make it a round change:',
+                  fence(p.round_lines), '');
+              }
               if ((p.programs || []).length) parts.push('Programs this page stands for:', ...programLines(p), '', `Shown on: ${(p.shown_on || []).join('; ')}`, '');
               else parts.push('An agency announcement page: no catalog program rests on it. A new round here may be a program the catalogs do not list yet.', '');
               parts.push('Lines with dates, amounts or round words added:', fence(p.key_lines && p.key_lines.added), '',
@@ -375,14 +397,18 @@ jobs:
                 '- If a round opened, closed or changed, update the program record with a quote from the page and today\'s date. This watch never changes a status itself.');
               return { who, text: parts.join('\n') };
             };
-            for (const p of pages.slice(0, MAX_PAGE_ISSUES)) {
+            // Round changes first, so a busy day never pushes one into the combined issue.
+            const ordered = [...pages.filter(p => p.round_change), ...pages.filter(p => !p.round_change)];
+            for (const p of ordered.slice(0, MAX_PAGE_ISSUES)) {
               const r = pageReport(p);
-              await post(`<!-- funding-watch:${p.id} -->`, `Funding watch: ${r.who}`.slice(0, 200), r.text);
+              await post(`<!-- funding-watch:${p.id} -->`, `${p.round_change ? 'Round change' : 'Funding watch'}: ${r.who}`.slice(0, 200), r.text,
+                p.round_change ? [ROUND_LABEL] : []);
             }
-            if (pages.length > MAX_PAGE_ISSUES) {
-              const rest = pages.slice(MAX_PAGE_ISSUES);
+            if (ordered.length > MAX_PAGE_ISSUES) {
+              const rest = ordered.slice(MAX_PAGE_ISSUES);
               await post('<!-- funding-watch:overflow -->', 'Funding watch: more changed pages',
-                [`# ${rest.length} more changed funding pages (${run.generated_at})`, '', ...rest.map(p => pageReport(p).text + '\n')].join('\n'));
+                [`# ${rest.length} more changed funding pages (${run.generated_at})`, '', ...rest.map(p => pageReport(p).text + '\n')].join('\n'),
+                rest.some(p => p.round_change) ? [ROUND_LABEL] : []);
             }
             // Every new notice is listed: once recorded it is never "new" again. post() splits
             // a long list into numbered parts.

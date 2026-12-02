@@ -158,6 +158,48 @@ def key_lines(text: str, pattern: re.Pattern) -> list[str]:
     return out
 
 
+# A round's state: words that say a round opens, closes, is due or ran out of money.
+# A change only counts as a round change when a changed line carries one of these AND
+# a date, or a round document is added or removed. A news item's date, a holiday
+# notice or a reworded footer is still reported, but not as a round change.
+# (2026-12-01: CHFA moved the Prop 123 Land Banking rural round from 31 December to
+# 30 November. The watch caught it on 21 Nov in an issue that looked like every other
+# page edit, so no deal timeline was updated.)
+ROUND_STATE_RE = re.compile(
+    r'\b(clos(e|ed|es|ing)|deadlines?|due|until funds|exhausted|accept(ing|ed)|re-?open(s|ed|ing)?|'
+    r'open(s|ed)?|now open|letters? of intent|lois?|nofas?|nofos?|notice of funding|'
+    r'application (period|window|round)|funding available|selections?)\b', re.I)
+ROUND_DATE_RE = re.compile(
+    r'\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b20\d\d-\d{1,2}-\d{1,2}\b|'
+    r'\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sep(t(ember)?)?|'
+    r'oct(ober)?|nov(ember)?|dec(ember)?)\.?\s+(\d{1,2}|20\d\d)\b', re.I)
+ROUND_DOC_RE = re.compile(
+    r'\b(guidelines?|allocation plan|application|selections?|awards?|nofas?|nofos?|notice of funding|qap|'
+    r'funding plan|round)\b', re.I)
+
+
+def _norm(line: str) -> str:
+    """A line with case, spacing and punctuation removed: "early July" and "Early July"
+    are the same line."""
+    return re.sub(r'[^a-z0-9$]+', ' ', line.lower()).strip()
+
+
+def drop_cosmetic(lines: dict) -> dict:
+    """Added and removed lines that differ only in case, spacing or punctuation cancel
+    out (Denver HOST's "early July 2027" becoming "Early July 2027")."""
+    gone, came = {_norm(x) for x in lines['removed']}, {_norm(x) for x in lines['added']}
+    return {'added': [x for x in lines['added'] if _norm(x) not in gone],
+            'removed': [x for x in lines['removed'] if _norm(x) not in came]}
+
+
+def round_change(lines: dict, new_docs: list, removed_docs: list) -> list[str]:
+    """The lines and document titles that make a change a round change: a changed line
+    with a round-state word and a date, or a round document added or removed."""
+    out = [x for x in lines['added'] + lines['removed'] if ROUND_STATE_RE.search(x) and ROUND_DATE_RE.search(x)]
+    out += [f"document: {d['title']}" for d in new_docs + removed_docs if ROUND_DOC_RE.search(d.get('title') or '')]
+    return out
+
+
 def line_diff(old: list, new: list) -> dict:
     """Every added and removed key line. Unlike the QAP watcher's helper, not capped:
     the new snapshot is stored whole, so a line left out here would never be new again
@@ -303,7 +345,8 @@ def check_page(target: dict, prev: dict, fetch: Fetcher, now: str) -> tuple[dict
             error = f'page {what} (HTTP {status}, title "{title[:80]}"); likely an error page'
     if error:
         first_failed = (prev.get('first_failed_at') if prev.get('ok') is False else None) or now
-        entry.update({k: prev.get(k) for k in ('title', 'key_lines', 'key_lines_version', 'documents', 'last_changed_at')})
+        entry.update({k: prev.get(k) for k in ('title', 'key_lines', 'key_lines_version', 'documents', 'last_changed_at',
+                                           'last_round_change_at')})
         entry.update({'ok': False, 'error': error, 'first_failed_at': first_failed,
                       'unverifiable': _days_between(first_failed, now) >= UNREACHABLE_AFTER_DAYS - 1})
         return entry, None, error
@@ -312,7 +355,7 @@ def check_page(target: dict, prev: dict, fetch: Fetcher, now: str) -> tuple[dict
     # Lines extracted under another version are not comparable: take today's as the
     # baseline. Documents are still compared, since their extraction did not change.
     rebaselined = not baseline and (prev.get('key_lines_version') or 1) != KEY_LINES_VERSION
-    lines = line_diff(prev.get('key_lines') or [], kl) if not rebaselined else {'added': [], 'removed': []}
+    lines = drop_cosmetic(line_diff(prev.get('key_lines') or [], kl)) if not rebaselined else {'added': [], 'removed': []}
     prev_docs = {d['url'] for d in prev.get('documents') or []}
     new_docs = [d for d in docs if d['url'] not in prev_docs]
     cur_docs = {d['url'] for d in docs}
@@ -323,6 +366,7 @@ def check_page(target: dict, prev: dict, fetch: Fetcher, now: str) -> tuple[dict
     renamed_docs = [{'url': d['url'], 'title': d['title'], 'previous_title': prev_titles[d['url']]}
                     for d in docs if d['url'] in prev_titles and prev_titles[d['url']] != d['title']]
     changed = not baseline and bool(lines['added'] or lines['removed'] or new_docs or removed_docs or renamed_docs)
+    round_lines = round_change(lines, new_docs, removed_docs) if changed else []
     entry.update({
         'ok': True, 'http_status': status, 'title': title[:200], 'key_lines': kl,
         'key_lines_version': KEY_LINES_VERSION, 'documents': docs,
@@ -330,6 +374,9 @@ def check_page(target: dict, prev: dict, fetch: Fetcher, now: str) -> tuple[dict
         # A baseline is not a change: the daily audit compares this date with each
         # program's last_checked, and a first sighting must not flag every program.
         'last_changed_at': now if changed else prev.get('last_changed_at'),
+        # The last day a round opened, closed, moved a date or posted a round document:
+        # what a deal timeline must be checked against.
+        'last_round_change_at': now if round_lines else prev.get('last_round_change_at'),
     })
     if not changed:
         return entry, None, None
@@ -339,6 +386,7 @@ def check_page(target: dict, prev: dict, fetch: Fetcher, now: str) -> tuple[dict
         'shown_on': sorted({SHOWN_ON[p['catalog']] for p in target['programs']}),
         'key_lines': lines, 'new_documents': new_docs, 'removed_documents': removed_docs,
         'renamed_documents': renamed_docs,
+        'round_change': bool(round_lines), 'round_lines': round_lines,
     }, None
 
 
@@ -614,6 +662,9 @@ def run(fetch: Fetcher = http_fetch, previous: dict | None = None, now: str | No
         'baseline': not prev_pages,
         'baseline_pages': baseline_pages,
         'changed_pages': changed,
+        # Changed pages whose change is a round opening, closing, moving a date or posting a
+        # round document (round_change() below the key-line patterns).
+        'round_change_pages': [c['id'] for c in changed if c.get('round_change')],
         'new_federal_notices': new_notices,
         # Reported once, on the day a page crosses UNREACHABLE_AFTER_DAYS, not daily after.
         'newly_unverifiable': newly_unverifiable,
@@ -664,6 +715,7 @@ def main(argv: list | None = None) -> int:
     c = result['changes']
     print(f"[funding-watch] pages ok: {sum(p['ok'] for p in result['pages'])}/{len(result['pages'])}"
           f" · baseline pages: {len(c['baseline_pages'])} · changed pages: {len(c['changed_pages'])}"
+          f" (round changes {len(c.get('round_change_pages') or [])})"
           f" · federal notices: {len(result['federal_notices'])} (new {len(c['new_federal_notices'])})"
           f" · fetch failures: {len(result['fetch_failures'])} · unverifiable: {len(result['unverifiable'])}"
           f" · federal failures: {len(result['federal_failures'])}")
