@@ -1384,6 +1384,8 @@
     function prop123Rec() {
       var pj = extraFile(EXTRA.prop123);
       if (!pj) return null;
+      // A failed download is not evidence of no filing (Codex P2 on HA #3144).
+      if (extraFailed(EXTRA.prop123)) return { failed: true, j: null, who: entry.label };
       var norm = function (x) { return String(x || '').toLowerCase().replace(/^(city and county of|city of|town of|county of)\s+/, '').replace(/ (county|city|town|cdp)$/, '').replace(/\s*\((city|town|cdp)\)$/, '').trim(); };
       var unincorporated = !isCounty && /\bCDP\b/i.test(entry.label);
       var me = isCounty ? norm(entry.label) : norm(placeShort);
@@ -2623,6 +2625,7 @@
           }),
           pay: x ? { year: x.year, town: !!x.town, rows: PAY.map(function (q) { return { label: q[0].replace(/^Over/, 'over'), jobs: x.L[q[1]] == null ? null : x.L[q[1]] }; }) } : null,
           prop123: j ? pr.who + ': 2024\u20132026 commitment ' + j.status + (j.fast_track ? '; fast-track review adopted' : '; fast-track review not adopted yet') + (j.next_cycle ? '; 2027\u20132029 commitment filed ' + j.next_cycle.submitted : '; no 2027\u20132029 filing yet') + ' (DOLA commitment filings).'
+            : pr && pr.failed ? 'DOLA\u2019s Prop 123 list did not load, so the status is unavailable here; see the place page\u2019s What to do chapter.'
             : pr ? pr.who + ': no 2024\u20132026 commitment on DOLA\u2019s list.' : null,
           sources: 'SB24-174 (C.R.S. 24-32-3702(1)(d)-(e), 24-32-3703); DOLA, Housing Needs Assessment Guide for Colorado Communities, December 2024 (Tables 1-4, pp. 42-52); HUD CHAS 2018-2022 income tiers; ACS DP04 and B25004; State Demography Office forecast' + (x ? '; LEHD LODES8 workplace jobs, ' + x.year : '') + '.'
         }
