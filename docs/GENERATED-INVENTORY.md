@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-02T21:21:54.730Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-02T22:03:16.578Z. Do not edit by hand.
 
 ---
 
@@ -38,7 +38,7 @@
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.1 KB |
 | `deal-calculator.html` | Deal Calculator | COHO Analytics | 100.4 KB |
-| `deal-hub.html` | Build a deal · COHO Analytics | 8.9 KB |
+| `deal-hub.html` | Build a deal · COHO Analytics | 9.0 KB |
 | `deal-market-analysis.html` | Market Analysis · COHO Analytics | 162.0 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 16.8 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
@@ -73,9 +73,9 @@
 | `member-sign-in.html` | Member sign in | COHO Analytics | 8.8 KB |
 | `methods.html` | Computational Methods | COHO Analytics | 102.1 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
-| `opportunities-hub.html` | Opportunities · COHO Analytics | 7.6 KB |
+| `opportunities-hub.html` | Opportunities · COHO Analytics | 7.7 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
-| `places-hub.html` | Places and need · COHO Analytics | 8.1 KB |
+| `places-hub.html` | Places and need · COHO Analytics | 8.2 KB |
 | `policy-briefs.html` | Housing News | COHO Analytics | 53.6 KB |
 | `policy-hub.html` | Policy and research · COHO Analytics | 7.7 KB |
 | `preservation.html` | Preservation Inventory | COHO Analytics | 16.7 KB |
@@ -97,11 +97,11 @@
 
 ## Data Files (`data/**/*.json`)
 
-1965 JSON files found.
+1966 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 993.0 KB | ✅ | — |
+| `data/_manifest.json` | 993.9 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -334,6 +334,7 @@
 | `data/fixtures/example-for-sale.scenario.json` | 6.5 KB | ✅ | — |
 | `data/fred-data.json` | 1.25 MB | ✅ | — |
 | `data/glossary.json` | 84.1 KB | ✅ | — |
+| `data/history/then-and-now.json` | 9.3 KB | ✅ | — |
 | `data/hmda/co-county-aggregates.json` | 274.3 KB | ✅ | — |
 | `data/hmda/co-state-trends.json` | 4.1 KB | ✅ | — |
 | `data/hna/acs-reliability.json` | 649.4 KB | ✅ | — |
@@ -412,7 +413,7 @@
 | `data/hna/dola_sya/08123.json` | 2.1 KB | ✅ | — |
 | `data/hna/dola_sya/08125.json` | 1.7 KB | ✅ | — |
 | `data/hna/estimate-2026-tracts.json` | 52.1 KB | ✅ | — |
-| `data/hna/estimate-2026.json` | 1.31 MB | ✅ | — |
+| `data/hna/estimate-2026.json` | 1.33 MB | ✅ | — |
 | `data/hna/forecast-error.json` | 2.6 KB | ✅ | — |
 | `data/hna/geo-config.json` | 63.9 KB | ✅ | — |
 | `data/hna/geography-registry.json` | 120.4 KB | ✅ | — |
@@ -1819,7 +1820,7 @@
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 437.2 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 10.9 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
-| `data/manifest.json` | 249.5 KB | ✅ | — |
+| `data/manifest.json` | 249.8 KB | ✅ | — |
 | `data/market/aamd-denver-vacancy.json` | 2.2 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_renter_bedrooms_co.json` | 172.2 KB | ✅ | — |
@@ -2446,7 +2447,7 @@
 | `test/home-value-integrity.test.mjs` | 19.1 KB |
 | `test/homeownership-programs.test.js` | 8.7 KB |
 | `test/homepage-claims.test.js` | 20.9 KB |
-| `test/homepage-job-routing.test.js` | 13.7 KB |
+| `test/homepage-job-routing.test.js` | 14.0 KB |
 | `test/homepage-snapshot.test.js` | 16.8 KB |
 | `test/homes-short-agreement.test.js` | 4.4 KB |
 | `test/housekeeping-neutral-defaults.test.js` | 6.2 KB |

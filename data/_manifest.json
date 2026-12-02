@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-02T21:22:42.634Z",
+    "generated_at": "2026-12-02T22:04:04.797Z",
     "root": "data/",
-    "file_count": 2013,
-    "total_size_bytes": 248132326,
+    "file_count": 2014,
+    "total_size_bytes": 248160787,
     "kinds": {
-      "json": 1964,
+      "json": 1965,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-02T21:22:37.991Z",
+      "mtime": "2026-12-02T22:03:59.987Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6912,6 +6912,21 @@
       ]
     },
     {
+      "path": "history/then-and-now.json",
+      "kind": "json",
+      "size_bytes": 9514,
+      "mtime": "2026-12-02T22:01:52.899Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "places"
+      ],
+      "key_count": 2,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
+    },
+    {
       "path": "hmda/co-county-aggregates.json",
       "kind": "json",
       "size_bytes": 280908,
@@ -8495,8 +8510,8 @@
     {
       "path": "hna/estimate-2026.json",
       "kind": "json",
-      "size_bytes": 1371398,
-      "mtime": "2026-12-01T18:41:24.470Z",
+      "size_bytes": 1390077,
+      "mtime": "2026-12-02T22:03:16.522Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -37305,8 +37320,8 @@
     {
       "path": "manifest.json",
       "kind": "json",
-      "size_bytes": 255490,
-      "mtime": "2026-12-02T15:31:14.201Z",
+      "size_bytes": 255757,
+      "mtime": "2026-12-02T22:03:16.523Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39446,8 +39461,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16271,
-      "mtime": "2026-12-02T21:22:40.403Z",
+      "size_bytes": 16272,
+      "mtime": "2026-12-02T22:04:02.388Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39471,7 +39486,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-02T21:22:39.795Z",
+      "mtime": "2026-12-02T22:04:01.829Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
