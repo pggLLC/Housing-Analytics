@@ -1966,6 +1966,7 @@
         mc('Homes short for renters at or below 30% AMI', 'ami_gap_30pct', num, 'Renter households minus homes priced for them, or 0 when those homes outnumber them. Some of those homes are rented by higher-income households, so 0 does not mean no need. AMI is area median income, set by HUD for the county.') +
         mc('Homes short for renters at or below 60% AMI', 'ami_gap_60pct', num, 'Renter households minus homes priced for them, or 0 when those homes outnumber them. Never lower than the 30% count: homes priced for 31–60% AMI cost too much for the poorest renters. 0 does not mean no need: a home priced for them may be rented by someone else.')) +
         mc('Renters paying over 30% of income', 'pct_cost_burdened', function (x) { return pct(x); }) +
+        est26Card() +
         // Batch 2 (paul 15 Nov): the owner side, so the glance is not renters only.
         mc('Owners paying over 30% of income', 'pct_owner_burdened_30plus', function (x) { return pct(x); }) +
         mc('Homes needed over 20 years, rented and owned', 'future_units_needed_20yr', needNum, smallRec() ? 'Fewer than 250 households: see the county' : needWhy('Resident growth plus in-commuters, from the State Demography Office forecast')) +
@@ -2366,6 +2367,17 @@
       if (!r) return null;
       var rh = r.renter.households, cb = r.renter.cost_burdened_30pct;
       return ['2026 estimate:', 'about ' + num(rh.est) + ' renter households (likely ' + num(rh.low) + '–' + num(rh.high) + '), ' + num(cb.est) + ' of them paying over 30% of income (likely ' + num(cb.low) + '–' + num(cb.high) + ').'];
+    }
+    // The same estimate on the free Overview, beside HUD's burden share (paul 2 Dec 2026, "do it all").
+    function est26Card() {
+      var r = est26Rec();
+      if (!r) return '';
+      var rh = r.renter.households, cb = r.renter.cost_burdened_30pct;
+      return Pl.card('Renters paying over 30% of income, 2026 estimate', num(cb.est),
+        'Likely ' + num(cb.low) + '–' + num(cb.high) + ', of about ' + num(rh.est) + ' renter households. COHO’s estimate from State Demography Office households and HUD’s burden rates, not a HUD figure.' +
+          ((r.flags || []).indexOf('surveys_disagree_on_tenure') > -1 ? ' The census and the surveys disagree on how many households rent here, so the range is wide.' : ''),
+        [['State Demography Office households (V2025)', 'https://demography.dola.colorado.gov/assets/html/population.html'], ['HUD CHAS 2018–2022 burden rates', LINKS.chas]], null,
+        { level: 'estimate', metric: 'Renters paying over 30%', from: 'the State Demography Office’s households and HUD’s burden rates' });
     }
     function est26How() {
       var r = est26Rec();
