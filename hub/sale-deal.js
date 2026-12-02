@@ -44,8 +44,9 @@
     var target = s.target / 100, a = Q().ami4(src, s.county), med = isFinite(a) && a > 0;
     // The buyer's income is CHFA's published four-person limit at the target, as on the live calculator.
     var pub = med ? Q().buyerIncome(src, s.county, s.target) : null;
-    var base = med ? (pub != null ? pub / target : a) : NaN;
-    var price = med ? OF.maxAffordablePrice(base, target, undefined) : null;
+    // incomeBase, not base: the resale inputs below are a var named base, and var is function-scoped (Codex, HA #3139).
+    var incomeBase = med ? (pub != null ? pub / target : a) : NaN;
+    var price = med ? OF.maxAffordablePrice(incomeBase, target, undefined) : null;
     var num = function (id, dflt) { return parseFloat(ext[id]) || dflt; };
     var known = function (id) { var v = ext[id]; if (v == null || String(v).trim() === '') return null; var n = parseFloat(v); return isFinite(n) ? n : null; };
     var resale = null;
@@ -57,7 +58,7 @@
         // A blank loan balance or selling cost stays unknown, not $0 (Codex launch audit B3), as in deal-calculator.js.
         holdingPeriodYears: num('dc-own-resale-years', 5), remainingPrincipal: known('dc-own-resale-principal'),
         sellingCosts: known('dc-own-resale-costs'), marketAppreciation: num('dc-own-resale-appreciation', 0),
-        ami4Person: base, targetAmiPct: target, assumptions: undefined, maxAffordablePrice: undefined
+        ami4Person: incomeBase, targetAmiPct: target, assumptions: undefined, maxAffordablePrice: undefined
       };
       resale = {
         label: 'Resale convention screen - screening only',
@@ -69,7 +70,7 @@
       };
     }
     return { tdc: s.tdc, units: s.units, grossSf: ext.grossSf, ami4Person: a, targetAmiPct: target, hasAffordablePriceHelper: true,
-      maxAffordableSalePrice: price, incomeBase: base,
+      maxAffordableSalePrice: price, incomeBase: incomeBase,
       buyerIncome4Person: med ? (pub != null ? pub : a * target) : null,
       buyerIncomeSource: med ? (pub != null ? 'chfa-published-limit' : 'hud-median-times-target') : null,
       developerFundingPrograms: (src.programs && src.programs.programs) || [], ownershipResale: resale,
