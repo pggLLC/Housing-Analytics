@@ -1006,6 +1006,60 @@ function ownershipDigestMetric(metric, value, entry, rankingMeta) {
   };
 }
 
+// The "2026 estimate" layer (data/hna/estimate-2026.json, built by
+// scripts/hna/build_estimate_2026.py): renter households and renters paying
+// over 30% of income, carried forward to 2026 from SDO households and HUD
+// CHAS 2018-2022 rates. Its own fields, beside and never instead of the HUD
+// CHAS and ACS metrics. Values of 100 or more are rounded to the nearest 10 so a small
+// rebuild does not move a figure a brief quotes. Feeds no model here.
+let ESTIMATE_2026 = null;
+const ESTIMATE_2026_AS_OF = '2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates';
+function estimate2026Record(entry) {
+  if (!ESTIMATE_2026) {
+    try {
+      const doc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/estimate-2026.json'), 'utf8'));
+      ESTIMATE_2026 = { places: doc.places || {}, counties: doc.counties || {} };
+    } catch { ESTIMATE_2026 = { places: {}, counties: {} }; }
+  }
+  const geoid = String(entry && entry.geoid);
+  return entry.type === 'county' ? ESTIMATE_2026.counties[geoid] : ESTIMATE_2026.places[geoid];
+}
+function round10(v) {
+  const n = numberOrNull(v);
+  if (n == null) return null;
+  // Under 100, rounding to 10 would turn 4 renter households into 0.
+  return Math.abs(n) < 100 ? Math.round(n) : Math.round(n / 10) * 10;
+}
+function estimate2026Metrics(entry) {
+  const rec = estimate2026Record(entry);
+  const out = {};
+  const renter = rec && rec.renter;
+  const flags = (rec && rec.flags) || [];
+  const wide = Array.isArray(flags) && (flags.includes('renter_wide_range') || flags.includes('surveys_disagree_on_tenure'));
+  const series = {
+    estimate_2026_renter_households: renter && renter.households,
+    estimate_2026_renter_cost_burdened: renter && renter.cost_burdened_30pct,
+  };
+  for (const [base, triple] of Object.entries(series)) {
+    for (const [suffix, key] of [['', 'est'], ['_low', 'low'], ['_high', 'high']]) {
+      const value = triple ? round10(triple[key]) : null;
+      out[base + suffix] = {
+        value,
+        geography_level: entry.type === 'county' ? 'county' : 'place',
+        confidence: value == null ? 'missing' : (wide ? 'low' : 'medium'),
+        source_id: 'coho-estimate-2026',
+        as_of: ESTIMATE_2026_AS_OF,
+        measure_type: 'estimate',
+        label: '2026 estimate',
+        range: suffix ? '90% range' : null,
+        rounding: 'nearest 10 (whole number under 100)',
+        households_basis: rec ? rec.households_source || null : null,
+      };
+    }
+  }
+  return out;
+}
+
 function buildDigest(entry, rankingMeta, economicLayer, ownershipRecords, chasSources, amiGapSources) {
   const summary = loadSummary(entry.geoid);
   const denom = denominators(summary);
@@ -1065,6 +1119,7 @@ function buildDigest(entry, rankingMeta, economicLayer, ownershipRecords, chasSo
     as_of: rankingMeta.generatedAt,
     measure_type: 'derived',
   };
+  Object.assign(metrics, estimate2026Metrics(entry));
   return {
     schema: 'jurisdiction-metrics-digest/v1',
     generated_from: {
