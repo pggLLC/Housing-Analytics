@@ -2030,7 +2030,7 @@
       out.push(row('Households', [
         hhA && li(num(hhA.e) + moe(hhA, num), survey(hhA) + ', a sample', 'Census ACS, DP04', acsUrl('DP04')),
         t20 && t20.occupied && li(num(t20.occupied), '2020 Census, a full count (April 2020)', '2020 Census DHC, H4', H4),
-        est && est.households && li(num(est.households.est) + ' (likely ' + num(est.households.low) + '–' + num(est.households.high) + ')', 'State Demography Office, 2026 estimate', 'State Demography Office (V2025)', 'https://demography.dola.colorado.gov/assets/html/population.html'),
+        est && est.households && (function (h) { return li(num(est.households.est) + ' (likely ' + num(est.households.low) + '–' + num(est.households.high) + ')', h.what, h.src); })(est26Hh(est)),
         hud && li(num(hud), 'HUD, 2018–2022 (Census survey, reworked by HUD)', 'HUD CHAS 2018–2022', LINKS.chas)
       ], hhNote));
       // Renter share.
@@ -2491,7 +2491,7 @@
         end: function (r) { var x = r[2]; return num(x.cost_burdened_30pct) + ' of ' + num(x.total) + ' burdened'; },
         answer: lo && lo.pct_cost_burdened_30 != null ? Math.round(lo.pct_cost_burdened_30 * 100) + '% of renters at 30% AMI or less pay over 30% of income; ' + num(lo50) + ' renter households at or below 50% AMI do, the group tax credit rents at 60% AMI serve most directly.' : null,
         note: 'HUD publishes these four income tiers plus the group above 100% AMI; finer tiers are not in the source.' + (isCounty ? '' : cr.hudPlace ? ' These are HUD’s own figures for the town, the same place data the homes-short count above uses.' : ' This panel shares the town’s figures out from its census tracts by population, so they are estimates. HUD also publishes CHAS for places; the homes-short count above uses that.') + est26How(), est: est26Line(),
-        source: est26Rec() ? Pl.srcLine([[label, LINKS.chas], ['2026 estimate: State Demography Office households (V2025) with HUD’s burden rates', 'https://demography.dola.colorado.gov/assets/html/population.html']]) : Pl.srcLine(label, LINKS.chas) });
+        source: est26Rec() ? Pl.srcLine([[label, LINKS.chas], ['2026 estimate: ' + est26Hh(est26Rec()).label + ' with HUD’s burden rates', 'https://demography.dola.colorado.gov/assets/html/population.html']]) : Pl.srcLine(label, LINKS.chas) });
     }
     // The 2026 estimate (HA data/hna/estimate-2026.json): SDO households, the Census-led renter share, HUD's burden
     // rates. One line under HUD's count, with its likely range; it never replaces HUD's figures.
@@ -2522,7 +2522,17 @@
         ((r.flags || []).indexOf('surveys_disagree_on_tenure') > -1 ? ' The census and the surveys also disagree on how many households here rent.' : '');
       var src = String(sourceOf(x, ctx) || '').replace(x.note ? ' \u00b7 ' + x.note : '', '');
       return Pl.card(title, pct(x.value), detail,
-        [[src, sourceUrl(x, ctx)], ['State Demography Office households (V2025)', 'https://demography.dola.colorado.gov/assets/html/population.html'], ['HUD CHAS 2018–2022 burden rates', LINKS.chas]], null, at);
+        [[src, sourceUrl(x, ctx)], [est26Hh(r).label, 'https://demography.dola.colorado.gov/assets/html/population.html'], ['HUD CHAS 2018–2022 burden rates', LINKS.chas]], null, at);
+    }
+    // Where a 2026 estimate's households come from, read off the record's own method field (Codex P1 on HA #3151):
+    // a county reads the State Demography Office's forecast; a town is COHO's estimate grown from the office's July
+    // 2025 town figure; a place the office does not estimate is COHO's estimate grown from the Census survey, so it
+    // is no separate check on the survey and must not be labelled as the State's.
+    function est26Hh(r) {
+      var hs = String(r && r.households_source || ''), SDO = ['State Demography Office (V2025)', 'https://demography.dola.colorado.gov/assets/html/population.html'];
+      if (/^SDO households 2026/.test(hs)) return { what: 'State Demography Office, 2026 county forecast (the likely range is COHO’s)', src: [SDO], label: 'State Demography Office households (V2025)' };
+      if (/^SDO town/.test(hs)) return { what: 'COHO’s 2026 estimate: the State Demography Office’s July 2025 town estimate, grown with its county forecast', src: [SDO], label: 'State Demography Office town households (V2025), grown by COHO' };
+      return { what: 'COHO’s 2026 estimate: the Census survey figure grown with the State Demography Office’s county forecast, so it is not a separate check on the survey', src: [['Census ACS 2020–2024, DP04', acsUrl('DP04')], SDO], label: 'Census ACS 2020–2024 households, grown by COHO with State Demography Office county growth (V2025)' };
     }
     function est26How() {
       var r = est26Rec();
