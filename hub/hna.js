@@ -2612,7 +2612,9 @@
       var WORD = { met: 'Covered', town: 'The government supplies it', missing: 'Not built yet' };
       var j = pr && pr.j;
       return {
-        loading: !!o.loading || !pr || !st || st.kind === 'loading',
+        // The LEHD file still in flight (extraFile marks it null until it answers; a failure is cached as {}) keeps the
+        // payload waiting, so jobs by pay is not reported missing while it loads (Codex P2 on HA #3144).
+        loading: !!o.loading || !pr || !st || st.kind === 'loading' || extra[isCounty ? EXTRA.lehd(geoid) : EXTRA.lehdPlace] === null,
         data: {
           status: D.statusText ? D.statusText(st, short, o) : '',
           tooSmall: !!o.tooSmall,
