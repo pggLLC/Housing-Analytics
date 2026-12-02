@@ -2076,6 +2076,44 @@
 
     var t = {};
 
+    // The free report's basics on the free page (paul, 2 Dec 2026: "the site does not show all of the information that is
+    // in the free downloads"). The summary PDF and workbook (HA js/hna/hna-export.js: households, the existing stock, jobs
+    // and commuting, and the opening findings) give these to everyone, so the page shows them too, inside the More numbers
+    // fold under the first answer. Each figure names the source the files name. Duplicates of the member chapters' cards
+    // are kept on purpose (paul, 24 Nov: duplicates are fine where the figure matters to the page).
+    function basics() {
+      var hh = pv('DP02_0001E'), size = pv('DP02_0016E');
+      // Family households as the live page counts them (HA js/hna/hna-renderers.js statFamilyHh): married couples plus
+      // other family householders who do not live alone.
+      var a = pv('DP02_0002E'), mn = pv('DP02_0006E'), ma = pv('DP02_0008E'), fn = pv('DP02_0010E'), fa = pv('DP02_0012E');
+      var fam = a == null && mn == null && fn == null ? null : (a || 0) + Math.max(0, (mn || 0) - (ma || 0)) + Math.max(0, (fn || 0) - (fa || 0));
+      // Income to rent the median rent at 30% of income, as the report's opening finding works it.
+      var rent = v('gross_rent_median'), inc = v('median_hh_income'), rentNeed = rent != null ? Math.round(rent * 12 / 0.3) : null;
+      // Colorado's renter burden from the same margins file and the same Census period as this place's, or none.
+      var rel = extraFile(EXTRA.acsRel), hr = rel && rel.geos && rel.geos[geoid] && rel.geos[geoid].rent_burden_30plus,
+        co = rel && rel.geos && rel.geos['08'] && rel.geos['08'].rent_burden_30plus;
+      var same = hr && co && hr.e != null && co.e != null && hr.s === co.s && hr.y === co.y;
+      var period = function (x) { return x.s === 'acs1' ? x.y + ' 1-year' : (x.y - 4) + '\u2013' + x.y; };
+      var cards = [
+        hh == null ? '' : Pl.card('Households', num(hh), size != null ? size + ' people per household' : null, acs + ', DP02', acsUrl('DP02'), here),
+        fam == null ? '' : Pl.card('Family households', num(fam), 'Married couples, and householders living with relatives', acs + ', DP02', acsUrl('DP02'), here),
+        pv('DP02_0014E') == null ? '' : Pl.card('Households with children under 18', num(pv('DP02_0014E')), null, acs + ', DP02', acsUrl('DP02'), here),
+        pv('DP02_0015E') == null ? '' : Pl.card('Households with someone 65 or older', num(pv('DP02_0015E')), null, acs + ', DP02', acsUrl('DP02'), here),
+        pv('DP02_0072E') == null ? '' : Pl.card('Residents with a disability', num(pv('DP02_0072E')), 'Civilians outside institutions such as nursing homes', acs + ', DP02', acsUrl('DP02'), here),
+        mc('Single-family detached homes', 'pct_sf_detached', function (x) { return pct(x); }, 'Share of all homes'),
+        rentNeed == null ? '' : Pl.card('Income needed to rent the median rent', money(rentNeed), 'Keeps ' + money(rent) + ' a month at 30% of income.' +
+          (inc != null ? (rentNeed > inc ? ' The median household earns ' + money(rentNeed - inc) + ' less.' : ' The median household earns enough.') : ''), acs + ', DP04 and DP03', acsUrl('DP04'), here),
+        mc('Renters at or below 30% AMI paying over 30% of income', 'pct_burdened_lte30', function (x) { return pct(x, 0); }),
+        // Whole percents: this file sums DP04's two rounded shares (Colorado 52.8%), the report quotes Census's
+        // count-based rate (52.9%); both are 53%, so the page and the report never disagree on Colorado.
+        same ? Pl.card('Renters paying 30% or more: here and in Colorado', pct(hr.e, 0) + ' here', 'Colorado: ' + pct(co.e, 0) + ', the same Census survey, ' + period(co) + ', rounded.', 'Census ACS ' + period(co) + ', DP04', acsUrl('DP04'), null) : '',
+        mc('Workers commuting in', 'in_commuters', num),
+        mc('Local jobs held by in-commuters', 'commute_ratio', function (x) { return pct(x, 0); })
+      ].join('');
+      if (!cards) return '';
+      return '<h2 id="sec-basics" tabindex="-1">Households, homes and jobs</h2><p>The basics the free report and workbook carry, each with its source.</p>' +
+        '<div class="metrics">' + cards + '</div>' + payBands();
+    }
     t.overview = function () {
       // The live Executive Snapshot's eight figures: the four above, renter share, income to buy, rent burden and commute.
       var hm = m('median_home_value'), inc = v('median_hh_income'), need = hm ? buyIncome(hm.value) : null, OF = global.OwnershipFinance;
@@ -2086,7 +2124,7 @@
       var gapPart = place ? (Tf && Tf.fold && Pl.ladder && Pl.ladder(place) ? Tf.fold('Show the numbers: renters and homes in every income band', '', Pl.gapChart(place), { level: 3 }) : Pl.gapChart(place)) : '';
       // The snapshot and the county comparison share one fold under the answer (simplicity check, paul 1 Dec 2026);
       // every figure stays on the page and opens on tap, find-in-page and print.
-      var snapFold = function (html) { return Tf && Tf.fold ? Tf.fold('More numbers: people, rents, home values, and the county side by side', '', html, { id: 'more-numbers' }) : html; };
+      var snapFold = function (html) { return Tf && Tf.fold ? Tf.fold('More numbers: households, jobs, rents, home values, and the county side by side', '', html, { id: 'more-numbers' }) : html; };
       return gapPart + snapFold('<h2>Executive snapshot</h2><div class="metrics">' +
         Pl.card('Population', num(pv('DP05_0001E')), null, acs, acsUrl('DP05'), here) +
         mc('Median household income', 'median_hh_income', money) +
@@ -2095,7 +2133,7 @@
         mc('Renter-occupied homes', 'pct_renters', function (x) { return pct(x); }) +
         (need == null ? '' : Pl.card('Income needed to buy', money(need), gapNote, sourceOf(hm, ctx) + '; ' + (OF.MORTGAGE_RATE.rateAnnual * 100).toFixed(2) + '% rate, ' + OF.MORTGAGE_RATE.source, sourceUrl(hm, ctx), buyScope())) +
         Pl.card('Mean commute', commute == null ? null : Math.round(commute) + ' min', 'One way, for workers who live here', acs + ', S0801', acsUrl('S0801'), here) +
-        '</div>' + homeValueNote() + versusCounty()) + '<h2>Need at a glance: renters and owners</h2><div class="metrics">' +
+        '</div>' + basics() + homeValueNote() + versusCounty()) + '<h2>Need at a glance: renters and owners</h2><div class="metrics">' +
         // The digest's shortfall is never below 0: where homes priced for the group outnumber its renter households it
         // reads 0 (scripts/hna/build_ranking_index.py clamps a surplus), so the card names a shortfall, not a signed
         // difference, and says what 0 means (functionality audit F4, 19 Nov 2026).
