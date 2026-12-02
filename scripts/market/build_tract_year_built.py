@@ -38,7 +38,8 @@ def check(doc):
 
 def main():
     if '--check' in sys.argv:
-        check(json.load(open(OUT)))
+        with open(OUT, encoding='utf-8') as f:
+            check(json.load(f))
         print('acs_tract_year_built_co.json is well formed')
         return
     req = urllib.request.Request(URL, headers={'User-Agent': 'Mozilla/5.0 (data build)'})
