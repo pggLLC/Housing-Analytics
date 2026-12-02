@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-02T14:58:44.314286Z",
+  "generated": "2026-12-02T15:20:16.145246Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1016479
+      "bytes": 1016859
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -1230,6 +1230,11 @@
       "featureCount": 0,
       "placeholder": false,
       "bytes": 665001
+    },
+    "data/hna/assessor-sales.json": {
+      "featureCount": 16,
+      "placeholder": false,
+      "bytes": 101434
     },
     "data/hna/benchmarks.json": {
       "featureCount": 0,
