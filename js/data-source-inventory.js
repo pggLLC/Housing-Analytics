@@ -1307,7 +1307,7 @@
       provider: 'CHFA / Internal curation',
       url: 'https://www.chfainfo.com/rental-housing/housing-credit/qualified-allocation-plan',
       localFile: 'data/policy/policy-watch.json',
-      lastUpdated: '2026-11-10',
+      lastUpdated: '2026-12-02',
       updateFrequency: 'Manual, as checked',
       maxAgeDays: 90,
       geoUnit: 'Statewide',
