@@ -350,7 +350,12 @@
     return lead + lawLine(st.isCounty, hapLine());
   }
 
-  var api = { AS_OF: AS_OF, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo };
+  // The status lead as plain text, for the free summary's files.
+  function statusText(st, short, o) {
+    return statusHtml(st, short, o).replace(/<\/p>|<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  }
+
+  var api = { AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.LabHnaDola = api;
 })(typeof window !== 'undefined' ? window : this);

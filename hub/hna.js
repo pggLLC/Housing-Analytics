@@ -1380,6 +1380,17 @@
         '<a href="https://dlg.colorado.gov/news-article/final-housing-needs-assessment-methodology-and-displacement-risk-assessment-guidance" rel="noopener">DOLA final HNA method and displacement risk guidance</a>, December 2024. Read 4 November 2026.</p></section>',
         'Covers ' + n.yes + ' of the eight items the law lists and ' + n.part + ' in part; ' + n.no + ' are not here yet. Not a DOLA-approved assessment.');
     }
+    // The place's Prop 123 record on DOLA's list, shared by the chapter below and the free summary's one line.
+    function prop123Rec() {
+      var pj = extraFile(EXTRA.prop123);
+      if (!pj) return null;
+      var norm = function (x) { return String(x || '').toLowerCase().replace(/^(city and county of|city of|town of|county of)\s+/, '').replace(/ (county|city|town|cdp)$/, '').replace(/\s*\((city|town|cdp)\)$/, '').trim(); };
+      var unincorporated = !isCounty && /\bCDP\b/i.test(entry.label);
+      var me = isCounty ? norm(entry.label) : norm(placeShort);
+      var kind = isCounty || unincorporated ? 'county' : 'municipality';
+      var j = (pj.jurisdictions || []).filter(function (x) { return x.kind === kind && norm(x.name) === (unincorporated ? norm(countyName) : me); })[0] || null;
+      return { j: j, who: unincorporated ? countyName + ' (the county files for unincorporated areas)' : entry.label };
+    }
     function prop123() {
       var pj = extraFile(EXTRA.prop123), U = global.HNAUtils;
       if (!pj) return '';
@@ -2584,6 +2595,39 @@
     t.dola = function () {
       return global.LabHnaDola ? global.LabHnaDola.chapter(dolaInputs()) : '<p class="callout">The SB24-174 check did not load.</p>';
     };
+    // The free summary's SB24-174 basics (paul, 2 Dec 2026: "the very basics for meeting the legislative mandate should
+    // be free"), as plain figures for the report builder: DOLA's Tables 1 to 4, jobs by pay, the eight-item check and
+    // Prop 123 status. Read when a file is asked for; loading is true until the files they come from have arrived.
+    BASICS[geoid] = function () {
+      var D = global.LabHnaDola, o = dolaInputs(), pr = prop123Rec(), x = lehdRec();
+      if (!D) return { loading: false, data: null };
+      var short = String(entry.label || '').replace(/ \((city|town|CDP|city and county)\)$/i, '');
+      var st = D.status(o.geoid, o.laws, o.countyFips);
+      var cu = o.loading || o.tooSmall ? null : D.catchUp(o.profile, o.vac, o.chas);
+      var ku = o.loading || o.tooSmall ? null : D.keepUp(o.series, o.ownerShare, o.chas);
+      var ac = ku ? D.accessible(o.profile, ku) : null;
+      var base = Number(o.baseYear) || 2024;
+      var WORD = { met: 'Covered', town: 'The government supplies it', missing: 'Not built yet' };
+      var j = pr && pr.j;
+      return {
+        loading: !!o.loading || !pr || !st || st.kind === 'loading',
+        data: {
+          status: D.statusText ? D.statusText(st, short, o) : '',
+          tooSmall: !!o.tooSmall,
+          years: base + '\u2013' + (base + 10),
+          catchUp: cu, keepUp: ku, accessible: ac,
+          checklist: D.checklist({ catchUp: cu, keepUp: ku, accessible: ac, status: st }).map(function (r) {
+            // Policy responses and market limits are in member chapters (What to do, What households can afford).
+            var members = r[2] === 'met' && (r[4] === 'action' || r[4] === 'afford');
+            return { ref: r[0], item: r[1], state: members ? 'Covered in the member chapters' : WORD[r[2]] || r[2], what: r[3] };
+          }),
+          pay: x ? { year: x.year, town: !!x.town, rows: PAY.map(function (q) { return { label: q[0].replace(/^Over/, 'over'), jobs: x.L[q[1]] == null ? null : x.L[q[1]] }; }) } : null,
+          prop123: j ? pr.who + ': 2024\u20132026 commitment ' + j.status + (j.fast_track ? '; fast-track review adopted' : '; fast-track review not adopted yet') + (j.next_cycle ? '; 2027\u20132029 commitment filed ' + j.next_cycle.submitted : '; no 2027\u20132029 filing yet') + ' (DOLA commitment filings).'
+            : pr ? pr.who + ': no 2024\u20132026 commitment on DOLA\u2019s list.' : null,
+          sources: 'SB24-174 (C.R.S. 24-32-3702(1)(d)-(e), 24-32-3703); DOLA, Housing Needs Assessment Guide for Colorado Communities, December 2024 (Tables 1-4, pp. 42-52); HUD CHAS 2018-2022 income tiers; ACS DP04 and B25004; State Demography Office forecast' + (x ? '; LEHD LODES8 workplace jobs, ' + x.year : '') + '.'
+        }
+      };
+    };
 
     var name = entry.label;
     // The price-only lead never stands alone: HUD's affordable-and-available count goes beside it, so a zero
@@ -2780,6 +2824,9 @@
       var m = /<!--first-strip-->([\s\S]*?)<!--\/first-strip-->/.exec(html);
       return m ? { strip: '<div class="first-strip">' + m[1] + '</div>', body: html.replace(m[0], '') } : { strip: '', body: html };
     })(tab === 'summary' ? Brief.html(geoid, entry.label) : locked(tab) ? chapterCard(geoid, entry, current) : view(c, geoid, tab, entry, place));
+    // The free summary's SB24-174 basics come from the place view; a county's Summary and a member chapter's card do
+    // not draw it, so the report can draw it out of sight when a file is asked for (basicsFor).
+    VIEW_ARGS[geoid] = [c, entry, place];
     return global.LabTpl.head({
       kind: 'place', crumbs: global.LabTpl.trail('places', entry.label, [{ label: 'Find a place', href: '#/places' }]), title: entry.label,
       visual: locator(geoid, entry.label, fips, county, shared.data.counties),
@@ -2798,7 +2845,9 @@
 
   // Members only on the public site (paul, 25 Nov 2026, "do it": HNA option B): the place's Summary and Overview
   // stay free, with the free report; the chapters after them are for members. The member site shows them all.
-  var FREE_TABS = { summary: true, overview: true };
+  // The State check (SB24-174, DOLA's Tables 1 to 4) is free too (paul, 2 Dec 2026: "the very basics for meeting the
+  // legislative mandate should be free"); the free summary files carry the same basics.
+  var FREE_TABS = { summary: true, overview: true, dola: true };
   function locked(id) { return !FREE_TABS[id] && !!(Shell.memberOnly && Shell.memberOnly()); }
   function chapterCard(geoid, entry, current) {
     var first = String(geoid).length === 5 && global.LabPlaceBrief && global.LabPlaceBrief.forCounty(geoid) ? 'Summary' : 'Overview';
@@ -2908,10 +2957,23 @@
     'Neither holds the tables and text of the maps, HUD and CHFA rent and income limit tables, rent triangulation, second homes and short-term rentals, special needs housing, Proposition 123 compliance, PMA delineation, renter need by bedroom count, affordable ownership need, housing type feasibility, Colorado market conditions or the housing action plan checklist: read those on this page.';
   // On the public site the chapters are for members (paul, 2 Dec 2026, "Trim the free files"), so the two files are
   // the free summary: the builder is told so (__HNA_summaryEdition) and carries only what the Overview shows.
-  var REPORT_HOLDS_FREE = 'Both are the free summary: the snapshot figures and homes short by income, with their sources, as the Overview shows them. ' +
-    'The chapters, their charts and the full workbook are for members.';
+  var REPORT_HOLDS_FREE = 'Both are the free summary: the basics SB24-174 asks for, as figures and tables. That is households, the existing stock, need by income, DOLA\u2019s Tables 1 to 4, jobs by pay, commuting and the law\u2019s check, with their sources. ' +
+    'The chapters\u2019 detail and charts, the projections and scenarios, need by bedroom and building type, and the action plan are for members.';
   function reportFree() { return !!(Shell.memberOnly && Shell.memberOnly()); }
   var reportFrame = null, reportBusy = false;
+  // geoid -> function () { return { loading, data } }, set by the place view (the SB24-174 basics for the free summary).
+  var BASICS = {}, VIEW_ARGS = {};
+  async function basicsFor(g) {
+    var t0 = Date.now();
+    if (!BASICS[g] && VIEW_ARGS[g]) { try { view(VIEW_ARGS[g][0], g, 'overview', VIEW_ARGS[g][1], VIEW_ARGS[g][2]); } catch (e) { /* the file says the tables did not load */ } }
+    while (Date.now() - t0 < 30000) {
+      var f = BASICS[g], r = f ? f() : null;
+      if (r && !r.loading) return r.data;
+      await wait(300);
+    }
+    var last = BASICS[g] ? BASICS[g]() : null;
+    return last ? last.data : null;
+  }
   // auto=1 makes the HNA page open this place even when the browser has another place saved (js/hna/hna-controller.js
   // gives a saved place priority over geoid otherwise; Codex P1 on HA #2875).
   function oldHnaUrl(geoid) { return Pl.LIVE + 'housing-needs-assessment.html?geoid=' + encodeURIComponent(geoid) + '&auto=1&classic=1'; }
@@ -2979,6 +3041,7 @@
       if (!shown || String(shown.geoid) !== String(g)) { reportStatus(g, 'The ' + spec.what + ' could not be built: the assessment opened ' + ((shown && shown.label) || 'another place') + ', not ' + label + '. Nothing was saved.'); return; }
       // Set on every call, so the frame never keeps an earlier answer.
       w.__HNA_summaryEdition = reportFree();
+      w.__HNA_summaryBasics = w.__HNA_summaryEdition ? await basicsFor(g) : null;
       await w[spec.fn]();
       var toast = w.document.getElementById('hna-export-toast');
       var said = toast ? String(toast.textContent || '').trim() : '';
