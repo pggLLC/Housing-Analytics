@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-02T03:43:17.252Z",
+    "generated_at": "2026-12-02T03:44:27.057Z",
     "root": "data/",
     "file_count": 2010,
     "total_size_bytes": 246190203,
@@ -22619,7 +22619,7 @@
       "path": "hna/place-od-flows.json",
       "kind": "json",
       "size_bytes": 82572,
-      "mtime": "2026-11-09T13:08:55.598Z",
+      "mtime": "2026-12-02T03:44:22.150Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -38442,7 +38442,7 @@
       "path": "market/lodes_tract_od_co.json",
       "kind": "json",
       "size_bytes": 14769927,
-      "mtime": "2026-11-09T13:09:07.882Z",
+      "mtime": "2026-12-02T03:44:22.184Z",
       "shape": "object",
       "keys": [
         "meta",
