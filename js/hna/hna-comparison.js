@@ -614,7 +614,7 @@
     // county's tier burden rates verbatim, so any two places in the
     // same county (Fruita and Clifton, both Mesa 08077) showed
     // identical 70.4 / 76.9 / 44.9 even though their real renter mixes
-    // differ. Fix: prefer place-CHAS (TIGER-apportioned, PR #803) when
+    // differ. Fix: prefer place-CHAS (HUD's place file since #3110; tract split only where HUD has no row) when
     // available; flag county-fallback explicitly.
     var burdenA = _deriveBurdenTiersForEntry(entryA);
     var burdenB = _deriveBurdenTiersForEntry(entryB);
@@ -681,13 +681,13 @@
    * Small pill rendering the data source for a CHAS column.
    * Mirrors the three-state machine on the single-jurisdiction HNA
    * page's chasProvenanceBadge:
-   *   'place'  → green "Place" (TIGER 2024 place-level apportionment)
+   *   'place'  → green "Place" (HUD CHAS place file)
    *   'county' → amber "County" (parent county fallback)
    *   'none'   → muted "—" (no CHAS data)
    */
   function _chasSourcePill(source) {
     var cfg = {
-      place:  { text: 'Place',  bg: 'rgba(4,120,87,.12)',   border: 'rgba(4,120,87,.45)',   color: 'var(--good,#047857)', title: 'TIGER 2024 place-level CHAS (apportioned from tract-level HUD CHAS 2018-2022).' },
+      place:  { text: 'Place',  bg: 'rgba(4,120,87,.12)',   border: 'rgba(4,120,87,.45)',   color: 'var(--good,#047857)', title: 'HUD CHAS 2018-2022 place file: HUD’s own figures for this place (split from tracts only where HUD publishes no place row).' },
       county: { text: 'County', bg: 'rgba(217,119,6,.12)',  border: 'rgba(217,119,6,.45)',  color: 'var(--warn,#d97706)', title: 'Containing-county CHAS used as fallback — no place-level coverage for this geography.' },
       none:   { text: '—',      bg: 'transparent',          border: 'transparent',          color: 'var(--muted,#6b7280)', title: 'No CHAS data available for this geography.' },
     };
@@ -700,7 +700,7 @@
 
   /**
    * Compute per-place renter cost-burden rates by AMI tier from the
-   * TIGER-apportioned place-CHAS dataset (data/hna/place-chas.json).
+   * place-CHAS dataset (data/hna/place-chas.json: HUD's place file, tract split only where HUD has no row).
    * Falls back to the entry's county-derived metrics when no place
    * blob exists, so the section keeps working for the 31 places not
    * in the TIGER spatial join.
@@ -863,14 +863,14 @@
     // can see which side's number is fresher.
     var ownerSrcLabel = function (s) {
       if (s === 'acs')         return 'ACS 2020–2024 DP04 SMOCAPI';
-      if (s === 'place_chas')  return 'HUD CHAS 2018–2022 (place-level, TIGER-apportioned)';
+      if (s === 'place_chas')  return 'HUD CHAS 2018–2022 (place file)';
       if (s === 'county_chas') return 'HUD CHAS 2018–2022 (containing county)';
       return 'unavailable';
     };
     var ownerSrcPill = function (s) {
       var cfg = {
-        acs:         { text: 'ACS 2019–23', bg: 'rgba(4,120,87,.12)',   border: 'rgba(4,120,87,.45)',   color: 'var(--good,#047857)', title: 'ACS 2020-2024 DP04 SMOCAPI (Selected Monthly Owner Costs as % of household income).' },
-        place_chas:  { text: 'CHAS 2018–22 · Place',  bg: 'rgba(217,119,6,.12)',  border: 'rgba(217,119,6,.45)',  color: 'var(--warn,#d97706)', title: 'HUD CHAS 2018-2022 place-level TIGER-apportioned (fallback when ACS SMOCAPI is small-N suppressed).' },
+        acs:         { text: 'ACS 2020–24', bg: 'rgba(4,120,87,.12)',   border: 'rgba(4,120,87,.45)',   color: 'var(--good,#047857)', title: 'ACS 2020-2024 DP04 SMOCAPI (Selected Monthly Owner Costs as % of household income).' },
+        place_chas:  { text: 'CHAS 2018–22 · Place',  bg: 'rgba(217,119,6,.12)',  border: 'rgba(217,119,6,.45)',  color: 'var(--warn,#d97706)', title: 'HUD CHAS 2018-2022 place file (fallback when ACS SMOCAPI is small-N suppressed).' },
         county_chas: { text: 'CHAS 2018–22 · County', bg: 'rgba(217,119,6,.12)',  border: 'rgba(217,119,6,.45)',  color: 'var(--warn,#d97706)', title: 'HUD CHAS 2018-2022 containing-county aggregate (fallback when ACS SMOCAPI is suppressed and no place-CHAS coverage).' },
         none:        { text: '—', bg: 'transparent', border: 'transparent', color: 'var(--muted,#6b7280)', title: 'No owner cost-burden data available.' },
       };
