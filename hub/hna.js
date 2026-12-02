@@ -2013,7 +2013,9 @@
       var moe = function (x, f) { return x.m != null ? ' (±' + f(x.m) + ')' : ''; };
       var li = function (val, what, src, url) { return '<li><strong>' + esc(val) + '</strong> ' + esc(what) + (src ? ' <small>(' + Pl.srcLine(src, url) + ')</small>' : '') + '</li>'; };
       var row = function (title, items, note) { items = items.filter(Boolean); return items.length ? '<h3>' + esc(title) + '</h3><ul>' + items.join('') + '</ul>' + (note ? '<p class="note">' + esc(note) + '</p>' : '') : ''; };
-      var apart = function (a, b) { return Math.round(Math.abs(a - b) / Math.min(a, b) * 100); };
+      // How far a reading sits from the reference (the 2020 full count), as a share of the reference, so "N% above"
+      // and "N% below" mean the same thing either way.
+      var apart = function (a, ref) { return Math.round(Math.abs(a - ref) / ref * 100); };
       var out = [];
       // Households: the survey, the full count, the State's estimate, HUD.
       var own = ar && ar.DP04_0046E, rent = ar && ar.DP04_0047E;
