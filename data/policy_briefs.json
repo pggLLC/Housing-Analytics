@@ -1,22 +1,22 @@
 {
   "meta": {
-    "generated": "2026-12-01T21:41:19Z",
+    "generated": "2026-12-02T00:25:09Z",
     "brief_count": 10,
-    "source_alerts": 5180,
+    "source_alerts": 5216,
     "methodology": "Policy briefs generated using GPT-4o-mini (LLM-assisted mode)."
   },
   "briefs": [
     {
-      "title": "Addressing Colorado's Housing and Workforce Challenges Amidst Broader Social Issues",
+      "title": "Addressing Colorado's Housing Crisis Amid Broader Societal Challenges",
       "policy_topic": "General",
-      "summary": "Recent developments in Colorado highlight critical issues in housing, workforce, and social services. A significant settlement for local apartment buildings underscores ongoing housing challenges, while a federal grant aims to enhance job pipelines at community colleges. Additionally, a staffing crisis in the prison system raises concerns about public safety and employee welfare.",
-      "implications": "Policymakers must prioritize affordable housing initiatives to ensure equitable access for all residents, particularly in light of the recent settlement. Strengthening partnerships between community colleges and local industries can help address workforce shortages and improve job readiness. Furthermore, addressing the staffing crisis in prisons should be a key focus to enhance safety and operational efficiency within the correctional system.",
+      "summary": "Recent developments in Colorado highlight a multifaceted crisis, particularly in housing and workforce stability. A significant settlement for local apartment buildings and a new workforce housing initiative in Aspen reflect urgent needs for affordable housing solutions. Concurrently, issues such as prison staffing shortages and federal grants for community colleges underscore the interconnectedness of housing, employment, and community well-being.",
+      "implications": "Policymakers must prioritize affordable housing initiatives to ensure that vulnerable populations are not left behind, particularly in high-demand areas like Aspen. Additionally, leveraging federal grants to enhance job training programs can create a more robust workforce, addressing both housing and employment challenges. Collaborative efforts between local governments, developers, and community organizations are essential to create sustainable housing solutions that meet the needs of all residents.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
-        "Denverite",
         "Denver Gazette",
+        "Colorado Politics",
         "Colorado Springs Gazette",
-        "SummitDaily.com",
+        "Denverite",
         "aboutboulder.com"
       ],
       "articles": [
@@ -2231,25 +2231,25 @@
       ],
       "alert_count": 368,
       "regions": [
-        "Statewide",
-        "Denver",
+        "Colorado Springs",
         "Boulder",
-        "Colorado Springs"
+        "Denver",
+        "Statewide"
       ],
-      "generated": "2026-12-01T21:33:13Z"
+      "generated": "2026-12-02T00:22:39Z"
     },
     {
-      "title": "Unlocking Affordable Housing in Colorado: Strategies and Challenges Ahead",
+      "title": "Strategies for Enhancing Affordable Housing in Colorado: Opportunities and Challenges",
       "policy_topic": "Affordable Housing",
-      "summary": "Recent discussions in Colorado highlight innovative strategies to enhance affordable housing, such as building multiple homes on single lots in Denver and the completion of dedicated housing projects for teachers in Colorado Springs. However, concerns over federal banking rule changes and legal challenges against HUD's immigrant housing regulations pose significant hurdles to progress. Local governments are also exploring various measures, including a review of Boulder\u2019s affordable housing laws, to address the pressing need for affordable options.",
-      "implications": "To effectively tackle the affordable housing crisis, Colorado policymakers should consider adopting flexible zoning regulations that allow for increased density, such as the proposed two to four homes per lot. Additionally, stakeholders must engage with federal agencies to navigate the implications of banking rule changes and advocate for inclusive housing policies that support mixed-status families. Finally, local governments should prioritize funding and support for projects like Wendy's Village to ensure that affordable housing developments are not only initiated but also completed successfully.",
+      "summary": "Recent discussions in Colorado highlight various strategies to address the affordable housing crisis, including innovative zoning changes in Denver and the completion of new affordable housing projects in Colorado Springs. However, concerns over federal banking rule changes and the implications of HUD's immigrant housing rule add complexity to the landscape. Local governments are actively exploring solutions, but the path forward remains fraught with challenges.",
+      "implications": "Policymakers should consider implementing flexible zoning regulations that allow for increased density, such as building multiple homes on single lots, to maximize housing availability. Additionally, advocacy for maintaining and enhancing federal funding mechanisms, like the LIHTC Express Lane, is crucial for expediting affordable housing projects. Local governments must also engage in dialogue to address the potential impacts of federal regulations on mixed-status families to ensure equitable access to housing.",
       "related_data": "data/market/hud_lihtc_co.geojson",
       "sources": [
-        "AP News",
-        "Colorado Springs Gazette",
+        "IslanderNews.com",
         "KDVR",
-        "KGNU",
-        "The National Law Review"
+        "Wisevoter",
+        "Colorado Springs Gazette",
+        "AP News"
       ],
       "articles": [
         {
@@ -2832,25 +2832,25 @@
       "alert_count": 96,
       "regions": [
         "Boulder",
-        "Statewide",
-        "Colorado Springs",
         "Denver",
-        "Colorado"
+        "Statewide",
+        "Colorado",
+        "Colorado Springs"
       ],
-      "generated": "2026-12-01T21:33:16Z"
+      "generated": "2026-12-02T00:22:43Z"
     },
     {
-      "title": "Colorado Housing Market Faces Significant Challenges Amid Rising Mortgage Rates and Cooling Demand",
+      "title": "Navigating Colorado's Cooling Housing Market Amid High Mortgage Rates",
       "policy_topic": "Housing Market",
-      "summary": "Recent reports indicate a notable decline in home sales across Colorado, with a 19% drop in October attributed to high mortgage rates that have sidelined both buyers and sellers. The Pikes Peak region and ski towns are particularly affected, facing stagnant sales and a hope for improved conditions with favorable weather. The overall housing market is showing signs of cooling, with flat median prices and a growing divide in demand across different areas.",
-      "implications": "Policymakers should consider implementing measures to support first-time homebuyers, such as down payment assistance programs or temporary mortgage rate subsidies, to stimulate demand. Additionally, local governments may need to explore zoning reforms to increase housing supply and affordability, particularly in high-demand areas. Engaging with real estate stakeholders to develop strategies that address the unique challenges faced by ski towns and regions with declining sales will be crucial for revitalizing these markets.",
+      "summary": "Recent reports indicate a significant slowdown in Colorado's housing market, with home sales dropping by 19% in October and many buyers sidelined due to elevated mortgage rates. The divide in demand is particularly evident in Colorado Springs, while ski towns face declining sales, hoping for a rebound with favorable weather conditions. Overall, the market is experiencing a cooling trend, with flat home prices and varying demand across regions.",
+      "implications": "Policymakers should consider implementing measures to support first-time homebuyers, such as down payment assistance programs or temporary mortgage rate subsidies, to stimulate demand. Additionally, local governments could explore zoning reforms to increase housing supply, particularly in high-demand areas like Colorado Springs and ski towns. Engaging with real estate stakeholders to develop strategies for attracting buyers during this challenging period will be crucial for market recovery.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
-        "Colorado Public Radio",
-        "AspenTimes.com",
-        "Colorado Springs Gazette",
+        "Post Independent",
         "Builder Magazine",
-        "Post Independent"
+        "SteamboatToday.com",
+        "Colorado Springs Gazette",
+        "Reuters"
       ],
       "articles": [
         {
@@ -3054,23 +3054,23 @@
       ],
       "alert_count": 33,
       "regions": [
-        "Statewide",
         "Colorado Springs",
-        "Colorado"
+        "Colorado",
+        "Statewide"
       ],
-      "generated": "2026-12-01T21:33:20Z"
+      "generated": "2026-12-02T00:22:46Z"
     },
     {
-      "title": "Navigating Colorado's Evolving Rental Landscape: Challenges and Opportunities",
+      "title": "Navigating Colorado's Evolving Rental Landscape: Challenges and Opportunities for Tenants and Policymakers",
       "policy_topic": "Rent & Tenants",
-      "summary": "Recent developments in Colorado's rental market highlight a growing focus on regulation and support for tenants. Initiatives such as rental registration task forces and measures to address short-term rentals indicate a shift towards more structured oversight, while programs aimed at converting affordable rentals into pathways for homeownership offer innovative solutions for families. However, ongoing legal disputes and disagreements among local governments underscore the complexities of managing rental policies effectively.",
-      "implications": "Policymakers should prioritize the establishment of clear regulations for short-term rentals to balance community needs with economic opportunities. Additionally, expanding support programs for affordable housing and pathways to homeownership can help mitigate the housing crisis. Collaboration among local governments, stakeholders, and community organizations is essential to create a cohesive strategy that addresses both tenant protections and landlord rights.",
+      "summary": "Recent developments in Colorado's rental market highlight the ongoing challenges faced by tenants, including rising rents and the regulation of short-term rentals. Initiatives such as rental registration task forces and programs aimed at transforming affordable rent into pathways for homeownership indicate a growing recognition of the need for comprehensive housing policies. As local governments grapple with these issues, the implications for tenant protections and housing stability are significant.",
+      "implications": "Policymakers should prioritize the establishment of clear regulations for short-term rentals to balance community needs and housing availability. Additionally, expanding programs that facilitate affordable rental options and pathways to homeownership can help mitigate the housing crisis. Engaging stakeholders, including tenants and landlords, in the development of these policies will be crucial for ensuring their effectiveness and sustainability.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
-        "AspenTimes.com",
-        "Post Independent",
-        "Westword",
         "The Journal",
+        "Post Independent",
+        "Colorado Politics",
+        "The Denver Post",
         "CBS News"
       ],
       "articles": [
@@ -3209,24 +3209,24 @@
       ],
       "alert_count": 22,
       "regions": [
-        "Statewide",
+        "Colorado",
         "Denver",
-        "Colorado"
+        "Statewide"
       ],
-      "generated": "2026-12-01T21:33:22Z"
+      "generated": "2026-12-02T00:22:48Z"
     },
     {
-      "title": "Addressing the Growing Homelessness Crisis in Colorado: Urgent Policy Reforms Needed",
+      "title": "Addressing the Growing Homelessness Crisis in Colorado: Urgent Policy Recommendations Needed",
       "policy_topic": "Homelessness",
-      "summary": "Recent developments in Colorado highlight a critical homelessness crisis, with Denver's shelters nearing full capacity and the closure of key facilities like the Stone Creek Homeless Shelter. Additionally, protests from service workers reveal systemic issues within the support infrastructure, including inadequate living conditions and low wages. Local initiatives, such as the Fruita Hope Initiative, aim to foster collaboration among service providers, but challenges persist in transitioning individuals from shelters to stable housing.",
-      "implications": "To effectively address homelessness in Colorado, policymakers must prioritize the expansion of shelter capacity and improve conditions within existing facilities. Increased funding for service providers and a focus on long-term housing solutions are essential to facilitate successful transitions for homeless individuals. Engaging the community in public feedback sessions can also help tailor solutions that meet the specific needs of local populations.",
+      "summary": "Recent developments in Colorado highlight a critical homelessness crisis, with shelters at full capacity and closures of key facilities like the Stone Creek Homeless Shelter. Local organizations are rallying to provide support, yet systemic issues such as inadequate funding, poor living conditions in shelters, and the need for dignified solutions remain prevalent. The situation calls for immediate policy interventions to enhance support systems and ensure sustainable housing solutions for the homeless population.",
+      "implications": "Policymakers should prioritize increasing funding for homeless services and shelters, ensuring they meet health and safety standards. Additionally, implementing a comprehensive strategy that includes affordable housing initiatives and support for mental health and job training programs is essential. Engaging community stakeholders in the decision-making process will foster collaborative solutions and enhance the effectiveness of homelessness interventions.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
+        "Denver7",
+        "Wisevoter",
         "FOX21 News Colorado",
-        "KJCT",
-        "The Times of India",
-        "Westword",
-        "The New York Times"
+        "The Grand Junction Daily Sentinel",
+        "9NEWS"
       ],
       "articles": [
         {
@@ -3334,25 +3334,25 @@
       ],
       "alert_count": 17,
       "regions": [
-        "Statewide",
         "Grand Junction",
         "Denver",
-        "Colorado Springs",
-        "Colorado"
+        "Statewide",
+        "Colorado",
+        "Colorado Springs"
       ],
-      "generated": "2026-12-01T21:33:25Z"
+      "generated": "2026-12-02T00:22:52Z"
     },
     {
-      "title": "Colorado's Housing Development Landscape: Challenges and Progress Amidst Regulatory Changes",
+      "title": "Colorado's Housing Development Landscape: Challenges and Opportunities Ahead",
       "policy_topic": "Construction & Permitting",
-      "summary": "Recent developments in Colorado's housing sector highlight significant progress towards meeting housing goals, particularly in Colorado Springs, supported by state funding. However, the overall trend shows a concerning decline in single-family building permits, down nearly 43% since 2021, indicating potential barriers to housing supply. Additionally, rising water fees are influencing housing development decisions across the state.",
-      "implications": "To address the decline in single-family permits, policymakers should evaluate and potentially reform regulatory barriers that hinder housing development. Increased collaboration between state and local governments is essential to streamline permitting processes and manage water fee impacts effectively. Furthermore, continued investment in affordable housing initiatives is crucial to ensure that developments meet the needs of Colorado's growing population.",
+      "summary": "Recent developments in Colorado's housing sector highlight significant progress and ongoing challenges. While Colorado Springs has achieved major housing goals with state funding, the overall trend shows a sharp decline in single-family building permits, down nearly 43% since 2021. Additionally, rising water fees are influencing housing development decisions across the state.",
+      "implications": "To address the decline in single-family permits, policymakers should explore incentives for builders and streamline the permitting process to encourage new construction. Furthermore, a comprehensive review of water fee structures is necessary to ensure they do not disproportionately hinder affordable housing projects. Collaborative efforts between state and local governments, alongside community engagement, will be essential to sustain momentum in housing development.",
       "related_data": "data/market/hud_lihtc_co.geojson",
       "sources": [
-        "Colorado Public Radio",
-        "Construction Owners",
-        "Denver Gazette",
+        "The Telluride Times",
         "Colorado Office of Economic Development and International Trade (.gov)",
+        "Denver Gazette",
+        "Post Independent",
         "KKTV"
       ],
       "articles": [
@@ -3443,25 +3443,25 @@
       ],
       "alert_count": 14,
       "regions": [
-        "Denver",
-        "Statewide",
         "Colorado Springs",
-        "Colorado"
+        "Colorado",
+        "Denver",
+        "Statewide"
       ],
-      "generated": "2026-12-01T21:33:28Z"
+      "generated": "2026-12-02T00:22:54Z"
     },
     {
-      "title": "Navigating Zoning Challenges: Colorado's Evolving Landscape for Housing Density and Land Use",
+      "title": "Navigating Zoning Challenges: Colorado's Response to Housing Density and Land Use Issues",
       "policy_topic": "Zoning & Land Use",
-      "summary": "Recent developments in Colorado highlight the ongoing tension between local zoning regulations and the need for increased housing density. Cities like Littleton and Arvada are grappling with the implications of anti-density measures and legal challenges, while Garfield County moves forward with rezoning efforts to accommodate new housing. The push for manufactured housing also faces hurdles due to local zoning restrictions, indicating a critical need for policy reform.",
-      "implications": "Local governments should prioritize updating zoning codes to facilitate the development of accessory dwelling units (ADUs) and manufactured housing to meet growing demand. Collaboration among municipalities is essential to address legal challenges and streamline land use processes. Policymakers should consider incentives for density increases to balance community concerns with the urgent need for affordable housing solutions.",
+      "summary": "Recent developments in Colorado highlight the ongoing struggle between local zoning regulations and the pressing need for increased housing density. Littleton's consideration of accessory dwelling units (ADUs) and Garfield County's approval of new residential zoning reflect a growing recognition of the housing crisis, while other municipalities like Denver are grappling with the complexities of upzoning initiatives. The tension between local governance and state-level housing demands underscores the need for cohesive policy solutions.",
+      "implications": "Local governments should prioritize the adoption of flexible zoning policies that facilitate the development of diverse housing options, including ADUs and manufactured housing, to meet community needs. Collaboration between municipalities and state agencies is essential to streamline zoning processes and address legal challenges effectively. Policymakers should consider incentivizing density through grants or technical assistance to encourage local jurisdictions to embrace innovative land use strategies.",
       "related_data": "data/policy/prop123_jurisdictions.json",
       "sources": [
-        "Denverite",
-        "AspenTimes.com",
+        "PostIndependent.com",
+        "KRDO",
         "Colorado Springs Gazette",
-        "Jefferson County",
-        "Arvada Press"
+        "Arvada Press",
+        "The Korea Daily"
       ],
       "articles": [
         {
@@ -3521,12 +3521,12 @@
       ],
       "alert_count": 9,
       "regions": [
-        "Statewide",
         "Colorado Springs",
+        "Colorado",
         "Denver",
-        "Colorado"
+        "Statewide"
       ],
-      "generated": "2026-12-01T21:33:32Z"
+      "generated": "2026-12-02T00:22:58Z"
     },
     {
       "title": "Affordable Housing Tool Evaluations \u2014 December 2026",
@@ -3575,13 +3575,13 @@
       "regions": [
         "National tool evaluation"
       ],
-      "generated": "2026-12-01T21:33:32Z"
+      "generated": "2026-12-02T00:22:58Z"
     },
     {
-      "title": "Advancing Affordable Housing Initiatives in Colorado: Proposition 123 Implementation",
+      "title": "Advancements in Affordable Housing Initiatives Under Proposition 123 in Colorado",
       "policy_topic": "Housing Policy",
-      "summary": "Recent developments in Colorado highlight the ongoing efforts to address housing shortages through Proposition 123, which aims to facilitate the construction of affordable housing units. The opening of a 76-unit housing project in Fort Collins and the Salida City Council's initiative to secure housing credits from Buena Vista demonstrate local governments' commitment to meeting housing needs. These actions reflect a growing recognition of the importance of collaborative efforts in tackling the housing crisis across the state.",
-      "implications": "To enhance the effectiveness of Proposition 123, local governments should prioritize partnerships with neighboring municipalities to share resources and housing credits. Additionally, stakeholders must advocate for increased state funding and incentives to support the development of affordable housing projects. Continuous monitoring and evaluation of these initiatives will be essential to ensure they meet the evolving needs of Colorado's communities.",
+      "summary": "Recent developments in Colorado's housing policy highlight the opening of a 76-unit housing project in Fort Collins and the Salida City Council's efforts to secure housing credits from Buena Vista to fulfill commitments under Proposition 123. These initiatives aim to address the growing demand for affordable housing in the region, reflecting a proactive approach to tackling housing shortages.",
+      "implications": "Local governments should prioritize collaboration and resource-sharing to maximize the impact of Proposition 123, ensuring that housing projects meet community needs. Additionally, stakeholders must monitor the effectiveness of these initiatives and advocate for sustained funding and policy support to expand affordable housing options across Colorado.",
       "related_data": "data/policy/prop123_jurisdictions.json",
       "sources": [
         "Ark Valley Voice",
@@ -3606,13 +3606,13 @@
         "Fort Collins",
         "Colorado"
       ],
-      "generated": "2026-12-01T21:33:37Z"
+      "generated": "2026-12-02T00:23:00Z"
     },
     {
       "title": "Federal Funding Boosts Infrastructure and Environmental Safety in Colorado",
       "policy_topic": "Infrastructure & Funding",
-      "summary": "Recent federal funding allocations in Colorado have provided significant financial support for infrastructure improvements and environmental safety. La Junta has received nearly $30 million to address the contamination of wastewater with 'forever chemicals,' while Colorado City has secured $10 million for various infrastructure projects. These investments highlight the federal government's commitment to enhancing public health and community resilience.",
-      "implications": "Local governments should prioritize the effective allocation of these funds to maximize public health benefits and infrastructure development. Stakeholders must collaborate to ensure that projects addressing environmental contaminants are integrated with broader infrastructure initiatives. Additionally, ongoing monitoring and evaluation of funded projects will be essential to assess their impact and inform future funding requests.",
+      "summary": "Recent federal funding allocations have provided Colorado with significant financial resources to enhance infrastructure and address environmental concerns. La Junta has secured nearly $30 million to filter 'forever chemicals' from wastewater, while Colorado City has received $10 million for various infrastructure improvements. These investments are crucial for promoting public health and supporting sustainable development in the region.",
+      "implications": "Local governments should prioritize the effective allocation of these funds to maximize public health benefits and infrastructure resilience. Stakeholders must collaborate to ensure that the implementation of wastewater treatment technologies is efficient and meets environmental standards. Additionally, ongoing monitoring and evaluation of funded projects will be essential to assess their impact and inform future funding requests.",
       "related_data": "data/policy/funding-watch-sources.json",
       "sources": [
         "Colorado Public Radio",
@@ -3636,7 +3636,7 @@
       "regions": [
         "Statewide"
       ],
-      "generated": "2026-12-01T21:33:40Z"
+      "generated": "2026-12-02T00:23:02Z"
     }
   ],
   "stories": [
@@ -3698,6 +3698,26 @@
         }
       },
       "ai": "Colorado is investing $10.9M to hire more correctional officers at six Ca\u00f1on City prisons, where employees say the effort is starting to make a difference."
+    },
+    {
+      "title": "NYC Approves Bonds to Raze and Rebuild Chelsea Public Housing",
+      "source": "Bloomberg.com",
+      "sourcing": "checked",
+      "source_domain": "bloomberg.com",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVFV3dTc5cnFFbVRUa2FaNHEzTl9kS1loUzlpaGFfb090UGl3X3lhUlY4M1gzUkwwbFZvWFhKRTBVQjBOZGI3SWJweTJCSWxsOGp2MVpPdXBIbU9RdmZaMWlvczFjelZpN29rQ3haejdOYlgxSk02T0xrVDNuc3d1MkdJcEVEeHV1Tnh4MXVhU2YyeDdBZ2dxaFJ2YkVHb1pKQlJ6Q183Q2FpVGpqbXVTY0Z3?oc=5",
+      "date": "2026-12-01",
+      "scope": "national",
+      "programs": [],
+      "places": [],
+      "regions": [],
+      "also": [],
+      "summary": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-01",
+        "sure": true
+      }
     },
     {
       "title": "HBGI Q3 2026: Single-Family Construction Remains Weak While Multifamily Expands",
@@ -3854,8 +3874,9 @@
       "summary": {
         "text": "",
         "link": "",
-        "basis": "unavailable",
-        "checked": "2026-12-01"
+        "basis": "not found",
+        "checked": "2026-12-01",
+        "sure": true
       }
     },
     {
@@ -4760,6 +4781,11 @@
       "places": [],
       "regions": [],
       "also": [
+        {
+          "source": "Bloomberg",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdHV2SEFLOXB1ZmVSS0R5NnVlczB3Z0d3ZzMwanE2Q2FDOWtoSzB1c3k3OXBuTHlWTmgzRnhKTmZBTDhCRVNRdW1FQVlnS28yWXFEcWZGUHBDNTBkeF96U3ZSSm5SaE0teUd0Uk1FckV5TzNTb3l2V2MyaWpNQXMzaWx0S3pQbG1TNlJsVEJycmlRZVlzOHZXQUJHc3N3WkUzbGNkZEpPMnpJYTFVbUpoWDYtSQ?oc=5",
+          "date": "2026-11-25"
+        },
         {
           "source": "WSJ",
           "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOMEZ4cm9ySkN1N25Gdk5LWlo0aS1zTGZmUlFiREFDRmtUTVJTSS1MOEdjM01sekJmNVA2MVNfT1VaT0hwOXlpUnluTllMZG5NUlFXa25GeERuMmtKOF81VkxwdURzNFZ6bGtDU2c0eWREU29pOVhuS2lzc0RoTlRuX3FZcw?oc=5",
@@ -15706,15 +15732,15 @@
     }
   ],
   "stories_meta": {
-    "generated": "2026-12-01T21:41:19Z",
-    "source_alerts": 5175,
-    "out_of_scope": 4450,
-    "merged_duplicates": 74,
+    "generated": "2026-12-02T00:25:09Z",
+    "source_alerts": 5211,
+    "out_of_scope": 4484,
+    "merged_duplicates": 75,
     "blocked_outlets": 1,
     "method": "One story per headline, newest first. Other-state news is left out. Places are matched against the 546 geographies in data/hna/geo-config.json; regions follow the county map in scripts/hna/build_ranking_index.py. Each publisher is looked up in data/alerts/outlet-register.json: checked outlets carry no tag, others are tagged \"Unverified outlet\" or \"Weak sourcing\", and documented imposter sites are left out."
   },
   "today": {
-    "as_of": "2026-12-01T14:33:42-0700",
+    "as_of": "2026-12-01T17:23:05-0700",
     "date": "2026-12-01",
     "since": "2026-11-30",
     "counts": {
@@ -15806,7 +15832,7 @@
     }
   },
   "agency": {
-    "checked": "2026-12-01T21:33:42Z",
+    "checked": "2026-12-02T00:23:05Z",
     "sources": [
       {
         "id": "chfa-news",
@@ -15989,7 +16015,7 @@
       "https://www.chfainfo.com/chfa-news/11202026-chfa-colorado-champions": "2026-11-21"
     },
     "summaries": {
-      "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPTlY4S201aDJtVUJPVW8wRU12bFhiLWU2LTZCUkotRzd1Zi1IcGpUNTF6emJ6V1M0U3ZubS1mRXpLTDRXTTVPNVFHUGNxbHlIZWZoVEpwMlZBQkJUTURIdGhaN1MxNUJ2MHNPYVYzTTdqcFVBamFIanRmMndKX0d5MDVLVFBnZ2oxWWctbjZtRnFKYnVvY2xtalpyc1lIMlhDZlZ0d1BKSDExZw?oc=5": {
+      "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVFV3dTc5cnFFbVRUa2FaNHEzTl9kS1loUzlpaGFfb090UGl3X3lhUlY4M1gzUkwwbFZvWFhKRTBVQjBOZGI3SWJweTJCSWxsOGp2MVpPdXBIbU9RdmZaMWlvczFjelZpN29rQ3haejdOYlgxSk02T0xrVDNuc3d1MkdJcEVEeHV1Tnh4MXVhU2YyeDdBZ2dxaFJ2YkVHb1pKQlJ6Q183Q2FpVGpqbXVTY0Z3?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
@@ -16016,27 +16042,6 @@
           "model": "gpt-4o-mini"
         }
       },
-      "https://news.google.com/rss/articles/CBMikAFBVV95cUxNS2FzeU96SUdWRFBFcklBc1BLOU1jRjBCZGxnb0RZblNjYnZHOFY2QkdXTmt1WTVvN0Z3YUtESXBINDVNQ1BmbDhMa1V5QjMzeEh3VFdyTkhYVUZ4MTVRRktKdHlYcHNPLUVzTmJmdURRRHFFVUgwUzJ6dWE5YW9BQUw2MGtMWkxBR2hSNDdVUzQ?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-01",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMihAFBVV95cUxPdTY0cHVSaGRuYllZZEtTQWZ3U2pJUjhtUWFrQlpPX0dMbjl4amtVN3ZTYnN1dnMwbERuTHVCUzNRcGdLSXd0Vk1WM2ZLQUFFU2tXTkJhVDVYQS0yS20xcEF4bnFuR3lraUZhWElVR0w1Y1RYQkFsb1ZQcHVhZWNLOGgydmM?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-01",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMicEFVX3lxTE1hQXRDUnNiYmVVX29BS2lyTnJTUjVMVWZld24xZEl5Y2VWMUp4MmhBT2Ixc2xwLVdEcDNwc1Q1V0ItamFEMzFxenZjUmNnS3k1VHFFRmVrMzRQRkhZOXhnNzhxRHh0Y0NEc3Ewc0RpNlI?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-01",
-        "sure": true
-      },
       "https://news.google.com/rss/articles/CBMirwFBVV95cUxOYTVLM2VjdUZRYnJDd0dnakNvUnFEeTY1d2pDR2ZDOVNNd09EaGJDbWdJMnY2azFSVHdMNzk1RG9Lc1lvQ3pNMmc4ZUI3VDlwZVlGLTJEbng0WFBWMkhZQ3FnNlp2SDY1M0FUbndMM3lfeVBYWDNJTzlfYnN5LU9hWGRnVVp5NExYTlVyM1hGT0h4LVN5MlRtblBmQlRabGZTRERweldUblpDLTlFYmtr?oc=5": {
         "text": "Colorado U.S. Rep. Brittany Pettersen has introduced legislation she says will increase water security in rural Colorado.",
         "link": "https://www.coloradopolitics.com/2026/11/30/rep-pettersen-introduces-legislation-to-strengthen-water-security/",
@@ -16047,20 +16052,7 @@
           "model": "gpt-4o-mini"
         }
       },
-      "https://news.google.com/rss/articles/CBMihAFBVV95cUxQdmgydWE2VzhOeVY1RWYwakZ3VDdKNU1VSk1HTm9wWDJOMDdvQ0xlaDFsb1ZJWmVnRGhJREhGS0FmVVNoUkxoeHpIZWswd192azJuMHRGM0hHTTRKLTJIWl9UOUpXeVE4OHV3aERPN2EwU0FoNDJQb21fd2tHMS1NNFpQdlY?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-01",
-        "sure": true
-      },
       "https://news.google.com/rss/articles/CBMimgFBVV95cUxQcE9QUXVEZWt1ZU5jRDdZZGVRUm9PLUtwMF9LUmw3RE5mLXVRcDI4cEhEb0NJck0xQlQ5M25vQWtaVnFjeWl2RGZWbEFGVTY1XzAxUjJLSVRYUzVYRnNwNlR1WUVYZzF0aUpXdkNHSEpGdE1RbnVYdkdWN0FLVENWUnFNUVB2OFliWmZfbzdZT2FNQkp0U2hqLUFR0gGfAUFVX3lxTFAyTTdFbzBYS1JNVVZUalpRNzJPMHVjYXg2MkNsVWZ6RUdrNnExUHdLZjBMMExEOXN5VjVfR0tzM2FOQWtmSzRWemRZNkJwcVVJYl9WQnl6N1RWaGp2bVdFZzByNlRvVmhOQTFqdzBUWXJnNDllVUJmdTZuVHdwbXR4MVhkYXNyaFRVMk0wWFJjUUNub2dNZG15Vkh2amwtTQ?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "unavailable",
-        "checked": "2026-12-01"
-      },
-      "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZ3NjWlU3TU15eWtvN2RTUm1zQ2tGQnFUTjZzYl82a09KT0J1V3dsbEdKc0NlX1FyY0kzR2x0VGdSQmRtWEsxVGFFcmgxam9feVZvTTgzLUdMNDVXNnFOWWZkMThzb0xKQjZTQm1oOWxUWkJqVy1JcVZWekVZU1FsbmZ4enFCUFVvZVdBNVVaUXpJLWV4U3NmWWJ5ZGVfbFJUVF9NYjdB?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
@@ -16097,20 +16089,6 @@
           "model": "gpt-4o-mini"
         }
       },
-      "https://news.google.com/rss/articles/CBMixwFBVV95cUxNd2V2YTlIcUNHOG1vQ2Z3eHA5d0lja0x1Z0tjTE5XaWw3dVhrUXRIc08yajhRaWxnd2ZWUS1MYUZ0SHk2RlZYZHJyQXRIMnBGYm91Wi00aUhiMzlDUEtyUm9YWmh5UnFpRkNsLXBjY2xnT3lwNFRQY1Raa2hoWnV5REs0a2J3VHRaYlVRRUtOLXhhU0o4c05aQ3RUMDJJQXdUSVlBSVdVTWduaDBtYkJxdWF3YU1ERzZQX1J2NDU0dFhfUHVNOHp3?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-01",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMivwFBVV95cUxPNUQyOXA3Z1A2Q1c0aDZmOEktbVJsNjlHWkNEeXkyc3gxUmd2QWZZelVYeDFuTy1fNVFJSG9wTzNpQmwyTzZla0ljRDlSSXBpRGxwb0dmRlBvbGJNZU8wMWRWWmVxZ0psX1BLS2ZZYWJXeFhsRjMxdmYxMXRsaktIMG5jbzFiTDBidEdnXzhCV2pLLUZoUl9iU3hfWmNxNVM3S0U1elNzc1B4LWZKWXlWOUdyVVlNTnBFTGJyREtIMA?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-01",
-        "sure": true
-      },
       "https://news.google.com/rss/articles/CBMif0FVX3lxTE9mbUs5M3VnUks0cS0tLXp2ZHIyckF0Q25VMGZueE5JNGNZc2c3MFdxOGFsTFRCNHF3X2FTRlQ2cExJUHZUck9YN0FBZlUzVFAwc2JBQ1JKbTRxOEFsZ3pWdnNaN3Ixc1pNbzV5UWFtdmVWZWFKRXZSNU9uZllsaTg?oc=5": {
         "text": "Here is a list of holiday events in Colorado Springs and beyond",
         "link": "https://gazette.com/2026/11/29/colorado-springs-and-beyond-holiday-events/",
@@ -16118,6 +16096,16 @@
         "ai": {
           "text": "Here is a list of holiday events in Colorado Springs and beyond.",
           "from": "Here is a list of holiday events in Colorado Springs and beyond",
+          "model": "gpt-4o-mini"
+        }
+      },
+      "https://news.google.com/rss/articles/CBMilwFBVV95cUxPNnVUWlNGNmx0cWF3V1lHcy0wZ2l1WmxKWjVaNGVETGFwQ3d1QVlFQl95V0t1NDc1VzRWM0lHa1RVMnk1ZXdZRVI1OFRILTloaHJJckhka1JyemdGQmFFcWdYUFk1V3RuMXBIcVZTNVR2cmQ0V3U0V2U3VlJhWi1VR3BSTk5kLU50VVpoVmlQT3lTc1lPVkJZ?oc=5": {
+        "text": "State lawmakers are signaling support for rent control laws, or as they call it euphemistically, rent stabilization.",
+        "link": "https://gazette.com/2026/11/29/rent-control-not-the-path-to-affordable-housing-jill-gaebler/",
+        "basis": "outlet",
+        "ai": {
+          "text": "State lawmakers are showing support for rent control laws, referred to as rent stabilization.",
+          "from": "State lawmakers are signaling support for rent control laws, or as they call it euphemistically, rent stabilization.",
           "model": "gpt-4o-mini"
         }
       },
@@ -16141,56 +16129,6 @@
           "model": "gpt-4o-mini"
         }
       },
-      "https://news.google.com/rss/articles/CBMiggFBVV95cUxOaE5LUjk5eVdoWXVkWU5BZTFvZGlHUlJwc0FwaURRS2pQcHVTNXk4SVRUT19MZkw4UVJHbnJnZnJ5eENFdE9rWi1PYmN0UjRoOGNRcDBmWWRmUV8wMl9OTDY1T3puWmI0NjdLcThOYzZGNWpsSTZ2bTd2LWVjNkt0ZjF3?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-01",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMihwFBVV95cUxNb3VUM0hBVmNULV9mWVA1M0Qxd1VHVVV6djZWVzFmWHd2SFdMM1EzVFNVMmdiS091U0MxV2FhQUF0SHo3SFF5aTBnX1V0bGp4QXVUeUZuckFTb29qVVZZSE1vUFh4ZXMxRzhRZlVIYnZqVUI3OTV5UTYyeW9yR1pWMGEtdGctTlE?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "unavailable",
-        "checked": "2026-12-01"
-      },
-      "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbzBXZThqZHRnbmhQd0xzVkxLZ0tiaTVHOUlwMHJ2Zmp4N1dIdkw4eWYzRHhpYVJKbDhpbmRHbmdPVU16Rzh1SS1aSl9BalloUEg3RmJVcWpPaVR2R3J2b09xNnBUbEotMElSaVdmVkxSei1wcWx6TUNDTUdnT1hWWnhfZDlTNU5xVXpQVHNpeWhWM0xo?oc=5": {
-        "text": "Enlightenment Trail A new trail recently opened to the top of Pulpit Rock, one of Colorado Springs\u2019 most recognizable landmarks. At the summit, we met a man taking in the view and catching his breath. \u201cNow I don\u2019t need to drive to Manitou,\u201d he said. He was referring to the Manitou Incline \u2014 a staircase [\u2026]",
-        "link": "https://gazette.com/2026/11/27/outtherecolorado/happy-trails-the-new-outdoor-staircase-in-colorado-springs/",
-        "basis": "outlet",
-        "ai": {
-          "text": "A new trail recently opened to the top of Pulpit Rock, one of Colorado Springs\u2019 most recognizable landmarks.",
-          "from": "Enlightenment Trail A new trail recently opened to the top of Pulpit Rock, one of Colorado Springs\u2019 most recognizable landmarks. At the summit, we met a man taking in the view and catching his breath. \u201cNow I don\u2019t need to drive to Manitou,\u201d he said. He was referring to the Manitou Incline \u2014 a staircase [\u2026]",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcmRIazJia3JtMzdmZC00bEY3U2hIQklnM0NJWGlpOGdkTFZla2FFejFZZXB1bXlPR2g0MThoRjMxWFZXMENzc2gzWDhDT0ZWcUNMUFdCTEUzbDJoeXhMVE1MNVl6eHJ0MDJCdHpfYkp3YmEyYm53eXh3R09sZ011aEpRek5QNGJYanhkQVVnMEdzNHl5V3c2dzNVNTRyYkU?oc=5": {
-        "text": "The latest data released by the U.S. Drought Monitor shows much of southern Colorado has recovered from persistent drought conditions.",
-        "link": "https://gazette.com/2026/11/25/colorado-drought-numbers-improve-drastically-at-the-cost-of-floods/",
-        "basis": "outlet",
-        "ai": {
-          "text": "The latest data released by the U.S. Drought Monitor shows much of southern Colorado has recovered from persistent drought conditions.",
-          "from": "The latest data released by the U.S. Drought Monitor shows much of southern Colorado has recovered from persistent drought conditions.",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQTzRBUng0Z2hFbmRGUFZKeUFUNUk0T3ZMS1Y2ZUxIWEd5aXpvaU1MYlc5enlYQmFZeE9VcmFkazRCSUpobTU0Wms5QS1mMm5mY0JNdEZJc1VhLU5ZMnlBY2lLNm5pSHNJeFpnTEJ1YnA5YzBnb2c4U1hvVzlQRGNIN0R1TUxsMGk4cTVhOFhiWjRIaXBVc2FMQzdGOHdHZjRVSGludlpBaXZyVHUxVDdFbGdMTmZPWFkwN2xmQlZTRm4?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-01",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMilwFBVV95cUxPNnVUWlNGNmx0cWF3V1lHcy0wZ2l1WmxKWjVaNGVETGFwQ3d1QVlFQl95V0t1NDc1VzRWM0lHa1RVMnk1ZXdZRVI1OFRILTloaHJJckhka1JyemdGQmFFcWdYUFk1V3RuMXBIcVZTNVR2cmQ0V3U0V2U3VlJhWi1VR3BSTk5kLU50VVpoVmlQT3lTc1lPVkJZ?oc=5": {
-        "text": "State lawmakers are signaling support for rent control laws, or as they call it euphemistically, rent stabilization.",
-        "link": "https://gazette.com/2026/11/29/rent-control-not-the-path-to-affordable-housing-jill-gaebler/",
-        "basis": "outlet",
-        "ai": {
-          "text": "State lawmakers are showing support for rent control laws, referred to as rent stabilization.",
-          "from": "State lawmakers are signaling support for rent control laws, or as they call it euphemistically, rent stabilization.",
-          "model": "gpt-4o-mini"
-        }
-      },
       "https://news.google.com/rss/articles/CBMiugFBVV95cUxNakMzeWhiZm5VNFZudGkwWHhaTUFTY0RhVUhWeHBNaUQxUUdEaWJGX05GLTR6Y3ItM1ZCYmliTV9nYmdFazNXMzBSSEp0d0pkU2JnREg3M2NoMHUtT2NDSVhmcTlkeVlGRVVBUlZWOW1mVURvUXpJakF4MEZCSUpfUzNvSG4ycVl1V21qZUhtWTJ2eHJfNzllNUVCWDBtSlFFU2hJQzNNeTZnS1ZxVU9oQ1htRDBoWTdTUUE?oc=5": {
         "text": "Colorado is known nationwide for its craft beer culture and while OutThere Colorado tends to be outdoor recreation-first with our content, a great pint of brew can be the perfect cap to an adventure on the trail.",
         "link": "https://www.denvergazette.com/outtherecolorado/2026/11/27/8-great-post-adventure-craft-beer-spots-in-colorado-springs/",
@@ -16211,6 +16149,12 @@
           "model": "gpt-4o-mini"
         }
       },
+      "https://news.google.com/rss/articles/CBMihwFBVV95cUxNb3VUM0hBVmNULV9mWVA1M0Qxd1VHVVV6djZWVzFmWHd2SFdMM1EzVFNVMmdiS091U0MxV2FhQUF0SHo3SFF5aTBnX1V0bGp4QXVUeUZuckFTb29qVVZZSE1vUFh4ZXMxRzhRZlVIYnZqVUI3OTV5UTYyeW9yR1pWMGEtdGctTlE?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "unavailable",
+        "checked": "2026-12-01"
+      },
       "https://news.google.com/rss/articles/CBMioAJBVV95cUxNaU9UenZqaDJDaldKS2ZvRmkwU3JPUlladHRVbmpSRXl6ZVc3a1JISFVqZ0JHQ1ByWXgyQTZzWFIzZE0xQnJQbnh1NGhkYXpyV3E4bVZJLWpEUXlIZ29OX1BSQjhUOFJ5UXgtZVFfTjlTY2VzSGtZekx3Q21GNVMzMVN5NXdzLVVxdVR6cXNraWZHNy1pVXpYWXhyMjJIVnF4dXZReGpWcWhSZ0dBa3NGd2hVbFRhUGRsSHhFOVFGQjc2RTVVdlBpNUhxSGVBVjlEeGwyN0ZFUDNZWlFLYWFEZ1lOaVVscWpXbWxoSHEyb3pzMGpoeHhnYjBtcjlmSXFTSnZEMDlLS1lnSlVZS002blRuYnhHWkhYVG1Nejd5VG0?oc=5": {
         "text": "",
         "link": "",
@@ -16224,6 +16168,16 @@
         "ai": {
           "text": "Colorado warns parents against buying illegal electric motorbikes for Christmas.",
           "from": "Are you planning to buy your child an illegal vehicle this Black Friday?",
+          "model": "gpt-4o-mini"
+        }
+      },
+      "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbzBXZThqZHRnbmhQd0xzVkxLZ0tiaTVHOUlwMHJ2Zmp4N1dIdkw4eWYzRHhpYVJKbDhpbmRHbmdPVU16Rzh1SS1aSl9BalloUEg3RmJVcWpPaVR2R3J2b09xNnBUbEotMElSaVdmVkxSei1wcWx6TUNDTUdnT1hWWnhfZDlTNU5xVXpQVHNpeWhWM0xo?oc=5": {
+        "text": "Enlightenment Trail A new trail recently opened to the top of Pulpit Rock, one of Colorado Springs\u2019 most recognizable landmarks. At the summit, we met a man taking in the view and catching his breath. \u201cNow I don\u2019t need to drive to Manitou,\u201d he said. He was referring to the Manitou Incline \u2014 a staircase [\u2026]",
+        "link": "https://gazette.com/2026/11/27/outtherecolorado/happy-trails-the-new-outdoor-staircase-in-colorado-springs/",
+        "basis": "outlet",
+        "ai": {
+          "text": "A new trail recently opened to the top of Pulpit Rock, one of Colorado Springs\u2019 most recognizable landmarks.",
+          "from": "Enlightenment Trail A new trail recently opened to the top of Pulpit Rock, one of Colorado Springs\u2019 most recognizable landmarks. At the summit, we met a man taking in the view and catching his breath. \u201cNow I don\u2019t need to drive to Manitou,\u201d he said. He was referring to the Manitou Incline \u2014 a staircase [\u2026]",
           "model": "gpt-4o-mini"
         }
       },
@@ -16250,6 +16204,16 @@
         "ai": {
           "text": "Colorado provides state mortgage help for first responders, raising CHFA limits to $196,810 as the median list price is $599,000.",
           "from": "Colorado adds state housing help for first responders, lifting CHFA limits to $196,810 as median list price is $599,000.",
+          "model": "gpt-4o-mini"
+        }
+      },
+      "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcmRIazJia3JtMzdmZC00bEY3U2hIQklnM0NJWGlpOGdkTFZla2FFejFZZXB1bXlPR2g0MThoRjMxWFZXMENzc2gzWDhDT0ZWcUNMUFdCTEUzbDJoeXhMVE1MNVl6eHJ0MDJCdHpfYkp3YmEyYm53eXh3R09sZ011aEpRek5QNGJYanhkQVVnMEdzNHl5V3c2dzNVNTRyYkU?oc=5": {
+        "text": "The latest data released by the U.S. Drought Monitor shows much of southern Colorado has recovered from persistent drought conditions.",
+        "link": "https://gazette.com/2026/11/25/colorado-drought-numbers-improve-drastically-at-the-cost-of-floods/",
+        "basis": "outlet",
+        "ai": {
+          "text": "The latest data released by the U.S. Drought Monitor shows much of southern Colorado has recovered from persistent drought conditions.",
+          "from": "The latest data released by the U.S. Drought Monitor shows much of southern Colorado has recovered from persistent drought conditions.",
           "model": "gpt-4o-mini"
         }
       },
@@ -16323,6 +16287,16 @@
           "model": "gpt-4o-mini"
         }
       },
+      "https://news.google.com/rss/articles/CBMihgFBVV95cUxNdVpOTURGcnVaaENvaE1RcTVIcVN5bjYwbG5oVXhJSVJ4R2ZmRUtMTlJHT1AwX215R2RFV2ZEd25iR1N0NXlPUUd5YTFZUEFKODAxVE1ZaWRGTjU1SU9lczRQMmdiOFBLUy1ZMktGZm1YUFAxVFZVX2lqcGxpT2F4Q1QtTDZDdw?oc=5": {
+        "text": "Southwest Colorado faces housing challenges from catastrophic flooding while statewide home sales drop 18.6%, impacting real estate dynamics and affordability.",
+        "link": "https://coloradobiz.com/flooding-strains-southwest-colorado-housing-sales-fall/",
+        "basis": "outlet",
+        "ai": {
+          "text": "Southwest Colorado faces housing challenges from catastrophic flooding while statewide home sales drop 18.6%.",
+          "from": "Southwest Colorado faces housing challenges from catastrophic flooding while statewide home sales drop 18.6%, impacting real estate dynamics and affordability.",
+          "model": "gpt-4o-mini"
+        }
+      },
       "https://news.google.com/rss/articles/CBMiowFBVV95cUxPc3JadkJIbFY1a0FTODBxbUFia3lBeUVoVHdtQ1M0LThJaDJRM1pndm5wenp2X3U2MGVTN2t5NmdVSTBpODZ2Sm5nYWt6bzJ0eGhjRXRKVUxrS2RTbm9ra3VrWU9CSnRTazZBaVc0UnhDZXRvQjdFUkJ5bVpMUW5KTmF4WlUxNElrU1RjbDhGZUtXX0ozelVFdFBzd0NaSUU5eHFZ?oc=5": {
         "text": "The number of single-family and patio homes for sale across the Pikes Peak region dropped month-over-month and prices are trending downward.",
         "link": "https://gazette.com/2026/11/24/a-cooling-trend-continues-across-the-pikes-peak-region-housing-market/",
@@ -16376,6 +16350,16 @@
         "ai": {
           "text": "Colorado Attorney General Phil Weiser joined a lawsuit to block a new HUD rule that will strip housing assistance from households unable to prove citizenship or immigrant status.",
           "from": "Colorado Attorney General Phil Weiser joined a lawsuit today to block a new rule from the Housing and Urban Development department that will strip housing assistance from every household that cannot prove the citizenship or immigrant status of all of its members by December 14.",
+          "model": "gpt-4o-mini"
+        }
+      },
+      "https://news.google.com/rss/articles/CBMieEFVX3lxTE5mWE5ISW1aRm9LM01uNnFEd0h5Z19La0FSYlBIekpaSWtzUGJXb051X29HcHJwUmlqSzZBQWNNRGs3clY2V3I4Uy1QM09IN09BeHYzTFZ4Qzh1NGk1QXZZdkhGLWZZclJUcU9xSXpxVGNGOENaVDBlWg?oc=5": {
+        "text": "The 76-unit 302 Conifer apartment project in Fort Collins opens as one of Colorado's first financed through Proposition 123 Equity for middle-income renters.",
+        "link": "https://coloradobiz.com/proposition-123-housing-project-fort-collins/",
+        "basis": "outlet",
+        "ai": {
+          "text": "The 76-unit 302 Conifer apartment project in Fort Collins opens as one of Colorado's first financed through Proposition 123 Equity for middle-income renters.",
+          "from": "The 76-unit 302 Conifer apartment project in Fort Collins opens as one of Colorado's first financed through Proposition 123 Equity for middle-income renters.",
           "model": "gpt-4o-mini"
         }
       },
@@ -16466,6 +16450,16 @@
         "ai": {
           "text": "There is pet-related information and events in and around the Colorado Springs area.",
           "from": "Pet related information and events in and around the Colorado Springs area",
+          "model": "gpt-4o-mini"
+        }
+      },
+      "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPWXZvSi1GMWhRWUhuYXVlT0dSWmNiWnVOY3lMaFFUX1V1LW5QRzhKTHZDcktfV1BpZkkyX2lqMktNc3pQSEo0SXpEMWdZNi1hUXhYOXNjQjFYeGR5ZGNJVnJSQk9CbDJ4bm5XNlhabDNZWDBFLUtQdU9aZk5VZFZaN29JTW1BbmF5MlZJ?oc=5": {
+        "text": "The Colorado Housing and Finance Authority launched a mortgage assistance program offering up to $25,000 for first responders earning up to $196,810 annually.",
+        "link": "https://coloradobiz.com/chfa-mortgage-assistance-program-colorado-first-responders/",
+        "basis": "outlet",
+        "ai": {
+          "text": "The Colorado Housing and Finance Authority launched a mortgage assistance program offering up to $25,000 for first responders earning up to $196,810 annually.",
+          "from": "The Colorado Housing and Finance Authority launched a mortgage assistance program offering up to $25,000 for first responders earning up to $196,810 annually.",
           "model": "gpt-4o-mini"
         }
       },
@@ -16645,6 +16639,16 @@
           "model": "gpt-4o-mini"
         }
       },
+      "https://news.google.com/rss/articles/CBMijAFBVV95cUxPbGpYZXhMNUNDcGJYTWJmaWFPQzRSTGpaX1RVMWljZVI3YU9TTzBwcXhiYnBFbENrOERhVmxKN1FQRjBUbWRmd3d5WllkcGhNejgtaHJBempGM3I5bE4tMWllMGl5RE1tcVJ1djM0YmlFMTN5WEZ2MldBYUZ0ajRmMUNyc3ZCM2RUZWY1dA?oc=5": {
+        "text": "Colorado has submitted a proposal to NASA to host the United States Space Academy in Colorado Springs with a permanent campus planned by 2031.",
+        "link": "https://coloradobiz.com/colorado-proposes-hosting-us-space-academy-colorado-springs/",
+        "basis": "outlet",
+        "ai": {
+          "text": "Colorado has submitted a proposal to NASA to host the United States Space Academy in Colorado Springs with a permanent campus planned by 2031.",
+          "from": "Colorado has submitted a proposal to NASA to host the United States Space Academy in Colorado Springs with a permanent campus planned by 2031.",
+          "model": "gpt-4o-mini"
+        }
+      },
       "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbGswVi1JdUMtNFIwUEpZeFZXcFVjLXludGFiUHZMNWx6RFNJNE9Zbnl5NFRySGVHT01Ubm9aeHJ5REl6NFhTblZTVTZYdVllYW5PR2xMNnRlNGJibzU2ZTliZ0JMNWY2cUp0aThocDY5eExtQlZ4bHE5a3dBbVJqQXhrekZQQWJ1QmswRjBlNkN2WG1lNFdaYUEzYkIxZTlE?oc=5": {
         "text": "Fed up with years of domestic abuse, Angie and her 6-year-old son left home and turned to Partners in Housing in Colorado Springs for help. Partners in Housing got Angie and her son into the agency\u2019s Family Self-Sufficiency Program and moved them into a housing unit.",
         "link": "https://gazette.com/2026/11/17/empty-stocking-fund-partners-in-housing-paves-pathways-to-stability/",
@@ -16727,6 +16731,62 @@
           "model": "gpt-4o-mini"
         }
       },
+      "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPTlY4S201aDJtVUJPVW8wRU12bFhiLWU2LTZCUkotRzd1Zi1IcGpUNTF6emJ6V1M0U3ZubS1mRXpLTDRXTTVPNVFHUGNxbHlIZWZoVEpwMlZBQkJUTURIdGhaN1MxNUJ2MHNPYVYzTTdqcFVBamFIanRmMndKX0d5MDVLVFBnZ2oxWWctbjZtRnFKYnVvY2xtalpyc1lIMlhDZlZ0d1BKSDExZw?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-01",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMikAFBVV95cUxNS2FzeU96SUdWRFBFcklBc1BLOU1jRjBCZGxnb0RZblNjYnZHOFY2QkdXTmt1WTVvN0Z3YUtESXBINDVNQ1BmbDhMa1V5QjMzeEh3VFdyTkhYVUZ4MTVRRktKdHlYcHNPLUVzTmJmdURRRHFFVUgwUzJ6dWE5YW9BQUw2MGtMWkxBR2hSNDdVUzQ?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-01",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMihAFBVV95cUxPdTY0cHVSaGRuYllZZEtTQWZ3U2pJUjhtUWFrQlpPX0dMbjl4amtVN3ZTYnN1dnMwbERuTHVCUzNRcGdLSXd0Vk1WM2ZLQUFFU2tXTkJhVDVYQS0yS20xcEF4bnFuR3lraUZhWElVR0w1Y1RYQkFsb1ZQcHVhZWNLOGgydmM?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-01",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMicEFVX3lxTE1hQXRDUnNiYmVVX29BS2lyTnJTUjVMVWZld24xZEl5Y2VWMUp4MmhBT2Ixc2xwLVdEcDNwc1Q1V0ItamFEMzFxenZjUmNnS3k1VHFFRmVrMzRQRkhZOXhnNzhxRHh0Y0NEc3Ewc0RpNlI?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-01",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMihAFBVV95cUxQdmgydWE2VzhOeVY1RWYwakZ3VDdKNU1VSk1HTm9wWDJOMDdvQ0xlaDFsb1ZJWmVnRGhJREhGS0FmVVNoUkxoeHpIZWswd192azJuMHRGM0hHTTRKLTJIWl9UOUpXeVE4OHV3aERPN2EwU0FoNDJQb21fd2tHMS1NNFpQdlY?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-01",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZ3NjWlU3TU15eWtvN2RTUm1zQ2tGQnFUTjZzYl82a09KT0J1V3dsbEdKc0NlX1FyY0kzR2x0VGdSQmRtWEsxVGFFcmgxam9feVZvTTgzLUdMNDVXNnFOWWZkMThzb0xKQjZTQm1oOWxUWkJqVy1JcVZWekVZU1FsbmZ4enFCUFVvZVdBNVVaUXpJLWV4U3NmWWJ5ZGVfbFJUVF9NYjdB?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-01",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMixwFBVV95cUxNd2V2YTlIcUNHOG1vQ2Z3eHA5d0lja0x1Z0tjTE5XaWw3dVhrUXRIc08yajhRaWxnd2ZWUS1MYUZ0SHk2RlZYZHJyQXRIMnBGYm91Wi00aUhiMzlDUEtyUm9YWmh5UnFpRkNsLXBjY2xnT3lwNFRQY1Raa2hoWnV5REs0a2J3VHRaYlVRRUtOLXhhU0o4c05aQ3RUMDJJQXdUSVlBSVdVTWduaDBtYkJxdWF3YU1ERzZQX1J2NDU0dFhfUHVNOHp3?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-01",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMivwFBVV95cUxPNUQyOXA3Z1A2Q1c0aDZmOEktbVJsNjlHWkNEeXkyc3gxUmd2QWZZelVYeDFuTy1fNVFJSG9wTzNpQmwyTzZla0ljRDlSSXBpRGxwb0dmRlBvbGJNZU8wMWRWWmVxZ0psX1BLS2ZZYWJXeFhsRjMxdmYxMXRsaktIMG5jbzFiTDBidEdnXzhCV2pLLUZoUl9iU3hfWmNxNVM3S0U1elNzc1B4LWZKWXlWOUdyVVlNTnBFTGJyREtIMA?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-01",
+        "sure": true
+      },
       "https://news.google.com/rss/articles/CBMikwFBVV95cUxNMW1NcHRaa0VVaG5SU1g2cnYyT2RpTldrYXhKSUpHNWZZRDUtSGd5X0dqY1N0WGQ3X24yUTk4V3FkRWRVTWMtZHNTMDBZWlJ3WkV6WnBlY25HT2lMWmFPeTY4QTdWR1lQVzVILV9UY3dna205T3VGOVhZQ2tpMXV3WUcxVVBZQlpmQnFheFB5Um9BVG8?oc=5": {
         "text": "",
         "link": "",
@@ -16742,6 +16802,13 @@
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMirAFBVV95cUxNWDNwQlp0LWVjS25wRlMxbVg4Q1M4UEFNUXlKT0RtVWxiQW51UVh4SkJCb1JIVXkzSl9WTi01SEFXQy14NVA0N194Wk9BQ0NKN0sxSXpRb0ZNZUdXZ0QyVGlkRFdTb2ZuWkRnTFdCT1JraU9fLUpMYWFXMFBDTkNjaFVXVTVIYmxYenpMREU5UmoyRlN5aHZHeXlIdi1HdXcwU0tuSmN5Z21LNjlT?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-01",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMiggFBVV95cUxOaE5LUjk5eVdoWXVkWU5BZTFvZGlHUlJwc0FwaURRS2pQcHVTNXk4SVRUT19MZkw4UVJHbnJnZnJ5eENFdE9rWi1PYmN0UjRoOGNRcDBmWWRmUV8wMl9OTDY1T3puWmI0NjdLcThOYzZGNWpsSTZ2bTd2LWVjNkt0ZjF3?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
@@ -16776,6 +16843,13 @@
         "checked": "2026-12-01",
         "sure": true
       },
+      "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQTzRBUng0Z2hFbmRGUFZKeUFUNUk0T3ZMS1Y2ZUxIWEd5aXpvaU1MYlc5enlYQmFZeE9VcmFkazRCSUpobTU0Wms5QS1mMm5mY0JNdEZJc1VhLU5ZMnlBY2lLNm5pSHNJeFpnTEJ1YnA5YzBnb2c4U1hvVzlQRGNIN0R1TUxsMGk4cTVhOFhiWjRIaXBVc2FMQzdGOHdHZjRVSGludlpBaXZyVHUxVDdFbGdMTmZPWFkwN2xmQlZTRm4?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-01",
+        "sure": true
+      },
       "https://news.google.com/rss/articles/CBMipAFBVV95cUxOcEE4dmdQMFlNR1NlRTVScXVoMFhFUkl1eTRFekQ1UDcxSlhrVWltTHVveGZ3TWRCRXctWVEtZXRZR2ZVYUNDaWlNbjVBaDBJbEhCeU4wMndqMUh6eS1rYWxjNHpfaTVNM2o1Q18temNfeE1kT2k4bGQ4R2lGRTRGSG1IazFWRERTVFJqTHdlYm5CTWFoTlVPZ0tFRVRmdnpHeEFmaQ?oc=5": {
         "text": "",
         "link": "",
@@ -16803,16 +16877,6 @@
         "basis": "not found",
         "checked": "2026-12-01",
         "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMihgFBVV95cUxNdVpOTURGcnVaaENvaE1RcTVIcVN5bjYwbG5oVXhJSVJ4R2ZmRUtMTlJHT1AwX215R2RFV2ZEd25iR1N0NXlPUUd5YTFZUEFKODAxVE1ZaWRGTjU1SU9lczRQMmdiOFBLUy1ZMktGZm1YUFAxVFZVX2lqcGxpT2F4Q1QtTDZDdw?oc=5": {
-        "text": "Southwest Colorado faces housing challenges from catastrophic flooding while statewide home sales drop 18.6%, impacting real estate dynamics and affordability.",
-        "link": "https://coloradobiz.com/flooding-strains-southwest-colorado-housing-sales-fall/",
-        "basis": "outlet",
-        "ai": {
-          "text": "Southwest Colorado faces housing challenges from catastrophic flooding while statewide home sales drop 18.6%.",
-          "from": "Southwest Colorado faces housing challenges from catastrophic flooding while statewide home sales drop 18.6%, impacting real estate dynamics and affordability.",
-          "model": "gpt-4o-mini"
-        }
       },
       "https://news.google.com/rss/articles/CBMiugFBVV95cUxPTjlKV2FqZ0I5SG84VVVjdE10bjFjQ3F4R2tsaEczLTMwUkk0cHVpZWp0NVN2czkyU1ZmdDdjb0FMeF9iZk9NUVNaVUJfLXhZcmpvaW9ESjd6V0hlMGxvSFdmVWdEbEp5Ry1ybGlYRFkwbjJVRU4wTFdnRWhXaGNSby1UbEZjUENhbi1XT2R5WG5feHp4cW5sb2xSTXgyNm82WnlYMVhaVkI0ZVpEaE1PZzZZcmZxOWpHNnc?oc=5": {
         "text": "",
@@ -16870,16 +16934,6 @@
         "checked": "2026-12-01",
         "sure": true
       },
-      "https://news.google.com/rss/articles/CBMieEFVX3lxTE5mWE5ISW1aRm9LM01uNnFEd0h5Z19La0FSYlBIekpaSWtzUGJXb051X29HcHJwUmlqSzZBQWNNRGs3clY2V3I4Uy1QM09IN09BeHYzTFZ4Qzh1NGk1QXZZdkhGLWZZclJUcU9xSXpxVGNGOENaVDBlWg?oc=5": {
-        "text": "The 76-unit 302 Conifer apartment project in Fort Collins opens as one of Colorado's first financed through Proposition 123 Equity for middle-income renters.",
-        "link": "https://coloradobiz.com/proposition-123-housing-project-fort-collins/",
-        "basis": "outlet",
-        "ai": {
-          "text": "The 76-unit 302 Conifer apartment project in Fort Collins opens as one of Colorado's first financed through Proposition 123 Equity for middle-income renters.",
-          "from": "The 76-unit 302 Conifer apartment project in Fort Collins opens as one of Colorado's first financed through Proposition 123 Equity for middle-income renters.",
-          "model": "gpt-4o-mini"
-        }
-      },
       "https://news.google.com/rss/articles/CBMiowFBVV95cUxNXzlFbmpFaHFiVGRJc3VqNXhPQWtBRnR6NGRTTFk3X1hPR3dyUnZWNVE1LTVXN2JPUlp5OUJfQ1lldk5JQ3BOdnBwUGtoNVhPN2RMeUFFSXNLWXZDS0FYRFBabWlNM3BoZ0tFVGJwRWVqQUVmX2lSRFhsLVpSXzViM0pPRFRNQkgzX09KSVRUdHZTTEpWemNzS1FUdTMyQzFmU0RN?oc=5": {
         "text": "",
         "link": "",
@@ -16921,16 +16975,6 @@
         "basis": "not found",
         "checked": "2026-12-01",
         "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPWXZvSi1GMWhRWUhuYXVlT0dSWmNiWnVOY3lMaFFUX1V1LW5QRzhKTHZDcktfV1BpZkkyX2lqMktNc3pQSEo0SXpEMWdZNi1hUXhYOXNjQjFYeGR5ZGNJVnJSQk9CbDJ4bm5XNlhabDNZWDBFLUtQdU9aZk5VZFZaN29JTW1BbmF5MlZJ?oc=5": {
-        "text": "The Colorado Housing and Finance Authority launched a mortgage assistance program offering up to $25,000 for first responders earning up to $196,810 annually.",
-        "link": "https://coloradobiz.com/chfa-mortgage-assistance-program-colorado-first-responders/",
-        "basis": "outlet",
-        "ai": {
-          "text": "The Colorado Housing and Finance Authority launched a mortgage assistance program offering up to $25,000 for first responders earning up to $196,810 annually.",
-          "from": "The Colorado Housing and Finance Authority launched a mortgage assistance program offering up to $25,000 for first responders earning up to $196,810 annually.",
-          "model": "gpt-4o-mini"
-        }
       },
       "https://news.google.com/rss/articles/CBMikwFBVV95cUxQdE1ESnczRFVTOVBHTjJ4NFZ6a3M3QTdNOXRlZFRCU1BCRk1sWGdyd1NldXFyclg4aXBRSEU3LUQ0WmpFSHNKeU43U2JpdGdYdE1hU3Z4ZGZmUEFiZTR2VDZvTFlCQlU0U1BfbEJPRy02Q19UVjhfYzhDaXMycG1HU2V2bHMwLTljaVhPTThDVm5VaEU?oc=5": {
         "text": "",
@@ -17120,16 +17164,6 @@
         "basis": "not found",
         "checked": "2026-12-01",
         "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMijAFBVV95cUxPbGpYZXhMNUNDcGJYTWJmaWFPQzRSTGpaX1RVMWljZVI3YU9TTzBwcXhiYnBFbENrOERhVmxKN1FQRjBUbWRmd3d5WllkcGhNejgtaHJBempGM3I5bE4tMWllMGl5RE1tcVJ1djM0YmlFMTN5WEZ2MldBYUZ0ajRmMUNyc3ZCM2RUZWY1dA?oc=5": {
-        "text": "Colorado has submitted a proposal to NASA to host the United States Space Academy in Colorado Springs with a permanent campus planned by 2031.",
-        "link": "https://coloradobiz.com/colorado-proposes-hosting-us-space-academy-colorado-springs/",
-        "basis": "outlet",
-        "ai": {
-          "text": "Colorado has submitted a proposal to NASA to host the United States Space Academy in Colorado Springs with a permanent campus planned by 2031.",
-          "from": "Colorado has submitted a proposal to NASA to host the United States Space Academy in Colorado Springs with a permanent campus planned by 2031.",
-          "model": "gpt-4o-mini"
-        }
       },
       "https://news.google.com/rss/articles/CBMipwFBVV95cUxPcV96elZuWTVFdkFRcXFHVDVlMDB3WGpKdHZDZGJjV2cxSTlwRks1Ti1IYzlWbWFNVTR0M1o1XzhPbHlKQWZ3aEdxSktoblJkSU16VXBfUHEyYmtiT0FTMVV1N0tHbW1mbVl2LVhGZHExUzhFckNLSGU3UjUwVFZEVHllZnZEb2VUN3p2THEyZHVYTVN4ODd3MTMxb21xaUtLOUFDaDdBdw?oc=5": {
         "text": "",

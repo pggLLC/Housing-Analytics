@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated": "2026-12-01T21:41:26Z",
-    "as_of": "2026-12-01",
+    "generated": "2026-12-02T00:25:16Z",
+    "as_of": "2026-12-02",
     "horizon_days": 120,
     "past_days": 365,
     "categories": {
@@ -40,7 +40,7 @@
       "url": "https://cdola.colorado.gov/calendar",
       "status": "ok",
       "listed": 188,
-      "upcoming": 10
+      "upcoming": 9
     },
     {
       "id": "prop123",
@@ -92,18 +92,6 @@
     }
   ],
   "events": [
-    {
-      "title": "Notice of Funding: Division of Housing CDBG Abatement and Demolition Program Draft Notice of Funding Availability",
-      "start": "2026-10-01",
-      "end": "2026-12-01",
-      "time": null,
-      "location": null,
-      "online": false,
-      "organizer": "Colorado Division of Housing",
-      "url": "https://doh.colorado.gov/news-article/nofa-doh-cdbg-abatement-and-demolition-program",
-      "source": "doh",
-      "category": "deadline"
-    },
     {
       "title": "Young Professionals Holiday Party",
       "start": "2026-12-03",
@@ -371,6 +359,18 @@
     }
   ],
   "past": [
+    {
+      "title": "Notice of Funding: Division of Housing CDBG Abatement and Demolition Program Draft Notice of Funding Availability",
+      "start": "2026-10-01",
+      "end": "2026-12-01",
+      "time": null,
+      "location": null,
+      "online": false,
+      "organizer": "Colorado Division of Housing",
+      "url": "https://doh.colorado.gov/news-article/nofa-doh-cdbg-abatement-and-demolition-program",
+      "source": "doh",
+      "category": "deadline"
+    },
     {
       "title": "Housing starts and permits (New Residential Construction) released",
       "start": "2026-11-25",
