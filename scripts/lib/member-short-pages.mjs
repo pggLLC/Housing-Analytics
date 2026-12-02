@@ -32,13 +32,24 @@ const CARRY = `<script>
 })();
 </script>`;
 
+// The seven-step bar on a short page that is a step: the full page's own files, then the place in the address looked
+// up in data/hna/geo-config.json, so the bar names the town ("Fruita"), not its code.
+const STEP_SCRIPTS = `<script src="js/components/jurisdiction-url-context.js"></script>
+<script src="hub/step-bar.js"></script>
+<script src="js/components/ma-step-bar.js"></script>
+<script>window.JurisdictionUrlContext && window.JurisdictionUrlContext.resolve();</script>
+`;
+
 const TOOLS = {
   'deal-market-analysis.html': {
     title: 'Market Analysis',
     description: 'The full site market study is a member tool. The free market check shows renters, rents, new supply and a capture rate for any Colorado place.',
     lede: 'The full market study for one site is a member tool. For any Colorado town or county, the free market check shows renters, rents, homes being built and a capture rate.',
     members: ['Draw the market area around your site', 'Capture rate, rents and comparable properties for that area', 'Environmental, flood and parcel layers on the map', 'A PDF to share with a lender or attach to an application'],
-    free: { href: 'deal-hub.html#/market', label: 'Run the free market check' }
+    free: { href: 'deal-hub.html#/market', label: 'Run the free market check' },
+    // Step 4 of the seven from a town to a deal: the short page keeps the bar every step draws (paul, 2 Dec 2026:
+    // "missing the 7 item sub menu?"), drawn as the full page draws it (js/components/ma-step-bar.js, hub/step-bar.js).
+    step: true
   },
   'for-sale-market-study.html': {
     title: 'For-sale market study',
@@ -157,7 +168,7 @@ function toolPage(file, t) {
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header id="site-header"></header>
-  <main id="main-content" class="member-short">
+${t.step ? '  <div id="maStepBar" class="ma-step-bar"></div>\n' : ''}  <main id="main-content" class="member-short">
     <p class="kicker">Member tool</p>
     <h1>${esc(t.title)}</h1>
     <p class="lede">${esc(t.lede)}</p>
@@ -170,7 +181,7 @@ function toolPage(file, t) {
   <script src="js/contrast-guard.js"></script>
   <footer id="site-footer"></footer>
 ${CARRY}
-</body>
+${t.step ? STEP_SCRIPTS : ''}</body>
 </html>
 `;
 }
