@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "e4519e13c6a66c527b59653da3fdde2896e7e379",
+  "commit": "15b01b1f0505510f8db560a6a34d43f1b9863cd8",
   "dirty": false
  },
  "files": {
@@ -76,7 +76,7 @@
   "hub/guide-extract.js": "22335384ffed1ea86750f0680f541118e480a385ab5024218c1ddf90d3eb8cb9",
   "hub/guide.js": "66d21eb2df5167d07e782ec0769f305644ba3751765f19b100828fa9fd153222",
   "hub/hna-dola.js": "fbd5032131872fdd0b9ba6bd5b3015ee19dd6756abdd48caaa7143048f64cdc7",
-  "hub/hna.js": "ec6f1119b7656b7b736c58e9b264fefb30dca6c64f4827c2bd217a1d51ac27d2",
+  "hub/hna.js": "ca4c9b5df9cb90f3edd8912a0ee926d68994bd6a7b61d1ee605807ac8a84b736",
   "hub/home.css": "95390929038ed3f235c38435b574b5825e1fd1949dd8c5ddebce899a755a0bda",
   "hub/home.js": "9dbc755c690b2f93956aded8f01ad25dee6d27ff7ca9dd554869eb431f4eb3d2",
   "hub/homes.js": "048cc62e0cfd9789252368d9aecf8e951c96500f207d94bb41f54dc7e6684d2b",
@@ -108,8 +108,8 @@
   "hub/place-list.js": "a4410f06be16d7f716696726f8393e9babe3e7973227cfcbd04ea1339c729f95",
   "hub/places-combine.js": "895859a244f104ca1944fb43dd2c1ff761dd2e5b75998ee5021bfd5de3ae4e4d",
   "hub/places-more.js": "3d1bdeb415931832bc358a33bb45571d1bac5d7d550e5faef0f31b03ea9e80e1",
-  "hub/places-state.js": "a3a53a075bb15687d469c5471e3a839bae0008271aed80bd91986a02bb228ce8",
-  "hub/places.js": "ca7f3c657b516d1ac5d0cfd506111627c809d6c57545654d68564e3d02178185",
+  "hub/places-state.js": "f40807350342c7c9ab903138fcd9d5eca18d0485e0e699daa1129fa0b4a06656",
+  "hub/places.js": "c7b49b7a03d4f2e0691c321709705632c24cf3656564068c2f74674bbe55b4ba",
   "hub/policy-more.js": "be3f40f4d69349758c41e45f1c8cbb6193e08554f412441a67989d8e2c8f2eb0",
   "hub/policy.js": "472ef186dae6951473e5e8a05ac85e3841813d434c01415c70282b94f43a6e5b",
   "hub/profile.css": "d18e7355133687b3c43099751dc234a12da6cbfe743fb65d932e414e171015a2",
@@ -127,7 +127,7 @@
   "hub/start-numbers.js": "25ff4c93d940453dfbff5fbef207db487718d8dcb37c11cab1a447abeb9b67a3",
   "hub/step-bar.js": "760211c4bf9ce1f39a65b4671092be5819173cb447f84915dd4ecdb836cc8ce0",
   "hub/strength.js": "a3785e656a3cdbcdc0ec83ab77252a76657be6f1e686e7002f852d921590e6a9",
-  "hub/templates.css": "8036e8efebe290493716c49696e403fcafa7204153d422741ebad8a657f6d949",
+  "hub/templates.css": "1c665d247961f9dd69ec02d4bf4f792e0a53c55c4883c052372dd104e4ab8d02",
   "hub/templates.js": "5e43af664397a27f924b4c9ce8177b7e539f15f3a2ed8e4e9dc4c1b97f56dbb1",
   "hub/terms.js": "e9ce9e5686a7b1b795a944829145fa369f9555eebb5ada97407ccc0398b1e375",
   "hub/text-fit.css": "2f9a594ab90789848a6c65c024c9490b05d731b17cf57a31bc57a2a02a67455a",

@@ -48,13 +48,14 @@ body.tool-page :is(.site-header, .site-footer, .crumbs, .ma-step-bar) *:not(#_, 
 body.tool-page .site-header:not(#_) { z-index: 9000 !important; }
 /* The seven-step bar (hub/step-bar.js, drawn by js/components/ma-step-bar.js) is the new pages' bar, laid out as on
    every other step: the hub pages' column and the space above it (hub/visual-pass.css and hub/text-fit.css main:
-   1040px, 1200px from 1100px wide; 2.5rem above, 1.5rem on a phone), so it sits in the same place.
+   1040px, 1200px from 1100px wide; 1.5rem above, 1rem on a phone, as the hub pages draw it, checked 2 Dec 2026), so it
+   sits in the same place.
    qa/journey-steps.js in the lab checks it lines up with the other six. Its slim line, which rides under the header
    once the bar scrolls away, takes the level the old page's bar had (8500): above the map and the section row,
    below the header and its menus. */
-body.tool-page .ma-step-bar:not(#_) { display: block !important; max-width: 1040px !important; margin: 0 auto !important; padding: 2.5rem 16px 0 !important; box-sizing: border-box !important; }
+body.tool-page .ma-step-bar:not(#_) { display: block !important; max-width: 1040px !important; margin: 0 auto !important; padding: 1.5rem 16px 0 !important; box-sizing: border-box !important; }
 @media (min-width: 1100px) { body.tool-page .ma-step-bar:not(#_) { max-width: 1200px !important; } }
-@media (max-width: 767px) { body.tool-page .ma-step-bar:not(#_) { padding-top: 1.5rem !important; } }
+@media (max-width: 767px) { body.tool-page .ma-step-bar:not(#_) { padding-top: 1rem !important; } }
 body.tool-page .ma-step-bar .sp-sticky:not(#_) { z-index: 8500 !important; }
 
 /* 3. The old theme's names, answered from the new palette. Tripled so it outranks the old theme's own
