@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T03:06:24.187294Z",
+  "generated": "2026-12-02T03:17:29.121084Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -8789,7 +8789,7 @@
     "data/market/development-activity.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1377893
+      "bytes": 1377897
     },
     "data/market/dola_demographics_co.json": {
       "featureCount": 64,
@@ -8939,12 +8939,12 @@
     "data/market/market-direction.json": {
       "featureCount": 64,
       "placeholder": false,
-      "bytes": 788359
+      "bytes": 788363
     },
     "data/market/market-types.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 437560
+      "bytes": 437564
     },
     "data/market/natural_barriers_co.geojson": {
       "featureCount": 43599,
@@ -9179,7 +9179,7 @@
     "data/paper/figures.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 16270
+      "bytes": 16272
     },
     "data/paper/model-parameters.json": {
       "featureCount": 0,
@@ -9689,7 +9689,7 @@
     "data/policy/incentive-peer-profiles.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 41047
+      "bytes": 41051
     },
     "data/policy/jchs-state-of-nations-housing.json": {
       "featureCount": 0,
@@ -9769,7 +9769,7 @@
     "data/policy/prop123-land-banking-status.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 36902
+      "bytes": 36906
     },
     "data/policy/prop123-rental-rules.json": {
       "featureCount": 0,
