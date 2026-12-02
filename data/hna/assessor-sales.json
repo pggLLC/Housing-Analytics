@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-02T14:28:09Z",
+  "built": "2026-12-02T14:32:40Z",
   "what": "Recorded home sale prices from county assessor records: residential sales of $25,000 or more in the 24 months to each county's latest recorded sale. Counts and medians only.",
   "rules": [
    "Homes only: single-family, condo and townhome, duplex and mobile home; no land, commercial, agricultural or fractional shares.",
@@ -96,7 +96,8 @@
      "median": null,
      "why": "fewer than 20 sales"
     }
-   }
+   },
+   "sales_in_other_county_towns": 104
   },
   "08014": {
    "name": "Broomfield County",
@@ -140,7 +141,8 @@
      "why": "fewer than 20 sales"
     }
    },
-   "condos_undercounted": false
+   "condos_undercounted": false,
+   "sales_in_other_county_towns": 0
   },
   "08031": {
    "name": "Denver County",
@@ -207,7 +209,8 @@
      "median": null,
      "why": "fewer than 20 sales"
     }
-   }
+   },
+   "sales_in_other_county_towns": 18
   },
   "08037": {
    "name": "Eagle County",
@@ -275,7 +278,8 @@
      "median": null,
      "why": "fewer than 20 sales"
     }
-   }
+   },
+   "sales_in_other_county_towns": 0
   },
   "08039": {
    "name": "Elbert County",
@@ -342,7 +346,8 @@
      "p25": 586100,
      "p75": 797000
     }
-   }
+   },
+   "sales_in_other_county_towns": 0
   },
   "08047": {
    "name": "Gilpin County",
@@ -409,7 +414,8 @@
      "median": null,
      "why": "fewer than 20 sales"
     }
-   }
+   },
+   "sales_in_other_county_towns": 2
   },
   "08051": {
    "name": "Gunnison County",
@@ -457,7 +463,7 @@
    "condos_undercounted": false,
    "unincorporated": {
     "all": {
-     "n": 343,
+     "n": 339,
      "median": 890000,
      "p25": 568250,
      "p75": 1490000
@@ -469,7 +475,7 @@
      "p75": 1550000
     },
     "condo_townhome": {
-     "n": 87,
+     "n": 83,
      "median": 845000,
      "p25": 533200,
      "p75": 1425000
@@ -479,7 +485,8 @@
      "median": null,
      "why": "fewer than 20 sales"
     }
-   }
+   },
+   "sales_in_other_county_towns": 0
   },
   "08053": {
    "name": "Hinsdale County",
@@ -546,7 +553,8 @@
      "median": null,
      "why": "fewer than 20 sales"
     }
-   }
+   },
+   "sales_in_other_county_towns": 0
   },
   "08059": {
    "name": "Jefferson County",
@@ -617,7 +625,8 @@
      "p25": 585500,
      "p75": 972500
     }
-   }
+   },
+   "sales_in_other_county_towns": 992
   },
   "08077": {
    "name": "Mesa County",
@@ -688,7 +697,8 @@
      "p25": 185000,
      "p75": 552500
     }
-   }
+   },
+   "sales_in_other_county_towns": 0
   },
   "08083": {
    "name": "Montezuma County",
@@ -755,7 +765,8 @@
      "p25": 314000,
      "p75": 620000
     }
-   }
+   },
+   "sales_in_other_county_towns": 0
   },
   "08097": {
    "name": "Pitkin County",
@@ -847,7 +858,8 @@
      "p25": 292944,
      "p75": 1000860
     }
-   }
+   },
+   "sales_in_other_county_towns": 32
   },
   "08107": {
    "name": "Routt County",
@@ -916,7 +928,8 @@
      "median": null,
      "why": "fewer than 20 sales"
     }
-   }
+   },
+   "sales_in_other_county_towns": 0
   },
   "08111": {
    "name": "San Juan County",
@@ -984,7 +997,8 @@
      "median": null,
      "why": "fewer than 20 sales"
     }
-   }
+   },
+   "sales_in_other_county_towns": 0
   },
   "08123": {
    "name": "Weld County",
@@ -1051,7 +1065,8 @@
      "p25": 365000,
      "p75": 800000
     }
-   }
+   },
+   "sales_in_other_county_towns": 2
   }
  },
  "places": {
@@ -1181,6 +1196,10 @@
      "p25": 560950,
      "p75": 737000
     }
+   },
+   "county_part": {
+    "fips": "08059",
+    "share_of_people": 0.977
    }
   },
   "0803620": {
@@ -1294,32 +1313,40 @@
   },
   "0804000": {
    "name": "Aurora city",
-   "county_fips": "08031",
+   "county_fips": "08005",
    "window": {
-    "start": "2024-02-21",
-    "end": "2026-02-21"
+    "start": "2024-01-16",
+    "end": "2026-01-16"
    },
    "summary": {
     "all": {
-     "n": 8,
-     "median": null,
-     "why": "fewer than 20 sales"
+     "n": 8194,
+     "median": 463000,
+     "p25": 354225,
+     "p75": 563000
     },
     "single_family": {
-     "n": 0,
-     "median": null,
-     "why": "fewer than 20 sales"
+     "n": 6541,
+     "median": 495000,
+     "p25": 425000,
+     "p75": 595000
     },
     "condo_townhome": {
-     "n": 8,
-     "median": null,
-     "why": "fewer than 20 sales"
+     "n": 1616,
+     "median": 274900,
+     "p25": 220000,
+     "p75": 330000
     },
     "other": {
-     "n": 0,
-     "median": null,
-     "why": "fewer than 20 sales"
+     "n": 37,
+     "median": 525000,
+     "p25": 335000,
+     "p75": 645000
     }
+   },
+   "county_part": {
+    "fips": "08005",
+    "share_of_people": 0.864
    }
   },
   "0804110": {
@@ -1384,10 +1411,14 @@
      "median": null,
      "why": "fewer than 20 sales"
     }
+   },
+   "county_part": {
+    "fips": "08037",
+    "share_of_people": 0.739
    }
   },
-  "0806090": {
-   "name": "Bennett town",
+  "0808070": {
+   "name": "Bow Mar town",
    "county_fips": "08005",
    "window": {
     "start": "2024-01-16",
@@ -1395,12 +1426,12 @@
    },
    "summary": {
     "all": {
-     "n": 8,
+     "n": 18,
      "median": null,
      "why": "fewer than 20 sales"
     },
     "single_family": {
-     "n": 8,
+     "n": 18,
      "median": null,
      "why": "fewer than 20 sales"
     },
@@ -1414,66 +1445,10 @@
      "median": null,
      "why": "fewer than 20 sales"
     }
-   }
-  },
-  "0806172": {
-   "name": "Berkley CDP",
-   "county_fips": "08031",
-   "window": {
-    "start": "2024-02-21",
-    "end": "2026-02-21"
    },
-   "summary": {
-    "all": {
-     "n": 2,
-     "median": null,
-     "why": "fewer than 20 sales"
-    },
-    "single_family": {
-     "n": 0,
-     "median": null,
-     "why": "fewer than 20 sales"
-    },
-    "condo_townhome": {
-     "n": 2,
-     "median": null,
-     "why": "fewer than 20 sales"
-    },
-    "other": {
-     "n": 0,
-     "median": null,
-     "why": "fewer than 20 sales"
-    }
-   }
-  },
-  "0808070": {
-   "name": "Bow Mar town",
-   "county_fips": "08059",
-   "window": {
-    "start": "2024-03-20",
-    "end": "2026-03-20"
-   },
-   "summary": {
-    "all": {
-     "n": 2,
-     "median": null,
-     "why": "fewer than 20 sales"
-    },
-    "single_family": {
-     "n": 2,
-     "median": null,
-     "why": "fewer than 20 sales"
-    },
-    "condo_townhome": {
-     "n": 0,
-     "median": null,
-     "why": "fewer than 20 sales"
-    },
-    "other": {
-     "n": 0,
-     "median": null,
-     "why": "fewer than 20 sales"
-    }
+   "county_part": {
+    "fips": "08005",
+    "share_of_people": 0.76
    }
   },
   "0808530": {
@@ -1536,36 +1511,6 @@
     }
    }
   },
-  "0808675": {
-   "name": "Brighton city",
-   "county_fips": "08123",
-   "window": {
-    "start": "2024-03-02",
-    "end": "2026-03-02"
-   },
-   "summary": {
-    "all": {
-     "n": 2,
-     "median": null,
-     "why": "fewer than 20 sales"
-    },
-    "single_family": {
-     "n": 0,
-     "median": null,
-     "why": "fewer than 20 sales"
-    },
-    "condo_townhome": {
-     "n": 0,
-     "median": null,
-     "why": "fewer than 20 sales"
-    },
-    "other": {
-     "n": 2,
-     "median": null,
-     "why": "fewer than 20 sales"
-    }
-   }
-  },
   "0808950": {
    "name": "Brook Forest CDP",
    "county_fips": "08059",
@@ -1594,6 +1539,10 @@
      "median": null,
      "why": "fewer than 20 sales"
     }
+   },
+   "county_part": {
+    "fips": "08059",
+    "share_of_people": 0.544
    }
   },
   "0809280": {
@@ -1754,6 +1703,10 @@
      "median": null,
      "why": "fewer than 20 sales"
     }
+   },
+   "county_part": {
+    "fips": "08047",
+    "share_of_people": 1.0
    }
   },
   "0813590": {
@@ -1885,6 +1838,10 @@
      "median": null,
      "why": "fewer than 20 sales"
     }
+   },
+   "county_part": {
+    "fips": "08059",
+    "share_of_people": 0.658
    }
   },
   "0815605": {
@@ -1948,6 +1905,10 @@
      "median": null,
      "why": "fewer than 20 sales"
     }
+   },
+   "county_part": {
+    "fips": "08059",
+    "share_of_people": 0.92
    }
   },
   "0816385": {
@@ -2207,31 +2168,35 @@
   },
   "0820000": {
    "name": "Denver city",
-   "county_fips": "08059",
+   "county_fips": "08031",
    "window": {
-    "start": "2024-03-20",
-    "end": "2026-03-20"
+    "start": "2024-02-21",
+    "end": "2026-02-21"
    },
    "summary": {
     "all": {
-     "n": 1,
-     "median": null,
-     "why": "fewer than 20 sales"
+     "n": 16069,
+     "median": 599000,
+     "p25": 415000,
+     "p75": 875000
     },
     "single_family": {
-     "n": 1,
-     "median": null,
-     "why": "fewer than 20 sales"
+     "n": 9513,
+     "median": 698000,
+     "p25": 504430,
+     "p75": 995000
     },
     "condo_townhome": {
-     "n": 0,
-     "median": null,
-     "why": "fewer than 20 sales"
+     "n": 6425,
+     "median": 430000,
+     "p25": 300000,
+     "p75": 680000
     },
     "other": {
-     "n": 0,
-     "median": null,
-     "why": "fewer than 20 sales"
+     "n": 131,
+     "median": 700000,
+     "p25": 556500,
+     "p75": 972500
     }
    }
   },
@@ -2586,31 +2551,35 @@
   },
   "0824785": {
    "name": "Englewood city",
-   "county_fips": "08031",
+   "county_fips": "08005",
    "window": {
-    "start": "2024-02-21",
-    "end": "2026-02-21"
+    "start": "2024-01-16",
+    "end": "2026-01-16"
    },
    "summary": {
     "all": {
-     "n": 5,
-     "median": null,
-     "why": "fewer than 20 sales"
+     "n": 717,
+     "median": 575000,
+     "p25": 471200,
+     "p75": 710000
     },
     "single_family": {
-     "n": 5,
-     "median": null,
-     "why": "fewer than 20 sales"
+     "n": 644,
+     "median": 575000,
+     "p25": 483250,
+     "p75": 710000
     },
     "condo_townhome": {
-     "n": 0,
-     "median": null,
-     "why": "fewer than 20 sales"
+     "n": 42,
+     "median": 289000,
+     "p25": 252425,
+     "p75": 589000
     },
     "other": {
-     "n": 0,
-     "median": null,
-     "why": "fewer than 20 sales"
+     "n": 31,
+     "median": 625000,
+     "p25": 525500,
+     "p75": 757250
     }
    }
   },
@@ -2644,6 +2613,10 @@
      "p25": 598500,
      "p75": 859700
     }
+   },
+   "county_part": {
+    "fips": "08123",
+    "share_of_people": 0.584
    }
   },
   "0825280": {
@@ -3383,24 +3356,26 @@
   },
   "0837220": {
    "name": "Holly Hills CDP",
-   "county_fips": "08031",
+   "county_fips": "08005",
    "window": {
-    "start": "2024-02-21",
-    "end": "2026-02-21"
+    "start": "2024-01-16",
+    "end": "2026-01-16"
    },
    "summary": {
     "all": {
-     "n": 2,
-     "median": null,
-     "why": "fewer than 20 sales"
+     "n": 73,
+     "median": 720000,
+     "p25": 618000,
+     "p75": 865000
     },
     "single_family": {
-     "n": 1,
-     "median": null,
-     "why": "fewer than 20 sales"
+     "n": 73,
+     "median": 720000,
+     "p25": 618000,
+     "p75": 865000
     },
     "condo_townhome": {
-     "n": 1,
+     "n": 0,
      "median": null,
      "why": "fewer than 20 sales"
     },
@@ -3565,6 +3540,10 @@
      "p25": 408300,
      "p75": 540900
     }
+   },
+   "county_part": {
+    "fips": "08123",
+    "share_of_people": 0.727
    }
   },
   "0840185": {
@@ -3855,34 +3834,40 @@
   },
   "0845255": {
    "name": "Littleton city",
-   "county_fips": "08059",
+   "county_fips": "08005",
    "window": {
-    "start": "2024-03-20",
-    "end": "2026-03-20"
+    "start": "2024-01-16",
+    "end": "2026-01-16"
    },
    "summary": {
     "all": {
-     "n": 37,
-     "median": 842500,
-     "p25": 715000,
-     "p75": 1049900
+     "n": 1008,
+     "median": 616200,
+     "p25": 466125,
+     "p75": 782500
     },
     "single_family": {
-     "n": 31,
-     "median": 890000,
-     "p25": 792500,
-     "p75": 1087500
+     "n": 766,
+     "median": 681000,
+     "p25": 550000,
+     "p75": 854500
     },
     "condo_townhome": {
-     "n": 6,
-     "median": null,
-     "why": "fewer than 20 sales"
+     "n": 174,
+     "median": 402000,
+     "p25": 330000,
+     "p75": 456531
     },
     "other": {
-     "n": 0,
-     "median": null,
-     "why": "fewer than 20 sales"
+     "n": 68,
+     "median": 109750,
+     "p25": 74750,
+     "p75": 567500
     }
+   },
+   "county_part": {
+    "fips": "08005",
+    "share_of_people": 0.937
    }
   },
   "0845530": {
@@ -3915,6 +3900,10 @@
      "p25": 404500,
      "p75": 500000
     }
+   },
+   "county_part": {
+    "fips": "08123",
+    "share_of_people": 1.0
    }
   },
   "0845750": {
@@ -4969,38 +4958,6 @@
     }
    }
   },
-  "0874375": {
-   "name": "Strasburg CDP",
-   "county_fips": "08005",
-   "window": {
-    "start": "2024-01-16",
-    "end": "2026-01-16"
-   },
-   "summary": {
-    "all": {
-     "n": 25,
-     "median": 675000,
-     "p25": 600000,
-     "p75": 708000
-    },
-    "single_family": {
-     "n": 23,
-     "median": 680000,
-     "p25": 622500,
-     "p75": 735000
-    },
-    "condo_townhome": {
-     "n": 0,
-     "median": null,
-     "why": "fewer than 20 sales"
-    },
-    "other": {
-     "n": 2,
-     "median": null,
-     "why": "fewer than 20 sales"
-    }
-   }
-  },
   "0880040": {
    "name": "Vail town",
    "county_fips": "08037",
@@ -5061,39 +5018,10 @@
      "median": null,
      "why": "fewer than 20 sales"
     }
-   }
-  },
-  "0883835": {
-   "name": "Westminster city",
-   "county_fips": "08059",
-   "window": {
-    "start": "2024-03-20",
-    "end": "2026-03-20"
    },
-   "summary": {
-    "all": {
-     "n": 952,
-     "median": 545000,
-     "p25": 445000,
-     "p75": 621750
-    },
-    "single_family": {
-     "n": 699,
-     "median": 575000,
-     "p25": 519950,
-     "p75": 646000
-    },
-    "condo_townhome": {
-     "n": 241,
-     "median": 357500,
-     "p25": 300000,
-     "p75": 425000
-    },
-    "other": {
-     "n": 12,
-     "median": null,
-     "why": "fewer than 20 sales"
-    }
+   "county_part": {
+    "fips": "08005",
+    "share_of_people": 0.928
    }
   },
   "0884042": {
@@ -5192,6 +5120,10 @@
      "p25": 466000,
      "p75": 710000
     }
+   },
+   "county_part": {
+    "fips": "08123",
+    "share_of_people": 0.771
    }
   },
   "0886200": {

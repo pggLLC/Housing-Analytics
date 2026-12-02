@@ -40,6 +40,7 @@ import argparse
 import datetime as dt
 import io
 import json
+import math
 import os
 import re
 import statistics
@@ -51,6 +52,24 @@ import urllib.request
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 OUT = os.path.join(ROOT, 'data', 'hna', 'assessor-sales.json')
 PLACES = os.path.join(ROOT, 'data', 'co-place-boundaries.geojson')
+HOME_COUNTY = os.path.join(ROOT, 'data', 'hna', 'derived', 'place_county_lookup.json')
+CROSS_COUNTY = os.path.join(ROOT, 'data', 'hna', 'cross-county-places.json')
+
+
+def load_json(path):
+    with open(path) as f:
+        return json.load(f)
+
+
+def town_counties():
+    """Each town's main county, and for a town in more than one county, its share of people in each."""
+    home = load_json(HOME_COUNTY)['places']
+    shares = {}
+    for g, p in (load_json(CROSS_COUNTY).get('places') or {}).items():
+        tot = sum(x.get('population') or 0 for x in p.get('all_counties') or [])
+        if tot:
+            shares[g] = {x['fips']: (x.get('population') or 0) / tot for x in p['all_counties']}
+    return home, shares
 
 STATE_LAYER = 'https://gis.colorado.gov/Public/rest/services/Address_and_Parcel/Colorado_Public_Parcels/MapServer/0'
 STATE_PAGE = 'https://gis.colorado.gov/public/rest/services/Address_and_Parcel'
@@ -71,6 +90,7 @@ def get(url, params=None, timeout=180, tries=4):
             if i == tries - 1:
                 raise
             time.sleep(2 ** i * 3)
+    raise RuntimeError('unreachable')
 
 
 def getjson(url, params=None):
@@ -103,13 +123,13 @@ def num(v):
         n = float(str(v).replace(',', '').replace('$', ''))
     except (TypeError, ValueError):
         return None
-    return n if n == n else None
+    return None if math.isnan(n) else n
 
 
 # ---- places -------------------------------------------------------------------------------
 
 def load_places():
-    d = json.load(open(PLACES))
+    d = load_json(PLACES)
     out = []
     for f in d['features']:
         g = f['geometry']
@@ -380,7 +400,10 @@ def months_before(iso_date, months):
     while m <= 0:
         m += 12
         y -= 1
-    return '%04d-%02d-%02d' % (y, m, min(d, 28))
+    # Keep the day, clamped to the target month's last day (2026-07-31 less 24 months is 2024-07-31; 2026-03-31
+    # less one month is 2026-02-28).
+    last = (dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)).day
+    return '%04d-%02d-%02d' % (y, m, min(d, last))
 
 
 def stats(prices):
@@ -401,7 +424,7 @@ def summarise(sales, deed_flag):
     return out
 
 
-def build_county(slug, places, names):
+def build_county(slug, places, names, home, shares):
     c = COUNTIES[slug]
     raw = [s for s in c['read']() if s.get('key') and s.get('date') and s.get('price')]
     # One row per parcel and sale (some services repeat a parcel for each co-owner).
@@ -436,21 +459,32 @@ def build_county(slug, places, names):
     by_place = {}
     unplaced = 0
     for s in rows:
-        g = place_of(s['x'], s['y'], places) if s.get('x') is not None else None
-        if g is None and s.get('x') is None:
+        # A sale with no location counts in the county's totals only: it may lie inside a town, so it joins
+        # neither a town nor the unincorporated group (Codex, PR #3150).
+        if s.get('x') is None:
             unplaced += 1
+            continue
+        g = place_of(s['x'], s['y'], places)
         by_place.setdefault(g or 'unincorporated', []).append(s)
     county = dict(name=c['name'] + ' County', source=c['source'], source_url=c['url'], note=c['note'],
                   window=dict(start=start, end=latest), sales=len(rows), sales_each_year=halves, bulk_sales_dropped=dropped_bulk, future_dated_dropped=future,
                   sales_without_location=unplaced, summary=summarise(rows, c['deed_flag']),
                   condos_undercounted=bool(c.get('condos_short')))
-    places_out = {}
+    places_out, other = {}, 0
     for g, ss in by_place.items():
         if g == 'unincorporated':
             county['unincorporated'] = summarise(ss, c['deed_flag'])
             continue
+        # A town in more than one county takes its figure from its main county only, so one county's build never
+        # overwrites another's; sales in the part of a town whose main county is another are counted here only.
+        if home.get(g, c['fips']) != c['fips']:
+            other += len(ss)
+            continue
         places_out[g] = dict(name=names[g], county_fips=c['fips'], window=dict(start=start, end=latest),
                              summary=summarise(ss, c['deed_flag']))
+        if g in shares:
+            places_out[g]['county_part'] = dict(fips=c['fips'], share_of_people=round(shares[g].get(c['fips'], 0), 3))
+    county['sales_in_other_county_towns'] = other
     print('%s: %d sales %s..%s, %d bulk dropped, %d without location, %d places' % (
         c['name'], len(rows), start, latest, dropped_bulk, unplaced, len(places_out)), file=sys.stderr)
     return county, places_out
@@ -462,8 +496,12 @@ def main():
     args = ap.parse_args()
     slugs = args.county or list(COUNTIES)
     places = load_places()
+    home, shares = town_counties()
     names = {g: n for g, n, _, _ in places}
-    old = json.load(open(OUT)) if os.path.exists(OUT) else {}
+    old = {}
+    if os.path.exists(OUT):
+        with open(OUT) as f:
+            old = json.load(f)
     counties = dict(old.get('counties') or {})
     out_places = dict(old.get('places') or {})
     # Reasons a county is not built: the fixed list, plus any county an earlier run found incomplete.
@@ -472,7 +510,7 @@ def main():
     not_yet.update(NOT_YET)
     for slug in slugs:
         fips = COUNTIES[slug]['fips']
-        county, ps = build_county(slug, places, names)
+        county, ps = build_county(slug, places, names, home, shares)
         for g in [g for g, p in out_places.items() if p.get('county_fips') == fips]:
             del out_places[g]
         if county is None:

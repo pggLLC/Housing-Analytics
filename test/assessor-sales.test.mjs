@@ -52,6 +52,15 @@ for (const [geoid, p] of Object.entries(doc.places)) {
   assert.ok(doc.counties[p.county_fips], `${p.name}: its county ${p.county_fips} is built`);
   assert.deepStrictEqual(p.window, doc.counties[p.county_fips].window, `${p.name}: same window as its county`);
   checkSummary(p.name, p.summary);
+  if (p.county_part) assert.ok(p.county_part.fips === p.county_fips && p.county_part.share_of_people > 0 && p.county_part.share_of_people <= 1, `${p.name}: the county part it covers`);
+}
+
+// Every sale is in one town, the unincorporated group, a town whose main county is another (counted, not shown),
+// or without a location: never two, never none. A town in more than one county says which part its figure covers.
+for (const [fips, c] of counties) {
+  const inTowns = Object.values(doc.places).filter(p => p.county_fips === fips).reduce((a, p) => a + p.summary.all.n, 0);
+  assert.strictEqual(inTowns + (c.unincorporated ? c.unincorporated.all.n : 0) + c.sales_in_other_county_towns + c.sales_without_location, c.sales,
+    `${c.name}: towns, unincorporated, other counties' towns and unlocated add up to all sales`);
 }
 
 // Nothing that names a home or a person.
