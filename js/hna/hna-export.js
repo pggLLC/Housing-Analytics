@@ -2140,9 +2140,8 @@
       // A picture ({ dataUrl, w, h } from _chartPicture, _locatorPicture or _gapPicture) at widthPt across,
       // keeping its shape. One that nearly fits the rest of the page is drawn a little smaller there instead
       // of leaving the space blank and starting a new page.
-      function drawPicture(pic, caption, widthPt, opts) {
+      function drawPicture(pic, caption, widthPt) {
         if (!pic || !pic.dataUrl) return false;
-        opts = opts || {};
         let drawW = Math.min(widthPt || CONTENT_W, CONTENT_W);
         let imgH = drawW * pic.h / pic.w;
         const room = (PAGE_H - MARGIN) - y - 24;
