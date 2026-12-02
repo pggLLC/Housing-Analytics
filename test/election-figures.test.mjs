@@ -30,21 +30,26 @@ test('every brief figure exists under assets/briefs and has alt text and a sourc
   }
 });
 
-test('local-measure alt text carries each unofficial yes share in the ballot rows', () => {
+test('local-measure alt text carries each yes share in the ballot rows, and their stage', () => {
   const dir = path.join(ROOT, 'data/policy/ballot-2026/counties');
   const shares = [];
+  const stages = new Set();
   for (const f of fs.readdirSync(dir)) {
     for (const e of JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).entries || []) {
       const note = (e.history || []).at(-1)?.note || '';
       const m = note.match(/Yes [\d,]+ \(([\d.]+)%\), No/);
       if (m) shares.push(Number(m[1]).toFixed(1) + '%');
+      if (m) stages.add(e.result?.stage || 'unofficial');
     }
   }
   assert.ok(shares.length >= 8);
   for (const id of ['local-measures-map', 'local-measures-yes-share']) {
     const alt = figures.find((s) => s.id === id).figure.alt;
     for (const s of shares) assert.ok(alt.includes(s), id + ' alt text is missing ' + s);
-    assert.match(alt, /unofficial/i);
+    // Say how final the counts are: "unofficial" while any row is, "certified" once all are.
+    if (stages.has('unofficial')) assert.match(alt, /unofficial/i);
+    else assert.match(alt, /certified/i);
+    if (!stages.has('certified')) assert.doesNotMatch(alt, /certified/i);
   }
 });
 

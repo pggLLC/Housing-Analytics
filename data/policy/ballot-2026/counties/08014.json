@@ -95,7 +95,7 @@
           "sunset": null
         }
       },
-      "status": "on_ballot",
+      "status": "passed",
       "sources": {
         "certification": null,
         "official_text": {
@@ -115,6 +115,10 @@
         {
           "section": "Broomfield Ballot Question No. 1A — ballot question text (official sample ballot, Style 413-01)",
           "quote": "SHALL THE CITY AND COUNTY OF BROOMFIELD LODGING TAXES BE INCREASED UP TO $3,300,000.00 ANNUALLY IN 2027, THE FIRST FULL FISCAL YEAR OF COLLECTION, AND BY WHATEVER AMOUNT IS RAISED ANNUALLY THEREAFTER, BY INCREASING THE LODGING TAX RATE BY FOUR POINT FOUR PERCENT (4.4%) FOR A TOTAL RATE OF SIX PERCENT (6%) ON THE RENTAL FEE, PRICE, OR OTHER CONSIDERATION PAID OR CHARGED FOR THE SHORT-TERM RENTAL (LESS THAN 30 CONSECUTIVE DAYS) OF ANY ROOM, ACCOMMODATION, OR SPACE IN ANY HOTEL, INN, BED AND BREAKFAST RESIDENCE, OR ANY OTHER PLACE THAT PROVIDES SLEEPING ROOMS, SLEEPING FACILITIES, OR ACCOMMODATIONS FOR CONSIDERATION LOCATED WITHIN THE CITY AND COUNTY OF BROOMFIELD, COMMENCING ON JANUARY 1, 2027, WITH THE REVENUES OF SUCH LODGING TAX TO BE DEDICATED FOR USE BY THE HOUSING AUTHORITY OF THE CITY AND COUNTY OF BROOMFIELD TO PRESERVE AND EXPAND HOUSING OPPORTUNITIES IN BROOMFIELD, THE HOUSING AUTHORITY BEING GOVERNED BY A BOARD APPOINTED BY THE CITY COUNCIL AND REQUIRED TO PROVIDE ANNUAL EXPENDITURES REPORTS TO THE CITY COUNCIL, AND SHALL ALL REVENUES FROM SUCH TAXES AND ANY EARNINGS THEREON BE COLLECTED, RETAINED, AND SPENT AS A VOTER-APPROVED REVENUE CHANGE WITHOUT LIMITATION OR CONDITION, AND NOTWITHSTANDING ANY REVENUE OR EXPENDITURE LIMITATIONS CONTAINED IN ARTICLE X SECTION 20 OF THE COLORADO CONSTITUTION OR ANY OTHER LAW?"
+        },
+        {
+          "section": "certified results",
+          "quote": "Broomfield Ballot Question 1A Yes/For 50.69% 19,501 No/Against 49.31% 18,968"
         }
       ],
       "verification": {
@@ -123,14 +127,22 @@
         "checked": "2026-09-26"
       },
       "limitations": [
-        "Unofficial count read 2026-11-04 from the Broomfield County election night results page (last updated 11/3/2026 10:55 PM MST): Yes 19,259 (50.7%), No 18,735 (49.3%), 37,994 votes. No outcome is recorded yet because the margin is under five points; ballots still being counted or cured could change it. Status stays on the ballot until a later count or the certified canvass settles it.",
+        "Certified result read 2026-12-02 from the Broomfield County official results page (\"Official Results\", last updated 2026-11-20): Yes 19,501 (50.7%), No 18,968 (49.3%), 38,469 votes. Recorded as passed; the county canvass has certified it. The unofficial count was too close to record an outcome.",
         "The sample ballot prints the question in all capitals; the quote reproduces it as printed. The broomfield.org TABOR Notices page gives the same text in mixed case and states it 'will be in all caps on the ballots'.",
         "Row assignment: the City and County of Broomfield is a consolidated city-county. The sample ballot lists this question under the 'County Ballot Measures' section with a county-series number (1A) and the text refers to 'the City and County of Broomfield'; it is not labelled a city question, so it is attached to the county row (08014), not the Broomfield (city) row (0809280).",
         "Origin 'referred' is not stated on the ballot or TABOR page; the referring ordinance/resolution was not located or read. The TABOR page says the City and County is soliciting TABOR comments on it, and a search result mentions City Council Resolution No. 2026-126 'supporting' Ballot Item 1A (not read, not cited). As of 2026-09-26 the origin is kept as 'referred' provisionally, until the referring ordinance or resolution can be read.",
         "The mailed TABOR notice itself (with pro/con comment summaries and fiscal information) was not found posted as of 2026-09-26; the TABOR Notices page carries only the comment solicitation and the full question text.",
         "The sample ballot is hosted on Google Drive (folder linked from the official Broomfield Elections page), not on broomfield.org directly."
       ],
-      "result": null,
+      "result": {
+        "outcome": "passed",
+        "stage": "certified",
+        "source": {
+          "url": "https://results.enr.clarityelections.com/CO/Broomfield/127416/",
+          "retrieved": "2026-12-02"
+        },
+        "as_of": "2026-11-20"
+      },
       "history": [
         {
           "checked": "2026-11-04",
@@ -139,9 +151,17 @@
             "url": "https://results.enr.clarityelections.com/CO/Broomfield/127416/",
             "retrieved": "2026-11-04"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Certified result read 2026-12-02 from the Broomfield County official results page (\"Official Results\", last updated 2026-11-20): Yes 19,501 (50.7%), No 18,968 (49.3%), 38,469 votes. Recorded as passed; the county canvass has certified it. The unofficial count was too close to record an outcome.",
+          "source": {
+            "url": "https://results.enr.clarityelections.com/CO/Broomfield/127416/",
+            "retrieved": "2026-12-02"
+          }
         }
       ],
-      "archived": false
+      "archived": true
     }
   ]
 }

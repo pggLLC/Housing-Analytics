@@ -145,9 +145,14 @@
             "url": "https://tracer.sos.colorado.gov/PublicSite/SearchPages/CandidateSearch.aspx",
             "retrieved": "2026-09-26"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
         }
       ],
-      "archived": false,
+      "archived": true,
       "reviewed_sources": [
         {
           "url": "https://www.victor2026.com/",
@@ -216,9 +221,14 @@
             "url": "https://tracer.sos.colorado.gov/PublicSite/SearchPages/CandidateSearch.aspx",
             "retrieved": "2026-09-26"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
         }
       ],
-      "archived": false,
+      "archived": true,
       "reviewed_sources": [
         {
           "url": "https://philforcolorado.com/",
@@ -270,9 +280,14 @@
             "url": "https://www.cpr.org/2026/09/25/vg-2026-governor-third-party-voter-guide/",
             "retrieved": "2026-09-26"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
         }
       ],
-      "archived": false
+      "archived": true
     },
     {
       "candidate": "Eric Mulder / Wayne Harlos",
@@ -301,9 +316,14 @@
             "url": "https://tracer.sos.colorado.gov/PublicSite/SearchPages/CandidateSearch.aspx",
             "retrieved": "2026-09-26"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
         }
       ],
-      "archived": false,
+      "archived": true,
       "reviewed_sources": [
         {
           "url": "https://www.mulderforgovernor.org/",
@@ -359,9 +379,14 @@
             "url": "https://tracer.sos.colorado.gov/PublicSite/SearchPages/CandidateSearch.aspx",
             "retrieved": "2026-09-26"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
         }
       ],
-      "archived": false,
+      "archived": true,
       "reviewed_sources": [
         {
           "url": "https://jeffpeckman.com/",
@@ -433,9 +458,14 @@
             "url": "https://tracer.sos.colorado.gov/PublicSite/SearchPages/CandidateSearch.aspx",
             "retrieved": "2026-09-26"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
         }
       ],
-      "archived": false,
+      "archived": true,
       "reviewed_sources": [
         {
           "url": "https://erikunderwood.com/",
@@ -503,9 +533,14 @@
             "url": "https://tracer.sos.colorado.gov/PublicSite/SearchPages/CandidateSearch.aspx",
             "retrieved": "2026-09-26"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
         }
       ],
-      "archived": false,
+      "archived": true,
       "reviewed_sources": [
         {
           "url": "https://www.greglopez.co/",
@@ -552,9 +587,14 @@
             "url": "https://tracer.sos.colorado.gov/PublicSite/SearchPages/CandidateSearch.aspx",
             "retrieved": "2026-09-26"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
         }
       ],
-      "archived": false,
+      "archived": true,
       "reviewed_sources": [
         {
           "url": "https://michaelallenforcolorado.com/",
@@ -597,9 +637,14 @@
             "url": "https://tracer.sos.colorado.gov/PublicSite/SearchPages/CandidateSearch.aspx",
             "retrieved": "2026-09-26"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
         }
       ],
-      "archived": false,
+      "archived": true,
       "reviewed_sources": [
         {
           "url": "https://www.jenaforcolorado.com/",
@@ -655,8 +700,14 @@
         "by": "CPR News"
       },
       "proposed_appointments": [],
-      "history": [],
-      "archived": false
+      "history": [
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
+        }
+      ],
+      "archived": true
     },
     {
       "candidate": "Amanda Gonzalez",
@@ -685,9 +736,14 @@
             "url": "https://tracer.sos.colorado.gov/PublicSite/SearchPages/CandidateSearch.aspx",
             "retrieved": "2026-09-26"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
         }
       ],
-      "archived": false,
+      "archived": true,
       "reviewed_sources": [
         {
           "url": "https://www.amandaforcolorado.com/",
@@ -734,9 +790,14 @@
             "url": "https://tracer.sos.colorado.gov/PublicSite/SearchPages/CandidateSearch.aspx",
             "retrieved": "2026-09-26"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
         }
       ],
-      "archived": false,
+      "archived": true,
       "reviewed_sources": [
         {
           "url": "https://wileyforcolorado.com/",
@@ -783,9 +844,14 @@
             "url": "https://tracer.sos.colorado.gov/PublicSite/SearchPages/CandidateSearch.aspx",
             "retrieved": "2026-09-26"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
         }
       ],
-      "archived": false,
+      "archived": true,
       "reviewed_sources": [
         {
           "url": "https://seanvadneyforsos.org/",
@@ -825,9 +891,14 @@
             "url": "https://www.cpr.org/2026/09/25/vg-2026-secretary-of-state-third-party-voter-guide/",
             "retrieved": "2026-09-26"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
         }
       ],
-      "archived": false
+      "archived": true
     },
     {
       "candidate": "Celeste Landry",
@@ -856,9 +927,14 @@
             "url": "https://tracer.sos.colorado.gov/PublicSite/SearchPages/CandidateSearch.aspx",
             "retrieved": "2026-09-26"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
         }
       ],
-      "archived": false,
+      "archived": true,
       "reviewed_sources": [
         {
           "url": "https://www.celeste4sos.com/",
@@ -907,9 +983,14 @@
             "url": "https://tracer.sos.colorado.gov/PublicSite/SearchPages/CandidateSearch.aspx",
             "retrieved": "2026-09-26"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
         }
       ],
-      "archived": false,
+      "archived": true,
       "reviewed_sources": [
         {
           "url": "https://bridgesforcolorado.com/",
@@ -952,9 +1033,14 @@
             "url": "https://tracer.sos.colorado.gov/PublicSite/SearchPages/CandidateSearch.aspx",
             "retrieved": "2026-09-26"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
         }
       ],
-      "archived": false,
+      "archived": true,
       "reviewed_sources": [
         {
           "url": "https://kevingrantham.com/",
@@ -998,9 +1084,14 @@
             "url": "https://www.cpr.org/2026/09/25/vg-2026-state-treasurer-third-party-voter-guide/",
             "retrieved": "2026-09-26"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
         }
       ],
-      "archived": false
+      "archived": true
     },
     {
       "candidate": "Marilee Langner Sturgis",
@@ -1026,9 +1117,14 @@
             "url": "https://www.cpr.org/2026/09/25/vg-2026-state-treasurer-third-party-voter-guide/",
             "retrieved": "2026-09-26"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Archived after the November 3, 2026 election.",
+          "source": null
         }
       ],
-      "archived": false
+      "archived": true
     }
   ]
 }

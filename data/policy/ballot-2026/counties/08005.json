@@ -454,6 +454,10 @@
         {
           "section": "City of Cherry Hills Village Ballot Question 2C — ballot question text",
           "quote": "Shall Article 1 of the City of Cherry Hills Village Home Rule Charter, entitled \"General Provisions,\" be amended to add a new Section 1.6 entitled \"Home Rule Authority to Regulate the Use of Land\", as set forth below? 1.6. Home Rule Authority to Regulate the Use of Land. The authority to plan for, zone, and regulate density, the uses of land, the location and character of structures, and the development of real property within the City are matters of local and municipal concern vested in the City by the Colorado Constitution and this Charter, and such matters shall be regulated only in accordance with this Charter and ordinances enacted pursuant to this Charter. The City shall not be required to adopt or implement laws, standards, approval processes, assessments, plans, or reports on such matters other than as may be enacted by the City Council pursuant to Section 3.1 of this Charter or the voters of the City pursuant to Section 13.11 of this Charter, irrespective of state mandates to do so."
+        },
+        {
+          "section": "certified results",
+          "quote": "City of Cherry Hills Village Ballot Question 2C Yes/For 84.48% 2,929 No/Against 15.52% 538"
         }
       ],
       "verification": {
@@ -462,19 +466,19 @@
         "checked": "2026-09-26"
       },
       "limitations": [
-        "Unofficial result read 2026-11-04 from the Arapahoe County election night results page (last updated 11/3/2026 11:29 PM MST): Yes 2,210 (84.2%), No 414 (15.8%), 2,624 votes. Recorded as passed; the count is not final until the county canvass certifies it.",
+        "Certified result read 2026-12-02 from the Arapahoe County official results page (\"Official Results\", last updated 2026-11-23): Yes 2,929 (84.5%), No 538 (15.5%), 3,467 votes. Recorded as passed; the county canvass has certified it.",
         "No TABOR notice applies (not a tax/debt issue). Question text also matches the City's Election Information page, which states Council referred it by Ordinance 8, Series 2026 on August 18, 2026.",
         "Ordinance 8, Series 2026 PDF was downloaded but has no extractable text (image-only scan); its content was not read, so it is not cited as the resolution source.",
         "Classified as a land-use measure because it concerns authority over zoning, density and land use in relation to state mandates; the legal effect on state housing/land-use laws is not assessed here. Inclusion confirmed on review (2026-09-26)."
       ],
       "result": {
         "outcome": "passed",
-        "stage": "unofficial",
+        "stage": "certified",
         "source": {
           "url": "https://results.enr.clarityelections.com/CO/Arapahoe/127409/",
-          "retrieved": "2026-11-04"
+          "retrieved": "2026-12-02"
         },
-        "as_of": "2026-11-04"
+        "as_of": "2026-11-23"
       },
       "history": [
         {
@@ -484,9 +488,17 @@
             "url": "https://results.enr.clarityelections.com/CO/Arapahoe/127409/",
             "retrieved": "2026-11-04"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Certified result read 2026-12-02 from the Arapahoe County official results page (\"Official Results\", last updated 2026-11-23): Yes 2,929 (84.5%), No 538 (15.5%), 3,467 votes. Recorded as passed; the county canvass has certified it.",
+          "source": {
+            "url": "https://results.enr.clarityelections.com/CO/Arapahoe/127409/",
+            "retrieved": "2026-12-02"
+          }
         }
       ],
-      "archived": false
+      "archived": true
     }
   ]
 }
