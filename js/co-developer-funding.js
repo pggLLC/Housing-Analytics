@@ -47,6 +47,7 @@
     rolling: 'Rolling',
     annual: 'Annual round',
     rounds: 'Periodic rounds',
+    scheduled: 'Next round scheduled',
     closed: 'Closed',
     watch: 'No round announced',
     ending: 'Ending',
@@ -172,6 +173,8 @@
 
   /* ── Project finder ─────────────────────────────────────────── */
   function fit() { return global.FundingFit || null; }
+  // The round in force today from the program's dated rounds, else its stored status (Codex model audit F4).
+  function curStatus(p) { var F = fit(); return F && F.currentStatus ? F.currentStatus(p) : p.status; }
 
   function finderActive() {
     return !!(query.execution || query.projectType || query.county || query.openOnly || query.includeSupport);
@@ -313,7 +316,7 @@
       '</tr></thead>';
     var body = COMPARE_ROWS.map(function (r) {
       return '<tr><th scope="row">' + escapeHtml(r[1]) + '</th>' + ps.map(function (p) {
-        if (r[0] === 'status') return '<td>' + escapeHtml(STATUS_LABELS[p.status] || 'Not stated') + '</td>';
+        if (r[0] === 'status') return '<td>' + escapeHtml(STATUS_LABELS[curStatus(p)] || 'Not stated') + '</td>';
         var v = p[r[0]];
         if (v == null || v === '') {
           var why = unverifiedReason(p, r[0]);
@@ -349,7 +352,7 @@
   }
 
   function programCard(p, catLabel) {
-    var status = STATUS_LABELS[p.status] || null;
+    var F = fit(), st = curStatus(p), status = STATUS_LABELS[st] || null, roundTxt = F && F.roundNote ? F.roundNote(p) : null;
     var types = [].concat(p.funding_type || []).map(function (t) { return TYPE_LABELS[t]; }).filter(Boolean);
     var type = types.length ? types.join(' or ') : null;
     var sources = (p.sources || []).map(function (s) { return '<li>' + extLink(s.url, s.label) + '</li>'; }).join('');
@@ -363,7 +366,8 @@
         '<span class="df-card-name">' + escapeHtml(p.name) + '</span>' +
         '<span class="df-card-meta">' + escapeHtml(p.administrator) +
           (type ? ' · ' + escapeHtml(type) : '') +
-          (status ? ' · <span class="df-status df-status-' + escapeHtml(p.status) + '">' + escapeHtml(status) + '</span>' : '') +
+          (status ? ' · <span class="df-status df-status-' + escapeHtml(st) + '">' + escapeHtml(status) + '</span>' : '') +
+          (roundTxt ? ' · <span class="df-round">' + escapeHtml(roundTxt) + '</span>' : '') +
         '</span>' +
       '</span></summary>' +
       '<div class="df-card-body">' +

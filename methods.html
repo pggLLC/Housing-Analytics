@@ -132,7 +132,7 @@
         <p class="mx-byline">
           <span>Paul Glasgow &mdash; <a href="https://pggllc.org">pggLLC</a>, working with AI</span>
           <span>COHO Analytics &mdash; the sole product of pggLLC</span>
-          <span>Constants extracted from source at commit <code data-figure="methods.extracted_at_commit">64d695cfb</code></span>
+          <span>Constants extracted from source at commit <code data-figure="methods.extracted_at_commit">6a0873a1a8</code></span>
           <span>Companion to the <a href="working-paper.html">working paper</a></span>
           <span>Every section last read against its code on <time data-spec-reviewed>2026-10-10</time></span>
         </p>
@@ -259,9 +259,10 @@
         <div class="col">
           <p>
             HUD's CHAS tables are the only public source crossing cost burden with AMI band and
-            tenure. They publish at tract level. Municipal boundaries do not follow tracts, so every
-            place-level figure in this system is an apportionment, and the weight is the whole
-            argument.
+            tenure. HUD also publishes them for each place, and since December 2026 a place&rsquo;s
+            figures are HUD&rsquo;s own wherever HUD publishes the place (481 of 482 places), with no
+            tract splitting. The apportionment below is kept only for a place HUD does not publish;
+            there, municipal boundaries do not follow tracts and the weight is the whole argument.
           </p>
         </div>
 
@@ -335,18 +336,22 @@
         <h2 id="m-anchor"><span class="num">03</span> The ACS occupied-household anchor</h2>
         <div class="col">
           <p>
-            Apportionment is geometrically defensible and demographically optimistic. Summed across
-            overlapping tracts it overcounts households in
-            <span data-figure="methods_data.anchor_overcount_places">151</span> of the
-            <span data-figure="methods_data.anchor_places_applied">405</span> Colorado places the
+            Since December 2026, <span data-figure="methods_data.anchor_places_hud">481</span> of
+            <span data-figure="methods_data.anchor_places_total">482</span> places carry HUD&rsquo;s
+            own CHAS place figures, which are not split from tracts, so this anchor has nothing to
+            correct there. It applies only where HUD publishes no place row. Apportionment is
+            geometrically defensible and demographically optimistic: summed across overlapping tracts
+            it overcounts households in
+            <span data-figure="methods_data.anchor_overcount_places">0</span> of the
+            <span data-figure="methods_data.anchor_places_applied">1</span> apportioned places the
             anchor can be checked against in the current build
-            (<span data-figure="methods_data.anchor_overcount_share" data-figure-format="percent">37%</span>:
+            (<span data-figure="methods_data.anchor_overcount_share" data-figure-format="percent">0%</span>:
             the apportioned household total exceeds the ACS occupied total before anchoring), and
-            under the <code>max</code> rule it must. The other
-            <span data-figure="methods_data.anchor_places_unmeasured">77</span> of
-            <span data-figure="methods_data.anchor_places_total">482</span> places lack ACS tenure
-            counts, so whether they overcount is not known. The correction anchors each place's tenure totals to an
-            independent source &mdash; the American Community Survey's occupied-unit counts &mdash;
+            under the <code>max</code> rule it can. A further
+            <span data-figure="methods_data.anchor_places_unmeasured">0</span> apportioned places lack
+            ACS tenure counts, so whether they overcount is not known. The correction anchors each
+            apportioned place's tenure totals to an independent source &mdash; the American Community
+            Survey's occupied-unit counts &mdash;
             and scales the bands to fit.
           </p>
         </div>
@@ -391,7 +396,10 @@ M*(P, b, t)  =  λ_t · M(P, b, t)</code>
           <p>
             Cost burden follows HUD's definition: a household is burdened above 30% of gross income
             for housing, severely burdened above 50%. Both are counted directly in CHAS rather than
-            derived, so the apportionment above carries them without further assumption.
+            derived, so the apportionment above carries them without further assumption. HUD rounds
+            each cell on its own, so in a small place the household-type cells can add up to more
+            than the band total; burdened counts are held to HUD&rsquo;s band total. Where a place has
+            no households in a tenure or band, its share is left blank (null), never 0%.
           </p>
         </div>
 
@@ -1144,11 +1152,12 @@ weighted_avg(F)  =  ───────────────       F* = { f
             <a href="https://mcdc.missouri.edu/applications/geocorr.html">Geocorr</a> and
             <a href="https://www.nhgis.org/geographic-crosswalks">NHGIS</a>, weight by where people
             actually live and form a true partition. They are the sounder method, and they have not
-            been adopted. There is also a simpler route: HUD publishes CHAS for places directly, and
-            this repository now holds those tables for
-            <span data-figure="methods_data.chas_place_table_places">482</span> places. Using them
-            would remove the apportionment for those places. Until that is done, &sect;8.3&rsquo;s
-            warning stands: the weights are not a partition, and place counts must not be summed.
+            been adopted. The simpler route is now taken: HUD publishes CHAS for places directly, this
+            repository holds those tables for
+            <span data-figure="methods_data.chas_place_table_places">482</span> places, and since
+            December 2026 they are used for every place HUD carries. The apportionment, and
+            &sect;8.3&rsquo;s warning that its weights are not a partition, apply only to the place
+            HUD does not publish.
           </p>
 
           <h3>The composite score: percentiles and published weights</h3>

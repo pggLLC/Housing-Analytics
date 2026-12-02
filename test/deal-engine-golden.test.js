@@ -1,5 +1,8 @@
 'use strict';
 // #2118: recorded on main BEFORE extracting arithmetic. Only invented data.
+// This file checks figures did not move, not that they are right (deal math deep dive, 30 Nov 2026: it kept the old
+// accrue-and-defer Prop 123 loan green). A PR that re-records it must name, in its body, the rule and source behind
+// each changed figure; correctness lives in test/deal-math-truth.test.js.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -28,6 +31,11 @@ async function run() {
       await page.evaluate(() => { const b = document.querySelector('.dcq-btn'); if (b && document.body.classList.contains('dcq-quick')) b.click(); }); // phone quick mode (29 Nov 2026): open the full calculator
       await page.waitForFunction(() => [...document.querySelectorAll('#dc-county-select option')].some(o => o.value === '08001'));
       await page.selectOption('#dc-county-select', '08001');
+      // Recorded at 1.20 coverage. The default moved to CHFA's 1.15 (paul, deal math deep dive 2; rules
+      // coho_assumptions.debt_coverage_default), so the recorded value is typed in; the 1.15 default itself is checked
+      // in test/deal-math-truth.test.js.
+      await page.fill('#dc-dcr', '1.20');
+      await page.dispatchEvent('#dc-dcr', 'input');
       if (scenario === 'B') {
         // Recorded when chfa_htf was the seeded tranche; new deals now seed 'other'
         // (CHFA HTF is a retired label), so choose it explicitly. Figures are unchanged.
@@ -62,7 +70,7 @@ async function run() {
       if (scenario === 'B') assert(captured.figures['dc-su-impact-note'].includes('$0/yr'), 'L1 accrued loan has no regular payment');
       if (!record) {
         const expected = JSON.parse(fs.readFileSync(fixturePath, 'utf8'));
-        if (scenario !== 'C') assert.deepEqual(captured.figures, require('./helpers/deal-engine-p-expected.cjs')(scenario, require('./helpers/deal-engine-g-expected.cjs')(scenario, require('./helpers/deal-engine-b1-expected.cjs')(scenario, require('./helpers/deal-engine-l1-expected.cjs')(scenario, expected.scenarios[scenario].figures)))), `scenario ${scenario}: every displayed figure is unchanged`);
+        if (scenario !== 'C') assert.deepEqual(require('./helpers/deal-engine-gc-expected.cjs').mask(captured.figures), require('./helpers/deal-engine-gc-expected.cjs')(scenario, require('./helpers/deal-engine-p-expected.cjs')(scenario, require('./helpers/deal-engine-g-expected.cjs')(scenario, require('./helpers/deal-engine-b1-expected.cjs')(scenario, require('./helpers/deal-engine-l1-expected.cjs')(scenario, expected.scenarios[scenario].figures))))), `scenario ${scenario}: every displayed figure is unchanged`);
         else for (const id of ['dc-r-noi-stab', 'dc-r-mortgage', 'dc-su-gap', 'dc-exit-noi', 'dc-exit-resale']) assert(captured.figures[id].includes('Enter the operating budget'), id + ': C has the missing-cost reason');
         const contract = await page.evaluate(() => {
           const expected = window.__DealCalc.getResult();
@@ -79,6 +87,13 @@ async function run() {
         });
         assert.deepEqual(contract.stored, contract.expected, 'getResult and event detail cannot mutate the stored result');
         assert.deepEqual(contract.eventResult, contract.expected, 'updated event carries the same unrounded result');
+      }
+      if (!record && scenario === 'B') {
+        // The committed-gap note says what the engine found, whatever its wording (see deal-engine-gc-expected.cjs).
+        const gc = await page.evaluate(() => Object.assign({ mainGap: window.__DealCalc.getResult().gap }, window.__DealCalc.getResult().gapCommitted));
+        const money = n => '$' + Math.round(n).toLocaleString('en-US');
+        const missing = require('./helpers/deal-engine-gc-expected.cjs').noteFacts(captured.figures['dc-su-gap-committed-note'], gc, money);
+        assert.deepEqual(missing, [], 'the committed-gap note leaves out: ' + missing.join(', '));
       }
       result.scenarios[scenario] = captured;
       console.log(`Golden ${scenario}: NOI ${captured.figures['dc-r-noi-stab']}, mortgage ${captured.figures['dc-r-mortgage']}, gap ${captured.figures['dc-su-gap']}; ${Object.keys(captured.figures).length} figures`);
@@ -111,7 +126,7 @@ async function run() {
   if (record) fs.writeFileSync(fixturePath, JSON.stringify(result, null, 2) + '\n');
   else {
     const expected = JSON.parse(fs.readFileSync(fixturePath, 'utf8'));
-    for (const scenario of ['A', 'B']) assert.deepEqual(result.scenarios[scenario].figures, require('./helpers/deal-engine-p-expected.cjs')(scenario, require('./helpers/deal-engine-g-expected.cjs')(scenario, require('./helpers/deal-engine-b1-expected.cjs')(scenario, require('./helpers/deal-engine-l1-expected.cjs')(scenario, expected.scenarios[scenario].figures)))), `scenario ${scenario}: every displayed figure is unchanged`);
+    for (const scenario of ['A', 'B']) assert.deepEqual(require('./helpers/deal-engine-gc-expected.cjs').mask(result.scenarios[scenario].figures), require('./helpers/deal-engine-gc-expected.cjs')(scenario, require('./helpers/deal-engine-p-expected.cjs')(scenario, require('./helpers/deal-engine-g-expected.cjs')(scenario, require('./helpers/deal-engine-b1-expected.cjs')(scenario, require('./helpers/deal-engine-l1-expected.cjs')(scenario, expected.scenarios[scenario].figures))))), `scenario ${scenario}: every displayed figure is unchanged`);
     console.log('deal-engine golden: PASS (invented A/B pinned with explicit L1 accrue-loan corrections; C blocks missing operating cost)');
   }
 }

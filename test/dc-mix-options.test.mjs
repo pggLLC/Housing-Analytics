@@ -64,8 +64,14 @@ try {
     return route.fulfill({ body: fs.readFileSync(f), contentType: mime[path.extname(f)] || 'application/octet-stream' });
   });
   await tab.goto(`${origin}/deal-calculator.html`, { waitUntil: 'load', timeout: 90000 });
+  // The page opens as the quick estimate at every width (1 Dec 2026); the mix card is in the full calculator, so open it.
+  await tab.waitForSelector('.dcq-btn', { state: 'attached', timeout: 60000 });
+  await tab.evaluate(() => { const b = document.querySelector('.dcq-btn'); if (b && document.body.classList.contains('dcq-quick')) b.click(); });
   await tab.waitForSelector('#dq-county option[value="08077"]', { state: 'attached', timeout: 60000 });
   await tab.selectOption('#dq-county', '08077');
+  // This Mesa scenario was recorded at 1.20 coverage, where the gap award is what stops the need going deeper
+  // (checked below). The default is now CHFA's 1.15 (paul, deal math deep dive 2); type the recorded value.
+  await tab.evaluate(() => { const e = document.getElementById('dc-dcr'); e.value = '1.20'; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); });
   await tab.waitForSelector('#dc-mix-options [data-mix-run]', { state: 'attached', timeout: 60000 });
   await tab.waitForFunction(() => /CHFA — \d{4}/.test((document.getElementById('dc-pro-forma-col') || {}).textContent || ''), null, { timeout: 20000 }).catch(() => {});
   let last = '';

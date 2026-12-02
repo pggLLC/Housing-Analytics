@@ -44,7 +44,7 @@
   var _creditRate = _cfg.creditRate9Pct || 0.09;
   var _equityPricingDefaults = {
     credit_9pct: _cfg.equityPrice9Pct || 0.82,
-    credit_4pct: _cfg.equityPrice4Pct || 0.83
+    credit_4pct: _cfg.equityPrice4Pct || 0.81
   };
   var EQUITY_PRICE_DEFAULT = _equityPricingDefaults.credit_9pct;
   var _amiGapData = null;       // cached co_ami_gap_by_county.json
@@ -438,7 +438,8 @@
     if (_equityPriceWritten && current != null) return defaultPrice;
     var shouldUpdate = opts.force || current == null ||
       Math.abs(current - (_cfg.equityPrice9Pct || 0.82)) < 0.0001 ||
-      Math.abs(current - (_cfg.equityPrice4Pct || 0.83)) < 0.0001;
+      Math.abs(current - (_cfg.equityPrice4Pct || 0.81)) < 0.0001 ||
+      Math.abs(current - 0.83) < 0.0001;
     if (shouldUpdate) {
       input.value = defaultPrice.toFixed(2);
       if (window.InputProvenance) window.InputProvenance.mark(input, { status: 'assumption',
@@ -450,10 +451,13 @@
     return defaultPrice;
   }
 
+  // 4% deals start at Novogradac's Colorado median (all credit types) when the file has one, else the national 4%
+  // average (paul, deal math deep dive 2: "colorado"). 9% deals start at the national 9% average.
   function _applyNovogradacPricingDefaults(doc, options) {
     var nat = doc && doc.pricing && doc.pricing.national_avg;
+    var co = doc && doc.pricing && doc.pricing.by_state && doc.pricing.by_state.CO;
     var nine = _numOrNull(nat && nat.credit_9pct);
-    var four = _numOrNull(nat && nat.credit_4pct);
+    var four = _numOrNull(co && co.median_all_credits) || _numOrNull(nat && nat.credit_4pct);
     if (!nine || !four) return false;
     _equityPricingDefaults = {
       credit_9pct: nine,
@@ -2742,6 +2746,10 @@
             <input id="dc-state-awarded" type="checkbox" style="width:1rem;height:1rem;margin-top:0.18rem;flex:0 0 auto;">
             <span>CHFA has awarded this state credit (a proposed amount does not count: CHFA sizes it with a three-test calculation this calculator does not model)</span>
           </label>
+          <label style="display:flex;align-items:flex-start;gap:0.55rem;margin-top:.35rem;font-size:var(--small);cursor:pointer;min-height:44px;">
+            <input id="dc-state-qb-increase" type="checkbox" style="width:1rem;height:1rem;margin-top:0.18rem;flex:0 0 auto;">
+            <span>CHFA approved a state credit above 30% of qualified basis. Without it, the six-year state credit is held to 30% of qualified basis (2027-2028 QAP 3.P.1).</span>
+          </label>
           <p style="font-size:var(--tiny);color:var(--muted);margin:.35rem 0;line-height:1.45;">State credit equity is a separate source from federal equity: each annual amount, within CHFA's limit for the application, over the six-year allocation. CHFA's limits apply per project and per applicant, with its affiliates, so other active applications leave less; these figures assume there are none.</p>
           <div role="group" aria-labelledby="dc-bond-h" style="margin-top:var(--sp2);">
             <p id="dc-bond-h" style="margin:0;font-size:var(--small);font-weight:600;">Tax-exempt bonds and construction loan (4% deals)</p>
@@ -2838,6 +2846,22 @@
       <fieldset data-dc-mode="rental" style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-bottom:var(--sp3);">
         <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Operating Income &amp; NOI</legend>
 
+        <!-- Housing authority partner: outside the auto-NOI inputs, so it can be answered in either NOI mode (Codex on HA #3105). -->
+        <label style="display:block;margin-bottom:var(--sp2);">
+          <span style="font-size:var(--small);color:var(--muted);">Housing authority partner?</span>
+          <select id="dc-ha-partner"
+            style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);font-size:var(--small);">
+            <option value="">Not answered yet</option>
+            <option value="no">No housing authority partner</option>
+            <option value="nonprofit">No, but a nonprofit controls the owner</option>
+            <option value="slp">Yes, special limited partner (no control)</option>
+            <option value="slp_nonprofit">Yes, special limited partner, and a nonprofit controls the owner</option>
+            <option value="gp">Yes, general partner or managing member with control</option>
+            <option value="sponsor">Yes, the housing authority is the sponsor</option>
+          </select>
+          <span style="font-size:var(--tiny);color:var(--muted);">Every deal should answer this. Any housing authority ownership interest, even 0.01%, can exempt the low-income share from property tax (C.R.S. 29-4-227(1)(b)). DOH gap money is a grant only when a housing authority or nonprofit controls the owner; otherwise it is a 2% cash-flow loan (QAP 3.B.9). Nothing here changes a figure; the deal checks flag a mismatch.</span>
+        </label>
+
         <!-- Auto-compute NOI toggle -->
         <div style="margin-bottom:var(--sp2);padding:0.5rem 0.75rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);">
           <label style="display:flex;align-items:center;gap:0.5rem;min-height:44px;cursor:pointer;">
@@ -2866,7 +2890,7 @@
               style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);">
           </label>
           <p id="dc-op-example-note" role="note" style="margin:0 0 var(--sp2);padding:0.4rem 0.6rem;font-size:var(--tiny);background:rgba(217,119,6,.08);border-left:3px solid var(--warn,#d97706);border-radius:0 4px 4px 0;line-height:1.45;">
-            The operating budget below is an <strong>invented example</strong> ($5,400 per unit per year before taxes and the reserve). Open each group to replace it with your project's figures. The groups and lines follow the Colorado Division of Housing (DOH) Housing Development Analysis spreadsheet.
+            The operating budget below is an <strong>example</strong> ($5,400 per unit per year before taxes and the reserve). Two dated Colorado figures bracket it: CHFA's minimum of $4,500 a unit excluding reserves (<a href="https://www.chfainfo.com/rental-housing/housing-credit">2027-28 QAP 4.C.4</a>) and about $5,500 a unit in a <a href="https://www.chfainfo.com/getContentAsset/a3ac77b4-ea89-4f8f-a09b-9427df4aa115/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-HTC-Round-Two-Narratives.pdf?language=en-US">2026 CHFA Round Two application</a>. No Colorado survey publishes a typical figure. Open each group to replace it with your project's figures. The groups and lines follow the Colorado Division of Housing (DOH) Housing Development Analysis spreadsheet.
           </p>
           <dl id="dc-op-totals" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .75rem;font-size:var(--small);margin:0 0 var(--sp1);">
             <dt>Operating expenses, per unit per year</dt><dd id="dc-op-total" style="margin:0;font-weight:700;font-variant-numeric:tabular-nums;">—</dd>
@@ -3030,7 +3054,7 @@
 
         <label style="display:block;margin-bottom:var(--sp2);">
           <span style="font-size:var(--small);color:var(--muted);">Debt Coverage Ratio (DCR)</span>
-          <input id="dc-dcr" type="number" min="1.05" max="2.0" step="0.05" value="1.20"
+          <input id="dc-dcr" type="number" min="1.15" max="2.0" step="0.05" value="1.15"
             style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);">
         </label>
 
@@ -3039,6 +3063,22 @@
           <input id="dc-rate" type="number" min="3" max="12" step="0.01" value="6.5"
             style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);">
         </label>
+        <label style="display:block;margin-bottom:var(--sp2);">
+          <span style="font-size:var(--small);color:var(--muted);">Permanent loan</span>
+          <select id="dc-perm-kind"
+            style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);min-height:44px;">
+            <option value="taxable" selected>Taxable, at the rate above</option>
+            <option value="tax_exempt">Tax-exempt bonds (4% deals)</option>
+          </select>
+        </label>
+        <div id="dc-te-rate-wrap" hidden>
+          <label style="display:block;margin-bottom:var(--sp2);">
+            <span style="font-size:var(--small);color:var(--muted);">Tax-exempt permanent rate (%)</span>
+            <input id="dc-te-rate" type="number" min="3" max="12" step="0.01" placeholder="enter a quote"
+              style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);">
+          </label>
+          <p id="dc-perm-kind-note" style="margin:-0.3rem 0 var(--sp2);font-size:.8125rem;color:var(--muted);line-height:1.4;">No default rate: enter your lender's or issuer's quote. Keeping bonds outstanding uses Colorado's private activity bond cap, which is limited; this calculator does not check whether cap is available.</p>
+        </div>
         <!-- Perm-rate hint: FRED 10-year Treasury + a stated spread, wired by
              _initFreddieBenchmark() at module init. Outside the label above so
              its own spread input is not a second control of that label. -->
@@ -3173,7 +3213,7 @@
               sized_mortgage = max(0, NOI ÷ DCR_target − must_pay_soft_service) ÷ senior_payment_constant
             </code>
             <p style="font-size:var(--tiny);color:var(--muted);margin:0.4rem 0 0;">
-              DCR target is an input above (default 1.20×; conservative lenders use 1.25×, aggressive 1.15×). The senior payment constant uses the stated repayment type (including payments after any interest-only period). Entered-amount mode retains your principal instead of sizing it.
+              DCR target is an input above (default 1.15×, CHFA’s minimum for amortized debt, QAP 4.C.5; many lenders size at 1.20× or 1.25×). The senior payment constant uses the stated repayment type (including payments after any interest-only period). Entered-amount mode retains your principal instead of sizing it.
             </p>
           </div>
 
@@ -3498,7 +3538,7 @@
             </p>
             <div style="font-weight:700;color:var(--accent);margin:.55rem 0 .25rem;">Operating expenses (PUPA — per-unit per-annum)</div>
             <ul style="margin:.15rem 0 .35rem;padding-left:1.2rem;">
-              <li><strong>Family family (Type V) — CO planning range:</strong> ~$5,800–$7,400 PUPA.</li>
+              <li><strong>Family (Type V) — CO planning range:</strong> ~$5,800–$7,400 PUPA.</li>
               <li><strong>Senior family (Type V) — CO planning range:</strong> ~$5,200–$6,800 PUPA.</li>
               <li><strong>Permanent supportive housing:</strong> ~$7,500–$9,500 PUPA (services + 24/7 staffing).</li>
               <li><strong>Mid-rise / Type III:</strong> add ~$400–$700 PUPA over the Type V baseline for elevator + life-safety maintenance.</li>
@@ -3953,7 +3993,7 @@
         </label>
         <div>
           <span style="color:var(--muted);display:block;margin-bottom:0.25rem;">Debt Coverage Ratio (DCR)</span>
-          <span id="dc-assump-dcr" style="font-weight:700;">1.20</span>
+          <span id="dc-assump-dcr" style="font-weight:700;">1.15</span>
           <span style="color:var(--muted);"> (edit in Debt Sizing Inputs)</span>
         </div>
         <div>
@@ -4000,11 +4040,11 @@
     document.getElementById('dc-edit-unit-mix').addEventListener('click', editMixHere);
     const ids = ['dc-unit-mix-source', 'dc-unrepresented-schedule-rows', 'dc-tdc', 'dc-gross-sf', 'dc-res-sf', 'dc-restricted-sf', 'dc-boost-evidence', 'dc-boost-pct', 'dc-building-type', 'dc-units', 'dc-sale-target-ami',
       'dc-rent-cap-studio', 'dc-rent-cap-1br', 'dc-rent-cap-2br', 'dc-rent-cap-3br', 'dc-rent-cap-4br', 'dc-rent-cap-source',
-      'dc-noi', 'dc-dcr', 'dc-rate', 'dc-term', 'dc-equity-price',
+      'dc-noi', 'dc-dcr', 'dc-rate', 'dc-perm-kind', 'dc-te-rate', 'dc-term', 'dc-equity-price',
       'dc-pf-cap-rate', 'dc-pf-cap-lvr', 'dc-pf-appraised', 'dc-pf-appraised-lvr',
       'dc-asset-mgmt-fee', 'dc-asset-mgmt-growth', 'dc-bridge-ds', 'dc-bridge-years',
       'dc-senior-mode', 'dc-senior-lender-type', 'dc-senior-amount', 'dc-senior-type', 'dc-senior-maturity', 'dc-senior-io-years', 'dc-senior-priority', 'dc-senior-cfpay',
-      'dc-vacancy', 'dc-rep-reserve', 'dc-prop-tax', 'dc-tax-exempt',
+      'dc-vacancy', 'dc-rep-reserve', 'dc-prop-tax', 'dc-ha-partner', 'dc-tax-exempt',
       'dc-own-resale-years', 'dc-own-resale-principal', 'dc-own-resale-costs',
       'dc-own-resale-appreciation', 'dc-gsf-standard', 'dc-gsf-efficiency',
       // (Per-tranche fields wired below via renderSoftTranches.)
@@ -4040,7 +4080,7 @@
       var el = document.getElementById(id);
       if (el) el.addEventListener('input', recalculate);
     });
-    ['dc-ioi', 'dc-special-pop', 'dc-acq-42d2', 'dc-state-awarded', 'dc-state-path', 'dc-add-kind', 'dc-add-mode', 'dc-add-displaces', 'dc-bond-post2025', 'dc-qap-year', 'dc-pilot-gap', 'dc-plan-cost-limit'].forEach(function (id) {
+    ['dc-ioi', 'dc-special-pop', 'dc-acq-42d2', 'dc-state-awarded', 'dc-state-qb-increase', 'dc-state-path', 'dc-add-kind', 'dc-add-mode', 'dc-add-displaces', 'dc-bond-post2025', 'dc-qap-year', 'dc-pilot-gap', 'dc-plan-cost-limit'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.addEventListener('change', recalculate);
     });
@@ -4342,9 +4382,10 @@
     if (addTrancheBtn) {
       addTrancheBtn.addEventListener('click', function () {
         if (_softTranches.length >= 5) return;  // hard cap — keep UI scannable
-        // F194: new tranches default to surplus-only (0% CF-pay), accrue mode,
-        // priority 8 (mid-stack) — typical for new soft debt added late in capital stack.
-        _softTranches.push({ id: ++_trancheCounter, program: 'prop123', amount: 0, mode: 'loan', rate: 0, term: 30, maturity: 30, ioYears: 2, loanType: 'accrue_defer', cashflowPayPct: 0, priority: 8 });
+        // A new row starts as the Prop 123 (OEDIT) loan on its published terms: must-pay at 2.5% over 40 years
+        // (CHFA 2027-28 QAP 3.B.9, "must-pay position"), priority 8. Until 30 Nov 2026 it started at 0%, accrue and
+        // defer, which treated a must-pay loan as optional to repay (site audit). Change the terms for other programs.
+        _softTranches.push({ id: ++_trancheCounter, program: 'prop123', amount: 0, mode: 'loan', rate: 2.5, term: 40, maturity: 40, ioYears: 0, loanType: 'amortizing', cashflowPayPct: 100, priority: 8 });
         renderSoftTranches();
         recalculate();
       });
@@ -4719,6 +4760,14 @@
       var why = v === null ? (ac.reason || 'The funding gap before the added credit is unavailable.') : null;
       records[p[0]] = { value: v, display: v === null ? 'Unavailable — ' + why : (v < 0 ? '-$' : '$') + Math.round(Math.abs(v)).toLocaleString('en-US'), unavailableReason: why };
     });
+    // #2163 item 3: the gap with committed money only travels with the deal when a pending source is entered.
+    var gc = mode !== 'ownership' && result && result.gapCommitted;
+    if (gc && !gc.same) {
+      var gv = Number.isFinite(gc.gap) ? gc.gap : null;
+      var gwhy = gv === null ? ((result.unavailable && result.unavailable.gap) || 'The funding gap is unavailable.') : null;
+      records.fundingGapCommittedOnly = { value: gv, display: gv === null ? 'Unavailable — ' + gwhy : '$' + Math.round(gv).toLocaleString('en-US') +
+        ' (leaves out ' + gc.pending.length + ' pending source' + (gc.pending.length === 1 ? '' : 's') + ')', unavailableReason: gwhy };
+    }
     return records;
   }
 
@@ -4964,12 +5013,18 @@
       + totalRow('asset_fee', 'Asset management fees', f.assetMgmt)
       + totalRow('bridge', 'Bridge loan debt service', f.bridge) + '</tbody>';
   }
+  // DOH lender key for the first mortgage (Codex P2, #3103): derived, never written back to the select. An
+  // applied tax-exempt rate is always Tax-exempt (T); otherwise the key the user picked stands. Nothing is set
+  // automatically, so share links, reopened deals and credit-type switches cannot leave a stale T behind.
+  function seniorLenderKey(result, entered) {
+    return result && result.permLoan && result.permLoan.applied ? 'T' : entered;
+  }
   function renderPermanentFinancing(result, fmt) {
     var pf = permanentFinancingModule();
     var rowsEl = document.getElementById('dc-pf-rows');
     if (!pf || !rowsEl) return;
     function val(id) { var e = document.getElementById(id); return e ? String(e.value).trim() : ''; }
-    var s = pf.summarize({ result: result, tranches: result.tranches || [], seniorLenderType: val('dc-senior-lender-type'),
+    var s = pf.summarize({ result: result, tranches: result.tranches || [], seniorLenderType: seniorLenderKey(result, val('dc-senior-lender-type')),
       capRatePct: val('dc-pf-cap-rate'), capLvrPct: val('dc-pf-cap-lvr'),
       appraisedValue: val('dc-pf-appraised'), appraisedLvrPct: val('dc-pf-appraised-lvr') });
     _lastPermanentFinancing = pf.exportView(s);
@@ -5303,6 +5358,9 @@
       if (cbr.stateCredit.entered) row('State credit allowed (annual)', money(cbr.stateCredit.allowedAnnual, cbr.stateCredit.reason),
         [cbr.stateCredit.capReason, cbr.stateCredit.years ? 'Claimed over the ' + cbr.stateCredit.years + '-year allocation (' + cbr.stateCredit.termCitation + ').' : null,
           cbr.stateCredit.fees ? 'Equity ' + fmt(cbr.stateCredit.grossEquity) + ' less ' + fmt(cbr.stateCredit.fees) + ' investor fees.' : null].filter(Boolean).join(' ') || null);
+      var sgt = cbr.stateCredit.gapTrim;
+      if (sgt && sgt.applied) row('State credit trimmed to the need', fmt(sgt.annualBefore - cbr.stateCredit.allowedAnnual) + ' a year',
+        'The federal credit and the other sources leave ' + fmt(sgt.after) + ' of cost for state credit equity, so the state credit is held to that rather than adding ' + fmt(sgt.before - sgt.after) + ' of surplus. CHFA runs the same gap test on the state credit (' + sgt.citation + '); which credit it trims first is its call.');
     }
 
     heading('Rules');
@@ -6046,6 +6104,47 @@
     if (gapAmtEl && tdc > 0) {
       gapAmtEl.style.color = gap > 0 ? 'var(--chart-7)' : 'var(--accent)';
     }
+
+    // Tax-exempt permanent loan: the rate field shows only when picked; the note says what the loan was sized at.
+    (function renderPermKind() {
+      var pick = document.getElementById('dc-perm-kind'), wrap = document.getElementById('dc-te-rate-wrap'), note = document.getElementById('dc-perm-kind-note');
+      if (!pick || !wrap) return;
+      wrap.hidden = pick.value !== 'tax_exempt';
+      if (!note || wrap.hidden) return;
+      var pl = result.permLoan || {};
+      var cap = ' Keeping bonds outstanding uses Colorado\'s private activity bond cap, which is limited; this calculator does not check whether cap is available.';
+      note.textContent = pl.applied ? 'The first mortgage is sized at the tax-exempt rate, ' + pl.rate + '%, instead of the ' + pl.taxableRate + '% taxable rate above, and counts as Tax-exempt (T) in the permanent financing schedule.' + cap
+        : (pl.reason || 'No default rate: enter your lender\'s or issuer\'s quote.') + cap;
+    })();
+
+    // Two gaps (#2163 item 3): the gap above counts pending soft sources too; this row counts committed ones only.
+    (function renderCommittedGap() {
+      // The row exists only while a pending source is entered, so a deal with none reads exactly as before.
+      var row = document.getElementById('dc-su-gap-committed-row'), gapCell = document.getElementById('dc-su-gap');
+      var gc = result.gapCommitted;
+      if (!(gc && !gc.same && gc.pending && gc.pending.length)) { if (row) row.remove(); return; }
+      if (!row) {
+        if (!gapCell || !gapCell.parentNode || !gapCell.parentNode.parentNode) return;
+        row = document.createElement('tr');
+        row.id = 'dc-su-gap-committed-row';
+        row.innerHTML = '<td style="padding:0.3rem 0.25rem;color:var(--muted);">Gap with committed money only<span id="dc-su-gap-committed-note" style="display:block;font-size:var(--tiny);"></span></td>'
+          + '<td id="dc-su-gap-committed" style="text-align:right;font-weight:700;padding:0.3rem 0.25rem;">—</td>'
+          + '<td id="dc-su-gap-committed-pct" style="text-align:right;color:var(--muted);padding:0.3rem 0.25rem;">—</td>';
+        gapCell.parentNode.parentNode.insertBefore(row, gapCell.parentNode.nextSibling);
+      }
+      var amt = numeric(gc.gap), cell = document.getElementById('dc-su-gap-committed'), pctCell = document.getElementById('dc-su-gap-committed-pct');
+      if (cell) { var known = tdc > 0 && isFinite(amt); cell.textContent = known ? fmt(amt) : '—'; cell.style.color = !known ? '' : amt > 0 ? 'var(--chart-7)' : 'var(--accent)'; }
+      if (pctCell) pctCell.textContent = tdc > 0 && isFinite(amt) ? fmtPct(amt / tdc) : '—';
+      var note = document.getElementById('dc-su-gap-committed-note');
+      var left = 'Leaves out ' + gc.pending.length + ' pending source' + (gc.pending.length === 1 ? '' : 's') + ' (' + fmt(gc.pending.reduce(function (a, p) { return a + p.amount; }, 0)) + '). ';
+      var sameGap = isFinite(amt) && isFinite(gap) && Math.abs(amt - gap) < 1;
+      var fills = [];
+      if (Number.isFinite(gc.equityRise) && gc.equityRise >= 1) fills.push('credit equity rises ' + fmt(gc.equityRise));
+      if (Number.isFinite(gc.deferredFeeRise) && gc.deferredFeeRise >= 1) fills.push('the deferred fee rises ' + fmt(gc.deferredFeeRise));
+      if (note) note.textContent = left + (sameGap
+        ? 'The gap does not change: without them ' + (fills.length ? fills.join(' and ') : 'other sources cover it') + '.'
+        : 'The gap above assumes they come through.') + ' Mark a source Committed once it is awarded.';
+    })();
 
     (function renderExit() {
       if (!document.getElementById('dc-exit-hold') || !document.getElementById('dc-exit-cap')) return;
@@ -8048,7 +8147,7 @@
   var _softFundingTimelineEvent = null;
   var SOFT_REFERENCE = [
     { k: 'chfa_htf', id: 'CHFA-HTF', name: 'CHFA HTF' },
-    { k: 'prop123', id: 'PROP123-AHTF', name: 'Prop 123' },
+    { k: 'prop123', id: 'PROP123-LIHTC-GAP', name: 'Prop 123' },
     { k: 'local_pha', name: 'Local PHA / Housing Trust' },
     { k: 'chfa_cmf', id: 'CHFA-CMF', name: 'CHFA Capital Magnet Fund' },
     { k: 'dola_htf', id: 'DOLA-HTF', name: 'DOLA HTF' },

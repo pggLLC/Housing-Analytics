@@ -166,8 +166,8 @@
   // QAP 3.L sets CHFA's credit limits per project AND per applicant (with affiliates), so
   // requests in the applicant's other active applications use up the same limit.
   // Two CHFA conditions the calculator has no inputs for yet; it says so beside the figures they limit.
-  var BOND_TEST_NOTE = 'Assumes the tax-exempt bonds meet the aggregate basis test. Otherwise CHFA allows 4% credit only on the share of eligible basis the bonds finance (CHFA 2025-2026 QAP, PDF page 54). Not checked here.';
-  var REHAB_MINIMUM_NOTE = 'CHFA also requires rehabilitation hard costs, not counting acquisition or soft costs, above the greater of 20% of the building\'s adjusted basis or $20,000 per unit (CHFA 2025-2026 QAP, PDF page 35). Not checked here.';
+  var BOND_TEST_NOTE = 'Assumes the tax-exempt bonds meet the aggregate basis test. Otherwise CHFA allows 4% credit only on the share of eligible basis the bonds finance (CHFA 2027-2028 QAP, PDF page 54). Not checked here.';
+  var REHAB_MINIMUM_NOTE = 'CHFA also requires rehabilitation hard costs, not counting acquisition or soft costs, above the greater of 20% of the building\'s adjusted basis or $20,000 per unit (CHFA 2027-2028 QAP, PDF page 36). Not checked here.';
   var APPLICANT_LIMIT_NOTE = 'CHFA\'s limits apply per project and per applicant, with its affiliates, so credit requested in their other active CHFA applications leaves less for this one. These figures assume there are none.';
 
   function ruleStatus(rules, key) {
@@ -918,6 +918,25 @@
       if (row.capReason) notes.push(row.capReason);
       out.streams.push(row);
       allowed += row.allowedAnnual;
+    }
+    // QAP 3.P.1: the total six-year state credit is 30 percent of qualified basis, unless CHFA approves an
+    // increase "with justification". The rule's own share and quote set it; an approved increase lifts it.
+    var qbShare = term.rule.qualified_basis_share;
+    out.qbCap = null; out.qbCapApplied = false; out.qbIncrease = !!args.qbIncreaseApproved;
+    if (typeof qbShare === 'number' && qbShare > 0 && args.qualifiedBasis !== undefined) {
+      var qb = num(args.qualifiedBasis);
+      if (qb === null || !Number.isFinite(qb) || qb < 0) {
+        out.reason = 'State credit limit needs the qualified basis: CHFA sets the six-year state credit at ' + Math.round(qbShare * 100) +
+          '% of it (' + term.citation + ').'; return out;
+      }
+      out.qbCap = qbShare * qb / out.years;
+      if (!out.qbIncrease && allowed > out.qbCap) {
+        var scale = allowed > 0 ? out.qbCap / allowed : 0;
+        out.streams.forEach(function (row) { row.allowedAnnual = row.allowedAnnual * scale; });
+        notes.push('State credit held to ' + Math.round(qbShare * 100) + '% of qualified basis over ' + out.years + ' years, ' +
+          money(Math.round(out.qbCap)) + ' a year (' + term.citation + '). Tick the approved-increase box only if CHFA has approved more.');
+        allowed = out.qbCap; out.qbCapApplied = true;
+      }
     }
     out.allowedAnnual = allowed;
     out.cap = out.streams.length === 1 ? out.streams[0].cap : null;

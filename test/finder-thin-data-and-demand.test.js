@@ -56,16 +56,22 @@ lof.setThinDataForTest(null, demand);
 assert.notEqual(lof.needCompositeFor(MONTROSE, NUCLA).source, 'county-thin', 'missing reliability file: old behavior');
 lof.setThinDataForTest(reliability, demand);
 
-// 2. Demand: the file covers every place the Finder lists and matches the Market analysis figures
-// paul was shown for Nucla (11 qualifying renter households, 10 tax-credit homes at 15 miles).
+// 2. Demand: the file covers every place the Finder lists. Nucla: paul was shown 11 qualifying renter
+// households and 10 tax-credit homes at 15 miles; since 1 Dec 2026 a town wholly inside the circle counts
+// all its homes in a big rural tract (js/market-analysis.js tractBufferShare), so Nucla's own homes count in full.
 assert.equal(Object.keys(demand.places).length, Object.keys(places).length, 'one demand row per place');
 assert.equal(demand.meta.miles, 15);
-assert.deepEqual(demand.places[NUCLA], { qualified: 11, existing: 10 });
+const nuclaRow = demand.places[NUCLA];
+assert.equal(nuclaRow.existing, 10, 'Nucla: 10 tax-credit homes within 15 miles');
+assert(nuclaRow.qualified > 0 && 24 / nuclaRow.qualified > 0.85, 'Nucla is still too thin for a 24-home 9% building');
+// Penetration's pool (20 to 80% AMI) holds the capture pool (60% AMI) and more.
+assert(Object.values(demand.places).every((r) => r.qualified == null || r.qualified_any_tier >= r.qualified), 'any-tier renters >= 60% AMI renters');
 const d = lof.placeDemandFor(NUCLA);
-assert.equal(Math.round(d.capture * 100), 218, '24 homes over 11 qualifying renters is a 218% capture rate');
+const pct = Math.round(24 / nuclaRow.qualified * 100);
+assert.equal(Math.round(d.capture * 100), pct, '24 homes over the qualifying renters is the capture rate');
 assert.equal(d.thin, true);
 assert.equal(lof.passesDemandRequirement({ demand: d }), false, 'Nucla is left out of the 9% ranking by default');
-assert(/218%/.test(lof.demandTitle(d)) && /85%/.test(lof.demandTitle(d)), 'the flag explains the capture rate and CHFA line');
+assert(lof.demandTitle(d).includes(pct + '%') && /85%/.test(lof.demandTitle(d)), 'the flag explains the capture rate and CHFA line');
 
 // The line sits at 24 / 0.85 = 28.2 qualifying renters.
 assert.equal(lof.passesDemandRequirement({ demand: { thin: 24 / 29 > 0.85 } }), true);

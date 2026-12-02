@@ -140,7 +140,7 @@ ok('sabotage: a tracker that trusts VERIFY rows is caught', () => {
 
 ok('sabotage: a matcher that lists closed rounds as open is caught', () => {
   const guide = JSON.parse(JSON.stringify(GUIDE));
-  const closed = guide.programs.find((p) => p.status === 'closed' && p.fit && p.fit.role === 'capital');
+  const closed = guide.programs.find((p) => !F.isOpenOrScheduled(p) && p.fit && p.fit.role === 'capital'); // closed now, by its dated rounds or stored status
   const realSelect = F.select;
   // Mutate the matcher's open-only filter, not the data.
   const brokenSelect = (g, q) => realSelect(g, Object.assign({}, q, { openOnly: false }));

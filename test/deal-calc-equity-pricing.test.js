@@ -32,10 +32,12 @@ const NAT = benchmark.pricing.national_avg;
 const price = (v) => v.toFixed(2);
 assert(NAT.credit_9pct > 0 && NAT.credit_4pct > 0, 'benchmark prices both credit types');
 assert.strictEqual(constants.credit_9pct, NAT.credit_9pct, 'financial constants 9% fallback matches the benchmark file');
-assert.strictEqual(constants.credit_4pct, NAT.credit_4pct, 'financial constants 4% fallback matches the benchmark file');
+// 4% starts at Novogradac's Colorado median, all credit types (paul, deal math deep dive 2), when the file publishes one.
+const CO4 = benchmark.pricing.by_state && benchmark.pricing.by_state.CO && benchmark.pricing.by_state.CO.median_all_credits || NAT.credit_4pct;
+assert.strictEqual(constants.credit_4pct, CO4, 'financial constants 4% fallback matches the Colorado median');
 const dcFallback = dcSrc.match(/credit_9pct: _cfg\.equityPrice9Pct \|\| ([0-9.]+),\s*credit_4pct: _cfg\.equityPrice4Pct \|\| ([0-9.]+)/);
 assert(dcFallback, 'calculator last-resort fallbacks found');
-assert.deepStrictEqual([Number(dcFallback[1]), Number(dcFallback[2])], [NAT.credit_9pct, NAT.credit_4pct], 'calculator last-resort fallbacks match the benchmark file');
+assert.deepStrictEqual([Number(dcFallback[1]), Number(dcFallback[2])], [NAT.credit_9pct, CO4], 'calculator last-resort fallbacks match the benchmark file');
 assert.strictEqual(assumptions.equityPricing.default9Pct, constants.credit_9pct, 'assumptions 9% fallback is synced to financial constants');
 assert.strictEqual(assumptions.equityPricing.default4Pct, constants.credit_4pct, 'assumptions 4% fallback is synced to financial constants');
 assert(fs.readFileSync(path.join(root, 'scripts', 'audit', 'benchmark-freshness-check.mjs'), 'utf8').includes('data/policy/lihtc-assumptions.json'), 'freshness audit includes LIHTC assumptions');
@@ -99,7 +101,7 @@ assert.deepStrictEqual(Predictor._getEquityPricingDefaults(), dc.getEquityPricin
 
 rate4.checked = true;
 rate4.dispatchEvent(new Event('change', { bubbles: true }));
-assert.strictEqual(input.value, price(NAT.credit_4pct), '4% toggle uses benchmark 4% value');
+assert.strictEqual(input.value, price(CO4), '4% toggle uses the Colorado median');
 
 const before = input.value;
 const missing = dc.applyNovogradacPricingDefaults({ pricing: { national_avg: { credit_9pct: null } } }, { force: true, dispatch: false });

@@ -123,9 +123,17 @@
   // an eligible source. VERIFY entries are legacy labels the official pages do
   // not establish, and closed or watch entries are not taking applications;
   // none of them may be presented as eligible (test/funding-eligibility-claims.test.js).
+  // A record with closes_at (an exact Mountain Time deadline from the official page) stops being eligible at that
+  // instant, whatever its stored status says (Codex review of #3097: Equity read active after 16 Dec 2026 5pm MT).
   var CONFIRMED_STATUSES = ['active'];
-  function isConfirmed(prog) {
-    return !!prog && CONFIRMED_STATUSES.indexOf(prog.status) !== -1;
+  var _nowOverride = null;
+  function _now() { return _nowOverride != null ? _nowOverride : Date.now(); }
+  function isClosedByDate(prog, now) {
+    var t = prog && prog.closes_at ? Date.parse(prog.closes_at) : NaN;
+    return isFinite(t) && (now != null ? +now : _now()) >= t;
+  }
+  function isConfirmed(prog, now) {
+    return !!prog && CONFIRMED_STATUSES.indexOf(prog.status) !== -1 && !isClosedByDate(prog, now);
   }
 
   /**
@@ -383,6 +391,8 @@
     getPabStatus:         getPabStatus,
     sumEligible:          sumEligible,
     isConfirmed:          isConfirmed,
+    isClosedByDate:       isClosedByDate,
+    _setNowForTest:       function (t) { _nowOverride = t == null ? null : +new Date(t); },
     CONFIRMED_STATUSES:   CONFIRMED_STATUSES.slice(),
     /* Exposed for testing */
     _daysToDeadline:      _daysToDeadline,

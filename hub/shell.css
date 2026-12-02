@@ -169,7 +169,7 @@ ul.plain li { margin: .4rem 0; }
 .metric-value.unavailable { font-size: 18px; font-weight: 600; color: var(--muted); }
 .metric-detail { font-size: 14px; color: var(--ink); }
 .metric-source { font-size: 13px; color: var(--muted); margin-top: auto; padding-top: .5rem; }
-.metric-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.metric-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 .metric-source a:hover { color: var(--ink); }
 
 .gap-chart { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin: 0 0 1.5rem; }
@@ -418,7 +418,7 @@ figcaption .geo-chip { align-self: flex-start; }
 .rate-grid td.mid { outline: 3px solid var(--ink); outline-offset: -3px; }
 .rate-grid td[data-covered] { background: var(--geo-local-bg); color: var(--geo-local); }
 /* The sources bar pinned under the header while the full one is out of view (step-bar.js shows it; --live-h makes room). */
-.fin-pin { position: fixed; top: calc(var(--hdr-h, 0px) + var(--sp-top, 0px) + var(--tabs-h, 0px)); left: 0; right: 0; z-index: 49; background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 2px 6px var(--shade-soft); padding: 0 16px .4rem; }
+.fin-pin { position: fixed; top: calc(var(--hdr-h, 0px) + var(--sp-top, 0px) + var(--tabs-h, 0px) - 1px); /* the tab row sits 1px up (templates.css .tabs), so close the gap */ left: 0; right: 0; z-index: 49; background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 2px 6px var(--shade-soft); padding: 0 16px .4rem; }
 .fin-pin[hidden] { display: none; }
 .fin-pin-in { max-width: 72rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: .75rem; }
 .fin-pin-k { margin: 0; font-size: 15px; font-weight: 700; color: var(--rust); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
@@ -604,6 +604,12 @@ output[id$="-v"], .stress-slider output { font-variant-numeric: tabular-nums; fo
 }
 .tc-supply-note { border: 1px solid var(--line); border-left: 4px solid var(--rust); border-radius: 6px; padding: .5rem 1rem; background: var(--card); margin: .75rem 0; }
 .tc-supply-note ul { margin: .25rem 0 0; padding-left: 1.2rem; }
+/* Vacancy evidence beside CHFA's rate (site/tract-capture.js, 1 Dec 2026) */
+.tc-vac { border: 1px solid var(--line); border-left: 4px solid var(--pine); border-radius: 6px; padding: .5rem 1rem; background: var(--card); margin: .75rem 0 1rem; }
+.tc-vac h3 { margin: .25rem 0; font-size: 1rem; }
+.tc-vac-list { margin: .25rem 0 .5rem; padding-left: 1.2rem; }
+.tc-vac-list li { margin: .3rem 0; }
+.tc-vac-props summary { cursor: pointer; }
 /* Who could rent here: six views of the market (site/tract-capture.js, 15 Nov 2026) */
 .tc-views { margin: 1.25rem 0 1.5rem; }
 .tc-vmode { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 .75rem; }

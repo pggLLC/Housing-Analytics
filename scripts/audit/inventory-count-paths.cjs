@@ -30,6 +30,7 @@ const JSON_COUNT_PATHS = {
   'ntd-transit-co': 'features',
   'transit-stops-statewide-co': 'features',
   'epa-cleanup-co': ['superfundSites', 'brownfieldSites'],
+  'hud-assisted-occupancy-co': 'properties',
   'treasury-opportunity-zones-2027': 'tracts',
   'lihtc-trends-county': 'counties',
   'co-historical-allocations': 'allocations',

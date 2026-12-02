@@ -173,7 +173,7 @@ DEFAULT_TEMPLATE = '''<!DOCTYPE html>
         <div class="place-stat"><span class="label">Permitted units (5-yr avg)</span><span class="value" id="psPermitsAvg">—</span></div>
         <div class="place-stat"><span class="label">&nbsp;&nbsp;single-family</span><span class="value" id="psPermitsSf">—</span></div>
         <div class="place-stat"><span class="label">&nbsp;&nbsp;multifamily (2+ units)</span><span class="value" id="psPermitsMf">—</span></div>
-        <div class="place-stat"><span class="label">Projected annual need (10-yr DOLA)</span><span class="value" id="psNeedAnnual">—</span></div>
+        <div class="place-stat"><span class="label">Projected growth need (10-yr DOLA, growth only)</span><span class="value" id="psNeedAnnual">—</span></div>
         <div class="place-stat"><span class="label">Production ÷ need</span><span class="value" id="psNeedRatio">—</span></div>
         <p id="psPermitsNote" style="display:none;margin:.6rem 0 0;font-size:.8rem;color:var(--muted);line-height:1.45"></p>
       </div>
@@ -256,6 +256,10 @@ DEFAULT_TEMPLATE = '''<!DOCTYPE html>
       })();
       var chasMeta = data.chas_meta || {};
       var chasMethods = {
+        'hud-place-file': {
+          label: 'HUD place data',
+          detail: 'No splitting from census tracts.'
+        },
         'population-apportionment': {
           label: 'Population-share',
           detail: 'This record uses population-share apportionment.'
@@ -278,14 +282,15 @@ DEFAULT_TEMPLATE = '''<!DOCTYPE html>
       var lowCoverage = data.low_confidence === true ||
         (Number.isFinite(coverageShare) && Number.isFinite(coverageThreshold) && coverageShare < coverageThreshold);
       setV('psChasVintage', chasMeta.vintage_chas || 'Not available');
-      setV('psSource', 'TIGER 2024 tract join');
+      var hudPlace = data.source === 'hud-place-file';
+      setV('psSource', hudPlace ? 'HUD CHAS place file' : 'TIGER 2024 tract join');
       setV('psChasMethod', chasMethod.label);
       setV('psTracts', data.tract_count);
-      setV('psCoverage', (data.coverage_share * 100).toFixed(1) + '%');
+      setV('psCoverage', hudPlace ? 'Whole place' : (data.coverage_share * 100).toFixed(1) + '%');
       var chasWarning = document.getElementById('psChasWarning');
       if (chasWarning) {
         chasWarning.textContent = 'Place-level HUD CHAS ' + (chasMeta.vintage_chas || 'vintage not available') +
-          ' figures are apportioned from tract data, not measured directly. ' +
+          (hudPlace ? ' figures, as HUD publishes them for this place. ' : ' figures are apportioned from tract data, not measured directly. ') +
           chasMethod.detail +
           (lowCoverage
             ? ' Low coverage: matched tracts cover ' + (coverageShare * 100).toFixed(1) +
@@ -299,7 +304,7 @@ DEFAULT_TEMPLATE = '''<!DOCTYPE html>
       (function () {
         var note = document.getElementById('psPermitsNote');
         function say(msg) { if (note) { note.textContent = msg; note.style.display = 'block'; } }
-        function one(v) { return v == null ? '—' : (Math.round(v * 10) / 10).toLocaleString(); }
+        function one(v) { return v == null ? '—' : (Math.abs(v) < 10 ? Math.round(v * 10) / 10 : Math.round(v)).toLocaleString(); }
         var p = data.permits;
         if (!p) {
           var cn = data.county_name && data.county_name !== 'Unknown' ? data.county_name + ' County' : 'the county';
@@ -325,7 +330,9 @@ DEFAULT_TEMPLATE = '''<!DOCTYPE html>
         var r = pvn.ratio_recent_production_to_10yr_need;
         if (r != null) {
           setVc('psNeedRatio', (r > 99 ? '>99' : r.toFixed(2)) + '×', r >= 1 ? 'good' : r >= 0.5 ? 'warn' : 'bad');
-          var closes = r >= 1 ? 'more than covers' : 'covers only ' + Math.round(r * 100) + '% of';
+          // "more than covers" read as "no shortage" in towns with a backlog (1 Dec 2026 head-to-head, Pagosa at 0.5%
+          // vacancy): this compares against growth only, so it says so.
+          var closes = r >= 1 ? 'keeps pace with' : 'covers only ' + Math.round(r * 100) + '% of';
           var needExplain = pvn.need_method === 'place_permit_blend'
             ? 'Need is this community\\'s own projection — the county DOLA forecast downscaled by a 50/50 blend of its household share and its share of county building permits' +
               (pvn.blended_share_used != null ? ' (blended share ' + Math.round(pvn.blended_share_used * 100) + '%)' : '') +
@@ -334,7 +341,7 @@ DEFAULT_TEMPLATE = '''<!DOCTYPE html>
               Math.round((pvn.county_share_used || 0) * 100) + '%)';
           say('At the recent pace (' + one(avg.value) + ' permitted units/yr, ' + (avg.window || '') + '), production ' + closes +
               ' the projected growth need of ' + one(pvn.annual_need_10yr_dola) + ' units/yr over the 10 years from ' + pvn.need_base_year +
-              '. ' + needExplain + '; it excludes existing shortfalls, so treat it as a floor.');
+              '. ' + needExplain + '; it counts growth only, not today\'s shortage, so keeping pace does not mean there is no shortage.');
         } else {
           setV('psNeedRatio', 'n/a');
           say('DOLA projects little or no household growth for this area, so a production-to-need ratio is not meaningful. Recent permitting: ' +
@@ -380,12 +387,14 @@ def build_subtitle(place_chas: dict, cross_county: dict | None, place_name: str 
     cb30 = rec['summary']['renter_cb30_share'] or 0
     name = place_name or 'this place'
     bits = []
+    # Households living here, not households in need (1 Dec 2026 head-to-head: "Housing need in Fruita: about 5,273
+    # households" read as 5,273 households in need on every place page).
     if total > 0:
-        bits.append(f"about {int(round(total)):,} households")
+        bits.append(f"about {int(round(total)):,} households live here")
     if cb30 > 0 and renters >= MIN_HH_FOR_RATE:
         bits.append(f"{cb30*100:.1f}% of renters pay 30% or more of their income for housing "
                     "(HUD\u2019s count of households by income and housing cost, 2018 to 2022)")
-    line = f"Housing need in {name}: " + ', and '.join(bits) + '.' if bits else f"Housing need in {name}, Colorado."
+    line = f"{name}: " + ', and '.join(bits) + '.' if bits else f"Housing need in {name}, Colorado."
     if cross_county and len(cross_county.get('all_counties', [])) > 1:
         line += ' This place spans more than one county.'
     return line
@@ -657,7 +666,7 @@ def build_index(places: list[tuple[str, str, str]], template_dir: str) -> str:
     </ul>
   </main>
   <footer class="site-footer">
-    <p class="footer-terms">Free, and worth every penny. COHO Analytics is offered as-is, with no warranty. It isn’t legal, tax or financial advice, and pggLLC isn’t liable for what you do with it. Using the site means you accept the terms.</p>
+    <p class="footer-terms">COHO Analytics is free to use and offered as-is, with no warranty. It isn’t legal, tax or financial advice, and pggLLC isn’t liable for what you do with it. Using the site means you accept the terms.</p>
     <p class="footer-links"><a class="footer-link" href="../terms-of-use.html">Terms of use</a> <a class="footer-link" href="../privacy-policy.html">Privacy</a> <a class="footer-link" href="../about.html">About this site</a> <a class="footer-link" href="../methods.html#how-we-check">How we check our figures</a> <a class="footer-link" href="../sitemap.html">Site map</a> <a class="footer-link" data-feedback href="https://docs.google.com/forms/d/e/1FAIpQLSfC1m7Y1_b3VL_U9rOg8f0nIE14RVg8qm4gvhQaG2Qw8vVOdw/viewform">Questions or feedback</a> <a class="footer-link" href="mailto:info@cohoanalytics.com">info@cohoanalytics.com</a> <a class="footer-link" href="https://translate.google.com/translate?sl=en&tl=es&hl=es&u=https%3A%2F%2Fcohoanalytics.com%2Fplaces%2Findex.html" lang="es" title="Español: traducción automática de Google">Español</a> <a class="footer-link" href="https://coho-backend.communityplanner.workers.dev/">Member sign in</a></p>
     <p>Developed and maintained by <a class="footer-link" href="https://pggllc.org">pggLLC</a>.</p>
   </footer>

@@ -118,6 +118,12 @@ async function test(name, fn) {
     assert.match(r().reason, /which CHFA state credit application/);
     const acc = rules.rules.credit_cap_state_round_two_accelerated.annual_cap, std = rules.rules.credit_cap_state_round_two_standard.annual_cap;
     setField(p, 'dc-state-path', 'round_two');
+    // QAP 3.P.1 holds the six-year state credit to 30% of qualified basis; on this example that binds below the
+    // 3.L limits, so the page holds it there. A CHFA-approved increase lifts the hold to test the 3.L limits alone.
+    assert(r().qbCap > 0 && r().qbCap < acc, 'non-vacuous: the 30% hold binds on the example');
+    assert.equal(r().allowedAnnual, r().qbCap, 'held to 30% of qualified basis');
+    assert.match(r().capReason, /30% of qualified basis/);
+    setField(p, 'dc-state-qb-increase', true);
     assert.equal(r().allowedAnnual, acc);
     setField(p, 'dc-state-standard-annual', 900000);
     assert.equal(r().allowedAnnual, acc + std, 'both Round Two streams count');
@@ -136,6 +142,14 @@ async function test(name, fn) {
     assert.equal(before.applied, true);
     assert.equal(text(p, 'dc-cb-capacity'), money(p.w.__DealCalc.getResult().costBasis.basis.capacity), 'once the gap method runs, capacity is known');
     setField(p, 'dc-state-annual', 650000); setField(p, 'dc-state-price', 0.8); setField(p, 'dc-state-awarded', true);
+    // The default deal's federal credit already fills the gap, so the state credit's own gap test (2027-28 QAP p.33)
+    // holds it to nothing and the page says so (deal math deep dive 2, finding 3).
+    const full = p.w.__DealCalc.getResult();
+    assert.equal(full.costBasis.stateCredit.gapTrim.applied, true, 'state credit trimmed when the federal credit fills the gap');
+    assert(full.stateEquity < 650000 * 6 * 0.8, 'held below the full award');
+    assert(text(p, 'dc-cb-detail').includes('State credit trimmed to the need'), 'the trim is shown');
+    // A federal request under capacity leaves room, and the state credit counts in full.
+    setField(p, 'dc-credit-requested', 300000);
     const r = p.w.__DealCalc.getResult();
     assert(r.stateEquity > 0, 'non-vacuous: state credit equity is in the capital stack');
     assert.equal(r.costBasis.basis.gapMethod.gap, before.gap, 'the gap left for credit equity ignores state credit equity');
@@ -146,6 +160,8 @@ async function test(name, fn) {
     const p = await openPage('');
     setField(p, 'dc-county-select', '08001');
     await new Promise((r) => setTimeout(r, 600));
+    // A federal request under capacity, so the state credit is not held to the gap (QAP p.33) and counts in full.
+    setField(p, 'dc-credit-requested', 300000);
     setField(p, 'dc-state-annual', 650000); setField(p, 'dc-state-price', 0.8); setField(p, 'dc-state-awarded', true);
     p.w.__DealCalc.recalculate();
     let r = p.w.__DealCalc.getResult();
@@ -191,6 +207,7 @@ async function test(name, fn) {
     const p = await openPage('');
     setField(p, 'dc-county-select', '08001');
     await new Promise((r) => setTimeout(r, 600));
+    setField(p, 'dc-credit-requested', 300000); // leaves room under the state credit's gap test (QAP p.33)
     setField(p, 'dc-state-annual', 650000); setField(p, 'dc-state-price', 0.8);
     let r = p.w.__DealCalc.getResult();
     assert.equal(r.costBasis.stateCredit.allowedAnnual, 650000, 'non-vacuous: within the 9% pairing');

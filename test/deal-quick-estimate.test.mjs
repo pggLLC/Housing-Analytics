@@ -40,6 +40,9 @@ async function open(browser, search, width, saved) {
   await tab.waitForFunction(() => window.__DealCalcQuick && document.getElementById('dq-county')
     && document.getElementById('dc-county-select').options.length > 60 && document.getElementById('dq-county').options.length > 60, null, { timeout: 60000 });
   await tab.waitForTimeout(search ? 2500 : 800);
+  // The page opens as the quick estimate at every width (1 Dec 2026). This test types into the full calculator's own
+  // fields beside the panel, so open it; the panel stays on top of it.
+  await tab.evaluate(() => { const b = document.querySelector('.dcq-btn'); if (b && document.body.classList.contains('dcq-quick')) b.click(); });
   return { ctx, tab, errors };
 }
 
@@ -76,7 +79,11 @@ const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (fs.ex
 const browser = await chromium.launch({ headless: true, executablePath, args: ['--no-sandbox'] });
 try {
   const { ctx, tab, errors } = await open(browser);
-  agree(await settle(tab), 'On opening');
+  // With no county yet the panel says so once and leaves each result blank (simplicity check, 1 Dec 2026), where the
+  // full calculator gives each its own "Pick a county first" reason.
+  const opening = await settle(tab);
+  ok(opening.every((r) => r.quick === '—' && /^Unavailable\b/.test(r.full)), 'On opening: each result waits for a county (' + JSON.stringify(opening) + ')');
+  ok(await tab.evaluate(() => !document.getElementById('dq-need-county').hidden), 'On opening: the one "Pick a county" line is shown');
 
   // County.
   await tab.selectOption('#dq-county', MESA);

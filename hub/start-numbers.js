@@ -324,8 +324,15 @@
     var pa = !c.isCounty ? placeArea(c.f.placeTracts, c.geoid) : null;
     if (pa) areas.push({ key: 'place', tracts: inDemand(pa.tracts), label: pa.rule === 'mostly' ? (pa.tracts.length === 1 ? 'the census tract' : 'the ' + pa.tracts.length + ' census tracts') + ' mostly inside ' + name : 'the census tract that covers most of ' + name, placeRule: pa.rule });
     areas.push({ key: 'county', tracts: Object.keys(x.demand.tracts || {}).filter(function (g) { return g.slice(0, 5) === c.fips; }), label: 'all of ' + c.countyName });
-    areas.staleSaved = saved && saved.stale ? saved : null;
-    return areas;
+    // A saved area with the same tracts as a built-in one is the same choice: list it once, as the saved one
+    // (paul, 1 Dec 2026: "all county twice?"). The saved one says where it came from.
+    var key = function (a) { return a.tracts.slice().sort().join(','); };
+    var out = areas[0] && areas[0].saved
+      ? [areas[0]].concat(areas.slice(1).filter(function (a) { return key(a) !== key(areas[0]); }))
+      : areas;
+    out.forEach(function (a) { a.choice = a.saved ? a.label + ' (saved from Market check)' : a.label; });
+    out.staleSaved = saved && saved.stale ? saved : null;
+    return out;
   }
   // Renters who qualify in an area, band by band, for the bedroom sizes given (none: the engine's 1-3BR default).
   // Kept on the area for each set of sizes.
@@ -447,7 +454,7 @@
     var choice = r.areas.length > 1
       ? '<form class="start-area-form" data-start="' + at + '" novalidate><fieldset><legend>Count renters in</legend>' +
         r.areas.map(function (o) {
-          return '<label class="check-line"><input type="radio" id="' + fid(at, 'area-' + o.key) + '" name="area" value="' + o.key + '"' + (o.key === a.key ? ' checked' : '') + '> ' + esc(o.label.charAt(0).toUpperCase() + o.label.slice(1)) + '</label>';
+          return '<label class="check-line"><input type="radio" id="' + fid(at, 'area-' + o.key) + '" name="area" value="' + o.key + '"' + (o.key === a.key ? ' checked' : '') + '> ' + esc(o.choice.charAt(0).toUpperCase() + o.choice.slice(1)) + '</label>';
         }).join('') + '</fieldset></form>' +
         '<p class="note">Incomes and rent ceilings are set for the whole county, so the area changes how many renters qualify, the income mix and which bands are thin, and a thin band moves its rents down.</p>'
       : '';

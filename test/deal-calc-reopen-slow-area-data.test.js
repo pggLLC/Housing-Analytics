@@ -41,6 +41,8 @@ async function serve(ctx, holdGapMs) {
     const page = await a.newPage();
     await page.goto(`${ORIGIN}/deal-calculator.html`, { waitUntil: 'load' });
     await page.waitForFunction(() => document.querySelectorAll('#dc-county-select option').length > 10, null, { timeout: 60000, polling: 300 });
+    // The page opens as the quick estimate at every width (1 Dec 2026); this test drives the full calculator, so open it.
+    await page.evaluate(() => { const b = document.querySelector('.dcq-btn'); if (b && document.body.classList.contains('dcq-quick')) b.click(); });
     const mesa = await page.$$eval('#dc-county-select option', (o) => (o.find((x) => /Mesa/.test(x.text)) || {}).value);
     await page.selectOption('#dc-county-select', mesa);
     await page.waitForFunction(() => /Area shortfall of/.test(document.querySelector('main').innerText), null, { timeout: 30000, polling: 300 });
@@ -55,6 +57,7 @@ async function serve(ctx, holdGapMs) {
     const reopened = await b.newPage();
     await reopened.goto(`${ORIGIN}/deal-calculator.html`, { waitUntil: 'load' });
     await reopened.waitForFunction(() => document.querySelectorAll('#dc-county-select option').length > 10, null, { timeout: 60000, polling: 300 });
+    await reopened.evaluate(() => { const b = document.querySelector('.dcq-btn'); if (b && document.body.classList.contains('dcq-quick')) b.click(); });
     await reopened.setInputFiles('#dc-open-file', dealFile);
     // Past the held-back file, then settled.
     await reopened.waitForTimeout(16000);

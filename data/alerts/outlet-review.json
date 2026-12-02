@@ -1,15 +1,87 @@
 {
   "meta": {
-    "generated": "2026-11-29T12:19:16Z",
+    "generated": "2026-12-02T00:25:16Z",
     "method": "Housing News publishers not in data/alerts/outlet-register.json. Their stories show with an \"Unverified outlet\" tag until the outlet is ticked in the \"Outlets to review\" issue.",
     "week": {
-      "since": "2026-11-23",
-      "checked": 38,
-      "unverified": 4,
-      "weak": 2
+      "since": "2026-11-26",
+      "checked": 30,
+      "unverified": 6,
+      "weak": 1
     }
   },
   "outlets": [
+    {
+      "id": "9cc9d6d69b",
+      "name": "Builder Magazine",
+      "domains": [
+        "builderonline.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "headlines": [
+        {
+          "title": "Colorado Springs Housing Market Shows a Divide in Demand",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPTlY4S201aDJtVUJPVW8wRU12bFhiLWU2LTZCUkotRzd1Zi1IcGpUNTF6emJ6V1M0U3ZubS1mRXpLTDRXTTVPNVFHUGNxbHlIZWZoVEpwMlZBQkJUTURIdGhaN1MxNUJ2MHNPYVYzTTdqcFVBamFIanRmMndKX0d5MDVLVFBnZ2oxWWctbjZtRnFKYnVvY2xtalpyc1lIMlhDZlZ0d1BKSDExZw?oc=5",
+          "date": "2026-12-01"
+        }
+      ],
+      "first_listed": "2026-12-01"
+    },
+    {
+      "id": "3b8eabfdef",
+      "name": "The National Law Review",
+      "domains": [
+        "natlawreview.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-11-30",
+      "headlines": [
+        {
+          "title": "HUD's LIHTC Express Lane: A Faster Path to FHA Financing and Closing",
+          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQcE9QUXVEZWt1ZU5jRDdZZGVRUm9PLUtwMF9LUmw3RE5mLXVRcDI4cEhEb0NJck0xQlQ5M25vQWtaVnFjeWl2RGZWbEFGVTY1XzAxUjJLSVRYUzVYRnNwNlR1WUVYZzF0aUpXdkNHSEpGdE1RbnVYdkdWN0FLVENWUnFNUVB2OFliWmZfbzdZT2FNQkp0U2hqLUFR0gGfAUFVX3lxTFAyTTdFbzBYS1JNVVZUalpRNzJPMHVjYXg2MkNsVWZ6RUdrNnExUHdLZjBMMExEOXN5VjVfR0tzM2FOQWtmSzRWemRZNkJwcVVJYl9WQnl6N1RWaGp2bVdFZzByNlRvVmhOQTFqdzBUWXJnNDllVUJmdTZuVHdwbXR4MVhkYXNyaFRVMk0wWFJjUUNub2dNZG15Vkh2amwtTQ?oc=5",
+          "date": "2026-11-30"
+        }
+      ],
+      "first_listed": "2026-12-01"
+    },
+    {
+      "id": "b021a3d2af",
+      "name": "aboutboulder.com",
+      "domains": [
+        "aboutboulder.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-11-29",
+      "last_seen": "2026-11-29",
+      "headlines": [
+        {
+          "title": "Boulder Named No. 1 on Colorado Retirement List",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNNWxEaEVyNG1GaFFJYXBPZnJ6bnZwS1ZqX3pQVExCbWU4d200VFlLaTRuZ0F5Nl85Y1FVazFPV3hFSVBuNTNjTW50by1QQkpJOEhudy1NZjU0SDFqd2tyaGN5RU95V3BlZ1NRVzJLQzNiMm1QdkxfUHRKSGo1ZWhSNXBTQQ?oc=5",
+          "date": "2026-11-29"
+        }
+      ],
+      "first_listed": "2026-12-01"
+    },
+    {
+      "id": "d9cb60010a",
+      "name": "Longview Daily News",
+      "domains": [
+        "tdn.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-11-27",
+      "last_seen": "2026-11-27",
+      "headlines": [
+        {
+          "title": "A call for free speech on campus | Colorado Springs Gazette",
+          "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNb3VUM0hBVmNULV9mWVA1M0Qxd1VHVVV6djZWVzFmWHd2SFdMM1EzVFNVMmdiS091U0MxV2FhQUF0SHo3SFF5aTBnX1V0bGp4QXVUeUZuckFTb29qVVZZSE1vUFh4ZXMxRzhRZlVIYnZqVUI3OTV5UTYyeW9yR1pWMGEtdGctTlE?oc=5",
+          "date": "2026-11-27"
+        }
+      ],
+      "first_listed": "2026-12-01"
+    },
     {
       "id": "4063cf408d",
       "name": "IslanderNews.com",

@@ -208,7 +208,7 @@
       }
     },
     "regional_source_url": "https://www.novoco.com/resource-centers/affordable-housing-tax-credits/regional-and-state-level-lihtc-equity-pricing",
-    "regional_notes": "Regional and state figures are Novogradac's medians for the quarter across 9% and 4% credits together; credit_9pct/credit_4pct are null where Novogradac does not split them. States are listed only where Novogradac had enough data to publish a median."
+    "regional_notes": "Regional and state figures are Novogradac's medians for the quarter across 9% and 4% credits together; where Novogradac gives no separate 9% or 4% figure, none is shown. States are listed only where Novogradac had enough data to publish a median."
   },
   "key_drivers": {
     "what_moves_pricing_up": [

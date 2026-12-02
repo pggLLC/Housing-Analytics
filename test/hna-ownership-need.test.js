@@ -528,6 +528,109 @@ test('deep affordability recommendation stays below 10 percent of real place rec
   assert.ok(deep / total < 0.10, `deep affordability count ${deep}/${total} should be under 10%`);
 });
 
+// Codex model audit F3 (30 Nov 2026): renter burden missing from the record read as zero renter burden and produced
+// "Ownership-supportive strategy". Null, an absent key and empty text are missing; a measured zero is a measurement.
+function renterBurdenMissing(mode) {
+  const e = fixtureEntry({ renter: 1000, owner: 1000, renterCb30: 800, renterCb50: 400, ownerCb30: 600, ownerCb50: 300, modOwnerCb: 250, modRenter: 400 });
+  const blank = mode === 'null' ? null : mode === 'empty' ? '' : mode === 'zero' ? 0 : undefined;
+  ['renter_cb30_count', 'renter_cb50_count', 'renter_cb30_share', 'renter_cb50_share'].forEach((k) => {
+    if (mode === 'absent') delete e.summary[k]; else e.summary[k] = blank;
+  });
+  Object.values(e.renter_hh_by_ami).forEach((b) => ['cost_burdened_30pct', 'cost_burdened_50pct', 'pct_cost_burdened_30', 'pct_cost_burdened_50'].forEach((k) => {
+    if (mode === 'absent') delete b[k]; else b[k] = blank;
+  }));
+  return compute({ geographyName: 'Missing ' + mode, geoLevel: 'place', placeChasEntry: e, amiGapEntry: amiGap, homeValueEntry: { value: 450000, source: 'test' } });
+}
+['null', 'absent', 'empty'].forEach((mode) => test('missing renter burden (' + mode + ') is not zero and draws no tenure conclusion', () => {
+  const out = renterBurdenMissing(mode);
+  assert.strictEqual(out.renterCostBurdened, null, 'renter burden count stays missing');
+  assert.strictEqual(out.severeRenterCostBurdened, null);
+  assert.strictEqual(out.rentalPressure.tier, 'Not measured');
+  assert.strictEqual(out.rentalPressure.inputs.renterCostBurdenedShare, null);
+  assert.strictEqual(out.tenureMixRecommendation, 'Insufficient data - verify locally');
+  assert.notStrictEqual(out.tenureMixRecommendation, 'Ownership-supportive strategy');
+  assert.match(out.recommendationDetail, /renter cost burden/);
+  assert.strictEqual(out.dataQuality, 'Low');
+  assert.ok(out.ownershipPressure.tier && out.ownershipPressure.tier !== 'Not measured', 'owner side still measured');
+  walkNoBadNumbers(out, mode);
+}));
+test('a measured zero renter burden is a measurement, not missing', () => {
+  const out = renterBurdenMissing('zero');
+  assert.strictEqual(out.renterCostBurdened, 0);
+  assert.notStrictEqual(out.rentalPressure.tier, 'Not measured');
+  assert.notStrictEqual(out.tenureMixRecommendation, 'Insufficient data - verify locally');
+});
+test('with renter burden measured the same record reads a mix, so the missing case could flip', () => {
+  const e = fixtureEntry({ renter: 1000, owner: 1000, renterCb30: 800, renterCb50: 400, ownerCb30: 600, ownerCb50: 300, modOwnerCb: 250, modRenter: 400 });
+  const out = compute({ geographyName: 'Measured', geoLevel: 'place', placeChasEntry: e, amiGapEntry: amiGap, homeValueEntry: { value: 450000, source: 'test' } });
+  assert.notStrictEqual(out.tenureMixRecommendation, 'Insufficient data - verify locally');
+  assert.notStrictEqual(out.rentalPressure.tier, 'Not measured');
+});
+// Codex soft-launch check (1 Dec 2026): with no summary count, a total built from only the income bands present would
+// undercount and read as complete. Partial bands give no total, the gap is named, and no tenure conclusion is drawn.
+function partialBands(field, sides) {
+  const e = fixtureEntry({ renter: 1000, owner: 1000, renterCb30: 800, renterCb50: 400, ownerCb30: 600, ownerCb50: 300, modOwnerCb: 250, modRenter: 400 });
+  const keys = field === 'total' ? ['total_renter_hh', 'total_owner_hh'] : ['renter_cb30_count', 'renter_cb50_count', 'renter_cb30_share', 'renter_cb50_share', 'owner_cb30_count', 'owner_cb50_count', 'owner_cb30_share', 'owner_cb50_share'];
+  keys.forEach((k) => { delete e.summary[k]; delete e[k]; });
+  sides.forEach((side) => { const b = e[side + '_hh_by_ami']['81to100']; if (field === 'total') delete b.total; else { delete b.cost_burdened_30pct; delete b.cost_burdened_50pct; } });
+  return compute({ geographyName: 'Partial ' + field, geoLevel: 'place', placeChasEntry: e, amiGapEntry: amiGap, homeValueEntry: { value: 450000, source: 'test' } });
+}
+test('partial renter burden bands give no burden total and no tenure conclusion', () => {
+  const out = partialBands('burden', ['renter']);
+  assert.strictEqual(out.renterCostBurdened, null, 'four of five bands are not the renter burden total');
+  assert.strictEqual(out.rentalPressure.tier, 'Not measured');
+  assert.strictEqual(out.tenureMixRecommendation, 'Insufficient data - verify locally');
+  assert.match(out.recommendationDetail, /renter cost burden \(income bands incomplete\)/);
+  assert.strictEqual(out.dataQuality, 'Low');
+  assert.notStrictEqual(out.ownerCostBurdened, null, 'the complete owner side still sums its bands');
+  walkNoBadNumbers(out, 'partial burden');
+});
+test('partial household bands give no household total and no tenure conclusion', () => {
+  const out = partialBands('total', ['renter']);
+  assert.strictEqual(out.renterHouseholds, null);
+  assert.strictEqual(out.tenureMixRecommendation, 'Insufficient data - verify locally');
+  assert.match(out.recommendationDetail, /household count \(income bands incomplete\)/);
+  walkNoBadNumbers(out, 'partial total');
+});
+test('both household totals incomplete keep measured burden and the disclosure, not zeros', () => {
+  const out = partialBands('total', ['renter', 'owner']);
+  assert.strictEqual(out.renterHouseholds, null, 'no zero-filled renter total');
+  assert.strictEqual(out.ownerHouseholds, null, 'no zero-filled owner total');
+  assert.strictEqual(out.renterCostBurdened, 800, 'measured renter burden stays');
+  assert.strictEqual(out.ownerCostBurdened, 600, 'measured owner burden stays');
+  assert.strictEqual(out.tenureMixRecommendation, 'Insufficient data - verify locally');
+  assert.match(out.recommendationDetail, /renter household count \(income bands incomplete\)/);
+  assert.match(out.recommendationDetail, /owner household count \(income bands incomplete\)/);
+  assert.notStrictEqual(out.dataQuality, 'Unavailable');
+  assert.strictEqual(out.dataQuality, 'Low');
+  walkNoBadNumbers(out, 'both partial totals');
+});
+test('complete bands with no summary still sum to a measured total', () => {
+  const out = partialBands('burden', []);
+  assert.notStrictEqual(out.renterCostBurdened, null);
+  assert.notStrictEqual(out.tenureMixRecommendation, 'Insufficient data - verify locally');
+});
+// Codex #3100: only severe renter burden missing keeps the measured ordinary-burden share (800 of 1,000 = 80%).
+test('one missing burden metric leaves the other share measured', () => {
+  const e = fixtureEntry({ renter: 1000, owner: 1000, renterCb30: 800, renterCb50: 400, ownerCb30: 600, ownerCb50: 300, modOwnerCb: 250, modRenter: 400 });
+  ['renter_cb50_count', 'renter_cb50_share'].forEach((k) => { e.summary[k] = null; });
+  Object.values(e.renter_hh_by_ami).forEach((b) => { b.cost_burdened_50pct = null; b.pct_cost_burdened_50 = null; });
+  const out = compute({ geographyName: 'Severe missing', geoLevel: 'place', placeChasEntry: e, amiGapEntry: amiGap, homeValueEntry: { value: 450000, source: 'test' } });
+  assert.strictEqual(out.renterCostBurdened, 800);
+  assert.strictEqual(out.rentalPressure.inputs.renterCostBurdenedShare, 0.8, 'the measured share stays');
+  assert.strictEqual(out.rentalPressure.inputs.severeRenterCostBurdenedShare, null, 'the missing share is null');
+  assert.strictEqual(out.rentalPressure.tier, 'Not measured');
+});
+test('the detail panel shows a missing share as a dash, not 0.0%', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '../js/hna/hna-renderers.js'), 'utf8');
+  const body = /function _ownFmtPct\(v\) \{([\s\S]*?)\n  \}/.exec(src)[1];
+  const fmt = new Function('U', 'return function (v) {' + body + '}')(() => null);
+  assert.strictEqual(fmt(null), '—');
+  assert.strictEqual(fmt(undefined), '—');
+  assert.strictEqual(fmt(0.8), '80.0%');
+  assert.strictEqual(fmt(0), '0.0%');
+});
+
 if (failed) {
   console.error(`\nAffordable Ownership Need: ${passed} passed, ${failed} failed`);
   process.exit(1);

@@ -1517,7 +1517,7 @@
         }
       }
       return '<h2>Recommended income mix for a tax credit project</h2>' +
-        '<p><strong>' + esc(rec.label) + '.</strong> Picked from the county’s median income, renter cost burden and vacancy.' +
+        '<p><strong>' + esc(rec.label) + '.</strong> Picked from the county’s median income and renter cost burden.' +
         (rec.totalUnitsNeeded != null ? ' ' + num(rec.totalUnitsNeeded) + ' renter households pay 30% or more of income on rent (ACS 2020-2024 5-year), a count of households under strain, not a production target.' : '') + '</p>' +
         bars('Share of homes by income limit', null, rows, function (x) { return x + '%'; }, 'households', ['Colorado county demographics, ACS 2020-2024 5-year', LINKS.methods], cscope) +
         (why.length ? '<details class="type-more"><summary>Why this mix, band by band</summary><ul>' + why.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>' : '') + check +
@@ -1945,7 +1945,10 @@
       // Gemini round 10, picks A and B (paul 11-05): the ladder strip leads; the band-by-band chart folds under it.
       var Tf = global.LabTpl;
       var gapPart = place ? (Tf && Tf.fold && Pl.ladder && Pl.ladder(place) ? Tf.fold('Show the numbers: renters and homes in every income band', '', Pl.gapChart(place), { level: 3 }) : Pl.gapChart(place)) : '';
-      return gapPart + '<h2>Executive snapshot</h2><div class="metrics">' +
+      // The snapshot and the county comparison share one fold under the answer (simplicity check, paul 1 Dec 2026);
+      // every figure stays on the page and opens on tap, find-in-page and print.
+      var snapFold = function (html) { return Tf && Tf.fold ? Tf.fold('More numbers: people, rents, home values, and the county side by side', '', html, { id: 'more-numbers' }) : html; };
+      return gapPart + snapFold('<h2>Executive snapshot</h2><div class="metrics">' +
         Pl.card('Population', num(pv('DP05_0001E')), null, acs, acsUrl('DP05'), here) +
         mc('Median household income', 'median_hh_income', money) +
         mc('Median gross rent', 'gross_rent_median', money) +
@@ -1953,7 +1956,7 @@
         mc('Renter-occupied homes', 'pct_renters', function (x) { return pct(x); }) +
         (need == null ? '' : Pl.card('Income needed to buy', money(need), gapNote, sourceOf(hm, ctx) + '; ' + (OF.MORTGAGE_RATE.rateAnnual * 100).toFixed(2) + '% rate, ' + OF.MORTGAGE_RATE.source, sourceUrl(hm, ctx), buyScope())) +
         Pl.card('Mean commute', commute == null ? null : Math.round(commute) + ' min', 'One way, for workers who live here', acs + ', S0801', acsUrl('S0801'), here) +
-        '</div>' + versusCounty() + '<h2>Need at a glance: renters and owners</h2><div class="metrics">' +
+        '</div>' + versusCounty()) + '<h2>Need at a glance: renters and owners</h2><div class="metrics">' +
         // The digest's shortfall is never below 0: where homes priced for the group outnumber its renter households it
         // reads 0 (scripts/hna/build_ranking_index.py clamps a surplus), so the card names a shortfall, not a signed
         // difference, and says what 0 means (functionality audit F4, 19 Nov 2026).
@@ -2328,7 +2331,9 @@
       var pc = extraFile(EXTRA.placeChas);
       if (!pc) return null;
       var src = (pc.places || {})[geoid];
-      return { src: src, label: 'HUD CHAS ' + ((pc.meta || {}).vintage || '2018–2022') + ', apportioned from ' + (src ? src.tract_count + ' tracts' : 'tracts') };
+      // HUD publishes CHAS for each place; where the record is HUD's own place figures, no tract split is involved.
+      var hudPlace = !!(src && src.source === 'hud-place-file');
+      return { src: src, hudPlace: hudPlace, label: 'HUD CHAS ' + ((pc.meta || {}).vintage || '2018–2022') + (hudPlace ? ', place table' : ', apportioned from ' + (src ? src.tract_count + ' tracts' : 'tracts')) };
     }
     var T5 = [['lte30', '30% AMI or less'], ['31to50', '31–50% AMI'], ['51to80', '51–80% AMI'], ['81to100', '81–100% AMI'], ['100plus', 'Above 100% AMI']];
     function chasTiers() {
@@ -2342,8 +2347,8 @@
       return Viz.stackedBars({ title: 'Renter households by income and cost burden', scope: Pl.scope(scopeOf(d.pct_burdened_lte30, 'pct_burdened_lte30', sctx) || here),
         parts: [['Pay over half their income', Viz.COLORS.households], ['Pay 30–50%', 'var(--households-light)'], ['Not burdened', 'var(--grey-line)']], rows: rows,
         end: function (r) { var x = r[2]; return num(x.cost_burdened_30pct) + ' of ' + num(x.total) + ' burdened'; },
-        answer: lo ? Math.round(lo.pct_cost_burdened_30 * 100) + '% of renters at 30% AMI or less pay over 30% of income; ' + num(lo50) + ' renter households at or below 50% AMI do, the group tax credit rents at 60% AMI serve most directly.' : null,
-        note: 'HUD publishes these four income tiers plus the group above 100% AMI; finer tiers are not in the source.' + (isCounty ? '' : ' This panel shares the town’s figures out from its census tracts by population, so they are estimates. HUD also publishes CHAS for places; the homes-short count above uses that.'),
+        answer: lo && lo.pct_cost_burdened_30 != null ? Math.round(lo.pct_cost_burdened_30 * 100) + '% of renters at 30% AMI or less pay over 30% of income; ' + num(lo50) + ' renter households at or below 50% AMI do, the group tax credit rents at 60% AMI serve most directly.' : null,
+        note: 'HUD publishes these four income tiers plus the group above 100% AMI; finer tiers are not in the source.' + (isCounty ? '' : cr.hudPlace ? ' These are HUD’s own figures for the town, the same place data the homes-short count above uses.' : ' This panel shares the town’s figures out from its census tracts by population, so they are estimates. HUD also publishes CHAS for places; the homes-short count above uses that.'),
         source: Pl.srcLine(label, LINKS.chas) });
     }
 
@@ -2701,11 +2706,14 @@
     }).join('') + '</ul></nav>';
     // The county's own page is in the lab too.
     var fips = place && place.rec.containing_county_fips;
+    // The rating, its why, the label key and the margins share one "About these numbers" fold (simplicity check,
+    // paul 1 Dec 2026), so the place's answer starts higher on a phone. Save to a project stays beside it.
     var strength = global.LabStrength ? global.LabStrength.line({
       geoid: geoid, name: entry.label, tracts: String(geoid).length === 5 ? null : tractCount(geoid),
-      county: fips && fips !== geoid ? { name: county || 'the county', href: '#/place/' + fips } : null
-    }) : '';
-    var tools = '<div class="place-tools">' + strength + geoKey(String(geoid).length === 5, county) +
+      county: fips && fips !== geoid ? { name: county || 'the county', href: '#/place/' + fips } : null,
+      fold: true, about: geoKey(String(geoid).length === 5, county, true)
+    }) : geoKey(String(geoid).length === 5, county);
+    var tools = '<div class="place-tools">' + strength +
       '<div class="actions"><a class="button-link" href="' + esc(Pl.useHref(entry)) + '">Save to a project</a></div></div>';
     var lifted = (function (html) {
       var m = /<!--first-strip-->([\s\S]*?)<!--\/first-strip-->/.exec(html);
@@ -2754,12 +2762,14 @@
       [short > 0 ? num(short) : '0', short > 0 ? 'more of those renter households than rentals priced for them' : 'as many rentals priced for those renters as households', 'Census ACS 2020\u20132024']];
     if (ami) F.push([money(ami), 'income the rent bands are set from, family of four (twice HUD\u2019s 50% limit)', 'HUD FY2026 income limits']);
     var alt = (global.LabTpl && global.LabTpl.alt || function (f) { return f; })(name + ': ' + per + ' homes per 100 renter households at or below 30% AMI', 'Census ACS');
-    return '<section class="share-place" aria-labelledby="sp-h"><h2 id="sp-h">Share card</h2><p class="note">The picture a shared link to this page would carry, drawn at 1200 \u00d7 630.</p>' +
+    // Folded (simplicity check, paul 1 Dec 2026): most visitors never need the preview; it opens on tap and prints.
+    var Tf = global.LabTpl, card = '<p class="note">The picture a shared link to this page would carry, drawn at 1200 \u00d7 630.</p>' +
       '<figure class="pc-card" data-no-source="each figure names its source on the card" role="img" aria-label="' + esc(alt) + '"><div class="pc-text"><p class="pc-brand">COHO Analytics</p>' +
       '<p class="pc-name">' + esc(name) + '</p><p class="pc-where">' + esc(county && county !== entry.label ? county + ', Colorado' : 'Colorado') + '</p>' +
       '<ul class="pc-figs">' + F.map(function (f) { return '<li><b>' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span><small>' + esc(f[2]) + '</small></li>'; }).join('') + '</ul>' +
       '<p class="pc-foot">cohoanalytics.com \u00b7 Housing Needs Assessment</p></div>' +
-      (loc ? '<div class="pc-map" aria-hidden="true">' + loc + '</div>' : '') + '</figure></section>';
+      (loc ? '<div class="pc-map" aria-hidden="true">' + loc + '</div>' : '') + '</figure>';
+    return '<section class="share-place">' + (Tf && Tf.fold ? Tf.fold('Share card', 'The picture a shared link to this page carries', card, { id: 'share-card' }) : '<h2>Share card</h2>' + card) + '</section>';
   }
 
   // Where the place is: Colorado's counties, its county filled, a town marked by a dot at its Census Gazetteer
@@ -2798,9 +2808,11 @@
     return '<section class="hna-dl" aria-labelledby="hna-dl-h"><h2 id="hna-dl-h">Download this assessment</h2>' +
       '<p class="note">Figures for ' + esc(entry.label) + ' with their sources, as COHO publishes them.</p>' +
       '<div class="actions">' + full + '</div>' +
+      // What the two files hold, folded under one line (simplicity check, paul 1 Dec 2026).
+      '<details class="hna-report-what"><summary>' + (same ? 'Each takes about 15 seconds to build. What is in each file' : 'Those two files are built on the older page for now. What is in each file') + '</summary>' +
       '<p class="note hna-report-note">' + (same
         ? 'Each takes about 15 seconds to build. ' + REPORT_HOLDS
-        : 'Those two files are built on the older page for now, which opens on the same place. ' + REPORT_HOLDS) + '</p>' +
+        : 'Those two files are built on the older page for now, which opens on the same place. ' + REPORT_HOLDS) + '</p></details>' +
       // Styled as .muted, not .note: an empty role="status" .note is how the lab marks a section still loading.
       '<p class="muted hna-report-status" role="status" aria-live="polite" data-hna-report-status="' + g + '"></p>' +
       '<div class="actions">' +
@@ -2913,16 +2925,19 @@
 
   // The way on from each chapter: the next chapter, or a project once the reader reaches the end.
   // What the labels on a figure mean, once per page.
-  function geoKey(isCounty, county) {
+  function geoKey(isCounty, county, inline) {
     var rows = isCounty
       ? [[{ level: 'county' }, 'The county\u2019s own figure.'], [{ level: 'index' }, 'A score or tier the HNA builds. Not a count.']]
       : [[{ level: 'place' }, 'Measured for this place.'], [{ level: 'apportioned' }, 'Shared out to this place from census tracts.'],
         [{ level: 'estimate' }, 'Modeled for this place from wider data, such as the county forecast.'],
         [{ level: 'county-proxy', countyName: county }, 'The whole county\u2019s figure. Not published for the place.'],
         [{ level: 'index' }, 'A score or tier the HNA builds. Not a count.']];
-    return '<details class="counted geo-legend"><summary>What the labels mean</summary><ul class="geo-key">' + rows.map(function (r) {
+    var list = '<ul class="geo-key">' + rows.map(function (r) {
       return '<li>' + Pl.scope(r[0]).replace(/<span class="visually-hidden">[^<]*<\/span>/, '') + '<span>' + esc(r[1]) + '</span></li>';
-    }).join('') + '</ul></details>';
+    }).join('') + '</ul>';
+    // Inside "About these numbers" the key is shown open under its own heading.
+    if (inline) return '<div class="geo-legend geo-legend-in"><p class="sa-h"><strong>What the labels mean</strong></p>' + list + '</div>';
+    return '<details class="counted geo-legend"><summary>What the labels mean</summary>' + list + '</details>';
   }
 
   function nextStep(geoid, tab, entry) {

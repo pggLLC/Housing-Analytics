@@ -401,7 +401,7 @@ function sourceForMetric(metric, entry, summary) {
   if (metric.includes('burdened')) {
     const src = m._chas_source || 'county';
     return {
-      source_id: src === 'place' ? 'hud-chas-place-apportioned' : 'hud-chas-county',
+      source_id: src === 'place' ? placeChasSourceId(entry) : 'hud-chas-county',
       geography_level: contextLevel(entry, src),
       as_of: chasAsOf(src),
     };
@@ -555,6 +555,18 @@ function sumNumbers(values) {
   return seen ? total : null;
 }
 
+// HUD's own place file (summary level 160) where HUD publishes the place; tract apportionment only where it
+// does not (scripts/hna/build_place_chas.py, source "hud-place-file"; 1 Dec 2026 error-rate sample).
+let PLACE_CHAS_SOURCES = null;
+function placeChasSourceId(entry) {
+  if (!PLACE_CHAS_SOURCES) {
+    try { PLACE_CHAS_SOURCES = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/place-chas.json'), 'utf8')).places || {}; }
+    catch { PLACE_CHAS_SOURCES = {}; }
+  }
+  const rec = PLACE_CHAS_SOURCES[String(entry && entry.geoid)];
+  return rec && rec.source === 'hud-place-file' ? 'hud-chas-place' : 'hud-chas-place-apportioned';
+}
+
 function chasForEntry(entry, chasSources) {
   if (entry.type === 'county') {
     return {
@@ -566,7 +578,7 @@ function chasForEntry(entry, chasSources) {
   }
   return {
     entry: chasSources.placeChas[String(entry.geoid)] || null,
-    source_id: 'hud-chas-place-apportioned',
+    source_id: placeChasSourceId(entry),
     geography_level: 'place',
     as_of: VINTAGES.chasPlace,
   };

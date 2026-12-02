@@ -1403,7 +1403,8 @@ def compute_metrics(
             return round(pct * 100, 1)
         total = safe_float(td.get("total", 0))
         burdened = safe_float(td.get("cost_burdened_30pct", 0))
-        return round((burdened / total) * 100, 1) if total > 0 else 0.0
+        # No households in the tier (HUD's place file): unknown, not 0%.
+        return round((burdened / total) * 100, 1) if total > 0 else None
 
     place_chas_rec = (chas_by_place or {}).get(place_geoid7) if place_geoid7 else None
     if place_chas_rec:
@@ -1413,8 +1414,9 @@ def compute_metrics(
         pct_burdened_51to80  = _place_tier_pct(rba.get("51to80", {}))
         pct_burdened_81to100 = _place_tier_pct(rba.get("81to100", {}))
         pct_burdened_100plus = _place_tier_pct(rba.get("100plus", {}))
-        owner_share = safe_float(place_chas_rec.get("summary", {}).get("owner_cb30_share"))
-        pct_owner_burdened_30plus = round(owner_share * 100, 1) if owner_share else 0.0
+        _owner_raw = place_chas_rec.get("summary", {}).get("owner_cb30_share")
+        owner_share = safe_float(_owner_raw)
+        pct_owner_burdened_30plus = None if _owner_raw is None else (round(owner_share * 100, 1) if owner_share else 0.0)
         severe_share = safe_float(place_chas_rec.get("summary", {}).get("renter_cb50_share"))
         if severe_share:
             pct_renter_severe_burdened = round(severe_share * 100, 1)

@@ -132,7 +132,7 @@ assert.deepEqual([
   p['PROP123-LIHTC-GAP'].rate_pct, p['PROP123-LIHTC-GAP'].max_rule.min_amount,
   p['PROP123-LIHTC-GAP'].max_rule.max_project_cost_pct, p['PROP123-LIHTC-GAP'].max_rule.must_pay_dscr,
   p['PROP123-LIHTC-GAP'].term_years, p['PROP123-LIHTC-GAP'].funding_type, p['PROP123-LIHTC-GAP'].repayment
-], [2.5, 400000, 10, 1.05, null, null, null]);
+], [2.5, 400000, 10, 1.05, 30, null, 'must_pay']); // AHFF guidelines 18 Oct 2026: up to 30 years, amortizing or interest-only, must-pay at 1.05 combined coverage
 assert.deepEqual([p['PROP123-EQUITY'].funding_type, p['PROP123-EQUITY'].repayment, p['PROP123-EQUITY'].max_rule.min_amount], ['equity', 'cash_flow', 1500000]);
 assert.deepEqual([p['CHFA-HOF'].funding_type, p['CHFA-HOF'].repayment, p['CHFA-HOF'].term_years], ['amortizing_loan', 'must_pay', 30]);
 assert.deepEqual([p['FHLB-TOPEKA-AHP'].funding_type, p['FHLB-TOPEKA-AHP'].max_rule.max_per_unit], ['grant', 75000]);

@@ -5369,7 +5369,7 @@
     if (b25070) parts.push('ACS ' + U().acsSeriesText(b25070.series, b25070.year) + ' table B25070');
     if (chas) {
       parts.push('HUD CHAS' + (chas.vintage ? ' ' + chas.vintage : '') +
-        (chas.place ? ', apportioned to this place,' : '') + ' for the 50% AMI line only');
+        (chas.place ? ', for this place,' : '') + ' for the 50% AMI line only');
     }
     return parts.length ? 'Sources: ' + escHtml(parts.join(' · ')) + '.' : '';
   }
@@ -5726,6 +5726,8 @@
   }
 
   function _ownFmtPct(v) {
+    // Missing is not zero: Number(null) is 0, so test for null first.
+    if (v === null || v === undefined || v === '') return '—';
     var n = Number(v);
     if (!Number.isFinite(n)) return '—';
     return U() && U().fmtPct ? U().fmtPct(n * 100) : (n * 100).toFixed(1) + '%';

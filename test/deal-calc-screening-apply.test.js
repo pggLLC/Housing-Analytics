@@ -26,22 +26,28 @@ document.dispatchEvent(new Event('DOMContentLoaded', { bubbles: true }));
 const dc = window.__DealCalc;
 assert(dc && typeof dc.computeDeveloperOwnershipFundingStack === 'function');
 
-// $500,000 TDC/unit × 30% WMRHC cap = $150,000. CHFA buyer assistance is not counted: its amount
-// depends on the buyer's CHFA product and first mortgage (lesser of $25,000 or 3%/4%) and on eligibility,
-// none of which the screen asks for (Codex launch audit B2, 24 Nov). It is listed with its rule instead.
-// WMRHC covers Garfield and Pitkin counties only, so the fixture sits in Garfield (08045).
+// Nothing is counted before an award. CHFA buyer assistance depends on the buyer's CHFA product and first
+// mortgage (lesser of $25,000 or 3%/4%) and on eligibility (Codex launch audit B2, 24 Nov). The WMRHC Good
+// Deeds buy-down is 30% of the contracted purchase price, paid only when an eligible buyer household and the
+// home qualify and WMRHC buys the deed restriction, so it is not a development-cost source (Codex model
+// audit F1, 30 Nov 2026). Both are listed with their rule instead. WMRHC covers Garfield and Pitkin only.
 const fixtureGap = { tdcPerUnit: 500000, maxAffordableSalePrice: 200000, subsidyGapPerUnit: 300000 };
 const realStack = dc.computeDeveloperOwnershipFundingStack(fixtureGap, { units: 1, programs: funding, countyFips: '08045' });
-assert.equal(realStack.appliedAmountPerUnit, 150000);
-assert.deepEqual(realStack.appliedSources.map((item) => [item.id, item.appliedAmountPerUnit]), [
-  ['wmrhc-good-deeds-buydown', 150000],
-]);
+assert.equal(realStack.appliedAmountPerUnit, 0);
+assert.deepEqual(realStack.appliedSources, []);
+assert.equal(realStack.residualGapPerUnit, 300000, 'the Good Deeds buy-down no longer lowers the gap');
 const chfaListed = realStack.verifySources.find((item) => item.id === 'chfa-dpa-layering');
 assert(chfaListed, 'CHFA buyer assistance is listed, not counted');
 assert.match(chfaListed.displayAmount, /Not counted.*\$25,000.*3%.*4%.*first mortgage/);
-assert(realStack.appliedSources.every((item) => item.screeningOnly === true));
-assert.equal(dc.computeDeveloperOwnershipFundingStack(fixtureGap, { units: 1, programs: funding, countyFips: '08097' }).appliedAmountPerUnit, 150000,
-  'Pitkin County gets the WMRHC buy-down too');
+const deedsListed = realStack.verifySources.find((item) => item.id === 'wmrhc-good-deeds-buydown');
+assert(deedsListed, 'the Good Deeds buy-down is listed in Garfield, not counted');
+assert.match(deedsListed.displayAmount, /Not counted.*30%.*contracted purchase price/);
+const pitkinStack = dc.computeDeveloperOwnershipFundingStack(fixtureGap, { units: 1, programs: funding, countyFips: '08097' });
+assert.equal(pitkinStack.appliedAmountPerUnit, 0);
+assert(pitkinStack.verifySources.some((item) => item.id === 'wmrhc-good-deeds-buydown'), 'Pitkin lists the buy-down too');
+const deedsRecord = funding.programs.find((item) => item.id === 'wmrhc-good-deeds-buydown');
+assert.equal(deedsRecord.basis, 'contract_purchase_price');
+assert.equal(deedsRecord.screening_apply, false);
 
 // Outside its counties (Mesa, 08077) the buy-down is named, not counted, and nothing reduces the gap.
 const mesaStack = dc.computeDeveloperOwnershipFundingStack(fixtureGap, { units: 1, programs: funding, countyFips: '08077' });
@@ -59,7 +65,8 @@ assert.equal(noCountyStack.outsideSources.length, 1);
 const engine = window.DealEngine || require('../js/deal-engine.js');
 const viaEngine = (fips) => engine.computeForSaleFeasibility({ tdc: 500000, units: 1, ami4Person: 100000, targetAmiPct: 0.8,
   hasAffordablePriceHelper: true, maxAffordableSalePrice: 200000, developerFundingPrograms: funding, countyFips: fips }).developerFundingStack;
-assert.equal(viaEngine('08045').appliedAmountPerUnit, 150000);
+assert.equal(viaEngine('08045').appliedAmountPerUnit, 0);
+assert.equal(viaEngine('08045').residualGapPerUnit, 300000);
 assert.equal(viaEngine('08077').appliedAmountPerUnit, 0);
 assert.equal(viaEngine('08077').residualGapPerUnit, 300000);
 

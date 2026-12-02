@@ -344,7 +344,9 @@
   var AMI_MIX_PRESETS = {
     deeply_affordable: { pct30: 30, pct40: 18, pct50: 18, pct60: 14, pct70:  8, pct80:  7, pct100: 5 },
     mixed:             { pct30: 10, pct40: 12, pct50: 25, pct60: 22, pct70: 15, pct80: 10, pct100: 6 },
-    workforce:         { pct30:  5, pct40:  8, pct50: 15, pct60: 22, pct70: 22, pct80: 20, pct100: 8 },
+    // The tax credit homes (30-80% AMI) in every preset average 60% AMI or less, the income averaging limit (IRC 42(g)(1)(C)).
+    // The workforce preset averaged 61.7% until 30 Nov 2026 (site audit); 100% AMI homes sit outside the credit.
+    workforce:         { pct30:  8, pct40: 10, pct50: 16, pct60: 22, pct70: 18, pct80: 18, pct100: 8 },
     default_mixed:     { pct30: 12, pct40: 15, pct50: 22, pct60: 22, pct70: 15, pct80: 10, pct100: 4 }
   };
 
@@ -364,10 +366,6 @@
   function _buildRationale(priority, cd) {
     var inc = cd.median_household_income || 0;
     var cb  = cd.cost_burdened_pct || 0;
-    // vr may legitimately be null when ACS small-N suppression hides
-    // the rate; treat null as unknown rather than coercing to 0 (which
-    // would put "vacancy rate (0%)" into user-facing rationale text).
-    var vr  = (cd.vacancy_rate == null) ? null : cd.vacancy_rate;
     var rationale = [];
 
     // Each priority returns 4 narratives, anchoring the 4 visual groups
@@ -421,13 +419,10 @@
         'supports mixed-income unit pricing and 4% bond deal financial feasibility.'
       );
     } else if (priority === 'workforce') {
-      var _vacancyClause = (vr == null)
-        ? ''
-        : ', and/or the vacancy rate (' + (vr * 100).toFixed(1) + '%) suggests market conditions are relatively functional at lower tiers';
       rationale.push(
         '30–40% AMI (Deeply Affordable): Minimal weighting because the county ' +
         'median income (' + _fmtDollar(inc) + ') indicates most renter ' +
-        'households earn above 50% AMI' + _vacancyClause + '.'
+        'households earn above 50% AMI.'
       );
       rationale.push(
         '40–50% AMI (Transitional Workforce): Moderate allocation bridges the ' +
@@ -441,7 +436,8 @@
       rationale.push(
         '80% AMI & up: Substantial weighting for true workforce / attainable ' +
         'housing. The 100% band serves households at AMI in high-cost areas — ' +
-        'often the only path to ownership-adjacent rental in resort + amenity counties.'
+        'often the only path to ownership-adjacent rental in resort + amenity counties. ' +
+        'The 30–80% homes average under 60% AMI, as income averaging requires; the 100% homes are outside the tax credit.'
       );
     } else {
       rationale.push(
@@ -480,11 +476,6 @@
     var cd  = countyData || {};
     var cb  = cd.cost_burdened_pct || 0;
     var inc = cd.median_household_income || 0;
-    // Coerce null to 0 only for the priority threshold below; the
-    // rationale builder reads the raw cd.vacancy_rate to suppress
-    // misleading "vacancy rate (0%)" text when small-N suppression hides
-    // the real value.
-    var vr  = cd.vacancy_rate || 0;
 
     var priority;
     var mix;
@@ -495,7 +486,9 @@
     } else if (inc >= 60000 && inc < 90000) {
       priority = 'mixed';
       mix = AMI_MIX_PRESETS.mixed;
-    } else if (inc >= 90000 || vr >= 0.05) {   // vr is a fraction: 0.05 = 5% vacancy
+    } else if (inc >= 90000) {
+      // Vacancy no longer picks this mix (30 Nov 2026): in resort counties most vacant homes are seasonal or second homes,
+      // which says nothing about which renters need help.
       priority = 'workforce';
       mix = AMI_MIX_PRESETS.workforce;
     } else {

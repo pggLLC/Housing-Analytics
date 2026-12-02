@@ -2,7 +2,7 @@
   "meta": {
     "title": "Colorado developer funding resources",
     "as_of": "2026-10-10",
-    "last_checked": "2026-11-10",
+    "last_checked": "2026-11-30",
     "review_by": "2027-01-15",
     "scope": "Programs that finance affordable rental and for-sale housing development in Colorado: federal and state tax credits, CHFA loans, Proposition 123 funds, Division of Housing funds, federal and agency debt and grants, rental assistance, the largest city funds, and the state and federal programs that pay for public infrastructure serving housing sites.",
     "method": "Every term was read from the administrator's own page, the statute, eCFR, IRS, Federal Register (govinfo) or the CHFA QAP on the date in last_checked, and each one carries a verbatim quote and its URL in evidence. A term the official source does not publish is null and listed in unverified with the reason. Nothing is filled from memory or from third-party summaries.",
@@ -945,7 +945,7 @@
       "affordability_period": "At least 15 years and up to 40 years, starting with the first taxable year of the credit period.",
       "eligible_applicants": "Applicants under the MIHTC allocation plan; a transferable credit structure is allowed only for governmental or quasi-governmental owners.",
       "eligible_projects": "New construction, adaptive reuse, or acquisition and rehabilitation; adaptive reuse and acq/rehab need at least $75,000 of hard cost per unit.",
-      "application_cycle": "One competitive round (2026 application deadline May 18, 2026), then rolling applications while credit remains: applications due the first business day of August, September, October and November, with the LOI due the first business day of the month before. The only remaining 2026 rolling date is the first business day of November 2026 (LOI was due the first business day of October).",
+      "application_cycle": "2026: May 18, then rolling on the first business day of August, September, October and November (last: November 2, 2026, 5:00pm MT) if credit was available. A 2027 schedule is not yet published.",
       "key_considerations": [
         "MIHTC is not paired with the federal credit, so it does not carry Section 42 rules; it has its own allocation plan separate from the QAP.",
         "Authorization is $5 million in 2025 and 2026 and $10 million a year in 2027 to 2029, a $40 million pilot total.",
@@ -1095,7 +1095,7 @@
           "reason": "The $10 million per year 2027 to 2029 authorization comes from CHFA's August 2024 flyer; later statute changes were not checked."
         }
       ],
-      "last_checked": "2026-10-26",
+      "last_checked": "2026-11-30",
       "fit": {
         "role": "capital",
         "execution": [
@@ -1112,7 +1112,18 @@
           "execution": "stand-alone Colorado tax credit (not paired with federal LIHTC)",
           "project_types": "New construction, adaptive reuse, or acquisition and rehabilitation"
         }
-      }
+      },
+      "rounds": [
+        {
+          "label": "2026 rolling applications",
+          "opens": "2026-05-18T00:00:00-06:00",
+          "closes": "2026-11-02T17:00:00-07:00",
+          "after": "no later 2026 date published",
+          "quote": "Application Deadline: May 18, 2026, by 5:00pm MT, and if credit is available, the first business day by 5:00pm MT of August, September, October and November",
+          "source": "https://www.chfainfo.com/getattachment/72c474a6-bbe5-40d2-a889-784447fe09b5/2026-MIHTC-AllocationPlan-Amended.pdf",
+          "checked": "2026-11-30"
+        }
+      ]
     },
     {
       "id": "oedit-commercial-historic-preservation-tax-credit",
@@ -2983,7 +2994,7 @@
       "affordability_period": "Regulatory Agreement for the greater of the loan term or 30 years.",
       "eligible_applicants": "For-profits, nonprofits, governmental entities including housing authorities, and tribal governments.",
       "eligible_projects": "Developments that have received a federal LIHTC award but have not yet converted to permanent financing; project must be in a jurisdiction with a filed Prop 123 commitment.",
-      "application_cycle": "Last round ran May 27 to June 10, 2026. FY2027 plan: $44M of LIHTC Gap reserved for competitive Housing Tax Credit applicants under the 2027-2028 QAP (up to $25M in 2027 Round One, up to $19M in Round Two); a small amount in open Concessionary Debt rounds opening October 2026 and February 2027 for emergency needs. The October 2026 round takes applications October 21 to November 10, 2026 (5:00pm MT), with selections in December 2026, per CHFA's October 19, 2026 notice.",
+      "application_cycle": "Last round: October 21 to November 10, 2026, 5:00pm MT; selections announced December 2026. Next round not yet published.",
       "key_considerations": [
         "Most FY2027 gap money is awarded through CHFA's competitive tax credit rounds, not a separate application.",
         "Loan is capped at the smallest of three limits, including 10% of total project cost and $6 million.",
@@ -3112,7 +3123,7 @@
         }
       ],
       "unverified": [],
-      "last_checked": "2026-10-26",
+      "last_checked": "2026-11-30",
       "fit": {
         "role": "capital",
         "execution": [
@@ -3127,7 +3138,18 @@
           "execution": "have a federal Low Income Housing Tax Credit award",
           "geography": "project must be in a jurisdiction with a filed Prop 123 commitment"
         }
-      }
+      },
+      "rounds": [
+        {
+          "label": "FY2027 concessionary debt round",
+          "opens": "2026-10-21T00:00:00-06:00",
+          "closes": "2026-11-10T17:00:00-07:00",
+          "after": "selections in December 2026; next round not yet published",
+          "quote": "Starting Wednesday, October 21, 2026, applications and supporting materials were accepted for the Proposition 123 Concessionary Debt Multifamily Finance, LIHTC Gap Finance, and LIHTC Predevelopment Finance loan options. The application period closed on Wednesday, November 10, 2026, at 5:00pm MT. Selected projects will be announced in December 2026.",
+          "source": "https://coloradoaffordablehousingfinancingfund.com/concessionary-debt/lihtc-gap-finance/",
+          "checked": "2026-11-30"
+        }
+      ]
     },
     {
       "id": "prop123-ahff-multifamily-finance",
@@ -3145,7 +3167,7 @@
       "affordability_period": "Regulatory Agreement for the greater of the loan term or 30 years.",
       "eligible_applicants": "For-profit, nonprofit, governmental entities including housing authorities, and tribal governments.",
       "eligible_projects": "New construction and preservation of low- and middle-income multifamily rental; projects seeking state or federal Housing Tax Credits are ineligible except Middle-income Housing Tax Credits.",
-      "application_cycle": "FY2027 open rounds ($20M shared with LIHTC Predevelopment and LIHTC Gap) open October 2026 and February 2027. The October 2026 round takes applications October 21 to November 10, 2026 (5:00pm MT), with selections in December 2026, per CHFA's October 19, 2026 notice.",
+      "application_cycle": "Last round: October 21 to November 10, 2026, 5:00pm MT; selections announced December 2026. Next round not yet published.",
       "key_considerations": [
         "Cannot be combined with 4% or 9% LIHTC or the state Affordable Housing Tax Credit; Middle-income Housing Tax Credit deals can apply.",
         "Must be prepared to close within 12 months of award notice.",
@@ -3239,7 +3261,7 @@
           "reason": "Program page and FY2027 plan do not publish a loan term; only that amortizing and non-amortizing structures are available based on underwriting."
         }
       ],
-      "last_checked": "2026-10-26",
+      "last_checked": "2026-11-30",
       "fit": {
         "role": "capital",
         "execution": [
@@ -3256,7 +3278,18 @@
           "execution": "not using state or federal Housing Tax Credits",
           "project_types": "new construction or preservation"
         }
-      }
+      },
+      "rounds": [
+        {
+          "label": "FY2027 concessionary debt round",
+          "opens": "2026-10-21T00:00:00-06:00",
+          "closes": "2026-11-10T17:00:00-07:00",
+          "after": "selections in December 2026; next round not yet published",
+          "quote": "Starting Wednesday, October 21, 2026, applications and supporting materials were accepted for the Proposition 123 Concessionary Debt Multifamily Finance, LIHTC Gap Finance, and LIHTC Predevelopment Finance loan options. The application period closed on Wednesday, November 10, 2026, at 5:00pm MT. Selected projects will be announced in December 2026.",
+          "source": "https://coloradoaffordablehousingfinancingfund.com/concessionary-debt/lihtc-gap-finance/",
+          "checked": "2026-11-30"
+        }
+      ]
     },
     {
       "id": "prop123-ahff-lihtc-predevelopment",
@@ -3274,7 +3307,7 @@
       "affordability_period": "None beyond LIHTC requirements.",
       "eligible_applicants": "For-profit, nonprofit, governmental entities including housing authorities, and tribal governments.",
       "eligible_projects": "Developments that qualify for federal Low Income Housing Tax Credits.",
-      "application_cycle": "Open rounds October 2026 and February 2027 per the FY2027 plan. The October 2026 round takes applications October 21 to November 10, 2026 (5:00pm MT), with selections in December 2026, per CHFA's October 19, 2026 notice.",
+      "application_cycle": "Last round: October 21 to November 10, 2026, 5:00pm MT; selections announced December 2026. Next round not yet published.",
       "key_considerations": [
         "Unsecured, but the borrower must give recourse guaranties.",
         "Should be ready to close within three to six months of award.",
@@ -3362,7 +3395,7 @@
         }
       ],
       "unverified": [],
-      "last_checked": "2026-10-26",
+      "last_checked": "2026-11-30",
       "fit": {
         "role": "capital",
         "execution": [
@@ -3379,7 +3412,18 @@
           "execution": "projects that qualify for federal Housing Tax Credits",
           "project_types": "Unsecured predevelopment loans"
         }
-      }
+      },
+      "rounds": [
+        {
+          "label": "FY2027 concessionary debt round",
+          "opens": "2026-10-21T00:00:00-06:00",
+          "closes": "2026-11-10T17:00:00-07:00",
+          "after": "selections in December 2026; next round not yet published",
+          "quote": "Starting Wednesday, October 21, 2026, applications and supporting materials were accepted for the Proposition 123 Concessionary Debt Multifamily Finance, LIHTC Gap Finance, and LIHTC Predevelopment Finance loan options. The application period closed on Wednesday, November 10, 2026, at 5:00pm MT. Selected projects will be announced in December 2026.",
+          "source": "https://coloradoaffordablehousingfinancingfund.com/concessionary-debt/lihtc-gap-finance/",
+          "checked": "2026-11-30"
+        }
+      ]
     },
     {
       "id": "prop123-ahff-equity",
@@ -3398,7 +3442,7 @@
       "affordability_period": "30-year Regulatory Agreement; designates property a 'qualified property' under C.R.S. 29-4-1202 with a local-government right of first refusal.",
       "eligible_applicants": "For-profits, nonprofits, governmental entities including housing authorities, and tribal governments.",
       "eligible_projects": "Low-income and middle-income multifamily rental, and preservation of at-risk developments.",
-      "application_cycle": "Closed as of 2026-10-10. FY2027 plan: Round One $20M Strategic Investment Round opens November 2026 (objectives announced at least one month before); Round Two $43M opens April/May 2027.",
+      "application_cycle": "Strategic Investment Round: November 24 to December 16, 2026, 5:00pm MT, only for developments that aggregate demand for Colorado factory-built housing manufacturers (manufacturer MOU or similar required). Selections announced February 2027.",
       "key_considerations": [
         "Cannot be combined with 4% or 9% LIHTC or state tax credit equity; other tax credits may be paired.",
         "Option 1 (affordability-driven): lower returns, 1.10 minimum DSCR, developer fee up to 7%.",
@@ -3552,7 +3596,7 @@
           "reason": "Program page says remaining capital paid 'in full or in part' at a capital event; the January 2026 guidelines summary table says 'paid in full'. Body text of guidelines allows partial repayment with buyer assumption."
         }
       ],
-      "last_checked": "2026-10-10",
+      "last_checked": "2026-11-30",
       "fit": {
         "role": "capital",
         "execution": [
@@ -3569,7 +3613,17 @@
           "execution": "cannot be paired with state or federal LIHTC equity",
           "project_types": "construction or preservation"
         }
-      }
+      },
+      "rounds": [
+        {
+          "label": "Strategic Investment Round (only developments that aggregate demand for Colorado factory-built housing manufacturers)",
+          "opens": "2026-11-24T00:00:00-07:00",
+          "closes": "2026-12-16T17:00:00-07:00",
+          "quote": "Applications for the Proposition 123 Equity program will be accepted beginning November 24, 2026. The round will close on Wednesday, December 16th, at 5:00pm MT. The Strategic Investment Round will be focused on affordable housing developments that will provide demand aggregation for Colorado's factory-built housing manufacturers.",
+          "source": "https://coloradoaffordablehousingfinancingfund.com/equity/",
+          "checked": "2026-11-30"
+        }
+      ]
     },
     {
       "id": "prop123-ahff-land-banking",
@@ -3595,7 +3649,7 @@
       "affordability_period": "At least 30 years after final improvements for rental; at least 30 years for homeownership via ground lease or similar; waiver to 20 years possible with a market analysis.",
       "eligible_applicants": "Local and tribal governments (grants); nonprofits with a demonstrated history of providing affordable housing (forgivable loans).",
       "eligible_projects": "Acquisition of land for affordable rental and for-sale housing; new money prioritized over refinance or existing project gaps.",
-      "application_cycle": "OPEN for Rural and Rural Resort projects: rolling from September 15, 2026 through December 31, 2026 or until funds are exhausted ($16M). Open to all projects starting January 2027 ($16M plus any rural balance). Request an application by emailing landbanking@chfainfo.com.",
+      "application_cycle": "Rural and Rural Resort round: September 15 to November 30, 2026, 5:00pm MT (closed early \"due to demand and funding availability\"). Round for all projects, including non-rural, opens January 2027. Request an application by emailing landbanking@chfainfo.com.",
       "key_considerations": [
         "Grants and loans must be repaid within six months if the 5-year and 10-year milestones are missed (unless land is conveyed for affordable housing with CHFA approval).",
         "For-profit developers are not eligible to receive land banking funds directly.",
@@ -3739,7 +3793,7 @@
           "reason": "FY27 land banking allocation differs between the program page (~$31 million) and the FY2027 Funding Plan ($32M); treat as approximate."
         }
       ],
-      "last_checked": "2026-10-10",
+      "last_checked": "2026-11-30",
       "fit": {
         "role": "capital",
         "execution": [
@@ -3758,7 +3812,27 @@
           "execution": "future affordable rental or for-sale housing",
           "project_types": "Land acquisition"
         }
-      }
+      },
+      "rounds": [
+        {
+          "label": "Rural and Rural Resort round",
+          "opens": "2026-09-15T00:00:00-06:00",
+          "closes": "2026-11-30T17:00:00-07:00",
+          "quote": "CHFA began accepting applications for the Proposition 123 Land Banking program for projects located in Rural and Rural Resort communities* on September 15, 2026. Due to demand and funding availability, the application round will close on November 30, 2026, at 5:00pm MT.",
+          "source": "https://coloradoaffordablehousingfinancingfund.com/land-banking/",
+          "checked": "2026-11-30"
+        },
+        {
+          "label": "Round for all projects",
+          "opens": "2027-01-01T00:00:00-07:00",
+          "opens_tentative": true,
+          "opens_text": "January 2027 (day not published)",
+          "closes": null,
+          "quote": "As stated in the Fiscal Year 2027 Funding Plan, applications will be accepted for projects, including those not located in Rural or Rural Resort communities, beginning January 2027.",
+          "source": "https://coloradoaffordablehousingfinancingfund.com/land-banking/",
+          "checked": "2026-11-30"
+        }
+      ]
     },
     {
       "id": "prop123-ahff-modular-finance",
@@ -4192,7 +4266,18 @@
           "execution": "Rental supportive housing.",
           "project_types": "supportive housing for people experiencing homelessness (new construction, acquisition, rehabilitation)"
         }
-      }
+      },
+      "rounds": [
+        {
+          "label": "Creation of Supportive Housing RFA, Round D",
+          "opens": null,
+          "closes": "2026-11-02T17:00:00-07:00",
+          "after": "next round not yet published",
+          "quote": "Round D LOIs due October 1, 2026 by 5:00 pm MT - applications due November 2, 2026 by 5:00 pm MT.",
+          "source": "https://doh.colorado.gov/creation-of-supportive-housing-rfa",
+          "checked": "2026-10-10"
+        }
+      ]
     },
     {
       "id": "prop123-dola-local-planning-capacity",
@@ -5066,7 +5151,18 @@
           "execution": "Coordinated application for permanent supportive housing",
           "project_types": "Net new supportive housing units via new construction, rehabilitation, or acquisition"
         }
-      }
+      },
+      "rounds": [
+        {
+          "label": "Creation of Supportive Housing RFA, Round D",
+          "opens": null,
+          "closes": "2026-11-02T17:00:00-07:00",
+          "after": "next round not yet published",
+          "quote": "Round D LOIs due October 1, 2026 by 5:00 pm MT - applications due November 2, 2026 by 5:00 pm MT.",
+          "source": "https://doh.colorado.gov/creation-of-supportive-housing-rfa",
+          "checked": "2026-10-26"
+        }
+      ]
     },
     {
       "id": "oedit-innovative-housing-incentive-program",

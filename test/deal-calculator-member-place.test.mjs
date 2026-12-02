@@ -62,6 +62,8 @@ async function open(origin, store, framed) {
     await tab.evaluate((src) => new Promise((r) => { const f = document.createElement('iframe'); f.src = src; f.onload = r; document.body.appendChild(f); }), origin + '/deal-calculator.html');
   } else {
     await tab.goto(origin + '/deal-calculator.html', { waitUntil: 'load' });
+    // The page opens as the quick estimate at every width (1 Dec 2026); this test drives the full calculator, so open it.
+    await tab.evaluate(() => { const b = document.querySelector('.dcq-btn'); if (b && document.body.classList.contains('dcq-quick')) b.click(); });
   }
   return { ctx, tab, errors, loaded };
 }

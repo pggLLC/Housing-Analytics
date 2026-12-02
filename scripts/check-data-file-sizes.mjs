@@ -10,7 +10,9 @@ const defaultLimit = 5 * MIB;
 // feature; non-geometry exceptions predate Sprint 3A and are Batch 3 inputs.
 const exceptions = new Map([
   ['data/market/natural_barriers_co.geojson', 11 * MIB],
-  ['data/market/flood_zones_co.geojson', 7 * MIB],
+  // Every high-risk FEMA polygon in the state at the market-data workflow's --keep 5 (2026-12-01; the 7 MiB
+  // copy before it had lost about half the state's polygons to failed fetch tiles).
+  ['data/market/flood_zones_co.geojson', 19 * MIB],
   ['data/hna/source/dola_sya_county.csv', 21 * MIB],
   ['data/market/lodes_tract_od_co.json', 15 * MIB],
 ]);

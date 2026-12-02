@@ -1290,7 +1290,9 @@
     var equity           = annualCredits * CREDIT_YEARS * equityPrice;
     var stateCredit = cbm.stateCredit({ annual: fields['dc-state-annual'], standardAnnual: fields['dc-state-standard-annual'],
       price: fields['dc-state-price'], fees: fields['dc-state-fees'], awarded: !!fields['dc-state-awarded'], creditType: creditType, path: fields['dc-state-path'] || null, units: units, rules: costRules,
-      qapYear: fields['dc-qap-year'], pilotGapFunds: fields['dc-pilot-gap'] });
+      qapYear: fields['dc-qap-year'], pilotGapFunds: fields['dc-pilot-gap'],
+      // QAP 3.P.1: six-year state credit is 30% of qualified basis unless CHFA approves more.
+      qualifiedBasis: basis.qualifiedBasis, qbIncreaseApproved: !!fields['dc-state-qb-increase'] });
     // No state credit entered is no source; an incomplete one is unknown.
     // The state credit pairs with the federal credit, so outside CHFA LIHTC it is no source either.
     var stateCreditApplies = chfaRegime && stateCredit.entered;
@@ -1389,11 +1391,23 @@
     // Senior sizing reserves the target coverage capacity for must-pay soft debt.
     // Entered mode keeps the entered principal and reports the resulting coverage.
     var dcr = safeVal('dc-dcr'), interestRate = safeVal('dc-rate'), term = safeVal('dc-term');
-    var debtInputsReason = !known(dcr) || dcr < 1.05 || dcr > 2
+    // Tax-exempt permanent loan (paul, 30 Nov 2026, "ok, include it"): some 4% deals keep part of their
+    // tax-exempt bonds as the permanent loan at a lower rate. Picked, the senior loan is sized at the
+    // tax-exempt rate entered; it has no default, so a blank rate leaves the loan unavailable with a reason.
+    var permLoan = { kind: fields['dc-perm-kind'] === 'tax_exempt' ? 'tax_exempt' : 'taxable', applied: false,
+      rate: known(interestRate) ? interestRate : null, taxableRate: known(interestRate) ? interestRate : null, reason: null };
+    var permReason = null;
+    if (permLoan.kind === 'tax_exempt') {
+      var teRate = safeVal('dc-te-rate');
+      if (creditType !== '4') permLoan.reason = 'Tax-exempt bond permanent loans go with 4% deals; this 9% deal is sized at the taxable rate.';
+      else if (!known(teRate)) permReason = permLoan.reason = 'Enter the tax-exempt permanent rate, or pick a taxable permanent loan.';
+      else { interestRate = teRate; permLoan.applied = true; permLoan.rate = teRate; }
+    }
+    var debtInputsReason = permReason || (!known(dcr) || dcr < 1.05 || dcr > 2
       ? 'DSCR target is out of range; enter 1.05 to 2.00.'
       : !known(interestRate) || interestRate < 3 || interestRate > 12
-        ? 'Senior interest rate is out of range; enter 3% to 12%.'
-        : !Number.isInteger(term) || term < 1 || term > 50 ? 'Enter senior amortization from 1 to 50 whole years.' : loanInputsReason;
+        ? (permLoan.applied ? 'Tax-exempt permanent rate is out of range; enter 3% to 12%.' : 'Senior interest rate is out of range; enter 3% to 12%.')
+        : !Number.isInteger(term) || term < 1 || term > 50 ? 'Enter senior amortization from 1 to 50 whole years.' : loanInputsReason);
     var seniorMode = fields['dc-senior-mode'] === undefined ? 'sized' : fields['dc-senior-mode'];
     var seniorInput = { id: 'senior', program: 'Senior mortgage', senior: true, amount: 1,
       rate: interestRate, term: term,
@@ -1581,6 +1595,26 @@
       equity = annualCredits * CREDIT_YEARS * equityPrice;
       // Without the gap calculation the capacity is unknown (QAP 3.M.1), and so is the credit.
       if (basis.creditForEquity === null && !basisUnknownReason) basisUnknownReason = basis.reasons.capacity || null;
+    }
+    // The state credit has its own gap test (2027-28 QAP p.33: "The state credit amount calculation will be subject to a
+    // three-test method that is like the Federal Credit method above"), so it is held to the gap the federal equity
+    // leaves after the same other sources Method Two counts. Before deep dive 2 it was never trimmed, and a deal whose
+    // federal credit already closed the gap showed the whole state equity as a surplus (deal math deep dive 2, finding 3).
+    // Which credit CHFA trims first is its call; the total credit equity is the same either way. The state credit only
+    // counts once marked awarded (dc-state-awarded), and CHFA re-runs the gap test at final allocation, so the hold
+    // applies to an award too.
+    stateCredit.gapTrim = { applied: false, before: null, after: null, annualBefore: null, citation: '2027-28 QAP, p.33 (state credit three-test method)' };
+    if (stateCreditApplies && stateCredit.equity !== null && Number.isFinite(stateEquity) && stateEquity > 0
+        && Number.isFinite(equity) && Number.isFinite(otherSources)) {
+      var stateNeed = Math.max(0, tdc - otherSources - equity);
+      if (stateEquity > stateNeed + 0.5) {
+        var stateKeep = stateNeed / stateEquity;
+        stateCredit.gapTrim = { applied: true, before: stateEquity, after: stateNeed, annualBefore: stateCredit.allowedAnnual,
+          citation: stateCredit.gapTrim.citation };
+        ['allowedAnnual', 'grossEquity', 'fees'].forEach(function (k) { if (Number.isFinite(stateCredit[k])) stateCredit[k] = stateCredit[k] * stateKeep; });
+        stateCredit.equity = stateNeed;
+        stateEquity = stateNeed;
+      }
     }
     var gapBeforeDeferred = tdc - equity - stateEquity - mortgage - impactGrant - totalLoanPrincipal;
     // Equity sized to the gap closes it to within floating-point error; show $0, not $-0.
@@ -1802,6 +1836,36 @@
     var forSale = inputs.ownership ? computeForSaleFeasibility(Object.assign({ countyFips: inputs.countyFips }, inputs.ownership, {
       tdc: tdc, units: units, grossSf: safeVal('dc-gross-sf')
     })) : null;
+    // Housing authority partner (paul, 30 Nov 2026: "every deal should have that as a question that needs
+    // to be answered"). The answer decides two things the calculator otherwise assumes:
+    //  - property tax: C.R.S. 29-4-227(1)(b) exempts the low-income share of a project owned by an entity in
+    //    which a housing authority has an ownership interest; no minimum share or control is required;
+    //  - DOH gap money: the 2027-28 QAP pilot (3.B.9) gives nonprofits and housing authorities a grant and
+    //    for-profits a 2% cash-flow loan, keyed to the Applicant, which must Control the Owner. A special
+    //    limited partner does not control the owner (DOH SFY 2022-23 report: a for-profit deal with a
+    //    housing authority special limited partner got a loan).
+    // Not answered stays not answered: nothing here changes a figure; the checks list asks the question.
+    var HA_PARTNER_ANSWERS = { no: 'No housing authority partner', nonprofit: 'No housing authority partner; a nonprofit controls the owner', slp: 'Housing authority is a special limited partner (no control)',
+      slp_nonprofit: 'Housing authority is a special limited partner; a nonprofit controls the owner',
+      gp: 'Housing authority is a general partner or managing member with control', sponsor: 'Housing authority is the sponsor (Applicant)' };
+    var haAnswer = Object.prototype.hasOwnProperty.call(HA_PARTNER_ANSWERS, fields['dc-ha-partner']) ? fields['dc-ha-partner'] : '';
+    var stateGrants = (tranches || []).filter(function (t) {
+      var amt = loanNumber(t.amount);
+      var isState = t.stateRequest === undefined || t.stateRequest === null ? t.program === 'dola_htf' : !!t.stateRequest;
+      return t.mode === 'grant' && known(amt) && amt > 0 && isState && t.program !== 'prop123';
+    });
+    var haPartner = {
+      answer: haAnswer || null,
+      label: haAnswer ? HA_PARTNER_ANSWERS[haAnswer] : null,
+      ownershipInterest: haAnswer ? (haAnswer !== 'no' && haAnswer !== 'nonprofit') : null,
+      // Who controls the owner, for DOH's grant test: a housing authority (GP or sponsor) or a nonprofit.
+      controls: haAnswer ? (haAnswer === 'gp' || haAnswer === 'sponsor' || haAnswer === 'nonprofit' || haAnswer === 'slp_nonprofit') : null,
+      // A general partner shared with a for-profit is not settled by any published DOH rule: the grant needs confirming.
+      grantNeedsConfirm: haAnswer === 'gp',
+      // Only the computed NOI uses the exemption; a hand-entered NOI already holds whatever tax it assumes.
+      taxExemptPct: autoNoi && known(taxExemptPct) ? taxExemptPct : null,
+      stateGrant: stateGrants.reduce(function (a, t) { return a + loanNumber(t.amount); }, 0)
+    };
     var result = {
       forSale: forSale,
       tdc: tdc,
@@ -1816,6 +1880,8 @@
       totalSoftDebtService: totalSoftDebtService,
       trancheBreakdown: trancheBreakdown,
       tranches: tranches,
+      permLoan: permLoan,
+      haPartner: haPartner,
       impactGrant: impactGrant,
       impactDebtService: impactDebtService,
       impactMode: impactMode,
@@ -2048,6 +2114,28 @@
     }
     var cleaned = clean(result, '');
     cleaned.unavailable = unavailable;
+    // Two gaps (issue #2163 item 3; paul, 30 Nov 2026): the gap above counts every soft source entered;
+    // this one counts only sources marked committed. A source with no status is pending, never committed.
+    // Rerunning the engine (not subtracting) keeps must-pay coverage and basis effects right.
+    if (!inputs.skipCommitted) {
+      var pendingSources = (Array.isArray(tranches) ? tranches : []).filter(function (t) {
+        return t && t.status !== 'committed' && loanNumber(t.amount) > 0;
+      });
+      if (!pendingSources.length) cleaned.gapCommitted = { gap: cleaned.gap === undefined ? null : cleaned.gap, pending: [], same: true };
+      else {
+        var committedRun = computeDeal(Object.assign({}, inputs, {
+          tranches: tranches.filter(function (t) { return pendingSources.indexOf(t) === -1; }),
+          skipSchedules: true, skipCommitted: true }));
+        // What fills the hole when the pending money is left out: a credit sized to need raises equity, and the
+        // deferred fee can grow. Reported so the page can name it, not guess it.
+        var eqOf = function (r) { var v = creditStackTotal(r); return Number.isFinite(v) ? v : null; };
+        var eqNow = eqOf(cleaned), eqCommitted = eqOf(committedRun);
+        cleaned.gapCommitted = { gap: committedRun.gap === undefined ? null : committedRun.gap, same: false,
+          equityRise: eqNow !== null && eqCommitted !== null ? eqCommitted - eqNow : null,
+          deferredFeeRise: Number.isFinite(committedRun.deferredDevFee) && Number.isFinite(cleaned.deferredDevFee) ? committedRun.deferredDevFee - cleaned.deferredDevFee : null,
+          pending: pendingSources.map(function (t) { return { program: t.program || null, name: t.name || null, amount: loanNumber(t.amount) }; }) };
+      }
+    }
     // Lender schedules read the finished result; the stress cases run this same
     // engine again with one input changed (and no schedules of their own).
     var lsm = inputs.skipSchedules ? null : lenderSchedulesModule ? lenderSchedulesModule() : null;
@@ -2126,6 +2214,22 @@
     var gap = result.gap;
     if (gap === null || gap === undefined) add('gap', 'Sources cover the cost (no gap)', 'na', (result.unavailable && result.unavailable.gap) || 'The gap is not available yet.');
     else add('gap', 'Sources cover the cost (no gap)', gap > 0.5 ? 'fail' : 'pass', gap > 0.5 ? 'Gap of ' + money(gap) + '.' : 'No gap.');
+    // Slider check (deal math deep dive 2): inputs pushed to their ends could leave sources above the cost, an
+    // awarded 9% credit above CHFA's limit, or a mortgage larger than the whole cost, with nothing said. These
+    // only flag what the engine already worked out; no figure changes.
+    var surplus = Number.isFinite(result.gapBeforeDeferred) ? -result.gapBeforeDeferred : null;
+    var trimmedToNeed = !!(cb && cb.basis && cb.basis.gapMethod && cb.basis.gapMethod.binding);
+    if (surplus !== null && surplus > 0.5 && !trimmedToNeed) {
+      add('sources_over_cost', 'Sources no more than the cost', 'look', 'Sources exceed the cost by ' + money(surplus) + '. CHFA sizes the credit to the need (Method Two), so an award or a loan this size would be cut; check the cost, the award and the rents.', 'QAP 3.M.1');
+    }
+    var capB = cb && cb.basis && cb.basis.cap;
+    if (result.creditType !== '4' && capB && capB.applied && Number.isFinite(capB.amount) && cb.basis.creditForEquityBasis === 'awarded'
+        && Number.isFinite(cb.basis.creditForEquity) && cb.basis.creditForEquity > capB.amount + 0.5) {
+      add('federal_cap', 'Awarded 9% credit within CHFA\'s per-project limit', 'fail', 'The award entered, ' + money(cb.basis.creditForEquity) + ' a year, is above CHFA\'s limit of ' + money(capB.amount) + ' a year for one project. Check the award letter.', capB.citation || 'QAP 3.L');
+    }
+    if (Number.isFinite(result.mortgage) && Number.isFinite(result.tdc) && result.tdc > 0 && result.mortgage > result.tdc + 0.5) {
+      add('mortgage_over_cost', 'First mortgage smaller than the whole cost', 'look', 'The first mortgage, ' + money(result.mortgage) + ', is more than the whole cost of ' + money(result.tdc) + '. Rents or operating costs are likely off for this cost.');
+    }
     var tb = cb && cb.basis && cb.basis.gapMethod;
     if (tb && tb.binding && tb.capacityBefore != null && cb.basis.capacity != null) {
       add('surplus', 'Credit not trimmed to the need', 'look', 'At the full credit sources would exceed the cost; CHFA would likely trim the credit by ' + money(tb.capacityBefore - cb.basis.capacity) + ' a year (Method Two).');
@@ -2190,6 +2294,24 @@
     if (short.length) add('reserve_drawn', drawnLabel, 'look', 'Short in ' + short.length + ' year(s); the operating reserve or the sponsor covers it.');
     else if (measured.length < 15) add('reserve_drawn', drawnLabel, 'na', 'Only ' + measured.length + ' of the 15 years can be measured with these inputs (check the projection years and growth rates).');
     else add('reserve_drawn', drawnLabel, 'pass', '');
+    var ha = result.haPartner;
+    if (ha) {
+      var haLabel = 'Housing authority partner answered';
+      var haWhy = 'It decides the property tax exemption (C.R.S. 29-4-227(1)(b)) and whether DOH gap money is a grant or a 2% loan (QAP 3.B.9).';
+      if (!ha.answer) add('ha_partner', haLabel, 'look', 'Answer it: is a housing authority a partner in the owner? ' + haWhy);
+      else add('ha_partner', haLabel, 'pass', ha.label + '.');
+      var exempt = Number.isFinite(ha.taxExemptPct) ? ha.taxExemptPct : null;
+      var taxLabel = 'Property tax exemption matches the housing authority answer';
+      if ((ha.answer === 'no' || ha.answer === 'nonprofit') && exempt >= 1) add('ha_tax', taxLabel, 'look', 'Full exemption is a housing authority exemption, but this deal has no housing authority partner. Use the nonprofit route (C.R.S. 39-3-112) or no exemption.', 'C.R.S. 29-4-227(1)(b)');
+      else if (ha.ownershipInterest && exempt === 0) add('ha_tax', taxLabel, 'look', 'A housing authority ownership interest, even 0.01%, can exempt the low-income share; the exemption here is set to none.', 'C.R.S. 29-4-227(1)(b)');
+      else if (ha.answer && exempt !== null) add('ha_tax', taxLabel, 'pass', '', 'C.R.S. 29-4-227(1)(b)');
+      if (ha.stateGrant > 0) {
+        var grantLabel = 'DOH money as a grant fits the ownership';
+        if (!ha.answer) add('ha_doh_grant', grantLabel, 'look', 'This deal has ' + money(ha.stateGrant) + ' of state gap money as a grant. DOH gives a grant only when a housing authority or nonprofit controls the owner; otherwise a 2% cash-flow loan.', 'QAP 3.B.9');
+        else if (!ha.controls) add('ha_doh_grant', grantLabel, 'look', money(ha.stateGrant) + ' of state gap money is entered as a grant, but neither a housing authority nor a nonprofit controls the owner. DOH gives a for-profit Applicant a 2% cash-flow loan; a grant needs a housing authority or nonprofit that controls the owner.', 'QAP 3.B.9');
+        else add('ha_doh_grant', grantLabel, 'pass', ha.grantNeedsConfirm ? 'A shared general partner with a for-profit is not settled by any published rule; confirm with DOH.' : '', 'QAP 3.B.9');
+      }
+    }
     add('market_test', 'Capture and penetration under the healthy lines', 'na', 'Run a market check for this place: capture is worked out there, not in the calculator.');
     var counts = { pass: 0, look: 0, fail: 0, na: 0 };
     items.forEach(function (i) { counts[i.status]++; });

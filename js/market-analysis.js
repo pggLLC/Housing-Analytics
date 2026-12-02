@@ -1,6 +1,6 @@
 /**
  * js/market-analysis.js
- * Public Market Analysis (PMA) scoring engine.
+ * Primary market area (PMA) scoring engine.
  *
  * Responsibilities:
  *  - Leaflet map initialization & site marker placement
@@ -536,8 +536,7 @@
     return Math.max(0, Math.min(1, (rectIntersect * circleAdj) / tractAreaMi2));
   }
 
-  function tractBufferShare(t, lat, lon, miles) {
-    if (!t) return 1;
+  function _areaBufferShare(t, lat, lon, miles) {
     var geoid = t.geoid || t.GEOID || t.GEOID20 || t.tract_geoid;
     var geom = geoid && tractGeometryIndex ? tractGeometryIndex[String(geoid)] : null;
     if (geom) {
@@ -552,6 +551,69 @@
     var d = haversine(lat, lon, t.lat, t.lon);
     if (d >= miles) return 0;
     return Math.max(0.1, 1 - 0.9 * (d / miles));
+  }
+
+  // Where a tract's homes are, not just its land (2026-12-01). A big rural tract's people mostly
+  // live in its town: Meeker holds 1,139 of its tract's 1,969 homes (2020 Census) on a sliver of
+  // the tract's 1,984 square miles, so counting the tract by land share alone (a third inside a
+  // 15-mile circle round Meeker) dropped two-thirds of Meeker's renters. Each town's homes in the
+  // tract now count in full when the town's part of the tract lies wholly inside the circle, not
+  // at all when it lies wholly outside, and by land share when the circle cuts it; homes outside
+  // any town still count by land share. 2020 Census block homes by place and tract
+  // (data/market/census2020-place-tract-housing-co.json) and each town's bounding box
+  // (data/market/place_extents_co.json). Without either file the share is the land share, as before.
+  var placeHomesByTract = null;   // tract GEOID -> { total, places: [[placeGeoid, homes]] }
+  var placeExtents      = null;   // place GEOID -> [west, south, east, north]
+
+  function _indexPlaceHomes(data) {
+    if (!data || !data.places) return null;
+    var idx = {};
+    var totals = data.tract_housing_units || {};
+    Object.keys(data.places).forEach(function (pg) {
+      (data.places[pg].tracts || []).forEach(function (row) {
+        var g = String(row.tract_geoid);
+        if (!(row.housing_units > 0)) return;
+        if (!idx[g]) idx[g] = { total: Number(totals[g] || row.tract_housing_units) || 0, places: [] };
+        idx[g].places.push([pg, Number(row.housing_units)]);
+      });
+    });
+    return idx;
+  }
+
+  // 'in', 'out' or 'cut': where a box [west, south, east, north] sits against the circle.
+  function _boxAgainstCircle(box, lat, lon, miles) {
+    var nearLat = Math.max(box[1], Math.min(lat, box[3]));
+    var nearLon = Math.max(box[0], Math.min(lon, box[2]));
+    if (haversine(lat, lon, nearLat, nearLon) > miles) return 'out';
+    var farLat = Math.abs(lat - box[1]) > Math.abs(lat - box[3]) ? box[1] : box[3];
+    var farLon = Math.abs(lon - box[0]) > Math.abs(lon - box[2]) ? box[0] : box[2];
+    return haversine(lat, lon, farLat, farLon) <= miles ? 'in' : 'cut';
+  }
+
+  function _homesAwareShare(t, areaShare, lat, lon, miles) {
+    var geoid = String(t.geoid || t.GEOID || t.GEOID20 || t.tract_geoid || '');
+    var row = placeHomesByTract && placeExtents ? placeHomesByTract[geoid] : null;
+    if (!row || !(row.total > 0)) return areaShare;
+    var tb = t.bbox && t.bbox.length === 4 ? t.bbox : null;
+    var inside = 0, inTowns = 0;
+    for (var i = 0; i < row.places.length; i++) {
+      var box = placeExtents[row.places[i][0]];
+      var homes = row.places[i][1];
+      inTowns += homes;
+      if (!box) { inside += homes * areaShare; continue; }
+      // The town's part of this tract: the overlap of the two boxes when the tract's box is known.
+      var part = tb ? [Math.max(box[0], tb[0]), Math.max(box[1], tb[1]), Math.min(box[2], tb[2]), Math.min(box[3], tb[3])] : box;
+      if (part[0] > part[2] || part[1] > part[3]) part = box;
+      var where = _boxAgainstCircle(part, lat, lon, miles);
+      inside += where === 'in' ? homes : where === 'out' ? 0 : homes * areaShare;
+    }
+    inside += Math.max(0, row.total - inTowns) * areaShare;
+    return Math.max(0, Math.min(1, inside / row.total));
+  }
+
+  function tractBufferShare(t, lat, lon, miles) {
+    if (!t) return 1;
+    return _homesAwareShare(t, _areaBufferShare(t, lat, lon, miles), lat, lon, miles);
   }
 
   /* ── Get tracts within buffer ───────────────────────────────────── */
@@ -6251,7 +6313,11 @@
       window.HudFmr && typeof window.HudFmr.load === 'function' ? window.HudFmr.load().catch(function () { return null; }) : Promise.resolve(null),
       // Published renter household sizes by tract (ACS B25009), matched by
       // the CHFA count. Without it the count uses the regional sizes as they are.
-      fetchFile('market/acs_tract_renter_household_size_co.json').catch(function () { return null; })
+      fetchFile('market/acs_tract_renter_household_size_co.json').catch(function () { return null; }),
+      // Homes by town and tract, and each town's box, for where a tract's homes are (tractBufferShare).
+      // Optional: without them each tract counts by its land share inside the circle, as before.
+      fetchFile('market/census2020-place-tract-housing-co.json'),
+      fetchFile('market/place_extents_co.json')
     ]).then(function (results) {      var statusParts = [];
 
       var tractData = results[0];
@@ -6308,7 +6374,10 @@
       var demandData = results[5];
       chfaDemand = demandData && !demandData._loadError && demandData.tracts && demandData.pumas ? demandData : null;
       var limitsData = results[6];
-      var sizeData = results[results.length - 1];
+      var sizeData = results[9];
+      var placeHomesData = results[10], extentData = results[11];
+      placeHomesByTract = placeHomesData && !placeHomesData._loadError ? _indexPlaceHomes(placeHomesData) : null;
+      placeExtents = extentData && !extentData._loadError && extentData.places ? extentData.places : null;
       chfaSizeIdx = sizeData && !sizeData._loadError && sizeData.tracts ? sizeData.tracts : null;
       chfaLimitsByFips = null;
       if (limitsData && !limitsData._loadError && limitsData.counties) {
@@ -6817,6 +6886,7 @@
     _renderCaptureSurfacesForTest: function (result) { updateSimulator(result); renderScenarios(result); },
     _polygonBufferShareFromGeometry: _polygonBufferShareFromGeometry,
     _bboxBufferShare:        _bboxBufferShare,
+    _setPlaceHomesForTest:   function (homes, extents) { placeHomesByTract = homes ? _indexPlaceHomes(homes) : null; placeExtents = extents || null; },
     computePma:              computePma,
     computeCoverage:         computeCoverage,
     customPmaReadiness:      customPmaReadiness,

@@ -123,7 +123,7 @@
   function signed(v, dp, unit) { return v == null || !isFinite(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(dp == null ? 1 : dp) + (unit == null ? '%' : unit); }
   function fmtValue(v, fmt, units) {
     if (units === 'thousands') return num(v) + ' thousand';
-    if (units === '$M') return '$' + num(v) + ' million';
+    if (units === '$M') return Math.abs(v) >= 1000 ? '$' + (v / 1000).toLocaleString('en-US', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' billion' : '$' + num(v) + ' million';
     if (fmt === 'pct') return v.toFixed(2).replace(/\.00$/, '') + '%';
     if (fmt === 'usd') return '$' + v.toLocaleString('en-US', { maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 2, minimumFractionDigits: Math.abs(v) >= 100 ? 0 : 2 });
     if (fmt === 'int') return num(v);

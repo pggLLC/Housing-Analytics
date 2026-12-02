@@ -442,7 +442,7 @@
   function siteFacts(site, units, tier, cap, county, older) {
     var key = global.LabTractCapture.keyOf(site);
     var li = function (k, label, source) {
-      return '<li><span class="fact-value" data-mk-area="' + k + '">…</span><span class="fact-label" data-mk-area-label="' + k + '">' + esc(label) + '</span><span class="fact-source">' + esc(source) + '</span></li>';
+      return '<li><span class="fact-value" data-mk-area="' + k + '">…</span><span class="fact-label" data-mk-area-label="' + k + '">' + esc(label) + '</span><span class="fact-source" data-mk-area-src="' + k + '">' + esc(source) + '</span></li>';
     };
     return '<ul class="fact-strip mk-site-facts" data-mk-area-for="' + esc(key) + '" data-units="' + units + '" data-tier="' + tier + '"' +
       ' data-county-cap="' + esc(cap.capture != null ? shareCounty(cap.capture) : '') + '" data-county="' + esc(county.name) + '">' +
@@ -464,6 +464,10 @@
     };
     var cc = ul.getAttribute('data-county-cap'), tier = ul.getAttribute('data-tier'), units = +ul.getAttribute('data-units');
     set('qualified', m ? num(m.qualified) : '—');
+    // Renters are counted as of 2026 when the estimate loaded (site/tract-capture.js), so the source says so.
+    var src = ul.querySelector('[data-mk-area-src="qualified"]');
+    if (src) src.textContent = now.older ? 'HUD CHAS, Census ACS PUMS, CHFA older-adult rules' + (now.est26 ? ', grown to 2026 (estimate)' : '')
+      : now.est26 ? 'Census ACS 2020–2024 grown to 2026 (estimate), CHFA rules' : 'Census ACS 2020–2024, CHFA rules';
     set('capture', m && m.capture != null ? shareBox(m.capture) : '—', 'Capture rate, ' + num(units) + ' homes at ' + tier + '% AMI' + (cc ? ' (' + ul.getAttribute('data-county') + ': ' + cc + ')' : ''));
     set('existing', m ? num(m.existing) : '—', 'Tax credit homes in the market area' + (m ? ', ' + num(m.projects) + (m.projects === 1 ? ' property' : ' properties') : ''));
     set('pen', m && m.pen != null ? shareBox(m.pen) : '—');

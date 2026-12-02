@@ -770,6 +770,13 @@
     var who = '<p><strong>Who to call:</strong> the ' + esc(a ? a.office : 'county assessor') + ' for the exempt share on a housing authority deal' + (np ? '; the ' + (npu ? '<a href="' + esc(npu) + '">' + esc(np.office) + '</a>' : esc(np.office)) + ' for a nonprofit owner' : '') + '. Named contacts are on the member site.</p>';
     return head + rule + '<h3>Routes</h3>' + routeList + '<h3>' + esc(county ? county.name : name) + ' assessor record</h3>' + hist + who + notes + fileSrc + '</section>';
   }
+  // DOLA writes the commitment as "3-Year (9%)". On a tax credit site "9%" reads as a 9% credit deal; it is the
+  // Prop 123 target of 3% more affordable homes a year (skeptic read, 1 Dec 2026).
+  function p123Length(t) {
+    var m = /^(\d)-Year \((\d+)%\)$/.exec(String(t || '').trim());
+    if (!m) return t;
+    return 'a goal of ' + m[2] + '% more affordable homes over ' + m[1] + (m[1] === '1' ? ' year' : ' years') + ' (3% a year)';
+  }
   function jurisdiction(geoid) {
     var x = liModel();
     if (!x.m) return waiting('Local incentives', x.s);
@@ -783,7 +790,7 @@
         (items.length ? '<ul class="li-items">' + items.map(itemLine).join('') + '</ul>' :
           '<p class="note">' + esc(p.states[sc] === 'none_found' ? 'The official source was read and has no such measure' + (p.ledger && p.ledger.checked ? ' (checked ' + p.ledger.checked + ')' : '') + '.' : p.states[sc] === 'unreadable' ? 'The official source could not be read, so this is unknown.' : 'Nobody has checked yet. This does not mean there are none.') + '</p>') + '</section>';
     }).join('');
-    var p123 = p.prop123 ? '<section id="li-p123"><h2>Prop 123 commitment</h2><p>' + esc(p.prop123.status + (p.prop123.compliance_verified && p.prop123.compliance_verified.unit_commitment ? ', verified by DOLA ' + p.prop123.compliance_verified.unit_commitment + (p.prop123.compliance_verified.required_units_met != null ? ' (' + num(p.prop123.compliance_verified.required_units_met) + ' homes required)' : '') : '') + (p.prop123.proposed_units != null ? ', ' + num(p.prop123.proposed_units) + ' homes proposed' : '') + (p.prop123.commitment_length ? ', ' + p.prop123.commitment_length : '') + (p.prop123.fast_track ? '. Fast-track review adopted' + (p.prop123.fast_track_adopted ? ' ' + p.prop123.fast_track_adopted : '') + '.' : '.')) + '</p>' + T.source('DOLA commitment filings', p.prop123.source_url, 'filed ' + p.prop123.filing_date) + '</section>' : '';
+    var p123 = p.prop123 ? '<section id="li-p123"><h2>Prop 123 commitment</h2><p>' + esc(p.prop123.status + (p.prop123.compliance_verified && p.prop123.compliance_verified.unit_commitment ? ', verified by DOLA ' + p.prop123.compliance_verified.unit_commitment + (p.prop123.compliance_verified.required_units_met != null ? ' (' + num(p.prop123.compliance_verified.required_units_met) + ' homes required)' : '') : '') + (p.prop123.proposed_units != null ? ', ' + num(p.prop123.proposed_units) + ' homes proposed' : '') + (p.prop123.commitment_length ? ', ' + p123Length(p.prop123.commitment_length) : '') + (p.prop123.fast_track ? '. Fast-track review adopted' + (p.prop123.fast_track_adopted ? ' ' + p.prop123.fast_track_adopted : '') + '.' : '.')) + '</p>' + T.source('DOLA commitment filings', p.prop123.source_url, 'filed ' + p.prop123.filing_date) + '</section>' : '';
     var sugg = a.suggestions.slice(0, 8);
     var subject = heir ? cleanName(heir.name) : name, subjectId = global.LocalIncentivesData.canonicalGeoid(p.inheritsFrom || p.geoid);
     // State-required tools: covered for certain when the place is on the tool's known list, otherwise "where it applies".

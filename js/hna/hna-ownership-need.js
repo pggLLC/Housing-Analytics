@@ -88,7 +88,10 @@
 
   var SCREENING_CAVEAT = 'Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.';
 
+  // Missing is never zero (Codex model audit F3): Number(null), Number('') and Number(false) are 0, so a renter count or
+  // burden share the source left blank would read as "no renters" and flip the advice. Only real numbers pass.
   function num(value) {
+    if (value == null || value === '' || typeof value === 'boolean') return null;
     var n = Number(value);
     return Number.isFinite(n) ? n : null;
   }
@@ -119,6 +122,21 @@
     }, 0);
   }
 
+  // Like sumBands, but null unless every band carries the field: a source with no band detail has no total, not zero,
+  // and a total of only the bands that are present would undercount and read as complete (Codex soft-launch check).
+  // bandsPartial() says when some bands carry it and others do not, so the gap is named, not hidden.
+  function sumBandsOrNull(map, bands, field) {
+    map = map || {};
+    var vals = (bands || BANDS).map(function (band) { return num(map[band] && map[band][field]); });
+    if (vals.some(function (v) { return v == null; })) return null;
+    return vals.reduce(function (sum, v) { return sum + v; }, 0);
+  }
+  function bandsPartial(map, bands, field) {
+    map = map || {};
+    var have = (bands || BANDS).filter(function (band) { return num(map[band] && map[band][field]) != null; }).length;
+    return have > 0 && have < (bands || BANDS).length;
+  }
+
   function hasAllBands(map) {
     return !!map && BANDS.every(function (band) {
       return map[band] && num(map[band].total) != null;
@@ -142,6 +160,8 @@
     if (score >= 0.75) return 'Moderate';
     return 'Low';
   }
+
+  var NOT_MEASURED = 'Not measured';
 
   function tierRank(tier) {
     return { Low: 0, Moderate: 1, High: 2, 'Very High': 3 }[tier] == null
@@ -220,8 +240,8 @@
     var ownerHouseholds = num(summary.total_owner_hh);
     if (renterHouseholds == null) renterHouseholds = num(entry.total_renter_hh);
     if (ownerHouseholds == null) ownerHouseholds = num(entry.total_owner_hh);
-    if (renterHouseholds == null) renterHouseholds = sumBands(renterBands, BANDS, 'total');
-    if (ownerHouseholds == null) ownerHouseholds = sumBands(ownerBands, BANDS, 'total');
+    if (renterHouseholds == null) renterHouseholds = sumBandsOrNull(renterBands, BANDS, 'total');
+    if (ownerHouseholds == null) ownerHouseholds = sumBandsOrNull(ownerBands, BANDS, 'total');
 
     var renterCostBurdened = num(summary.renter_cb30_count);
     var ownerCostBurdened = num(summary.owner_cb30_count);
@@ -231,10 +251,21 @@
     if (ownerCostBurdened == null) ownerCostBurdened = num(entry.owner_cb30_count);
     if (severeRenterCostBurdened == null) severeRenterCostBurdened = num(entry.renter_cb50_count);
     if (severeOwnerCostBurdened == null) severeOwnerCostBurdened = num(entry.owner_cb50_count);
-    if (renterCostBurdened == null) renterCostBurdened = sumBands(renterBands, BANDS, 'cost_burdened_30pct');
-    if (ownerCostBurdened == null) ownerCostBurdened = sumBands(ownerBands, BANDS, 'cost_burdened_30pct');
-    if (severeRenterCostBurdened == null) severeRenterCostBurdened = sumBands(renterBands, BANDS, 'cost_burdened_50pct');
-    if (severeOwnerCostBurdened == null) severeOwnerCostBurdened = sumBands(ownerBands, BANDS, 'cost_burdened_50pct');
+    if (renterCostBurdened == null) renterCostBurdened = sumBandsOrNull(renterBands, BANDS, 'cost_burdened_30pct');
+    if (ownerCostBurdened == null) ownerCostBurdened = sumBandsOrNull(ownerBands, BANDS, 'cost_burdened_30pct');
+    if (severeRenterCostBurdened == null) severeRenterCostBurdened = sumBandsOrNull(renterBands, BANDS, 'cost_burdened_50pct');
+    if (severeOwnerCostBurdened == null) severeOwnerCostBurdened = sumBandsOrNull(ownerBands, BANDS, 'cost_burdened_50pct');
+
+    // What the source left out, by name. A missing count stays null and is never read as zero (Codex model audit F3).
+    // A count that could only come from income bands, with some bands missing, is named as incomplete.
+    var partialNote = function (bandsMap, fields) {
+      return fields.some(function (f) { return bandsPartial(bandsMap, BANDS, f); }) ? ' (income bands incomplete)' : '';
+    };
+    var missing = [];
+    if (renterHouseholds == null) missing.push('renter household count' + partialNote(renterBands, ['total']));
+    if (ownerHouseholds == null) missing.push('owner household count' + partialNote(ownerBands, ['total']));
+    if (renterCostBurdened == null || severeRenterCostBurdened == null) missing.push('renter cost burden' + partialNote(renterBands, ['cost_burdened_30pct', 'cost_burdened_50pct']));
+    if (ownerCostBurdened == null || severeOwnerCostBurdened == null) missing.push('owner cost burden' + partialNote(ownerBands, ['cost_burdened_30pct', 'cost_burdened_50pct']));
 
     return {
       entry: entry,
@@ -245,12 +276,13 @@
       source: sourceLabel(geoLevel || 'place', !!input.countyFallback),
       renterBands: renterBands,
       ownerBands: ownerBands,
-      renterHouseholds: renterHouseholds || 0,
-      ownerHouseholds: ownerHouseholds || 0,
-      renterCostBurdened: renterCostBurdened || 0,
-      ownerCostBurdened: ownerCostBurdened || 0,
-      severeRenterCostBurdened: severeRenterCostBurdened || 0,
-      severeOwnerCostBurdened: severeOwnerCostBurdened || 0,
+      renterHouseholds: renterHouseholds,
+      ownerHouseholds: ownerHouseholds,
+      renterCostBurdened: renterCostBurdened,
+      ownerCostBurdened: ownerCostBurdened,
+      severeRenterCostBurdened: severeRenterCostBurdened,
+      severeOwnerCostBurdened: severeOwnerCostBurdened,
+      missing: missing,
     };
   }
 
@@ -518,9 +550,16 @@
     input = input || {};
     var caveats = [SCREENING_CAVEAT];
     var chas = normalizeChas(input);
-    if (!chas || (!chas.renterHouseholds && !chas.ownerHouseholds)) return unavailable(input);
+    // Totals left null by incomplete income bands are a partial record, not an absent one: keep
+    // the measured counts and the disclosure instead of the zero-filled fallback (Codex #3113).
+    var bandsIncomplete = !!chas && (chas.missing || []).some(function (m) { return m.indexOf('(income bands incomplete)') !== -1; });
+    if (!chas || (!chas.renterHouseholds && !chas.ownerHouseholds && !bandsIncomplete)) return unavailable(input);
 
-    var renterShare = safeDiv(chas.renterHouseholds, chas.renterHouseholds + chas.ownerHouseholds);
+    var missing = chas.missing || [];
+    var renterMissing = chas.renterHouseholds == null || missing.some(function (m) { return m.indexOf('renter cost burden') === 0; });
+    var ownerMissing = chas.ownerHouseholds == null || missing.some(function (m) { return m.indexOf('owner cost burden') === 0; });
+    var renterShare = chas.renterHouseholds == null || chas.ownerHouseholds == null ? null
+      : safeDiv(chas.renterHouseholds, chas.renterHouseholds + chas.ownerHouseholds);
     var renterCb30Share = safeDiv(chas.renterCostBurdened, chas.renterHouseholds);
     var renterCb50Share = safeDiv(chas.severeRenterCostBurdened, chas.renterHouseholds);
     var ownerCb30Share = safeDiv(chas.ownerCostBurdened, chas.ownerHouseholds);
@@ -531,7 +570,7 @@
     var moderateOwnerCbShare = safeDiv(moderateIncomeOwnerCostBurdened, moderateOwnerTotal);
     var moderateRenterShare = safeDiv(moderateIncomeRenterHouseholds, chas.renterHouseholds);
     var lte30 = chas.renterBands.lte30 || {};
-    var totalHouseholds = chas.renterHouseholds + chas.ownerHouseholds;
+    var totalHouseholds = cleanNumber(chas.renterHouseholds) + cleanNumber(chas.ownerHouseholds);
     var lte30SevereCount = cleanNumber(lte30.cost_burdened_50pct);
     var deepRenterSevereShare = num(lte30.pct_cost_burdened_50);
     if (deepRenterSevereShare == null) deepRenterSevereShare = safeDiv(lte30.cost_burdened_50pct, lte30.total);
@@ -588,8 +627,14 @@
     }
     caveats.push('Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.');
 
-    var rentalTier = tierFromScore(rentalScore);
-    var ownershipTier = tierFromScore(ownershipScore);
+    // A side whose inputs are missing has no tier: "Not measured", never a low reading built from zeros.
+    var rentalTier = renterMissing ? NOT_MEASURED : tierFromScore(rentalScore);
+    var ownershipTier = ownerMissing ? NOT_MEASURED : tierFromScore(ownershipScore);
+    // Each share is null only when its own count or base is missing; a measured share stays (Codex #3100).
+    if (chas.renterHouseholds == null || chas.renterCostBurdened == null) rentalInputs.renterCostBurdenedShare = null;
+    if (chas.renterHouseholds == null || chas.severeRenterCostBurdened == null) rentalInputs.severeRenterCostBurdenedShare = null;
+    if (chas.ownerHouseholds == null || chas.ownerCostBurdened == null) ownershipInputs.ownerCostBurdenedShare = null;
+    if (chas.ownerHouseholds == null || chas.severeOwnerCostBurdened == null) ownershipInputs.severeOwnerCostBurdenedShare = null;
     var rentalHigh = tierRank(rentalTier) >= tierRank('High');
     var ownershipHigh = tierRank(ownershipTier) >= tierRank('High');
     var fitLow = tierRank(fitTier) <= tierRank('Low');
@@ -610,6 +655,9 @@
     else if (deepAffordabilityHigh) recommendation = 'Deep affordability priority';
     else if (ownershipHigh && fitModerateOrUp) recommendation = 'Ownership-supportive strategy';
 
+    // With either side unmeasured the comparison could flip once the missing figures arrive, so no tenure conclusion is drawn.
+    if (renterMissing || ownerMissing) recommendation = 'Insufficient data - verify locally';
+
     var detail = 'Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.';
     if (recommendation === 'Rental + ownership mix') {
       detail = 'This may support a mixed strategy: LIHTC rental for lower-income and rent-burdened households, paired with deed-restricted or shared-equity homes for moderate-income households that cannot access market ownership.';
@@ -622,7 +670,13 @@
         (ownershipHigh && fitModerateOrUp ? ' Owner cost burden is also high, so ownership tools may complement rental after local price and assistance checks.' : '');
     }
 
+    if (recommendation === 'Insufficient data - verify locally') {
+      detail = 'The source does not report ' + missing.join(' or ') + ' here, so rental and ownership need cannot be compared. Missing figures are shown as not measured, not as zero.';
+      caveats.push('Missing from the CHAS record: ' + missing.join(', ') + '. No tenure conclusion is drawn until those are measured.');
+    }
+
     var quality = dataQuality(chas, caveats);
+    if (renterMissing || ownerMissing) quality = 'Low';
     if (!homeTest && quality === 'High') quality = 'Medium';
 
     return {

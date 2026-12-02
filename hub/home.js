@@ -65,11 +65,7 @@
     f.burden = measured(v.renter_cost_burden_pct);
     var t = d.aa && d.aa.statewide && d.aa.statewide.tiers;
     f.t30 = t && t['30']; f.t50 = t && t['50']; f.chasVintage = (d.aa && d.aa.meta && d.aa.meta.vintage) || '—';
-    var min = d.gap && d.gap.statewide && d.gap.statewide.min_shortfall_matched_le_ami_pct;
-    f.min30 = min && min['30']; f.min60 = min && min['60']; f.acsYear = d.gap && d.gap.meta && d.gap.meta.acs_year;
     f.renters = d.gap && d.gap.statewide && d.gap.statewide.renter_households_total;
-    // The one statewide income limit the ACS floor is measured against, and its HUD year: the file's own.
-    f.ami4 = d.gap && d.gap.statewide ? Number(d.gap.statewide.ami_4person) : NaN; f.hudYear = d.gap && d.gap.meta && d.gap.meta.hud_income_limits_year;
     f.households = d.sum && d.sum.acsProfile ? Number(d.sum.acsProfile.DP02_0001E) : NaN;
     // Owners beside renters (paul, 15 Nov): the typical home's value against the typical household's income, both
     // from the same statewide ACS 5-year profile (DP04_0089E median value of owner-occupied homes, DP03_0062E median
@@ -140,9 +136,8 @@
         graphic: per100Bar(t30.homes_per_100_households, Math.round(t30.homes_per_100_households) + ' affordable, available homes for every 100 renter households at or below 30% of area median income'),
         how: 'A count of homes, not people. ' + cnt(t30.renter_households) + ' renter households earn up to 30% of area median income, and only ' + cnt(t30.affordable_available_homes) +
           ' homes they can afford are vacant or rented by someone in that group: ' + (fin(t30.homes_per_100_households) ? Math.round(t30.homes_per_100_households) : '—') +
-          ' for every 100 households. Cheap homes rented by higher-income households don’t count, because no one in the group can move in.</p><p>' +
-          esc(f.acsYear || '2024') + ' minimum: ' + cnt(f.min30) + ' homes short (AMI gap, ACS ' + esc(f.acsYear || '—') + '). Renter households earning up to 30% of area median income, minus the homes that rent for what they can afford, and minus homes rented for no cash rent. It counts cheap homes even when higher-income households rent them, and measures everyone against one statewide AMI (' + (fin(f.ami4) ? '$' + num(f.ami4) + ' for a 4-person household' : 'for a 4-person household') + (f.hudYear ? ', HUD FY' + esc(f.hudYear) : '') + '), so it differs from HUD’s count, which uses older survey years and each county’s own limits.',
-        src: '<a href="' + HSRC.chas + '">HUD CHAS ' + esc(f.chasVintage) + '</a> · <a href="' + HSRC.b25118 + '">AMI gap, ACS ' + esc(f.acsYear || '—') + '</a>' }),
+          ' for every 100 households. Cheap homes rented by higher-income households don’t count, because no one in the group can move in. The newer Census count of homes priced for these renters, and why it is larger, is on <a href="#/places/deep-dive">the Colorado deep dive</a>.',
+        src: '<a href="' + HSRC.chas + '">HUD CHAS ' + esc(f.chasVintage) + '</a>' }),
       glanceCard({ title: 'Homes Colorado needs by ' + f.needYear, value: cnt(f.need),
         plain: 'New homes needed for 20 years of household growth, at all incomes. This is growth only, separate from today’s shortfall.',
         how: 'Additional homes Colorado needs by ' + f.needYear + ' to house projected household growth at a healthy vacancy rate, all incomes. Counts growth only: not today’s shortfall, and not reduced by existing affordable or naturally affordable homes. Base year 2024.',
@@ -332,23 +327,28 @@
   // The live homepage's seven steps, each with what it does and the lab page that does it.
   var STEPS = [
     ['Select your jurisdiction', 'Set the place for the analysis. It decides the income limits, HUD Fair Market Rents, QCT and DDA areas, Census figures and CHFA history used everywhere else.', '#/places', 'Pick a place'],
-    ['Opportunity Finder, new', 'Optional, for deciding where to look. Compare Colorado places on housing need, recent CHFA investment, QCT and DDA basis boost, size and local capacity, read for a 4% bond or a 9% competitive deal.', '#/finder', 'Browse places statewide'],
+    ['Opportunity Finder', 'Optional, for deciding where to look. Compare Colorado places on housing need, recent CHFA investment, QCT and DDA basis boost, size and local capacity, read for a 4% bond or a 9% competitive deal.', '#/finder', 'Browse places statewide'],
     ['Housing needs assessment', 'Who needs housing: incomes, cost burden, renters and owners, the gap between what exists and what is needed, 10-year demand, and a recommended income mix.', '#/place/0828745', 'Open Fruita’s assessment'],
     ['Market check', 'Renters and the homes priced for them, rents against the tax credit limit, tax credit supply and a capture rate, with a market area you can draw. CHFA requires a market study with every application. The full Market Analysis, which scores a site, is a member tool.', '#/market', 'Run a market check'],
-    ['Scenario builder', 'Compare 20-year population and housing forecasts under baseline, low and high growth. Tax credit homes stay affordable for 15 to 30 years, so lenders and CHFA look for demand that lasts.', '#/places/scenario', 'Change the forecast'],
+    ['Scenario builder', 'Compare 20-year population and housing forecasts under baseline, low and high growth. In Colorado, tax credit homes stay affordable for at least 30 years, 40 for 9% deals, so lenders and CHFA look for demand that lasts.', '#/places/scenario', 'Change the forecast', ['CHFA 2027–28 QAP', 'https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US']],
     ['Deal calculator', 'Size the capital stack: credit equity, the permanent loan from net operating income, and the gap soft funding must fill. Compare 9% and 4% side by side, or size an ownership subsidy.', '#/deal-calculator', 'Open the Deal Calculator'],
     ['Recommendation', 'The earlier steps on one page: what the public data says the place needs, what you recorded, and what the data cannot answer. Prints for a council or a board.', '#/recommendation', 'See the recommendation']
   ];
+  // A dated public source after a card's figures: [link text with its date, url].
+  function srcLink(src) { return src ? ' (<a href="' + esc(src[1]) + '" rel="noopener">' + esc(src[0]) + '</a>)' : ''; }
   function steps() {
     return '<section class="home-steps" aria-labelledby="h-steps"><h2 id="h-steps">From public data to a housing decision</h2>' +
       '<p>Tax credit rental, deed-restricted or shared-equity ownership, or keeping homes that are already affordable: the questions come in the same order. Where, who needs what, does the market support it, does the deal pencil, and what do you recommend. Pick a place once and the tools open on it. Visiting a step does not mark it done.</p>' +
       '<ol class="hs-list">' + STEPS.map(function (s, i) {
-        return '<li><span class="hs-n" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><div><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p><p class="hs-go"><a href="' + esc(s[2]) + '">' + esc(s[3]) + ' →</a></p></div></li>';
+        return '<li><span class="hs-n" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><div><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p><p class="hs-go"><a href="' + esc(s[2]) + '">' + esc(s[3]) + ' →</a></p>' +
+          // The source goes after the step's own link, which stays the card's first link (the step it opens).
+          (s[4] ? '<p class="hs-src"><small>Source: <a href="' + esc(s[4][1]) + '" rel="noopener">' + esc(s[4][0]) + '</a></small></p>' : '') + '</div></li>';
       }).join('') + '</ol></section>';
   }
 
   var PATHS = [
-    ['Tax credit rental (LIHTC)', 'The largest federal source for affordable rentals. Investors buy dollar-for-dollar federal credits, and the homes stay restricted to households at 30–80% of area median income. CHFA awards credits competitively under its Qualified Allocation Plan; most applicants do not win on the first try, and site to move-in typically takes 3–7 years.', 'Know: the QAP scorecard, a 15-year compliance period that usually runs 30 or more, and equity pricing that moves with the market.'],
+    ['Tax credit rental (LIHTC)', 'The largest federal source for affordable rentals. Investors buy dollar-for-dollar federal credits, and the homes stay restricted to households at 30–80% of area median income. CHFA awards credits competitively under its Qualified Allocation Plan: in 2026 it funded 14 of 32 applications for 9% credits. Site to move-in often takes 3–7 years, a rule of thumb, not a published figure.', 'Know: the QAP scorecard, a 15-year federal compliance period, with affordability that runs 30 to 40 years in Colorado, and equity pricing that moves with the market.',
+      ['CHFA applicant and award reports, 2026', 'https://www.chfainfo.com/rental-housing/housing-credit/awards'], ['CHFA 2027–28 QAP', 'https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US']],
     ['Affordable ownership', 'Deed-restricted for-sale homes, community land trusts and shared equity keep a home affordable at resale rather than at rent.', 'Capital: down payment help, soft second mortgages, land held by a trust. Risks: the resale formula, stewarding the restriction for decades, and whether buyers can get a loan.'],
     ['Preservation', 'Buying and repairing homes that are already affordable, such as tax credit properties near the end of their compliance period or older buildings affordable by default. Often faster and cheaper than building.', 'Risks: acquisition timing, rehab scope, and keeping rents affordable through the change.'],
     ['Public and partnership routes', 'Housing authorities, employers and Colorado’s Prop 123 land banking can put in land or capital with no tax credit at all.', 'Same questions; what changes is the capital stack.']
@@ -356,21 +356,21 @@
   function paths() {
     return '<section class="home-paths" aria-labelledby="h-paths"><h2 id="h-paths">Paths to affordable housing, and how they differ</h2>' +
       '<p>Tax credit rental, affordable ownership, preservation and public routes ask the same questions. What changes is the capital, the timeline and the obligations after closing.</p>' +
-      '<div class="hp-grid">' + PATHS.map(function (p) { return '<article class="hp-card"><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p><p class="hp-know">' + esc(p[2]) + '</p></article>'; }).join('') + '</div>' +
+      '<div class="hp-grid">' + PATHS.map(function (p) { return '<article class="hp-card"><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + srcLink(p[3]) + '</p><p class="hp-know">' + esc(p[2]) + srcLink(p[4]) + '</p></article>'; }).join('') + '</div>' +
       '<p class="hp-links"><a href="#/pipeline">How these paths fit together: the affordable housing pipeline →</a> <a href="#/guide/lihtc-basics">The LIHTC guide for Colorado →</a> <a href="#/for-sale">For-sale and ownership →</a></p></section>';
   }
 
   var AUDIENCES = [
     ['Newly elected officials', 'Your community has been asked to support affordable housing, perhaps under Proposition 123, a regional housing plan or residents’ requests. See how many households are cost-burdened, which incomes need the most help, what a realistic project looks like near you, and your role in making it happen.'],
     ['First-time developers', 'Affordable development, rental or restricted ownership, is a multi-year, multi-party process with set requirements at each stage. Follow the public workflow from documenting need and defining a market area to how CHFA’s QAP scores an application and how ownership programs set resale terms.'],
-    ['Graduate-level financiers', 'The deal mechanics, unvarnished: eligible basis, QCT and DDA boost, permanent loan sizing from net operating income, credit equity pricing and gap analysis, all from HUD, CHFA and Census data, with 9% and 4% side by side and a CRA lender finder.']
+    ['Lenders and investors', 'The deal mechanics, unvarnished: eligible basis, QCT and DDA boost, permanent loan sizing from net operating income, credit equity pricing and gap analysis, all from HUD, CHFA and Census data, with 9% and 4% side by side and a CRA lender finder.']
   ];
   function audiences() {
     return '<section class="home-people" aria-labelledby="h-people"><h2 id="h-people">Built for the people doing the work</h2>' +
       '<p>COHO is built for people who develop, plan, finance and govern housing, working from the same public sources (Census, HUD CHAS, CHFA and DOLA) so everyone sees the same picture. If you are learning the field, you are welcome too: each step explains its terms.</p>' +
       '<div class="hp-grid">' + AUDIENCES.map(function (a) { return '<article class="hp-card"><h3>' + esc(a[0]) + '</h3><p>' + esc(a[1]) + '</p></article>'; }).join('') + '</div>' +
       '<aside class="callout home-why"><h3>Affordable housing is not just a real estate transaction</h3>' +
-      '<p>It is a public health measure. Research links stable, affordable housing to fewer emergency room visits, better school attendance, less child welfare involvement and more long-term economic security.</p>' +
+      '<p>It is a matter of health and stability: a home a family can afford lets children stay in one school and adults keep the same job and doctor.</p>' +
       '<p>It is also about community: the working family putting nearly half of every paycheck toward rent, the senior on a fixed income, the neighbor finding a way out of homelessness. They need homes that fit their communities, architecturally, socially and financially.</p>' +
       '<p>COHO makes the data plainer for everyone with a hand in building those homes, so a developer sees the same picture a planner does, and a financier and a resident can read the same sources and reach the same conclusions.</p></aside></section>';
   }
@@ -380,10 +380,9 @@
     var rows = [
       [fin(f.households) ? num(f.households) : '—', 'Colorado households', '<a href="https://data.census.gov/table/ACSDP5Y2024.DP02">ACS 2020–2024, DP02</a>, statewide summary'],
       [cnt(f.renters), 'Renter households', '<a href="' + HSRC.b25118 + '">ACS 2020–2024, B25118</a>'],
-      // One row, as the live page has it: the ≤60% figure is an ACS floor by a different method, so it rides as a note on
-      // the HUD ≤50% count. As its own number beside it, a smaller 60% shortfall read as a contradiction (paul, 11-10).
-      [cnt(t50.homes_short), 'Homes short for renters ≤50% AMI (includes ≤30%)', '<a href="' + HSRC.chas + '">HUD CHAS ' + esc(f.chasVintage) + '</a>: ' + cnt(t50.renter_households) + ' households, ' + cnt(t50.affordable_available_homes) + ' homes they can afford that are vacant or rented within the group, ' + (fin(t50.homes_per_100_households) ? Math.round(t50.homes_per_100_households) : '—') + ' per 100 (HUD has no 60% tier).' +
-        ' The ACS ' + esc(f.acsYear || '2024') + ' floor at ≤60% AMI is lower, ' + cnt(f.min60) + ' (<a href="' + HSRC.b25118 + '">AMI gap, ACS ' + esc(f.acsYear || '—') + '</a>), because it counts every home under the rent limit, even ones already occupied or rented by higher earners.'],
+      // HUD's count only (paul, 1 Dec: "home shows HUD only"). The Census price-only count, and how it becomes the
+      // no-cash-rent minimum, is on the deep dive, so Home never shows two numbers for one gap.
+      [cnt(t50.homes_short), 'Homes short for renters ≤50% AMI (includes ≤30%)', '<a href="' + HSRC.chas + '">HUD CHAS ' + esc(f.chasVintage) + '</a>: ' + cnt(t50.renter_households) + ' households, ' + cnt(t50.affordable_available_homes) + ' homes they can afford that are vacant or rented within the group, ' + (fin(t50.homes_per_100_households) ? Math.round(t50.homes_per_100_households) : '—') + ' per 100 (HUD has no 60% tier).'],
       [fin(f.lihtcCount) && f.lihtcCount > 0 ? num(f.lihtcCount) : '—', 'CHFA tax credit properties', '<a href="' + HSRC.chfa + '">CHFA tax credit properties</a>, all listed through 2025'],
       [fin(f.lihtcPerYr) && f.lihtcPerYr > 0 ? num(f.lihtcPerYr) : '—', 'Tax credit homes a year (10-year average)', '<a href="' + HSRC.chfa + '">CHFA tax credit properties</a>, by award year']
     ];

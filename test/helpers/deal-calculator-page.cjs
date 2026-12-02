@@ -49,6 +49,9 @@ async function openPage(search, savedSubject, options = {}) {
   // same origin, and the recipient of a share link has none of the sender's.
   try { w.localStorage.clear(); w.sessionStorage.clear(); } catch (_) { /* storage unavailable */ }
   if (savedSubject) w.localStorage.setItem('coho.subjectProject.v1', JSON.stringify(savedSubject));
+  // The page opens as the quick estimate at every width (1 Dec 2026). These tests drive the full calculator, so the
+  // visit starts with it open, as after a press of "Open the full calculator" (the choice the page keeps for the visit).
+  if (!options.quick) w.sessionStorage.setItem('dc-phone-full', '1');
   w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
   // Classic scripts (head and inline) run as parsed; deferred ones after the
   // parse, in order; then DOMContentLoaded. CDN libraries (PDF export) skipped.
@@ -77,7 +80,8 @@ async function openPage(search, savedSubject, options = {}) {
   await waitFor(() => {
     const c = d.getElementById('dc-county-select');
     return c && (c.options.length > 60 || options.missing && options.missing.includes('hud-fmr-income-limits.json'));
-  }, 'the county list to load', 20000, errors.concat(['HudFmr loaded=' + (w.HudFmr && w.HudFmr.isLoaded())]));
+  // A share link's page restores ~30 KB of fields before the list settles: 5 s here, past 20 s on a busy CI runner.
+  }, 'the county list to load', search ? 45000 : 20000, errors.concat(['HudFmr loaded=' + (w.HudFmr && w.HudFmr.isLoaded())]));
   // Hydration fires at 350 ms and may wait on async options; let it settle.
   await sleep(search ? 2500 : 600);
   return { w, d, errors };

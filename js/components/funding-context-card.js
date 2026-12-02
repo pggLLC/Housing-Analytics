@@ -36,6 +36,9 @@
 
   function statusLabel(program) {
     if (program.isVolumeCap) return 'PAB capacity';
+    // An exact deadline from the official page closes the round at that instant (Mountain Time in the record).
+    var closes = program.closes_at ? Date.parse(program.closes_at) : NaN;
+    if (isFinite(closes) && Date.now() >= closes) return 'Closed';
     if (program.status === 'VERIFY') return 'Not yet verified';
     if (program.status === 'active-watch') return 'Active watch';
     if (program.status) return String(program.status).replace(/-/g, ' ');

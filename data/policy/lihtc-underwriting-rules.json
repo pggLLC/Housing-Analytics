@@ -376,12 +376,83 @@
       "ends": "2026-11-30",
       "ends_reason": "The 2025-2026 plan opened this window for September, October and November 2025 and 2026 only; the 2027-2028 plan has no such window."
     },
+    "state_gap_pilot": {
+      "status": "adopted",
+      "source": "S5",
+      "location": "Section 3.B.9, PDF page 28",
+      "quote": "In 2027, OEDIT will pilot a commitment of $25 million for Round One with a fixed loan amount of $40,000 per unit and a maximum of $2.25 million per application. OEDIT will pilot a commitment of $19 million for Round Two with a fixed loan amount of $30,000 per unit and a maximum of $2.6 million per application. [...] Loans will have 2.5 percent interest and a 40-year amortization schedule in either first or subordinate must-pay position.",
+      "doh_quote": "DOH cash flow loans or grants will be eligible for applications with an average Area Median Income (AMI) midpoint of 48 percent or below for Round One and 52 percent or below for Round Two, or that are a Supportive Housing application. [...] DOH loans for for-profit applicants will have 2 percent interest and a term commensurate with senior debt in the application plus six months and will be a cash flow loan. DOH will provide grant funds to nonprofit or public housing authority applicants.",
+      "oedit_terms": {
+        "rate_pct": 2.5,
+        "amortization_years": 40,
+        "repayment": "must_pay"
+      },
+      "doh_terms": {
+        "rate_pct_for_profit": 2,
+        "repayment": "cash_flow",
+        "nonprofit_or_pha": "grant",
+        "ami_midpoint_max": {
+          "round_one": 48,
+          "round_two": 52
+        }
+      },
+      "by_year": {
+        "2027": {
+          "oedit": {
+            "round_one": {
+              "per_unit": 40000,
+              "max": 2250000
+            },
+            "round_two": {
+              "per_unit": 30000,
+              "max": 2600000
+            }
+          },
+          "doh": {
+            "round_one": {
+              "per_unit": 45000,
+              "max": 2500000
+            },
+            "round_two": {
+              "per_unit": 35000,
+              "max": 3200000
+            }
+          }
+        },
+        "2028": {
+          "oedit": {
+            "round_one": {
+              "per_unit": 35000,
+              "max": 2250000
+            },
+            "round_two": {
+              "per_unit": 20000,
+              "max": 2000000
+            }
+          },
+          "doh": {
+            "round_one": {
+              "per_unit": 45000,
+              "max": 2500000
+            },
+            "round_two": {
+              "per_unit": 28000,
+              "max": 2500000
+            }
+          }
+        }
+      },
+      "treated_as": "Round One is the 9% round; Round Two is 4% with state credit. The award is a fixed amount per home up to the per-application maximum, offered only with a credit award. OEDIT money is must-pay debt, so it reduces the first mortgage a project can carry."
+    },
     "state_credit_term": {
       "status": "adopted",
       "source": "S5",
       "location": "Section 3.P.1, PDF page 42",
       "quote": "The APR for new construction and rehabilitation with the total six-year allocation of state credits is 30 percent of Qualified Basis.",
-      "years": 6
+      "increase_quote": "With justification, an increase may be requested for consideration to allow application for standard or accelerated annual state credit maximum under 3.L.",
+      "years": 6,
+      "qualified_basis_share": 0.3,
+      "applies": "Total state credit over the six years is held to 30% of qualified basis unless CHFA approves an increase; the 3.L dollar limits still apply."
     },
     "min_debt_coverage": {
       "status": "adopted",
@@ -479,5 +550,32 @@
       "kind": "review item, not a numeric limit"
     }
   },
-  "drafts": {}
+  "drafts": {},
+  "coho_assumptions": {
+    "note": "COHO's own screening defaults. They are not CHFA rules and carry no published source; each says so on the page. One value each: every calculator copy reads or matches it (test/deal-math-truth.test.js).",
+    "debt_coverage_default": {
+      "value": 1.15,
+      "status": "coho_assumption",
+      "why": "CHFA's minimum for all amortized debt (rules.min_debt_coverage, QAP 4.C.5), used as the default in every COHO tool (paul, deal math deep dive 2: \"1.15 minimum\"). Many permanent lenders size at 1.20 or more; enter the lender's figure.",
+      "used_by": [
+        "js/deal-calculator.js dc-dcr",
+        "hub/financials.js dc-dcr",
+        "hub/deal-quick.js dcr hint"
+      ]
+    },
+    "operating_cost_example": {
+      "per_unit_annual_before_tax_and_reserve": 5400,
+      "property_tax_per_unit_annual": 900,
+      "status": "coho_assumption",
+      "why": "The calculator's example budget (js/deal-operating-budget.js EXAMPLE_BUDGET) and default property tax, kept by paul in deal math deep dive 2. Two dated Colorado figures bracket it: CHFA's floor of $4,500 a home a year excluding reserves (rules.pupa_minimum, 2027-28 QAP 4.C.4) and about $5,500 a home in a 2026 CHFA Round Two application (CHFA 2026 HTC Round Two narratives). No Colorado survey publishes a typical figure; replace it with the manager's budget.",
+      "sources": [
+        { "label": "CHFA 2027-2028 QAP, Section 4.C item 4 (minimum $4,500 a home a year excluding reserves)", "url": "https://www.chfainfo.com/rental-housing/housing-credit" },
+        { "label": "CHFA 2026 Housing Tax Credit Round Two application narratives (\"Operating expenses of approx. $5,500/unit\")", "url": "https://www.chfainfo.com/getContentAsset/a3ac77b4-ea89-4f8f-a09b-9427df4aa115/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-HTC-Round-Two-Narratives.pdf?language=en-US" }
+      ],
+      "used_by": [
+        "js/deal-operating-budget.js EXAMPLE_BUDGET",
+        "hub/financials.js dc-prop-tax"
+      ]
+    }
+  }
 }
