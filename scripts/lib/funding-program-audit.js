@@ -175,8 +175,22 @@ function fundingWatchFindings({ watch }) {
       });
     }
     const changed = String(page.last_changed_at || '').slice(0, 10);
+    // A round change (a round opened, closed, moved a date or posted a round document) is
+    // high: a deal timeline may rest on the old date (2026-12-01, the Land Banking rural
+    // close moved from 31 Dec to 30 Nov and no timeline was rechecked).
+    const roundChanged = String(page.last_round_change_at || '').slice(0, 10);
     for (const p of programs) {
       const checked = String(p.last_checked || '').slice(0, 10);
+      if (ISO.test(roundChanged) && (!ISO.test(checked) || roundChanged > checked)) {
+        findings.push({
+          severity: 'high', file: FILES[p.catalog] || FILES.guide,
+          description: `${p.name || p.id}: a round opened, closed, moved a date or posted a round document on its page on ${roundChanged}, after the program was last checked (${checked || 'never'})`,
+          expected: 'A program and every deal timeline that uses it are rechecked the day its round changes',
+          actual: `${page.url} round change ${roundChanged}`,
+          recommendation: 'Read the page (the funding-watch-round issue lists the lines), update the record\'s status and dates with a quote, and recheck any deal timeline that uses this program.',
+        });
+        continue;
+      }
       if (ISO.test(changed) && (!ISO.test(checked) || changed > checked)) {
         findings.push({
           severity: 'medium', file: FILES[p.catalog] || FILES.guide,

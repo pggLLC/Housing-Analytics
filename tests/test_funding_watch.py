@@ -273,7 +273,7 @@ def test_workflow_runs_the_watch_daily_after_the_qap_job_and_commits_safely():
     assert "./.github/actions/dispatch-pages-deploy" in commit
     issues = job[job.index("Open / update funding watch issues"):job.index("Commit refreshed funding watch")]
     assert "newly_unverifiable" in issues and "new_federal_notices" in issues and "changed_pages" in issues
-    assert "labels: [LABEL]" in issues and "funding-watch" in issues
+    assert "labels: [LABEL, ...extraLabels]" in issues and "funding-watch" in issues
 
 
 
@@ -304,7 +304,8 @@ def run_issue_script(tmp_path, summary, label_rejected=False, existing=()):
               "   throw new Error('Validation Failed: label');"
               "   posts.push({kind: 'create', title: a.title, body: a.body, labels: a.labels || []});"
               "   return {data: {number: ++n, body: a.body}}; },"
-              " createComment: async a => { posts.push({kind: 'comment', issue: a.issue_number, body: a.body}); }}}};"
+              " createComment: async a => { posts.push({kind: 'comment', issue: a.issue_number, body: a.body}); },"
+              " addLabels: async a => { posts.push({kind: 'label', issue: a.issue_number, labels: a.labels}); }}}};"
               "f({core, github, context: {repo: {owner: 'o', repo: 'r'}}, require})"
               ".then(() => console.log('POSTS ' + JSON.stringify(posts)))"
               ".catch(e => { console.error(e); process.exit(1); });")
@@ -1107,3 +1108,152 @@ def test_the_usda_rd_pages_are_covered_by_searches_that_exist():
     targets = {t["id"]: t["url"] for t in watch.watch_targets(guide, soft, cfg)}
     assert cov["pages"] and all(urlsplit(targets[p]).netloc == cov["host"] for p in cov["pages"]), \
         "every covered page is a watched page on the covered host"
+
+
+LB = ("<title>Land Banking</title>\n<p>CHFA began accepting applications on September 15, 2026, and continuing "
+      "through December 31, 2026, or until funds are exhausted.</p>")
+LB_EARLY = ("<title>Land Banking</title>\n<p>CHFA began accepting applications on September 15, 2026. Due to demand "
+            "and funding availability, the application round will close on November 30, 2026, at 5:00pm MT.</p>")
+
+
+def test_a_moved_close_date_is_a_round_change():
+    """2026-12-01: CHFA moved the Land Banking rural close from 31 Dec to 30 Nov. The watch
+    caught it but it read as any other page edit; it must be marked a round change."""
+    base = run(site(grant=LB))
+    r = run(site(grant=LB_EARLY), previous=base, now="2026-11-21T05:34:00Z")
+    [ch] = r["changes"]["changed_pages"]
+    assert ch["round_change"] is True
+    assert any("November 30, 2026" in x for x in ch["round_lines"])
+    assert r["changes"]["round_change_pages"] == ["guide:doh-grant"]
+    page = next(p for p in r["pages"] if p["id"] == "guide:doh-grant")
+    assert page["last_round_change_at"] == "2026-11-21T05:34:00Z"
+    # the date is kept on later quiet days
+    again = run(site(grant=LB_EARLY), previous=r, now="2026-11-22T05:34:00Z")
+    assert next(p for p in again["pages"] if p["id"] == "guide:doh-grant")["last_round_change_at"] == "2026-11-21T05:34:00Z"
+
+
+def test_a_news_date_or_holiday_notice_is_a_change_but_not_a_round_change():
+    base = run(site(grant="<title>News</title>\n<p>November 18, 2026</p>"))
+    r = run(site(grant="<title>News</title>\n<p>November 30, 2026</p>"), previous=base, now="2026-11-30T05:34:00Z")
+    [ch] = r["changes"]["changed_pages"]
+    assert ch["round_change"] is False and ch["round_lines"] == []
+    assert r["changes"]["round_change_pages"] == []
+
+
+def test_a_change_in_case_or_spacing_only_is_not_reported():
+    base = run(site(grant="<title>G</title>\n<p>Conditional Awards Issued: early July 2027</p>"))
+    r = run(site(grant="<title>G</title>\n<p>Conditional Awards Issued:  Early July 2027.</p>"), previous=base,
+            now="2026-11-12T05:34:00Z")
+    assert r["changes"]["changed_pages"] == []
+    # non-vacuity: a real date change on the same line is reported
+    r2 = run(site(grant="<title>G</title>\n<p>Conditional Awards Issued: early August 2027</p>"), previous=base,
+             now="2026-11-12T05:34:00Z")
+    assert len(r2["changes"]["changed_pages"]) == 1
+
+
+def test_a_new_round_document_is_a_round_change():
+    base = run(site())
+    r = run(site(eiaf=QUIET + "<p><a href='/a/fy27-guidelines.pdf'>FY27 Program Guidelines</a></p>"), previous=base,
+            now="2026-10-16T05:34:00Z")
+    [ch] = r["changes"]["changed_pages"]
+    assert ch["round_change"] is True and ch["round_lines"] == ["document: FY27 Program Guidelines"]
+
+
+def test_a_round_change_gets_its_own_label_title_and_goes_first(tmp_path):
+    rc = dict(_page_change(99, n_lines=1), round_change=True, round_lines=["round will close on November 30, 2026"])
+    quiet = [dict(_page_change(i, n_lines=1), round_change=False, round_lines=[]) for i in range(16)]
+    summary = {"changes": {"changed_pages": quiet + [rc], "new_federal_notices": [], "newly_unverifiable": []},
+               "federal_failures": [], "fetch_failures": []}
+    stdout, posts = run_issue_script(tmp_path, summary)
+    assert "LABEL funding-watch-round" in stdout
+    first = posts[0]
+    assert first["kind"] == "create" and first["title"].startswith("Round change:")
+    assert first["labels"] == ["funding-watch", "funding-watch-round"]
+    assert "# Round change:" in first["body"] and "round will close on November 30, 2026" in first["body"]
+    others = [p for p in posts if p["kind"] == "create" and p is not first]
+    assert all("funding-watch-round" not in p["labels"] for p in others)
+    assert all(not p["title"].startswith("Round change:") for p in others)
+
+
+def test_a_round_change_on_an_open_issue_adds_the_label(tmp_path):
+    rc = dict(_page_change(5, n_lines=1), round_change=True, round_lines=["x due December 1, 2026"])
+    summary = {"changes": {"changed_pages": [rc], "new_federal_notices": [], "newly_unverifiable": []},
+               "federal_failures": [], "fetch_failures": []}
+    existing = [{"number": 77, "body": "<!-- funding-watch:page-5 -->"}]
+    _stdout, posts = run_issue_script(tmp_path, summary, existing=existing)
+    assert [p["kind"] for p in posts] == ["comment", "label"]
+    assert posts[1] == {"kind": "label", "issue": 77, "labels": ["funding-watch-round"]}
+
+
+def test_an_office_or_holiday_closure_is_not_a_round_change():
+    """Codex review of #3128: "closed" plus a date is not a round. An office closure
+    moving a day must stay an ordinary change, while a round close moving a day is a
+    round change."""
+    base = run(site(grant="<title>G</title>\n<p>Our offices will be closed November 26, 2026 for Thanksgiving.</p>"))
+    r = run(site(grant="<title>G</title>\n<p>Our offices will be closed November 27, 2026 for Thanksgiving.</p>"),
+            previous=base, now="2026-11-20T05:34:00Z")
+    [ch] = r["changes"]["changed_pages"]
+    assert ch["round_change"] is False
+    assert "last_round_change_at" not in [k for p in r["pages"] if p.get("last_round_change_at") for k in p]
+    base = run(site(grant="<title>G</title>\n<p>The application round will close on December 31, 2026.</p>"))
+    r = run(site(grant="<title>G</title>\n<p>The application round will close on November 30, 2026.</p>"),
+            previous=base, now="2026-11-20T05:34:00Z")
+    assert r["changes"]["changed_pages"][0]["round_change"] is True
+
+
+def test_a_grant_naming_a_building_or_an_office_can_still_be_a_round_change():
+    """Codex review of #3128: only closure phrases are excluded, not the bare words."""
+    for old, new in [("Large Building Decarbonization grant applications close November 29, 2026.",
+                      "Large Building Decarbonization grant applications close November 30, 2026."),
+                     ("Colorado Energy Office grant applications are due January 15, 2027.",
+                      "Colorado Energy Office grant applications are due January 8, 2027.")]:
+        base = run(site(grant=f"<title>G</title>\n<p>{old}</p>"))
+        r = run(site(grant=f"<title>G</title>\n<p>{new}</p>"), previous=base, now="2026-11-20T05:34:00Z")
+        assert r["changes"]["changed_pages"][0]["round_change"] is True, new
+
+
+def test_a_changed_comparison_is_not_cosmetic():
+    """Codex review of #3128: "<" becoming ">" is a real change."""
+    base = run(site(grant="<title>G</title>\n<p>Loans < $3 million are eligible.</p>"))
+    r = run(site(grant="<title>G</title>\n<p>Loans > $3 million are eligible.</p>"), previous=base,
+            now="2026-11-20T05:34:00Z")
+    assert len(r["changes"]["changed_pages"]) == 1
+
+
+def test_ordinal_dates_count_and_causal_due_does_not():
+    """Codex review of #3128: CHFA writes "November 30th"; eCFR says "due solely to"."""
+    base = run(site(grant="<title>G</title>\n<p>Land Banking applications close November 30th.</p>"))
+    r = run(site(grant="<title>G</title>\n<p>Land Banking applications close November 29th.</p>"), previous=base,
+            now="2026-11-20T05:34:00Z")
+    assert r["changes"]["changed_pages"][0]["round_change"] is True
+    old = "A PHA that exceeded the program limit on April 18, 2017 due solely to the change in how the program cap is set."
+    new = "A PHA that exceeded the program limit on April 18, 2017 due solely to the change in how the program cap is counted."
+    base = run(site(grant=f"<title>G</title>\n<p>{old}</p>"))
+    r = run(site(grant=f"<title>G</title>\n<p>{new}</p>"), previous=base, now="2026-11-20T05:34:00Z")
+    [ch] = r["changes"]["changed_pages"]
+    assert ch["round_change"] is False
+    # non-vacuity: "due" as a deadline still counts
+    assert watch.ROUND_STATE_RE.search("Applications are due December 1, 2026")
+    assert not watch.ROUND_STATE_RE.search("exceeded the limit due to a change")
+
+
+def test_a_deadline_past_the_stored_cut_is_still_a_round_change():
+    """Codex review of #3128: a long paragraph is stored cut with a hash; the date past
+    the cut must still be judged."""
+    lead = "Proposition 123 Land Banking applications " + "are reviewed in order " * 20
+    base = run(site(grant=f"<title>G</title>\n<p>{lead}and the round will close November 30, 2026.</p>"))
+    r = run(site(grant=f"<title>G</title>\n<p>{lead}and the round will close November 29, 2026.</p>"),
+            previous=base, now="2026-11-20T05:34:00Z")
+    [ch] = r["changes"]["changed_pages"]
+    assert "November 29" not in ch["key_lines"]["added"][0], "the stored line is cut before the date"
+    assert ch["round_change"] is True
+
+
+def test_a_round_document_renamed_at_the_same_address_is_a_round_change():
+    """Codex review of #3128: an agency reuses the address for next year's guidelines."""
+    page = "<title>G</title>\n<p>Program page.</p><p><a href='/g/guidelines.pdf'>{} Application Guidelines</a></p>"
+    base = run(site(grant=page.format("2026")))
+    r = run(site(grant=page.format("2027")), previous=base, now="2026-11-20T05:34:00Z")
+    [ch] = r["changes"]["changed_pages"]
+    assert ch["round_change"] is True
+    assert ch["round_lines"] == ["document renamed: 2027 Application Guidelines (was 2026 Application Guidelines)"]
