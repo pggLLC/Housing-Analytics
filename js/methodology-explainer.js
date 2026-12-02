@@ -103,7 +103,7 @@
       what: 'First year in which the net cost of buying (payments, down payment, 3% closing costs and a 4% forgone return on the down payment, minus the equity left after 6% selling costs) drops below cumulative rent paid.',
       how: 'Standard 30-year mortgage amortization with editable inputs. Rent escalates at the user-specified rate; home value appreciates at the user-specified rate.',
       caveats: 'Does not model tax deductions, capital gains exclusion, or moving costs. Intended for directional analysis, not personal financial planning.',
-      source: 'js/rent-vs-buy-breakeven.js',
+      source: 'Your entries in the Rent vs Buy panel (home price, rent, mortgage rate, down payment, property tax, upkeep, rent growth and price growth) and the fixed closing, selling and forgone-return rates named above.',
     },
     'affordability-ratios': {
       title: 'Affordability ratios (P/I, P/R, Affordability rate)',
@@ -137,6 +137,17 @@
     return { result: result, formattedResult: format(result), text: describe(c) + ' = ' + format(result) };
   }
   var percent = function (v) { return v.toFixed(1) + '%'; };
+  // The Rent vs Buy panel's breakeven, with the panel's own entries (js/rent-vs-buy-breakeven.js sets the context).
+  METHODOLOGY_REGISTRY['rent-vs-buy'].compute = function (c) {
+    c = c || {};
+    var need = { homePrice: 'Home price', monthlyRent: 'Monthly rent', mortgageRatePct: 'Mortgage rate', downPaymentPct: 'Down payment' };
+    var missing = Object.keys(need).filter(function (k) { return !known(c[k]); });
+    if (missing.length) return unavailable(missing.map(function (k) { return need[k] + ' is missing'; }).join('; '));
+    var terms = money(c.homePrice) + ' home, ' + money(c.monthlyRent) + ' monthly rent, ' + c.mortgageRatePct + '% mortgage, ' + c.downPaymentPct + '% down';
+    if (known(c.breakevenYear)) return { result: c.breakevenYear, formattedResult: 'year ' + c.breakevenYear, text: terms + ': buying costs less than renting from year ' + c.breakevenYear };
+    // No breakeven inside the 30 years modelled: the result is the first year past them, said as such.
+    return { result: 31, formattedResult: 'more than 30 years', text: terms + ': renting stays cheaper for all 30 years modelled' };
+  };
   METHODOLOGY_REGISTRY['funding-gap'] = {
     title: 'Funding gap', what: 'The development cost still to fund in this screening scenario; a negative gap means modeled sources exceed costs.',
     how: 'Subtract tax-credit equity, the first mortgage, grants, soft-loan principal and deferred developer fee from total development cost.',
