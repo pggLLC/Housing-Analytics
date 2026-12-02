@@ -138,7 +138,7 @@ STAMP_KEEP_RE = re.compile(
     re.I)
 
 
-def key_lines(text: str, pattern: re.Pattern) -> list[str]:
+def key_lines(text: str, pattern: re.Pattern, full: dict | None = None) -> list[str]:
     """Lines matching `pattern`, deduplicated. A line over KEY_LINE_CHARS keeps its
     first part plus a fingerprint of the whole line, so a date or amount changed past
     the cut still changes the stored line (Codex, 2026-10-15). The QAP watcher's helper
@@ -150,8 +150,13 @@ def key_lines(text: str, pattern: re.Pattern) -> list[str]:
             continue
         if STAMP_LINE_RE.search(ln) and not STAMP_KEEP_RE.search(ln):
             continue
+        whole = ln
         if len(ln) > KEY_LINE_CHARS:
             ln = f"{ln[:KEY_LINE_CHARS - 20]} … [{hashlib.sha256(ln.encode('utf-8')).hexdigest()[:12]}]"
+        if full is not None:
+            # The whole line behind a cut one, so a date past the cut can still make a
+            # round change (Codex review of #3128). Not stored.
+            full.setdefault(ln, whole)
         if ln not in seen:
             seen.add(ln)
             out.append(ln)
@@ -209,13 +214,19 @@ def drop_cosmetic(lines: dict) -> dict:
             'removed': [x for x in lines['removed'] if _norm(x) not in came]}
 
 
-def round_change(lines: dict, new_docs: list, removed_docs: list) -> list[str]:
+def round_change(lines: dict, new_docs: list, removed_docs: list, full: dict | None = None) -> list[str]:
     """The lines and document titles that make a change a round change: a changed line
     with a round-state word, a date and a word naming the money or the application (and
     not an office or holiday notice), or a round document added or removed."""
-    out = [x for x in lines['added'] + lines['removed']
-           if ROUND_STATE_RE.search(x) and ROUND_DATE_RE.search(x) and ROUND_CONTEXT_RE.search(x)
-           and not OFFICE_NOTICE_RE.search(x)]
+    full = full or {}
+
+    def is_round(x: str) -> bool:
+        return bool(ROUND_STATE_RE.search(x) and ROUND_DATE_RE.search(x) and ROUND_CONTEXT_RE.search(x)
+                    and not OFFICE_NOTICE_RE.search(x))
+    # An added line is judged on today's whole line (a cut line hides its tail); a removed
+    # line only on what was stored. A moved date always adds a line, so it is still seen.
+    out = [x for x in lines['added'] if is_round(full.get(x, x))]
+    out += [x for x in lines['removed'] if is_round(x)]
     out += [f"document: {d['title']}" for d in new_docs + removed_docs if ROUND_DOC_RE.search(d.get('title') or '')]
     return out
 
@@ -351,7 +362,8 @@ def check_page(target: dict, prev: dict, fetch: Fetcher, now: str) -> tuple[dict
     except Exception as exc:
         error = f'{exc.__class__.__name__}: {exc}'
     if not error:
-        kl = key_lines(page_text(markup), ROUND_LINE_RE)[:MAX_KEY_LINES]
+        full_lines: dict = {}
+        kl = key_lines(page_text(markup), ROUND_LINE_RE, full_lines)[:MAX_KEY_LINES]
         docs = document_links(markup, target['url'])[:MAX_DOCS_PER_PAGE]
         had_signals = bool(prev.get('key_lines') or prev.get('documents'))
         if not kl and not docs and (not title or (had_signals and title[:200] != prev.get('title'))):
@@ -386,7 +398,7 @@ def check_page(target: dict, prev: dict, fetch: Fetcher, now: str) -> tuple[dict
     renamed_docs = [{'url': d['url'], 'title': d['title'], 'previous_title': prev_titles[d['url']]}
                     for d in docs if d['url'] in prev_titles and prev_titles[d['url']] != d['title']]
     changed = not baseline and bool(lines['added'] or lines['removed'] or new_docs or removed_docs or renamed_docs)
-    round_lines = round_change(lines, new_docs, removed_docs) if changed else []
+    round_lines = round_change(lines, new_docs, removed_docs, full_lines) if changed else []
     entry.update({
         'ok': True, 'http_status': status, 'title': title[:200], 'key_lines': kl,
         'key_lines_version': KEY_LINES_VERSION, 'documents': docs,

@@ -1235,3 +1235,15 @@ def test_ordinal_dates_count_and_causal_due_does_not():
     # non-vacuity: "due" as a deadline still counts
     assert watch.ROUND_STATE_RE.search("Applications are due December 1, 2026")
     assert not watch.ROUND_STATE_RE.search("exceeded the limit due to a change")
+
+
+def test_a_deadline_past_the_stored_cut_is_still_a_round_change():
+    """Codex review of #3128: a long paragraph is stored cut with a hash; the date past
+    the cut must still be judged."""
+    lead = "Proposition 123 Land Banking applications " + "are reviewed in order " * 20
+    base = run(site(grant=f"<title>G</title>\n<p>{lead}and the round will close November 30, 2026.</p>"))
+    r = run(site(grant=f"<title>G</title>\n<p>{lead}and the round will close November 29, 2026.</p>"),
+            previous=base, now="2026-11-20T05:34:00Z")
+    [ch] = r["changes"]["changed_pages"]
+    assert "November 29" not in ch["key_lines"]["added"][0], "the stored line is cut before the date"
+    assert ch["round_change"] is True
