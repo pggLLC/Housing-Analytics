@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-02T04:00:58.690Z",
+    "generated_at": "2026-12-02T04:34:23.527Z",
     "root": "data/",
     "file_count": 2010,
-    "total_size_bytes": 246190203,
+    "total_size_bytes": 246191428,
     "kinds": {
       "json": 1961,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-02T04:00:54.761Z",
+      "mtime": "2026-12-02T04:34:19.206Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6661,8 +6661,8 @@
     {
       "path": "discovery-reports/latest.json",
       "kind": "json",
-      "size_bytes": 306657,
-      "mtime": "2026-11-30T21:01:34.881Z",
+      "size_bytes": 307882,
+      "mtime": "2026-12-02T04:33:26.543Z",
       "shape": "object",
       "keys": [
         "scanTimestamp",
@@ -6677,7 +6677,7 @@
       ],
       "key_count": 9,
       "primary_array_key": "newSources",
-      "primary_array_length": 1976,
+      "primary_array_length": 1983,
       "primary_array_first_keys": [
         "path",
         "sizeBytes",
@@ -37290,7 +37290,7 @@
       "path": "manifest.json",
       "kind": "json",
       "size_bytes": 255369,
-      "mtime": "2026-12-02T01:41:56.163Z",
+      "mtime": "2026-12-02T04:33:26.828Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39395,7 +39395,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16272,
-      "mtime": "2026-12-02T04:00:56.737Z",
+      "mtime": "2026-12-02T04:34:21.224Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39419,7 +39419,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-02T04:00:56.290Z",
+      "mtime": "2026-12-02T04:34:20.759Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
