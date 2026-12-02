@@ -291,3 +291,67 @@
   .hw-list { gap: .6rem; }
   .hw-list li { padding: .75rem .9rem; }
 }
+
+/* The five use-first ideas (paul, 2 Dec 2026 "build these five ideas"). No photos: the visitor's own place and its
+   numbers are the picture. */
+/* 1. The top match's figures while the visitor types. */
+.hh-preview { margin-top: .6rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+.hh-preview .hp-name { margin: 0 0 .4rem; font-weight: 700; font-size: 1.05rem; }
+.hh-preview .hp-facts { margin: 0; display: grid; gap: .35rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.hh-preview .hp-facts > div { border: 0; padding: 0; margin: 0; }
+.hh-preview .hp-facts dt { font-size: 13px; color: var(--muted); font-weight: 600; }
+.hh-preview .hp-facts dd { margin: 0; font-size: 15px; }
+.hh-found .hh-preview a.hp-open { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem 0 0; color: var(--pine); font-weight: 700; }
+/* 2. A place's own picture: its renters as 100 squares, the share paying 30% or more filled. */
+.place-square { margin: 0 0 .6rem; display: flex; gap: .6rem; align-items: center; }
+.place-square svg { flex: none; display: block; }
+.place-square rect { fill: var(--line-strong); }
+.place-square rect.on { fill: var(--gold); }
+.place-square figcaption { font-size: 13px; line-height: 1.35; color: var(--muted); max-width: 16rem; }
+.place-square figcaption b { color: var(--ink); font-size: 15px; }
+.home-answer .ha-due { margin: 0 0 .75rem; font-size: 14px; line-height: 1.45; }
+/* 3. Roles under the search, on the hero. */
+.hh-find, .hh-find .home-doors { min-width: 0; }
+.hh-find .home-doors { margin-top: 1rem; }
+.hh-find .hd-ask { color: var(--hero-ink); font-weight: 600; margin: 0 0 .45rem; }
+.hh-find .home-chips a { background: transparent; color: var(--hero-ink); border-color: var(--hero-text); }
+.hh-find .home-chips a:hover { color: var(--hero-ink); border-color: var(--gold); }
+.hh-find .home-chips a[aria-current="true"] { background: var(--gold); border-color: var(--gold); color: var(--hero-bg); }
+.hh-find .hd-next { background: var(--card); color: var(--ink); border-radius: 12px; padding: .8rem 1rem; max-width: 32rem; }
+.hh-find .hd-next .hd-title { margin: 0 0 .25rem; font-weight: 700; }
+.hh-find .hd-next ul { list-style: none; margin: 0; padding: 0; }
+.hh-find .hd-next a { display: block; padding: .45rem 0; min-height: 44px; box-sizing: border-box; color: var(--pine); font-weight: 600; }
+.hd-hands { margin: 1.5rem 0 0; max-width: 46rem; }
+/* 4. Due next. */
+.home-due { margin: 1.25rem 0 0; }
+.home-due h2 { font-size: 1.25rem; margin: 0 0 .6rem; }
+.home-due ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.home-due li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .75rem; padding: .75rem .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.home-due .hd-date { grid-column: 1; color: var(--muted); font-size: 13px; }
+.home-due .hd-date b { color: var(--ink); font-size: 1.15rem; font-family: var(--font-display); }
+.home-due .hd-left { grid-column: 2; grid-row: 1; align-self: start; white-space: nowrap; font-weight: 700; color: var(--pine); font-variant-numeric: tabular-nums; }
+.home-due .hd-what { grid-column: 1 / -1; font-weight: 600; line-height: 1.35; }
+.home-due .hd-who { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+.home-due .hd-src { grid-column: 1 / -1; font-size: 12px; }
+.home-due .hd-all { margin: .5rem 0 0; }
+/* 5. Each way in shows a real result. */
+.hh-paths .hh-path-live { display: block; font-size: 13px; line-height: 1.35; color: var(--ink); background: color-mix(in srgb, var(--gold) 14%, transparent); border-radius: 8px; padding: .35rem .5rem; }
+.hh-paths .hh-path-live b { font-weight: 700; }
+.hh-paths .hl-k { display: inline-block; font-size: 11px; font-weight: 700; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 .3rem; margin-right: .2rem; }
+.hh-paths .hl-s { display: block; font-size: 12px; color: var(--muted); }
+.home-hero > .hh-paths .hh-path-live { grid-column: 2; }
+/* 3. A shorter phone Home: the figures, the three reasons and the two rent cards each sit in one row that swipes
+   sideways, with the next card peeking so the row reads as more. Nothing is hidden; on wider screens nothing changes. */
+@media (max-width: 767px) {
+  .hh-find .home-chips { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: .4rem; }
+  .hh-find .home-chips li { flex: none; scroll-snap-align: start; }
+  .hh-five ol, .hw-list, .home-rent .hr-row, .home-due ol { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: .5rem; -webkit-overflow-scrolling: touch; }
+  .hh-five ol > li, .hw-list > li, .home-due ol > li { flex: 0 0 82%; scroll-snap-align: start; min-width: 0; }
+  .home-rent .hr-row > * { flex: 0 0 90%; scroll-snap-align: start; min-width: 0; margin: 0; }
+  .hh-facts.hh-five li:last-child:nth-child(odd) { grid-column: auto; }
+  .hh-five ol:focus-visible, .hw-list:focus-visible, .home-rent .hr-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .swipe-hint { display: block; margin: .35rem 0 0; font-size: 13px; color: var(--muted); }
+  .hh-five .swipe-hint { color: var(--hero-text); }
+}
+.swipe-hint { display: none; }
+.hh-preview .metric-source, .hh-paths .metric-source { display: inline; border: 0; padding: 0; margin: 0; font-size: 12px; }
