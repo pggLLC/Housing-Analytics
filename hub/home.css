@@ -125,8 +125,8 @@
 .hh-csrc { margin: .3rem 0 0; font-size: 13px; color: var(--hero-text); }
 .hh-csrc a { color: var(--hero-ink); }
 .hh-paths ul { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: .9rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.hh-paths a { display: grid; gap: .35rem; height: 100%; box-sizing: border-box; padding: 1.1rem 1.15rem 1.2rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); box-shadow: 0 1px 2px var(--shade-soft); transition: border-color 150ms ease, box-shadow 150ms ease; }
-.hh-paths a:hover { border-color: var(--green); box-shadow: 0 4px 14px var(--shade-soft); }
+.hh-paths li > a { display: grid; gap: .35rem; height: 100%; box-sizing: border-box; padding: 1.1rem 1.15rem 1.2rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); box-shadow: 0 1px 2px var(--shade-soft); transition: border-color 150ms ease, box-shadow 150ms ease; }
+.hh-paths li > a:hover { border-color: var(--green); box-shadow: 0 4px 14px var(--shade-soft); }
 .hh-icon { display: grid; place-items: center; width: 44px; height: 44px; color: var(--green); background: var(--tint); border-radius: 10px; }
 .hh-icon .ic { width: 26px; height: 26px; }
 .hh-path-t { font-size: 1.15rem; font-weight: 700; }
@@ -149,8 +149,8 @@
   .hh-counties.has-map .hh-ckey { margin-top: .4rem; }
   .hh-cmap .mk-cities { display: none; }
   .hh-paths ul, .hh-strip ul { grid-template-columns: minmax(0, 1fr); }
-  .hh-paths a { grid-template-columns: auto minmax(0, 1fr); column-gap: .85rem; }
-  .hh-paths a > :not(.hh-icon) { grid-column: 2; }
+  .hh-paths li > a { grid-template-columns: auto minmax(0, 1fr); column-gap: .85rem; }
+  .hh-paths li > a > :not(.hh-icon) { grid-column: 2; }
   .hh-icon { grid-row: span 3; }
 }
 
@@ -244,7 +244,7 @@
 .hh-five .hh-s { display: block; margin-top: .3rem; font-size: 12px; }
 @media (max-width: 767px) { .hh-five ol { grid-template-columns: minmax(0, 1fr); } .hh-five .hh-fig { font-size: 1.6rem; } }
 .hh-paths ul { margin-top: 1.25rem; }
-.hh-paths a { padding: .8rem 1rem .9rem; }
+.hh-paths li > a { padding: .8rem 1rem .9rem; }
 /* Why it matters as three cards again (paul, 23 Nov). */
 .hw-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .hw-list li { background: var(--card); border-top: 4px solid var(--pine); padding: 1rem 1.1rem; line-height: 1.5; }
@@ -266,8 +266,8 @@
 .home-hero.hh-warm { grid-template-areas: "copy fig" "find fig" "paths fig"; grid-template-rows: auto auto 1fr; }
 .home-hero > .hh-paths { grid-area: paths; align-self: start; }
 .home-hero > .hh-paths ul { grid-template-columns: minmax(0, 1fr); gap: .6rem; margin: 0; }
-.home-hero > .hh-paths a { grid-template-columns: auto minmax(0, 1fr); column-gap: .8rem; row-gap: .1rem; align-items: center; padding: .6rem .9rem; }
-.home-hero > .hh-paths a > :not(.hh-icon) { grid-column: 2; margin: 0; }
+.home-hero > .hh-paths li > a { grid-template-columns: auto minmax(0, 1fr); column-gap: .8rem; row-gap: .1rem; align-items: center; padding: .6rem .9rem; }
+.home-hero > .hh-paths li > a > :not(.hh-icon) { grid-column: 2; margin: 0; }
 .home-hero > .hh-paths .hh-icon { grid-row: span 2; }
 .home-hero > .hh-paths .hh-path-d { display: none; }
 @media (min-width: 768px) {
