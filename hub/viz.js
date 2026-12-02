@@ -51,6 +51,8 @@
       // Key figures above the chart, as the drawings set them: value first, then what it counts.
       (o.tiles && o.tiles.length ? '<ul class="viz-tiles">' + o.tiles.map(function (t) { return '<li><span class="viz-tile-v">' + esc(t[0]) + '</span><span class="viz-tile-l">' + esc(t[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
       svg(DW, o.dh, o.label || o.title, o.desk, 'd') + svg(PW, o.ph, o.label || o.title, o.phone, 'p') +
+      // A later estimate beside the sourced figures (2026 estimate): its own line, labelled, never in the chart.
+      (o.est ? '<p class="viz-est"><strong>' + esc(o.est[0]) + '</strong> ' + esc(o.est[1]) + '</p>' : '') +
       (o.note ? '<p class="note">' + esc(o.note) + '</p>' : '') + (o.source ? '<p class="metric-source">' + o.source + '</p>' : '') + '</figure>';
   }
   function key(x, y, color, label, o) {
@@ -616,7 +618,7 @@
       d += T(x + 8, y + 17, end, { size: 14, w: 700 });
       p += T(PW, py + 14, end, { fill: MUT, a: 'end' });
     });
-    return figure({ title: o.title, scope: o.scope, answer: o.answer, note: o.note, source: o.source, dh: dt + rows.length * 34 + 4, ph: pt0 + rows.length * 52, desk: d, phone: p });
+    return figure({ title: o.title, scope: o.scope, answer: o.answer, est: o.est, note: o.note, source: o.source, dh: dt + rows.length * 34 + 4, ph: pt0 + rows.length * 52, desk: d, phone: p });
   }
 
   global.LabViz = { unavailable: unavailable, pairedBars: pairedBars, stackedBars: stackedBars, pyramid: pyramid, orderedBars: orderedBars, timeLines: timeLines, reachBars: reachBars, multiLine: multiLine, indexLine: indexLine, sortedBars: sortedBars, splitBar: splitBar, dotPairs: dotPairs, commute: commute, projection: projection, outlook: outlook, rentScale: rentScale, cumulative: cumulative,

@@ -1941,3 +1941,5 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
   .ladder-who .lw-table { font-size: 14px; max-width: 48rem; }
   .ladder-who .lw-table thead th { font-size: 13px; }
 }
+/* A later estimate beside sourced figures (2026 estimate, site/viz.js figure o.est): its own labelled line under the chart. */
+.viz .viz-est { margin: .5rem 0 0; font-size: 1rem; color: var(--ink); max-width: 65ch; }
