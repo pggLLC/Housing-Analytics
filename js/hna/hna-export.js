@@ -405,24 +405,24 @@
    * alone know where to look, rather than assume an absent section is empty.
    * A fuller export is a separate decision. */
   // Sections no download carries: tables and text with no exporter.
-  var NOT_IN_ANY = 'the maps, HUD and CHFA rent and income limit tables, rent triangulation, '
+  var NOT_IN_ANY = 'the interactive maps, HUD and CHFA rent and income limit tables, rent triangulation, '
     + 'second homes and short-term rentals, special needs housing, Proposition 123 compliance, '
     + 'PMA delineation, renter need by bedroom count, affordable ownership need, housing type feasibility, '
     + 'Colorado market conditions and the housing action plan checklist';
   // What each format leaves out, from what its exporter actually writes:
-  // CSV and JSON carry figures and no charts; the PDF draws the household,
-  // occupation, race, education, rent and owner burden and home value charts
-  // and the need reconciliation; Excel gives every chart on the page a sheet.
+  // CSV and JSON carry figures and no charts; the PDF draws a locator map, the
+  // income band gap chart and the summary charts (paul, 2 Dec 2026: "no chart
+  // maps"); Excel gives every chart on the page a sheet with its picture.
   var NOT_IN_FILE = {
     csv: 'This file carries the summary figures only, and no charts. Not in this file: '
       + 'the page\u2019s charts (home values, income distribution, permits, age of stock, bedroom mix, '
       + 'demographic and population projections, labor market and wages), ' + NOT_IN_ANY + '. Open the page for those.',
-    pdf: 'This PDF carries the summary figures and the charts it shows. Not in this PDF: '
-      + 'the income distribution, age of stock, bedroom mix, projection, labor market and wage charts, '
+    pdf: 'This PDF carries the summary figures, a map of where the place is and the charts it shows. Not in this PDF: '
+      + 'the age pyramid, senior growth, scenario, job trend and Proposition 123 charts, '
       + NOT_IN_ANY + '. Open the page for those.',
     // A chart inside one of the NOT_IN_ANY sections (Prop 123, housing type, renter need by bedroom) still gets
     // its sheet; the section's tables and text do not (release check, 2 Dec 2026).
-    xlsx: 'This workbook carries the summary figures and a sheet for each chart that had loaded on the page, '
+    xlsx: 'This workbook carries the summary figures and a sheet for each chart that had loaded on the page, with a picture of the chart, '
       + 'including the charts in the sections below. Not in this workbook: the tables and text of '
       + NOT_IN_ANY + '. Open the page for those.'
   };
@@ -438,7 +438,7 @@
    * would carry the chapters. */
   function _summaryEdition() { return window.__HNA_summaryEdition === true; }
   var SUMMARY_SNAPSHOT_SKIP = { baselineUnits: true };  // housing stock: the What housing exists chapter
-  var SUMMARY_NOT_IN = 'This is the free summary of the assessment: the basics SB24-174 asks for, as figures and tables '
+  var SUMMARY_NOT_IN = 'This is the free summary of the assessment: the basics SB24-174 asks for, as figures and tables, with a map of where the place is and the Overview\u2019s income band chart '
     + '(households, the existing stock, need by income, DOLA\u2019s Tables 1 to 4, jobs by pay, commuting and the law\u2019s check). '
     + 'The chapters\u2019 detail, their charts, the 20-year projections and scenarios, need by bedroom and building type, '
     + 'tax credit and transit screens, the action plan and the full workbook are for members.';
@@ -1603,6 +1603,256 @@
   }
 
   /* ─────────────────────────────────────────────────────────────────
+     Pictures for the PDF and the workbook (paul, 2 Dec 2026: "no chart
+     maps" in the download). Three kinds, each returned as a PNG data URL
+     with its size, or null when it cannot be drawn (never a blank box):
+       _chartPicture   a Chart.js chart on the page, redrawn at a fixed
+                       size so it keeps its shape on the page and its
+                       labels are not cut off
+       _locatorPicture where the place is: Colorado's counties, its county
+                       filled, a town marked at its Census centroid; the
+                       same map the place page draws (hub/hna.js locator)
+       _gapPicture     renter households and the homes priced for them, by
+                       income band, from the Census gap file; the same
+                       chart the place page's Overview draws (Pl.gapChart)
+     All drawn from this site's own files, so no canvas is tainted.
+     ───────────────────────────────────────────────────────────────── */
+  var PIC_SCALE = 3;
+  var PIC_FONT = 'Helvetica, Arial, sans-serif';
+  var PIC_INK = '#1E293B', PIC_MUTED = '#64748B', PIC_LINE = '#CBD5E1';
+  var PIC_HOUSEHOLDS = '#C2410C', PIC_HOMES = '#1A8A63';
+  var PIC_HOME_FILL = '#4FA597', PIC_HOME_EDGE = '#0B5A50';
+
+  /** True when a canvas has at least one painted (non-transparent) pixel. */
+  function _picPainted(canvas) {
+    try {
+      var w = canvas.width, h = canvas.height;
+      if (!w || !h) return false;
+      var px = canvas.getContext('2d').getImageData(0, 0, w, h).data;
+      for (var i = 3; i < px.length; i += 4 * 7) if (px[i] > 0) return true;
+    } catch (_) { return true; } // unreadable: let the caller try
+    return false;
+  }
+
+  /** A chart on the page, drawn again at cssW x cssH (CSS pixels) at 3x on a canvas of its own, from the
+   *  chart's own data and options. The page's chart is not touched: resizing it in place is capped at its
+   *  box's width, so a narrow chart came out stretched with its labels cut off. */
+  function _chartPicture(canvasId, cssW, cssH) {
+    var src = document.getElementById(canvasId);
+    var chart = src && window.Chart && Chart.getChart ? Chart.getChart(src) : null;
+    if (!chart || !chart.config) return null;
+    var holder = document.createElement('div');
+    holder.style.cssText = 'position:fixed;left:-20000px;top:0;width:' + cssW + 'px;height:' + cssH + 'px';
+    var c = document.createElement('canvas');
+    c.width = cssW; c.height = cssH;
+    c.style.width = cssW + 'px'; c.style.height = cssH + 'px';
+    holder.appendChild(c);
+    document.body.appendChild(holder);
+    var copy = null, out = null;
+    try {
+      var data = chart.config.data || {};
+      copy = new Chart(c.getContext('2d'), {
+        type: chart.config.type,
+        data: {
+          labels: (data.labels || []).slice(),
+          datasets: (data.datasets || []).map(function (ds) {
+            var d = Object.assign({}, ds);
+            if (Array.isArray(ds.data)) d.data = ds.data.slice();
+            return d;
+          })
+        },
+        options: Object.assign({}, chart.config.options, {
+          responsive: false, maintainAspectRatio: false, animation: false, devicePixelRatio: PIC_SCALE
+        }),
+        plugins: (chart.config.plugins || []).slice()
+      });
+      // Series and slices hidden from the legend live in the chart's runtime state, not its config: carry them
+      // over so the picture shows what the page shows (Codex on #3146).
+      (copy.data.datasets || []).forEach(function (ds, i) {
+        if (typeof chart.isDatasetVisible === 'function' && !chart.isDatasetVisible(i)) copy.setDatasetVisibility(i, false);
+      });
+      if (typeof chart.getDataVisibility === 'function') {
+        (copy.data.labels || []).forEach(function (l, j) {
+          if (!chart.getDataVisibility(j) && copy.getDataVisibility(j)) copy.toggleDataVisibility(j);
+        });
+      }
+      copy.update('none');
+      if (c.width && c.height && _picPainted(c)) out = { dataUrl: c.toDataURL('image/png'), w: cssW, h: cssH };
+    } catch (e) {
+      console.warn('[HNA export] chart picture failed for', canvasId, e);
+    } finally {
+      try { if (copy) copy.destroy(); } catch (_) { /* gone with the holder */ }
+      holder.remove();
+    }
+    return out;
+  }
+
+  function _picCanvas(cssW, cssH) {
+    var c = document.createElement('canvas');
+    c.width = Math.round(cssW * PIC_SCALE);
+    c.height = Math.round(cssH * PIC_SCALE);
+    var ctx = c.getContext ? c.getContext('2d') : null;
+    // No 2D drawing here (a test page without canvas support): no picture, and the file is made without it.
+    if (!ctx || typeof ctx.scale !== 'function' || typeof c.toDataURL !== 'function') throw new Error('no 2D canvas');
+    ctx.scale(PIC_SCALE, PIC_SCALE);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, cssW, cssH);
+    return { canvas: c, ctx: ctx };
+  }
+
+  var _picFiles = {};
+  function _picJson(url) {
+    if (!_picFiles[url]) {
+      var f = (typeof window.safeFetchJSON === 'function')
+        ? window.safeFetchJSON
+        : function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }); };
+      _picFiles[url] = Promise.resolve().then(function () { return f(url); }).catch(function () { _picFiles[url] = null; return null; });
+    }
+    return _picFiles[url];
+  }
+
+  // Colorado's frame, as hub/map-kit.js draws it: plain equirectangular at 39° N.
+  var CO_BOX = { w: -109.06, e: -102.04, s: 36.99, n: 41.01 };
+  var CO_ASPECT = (CO_BOX.n - CO_BOX.s) / ((CO_BOX.e - CO_BOX.w) * Math.cos(39 * Math.PI / 180));
+
+  /** Where the place is. geo: { geoid, type, containingCounty }. Null when it cannot be drawn. */
+  async function _locatorPicture(geo) {
+    try { return await _locatorPictureDraw(geo); } catch (e) { console.warn('[HNA export] locator map left out:', e && e.message); return null; }
+  }
+  async function _locatorPictureDraw(geo) {
+    var geoid = String((geo && geo.geoid) || '');
+    var isCounty = geoid.length === 5;
+    var cfips = isCounty ? geoid : String((geo && geo.containingCounty) || '');
+    if (!/^08\d{3}$/.test(cfips)) return null;
+    var both = await Promise.all([_picJson('data/boundaries/counties_co.geojson'), isCounty ? null : _picJson('data/co-place-centroids.json')]);
+    var feats = both[0] && both[0].features;
+    if (!feats || !feats.length) return null;
+    var PAD = 6, MW = 360, MH = Math.round(MW * CO_ASPECT);
+    var W = MW + 2 * PAD, H = MH + 2 * PAD;
+    var px = function (lon) { return PAD + (lon - CO_BOX.w) / (CO_BOX.e - CO_BOX.w) * MW; };
+    var py = function (lat) { return PAD + (CO_BOX.n - lat) / (CO_BOX.n - CO_BOX.s) * MH; };
+    var pic = _picCanvas(W, H), ctx = pic.ctx;
+    var polys = function (g) { return !g ? [] : g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []; };
+    var countyName = null;
+    var draw = function (f, home) {
+      ctx.beginPath();
+      polys(f.geometry).forEach(function (p) {
+        p.forEach(function (ring) {
+          ring.forEach(function (c, i) { if (i) ctx.lineTo(px(c[0]), py(c[1])); else ctx.moveTo(px(c[0]), py(c[1])); });
+          ctx.closePath();
+        });
+      });
+      ctx.fillStyle = home ? PIC_HOME_FILL : '#F1F5F9';
+      ctx.fill('evenodd');
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = home ? 1.6 : 0.8;
+      ctx.strokeStyle = home ? PIC_HOME_EDGE : '#94A3B8';
+      ctx.stroke();
+    };
+    feats.forEach(function (f) { if (f.properties.GEOID !== cfips) draw(f, false); });
+    feats.forEach(function (f) { if (f.properties.GEOID === cfips) { draw(f, true); countyName = f.properties.NAMELSAD || f.properties.NAME; } });
+    if (!countyName) return null;
+    if (!isCounty) {
+      var cen = both[1] && both[1].byGeoid && both[1].byGeoid[geoid];
+      if (cen && Number.isFinite(cen.lng) && Number.isFinite(cen.lat)) {
+        var x = px(cen.lng), y = py(cen.lat);
+        ctx.beginPath(); ctx.arc(x, y, 11, 0, 2 * Math.PI);
+        ctx.strokeStyle = 'rgba(194,65,12,0.45)'; ctx.lineWidth = 3.5; ctx.stroke();
+        ctx.beginPath(); ctx.arc(x, y, 6, 0, 2 * Math.PI);
+        ctx.fillStyle = PIC_HOUSEHOLDS; ctx.fill();
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2; ctx.stroke();
+      }
+    }
+    return { dataUrl: pic.canvas.toDataURL('image/png'), w: W, h: H, county: countyName };
+  }
+
+  function _picNum(v) { return v == null ? '—' : Math.round(v).toLocaleString('en-US'); }
+  function _picMoney(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+
+  /** Renter households and the homes priced for them, by income band, with the finding as its title. */
+  function _gapPicture(geoid) {
+    try { return _gapPictureDraw(geoid); } catch (e) { console.warn('[HNA export] income band chart left out:', e && e.message); return null; }
+  }
+  function _gapPictureDraw(geoid) {
+    var gr = _gapRecordFor(geoid);
+    var rec = gr && gr.rec;
+    if (!rec || !rec.households_le_ami_pct || !rec.units_priced_affordable_le_ami_pct) return null;
+    var BANDS = GAP_REC_BANDS;
+    var num = function (v) { return typeof v === 'number' && isFinite(v) ? v : null; };
+    var rows = BANDS.map(function (b, i) {
+      var p = BANDS[i - 1];
+      var own = function (k) {
+        var cur = num(rec[k][b]), prev = p ? num(rec[k][p]) : 0;
+        return cur === null || prev === null ? null : cur - prev;
+      };
+      var rent = rec.affordable_rent_monthly || {};
+      return {
+        band: b, from: p || null, households: own('households_le_ami_pct'), homes: own('units_priced_affordable_le_ami_pct'),
+        rent: num(rent[b]), fromRent: p ? num(rent[p]) : null,
+        cumHouseholds: num(rec.households_le_ami_pct[b]), cumHomes: num(rec.units_priced_affordable_le_ami_pct[b])
+      };
+    });
+    if (!rows.some(function (r) { return r.households !== null || r.homes !== null; })) return null;
+    var max = Math.max.apply(null, rows.map(function (r) { return Math.max(r.households || 0, r.homes || 0); })) || 1;
+    var W = 760, TOP = 34, ROW = 44, LABEL_W = 210, VALUE_W = 64;
+    var H = TOP + rows.length * ROW + 6;
+    var pic = _picCanvas(W, H), ctx = pic.ctx;
+    ctx.textBaseline = 'middle';
+    // Legend
+    ctx.font = '13px ' + PIC_FONT;
+    ctx.fillStyle = PIC_HOUSEHOLDS; ctx.fillRect(0, 9, 14, 14);
+    ctx.fillStyle = PIC_INK; ctx.fillText('Renter households in the band', 20, 16);
+    var lx = 20 + ctx.measureText('Renter households in the band').width + 24;
+    ctx.fillStyle = PIC_HOMES; ctx.fillRect(lx, 9, 14, 14);
+    ctx.fillStyle = PIC_INK; ctx.fillText('Homes priced for the band', lx + 20, 16);
+    var barMax = W - LABEL_W - VALUE_W;
+    rows.forEach(function (r, i) {
+      var y = TOP + i * ROW;
+      ctx.strokeStyle = PIC_LINE; ctx.lineWidth = 0.6;
+      ctx.beginPath(); ctx.moveTo(0, y - 1); ctx.lineTo(W, y - 1); ctx.stroke();
+      ctx.fillStyle = PIC_INK; ctx.font = 'bold 13px ' + PIC_FONT;
+      ctx.fillText(r.from == null ? 'Up to ' + r.band + '% AMI' : r.from + '–' + r.band + '% AMI', 0, y + 11);
+      ctx.fillStyle = PIC_MUTED; ctx.font = '11px ' + PIC_FONT;
+      if (r.rent !== null) ctx.fillText('Rent ' + (r.fromRent === null ? 'up to ' + _picMoney(r.rent) : _picMoney(r.fromRent + 1) + '–' + _picMoney(r.rent)), 0, y + 25);
+      if (r.cumHouseholds !== null && r.cumHomes !== null) ctx.fillText('At or below: ' + _picNum(r.cumHouseholds) + ' renters, ' + _picNum(r.cumHomes) + ' homes', 0, y + 38);
+      [[r.households, PIC_HOUSEHOLDS, 6], [r.homes, PIC_HOMES, 24]].forEach(function (b) {
+        var v = b[0], w = v === null ? 0 : Math.max(Math.max(v, 0) / max * barMax, v > 0 ? 2 : 0);
+        ctx.fillStyle = b[1]; ctx.fillRect(LABEL_W, y + b[2], w, 14);
+        ctx.fillStyle = PIC_INK; ctx.font = '12px ' + PIC_FONT;
+        ctx.fillText(v === null ? 'not published' : _picNum(v), LABEL_W + w + 6, y + b[2] + 7);
+      });
+    });
+    // The finding, in the page's own words (hub/places.js gapChart).
+    var first = rows[0], lead = null;
+    var name = String(rec.place_name || rec.county_name || 'This place').replace(/ (town|city|CDP)$/, '');
+    if (first && first.households > 0 && first.homes !== null) {
+      var short = first.households - first.homes, ratio = first.homes / first.households * 10;
+      var cRec = null;
+      if (String(geoid).length === 7 && rec.containing_county_fips) {
+        var cg = _gapRecordFor(rec.containing_county_fips);
+        cRec = cg && cg.rec;
+      }
+      var cH = cRec && cRec.households_le_ami_pct ? num(cRec.households_le_ami_pct['30']) : null;
+      var cU = cRec && cRec.units_priced_affordable_le_ami_pct ? num(cRec.units_priced_affordable_le_ami_pct['30']) : null;
+      var cr = cH > 0 && cU !== null ? (cU / cH * 10).toFixed(1) : null;
+      lead = 'On price alone (Census), ' + name + (short > 0
+        ? ' has ' + _picNum(short) + ' more renter household' + (short === 1 ? '' : 's') + ' at or below 30% AMI than homes priced for them'
+        : ' has as many homes priced for renters at or below 30% AMI as such renters')
+        + ': ' + ratio.toFixed(1) + ' homes for every 10' + (cr !== null ? ' (' + (cRec.county_name || 'county') + ': ' + cr + ')' : '') + '.';
+    }
+    var f = _gapFilesCache && (String(geoid).length === 5 ? _gapFilesCache.county : _gapFilesCache.place);
+    var m = (f && f.meta) || {};
+    var acs = m.acs_year ? 'Census ACS ' + (Number(m.acs_year) - 4) + '–' + m.acs_year : 'Census ACS 5-year';
+    var hud = m.hud_income_limits_year ? 'HUD FY' + m.hud_income_limits_year + ' income limits' : 'HUD income limits';
+    return {
+      dataUrl: pic.canvas.toDataURL('image/png'), w: W, h: H, lead: lead,
+      title: 'Renter households and the homes priced for them, by income' + (name ? ', ' + name : ''),
+      note: 'Each row is one income band. A home is priced for a band when its gross rent is no more than 30% of the band’s income limit; renters with higher incomes can also rent it. Every home counted here is already rented, so more homes than renters in a band does not mean spare homes.',
+      source: acs + ' (B25118) · ' + hud
+    };
+  }
+
+  /* ─────────────────────────────────────────────────────────────────
      F173 — exportStructuredPdf — narrative-style PDF builder.
 
      Replaces the html2canvas full-page screenshot approach with a
@@ -1632,7 +1882,6 @@
       out.push({ title: 'SB24-174 basics', note: 'The SB24-174 tables did not load on the place page, so they are not in this file. They are on the place page under State check.', rows: [] });
       return out;
     }
-    var tier = function (t, key) { return t ? t.rows.map(function (r) { return { label: r.label + ' (' + r.dola + ')', value: _fmtN(r[key]) }; }).concat([{ label: 'All incomes', value: _fmtN(t[key]) }]) : []; };
     var both = function (t) { return t ? t.rows.map(function (r) { return { label: r.label, value: 'Owner ' + _fmtN(r.owner) + ' · Renter ' + _fmtN(r.renter) + ' · Total ' + _fmtN(r.total) }; })
       .concat([{ label: 'All incomes', value: 'Owner ' + _fmtN(t.owner) + ' · Renter ' + _fmtN(t.renter) + ' · Total ' + _fmtN(t.total) }]) : []; };
     var cu = b.catchUp, ku = b.keepUp, ac = b.accessible;
@@ -1888,57 +2137,68 @@
         y += 10;
       }
 
-      function drawChart(canvasId, caption, maxHeightPt) {
+      // A picture ({ dataUrl, w, h } from _chartPicture, _locatorPicture or _gapPicture) at widthPt across,
+      // keeping its shape. One that nearly fits the rest of the page is drawn a little smaller there instead
+      // of leaving the space blank and starting a new page.
+      function drawPicture(pic, caption, widthPt) {
+        if (!pic || !pic.dataUrl) return false;
+        let drawW = Math.min(widthPt || CONTENT_W, CONTENT_W);
+        let imgH = drawW * pic.h / pic.w;
+        const room = (PAGE_H - MARGIN) - y - 24;
+        if (imgH > room && room >= Math.max(120, imgH * 0.7)) {
+          drawW = drawW * (room / imgH);
+          imgH = room;
+        }
+        newPageIfNeeded(imgH + 24);
+        pdf.addImage(pic.dataUrl, 'PNG', MARGIN, y, drawW, imgH, undefined, 'FAST');
+        y += imgH + 4;
+        if (caption) {
+          pdf.setFont('helvetica', 'italic');
+          pdf.setFontSize(8);
+          pdf.setTextColor.apply(pdf, COLOR_MUTED);
+          const wrapped = pdf.splitTextToSize(_pdfPlain(caption), CONTENT_W);
+          newPageIfNeeded(wrapped.length * 10);
+          pdf.text(wrapped, MARGIN, y + 6);
+          y += (wrapped.length * 10) + 10;
+        }
+        return true;
+      }
+
+      // A chart on the page, redrawn at the size it is printed (heightPt tall, widthPt across, full width by
+      // default), so it keeps its shape and its axis labels fit (paul, 2 Dec 2026: labels were cut off when a
+      // narrow chart was stretched across the page). A chart that has not drawn is left out, never a blank box.
+      const PT_TO_CSS = 1.45;
+      function drawChart(canvasId, caption, heightPt, widthPt) {
+        const w = Math.min(widthPt || CONTENT_W, CONTENT_W), h = heightPt || 200;
+        const pic = _chartPicture(canvasId, Math.round(w * PT_TO_CSS), Math.round(h * PT_TO_CSS));
+        // Each chart names its source and vintage, read from the page's own chart box.
         const canvas = document.getElementById(canvasId);
-        if (!canvas || !canvas.toDataURL) return;
-        try {
-          // Force the chart to render at 3× DPR (F167 quality fix) before grab
-          const chartInst = (window.Chart && Chart.getChart) ? Chart.getChart(canvas) : null;
-          let savedDpr = null, savedAnim = null;
-          if (chartInst) {
-            savedDpr = chartInst.options.devicePixelRatio;
-            savedAnim = chartInst.options.animation;
-            // Finish any animation still waiting to run. While one is pending, Chart.js puts off resize() and
-            // update() until the next animation frame, and a browser may hold those frames back (a tab in the
-            // background, or the place page's report frame that sits out of sight). The chart was then grabbed
-            // before it was ever drawn, so the PDF carried blank charts (paul, 29 Nov). stop() ends the pending
-            // animation, so the resize and redraw below happen at once.
-            if (typeof chartInst.stop === 'function') chartInst.stop();
-            chartInst.options.devicePixelRatio = 3;
-            chartInst.options.animation = false;
-            chartInst.resize();
-            chartInst.update('none');
-          }
-          const dataUrl = canvas.toDataURL('image/png');
-          if (chartInst) {
-            chartInst.options.devicePixelRatio = savedDpr;
-            chartInst.options.animation = savedAnim;
-            chartInst.resize();
-          }
-          const aspect = canvas.height / canvas.width;
-          const imgW = CONTENT_W;
-          let imgH = imgW * aspect;
-          if (imgH > (maxHeightPt || 220)) imgH = maxHeightPt || 220;
-          // A chart that nearly fits the rest of the page is drawn a little smaller there,
-          // keeping its shape, instead of leaving the space blank and starting a new page.
-          let drawW = imgW;
-          const room = (PAGE_H - MARGIN) - y - 24;
-          if (imgH > room && room >= Math.max(120, imgH * 0.7)) {
-            drawW = imgW * (room / imgH);
-            imgH = room;
-          }
-          newPageIfNeeded(imgH + 24);
-          pdf.addImage(dataUrl, 'PNG', MARGIN, y, drawW, imgH, undefined, 'FAST');
-          y += imgH + 4;
-          if (caption) {
-            pdf.setFont('helvetica', 'italic');
-            pdf.setFontSize(8);
-            pdf.setTextColor.apply(pdf, COLOR_MUTED);
-            const wrapped = pdf.splitTextToSize(caption, CONTENT_W);
-            pdf.text(wrapped, MARGIN, y);
-            y += (wrapped.length * 10) + 8;
-          }
-        } catch (e) { console.warn('[exportPdf] chart capture failed for', canvasId, e); }
+        const box = canvas && canvas.closest ? canvas.closest('[data-source]') : null;
+        const src = box ? [box.getAttribute('data-source'), box.getAttribute('data-vintage')].filter(Boolean).join(', ') : '';
+        return drawPicture(pic, (caption || '') + (src ? ' Source: ' + src + '.' : ''), w);
+      }
+
+      // Renter households and the homes priced for them, by income band: the chart the place page's
+      // Overview draws, with its finding as the title.
+      function drawGapPicture() {
+        const gp = _gapPicture(data.geography && data.geography.geoid);
+        if (!gp) return false;
+        if (gp.lead) {
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(10);
+          pdf.setTextColor.apply(pdf, COLOR_INK);
+          const lead = pdf.splitTextToSize(_pdfPlain(gp.lead), CONTENT_W);
+          newPageIfNeeded(lead.length * 12 + 160);
+          pdf.text(lead, MARGIN, y);
+          y += lead.length * 12 + 2;
+        }
+        pdf.setFont('helvetica', 'normal');
+        pdf.setFontSize(9);
+        pdf.setTextColor.apply(pdf, COLOR_MUTED);
+        const title = pdf.splitTextToSize(_pdfPlain(gp.title), CONTENT_W);
+        pdf.text(title, MARGIN, y + 2);
+        y += title.length * 11 + 6;
+        return drawPicture(gp, gp.note + ' Source: ' + gp.source + '.', CONTENT_W * 0.92);
       }
 
       function drawTableSimple(rows) {
@@ -2015,6 +2275,24 @@
         'Vintage: ' + (data.vintages.acs || '—'),
       ];
       for (const m of meta) { pdf.text(m, MARGIN, y); y += 13; }
+      // Where the place is, to the right of the title block (paul, 2 Dec 2026: "no chart maps").
+      const geoForMap = data.geography || {};
+      if (!geoForMap.combinedScreeningArea) {
+        const gr = _gapRecordFor(geoForMap.geoid);
+        const loc = await _locatorPicture({
+          geoid: geoForMap.geoid,
+          containingCounty: geoForMap.containingCounty || (gr && gr.rec && gr.rec.containing_county_fips) || null
+        });
+        if (loc) {
+          const MAP_W = 190, mapH = MAP_W * loc.h / loc.w, mapX = PAGE_W - MARGIN - MAP_W, mapY = MARGIN + 28;
+          pdf.addImage(loc.dataUrl, 'PNG', mapX, mapY, MAP_W, mapH, undefined, 'FAST');
+          pdf.setFont('helvetica', 'normal');
+          pdf.setFontSize(8);
+          pdf.setTextColor.apply(pdf, COLOR_MUTED);
+          pdf.text(_pdfPlain(loc.county + (geoForMap.geoid && String(geoForMap.geoid).length === 7 ? ', with ' + (data.geography.label || 'the place') + ' marked' : '')), mapX + MAP_W / 2, mapY + mapH + 10, { align: 'center', maxWidth: MAP_W });
+          y = Math.max(y, mapY + mapH + 22);
+        }
+      }
       y += 14;
       if (data.narrativeParts && data.narrativeParts.length) {
         // The page's note points to the homes-needed estimate "elsewhere in this report"; the summary does not carry it.
@@ -2034,6 +2312,7 @@
       }).map(function (r) {
         return { label: _pdfPlain(r.label), value: _pdfPlain(r.display), sub: r.reason ? _pdfPlain(r.reason) : r.sub };
       }));
+      if (!free) drawChart('chartIncomeDistribution', 'Households by income.', 190);
 
       // The free summary carries SB24-174's basics as figures, without the chapters' charts (paul, 2 Dec 2026): households,
       // the existing stock, need by income, DOLA's Tables 1 to 4, jobs by pay and the law's check. Members get the rest.
@@ -2114,6 +2393,8 @@
       drawChart('chartRentBurdenBins',     'Renters by share of income spent on rent.', 200);
       drawChart('chartOwnerCostBurden',    'Owners by share of income spent on housing.', 200);
       drawChart('chartHomeValue',          'Home value distribution (owner-occupied).', 200);
+      drawChart('chartHousingAge',         'Age of housing stock: homes by the decade they were built.', 190);
+      drawChart('chartBedroomMix',         'Bedroom mix: homes by number of bedrooms.', 180);
 
       // ── How the need figures fit together (audit F4) ──
       const recon = _needReconciliation();
@@ -2130,6 +2411,9 @@
         drawNarrative(_pdfPlain(recon.permits.text));
         if (recon.households) drawNarrative(_pdfPlain(recon.households.text));
       }
+      // The 20-year outlook the need figures rest on (county context: DOLA forecasts counties).
+      drawChart('chartPopProj', 'Population over 20 years: the State Demography Office forecast beside the historic-trend sensitivity (county context).', 210);
+      drawChart('chartProjectedHH', 'Projected households over time, from the population forecast and headship rates.', 190);
 
       }
 
@@ -2146,6 +2430,15 @@
       drawNarrative(_pdfPlain('CHAS data source: ' + (data.chasCostBurden.sourceLabel || data.chasCostBurden.source)));
       gapRows.forEach(function (r) { if (r.reason) drawNarrative(_pdfPlain(r.label + ': ' + r.reason)); });
       if (data.amiGap.note) drawNarrative(_pdfPlain(data.amiGap.note));
+      // The income band chart is the Overview's, so the free summary carries it too; HUD's burden chart is a chapter's.
+      drawGapPicture();
+      if (!free) {
+        // The county record gives shares, a place's or combined area's record gives counts (js/hna/hna-renderers.js _renderTiers).
+        const chasPct = (document.getElementById('chartChasGap') || { getAttribute: function () { return null; } }).getAttribute('data-units') === 'pct';
+        drawChart('chartChasGap', chasPct
+          ? 'Housing cost burden by income tier: the percent of renter households in each tier paying 30\u201350% and 50% or more of income on housing.'
+          : 'Housing cost burden by income tier: the number of renter households in each tier paying 30\u201350% and 50% or more of income on housing.', 200);
+      }
       if (data.amiGap.raw || (data.amiGap.hudShortRaw && ['30', '50', '80'].some(function (t) { return _numOrNull(data.amiGap.hudShortRaw[t]) !== null; }))) drawNarrative(_pdfPlain('Census homes short never read lower than the count at a lower income, as on the page. HUD\u2019s count follows the same rule. The workbook and CSV also list each band\u2019s raw HUD and Census counts before that rule.'));
 
       if (free) _drawSummaryBasics(window.__HNA_summaryBasics, data, { header: drawSectionHeader, table: drawTableSimple, text: drawNarrative });
@@ -2157,6 +2450,9 @@
         { label: 'Commute ratio',     value: data.employment.commuteRatioPct != null ? data.employment.commuteRatioPct + '%' : null },
       ]);
       drawNarrative(_pdfPlain('LEHD source: ' + (data.employment.sourceLabel || data.employment.source)));
+      drawChart('chartLehd', 'Commuting: workers coming in, residents going out, and residents who work here.', 180);
+      drawChart('chartWage', 'Jobs located here by annual pay band.', 170);
+      drawChart('chartIndustry', 'Top industries by jobs located here.', 190);
 
       // ── 8. LIHTC + opportunity factors ──
       drawSectionHeader('8. LIHTC properties & opportunity factors', 'Existing LIHTC supply and HUD basis-boost designations (QCT / DDA). A project on a designated site can count 130% of its eligible basis, which raises the credits it can earn. The designation does not change the price an investor pays per credit.');
@@ -2474,6 +2770,35 @@
 
       _readableSheet(summary, { landscape: true });
 
+      // Where the place is, and renter households beside the homes priced for them by income band: the two
+      // pictures the place page's Overview draws, to the right of the figures.
+      try {
+        var sGeo = d.geography || {};
+        var sGr = _gapRecordFor(sGeo.geoid);
+        var sLoc = sGeo.combinedScreeningArea ? null : await _locatorPicture({
+          geoid: sGeo.geoid,
+          containingCounty: sGeo.containingCounty || (sGr && sGr.rec && sGr.rec.containing_county_fips) || null
+        });
+        var sGap = _gapPicture(sGeo.geoid);
+        var picRow = 1;
+        var putPic = function (pic, title, note, width) {
+          summary.getCell(picRow, 5).value = title;
+          summary.getCell(picRow, 5).font = { bold: true, color: { argb: 'FF096E65' } };
+          var id = wb.addImage({ base64: pic.dataUrl, extension: 'png' });
+          var h = Math.round(width * pic.h / pic.w);
+          summary.addImage(id, { tl: { col: 4, row: picRow }, ext: { width: width, height: h } });
+          var rowsTall = Math.ceil(h / 20) + 1;
+          if (note) {
+            summary.getCell(picRow + rowsTall + 1, 5).value = note;
+            summary.getCell(picRow + rowsTall + 1, 5).font = { italic: true, size: 9, color: { argb: 'FF5A6A7C' } };
+          }
+          picRow += rowsTall + 3;
+        };
+        if (sLoc) putPic(sLoc, 'Where ' + (sGeo.label || 'the place') + ' is: ' + sLoc.county, '', 300);
+        if (sGap) putPic(sGap, sGap.lead || sGap.title, sGap.note + ' Source: ' + sGap.source + '.', 620);
+        if (sLoc || sGap) summary.getColumn(5).width = 14;
+      } catch (e) { console.warn('[HNA] Summary pictures failed:', e); }
+
       // ── How the need figures fit together (audit F4) ──
       // Figures as numbers, not text, so they can be summed or charted. Projections: for members.
       var recon = free ? null : _needReconciliation();
@@ -2558,16 +2883,22 @@
 
         _readableSheet(sh, { headerRow: 4, freezeCols: 1, landscape: chart.series.length > 4 });
 
-        // No drawn chart: ExcelJS 4.4 cannot write chart objects (it has no
-        // addChart), so the sheet holds the chart's data only, and the About
-        // sheet says so (evening practitioner QA, 3 Nov 2026).
+        // ExcelJS 4.4 cannot write chart objects (it has no addChart), so the
+        // sheet carries a picture of the page's chart beside its data (paul,
+        // 2 Dec 2026: the workbook had no charts). A chart that has not drawn
+        // gets no picture, never a blank one.
+        var shot = _chartPicture(chart.id, 760, 360);
+        if (shot) {
+          var imgId = wb.addImage({ base64: shot.dataUrl, extension: 'png' });
+          sh.addImage(imgId, { tl: { col: chart.series.length + 2, row: 3 }, ext: { width: 640, height: Math.round(640 * shot.h / shot.w) } });
+        }
       });
 
       // ── Sources and About ──
       // The same two sheets every table download on the site carries, read
       // from the source inventory, so maintenance mode and last change are
       // the inventory's, not a sentence typed here.
-      var chartNote = 'Each chart sheet holds the data behind one of the page\u2019s charts, as a table. The charts themselves are not drawn in this file: select a table and use Insert > Chart in Excel to draw one.';
+      var chartNote = 'Each chart sheet holds the data behind one of the page\u2019s charts, as a table, with a picture of the chart beside it. The picture is not a live Excel chart: select a table and use Insert > Chart in Excel to draw one you can edit. The Summary sheet also has a map of where the place is and the income band chart.';
       var meta = await _describeReport(d, free);
       if (meta && free) {
         // The summary: its own sources only, and what it is.
