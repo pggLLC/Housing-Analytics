@@ -137,6 +137,11 @@
 
   function _render() {
     var result = compute(_readInputs());
+    // The panel's own numbers, for the "With your numbers" line of the How-it-works note and the deal report
+    // (release check 2 Dec 2026: the report said "unavailable" and named this file as the inputs).
+    var heading = document.getElementById('rvbHeading');
+    if (heading) heading.methodologyContext = { breakevenYear: result.breakevenYear, homePrice: result.params.homePrice,
+      monthlyRent: result.params.monthlyRent, mortgageRatePct: result.params.mortgageRatePct, downPaymentPct: result.params.downPaymentPct };
     var resultEl = document.getElementById('rvbResult');
     if (!resultEl) return;
     var fmt$ = function (v) { return '$' + Math.round(v).toLocaleString(); };

@@ -1882,7 +1882,6 @@
       out.push({ title: 'SB24-174 basics', note: 'The SB24-174 tables did not load on the place page, so they are not in this file. They are on the place page under State check.', rows: [] });
       return out;
     }
-    var tier = function (t, key) { return t ? t.rows.map(function (r) { return { label: r.label + ' (' + r.dola + ')', value: _fmtN(r[key]) }; }).concat([{ label: 'All incomes', value: _fmtN(t[key]) }]) : []; };
     var both = function (t) { return t ? t.rows.map(function (r) { return { label: r.label, value: 'Owner ' + _fmtN(r.owner) + ' · Renter ' + _fmtN(r.renter) + ' · Total ' + _fmtN(r.total) }; })
       .concat([{ label: 'All incomes', value: 'Owner ' + _fmtN(t.owner) + ' · Renter ' + _fmtN(t.renter) + ' · Total ' + _fmtN(t.total) }]) : []; };
     var cu = b.catchUp, ku = b.keepUp, ac = b.accessible;

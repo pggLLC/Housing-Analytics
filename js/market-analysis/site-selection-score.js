@@ -241,23 +241,34 @@
    * These scores are directional flags from public data. They do NOT
    * replace Phase I ESA, geotechnical survey, or FEMA LOMA determination.
    *
-   * @param {number}  floodRisk   - 0 (none) – 3 (high); FEMA zone indicator.
+   * @param {number|null} floodRisk - 0 (none) – 3 (high); FEMA zone indicator. null = not assessed (component excluded).
    * @param {number}  soilScore   - 0–100; EJI environmental burden proxy (NOT geotechnical).
    * @param {boolean} cleanupFlag - True when EJI burden is in high percentile.
    * @returns {number} 0–100
    */
   function scoreFeasibility(floodRisk, soilScore, cleanupFlag) {
-    // Flood risk penalty: each level removes 20 pts from a 60-pt base.
-    // NOTE: Flood levels are a platform construct (0-3), not FEMA categories
-    var flood    = _safe(floodRisk, 0);
-    var floodPts = _clamp(60 - (flood * 20));
-
     // Environmental burden proxy (from EJI, not soil geotechnics)
     var soil    = _safe(soilScore, 50);
     var soilPts = _clamp((soil / 100) * 30);
 
     // Cleanup/brownfield deducts 10 pts.
     var cleanupPenalty = cleanupFlag ? 10 : 0;
+
+    // An explicit null flood level means the FEMA layer gave no answer for
+    // this site (not loaded, timed out, or no polygon covers it). Unknown is
+    // not "minimal": the 60 flood points drop out and the 30-point
+    // environmental part is scaled to the same 90-point range, the way the
+    // composite redistributes the weight of an unavailable component.
+    // An absent (undefined) level keeps its historical meaning for callers
+    // that never pass one.
+    if (floodRisk === null) {
+      return _clamp((soilPts - cleanupPenalty) * 3);
+    }
+
+    // Flood risk penalty: each level removes 20 pts from a 60-pt base.
+    // NOTE: Flood levels are a platform construct (0-3), not FEMA categories
+    var flood    = _safe(floodRisk, 0);
+    var floodPts = _clamp(60 - (flood * 20));
 
     return _clamp(floodPts + soilPts - cleanupPenalty);
   }
@@ -468,7 +479,7 @@
    * @param {boolean} inputs.ddaFlag            - DDA designation.
    * @param {number}  inputs.fmrRatio           - Market rent / FMR.
    * @param {number}  inputs.nearbySubsidized   - Subsidised units in buffer.
-   * @param {number}  inputs.floodRisk          - 0–3 flood risk level.
+   * @param {number|null} inputs.floodRisk      - 0–3 flood risk level; null = not assessed.
    * @param {number}  inputs.soilScore          - 0–100 soil bearing score.
    * @param {boolean} inputs.cleanupFlag        - Brownfield cleanup required.
    * @param {object}  inputs.amenities          - Distance-to-amenities map (miles).
@@ -510,6 +521,9 @@
     // Exception: an explicit null designation is unknown, not "not in a
     // QCT/DDA" — see the null-propagation contract at the top of the file.
     var subsidyUnavailableReason = _designationUnknownReason(i);
+    var feasibilityFloodUnavailableReason = i.floodRisk === null
+      ? (i.floodUnavailableReason || 'FEMA flood zone not assessed for this site (flood layer not loaded or no zone covers it)')
+      : null;
     var subsidy_score     = subsidyUnavailableReason
       ? null
       : Math.round(scoreSubsidy(i.qctFlag, i.ddaFlag, i.fmrRatio, i.nearbySubsidized, i.basisBoostEligible));
@@ -558,6 +572,10 @@
         : 'Neighborhood access uses nearest-stop distance for transit: ') +
         accessResult.transitUnavailableReason;
     }
+    // Say when feasibility was scored without flood risk.
+    if (feasibilityFloodUnavailableReason) {
+      narrative += ' Site feasibility is scored without flood risk: ' + feasibilityFloodUnavailableReason + '.';
+    }
     // And when it was scored on amenity distances alone, without walkability.
     if (!accessResult.unavailable && accessResult.walkabilityUnavailableReason) {
       narrative += ' Neighborhood access is scored on amenity distances alone, without walkability: ' +
@@ -578,6 +596,7 @@
       dimensionsUnavailable: unavailableDimensions.length,
       unavailableDimensions: unavailableDimensions,
       subsidyUnavailableReason: subsidyUnavailableReason,
+      feasibilityFloodUnavailableReason: feasibilityFloodUnavailableReason,
       accessTransitSource:   accessResult.unavailable ? null : accessResult.transitSource,
       accessTransitUnavailableReason: accessResult.unavailable ? null : (accessResult.transitUnavailableReason || null),
       accessWalkabilitySource: accessResult.unavailable ? null : accessResult.walkabilitySource,

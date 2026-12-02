@@ -92,16 +92,25 @@
     return inside;
   }
 
-  /** Check if point (lat, lon) is inside a GeoJSON polygon/multipolygon. */
+  /** Inside the outer ring and outside every hole (interior ring). */
+  function _pointInPolygon(lat, lon, rings) {
+    if (!rings || !rings.length || !_pointInRing(lat, lon, rings[0])) return false;
+    for (var h = 1; h < rings.length; h++) {
+      if (_pointInRing(lat, lon, rings[h])) return false;
+    }
+    return true;
+  }
+
+  /** Check if point (lat, lon) is inside a GeoJSON polygon/multipolygon, holes excluded. */
   function _pointInFeature(lat, lon, geometry) {
     var type  = geometry.type;
     var coords = geometry.coordinates;
     if (type === 'Polygon') {
-      return _pointInRing(lat, lon, coords[0]);
+      return _pointInPolygon(lat, lon, coords);
     }
     if (type === 'MultiPolygon') {
       for (var i = 0; i < coords.length; i++) {
-        if (_pointInRing(lat, lon, coords[i][0])) return true;
+        if (_pointInPolygon(lat, lon, coords[i])) return true;
       }
     }
     return false;
@@ -340,6 +349,11 @@
    * @param {Object|null} epaData       - EPA JSON object or null
    * @returns {Promise<void>}
    */
+  // Resolves once load() has run (with or without flood polygons), so a caller can wait for the flood screen.
+  var _resolveReady;
+  var _ready = new Promise(function (resolve) { _resolveReady = resolve; });
+  function whenReady() { return _ready; }
+
   function load(floodGeoJSON, epaData) {
     // A null layer (both FEMA requests failed in market-analysis.js) or one
     // with no polygons leaves _floodFeatures empty, and _assessFlood() then
@@ -359,6 +373,7 @@
       _hazmatUnavailableReason = epaData.meta && epaData.meta.coverage_reason || _hazmatUnavailableReason;
     }
     _loaded = true;
+    _resolveReady();
     return Promise.resolve();
   }
 
@@ -419,6 +434,7 @@
     load:     load,
     assess:   assess,
     isLoaded: isLoaded,
+    whenReady: whenReady,
     /* Exposed for testing */
     _distanceMiles:    _distanceMiles,
     _pointInRing:      _pointInRing,
