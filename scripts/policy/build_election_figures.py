@@ -61,6 +61,8 @@ def status_text(r, short=False):
     t = STATUS_TEXT[r['status']]
     if short and r['status'] == 'open':
         t = 'Too close'
+    if r.get('certified'):
+        return t + ' (certified)'
     return t + (' (partial count)' if r.get('partial') else '')
 
 
@@ -91,6 +93,7 @@ def measures():
                 'yes': int(m.group(1).replace(',', '')), 'yes_pct': float(m.group(2)),
                 'no': int(m.group(3).replace(',', '')), 'no_pct': float(m.group(4)),
                 'partial': 'Partial count' in last['note'],
+                'certified': (e.get('result') or {}).get('stage') == 'certified',
                 'checked': last['checked'], 'source': last['source']['url'] if last.get('source') else None,
                 'money': float(money.group(1).replace(',', '')) if money else None,
             })
@@ -145,6 +148,37 @@ def as_of(rows):
     return max(r['checked'] for r in rows)
 
 
+def stage_line(rows):
+    """How final the counts are: unofficial, certified, or a mix marked row by row."""
+    n = sum(1 for r in rows if r.get('certified'))
+    if n == 0:
+        return 'Unofficial results as of ' + as_of(rows) + '. Counts may change until certified.'
+    if n == len(rows):
+        return 'Certified results, read ' + as_of(rows) + '.'
+    return 'Read ' + as_of(rows) + '. Certified where marked; the rest are unofficial.'
+
+
+def stage_short(rows):
+    n = sum(1 for r in rows if r.get('certified'))
+    if n == 0:
+        return 'Unofficial, as of ' + as_of(rows) + '.'
+    if n == len(rows):
+        return 'Certified.'
+    return 'Certified where marked; the rest unofficial.'
+
+
+def source_line(rows):
+    s = 'county election-night results pages (SOS Clarity ENR)'
+    if any(r.get('certified') for r in rows):
+        s = 'county official results where certified; otherwise ' + s
+    return s
+
+
+def stage_word(rows):
+    n = sum(1 for r in rows if r.get('certified'))
+    return 'unofficial' if n == 0 else ('certified' if n == len(rows) else 'partly certified')
+
+
 # ── Figure 1: map ────────────────────────────────────────────────────────
 def map_figure(rows):
     counties = load('data/co-county-boundaries.json')['features']
@@ -189,7 +223,7 @@ def map_figure(rows):
         r['_xy'] = (x, y, nx, ny)
 
     body = text(16, 24, 'Local housing measures, Nov. 3, 2026', 16, 700)
-    body += text(16, 44, 'Unofficial results as of ' + as_of(rows) + '. Counts may change until certified.', 12, 400, MUTED)
+    body += text(16, 44, stage_line(rows), 12, 400, MUTED)
     body += ''.join(paths) + '\n'
     for r in order:
         x, y, nx, ny = r['_xy']
@@ -216,13 +250,13 @@ def map_figure(rows):
         body += text(40, y + 16, status_text(r), 12, 600, COLORS[r['status']])
         body += text(40, y + 31, r['what'], 12, 400, MUTED)
         y += 52
-    src = 'Source: county results pages (SOS Clarity ENR), read ' + as_of(rows) + '; place points from the 2024 Census Gazetteer.'
+    src = 'Source: ' + source_line(rows) + ', read ' + as_of(rows) + '; place points from the 2024 Census Gazetteer.'
     body += footer(y, W, src)
     H = y + footer_height(src)
     desc = 'Map of Colorado with the eight local housing measures tracked by COHO Analytics. ' + '; '.join(
         '%d %s, %s, %s, %.1f%% yes' % (r['_n'], r['name'], r['what'], status_text(r).lower(), r['yes_pct']) for r in order
-    ) + '. Unofficial results as of ' + as_of(rows) + '.'
-    return svg(W, int(H), body, 'Local housing measures, Nov. 3, 2026 (unofficial)', desc), order
+    ) + '. ' + stage_line(rows)
+    return svg(W, int(H), body, 'Local housing measures, Nov. 3, 2026 (' + stage_word(rows) + ')', desc), order
 
 
 # ── Figure 2: yes share ──────────────────────────────────────────────────
@@ -231,14 +265,14 @@ def yes_figure(rows):
     bar_x, bar_w = 16, 260
     groups = [(('money', 'no_earmark'), 'Tax measures'), (('land',), 'Land use and growth')]
     body = text(16, 24, 'Yes share on each local measure', 16, 700)
-    body += text(16, 44, 'Unofficial, as of ' + as_of(rows) + '. All need a simple majority.', 12, 400, MUTED)
+    body += text(16, 44, stage_short(rows) + ' All need a simple majority.', 12, 400, MUTED)
     y = 70
     for key, title in groups:
         body += text(16, y, title, 13, 700)
         y += 10
         for r in sorted([r for r in rows if r['kind'] in key], key=lambda r: -r['yes_pct']):
             y += 18
-            suffix = ' (partial count)' if r.get('partial') else (' (no share set aside for housing)' if r['kind'] == 'no_earmark' else '')
+            suffix = ' (certified)' if r.get('certified') else ' (partial count)' if r.get('partial') else (' (no share set aside for housing)' if r['kind'] == 'no_earmark' else '')
             body += text(16, y, r['name'] + suffix, 12, 600)
             y += 6
             w = bar_w * r['yes_pct'] / 100
@@ -247,17 +281,17 @@ def yes_figure(rows):
             body += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1.5" stroke-dasharray="3 2"/>\n' % (
                 bar_x + bar_w / 2, y - 3, bar_x + bar_w / 2, y + 17, INK)
             body += text(bar_x + bar_w + 8, y + 12, '%.1f%%' % r['yes_pct'], 12, 700)
-            body += text(bar_x + bar_w + 56, y + 12, status_text(r, True).replace(' (partial count)', ''), 11, 400, MUTED)
+            body += text(bar_x + bar_w + 56, y + 12, status_text(r, True).replace(' (partial count)', '').replace(' (certified)', ''), 11, 400, MUTED)
             y += 16
         y += 18
     body += text(16, y - 4, 'Dashed line: 50%, the share needed to pass.', 11, 400, MUTED)
     y += 10
-    src = 'Source: county results pages (SOS Clarity ENR), read ' + as_of(rows) + '.'
+    src = 'Source: ' + source_line(rows) + ', read ' + as_of(rows) + '.'
     body += footer(y, W, src)
     y += footer_height(src) - 14
     desc = 'Bar chart of the yes share on eight Colorado local measures. ' + '; '.join(
         '%s %.1f%% yes, %s' % (r['name'], r['yes_pct'], status_text(r).lower()) for r in rows) + '.'
-    return svg(W, int(y + 14), body, 'Yes share on each local housing measure (unofficial)', desc)
+    return svg(W, int(y + 14), body, 'Yes share on each local housing measure (' + stage_word(rows) + ')', desc)
 
 
 # ── Figure 3: money at stake ─────────────────────────────────────────────
@@ -267,7 +301,7 @@ def money_figure(rows):
     top = max(r['money'] for r in items)
     bar_w = 150  # leaves room for "up to $3.3 million · Too close" at 12px bold
     body = text(16, 24, 'Housing money at stake in the first full year', 16, 700)
-    body += text(16, 44, 'Revenue cap in each ballot question. Unofficial, as of ' + as_of(rows) + '.', 12, 400, MUTED)
+    body += text(16, 44, 'Revenue cap in each ballot question. ' + stage_short(items), 12, 400, MUTED)
     y = 62
     for r in items:
         y += 18
@@ -282,12 +316,12 @@ def money_figure(rows):
     part, y = note_lines(y, 'Caps are ceilings, not forecasts. San Juan: the full tax increase; 45% of it goes to workforce housing and child care. Lakewood 2G (failed) is not shown: it set no share aside for housing or homelessness.')
     body += part
     y += 6
-    src = 'Source: ballot text in the site’s ballot records; county results pages, read ' + as_of(rows) + '.'
+    src = 'Source: ballot text in the site’s ballot records; county results pages, read ' + as_of(items) + '.'
     body += footer(y, W, src)
     y += footer_height(src) - 14
     desc = 'Bar chart of the first-year revenue cap in each local housing money measure. ' + '; '.join(
         '%s up to $%s, %s' % (r['name'], format(int(r['money']), ','), STATUS_TEXT[r['status']].lower()) for r in items) + '.'
-    return svg(W, int(y + 14), body, 'Housing money at stake in local measures (unofficial)', desc)
+    return svg(W, int(y + 14), body, 'Housing money at stake in local measures (' + stage_word(items) + ')', desc)
 
 
 # ── Figure 4: roll calls ─────────────────────────────────────────────────
