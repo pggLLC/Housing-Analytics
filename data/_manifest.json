@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-02T02:49:24.764Z",
+    "generated_at": "2026-12-02T02:57:42.182Z",
     "root": "data/",
     "file_count": 2010,
-    "total_size_bytes": 246182636,
+    "total_size_bytes": 246191910,
     "kinds": {
       "json": 1961,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-02T02:41:30.815Z",
+      "mtime": "2026-12-02T02:57:38.929Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -26171,8 +26171,8 @@
     {
       "path": "hna/second-homes-str.json",
       "kind": "json",
-      "size_bytes": 263729,
-      "mtime": "2026-11-05T07:33:15.062Z",
+      "size_bytes": 264011,
+      "mtime": "2026-12-02T02:56:08.059Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -39394,8 +39394,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16272,
-      "mtime": "2026-12-02T02:41:33.114Z",
+      "size_bytes": 16270,
+      "mtime": "2026-12-02T02:57:40.553Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39419,7 +39419,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-02T02:41:32.602Z",
+      "mtime": "2026-12-02T02:57:40.178Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -39547,8 +39547,8 @@
     {
       "path": "policy/ballot-2026/counties/08005.json",
       "kind": "json",
-      "size_bytes": 27849,
-      "mtime": "2026-11-04T13:20:52.704Z",
+      "size_bytes": 28466,
+      "mtime": "2026-12-02T02:56:08.513Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -39678,8 +39678,8 @@
     {
       "path": "policy/ballot-2026/counties/08014.json",
       "kind": "json",
-      "size_bytes": 10406,
-      "mtime": "2026-11-04T13:20:52.704Z",
+      "size_bytes": 11251,
+      "mtime": "2026-12-02T02:56:08.513Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -39704,8 +39704,8 @@
     {
       "path": "policy/ballot-2026/counties/08015.json",
       "kind": "json",
-      "size_bytes": 9203,
-      "mtime": "2026-11-04T13:20:52.704Z",
+      "size_bytes": 9793,
+      "mtime": "2026-12-02T02:56:08.513Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -39963,8 +39963,8 @@
     {
       "path": "policy/ballot-2026/counties/08035.json",
       "kind": "json",
-      "size_bytes": 16579,
-      "mtime": "2026-11-04T21:47:21.044Z",
+      "size_bytes": 17747,
+      "mtime": "2026-12-02T02:56:08.513Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -40170,8 +40170,8 @@
     {
       "path": "policy/ballot-2026/counties/08051.json",
       "kind": "json",
-      "size_bytes": 10877,
-      "mtime": "2026-11-04T13:20:52.705Z",
+      "size_bytes": 11664,
+      "mtime": "2026-12-02T02:56:08.513Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -40274,8 +40274,8 @@
     {
       "path": "policy/ballot-2026/counties/08059.json",
       "kind": "json",
-      "size_bytes": 16130,
-      "mtime": "2026-11-04T13:20:52.705Z",
+      "size_bytes": 16743,
+      "mtime": "2026-12-02T02:56:08.513Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -40949,8 +40949,8 @@
     {
       "path": "policy/ballot-2026/counties/08111.json",
       "kind": "json",
-      "size_bytes": 11299,
-      "mtime": "2026-11-04T13:20:52.707Z",
+      "size_bytes": 11894,
+      "mtime": "2026-12-02T02:56:08.514Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -41212,8 +41212,8 @@
     {
       "path": "policy/candidate-platforms-2026.json",
       "kind": "json",
-      "size_bytes": 37538,
-      "mtime": "2026-09-26T19:47:39.913Z",
+      "size_bytes": 40337,
+      "mtime": "2026-12-02T02:56:08.515Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -42090,8 +42090,8 @@
     {
       "path": "policy/leading-signals.json",
       "kind": "json",
-      "size_bytes": 217763,
-      "mtime": "2026-12-01T23:19:51.835Z",
+      "size_bytes": 217903,
+      "mtime": "2026-12-02T02:56:08.522Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -42330,8 +42330,8 @@
     {
       "path": "policy/policy-watch.json",
       "kind": "json",
-      "size_bytes": 56243,
-      "mtime": "2026-11-18T16:50:08.454Z",
+      "size_bytes": 56386,
+      "mtime": "2026-12-02T02:56:08.524Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -42897,8 +42897,8 @@
     {
       "path": "policy_briefs_curated.json",
       "kind": "json",
-      "size_bytes": 449516,
-      "mtime": "2026-11-29T20:55:55.816Z",
+      "size_bytes": 450213,
+      "mtime": "2026-12-02T02:56:08.535Z",
       "shape": "object",
       "keys": [
         "meta",

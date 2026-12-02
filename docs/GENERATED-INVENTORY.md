@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-02T02:40:48.869Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-02T02:57:10.520Z. Do not edit by hand.
 
 ---
 
@@ -1246,7 +1246,7 @@
 | `data/hna/scenarios/baseline.json` | 1.3 KB | ✅ | — |
 | `data/hna/scenarios/high-growth.json` | 1.3 KB | ✅ | — |
 | `data/hna/scenarios/low-growth.json` | 1.3 KB | ✅ | — |
-| `data/hna/second-homes-str.json` | 257.5 KB | ✅ | — |
+| `data/hna/second-homes-str.json` | 257.8 KB | ✅ | — |
 | `data/hna/source/acs_b08202.json` | 423.0 KB | ✅ | — |
 | `data/hna/source/census2020_tenure.json` | 55.0 KB | ✅ | — |
 | `data/hna/source/census_age_2010_2020.json` | 170.9 KB | ✅ | — |
@@ -1910,13 +1910,13 @@
 | `data/policy/affordability-models.json` | 14.6 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08001.json` | 16.5 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08003.json` | 9.2 KB | ✅ | — |
-| `data/policy/ballot-2026/counties/08005.json` | 27.2 KB | ✅ | — |
+| `data/policy/ballot-2026/counties/08005.json` | 27.8 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08007.json` | 3.7 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08009.json` | 20.6 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08011.json` | 6.2 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08013.json` | 18.2 KB | ✅ | — |
-| `data/policy/ballot-2026/counties/08014.json` | 10.2 KB | ✅ | — |
-| `data/policy/ballot-2026/counties/08015.json` | 9.0 KB | ✅ | — |
+| `data/policy/ballot-2026/counties/08014.json` | 11.0 KB | ✅ | — |
+| `data/policy/ballot-2026/counties/08015.json` | 9.6 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08017.json` | 5.5 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08019.json` | 11.8 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08021.json` | 8.7 KB | ✅ | — |
@@ -1926,7 +1926,7 @@
 | `data/policy/ballot-2026/counties/08029.json` | 8.9 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08031.json` | 4.2 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08033.json` | 6.0 KB | ✅ | — |
-| `data/policy/ballot-2026/counties/08035.json` | 16.2 KB | ✅ | — |
+| `data/policy/ballot-2026/counties/08035.json` | 17.3 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08037.json` | 9.3 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08039.json` | 8.4 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08041.json` | 7.4 KB | ✅ | — |
@@ -1934,11 +1934,11 @@
 | `data/policy/ballot-2026/counties/08045.json` | 9.3 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08047.json` | 4.2 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08049.json` | 8.9 KB | ✅ | — |
-| `data/policy/ballot-2026/counties/08051.json` | 10.6 KB | ✅ | — |
+| `data/policy/ballot-2026/counties/08051.json` | 11.4 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08053.json` | 2.9 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08055.json` | 5.9 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08057.json` | 5.1 KB | ✅ | — |
-| `data/policy/ballot-2026/counties/08059.json` | 15.8 KB | ✅ | — |
+| `data/policy/ballot-2026/counties/08059.json` | 16.4 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08061.json` | 10.9 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08063.json` | 15.6 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08065.json` | 3.6 KB | ✅ | — |
@@ -1964,7 +1964,7 @@
 | `data/policy/ballot-2026/counties/08105.json` | 15.4 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08107.json` | 11.7 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08109.json` | 14.0 KB | ✅ | — |
-| `data/policy/ballot-2026/counties/08111.json` | 11.0 KB | ✅ | — |
+| `data/policy/ballot-2026/counties/08111.json` | 11.6 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08113.json` | 13.6 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08115.json` | 4.6 KB | ✅ | — |
 | `data/policy/ballot-2026/counties/08117.json` | 14.2 KB | ✅ | — |
@@ -1974,7 +1974,7 @@
 | `data/policy/ballot-2026/counties/08125.json` | 10.2 KB | ✅ | — |
 | `data/policy/ballot-2026/statewide.json` | 6.0 KB | ✅ | — |
 | `data/policy/buyer-assistance-programs.json` | 1.9 KB | ✅ | — |
-| `data/policy/candidate-platforms-2026.json` | 36.7 KB | ✅ | — |
+| `data/policy/candidate-platforms-2026.json` | 39.4 KB | ✅ | — |
 | `data/policy/chfa-2027-r1-scoring.json` | 20.9 KB | ✅ | — |
 | `data/policy/chfa-2027-r2-scoring.json` | 22.4 KB | ✅ | — |
 | `data/policy/chfa-awards-historical.json` | 10.7 KB | ✅ | — |
@@ -2011,7 +2011,7 @@
 | `data/policy/job-access.json` | 104.0 KB | ✅ | — |
 | `data/policy/jurisdiction-housing-progress.json` | 39.6 KB | ✅ | — |
 | `data/policy/land-disposition-models.json` | 20.5 KB | ✅ | — |
-| `data/policy/leading-signals.json` | 212.7 KB | ✅ | — |
+| `data/policy/leading-signals.json` | 212.8 KB | ✅ | — |
 | `data/policy/lihtc-assumptions.json` | 4.9 KB | ✅ | — |
 | `data/policy/lihtc-underwriting-rules.json` | 28.8 KB | ✅ | — |
 | `data/policy/local-commitment.json` | 64.1 KB | ✅ | — |
@@ -2020,7 +2020,7 @@
 | `data/policy/methodology-version.json` | 6.4 KB | ✅ | — |
 | `data/policy/pab-allocations.json` | 17.4 KB | ✅ | — |
 | `data/policy/policy-timeline.json` | 7.2 KB | ✅ | — |
-| `data/policy/policy-watch.json` | 54.9 KB | ✅ | — |
+| `data/policy/policy-watch.json` | 55.1 KB | ✅ | — |
 | `data/policy/prop123-land-banking-awards.json` | 80.8 KB | ✅ | — |
 | `data/policy/prop123-land-banking-status.json` | 36.0 KB | ✅ | — |
 | `data/policy/prop123-rental-rules.json` | 33.2 KB | ✅ | — |
@@ -2041,7 +2041,7 @@
 | `data/policy/vacancy-tax.json` | 44.7 KB | ✅ | — |
 | `data/policy/where-to-build-context.json` | 34.0 KB | ✅ | — |
 | `data/policy_briefs.json` | 956.8 KB | ✅ | — |
-| `data/policy_briefs_curated.json` | 439.0 KB | ✅ | — |
+| `data/policy_briefs_curated.json` | 439.7 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
 | `data/polymarket-data.json` | 20.0 KB | ✅ | — |
 | `data/polymarket-history.json` | 257.3 KB | ✅ | — |
@@ -2143,7 +2143,7 @@
 | `test/co-historical-allocations.test.js` | 12.9 KB |
 | `test/co-lihtc-map.test.js` | 8.8 KB |
 | `test/coho-reminders.test.mjs` | 15.7 KB |
-| `test/colorado-elections.test.mjs` | 38.5 KB |
+| `test/colorado-elections.test.mjs` | 40.2 KB |
 | `test/colorado-equity-pricing-factors.test.js` | 7.5 KB |
 | `test/colorado-guide-detail.test.js` | 13.3 KB |
 | `test/combined-geo.test.js` | 51.0 KB |
@@ -2258,7 +2258,7 @@
 | `test/deep-dive-label-accuracy.test.js` | 5.8 KB |
 | `test/denver-income-limits.test.js` | 2.6 KB |
 | `test/dependency-overrides-hold.test.mjs` | 4.6 KB |
-| `test/derived-commit-rebase.test.mjs` | 8.4 KB |
+| `test/derived-commit-rebase.test.mjs` | 9.8 KB |
 | `test/developable-land-context.test.js` | 6.5 KB |
 | `test/developer-geoids.test.js` | 6.6 KB |
 | `test/discover-local-resources-cdp.test.js` | 5.1 KB |
@@ -2268,7 +2268,7 @@
 | `test/econ-dash-series-labels.test.js` | 975 B |
 | `test/econ-dash-yoy-change.test.js` | 5.1 KB |
 | `test/effective-demand.test.js` | 6.9 KB |
-| `test/election-figures.test.mjs` | 2.8 KB |
+| `test/election-figures.test.mjs` | 3.1 KB |
 | `test/energy-retrofit-funding.test.js` | 5.7 KB |
 | `test/entitled-land-findings.test.mjs` | 2.0 KB |
 | `test/entry-path-starts-at-jurisdiction.test.mjs` | 18.0 KB |

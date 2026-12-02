@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T02:49:27.261529Z",
+  "generated": "2026-12-02T02:57:45.253009Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -5779,7 +5779,7 @@
     "data/hna/second-homes-str.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 263729
+      "bytes": 264011
     },
     "data/hna/source/acs_b08202.json": {
       "featureCount": 0,
@@ -9179,7 +9179,7 @@
     "data/paper/figures.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 16272
+      "bytes": 16270
     },
     "data/paper/model-parameters.json": {
       "featureCount": 0,
@@ -9209,7 +9209,7 @@
     "data/policy/ballot-2026/counties/08005.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 27849
+      "bytes": 28466
     },
     "data/policy/ballot-2026/counties/08007.json": {
       "featureCount": 0,
@@ -9234,12 +9234,12 @@
     "data/policy/ballot-2026/counties/08014.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 10406
+      "bytes": 11251
     },
     "data/policy/ballot-2026/counties/08015.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 9203
+      "bytes": 9793
     },
     "data/policy/ballot-2026/counties/08017.json": {
       "featureCount": 0,
@@ -9289,7 +9289,7 @@
     "data/policy/ballot-2026/counties/08035.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 16579
+      "bytes": 17747
     },
     "data/policy/ballot-2026/counties/08037.json": {
       "featureCount": 0,
@@ -9329,7 +9329,7 @@
     "data/policy/ballot-2026/counties/08051.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 10877
+      "bytes": 11664
     },
     "data/policy/ballot-2026/counties/08053.json": {
       "featureCount": 0,
@@ -9349,7 +9349,7 @@
     "data/policy/ballot-2026/counties/08059.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 16130
+      "bytes": 16743
     },
     "data/policy/ballot-2026/counties/08061.json": {
       "featureCount": 0,
@@ -9479,7 +9479,7 @@
     "data/policy/ballot-2026/counties/08111.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 11299
+      "bytes": 11894
     },
     "data/policy/ballot-2026/counties/08113.json": {
       "featureCount": 0,
@@ -9529,7 +9529,7 @@
     "data/policy/candidate-platforms-2026.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 37538
+      "bytes": 40337
     },
     "data/policy/chfa-2027-r1-scoring.json": {
       "featureCount": 0,
@@ -9714,7 +9714,7 @@
     "data/policy/leading-signals.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 217763
+      "bytes": 217903
     },
     "data/policy/lihtc-assumptions.json": {
       "featureCount": 0,
@@ -9759,7 +9759,7 @@
     "data/policy/policy-watch.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 56243
+      "bytes": 56386
     },
     "data/policy/prop123-land-banking-awards.json": {
       "featureCount": 0,
@@ -9869,7 +9869,7 @@
     "data/policy_briefs_curated.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 449516
+      "bytes": 450213
     },
     "data/polymarket-curated.json": {
       "featureCount": 0,
