@@ -246,6 +246,9 @@
       status: 'ok',
       targetAmiPct: targetAmiPct,
       ami4Person: ami4Person,
+      // The income the price was worked from and where it came from (the calculator passes CHFA's published limit).
+      buyerIncome4Person: Number.isFinite(+input.buyerIncome4Person) && +input.buyerIncome4Person > 0 ? +input.buyerIncome4Person : null,
+      buyerIncomeSource: input.buyerIncomeSource || null,
       tdcPerUnit: tdcPerUnit,
       tdcPerSf: costPerGrossSf(tdc, input.grossSf),
       grossSf: (isFinite(+input.grossSf) && +input.grossSf > 0) ? +input.grossSf : null,

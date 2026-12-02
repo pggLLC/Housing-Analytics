@@ -188,6 +188,42 @@ assert.strictEqual(
 );
 assert(result.developerFundingStack.verifySources.some(source => source.displayAmount === 'VERIFY'), 'unknown program terms are disclosed as VERIFY');
 
+// The buyer's income is CHFA's published four-person limit at the target (paul, 2 Dec 2026), not the median
+// times the target. Gunnison: HUD median $130,800, so 80% of it is $104,640; CHFA's 80% limit is lower.
+const chfaLimits = JSON.parse(fs.readFileSync(path.join(root, 'data', 'chfa-income-rent-limits-2026.json'), 'utf8'));
+const hudLimits = JSON.parse(fs.readFileSync(path.join(root, 'data', 'hud-fmr-income-limits.json'), 'utf8'));
+const tiersFor = (fips) => chfaLimits.counties.find((c) => c.fips === fips).regular_tiers;
+const medianFor = (fips) => hudLimits.counties.find((c) => c.fips === fips).income_limits.ami_4person;
+[['08051', 'Gunnison'], ['08023', 'Costilla'], ['08013', 'Boulder']].forEach(([fips, name]) => {
+  [80, 100, 110, 120].forEach((t) => {
+    const published = tiersFor(fips)[String(t)].income_limits['4p'];
+    assert.strictEqual(dc.saleBuyerIncome(t, tiersFor(fips)), published, name + ' ' + t + '%: buyer income is the CHFA table value');
+    const median = medianFor(fips);
+    const r = dc.computeForSaleFeasibility({ tdc: 20000000, units: 40, ami4Person: median, targetAmiPct: t / 100,
+      buyerIncome4Person: published, developerFundingPrograms: developerFunding });
+    const want = window.HNAOwnershipNeed.maxAffordablePrice(published / (t / 100), t / 100);
+    assert.strictEqual(r.maxAffordableSalePrice, want, name + ' ' + t + '%: price is worked from the published limit');
+    assert.strictEqual(r.buyerIncome4Person, published, name + ' ' + t + '%: result carries the income it used');
+    assert.strictEqual(r.buyerIncomeSource, 'chfa-published-limit', name + ' ' + t + '%: result names the published limit');
+    assert.strictEqual(r.ami4Person, median, name + ' ' + t + '%: the median stays the median');
+  });
+});
+{
+  const g = tiersFor('08051')['80'].income_limits['4p'];
+  const withLimit = dc.computeForSaleFeasibility({ tdc: 20000000, units: 40, ami4Person: 130800, targetAmiPct: 0.8, buyerIncome4Person: g });
+  const without = dc.computeForSaleFeasibility({ tdc: 20000000, units: 40, ami4Person: 130800, targetAmiPct: 0.8 });
+  assert(withLimit.maxAffordableSalePrice < without.maxAffordableSalePrice, 'Gunnison 80%: the capped published limit prices lower than 80% of the median');
+  assert.strictEqual(without.buyerIncomeSource, 'hud-median-times-target', 'with no published limit the result says it fell back');
+  assert.strictEqual(without.buyerIncome4Person, 130800 * 0.8, 'fallback income is the median times the target');
+  assert.strictEqual(dc.saleBuyerIncome(80, null), null, 'no county table: no published limit');
+  assertIncludes(dcSrc, 'buyerIncome4Person: saleBuyerIncome(saleTargetPct)', 'the page passes the published limit for its own county and target');
+  assert.strictEqual(dc.saleBuyerIncome(95, tiersFor('08051')), null, 'a tier CHFA does not publish: no published limit');
+  const noMedian = dc.computeForSaleFeasibility({ tdc: 20000000, units: 40, ami4Person: NaN, targetAmiPct: 0.8, buyerIncome4Person: g });
+  assert.strictEqual(noMedian.status, 'missing-ami', 'no county median still reads as no county picked');
+  const resaleBase = withLimit.ownershipResale;
+  assert(resaleBase === null || resaleBase === undefined || Array.isArray(resaleBase.rows), 'resale screen still builds');
+}
+
 const fixturePrograms = [
   {
     id: 'fixture-fixed',
