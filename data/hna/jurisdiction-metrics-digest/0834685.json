@@ -13,7 +13,7 @@
     "region": "Eastern Plains",
     "containingCounty": "08011"
   },
-  "metric_count": 149,
+  "metric_count": 155,
   "min_rate_denominator": 50,
   "metrics": {
     "housing_gap_units": {
@@ -1324,6 +1324,78 @@
       "source_id": "hna-ranking-index-derived",
       "as_of": "2026-12-02T03:35:35Z",
       "measure_type": "derived"
+    },
+    "estimate_2026_renter_households": {
+      "value": 6,
+      "geography_level": "place",
+      "confidence": "low",
+      "source_id": "coho-estimate-2026",
+      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates",
+      "measure_type": "estimate",
+      "label": "2026 estimate",
+      "range": null,
+      "rounding": "nearest 10 (whole number under 100)",
+      "households_basis": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)"
+    },
+    "estimate_2026_renter_households_low": {
+      "value": 3,
+      "geography_level": "place",
+      "confidence": "low",
+      "source_id": "coho-estimate-2026",
+      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates",
+      "measure_type": "estimate",
+      "label": "2026 estimate",
+      "range": "90% range",
+      "rounding": "nearest 10 (whole number under 100)",
+      "households_basis": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)"
+    },
+    "estimate_2026_renter_households_high": {
+      "value": 34,
+      "geography_level": "place",
+      "confidence": "low",
+      "source_id": "coho-estimate-2026",
+      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates",
+      "measure_type": "estimate",
+      "label": "2026 estimate",
+      "range": "90% range",
+      "rounding": "nearest 10 (whole number under 100)",
+      "households_basis": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)"
+    },
+    "estimate_2026_renter_cost_burdened": {
+      "value": 3,
+      "geography_level": "place",
+      "confidence": "low",
+      "source_id": "coho-estimate-2026",
+      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates",
+      "measure_type": "estimate",
+      "label": "2026 estimate",
+      "range": null,
+      "rounding": "nearest 10 (whole number under 100)",
+      "households_basis": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)"
+    },
+    "estimate_2026_renter_cost_burdened_low": {
+      "value": 0,
+      "geography_level": "place",
+      "confidence": "low",
+      "source_id": "coho-estimate-2026",
+      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates",
+      "measure_type": "estimate",
+      "label": "2026 estimate",
+      "range": "90% range",
+      "rounding": "nearest 10 (whole number under 100)",
+      "households_basis": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)"
+    },
+    "estimate_2026_renter_cost_burdened_high": {
+      "value": 34,
+      "geography_level": "place",
+      "confidence": "low",
+      "source_id": "coho-estimate-2026",
+      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates",
+      "measure_type": "estimate",
+      "label": "2026 estimate",
+      "range": "90% range",
+      "rounding": "nearest 10 (whole number under 100)",
+      "households_basis": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)"
     }
   }
 }
