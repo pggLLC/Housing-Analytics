@@ -518,43 +518,51 @@
   }
 
   /**
-   * Estimate flood risk (0-3) from loaded flood zone GeoJSON data.
-   * Uses point-in-bbox approximation for speed.
+   * Flood risk (0-3) for the site from the FEMA flood zones EnvironmentalScreening holds
+   * (market-analysis.js loads data/market/flood_zones_co.geojson into it): a point-in-polygon test, not a
+   * bounding box. 3 = Special Flood Hazard Area (A, AE, AO, AH, V, VE...), 2 = moderate (shaded X / X500),
+   * 0 = outside the mapped hazard areas (Zone X). null = not assessed (the layer is still loading, failed,
+   * or is only the few-county sample), which the report shows as "Not assessed" rather than "None".
+   * This used to read window._mapLayers.flood, which nothing sets, so every site scored flood risk 0.
    * @param {number} lat
    * @param {number} lon
-   * @returns {number} 0=none, 1=low, 2=moderate, 3=high
+   * @returns {number|null}
    */
   function _getFloodRisk(lat, lon) {
-    var mapLayers = window._mapLayers || window._maMapLayers;
-    if (!mapLayers || !mapLayers.flood) return 0;
+    var env = typeof window !== 'undefined' ? window.EnvironmentalScreening : null;
+    if (!env || typeof env.assess !== 'function') return null;
+    var fz = env.assess(lat, lon).floodZone || {};
+    if (fz.riskLevel === 'high') return 3;
+    if (fz.riskLevel === 'moderate') return 2;
+    if (fz.riskLevel === 'low' && fz.zone && fz.zone !== 'Unknown') return 0;
+    return null;
+  }
 
-    var highRisk = false;
-    var anyRisk = false;
-
-    try {
-      mapLayers.flood.eachLayer(function (layer) {
-        if (highRisk) return;  // short-circuit
-        var props = (layer.feature && layer.feature.properties) ? layer.feature.properties : {};
-        // Check if point is within the layer bounds (fast bbox check)
-        var bounds = layer.getBounds ? layer.getBounds() : null;
-        if (!bounds) return;
-        if (bounds.contains([lat, lon])) {
-          anyRisk = true;
-          if (props.sfha || props.risk_category === 'high' ||
-              props.FLD_ZONE === 'A' || props.FLD_ZONE === 'AE' ||
-              props.FLD_ZONE === 'AO' || props.FLD_ZONE === 'V' ||
-              props.FLD_ZONE === 'VE') {
-            highRisk = true;
-          }
+  // Wait (up to FLOOD_WAIT_MS) for the flood layer, so the first analysis does not score a site as "not
+  // assessed" just because the 18 MB file is still downloading. If it arrives later, re-run for the same site.
+  var FLOOD_WAIT_MS = 20000;
+  function _floodReady(lat, lon, bufferMiles, site, opts) {
+    var env = typeof window !== 'undefined' ? window.EnvironmentalScreening : null;
+    if (!env || typeof env.whenReady !== 'function') return Promise.resolve();
+    if (typeof env.isLoaded === 'function' && env.isLoaded()) return Promise.resolve();
+    var ready = false;
+    var whenReady = env.whenReady().then(function () { ready = true; });
+    var timedOut = new Promise(function (resolve) {
+      setTimeout(function () {
+        if (!ready) {
+          whenReady.then(function () {
+            // Only the run that waited may re-run, with its own options (siteSource): a centroid run
+            // must stay a centroid run, and a newer site or run owns the page.
+            if (_currentSite === site) {
+              _log('Flood zones arrived after the wait; re-running the analysis for this site');
+              runAnalysis(lat, lon, bufferMiles, opts);
+            }
+          });
         }
-      });
-    } catch (e) {
-      _warn('_getFloodRisk() failed: ' + (e && e.message));
-    }
-
-    if (highRisk) return 3;
-    if (anyRisk) return 1;
-    return 0;
+        resolve();
+      }, FLOOD_WAIT_MS);
+    });
+    return Promise.race([whenReady, timedOut]).then(null, function () {});
   }
 
   /** @type {Array|null} Cached tract centroids for county FIPS derivation */
@@ -809,7 +817,7 @@
     // rendered: the newer run owns the page. The EPA walkability files are
     // waited for the same way, for the same reason.
     setTimeout(function () {
-      Promise.all([_siteTransitMetrics(lat, lon, bufferMiles), _walkabilityReady(lat, lon, bufferMiles)]).then(function (waited) {
+      Promise.all([_siteTransitMetrics(lat, lon, bufferMiles), _walkabilityReady(lat, lon, bufferMiles, site, opts), _floodReady(lat, lon, bufferMiles, site, opts)]).then(function (waited) {
       var siteTransitMetrics = waited[0];
       if (_currentSite !== site) return;
       try {
@@ -938,7 +946,7 @@
         }
 
         // ── Enrich with flood zone proximity ──────────────────────────
-        var floodRisk = _safe(function () { return _getFloodRisk(lat, lon); }, 0);
+        var floodRisk = _safe(function () { return _getFloodRisk(lat, lon); }, null);
         if (floodRisk > 0) {
           _log('Flood risk: level=' + floodRisk);
         }
@@ -1026,7 +1034,8 @@
                   soilScore:         inputs.soilScore,
                   cleanupFlag:       inputs.cleanupFlag,
                   ejiMetrics:        inputs.ejiMetrics,
-                  feasibility_score: scores ? scores.feasibility_score : null
+                  feasibility_score: scores ? scores.feasibility_score : null,
+                  floodUnavailableReason: scores ? scores.feasibilityFloodUnavailableReason : null
                 },
                 access: {
                   amenities:      inputs.amenities,
@@ -1090,7 +1099,8 @@
               soilScore:         inputs.soilScore,
               cleanupFlag:       inputs.cleanupFlag,
               ejiMetrics:        inputs.ejiMetrics,
-              feasibility_score: scores ? scores.feasibility_score : null
+              feasibility_score: scores ? scores.feasibility_score : null,
+              floodUnavailableReason: scores ? scores.feasibilityFloodUnavailableReason : null
             });
           });
           _safe(function () {
@@ -1195,7 +1205,7 @@
    * out and the files load afterwards, the site is analysed again once, so a
    * slow connection ends with the site's walkability rather than without it.
    */
-  function _walkabilityReady(lat, lon, bufferMiles) {
+  function _walkabilityReady(lat, lon, bufferMiles, site, opts) {
     var ew = typeof window !== 'undefined' ? window.EpaWalkability : null;
     if (!ew || typeof ew.whenReady !== 'function') return Promise.resolve();
     var ready = false;
@@ -1204,10 +1214,9 @@
       setTimeout(function () {
         if (!ready) {
           whenReady.then(function () {
-            var same = _currentSite && _currentSite.lat === lat && _currentSite.lon === lon;
-            if (same && typeof ew.isLoaded === 'function' && ew.isLoaded()) {
+            if (_currentSite === site && typeof ew.isLoaded === 'function' && ew.isLoaded()) {
               _log('EPA walkability arrived after the wait; re-running the analysis for this site');
-              runAnalysis(lat, lon, bufferMiles);
+              runAnalysis(lat, lon, bufferMiles, opts);
             }
           });
         }
@@ -1487,7 +1496,8 @@
       return site;
     },
     resetAll:    resetAll,
-    _siteTransitMetrics: _siteTransitMetrics
+    _siteTransitMetrics: _siteTransitMetrics,
+    _getFloodRisk: _getFloodRisk
   };
 
 }());

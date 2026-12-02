@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T11:47:13.969393Z",
+  "generated": "2026-12-02T13:10:09.609545Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -5044,7 +5044,7 @@
     "data/hna/place-chas-coverage-stats.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 11846
+      "bytes": 11958
     },
     "data/hna/place-chas.json": {
       "featureCount": 0,
