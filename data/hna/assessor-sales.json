@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-02T14:32:40Z",
+  "built": "2026-12-02T14:37:00Z",
   "what": "Recorded home sale prices from county assessor records: residential sales of $25,000 or more in the 24 months to each county's latest recorded sale. Counts and medians only.",
   "rules": [
    "Homes only: single-family, condo and townhome, duplex and mobile home; no land, commercial, agricultural or fractional shares.",
@@ -22,7 +22,6 @@
    "La Plata": "The state layer marks La Plata parcels only as \"Residential\", which mixes homes with vacant lots.",
    "Lake": "The state layer has no sale dates for Lake County.",
    "Rio Blanco": "The state layer has no sale dates for Rio Blanco County.",
-   "Rio Grande": "Rio Grande County's records hold 22 sales from March 2023 to March 2024 and 171 from March 2024 to March 2025, so they are not complete for the whole window.",
    "San Miguel": "San Miguel County sends no sale prices to the state layer and has no public sales file found yet.",
    "Summit": "Summit County sends no sale prices to the state layer and has no public sales file found yet."
   }
@@ -861,6 +860,74 @@
    },
    "sales_in_other_county_towns": 32
   },
+  "08105": {
+   "name": "Rio Grande County",
+   "source": "State of Colorado public parcel layer, as Rio Grande County reports it",
+   "source_url": "https://gis.colorado.gov/public/rest/services/Address_and_Parcel",
+   "note": "Deed-restricted homes are not marked.",
+   "window": {
+    "start": "2023-03-28",
+    "end": "2025-03-28"
+   },
+   "sales": 323,
+   "sales_each_year": [
+    152,
+    171
+   ],
+   "bulk_sales_dropped": 15,
+   "future_dated_dropped": 0,
+   "sales_without_location": 0,
+   "summary": {
+    "all": {
+     "n": 323,
+     "median": 250000,
+     "p25": 159500,
+     "p75": 385000
+    },
+    "single_family": {
+     "n": 309,
+     "median": 250000,
+     "p25": 159000,
+     "p75": 375000
+    },
+    "condo_townhome": {
+     "n": 3,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 11,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   },
+   "condos_undercounted": false,
+   "unincorporated": {
+    "all": {
+     "n": 98,
+     "median": 311500,
+     "p25": 193792,
+     "p75": 562875
+    },
+    "single_family": {
+     "n": 98,
+     "median": 311500,
+     "p25": 193792,
+     "p75": 562875
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   },
+   "sales_in_other_county_towns": 0
+  },
   "08107": {
    "name": "Routt County",
    "source": "State of Colorado public parcel layer, as Routt County reports it",
@@ -1099,6 +1166,36 @@
      "median": 110000,
      "p25": 55000,
      "p75": 131000
+    }
+   }
+  },
+  "0801640": {
+   "name": "Alpine CDP",
+   "county_fips": "08105",
+   "window": {
+    "start": "2023-03-28",
+    "end": "2025-03-28"
+   },
+   "summary": {
+    "all": {
+     "n": 15,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "single_family": {
+     "n": 15,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
     }
    }
   },
@@ -2166,6 +2263,38 @@
     }
    }
   },
+  "0819795": {
+   "name": "Del Norte town",
+   "county_fips": "08105",
+   "window": {
+    "start": "2023-03-28",
+    "end": "2025-03-28"
+   },
+   "summary": {
+    "all": {
+     "n": 26,
+     "median": 226400,
+     "p25": 152500,
+     "p75": 298750
+    },
+    "single_family": {
+     "n": 23,
+     "median": 225000,
+     "p25": 155000,
+     "p75": 288500
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 3,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
   "0820000": {
    "name": "Denver city",
    "county_fips": "08031",
@@ -3024,6 +3153,38 @@
      "median": 501750,
      "p25": 480125,
      "p75": 849250
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0829845": {
+   "name": "Gerrard CDP",
+   "county_fips": "08105",
+   "window": {
+    "start": "2023-03-28",
+    "end": "2025-03-28"
+   },
+   "summary": {
+    "all": {
+     "n": 30,
+     "median": 258000,
+     "p25": 133062,
+     "p75": 363500
+    },
+    "single_family": {
+     "n": 30,
+     "median": 258000,
+     "p25": 133062,
+     "p75": 363500
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
     },
     "other": {
      "n": 0,
@@ -4124,6 +4285,38 @@
     }
    }
   },
+  "0851635": {
+   "name": "Monte Vista city",
+   "county_fips": "08105",
+   "window": {
+    "start": "2023-03-28",
+    "end": "2025-03-28"
+   },
+   "summary": {
+    "all": {
+     "n": 98,
+     "median": 183000,
+     "p25": 120350,
+     "p75": 257500
+    },
+    "single_family": {
+     "n": 91,
+     "median": 180000,
+     "p25": 120000,
+     "p75": 247500
+    },
+    "condo_townhome": {
+     "n": 1,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 6,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
   "0852075": {
    "name": "Morrison town",
    "county_fips": "08059",
@@ -4920,6 +5113,38 @@
     },
     "other": {
      "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0872395": {
+   "name": "South Fork town",
+   "county_fips": "08105",
+   "window": {
+    "start": "2023-03-28",
+    "end": "2025-03-28"
+   },
+   "summary": {
+    "all": {
+     "n": 56,
+     "median": 370000,
+     "p25": 248000,
+     "p75": 582500
+    },
+    "single_family": {
+     "n": 52,
+     "median": 370000,
+     "p25": 238750,
+     "p75": 541250
+    },
+    "condo_townhome": {
+     "n": 2,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 2,
      "median": null,
      "why": "fewer than 20 sales"
     }

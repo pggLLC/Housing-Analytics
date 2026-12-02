@@ -209,14 +209,18 @@ def state_pages(where, fields, geometry=True):
             yield f
 
 
-RECENT = "(saleDate LIKE '%2024%' OR saleDate LIKE '%2025%' OR saleDate LIKE '%2026%')"
+def years_since(first):
+    """A saleDate filter for every year from `first` to this year (the layer's dates are text in mixed formats)."""
+    return '(' + ' OR '.join("saleDate LIKE '%%%d%%'" % y for y in range(first, dt.date.today().year + 1)) + ')'
 
 
 def state_reader(county, classify, recent_only=True):
-    def read():
+    """With recent_only, asks the layer for sales from two years before this one; build_county asks again from an
+    earlier year when a county's window starts before that (Codex, PR #3150: Rio Grande's window began in 2023)."""
+    def read(since=None):
         where = "countyName='%s' AND salePrice IS NOT NULL AND salePrice <> '' AND salePrice <> '0'" % county
         if recent_only:
-            where += ' AND ' + RECENT
+            where += ' AND ' + years_since(since or dt.date.today().year - 2)
         for f in state_pages(where, 'parcel_id,landUseCde,landUseDsc,saleDate,salePrice'):
             a = f['attributes']
             t = classify(str(a.get('landUseCde') or '').strip().upper(), str(a.get('landUseDsc') or '').strip().upper())
@@ -225,6 +229,7 @@ def state_reader(county, classify, recent_only=True):
             c = ring_centre(f.get('geometry'))
             yield dict(key=a.get('parcel_id'), price=num(a.get('salePrice')), date=iso(a.get('saleDate')), type=t,
                        deed_restricted=None, x=c and c[0], y=c and c[1])
+    read.recent = recent_only
     return read
 
 
@@ -426,19 +431,28 @@ def summarise(sales, deed_flag):
 
 def build_county(slug, places, names, home, shares):
     c = COUNTIES[slug]
-    raw = [s for s in c['read']() if s.get('key') and s.get('date') and s.get('price')]
-    # One row per parcel and sale (some services repeat a parcel for each co-owner).
-    seen, rows = set(), []
-    for s in raw:
-        k = (s['key'], s['date'])
-        if k not in seen:
-            seen.add(k)
-            rows.append(s)
-    # A sale dated after today is a keying error in the county's record; it must not set the window.
     today = dt.date.today().isoformat()
+
+    def fetch(**kw):
+        raw = [s for s in c['read'](**kw) if s.get('key') and s.get('date') and s.get('price')]
+        # One row per parcel and sale (some services repeat a parcel for each co-owner).
+        seen, out = set(), []
+        for s in raw:
+            k = (s['key'], s['date'])
+            if k not in seen:
+                seen.add(k)
+                out.append(s)
+        return out
+
+    rows = fetch()
+    # A sale dated after today is a keying error in the county's record; it must not set the window.
+    latest = max(s['date'] for s in rows if s['date'] <= today)
+    first_asked = dt.date.today().year - 2
+    if getattr(c['read'], 'recent', False) and int(months_before(latest, WINDOW_MONTHS)[:4]) < first_asked:
+        rows = fetch(since=int(months_before(latest, WINDOW_MONTHS)[:4]))
+        latest = max(s['date'] for s in rows if s['date'] <= today)
     future = sum(1 for s in rows if s['date'] > today)
     rows = [s for s in rows if s['date'] <= today]
-    latest = max(s['date'] for s in rows)
     start = months_before(latest, WINDOW_MONTHS)
     rows = [s for s in rows if start < s['date'] <= latest and s['price'] >= MIN_PRICE]
     bulk = {}
