@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-02T15:20:13.211Z",
+    "generated_at": "2026-12-02T15:32:09.009Z",
     "root": "data/",
     "file_count": 2011,
-    "total_size_bytes": 247939565,
+    "total_size_bytes": 247948403,
     "kinds": {
       "json": 1962,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-02T15:20:10.134Z",
+      "mtime": "2026-12-02T15:32:05.264Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -37305,8 +37305,8 @@
     {
       "path": "manifest.json",
       "kind": "json",
-      "size_bytes": 255369,
-      "mtime": "2026-12-02T05:09:51.904Z",
+      "size_bytes": 255490,
+      "mtime": "2026-12-02T15:31:14.201Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39410,8 +39410,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16272,
-      "mtime": "2026-12-02T15:20:11.723Z",
+      "size_bytes": 16273,
+      "mtime": "2026-12-02T15:32:06.860Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39435,7 +39435,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-02T15:20:11.363Z",
+      "mtime": "2026-12-02T15:32:06.490Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -42106,8 +42106,8 @@
     {
       "path": "policy/leading-signals.json",
       "kind": "json",
-      "size_bytes": 217903,
-      "mtime": "2026-12-02T02:56:08.522Z",
+      "size_bytes": 220329,
+      "mtime": "2026-12-02T15:31:14.465Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -42168,8 +42168,8 @@
     {
       "path": "policy/local-commitment.json",
       "kind": "json",
-      "size_bytes": 65588,
-      "mtime": "2026-10-29T14:08:01.111Z",
+      "size_bytes": 68702,
+      "mtime": "2026-12-02T15:31:14.465Z",
       "shape": "object",
       "keys": [
         "generated_by",
@@ -42190,12 +42190,12 @@
       ]
     },
     {
-      "path": "policy/local-commitment/dola-approved-hna-2026-10-22.csv",
+      "path": "policy/local-commitment/dola-approved-hna-2026-12-02.csv",
       "kind": "csv",
-      "size_bytes": 4647,
-      "mtime": "2026-10-23T01:35:41.243Z",
+      "size_bytes": 5944,
+      "mtime": "2026-12-02T15:31:14.465Z",
       "shape": "csv",
-      "row_count": 28,
+      "row_count": 36,
       "columns": [
         "\"Note: the provided documents are owned by the respective subject jurisdictions and DOLA cannot attest to their accessibility. If you are unable to access any portion of these documents",
         "please contact us at 719-318-5267",
@@ -42586,8 +42586,8 @@
     {
       "path": "policy/state-housing-laws.json",
       "kind": "json",
-      "size_bytes": 199674,
-      "mtime": "2026-10-29T08:36:09.659Z",
+      "size_bytes": 201553,
+      "mtime": "2026-12-02T15:31:14.467Z",
       "shape": "object",
       "keys": [
         "meta",
