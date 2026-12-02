@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "93a065b13061a0a95e6a9b6c13c389035407a0a0",
+  "commit": "d83d0343ff511d9474643c1fad314c1259607bb1",
   "dirty": false
  },
  "files": {
@@ -50,7 +50,7 @@
   "hub/cra-map.js": "1bceffc44ed208ba35160c35fb8c6f51e30a42df4a935d85bd0d96a14ae9b5ab",
   "hub/data-hub.js": "e9f40365cb62e091384fd65bf033ee257dad10c86ba57310217baf9e6e603e1f",
   "hub/data-map.js": "387fbf5e5d6d6995d74c8a4bc63b39f39f5e6a8a00271ea15eff3ff4b6ed3dff",
-  "hub/data-more.js": "0a5c2e7223686f21134c8bfa5962d355b09dccd41fd8c4a92de61f625b5d62bd",
+  "hub/data-more.js": "3ab6085e4a94d536167a3f5d23d0eb8a0a04c34f4dcf97f2a91406a59389d19e",
   "hub/data-pages.css": "169f41c5c2ccd772ee812606eae6a73ea97059392794156d13f24304351e19be",
   "hub/deal-extras.js": "5cb25e3b7d9d15d6f63b2ac5101fb617e14c4af16c63fee0eb67a5e8459af54a",
   "hub/deal-file.js": "0d379b7557508e1c914846e83c5f6b2b1e7786780674a800205674c7a80c5696",
@@ -178,7 +178,7 @@
   "js/transit-zone.js": "e625afb1746b576a159cb5167cf2432c627635e6dcd88205c990190b549282b6",
   "js/data-quality-check.js": "1922da9fa9e90c2422409cc9e902bc3b68b9cb7c939ddfc720bf78d632595578",
   "js/agency-funding-model.js": "84b49273471bfe302f485841b6f58e0df07ad497586f0858b6b8d85f05319796",
-  "js/rent-vs-buy-breakeven.js": "32a8c7d1e91038a15655e0848f993b009488295ecfded2d293c01c1b04b049d3",
+  "js/rent-vs-buy-breakeven.js": "a5ad6a0c63c0725d34cfbfdc4c12e2105aa7d214ad2740a1b2a621c590ea99fc",
   "js/components/funding-context-card.js": "42b6fd7d5d6579d6e36f0da67819df1971bd97afc56184e5d673a80470063103",
   "js/projections/cohort-component-model.js": "3b91421b1b318eeb40962c12d215b86110cdf4a37b498bbd1683bc00e09f13f9",
   "js/projections/scenario-presets.js": "7aeb4427212c3ab4cf53fbe059558036d9e23a58bb670be74c81427b0a10148e",
