@@ -82,7 +82,7 @@
     "test:workflow-outcome-monitor": "node test/workflow-outcome-monitor.test.js",
     "test:pma-homes-aware-share": "node test/pma-homes-aware-share.test.js",
     "test:flood-zones-coverage": "node test/flood-zones-coverage.test.js",
-    "test:acs-tract-year-built": "node --test test/acs-tract-year-built.test.js",
+    "test:acs-tract-year-built": "node --test test/acs-tract-year-built.test.js && python3 scripts/hna/build_displacement_baseline.py --check",
     "test:ci-bot-commits": "node test/ci-verifies-bot-commits.test.js",
     "test:bot-pr-dispatches-ci": "node test/bot-pr-dispatches-ci-checks.test.js",
     "test:public-config-no-secrets": "node test/public-config-no-secrets.test.js",
