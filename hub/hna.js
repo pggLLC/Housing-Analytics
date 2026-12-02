@@ -30,7 +30,7 @@
 
   // What each chapter answers, in one line, shown above its figures.
   var ASKS = {
-    overview: 'The headline figures, and where the gap is widest.',
+    overview: 'Where the gap is, and what closes it.',
     people: 'Who the households are, what they earn, and who commutes in to work.',
     housing: 'How many homes there are, what kind, and how many sit empty.',
     afford: 'Which households cannot find a home they can afford, and how far short they fall.',
@@ -1960,8 +1960,11 @@
         // The digest's shortfall is never below 0: where homes priced for the group outnumber its renter households it
         // reads 0 (scripts/hna/build_ranking_index.py clamps a surplus), so the card names a shortfall, not a signed
         // difference, and says what 0 means (functionality audit F4, 19 Nov 2026).
+        // paul, 1 Dec ("build both"): where the top block tells HUD's story with the Census count beside it, these two
+        // Census cards would repeat it, so they are left out; places without that story keep them.
+        (hudStoryBand() ? '' :
         mc('Homes short for renters at or below 30% AMI', 'ami_gap_30pct', num, 'Renter households minus homes priced for them, or 0 when those homes outnumber them. Some of those homes are rented by higher-income households, so 0 does not mean no need. AMI is area median income, set by HUD for the county.') +
-        mc('Homes short for renters at or below 60% AMI', 'ami_gap_60pct', num, 'Renter households minus homes priced for them, or 0 when those homes outnumber them. Never lower than the 30% count: homes priced for 31–60% AMI cost too much for the poorest renters. 0 does not mean no need: a home priced for them may be rented by someone else.') +
+        mc('Homes short for renters at or below 60% AMI', 'ami_gap_60pct', num, 'Renter households minus homes priced for them, or 0 when those homes outnumber them. Never lower than the 30% count: homes priced for 31–60% AMI cost too much for the poorest renters. 0 does not mean no need: a home priced for them may be rented by someone else.')) +
         mc('Renters paying over 30% of income', 'pct_cost_burdened', function (x) { return pct(x); }) +
         // Batch 2 (paul 15 Nov): the owner side, so the glance is not renters only.
         mc('Owners paying over 30% of income', 'pct_owner_burdened_30plus', function (x) { return pct(x); }) +
@@ -2458,6 +2461,11 @@
       var rec = isCounty ? (aa.counties || {})[geoid] : (aa.places || {})[geoid];
       return rec && rec.tiers ? { tiers: rec.tiers, byRent: rec.homes_by_rent || null, vintage: (aa.meta && aa.meta.vintage) || '' } : null;
     }
+    // The HUD story band the top block tells (Pl.ladder's 'story'), or null: where it is set, the top block carries
+    // both counts, so the Overview finding and the glance cards do not repeat the Census shortfall.
+    function hudStoryBand() {
+      return place && Pl.ladder && !isCounty ? Pl.ladder(place, hudRecord(), 'story') || null : null;
+    }
     // HUD's homes short at a band as the place page shows it: homes_short_nested where the file has it (never-falls),
     // never below the band's own count, and missing when the band's own count is missing.
     function hudNested(x) {
@@ -2570,6 +2578,16 @@
     }
     var finding = {
       overview: function () {
+        // With the HUD story up top (both counts side by side), the finding says what closes the gap, not the counts again.
+        var hs = hudStoryBand();
+        if (hs) {
+          var cbh = v('pct_cost_burdened'), cbLine = cbh != null ? ' ' + pct(cbh) + ' of renters pay more than 30% of income for housing.' : '';
+          if (!(hs.short > 0)) return 'HUD counts no shortfall of rental homes renters can get up to ' + hs.band + '% AMI.' + cbLine;
+          return 'Closing the gap takes homes that renters at or below ' + hs.band + '% AMI can get and higher earners cannot take: rentals with rents and incomes held to that level. ' +
+            (+hs.band <= 30 ? 'At 30% AMI rents that needs deep subsidy, such as project-based vouchers on top of tax credits.'
+              : +hs.band <= 50 ? 'Tax credit rentals with some homes held at 30 to 50% AMI can reach them, if a site and the funding work; test one in the Deal Calculator.'
+              : 'Tax credit rentals at 60% AMI and below can reach them, if a site and the funding work; test one in the Deal Calculator.') + cbLine;
+        }
         // Lead with where the gap is widest and what kind of homes meet it. The need rank stays in the scorecard.
         var bs = place && place.bands ? place.bands.filter(function (x) { return x.shortfall != null; }) : [];
         if (!bs.length) return null;
@@ -2754,7 +2772,7 @@
     }) +
       // The summary is a prose page: no step bar (reorg rule), the chapters one tab away.
       lifted.strip + (tab === 'summary' ? '' : stepPath(false, null, geoid)) + nav + (FREE_TABS[tab] || locked(tab) || !Shell.memberTag ? '' : '<p class="member-tag-row">' + Shell.memberTag() + '</p>') + '<h2 class="tab-title">' + esc(current.title) + '</h2>' + focusTables(lifted.body) +
-        (tab === 'summary' ? '<details class="place-about"><summary>About these figures: data strength, ranges and labels</summary>' + tools + '</details>' : '') + downloads(geoid, entry) + (tab === 'overview' ? shareCard(entry, place, county, locator(geoid, entry.label, fips, county, shared.data.counties)) : '') + nextStep(geoid, tab, entry) +
+        (tab === 'summary' ? '<details class="place-about"><summary>About these figures: data strength, ranges and labels</summary>' + tools + '</details>' : '') + downloads(geoid, entry) + (tab === 'overview' ? shareCard(entry, place, county, locator(geoid, entry.label, fips, county, shared.data.counties), shareHud(geoid)) : '') + nextStep(geoid, tab, entry) +
       (global.LabStrength ? global.LabStrength.footnote() : '') +
       '<p class="note">Census figures are survey estimates with margins of error, which are wide for small places. Each figure names its agency, dataset and year. ' +
       (locked(tab) ? '' : '<a href="' + esc(current.live ? Pl.LIVE + current.live + '?geoid=' + geoid : entry.href) + '">Open this chapter’s full page</a>.') + '</p>';
@@ -2777,7 +2795,12 @@
   // Share card for one place (Gemini round 7, q25; big visual pass 11-06): the 1200 x 630 picture a shared link
   // would carry, filled from the figures this page already shows: homes per 100 and homes short at or below
   // 30% AMI (the ladder) and HUD's area median income, with the locator map. Nothing new is computed.
-  function shareCard(entry, place, county, loc) {
+  // HUD's affordable-and-available record for a place, in the shape Pl.ladder reads, for the share card.
+  function shareHud(geoid) {
+    var sd = Pl.data().data, aa = sd && sd.aa, rec = aa && String(geoid).length !== 5 ? (aa.places || {})[geoid] : null;
+    return rec && rec.tiers ? { tiers: rec.tiers, byRent: rec.homes_by_rent || null, vintage: (aa.meta && aa.meta.vintage) || '' } : null;
+  }
+  function shareCard(entry, place, county, loc, hud) {
     var b = place && (place.bands || []).filter(function (x) { return String(x.band) === '30' && x.households > 0 && x.homes != null; })[0];
     var ami = place && place.rec && place.rec.ami_4person;
     if (!b) return '';
@@ -2785,8 +2808,12 @@
     var name = entry.label.replace(/ \((city|town)\)$/, '');
     var F = [[String(per), 'homes for every 100 renter households at or below 30% AMI', 'Census ACS 2020\u20132024'],
       [short > 0 ? num(short) : '0', short > 0 ? 'more of those renter households than rentals priced for them' : 'as many rentals priced for those renters as households', 'Census ACS 2020\u20132024']];
+    // paul, 1 Dec ("build both"): with HUD's story on the page, the card carries it, not the Census count.
+    var st = hud && Pl.ladder ? Pl.ladder(place, hud, 'story') : null, hv = 'HUD CHAS ' + String((hud && hud.vintage) || '2018-2022').replace('-', '\u2013');
+    if (st && st.short > 0) F = [[num(st.short), 'renter households at or below ' + st.band + '% AMI who can\u2019t get a home they can afford', hv],
+      [num(st.others) + ' of ' + num(st.priced), 'rentals priced for them that higher earners rent', hv]];
     if (ami) F.push([money(ami), 'income the rent bands are set from, family of four (twice HUD\u2019s 50% limit)', 'HUD FY2026 income limits']);
-    var alt = (global.LabTpl && global.LabTpl.alt || function (f) { return f; })(name + ': ' + per + ' homes per 100 renter households at or below 30% AMI', 'Census ACS');
+    var alt = (global.LabTpl && global.LabTpl.alt || function (f) { return f; })(st && st.short > 0 ? name + ': about ' + num(st.short) + ' renter households at or below ' + st.band + '% AMI can\u2019t get a home they can afford' : name + ': ' + per + ' homes per 100 renter households at or below 30% AMI', st && st.short > 0 ? hv : 'Census ACS');
     // Folded (simplicity check, paul 1 Dec 2026): most visitors never need the preview; it opens on tap and prints.
     var Tf = global.LabTpl, card = '<p class="note">The picture a shared link to this page would carry, drawn at 1200 \u00d7 630.</p>' +
       '<figure class="pc-card" data-no-source="each figure names its source on the card" role="img" aria-label="' + esc(alt) + '"><div class="pc-text"><p class="pc-brand">COHO Analytics</p>' +
