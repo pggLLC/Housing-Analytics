@@ -997,6 +997,7 @@ async function exportAll(c) {
     const row = (label, dola, owner, renter) => ({ label, dola, owner, renter, total: owner + renter });
     const t = (rs) => ({ rows: rs, owner: rs.reduce((a, r) => a + r.owner, 0), renter: rs.reduce((a, r) => a + r.renter, 0), total: rs.reduce((a, r) => a + r.total, 0), parts: {} });
     const cu = t([row('≤30% AMI', 'Extremely low income', 10, 20), row('31–50% AMI', 'Very low income', 5, 7)]);
+    cu.parts = { rentVacNow: 0.021, ownVacNow: null, forRent: 33, forSale: 12 };
     const ku = t([row('≤30% AMI', 'Extremely low income', 30, 40), row('31–50% AMI', 'Very low income', 6, 8)]);
     window.__HNA_summaryEdition = true;
     window.__HNA_summaryBasics = { status: 'Needs an assessment by 31 December 2026.', years: '2024–2034', catchUp: cu, keepUp: ku,
@@ -1006,7 +1007,7 @@ async function exportAll(c) {
       const r = await exportAll(CASES[1]);
       const pdfText = r.pdf.join(' ');
       for (const want of ['Table 1', 'Table 2 · Next 10 years, 2024-2034', 'Table 3', 'Table 4', 'About 126 homes', 'Total 30', 'Jobs paying $15,000 a year or less', '812',
-        'SB24-174 check', 'Not built yet', 'Commitment Met', 'About 9 (11.2% of people in households have a disability)']) {
+        'SB24-174 check', 'Not built yet', 'Rental vacancy now, without seasonal homes (target 5%)', '2.1%', 'Unavailable: not published for this place', 'Commitment Met', 'About 9 (11.2% of people in households have a disability)']) {
         assert(pdfText.includes(want), 'the summary PDF lacks ' + want);
       }
       const ks = sheets['SB24-174 basics'].rows.map((x) => (x.k || '') + ' ' + (x.v || '')).join(' | ');

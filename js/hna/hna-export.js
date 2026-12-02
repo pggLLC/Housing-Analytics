@@ -1878,7 +1878,14 @@
     var cu = b.catchUp, ku = b.keepUp, ac = b.accessible;
     var thin = b.tooSmall ? 'Fewer than 250 households: DOLA\u2019s tables are built for the county.' : 'The files for this place are too thin to build this table.';
     out.push({ title: 'Homes needed, DOLA\u2019s way (Tables 1 to 4)', note: (cu && ku ? 'About ' + _fmtN(cu.total + ku.total) + ' homes by the end of ' + String(b.years).slice(-4) + ': ' + _fmtN(cu.total) + ' to ease today\u2019s shortage and ' + _fmtN(ku.total) + ' to keep up with growth.' : thin) + (b.status ? ' ' + b.status : ''), rows: [] });
-    out.push({ title: 'Table 1 · Existing shortage (catch-up)', note: cu ? 'One home per two crowded homes, plus homes to bring rental vacancy to 5% and owner vacancy to 2% (ACS DP04, B25004).' : thin, rows: both(cu) });
+    // The measured vacancy rates beside the 5% and 2% targets (Codex P2 on #3144): the stock section points here.
+    var pct = function (x) { return x == null || !Number.isFinite(Number(x)) ? UNAVAILABLE + ': not published for this place' : (Number(x) * 100).toFixed(1) + '%'; };
+    var vac = cu && cu.parts ? [
+      { label: 'Rental vacancy now, without seasonal homes (target 5%)', value: pct(cu.parts.rentVacNow) },
+      { label: 'Owner vacancy now, without seasonal homes (target 2%)', value: pct(cu.parts.ownVacNow) },
+      { label: 'Homes for rent, vacant', value: _fmtN(cu.parts.forRent) },
+      { label: 'Homes for sale only, vacant', value: _fmtN(cu.parts.forSale) }] : [];
+    out.push({ title: 'Table 1 · Existing shortage (catch-up)', note: cu ? 'One home per two crowded homes, plus homes to bring rental vacancy to 5% and owner vacancy to 2% (ACS DP04, B25004).' : thin, rows: both(cu).concat(vac) });
     out.push({ title: 'Table 2 · Next 10 years, ' + b.years + ' (keep-up)', note: ku ? (ku.parts && ku.parts.decline ? 'The forecast falls by about ' + _fmtN(ku.parts.decline) + ' homes, so no homes are counted for growth.' : 'State Demography Office household forecast with a 5% rental and 2% owner vacancy allowance.') : thin, rows: both(ku) });
     out.push({ title: 'Table 3 · Total, existing plus next 10 years', note: cu && ku ? 'A local assessment shows its own study area (DOLA guide p. 49).' : thin,
       rows: cu && ku ? cu.rows.map(function (r, i) { return { label: r.label, value: _fmtN(r.total + ku.rows[i].total) }; }).concat([{ label: 'All homes', value: _fmtN(cu.total + ku.total) }]) : [] });
