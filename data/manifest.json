@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T15:32:12.084031Z",
+  "generated": "2026-12-02T16:37:34.507601Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9564,7 +9564,7 @@
     "data/policy/co-developer-funding-guide.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 442788
+      "bytes": 442786
     },
     "data/policy/colorado-deal-rules.json": {
       "featureCount": 0,
@@ -9804,7 +9804,7 @@
     "data/policy/soft-funding-status.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 47897
+      "bytes": 47949
     },
     "data/policy/state-housing-laws.json": {
       "featureCount": 0,

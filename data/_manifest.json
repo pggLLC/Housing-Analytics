@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-02T15:32:09.009Z",
+    "generated_at": "2026-12-02T16:37:31.705Z",
     "root": "data/",
     "file_count": 2011,
-    "total_size_bytes": 247948403,
+    "total_size_bytes": 247948453,
     "kinds": {
       "json": 1962,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-02T15:32:05.264Z",
+      "mtime": "2026-12-02T16:37:28.724Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -39411,7 +39411,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16273,
-      "mtime": "2026-12-02T15:32:06.860Z",
+      "mtime": "2026-12-02T16:37:30.247Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39435,7 +39435,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-02T15:32:06.490Z",
+      "mtime": "2026-12-02T16:37:29.901Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -41415,8 +41415,8 @@
     {
       "path": "policy/co-developer-funding-guide.json",
       "kind": "json",
-      "size_bytes": 442788,
-      "mtime": "2026-12-02T02:03:20.538Z",
+      "size_bytes": 442786,
+      "mtime": "2026-12-02T16:35:57.451Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -42569,8 +42569,8 @@
     {
       "path": "policy/soft-funding-status.json",
       "kind": "json",
-      "size_bytes": 47897,
-      "mtime": "2026-11-30T18:40:28.588Z",
+      "size_bytes": 47949,
+      "mtime": "2026-12-02T16:35:57.459Z",
       "shape": "object",
       "keys": [
         "lastUpdated",
