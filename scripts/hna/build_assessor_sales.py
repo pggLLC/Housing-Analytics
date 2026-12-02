@@ -210,12 +210,32 @@ def state_reader(county, classify, recent_only=True):
 
 def dpt_codes(code, desc):
     """Colorado Division of Property Taxation abstract codes: 12xx are residential improvements."""
-    code = code.split(',')[-1]
-    if code == '1212':
+    codes = [c.strip() for c in code.split(',')]
+    if '1212' in codes:
         return 'single_family'
-    if code == '1230':
+    if '1230' in codes:
         return 'condo_townhome'
-    if code in ('1215', '1220', '1225', '1235'):
+    if any(c in ('1215', '1220', '1225', '1235') for c in codes):
+        return 'other'
+    return None
+
+
+NOT_HOMES = ('VACANT', 'LAND', 'COMMON', 'COMMERCIAL', 'INDUSTRIAL', 'AGRIC', 'EXEMPT', 'APARTMENT', 'OFFICE',
+             'RETAIL', 'WAREHOUSE', 'SPECIAL', 'MERCHAND', 'POLITICAL', 'R&D', 'HOTEL', 'LODG')
+
+
+def by_desc(code, desc):
+    """Counties that describe each parcel in words (Arapahoe, Broomfield, Denver, Jefferson, Weld, Elbert,
+    Montezuma). A plain "Residential" is a home of unstated type; those counties list vacant land apart."""
+    if any(w in desc for w in NOT_HOMES) and 'FARM/RANCH RESIDENCE' not in desc:
+        return None
+    if any(w in desc for w in ('CONDO', 'TOWNH', 'ROWHOUSE', 'ATTACHED')):
+        return 'condo_townhome'
+    if 'SINGLE' in desc or desc.startswith('SFR') or 'FARM/RANCH RESIDENCE' in desc:
+        return 'single_family'
+    if any(w in desc for w in ('DUPLEX', 'TRIPLEX', 'MANUFACTURED', 'MOBILE')):
+        return 'other'
+    if desc == 'RESIDENTIAL':
         return 'other'
     return None
 
@@ -276,6 +296,21 @@ def gunnison():
         yield s
 
 
+def locate(county, field, keys):
+    """Centre points from the state layer for the given account or parcel numbers in one county."""
+    out, keys = {}, sorted(set(k for k in keys if k))
+    for i in range(0, len(keys), 150):
+        chunk = keys[i:i + 150]
+        where = "countyName='%s' AND %s IN (%s)" % (county, field, ','.join("'%s'" % k.replace("'", '') for k in chunk))
+        d = getjson(STATE_LAYER + '/query', dict(where=where, outFields=field, returnGeometry='true', outSR=4326,
+                                                 maxAllowableOffset=0.0005, geometryPrecision=5, f='json'))
+        for f in d.get('features') or []:
+            k, c = str(f['attributes'].get(field) or '').strip(), ring_centre(f.get('geometry'))
+            if k and c and k not in out:
+                out[k] = c
+    return out
+
+
 COUNTIES = {
     'pitkin': dict(fips='08097', name='Pitkin', read=pitkin, deed_flag=True,
                    source='Pitkin County Assessor parcel records (county map service), last recorded sale per parcel',
@@ -301,7 +336,24 @@ COUNTIES = {
     'san-juan': dict(fips='08111', name='San Juan', read=state_reader('San Juan', san_juan), deed_flag=False,
                      source='State of Colorado public parcel layer, as San Juan County reports it', url=STATE_PAGE,
                      note='Deed-restricted homes are not marked.'),
+    'mesa': dict(fips='08077', name='Mesa', read=state_reader('Mesa', dpt_codes), deed_flag=False,
+                 source='State of Colorado public parcel layer, as Mesa County reports it', url=STATE_PAGE,
+                 note='Deed-restricted homes are not marked.'),
+    'rio-grande': dict(fips='08105', name='Rio Grande', read=state_reader('Rio Grande', dpt_codes), deed_flag=False,
+                       source='State of Colorado public parcel layer, as Rio Grande County reports it', url=STATE_PAGE,
+                       note='Deed-restricted homes are not marked.'),
 }
+for _slug, _name, _fips, _recent, _note in (
+        ('arapahoe', 'Arapahoe', '08005', True, ''),
+        ('broomfield', 'Broomfield', '08014', True, ''),
+        ('denver', 'Denver', '08031', True, ''),
+        ('jefferson', 'Jefferson', '08059', True, ''),
+        ('weld', 'Weld', '08123', True, 'The county records homes only as "Residential", so sales are not split by type. '),
+        ('elbert', 'Elbert', '08039', True, 'The county records homes only as "Residential", so sales are not split by type. '),
+        ('montezuma', 'Montezuma', '08083', False, 'The county records homes only as "Residential", so sales are not split by type. ')):
+    COUNTIES[_slug] = dict(fips=_fips, name=_name, read=state_reader(_name, by_desc, recent_only=_recent), deed_flag=False,
+                           source='State of Colorado public parcel layer, as %s County reports it' % _name, url=STATE_PAGE,
+                           note=_note + 'Deed-restricted homes are not marked.')
 
 # Counties checked and not usable yet, with the reason (so the page can say so).
 NOT_YET = {
@@ -313,6 +365,10 @@ NOT_YET = {
     'San Miguel': 'San Miguel County sends no sale prices to the state layer and has no public sales file found yet.',
     'Grand': 'Grand County sends no sale prices to the state layer and has no public sales file found yet.',
     'Chaffee': 'Chaffee County sends no sale prices to the state layer and has no public sales file found yet.',
+    'Adams': 'The state layer marks Adams parcels only as "Residential", which does not separate homes from residential lots.',
+    'Rio Blanco': 'The state layer has no sale dates for Rio Blanco County.',
+    'El Paso': 'El Paso posts three months of sales at a time; a 24-month window builds up from next year.',
+    'Boulder': 'Boulder County\'s posted sales list is complete for July 2022 to June 2024 only; later months hold a small share of sales.',
 }
 
 
@@ -355,6 +411,10 @@ def build_county(slug, places, names):
         if k not in seen:
             seen.add(k)
             rows.append(s)
+    # A sale dated after today is a keying error in the county's record; it must not set the window.
+    today = dt.date.today().isoformat()
+    future = sum(1 for s in rows if s['date'] > today)
+    rows = [s for s in rows if s['date'] <= today]
     latest = max(s['date'] for s in rows)
     start = months_before(latest, WINDOW_MONTHS)
     rows = [s for s in rows if start < s['date'] <= latest and s['price'] >= MIN_PRICE]
@@ -363,6 +423,16 @@ def build_county(slug, places, names):
         bulk[(s['date'], s['price'])] = bulk.get((s['date'], s['price']), 0) + 1
     dropped_bulk = sum(1 for s in rows if bulk[(s['date'], s['price'])] > 1)
     rows = [s for s in rows if bulk[(s['date'], s['price'])] == 1]
+    # Each year of the window should hold a like number of sales. Where one year holds under half the other's, the
+    # county's records are not complete for the window (Boulder's posted list, 2 Dec 2026), and the county is not built.
+    mid = months_before(latest, WINDOW_MONTHS // 2)
+    halves = [sum(1 for s in rows if s['date'] <= mid), sum(1 for s in rows if s['date'] > mid)]
+    if min(halves) < 0.5 * max(halves):
+        mon = lambda d: dt.date.fromisoformat(d).strftime('%B %Y')
+        why = ('%s County\'s records hold %d sales from %s to %s and %d from %s to %s, so they are not complete for the '
+               'whole window.' % (c['name'], halves[0], mon(start), mon(mid), halves[1], mon(mid), mon(latest)))
+        print('%s: not built. %s' % (c['name'], why), file=sys.stderr)
+        return None, why
     by_place = {}
     unplaced = 0
     for s in rows:
@@ -371,7 +441,7 @@ def build_county(slug, places, names):
             unplaced += 1
         by_place.setdefault(g or 'unincorporated', []).append(s)
     county = dict(name=c['name'] + ' County', source=c['source'], source_url=c['url'], note=c['note'],
-                  window=dict(start=start, end=latest), sales=len(rows), bulk_sales_dropped=dropped_bulk,
+                  window=dict(start=start, end=latest), sales=len(rows), sales_each_year=halves, bulk_sales_dropped=dropped_bulk, future_dated_dropped=future,
                   sales_without_location=unplaced, summary=summarise(rows, c['deed_flag']),
                   condos_undercounted=bool(c.get('condos_short')))
     places_out = {}
@@ -396,13 +466,28 @@ def main():
     old = json.load(open(OUT)) if os.path.exists(OUT) else {}
     counties = dict(old.get('counties') or {})
     out_places = dict(old.get('places') or {})
+    # Reasons a county is not built: the fixed list, plus any county an earlier run found incomplete.
+    not_yet = {k: v for k, v in ((old.get('meta') or {}).get('not_yet') or {}).items()
+               if k not in {COUNTIES[s]['name'] for s in slugs}}
+    not_yet.update(NOT_YET)
     for slug in slugs:
         fips = COUNTIES[slug]['fips']
         county, ps = build_county(slug, places, names)
-        counties[fips] = county
         for g in [g for g, p in out_places.items() if p.get('county_fips') == fips]:
             del out_places[g]
+        if county is None:
+            counties.pop(fips, None)
+            not_yet[COUNTIES[slug]['name']] = ps
+            continue
+        counties[fips] = county
+        not_yet.pop(COUNTIES[slug]['name'], None)
         out_places.update(ps)
+    # Drop a county no longer in the builder (Boulder, 2 Dec 2026).
+    known = {c['fips'] for c in COUNTIES.values()}
+    for fips in [f for f in counties if f not in known]:
+        del counties[fips]
+        for g in [g for g, p in out_places.items() if p.get('county_fips') == fips]:
+            del out_places[g]
     doc = dict(
         meta=dict(
             built=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
@@ -414,7 +499,7 @@ def main():
                    'Towns are assigned by the parcel centre inside the Census place boundary.'],
             builder='scripts/hna/build_assessor_sales.py',
             min_sales_for_median=MIN_N,
-            not_yet=NOT_YET),
+            not_yet=dict(sorted(not_yet.items()))),
         counties=dict(sorted(counties.items())),
         places=dict(sorted(out_places.items())))
     with open(OUT, 'w') as f:

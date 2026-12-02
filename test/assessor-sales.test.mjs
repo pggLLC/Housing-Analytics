@@ -40,6 +40,9 @@ for (const [fips, c] of counties) {
   assert.ok(c.source && /^https:\/\//.test(c.source_url), `${c.name}: source and link`);
   assert.ok(ISO.test(c.window.start) && ISO.test(c.window.end) && c.window.start < c.window.end, `${c.name}: dated window`);
   assert.ok(c.window.end <= new Date().toISOString().slice(0, 10), `${c.name}: no sale after today`);
+  // Each year of the window holds a like number of sales, or the county's records are not complete for it.
+  assert.ok(Array.isArray(c.sales_each_year) && c.sales_each_year.length === 2, `${c.name}: sales in each year of the window`);
+  assert.ok(Math.min(...c.sales_each_year) >= 0.5 * Math.max(...c.sales_each_year), `${c.name}: one year holds under half the other's sales`);
   checkSummary(c.name, c.summary);
   if (c.unincorporated) checkSummary(c.name + ' unincorporated', c.unincorporated);
 }
