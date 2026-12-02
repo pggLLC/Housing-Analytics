@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T01:43:09.580056Z",
+  "generated": "2026-12-02T02:04:25.381238Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9559,7 +9559,7 @@
     "data/policy/co-developer-funding-guide.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 441865
+      "bytes": 442788
     },
     "data/policy/colorado-deal-rules.json": {
       "featureCount": 0,

@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-02T01:42:16.365Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-02T02:03:39.096Z. Do not edit by hand.
 
 ---
 
@@ -1980,7 +1980,7 @@
 | `data/policy/chfa-awards-historical.json` | 10.7 KB | ✅ | — |
 | `data/policy/chfa-common-app-tables.json` | 14.1 KB | ✅ | — |
 | `data/policy/chfa-watchlist.json` | 9.5 KB | ✅ | — |
-| `data/policy/co-developer-funding-guide.json` | 431.5 KB | ✅ | — |
+| `data/policy/co-developer-funding-guide.json` | 432.4 KB | ✅ | — |
 | `data/policy/colorado-deal-rules.json` | 2.5 KB | ✅ | — |
 | `data/policy/county-ownership.json` | 8.0 KB | ✅ | — |
 | `data/policy/county-parcel-sources.json` | 22.5 KB | ✅ | — |
@@ -2323,7 +2323,7 @@
 | `test/freshness-gates-run-first.test.mjs` | 7.3 KB |
 | `test/freshness-guard-dirty-tree.test.js` | 12.5 KB |
 | `test/funding-context-card.test.js` | 14.1 KB |
-| `test/funding-eligibility-claims.test.js` | 12.2 KB |
+| `test/funding-eligibility-claims.test.js` | 13.6 KB |
 | `test/funding-fit.test.js` | 12.5 KB |
 | `test/funding-links-land-on-funding.test.js` | 2.0 KB |
 | `test/funding-rounds-clock.test.js` | 4.6 KB |
@@ -2861,7 +2861,7 @@
 | `tests/test_fmr_extractor.py` | 3.4 KB |
 | `tests/test_fmr_parsing.py` | 8.9 KB |
 | `tests/test_funding_awards_parser.py` | 9.4 KB |
-| `tests/test_funding_watch.py` | 63.4 KB |
+| `tests/test_funding_watch.py` | 72.6 KB |
 | `tests/test_governance_stress.py` | 30.7 KB |
 | `tests/test_gtfs_transit_carry_forward.py` | 11.2 KB |
 | `tests/test_gtfs_transit_fallback.py` | 2.7 KB |
@@ -2931,7 +2931,7 @@
 | `.github/workflows/cache-hud-gis-data.yml` | 16.5 KB |
 | `.github/workflows/car-data-update.yml` | 5.5 KB |
 | `.github/workflows/chart-audit.yml` | 2.9 KB |
-| `.github/workflows/chfa-qap-watch.yml` | 25.0 KB |
+| `.github/workflows/chfa-qap-watch.yml` | 27.0 KB |
 | `.github/workflows/ci-checks.yml` | 24.1 KB |
 | `.github/workflows/cleanup-stale-branches.yml` | 3.8 KB |
 | `.github/workflows/codeql.yml` | 1.3 KB |
