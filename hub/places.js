@@ -495,7 +495,10 @@
       '<li><strong>Household size.</strong> HUD sets each household\u2019s income limit by its size. The Census count uses the four-person limit for every renter, so it puts more one- and two-person households in the lowest bands.</li>' +
       '<li><strong>Years.</strong> HUD\u2019s counts cover ' + esc(String(hud.vintage || '2018-2022').replace('-', '\u2013')) + '; the Census count covers 2020\u20132024.</li>' +
       '</ul><p class="note">Census price-only shortfall: renter households minus homes priced for them, at or below each band, never falling as the band widens. Each band\u2019s detail is under Show the numbers.</p></div>' : '';
-    return { st: st, head: head, story: story, body: '<p class="lw-story">' + esc(story) + '</p>' + bars + how + table + census };
+    // One answer, one next step (paul 2 Dec 2026, "build 1 to 3"): the story band, its bars and how we know stay open;
+    // every band and the Census count beside HUD's fold under one summary, so the first screen holds one answer.
+    var more = '<details class="lw-bands"><summary>Every income band' + (hasCensus ? ', with the Census count beside HUD\u2019s' : '') + '</summary>' + table + census + '</details>';
+    return { st: st, head: head, story: story, body: '<p class="lw-story">' + esc(story) + '</p>' + bars + how + more };
   }
 
   function useHref(entry) {
