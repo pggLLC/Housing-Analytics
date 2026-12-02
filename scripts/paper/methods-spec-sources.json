@@ -9,7 +9,7 @@
     },
     {
       "section": "m-apportion",
-      "title": "Apportionment: tract to place",
+      "title": "Town figures: HUD place file, tract split as fallback",
       "sources": [
         {
           "file": "scripts/hna/build_place_chas.py",
