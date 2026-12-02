@@ -420,9 +420,27 @@
     pdf: 'This PDF carries the summary figures and the charts it shows. Not in this PDF: '
       + 'the income distribution, age of stock, bedroom mix, projection, labor market and wage charts, '
       + NOT_IN_ANY + '. Open the page for those.',
-    xlsx: 'This workbook carries the summary figures and a sheet for each chart that had loaded on the page. '
-      + 'Not in this workbook: ' + NOT_IN_ANY + '. Open the page for those.'
+    // A chart inside one of the NOT_IN_ANY sections (Prop 123, housing type, renter need by bedroom) still gets
+    // its sheet; the section's tables and text do not (release check, 2 Dec 2026).
+    xlsx: 'This workbook carries the summary figures and a sheet for each chart that had loaded on the page, '
+      + 'including the charts in the sections below. Not in this workbook: the tables and text of '
+      + NOT_IN_ANY + '. Open the page for those.'
   };
+
+  /* The free summary (paul, 2 Dec 2026, "Trim the free files"). On the public
+   * site the place page's chapters are for members, so the PDF and workbook
+   * the place page builds for a visitor carry only what its free Overview
+   * shows: the snapshot figures and homes short by income, with their
+   * sources. The place page (hub/hna.js) sets window.__HNA_summaryEdition on
+   * this page, in its hidden frame, before it asks for a file. The member
+   * site and this page's own buttons leave it unset and get the whole file.
+   * The summary never falls back to the screenshot PDF or the CSV, which
+   * would carry the chapters. */
+  function _summaryEdition() { return window.__HNA_summaryEdition === true; }
+  var SUMMARY_SNAPSHOT_SKIP = { baselineUnits: true };  // housing stock: the What housing exists chapter
+  var SUMMARY_NOT_IN = 'This is the free summary of the assessment: the snapshot figures and homes short by income, '
+    + 'as the place page\u2019s Overview shows them. The chapters (who lives here, what housing exists, what households '
+    + 'can afford, where it\u2019s heading, what to do, and the state check), their charts and the full workbook are for members.';
 
   /* Where a figure was measured, in words a reader can act on. The raw codes
    * ('county_proportional', 'county_value_used_directly') stay in the JSON
@@ -1391,16 +1409,19 @@
   // The Sources and About metadata every table download on the site carries
   // (js/components/table-export.js), read from the source inventory. Null
   // when the page has not loaded that component.
-  function _describeReport(d) {
+  // The sources behind the summary's own figures (the snapshot cards and the AMI gap); the rest belong to the chapters.
+  var SUMMARY_SOURCES = { 'hna-county-profiles': true, 'hna-ranking-index': true, 'hud-chas-co': true, 'co-ami-gap-county': true,
+    'hud-income-limits': true, 'home-value-cascade': true };
+  function _describeReport(d, free) {
     var TX = window.TableExport;
     var reports = window.TableExportRegistry && window.TableExportRegistry.reports;
     var entry = reports && reports['hna-report'];
     if (!TX || typeof TX.describe !== 'function' || !entry) return null;
     var geo = d.geography || {};
     return TX.describe({
-      title: _viewTitle(entry.title),
-      description: entry.description,
-      sources: entry.sources,
+      title: _viewTitle(free ? entry.title + ': summary' : entry.title),
+      description: free ? 'The free summary for the selected geography: the snapshot figures and homes short by income, as the place page\u2019s Overview shows them.' : entry.description,
+      sources: free ? entry.sources.filter(function (id) { return SUMMARY_SOURCES[id]; }) : entry.sources,
       notes: entry.notes,
       selection: [
         ['Geography', typeof geo === 'string' ? geo : geo.label],
@@ -1600,8 +1621,10 @@
      ───────────────────────────────────────────────────────────────── */
   async function exportStructuredPdf(filename) {
     const pdfBtn  = document.getElementById('btnPdf');
+    var free = _summaryEdition();
     if (!window.jspdf) {
-      // No jsPDF available — fall back to screenshot path
+      // No jsPDF available — fall back to screenshot path (never for the summary: the screenshot is the whole page)
+      if (free) { _showExportToast('The PDF builder did not load, so the summary was not made. Try again.', 'warn'); return; }
       return exportPdf(filename);
     }
     try {
@@ -1923,7 +1946,7 @@
       pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(22);
       pdf.setTextColor.apply(pdf, COLOR_INK);
-      pdf.text(_viewTitle('Housing Needs Assessment'), MARGIN, y);
+      pdf.text(_viewTitle(free ? 'Housing Needs Assessment: summary' : 'Housing Needs Assessment'), MARGIN, y);
       y += 30;
       pdf.setFont('helvetica', 'normal');
       pdf.setFontSize(15);
@@ -1941,7 +1964,10 @@
       for (const m of meta) { pdf.text(m, MARGIN, y); y += 13; }
       y += 14;
       if (data.narrativeParts && data.narrativeParts.length) {
-        drawSummaryParagraphs(data.narrativeParts);
+        // The page's note points to the homes-needed estimate "elsewhere in this report"; the summary does not carry it.
+        drawSummaryParagraphs(free ? data.narrativeParts.map(function (q) {
+          return Object.assign({}, q, { body: String(q.body || '').replace('elsewhere in this report', 'in the full assessment, for members,') });
+        }) : data.narrativeParts);
       } else if (data.narrative) {
         drawNarrative(data.narrative);
       }
@@ -1950,11 +1976,14 @@
       drawSectionHeader('1. Demographic snapshot', 'Population, household size, and average earner profile drawn from the ' + (data.vintages.acs || 'ACS') + ' profile.');
       // Same rows, labels and values as the workbook's Summary sheet.
       drawStatGrid(_snapshotRows(data).filter(function (r) {
-        return r.key !== 'rentBurden30Plus' && r.key !== 'baselineUnits';  // shown in section 5
+        // Section 5 shows these two; the summary has no section 5, so it keeps rent burden (its Overview shows it).
+        return free ? !SUMMARY_SNAPSHOT_SKIP[r.key] : r.key !== 'rentBurden30Plus' && r.key !== 'baselineUnits';
       }).map(function (r) {
         return { label: _pdfPlain(r.label), value: _pdfPlain(r.display), sub: r.reason ? _pdfPlain(r.reason) : r.sub };
       }));
 
+      // The chapters' sections (2 to 5, the need reconciliation, 7 to 9) are for members; the summary goes on to the AMI gap.
+      if (!free) {
       // ── 2. Household composition + occupation ──
       drawSectionHeader('2. Household composition, occupation & labor force', 'Breakdown of household types, top-line occupation mix, and the retiree-vs-working-age share of residents not in the labor force.');
       drawStatGrid([
@@ -2029,8 +2058,10 @@
         if (recon.households) drawNarrative(_pdfPlain(recon.households.text));
       }
 
+      }
+
       // ── 6. Affordability + AMI gap ──
-      drawSectionHeader('6. AMI gap & affordability', 'Estimated supply gap by AMI tier — the canonical entry point for sizing affordable-housing demand.');
+      drawSectionHeader((free ? '2' : '6') + '. AMI gap & affordability', 'Estimated supply gap by AMI tier — the canonical entry point for sizing affordable-housing demand.');
       // A real 0 prints as 0; an absent gap prints Unavailable, never blank.
       const gapRows = _amiGapRows(data, { noRaw: true });
       drawTableSimple(gapRows.map(function (r) {
@@ -2044,6 +2075,7 @@
       if (data.amiGap.note) drawNarrative(_pdfPlain(data.amiGap.note));
       if (data.amiGap.raw || (data.amiGap.hudShortRaw && ['30', '50', '80'].some(function (t) { return _numOrNull(data.amiGap.hudShortRaw[t]) !== null; }))) drawNarrative(_pdfPlain('Census homes short never read lower than the count at a lower income, as on the page. HUD\u2019s count follows the same rule. The workbook and CSV also list each band\u2019s raw HUD and Census counts before that rule.'));
 
+      if (!free) {
       // ── 7. Employment + commute ──
       drawSectionHeader('7. Employment & commute pattern', 'Inbound commuters (LEHD) and the local-jobs-to-resident-workers ratio.');
       drawTableSimple([
@@ -2074,24 +2106,26 @@
         else if (r.key === 'designation') drawNarrative(_pdfPlain(r.display));
         else if (r.disclosure) drawNarrative(_pdfPlain(r.label + ': ' + r.disclosure));
       });
+      }
 
       // ── Methodology + sources ──
+      // The summary lists the sources of its own figures: LEHD, DOLA, FMR and the ranking belong to the chapters.
       drawSectionHeader('Methodology & sources', '');
       drawTableSimple([
         { label: 'ACS profile',     value: data.vintages.acs },
         { label: 'HUD CHAS',        value: data.vintages.chas },
-        { label: 'LEHD workplace',  value: data.vintages.lehd },
-        { label: 'DOLA SYA',        value: data.vintages.dola },
-        { label: 'HUD FMR',         value: data.vintages.fmr },
-        { label: 'Ranking index built', value: data.vintages.rankingIndex },
+        { label: 'LEHD workplace',  value: data.vintages.lehd, chapter: true },
+        { label: 'DOLA SYA',        value: data.vintages.dola, chapter: true },
+        { label: 'HUD FMR',         value: data.vintages.fmr, chapter: true },
+        { label: 'Ranking index built', value: data.vintages.rankingIndex, chapter: true },
         { label: 'Exported at',     value: data.exportedAt },
         { label: 'Generated by',    value: data.generatedBy },
-      ]);
+      ].filter(function (r) { return !(free && r.chapter); }));
       pdf.setFont('helvetica', 'italic');
       pdf.setFontSize(8);
       pdf.setTextColor.apply(pdf, COLOR_MUTED);
       if (data.notInThisFile) {
-        const notIn = pdf.splitTextToSize(_pdfPlain(NOT_IN_FILE.pdf), CONTENT_W);
+        const notIn = pdf.splitTextToSize(_pdfPlain(free ? SUMMARY_NOT_IN : NOT_IN_FILE.pdf), CONTENT_W);
         newPageIfNeeded((notIn.length * 10) + 6);
         pdf.text(notIn, MARGIN, y);
         y += (notIn.length * 10) + 6;
@@ -2106,6 +2140,7 @@
       _showExportToast('PDF downloaded ✓');
     } catch (e) {
       console.warn('[HNA] Structured PDF export failed; falling back to screenshot path', e);
+      if (free) { _showExportToast('The summary PDF could not be made. Try again.', 'warn'); return; }
       _showExportToast('Falling back to screenshot PDF…', 'warn');
       return exportPdf(filename);
     } finally {
@@ -2279,8 +2314,11 @@
     var d       = reportData || buildReportData();
     var outFile = filename   || _placeFilename(d, 'xlsx');
     var btn     = document.getElementById('btnExcel');
+    var free    = _summaryEdition();
     try {
       if (btn) btn.disabled = true;
+      // Never the CSV for the summary: the CSV carries the chapters' figures.
+      if (!window.ExcelJS && free) { _showExportToast('The workbook builder did not load, so the summary was not made. Try again.', 'warn'); return; }
       if (!window.ExcelJS) {
         _showExportToast('ExcelJS not loaded — falling back to CSV', 'warn');
         exportCsv(d, outFile.replace(/\.xlsx$/, '.csv'));
@@ -2289,7 +2327,7 @@
       _showExportToast('Generating Excel workbook…', 'info');
 
       var wb = new ExcelJS.Workbook();
-      wb.creator = 'COHO Analytics — ' + _viewTitle('Housing Needs Assessment');
+      wb.creator = 'COHO Analytics — ' + _viewTitle(free ? 'Housing Needs Assessment: summary' : 'Housing Needs Assessment');
       wb.created = new Date();
 
       // ── Summary sheet ──
@@ -2311,6 +2349,7 @@
       // A row the page left blank reads Unavailable with the reason; it is
       // never dropped, so a missing field cannot vanish unnoticed.
       _snapshotRows(d).forEach(function (r) {
+        if (free && SUMMARY_SNAPSHOT_SKIP[r.key]) return;
         summary.addRow({ k: r.label, v: r.display, n: r.reason || r.sub });
       });
 
@@ -2323,6 +2362,8 @@
         summary.addRow({ k: r.label, v: r.value === null ? UNAVAILABLE : r.value, n: r.reason || note });
       });
 
+      // The summary stops here: tax credit properties, the transit screen and the chapters' sources are for members.
+      if (!free) {
       // LIHTC properties, QCT and DDA, as the page's cards show them.
       summary.addRow({});
       _sectionRow(summary.addRow({ k: 'LIHTC properties & opportunity factors' }));
@@ -2350,12 +2391,18 @@
         ['HUD FMR',        vint.fmr],
         ['HUD Income Limits', vint.incomeLimits],
       ].forEach(function (r) { if (r[1]) summary.addRow({ k: r[0], v: r[1] }); });
+      } else {
+        summary.addRow({});
+        _sectionRow(summary.addRow({ k: 'Methodology & sources' }));
+        var fv = d.vintages || {};
+        [['ACS profile', fv.acs], ['HUD CHAS', fv.chas]].forEach(function (r) { if (r[1]) summary.addRow({ k: r[0], v: r[1] }); });
+      }
 
       _readableSheet(summary, { landscape: true });
 
       // ── How the need figures fit together (audit F4) ──
-      // Figures as numbers, not text, so they can be summed or charted.
-      var recon = _needReconciliation();
+      // Figures as numbers, not text, so they can be summed or charted. Projections: for members.
+      var recon = free ? null : _needReconciliation();
       var used = { Summary: true };
       if (recon) {
         var rs = wb.addWorksheet('Need reconciliation');
@@ -2385,7 +2432,7 @@
       }
 
       // ── One sheet per chart ──
-      var harvested = _harvestChartsForExcel();
+      var harvested = free ? [] : _harvestChartsForExcel();
       harvested.forEach(function (chart) {
         var base = _safeSheetName(chart.title || chart.id);
         var name = base, n = 2;
@@ -2425,8 +2472,20 @@
       // from the source inventory, so maintenance mode and last change are
       // the inventory's, not a sentence typed here.
       var chartNote = 'Each chart sheet holds the data behind one of the page\u2019s charts, as a table. The charts themselves are not drawn in this file: select a table and use Insert > Chart in Excel to draw one.';
-      var meta = await _describeReport(d);
-      if (meta) {
+      var meta = await _describeReport(d, free);
+      if (meta && free) {
+        // The summary: its own sources only, and what it is.
+        var addSmall = function (name, rows, widths) {
+          var sh = wb.addWorksheet(name);
+          rows.forEach(function (r) { sh.addRow(r); });
+          sh.getRow(1).font = { bold: true, color: { argb: 'FFFFFFFF' } };
+          sh.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF096E65' } };
+          widths.forEach(function (w, i) { sh.getColumn(i + 1).width = w; });
+          _readableSheet(sh, { filter: name === 'Sources', landscape: widths.length > 2 });
+        };
+        addSmall('Sources', meta.sources, [34, 30, 40, 40, 60, 24, 16, 14, 60]);
+        addSmall('About', meta.about.concat([['Not in this file', SUMMARY_NOT_IN]]), [26, 110]);
+      } else if (meta) {
         var addTable = function (name, rows, widths) {
           var sh = wb.addWorksheet(name);
           rows.forEach(function (r) { sh.addRow(r); });
@@ -2447,7 +2506,7 @@
         [
           'Generated by COHO Analytics — Housing Needs Assessment.',
           'Data vintages: ' + [vl.acs, vl.chas, vl.lehd, vl.dola, vl.fmr, vl.incomeLimits].filter(Boolean).join('; ') + '.',
-          chartNote,
+          free ? SUMMARY_NOT_IN : chartNote,
           'Source details, with how each is maintained, are on the site’s data sources page (dashboard-data-sources-ui.html).',
         ].forEach(function (line) { notes.addRow({ n: line }); });
         _readableSheet(notes);

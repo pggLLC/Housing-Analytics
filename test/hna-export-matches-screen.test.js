@@ -959,6 +959,36 @@ async function exportAll(c) {
     }
   });
 
+  // The free summary (paul, 2 Dec 2026, "Trim the free files"): on the public site the place page asks for the
+  // summary edition, which carries what its free Overview shows and none of the members' chapters.
+  await test('the free summary PDF and workbook carry the Overview only, and the full files are unchanged', async () => {
+    const full = await exportAll(CASES[1]);
+    const fullSheets = Object.keys(sheets);
+    window.__HNA_summaryEdition = true;
+    try {
+      warned.length = 0;
+      const free = await exportAll(CASES[1]);
+      assert(!warned.some((w) => /export failed/i.test(w)), 'a summary export failed: ' + warned.filter((w) => /export failed/i.test(w)).join(' | '));
+      const names = Object.keys(sheets);
+      assert.deepStrictEqual(names.filter((n) => !['Summary', 'Sources', 'About', 'Notes & sources'].includes(n)), [],
+        'the summary workbook has chapter sheets: ' + names.join(', '));
+      assert(fullSheets.length > names.length, 'fixture: the full workbook should have more sheets than the summary');
+      const keys = sheets.Summary.rows.map((r) => r.k || '');
+      assert(keys.some((k) => /Homes short/.test(k)), 'the summary workbook lost homes short by income');
+      assert(!keys.some((k) => /LIHTC|transit|LEHD|DOLA|Current housing units/i.test(k)), 'the summary workbook carries a chapter row: ' + keys.join(' | '));
+      const pdfText = free.pdf.join(' ');
+      assert(/AMI gap/.test(pdfText) && /Demographic snapshot/.test(pdfText), 'the summary PDF lost the snapshot or the AMI gap');
+      for (const gone of ['Household composition', 'Race & ethnicity', 'Educational attainment', 'Housing market & cost burden',
+        'How the need figures fit together', 'Employment & commute', 'LIHTC properties', 'transit zone', 'LEHD workplace', 'DOLA SYA']) {
+        assert(!pdfText.includes(gone), 'the summary PDF still carries ' + gone);
+      }
+      assert(/for members/.test(pdfText), 'the summary PDF does not say the chapters are for members');
+      assert(full.pdf.join(' ').includes('Household composition'), 'the full PDF lost its chapters');
+    } finally {
+      delete window.__HNA_summaryEdition;
+    }
+  });
+
   await test('a 0 AMI gap is exercised: Mesa\'s 60% AMI gap is 0 in the data', async () => {
     assert.strictEqual(rankOf('08077').metrics.ami_gap_60pct, 0, 'fixture changed: pick another zero-gap jurisdiction');
   });

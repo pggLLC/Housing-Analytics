@@ -2881,7 +2881,7 @@
       // What the two files hold, folded under one line (simplicity check, paul 1 Dec 2026).
       '<details class="hna-report-what"><summary>' + (same ? 'Each takes about 15 seconds to build. What is in each file' : 'Those two files are built on the older page for now. What is in each file') + '</summary>' +
       '<p class="note hna-report-note">' + (same
-        ? 'Each takes about 15 seconds to build. ' + REPORT_HOLDS
+        ? 'Each takes about 15 seconds to build. ' + (reportFree() ? REPORT_HOLDS_FREE : REPORT_HOLDS)
         : 'Those two files are built on the older page for now, which opens on the same place. ' + REPORT_HOLDS) + '</p></details>' +
       // Styled as .muted, not .note: an empty role="status" .note is how the lab marks a section still loading.
       '<p class="muted hna-report-status" role="status" aria-live="polite" data-hna-report-status="' + g + '"></p>' +
@@ -2894,7 +2894,7 @@
       '<a class="button-link secondary" href="#/places/compare?g=' + g + '&view=blend">Combine with other places →</a></div></section>';
   }
 
-  // The summary report and the workbook, from the HNA page's own builder (js/hna/hna-export.js, not changed).
+  // The summary report and the workbook, from the HNA page's own builder (js/hna/hna-export.js).
   // The HNA page for the place opens in a frame out of sight (?classic=1, so it is never forwarded here); once it
   // has loaded the place, and its LIHTC, QCT and DDA figures (they load after the page settles: the DDA line is
   // filled last), its own download is called. The builder checks again that the page shows the place before it
@@ -2902,8 +2902,15 @@
   var REPORT = { pdf: { fn: '__HNA_exportPdf', lib: 'jspdf', what: 'summary report' }, xlsx: { fn: '__HNA_exportExcel', lib: 'ExcelJS', what: 'Excel workbook' } };
   // What the two files hold, in the builder's own terms (js/hna/hna-export.js NOT_IN_ANY and NOT_IN_FILE; Codex P2 on
   // HA #2875): summary figures and charts, not the whole assessment. qa/place-extras.test.js holds this list to the builder's.
+  // The workbook does give a chart in those sections its sheet; their tables and text are what neither file holds
+  // (release check, 2 Dec 2026: the note said the workbook had no housing type, Prop 123 or bedroom sheets).
   var REPORT_HOLDS = 'Both carry the summary figures and charts: the workbook gives each chart on the page a sheet, and the PDF leaves out the income distribution, age of stock, bedroom mix, projection, labor market and wage charts. ' +
-    'Neither holds the maps, HUD and CHFA rent and income limit tables, rent triangulation, second homes and short-term rentals, special needs housing, Proposition 123 compliance, PMA delineation, renter need by bedroom count, affordable ownership need, housing type feasibility, Colorado market conditions or the housing action plan checklist: read those on this page.';
+    'Neither holds the tables and text of the maps, HUD and CHFA rent and income limit tables, rent triangulation, second homes and short-term rentals, special needs housing, Proposition 123 compliance, PMA delineation, renter need by bedroom count, affordable ownership need, housing type feasibility, Colorado market conditions or the housing action plan checklist: read those on this page.';
+  // On the public site the chapters are for members (paul, 2 Dec 2026, "Trim the free files"), so the two files are
+  // the free summary: the builder is told so (__HNA_summaryEdition) and carries only what the Overview shows.
+  var REPORT_HOLDS_FREE = 'Both are the free summary: the snapshot figures and homes short by income, with their sources, as the Overview shows them. ' +
+    'The chapters, their charts and the full workbook are for members.';
+  function reportFree() { return !!(Shell.memberOnly && Shell.memberOnly()); }
   var reportFrame = null, reportBusy = false;
   // auto=1 makes the HNA page open this place even when the browser has another place saved (js/hna/hna-controller.js
   // gives a saved place priority over geoid otherwise; Codex P1 on HA #2875).
@@ -2970,6 +2977,8 @@
       // The file is only written for the place on this page: if the assessment opened any other place, nothing is saved.
       var shown = w.HNAState.state.current;
       if (!shown || String(shown.geoid) !== String(g)) { reportStatus(g, 'The ' + spec.what + ' could not be built: the assessment opened ' + ((shown && shown.label) || 'another place') + ', not ' + label + '. Nothing was saved.'); return; }
+      // Set on every call, so the frame never keeps an earlier answer.
+      w.__HNA_summaryEdition = reportFree();
       await w[spec.fn]();
       var toast = w.document.getElementById('hna-export-toast');
       var said = toast ? String(toast.textContent || '').trim() : '';
