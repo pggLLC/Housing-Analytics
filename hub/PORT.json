@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "ba6b73a67fa69d494facbba6254a21e7690ba086",
+  "commit": "3fe9f664b7711386017ceb7dc0c52165db277be5",
   "dirty": false
  },
  "files": {
@@ -76,7 +76,7 @@
   "hub/guide-extract.js": "22335384ffed1ea86750f0680f541118e480a385ab5024218c1ddf90d3eb8cb9",
   "hub/guide.js": "66d21eb2df5167d07e782ec0769f305644ba3751765f19b100828fa9fd153222",
   "hub/hna-dola.js": "fbd5032131872fdd0b9ba6bd5b3015ee19dd6756abdd48caaa7143048f64cdc7",
-  "hub/hna.js": "54b7f5c458146beb84fb5902734b8613a3d9e6c1966d26a9759cddbef5bfee1f",
+  "hub/hna.js": "ec6f1119b7656b7b736c58e9b264fefb30dca6c64f4827c2bd217a1d51ac27d2",
   "hub/home.css": "95390929038ed3f235c38435b574b5825e1fd1949dd8c5ddebce899a755a0bda",
   "hub/home.js": "9dbc755c690b2f93956aded8f01ad25dee6d27ff7ca9dd554869eb431f4eb3d2",
   "hub/homes.js": "048cc62e0cfd9789252368d9aecf8e951c96500f207d94bb41f54dc7e6684d2b",
@@ -169,7 +169,7 @@
   "js/local-incentives-data.js": "f1ad486017680b9af8781485def973e6f3294634c0ae96542c7e0a27cebc55a5",
   "js/components/land-value-tool.js": "7b09e07196dee1ca12ac289b071d3d45e8e527d7f3df93223868bbec865c926f",
   "js/land-comps.js": "f44d06e4a206699667d7ae316db1a65dbffe75a8364b2316c5a91bab55afad4f",
-  "js/data-source-inventory.js": "4023cb4103334d34fbf5a019bb1bc17dfa8ebe181cd5c2a07925cd5901c34f28",
+  "js/data-source-inventory.js": "230bbaa70cf5c4ad1159ac785f5df06cbaf9bea441ba5d6664ee59e1d71c34c6",
   "js/provenance-label.js": "3ff209e63e783bef704042871c665727bcd9f49bec3e5c84a5f1a3118e589b05",
   "js/hna/hna-ownership-need.js": "bad400beeafdb35254a8cd6a648bad5f0bb40a5e3a0e59e691f3c3737f32f865",
   "js/hna/ownership-resale.js": "cc92b329b502d004c28449772649f21d39aa673efdfb4378ca8e9c0b7e5b2f93",
