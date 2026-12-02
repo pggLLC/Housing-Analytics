@@ -146,7 +146,7 @@ def main():
         cols[law['id']] = hits[0]
     counties, places = load_geoids()
     hna = read_json(os.path.join(ROOT, 'data', 'policy', 'local-commitment.json'))
-    dola_src = dict(hna['sources']['dola'], rechecked='2026-10-29')
+    dola_src = dict(hna['sources']['dola'], rechecked='2026-12-02')
 
     out, missing = {}, []
     for r in body:

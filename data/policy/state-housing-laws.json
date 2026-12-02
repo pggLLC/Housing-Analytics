@@ -6,14 +6,14 @@
    "https://dlg.colorado.gov/housing-plans",
    "https://dlg.colorado.gov/transit-oriented-communities"
   ],
-  "fetched": "2026-10-29",
-  "review_by": "2026-11-28",
+  "fetched": "2026-12-02",
+  "review_by": "2027-01-02",
   "hna_approved_source": {
-   "label": "DOLA SB24-174 approved housing needs assessments (copy of 2026-10-22)",
+   "label": "DOLA SB24-174 approved housing needs assessments (copy of 2026-12-02)",
    "url": "https://dlg.colorado.gov/housing-plans",
    "sheet": "https://docs.google.com/spreadsheets/d/1ea3SU0IQSw6CYARg-YblGj9Iy2y8LUefT-NCCoWtzR4",
-   "as_of": "2026-10-22",
-   "rechecked": "2026-10-29"
+   "as_of": "2026-12-02",
+   "rechecked": "2026-12-02"
   },
   "note": "Which state housing and land use laws apply to each county and municipality, in DOLA's own words. CDPs are unincorporated and follow their county. COHO doesn't decide whether a jurisdiction complies; DOLA does. Built by scripts/policy/build_state_housing_laws.py.",
   "jurisdiction_count": 335
@@ -609,7 +609,13 @@
     "hb25-1273": "Exempt",
     "sb25-002": "Required"
    },
-   "hna_approved": []
+   "hna_approved": [
+    {
+     "date": "2026-10-07",
+     "title": "Roaring Fork Valley and Colorado River Valley Regional Housing Needs Assessment",
+     "url": "https://aspen.gov/1815/Regional-Housing-Needs-Assessment"
+    }
+   ]
   },
   "08037": {
    "name": "Eagle County",
@@ -672,7 +678,13 @@
     "hb25-1273": "Exempt",
     "sb25-002": "Required"
    },
-   "hna_approved": []
+   "hna_approved": [
+    {
+     "date": "2026-10-07",
+     "title": "Ault 2026 Housing Needs Assessment",
+     "url": "https://www.aultcolorado.gov/planningandzoning"
+    }
+   ]
   },
   "0804000": {
    "name": "Aurora",
@@ -1565,7 +1577,13 @@
     "hb25-1273": "Exempt",
     "sb25-002": "Required"
    },
-   "hna_approved": []
+   "hna_approved": [
+    {
+     "date": "2026-10-07",
+     "title": "Roaring Fork Valley and Colorado River Valley Regional Housing Needs Assessment",
+     "url": "https://aspen.gov/1815/Regional-Housing-Needs-Assessment"
+    }
+   ]
   },
   "08099": {
    "name": "Prowers County",
@@ -1633,7 +1651,13 @@
     "hb25-1273": "Exempt",
     "sb25-002": "Required"
    },
-   "hna_approved": []
+   "hna_approved": [
+    {
+     "date": "2026-10-07",
+     "title": "Rio Blanco County Housing Needs Assessment 2026",
+     "url": "https://www.rbc.us/departments/community_development/planning.php"
+    }
+   ]
   },
   "08105": {
    "name": "Rio Grande County",
@@ -1985,7 +2009,13 @@
     "hb25-1273": "Exempt",
     "sb25-002": "Required"
    },
-   "hna_approved": []
+   "hna_approved": [
+    {
+     "date": "2026-11-04",
+     "title": "Town of Cedaredge Housing Needs Assessment 2026",
+     "url": "https://www.cedaredgecolorado.com/323/Planning-Documents"
+    }
+   ]
   },
   "0812815": {
    "name": "Centennial",
@@ -2439,7 +2469,13 @@
     "hb25-1273": "Exempt",
     "sb25-002": "Required"
    },
-   "hna_approved": []
+   "hna_approved": [
+    {
+     "date": "2026-09-08",
+     "title": "February 2026 City of Delta Housing Needs Assessment",
+     "url": "https://www.cityofdelta.net/AgendaCenter/ViewFile/Agenda/_06162026-118"
+    }
+   ]
   },
   "0820000": {
    "name": "Denver",
@@ -2870,7 +2906,13 @@
     "hb25-1273": "Exempt",
     "sb25-002": "Required"
    },
-   "hna_approved": []
+   "hna_approved": [
+    {
+     "date": "2026-07-23",
+     "title": "2026 Fort Lupton Housing Needs Assessment",
+     "url": "https://www.fortluptonco.gov/1324/Comprehensive-Plan-Updates"
+    }
+   ]
   },
   "0827810": {
    "name": "Fort Morgan",
@@ -5440,7 +5482,13 @@
     "hb25-1273": "Exempt",
     "sb25-002": "Required"
    },
-   "hna_approved": []
+   "hna_approved": [
+    {
+     "date": "2026-10-07",
+     "title": "Roaring Fork Valley and Colorado River Valley Regional Housing Needs Assessment",
+     "url": "https://aspen.gov/1815/Regional-Housing-Needs-Assessment"
+    }
+   ]
   },
   "0872395": {
    "name": "South Fork",
@@ -5508,7 +5556,13 @@
     "hb25-1273": "Exempt",
     "sb25-002": "Required"
    },
-   "hna_approved": []
+   "hna_approved": [
+    {
+     "date": "2026-10-07",
+     "title": "City of Steamboat Springs 2026 Housing Needs Assessment",
+     "url": "https://www.steamboatsprings.net/1535/Housing"
+    }
+   ]
   },
   "0873935": {
    "name": "Sterling",
@@ -5956,7 +6010,13 @@
     "hb25-1273": "Exempt",
     "sb25-002": "Required"
    },
-   "hna_approved": []
+   "hna_approved": [
+    {
+     "date": "2026-09-08",
+     "title": "2026 Town of Windsor Housing Needs Assessment",
+     "url": "https://windsorprojectconnect.com/housingactionplan"
+    }
+   ]
   },
   "0885705": {
    "name": "Winter Park",
