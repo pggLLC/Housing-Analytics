@@ -8852,7 +8852,9 @@
     getUtilityAllowanceMetadata: getUtilityAllowanceMetadata,
     getRentScheduleMetadata: getRentScheduleMetadata,
     setSharedRentSchedule: setSharedRentSchedule,
-    beginSharedScenario: function () { _hydratingSharedScenario = true; _permRateWritten = true; _manualBaseValues = null; _equityPriceWritten = _linkHasEquityPrice(); },
+    // A link that carries no perm rate (a For-sale deal file leaves rental inputs out, PC-2) takes today's rate like a
+    // fresh page, instead of the 6.50% field default (release check 2 Dec 2026). A link with a rate keeps it.
+    beginSharedScenario: function () { _hydratingSharedScenario = true; _permRateWritten = linkParams().has('rate'); _manualBaseValues = null; _equityPriceWritten = _linkHasEquityPrice(); },
     endSharedScenario: function () { restoreMarketOverrideDisplay(); _hydratingSharedScenario = false; recalculate(); },
     setSharedUtilityAllowance: setSharedUtilityAllowance,
     getAmiLimitsByBr: function () { return _amiLimitsByBr == null ? null : JSON.parse(JSON.stringify(_amiLimitsByBr)); },

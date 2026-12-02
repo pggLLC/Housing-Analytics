@@ -465,8 +465,10 @@
       var schedule = null;
       if (params.has('rentSchedule')) {
         try { schedule = JSON.parse(params.get('rentSchedule')) || {}; } catch (_) { schedule = {}; }
-      } else {
+      } else if (params.get('mode-rental') !== 'ownership') {
         // Legacy links carried a manual grid. Preserve it and the D2 allowance lookup.
+        // A For-sale deal file carries no rent schedule because it leaves rental inputs out (PC-2), not because it
+        // is a legacy grid: its rental side keeps the page's own mix, as on a fresh page (release check 2 Dec 2026).
         var preference = _getEl('dc-unit-mix-source');
         if (preference) preference.value = 'manual';
       }

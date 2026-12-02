@@ -65,8 +65,16 @@ function agreement(p, snapshot) {
         assert(!/\$0|\bNaN\b/.test(m.withYourNumbers.text));
       } else {
         assert.equal(m.withYourNumbers.text,direct.text);
+        if(m.key==='rent-vs-buy') {
+          // A year, not dollars: it must agree with the panel's own "Breakeven: Year N" (or more than 30 years).
+          const shown=p.d.getElementById('rvbResult').textContent.match(/Breakeven:\s*(?:Year (\d+)|>30 years)/);assert(shown,'rent vs buy result on screen');
+          assert.equal(m.withYourNumbers.result,shown[1]?Number(shown[1]):31,el.id+' breakeven agrees with screen');
+          assert(!/\bjs\/[\w-]+\.js\b/.test(String(m.currentSource||m.source)),'the report names no code file as the inputs: '+(m.currentSource||m.source));
+          totals.rentVsBuy=(totals.rentVsBuy||0)+1;
+        } else {
         const displayed=el.textContent.match(/-?\$[\d,]+/);assert(displayed,el.id+' displayed result');
         assert.equal(Math.round(m.withYourNumbers.result),Number(displayed[0].replace(/[$,]/g,'')),el.id+' result agrees with screen');
+        }
       }
     } else { assert.equal(m.withYourNumbers.result,null);assert(m.withYourNumbers.unavailableReason); }
     totals.methodology++;
