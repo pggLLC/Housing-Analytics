@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-02T00:52:09.217Z",
+    "generated_at": "2026-12-02T01:43:05.079Z",
     "root": "data/",
     "file_count": 2010,
-    "total_size_bytes": 246181579,
+    "total_size_bytes": 246181713,
     "kinds": {
       "json": 1961,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-02T00:52:05.313Z",
+      "mtime": "2026-12-02T01:42:59.552Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -37289,8 +37289,8 @@
     {
       "path": "manifest.json",
       "kind": "json",
-      "size_bytes": 255235,
-      "mtime": "2026-12-02T00:12:42.182Z",
+      "size_bytes": 255369,
+      "mtime": "2026-12-02T01:41:56.163Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39395,7 +39395,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16272,
-      "mtime": "2026-12-02T00:52:07.252Z",
+      "mtime": "2026-12-02T01:43:01.951Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39419,7 +39419,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-02T00:52:06.813Z",
+      "mtime": "2026-12-02T01:43:01.384Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
