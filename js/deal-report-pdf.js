@@ -462,6 +462,8 @@
       ['Cost per home', shown(o, 'costPerUnit')],
       ['Cost per square foot', shown(o, 'costPerGrossSf')],
       ['Buyer income target', pct(f.targetAmiPct, 0) + ' AMI' + (num(f.ami4Person) ? ' (100% AMI, family of four: ' + money(f.ami4Person) + ')' : '')],
+      ['Buyer income used', num(f.buyerIncome4Person) ? money(f.buyerIncome4Person) + ' a year, family of four (' +
+        (f.buyerIncomeSource === 'chfa-published-limit' ? 'CHFA published limit' : 'HUD median times the target') + ')' : '—'],
       ['Price that buyer can pay', shown(o, 'maxAffordablePrice')],
       ['Subsidy needed per home', shown(o, 'subsidyGapPerUnit')],
       ['Subsidy needed, all homes', shown(o, 'totalOwnershipGap')]

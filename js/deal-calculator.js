@@ -536,14 +536,24 @@
       (window.HNAOwnershipNeed && window.HNAOwnershipNeed.maxAffordablePrice);
     var target = +input.targetAmiPct;
     if (!isFinite(target) || target <= 0) target = 0.80;
-    var price = typeof maxAffordablePrice === 'function' && isFinite(+input.ami4Person) && +input.ami4Person > 0
-      ? maxAffordablePrice(+input.ami4Person, target, input.assumptions) : null;
+    // The buyer's income is CHFA's published four-person limit at the target (paul, 2 Dec 2026), not HUD's
+    // median times the target: HUD caps the 80% limit in high-income counties and floors it in low-income
+    // ones, and buyers qualify against the published table. Only when no published limit is available does
+    // the price fall back to the median times the target, and buyerIncomeSource says so.
+    var published = Number.isFinite(+input.buyerIncome4Person) && +input.buyerIncome4Person > 0 ? +input.buyerIncome4Person : null;
+    var median = Number.isFinite(+input.ami4Person) && +input.ami4Person > 0 ? +input.ami4Person : null;
+    // The price kernel takes (median, share); passing published / target makes its income exactly the published limit.
+    var incomeBase = published != null && median != null ? published / target : median;
+    var price = typeof maxAffordablePrice === 'function' && incomeBase != null
+      ? maxAffordablePrice(incomeBase, target, input.assumptions) : null;
     var resolved = Object.assign({}, input, {
       hasAffordablePriceHelper: typeof maxAffordablePrice === 'function',
       maxAffordableSalePrice: price,
+      buyerIncome4Person: median == null ? null : (published != null ? published : median * target),
+      buyerIncomeSource: median == null ? null : (published != null ? 'chfa-published-limit' : 'hud-median-times-target'),
       developerFundingPrograms: readDeveloperFundingPrograms(input.developerFundingPrograms),
       ownershipResale: computeOwnershipResale({ maxAffordableSalePrice: price,
-        ami4Person: +input.ami4Person, targetAmiPct: target }, input)
+        ami4Person: incomeBase == null ? NaN : incomeBase, targetAmiPct: target }, input)
     });
     delete resolved.maxAffordablePrice;
     return resolved;
@@ -769,6 +779,13 @@
     var row = counties.filter(function (c) { return c.fips === _countyFips; })[0];
     return row && row.regular_tiers ? row.regular_tiers : null;
   }
+  // CHFA's published four-person income limit at a for-sale target (80, 100, 110 or 120), or null.
+  function saleBuyerIncome(targetPct, countyTiers) {
+    var tiers = countyTiers !== undefined ? countyTiers : saleSizingCountyTiers();
+    var tier = tiers && tiers[String(Math.round(+targetPct))];
+    var v = tier && tier.income_limits ? +tier.income_limits['4p'] : NaN;
+    return Number.isFinite(v) && v > 0 ? v : null;
+  }
   function readSaleSizingInputs(doc) {
     doc = doc || document;
     function val(id) { var el = doc.getElementById(id); return el ? el.value : ''; }
@@ -897,6 +914,12 @@
     var note = result.rawGapPerUnit <= 0
       ? 'Screening result: no per-unit subsidy gap at this AMI under the shared HNA PITI assumptions.'
       : 'Formula (bridge): developer cost per unit minus the resident\'s max affordable sale price from the HNA ownership module. Public subsidy fills this gap.';
+    if (Number.isFinite(+result.buyerIncome4Person) && +result.buyerIncome4Person > 0) {
+      note += ' Buyer income: ' + fmt(result.buyerIncome4Person) + ' a year for a household of four, ' +
+        (result.buyerIncomeSource === 'chfa-published-limit'
+          ? 'CHFA\'s ' + ((_chfaRentTable && _chfaRentTable.meta && _chfaRentTable.meta.fiscal_year) || '') + ' ' + targetLabel + ' limit.'
+          : 'HUD\'s median times ' + targetLabel + ' (no published limit loaded).');
+    }
     setText('dc-own-note', note);
     renderDeveloperOwnershipFundingStack(result.developerFundingStack);
     renderOwnershipResaleScreen(result.ownershipResale);
@@ -4787,9 +4810,11 @@
     // Whether Market Analysis placed the site in a Transit Zone. Read from the last
     // result, not an input, so a saved or shared deal never carries a stale answer.
     fields['dc-tz-in-zone'] = transitZoneInZone(_tzLastResult);
+    var saleTargetPct = parseFloat(fields['dc-sale-target-ami']) || 80;
     var ownership = readOwnershipSources({
       ami4Person: getCurrentAmi4Person(),
-      targetAmiPct: (parseFloat(fields['dc-sale-target-ami']) || 80) / 100,
+      targetAmiPct: saleTargetPct / 100,
+      buyerIncome4Person: saleBuyerIncome(saleTargetPct),
       developerFundingPrograms: _developerOwnershipFunding, resaleConventions: _resaleConventions,
       resaleHoldingYears: parseFloat(fields['dc-own-resale-years']) || 5,
       // Blank stays unknown (null), not $0: owner equity then says what is missing (Codex launch audit B3).
@@ -8838,6 +8863,7 @@
     computeDscrStressScenarios: computeDscrStressScenarios,
     computeForSaleFeasibility:  computeForSaleFeasibility,
     computeSaleSizing:          computeSaleSizing,
+    saleBuyerIncome:            saleBuyerIncome,
     computeOwnershipResale:     computeOwnershipResale,
     setPermitsData:             setPermitsData,
     renderPermitContext:        renderPermitContext,
