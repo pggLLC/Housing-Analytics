@@ -57,8 +57,8 @@ for (const f of ['deal-market-analysis.html', 'market-analysis.html']) {
   const html = shortPage(f, read(f));
   const at = (s) => html.indexOf(s);
   ok(at('<div id="maStepBar" class="ma-step-bar"></div>') > -1 && at('id="maStepBar"') < at('<main'), `${f}: the seven-step bar's block, above <main>`);
-  const order = ['js/components/jurisdiction-url-context.js', 'hub/step-bar.js', 'js/components/ma-step-bar.js', 'JurisdictionUrlContext.resolve()'].map(at);
-  ok(order.every((n, i) => n > -1 && (i === 0 || n > order[i - 1])) && order[0] > at('id="maStepBar"'), `${f}: draws the bar with hub/step-bar.js and names the place: ${order.join(',')}`);
+  const order = ['hub/lab-config.js', 'js/components/jurisdiction-url-context.js', 'hub/step-bar.js', 'js/components/ma-step-bar.js', 'JurisdictionUrlContext.resolve()'].map(at);
+  ok(order.every((n, i) => n > -1 && (i === 0 || n > order[i - 1])) && order[0] > at('id="maStepBar"'), `${f}: draws the bar with hub/step-bar.js after hub/lab-config.js (its step links) and names the place: ${order.join(',')}`);
 }
 for (const f of ['for-sale-market-study.html', 'lihtc-opportunity-finder.html', ...HNA]) {
   ok(!shortPage(f, read(f)).includes('maStepBar'), `${f}: no Market Analysis step bar on a page that is not step 4`);

@@ -32,8 +32,8 @@ const CARRY = `<script>
 })();
 </script>`;
 
-// The seven-step bar on a short page that is a step: the full page's own files, then the place in the address looked
-// up in data/hna/geo-config.json, so the bar names the town ("Fruita"), not its code.
+// The seven-step bar on a short page that is a step: the full page's own files, after the chrome's, then the place in
+// the address looked up in data/hna/geo-config.json, so the bar names the town ("Fruita"), not its code.
 const STEP_SCRIPTS = `<script src="js/components/jurisdiction-url-context.js"></script>
 <script src="hub/step-bar.js"></script>
 <script src="js/components/ma-step-bar.js"></script>
@@ -181,7 +181,7 @@ ${t.step ? '  <div id="maStepBar" class="ma-step-bar"></div>\n' : ''}  <main id=
   <script src="js/contrast-guard.js"></script>
   <footer id="site-footer"></footer>
 ${CARRY}
-${t.step ? STEP_SCRIPTS : ''}</body>
+</body>
 </html>
 `;
 }
@@ -244,7 +244,11 @@ export function longPage(file, html) {
 }
 
 export function shortPage(file, html) {
-  if (TOOLS[file]) return inChrome(toolPage(file, TOOLS[file]), file);
+  if (TOOLS[file]) {
+    const html = inChrome(toolPage(file, TOOLS[file]), file);
+    // After the chrome's scripts: the bar links each step through hub/lab-config.js (LAB_PORT), as on the full page.
+    return TOOLS[file].step ? html.replace(/<\/body>(?![\s\S]*<\/body>)/, STEP_SCRIPTS + '</body>') : html;
+  }
   if (LONG[file]) return longPage(file, html);
   throw new Error(`member-short-pages: no short page for ${file}`);
 }
