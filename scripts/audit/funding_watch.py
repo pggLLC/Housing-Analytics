@@ -214,7 +214,8 @@ def drop_cosmetic(lines: dict) -> dict:
             'removed': [x for x in lines['removed'] if _norm(x) not in came]}
 
 
-def round_change(lines: dict, new_docs: list, removed_docs: list, full: dict | None = None) -> list[str]:
+def round_change(lines: dict, new_docs: list, removed_docs: list, full: dict | None = None,
+                 renamed_docs: list | None = None) -> list[str]:
     """The lines and document titles that make a change a round change: a changed line
     with a round-state word, a date and a word naming the money or the application (and
     not an office or holiday notice), or a round document added or removed."""
@@ -228,6 +229,10 @@ def round_change(lines: dict, new_docs: list, removed_docs: list, full: dict | N
     out = [x for x in lines['added'] if is_round(full.get(x, x))]
     out += [x for x in lines['removed'] if is_round(x)]
     out += [f"document: {d['title']}" for d in new_docs + removed_docs if ROUND_DOC_RE.search(d.get('title') or '')]
+    # A round document renamed at the same address ("2026 Application Guidelines" becoming
+    # "2027 ...") is the next round's document (Codex review of #3128).
+    out += [f"document renamed: {d['title']} (was {d.get('previous_title')})" for d in renamed_docs or []
+            if ROUND_DOC_RE.search(d.get('title') or '') or ROUND_DOC_RE.search(d.get('previous_title') or '')]
     return out
 
 
@@ -398,7 +403,7 @@ def check_page(target: dict, prev: dict, fetch: Fetcher, now: str) -> tuple[dict
     renamed_docs = [{'url': d['url'], 'title': d['title'], 'previous_title': prev_titles[d['url']]}
                     for d in docs if d['url'] in prev_titles and prev_titles[d['url']] != d['title']]
     changed = not baseline and bool(lines['added'] or lines['removed'] or new_docs or removed_docs or renamed_docs)
-    round_lines = round_change(lines, new_docs, removed_docs, full_lines) if changed else []
+    round_lines = round_change(lines, new_docs, removed_docs, full_lines, renamed_docs) if changed else []
     entry.update({
         'ok': True, 'http_status': status, 'title': title[:200], 'key_lines': kl,
         'key_lines_version': KEY_LINES_VERSION, 'documents': docs,

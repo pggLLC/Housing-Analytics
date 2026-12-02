@@ -1247,3 +1247,13 @@ def test_a_deadline_past_the_stored_cut_is_still_a_round_change():
     [ch] = r["changes"]["changed_pages"]
     assert "November 29" not in ch["key_lines"]["added"][0], "the stored line is cut before the date"
     assert ch["round_change"] is True
+
+
+def test_a_round_document_renamed_at_the_same_address_is_a_round_change():
+    """Codex review of #3128: an agency reuses the address for next year's guidelines."""
+    page = "<title>G</title>\n<p>Program page.</p><p><a href='/g/guidelines.pdf'>{} Application Guidelines</a></p>"
+    base = run(site(grant=page.format("2026")))
+    r = run(site(grant=page.format("2027")), previous=base, now="2026-11-20T05:34:00Z")
+    [ch] = r["changes"]["changed_pages"]
+    assert ch["round_change"] is True
+    assert ch["round_lines"] == ["document renamed: 2027 Application Guidelines (was 2026 Application Guidelines)"]
