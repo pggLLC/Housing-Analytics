@@ -1666,6 +1666,16 @@
         }),
         plugins: (chart.config.plugins || []).slice()
       });
+      // Series and slices hidden from the legend live in the chart's runtime state, not its config: carry them
+      // over so the picture shows what the page shows (Codex on #3146).
+      (copy.data.datasets || []).forEach(function (ds, i) {
+        if (typeof chart.isDatasetVisible === 'function' && !chart.isDatasetVisible(i)) copy.setDatasetVisibility(i, false);
+      });
+      if (typeof chart.getDataVisibility === 'function') {
+        (copy.data.labels || []).forEach(function (l, j) {
+          if (!chart.getDataVisibility(j) && copy.getDataVisibility(j)) copy.toggleDataVisibility(j);
+        });
+      }
       copy.update('none');
       if (c.width && c.height && _picPainted(c)) out = { dataUrl: c.toDataURL('image/png'), w: cssW, h: cssH };
     } catch (e) {
