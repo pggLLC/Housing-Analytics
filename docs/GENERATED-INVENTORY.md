@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-01T21:47:09.266Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-02T00:51:27.899Z. Do not edit by hand.
 
 ---
 
@@ -97,11 +97,11 @@
 
 ## Data Files (`data/**/*.json`)
 
-1960 JSON files found.
+1962 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 991.5 KB | ✅ | — |
+| `data/_manifest.json` | 992.1 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -121,14 +121,14 @@
 | `data/affordable-housing/property-aliases.json` | 1.3 KB | ✅ | — |
 | `data/affordable-housing/property-websites.json` | 31.2 KB | ✅ | — |
 | `data/affordable-housing/regrid-parcels-by-place.json` | 957 B | ✅ | — |
-| `data/alerts/alerts_archive.json` | 3.30 MB | ✅ | — |
+| `data/alerts/alerts_archive.json` | 3.32 MB | ✅ | — |
 | `data/alerts/outlet-decisions.json` | 5.8 KB | ✅ | — |
 | `data/alerts/outlet-register.json` | 31.0 KB | ✅ | — |
 | `data/alerts/outlet-review.json` | 25.8 KB | ✅ | — |
 | `data/alerts/owner-news.json` | 324 B | ✅ | — |
 | `data/allocations.json` | 15.6 KB | ✅ | — |
 | `data/audit/chfa-qap-watch.json` | 3.41 MB | ✅ | — |
-| `data/audit/funding-watch.json` | 701.2 KB | ✅ | — |
+| `data/audit/funding-watch.json` | 708.7 KB | ✅ | — |
 | `data/audit/quarantine-candidates.json` | 483 B | ✅ | — |
 | `data/audit/upstream-vintage-watch.json` | 1.2 KB | ✅ | — |
 | `data/benchmarks/str-license-counts.json` | 5.8 KB | ✅ | — |
@@ -141,9 +141,10 @@
 | `data/car-market-report-2026-07.json` | 70.1 KB | ✅ | — |
 | `data/car-market-report-2026-08.json` | 70.6 KB | ✅ | — |
 | `data/car-market-report-2026-09.json` | 70.3 KB | ✅ | — |
-| `data/car-market-report-2026-10.json` | 70.0 KB | ✅ | — |
+| `data/car-market-report-2026-10.json` | 70.1 KB | ✅ | — |
 | `data/car-market-report-2026-11.json` | 3.1 KB | ✅ | — |
-| `data/car-market-reports.json` | 482 B | ✅ | — |
+| `data/car-market-report-2026-12.json` | 3.1 KB | ✅ | — |
+| `data/car-market-reports.json` | 497 B | ✅ | — |
 | `data/car-market.json` | 734 B | ✅ | — |
 | `data/census-acs-state.json` | 26.3 KB | ✅ | — |
 | `data/census-multifamily-co.json` | 115.9 KB | ✅ | — |
@@ -1817,7 +1818,7 @@
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 437.2 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 10.9 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
-| `data/manifest.json` | 249.1 KB | ✅ | — |
+| `data/manifest.json` | 249.3 KB | ✅ | — |
 | `data/market/aamd-denver-vacancy.json` | 2.2 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_renter_bedrooms_co.json` | 172.2 KB | ✅ | — |
@@ -1856,6 +1857,7 @@
 | `data/market/fmr_co.json` | 22.2 KB | ✅ | — |
 | `data/market/fmr_tract_map_co.json` | 101.2 KB | ✅ | — |
 | `data/market/food_access_co.json` | 431.7 KB | ✅ | — |
+| `data/market/hud_assisted_occupancy_co.json` | 203.1 KB | ✅ | — |
 | `data/market/hud_s8_contracts_co.json` | 188.1 KB | ✅ | — |
 | `data/market/hud_zip_tract_crosswalk_co.json` | 775.8 KB | ✅ | — |
 | `data/market/inclusionary_zoning_co.json` | 6.8 KB | ✅ | — |
@@ -1864,7 +1866,7 @@
 | `data/market/lodes_co.json` | 663.8 KB | ✅ | — |
 | `data/market/lodes_tract_od_co.json` | 14.09 MB | ✅ | — |
 | `data/market/market-direction.json` | 769.9 KB | ✅ | — |
-| `data/market/market-types.json` | 427.8 KB | ✅ | — |
+| `data/market/market-types.json` | 427.3 KB | ✅ | — |
 | `data/market/novogradac-equity-pricing.json` | 17.5 KB | ✅ | — |
 | `data/market/opportunity_insights_co.json` | 163.3 KB | ✅ | — |
 | `data/market/opportunity_zones_co_2027.json` | 24.1 KB | ✅ | — |
@@ -2038,11 +2040,11 @@
 | `data/policy/unit-size-standards.json` | 4.9 KB | ✅ | — |
 | `data/policy/vacancy-tax.json` | 44.7 KB | ✅ | — |
 | `data/policy/where-to-build-context.json` | 34.0 KB | ✅ | — |
-| `data/policy_briefs.json` | 955.5 KB | ✅ | — |
+| `data/policy_briefs.json` | 956.8 KB | ✅ | — |
 | `data/policy_briefs_curated.json` | 439.0 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
-| `data/polymarket-data.json` | 20.1 KB | ✅ | — |
-| `data/polymarket-history.json` | 255.1 KB | ✅ | — |
+| `data/polymarket-data.json` | 20.0 KB | ✅ | — |
+| `data/polymarket-history.json` | 257.3 KB | ✅ | — |
 | `data/processed/rent_burden_crosscheck.json` | 647.5 KB | ✅ | — |
 | `data/provenance/deal-calculator.json` | 3.0 KB | ✅ | — |
 | `data/provenance/hna-scenario-builder.json` | 4.1 KB | ✅ | — |
@@ -2066,7 +2068,7 @@
 
 ## Test Files
 
-834 test files found.
+835 test files found.
 
 | File | Size |
 |------|------|
@@ -2854,6 +2856,7 @@
 | `tests/test_fdic_branches_co.py` | 954 B |
 | `tests/test_fee_reductions.py` | 11.5 KB |
 | `tests/test_fetch_flood_zones.py` | 4.2 KB |
+| `tests/test_fetch_hud_assisted_occupancy.py` | 6.0 KB |
 | `tests/test_fetch_regrid_pipeline_parcels.py` | 7.3 KB |
 | `tests/test_fmr_extractor.py` | 3.4 KB |
 | `tests/test_fmr_parsing.py` | 8.9 KB |

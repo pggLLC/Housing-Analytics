@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-02T00:25:19.550Z",
+    "generated_at": "2026-12-02T00:52:09.217Z",
     "root": "data/",
-    "file_count": 2009,
-    "total_size_bytes": 245973622,
+    "file_count": 2010,
+    "total_size_bytes": 246181579,
     "kinds": {
-      "json": 1960,
+      "json": 1961,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-01T21:47:39.813Z",
+      "mtime": "2026-12-02T00:52:05.313Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -38185,6 +38185,34 @@
       "geometry_type": "Polygon"
     },
     {
+      "path": "market/hud_assisted_occupancy_co.json",
+      "kind": "json",
+      "size_bytes": 207957,
+      "mtime": "2026-12-02T00:50:15.670Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "properties"
+      ],
+      "key_count": 2,
+      "primary_array_key": "properties",
+      "primary_array_length": 410,
+      "primary_array_first_keys": [
+        "id",
+        "program",
+        "name",
+        "group",
+        "address",
+        "city",
+        "zip",
+        "tract",
+        "lat",
+        "lon",
+        "units",
+        "assisted_units"
+      ]
+    },
+    {
       "path": "market/hud_egis_co.geojson",
       "kind": "geojson",
       "size_bytes": 56257,
@@ -39367,7 +39395,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16272,
-      "mtime": "2026-12-01T23:23:13.270Z",
+      "mtime": "2026-12-02T00:52:07.252Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39391,7 +39419,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-01T23:23:12.832Z",
+      "mtime": "2026-12-02T00:52:06.813Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",

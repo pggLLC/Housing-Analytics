@@ -1,6 +1,6 @@
 <!-- sync-banner:start -->
 > **⚠️ Superseded** — See [`SITE_AUDIT_GIS.md`](SITE_AUDIT_GIS.md) for the authoritative data source catalog.  
-> *Auto-synced 2026-12-01 by `scripts/sync-docs.mjs` · 82 pages · 1960 data files · 84 workflows*
+> *Auto-synced 2026-12-02 by `scripts/sync-docs.mjs` · 82 pages · 1962 data files · 84 workflows*
 <!-- sync-banner:end -->
 
 # Data Sources — Status & Metadata
