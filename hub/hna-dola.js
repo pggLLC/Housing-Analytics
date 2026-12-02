@@ -350,7 +350,18 @@
     return lead + lawLine(st.isCounty, hapLine());
   }
 
-  var api = { AS_OF: AS_OF, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo };
+  // The status lead as plain text, for the free summary's files (jsPDF text and workbook cells, never HTML). One pass
+  // drops every character from a '<' to its '>', so no '<' can survive (CodeQL on HA #3144 flagged a regex strip).
+  function statusText(st, short, o) {
+    var h = statusHtml(st, short, o), out = '', inTag = false;
+    for (var i = 0; i < h.length; i++) {
+      var ch = h.charAt(i);
+      if (ch === '<') { inTag = true; out += ' '; } else if (ch === '>' && inTag) inTag = false; else if (!inTag) out += ch;
+    }
+    return out.split('&amp;').join('&').replace(/\s+/g, ' ').replace(/ ([.,;:])/g, '$1').trim();
+  }
+
+  var api = { AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.LabHnaDola = api;
 })(typeof window !== 'undefined' ? window : this);

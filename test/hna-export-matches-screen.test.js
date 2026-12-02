@@ -959,6 +959,65 @@ async function exportAll(c) {
     }
   });
 
+  // The free summary (paul, 2 Dec 2026, "Trim the free files"): on the public site the place page asks for the
+  // summary edition, which carries what its free Overview shows and none of the members' chapters.
+  await test('the free summary PDF and workbook carry the Overview only, and the full files are unchanged', async () => {
+    const full = await exportAll(CASES[1]);
+    const fullSheets = Object.keys(sheets);
+    window.__HNA_summaryEdition = true;
+    try {
+      warned.length = 0;
+      const free = await exportAll(CASES[1]);
+      assert(!warned.some((w) => /export failed/i.test(w)), 'a summary export failed: ' + warned.filter((w) => /export failed/i.test(w)).join(' | '));
+      const names = Object.keys(sheets);
+      assert.deepStrictEqual(names.filter((n) => !['Summary', 'SB24-174 basics', 'Sources', 'About', 'Notes & sources'].includes(n)), [],
+        'the summary workbook has chapter sheets: ' + names.join(', '));
+      assert(fullSheets.some((n) => !names.includes(n)), 'fixture: the full workbook should have sheets the summary lacks');
+      const keys = sheets.Summary.rows.map((r) => r.k || '');
+      assert(keys.some((k) => /Homes short/.test(k)), 'the summary workbook lost homes short by income');
+      assert(!keys.some((k) => /LIHTC|transit|Current housing units/i.test(k)), 'the summary workbook carries a chapter row: ' + keys.join(' | '));
+      const pdfText = free.pdf.join(' ');
+      assert(/AMI gap/.test(pdfText) && /Demographic snapshot/.test(pdfText), 'the summary PDF lost the snapshot or the AMI gap');
+      assert(/2\. Households/.test(pdfText) && /3\. Existing housing stock/.test(pdfText), 'the summary PDF lost households or the housing stock');
+      // Without the place page there are no DOLA tables: the file says so, never a blank or a zero.
+      assert(/SB24-174 tables did not load/.test(pdfText), 'the summary PDF does not say the SB24-174 tables did not load');
+      assert(sheets['SB24-174 basics'], 'the summary workbook has no SB24-174 basics sheet');
+      for (const gone of ['Household composition', 'Race & ethnicity', 'Educational attainment', 'Housing market & cost burden',
+        'How the need figures fit together', 'Employment & commute', 'LIHTC properties', 'transit zone', 'Ranking index built']) {
+        assert(!pdfText.includes(gone), 'the summary PDF still carries ' + gone);
+      }
+      assert(/for members/.test(pdfText), 'the summary PDF does not say the chapters are for members');
+      assert(full.pdf.join(' ').includes('Household composition'), 'the full PDF lost its chapters');
+    } finally {
+      delete window.__HNA_summaryEdition;
+    }
+  });
+
+  await test('the free summary carries DOLA\'s tables and the SB24-174 check from the place page\'s payload', async () => {
+    const row = (label, dola, owner, renter) => ({ label, dola, owner, renter, total: owner + renter });
+    const t = (rs) => ({ rows: rs, owner: rs.reduce((a, r) => a + r.owner, 0), renter: rs.reduce((a, r) => a + r.renter, 0), total: rs.reduce((a, r) => a + r.total, 0), parts: {} });
+    const cu = t([row('≤30% AMI', 'Extremely low income', 10, 20), row('31–50% AMI', 'Very low income', 5, 7)]);
+    cu.parts = { rentVacNow: 0.021, ownVacNow: null, forRent: 33, forSale: 12 };
+    const ku = t([row('≤30% AMI', 'Extremely low income', 30, 40), row('31–50% AMI', 'Very low income', 6, 8)]);
+    window.__HNA_summaryEdition = true;
+    window.__HNA_summaryBasics = { status: 'Needs an assessment by 31 December 2026.', years: '2024–2034', catchUp: cu, keepUp: ku,
+      accessible: { units: 9, share: 0.112, base: 'people in households' }, pay: { year: 2023, town: true, rows: [{ label: '$15,000 a year or less', jobs: 812 }] },
+      checklist: [{ ref: 'VI', item: 'Areas at elevated risk of displacement', state: 'Not built yet' }], prop123: 'Fruita: 2024–2026 commitment Commitment Met.', sources: 'SB24-174.' };
+    try {
+      const r = await exportAll(CASES[1]);
+      const pdfText = r.pdf.join(' ');
+      for (const want of ['Table 1', 'Table 2 · Next 10 years, 2024-2034', 'Table 3', 'Table 4', 'About 126 homes', 'Total 30', 'Jobs paying $15,000 a year or less', '812',
+        'SB24-174 check', 'Not built yet', 'Rental vacancy now, without seasonal homes (target 5%)', '2.1%', 'Unavailable: not published for this place', 'Commitment Met', 'About 9 (11.2% of people in households have a disability)']) {
+        assert(pdfText.includes(want), 'the summary PDF lacks ' + want);
+      }
+      const ks = sheets['SB24-174 basics'].rows.map((x) => (x.k || '') + ' ' + (x.v || '')).join(' | ');
+      assert(ks.includes('All homes 126') && ks.includes('Jobs paying $15,000 a year or less 812') && ks.includes('Not built yet'), 'the basics sheet differs from the PDF: ' + ks.slice(0, 300));
+    } finally {
+      delete window.__HNA_summaryEdition;
+      delete window.__HNA_summaryBasics;
+    }
+  });
+
   await test('a 0 AMI gap is exercised: Mesa\'s 60% AMI gap is 0 in the data', async () => {
     assert.strictEqual(rankOf('08077').metrics.ami_gap_60pct, 0, 'fixture changed: pick another zero-gap jurisdiction');
   });
