@@ -3,12 +3,13 @@
    Checked 4 Nov 2026 (contrast and colour-blind separation): see docs/palette.md before changing a value. */
 :root {
   /* Brand */
-  --pine: #1B4D3E;        /* headings, links, buttons; white text on it 9.6:1 */
-  --pine-deep: #14382C;   /* hero and share-card background */
+  --pine: #24405E;        /* headings, links, buttons; white text on it 10.7:1 */
+  --pine-deep: #1A2F47;   /* hero and share-card background */
   --on-dark: #FFFFFF;     /* text on pine-deep panels; stays white in any theme */
   --figure-bg: #FFFFFF;   /* behind a brief's SVG figure, drawn for a white page; stays white in any theme */
-  --on-dark-soft: #E6EEEA; /* body text on pine-deep; 11.6:1 */
+  --on-dark-soft: #E3EAF2; /* body text on pine-deep; 11.6:1 */
   --gold: #F2C14E;        /* accent fill only; never text on a light background (1.7:1) */
+  --brand-accent: #E0B07A;      /* sandstone: brand accent on the slate hero and dark panels (6.9:1 on pine-deep); fill only on light backgrounds (2.0:1) */
   --gold-text: #6B4E00;   /* member gold as text on a white card */
   --member-bg: #FDF6E3;   /* the gold Member tag (Shell.memberTag), as the member site's Member \u2713 */
   --member-line: #B8860B;
@@ -59,13 +60,13 @@
 
 
   /* Menus, page templates and status labels */
-  --tint: #EEF4F1;        /* pine at low strength, for page heads and the current menu */
+  --tint: #EEF2F7;        /* slate at low strength, for page heads and the current menu */
   --line-strong: var(--grey-line);
   --ink-soft: var(--slate-text);     /* 10.4:1 on white */
   --good: var(--text-green); --good-bg: var(--tint-green);      /* 5.7:1 */
   --fair: var(--text-amber); --fair-bg: #FBF1DC;      /* 5.3:1 on its tint, 5.9:1 on white */
   --caution: var(--text-rust); --caution-bg: var(--tint-rust); /* 6.0:1 */
-  --diagram-fill: #F4F7F6;
+  --diagram-fill: #F4F6F9;
   --green-dark: var(--pine-deep);   /* button hover; white on it is 12.9:1 */
 
   /* Text and marks drawn on a coloured fill (buttons, bar labels, numbered circles) */
@@ -76,23 +77,23 @@
   --shade: rgba(30, 41, 59, .3);
   --shade-soft: rgba(15, 23, 42, .08);
   --tint-amber: #FFF6DB;  /* light amber row or callout */
-  --tint-line: #CFE0D7;   /* border on a pine tint */
+  --tint-line: #CFDAE6;   /* border on a pine tint */
   --warn: #C05621;        /* "phased out", "could not be read" */
   --c-olive: #5B8C2A;     /* sixth region colour */
   --c-violet: #6B46C1;    /* Prop 123 equity bar; stays distinct when faded, where --c-purple turns grey */
   --households-light: #F0A374; /* "pay 30-50%", paired with --rust */
   --hatch-gap: #F2A57F;   /* second stripe of the funding-gap hatch */
 
-  /* Home hero and share card: always dark green with white text, in both themes */
-  --hero-bg: var(--pine-deep);   /* deep green; gold on it 7.7:1, white 12.9:1 */
-  --hero-glow: #24604C;  /* soft light in the hero's top corner */
-  --hero-met: #22594A;   /* a county that is not short, on the hero map */
+  /* Home hero and share card: always deep slate blue with white text, in both themes */
+  --hero-bg: var(--pine-deep);   /* deep slate blue; gold on it 8.1:1, sandstone 6.9:1, white 13.6:1 */
+  --hero-glow: #2A4A6E;  /* soft light in the hero's top corner */
+  --hero-met: #284566;   /* a county that is not short, on the hero map */
   --hero-shadow: rgba(0, 0, 0, .28);
   --hero-ink: #FFFFFF;
-  --hero-text: #E3EEE8;
-  --hero-soft: #CFE6DA;
-  --hero-state: #2E6B57; --hero-state-line: #8FBFA9;
-  --hero-mtn: #3F7F69; --hero-snow: #F4F1EA; --hero-plain: #C9A94B;
+  --hero-text: #E3EAF2;
+  --hero-soft: #CBD8E6;
+  --hero-state: #2F5278; --hero-state-line: #93ABC8;
+  --hero-mtn: #46668C; --hero-snow: #F4F1EA; --hero-plain: #C9A94B;
 
   /* Categories with no order: colour-blind safe set (Okabe-Ito). Use in this order. */
   --cat-1: #0072B2; --cat-2: #E69F00; --cat-3: #009E73; --cat-4: #CC79A7;
@@ -143,30 +144,30 @@
 @media screen and (prefers-color-scheme: dark) {
   :root:not(.light-mode) {
     color-scheme: dark;
-    --paper: #0F1714; --card: #16211D; --line: #2A3833; --grey-line: #3A4A44; --track: #1F2B27;
-    --ink: #E6EDEA; --muted: #A3B3AD; --slate-text: #C9D4D0; --slate: #8A9A94; --grey: #6B7B75;
-    --pine: #7FD1AE; --pine-deep: #0B2A20; --rust: #F08A5D;
-    --tint: #1C2E27; --tint-grey: #1E2925; --tint-green: #163428; --tint-rust: #3A2016; --tint-blue: #1A2640; --tint-amber: #33290F;
-    --fair-bg: #33290F; --diagram-fill: #18231F; --tint-line: #2E4A3E;
+    --paper: #0F141B; --card: #161D27; --line: #2A3341; --grey-line: #3A4452; --track: #1F2733;
+    --ink: #E6EBF0; --muted: #A3AFBD; --slate-text: #C9D2DC; --slate: #8A97A6; --grey: #6B7785;
+    --pine: #9DBBE0; --pine-deep: #0E1C2C; --rust: #F08A5D;
+    --tint: #1C2636; --tint-grey: #1E242D; --tint-green: #163428; --tint-rust: #3A2016; --tint-blue: #1A2640; --tint-amber: #33290F;
+    --fair-bg: #33290F; --diagram-fill: #18202A; --tint-line: #2E3E52;
     --text-green: #6FD3A6; --text-rust: #F2A27E; --text-blue: #9DB8F5; --text-amber: #E8C26A; --text-red: #F59A9A;
     --c-green: #3DBB8C; --c-blue: #6EA6E0; --c-purple: #A88BD6; --c-amber: #D9A441; --c-band: #2B4466;
-    --on-fill: #0B1A14; --halo: #16211D; --tip-bg: #E6EDEA; --map-edge: #475569;
+    --on-fill: #0B141E; --halo: #161D27; --tip-bg: #E6EBF0; --map-edge: #475569;
     --shade: rgba(0, 0, 0, .6); --shade-soft: rgba(0, 0, 0, .35);
-    --hero-bg: #14382C; --gold-text: #F3D98B; --member-bg: #3A2F12; --member-line: #D4A94A;
+    --hero-bg: #1A2F47; --gold-text: #F3D98B; --member-bg: #3A2F12; --member-line: #D4A94A;
   }
 }
 @media screen {
   :root.dark-mode {
     color-scheme: dark;
-    --paper: #0F1714; --card: #16211D; --line: #2A3833; --grey-line: #3A4A44; --track: #1F2B27;
-    --ink: #E6EDEA; --muted: #A3B3AD; --slate-text: #C9D4D0; --slate: #8A9A94; --grey: #6B7B75;
-    --pine: #7FD1AE; --pine-deep: #0B2A20; --rust: #F08A5D;
-    --tint: #1C2E27; --tint-grey: #1E2925; --tint-green: #163428; --tint-rust: #3A2016; --tint-blue: #1A2640; --tint-amber: #33290F;
-    --fair-bg: #33290F; --diagram-fill: #18231F; --tint-line: #2E4A3E;
+    --paper: #0F141B; --card: #161D27; --line: #2A3341; --grey-line: #3A4452; --track: #1F2733;
+    --ink: #E6EBF0; --muted: #A3AFBD; --slate-text: #C9D2DC; --slate: #8A97A6; --grey: #6B7785;
+    --pine: #9DBBE0; --pine-deep: #0E1C2C; --rust: #F08A5D;
+    --tint: #1C2636; --tint-grey: #1E242D; --tint-green: #163428; --tint-rust: #3A2016; --tint-blue: #1A2640; --tint-amber: #33290F;
+    --fair-bg: #33290F; --diagram-fill: #18202A; --tint-line: #2E3E52;
     --text-green: #6FD3A6; --text-rust: #F2A27E; --text-blue: #9DB8F5; --text-amber: #E8C26A; --text-red: #F59A9A;
     --c-green: #3DBB8C; --c-blue: #6EA6E0; --c-purple: #A88BD6; --c-amber: #D9A441; --c-band: #2B4466;
-    --on-fill: #0B1A14; --halo: #16211D; --tip-bg: #E6EDEA; --map-edge: #475569;
+    --on-fill: #0B141E; --halo: #161D27; --tip-bg: #E6EBF0; --map-edge: #475569;
     --shade: rgba(0, 0, 0, .6); --shade-soft: rgba(0, 0, 0, .35);
-    --hero-bg: #14382C; --gold-text: #F3D98B; --member-bg: #3A2F12; --member-line: #D4A94A;
+    --hero-bg: #1A2F47; --gold-text: #F3D98B; --member-bg: #3A2F12; --member-line: #D4A94A;
   }
 }
