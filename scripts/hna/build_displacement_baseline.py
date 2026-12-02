@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build data/hna/displacement-baseline-tracts.json: DOLA's four baseline displacement indicators for every
+"""Build data/market/displacement-baseline-tracts.json: DOLA's four baseline displacement indicators for every
 Colorado census tract, with the Colorado rate for each (DOLA Output VI, the State check chapter).
 
 DOLA, Displacement Risk Assessment Guidance v2 (31 July 2025), Table 1, baseline indicators:
@@ -19,7 +19,7 @@ Usage: python3 scripts/hna/build_displacement_baseline.py [--check]
 import json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-OUT = os.path.join(ROOT, 'data', 'hna', 'displacement-baseline-tracts.json')
+OUT = os.path.join(ROOT, 'data', 'market', 'displacement-baseline-tracts.json')
 SRC = {
     'chas': 'data/market/chas_tract_co.json',
     'acs': 'data/market/acs_tract_metrics_co.json',
@@ -40,6 +40,8 @@ def build():
     acs = {r['geoid']: r for r in (acs_doc.get('tracts') or acs_doc.get('records'))}
     built_doc = load(SRC['built'])
     built = {r['geoid']: r for r in built_doc['records']}
+    chas_doc = load(SRC['chas'])
+    vintages = {k: (d.get('meta') or {}).get('vintage') for k, d in (('chas', chas_doc), ('acs', acs_doc), ('built', built_doc))}
     tracts = {}
     for g in sorted(set(chas) | set(acs) | set(built)):
         t = {}
@@ -75,6 +77,10 @@ def build():
                 'pre1970': 'ACS 2020-2024 B25034, tract (' + SRC['built'] + ')',
             },
             'value': '[count, universe] as published; null where the source has none',
+            # CI compares these with the sources' own vintages, so a refresh that brings a new ACS or CHAS year fails
+            # until this file is rebuilt (a figure change, for paul's OK). The source-refresh workflows don't run this
+            # builder (the CI freeze, Dec 2026), so CI checks the vintage, not every count; --check compares every count.
+            'vintages': vintages,
             'note': 'Rebuild via scripts/hna/build_displacement_baseline.py after any of the three source files changes.',
         },
         'state': state,
@@ -87,7 +93,7 @@ def main():
     if '--check' in sys.argv:
         with open(OUT, encoding='utf-8') as f:
             if json.load(f) != json.loads(json.dumps(doc)):
-                sys.exit('data/hna/displacement-baseline-tracts.json is out of date: run python3 scripts/hna/build_displacement_baseline.py')
+                sys.exit('data/market/displacement-baseline-tracts.json is out of date: run python3 scripts/hna/build_displacement_baseline.py')
         print('displacement-baseline-tracts.json is current')
         return
     with open(OUT, 'w', encoding='utf-8') as f:
