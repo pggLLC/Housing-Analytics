@@ -1033,7 +1033,8 @@
                   soilScore:         inputs.soilScore,
                   cleanupFlag:       inputs.cleanupFlag,
                   ejiMetrics:        inputs.ejiMetrics,
-                  feasibility_score: scores ? scores.feasibility_score : null
+                  feasibility_score: scores ? scores.feasibility_score : null,
+                  floodUnavailableReason: scores ? scores.feasibilityFloodUnavailableReason : null
                 },
                 access: {
                   amenities:      inputs.amenities,
@@ -1097,7 +1098,8 @@
               soilScore:         inputs.soilScore,
               cleanupFlag:       inputs.cleanupFlag,
               ejiMetrics:        inputs.ejiMetrics,
-              feasibility_score: scores ? scores.feasibility_score : null
+              feasibility_score: scores ? scores.feasibility_score : null,
+              floodUnavailableReason: scores ? scores.feasibilityFloodUnavailableReason : null
             });
           });
           _safe(function () {

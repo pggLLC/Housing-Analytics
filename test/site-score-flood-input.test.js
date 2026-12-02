@@ -64,6 +64,20 @@ const w2 = sandbox();
 w2.EnvironmentalScreening.load({ type: 'FeatureCollection', features: [square(-105.0, 39.7, 0.01, { FLD_ZONE: 'AE', sfha: true })] }, null);
 ok(w2.MAController._getFloodRisk(39.5, -105.5) === null, 'with only the few-polygon sample loaded, a miss is not assessed, not "none"');
 
+// Codex on HA #3142: unknown flood must not score as "no risk" in the scorer either.
+const unknown = S.scoreFeasibility(null, 70, false);
+ok(unknown !== none, 'an unassessed site does not get the full flood points (' + unknown + ' vs ' + none + ' with no risk)');
+ok(unknown === Math.round((70 / 100) * 30 * 3), 'unknown flood drops out and the environmental part is scaled to the same range (' + unknown + ')');
+ok(S.scoreFeasibility(undefined, 70, false) === none, 'a caller that never passes a flood level keeps the old score');
+const base = { acs: null, qctFlag: false, ddaFlag: false, soilScore: 70, cleanupFlag: false };
+const rUnknown = S.computeScore(Object.assign({}, base, { floodRisk: null }));
+const rNone = S.computeScore(Object.assign({}, base, { floodRisk: 0 }));
+ok(rUnknown.feasibility_score === unknown && rNone.feasibility_score === none, 'the composite uses the same feasibility scores');
+ok(typeof rUnknown.feasibilityFloodUnavailableReason === 'string' && rUnknown.feasibilityFloodUnavailableReason.length > 0, 'the result carries why flood is missing');
+ok(rNone.feasibilityFloodUnavailableReason === null, 'no reason when flood was assessed');
+ok(rUnknown.narrative.indexOf(rUnknown.feasibilityFloodUnavailableReason) !== -1, 'the narrative discloses the reason');
+ok(/floodUnavailableReason: scores \? scores\.feasibilityFloodUnavailableReason/.test(src), 'the controller hands the reason to the feasibility card');
+
 let resolved = false;
 const w3 = sandbox();
 w3.EnvironmentalScreening.whenReady().then(() => { resolved = true; });

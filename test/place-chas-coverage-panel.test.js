@@ -79,8 +79,20 @@ assert(stats.totals.hud_place_file + stats.totals.tract_split === stats.totals.c
 const pcSrc = JSON.parse(readRel('data/hna/place-chas.json')).places;
 const hudCount = Object.values(pcSrc).filter((p) => p.source === 'hud-place-file' && (p.summary.total_renter_hh + p.summary.total_owner_hh) > 0).length;
 assert(stats.totals.hud_place_file === hudCount, 'hud_place_file (' + stats.totals.hud_place_file + ') matches place-chas.json (' + hudCount + ')');
-assert(!/tract-aggregated place-CHAS via TIGER/.test(panelSrc), 'panel no longer says every place is tract-aggregated');
-assert(/HUD\\'s own place figures/.test(panelSrc), 'panel names HUD\'s own place figures');
+// Render the panel and tie each card's count to the data, not to its wording.
+const vm = require('vm');
+const ctx = { document: { readyState: 'complete', getElementById: () => null, addEventListener() {} }, console };
+ctx.window = ctx; vm.createContext(ctx);
+vm.runInContext(panelSrc, ctx);
+const mount = { innerHTML: '' };
+ctx.PlaceChasCoveragePanel.render(mount, stats);
+const card = (b) => { const m = mount.innerHTML.match(new RegExp('data-bucket="' + b + '" data-count="(\\d+)"')); return m ? +m[1] : null; };
+assert(card('hud-place-file') === hudCount, 'the HUD place-file card shows ' + card('hud-place-file') + ', place-chas.json has ' + hudCount);
+const splitCount = Object.values(pcSrc).filter((p) => p.source !== 'hud-place-file' && (p.summary.total_renter_hh + p.summary.total_owner_hh) > 0).length;
+assert(card('tract-split') === splitCount, 'the tract-split card shows ' + card('tract-split') + ', place-chas.json has ' + splitCount);
+assert(card('place-direct') === null, 'with both counts present the panel does not show the single place-level card');
+const shown = ['hud-place-file', 'tract-split', 'alias', 'zero', 'county-fallback'].reduce((a, b) => a + card(b), 0);
+assert(shown === stats.totals.registry_places, 'the cards add up to every registry place (' + shown + ' of ' + stats.totals.registry_places + ')');
 
 console.log('\n[test] Per-county arithmetic reconciles');
 const sumOfBuckets = (

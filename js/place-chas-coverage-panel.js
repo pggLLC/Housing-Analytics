@@ -81,24 +81,24 @@
     if (hudN != null && splitN != null) {
       html += _statCard('✓ HUD\'s own place figures', hudN, ((hudN / t.registry_places) * 100).toFixed(1) + '%',
         'rgba(34,197,94,0.10)', 'rgba(34,197,94,0.5)',
-        'From HUD\'s CHAS place file as HUD publishes it. No splitting from census tracts.');
+        'From HUD\'s CHAS place file as HUD publishes it. No splitting from census tracts.', 'hud-place-file');
       html += _statCard('⚠ Split from census tracts', splitN, ((splitN / t.registry_places) * 100).toFixed(1) + '%',
         'rgba(234,179,8,0.10)', 'rgba(234,179,8,0.5)',
-        'HUD publishes no place row, so tract figures are split to the place by population. Less reliable.');
+        'HUD publishes no place row, so tract figures are split to the place by population. Less reliable.', 'tract-split');
     } else {
       html += _statCard('✓ Place-level CHAS', t.covered_direct, directPct + '%',
-        'rgba(34,197,94,0.10)', 'rgba(34,197,94,0.5)', 'Place has its own CHAS record.');
+        'rgba(34,197,94,0.10)', 'rgba(34,197,94,0.5)', 'Place has its own CHAS record.', 'place-direct');
     }
     html += _statCard('✓ Phantom-alias resolved', t.covered_via_alias, aliasPct + '%',
       'rgba(34,197,94,0.10)', 'rgba(34,197,94,0.5)',
-      'Registry duplicates (Pueblo, Englewood, Parker, etc.) resolved to canonical TIGER GEOIDs via PR #791.');
+      'Registry duplicates (Pueblo, Englewood, Parker, etc.) resolved to canonical TIGER GEOIDs via PR #791.', 'alias');
     html += _statCard('⚠ Zero apportionment', t.covered_with_zero_apportion, zeroPct + '%',
       'rgba(234,179,8,0.10)', 'rgba(234,179,8,0.5)',
-      'Places whose CHAS record counts no households. Shown as low-confidence.');
+      'Places whose CHAS record counts no households. Shown as low-confidence.', 'zero');
     html += _statCard('✗ County fallback', t.uncovered_county_fallback, fallbackPct + '%',
       'rgba(239,68,68,0.10)', 'rgba(239,68,68,0.5)',
       'No TIGER coverage; place-level CHAS chart shows the containing county\'s rates instead. ' +
-      'Mostly military reservations (Fort Carson), tribal lands (Southern Ute), and U2-class CDPs.');
+      'Mostly military reservations (Fort Carson), tribal lands (Southern Ute), and U2-class CDPs.', 'county-fallback');
     html += '</div>';
 
     // Top-line coverage summary
@@ -160,9 +160,10 @@
     mount.innerHTML = html;
   }
 
-  function _statCard(label, count, pct, bg, border, tooltip) {
+  function _statCard(label, count, pct, bg, border, tooltip, bucket) {
     return (
-      '<div class="dq-card pc-cov-card" title="' + _esc(tooltip) + '" ' +
+      '<div class="dq-card pc-cov-card"' + (bucket ? ' data-bucket="' + _esc(bucket) + '" data-count="' + _esc(count) + '"' : '') +
+      ' title="' + _esc(tooltip) + '" ' +
       'style="background:' + bg + ';border:1px solid ' + border + ';' +
       'padding:.7rem;border-radius:6px;">' +
       '<div style="font-size:.8125rem;color:var(--muted);margin-bottom:.3rem;">' + _esc(label) + '</div>' +

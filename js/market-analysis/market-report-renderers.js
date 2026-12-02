@@ -582,6 +582,9 @@
       '<div style="display:grid;gap:0.5rem;">' +
         _sectionHeading('Physical Site Conditions') +
         _metricRow('FEMA Flood Risk', floodLabel, floodColor) +
+        (!floodKnown && fd.floodUnavailableReason
+          ? '<div data-flood-unavailable style="font-size:.8125rem;color:var(--muted);">Feasibility is scored without flood risk: ' + _esc(fd.floodUnavailableReason) + '.</div>'
+          : '') +
         _metricRow('Environmental Score', _fmtN(envScore, 0) + ' / 100', envColor) +
         _metricRow('Cleanup Concern',
           fd.cleanupFlag
