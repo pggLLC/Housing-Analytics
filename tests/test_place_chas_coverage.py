@@ -9,8 +9,8 @@ Verifies:
   - Coverage % matches arithmetic
   - Per-county sum reconciles to total
   - Coverage stays above a sane floor (≥85%)
-  - Phantom-alias bucket is non-empty (regression-protects PR #791
-    integration — if alias wiring breaks, this drops to 0)
+  - No phantom (duplicate) GEOID falls back to county data (regression-
+    protects PR #791; the registry has since dropped the phantoms)
 """
 from __future__ import annotations
 
@@ -93,15 +93,26 @@ class TestThresholds:
             f'TIGER spatial join or phantom alias wiring.'
         )
 
-    def test_phantom_alias_bucket_nonempty(self, stats):
-        """If this hits zero, the PR #791 alias wiring has regressed —
-        major CO cities like Pueblo, Englewood, Parker would silently
-        fall back to county data again."""
-        n = stats['totals']['covered_via_alias']
-        assert n >= 25, (
-            f'Phantom-alias bucket has only {n} places — expected ~29. '
-            f'PR #791 alias wiring likely regressed.'
-        )
+    def test_no_phantom_geoid_falls_back_to_county(self, stats):
+        """PR #791 guard. The registry once listed ~31 duplicate (phantom)
+        GEOIDs for cities like Pueblo, Englewood and Parker, resolved through
+        place-phantom-aliases.json. The registry has since dropped them, so
+        the alias bucket is empty by design. The regression to guard is a
+        phantom GEOID falling back to county data, so check that none is
+        uncovered and that the alias list is still there."""
+        aliases = json.loads(
+            (REPO_ROOT / 'data' / 'hna' / 'place-phantom-aliases.json').read_text()
+        ).get('aliases', {})
+        assert len(aliases) >= 25, f'phantom alias list has only {len(aliases)} entries'
+        uncovered = {p['geoid'] for p in stats['uncovered_places']}
+        hit = sorted(uncovered & set(aliases))
+        assert not hit, f'phantom GEOIDs fall back to county data: {hit}'
+
+    def test_hud_place_file_and_tract_split_cover_direct(self, stats):
+        """Places with their own CHAS record are either HUD's own place
+        figures or split from tracts where HUD publishes no place row."""
+        t = stats['totals']
+        assert t['hud_place_file'] + t['tract_split'] == t['covered_direct']
 
     def test_uncovered_count_under_30(self, stats):
         """A reasonable upper bound on county-fallback places. If this

@@ -112,6 +112,8 @@ def main() -> int:
     by_county_uncovered_examples: dict[str, list[str]] = defaultdict(list)
 
     covered_direct = 0
+    hud_place_file = 0  # covered_direct places HUD publishes itself (summary level 160)
+    tract_split = 0     # covered_direct places HUD publishes no row for, split from tracts
     covered_via_alias = 0
     covered_with_zero_apportion = 0
     uncovered_county_fallback = 0
@@ -137,6 +139,10 @@ def main() -> int:
                 by_county_covered[county_fips] += 1
             else:
                 covered_direct += 1
+                if place_chas['places'][geoid].get('source') == 'hud-place-file':
+                    hud_place_file += 1
+                else:
+                    tract_split += 1
                 by_county_covered[county_fips] += 1
         elif aliased and canonical_in_place_chas:
             covered_via_alias += 1
@@ -178,15 +184,18 @@ def main() -> int:
                 'data/hna/place-phantom-aliases.json',
             ],
             'description': (
-                'Coverage of Colorado registry places by the TIGER 2024 '
-                'tract-aggregated place-CHAS pipeline. Surfaced on '
-                'dashboard-data-quality.html so analysts can see which '
-                'places fall back to county-level data.'
+                'Coverage of Colorado registry places by place-level CHAS. '
+                'Places in HUD\'s own CHAS place file (summary level 160) '
+                'use it directly (hud_place_file); places HUD publishes no '
+                'row for are split from census tracts (tract_split). '
+                'Surfaced on dashboard-data-quality.html.'
             ),
         },
         'totals': {
             'registry_places':             registry_places,
             'covered_direct':              covered_direct,
+            'hud_place_file':              hud_place_file,
+            'tract_split':                 tract_split,
             'covered_via_alias':           covered_via_alias,
             'covered_with_zero_apportion': covered_with_zero_apportion,
             'uncovered_county_fallback':   uncovered_county_fallback,
