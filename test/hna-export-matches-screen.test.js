@@ -728,6 +728,24 @@ async function exportAll(c) {
     assert(!/METHODOLOGY-GAPS/.test(pdfText), 'the PDF still names an internal docs file');
   });
 
+  await test('a county PDF leads with the place page\'s ten-year headline; a town PDF does not (release check 2 Dec 2026, finding 3)', async () => {
+    // The county place page opens "Five things to know" with the homes needed 2026 to 2036 and the matched
+    // minimum short at 30% AMI (lab site/place-brief.js). Worked here from the same files, not from the export.
+    const proj = readJson('data/hna/projections/08077.json'), hn = proj.housing_need, ys = proj.years;
+    const d10 = (xs) => xs[ys.indexOf(2036)] - xs[ys.indexOf(2026)];
+    const need10 = d10(hn.incremental_units_needed_dola) + Math.max(0, d10(hn.replacement.cumulative_units));
+    const about = (n) => Number(Math.round(n / (Math.abs(n) >= 1000 ? 100 : 10)) * (Math.abs(n) >= 1000 ? 100 : 10)).toLocaleString('en-US');
+    const cty = readJson('data/co_ami_gap_by_county.json').counties.find((x) => x.fips === '08077');
+    const short30 = cty.min_shortfall_matched_le_ami_pct['30'];
+    const mesa = (await exportAll(CASES.find((c) => c.geoid === '08077'))).pdf.map(String).join(' ').replace(/\s+/g, ' ');
+    const head = 'Mesa County needs about ' + about(need10) + ' more homes from 2026 to 2036.';
+    const i = mesa.indexOf(head), j = mesa.indexOf('at least ' + Number(short30).toLocaleString('en-US') + ' would be short'), k = mesa.indexOf('1. Demographic snapshot');
+    assert(i !== -1, 'the Mesa PDF has no ten-year headline: wanted "' + head + '"');
+    assert(j > i && j < k, 'the Mesa PDF does not give the 30% AMI matched minimum (' + short30 + ') before its first section');
+    const town = (await exportAll(CASES.find((c) => c.geoid === '0828745'))).pdf.map(String).join(' ');
+    assert(!/more homes from 2026 to 2036\./.test(town), 'a town PDF carries the county lead');
+  });
+
   await test('HUD counts survive a browser that groups digits without commas (Codex P2, PR 2769)', async () => {
     // Still on Fruita from the test above. A German or French browser prints
     // 119735 as "119.735" or "119 735"; the export must not read the text.

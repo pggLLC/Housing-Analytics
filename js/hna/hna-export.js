@@ -1598,6 +1598,59 @@
        - Chart image: live Chart.js canvas at 3× DPR, scaled to content width
        - Methodology table at the end with vintage + source
      ───────────────────────────────────────────────────────────────── */
+  /* County PDFs lead with the screen's ten-year headline (release check, 2 Dec 2026, finding 3). The county
+     place page opens "Five things to know" with two sentences (lab site/place-brief.js): the homes needed from
+     2026 to 2036 and the matched minimum short at 30% AMI. The PDF opened with the 20-year figure and the Census
+     and HUD counts instead, so the two led with different numbers. These are the same two sentences, built the
+     same way from the same files. No figure is new: the 20-year figure and both counts stay in their sections. */
+  async function _countyLead(geoid, label) {
+    var g = String(geoid || '');
+    if (!/^\d{5}$/.test(g)) return [];
+    var get = function (u) {
+      return fetch(u, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    };
+    var got = await Promise.all([get('data/hna/projections/' + g + '.json'), get('data/hna/summary/' + g + '.json'), _loadGapFiles()]);
+    var proj = got[0], summ = got[1], gr = _gapRecordFor(g, got[2] || undefined);
+    var fin = function (x) { return typeof x === 'number' && isFinite(x); };
+    var num = function (n) { return fin(n) ? Math.round(n).toLocaleString('en-US') : '—'; };
+    var money = function (n) { return fin(n) ? '$' + Math.round(n).toLocaleString('en-US') : '—'; };
+    var about = function (n) { if (!fin(n)) return '—'; var r = Math.abs(n) >= 1000 ? 100 : 10; return num(Math.round(n / r) * r); };
+    var short = String(label || g);
+    var out = [];
+    var hn = (proj && proj.housing_need) || {}, ys = (proj && proj.years) || [];
+    var at = function (xs, y) { var i = ys.indexOf(y); return i > -1 && xs ? xs[i] : null; };
+    var diff = function (xs) { var a = at(xs, 2026), b = at(xs, 2036); return fin(a) && fin(b) ? b - a : null; };
+    var grow10 = diff(hn.incremental_units_needed_dola), lost10 = diff((hn.replacement || {}).cumulative_units);
+    var need10 = grow10 == null ? null : grow10 + (lost10 > 0 ? lost10 : 0);
+    var acs = (summ && summ.acsProfile) || {};
+    var ownShare = hn.tenure_split && fin(hn.tenure_split.owner_share) ? hn.tenure_split.owner_share : (acs.DP04_0046PE != null && fin(Number(acs.DP04_0046PE)) ? Number(acs.DP04_0046PE) / 100 : null);
+    var noRep = lost10 == null ? ' The replacement estimate is not published for ' + short + ', so this counts growth only.' : '';
+    if (grow10 != null) {
+      out.push(grow10 < 0
+        ? { kind: '', head: short + '’s forecast has fewer households in 2036 than today, so growth adds no homes.',
+            body: (lost10 != null ? 'About ' + about(lost10) + ' homes will still need replacing as they wear out' : noRep.trim()) + ' (State Demography Office forecast, 2025; COHO estimate).' }
+        : { kind: '', head: short + ' needs about ' + about(need10) + ' more homes from 2026 to 2036.',
+            body: num(grow10) + ' for new households' + (lost10 != null ? ' and ' + num(lost10) + ' to replace homes that wear out.' : '.' + noRep) +
+              (ownShare != null ? ' If new households own and rent as today’s do, that is about ' + about(need10 * ownShare) + ' owner homes and ' + about(need10 * (1 - ownShare)) + ' rental homes.' : '') +
+              ' (State Demography Office forecast, 2025; COHO estimate.)' });
+    }
+    var gp = (gr && gr.rec) || {};
+    var le30 = (gp.households_le_ami_pct || {})['30'], homes30 = (gp.units_priced_affordable_le_ami_pct || {})['30'], rent30 = (gp.affordable_rent_monthly || {})['30'];
+    var mm = (gp.min_shortfall_matched_le_ami_pct || {})['30'], short30 = fin(mm) && mm >= 0 ? mm : null;
+    var noCash = gp.renter_units_no_cash_rent, ami = gp.ami_4person;
+    if (short30 != null && le30 != null && homes30 != null) {
+      out.push(short30 > 0
+        ? { kind: '', head: 'The deepest shortage is for the lowest-income renters.',
+            body: num(le30) + ' renter households earn 30% of area median income or less (about ' + money(ami * 0.3) + ' a year for a family of four). Only ' + num(homes30) + ' homes rent for what they can pay, ' + money(rent30) + ' a month or less. Even if all of them' +
+              (noCash > 0 ? ', and the ' + num(noCash) + ' homes rented for no cash rent,' : '') + ' went to these households, at least ' + num(short30) + ' would be short (Census ACS 2020–2024; HUD FY2026 income limits).' }
+        : { kind: '', head: 'At 30% of area median income, the count finds no minimum shortfall, which does not mean no need.',
+            body: num(le30) + ' renter households earn 30% of area median income or less. ' + num(homes30) + ' homes rent for what they can pay, ' + money(rent30) + ' a month or less' +
+              (noCash > 0 ? ', and ' + num(noCash) + ' more are rented for no cash rent: ' + num(homes30 + noCash) + ' homes in all' : '') +
+              '. That makes the shortfall at least zero, a lower bound: those homes may be rented by higher earners or not open to these households, so it does not show that every household can get a home it can afford (Census ACS 2020–2024; HUD FY2026 income limits).' });
+    }
+    return out;
+  }
+
   async function exportStructuredPdf(filename) {
     const pdfBtn  = document.getElementById('btnPdf');
     if (!window.jspdf) {
@@ -1940,6 +1993,9 @@
       ];
       for (const m of meta) { pdf.text(m, MARGIN, y); y += 13; }
       y += 14;
+      let lead = [];
+      try { lead = await _countyLead(data.geography.geoid, data.geography.label); } catch (_) { lead = []; }
+      if (lead.length) drawSummaryParagraphs(lead);
       if (data.narrativeParts && data.narrativeParts.length) {
         drawSummaryParagraphs(data.narrativeParts);
       } else if (data.narrative) {
