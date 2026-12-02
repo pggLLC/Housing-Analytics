@@ -159,6 +159,8 @@ def key_lines(text: str, pattern: re.Pattern) -> list[str]:
 
 
 # A round's state: words that say a round opens, closes, is due or ran out of money.
+# "due to" / "due solely to" is a cause, not a deadline; dates may carry an ordinal
+# ("November 30th", as CHFA writes them) (Codex review of #3128).
 # A change only counts as a round change when a changed line carries one of these AND
 # a date, or a round document is added or removed. A news item's date, a holiday
 # notice or a reworded footer is still reported, but not as a round change.
@@ -166,13 +168,13 @@ def key_lines(text: str, pattern: re.Pattern) -> list[str]:
 # 30 November. The watch caught it on 21 Nov in an issue that looked like every other
 # page edit, so no deal timeline was updated.)
 ROUND_STATE_RE = re.compile(
-    r'\b(clos(e|ed|es|ing)|deadlines?|due|until funds|exhausted|accept(ing|ed)|re-?open(s|ed|ing)?|'
+    r'\b(clos(e|ed|es|ing)|deadlines?|due(?!\s+(solely\s+|in\s+part\s+|primarily\s+|largely\s+)?to\b)|until funds|exhausted|accept(ing|ed)|re-?open(s|ed|ing)?|'
     r'open(s|ed)?|now open|letters? of intent|lois?|nofas?|nofos?|notice of funding|'
     r'application (period|window|round)|funding available|selections?)\b', re.I)
 ROUND_DATE_RE = re.compile(
     r'\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b20\d\d-\d{1,2}-\d{1,2}\b|'
     r'\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sep(t(ember)?)?|'
-    r'oct(ober)?|nov(ember)?|dec(ember)?)\.?\s+(\d{1,2}|20\d\d)\b', re.I)
+    r'oct(ober)?|nov(ember)?|dec(ember)?)\.?\s+(\d{1,2}(st|nd|rd|th)?|20\d\d)\b', re.I)
 # A round-state word and a date are not enough on their own: "Our offices will be closed
 # November 27 for Thanksgiving" has both. The line must also name the money or the
 # application, and must not be an office or holiday notice (Codex review of #3128).

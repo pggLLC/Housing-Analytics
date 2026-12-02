@@ -1218,3 +1218,20 @@ def test_a_changed_comparison_is_not_cosmetic():
     r = run(site(grant="<title>G</title>\n<p>Loans > $3 million are eligible.</p>"), previous=base,
             now="2026-11-20T05:34:00Z")
     assert len(r["changes"]["changed_pages"]) == 1
+
+
+def test_ordinal_dates_count_and_causal_due_does_not():
+    """Codex review of #3128: CHFA writes "November 30th"; eCFR says "due solely to"."""
+    base = run(site(grant="<title>G</title>\n<p>Land Banking applications close November 30th.</p>"))
+    r = run(site(grant="<title>G</title>\n<p>Land Banking applications close November 29th.</p>"), previous=base,
+            now="2026-11-20T05:34:00Z")
+    assert r["changes"]["changed_pages"][0]["round_change"] is True
+    old = "A PHA that exceeded the program limit on April 18, 2017 due solely to the change in how the program cap is set."
+    new = "A PHA that exceeded the program limit on April 18, 2017 due solely to the change in how the program cap is counted."
+    base = run(site(grant=f"<title>G</title>\n<p>{old}</p>"))
+    r = run(site(grant=f"<title>G</title>\n<p>{new}</p>"), previous=base, now="2026-11-20T05:34:00Z")
+    [ch] = r["changes"]["changed_pages"]
+    assert ch["round_change"] is False
+    # non-vacuity: "due" as a deadline still counts
+    assert watch.ROUND_STATE_RE.search("Applications are due December 1, 2026")
+    assert not watch.ROUND_STATE_RE.search("exceeded the limit due to a change")
