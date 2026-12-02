@@ -30,9 +30,9 @@ body:is(.member-page, .chrome-page) .site-header:not(#_) { z-index: 9000 !import
 /* The seven-step bar on a short page that is one of the seven steps (scripts/lib/member-short-pages.mjs, paul,
    2 Dec 2026): the new pages' bar, kept out of the roll-back above like the header, in the hub pages' column as on
    the full Market Analysis (css/pages/market-analysis-hub.css). */
-body.chrome-page .ma-step-bar:not(#_) { display: block !important; max-width: 1040px !important; margin: 0 auto !important; padding: 2.5rem 16px 0 !important; box-sizing: border-box !important; }
+body.chrome-page .ma-step-bar:not(#_) { display: block !important; max-width: 1040px !important; margin: 0 auto !important; padding: 1.5rem 16px 0 !important; box-sizing: border-box !important; }
 @media (min-width: 1100px) { body.chrome-page .ma-step-bar:not(#_) { max-width: 1200px !important; } }
-@media (max-width: 767px) { body.chrome-page .ma-step-bar:not(#_) { padding-top: 1.5rem !important; } }
+@media (max-width: 767px) { body.chrome-page .ma-step-bar:not(#_) { padding-top: 1rem !important; } }
 body.chrome-page .ma-step-bar .sp-sticky:not(#_) { z-index: 8500 !important; }
 
 /* 3. */
