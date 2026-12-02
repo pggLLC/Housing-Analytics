@@ -333,7 +333,7 @@
     sya: function (fips) { return 'data/hna/dola_sya/' + fips + '.json'; },
     lihtc: 'data/chfa-lihtc.json', qct: 'data/qct-colorado.json', dda: 'data/dda-colorado.json', tracts: 'data/hna/place-tract-membership.json',
     second: 'data/hna/second-homes-str.json', context: 'data/core/neighborhood-context.json',
-    chfaLimits: 'data/chfa-income-rent-limits-2026.json', decade: 'data/hna/place-decade-trends.json', placeChas: 'data/hna/place-chas.json',
+    chfaLimits: 'data/chfa-income-rent-limits-2026.json', decade: 'data/hna/place-decade-trends.json', placeChas: 'data/hna/place-chas.json', est26: 'data/hna/estimate-2026.json',
     deals: 'data/deals/index.json', crossCounty: 'data/hna/cross-county-places.json', transit: 'data/hna/transit-zone-by-geography.json',
     thiz: 'data/policy/thiz-map-status.json', prop123: 'data/policy/prop123_jurisdictions.json',
     laws: 'data/policy/state-housing-laws.json', vacancy: 'data/hna/vacancy-status.json' };
@@ -2348,9 +2348,34 @@
         parts: [['Pay over half their income', Viz.COLORS.households], ['Pay 30–50%', 'var(--households-light)'], ['Not burdened', 'var(--grey-line)']], rows: rows,
         end: function (r) { var x = r[2]; return num(x.cost_burdened_30pct) + ' of ' + num(x.total) + ' burdened'; },
         answer: lo && lo.pct_cost_burdened_30 != null ? Math.round(lo.pct_cost_burdened_30 * 100) + '% of renters at 30% AMI or less pay over 30% of income; ' + num(lo50) + ' renter households at or below 50% AMI do, the group tax credit rents at 60% AMI serve most directly.' : null,
-        note: 'HUD publishes these four income tiers plus the group above 100% AMI; finer tiers are not in the source.' + (isCounty ? '' : cr.hudPlace ? ' These are HUD’s own figures for the town, the same place data the homes-short count above uses.' : ' This panel shares the town’s figures out from its census tracts by population, so they are estimates. HUD also publishes CHAS for places; the homes-short count above uses that.'),
-        source: Pl.srcLine(label, LINKS.chas) });
+        note: 'HUD publishes these four income tiers plus the group above 100% AMI; finer tiers are not in the source.' + (isCounty ? '' : cr.hudPlace ? ' These are HUD’s own figures for the town, the same place data the homes-short count above uses.' : ' This panel shares the town’s figures out from its census tracts by population, so they are estimates. HUD also publishes CHAS for places; the homes-short count above uses that.') + est26How(), est: est26Line(),
+        source: est26Rec() ? Pl.srcLine([[label, LINKS.chas], ['2026 estimate: State Demography Office households (V2025) with HUD’s burden rates', 'https://demography.dola.colorado.gov/assets/html/population.html']]) : Pl.srcLine(label, LINKS.chas) });
     }
+    // The 2026 estimate (HA data/hna/estimate-2026.json): SDO households, the Census-led renter share, HUD's burden
+    // rates. One line under HUD's count, with its likely range; it never replaces HUD's figures.
+    function est26Rec() {
+      var f = extraFile(EXTRA.est26), r = f && (isCounty ? f.counties : f.places);
+      r = r && r[geoid];
+      return r && r.renter && r.renter.households && r.renter.cost_burdened_30pct ? r : null;
+    }
+    function est26Line() {
+      var r = est26Rec();
+      if (!r) return null;
+      var rh = r.renter.households, cb = r.renter.cost_burdened_30pct;
+      return ['2026 estimate:', 'about ' + num(rh.est) + ' renter households (likely ' + num(rh.low) + '–' + num(rh.high) + '), ' + num(cb.est) + ' of them paying over 30% of income (likely ' + num(cb.low) + '–' + num(cb.high) + ').'];
+    }
+    function est26How() {
+      var r = est26Rec();
+      if (!r) return '';
+      // Said from the record's own method fields: counties, towns and unincorporated places are built differently.
+      var hs = String(r.households_source || ''), hh = /^SDO households 2026/.test(hs) ? 'households from the State Demography Office’s 2026 county forecast'
+        : /^SDO town/.test(hs) ? 'households from the State Demography Office’s July 2025 town estimate, grown with its county forecast'
+        : 'households from ACS 2020–2024, grown with the State Demography Office’s county forecast';
+      var rs = r.renter_share_used === 'census_2020_county_trend' ? 'renters by the 2020 Census share, trended with the surveys' : 'renters by the ACS 2020–2024 share';
+      return ' The 2026 estimate counts ' + hh + '; ' + rs + '; and burden at HUD’s rates. It is COHO’s estimate, not a HUD figure.' +
+        ((r.flags || []).indexOf('surveys_disagree_on_tenure') > -1 ? ' The census and the surveys disagree on how many households here rent, so its range is wide.' : '');
+    }
+
 
     // Owners with a mortgage by the share of income their housing costs take (ACS SMOCAPI).
     function ownerBurden() {
