@@ -151,9 +151,9 @@ test('white paper: Fruita cost-burden figures in 4.2 agree with HUD\'s place fil
   assert.equal(r30.pct_cost_burdened_30, 1, 'the sentence says all lowest-income renters are burdened');
   assert.equal(o30.pct_cost_burdened_30, 1, 'the sentence says all lowest-income owners are burdened');
   assert.ok(html.includes(`roughly ${n(r30.total)} renter households at or below 30 percent of AMI`), 'renters at 30% AMI');
-  assert.ok(html.includes(`${pct(r30.pct_cost_burdened_50).replace('%', ' percent')} are severely burdened`), 'severe share at 30% AMI');
+  assert.ok(html.includes(`${Math.round(r30.pct_cost_burdened_50 * 100)} percent are severely burdened`), 'severe share at 30% AMI');
   assert.ok(html.includes(`All ${n(o30.total)} owner households in that income group`), 'owners at 30% AMI');
-  assert.ok(html.includes(`renter burden rate falls to ${pct(r51.pct_cost_burdened_30).replace('%', ' percent')}`), 'renters 51-80%');
+  assert.ok(html.includes(`renter burden rate falls to ${Math.round(r51.pct_cost_burdened_30 * 100)} percent`), 'renters 51-80%');
   assert.ok(html.includes(`About ${n(o51.cost_burdened_30pct)} of the ${n(o51.total)} owner households`), 'owners 51-80%');
   assert.ok(html.includes(`CHAS gives ${(s.renter_cb30_share * 100).toFixed(1)} percent for 2018–2022`), 'CHAS renter rate');
   assert.ok(s.owner_cb30_count > 2 * s.renter_cb30_count, '"more than twice as many burdened owners" still holds');
