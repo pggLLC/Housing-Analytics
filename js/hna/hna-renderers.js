@@ -9611,7 +9611,7 @@
         })
         .filter(Boolean);
     }
-    _renderTiers(tiers || [], county.name || countyFips5, /* tigerSource */ false);
+    _renderTiers(tiers || [], county.name || countyFips5, /* tigerSource */ false, 'pct');
   }
 
   /**
@@ -9670,10 +9670,13 @@
   // (PR-C3) and the legacy county fallback. Pulled out of the original
   // function so the TIGER path can call it without duplicating the chart
   // setup. `sourceLabel` is shown in the status footer.
-  function _renderTiers(tiers, sourceLabel, tigerSource) {
+  // units: 'households' (place and combined records, counts) or 'pct' (the county record, the share of renters in
+  // each income tier). Kept on the canvas so the downloads can say which (Codex on HA #3146).
+  function _renderTiers(tiers, sourceLabel, tigerSource, units) {
     const canvas = document.getElementById('chartChasGap');
     const statusEl = document.getElementById('chasGapStatus');
     if (!canvas) return;
+    canvas.setAttribute('data-units', units === 'pct' ? 'pct' : 'households');
     if (!tiers || !tiers.length) {
       if (statusEl) statusEl.textContent = 'CHAS tier data unavailable.';
       return;

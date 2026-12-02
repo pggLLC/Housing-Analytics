@@ -2432,7 +2432,13 @@
       if (data.amiGap.note) drawNarrative(_pdfPlain(data.amiGap.note));
       // The income band chart is the Overview's, so the free summary carries it too; HUD's burden chart is a chapter's.
       drawGapPicture();
-      if (!free) drawChart('chartChasGap', 'Renter households by income tier and housing cost burden.', 200);
+      if (!free) {
+        // The county record gives shares, a place's or combined area's record gives counts (js/hna/hna-renderers.js _renderTiers).
+        const chasPct = (document.getElementById('chartChasGap') || { getAttribute: function () { return null; } }).getAttribute('data-units') === 'pct';
+        drawChart('chartChasGap', chasPct
+          ? 'Housing cost burden by income tier: the percent of renter households in each tier paying 30\u201350% and 50% or more of income on housing.'
+          : 'Housing cost burden by income tier: the number of renter households in each tier paying 30\u201350% and 50% or more of income on housing.', 200);
+      }
       if (data.amiGap.raw || (data.amiGap.hudShortRaw && ['30', '50', '80'].some(function (t) { return _numOrNull(data.amiGap.hudShortRaw[t]) !== null; }))) drawNarrative(_pdfPlain('Census homes short never read lower than the count at a lower income, as on the page. HUD\u2019s count follows the same rule. The workbook and CSV also list each band\u2019s raw HUD and Census counts before that rule.'));
 
       if (free) _drawSummaryBasics(window.__HNA_summaryBasics, data, { header: drawSectionHeader, table: drawTableSimple, text: drawNarrative });
