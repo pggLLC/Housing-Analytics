@@ -3639,7 +3639,7 @@
         "grant",
         "forgivable_loan"
       ],
-      "status": "open",
+      "status": "rounds",
       "soft_funding_id": "PROP123-LBTF",
       "what_it_funds": "Land acquisition for future affordable rental or for-sale housing (mixed use allowed if affordable housing is the predominant use).",
       "award_size": "Lesser of $5 million or CHFA's concluded appraised value.",
@@ -3793,7 +3793,7 @@
           "reason": "FY27 land banking allocation differs between the program page (~$31 million) and the FY2027 Funding Plan ($32M); treat as approximate."
         }
       ],
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "fit": {
         "role": "capital",
         "execution": [
@@ -3818,9 +3818,9 @@
           "label": "Rural and Rural Resort round",
           "opens": "2026-09-15T00:00:00-06:00",
           "closes": "2026-11-30T17:00:00-07:00",
-          "quote": "CHFA began accepting applications for the Proposition 123 Land Banking program for projects located in Rural and Rural Resort communities* on September 15, 2026. Due to demand and funding availability, the application round will close on November 30, 2026, at 5:00pm MT.",
+          "quote": "CHFA began accepting applications for the Proposition 123 Land Banking program for projects located in Rural and Rural Resort communities* on September 15, 2026. Due to demand and funding availability, the application round closed on November 30, 2026, at 5:00pm MT.",
           "source": "https://coloradoaffordablehousingfinancingfund.com/land-banking/",
-          "checked": "2026-11-30"
+          "checked": "2026-12-02"
         },
         {
           "label": "Round for all projects",
