@@ -541,7 +541,7 @@
   // Wait (up to FLOOD_WAIT_MS) for the flood layer, so the first analysis does not score a site as "not
   // assessed" just because the 18 MB file is still downloading. If it arrives later, re-run for the same site.
   var FLOOD_WAIT_MS = 20000;
-  function _floodReady(lat, lon, bufferMiles) {
+  function _floodReady(lat, lon, bufferMiles, site, opts) {
     var env = typeof window !== 'undefined' ? window.EnvironmentalScreening : null;
     if (!env || typeof env.whenReady !== 'function') return Promise.resolve();
     if (typeof env.isLoaded === 'function' && env.isLoaded()) return Promise.resolve();
@@ -551,10 +551,11 @@
       setTimeout(function () {
         if (!ready) {
           whenReady.then(function () {
-            var same = _currentSite && _currentSite.lat === lat && _currentSite.lon === lon;
-            if (same) {
+            // Only the run that waited may re-run, with its own options (siteSource): a centroid run
+            // must stay a centroid run, and a newer site or run owns the page.
+            if (_currentSite === site) {
               _log('Flood zones arrived after the wait; re-running the analysis for this site');
-              runAnalysis(lat, lon, bufferMiles);
+              runAnalysis(lat, lon, bufferMiles, opts);
             }
           });
         }
@@ -816,7 +817,7 @@
     // rendered: the newer run owns the page. The EPA walkability files are
     // waited for the same way, for the same reason.
     setTimeout(function () {
-      Promise.all([_siteTransitMetrics(lat, lon, bufferMiles), _walkabilityReady(lat, lon, bufferMiles), _floodReady(lat, lon, bufferMiles)]).then(function (waited) {
+      Promise.all([_siteTransitMetrics(lat, lon, bufferMiles), _walkabilityReady(lat, lon, bufferMiles, site, opts), _floodReady(lat, lon, bufferMiles, site, opts)]).then(function (waited) {
       var siteTransitMetrics = waited[0];
       if (_currentSite !== site) return;
       try {
@@ -1204,7 +1205,7 @@
    * out and the files load afterwards, the site is analysed again once, so a
    * slow connection ends with the site's walkability rather than without it.
    */
-  function _walkabilityReady(lat, lon, bufferMiles) {
+  function _walkabilityReady(lat, lon, bufferMiles, site, opts) {
     var ew = typeof window !== 'undefined' ? window.EpaWalkability : null;
     if (!ew || typeof ew.whenReady !== 'function') return Promise.resolve();
     var ready = false;
@@ -1213,10 +1214,9 @@
       setTimeout(function () {
         if (!ready) {
           whenReady.then(function () {
-            var same = _currentSite && _currentSite.lat === lat && _currentSite.lon === lon;
-            if (same && typeof ew.isLoaded === 'function' && ew.isLoaded()) {
+            if (_currentSite === site && typeof ew.isLoaded === 'function' && ew.isLoaded()) {
               _log('EPA walkability arrived after the wait; re-running the analysis for this site');
-              runAnalysis(lat, lon, bufferMiles);
+              runAnalysis(lat, lon, bufferMiles, opts);
             }
           });
         }

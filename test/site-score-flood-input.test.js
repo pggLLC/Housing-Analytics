@@ -55,7 +55,7 @@ ok(none - high === 60, 'the full flood penalty applies (60 points)');
 
 const src = fs.readFileSync(path.join(root, 'js/market-analysis/market-analysis-controller.js'), 'utf8');
 ok(!/window\._mapLayers \|\| window\._maMapLayers;\s*\n\s*if \(!mapLayers \|\| !mapLayers\.flood\)/.test(src), 'the lookup no longer depends on a map layer nothing sets');
-ok(/_floodReady\(lat, lon, bufferMiles\)\]\)\.then/.test(src), 'the analysis waits for the flood layer before scoring');
+ok(/_floodReady\(lat, lon, bufferMiles, site, opts\)\]\)\.then/.test(src), 'the analysis waits for the flood layer before scoring');
 
 const renderSrc = fs.readFileSync(path.join(root, 'js/market-analysis/market-report-renderers.js'), 'utf8');
 ok(/'Not assessed'/.test(renderSrc), 'the report says "Not assessed" when flood risk is unknown');
@@ -90,11 +90,48 @@ ok(w4.MAController._getFloodRisk(40.03, -106) === 3, 'in the Polygon ring around
 ok(w4.MAController._getFloodRisk(40, -107) === 0, 'inside a MultiPolygon hole: outside the flood zone (0)');
 ok(w4.MAController._getFloodRisk(40.03, -107) === 3, 'in the MultiPolygon ring around the hole: high (3)');
 
+// Codex on HA #3142: when the flood layer arrives after the wait, the re-run keeps the run's own options. A
+// town-centroid run stays a centroid run (no parcel-level QCT/DDA call for a point nobody picked as a site).
+async function lateLoad() {
+  const timers = [];
+  const w5 = { console: { log() {}, warn() {}, info() {}, error() {} }, setTimeout: (f) => { timers.push(f); return timers.length; }, clearTimeout() {}, Promise };
+  w5.window = w5; w5.self = w5;
+  w5.document = { getElementById() { return null; }, addEventListener() {}, querySelector() { return null; }, querySelectorAll() { return []; }, readyState: 'complete' };
+  vm.createContext(w5);
+  vm.runInContext(fs.readFileSync(path.join(root, 'js/environmental-screening.js'), 'utf8'), w5);
+  vm.runInContext(fs.readFileSync(path.join(root, 'js/market-analysis/market-analysis-controller.js'), 'utf8'), w5);
+  const flush = async () => { for (let k = 0; k < 20; k++) { timers.splice(0).forEach((f) => { try { f(); } catch (e) { /* page parts absent */ } }); await new Promise((r) => setImmediate(r)); } };
+  const C5 = w5.MAController;
+  C5.runAnalysis(39.7, -105, 5, { siteSource: 'jurisdiction_centroid' });
+  await flush();
+  const first = C5.getCurrentSite();
+  w5.EnvironmentalScreening.load(invented, null);
+  await flush();
+  const rerun = C5.getCurrentSite();
+  ok(rerun !== first, 'the flood layer arriving late re-runs the analysis');
+  ok(rerun.siteSource === 'jurisdiction_centroid', 'the re-run keeps the centroid site source (got ' + rerun.siteSource + ')');
+  // A newer site owns the page: a late layer does not re-run the old one.
+  const w6t = [];
+  const w6 = Object.assign({}, w5, { setTimeout: (f) => { w6t.push(f); return 1; } }); w6.window = w6; w6.self = w6;
+  vm.createContext(w6);
+  vm.runInContext(fs.readFileSync(path.join(root, 'js/environmental-screening.js'), 'utf8'), w6);
+  vm.runInContext(fs.readFileSync(path.join(root, 'js/market-analysis/market-analysis-controller.js'), 'utf8'), w6);
+  const flush6 = async () => { for (let k = 0; k < 20; k++) { w6t.splice(0).forEach((f) => { try { f(); } catch (e) { /* page parts absent */ } }); await new Promise((r) => setImmediate(r)); } };
+  w6.MAController.runAnalysis(39.7, -105, 5, { siteSource: 'jurisdiction_centroid' });
+  await flush6();
+  w6.MAController.runAnalysis(39.8, -105.1, 5);
+  const newer = w6.MAController.getCurrentSite();
+  w6.EnvironmentalScreening.load(invented, null);
+  await flush6();
+  ok(w6.MAController.getCurrentSite().lat === 39.8, 'a newer site is not replaced by the old run\'s late re-run');
+  ok(newer.siteSource === 'site', 'the newer pick is a site');
+}
+
 let resolved = false;
 const w3 = sandbox();
 w3.EnvironmentalScreening.whenReady().then(() => { resolved = true; });
 w3.EnvironmentalScreening.load(invented, null);
 setTimeout(() => {
   ok(resolved, 'whenReady resolves once the flood layer loads');
-  console.log('site-score-flood-input: ' + passed + ' passed');
+  lateLoad().then(() => console.log('site-score-flood-input: ' + passed + ' passed'), (e) => { console.error(e); process.exit(1); });
 }, 0);
