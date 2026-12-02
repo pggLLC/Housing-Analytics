@@ -3629,14 +3629,14 @@
           "id": "local-measures-map",
           "heading": "Colorado's local housing measures on one map",
           "paragraphs": [
-            "These are the eight local measures the site tracks: four that raise money for housing or homelessness and four on land use and growth. Douglas County has certified the two Castle Pines counts (official results, read December 1). The other six are still the unofficial November 4 counts, because the other counties' official results could not yet be read."
+            "These are the eight local measures the site tracks: four that raise money for housing or homelessness and four on land use and growth. All eight now show each county's certified count, posted between November 19 and 25 and read December 2. Broomfield 1A and Mt. Crested Butte 2A, too close to call on election night, both passed."
           ],
           "figure": {
             "src": "assets/briefs/election-2026/local-measures-map.svg",
-            "alt": "Map of Colorado with eight numbered dots. 1 Broomfield 1A, lodging tax for the Housing Authority, too close to call at 50.7% yes. 2 Lakewood 2G, sales tax for public safety including homelessness, failed with 40.4% yes. 3 Cherry Hills Village 2C, local-only zoning in the charter, passed with 84.2% yes. 4 Castle Pines 300, vote required to annex 20 or more acres, passed with 71.2% yes (certified). 5 Castle Pines 301, refer recent annexations to voters, passed with 64.2% yes (certified). 6 Mt. Crested Butte 2A, short-term rental tax for housing, too close to call at 54.6% yes. 7 Salida 5-H R-2 rezoning, failed with 37.5% yes. 8 San Juan County 1A, lodging tax with 45% to housing and child care, passed with 60.0% yes. Castle Pines counts are certified (Douglas County official results, read December 1, 2026); the rest are unofficial results as of November 4, 2026.",
-            "caption": "Certified for Castle Pines; unofficial for the rest. Blue passed, orange failed, grey too close to call.",
+            "alt": "Map of Colorado with eight numbered dots. 1 Broomfield 1A, lodging tax for the Housing Authority, passed with 50.7% yes. 2 Lakewood 2G, sales tax for public safety including homelessness, failed with 39.9% yes. 3 Cherry Hills Village 2C, local-only zoning in the charter, passed with 84.5% yes. 4 Castle Pines 300, vote required to annex 20 or more acres, passed with 71.2% yes. 5 Castle Pines 301, refer recent annexations to voters, passed with 64.2% yes. 6 Mt. Crested Butte 2A, short-term rental tax for housing, passed with 53.6% yes. 7 Salida 5-H R-2 rezoning, failed with 37.5% yes. 8 San Juan County 1A, lodging tax with 45% to housing and child care, passed with 60.0% yes. All counts are certified county results, read December 2, 2026.",
+            "caption": "Certified county results. Blue passed, orange failed.",
             "source": {
-              "text": "County results pages (SOS Clarity ENR), read November 4, 2026; Douglas County official results, read December 1, 2026",
+              "text": "Official county results pages (SOS Clarity ENR, \"Official Results\"), read December 2, 2026; Douglas County official results report dated November 20, 2026",
               "url": "https://results.enr.clarityelections.com/CO/127407/"
             }
           }
@@ -3645,14 +3645,14 @@
           "id": "local-measures-yes-share",
           "heading": "How close each local vote was",
           "paragraphs": [
-            "Lodging and short-term rental taxes in San Juan County, Mt. Crested Butte and Broomfield passed or lead. Lakewood's sales tax, which named homelessness among police and traffic uses without setting aside a share for it, lost. Voters backed local control of land use by wide margins and turned down the one rezoning on the ballot. Douglas County's certified count confirms both Castle Pines questions passed."
+            "Lodging and short-term rental taxes passed in San Juan County, Mt. Crested Butte and Broomfield, the last by 533 of 38,469 votes. Lakewood's sales tax, which named homelessness among police and traffic uses without setting aside a share for it, lost. Voters backed local control of land use by wide margins and turned down the one rezoning on the ballot."
           ],
           "figure": {
             "src": "assets/briefs/election-2026/local-measures-yes-share.svg",
-            "alt": "Bar chart of the yes share. Money measures: San Juan County 1A 60.0% passed; Mt. Crested Butte 2A 54.6% too close; Broomfield 1A 50.7% too close; Lakewood 2G 40.4% failed. Land use: Cherry Hills Village 2C 84.2% passed; Castle Pines 300 71.2% passed (certified); Castle Pines 301 64.2% passed (certified); Salida 5-H R-2 37.5% failed. A dashed line marks 50%. Castle Pines certified December 1, 2026; the rest unofficial as of November 4, 2026.",
-            "caption": "Yes share, certified for Castle Pines and unofficial for the rest. Each measure needs a simple majority.",
+            "alt": "Bar chart of the yes share. Money measures: San Juan County 1A 60.0% passed; Mt. Crested Butte 2A 53.6% passed; Broomfield 1A 50.7% passed; Lakewood 2G 39.9% failed. Land use: Cherry Hills Village 2C 84.5% passed; Castle Pines 300 71.2% passed; Castle Pines 301 64.2% passed; Salida 5-H R-2 37.5% failed. A dashed line marks 50%. All certified county results, read December 2, 2026.",
+            "caption": "Yes share, certified county results. Each measure needs a simple majority.",
             "source": {
-              "text": "County results pages (SOS Clarity ENR), read November 4, 2026; Douglas County official results, read December 1, 2026",
+              "text": "Official county results pages (SOS Clarity ENR, \"Official Results\"), read December 2, 2026; Douglas County official results report dated November 20, 2026",
               "url": "https://results.enr.clarityelections.com/CO/127407/"
             }
           }
@@ -3661,14 +3661,14 @@
           "id": "local-measures-money",
           "heading": "Housing money at stake",
           "paragraphs": [
-            "Each figure is the first-year revenue cap written into the ballot question, a ceiling rather than a forecast. Up to $5.8 million a year for housing rides on Broomfield and Mt. Crested Butte, both still too close to call. Lakewood 2G (up to $17.6 million, failed) is left off the chart because it set no share aside for housing or homelessness."
+            "Each figure is the first-year revenue cap written into the ballot question, a ceiling rather than a forecast. Up to $5.8 million a year for housing rides on Broomfield and Mt. Crested Butte, and both passed in the certified count. Lakewood 2G (up to $17.6 million, failed) is left off the chart because it set no share aside for housing or homelessness."
           ],
           "figure": {
             "src": "assets/briefs/election-2026/local-measures-money.svg",
-            "alt": "Bar chart of first-year revenue caps in the local measures that dedicate money to housing. Broomfield 1A up to $3.3 million, too close. Mt. Crested Butte 2A up to $2.5 million, too close. San Juan County 1A $84,494, passed, of which 45% goes to workforce housing and child care. Lakewood 2G is not shown because it set no share aside for housing. Unofficial, November 4, 2026.",
-            "caption": "Revenue caps from the ballot text; outcomes unofficial.",
+            "alt": "Bar chart of first-year revenue caps in the local measures that dedicate money to housing. Broomfield 1A up to $3.3 million, passed. Mt. Crested Butte 2A up to $2.5 million, passed. San Juan County 1A $84,494, passed, of which 45% goes to workforce housing and child care. Lakewood 2G is not shown because it set no share aside for housing. Certified county results, read December 2, 2026.",
+            "caption": "Revenue caps from the ballot text; outcomes from certified county results.",
             "source": {
-              "text": "County results pages (SOS Clarity ENR), read November 4, 2026",
+              "text": "Official county results pages (SOS Clarity ENR, \"Official Results\"), read December 2, 2026; Douglas County official results report dated November 20, 2026",
               "url": "https://results.enr.clarityelections.com/CO/127407/"
             }
           }
@@ -3699,7 +3699,7 @@
           "note": "Sources for the record: CRS Report R46574 (updated August 31, 2026), Ballard Spahr (February 2026), Colorado Newsline (May 7, 2024 and April 9, 2026), Pagosa Daily Post (May 2023), Legislative Council Staff (SB25-313 final fiscal note). Each is listed under Sources below.",
           "items_heading": "Upcoming housing votes: our read, then the record behind it",
           "items": [
-            "Broomfield 1A and Mt. Crested Butte 2A final counts (county canvass by Nov. 25, 2026). Our read: Toss-ups, with yes ahead in both. Record: Broomfield leads by 524 of 37,994 votes; Mt. Crested Butte by 43 votes on the first count only.",
+            "Broomfield 1A and Mt. Crested Butte 2A final counts. Settled: both passed in the certified county results (Broomfield 19,501 to 18,968, posted November 20; Mt. Crested Butte 302 to 261, posted November 20; read December 2, 2026).",
             "Federal funding after Dec. 11 (Dec. 11, 2026). Our read: Most likely a stopgap into early 2027, leaving HUD's full-year bill to the new Congress. A shutdown is possible. Record: Since 1994, regular funding bills were finished in only 5 of 15 lame-duck sessions (CRS, Aug. 31, 2026). After the House changed hands in 2006 and 2010, Congress passed stopgaps; in 2018 it ended in a 34-day lapse. FY2026 HUD money came only on Feb. 3, 2026, after a short lapse.",
             "The House's 8% HUD cut (FY2027 bill). Our read: Unlikely to become law as written. Record: A stopgap holds programs at current levels, and the new Democratic House will write the final bill.",
             "Bipartisan supply and tax-credit bills (2027). Our read: Good chance if they keep Republican cosponsors; credit changes most likely ride a tax package. Record: The ROAD to Housing Act passed 358-32 and 85-5 and became law without a veto.",
@@ -5892,7 +5892,7 @@
           "id": "taxes",
           "heading": "Lodging and short-term rental taxes for housing on record",
           "paragraphs": [
-            "Each line is that record's own summary in this site's local housing funds data, with its source listed in this brief's sources. San Juan County, Broomfield and Mount Crested Butte have lodging or short-term rental tax measures on the November 3, 2026 ballot; the elections pages carry their text."
+            "Each line is that record's own summary in this site's local housing funds data, with its source listed in this brief's sources. Voters in San Juan County, Broomfield and Mount Crested Butte approved lodging or short-term rental tax measures on November 3, 2026 (certified county results); the elections pages carry their text."
           ],
           "table": {
             "caption": "Lodging and short-term rental taxes for housing on record",
