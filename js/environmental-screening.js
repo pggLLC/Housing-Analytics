@@ -340,6 +340,11 @@
    * @param {Object|null} epaData       - EPA JSON object or null
    * @returns {Promise<void>}
    */
+  // Resolves once load() has run (with or without flood polygons), so a caller can wait for the flood screen.
+  var _resolveReady;
+  var _ready = new Promise(function (resolve) { _resolveReady = resolve; });
+  function whenReady() { return _ready; }
+
   function load(floodGeoJSON, epaData) {
     // A null layer (both FEMA requests failed in market-analysis.js) or one
     // with no polygons leaves _floodFeatures empty, and _assessFlood() then
@@ -359,6 +364,7 @@
       _hazmatUnavailableReason = epaData.meta && epaData.meta.coverage_reason || _hazmatUnavailableReason;
     }
     _loaded = true;
+    _resolveReady();
     return Promise.resolve();
   }
 
@@ -419,6 +425,7 @@
     load:     load,
     assess:   assess,
     isLoaded: isLoaded,
+    whenReady: whenReady,
     /* Exposed for testing */
     _distanceMiles:    _distanceMiles,
     _pointInRing:      _pointInRing,

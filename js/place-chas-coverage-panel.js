@@ -76,16 +76,25 @@
 
     var html = '';
     html += '<div class="pc-cov-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px, 100%),1fr));gap:.6rem;margin-bottom:1rem;">';
-    html += _statCard('✓ Direct TIGER place-CHAS', t.covered_direct, directPct + '%',
-      'rgba(34,197,94,0.10)', 'rgba(34,197,94,0.5)',
-      'Tract-aggregated; methodologically consistent with the cross-county arc.');
+    var hudN = Number.isFinite(t.hud_place_file) ? t.hud_place_file : null;
+    var splitN = Number.isFinite(t.tract_split) ? t.tract_split : null;
+    if (hudN != null && splitN != null) {
+      html += _statCard('✓ HUD\'s own place figures', hudN, ((hudN / t.registry_places) * 100).toFixed(1) + '%',
+        'rgba(34,197,94,0.10)', 'rgba(34,197,94,0.5)',
+        'From HUD\'s CHAS place file as HUD publishes it. No splitting from census tracts.');
+      html += _statCard('⚠ Split from census tracts', splitN, ((splitN / t.registry_places) * 100).toFixed(1) + '%',
+        'rgba(234,179,8,0.10)', 'rgba(234,179,8,0.5)',
+        'HUD publishes no place row, so tract figures are split to the place by population. Less reliable.');
+    } else {
+      html += _statCard('✓ Place-level CHAS', t.covered_direct, directPct + '%',
+        'rgba(34,197,94,0.10)', 'rgba(34,197,94,0.5)', 'Place has its own CHAS record.');
+    }
     html += _statCard('✓ Phantom-alias resolved', t.covered_via_alias, aliasPct + '%',
       'rgba(34,197,94,0.10)', 'rgba(34,197,94,0.5)',
       'Registry duplicates (Pueblo, Englewood, Parker, etc.) resolved to canonical TIGER GEOIDs via PR #791.');
     html += _statCard('⚠ Zero apportionment', t.covered_with_zero_apportion, zeroPct + '%',
       'rgba(234,179,8,0.10)', 'rgba(234,179,8,0.5)',
-      'Tiny rural places (Eads, Walden, Dinosaur) where area-weighted apportionment of a tract sliver rounds to zero. ' +
-      'Currently shows as low-confidence; future PR may use rate-only fallback.');
+      'Places whose CHAS record counts no households. Shown as low-confidence.');
     html += _statCard('✗ County fallback', t.uncovered_county_fallback, fallbackPct + '%',
       'rgba(239,68,68,0.10)', 'rgba(239,68,68,0.5)',
       'No TIGER coverage; place-level CHAS chart shows the containing county\'s rates instead. ' +
@@ -95,7 +104,7 @@
     // Top-line coverage summary
     html += '<p style="font-size:.95rem;margin:0 0 1rem">' +
       '<strong>' + pct + '%</strong> of <strong>' + t.registry_places + '</strong> registry places ' +
-      'have tract-aggregated place-CHAS via TIGER 2024 spatial join. ' +
+      'have place-level CHAS' + (hudN != null ? ' (' + hudN + ' from HUD\'s own place file)' : '') + '. ' +
       '<strong>' + t.uncovered_county_fallback + '</strong> places fall back to county-level data.' +
       '</p>';
 

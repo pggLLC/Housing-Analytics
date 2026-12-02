@@ -570,8 +570,10 @@
     var score = fd.feasibility_score;
 
     var floodLabels = ['None', 'Low', 'Moderate', 'High'];
-    var floodLabel  = floodLabels[Math.min(Math.max(Math.round(fd.floodRisk || 0), 0), 3)];
-    var floodColor  = (fd.floodRisk >= 2) ? 'var(--bad)' : (fd.floodRisk >= 1) ? 'var(--warn)' : 'var(--good)';
+    // null = the flood layer did not load for this site: say so, never "None".
+    var floodKnown  = Number.isFinite(fd.floodRisk);
+    var floodLabel  = floodKnown ? floodLabels[Math.min(Math.max(Math.round(fd.floodRisk), 0), 3)] : 'Not assessed';
+    var floodColor  = !floodKnown ? 'var(--muted)' : (fd.floodRisk >= 2) ? 'var(--bad)' : (fd.floodRisk >= 1) ? 'var(--warn)' : 'var(--good)';
 
     var envScore = fd.soilScore;
     var envColor = (envScore >= 70) ? 'var(--good)' : (envScore >= 40) ? 'var(--warn)' : 'var(--bad)';
