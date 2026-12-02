@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-02T19:14:28.408Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-02T21:21:54.730Z. Do not edit by hand.
 
 ---
 
@@ -97,7 +97,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1963 JSON files found.
+1965 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -1827,6 +1827,7 @@
 | `data/market/acs_tract_metrics_co.json` | 1.33 MB | ✅ | — |
 | `data/market/acs_tract_movers_co.json` | 50.9 KB | ✅ | — |
 | `data/market/acs_tract_renter_household_size_co.json` | 48.2 KB | ✅ | — |
+| `data/market/acs_tract_year_built_co.json` | 96.9 KB | ✅ | — |
 | `data/market/apartment_list_co.json` | 5.3 KB | ✅ | — |
 | `data/market/bps_monthly_ytd.json` | 92.7 KB | ✅ | — |
 | `data/market/bridge_co_market_summary.json` | 575 B | ✅ | — |
@@ -1848,6 +1849,7 @@
 | `data/market/data_quality_report.json` | 10.6 KB | ✅ | — |
 | `data/market/developable_land_context_co.json` | 1.37 MB | ✅ | — |
 | `data/market/development-activity.json` | 1.31 MB | ✅ | — |
+| `data/market/displacement-baseline-tracts.json` | 82.7 KB | ✅ | — |
 | `data/market/dola_demographics_co.json` | 24.3 KB | ✅ | — |
 | `data/market/dola_muni_household_population.json` | 74.6 KB | ✅ | — |
 | `data/market/dola_rent_survey_co.json` | 730 B | ✅ | — |
@@ -2069,7 +2071,7 @@
 
 ## Test Files
 
-837 test files found.
+838 test files found.
 
 | File | Size |
 |------|------|
@@ -2080,6 +2082,7 @@
 | `test/acs-fetch-retries.test.py` | 5.1 KB |
 | `test/acs-integration.test.js` | 14.8 KB |
 | `test/acs-sentinel-absence.test.js` | 4.1 KB |
+| `test/acs-tract-year-built.test.js` | 3.0 KB |
 | `test/acs-vintage-label-integrity.test.js` | 3.9 KB |
 | `test/address-geocode.test.js` | 9.2 KB |
 | `test/affordability-defaults-inventory.test.js` | 6.7 KB |

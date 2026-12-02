@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-02T19:15:16.483Z",
+    "generated_at": "2026-12-02T21:22:42.634Z",
     "root": "data/",
-    "file_count": 2011,
-    "total_size_bytes": 247948453,
+    "file_count": 2013,
+    "total_size_bytes": 248132326,
     "kinds": {
-      "json": 1962,
+      "json": 1964,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-02T19:15:11.591Z",
+      "mtime": "2026-12-02T21:22:37.991Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -37441,6 +37441,26 @@
       "primary_array_first_keys": null
     },
     {
+      "path": "market/acs_tract_year_built_co.json",
+      "kind": "json",
+      "size_bytes": 99189,
+      "mtime": "2026-12-02T21:20:31.980Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "records"
+      ],
+      "key_count": 2,
+      "primary_array_key": "records",
+      "primary_array_length": 1447,
+      "primary_array_first_keys": [
+        "geoid",
+        "pre1970",
+        "pre1970_moe",
+        "total"
+      ]
+    },
+    {
       "path": "market/apartment_list_co.json",
       "kind": "json",
       "size_bytes": 5455,
@@ -37909,6 +37929,22 @@
         "total_units",
         "total_units_unavailable_reason"
       ]
+    },
+    {
+      "path": "market/displacement-baseline-tracts.json",
+      "kind": "json",
+      "size_bytes": 84686,
+      "mtime": "2026-12-02T21:20:32.008Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "state",
+        "tracts"
+      ],
+      "key_count": 3,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
     },
     {
       "path": "market/dola_demographics_co.json",
@@ -39410,8 +39446,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16273,
-      "mtime": "2026-12-02T19:15:13.945Z",
+      "size_bytes": 16271,
+      "mtime": "2026-12-02T21:22:40.403Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39435,7 +39471,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-02T19:15:13.415Z",
+      "mtime": "2026-12-02T21:22:39.795Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
