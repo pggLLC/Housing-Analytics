@@ -1,0 +1,1601 @@
+{
+ "meta": {
+  "built": "2026-12-02T14:07:04Z",
+  "what": "Recorded home sale prices from county assessor records: residential sales of $25,000 or more in the 24 months to each county's latest recorded sale. Counts and medians only.",
+  "rules": [
+   "Homes only: single-family, condo and townhome, duplex and mobile home; no land, commercial, agricultural or fractional shares.",
+   "One price recorded on several parcels on one day is a bulk sale and is left out.",
+   "A median is shown only with 20 or more sales.",
+   "Each parcel counts its last recorded sale only.",
+   "Towns are assigned by the parcel centre inside the Census place boundary."
+  ],
+  "builder": "scripts/hna/build_assessor_sales.py",
+  "min_sales_for_median": 20,
+  "not_yet": {
+   "Garfield": "The state layer gives Garfield sale prices, but its land-use codes do not say which parcels are homes.",
+   "La Plata": "The state layer marks La Plata parcels only as \"Residential\", which mixes homes with vacant lots.",
+   "Archuleta": "The state layer gives Archuleta sale prices under codes it does not describe.",
+   "Lake": "The state layer has no sale dates for Lake County.",
+   "Summit": "Summit County sends no sale prices to the state layer and has no public sales file found yet.",
+   "San Miguel": "San Miguel County sends no sale prices to the state layer and has no public sales file found yet.",
+   "Grand": "Grand County sends no sale prices to the state layer and has no public sales file found yet.",
+   "Chaffee": "Chaffee County sends no sale prices to the state layer and has no public sales file found yet."
+  }
+ },
+ "counties": {
+  "08037": {
+   "name": "Eagle County",
+   "source": "State of Colorado public parcel layer, as Eagle County reports it",
+   "source_url": "https://gis.colorado.gov/public/rest/services/Address_and_Parcel",
+   "note": "Most condominium units are not separate parcels in the state layer, so condo sales are undercounted and the median leans to single-family homes. Deed-restricted homes are not marked.",
+   "window": {
+    "start": "2024-02-24",
+    "end": "2026-02-24"
+   },
+   "sales": 1181,
+   "bulk_sales_dropped": 46,
+   "sales_without_location": 0,
+   "summary": {
+    "all": {
+     "n": 1181,
+     "median": 1600000,
+     "p25": 927500,
+     "p75": 3000000
+    },
+    "single_family": {
+     "n": 1123,
+     "median": 1605000,
+     "p25": 939000,
+     "p75": 3000000
+    },
+    "condo_townhome": {
+     "n": 51,
+     "median": 1135000,
+     "p25": 813500,
+     "p75": 2550000
+    },
+    "other": {
+     "n": 7,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   },
+   "condos_undercounted": true,
+   "unincorporated": {
+    "all": {
+     "n": 202,
+     "median": 2088500,
+     "p25": 1501250,
+     "p75": 4575000
+    },
+    "single_family": {
+     "n": 187,
+     "median": 2077000,
+     "p25": 1517500,
+     "p75": 4550000
+    },
+    "condo_townhome": {
+     "n": 15,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "08047": {
+   "name": "Gilpin County",
+   "source": "State of Colorado public parcel layer, as Gilpin County reports it",
+   "source_url": "https://gis.colorado.gov/public/rest/services/Address_and_Parcel",
+   "note": "Deed-restricted homes are not marked.",
+   "window": {
+    "start": "2024-03-27",
+    "end": "2026-03-27"
+   },
+   "sales": 142,
+   "bulk_sales_dropped": 2,
+   "sales_without_location": 0,
+   "summary": {
+    "all": {
+     "n": 142,
+     "median": 555000,
+     "p25": 442375,
+     "p75": 734000
+    },
+    "single_family": {
+     "n": 142,
+     "median": 555000,
+     "p25": 442375,
+     "p75": 734000
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   },
+   "condos_undercounted": false,
+   "unincorporated": {
+    "all": {
+     "n": 108,
+     "median": 608000,
+     "p25": 498750,
+     "p75": 800375
+    },
+    "single_family": {
+     "n": 108,
+     "median": 608000,
+     "p25": 498750,
+     "p75": 800375
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "08051": {
+   "name": "Gunnison County",
+   "source": "Gunnison County Assessor sales file, qualified sales only",
+   "source_url": "https://www.gunnisoncounty.org/821/Database-Downloads",
+   "note": "The Assessor marks each sale qualified (an open-market sale) or not; only qualified sales count. Deed-restricted homes are not marked.",
+   "window": {
+    "start": "2024-07-24",
+    "end": "2026-07-24"
+   },
+   "sales": 764,
+   "bulk_sales_dropped": 16,
+   "sales_without_location": 4,
+   "summary": {
+    "all": {
+     "n": 764,
+     "median": 698750,
+     "p25": 425000,
+     "p75": 1237500
+    },
+    "single_family": {
+     "n": 399,
+     "median": 875000,
+     "p25": 572500,
+     "p75": 1713000
+    },
+    "condo_townhome": {
+     "n": 328,
+     "median": 586250,
+     "p25": 323000,
+     "p75": 905925
+    },
+    "other": {
+     "n": 37,
+     "median": 411500,
+     "p25": 215000,
+     "p75": 520000
+    }
+   },
+   "condos_undercounted": false,
+   "unincorporated": {
+    "all": {
+     "n": 343,
+     "median": 890000,
+     "p25": 568250,
+     "p75": 1490000
+    },
+    "single_family": {
+     "n": 239,
+     "median": 950000,
+     "p25": 625000,
+     "p75": 1550000
+    },
+    "condo_townhome": {
+     "n": 87,
+     "median": 845000,
+     "p25": 533200,
+     "p75": 1425000
+    },
+    "other": {
+     "n": 17,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "08053": {
+   "name": "Hinsdale County",
+   "source": "State of Colorado public parcel layer, as Hinsdale County reports it",
+   "source_url": "https://gis.colorado.gov/public/rest/services/Address_and_Parcel",
+   "note": "Deed-restricted homes are not marked.",
+   "window": {
+    "start": "2024-09-21",
+    "end": "2026-09-21"
+   },
+   "sales": 70,
+   "bulk_sales_dropped": 2,
+   "sales_without_location": 0,
+   "summary": {
+    "all": {
+     "n": 70,
+     "median": 500000,
+     "p25": 312000,
+     "p75": 622500
+    },
+    "single_family": {
+     "n": 66,
+     "median": 505000,
+     "p25": 323500,
+     "p75": 647250
+    },
+    "condo_townhome": {
+     "n": 2,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 2,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   },
+   "condos_undercounted": false,
+   "unincorporated": {
+    "all": {
+     "n": 41,
+     "median": 500000,
+     "p25": 240000,
+     "p75": 682000
+    },
+    "single_family": {
+     "n": 38,
+     "median": 505000,
+     "p25": 250000,
+     "p75": 684250
+    },
+    "condo_townhome": {
+     "n": 2,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 1,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "08097": {
+   "name": "Pitkin County",
+   "source": "Pitkin County Assessor parcel records (county map service), last recorded sale per parcel",
+   "source_url": "https://maps.pitkincounty.com/arcgis/rest/services/Hosted/Parcels/FeatureServer/0",
+   "note": "Housing-authority (deed-restricted) homes are marked by the Assessor and shown apart.",
+   "window": {
+    "start": "2024-09-03",
+    "end": "2026-09-03"
+   },
+   "sales": 905,
+   "bulk_sales_dropped": 51,
+   "sales_without_location": 0,
+   "summary": {
+    "all": {
+     "n": 905,
+     "median": 3000000,
+     "p25": 1050000,
+     "p75": 7500000
+    },
+    "single_family": {
+     "n": 342,
+     "median": 7050000,
+     "p25": 2497125,
+     "p75": 13500000
+    },
+    "condo_townhome": {
+     "n": 437,
+     "median": 2800000,
+     "p25": 1300000,
+     "p75": 4750000
+    },
+    "other": {
+     "n": 3,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "market": {
+     "n": 782,
+     "median": 3642500,
+     "p25": 1606250,
+     "p75": 8437500
+    },
+    "deed_restricted": {
+     "n": 123,
+     "median": 302655,
+     "p25": 215140,
+     "p75": 453178
+    }
+   },
+   "condos_undercounted": false,
+   "unincorporated": {
+    "all": {
+     "n": 199,
+     "median": 3200000,
+     "p25": 1162500,
+     "p75": 11225000
+    },
+    "single_family": {
+     "n": 165,
+     "median": 4750000,
+     "p25": 1600000,
+     "p75": 13000000
+    },
+    "condo_townhome": {
+     "n": 11,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "market": {
+     "n": 176,
+     "median": 4300000,
+     "p25": 1376250,
+     "p75": 12137500
+    },
+    "deed_restricted": {
+     "n": 23,
+     "median": 458563,
+     "p25": 292944,
+     "p75": 1000860
+    }
+   }
+  },
+  "08107": {
+   "name": "Routt County",
+   "source": "State of Colorado public parcel layer, as Routt County reports it",
+   "source_url": "https://gis.colorado.gov/public/rest/services/Address_and_Parcel",
+   "note": "Fractional shares are left out. Deed-restricted homes are not marked.",
+   "window": {
+    "start": "2024-03-11",
+    "end": "2026-03-11"
+   },
+   "sales": 1333,
+   "bulk_sales_dropped": 32,
+   "sales_without_location": 0,
+   "summary": {
+    "all": {
+     "n": 1333,
+     "median": 1078000,
+     "p25": 650000,
+     "p75": 1895000
+    },
+    "single_family": {
+     "n": 653,
+     "median": 1250000,
+     "p25": 679500,
+     "p75": 2375000
+    },
+    "condo_townhome": {
+     "n": 669,
+     "median": 954000,
+     "p25": 610000,
+     "p75": 1575000
+    },
+    "other": {
+     "n": 11,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   },
+   "condos_undercounted": false,
+   "unincorporated": {
+    "all": {
+     "n": 364,
+     "median": 1125000,
+     "p25": 711500,
+     "p75": 2000000
+    },
+    "single_family": {
+     "n": 330,
+     "median": 1182500,
+     "p25": 809375,
+     "p75": 2143750
+    },
+    "condo_townhome": {
+     "n": 34,
+     "median": 456250,
+     "p25": 365250,
+     "p75": 522250
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "08111": {
+   "name": "San Juan County",
+   "source": "State of Colorado public parcel layer, as San Juan County reports it",
+   "source_url": "https://gis.colorado.gov/public/rest/services/Address_and_Parcel",
+   "note": "Deed-restricted homes are not marked.",
+   "window": {
+    "start": "2024-01-06",
+    "end": "2026-01-06"
+   },
+   "sales": 58,
+   "bulk_sales_dropped": 0,
+   "sales_without_location": 0,
+   "summary": {
+    "all": {
+     "n": 58,
+     "median": 587500,
+     "p25": 327875,
+     "p75": 705750
+    },
+    "single_family": {
+     "n": 31,
+     "median": 600000,
+     "p25": 435000,
+     "p75": 795000
+    },
+    "condo_townhome": {
+     "n": 26,
+     "median": 442500,
+     "p25": 301375,
+     "p75": 696750
+    },
+    "other": {
+     "n": 1,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   },
+   "condos_undercounted": false,
+   "unincorporated": {
+    "all": {
+     "n": 31,
+     "median": 620000,
+     "p25": 307750,
+     "p75": 792500
+    },
+    "single_family": {
+     "n": 9,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "condo_townhome": {
+     "n": 22,
+     "median": 432000,
+     "p25": 290500,
+     "p75": 705000
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  }
+ },
+ "places": {
+  "0803620": {
+   "name": "Aspen city",
+   "county_fips": "08097",
+   "window": {
+    "start": "2024-09-03",
+    "end": "2026-09-03"
+   },
+   "summary": {
+    "all": {
+     "n": 364,
+     "median": 3450000,
+     "p25": 1083066,
+     "p75": 8343750
+    },
+    "single_family": {
+     "n": 91,
+     "median": 11800000,
+     "p25": 7175000,
+     "p75": 18975000
+    },
+    "condo_townhome": {
+     "n": 191,
+     "median": 3450000,
+     "p25": 2223500,
+     "p75": 5775000
+    },
+    "other": {
+     "n": 2,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "market": {
+     "n": 284,
+     "median": 4712500,
+     "p25": 2850000,
+     "p75": 10337500
+    },
+    "deed_restricted": {
+     "n": 80,
+     "median": 287386,
+     "p25": 213199,
+     "p75": 415081
+    }
+   }
+  },
+  "0804110": {
+   "name": "Avon town",
+   "county_fips": "08037",
+   "window": {
+    "start": "2024-02-24",
+    "end": "2026-02-24"
+   },
+   "summary": {
+    "all": {
+     "n": 72,
+     "median": 2275000,
+     "p25": 1333000,
+     "p75": 3342500
+    },
+    "single_family": {
+     "n": 67,
+     "median": 2335100,
+     "p25": 1440000,
+     "p75": 3422500
+    },
+    "condo_townhome": {
+     "n": 4,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 1,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0804935": {
+   "name": "Basalt town",
+   "county_fips": "08037",
+   "window": {
+    "start": "2024-02-24",
+    "end": "2026-02-24"
+   },
+   "summary": {
+    "all": {
+     "n": 62,
+     "median": 1607500,
+     "p25": 1183750,
+     "p75": 2199175
+    },
+    "single_family": {
+     "n": 61,
+     "median": 1600000,
+     "p25": 1170000,
+     "p75": 2196700
+    },
+    "condo_townhome": {
+     "n": 1,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0812450": {
+   "name": "Cathedral CDP",
+   "county_fips": "08053",
+   "window": {
+    "start": "2024-09-21",
+    "end": "2026-09-21"
+   },
+   "summary": {
+    "all": {
+     "n": 1,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "single_family": {
+     "n": 1,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0812900": {
+   "name": "Central city",
+   "county_fips": "08047",
+   "window": {
+    "start": "2024-03-27",
+    "end": "2026-03-27"
+   },
+   "summary": {
+    "all": {
+     "n": 27,
+     "median": 405000,
+     "p25": 319500,
+     "p75": 489500
+    },
+    "single_family": {
+     "n": 27,
+     "median": 405000,
+     "p25": 319500,
+     "p75": 489500
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0815302": {
+   "name": "Coal Creek CDP",
+   "county_fips": "08047",
+   "window": {
+    "start": "2024-03-27",
+    "end": "2026-03-27"
+   },
+   "summary": {
+    "all": {
+     "n": 2,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "single_family": {
+     "n": 2,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0818310": {
+   "name": "Crested Butte town",
+   "county_fips": "08051",
+   "window": {
+    "start": "2024-07-24",
+    "end": "2026-07-24"
+   },
+   "summary": {
+    "all": {
+     "n": 49,
+     "median": 1435000,
+     "p25": 600000,
+     "p75": 3050000
+    },
+    "single_family": {
+     "n": 26,
+     "median": 2995000,
+     "p25": 1856250,
+     "p75": 4688750
+    },
+    "condo_townhome": {
+     "n": 18,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 5,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0821155": {
+   "name": "Dotsero CDP",
+   "county_fips": "08037",
+   "window": {
+    "start": "2024-02-24",
+    "end": "2026-02-24"
+   },
+   "summary": {
+    "all": {
+     "n": 22,
+     "median": 588750,
+     "p25": 508125,
+     "p75": 633750
+    },
+    "single_family": {
+     "n": 22,
+     "median": 588750,
+     "p25": 508125,
+     "p75": 633750
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0822200": {
+   "name": "Eagle town",
+   "county_fips": "08037",
+   "window": {
+    "start": "2024-02-24",
+    "end": "2026-02-24"
+   },
+   "summary": {
+    "all": {
+     "n": 164,
+     "median": 1045000,
+     "p25": 783500,
+     "p75": 1749250
+    },
+    "single_family": {
+     "n": 155,
+     "median": 1050000,
+     "p25": 840000,
+     "p75": 1749500
+    },
+    "condo_townhome": {
+     "n": 7,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 2,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0823300": {
+   "name": "Edwards CDP",
+   "county_fips": "08037",
+   "window": {
+    "start": "2024-02-24",
+    "end": "2026-02-24"
+   },
+   "summary": {
+    "all": {
+     "n": 267,
+     "median": 2695000,
+     "p25": 1602500,
+     "p75": 4200000
+    },
+    "single_family": {
+     "n": 259,
+     "median": 2750000,
+     "p25": 1650000,
+     "p75": 4225000
+    },
+    "condo_townhome": {
+     "n": 8,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0823795": {
+   "name": "El Jebel CDP",
+   "county_fips": "08037",
+   "window": {
+    "start": "2024-02-24",
+    "end": "2026-02-24"
+   },
+   "summary": {
+    "all": {
+     "n": 62,
+     "median": 1447500,
+     "p25": 1177375,
+     "p75": 1747500
+    },
+    "single_family": {
+     "n": 62,
+     "median": 1447500,
+     "p25": 1177375,
+     "p75": 1747500
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0828830": {
+   "name": "Fulford CDP",
+   "county_fips": "08037",
+   "window": {
+    "start": "2024-02-24",
+    "end": "2026-02-24"
+   },
+   "summary": {
+    "all": {
+     "n": 7,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "single_family": {
+     "n": 7,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0833640": {
+   "name": "Gunnison city",
+   "county_fips": "08051",
+   "window": {
+    "start": "2024-07-24",
+    "end": "2026-07-24"
+   },
+   "summary": {
+    "all": {
+     "n": 147,
+     "median": 509000,
+     "p25": 322500,
+     "p75": 617500
+    },
+    "single_family": {
+     "n": 82,
+     "median": 595000,
+     "p25": 492500,
+     "p75": 680000
+    },
+    "condo_townhome": {
+     "n": 52,
+     "median": 307500,
+     "p25": 232625,
+     "p75": 437875
+    },
+    "other": {
+     "n": 13,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0833695": {
+   "name": "Gypsum town",
+   "county_fips": "08037",
+   "window": {
+    "start": "2024-02-24",
+    "end": "2026-02-24"
+   },
+   "summary": {
+    "all": {
+     "n": 182,
+     "median": 799500,
+     "p25": 693500,
+     "p75": 983000
+    },
+    "single_family": {
+     "n": 179,
+     "median": 800000,
+     "p25": 695000,
+     "p75": 981000
+    },
+    "condo_townhome": {
+     "n": 2,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 1,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0835070": {
+   "name": "Hayden town",
+   "county_fips": "08107",
+   "window": {
+    "start": "2024-03-11",
+    "end": "2026-03-11"
+   },
+   "summary": {
+    "all": {
+     "n": 75,
+     "median": 465000,
+     "p25": 392500,
+     "p75": 617500
+    },
+    "single_family": {
+     "n": 61,
+     "median": 500000,
+     "p25": 410000,
+     "p75": 649000
+    },
+    "condo_townhome": {
+     "n": 14,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0842330": {
+   "name": "Lake City town",
+   "county_fips": "08053",
+   "window": {
+    "start": "2024-09-21",
+    "end": "2026-09-21"
+   },
+   "summary": {
+    "all": {
+     "n": 27,
+     "median": 515000,
+     "p25": 374500,
+     "p75": 555000
+    },
+    "single_family": {
+     "n": 26,
+     "median": 502500,
+     "p25": 374250,
+     "p75": 557500
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 1,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0848555": {
+   "name": "Marble town",
+   "county_fips": "08051",
+   "window": {
+    "start": "2024-07-24",
+    "end": "2026-07-24"
+   },
+   "summary": {
+    "all": {
+     "n": 4,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "single_family": {
+     "n": 4,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0850920": {
+   "name": "Minturn town",
+   "county_fips": "08037",
+   "window": {
+    "start": "2024-02-24",
+    "end": "2026-02-24"
+   },
+   "summary": {
+    "all": {
+     "n": 12,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "single_family": {
+     "n": 12,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0852570": {
+   "name": "Mount Crested Butte town",
+   "county_fips": "08051",
+   "window": {
+    "start": "2024-07-24",
+    "end": "2026-07-24"
+   },
+   "summary": {
+    "all": {
+     "n": 208,
+     "median": 729500,
+     "p25": 353950,
+     "p75": 1222500
+    },
+    "single_family": {
+     "n": 37,
+     "median": 2400000,
+     "p25": 1895000,
+     "p75": 3295000
+    },
+    "condo_townhome": {
+     "n": 171,
+     "median": 640000,
+     "p25": 319500,
+     "p75": 850000
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0855155": {
+   "name": "Oak Creek town",
+   "county_fips": "08107",
+   "window": {
+    "start": "2024-03-11",
+    "end": "2026-03-11"
+   },
+   "summary": {
+    "all": {
+     "n": 28,
+     "median": 437500,
+     "p25": 218500,
+     "p75": 585000
+    },
+    "single_family": {
+     "n": 24,
+     "median": 420250,
+     "p25": 194250,
+     "p75": 623750
+    },
+    "condo_townhome": {
+     "n": 4,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0858785": {
+   "name": "Phippsburg CDP",
+   "county_fips": "08107",
+   "window": {
+    "start": "2024-03-11",
+    "end": "2026-03-11"
+   },
+   "summary": {
+    "all": {
+     "n": 13,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "single_family": {
+     "n": 13,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0858960": {
+   "name": "Piedra CDP",
+   "county_fips": "08053",
+   "window": {
+    "start": "2024-09-21",
+    "end": "2026-09-21"
+   },
+   "summary": {
+    "all": {
+     "n": 1,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "single_family": {
+     "n": 1,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0859830": {
+   "name": "Pitkin town",
+   "county_fips": "08051",
+   "window": {
+    "start": "2024-07-24",
+    "end": "2026-07-24"
+   },
+   "summary": {
+    "all": {
+     "n": 9,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "single_family": {
+     "n": 7,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 2,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0863265": {
+   "name": "Red Cliff town",
+   "county_fips": "08037",
+   "window": {
+    "start": "2024-02-24",
+    "end": "2026-02-24"
+   },
+   "summary": {
+    "all": {
+     "n": 9,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "single_family": {
+     "n": 8,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 1,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0863650": {
+   "name": "Redstone CDP",
+   "county_fips": "08097",
+   "window": {
+    "start": "2024-09-03",
+    "end": "2026-09-03"
+   },
+   "summary": {
+    "all": {
+     "n": 5,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "single_family": {
+     "n": 5,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "market": {
+     "n": 5,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "deed_restricted": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0865685": {
+   "name": "Rollinsville CDP",
+   "county_fips": "08047",
+   "window": {
+    "start": "2024-03-27",
+    "end": "2026-03-27"
+   },
+   "summary": {
+    "all": {
+     "n": 4,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "single_family": {
+     "n": 4,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0870580": {
+   "name": "Silverton town",
+   "county_fips": "08111",
+   "window": {
+    "start": "2024-01-06",
+    "end": "2026-01-06"
+   },
+   "summary": {
+    "all": {
+     "n": 27,
+     "median": 575000,
+     "p25": 410000,
+     "p75": 652500
+    },
+    "single_family": {
+     "n": 22,
+     "median": 565000,
+     "p25": 420000,
+     "p75": 686250
+    },
+    "condo_townhome": {
+     "n": 4,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 1,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0871755": {
+   "name": "Snowmass Village town",
+   "county_fips": "08097",
+   "window": {
+    "start": "2024-09-03",
+    "end": "2026-09-03"
+   },
+   "summary": {
+    "all": {
+     "n": 295,
+     "median": 2679000,
+     "p25": 1162500,
+     "p75": 5895000
+    },
+    "single_family": {
+     "n": 58,
+     "median": 8175000,
+     "p25": 5591250,
+     "p75": 11950000
+    },
+    "condo_townhome": {
+     "n": 224,
+     "median": 2109000,
+     "p25": 1086625,
+     "p75": 4252188
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "market": {
+     "n": 282,
+     "median": 2801250,
+     "p25": 1300000,
+     "p75": 6037500
+    },
+    "deed_restricted": {
+     "n": 13,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0871845": {
+   "name": "Somerset CDP",
+   "county_fips": "08051",
+   "window": {
+    "start": "2024-07-24",
+    "end": "2026-07-24"
+   },
+   "summary": {
+    "all": {
+     "n": 4,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "single_family": {
+     "n": 4,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0873825": {
+   "name": "Steamboat Springs city",
+   "county_fips": "08107",
+   "window": {
+    "start": "2024-03-11",
+    "end": "2026-03-11"
+   },
+   "summary": {
+    "all": {
+     "n": 834,
+     "median": 1222000,
+     "p25": 807750,
+     "p75": 2068750
+    },
+    "single_family": {
+     "n": 207,
+     "median": 2100000,
+     "p25": 1497500,
+     "p75": 3337500
+    },
+    "condo_townhome": {
+     "n": 616,
+     "median": 999000,
+     "p25": 700000,
+     "p75": 1642875
+    },
+    "other": {
+     "n": 11,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0880040": {
+   "name": "Vail town",
+   "county_fips": "08037",
+   "window": {
+    "start": "2024-02-24",
+    "end": "2026-02-24"
+   },
+   "summary": {
+    "all": {
+     "n": 120,
+     "median": 2862500,
+     "p25": 1670000,
+     "p75": 5775000
+    },
+    "single_family": {
+     "n": 104,
+     "median": 2900000,
+     "p25": 1693750,
+     "p75": 5812500
+    },
+    "condo_townhome": {
+     "n": 14,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 2,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0886200": {
+   "name": "Woody Creek CDP",
+   "county_fips": "08097",
+   "window": {
+    "start": "2024-09-03",
+    "end": "2026-09-03"
+   },
+   "summary": {
+    "all": {
+     "n": 10,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "single_family": {
+     "n": 6,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 1,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "market": {
+     "n": 7,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "deed_restricted": {
+     "n": 3,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0886475": {
+   "name": "Yampa town",
+   "county_fips": "08107",
+   "window": {
+    "start": "2024-03-11",
+    "end": "2026-03-11"
+   },
+   "summary": {
+    "all": {
+     "n": 19,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "single_family": {
+     "n": 18,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "condo_townhome": {
+     "n": 1,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  },
+  "0886668": {
+   "name": "York Gulch CDP",
+   "county_fips": "08047",
+   "window": {
+    "start": "2024-03-27",
+    "end": "2026-03-27"
+   },
+   "summary": {
+    "all": {
+     "n": 1,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "single_family": {
+     "n": 1,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "condo_townhome": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    },
+    "other": {
+     "n": 0,
+     "median": null,
+     "why": "fewer than 20 sales"
+    }
+   }
+  }
+ }
+}
