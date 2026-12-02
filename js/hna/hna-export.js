@@ -579,10 +579,19 @@
    * 2026: "didn't the median home value in aspen go up?"). */
   function _homeValueKind() {
     var src = _srcOf('statHomeValueSrc', '');
-    if (/^Zillow/i.test(src)) return { label: 'Typical home value (Zillow)', census: false };
-    if (/^County-adjusted Zillow/i.test(src)) return { label: 'Typical home value (estimate from county Zillow and Census)', census: false };
-    if (/FHFA/.test(src)) return { label: 'Home value (Census, carried forward with FHFA)', census: false };
-    return { label: 'Median home value (Census)', census: true };
+    var kind;
+    if (/^Zillow/i.test(src)) kind = { label: 'Typical home value (Zillow)', census: false };
+    else if (/^County-adjusted Zillow/i.test(src)) kind = { label: 'Typical home value (estimate from county Zillow and Census)', census: false };
+    else if (/FHFA/.test(src)) kind = { label: 'Home value (Census, carried forward with FHFA)', census: false };
+    else kind = { label: 'Median home value (Census)', census: true };
+    // The page card names the same reading (HNAUtils.homeValueLabel), so the
+    // files use the card's own words where the page has rendered them.
+    var v = document.getElementById('statHomeValue');
+    var card = v && v.closest ? v.closest('.stat') : null;
+    var k = card && card.querySelector('.k');
+    var pageLabel = k ? String(k.textContent || '').trim() : '';
+    if (pageLabel) kind.label = pageLabel;
+    return kind;
   }
   function _money(n) { return '$' + Math.round(Number(n)).toLocaleString('en-US'); }
   function _monShort(iso) {

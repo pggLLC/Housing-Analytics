@@ -328,6 +328,20 @@
     return info;
   }
 
+  /**
+   * The name of the home value reading the page shows, from the same source
+   * field as homeValueSourceText. A Zillow index is a typical value, not a
+   * median, so only the Census figure is called a median. The page card and
+   * the downloads both use this, so the file says what the screen says.
+   */
+  function homeValueLabel(info) {
+    const src = info && info.display ? info.display.source : null;
+    if (src === 'zhvi') return 'Typical home value (Zillow)';
+    if (src === 'county_zhvi_adjusted') return 'Typical home value (estimate from county Zillow and Census)';
+    if (src === 'fhfa_county_hpi_anchor') return 'Home value (Census, carried forward with FHFA)';
+    return 'Median home value (Census)';
+  }
+
   function homeValueSourceText(info) {
     if (!info) return '';
     const asOf = info.asOf || 'unknown vintage';
@@ -1433,6 +1447,7 @@
     srcLink,
     safeNum,
     homeValueInfo,
+    homeValueLabel,
     homeValueSourceText,
     acsEntryFor,
     acsSeriesText,

@@ -15,6 +15,14 @@
     return U().homeValueInfo ? U().homeValueInfo(profile) : { value: null, display: null, sourceLabel: 'ACS DP04_0089E', asOf: null };
   }
 
+  /** Set the home value card's heading (the .k beside #statHomeValue). */
+  function _setHomeValueCardLabel(text) {
+    const v = document.getElementById('statHomeValue');
+    const card = v && v.closest ? v.closest('.stat') : null;
+    const k = card && card.querySelector('.k');
+    if (k && text) k.textContent = text;
+  }
+
   function dataScopeBadge(scope, options) {
     if (window.DataScope && typeof window.DataScope.scopeBadge === 'function') {
       return window.DataScope.scopeBadge(scope, options || {});
@@ -657,6 +665,9 @@
     const homeInfo = homeValueInfo(profile);
     const homeVal = homeInfo.value;
     if (els.statHomeValue) els.statHomeValue.textContent = homeVal !== null ? fmtMoney(homeVal) : '—';
+    // The card names the reading it shows: a Zillow index is a typical value,
+    // and only the Census figure is a median.
+    _setHomeValueCardLabel(U().homeValueLabel ? U().homeValueLabel(homeInfo) : 'Median home value');
     if (els.statHomeValueSrc) {
       if (homeInfo.display) {
         els.statHomeValueSrc.textContent = U().homeValueSourceText ? U().homeValueSourceText(homeInfo) : homeInfo.sourceText;
@@ -10025,6 +10036,7 @@
       statNetMig: 'Not available',
     });
     var homeValueMetric = result.medianMetrics && result.medianMetrics.homeValue;
+    _setHomeValueCardLabel('Median home value');
     if (homeValueMetric && homeValueMetric.available) {
       var homeRange = homeValueMetric.min && homeValueMetric.max
         ? _ownFmtMoney(homeValueMetric.min.value) + ' - ' + _ownFmtMoney(homeValueMetric.max.value)
@@ -10198,6 +10210,7 @@
       exec.classList.add('hna-narrative-mount');
       exec.innerHTML = '<p style="margin:0;">' + escHtml(caption) + '</p>' + html;
     }
+    _setHomeValueCardLabel('Median home value');
     _combinedSetTextMap({
       statPop: 'Side-by-side',
       statPopSrc: 'Regional comparison uses each member digest, not a blended ACS profile.',
