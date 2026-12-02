@@ -12,7 +12,7 @@
   var esc = Shell.esc;
   var VENDOR = global.LAB_VENDOR;
   var LIVE_TOOL = 'https://cohoanalytics.com/deal-calculator.html?mode=ownership';
-  var FILES = { hud: 'data/hud-fmr-income-limits.json', programs: 'data/policy/developer-ownership-funding.json', resale: 'data/policy/resale-conventions.json' };
+  var FILES = { hud: 'data/hud-fmr-income-limits.json', chfa: 'data/chfa-income-rent-limits-2026.json', programs: 'data/policy/developer-ownership-funding.json', resale: 'data/policy/resale-conventions.json' };
 
   // The live mode's own resale inputs, labels and defaults (deal-calculator.js, "Resident over time"), each with a
   // note on what goes in it and where to find it.
@@ -41,8 +41,12 @@
   // deal-calculator.js readDealInputs → readOwnershipSources → computeOwnershipResale, at the pin.
   function build(s, ext, src) {
     var OF = global.OwnershipFinance, OR = global.OwnershipResale;
-    var target = s.target / 100, a = Q().ami4(src, s.county);
-    var price = isFinite(a) && a > 0 ? OF.maxAffordablePrice(a, target, undefined) : null;
+    var target = s.target / 100, a = Q().ami4(src, s.county), med = isFinite(a) && a > 0;
+    // The buyer's income is CHFA's published four-person limit at the target, as on the live calculator.
+    var pub = med ? Q().buyerIncome(src, s.county, s.target) : null;
+    // incomeBase, not base: the resale inputs below are a var named base, and var is function-scoped (Codex, HA #3139).
+    var incomeBase = med ? (pub != null ? pub / target : a) : NaN;
+    var price = med ? OF.maxAffordablePrice(incomeBase, target, undefined) : null;
     var num = function (id, dflt) { return parseFloat(ext[id]) || dflt; };
     var known = function (id) { var v = ext[id]; if (v == null || String(v).trim() === '') return null; var n = parseFloat(v); return isFinite(n) ? n : null; };
     var resale = null;
@@ -54,7 +58,7 @@
         // A blank loan balance or selling cost stays unknown, not $0 (Codex launch audit B3), as in deal-calculator.js.
         holdingPeriodYears: num('dc-own-resale-years', 5), remainingPrincipal: known('dc-own-resale-principal'),
         sellingCosts: known('dc-own-resale-costs'), marketAppreciation: num('dc-own-resale-appreciation', 0),
-        ami4Person: a, targetAmiPct: target, assumptions: undefined, maxAffordablePrice: undefined
+        ami4Person: incomeBase, targetAmiPct: target, assumptions: undefined, maxAffordablePrice: undefined
       };
       resale = {
         label: 'Resale convention screen - screening only',
@@ -66,7 +70,10 @@
       };
     }
     return { tdc: s.tdc, units: s.units, grossSf: ext.grossSf, ami4Person: a, targetAmiPct: target, hasAffordablePriceHelper: true,
-      maxAffordableSalePrice: price, developerFundingPrograms: (src.programs && src.programs.programs) || [], ownershipResale: resale,
+      maxAffordableSalePrice: price, incomeBase: incomeBase,
+      buyerIncome4Person: med ? (pub != null ? pub : a * target) : null,
+      buyerIncomeSource: med ? (pub != null ? 'chfa-published-limit' : 'hud-median-times-target') : null,
+      developerFundingPrograms: (src.programs && src.programs.programs) || [], ownershipResale: resale,
       countyFips: s.county || null };
   }
   function run(s, ext, src) { return global.DealEngine.computeForSaleFeasibility(build(s, ext, src)); }
@@ -167,8 +174,8 @@
   }
 
   // How the buyer's price was figured, as labeled tiles from OwnershipFinance's own capacity output.
-  function priceTiles(r) {
-    var cap = global.OwnershipFinance.computeBuyerCapacity(r.ami4Person, r.targetAmiPct), A = cap && cap.assumptions || {}, M = global.OwnershipFinance.MORTGAGE_RATE || {};
+  function priceTiles(r, b) {
+    var cap = global.OwnershipFinance.computeBuyerCapacity(b.incomeBase, r.targetAmiPct), A = cap && cap.assumptions || {}, M = global.OwnershipFinance.MORTGAGE_RATE || {};
     if (!cap) return '';
     var t = function (k, v) { return '<span class="tile"><small>' + esc(k) + '</small>' + esc(v) + '</span>'; };
     return '<div class="figured"><p><strong>How the buyer’s price is figured</strong></p><div class="tiles">' +
@@ -176,8 +183,7 @@
       t('Housing budget, ' + Math.round((A.frontEndRatio || 0) * 100) + '% of income', money(cap.monthlyBudget) + ' a month') + '<span aria-hidden="true">→</span>' +
       t('30-year loan at ' + ((A.rateAnnual || 0) * 100).toFixed(2) + '%', money(cap.maxLoan)) + '<span aria-hidden="true">+</span>' +
       t(Math.round((A.downPaymentRate || 0) * 100) + '% down and closing', money(cap.buyerCashRequired)) + '<span aria-hidden="true">=</span>' +
-      t('Price', money(cap.maxPrice)) + '</div><p class="note">Income is HUD’s ' + esc(String(data.hud.meta && data.hud.meta.income_limits_fiscal_year || '')) + ' four-person median for the county (<a href="' +
-      esc(data.hud.meta && data.hud.meta.url_il || 'https://www.huduser.gov/portal/datasets/il.html') + '">HUD</a>). The rate is ' + esc(M.source || 'Freddie Mac’s survey') + '. The budget covers the loan, tax, insurance and mortgage insurance.</p></div>';
+      t('Price', money(cap.maxPrice)) + '</div><p class="note">' + Q().incomeNote(b, Math.round(r.targetAmiPct * 100), data) + ' The rate is ' + esc(M.source || 'Freddie Mac’s survey') + '. The budget covers the loan, tax, insurance and mortgage insurance.</p></div>';
   }
 
   function step(n, title, sub, body, done) {
@@ -268,7 +274,7 @@
       step(1, 'Homes and buyers', county ? esc(county.county_name) + ', ' + esc(s.units == null ? '?' : String(s.units)) + ' homes for buyers earning ' + esc(String(s.target)) + '% of median income' : 'Pick the county first.',
         '<div class="field-grid"><label class="field">County<select name="sale:county" data-place-picker="Pick a county"><option value="">Pick a county</option>' + counties.map(function (c) {
           return '<option value="' + esc(c.fips) + '"' + (c.fips === s.county ? ' selected' : '') + '>' + esc(c.county_name) + '</option>';
-        }).join('') + '</select><span class="hint">Sets the HUD median income.</span></label>' +
+        }).join('') + '</select><span class="hint">Sets the income limits.</span></label>' +
         field('sale:units', 'Homes', s.units, ' min="1" step="1"', 'Homes for sale in the project.') +
         '<label class="field">Sold to buyers earning<select name="sale:target">' + Q().TARGETS.map(function (t) { return '<option value="' + t + '"' + (t === s.target ? ' selected' : '') + '>' + t + '% of median income</option>'; }).join('') +
         '</select><span class="hint">The income cap in the deed restriction or the program.</span></label></div>', !!county) +
@@ -290,7 +296,7 @@
           (pi.outcome.priceNote ? ' before selling costs (blank)' : '') +
           (pi.outcome.publicSubsidyRecaptured > 0 ? ', ' + esc(money(pi.outcome.publicSubsidyRecaptured)) + ' back to the public' : '')) + '<small>' + esc(pi.scenario || '') + ' market</small></dd></div>' : '') +
       '</dl>' + programList(s, r) + '</aside>';
-    return head + link + '<div class="sale-layout">' + board + inputs + '</div>' + priceTiles(r) +
+    return head + link + '<div class="sale-layout">' + board + inputs + '</div>' + priceTiles(r, build(s, x, data)) +
       '<section class="tool-section" aria-labelledby="sale-resale-h"><h2 id="sale-resale-h">When the home resells</h2><p>How each resale rule keeps the home affordable for the next buyer, after ' + esc(x['dc-own-resale-years'] || '5') + ' years, in a falling, steady and rising market.</p>' + resaleTable(r) + '</section>' +
       '<p class="note">Calculated by the COHO Deal Engine for homes for sale. Funding programs checked ' + esc(data.programs.meta && data.programs.meta.last_verified || '') + '. Screening only, not underwriting.</p>' +
       T.next('Next', [{ href: '#/for-sale', label: 'For-sale market study' }, { href: LIVE_TOOL, label: 'Every for-sale input on the full Deal Calculator ↗', secondary: true }, { href: '#/deal-calculator', label: 'Back to the Deal Calculator', secondary: true }]);
