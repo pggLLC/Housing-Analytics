@@ -28,6 +28,7 @@
         { label: 'Multifamily lens', lab: '#/places/multifamily', desc: 'Apartment stock, tenure, rent and cost burden.' },
         { label: 'Construction costs', lab: '#/places/costs', desc: 'Apartment building prices since 2020, and what happened.' },
         { label: 'Local incentives', lab: '#/places/incentives', desc: 'Which housing tools each county and town has adopted.' },
+        { label: 'Town housing plan', lab: '#/places/plan', desc: 'From the need to a plan: state deadlines, what is on record, next moves.' },
         { label: 'How towns attract affordable housing', lab: '#/places/attract-housing', desc: 'What a town or county can do, in order of what matters most.' }] }
     ] },
     // Money and deals (reorg step 2b, paul 23 Nov 2026 "build Home and the menu"): Opportunities and Build a deal in one
