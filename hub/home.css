@@ -295,13 +295,13 @@
 /* The five use-first ideas (paul, 2 Dec 2026 "build these five ideas"). No photos: the visitor's own place and its
    numbers are the picture. */
 /* 1. The top match's figures while the visitor types. */
-.hh-preview { margin-top: .6rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+.hh-preview { margin-top: .5rem; background: var(--card); color: var(--ink); border-radius: 12px; padding: .9rem 1rem; max-width: 32rem; box-shadow: 0 8px 24px var(--hero-shadow); }
 .hh-preview .hp-name { margin: 0 0 .4rem; font-weight: 700; font-size: 1.05rem; }
 .hh-preview .hp-facts { margin: 0; display: grid; gap: .35rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
 .hh-preview .hp-facts > div { border: 0; padding: 0; margin: 0; }
 .hh-preview .hp-facts dt { font-size: 13px; color: var(--muted); font-weight: 600; }
 .hh-preview .hp-facts dd { margin: 0; font-size: 15px; }
-.hh-found .hh-preview a.hp-open { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem 0 0; color: var(--pine); font-weight: 700; }
+.hh-preview a.hp-open { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem 0 0; color: var(--pine); font-weight: 700; }
 /* 2. A place's own picture: its renters as 100 squares, the share paying 30% or more filled. */
 .place-square { margin: 0 0 .6rem; display: flex; gap: .6rem; align-items: center; }
 .place-square svg { flex: none; display: block; }
@@ -337,8 +337,8 @@
 /* 5. Each way in shows a real result. */
 .hh-paths .hh-path-live { display: block; font-size: 13px; line-height: 1.35; color: var(--ink); background: color-mix(in srgb, var(--gold) 14%, transparent); border-radius: 8px; padding: .35rem .5rem; }
 .hh-paths .hh-path-live b { font-weight: 700; }
-.hh-paths .hl-k { display: inline-block; font-size: 11px; font-weight: 700; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 .3rem; margin-right: .2rem; }
-.hh-paths .hl-s { display: block; font-size: 12px; color: var(--muted); }
+.hh-paths .hl-k { display: inline-block; font-size: 11px; font-weight: 700; color: var(--slate-text); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 .3rem; margin-right: .2rem; }
+.hh-paths .hl-s { display: block; font-size: 12px; color: var(--slate-text); }
 .home-hero > .hh-paths .hh-path-live { grid-column: 2; }
 /* 3. A shorter phone Home: the figures, the three reasons and the two rent cards each sit in one row that swipes
    sideways, with the next card peeking so the row reads as more. Nothing is hidden; on wider screens nothing changes. */
@@ -355,3 +355,5 @@
 }
 .swipe-hint { display: none; }
 .hh-preview .metric-source, .hh-paths .metric-source { display: inline; border: 0; padding: 0; margin: 0; font-size: 12px; }
+.hh-paths .hh-paths-src { display: block; margin: .6rem 0 0; color: var(--hero-text); }
+.hh-paths .hh-paths-src a { color: var(--hero-ink); }

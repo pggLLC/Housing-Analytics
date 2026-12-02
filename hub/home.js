@@ -216,8 +216,9 @@
     var all = Pl.countyEntries().concat(Shell.inHub('places', function (e) { return e.role === 'generated-place'; }));
     var hits = all.filter(Shell.matches(q));
     return '<div class="hh-found"><p class="count" role="status">' + (hits.length === 0 ? 'No Colorado town or county matches. Check the spelling.' : hits.length > 6 ? 'Showing 6 of ' + hits.length + '. Type more to narrow the list.' : hits.length + (hits.length === 1 ? ' match.' : ' matches.')) + '</p>' +
-      '<ul>' + hits.slice(0, 6).map(function (e) { return '<li><a href="' + esc(homeHref(params, { town: e.geoid, q: '' })) + '">' + esc(e.label) + '</a></li>'; }).join('') + '</ul>' +
-      (q.trim().length >= 2 && hits.length ? preview(params, hits[0]) : '') + '</div>';
+      '<ul>' + hits.slice(0, 6).map(function (e) { return '<li><a href="' + esc(homeHref(params, { town: e.geoid, q: '' })) + '">' + esc(e.label) + '</a></li>'; }).join('') + '</ul></div>' +
+      // The preview sits after the list, not in it, so the list stays only the places to pick.
+      (q.trim().length >= 2 && hits.length ? preview(params, hits[0]) : '');
   }
 
   // The answer is the picture (paul, 2 Dec 2026 "build these five ideas", idea 1): while a visitor types, the top match's own
@@ -519,7 +520,13 @@
     var r = UI.load(ROUND), m = r.data && r.data.round && r.data.round.metadata;
     if (m && m.press_release_total_developments > 0 && m.press_release_total_units > 0) out.deal = '<span class="hh-path-live"><b>' + esc(m.round) + ': ' + num(m.press_release_total_developments) + ' projects, ' + num(m.press_release_total_units) + ' homes</b> funded <span class="hl-s">CHFA, ' + esc(m.announcement_date) + '</span></span>';
     var towns = Shell.inHub('places', function (e) { return e.role === 'generated-place'; }).length;
-    if (towns) out.site = '<span class="hh-path-live"><b>' + num(towns) + ' towns and CDPs</b> side by side, sorted your way <span class="hl-s">Census, HUD, CHFA</span></span>';
+    // A count of what the site covers, not a housing figure.
+    if (towns) out.site = '<span class="hh-path-live" data-no-source="definition"><b>' + num(towns) + ' towns and CDPs</b> side by side, sorted your way <span class="hl-s">Census, HUD, CHFA</span></span>';
+    // The cards are links, so their sources sit in one line under them (a link cannot hold a link).
+    var src = [];
+    if (out.need) src.push('<a href="' + HSRC.b25070 + '">Census ACS 2020–2024, B25070</a> (renters paying 30% or more)');
+    if (out.deal && m.press_release_url) src.push('<a href="' + esc(m.press_release_url) + '">CHFA 2026 Round One awards, ' + esc(m.announcement_date) + '</a>');
+    out.src = src.length ? '<p class="metric-source hh-paths-src">Sources: ' + src.join(' · ') + '</p>' : '';
     return out;
   }
 
@@ -534,7 +541,7 @@
     return '<section class="hh-paths" aria-label="Where to start"><ul>' + P.map(function (p) {
       return '<li><a href="' + p[3] + '"><span class="hh-icon">' + global.LabIcon.svg(ICON[p[0]]) + '</span>' +
         '<span class="hh-path-t">' + esc(p[1]) + '</span><span class="hh-path-d">' + esc(p[2]) + '</span>' + (live[p[0]] || '') + '<span class="hh-path-go">' + esc(p[4]) + ' →</span></a></li>';
-    }).join('') + '</ul></section>';
+    }).join('') + '</ul>' + (live.src || '') + '</section>';
   }
 
   // Five things to know about Colorado (reorg step 2b, paul 23 Nov 2026 "build Home and the menu"): the hero's figures
