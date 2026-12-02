@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-02T03:05:31.910Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-02T03:30:32.058Z. Do not edit by hand.
 
 ---
 
@@ -2576,7 +2576,7 @@
 | `test/phase3-comparison-ideas.test.js` | 11.4 KB |
 | `test/pipeline-financing-tracks.test.js` | 3.8 KB |
 | `test/pipeline-guards-a1.test.js` | 2.0 KB |
-| `test/pipeline-guards-a2.test.js` | 4.9 KB |
+| `test/pipeline-guards-a2.test.js` | 4.7 KB |
 | `test/place-chas-coverage-panel.test.js` | 2.9 KB |
 | `test/place-chas-lookup.test.js` | 7.1 KB |
 | `test/place-chas-method-honesty.test.js` | 8.3 KB |
