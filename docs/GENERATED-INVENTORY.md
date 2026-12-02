@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-02T11:20:19.055Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-02T11:46:38.557Z. Do not edit by hand.
 
 ---
 
@@ -2517,7 +2517,7 @@
 | `test/market-types.test.mjs` | 10.9 KB |
 | `test/mcm-palette.test.js` | 1.2 KB |
 | `test/member-chrome-popups.test.mjs` | 4.9 KB |
-| `test/member-short-pages.test.mjs` | 8.1 KB |
+| `test/member-short-pages.test.mjs` | 9.6 KB |
 | `test/member-sign-in.test.mjs` | 7.5 KB |
 | `test/messaging-need-not-erased.test.js` | 10.4 KB |
 | `test/methodology-registry.test.js` | 2.7 KB |
