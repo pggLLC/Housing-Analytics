@@ -571,6 +571,101 @@
     return t && t !== '\u2014' ? t : fallback;
   }
 
+  /* The headline home value is Zillow's typical value for most towns and the
+   * Census median for others (js/hna/hna-utils.js homeValueInfo). Its label
+   * says which, as the place page's card does ("Typical home value"), so a
+   * Zillow index is never called the median: Aspen's report read "Median home
+   * value $3,512,121" where the page's Census median is $819,900 (paul, 2 Dec
+   * 2026: "didn't the median home value in aspen go up?"). */
+  function _homeValueKind() {
+    var src = _srcOf('statHomeValueSrc', '');
+    var kind;
+    if (/^Zillow/i.test(src)) kind = { label: 'Typical home value (Zillow)', census: false };
+    else if (/^County-adjusted Zillow/i.test(src)) kind = { label: 'Typical home value (estimate from county Zillow and Census)', census: false };
+    else if (/FHFA/.test(src)) kind = { label: 'Home value (Census, carried forward with FHFA)', census: false };
+    else kind = { label: 'Median home value (Census)', census: true };
+    // The page card names the same reading (HNAUtils.homeValueLabel), so the
+    // files use the card's own words where the page has rendered them.
+    var v = document.getElementById('statHomeValue');
+    var card = v && v.closest ? v.closest('.stat') : null;
+    var k = card && card.querySelector('.k');
+    var pageLabel = k ? String(k.textContent || '').trim() : '';
+    if (pageLabel) kind.label = pageLabel;
+    return kind;
+  }
+  function _money(n) { return '$' + Math.round(Number(n)).toLocaleString('en-US'); }
+  function _monShort(iso) {
+    var t = Date.parse(iso);
+    return isNaN(t) ? String(iso || '') : new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  }
+  /** The other home value readings the place page sets beside the headline
+   *  (hub/hna.js homeValueNote): the Census median with its 90% margin when
+   *  the headline is not it, and the county Assessor's recorded sales where
+   *  data/hna/assessor-sales.json has them. Rows: { label, display, sub }. */
+  function _homeValueReadings(d) {
+    var out = [];
+    var geo = (d && d.geography) || {};
+    var geoid = String(geo.geoid || '');
+    if (!geoid || geo.combinedScreeningArea || !/^08\d{3}(\d{2})?$/.test(geoid)) return out;
+    var st = window.HNAState && window.HNAState.state;
+    var prof = (st && st.current && st.current.profile) || (st && st.lastProfile) || null;
+    if (prof && prof._geoid && String(prof._geoid) !== geoid) prof = null;
+    // Owners in the Census's top value bracket ("$2,000,000 or more"), when the profile carries it.
+    var top = prof ? _numOrNull(prof.B25075_027E) : null, owners = prof ? _numOrNull(prof.B25075_001E) : null;
+    out.topShare = top != null && owners ? top / owners : null;
+    if (!_homeValueKind().census) {
+      var med = prof ? _numOrNull(prof.DP04_0089E) : null;
+      if (med != null && med > 0) {
+        var R = window.ACSReliability;
+        var e = R && typeof R.forValue === 'function' ? R.forValue(geoid, 'DP04_0089E', med) : null;
+        out.push({ key: 'homeValueCensus', label: 'Median home value (Census)',
+          display: _money(med) + (e && e.m != null ? ' (\u00b1' + _money(e.m) + ')' : ''),
+          sub: ((d.vintages && d.vintages.acs) || 'ACS') + ', DP04_0089E: what owners said their homes were worth, deed-restricted homes included' +
+            (e && e.t === 'use_with_caution' ? '; a wide margin, so read it as a rough figure' : '') });
+      }
+    }
+    var f = _salesCache;
+    var isCounty = geoid.length === 5;
+    var rec = f ? (isCounty ? (f.counties || {})[geoid] : (f.places || {})[geoid]) : null;
+    var sm = rec && rec.summary;
+    if (sm) {
+      var cty = isCounty ? rec : (f.counties || {})[rec.county_fips] || {};
+      // Where a county's records miss most condo units, the headline is single-family homes (as on the page).
+      var sfOnly = !!cty.condos_undercounted;
+      var mk = sfOnly ? sm.single_family : sm.market || sm.all;
+      var w = rec.window || cty.window || {};
+      var when = w.start && w.end ? _monShort(w.start) + ' to ' + _monShort(w.end) : '';
+      var cp = !isCounty && rec.county_part;
+      var cpName = cp && (f.counties || {})[cp.fips] ? f.counties[cp.fips].name : null;
+      var where = (cty.source || 'County assessor records') + (when ? ', ' + when : '') +
+        (cp && cpName ? '. Sales in the ' + cpName + ' part, home to ' + Math.round(cp.share_of_people * 100) + '% of its people' : '');
+      if (mk && mk.median != null) {
+        out.push({ key: 'homeValueSales', label: sfOnly ? 'Recorded sales, single-family homes (median)' : sm.market ? 'Recorded sales, market homes (median)' : 'Recorded home sales (median)',
+          display: _money(mk.median) + ' (' + Number(mk.n).toLocaleString('en-US') + ' sales)', sub: where });
+      }
+      var dr = sm.deed_restricted;
+      if (dr && dr.median != null) {
+        out.push({ key: 'homeValueSalesDeed', label: 'Recorded sales, deed-restricted homes (median)',
+          display: _money(dr.median) + ' (' + Number(dr.n).toLocaleString('en-US') + ' sales)', sub: 'homes the Assessor marks as deed-restricted, same records and months' });
+      }
+    }
+    return out;
+  }
+  /** Why the readings differ, saying only what the file shows. */
+  function _homeValueReadingsNote(rows) {
+    if (!rows || !rows.length) return '';
+    var kind = _homeValueKind();
+    var census = kind.census || rows.some(function (r) { return r.key === 'homeValueCensus'; });
+    var sales = rows.some(function (r) { return r.key === 'homeValueSales'; });
+    var n = 1 + (kind.census ? 0 : census ? 1 : 0) + (sales ? 1 : 0);
+    var out = [(n === 3 ? 'Three' : 'Two') + ' readings of home value.'];
+    if (/Zillow\)$/.test(kind.label)) out.push('Zillow\u2019s typical value is a model of market homes today.');
+    if (census) out.push('The Census median is what owners said their homes were worth in the survey years, deed-restricted homes included' +
+      (rows.topShare >= 0.05 ? '; its top bracket is "$2,000,000 or more", which holds ' + Math.round(rows.topShare * 100) + '% of owners here, so it cannot show how far above $2 million those homes go' : '') + '.');
+    if (sales) out.push('Recorded sales are what homes actually sold for, from the county Assessor; each home counts its last sale.');
+    return out.join(' ');
+  }
+
   /** Executive-snapshot rows, labelled as the page's stat cards are. */
   function _snapshotRows(d) {
     var s = (d && d.snapshot) || {};
@@ -578,7 +673,7 @@
     return [
       { key: 'population',            label: _cardLabel('statPop', 'Population'),                         value: s.population,            sub: 'ACS DP05 total' },
       { key: 'medianHouseholdIncome', label: _cardLabel('statMhi', 'Median household income'),            value: s.medianHouseholdIncome, sub: 'ACS DP03' },
-      { key: 'medianHomeValue',       label: _cardLabel('statHomeValue', 'Median home value'),            value: s.medianHomeValue,       sub: _srcOf('statHomeValueSrc', 'Source not shown on the page when exported') },
+      { key: 'medianHomeValue',       label: _homeValueKind().label,                                      value: s.medianHomeValue,       sub: _srcOf('statHomeValueSrc', 'Source not shown on the page when exported') },
       { key: 'medianGrossRent',       label: _cardLabel('statRent', 'Median gross rent'),                 value: s.medianGrossRent,       sub: 'Renter-occupied DP04' },
       { key: 'ownerRenterTenure',     label: _cardLabel('statTenure', 'Renter-occupied (tenure)'),        value: s.ownerRenterTenure,     sub: 'DP04 tenure' },
       { key: 'rentBurden30Plus',      label: _cardLabel('statRentBurden', 'Rent burdened (30% or more)'),   value: s.rentBurden30Plus,      sub: 'ACS DP04 GRAPI' },
@@ -888,11 +983,28 @@
     return _gapFilesPromise;
   }
   try { _loadGapFiles(); } catch (_) { /* non-fatal */ }
-  /** Resolves once the ranking index and both gap files have loaded or failed. */
+  /* Recorded home sales by town and county (data/hna/assessor-sales.json,
+     scripts/hna/build_assessor_sales.py): the third home value reading the
+     place page shows beside Zillow and the Census median. */
+  var _salesCache = null;
+  var _salesPromise = null;
+  function _loadAssessorSales() {
+    if (_salesCache) return Promise.resolve(_salesCache);
+    if (_salesPromise) return _salesPromise;
+    var _fetcher = (typeof window.safeFetchJSON === 'function')
+      ? window.safeFetchJSON
+      : function (u) { return fetch(u, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }); };
+    _salesPromise = Promise.resolve(_fetcher('data/hna/assessor-sales.json', { cache: 'no-store' }))
+      .then(function (j) { _salesCache = j && j.counties ? j : null; return _salesCache; })
+      .catch(function () { _salesPromise = null; return null; });
+    return _salesPromise;
+  }
+  /** Resolves once the ranking index, both gap files and the sales file have loaded or failed. */
   function _exportDataReady() {
     return Promise.all([
       Promise.resolve().then(_loadRankingIndex).catch(function () { return null; }),
-      Promise.resolve().then(_loadGapFiles).catch(function () { return null; })
+      Promise.resolve().then(_loadGapFiles).catch(function () { return null; }),
+      Promise.resolve().then(_loadAssessorSales).catch(function () { return null; })
     ]);
   }
   /** The gap record and its sign for a 7-digit place or 5-digit county, or null. */
@@ -1488,6 +1600,7 @@
       ['Median Home Value (displayed)',          d.snapshot.medianHomeValue],
       // The home value is a Zillow index for most towns and ACS DP04 for others: the file says which.
       ['Median Home Value source',               _srcOf('statHomeValueSrc', 'Source not shown on the page when exported')],
+      ['Median Home Value is',                   _homeValueKind().label],
       ['Median Gross Rent (displayed)',          d.snapshot.medianGrossRent],
       ['Owner / Renter Tenure',                  d.snapshot.ownerRenterTenure],
       ['Rent Burden \u226530% of income',             d.snapshot.rentBurden30Plus],
@@ -2367,6 +2480,12 @@
       }).map(function (r) {
         return { label: _pdfPlain(r.label), value: _pdfPlain(r.display), sub: r.reason ? _pdfPlain(r.reason) : r.sub };
       }));
+      // The other home value readings, as the place page sets them beside the headline.
+      var hvRows = _homeValueReadings(data);
+      if (hvRows.length) {
+        drawTableSimple(hvRows.map(function (r) { return { label: _pdfPlain(r.label + ': ' + r.sub), value: _pdfPlain(r.display) }; }));
+        drawNarrative(_pdfPlain(_homeValueReadingsNote(hvRows)));
+      }
       if (!free) drawChart('chartIncomeDistribution', 'Households by income.', 190);
 
       // The free summary carries SB24-174's basics as figures, without the chapters' charts (paul, 2 Dec 2026): households,
@@ -2777,6 +2896,10 @@
         if (free && SUMMARY_SNAPSHOT_SKIP[r.key]) return;
         summary.addRow({ k: r.label, v: r.display, n: r.reason || r.sub });
       });
+      // The other home value readings, with what each one measures.
+      var hvRowsX = _homeValueReadings(d);
+      hvRowsX.forEach(function (r) { summary.addRow({ k: r.label, v: r.display, n: r.sub }); });
+      if (hvRowsX.length) summary.addRow({ k: 'Home value: why the readings differ', n: _homeValueReadingsNote(hvRowsX) });
 
       // AMI gap: numbers as numbers (a real 0 stays 0), same labels as the PDF.
       summary.addRow({});

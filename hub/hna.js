@@ -336,7 +336,8 @@
     chfaLimits: 'data/chfa-income-rent-limits-2026.json', decade: 'data/hna/place-decade-trends.json', placeChas: 'data/hna/place-chas.json', est26: 'data/hna/estimate-2026.json',
     deals: 'data/deals/index.json', crossCounty: 'data/hna/cross-county-places.json', transit: 'data/hna/transit-zone-by-geography.json',
     thiz: 'data/policy/thiz-map-status.json', prop123: 'data/policy/prop123_jurisdictions.json',
-    laws: 'data/policy/state-housing-laws.json', vacancy: 'data/hna/vacancy-status.json' };
+    laws: 'data/policy/state-housing-laws.json', vacancy: 'data/hna/vacancy-status.json', sales: 'data/hna/assessor-sales.json',
+    acsRel: 'data/hna/acs-reliability.json' };
   // Prop 123's steps, as the live chapter's compliance checklist sets them out, with the statute for each.
   var P123_STEPS = [
     ['Set the baseline (2024–2026)', 'Homes affordable to renters at or below 60% AMI and to buyers at or below 100% AMI, counted from 2017–2021 ACS, HUD CHAS or DOLA’s baseline tool (C.R.S. 29-32-101(2), 29-32-105(1)(c)). From 2027 the baseline no longer sets the goal (HB26-1313).'],
@@ -1948,8 +1949,171 @@
         all + ' actions in ' + ACTIONS.length + ' groups; ' + n + ' marked as started in this browser.');
     }
 
+    // Three readings of home value side by side, and why they differ (paul, 2 Dec 2026: "add the home value
+    // note"). Zillow models market homes now; the Census median is owners' own 2020-2024 estimate, deed-restricted
+    // homes included, with "$2,000,000 or more" as its top bracket; recorded sales (data/hna/assessor-sales.json,
+    // county assessor records) are what homes sold for. Shown where a county's sales are built, or where Zillow and
+    // the Census differ by half or more, or where a quarter of owners sit in the top bracket.
+    function homeValueNote() {
+      var sf = extraFile(EXTRA.sales), meta = (sf && sf.meta) || {};
+      var rec = sf && (isCounty ? (sf.counties || {})[geoid] : (sf.places || {})[geoid]);
+      var cty = sf && (sf.counties || {})[isCounty ? geoid : ((c.summary && c.summary.geo) || {}).containingCounty];
+      var sm = rec && rec.summary, hasMk = sm && sm.market;
+      // Where a county's records miss most condo units (Eagle in the state layer), the headline is single-family
+      // homes, so the figure says what it measures.
+      var sfOnly = !!(cty && cty.condos_undercounted);
+      var mk = sm && (sfOnly ? sm.single_family : hasMk ? sm.market : sm.all), dr = sm && sm.deed_restricted;
+      var mv = m('median_home_value'), isZ = mv && /zhvi|zillow/i.test(String(mv.source_id || '') + String(mv.source || ''));
+      var zv = isZ ? Number(mv.value) : null, cv = pv('DP04_0089E'), top = pv('B25075_027E'), own = pv('B25075_001E');
+      var topShare = top != null && own ? top / own : null;
+      var apart = zv && cv ? Math.max(zv / cv, cv / zv) : null;
+      var showSales = mk && mk.median != null;
+      if (!showSales && !(apart >= 1.5) && !(topShare >= 0.25)) return '';
+      var mon = function (x) { var t = Date.parse(x); return isNaN(t) ? x : new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }); };
+      var win = rec && rec.window ? mon(rec.window.start) + ' to ' + mon(rec.window.end) : '';
+      var srcName = rec && cty ? cty.source : rec ? rec.source : null, srcUrl = cty ? cty.source_url : null;
+      var part = function (label, x) { return x && x.median != null ? label + ' ' + money(x.median) + ' (' + num(x.n) + ' sales)' : null; };
+      // A town in more than one county takes its sales from its main county only (data/hna/assessor-sales.json).
+      var cp = !isCounty && rec && rec.county_part, cpName = cp && sf.counties[cp.fips] ? sf.counties[cp.fips].name : null;
+      var partNote = cp && cpName ? ' Sales in the ' + cpName + ' part, home to ' + pct(cp.share_of_people * 100, 0) + ' of its people.' : '';
+      var card = '', split = '';
+      if (showSales) {
+        card = '<div class="metrics">' + Pl.card(sfOnly ? 'Recorded sales, single-family homes' : hasMk ? 'Recorded sales, market homes' : 'Recorded home sales', money(mk.median),
+          'Median of ' + num(mk.n) + (sfOnly ? ' single-family' : ' home') + ' sales, ' + win + '.' + partNote, (srcName || 'County assessor records') + (win ? ', ' + win : ''), srcUrl, here) + '</div>';
+        var types = sfOnly ? [] : [part('single-family', sm.single_family), part('condos and townhomes', sm.condo_townhome)].filter(Boolean);
+        split = (types.length ? 'Recorded sales by type: ' + types.join('; ') + '.' : '') +
+          (dr ? (dr.median != null ? ' Deed-restricted homes, which the Assessor marks: ' + money(dr.median) + ' (' + num(dr.n) + ' sales).' : ' Deed-restricted homes: ' + num(dr.n) + ' sales, too few for a median.') : '') +
+          (sfOnly ? ' Most condo units are not separate parcels in this county\u2019s records, so condo sales are left out of this figure.' : '');
+      }
+      var bits = [];
+      if (zv) bits.push('Zillow’s typical value (' + money(zv) + ') is a model of market homes today.');
+      if (cv) bits.push('The Census median (' + money(cv) + ', ' + acs + ') is what owners said their own homes were worth, deed-restricted homes included' +
+        (topShare >= 0.05 ? '; its top bracket is “$2,000,000 or more”, which holds ' + pct(topShare * 100, 0) + ' of owners here, so it cannot show how far above $2 million those homes go' : '') + '.');
+      if (showSales) bits.push('Recorded sales are what homes actually sold for' + (hasMk ? ', with the Assessor’s deed-restricted homes shown apart' : '') + '; each home counts its last sale, and a median needs ' + (meta.min_sales_for_median || 20) + ' sales.');
+      else if (sf && sf.meta) bits.push('Recorded sale prices are not built for ' + (countyName || 'this county') + ' yet' + (meta.not_yet && countyName && meta.not_yet[countyName.replace(/ County$/, '')] ? ': ' + meta.not_yet[countyName.replace(/ County$/, '')] : '.'));
+      return '<h3>Home values: three readings, and why they differ</h3>' + card + (split ? '<p>' + esc(split.trim()) + '</p>' : '') + '<p class="note">' + bits.map(esc).join(' ') + '</p>';
+    }
+
+    // "Check these numbers" (paul, 2 Dec 2026: "this type of exposure on every page ... specific to the town/county"):
+    // for each headline figure, every reading the HA files hold for this place, its source and year, its published
+    // margin, and how far apart the readings sit, so a reviewer who knows the place can see where a figure comes from
+    // and how far off it can be. Readings only: nothing here replaces a figure above. Files: acs-reliability.json
+    // (published 90% margins), estimate-2026.json (State households for 2026, the 2020 Census full count and HUD's
+    // 2018-2022 counts), forecast-error.json (past forecast misses).
+    function checkNumbers() {
+      var rel = extraFile(EXTRA.acsRel), est = est26Rec() || (function () {
+        var f = extraFile(EXTRA.est26), r = f && (isCounty ? f.counties : f.places); return r && r[geoid]; })();
+      // The 2020 Census full count (DHC H4) travels in estimate-2026.json (households_census_2020 and
+      // renter_share.census_2020): data/hna/source is held out of the public build.
+      var ar = rel && rel.geos && rel.geos[geoid], H4 = 'https://data.census.gov/table/DECENNIALDHC2020.H4';
+      var t20 = est && est.households_census_2020 ? { occupied: est.households_census_2020,
+        share: est.renter_share && est.renter_share.census_2020 != null ? est.renter_share.census_2020 * 100 : null } : null;
+      var survey = function (x) { return x.s === 'acs1' ? 'Census survey, ' + x.y : 'Census survey, ' + (x.y - 4) + '–' + x.y; };
+      var TIER = { good: 'a small margin for its size', fair: 'a fair margin: good for comparing, not for fine differences', use_with_caution: 'a wide margin: read it as a rough figure' };
+      var moe = function (x, f) { return x.m != null ? ' (±' + f(x.m) + ')' : ''; };
+      var li = function (val, what, src, url) { return '<li><strong>' + esc(val) + '</strong> ' + esc(what) + (src ? ' <small>(' + Pl.srcLine(src, url) + ')</small>' : '') + '</li>'; };
+      var row = function (title, items, note) { items = items.filter(Boolean); return items.length ? '<h3>' + esc(title) + '</h3><ul>' + items.join('') + '</ul>' + (note ? '<p class="note">' + esc(note) + '</p>' : '') : ''; };
+      // How far a reading sits from the reference (the 2020 full count), as a share of the reference, so "N% above"
+      // and "N% below" mean the same thing either way.
+      var apart = function (a, ref) { return Math.round(Math.abs(a - ref) / ref * 100); };
+      var out = [];
+      // Households: the survey, the full count, the State's estimate, HUD.
+      var own = ar && ar.DP04_0046E, rent = ar && ar.DP04_0047E;
+      var hhA = own && rent && own.e != null && rent.e != null ? { e: own.e + rent.e, m: own.m != null && rent.m != null ? Math.round(Math.sqrt(own.m * own.m + rent.m * rent.m)) : null, s: own.s, y: own.y } : null;
+      var hud = est && est.renter && est.owner && est.renter.chas_2018_2022 && est.owner.chas_2018_2022 ? est.renter.chas_2018_2022.households + est.owner.chas_2018_2022.households : null;
+      var hhNote = null;
+      if (hhA && t20 && t20.occupied) {
+        var gap = apart(hhA.e, t20.occupied);
+        hhNote = gap <= 10 ? 'The survey and the 2020 full count are ' + gap + '% apart.' :
+          'The survey reads ' + gap + '% ' + (hhA.e > t20.occupied ? 'above' : 'below') + ' the 2020 full count. The survey counts anyone staying two months or more and is a sample, so in places with many seasonal residents, or few households, it can read well off the count.';
+      }
+      out.push(row('Households', [
+        hhA && li(num(hhA.e) + moe(hhA, num), survey(hhA) + ', a sample', 'Census ACS, DP04', acsUrl('DP04')),
+        t20 && t20.occupied && li(num(t20.occupied), '2020 Census, a full count (April 2020)', '2020 Census DHC, H4', H4),
+        est && est.households && (function (h) { return li(num(est.households.est) + ' (likely ' + num(est.households.low) + '–' + num(est.households.high) + ')', h.what, h.src); })(est26Hh(est)),
+        hud && li(num(hud), 'HUD, 2018–2022 (Census survey, reworked by HUD)', 'HUD CHAS 2018–2022', LINKS.chas)
+      ], hhNote));
+      // Renter share.
+      var rs = est && est.renter_share, rp = ar && ar.DP04_0047PE, shares = [];
+      if (t20 && t20.share != null) shares.push(t20.share);
+      if (rp && rp.e != null) shares.push(rp.e);
+      if (rs && rs.chas_2018_2022 != null) shares.push(rs.chas_2018_2022 * 100);
+      out.push(row('Share of households who rent', [
+        rp && rp.e != null && li(pct(rp.e) + (rp.m != null ? ' (±' + Number(rp.m).toFixed(1).replace(/\.0$/, '') + ' points)' : ''), survey(rp), 'Census ACS, DP04', acsUrl('DP04')),
+        t20 && t20.share != null && li(pct(t20.share), '2020 Census, full count', '2020 Census DHC, H4', H4),
+        rs && rs.chas_2018_2022 != null && li(pct(rs.chas_2018_2022 * 100), 'HUD, 2018–2022', 'HUD CHAS 2018–2022', LINKS.chas)
+      ], shares.length > 1 ? 'The readings span ' + (Math.max.apply(null, shares) - Math.min.apply(null, shares)).toFixed(1).replace(/\.0$/, '') + ' points.' : null));
+      // Renters paying over 30% of income.
+      var rb = ar && ar.rent_burden_30plus, hb = est && est.renter && est.renter.burden_rate_chas_2018_2022;
+      out.push(row('Renters paying over 30% of income', [
+        rb && rb.e != null && li(pct(rb.e) + (rb.m != null ? ' (±' + Number(rb.m).toFixed(1).replace(/\.0$/, '') + ' points)' : ''), survey(rb) + ', renters who reported their income', 'Census ACS, DP04', acsUrl('DP04')),
+        hb != null && li(pct(hb * 100), 'HUD, 2018–2022, all renter households', 'HUD CHAS 2018–2022', LINKS.chas)
+      ], rb && rb.e != null && hb != null ? 'They are ' + Math.abs(rb.e - hb * 100).toFixed(1).replace(/\.0$/, '') + ' points apart: different years, and the survey leaves out renters with no income or no cash rent.' : null));
+      // Single survey figures: the published margin, and what it means.
+      var one = function (title, k, f) {
+        var x = ar && ar[k];
+        if (!x || x.e == null) return '';
+        return row(title, [li(f(x.e) + moe(x, f), survey(x), 'Census ACS, ' + k.split('_')[0], acsUrl(k.split('_')[0]))], x.t && TIER[x.t] ? 'The survey’s 90% margin is ' + TIER[x.t] + '.' : null);
+      };
+      out.push(one('Median household income', 'DP03_0062E', money));
+      out.push(one('Median rent', 'DP04_0134E', money));
+      var hv = ar && ar.DP04_0089E;
+      if (hv && hv.e != null) out.push(row('Home value', [li(money(hv.e) + moe(hv, money), survey(hv) + ', owners’ own estimates', 'Census ACS, DP04', acsUrl('DP04'))],
+        (hv.t && TIER[hv.t] ? 'The survey’s 90% margin is ' + TIER[hv.t] + '. ' : '') + (homeValueNote() ? 'Other readings are set beside it under “Home values: three readings” above.' : '')));
+      // The 20-year need rests on the State's county forecast; past forecasts' misses for counties of this size.
+      var fe = extraFile(EXTRA.forecastError), cf = isCounty ? geoid : fips, pj = cf && extraFile(EXTRA.projection(cf));
+      if (fe && fe.errorPct && fe.sizeClasses && pj && pj.population_dola) {
+        var pop0 = pj.population_dola[0], k = fe.sizeClasses.map(function (sc) { return pop0 >= sc.min && (sc.max == null || pop0 < sc.max); }).indexOf(true), errs = fe.errorPct[k];
+        if (errs && errs[9] != null && errs[19] != null) out.push(row('Homes needed over 20 years', [
+          li('±' + errs[9] + '% at 10 years, ±' + errs[19] + '% at 20', 'how far two in three past trend forecasts missed for Colorado counties of ' + (function (sc) { return !sc.min ? 'under ' + num(sc.max) : sc.max == null ? num(sc.min) + ' or more' : num(sc.min) + ' to ' + num(sc.max); })(fe.sizeClasses[k]) + ' people', fe.source || 'State Demography Office estimates', LINKS.dola)
+        ], 'The 20-year need starts from the State’s forecast for ' + (isCounty ? entry.label : countyName) + ', so it carries at least this much doubt.'));
+      }
+      var html = out.filter(Boolean).join('');
+      if (out.filter(Boolean).length < 2) return '';
+      var Tf = global.LabTpl, intro = '<p>Each figure on this page comes from one source. Here is every reading COHO holds for ' + esc(String(entry.label || '').replace(/ \((city|town|CDP)\)$/, '')) + ', with its year and its published margin, so you can see how far off a figure can be.</p>';
+      return Tf && Tf.fold ? Tf.fold('Check these numbers: every source, and how far off each can be', '', intro + html, { id: 'check-numbers' }) : '<h2>Check these numbers</h2>' + intro + html;
+    }
+
     var t = {};
 
+    // The free report's basics on the free page (paul, 2 Dec 2026: "the site does not show all of the information that is
+    // in the free downloads"). The summary PDF and workbook (HA js/hna/hna-export.js: households, the existing stock, jobs
+    // and commuting, and the opening findings) give these to everyone, so the page shows them too, inside the More numbers
+    // fold under the first answer. Each figure names the source the files name. Duplicates of the member chapters' cards
+    // are kept on purpose (paul, 24 Nov: duplicates are fine where the figure matters to the page).
+    function basics() {
+      var hh = pv('DP02_0001E'), size = pv('DP02_0016E');
+      // Family households as the live page counts them (HA js/hna/hna-renderers.js statFamilyHh): married couples plus
+      // other family householders who do not live alone.
+      var a = pv('DP02_0002E'), mn = pv('DP02_0006E'), ma = pv('DP02_0008E'), fn = pv('DP02_0010E'), fa = pv('DP02_0012E');
+      var fam = a == null && mn == null && fn == null ? null : (a || 0) + Math.max(0, (mn || 0) - (ma || 0)) + Math.max(0, (fn || 0) - (fa || 0));
+      // Income to rent the median rent at 30% of income, as the report's opening finding works it.
+      var rent = v('gross_rent_median'), inc = v('median_hh_income'), rentNeed = rent != null ? Math.round(rent * 12 / 0.3) : null;
+      // Colorado's renter burden from the same margins file and the same Census period as this place's, or none.
+      var rel = extraFile(EXTRA.acsRel), hr = rel && rel.geos && rel.geos[geoid] && rel.geos[geoid].rent_burden_30plus,
+        co = rel && rel.geos && rel.geos['08'] && rel.geos['08'].rent_burden_30plus;
+      var same = hr && co && hr.e != null && co.e != null && hr.s === co.s && hr.y === co.y;
+      var period = function (x) { return x.s === 'acs1' ? x.y + ' 1-year' : (x.y - 4) + '\u2013' + x.y; };
+      var cards = [
+        hh == null ? '' : Pl.card('Households', num(hh), size != null ? size + ' people per household' : null, acs + ', DP02', acsUrl('DP02'), here),
+        fam == null ? '' : Pl.card('Family households', num(fam), 'Married couples, and householders living with relatives', acs + ', DP02', acsUrl('DP02'), here),
+        pv('DP02_0014E') == null ? '' : Pl.card('Households with children under 18', num(pv('DP02_0014E')), null, acs + ', DP02', acsUrl('DP02'), here),
+        pv('DP02_0015E') == null ? '' : Pl.card('Households with someone 65 or older', num(pv('DP02_0015E')), null, acs + ', DP02', acsUrl('DP02'), here),
+        pv('DP02_0072E') == null ? '' : Pl.card('Residents with a disability', num(pv('DP02_0072E')), 'Civilians outside institutions such as nursing homes', acs + ', DP02', acsUrl('DP02'), here),
+        mc('Single-family detached homes', 'pct_sf_detached', function (x) { return pct(x); }, 'Share of all homes'),
+        rentNeed == null ? '' : Pl.card('Income needed to rent the median rent', money(rentNeed), 'Keeps ' + money(rent) + ' a month at 30% of income.' +
+          (inc != null ? (rentNeed > inc ? ' The median household earns ' + money(rentNeed - inc) + ' less.' : ' The median household earns enough.') : ''), acs + ', DP04 and DP03', acsUrl('DP04'), here),
+        mc('Renters at or below 30% AMI paying over 30% of income', 'pct_burdened_lte30', function (x) { return pct(x, 0); }),
+        // Whole percents: this file sums DP04's two rounded shares (Colorado 52.8%), the report quotes Census's
+        // count-based rate (52.9%); both are 53%, so the page and the report never disagree on Colorado.
+        same ? Pl.card('Renters paying 30% or more: here and in Colorado', pct(hr.e, 0) + ' here', 'Colorado: ' + pct(co.e, 0) + ', the same Census survey, ' + period(co) + ', rounded.', 'Census ACS ' + period(co) + ', DP04', acsUrl('DP04'), null) : '',
+        mc('Workers commuting in', 'in_commuters', num),
+        mc('Local jobs held by in-commuters', 'commute_ratio', function (x) { return pct(x, 0); })
+      ].join('');
+      if (!cards) return '';
+      return '<h2 id="sec-basics" tabindex="-1">Households, homes and jobs</h2><p>The basics the free report and workbook carry, each with its source.</p>' +
+        '<div class="metrics">' + cards + '</div>' + payBands();
+    }
     t.overview = function () {
       // The live Executive Snapshot's eight figures: the four above, renter share, income to buy, rent burden and commute.
       var hm = m('median_home_value'), inc = v('median_hh_income'), need = hm ? buyIncome(hm.value) : null, OF = global.OwnershipFinance;
@@ -1960,7 +2124,7 @@
       var gapPart = place ? (Tf && Tf.fold && Pl.ladder && Pl.ladder(place) ? Tf.fold('Show the numbers: renters and homes in every income band', '', Pl.gapChart(place), { level: 3 }) : Pl.gapChart(place)) : '';
       // The snapshot and the county comparison share one fold under the answer (simplicity check, paul 1 Dec 2026);
       // every figure stays on the page and opens on tap, find-in-page and print.
-      var snapFold = function (html) { return Tf && Tf.fold ? Tf.fold('More numbers: people, rents, home values, and the county side by side', '', html, { id: 'more-numbers' }) : html; };
+      var snapFold = function (html) { return Tf && Tf.fold ? Tf.fold('More numbers: households, jobs, rents, home values, and the county side by side', '', html, { id: 'more-numbers' }) : html; };
       return gapPart + snapFold('<h2>Executive snapshot</h2><div class="metrics">' +
         Pl.card('Population', num(pv('DP05_0001E')), null, acs, acsUrl('DP05'), here) +
         mc('Median household income', 'median_hh_income', money) +
@@ -1969,7 +2133,7 @@
         mc('Renter-occupied homes', 'pct_renters', function (x) { return pct(x); }) +
         (need == null ? '' : Pl.card('Income needed to buy', money(need), gapNote, sourceOf(hm, ctx) + '; ' + (OF.MORTGAGE_RATE.rateAnnual * 100).toFixed(2) + '% rate, ' + OF.MORTGAGE_RATE.source, sourceUrl(hm, ctx), buyScope())) +
         Pl.card('Mean commute', commute == null ? null : Math.round(commute) + ' min', 'One way, for workers who live here', acs + ', S0801', acsUrl('S0801'), here) +
-        '</div>' + versusCounty()) + '<h2>Need at a glance: renters and owners</h2><div class="metrics">' +
+        '</div>' + basics() + homeValueNote() + versusCounty()) + '<h2>Need at a glance: renters and owners</h2><div class="metrics">' +
         // The digest's shortfall is never below 0: where homes priced for the group outnumber its renter households it
         // reads 0 (scripts/hna/build_ranking_index.py clamps a surplus), so the card names a shortfall, not a signed
         // difference, and says what 0 means (functionality audit F4, 19 Nov 2026).
@@ -1986,7 +2150,7 @@
         '<div class="metrics">' +
         mc('HNA priority score (need and opportunity)', 'overall_need_score', function (x) { return Number(x).toFixed(1); }, 'From 0 to 100: 55% need, 45% opportunity, so not need alone') +
         mc('Statewide need and opportunity rank', 'rank', function (x) { return '#' + x; }, 'Among Colorado counties, places and CDPs. 55% need, 45% opportunity, so not need alone') +
-        '</div>';
+        '</div>' + checkNumbers();
     };
 
     t.people = function () {
@@ -2365,7 +2529,7 @@
         end: function (r) { var x = r[2]; return num(x.cost_burdened_30pct) + ' of ' + num(x.total) + ' burdened'; },
         answer: lo && lo.pct_cost_burdened_30 != null ? Math.round(lo.pct_cost_burdened_30 * 100) + '% of renters at 30% AMI or less pay over 30% of income; ' + num(lo50) + ' renter households at or below 50% AMI do, the group tax credit rents at 60% AMI serve most directly.' : null,
         note: 'HUD publishes these four income tiers plus the group above 100% AMI; finer tiers are not in the source.' + (isCounty ? '' : cr.hudPlace ? ' These are HUD’s own figures for the town, the same place data the homes-short count above uses.' : ' This panel shares the town’s figures out from its census tracts by population, so they are estimates. HUD also publishes CHAS for places; the homes-short count above uses that.') + est26How(), est: est26Line(),
-        source: est26Rec() ? Pl.srcLine([[label, LINKS.chas], ['2026 estimate: State Demography Office households (V2025) with HUD’s burden rates', 'https://demography.dola.colorado.gov/assets/html/population.html']]) : Pl.srcLine(label, LINKS.chas) });
+        source: est26Rec() ? Pl.srcLine([[label, LINKS.chas], ['2026 estimate: ' + est26Hh(est26Rec()).label + ' with HUD’s burden rates', 'https://demography.dola.colorado.gov/assets/html/population.html']]) : Pl.srcLine(label, LINKS.chas) });
     }
     // The 2026 estimate (HA data/hna/estimate-2026.json): SDO households, the Census-led renter share, HUD's burden
     // rates. One line under HUD's count, with its likely range; it never replaces HUD's figures.
@@ -2396,7 +2560,17 @@
         ((r.flags || []).indexOf('surveys_disagree_on_tenure') > -1 ? ' The census and the surveys also disagree on how many households here rent.' : '');
       var src = String(sourceOf(x, ctx) || '').replace(x.note ? ' \u00b7 ' + x.note : '', '');
       return Pl.card(title, pct(x.value), detail,
-        [[src, sourceUrl(x, ctx)], ['State Demography Office households (V2025)', 'https://demography.dola.colorado.gov/assets/html/population.html'], ['HUD CHAS 2018–2022 burden rates', LINKS.chas]], null, at);
+        [[src, sourceUrl(x, ctx)], [est26Hh(r).label, 'https://demography.dola.colorado.gov/assets/html/population.html'], ['HUD CHAS 2018–2022 burden rates', LINKS.chas]], null, at);
+    }
+    // Where a 2026 estimate's households come from, read off the record's own method field (Codex P1 on HA #3151):
+    // a county reads the State Demography Office's forecast; a town is COHO's estimate grown from the office's July
+    // 2025 town figure; a place the office does not estimate is COHO's estimate grown from the Census survey, so it
+    // is no separate check on the survey and must not be labelled as the State's.
+    function est26Hh(r) {
+      var hs = String(r && r.households_source || ''), SDO = ['State Demography Office (V2025)', 'https://demography.dola.colorado.gov/assets/html/population.html'];
+      if (/^SDO households 2026/.test(hs)) return { what: 'State Demography Office, 2026 county forecast (the likely range is COHO’s)', src: [SDO], label: 'State Demography Office households (V2025)' };
+      if (/^SDO town/.test(hs)) return { what: 'COHO’s 2026 estimate: the State Demography Office’s July 2025 town estimate, grown with its county forecast', src: [SDO], label: 'State Demography Office town households (V2025), grown by COHO' };
+      return { what: 'COHO’s 2026 estimate: the Census survey figure grown with the State Demography Office’s county forecast, so it is not a separate check on the survey', src: [['Census ACS 2020–2024, DP04', acsUrl('DP04')], SDO], label: 'Census ACS 2020–2024 households, grown by COHO with State Demography Office county growth (V2025)' };
     }
     function est26How() {
       var r = est26Rec();
@@ -2958,11 +3132,11 @@
   // HA #2875): summary figures and charts, not the whole assessment. qa/place-extras.test.js holds this list to the builder's.
   // The workbook does give a chart in those sections its sheet; their tables and text are what neither file holds
   // (release check, 2 Dec 2026: the note said the workbook had no housing type, Prop 123 or bedroom sheets).
-  var REPORT_HOLDS = 'Both carry the summary figures and charts: the workbook gives each chart on the page a sheet, and the PDF leaves out the income distribution, age of stock, bedroom mix, projection, labor market and wage charts. ' +
-    'Neither holds the tables and text of the maps, HUD and CHFA rent and income limit tables, rent triangulation, second homes and short-term rentals, special needs housing, Proposition 123 compliance, PMA delineation, renter need by bedroom count, affordable ownership need, housing type feasibility, Colorado market conditions or the housing action plan checklist: read those on this page.';
+  var REPORT_HOLDS = 'Both carry the summary figures and charts: the workbook gives each chart on the page a sheet with its picture, and the PDF adds a map of where the place is and leaves out the age pyramid, senior growth, scenario, job trend and Proposition 123 charts. ' +
+    'Neither holds the tables and text of the maps (the interactive maps on this page), HUD and CHFA rent and income limit tables, rent triangulation, second homes and short-term rentals, special needs housing, Proposition 123 compliance, PMA delineation, renter need by bedroom count, affordable ownership need, housing type feasibility, Colorado market conditions or the housing action plan checklist: read those on this page.';
   // On the public site the chapters are for members (paul, 2 Dec 2026, "Trim the free files"), so the two files are
   // the free summary: the builder is told so (__HNA_summaryEdition) and carries only what the Overview shows.
-  var REPORT_HOLDS_FREE = 'Both are the free summary: the basics SB24-174 asks for, as figures and tables. That is households, the existing stock, need by income, DOLA\u2019s Tables 1 to 4, jobs by pay, commuting and the law\u2019s check, with their sources. ' +
+  var REPORT_HOLDS_FREE = 'Both are the free summary: the basics SB24-174 asks for, as figures and tables, with a map of where the place is and the income band chart. That is households, the existing stock, need by income, DOLA\u2019s Tables 1 to 4, jobs by pay, commuting and the law\u2019s check, with their sources. ' +
     'The chapters\u2019 detail and charts, the projections and scenarios, need by bedroom and building type, and the action plan are for members.';
   function reportFree() { return !!(Shell.memberOnly && Shell.memberOnly()); }
   var reportFrame = null, reportBusy = false;

@@ -32,6 +32,7 @@
     "high": 204759
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 178525,
    "renter_share": {
     "census_2020": 0.3355,
     "acs_2020_2024": 0.314,
@@ -151,6 +152,7 @@
     "high": 6832
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 6377,
    "renter_share": {
     "census_2020": 0.4199,
     "acs_2020_2024": 0.441,
@@ -273,6 +275,7 @@
     "high": 269089
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 250206,
    "renter_share": {
     "census_2020": 0.3752,
     "acs_2020_2024": 0.353,
@@ -392,6 +395,7 @@
     "high": 6505
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 5792,
    "renter_share": {
     "census_2020": 0.2137,
     "acs_2020_2024": 0.199,
@@ -513,6 +517,7 @@
     "high": 1691
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 1575,
    "renter_share": {
     "census_2020": 0.2946,
     "acs_2020_2024": 0.285,
@@ -635,6 +640,7 @@
     "high": 2118
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 1805,
    "renter_share": {
     "census_2020": 0.3557,
     "acs_2020_2024": 0.348,
@@ -758,6 +764,7 @@
     "high": 139285
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 132551,
    "renter_share": {
     "census_2020": 0.3905,
     "acs_2020_2024": 0.38,
@@ -877,6 +884,7 @@
     "high": 35839
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 29682,
    "renter_share": {
     "census_2020": 0.3775,
     "acs_2020_2024": 0.373,
@@ -996,6 +1004,7 @@
     "high": 10516
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 8411,
    "renter_share": {
     "census_2020": 0.2612,
     "acs_2020_2024": 0.259,
@@ -1117,6 +1126,7 @@
     "high": 805
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 745,
    "renter_share": {
     "census_2020": 0.2617,
     "acs_2020_2024": 0.274,
@@ -1240,6 +1250,7 @@
     "high": 4824
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 4391,
    "renter_share": {
     "census_2020": 0.2478,
     "acs_2020_2024": 0.184,
@@ -1363,6 +1374,7 @@
     "high": 3202
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 2896,
    "renter_share": {
     "census_2020": 0.2276,
     "acs_2020_2024": 0.235,
@@ -1485,6 +1497,7 @@
     "high": 1690
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 1594,
    "renter_share": {
     "census_2020": 0.2252,
     "acs_2020_2024": 0.21,
@@ -1607,6 +1620,7 @@
     "high": 1608
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 1317,
    "renter_share": {
     "census_2020": 0.2688,
     "acs_2020_2024": 0.305,
@@ -1730,6 +1744,7 @@
     "high": 2637
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 2219,
    "renter_share": {
     "census_2020": 0.1758,
     "acs_2020_2024": 0.147,
@@ -1852,6 +1867,7 @@
     "high": 13790
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 13075,
    "renter_share": {
     "census_2020": 0.2437,
     "acs_2020_2024": 0.221,
@@ -1973,6 +1989,7 @@
     "high": 362328
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 317326,
    "renter_share": {
     "census_2020": 0.5334,
     "acs_2020_2024": 0.512,
@@ -2092,6 +2109,7 @@
     "high": 991
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 932,
    "renter_share": {
     "census_2020": 0.1996,
     "acs_2020_2024": 0.187,
@@ -2215,6 +2233,7 @@
     "high": 156784
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 129862,
    "renter_share": {
     "census_2020": 0.2293,
     "acs_2020_2024": 0.226,
@@ -2334,6 +2353,7 @@
     "high": 23232
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 20760,
    "renter_share": {
     "census_2020": 0.3513,
     "acs_2020_2024": 0.341,
@@ -2453,6 +2473,7 @@
     "high": 11720
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 9376,
    "renter_share": {
     "census_2020": 0.0894,
     "acs_2020_2024": 0.05,
@@ -2574,6 +2595,7 @@
     "high": 314634
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 272683,
    "renter_share": {
     "census_2020": 0.3438,
     "acs_2020_2024": 0.338,
@@ -2693,6 +2715,7 @@
     "high": 19513
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 17871,
    "renter_share": {
     "census_2020": 0.2399,
     "acs_2020_2024": 0.244,
@@ -2812,6 +2835,7 @@
     "high": 24323
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 22364,
    "renter_share": {
     "census_2020": 0.341,
     "acs_2020_2024": 0.304,
@@ -2931,6 +2955,7 @@
     "high": 2816
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 2608,
    "renter_share": {
     "census_2020": 0.1956,
     "acs_2020_2024": 0.125,
@@ -3054,6 +3079,7 @@
     "high": 8236
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 7006,
    "renter_share": {
     "census_2020": 0.3055,
     "acs_2020_2024": 0.266,
@@ -3175,6 +3201,7 @@
     "high": 7761
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 7135,
    "renter_share": {
     "census_2020": 0.3748,
     "acs_2020_2024": 0.332,
@@ -3297,6 +3324,7 @@
     "high": 398
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 375,
    "renter_share": {
     "census_2020": 0.24,
     "acs_2020_2024": 0.239,
@@ -3420,6 +3448,7 @@
     "high": 3483
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 3195,
    "renter_share": {
     "census_2020": 0.2792,
     "acs_2020_2024": 0.249,
@@ -3542,6 +3571,7 @@
     "high": 672
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 656,
    "renter_share": {
     "census_2020": 0.2957,
     "acs_2020_2024": 0.289,
@@ -3665,6 +3695,7 @@
     "high": 253718
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 237676,
    "renter_share": {
     "census_2020": 0.3072,
     "acs_2020_2024": 0.293,
@@ -3784,6 +3815,7 @@
     "high": 625
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 581,
    "renter_share": {
     "census_2020": 0.2719,
     "acs_2020_2024": 0.313,
@@ -3907,6 +3939,7 @@
     "high": 3026
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 2893,
    "renter_share": {
     "census_2020": 0.2976,
     "acs_2020_2024": 0.274,
@@ -4030,6 +4063,7 @@
     "high": 3231
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 3075,
    "renter_share": {
     "census_2020": 0.3444,
     "acs_2020_2024": 0.244,
@@ -4153,6 +4187,7 @@
     "high": 25995
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 23487,
    "renter_share": {
     "census_2020": 0.3276,
     "acs_2020_2024": 0.291,
@@ -4272,6 +4307,7 @@
     "high": 159347
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 144360,
    "renter_share": {
     "census_2020": 0.3625,
     "acs_2020_2024": 0.36,
@@ -4391,6 +4427,7 @@
     "high": 6964
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 6373,
    "renter_share": {
     "census_2020": 0.303,
     "acs_2020_2024": 0.314,
@@ -4512,6 +4549,7 @@
     "high": 2178
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 1980,
    "renter_share": {
     "census_2020": 0.3465,
     "acs_2020_2024": 0.283,
@@ -4635,6 +4673,7 @@
     "high": 8441
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 7919,
    "renter_share": {
     "census_2020": 0.3319,
     "acs_2020_2024": 0.337,
@@ -4756,6 +4795,7 @@
     "high": 70280
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 63133,
    "renter_share": {
     "census_2020": 0.2865,
     "acs_2020_2024": 0.275,
@@ -4875,6 +4915,7 @@
     "high": 477
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 424,
    "renter_share": {
     "census_2020": 0.1981,
     "acs_2020_2024": 0.303,
@@ -4998,6 +5039,7 @@
     "high": 5588
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 5352,
    "renter_share": {
     "census_2020": 0.3152,
     "acs_2020_2024": 0.306,
@@ -5121,6 +5163,7 @@
     "high": 11419
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 10806,
    "renter_share": {
     "census_2020": 0.2804,
     "acs_2020_2024": 0.238,
@@ -5242,6 +5285,7 @@
     "high": 19934
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 17482,
    "renter_share": {
     "census_2020": 0.2686,
     "acs_2020_2024": 0.246,
@@ -5361,6 +5405,7 @@
     "high": 11493
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 10519,
    "renter_share": {
     "census_2020": 0.3207,
     "acs_2020_2024": 0.327,
@@ -5482,6 +5527,7 @@
     "high": 8049
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 7676,
    "renter_share": {
     "census_2020": 0.3576,
     "acs_2020_2024": 0.311,
@@ -5604,6 +5650,7 @@
     "high": 2683
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 2297,
    "renter_share": {
     "census_2020": 0.2416,
     "acs_2020_2024": 0.175,
@@ -5727,6 +5774,7 @@
     "high": 8519
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 7810,
    "renter_share": {
     "census_2020": 0.1303,
     "acs_2020_2024": 0.138,
@@ -5848,6 +5896,7 @@
     "high": 1929
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 1814,
    "renter_share": {
     "census_2020": 0.2767,
     "acs_2020_2024": 0.281,
@@ -5971,6 +6020,7 @@
     "high": 8613
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 8027,
    "renter_share": {
     "census_2020": 0.3993,
     "acs_2020_2024": 0.372,
@@ -6093,6 +6143,7 @@
     "high": 5030
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 4730,
    "renter_share": {
     "census_2020": 0.334,
     "acs_2020_2024": 0.329,
@@ -6215,6 +6266,7 @@
     "high": 72088
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 67095,
    "renter_share": {
     "census_2020": 0.3378,
     "acs_2020_2024": 0.311,
@@ -6334,6 +6386,7 @@
     "high": 2779
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 2592,
    "renter_share": {
     "census_2020": 0.3067,
     "acs_2020_2024": 0.257,
@@ -6457,6 +6510,7 @@
     "high": 5129
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 4789,
    "renter_share": {
     "census_2020": 0.312,
     "acs_2020_2024": 0.329,
@@ -6580,6 +6634,7 @@
     "high": 11576
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 10388,
    "renter_share": {
     "census_2020": 0.2835,
     "acs_2020_2024": 0.24,
@@ -6701,6 +6756,7 @@
     "high": 3229
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 2835,
    "renter_share": {
     "census_2020": 0.2988,
     "acs_2020_2024": 0.231,
@@ -6824,6 +6880,7 @@
     "high": 421
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 369,
    "renter_share": {
     "census_2020": 0.3848,
     "acs_2020_2024": 0.471,
@@ -6947,6 +7004,7 @@
     "high": 3874
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 3597,
    "renter_share": {
     "census_2020": 0.4034,
     "acs_2020_2024": 0.37,
@@ -7070,6 +7128,7 @@
     "high": 1129
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 1086,
    "renter_share": {
     "census_2020": 0.3112,
     "acs_2020_2024": 0.282,
@@ -7192,6 +7251,7 @@
     "high": 13466
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 12939,
    "renter_share": {
     "census_2020": 0.3606,
     "acs_2020_2024": 0.279,
@@ -7315,6 +7375,7 @@
     "high": 11541
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 10621,
    "renter_share": {
     "census_2020": 0.1779,
     "acs_2020_2024": 0.19,
@@ -7436,6 +7497,7 @@
     "high": 2013
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 1933,
    "renter_share": {
     "census_2020": 0.2623,
     "acs_2020_2024": 0.264,
@@ -7558,6 +7620,7 @@
     "high": 139538
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 113995,
    "renter_share": {
     "census_2020": 0.2761,
     "acs_2020_2024": 0.24,
@@ -7677,6 +7740,7 @@
     "high": 4035
    },
    "households_source": "SDO households 2026 (V2025 forecast)",
+   "households_census_2020": 3852,
    "renter_share": {
     "census_2020": 0.3094,
     "acs_2020_2024": 0.311,
@@ -7801,6 +7865,7 @@
     "high": 1409
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1036,
    "renter_share": {
     "census_2020": 0.1293,
     "acs_2020_2024": 0.144,
@@ -7927,6 +7992,7 @@
     "high": 539
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 419,
    "renter_share": {
     "census_2020": 0.5131,
     "acs_2020_2024": 0.609,
@@ -8052,6 +8118,7 @@
     "high": 230
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 214,
    "renter_share": {
     "census_2020": 0.243,
     "acs_2020_2024": 0.266,
@@ -8176,6 +8243,7 @@
     "high": 903
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 661,
    "renter_share": {
     "census_2020": 0.9879,
     "acs_2020_2024": 1.0,
@@ -8257,6 +8325,7 @@
     "high": 718
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 700,
    "renter_share": {
     "census_2020": 0.3043,
     "acs_2020_2024": 0.249,
@@ -8381,6 +8450,7 @@
     "high": 4017
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 3839,
    "renter_share": {
     "census_2020": 0.5541,
     "acs_2020_2024": 0.557,
@@ -8505,6 +8575,7 @@
     "high": 777
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 576,
    "renter_share": {
     "census_2020": 0.3194,
     "acs_2020_2024": 0.276,
@@ -8630,6 +8701,7 @@
     "high": 548
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 304,
    "renter_share": {
     "census_2020": 0.227,
     "acs_2020_2024": 0.177,
@@ -8755,6 +8827,7 @@
     "high": 159
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 141,
    "renter_share": {
     "census_2020": 0.4113,
     "acs_2020_2024": 0.424,
@@ -8879,6 +8952,7 @@
     "high": 65
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 79,
    "renter_share": {
     "census_2020": 0.3544,
     "acs_2020_2024": 0.0,
@@ -8961,6 +9035,7 @@
     "high": 354
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 219,
    "renter_share": {
     "census_2020": 0.0548,
     "acs_2020_2024": 0.193,
@@ -9087,6 +9162,7 @@
     "high": 77
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 12,
    "renter_share": {
     "census_2020": 0.0833,
     "acs_2020_2024": 0.474,
@@ -9169,6 +9245,7 @@
     "high": 309
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 298,
    "renter_share": {
     "census_2020": 0.3893,
     "acs_2020_2024": 0.252,
@@ -9294,6 +9371,7 @@
     "high": 4267
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 3178,
    "renter_share": {
     "census_2020": 0.2637,
     "acs_2020_2024": 0.238,
@@ -9419,6 +9497,7 @@
     "high": 34
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 47,
    "renter_share": {
     "census_2020": 0.2128,
     "acs_2020_2024": 0.0,
@@ -9501,6 +9580,7 @@
     "high": 215
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 138,
    "renter_share": {
     "census_2020": 0.0942,
     "acs_2020_2024": 0.107,
@@ -9626,6 +9706,7 @@
     "high": 754
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 525,
    "renter_share": {
     "census_2020": 0.2171,
     "acs_2020_2024": 0.175,
@@ -9752,6 +9833,7 @@
     "high": 103
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 93,
    "renter_share": {
     "census_2020": 0.3118,
     "acs_2020_2024": 0.359,
@@ -9877,6 +9959,7 @@
     "high": 51124
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 49545,
    "renter_share": {
     "census_2020": 0.272,
     "acs_2020_2024": 0.247,
@@ -9998,6 +10081,7 @@
     "high": 3592
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 3540,
    "renter_share": {
     "census_2020": 0.452,
     "acs_2020_2024": 0.429,
@@ -10122,6 +10206,7 @@
     "high": 420
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 335,
    "renter_share": {
     "census_2020": 0.1254,
     "acs_2020_2024": 0.03,
@@ -10204,6 +10289,7 @@
     "high": 40
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 55,
    "renter_share": {
     "census_2020": 0.1818,
     "acs_2020_2024": 0.0,
@@ -10286,6 +10372,7 @@
     "high": 1110
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 709,
    "renter_share": {
     "census_2020": 0.2412,
     "acs_2020_2024": 0.135,
@@ -10411,6 +10498,7 @@
     "high": 154168
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 140590,
    "renter_share": {
     "census_2020": 0.4003,
     "acs_2020_2024": 0.376,
@@ -10532,6 +10620,7 @@
     "high": 2602
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2375,
    "renter_share": {
     "census_2020": 0.5229,
     "acs_2020_2024": 0.523,
@@ -10656,6 +10745,7 @@
     "high": 247
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 230,
    "renter_share": {
     "census_2020": 0.2957,
     "acs_2020_2024": 0.036,
@@ -10782,6 +10872,7 @@
     "high": 132
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 105,
    "renter_share": {
     "census_2020": 0.2762,
     "acs_2020_2024": 0.0,
@@ -10864,6 +10955,7 @@
     "high": 1949
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1758,
    "renter_share": {
     "census_2020": 0.4329,
     "acs_2020_2024": 0.407,
@@ -10988,6 +11080,7 @@
     "high": 2859
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 2109,
    "renter_share": {
     "census_2020": 0.3348,
     "acs_2020_2024": 0.298,
@@ -11113,6 +11206,7 @@
     "high": 1192
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1049,
    "renter_share": {
     "census_2020": 0.2831,
     "acs_2020_2024": 0.275,
@@ -11237,6 +11331,7 @@
     "high": 1621
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 985,
    "renter_share": {
     "census_2020": 0.201,
     "acs_2020_2024": 0.116,
@@ -11361,6 +11456,7 @@
     "high": 5193
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 4310,
    "renter_share": {
     "census_2020": 0.4202,
     "acs_2020_2024": 0.327,
@@ -11486,6 +11582,7 @@
     "high": 5473
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 3879,
    "renter_share": {
     "census_2020": 0.198,
     "acs_2020_2024": 0.125,
@@ -11610,6 +11707,7 @@
     "high": 66
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 69,
    "renter_share": {
     "census_2020": 0.2174,
     "acs_2020_2024": 0.358,
@@ -11735,6 +11833,7 @@
     "high": 454
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 255,
    "renter_share": {
     "census_2020": 0.1216,
     "acs_2020_2024": 0.157,
@@ -11860,6 +11959,7 @@
     "high": 6773
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 5300,
    "renter_share": {
     "census_2020": 0.0479,
     "acs_2020_2024": 0.042,
@@ -11985,6 +12085,7 @@
     "high": 61
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 57,
    "renter_share": {
     "census_2020": 0.4737,
     "acs_2020_2024": 0.295,
@@ -12110,6 +12211,7 @@
     "high": 128
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 118,
    "renter_share": {
     "census_2020": 0.1356,
     "acs_2020_2024": 0.275,
@@ -12235,6 +12337,7 @@
     "high": 416
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 353,
    "renter_share": {
     "census_2020": 0.1841,
     "acs_2020_2024": 0.287,
@@ -12361,6 +12464,7 @@
     "high": 359
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 350,
    "renter_share": {
     "census_2020": 0.2486,
     "acs_2020_2024": 0.246,
@@ -12485,6 +12589,7 @@
     "high": 38
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 16,
    "renter_share": {
     "census_2020": 0.0,
     "acs_2020_2024": 0.0,
@@ -12566,6 +12671,7 @@
     "high": 123
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 80,
    "renter_share": {
     "census_2020": 0.175,
     "acs_2020_2024": 0.0,
@@ -12648,6 +12754,7 @@
     "high": 18
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 14,
    "renter_share": {
     "census_2020": 0.2857,
     "acs_2020_2024": 0.0,
@@ -12729,6 +12836,7 @@
     "high": 57
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 67,
    "renter_share": {
     "census_2020": 0.2836,
     "acs_2020_2024": 0.0,
@@ -12811,6 +12919,7 @@
     "high": 125
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 117,
    "renter_share": {
     "census_2020": 0.2393,
     "acs_2020_2024": 0.178,
@@ -12935,6 +13044,7 @@
     "high": 44051
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 43565,
    "renter_share": {
     "census_2020": 0.5354,
     "acs_2020_2024": 0.528,
@@ -13056,6 +13166,7 @@
     "high": 305
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 294,
    "renter_share": {
     "census_2020": 0.0476,
     "acs_2020_2024": 0.014,
@@ -13180,6 +13291,7 @@
     "high": 20
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 7,
    "renter_share": {
     "census_2020": 0.0,
     "acs_2020_2024": 0.0,
@@ -13261,6 +13373,7 @@
     "high": 27
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 23,
    "renter_share": {
     "census_2020": 0.3478,
     "acs_2020_2024": 0.216,
@@ -13386,6 +13499,7 @@
     "high": 2373
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2275,
    "renter_share": {
     "census_2020": 0.411,
     "acs_2020_2024": 0.198,
@@ -13511,6 +13625,7 @@
     "high": 135
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 42,
    "renter_share": {
     "census_2020": 0.1905,
     "acs_2020_2024": 0.0,
@@ -13593,6 +13708,7 @@
     "high": 66
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 50,
    "renter_share": {
     "census_2020": 0.22,
     "acs_2020_2024": 0.229,
@@ -13719,6 +13835,7 @@
     "high": 16046
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 13246,
    "renter_share": {
     "census_2020": 0.3153,
     "acs_2020_2024": 0.285,
@@ -13840,6 +13957,7 @@
     "high": 250
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 277,
    "renter_share": {
     "census_2020": 0.1011,
     "acs_2020_2024": 0.128,
@@ -13965,6 +14083,7 @@
     "high": 104
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 95,
    "renter_share": {
     "census_2020": 0.0737,
     "acs_2020_2024": 0.241,
@@ -14090,6 +14209,7 @@
     "high": 34536
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 29682,
    "renter_share": {
     "census_2020": 0.3775,
     "acs_2020_2024": 0.373,
@@ -14211,6 +14331,7 @@
     "high": 2059
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1952,
    "renter_share": {
     "census_2020": 0.3781,
     "acs_2020_2024": 0.396,
@@ -14335,6 +14456,7 @@
     "high": 1580
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1276,
    "renter_share": {
     "census_2020": 0.3409,
     "acs_2020_2024": 0.541,
@@ -14460,6 +14582,7 @@
     "high": 1317
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1256,
    "renter_share": {
     "census_2020": 0.3607,
     "acs_2020_2024": 0.271,
@@ -14584,6 +14707,7 @@
     "high": 761
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 498,
    "renter_share": {
     "census_2020": 0.2309,
     "acs_2020_2024": 0.164,
@@ -14709,6 +14833,7 @@
     "high": 318
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 299,
    "renter_share": {
     "census_2020": 0.3211,
     "acs_2020_2024": 0.323,
@@ -14833,6 +14958,7 @@
     "high": 45
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 42,
    "renter_share": {
     "census_2020": 0.1905,
     "acs_2020_2024": 0.194,
@@ -14957,6 +15083,7 @@
     "high": 7578
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 7107,
    "renter_share": {
     "census_2020": 0.3312,
     "acs_2020_2024": 0.303,
@@ -15081,6 +15208,7 @@
     "high": 98
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 47,
    "renter_share": {
     "census_2020": 0.4894,
     "acs_2020_2024": 0.0,
@@ -15163,6 +15291,7 @@
     "high": 2609
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2416,
    "renter_share": {
     "census_2020": 0.4073,
     "acs_2020_2024": 0.363,
@@ -15287,6 +15416,7 @@
     "high": 816
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 725,
    "renter_share": {
     "census_2020": 0.1393,
     "acs_2020_2024": 0.151,
@@ -15412,6 +15542,7 @@
     "high": 5801
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 3846,
    "renter_share": {
     "census_2020": 0.1368,
     "acs_2020_2024": 0.193,
@@ -15536,6 +15667,7 @@
     "high": 2262
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1594,
    "renter_share": {
     "census_2020": 0.0257,
     "acs_2020_2024": 0.0,
@@ -15661,6 +15793,7 @@
     "high": 31471
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 25405,
    "renter_share": {
     "census_2020": 0.2331,
     "acs_2020_2024": 0.212,
@@ -15782,6 +15915,7 @@
     "high": 30
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 9,
    "renter_share": {
     "census_2020": 0.2222,
     "acs_2020_2024": 0.0,
@@ -15864,6 +15998,7 @@
     "high": 114
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 102,
    "renter_share": {
     "census_2020": 0.0,
     "acs_2020_2024": 0.125,
@@ -15990,6 +16125,7 @@
     "high": 377
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 196,
    "renter_share": {
     "census_2020": 0.2908,
     "acs_2020_2024": 0.336,
@@ -16116,6 +16252,7 @@
     "high": 1241
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1108,
    "renter_share": {
     "census_2020": 0.2771,
     "acs_2020_2024": 0.266,
@@ -16240,6 +16377,7 @@
     "high": 42877
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 40406,
    "renter_share": {
     "census_2020": 0.2079,
     "acs_2020_2024": 0.194,
@@ -16361,6 +16499,7 @@
     "high": 755
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 737,
    "renter_share": {
     "census_2020": 0.4803,
     "acs_2020_2024": 0.302,
@@ -16486,6 +16625,7 @@
     "high": 446
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": null,
    "renter_share": {
     "census_2020": null,
     "acs_2020_2024": 0.384,
@@ -16612,6 +16752,7 @@
     "high": 381
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 114,
    "renter_share": {
     "census_2020": 0.0702,
     "acs_2020_2024": 0.213,
@@ -16738,6 +16879,7 @@
     "high": 96
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 94,
    "renter_share": {
     "census_2020": 0.3085,
     "acs_2020_2024": 0.286,
@@ -16862,6 +17004,7 @@
     "high": 4876
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 4033,
    "renter_share": {
     "census_2020": 0.2442,
     "acs_2020_2024": 0.202,
@@ -16987,6 +17130,7 @@
     "high": 2180
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2068,
    "renter_share": {
     "census_2020": 0.0401,
     "acs_2020_2024": 0.03,
@@ -17111,6 +17255,7 @@
     "high": 352
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 348,
    "renter_share": {
     "census_2020": 0.2816,
     "acs_2020_2024": 0.324,
@@ -17235,6 +17380,7 @@
     "high": 9267
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 7070,
    "renter_share": {
     "census_2020": 0.2921,
     "acs_2020_2024": 0.321,
@@ -17360,6 +17506,7 @@
     "high": 154
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 145,
    "renter_share": {
     "census_2020": 0.3241,
     "acs_2020_2024": 0.552,
@@ -17485,6 +17632,7 @@
     "high": 9385
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 7790,
    "renter_share": {
     "census_2020": 0.2987,
     "acs_2020_2024": 0.266,
@@ -17610,6 +17758,7 @@
     "high": 1459
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1140,
    "renter_share": {
     "census_2020": 0.0965,
     "acs_2020_2024": 0.091,
@@ -17735,6 +17884,7 @@
     "high": 170
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 154,
    "renter_share": {
     "census_2020": 0.1429,
     "acs_2020_2024": 0.112,
@@ -17859,6 +18009,7 @@
     "high": 299
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 163,
    "renter_share": {
     "census_2020": 0.1902,
     "acs_2020_2024": 0.0,
@@ -17941,6 +18092,7 @@
     "high": 57
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 59,
    "renter_share": {
     "census_2020": 0.2373,
     "acs_2020_2024": 0.585,
@@ -18066,6 +18218,7 @@
     "high": 198
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 185,
    "renter_share": {
     "census_2020": 0.2486,
     "acs_2020_2024": 0.143,
@@ -18191,6 +18344,7 @@
     "high": 90
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 19,
    "renter_share": {
     "census_2020": 0.1579,
     "acs_2020_2024": 0.0,
@@ -18273,6 +18427,7 @@
     "high": 1077
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 944,
    "renter_share": {
     "census_2020": 0.1949,
     "acs_2020_2024": 0.244,
@@ -18398,6 +18553,7 @@
     "high": 211368
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 190219,
    "renter_share": {
     "census_2020": 0.3971,
     "acs_2020_2024": 0.391,
@@ -18519,6 +18675,7 @@
     "high": 10857
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 9542,
    "renter_share": {
     "census_2020": 0.123,
     "acs_2020_2024": 0.107,
@@ -18643,6 +18800,7 @@
     "high": 637
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 556,
    "renter_share": {
     "census_2020": 0.0252,
     "acs_2020_2024": 0.024,
@@ -18767,6 +18925,7 @@
     "high": 148
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 154,
    "renter_share": {
     "census_2020": 0.1234,
     "acs_2020_2024": 0.0,
@@ -18849,6 +19008,7 @@
     "high": 23736
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 19145,
    "renter_share": {
     "census_2020": 0.2582,
     "acs_2020_2024": 0.228,
@@ -18970,6 +19130,7 @@
     "high": 0
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 25,
    "renter_share": {
     "census_2020": 0.12,
     "acs_2020_2024": null,
@@ -19007,6 +19168,7 @@
     "high": 53
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 29,
    "renter_share": {
     "census_2020": 0.0,
     "acs_2020_2024": 0.057,
@@ -19133,6 +19295,7 @@
     "high": 90
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 229,
    "renter_share": {
     "census_2020": 0.3057,
     "acs_2020_2024": 0.0,
@@ -19259,6 +19422,7 @@
     "high": 4059
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 3726,
    "renter_share": {
     "census_2020": 0.398,
     "acs_2020_2024": 0.344,
@@ -19383,6 +19547,7 @@
     "high": 65
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 23,
    "renter_share": {
     "census_2020": 0.3913,
     "acs_2020_2024": 0.355,
@@ -19509,6 +19674,7 @@
     "high": 3785
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 3703,
    "renter_share": {
     "census_2020": 0.3835,
     "acs_2020_2024": 0.388,
@@ -19633,6 +19799,7 @@
     "high": 199
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 185,
    "renter_share": {
     "census_2020": 0.3189,
     "acs_2020_2024": 0.293,
@@ -19757,6 +19924,7 @@
     "high": 806
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 771,
    "renter_share": {
     "census_2020": 0.4864,
     "acs_2020_2024": 0.316,
@@ -19882,6 +20050,7 @@
     "high": 98
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 73,
    "renter_share": {
     "census_2020": 0.3288,
     "acs_2020_2024": 0.326,
@@ -20007,6 +20176,7 @@
     "high": 582
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 530,
    "renter_share": {
     "census_2020": 0.4642,
     "acs_2020_2024": 0.443,
@@ -20131,6 +20301,7 @@
     "high": 167
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 88,
    "renter_share": {
     "census_2020": 0.1932,
     "acs_2020_2024": 0.08,
@@ -20257,6 +20428,7 @@
     "high": 72
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 57,
    "renter_share": {
     "census_2020": 0.2807,
     "acs_2020_2024": 0.239,
@@ -20382,6 +20554,7 @@
     "high": 83
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 78,
    "renter_share": {
     "census_2020": 0.2692,
     "acs_2020_2024": 0.263,
@@ -20506,6 +20679,7 @@
     "high": 2413
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2115,
    "renter_share": {
     "census_2020": 0.2019,
     "acs_2020_2024": 0.149,
@@ -20630,6 +20804,7 @@
     "high": 14976
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 12877,
    "renter_share": {
     "census_2020": 0.1861,
     "acs_2020_2024": 0.164,
@@ -20754,6 +20929,7 @@
     "high": 193
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 182,
    "renter_share": {
     "census_2020": 0.1923,
     "acs_2020_2024": 0.225,
@@ -20878,6 +21054,7 @@
     "high": 616
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 385,
    "renter_share": {
     "census_2020": 0.2182,
     "acs_2020_2024": 0.137,
@@ -21002,6 +21179,7 @@
     "high": 642
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 633,
    "renter_share": {
     "census_2020": 0.4013,
     "acs_2020_2024": 0.319,
@@ -21127,6 +21305,7 @@
     "high": 4024
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 3670,
    "renter_share": {
     "census_2020": 0.3496,
     "acs_2020_2024": 0.34,
@@ -21251,6 +21430,7 @@
     "high": 349586
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 317326,
    "renter_share": {
     "census_2020": 0.5334,
     "acs_2020_2024": 0.512,
@@ -21372,6 +21552,7 @@
     "high": 3155
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 2377,
    "renter_share": {
     "census_2020": 0.2966,
     "acs_2020_2024": 0.291,
@@ -21497,6 +21678,7 @@
     "high": 536
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 519,
    "renter_share": {
     "census_2020": 0.5222,
     "acs_2020_2024": 0.341,
@@ -21622,6 +21804,7 @@
     "high": 105
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 101,
    "renter_share": {
     "census_2020": 0.2574,
     "acs_2020_2024": 0.102,
@@ -21747,6 +21930,7 @@
     "high": 69
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 57,
    "renter_share": {
     "census_2020": 0.6667,
     "acs_2020_2024": 0.0,
@@ -21829,6 +22013,7 @@
     "high": 484
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 438,
    "renter_share": {
     "census_2020": 0.4749,
     "acs_2020_2024": 0.524,
@@ -21954,6 +22139,7 @@
     "high": 596
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 327,
    "renter_share": {
     "census_2020": 0.159,
     "acs_2020_2024": 0.204,
@@ -22079,6 +22265,7 @@
     "high": 284
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 279,
    "renter_share": {
     "census_2020": 0.2294,
     "acs_2020_2024": 0.545,
@@ -22204,6 +22391,7 @@
     "high": 2657
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 2308,
    "renter_share": {
     "census_2020": 0.6088,
     "acs_2020_2024": 0.66,
@@ -22329,6 +22517,7 @@
     "high": 317
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 232,
    "renter_share": {
     "census_2020": 0.2586,
     "acs_2020_2024": 0.067,
@@ -22455,6 +22644,7 @@
     "high": 9024
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 8158,
    "renter_share": {
     "census_2020": 0.5212,
     "acs_2020_2024": 0.47,
@@ -22578,6 +22768,7 @@
     "high": 294
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 288,
    "renter_share": {
     "census_2020": 0.2986,
     "acs_2020_2024": 0.211,
@@ -22703,6 +22894,7 @@
     "high": 2991
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2560,
    "renter_share": {
     "census_2020": 0.2914,
     "acs_2020_2024": 0.267,
@@ -22827,6 +23019,7 @@
     "high": 332
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 138,
    "renter_share": {
     "census_2020": 0.2464,
     "acs_2020_2024": 0.489,
@@ -22909,6 +23102,7 @@
     "high": 2240
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2096,
    "renter_share": {
     "census_2020": 0.1641,
     "acs_2020_2024": 0.047,
@@ -23034,6 +23228,7 @@
     "high": 235
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 133,
    "renter_share": {
     "census_2020": 0.1278,
     "acs_2020_2024": 0.0,
@@ -23116,6 +23311,7 @@
     "high": 101
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 95,
    "renter_share": {
     "census_2020": 0.3158,
     "acs_2020_2024": 0.248,
@@ -23240,6 +23436,7 @@
     "high": 2442
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2314,
    "renter_share": {
     "census_2020": 0.5748,
     "acs_2020_2024": 0.597,
@@ -23364,6 +23561,7 @@
     "high": 5159
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 4109,
    "renter_share": {
     "census_2020": 0.3037,
     "acs_2020_2024": 0.366,
@@ -23489,6 +23687,7 @@
     "high": 130
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 84,
    "renter_share": {
     "census_2020": 0.1786,
     "acs_2020_2024": 0.232,
@@ -23614,6 +23813,7 @@
     "high": 555
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 80,
    "renter_share": {
     "census_2020": 0.4375,
     "acs_2020_2024": 0.727,
@@ -23740,6 +23940,7 @@
     "high": 288
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 267,
    "renter_share": {
     "census_2020": 0.236,
     "acs_2020_2024": 0.0,
@@ -23822,6 +24023,7 @@
     "high": 1126
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 600,
    "renter_share": {
     "census_2020": 0.255,
     "acs_2020_2024": 0.058,
@@ -23947,6 +24149,7 @@
     "high": 1739
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1328,
    "renter_share": {
     "census_2020": 0.2748,
     "acs_2020_2024": 0.242,
@@ -24072,6 +24275,7 @@
     "high": 798
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 398,
    "renter_share": {
     "census_2020": 0.4422,
     "acs_2020_2024": 0.178,
@@ -24198,6 +24402,7 @@
     "high": 110
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 85,
    "renter_share": {
     "census_2020": 0.0941,
     "acs_2020_2024": 0.041,
@@ -24279,6 +24484,7 @@
     "high": 184
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 180,
    "renter_share": {
     "census_2020": 0.3556,
     "acs_2020_2024": 0.526,
@@ -24404,6 +24610,7 @@
     "high": 17422
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 15950,
    "renter_share": {
     "census_2020": 0.5416,
     "acs_2020_2024": 0.508,
@@ -24525,6 +24732,7 @@
     "high": 14322
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 10047,
    "renter_share": {
     "census_2020": 0.1236,
     "acs_2020_2024": 0.124,
@@ -24648,6 +24856,7 @@
     "high": 2949
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2791,
    "renter_share": {
     "census_2020": 0.3626,
     "acs_2020_2024": 0.31,
@@ -24772,6 +24981,7 @@
     "high": 8654
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 7758,
    "renter_share": {
     "census_2020": 0.3828,
     "acs_2020_2024": 0.319,
@@ -24895,6 +25105,7 @@
     "high": 4153
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 3744,
    "renter_share": {
     "census_2020": 0.1755,
     "acs_2020_2024": 0.112,
@@ -25020,6 +25231,7 @@
     "high": 4355
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 3482,
    "renter_share": {
     "census_2020": 0.0747,
     "acs_2020_2024": 0.083,
@@ -25145,6 +25357,7 @@
     "high": 371
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 341,
    "renter_share": {
     "census_2020": 0.4223,
     "acs_2020_2024": 0.551,
@@ -25270,6 +25483,7 @@
     "high": 5540
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 5254,
    "renter_share": {
     "census_2020": 0.4408,
     "acs_2020_2024": 0.407,
@@ -25394,6 +25608,7 @@
     "high": 6955
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 5383,
    "renter_share": {
     "census_2020": 0.2047,
     "acs_2020_2024": 0.187,
@@ -25517,6 +25732,7 @@
     "high": 299
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 271,
    "renter_share": {
     "census_2020": 0.31,
     "acs_2020_2024": 0.46,
@@ -25642,6 +25858,7 @@
     "high": 194
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 181,
    "renter_share": {
     "census_2020": 0.2265,
     "acs_2020_2024": 0.274,
@@ -25767,6 +25984,7 @@
     "high": 1778
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1604,
    "renter_share": {
     "census_2020": 0.2999,
     "acs_2020_2024": 0.321,
@@ -25891,6 +26109,7 @@
     "high": 129
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 54,
    "renter_share": {
     "census_2020": 0.1296,
     "acs_2020_2024": 0.817,
@@ -26017,6 +26236,7 @@
     "high": 552
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 446,
    "renter_share": {
     "census_2020": 0.0448,
     "acs_2020_2024": 0.111,
@@ -26142,6 +26362,7 @@
     "high": 4214
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 2917,
    "renter_share": {
     "census_2020": 0.9914,
     "acs_2020_2024": 1.0,
@@ -26223,6 +26444,7 @@
     "high": 71148
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 67731,
    "renter_share": {
     "census_2020": 0.4848,
     "acs_2020_2024": 0.484,
@@ -26344,6 +26566,7 @@
     "high": 235
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 170,
    "renter_share": {
     "census_2020": 0.3118,
     "acs_2020_2024": 0.281,
@@ -26470,6 +26693,7 @@
     "high": 3526
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2620,
    "renter_share": {
     "census_2020": 0.2981,
     "acs_2020_2024": 0.33,
@@ -26594,6 +26818,7 @@
     "high": 4401
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 4057,
    "renter_share": {
     "census_2020": 0.3949,
     "acs_2020_2024": 0.418,
@@ -26718,6 +26943,7 @@
     "high": 10532
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 9931,
    "renter_share": {
     "census_2020": 0.2925,
     "acs_2020_2024": 0.272,
@@ -26841,6 +27067,7 @@
     "high": 11658
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 10073,
    "renter_share": {
     "census_2020": 0.7311,
     "acs_2020_2024": 0.736,
@@ -26965,6 +27192,7 @@
     "high": 562
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 552,
    "renter_share": {
     "census_2020": 0.3641,
     "acs_2020_2024": 0.293,
@@ -27089,6 +27317,7 @@
     "high": 278
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 262,
    "renter_share": {
     "census_2020": 0.042,
     "acs_2020_2024": 0.008,
@@ -27213,6 +27442,7 @@
     "high": 246
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 151,
    "renter_share": {
     "census_2020": 0.3311,
     "acs_2020_2024": 0.0,
@@ -27295,6 +27525,7 @@
     "high": 756
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 632,
    "renter_share": {
     "census_2020": 0.5111,
     "acs_2020_2024": 0.41,
@@ -27420,6 +27651,7 @@
     "high": 6228
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 4805,
    "renter_share": {
     "census_2020": 0.0728,
     "acs_2020_2024": 0.05,
@@ -27543,6 +27775,7 @@
     "high": 1394
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1380,
    "renter_share": {
     "census_2020": 0.3623,
     "acs_2020_2024": 0.301,
@@ -27668,6 +27901,7 @@
     "high": 5823
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 5253,
    "renter_share": {
     "census_2020": 0.2281,
     "acs_2020_2024": 0.201,
@@ -27792,6 +28026,7 @@
     "high": 4069
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 3272,
    "renter_share": {
     "census_2020": 0.1317,
     "acs_2020_2024": 0.074,
@@ -27917,6 +28152,7 @@
     "high": 0
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1,
    "renter_share": {
     "census_2020": 0.0,
     "acs_2020_2024": null,
@@ -27954,6 +28190,7 @@
     "high": 135
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 125,
    "renter_share": {
     "census_2020": 0.824,
     "acs_2020_2024": 0.876,
@@ -28078,6 +28315,7 @@
     "high": 192
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 50,
    "renter_share": {
     "census_2020": 0.36,
     "acs_2020_2024": 0.0,
@@ -28160,6 +28398,7 @@
     "high": 137
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 19,
    "renter_share": {
     "census_2020": 0.3158,
     "acs_2020_2024": 0.0,
@@ -28198,6 +28437,7 @@
     "high": 1915
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1532,
    "renter_share": {
     "census_2020": 0.0751,
     "acs_2020_2024": 0.073,
@@ -28323,6 +28563,7 @@
     "high": 72
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 67,
    "renter_share": {
     "census_2020": 0.2388,
     "acs_2020_2024": 0.156,
@@ -28448,6 +28689,7 @@
     "high": 598
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 535,
    "renter_share": {
     "census_2020": 0.3626,
     "acs_2020_2024": 0.285,
@@ -28572,6 +28814,7 @@
     "high": 223
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 133,
    "renter_share": {
     "census_2020": 0.2857,
     "acs_2020_2024": 0.406,
@@ -28698,6 +28941,7 @@
     "high": 353
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 327,
    "renter_share": {
     "census_2020": 0.2355,
     "acs_2020_2024": 0.111,
@@ -28823,6 +29067,7 @@
     "high": 2933
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2806,
    "renter_share": {
     "census_2020": 0.9398,
     "acs_2020_2024": 0.961,
@@ -28946,6 +29191,7 @@
     "high": 46
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 35,
    "renter_share": {
     "census_2020": 0.3429,
     "acs_2020_2024": 0.0,
@@ -29028,6 +29274,7 @@
     "high": 3216
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 2386,
    "renter_share": {
     "census_2020": 0.1723,
     "acs_2020_2024": 0.192,
@@ -29153,6 +29400,7 @@
     "high": 4277
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 3916,
    "renter_share": {
     "census_2020": 0.4877,
     "acs_2020_2024": 0.453,
@@ -29277,6 +29525,7 @@
     "high": 8182
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 7892,
    "renter_share": {
     "census_2020": 0.4412,
     "acs_2020_2024": 0.432,
@@ -29400,6 +29649,7 @@
     "high": 211
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 25,
    "renter_share": {
     "census_2020": 0.04,
     "acs_2020_2024": 0.567,
@@ -29526,6 +29776,7 @@
     "high": 214
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 111,
    "renter_share": {
     "census_2020": 0.0811,
     "acs_2020_2024": 0.426,
@@ -29652,6 +29903,7 @@
     "high": 182
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 165,
    "renter_share": {
     "census_2020": 0.2667,
     "acs_2020_2024": 0.322,
@@ -29776,6 +30028,7 @@
     "high": 1121
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 865,
    "renter_share": {
     "census_2020": 0.3607,
     "acs_2020_2024": 0.353,
@@ -29901,6 +30154,7 @@
     "high": 31617
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 27584,
    "renter_share": {
     "census_2020": 0.3765,
     "acs_2020_2024": 0.365,
@@ -30022,6 +30276,7 @@
     "high": 245
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 225,
    "renter_share": {
     "census_2020": 0.4222,
     "acs_2020_2024": 0.192,
@@ -30147,6 +30402,7 @@
     "high": 248
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 231,
    "renter_share": {
     "census_2020": 0.1039,
     "acs_2020_2024": 0.0,
@@ -30273,6 +30529,7 @@
     "high": 43719
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 38012,
    "renter_share": {
     "census_2020": 0.4159,
     "acs_2020_2024": 0.391,
@@ -30394,6 +30651,7 @@
     "high": 339
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 326,
    "renter_share": {
     "census_2020": 0.2914,
     "acs_2020_2024": 0.289,
@@ -30518,6 +30776,7 @@
     "high": 6528
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 6290,
    "renter_share": {
     "census_2020": 0.372,
     "acs_2020_2024": 0.359,
@@ -30642,6 +30901,7 @@
     "high": 76
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 70,
    "renter_share": {
     "census_2020": 0.4143,
     "acs_2020_2024": 0.329,
@@ -30767,6 +31027,7 @@
     "high": 48
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 61,
    "renter_share": {
     "census_2020": 0.2623,
     "acs_2020_2024": 0.0,
@@ -30849,6 +31110,7 @@
     "high": 5686
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 4398,
    "renter_share": {
     "census_2020": 0.3226,
     "acs_2020_2024": 0.369,
@@ -30974,6 +31236,7 @@
     "high": 2807
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2564,
    "renter_share": {
     "census_2020": 0.5686,
     "acs_2020_2024": 0.513,
@@ -31098,6 +31361,7 @@
     "high": 3198
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2531,
    "renter_share": {
     "census_2020": 0.2623,
     "acs_2020_2024": 0.298,
@@ -31222,6 +31486,7 @@
     "high": 26
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 23,
    "renter_share": {
     "census_2020": 0.1739,
     "acs_2020_2024": 0.318,
@@ -31347,6 +31612,7 @@
     "high": 0
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 4,
    "renter_share": {
     "census_2020": 0.25,
     "acs_2020_2024": null,
@@ -31384,6 +31650,7 @@
     "high": 96
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 80,
    "renter_share": {
     "census_2020": 0.1,
     "acs_2020_2024": 0.351,
@@ -31510,6 +31777,7 @@
     "high": 37
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 27,
    "renter_share": {
     "census_2020": 0.1481,
     "acs_2020_2024": 0.565,
@@ -31635,6 +31903,7 @@
     "high": 444
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 430,
    "renter_share": {
     "census_2020": 0.2465,
     "acs_2020_2024": 0.23,
@@ -31759,6 +32028,7 @@
     "high": 884
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 790,
    "renter_share": {
     "census_2020": 0.2861,
     "acs_2020_2024": 0.217,
@@ -31883,6 +32153,7 @@
     "high": 69
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 41,
    "renter_share": {
     "census_2020": 0.5366,
     "acs_2020_2024": 0.158,
@@ -32009,6 +32280,7 @@
     "high": 47
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 6,
    "renter_share": {
     "census_2020": 0.3333,
     "acs_2020_2024": 0.0,
@@ -32091,6 +32363,7 @@
     "high": 47293
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 37411,
    "renter_share": {
     "census_2020": 0.2133,
     "acs_2020_2024": 0.219,
@@ -32214,6 +32487,7 @@
     "high": 124
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 119,
    "renter_share": {
     "census_2020": 0.2521,
     "acs_2020_2024": 0.215,
@@ -32338,6 +32612,7 @@
     "high": 35
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 36,
    "renter_share": {
     "census_2020": 0.0278,
     "acs_2020_2024": 0.333,
@@ -32420,6 +32695,7 @@
     "high": 339
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 318,
    "renter_share": {
     "census_2020": 0.3113,
     "acs_2020_2024": 0.414,
@@ -32545,6 +32821,7 @@
     "high": 1194
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1030,
    "renter_share": {
     "census_2020": 0.101,
     "acs_2020_2024": 0.174,
@@ -32670,6 +32947,7 @@
     "high": 948
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 918,
    "renter_share": {
     "census_2020": 0.3344,
     "acs_2020_2024": 0.376,
@@ -32794,6 +33072,7 @@
     "high": 35
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 38,
    "renter_share": {
     "census_2020": 0.3684,
     "acs_2020_2024": 0.3,
@@ -32918,6 +33197,7 @@
     "high": 444
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 397,
    "renter_share": {
     "census_2020": 0.3602,
     "acs_2020_2024": 0.237,
@@ -33043,6 +33323,7 @@
     "high": 319
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 290,
    "renter_share": {
     "census_2020": 0.2172,
     "acs_2020_2024": 0.153,
@@ -33167,6 +33448,7 @@
     "high": 676
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 415,
    "renter_share": {
     "census_2020": 0.1108,
     "acs_2020_2024": 0.319,
@@ -33293,6 +33575,7 @@
     "high": 641
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 600,
    "renter_share": {
     "census_2020": 0.2417,
     "acs_2020_2024": 0.226,
@@ -33417,6 +33700,7 @@
     "high": 350
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 319,
    "renter_share": {
     "census_2020": 0.3448,
     "acs_2020_2024": 0.278,
@@ -33541,6 +33825,7 @@
     "high": 1002
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 865,
    "renter_share": {
     "census_2020": 0.4659,
     "acs_2020_2024": 0.258,
@@ -33666,6 +33951,7 @@
     "high": 76
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 28,
    "renter_share": {
     "census_2020": 0.5,
     "acs_2020_2024": 0.857,
@@ -33792,6 +34078,7 @@
     "high": 222
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 119,
    "renter_share": {
     "census_2020": 0.2773,
     "acs_2020_2024": 0.197,
@@ -33917,6 +34204,7 @@
     "high": 362
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 330,
    "renter_share": {
     "census_2020": 0.497,
     "acs_2020_2024": 0.361,
@@ -34042,6 +34330,7 @@
     "high": 115
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 104,
    "renter_share": {
     "census_2020": 0.2308,
     "acs_2020_2024": 0.212,
@@ -34167,6 +34456,7 @@
     "high": 636
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 597,
    "renter_share": {
     "census_2020": 0.0888,
     "acs_2020_2024": 0.087,
@@ -34292,6 +34582,7 @@
     "high": 2155
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1311,
    "renter_share": {
     "census_2020": 0.8154,
     "acs_2020_2024": 0.823,
@@ -34417,6 +34708,7 @@
     "high": 173
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 74,
    "renter_share": {
     "census_2020": 0.2432,
     "acs_2020_2024": 0.121,
@@ -34543,6 +34835,7 @@
     "high": 113
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 113,
    "renter_share": {
     "census_2020": 0.2035,
     "acs_2020_2024": 0.138,
@@ -34667,6 +34960,7 @@
     "high": 122
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 52,
    "renter_share": {
     "census_2020": 0.3269,
     "acs_2020_2024": 0.0,
@@ -34749,6 +35043,7 @@
     "high": 54
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 38,
    "renter_share": {
     "census_2020": 0.2368,
     "acs_2020_2024": 0.088,
@@ -34875,6 +35170,7 @@
     "high": 158
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 133,
    "renter_share": {
     "census_2020": 0.188,
     "acs_2020_2024": 0.0,
@@ -35001,6 +35297,7 @@
     "high": 8454
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 6185,
    "renter_share": {
     "census_2020": 0.2317,
     "acs_2020_2024": 0.221,
@@ -35125,6 +35422,7 @@
     "high": 589
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 591,
    "renter_share": {
     "census_2020": 0.3909,
     "acs_2020_2024": 0.34,
@@ -35249,6 +35547,7 @@
     "high": 850
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 475,
    "renter_share": {
     "census_2020": 0.2758,
     "acs_2020_2024": 0.16,
@@ -35374,6 +35673,7 @@
     "high": 15625
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 13428,
    "renter_share": {
     "census_2020": 0.1857,
     "acs_2020_2024": 0.156,
@@ -35498,6 +35798,7 @@
     "high": 565
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 528,
    "renter_share": {
     "census_2020": 0.2841,
     "acs_2020_2024": 0.292,
@@ -35622,6 +35923,7 @@
     "high": 875
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 616,
    "renter_share": {
     "census_2020": 0.4675,
     "acs_2020_2024": 0.735,
@@ -35748,6 +36050,7 @@
     "high": 38
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 34,
    "renter_share": {
     "census_2020": 0.2941,
     "acs_2020_2024": 0.46,
@@ -35873,6 +36176,7 @@
     "high": 318
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 293,
    "renter_share": {
     "census_2020": 0.256,
     "acs_2020_2024": 0.137,
@@ -35998,6 +36302,7 @@
     "high": 33
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 26,
    "renter_share": {
     "census_2020": 0.0,
     "acs_2020_2024": 0.188,
@@ -36123,6 +36428,7 @@
     "high": 115
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 113,
    "renter_share": {
     "census_2020": 0.3894,
     "acs_2020_2024": 0.287,
@@ -36248,6 +36554,7 @@
     "high": 538
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 529,
    "renter_share": {
     "census_2020": 0.2193,
     "acs_2020_2024": 0.143,
@@ -36373,6 +36680,7 @@
     "high": 673
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 619,
    "renter_share": {
     "census_2020": 0.3522,
     "acs_2020_2024": 0.172,
@@ -36498,6 +36806,7 @@
     "high": 12443
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 12070,
    "renter_share": {
     "census_2020": 0.3304,
     "acs_2020_2024": 0.343,
@@ -36619,6 +36928,7 @@
     "high": 20
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 29,
    "renter_share": {
     "census_2020": 0.2414,
     "acs_2020_2024": 1.0,
@@ -36701,6 +37011,7 @@
     "high": 293
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 280,
    "renter_share": {
     "census_2020": 0.3357,
     "acs_2020_2024": 0.27,
@@ -36825,6 +37136,7 @@
     "high": 2995
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2973,
    "renter_share": {
     "census_2020": 0.44,
     "acs_2020_2024": 0.33,
@@ -36950,6 +37262,7 @@
     "high": 133
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 54,
    "renter_share": {
     "census_2020": 0.0926,
     "acs_2020_2024": 0.0,
@@ -37031,6 +37344,7 @@
     "high": 215
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 211,
    "renter_share": {
     "census_2020": 0.2891,
     "acs_2020_2024": 0.361,
@@ -37156,6 +37470,7 @@
     "high": 12
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 7,
    "renter_share": {
     "census_2020": 0.7143,
     "acs_2020_2024": 0.75,
@@ -37237,6 +37552,7 @@
     "high": 70002
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 67292,
    "renter_share": {
     "census_2020": 0.4314,
     "acs_2020_2024": 0.419,
@@ -37358,6 +37674,7 @@
     "high": 3169
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 3012,
    "renter_share": {
     "census_2020": 0.3884,
     "acs_2020_2024": 0.36,
@@ -37482,6 +37799,7 @@
     "high": 1235
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1062,
    "renter_share": {
     "census_2020": 0.3117,
     "acs_2020_2024": 0.234,
@@ -37607,6 +37925,7 @@
     "high": 108
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 96,
    "renter_share": {
     "census_2020": 0.2812,
     "acs_2020_2024": 0.108,
@@ -37732,6 +38051,7 @@
     "high": 868
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 815,
    "renter_share": {
     "census_2020": 0.173,
     "acs_2020_2024": 0.12,
@@ -37856,6 +38176,7 @@
     "high": 1174
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1007,
    "renter_share": {
     "census_2020": 0.4399,
     "acs_2020_2024": 0.39,
@@ -37980,6 +38301,7 @@
     "high": 497
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 445,
    "renter_share": {
     "census_2020": 0.373,
     "acs_2020_2024": 0.383,
@@ -38105,6 +38427,7 @@
     "high": 153
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 76,
    "renter_share": {
     "census_2020": 0.1447,
     "acs_2020_2024": 0.086,
@@ -38231,6 +38554,7 @@
     "high": 513
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 433,
    "renter_share": {
     "census_2020": 0.0416,
     "acs_2020_2024": 0.0,
@@ -38312,6 +38636,7 @@
     "high": 1291
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1250,
    "renter_share": {
     "census_2020": 0.428,
     "acs_2020_2024": 0.319,
@@ -38437,6 +38762,7 @@
     "high": 713
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 791,
    "renter_share": {
     "census_2020": 0.3755,
     "acs_2020_2024": 0.374,
@@ -38562,6 +38888,7 @@
     "high": 183
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 106,
    "renter_share": {
     "census_2020": 0.1604,
     "acs_2020_2024": 0.0,
@@ -38644,6 +38971,7 @@
     "high": 0
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 13,
    "renter_share": {
     "census_2020": 0.0,
     "acs_2020_2024": null,
@@ -38681,6 +39009,7 @@
     "high": 918
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 846,
    "renter_share": {
     "census_2020": 0.4338,
     "acs_2020_2024": 0.296,
@@ -38806,6 +39135,7 @@
     "high": 2252
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1717,
    "renter_share": {
     "census_2020": 0.198,
     "acs_2020_2024": 0.211,
@@ -38931,6 +39261,7 @@
     "high": 21314
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 20204,
    "renter_share": {
     "census_2020": 0.4214,
     "acs_2020_2024": 0.388,
@@ -39052,6 +39383,7 @@
     "high": 3044
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2515,
    "renter_share": {
     "census_2020": 0.1054,
     "acs_2020_2024": 0.071,
@@ -39176,6 +39508,7 @@
     "high": 501
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 294,
    "renter_share": {
     "census_2020": 0.0612,
     "acs_2020_2024": 0.0,
@@ -39301,6 +39634,7 @@
     "high": 319
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 299,
    "renter_share": {
     "census_2020": 0.388,
     "acs_2020_2024": 0.297,
@@ -39425,6 +39759,7 @@
     "high": 524
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 486,
    "renter_share": {
     "census_2020": 0.0741,
     "acs_2020_2024": 0.199,
@@ -39551,6 +39886,7 @@
     "high": 7552
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 6120,
    "renter_share": {
     "census_2020": 0.4493,
     "acs_2020_2024": 0.455,
@@ -39675,6 +40011,7 @@
     "high": 41822
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 39683,
    "renter_share": {
     "census_2020": 0.4054,
     "acs_2020_2024": 0.375,
@@ -39796,6 +40133,7 @@
     "high": 8353
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 8628,
    "renter_share": {
     "census_2020": 0.3315,
     "acs_2020_2024": 0.283,
@@ -39920,6 +40258,7 @@
     "high": 199
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 117,
    "renter_share": {
     "census_2020": 0.1026,
     "acs_2020_2024": 0.128,
@@ -40045,6 +40384,7 @@
     "high": 35734
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 32309,
    "renter_share": {
     "census_2020": 0.3605,
     "acs_2020_2024": 0.378,
@@ -40166,6 +40506,7 @@
     "high": 0
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 5,
    "renter_share": {
     "census_2020": 0.2,
     "acs_2020_2024": null,
@@ -40247,6 +40588,7 @@
     "high": 884
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 874,
    "renter_share": {
     "census_2020": 0.2551,
     "acs_2020_2024": 0.145,
@@ -40372,6 +40714,7 @@
     "high": 95
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 46,
    "renter_share": {
     "census_2020": 0.3913,
     "acs_2020_2024": 0.245,
@@ -40498,6 +40841,7 @@
     "high": 0
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 13,
    "renter_share": {
     "census_2020": 0.5385,
     "acs_2020_2024": null,
@@ -40535,6 +40879,7 @@
     "high": 395
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 362,
    "renter_share": {
     "census_2020": 0.2182,
     "acs_2020_2024": 0.119,
@@ -40659,6 +41004,7 @@
     "high": 594
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 527,
    "renter_share": {
     "census_2020": 0.389,
     "acs_2020_2024": 0.252,
@@ -40784,6 +41130,7 @@
     "high": 2593
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2438,
    "renter_share": {
     "census_2020": 0.4225,
     "acs_2020_2024": 0.384,
@@ -40908,6 +41255,7 @@
     "high": 154
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 151,
    "renter_share": {
     "census_2020": 0.3113,
     "acs_2020_2024": 0.257,
@@ -41032,6 +41380,7 @@
     "high": 69
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 68,
    "renter_share": {
     "census_2020": 0.2353,
     "acs_2020_2024": 0.4,
@@ -41157,6 +41506,7 @@
     "high": 70
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 35,
    "renter_share": {
     "census_2020": 0.4,
     "acs_2020_2024": 0.073,
@@ -41283,6 +41633,7 @@
     "high": 55
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 42,
    "renter_share": {
     "census_2020": 0.2381,
     "acs_2020_2024": 0.0,
@@ -41365,6 +41716,7 @@
     "high": 36
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 33,
    "renter_share": {
     "census_2020": 0.2424,
     "acs_2020_2024": 0.563,
@@ -41447,6 +41799,7 @@
     "high": 390
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 82,
    "renter_share": {
     "census_2020": 0.2927,
     "acs_2020_2024": 0.471,
@@ -41529,6 +41882,7 @@
     "high": 2480
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1562,
    "renter_share": {
     "census_2020": 0.0685,
     "acs_2020_2024": 0.063,
@@ -41653,6 +42007,7 @@
     "high": 1053
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 987,
    "renter_share": {
     "census_2020": 0.3901,
     "acs_2020_2024": 0.256,
@@ -41778,6 +42133,7 @@
     "high": 3600
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 2453,
    "renter_share": {
     "census_2020": 0.8198,
     "acs_2020_2024": 0.859,
@@ -41903,6 +42259,7 @@
     "high": 1514
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1057,
    "renter_share": {
     "census_2020": 0.1031,
     "acs_2020_2024": 0.044,
@@ -42028,6 +42385,7 @@
     "high": 123
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 115,
    "renter_share": {
     "census_2020": 0.313,
     "acs_2020_2024": 0.361,
@@ -42153,6 +42511,7 @@
     "high": 189
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 86,
    "renter_share": {
     "census_2020": 0.0814,
     "acs_2020_2024": 0.135,
@@ -42279,6 +42638,7 @@
     "high": 3257
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2756,
    "renter_share": {
     "census_2020": 0.1281,
     "acs_2020_2024": 0.079,
@@ -42403,6 +42763,7 @@
     "high": 469
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 450,
    "renter_share": {
     "census_2020": 0.5044,
     "acs_2020_2024": 0.309,
@@ -42528,6 +42889,7 @@
     "high": 49
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 50,
    "renter_share": {
     "census_2020": 0.32,
     "acs_2020_2024": 0.719,
@@ -42653,6 +43015,7 @@
     "high": 1813
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1770,
    "renter_share": {
     "census_2020": 0.3949,
     "acs_2020_2024": 0.397,
@@ -42777,6 +43140,7 @@
     "high": 29
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 34,
    "renter_share": {
     "census_2020": 0.6471,
     "acs_2020_2024": 0.278,
@@ -42902,6 +43266,7 @@
     "high": 10080
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 8842,
    "renter_share": {
     "census_2020": 0.327,
     "acs_2020_2024": 0.293,
@@ -43025,6 +43390,7 @@
     "high": 4842
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 3580,
    "renter_share": {
     "census_2020": 0.2184,
     "acs_2020_2024": 0.239,
@@ -43149,6 +43515,7 @@
     "high": 147
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 107,
    "renter_share": {
     "census_2020": 0.0,
     "acs_2020_2024": 0.0,
@@ -43230,6 +43597,7 @@
     "high": 129
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 125,
    "renter_share": {
     "census_2020": 0.328,
     "acs_2020_2024": 0.263,
@@ -43354,6 +43722,7 @@
     "high": 149
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 111,
    "renter_share": {
     "census_2020": 0.2703,
     "acs_2020_2024": 0.0,
@@ -43436,6 +43805,7 @@
     "high": 269
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 263,
    "renter_share": {
     "census_2020": 0.4183,
     "acs_2020_2024": 0.323,
@@ -43561,6 +43931,7 @@
     "high": 690
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 652,
    "renter_share": {
     "census_2020": 0.661,
     "acs_2020_2024": 0.726,
@@ -43685,6 +44056,7 @@
     "high": 481
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 460,
    "renter_share": {
     "census_2020": 0.3457,
     "acs_2020_2024": 0.201,
@@ -43810,6 +44182,7 @@
     "high": 251
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 112,
    "renter_share": {
     "census_2020": 0.3571,
     "acs_2020_2024": 0.04,
@@ -43936,6 +44309,7 @@
     "high": 282
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 159,
    "renter_share": {
     "census_2020": 0.1258,
     "acs_2020_2024": 0.0,
@@ -44062,6 +44436,7 @@
     "high": 244
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 228,
    "renter_share": {
     "census_2020": 0.2588,
     "acs_2020_2024": 0.12,
@@ -44187,6 +44562,7 @@
     "high": 673
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 673,
    "renter_share": {
     "census_2020": 0.3611,
     "acs_2020_2024": 0.273,
@@ -44311,6 +44687,7 @@
     "high": 1945
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1816,
    "renter_share": {
     "census_2020": 0.2759,
     "acs_2020_2024": 0.269,
@@ -44435,6 +44812,7 @@
     "high": 1826
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1665,
    "renter_share": {
     "census_2020": 0.1465,
     "acs_2020_2024": 0.227,
@@ -44560,6 +44938,7 @@
     "high": 170
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 53,
    "renter_share": {
     "census_2020": 0.4717,
     "acs_2020_2024": 0.281,
@@ -44686,6 +45065,7 @@
     "high": 0
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1,
    "renter_share": {
     "census_2020": 1.0,
     "acs_2020_2024": null,
@@ -44723,6 +45103,7 @@
     "high": 14741
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 13954,
    "renter_share": {
     "census_2020": 0.4253,
     "acs_2020_2024": 0.394,
@@ -44844,6 +45225,7 @@
     "high": 373
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 219,
    "renter_share": {
     "census_2020": 0.2922,
     "acs_2020_2024": 0.496,
@@ -44970,6 +45352,7 @@
     "high": 288
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 222,
    "renter_share": {
     "census_2020": 0.5541,
     "acs_2020_2024": 0.37,
@@ -45096,6 +45479,7 @@
     "high": 250
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 223,
    "renter_share": {
     "census_2020": 0.4484,
     "acs_2020_2024": 0.385,
@@ -45220,6 +45604,7 @@
     "high": 300
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 282,
    "renter_share": {
     "census_2020": 0.3333,
     "acs_2020_2024": 0.348,
@@ -45344,6 +45729,7 @@
     "high": 223
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 193,
    "renter_share": {
     "census_2020": 0.1088,
     "acs_2020_2024": 0.019,
@@ -45468,6 +45854,7 @@
     "high": 431
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 423,
    "renter_share": {
     "census_2020": 0.3948,
     "acs_2020_2024": 0.256,
@@ -45593,6 +45980,7 @@
     "high": 589
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 558,
    "renter_share": {
     "census_2020": 0.4355,
     "acs_2020_2024": 0.363,
@@ -45717,6 +46105,7 @@
     "high": 143
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 129,
    "renter_share": {
     "census_2020": 0.3411,
     "acs_2020_2024": 0.25,
@@ -45842,6 +46231,7 @@
     "high": 76
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 77,
    "renter_share": {
     "census_2020": 0.2208,
     "acs_2020_2024": 0.288,
@@ -45967,6 +46357,7 @@
     "high": 84
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 34,
    "renter_share": {
     "census_2020": 0.1471,
     "acs_2020_2024": 0.3,
@@ -46093,6 +46484,7 @@
     "high": 1480
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1341,
    "renter_share": {
     "census_2020": 0.1715,
     "acs_2020_2024": 0.184,
@@ -46217,6 +46609,7 @@
     "high": 3205
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 2613,
    "renter_share": {
     "census_2020": 0.1703,
     "acs_2020_2024": 0.123,
@@ -46342,6 +46735,7 @@
     "high": 539
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 456,
    "renter_share": {
     "census_2020": 0.3443,
     "acs_2020_2024": 0.371,
@@ -46466,6 +46860,7 @@
     "high": 201
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 197,
    "renter_share": {
     "census_2020": 0.2944,
     "acs_2020_2024": 0.232,
@@ -46591,6 +46986,7 @@
     "high": 470
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 425,
    "renter_share": {
     "census_2020": 0.3318,
     "acs_2020_2024": 0.272,
@@ -46715,6 +47111,7 @@
     "high": 131
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 130,
    "renter_share": {
     "census_2020": 0.2385,
     "acs_2020_2024": 0.31,
@@ -46839,6 +47236,7 @@
     "high": 24
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 24,
    "renter_share": {
     "census_2020": 0.3333,
     "acs_2020_2024": 0.0,
@@ -46965,6 +47363,7 @@
     "high": 754
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 637,
    "renter_share": {
     "census_2020": 0.4631,
     "acs_2020_2024": 0.516,
@@ -47090,6 +47489,7 @@
     "high": 1311
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1185,
    "renter_share": {
     "census_2020": 0.357,
     "acs_2020_2024": 0.334,
@@ -47214,6 +47614,7 @@
     "high": 1163
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1072,
    "renter_share": {
     "census_2020": 0.1847,
     "acs_2020_2024": 0.099,
@@ -47339,6 +47740,7 @@
     "high": 24
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 20,
    "renter_share": {
     "census_2020": 0.2,
     "acs_2020_2024": 0.167,
@@ -47464,6 +47866,7 @@
     "high": 702
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 655,
    "renter_share": {
     "census_2020": 0.345,
     "acs_2020_2024": 0.387,
@@ -47588,6 +47991,7 @@
     "high": 533
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 504,
    "renter_share": {
     "census_2020": 0.5734,
     "acs_2020_2024": 0.493,
@@ -47712,6 +48116,7 @@
     "high": 350
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 371,
    "renter_share": {
     "census_2020": 0.0485,
     "acs_2020_2024": 0.0,
@@ -47793,6 +48198,7 @@
     "high": 1283
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1130,
    "renter_share": {
     "census_2020": 0.2,
     "acs_2020_2024": 0.162,
@@ -47918,6 +48324,7 @@
     "high": 25734
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 20768,
    "renter_share": {
     "census_2020": 0.2804,
     "acs_2020_2024": 0.282,
@@ -48039,6 +48446,7 @@
     "high": 71
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 28,
    "renter_share": {
     "census_2020": 0.0,
     "acs_2020_2024": 1.0,
@@ -48121,6 +48529,7 @@
     "high": 97
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 92,
    "renter_share": {
     "census_2020": 0.1848,
     "acs_2020_2024": 0.114,
@@ -48245,6 +48654,7 @@
     "high": 1835
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1495,
    "renter_share": {
     "census_2020": 0.1686,
     "acs_2020_2024": 0.18,
@@ -48370,6 +48780,7 @@
     "high": 65
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 55,
    "renter_share": {
     "census_2020": 0.1636,
     "acs_2020_2024": 0.333,
@@ -48452,6 +48863,7 @@
     "high": 939
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 796,
    "renter_share": {
     "census_2020": 0.0716,
     "acs_2020_2024": 0.009,
@@ -48577,6 +48989,7 @@
     "high": 132
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 82,
    "renter_share": {
     "census_2020": 0.2195,
     "acs_2020_2024": 1.0,
@@ -48615,6 +49028,7 @@
     "high": 280
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 100,
    "renter_share": {
     "census_2020": 0.27,
     "acs_2020_2024": 0.35,
@@ -48741,6 +49155,7 @@
     "high": 65
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 13,
    "renter_share": {
     "census_2020": 0.1538,
     "acs_2020_2024": 0.0,
@@ -48823,6 +49238,7 @@
     "high": 429
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 399,
    "renter_share": {
     "census_2020": 0.2055,
     "acs_2020_2024": 0.158,
@@ -48948,6 +49364,7 @@
     "high": 378
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 410,
    "renter_share": {
     "census_2020": 0.1024,
     "acs_2020_2024": 0.058,
@@ -49073,6 +49490,7 @@
     "high": 258
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 172,
    "renter_share": {
     "census_2020": 0.1163,
     "acs_2020_2024": 0.0,
@@ -49155,6 +49573,7 @@
     "high": 30
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 30,
    "renter_share": {
     "census_2020": 0.0,
     "acs_2020_2024": 0.059,
@@ -49280,6 +49699,7 @@
     "high": 243
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 151,
    "renter_share": {
     "census_2020": 0.1391,
     "acs_2020_2024": 0.269,
@@ -49406,6 +49826,7 @@
     "high": 1057
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 993,
    "renter_share": {
     "census_2020": 0.2175,
     "acs_2020_2024": 0.109,
@@ -49531,6 +49952,7 @@
     "high": 763
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 432,
    "renter_share": {
     "census_2020": 0.3079,
     "acs_2020_2024": 0.07,
@@ -49656,6 +50078,7 @@
     "high": 1562
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1201,
    "renter_share": {
     "census_2020": 0.0358,
     "acs_2020_2024": 0.02,
@@ -49781,6 +50204,7 @@
     "high": 138
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 49,
    "renter_share": {
     "census_2020": 0.2653,
     "acs_2020_2024": 0.0,
@@ -49863,6 +50287,7 @@
     "high": 48
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 47,
    "renter_share": {
     "census_2020": 0.3191,
     "acs_2020_2024": 0.379,
@@ -49988,6 +50413,7 @@
     "high": 47445
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 45648,
    "renter_share": {
     "census_2020": 0.4152,
     "acs_2020_2024": 0.386,
@@ -50109,6 +50535,7 @@
     "high": 14428
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 12121,
    "renter_share": {
     "census_2020": 0.1667,
     "acs_2020_2024": 0.127,
@@ -50233,6 +50660,7 @@
     "high": 54
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 55,
    "renter_share": {
     "census_2020": 0.2,
     "acs_2020_2024": 0.041,
@@ -50358,6 +50786,7 @@
     "high": 910
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 854,
    "renter_share": {
     "census_2020": 0.3407,
     "acs_2020_2024": 0.26,
@@ -50483,6 +50912,7 @@
     "high": 45
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 43,
    "renter_share": {
     "census_2020": 0.2326,
     "acs_2020_2024": 0.324,
@@ -50608,6 +51038,7 @@
     "high": 118
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 114,
    "renter_share": {
     "census_2020": 0.2807,
     "acs_2020_2024": 0.16,
@@ -50733,6 +51164,7 @@
     "high": 345
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 245,
    "renter_share": {
     "census_2020": 0.0612,
     "acs_2020_2024": 0.0,
@@ -50814,6 +51246,7 @@
     "high": 4282
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 3631,
    "renter_share": {
     "census_2020": 0.1239,
     "acs_2020_2024": 0.086,
@@ -50939,6 +51372,7 @@
     "high": 78
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 67,
    "renter_share": {
     "census_2020": 0.1343,
     "acs_2020_2024": 0.0,
@@ -51021,6 +51455,7 @@
     "high": 226
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 81,
    "renter_share": {
     "census_2020": 0.4198,
     "acs_2020_2024": 0.141,
@@ -51147,6 +51582,7 @@
     "high": 171
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 144,
    "renter_share": {
     "census_2020": 0.3542,
     "acs_2020_2024": 0.128,
@@ -51272,6 +51708,7 @@
     "high": 666
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 540,
    "renter_share": {
     "census_2020": 0.3593,
     "acs_2020_2024": 0.271,
@@ -51397,6 +51834,7 @@
     "high": 3848
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 3588,
    "renter_share": {
     "census_2020": 0.4169,
     "acs_2020_2024": 0.336,
@@ -51522,6 +51960,7 @@
     "high": 69
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 23,
    "renter_share": {
     "census_2020": 0.4348,
     "acs_2020_2024": 0.0,
@@ -51604,6 +52043,7 @@
     "high": 260
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 220,
    "renter_share": {
     "census_2020": 0.1182,
     "acs_2020_2024": 0.081,
@@ -51728,6 +52168,7 @@
     "high": 1658
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1595,
    "renter_share": {
     "census_2020": 0.4113,
     "acs_2020_2024": 0.377,
@@ -51852,6 +52293,7 @@
     "high": 227
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 94,
    "renter_share": {
     "census_2020": 0.3617,
     "acs_2020_2024": 0.0,
@@ -51934,6 +52376,7 @@
     "high": 123
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 112,
    "renter_share": {
     "census_2020": 0.2143,
     "acs_2020_2024": 0.289,
@@ -52058,6 +52501,7 @@
     "high": 4176
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 3374,
    "renter_share": {
     "census_2020": 0.051,
     "acs_2020_2024": 0.023,
@@ -52183,6 +52627,7 @@
     "high": 89
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 85,
    "renter_share": {
     "census_2020": 0.4118,
     "acs_2020_2024": 0.446,
@@ -52308,6 +52753,7 @@
     "high": 27
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 19,
    "renter_share": {
     "census_2020": 0.0,
     "acs_2020_2024": 0.0,
@@ -52389,6 +52835,7 @@
     "high": 264
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 256,
    "renter_share": {
     "census_2020": 0.3906,
     "acs_2020_2024": 0.449,
@@ -52514,6 +52961,7 @@
     "high": 282
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 136,
    "renter_share": {
     "census_2020": 0.1838,
     "acs_2020_2024": 0.235,
@@ -52639,6 +53087,7 @@
     "high": 103
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 167,
    "renter_share": {
     "census_2020": 0.1737,
     "acs_2020_2024": 0.155,
@@ -52721,6 +53170,7 @@
     "high": 3362
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2744,
    "renter_share": {
     "census_2020": 0.3867,
     "acs_2020_2024": 0.366,
@@ -52845,6 +53295,7 @@
     "high": 433
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 224,
    "renter_share": {
     "census_2020": 0.2902,
     "acs_2020_2024": 0.408,
@@ -52971,6 +53422,7 @@
     "high": 106
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 19,
    "renter_share": {
     "census_2020": 0.1053,
     "acs_2020_2024": 0.0,
@@ -53053,6 +53505,7 @@
     "high": 344
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 312,
    "renter_share": {
     "census_2020": 0.2276,
     "acs_2020_2024": 0.267,
@@ -53177,6 +53630,7 @@
     "high": 299
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 276,
    "renter_share": {
     "census_2020": 0.4674,
     "acs_2020_2024": 0.429,
@@ -53301,6 +53755,7 @@
     "high": 19
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 16,
    "renter_share": {
     "census_2020": 0.0625,
     "acs_2020_2024": 0.0,
@@ -53381,6 +53836,7 @@
     "high": 15986
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 13030,
    "renter_share": {
     "census_2020": 0.1607,
     "acs_2020_2024": 0.128,
@@ -53505,6 +53961,7 @@
     "high": 49
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 81,
    "renter_share": {
     "census_2020": 0.2593,
     "acs_2020_2024": 0.0,
@@ -53631,6 +54088,7 @@
     "high": 74
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 75,
    "renter_share": {
     "census_2020": 0.2133,
     "acs_2020_2024": 0.114,
@@ -53755,6 +54213,7 @@
     "high": 101
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 48,
    "renter_share": {
     "census_2020": 0.1042,
     "acs_2020_2024": 0.186,
@@ -53881,6 +54340,7 @@
     "high": 86
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 89,
    "renter_share": {
     "census_2020": 0.2135,
     "acs_2020_2024": 0.265,
@@ -54005,6 +54465,7 @@
     "high": 203
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 47,
    "renter_share": {
     "census_2020": 0.0,
     "acs_2020_2024": 1.0,
@@ -54087,6 +54548,7 @@
     "high": 4008
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2488,
    "renter_share": {
     "census_2020": 0.0659,
     "acs_2020_2024": 0.084,
@@ -54211,6 +54673,7 @@
     "high": 2222
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1715,
    "renter_share": {
     "census_2020": 0.2152,
     "acs_2020_2024": 0.179,
@@ -54336,6 +54799,7 @@
     "high": 2600
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2469,
    "renter_share": {
     "census_2020": 0.5063,
     "acs_2020_2024": 0.41,
@@ -54460,6 +54924,7 @@
     "high": 20
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 23,
    "renter_share": {
     "census_2020": 0.4783,
     "acs_2020_2024": 0.68,
@@ -54585,6 +55050,7 @@
     "high": 8025
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 6147,
    "renter_share": {
     "census_2020": 0.3436,
     "acs_2020_2024": 0.283,
@@ -54710,6 +55176,7 @@
     "high": 1668
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1124,
    "renter_share": {
     "census_2020": 0.2883,
     "acs_2020_2024": 0.365,
@@ -54836,6 +55303,7 @@
     "high": 1362
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1176,
    "renter_share": {
     "census_2020": 0.2474,
     "acs_2020_2024": 0.262,
@@ -54960,6 +55428,7 @@
     "high": 357
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 303,
    "renter_share": {
     "census_2020": 0.3465,
     "acs_2020_2024": 0.42,
@@ -55084,6 +55553,7 @@
     "high": 107
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 107,
    "renter_share": {
     "census_2020": 0.3925,
     "acs_2020_2024": 0.266,
@@ -55209,6 +55679,7 @@
     "high": 2199
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1684,
    "renter_share": {
     "census_2020": 0.3515,
     "acs_2020_2024": 0.201,
@@ -55334,6 +55805,7 @@
     "high": 378
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 319,
    "renter_share": {
     "census_2020": 0.3793,
     "acs_2020_2024": 0.524,
@@ -55459,6 +55931,7 @@
     "high": 229
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 210,
    "renter_share": {
     "census_2020": 0.3571,
     "acs_2020_2024": 0.545,
@@ -55584,6 +56057,7 @@
     "high": 252
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 40,
    "renter_share": {
     "census_2020": 0.3,
     "acs_2020_2024": 0.768,
@@ -55710,6 +56184,7 @@
     "high": 1480
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1388,
    "renter_share": {
     "census_2020": 0.4561,
     "acs_2020_2024": 0.392,
@@ -55835,6 +56310,7 @@
     "high": 36
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 62,
    "renter_share": {
     "census_2020": 0.3548,
     "acs_2020_2024": 0.0,
@@ -55961,6 +56437,7 @@
     "high": 95
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 21,
    "renter_share": {
     "census_2020": 0.3333,
     "acs_2020_2024": 0.0,
@@ -56087,6 +56564,7 @@
     "high": 77
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 66,
    "renter_share": {
     "census_2020": 0.0303,
     "acs_2020_2024": 0.111,
@@ -56213,6 +56691,7 @@
     "high": 266
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 248,
    "renter_share": {
     "census_2020": 0.371,
     "acs_2020_2024": 0.385,
@@ -56338,6 +56817,7 @@
     "high": 661
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 624,
    "renter_share": {
     "census_2020": 0.3494,
     "acs_2020_2024": 0.325,
@@ -56462,6 +56942,7 @@
     "high": 29
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 40,
    "renter_share": {
     "census_2020": 0.2,
     "acs_2020_2024": 0.364,
@@ -56587,6 +57068,7 @@
     "high": 6043
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 5553,
    "renter_share": {
     "census_2020": 0.3474,
     "acs_2020_2024": 0.328,
@@ -56711,6 +57193,7 @@
     "high": 1379
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 857,
    "renter_share": {
     "census_2020": 0.0443,
     "acs_2020_2024": 0.012,
@@ -56836,6 +57319,7 @@
     "high": 4961
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 4780,
    "renter_share": {
     "census_2020": 0.437,
     "acs_2020_2024": 0.441,
@@ -56960,6 +57444,7 @@
     "high": 1961
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 580,
    "renter_share": {
     "census_2020": 0.0086,
     "acs_2020_2024": 0.087,
@@ -57085,6 +57570,7 @@
     "high": 4263
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 3148,
    "renter_share": {
     "census_2020": 0.1128,
     "acs_2020_2024": 0.088,
@@ -57210,6 +57696,7 @@
     "high": 55
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 31,
    "renter_share": {
     "census_2020": 0.0968,
     "acs_2020_2024": 0.6,
@@ -57336,6 +57823,7 @@
     "high": 1414
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1166,
    "renter_share": {
     "census_2020": 0.1492,
     "acs_2020_2024": 0.121,
@@ -57461,6 +57949,7 @@
     "high": 2896
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 2341,
    "renter_share": {
     "census_2020": 0.3964,
     "acs_2020_2024": 0.35,
@@ -57586,6 +58075,7 @@
     "high": 274
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 262,
    "renter_share": {
     "census_2020": 0.2824,
     "acs_2020_2024": 0.339,
@@ -57710,6 +58200,7 @@
     "high": 129
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 115,
    "renter_share": {
     "census_2020": 0.2522,
     "acs_2020_2024": 0.323,
@@ -57835,6 +58326,7 @@
     "high": 241
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 121,
    "renter_share": {
     "census_2020": 0.0496,
     "acs_2020_2024": 0.061,
@@ -57960,6 +58452,7 @@
     "high": 199
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 81,
    "renter_share": {
     "census_2020": 0.1111,
     "acs_2020_2024": 0.377,
@@ -58086,6 +58579,7 @@
     "high": 4940
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 4805,
    "renter_share": {
     "census_2020": 0.3877,
     "acs_2020_2024": 0.391,
@@ -58210,6 +58704,7 @@
     "high": 258
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 248,
    "renter_share": {
     "census_2020": 0.2661,
     "acs_2020_2024": 0.094,
@@ -58335,6 +58830,7 @@
     "high": 398
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 184,
    "renter_share": {
     "census_2020": 0.2446,
     "acs_2020_2024": 0.2,
@@ -58460,6 +58956,7 @@
     "high": 209
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 89,
    "renter_share": {
     "census_2020": 0.0337,
     "acs_2020_2024": 0.0,
@@ -58541,6 +59038,7 @@
     "high": 1226
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1207,
    "renter_share": {
     "census_2020": 0.4954,
     "acs_2020_2024": 0.15,
@@ -58666,6 +59164,7 @@
     "high": 5101
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 3874,
    "renter_share": {
     "census_2020": 0.039,
     "acs_2020_2024": 0.044,
@@ -58791,6 +59290,7 @@
     "high": 54440
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 48849,
    "renter_share": {
     "census_2020": 0.2851,
     "acs_2020_2024": 0.286,
@@ -58912,6 +59412,7 @@
     "high": 3523
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2002,
    "renter_share": {
     "census_2020": 0.0649,
     "acs_2020_2024": 0.174,
@@ -59037,6 +59538,7 @@
     "high": 2304
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1648,
    "renter_share": {
     "census_2020": 0.0182,
     "acs_2020_2024": 0.018,
@@ -59162,6 +59664,7 @@
     "high": 491
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 347,
    "renter_share": {
     "census_2020": 0.5418,
     "acs_2020_2024": 0.643,
@@ -59288,6 +59791,7 @@
     "high": 20
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 7,
    "renter_share": {
     "census_2020": 0.0,
     "acs_2020_2024": 0.636,
@@ -59413,6 +59917,7 @@
     "high": 41
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 55,
    "renter_share": {
     "census_2020": 0.3091,
     "acs_2020_2024": 0.0,
@@ -59495,6 +60000,7 @@
     "high": 3981
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 3734,
    "renter_share": {
     "census_2020": 0.3859,
     "acs_2020_2024": 0.397,
@@ -59619,6 +60125,7 @@
     "high": 4245
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 3030,
    "renter_share": {
     "census_2020": 0.2974,
     "acs_2020_2024": 0.249,
@@ -59744,6 +60251,7 @@
     "high": 370
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 102,
    "renter_share": {
     "census_2020": 0.3725,
     "acs_2020_2024": 0.0,
@@ -59826,6 +60334,7 @@
     "high": 22
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 24,
    "renter_share": {
     "census_2020": 0.125,
     "acs_2020_2024": 0.0,
@@ -59951,6 +60460,7 @@
     "high": 704
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 438,
    "renter_share": {
     "census_2020": 0.089,
     "acs_2020_2024": 0.148,
@@ -60076,6 +60586,7 @@
     "high": 469
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 171,
    "renter_share": {
     "census_2020": 0.0351,
     "acs_2020_2024": 0.0,
@@ -60157,6 +60668,7 @@
     "high": 2381
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 2388,
    "renter_share": {
     "census_2020": 0.4849,
     "acs_2020_2024": 0.386,
@@ -60282,6 +60794,7 @@
     "high": 35
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 17,
    "renter_share": {
     "census_2020": 0.0,
     "acs_2020_2024": 0.0,
@@ -60363,6 +60876,7 @@
     "high": 41
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 28,
    "renter_share": {
     "census_2020": 0.4286,
     "acs_2020_2024": 0.0,
@@ -60489,6 +61003,7 @@
     "high": 0
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 10,
    "renter_share": {
     "census_2020": 0.4,
     "acs_2020_2024": null,
@@ -60526,6 +61041,7 @@
     "high": 193
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 190,
    "renter_share": {
     "census_2020": 0.3316,
     "acs_2020_2024": 0.36,
@@ -60650,6 +61166,7 @@
     "high": 38
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 32,
    "renter_share": {
     "census_2020": 0.2812,
     "acs_2020_2024": 0.389,
@@ -60775,6 +61292,7 @@
     "high": 260
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 102,
    "renter_share": {
     "census_2020": 0.1275,
     "acs_2020_2024": 0.323,
@@ -60901,6 +61419,7 @@
     "high": 46
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 39,
    "renter_share": {
     "census_2020": 0.359,
     "acs_2020_2024": 0.281,
@@ -61025,6 +61544,7 @@
     "high": 272
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 287,
    "renter_share": {
     "census_2020": 0.2822,
     "acs_2020_2024": 0.267,
@@ -61149,6 +61669,7 @@
     "high": 1448
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1386,
    "renter_share": {
     "census_2020": 0.4012,
     "acs_2020_2024": 0.403,
@@ -61273,6 +61794,7 @@
     "high": 270
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 265,
    "renter_share": {
     "census_2020": 0.4075,
     "acs_2020_2024": 0.426,
@@ -61397,6 +61919,7 @@
     "high": 72
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 72,
    "renter_share": {
     "census_2020": 0.1806,
     "acs_2020_2024": 0.067,
@@ -61522,6 +62045,7 @@
     "high": 417
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 243,
    "renter_share": {
     "census_2020": 0.1193,
     "acs_2020_2024": 0.0,
@@ -61648,6 +62172,7 @@
     "high": 7404
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 5220,
    "renter_share": {
     "census_2020": 0.3065,
     "acs_2020_2024": 0.275,
@@ -61773,6 +62298,7 @@
     "high": 103
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 52,
    "renter_share": {
     "census_2020": 0.2885,
     "acs_2020_2024": 0.265,
@@ -61899,6 +62425,7 @@
     "high": 4424
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 3794,
    "renter_share": {
     "census_2020": 0.1819,
     "acs_2020_2024": 0.192,
@@ -62023,6 +62550,7 @@
     "high": 273
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 225,
    "renter_share": {
     "census_2020": 0.4,
     "acs_2020_2024": 0.322,
@@ -62148,6 +62676,7 @@
     "high": 175
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 59,
    "renter_share": {
     "census_2020": 0.1017,
     "acs_2020_2024": 0.26,
@@ -62274,6 +62803,7 @@
     "high": 49039
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 46794,
    "renter_share": {
     "census_2020": 0.3821,
     "acs_2020_2024": 0.381,
@@ -62395,6 +62925,7 @@
     "high": 45
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 30,
    "renter_share": {
     "census_2020": 0.4667,
     "acs_2020_2024": 0.167,
@@ -62521,6 +63052,7 @@
     "high": 2188
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 1727,
    "renter_share": {
     "census_2020": 0.4511,
     "acs_2020_2024": 0.379,
@@ -62646,6 +63178,7 @@
     "high": 16192
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 14663,
    "renter_share": {
     "census_2020": 0.4694,
     "acs_2020_2024": 0.456,
@@ -62767,6 +63300,7 @@
     "high": 716
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 507,
    "renter_share": {
     "census_2020": 0.2465,
     "acs_2020_2024": 0.271,
@@ -62891,6 +63425,7 @@
     "high": 188
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 177,
    "renter_share": {
     "census_2020": 0.3277,
     "acs_2020_2024": 0.286,
@@ -63016,6 +63551,7 @@
     "high": 330
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 284,
    "renter_share": {
     "census_2020": 0.1514,
     "acs_2020_2024": 0.154,
@@ -63140,6 +63676,7 @@
     "high": 16487
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 11807,
    "renter_share": {
     "census_2020": 0.2034,
     "acs_2020_2024": 0.224,
@@ -63263,6 +63800,7 @@
     "high": 658
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 511,
    "renter_share": {
     "census_2020": 0.456,
     "acs_2020_2024": 0.503,
@@ -63388,6 +63926,7 @@
     "high": 0
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 10,
    "renter_share": {
     "census_2020": 0.0,
     "acs_2020_2024": null,
@@ -63425,6 +63964,7 @@
     "high": 3612
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 3340,
    "renter_share": {
     "census_2020": 0.2554,
     "acs_2020_2024": 0.235,
@@ -63549,6 +64089,7 @@
     "high": 4205
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 3390,
    "renter_share": {
     "census_2020": 0.0805,
     "acs_2020_2024": 0.068,
@@ -63674,6 +64215,7 @@
     "high": 120
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
+   "households_census_2020": 121,
    "renter_share": {
     "census_2020": 0.5868,
     "acs_2020_2024": 0.0,
@@ -63756,6 +64298,7 @@
     "high": 965
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 899,
    "renter_share": {
     "census_2020": 0.3826,
     "acs_2020_2024": 0.429,
@@ -63881,6 +64424,7 @@
     "high": 172
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 166,
    "renter_share": {
     "census_2020": 0.2169,
     "acs_2020_2024": 0.098,
@@ -64006,6 +64550,7 @@
     "high": 1396
    },
    "households_source": "SDO town households July 2025 x county SDO growth 2025-2026",
+   "households_census_2020": 1347,
    "renter_share": {
     "census_2020": 0.3229,
     "acs_2020_2024": 0.389,
