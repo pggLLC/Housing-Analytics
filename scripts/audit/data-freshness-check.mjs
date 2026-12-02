@@ -53,16 +53,9 @@ const SLA_CONFIG = [
   { file: 'data/hud-fmr-income-limits.json',                slaDays: 400, cadence: 'annual (HUD FMR release)' },
   { file: 'data/hna/chas_affordability_gap.json',           slaDays: 400, cadence: 'annual (HUD CHAS release)' },
   { file: 'data/market/hud_lihtc_co.geojson',               slaDays: 95,  cadence: 'quarterly (HUD LIHTC DB)' },
-  // NHPD now requires account registration and the repo currently ships a
-  // stub fixture. Keep surfacing age drift in reports, but do not fail CI
-  // until we have a reliable automated refresh path again.
-  {
-    file: 'data/market/nhpd_co.geojson',
-    slaDays: 95,
-    cadence: 'quarterly (NHPD export)',
-    warnOnly: true,
-    exception: 'NHPD access is registration-gated; the shipped 2026-03-13 stub vintage is disclosed wherever rendered.',
-  },
+  // NHPD (data/market/nhpd_co.geojson) is retired: a 20-record stub that no page
+  // shows, with no automated refresh (registration-gated). paul retired it on
+  // 2026-12-02 rather than set up an account, so it is not checked for age.
   { file: 'data/co_ami_gap_by_county.json',                 slaDays: 95,  cadence: 'quarterly (AMI gap build)' },
   { file: 'data/co_ami_gap_by_place.json',                  slaDays: 95,  cadence: 'quarterly (matches county counterpart; underlying ACS + HUD income limits refresh annually)' },
   { file: 'data/market/cdphe_county_boundaries_co.geojson', slaDays: 400, cadence: 'annual (CDPHE boundary refresh)' },

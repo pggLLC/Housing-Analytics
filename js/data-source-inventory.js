@@ -955,11 +955,12 @@
       // scripts/fetch_nhpd.py cannot complete a refresh. The declared
       // 'Semi-annual' cadence promised a refresh that has never been
       // possible; what is on disk is a 20-project stub, not Colorado's
-      // federally-assisted inventory.
+      // federally-assisted inventory. Retired 2026-12-02 (owner decision):
+      // frozen at the stub, not refreshed, not shown on any page.
       maintenance: 'unavailable',
-      maintenanceNote: 'The NHPD properties API returns HTTP 404 and bulk access is registration-gated, so this file cannot be refreshed automatically. The 20 projects on disk are a partial stub, not Colorado\u2019s full federally-assisted inventory — verify current subsidy status directly with NHPD.',
+      maintenanceNote: 'Retired on December 2, 2026. The NHPD properties API returns HTTP 404 and bulk access is registration-gated, so this file was never refreshed. The 20 projects on disk are a partial stub, not Colorado\u2019s full federally-assisted inventory, and no page shows them. Subsidized properties come from the CHFA, HUD multifamily and USDA layers; verify subsidy status directly with NHPD.',
       lastKnownGood: '2026-03-13',
-      updateFrequency: 'Not refreshed \u2014 source unavailable',
+      updateFrequency: 'Retired \u2014 not refreshed',
       maxAgeDays: null,
       geoUnit: 'Project',
       coverage: 'Colorado partial stub (20 records; statewide coverage unknown)',
