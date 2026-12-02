@@ -350,10 +350,15 @@
     return lead + lawLine(st.isCounty, hapLine());
   }
 
-  // The status lead as plain text, for the free summary's files (jsPDF text and workbook cells, never HTML). Any
-  // '<' or '>' left after the tags are removed goes too (CodeQL on HA #3144).
+  // The status lead as plain text, for the free summary's files (jsPDF text and workbook cells, never HTML). One pass
+  // drops every character from a '<' to its '>', so no '<' can survive (CodeQL on HA #3144 flagged a regex strip).
   function statusText(st, short, o) {
-    return statusHtml(st, short, o).replace(/<\/p>|<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/[<>]/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+    var h = statusHtml(st, short, o), out = '', inTag = false;
+    for (var i = 0; i < h.length; i++) {
+      var ch = h.charAt(i);
+      if (ch === '<') { inTag = true; out += ' '; } else if (ch === '>' && inTag) inTag = false; else if (!inTag) out += ch;
+    }
+    return out.split('&amp;').join('&').replace(/\s+/g, ' ').replace(/ ([.,;:])/g, '$1').trim();
   }
 
   var api = { AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo };
