@@ -78,6 +78,18 @@ ok(rNone.feasibilityFloodUnavailableReason === null, 'no reason when flood was a
 ok(rUnknown.narrative.indexOf(rUnknown.feasibilityFloodUnavailableReason) !== -1, 'the narrative discloses the reason');
 ok(/floodUnavailableReason: scores \? scores\.feasibilityFloodUnavailableReason/.test(src), 'the controller hands the reason to the feasibility card');
 
+// Codex on HA #3142: a site inside a hole in a flood polygon is outside the flood zone.
+const holed = { type: 'Feature', properties: { FLD_ZONE: 'AO', sfha: true }, geometry: { type: 'Polygon', coordinates: [
+  square(-106, 40, 0.05).geometry.coordinates[0], square(-106, 40, 0.01).geometry.coordinates[0]] } };
+const multi = { type: 'Feature', properties: { FLD_ZONE: 'AE', sfha: true }, geometry: { type: 'MultiPolygon', coordinates: [
+  [square(-107, 40, 0.05).geometry.coordinates[0], square(-107, 40, 0.01).geometry.coordinates[0]]] } };
+const w4 = sandbox();
+w4.EnvironmentalScreening.load({ type: 'FeatureCollection', features: [holed, multi, ...invented.features] }, null);
+ok(w4.MAController._getFloodRisk(40, -106) === 0, 'inside a Polygon hole: outside the flood zone (0), not high');
+ok(w4.MAController._getFloodRisk(40.03, -106) === 3, 'in the Polygon ring around the hole: high (3)');
+ok(w4.MAController._getFloodRisk(40, -107) === 0, 'inside a MultiPolygon hole: outside the flood zone (0)');
+ok(w4.MAController._getFloodRisk(40.03, -107) === 3, 'in the MultiPolygon ring around the hole: high (3)');
+
 let resolved = false;
 const w3 = sandbox();
 w3.EnvironmentalScreening.whenReady().then(() => { resolved = true; });
