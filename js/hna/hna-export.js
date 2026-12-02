@@ -2437,7 +2437,7 @@
       ]);
       drawNarrative(_pdfPlain('LEHD source: ' + (data.employment.sourceLabel || data.employment.source)));
       drawChart('chartLehd', 'Commuting: workers coming in, residents going out, and residents who work here.', 180);
-      drawChart('chartWage', 'Jobs located here by monthly wage band.', 170);
+      drawChart('chartWage', 'Jobs located here by annual pay band.', 170);
       drawChart('chartIndustry', 'Top industries by jobs located here.', 190);
 
       // ── 8. LIHTC + opportunity factors ──
