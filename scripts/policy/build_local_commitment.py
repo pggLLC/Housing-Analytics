@@ -6,7 +6,7 @@ The page's "Local commitment" group scores three things for each place:
 1. A housing needs assessment (HNA). Two inputs:
    - DOLA's "SB24-174 Approved Housing Needs Assessments and Housing Action
      Plans" sheet, linked from https://dlg.colorado.gov/housing-plans (saved
-     copy: data/policy/local-commitment/dola-approved-hna-2026-10-22.csv).
+     copy: data/policy/local-commitment/dola-approved-hna-2026-12-02.csv).
      The sheet's own label ("Local HNA" / "Regional HNA") is kept. A website
      link that no longer resolves (Gunnison Valley, 2026-10-22) is replaced in
      the saved copy by DOLA's housing-plans page, which lists the document.
@@ -47,7 +47,7 @@ OUT = os.path.join(ROOT, 'data', 'policy', 'local-commitment.json')
 
 DOLA_PAGE = 'https://dlg.colorado.gov/housing-plans'
 DOLA_SHEET = 'https://docs.google.com/spreadsheets/d/1ea3SU0IQSw6CYARg-YblGj9Iy2y8LUefT-NCCoWtzR4'
-DOLA_COPY = '2026-10-22'
+DOLA_COPY = '2026-12-02'
 HUD_URL = 'https://www.huduser.gov/portal/datasets/assthsg.html'
 HUD_AS_OF = '2025-12-31'
 
@@ -78,6 +78,16 @@ DOLA_ROWS = {
     'San Miguel County Regional': {'counties': ['08113']},
     'Town of Silt': {'places': ['0870195']},
     'Larimer County Regional': {'counties': ['08069']},
+    'City of Fort Lupton': {'places': ['0827700']},
+    'City of Delta': {'places': ['0819850']},
+    'Town of Windsor': {'places': ['0885485']},
+    # Led by Aspen, Pitkin County and Snowmass Village (aspen.gov/1815, read 2026-12-02); other valley
+    # towns "participated" but the page doesn't name them, so they are not marked covered here.
+    'Roaring Fork and Colorado River Valley Regional': {'places': ['0803620', '0871755'], 'counties': ['08097']},
+    'Town of Ault': {'places': ['0803950']},
+    'City of Steamboat Springs': {'places': ['0873825']},
+    'Rio Blanco County': {'counties': ['08103']},
+    'Town of Cedaredge': {'places': ['0812635']},
 }
 
 # Housing authorities: HUD PHA code (or None when HUD lists none), the name
@@ -166,7 +176,7 @@ def _date(s):
 
 def read_dola():
     rows = []
-    with open(os.path.join(SRC_DIR, 'dola-approved-hna-2026-10-22.csv'), encoding='utf-8') as f:
+    with open(os.path.join(SRC_DIR, 'dola-approved-hna-%s.csv' % DOLA_COPY), encoding='utf-8') as f:
         lines = list(csv.reader(f))
     head = next(i for i, r in enumerate(lines) if r and r[0] == 'Jurisdiction')
     for r in lines[head + 1:]:
