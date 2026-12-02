@@ -79,11 +79,11 @@
 .og-frame { margin: 0 0 1.5rem; max-width: 720px; }
 .og-card { aspect-ratio: 1200 / 630; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 6% 7%; border-radius: 10px; border-left: 1.2cqi solid var(--gold); background: var(--hero-bg); color: var(--on-dark); container-type: inline-size; }
 /* The share card is a fixed picture (assets/og-image.png, live since HA #2980): the deep green and gold names, the same in either theme. */
-.og-brand { margin: 0 0 .9em; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: clamp(9px, 2cqi, 22px); color: var(--gold); }
+.og-brand { margin: 0 0 .9em; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: clamp(9px, 2cqi, 22px); color: var(--brand-accent); }
 .og-title { margin: 0 0 .45em; padding: 0; border: 0; font-family: var(--font-display, Georgia, serif); font-size: clamp(18px, 6.2cqi, 64px); line-height: 1.08; color: var(--on-dark); }
 .og-tag { margin: 0 0 1.6em; font-size: clamp(11px, 2.6cqi, 26px); line-height: 1.4; color: var(--on-dark-soft); max-width: 70%; }
 .og-foot { margin: 0; display: flex; justify-content: space-between; gap: 1em; font-size: clamp(9px, 2.1cqi, 22px); font-weight: 600; color: var(--on-dark); }
-.og-foot .og-free { margin-left: auto; color: var(--gold); }
+.og-foot .og-free { margin-left: auto; color: var(--brand-accent); }
 
 /* Home hero (big visual pass, 11-06): the promise on the left, Colorado's counties on the right, the town search
    under the promise. On a phone: promise, then the map finding, then the search. */
@@ -93,7 +93,7 @@
 .hh-find { grid-area: find; align-self: end; }
 .hh-warm h1 { color: var(--hero-ink); font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.08; letter-spacing: -.01em; margin: .5rem 0 1rem; text-wrap: balance; }
 .hh-warm .lede { color: var(--hero-text); max-width: 34rem; margin-bottom: 0; }
-.hh-kicker { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.hh-kicker { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-accent); }
 .hh-warm .search { background: var(--card); color: var(--ink); border-radius: 12px; padding: .9rem 1rem; border: 0; max-width: 32rem; box-shadow: 0 8px 24px var(--hero-shadow); }
 .hh-warm .search label { color: var(--ink); }
 .hh-warm form.search, .hh-warm .search { margin-bottom: 0; }
@@ -104,7 +104,7 @@
 .hh-counties { grid-area: fig; margin: 0; align-self: center; }
 .hh-counties figcaption { display: grid; gap: .2rem; margin-bottom: .9rem; }
 .hh-big { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1; color: var(--hero-text); font-variant-numeric: lining-nums; }
-.hh-big b { font-size: 1.9em; font-weight: 700; color: var(--gold); letter-spacing: -.02em; }
+.hh-big b { font-size: 1.9em; font-weight: 700; color: var(--brand-accent); letter-spacing: -.02em; }
 .hh-counties figcaption strong { display: block; color: var(--hero-ink); font-size: 17px; line-height: 1.35; font-weight: 600; max-width: 26rem; }
 .hh-cmap { display: block; width: 100%; height: auto; }
 .hh-cmap path { stroke: var(--hero-bg); stroke-width: 1.6; stroke-linejoin: round; }
@@ -133,7 +133,7 @@
 .hh-path-d { color: var(--ink-soft); font-size: 15px; line-height: 1.45; }
 .hh-path-go { color: var(--green); font-weight: 600; font-size: 15px; margin-top: .2rem; }
 .hh-strip ul { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: .9rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.hh-strip li { display: grid; gap: .2rem; align-content: start; padding: .9rem 1rem; border-left: 4px solid var(--gold); background: var(--card); border-radius: 0 10px 10px 0; }
+.hh-strip li { display: grid; gap: .2rem; align-content: start; padding: .9rem 1rem; border-left: 4px solid var(--brand-accent); background: var(--card); border-radius: 0 10px 10px 0; }
 .hh-n { font-size: 1.75rem; font-weight: 700; color: var(--green); line-height: 1.1; }
 .hh-l { font-size: 15px; line-height: 1.4; }
 .hh-s { font-size: 13px; color: var(--muted); }
@@ -187,7 +187,7 @@
 /* Home (paul, 15 Nov): the hero and the snapshot in one block; four numbers where the county map was. */
 .hh-facts { grid-area: fig; align-self: center; }
 .hh-facts ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.hh-facts li { display: grid; gap: .25rem; align-content: start; padding: .85rem .95rem; background: var(--card); color: var(--ink); border-radius: 12px; border-left: 4px solid var(--gold); box-shadow: 0 8px 24px var(--hero-shadow); }
+.hh-facts li { display: grid; gap: .25rem; align-content: start; padding: .85rem .95rem; background: var(--card); color: var(--ink); border-radius: 12px; border-left: 4px solid var(--brand-accent); box-shadow: 0 8px 24px var(--hero-shadow); }
 .hh-facts .hh-n { font-size: 2rem; }
 .hh-facts .hh-l { font-size: 14px; line-height: 1.4; color: var(--ink); }
 .hh-facts .hh-s { font-size: 12px; }
@@ -235,7 +235,7 @@
 .hh-five h2 { font-size: 1.25rem; margin: 0 0 .75rem; padding-bottom: .4rem; color: var(--hero-ink); border-bottom: 1px solid var(--hero-state); }
 /* Five things as tiles, each led by its figure (paul, 23 Nov: "the graphic nature and ux are important too"). */
 .hh-five ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.hh-facts.hh-five li { display: block; padding: .8rem .95rem .85rem; background: var(--card); border: 0; border-left: 4px solid var(--gold); border-radius: 12px; box-shadow: 0 8px 24px var(--hero-shadow); font-size: 14px; line-height: 1.45; color: var(--ink); }
+.hh-facts.hh-five li { display: block; padding: .8rem .95rem .85rem; background: var(--card); border: 0; border-left: 4px solid var(--brand-accent); border-radius: 12px; box-shadow: 0 8px 24px var(--hero-shadow); font-size: 14px; line-height: 1.45; color: var(--ink); }
 .hh-facts.hh-five li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .hh-five .hh-fig { display: block; margin: .35rem 0 .2rem; font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; font-size: 1.9rem; font-weight: 700; line-height: 1.1; color: var(--green); }
 .hh-facts.hh-five .hh-n { font-family: inherit; font-size: inherit; color: inherit; font-weight: 700; line-height: inherit; }
@@ -315,8 +315,8 @@
 .hh-find .home-doors { margin-top: 1rem; }
 .hh-find .hd-ask { color: var(--hero-ink); font-weight: 600; margin: 0 0 .45rem; }
 .hh-find .home-chips a { background: transparent; color: var(--hero-ink); border-color: var(--hero-text); }
-.hh-find .home-chips a:hover { color: var(--hero-ink); border-color: var(--gold); }
-.hh-find .home-chips a[aria-current="true"] { background: var(--gold); border-color: var(--gold); color: var(--hero-bg); }
+.hh-find .home-chips a:hover { color: var(--hero-ink); border-color: var(--brand-accent); }
+.hh-find .home-chips a[aria-current="true"] { background: var(--brand-accent); border-color: var(--brand-accent); color: var(--hero-bg); }
 .hh-find .hd-next { background: var(--card); color: var(--ink); border-radius: 12px; padding: .8rem 1rem; max-width: 32rem; }
 .hh-find .hd-next .hd-title { margin: 0 0 .25rem; font-weight: 700; }
 .hh-find .hd-next ul { list-style: none; margin: 0; padding: 0; }
@@ -335,7 +335,7 @@
 .home-due .hd-src { grid-column: 1 / -1; font-size: 12px; }
 .home-due .hd-all { margin: .5rem 0 0; }
 /* 5. Each way in shows a real result. */
-.hh-paths .hh-path-live { display: block; font-size: 13px; line-height: 1.35; color: var(--ink); background: color-mix(in srgb, var(--gold) 14%, transparent); border-radius: 8px; padding: .35rem .5rem; }
+.hh-paths .hh-path-live { display: block; font-size: 13px; line-height: 1.35; color: var(--ink); background: color-mix(in srgb, var(--brand-accent) 14%, transparent); border-radius: 8px; padding: .35rem .5rem; }
 .hh-paths .hh-path-live b { font-weight: 700; }
 .hh-paths .hl-k { display: inline-block; font-size: 11px; font-weight: 700; color: var(--slate-text); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 .3rem; margin-right: .2rem; }
 .hh-paths .hl-s { display: block; font-size: 12px; color: var(--slate-text); }
