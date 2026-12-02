@@ -2367,9 +2367,15 @@
     function est26How() {
       var r = est26Rec();
       if (!r) return '';
-      return ' The 2026 estimate counts households from the State Demography Office’s latest estimates, renters by the 2020 Census share trended with the surveys, and burden at HUD’s rates. It is COHO’s estimate, not a HUD figure.' +
+      // Said from the record's own method fields: counties, towns and unincorporated places are built differently.
+      var hs = String(r.households_source || ''), hh = /^SDO households 2026/.test(hs) ? 'households from the State Demography Office’s 2026 county forecast'
+        : /^SDO town/.test(hs) ? 'households from the State Demography Office’s July 2025 town estimate, grown with its county forecast'
+        : 'households from ACS 2020–2024, grown with the State Demography Office’s county forecast';
+      var rs = r.renter_share_used === 'census_2020_county_trend' ? 'renters by the 2020 Census share, trended with the surveys' : 'renters by the ACS 2020–2024 share';
+      return ' The 2026 estimate counts ' + hh + '; ' + rs + '; and burden at HUD’s rates. It is COHO’s estimate, not a HUD figure.' +
         ((r.flags || []).indexOf('surveys_disagree_on_tenure') > -1 ? ' The census and the surveys disagree on how many households here rent, so its range is wide.' : '');
     }
+
 
     // Owners with a mortgage by the share of income their housing costs take (ACS SMOCAPI).
     function ownerBurden() {
