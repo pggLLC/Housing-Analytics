@@ -52,6 +52,9 @@
     schools: 'data/market/tract_school_districts_co.json',
     movers: 'data/market/acs_tract_movers_co.json',
     s8: 'data/market/hud_s8_contracts_co.json',
+    // Vacancy evidence beside CHFA's rate (paul, 1 Dec 2026: "add vacancy evidence"): occupancy and wait time at
+    // HUD-assisted homes, from HUD's Picture of Subsidized Households. Shown beside the rate, never in it.
+    hudOcc: 'data/market/hud_assisted_occupancy_co.json',
     // Older adults (paul approved 18 Nov 2026): renter households with a householder 62 or older, one or two people, by
     // tract and income, in the same shape as the family file, so the same engine counts them.
     older: 'data/market/chfa_older_renter_demand_co.json',
@@ -358,6 +361,7 @@
         '<p class="note tc-pop-note"></p></form>' +
       '<p class="viz-answer tc-answer" aria-live="polite">Loading the census tracts round the site…</p>' +
       '<div class="tc-meters"></div>' +
+      '<div class="tc-vacancy"></div>' +
       '<section class="tc-views" aria-labelledby="tc-views-h"><h3 id="tc-views-h">Who could rent here</h3><div class="tc-views-body"><p class="note">Working out the six views\u2026</p></div></section>' +
       '<div class="tc-map-wrap"><div class="tc-map" role="application" aria-label="Map of the census tracts round the site. Tap a tract to see what adding or dropping it does to the capture rate."></div>' +
       '<ul class="tc-key">' +
@@ -435,7 +439,8 @@
       get(FILES.bands).catch(function () { return null; }),
       get(FILES.schools).catch(function () { return null; }),
       get(FILES.movers).catch(function () { return null; }),
-      get(FILES.s8).catch(function () { return null; })
+      get(FILES.s8).catch(function () { return null; }),
+      get(FILES.hudOcc).catch(function () { return null; })
     ]);
     return light.then(function (a) {
       say('Checking commutes, rivers and interstates round the site…');
@@ -449,6 +454,7 @@
         b.sug = suggest({ site: site, cent: cent, siteGeoid: siteGeoid, od: h[0], drive: h[1], barrierFeatures: bf, B: h[2] ? h[2][1] : null, bands: h[3], schools: h[4], movers: h[5] });
         b.files = { schools: h[4], movers: h[5] };
         b.s8 = s8Index(h[6]);
+        b.hudOcc = hudIndex(h[7]);
         b.byId = {}; b.sug.tracts.forEach(function (t) { b.byId[t.geoid] = t; });
         b.od = h[0];
         // Existing tax credit homes, by tract: each property's point falls in one tract shape.
@@ -481,7 +487,7 @@
           });
         });
         b.data = { cent: cent, shapes: shapes, sources: { od: h[0] && h[0].meta, drive: h[1] && h[1].meta, barriers: h[2] && h[2][0] && h[2][0].meta, cent: cent.meta, places: b.places && b.places.meta,
-          bands: h[3] && h[3].meta, schools: h[4] && h[4].meta, movers: h[5] && h[5].meta, s8: h[6] && h[6].meta } };
+          bands: h[3] && h[3].meta, schools: h[4] && h[4].meta, movers: h[5] && h[5].meta, s8: h[6] && h[6].meta, hudOcc: h[7] && h[7].meta } };
         b.pickId = ctx.ta || null;
         b.single = {};
         b.picked = (ctx.edited && ctx.edited.length) ? set(ctx.edited.filter(function (g) { return b.byId[g]; })) : null;
@@ -667,6 +673,76 @@
   // count (may overstate), or one with no unit count at all (left out, so understates). The full Market Analysis shows
   // them beside its figures; so does every penetration here, and the saved comparison keeps them.
   function supplyNotes(sup) { return [sup.unitsFallbackReason, sup.unitsUnavailableReason].filter(Boolean); }
+
+  // ---- Vacancy evidence (paul, 1 Dec 2026: "add vacancy evidence") ----
+  // CHFA "will look more favorably on a project that is in a PMA where there are lower vacancy rates", and a rate over
+  // 85% needs "additional data to support demand" (2027-28 QAP, page 9); its Market Study Guide asks for each
+  // comparable's vacancies and wait list (page 79). Three pieces, none of which changes the rate: rental vacancy in the
+  // tracts (ACS, as published, never scaled to 2026), occupancy and wait time at HUD-assisted homes in them (HUD), and
+  // the comparables' own vacancies and wait lists, which only calls can give (the member CHFA market study draft).
+  var MEMBER_STUDY = 'https://coho-backend.communityplanner.workers.dev/developer-chfa-market-study.html';
+  function hudIndex(file) {
+    if (!file || !Array.isArray(file.properties)) return null;
+    var by = {};
+    file.properties.forEach(function (p) { if (p && p.tract) (by[p.tract] = by[p.tract] || []).push(p); });
+    return { by: by, meta: file.meta || {} };
+  }
+  // HUD's resident groups: older adults are the elderly groups; families are public housing, family and mixed
+  // family-and-elderly properties. Disability and other special groups are neither.
+  function hudServes(p, older) {
+    var g = String(p.group || '');
+    return older ? /elderly/i.test(g) && !/^Family/i.test(g) : /^Public housing$|families|^Family/i.test(g);
+  }
+  function vacancyOf(b, list) {
+    var acs = (b.ctx.s.x && b.ctx.s.x.acs && b.ctx.s.x.acs.tracts) || [], set = {}, ra = { vfr: 0, uni: 0, tracts: 0 }, st = { vfr: 0, uni: 0 };
+    list.forEach(function (g) { set[g] = true; });
+    // Census rental vacancy (HVS convention): vacant for rent ÷ (renters + vacant for rent + rented, not occupied).
+    acs.forEach(function (t) {
+      var r = +t.renter_hh, v = +t.vacant_for_rent, n = +t.rented_not_occupied || 0;
+      if (!isFinite(r) || !isFinite(v)) return;
+      st.vfr += v; st.uni += r + v + n;
+      if (set[t.geoid]) { ra.vfr += v; ra.uni += r + v + n; ra.tracts++; }
+    });
+    var out = { area: ra.uni > 0 ? { rate: ra.vfr / ra.uni, vacant: ra.vfr, homes: ra.uni, tracts: ra.tracts } : null,
+      state: st.uni > 0 ? { rate: st.vfr / st.uni } : null, hud: null };
+    if (!b.hudOcc) return out;
+    var props = []; list.forEach(function (g) { props = props.concat(b.hudOcc.by[g] || []); });
+    var sum = function (xs) {
+      var w = 0, o = 0, homes = 0;
+      xs.forEach(function (p) { var u = +p.units || 0; homes += u; if (p.pct_occupied != null && u > 0) { w += u; o += u * p.pct_occupied / 100; } });
+      var waits = xs.filter(function (p) { return p.months_waiting > 0; });
+      return { n: xs.length, homes: homes, occ: w > 0 ? o / w : null, waits: waits.map(function (p) { return p.months_waiting; }) };
+    };
+    out.hud = { all: sum(props), group: sum(props.filter(function (p) { return hudServes(p, isOlder(b)); })), props: props, meta: b.hudOcc.meta };
+    return out;
+  }
+  function monthYear(iso) {
+    var m = /^(\d{4})-(\d{2})/.exec(String(iso || ''));
+    return m ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+m[2] - 1] + ' ' + m[1] : String(iso || '');
+  }
+  function vacancyHtml(b, list) {
+    var v = vacancyOf(b, list), li = [], older = isOlder(b), grp = older ? 'older adults' : 'families';
+    if (v.area) li.push('<li><strong>Rental vacancy here: ' + p1(v.area.rate) + '</strong> (' + num(v.area.vacant) + ' of about ' + num(v.area.homes) + ' rental homes stood empty for rent; ACS 2020–2024, as published).' +
+      (v.state ? ' Colorado: ' + p1(v.state.rate) + '.' : '') + ' A survey estimate: in a few tracts it can be off by several points.</li>');
+    var h = v.hud, when = h && h.meta && h.meta.layers && h.meta.layers.multifamily && h.meta.layers.multifamily.data_last_edited;
+    if (!b.hudOcc) li.push('<li>HUD’s occupancy figures for assisted homes did not load.</li>');
+    else if (!h.all.n) li.push('<li><strong>HUD-assisted homes here: none.</strong> HUD lists no multifamily-assisted property or public housing in these tracts.</li>');
+    else {
+      var w = h.all.waits, waitWords = !w.length ? ' HUD reports no wait time for any of them.'
+        : ' HUD reports a wait at ' + w.length + ' of them: ' + (w.length <= 3 ? w.slice().sort(function (x, y) { return x - y; }).join(', ') + ' months' : Math.min.apply(null, w) + ' to ' + Math.max.apply(null, w) + ' months') + ' on average for households let in over the past year.';
+      li.push('<li><strong>HUD-assisted homes here: ' + p1(h.all.occ) + ' occupied</strong> across ' + h.all.n + (h.all.n === 1 ? ' property' : ' properties') + ' (' + num(h.all.homes) + ' homes)' +
+        (h.group.n && h.group.n < h.all.n ? '; ' + p1(h.group.occ) + ' at the ' + h.group.n + ' for ' + grp : h.group.n ? ', all for ' + grp : '; none of them is for ' + grp) + '.' + waitWords +
+        ' These homes carry rent help, so they are not CHFA comparables; they show how full the lowest-rent homes are.</li>');
+    }
+    li.push('<li><strong>The comparables’ own vacancies and wait lists.</strong> CHFA’s Market Study Guide asks for each comparable’s vacant units by unit type and the number on its wait list, from calls to each property (page 79). Members fill in that table in the <a href="' + MEMBER_STUDY + '">CHFA market study draft</a>.</li>');
+    var rows = h && h.props.length ? h.props.slice().sort(function (x, y) { return (y.units || 0) - (x.units || 0); }).map(function (p) {
+      return '<tr><th scope="row">' + esc(p.name) + '</th><td>' + esc(p.city) + '</td><td>' + esc(p.program === 'public_housing' ? 'Public housing' : p.group || 'HUD multifamily') + '</td><td class="num">' + num(p.units) + '</td><td class="num">' + (p.pct_occupied == null ? '—' : p1(p.pct_occupied / 100)) + '</td><td class="num">' + (p.months_waiting > 0 ? num(p.months_waiting) : '—') + '</td></tr>';
+    }).join('') : '';
+    return '<section class="tc-vac" data-tracts="' + esc(list.join(',')) + '" aria-labelledby="tc-vac-h-' + esc(b.key) + '"><h3 id="tc-vac-h-' + esc(b.key) + '">Vacancy evidence, beside the rate</h3>' +
+      '<p class="note">CHFA looks more favorably on a market area with low vacancy, and a rate over 85% needs more evidence of demand (2027–28 QAP, page 9). None of this changes the rate.</p><ul class="tc-vac-list">' + li.join('') + '</ul>' +
+      (rows ? '<details class="tc-vac-props"><summary>The ' + h.props.length + ' HUD-assisted ' + (h.props.length === 1 ? 'property' : 'properties') + ' in these tracts</summary><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Property</th><th scope="col">Town</th><th scope="col">Serves</th><th scope="col" class="num">Homes</th><th scope="col" class="num">Occupied</th><th scope="col" class="num">Wait, months</th></tr></thead><tbody>' + rows + '</tbody></table></div></details>' : '') +
+      '<p class="note">Sources: <a href="https://www.census.gov/programs-surveys/acs" rel="noopener">Census ACS 5-year</a>, 2020–2024; <a href="https://www.huduser.gov/portal/datasets/assthsg.html" rel="noopener">HUD Picture of Subsidized Households</a>, as on HUD’s map layers' + (when ? ' (updated ' + esc(monthYear(when)) + ')' : '') + '.</p></section>';
+  }
 
   // ---- CHFA's capture rate (paul approved 18 Nov 2026) ----
   // CHFA's Market Study Guide (2027-28 QAP, Appendix A): at each AMI level, (comparable existing and planned tax credit
@@ -1285,6 +1361,7 @@
         meter('Capture rate, the new homes alone', m.capture, num(ctx.units) + ' homes ÷ ' + num(m.qualified) + ' ' + who(b) + ' in these tracts who qualify for a ' + ctx.tier + '% AMI home' + migWords(b) + '.', line) +
         (m.pen != null ? meter('Penetration, all tax credit homes', m.pen, '(' + num(m.existing) + ' existing in ' + num(m.projects) + (m.projects === 1 ? ' property' : ' properties') + ' + ' + num(ctx.units) + ' proposed) ÷ ' + num(m.pool) + ' renter households who qualify at 20 to 80% AMI.' + (m.supplyNotes.length ? ' Supply note: ' + m.supplyNotes.join(' ') : ''), line) : '')
       : '';
+    b.el.querySelector('.tc-vacancy').innerHTML = m && m.capture != null ? vacancyHtml(b, list) : '';
     b.el.querySelector('[data-tc-reset]').hidden = !b.picked;
     // The Market check's head shows these same counts (site/market.js, siteFacts): tell it they changed.
     try { doc.dispatchEvent(new global.CustomEvent('tc:drawn', { detail: { key: b.key } })); } catch (e) { /* no CustomEvent: the head keeps its last figures */ }
@@ -1605,5 +1682,5 @@
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
   }
 
-  global.LabTractCapture = { section: section, suggest: suggest, current: current, now: now, keyOf: keyOf, record: record, pickedArea: pickedArea, needsReason: needsReason, parseList: parseList, RULES: RULES, FILES: FILES, mountAll: mountAll, analyse: analyse };
+  global.LabTractCapture = { vacancyOf: vacancyOf, hudIndex: hudIndex, section: section, suggest: suggest, current: current, now: now, keyOf: keyOf, record: record, pickedArea: pickedArea, needsReason: needsReason, parseList: parseList, RULES: RULES, FILES: FILES, mountAll: mountAll, analyse: analyse };
 })(window);
