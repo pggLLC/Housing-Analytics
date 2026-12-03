@@ -381,7 +381,8 @@
     }
     var p = (xwalk.places || {})[geoid] || (xwalk.places || {})[DISP_ALIAS[geoid]];
     if (!p) return [];
-    return p.tracts.map(function (r) { return { tract: r.tract_geoid, ofPlace: p.housing_units ? r.housing_units / p.housing_units : 0, homes: r.housing_units }; })
+    var all = xwalk.tract_housing_units || {};
+    return p.tracts.map(function (r) { return { tract: r.tract_geoid, ofPlace: p.housing_units ? r.housing_units / p.housing_units : 0, inTract: all[r.tract_geoid] ? r.housing_units / all[r.tract_geoid] : null, homes: r.housing_units }; })
       .sort(function (a, b) { return b.ofPlace - a.ofPlace || (a.tract < b.tract ? -1 : 1); });
   }
 
@@ -420,14 +421,24 @@
         v[d[0]] = x;
         if (p != null) { known++; if (base.state[d[0]] != null && p > base.state[d[0]]) above++; }
       });
-      return { tract: r.tract, ofPlace: r.ofPlace, homes: r.homes, v: v, above: above, known: known };
+      // An edge tract: mostly outside the town (under half its homes inside) and under 2% of the town's homes.
+      var edge = !isCounty && r.ofPlace < 0.02 && !(r.inTract >= 0.5);
+      return { tract: r.tract, ofPlace: r.ofPlace, homes: r.homes, v: v, above: above, known: known, edge: edge };
     });
-    // Tracts with almost none of a town's homes (under 2%) are listed but not counted toward the category.
-    var counted = rows.filter(function (r) { return isCounty || r.ofPlace >= 0.02; });
+    // Edge tracts (above) are listed but not counted toward the category. A missing
+    // indicator is not a below-state one: a tract counts only when its missing values could not change whether it sits
+    // above Colorado on two or more, or three or more (all four known, or already decided either way).
+    rows.forEach(function (r) {
+      var miss = DISP.length - r.known;
+      r.decided = r.known > 0 && (r.above >= 3 || r.above + miss < 3) && (r.above >= 2 || r.above + miss < 2);
+    });
+    var eligible = rows.filter(function (r) { return !r.edge; });
+    var counted = eligible.filter(function (r) { return r.decided; });
+    var unmeasured = eligible.length - counted.length;
     var hot = counted.filter(function (r) { return r.above >= 3; }).length, wide = counted.filter(function (r) { return r.above >= 2; }).length;
     var place = {};
     DISP.forEach(function (d) { place[d[0]] = dispPlace(d[0], o.profile, isCounty, rows); });
-    return { rows: rows, counted: counted.length, hot: hot, wide: wide, state: base.state, place: place, category: displacementCategory(hot, wide, counted.length) };
+    return { rows: rows, counted: counted.length, unmeasured: unmeasured, hot: hot, wide: wide, state: base.state, place: place, category: displacementCategory(hot, wide, counted.length) };
   }
 
   // A small map of the tracts, shaded by how many of the four sit above Colorado. geom: pma_tract_display_geometry.
@@ -444,13 +455,13 @@
     var path = function (g) { var out = ''; (g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []).forEach(function (p) { p.forEach(function (ring) { out += 'M' + ring.map(function (c) { return X(c[0]) + ' ' + Y(c[1]); }).join('L') + 'Z'; }); }); return out; };
     var FILL = ['var(--map-0)', 'var(--map-1)', 'var(--map-2)', 'var(--map-4)', 'var(--map-5)'];
     var shapes = feats.map(function (f) {
-      var r = want[f.properties.GEOID], few = r.ofPlace != null && r.ofPlace < 0.02;
-      var lab = 'Tract ' + r.tract.slice(5) + ': above Colorado on ' + r.above + ' of 4' + (few ? ' (under 2% of ' + short + '’s homes)' : '');
+      var r = want[f.properties.GEOID], few = r.edge;
+      var lab = 'Tract ' + r.tract.slice(5) + ': ' + (r.known ? 'above Colorado on ' + r.above + ' of 4' + (r.known < 4 ? ' (' + r.known + ' published)' : '') : 'no published indicators') + (few ? ' (mostly outside ' + short + ')' : '');
       return '<path d="' + path(f.geometry) + '" fill="' + (r.known ? FILL[r.above] : 'var(--map-empty)') + '" stroke="var(--ink)" stroke-width="' + (few ? '0.6' : '1.4') + '"' + (few ? ' stroke-dasharray="3 3" fill-opacity="0.45"' : '') + '><title>' + esc(lab) + '</title></path>';
     }).join('');
     var key = '<ul class="dola-key" aria-hidden="true">' + [0, 1, 2, 3, 4].map(function (i) { return '<li><i style="background:' + FILL[i] + ';border:1px solid var(--line-strong)"></i>' + i + ' of 4</li>'; }).join('') + '</ul>';
     return '<figure class="dola-disp-map">' + key + '<svg viewBox="0 0 ' + Math.round((e - w) * k * sc) + ' ' + H + '" role="img" aria-label="Census tracts of ' + esc(short) + ', shaded by how many of DOLA’s four baseline indicators sit above the Colorado rate">' + shapes + '</svg>' +
-      '<figcaption class="note">Census tracts (2020), shaded by how many of the four sit above the Colorado rate. A dashed tract holds under 2% of ' + esc(short) + '’s homes.</figcaption></figure>';
+      '<figcaption class="note">Census tracts (2020), shaded by how many of the four sit above the Colorado rate. A dashed tract lies mostly outside ' + esc(short) + ' and holds under 2% of its homes.</figcaption></figure>';
   }
 
   function displacementHtml(d, short, o, geom) {
@@ -463,21 +474,21 @@
       return '<tr><th scope="row">' + x[1] + '</th><td class="n">' + (v == null ? '<span class="note">tracts only</span>' : (v > st ? '<strong>' + pctTxt1(v) + '</strong>' : pctTxt1(v))) + '</td><td class="n">' + pctTxt1(st) + '</td></tr>';
     }).join('');
     var tractRows = d.rows.map(function (r) {
-      var few = r.ofPlace != null && r.ofPlace < 0.02;
+      var few = r.edge;
       return '<tr' + (few ? ' class="dola-few"' : '') + '><th scope="row">' + r.tract.slice(5) + '</th>' + DISP.map(function (x) {
         var p = dispRate(r.v[x[0]]), up = p != null && p > d.state[x[0]];
         return '<td class="n' + (up ? ' dola-up' : '') + '">' + pctTxt1(p) + (up ? '<span class="visually-hidden"> (above Colorado)</span>' : '') + '</td>';
-      }).join('') + '<td class="n">' + r.above + ' of 4</td><td class="n">' + (r.ofPlace == null ? fmt(r.homes) : Math.round(r.ofPlace * 100) + '%') + '</td></tr>';
+      }).join('') + '<td class="n">' + (r.known === 0 ? '<span class="note">No data</span>' : r.above + ' of 4' + (r.known < 4 ? ' <span class="note">(' + r.known + ' published)</span>' : '')) + '</td><td class="n">' + (r.ofPlace == null ? fmt(r.homes) : Math.round(r.ofPlace * 100) + '%') + '</td></tr>';
     }).join('');
     return head +
-      '<p class="chapter-finding" data-role="dola-disp-finding">' + (cat ? esc(short) + ': <strong>' + cat.name + '</strong>, as a starting point. ' + esc(cat.why) : 'No tract here holds enough of ' + esc(short) + '’s homes to count.') + '</p>' +
+      '<p class="chapter-finding" data-role="dola-disp-finding">' + (cat ? esc(short) + ': <strong>' + cat.name + '</strong>, as a starting point. ' + esc(cat.why) : d.unmeasured ? 'The Census and HUD publish too few of the four indicators for ' + esc(short) + '’s tracts to set a starting category.' : 'No tract here holds enough of ' + esc(short) + '’s homes to count.') + '</p>' +
       '<p>DOLA asks each assessment to find the neighbourhoods where residents are most exposed to being pushed out. Its guide starts with four indicators for each census tract, set against Colorado. DOLA’s categories also depend on pressure: rents and prices rising faster than incomes, sales and evictions. Only the town can supply that, so this is where its assessment starts, not where it ends.</p>' +
       '<div class="dola-two"><div><h3>' + esc(short) + ' against Colorado</h3><table class="dola-num"><thead><tr><th scope="col">Indicator</th><th scope="col">' + esc(short) + '</th><th scope="col">Colorado</th></tr></thead><tbody>' + placeRows + '</tbody></table>' +
       (o.isCounty ? '' : '<p class="note">A town line shows only figures the Census publishes for the town itself. HUD publishes no town table for the two CHAS rows, so those are read by tract.</p>') + '</div>' +
       '<div>' + dispMap(d, geom, short) + '</div></div>' +
       '<h3>Each tract</h3><div class="table-scroll" role="region" aria-label="Displacement indicators by tract" tabindex="0"><table class="dola-num"><thead><tr><th scope="col">Tract</th>' +
       DISP.map(function (x) { return '<th scope="col">' + x[2] + '</th>'; }).join('') + '<th scope="col">Above Colorado</th><th scope="col">' + (o.isCounty ? 'Homes' : 'Share of homes') + '</th></tr></thead><tbody>' + tractRows + '</tbody></table></div>' +
-      '<p class="note">Shaded, bold figures sit above the Colorado rate. ' + (o.isCounty ? '' : 'Tracts holding under 2% of ' + esc(short) + '’s homes are listed but not counted. ') + 'Starting category, from DOLA’s Table 7: Concentrated when some tracts sit above Colorado on three or more of the four and others do not; Non-concentrated when every tract sits above on two or more; Potential otherwise.</p>' +
+      '<p class="note">Shaded, bold figures sit above the Colorado rate. ' + (o.isCounty ? '' : 'Tracts lying mostly outside ' + esc(short) + ' and holding under 2% of its homes are listed but not counted. ') + (d.unmeasured ? (d.unmeasured === 1 ? 'One tract has' : d.unmeasured + ' tracts have') + ' too few published indicators to place and ' + (d.unmeasured === 1 ? 'is' : 'are') + ' listed but not counted; a missing figure is not read as below Colorado. ' : '') + 'Starting category, from DOLA’s Table 7: Concentrated when some tracts sit above Colorado on three or more of the four and others do not; Non-concentrated when every tract sits above on two or more; Potential otherwise.</p>' +
       '<p class="metric-source">Method: <a href="' + SRC.displacement + '" rel="noopener">DOLA, Displacement Risk Assessment Guidance v2</a>, 31 July 2025, Tables 1 and 7. Low income and renters paying 30%+: <a href="' + SRC.chas + '" rel="noopener">HUD CHAS 2018–2022</a> by tract. Renters: ACS 2020–2024 B25003. Homes built before 1970: <a href="https://data.census.gov/table/ACSDT5Y2024.B25034" rel="noopener">ACS 2020–2024 B25034</a>. Tract homes: 2020 Census. Members also see the eight deeper-dive indicators, mobile home parks by tract and a draft chapter.</p></section>';
   }
 
