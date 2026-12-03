@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-03T17:30:00.202Z",
+    "generated_at": "2026-12-03T19:24:22.981Z",
     "root": "data/",
     "file_count": 2016,
-    "total_size_bytes": 248371260,
+    "total_size_bytes": 248373058,
     "kinds": {
       "json": 1967,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-03T17:29:54.748Z",
+      "mtime": "2026-12-03T19:24:18.374Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -37639,8 +37639,8 @@
     {
       "path": "market/chfa_apartment_survey_co.json",
       "kind": "json",
-      "size_bytes": 18470,
-      "mtime": "2026-12-03T15:34:33.180Z",
+      "size_bytes": 20268,
+      "mtime": "2026-12-03T19:22:05.445Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -37654,6 +37654,7 @@
         "name",
         "kind",
         "counties",
+        "coverage",
         "vacancy_pct",
         "average_rent",
         "median_rent",
@@ -37661,8 +37662,7 @@
         "vacant_units",
         "average_year_built",
         "properties_surveyed",
-        "lihtc_units_chfa",
-        "est_market_rate_5plus_units"
+        "lihtc_units_chfa"
       ]
     },
     {
@@ -39518,7 +39518,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16274,
-      "mtime": "2026-12-03T17:29:57.273Z",
+      "mtime": "2026-12-03T19:24:20.773Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39542,7 +39542,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-03T17:29:56.701Z",
+      "mtime": "2026-12-03T19:24:20.154Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",

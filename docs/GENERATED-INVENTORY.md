@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-03T17:29:13.069Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-03T19:23:36.368Z. Do not edit by hand.
 
 ---
 
@@ -1837,7 +1837,7 @@
 | `data/market/census2020-place-tract-housing-co.json` | 350.3 KB | ✅ | — |
 | `data/market/chas_co.json` | 159.0 KB | ✅ | — |
 | `data/market/chas_tract_co.json` | 3.43 MB | ✅ | — |
-| `data/market/chfa_apartment_survey_co.json` | 18.0 KB | ✅ | — |
+| `data/market/chfa_apartment_survey_co.json` | 19.8 KB | ✅ | — |
 | `data/market/chfa_older_renter_demand_co.json` | 175.3 KB | ✅ | — |
 | `data/market/chfa_programs_co.json` | 3.8 KB | ✅ | — |
 | `data/market/chfa_renter_demand_co.json` | 153.3 KB | ✅ | — |
@@ -2848,7 +2848,7 @@
 | `tests/test_agency_releases.py` | 11.4 KB |
 | `tests/test_award_rows.py` | 4.3 KB |
 | `tests/test_bps_monthly.py` | 6.4 KB |
-| `tests/test_build_chfa_apartment_survey.py` | 6.1 KB |
+| `tests/test_build_chfa_apartment_survey.py` | 7.0 KB |
 | `tests/test_build_hna_data_b08301_missing.py` | 1.9 KB |
 | `tests/test_build_hna_data_batch_b.py` | 4.6 KB |
 | `tests/test_build_hna_data_concurrency.py` | 7.9 KB |
