@@ -55,14 +55,18 @@
     var sf = s.x && s.x.sales;
     if (!sf || !s.entry) return null;
     var g = s.entry.geoid, rec = s.isCounty ? (sf.counties || {})[g] : (sf.places || {})[g];
-    var cty = (sf.counties || {})[s.fips];
+    var cty = (sf.counties || {})[(rec && rec.county_fips) || s.fips];
     var sm = rec && rec.summary;
+    // A town in more than one county has sales from its main county only; say which part, as the needs assessment does
+    // (Codex P1, HA #3168).
+    var cp = !s.isCounty && rec && rec.county_part, cpName = cp && (sf.counties || {})[cp.fips] ? sf.counties[cp.fips].name : null;
     if (!sm) return null;
     var sfOnly = !!(cty && cty.condos_undercounted), mk = sfOnly ? sm.single_family : sm.market || sm.all;
     if (!mk || mk.median == null) return null;
     var mon = function (x) { var t = Date.parse(x); return isNaN(t) ? x : new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }); };
     return { median: mk.median, n: mk.n, what: sfOnly ? 'single-family home' : sm.market ? 'market home' : 'home',
-      window: rec.window ? mon(rec.window.start) + ' to ' + mon(rec.window.end) : '', source: (cty && cty.source) || 'County assessor records', url: cty && cty.source_url };
+      window: rec.window ? mon(rec.window.start) + ' to ' + mon(rec.window.end) : '', source: (cty && cty.source) || 'County assessor records', url: cty && cty.source_url,
+      part: cpName ? 'the ' + cpName + ' part only, home to ' + Math.round((cp.share_of_people || 0) * 100) + '% of its people' : '' };
   }
 
   // The place picker both pages open on: no figures until a place is chosen (as the HNA starts, paul 26 Oct).
@@ -322,7 +326,7 @@
     return '<h2 id="fs-buyers">How many local households could buy</h2>' +
       '<form class="lv-form fs-buy-form" data-fs-buy="' + esc(s.entry.geoid || '') + '" onsubmit="return false"><label for="fs-price">Home price to test</label>' +
       '<input id="fs-price" name="p" type="number" inputmode="numeric" min="50000" max="2000000" step="5000" value="' + esc(Math.round(price)) + '"></form>' +
-      '<p class="note">' + (sold ? 'It starts at the recorded sales median, what ' + esc(num(sold.n)) + ' ' + esc(sold.what) + 's here actually sold for, ' + esc(sold.window) + '.' : 'It starts at the typical home value above.') + ' Change it to test any price.</p>' +
+      '<p class="note">' + (sold ? 'It starts at the recorded sales median, what ' + esc(num(sold.n)) + ' ' + esc(sold.what) + 's here actually sold for, ' + esc(sold.window) + (sold.part ? ': sales in ' + esc(sold.part) + ', so not a town-wide figure' : '') + '.' : 'It starts at the typical home value above.') + ' Change it to test any price.</p>' +
       '<p class="metric-value fs-buy-n">' + esc(num(total)) + (all > 0 ? ' <span class="fs-buy-of">of ' + esc(num(all)) + '</span>' : '') + '</p><p>renter households in ' + esc(s.name) + ' could pay $' + esc(num(price)) + ' or more' +
         (all > 0 ? ' (' + esc(Math.round(total / all * 100)) + '% of all renter households here)' : '') +
         (can.length ? ', all at ' + esc(can[0].band.split('–')[0]) + '% AMI and up' : '') + '. Households above 100% AMI are not counted, so this is a floor.</p>' +
@@ -341,7 +345,7 @@
   function limitsPart(s, r) {
     var m = r.homeM, z = m && /zillow/.test(m.source_id || ''), county = m && m.geography_level === 'county';
     var sold = salesOf(s);
-    var here = sold ? 'The buyer count’s test price starts at the recorded sales median for ' + s.name + ' (' + '$' + num(sold.median) + ', ' + sold.window + '); the typical home value beside it is ' + (m && /zillow/.test(m.source_id || '') ? 'Zillow’s' : 'the Census figure') + '.' : !m ? 'No typical home value is published for ' + s.name + ', so the test price starts at what a household at 80% AMI can pay.'
+    var here = sold ? 'The buyer count’s test price starts at the recorded sales median for ' + s.name + (sold.part ? ', ' + sold.part : '') + ' (' + '$' + num(sold.median) + ', ' + sold.window + '); the typical home value beside it is ' + (m && /zillow/.test(m.source_id || '') ? 'Zillow’s' : 'the Census figure') + '.' : !m ? 'No typical home value is published for ' + s.name + ', so the test price starts at what a household at 80% AMI can pay.'
       : (county ? s.countyName + '’s figure stands in for ' + s.name + ', which has none of its own. ' : '') +
         (z && /county-adjusted/.test(m.source_id) ? 'The typical home value here is the Census figure for ' + s.name + ', moved to today by ' + s.countyName + '’s Zillow trend, so it carries both sources’ limits.'
           : z ? 'The typical home value here is Zillow’s, for ' + (m.as_of || 'its latest month') + '.'
@@ -433,7 +437,7 @@
 
     var facts = [
       { value: home != null ? '$' + num(home) : '—', label: 'Typical home value' + (s.isCounty ? '' : ', ' + s.name), source: homeM && /zillow/.test(homeM.source_id) ? 'Zillow ZHVI' : 'Census ACS', href: homeM && /zillow/.test(homeM.source_id) ? LINKS.zillow : LINKS.acsValue },
-      sold ? { value: '$' + num(sold.median), label: 'Recorded sales median' + (s.isCounty ? '' : ', ' + s.name) + ', ' + num(sold.n) + ' ' + sold.what + ' sales, ' + sold.window, source: sold.source, href: sold.url || LINKS.acsValue } : null,
+      sold ? { value: '$' + num(sold.median), label: 'Recorded sales median' + (s.isCounty ? '' : ', ' + s.name + (sold.part ? ' (' + sold.part + ')' : '')) + ', ' + num(sold.n) + ' ' + sold.what + ' sales, ' + sold.window, source: sold.source, href: sold.url || LINKS.acsValue } : null,
       { value: at80 != null ? '$' + num(at80) : '—', label: 'Most a household at 80% AMI can pay', source: 'COHO ownership engine', href: LIVE + 'methods.html' },
       { value: pct(val(s.c, 'pct_owner_stock_affordable_100ami')) || '—', label: 'Owner homes valued within reach at 100% AMI', source: 'Census ACS B25075', href: LINKS.acsValue },
       { value: pct(val(s.c, 'pct_owner_burdened_30plus')) || '—', label: 'Owners paying over 30% of income', source: 'HUD CHAS', href: 'https://www.huduser.gov/portal/datasets/cp.html' }
