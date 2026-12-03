@@ -2,9 +2,23 @@
   "meta": {
     "description": "Sunday digest of Colorado affordable housing news. One edition per week, Monday to Sunday, written from official releases and checked newsrooms. Each edition is a Markdown file in this folder.",
     "schedule": "Sundays, about 6:40 am Mountain Time; published on the site when the weekly pull request merges",
-    "updated": "2026-11-22"
+    "updated": "2026-11-29"
   },
   "editions": [
+    {
+      "date": "2026-11-29",
+      "window_start": "2026-11-23",
+      "window_end": "2026-11-29",
+      "title": "Colorado Housing Week: Nov 23 – 29, 2026",
+      "file": "data/news-digest/2026-11-29.md",
+      "summary": [
+        "Colorado joined a multistate lawsuit to stop HUD's mixed-status rule before it takes effect Dec 14.",
+        "The Senate's FY27 HUD bill holds HUD roughly flat at about $77 billion, with $1.5 billion for HOME and $3.3 billion for CDBG; funding runs out Dec 11.",
+        "All ten members of Colorado's delegation backed the governor's second flood disaster request; more than 2,000 homes were damaged.",
+        "Boulder will decide on mostly affordable housing projects within 90 days, starting Dec 19.",
+        "The 30-year rate eased to 7.21%."
+      ]
+    },
     {
       "date": "2026-11-22",
       "window_start": "2026-11-16",
