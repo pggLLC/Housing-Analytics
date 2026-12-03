@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-03T15:36:00.686Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-03T16:16:02.087Z. Do not edit by hand.
 
 ---
 
@@ -101,7 +101,7 @@
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 994.2 KB | ✅ | — |
+| `data/_manifest.json` | 995.5 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -1099,7 +1099,7 @@
 | `data/hna/local-notes.json` | 751 B | ✅ | — |
 | `data/hna/local-resources-candidates.json` | 6.5 KB | ✅ | — |
 | `data/hna/local-resources.json` | 181.8 KB | ✅ | — |
-| `data/hna/ownership-need.json` | 718.5 KB | ✅ | — |
+| `data/hna/ownership-need.json` | 763.5 KB | ✅ | — |
 | `data/hna/permits.json` | 270.2 KB | ✅ | — |
 | `data/hna/place-chas-coverage-stats.json` | 11.7 KB | ✅ | — |
 | `data/hna/place-chas.json` | 1.28 MB | ✅ | — |
@@ -1820,7 +1820,7 @@
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 437.2 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 10.9 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
-| `data/manifest.json` | 249.9 KB | ✅ | — |
+| `data/manifest.json` | 250.1 KB | ✅ | — |
 | `data/market/aamd-denver-vacancy.json` | 2.2 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_renter_bedrooms_co.json` | 172.2 KB | ✅ | — |
@@ -2413,7 +2413,7 @@
 | `test/hna-need-reconciliation.test.js` | 29.1 KB |
 | `test/hna-one-next-and-scope-words.test.js` | 10.4 KB |
 | `test/hna-orphan-charts-wired.test.js` | 5.4 KB |
-| `test/hna-ownership-need.test.js` | 32.0 KB |
+| `test/hna-ownership-need.test.js` | 33.7 KB |
 | `test/hna-ownership-strategy.test.js` | 14.5 KB |
 | `test/hna-pdf-charts-drawn.test.js` | 7.0 KB |
 | `test/hna-phase2-stubs-wired.test.js` | 8.0 KB |
