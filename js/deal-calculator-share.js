@@ -600,8 +600,8 @@
     add('peakConstructionLoan', d.peakBalance, null, d.reason); add('peakMonth', d.peakMonth, 'month', d.reason);
     add('constructionInterest', d.totalInterest, null, d.reason); add('constructionInterestVsBudget', d.interestVsBudget, null, d.reason);
     (cv.cases || []).forEach(function (c, i) {
-      add('conversion.' + slug(c.label, i) + '.permanentLoan', c.permanent, null, cv.reason);
-      add('conversion.' + slug(c.label, i) + '.netShort', c.netShort, null, cv.reason);
+      add('conversion.' + slug(c.label, i) + '.permanentLoan', c.permanent, null, cv.reason || c.reason);
+      add('conversion.' + slug(c.label, i) + '.netShort', c.netShort, null, cv.reason || c.reason);
     });
     add('budget.lowestDscr', b.lowestDscr, 'ratio', b.coverageReason || b.reason); add('budget.lowestYear', b.lowestYear, 'year', b.coverageReason || b.reason);
     (st.cases || []).forEach(function (c, i) { add('stress.' + slug(c.label, i) + '.lowestDscr', c.lowestDscr, 'ratio', c.reason || st.reason); });

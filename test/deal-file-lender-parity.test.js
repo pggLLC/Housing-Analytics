@@ -160,7 +160,23 @@ async function run() {
     const kLabel = norm(k.label);
     ok(/20%/.test(kLabel) && !/10%/.test(kLabel), 'rent stress at 20%: the page names it (' + kLabel + ')');
     ok(norm(k.pdf).includes(kLabel + ' ' + norm(k.snapshot.outputs.stressRent10Noi.display)), 'rent stress at 20%: the PDF row carries the page\'s name and the result');
-    assert.deepEqual([...u.errors, ...n.errors, ...k.errors], [], 'no page errors'); checks++;
+    // A conversion case the schedule cannot resize (Codex's case: 10% senior rate, +300 bp, $2 million soft loan at 0%):
+    // its shortfall is unknown, so the PDF and CSV give the case's reason, never "none" or $0.
+    const c = await open(browser, MEMBER_ORIGIN, () => {
+      const set = (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
+      set(document.getElementById('dc-rate'), '10'); set(document.getElementById('dc-conv-rate-bp'), '300');
+      const row = document.querySelector('#dc-soft-tranches [data-tranche-id]');
+      set(row.querySelector('.dc-tr-amount'), '2000000'); set(row.querySelector('.dc-tr-rate'), '0');
+    });
+    const unk = c.result.schedules.conversion.cases.filter(x => x.reason);
+    ok(!c.result.schedules.conversion.reason && unk.length > 0, 'unresizable conversion case: the schedule marks ' + unk.length + ' case(s) unknown');
+    const ccsv = csvRecords(c.csv), cpdf = norm(c.pdf);
+    for (const x of unk) {
+      ok(!cpdf.includes(norm(x.label) + ' not available none') && cpdf.includes(norm(x.label) + ' not available ' + norm(x.reason)), 'PDF: "' + x.label + '" gives its reason, not "none"');
+      const rec = Object.entries(ccsv).find(([key]) => /^lender\.conversion\..*\.netShort$/.test(key) && ccsv[key.replace('.netShort', '.permanentLoan')] && ccsv[key].unavailableReason === x.reason);
+      ok(rec && rec[1].value === null, 'CSV: "' + x.label + '" shortfall is withheld with its reason');
+    }
+    assert.deepEqual([...u.errors, ...n.errors, ...k.errors, ...c.errors], [], 'no page errors'); checks++;
   } finally { await browser.close(); }
   console.log('deal-file-lender-parity: PASS (' + checks + ' checks)');
 }

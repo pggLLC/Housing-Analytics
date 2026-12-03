@@ -291,7 +291,9 @@
     w.kv(kv.map(function (p) { return [clean(p[0]), clean(p[1])]; }));
     if (!cv.reason && cv.cases && cv.cases.length) {
       w.table(T(['Conversion case', 'Permanent loan', 'Short at conversion'], cv.cases.map(function (c) {
-        return [c.label, money(c.permanent), num(c.netShort) && c.netShort > 0 ? money(c.netShort) : 'none'];
+        // Unknown is not zero (AGENTS.md): a case the engine could not resize shows its reason, never "none".
+        if (c.reason || !num(c.permanent) || !num(c.netShort)) return [c.label, 'not available', clean(c.reason || 'Not computed for this case.')];
+        return [c.label, money(c.permanent), c.netShort > 0 ? money(c.netShort) : 'none'];
       })));
     }
     if (!st.reason && st.cases && st.cases.length) {
