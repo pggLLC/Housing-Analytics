@@ -406,6 +406,32 @@ test('copy contains screening framing and avoids banned phrases', () => {
   ].forEach(phrase => assert.equal(src.includes(phrase), false, phrase + ' should be absent'));
 });
 
+test('overcrowding can raise rental pressure and never lowers it (3 Dec 2026)', () => {
+  // Low burden, few renters: Low on the renter-share reading.
+  const base = entryForRenterPressure(0.30, 0.10, 0.20);
+  const plain = compute({ placeChasEntry: base, amiGapEntry: amiGap });
+  assert.equal(plain.rentalPressure.tier, 'Low');
+  // Crowding at twice Colorado's 2.4% lifts the same town to Moderate, and says so.
+  const crowded = { DP04_0076E: 1000, DP04_0078E: 40, DP04_0079E: 10 };
+  const c = compute({ placeChasEntry: base, amiGapEntry: amiGap, overcrowdingProfile: crowded });
+  assert.equal(c.rentalPressure.tier, 'Moderate');
+  assert.equal(c.rentalPressure.inputs.overcrowdingRate, 0.05);
+  assert.equal(c.rentalPressure.inputs.raisedByCrowding, true);
+  // An ACS profile passed for the price screen counts too.
+  assert.equal(compute({ placeChasEntry: base, amiGapEntry: amiGap, ownerValueSupplyProfile: crowded }).rentalPressure.tier, 'Moderate');
+  // No crowding never lowers a tier the renter share earned: many renters, no crowding stays where it was.
+  const many = entryForRenterPressure(0.36, 0.16, 0.40);
+  const roomy = { DP04_0076E: 1000, DP04_0078E: 0, DP04_0079E: 0 };
+  const m0 = compute({ placeChasEntry: many, amiGapEntry: amiGap });
+  const m1 = compute({ placeChasEntry: many, amiGapEntry: amiGap, overcrowdingProfile: roomy });
+  assert.equal(m1.rentalPressure.tier, m0.rentalPressure.tier);
+  assert.equal(m1.rentalPressure.inputs.raisedByCrowding, false);
+  // Too few homes to measure leaves crowding out.
+  const tiny = compute({ placeChasEntry: base, amiGapEntry: amiGap, overcrowdingProfile: { DP04_0076E: 40, DP04_0078E: 10, DP04_0079E: 0 } });
+  assert.equal(tiny.rentalPressure.inputs.overcrowdingRate, null);
+  assert.equal(tiny.rentalPressure.tier, 'Low');
+});
+
 test('ownership screening tiers flip at the EPS benchmark threshold boundaries', () => {
   [
     ['rentalPressure', 'Low', 'Moderate',
