@@ -275,6 +275,36 @@ test('a deal or scenario saved for another place is not quoted as this one', () 
   assert.ok(again.project.find((s) => s.key === 'scenario').fields.some((f) => f.value === 'Mesa County'));
 });
 
+test('a needs assessment saved for another place is not quoted as this one (Codex review, 2 Dec 2026)', () => {
+  // The old HNA pages saved population, rent and burden with no place stamp. A
+  // place changed afterwards left Fruita's figures quoted on Mesa County's page.
+  const hsa = { completedAt: '2026-11-01T00:00:00Z', geography: 'Fruita (city)',
+    population: '13,970', medianRent: '$1,234', costBurden: '41%' };
+  const build = (jurisdiction, step) => Contract.build({ digest: digest(jurisdiction.geoid),
+    project: { jurisdiction, hsa: step }, generatedAt: 'x' }).project.find((s) => s.key === 'hsa');
+  const mesa = { geoid: '08077', name: 'Mesa County', geoType: 'county', completedAt: '2026-11-02T00:00:00Z' };
+  const fruita = { geoid: '0828745', name: 'Fruita', geoType: 'place', countyName: 'Mesa County', completedAt: '2026-11-02T00:00:00Z' };
+  let step = build(mesa, hsa);
+  assert.strictEqual(step.fields.length, 0, 'Mesa County quoted Fruita\'s needs assessment figures');
+  assert.ok(step.savedElsewhere && /Saved for Fruita/.test(step.note), 'the step did not say where it was saved');
+  assert.strictEqual(step.status, 'recorded', 'the recorded step was dropped rather than named');
+  // The same place is quoted, however the label is written.
+  for (const name of ['Fruita', 'Fruita city', 'Fruita (city)']) {
+    step = build(Object.assign({}, fruita, { name }), hsa);
+    assert.ok(step.fields.some((f) => f.value === '13,970'), name + ': the same place was not quoted');
+  }
+  // A town is not covered by its county's assessment.
+  step = build(fruita, Object.assign({}, hsa, { geography: 'Mesa County' }));
+  assert.strictEqual(step.fields.length, 0, 'a county assessment was quoted as the town\'s');
+  // No label: the place recorded after the snapshot means it may be another place's.
+  const bare = Object.assign({}, hsa); delete bare.geography;
+  assert.strictEqual(build(mesa, bare).fields.length, 0, 'an unlabelled snapshot older than the place change was quoted');
+  assert.ok(build(Object.assign({}, mesa, { completedAt: '2026-10-01T00:00:00Z' }), bare).fields.length > 0,
+    'an unlabelled snapshot saved after the place was picked was dropped');
+  // A stamp, where one exists, wins.
+  assert.ok(build(mesa, Object.assign({}, hsa, { savedForGeoid: '08077' })).fields.length > 0);
+});
+
 test('a project step save records the jurisdiction it was saved under', () => {
   const w = new JSDOM('<body></body>', { url: 'https://example.org/', runScripts: 'outside-only' }).window;
   ['js/workflow-state-core.js', 'js/workflow-state-api.js'].forEach((p) => w.eval(read(p)));
