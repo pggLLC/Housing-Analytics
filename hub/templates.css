@@ -417,6 +417,7 @@ html.dark-mode .mb-tiles[data-base="street"] .mb-tile { filter: invert(1) hue-ro
 .pm-chfa circle, .pm-key.pm-chfa { fill: var(--src-equity); background: var(--src-equity); }
 .pm-hud circle, .pm-hud path, .pm-key.pm-hud { fill: var(--src-mortgage); background: var(--src-mortgage); }
 .pm-usda circle, .pm-usda path, .pm-key.pm-usda { fill: var(--src-fee); background: var(--src-fee); }
+.pm-mhp circle, .pm-mhp path, .pm-key.pm-mhp { fill: var(--src-soft); background: var(--src-soft); }
 .pm-both circle, .pm-key.pm-both { fill: var(--src-soft); background: var(--src-soft); }
 .pm-layer a:hover circle, .pm-layer a:focus circle, .pm-layer a:hover path.mk-g, .pm-layer a:focus path.mk-g, .pm-chfa a:hover circle, .pm-chfa a:focus circle { stroke: var(--ink); stroke-width: 2; fill-opacity: 1; }
 .pm-layer a:focus { outline: none; }
@@ -1702,6 +1703,7 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 .pm-layer path.mk-g { stroke: var(--halo); stroke-width: .7; fill-opacity: .85; }
 .pm-key.pm-hud { border-radius: 2px; }
 .pm-key.pm-usda { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.pm-key.pm-mhp { border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .wb-title { margin: 0 0 .5rem; font-size: 1rem; line-height: 1.35; } .wb-title strong { display: block; }
 /* Map kit part 3: the Denver metro close-up under a statewide dot map, and its box on the state map. */
 .mk-metro-box { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 3; vector-effect: non-scaling-stroke; }

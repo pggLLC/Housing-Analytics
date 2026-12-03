@@ -2106,7 +2106,9 @@
         mc('Renters at or below 30% AMI paying over 30% of income', 'pct_burdened_lte30', function (x) { return pct(x, 0); }),
         // Whole percents: this file sums DP04's two rounded shares (Colorado 52.8%), the report quotes Census's
         // count-based rate (52.9%); both are 53%, so the page and the report never disagree on Colorado.
-        same ? Pl.card('Renters paying 30% or more: here and in Colorado', pct(hr.e, 0) + ' here', 'Colorado: ' + pct(co.e, 0) + ', the same Census survey, ' + period(co) + ', rounded.', 'Census ACS ' + period(co) + ', DP04', acsUrl('DP04'), null) : '',
+        same ? Pl.card('Renters paying 30% or more: here and in Colorado', pct(hr.e, 0) + ' here', 'Colorado: ' + pct(co.e, 0) + ', the same Census survey, ' + period(co) + ', rounded.', 'Census ACS ' + period(co) + ', DP04', acsUrl('DP04'),
+          // The large figure is this place's; Colorado's sits in the note, so the chip names this place.
+          { level: here.level, title: 'The large figure is ' + (isCounty ? 'this county' : 'this place') + '\u2019s own Census figure. Colorado\u2019s statewide figure is in the note under it.' }) : '',
         mc('Workers commuting in', 'in_commuters', num),
         mc('Local jobs held by in-commuters', 'commute_ratio', function (x) { return pct(x, 0); })
       ].join('');
@@ -2887,7 +2889,110 @@
     if (brief) return intro + body;
     // Rent against income for the county (a town uses its county's: the ACS series is county-level here).
     var rentCard = tab === 'afford' && global.LabRentIncome ? global.LabRentIncome.card(isCounty ? geoid : place && place.rec && place.rec.containing_county_fips, isCounty ? null : name) : '';
-    return intro + (tab === 'afford' ? amiLine() : '') + rentCard + body + recap(tab) + (tab === 'overview' ? sourcesMethod() : '');
+    return intro + (tab === 'afford' ? amiLine() : '') + rentCard + body + (tab === 'overview' ? comingCard() + thenNow() : '') + recap(tab) + (tab === 'overview' ? sourcesMethod() : '');
+
+    // What's coming here (paul, 2 Dec 2026, "do it": land banked with no building money yet, and the other dated public
+    // facts that usually come before an application). Reads data/policy/leading-signals.json
+    // (scripts/policy/build_leading_signals.py), which the site rebuilt every day but no page showed. Facts only: nothing
+    // is weighted, scored or added up, and a land award is not building money.
+    // Then and now (paul, 2 Dec 2026, "Do it", pick 2; proposal 5 Nov 2026): one public-domain Library of Congress
+    // map for the town, what people built and where they worked as the map shows it, and what housing cost in 1950
+    // against today. HA's data/history/then-and-now.json holds the old facts (pilot towns only); today's figures come
+    // from this town's ACS summary, so they move with each ACS refresh. CPI is used only to restate 1950 dollars in
+    // the ACS dollar year, never to compare places. A town not in the file shows nothing.
+    function thenNow() {
+      if (isCounty || !global.LabUI || !global.LabUI.load) return '';
+      var s = global.LabUI.load({ tn: 'data/history/then-and-now.json' });
+      var tn = s.data && s.data.tn;
+      if (s.error || !tn || !tn.places) return '';
+      var meta = tn.meta || {}, r = tn.places[geoid];
+      if (!r) return '';
+      var cpi = meta.cpi || {}, yr = p._acsYear || 2024, k = cpi['1950'] && cpi[String(yr)] ? cpi[String(yr)] / cpi['1950'] : null;
+      var c50 = r.census_1950 || {}, c = meta.census_1950 || {};
+      var now = function (x) { return x == null || !(x > 0) ? null : x; };
+      var rentNow = now(pv('DP04_0134E')), valNow = now(pv('DP04_0089E'));
+      var rentThen = c50.gross_rent && k ? Math.round(c50.gross_rent * k) : null, valThen = c50.home_value && k ? Math.round(c50.home_value * k / 1000) * 1000 : null;
+      var old = pv('DP04_0026E'), all = pv('DP04_0001E');
+      var dollars = function (x) { return '$' + Number(x).toFixed(2); };
+      var lead = rentThen && rentNow
+        ? 'In 1950 the typical ' + r.name + ' renter paid ' + dollars(c50.gross_rent) + ' a month, about ' + money(rentThen) + ' in ' + yr + ' dollars. Today it is ' + money(rentNow) + '.'
+        : 'How ' + r.name + ' was built and where people worked, from old maps.';
+      var bar = function (label, a, b, note) {
+        if (!a || !b) return '';
+        var top = Math.max(a, b), w = function (n) { return Math.max(2, n / top * 100).toFixed(1) + '%'; };
+        return '<div class="tn-pair"><p class="tn-pair-t">' + esc(label) + '</p>' +
+          '<div class="tn-row"><span class="tn-yr">1950</span><span class="tn-track"><span class="tn-bar tn-then" style="width:' + w(a) + '"></span></span><span class="tn-v">' + esc(money(a)) + '</span></div>' +
+          '<div class="tn-row"><span class="tn-yr">' + esc((yr - 4) + '–' + String(yr).slice(2)) + '</span><span class="tn-track"><span class="tn-bar tn-now" style="width:' + w(b) + '"></span></span><span class="tn-v">' + esc(money(b)) + '</span></div>' +
+          '<p class="note">' + esc(note) + '</p></div>';
+      };
+      var im = r.image || {};
+      var fig = im.src ? '<figure class="tn-fig"><a href="' + esc(im.item_url) + '" target="_blank" rel="noopener"><img src="' + esc((global.LAB_VENDOR || '') + im.src) + '" alt="' + esc(im.alt || '') + '" loading="lazy"></a>' +
+        '<figcaption>' + esc(im.caption || '') + ' <span class="tn-credit">' + esc(im.credit || '') + ' <a href="' + esc(im.item_url) + '" target="_blank" rel="noopener">See the item</a>. Public domain.</span></figcaption></figure>' : '';
+      var facts = [];
+      if (old != null && all) facts.push('<li><strong>' + esc(num(old)) + ' of ' + esc(num(all)) + '</strong> homes here today were built in 1939 or earlier (' + esc(Math.round(old / all * 100) + '%') + '). <span class="tn-src">' + esc(acs) + ', DP04</span></li>');
+      (r.map_population || []).forEach(function (m) { facts.push('<li>The ' + esc(m.year) + ' map prints <strong>“Population ' + esc(num(m.value)) + '”</strong>: the mapmaker’s estimate, not a census count.</li>'); });
+      if (r.map_editions && r.map_editions.count) facts.push('<li><a href="' + esc(r.map_editions.url) + '" target="_blank" rel="noopener">' + esc(r.map_editions.count === 1 ? 'One fire insurance map edition (' + r.map_editions.first + ')' : r.map_editions.count + ' fire insurance map editions, ' + r.map_editions.first + ' to ' + r.map_editions.last) + '</a> at the Library of Congress.</li>');
+      var secs = (r.sections || []).map(function (x) {
+        return '<div class="tn-sec"><h4>' + esc(x.head) + '</h4><p>' + esc(x.text) + (x.quote ? ' <q>' + esc(x.quote.replace(/^"|"$/g, '')) + '</q>' : '') + '</p>' +
+          '<p class="tn-src">' + esc(x.source) + (x.url ? ' <a href="' + esc(x.url) + '" target="_blank" rel="noopener">Source</a>' : '') + '</p></div>';
+      }).join('');
+      var costs = bar('Rent a month (typical renter, gross rent)', rentThen, rentNow, '1950: ' + dollars(c50.gross_rent) + ' as paid, shown in ' + yr + ' dollars. Today: ' + acs + ', median gross rent.') +
+        bar('Home value (typical owner)', valThen, valNow, '1950: ' + money(c50.home_value) + ' as valued, shown in ' + yr + ' dollars. Today: ' + acs + ', median value of owner-occupied homes.');
+      var more = (r.more || []).map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.label) + '</a></li>'; }).join('');
+      return '<section class="then-now" aria-label="Then and now">' +
+        '<p class="cc-kicker">Then and now</p><p class="tn-lead"><strong>' + esc(lead) + '</strong></p>' + fig +
+        (facts.length ? '<ul class="tn-facts">' + facts.join('') + '</ul>' : '') +
+        (costs ? '<div class="tn-sec"><h4>What housing cost</h4>' + costs + '</div>' : '') + secs +
+        (more ? '<div class="tn-sec"><h4>More to look at</h4><ul class="tn-more">' + more + '</ul></div>' : '') +
+        '<p class="note">1950 figures: U.S. Census Bureau, ' + esc(c.title || '1950 Census of Housing') + ', p. ' + esc(c.page || '') + ', ' + esc(c50.column || r.name) + ' column, read from the page image. <a href="' + esc(c.url || '') + '" target="_blank" rel="noopener">Census PDF</a>. ' +
+        (k ? 'Restated in ' + yr + ' dollars with the U.S. city-average consumer price index (' + esc(cpi['1950']) + ' in 1950, ' + esc(cpi[String(yr)]) + ' in ' + yr + '), used only to adjust prices. <a href="' + esc(cpi.url || '') + '" target="_blank" rel="noopener">CPI series</a>. ' : '') +
+        esc(meta.caveat || '') + '</p></section>';
+    }
+
+    function comingCard() {
+      if (!global.LabUI || !global.LabUI.load) return '';
+      var s = global.LabUI.load({ ls: 'data/policy/leading-signals.json' });
+      if (s.error || !s.data) return '';
+      var rec = (s.data.ls.places || {})[geoid];
+      if (!rec || !rec.signals) return '';
+      var g = rec.signals, meta = s.data.ls.meta || {}, items = [];
+      var src = function (u, label) { return u ? ' <a class="cs-src" href="' + esc(u) + '" rel="noopener">' + esc(label || 'Source') + '</a>' : ''; };
+      var lb = g.land_banking || [], banked = lb.filter(function (x) { return x.building_finance !== 'award_recorded'; });
+      var named = {}; lb.forEach(function (x) { named[String(x.project).toLowerCase()] = true; });
+      banked.forEach(function (x) {
+        items.push(['Land banked', '<strong>' + esc(x.project) + '</strong>, ' + esc(x.sponsor) + ': ' + money(x.amount_awarded) + ' Prop 123 land banking award (' + esc(x.round) + ')' +
+          (x.estimated_units ? ' for about ' + num(x.estimated_units) + ' ' + esc(String(x.purpose || '').toLowerCase().replace('homeownership', 'for-sale')) + ' homes' : '') +
+          '. <span class="cs-flag">' + esc(x.status_label || 'No later state building money on record') + '.</span>' + src(x.source_url, 'Award list')]);
+      });
+      lb.filter(function (x) { return x.building_finance === 'award_recorded'; }).forEach(function (x) {
+        items.push(['Land banked, now funded', '<strong>' + esc(x.project) + '</strong>, ' + esc(x.sponsor) + ' (' + esc(x.round) + '): ' + esc(x.status_label || 'later state building money on record') + '.' + src(x.source_url, 'Award list')]);
+      });
+      (g.pipeline || []).filter(function (x) { return !named[String(x.project).toLowerCase()]; }).forEach(function (x) {
+        items.push(['In the pipeline', '<strong>' + esc(x.project) + '</strong>: ' + esc(x.stage_label || x.stage) + (x.latest_year ? ' (' + x.latest_year + ')' : '') +
+          (x.restricted_units ? ', ' + num(x.restricted_units) + ' income-restricted homes' : '') + (x.program ? ', ' + esc(x.program) : '') + '.' + src(x.source_url)]);
+      });
+      (g.prop123 || []).forEach(function (x) {
+        items.push(['Prop 123', esc(x.status || 'On DOLA’s list') + (x.filing_date ? ', filed ' + esc(x.filing_date) : '') +
+          (x.fast_track ? '; fast-track review adopted' + (x.fast_track_adopted ? ' ' + esc(x.fast_track_adopted) : '') : '') +
+          (x.cycle2_submitted ? '; 2027–29 commitment filed ' + esc(x.cycle2_submitted) + (x.cycle2_unit_goal ? ' (goal ' + num(x.cycle2_unit_goal) + ' homes)' : '') : '; no 2027–29 commitment on DOLA’s list yet') + '.' + src(x.source_url, 'DOLA filings')]);
+      });
+      (g.hna || []).forEach(function (x) {
+        items.push(['Needs assessment', esc(x.title) + (x.date ? ', ' + esc(x.date) : ', date not listed') + (x.dola_approved ? '; DOLA approved ' + esc(x.dola_approved) : x.kind === 'in_progress' ? '; in progress' : '') + '.' + src(x.url)]);
+      });
+      (g.local_funds || []).forEach(function (x) { items.push(['Local money or policy', esc(x.summary) + src(x.source_url)]); });
+      (g.ballot_2026 || []).forEach(function (x) {
+        var res = x.result ? x.result.charAt(0).toUpperCase() + x.result.slice(1) + (x.result_status === 'certified' ? ' (certified' : ' (unofficial') + (x.result_as_of ? ', ' + esc(x.result_as_of) : '') + ')' : 'Result not yet published by the county clerk';
+        items.push(['On the 3 Nov 2026 ballot', 'Measure ' + esc(x.measure) + ': ' + esc(x.title) + '. ' + res + '.' + src(x.result_source || x.source_url, 'Results')]);
+      });
+      if (!items.length) return '';
+      var lead = banked.length ? num(banked.length) + (banked.length === 1 ? ' site is' : ' sites are') + ' land banked here with no state building money on record yet' +
+        (banked.some(function (x) { return x.estimated_units; }) ? ', for about ' + num(banked.reduce(function (t, x) { return t + (x.estimated_units || 0); }, 0)) + ' future homes' : '') + '.' : 'Dated public facts that usually come before a new affordable housing application here.';
+      return '<section class="coming-here" aria-labelledby="coming-h-' + esc(geoid) + '"><p class="cc-kicker">What’s coming here</p>' +
+        '<h3 id="coming-h-' + esc(geoid) + '">' + esc(lead) + '</h3>' +
+        '<ul class="cs-list">' + items.map(function (it) { return '<li><span class="cs-kind">' + esc(it[0]) + '</span> ' + it[1] + '</li>'; }).join('') + '</ul>' +
+        '<p class="note">Facts only, each from a dated public record; nothing here is scored or ranked. "No later state funding on record" means we found no state building award in the records we check, not that none exists; a land award is not money to build. Built ' + esc(meta.generated || '') + '. ' +
+        '<a href="#/opportunity/land-banking">Every land banking award on one map →</a> <a href="#/places/plan/' + esc(geoid) + '">A housing plan for ' + esc(String((entry && entry.label) || 'this place').replace(/ \((city|town|CDP)\)$/, '')) + ' →</a></p></section>';
+    }
 
     // What area median income means here (Gemini round 5, question 18; big visual pass 11-06): HUD's income limits for
     // a family of four as ticks on one line, and the typical household's income as a dot on the same line.
