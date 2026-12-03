@@ -227,6 +227,9 @@ def build_one(geoid: str, name: str, chas: dict, margins: dict | None, acs: dict
         'name': name,
         'households': arng(hh, hh_m),
         'households_source': hh_base_source,
+        # The 2020 Census full count of occupied homes (DHC H4), shown beside the survey and this estimate on the
+        # place pages' "Check these numbers" (data/hna/source is not shipped, so the count travels here).
+        'households_census_2020': census['occupied'] if census and census.get('occupied') else None,
         'renter_share': {k: (round(v, 4) if v is not None else None) for k, v in shares.items()},
         'renter_share_used': lead,
         'renter_share_acs_moe_90': round((renter_pct_moe or 0) / 100.0, 4),

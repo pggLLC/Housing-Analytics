@@ -221,6 +221,17 @@ async function roundTrip(sender, label, savedSubject) {
     const params = new URLSearchParams(search.replace(/^#v=1&/, ''));
     ['rate-9', 'basis-pct', 'noi', 'dcr', 'equity-price', 'units-60', 'units-60-studio', 'const-rent-burden', 'tr']
       .forEach((k) => assert(!params.has(k), 'ownership share URL carries rental-only ' + k));
+    // Release check, 2 Dec 2026: the rental inputs an ownership file leaves out open as on a fresh page, not as
+    // field defaults or a legacy manual grid. The perm rate took 6.50% instead of today's rate and the unit mix
+    // turned manual, which moved the deferred-fee note's "Remaining" figure on a reopened For-sale deal file.
+    assert(!params.has('rate') && !params.has('unit-mix-source'), 'non-vacuous: the ownership link leaves the perm rate and unit-mix source out');
+    const val = (p, id) => p.d.getElementById(id).value;
+    assert.notStrictEqual(val(s, 'dc-rate'), s.d.getElementById('dc-rate').defaultValue,
+      'non-vacuous: the sender\'s perm rate (' + val(s, 'dc-rate') + ') is today\'s, not the field default');
+    assert.strictEqual(val(recipient, 'dc-rate'), val(s, 'dc-rate'), 'reopened ownership deal: perm rate ' + val(recipient, 'dc-rate') + ', sender ' + val(s, 'dc-rate'));
+    assert.strictEqual(val(recipient, 'dc-unit-mix-source'), val(s, 'dc-unit-mix-source'), 'reopened ownership deal: unit-mix source ' + val(recipient, 'dc-unit-mix-source') + ', sender ' + val(s, 'dc-unit-mix-source'));
+    const note = (p) => { const n = p.d.getElementById('dc-deferred-auto-note'); return n.hidden ? '' : n.textContent.replace(/\s+/g, ' ').trim(); };
+    assert.strictEqual(note(recipient), note(s), 'reopened ownership deal: deferred-fee note differs');
   });
 
   await test('a rental deal with a studio split, gross SF, 4% credits and a changed constant round-trips', async () => {

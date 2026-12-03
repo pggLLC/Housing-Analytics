@@ -411,12 +411,12 @@
       <div class="place-card">
         <h2>Methodology</h2>
         <div class="place-stat"><span class="label">CHAS vintage</span><span class="value" id="psChasVintage">—</span></div>
-        <div class="place-stat"><span class="label">Spatial source</span><span class="value" id="psSource">—</span></div>
-        <div class="place-stat"><span class="label">Apportionment</span><span class="value" id="psChasMethod">—</span></div>
-        <div class="place-stat"><span class="label">Underlying tracts</span><span class="value" id="psTracts">—</span></div>
+        <div class="place-stat"><span class="label">Source</span><span class="value" id="psSource">—</span></div>
+        <div class="place-stat"><span class="label">Method</span><span class="value" id="psChasMethod">—</span></div>
+        <div class="place-stat" id="psTractsRow"><span class="label">Underlying tracts</span><span class="value" id="psTracts">—</span></div>
         <div class="place-stat"><span class="label">Coverage</span><span class="value" id="psCoverage">—</span></div>
         <p id="psChasWarning" class="place-explain" role="note" hidden></p>
-        <p class="place-src">Source: <a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS 2018-2022</a> tracts joined to place boundaries from <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER/Line 2024</a> (<a href="../data/hna/place-chas.json">site copy</a>).</p>
+        <p class="place-src">Source: <a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS 2018-2022</a> place file; only where HUD publishes no place row, tract figures joined to the place with <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER/Line 2024</a> (<a href="../data/hna/place-chas.json">site copy</a>).</p>
       </div>
     </div>
 
@@ -430,9 +430,9 @@
     </div>
 
     <div class="place-source">
-      Source: HUD CHAS 2018-2022 + TIGER 2024 spatial join. Building permits: U.S. Census Building Permits Survey (annual place files). Housing-need projections: Colorado State Demography Office (DOLA). Data refreshed by automated workflows.
+      Source: HUD CHAS 2018-2022 place file (TIGER 2024 tract join only where HUD publishes no place row). Building permits: U.S. Census Building Permits Survey (annual place files). Housing-need projections: Colorado State Demography Office (DOLA). Data refreshed by automated workflows.
       <br>
-      Data vintage: HUD CHAS 2018-2022 + TIGER 2024 + Census BPS 2016-2025.
+      Data vintage: HUD CHAS 2018-2022 + Census BPS 2016-2025.
     </div>
   </main>
 
@@ -525,6 +525,9 @@
       setV('psSource', hudPlace ? 'HUD CHAS place file' : 'TIGER 2024 tract join');
       setV('psChasMethod', chasMethod.label);
       setV('psTracts', data.tract_count);
+      // HUD's place file is not built from tracts, so the tract count says nothing about a HUD-published place.
+      var tractsRow = document.getElementById('psTractsRow');
+      if (tractsRow) tractsRow.hidden = hudPlace;
       setV('psCoverage', hudPlace ? 'Whole place' : (data.coverage_share * 100).toFixed(1) + '%');
       var chasWarning = document.getElementById('psChasWarning');
       if (chasWarning) {

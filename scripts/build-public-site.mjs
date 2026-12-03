@@ -360,9 +360,25 @@ function blobReader() {
       waiting.shift()(body);
     }
   });
+  // If git stops early (a partial clone's lazy blob fetch can fail when GitHub is unwell),
+  // a pending read would never settle and Node would exit 0 mid-build with no search index,
+  // sitemap or error. Fail every pending and later read loudly instead.
+  let failure = null;
+  const fail = (why) => {
+    if (failure) return;
+    failure = new Error(`git cat-file stopped before reading every page's history (${why}); rerun the build.`);
+    while (waiting.length) waiting.shift()(failure);
+  };
+  proc.on('error', (error) => fail(error.message));
+  proc.stdin.on('error', (error) => fail(error.message));
+  proc.on('exit', (code, signal) => { if (waiting.length) fail(signal ? `signal ${signal}` : `exit code ${code}`); else failure = failure || new Error('git cat-file already closed'); });
   return {
     read(spec) {
-      return new Promise((resolve) => { waiting.push(resolve); proc.stdin.write(`${spec}\n`); });
+      if (failure) return Promise.reject(failure);
+      return new Promise((resolve, reject) => {
+        waiting.push((body) => (body instanceof Error ? reject(body) : resolve(body)));
+        proc.stdin.write(`${spec}\n`);
+      });
     },
     close() { proc.stdin.end(); }
   };

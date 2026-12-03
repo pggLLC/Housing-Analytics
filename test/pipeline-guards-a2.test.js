@@ -72,13 +72,12 @@ assert(
 );
 assert(freshnessSrc.includes("'fetchedAt'"), 'freshness check recognizes fetchedAt timestamps');
 assert(
-  /data\/market\/nhpd_co\.geojson[\s\S]*warnOnly:\s*true/.test(freshnessSrc),
-  'freshness check keeps NHPD in SLA reporting but marks it warnOnly while the source remains registration-gated',
+  !/file:\s*'data\/market\/nhpd_co\.geojson'/.test(freshnessSrc),
+  'the retired NHPD stub is not age-checked (retired 2026-12-02)',
 );
 assert(
-  freshnessSrc.includes("exception: 'NHPD access is registration-gated; the shipped 2026-03-13 stub vintage is disclosed wherever rendered.'") &&
-    freshnessSrc.includes('if (r.exception) console.log(`    exception: ${r.exception}`);'),
-  'freshness check documents and reports the NHPD stale-data exception',
+  freshnessSrc.includes('if (r.exception) console.log(`    exception: ${r.exception}`);'),
+  'freshness check reports a warn-only exception when an entry has one',
 );
 assert(
   freshnessSrc.includes('const blockingStale = stale.filter(r => !r.warnOnly);') &&

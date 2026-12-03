@@ -35,16 +35,19 @@ function assertLinkExists(href) {
   assert(fs.existsSync(target), `homepage route target must exist: ${href}`);
 }
 
-// Source order: find a place, then the start cards (the first is the jurisdiction entry), then "what brings you
-// here" (job routing), then the detailed seven-step workflow.
+// Source order: find a place (the jurisdiction entry) first, then the start cards and "what brings you here" (job
+// routing), then the detailed seven-step workflow. 2 Dec 2026 (lab #420, paul "build these five ideas"): the role
+// chips moved up under the search, so the place search is the jurisdiction-first guard and the chips may sit
+// before or after the start cards.
 const search = pos('id="home-place"');
 const startCards = pos('class="hh-paths"');
 const jobRoutes = pos('class="home-doors"');
 const workflow = pos('class="hs-list"');
 
 assert(search < startCards, 'the place search must come before the start cards');
-assert(startCards < jobRoutes, 'jurisdiction CTA must remain before job routing');
+assert(search < jobRoutes, 'jurisdiction CTA (the place search) must remain before job routing');
 assert(jobRoutes < workflow, 'job routing must appear before the detailed seven-step workflow');
+assert(startCards < workflow, 'the start cards must appear before the detailed seven-step workflow');
 assert(linksTo('places/index.html').length >= 1, 'the place-profile directory must stay linked from Home');
 
 // The five jobs the old page routed by name. The rebuilt page routes by start card, role and tool instead; what

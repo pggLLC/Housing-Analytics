@@ -84,8 +84,19 @@ async function render(fred, typedRate, beforeFred) {
   const typedDefault = await render(FRED, '6.5');
   assert.strictEqual(typedDefault.getElementById('dc-rate').value, '6.5', 'a typed 6.5 is kept, not mistaken for the placeholder');
   // A shared link restores its rate before FRED arrives: the restored rate stands.
-  const shared = await render(FRED, null, () => window.__DealCalc.beginSharedScenario());
-  assert.notStrictEqual(shared.getElementById('dc-rate').value, (t10.value + spread).toFixed(2), 'a shared scenario is not overwritten by the hint');
+  const shared = await render(FRED, null, () => {
+    window.history.replaceState(null, '', '#v=1&rate=6.25');
+    window.__DealCalc.beginSharedScenario();
+    document.getElementById('dc-rate').value = '6.25';
+  });
+  assert.strictEqual(shared.getElementById('dc-rate').value, '6.25', 'a shared scenario\'s rate is not overwritten by the hint');
+  // A shared link with no rate (a For-sale deal file leaves rental inputs out; release check 2 Dec 2026) takes the
+  // hint, as a fresh page does, rather than keeping the field default.
+  const noRate = await render(FRED, null, () => {
+    window.history.replaceState(null, '', '#v=1&mode-rental=ownership&units=60');
+    window.__DealCalc.beginSharedScenario();
+  });
+  assert.strictEqual(noRate.getElementById('dc-rate').value, (t10.value + spread).toFixed(2), 'a shared link without a rate takes today\'s hinted rate');
 
   // FRED's "." (no value that day) is skipped, never read as 0.
   const dotted = JSON.parse(JSON.stringify(FRED));

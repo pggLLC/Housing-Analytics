@@ -12,8 +12,17 @@ const HTML = fs.readFileSync(path.join(ROOT, 'colorado-elections.html'), 'utf8')
 const SCRIPT = fs.readFileSync(path.join(ROOT, 'js/colorado-elections.js'), 'utf8');
 const GEO = read('data/hna/geo-config.json');
 const BALLOT_PATHS = ['data/policy/ballot-2026/statewide.json', ...GEO.counties.map((c) => `data/policy/ballot-2026/counties/${c.geoid}.json`)];
-const BALLOTS = BALLOT_PATHS.map(read);
-const CANDIDATES = read('data/policy/candidate-platforms-2026.json');
+// The live files are archived with certified results since 2 Dec 2026 (#2990).
+// Most scenarios below render the page before the election (now = 2026-09-27),
+// so they use the live records as they stood then: on the ballot, no result,
+// not archived. The archived files themselves are checked by the last tests.
+const LIVE_BALLOTS = BALLOT_PATHS.map(read);
+const LIVE_CANDIDATES = read('data/policy/candidate-platforms-2026.json');
+const preElection = (files) => files.map((file) => ({ ...file, entries: file.entries.map((e) => (
+  { ...structuredClone(e), status: 'on_ballot', result: null, archived: false })) }));
+const BALLOTS = preElection(LIVE_BALLOTS);
+const CANDIDATES = { ...structuredClone(LIVE_CANDIDATES),
+  candidates: LIVE_CANDIDATES.candidates.map((c) => ({ ...structuredClone(c), archived: false })) };
 const WATCH = read('data/policy/policy-watch.json');
 const allEntries = (files) => files.flatMap((file) => file.entries);
 const normalized = (text) => text.replace(/\s+/g, ' ').trim();
@@ -635,7 +644,7 @@ test('rendered research notes carry no tool or workflow wording', async (t) => {
 });
 
 test('San Juan County Issue 1A keeps the final sample ballot as its source, with any result marked by stage', () => {
-  const entry = allEntries(BALLOTS).find((e) => e.id === 'ballot-2026-08111-lodging-tax-expansion');
+  const entry = allEntries(LIVE_BALLOTS).find((e) => e.id === 'ballot-2026-08111-lodging-tax-expansion');
   assert.ok(entry, 'the San Juan County lodging tax entry must exist');
   assert.ok(['on_ballot', 'passed', 'failed'].includes(entry.status));
   if (entry.status !== 'on_ballot') {
@@ -644,4 +653,21 @@ test('San Juan County Issue 1A keeps the final sample ballot as its source, with
   }
   assert.equal(entry.measure.number, '1A');
   assert.match(entry.sources.ballot_notice.url, /FINAL---SAMPLE\.pdf$/);
+});
+
+test('the archived 2026 records show under Past elections with their certified results', async (t) => {
+  const entries = allEntries(LIVE_BALLOTS);
+  assert.ok(entries.length >= 8);
+  assert.ok(entries.every((e) => e.archived && e.result && e.result.stage === 'certified' && e.result.outcome === e.status));
+  assert.ok(LIVE_CANDIDATES.candidates.every((c) => c.archived));
+  for (const now of ['2026-12-02T12:00:00Z', '2026-12-18T07:00:00Z']) {
+    const { doc } = await page(t, { ballots: LIVE_BALLOTS, candidates: LIVE_CANDIDATES, now });
+    assert.equal(doc.querySelectorAll('#on-ballot-records [data-ballot-id]').length, 0, now);
+    for (const e of entries) {
+      const card = doc.querySelector(`#past-election-records [data-ballot-id="${e.id}"]`);
+      assert.ok(card, `${e.id} must be under Past elections at ${now}`);
+      assert.ok(card.textContent.includes(e.status) && card.textContent.includes('certified'));
+      assert.ok([...card.querySelectorAll('a')].some((a) => a.href === e.result.source.url));
+    }
+  }
 });

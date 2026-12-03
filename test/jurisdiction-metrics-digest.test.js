@@ -738,4 +738,47 @@ test('Collbran has no rent gap; Fruita keeps its own', () => {
   assert.ok(fruita.wage_affordability_rent_burden_pct.value > 0);
 });
 
+// The 2026 estimate rides as its own fields, read straight from
+// data/hna/estimate-2026.json, 100 or more rounded to the nearest 10. It never
+// replaces the HUD CHAS fields beside it.
+test('2026 estimate fields match estimate-2026.json and leave HUD fields alone', () => {
+  const est = readJson(path.join(ROOT, 'data/hna/estimate-2026.json'));
+  const r10 = (v) => (Math.abs(v) < 100 ? Math.round(v) : Math.round(v / 10) * 10);
+  let checked = 0;
+  for (const f of files) {
+    const geoid = f.replace('.json', '');
+    const digest = readJson(path.join(DIGEST_DIR, f));
+    const rec = digest.geography.type === 'county' ? est.counties[geoid] : est.places[geoid];
+    const m = digest.metrics;
+    for (const base of ['estimate_2026_renter_households', 'estimate_2026_renter_cost_burdened']) {
+      for (const suffix of ['', '_low', '_high']) {
+        const metric = m[base + suffix];
+        assert.ok(metric, `${geoid} missing ${base + suffix}`);
+        assert.strictEqual(metric.source_id, 'coho-estimate-2026');
+        assert.strictEqual(metric.measure_type, 'estimate');
+        assert.strictEqual(metric.label, '2026 estimate');
+        if (!rec) assert.strictEqual(metric.value, null, `${geoid} ${base + suffix} has no estimate record`);
+      }
+    }
+    if (!rec) continue;
+    const pairs = [
+      ['estimate_2026_renter_households', rec.renter.households],
+      ['estimate_2026_renter_cost_burdened', rec.renter.cost_burdened_30pct],
+    ];
+    for (const [base, triple] of pairs) {
+      if (!triple) {
+        for (const suffix of ['', '_low', '_high']) assert.strictEqual(m[base + suffix].value, null, `${geoid} ${base + suffix}`);
+        continue;
+      }
+      assert.strictEqual(m[base].value, r10(triple.est), `${geoid} ${base}`);
+      assert.strictEqual(m[base + '_low'].value, r10(triple.low), `${geoid} ${base}_low`);
+      assert.strictEqual(m[base + '_high'].value, r10(triple.high), `${geoid} ${base}_high`);
+      assert.ok(m[base + '_low'].value <= m[base].value && m[base].value <= m[base + '_high'].value, `${geoid} ${base} range order`);
+    }
+    if (m.pct_cost_burdened) assert.notStrictEqual(m.pct_cost_burdened.source_id, 'coho-estimate-2026');
+    checked += 1;
+  }
+  assert.ok(checked > 500, `only ${checked} digests carry a 2026 estimate`);
+});
+
 console.log('Done.');

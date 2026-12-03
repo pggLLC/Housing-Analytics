@@ -12,21 +12,28 @@
 
 /* 1. */
 @layer hub {
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer),
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer)::before,
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer)::after,
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer) *,
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer) *::before,
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer) *::after,
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer) *::marker { all: revert-layer; }
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar),
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar)::before,
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar)::after,
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *,
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *::before,
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *::after,
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *::marker { all: revert-layer; }
 }
 
 /* 2. */
-body:is(.member-page, .chrome-page) :is(.skip-link, .site-header, .site-footer):not(#_),
-body:is(.member-page, .chrome-page) :is(.site-header, .site-footer) *:not(#_) { all: revert-layer !important; }
+body:is(.member-page, .chrome-page) :is(.skip-link, .site-header, .site-footer, .ma-step-bar):not(#_),
+body:is(.member-page, .chrome-page) :is(.site-header, .site-footer, .ma-step-bar) *:not(#_) { all: revert-layer !important; }
 /* The old theme stacks pop-ups and sticky rows around a header at 9000 (css/site-theme.css). The new header keeps that
    level here, so nothing a member page stacks paints over an open menu. */
 body:is(.member-page, .chrome-page) .site-header:not(#_) { z-index: 9000 !important; }
+/* The seven-step bar on a short page that is one of the seven steps (scripts/lib/member-short-pages.mjs, paul,
+   2 Dec 2026): the new pages' bar, kept out of the roll-back above like the header, in the hub pages' column as on
+   the full Market Analysis (css/pages/market-analysis-hub.css). */
+body.chrome-page .ma-step-bar:not(#_) { display: block !important; max-width: 1040px !important; margin: 0 auto !important; padding: 1.5rem 16px 0 !important; box-sizing: border-box !important; }
+@media (min-width: 1100px) { body.chrome-page .ma-step-bar:not(#_) { max-width: 1200px !important; } }
+@media (max-width: 767px) { body.chrome-page .ma-step-bar:not(#_) { padding-top: 1rem !important; } }
+body.chrome-page .ma-step-bar .sp-sticky:not(#_) { z-index: 8500 !important; }
 
 /* 3. */
 :root:root:root {

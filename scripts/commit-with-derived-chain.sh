@@ -18,10 +18,11 @@
 #   4. the freshness checkers, AFTER the commit — they rebuild their targets and
 #      restore them with `git checkout --`, so they refuse a dirty tree.
 #   5. take the repo-wide tail (TAIL below) back out of the commit, then
-#      rebase onto the target branch. On conflict, or when the branch changed
-#      anything besides the tail, retry once from its new tip: re-apply only
-#      the input diff and rebuild the whole chain. An input
-#      diff that cannot apply, or a second rebase conflict, fails without pushing.
+#      rebase onto the target branch. On conflict, when the branch changed
+#      anything besides the tail, or when the push is rejected, retry from its
+#      new tip: re-apply only the input diff and rebuild the whole chain. Up to
+#      DERIVED_COMMIT_ATTEMPTS tries in all (default 3). An input diff that
+#      cannot apply, or running out of tries, fails without pushing.
 #   6. rebuild the tail from the rebased tree, fold it into the commit, and push.
 #
 # The tail is the paper, methods and working-paper pages, the inventory line and
@@ -172,19 +173,48 @@ built_on=$(git rev-parse HEAD~1)
 git fetch origin "$target_branch"
 tail_excludes=()
 for p in "${TAIL[@]}"; do tail_excludes+=(":!$p"); done
-retry=""
-if ! git rebase "origin/$target_branch"; then
-  git rebase --abort
-  retry="Rebase conflicted"
-elif [ -n "$(git diff --name-only "$built_on" "origin/$target_branch" -- . "${tail_excludes[@]}")" ]; then
-  # A clean rebase is not enough when the branch changed more than the tail:
-  # a chain input may have moved, so the derived outputs are rebuilt from the
-  # new tip, as the always-conflicting manifests used to force.
-  retry="$target_branch changed more than the tail"
-fi
-if [ -n "$retry" ]; then
+# Each attempt: rebase onto the branch, and push only if the branch changed
+# nothing but the tail since the tree the outputs were built on. Otherwise
+# rebuild from the new tip with inputs only and try again. On 2026-11-29 the
+# CHFA and ACS refreshes each lost two attempts to ordinary PR merges on a
+# busy day and pushed nothing (#3077, #3078), so the default is three tries.
+max_attempts="${DERIVED_COMMIT_ATTEMPTS:-3}"
+case "$max_attempts" in ''|*[!0-9]*) echo "::error::DERIVED_COMMIT_ATTEMPTS must be a whole number" >&2; exit 2 ;; esac
+[ "$max_attempts" -ge 1 ] || max_attempts=1
+attempt=1
+while :; do
+  retry=""
+  if ! git rebase "origin/$target_branch"; then
+    git rebase --abort
+    retry="Rebase conflicted"
+  elif [ -n "$(git diff --name-only "$built_on" "origin/$target_branch" -- . "${tail_excludes[@]}")" ]; then
+    # A clean rebase is not enough when the branch changed more than the tail:
+    # a chain input may have moved, so the derived outputs are rebuilt from the
+    # new tip, as the always-conflicting manifests used to force.
+    retry="$target_branch changed more than the tail"
+  else
+    # Rebuild the tail from the rebased tree; the manifests record its byte counts.
+    npm run paper:build
+    node scripts/compute-inventory.mjs --write
+    npm run audit:file-manifest
+    python3 scripts/rebuild_manifest.py
+    git add -- "${TAIL[@]}"
+    if ! git diff --cached --quiet; then
+      git commit -q --amend --no-edit
+    fi
+    if git push origin "HEAD:$target_branch"; then
+      echo "pushed=true" >> "$out"
+      exit 0
+    fi
+    retry="push was rejected ($target_branch moved after the rebase)"
+  fi
+  if [ "$attempt" -ge "$max_attempts" ]; then
+    echo "::error::$retry on attempt $attempt of $max_attempts; nothing was pushed." >&2
+    exit 1
+  fi
+  attempt=$((attempt + 1))
   git fetch origin "$target_branch"
-  echo "$retry; retrying once from the new tip with inputs only."
+  echo "$retry; attempt $attempt of $max_attempts from the new tip with inputs only."
   git reset --hard "origin/$target_branch"
   if ! git apply --3way --index "$input_patch"; then
     git reset --hard "origin/$target_branch"
@@ -195,26 +225,4 @@ if [ -n "$retry" ]; then
   drop_tail
   built_on=$(git rev-parse HEAD~1)
   git fetch origin "$target_branch"
-  if ! git rebase "origin/$target_branch"; then
-    git rebase --abort
-    echo "::error::rebase still conflicts after one complete rebuild retry; nothing was pushed." >&2
-    exit 1
-  fi
-  # The retry's outputs describe built_on; a clean rebase over a branch that
-  # changed more than the tail could carry outputs of inputs that moved.
-  if [ -n "$(git diff --name-only "$built_on" "origin/$target_branch" -- . "${tail_excludes[@]}")" ]; then
-    echo "::error::$target_branch changed more than the tail again during the rebuild retry; nothing was pushed." >&2
-    exit 1
-  fi
-fi
-# Rebuild the tail from the rebased tree; the manifests record its byte counts.
-npm run paper:build
-node scripts/compute-inventory.mjs --write
-npm run audit:file-manifest
-python3 scripts/rebuild_manifest.py
-git add -- "${TAIL[@]}"
-if ! git diff --cached --quiet; then
-  git commit -q --amend --no-edit
-fi
-git push origin "HEAD:$target_branch"
-echo "pushed=true" >> "$out"
+done

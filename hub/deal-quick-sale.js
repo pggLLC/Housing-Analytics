@@ -14,7 +14,7 @@
   // The live page's for-sale starting point: its example $20M budget, 60 homes, sold to buyers at 80% of area median income.
   var TARGETS = [80, 100, 110, 120];
   var START = { county: '', tdc: 20000000, units: 60, target: 80 };
-  var FILES = { hud: 'data/hud-fmr-income-limits.json', programs: 'data/policy/developer-ownership-funding.json' };
+  var FILES = { hud: 'data/hud-fmr-income-limits.json', chfa: 'data/chfa-income-rent-limits-2026.json', programs: 'data/policy/developer-ownership-funding.json' };
 
   var data = null, failed = null, asked = false;
   function load() {
@@ -32,13 +32,27 @@
     return il && il.ami_4person ? +il.ami_4person : NaN;
   }
 
+  // CHFA's published four-person income limit at a for-sale target, or null. The live calculator prices the buyer
+  // from it (deal-calculator.js saleBuyerIncome, paul's pick on 2 Dec 2026), not from the median times the target.
+  function buyerIncome(src, fips, targetPct) {
+    var c = (src.chfa && src.chfa.counties || []).filter(function (x) { return x.fips === fips; })[0];
+    var tier = c && c.regular_tiers && c.regular_tiers[String(Math.round(+targetPct))];
+    var v = tier && tier.income_limits ? +tier.income_limits['4p'] : NaN;
+    return isFinite(v) && v > 0 ? v : null;
+  }
+
   // What readOwnershipSources hands the engine: the price from the default affordability kernel (no model picked),
   // the developer funding programs, and no resale screen (the quick estimate does not show one).
   function build(s, src, OF) {
-    var target = s.target / 100, a = ami4(src, s.county);
-    var price = isFinite(a) && a > 0 ? OF.maxAffordablePrice(a, target, undefined) : null;
+    var target = s.target / 100, a = ami4(src, s.county), med = isFinite(a) && a > 0;
+    var pub = med ? buyerIncome(src, s.county, s.target) : null;
+    // The price kernel takes (median, share); published / target makes its income exactly the published limit.
+    var base = med ? (pub != null ? pub / target : a) : NaN;
+    var price = med ? OF.maxAffordablePrice(base, target, undefined) : null;
     return { tdc: s.tdc, units: s.units, grossSf: '', ami4Person: a, targetAmiPct: target, hasAffordablePriceHelper: true,
-      maxAffordableSalePrice: price, developerFundingPrograms: (src.programs && src.programs.programs) || [], ownershipResale: null,
+      maxAffordableSalePrice: price, incomeBase: base,
+      buyerIncome4Person: med ? (pub != null ? pub : a * target) : null,
+      buyerIncomeSource: med ? (pub != null ? 'chfa-published-limit' : 'hud-median-times-target') : null, developerFundingPrograms: (src.programs && src.programs.programs) || [], ownershipResale: null,
       countyFips: s.county || null };
   }
   function run(s, src) { return global.DealEngine.computeForSaleFeasibility(build(s, src, global.OwnershipFinance)); }
@@ -64,19 +78,19 @@
     if (!s.county) return '<div class="quick-prompt sp-empty"><p class="sp-empty-t">Pick a county to see the price a buyer can pay and the gap</p><p>The county sets the income limits buyers are measured against. Your other entries are kept.</p><button type="button" class="button-link" data-to-picker="1">Pick a county \u2191</button></div>';
     var r = run(s, data);
     if (!r || r.status !== 'ok') return '<p class="note quick-prompt">' + esc(r && r.status === 'missing-ami' ? 'HUD lists no median income for this county.' : 'Enter a cost above zero and at least one home.') + '</p>';
-    var cap = global.OwnershipFinance.computeBuyerCapacity(r.ami4Person, r.targetAmiPct), A = cap && cap.assumptions || {}, M = global.OwnershipFinance.MORTGAGE_RATE || {};
+    var b = build(s, data, global.OwnershipFinance);
+    var cap = global.OwnershipFinance.computeBuyerCapacity(b.incomeBase, r.targetAmiPct), A = cap && cap.assumptions || {}, M = global.OwnershipFinance.MORTGAGE_RATE || {};
     var gap = r.subsidyGapPerUnit > 0;
     var out = '<dl class="quick-out" aria-live="polite">' +
       card('tdcPerUnit', 'Cost per home', r.tdcPerUnit, esc(money(s.tdc)) + ' over ' + s.units + ' homes.') +
-      card('maxAffordableSalePrice', 'Price a buyer at ' + s.target + '% can pay', r.maxAffordableSalePrice, 'A household of four earning ' + esc(money(r.ami4Person * r.targetAmiPct)) + ' a year.') +
+      card('maxAffordableSalePrice', 'Price a buyer at ' + s.target + '% can pay', r.maxAffordableSalePrice, 'A household of four earning ' + esc(money(b.buyerIncome4Person)) + ' a year.') +
       (gap ? card('subsidyGapPerUnit', 'Gap per home', r.subsidyGapPerUnit, 'Cost per home less the price.')
         : card('surplusPerUnit', 'Room per home', r.surplusPerUnit, 'The price covers the cost per home.')) +
       card('totalSubsidyGap', 'Total gap', r.totalSubsidyGap, gap ? 'For all ' + s.units + ' homes.' : 'No subsidy needed at this cost.') +
       '</dl>';
     out += '<p class="note">The price assumes a 30-year loan at ' + esc(((A.rateAnnual || 0) * 100).toFixed(2)) + '% (' + esc(M.source || 'Freddie Mac PMMS') + '), ' +
       esc(String(Math.round((A.downPaymentRate || 0) * 100))) + '% down, and housing costs (loan, tax, insurance and mortgage insurance) held to ' +
-      esc(String(Math.round((A.frontEndRatio || 0) * 100))) + '% of income. Income is HUD’s ' + esc(String(data.hud.meta && data.hud.meta.income_limits_fiscal_year || '')) +
-      ' four-person median for the county (<a href="' + esc(data.hud.meta && data.hud.meta.url_il || 'https://www.huduser.gov/portal/datasets/il.html') + '">HUD</a>).</p>';
+      esc(String(Math.round((A.frontEndRatio || 0) * 100))) + '% of income. ' + incomeNote(b, s.target, data) + '</p>';
     var stack = r.developerFundingStack || {}, apply = (stack.appliedSources || []).filter(function (p) { return p.appliedAmountPerUnit > 0; });
     if (gap && apply.length) {
       out += '<h3>Programs that may cover part of the gap</h3><p class="note">Screening only. Each has its own eligibility, and none is an award; check the program before counting it.</p><ul class="quick-programs">' +
@@ -136,7 +150,18 @@
   });
 
   // The full for-sale screen (sale-deal.js) shares these answers, so a reader moves between the two without retyping.
-  global.LabDealQuickSale = { view: view, build: build, ami4: ami4, TARGETS: TARGETS, START: START, load: load,
+  // Where the buyer's income came from, in one sentence with its source link.
+  function incomeNote(b, target, src) {
+    if (b.buyerIncomeSource === 'chfa-published-limit') {
+      var m = src.chfa && src.chfa.meta || {};
+      return 'Income is CHFA’s ' + esc(String(m.fiscal_year || '')) + ' limit for a household of four at ' + esc(String(target)) + '% of area median income (<a href="' +
+        esc(m.source_url || 'https://www.chfainfo.com/') + '">CHFA</a>), the table buyers qualify against.';
+    }
+    return 'Income is HUD’s ' + esc(String(src.hud.meta && src.hud.meta.income_limits_fiscal_year || '')) + ' four-person median for the county times ' + esc(String(target)) +
+      '% (<a href="' + esc(src.hud.meta && src.hud.meta.url_il || 'https://www.huduser.gov/portal/datasets/il.html') + '">HUD</a>); CHFA publishes no limit for it.';
+  }
+
+  global.LabDealQuickSale = { view: view, build: build, ami4: ami4, buyerIncome: buyerIncome, incomeNote: incomeNote, TARGETS: TARGETS, START: START, load: load,
     state: function () { return s; }, problem: problem, ready: function () { return !!data; }, failed: function () { return failed; },
     _result: function () { return data && s.county ? run(s, data) : null; },
     _set: function (o) { s = Object.assign(JSON.parse(JSON.stringify(START)), o); } };

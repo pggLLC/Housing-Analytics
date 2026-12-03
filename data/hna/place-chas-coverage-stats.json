@@ -1,34 +1,36 @@
 {
   "meta": {
-    "generated_at": "2026-06-25T22:35:03Z",
+    "generated_at": "2026-12-02T10:46:42Z",
     "source_files": [
       "data/hna/geography-registry.json",
       "data/hna/place-chas.json",
       "data/hna/place-phantom-aliases.json"
     ],
-    "description": "Coverage of Colorado registry places by the TIGER 2024 tract-aggregated place-CHAS pipeline. Surfaced on dashboard-data-quality.html so analysts can see which places fall back to county-level data."
+    "description": "Coverage of Colorado registry places by place-level CHAS. Places in HUD's own CHAS place file (summary level 160) use it directly (hud_place_file); places HUD publishes no row for are split from census tracts (tract_split). Surfaced on dashboard-data-quality.html."
   },
   "totals": {
-    "registry_places": 513,
-    "covered_direct": 482,
-    "covered_via_alias": 31,
-    "covered_with_zero_apportion": 0,
+    "registry_places": 482,
+    "covered_direct": 471,
+    "hud_place_file": 470,
+    "tract_split": 1,
+    "covered_via_alias": 0,
+    "covered_with_zero_apportion": 11,
     "uncovered_county_fallback": 0,
     "coverage_pct": 100.0
   },
   "by_county": {
     "08001": {
       "name": "Adams",
-      "total_places": 17,
-      "covered": 17,
+      "total_places": 16,
+      "covered": 16,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
     },
     "08003": {
       "name": "Alamosa",
-      "total_places": 4,
-      "covered": 4,
+      "total_places": 3,
+      "covered": 3,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
@@ -139,8 +141,8 @@
     },
     "08029": {
       "name": "Delta",
-      "total_places": 8,
-      "covered": 8,
+      "total_places": 7,
+      "covered": 7,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
@@ -163,16 +165,16 @@
     },
     "08035": {
       "name": "Douglas",
-      "total_places": 24,
-      "covered": 24,
+      "total_places": 22,
+      "covered": 22,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
     },
     "08037": {
       "name": "Eagle",
-      "total_places": 15,
-      "covered": 15,
+      "total_places": 13,
+      "covered": 13,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
@@ -195,40 +197,40 @@
     },
     "08043": {
       "name": "Fremont",
-      "total_places": 14,
-      "covered": 14,
-      "uncovered": 0,
-      "coverage_pct": 100.0,
-      "uncovered_examples": []
-    },
-    "08045": {
-      "name": "Garfield",
-      "total_places": 15,
-      "covered": 15,
-      "uncovered": 0,
-      "coverage_pct": 100.0,
-      "uncovered_examples": []
-    },
-    "08047": {
-      "name": "Gilpin",
-      "total_places": 4,
-      "covered": 4,
-      "uncovered": 0,
-      "coverage_pct": 100.0,
-      "uncovered_examples": []
-    },
-    "08049": {
-      "name": "Grand",
       "total_places": 12,
       "covered": 12,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
     },
+    "08045": {
+      "name": "Garfield",
+      "total_places": 13,
+      "covered": 13,
+      "uncovered": 0,
+      "coverage_pct": 100.0,
+      "uncovered_examples": []
+    },
+    "08047": {
+      "name": "Gilpin",
+      "total_places": 3,
+      "covered": 3,
+      "uncovered": 0,
+      "coverage_pct": 100.0,
+      "uncovered_examples": []
+    },
+    "08049": {
+      "name": "Grand",
+      "total_places": 8,
+      "covered": 8,
+      "uncovered": 0,
+      "coverage_pct": 100.0,
+      "uncovered_examples": []
+    },
     "08051": {
       "name": "Gunnison",
-      "total_places": 7,
-      "covered": 7,
+      "total_places": 6,
+      "covered": 6,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
@@ -243,8 +245,8 @@
     },
     "08055": {
       "name": "Huerfano",
-      "total_places": 4,
-      "covered": 4,
+      "total_places": 3,
+      "covered": 3,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
@@ -291,24 +293,24 @@
     },
     "08067": {
       "name": "La Plata",
-      "total_places": 6,
-      "covered": 6,
+      "total_places": 5,
+      "covered": 5,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
     },
     "08069": {
       "name": "Larimer",
-      "total_places": 7,
-      "covered": 7,
+      "total_places": 8,
+      "covered": 8,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
     },
     "08071": {
       "name": "Las Animas",
-      "total_places": 17,
-      "covered": 17,
+      "total_places": 14,
+      "covered": 14,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
@@ -323,8 +325,8 @@
     },
     "08075": {
       "name": "Logan",
-      "total_places": 9,
-      "covered": 9,
+      "total_places": 8,
+      "covered": 8,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
@@ -347,8 +349,8 @@
     },
     "08081": {
       "name": "Moffat",
-      "total_places": 4,
-      "covered": 4,
+      "total_places": 3,
+      "covered": 3,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
@@ -363,16 +365,16 @@
     },
     "08085": {
       "name": "Montrose",
-      "total_places": 6,
-      "covered": 6,
+      "total_places": 5,
+      "covered": 5,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
     },
     "08087": {
       "name": "Morgan",
-      "total_places": 11,
-      "covered": 11,
+      "total_places": 13,
+      "covered": 13,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
@@ -411,24 +413,24 @@
     },
     "08097": {
       "name": "Pitkin",
-      "total_places": 8,
-      "covered": 8,
+      "total_places": 5,
+      "covered": 5,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
     },
     "08099": {
       "name": "Prowers",
-      "total_places": 4,
-      "covered": 4,
+      "total_places": 5,
+      "covered": 5,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
     },
     "08101": {
       "name": "Pueblo",
-      "total_places": 11,
-      "covered": 11,
+      "total_places": 10,
+      "covered": 10,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
@@ -443,16 +445,16 @@
     },
     "08105": {
       "name": "Rio Grande",
-      "total_places": 6,
-      "covered": 6,
+      "total_places": 5,
+      "covered": 5,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
     },
     "08107": {
       "name": "Routt",
-      "total_places": 6,
-      "covered": 6,
+      "total_places": 5,
+      "covered": 5,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
@@ -475,8 +477,8 @@
     },
     "08113": {
       "name": "San Miguel",
-      "total_places": 7,
-      "covered": 7,
+      "total_places": 6,
+      "covered": 6,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
@@ -491,8 +493,8 @@
     },
     "08117": {
       "name": "Summit",
-      "total_places": 11,
-      "covered": 11,
+      "total_places": 9,
+      "covered": 9,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []
@@ -515,8 +517,8 @@
     },
     "08123": {
       "name": "Weld",
-      "total_places": 29,
-      "covered": 29,
+      "total_places": 28,
+      "covered": 28,
       "uncovered": 0,
       "coverage_pct": 100.0,
       "uncovered_examples": []

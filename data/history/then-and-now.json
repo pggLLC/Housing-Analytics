@@ -1,0 +1,190 @@
+{
+  "meta": {
+    "title": "Then and now: old maps and 1950 housing costs for pilot towns",
+    "built": "2026-12-02",
+    "scope": "Pilot: Gunnison, Salida, Cortez. Images are public-domain Library of Congress items, cropped and labelled \"Detail of\". Facts are read from the map itself or from the 1950 Census page image.",
+    "census_1950": {
+      "title": "1950 Census of Housing, Vol. I, General Characteristics, Part 2 (Colorado), Table 24, Financial characteristics of dwelling units, for urban places of 2,500 to 10,000: 1950",
+      "page": "6-31",
+      "url": "https://www2.census.gov/library/publications/decennial/1950/housing-volume-1/36965082v1p2ch05.pdf",
+      "read": "2026-12-02",
+      "how": "Read by eye from the page image, not from OCR text."
+    },
+    "cpi": {
+      "series": "CPI-U, U.S. city average, all items, not seasonally adjusted (BLS series CUUR0000SA0; FRED CPIAUCNS), annual average",
+      "1950": 24.067,
+      "2024": 313.689,
+      "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+      "read": "2026-12-02",
+      "use": "Used only to put 1950 dollars into 2024 dollars, the dollar year of the ACS 2020-2024 figures shown beside them. Never used to compare places. Colorado has no CPI series back to 1950."
+    },
+    "caveat": "1950 and today are measured differently: 1950 home value covers one-unit homes owned or for sale; today's ACS value covers owner-occupied homes as owners estimate them. Read the change as rough."
+  },
+  "places": {
+    "0833640": {
+      "name": "Gunnison",
+      "image": {
+        "src": "data/history/img/gunnison-1882-birdseye.jpg",
+        "alt": "Bird's-eye drawing of Gunnison in 1882: a grid of wide streets with scattered wood buildings, a train crossing the south edge and mesas behind.",
+        "caption": "Gunnison from above, 1882. The printed \"Population 4500\" is the publisher's figure, not a census count.",
+        "credit": "J. J. Stoner (publisher), Beck & Pauli (lithographers), Bird's eye view of Gunnison, Colo., 1882. Library of Congress, Geography and Map Division.",
+        "item_url": "https://www.loc.gov/item/75693138/",
+        "rights": "Library of Congress: free to use and reuse; no rights advisory on the item."
+      },
+      "map_population": [
+        {
+          "year": 1886,
+          "value": 4000,
+          "where": "Sanborn map, Aug. 1886, sheet 1"
+        },
+        {
+          "year": 1910,
+          "value": 2000,
+          "where": "Sanborn map, Sept. 1910, sheet 1"
+        }
+      ],
+      "map_editions": {
+        "count": 7,
+        "first": 1886,
+        "last": 1936,
+        "online": 5,
+        "url": "https://www.loc.gov/collections/sanborn-maps/?q=Gunnison+Colorado"
+      },
+      "sections": [
+        {
+          "id": "built",
+          "head": "What people built",
+          "text": "Downtown went up in brick and wood after the railroad came. The 1882 Webster Building on Main Street is listed on the National Register for its Italianate storefront.",
+          "quote": "\"The front (east), elevation has distinct Italianate characteristics so popular in the late nineteenth century for use in commercial buildings.\"",
+          "source": "Webster Building nomination, National Register of Historic Places, listed 17 May 1984 (#84000857), section 7",
+          "url": "https://npgallery.nps.gov/AssetDetail/NRIS/84000857",
+          "read": "2026-11-05"
+        },
+        {
+          "id": "worked",
+          "head": "Where people worked",
+          "text": "In 1886 the fire insurance map shows an ore sampling works and two smelters, one already marked \"Not in operation\". By 1910 the smelters are gone from the map and the Colorado State Normal School, a planing mill and the railroad depot stand out.",
+          "source": "Sanborn Fire Insurance Maps from Gunnison, Aug. 1886 and Sept. 1910, sheet 1. Library of Congress, Geography and Map Division, Sanborn Maps Collection.",
+          "url": "https://www.loc.gov/item/sanborn01011_001/",
+          "read": "2026-11-05"
+        }
+      ],
+      "census_1950": {
+        "column": "Gunnison",
+        "gross_rent": 41.88,
+        "contract_rent": 35.65,
+        "home_value": 6244
+      },
+      "more": [
+        {
+          "label": "Gunnison newspapers, 1902 to 1932 (Library of Congress)",
+          "url": "https://www.loc.gov/collections/chronicling-america/?fa=location_city:gunnison"
+        },
+        {
+          "label": "Old photos of Gunnison (Denver Public Library; opens on their site)",
+          "url": "https://digital.denverlibrary.org/nodes/search?keywords=Gunnison"
+        }
+      ]
+    },
+    "0867280": {
+      "name": "Salida",
+      "image": {
+        "src": "data/history/img/salida-1904-rail-yards.jpg",
+        "alt": "Fire insurance map detail of the Salida rail yards in 1904: many tracks, the passenger depot, the Monte Cristo Hotel and the railroad's water works beside the Arkansas River.",
+        "caption": "Detail of sheet 1, October 1904: the Denver & Rio Grande yards, passenger depot and Monte Cristo Hotel on the Arkansas River. Yellow means wood frame, blue stone, pink brick, per the map's key.",
+        "credit": "Sanborn Map Company, Sanborn Fire Insurance Map from Salida, Chaffee County, Colorado, Oct. 1904, sheet 1. Library of Congress, Geography and Map Division, Sanborn Maps Collection.",
+        "item_url": "https://www.loc.gov/item/sanborn01072_007/",
+        "rights": "\"The content of the Library of Congress online Sanborn Maps Collection is in the public domain and is free to use and reuse.\""
+      },
+      "map_population": [
+        {
+          "year": 1904,
+          "value": 5500,
+          "where": "Sanborn map, Oct. 1904, sheet 1"
+        }
+      ],
+      "map_editions": {
+        "count": 11,
+        "first": 1883,
+        "last": 1945,
+        "url": "https://www.loc.gov/collections/sanborn-maps/?q=Salida+Colorado"
+      },
+      "sections": [
+        {
+          "id": "worked",
+          "head": "Where people worked",
+          "text": "Salida was a railroad town. The 1904 map's index lists the Denver & Rio Grande passenger depot, pump house and yards, the railroad hospital, the Ohio & Colorado Smelting & Refining Co. and the American Copper Mining & Reduction Co., plus a lumber yard, a steam laundry, a bottling works and the electric light plant.",
+          "source": "Sanborn Fire Insurance Map from Salida, Oct. 1904, sheet 1, index. Library of Congress, Geography and Map Division, Sanborn Maps Collection.",
+          "url": "https://www.loc.gov/item/sanborn01072_007/",
+          "read": "2026-12-02"
+        }
+      ],
+      "census_1950": {
+        "column": "Salida",
+        "gross_rent": 37.67,
+        "contract_rent": 29.41,
+        "home_value": 4715
+      },
+      "more": [
+        {
+          "label": "All 11 Salida fire insurance maps (Library of Congress)",
+          "url": "https://www.loc.gov/collections/sanborn-maps/?q=Salida+Colorado"
+        },
+        {
+          "label": "Old photos of Salida (Denver Public Library; opens on their site)",
+          "url": "https://digital.denverlibrary.org/nodes/search?keywords=Salida"
+        }
+      ]
+    },
+    "0817375": {
+      "name": "Cortez",
+      "image": {
+        "src": "data/history/img/cortez-1919-main-street.jpg",
+        "alt": "Fire insurance map detail of Main Street in Cortez in 1919: blocks of small wood buildings, a bank, drug store, billiard hall, post office and the Moser flour mill.",
+        "caption": "Detail of the 1919 map: Main Street between Beech and Chestnut. Yellow means wood frame, per the map's key.",
+        "credit": "Sanborn Map Company, Sanborn Fire Insurance Map from Cortez, Montezuma County, Colorado, Sept. 1919, sheet 1. Library of Congress, Geography and Map Division, Sanborn Maps Collection.",
+        "item_url": "https://www.loc.gov/item/sanborn00977_001/",
+        "rights": "\"The content of the Library of Congress online Sanborn Maps Collection is in the public domain and is free to use and reuse.\""
+      },
+      "map_population": [
+        {
+          "year": 1919,
+          "value": 600,
+          "where": "Sanborn map, Sept. 1919"
+        }
+      ],
+      "map_editions": {
+        "count": 1,
+        "first": 1919,
+        "last": 1919,
+        "url": "https://www.loc.gov/collections/sanborn-maps/?q=Cortez+Colorado"
+      },
+      "sections": [
+        {
+          "id": "worked",
+          "head": "Where people worked",
+          "text": "In 1919 Cortez was a small county-seat town. The one-sheet map shows the Moser Milling Co. flour mill, Gibson Lumber & Coal, hay and feed warehouses, two garages, a bank, a printing shop and the Montezuma County courthouse.",
+          "source": "Sanborn Fire Insurance Map from Cortez, Sept. 1919, sheet 1. Library of Congress, Geography and Map Division, Sanborn Maps Collection.",
+          "url": "https://www.loc.gov/item/sanborn00977_001/",
+          "read": "2026-12-02"
+        }
+      ],
+      "census_1950": {
+        "column": "Cortez",
+        "gross_rent": 53.19,
+        "contract_rent": 44.1,
+        "home_value": 5588
+      },
+      "more": [
+        {
+          "label": "The 1919 Cortez fire insurance map (Library of Congress)",
+          "url": "https://www.loc.gov/item/sanborn00977_001/"
+        },
+        {
+          "label": "Old photos of Cortez (Denver Public Library; opens on their site)",
+          "url": "https://digital.denverlibrary.org/nodes/search?keywords=Cortez"
+        }
+      ]
+    }
+  }
+}
