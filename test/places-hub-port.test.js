@@ -129,7 +129,9 @@ test('a forwarded route keeps the place and its own settings', () => {
   const placed = runHub('step-bar.js').LabStep.placed, fruita = { geoid: '0828745', label: 'Fruita' };
   const opens = {
     '#/places/scenario': '#/places/scenario?g=0828745', '#/deal-calculator': '#/deal-calculator?g=0828745',
-    '#/recommendation': '#/recommendation?g=0828745', '#/finder': '#/finder?q=Fruita&g=0828745', '#/market': '#/market',
+    '#/recommendation': '#/recommendation?g=0828745', '#/finder': '#/finder?q=Fruita&g=0828745',
+    // The free Market check and For-sale page are steps on the public site now (3 Dec 2026), so they carry the place too.
+    '#/market': '#/market?g=0828745', '#/for-sale': '#/for-sale?g=0828745',
   };
   for (const [step, want] of Object.entries(opens)) assert.equal(placed(step, fruita), want, step + ' on a working place');
   assert.equal(placed('#/places/scenario', null), '#/places/scenario', 'with no working place a step keeps its route');

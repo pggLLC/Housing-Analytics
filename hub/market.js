@@ -21,7 +21,12 @@
     demand: 'data/market/chfa_renter_demand_co.json',
     // The live Market Analysis passes these to the capture engine too (js/market-analysis.js _chfaQualifiedRenters):
     // the ACS renter count each tract is scaled to, and B25009 renter households by size (QA 11-09).
-    acs: 'data/market/acs_tract_metrics_co.json', sizes: 'data/market/acs_tract_renter_household_size_co.json'
+    acs: 'data/market/acs_tract_metrics_co.json', sizes: 'data/market/acs_tract_renter_household_size_co.json',
+    // The public site's homebuyer program watchlist, for the first-time buyer help beside the buyer count (paul, 3 Dec 2026).
+    help: 'data/policy/homeownership-programs.json',
+    // Recorded home sales from county assessor records (paul, 3 Dec 2026: "what about the mesa county assessors sales
+    // data?"), the same file and rules as the needs assessment's home value readings (hna.js homeValueNote).
+    sales: 'data/hna/assessor-sales.json'
   };
   // The engine options the live page uses, built once per load.
   var engineOpts = null;
@@ -44,6 +49,25 @@
   function metric(c, k) { var m = c && c.digest && c.digest.metrics ? c.digest.metrics[k] : null; return m && m.value != null ? m : null; }
   function val(c, k) { var m = metric(c, k); return m ? m.value : null; }
   function pct(v) { return v == null ? null : (Math.round(v * 10) / 10) + '%'; }
+  // A place's recorded sales median, as the needs assessment reads it: market homes where the Assessor marks deed-
+  // restricted ones, single-family where a county's records miss most condos, else all homes; a median needs 20 sales.
+  function salesOf(s) {
+    var sf = s.x && s.x.sales;
+    if (!sf || !s.entry) return null;
+    var g = s.entry.geoid, rec = s.isCounty ? (sf.counties || {})[g] : (sf.places || {})[g];
+    var cty = (sf.counties || {})[(rec && rec.county_fips) || s.fips];
+    var sm = rec && rec.summary;
+    // A town in more than one county has sales from its main county only; say which part, as the needs assessment does
+    // (Codex P1, HA #3168).
+    var cp = !s.isCounty && rec && rec.county_part, cpName = cp && (sf.counties || {})[cp.fips] ? sf.counties[cp.fips].name : null;
+    if (!sm) return null;
+    var sfOnly = !!(cty && cty.condos_undercounted), mk = sfOnly ? sm.single_family : sm.market || sm.all;
+    if (!mk || mk.median == null) return null;
+    var mon = function (x) { var t = Date.parse(x); return isNaN(t) ? x : new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }); };
+    return { median: mk.median, n: mk.n, what: sfOnly ? 'single-family home' : sm.market ? 'market home' : 'home',
+      window: rec.window ? mon(rec.window.start) + ' to ' + mon(rec.window.end) : '', source: (cty && cty.source) || 'County assessor records', url: cty && cty.source_url,
+      part: cpName ? 'the ' + cpName + ' part only, home to ' + Math.round((cp.share_of_people || 0) * 100) + '% of its people' : '' };
+  }
 
   // The place picker both pages open on: no figures until a place is chosen (as the HNA starts, paul 26 Oct).
   // before: a block above the place search (the Market check's site box); the search then reads as the other way in.
@@ -214,7 +238,7 @@
       { value: b60 ? num(b60.households) : '—', label: 'Renter households at or below 60% AMI' + (s.isCounty ? '' : ', ' + s.name), source: 'Census ACS 2020–2024', href: Pl.SRC.acsGap },
       { value: b60 ? num(b60.homes) : '—', label: 'Homes renting at prices they can afford', source: 'Census ACS 2020–2024', href: Pl.SRC.acsGap },
       { value: num(s.county.lowIncomeHomes), label: 'Tax credit homes in compliance, ' + s.countyName, source: 'CHFA property list', href: s.d.lihtc.source },
-      { value: vac ? pct(vac.value) : '—', label: 'Homes vacant and for rent or sale' + (s.isCounty ? '' : ', ' + s.name), source: 'Census ACS 2020–2024', href: LINKS.acsRent }
+      { value: vac ? pct(vac.value) : '—', label: 'Homes vacant and for rent or sale' + (s.isCounty ? '' : ', ' + s.name) + (vac && vac.confidence === 'low' && vac.note ? '. ' + vac.note : ''), source: 'Census ACS 2020–2024', href: LINKS.acsRent }
     ];
     var county = siteCounty(params, s);
     var head = lead ? T.head({
@@ -231,7 +255,7 @@
       meta: '<span class="scope-tag">Free screen, not a market study</span> Town figures are for ' + esc(s.entry.label) + '. Supply and the tax credit rent limit are county-wide, the closest public stand-in for a market area.',
       facts: facts
     });
-    return head +
+    return head + freeStepBar('#/market', g) +
       '<h2>Renters and the homes priced for them</h2>' + (s.place ? Pl.gapChart(s.place, null, s.d) : '<p class="note">The income gap file has no row for this place.</p>') +
       '<h2>Rents</h2>' + rent.fig +
       '<h2>Tax credit supply in ' + esc(s.countyName) + '</h2>' + supply.html +
@@ -274,6 +298,103 @@
     return { fig: reach, ami: ami, home: home, homeM: homeM, at80: at80, bands: bands, short: short };
   }
 
+  // On the public site the free Market check is step 4 and, for for-sale homes, the free For-sale page is too, so they
+  // draw the seven-step bar (3 Dec 2026). On the member site the full tools are those steps, so these pages draw none.
+  function freeStepBar(route, g) {
+    var S = global.LabStep;
+    if (!S || !S.path || !(Shell.memberOnly && Shell.memberOnly())) return '';
+    if (route === '#/for-sale' && S.product() !== 'for-sale') return '';
+    return S.path(true, route, /^08\d{3}(\d{2})?$/.test(String(g)) ? String(g) : undefined);
+  }
+  // How many local renter households could buy at a price (paul, 3 Dec 2026: a simple free version of each step). A
+  // floor, not a forecast: each household is counted at the bottom of its income band, so it can pay at least what
+  // the band's lower limit can. Renters only, as the likely first-time buyers; no pace or capture (those stay in the
+  // member study).
+  var BUY_FLOORS = [['30', '40', 0.3], ['40', '50', 0.4], ['50', '60', 0.5], ['60', '70', 0.6], ['70', '80', 0.7], ['80', '100', 0.8]];
+  function buyerPart(s, r, price, sold) {
+    var OF = global.OwnershipFinance, rec = s.place && s.place.rec, hh = rec && rec.households_le_ami_pct;
+    if (!OF || !hh || !r.ami) return '';
+    var rows = BUY_FLOORS.map(function (b) {
+      var lo = +hh[b[0]], hi = +hh[b[1]];
+      return { band: b[0] + '–' + b[1] + '% AMI', n: isFinite(lo) && isFinite(hi) ? Math.max(0, hi - lo) : null, pay: OF.maxAffordablePrice(r.ami, b[2]) };
+    });
+    var can = rows.filter(function (x) { return x.n != null && x.pay != null && x.pay >= price; });
+    var total = can.reduce(function (t, x) { return t + x.n; }, 0);
+    var rate = OF.MORTGAGE_RATE || null;
+    // Count and denominator together: every renter household here, from the same record (Codex P1, HA #3168).
+    var all = +rec.renter_households_total;
+    return '<h2 id="fs-buyers">How many local households could buy</h2>' +
+      '<form class="lv-form fs-buy-form" data-fs-buy="' + esc(s.entry.geoid || '') + '" onsubmit="return false"><label for="fs-price">Home price to test</label>' +
+      '<input id="fs-price" name="p" type="number" inputmode="numeric" min="50000" max="2000000" step="5000" value="' + esc(Math.round(price)) + '"></form>' +
+      '<p class="note">' + (sold ? 'It starts at the recorded sales median, what ' + esc(num(sold.n)) + ' ' + esc(sold.what) + 's here actually sold for, ' + esc(sold.window) + (sold.part ? ': sales in ' + esc(sold.part) + ', so not a town-wide figure' : '') + '.' : 'It starts at the typical home value above.') + ' Change it to test any price.</p>' +
+      '<p class="metric-value fs-buy-n">' + esc(num(total)) + (all > 0 ? ' <span class="fs-buy-of">of ' + esc(num(all)) + '</span>' : '') + '</p><p>renter households in ' + esc(s.name) + ' could pay $' + esc(num(price)) + ' or more' +
+        (all > 0 ? ' (' + esc(Math.round(total / all * 100)) + '% of all renter households here)' : '') +
+        (can.length ? ', all at ' + esc(can[0].band.split('–')[0]) + '% AMI and up' : '') + '. Households above 100% AMI are not counted, so this is a floor.</p>' +
+      '<table class="data-table fs-buy-table"><caption>Renter households by income band (% AMI), and the least each band can pay</caption><thead><tr><th scope="col">Band</th><th scope="col" class="num">Renters</th><th scope="col" class="num">Can pay</th><th scope="col">Reaches it</th></tr></thead><tbody>' +
+        rows.map(function (x) { return '<tr><td>' + esc(x.band.replace(' AMI', '')) + '</td><td class="num">' + esc(x.n == null ? '—' : num(x.n)) + '</td><td class="num">' + esc(x.pay == null ? '—' : '$' + num(x.pay)) + '</td><td>' + (x.pay != null && x.pay >= price ? 'Yes' : 'No') + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<p class="note"><strong>Assumed.</strong> Each household is counted at the bottom of its band. What a band can pay comes from the site’s ownership engine for a four-person household: HUD’s area median income, a 30-year loan, 10% down, 30% of income for the payment, taxes, insurance and mortgage insurance' +
+        (rate ? ', at ' + (rate.rateAnnual * 100).toFixed(2) + '% (' + esc(rate.source) + ')' : '') + '. Renter counts are Census ACS 2020–2024. No sales pace or capture: the member for-sale study adds those.</p>' +
+      '<p class="metric-source">' + Pl.srcLine([['Census ACS 2020–2024', Pl.SRC.acsGap], ['HUD FY2026 income limits', LINKS.il]]) + '</p>' +
+      ownersPart() + helpPart(s);
+  }
+  // The limits of each figure on this page and what each does to the count (paul, 3 Dec 2026: "confirm that the census
+  // count also doesn't go above 2m a home, determine other limits and clearly document those impacts"). The Census
+  // home value tables stop at "$2,000,000 or more": the median is stored as 2,000,001 (js/hna/hna-utils.js
+  // ACS_TOP_CODES) and B25075's top range is $2,000,000 or more.
+  var ACS_TOP = 2000001;
+  function limitsPart(s, r) {
+    var m = r.homeM, z = m && /zillow/.test(m.source_id || ''), county = m && m.geography_level === 'county';
+    var sold = salesOf(s);
+    var here = sold ? 'The buyer count’s test price starts at the recorded sales median for ' + s.name + (sold.part ? ', ' + sold.part : '') + ' (' + '$' + num(sold.median) + ', ' + sold.window + '); the typical home value beside it is ' + (m && /zillow/.test(m.source_id || '') ? 'Zillow’s' : 'the Census figure') + '.' : !m ? 'No typical home value is published for ' + s.name + ', so the test price starts at what a household at 80% AMI can pay.'
+      : (county ? s.countyName + '’s figure stands in for ' + s.name + ', which has none of its own. ' : '') +
+        (z && /county-adjusted/.test(m.source_id) ? 'The typical home value here is the Census figure for ' + s.name + ', moved to today by ' + s.countyName + '’s Zillow trend, so it carries both sources’ limits.'
+          : z ? 'The typical home value here is Zillow’s, for ' + (m.as_of || 'its latest month') + '.'
+           : 'The typical home value here is the Census figure' + (m.value >= ACS_TOP ? ', which reads “$2,000,000 or more”: the true middle value is higher and the Census does not say by how much' : '') + '.');
+    var li = function (t, b) { return '<li><strong>' + t + '</strong> ' + b + '</li>'; };
+    return '<details class="review-rules fs-limits"><summary>What these figures can’t show, and how that moves the count</summary>' +
+      '<p>' + esc(here) + ' A starting value that is too low makes more households look able to buy, and one too high makes fewer.</p><ul>' +
+      li('Census home value (ACS 2020–2024).', 'Owners’ own estimate of what their home would sell for, averaged over five years of surveys, so it trails today’s prices. Its tables stop at “$2,000,000 or more”: in the priciest towns the middle value and the count of homes above any price over $2,000,000 cannot be read. In small towns the margin of error is wide. Used here only where Zillow has no figure. Effect: in a rising market the value is low, so the count at that price is high.') +
+      li('Zillow Home Value Index.', 'A modelled value for a typical home (the middle third of homes by value), smoothed and seasonally adjusted, for the latest month. It is not a sale price and covers about 290 Colorado towns. Effect: closer to today’s market than the Census figure, but it can run ahead of what homes actually sell for.') +
+      li('Recorded sales (county assessors).', 'Actual sale prices from county records, the 24 months to each county’s latest recorded sale, homes only, with bulk sales left out; a median needs 20 sales. 16 counties so far. Most counties do not mark deed-restricted sales, each home counts only its last sale, and the homes that sold may not match the town’s homes as a whole. ' + (salesOf(s) ? 'Used here for the starting test price. Effect: it is what buyers paid, so it is the most direct test, but it trails the market by up to its window’s age.' : 'Not built for ' + esc(s.countyName) + ' yet, so the test price starts at the typical home value.')) +
+      li('Owner homes within reach.', 'Counts owner-occupied homes by the Census value ranges, not homes for sale, with the same “$2,000,000 or more” top range.') +
+      li('Renter households by income.', 'Census ACS 2020–2024 counts by band, set against HUD’s income for a household of four whatever its size, so a small household’s reach is overstated and a large one’s understated. Households above 100% AMI and current owners are left out.') +
+      li('What a band can pay.', 'The ownership engine’s terms: a 30-year loan at the stated rate, 10% down, 30% of income for the payment, taxes, insurance and mortgage insurance. No other debts, HOA dues or credit score, all of which lower what a lender will approve.') +
+      '</ul><p class="metric-source">' + Pl.srcLine([['Census ACS DP04 and B25075 (top range “$2,000,000 or more”)', LINKS.acsValue], ['Zillow Home Value Index', LINKS.zillow]]) + '</p></details>';
+  }
+  // Who is and isn't in the count (paul, 3 Dec 2026: "if there is any assumed current ownership how that plays into the
+  // homes someone can afford"). Renters own no home, so the count assumes savings, not equity; owners are left out.
+  function ownersPart() {
+    return '<h3>Renters, not current owners</h3>' +
+      '<p>The count assumes each renter household buys its first home with no home to sell: the 10% down comes from savings, and the price is set by what its income can carry. Households that already own are left out. An owner who sells brings that home’s equity as a bigger down payment, so can pay more than its income alone allows. Owners moving up are a separate market from first-time buyers, which is what this count measures.</p>';
+  }
+  // First-time buyer help from the program watchlist: CHFA's statewide down payment programs with a stated amount, and
+  // the local providers whose area names this county (or that work statewide). Down payment help mostly stands in for
+  // the savings the count assumes; it adds to the price only by its own amount, so the count does not include it.
+  function helpPart(s) {
+    var w = s.x && s.x.help;
+    if (!w || !w.programs) return '';
+    var dpa = w.programs.filter(function (p) { return p.status === 'active' && p.level === 'colorado' && /^(grant|dpa-loan)$/.test(p.kind) && p.benefit_amount; });
+    var cty = String(s.countyName || '').replace(/ County$/, '');
+    var local = (w.local_help || []).filter(function (h) { return (cty && new RegExp('\\b' + cty.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(h.area || '')) || /^Statewide$/.test(h.area || ''); });
+    return '<h3>Help for first-time buyers</h3>' +
+      '<p>Down payment help mostly replaces the savings this count assumes, so a renter household with little saved can still reach the price shown. It raises the price a household can pay only by the help’s own amount, so the count above does not include it. Most programs set their own income limits and need a participating lender and a homebuyer class.</p>' +
+      (dpa.length ? '<ul class="fs-help">' + dpa.map(function (p) {
+        return '<li><a href="' + esc(p.source_url) + '">' + esc(p.name) + '</a>: ' + esc(p.what_its_worth) + ' <span class="note">Checked ' + esc(p.last_verified) + '.</span></li>';
+      }).join('') + '</ul>' : '') +
+      (local.length ? '<p>Local help for ' + esc(s.countyName) + ': ' + local.map(function (h) { return '<a href="' + esc(h.url) + '">' + esc(h.name) + '</a>' + (h.phone ? ' (' + esc(h.phone) + ')' : ''); }).join('; ') + '.</p>' : '') +
+      '<p class="note">Every program, with who it is for and how to start: <a href="#/assistance">Housing help</a>. From COHO’s homebuyer program watchlist, checked ' + esc(w.meta && w.meta.last_verified || '') + '.</p>';
+  }
+  document.addEventListener('change', function (ev) {
+    var form = ev.target.form;
+    if (!form || !form.dataset || !form.dataset.fsBuy) return;
+    var v = Math.max(50000, Math.min(2000000, Math.round(+form.p.value) || 0));
+    var keep = new URLSearchParams((location.hash.split('?')[1]) || '');
+    keep.set('p', v);
+    history.replaceState(null, '', '#/for-sale?' + keep.toString());
+    Shell.render();
+    var again = document.getElementById('fs-price'); if (again) again.focus();
+  });
+
   function forSale(params) {
     var g = params.get('g');
     if (!g) return picker('for-sale', 'For-sale and ownership', 'What households at each income can pay for a home, against what homes cost, and how shared-equity resale formulas play out. Free.', params.get('q'));
@@ -282,6 +403,7 @@
     var V = global.LabViz, OF = global.OwnershipFinance, OR = global.OwnershipResale;
     if (!OF || !OR) return T.head({ kind: 'tool', crumbs: T.trail('deal', 'For-sale and ownership'), title: 'For-sale and ownership' }) + '<p class="callout">The site’s ownership engines did not load.</p>';
     var r = reachPart(s), ami = r.ami, home = r.home, homeM = r.homeM, at80 = r.at80, reach = r.fig;
+    var sold = salesOf(s);
 
     // 3.3: the most a shared-equity home can resell for, year by year, under each formula, from the engine.
     var doc = s.x.resale, conv = OR.conventionList(doc).filter(function (k) { return k.type !== 'recapture'; });
@@ -315,6 +437,7 @@
 
     var facts = [
       { value: home != null ? '$' + num(home) : '—', label: 'Typical home value' + (s.isCounty ? '' : ', ' + s.name), source: homeM && /zillow/.test(homeM.source_id) ? 'Zillow ZHVI' : 'Census ACS', href: homeM && /zillow/.test(homeM.source_id) ? LINKS.zillow : LINKS.acsValue },
+      sold ? { value: '$' + num(sold.median), label: 'Recorded sales median' + (s.isCounty ? '' : ', ' + s.name + (sold.part ? ' (' + sold.part + ')' : '')) + ', ' + num(sold.n) + ' ' + sold.what + ' sales, ' + sold.window, source: sold.source, href: sold.url || LINKS.acsValue } : null,
       { value: at80 != null ? '$' + num(at80) : '—', label: 'Most a household at 80% AMI can pay', source: 'COHO ownership engine', href: LIVE + 'methods.html' },
       { value: pct(val(s.c, 'pct_owner_stock_affordable_100ami')) || '—', label: 'Owner homes valued within reach at 100% AMI', source: 'Census ACS B25075', href: LINKS.acsValue },
       { value: pct(val(s.c, 'pct_owner_burdened_30plus')) || '—', label: 'Owners paying over 30% of income', source: 'HUD CHAS', href: 'https://www.huduser.gov/portal/datasets/cp.html' }
@@ -324,9 +447,11 @@
       kind: 'tool', crumbs: T.trail('deal', 'For-sale and ownership', [{ label: 'Pick a place', href: '#/for-sale' }]), title: 'For-sale and ownership: ' + s.entry.label,
       answer: 'Who can buy here, how far each income falls short of the typical home, and how deed-restricted resale formulas keep homes affordable.',
       meta: '<span class="scope-tag">Free screen, not a for-sale study</span>' + (rec ? ' The HNA reads this place as: ' + esc(rec) + '.' : ''),
-      facts: facts
-    }) +
+      facts: facts.filter(Boolean)
+    }) + freeStepBar('#/for-sale', g) +
       '<h2>Who the homes are priced for</h2>' + (reach || '<p class="note">No home value or income limit is published for this place.</p>') +
+      buyerPart(s, r, (function () { var v = +params.get('p'); return v >= 50000 && v <= 2000000 ? Math.round(v) : (sold ? sold.median : home || at80 || 300000); })(), sold) +
+      limitsPart(s, r) +
       '<h2>What happens when an owner sells</h2>' + lines +
       '<h2>The resale formulas, side by side</h2>' + cards +
       '<p class="note">' + esc(OR.SCREENING_CAVEAT) + '</p>' +

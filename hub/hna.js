@@ -536,6 +536,34 @@
     var DECLINE = 'A net decrease: the forecast has fewer households here in 20 years. It does not show that no homes need replacing, preserving or making affordable.';
     var needWhy = function (usual) { var x = v('future_units_needed_20yr'); return x != null && x < 0 ? DECLINE : usual; };
     var needNum = function (x) { return x == null || isCounty ? num(x) : num(Math.round(x / 10) * 10); };
+    // paul, 3 Dec 2026 (suppressed-demand audit, "3, 4 and 5"): the 20-year card never shows a need below zero.
+    // Where the forecast loses households, the card shows today's shortage the DOLA way (the State check's Table 1:
+    // one home per two overcrowded homes, plus homes for rent and for sale to bring vacancy to 5% and 2%) and
+    // names the decline. Elsewhere today's shortage sits beside the figure used, never in it, so the HNA's
+    // number does not change. Until the files it needs arrive, or for a town too small to read, the card stays as
+    // it was.
+    var DOLA_GUIDE = 'https://drive.google.com/file/d/1Q9-tcf1Yey6GGzvbwMROtrNYLjVG9-QY/view';
+    function shortToday() {
+      var D = global.LabHnaDola;
+      if (!D || smallRec() || typeof dolaInputs !== 'function') return null;
+      var o = dolaInputs();
+      if (o.loading || o.tooSmall) return null;
+      var cu = D.catchUp(o.profile, o.vac, o.chas);
+      return cu && cu.total != null && isFinite(cu.total) ? cu : null;
+    }
+    var needCard = function (title, usual) {
+      if (smallRec()) return mc(title, 'future_units_needed_20yr', needNum, 'Fewer than 250 households: see the county');
+      var x = v('future_units_needed_20yr'), cu = shortToday();
+      if (x != null && x < 0 && cu) {
+        return Pl.card('Homes short today, rented and owned', num(Math.round(cu.total)),
+          'The state\u2019s method (DOLA, Colorado\u2019s local affairs department): one home per two overcrowded homes, plus enough to bring vacancy to 5% for rent and 2% for sale. ' +
+          'The state forecast has about ' + needNum(-x) + ' fewer homes\u2019 worth of households in 20 years: a shrinking forecast, not spare homes. Full table in the State check.',
+          acs + ', DP04 and B25004; DOLA Housing Needs Assessment Guide, December 2024, pp. 42\u201346', DOLA_GUIDE,
+          { level: 'estimate', metric: 'Homes short today', from: 'Census crowding and vacancy counts, by DOLA\u2019s method' });
+      }
+      return mc(title, 'future_units_needed_20yr', needNum, (x != null && x < 0 ? DECLINE : usual) +
+        (cu && cu.total >= 1 ? ' Short today as well, by DOLA\u2019s method, and not in this figure: ' + num(Math.round(cu.total)) + ' homes (State check).' : ''));
+    };
     // The 20-year need as one bar (Gemini round 16, page 03; paul 11-06 "fix the gaps"). The solid parts are the
     // figure used, resident growth plus in-commuters who would move closer, as the live HNA adds them. Today's
     // shortfall and homes lost to age sit on the same scale, hatched, because the live model counts them apart;
@@ -872,7 +900,9 @@
       if (!Viz || g == null) return '';
       // A shrinking forecast has no parts to stack: say so in words, with the published figures.
       if (g <= 0) return '<div class="callout">The forecast has fewer households here in 20 years: resident growth needs ' + signed(g, num) + ' homes' +
-        (inc != null ? ', in-commuters add ' + num(inc) + ', for a net of ' + signed(g + inc, num) : '') + '. There is no added need to draw.</div>';
+        (inc != null ? ', in-commuters add ' + num(inc) + ', for a net of ' + signed(g + inc, num) : '') + '. There is no growth to draw. ' +
+        // A shrinking forecast does not ease today's shortage (3 Dec 2026): say how big it is, DOLA's way.
+        (function () { var cu = shortToday(); return cu && cu.total >= 1 ? 'Today\u2019s shortage still stands: about ' + num(Math.round(cu.total)) + ' homes by DOLA\u2019s method (crowding and vacancy), shown in the <a href="#/place/' + esc(geoid) + '/dola">State check</a>.' : 'A shrinking forecast does not mean spare homes: today\u2019s shortage is in the <a href="#/place/' + esc(geoid) + '/dola">State check</a>.'; })() + '</div>';
       var pm = extraFile(EXTRA.permits), pr = pm && (isCounty ? (pm.counties || {})[geoid] : (pm.places || {})[geoid]);
       var pvn = pr && pr.production_vs_need, pace = null;
       if (pvn && pvn.annual_need_10yr_dola > 0 && pvn.permits_avg_annual_5yr != null) {
@@ -2149,7 +2179,7 @@
         burdenGlance() +
         // Batch 2 (paul 15 Nov): the owner side, so the glance is not renters only.
         mc('Owners paying over 30% of income', 'pct_owner_burdened_30plus', function (x) { return pct(x); }) +
-        mc('Homes needed over 20 years, rented and owned', 'future_units_needed_20yr', needNum, smallRec() ? 'Fewer than 250 households: see the county' : needWhy('Resident growth plus in-commuters, from the State Demography Office forecast')) +
+        needCard('Homes needed over 20 years, rented and owned', 'Resident growth plus in-commuters, from the State Demography Office forecast') +
         '</div>' +
         '<div class="metrics">' +
         mc('HNA priority score (need and opportunity)', 'overall_need_score', function (x) { return Number(x).toFixed(1); }, 'From 0 to 100: 55% need, 45% opportunity, so not need alone') +
@@ -2720,7 +2750,7 @@
       return '<div class="metrics">' +
         Pl.card('Population today', num(pv('DP05_0001E')), null, acs, acsUrl('DP05'), here) +
         mc('Population in 20 years', 'population_projection_20yr', num) +
-        mc('Homes needed over 20 years', 'future_units_needed_20yr', needNum, smallRec() ? 'Fewer than 250 households: see the county' : needWhy(num(v('future_units_growth_20yr')) + ' for resident growth, ' + num(v('incommuter_need_units')) + ' for in-commuters')) +
+        needCard('Homes needed over 20 years', num(v('future_units_growth_20yr')) + ' for resident growth, ' + num(v('incommuter_need_units')) + ' for in-commuters') +
         mc('Change in the 65+ share', 'senior_share_growth_pp', function (x) { return signed(x, function (y) { return y.toFixed(1); }) + ' points'; }) +
         '</div>' + outlook() +
         '<h2>Population projection by scenario</h2>' + projectionRange() + homesByYear() + demandByIncome() +
@@ -2738,7 +2768,7 @@
       var T = global.LabTpl, link = '#/place/' + geoid + '/future';
       return '<div class="metrics">' +
         mc('Population in 20 years', 'population_projection_20yr', num) +
-        mc('Homes needed over 20 years', 'future_units_needed_20yr', needNum, smallRec() ? 'Fewer than 250 households: see the county' : needWhy('Rented and owned: resident growth plus in-commuters who would move closer')) +
+        needCard('Homes needed over 20 years', 'Rented and owned: resident growth plus in-commuters who would move closer') +
         '</div>' + outlook() +
         (T && T.summary ? T.summary({ from: 'Where it\u2019s heading', href: link, title: 'The rest of the 20-year forecast',
           more: 'Population by scenario, homes needed by year and by income, jobs and wages, commuting and economic trends, for ' + entry.label + '.' }) : '');
@@ -2863,9 +2893,12 @@
         return 'The median household earns ' + money(inc) + ' a year.' + (cr != null ? ' In-commuters hold ' + pct(cr, 0) + ' of the jobs here.' : '');
       },
       housing: function () {
-        var sf = v('pct_sf_detached'), vac = v('active_market_vacancy_rate_pct');
+        var sf = v('pct_sf_detached'), vac = v('active_market_vacancy_rate_pct'), vm = m('active_market_vacancy_rate_pct');
         if (sf == null) return null;
-        return pct(sf) + ' of homes are single-family detached.' + (vac != null ? ' ' + pct(vac) + ' are vacant and for rent or sale.' : '');
+        // A count no wider than its Census margin (238 towns publish 0) is given as the count and margin, with the
+        // county's rate, not as a bare rate (QA, 2026-12-03).
+        var weak = vm && vm.confidence === 'low' && vm.note;
+        return pct(sf) + ' of homes are single-family detached.' + (vac == null ? '' : weak ? ' Homes vacant and for rent or sale: ' + String(vm.note) : ' ' + pct(vac) + ' are vacant and for rent or sale.');
       },
       afford: function () {
         var b = place && place.bands[0], cb = v('pct_cost_burdened');
