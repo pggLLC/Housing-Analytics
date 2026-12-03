@@ -283,6 +283,20 @@ html { overflow-x: clip; }
 .page-place .place-tools .strength:has(.strength-about[open]) { flex-basis: 100%; }
 .hna-report-what > summary { cursor: pointer; color: var(--pine); min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; text-decoration: underline; }
 .hna-report-what > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+/* Place page folds (paul 3 Dec 2026, "fold the place page"): the other download formats, the records under What's
+   coming here and why the two burden rates differ each sit under one line. */
+.hna-dl-more, .cs-fold, .metric-why { margin: .25rem 0 .5rem; }
+.hna-dl-more > summary, .cs-fold > summary, .metric-why > summary { cursor: pointer; color: var(--pine); min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.hna-dl-more > summary:focus-visible, .cs-fold > summary:focus-visible, .metric-why > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.hna-dl-more[open] > .actions { margin-top: .5rem; }
+.cs-fold[open] > .cs-list { margin-top: .5rem; }
+.metric-why > summary { font-size: 13px; min-height: 44px; }
+.metric-why .metric-detail { margin: .25rem 0 .5rem; }
+/* On a phone Save to a project waits in Next at the foot of the place page, so the answer starts higher. The step bar
+   keeps its rail: it stays the same height on every step (qa/step-bar.test.js, the F6 layout-shift rule). */
+@media (max-width: 640px) {
+  .place-tools .place-save-top { display: none; }
+}
 .strength-why p { margin: 0 0 .5rem; max-width: 40rem; }
 .page-place .place-tools .strength:has(.strength-why[open]) { flex-basis: 100%; }
 .strength-strong { border-left-color: var(--good); }
@@ -354,7 +368,7 @@ html { overflow-x: clip; }
 .pm-zoomable.is-zoomed { touch-action: none; cursor: grab; }
 .pm-zoomable.is-panning { cursor: grabbing; }
 .pm-zoomable path, .pm-zoomable circle { vector-effect: non-scaling-stroke; }
-.pm-zoomable .is-tipped { stroke: var(--ink); stroke-width: 2; fill-opacity: 1; }
+.pm-zoomable .is-tipped, .mk-inset-svg .is-tipped { stroke: var(--ink); stroke-width: 2; fill-opacity: 1; }
 .pm-zoom { position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; }
 /* On a phone the buttons would cover the map's north-east corner, so they sit in a strip kept free above the map, and the
    legend follows the map directly. The strip is reserved before map-zoom.js adds the buttons, so the page does not shift. */

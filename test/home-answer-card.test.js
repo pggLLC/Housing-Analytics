@@ -168,8 +168,18 @@ for (const entry of [place, county]) {
   const facts = answerFacts(JSON.parse(fs.readFileSync(path.join(digestDir, entry.geoid + '.json'), 'utf8')));
   assert(facts.length >= 2, `fixture: ${entry.name} has facts to show`);
   const rows = [...card.matchAll(/<div><dt>([\s\S]*?)<\/dt><dd><b>([\s\S]*?)<\/b>([\s\S]*?)<\/dd><\/div>/g)].map((m) => ({ label: home.text(m[1]), value: home.text(m[2]), rest: home.text(m[3]) }));
-  assert.deepEqual(rows.map((r) => [r.label, r.value]), facts.map((f) => [f.label, f.value]), `${entry.name}: the card's facts are not the engine's facts, in its order`);
-  rows.forEach((r, i) => assert(r.rest.includes(facts[i].source), `${entry.name}: "${r.label}" is shown without its source (${facts[i].source})`));
+  // Since lab #440 (QA pass 3 Dec 2026) the renter square carries the share of renters paying 30% or more, with its
+  // label and source, so the list below it leaves that one fact out instead of saying it twice.
+  const square = (/<figure class="place-square">[\s\S]*?<\/figure>/.exec(card) || [])[0];
+  const burden = facts.find((f) => f.key === 'pct_cost_burdened');
+  if (square && burden) {
+    const sq = home.text(square);
+    assert(sq.includes(burden.label) && sq.includes(String(Math.round(parseFloat(burden.value)))) && sq.includes(burden.source),
+      `${entry.name}: the renter square must show "${burden.label}" (${burden.value}) with its source (${burden.source}); it shows "${sq}"`);
+  }
+  const listed = square ? facts.filter((f) => f.key !== 'pct_cost_burdened') : facts;
+  assert.deepEqual(rows.map((r) => [r.label, r.value]), listed.map((f) => [f.label, f.value]), `${entry.name}: the card's facts are not the engine's facts, in its order`);
+  rows.forEach((r, i) => assert(r.rest.includes(listed[i].source), `${entry.name}: "${r.label}" is shown without its source (${listed[i].source})`));
   // The full report is one link away, on the place the card is about; so is the Deal Calculator for this door.
   const next = home.links(card);
   assert(next.some((l) => l.href === 'places-hub.html#/place/' + entry.geoid), `${entry.name}: the card must link the place's full assessment`);

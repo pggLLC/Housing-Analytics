@@ -221,15 +221,28 @@
       (q.trim().length >= 2 && hits.length ? preview(params, hits[0]) : '');
   }
 
+  // Dates read as words on Home ("October 21, 2026"), not ISO (QA pass 3 Dec 2026, paul "Send all fixes"). A value that
+  // is not a plain YYYY-MM-DD day is shown as it is.
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function longDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    return m ? MONTHS[Number(m[2]) - 1] + ' ' + Number(m[3]) + ', ' + m[1] : String(iso || '');
+  }
+
+  // The renter square already shows the share paying 30% or more, with its source, so the list leaves that fact out.
+  function afterSquare(facts, square) {
+    return square ? facts.filter(function (f) { return f.key !== 'pct_cost_burdened'; }) : facts;
+  }
+
   // The answer is the picture (paul, 2 Dec 2026 "build these five ideas", idea 1): while a visitor types, the top match's own
   // figures show under the list before they tap, from the same digest and engine as the answer card. Two figures and the
   // town's renter square; the full card is one tap away.
   function preview(params, e) {
     var c = digestFor(e.geoid), HJS = global.HomeJurisdictionSearch;
-    var facts = c.data && HJS ? HJS.answerFacts(c.data) : [];
+    var facts = c.data && HJS ? HJS.answerFacts(c.data) : [], sq = placeSquare(facts);
     var body = c.error ? '' : !c.data ? '<p class="note">Loading ' + esc(e.label) + '’s figures…</p>'
       : !facts.length ? '<p class="note">The Census sample here is too small for a headline figure.</p>'
-      : placeSquare(facts) + '<dl class="hp-facts">' + facts.slice(0, 2).map(function (f) {
+      : sq + '<dl class="hp-facts">' + afterSquare(facts, sq).slice(0, sq ? 1 : 2).map(function (f) {
           return '<div><dt>' + esc(f.label) + '</dt><dd><b>' + esc(f.value) + '</b> <span class="metric-source">' + esc(f.source) + '</span></dd></div>';
         }).join('') + '</dl>';
     return '<div class="hh-preview" aria-live="polite"><p class="hp-name">' + esc(e.label) + '</p>' + body +
@@ -246,7 +259,8 @@
     var on = Math.round(v), cells = '';
     for (var i = 0; i < 100; i++) cells += '<rect x="' + (i % 10) * 7 + '" y="' + Math.floor(i / 10) * 7 + '" width="6" height="6" rx="1"' + (i < on ? ' class="on"' : '') + '/>';
     return '<figure class="place-square"><svg viewBox="0 0 69 69" width="69" height="69" role="img" aria-label="' + esc(on + ' of every 100 renter households pay 30% or more of income') + '">' + cells + '</svg>' +
-      '<figcaption><b>' + on + '</b> of every 100 renters pay 30% or more</figcaption></figure>';
+      '<figcaption><span class="ps-k">' + esc(f.label || 'Renters stretched by rent') + '</span> <b>' + on + ' of every 100</b> renter households pay 30% or more of their income on rent and utilities' +
+      (f.source ? ' <span class="metric-source">' + esc(f.source) + '</span>' : '') + '</figcaption></figure>';
   }
 
   // "Continue where you left off" (the old home page's resume strip): the place this browser last worked on,
@@ -326,12 +340,12 @@
     var e = Pl.entryFor(g), label = e ? e.label : g;
     if (global.LabHna && global.LabHna.setWorking) global.LabHna.setWorking(g, label);
     var c = digestFor(g), HJS = global.HomeJurisdictionSearch;
-    var facts = c.data && HJS ? HJS.answerFacts(c.data) : [];
+    var facts = c.data && HJS ? HJS.answerFacts(c.data) : [], sq = placeSquare(facts);
     var d = DOORS.filter(function (x) { return x[0] === params.get('door'); })[0];
     var body = c.error ? '<p class="note">This place’s figures did not load. This is a loading problem, not missing data. Its full page is still open below.</p>'
       : !c.data ? '<p role="status" class="note">Loading ' + esc(label) + '’s figures…</p>'
       : !facts.length ? '<p class="note">The Census sample here is too small for a headline figure. The full page shows what is known.</p>'
-      : placeSquare(facts) + '<dl class="ha-facts">' + facts.map(function (f) {
+      : sq + '<dl class="ha-facts">' + afterSquare(facts, sq).map(function (f) {
           return '<div><dt>' + esc(f.label) + '</dt><dd><b>' + esc(f.value) + '</b> ' + esc(f.note) + ' <span class="metric-source">' + esc(f.source) + '</span></dd></div>';
         }).join('') + '</dl>';
     return '<section class="home-answer" aria-labelledby="ha-h"><h2 id="ha-h">' + esc(label) + '</h2>' + body + duesFor(e, label) +
@@ -404,11 +418,11 @@
     x = { data: x.data.prop123 };
     var kind = isCounty ? 'county' : 'municipality', me = p123Name(label);
     var j = (x.data.jurisdictions || []).filter(function (r) { return r.kind === kind && p123Name(r.name) === me; })[0];
-    var src = '<a href="https://cdola.colorado.gov/commitment-filings">DOLA commitment filings</a>, read ' + esc(x.data.updated || '');
+    var src = '<a href="https://cdola.colorado.gov/commitment-filings">DOLA commitment filings</a>, read ' + esc(longDate(x.data.updated));
     var nx = j && j.next_cycle;
     var who = esc(label);
     var line = !j ? who + ' has no 2024–2026 commitment on DOLA’s list'
-      : nx ? who + ' filed its 2027–2029 commitment on ' + esc(nx.submitted) + (nx.status ? ' (' + esc(nx.status) + ')' : '') + (nx.unit_goal != null ? ', a goal of ' + num(nx.unit_goal) + ' homes' : '')
+      : nx ? who + ' filed its 2027–2029 commitment on ' + esc(longDate(nx.submitted)) + (nx.status ? ' (' + esc(nx.status) + ')' : '') + (nx.unit_goal != null ? ', a goal of ' + num(nx.unit_goal) + ' homes' : '')
       : who + ' is committed for 2024–2026 (' + esc(j.status) + '), with no 2027–2029 filing on DOLA’s list';
     return '<p class="ha-due"><strong>Prop 123:</strong> ' + line + '. ' + src + '.</p>';
   }
@@ -516,16 +530,16 @@
     var g = w && validPlace(w.geoid) ? w.geoid : '0862000', name = w && validPlace(w.geoid) ? w.label : 'Pueblo';
     var c = digestFor(g), HJS = global.HomeJurisdictionSearch;
     var f = c.data && HJS ? HJS.answerFacts(c.data).filter(function (x) { return x.key === 'pct_cost_burdened'; })[0] : null;
-    if (f) out.need = '<span class="hh-path-live">' + (w ? '' : '<span class="hl-k">Sample</span> ') + '<b>' + esc(name) + ': ' + esc(f.value) + '</b> of renters pay 30% or more <span class="hl-s">' + esc(f.source) + '</span></span>';
+    if (f) out.need = '<span class="hh-path-live">' + '<b>' + esc(name) + ': ' + esc(f.value) + '</b> of renters pay 30% or more <span class="hl-s">' + esc(f.source) + '</span></span>';
     var r = UI.load(ROUND), m = r.data && r.data.round && r.data.round.metadata;
-    if (m && m.press_release_total_developments > 0 && m.press_release_total_units > 0) out.deal = '<span class="hh-path-live"><b>' + esc(m.round) + ': ' + num(m.press_release_total_developments) + ' projects, ' + num(m.press_release_total_units) + ' homes</b> funded <span class="hl-s">CHFA, ' + esc(m.announcement_date) + '</span></span>';
+    if (m && m.press_release_total_developments > 0 && m.press_release_total_units > 0) out.deal = '<span class="hh-path-live"><b>' + esc(m.round) + ': ' + num(m.press_release_total_developments) + ' projects, ' + num(m.press_release_total_units) + ' homes</b> funded <span class="hl-s">CHFA, ' + esc(longDate(m.announcement_date)) + '</span></span>';
     var towns = Shell.inHub('places', function (e) { return e.role === 'generated-place'; }).length;
     // A count of what the site covers, not a housing figure.
-    if (towns) out.site = '<span class="hh-path-live" data-no-source="definition"><b>' + num(towns) + ' towns and CDPs</b> side by side, sorted your way <span class="hl-s">Census, HUD, CHFA</span></span>';
+    if (towns) out.site = '<span class="hh-path-live" data-no-source="definition"><b>' + num(towns) + ' towns and communities</b> side by side, sorted your way <span class="hl-s">Census, HUD, CHFA</span></span>';
     // The cards are links, so their sources sit in one line under them (a link cannot hold a link).
     var src = [];
     if (out.need) src.push('<a href="' + HSRC.b25070 + '">Census ACS 2020–2024, B25070</a> (renters paying 30% or more)');
-    if (out.deal && m.press_release_url) src.push('<a href="' + esc(m.press_release_url) + '">CHFA 2026 Round One awards, ' + esc(m.announcement_date) + '</a>');
+    if (out.deal && m.press_release_url) src.push('<a href="' + esc(m.press_release_url) + '">CHFA 2026 Round One awards, ' + esc(longDate(m.announcement_date)) + '</a>');
     out.src = src.length ? '<p class="metric-source hh-paths-src">Sources: ' + src.join(' · ') + '</p>' : '';
     return out;
   }
@@ -535,7 +549,7 @@
     var P = [
       ['need', 'See a place’s needs', 'Who lives there, what they earn, and how many homes are missing at each income.', '#/places', 'Start here: pick a town or county'],
       ['deal', 'Test whether a project works', 'Rents, costs, tax credits and debt for an affordable housing project, and whether there is a gap.', '#/projects', 'Open Build a deal'],
-      ['site', 'Find where to build', 'Every town and CDP on the facts that matter for a tax credit project, sorted your way with no score, and homes that could be kept affordable.', '#/opportunities', 'Open Opportunities']
+      ['site', 'Find where to build', 'Every town and community, including census-designated places (CDPs: communities with no town government), on the facts that matter for a tax credit project, sorted your way with no score, and homes that could be kept affordable.', '#/opportunities', 'Open Opportunities']
     ];
     var ICON = { need: 'need', deal: 'credit', site: 'place' }, live = pathResults();
     return '<section class="hh-paths" aria-label="Where to start"><ul>' + P.map(function (p) {
@@ -1059,5 +1073,5 @@
   Shell.views['share-card'] = shareCard;
   Shell.views.home = home;
   Shell.views.assistance = assistance;
-  global.LabHome = { placeSquare: placeSquare, dueList: dueList, plainDue: plainDue, duesFor: duesFor, LAW_DUE: LAW_DUE, home: home, firstMatch: firstMatch, homeHref: homeHref, QUICK: QUICK, DOORS: DOORS, assistance: assistance, notFound: notFound, privacy: privacy, search: search, searchRecords: searchRecords, rankSearch: rankSearch, COUNTY_FIPS: COUNTY_FIPS, sitemap: sitemap, shareCard: shareCard, TOOLS: TOOLS, RENT: RENT, STEPS: STEPS, SITEMAP: SITEMAP, homeFigures: homeFigures, HOME_FILES: HOME_FILES, stateSummary: stateSummary };
+  global.LabHome = { placeSquare: placeSquare, longDate: longDate, afterSquare: afterSquare, dueList: dueList, plainDue: plainDue, duesFor: duesFor, LAW_DUE: LAW_DUE, home: home, firstMatch: firstMatch, homeHref: homeHref, QUICK: QUICK, DOORS: DOORS, assistance: assistance, notFound: notFound, privacy: privacy, search: search, searchRecords: searchRecords, rankSearch: rankSearch, COUNTY_FIPS: COUNTY_FIPS, sitemap: sitemap, shareCard: shareCard, TOOLS: TOOLS, RENT: RENT, STEPS: STEPS, SITEMAP: SITEMAP, homeFigures: homeFigures, HOME_FILES: HOME_FILES, stateSummary: stateSummary };
 })(window);
