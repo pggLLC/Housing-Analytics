@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "da6b9809777c76d6f1bc468325b11c73c95d8a30",
+  "commit": "e2510f7fe008e7d0fd6854ecb8863c0790ba58b3",
   "dirty": false
  },
  "files": {
@@ -93,7 +93,7 @@
   "hub/map-base.js": "efd78d9d9aed663020e5cb0f5338be2527763793d47e30bd952f57c73597e7de",
   "hub/map-kit.js": "47a8f51eb8708a4c4c6571934daf99ebb1641db6d7ffbd475630e4eb142be007",
   "hub/map-zoom.js": "0c57a81e1b0a175012f1ce166f5c00d37268e893f0e764b01e63543569c1bc42",
-  "hub/market.js": "3e64c91ffa930ff10cacd6ee35262e536ca85bf9ae43fe1acca0618cbdb5fc75",
+  "hub/market.js": "7dc75dc504748b0a19bd7659cf79577edf94d28a93e54a0af19f889fb13be588",
   "hub/middle-income.css": "d6ee8edc88955d68fc798e4ed247954c3d0900fd11bf62fba990ad09855ed22e",
   "hub/middle-income.js": "5301fa977060cca905ef65201fcdf54cc58f3f831580abcd49f5b3088835bb29",
   "hub/nav.js": "03697306bf63761c35cd541f66655ba369190acde801b314949148eb293c458b",
@@ -127,7 +127,7 @@
   "hub/start-numbers.js": "25ff4c93d940453dfbff5fbef207db487718d8dcb37c11cab1a447abeb9b67a3",
   "hub/step-bar.js": "5afb94134aa3b630bcc4dc1d8a1944a55165caedff4f16da79cc394c8f570c12",
   "hub/strength.js": "a3785e656a3cdbcdc0ec83ab77252a76657be6f1e686e7002f852d921590e6a9",
-  "hub/templates.css": "3e534600275cd420f87b1270cf119a4f7d7a15ad929e3c95b6e1be8733f495a4",
+  "hub/templates.css": "837ae6d8d53973ad72892539d9859e998d721b0897c0ee5704b24e421be4ddd6",
   "hub/templates.js": "5e43af664397a27f924b4c9ce8177b7e539f15f3a2ed8e4e9dc4c1b97f56dbb1",
   "hub/terms.js": "e9ce9e5686a7b1b795a944829145fa369f9555eebb5ada97407ccc0398b1e375",
   "hub/text-fit.css": "2f9a594ab90789848a6c65c024c9490b05d731b17cf57a31bc57a2a02a67455a",

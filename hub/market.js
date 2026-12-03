@@ -21,7 +21,9 @@
     demand: 'data/market/chfa_renter_demand_co.json',
     // The live Market Analysis passes these to the capture engine too (js/market-analysis.js _chfaQualifiedRenters):
     // the ACS renter count each tract is scaled to, and B25009 renter households by size (QA 11-09).
-    acs: 'data/market/acs_tract_metrics_co.json', sizes: 'data/market/acs_tract_renter_household_size_co.json'
+    acs: 'data/market/acs_tract_metrics_co.json', sizes: 'data/market/acs_tract_renter_household_size_co.json',
+    // The public site's homebuyer program watchlist, for the first-time buyer help beside the buyer count (paul, 3 Dec 2026).
+    help: 'data/policy/homeownership-programs.json'
   };
   // The engine options the live page uses, built once per load.
   var engineOpts = null;
@@ -309,7 +311,31 @@
         rows.map(function (x) { return '<tr><td>' + esc(x.band.replace(' AMI', '')) + '</td><td class="num">' + esc(x.n == null ? '—' : num(x.n)) + '</td><td class="num">' + esc(x.pay == null ? '—' : '$' + num(x.pay)) + '</td><td>' + (x.pay != null && x.pay >= price ? 'Yes' : 'No') + '</td></tr>'; }).join('') + '</tbody></table>' +
       '<p class="note"><strong>Assumed.</strong> Each household is counted at the bottom of its band. What a band can pay comes from the site’s ownership engine for a four-person household: HUD’s area median income, a 30-year loan, 10% down, 30% of income for the payment, taxes, insurance and mortgage insurance' +
         (rate ? ', at ' + (rate.rateAnnual * 100).toFixed(2) + '% (' + esc(rate.source) + ')' : '') + '. Renter counts are Census ACS 2020–2024. No sales pace or capture: the member for-sale study adds those.</p>' +
-      '<p class="metric-source">' + Pl.srcLine([['Census ACS 2020–2024', Pl.SRC.acsGap], ['HUD FY2026 income limits', LINKS.il]]) + '</p>';
+      '<p class="metric-source">' + Pl.srcLine([['Census ACS 2020–2024', Pl.SRC.acsGap], ['HUD FY2026 income limits', LINKS.il]]) + '</p>' +
+      ownersPart() + helpPart(s);
+  }
+  // Who is and isn't in the count (paul, 3 Dec 2026: "if there is any assumed current ownership how that plays into the
+  // homes someone can afford"). Renters own no home, so the count assumes savings, not equity; owners are left out.
+  function ownersPart() {
+    return '<h3>Renters, not current owners</h3>' +
+      '<p>The count assumes each renter household buys its first home with no home to sell: the 10% down comes from savings, and the price is set by what its income can carry. Households that already own are left out. An owner who sells brings that home’s equity as a bigger down payment, so can pay more than its income alone allows. Owners moving up are a separate market from first-time buyers, which is what this count measures.</p>';
+  }
+  // First-time buyer help from the program watchlist: CHFA's statewide down payment programs with a stated amount, and
+  // the local providers whose area names this county (or that work statewide). Down payment help mostly stands in for
+  // the savings the count assumes; it adds to the price only by its own amount, so the count does not include it.
+  function helpPart(s) {
+    var w = s.x && s.x.help;
+    if (!w || !w.programs) return '';
+    var dpa = w.programs.filter(function (p) { return p.status === 'active' && p.level === 'colorado' && /^(grant|dpa-loan)$/.test(p.kind) && p.benefit_amount; });
+    var cty = String(s.countyName || '').replace(/ County$/, '');
+    var local = (w.local_help || []).filter(function (h) { return (cty && new RegExp('\\b' + cty.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(h.area || '')) || /^Statewide$/.test(h.area || ''); });
+    return '<h3>Help for first-time buyers</h3>' +
+      '<p>Down payment help mostly replaces the savings this count assumes, so a renter household with little saved can still reach the price shown. It raises the price a household can pay only by the help’s own amount, so the count above does not include it. Most programs set their own income limits and need a participating lender and a homebuyer class.</p>' +
+      (dpa.length ? '<ul class="fs-help">' + dpa.map(function (p) {
+        return '<li><a href="' + esc(p.source_url) + '">' + esc(p.name) + '</a>: ' + esc(p.what_its_worth) + ' <span class="note">Checked ' + esc(p.last_verified) + '.</span></li>';
+      }).join('') + '</ul>' : '') +
+      (local.length ? '<p>Local help for ' + esc(s.countyName) + ': ' + local.map(function (h) { return '<a href="' + esc(h.url) + '">' + esc(h.name) + '</a>' + (h.phone ? ' (' + esc(h.phone) + ')' : ''); }).join('; ') + '.</p>' : '') +
+      '<p class="note">Every program, with who it is for and how to start: <a href="#/assistance">Housing help</a>. From COHO’s homebuyer program watchlist, checked ' + esc(w.meta && w.meta.last_verified || '') + '.</p>';
   }
   document.addEventListener('change', function (ev) {
     var form = ev.target.form;

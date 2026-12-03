@@ -1988,3 +1988,5 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 .dola-kit-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .dola-kit-msg:empty { display: none; }
 .dola-kit-msg { margin: 0; color: var(--rust); }
+.fs-help { margin: 0.25rem 0 0.75rem; padding-left: 1.2rem; }
+.fs-help li { margin: 0.3rem 0; }
