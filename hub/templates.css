@@ -1051,6 +1051,7 @@ th[aria-sort="descending"] > button.th-sort::after { content: "\2193"; color: va
 .fs-buy-form { display: grid; gap: .3rem; max-width: 16rem; margin: 0 0 .75rem; }
 .fs-buy-form label { font-weight: 600; }
 .fs-buy-form input { font-size: 16px; min-height: 44px; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); }
+.fs-buy-of { font-size: 1rem; font-weight: 400; color: var(--muted, #555); }
 .fs-buy-n { margin: .25rem 0 0; }
 .fs-buy-table { width: 100%; margin: .5rem 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .fs-buy-table th, .fs-buy-table td { padding: .35rem .5rem; border-bottom: 1px solid var(--line); text-align: left; }

@@ -297,10 +297,13 @@
     var can = rows.filter(function (x) { return x.n != null && x.pay != null && x.pay >= price; });
     var total = can.reduce(function (t, x) { return t + x.n; }, 0);
     var rate = OF.MORTGAGE_RATE || null;
+    // Count and denominator together: every renter household here, from the same record (Codex P1, HA #3168).
+    var all = +rec.renter_households_total;
     return '<h2 id="fs-buyers">How many local households could buy</h2>' +
       '<form class="lv-form fs-buy-form" data-fs-buy="' + esc(s.entry.geoid || '') + '" onsubmit="return false"><label for="fs-price">Home price to test</label>' +
       '<input id="fs-price" name="p" type="number" inputmode="numeric" min="50000" max="2000000" step="5000" value="' + esc(Math.round(price)) + '"></form>' +
-      '<p class="metric-value fs-buy-n">' + esc(num(total)) + '</p><p>renter households in ' + esc(s.name) + ' could pay $' + esc(num(price)) + ' or more' +
+      '<p class="metric-value fs-buy-n">' + esc(num(total)) + (all > 0 ? ' <span class="fs-buy-of">of ' + esc(num(all)) + '</span>' : '') + '</p><p>renter households in ' + esc(s.name) + ' could pay $' + esc(num(price)) + ' or more' +
+        (all > 0 ? ' (' + esc(Math.round(total / all * 100)) + '% of all renter households here)' : '') +
         (can.length ? ', all at ' + esc(can[0].band.split('–')[0]) + '% AMI and up' : '') + '. Households above 100% AMI are not counted, so this is a floor.</p>' +
       '<table class="data-table fs-buy-table"><caption>Renter households by income band (% AMI), and the least each band can pay</caption><thead><tr><th scope="col">Band</th><th scope="col" class="num">Renters</th><th scope="col" class="num">Can pay</th><th scope="col">Reaches it</th></tr></thead><tbody>' +
         rows.map(function (x) { return '<tr><td>' + esc(x.band.replace(' AMI', '')) + '</td><td class="num">' + esc(x.n == null ? '—' : num(x.n)) + '</td><td class="num">' + esc(x.pay == null ? '—' : '$' + num(x.pay)) + '</td><td>' + (x.pay != null && x.pay >= price ? 'Yes' : 'No') + '</td></tr>'; }).join('') + '</tbody></table>' +
