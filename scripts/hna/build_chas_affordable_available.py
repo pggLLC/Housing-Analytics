@@ -59,6 +59,7 @@ units; the checks allow ROUNDING_TOLERANCE.
 import argparse
 import csv
 import json
+import math
 import os
 import sys
 from datetime import datetime, timezone
@@ -111,22 +112,32 @@ def extract(national_dir):
 
 
 def read(name, prefix):
+    """GEOID -> (name, estimates, margins): each cell's estimate and HUD's published 90% margin of error."""
     out = {}
     with open(os.path.join(SOURCE_DIR, name), newline='', encoding='utf-8') as fh:
         for r in csv.DictReader(fh):
-            est = {}
+            est, moe = {}, {}
             for k, v in r.items():
                 if k.startswith(prefix + '_est'):
                     est[int(k[len(prefix) + 4:])] = int(float(v))
-            out[r['geoid'].split('US', 1)[1]] = (r['name'], est)
+                elif k.startswith(prefix + '_moe'):
+                    moe[int(k[len(prefix) + 4:])] = float(v)
+            out[r['geoid'].split('US', 1)[1]] = (r['name'], est, moe)
     return out
+
+
+def rss(margins):
+    """The Census Bureau's approximation for the 90% margin of a sum or difference of estimates: the square root of
+    the sum of the squared margins (ACS General Handbook, ch. 8). HUD publishes no margin for the shortfall, so this
+    is an approximation, rounded to a whole home."""
+    return round(math.sqrt(sum(m * m for m in margins)))
 
 
 def near(a, b):
     return abs(a - b) <= ROUNDING_TOLERANCE
 
 
-def compute(geoid, t15, t14, t7):
+def compute(geoid, t15, t14, t7, m15, m14):
     if not near(t15[2] + t15[3], t15[1]) or not near(sum(t15[b] for b in RENT_BLOCKS), t15[3]):
         raise ValueError(f'{geoid}: Table 15C rent blocks do not add up; layout changed?')
     for b in RENT_BLOCKS:
@@ -144,13 +155,20 @@ def compute(geoid, t15, t14, t7):
     occupied = [[t15[b + o] for o in INCOME_OFFSETS] for b in RENT_BLOCKS]  # [rent][income]
     vacant = [t14[b] for b in VACANT_RENT]
     tiers = {}
-    worst = 0
+    worst, worst_moe = 0, None
     for tier, k in TIERS:
         hh = sum(households[:k])
         rented = sum(occupied[r][i] for r in range(k) for i in range(k))
         vac = sum(vacant[:k])
         aa = rented + vac
-        worst = max(worst, hh - aa)
+        # The margin of households_minus_available, worked from the cells that make it up without sharing
+        # households: renters in the group living in homes priced above the tier, homes Table 15C does not split
+        # by rent (all of them, so the margin errs wide), less vacant homes at the tier. Households minus homes
+        # taken straight would count the group's households in affordable homes on both sides.
+        moe = rss([m15[RENT_BLOCKS[r] + INCOME_OFFSETS[i]] for r in range(k, len(RENT_BLOCKS)) for i in range(k)]
+                  + [m15[2]] + [m14[VACANT_RENT[r]] for r in range(k)])
+        if hh - aa > worst:
+            worst, worst_moe = hh - aa, moe
         tiers[tier] = {
             'renter_households': hh,
             'affordable_available_homes': aa,
@@ -161,6 +179,10 @@ def compute(geoid, t15, t14, t7):
             'homes_short_nested': worst,
             # None, never 0, when there is nobody in the group to divide by.
             'homes_per_100_households': round(100 * aa / hh, 1) if hh > 0 else None,
+            # Approximate 90% margins (see rss): of households_minus_available at this tier, and of the tier that
+            # sets homes_short_nested (this tier's own when no tier inside it is short by more).
+            'homes_short_moe_90': moe,
+            'homes_short_nested_moe_90': worst_moe if worst_moe is not None else moe,
         }
     homes_by_rent = {
         RENT_KEYS[r]: {
@@ -182,15 +204,20 @@ def total(records):
     out = {'renter_homes_not_split_by_rent': sum(r['renter_homes_not_split_by_rent'] for r in records),
            'vacant_for_rent_not_split_by_rent': sum(r['vacant_for_rent_not_split_by_rent'] for r in records),
            'tiers': {}}
-    worst = 0
+    worst, worst_moe = 0, None
     for tier, _ in TIERS:
         t = {k: sum(r['tiers'][tier][k] for r in records) for k in keys}
         t['households_minus_available'] = t['renter_households'] - t['affordable_available_homes']
-        worst = max(worst, t['households_minus_available'])
+        # Counties are separate samples, so their margins combine the same way.
+        moe = rss([r['tiers'][tier]['homes_short_moe_90'] for r in records])
+        if t['households_minus_available'] > worst:
+            worst, worst_moe = t['households_minus_available'], moe
         t['homes_short'] = max(0, t['households_minus_available'])
         t['homes_short_nested'] = worst
         t['homes_per_100_households'] = (round(100 * t['affordable_available_homes'] / t['renter_households'], 1)
                                          if t['renter_households'] > 0 else None)
+        t['homes_short_moe_90'] = moe
+        t['homes_short_nested_moe_90'] = worst_moe if worst_moe is not None else moe
         out['tiers'][tier] = t
     out['homes_by_rent'] = {
         rk: {
@@ -231,7 +258,7 @@ def build():
             key = place_key(g) if level == 'place' else g
             if key != g:
                 rec['chas_geoid'] = g
-            rec.update(compute(g, t15[g][1], t14[g][1], t7[g][1]))
+            rec.update(compute(g, t15[g][1], t14[g][1], t7[g][1], t15[g][2], t14[g][2]))
             if key in recs:
                 sys.exit(f'{level}: two CHAS rows map to {key}')
             recs[key] = rec
@@ -263,6 +290,14 @@ def build():
                        'homes_by_rent = renter-occupied homes in each rent tier (rent affordable at <=30%, 30-50%, '
                        '50-80% or over 80% HAMFI) by the income of the household renting them, and vacant-for-rent '
                        'homes in that tier; each tier and income group alone, not cumulative (Tables 15C and 14B).'),
+            'margins': ('homes_short_moe_90 = an approximate 90% margin of error of households_minus_available at the tier, '
+                        'from HUD\'s published cell margins combined by the Census Bureau\'s formula for sums (square root '
+                        'of the sum of squared margins; ACS General Handbook, ch. 8). It is worked from the cells that make '
+                        'the shortfall up without sharing households: renter households in the group living in homes priced '
+                        'above the tier, all homes not split by rent (so it errs wide), and vacant-for-rent homes at the '
+                        'tier. homes_short_nested_moe_90 = the same margin for the tier that sets homes_short_nested. '
+                        'Statewide margins combine the 64 counties\' margins. HUD publishes no margin for the shortfall '
+                        'itself.'),
             'county_count': len(groups['county']),
             'place_count': len(groups['place']),
         },

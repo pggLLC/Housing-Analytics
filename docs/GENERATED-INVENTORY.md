@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-03T19:23:36.368Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-03T22:25:42.574Z. Do not edit by hand.
 
 ---
 
@@ -71,7 +71,7 @@
 | `market-analysis.html` | Market Analysis | COHO Analytics | 159.9 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 8.8 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 102.2 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 102.8 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 7.7 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -101,7 +101,7 @@
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 995.5 KB | ✅ | — |
+| `data/_manifest.json` | 995.4 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -341,7 +341,7 @@
 | `data/hna/assessor-sales.json` | 99.1 KB | ✅ | — |
 | `data/hna/benchmarks.json` | 9.1 KB | ✅ | — |
 | `data/hna/chas_affordability_gap.json` | 162.7 KB | ✅ | — |
-| `data/hna/chas_affordable_available.json` | 1.09 MB | ✅ | — |
+| `data/hna/chas_affordable_available.json` | 1.21 MB | ✅ | — |
 | `data/hna/combined-regions.json` | 1.4 KB | ✅ | — |
 | `data/hna/cross-county-places.json` | 9.7 KB | ✅ | — |
 | `data/hna/derived/geo-derived.json` | 6.2 KB | ✅ | — |
@@ -2132,7 +2132,7 @@
 | `test/census-acs-state-tenure-field.test.js` | 1.2 KB |
 | `test/census-dashboard-scope.test.js` | 2.3 KB |
 | `test/chart-id-coherence.test.js` | 4.5 KB |
-| `test/chas-affordable-available.test.js` | 7.3 KB |
+| `test/chas-affordable-available.test.js` | 9.0 KB |
 | `test/chas-tier-shares.test.js` | 6.9 KB |
 | `test/chfa-award-coverage.test.mjs` | 5.0 KB |
 | `test/chfa-cost-basis-limits.test.js` | 5.7 KB |
@@ -2597,7 +2597,7 @@
 | `test/place-lehd-apportionment.test.js` | 4.8 KB |
 | `test/place-pages.test.js` | 7.6 KB |
 | `test/place-profile-format.test.mjs` | 7.0 KB |
-| `test/places-hub-port.test.js` | 9.3 KB |
+| `test/places-hub-port.test.js` | 9.5 KB |
 | `test/planned-sources-are-not-unknown.test.js` | 8.1 KB |
 | `test/pma-affordable-supply-label.test.js` | 3.0 KB |
 | `test/pma-affordable-supply-units.test.js` | 9.1 KB |
@@ -2676,7 +2676,7 @@
 | `test/ranking-scenarios.test.js` | 3.1 KB |
 | `test/rebuild-derived-chain.test.mjs` | 8.9 KB |
 | `test/recommendation-burden-vintages.test.js` | 2.0 KB |
-| `test/recommendation-leads-with-the-conclusion.test.mjs` | 32.9 KB |
+| `test/recommendation-leads-with-the-conclusion.test.mjs` | 35.2 KB |
 | `test/recommendation-transit-zone.test.mjs` | 13.6 KB |
 | `test/redfin-place-market-tracker.test.js` | 4.8 KB |
 | `test/region-membership.test.js` | 4.0 KB |
