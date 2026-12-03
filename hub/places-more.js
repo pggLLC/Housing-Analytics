@@ -1037,13 +1037,18 @@
     // 1. The need: the same homes-short figures the town's Overview shows (never-falls rule), from its own files.
     var need = '';
     if (c && c.digest) {
-      var sh = H.shownShortfall(c.digest, geoid), cen = sh.census || {};
-      // A band whose count equals the band below it adds nothing new, so it is left out (the counts are cumulative).
+      var sh = H.shownShortfall(c.digest, geoid), useHud = !!sh.hud, cen = (useHud ? sh.hud : sh.census) || {};
+      // The Overview leads with HUD's affordable-and-available count where HUD publishes one, so the plan does
+      // too; the Census price-only count is the fallback and says so. A band whose count equals the band below
+      // it adds nothing new, so it is left out (the counts are cumulative).
       var last = null, bands = [['30', 'at or below 30% of area median income'], ['50', 'at or below 50%'], ['80', 'at or below 80%']].filter(function (b) {
         var v = cen[b[0]]; if (v == null || v === last) return false; last = v; return true;
       });
-      need = bands.length ? '<ul class="plan-facts">' + bands.map(function (b) { return '<li><strong>' + esc(num(cen[b[0]])) + '</strong> renter households ' + esc(b[1]) + ' have no home priced for them here.</li>'; }).join('') + '</ul>' +
-        '<p class="note">Census figures as the ' + link('#/place/' + geoid, short + ' Overview') + ' shows them: renter households minus homes they can afford, counting every lower band too. ' + '</p>' : '';
+      var verb = useHud ? ' have no home both priced for them and not rented by a higher-income household.' : ' have no home priced for them here.';
+      need = bands.length ? '<ul class="plan-facts">' + bands.map(function (b) { return '<li><strong>' + esc(num(cen[b[0]])) + '</strong> renter households ' + esc(b[1]) + esc(verb) + '</li>'; }).join('') + '</ul>' +
+        '<p class="note">' + (useHud
+          ? 'HUD CHAS affordable and available, the headline the ' + link('#/place/' + geoid, short + ' Overview') + ' leads with: renter households minus homes they can afford that are not rented by someone with a higher income, counting every lower band too. The Overview also shows a Census count of homes priced for each band, whoever rents them, which can read differently.'
+          : 'Census figures as the ' + link('#/place/' + geoid, short + ' Overview') + ' shows them (HUD publishes no affordable-and-available count here): renter households minus homes priced for them, whoever rents them, counting every lower band too.') + '</p>' : '';
     } else if (c && c.error) need = '<p class="callout">' + esc(c.error) + '</p>';
     else need = '<p role="status" class="note">Loading this place’s figures…</p>';
     var hna = (sig.hna || [])[0];
@@ -1053,9 +1058,9 @@
     // 2. What the state asks, and by when.
     var p = (sig.prop123 || [])[0];
     var p123 = p ? 'Prop 123: <strong>' + esc(p.status || 'on file') + '</strong>' + (p.filing_date ? ', first filed ' + esc(p.filing_date) : '') + (p.proposed_units ? ' (' + esc(num(p.proposed_units)) + ' homes for 2024–26)' : '') + '. ' +
-      (p.cycle2_submitted ? '2027–29 commitment filed ' + esc(p.cycle2_submitted) + (p.cycle2_unit_goal ? ', goal ' + esc(num(p.cycle2_unit_goal)) + ' homes' : '') + '.' : '<strong>No 2027–29 commitment on DOLA’s list yet.</strong> DOLA still takes late filings: a two-year commitment (6%) by 1 November 2027, or a one-year commitment (3%) by 1 November 2028.') +
+      (p.cycle2_submitted ? '2027–29 commitment filed ' + esc(p.cycle2_submitted) + (p.cycle2_unit_goal ? ', goal ' + esc(num(p.cycle2_unit_goal)) + ' homes' : '') + '.' : '<strong>No 2027–29 commitment on DOLA’s list yet.</strong> DOLA still takes late filings: a two-year commitment by 1 November 2027, or a one-year commitment by 1 November 2028. The goal is average yearly permits over the past three years × years committed × 10%, 15% or 20% by county job growth, at least one home a year (HB26-1313).') +
       (p.fast_track ? ' Fast-track review adopted' + (p.fast_track_adopted ? ' ' + esc(p.fast_track_adopted) : '') + '.' : '')
-      : 'Prop 123: <strong>no commitment on DOLA’s list for ' + esc(short) + '.</strong> A local government can still file: a two-year commitment (6%) by 1 November 2027, or a one-year commitment (3%) by 1 November 2028.';
+      : 'Prop 123: <strong>no commitment on DOLA’s list for ' + esc(short) + '.</strong> A local government can still join part-way: a two-year commitment by 1 November 2027, or a one-year commitment by 1 November 2028. The goal is average yearly permits over the past three years × years committed × 10%, 15% or 20% by county job growth, at least one home a year (HB26-1313).';
     var asks = '<ul class="plan-facts"><li>SB24-174: local governments the law covers complete a housing needs assessment by <strong>31 December 2026</strong> and a housing action plan by <strong>1 January 2028</strong>. ' + out(DOLA_PLANS, 'DOLA housing plans') + '</li>' +
       '<li>' + p123 + ' ' + out(DOLA_FILINGS, 'DOLA filings') + ' · ' + out(DOLA_P123, 'Deadlines') + '</li></ul>';
 
