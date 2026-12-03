@@ -236,8 +236,14 @@ for (const rec of [amiGapData.statewide, ...amiGapData.counties]) {
   // opening under it says who the site works for; the full audience statement is under "who it is for". Both
   // are held: the opening names people who work on housing before anything else, and the audience statement
   // names each persona field before it welcomes learners.
-  const opening = home.text((/<p class="lede">([\s\S]*?)<\/p>/.exec(index) || [])[1] || '');
-  assert(/people working on it|people who work on/i.test(opening), 'the opening says the site is for the people working on housing');
+  // 3 Dec 2026 (paul, "build the Home purpose line", lab #451): the opening now says what the site does, in two steps,
+  // and the "Who it's for" list right under the search names who it works for. The people working on housing (town
+  // and county staff, developers and lenders, housing authorities and nonprofits) come before the public's row.
+  const opening = home.text((/<ol class="hh-steps">([\s\S]*?)<\/ol>/.exec(index) || [])[1] || '') + ' ' + home.text((/<p class="lede">([\s\S]*?)<\/p>/.exec(index) || [])[1] || '');
+  assert(/Where things stand/.test(opening) && /What it will take/.test(opening), 'the opening says what the site does');
+  const who = home.text((/<div class="home-doors[^"]*">([\s\S]*?)<\/details>/.exec(index) || [])[1] || '');
+  assert(/^Who it’s for\s*Town and county staff/.test(who.trim()) && who.indexOf('Developers and lenders') < who.indexOf('Looking for a home?') && who.indexOf('Housing authorities and nonprofits') < who.indexOf('Looking for a home?'),
+    'Who it\'s for names the people working on housing before the public: ' + who.slice(0, 160));
   assert(!/anyone can read/i.test(opening), 'the opening does not lead with a general-public audience');
   const sentences = text.split(/(?<=[.!?:])\s+/);
   const at = sentences.findIndex((x) => /learning the field|new to (the field|housing)|student/i.test(x));

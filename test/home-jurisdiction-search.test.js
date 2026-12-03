@@ -153,7 +153,10 @@ assert(indexHtml.includes('src="js/home-jurisdiction-search.js"'), 'index.html m
   // Home then draws what the link was shared for.
   const drawn = homeHelper.renderHomeSync(shared.hash.replace(/^#\/\??/, ''));
   assert(/class="ha-facts"/.test(drawn) && homeHelper.text(drawn).includes('Aspen'), 'the carried link draws no answer card for Aspen');
-  assert(homeHelper.text(drawn).includes(DOORS.build), 'the carried link does not show the role it was shared with');
+  // Since 3 Dec 2026 (lab #451) the role shows as its "Who it's for" row, marked current, with that role's next steps
+  // under the list; the row's words are the list's ("Developers and lenders"), not DOORS' chip text.
+  assert(DOORS.build && /<a class="hw-row"[^>]*aria-current="true">(?:(?!<\/a>)[\s\S])*Developers and lenders/.test(drawn) && homeHelper.text(drawn).includes('Next steps for you') && homeHelper.text(drawn).includes('Test a project: Deal Calculator'),
+    'the carried link does not show the role it was shared with');
   // Other settings in the address stay where they were, and a link that names its own view is left alone.
   assert.equal(open('?utm_source=x&town=' + aspen.geoid, '').search, '?utm_source=x', 'another setting in the address was dropped');
   assert.equal(open('', '').hash, '#/', 'a plain visit must open Home');

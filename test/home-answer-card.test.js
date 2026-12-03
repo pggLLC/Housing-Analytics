@@ -146,13 +146,20 @@ const home = require('./helpers/render-home');
 const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 assert(index.includes('src="js/home-jurisdiction-search.js"'), 'index.html must load js/home-jurisdiction-search.js: the card\'s facts come from it');
 const blank = home.renderHomeSync();
-const doorsShown = home.links((/<div class="home-doors">[\s\S]*?<\/ul>/.exec(blank) || [''])[0])
-  .map((l) => [(/[?&]door=([a-z]+)/.exec(l.raw) || [])[1], l.text]).filter((d) => d[0]);
-assert.deepEqual(doorsShown, Object.entries(DOORS), 'the doors Home offers must match DOORS in js/home-jurisdiction-search.js');
+// 3 Dec 2026 (paul, "build the Home purpose line", lab #451): the role chips became a stacked "Who it's for" list, each
+// row naming who and what they get ("Developers and lenders: Test a project, find where it fits"), so a row's words
+// are no longer DOORS' chip text. Every role DOORS knows is still offered: five as ?door= rows (funders and
+// researchers under More roles), and "I need a place to live" as the Looking for a home row, which opens Housing help.
+const doorsBlock = (/<div class="home-doors[^"]*">[\s\S]*?<\/details>/.exec(blank) || [''])[0];
+const doorsShown = home.links(doorsBlock).map((l) => (/[?&]door=([a-z]+)/.exec(l.raw) || [])[1]).filter(Boolean);
+assert.deepEqual(doorsShown, Object.keys(DOORS).filter((k) => k !== 'rent'), 'the roles Home offers must match DOORS in js/home-jurisdiction-search.js');
+assert(/class="hh-help"><a href="#\/assistance"/.test(doorsBlock), 'the "I need a place to live" role must open Housing help from Who it\'s for');
 // On the first phone screen: only the headline and a short opening come before the search. (The old page failed
 // this on 14 Oct 2026 with a long paragraph first; the rebuilt one is measured at 390px in the port's persona pass.)
+// The limit rose from 420 to 500 on 3 Dec 2026: paul approved the two-step purpose line above the search ("build the
+// Home purpose line", lab #451), after the first person he showed the site to asked what it was for.
 const before = home.text(blank.slice(0, blank.indexOf('id="home-place"')));
-assert(blank.indexOf('id="home-place"') > 0 && before.length < 420,
+assert(blank.indexOf('id="home-place"') > 0 && before.length < 500,
   `the town search must come before everything but the headline and a short opening (${before.length} characters come first)`);
 // Since 15 Nov 2026 Home draws no map (paul: the county maps live on Places and need); if one comes back, the
 // search still comes first.
