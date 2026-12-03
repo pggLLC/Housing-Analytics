@@ -781,4 +781,36 @@ test('2026 estimate fields match estimate-2026.json and leave HUD fields alone',
   assert.ok(checked > 500, `only ${checked} digests carry a 2026 estimate`);
 });
 
+// Homes vacant and for rent or sale (ACS B25004): a town's count is small and its margin wide, and 238 places publish
+// 0, which ACS gives as "0 ± 19" (QA, 3 Dec 2026). Where the combined margin is as wide as the count the figure is low
+// confidence, and its note gives the margin and, for a town, the county's rate; the rate itself is left as published.
+test('active-market vacancy: a count no wider than its margin is low confidence, with the margin and county beside it', () => {
+  const status = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/vacancy-status.json'), 'utf8')).geographies;
+  const ranking = JSON.parse(fs.readFileSync(RANKING_PATH, 'utf8')).rankings;
+  const countyRate = Object.fromEntries(ranking.filter((e) => e.type === 'county').map((e) => [e.geoid, e.metrics.active_market_vacancy_rate_pct]));
+  let weak = 0, zero = 0, firm = 0;
+  for (const entry of ranking) {
+    const metric = JSON.parse(fs.readFileSync(path.join(DIGEST_DIR, `${entry.geoid}.json`), 'utf8')).metrics.active_market_vacancy_rate_pct;
+    const rec = status[entry.geoid];
+    if (!metric || metric.value === null || !rec) continue;
+    assert.strictEqual(metric.value, entry.metrics.active_market_vacancy_rate_pct, `${entry.geoid}: the rate is published as the ranking index has it`);
+    const moe = Math.round(Math.hypot(rec.moe.for_rent, rec.moe.for_sale_only));
+    assert.strictEqual(metric.count, rec.active_market_vacant, `${entry.geoid}: count`);
+    assert.strictEqual(metric.count_moe, moe, `${entry.geoid}: combined margin`);
+    if (moe >= rec.active_market_vacant && moe > 0) {
+      weak += 1;
+      if (metric.value === 0) zero += 1;
+      assert.strictEqual(metric.confidence, 'low', `${entry.geoid}: ${rec.active_market_vacant} ± ${moe} is not high confidence`);
+      assert.ok(metric.note && metric.note.includes('±' + moe.toLocaleString('en-US')), `${entry.geoid}: the note gives the margin: ${metric.note}`);
+      const c = entry.type !== 'county' ? countyRate[entry.containingCounty] : null;
+      if (c != null) assert.ok(metric.note.includes(c.toFixed(1) + '%'), `${entry.geoid}: the note gives the county's ${c.toFixed(1)}%: ${metric.note}`);
+      if (entry.type === 'county') assert.ok(!/%/.test(metric.note), `${entry.geoid}: a county's note names no other county rate`);
+    } else {
+      firm += 1;
+      assert.ok(!metric.note, `${entry.geoid}: a count wider than its margin needs no note`);
+    }
+  }
+  assert.ok(zero > 100 && weak > zero && firm > 50, `zero ${zero}, weak ${weak}, firm ${firm}`);
+});
+
 console.log('Done.');
