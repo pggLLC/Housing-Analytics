@@ -314,6 +314,29 @@
       '<p class="metric-source">' + Pl.srcLine([['Census ACS 2020–2024', Pl.SRC.acsGap], ['HUD FY2026 income limits', LINKS.il]]) + '</p>' +
       ownersPart() + helpPart(s);
   }
+  // The limits of each figure on this page and what each does to the count (paul, 3 Dec 2026: "confirm that the census
+  // count also doesn't go above 2m a home, determine other limits and clearly document those impacts"). The Census
+  // home value tables stop at "$2,000,000 or more": the median is stored as 2,000,001 (js/hna/hna-utils.js
+  // ACS_TOP_CODES) and B25075's top range is $2,000,000 or more.
+  var ACS_TOP = 2000001;
+  function limitsPart(s, r) {
+    var m = r.homeM, z = m && /zillow/.test(m.source_id || ''), county = m && m.geography_level === 'county';
+    var here = !m ? 'No typical home value is published for ' + s.name + ', so the test price starts at what a household at 80% AMI can pay.'
+      : (county ? s.countyName + '’s figure stands in for ' + s.name + ', which has none of its own. ' : '') +
+        (z && /county-adjusted/.test(m.source_id) ? 'The typical home value here is the Census figure for ' + s.name + ', moved to today by ' + s.countyName + '’s Zillow trend, so it carries both sources’ limits.'
+          : z ? 'The typical home value here is Zillow’s, for ' + (m.as_of || 'its latest month') + '.'
+           : 'The typical home value here is the Census figure' + (m.value >= ACS_TOP ? ', which reads “$2,000,000 or more”: the true middle value is higher and the Census does not say by how much' : '') + '.');
+    var li = function (t, b) { return '<li><strong>' + t + '</strong> ' + b + '</li>'; };
+    return '<details class="review-rules fs-limits"><summary>What these figures can’t show, and how that moves the count</summary>' +
+      '<p>' + esc(here) + ' The test price starts at that value, so a value that is too low makes more households look able to buy, and one too high makes fewer.</p><ul>' +
+      li('Census home value (ACS 2020–2024).', 'Owners’ own estimate of what their home would sell for, averaged over five years of surveys, so it trails today’s prices. Its tables stop at “$2,000,000 or more”: in the priciest towns the middle value and the count of homes above any price over $2,000,000 cannot be read. In small towns the margin of error is wide. Used here only where Zillow has no figure. Effect: in a rising market the value is low, so the count at that price is high.') +
+      li('Zillow Home Value Index.', 'A modelled value for a typical home (the middle third of homes by value), smoothed and seasonally adjusted, for the latest month. It is not a sale price and covers about 290 Colorado towns. Effect: closer to today’s market than the Census figure, but it can run ahead of what homes actually sell for.') +
+      li('Recorded sales (county assessors).', 'Actual sale prices from county records, the 24 months to each county’s latest recorded sale, homes only, with bulk sales left out. 16 counties so far; deed-restricted sales are not marked, and a town’s mix of sales may not match its homes. Not used on this page yet.') +
+      li('Owner homes within reach.', 'Counts owner-occupied homes by the Census value ranges, not homes for sale, with the same “$2,000,000 or more” top range.') +
+      li('Renter households by income.', 'Census ACS 2020–2024 counts by band, set against HUD’s income for a household of four whatever its size, so a small household’s reach is overstated and a large one’s understated. Households above 100% AMI and current owners are left out.') +
+      li('What a band can pay.', 'The ownership engine’s terms: a 30-year loan at the stated rate, 10% down, 30% of income for the payment, taxes, insurance and mortgage insurance. No other debts, HOA dues or credit score, all of which lower what a lender will approve.') +
+      '</ul><p class="metric-source">' + Pl.srcLine([['Census ACS DP04 and B25075 (top range “$2,000,000 or more”)', LINKS.acsValue], ['Zillow Home Value Index', LINKS.zillow]]) + '</p></details>';
+  }
   // Who is and isn't in the count (paul, 3 Dec 2026: "if there is any assumed current ownership how that plays into the
   // homes someone can afford"). Renters own no home, so the count assumes savings, not equity; owners are left out.
   function ownersPart() {
@@ -402,6 +425,7 @@
     }) + freeStepBar('#/for-sale', g) +
       '<h2>Who the homes are priced for</h2>' + (reach || '<p class="note">No home value or income limit is published for this place.</p>') +
       buyerPart(s, r, (function () { var v = +params.get('p'); return v >= 50000 && v <= 2000000 ? Math.round(v) : (home || at80 || 300000); })()) +
+      limitsPart(s, r) +
       '<h2>What happens when an owner sells</h2>' + lines +
       '<h2>The resale formulas, side by side</h2>' + cards +
       '<p class="note">' + esc(OR.SCREENING_CAVEAT) + '</p>' +
