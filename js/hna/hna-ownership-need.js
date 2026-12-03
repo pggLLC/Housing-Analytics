@@ -47,6 +47,13 @@
       renterCb30Share: [0.35, 0.42, 0.47],
       renterCb50Share: [0.15, 0.21, 0.24],
       renterShare: [0.24, 0.28, 0.32],
+      // Overcrowded homes (more than one person per room, ACS DP04_0078E + DP04_0079E over DP04_0076E), the
+      // ranking index's own formula. Cuts at 1x, 1.5x and 2x Colorado's rate: 56,787 of 2,374,218 occupied homes,
+      // 2.4% (ACS 2020-2024 5-year, data/hna/summary/08.json). Added 3 Dec 2026 (paul, from the suppressed-demand
+      // audit; "crowding only raises"): a town short of rentals can show low burden because households double up
+      // instead of paying more, and crowding is where that shows. Crowding stands in for the renter share in a
+      // second reading, and the tier takes the higher of the two, so it can raise a tier and never lower one.
+      overcrowdingRate: [0.024, 0.036, 0.048],
     },
     ownershipPressure: {
       ownerCb30Share: [0.19, 0.21, 0.25],
@@ -150,6 +157,15 @@
     if (value >= cuts[1]) return 2;
     if (value >= cuts[0]) return 1;
     return 0;
+  }
+
+  // Share of occupied homes with more than one person per room, from an ACS profile; null when not measured or
+  // the base is under 50 homes (the ranking index's _MIN_RATE_DENOMINATOR).
+  function overcrowdingRate(profile) {
+    if (!profile) return null;
+    var occ = num(profile.DP04_0076E), a = num(profile.DP04_0078E), b = num(profile.DP04_0079E);
+    if (occ == null || a == null || b == null || occ < 50) return null;
+    return (a + b) / occ;
   }
 
   function tierFromScore(score) {
@@ -560,6 +576,7 @@
     var ownerMissing = chas.ownerHouseholds == null || missing.some(function (m) { return m.indexOf('owner cost burden') === 0; });
     var renterShare = chas.renterHouseholds == null || chas.ownerHouseholds == null ? null
       : safeDiv(chas.renterHouseholds, chas.renterHouseholds + chas.ownerHouseholds);
+    var crowd = overcrowdingRate(input.overcrowdingProfile || input.ownerValueSupplyProfile);
     var renterCb30Share = safeDiv(chas.renterCostBurdened, chas.renterHouseholds);
     var renterCb50Share = safeDiv(chas.severeRenterCostBurdened, chas.renterHouseholds);
     var ownerCb30Share = safeDiv(chas.ownerCostBurdened, chas.ownerHouseholds);
@@ -575,19 +592,25 @@
     var deepRenterSevereShare = num(lte30.pct_cost_burdened_50);
     if (deepRenterSevereShare == null) deepRenterSevereShare = safeDiv(lte30.cost_burdened_50pct, lte30.total);
 
+    // Renter cost burden and severe renter cost burden, with the renter share, or with overcrowding where that is
+    // measured: the higher of the two readings (crowding only raises). No ACS profile, or a combined area: the
+    // first reading alone, as before.
+    var b30 = componentLevel(renterCb30Share, CONSTANTS.rentalPressure.renterCb30Share);
+    var b50 = componentLevel(renterCb50Share, CONSTANTS.rentalPressure.renterCb50Share);
+    var withRenterShare = (b30 + b50 + componentLevel(renterShare, CONSTANTS.rentalPressure.renterShare)) / 3;
+    var withCrowding = crowd == null ? null : (b30 + b50 + componentLevel(crowd, CONSTANTS.rentalPressure.overcrowdingRate)) / 3;
+    var rentalScore = withCrowding == null ? withRenterShare : Math.max(withRenterShare, withCrowding);
+    var raisedByCrowding = withCrowding != null && tierFromScore(withCrowding) !== tierFromScore(withRenterShare) && withCrowding > withRenterShare;
     var rentalInputs = {
       renterCostBurdenedShare: round(renterCb30Share, 4),
       severeRenterCostBurdenedShare: round(renterCb50Share, 4),
       renterShareOfHouseholds: round(renterShare, 4),
+      overcrowdingRate: round(crowd, 4),
+      raisedByCrowding: raisedByCrowding,
       renterCostBurdenedCount: round(chas.renterCostBurdened, 1),
       severeRenterCostBurdenedCount: round(chas.severeRenterCostBurdened, 1),
       source: chas.source,
     };
-    var rentalScore = (
-      componentLevel(renterCb30Share, CONSTANTS.rentalPressure.renterCb30Share) +
-      componentLevel(renterCb50Share, CONSTANTS.rentalPressure.renterCb50Share) +
-      componentLevel(renterShare, CONSTANTS.rentalPressure.renterShare)
-    ) / 3;
 
     var ownershipInputs = {
       ownerCostBurdenedShare: round(ownerCb30Share, 4),

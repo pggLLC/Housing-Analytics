@@ -31,6 +31,8 @@ const JSON_COUNT_PATHS = {
   'transit-stops-statewide-co': 'features',
   'epa-cleanup-co': ['superfundSites', 'brownfieldSites'],
   'hud-assisted-occupancy-co': 'properties',
+  'chfa-apartment-survey-co': 'areas',
+  'affordable-vacancy-reports-co': 'reports',
   'treasury-opportunity-zones-2027': 'tracts',
   'lihtc-trends-county': 'counties',
   'co-historical-allocations': 'allocations',

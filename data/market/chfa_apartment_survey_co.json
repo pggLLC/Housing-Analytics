@@ -1,0 +1,951 @@
+{
+ "meta": {
+  "title": "Colorado Statewide Apartment Survey",
+  "publisher": "Colorado Housing and Finance Authority (CHFA)",
+  "author": "1876 Analytics, an affiliate of Apartment Appraisers & Consultants, Inc.",
+  "credit": "Colorado Housing and Finance Authority and 1876 Analytics",
+  "quarter": "2026-Q3",
+  "rents_collected": "September 2026",
+  "published": "2026-11-17",
+  "source_url": "https://www.chfainfo.com/getContentAsset/dae13f53-2911-4d98-a000-e85d541c7842/141d77fc-2e06-49eb-b14c-2ff58f5ce730/Colorado-Statewide-Apartment-Survey-3Q-2026.pdf?language=en-US",
+  "landing_url": "https://www.chfainfo.com/rental-housing/colorado-statewide-apartment-survey",
+  "next_expected": "about 15 February, May, August and November (six weeks after each quarter)",
+  "covers": "Stabilized market-rate apartments in 18 Colorado market areas. The survey does not include affordable (tax credit), age-restricted or employee housing units, and does not cover the seven-county Denver/Boulder metro.",
+  "rents": "Gross rents, unfurnished; concessions not tracked.",
+  "counties_note": "counties: the counties whose sites each area stands for, read from the survey's area names by this script (a town-named area surveys apartments in and near that town). Basalt and El Jebel are in the survey's Glenwood Springs area; Aspen and Snowmass are not surveyed.",
+  "lihtc_note": "lihtc_units_chfa: the survey's own count of tax credit homes in the area, \"per CHFA\"; they are not in the vacancy or rent figures.",
+  "built": "2026-12-03T14:57:39Z",
+  "builder": "scripts/market/build_chfa_apartment_survey.py"
+ },
+ "statewide": {
+  "vacancy_pct": 5.1,
+  "average_rent": 1547.0,
+  "median_rent": 1525.0,
+  "units_surveyed": 84185
+ },
+ "areas": [
+  {
+   "name": "Alamosa",
+   "kind": "town",
+   "counties": [
+    "08003"
+   ],
+   "vacancy_pct": 1.4,
+   "average_rent": 992.0,
+   "median_rent": 1000.0,
+   "units_surveyed": 353,
+   "vacant_units": 5,
+   "average_year_built": 1993,
+   "properties_surveyed": 13,
+   "lihtc_units_chfa": 239,
+   "est_market_rate_5plus_units": 531,
+   "census_5plus_units": 770,
+   "vacancy_history": [
+    {
+     "quarter": "2024-Q4",
+     "vacancy_pct": 0.3
+    },
+    {
+     "quarter": "2025-Q1",
+     "vacancy_pct": 2.0
+    },
+    {
+     "quarter": "2025-Q2",
+     "vacancy_pct": 3.7
+    },
+    {
+     "quarter": "2025-Q3",
+     "vacancy_pct": 3.4
+    },
+    {
+     "quarter": "2025-Q4",
+     "vacancy_pct": 3.1
+    },
+    {
+     "quarter": "2026-Q1",
+     "vacancy_pct": 0.8
+    },
+    {
+     "quarter": "2026-Q2",
+     "vacancy_pct": 2.5
+    },
+    {
+     "quarter": "2026-Q3",
+     "vacancy_pct": 1.4
+    }
+   ]
+  },
+  {
+   "name": "Cañon City",
+   "kind": "town",
+   "counties": [
+    "08043"
+   ],
+   "vacancy_pct": 0.0,
+   "average_rent": 1132.0,
+   "median_rent": 1140.0,
+   "units_surveyed": 147,
+   "vacant_units": 0,
+   "average_year_built": 1974,
+   "properties_surveyed": 2,
+   "lihtc_units_chfa": 389,
+   "est_market_rate_5plus_units": 344,
+   "census_5plus_units": 733,
+   "vacancy_history": [
+    {
+     "quarter": "2024-Q4",
+     "vacancy_pct": 2.0
+    },
+    {
+     "quarter": "2025-Q1",
+     "vacancy_pct": 0.0
+    },
+    {
+     "quarter": "2025-Q2",
+     "vacancy_pct": 1.4
+    },
+    {
+     "quarter": "2025-Q3",
+     "vacancy_pct": 0.0
+    },
+    {
+     "quarter": "2025-Q4",
+     "vacancy_pct": 4.8
+    },
+    {
+     "quarter": "2026-Q1",
+     "vacancy_pct": 16.3
+    },
+    {
+     "quarter": "2026-Q2",
+     "vacancy_pct": 1.4
+    },
+    {
+     "quarter": "2026-Q3",
+     "vacancy_pct": 0.0
+    }
+   ]
+  },
+  {
+   "name": "Colorado Springs Metro Area",
+   "kind": "metro",
+   "counties": [
+    "08041",
+    "08119"
+   ],
+   "vacancy_pct": 5.8,
+   "average_rent": 1433.0,
+   "median_rent": 1436.0,
+   "units_surveyed": 45822,
+   "vacant_units": 2644,
+   "average_year_built": 1994,
+   "properties_surveyed": 255,
+   "lihtc_units_chfa": 7015,
+   "est_market_rate_5plus_units": 44731,
+   "census_5plus_units": 51746,
+   "vacancy_history": [
+    {
+     "quarter": "2024-Q4",
+     "vacancy_pct": 7.4
+    },
+    {
+     "quarter": "2025-Q1",
+     "vacancy_pct": 7.6
+    },
+    {
+     "quarter": "2025-Q2",
+     "vacancy_pct": 7.3
+    },
+    {
+     "quarter": "2025-Q3",
+     "vacancy_pct": 7.0
+    },
+    {
+     "quarter": "2025-Q4",
+     "vacancy_pct": 8.3
+    },
+    {
+     "quarter": "2026-Q1",
+     "vacancy_pct": 7.3
+    },
+    {
+     "quarter": "2026-Q2",
+     "vacancy_pct": 6.6
+    },
+    {
+     "quarter": "2026-Q3",
+     "vacancy_pct": 5.8
+    }
+   ]
+  },
+  {
+   "name": "Craig",
+   "kind": "town",
+   "counties": [
+    "08081"
+   ],
+   "vacancy_pct": 12.2,
+   "average_rent": 1073.0,
+   "median_rent": 1000.0,
+   "units_surveyed": 392,
+   "vacant_units": 48,
+   "average_year_built": 1976,
+   "properties_surveyed": 10,
+   "lihtc_units_chfa": 96,
+   "est_market_rate_5plus_units": 445,
+   "census_5plus_units": 541,
+   "vacancy_history": [
+    {
+     "quarter": "2024-Q4",
+     "vacancy_pct": 8.8
+    },
+    {
+     "quarter": "2025-Q1",
+     "vacancy_pct": 10.8
+    },
+    {
+     "quarter": "2025-Q2",
+     "vacancy_pct": 9.6
+    },
+    {
+     "quarter": "2025-Q3",
+     "vacancy_pct": 4.7
+    },
+    {
+     "quarter": "2025-Q4",
+     "vacancy_pct": 8.6
+    },
+    {
+     "quarter": "2026-Q1",
+     "vacancy_pct": 13.0
+    },
+    {
+     "quarter": "2026-Q2",
+     "vacancy_pct": 8.4
+    },
+    {
+     "quarter": "2026-Q3",
+     "vacancy_pct": 12.2
+    }
+   ]
+  },
+  {
+   "name": "Durango",
+   "kind": "town",
+   "counties": [
+    "08067"
+   ],
+   "vacancy_pct": 3.0,
+   "average_rent": 1661.0,
+   "median_rent": 1595.0,
+   "units_surveyed": 1254,
+   "vacant_units": 37,
+   "average_year_built": 2001,
+   "properties_surveyed": 19,
+   "lihtc_units_chfa": 821,
+   "est_market_rate_5plus_units": 1004,
+   "census_5plus_units": 1825,
+   "vacancy_history": [
+    {
+     "quarter": "2024-Q4",
+     "vacancy_pct": 4.0
+    },
+    {
+     "quarter": "2025-Q1",
+     "vacancy_pct": 5.8
+    },
+    {
+     "quarter": "2025-Q2",
+     "vacancy_pct": 7.3
+    },
+    {
+     "quarter": "2025-Q3",
+     "vacancy_pct": 6.7
+    },
+    {
+     "quarter": "2025-Q4",
+     "vacancy_pct": 6.2
+    },
+    {
+     "quarter": "2026-Q1",
+     "vacancy_pct": 4.6
+    },
+    {
+     "quarter": "2026-Q2",
+     "vacancy_pct": 4.4
+    },
+    {
+     "quarter": "2026-Q3",
+     "vacancy_pct": 3.0
+    }
+   ]
+  },
+  {
+   "name": "Eagle County",
+   "kind": "county",
+   "counties": [
+    "08037"
+   ],
+   "vacancy_pct": 5.0,
+   "average_rent": 2676.0,
+   "median_rent": 2575.0,
+   "units_surveyed": 842,
+   "vacant_units": 42,
+   "average_year_built": 2012,
+   "properties_surveyed": 10,
+   "lihtc_units_chfa": 691,
+   "est_market_rate_5plus_units": 2675,
+   "census_5plus_units": 3366,
+   "vacancy_history": [
+    {
+     "quarter": "2024-Q4",
+     "vacancy_pct": 3.3
+    },
+    {
+     "quarter": "2025-Q1",
+     "vacancy_pct": 3.4
+    },
+    {
+     "quarter": "2025-Q2",
+     "vacancy_pct": 4.4
+    },
+    {
+     "quarter": "2025-Q3",
+     "vacancy_pct": 3.8
+    },
+    {
+     "quarter": "2025-Q4",
+     "vacancy_pct": 3.4
+    },
+    {
+     "quarter": "2026-Q1",
+     "vacancy_pct": 4.5
+    },
+    {
+     "quarter": "2026-Q2",
+     "vacancy_pct": 5.6
+    },
+    {
+     "quarter": "2026-Q3",
+     "vacancy_pct": 5.0
+    }
+   ]
+  },
+  {
+   "name": "Fort Collins Metro Area",
+   "kind": "metro",
+   "counties": [
+    "08069"
+   ],
+   "vacancy_pct": 5.1,
+   "average_rent": 1788.0,
+   "median_rent": 1751.0,
+   "units_surveyed": 16152,
+   "vacant_units": 816,
+   "average_year_built": 2006,
+   "properties_surveyed": 81,
+   "lihtc_units_chfa": 5365,
+   "est_market_rate_5plus_units": 24222,
+   "census_5plus_units": 29587,
+   "vacancy_history": [
+    {
+     "quarter": "2024-Q4",
+     "vacancy_pct": 6.3
+    },
+    {
+     "quarter": "2025-Q1",
+     "vacancy_pct": 5.3
+    },
+    {
+     "quarter": "2025-Q2",
+     "vacancy_pct": 4.3
+    },
+    {
+     "quarter": "2025-Q3",
+     "vacancy_pct": 4.4
+    },
+    {
+     "quarter": "2025-Q4",
+     "vacancy_pct": 5.9
+    },
+    {
+     "quarter": "2026-Q1",
+     "vacancy_pct": 6.0
+    },
+    {
+     "quarter": "2026-Q2",
+     "vacancy_pct": 4.7
+    },
+    {
+     "quarter": "2026-Q3",
+     "vacancy_pct": 5.1
+    }
+   ]
+  },
+  {
+   "name": "Fort Morgan/Wiggins",
+   "kind": "town",
+   "counties": [
+    "08087"
+   ],
+   "vacancy_pct": 0.0,
+   "average_rent": 1702.0,
+   "median_rent": 1745.0,
+   "units_surveyed": 208,
+   "vacant_units": 0,
+   "average_year_built": 2021,
+   "properties_surveyed": 2,
+   "lihtc_units_chfa": 261,
+   "est_market_rate_5plus_units": 218,
+   "census_5plus_units": 479,
+   "vacancy_history": [
+    {
+     "quarter": "2024-Q4",
+     "vacancy_pct": 5.3
+    },
+    {
+     "quarter": "2025-Q1",
+     "vacancy_pct": 0.5
+    },
+    {
+     "quarter": "2025-Q2",
+     "vacancy_pct": 0.0
+    },
+    {
+     "quarter": "2025-Q3",
+     "vacancy_pct": 7.7
+    },
+    {
+     "quarter": "2025-Q4",
+     "vacancy_pct": 4.3
+    },
+    {
+     "quarter": "2026-Q1",
+     "vacancy_pct": 1.9
+    },
+    {
+     "quarter": "2026-Q2",
+     "vacancy_pct": 0.0
+    },
+    {
+     "quarter": "2026-Q3",
+     "vacancy_pct": 0.0
+    }
+   ]
+  },
+  {
+   "name": "Glenwood Springs Metro Area",
+   "kind": "metro",
+   "counties": [
+    "08045",
+    "08097"
+   ],
+   "vacancy_pct": 2.4,
+   "average_rent": 2337.0,
+   "median_rent": 2249.0,
+   "units_surveyed": 2448,
+   "vacant_units": 59,
+   "average_year_built": 2005,
+   "properties_surveyed": 24,
+   "lihtc_units_chfa": 674,
+   "est_market_rate_5plus_units": 1035,
+   "census_5plus_units": 1709,
+   "vacancy_history": [
+    {
+     "quarter": "2024-Q4",
+     "vacancy_pct": 2.2
+    },
+    {
+     "quarter": "2025-Q1",
+     "vacancy_pct": 1.5
+    },
+    {
+     "quarter": "2025-Q2",
+     "vacancy_pct": 0.8
+    },
+    {
+     "quarter": "2025-Q3",
+     "vacancy_pct": 1.9
+    },
+    {
+     "quarter": "2025-Q4",
+     "vacancy_pct": 3.6
+    },
+    {
+     "quarter": "2026-Q1",
+     "vacancy_pct": 2.6
+    },
+    {
+     "quarter": "2026-Q2",
+     "vacancy_pct": 1.7
+    },
+    {
+     "quarter": "2026-Q3",
+     "vacancy_pct": 2.4
+    }
+   ]
+  },
+  {
+   "name": "Grand Junction Metro Area",
+   "kind": "metro",
+   "counties": [
+    "08077"
+   ],
+   "vacancy_pct": 2.8,
+   "average_rent": 1406.0,
+   "median_rent": 1440.0,
+   "units_surveyed": 3242,
+   "vacant_units": 92,
+   "average_year_built": 2002,
+   "properties_surveyed": 57,
+   "lihtc_units_chfa": 1801,
+   "est_market_rate_5plus_units": 4070,
+   "census_5plus_units": 5871,
+   "vacancy_history": [
+    {
+     "quarter": "2024-Q4",
+     "vacancy_pct": 3.0
+    },
+    {
+     "quarter": "2025-Q1",
+     "vacancy_pct": 2.8
+    },
+    {
+     "quarter": "2025-Q2",
+     "vacancy_pct": 2.7
+    },
+    {
+     "quarter": "2025-Q3",
+     "vacancy_pct": 2.3
+    },
+    {
+     "quarter": "2025-Q4",
+     "vacancy_pct": 4.6
+    },
+    {
+     "quarter": "2026-Q1",
+     "vacancy_pct": 2.5
+    },
+    {
+     "quarter": "2026-Q2",
+     "vacancy_pct": 2.4
+    },
+    {
+     "quarter": "2026-Q3",
+     "vacancy_pct": 2.8
+    }
+   ]
+  },
+  {
+   "name": "Greeley Metro Area",
+   "kind": "metro",
+   "counties": [
+    "08123"
+   ],
+   "vacancy_pct": 4.5,
+   "average_rent": 1541.0,
+   "median_rent": 1500.0,
+   "units_surveyed": 9150,
+   "vacant_units": 413,
+   "average_year_built": 2006,
+   "properties_surveyed": 50,
+   "lihtc_units_chfa": 2376,
+   "est_market_rate_5plus_units": 10552,
+   "census_5plus_units": 12928,
+   "vacancy_history": [
+    {
+     "quarter": "2024-Q4",
+     "vacancy_pct": 4.7
+    },
+    {
+     "quarter": "2025-Q1",
+     "vacancy_pct": 5.3
+    },
+    {
+     "quarter": "2025-Q2",
+     "vacancy_pct": 4.4
+    },
+    {
+     "quarter": "2025-Q3",
+     "vacancy_pct": 4.8
+    },
+    {
+     "quarter": "2025-Q4",
+     "vacancy_pct": 5.8
+    },
+    {
+     "quarter": "2026-Q1",
+     "vacancy_pct": 5.6
+    },
+    {
+     "quarter": "2026-Q2",
+     "vacancy_pct": 4.5
+    },
+    {
+     "quarter": "2026-Q3",
+     "vacancy_pct": 4.5
+    }
+   ]
+  },
+  {
+   "name": "La Junta",
+   "kind": "town",
+   "counties": [
+    "08089"
+   ],
+   "vacancy_pct": 5.9,
+   "average_rent": 778.0,
+   "median_rent": 825.0,
+   "units_surveyed": 17,
+   "vacant_units": 1,
+   "average_year_built": 1964,
+   "properties_surveyed": 1,
+   "lihtc_units_chfa": 96,
+   "est_market_rate_5plus_units": 158,
+   "census_5plus_units": 254,
+   "vacancy_history": [
+    {
+     "quarter": "2024-Q4",
+     "vacancy_pct": 11.8
+    },
+    {
+     "quarter": "2025-Q1",
+     "vacancy_pct": 0.0
+    },
+    {
+     "quarter": "2025-Q2",
+     "vacancy_pct": 5.9
+    },
+    {
+     "quarter": "2025-Q3",
+     "vacancy_pct": 0.0
+    },
+    {
+     "quarter": "2025-Q4",
+     "vacancy_pct": 0.0
+    },
+    {
+     "quarter": "2026-Q1",
+     "vacancy_pct": 11.8
+    },
+    {
+     "quarter": "2026-Q2",
+     "vacancy_pct": 0.0
+    },
+    {
+     "quarter": "2026-Q3",
+     "vacancy_pct": 5.9
+    }
+   ]
+  },
+  {
+   "name": "Montrose/Ridgway/Delta",
+   "kind": "town",
+   "counties": [
+    "08085",
+    "08091",
+    "08029"
+   ],
+   "vacancy_pct": 3.0,
+   "average_rent": 1523.0,
+   "median_rent": 1515.0,
+   "units_surveyed": 266,
+   "vacant_units": 8,
+   "average_year_built": 2004,
+   "properties_surveyed": 7,
+   "lihtc_units_chfa": 795,
+   "est_market_rate_5plus_units": 296,
+   "census_5plus_units": 1091,
+   "vacancy_history": [
+    {
+     "quarter": "2024-Q4",
+     "vacancy_pct": 3.0
+    },
+    {
+     "quarter": "2025-Q1",
+     "vacancy_pct": 1.5
+    },
+    {
+     "quarter": "2025-Q2",
+     "vacancy_pct": 1.9
+    },
+    {
+     "quarter": "2025-Q3",
+     "vacancy_pct": 1.9
+    },
+    {
+     "quarter": "2025-Q4",
+     "vacancy_pct": 2.6
+    },
+    {
+     "quarter": "2026-Q1",
+     "vacancy_pct": 0.8
+    },
+    {
+     "quarter": "2026-Q2",
+     "vacancy_pct": 0.4
+    },
+    {
+     "quarter": "2026-Q3",
+     "vacancy_pct": 3.0
+    }
+   ]
+  },
+  {
+   "name": "Pueblo Metro Area",
+   "kind": "metro",
+   "counties": [
+    "08101"
+   ],
+   "vacancy_pct": 2.4,
+   "average_rent": 1196.0,
+   "median_rent": 1115.0,
+   "units_surveyed": 3039,
+   "vacant_units": 74,
+   "average_year_built": 1985,
+   "properties_surveyed": 31,
+   "lihtc_units_chfa": 1695,
+   "est_market_rate_5plus_units": 4355,
+   "census_5plus_units": 6050,
+   "vacancy_history": [
+    {
+     "quarter": "2024-Q4",
+     "vacancy_pct": 3.7
+    },
+    {
+     "quarter": "2025-Q1",
+     "vacancy_pct": 3.2
+    },
+    {
+     "quarter": "2025-Q2",
+     "vacancy_pct": 2.9
+    },
+    {
+     "quarter": "2025-Q3",
+     "vacancy_pct": 4.7
+    },
+    {
+     "quarter": "2025-Q4",
+     "vacancy_pct": 5.8
+    },
+    {
+     "quarter": "2026-Q1",
+     "vacancy_pct": 4.0
+    },
+    {
+     "quarter": "2026-Q2",
+     "vacancy_pct": 2.6
+    },
+    {
+     "quarter": "2026-Q3",
+     "vacancy_pct": 2.4
+    }
+   ]
+  },
+  {
+   "name": "Steamboat Springs/Hayden",
+   "kind": "town",
+   "counties": [
+    "08107"
+   ],
+   "vacancy_pct": 14.2,
+   "average_rent": 2468.0,
+   "median_rent": 2165.0,
+   "units_surveyed": 338,
+   "vacant_units": 48,
+   "average_year_built": 1993,
+   "properties_surveyed": 6,
+   "lihtc_units_chfa": 319,
+   "est_market_rate_5plus_units": 532,
+   "census_5plus_units": 851,
+   "vacancy_history": [
+    {
+     "quarter": "2024-Q4",
+     "vacancy_pct": 1.5
+    },
+    {
+     "quarter": "2025-Q1",
+     "vacancy_pct": 2.1
+    },
+    {
+     "quarter": "2025-Q2",
+     "vacancy_pct": 12.4
+    },
+    {
+     "quarter": "2025-Q3",
+     "vacancy_pct": 10.7
+    },
+    {
+     "quarter": "2025-Q4",
+     "vacancy_pct": 6.2
+    },
+    {
+     "quarter": "2026-Q1",
+     "vacancy_pct": 9.5
+    },
+    {
+     "quarter": "2026-Q2",
+     "vacancy_pct": 14.8
+    },
+    {
+     "quarter": "2026-Q3",
+     "vacancy_pct": 14.2
+    }
+   ]
+  },
+  {
+   "name": "Sterling",
+   "kind": "town",
+   "counties": [
+    "08075"
+   ],
+   "vacancy_pct": 2.8,
+   "average_rent": 1083.0,
+   "median_rent": 1200.0,
+   "units_surveyed": 177,
+   "vacant_units": 5,
+   "average_year_built": 1963,
+   "properties_surveyed": 7,
+   "lihtc_units_chfa": 241,
+   "est_market_rate_5plus_units": 502,
+   "census_5plus_units": 743,
+   "vacancy_history": [
+    {
+     "quarter": "2024-Q4",
+     "vacancy_pct": 7.3
+    },
+    {
+     "quarter": "2025-Q1",
+     "vacancy_pct": 4.0
+    },
+    {
+     "quarter": "2025-Q2",
+     "vacancy_pct": 2.8
+    },
+    {
+     "quarter": "2025-Q3",
+     "vacancy_pct": 0.6
+    },
+    {
+     "quarter": "2025-Q4",
+     "vacancy_pct": 13.0
+    },
+    {
+     "quarter": "2026-Q1",
+     "vacancy_pct": 15.8
+    },
+    {
+     "quarter": "2026-Q2",
+     "vacancy_pct": 11.9
+    },
+    {
+     "quarter": "2026-Q3",
+     "vacancy_pct": 2.8
+    }
+   ]
+  },
+  {
+   "name": "Summit County",
+   "kind": "county",
+   "counties": [
+    "08117"
+   ],
+   "vacancy_pct": 3.6,
+   "average_rent": 2228.0,
+   "median_rent": 1950.0,
+   "units_surveyed": 221,
+   "vacant_units": 8,
+   "average_year_built": 1988,
+   "properties_surveyed": 5,
+   "lihtc_units_chfa": 558,
+   "est_market_rate_5plus_units": 1486,
+   "census_5plus_units": 2044,
+   "vacancy_history": [
+    {
+     "quarter": "2024-Q4",
+     "vacancy_pct": 0.5
+    },
+    {
+     "quarter": "2025-Q1",
+     "vacancy_pct": 2.3
+    },
+    {
+     "quarter": "2025-Q2",
+     "vacancy_pct": 3.6
+    },
+    {
+     "quarter": "2025-Q3",
+     "vacancy_pct": 2.3
+    },
+    {
+     "quarter": "2025-Q4",
+     "vacancy_pct": 3.6
+    },
+    {
+     "quarter": "2026-Q1",
+     "vacancy_pct": 8.1
+    },
+    {
+     "quarter": "2026-Q2",
+     "vacancy_pct": 3.6
+    },
+    {
+     "quarter": "2026-Q3",
+     "vacancy_pct": 3.6
+    }
+   ]
+  },
+  {
+   "name": "Trinidad",
+   "kind": "town",
+   "counties": [
+    "08071"
+   ],
+   "vacancy_pct": 7.7,
+   "average_rent": 1017.0,
+   "median_rent": 1050.0,
+   "units_surveyed": 117,
+   "vacant_units": 9,
+   "average_year_built": 1981,
+   "properties_surveyed": 4,
+   "lihtc_units_chfa": 244,
+   "est_market_rate_5plus_units": null,
+   "est_market_rate_5plus_units_unavailable": "The survey prints N/A for this figure on the Trinidad page (3rd quarter 2026).",
+   "census_5plus_units": 243,
+   "vacancy_history": [
+    {
+     "quarter": "2024-Q4",
+     "vacancy_pct": 5.4
+    },
+    {
+     "quarter": "2025-Q1",
+     "vacancy_pct": 5.4
+    },
+    {
+     "quarter": "2025-Q2",
+     "vacancy_pct": 3.2
+    },
+    {
+     "quarter": "2025-Q3",
+     "vacancy_pct": 6.5
+    },
+    {
+     "quarter": "2025-Q4",
+     "vacancy_pct": 9.4
+    },
+    {
+     "quarter": "2026-Q1",
+     "vacancy_pct": 5.1
+    },
+    {
+     "quarter": "2026-Q2",
+     "vacancy_pct": 7.7
+    },
+    {
+     "quarter": "2026-Q3",
+     "vacancy_pct": 7.7
+    }
+   ]
+  }
+ ]
+}

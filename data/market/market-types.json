@@ -276,7 +276,7 @@
    "fg:prop123-ahff-land-banking": {
     "name": "Proposition 123 Land Banking Program",
     "kind": "funding",
-    "status": "open",
+    "status": "rounds",
     "status_reason": "Rural and Rural Resort round: September 15 to November 30, 2026, 5:00pm MT (closed early \"due to demand and funding availability\"). Round for all projects, including non-rural, opens January 2027. Request an application by emailing landbanking@chfainfo.com.",
     "what": "Land acquisition for future affordable rental or for-sale housing (mixed use allowed if affordable housing is the predominant use).",
     "url": "https://coloradoaffordablehousingfinancingfund.com/land-banking/",
