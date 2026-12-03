@@ -70,14 +70,14 @@ AREA_FIELDS = [
 # applicable"; Basalt and El Jebel are counted in Glenwood Springs, and Aspen/Snowmass are left out). A town-named
 # area surveys apartments in and near that town, not its whole county.
 COVERAGE = {
-    'Colorado Springs Metro Area': 'The Colorado Springs metro (El Paso and Teller counties).',
-    'Eagle County': 'Eagle County, except Basalt and El Jebel, which the survey counts in its Glenwood Springs area.',
-    'Fort Collins Metro Area': 'The Fort Collins metro (Larimer County).',
-    'Glenwood Springs Metro Area': 'The Glenwood Springs area: Garfield County, plus Basalt and El Jebel. It leaves out Aspen and Snowmass.',
-    'Grand Junction Metro Area': 'The Grand Junction metro (Mesa County).',
-    'Greeley Metro Area': 'The Greeley metro (Weld County).',
-    'Pueblo Metro Area': 'The Pueblo metro (Pueblo County).',
-    'Summit County': 'Summit County.',
+    'Colorado Springs Metro Area': 'The area takes in the Colorado Springs metro: El Paso and Teller counties.',
+    'Eagle County': 'The area takes in Eagle County, except Basalt and El Jebel, which the survey counts in its Glenwood Springs area.',
+    'Fort Collins Metro Area': 'The area takes in the Fort Collins metro: Larimer County.',
+    'Glenwood Springs Metro Area': 'The area takes in Garfield County, plus Basalt and El Jebel; it leaves out Aspen and Snowmass.',
+    'Grand Junction Metro Area': 'The area takes in the Grand Junction metro: Mesa County.',
+    'Greeley Metro Area': 'The area takes in the Greeley metro: Weld County.',
+    'Pueblo Metro Area': 'The area takes in the Pueblo metro: Pueblo County.',
+    'Summit County': 'The area takes in Summit County.',
 }
 # Counties next to a survey area that the survey leaves out. A site there gets the area as the nearest one surveyed,
 # labelled as such, never as a survey of its own tracts.
@@ -91,7 +91,7 @@ def coverage_of(name, kind):
         return COVERAGE[name]
     town = name.replace('/', ', ')
     town = re.sub(r', ([^,]+)$', r' and \1', town)
-    return f'Apartments in and near {town}.'
+    return f'The area takes in apartments in and near {town}.'
 
 
 QUARTER_WORD = {'1st': 1, '2nd': 2, '3rd': 3, '4th': 4}
