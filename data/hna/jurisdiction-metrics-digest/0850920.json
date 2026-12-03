@@ -445,10 +445,13 @@
     "active_market_vacancy_rate_pct": {
       "value": 2.9,
       "geography_level": "place",
-      "confidence": "medium",
+      "confidence": "low",
       "source_id": "acs-profile",
       "as_of": "ACS 2020-2024 5-year",
-      "measure_type": "level"
+      "measure_type": "level",
+      "count": 15,
+      "count_moe": 24,
+      "note": "Census counted about 15 (±24 homes). Eagle County: 4.6%."
     },
     "raw_rental_vacancy_rate_pct": {
       "value": 11,

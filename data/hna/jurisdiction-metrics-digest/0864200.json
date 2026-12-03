@@ -446,7 +446,10 @@
       "confidence": "low",
       "source_id": "acs-profile",
       "as_of": "ACS 2020-2024 5-year",
-      "measure_type": "level"
+      "measure_type": "level",
+      "count": 46,
+      "count_moe": 66,
+      "note": "Census counted about 46 (±66 homes). Ouray County: 3.7%."
     },
     "raw_rental_vacancy_rate_pct": {
       "value": 22.2,

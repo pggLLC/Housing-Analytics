@@ -443,10 +443,13 @@
     "active_market_vacancy_rate_pct": {
       "value": 6.4,
       "geography_level": "place",
-      "confidence": "high",
+      "confidence": "low",
       "source_id": "acs-profile",
       "as_of": "ACS 2020-2024 5-year",
-      "measure_type": "level"
+      "measure_type": "level",
+      "count": 30,
+      "count_moe": 37,
+      "note": "Census counted about 30 (±37 homes). Phillips County: 3.7%."
     },
     "raw_rental_vacancy_rate_pct": {
       "value": 0,

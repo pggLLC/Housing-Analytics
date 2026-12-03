@@ -443,10 +443,13 @@
     "active_market_vacancy_rate_pct": {
       "value": 2.4,
       "geography_level": "place",
-      "confidence": "high",
+      "confidence": "low",
       "source_id": "acs-profile",
       "as_of": "ACS 2020-2024 5-year",
-      "measure_type": "level"
+      "measure_type": "level",
+      "count": 13,
+      "count_moe": 15,
+      "note": "Census counted about 13 (±15 homes). San Juan County: 2.6%."
     },
     "raw_rental_vacancy_rate_pct": {
       "value": 2,

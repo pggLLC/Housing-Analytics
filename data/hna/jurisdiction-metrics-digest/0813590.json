@@ -443,10 +443,13 @@
     "active_market_vacancy_rate_pct": {
       "value": 1.7,
       "geography_level": "place",
-      "confidence": "high",
+      "confidence": "low",
       "source_id": "acs-profile",
       "as_of": "ACS 2020-2024 5-year",
-      "measure_type": "level"
+      "measure_type": "level",
+      "count": 73,
+      "count_moe": 113,
+      "note": "Census counted about 73 (±113 homes). Arapahoe County: 2.3%."
     },
     "raw_rental_vacancy_rate_pct": {
       "value": 7.7,

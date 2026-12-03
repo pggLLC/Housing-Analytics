@@ -1065,6 +1065,46 @@ function estimate2026Metrics(entry) {
   return out;
 }
 
+// Homes vacant and for rent or sale (ACS B25004 for rent + for sale only) are small counts with wide margins in a
+// town: 238 of 546 places publish 0, which ACS gives as "0 ± 19" (Salida), so a 0% here means the survey counted
+// none, not that there are none (QA, paul's "send all fixes", 3 Dec 2026). Where the margin is as wide as the count,
+// the figure is low confidence, and the note says what was counted and gives the county's rate beside it. The rate
+// itself and the need scores are unchanged. The two counts' margins are combined the Census way (root of the sum of
+// squares, ACS Accuracy of the Data).
+const VACANCY_STATUS_PATH = path.join(ROOT, 'data', 'hna', 'vacancy-status.json');
+let vacancyStatusCache = null;
+function vacancyStatus() {
+  if (!vacancyStatusCache) vacancyStatusCache = fs.existsSync(VACANCY_STATUS_PATH) ? (readJson(VACANCY_STATUS_PATH).geographies || {}) : {};
+  return vacancyStatusCache;
+}
+let countyVacancyCache = null;
+function countyVacancy(geoid) {
+  if (!countyVacancyCache) {
+    countyVacancyCache = {};
+    for (const e of readJson(RANKING_PATH).rankings || []) {
+      if (e.type === 'county') countyVacancyCache[e.geoid] = { name: e.name, rate: numberOrNull(e.metrics?.active_market_vacancy_rate_pct) };
+    }
+  }
+  return countyVacancyCache[geoid] || null;
+}
+export function activeVacancyEvidence(entry, status = vacancyStatus(), county = countyVacancy) {
+  const rec = status[entry.geoid];
+  const rate = numberOrNull(entry.metrics?.active_market_vacancy_rate_pct);
+  if (!rec || rate === null) return null;
+  const est = numberOrNull(rec.active_market_vacant);
+  const moeRent = numberOrNull(rec.moe?.for_rent), moeSale = numberOrNull(rec.moe?.for_sale_only);
+  if (est === null || moeRent === null || moeSale === null) return null;
+  const moe = Math.round(Math.sqrt(moeRent * moeRent + moeSale * moeSale));
+  const out = { count: est, count_moe: moe };
+  if (moe < est || moe === 0) return out;
+  const c = entry.type !== 'county' && entry.containingCounty ? county(entry.containingCounty) : null;
+  const countyLine = c && c.rate !== null ? ` ${String(c.name || 'County').replace(/, CO$/, '')}: ${c.rate.toFixed(1)}%.` : '';
+  const counted = est === 0
+    ? `Census counted none (±${moe.toLocaleString('en-US')} homes).`
+    : `Census counted about ${est.toLocaleString('en-US')} (±${moe.toLocaleString('en-US')} homes).`;
+  return { ...out, confidence: 'low', note: counted + countyLine };
+}
+
 function buildDigest(entry, rankingMeta, economicLayer, ownershipRecords, chasSources, amiGapSources) {
   const summary = loadSummary(entry.geoid);
   const denom = denominators(summary);
@@ -1080,6 +1120,10 @@ function buildDigest(entry, rankingMeta, economicLayer, ownershipRecords, chasSo
       && metrics.vacancy_rate_pct) {
     const countyDenom = denominators(loadSummary(entry.containingCounty));
     metrics.vacancy_rate_pct = digestMetric('vacancy_rate_pct', entry.metrics.vacancy_rate_pct, entry, summary, countyDenom);
+  }
+  if (metrics.active_market_vacancy_rate_pct) {
+    const ev = activeVacancyEvidence(entry);
+    if (ev) Object.assign(metrics.active_market_vacancy_rate_pct, ev);
   }
   Object.assign(metrics, regionalComparisonMetrics(entry, summary, chasSources, amiGapSources));
   const economic = economicLayer[entry.geoid] || {};

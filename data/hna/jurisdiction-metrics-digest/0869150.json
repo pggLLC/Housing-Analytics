@@ -443,10 +443,13 @@
     "active_market_vacancy_rate_pct": {
       "value": 1.5,
       "geography_level": "place",
-      "confidence": "medium",
+      "confidence": "low",
       "source_id": "acs-profile",
       "as_of": "ACS 2020-2024 5-year",
-      "measure_type": "level"
+      "measure_type": "level",
+      "count": 53,
+      "count_moe": 88,
+      "note": "Census counted about 53 (±88 homes). Weld County: 2.1%."
     },
     "raw_rental_vacancy_rate_pct": {
       "value": 0,

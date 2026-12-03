@@ -446,7 +446,9 @@
       "confidence": "low",
       "source_id": "acs-profile",
       "as_of": "ACS 2020-2024 5-year",
-      "measure_type": "level"
+      "measure_type": "level",
+      "count": 61,
+      "count_moe": 42
     },
     "raw_rental_vacancy_rate_pct": {
       "value": 27.8,
