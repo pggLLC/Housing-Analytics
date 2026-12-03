@@ -12,9 +12,9 @@
   "next_expected": "about 15 February, May, August and November (six weeks after each quarter)",
   "covers": "Stabilized market-rate apartments in 18 Colorado market areas. The survey does not include affordable (tax credit), age-restricted or employee housing units, and does not cover the seven-county Denver/Boulder metro.",
   "rents": "Gross rents, unfurnished; concessions not tracked.",
-  "counties_note": "counties: the counties whose sites each area stands for, read from the survey's area names by this script (a town-named area surveys apartments in and near that town). Basalt and El Jebel are in the survey's Glenwood Springs area; Aspen and Snowmass are not surveyed.",
+  "counties_note": "counties: the counties whose sites each area stands for, read from the survey's area names by this script; coverage says what the area surveys, in the survey's terms (a town-named area surveys apartments in and near that town, not its whole county). nearby_counties: counties the survey leaves out that sit next to the area (Pitkin County: Aspen and Snowmass are not surveyed); a site there gets the area as the nearest one surveyed, with nearby_note.",
   "lihtc_note": "lihtc_units_chfa: the survey's own count of tax credit homes in the area, \"per CHFA\"; they are not in the vacancy or rent figures.",
-  "built": "2026-12-03T14:57:39Z",
+  "built": "2026-12-03T18:47:18Z",
   "builder": "scripts/market/build_chfa_apartment_survey.py"
  },
  "statewide": {
@@ -30,6 +30,7 @@
    "counties": [
     "08003"
    ],
+   "coverage": "The area takes in apartments in and near Alamosa.",
    "vacancy_pct": 1.4,
    "average_rent": 992.0,
    "median_rent": 1000.0,
@@ -81,6 +82,7 @@
    "counties": [
     "08043"
    ],
+   "coverage": "The area takes in apartments in and near Cañon City.",
    "vacancy_pct": 0.0,
    "average_rent": 1132.0,
    "median_rent": 1140.0,
@@ -133,6 +135,7 @@
     "08041",
     "08119"
    ],
+   "coverage": "The area takes in the Colorado Springs metro: El Paso and Teller counties.",
    "vacancy_pct": 5.8,
    "average_rent": 1433.0,
    "median_rent": 1436.0,
@@ -184,6 +187,7 @@
    "counties": [
     "08081"
    ],
+   "coverage": "The area takes in apartments in and near Craig.",
    "vacancy_pct": 12.2,
    "average_rent": 1073.0,
    "median_rent": 1000.0,
@@ -235,6 +239,7 @@
    "counties": [
     "08067"
    ],
+   "coverage": "The area takes in apartments in and near Durango.",
    "vacancy_pct": 3.0,
    "average_rent": 1661.0,
    "median_rent": 1595.0,
@@ -286,6 +291,7 @@
    "counties": [
     "08037"
    ],
+   "coverage": "The area takes in Eagle County, except Basalt and El Jebel, which the survey counts in its Glenwood Springs area.",
    "vacancy_pct": 5.0,
    "average_rent": 2676.0,
    "median_rent": 2575.0,
@@ -337,6 +343,7 @@
    "counties": [
     "08069"
    ],
+   "coverage": "The area takes in the Fort Collins metro: Larimer County.",
    "vacancy_pct": 5.1,
    "average_rent": 1788.0,
    "median_rent": 1751.0,
@@ -388,6 +395,7 @@
    "counties": [
     "08087"
    ],
+   "coverage": "The area takes in apartments in and near Fort Morgan and Wiggins.",
    "vacancy_pct": 0.0,
    "average_rent": 1702.0,
    "median_rent": 1745.0,
@@ -437,9 +445,13 @@
    "name": "Glenwood Springs Metro Area",
    "kind": "metro",
    "counties": [
-    "08045",
+    "08045"
+   ],
+   "coverage": "The area takes in Garfield County, plus Basalt and El Jebel; it leaves out Aspen and Snowmass.",
+   "nearby_counties": [
     "08097"
    ],
+   "nearby_note": "Pitkin County: the survey leaves out Aspen and Snowmass, so the Glenwood Springs area is the nearest one surveyed, not a survey of these tracts.",
    "vacancy_pct": 2.4,
    "average_rent": 2337.0,
    "median_rent": 2249.0,
@@ -491,6 +503,7 @@
    "counties": [
     "08077"
    ],
+   "coverage": "The area takes in the Grand Junction metro: Mesa County.",
    "vacancy_pct": 2.8,
    "average_rent": 1406.0,
    "median_rent": 1440.0,
@@ -542,6 +555,7 @@
    "counties": [
     "08123"
    ],
+   "coverage": "The area takes in the Greeley metro: Weld County.",
    "vacancy_pct": 4.5,
    "average_rent": 1541.0,
    "median_rent": 1500.0,
@@ -593,6 +607,7 @@
    "counties": [
     "08089"
    ],
+   "coverage": "The area takes in apartments in and near La Junta.",
    "vacancy_pct": 5.9,
    "average_rent": 778.0,
    "median_rent": 825.0,
@@ -646,6 +661,7 @@
     "08091",
     "08029"
    ],
+   "coverage": "The area takes in apartments in and near Montrose, Ridgway and Delta.",
    "vacancy_pct": 3.0,
    "average_rent": 1523.0,
    "median_rent": 1515.0,
@@ -697,6 +713,7 @@
    "counties": [
     "08101"
    ],
+   "coverage": "The area takes in the Pueblo metro: Pueblo County.",
    "vacancy_pct": 2.4,
    "average_rent": 1196.0,
    "median_rent": 1115.0,
@@ -748,6 +765,7 @@
    "counties": [
     "08107"
    ],
+   "coverage": "The area takes in apartments in and near Steamboat Springs and Hayden.",
    "vacancy_pct": 14.2,
    "average_rent": 2468.0,
    "median_rent": 2165.0,
@@ -799,6 +817,7 @@
    "counties": [
     "08075"
    ],
+   "coverage": "The area takes in apartments in and near Sterling.",
    "vacancy_pct": 2.8,
    "average_rent": 1083.0,
    "median_rent": 1200.0,
@@ -850,6 +869,7 @@
    "counties": [
     "08117"
    ],
+   "coverage": "The area takes in Summit County.",
    "vacancy_pct": 3.6,
    "average_rent": 2228.0,
    "median_rent": 1950.0,
@@ -901,6 +921,7 @@
    "counties": [
     "08071"
    ],
+   "coverage": "The area takes in apartments in and near Trinidad.",
    "vacancy_pct": 7.7,
    "average_rent": 1017.0,
    "median_rent": 1050.0,
