@@ -870,6 +870,8 @@ function buildOwnershipRecords(ranking) {
       geoLevel: isCounty ? 'county' : 'place',
       amiGapEntry,
       homeValueEntry: homeValueEntry(entry, summary, homeValueCascade, flaggedHomeValues),
+      // The rental pressure tier reads overcrowding from the ACS profile (3 Dec 2026).
+      overcrowdingProfile: summary?.acsProfile || null,
     });
     records[entry.geoid] = {
       geoid: entry.geoid,
@@ -885,6 +887,9 @@ function buildOwnershipRecords(ranking) {
       moderate_income_owner_cost_burdened: result.moderateIncomeOwnerCostBurdened,
       existing_rental_gap_lte80: result.existingRentalGap,
       rental_pressure_tier: result.rentalPressure?.tier || null,
+      // True where overcrowding lifted the tier above its renter-share reading (3 Dec 2026, "crowding only raises").
+      rental_pressure_raised_by_crowding: !!result.rentalPressure?.inputs?.raisedByCrowding,
+      overcrowding_rate: result.rentalPressure?.inputs?.overcrowdingRate ?? null,
       ownership_pressure_tier: result.ownershipPressure?.tier || null,
       ownership_fit_tier: result.ownershipFit?.tier || null,
       affordability_classification: result.affordabilityTest?.classification || null,

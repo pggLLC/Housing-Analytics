@@ -250,7 +250,10 @@ DEFAULT_TEMPLATE = '''<!DOCTYPE html>
         }
         card.hidden = false;
         setV('psOwnRecommendation', own.recommendation || 'Verify locally');
-        setVc('psOwnRentalPressure', own.rental_pressure_tier || 'Verify locally', tierClass(own.rental_pressure_tier));
+        // Overcrowding can lift the rental pressure tier, never lower it (3 Dec 2026); the card says when it did.
+        setVc('psOwnRentalPressure', (own.rental_pressure_tier || 'Verify locally') +
+          (own.rental_pressure_raised_by_crowding && own.overcrowding_rate != null ? ' (raised by crowding: ' + (own.overcrowding_rate * 100).toFixed(1) + '% of homes have more than one person per room)' : ''),
+          tierClass(own.rental_pressure_tier));
         setVc('psOwnOwnershipPressure', own.ownership_pressure_tier || 'Verify locally', tierClass(own.ownership_pressure_tier));
         setV('psOwnFitBase', fmt(own.moderate_income_renter_households) + ' renter households earning 51–100% of area median income');
       })();
