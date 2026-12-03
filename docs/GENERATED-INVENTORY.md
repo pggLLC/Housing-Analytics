@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-03T05:49:59.267Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-03T06:29:31.473Z. Do not edit by hand.
 
 ---
 
@@ -2072,7 +2072,7 @@
 
 ## Test Files
 
-840 test files found.
+841 test files found.
 
 | File | Size |
 |------|------|
@@ -2320,6 +2320,7 @@
 | `test/fixtures/predictor-policy.cjs` | 1.5 KB |
 | `test/fixtures/workflow-cancelled-runs.json` | 2.5 KB |
 | `test/flood-zones-coverage.test.js` | 7.2 KB |
+| `test/fmr-benchmark-wording.test.mjs` | 3.5 KB |
 | `test/for-sale-example-label.test.js` | 2.1 KB |
 | `test/for-sale-study-follows-jurisdiction.test.mjs` | 34.8 KB |
 | `test/forecast-error-band.test.js` | 9.8 KB |
