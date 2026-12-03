@@ -78,6 +78,7 @@ async function open(browser, origin, extra) {
     const pdf = window.__pdfs[window.__pdfs.length - 1];
     return { result: window.__DealCalc.getResult(), snapshot: window.__DealCalcShare.buildSnapshot(), csv: window.__DealCalcShare.buildCsv(),
       shown: Object.fromEntries(Object.entries(ids).map(([k, id]) => [k, text(id)])), pdf: pdf ? pdf.text.join('\n') : null,
+      label: text('dc-stress-label-rent10'),
       panel: document.getElementById('dc-ls-panel') ? document.getElementById('dc-ls-panel').textContent : '' };
   }, SHOWN);
   view.errors = errors;
@@ -153,7 +154,13 @@ async function run() {
     ok(mp.reason, 'negative exit taxes: the schedule rejects them (' + mp.reason + ')');
     ok(ncsv['lender.exit.minimumPrice'].value === null && ncsv['lender.exit.minimumPrice'].unavailableReason === mp.reason, 'negative exit taxes: the CSV withholds the minimum price with the schedule\'s reason');
     ok(n.pdf && (typeof mp.price !== 'number' || !norm(n.pdf).includes(money(mp.price))), 'negative exit taxes: the PDF withholds it too');
-    assert.deepEqual([...u.errors, ...n.errors], [], 'no page errors'); checks++;
+    // Changed stress assumptions: the page and the PDF name the case the result used, not the default.
+    const k = await open(browser, MEMBER_ORIGIN, () => { const el = document.getElementById('dc-const-rent-stress'); el.value = '20'; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
+    ok(Math.abs(k.result.stress.rent10.noi - m.result.stress.rent10.noi) > 1, 'rent stress at 20%: the result changes');
+    const kLabel = norm(k.label);
+    ok(/20%/.test(kLabel) && !/10%/.test(kLabel), 'rent stress at 20%: the page names it (' + kLabel + ')');
+    ok(norm(k.pdf).includes(kLabel + ' ' + norm(k.snapshot.outputs.stressRent10Noi.display)), 'rent stress at 20%: the PDF row carries the page\'s name and the result');
+    assert.deepEqual([...u.errors, ...n.errors, ...k.errors], [], 'no page errors'); checks++;
   } finally { await browser.close(); }
   console.log('deal-file-lender-parity: PASS (' + checks + ' checks)');
 }

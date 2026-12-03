@@ -252,10 +252,12 @@
   // schedules are a member tool, so a report made on the public site says where to see them instead.
   function stressAndLender(w, s) {
     var o = s.outputs || {}, snap = s.snapshot || {};
-    var cases = [['Rent -10%', 'Rent10'], ['Vacancy +5 points', 'Vac5'], ['Expenses +10%', 'Opex10'], ['Combined: rent -5%, vacancy +3 points, expenses +5%', 'Combined']];
+    // Named from the assumptions the result used, as the page names them (Codex P2 on #3167).
+    var calc = global.__DealCalc, lab = calc && calc.getStressLabels ? calc.getStressLabels() : null;
+    var cases = lab ? [[lab.rent10, 'Rent10'], [lab.vac5, 'Vac5'], [lab.opex10, 'Opex10'], ['Combined: ' + lab.combined, 'Combined']] : [];
     var stressKnown = o.stressRent10Dscr && !o.stressRent10Dscr.unavailableReason;
     w.heading('Stress tests, year 1', 2);
-    if (stressKnown) {
+    if (stressKnown && cases.length) {
       w.table(T(['Case', 'Net operating income', 'Debt coverage', 'Against the required coverage'], cases.map(function (c) {
         return [c[0], shown(o, 'stress' + c[1] + 'Noi'), shown(o, 'stress' + c[1] + 'Dscr'), shown(o, 'stress' + c[1] + 'Margin')];
       })));

@@ -487,6 +487,18 @@
     combinedOpexPct: 0.05    // combined-scenario: +5% to operating expenses
   };
   var _constants = Object.assign({}, DEFAULT_CONSTANTS);
+  // The stress cases' names from the assumptions actually used (Methodology & Formulas can change them), so a
+  // label never names a default the result did not use (Codex P2 on #3167). The page and the PDF both read these.
+  function stressLabels(c) {
+    c = c || _constants;
+    function n(v) { var x = Math.round(Number(v) * 1000) / 10; return isFinite(x) ? String(x) : '?'; }
+    return {
+      rent10: 'Rent \u2212' + n(c.rentStressPct) + '%',
+      vac5: 'Vacancy +' + n(c.vacStressPp) + ' pts',
+      opex10: 'OpEx +' + n(c.opexStressPct) + '%',
+      combined: 'Rent \u2212' + n(c.combinedRentPct) + '% + Vacancy +' + n(c.combinedVacPp) + ' pts + OpEx +' + n(c.combinedOpexPct) + '%'
+    };
+  }
 
   // -------------------------------------------------------------------
   // Mortgage constant helper
@@ -3636,7 +3648,7 @@
             <tr data-scenario="base"><td>Base / stabilized</td><td id="dc-stress-base-noi" style="text-align:right;">—</td><td id="dc-stress-base-dscr" style="text-align:right;">—</td><td id="dc-stress-base-margin" style="text-align:right;">—</td></tr>
             <tr>
               <td style="padding:0.3rem 0.25rem;">
-                Rent &minus;10%
+                <span id="dc-stress-label-rent10">Rent &minus;10%</span>
                 <span style="display:block;font-size:var(--tiny);color:var(--muted);font-weight:400;">
                   Soft market / concessions scenario
                 </span>
@@ -3647,7 +3659,7 @@
             </tr>
             <tr>
               <td style="padding:0.3rem 0.25rem;">
-                Vacancy +5 pts
+                <span id="dc-stress-label-vac5">Vacancy +5 pts</span>
                 <span style="display:block;font-size:var(--tiny);color:var(--muted);font-weight:400;">
                   Slow lease-up / turnover spike scenario
                 </span>
@@ -3658,7 +3670,7 @@
             </tr>
             <tr>
               <td style="padding:0.3rem 0.25rem;">
-                OpEx +10%
+                <span id="dc-stress-label-opex10">OpEx +10%</span>
                 <span style="display:block;font-size:var(--tiny);color:var(--muted);font-weight:400;">
                   Insurance / utility / repair-cost inflation scenario
                 </span>
@@ -3669,7 +3681,7 @@
             </tr>
             <tr style="border-top:1px dashed var(--border);">
               <td style="padding:0.3rem 0.25rem;">
-                <strong>Combined:</strong> Rent &minus;5% + Vacancy +3 pts + OpEx +5%
+                <strong>Combined:</strong> <span id="dc-stress-label-combined">Rent &minus;5% + Vacancy +3 pts + OpEx +5%</span>
                 <span style="display:block;font-size:var(--tiny);color:var(--muted);font-weight:400;">
                   Realistic multi-variable downside — what lenders actually underwrite against
                 </span>
@@ -5852,6 +5864,11 @@
     document.getElementById('dc-stress-base-noi').textContent = baseRow ? fmt(baseRow.noi) : '—';
     _setDscr('dc-stress-base-dscr', baseRow && baseRow.dscr);
     _setMargin('dc-stress-base-margin', baseRow && baseRow.margin);
+    var labels = stressLabels();
+    ['rent10', 'vac5', 'opex10', 'combined'].forEach(function (k) {
+      var lab = document.getElementById('dc-stress-label-' + k);
+      if (lab) lab.textContent = labels[k];
+    });
     if (stress) {
       ['rent10', 'vac5', 'opex10', 'combined'].forEach(function (k) {
         var row = stress[k];
@@ -8932,6 +8949,7 @@
     DEFAULT_CONSTANTS:          DEFAULT_CONSTANTS,
     /* Test helpers — mutate the live constants and read back */
     _getConstants:              function () { return Object.assign({}, _constants); },
+    getStressLabels:            function () { return stressLabels(); },
     _setConstantsForTest:       function (overrides) {
       Object.keys(overrides || {}).forEach(function (k) {
         if (Object.prototype.hasOwnProperty.call(DEFAULT_CONSTANTS, k)) _constants[k] = overrides[k];
