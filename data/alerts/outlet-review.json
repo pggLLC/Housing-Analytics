@@ -1,15 +1,51 @@
 {
   "meta": {
-    "generated": "2026-12-02T00:25:16Z",
+    "generated": "2026-12-03T02:46:33Z",
     "method": "Housing News publishers not in data/alerts/outlet-register.json. Their stories show with an \"Unverified outlet\" tag until the outlet is ticked in the \"Outlets to review\" issue.",
     "week": {
-      "since": "2026-11-26",
-      "checked": 30,
-      "unverified": 6,
-      "weak": 1
+      "since": "2026-11-27",
+      "checked": 33,
+      "unverified": 7,
+      "weak": 0
     }
   },
   "outlets": [
+    {
+      "id": "e0689e825e",
+      "name": "Bond Buyer",
+      "domains": [
+        "bondbuyer.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-02",
+      "headlines": [
+        {
+          "title": "FHA loosens LIHTC",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9lSHpRWHRLUGxvb0JNdU1UNG5xTW9fZ1FfS3k5QmFLb2pHTUZXQkp0MVVodl9ncnBRanAzMDhqWjMyVkZ5Y2UyQ3VXWWNGX3dBOXU2SzdmLV94OXJ5?oc=5",
+          "date": "2026-12-02"
+        }
+      ],
+      "first_listed": "2026-12-03"
+    },
+    {
+      "id": "fb599d6b83",
+      "name": "Rolling Out",
+      "domains": [
+        "rollingout.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "headlines": [
+        {
+          "title": "Denver rents hit lowest levels in four years",
+          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5RU3ptN1B4YnR5Q1hZYk51R05BbWQwOFBiSnZRcDZHUmZUNS1kd29mc0JUUW1EU2ZtUHpIbW5uNHFsR3FKX3dSUVpidWFndFZuR1Vyb2E3NmgwN1Vnd1lsTk1RNXROTWU0R2ZRQk5YU2MzZjE0QnVjX0Nuakw?oc=5",
+          "date": "2026-12-01"
+        }
+      ],
+      "first_listed": "2026-12-03"
+    },
     {
       "id": "9cc9d6d69b",
       "name": "Builder Magazine",

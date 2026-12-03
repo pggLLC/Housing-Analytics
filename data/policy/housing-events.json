@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated": "2026-12-02T00:25:16Z",
-    "as_of": "2026-12-02",
+    "generated": "2026-12-03T02:46:33Z",
+    "as_of": "2026-12-03",
     "horizon_days": 120,
     "past_days": 365,
     "categories": {
@@ -31,8 +31,8 @@
       "name": "Housing Colorado upcoming events",
       "url": "https://housingcolorado.org/events/",
       "status": "ok",
-      "listed": 2,
-      "upcoming": 2
+      "listed": 1,
+      "upcoming": 1
     },
     {
       "id": "doh",
@@ -92,18 +92,6 @@
     }
   ],
   "events": [
-    {
-      "title": "Young Professionals Holiday Party",
-      "start": "2026-12-03",
-      "end": null,
-      "time": null,
-      "location": null,
-      "online": false,
-      "organizer": "Housing Colorado",
-      "url": "https://members.housingcolorado.org/event-details?id=d9d69a90-9ddf-f111-bda1-7c1e52a4c682",
-      "source": "housing_colorado",
-      "category": "networking"
-    },
     {
       "title": "Jobs report (Employment Situation) released",
       "start": "2026-12-04",
@@ -4453,18 +4441,6 @@
       "url": "https://events.teams.microsoft.com/event/01062ebd-85de-4643-bee5-12d67872237b@de029520-7a0e-4208-bc91-86b9369ad432",
       "source": "chfa",
       "category": "homebuyer"
-    },
-    {
-      "title": "Training Webinar: CHFA Guidelines Training for Underwriters and Processors",
-      "start": "2025-12-02",
-      "end": null,
-      "time": "10:00",
-      "location": "Online",
-      "online": true,
-      "organizer": "CHFA",
-      "url": "https://attendee.gotowebinar.com/register/1737406943358634075",
-      "source": "chfa",
-      "category": "other"
     }
   ]
 }
