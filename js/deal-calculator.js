@@ -2157,8 +2157,31 @@
   function render(mount) {
     mount.innerHTML = `
 <section class="chart-card" style="margin-top:2rem;" aria-labelledby="dealCalcTitle">
+  <!-- Deal Mode Toggle. It comes before the heading (paul, 3 Dec 2026): the
+       title below follows this choice, so a reader picks rental or for-sale
+       first and never sees homes for sale offered under a LIHTC title. -->
+  <fieldset style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp2) var(--sp3);margin-bottom:var(--sp3);">
+    <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">What are you working on?</legend>
+    <div style="display:flex;flex-wrap:wrap;gap:var(--sp3);align-items:center;">
+      <label style="display:flex;align-items:center;gap:0.5rem;min-height:44px;cursor:pointer;font-size:var(--small);">
+        <input id="dc-mode-rental" type="radio" name="dc-deal-mode" value="rental" checked
+          style="width:16px;height:16px;flex-shrink:0;">
+        <span><strong>Rental homes with tax credits (LIHTC)</strong></span>
+      </label>
+      <label style="display:flex;align-items:center;gap:0.5rem;min-height:44px;cursor:pointer;font-size:var(--small);">
+        <input id="dc-mode-ownership" type="radio" name="dc-deal-mode" value="ownership"
+          style="width:16px;height:16px;flex-shrink:0;">
+        <span><strong>Homes for sale</strong></span>
+      </label>
+    </div>
+    <p style="font-size:var(--tiny);color:var(--muted);margin:0.3rem 0 0;">
+      Homes for sale sizes a per-home subsidy gap for deed-restricted or shared-equity homes
+      using the same max affordable sale-price math as the HNA Affordable Ownership Need module.
+    </p>
+  </fieldset>
+
   <!-- The heading and the screening disclosure follow the Deal Mode toggle
-       below (updateDealModeUi): LIHTC is a rental program, so the for-sale
+       above (updateDealModeUi): LIHTC is a rental program, so the for-sale
        ownership mode must not sit under a LIHTC title or a disclosure about
        credit pricing, qualified basis and CHFA review — none of which apply
        to a deed-restricted sale-price gap. -->
@@ -2198,27 +2221,6 @@
     Outputs depend on assumptions and local soft-funding availability.
     See the methodology note above for scope and limitations.
   </p>
-
-  <!-- Deal Mode Toggle -->
-  <fieldset style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp2) var(--sp3);margin-bottom:var(--sp3);">
-    <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Deal Mode</legend>
-    <div style="display:flex;flex-wrap:wrap;gap:var(--sp3);align-items:center;">
-      <label style="display:flex;align-items:center;gap:0.5rem;min-height:44px;cursor:pointer;font-size:var(--small);">
-        <input id="dc-mode-rental" type="radio" name="dc-deal-mode" value="rental" checked
-          style="width:16px;height:16px;flex-shrink:0;">
-        <span><strong>Rental LIHTC pro forma</strong></span>
-      </label>
-      <label style="display:flex;align-items:center;gap:0.5rem;min-height:44px;cursor:pointer;font-size:var(--small);">
-        <input id="dc-mode-ownership" type="radio" name="dc-deal-mode" value="ownership"
-          style="width:16px;height:16px;flex-shrink:0;">
-        <span><strong>For-sale ownership feasibility</strong></span>
-      </label>
-    </div>
-    <p style="font-size:var(--tiny);color:var(--muted);margin:0.3rem 0 0;">
-      Ownership mode sizes a per-unit subsidy gap for deed-restricted or shared-equity homes
-      using the same max affordable sale-price math as the HNA Affordable Ownership Need module.
-    </p>
-  </fieldset>
 
   <!-- Credit Rate Scenario Toggle -->
   <fieldset id="dc-credit-rate-scenario" data-dc-mode="rental" style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp2) var(--sp3);margin-bottom:var(--sp3);">
