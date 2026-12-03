@@ -337,6 +337,8 @@
     deals: 'data/deals/index.json', crossCounty: 'data/hna/cross-county-places.json', transit: 'data/hna/transit-zone-by-geography.json',
     thiz: 'data/policy/thiz-map-status.json', prop123: 'data/policy/prop123_jurisdictions.json',
     laws: 'data/policy/state-housing-laws.json', vacancy: 'data/hna/vacancy-status.json', sales: 'data/hna/assessor-sales.json',
+    // DOLA Output VI (paul, 2 Dec 2026): four baseline indicators by tract, the place-to-tract homes file and tract shapes.
+    dispBase: 'data/market/displacement-baseline-tracts.json', tractHomes: 'data/market/census2020-place-tract-housing-co.json', tractGeom: 'data/market/pma_tract_display_geometry.geojson',
     acsRel: 'data/hna/acs-reliability.json' };
   // Prop 123's steps, as the live chapter's compliance checklist sets them out, with the statute for each.
   var P123_STEPS = [
@@ -2763,12 +2765,15 @@
       var cgRaw = extraFile(isCounty ? EXTRA.chasGap : EXTRA.placeChas), vfRaw = extraFile(EXTRA.vacancy), lawsRaw = extraFile(EXTRA.laws);
       var cg = cgRaw || {}, chas = (isCounty ? cg.counties : cg.places) || {};
       var vf = vfRaw || {}, vac = (vf.geographies || {})[geoid];
+      var dispBase = extraFile(EXTRA.dispBase), xwalk = extraFile(EXTRA.tractHomes), tractGeom = extraFile(EXTRA.tractGeom);
       chas = chas[geoid];
       return { geoid: geoid, name: entry.label, isCounty: isCounty, countyFips: cf, countyName: countyName, profile: p, vac: vac, chas: chas,
         series: isCounty ? (ts && ts.incremental_units_needed_tenure_adjusted) : (pr && pr.incremental_tenure_adjusted),
         ownerShare: ts ? ts.owner_share : null, tooSmall: !!(pr && pr.too_small), laws: lawsRaw || {},
         loading: !cgRaw || !vfRaw || !lawsRaw || !cpj || (!isCounty && !pp),
-        baseYear: isCounty ? (cpj && cpj.baseYear) : (pr && pr.years ? pr.years[0] : null), acsLabel: acs };
+        baseYear: isCounty ? (cpj && cpj.baseYear) : (pr && pr.years ? pr.years[0] : null), acsLabel: acs,
+        dispBase: dispBase && dispBase.tracts ? dispBase : null, xwalk: xwalk && xwalk.places ? xwalk : null, tractGeom: tractGeom && tractGeom.features ? tractGeom : null,
+        dispLoading: !dispBase || !xwalk };
     };
     t.dola = function () {
       return global.LabHnaDola ? global.LabHnaDola.chapter(dolaInputs()) : '<p class="callout">The SB24-174 check did not load.</p>';
@@ -2784,19 +2789,20 @@
       var cu = o.loading || o.tooSmall ? null : D.catchUp(o.profile, o.vac, o.chas);
       var ku = o.loading || o.tooSmall ? null : D.keepUp(o.series, o.ownerShare, o.chas);
       var ac = ku ? D.accessible(o.profile, ku) : null;
+      var dp = D.displacement ? D.displacement(o, o.dispBase, o.xwalk) : null;
       var base = Number(o.baseYear) || 2024;
       var WORD = { met: 'Covered', town: 'The government supplies it', missing: 'Not built yet' };
       var j = pr && pr.j;
       return {
         // The LEHD file still in flight (extraFile marks it null until it answers; a failure is cached as {}) keeps the
         // payload waiting, so jobs by pay is not reported missing while it loads (Codex P2 on HA #3144).
-        loading: !!o.loading || !pr || !st || st.kind === 'loading' || extra[isCounty ? EXTRA.lehd(geoid) : EXTRA.lehdPlace] === null,
+        loading: !!o.loading || !pr || !st || st.kind === 'loading' || !!o.dispLoading || extra[isCounty ? EXTRA.lehd(geoid) : EXTRA.lehdPlace] === null,
         data: {
           status: D.statusText ? D.statusText(st, short, o) : '',
           tooSmall: !!o.tooSmall,
           years: base + '\u2013' + (base + 10),
           catchUp: cu, keepUp: ku, accessible: ac,
-          checklist: D.checklist({ catchUp: cu, keepUp: ku, accessible: ac, status: st }).map(function (r) {
+          checklist: D.checklist({ catchUp: cu, keepUp: ku, accessible: ac, status: st, displacement: dp }).map(function (r) {
             // Policy responses and market limits are in member chapters (What to do, What households can afford).
             var members = r[2] === 'met' && (r[4] === 'action' || r[4] === 'afford');
             return { ref: r[0], item: r[1], state: members ? 'Covered in the member chapters' : WORD[r[2]] || r[2], what: r[3] };

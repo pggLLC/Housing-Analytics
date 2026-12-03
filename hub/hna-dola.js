@@ -210,7 +210,7 @@
       ['IV', 'Jobs by annual wage', 'met', 'Jobs in three pay bands and by industry (LEHD LODES).', 'future'],
       ['V', 'Share of state and regional need, from jobs', o.status && o.status.regional ? 'town' : 'met',
         o.status && o.status.regional ? 'This government is inside the ' + o.status.regional.title + '; its allocation comes from that study.' : 'Table 3 shows the local study area. In-commuters are counted in the 20-year figure. The state’s own assessment (DOLA, released 9 November 2026) reports four regions, not single counties or towns.', 'future'],
-      ['VI', 'Areas at elevated risk of displacement', 'missing', 'Not built yet. DOLA’s tract-level displacement indicators and guidance set out the method.', null],
+      ['VI', 'Areas at elevated risk of displacement', o.displacement ? 'met' : 'missing', o.displacement ? 'Output VI below: DOLA’s four baseline indicators by tract and a starting category. The town adds local signs of pressure.' : 'The tract files for this place did not load.', o.displacement ? 'dola' : null],
       ['Rec.', 'Recommended policy and program responses', 'met', 'What to do about it: an action plan checklist, Prop 123 status and local support.', 'action'],
       ['VII', 'Water supply needs (recommended)', 'town', 'Needs the utility’s gallons per person per day.', null],
       ['VIII', 'Market limits on building (recommended)', 'met', 'Income needed to buy or rent the typical home, building-type fit and costs.', 'afford'],
@@ -266,8 +266,12 @@
         : 'The HNA’s files for this place do not hold every count the tables need (tenure, vacancy by status, or income tiers), so they are not drawn. Nothing is filled in by guess.') + '</p></section>';
     }
 
+    // 2b. Output VI, displacement risk by tract.
+    var dp = displacement(o, o.dispBase, o.xwalk);
+    h += displacementHtml(dp, short, o, o.tractGeom);
+
     // 3. DOLA's checklist, with what is met by data and what waits on the town.
-    var rows = checklist({ catchUp: cu, keepUp: ku, accessible: ac, status: st });
+    var rows = checklist({ catchUp: cu, keepUp: ku, accessible: ac, status: st, displacement: dp });
     var WORD = { met: 'Met by data', town: 'Town input needed', missing: 'Not built yet' };
     var count = { met: 0, town: 0, missing: 0 };
     rows.forEach(function (r) { count[r[2]]++; });
@@ -282,6 +286,8 @@
       '<p class="note">Items I to VI and the recommendations are what DOLA checks before it accepts an assessment (C.R.S. 24-32-3703(3)); VII and VIII are recommended (guide p. 7); (g), (h) and (i) are three of the ten baseline components it must show it considered (24-32-3702(2)). The rest of the ten are met across the chapters. Order follows DOLA’s <a href="' + SRC.selfCheck + '" rel="noopener">self-assessment checklist</a>.</p>' +
       '<div class="actions"><a class="button-link" href="' + MEMBER + 'developer-hna-input.html?geoid=' + esc(o.geoid) + '">Add town input (members)</a> ' +
       '<a class="button-link" href="' + MEMBER + 'developer-hap-survey.html?geoid=' + esc(o.geoid) + '">Choose action plan strategies (members)</a></div></section>';
+
+    h += kitHtml(o, short);
 
     h += '<p class="metric-source">Sources: <a href="' + SRC.act + '" rel="noopener">SB24-174, signed act</a> (C.R.S. 24-32-3702 to 3705); <a href="' + SRC.guide + '" rel="noopener">DOLA, Housing Needs Assessment Guide for Colorado Communities</a>, December 2024; ' +
       '<a href="' + SRC.plans + '" rel="noopener">DOLA, Housing Plans</a>; <a href="' + SRC.approved + '" rel="noopener">DOLA approved HNA list</a> and <a href="' + SRC.multilaw + '" rel="noopener">Multilaw applicability sheet</a>' + (st.asOf ? ' (copied ' + esc(longDate(st.asOf)) + ')' : '') + '. Regional coverage read ' + longDate(AS_OF) + '.</p>';
@@ -350,6 +356,221 @@
     return lead + lawLine(st.isCounty, hapLine());
   }
 
+  // DOLA Output VI, areas at elevated risk of displacement (paul, 2 Dec 2026: "build free displacement risk").
+  // DOLA, Displacement Risk Assessment Guidance v2 (31 July 2025), Table 1: four baseline indicators by census tract,
+  // each set against the Colorado rate, read from data/market/displacement-baseline-tracts.json (Housing-Analytics
+  // scripts/hna/build_displacement_baseline.py). Tracts are as published; a town's own line shows only figures the
+  // Census publishes for the town (renters and homes built before 1970, ACS DP04), never a tract split. The member
+  // site's displacement page (developer-sb174-pack) reads the same four the same way and adds the eight deeper-dive
+  // indicators, mobile home parks and a draft chapter.
+  // Starting category (DOLA's Table 7), from vulnerability only: DOLA's categories also turn on pressure (need against
+  // supply, and signs that displacement is happening), which only the town can supply.
+  var DISP = [
+    ['low', 'Low-income households (80% AMI or less)', 'Low income'],
+    ['rent', 'Renter households', 'Renters'],
+    ['rburd', 'Renters paying 30%+ of income', 'Rent burden'],
+    ['pre1970', 'Homes built before 1970', 'Pre-1970']
+  ];
+  var DISP_ALIAS = { '0812900': '0812910' }; // Central City: the 2020 Census tract file uses the newer place code
+
+  function dispTracts(geoid, xwalk) {
+    if (!xwalk) return [];
+    if (String(geoid).length === 5) {
+      return Object.keys(xwalk.tract_housing_units || {}).filter(function (t) { return t.slice(0, 5) === geoid; }).sort()
+        .map(function (t) { return { tract: t, ofPlace: null, homes: xwalk.tract_housing_units[t] }; });
+    }
+    var p = (xwalk.places || {})[geoid] || (xwalk.places || {})[DISP_ALIAS[geoid]];
+    if (!p) return [];
+    return p.tracts.map(function (r) { return { tract: r.tract_geoid, ofPlace: p.housing_units ? r.housing_units / p.housing_units : 0, homes: r.housing_units }; })
+      .sort(function (a, b) { return b.ofPlace - a.ofPlace || (a.tract < b.tract ? -1 : 1); });
+  }
+
+  function dispRate(v) { return v && v[1] ? v[0] / v[1] : null; }
+
+  // The four for the place itself, only where the Census publishes them for it (a county also from its whole tracts).
+  function dispPlace(key, profile, isCounty, rows) {
+    var a = profile || {};
+    if (key === 'rent' && n(a.DP04_0046E) != null && n(a.DP04_0047E) != null && a.DP04_0046E + a.DP04_0047E > 0) return n(a.DP04_0047E) / (n(a.DP04_0046E) + n(a.DP04_0047E));
+    if (key === 'pre1970' && ['DP04_0023E', 'DP04_0024E', 'DP04_0025E', 'DP04_0026E', 'DP04_0001E'].every(function (k) { return n(a[k]) != null; }) && a.DP04_0001E > 0)
+      return (n(a.DP04_0023E) + n(a.DP04_0024E) + n(a.DP04_0025E) + n(a.DP04_0026E)) / n(a.DP04_0001E);
+    if (!isCounty) return null;
+    var c = 0, u = 0;
+    rows.forEach(function (r) { var v = r.v[key]; if (v && v[1]) { c += v[0]; u += v[1]; } });
+    return u ? c / u : null;
+  }
+
+  function displacementCategory(hot, wide, counted) {
+    var t = function (k) { return k === 1 ? '1 tract' : k + ' tracts'; };
+    if (!counted) return null;
+    if (hot > 0 && hot < counted) return { name: 'Concentrated', why: hot + ' of ' + t(counted) + ' sit above the Colorado rate on three or more of DOLA’s four baseline indicators while the rest do not.' };
+    if (wide === counted) return { name: 'Non-concentrated', why: (counted === 1 ? 'The one tract sits' : 'All ' + t(counted) + ' sit') + ' above the Colorado rate on two or more of DOLA’s four baseline indicators' + (hot ? ' (' + hot + ' on three or more)' : '') + ', so vulnerability is spread across the place.' };
+    return { name: 'Potential', why: 'Vulnerable households are present, but ' + (wide ? 'only ' + wide + ' of ' + t(counted) + ' sit' : 'no tract sits') + ' above the Colorado rate on two or more baseline indicators' + (hot ? '' : ' and none on three or more') + '.' };
+  }
+
+  // o: { geoid, profile, isCounty }, base: displacement-baseline-tracts.json, xwalk: census2020-place-tract-housing-co.json
+  function displacement(o, base, xwalk) {
+    if (!base || !base.tracts || !base.state || !xwalk) return null;
+    var isCounty = String(o.geoid).length === 5, order = (base.meta && base.meta.order) || DISP.map(function (d) { return d[0]; });
+    var list = dispTracts(o.geoid, xwalk);
+    if (!list.length) return null;
+    var rows = list.map(function (r) {
+      var raw = base.tracts[r.tract] || [], v = {}, above = 0, known = 0;
+      DISP.forEach(function (d) {
+        var x = raw[order.indexOf(d[0])] || null, p = dispRate(x);
+        v[d[0]] = x;
+        if (p != null) { known++; if (base.state[d[0]] != null && p > base.state[d[0]]) above++; }
+      });
+      return { tract: r.tract, ofPlace: r.ofPlace, homes: r.homes, v: v, above: above, known: known };
+    });
+    // Tracts with almost none of a town's homes (under 2%) are listed but not counted toward the category.
+    var counted = rows.filter(function (r) { return isCounty || r.ofPlace >= 0.02; });
+    var hot = counted.filter(function (r) { return r.above >= 3; }).length, wide = counted.filter(function (r) { return r.above >= 2; }).length;
+    var place = {};
+    DISP.forEach(function (d) { place[d[0]] = dispPlace(d[0], o.profile, isCounty, rows); });
+    return { rows: rows, counted: counted.length, hot: hot, wide: wide, state: base.state, place: place, category: displacementCategory(hot, wide, counted.length) };
+  }
+
+  // A small map of the tracts, shaded by how many of the four sit above Colorado. geom: pma_tract_display_geometry.
+  function dispMap(d, geom, short) {
+    var want = {}, feats = [];
+    d.rows.forEach(function (r) { want[r.tract] = r; });
+    (geom && geom.features || []).forEach(function (f) { if (want[f.properties.GEOID]) feats.push(f); });
+    if (!feats.length) return '';
+    var w = 180, e = -180, s = 90, no = -90;
+    var each = function (g, fn) { (g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []).forEach(function (p) { p.forEach(function (ring) { ring.forEach(fn); }); }); };
+    feats.forEach(function (f) { each(f.geometry, function (c) { w = Math.min(w, c[0]); e = Math.max(e, c[0]); s = Math.min(s, c[1]); no = Math.max(no, c[1]); }); });
+    var k = Math.cos((s + no) / 2 * Math.PI / 180), W = 600, sc = Math.min(W / ((e - w) * k || 1), 420 / ((no - s) || 1)), H = Math.max(120, Math.round((no - s) * sc));
+    var X = function (lon) { return ((lon - w) * k * sc).toFixed(1); }, Y = function (lat) { return ((no - lat) * sc).toFixed(1); };
+    var path = function (g) { var out = ''; (g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []).forEach(function (p) { p.forEach(function (ring) { out += 'M' + ring.map(function (c) { return X(c[0]) + ' ' + Y(c[1]); }).join('L') + 'Z'; }); }); return out; };
+    var FILL = ['var(--map-0)', 'var(--map-1)', 'var(--map-2)', 'var(--map-4)', 'var(--map-5)'];
+    var shapes = feats.map(function (f) {
+      var r = want[f.properties.GEOID], few = r.ofPlace != null && r.ofPlace < 0.02;
+      var lab = 'Tract ' + r.tract.slice(5) + ': above Colorado on ' + r.above + ' of 4' + (few ? ' (under 2% of ' + short + '’s homes)' : '');
+      return '<path d="' + path(f.geometry) + '" fill="' + (r.known ? FILL[r.above] : 'var(--map-empty)') + '" stroke="var(--ink)" stroke-width="' + (few ? '0.6' : '1.4') + '"' + (few ? ' stroke-dasharray="3 3" fill-opacity="0.45"' : '') + '><title>' + esc(lab) + '</title></path>';
+    }).join('');
+    var key = '<ul class="dola-key" aria-hidden="true">' + [0, 1, 2, 3, 4].map(function (i) { return '<li><i style="background:' + FILL[i] + ';border:1px solid var(--line-strong)"></i>' + i + ' of 4</li>'; }).join('') + '</ul>';
+    return '<figure class="dola-disp-map">' + key + '<svg viewBox="0 0 ' + Math.round((e - w) * k * sc) + ' ' + H + '" role="img" aria-label="Census tracts of ' + esc(short) + ', shaded by how many of DOLA’s four baseline indicators sit above the Colorado rate">' + shapes + '</svg>' +
+      '<figcaption class="note">Census tracts (2020), shaded by how many of the four sit above the Colorado rate. A dashed tract holds under 2% of ' + esc(short) + '’s homes.</figcaption></figure>';
+  }
+
+  function displacementHtml(d, short, o, geom) {
+    var pctTxt1 = function (x) { return x == null ? '—' : (x * 100).toFixed(1) + '%'; };
+    var head = '<section class="dola-disp" aria-labelledby="dola-disp-h"><h2 id="dola-disp-h">Output VI · Areas at elevated risk of displacement</h2>';
+    if (!d) return head + '<p class="note">' + (o.dispLoading ? 'Reading the tract files…' : 'No census tracts on file for ' + esc(short) + ', so the tract check is not drawn.') + '</p></section>';
+    var cat = d.category;
+    var placeRows = DISP.map(function (x) {
+      var v = d.place[x[0]], st = d.state[x[0]];
+      return '<tr><th scope="row">' + x[1] + '</th><td class="n">' + (v == null ? '<span class="note">tracts only</span>' : (v > st ? '<strong>' + pctTxt1(v) + '</strong>' : pctTxt1(v))) + '</td><td class="n">' + pctTxt1(st) + '</td></tr>';
+    }).join('');
+    var tractRows = d.rows.map(function (r) {
+      var few = r.ofPlace != null && r.ofPlace < 0.02;
+      return '<tr' + (few ? ' class="dola-few"' : '') + '><th scope="row">' + r.tract.slice(5) + '</th>' + DISP.map(function (x) {
+        var p = dispRate(r.v[x[0]]), up = p != null && p > d.state[x[0]];
+        return '<td class="n' + (up ? ' dola-up' : '') + '">' + pctTxt1(p) + (up ? '<span class="visually-hidden"> (above Colorado)</span>' : '') + '</td>';
+      }).join('') + '<td class="n">' + r.above + ' of 4</td><td class="n">' + (r.ofPlace == null ? fmt(r.homes) : Math.round(r.ofPlace * 100) + '%') + '</td></tr>';
+    }).join('');
+    return head +
+      '<p class="chapter-finding" data-role="dola-disp-finding">' + (cat ? esc(short) + ': <strong>' + cat.name + '</strong>, as a starting point. ' + esc(cat.why) : 'No tract here holds enough of ' + esc(short) + '’s homes to count.') + '</p>' +
+      '<p>DOLA asks each assessment to find the neighbourhoods where residents are most exposed to being pushed out. Its guide starts with four indicators for each census tract, set against Colorado. DOLA’s categories also depend on pressure: rents and prices rising faster than incomes, sales and evictions. Only the town can supply that, so this is where its assessment starts, not where it ends.</p>' +
+      '<div class="dola-two"><div><h3>' + esc(short) + ' against Colorado</h3><table class="dola-num"><thead><tr><th scope="col">Indicator</th><th scope="col">' + esc(short) + '</th><th scope="col">Colorado</th></tr></thead><tbody>' + placeRows + '</tbody></table>' +
+      (o.isCounty ? '' : '<p class="note">A town line shows only figures the Census publishes for the town itself. HUD publishes no town table for the two CHAS rows, so those are read by tract.</p>') + '</div>' +
+      '<div>' + dispMap(d, geom, short) + '</div></div>' +
+      '<h3>Each tract</h3><div class="table-scroll" role="region" aria-label="Displacement indicators by tract" tabindex="0"><table class="dola-num"><thead><tr><th scope="col">Tract</th>' +
+      DISP.map(function (x) { return '<th scope="col">' + x[2] + '</th>'; }).join('') + '<th scope="col">Above Colorado</th><th scope="col">' + (o.isCounty ? 'Homes' : 'Share of homes') + '</th></tr></thead><tbody>' + tractRows + '</tbody></table></div>' +
+      '<p class="note">Shaded, bold figures sit above the Colorado rate. ' + (o.isCounty ? '' : 'Tracts holding under 2% of ' + esc(short) + '’s homes are listed but not counted. ') + 'Starting category, from DOLA’s Table 7: Concentrated when some tracts sit above Colorado on three or more of the four and others do not; Non-concentrated when every tract sits above on two or more; Potential otherwise.</p>' +
+      '<p class="metric-source">Method: <a href="' + SRC.displacement + '" rel="noopener">DOLA, Displacement Risk Assessment Guidance v2</a>, 31 July 2025, Tables 1 and 7. Low income and renters paying 30%+: <a href="' + SRC.chas + '" rel="noopener">HUD CHAS 2018–2022</a> by tract. Renters: ACS 2020–2024 B25003. Homes built before 1970: <a href="https://data.census.gov/table/ACSDT5Y2024.B25034" rel="noopener">ACS 2020–2024 B25034</a>. Tract homes: 2020 Census. Members also see the eight deeper-dive indicators, mobile home parks by tract and a draft chapter.</p></section>';
+  }
+
+  // The filing kit (paul, 2 Dec 2026: "build the filing kit"; the forms are free "but require the user to request
+  // them"). The State check covers the counting; the rest of a filing comes as a kit a town asks for. The form posts to
+  // the member site's one open address (coho-backend src/kit-request.mjs), which keeps the request for the team and puts
+  // it in paul's daily email. If it can't (the address not opened yet, offline), the visitor gets an email to
+  // info@cohoanalytics.com with the request written out instead. The draft lives here, not in the page, so a redraw
+  // while files load keeps what was typed.
+  var KIT_TO = 'info@cohoanalytics.com';
+  var KIT_PARTS = [
+    ['displacement', 'Displacement risk detail', 'eight more indicators, mobile home parks and a draft Output VI chapter'],
+    ['resources', 'Water and local resource forms', 'the questions for Outputs VII and VIII and local funds, for staff to fill in'],
+    ['community', 'Community input kit', 'a short resident survey, an employer survey and a meeting outline'],
+    ['pipeline', 'Planned homes list', 'a fill-in list of homes approved, under review or being built'],
+    ['tables', 'DOLA-layout tables', 'Tables 1 to 4 above, in DOLA’s order, ready to paste'],
+    ['resolution', 'Sample resolution', 'the governing body’s acceptance, a draft for the town attorney']
+  ];
+  var KIT_ROLES = ['Town staff', 'Elected official', 'Consultant', 'Housing authority', 'Other'];
+  var kit = {};
+  function kitState(geoid, short) {
+    if (!kit[geoid]) kit[geoid] = { name: '', town: short, role: 'Town staff', email: '', note: '', parts: KIT_PARTS.map(function (k) { return k[0]; }), opened: Date.now(), sent: null, msg: '', busy: false };
+    return kit[geoid];
+  }
+  function kitBody(k, geoid) {
+    return 'Filing kit request\n\nName: ' + k.name + '\nTown or county: ' + k.town + (geoid ? ' (' + geoid + ')' : '') + '\nRole: ' + k.role + '\nEmail: ' + k.email +
+      '\nParts: ' + KIT_PARTS.filter(function (p) { return k.parts.indexOf(p[0]) !== -1; }).map(function (p) { return p[1]; }).join(', ') + (k.note ? '\nNote: ' + k.note : '') + '\n';
+  }
+  function kitMailto(k, geoid) {
+    return 'mailto:' + KIT_TO + '?subject=' + encodeURIComponent('Filing kit request: ' + k.town) + '&body=' + encodeURIComponent(kitBody(k, geoid));
+  }
+  function kitHtml(o, short) {
+    var g = o.geoid, k = kitState(g, short), id = function (f) { return 'kit-' + f + '-' + g; };
+    var head = '<section class="dola-kit" aria-labelledby="dola-kit-h"><h2 id="dola-kit-h">Request the filing kit</h2>';
+    if (k.sent) return head + '<p class="dola-flag dola-ok" role="status"><strong>Request received' + (k.sent.ref ? ' (ref ' + esc(k.sent.ref) + ')' : '') + '.</strong> We will email ' + esc(k.email) + ' to set up a short call, then send the kit.</p></section>';
+    return head +
+      '<p>This chapter does the counting DOLA asks for. The rest of a filing comes as a free kit: we send it by email after a short call. ' + esc(short) + '’s council or board still accepts the assessment and sends it to DOLA; the kit includes a sample resolution for that.</p>' +
+      '<form class="dola-kit-form" data-action="dola-kit" data-geoid="' + esc(g) + '" novalidate>' +
+      '<div class="dola-kit-grid">' +
+      '<label for="' + id('name') + '">Your name<input id="' + id('name') + '" name="name" autocomplete="name" required value="' + esc(k.name) + '"></label>' +
+      '<label for="' + id('town') + '">Town or county<input id="' + id('town') + '" name="town" required value="' + esc(k.town) + '"></label>' +
+      '<label for="' + id('role') + '">Your role<select id="' + id('role') + '" name="role">' + KIT_ROLES.map(function (r) { return '<option' + (r === k.role ? ' selected' : '') + '>' + r + '</option>'; }).join('') + '</select></label>' +
+      '<label for="' + id('email') + '">Work email<input id="' + id('email') + '" name="email" type="email" autocomplete="email" required value="' + esc(k.email) + '"></label>' +
+      '</div><fieldset><legend>Which parts?</legend><ul class="dola-kit-parts">' + KIT_PARTS.map(function (p) {
+        return '<li><label><input type="checkbox" name="parts" value="' + p[0] + '"' + (k.parts.indexOf(p[0]) !== -1 ? ' checked' : '') + '> <span><strong>' + p[1] + '</strong>: ' + p[2] + '</span></label></li>';
+      }).join('') + '</ul></fieldset>' +
+      '<label for="' + id('note') + '">Anything we should know (optional)<textarea id="' + id('note') + '" name="note" rows="2" maxlength="500">' + esc(k.note) + '</textarea></label>' +
+      '<div class="dola-kit-hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
+      '<div class="actions"><button type="submit"' + (k.busy ? ' disabled' : '') + '>' + (k.busy ? 'Sending…' : 'Request the kit') + '</button></div>' +
+      '<p class="dola-kit-msg" role="status" aria-live="polite">' + k.msg + '</p>' +
+      '<p class="note">We use your email only to send the kit and follow up. It is not shared or published.</p></form></section>';
+  }
+  function kitProblem(k) {
+    if (!k.name.trim()) return 'Please add your name.';
+    if (!k.town.trim()) return 'Please add the town or county.';
+    if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(k.email.trim())) return 'Please add a work email we can reply to.';
+    if (!k.parts.length) return 'Please tick at least one part of the kit.';
+    return '';
+  }
+  function kitRedraw() { if (global.LabShell && global.LabShell.render) global.LabShell.render(); }
+  if (global.document && global.document.addEventListener) {
+    var kitRead = function (form) {
+      var g = form.getAttribute('data-geoid'), k = kit[g];
+      if (!k) return null;
+      ['name', 'town', 'role', 'email', 'note'].forEach(function (f) { var el = form.elements[f]; if (el) k[f] = String(el.value || ''); });
+      k.parts = Array.prototype.filter.call(form.querySelectorAll('input[name="parts"]'), function (c) { return c.checked; }).map(function (c) { return c.value; });
+      return { g: g, k: k };
+    };
+    global.document.addEventListener('input', function (ev) { var f = ev.target.closest && ev.target.closest('form[data-action="dola-kit"]'); if (f) kitRead(f); });
+    global.document.addEventListener('change', function (ev) { var f = ev.target.closest && ev.target.closest('form[data-action="dola-kit"]'); if (f) kitRead(f); });
+    global.document.addEventListener('submit', function (ev) {
+      var form = ev.target.closest && ev.target.closest('form[data-action="dola-kit"]');
+      if (!form) return;
+      ev.preventDefault();
+      var r = kitRead(form);
+      if (!r || r.k.busy) return;
+      var k = r.k, bad = kitProblem(k), hp = form.elements.website ? form.elements.website.value : '';
+      if (bad) { k.msg = esc(bad); kitRedraw(); return; }
+      k.busy = true; k.msg = ''; kitRedraw();
+      var fail = function (why) {
+        k.busy = false;
+        k.msg = esc(why || 'The request could not be sent from here.') + ' <a href="' + esc(kitMailto(k, r.g)) + '">Email it to ' + KIT_TO + '</a> instead (the message is written for you).';
+        kitRedraw();
+      };
+      if (typeof global.fetch !== 'function') return fail();
+      global.fetch(MEMBER + 'api/kit-request', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, credentials: 'omit',
+        body: JSON.stringify({ name: k.name, town: k.town, geoid: r.g, role: k.role, email: k.email, parts: k.parts, note: k.note, website: hp, opened: k.opened }) })
+        .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { return { ok: res.ok, j: j }; }); })
+        .then(function (x) { if (x.ok && x.j && x.j.ok) { k.busy = false; k.sent = { ref: x.j.ref || '' }; kitRedraw(); } else fail(x.j && x.j.error); })
+        .catch(function () { fail(); });
+    });
+  }
+
   // The status lead as plain text, for the free summary's files (jsPDF text and workbook cells, never HTML). One pass
   // drops every character from a '<' to its '>', so no '<' can survive (CodeQL on HA #3144 flagged a regex strip).
   function statusText(st, short, o) {
@@ -361,7 +582,7 @@
     return out.split('&amp;').join('&').replace(/\s+/g, ' ').replace(/ ([.,;:])/g, '$1').trim();
   }
 
-  var api = { AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo };
+  var api = { AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo, DISP: DISP, displacement: displacement, displacementCategory: displacementCategory, KIT_PARTS: KIT_PARTS, kitBody: kitBody, kitProblem: kitProblem };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.LabHnaDola = api;
 })(typeof window !== 'undefined' ? window : this);

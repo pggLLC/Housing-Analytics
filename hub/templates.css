@@ -1949,3 +1949,24 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 }
 /* A later estimate beside sourced figures (2026 estimate, site/viz.js figure o.est): its own labelled line under the chart. */
 .viz .viz-est { margin: .5rem 0 0; font-size: 1rem; color: var(--ink); max-width: 65ch; }
+/* DOLA Output VI (hna-dola.js displacementHtml): tract table and map. */
+.dola-disp .dola-num td.dola-up, .dola-disp .dola-num td.dola-up strong { font-weight: 700; background: color-mix(in srgb, var(--map-2) 45%, transparent); }
+.dola-disp .dola-num tbody th { font-weight: 600; }
+.dola-disp tr.dola-few { color: var(--muted); }
+.dola-disp .table-scroll { position: relative; } /* keeps the hidden "(above Colorado)" words inside the scroll box */
+.dola-disp-map { margin: 0; }
+.dola-disp-map svg { width: 100%; height: auto; max-height: 420px; display: block; }
+.dola-disp-map figcaption { margin-top: .3rem; }
+/* The filing kit request (hna-dola.js kitHtml). */
+.dola-kit-form { display: grid; gap: .9rem; max-width: 46rem; }
+.dola-kit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: .8rem 1rem; }
+.dola-kit-form label { display: grid; gap: .3rem; font-weight: 600; }
+.dola-kit-form input:not([type="checkbox"]), .dola-kit-form select, .dola-kit-form textarea { font: inherit; font-size: 16px; min-height: 44px; padding: .5rem .6rem; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--card); color: var(--ink); width: 100%; }
+.dola-kit-form fieldset { border: 0; padding: 0; margin: 0; }
+.dola-kit-form legend { font-weight: 600; margin-bottom: .4rem; }
+.dola-kit-parts { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+.dola-kit-parts label { display: flex; gap: .55rem; align-items: flex-start; font-weight: 400; }
+.dola-kit-parts input { width: 20px; height: 20px; margin-top: .15rem; flex: none; }
+.dola-kit-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.dola-kit-msg:empty { display: none; }
+.dola-kit-msg { margin: 0; color: var(--rust); }
