@@ -52,7 +52,12 @@ try {
         firstInCard: card.firstElementChild === mode,
         modeTop: mode.getBoundingClientRect().top, titleTop: title.getBoundingClientRect().top,
         legend: mode.querySelector('legend').textContent.trim(),
-        labels: [...mode.querySelectorAll('label')].map((l) => l.textContent.trim().replace(/\s+/g, ' ')),
+        // Each option's words and the heading it switches on (the text without the glossary popover's own words).
+        rentalLabel: (document.getElementById('dc-mode-rental').closest('label').querySelector('strong') || {}).innerText || '',
+        saleLabel: (document.getElementById('dc-mode-ownership').closest('label').querySelector('strong') || {}).innerText || '',
+        rentalHeading: (title.querySelector('[data-dc-mode="rental"]') || {}).textContent || '',
+        saleHeading: (title.querySelector('[data-dc-mode="ownership"]') || {}).textContent || '',
+        shownMode: [...title.querySelectorAll('span[data-dc-mode]')].filter((e) => e.getClientRects().length).map((e) => e.getAttribute('data-dc-mode')).join(','),
         title: seen('#dealCalcTitle span').join(' | '),
         lihtcAboveSale: (() => {
           const t = title.getBoundingClientRect().top, sale = document.getElementById('dc-mode-ownership').getBoundingClientRect().top;
@@ -62,19 +67,24 @@ try {
     });
     const r = await read();
     ok(r.before && r.firstInCard && r.modeTop < r.titleTop, width + 'px: the rental / for-sale choice comes first in the card, above the heading: ' + JSON.stringify(r));
-    ok(r.legend === 'What are you working on?', width + 'px: the choice asks what you are working on: ' + r.legend);
-    ok(r.labels[0] === 'Rental homes with tax credits (LIHTC)' && r.labels[1] === 'Homes for sale', width + 'px: the two choices name rental with tax credits and homes for sale: ' + r.labels.join(' / '));
-    ok(r.title === 'LIHTC Feasibility Calculator', width + 'px: rental shows the LIHTC heading: ' + r.title);
+    ok(r.legend.length > 0 && r.rentalLabel.trim() && r.saleLabel.trim(), width + 'px: the choice has a question and two worded options');
+    // The words agree with the heading each option switches on (AGENTS.md: guards check agreement, not wording):
+    // the program the rental heading names is named in the rental option, the for-sale option says sale as its
+    // heading does, and the for-sale option never names the rental tax credit program.
+    const program = (/\b(LIHTC|tax credits?)\b/i.exec(r.rentalHeading) || [])[1];
+    ok(program && new RegExp('\\b' + program + '\\b', 'i').test(r.rentalLabel), width + 'px: the rental option names the program its heading names (' + program + '): ' + r.rentalLabel + ' / ' + r.rentalHeading);
+    ok(/\b(sale|sell)/i.test(r.saleHeading) && /\b(sale|sell)/i.test(r.saleLabel) && !/LIHTC|tax credit/i.test(r.saleLabel), width + 'px: the for-sale option and its heading both say sale, and the option names no tax credit: ' + r.saleLabel + ' / ' + r.saleHeading);
+    ok(r.shownMode === 'rental', width + 'px: with rental picked, only the rental heading shows: ' + r.title);
     ok(!r.lihtcAboveSale, width + 'px: no LIHTC heading sits above the homes-for-sale choice');
     await tab.check('#dc-mode-ownership');
     await tab.waitForTimeout(300);
     const o = await read();
-    ok(o.title === 'For-Sale Ownership Feasibility Calculator', width + 'px: picking homes for sale switches the heading: ' + o.title);
+    ok(o.shownMode === 'ownership', width + 'px: picking homes for sale shows only the for-sale heading: ' + o.title);
     const lihtcNote = await tab.evaluate(() => [...document.querySelectorAll('#dealCalcTitle ~ [role="note"]')].filter((e) => e.getClientRects().length).map((e) => e.textContent).join(' '));
     ok(!/qualified basis|CHFA's credit limits/.test(lihtcNote) && /max affordable sale price/.test(lihtcNote), width + 'px: in for-sale mode the disclosure is the ownership one');
     await tab.check('#dc-mode-rental');
     await tab.waitForTimeout(300);
-    ok((await read()).title === 'LIHTC Feasibility Calculator', width + 'px: back to rental restores the LIHTC heading');
+    ok((await read()).shownMode === 'rental', width + 'px: back to rental restores the rental heading');
     ok(errors.length === 0, width + 'px: no page errors: ' + errors.slice(0, 3).join(' | '));
     await ctx.close();
   }
