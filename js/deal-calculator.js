@@ -4794,11 +4794,19 @@
     // The year the deferred fee is repaid, as the exit analysis shows it ("Year 7"). Not repaid within the hold, or no
     // fee deferred, is a fact with no year, so the value is null and the reason says which.
     if (mode !== 'ownership') {
+      // The engine's own reason comes first (an unknown fee or hold is unknown, not zero: AGENTS.md); only a known
+      // fee of exactly 0, or a known fee still owed at a known hold, is stated as a fact (Codex P2 on #3167).
       var dfYr = result && result.exit && Number.isInteger(result.exit.dfYr) ? result.exit.dfYr : null;
-      var hold = result && result.exit ? Number(result.exit.holdYears) : NaN;
+      var exitObj = result && result.exit;
+      var hold = exitObj && typeof exitObj.holdYears === 'number' && isFinite(exitObj.holdYears) && exitObj.holdYears > 0 ? exitObj.holdYears : null;
+      var fee = result && typeof result.deferredDevFee === 'number' && isFinite(result.deferredDevFee) ? result.deferredDevFee : null;
+      var engineWhy = result && result.unavailable && result.unavailable['exit.dfYr'];
       var dfWhy = dfYr != null ? null : !result ? 'The deal calculation is unavailable.'
-        : !(Number(result.deferredDevFee) > 0) ? 'No developer fee is deferred.'
-        : isFinite(hold) ? 'The deferred fee is not repaid within the ' + hold + '-year hold.' : 'The hold period is unavailable.';
+        : engineWhy ? engineWhy
+        : fee == null ? ((result.unavailable && result.unavailable.deferredDevFee) || 'The deferred developer fee is unavailable.')
+        : fee === 0 ? 'No developer fee is deferred.'
+        : hold != null ? 'The deferred fee is not repaid within the ' + hold + '-year hold.'
+        : ((result.unavailable && (result.unavailable['exit.holdYears'])) || 'The hold period is unavailable.');
       records.deferredFeeRepaidYear = { value: dfYr, display: dfYr != null ? 'Year ' + dfYr : 'Unavailable — ' + dfWhy, unavailableReason: dfWhy };
     }
     // #2161: an added credit's results travel with the deal only when one is entered.

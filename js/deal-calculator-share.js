@@ -588,9 +588,11 @@
     var rows = [];
     function slug(t, i) { var k = String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return k || String(i + 1); }
     function money(v) { return (v < 0 ? '-$' : '$') + Math.round(Math.abs(v)).toLocaleString('en-US'); }
-    function add(key, v, style, why) {
-      var ok = typeof v === 'number' && isFinite(v);
-      var reason = ok ? '' : (why || 'Not computed for this deal.');
+    // reason: the schedule's own validation reason; when it is given the figure was rejected, so it is withheld even
+    // if a number was computed (Codex P2 on #3167). none: what an empty value means when there is no reason.
+    function add(key, v, style, reason, none) {
+      var ok = !reason && typeof v === 'number' && isFinite(v);
+      reason = ok ? '' : (reason || none || 'Not computed for this deal.');
       rows.push(['lender.' + key, ok ? v : '', ok ? (style === 'ratio' ? v.toFixed(2) + 'x' : style === 'month' ? 'Month ' + v : style === 'year' ? 'Year ' + v : money(v)) : 'Unavailable — ' + reason, reason]);
     }
     if (!ls || !ls.schedules) { add('schedules', null, null, ls && ls.unavailableReason); return rows; }
@@ -604,15 +606,16 @@
     add('budget.lowestDscr', b.lowestDscr, 'ratio', b.coverageReason || b.reason); add('budget.lowestYear', b.lowestYear, 'year', b.coverageReason || b.reason);
     (st.cases || []).forEach(function (c, i) { add('stress.' + slug(c.label, i) + '.lowestDscr', c.lowestDscr, 'ratio', c.reason || st.reason); });
     var rep = rs.replacement || {};
-    add('reserves.replacementFirstShortYear', rep.firstShort, 'year', rep.reason || (rep.rows ? 'The replacement reserve never runs short.' : null));
+    add('reserves.replacementFirstShortYear', rep.firstShort, 'year', rep.reason, rep.rows ? 'The replacement reserve never runs short.' : null);
     (ex.capRange || []).forEach(function (c, i) {
       var at = 'exit.cap' + (typeof c.cap === 'number' ? (c.cap * 100).toFixed(2).replace('.', '_') + 'pct' : String(i + 1));
-      add(at + '.value', c.value, null, c.reason || ex.valueReason);
-      add(at + '.afterDebt', c.afterDebt, null, c.reason || ex.valueReason);
+      // A case's own reason (debt at the exit unknown) leaves its value standing, as the panel shows it.
+      add(at + '.value', c.value, null, ex.reason || ex.valueReason, c.reason);
+      add(at + '.afterDebt', c.afterDebt, null, ex.reason || ex.valueReason, c.reason);
     });
     var mp = ex.minimumPrice || {}, rf = ex.refinance || {}, hd = ex.hold || {};
-    add('exit.minimumPrice', mp.price, null, mp.reason); add('exit.refinanceCashOut', rf.cashOut, null, rf.reason);
-    add('exit.holdCashFlow', hd.cumulativeCashFlow, null, hd.reason);
+    add('exit.minimumPrice', mp.price, null, ex.reason || mp.reason); add('exit.refinanceCashOut', rf.cashOut, null, ex.reason || rf.reason);
+    add('exit.holdCashFlow', hd.cumulativeCashFlow, null, ex.reason || hd.reason);
     return rows;
   }
   function buildSnapshot() {

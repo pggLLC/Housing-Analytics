@@ -284,8 +284,8 @@
     else kv.push(['Lowest coverage, 15 years', times(b.lowestDscr) + (num(b.lowestYear) ? ' in year ' + b.lowestYear : '')]);
     if (!rp.reason && rp.rows) kv.push(['Replacement reserve', num(rp.firstShort) ? 'runs short in year ' + rp.firstShort : 'never runs short']);
     var mp = ex.minimumPrice || {}, rf = ex.refinance || {};
-    if (!mp.reason && num(mp.price)) kv.push(['Minimum sale price (debt plus exit taxes)', money(mp.price)]);
-    if (!rf.reason && num(rf.cashOut)) kv.push(['Refinance cash out', money(rf.cashOut)]);
+    if (!ex.reason && !mp.reason && num(mp.price)) kv.push(['Minimum sale price (debt plus exit taxes)', money(mp.price)]);
+    if (!ex.reason && !rf.reason && num(rf.cashOut)) kv.push(['Refinance cash out', money(rf.cashOut)]);
     w.kv(kv.map(function (p) { return [clean(p[0]), clean(p[1])]; }));
     if (!cv.reason && cv.cases && cv.cases.length) {
       w.table(T(['Conversion case', 'Permanent loan', 'Short at conversion'], cv.cases.map(function (c) {
@@ -297,9 +297,9 @@
         return [c.label, c.reason ? 'not available' : times(c.lowestDscr), num(c.lowestYear) ? String(c.lowestYear) : ''];
       })));
     }
-    if (!ex.valueReason && ex.capRange && ex.capRange.length) {
+    if (!ex.reason && !ex.valueReason && ex.capRange && ex.capRange.length) {
       w.table(T(['Exit cap rate', 'Value', 'After paying all debt'], ex.capRange.map(function (c) {
-        return [pct(c.cap, 2), c.reason ? 'not available' : money(c.value), c.reason ? '' : money(c.afterDebt)];
+        return [pct(c.cap, 2), money(c.value), money(c.afterDebt)];
       })));
     }
     w.para('Every month and year of these schedules is in the deal file (lenderSchedules).', 8, 'italic', [90, 90, 90], 0, 4);

@@ -54,7 +54,7 @@ const SHOWN = {
   sponsorReturn: 'dc-exit-sponsor-irr', returnOnDeferredFee: 'dc-exit-irr', deferredFeeRepaidYear: 'dc-exit-defyr'
 };
 
-async function open(browser, origin) {
+async function open(browser, origin, extra) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.addInitScript(PDF_STUB);
@@ -69,6 +69,7 @@ async function open(browser, origin) {
     ['dc-pf-mgmt-pct', '6'], ['dc-pf-capital-needs', '10:300000'], ['dc-after-refi-rate', '6'], ['dc-after-taxes', '500000']]) {
     await page.evaluate(([i, val]) => { const el = document.getElementById(i); el.value = val; el.dispatchEvent(new Event('input', { bubbles: true })); }, [id, v]);
   }
+  if (extra) await page.evaluate(extra);
   await page.evaluate(() => window.__DealCalc.recalculate());
   await page.waitForTimeout(300);
   const view = await page.evaluate(async ids => {
@@ -117,7 +118,10 @@ async function run() {
     ok(r.schedules.exit.capRange.every(c => c.value == null || m.panel.includes(money(c.value))), 'the panel shows each exit value the files carry');
     // The PDF names them too.
     ok(m.pdf, 'the report was made');
-    for (const h of ['Stress tests, year 1', 'Lender schedules', 'Conversion case', '15-year stress case', 'Exit cap rate']) ok(pdf.includes(h), 'PDF: "' + h + '" is there');
+    // The PDF's lender tables agree with the engine's records, row for row (not pinned to heading words).
+    for (const c of r.schedules.conversion.cases) ok(pdf.includes(norm(c.label)) && pdf.includes(money(c.permanent)), 'PDF: conversion case "' + c.label + '" with its permanent loan ' + money(c.permanent));
+    for (const c of r.schedules.stress.cases) ok(pdf.includes(norm(c.label)) && pdf.includes(c.lowestDscr.toFixed(2) + 'x'), 'PDF: 15-year stress case "' + c.label + '" with its lowest coverage');
+    for (const c of r.schedules.exit.capRange) ok(c.value == null || pdf.includes(money(c.value)), 'PDF: value at the ' + (c.cap * 100).toFixed(2) + '% cap');
     for (const key of ['stressRent10Noi', 'stressRent10Dscr', 'stressCombinedDscr', 'developerFeeAtClosing', 'sponsorReturn', 'returnOnDeferredFee']) {
       ok(pdf.includes(norm(out[key].display)), 'PDF: ' + key + ' ' + out[key].display);
     }
@@ -130,11 +134,26 @@ async function run() {
     ok(p.snapshot.lenderSchedules.schedules === null && /member tool/.test(p.snapshot.lenderSchedules.unavailableReason), 'public site: the deal file names the member tool instead of the schedules');
     ok(pcsv['lender.schedules'] && pcsv['lender.schedules'].value === null && /member tool/.test(pcsv['lender.schedules'].unavailableReason), 'public site: the CSV says so, with no figure');
     ok(!Object.keys(pcsv).some(k => k.startsWith('lender.') && k !== 'lender.schedules'), 'public site: no lender schedule figures in the CSV');
-    ok(!ppdf.includes('Conversion case') && /member tool/.test(ppdf), 'public site: the PDF names the member tool, with no schedule tables');
+    ok(ppdf.includes(norm(p.snapshot.lenderSchedules.unavailableReason)), 'public site: the PDF gives the deal file\'s reason for the lender schedules');
+    ok(!r.schedules.conversion.cases.some(c => Math.round(c.permanent) !== Math.round(r.mortgage) && ppdf.includes(money(c.permanent))) && !ppdf.includes(money(d.peakBalance)), 'public site: no lender schedule figure in the PDF');
     for (const [key] of Object.entries(SHOWN)) {
       ok(norm(p.snapshot.outputs[key].display) === norm(p.shown[key]), 'public site: ' + key + ' matches the page');
     }
     assert.deepEqual(p.errors, [], 'public site: no page errors'); checks++;
+
+    // ── Unknown is not zero (Codex P2s on #3167) ──
+    // Operating cost cleared: the deferred fee is unknown, so the repayment year carries the engine's reason.
+    const u = await open(browser, MEMBER_ORIGIN, () => { document.querySelectorAll('#dc-op-lines input[id^="dc-op-"]').forEach(i => { i.value = ''; }); });
+    const uy = u.snapshot.outputs.deferredFeeRepaidYear;
+    ok(u.result.exit.dfYr == null && u.result.unavailable['exit.dfYr'], 'no operating cost: the engine has no repayment year and says why');
+    ok(uy.value === null && uy.unavailableReason === u.result.unavailable['exit.dfYr'], 'no operating cost: the files give the engine\'s reason (' + uy.unavailableReason + '), not "no fee deferred"');
+    // A rejected input: a figure the schedule computed but refused is withheld in the CSV, with the schedule's reason.
+    const n = await open(browser, MEMBER_ORIGIN, () => { const el = document.getElementById('dc-after-taxes'); el.value = '-500000'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+    const mp = n.result.schedules.exit.minimumPrice, ncsv = csvRecords(n.csv);
+    ok(mp.reason, 'negative exit taxes: the schedule rejects them (' + mp.reason + ')');
+    ok(ncsv['lender.exit.minimumPrice'].value === null && ncsv['lender.exit.minimumPrice'].unavailableReason === mp.reason, 'negative exit taxes: the CSV withholds the minimum price with the schedule\'s reason');
+    ok(n.pdf && (typeof mp.price !== 'number' || !norm(n.pdf).includes(money(mp.price))), 'negative exit taxes: the PDF withholds it too');
+    assert.deepEqual([...u.errors, ...n.errors], [], 'no page errors'); checks++;
   } finally { await browser.close(); }
   console.log('deal-file-lender-parity: PASS (' + checks + ' checks)');
 }
