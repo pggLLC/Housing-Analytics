@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T22:23:24.654405Z",
+  "generated": "2026-12-03T22:26:28.388990Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -1254,7 +1254,7 @@
     "data/hna/chas_affordable_available.json": {
       "featureCount": 64,
       "placeholder": false,
-      "bytes": 1141034
+      "bytes": 1272202
     },
     "data/hna/combined-regions.json": {
       "featureCount": 0,

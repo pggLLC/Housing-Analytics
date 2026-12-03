@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-03T22:22:31.293Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-03T22:25:42.574Z. Do not edit by hand.
 
 ---
 
@@ -71,7 +71,7 @@
 | `market-analysis.html` | Market Analysis | COHO Analytics | 159.9 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 8.8 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 102.2 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 102.8 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 7.7 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -341,7 +341,7 @@
 | `data/hna/assessor-sales.json` | 99.1 KB | ✅ | — |
 | `data/hna/benchmarks.json` | 9.1 KB | ✅ | — |
 | `data/hna/chas_affordability_gap.json` | 162.7 KB | ✅ | — |
-| `data/hna/chas_affordable_available.json` | 1.09 MB | ✅ | — |
+| `data/hna/chas_affordable_available.json` | 1.21 MB | ✅ | — |
 | `data/hna/combined-regions.json` | 1.4 KB | ✅ | — |
 | `data/hna/cross-county-places.json` | 9.7 KB | ✅ | — |
 | `data/hna/derived/geo-derived.json` | 6.2 KB | ✅ | — |
@@ -2132,7 +2132,7 @@
 | `test/census-acs-state-tenure-field.test.js` | 1.2 KB |
 | `test/census-dashboard-scope.test.js` | 2.3 KB |
 | `test/chart-id-coherence.test.js` | 4.5 KB |
-| `test/chas-affordable-available.test.js` | 7.3 KB |
+| `test/chas-affordable-available.test.js` | 9.0 KB |
 | `test/chas-tier-shares.test.js` | 6.9 KB |
 | `test/chfa-award-coverage.test.mjs` | 5.0 KB |
 | `test/chfa-cost-basis-limits.test.js` | 5.7 KB |
