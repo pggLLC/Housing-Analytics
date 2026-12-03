@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-03T09:35:05.782Z",
+    "generated_at": "2026-12-03T15:36:49.035Z",
     "root": "data/",
-    "file_count": 2014,
-    "total_size_bytes": 248302281,
+    "file_count": 2016,
+    "total_size_bytes": 248324823,
     "kinds": {
-      "json": 1965,
+      "json": 1967,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-03T06:30:09.819Z",
+      "mtime": "2026-12-03T15:36:44.165Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -37476,6 +37476,33 @@
       ]
     },
     {
+      "path": "market/affordable_vacancy_reports_co.json",
+      "kind": "json",
+      "size_bytes": 4073,
+      "mtime": "2026-12-03T15:34:33.167Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "reports"
+      ],
+      "key_count": 2,
+      "primary_array_key": "reports",
+      "primary_array_length": 4,
+      "primary_array_first_keys": [
+        "id",
+        "measure",
+        "geography",
+        "counties",
+        "vacancy_pct",
+        "quarter",
+        "quarter_inferred",
+        "reported",
+        "context",
+        "source",
+        "url"
+      ]
+    },
+    {
       "path": "market/apartment_list_co.json",
       "kind": "json",
       "size_bytes": 5455,
@@ -37607,6 +37634,35 @@
         "renter_hh_by_ami",
         "owner_hh_by_ami",
         "summary"
+      ]
+    },
+    {
+      "path": "market/chfa_apartment_survey_co.json",
+      "kind": "json",
+      "size_bytes": 18470,
+      "mtime": "2026-12-03T15:34:33.180Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "statewide",
+        "areas"
+      ],
+      "key_count": 3,
+      "primary_array_key": "areas",
+      "primary_array_length": 18,
+      "primary_array_first_keys": [
+        "name",
+        "kind",
+        "counties",
+        "vacancy_pct",
+        "average_rent",
+        "median_rent",
+        "units_surveyed",
+        "vacant_units",
+        "average_year_built",
+        "properties_surveyed",
+        "lihtc_units_chfa",
+        "est_market_rate_5plus_units"
       ]
     },
     {
@@ -39461,8 +39517,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16273,
-      "mtime": "2026-12-03T09:35:03.753Z",
+      "size_bytes": 16272,
+      "mtime": "2026-12-03T15:36:46.534Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39486,7 +39542,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-03T09:35:03.318Z",
+      "mtime": "2026-12-03T15:36:45.992Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",

@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-03T06:29:31.473Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-03T15:36:00.686Z. Do not edit by hand.
 
 ---
 
@@ -97,7 +97,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1966 JSON files found.
+1968 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -325,7 +325,7 @@
 | `data/derived/market-analysis/neighborhood_access.json` | 3.87 MB | ✅ | — |
 | `data/derived/market-analysis/site_opportunities.json` | 9.3 KB | ✅ | — |
 | `data/derived/market-analysis/subsidy_layers.json` | 1.8 KB | ✅ | — |
-| `data/discovery-reports/latest.json` | 300.7 KB | ✅ | — |
+| `data/discovery-reports/latest.json` | 301.3 KB | ✅ | — |
 | `data/entitled-land/findings.json` | 2.1 KB | ✅ | — |
 | `data/environmental/epa-superfund-co.json` | 333.4 KB | ✅ | — |
 | `data/fixtures/example-for-sale-broad-income.scenario.json` | 7.0 KB | ✅ | — |
@@ -1829,6 +1829,7 @@
 | `data/market/acs_tract_movers_co.json` | 50.9 KB | ✅ | — |
 | `data/market/acs_tract_renter_household_size_co.json` | 48.2 KB | ✅ | — |
 | `data/market/acs_tract_year_built_co.json` | 96.9 KB | ✅ | — |
+| `data/market/affordable_vacancy_reports_co.json` | 4.0 KB | ✅ | — |
 | `data/market/apartment_list_co.json` | 5.3 KB | ✅ | — |
 | `data/market/bps_monthly_ytd.json` | 92.7 KB | ✅ | — |
 | `data/market/bridge_co_market_summary.json` | 575 B | ✅ | — |
@@ -1836,6 +1837,7 @@
 | `data/market/census2020-place-tract-housing-co.json` | 350.3 KB | ✅ | — |
 | `data/market/chas_co.json` | 159.0 KB | ✅ | — |
 | `data/market/chas_tract_co.json` | 3.43 MB | ✅ | — |
+| `data/market/chfa_apartment_survey_co.json` | 18.0 KB | ✅ | — |
 | `data/market/chfa_older_renter_demand_co.json` | 175.3 KB | ✅ | — |
 | `data/market/chfa_programs_co.json` | 3.8 KB | ✅ | — |
 | `data/market/chfa_renter_demand_co.json` | 153.3 KB | ✅ | — |
@@ -2072,7 +2074,7 @@
 
 ## Test Files
 
-841 test files found.
+842 test files found.
 
 | File | Size |
 |------|------|
@@ -2846,6 +2848,7 @@
 | `tests/test_agency_releases.py` | 11.4 KB |
 | `tests/test_award_rows.py` | 4.3 KB |
 | `tests/test_bps_monthly.py` | 6.4 KB |
+| `tests/test_build_chfa_apartment_survey.py` | 6.1 KB |
 | `tests/test_build_hna_data_b08301_missing.py` | 1.9 KB |
 | `tests/test_build_hna_data_batch_b.py` | 4.6 KB |
 | `tests/test_build_hna_data_concurrency.py` | 7.9 KB |
