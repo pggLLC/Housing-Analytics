@@ -1,0 +1,65 @@
+{
+ "meta": {
+  "title": "Tax credit and income-restricted apartment vacancy reports, Colorado",
+  "purpose": "Dated vacancy figures for tax credit (LIHTC) and other income-restricted apartments, as their publishers reported them, for the market area tool to show beside CHFA's capture rate (paul, 3 Dec 2026: \"search for tax credit vacancy reports and date the information\"). None changes the rate.",
+  "searched": "2026-12-03",
+  "found": "No public report gives tax credit vacancy for each Colorado market area. CHFA's own Colorado Statewide Apartment Survey covers market-rate apartments only (data/market/chfa_apartment_survey_co.json). The figures below are the published tax credit and income-restricted vacancy rates found, for metro Denver, the City of Denver and Colorado Springs.",
+  "capture": "Typed in by hand from each source; check the source before reuse. Quarter labels marked quarter_inferred are read from the presentation date, not printed on the page.",
+  "counties_note": "counties: the counties (5-digit FIPS) whose sites each report speaks for, read from the report's stated geography.",
+  "updated": "2026-12-03"
+ },
+ "reports": [
+  {
+   "id": "apartment-insights-denver-lihtc-2026q1",
+   "measure": "Average vacancy at tax credit (LIHTC) properties",
+   "geography": "Denver metro",
+   "counties": ["08001", "08005", "08013", "08014", "08031", "08035", "08059"],
+   "vacancy_pct": 7.45,
+   "quarter": "2026-Q1",
+   "quarter_inferred": false,
+   "reported": "2026-05-04",
+   "context": "The highest tax credit vacancy since the second quarter of 2006; 2 basis points from stabilized market-rate vacancy. Concessions at tax credit properties averaged 3.7% of rent.",
+   "source": "Scott Rathbun, Apartment Insights (Apartment Appraisers & Consultants), slides for NH&RA's Spring Developers Forum, 4 May 2026",
+   "url": "https://www.housingonline.com/wp-content/uploads/2026/05/26SDF_Rathbun.pdf"
+  },
+  {
+   "id": "apartment-insights-denver-lihtc-2025q4",
+   "measure": "Average vacancy at tax credit (LIHTC) properties",
+   "geography": "Denver metro",
+   "counties": ["08001", "08005", "08013", "08014", "08031", "08035", "08059"],
+   "vacancy_pct": 7.19,
+   "quarter": "2025-Q4",
+   "quarter_inferred": true,
+   "reported": "2026-02-03",
+   "context": "The highest tax credit vacancy since the second quarter of 2006; 39 basis points below stabilized market-rate vacancy.",
+   "source": "Scott Rathbun, Apartment Insights (Apartment Appraisers & Consultants), slides dated 3 February 2026, posted by CHFA",
+   "url": "https://www.chfainfo.com/getattachment/bc21037b-cd22-41e6-814c-5b0b8222b1f5/Scott-Rathbun-Slides.pdf"
+  },
+  {
+   "id": "apartment-insights-cos-lihtc-2025q4",
+   "measure": "Average vacancy at tax credit (LIHTC) properties",
+   "geography": "Colorado Springs",
+   "counties": ["08041"],
+   "vacancy_pct": 8.32,
+   "quarter": "2025-Q4",
+   "quarter_inferred": true,
+   "reported": "2026-02-03",
+   "context": "The highest tax credit vacancy since the second quarter of 2009; 9 basis points above stabilized market-rate vacancy.",
+   "source": "Scott Rathbun, Apartment Insights (Apartment Appraisers & Consultants), slides dated 3 February 2026, posted by CHFA",
+   "url": "https://www.chfainfo.com/getattachment/bc21037b-cd22-41e6-814c-5b0b8222b1f5/Scott-Rathbun-Slides.pdf"
+  },
+  {
+   "id": "costar-denver-income-restricted-2026-01",
+   "measure": "Vacancy at income-restricted (subsidized) apartments",
+   "geography": "City and County of Denver",
+   "counties": ["08031"],
+   "vacancy_pct": 8.8,
+   "quarter": "2026-01",
+   "quarter_inferred": false,
+   "reported": "2026-02-06",
+   "context": "About 4,000 of nearly 45,000 income-restricted homes. Denver's Department of Housing Stability said the vacancies were mostly 60% AMI one-bedrooms, with far fewer at 50% AMI and below.",
+   "source": "CoStar data supplied to The Denver Post, \"Denver's affordable-housing vacancy rate is at a 10-year high\", 6 February 2026",
+   "url": "https://www.denverpost.com/2026/02/06/denver-affordable-housing-vacancy-rate/"
+  }
+ ]
+}
