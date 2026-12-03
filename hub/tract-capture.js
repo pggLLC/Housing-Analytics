@@ -55,6 +55,13 @@
     // Vacancy evidence beside CHFA's rate (paul, 1 Dec 2026: "add vacancy evidence"): occupancy and wait time at
     // HUD-assisted homes, from HUD's Picture of Subsidized Households. Shown beside the rate, never in it.
     hudOcc: 'data/market/hud_assisted_occupancy_co.json',
+    // Dated vacancy reports (paul, 3 Dec 2026: "search for tax credit vacancy reports and date the information"): CHFA's
+    // own Colorado Statewide Apartment Survey (market-rate apartments, by survey market area), the published tax credit
+    // and income-restricted vacancy rates found, and the Apartment Association of Metro Denver report. Each line keeps
+    // its quarter and report date; none changes the rate.
+    chfaSurvey: 'data/market/chfa_apartment_survey_co.json',
+    affVac: 'data/market/affordable_vacancy_reports_co.json',
+    aamd: 'data/market/aamd-denver-vacancy.json',
     // Older adults (paul approved 18 Nov 2026): renter households with a householder 62 or older, one or two people, by
     // tract and income, in the same shape as the family file, so the same engine counts them.
     older: 'data/market/chfa_older_renter_demand_co.json',
@@ -440,7 +447,10 @@
       get(FILES.schools).catch(function () { return null; }),
       get(FILES.movers).catch(function () { return null; }),
       get(FILES.s8).catch(function () { return null; }),
-      get(FILES.hudOcc).catch(function () { return null; })
+      get(FILES.hudOcc).catch(function () { return null; }),
+      get(FILES.chfaSurvey).catch(function () { return null; }),
+      get(FILES.affVac).catch(function () { return null; }),
+      get(FILES.aamd).catch(function () { return null; })
     ]);
     return light.then(function (a) {
       say('Checking commutes, rivers and interstates round the site…');
@@ -455,6 +465,7 @@
         b.files = { schools: h[4], movers: h[5] };
         b.s8 = s8Index(h[6]);
         b.hudOcc = hudIndex(h[7]);
+        b.reports = { survey: h[8], aff: h[9], aamd: h[10] };
         b.byId = {}; b.sug.tracts.forEach(function (t) { b.byId[t.geoid] = t; });
         b.od = h[0];
         // Existing tax credit homes, by tract: each property's point falls in one tract shape.
@@ -487,7 +498,8 @@
           });
         });
         b.data = { cent: cent, shapes: shapes, sources: { od: h[0] && h[0].meta, drive: h[1] && h[1].meta, barriers: h[2] && h[2][0] && h[2][0].meta, cent: cent.meta, places: b.places && b.places.meta,
-          bands: h[3] && h[3].meta, schools: h[4] && h[4].meta, movers: h[5] && h[5].meta, s8: h[6] && h[6].meta, hudOcc: h[7] && h[7].meta } };
+          bands: h[3] && h[3].meta, schools: h[4] && h[4].meta, movers: h[5] && h[5].meta, s8: h[6] && h[6].meta, hudOcc: h[7] && h[7].meta,
+          chfaSurvey: h[8] && h[8].meta, affVac: h[9] && h[9].meta, aamd: h[10] && h[10].meta } };
         b.pickId = ctx.ta || null;
         b.single = {};
         b.picked = (ctx.edited && ctx.edited.length) ? set(ctx.edited.filter(function (g) { return b.byId[g]; })) : null;
@@ -720,6 +732,60 @@
     var m = /^(\d{4})-(\d{2})/.exec(String(iso || ''));
     return m ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+m[2] - 1] + ' ' + m[1] : String(iso || '');
   }
+  // The reports that speak for the market area: its counties, most tracts first (a tract's county is the first five
+  // digits of its GEOID), matched to the counties each report names. A survey area is matched by county, so the line
+  // names the area (a town-named area surveys apartments in and near that town).
+  var AAMD_COUNTY = { '08001': 'Adams', '08005': 'Arapahoe', '08013': 'Boulder/Broomfield', '08014': 'Boulder/Broomfield', '08031': 'Denver', '08035': 'Douglas', '08059': 'Jefferson' };
+  function reportsOf(r, list) {
+    r = r || {};
+    var tally = {}, order;
+    list.forEach(function (g) { var c = String(g).slice(0, 5); tally[c] = (tally[c] || 0) + 1; });
+    order = Object.keys(tally).sort(function (x, y) { return tally[y] - tally[x] || (x < y ? -1 : 1); });
+    var rank = function (cs) { var best = Infinity; (cs || []).forEach(function (c) { var i = order.indexOf(c); if (i > -1 && i < best) best = i; }); return best; };
+    var pick = function (xs) { return (xs || []).filter(function (x) { return rank(x.counties) < Infinity; }).sort(function (x, y) { return rank(x.counties) - rank(y.counties); }); };
+    var aamd = null;
+    if (r.aamd && r.aamd.counties) order.some(function (c) {
+      var k = AAMD_COUNTY[c], row = k && r.aamd.counties[k];
+      if (row && row.stabilized_vacancy_pct != null) { aamd = { county: k, pct: row.stabilized_vacancy_pct, metro: r.aamd.metro && r.aamd.metro.stabilized_vacancy_pct, meta: r.aamd.meta || {} }; return true; }
+      return false;
+    });
+    return {
+      counties: order,
+      survey: r.survey ? pick(r.survey.areas) : [], surveyMeta: r.survey ? r.survey.meta || {} : null,
+      aff: r.aff ? pick(r.aff.reports).sort(function (x, y) { return rank(x.counties) - rank(y.counties) || (x.reported < y.reported ? 1 : -1); }) : [],
+      aamd: aamd
+    };
+  }
+  function dayMonthYear(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    return m ? (+m[3]) + ' ' + monthYear(iso) : monthYear(iso);
+  }
+  function quarterWords(q) {
+    var m = /^(\d{4})-Q([1-4])$/.exec(String(q || ''));
+    return m ? ['1st', '2nd', '3rd', '4th'][+m[2] - 1] + ' quarter ' + m[1] : /^\d{4}-\d{2}$/.test(String(q || '')) ? monthYear(q) : String(q || '');
+  }
+  function pctOf(x) { return x == null || !isFinite(x) ? '—' : (+x).toFixed(x * 10 % 1 ? 2 : 1).replace(/(\.\d)0$/, '$1') + '%'; }
+  function reportsHtml(b, list) {
+    var R = reportsOf(b.reports, list), li = [], sm = R.surveyMeta || {};
+    if (b.reports && !b.reports.survey) li.push('<li>CHFA’s apartment survey did not load.</li>');
+    R.survey.forEach(function (a) {
+      var h = a.vacancy_history || [], yearAgo = h.length >= 5 ? h[h.length - 5] : null;
+      li.push('<li><strong>CHFA apartment survey, ' + esc(a.name) + (/(Area|County)$/.test(a.name) ? '' : ' area') + ': ' + pctOf(a.vacancy_pct) + ' vacant</strong> (' + num(a.units_surveyed) + ' market-rate apartments' + (a.properties_surveyed ? ' at ' + num(a.properties_surveyed) + ' properties' : '') + '; ' +
+        esc(quarterWords(sm.quarter)) + ', rents collected ' + esc(sm.rents_collected || '') + ', published ' + esc(dayMonthYear(sm.published)) + ').' +
+        (yearAgo ? ' A year earlier: ' + pctOf(yearAgo.vacancy_pct) + '.' : '') + ' Average rent ' + (a.average_rent ? '$' + num(a.average_rent) : '—') + '.' +
+        (a.lihtc_units_chfa ? ' CHFA counts ' + num(a.lihtc_units_chfa) + ' tax credit homes in the area; the survey leaves them out, so this is market-rate vacancy.' : ' Market-rate apartments only.') + '</li>');
+    });
+    if (b.reports && b.reports.survey && !R.survey.length && !R.aamd) li.push('<li><strong>CHFA apartment survey: no survey area covers these tracts.</strong> The survey covers 18 market areas outside the Denver/Boulder metro.</li>');
+    R.aff.forEach(function (x) {
+      li.push('<li><strong>' + esc(x.measure) + ', ' + esc(x.geography) + ': ' + pctOf(x.vacancy_pct) + '</strong> (' + esc(quarterWords(x.quarter)) + (x.quarter_inferred ? ', the latest quarter when reported' : '') + '; reported ' + esc(dayMonthYear(x.reported)) + '). ' +
+        esc(x.context || '') + ' <a href="' + esc(x.url) + '" rel="noopener">' + esc(x.source) + '</a>.</li>');
+    });
+    if (R.aamd) li.push('<li><strong>Apartment Association of Metro Denver, ' + esc(R.aamd.county) + ' County: ' + pctOf(R.aamd.pct) + ' stabilized vacancy</strong>' + (R.aamd.metro != null ? '; metro Denver ' + pctOf(R.aamd.metro) : '') +
+      ' (' + esc(quarterWords(R.aamd.meta.vintage)) + ', as of ' + esc(dayMonthYear(R.aamd.meta.as_of)) + '). Market-rate apartments.</li>');
+    if (!li.length) return '';
+    return '<h4>Vacancy reports, dated</h4><p class="note">No public report gives tax credit vacancy for each Colorado market area. These are the dated reports that cover these tracts.</p><ul class="tc-vac-list">' + li.join('') + '</ul>' +
+      (R.survey.length ? '<p class="note">CHFA survey: <a href="' + esc(sm.source_url || sm.landing_url || '') + '" rel="noopener">Colorado Statewide Apartment Survey, ' + esc(quarterWords(sm.quarter)) + '</a>, ' + esc(sm.credit || 'Colorado Housing and Finance Authority and 1876 Analytics') + '. Stabilized market-rate apartments; it leaves out affordable, age-restricted and employee housing.</p>' : '');
+  }
   function vacancyHtml(b, list) {
     var v = vacancyOf(b, list), li = [], older = isOlder(b), grp = older ? 'older adults' : 'families';
     if (v.area) li.push('<li><strong>Rental vacancy here: ' + p1(v.area.rate) + '</strong> (' + num(v.area.vacant) + ' of about ' + num(v.area.homes) + ' rental homes stood empty for rent; ACS 2020–2024, as published).' +
@@ -732,6 +798,7 @@
         : ' HUD reports a wait at ' + w.length + ' of them: ' + (w.length <= 3 ? w.slice().sort(function (x, y) { return x - y; }).join(', ') + ' months' : Math.min.apply(null, w) + ' to ' + Math.max.apply(null, w) + ' months') + ' on average for households let in over the past year.';
       li.push('<li><strong>HUD-assisted homes here: ' + p1(h.all.occ) + ' occupied</strong> across ' + h.all.n + (h.all.n === 1 ? ' property' : ' properties') + ' (' + num(h.all.homes) + ' homes)' +
         (h.group.n && h.group.n < h.all.n ? '; ' + p1(h.group.occ) + ' at the ' + h.group.n + ' for ' + grp : h.group.n ? ', all for ' + grp : '; none of them is for ' + grp) + '.' + waitWords +
+        (function () { var tc = h.props.filter(function (p) { return p.tax_credit === true; }); if (!tc.length) return ''; var w = 0, o = 0; tc.forEach(function (p) { var u = +p.units || 0; if (p.pct_occupied != null && u > 0) { w += u; o += u * p.pct_occupied / 100; } }); return ' ' + tc.length + (tc.length === 1 ? ' of them also carries' : ' of them also carry') + ' tax credits' + (w > 0 ? ' (' + p1(o / w) + ' occupied)' : '') + '.'; }()) +
         ' These homes carry rent help, so they are not CHFA comparables; they show how full the lowest-rent homes are.</li>');
     }
     li.push('<li><strong>The comparables’ own vacancies and wait lists.</strong> CHFA’s Market Study Guide asks for each comparable’s vacant units by unit type and the number on its wait list, from calls to each property (page 79). Members fill in that table in the <a href="' + MEMBER_STUDY + '">CHFA market study draft</a>.</li>');
@@ -741,6 +808,7 @@
     return '<section class="tc-vac" data-tracts="' + esc(list.join(',')) + '" aria-labelledby="tc-vac-h-' + esc(b.key) + '"><h3 id="tc-vac-h-' + esc(b.key) + '">Vacancy evidence, beside the rate</h3>' +
       '<p class="note">CHFA looks more favorably on a market area with low vacancy, and a rate over 85% needs more evidence of demand (2027–28 QAP, page 9). None of this changes the rate.</p><ul class="tc-vac-list">' + li.join('') + '</ul>' +
       (rows ? '<details class="tc-vac-props"><summary>The ' + h.props.length + ' HUD-assisted ' + (h.props.length === 1 ? 'property' : 'properties') + ' in these tracts</summary><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Property</th><th scope="col">Town</th><th scope="col">Serves</th><th scope="col" class="num">Homes</th><th scope="col" class="num">Occupied</th><th scope="col" class="num">Wait, months</th></tr></thead><tbody>' + rows + '</tbody></table></div></details>' : '') +
+      reportsHtml(b, list) +
       '<p class="note">Sources: <a href="https://www.census.gov/programs-surveys/acs" rel="noopener">Census ACS 5-year</a>, 2020–2024; <a href="https://www.huduser.gov/portal/datasets/assthsg.html" rel="noopener">HUD Picture of Subsidized Households</a>, as on HUD’s map layers' + (when ? ' (updated ' + esc(monthYear(when)) + ')' : '') + '.</p></section>';
   }
 
@@ -1682,5 +1750,5 @@
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
   }
 
-  global.LabTractCapture = { vacancyOf: vacancyOf, hudIndex: hudIndex, section: section, suggest: suggest, current: current, now: now, keyOf: keyOf, record: record, pickedArea: pickedArea, needsReason: needsReason, parseList: parseList, RULES: RULES, FILES: FILES, mountAll: mountAll, analyse: analyse };
+  global.LabTractCapture = { vacancyOf: vacancyOf, hudIndex: hudIndex, reportsOf: reportsOf, reportsHtml: reportsHtml, section: section, suggest: suggest, current: current, now: now, keyOf: keyOf, record: record, pickedArea: pickedArea, needsReason: needsReason, parseList: parseList, RULES: RULES, FILES: FILES, mountAll: mountAll, analyse: analyse };
 })(window);
