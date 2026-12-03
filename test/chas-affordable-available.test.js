@@ -5,7 +5,8 @@
 // reduced to renter homes that are affordable AND available to each income
 // group (scripts/hna/build_chas_affordable_available.py). This recomputes
 // every record from the committed Colorado extracts, independently of the
-// builder, and checks the file covers the site's geographies.
+// builder, with each shortfall's approximate margin from HUD's cell margins,
+// and checks the file covers the site's geographies.
 
 'use strict';
 
@@ -30,8 +31,10 @@ function readCsv(file, prefix) {
     const row = Object.fromEntries(header.map((h, i) => [h, cells[i]]));
     assert.equal(row.source, `${from}thru${to}`, `${file}: every row is the folder's vintage`);
     assert.equal(row.st, '08', `${file}: Colorado rows only`);
-    const est = {};
+    const est = {}, moe = {};
     for (const h of header) if (h.startsWith(`${prefix}_est`)) est[Number(h.slice(prefix.length + 4))] = Number(row[h]);
+    for (const h of header) if (h.startsWith(`${prefix}_moe`)) moe[Number(h.slice(prefix.length + 4))] = Number(row[h]);
+    est.moe = moe;
     out.set(row.geoid.split('US')[1], est);
   }
   return out;
@@ -52,17 +55,25 @@ function expected(t15, t14, t7) {
   const vac = VACANT.map((b) => t14[b]);
   const households = T7_RENTER_INCOME.map((c) => t7[c]);
   const out = {};
-  let worst = 0;
+  let worst = 0, worstMoe = null;
   for (const [tier, k] of Object.entries(TIERS)) {
     let hh = 0; let rented = 0; let v = 0;
     for (let i = 0; i < k; i++) hh += households[i];
     for (let r = 0; r < k; r++) for (let i = 0; i < k; i++) rented += occ[r][i];
     for (let r = 0; r < k; r++) v += vac[r];
-    // A wider tier never shows fewer homes short than a tier inside it.
-    worst = Math.max(worst, hh - rented - v);
+    // The approximate 90% margin of households minus homes: the group's renters in homes priced above the tier,
+    // every home not split by rent, and the vacant homes at the tier, combined as the square root of the sum of
+    // squared margins.
+    const parts = [t15.moe[2]];
+    for (let r = k; r < RENT_BLOCKS.length; r++) for (let i = 0; i < k; i++) parts.push(t15.moe[RENT_BLOCKS[r] + INCOME[i]]);
+    for (let r = 0; r < k; r++) parts.push(t14.moe[VACANT[r]]);
+    const moe = Math.round(Math.sqrt(parts.reduce((s, m) => s + m * m, 0)));
+    // A wider tier never shows fewer homes short than a tier inside it; its margin is the tier that sets it.
+    if (hh - rented - v > worst) { worst = hh - rented - v; worstMoe = moe; }
     out[tier] = { renter_households: hh, occupied_by_group: rented, vacant_for_rent: v,
       affordable_available_homes: rented + v, households_minus_available: hh - rented - v,
-      homes_short: Math.max(0, hh - rented - v), homes_short_nested: worst };
+      homes_short: Math.max(0, hh - rented - v), homes_short_nested: worst,
+      homes_short_moe_90: moe, homes_short_nested_moe_90: worstMoe == null ? moe : worstMoe };
   }
   return out;
 }
@@ -122,6 +133,17 @@ for (const tier of Object.keys(TIERS)) {
     assert.equal(data.statewide.tiers[tier][k], total, `statewide ≤${tier}% ${k} is the county sum`);
   }
 }
+
+// Statewide margins combine the counties' margins the same way.
+for (const tier of Object.keys(TIERS)) {
+  const want = Math.round(Math.sqrt(Object.values(data.counties).reduce((s, r) => s + r.tiers[tier].homes_short_moe_90 ** 2, 0)));
+  assert.equal(data.statewide.tiers[tier].homes_short_moe_90, want, `statewide ≤${tier}% margin combines the counties'`);
+}
+// One worked case a reviewer can follow by hand (lab place page, paul 3 Dec 2026): Aspen at or below 80% is 305
+// homes short, with an approximate margin of 224.
+assert.equal(data.places['0803620'].tiers['80'].homes_short_nested, 305, 'Aspen ≤80% homes short');
+assert.equal(data.places['0803620'].tiers['80'].homes_short_moe_90, 224, 'Aspen ≤80% margin');
+assert(/approximate 90% margin/.test(data.meta.margins || ''), 'meta.margins says the margin is approximate');
 
 // Every county, place and CDP the site offers has a record.
 const geo = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'hna', 'geo-config.json'), 'utf8'));
