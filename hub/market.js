@@ -214,7 +214,7 @@
       { value: b60 ? num(b60.households) : '—', label: 'Renter households at or below 60% AMI' + (s.isCounty ? '' : ', ' + s.name), source: 'Census ACS 2020–2024', href: Pl.SRC.acsGap },
       { value: b60 ? num(b60.homes) : '—', label: 'Homes renting at prices they can afford', source: 'Census ACS 2020–2024', href: Pl.SRC.acsGap },
       { value: num(s.county.lowIncomeHomes), label: 'Tax credit homes in compliance, ' + s.countyName, source: 'CHFA property list', href: s.d.lihtc.source },
-      { value: vac ? pct(vac.value) : '—', label: 'Homes vacant and for rent or sale' + (s.isCounty ? '' : ', ' + s.name), source: 'Census ACS 2020–2024', href: LINKS.acsRent }
+      { value: vac ? pct(vac.value) : '—', label: 'Homes vacant and for rent or sale' + (s.isCounty ? '' : ', ' + s.name) + (vac && vac.confidence === 'low' && vac.note ? '. ' + vac.note : ''), source: 'Census ACS 2020–2024', href: LINKS.acsRent }
     ];
     var county = siteCounty(params, s);
     var head = lead ? T.head({
@@ -231,7 +231,7 @@
       meta: '<span class="scope-tag">Free screen, not a market study</span> Town figures are for ' + esc(s.entry.label) + '. Supply and the tax credit rent limit are county-wide, the closest public stand-in for a market area.',
       facts: facts
     });
-    return head +
+    return head + freeStepBar('#/market', g) +
       '<h2>Renters and the homes priced for them</h2>' + (s.place ? Pl.gapChart(s.place, null, s.d) : '<p class="note">The income gap file has no row for this place.</p>') +
       '<h2>Rents</h2>' + rent.fig +
       '<h2>Tax credit supply in ' + esc(s.countyName) + '</h2>' + supply.html +
@@ -273,6 +273,51 @@
     });
     return { fig: reach, ami: ami, home: home, homeM: homeM, at80: at80, bands: bands, short: short };
   }
+
+  // On the public site the free Market check is step 4 and, for for-sale homes, the free For-sale page is too, so they
+  // draw the seven-step bar (3 Dec 2026). On the member site the full tools are those steps, so these pages draw none.
+  function freeStepBar(route, g) {
+    var S = global.LabStep;
+    if (!S || !S.path || !(Shell.memberOnly && Shell.memberOnly())) return '';
+    if (route === '#/for-sale' && S.product() !== 'for-sale') return '';
+    return S.path(true, route, /^08\d{3}(\d{2})?$/.test(String(g)) ? String(g) : undefined);
+  }
+  // How many local renter households could buy at a price (paul, 3 Dec 2026: a simple free version of each step). A
+  // floor, not a forecast: each household is counted at the bottom of its income band, so it can pay at least what
+  // the band's lower limit can. Renters only, as the likely first-time buyers; no pace or capture (those stay in the
+  // member study).
+  var BUY_FLOORS = [['30', '40', 0.3], ['40', '50', 0.4], ['50', '60', 0.5], ['60', '70', 0.6], ['70', '80', 0.7], ['80', '100', 0.8]];
+  function buyerPart(s, r, price) {
+    var OF = global.OwnershipFinance, rec = s.place && s.place.rec, hh = rec && rec.households_le_ami_pct;
+    if (!OF || !hh || !r.ami) return '';
+    var rows = BUY_FLOORS.map(function (b) {
+      var lo = +hh[b[0]], hi = +hh[b[1]];
+      return { band: b[0] + '–' + b[1] + '% AMI', n: isFinite(lo) && isFinite(hi) ? Math.max(0, hi - lo) : null, pay: OF.maxAffordablePrice(r.ami, b[2]) };
+    });
+    var can = rows.filter(function (x) { return x.n != null && x.pay != null && x.pay >= price; });
+    var total = can.reduce(function (t, x) { return t + x.n; }, 0);
+    var rate = OF.MORTGAGE_RATE || null;
+    return '<h2 id="fs-buyers">How many local households could buy</h2>' +
+      '<form class="lv-form fs-buy-form" data-fs-buy="' + esc(s.entry.geoid || '') + '" onsubmit="return false"><label for="fs-price">Home price to test</label>' +
+      '<input id="fs-price" name="p" type="number" inputmode="numeric" min="50000" max="2000000" step="5000" value="' + esc(Math.round(price)) + '"></form>' +
+      '<p class="metric-value fs-buy-n">' + esc(num(total)) + '</p><p>renter households in ' + esc(s.name) + ' could pay $' + esc(num(price)) + ' or more' +
+        (can.length ? ', all at ' + esc(can[0].band.split('–')[0]) + '% AMI and up' : '') + '. Households above 100% AMI are not counted, so this is a floor.</p>' +
+      '<table class="data-table fs-buy-table"><caption>Renter households by income band (% AMI), and the least each band can pay</caption><thead><tr><th scope="col">Band</th><th scope="col" class="num">Renters</th><th scope="col" class="num">Can pay</th><th scope="col">Reaches it</th></tr></thead><tbody>' +
+        rows.map(function (x) { return '<tr><td>' + esc(x.band.replace(' AMI', '')) + '</td><td class="num">' + esc(x.n == null ? '—' : num(x.n)) + '</td><td class="num">' + esc(x.pay == null ? '—' : '$' + num(x.pay)) + '</td><td>' + (x.pay != null && x.pay >= price ? 'Yes' : 'No') + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<p class="note"><strong>Assumed.</strong> Each household is counted at the bottom of its band. What a band can pay comes from the site’s ownership engine for a four-person household: HUD’s area median income, a 30-year loan, 10% down, 30% of income for the payment, taxes, insurance and mortgage insurance' +
+        (rate ? ', at ' + (rate.rateAnnual * 100).toFixed(2) + '% (' + esc(rate.source) + ')' : '') + '. Renter counts are Census ACS 2020–2024. No sales pace or capture: the member for-sale study adds those.</p>' +
+      '<p class="metric-source">' + Pl.srcLine([['Census ACS 2020–2024', Pl.SRC.acsGap], ['HUD FY2026 income limits', LINKS.il]]) + '</p>';
+  }
+  document.addEventListener('change', function (ev) {
+    var form = ev.target.form;
+    if (!form || !form.dataset || !form.dataset.fsBuy) return;
+    var v = Math.max(50000, Math.min(2000000, Math.round(+form.p.value) || 0));
+    var keep = new URLSearchParams((location.hash.split('?')[1]) || '');
+    keep.set('p', v);
+    history.replaceState(null, '', '#/for-sale?' + keep.toString());
+    Shell.render();
+    var again = document.getElementById('fs-price'); if (again) again.focus();
+  });
 
   function forSale(params) {
     var g = params.get('g');
@@ -325,8 +370,9 @@
       answer: 'Who can buy here, how far each income falls short of the typical home, and how deed-restricted resale formulas keep homes affordable.',
       meta: '<span class="scope-tag">Free screen, not a for-sale study</span>' + (rec ? ' The HNA reads this place as: ' + esc(rec) + '.' : ''),
       facts: facts
-    }) +
+    }) + freeStepBar('#/for-sale', g) +
       '<h2>Who the homes are priced for</h2>' + (reach || '<p class="note">No home value or income limit is published for this place.</p>') +
+      buyerPart(s, r, (function () { var v = +params.get('p'); return v >= 50000 && v <= 2000000 ? Math.round(v) : (home || at80 || 300000); })()) +
       '<h2>What happens when an owner sells</h2>' + lines +
       '<h2>The resale formulas, side by side</h2>' + cards +
       '<p class="note">' + esc(OR.SCREENING_CAVEAT) + '</p>' +

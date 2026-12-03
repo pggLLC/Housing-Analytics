@@ -1047,6 +1047,23 @@ th[aria-sort="descending"] > button.th-sort::after { content: "\2193"; color: va
 .sc-more > summary { cursor: pointer; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .6rem; padding: .35rem .75rem; font-weight: 700; }
 .sc-more-v { font-weight: 400; color: var(--muted); font-size: .9rem; }
 .sc-more > fieldset { margin: .25rem .75rem .75rem; }
+/* Free buyer count on For-sale and ownership (3 Dec 2026). */
+.fs-buy-form { display: grid; gap: .3rem; max-width: 16rem; margin: 0 0 .75rem; }
+.fs-buy-form label { font-weight: 600; }
+.fs-buy-form input { font-size: 16px; min-height: 44px; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); }
+.fs-buy-n { margin: .25rem 0 0; }
+.fs-buy-table { width: 100%; margin: .5rem 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.fs-buy-table th, .fs-buy-table td { padding: .35rem .5rem; border-bottom: 1px solid var(--line); text-align: left; }
+.fs-buy-table .num { text-align: right; }
+.fs-buy-table caption { text-align: left; font-weight: 600; padding-bottom: .3rem; }
+/* Free scenarios (3 Dec 2026): three cases as large links, each with its 20-year total. */
+.sc-free-h { font-size: 1.05rem; margin: 0 0 .5rem; }
+.sc-cases { list-style: none; margin: 0 0 .75rem; padding: 0; display: grid; gap: .5rem; }
+.sc-cases a { display: grid; gap: .1rem; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--ink); background: var(--card); min-height: 44px; }
+.sc-cases a.is-on { border-color: var(--green); border-left: 4px solid var(--green); }
+.sc-cases a.is-on b::after { content: " (shown)"; font-weight: 400; color: var(--muted); }
+.sc-case-v { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sc-cases .note { margin: 0; }
 .sc-presets { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
 .sc-presets a.is-on { font-weight: 700; text-decoration: none; color: var(--ink); }
 .sc-presets a.is-on::before { content: "✓ "; }

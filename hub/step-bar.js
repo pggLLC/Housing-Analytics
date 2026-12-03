@@ -109,6 +109,8 @@
     if (s[2] === '#/recommendation') s = [s[0], s[1], '#/recommendation?g=' + g];
     if (s[2] === '#/deal-calculator') s = [s[0], s[1], '#/deal-calculator?g=' + g];
     if (s[2] === '#/places/scenario') s = [s[0], s[1], '#/places/scenario?g=' + g];
+    if (s[2] === '#/market') s = [s[0], s[1], '#/market?g=' + g];
+    if (s[2] === '#/for-sale') s = [s[0], s[1], '#/for-sale?g=' + g];
     return s;
   }
   function placed(route, w) { return placedStep(['', '', route], w)[2]; }
@@ -153,19 +155,27 @@
     var w = geoid ? setWorking(geoid) || { geoid: geoid, label: geoid } : working();
     var g = w ? encodeURIComponent(w.geoid) : '';
     var prod = product();
-    var hereAt = -1;
+    // On the public site a step whose tool is for members opens its free version (paul, 3 Dec 2026, "now me 3, 4
+    // and 5"): Market Analysis opens the free Market check, and for for-sale homes Ownership Need and the For-Sale
+    // Market Study open the free For-sale and ownership page. Members keep the full tools.
+    var free = !!(global.LabShell && global.LabShell.memberOnly && global.LabShell.memberOnly());
+    var hereAt = -1, hereName = '';
     var items = PATH.map(function (s, i) {
+      if (free && !s[2] && s[3] === 'deal-market-analysis.html') s = [s[0], 'Free market check: renters, rents, capture', '#/market'];
+      var ownFree = free && prod === 'for-sale' && (i === 1 || i === 3) ? [OWN[i][0], i === 1 ? 'Free: what each income can pay' : 'Free: buyers, prices and resale', '#/for-sale'] : null;
       // The step this page is: matched on the step's own route (or, for a live-site step, its file) before the
-      // Needs Assessment step is pointed elsewhere, so a page is never two steps at once.
-      var isAt = !!at && (s[2] === at || (!s[2] && s[3] === at));
-      // For-sale homes: the ownership tool, on the live site, unless this page is that step.
-      if (prod === 'for-sale' && OWN[i] && !isAt) s = [OWN[i][0], OWN[i][1], null, OWN[i][2]];
+      // Needs Assessment step is pointed elsewhere, so a page is never two steps at once. The free For-sale page is
+      // the for-sale study's step (4), not Ownership Need's, which also links to it.
+      var isAt = !!at && (s[2] === at || (!s[2] && s[3] === at) || (i === 3 && !!ownFree && ownFree[2] === at));
+      // For-sale homes: the ownership tool, on the live site (or its free page), unless this page is that step.
+      if (prod === 'for-sale' && OWN[i] && !isAt) s = ownFree || [OWN[i][0], OWN[i][1], null, OWN[i][2]];
+      else if (ownFree && isAt) s = ownFree;
       if (away && s[2] === 'here') s = [s[0], s[1], w ? '#/place/' + g : '#/places'];
       if (isAt) s = [s[0], s[1], 'here'];
       // Every lab step opens on the working place.
       s = placedStep(s, w);
       var here = s[2] === 'here', live = !s[2];
-      if (here) hereAt = i;
+      if (here) { hereAt = i; hereName = s[0]; }
       var label = '<span class="sp-n" aria-hidden="true">' + (i + 1) + '</span><span class="sp-title">' + esc(s[0]) + (live ? ' <span class="live-tag">live site ↗</span>' : '') + '</span>' +
         '<span class="sp-text">' + esc(s[1]) + '</span>' + (here ? '<span class="sp-here">You are here</span>' : '');
       return '<li class="' + (here ? 'sp-current' : '') + '"' + (here ? ' aria-current="step"' : '') + '>' +
@@ -177,7 +187,7 @@
     }).join(' · ') + '</p>' : '';
     // One line says where you are: the step, and the place, with a way to change or clear it. The same line rides
     // at the top of the screen once the bar scrolls away (bindStepBar).
-    var step = hereAt > -1 ? '<span class="sp-of">Step ' + (hereAt + 1) + ' of ' + PATH.length + ': <strong>' + esc(PATH[hereAt][0]) + '</strong></span>' : '';
+    var step = hereAt > -1 ? '<span class="sp-of">Step ' + (hereAt + 1) + ' of ' + PATH.length + ': <strong>' + esc(hereName || PATH[hereAt][0]) + '</strong></span>' : '';
     var place = '<span class="sp-place">' + (w ? 'Working on: <strong>' + esc(w.label) + '</strong> <a href="' + esc(go('#/places')) + '">Change</a>' + (geoid ? '' : ' <button type="button" class="sp-clear" data-sp-clear="1">Clear</button>')
       : '<span class="sp-none">No place picked yet.</span> <a class="sp-need" data-sp-need="1" href="' + esc(go('#/places')) + '">' + NEED + '</a>') + '</span>';
     var where = step + place;

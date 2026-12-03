@@ -2863,9 +2863,12 @@
         return 'The median household earns ' + money(inc) + ' a year.' + (cr != null ? ' In-commuters hold ' + pct(cr, 0) + ' of the jobs here.' : '');
       },
       housing: function () {
-        var sf = v('pct_sf_detached'), vac = v('active_market_vacancy_rate_pct');
+        var sf = v('pct_sf_detached'), vac = v('active_market_vacancy_rate_pct'), vm = m('active_market_vacancy_rate_pct');
         if (sf == null) return null;
-        return pct(sf) + ' of homes are single-family detached.' + (vac != null ? ' ' + pct(vac) + ' are vacant and for rent or sale.' : '');
+        // A count no wider than its Census margin (238 towns publish 0) is given as the count and margin, with the
+        // county's rate, not as a bare rate (QA, 2026-12-03).
+        var weak = vm && vm.confidence === 'low' && vm.note;
+        return pct(sf) + ' of homes are single-family detached.' + (vac == null ? '' : weak ? ' Homes vacant and for rent or sale: ' + String(vm.note) : ' ' + pct(vac) + ' are vacant and for rent or sale.');
       },
       afford: function () {
         var b = place && place.bands[0], cb = v('pct_cost_burdened');
