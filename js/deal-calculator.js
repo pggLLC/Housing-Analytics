@@ -4811,8 +4811,8 @@
       // fee of exactly 0, or a known fee still owed at a known hold, is stated as a fact (Codex P2 on #3167).
       var dfYr = result && result.exit && Number.isInteger(result.exit.dfYr) ? result.exit.dfYr : null;
       var exitObj = result && result.exit;
-      var hold = exitObj && typeof exitObj.holdYears === 'number' && isFinite(exitObj.holdYears) && exitObj.holdYears > 0 ? exitObj.holdYears : null;
-      var fee = result && typeof result.deferredDevFee === 'number' && isFinite(result.deferredDevFee) ? result.deferredDevFee : null;
+      var hold = exitObj && Number.isFinite(exitObj.holdYears) && exitObj.holdYears > 0 ? exitObj.holdYears : null;
+      var fee = result && Number.isFinite(result.deferredDevFee) ? result.deferredDevFee : null;
       var engineWhy = result && result.unavailable && result.unavailable['exit.dfYr'];
       var dfWhy = dfYr != null ? null : !result ? 'The deal calculation is unavailable.'
         : engineWhy ? engineWhy
