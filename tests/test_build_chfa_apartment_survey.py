@@ -7,6 +7,7 @@ county stands for two areas, and the file says it is market-rate only.
 import importlib.util
 import json
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "scripts" / "market" / "build_chfa_apartment_survey.py"
@@ -88,7 +89,8 @@ def test_affordable_vacancy_reports_are_dated_and_sourced():
         assert r["id"] not in ids, r["id"]
         ids.add(r["id"])
         assert r["reported"][:4].isdigit() and r["quarter"][:4].isdigit(), f"{r['id']}: every figure carries its date"
-        assert r["url"].startswith("https://") and r["source"], f"{r['id']}: every figure links its source"
+        u = urlparse(r["url"])
+        assert u.scheme == "https" and u.netloc and r["source"], f"{r['id']}: every figure links its source"
         assert 0 < r["vacancy_pct"] < 100, r["id"]
         assert isinstance(r["quarter_inferred"], bool), r["id"]
         assert r["counties"] and all(len(c) == 5 and c.startswith("08") for c in r["counties"]), r["id"]
