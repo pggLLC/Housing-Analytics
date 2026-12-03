@@ -277,7 +277,10 @@ def build_one(geoid: str, name: str, chas: dict, margins: dict | None, acs: dict
             block['burden_rate_moe_90'] = round(m30, 4)
         else:
             flags.append(f'{tenure}_burden_margin_unpublished')
-        cap = cnt + cnt_m
+        # A burdened count can't exceed the households it is drawn from, so its top is the
+        # tenure range's own top. cnt + cnt_m (symmetric) overshot the lopsided renter range
+        # in 85 small places (Alma: renters 54-67, burdened 0-75). paul, 3 Dec 2026.
+        cap = max(hi, cnt)
         block['cost_burdened_30pct'] = arng(cb30, product_moe(cnt, cnt_m, rate30, m30), cap=cap)
         block['cost_burdened_50pct'] = arng(cb50, product_moe(cnt, cnt_m, rate50, m50), cap=cap)
         block['burden_rate_chas_2018_2022'] = round(rate30, 4)

@@ -1445,7 +1445,7 @@
       "households_basis": "SDO town households July 2025 x county SDO growth 2025-2026"
     },
     "estimate_2026_renter_cost_burdened_high": {
-      "value": 65,
+      "value": 49,
       "geography_level": "place",
       "confidence": "low",
       "source_id": "coho-estimate-2026",

@@ -1393,7 +1393,7 @@
       "households_basis": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)"
     },
     "estimate_2026_renter_cost_burdened_high": {
-      "value": 35,
+      "value": 31,
       "geography_level": "place",
       "confidence": "low",
       "source_id": "coho-estimate-2026",
