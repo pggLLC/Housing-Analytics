@@ -307,8 +307,13 @@
 .place-square svg { flex: none; display: block; }
 .place-square rect { fill: var(--line-strong); }
 .place-square rect.on { fill: var(--gold); }
-.place-square figcaption { font-size: 13px; line-height: 1.35; color: var(--muted); max-width: 16rem; }
-.place-square figcaption b { color: var(--ink); font-size: 15px; }
+.place-square figcaption { font-size: 14px; line-height: 1.4; color: var(--ink); max-width: 26rem; }
+.place-square figcaption b { color: var(--ink); font-size: 1.1rem; }
+.place-square .ps-k { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+/* Each source sits right under its own figure, and the line falls between one figure and the next (QA pass 3 Dec 2026:
+   the shared .metric-source top rule put a line between each figure and its source). */
+.home-answer .ha-facts .metric-source, .place-square .metric-source { display: block; border: 0; margin: 0; padding: .15rem 0 0; font-size: 13px; }
+.home-answer .ha-facts > div + div { border-top: 1px solid var(--line); padding-top: .6rem; }
 .home-answer .ha-due { margin: 0 0 .75rem; font-size: 14px; line-height: 1.45; }
 /* 3. Roles under the search, on the hero. */
 .hh-find, .hh-find .home-doors { min-width: 0; }
@@ -357,3 +362,5 @@
 .hh-preview .metric-source, .hh-paths .metric-source { display: inline; border: 0; padding: 0; margin: 0; font-size: 12px; }
 .hh-paths .hh-paths-src { display: block; margin: .6rem 0 0; color: var(--hero-text); }
 .hh-paths .hh-paths-src a { color: var(--hero-ink); }
+/* The Sources fold's own "Source" toggle sits on the slate hero too (QA pass 3 Dec 2026: --muted on navy was 2.86:1). */
+.hh-paths .fold-src > summary { color: var(--hero-text); }

@@ -2591,11 +2591,14 @@
       var note = x.note ? String(x.note) + ' ' : '';
       var hud = rate != null ? 'HUD’s rate for 2018–2022 is ' + pct(rate * 100) + ': at that rate, about ' : 'At HUD’s 2018–2022 rate, about ';
       var detail = note + 'Census survey, 2020–2024. ' + hud + num(cb.est) + ' of some ' + num(rh.est) + ' renter households pay over 30% in 2026 (likely ' +
-        num(cb.low) + '–' + num(cb.high) + '; COHO’s estimate, not a HUD figure). The two differ because they come from different surveys and years, and ' + (rh.est < 1500 ? 'a small place’s figures carry wide margins.' : 'each carries a margin of error.') +
+        num(cb.low) + '–' + num(cb.high) + ').';
+      // Why the two differ folds under the figures (paul 3 Dec 2026, "fold the place page"); both lines stay open.
+      var why = 'The 2026 count is COHO’s estimate, not a HUD figure. The two differ because they come from different surveys and years, and ' + (rh.est < 1500 ? 'a small place’s figures carry wide margins.' : 'each carries a margin of error.') +
         ((r.flags || []).indexOf('surveys_disagree_on_tenure') > -1 ? ' The census and the surveys also disagree on how many households here rent.' : '');
       var src = String(sourceOf(x, ctx) || '').replace(x.note ? ' \u00b7 ' + x.note : '', '');
       return Pl.card(title, pct(x.value), detail,
-        [[src, sourceUrl(x, ctx)], [est26Hh(r).label, 'https://demography.dola.colorado.gov/assets/html/population.html'], ['HUD CHAS 2018–2022 burden rates', LINKS.chas]], null, at);
+        [[src, sourceUrl(x, ctx)], [est26Hh(r).label, 'https://demography.dola.colorado.gov/assets/html/population.html'], ['HUD CHAS 2018–2022 burden rates', LINKS.chas]], null, at)
+        .replace('<p class="metric-source">', '<details class="metric-why"><summary>Why the two rates differ</summary><p class="metric-detail">' + esc(why) + '</p></details><p class="metric-source">');
     }
     // Where a 2026 estimate's households come from, read off the record's own method field (Codex P1 on HA #3151):
     // a county reads the State Demography Office's forecast; a town is COHO's estimate grown from the office's July
@@ -3043,9 +3046,18 @@
       var list = function (xs) { return '<ul class="cs-list">' + xs.map(function (it) { return '<li><span class="cs-kind">' + esc(it[0]) + '</span> ' + it[1] + '</li>'; }).join('') + '</ul>'; };
       return '<section class="coming-here" aria-labelledby="coming-h-' + esc(geoid) + '"><p class="cc-kicker">What’s coming here</p>' +
         '<h3 id="coming-h-' + esc(geoid) + '">' + esc(lead) + '</h3>' +
+        // The records and the note fold under one line, with a kind label for each record beside it (paul 3 Dec 2026,
+        // "fold the place page": the card ran 450 to 900px open on a phone). Every record and source stays in the fold.
+        '<details class="cs-fold"><summary>' + esc(foldLine(items.concat(decided))) + '</summary>' +
         (items.length ? list(items) : '') + (decided.length ? '<h4 class="cs-sub">Recent decisions</h4>' + list(decided) : '') +
-        '<p class="cs-links"><a href="#/opportunity/land-banking">Every land banking award on one map →</a> <a href="#/places/plan/' + esc(geoid) + '">A housing plan for ' + esc(String((entry && entry.label) || 'this place').replace(/ \((city|town|CDP)\)$/, '')) + ' →</a></p>' +
-        '<p class="note">Facts only, each from a dated public record; nothing here is scored or ranked. "No later state funding on record" means we found no state building award in the records we check, not that none exists; a land award is not money to build. Built ' + esc(meta.generated || '') + '.</p></section>';
+        '<p class="note">Facts only, each from a dated public record; nothing here is scored or ranked. "No later state funding on record" means we found no state building award in the records we check, not that none exists; a land award is not money to build. Built ' + esc(meta.generated || '') + '.</p></details>' +
+        '<p class="cs-links"><a href="#/opportunity/land-banking">Every land banking award on one map →</a> <a href="#/places/plan/' + esc(geoid) + '">A housing plan for ' + esc(String((entry && entry.label) || 'this place').replace(/ \((city|town|CDP)\)$/, '')) + ' →</a></p></section>';
+    }
+    // The fold's line: how many records, and of which kinds, so a closed fold still says what it holds.
+    function foldLine(xs) {
+      var kinds = [];
+      xs.forEach(function (it) { var k = it[0] === '3 Nov 2026 ballot' ? 'ballot' : String(it[0]).replace(/^Land banked, now funded$/, 'land banked').toLowerCase().replace(/^prop 123$/, 'Prop 123'); if (kinds.indexOf(k) < 0) kinds.push(k); });
+      return 'Show the ' + (xs.length === 1 ? 'record' : xs.length + ' records') + ': ' + kinds.join(', ');
     }
 
     // What area median income means here (Gemini round 5, question 18; big visual pass 11-06): HUD's income limits for
@@ -3157,7 +3169,7 @@
       fold: true, about: geoKey(String(geoid).length === 5, county, true)
     }) : geoKey(String(geoid).length === 5, county);
     var tools = '<div class="place-tools">' + strength +
-      '<div class="actions"><a class="button-link" href="' + esc(Pl.useHref(entry)) + '">Save to a project</a></div></div>';
+      '<div class="actions place-save-top"><a class="button-link" href="' + esc(Pl.useHref(entry)) + '">Save to a project</a></div></div>';
     var lifted = (function (html) {
       var m = /<!--first-strip-->([\s\S]*?)<!--\/first-strip-->/.exec(html);
       return m ? { strip: '<div class="first-strip">' + m[1] + '</div>', body: html.replace(m[0], '') } : { strip: '', body: html };
@@ -3272,13 +3284,14 @@
         : 'Those two files are built on the older page for now, which opens on the same place. ' + REPORT_HOLDS) + '</p></details>' +
       // Styled as .muted, not .note: an empty role="status" .note is how the lab marks a section still loading.
       '<p class="muted hna-report-status" role="status" aria-live="polite" data-hna-report-status="' + g + '"></p>' +
-      '<div class="actions">' +
+      // The other five formats fold under one line (paul 3 Dec 2026, "fold the place page").
+      '<details class="hna-dl-more"><summary>More formats: print, CSV, JSON, investor summary, combine places</summary><div class="actions">' +
       '<button type="button" class="button-link secondary" data-hna-dl="print">Print this page or save as PDF</button>' +
       '<button type="button" class="button-link secondary" data-hna-dl="csv" data-hna-g="' + g + '">Download CSV (opens in Excel)</button>' +
       '<button type="button" class="button-link secondary" data-hna-dl="json" data-hna-g="' + g + '">Download JSON</button>' +
       // The live banner's "Export IC summary" link, to the lab's Investor summary for the same place.
       '<a class="button-link secondary" href="#/ic-summary?g=' + g + '">Investor summary for this place →</a>' +
-      '<a class="button-link secondary" href="#/places/compare?g=' + g + '&view=blend">Combine with other places →</a></div></section>';
+      '<a class="button-link secondary" href="#/places/compare?g=' + g + '&view=blend">Combine with other places →</a></div></details></section>';
   }
 
   // The summary report and the workbook, from the HNA page's own builder (js/hna/hna-export.js).
