@@ -47,7 +47,7 @@ AREAS = [
     ('Eagle County', 'Eagle County', ['08037'], 'county'),
     ('Fort Collins Metro Area', 'Fort Collins Metro Area', ['08069'], 'metro'),
     ('Fort Morgan/Wiggins', 'Fort Morgan/Wiggins', ['08087'], 'town'),
-    ('Glenwood Springs Metro Area', 'Glenwood Spgs Metro Area', ['08045', '08097'], 'metro'),
+    ('Glenwood Springs Metro Area', 'Glenwood Spgs Metro Area', ['08045'], 'metro'),
     ('Grand Junction Metro Area', 'Grand Junction Metro Area', ['08077'], 'metro'),
     ('Greeley Metro Area', 'Greeley Metro Area', ['08123'], 'metro'),
     ('La Junta', 'La Junta', ['08089'], 'town'),
@@ -66,6 +66,34 @@ AREA_FIELDS = [
     ('est_market_rate_5plus_units', r'Est\. Market Rate 5\+ Units'),
     ('census_5plus_units', r'5\+ Unit Props per Census\*?\*?'),
 ]
+# What each area surveys, in the survey's own terms (its introduction lists the markets "including nearby areas where
+# applicable"; Basalt and El Jebel are counted in Glenwood Springs, and Aspen/Snowmass are left out). A town-named
+# area surveys apartments in and near that town, not its whole county.
+COVERAGE = {
+    'Colorado Springs Metro Area': 'The Colorado Springs metro (El Paso and Teller counties).',
+    'Eagle County': 'Eagle County, except Basalt and El Jebel, which the survey counts in its Glenwood Springs area.',
+    'Fort Collins Metro Area': 'The Fort Collins metro (Larimer County).',
+    'Glenwood Springs Metro Area': 'The Glenwood Springs area: Garfield County, plus Basalt and El Jebel. It leaves out Aspen and Snowmass.',
+    'Grand Junction Metro Area': 'The Grand Junction metro (Mesa County).',
+    'Greeley Metro Area': 'The Greeley metro (Weld County).',
+    'Pueblo Metro Area': 'The Pueblo metro (Pueblo County).',
+    'Summit County': 'Summit County.',
+}
+# Counties next to a survey area that the survey leaves out. A site there gets the area as the nearest one surveyed,
+# labelled as such, never as a survey of its own tracts.
+NEARBY = {
+    'Glenwood Springs Metro Area': (['08097'], 'Pitkin County: the survey leaves out Aspen and Snowmass, so the Glenwood Springs area is the nearest one surveyed, not a survey of these tracts.'),
+}
+
+
+def coverage_of(name, kind):
+    if name in COVERAGE:
+        return COVERAGE[name]
+    town = name.replace('/', ', ')
+    town = re.sub(r', ([^,]+)$', r' and \1', town)
+    return f'Apartments in and near {town}.'
+
+
 QUARTER_WORD = {'1st': 1, '2nd': 2, '3rd': 3, '4th': 4}
 COLLECTED = {1: 'March', 2: 'June', 3: 'September', 4: 'December'}
 
@@ -166,7 +194,10 @@ def main():
         series = vacancy_series(text, short, a.quarters)
         if not series or series[-1]['vacancy_pct'] != r['vacancy_pct']:
             sys.exit(f'{short}: the vacancy history does not end on the summary table\'s {r["vacancy_pct"]}%')
-        areas.append({'name': name, 'kind': kind, 'counties': counties, **r, **page, 'vacancy_history': series})
+        near = NEARBY.get(name)
+        areas.append({'name': name, 'kind': kind, 'counties': counties, 'coverage': coverage_of(name, kind),
+                      **({'nearby_counties': near[0], 'nearby_note': near[1]} if near else {}),
+                      **r, **page, 'vacancy_history': series})
     out = {
         'meta': {
             'title': 'Colorado Statewide Apartment Survey',
@@ -181,7 +212,7 @@ def main():
             'next_expected': 'about 15 February, May, August and November (six weeks after each quarter)',
             'covers': 'Stabilized market-rate apartments in 18 Colorado market areas. The survey does not include affordable (tax credit), age-restricted or employee housing units, and does not cover the seven-county Denver/Boulder metro.',
             'rents': 'Gross rents, unfurnished; concessions not tracked.',
-            'counties_note': 'counties: the counties whose sites each area stands for, read from the survey\'s area names by this script (a town-named area surveys apartments in and near that town). Basalt and El Jebel are in the survey\'s Glenwood Springs area; Aspen and Snowmass are not surveyed.',
+            'counties_note': 'counties: the counties whose sites each area stands for, read from the survey\'s area names by this script; coverage says what the area surveys, in the survey\'s terms (a town-named area surveys apartments in and near that town, not its whole county). nearby_counties: counties the survey leaves out that sit next to the area (Pitkin County: Aspen and Snowmass are not surveyed); a site there gets the area as the nearest one surveyed, with nearby_note.',
             'lihtc_note': 'lihtc_units_chfa: the survey\'s own count of tax credit homes in the area, "per CHFA"; they are not in the vacancy or rent figures.',
             'built': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
             'builder': 'scripts/market/build_chfa_apartment_survey.py',
