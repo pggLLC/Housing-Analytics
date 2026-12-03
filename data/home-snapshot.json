@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T09:31:34.541Z",
+  "generated": "2026-12-03T15:38:53.982Z",
   "values": {
     "renter_cost_burden_pct": 52.9,
     "lihtc_property_count": 926,
@@ -35,7 +35,7 @@
   },
   "source_vintages": {
     "data/hna/ranking-index.json": {
-      "updated": "2026-12-03T09:27:31Z",
+      "updated": "2026-12-03T15:35:12Z",
       "source": "metadata.generatedAt"
     },
     "data/market/acs_tract_metrics_co.json": {
