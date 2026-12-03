@@ -32,6 +32,22 @@ def test_meta_labels_it_an_estimate_with_inputs_and_limits():
     assert m['place_count'] > 400
 
 
+def test_burdened_range_never_tops_its_households_range():
+    # A burdened count is drawn from the tenure's households, so its 90% top can't
+    # exceed theirs (paul, 3 Dec 2026). The old symmetric cap put Alma's burdened
+    # renters at 0-75 against renters 54-67.
+    over = []
+    for geoid, r in records():
+        for tenure in ('renter', 'owner'):
+            t = r.get(tenure) or {}
+            hh = t.get('households')
+            for key in ('cost_burdened_30pct', 'cost_burdened_50pct'):
+                b = t.get(key)
+                if hh and b and b['high'] > hh['high']:
+                    over.append((geoid, tenure, key, b['high'], hh['high']))
+    assert not over, over[:5]
+
+
 def test_every_range_holds_its_estimate():
     for geoid, r in records():
         blocks = [r['households']]
