@@ -444,7 +444,14 @@
         priced += y.vacant_for_rent;
       });
       if (priced < x.affordable_available_homes) bad = true;
-      rows.push({ band: r.band, hh: x.renter_households, get: x.affordable_available_homes, priced: priced, others: priced - x.affordable_available_homes, short: r.short, own: ok(x.homes_short) ? x.homes_short : null, census: censusShort(bands, r.band) });
+      // Renters in the band living in homes priced above it (Table 15C): where those without a home they can get live.
+      var above = 0;
+      ['le30', '30to50', '50to80', 'over80'].slice(tiers[r.band].length).forEach(function (t) {
+        var by = byRent[t] && byRent[t].rented_by;
+        ['le30', '30to50', '50to80'].slice(0, tiers[r.band].length).forEach(function (g) { if (by && ok(by[g])) above += by[g]; });
+      });
+      rows.push({ band: r.band, hh: x.renter_households, get: x.affordable_available_homes, priced: priced, others: priced - x.affordable_available_homes, short: r.short, own: ok(x.homes_short) ? x.homes_short : null, census: censusShort(bands, r.band),
+        above: above, moe: ok(x.homes_short_nested_moe_90) ? x.homes_short_nested_moe_90 : null });
     });
     if (bad || !rows.length) return null;
     var n = function (v) { return esc(num(v)); }, at = function (band) { return 'at or below ' + band + '% AMI'; };
@@ -452,20 +459,34 @@
     // The story band: the lowest band whose shortfall is the largest, where the band's own count is that shortfall, so
     // renters = homes left for them + short holds on its face. With no shortfall anywhere, the lowest band.
     var st = rows.filter(function (r) { return r.short === top && r.own === r.short; })[0] || rows[0];
-    var share = st.priced ? st.others / st.priced : 0;
-    // paul, 28 Nov ("use that wording"): "Fruita has enough low-rent homes on paper, but higher earners rent most of
-    // them, so about 235 of its lowest-income renter households have none they can get." The story band at 80% AMI
-    // reads "lower-income", since its renters are not the lowest incomes.
-    var most = share > 0.5 ? 'most' : 'some', who = (st.band === '80' ? 'lower' : 'lowest') + '-income renter household' + (st.short === 1 ? '' : 's');
-    var tail = ' about ' + num(st.short) + ' of its ' + who + ' can\u2019t get a home they can afford.';
-    var head = st.short <= 0 ? name + ': no shortfall of rental homes for renters ' + at(rows[rows.length - 1].band) + ', counting homes they can get (HUD).'
-      : st.priced >= st.hh ? name + ' has enough low-rent homes on paper, but higher earners rent ' + most + ' of them, so' + tail
-      : st.others > 0 ? name + ' has too few low-rent homes, and higher earners rent ' + most + ' of those, so' + tail
-      : name + ' has too few low-rent homes, so' + tail;
-    var story = num(st.priced) + ' rental' + (st.priced === 1 ? ' is' : 's are') + ' priced for the ' + num(st.hh) + ' renter households ' + at(st.band) +
-      (st.priced >= st.hh ? ', enough for every one of them on paper.' : ', ' + num(st.hh - st.priced) + ' too few even on paper.') +
-      (st.others > 0 ? ' But households with higher incomes rent ' + num(st.others) + ' of them, so only ' + num(st.get) + ' are left for these renters.' : ' Higher earners rent none of them.') +
-      (st.short > 0 ? ' Renters who can\u2019t get one still rent somewhere: in homes priced above what they can afford, or in homes HUD does not price (no full kitchen or plumbing).' : '');
+    // paul, 3 Dec 2026 (decision card, "Build B as mocked"): the fairer line. The headline is HUD's count of homes
+    // short in plain words; it no longer says "enough low-rent homes on paper" (in 102 of the 106 towns that read it,
+    // homes and households were closer than HUD's margin), "low-rent" (80% of a resort county's median is not low)
+    // or "can't get" (most of these renters rent pricier homes). The story gives the counts, the burden line and a
+    // likely range from HUD's margins; where the range reaches 0 the headline says the sample is small.
+    var upto = function (band) { return 'earning up to ' + (band === '50' ? 'half' : band + '%') + ' of the area\u2019s median income'; };
+    var who = (st.band === '80' ? 'lower' : 'lowest') + '-income renters';
+    var r10 = function (v) { return Math.round(v / 10) * 10; };
+    var lo = st.moe != null ? Math.max(0, r10(st.short - st.moe)) : null, hi = st.moe != null ? r10(st.short + st.moe) : null;
+    var small = st.short > 0 && lo === 0;
+    var homes = num(st.short) + ' rental home' + (st.short === 1 ? '' : 's');
+    var head = st.short <= 0 ? name + ': HUD counts no shortfall of rental homes its renters ' + upto(rows[rows.length - 1].band) + ' can afford and get.'
+      : small ? name + ' may be short about ' + homes + ' its ' + who + ' can afford and get, but HUD\u2019s sample here is small.'
+      : name + ' is short about ' + homes + ' its ' + who + ' can afford and get.';
+    // HUD's own cost burden for the same renters (Table 7, the place file the Afford tab's burden chart reads), only
+    // where its households are the shortfall's households.
+    var bt = { '30': ['lte30'], '50': ['lte30', '31to50'], '80': ['lte30', '31to50', '51to80'] }[st.band], bu = hud.burden;
+    var bsum = function (k) { return bu ? bt.reduce(function (a, t) { return a + (bu[t] && ok(bu[t][k]) ? bu[t][k] : NaN); }, 0) : NaN; };
+    var bTot = bsum('total'), b30 = bsum('cost_burdened_30pct'), b50 = bsum('cost_burdened_50pct');
+    var burden = isFinite(bTot) && isFinite(b30) && isFinite(b50) && Math.round(bTot) === st.hh && st.hh > 0
+      ? ' ' + num(Math.round(b30)) + ' of the ' + num(st.hh) + ' pay more than 30% of income for housing; ' + num(Math.round(b50)) + ' pay more than half.' : '';
+    var story = num(st.priced) + ' rental' + (st.priced === 1 ? ' is' : 's are') + ' priced for its ' + num(st.hh) + ' renter households ' + upto(st.band) + '.' +
+      (st.others > 0 ? ' Higher earners rent ' + num(st.others) + ' of them, leaving ' + num(st.get) + '.' : ' Higher earners rent none of them.') +
+      (st.short > 0 ? (st.above >= st.short / 2 ? ' Renters without one still live here, mostly in homes priced above what they can afford.'
+        : ' Renters without one still live here, in homes priced above what they can afford or in homes HUD does not price (no full kitchen or plumbing).') : '') +
+      burden;
+    var range = st.short > 0 && st.moe != null ? '<p class="lw-moe">' + esc(small ? 'HUD\u2019s sample is small here: likely anywhere from ' + num(lo) + ' to ' + num(hi) + ' homes short.'
+      : 'HUD\u2019s estimate has a margin of error: likely ' + num(lo) + ' to ' + num(hi) + ' homes short.') + '</p>' : '';
     var max = Math.max(st.hh, st.priced) || 1, pct = function (v) { return (Math.max(v, 0) / max * 100).toFixed(1) + '%'; };
     var bars = '<div class="lw-bars" aria-hidden="true">' +
       '<div class="lw-row"><span class="lw-rl">Renter households</span><span class="lw-track"><i class="lw-hh" style="width:' + pct(st.hh) + '"></i></span><b class="lw-n">' + n(st.hh) + '</b></div>' +
@@ -485,7 +506,7 @@
     // paul, 28 Nov ("how do we know this? please make it clear"): where every number comes from, in one line.
     var how = '<p class="lw-how"><strong>How we know:</strong> HUD\u2019s CHAS counts for ' + esc(String(hud.vintage || '2018-2022').replace('-', '\u2013')) + ', built from the Census Bureau\u2019s American Community Survey. ' +
       'They count renter households by income, rentals by rent, and the income of the household living in each rental. A home is priced for a band when its rent is no more than 30% of the band\u2019s income limit. ' +
-      'HUD rounds most counts to the nearest 5, and small towns carry wide margins.</p>';
+      'HUD rounds most counts to the nearest 5, and small towns carry wide margins.' + (range ? ' The likely range combines HUD\u2019s published margin for each count it rests on.' : '') + '</p>';
     // paul, 1 Dec ("WHY NOT BOTH AND WHY THEY DIFFER?", then "build both"): the two counts sit side by side in the
     // table above, and this says why they differ. It replaces the Census shortfall that the Overview finding, the two
     // "Homes short" glance cards and the share card each repeated lower on the page.
@@ -498,7 +519,7 @@
     // One answer, one next step (paul 2 Dec 2026, "build 1 to 3"): the story band, its bars and how we know stay open;
     // every band and the Census count beside HUD's fold under one summary, so the first screen holds one answer.
     var more = '<details class="lw-bands"><summary>Every income band' + (hasCensus ? ', with the Census count beside HUD\u2019s' : '') + '</summary>' + table + census + '</details>';
-    return { st: st, head: head, story: story, body: '<p class="lw-story">' + esc(story) + '</p>' + bars + how + more };
+    return { st: st, head: head, story: story, body: '<p class="lw-story">' + esc(story) + '</p>' + bars + range + how + more };
   }
 
   function useHref(entry) {

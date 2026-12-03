@@ -200,12 +200,29 @@
     return '<ul>' + d[2].map(function (l) { return '<li><a href="' + esc(onPlace(l[1], g)) + '">' + esc(l[0]) + (/^https/.test(l[1]) && l[1].indexOf(LIVE) !== 0 ? ' ↗' : '') + '</a></li>'; }).join('') + '</ul>';
   }
   // The links show as soon as a role is picked: no town is needed (on the old home page they waited for one).
+  // "Who it's for" (paul 3 Dec 2026, "build the Home purpose line"; a first visitor had asked "what's this for?"): a
+  // stacked list under the search, each row naming who and what they get, so no role sits cut off past the screen edge
+  // as the chips did. A row opens the same next steps the chip did; Looking for a home goes straight to Housing help;
+  // funders and researchers are one tap away under More roles. All six roles and their links are kept, and an old
+  // ?door=rent address still shows that role's next steps.
+  var WHO = { council: ['Town and county staff, councils', 'Your town’s need, ready for a housing plan'],
+    build: ['Developers and lenders', 'Test a project, find where it fits'],
+    operate: ['Housing authorities and nonprofits', 'Homes at risk, and what you can do'],
+    fund: ['Funders and investors', 'Where housing money goes, and funded deals'],
+    analyze: ['Researchers and reporters', 'Compare places, and every source'] };
   function doors(params) {
     var picked = params.get('door'), g = params.get('town');
     var d = DOORS.filter(function (x) { return x[0] === picked; })[0];
-    return '<div class="home-doors"><p class="hd-ask" id="hd-ask">What brings you here?</p><ul class="home-chips" aria-labelledby="hd-ask">' + DOORS.map(function (x) {
-      return '<li><a href="' + esc(homeHref(params, { door: x[0] === picked ? '' : x[0], q: '' })) + '"' + (x[0] === picked ? ' aria-current="true"' : '') + '>' + esc(x[1]) + '</a></li>';
-    }).join('') + '</ul>' +
+    var row = function (id) {
+      var w = WHO[id];
+      return '<li><a class="hw-row" href="' + esc(homeHref(params, { door: id === picked ? '' : id, q: '' })) + '"' + (id === picked ? ' aria-current="true"' : '') + '>' +
+        '<span><b>' + esc(w[0]) + '</b><span class="hw-what">' + esc(w[1]) + '</span></span><span class="hw-go" aria-hidden="true">→</span></a></li>';
+    };
+    var more = picked === 'fund' || picked === 'analyze';
+    return '<div class="home-doors home-who"><p class="hd-ask" id="hd-ask">Who it’s for</p><ul class="hw-list" aria-labelledby="hd-ask">' +
+      ['council', 'build', 'operate'].map(row).join('') +
+      '<li class="hh-help"><a href="#/assistance" class="hw-row"' + (picked === 'rent' ? ' aria-current="true"' : '') + '><span><b>Looking for a home?</b><span class="hw-what">Rent help, homebuying help, vouchers · English y español</span></span><span class="hw-go" aria-hidden="true">→</span></a></li></ul>' +
+      '<details class="hw-more"' + (more ? ' open' : '') + '><summary>More roles: funders and investors, researchers and reporters</summary><ul class="hw-list">' + ['fund', 'analyze'].map(row).join('') + '</ul></details>' +
       (d ? '<div class="hd-next"><p class="hd-title">Next steps for you</p>' + doorLinks(d, g) + '</div>' : '') + '</div>';
   }
 
@@ -252,6 +269,11 @@
   // Each place's own picture (idea 2): its renters as 100 squares, the share paying 30% or more filled. Drawn from the
   // place's own "Renters stretched by rent" figure, never a stock image; no figure is added. Nothing is drawn when the
   // figure is missing.
+  // The trailing "(…)" the engine adds to a fact's note when the figure needs a caveat (js/home-jurisdiction-search.js caveat()).
+  function caveatOf(note) {
+    var m = / \(([^()]*)\)$/.exec(String(note || ''));
+    return m ? ' (' + m[1] + ')' : '';
+  }
   function placeSquare(facts) {
     var f = (facts || []).filter(function (x) { return x.key === 'pct_cost_burdened'; })[0];
     var v = f ? parseFloat(String(f.value).replace(/[^\d.]/g, '')) : NaN;
@@ -259,8 +281,10 @@
     var on = Math.round(v), cells = '';
     for (var i = 0; i < 100; i++) cells += '<rect x="' + (i % 10) * 7 + '" y="' + Math.floor(i / 10) * 7 + '" width="6" height="6" rx="1"' + (i < on ? ' class="on"' : '') + '/>';
     return '<figure class="place-square"><svg viewBox="0 0 69 69" width="69" height="69" role="img" aria-label="' + esc(on + ' of every 100 renter households pay 30% or more of income') + '">' + cells + '</svg>' +
+      // The engine's caveat ("county figure", "small sample, treat as rough") rides along: the list no longer shows
+      // this fact, so the square is the only place a rough estimate can say so (Codex on HA #3176).
       '<figcaption><span class="ps-k">' + esc(f.label || 'Renters stretched by rent') + '</span> <b>' + on + ' of every 100</b> renter households pay 30% or more of their income on rent and utilities' +
-      (f.source ? ' <span class="metric-source">' + esc(f.source) + '</span>' : '') + '</figcaption></figure>';
+      esc(caveatOf(f.note)) + (f.source ? ' <span class="metric-source">' + esc(f.source) + '</span>' : '') + '</figcaption></figure>';
   }
 
   // "Continue where you left off" (the old home page's resume strip): the place this browser last worked on,
@@ -703,12 +727,15 @@
     var g = params.get('town');
     return '<section class="home-hero hh-warm" aria-labelledby="home-h1"><div class="hh-copy"><p class="hh-kicker">COHO Analytics · Colorado housing</p>' +
       '<h1 id="home-h1">Colorado needs more homes that people can afford.</h1>' +
-      '<p class="lede">We bring data and expert analysis to the people who work on housing, from town staff to builders, so communities can plan the homes they need and there is housing with dignity for all.</p></div>' +
+      // What the site does, in two steps under paul's headline (paul 3 Dec 2026, "build the Home purpose line").
+      '<ol class="hh-steps"><li><b>Where things stand</b> What each town and county is short, for renters and buyers, now and over the next 10 and 20 years.</li>' +
+      '<li><b>What it will take</b> Strategies, funding sources and local data to build, preserve and finance what’s needed.</li></ol>' +
+      '<p class="lede">So every community can plan for housing with dignity for all.</p>' +
+      '<p class="hh-free">Every figure sourced and dated. Much of it is free; members get deeper tools.</p></div>' +
       // The search comes before the county figure, so it is on the first phone screen; a picked town answers here.
       '<div class="hh-find">' + Shell.searchBox('home-place', 'Find your town or county', params.get('q') || '', 'For example Fruita or Mesa County') +
       found(params) + answer(params) + resume(params) +
       (g || params.get('q') ? '' : '<p class="hh-try">Try <a href="' + esc(homeHref(params, { town: '0828745' })) + '">Fruita</a> · <a href="' + esc(homeHref(params, { town: '08077' })) + '">Mesa County</a> · <a href="' + esc(homeHref(params, { town: '0862000' })) + '">Pueblo</a></p>') +
-      '<p class="hh-help"><a href="#/assistance">Looking for a home? Rent help, eviction help and vouchers, English y español →</a></p>' +
       // Each kind of visitor is one tap from their path, right under the search (idea 3, paul 2 Dec 2026).
       doors(params) + '</div>' +
       // The three ways in sit in the hero, under the search, where the five things leave room (paul, 24 Nov 2026:

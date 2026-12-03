@@ -1949,6 +1949,8 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 .ladder-who .lw-key li { display: inline-flex; align-items: center; gap: .4rem; }
 .ladder-who .lw-key i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; flex: none; }
 .ladder-who .lw-how { margin: 0 0 .9rem; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); max-width: 60rem; }
+/* The shortfall's likely range from HUD's margins (paul 3 Dec 2026, the fairer line): read with the bars, before how we know. */
+.ladder-who .lw-moe { margin: 0 0 .75rem; font-size: 14px; line-height: 1.45; font-weight: 600; color: var(--ink); max-width: 60rem; }
 .ladder-who .lw-bands { margin: 0 0 .6rem; }
 .ladder-who .lw-bands > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: var(--pine); text-decoration: underline; text-underline-offset: 3px; }
 .ladder-who .lw-bands > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }

@@ -364,3 +364,24 @@
 .hh-paths .hh-paths-src a { color: var(--hero-ink); }
 /* The Sources fold's own "Source" toggle sits on the slate hero too (QA pass 3 Dec 2026: --muted on navy was 2.86:1). */
 .hh-paths .fold-src > summary { color: var(--hero-text); }
+
+/* What the site does, in two steps, and who it is for (paul 3 Dec 2026, "build the Home purpose line"). */
+.hh-steps { list-style: none; margin: 0 0 .75rem; padding: 0; counter-reset: hhs; max-width: 36rem; }
+.hh-steps li { counter-increment: hhs; position: relative; padding-left: 2.4rem; margin: 0 0 .7rem; color: var(--hero-text); line-height: 1.45; }
+.hh-steps li::before { content: counter(hhs); position: absolute; left: 0; top: .05rem; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--hero-ink); color: var(--hero-bg); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.hh-steps b { display: block; color: var(--hero-ink); font-size: 1.05rem; }
+.hh-free { color: var(--hero-text); font-size: 14px; margin: .5rem 0 0; max-width: 34rem; }
+.home-who .hd-ask { color: var(--hero-ink); }
+.hw-list { list-style: none; margin: 0; padding: 0; }
+.hw-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; min-height: 44px; padding: .55rem .1rem; border-top: 1px solid color-mix(in srgb, var(--hero-text) 30%, transparent); color: var(--hero-ink); text-decoration: none; }
+.hw-row b { display: block; font-weight: 600; }
+.hw-what { display: block; color: var(--hero-text); font-size: 14px; }
+.hw-go { font-size: 1.15rem; flex: 0 0 auto; }
+.hw-row:hover b, .hw-row:focus-visible b { text-decoration: underline; }
+.hw-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.hw-row[aria-current="true"] b::after { content: " ✓"; }
+.home-who .hh-help { margin: 0; }
+.home-who .hh-help a { display: flex; padding: .55rem .1rem; }
+.hw-more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; border-top: 1px solid color-mix(in srgb, var(--hero-text) 30%, transparent); color: var(--hero-text); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.hw-more > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.home-who .hd-next { margin-top: .75rem; color: var(--ink); }
