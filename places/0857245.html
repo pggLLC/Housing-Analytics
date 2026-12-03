@@ -341,7 +341,7 @@
         <div class="place-stat"><span class="label">Ownership pressure</span><span class="value" id="psOwnOwnershipPressure">—</span></div>
         <div class="place-stat"><span class="label">Renters who might buy</span><span class="value" id="psOwnFitBase">—</span></div>
         <p class="place-explain">Screening estimate only. <a href="../housing-needs-assessment.html?type=place&geoid=0857245#hnaAffordableOwnershipNeed">Full HNA section</a> · <a href="../docs/methodology/AFFORDABLE-OWNERSHIP-METHODOLOGY.md">Methodology</a></p>
-        <p class="place-src">Source: screening built from <a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS 2018-2022</a> renter and owner cost burden (<a href="../data/hna/ownership-need.json">site copy</a>).</p>
+        <p class="place-src">Source: screening built from <a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS 2018-2022</a> renter and owner cost burden, and crowding from <a href="https://data.census.gov/table/ACSDP5Y2024.DP04">Census ACS 2020-2024</a> (table DP04), which can raise rental pressure but never lower it (<a href="../data/hna/ownership-need.json">site copy</a>).</p>
       </div>
       <div class="place-card" id="psPlayersCard" hidden>
         <h2>Who works on housing here</h2>
@@ -436,7 +436,10 @@
         }
         card.hidden = false;
         setV('psOwnRecommendation', own.recommendation || 'Verify locally');
-        setVc('psOwnRentalPressure', own.rental_pressure_tier || 'Verify locally', tierClass(own.rental_pressure_tier));
+        // Overcrowding can lift the rental pressure tier, never lower it (3 Dec 2026); the card says when it did.
+        setVc('psOwnRentalPressure', (own.rental_pressure_tier || 'Verify locally') +
+          (own.rental_pressure_raised_by_crowding && own.overcrowding_rate != null ? ' (raised by crowding: ' + (own.overcrowding_rate * 100).toFixed(1) + '% of homes have more than one person per room)' : ''),
+          tierClass(own.rental_pressure_tier));
         setVc('psOwnOwnershipPressure', own.ownership_pressure_tier || 'Verify locally', tierClass(own.ownership_pressure_tier));
         setV('psOwnFitBase', fmt(own.moderate_income_renter_households) + ' renter households earning 51–100% of area median income');
       })();
