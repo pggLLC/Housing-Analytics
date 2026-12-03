@@ -732,9 +732,11 @@
     var m = /^(\d{4})-(\d{2})/.exec(String(iso || ''));
     return m ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+m[2] - 1] + ' ' + m[1] : String(iso || '');
   }
-  // The reports that speak for the market area: its counties, most tracts first (a tract's county is the first five
-  // digits of its GEOID), matched to the counties each report names. A survey area is matched by county, so the line
-  // names the area (a town-named area surveys apartments in and near that town).
+  // The reports for the market area's counties, most tracts first (a tract's county is the first five digits of its
+  // GEOID), matched to the counties each report names. Matching is by county, not by the report's own geography, so
+  // every line is labelled as the report for the county and says what the report surveys (a town-named survey area
+  // surveys apartments in and near that town). A county the survey leaves out but sits next to an area
+  // (nearby_counties, e.g. Pitkin: no Aspen or Snowmass) gets that area as the nearest one surveyed, never as covered.
   var AAMD_COUNTY = { '08001': 'Adams', '08005': 'Arapahoe', '08013': 'Boulder/Broomfield', '08014': 'Boulder/Broomfield', '08031': 'Denver', '08035': 'Douglas', '08059': 'Jefferson' };
   function reportsOf(r, list) {
     r = r || {};
@@ -743,6 +745,8 @@
     order = Object.keys(tally).sort(function (x, y) { return tally[y] - tally[x] || (x < y ? -1 : 1); });
     var rank = function (cs) { var best = Infinity; (cs || []).forEach(function (c) { var i = order.indexOf(c); if (i > -1 && i < best) best = i; }); return best; };
     var pick = function (xs) { return (xs || []).filter(function (x) { return rank(x.counties) < Infinity; }).sort(function (x, y) { return rank(x.counties) - rank(y.counties); }); };
+    var survey = r.survey ? pick(r.survey.areas) : [];
+    var nearby = r.survey && !survey.length ? (r.survey.areas || []).filter(function (x) { return rank(x.nearby_counties) < Infinity; }).sort(function (x, y) { return rank(x.nearby_counties) - rank(y.nearby_counties); }) : [];
     var aamd = null;
     if (r.aamd && r.aamd.counties) order.some(function (c) {
       var k = AAMD_COUNTY[c], row = k && r.aamd.counties[k];
@@ -751,7 +755,7 @@
     });
     return {
       counties: order,
-      survey: r.survey ? pick(r.survey.areas) : [], surveyMeta: r.survey ? r.survey.meta || {} : null,
+      survey: survey, nearby: nearby, surveyMeta: r.survey ? r.survey.meta || {} : null,
       aff: r.aff ? pick(r.aff.reports).sort(function (x, y) { return rank(x.counties) - rank(y.counties) || (x.reported < y.reported ? 1 : -1); }) : [],
       aamd: aamd
     };
@@ -768,14 +772,19 @@
   function reportsHtml(b, list) {
     var R = reportsOf(b.reports, list), li = [], sm = R.surveyMeta || {};
     if (b.reports && !b.reports.survey) li.push('<li>CHFA’s apartment survey did not load.</li>');
-    R.survey.forEach(function (a) {
+    var surveyLine = function (a, near) {
       var h = a.vacancy_history || [], yearAgo = h.length >= 5 ? h[h.length - 5] : null;
-      li.push('<li><strong>CHFA apartment survey, ' + esc(a.name) + (/(Area|County)$/.test(a.name) ? '' : ' area') + ': ' + pctOf(a.vacancy_pct) + ' vacant</strong> (' + num(a.units_surveyed) + ' market-rate apartments' + (a.properties_surveyed ? ' at ' + num(a.properties_surveyed) + ' properties' : '') + '; ' +
+      li.push('<li><strong>CHFA apartment survey, ' + esc(a.name) + (/(Area|County)$/.test(a.name) ? '' : ' area') + (near ? ' (the nearest area surveyed)' : ' (the survey area for this county)') + ': ' + pctOf(a.vacancy_pct) + ' vacant</strong> (' + num(a.units_surveyed) + ' market-rate apartments' + (a.properties_surveyed ? ' at ' + num(a.properties_surveyed) + ' properties' : '') + '; ' +
         esc(quarterWords(sm.quarter)) + ', rents collected ' + esc(sm.rents_collected || '') + ', published ' + esc(dayMonthYear(sm.published)) + ').' +
         (yearAgo ? ' A year earlier: ' + pctOf(yearAgo.vacancy_pct) + '.' : '') + ' Average rent ' + (a.average_rent ? '$' + num(a.average_rent) : '—') + '.' +
-        (a.lihtc_units_chfa ? ' CHFA counts ' + num(a.lihtc_units_chfa) + ' tax credit homes in the area; the survey leaves them out, so this is market-rate vacancy.' : ' Market-rate apartments only.') + '</li>');
-    });
-    if (b.reports && b.reports.survey && !R.survey.length && !R.aamd) li.push('<li><strong>CHFA apartment survey: no survey area covers these tracts.</strong> The survey covers 18 market areas outside the Denver/Boulder metro.</li>');
+        (a.lihtc_units_chfa ? ' CHFA counts ' + num(a.lihtc_units_chfa) + ' tax credit homes in the area; the survey leaves them out, so this is market-rate vacancy.' : ' Market-rate apartments only.') +
+        (near && a.nearby_note ? ' ' + esc(a.nearby_note) : a.coverage ? ' ' + esc(a.coverage) : '') + '</li>');
+    };
+    R.survey.forEach(function (a) { surveyLine(a, false); });
+    if (b.reports && b.reports.survey && !R.survey.length && !R.aamd) {
+      li.push('<li><strong>CHFA apartment survey: no survey area covers these tracts.</strong> The survey covers 18 market areas outside the Denver/Boulder metro.</li>');
+      R.nearby.forEach(function (a) { surveyLine(a, true); });
+    }
     R.aff.forEach(function (x) {
       li.push('<li><strong>' + esc(x.measure) + ', ' + esc(x.geography) + ': ' + pctOf(x.vacancy_pct) + '</strong> (' + esc(quarterWords(x.quarter)) + (x.quarter_inferred ? ', the latest quarter when reported' : '') + '; reported ' + esc(dayMonthYear(x.reported)) + '). ' +
         esc(x.context || '') + ' <a href="' + esc(x.url) + '" rel="noopener">' + esc(x.source) + '</a>.</li>');
@@ -783,8 +792,8 @@
     if (R.aamd) li.push('<li><strong>Apartment Association of Metro Denver, ' + esc(R.aamd.county) + ' County: ' + pctOf(R.aamd.pct) + ' stabilized vacancy</strong>' + (R.aamd.metro != null ? '; metro Denver ' + pctOf(R.aamd.metro) : '') +
       ' (' + esc(quarterWords(R.aamd.meta.vintage)) + ', as of ' + esc(dayMonthYear(R.aamd.meta.as_of)) + '). Market-rate apartments.</li>');
     if (!li.length) return '';
-    return '<h4>Vacancy reports, dated</h4><p class="note">No public report gives tax credit vacancy for each Colorado market area. These are the dated reports that cover these tracts.</p><ul class="tc-vac-list">' + li.join('') + '</ul>' +
-      (R.survey.length ? '<p class="note">CHFA survey: <a href="' + esc(sm.source_url || sm.landing_url || '') + '" rel="noopener">Colorado Statewide Apartment Survey, ' + esc(quarterWords(sm.quarter)) + '</a>, ' + esc(sm.credit || 'Colorado Housing and Finance Authority and 1876 Analytics') + '. Stabilized market-rate apartments; it leaves out affordable, age-restricted and employee housing.</p>' : '');
+    return '<h4>Vacancy reports, dated</h4><p class="note">No public report gives tax credit vacancy for each Colorado market area. These are the dated reports for the counties these tracts are in, matched by county; each says what it surveys, which may not include these tracts.</p><ul class="tc-vac-list">' + li.join('') + '</ul>' +
+      (R.survey.length || (R.nearby && R.nearby.length) ? '<p class="note">CHFA survey: <a href="' + esc(sm.source_url || sm.landing_url || '') + '" rel="noopener">Colorado Statewide Apartment Survey, ' + esc(quarterWords(sm.quarter)) + '</a>, ' + esc(sm.credit || 'Colorado Housing and Finance Authority and 1876 Analytics') + '. Stabilized market-rate apartments; it leaves out affordable, age-restricted and employee housing.</p>' : '');
   }
   function vacancyHtml(b, list) {
     var v = vacancyOf(b, list), li = [], older = isOlder(b), grp = older ? 'older adults' : 'families';
