@@ -99,6 +99,21 @@ def test_committed_file():
                 assert a.get(key + "_unavailable"), f"{a['name']}: {key} is null with no reason"
 
 
+def test_coverage_is_stated_and_left_out_places_are_not_matched_as_covered():
+    d = json.loads(DATA.read_text())
+    direct = {c for a in d["areas"] for c in a["counties"]}
+    for a in d["areas"]:
+        assert a["coverage"], f"{a['name']}: say what the area surveys"
+        if a["kind"] == "town":
+            assert "in and near" in a["coverage"], f"{a['name']}: a town-named area surveys a town, not its county"
+        for c in a.get("nearby_counties", []):
+            assert c not in direct, f"{c}: a county the survey leaves out is matched as covered"
+            assert a.get("nearby_note"), f"{a['name']}: a nearby county carries its note"
+    # The survey leaves out Aspen and Snowmass (Pitkin County): Pitkin is nearby to Glenwood Springs, never covered.
+    glen = next(a for a in d["areas"] if a["name"].startswith("Glenwood"))
+    assert "08097" not in direct and "08097" in glen.get("nearby_counties", [])
+
+
 def test_affordable_vacancy_reports_are_dated_and_sourced():
     d = json.loads((ROOT / "data" / "market" / "affordable_vacancy_reports_co.json").read_text())
     assert d["meta"]["searched"] and d["reports"]
