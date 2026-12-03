@@ -443,10 +443,13 @@
     "active_market_vacancy_rate_pct": {
       "value": 0.8,
       "geography_level": "place",
-      "confidence": "high",
+      "confidence": "low",
       "source_id": "acs-profile",
       "as_of": "ACS 2020-2024 5-year",
-      "measure_type": "level"
+      "measure_type": "level",
+      "count": 65,
+      "count_moe": 65,
+      "note": "Census counted about 65 (±65 homes). El Paso County: 1.9%."
     },
     "raw_rental_vacancy_rate_pct": {
       "value": 2.6,

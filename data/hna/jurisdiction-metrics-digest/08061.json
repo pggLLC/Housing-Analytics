@@ -443,10 +443,13 @@
     "active_market_vacancy_rate_pct": {
       "value": 1.5,
       "geography_level": "county",
-      "confidence": "medium",
+      "confidence": "low",
       "source_id": "acs-profile",
       "as_of": "ACS 2020-2024 5-year",
-      "measure_type": "level"
+      "measure_type": "level",
+      "count": 11,
+      "count_moe": 14,
+      "note": "Census counted about 11 (±14 homes)."
     },
     "raw_rental_vacancy_rate_pct": {
       "value": 1.6,
