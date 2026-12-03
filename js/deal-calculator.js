@@ -4759,17 +4759,30 @@
       breakEvenOccupancy: ['breakEvenOcc', 'percent1'], totalDevelopmentCost: ['tdc'], fundingGap: ['gap'],
       annualOperatingExpenses: ['annualOpex'], annualReserves: ['annualRepReserve'], annualPropertyTax: ['netPropTax'],
       annualSoftDebtService: ['impactDebtService'], exitNoi: ['exit.nNoi'], resaleValue: ['exit.resale'],
-      firstMortgageAtExit: ['exit.firstMortBal'], softDebtAtExit: ['exit.softBal'], netExitProceeds: ['exit.netProceeds']
+      firstMortgageAtExit: ['exit.firstMortBal'], softDebtAtExit: ['exit.softBal'], netExitProceeds: ['exit.netProceeds'],
+      // Shown on screen and now carried by the files too (export reconciliation, 3 Dec 2026): the fee paid at
+      // closing, the four stress rows under Debt Service Coverage, and the two returns in the exit analysis.
+      developerFeeAtClosing: ['devFeeAtClosing'],
+      stressRent10Noi: ['stress.rent10.noi'], stressRent10Dscr: ['stress.rent10.dscr', 'ratio'], stressRent10Margin: ['stress.rent10.margin', 'margin'],
+      stressVac5Noi: ['stress.vac5.noi'], stressVac5Dscr: ['stress.vac5.dscr', 'ratio'], stressVac5Margin: ['stress.vac5.margin', 'margin'],
+      stressOpex10Noi: ['stress.opex10.noi'], stressOpex10Dscr: ['stress.opex10.dscr', 'ratio'], stressOpex10Margin: ['stress.opex10.margin', 'margin'],
+      stressCombinedNoi: ['stress.combined.noi'], stressCombinedDscr: ['stress.combined.dscr', 'ratio'], stressCombinedMargin: ['stress.combined.margin', 'margin'],
+      sponsorReturn: ['waterfall.sponsorIrr', 'percent1'], sponsorCashOverHold: ['waterfall.sponsorCash'],
+      returnOnDeferredFee: ['exit.irr', 'percent1']
     };
+    var STRESS_MANUAL = 'The stress tests need the itemized operating budget; net operating income was entered by hand.';
     var records = {};
     Object.keys(paths).forEach(function (key) {
       var path = paths[key][0], style = paths[key][1];
       var value = path.split('.').reduce(function (obj, part) { return obj == null ? null : obj[part]; }, result);
       var reason = result && result.unavailable[path];
+      if (!reason && result && /^stress\./.test(path) && !result.stress) reason = result.dscrAutoMode ? 'The stress tests need a first mortgage payment.' : STRESS_MANUAL;
+      if (!reason && result && /^waterfall\./.test(path)) reason = result.unavailable['waterfall.sponsorIrr'] || result.unavailable.waterfall;
       if (typeof value !== 'number' || !isFinite(value)) {
         value = null; reason = reason || 'The deal calculation is unavailable.';
       }
       var display = value == null ? 'Unavailable — ' + reason : style === 'ratio' ? value.toFixed(2) + 'x'
+        : style === 'margin' ? (value >= 0 ? '+' : '') + value.toFixed(2)
         : style === 'percent4' ? (value * 100).toFixed(4) + '%'
         : style === 'percent1' ? (value * 100).toFixed(1) + '%' : '$' + Math.round(value).toLocaleString('en-US');
       if (value != null && key === 'stabilizedNoi' && !result.dscrAutoMode && value > 0) display += ' (manual)';
@@ -4778,6 +4791,16 @@
       }
       records[key] = { value: value, display: display, unavailableReason: reason || null };
     });
+    // The year the deferred fee is repaid, as the exit analysis shows it ("Year 7"). Not repaid within the hold, or no
+    // fee deferred, is a fact with no year, so the value is null and the reason says which.
+    if (mode !== 'ownership') {
+      var dfYr = result && result.exit && Number.isInteger(result.exit.dfYr) ? result.exit.dfYr : null;
+      var hold = result && result.exit ? Number(result.exit.holdYears) : NaN;
+      var dfWhy = dfYr != null ? null : !result ? 'The deal calculation is unavailable.'
+        : !(Number(result.deferredDevFee) > 0) ? 'No developer fee is deferred.'
+        : isFinite(hold) ? 'The deferred fee is not repaid within the ' + hold + '-year hold.' : 'The hold period is unavailable.';
+      records.deferredFeeRepaidYear = { value: dfYr, display: dfYr != null ? 'Year ' + dfYr : 'Unavailable — ' + dfWhy, unavailableReason: dfWhy };
+    }
     // #2161: an added credit's results travel with the deal only when one is entered.
     var ac = mode !== 'ownership' && result && result.costBasis && result.costBasis.addedCredit;
     if (ac) [['addedCreditGrossEquity', ac.gross], ['addedCreditNetNewEquity', ac.net], ['fundingGapWithAddedCredit', ac.gapAfter]].forEach(function (p) {

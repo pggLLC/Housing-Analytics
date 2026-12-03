@@ -569,6 +569,52 @@
     return window.DealCalculatorReportMeta ? window.DealCalculatorReportMeta.buildReportMeta(result)
       : { unavailableReason: 'The report metadata module is unavailable.' };
   }
+  // The lender schedules as the engine computed them (construction draws, conversion test, the lender's 15-year
+  // budget and its stress cases, reserves, soft loans, exit paths) and CHFA's operating minimums, unrounded, with
+  // each part's own reason when it cannot be computed. They are a member tool on the public site (HA #3019), so a
+  // file made there carries a reason in their place, not the figures; the member site's files carry them.
+  var LENDER_MEMBER_ONLY = 'The lender schedules are a member tool. Open this deal file on the member site to see and export them.';
+  function lenderSchedules(result) {
+    if (window.DcMemberGate && window.DcMemberGate.memberOnly && window.DcMemberGate.memberOnly()) {
+      return { schedules: null, chfaMinimums: null, unavailableReason: LENDER_MEMBER_ONLY };
+    }
+    var s = result && result.schedules;
+    if (!s) return { schedules: null, chfaMinimums: null, unavailableReason: 'The lender schedules are unavailable: the deal calculation did not finish.' };
+    return { schedules: s, chfaMinimums: (result.costBasis && result.costBasis.chfaMinimums) || null, unavailableReason: null };
+  }
+  // The lender schedules' headline figures, as CSV rows after the outputs: one row each, the value unrounded,
+  // empty with a reason when it cannot be computed (never 0).
+  function lenderRows(ls) {
+    var rows = [];
+    function slug(t, i) { var k = String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return k || String(i + 1); }
+    function money(v) { return (v < 0 ? '-$' : '$') + Math.round(Math.abs(v)).toLocaleString('en-US'); }
+    function add(key, v, style, why) {
+      var ok = typeof v === 'number' && isFinite(v);
+      var reason = ok ? '' : (why || 'Not computed for this deal.');
+      rows.push(['lender.' + key, ok ? v : '', ok ? (style === 'ratio' ? v.toFixed(2) + 'x' : style === 'month' ? 'Month ' + v : style === 'year' ? 'Year ' + v : money(v)) : 'Unavailable — ' + reason, reason]);
+    }
+    if (!ls || !ls.schedules) { add('schedules', null, null, ls && ls.unavailableReason); return rows; }
+    var s = ls.schedules, d = s.draw || {}, cv = s.conversion || {}, b = s.budget || {}, st = s.stress || {}, rs = s.reserves || {}, ex = s.exit || {};
+    add('peakConstructionLoan', d.peakBalance, null, d.reason); add('peakMonth', d.peakMonth, 'month', d.reason);
+    add('constructionInterest', d.totalInterest, null, d.reason); add('constructionInterestVsBudget', d.interestVsBudget, null, d.reason);
+    (cv.cases || []).forEach(function (c, i) {
+      add('conversion.' + slug(c.label, i) + '.permanentLoan', c.permanent, null, cv.reason);
+      add('conversion.' + slug(c.label, i) + '.netShort', c.netShort, null, cv.reason);
+    });
+    add('budget.lowestDscr', b.lowestDscr, 'ratio', b.coverageReason || b.reason); add('budget.lowestYear', b.lowestYear, 'year', b.coverageReason || b.reason);
+    (st.cases || []).forEach(function (c, i) { add('stress.' + slug(c.label, i) + '.lowestDscr', c.lowestDscr, 'ratio', c.reason || st.reason); });
+    var rep = rs.replacement || {};
+    add('reserves.replacementFirstShortYear', rep.firstShort, 'year', rep.reason || (rep.rows ? 'The replacement reserve never runs short.' : null));
+    (ex.capRange || []).forEach(function (c, i) {
+      var at = 'exit.cap' + (typeof c.cap === 'number' ? (c.cap * 100).toFixed(2).replace('.', '_') + 'pct' : String(i + 1));
+      add(at + '.value', c.value, null, c.reason || ex.valueReason);
+      add(at + '.afterDebt', c.afterDebt, null, c.reason || ex.valueReason);
+    });
+    var mp = ex.minimumPrice || {}, rf = ex.refinance || {}, hd = ex.hold || {};
+    add('exit.minimumPrice', mp.price, null, mp.reason); add('exit.refinanceCashOut', rf.cashOut, null, rf.reason);
+    add('exit.holdCashFlow', hd.cumulativeCashFlow, null, hd.reason);
+    return rows;
+  }
   function buildSnapshot() {
     var result = window.__DealCalc && window.__DealCalc.getResult ? window.__DealCalc.getResult() : null;
     var snapshot = {
@@ -597,6 +643,7 @@
       snapshot.rentSchedule = window.__DealCalc && window.__DealCalc.getRentScheduleMetadata ? window.__DealCalc.getRentScheduleMetadata() : null;
       snapshot.utilityAllowance = window.__DealCalc && window.__DealCalc.getUtilityAllowanceMetadata
         ? window.__DealCalc.getUtilityAllowanceMetadata() : { applied: false, reason: 'subject_project_unavailable' };
+      snapshot.lenderSchedules = lenderSchedules(result);
     }
     _exportedKeys().forEach(function (id) {
       var v = _readVal(id);
@@ -688,6 +735,7 @@
       var output = snapshot.outputs[key];
       rows.push([key, output.value, output.display, output.unavailableReason]);
     });
+    if (snapshot.dealMode === 'rental') rows = rows.concat(lenderRows(snapshot.lenderSchedules));
     return rows.map(function (row) { return row.map(cell).join(','); }).join('\r\n') + '\r\n';
   }
   function exportCsv() {

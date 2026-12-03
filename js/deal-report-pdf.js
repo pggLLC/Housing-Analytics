@@ -247,6 +247,63 @@
     if (o.display != null && o.display !== '') return clean(o.display);
     return 'not available';
   }
+  // Stress tests, returns and the lender schedules' headline figures (export reconciliation, 3 Dec 2026): the page
+  // shows them, so the report does too. Each figure is the output record the deal file and CSV carry; the lender
+  // schedules are a member tool, so a report made on the public site says where to see them instead.
+  function stressAndLender(w, s) {
+    var o = s.outputs || {}, snap = s.snapshot || {};
+    var cases = [['Rent -10%', 'Rent10'], ['Vacancy +5 points', 'Vac5'], ['Expenses +10%', 'Opex10'], ['Combined: rent -5%, vacancy +3 points, expenses +5%', 'Combined']];
+    var stressKnown = o.stressRent10Dscr && !o.stressRent10Dscr.unavailableReason;
+    w.heading('Stress tests, year 1', 2);
+    if (stressKnown) {
+      w.table(T(['Case', 'Net operating income', 'Debt coverage', 'Against the required coverage'], cases.map(function (c) {
+        return [c[0], shown(o, 'stress' + c[1] + 'Noi'), shown(o, 'stress' + c[1] + 'Dscr'), shown(o, 'stress' + c[1] + 'Margin')];
+      })));
+    } else {
+      w.para(clean('Not available: ' + ((o.stressRent10Dscr && o.stressRent10Dscr.unavailableReason) || 'the stress tests could not be computed.')), 9);
+    }
+    var fee = o.developerFeeAtClosing, yr = o.deferredFeeRepaidYear;
+    var lines = [];
+    if (fee && !fee.unavailableReason) lines.push('Developer fee paid at closing: ' + shown(o, 'developerFeeAtClosing') + '.');
+    if (yr) lines.push(yr.unavailableReason ? clean(yr.unavailableReason) : 'The deferred fee is repaid in ' + clean(yr.display).toLowerCase() + '.');
+    if (o.sponsorReturn && !o.sponsorReturn.unavailableReason) lines.push('Sponsor return on the deferred fee: ' + shown(o, 'sponsorReturn') + ' (' + shown(o, 'sponsorCashOverHold') + ' paid to the sponsor over the hold).');
+    if (o.returnOnDeferredFee && !o.returnOnDeferredFee.unavailableReason) lines.push('Return counting all cash and sale proceeds on the fee: ' + shown(o, 'returnOnDeferredFee') + '. It overstates what the sponsor keeps.');
+    if (lines.length) w.para(clean(lines.join(' ')), 9, 'normal', null, 0, 4);
+    var ls = snap.lenderSchedules;
+    if (!ls) return;
+    w.heading('Lender schedules', 2);
+    if (!ls.schedules) { w.para(clean(ls.unavailableReason || 'The lender schedules are unavailable.'), 9); return; }
+    var sc = ls.schedules, d = sc.draw || {}, cv = sc.conversion || {}, b = sc.budget || {}, st = sc.stress || {}, rp = (sc.reserves || {}).replacement || {}, ex = sc.exit || {};
+    var kv = [];
+    if (d.reason) kv.push(['Construction draws', clean(d.reason)]);
+    else {
+      kv.push(['Peak construction loan', money(d.peakBalance) + (num(d.peakMonth) ? ' in month ' + d.peakMonth : '')]);
+      kv.push(['Construction interest', money(d.totalInterest) + (num(d.interestVsBudget) ? ' (' + (d.interestVsBudget < 0 ? money(-d.interestVsBudget) + ' over' : money(d.interestVsBudget) + ' under') + ' the budget line)' : '')]);
+    }
+    if (b.reason || b.coverageReason) kv.push(['Lowest coverage, 15 years', clean(b.reason || b.coverageReason)]);
+    else kv.push(['Lowest coverage, 15 years', times(b.lowestDscr) + (num(b.lowestYear) ? ' in year ' + b.lowestYear : '')]);
+    if (!rp.reason && rp.rows) kv.push(['Replacement reserve', num(rp.firstShort) ? 'runs short in year ' + rp.firstShort : 'never runs short']);
+    var mp = ex.minimumPrice || {}, rf = ex.refinance || {};
+    if (!mp.reason && num(mp.price)) kv.push(['Minimum sale price (debt plus exit taxes)', money(mp.price)]);
+    if (!rf.reason && num(rf.cashOut)) kv.push(['Refinance cash out', money(rf.cashOut)]);
+    w.kv(kv.map(function (p) { return [clean(p[0]), clean(p[1])]; }));
+    if (!cv.reason && cv.cases && cv.cases.length) {
+      w.table(T(['Conversion case', 'Permanent loan', 'Short at conversion'], cv.cases.map(function (c) {
+        return [c.label, money(c.permanent), num(c.netShort) && c.netShort > 0 ? money(c.netShort) : 'none'];
+      })));
+    }
+    if (!st.reason && st.cases && st.cases.length) {
+      w.table(T(['15-year stress case', 'Lowest coverage', 'Year'], st.cases.map(function (c) {
+        return [c.label, c.reason ? 'not available' : times(c.lowestDscr), num(c.lowestYear) ? String(c.lowestYear) : ''];
+      })));
+    }
+    if (!ex.valueReason && ex.capRange && ex.capRange.length) {
+      w.table(T(['Exit cap rate', 'Value', 'After paying all debt'], ex.capRange.map(function (c) {
+        return [pct(c.cap, 2), c.reason ? 'not available' : money(c.value), c.reason ? '' : money(c.afterDebt)];
+      })));
+    }
+    w.para('Every month and year of these schedules is in the deal file (lenderSchedules).', 8, 'italic', [90, 90, 90], 0, 4);
+  }
   function T(head, rows, opts) {
     var out = { headRows: head ? 1 : 0, rows: [] };
     if (head) out.rows.push(head.map(function (h) { return { text: clean(h), span: 1, head: true }; }));
@@ -424,6 +481,7 @@
           ', ' + shown(o, 'netExitProceeds') + ' is left.'), 9, 'normal', null, 0, 4);
       }
     }
+    stressAndLender(w, s);
 
     w.heading('Main assumptions', 2);
     w.kv([
