@@ -4789,7 +4789,8 @@
       var value = path.split('.').reduce(function (obj, part) { return obj == null ? null : obj[part]; }, result);
       var reason = result && result.unavailable[path];
       if (!reason && result && /^stress\./.test(path) && !result.stress) reason = result.dscrAutoMode ? 'The stress tests need a first mortgage payment.' : STRESS_MANUAL;
-      if (!reason && result && /^waterfall\./.test(path)) reason = result.unavailable['waterfall.sponsorIrr'] || result.unavailable.waterfall;
+      // Each waterfall figure keeps its own reason; only a missing waterfall stops them all (sponsor cash can exist with no IRR).
+      if (!reason && result && /^waterfall\./.test(path) && !result.waterfall) reason = result.unavailable.waterfall;
       if (typeof value !== 'number' || !isFinite(value)) {
         value = null; reason = reason || 'The deal calculation is unavailable.';
       }

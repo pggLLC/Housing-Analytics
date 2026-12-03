@@ -176,7 +176,16 @@ async function run() {
       const rec = Object.entries(ccsv).find(([key]) => /^lender\.conversion\..*\.netShort$/.test(key) && ccsv[key.replace('.netShort', '.permanentLoan')] && ccsv[key].unavailableReason === x.reason);
       ok(rec && rec[1].value === null, 'CSV: "' + x.label + '" shortfall is withheld with its reason');
     }
-    assert.deepEqual([...u.errors, ...n.errors, ...k.errors, ...c.errors], [], 'no page errors'); checks++;
+    // No fee deferred: there is no sponsor return to measure, but sponsor cash still has a value and no reason (Codex on #3167).
+    const z = await open(browser, MEMBER_ORIGIN, () => {
+      const set = (el, v) => { if (el.type === 'checkbox') el.checked = v; else el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
+      set(document.getElementById('dc-deferred-auto-balance'), false); set(document.getElementById('dc-deferred-pct'), '0');
+    });
+    const zo = z.snapshot.outputs;
+    ok(z.result.deferredDevFee === 0 && typeof z.result.waterfall.sponsorCash === 'number', 'no fee deferred: the engine still pays sponsor cash');
+    ok(zo.sponsorReturn.value === null && zo.sponsorReturn.unavailableReason === z.result.unavailable['waterfall.sponsorIrr'], 'no fee deferred: the sponsor return gives the engine\'s reason');
+    ok(zo.sponsorCashOverHold.value === z.result.waterfall.sponsorCash && zo.sponsorCashOverHold.unavailableReason === null, 'no fee deferred: sponsor cash has its value and no reason');
+    assert.deepEqual([...u.errors, ...n.errors, ...k.errors, ...c.errors, ...z.errors], [], 'no page errors'); checks++;
   } finally { await browser.close(); }
   console.log('deal-file-lender-parity: PASS (' + checks + ' checks)');
 }
