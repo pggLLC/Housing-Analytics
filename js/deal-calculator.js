@@ -487,6 +487,18 @@
     combinedOpexPct: 0.05    // combined-scenario: +5% to operating expenses
   };
   var _constants = Object.assign({}, DEFAULT_CONSTANTS);
+  // The stress cases' names from the assumptions actually used (Methodology & Formulas can change them), so a
+  // label never names a default the result did not use (Codex P2 on #3167). The page and the PDF both read these.
+  function stressLabels(c) {
+    c = c || _constants;
+    function n(v) { var x = Math.round(Number(v) * 1000) / 10; return isFinite(x) ? String(x) : '?'; }
+    return {
+      rent10: 'Rent \u2212' + n(c.rentStressPct) + '%',
+      vac5: 'Vacancy +' + n(c.vacStressPp) + ' pts',
+      opex10: 'OpEx +' + n(c.opexStressPct) + '%',
+      combined: 'Rent \u2212' + n(c.combinedRentPct) + '% + Vacancy +' + n(c.combinedVacPp) + ' pts + OpEx +' + n(c.combinedOpexPct) + '%'
+    };
+  }
 
   // -------------------------------------------------------------------
   // Mortgage constant helper
@@ -3637,7 +3649,7 @@
             <tr data-scenario="base"><td>Base / stabilized</td><td id="dc-stress-base-noi" style="text-align:right;">—</td><td id="dc-stress-base-dscr" style="text-align:right;">—</td><td id="dc-stress-base-margin" style="text-align:right;">—</td></tr>
             <tr>
               <td style="padding:0.3rem 0.25rem;">
-                Rent &minus;10%
+                <span id="dc-stress-label-rent10">Rent &minus;10%</span>
                 <span style="display:block;font-size:var(--tiny);color:var(--muted);font-weight:400;">
                   Soft market / concessions scenario
                 </span>
@@ -3648,7 +3660,7 @@
             </tr>
             <tr>
               <td style="padding:0.3rem 0.25rem;">
-                Vacancy +5 pts
+                <span id="dc-stress-label-vac5">Vacancy +5 pts</span>
                 <span style="display:block;font-size:var(--tiny);color:var(--muted);font-weight:400;">
                   Slow lease-up / turnover spike scenario
                 </span>
@@ -3659,7 +3671,7 @@
             </tr>
             <tr>
               <td style="padding:0.3rem 0.25rem;">
-                OpEx +10%
+                <span id="dc-stress-label-opex10">OpEx +10%</span>
                 <span style="display:block;font-size:var(--tiny);color:var(--muted);font-weight:400;">
                   Insurance / utility / repair-cost inflation scenario
                 </span>
@@ -3670,7 +3682,7 @@
             </tr>
             <tr style="border-top:1px dashed var(--border);">
               <td style="padding:0.3rem 0.25rem;">
-                <strong>Combined:</strong> Rent &minus;5% + Vacancy +3 pts + OpEx +5%
+                <strong>Combined:</strong> <span id="dc-stress-label-combined">Rent &minus;5% + Vacancy +3 pts + OpEx +5%</span>
                 <span style="display:block;font-size:var(--tiny);color:var(--muted);font-weight:400;">
                   Realistic multi-variable downside — what lenders actually underwrite against
                 </span>
@@ -4761,17 +4773,31 @@
       breakEvenOccupancy: ['breakEvenOcc', 'percent1'], totalDevelopmentCost: ['tdc'], fundingGap: ['gap'],
       annualOperatingExpenses: ['annualOpex'], annualReserves: ['annualRepReserve'], annualPropertyTax: ['netPropTax'],
       annualSoftDebtService: ['impactDebtService'], exitNoi: ['exit.nNoi'], resaleValue: ['exit.resale'],
-      firstMortgageAtExit: ['exit.firstMortBal'], softDebtAtExit: ['exit.softBal'], netExitProceeds: ['exit.netProceeds']
+      firstMortgageAtExit: ['exit.firstMortBal'], softDebtAtExit: ['exit.softBal'], netExitProceeds: ['exit.netProceeds'],
+      // Shown on screen and now carried by the files too (export reconciliation, 3 Dec 2026): the fee paid at
+      // closing, the four stress rows under Debt Service Coverage, and the two returns in the exit analysis.
+      developerFeeAtClosing: ['devFeeAtClosing'],
+      stressRent10Noi: ['stress.rent10.noi'], stressRent10Dscr: ['stress.rent10.dscr', 'ratio'], stressRent10Margin: ['stress.rent10.margin', 'margin'],
+      stressVac5Noi: ['stress.vac5.noi'], stressVac5Dscr: ['stress.vac5.dscr', 'ratio'], stressVac5Margin: ['stress.vac5.margin', 'margin'],
+      stressOpex10Noi: ['stress.opex10.noi'], stressOpex10Dscr: ['stress.opex10.dscr', 'ratio'], stressOpex10Margin: ['stress.opex10.margin', 'margin'],
+      stressCombinedNoi: ['stress.combined.noi'], stressCombinedDscr: ['stress.combined.dscr', 'ratio'], stressCombinedMargin: ['stress.combined.margin', 'margin'],
+      sponsorReturn: ['waterfall.sponsorIrr', 'percent1'], sponsorCashOverHold: ['waterfall.sponsorCash'],
+      returnOnDeferredFee: ['exit.irr', 'percent1']
     };
+    var STRESS_MANUAL = 'The stress tests need the itemized operating budget; net operating income was entered by hand.';
     var records = {};
     Object.keys(paths).forEach(function (key) {
       var path = paths[key][0], style = paths[key][1];
       var value = path.split('.').reduce(function (obj, part) { return obj == null ? null : obj[part]; }, result);
       var reason = result && result.unavailable[path];
+      if (!reason && result && /^stress\./.test(path) && !result.stress) reason = result.dscrAutoMode ? 'The stress tests need a first mortgage payment.' : STRESS_MANUAL;
+      // Each waterfall figure keeps its own reason; only a missing waterfall stops them all (sponsor cash can exist with no IRR).
+      if (!reason && result && /^waterfall\./.test(path) && !result.waterfall) reason = result.unavailable.waterfall;
       if (typeof value !== 'number' || !isFinite(value)) {
         value = null; reason = reason || 'The deal calculation is unavailable.';
       }
       var display = value == null ? 'Unavailable — ' + reason : style === 'ratio' ? value.toFixed(2) + 'x'
+        : style === 'margin' ? (value >= 0 ? '+' : '') + value.toFixed(2)
         : style === 'percent4' ? (value * 100).toFixed(4) + '%'
         : style === 'percent1' ? (value * 100).toFixed(1) + '%' : '$' + Math.round(value).toLocaleString('en-US');
       if (value != null && key === 'stabilizedNoi' && !result.dscrAutoMode && value > 0) display += ' (manual)';
@@ -4780,6 +4806,24 @@
       }
       records[key] = { value: value, display: display, unavailableReason: reason || null };
     });
+    // The year the deferred fee is repaid, as the exit analysis shows it ("Year 7"). Not repaid within the hold, or no
+    // fee deferred, is a fact with no year, so the value is null and the reason says which.
+    if (mode !== 'ownership') {
+      // The engine's own reason comes first (an unknown fee or hold is unknown, not zero: AGENTS.md); only a known
+      // fee of exactly 0, or a known fee still owed at a known hold, is stated as a fact (Codex P2 on #3167).
+      var dfYr = result && result.exit && Number.isInteger(result.exit.dfYr) ? result.exit.dfYr : null;
+      var exitObj = result && result.exit;
+      var hold = exitObj && Number.isFinite(exitObj.holdYears) && exitObj.holdYears > 0 ? exitObj.holdYears : null;
+      var fee = result && Number.isFinite(result.deferredDevFee) ? result.deferredDevFee : null;
+      var engineWhy = result && result.unavailable && result.unavailable['exit.dfYr'];
+      var dfWhy = dfYr != null ? null : !result ? 'The deal calculation is unavailable.'
+        : engineWhy ? engineWhy
+        : fee == null ? ((result.unavailable && result.unavailable.deferredDevFee) || 'The deferred developer fee is unavailable.')
+        : fee === 0 ? 'No developer fee is deferred.'
+        : hold != null ? 'The deferred fee is not repaid within the ' + hold + '-year hold.'
+        : ((result.unavailable && (result.unavailable['exit.holdYears'])) || 'The hold period is unavailable.');
+      records.deferredFeeRepaidYear = { value: dfYr, display: dfYr != null ? 'Year ' + dfYr : 'Unavailable — ' + dfWhy, unavailableReason: dfWhy };
+    }
     // #2161: an added credit's results travel with the deal only when one is entered.
     var ac = mode !== 'ownership' && result && result.costBasis && result.costBasis.addedCredit;
     if (ac) [['addedCreditGrossEquity', ac.gross], ['addedCreditNetNewEquity', ac.net], ['fundingGapWithAddedCredit', ac.gapAfter]].forEach(function (p) {
@@ -5823,6 +5867,11 @@
     document.getElementById('dc-stress-base-noi').textContent = baseRow ? fmt(baseRow.noi) : '—';
     _setDscr('dc-stress-base-dscr', baseRow && baseRow.dscr);
     _setMargin('dc-stress-base-margin', baseRow && baseRow.margin);
+    var labels = stressLabels();
+    ['rent10', 'vac5', 'opex10', 'combined'].forEach(function (k) {
+      var lab = document.getElementById('dc-stress-label-' + k);
+      if (lab) lab.textContent = labels[k];
+    });
     if (stress) {
       ['rent10', 'vac5', 'opex10', 'combined'].forEach(function (k) {
         var row = stress[k];
@@ -8903,6 +8952,7 @@
     DEFAULT_CONSTANTS:          DEFAULT_CONSTANTS,
     /* Test helpers — mutate the live constants and read back */
     _getConstants:              function () { return Object.assign({}, _constants); },
+    getStressLabels:            function () { return stressLabels(); },
     _setConstantsForTest:       function (overrides) {
       Object.keys(overrides || {}).forEach(function (k) {
         if (Object.prototype.hasOwnProperty.call(DEFAULT_CONSTANTS, k)) _constants[k] = overrides[k];

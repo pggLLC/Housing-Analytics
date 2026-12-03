@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "2345179f1c8e969ce8ba0be2d816bedf6ec54793",
+  "commit": "a8b854a51bd40c7ccc518dc748751676cd1e197a",
   "dirty": false
  },
  "files": {
@@ -76,7 +76,7 @@
   "hub/guide-extract.js": "22335384ffed1ea86750f0680f541118e480a385ab5024218c1ddf90d3eb8cb9",
   "hub/guide.js": "66d21eb2df5167d07e782ec0769f305644ba3751765f19b100828fa9fd153222",
   "hub/hna-dola.js": "e230e79c00a09480070286ce15ad654b61ae0098c3a1852164458bd4b7b6c6dc",
-  "hub/hna.js": "83a745ccdfa00f21cc39310acc43eb8b406bef6cb48e3cee54af107d1f63ecad",
+  "hub/hna.js": "465862d5687c03c349a5b0a7828ef459abe5b32bc56d38a34c0cf580ddc03566",
   "hub/home.css": "971b16e05188bc47627f54dd66b1054ffed32428113b2e389e414b49a499b8bc",
   "hub/home.js": "6fa28e17542056c46c5ea5e0b49ac69f4d76a3b59e899cec94de586f6eeb25e0",
   "hub/homes.js": "048cc62e0cfd9789252368d9aecf8e951c96500f207d94bb41f54dc7e6684d2b",
@@ -107,7 +107,7 @@
   "hub/place-brief.js": "8af6f3c6bbecea01f42f3415f7d5ced4f33f3372830da3156922bfdc38083437",
   "hub/place-list.js": "a4410f06be16d7f716696726f8393e9babe3e7973227cfcbd04ea1339c729f95",
   "hub/places-combine.js": "895859a244f104ca1944fb43dd2c1ff761dd2e5b75998ee5021bfd5de3ae4e4d",
-  "hub/places-more.js": "7a510d49676fc300e861b775b0b0dc9923dbcfdee5ca03f9037f200d842e11c9",
+  "hub/places-more.js": "b1dc6109f2454d6fa8d40ad5df44647f38508d00d3063281d5dd618218890932",
   "hub/places-state.js": "f40807350342c7c9ab903138fcd9d5eca18d0485e0e699daa1129fa0b4a06656",
   "hub/places.js": "c7b49b7a03d4f2e0691c321709705632c24cf3656564068c2f74674bbe55b4ba",
   "hub/policy-more.js": "be3f40f4d69349758c41e45f1c8cbb6193e08554f412441a67989d8e2c8f2eb0",
@@ -115,7 +115,7 @@
   "hub/profile.css": "d18e7355133687b3c43099751dc234a12da6cbfe743fb65d932e414e171015a2",
   "hub/project-store.js": "f05e2135eb76a37550cc142ccbd552e35712bc83836e0a7125389ea69de5ff91",
   "hub/redraw.js": "0aa306638ac0e4dd3ca9a88c54459bdf16d7f486ae4c3ed3472c23e532622c16",
-  "hub/rent-income.css": "ac61b3c7a7fbec3a100d85ae0f0de588cd5c0a7006f762e96bb494261bf52a77",
+  "hub/rent-income.css": "18df821d5b2db2727c1bd868e7193e4c01c70d3464555236d2152b659639112f",
   "hub/rent-income.js": "8b413c00b947d08df221858326afc465604b608e7029679df66a7dd52fb8dc4d",
   "hub/report.js": "8592e92722550a739e3278371821c832d56896c7fadb99335793b9f58a60d8fb",
   "hub/route-catalog.json": "11043a5c89d356764d98c30ea59b8a8625d809bc3ce4879bbc65cb3dd4f77cbe",

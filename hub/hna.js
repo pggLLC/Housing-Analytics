@@ -2157,6 +2157,7 @@
         '</div>' + checkNumbers();
     };
 
+    t.tenure = tenure;
     t.people = function () {
       var hh = pv('DP02_0001E');
       return '<div class="metrics">' +
@@ -2433,7 +2434,7 @@
         mc('Apartments (5+ units)', 'pct_multifamily', function (x) { return pct(x); }) +
         mc('Tax credit properties in town', 'lihtc_in_boundary', num, v('lihtc_in_boundary_year') ? 'Most recent ' + v('lihtc_in_boundary_year') : null) +
         mc('Overcrowded homes', 'overcrowding_rate_pct', function (x) { return pct(x); }, 'More than one person per room') +
-        '</div>' + tenure() +
+        '</div>' +
         '<h2>Housing stock by structure type</h2>' + buildingTypes() +
         '<h2>Bedroom mix</h2>' + bedroomMix() +
         yearBuilt() + homeValues() + permitPace() + secondHomes() + creditOverlays() + propertyMap() + contextPanel() +
@@ -2888,9 +2889,13 @@
     // Gemini round 10, pick A (paul 11-05): a strip under 200 px right after the chapter's question, so a phone's
     // first screen carries a graphic. Overview: the affordability ladder. What to do: the 20-year need, by part.
     var strip = tab === 'overview' && place && Pl.ladder ? Pl.ladder(place, hudRecord()) : tab === 'action' ? needStrip() : '';
+    // Chart-first sweep (paul 2 Dec 2026: chart near the top, never above the chapter tabs and title): the housing
+    // chapter lifts its own owner/renter bar, and afford repeats the Overview's ladder, which leads with HUD's count
+    // as afford must. Both sit under the chapter's question, inside the chapter, so tabs and title stay first.
+    var lead = tab === 'housing' ? t.tenure() : tab === 'afford' && place && Pl.ladder ? Pl.ladder(place, hudRecord()) : '';
     // The page lifts the strip to just under its head (see the place view below), so it shows on the first screen.
     var intro = (strip ? '<!--first-strip-->' + strip + '<!--/first-strip-->' : '') + '<div class="chapter-intro"><p class="chapter-ask">' + esc(ASKS[tab]) + '</p>' +
-      (finding ? '<p class="chapter-finding">' + esc(finding) + '</p>' : '') + '</div>';
+      (finding ? '<p class="chapter-finding">' + esc(finding) + '</p>' : '') + '</div>' + (lead ? '<div class="chapter-lead">' + lead + '</div>' : '');
     var body = brief ? t.futureBrief() : t[tab]();
     if (brief) return intro + body;
     // Rent against income for the county (a town uses its county's: the ACS series is county-level here).
@@ -2932,8 +2937,10 @@
           '<p class="note">' + esc(note) + '</p></div>';
       };
       var im = r.image || {};
-      var fig = im.src ? '<figure class="tn-fig"><a href="' + esc(im.item_url) + '" target="_blank" rel="noopener"><img src="' + esc((global.LAB_VENDOR || '') + im.src) + '" alt="' + esc(im.alt || '') + '" loading="lazy"></a>' +
-        '<figcaption>' + esc(im.caption || '') + ' <span class="tn-credit">' + esc(im.credit || '') + ' <a href="' + esc(im.item_url) + '" target="_blank" rel="noopener">See the item</a>. Public domain.</span></figcaption></figure>' : '';
+      // QA 3 Dec 2026: at phone width the old map is small, so the picture opens full size on a tap.
+      var full = (global.LAB_VENDOR || '') + im.src;
+      var fig = im.src ? '<figure class="tn-fig"><a href="' + esc(full) + '" target="_blank" rel="noopener" aria-label="Open the picture full size"><img src="' + esc(full) + '" alt="' + esc(im.alt || '') + '" loading="lazy"></a>' +
+        '<figcaption>' + esc(im.caption || '') + ' <span class="tn-credit">Tap the picture to see it full size. ' + esc(im.credit || '') + ' <a href="' + esc(im.item_url) + '" target="_blank" rel="noopener">See the item</a>. Public domain.</span></figcaption></figure>' : '';
       var facts = [];
       if (old != null && all) facts.push('<li><strong>' + esc(num(old)) + ' of ' + esc(num(all)) + '</strong> homes here today were built in 1939 or earlier (' + esc(Math.round(old / all * 100) + '%') + '). <span class="tn-src">' + esc(acs) + ', DP04</span></li>');
       (r.map_population || []).forEach(function (m) { facts.push('<li>The ' + esc(m.year) + ' map prints <strong>“Population ' + esc(num(m.value)) + '”</strong>: the mapmaker’s estimate, not a census count.</li>'); });
@@ -2946,10 +2953,13 @@
         bar('Home value (typical owner)', valThen, valNow, '1950: ' + money(c50.home_value) + ' as valued, shown in ' + yr + ' dollars. Today: ' + acs + ', median value of owner-occupied homes.');
       var more = (r.more || []).map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.label) + '</a></li>'; }).join('');
       return '<section class="then-now" aria-label="Then and now">' +
-        '<p class="cc-kicker">Then and now</p><p class="tn-lead"><strong>' + esc(lead) + '</strong></p>' + fig +
+        // QA 3 Dec 2026: the rent and value bars the headline promises come right under it; the old map follows, and
+        // the history sections fold away.
+        '<p class="cc-kicker">Then and now</p><p class="tn-lead"><strong>' + esc(lead) + '</strong></p>' +
+        (costs ? '<div class="tn-sec tn-costs">' + costs + '</div>' : '') + fig +
         (facts.length ? '<ul class="tn-facts">' + facts.join('') + '</ul>' : '') +
-        (costs ? '<div class="tn-sec"><h4>What housing cost</h4>' + costs + '</div>' : '') + secs +
-        (more ? '<div class="tn-sec"><h4>More to look at</h4><ul class="tn-more">' + more + '</ul></div>' : '') +
+        (secs || more ? '<details class="tn-more-fold"><summary>How ' + esc(r.name) + ' was built and where people worked</summary>' + secs +
+          (more ? '<div class="tn-sec"><h4>More to look at</h4><ul class="tn-more">' + more + '</ul></div>' : '') + '</details>' : '') +
         '<p class="note">1950 figures: U.S. Census Bureau, ' + esc(c.title || '1950 Census of Housing') + ', p. ' + esc(c.page || '') + ', ' + esc(c50.column || r.name) + ' column, read from the page image. <a href="' + esc(c.url || '') + '" target="_blank" rel="noopener">Census PDF</a>. ' +
         (k ? 'Restated in ' + yr + ' dollars with the U.S. city-average consumer price index (' + esc(cpi['1950']) + ' in 1950, ' + esc(cpi[String(yr)]) + ' in ' + yr + '), used only to adjust prices. <a href="' + esc(cpi.url || '') + '" target="_blank" rel="noopener">CPI series</a>. ' : '') +
         esc(meta.caveat || '') + '</p></section>';
@@ -2986,18 +2996,23 @@
         items.push(['Needs assessment', esc(x.title) + (x.date ? ', ' + esc(x.date) : ', date not listed') + (x.dola_approved ? '; DOLA approved ' + esc(x.dola_approved) : x.kind === 'in_progress' ? '; in progress' : '') + '.' + src(x.url)]);
       });
       (g.local_funds || []).forEach(function (x) { items.push(['Local money or policy', esc(x.summary) + src(x.source_url)]); });
+      var decided = [];
       (g.ballot_2026 || []).forEach(function (x) {
         var res = x.result ? x.result.charAt(0).toUpperCase() + x.result.slice(1) + (x.result_status === 'certified' ? ' (certified' : ' (unofficial') + (x.result_as_of ? ', ' + esc(x.result_as_of) : '') + ')' : 'Result not yet published by the county clerk';
-        items.push(['On the 3 Nov 2026 ballot', 'Measure ' + esc(x.measure) + ': ' + esc(x.title) + '. ' + res + '.' + src(x.result_source || x.source_url, 'Results')]);
+        // QA 3 Dec 2026: a measure with a result is a decision already made, not something coming.
+        (x.result ? decided : items).push(['3 Nov 2026 ballot', 'Measure ' + esc(x.measure) + ': ' + esc(x.title) + '. ' + res + '.' + src(x.result_source || x.source_url, 'Results')]);
       });
-      if (!items.length) return '';
-      var lead = banked.length ? num(banked.length) + (banked.length === 1 ? ' site is' : ' sites are') + ' land banked here with no state building money on record yet' +
-        (banked.some(function (x) { return x.estimated_units; }) ? ', for about ' + num(banked.reduce(function (t, x) { return t + (x.estimated_units || 0); }, 0)) + ' future homes' : '') + '.' : 'Dated public facts that usually come before a new affordable housing application here.';
+      if (!items.length && !decided.length) return '';
+      // QA 3 Dec 2026: plain words for a resident; the count of sites stays in the list below.
+      var units = banked.reduce(function (t, x) { return t + (x.estimated_units || 0); }, 0);
+      var lead = banked.length ? (units ? 'Land is set aside here for about ' + num(units) + ' homes' : 'Land is set aside here for future homes') + '; no state money to build them is on record yet.' :
+        items.length ? 'Dated public facts that usually come before a new affordable housing application here.' : 'Recent decisions on housing here.';
+      var list = function (xs) { return '<ul class="cs-list">' + xs.map(function (it) { return '<li><span class="cs-kind">' + esc(it[0]) + '</span> ' + it[1] + '</li>'; }).join('') + '</ul>'; };
       return '<section class="coming-here" aria-labelledby="coming-h-' + esc(geoid) + '"><p class="cc-kicker">What’s coming here</p>' +
         '<h3 id="coming-h-' + esc(geoid) + '">' + esc(lead) + '</h3>' +
-        '<ul class="cs-list">' + items.map(function (it) { return '<li><span class="cs-kind">' + esc(it[0]) + '</span> ' + it[1] + '</li>'; }).join('') + '</ul>' +
-        '<p class="note">Facts only, each from a dated public record; nothing here is scored or ranked. "No later state funding on record" means we found no state building award in the records we check, not that none exists; a land award is not money to build. Built ' + esc(meta.generated || '') + '. ' +
-        '<a href="#/opportunity/land-banking">Every land banking award on one map →</a> <a href="#/places/plan/' + esc(geoid) + '">A housing plan for ' + esc(String((entry && entry.label) || 'this place').replace(/ \((city|town|CDP)\)$/, '')) + ' →</a></p></section>';
+        (items.length ? list(items) : '') + (decided.length ? '<h4 class="cs-sub">Recent decisions</h4>' + list(decided) : '') +
+        '<p class="cs-links"><a href="#/opportunity/land-banking">Every land banking award on one map →</a> <a href="#/places/plan/' + esc(geoid) + '">A housing plan for ' + esc(String((entry && entry.label) || 'this place').replace(/ \((city|town|CDP)\)$/, '')) + ' →</a></p>' +
+        '<p class="note">Facts only, each from a dated public record; nothing here is scored or ranked. "No later state funding on record" means we found no state building award in the records we check, not that none exists; a land award is not money to build. Built ' + esc(meta.generated || '') + '.</p></section>';
     }
 
     // What area median income means here (Gemini round 5, question 18; big visual pass 11-06): HUD's income limits for

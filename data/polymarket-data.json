@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T00:12:42.900818Z",
+  "updated": "2026-12-03T05:29:15.655333Z",
   "source": "Polymarket Gamma API",
   "event_count": 11,
   "curated_count": 12,
@@ -17,32 +17,32 @@
       "markets": [
         {
           "question": "0 (0 bps)",
-          "outcomePrices": "[\"0.9895\", \"0.0105\"]",
-          "volume": "9954093.191527",
+          "outcomePrices": "[\"0.9905\", \"0.0095\"]",
+          "volume": "9980336.163942",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "1 (25 bps)",
-          "outcomePrices": "[\"0.0025\", \"0.9975\"]",
-          "volume": "4015133.604345",
+          "outcomePrices": "[\"0.0015\", \"0.9985\"]",
+          "volume": "4024319.5013449998",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "2 (50 bps)",
           "outcomePrices": "[\"0.0005\", \"0.9995\"]",
-          "volume": "3712277.0456580003",
+          "volume": "3713282.4556580004",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "3 (75 bps)",
           "outcomePrices": "[\"0.0015\", \"0.9985\"]",
-          "volume": "3060073.427526001",
+          "volume": "3062037.9253550004",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "4 (100 bps)",
           "outcomePrices": "[\"0.0005\", \"0.9995\"]",
-          "volume": "2852752.252990001",
+          "volume": "2854772.36299",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
@@ -54,7 +54,7 @@
         {
           "question": "6 (150 bps)",
           "outcomePrices": "[\"0.0005\", \"0.9995\"]",
-          "volume": "4251507.110320001",
+          "volume": "4251509.74032",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
@@ -90,7 +90,7 @@
         {
           "question": "12+ (300+ bps)",
           "outcomePrices": "[\"0.0005\", \"0.9995\"]",
-          "volume": "4201920.409586",
+          "volume": "4202932.409586",
           "outcomes": "[\"Yes\", \"No\"]"
         }
       ]
@@ -104,32 +104,32 @@
       "markets": [
         {
           "question": "50+ bps decrease",
-          "outcomePrices": "[\"0.0015\", \"0.9985\"]",
-          "volume": "11789938.68075",
+          "outcomePrices": "[\"0.0005\", \"0.9995\"]",
+          "volume": "12835700.133750001",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "25 bps decrease",
-          "outcomePrices": "[\"0.0015\", \"0.9985\"]",
-          "volume": "16218602.316564001",
+          "outcomePrices": "[\"0.0005\", \"0.9995\"]",
+          "volume": "18433560.852564",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "No change",
-          "outcomePrices": "[\"0.0115\", \"0.9885\"]",
-          "volume": "21357726.619131997",
+          "outcomePrices": "[\"0.0095\", \"0.9905\"]",
+          "volume": "22650588.384729996",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "25 bps increase",
-          "outcomePrices": "[\"0.9435\", \"0.0565\"]",
-          "volume": "18113897.875085",
+          "outcomePrices": "[\"0.952\", \"0.048\"]",
+          "volume": "19148162.5068",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "50+ bps increase",
-          "outcomePrices": "[\"0.0445\", \"0.9555\"]",
-          "volume": "16139055.743608002",
+          "outcomePrices": "[\"0.0365\", \"0.9635\"]",
+          "volume": "17047585.135825",
           "outcomes": "[\"Yes\", \"No\"]"
         }
       ]
@@ -143,32 +143,32 @@
       "markets": [
         {
           "question": "50+ bps decrease",
-          "outcomePrices": "[\"0.0105\", \"0.9895\"]",
-          "volume": "1089328.065317",
+          "outcomePrices": "[\"0.008\", \"0.992\"]",
+          "volume": "1128523.195174",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "25 bps decrease",
-          "outcomePrices": "[\"0.0255\", \"0.9745\"]",
-          "volume": "1178304.9372829997",
+          "outcomePrices": "[\"0.0165\", \"0.9835\"]",
+          "volume": "1223081.750005",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "No change",
-          "outcomePrices": "[\"0.385\", \"0.615\"]",
-          "volume": "1130528.116417",
+          "outcomePrices": "[\"0.335\", \"0.665\"]",
+          "volume": "1182107.102256",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "25 bps increase",
-          "outcomePrices": "[\"0.575\", \"0.425\"]",
-          "volume": "1576405.908838",
+          "outcomePrices": "[\"0.615\", \"0.385\"]",
+          "volume": "1740193.772683",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "50+ bps increase",
-          "outcomePrices": "[\"0.0125\", \"0.9875\"]",
-          "volume": "760626.5732949999",
+          "outcomePrices": "[\"0.0155\", \"0.9845\"]",
+          "volume": "818514.5471859998",
           "outcomes": "[\"Yes\", \"No\"]"
         }
       ]
@@ -212,19 +212,19 @@
         },
         {
           "question": "5.5%",
-          "outcomePrices": "[\"0.0345\", \"0.9655\"]",
-          "volume": "264107.357205",
+          "outcomePrices": "[\"0.038\", \"0.962\"]",
+          "volume": "264144.2572049999",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "5.7%",
-          "outcomePrices": "[\"0.0135\", \"0.9865\"]",
+          "outcomePrices": "[\"0.0145\", \"0.9855\"]",
           "volume": "138233.638514",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "6.0%",
-          "outcomePrices": "[\"0.0105\", \"0.9895\"]",
+          "outcomePrices": "[\"0.0095\", \"0.9905\"]",
           "volume": "125884.99735599999",
           "outcomes": "[\"Yes\", \"No\"]"
         },
@@ -248,8 +248,8 @@
         },
         {
           "question": "5.4%",
-          "outcomePrices": "[\"0.085\", \"0.915\"]",
-          "volume": "117905.524661",
+          "outcomePrices": "[\"0.09\", \"0.91\"]",
+          "volume": "120335.82466099999",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
@@ -260,8 +260,8 @@
         },
         {
           "question": "5.3%",
-          "outcomePrices": "[\"0.193\", \"0.807\"]",
-          "volume": "9573.028260000003",
+          "outcomePrices": "[\"0.308\", \"0.692\"]",
+          "volume": "10113.803714000001",
           "outcomes": "[\"Yes\", \"No\"]"
         }
       ]
@@ -293,7 +293,7 @@
         },
         {
           "question": "Below 2.0%",
-          "outcomePrices": "[\"0.013\", \"0.987\"]",
+          "outcomePrices": "[\"0.0125\", \"0.9875\"]",
           "volume": "5133.216577000002",
           "outcomes": "[\"Yes\", \"No\"]"
         },
@@ -305,74 +305,74 @@
         },
         {
           "question": "Below 3.6%",
-          "outcomePrices": "[\"0.01\", \"0.99\"]",
+          "outcomePrices": "[\"0.0095\", \"0.9905\"]",
           "volume": "13588.078765000006",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "Below 3.7%",
-          "outcomePrices": "[\"0.02\", \"0.98\"]",
+          "outcomePrices": "[\"0.0195\", \"0.9805\"]",
           "volume": "39184.166916999995",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "Below 3.8%",
-          "outcomePrices": "[\"0.02\", \"0.98\"]",
-          "volume": "66554.426121",
+          "outcomePrices": "[\"0.021\", \"0.979\"]",
+          "volume": "66559.426121",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "Below 3.9%",
-          "outcomePrices": "[\"0.034\", \"0.966\"]",
-          "volume": "59033.415462",
+          "outcomePrices": "[\"0.0365\", \"0.9635\"]",
+          "volume": "59033.41546199999",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "Below 4.6%",
-          "outcomePrices": "[\"0.08\", \"0.92\"]",
-          "volume": "49188.054921",
+          "outcomePrices": "[\"0.052\", \"0.948\"]",
+          "volume": "51391.134921000004",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "Below 4.7%",
-          "outcomePrices": "[\"0.155\", \"0.845\"]",
-          "volume": "32899.838112",
+          "outcomePrices": "[\"0.12\", \"0.88\"]",
+          "volume": "34684.073406999996",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "Below 4.1%",
-          "outcomePrices": "[\"0.032\", \"0.968\"]",
+          "outcomePrices": "[\"0.0215\", \"0.9785\"]",
           "volume": "13189.030128999997",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "Below 4.4%",
-          "outcomePrices": "[\"0.0475\", \"0.9525\"]",
-          "volume": "30995.475569",
+          "outcomePrices": "[\"0.046\", \"0.954\"]",
+          "volume": "31466.375569",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "Below 4.2%",
-          "outcomePrices": "[\"0.024\", \"0.976\"]",
+          "outcomePrices": "[\"0.023\", \"0.977\"]",
           "volume": "7690.880222",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "Below 4.5%",
-          "outcomePrices": "[\"0.067\", \"0.933\"]",
-          "volume": "58537.930376000004",
+          "outcomePrices": "[\"0.0505\", \"0.9495\"]",
+          "volume": "58607.930376000004",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "Below 4.3%",
-          "outcomePrices": "[\"0.0315\", \"0.9685\"]",
-          "volume": "14478.333389999998",
+          "outcomePrices": "[\"0.029\", \"0.971\"]",
+          "volume": "14511.333389999998",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "Below 4.8%",
-          "outcomePrices": "[\"0.24\", \"0.76\"]",
-          "volume": "62905.626169",
+          "outcomePrices": "[\"0.21\", \"0.79\"]",
+          "volume": "63044.983346",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
@@ -404,19 +404,19 @@
         },
         {
           "question": "\u2193 6.50%",
-          "outcomePrices": "[\"0.046\", \"0.954\"]",
+          "outcomePrices": "[\"0.0405\", \"0.9595\"]",
           "volume": "18596.309024",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "\u2193 6.25%",
-          "outcomePrices": "[\"0.037\", \"0.963\"]",
+          "outcomePrices": "[\"0.0345\", \"0.9655\"]",
           "volume": "6144.821424000001",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "\u2193 6.00%",
-          "outcomePrices": "[\"0.022\", \"0.978\"]",
+          "outcomePrices": "[\"0.0185\", \"0.9815\"]",
           "volume": "4417.092261999999",
           "outcomes": "[\"Yes\", \"No\"]"
         },
@@ -428,19 +428,19 @@
         },
         {
           "question": "\u2193 7.00%",
-          "outcomePrices": "[\"0.275\", \"0.725\"]",
-          "volume": "925.751059",
+          "outcomePrices": "[\"0.08\", \"0.92\"]",
+          "volume": "949.51295",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "\u2193 6.75%",
-          "outcomePrices": "[\"0.0365\", \"0.9635\"]",
-          "volume": "7484.1769079999995",
+          "outcomePrices": "[\"0.035\", \"0.965\"]",
+          "volume": "7484.176908",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "\u2191 8.00%",
-          "outcomePrices": "[\"0.0205\", \"0.9795\"]",
+          "outcomePrices": "[\"0.027\", \"0.973\"]",
           "volume": "2552.7890849999994",
           "outcomes": "[\"Yes\", \"No\"]"
         },
@@ -482,8 +482,8 @@
         },
         {
           "question": "\u2193 5.90%",
-          "outcomePrices": "[\"0.011\", \"0.989\"]",
-          "volume": "11752.535990999999",
+          "outcomePrices": "[\"0.018\", \"0.982\"]",
+          "volume": "11790.875990999999",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
@@ -509,8 +509,8 @@
       "markets": [
         {
           "question": "US recession by end of 2026?",
-          "outcomePrices": "[\"0.0155\", \"0.9845\"]",
-          "volume": "2582028.244321001",
+          "outcomePrices": "[\"0.0225\", \"0.9775\"]",
+          "volume": "2584269.991034001",
           "outcomes": "[\"Yes\", \"No\"]"
         }
       ]
@@ -524,8 +524,8 @@
       "markets": [
         {
           "question": "US recession by end of 2027?",
-          "outcomePrices": "[\"0.345\", \"0.655\"]",
-          "volume": "43714.893972",
+          "outcomePrices": "[\"0.35\", \"0.65\"]",
+          "volume": "44301.33841800001",
           "outcomes": "[\"Yes\", \"No\"]"
         }
       ]
@@ -539,38 +539,38 @@
       "markets": [
         {
           "question": "<0.5%",
-          "outcomePrices": "[\"0.0025\", \"0.9975\"]",
-          "volume": "10889.481081000002",
+          "outcomePrices": "[\"0.002\", \"0.998\"]",
+          "volume": "10909.481081",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "0.5\u20131.0%",
           "outcomePrices": "[\"0.0015\", \"0.9985\"]",
-          "volume": "20119.501905",
+          "volume": "20139.501905",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "1.0\u20131.5%",
-          "outcomePrices": "[\"0.0035\", \"0.9965\"]",
-          "volume": "7321.139378",
+          "outcomePrices": "[\"0.0025\", \"0.9975\"]",
+          "volume": "7341.139378",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "1.5\u20132.0%",
           "outcomePrices": "[\"0.0065\", \"0.9935\"]",
-          "volume": "12104.338154000001",
+          "volume": "12124.338154000005",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "2.0\u20132.5%",
-          "outcomePrices": "[\"0.39\", \"0.61\"]",
-          "volume": "24103.149270000005",
+          "outcomePrices": "[\"0.36\", \"0.64\"]",
+          "volume": "24113.14927",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": ">2.5%",
-          "outcomePrices": "[\"0.609\", \"0.391\"]",
-          "volume": "27715.135066",
+          "outcomePrices": "[\"0.643\", \"0.357\"]",
+          "volume": "27725.135066",
           "outcomes": "[\"Yes\", \"No\"]"
         }
       ]
@@ -584,8 +584,8 @@
       "markets": [
         {
           "question": "Above 4.5%",
-          "outcomePrices": "[\"0.0395\", \"0.9605\"]",
-          "volume": "340196.83379800007",
+          "outcomePrices": "[\"0.029\", \"0.971\"]",
+          "volume": "341165.581505",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
@@ -603,7 +603,7 @@
         {
           "question": "Above 5%",
           "outcomePrices": "[\"0.02\", \"0.98\"]",
-          "volume": "399528.21941900003",
+          "volume": "399597.916086",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
@@ -614,13 +614,13 @@
         },
         {
           "question": "Above 8%",
-          "outcomePrices": "[\"0.0105\", \"0.9895\"]",
+          "outcomePrices": "[\"0.0125\", \"0.9875\"]",
           "volume": "43235.06891299999",
           "outcomes": "[\"Yes\", \"No\"]"
         },
         {
           "question": "Above 10%",
-          "outcomePrices": "[\"0.0165\", \"0.9835\"]",
+          "outcomePrices": "[\"0.012\", \"0.988\"]",
           "volume": "61321.644113999995",
           "outcomes": "[\"Yes\", \"No\"]"
         },

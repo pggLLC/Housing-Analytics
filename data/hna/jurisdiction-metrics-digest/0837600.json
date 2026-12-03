@@ -446,7 +446,10 @@
       "confidence": "low",
       "source_id": "acs-profile",
       "as_of": "ACS 2020-2024 5-year",
-      "measure_type": "level"
+      "measure_type": "level",
+      "count": 8,
+      "count_moe": 17,
+      "note": "Census counted about 8 (±17 homes). Grand County: 3.3%."
     },
     "raw_rental_vacancy_rate_pct": {
       "value": 13.6,

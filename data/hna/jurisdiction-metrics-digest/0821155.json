@@ -446,7 +446,10 @@
       "confidence": "low",
       "source_id": "acs-profile",
       "as_of": "ACS 2020-2024 5-year",
-      "measure_type": "level"
+      "measure_type": "level",
+      "count": 0,
+      "count_moe": 20,
+      "note": "Census counted none (±20 homes). Eagle County: 4.6%."
     },
     "raw_rental_vacancy_rate_pct": {
       "value": 0,

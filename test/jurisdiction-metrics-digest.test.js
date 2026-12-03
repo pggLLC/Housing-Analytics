@@ -781,4 +781,66 @@ test('2026 estimate fields match estimate-2026.json and leave HUD fields alone',
   assert.ok(checked > 500, `only ${checked} digests carry a 2026 estimate`);
 });
 
+// Homes vacant and for rent or sale (ACS B25004): a town's count is small and its margin wide, and 238 places publish
+// 0, which ACS gives as "0 ± 19" (QA, 3 Dec 2026). Where the combined margin is as wide as the count the figure is low
+// confidence, and its note gives the margin and, for a town, the county's rate; the rate itself is left as published.
+test('active-market vacancy: a count no wider than its margin is low confidence, with the margin and county beside it', () => {
+  const status = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/vacancy-status.json'), 'utf8')).geographies;
+  const ranking = JSON.parse(fs.readFileSync(RANKING_PATH, 'utf8')).rankings;
+  const countyRate = Object.fromEntries(ranking.filter((e) => e.type === 'county').map((e) => [e.geoid, e.metrics.active_market_vacancy_rate_pct]));
+  let scanned = 0;
+  for (const entry of ranking) {
+    const metric = JSON.parse(fs.readFileSync(path.join(DIGEST_DIR, `${entry.geoid}.json`), 'utf8')).metrics.active_market_vacancy_rate_pct;
+    const rec = status[entry.geoid];
+    if (!metric || metric.value === null || !rec) continue;
+    scanned += 1;
+    assert.strictEqual(metric.value, entry.metrics.active_market_vacancy_rate_pct, `${entry.geoid}: the rate is published as the ranking index has it`);
+    const moe = Math.round(Math.hypot(rec.moe.for_rent, rec.moe.for_sale_only));
+    assert.strictEqual(metric.count, rec.active_market_vacant, `${entry.geoid}: count`);
+    assert.strictEqual(metric.count_moe, moe, `${entry.geoid}: combined margin`);
+    if (moe >= rec.active_market_vacant && moe > 0) {
+      assert.strictEqual(metric.confidence, 'low', `${entry.geoid}: ${rec.active_market_vacant} ± ${moe} is not high confidence`);
+      assert.ok(metric.note && metric.note.includes('±' + moe.toLocaleString('en-US')), `${entry.geoid}: the note gives the margin: ${metric.note}`);
+      const c = entry.type !== 'county' ? countyRate[entry.containingCounty] : null;
+      if (c != null) assert.ok(metric.note.includes(c.toFixed(1) + '%'), `${entry.geoid}: the note gives the county's ${c.toFixed(1)}%: ${metric.note}`);
+      if (entry.type === 'county') assert.ok(!/%/.test(metric.note), `${entry.geoid}: a county's note names no other county rate`);
+    } else {
+      assert.ok(!metric.note, `${entry.geoid}: a count wider than its margin needs no note`);
+    }
+  }
+  assert.ok(scanned > 500, `only ${scanned} digests carry an active-market vacancy rate to check`);
+});
+
+// The rule itself, on fixtures: a zero, a weak nonzero count, a firm count, a county, and a record with no margin.
+test('activeVacancyEvidence: zero and weak counts are low confidence with margin and county; firm counts are not', () => {
+  const probe = [
+    `import { activeVacancyEvidence } from ${JSON.stringify(`file://${BUILDER}`)};`,
+    `const status = {`,
+    `  z: { active_market_vacant: 0, moe: { for_rent: 19, for_sale_only: 19 } },`,
+    `  w: { active_market_vacant: 12, moe: { for_rent: 20, for_sale_only: 22 } },`,
+    `  f: { active_market_vacant: 300, moe: { for_rent: 40, for_sale_only: 30 } },`,
+    `  c: { active_market_vacant: 5, moe: { for_rent: 9, for_sale_only: 9 } },`,
+    `  n: { active_market_vacant: 5, moe: { for_rent: null, for_sale_only: 9 } },`,
+    `};`,
+    `const county = (g) => (g === '08999' ? { name: 'Test County, CO', rate: 1.2 } : null);`,
+    `const ev = (geoid, type) => activeVacancyEvidence({ geoid, type, containingCounty: '08999', metrics: { active_market_vacancy_rate_pct: 0 } }, status, county);`,
+    `const out = { z: ev('z', 'place'), w: ev('w', 'place'), f: ev('f', 'place'), c: ev('c', 'county'), n: ev('n', 'place') };`,
+    `console.log(JSON.stringify(out));`,
+  ].join('\n');
+  const result = spawnSync(process.execPath, ['--input-type=module', '-e', probe], { cwd: ROOT, encoding: 'utf8' });
+  assert.strictEqual(result.status, 0, result.stderr || result.stdout);
+  const o = JSON.parse(result.stdout.trim().split('\n').pop());
+  assert.strictEqual(o.z.count_moe, Math.round(Math.hypot(19, 19)), 'zero: combined margin');
+  assert.strictEqual(o.z.confidence, 'low', 'zero: low confidence');
+  assert.ok(o.z.note.includes('±27') && o.z.note.includes('1.2%'), `zero: margin and county rate in the note: ${o.z.note}`);
+  assert.strictEqual(o.w.confidence, 'low', 'weak nonzero: low confidence');
+  assert.ok(o.w.note.includes('12') && o.w.note.includes('±30'), `weak: count and margin in the note: ${o.w.note}`);
+  assert.strictEqual(o.f.confidence, undefined, 'firm: confidence left as published');
+  assert.strictEqual(o.f.note, undefined, 'firm: no note');
+  assert.deepStrictEqual([o.f.count, o.f.count_moe], [300, 50], 'firm: count and margin still carried');
+  assert.strictEqual(o.c.confidence, 'low', 'county: low confidence');
+  assert.ok(!/%/.test(o.c.note), `county: names no county rate: ${o.c.note}`);
+  assert.strictEqual(o.n, null, 'a record with no margin gives no evidence');
+});
+
 console.log('Done.');

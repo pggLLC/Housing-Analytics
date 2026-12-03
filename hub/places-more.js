@@ -1053,7 +1053,7 @@
     else need = '<p role="status" class="note">Loading this place’s figures…</p>';
     var hna = (sig.hna || [])[0];
     need += '<p>' + (hna ? 'On DOLA’s list: ' + esc(hna.title || hna.name || 'a housing needs assessment') + (hna.dola_approved ? ', DOLA approved ' + esc(hna.dola_approved) : '') + '. ' : 'No housing needs assessment for ' + esc(short) + ' is on the list we read. ') +
-      link('#/place/' + geoid, 'Open the needs assessment for ' + short + ' →') + '</p>';
+      link('#/place/' + geoid, 'Open COHO’s needs assessment for ' + short + ' →') + '</p>';
 
     // 2. What the state asks, and by when.
     var p = (sig.prop123 || [])[0];
