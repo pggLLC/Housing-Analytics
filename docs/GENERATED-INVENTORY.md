@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-03T22:25:42.574Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-03T23:49:26.189Z. Do not edit by hand.
 
 ---
 
@@ -567,7 +567,7 @@
 | `data/hna/jurisdiction-metrics-digest/0813845.json` | 45.9 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0814175.json` | 45.1 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0814587.json` | 44.2 KB | ✅ | — |
-| `data/hna/jurisdiction-metrics-digest/0814765.json` | 45.4 KB | ✅ | — |
+| `data/hna/jurisdiction-metrics-digest/0814765.json` | 45.3 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0815165.json` | 44.1 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0815302.json` | 44.0 KB | ✅ | — |
 | `data/hna/jurisdiction-metrics-digest/0815330.json` | 45.4 KB | ✅ | — |
@@ -2865,7 +2865,7 @@
 | `tests/test_deal_summaries.py` | 4.7 KB |
 | `tests/test_development_activity.py` | 45.6 KB |
 | `tests/test_epa_sld_walk_index.py` | 2.1 KB |
-| `tests/test_estimate_2026.py` | 3.4 KB |
+| `tests/test_estimate_2026.py` | 4.1 KB |
 | `tests/test_fdic_branches_co.py` | 954 B |
 | `tests/test_fee_reductions.py` | 11.5 KB |
 | `tests/test_fetch_flood_zones.py` | 4.2 KB |
