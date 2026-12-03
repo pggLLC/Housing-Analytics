@@ -14,7 +14,7 @@
   "rents": "Gross rents, unfurnished; concessions not tracked.",
   "counties_note": "counties: the counties whose sites each area stands for, read from the survey's area names by this script (a town-named area surveys apartments in and near that town). Basalt and El Jebel are in the survey's Glenwood Springs area; Aspen and Snowmass are not surveyed.",
   "lihtc_note": "lihtc_units_chfa: the survey's own count of tax credit homes in the area, \"per CHFA\"; they are not in the vacancy or rent figures.",
-  "built": "2026-12-03T14:44:59Z",
+  "built": "2026-12-03T14:57:39Z",
   "builder": "scripts/market/build_chfa_apartment_survey.py"
  },
  "statewide": {
@@ -910,6 +910,7 @@
    "properties_surveyed": 4,
    "lihtc_units_chfa": 244,
    "est_market_rate_5plus_units": null,
+   "est_market_rate_5plus_units_unavailable": "The survey prints N/A for this figure on the Trinidad page (3rd quarter 2026).",
    "census_5plus_units": 243,
    "vacancy_history": [
     {

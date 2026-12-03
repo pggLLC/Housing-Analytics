@@ -58,6 +58,14 @@ AREAS = [
     ('Summit County', 'Summit County', ['08117'], 'county'),
     ('Trinidad', 'Trinidad', ['08071'], 'town'),
 ]
+# Area-page figures: (key, label as printed). Every label must be on every area page; a figure the survey prints as
+# N/A is kept as null with a <key>_unavailable reason, and anything else unreadable stops the build.
+AREA_FIELDS = [
+    ('properties_surveyed', r'No\. Properties Surveyed'),
+    ('lihtc_units_chfa', r'LIHTC Units per CHFA'),
+    ('est_market_rate_5plus_units', r'Est\. Market Rate 5\+ Units'),
+    ('census_5plus_units', r'5\+ Unit Props per Census\*?\*?'),
+]
 QUARTER_WORD = {'1st': 1, '2nd': 2, '3rd': 3, '4th': 4}
 COLLECTED = {1: 'March', 2: 'June', 3: 'September', 4: 'December'}
 
@@ -118,15 +126,23 @@ def vacancy_series(text, short, quarters):
 def area_page(text, name, year, q):
     """The area's own page: properties surveyed and CHFA's count of tax credit homes."""
     word = {1: '1st', 2: '2nd', 3: '3rd', 4: '4th'}[q]
-    i = text.find(f'{name}, {word} Quarter {year}')
+    head = f'{name}, {word} Quarter {year}'
+    i = text.find(head)
     if i < 0:
-        return {}
+        sys.exit(f'{name}: no "{head}" page; the survey\'s layout changed')
     page = text[i:i + 2500]
     got = {}
-    for key, label in [('properties_surveyed', r'No\. Properties Surveyed'), ('lihtc_units_chfa', r'LIHTC Units per CHFA'),
-                       ('est_market_rate_5plus_units', r'Est\. Market Rate 5\+ Units'), ('census_5plus_units', r'5\+ Unit Props per Census\*?\*?')]:
-        m = re.search(label + r'\s+([\d,]+)', page)
-        got[key] = int(num(m.group(1))) if m else None
+    for key, label in AREA_FIELDS:
+        m = re.search(label + r'\s+([\d,]+|N/A)(?=\s|$)', page)
+        if not m:
+            sys.exit(f'{name}: could not read "{label}" on its page; the survey\'s layout changed')
+        if m.group(1) == 'N/A':
+            # The survey itself prints N/A (Trinidad 3Q 2026: CHFA's tax credit count exceeds the Census 5+ count, so
+            # there is no market-rate remainder to estimate). Kept as null, with the reason beside it.
+            got[key] = None
+            got[key + '_unavailable'] = f'The survey prints N/A for this figure on the {name} page ({word} quarter {year}).'
+        else:
+            got[key] = int(num(m.group(1)))
     return got
 
 

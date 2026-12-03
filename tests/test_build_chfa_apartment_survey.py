@@ -63,6 +63,20 @@ def test_area_page_and_quarter():
     assert page == {"properties_surveyed": 9, "lihtc_units_chfa": 150, "est_market_rate_5plus_units": 550, "census_5plus_units": 700}
 
 
+def test_area_page_keeps_a_printed_na_with_its_reason_and_stops_on_a_missing_label():
+    na = FAKE.replace("Est. Market Rate 5+ Units     550", "Est. Market Rate 5+ Units     N/A")
+    page = mod.area_page(na, "Testville", 2031, 3)
+    assert page["est_market_rate_5plus_units"] is None and "N/A" in page["est_market_rate_5plus_units_unavailable"]
+    assert page["lihtc_units_chfa"] == 150 and "lihtc_units_chfa_unavailable" not in page
+    for broken in (FAKE.replace("LIHTC Units per CHFA", "LIHTC Homes per CHFA"),
+                   FAKE.replace("Testville, 3rd Quarter 2031", "Testville, Third Quarter 2031")):
+        try:
+            mod.area_page(broken, "Testville", 2031, 3)
+        except SystemExit:
+            continue
+        raise AssertionError("an unreadable area page was published as null instead of stopping the build")
+
+
 def test_committed_file():
     d = json.loads(DATA.read_text())
     m = d["meta"]
@@ -79,6 +93,10 @@ def test_committed_file():
             assert len(c) == 5 and c.startswith("08"), (a["name"], c)
             assert c not in seen, f"{c} stands for both {seen.get(c)} and {a['name']}"
             seen[c] = a["name"]
+        for key, _ in mod.AREA_FIELDS:
+            assert key in a, (a["name"], key)
+            if a[key] is None:
+                assert a.get(key + "_unavailable"), f"{a['name']}: {key} is null with no reason"
 
 
 def test_affordable_vacancy_reports_are_dated_and_sourced():
