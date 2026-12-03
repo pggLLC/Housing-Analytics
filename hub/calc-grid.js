@@ -450,9 +450,10 @@
   }
 
   // ---------- result tables ----------
-  // The homes as the engine priced them (grid scenarios), the live page's Rent Achievability Check and HUD's fair
-  // market rent by size (every scenario). Each number is the engine's or the published table's.
-  var ACH_LABEL = { clear: 'At or below market', tight: 'Within $50 above market', concerning: 'Above market', misaligned: 'Far above market' };
+  // The homes as the engine priced them (grid scenarios), the live page's rent check against HUD Fair Market Rent (FMR) and HUD's fair
+  // market rent by size (every scenario). Each number is the engine's or the published table's. FMR is a benchmark, so
+  // the readings name FMR and never call a rent achievable (Codex review, 3 Dec 2026).
+  var ACH_LABEL = { clear: 'At or below FMR', tight: 'Within $50 above FMR', concerning: 'Above FMR', misaligned: 'Far above FMR' };
   function tables(r, inp, G, fin) {
     var h = '', C = global.ChfaRentLimits, hudMeta = fin.hud && fin.hud.meta || {};
     var fmrSrc = ['HUD Fair Market Rents FY' + (hudMeta.fiscal_year || ''), hudMeta.url_fmr || 'https://www.huduser.gov/portal/datasets/fmr.html'];
@@ -480,11 +481,11 @@
           : '<p class="note">No homes are priced yet. Tick a row and enter its homes under Homes and rents.</p>') + '</section>';
     }
     var ach = r.achResult, fmr = inp.fmrData;
-    h += '<section class="fin-section" aria-labelledby="cg-ach"><h2 id="cg-ach">Rent limits against market rent</h2>' +
-      '<p class="note">Each income level’s 2 bedroom rent limit beside HUD’s fair market rent for a 2 bedroom home in the county. Where the limit is above market rent, income figured at the limit is too high and loan coverage will come in lower.</p>';
+    h += '<section class="fin-section" aria-labelledby="cg-ach"><h2 id="cg-ach">Rent limits against HUD Fair Market Rent</h2>' +
+      '<p class="note">Each income level’s 2 bedroom rent limit beside HUD’s Fair Market Rent (FMR) for a 2 bedroom home in the county. FMR is a county-wide benchmark, not a market study: it does not show what this project can charge or how rents will grow, and a market study confirms that. Where the limit is above FMR, income figured at the limit may be too high and loan coverage may come in lower.</p>';
     if (regime === 'market') h += '<p class="note" data-role="rent-ach">No restricted limit: every home is priced at market rent.</p>';
     else if (ach) {
-      h += '<div class="table-scroll" role="region" aria-label="Rent limits against market rent" tabindex="0"><table data-role="rent-ach"><thead><tr><th scope="col">Income level</th><th scope="col" class="num">Rent limit</th><th scope="col" class="num">HUD fair market rent</th><th scope="col" class="num">Difference</th><th scope="col">Reading</th></tr></thead><tbody>' +
+      h += '<div class="table-scroll" role="region" aria-label="Rent limits against HUD Fair Market Rent" tabindex="0"><table data-role="rent-ach"><thead><tr><th scope="col">Income level</th><th scope="col" class="num">Rent limit</th><th scope="col" class="num">HUD fair market rent</th><th scope="col" class="num">Difference</th><th scope="col">Reading</th></tr></thead><tbody>' +
         BANDS.map(function (t) {
           var x = ach.tiers.filter(function (e) { return e.pct === t; })[0];
           if (!x) return '<tr><td>' + t + '% AMI</td><td colspan="4">' + esc(G ? limitText(ceiling(G.grid, fin, t, '2br')) : 'Not published for this income level') + '</td></tr>';

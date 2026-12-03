@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "40c73cbe9e8e2889d94337e8197204f57ebb96af",
+  "commit": "da6b9809777c76d6f1bc468325b11c73c95d8a30",
   "dirty": false
  },
  "files": {
@@ -33,7 +33,7 @@
   "hub/calc-checks.js": "7471cf1ac99bc129b721696ba1d8e6372e87d9e4029e9adb337b4eab51c722db",
   "hub/calc-comps.js": "da91271ff932b59041b54665f474520facce9bfcde455caf5c12b54b56e64a04",
   "hub/calc-doh.js": "da578178c95ea9698e280365d5c1dca1eca819b5cf10baee3b044dbed2dc8c55",
-  "hub/calc-grid.js": "b75ff6e16a735b8e388cd1c02614d3cd585d9088ae8ea43c2ce05b4a8b393454",
+  "hub/calc-grid.js": "876cf13fd40ff4dcea6d68497beb689517940d78f85e746f79fbf31774a95e36",
   "hub/calc-help.js": "ed1e25dbd325116b765f9ba809055dd8daa69777c2512409ca0bb8fb6e502747",
   "hub/calc-outcome.js": "4fc0511140b8b3fdc53fba3a2d6c2f89b2935b9c65b78ce8625f3f91b7d9461b",
   "hub/calc-site.js": "ad9d4b4c9b462e415dc9dbf00fa34d8dabce4fd69d8d1fdb934df9778238b993",
