@@ -11,9 +11,10 @@
  *   • Rent advantage vs HUD FMR  (proposed − FMR for matching bedroom)
  *     — only available where FMR is published (Eff/1BR/2BR/3BR/4BR).
  *
- * The "rent advantage" surfaces whether the LIHTC-restricted rent is
- * meaningfully below market — the headline finding in any CHFA-graded
- * market study. Negative % = below FMR = market-achievable.
+ * The "rent advantage" shows whether the LIHTC-restricted rent sits below
+ * HUD's county-wide FMR benchmark. Negative % = below FMR. FMR is not a
+ * market study: it does not establish project-specific achievable rent or
+ * rent growth, and the card says so.
  *
  * Mount target: any container with id="subjectRentComparisonMount".
  * Refreshes automatically when SubjectProject.subscribe fires.
@@ -108,8 +109,9 @@
         color: 'var(--text)', lineHeight: '1.5' } }, [
         'LIHTC max gross rent is read directly from CHFA\'s published table — the ' +
         'authoritative reference for CO LIHTC compliance. "vs FMR" shows the proposed rent ' +
-        'as a percent of HUD Fair Market Rent for the matching bedroom — negative means ' +
-        'the proposed rent is below market and likely achievable. Rows ',
+        'as a percent of HUD\'s Fair Market Rent for the same bedroom size. Negative means ' +
+        'it is below that benchmark. FMR is a county-wide HUD figure, not a market study: ' +
+        'confirm achievable rent and rent growth with a market study. Rows ',
         $h('strong', {}, ['flagged red']),
         ' have a proposed rent OVER the CHFA max (non-compliant).'
       ]));

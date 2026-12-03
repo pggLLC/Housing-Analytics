@@ -1129,7 +1129,8 @@
   //  the proforma over-stated because the ceiling is above market?"
   //
   // Status thresholds (rule-of-thumb for banker review):
-  //   gap ≤ 0     clear       — ceiling at/below market, achievable
+  //   gap ≤ 0     clear       — ceiling at/below HUD FMR (a county-wide benchmark,
+  //                             not proof of achievable rent; a market study confirms that)
   //   gap ≤ $50   tight       — close to market, thin buffer
   //   gap ≤ $200  concerning  — ceiling meaningfully above market
   //   gap > $200  misaligned  — proforma at ceiling likely overstates revenue
@@ -3696,11 +3697,12 @@
 
       <!-- Rent Achievability Check -->
       <fieldset data-dc-mode="rental" style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-bottom:var(--sp3);">
-        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Rent Achievability Check</legend>
+        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Rent ceilings against HUD Fair Market Rent</legend>
         <p id="dc-rent-ach-intro" style="font-size:var(--tiny);color:var(--muted);margin:0 0 var(--sp2);">
-          Compares the selected rent ceilings (at each AMI tier) against the county's HUD FMR 2BR market rent.
-          When the ceiling exceeds market rent, proforma revenue at the ceiling is over-stated and the
-          deal's actual DSCR will come in below underwriting.
+          Compares each income level's rent ceiling with the county's HUD Fair Market Rent for a 2-bedroom home.
+          FMR is a county-wide benchmark, not proof of what this project can charge or how rents will grow;
+          a market study confirms achievable rent. A ceiling above FMR is a warning that revenue figured at
+          the ceiling may be too high and debt coverage may come in lower.
         </p>
         <table id="dc-rent-ach-table" style="width:100%;border-collapse:collapse;font-size:var(--small);">
           <caption id="dc-rent-limit-caption" style="text-align:left;" aria-live="polite"></caption>
@@ -3714,7 +3716,7 @@
             </tr>
           </thead>
           <tbody id="dc-rent-ach-body">
-            <tr><td colspan="5" style="padding:0.5rem;text-align:center;color:var(--muted);font-size:var(--tiny);">Select a county to see rent-achievability check.</td></tr>
+            <tr><td colspan="5" style="padding:0.5rem;text-align:center;color:var(--muted);font-size:var(--tiny);">Select a county to compare rent ceilings with HUD Fair Market Rent.</td></tr>
           </tbody>
         </table>
         <div id="dc-rent-ach-fmr-grid" style="margin-top:var(--sp3);display:none;">
@@ -5849,10 +5851,10 @@
       if (fmrGrid) fmrGrid.style.display = 'none';
     } else if (achBody && achResult) {
       var statusLabel = {
-        clear:       '✓ Rents clear market',
-        tight:       '~ Tight — thin buffer',
-        concerning:  '⚠ Above market',
-        misaligned:  '⚠⚠ Ceiling > market'
+        clear:       '✓ At or below FMR',
+        tight:       '~ Within $50 above FMR',
+        concerning:  '⚠ Above FMR',
+        misaligned:  '⚠⚠ Far above FMR'
       };
       var statusColor = {
         clear:       'var(--good, #047857)',
@@ -5893,7 +5895,7 @@
         });
       }
     } else if (achBody) {
-      achBody.innerHTML = '<tr><td colspan="5" style="padding:0.5rem;text-align:center;color:var(--muted);font-size:var(--tiny);">Select a county to see rent-achievability check.</td></tr>';
+      achBody.innerHTML = '<tr><td colspan="5" style="padding:0.5rem;text-align:center;color:var(--muted);font-size:var(--tiny);">Select a county to compare rent ceilings with HUD Fair Market Rent.</td></tr>';
       if (fmrGrid) fmrGrid.style.display = 'none';
     }
 
