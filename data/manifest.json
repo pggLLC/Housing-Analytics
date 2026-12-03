@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T09:25:15.595624Z",
+  "generated": "2026-12-03T09:35:10.678474Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -8964,7 +8964,7 @@
     "data/market/market-types.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 437564
+      "bytes": 437566
     },
     "data/market/natural_barriers_co.geojson": {
       "featureCount": 43599,
