@@ -34,6 +34,7 @@ const cr = { features: [feat(-104.5, 37.2, { osm_key: 'highway', type: 'street',
   feat(-105.9, 40.1, { osm_key: 'building', type: 'house', housenumber: '233', street: 'County Road 836', county: 'Grand' })] };
 const crList = G.fromPhoton(cr, '23 County Road 23');
 check(crList.length === 1 && /County Road 233, Las Animas County/.test(crList[0].value), 'County Road 23 keeps 233, not 836: ' + crList.map((h) => h.value).join(' | '));
+check(G.fromPhoton(answer, '412 Example Street Denver CO 80223').some((h) => h.exact) && G.fromPhoton(answer, '412 Example Street, Denver CO 80223').some((h) => h.exact), 'a ZIP typed with or without a comma is not a street number');
 check(G.photonUrl('1 A St').indexOf('https://photon.komoot.io/api/?q=1%20A%20St&bbox=') === 0, 'asks Photon with a Colorado box');
 
 (async () => {

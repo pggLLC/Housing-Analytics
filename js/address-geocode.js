@@ -216,7 +216,8 @@
   // Every number in the typed street must begin a number in the suggested one, so a list for
   // "County Road 233" never offers County Road 836.
   function numbersFit(typed, road) {
-    var want = street(typed).slice(1).filter(function (w) { return NUM.test(w); }), have = street(road).filter(function (w) { return NUM.test(w); });
+    // A Colorado ZIP typed without a comma ("... Denver CO 80203") is not a street number.
+    var want = street(typed).slice(1).filter(function (w) { return NUM.test(w) && !/^8\d{4}$/.test(w); }), have = street(road).filter(function (w) { return NUM.test(w); });
     return want.every(function (w) { return have.some(function (h) { return h.indexOf(w) === 0; }); });
   }
   function fromPhoton(d, text) {
