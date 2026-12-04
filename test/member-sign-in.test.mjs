@@ -108,13 +108,16 @@ ok('a non-member sees what members get, below the two choices, and the menu agre
   items.forEach((it) => assert.ok(it.label && it.text, 'each benefit has a name and a line: ' + it.label));
   assert.ok(!/\$\s?\d|per (month|year|seat)|subscribe|buy now/i.test(block), 'no prices or selling');
   const nav = fs.readFileSync(path.join(ROOT, 'hub/nav.js'), 'utf8');
-  const menu = [...nav.matchAll(/label: '([^']+)', path: '[^']+', desc: '([^']+)'/g)].map((m) => ({ label: m[1], desc: m[2] }));
+  // Since the one menu (4 Dec 2026) a member tool carries `members: true`, drawn as the quiet Members tag, and its
+  // line no longer says "member tool"; either marks it.
+  const menu = [...nav.matchAll(/\{([^{}]*?)label: '([^']+)', path: '[^']+', desc: '([^']+)'/g)]
+    .map((m) => ({ label: m[2], desc: m[3], members: /members: true/.test(m[1]) }));
   assert.ok(menu.length > 0, 'the menu items were read');
   const shared = items.filter((it) => menu.some((m) => m.label === it.label));
   assert.ok(shared.length > 0, 'at least one benefit is a menu item, so the agreement is checked');
   shared.forEach((it) => {
     const m = menu.find((x) => x.label === it.label);
-    assert.match(m.desc, /member tool/i, it.label + ': the menu calls it a member tool');
+    assert.ok(m.members || /member tool/i.test(m.desc), it.label + ': the menu marks it a member tool');
     assert.doesNotMatch(m.desc, /open to all/i, it.label + ': the menu does not say it is open to all');
   });
 });

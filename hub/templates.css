@@ -29,9 +29,34 @@
 .nav-utilities { display: flex; align-items: center; gap: .25rem 1rem; margin-left: auto; white-space: nowrap; }
 .nav-utilities a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; border-bottom: 3px solid transparent; }
 .nav-utilities a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-/* The Members button keeps its side padding: the rule above zeroes every header link's (paul, 27 Nov 2026: "the member heading seems a bit cramped"). */
-.site-nav .nav-utilities a.nav-members { padding: 0 .9rem; }
-.nav-members { padding: 0 .9rem; border: 1px solid var(--line-strong) !important; border-radius: 6px; min-height: 44px !important; color: var(--ink) !important; font-weight: 600; display: inline-flex; align-items: center; }
+/* Member sign in is a quiet text link, as news sites show "Sign in" (paul picked the quiet cue, 4 Dec 2026): the
+   boxed "Members" button read as a section, not a sign-in. Slightly heavier than its neighbours so it can be found. */
+.nav-members { color: var(--ink) !important; font-weight: 600; }
+/* The quiet member cue after a tool's name: a small grey word in a thin outline. No colour, so it reads in any palette. */
+.access-tag { display: inline-block; font-size: 11px; font-weight: 500; line-height: 1.5; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 .35rem; white-space: nowrap; letter-spacing: .01em; }
+.mega-label .access-tag { align-self: center; }
+/* The path strip at the top of Build a deal (one menu, 4 Dec 2026): the five steps in a row, numbered, each with its
+   optional part under it. One column on a phone. */
+.mega-path { max-width: 1280px; margin: 0 auto; padding: 1rem 1.5rem .25rem; border-bottom: 1px solid var(--line); }
+.mega-path-title { margin: 0 0 .35rem; font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+.path-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+.path-steps > li > a { display: flex; flex-direction: column; gap: .15rem; padding: .4rem .5rem; border-radius: 6px; color: var(--ink); text-decoration: none; min-height: 44px; }
+.path-steps a:hover, .path-steps a:focus-visible, .path-steps a.is-here { background: var(--tint); }
+.path-steps a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.mega-path, .path-steps a { text-align: left; }
+.path-steps > li > a { align-items: flex-start; }
+.site-nav .path-steps a[aria-current="page"] { border-bottom: 0; color: var(--ink); }
+.path-steps a.is-here { box-shadow: inset 3px 0 0 var(--pine); }
+.path-steps .mega-label { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; font-weight: 700; color: var(--green); }
+.path-steps .mega-desc { font-size: 13px; color: var(--muted); }
+.path-steps .mega-step { font-size: 12px; color: var(--muted); }
+.path-steps .start-sub { display: block; margin: 0; color: var(--ink); text-decoration: none; border-radius: 6px; min-height: 36px; padding: .45rem .5rem .3rem calc(.5rem + 22px + .4rem); text-align: left; }
+.path-steps .start-sub .mega-label { display: inline-flex; justify-content: flex-start; }
+.path-steps .start-sub .mega-label { font-weight: 500; font-size: 14px; }
+.start-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+.start-n { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--card); font-size: 12px; font-weight: 700; line-height: 1; }
+.out-tag { color: var(--muted); font-weight: 500; }
+.mega-path .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .mega {
   position: absolute; left: 0; right: 0; top: 100%; z-index: 20;
@@ -73,7 +98,7 @@
 .mega-group a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .mega-label { font-weight: 600; color: var(--green); display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; }
 .mega-desc { font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
-/* The menu steps (paul, 16 Nov 2026): a step of the seven says so under its line, and the page you are on is marked. */
+/* The menu steps (paul, 16 Nov 2026): a step says so under its line, and the page you are on is marked. */
 .mega-step { font-size: 13px; line-height: 1.35; color: var(--green); }
 .mega-group a.is-here { background: var(--tint); box-shadow: inset 3px 0 0 var(--pine); }
 /* Not the top bar's current-link underline and bold (shell.css, visual-pass.css .site-nav a[aria-current="page"]). */
@@ -101,6 +126,8 @@
   .menu-button { width: 100%; justify-content: space-between; padding: 0 .5rem; font-size: 16px; border-bottom: 1px solid var(--line); }
   .menu-button[aria-current="true"] { border-bottom-color: var(--line); box-shadow: inset 3px 0 0 var(--green); padding-left: .75rem; }
   .mega { position: static; box-shadow: none; border: 0; max-height: none; overflow: visible; background: var(--card); }
+  .path-steps { grid-template-columns: 1fr; }
+  .mega-path { padding: .75rem .25rem .25rem; }
   .mega-inner, .mega-inner.mega-4 { grid-template-columns: 1fr; padding: .75rem .25rem 1.25rem; gap: 1rem; }
   .mega-intro { border-right: 0; padding-right: 0; }
   .mega-question { font-size: 17px; margin-bottom: .25rem; }
@@ -108,8 +135,56 @@
   .mega-key { display: none; }
   .nav-utilities { margin: .5rem 0 0; flex-direction: column; align-items: stretch; gap: 0; }
   .nav-utilities a { border-bottom: 1px solid var(--line); padding: 0 .5rem; min-height: 44px; }
-  .nav-members { margin-top: .75rem; justify-content: center; min-height: 44px !important; }
+  .nav-members { min-height: 44px !important; }
 }
+/* Design review, 4 Dec 2026 (paul: "utterly ux professional"; benchmarked on Census, Urban, USWDS and GOV.UK):
+   at most two columns of links, a 16px label over one 14px line, spacing on an 8px grid, one heading style, and the
+   path strip in one even row with each side route as a small "Or:" line under its step. */
+.mega-inner { grid-template-columns: minmax(200px, 1fr) repeat(2, minmax(0, 1.5fr)); gap: 24px 40px; padding: 24px 16px 32px; }
+.mega-col { display: grid; gap: 24px; align-content: start; }
+.mega-question { font-size: 20px; margin: 0 0 8px; }
+.mega-summary { font-size: 14px; margin: 0 0 16px; }
+.mega-title { margin: 0 0 8px; }
+.mega-group ul { gap: 0; }
+.mega-group a { gap: 4px; padding: 8px 12px; margin: 0 -12px; }
+.mega-label { font-size: 16px; }
+.mega-desc { font-size: 14px; line-height: 1.43; color: var(--ink-soft); }
+.mega-path { padding: 16px 24px 8px; }
+.mega-path-title { margin: 0 0 8px; font-size: 14px; color: var(--ink-soft); }
+.path-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; gap: 8px; }
+.path-steps > li { display: grid; align-content: start; }
+.path-steps > li > a { gap: 4px; padding: 8px; }
+.path-steps .mega-label { font-size: 16px; flex-wrap: nowrap; align-items: flex-start; gap: 8px; }
+.path-steps .mega-label .start-n { margin-top: 1px; }
+.path-steps .mega-desc { font-size: 14px; color: var(--ink-soft); padding-left: 30px; }
+.path-or { margin: 0; padding: 0 8px 8px 38px; font-size: 14px; color: var(--muted); }
+.path-steps .path-or .start-sub { display: inline; padding: 0; margin: 0; min-height: 0; border-radius: 0; color: var(--pine); text-decoration: underline; }
+.path-steps .path-or .start-sub .mega-label { display: inline; font-size: 14px; font-weight: 500; color: inherit; }
+.path-steps .path-or .start-sub .access-tag { margin-left: 4px; }
+@media (max-width: 1179px) {
+  .mega-inner { grid-template-columns: 1fr; padding: 8px 4px 24px; gap: 16px; }
+  .mega-col { gap: 16px; }
+  .mega-question { font-size: 17px; margin-bottom: 4px; }
+  .mega-path { padding: 8px 4px 8px; }
+  .path-steps { grid-template-columns: 1fr; gap: 0; }
+  .path-or { padding: 0 8px 8px 38px; }
+  .path-steps .path-or .start-sub { display: inline-flex; align-items: center; min-height: 44px; }
+  /* Search and Member sign in: plain text links after the menus, no full-width boxes. */
+  .nav-utilities { margin: 8px 0 0; gap: 0; }
+  .nav-utilities a { border-bottom: 0; padding: 0 8px; min-height: 44px; }
+}
+/* The phone Menu list is a full-screen sheet (nav.js sets html.nav-sheet-open and the list's top under the header):
+   it covers the page, scrolls on its own, and the page behind it is held still. */
+@media (max-width: 1179px) {
+  html.nav-sheet-open, html.nav-sheet-open body { overflow: hidden; }
+  /* The header is pinned at the top even when the page was scrolled down before the menu opened. */
+  html.nav-sheet-open .site-header { position: fixed !important; top: 0 !important; left: 0; right: 0; z-index: 9001; background: var(--card); }
+  html.nav-sheet-open .site-nav.open { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9000; max-height: none; overflow-y: auto; overscroll-behavior: contain;
+    padding: 0 16px 32px; background: var(--card); border-top: 1px solid var(--line); box-sizing: border-box; }
+}
+/* Light or dark sits in the footer (design review, 4 Dec 2026), out of the header row. */
+.footer-theme { margin: 16px 0 0; }
+.site-footer .theme-toggle, .theme-toggle.in-footer { min-height: 44px; padding: 0 12px; font-size: 14px; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
@@ -741,7 +816,7 @@ th[aria-sort="descending"] > button.th-sort::after { content: "\2193"; color: va
 .eq-chart .viz-p { display: none; max-width: 340px; }
 @media (max-width: 640px) { .eq-chart .viz-d { display: none; } .eq-chart .viz-p { display: block; } }
 .eq-axis, .eq-end { font-size: 13px; }
-/* HNA overview: the seven steps from a town to a deal (5.1). One row of seven on desktop; 4 + 3 on phones. */
+/* HNA overview: the steps from a town to a deal (5.1), seven when this was written, five since 4 Dec 2026. One row on desktop. */
 .step-path ol { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: .4rem; counter-reset: none; }
 .step-path .sp-box { display: grid; gap: .15rem; height: 100%; box-sizing: border-box; padding: .5rem .55rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: inherit; text-decoration: none; min-height: 44px; }
 .step-path a.sp-box:hover .sp-title, .step-path a.sp-box:focus .sp-title { text-decoration: underline; }
@@ -1295,7 +1370,7 @@ main details > summary { min-height: 44px; box-sizing: border-box; padding-top: 
   body.print-full table { break-inside: auto; }
 }
 /* Where you are: the step and the working place, with Change and Clear (paul 11-11). The same line rides at the top
-   of the screen once the bar scrolls away. "All 7 steps" is for phones, where the bar shows three. */
+   of the screen once the bar scrolls away. "All 5 steps" is for phones, where the bar shows three. */
 .step-path .sp-where, .sp-sticky .sp-where { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .9rem; margin: 0 0 .5rem; font-size: 14px; }
 .sp-where .sp-clear, .sp-where .sp-all { font: inherit; font-size: 14px; color: var(--pine); background: none; border: 0; padding: .35rem 0; min-height: 44px; text-decoration: underline; cursor: pointer; }
 .sp-where a { color: var(--pine); display: inline-flex; align-items: center; min-height: 44px; }
@@ -1360,7 +1435,7 @@ main details > summary { min-height: 44px; box-sizing: border-box; padding-top: 
   .step-path li.sp-current:first-child ~ li:nth-child(3) { display: block; }
   .step-path li.sp-current:last-child, .step-path ol:has(li.sp-current:last-child) li:nth-last-child(3) { display: block; }
   .step-path .sp-text, .step-path .sp-here { display: none; }
-  /* The line above the boxes keeps one shape on every step: the step and "All 7 steps" on the first row, the place
+  /* The line above the boxes keeps one shape on every step: the step and "All 5 steps" on the first row, the place
      with Change and Clear on the second, so a shorter step name never pulls the place up beside it. */
   .step-path .sp-where { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: .75rem; row-gap: 0; }
   .step-path .sp-where .sp-of { grid-column: 1; grid-row: 1; }
@@ -1373,7 +1448,7 @@ main details > summary { min-height: 44px; box-sizing: border-box; padding-top: 
   .step-path .sp-title .live-tag { display: none; }
   .step-path.sp-open .sp-box { grid-template-rows: auto auto 1fr; }
   /* With no step marked here (no place picked yet), the first three show, so the bar stays one row above the page;
-     "All 7 steps" opens every step. */
+     "All 5 steps" opens every step. */
   .step-path ol:not(:has(.sp-current)) li:nth-child(-n+3), .step-path.sp-open li { display: block; }
   .step-path.sp-open .sp-text { display: block; }
   .step-path .sp-all { display: inline-block; }
@@ -2079,3 +2154,44 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 .kit-fold > summary::-webkit-details-marker { display: none; }
 .kit-fold > summary::before { content: ""; flex: none; width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 150ms ease; margin-right: .15rem; }
 .kit-fold[open] > summary::before { transform: rotate(45deg); }
+
+/* The step bar, USWDS-style (design review, 4 Dec 2026, paul: "utterly ux professional"). One line says where you
+   are, a thin bar of five segments shows it, and each segment is a step you can open. On a phone the segments carry no
+   words, so the bar takes about 90px; "All 5 steps" opens a numbered list down the page (as GOV.UK's step-by-step).
+   Only "you are here" is marked: visiting a page is not evidence that a step is done. Written after the older bar
+   rules above and under nav., so they outrank look.css as well. */
+nav.step-path ol { display: flex; gap: 4px; grid-template-columns: none; margin: 0 0 16px; overflow: visible; }
+nav.step-path ol > li { display: block; flex: 1 1 0; min-width: 0; position: static; }
+nav.step-path ol > li::before { content: none; }
+nav.step-path .sp-box, nav.step-path .sp-current .sp-box { display: block; height: auto; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; text-decoration: none; box-sizing: border-box; text-align: left; justify-items: start; }
+/* The segment is drawn, not a border, so no other sheet's border rule can hide it. */
+/* Other steps: a 4px segment in the small-print grey (4.5:1, so it shows on any background); this step: 6px in pine. */
+nav.step-path ol > li > .sp-box::before { content: ""; display: block; width: 100%; height: 4px; margin: 2px 0 8px; border-radius: 1px; background: var(--muted); }
+nav.step-path ol > li.sp-current > .sp-box::before { height: 6px; margin-top: 0; background: var(--pine); }
+nav.step-path .sp-n, nav.step-path .sp-text, nav.step-path .sp-here { display: none; }
+nav.step-path .sp-title { display: block; min-height: 0; font-size: 14px; font-weight: 500; line-height: 1.3; color: var(--ink-soft); }
+nav.step-path .sp-current .sp-title { font-weight: 700; color: var(--ink); }
+nav.step-path a.sp-box:hover .sp-title, nav.step-path a.sp-box:focus-visible .sp-title { text-decoration: underline; color: var(--pine); }
+nav.step-path a.sp-box:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+nav.step-path .sp-where { gap: 0 16px; margin: 0 0 8px; }
+@media (max-width: 767px) {
+  nav.step-path .sp-where { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; row-gap: 0; margin: 0 0 4px; }
+  nav.step-path .sp-where .sp-of { grid-column: 1; grid-row: 1; line-height: 1.4; }
+  nav.step-path .sp-where .sp-all { grid-column: 2; grid-row: 1; }
+  nav.step-path .sp-where .sp-place { grid-column: 1 / -1; grid-row: 2; line-height: 1.6; }
+  /* Each link and button keeps a 44px tap target, overlapping the line above and below it, so the line stays 24px. */
+  nav.step-path .sp-where a, nav.step-path .sp-where button { min-height: 44px; margin-top: -10px; margin-bottom: -10px; }
+  nav.step-path ol { margin: 4px 0 8px; }
+  /* Closed: five thin segments, the words kept for screen readers. */
+  nav.step-path:not(.sp-open) .sp-box { min-height: 0; padding: 0; }
+  nav.step-path:not(.sp-open) ol > li > .sp-box::before { margin-bottom: 0; }
+  nav.step-path.sp-open ol > li > .sp-box::before { display: none; }
+  nav.step-path:not(.sp-open) .sp-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* Open: a numbered list, one step a row, with what each does. */
+  nav.step-path.sp-open ol { flex-direction: column; gap: 0; margin-bottom: 16px; }
+  nav.step-path.sp-open .sp-box { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; align-items: start; padding: 8px 0; border-top: 0; border-left: 0; min-height: 44px; }
+  nav.step-path.sp-open .sp-n { display: inline-flex; grid-row: 1 / span 2; width: 28px; height: 28px; font-size: 14px; }
+  nav.step-path.sp-open .sp-title { font-size: 16px; color: var(--ink); }
+  nav.step-path.sp-open .sp-text { display: block; grid-column: 2; font-size: 14px; color: var(--ink-soft); }
+  nav.step-path.sp-open .sp-current .sp-here { display: block; grid-column: 2; font-size: 14px; }
+}

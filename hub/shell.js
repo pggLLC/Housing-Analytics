@@ -464,7 +464,7 @@
       : VIEWS['not-found'] ? VIEWS['not-found'](route.params, route.parts) : '<h1>Page not found</h1><p class="lede">There is no page at this address.</p><p><a href="#/">Go to Home</a></p>';
     // A link to an old page that now forwards to a view goes straight to the view (site/nav.js MOVED).
     if (global.LabNav && global.LabNav.retarget) global.LabNav.retarget(main);
-    // The seven-step bar sits in one place on every page that has it: first in the page, just under the main
+    // The step bar sits in one place on every page that has it: first in the page, just under the main
     // navigation (paul, 12 Nov), with its slim line right after it.
     var spBar = main.querySelector('.step-path');
     if (spBar && main.firstChild !== spBar) {
@@ -623,7 +623,7 @@
     if (!btn) return;
     var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
     function isDark() { return html.classList.contains('dark-mode') || (!html.classList.contains('light-mode') && !!(mq && mq.matches)); }
-    function label() { var d = isDark(); btn.textContent = d ? 'Light' : 'Dark'; btn.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); btn.setAttribute('aria-pressed', String(d)); }
+    function label() { var d = isDark(); btn.textContent = d ? 'Light mode' : 'Dark mode'; btn.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); btn.setAttribute('aria-pressed', String(d)); }
     btn.addEventListener('click', function () {
       var next = isDark() ? 'light' : 'dark';
       html.classList.remove('dark-mode', 'light-mode'); html.classList.add(next + '-mode');
@@ -632,6 +632,9 @@
     });
     if (mq && mq.addEventListener) mq.addEventListener('change', label);
     label();
+    // Light or dark sits in the footer, out of the header row (design review, 4 Dec 2026, benchmarked on Census and GOV.UK).
+    var foot = document.querySelector('.site-footer');
+    if (foot && !foot.contains(btn)) { var holder = document.createElement('p'); holder.className = 'footer-theme'; holder.appendChild(btn); foot.appendChild(holder); btn.classList.add('in-footer'); }
   })();
   document.querySelector('.menu-toggle').addEventListener('click', function () {
     var nav = document.getElementById('site-nav');

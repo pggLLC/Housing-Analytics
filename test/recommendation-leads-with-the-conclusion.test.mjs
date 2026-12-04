@@ -501,33 +501,38 @@ test('the PDF spells out the path a reader cannot click', () => {
   }
 });
 
-/* ── Step 7 is on the route ─────────────────────────────────────────────── */
+/* ── The recommendation is the last step on the route ───────────────────── */
+// Step 7 of seven until the five steps (4 Dec 2026), step 5 of five since: read from the rail, not pinned.
+const LAST = (() => {
+  const all = [...read('js/components/workflow-progress.js').matchAll(/\{ num: (\d+),[^}]*href: '([^']+)' \}/g)];
+  const m = all[all.length - 1];
+  return m ? { num: Number(m[1]), href: m[2] } : null;
+})();
 
-test('step 7 is on every rail, and the component agrees', () => {
+test('the recommendation is the last step on every rail, and the component agrees', () => {
+  assert.ok(LAST, 'the rail component has no steps');
+  assert.strictEqual(LAST.href, 'recommendation.html', 'the rail component\'s last step is not the recommendation');
   const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
   const railed = pages.filter((f) => read(f).includes('class="wf-step'));
   assert.ok(railed.length >= 12, `only ${railed.length} rails found`);
-  const missing = railed.filter((f) => !/data-step="7"/.test(read(f)));
-  assert.deepStrictEqual(missing, [], `these rails stop at step 6: ${missing.join(', ')}`);
-
-  const component = read('js/components/workflow-progress.js');
-  const step7 = /\{ num: 7,[^}]*href: '([^']+)' \}/.exec(component);
-  assert.ok(step7, 'the rail component has no step 7');
-  assert.strictEqual(step7[1], 'recommendation.html');
+  const missing = railed.filter((f) => !new RegExp('data-step="' + LAST.num + '"').test(read(f)));
+  assert.deepStrictEqual(missing, [], `these rails stop before step ${LAST.num}: ${missing.join(', ')}`);
+  const beyond = railed.filter((f) => new RegExp('data-step="' + (LAST.num + 1) + '"').test(read(f)));
+  assert.deepStrictEqual(beyond, [], `these rails run past step ${LAST.num}: ${beyond.join(', ')}`);
 });
 
 // Home is drawn by hub/home.js since the 13 Nov 2026 rebuild; the cards are read from the page as drawn.
 const homeHelper = require('./helpers/render-home.js');
 const HOME_CARDS = homeHelper.steps(await homeHelper.renderHome());
 
-test('the homepage offers it as the seventh card', () => {
+test('the homepage offers it as the last card', () => {
   const cards = HOME_CARDS;
-  const step7 = cards.find((c) => Number(c.num) === 7);
-  assert.ok(step7 && step7.raw, 'no step 7 card on the homepage');
-  assert.strictEqual(homeHelper.rebuilds(step7.raw), 'recommendation.html', 'step 7 does not open the recommendation');
-  assert.ok(step7.href && fs.existsSync(path.join(ROOT, step7.page)), `step 7 opens ${step7.href}, which is not a page here`);
-  assert.strictEqual(step7.num, '07', 'the seventh card is not numbered 07');
-  assert.strictEqual(cards.indexOf(step7), 6, 'the recommendation is not the seventh card in order');
+  const last = cards.find((c) => Number(c.num) === LAST.num);
+  assert.ok(last && last.raw, `no step ${LAST.num} card on the homepage`);
+  assert.strictEqual(homeHelper.rebuilds(last.raw), 'recommendation.html', `step ${LAST.num} does not open the recommendation`);
+  assert.ok(last.href && fs.existsSync(path.join(ROOT, last.page)), `step ${LAST.num} opens ${last.href}, which is not a page here`);
+  assert.strictEqual(last.num, String(LAST.num).padStart(2, '0'), `the last card is not numbered ${String(LAST.num).padStart(2, '0')}`);
+  assert.strictEqual(cards.indexOf(last), cards.length - 1, 'the recommendation is not the last card in order');
 });
 
 test('the page loads what it needs, and nothing it does not', () => {

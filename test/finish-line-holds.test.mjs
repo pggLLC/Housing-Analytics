@@ -85,7 +85,8 @@ test('the audit reads the real route, not a copy of an old one', () => {
   const declared = [...src.matchAll(/\{ num: (\d+), key: '([^']+)',\s*label: '([^']+)',\s*href: '([^']+)' \}/g)]
     .map((m) => ({ step: Number(m[1]), page: m[4] }));
 
-  assert.ok(declared.length >= 6,
+  // Five since 4 Dec 2026 (the site restructure's five steps); seven before.
+  assert.ok(declared.length >= 5,
     `only ${declared.length} steps parsed out of the component; the STEPS table has `
     + 'changed shape and the audit is now reading a route that is not there');
   assert.deepStrictEqual(
@@ -94,7 +95,7 @@ test('the audit reads the real route, not a copy of an old one', () => {
 
   // Non-vacuous: the derivation must actually have produced something, and the
   // numbering must be a route rather than an arbitrary set.
-  assert.ok(GUIDED_PATH.length >= 6, `the guided path collapsed to ${GUIDED_PATH.length} steps`);
+  assert.ok(GUIDED_PATH.length >= 5, `the guided path collapsed to ${GUIDED_PATH.length} steps`);
   GUIDED_PATH.forEach((s, i) => {
     assert.strictEqual(s.step, i + 1, `step ${i + 1} is numbered ${s.step}`);
     assert.ok(fs.existsSync(path.join(ROOT, s.page)),

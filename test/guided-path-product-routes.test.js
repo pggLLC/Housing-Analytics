@@ -3,8 +3,9 @@
 /**
  * The guided path follows the product being planned (docs/DEVELOPER-TRACKS.md).
  *
- * For-sale ownership swaps the three rental-only slots (Opportunity Finder,
- * Market Analysis, Scenario Builder) for the ownership tools. Held here:
+ * For-sale ownership swaps the two rental-only slots (the market study and the
+ * deal calculator's rental mode) for the ownership tools; since the five steps
+ * (4 Dec 2026) the other ownership tools are listed under the rail. Held here:
  *   1. With no product chosen the route is exactly the LIHTC route (STEPS), so
  *      nothing changes for anyone who never picks.
  *   2. Routing changes where a slot leads and what it is called, never its
@@ -58,14 +59,14 @@ test('no product chosen: the route is the LIHTC route', () => {
     'middle-income rental walks the LIHTC route');
 });
 
-test('for-sale reroutes slots 2, 4, 5 and 6 and keeps numbers and keys', () => {
+test('for-sale reroutes slots 3 and 4 and keeps numbers and keys', () => {
   const win = page('index.html', '<!doctype html><main></main>');
   const WP = win.WorkflowProgress;
   assert.strictEqual(WP.setProduct('for-sale'), true);
   assert.strictEqual(WP.getProduct(), 'for-sale');
   const route = WP.routeSteps();
   assert.deepStrictEqual(Array.from(route, (s) => [s.num, s.key]), Array.from(WP.STEPS, (s) => [s.num, s.key]));
-  assert.deepStrictEqual(Array.from(route.filter((s) => s.routed), (s) => s.num), [2, 4, 5, 6]);
+  assert.deepStrictEqual(Array.from(route.filter((s) => s.routed), (s) => s.num), [3, 4]);
   assert.strictEqual(WP.setProduct('condo-hotel'), false, 'an unknown product is refused');
   assert.strictEqual(WP.getProduct(), 'for-sale');
 });
@@ -75,7 +76,7 @@ test('every routed slot opens a page and anchor that exist, named as the nav nam
   const nav = read('js/navigation.js');
   const navItems = [...nav.matchAll(/label:\s*"([^"]+)",\s*href:\s*"([^"]+)"/g)].map((m) => ({ label: m[1], href: m[2] }));
   const routed = WP.stepsFor('for-sale').filter((s) => s.routed);
-  assert(routed.length >= 3, 'scan found the routed slots');
+  assert(routed.length >= 2, 'scan found the routed slots');
   routed.forEach((s) => {
     const [target, anchor] = s.href.split('#');
     const file = target.split('?')[0];
@@ -95,15 +96,15 @@ test('hard-coded rails follow the choice, except the page the reader is on', () 
   const doc = win.document;
   const label = (n) => doc.querySelector('#hnaWorkflowProgress .wf-step[data-step="' + n + '"] .wf-step__label').textContent.trim();
   const href = (n) => doc.querySelector('#hnaWorkflowProgress .wf-step[data-step="' + n + '"]').getAttribute('href');
-  assert.strictEqual(label(4), 'Market Analysis', 'fixture: rental rail before any choice');
+  assert.strictEqual(label(3), 'Market study', 'fixture: rental rail before any choice');
   WP.setProduct('for-sale');
-  assert.strictEqual(label(4), 'For-Sale Market Study');
-  assert.strictEqual(href(4), 'for-sale-market-study.html');
-  assert.strictEqual(label(5), 'Land Value');
-  assert.strictEqual(label(3), 'Needs Assessment', 'the active slot is left alone');
+  assert.strictEqual(label(3), 'For-Sale Market Study');
+  assert.strictEqual(href(3), 'for-sale-market-study.html');
+  assert.strictEqual(label(4), 'For-sale deal calculator');
+  assert.strictEqual(label(2), 'Your town\u2019s housing needs', 'the active slot is left alone');
   WP.setProduct('lihtc-rental');
-  assert.strictEqual(label(4), 'Market Analysis', 'switching back restores the rental route');
-  assert.strictEqual(href(4), 'deal-market-analysis.html');
+  assert.strictEqual(label(3), 'Market study', 'switching back restores the rental route');
+  assert.strictEqual(href(3), 'deal-market-analysis.html');
 });
 
 test('the next-step banner reads the same route as the rail', () => {
@@ -144,7 +145,7 @@ test('rental and for-sale keeps the LIHTC route and adds the for-sale pages besi
     assert(!WP.stepsFor(p).some((s) => s.companion), p + ' has no companions'));
 });
 
-test('the rail lists the companions only while rental and for-sale is chosen', () => {
+test('the rail lists the companions and the ownership pages only while a product with homes for sale is chosen', () => {
   const win = page('hna-what-to-do.html');
   const WP = win.WorkflowProgress;
   const line = () => win.document.querySelector('#hnaWorkflowProgress .wf-companions');
@@ -152,9 +153,13 @@ test('the rail lists the companions only while rental and for-sale is chosen', (
   WP.setProduct('mixed');
   assert(line(), 'line appears');
   const hrefs = Array.from(line().querySelectorAll('a'), (a) => a.getAttribute('href'));
-  assert.deepStrictEqual(hrefs, Array.from(WP.routeSteps().filter((s) => s.companion), (s) => s.companion.href));
-  assert.strictEqual(win.document.querySelector('#hnaWorkflowProgress .wf-step[data-step="4"] .wf-step__label').textContent.trim(),
-    'Market Analysis', 'step 4 still opens the rental page');
+  // The companions first, then the ownership pages with no step of their own since the five steps (4 Dec 2026).
+  const also = ['hna-what-to-do.html#affordable-ownership-need-section', 'land-value.html'];
+  also.forEach((h) => assert(fs.existsSync(path.join(ROOT, h.split('#')[0])), h + ': page exists'));
+  assert(read('hna-what-to-do.html').includes('id="affordable-ownership-need-section"'), 'the ownership need anchor exists');
+  assert.deepStrictEqual(hrefs, Array.from(WP.routeSteps().filter((s) => s.companion), (s) => s.companion.href).concat(also));
+  assert.strictEqual(win.document.querySelector('#hnaWorkflowProgress .wf-step[data-step="3"] .wf-step__label').textContent.trim(),
+    'Market study', 'step 3 still opens the rental page');
   WP.setProduct('mixed');
   assert.strictEqual(win.document.querySelectorAll('#hnaWorkflowProgress .wf-companions').length, 1, 'not duplicated');
   WP.setProduct('lihtc-rental');
@@ -175,7 +180,7 @@ test('the banner names the for-sale page beside the rental one', () => {
   const onRental = make('deal-market-analysis.html');
   assert(onRental.querySelector('a[href="' + study.companion.href + '"]'), 'rental page links the for-sale study');
   const onStudy = make(study.companion.href);
-  assert.match(onStudy.textContent, /Step 4 of 7/, 'the study page is step 4');
+  assert.match(onStudy.textContent, /Step 3 of 5/, 'the study page is step 3');
   assert(onStudy.querySelector('a[href="' + study.href + '"]'), 'study page links back to the rental page');
 });
 
@@ -187,17 +192,17 @@ test('loading a saved project applies that project\'s route', () => {
   win.eval(railSrc);
   const WS = win.WorkflowState;
   const WP = win.WorkflowProgress;
-  const label4 = () => win.document.querySelector('#hnaWorkflowProgress .wf-step[data-step="4"] .wf-step__label').textContent.trim();
+  const label3 = () => win.document.querySelector('#hnaWorkflowProgress .wf-step[data-step="3"] .wf-step__label').textContent.trim();
   const rental = WS.newProject('Rental');
   WP.setProduct('lihtc-rental');
   const forSale = WS.newProject('For-sale');
   WP.setProduct('for-sale');
-  assert.strictEqual(label4(), 'For-Sale Market Study', 'fixture: the for-sale project is active');
+  assert.strictEqual(label3(), 'For-Sale Market Study', 'fixture: the for-sale project is active');
   WS.loadProject(rental);
   assert.strictEqual(WP.getProduct(), 'lihtc-rental', 'fixture: the loaded project carries its product');
-  assert.strictEqual(label4(), 'Market Analysis', 'the rail follows the loaded project');
+  assert.strictEqual(label3(), 'Market study', 'the rail follows the loaded project');
   WS.loadProject(forSale);
-  assert.strictEqual(label4(), 'For-Sale Market Study');
+  assert.strictEqual(label3(), 'For-Sale Market Study');
   bannerCheck = { win, WS, rental, forSale };
 });
 
@@ -264,17 +269,17 @@ test('choosing a jurisdiction returns to a routed step, and only to one', () => 
 
 test('a Next link\'s step=N follows a product change made on the picker', () => {
   const dom = new JSDOM('<!doctype html><button id="sjContinueBtn">x</button>',
-    { url: 'https://cohoanalytics.com/select-jurisdiction.html?next=' + encodeURIComponent('deal-market-analysis.html') + '&step=4', runScripts: 'outside-only' });
+    { url: 'https://cohoanalytics.com/select-jurisdiction.html?next=' + encodeURIComponent('deal-market-analysis.html') + '&step=3', runScripts: 'outside-only' });
   dom.window.eval(railSrc);
   dom.window.eval(read('js/jurisdiction-selector.js'));
   // The picker starts on DOMContentLoaded, which jsdom fires after this tick.
   dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
-  assert.strictEqual(dom.window.JurisdictionSelector.returnTarget(), 'deal-market-analysis.html', 'rental: step 4 is Market Analysis');
+  assert.strictEqual(dom.window.JurisdictionSelector.returnTarget(), 'deal-market-analysis.html', 'rental: step 3 is the market study');
   dom.window.WorkflowProgress.setProduct('for-sale');
-  const want = WP0().stepsFor('for-sale').find((s) => s.num === 4).href;
-  assert.notStrictEqual(want, 'deal-market-analysis.html', 'fixture: for-sale replaces step 4');
-  assert.strictEqual(dom.window.JurisdictionSelector.returnTarget(), want, 'after switching to for-sale, step 4 is the for-sale page');
-  const label = WP0().stepsFor('for-sale').find((s) => s.num === 4).label;
+  const want = WP0().stepsFor('for-sale').find((s) => s.num === 3).href;
+  assert.notStrictEqual(want, 'deal-market-analysis.html', 'fixture: for-sale replaces step 3');
+  assert.strictEqual(dom.window.JurisdictionSelector.returnTarget(), want, 'after switching to for-sale, step 3 is the for-sale page');
+  const label = WP0().stepsFor('for-sale').find((s) => s.num === 3).label;
   assert.strictEqual(dom.window.document.getElementById('sjContinueBtn').textContent, 'Continue to ' + label + ' \u2192', 'the button names the page it now opens');
 });
 

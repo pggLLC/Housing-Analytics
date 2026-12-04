@@ -20,9 +20,10 @@
     }).join('') + '</ol></nav>';
   }
 
-  // A trail for a page under one of the five menus.
+  // A trail for a page under one of the four menus.
   // Opportunities sits inside Money and deals (reorg step 2b), so its pages read Home › Money and deals › Opportunities.
-  var SUB = { opportunities: ['deal', { label: 'Opportunities', href: '#/opportunities' }] };
+  // Data and methods sits inside Learn (one menu, 4 Dec 2026), so its pages read Home › Learn › Data and methods.
+  var SUB = { opportunities: ['deal', { label: 'Opportunities', href: '#/opportunities' }], data: ['policy', { label: 'Data and methods', href: '#/data' }] };
   function trail(menuId, page, extra) {
     var sub = SUB[menuId];
     var m = global.LabNav.MENUS.filter(function (x) { return x.id === (sub ? sub[0] : menuId); })[0];

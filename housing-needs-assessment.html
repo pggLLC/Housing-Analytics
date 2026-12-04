@@ -248,7 +248,7 @@
   <script src="js/components/workflow-progress.js" defer></script>
   <script src="js/components/lihtc-tips.js" defer></script>
   <script src="js/components/data-vintage-badge.js" defer></script>
-  <script src="js/components/analytics.js" data-step="3" data-step-label="housing_needs_assessment"></script>
+  <script src="js/components/analytics.js" data-step="2" data-step-label="housing_needs_assessment"></script>
   <script defer src="js/components/page-context.js"></script>
   <!-- Per-chart "Methodology" ℹ popover — what / source / method /
        drift / caveats for each major HNA stat or chart. Attached
@@ -420,41 +420,31 @@
     <!-- Injected by navigation.js -->
   </header>
 
-  <!-- Workflow progress bar (Step 3 of 7) — outside <main class="js-glossary-auto"> so it sticks independently -->
+  <!-- Workflow progress bar (Step 2 of 5) — outside <main class="js-glossary-auto"> so it sticks independently -->
   <div class="wf-progress-wrap" id="hnaWorkflowProgress">
     <div class="wf-progress-steps" role="navigation" aria-label="Workflow steps">
       <a class="wf-step" href="select-jurisdiction.html" data-step="1">
         <span class="wf-step__num">1</span>
-        <span class="wf-step__label">Jurisdiction</span>
+        <span class="wf-step__label">Pick a place</span>
       </a>
       <div class="wf-step-connector"></div>
-      <a class="wf-step" href="lihtc-opportunity-finder.html" data-step="2">
+      <div class="wf-step wf-step--active" data-step="2" aria-current="step">
         <span class="wf-step__num">2</span>
-        <span class="wf-step__label">Opportunity Finder</span>
-      </a>
-      <div class="wf-step-connector"></div>
-      <div class="wf-step wf-step--active" data-step="3" aria-current="step">
-        <span class="wf-step__num">3</span>
-        <span class="wf-step__label">Needs Assessment</span>
+        <span class="wf-step__label">Your town’s housing needs</span>
       </div>
       <div class="wf-step-connector"></div>
-      <a class="wf-step" href="deal-market-analysis.html" data-step="4">
+      <a class="wf-step" href="deal-market-analysis.html" data-step="3">
+        <span class="wf-step__num">3</span>
+        <span class="wf-step__label">Market study</span>
+      </a>
+      <div class="wf-step-connector"></div>
+      <a class="wf-step" href="deal-calculator.html" data-step="4">
         <span class="wf-step__num">4</span>
-        <span class="wf-step__label">Market Analysis</span>
-      </a>
-      <div class="wf-step-connector"></div>
-      <a class="wf-step" href="hna-scenario-builder.html" data-step="5">
-        <span class="wf-step__num">5</span>
-        <span class="wf-step__label">Scenarios</span>
-      </a>
-      <div class="wf-step-connector"></div>
-      <a class="wf-step" href="deal-calculator.html" data-step="6">
-        <span class="wf-step__num">6</span>
         <span class="wf-step__label">Deal Calculator</span>
       </a>
       <div class="wf-step-connector"></div>
-      <a class="wf-step" href="recommendation.html" data-step="7">
-        <span class="wf-step__num">7</span>
+      <a class="wf-step" href="recommendation.html" data-step="5">
+        <span class="wf-step__num">5</span>
         <span class="wf-step__label">Recommendation</span>
       </a>
     </div>
@@ -2706,11 +2696,11 @@
     <section class="hna-continue-panel" id="hnaContinuePanel">
       <div class="hna-continue-panel__inner">
         <div class="hna-continue-panel__text">
-          <!-- Step 3: the rail numbers this page 3 of 6 (F21 moved Opportunity
-               Finder to step 1 and this label was not moved with it). A reader
-               who has just been told they are on step 3 should not then be
-               asked whether step 2 is complete. -->
-          <strong>Step 3 complete?</strong>
+          <!-- Step 2: the rail numbers this page 2 of 5 (five steps since
+               4 Dec 2026; 3 of 6 when F21 moved Opportunity Finder to step 1 and
+               this label was not moved with it). A reader who has just been
+               told which step they are on should not be asked about another. -->
+          <strong>Step 2 complete?</strong>
           <span id="hnaContinueDesc">Save your Housing Needs Assessment findings to this project.</span>
         </div>
         <!-- One "next" per page: the part's own handoff above names the next

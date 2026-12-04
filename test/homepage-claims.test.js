@@ -215,8 +215,11 @@ for (const rec of [amiGapData.statewide, ...amiGapData.counties]) {
 
 // Ownership has a way in from Home, and it is the for-sale study, not the rental calculator.
 {
+  // Since the one menu (4 Dec 2026) Home's "Homes for sale" area also links the for-sale deal calculator
+  // (#/sale-deal, the calculator's ownership screen, which has no older page of its own): an ownership tool too.
   const own = home.links(index).filter((l) => /for-sale|ownership/i.test(l.text) && /^#\//.test(l.raw));
-  assert(own.length >= 1 && own.every((l) => home.rebuilds(l.raw) === 'for-sale-market-study.html'),
+  assert(own.some((l) => home.rebuilds(l.raw) === 'for-sale-market-study.html')
+    && own.every((l) => home.rebuilds(l.raw) === 'for-sale-market-study.html' || /^#\/sale-deal\b/.test(l.raw)),
     'Home must include an affordable ownership path, to the for-sale market study');
   assert(home.links(index).some((l) => home.rebuilds(l.raw) === 'deal-calculator.html'), 'Home must still link the Deal Calculator');
 }

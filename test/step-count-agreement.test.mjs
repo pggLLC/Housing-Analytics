@@ -40,7 +40,10 @@ const byNum = new Map(RAIL.map((s) => [s.num, s.href]));
 
 // The Needs Assessment step may open any of its parts or the full report.
 const HNA_PAGES = new Set(['housing-needs-assessment.html', 'hna-what-housing-exists.html']);
-const sameStep = (a, b) => a === b || (HNA_PAGES.has(a) && HNA_PAGES.has(b));
+// Since the five steps (4 Dec 2026) two optional pages are parts of a step rather than steps of their own: the
+// Opportunity Finder of step 1 (it chooses a place) and the Scenario Builder of step 2 (it refines the need).
+const PART_OF = { 'lihtc-opportunity-finder.html': 1, 'hna-scenario-builder.html': 2 };
+const sameStep = (a, b, num) => a === b || (HNA_PAGES.has(a) && HNA_PAGES.has(b)) || PART_OF[b] === num;
 
 // ── 1. Menu "Step N" labels ────────────────────────────────────────────────
 const nav = read('js/navigation.js');
@@ -49,7 +52,7 @@ const navSteps = [...nav.matchAll(/href:\s*"([^"]+)"[^}]*desc:\s*"Step (\d+)\b/g
 assert.ok(navSteps.length >= N, `expected the menu to number at least ${N} steps, found ${navSteps.length}`);
 for (const { href, num } of navSteps) {
   assert.ok(byNum.has(num), `menu says Step ${num} for ${href}; the rail has only ${N} steps`);
-  assert.ok(sameStep(byNum.get(num), href),
+  assert.ok(sameStep(byNum.get(num), href, num),
     `menu calls ${href} "Step ${num}", but the rail puts ${byNum.get(num)} at step ${num}`);
 }
 

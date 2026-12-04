@@ -28,7 +28,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const { renderHome, renderRoute, steps, text } = require('./helpers/render-home');
 // Small joining words are not part of a page's name ("Select your jurisdiction" names "Select a county").
-const words = (t) => text(t).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\b(a|an|the|your)\b/g, ' ').replace(/\b(\w+?)s\b/g, '$1').split(/\s+/).filter(Boolean);
+const words = (t) => text(t).toLowerCase().replace(/['\u2019]s\b/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\b(a|an|the|your)\b/g, ' ').replace(/\b(\w+?)s\b/g, '$1').split(/\s+/).filter(Boolean);
 
 (async () => {
 const cards = [];
@@ -67,7 +67,9 @@ const unnamed = (heading, headings) => {
 
 for (const c of cards) {
   check(`"${c.heading}" names the view it opens, ${c.opens} ("${c.h1}")`, () => {
-    const missing = unnamed(c.heading, c.headings);
+    // "Your town's housing needs" (step 2 since the five steps, 4 Dec 2026) opens a place page, which is headed with
+    // the place's own name: there "town" stands for that name.
+    const missing = unnamed(c.heading, c.headings).filter((w) => !(w === 'town' && /^#\/place\/\d{5,7}$/.test(c.route)));
     assert.ok(!missing.length,
       `the card heading "${c.heading}" uses ${missing.map((w) => `"${w}"`).join(', ')}, which no heading on ${c.opens} uses (its headings: ${c.headings.slice(0, 8).join(' | ')})`);
   });

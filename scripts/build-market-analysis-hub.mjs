@@ -20,7 +20,7 @@
 //      list of recent projects (js/components/ma-place-row.js fills it)
 //   6. (retired 24 Nov 2026: the page no longer draws a copy of the Deal Calculator; it links to
 //      deal-calculator.html, which now carries "Continue in Financials", js/components/calc-financials-link.js)
-//   7. the seven-step bar is the new pages' own (hub/step-bar.js, drawn by js/components/ma-step-bar.js), the same
+//   7. the step bar is the new pages' own (hub/step-bar.js, drawn by js/components/ma-step-bar.js), the same
 //      bar in the same place as on every other step, where the old page has its own (paul, 15 Nov: the bar looked
 //      and sat differently here, and its Scenarios step led to a page without one)
 //   8. a site sent from Market check (?site=lat,lon&sl=) is typed into the page's own address box as "lat, lon"
@@ -126,11 +126,11 @@ export function build(src, hubPage, palette) {
   //    the page's own scripts, before the new header's.
   swap(/<\/body>/, '<script defer src="js/components/ma-site-link.js"></script>\n</body>', 'a closing body tag');
   swap(/<\/body>/, '<script src="js/components/ma-place-row.js"></script>\n<script src="hub/lab-config.js"></script>\n<script src="hub/page-chrome.js"></script>\n<script src="hub/nav.js"></script>\n</body>', 'a closing body tag');
-  // 7. The seven-step bar: the old page's bar (a block above <main> that js/components/workflow-progress.js ticks)
+  // 7. The step bar: the old page's bar (a block above <main> that js/components/workflow-progress.js ticks)
   //    gives way to an empty block in the same place, which js/components/ma-step-bar.js fills with the new pages'
   //    bar (hub/step-bar.js). Its refreshSteps call in the tool's own script finds no old bar and does nothing.
   swap(/[ \t]*<!-- Workflow progress bar[^\n]*-->\n[ \t]*<div class="wf-progress-wrap" id="maWorkflowProgress">\n[\s\S]*?\n  <\/div>\n/,
-    '  <!-- The seven-step bar, as on every other step: js/components/ma-step-bar.js draws it (hub/step-bar.js). -->\n  <div id="maStepBar" class="ma-step-bar"></div>\n', 'the seven-step bar above <main>');
+    '  <!-- The step bar, as on every other step: js/components/ma-step-bar.js draws it (hub/step-bar.js). -->\n  <div id="maStepBar" class="ma-step-bar"></div>\n', 'the step bar above <main>');
   swap(/<\/body>/, '<script src="hub/step-bar.js"></script>\n<script src="js/components/ma-step-bar.js"></script>\n</body>', 'a closing body tag');
   // 9. The section row's extra stops and address-keeping jumps, after the step bar has measured the header.
   swap(/<\/body>/, '<script src="js/components/ma-section-nav.js"></script>\n</body>', 'a closing body tag');

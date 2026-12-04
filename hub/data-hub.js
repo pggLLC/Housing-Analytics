@@ -298,7 +298,14 @@
 
   // The hub: one card per page in the menu. No figure shows twice.
   function hub() {
-    var m = global.LabNav.MENUS.filter(function (x) { return x.id === 'data'; })[0];
+    // The data pages of Learn (one menu, 4 Dec 2026): Research and data's entries but the research library, and the pages
+    // each folds in.
+    var m = { title: 'Data and methods', question: 'Where does each number come from, and can I trust it?', groups: [] };
+    global.LabNav.pages().filter(function (p) { return p.menu === 'policy' && p.group === 'Research and data' && !/^#\/guides\?at=research-all$/.test(p.item.lab || '') && !(p.under && p.under.lab === '#/guides?at=research-all'); }).forEach(function (p) {
+      var g = m.groups[m.groups.length - 1];
+      if (!p.under) m.groups.push(g = { title: p.item.label, items: [] });
+      g.items.push(p.item);
+    });
     var card = function (it) {
       return '<a class="hub-card' + (it.lab ? '' : ' is-live') + '" href="' + esc(global.LabNav.href(it)) + '"><span class="hub-card-title">' + esc(it.label) + (it.lab ? '' : ' <span class="live-tag">live site ↗</span>') + '</span><span class="hub-card-desc">' + esc(it.desc) + '</span></a>';
     };

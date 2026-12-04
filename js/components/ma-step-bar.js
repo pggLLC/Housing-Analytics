@@ -1,5 +1,5 @@
 /*
- * The seven-step bar on deal-market-analysis.html: the same bar, in the same place, as on every other step
+ * The step bar on deal-market-analysis.html: the same bar, in the same place, as on every other step
  * (paul, 15 Nov 2026). hub/step-bar.js draws it; this file says which step this page is and which place it is on.
  *
  * The place is the one the tool is showing, read the way js/components/jurisdiction-url-context.js reads it: the

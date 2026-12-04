@@ -94,15 +94,16 @@ const rail = arrayFrom('js/components/workflow-progress.js', 'var STEPS = [');
 const bar = arrayFrom('hub/step-bar.js', 'var PATH = [');
 assert.ok(rail.length >= 3 && bar.length >= 3, 'a step list read empty: rail ' + rail.length + ', bar ' + bar.length);
 if (rail.length !== bar.length) add('steps', 'count: rail ' + rail.length + ', bar ' + bar.length, 1);
-// 'here' on the hub bar means the place page (#/place/<geoid>), the hub's needs assessment. Only the Needs Assessment
-// step may use it, and then the rail must open one of the needs assessment pages.
+// 'here' on the hub bar means the place page (#/place/<geoid>), the hub's needs assessment. Only the needs step (the
+// rail's key 'hsa', "Your town's housing needs" since the five steps of 4 Dec 2026) may use it, and then the rail
+// must open one of the needs assessment pages.
 const HNA_PAGE = /^(housing-needs-assessment|hna-[a-z-]+)\.html$/;
 rail.forEach((s, i) => {
   const b = bar[i] || [];
   if (s.label !== b[0]) add('steps', 'step ' + (i + 1) + ' name: ' + s.label + ' / ' + b[0], 1);
   const barPage = b[3] || b[2];
   if (barPage === 'here') {
-    if (b[0] !== 'Needs Assessment' || !HNA_PAGE.test(s.href)) add('steps', 'step ' + (i + 1) + ' page: ' + s.href + ' / here (place page)', 1);
+    if (s.key !== 'hsa' || !HNA_PAGE.test(s.href)) add('steps', 'step ' + (i + 1) + ' page: ' + s.href + ' / here (place page)', 1);
   } else if (!barPage || barPage !== s.href) add('steps', 'step ' + (i + 1) + ' page: ' + s.href + ' / ' + barPage, 1);
 });
 

@@ -26,7 +26,7 @@
     if (btn) {
       var mq = global.matchMedia ? global.matchMedia('(prefers-color-scheme: dark)') : null;
       var isDark = function () { return html.classList.contains('dark-mode') || (!html.classList.contains('light-mode') && !!(mq && mq.matches)); };
-      var label = function () { var d = isDark(); btn.textContent = d ? 'Light' : 'Dark'; btn.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); btn.setAttribute('aria-pressed', String(d)); };
+      var label = function () { var d = isDark(); btn.textContent = d ? 'Light mode' : 'Dark mode'; btn.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); btn.setAttribute('aria-pressed', String(d)); };
       btn.addEventListener('click', function () {
         var next = isDark() ? 'light' : 'dark';
         html.classList.remove('dark-mode', 'light-mode'); html.classList.add(next + '-mode');
@@ -35,6 +35,9 @@
       });
       if (mq && mq.addEventListener) mq.addEventListener('change', label);
       label();
+      // Light or dark sits in the footer, out of the header row (design review, 4 Dec 2026, benchmarked on Census and GOV.UK).
+      var foot = document.querySelector('.site-footer');
+      if (foot && !foot.contains(btn)) { var holder = document.createElement('p'); holder.className = 'footer-theme'; holder.appendChild(btn); foot.appendChild(holder); btn.classList.add('in-footer'); }
     }
 
     // The phone menu button.

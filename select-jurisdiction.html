@@ -45,7 +45,7 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Step progress bar (Step 2 of 7) — outside <main class="js-glossary-auto"> so it sticks independently -->
+  <!-- Step progress bar (Step 1 of 5) — outside <main class="js-glossary-auto"> so it sticks independently -->
   <div class="workflow-progress" id="workflowProgress">
     <div class="workflow-progress__steps">
       <!-- F130 — added .wf-step-connector divs between every step to match
@@ -57,36 +57,26 @@
            controls everything. -->
       <div class="wf-step wf-step--active" data-step="1">
         <span class="wf-step__num">1</span>
-        <span class="wf-step__label">Jurisdiction</span>
+        <span class="wf-step__label">Pick a place</span>
       </div>
       <div class="wf-step-connector"></div>
-      <a class="wf-step" href="lihtc-opportunity-finder.html" data-step="2">
+      <div class="wf-step" data-step="2">
         <span class="wf-step__num">2</span>
-        <span class="wf-step__label">Opportunity Finder</span>
-      </a>
+        <span class="wf-step__label">Your town’s housing needs</span>
+      </div>
       <div class="wf-step-connector"></div>
       <div class="wf-step" data-step="3">
         <span class="wf-step__num">3</span>
-        <span class="wf-step__label">Needs Assessment</span>
+        <span class="wf-step__label">Market study</span>
       </div>
       <div class="wf-step-connector"></div>
       <div class="wf-step" data-step="4">
         <span class="wf-step__num">4</span>
-        <span class="wf-step__label">Market Analysis</span>
+        <span class="wf-step__label">Deal Calculator</span>
       </div>
       <div class="wf-step-connector"></div>
       <div class="wf-step" data-step="5">
         <span class="wf-step__num">5</span>
-        <span class="wf-step__label">Scenarios</span>
-      </div>
-      <div class="wf-step-connector"></div>
-      <div class="wf-step" data-step="6">
-        <span class="wf-step__num">6</span>
-        <span class="wf-step__label">Deal Calculator</span>
-      </div>
-      <div class="wf-step-connector"></div>
-      <div class="wf-step" data-step="7">
-        <span class="wf-step__num">7</span>
         <span class="wf-step__label">Recommendation</span>
       </div>
     </div>
@@ -224,10 +214,10 @@
         <!-- Continue button -->
         <div class="sj-actions">
           <button class="btn btn-primary sj-continue" id="sjContinueBtn" type="button" disabled>
-            Begin Housing Needs Assessment (step 3) →
+            See your town’s housing needs (step 2) →
           </button>
           <p class="sj-actions__note" id="sjActionNote">Select a county above to continue.</p>
-          <p class="sj-actions__note" id="sjStepTwoNote">Step 2, the <a href="lihtc-opportunity-finder.html">Opportunity Finder</a>, is statewide site discovery and is not required. Open it first if you have no site yet.</p>
+          <p class="sj-actions__note" id="sjStepTwoNote">No place yet? The <a href="lihtc-opportunity-finder.html">Opportunity Finder</a> compares every Colorado place; it is part of step 1 and not required.</p>
         </div>
 
         <!-- The whole path for the product chosen above, drawn from the
@@ -309,12 +299,10 @@
           for (var i = 0; i < radios.length; i++) radios[i].checked = radios[i].value === product;
           if (window.GuidedRouteMap) window.GuidedRouteMap.render(mapMount, product);
           if (!note) return;
-          var step2 = WP.stepsFor(product)[1];
-          note.innerHTML = step2.routed
-            ? 'Step 2, <a href="' + step2.href + '">' + step2.label + '</a>, is optional context. Open it first to check whether ownership fits this place.'
-            : step2.companion
-              ? rentalNote + ' For the for-sale homes, <a href="' + step2.companion.href + '">' + step2.companion.label + '</a> checks who can afford to buy here.'
-              : rentalNote;
+          // Five steps since 4 Dec 2026: who can afford to buy has no step of its own, so homes for sale name it here.
+          note.innerHTML = product === 'for-sale' || product === 'mixed'
+            ? rentalNote + ' For the homes for sale, <a href="hna-what-to-do.html#affordable-ownership-need-section">Ownership Need</a> checks who can afford to buy here.'
+            : rentalNote;
         }
         sync(WP.getProduct() || 'lihtc-rental');
         document.addEventListener('workflow:project-loaded', function () { sync(WP.getProduct() || 'lihtc-rental'); });
