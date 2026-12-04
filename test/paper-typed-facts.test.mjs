@@ -171,4 +171,10 @@ test('white paper: Cañon City gap table agrees with the place AMI-gap file', ()
     const row = `<td>$${n(g.affordable_rent_monthly[t])}</td><td>${n(g.households_le_ami_pct[t])}</td><td>${n(g.units_priced_affordable_le_ami_pct[t])}</td><td>${short}</td>`;
     assert.ok(html.includes(row), `gap row at ${t}%: ${row}`);
   }
+  const g40 = g.gap_units_minus_households_le_ami_pct['40'];
+  assert.ok(g40 > 0 && html.includes(`at 40% of AMI there is a shortfall of ${n(g40)} homes`), '40% AMI shortfall caveat');
+  const lim = json('data/chfa-income-rent-limits-2026.json').counties.find((c) => c.county_name === 'Fremont');
+  assert.equal(lim.regular_tiers['100'].income_limits['4p'], g.ami_4person, 'base is the regular 100% row');
+  assert.ok(html.includes(`twice the regular 50% limit of $${n(lim.regular_tiers['50'].income_limits['4p'])}`), 'regular 50% limit');
+  assert.ok(html.includes(`HERA Special limits (50% = $${n(lim.hera_tiers['50'].income_limits['4p'])})`), 'HERA 50% limit');
 });

@@ -1281,6 +1281,27 @@ weighted_avg(F)  =  ───────────────       F* = { f
             </p>
           </div>
 
+          <p>
+            <strong>A measured window, for comparison.</strong> Logs from
+            <span data-figure="footprint.coverage_start">2026-06-05</span> to
+            <span data-figure="footprint.coverage_end">2026-09-15</span> count
+            <span data-figure="footprint.turns" data-figure-format="comma">71,384</span> model turns,
+            <span data-figure="footprint.output_tokens" data-figure-format="comma">68,149,998</span> output
+            tokens and <span data-figure="footprint.ci_runs" data-figure-format="comma">40,000</span> CI jobs
+            (<span data-figure="footprint.ci_runner_hours" data-figure-format="comma">1,509</span> runner hours).
+            Published energy per query runs from
+            <span data-figure="footprint.wh_per_query_low">0.24</span> to
+            <span data-figure="footprint.wh_per_query_high">33.6</span> Wh, a
+            <span data-figure="footprint.spread_factor">140</span>&times; spread, so that window alone
+            could have used <span data-figure="footprint.kwh_low" data-figure-format="comma">17</span> to
+            <span data-figure="footprint.kwh_high" data-figure-format="comma">2,399</span> kWh
+            (<span data-figure="footprint.kg_co2e_low" data-figure-format="comma">7</span> to
+            <span data-figure="footprint.kg_co2e_high" data-figure-format="comma">936</span> kg CO<sub>2</sub>e).
+            The two use different periods and methods. The estimate&rsquo;s range above (33 to 760 kWh)
+            sits inside this measured range, so they do not conflict. Neither is a precise number, and
+            neither claims a net benefit.
+          </p>
+
           <h3 id="m-footprint-size">How big the build is</h3>
           <p>
             The first commit is dated <strong data-figure="repo.first_commit">2026-02-20</strong>. By
