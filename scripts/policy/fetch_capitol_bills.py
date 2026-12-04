@@ -30,6 +30,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from html.parser import HTMLParser
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, 'data', 'policy', 'capitol-housing-bills.json')
@@ -58,10 +59,33 @@ def get(url, tries=3):
     raise RuntimeError('could not read %s: %s' % (url, last))
 
 
+class _Text(HTMLParser):
+    """Plain text of an HTML fragment, skipping script and style (any case)."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts, self.skip = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ('script', 'style'):
+            self.skip += 1
+        self.parts.append(' ')
+
+    def handle_endtag(self, tag):
+        if tag in ('script', 'style') and self.skip:
+            self.skip -= 1
+        self.parts.append(' ')
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.parts.append(data)
+
+
 def text(fragment):
-    t = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', fragment, flags=re.S)
-    t = re.sub(r'<[^>]+>', ' ', t)
-    return re.sub(r'\s+', ' ', htmllib.unescape(t)).strip()
+    p = _Text()
+    p.feed(fragment)
+    p.close()
+    return re.sub(r'\s+', ' ', ''.join(p.parts)).strip()
 
 
 def session_listed(session):
