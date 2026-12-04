@@ -45,7 +45,7 @@ function jsStrings(src) {
 }
 const SEEN_ATTRS = /\s(?:alt|title|placeholder|aria-label|aria-description|value|label)\s*=\s*("([^"]*)"|'([^']*)')/gi;
 function htmlText(src) {
-  const body = src.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ');
+  const body = src.replace(/<script\b[\s\S]*?<\/script[^>]*>/gi, ' ').replace(/<style\b[\s\S]*?<\/style[^>]*>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ');
   const attrs = []; let m;
   while ((m = SEEN_ATTRS.exec(body))) attrs.push(m[2] != null ? m[2] : m[3]);
   const desc = body.match(/<meta[^>]+name=["']description["'][^>]*>/gi) || [];
