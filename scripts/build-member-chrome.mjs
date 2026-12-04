@@ -87,7 +87,13 @@ export function blocks(hubPage, palette, opts = {}) {
       'if (!document.getElementById(\'glossary-script\')) { const gs = document.createElement(\'script\'); gs.id = \'glossary-script\'; gs.src = \'js/glossary.js\'; document.body.appendChild(gs); }\n' +
       'document.dispatchEvent(new CustomEvent(\'nav:rendered\'));</script>\n' +
       (r ? '<script>window.LAB_ROOT = ' + JSON.stringify(r) + ';</script>\n' : '') +
-      '<script src="hub/lab-config.js"></script>\n<script src="hub/page-chrome.js"></script>\n<script src="hub/nav.js"></script>' +
+      // The step bar's working place (hub/step-bar.js LabStep) lets the menu's place links open on the place you are
+      // working on, as they do on the hub pages; where it has none, the picker's saved jurisdiction is taken (Codex P2
+      // on HA #3205: without it "Your town's housing needs" opened Fruita on these pages).
+      '<script src="hub/lab-config.js"></script>\n<script src="hub/page-chrome.js"></script>\n<script src="hub/step-bar.js"></script>\n' +
+      '<script>(function () { var S = window.LabStep, W = window.WorkflowState; if (!S || !S.working || S.working() || !W || !W.getJurisdiction) return;\n' +
+      '  try { var j = W.getJurisdiction() || {}, g = String(j.geoid || \'\'); if (/^08\\d{3}(\\d{2})?$/.test(g)) S.setWorking(g, String(j.name || j.displayName || \'\')); } catch (e) { /* no saved place */ } })();</script>\n' +
+      '<script src="hub/nav.js"></script>' +
       (opts.public ? '' : '\n<script>/* On a member page, the header\'s Members link is the current one. */\n' +
       'document.querySelectorAll(\'.site-nav a[data-hub="members"]\').forEach(function (a) { a.setAttribute(\'aria-current\', \'page\'); });</script>'))
   };
