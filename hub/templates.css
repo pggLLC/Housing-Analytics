@@ -32,8 +32,10 @@
 /* Member sign in is a quiet text link, as news sites show "Sign in" (paul picked the quiet cue, 4 Dec 2026): the
    boxed "Members" button read as a section, not a sign-in. Slightly heavier than its neighbours so it can be found. */
 .nav-members { color: var(--ink) !important; font-weight: 600; }
-/* The quiet member cue after a tool's name: a small grey word in a thin outline. No colour, so it reads in any palette. */
-.access-tag { display: inline-block; font-size: 11px; font-weight: 500; line-height: 1.5; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 .35rem; white-space: nowrap; letter-spacing: .01em; }
+/* The quiet member cue after a tool's name: a small grey word in a thin outline. No colour, so it reads in any palette.
+   Slate, not --muted: --muted is 4.5:1 on paper only and fell to 4.2:1 on the tinted "You are here" row (HA #3205
+   contrast audit, 4 Dec 2026); slate is 6.7:1 there. */
+.access-tag { display: inline-block; font-size: 11px; font-weight: 500; line-height: 1.5; color: var(--slate); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 .35rem; white-space: nowrap; letter-spacing: .01em; }
 .mega-label .access-tag { align-self: center; }
 /* The path strip at the top of Build a deal (one menu, 4 Dec 2026): the five steps in a row, numbered, each with its
    optional part under it. One column on a phone. */
@@ -43,6 +45,8 @@
 .path-steps > li > a { display: flex; flex-direction: column; gap: .15rem; padding: .4rem .5rem; border-radius: 6px; color: var(--ink); text-decoration: none; min-height: 44px; }
 .path-steps a:hover, .path-steps a:focus-visible, .path-steps a.is-here { background: var(--tint); }
 .path-steps a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* Small print on the tinted current or hovered row is slate, as the Members tag: --muted is 4.2:1 on the tint. */
+.path-steps a.is-here .mega-desc, .path-steps a.is-here .mega-step, .path-steps a:hover .mega-desc, .path-steps a:hover .mega-step { color: var(--slate); }
 .mega-path, .path-steps a { text-align: left; }
 .path-steps > li > a { align-items: flex-start; }
 .site-nav .path-steps a[aria-current="page"] { border-bottom: 0; color: var(--ink); }
