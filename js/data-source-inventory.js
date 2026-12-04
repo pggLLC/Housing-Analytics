@@ -137,6 +137,24 @@
       apiEndpoint: 'https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Multifamily_Properties_Assisted/FeatureServer/0'
     },
     {
+      id: 'acs-tract-rental-vacancy-moe-co',
+      name: 'Census margins of error for tract rental vacancy — Colorado',
+      category: 'Market',
+      format: 'JSON',
+      provider: 'U.S. Census Bureau ACS (via Census Reporter)',
+      url: 'https://data.census.gov/table/ACSDT5Y2024.B25004',
+      localFile: 'data/market/acs_tract_rental_vacancy_moe_co.json',
+      lastUpdated: '2026-12-04',
+      updateFrequency: 'Annual (with each ACS 5-year release)',
+      maxAgeDays: 500,
+      geoUnit: 'Census tract',
+      coverage: 'Colorado statewide',
+      features: 1447,
+      description: 'Homes vacant and for rent (B25004) and renter-occupied homes (B25003) for every Colorado census tract, each with its 90% margin of error, so a market area’s rental vacancy can show its margin and say when the count is too small to rely on (a published 0 carries a margin of 14 to 19 homes). Built by scripts/market/fetch_tract_rental_vacancy_moe.py; must match acs_tract_metrics_co.json’s release.',
+      tags: ['acs', 'vacancy', 'margin-of-error', 'tract', 'colorado'],
+      apiEndpoint: 'https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids=B25004,B25003&geo_ids=140|04000US08'
+    },
+    {
       id: 'chfa-lihtc',
       name: 'CHFA LIHTC Portfolio',
       category: 'LIHTC / Housing',
