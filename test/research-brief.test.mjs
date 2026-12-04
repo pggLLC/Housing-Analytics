@@ -237,6 +237,7 @@ for (const id of ['no-such-brief', null]) {
     assert.equal(doc.querySelector('h1').textContent, 'Brief not found');
     assert.ok(doc.querySelector('.brief-actions a[href="policy-briefs.html"]'));
     assert.equal(doc.getElementById('brief-print').hidden, true);
+    assert.equal(doc.getElementById('brief-pdf').hidden, true, 'no Download PDF for a brief that is not there');
     assert.equal(doc.querySelector('[data-count]'), null);
   });
 }
@@ -251,6 +252,7 @@ for (const fail of ['policy_briefs_curated.json', 'fee-reductions.json']) {
       assert.ok(message.includes(http ? 'HTTP 503' : 'Network disconnected'));
       assert.equal(doc.querySelector('[data-count]'), null);
       assert.equal(doc.getElementById('brief-print').hidden, true);
+      assert.equal(doc.getElementById('brief-pdf').hidden, true);
       assert.ok(doc.querySelector('.brief-actions a[href="policy-briefs.html"]'));
     });
   }
@@ -300,6 +302,12 @@ test('print control calls window.print, and the reader loads the shared head/nav
   assert.ok(doc.querySelector('main#main-content header'));
   assert.ok(doc.querySelector('footer'));
   assert.equal(doc.getElementById('brief-print').hidden, false);
+  // Download PDF (js/components/page-pdf.js) writes the brief itself, so it must point at the brief's text.
+  const pdf = doc.getElementById('brief-pdf');
+  assert.equal(pdf.hidden, false);
+  assert.ok(sources.includes('js/components/page-pdf.js'), 'page-pdf.js is loaded');
+  assert.equal(doc.querySelector(pdf.getAttribute('data-page-pdf')), doc.getElementById('brief-content'));
+  assert.equal(pdf.getAttribute('data-kind'), 'Research brief');
   doc.getElementById('brief-print').click();
   assert.equal(prints(), 1);
 });

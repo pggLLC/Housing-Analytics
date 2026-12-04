@@ -410,7 +410,7 @@
     "test:colorado-elections": "node --test test/colorado-elections.test.mjs",
     "test:coho-reminders": "node --test test/coho-reminders.test.mjs",
     "test:research-journal": "node --test test/research-journal.test.mjs",
-    "test:research-brief": "node --test test/research-brief.test.mjs",
+    "test:research-brief": "node --test test/research-brief.test.mjs test/page-pdf.test.mjs",
     "test:livability-brief": "node --test test/livability-brief.test.mjs",
     "test:neuro-inclusive-brief": "node --test test/neuro-inclusive-brief.test.mjs",
     "test:resident-services": "node test/resident-services.test.mjs",

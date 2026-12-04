@@ -69,6 +69,11 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .brief-reader .brief-definition { display: block; font-size: var(--small); font-weight: 400; color: var(--muted); margin-top: var(--sp1); }
     .brief-reader .brief-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp3); margin-top: var(--sp4); }
     .brief-reader .brief-actions a, .brief-reader button { min-height: 44px; display: inline-flex; align-items: center; }
+    .brief-reader .brief-download { font-weight: 700; background: var(--accent); color: var(--on-accent, #fff); border: 1px solid var(--accent); border-radius: 6px; padding: 0 var(--sp3); cursor: pointer; }
+    .brief-reader .brief-download-top { display: flex; width: fit-content; min-height: 36px; margin: var(--sp2) 0 0; padding: 0 var(--sp2); font: inherit; font-weight: 600; color: var(--link, var(--accent)); background: transparent; border: 1px solid currentColor; border-radius: 6px; cursor: pointer; }
+    .brief-reader .brief-download-top:disabled { opacity: .7; cursor: progress; }
+    @media print { .brief-reader .brief-download-top { display: none; } }
+    .brief-reader .brief-download:disabled { opacity: .7; cursor: progress; }
     .brief-reader button { padding: var(--sp2) var(--sp3); border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg2); color: var(--text); font: inherit; cursor: pointer; }
     @media print {
       /* The shared theme's !important text colors otherwise survive dark-mode printing. */
@@ -115,7 +120,9 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     <article id="brief-content" hidden></article>
     <noscript><p>Enable JavaScript to read this brief. The <a href="data/policy_briefs_curated.json">curated research feed</a> contains the full text and sources.</p></noscript>
     <footer class="brief-actions">
-      <button id="brief-print" type="button" hidden>Print or save as PDF</button>
+      <button id="brief-pdf" class="brief-download" type="button" hidden data-page-pdf="#brief-content" data-kind="Research brief">Download PDF</button>
+      <button id="brief-print" type="button" hidden>Print</button>
+      <span class="page-pdf-status brief-meta" role="status" aria-live="polite"></span>
       <a href="policy-briefs.html">← Housing News</a>
     </footer>
   </main>
@@ -428,6 +435,11 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
           meta.appendChild(document.createTextNode(' · Data verified '));
           date(meta, verified);
         }
+        // The same download at the top, on the date line, so a reader need not scroll ten pages for it.
+        var top = el('button', 'Download PDF', meta, 'brief-download-top');
+        top.type = 'button';
+        top.setAttribute('data-page-pdf', '#brief-content');
+        top.setAttribute('data-kind', 'Research brief');
         var takeaway = section('brief-takeaway', 'Takeaway');
         takeaway.className = 'brief-takeaway';
         el('p', brief.takeaway || String(brief.summary || '').split(/(?<!\b[A-Z]\.)(?<!\b(?:Rep|Sen|Gov|St|No|Mr|Mrs|Ms|Dr|Jr|Inc|Co|Corp|vs|Ft|Mt)\.)(?<=\.)\s+(?=[A-Z])/).slice(0, 2).join(' '), takeaway);
@@ -463,6 +475,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
         }
         host.hidden = false;
         printButton.hidden = false;
+        document.getElementById('brief-pdf').hidden = false;
         // Sections arrive after the page loads, so a link to one (#brief-section-...) has to be followed here.
         if (/^#brief-section-[\w-]+$/.test(window.location.hash)) {
           var anchor = document.getElementById(window.location.hash.slice(1));
@@ -518,6 +531,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
 <script type="module">/* The glossary and the header announcement, as js/navigation.js did them. */
 if (!document.getElementById('glossary-script')) { const gs = document.createElement('script'); gs.id = 'glossary-script'; gs.src = 'js/glossary.js'; document.body.appendChild(gs); }
 document.dispatchEvent(new CustomEvent('nav:rendered'));</script>
+<script src="js/components/page-pdf.js"></script>
 <script src="hub/lab-config.js"></script>
 <script src="hub/page-chrome.js"></script>
 <script src="hub/nav.js"></script>
