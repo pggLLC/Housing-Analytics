@@ -114,7 +114,7 @@ for (const f of HNA) {
 {
   const html = shortPage('apa-white-paper.html', read('apa-white-paper.html'));
   ok(/<h2 id="summary-h">Summary<\/h2>/.test(html) && !/<h2 id="what-the-site-is-for-h">/.test(html), 'white paper: the summary stays, the chapters leave');
-  ok(/<li id="a-worked-example-fruita-mesa-county-h"><span id="a-worked-example-fruita-mesa-county"><\/span>/.test(html), 'white paper: both ids of a section that left still land');
+  ok(/<li id="a-worked-example-canon-city-fremont-county-h"><span id="a-worked-example-canon-city-fremont-county"><\/span>/.test(html), 'white paper: both ids of a section that left still land');
 }
 
 console.log(`member short pages: ${checks} checks passed`);

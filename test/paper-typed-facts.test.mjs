@@ -30,25 +30,28 @@ const filing = (name) => {
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
   'August', 'September', 'October', 'November', 'December'];
 
-test('white paper: Prop 123 filing years agree with the filing record', () => {
+test('white paper: Cañon City Prop 123 filing year agrees with the filing record', () => {
   const html = read('apa-white-paper.html');
-  const m = html.match(/Fruita, Mesa County and Grand Junction all filed Proposition 123 commitments in (\d{4})\./);
-  assert.ok(m, 'white paper states the three filing years');
-  const years = new Set(['City of Fruita', 'Mesa County', 'City of Grand Junction'].map((n) => filing(n).slice(0, 4)));
-  assert.equal(years.size, 1, 'the sentence names one year, so the record must have one');
-  assert.equal(m[1], [...years][0]);
+  const m = html.match(/Cañon City filed its Proposition 123 commitment in (\d{4}),/);
+  assert.ok(m, 'white paper states the filing year');
+  assert.equal(m[1], filing('City of Canon City').slice(0, 4));
+  // The paper says the county is not in the filing list; that must stay true of the record.
+  assert.ok(!p123Rows.some((r) => /Fremont/.test(r.name)), 'Fremont County now appears in the filing record; update the paper');
+  assert.ok(html.includes('Fremont County does not appear in the state&rsquo;s filing list'), 'white paper states the county has no filing');
 });
 
-test('white paper: Fruita home value and month agree with the place summary', () => {
+test('white paper: Cañon City census figures agree with the place summary', () => {
   const html = read('apa-white-paper.html');
-  const hv = json('data/hna/summary/0828745.json');
-  let mhv = null;
-  (function find(o) { if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (k === 'median_home_value' && v && typeof v === 'object') mhv = v; else find(v); } })(hv);
-  assert.ok(mhv && mhv.value > 0 && mhv.as_of, 'summary carries a dated median home value');
-  const month = MONTHS[Number(mhv.as_of.slice(5, 7)) - 1] + ' ' + mhv.as_of.slice(0, 4);
-  const shown = `$${mhv.value.toLocaleString('en-US')} (Zillow's home value index for ${month})`;
-  assert.ok(html.includes(shown), `white paper shows ${shown}`);
-  assert.ok(html.includes(`Zillow Home Value Index, ${month}.`), 'source list names the same month');
+  const a = json('data/hna/summary/0811810.json').acsProfile;
+  const usd = (n) => `$${Number(n).toLocaleString('en-US')}`;
+  const n = (v) => Number(v).toLocaleString('en-US');
+  assert.equal(a._acsYear, 2024, 'summary is ACS 2020-2024, as the paper says');
+  for (const [label, shown] of [
+    ['households', `${n(a.DP04_0002E)} households: ${n(a.DP04_0046E)} own and ${n(a.DP04_0047E)} rent`],
+    ['median income', `Median household income is ${usd(a.DP03_0062E)}`],
+    ['median rent', `median gross rent is ${usd(a.DP04_0134E)} a month`],
+    ['home value', `The median home value is ${usd(a.DP04_0089E)}`],
+  ]) assert.ok(html.includes(shown), `white paper shows ${label}: ${shown}`);
 });
 
 test('working paper: Palisade and Mesa County filing dates agree with the filing record', () => {
@@ -136,26 +139,36 @@ test('fair-housing article: the AFFH row dates and cites the rule its source lin
   assert.doesNotMatch(html, /22-1093/);
 });
 
-test('white paper: Fruita cost-burden figures in 4.2 agree with HUD\'s place file', () => {
+test('white paper: Cañon City cost-burden figures in 3.1 agree with HUD\'s place file', () => {
   const html = read('apa-white-paper.html');
-  const f = json('data/hna/place-chas.json').places['0828745'];
-  assert.equal(f.source, 'hud-place-file', 'Fruita comes from HUD\'s own place file');
+  const f = json('data/hna/place-chas.json').places['0811810'];
+  assert.equal(f.source, 'hud-place-file', 'Cañon City comes from HUD\'s own place file');
   const n = (x) => Math.round(x).toLocaleString('en-US');
   const pct = (x) => Math.round(x * 100) + '%';
   const s = f.summary;
   assert.ok(html.includes(`<td>${n(s.total_renter_hh)}</td><td>${n(s.total_owner_hh)}</td>`), 'household row');
   assert.ok(html.includes(`<td>${n(s.renter_cb30_count)} (${pct(s.renter_cb30_share)})</td><td>${n(s.owner_cb30_count)} (${pct(s.owner_cb30_share)})</td>`), 'burdened row');
   assert.ok(html.includes(`<td>${n(s.renter_cb50_count)} (${pct(s.renter_cb50_share)})</td><td>${n(s.owner_cb50_count)} (${pct(s.owner_cb50_share)})</td>`), 'severely burdened row');
-  const r30 = f.renter_hh_by_ami.lte30, o30 = f.owner_hh_by_ami.lte30;
-  const r51 = f.renter_hh_by_ami['51to80'], o51 = f.owner_hh_by_ami['51to80'];
-  assert.equal(r30.pct_cost_burdened_30, 1, 'the sentence says all lowest-income renters are burdened');
-  assert.equal(o30.pct_cost_burdened_30, 1, 'the sentence says all lowest-income owners are burdened');
-  assert.ok(html.includes(`roughly ${n(r30.total)} renter households at or below 30 percent of AMI`), 'renters at 30% AMI');
-  assert.ok(html.includes(`${Math.round(r30.pct_cost_burdened_50 * 100)} percent are severely burdened`), 'severe share at 30% AMI');
-  assert.ok(html.includes(`All ${n(o30.total)} owner households in that income group`), 'owners at 30% AMI');
-  assert.ok(html.includes(`renter burden rate falls to ${Math.round(r51.pct_cost_burdened_30 * 100)} percent`), 'renters 51-80%');
-  assert.ok(html.includes(`About ${n(o51.cost_burdened_30pct)} of the ${n(o51.total)} owner households`), 'owners 51-80%');
-  assert.ok(html.includes(`CHAS gives ${(s.renter_cb30_share * 100).toFixed(1)} percent for 2018–2022`), 'CHAS renter rate');
-  assert.ok(s.owner_cb30_count > 2 * s.renter_cb30_count, '"more than twice as many burdened owners" still holds');
-  assert.ok(html.includes(`Saying that ${n(s.renter_cb30_count)} renter households are cost-burdened`), 'section 3 example');
+  assert.ok(html.includes(`${n(s.owner_cb30_count)} owners and ${n(s.renter_cb30_count)} renters are burdened`), 'owners vs renters sentence');
+  // "as many as": the two counts must stay within 10% of each other for the sentence to hold.
+  assert.ok(Math.abs(s.owner_cb30_count - s.renter_cb30_count) / s.renter_cb30_count < 0.1, '"owners as many as renters" still holds');
+  const r30 = f.renter_hh_by_ami.lte30, o30 = f.owner_hh_by_ami.lte30, r31 = f.renter_hh_by_ami['31to50'];
+  assert.ok(html.includes(`Of ${n(r30.total)} renter households at or under 30% of AMI, ${n(r30.cost_burdened_30pct)} are burdened and ${n(r30.cost_burdened_50pct)} pay more than half`), 'renters at 30% AMI');
+  assert.ok(html.includes(`Of ${n(o30.total)} owners in that group, ${n(o30.cost_burdened_50pct)} pay more than half`), 'owners at 30% AMI');
+  assert.ok(html.includes(`${n(r31.cost_burdened_30pct)} of ${n(r31.total)} renters earning 31&ndash;50% of AMI are burdened`), 'renters 31-50%');
+  assert.ok(html.includes(`CHAS gives ${(s.renter_cb30_share * 100).toFixed(1)}% for 2018&ndash;2022`), 'CHAS renter rate');
+  assert.ok(html.includes(`In Cañon City, ${n(s.renter_cb30_count)} burdened renters does not mean`), 'section 2 example');
+});
+
+test('white paper: Cañon City gap table agrees with the place AMI-gap file', () => {
+  const html = read('apa-white-paper.html');
+  const g = json('data/co_ami_gap_by_place.json').places['0811810'];
+  const n = (x) => Math.round(x).toLocaleString('en-US');
+  assert.ok(html.includes(`four-person income limit base (100% AMI) is $${n(g.ami_4person)}`), 'AMI base');
+  for (const t of ['30', '50', '60', '80']) {
+    const gap = g.gap_units_minus_households_le_ami_pct[t];
+    const short = gap > 0 ? n(gap) : 'none';
+    const row = `<td>$${n(g.affordable_rent_monthly[t])}</td><td>${n(g.households_le_ami_pct[t])}</td><td>${n(g.units_priced_affordable_le_ami_pct[t])}</td><td>${short}</td>`;
+    assert.ok(html.includes(row), `gap row at ${t}%: ${row}`);
+  }
 });

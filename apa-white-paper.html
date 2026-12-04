@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#096e65" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0fd4cf" media="(prefers-color-scheme: dark)">
   <title>Deciding About Housing With Public Data: A White Paper for Planners | COHO Analytics</title>
-  <meta name="description" content="A plain-language white paper for planners on how COHO Analytics connects housing need, market demand, affordability, feasibility and policy, what the evidence can and cannot establish, and a worked Colorado example. Independent; not endorsed by APA or AICP.">
+  <meta name="description" content="A plain-language white paper for planners on how COHO Analytics connects housing need, market demand, affordability, feasibility and policy, what the evidence can and cannot establish, and a worked Colorado example: Cañon City. Independent; not endorsed by APA or AICP.">
   <meta property="og:title" content="Deciding About Housing With Public Data: A White Paper for Planners">
-  <meta property="og:description" content="How housing need, demand, affordability, feasibility and policy fit together, what public data can and cannot establish, and how a planner would use it. Worked example: Fruita, Mesa County.">
+  <meta property="og:description" content="How housing need, demand, affordability, feasibility and policy fit together, what public data can and cannot establish, and how a planner would use it. Worked example: Cañon City, Fremont County.">
   <meta property="og:type" content="article">
   <meta property="og:image" content="assets/og-image.png">
   <link rel="stylesheet" href="css/site-theme.css">
@@ -54,6 +54,24 @@
     .ap-toc { margin: 2rem 0 0; font-size: .9rem; }
     .ap-toc ol { columns: 2 18rem; padding-left: 1.2rem; margin: .4rem 0 0; }
     @media print { .ap-toc { display: none; } }
+    /* Plain-language revision, Dec 2026 */
+    .ap-lead { font-size: 1.08rem; line-height: 1.6; color: var(--text); }
+    .ap-flow { list-style: none; padding: 0; margin: 1.4rem 0; display: grid; gap: .6rem; counter-reset: q; max-width: none !important; }
+    @media (min-width: 820px) { .ap-flow { grid-template-columns: repeat(5, 1fr); } }
+    .ap-flow li { counter-increment: q; background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 6px; padding: .8rem .9rem; margin: 0; position: relative; }
+    .ap-flow li strong { display: block; font-size: 1rem; }
+    .ap-flow li strong::before { content: counter(q) " · "; color: var(--accent); }
+    .ap-flow li span { display: block; font-size: .875rem; color: var(--text-secondary); line-height: 1.45; margin-top: .25rem; }
+    .ap-cards { display: grid; gap: 1rem; margin: 1.4rem 0; }
+    @media (min-width: 760px) { .ap-cards { grid-template-columns: repeat(2, 1fr); } .ap-cards--small { grid-template-columns: repeat(3, 1fr); } }
+    .ap-card { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.1rem; }
+    .ap-card h3 { margin: 0 0 .5rem; }
+    .ap-card p { font-size: .92rem; margin: 0 0 .5rem; line-height: 1.55; }
+    .ap-card p:last-child { margin-bottom: 0; }
+    .ap-two { display: grid; gap: 1rem; }
+    @media (min-width: 760px) { .ap-two { grid-template-columns: 1fr 1fr; } }
+    .ap-two > div { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: .9rem 1.1rem; }
+    .ap .doc-guide { margin-top: 3rem; }
   </style>
 </head>
 <body>
@@ -71,45 +89,19 @@
 
       <article class="ap">
         <header class="ap-masthead">
-          <p class="ap-kicker">White paper · Companion to the working paper</p>
+          <p class="ap-kicker">White paper for planners</p>
           <h1>Deciding About Housing With Public Data</h1>
-          <p class="ap-standfirst">A planner's guide to what COHO Analytics is trying to help communities decide, how housing need, market demand, affordability, feasibility and policy fit together, and what the evidence can and cannot establish.</p>
-          <div class="ap-byline"><span>COHO Analytics</span><span>Prepared by <a href="https://pggllc.org">pggLLC</a></span><span>Draft, October 2026</span><span>Figures re-checked against site data on 17 October 2026</span></div>
-          <aside class="ap-note" aria-label="About this paper"><strong>About this paper.</strong> Written for practicing planners, including AICP and FAICP members, and for anyone who wants to understand how COHO Analytics reaches its conclusions. It is an independent paper. It has not been reviewed or endorsed by the American Planning Association, the American Institute of Certified Planners, or any public agency. Where it describes a law, it says whether the law is in effect, pending or proposed, and as of what date. The technical derivation of every figure is in the <a href="working-paper.html">working paper</a> and the <a href="methods.html">methods page</a>.</aside>
-          <!-- Shared across apa-white-paper.html, working-paper.html and methods.html;
-               test/document-guide.test.mjs keeps the three copies and the Insights menu in agreement. -->
-          <nav class="doc-guide" aria-labelledby="doc-guide-title">
-            <p class="doc-guide__title" id="doc-guide-title">Which document do you need?</p>
-            <ol class="doc-guide__list">
-              <li class="is-current">
-                <p class="doc-guide__name"><a href="apa-white-paper.html" aria-current="page">White Paper for Planners</a> <span class="doc-guide__here">You are here</span></p>
-                <p class="doc-guide__for">To explain a finding in plain language</p>
-                <p class="doc-guide__about">For planners, councils and boards. What the site helps a community decide, how need, demand, affordability and feasibility fit together, and what the evidence can and cannot establish. No formulas.</p>
-              </li>
-              <li>
-                <p class="doc-guide__name"><a href="working-paper.html">Working Paper</a></p>
-                <p class="doc-guide__for">Why the system works the way it does</p>
-                <p class="doc-guide__about">For researchers and reviewers. The argument and the record: how the data system was built, where it went wrong, and why it now reports a number as unknown rather than guess.</p>
-              </li>
-              <li>
-                <p class="doc-guide__name"><a href="methods.html">Methods</a></p>
-                <p class="doc-guide__for">Every formula, to check a number</p>
-                <p class="doc-guide__about">For anyone checking or reproducing a figure. Each formula, weight and threshold in the needs ranking and the ownership model, read out of the code.</p>
-              </li>
-            </ol>
-          </nav>
+          <p class="ap-standfirst">How housing need, demand, affordability, feasibility and policy fit together, what public data can and cannot tell a town, and one worked example.</p>
+          <div class="ap-byline"><span>COHO Analytics, prepared by <a href="https://pggllc.org">pggLLC</a></span><span>Revised December 2026</span><span>Figures checked 4 December 2026</span></div>
           <nav class="ap-toc" aria-label="Contents"><strong>Contents</strong>
             <ol>
               <li><a href="#what-the-site-is-for">What the site is for</a></li>
               <li><a href="#five-questions-and-why-they-are-different">Five questions, and why they are different</a></li>
-              <li><a href="#terms-used-in-this-paper">Terms used in this paper</a></li>
-              <li><a href="#a-worked-example-fruita-mesa-county">A worked example: Fruita, Mesa County</a></li>
-              <li><a href="#reading-the-site-s-charts">Reading the site's charts</a></li>
+              <li><a href="#a-worked-example-canon-city-fremont-county">A worked example: Cañon City</a></li>
               <li><a href="#what-the-evidence-can-and-cannot-establish">What the evidence can and cannot establish</a></li>
-              <li><a href="#current-policy-as-of-17-october-2026">Current policy</a></li>
+              <li><a href="#reading-the-site-s-charts">Reading the site's charts</a></li>
+              <li><a href="#current-policy">Current policy</a></li>
               <li><a href="#using-the-work-in-practice">Using the work in practice</a></li>
-              <li><a href="#how-the-site-is-built-and-run">How the site is built and run</a></li>
-              <li><a href="#relationship-to-the-technical-working-paper">Relationship to the technical working paper</a></li>
             </ol>
           </nav>
         </header>
@@ -117,182 +109,168 @@
 
 <section id="summary" aria-labelledby="summary-h">
 <h2 id="summary-h">Summary</h2>
-<p>COHO Analytics is a free public website that compiles federal, state and local data on housing in Colorado. It is built to help a town, county or developer answer five questions in order:</p>
-<ul><li><strong>Need:</strong> who in the community is struggling with housing costs?</li><li><strong>Demand:</strong> who is likely to rent or buy new housing in a particular place?</li><li><strong>Affordability:</strong> how far apart are local incomes and local prices?</li><li><strong>Feasibility:</strong> could a project serving those households actually be financed?</li><li><strong>Policy:</strong> what programs and obligations apply to this jurisdiction?</li></ul>
-<p>The questions are related, but none of them answers another. A community can have severe need and little market demand. A project can be feasible and still miss the households under the most pressure. Much of the confusion in local housing debates comes from treating one question as if it settled another.</p>
-<p>The site covers all 546 Colorado counties, municipalities and census-designated places. For each one it gives measured values with their sources and dates. When a value cannot be measured, the site says so rather than showing a zero. Everything on the site is a screening tool. It helps decide where to look closely and what to ask. It does not replace a commissioned market study, lender underwriting, a housing authority's review, or local knowledge.</p>
-<p>This paper explains how the pieces fit together and works through one real example: the City of Fruita in Mesa County. It sets out what the evidence can and cannot establish, and how a planner might use it in a housing needs assessment, a Proposition 123 commitment, a comprehensive plan, or a staff report.</p>
+<p class="ap-lead">CoHO is a free public website with housing data for every Colorado county, town and unincorporated community: 546 places in all. It helps a town answer five questions, in order. Each question needs its own evidence, and an answer to one does not settle another.</p>
+<ol class="ap-flow" aria-label="The five questions, in the order the site asks them">
+<li><strong>Need</strong><span>Who here is struggling with housing costs?</span></li>
+<li><strong>Demand</strong><span>Who would rent or buy new homes in a given spot?</span></li>
+<li><strong>Affordability</strong><span>How far apart are local incomes and prices?</span></li>
+<li><strong>Feasibility</strong><span>Could a project for those households be financed?</span></li>
+<li><strong>Policy</strong><span>What programs and rules apply here?</span></li>
+</ol>
+<p>A town can have deep need and little market demand. A project can pencil out and still miss the households under the most pressure. Everything on the site is a screen: it shows where to look closely and what to ask. It does not replace a market study, a lender, or local knowledge. This paper walks through one real town, Cañon City in Fremont County.</p>
 </section>
 <section id="what-the-site-is-for" aria-labelledby="what-the-site-is-for-h">
 <h2 id="what-the-site-is-for-h"><span class="num">01</span>What the site is for</h2>
-<p>Most Colorado jurisdictions have to make housing decisions without a housing staff. A town of 5,000 people may have one planner, who also handles zoning, subdivisions and floodplains. When the council asks "how much housing do we need, and for whom?", that planner usually has three options:</p>
-<ul><li>quote figures from a regional study several years old;</li><li>commission a new study, often costing tens of thousands of dollars;</li><li>assemble Census tables by hand.</li></ul>
-<p>COHO is an attempt at a fourth option. It is a consistent, sourced starting point that is the same for every jurisdiction in the state and is refreshed as its sources are updated.</p>
-<p>It is meant to support decisions like these:</p>
-<ul><li>whether to adopt a Proposition 123 commitment, and at what level;</li><li>which income groups a housing strategy should prioritize;</li><li>whether a proposed site is worth a closer look for a tax-credit project;</li><li>whether an ownership program or a rental program better fits local conditions;</li><li>how a community compares with its neighbors and with places of similar size.</li></ul>
-<p>It is <strong>not</strong> built to decide whether a specific project should be approved, to estimate the value of a particular parcel, or to predict whether an application will win a competitive award. The site tries to be explicit about these boundaries, and so does this paper.</p>
+<p>A town of 5,000 people may have one planner, who also handles zoning, subdivisions and floodplains. When the council asks &ldquo;how much housing do we need, and for whom?&rdquo;, that planner can quote an old regional study, pay for a new one, or build census tables by hand. CoHO is a fourth option: the same sourced starting point for every place in the state, refreshed as its sources update.</p>
+<p>Use it to decide whether to make a Proposition 123 commitment, which income groups to put first, whether a site deserves a closer look for a tax-credit project, and whether an ownership or a rental program fits better. Do not use it to approve a specific project, value a parcel, or predict who wins a competitive award.</p>
 </section>
 <section id="five-questions-and-why-they-are-different" aria-labelledby="five-questions-and-why-they-are-different-h">
 <h2 id="five-questions-and-why-they-are-different-h"><span class="num">02</span>Five questions, and why they are different</h2>
-<h3>2.1 Need</h3>
-<p><em>Need</em> means households already living in the community whose housing costs are more than they can reasonably pay. The standard federal measure is <strong>cost burden</strong>: a household spending more than 30 percent of its gross income on housing is <em>cost-burdened</em>, and one spending more than 50 percent is <em>severely cost-burdened</em>. For renters, housing cost means rent plus utilities. For owners, it means the mortgage payment, property taxes, insurance and utilities.</p>
-<p>The main source is the U.S. Department of Housing and Urban Development's <strong>CHAS</strong> tables. CHAS stands for Comprehensive Housing Affordability Strategy; it is a special tabulation of Census Bureau survey data. CHAS is used because it is the only public source that cross-tabulates cost burden by income group and tenure (renting or owning). The current CHAS release covers 2018–2022.</p>
-<p>Need describes a population, not a building program. Saying that 450 renter households are cost-burdened does not mean 450 units should be built. Some of those households need a lower rent in the unit they already have. Some need a higher income. Some would be served by a housing voucher. And some burdened households have chosen to spend more on housing.</p>
-<h3>2.2 Demand</h3>
-<p><em>Demand</em> means the households likely to move into a particular kind of housing, in a particular place, at a particular price. It is always tied to an area. The site uses a <strong>primary market area (PMA)</strong>: the geography from which most residents of a proposed development would be expected to come. The market analysis tool draws a PMA around a site and estimates two things.</p>
-<p><strong>Capture rate.</strong> This is the share of income-qualified households in the PMA that a project would need to attract to fill its units. Colorado's housing finance agency, CHFA, uses capture rate as a check in reviewing tax-credit applications. A high capture rate means the project depends on attracting an unusually large share of the eligible market.</p>
-<p><strong>Market conditions.</strong> These include rent levels, vacancy, recent construction, and other assisted housing already in the area.</p>
-<p>Demand and need can point in different directions. A rural community with a high burden rate may have too few income-qualified renters within a reasonable distance to fill a 60-unit building. A growing suburb with moderate burden rates may have deep demand.</p>
-<h3>2.3 Affordability</h3>
-<p><em>Affordability</em> compares local incomes with local prices. Incomes are measured against <strong>Area Median Income (AMI)</strong>, the median family income that HUD publishes each year for each county or metropolitan area, adjusted for household size. Program eligibility is set as a percentage of AMI: 30 percent ("extremely low income"), 50 percent ("very low income"), 60 percent (the usual tax-credit ceiling) and 80 percent ("low income").</p>
-<p>The site turns each AMI level into the monthly rent a household at that level could pay at 30 percent of income. It then counts two things for each level:</p>
-<ul><li>how many renter households have incomes at or below that level;</li><li>how many rental units are priced at or below the matching rent.</li></ul>
-<p>The difference between the two counts is the <strong>affordability gap</strong> for that income level.</p>
-<p>There is one important limitation. The unit count reflects what a unit costs, not who lives in it. A unit priced for a household at 50 percent of AMI may be rented by a household earning much more. The gap is therefore a lower bound on the mismatch, not a count of vacant affordable units.</p>
-<h3>2.4 Feasibility</h3>
-<p><em>Feasibility</em> asks whether a project could be financed. For affordable rental housing in Colorado, the main federal tool is the <strong>Low-Income Housing Tax Credit (LIHTC)</strong>. The federal government gives states tax credits, which state agencies award to developers. Developers sell the credits to investors, and the investors' money pays for part of construction, so the project needs less debt and can charge lower rents. LIHTC comes in two forms:</p>
-<ul><li><strong>9 percent credits.</strong> These are scarce and awarded competitively by CHFA against a published scoring plan, the Qualified Allocation Plan (QAP).</li><li><strong>4 percent credits.</strong> These are paired with tax-exempt bond financing. They are not competitive in the same way, but they provide less equity per unit.</li></ul>
-<p>The site's deal calculator estimates the gap between what a project costs and what its rents, debt and credits can support. It states its own limits: it does not model several items a lender or CHFA would review, and it is "not a substitute for lender underwriting or CHFA review." For an ownership project, the site never shows tax-credit or rental-income figures, because those do not apply.</p>
-<h3>2.5 Policy</h3>
-<p><em>Policy</em> covers the rules and programs that change the answers to the other four questions:</p>
-<ul><li>state funding conditions, such as Proposition 123;</li><li>state land-use requirements, such as the transit-oriented communities law;</li><li>federal program changes;</li><li>local tools such as fee waivers, inclusionary requirements and land donation.</li></ul>
-<p>Policy changes often, and the difference between an enacted law, a draft rule and a bill still being debated matters. Section 7 lists current status as of the date of this paper.</p>
-<h3>2.6 How the site puts them in order</h3>
-<p>The site's guided path follows these steps:</p>
-<ol><li>Choose a jurisdiction.</li><li>Screen statewide opportunities.</li><li>Read the housing needs assessment.</li><li>Analyze a market area.</li><li>Test growth scenarios.</li><li>Size a deal.</li><li>Review a summary recommendation.</li></ol>
-<p>Each step saves its inputs so the next one can use them. The ordering is deliberate. Need comes first, because a strategy should begin with who is struggling. Demand and feasibility come later, because they test whether a particular response is practical.</p>
+<div class="ap-cards">
+<div class="ap-card"><h3>2.1 Need</h3><p><strong>Question:</strong> who already living here pays more than they can afford?</p><p><strong>Measure:</strong> <em>cost burden</em>, meaning housing costs over 30% of income (over 50% is <em>severe</em>). For renters that is rent plus utilities; for owners, the mortgage, taxes, insurance and utilities. Source: HUD&rsquo;s CHAS tables, 2018&ndash;2022, the only public data that splits burden by income and by renter or owner.</p><p><strong>Trap:</strong> need counts people, not buildings. In Cañon City, 1,082 burdened renters does not mean 1,082 homes to build. Some need lower rent where they live, a voucher, or higher pay.</p></div>
+<div class="ap-card"><h3>2.2 Demand</h3><p><strong>Question:</strong> who would move into a particular kind of home, in a particular place, at a particular price?</p><p><strong>Measure:</strong> the <em>capture rate</em>, the share of income-qualified households in the market area a project must attract to fill. CHFA uses it to review tax-credit applications.</p><p><strong>Trap:</strong> a rural town with high burden may still have too few qualified renters nearby to fill a 60-unit building.</p></div>
+<div class="ap-card"><h3>2.3 Affordability</h3><p><strong>Question:</strong> how far apart are local incomes and local prices?</p><p><strong>Measure:</strong> for each income level (30%, 50%, 60% and 80% of area median income, or AMI), the site counts renter households at or below it and rental homes priced within reach. The difference is the <em>unit gap</em>.</p><p><strong>Trap:</strong> a home priced for a 50% AMI household may be rented by someone earning more. A zero gap does not mean no one is struggling.</p></div>
+<div class="ap-card"><h3>2.4 Feasibility</h3><p><strong>Question:</strong> could the project be paid for?</p><p><strong>Measure:</strong> the deal calculator compares what a project costs with what its rents, loans and tax credits can cover. 9% tax credits are scarce and scored by CHFA; 4% credits come with bond financing and give less money per home.</p><p><strong>Trap:</strong> the calculator is a screen, not lender underwriting or CHFA review.</p></div>
+<div class="ap-card"><h3>2.5 Policy</h3><p><strong>Question:</strong> which programs and rules apply here?</p><p><strong>Measure:</strong> state funding conditions such as Proposition 123, state land-use laws, federal program changes, and local tools like fee waivers and land donation.</p><p><strong>Trap:</strong> an enacted law, a draft rule and a pending bill are different things. Check the date and status.</p></div>
+</div>
+<p>Need comes first because a strategy should start with who is struggling. Demand and feasibility come later because they test whether a particular answer is practical.</p>
 </section>
-<section id="terms-used-in-this-paper" aria-labelledby="terms-used-in-this-paper-h">
-<h2 id="terms-used-in-this-paper-h"><span class="num">03</span>Terms used in this paper</h2>
-<div class="ap-scroll" role="region" tabindex="0" aria-label="Terms used in this paper"><table>
-<thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody>
-<tr><th scope="row"><strong>ACS</strong></th><td>American Community Survey. A continuous Census Bureau survey; the site uses five-year estimates (currently 2020–2024), which pool five years of responses to produce reliable figures for small places.</td></tr>
-<tr><th scope="row"><strong>AMI</strong></th><td>Area Median Income, published by HUD for each county. Mesa County's four-person AMI for 2026 is $100,600 (<a href="https://www.huduser.gov/portal/datasets/il.html" target="_blank" rel="noopener">HUD FY2026 income limits</a>).</td></tr>
-<tr><th scope="row"><strong>CHAS</strong></th><td>HUD's cross-tabulation of ACS data by income, tenure and housing problems. Current vintage: 2018–2022.</td></tr>
-<tr><th scope="row"><strong>Cost burden</strong></th><td>Housing costs above 30% of gross income. <strong>Severe</strong> cost burden: above 50%.</td></tr>
-<tr><th scope="row"><strong>Tenure</strong></th><td>Whether a household owns or rents its home.</td></tr>
-<tr><th scope="row"><strong>PMA</strong></th><td>Primary market area. The area expected to supply most residents of a proposed development.</td></tr>
-<tr><th scope="row"><strong>Capture rate</strong></th><td>The share of eligible households in the PMA a project must attract to fill.</td></tr>
-<tr><th scope="row"><strong>LIHTC</strong></th><td>Low-Income Housing Tax Credit. The main federal subsidy for affordable rental construction.</td></tr>
-<tr><th scope="row"><strong>QCT / DDA</strong></th><td>Qualified Census Tract / Difficult Development Area. HUD designations that let a tax-credit project claim up to 30% more eligible cost.</td></tr>
-<tr><th scope="row"><strong>Percentile score</strong></th><td>A position among comparable places (0–100), not a measure of absolute severity. A score of 84 means the place ranks above 84% of places of its type on that measure.</td></tr>
-<tr><th scope="row"><strong>Screening</strong></th><td>An estimate used to decide where to look more closely. It is not a finding for approval or financing.</td></tr>
+<section id="a-worked-example-canon-city-fremont-county" aria-labelledby="a-worked-example-canon-city-fremont-county-h">
+<h2 id="a-worked-example-canon-city-fremont-county-h"><span class="num">03</span>A worked example: Cañon City, Fremont County</h2>
+<p class="ap-lead">In Cañon City, burdened owners are as many as burdened renters, and the rental shortage is only at the very lowest incomes. Above that, the homes exist but many are rented by people earning more. That points to three different tools, not one.</p>
+<p>Cañon City has about 17,100 people in 7,274 households: 5,069 own and 2,205 rent. Median household income is $64,787 and median gross rent is $997 a month. The median home value is $316,100, about 4.9 times income. Source: Census ACS 2020&ndash;2024 five-year estimates. See the <a href="places-hub.html#/place/0811810">Cañon City place page</a> for today&rsquo;s figures.</p>
+
+<h3>3.1 Need: who is cost-burdened</h3>
+<div class="ap-scroll" role="region" tabindex="0" aria-label="Cañon City cost burden by tenure"><table data-no-sort>
+<thead><tr><th scope="col"></th><th scope="col">Renters</th><th scope="col">Owners</th></tr></thead>
+<tbody>
+<tr><th scope="row">Households</th><td>2,215</td><td>4,960</td></tr>
+<tr><th scope="row">Cost-burdened (over 30%)</th><td>1,082 (49%)</td><td>1,122 (23%)</td></tr>
+<tr><th scope="row">Severely burdened (over 50%)</th><td>458 (21%)</td><td>339 (7%)</td></tr>
 </tbody></table></div>
-</section>
-<section id="a-worked-example-fruita-mesa-county" aria-labelledby="a-worked-example-fruita-mesa-county-h">
-<h2 id="a-worked-example-fruita-mesa-county-h"><span class="num">04</span>A worked example: Fruita, Mesa County</h2>
-<p>Fruita is a city of about 13,700 people in the Grand Valley, west of Grand Junction. It makes a useful example because the data for it is nearly complete, and because it shows several of the traps described above.</p>
-<p>Each figure below names its source and year, and links to the page on this site that shows it today.</p>
-<h3>4.1 Who lives there</h3>
-<p><strong>Households.</strong> Fruita has 5,273 households. 4,212 own their homes and 1,061 rent, so renters are about 20 percent of households.</p>
-<p><strong>Income and housing costs.</strong></p>
-<ul><li>Median household income: $87,184.</li><li>Median gross rent: $1,472 a month.</li><li>Typical home value: $476,267 (Zillow's home value index for October 2026), about 5.5 times the median household income.</li></ul>
-<p class="ap-source">Source: <a href="https://data.census.gov/" target="_blank" rel="noopener">Census Bureau ACS 2020–2024 five-year estimates</a>; <a href="https://www.zillow.com/research/data/" target="_blank" rel="noopener">Zillow Home Value Index</a>, October 2026 (home value updated 27 November 2026).</p>
-<h3>4.2 Need: who is cost-burdened</h3>
-<p>HUD's CHAS 2018–2022 counts for the city of Fruita give the following. HUD's household totals are for 2018–2022, so they differ a little from the ACS 2020–2024 totals above.</p>
-<div class="ap-scroll" role="region" tabindex="0" aria-label="Fruita cost burden by tenure"><table data-no-sort>
-<thead><tr><th scope="col"></th><th scope="col">Renters</th><th scope="col">Owners</th></tr></thead><tbody>
-<tr><th scope="row">Households</th><td>1,095</td><td>3,925</td></tr>
-<tr><th scope="row">Cost-burdened (&gt;30%)</th><td>450 (41%)</td><td>980 (25%)</td></tr>
-<tr><th scope="row">Severely cost-burdened (&gt;50%)</th><td>290 (26%)</td><td>295 (8%)</td></tr>
+<p class="ap-source">Source: HUD CHAS 2018&ndash;2022, HUD&rsquo;s own figures for the city. HUD&rsquo;s totals are for 2018&ndash;2022, so they differ a little from the ACS totals above.</p>
+<ul>
+<li><strong>Owners matter as much as renters.</strong> 1,122 owners and 1,082 renters are burdened. A plan built only on new rentals would miss half of them. Home repair, property tax relief for fixed incomes, and keeping modest homes affordable belong in the plan.</li>
+<li><strong>The pressure is deepest at the bottom.</strong> Of 830 renter households at or under 30% of AMI, 574 are burdened and 415 pay more than half their income. Of 385 owners in that group, 254 pay more than half.</li>
+</ul>
+<p><strong>Two sources, two answers.</strong> The place page shows a renter burden rate of 38.0% from a different census table (gross rent as a share of income, 2020&ndash;2024). CHAS gives 48.9% for 2018&ndash;2022. Neither is wrong. A staff report should give one figure, name its source and years, and explain the other if both appear.</p>
+
+<h3>3.2 Affordability: the gap by income level</h3>
+<p>Fremont County&rsquo;s 2026 four-person income limit base (100% AMI) is $97,400. At 30% of income, that gives these affordable rents:</p>
+<div class="ap-scroll" role="region" tabindex="0" aria-label="Cañon City rental affordability gap by income level"><table data-no-sort>
+<thead><tr><th scope="col">Income level</th><th scope="col">Affordable rent</th><th scope="col">Renter households at or below</th><th scope="col">Rental homes priced at or below</th><th scope="col">Shortfall</th></tr></thead>
+<tbody>
+<tr><th scope="row">&le;30% AMI</th><td>$730</td><td>917</td><td>691</td><td>226</td></tr>
+<tr><th scope="row">&le;50% AMI</th><td>$1,218</td><td>1,219</td><td>1,476</td><td>none</td></tr>
+<tr><th scope="row">&le;60% AMI</th><td>$1,461</td><td>1,317</td><td>1,709</td><td>none</td></tr>
+<tr><th scope="row">&le;80% AMI</th><td>$1,948</td><td>1,522</td><td>1,935</td><td>none</td></tr>
 </tbody></table></div>
-<p class="ap-source">Source: <a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noopener">HUD CHAS 2018–2022</a>, HUD's own figures for the city of Fruita.</p>
-<p>Two things stand out.</p>
-<p><strong>The burden is heavily concentrated at the lowest incomes.</strong> All of the roughly 235 renter households at or below 30 percent of AMI are cost-burdened, and 89 percent are severely burdened. All 225 owner households in that income group are burdened too. At 51–80 percent of AMI the renter burden rate falls to 26 percent.</p>
-<p><strong>There are more than twice as many burdened owners as burdened renters.</strong> About 300 of the 595 owner households between 51 and 80 percent of AMI are cost-burdened. A strategy built only around new rental units would miss most of the burdened households in the city. Owner-focused tools such as repair and rehabilitation assistance, property tax deferral or relief for fixed-income households, and preserving existing modest homes deserve equal attention.</p>
-<p><strong>Two sources, two answers.</strong> The site also reports a renter cost-burden rate of 43.6 percent, which comes from a different ACS table (gross rent as a percentage of income) and a later period (2020–2024). CHAS gives 41.1 percent for 2018–2022.</p>
-<p>Neither figure is wrong. They measure the same idea with different tables, periods and treatments of households with no reported income. A staff report should give one figure, name its source and period, and if both appear, explain why they differ. Quoting the higher figure in one paragraph and the lower in another invites challenge.</p>
-<h3>4.3 Affordability: the gap by income level</h3>
-<p>Mesa County's 2026 AMI for a four-person household is $100,600. At 30 percent of income, the affordable monthly rents are:</p>
-<div class="ap-scroll" role="region" tabindex="0" aria-label="Fruita rental affordability gap by income level"><table data-no-sort>
-<thead><tr><th scope="col">Income level</th><th scope="col">Affordable rent</th><th scope="col">Renter households at or below</th><th scope="col">Rental units priced at or below</th><th scope="col">Shortfall</th></tr></thead><tbody>
-<tr><th scope="row">≤30% AMI</th><td>$754</td><td>295</td><td>192</td><td>103</td></tr>
-<tr><th scope="row">≤50% AMI</th><td>$1,258</td><td>590</td><td>358</td><td>232</td></tr>
-<tr><th scope="row">≤60% AMI</th><td>$1,509</td><td>637</td><td>433</td><td>204</td></tr>
-<tr><th scope="row">≤80% AMI</th><td>$2,012</td><td>738</td><td>701</td><td>37</td></tr>
-</tbody></table></div>
-<p class="ap-source">Source: <a href="https://data.census.gov/" target="_blank" rel="noopener">ACS 2020–2024</a> (renter households by income; gross rent), <a href="https://www.huduser.gov/portal/datasets/il.html" target="_blank" rel="noopener">HUD FY2026 income limits</a>.</p>
-<p><strong>How to read this table.</strong> The rows are cumulative. The ≤50% row includes everyone in the ≤30% row. So the right reading is not "232 units are needed at 50 percent of AMI." It is: "counting all renters at or below 50 percent of AMI, there are 232 more such households than there are units they could afford."</p>
-<p><strong>What the table shows.</strong> The shortfall is largest at 50 percent of AMI and nearly disappears by 80 percent. Fruita's rental problem is therefore mostly a problem of very low and extremely low incomes. Tax-credit rents set at 60 percent of AMI ($1,509 for this household size, before utilities) would not reach the deepest need without additional subsidy, such as project-based vouchers or income averaging.</p>
-<p><strong>What the table does not show.</strong> Whether the 701 units priced at or below 80 percent of AMI are actually occupied by households in that income range.</p>
-<p><strong>County context.</strong> Mesa County as a whole has 5,873 renter households at or below 30 percent of AMI and 2,766 units priced for them, a shortfall of about 3,100. At 60 percent of AMI, units priced within reach slightly outnumber the households. Fruita's pattern is the county's pattern at a smaller scale.</p>
-<h3>4.4 Supply already in place</h3>
-<p>CHFA's tax-credit property records list two projects in Fruita:</p>
-<ul><li><strong>Grand Mesa:</strong> 24 units, 23 of them income-restricted. Credits awarded in 2005.</li><li><strong>The Fruita Mews:</strong> 50 units, 43 income-restricted. Credits awarded in 2022.</li></ul>
-<p>Mesa County as a whole has 17 tax-credit properties with about 1,130 income-restricted units.</p>
-<p class="ap-source">Source: <a href="https://www.chfainfo.com/rental-housing/housing-credit" target="_blank" rel="noopener">CHFA tax-credit property records</a>, retrieved 27 September 2026.</p>
-<h3>4.5 How Fruita compares</h3>
-<p>The site ranks all 546 Colorado geographies on a composite of need and opportunity:</p>
-<ul><li><strong>Overall:</strong> Fruita ranks 73rd.</li><li><strong>Community need score:</strong> 84.5. This combines the affordability gap, cost burden, affordability intensity, projected growth pressure and overcrowding.</li><li><strong>Opportunity score:</strong> 56.1. This combines economic mobility, walkability, access to amenities and QCT/DDA status.</li></ul>
-<p>These are <strong>percentile</strong> scores. They say Fruita's need is higher than about 84 percent of comparable places. They do not say that 84 percent of anything is unmet. A community ranked 300th may still have hundreds of severely burdened households.</p>
-<p class="ap-source">Source: <a href="data/hna/ranking-index.json" target="_blank" rel="noopener">this site's ranking index</a> (built from ACS, CHAS, DOLA, LODES and other public data).</p>
-<p>The ranking is useful for choosing between places, as a state agency or regional funder must. It is much less useful for deciding what a single community should do.</p>
-<h3>4.6 Policy context</h3>
-<p><strong>Proposition 123.</strong> Fruita, Mesa County and Grand Junction all filed Proposition 123 commitments in 2023. That makes them eligible for the state's dedicated affordable-housing funds, subject to meeting their growth commitments (<a href="https://cdola.colorado.gov/commitment-filings" target="_blank" rel="noopener">DOLA commitment filings</a>).</p>
-<p><strong>Transit zones (<a href="https://leg.colorado.gov/bills/hb26-1065" target="_blank" rel="noopener">HB26-1065</a>).</strong> About 94 percent of the city's area lies within two miles of one of 18 confirmed Grand Valley Transit stops (<a href="data/amenities/transit_stops_statewide_co.geojson" target="_blank" rel="noopener">this site's statewide stop file</a>, checked 17 October 2026). About 41 percent lies within half a mile, measured in a straight line. That looks favorable under Colorado's 2026 transit-zone law, but it is a <strong>screen only</strong>. The state's official zone map is due from the Office of Economic Development and International Trade by 30 October 2026 and had not been published on the date of this paper. Until it is, no site is eligible for the law's benefits, whatever its distance from a stop. Straight-line distance can also overstate access compared with the walking distance CHFA uses. <em>[Update, 29 November 2026: OEDIT published the zone map on 3 November 2026 (<a href="https://experience.arcgis.com/experience/e6147b1935764243814c801b14d6d411" target="_blank" rel="noopener">OEDIT zone map</a>, checked 3 November 2026); this site's transit check now reads it. The sentences above are as of the paper's date.]</em></p>
-<h3>4.7 What a planner could reasonably conclude</h3>
-<p>From this evidence, a Fruita planner could defensibly tell a council:</p>
-<ol><li>Housing cost pressure is concentrated among households below half of area median income, both renters and owners.</li><li>The rental shortfall at those incomes is in the low hundreds of households: about 230 at or below 50 percent of AMI. It is not in the thousands.</li><li>More cost-burdened owners than renters live in the city, so owner-stabilization tools belong in the strategy alongside rental production.</li><li>A conventional 60-percent-AMI tax-credit project would serve a real but narrower slice of need, unless it is paired with deeper rental subsidy.</li><li>Transit-zone eligibility cannot be claimed until the state map is published.</li></ol>
-<p>The planner could <strong>not</strong> conclude from this evidence alone:</p>
-<ul><li>how many units a specific site can support, which needs a site-specific market study;</li><li>that a project would win a 9 percent award, which depends on the QAP competition in a given round;</li><li>that the burden figures describe conditions today. CHAS reflects 2018–2022, before the steepest recent rent increases in many Colorado markets.</li></ul>
-</section>
-<section id="reading-the-site-s-charts" aria-labelledby="reading-the-site-s-charts-h">
-<h2 id="reading-the-site-s-charts-h"><span class="num">05</span>Reading the site's charts</h2>
-<p>The housing needs assessment pages use a small number of chart types. Each answers a specific question.</p>
-<ul><li><strong>Stacked bars of cost burden by income group.</strong> Each bar is an income range: ≤30%, 31–50%, 51–80%, 81–100% of AMI, and above. The segments split the bar into not burdened, burdened and severely burdened. Compare the <em>heights</em> of the burdened segments to see where most burdened households are. Compare the <em>proportions</em> to see where burden is most intense. These can point to different income groups.</li><li><strong>Affordability gap bars.</strong> These show the cumulative shortfall at each AMI level. Because the levels are cumulative, the bars should not be added together.</li><li><strong>Tenure and housing-type doughnuts.</strong> Share of owners and renters, and share of single-family, attached and multifamily homes. They are useful for seeing whether a community's stock can house a range of household types at all.</li><li><strong>Population projection lines.</strong> State Demography Office projections, with the historical trend for comparison. The scenario builder lets users change the forecast's births, deaths and migration, each as a percentage of it. Its presets halve migration or raise it by half; they are scenarios, not forecasts, and the page labels them that way.</li><li><strong>Age pyramid.</strong> Population by age and sex, from the State Demography Office's 2024 estimates. It is useful for anticipating demand for senior housing or for starter homes.</li><li><strong>Market-area radar chart.</strong> On the market analysis page, it shows a site's scores on five dimensions: demand, capture risk, rent pressure, land supply and workforce. A lopsided shape matters more than the total. A site strong on demand but weak on capture risk is a different proposition from one that is middling everywhere.</li><li><strong>Maps.</strong> These show the market area around a site, existing tax-credit properties, and statewide screening results. Map boundaries are drawn from Census geography and do not always match municipal limits as they stand today.</li></ul>
-<p>Every chart names its source and data year. When part of a chart has no data, the site shows the gap and says why. It does not draw a zero.</p>
+<p class="ap-source">Source: ACS 2020&ndash;2024 (renter households by income; gross rent), HUD FY2026 income limits. Fremont County is a HERA-protected county, so its program limits sit above its median family income of $87,700.</p>
+<p><strong>How to read it.</strong> Rows are cumulative: the &le;50% row includes everyone in the &le;30% row. The shortage is only at the very bottom: 226 more renter households at or under 30% of AMI than homes they can afford. From 50% up, there are more homes priced within reach than households.</p>
+<p><strong>Why burden is still high above 30%.</strong> 403 of 645 renters earning 31&ndash;50% of AMI are burdened (CHAS), even though enough homes are priced for them. The cheaper homes exist, but many are rented by households earning more. That is a <em>mismatch</em>, not a <em>shortage</em>, and it calls for income-restricting existing homes or rental aid rather than building.</p>
+<p>The renter household counts here (ACS) and in 3.1 (CHAS) come from different surveys and years, so they do not match exactly.</p>
+
+<h3>3.3 Homes already in place</h3>
+<p>CHFA lists 13 tax-credit properties in Cañon City, with 395 income-restricted homes. All 13 of Fremont County&rsquo;s tax-credit properties are in the city. The newest, Journey Home (30 homes), received credits in 2016; most date from the 1990s and early 2000s, so preserving them as their affordability terms run out is part of the picture. Source: CHFA tax-credit property records, fetched 2 December 2026.</p>
+
+<h3>3.4 How Cañon City compares</h3>
+<p>The site ranks all 546 places on need and opportunity. Cañon City ranks 316th, with a community need score of 32.8 and an opportunity score of 51.6. These are percentiles among similar places, not amounts of need: a town ranked 316th can still have hundreds of severely burdened households, as Cañon City does. Rankings help a state agency choose between places; they say little about what one town should do. Source: <a href="data/hna/ranking-index.json">this site&rsquo;s ranking index</a>, built 4 December 2026.</p>
+
+<h3>3.5 Policy context</h3>
+<p><strong>Proposition 123.</strong> Cañon City filed its Proposition 123 commitment in 2023, which makes it eligible for the state&rsquo;s affordable-housing funds if it meets its commitment. Fremont County does not appear in the state&rsquo;s filing list. Source: DOLA commitment filings.</p>
+<p><strong>Transit zones.</strong> OEDIT&rsquo;s official zone map, published 3 November 2026, lists the Bustang stop in Cañon City as a qualifying facility, and zones reach two miles around such stops. Whether a given site is inside is decided by that map; the site&rsquo;s transit check reads it for any address. (A straight-line screen from <a href="data/amenities/transit_stops_statewide_co.geojson">this site&rsquo;s stop file</a> puts about 45% of the city within two miles of a confirmed stop.)</p>
+
+<h3>3.6 What a planner could reasonably conclude</h3>
+<div class="ap-two">
+<div><p><strong>Can say</strong></p><ul>
+<li>Housing pressure is heaviest below 30% of AMI, for renters and owners alike.</li>
+<li>New rentals are short by about 230 homes, at the lowest incomes only.</li>
+<li>Above that, the problem is who rents the homes, not how many exist.</li>
+<li>Burdened owners are as many as burdened renters, so owner tools belong in the plan.</li>
+<li>Existing tax-credit homes are old enough that preserving them matters.</li>
+</ul></div>
+<div><p><strong>Cannot say from this alone</strong></p><ul>
+<li>How many homes a specific site can support: that takes a market study.</li>
+<li>Whether a project would win a 9% award: that depends on the round.</li>
+<li>Conditions today: CHAS covers 2018&ndash;2022, before recent rent increases.</li>
+</ul></div>
+</div>
 </section>
 <section id="what-the-evidence-can-and-cannot-establish" aria-labelledby="what-the-evidence-can-and-cannot-establish-h">
-<h2 id="what-the-evidence-can-and-cannot-establish-h"><span class="num">06</span>What the evidence can and cannot establish</h2>
-<p><strong>It can establish:</strong></p>
-<ul><li>the approximate number and income profile of cost-burdened households, by tenure;</li><li>how local rents and home values compare with what local incomes can support;</li><li>where a community stands relative to comparable Colorado places;</li><li>the existing stock of income-restricted housing;</li><li>which state and federal programs a jurisdiction is currently eligible for.</li></ul>
-<p><strong>It cannot establish:</strong></p>
-<ul><li><strong>Current conditions.</strong> The most important sources lag. CHAS covers 2018–2022, and the ACS five-year estimates cover 2020–2024. In markets where rents rose sharply after 2021, current burden is likely higher than reported.</li><li><strong>Precision in small places.</strong> ACS figures for towns of a few thousand people carry wide margins of error. A change of a few percentage points between years may be noise. Treat small-place figures as ranges.</li><li><strong>Place-level totals that add up.</strong> Some place figures are apportioned from census tracts that cross municipal boundaries. The site keeps each place's estimate as accurate as it can, which means place figures should not be summed to produce a county or regional total. Use the county figure instead.</li><li><strong>Absolute severity from a ranking.</strong> Percentile scores compare places; they do not measure need.</li><li><strong>Project feasibility.</strong> The deal calculator is a screen. It leaves out several items a lender or CHFA would examine, and says so.</li><li><strong>Future growth.</strong> Projections depend on assumptions about migration and household formation that the user can change. They are scenarios, not predictions.</li><li><strong>Legal eligibility where the state has not yet acted.</strong> The transit-zone law is one example.</li></ul>
-<p><strong>How the site handles missing data.</strong> When a value cannot be measured, the site reports it as unavailable and gives the reason. It does not show zero. The distinction matters: a town with no tax-credit projects has a measured zero, while a town whose rent data was suppressed for sample size has an unknown. Showing both as "0" would mislead. The technical working paper describes how this rule is enforced.</p>
-</section>
-<section id="current-policy-as-of-17-october-2026" aria-labelledby="current-policy-as-of-17-october-2026-h">
-<h2 id="current-policy-as-of-17-october-2026-h"><span class="num">07</span>Current policy</h2>
-<p class="ap-checked">Last checked 17 October 2026.</p>
-<p>This table records what the COHO site reported when last checked. Status can change. Check the cited source before relying on any row.</p>
-<div class="ap-scroll" role="region" tabindex="0" aria-label="Current policy status"><table>
-<thead><tr><th scope="col">Measure</th><th scope="col">Level</th><th scope="col">Status</th><th scope="col">What it does (brief)</th></tr></thead><tbody>
-<tr><th scope="row"><strong><a href="https://cdola.colorado.gov/prop123" target="_blank" rel="noopener">Proposition 123</a></strong></th><td>State (voter-approved 2022)</td><td>In effect</td><td>Dedicates state revenue (an amount equal to one-tenth of one percent of taxable income, which would otherwise be refunded under TABOR) to affordable housing. Local governments become eligible by filing commitments to increase affordable housing.</td></tr>
-<tr><th scope="row"><strong><a href="https://leg.colorado.gov/bills/hb26-1313" target="_blank" rel="noopener">HB26-1313</a></strong></th><td>State</td><td>Enacted; effective 26 May 2026 (on signing)</td><td>Changes the Proposition 123 local commitment requirement for the cycle beginning 1 January 2027.</td></tr>
-<tr><th scope="row"><strong><a href="https://leg.colorado.gov/bills/hb24-1313" target="_blank" rel="noopener">HB24-1313</a></strong> (transit-oriented communities)</th><td>State</td><td>Enacted (2024)</td><td>Sets housing-capacity goals near qualifying transit for certain jurisdictions.</td></tr>
-<tr><th scope="row"><strong><a href="https://leg.colorado.gov/bills/hb26-1065" target="_blank" rel="noopener">HB26-1065</a></strong> (transit and housing investment zones)</th><td>State</td><td>Enacted; effective 27 May 2026</td><td>Creates incentives in zones within two miles of qualifying transit. <strong>No zone is designated yet.</strong> The state map is due 30 October 2026. The matching CHFA QAP provision is still a draft. <em>[Update, 29 November 2026: OEDIT published the map on 3 November 2026; CHFA's 2027&ndash;28 QAP was approved by the Governor on 23 October 2026.]</em></td></tr>
-<tr><th scope="row"><strong>Affordable Housing Credit Improvement Act (AHCIA)</strong></th><td>Federal</td><td><strong>Partly enacted, partly pending</strong></td><td>Two of its central provisions, a 12 percent increase in 9 percent credit allocations and a lower bond-financing threshold for 4 percent projects, were enacted in the July 2025 federal budget reconciliation law (<a href="https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm" target="_blank" rel="noopener">Public Law 119-21 §70422</a>). The rest remains in pending bills (H.R. 2725 / S. 1515).</td></tr>
-<tr><th scope="row"><strong>21st Century ROAD to Housing Act (<a href="https://www.congress.gov/bill/119th-congress/house-bill/6644" target="_blank" rel="noopener">H.R. 6644</a>)</strong></th><td>Federal</td><td>Enacted 11 July 2026</td><td>Housing supply and HUD program reforms. It does <strong>not</strong> include the tax-credit expansions described in earlier versions.</td></tr>
-<tr><th scope="row"><strong><a href="https://www.chfainfo.com/rental-housing/housing-credit/qualified-allocation-plan" target="_blank" rel="noopener">CHFA 2027–28 QAP</a></strong></th><td>State agency</td><td>Draft</td><td>Sets scoring for competitive 9 percent credits. It is not final until adopted.</td></tr>
+<h2 id="what-the-evidence-can-and-cannot-establish-h"><span class="num">04</span>What the evidence can and cannot establish</h2>
+<div class="ap-scroll" role="region" tabindex="0" aria-label="What the evidence can and cannot show"><table data-no-sort>
+<thead><tr><th scope="col">It can show</th><th scope="col">It cannot show</th></tr></thead>
+<tbody>
+<tr><td>Roughly how many households are burdened, by income and by renter or owner</td><td><strong>Today&rsquo;s conditions.</strong> CHAS covers 2018&ndash;2022 and ACS 2020&ndash;2024. Where rents rose after 2021, burden is likely higher now.</td></tr>
+<tr><td>How local rents and home values compare with what incomes support</td><td><strong>Precision in small places.</strong> Figures for towns of a few thousand carry wide margins. Treat them as ranges.</td></tr>
+<tr><td>Where a place stands among similar Colorado places</td><td><strong>Totals that add up.</strong> Some town figures are estimated from tracts that cross town lines, so do not sum towns into a county. Use the county figure.</td></tr>
+<tr><td>The income-restricted homes already in place</td><td><strong>Severity from a ranking.</strong> Percentiles compare places; they do not measure need.</td></tr>
+<tr><td>Which state and federal programs a place can use now</td><td><strong>Feasibility, growth, or legal eligibility</strong> where a lender, the future or the state has not yet decided.</td></tr>
 </tbody></table></div>
-<p><strong>Historical context</strong> (for example, the 2023 federal Community Reinvestment Act rule, which was enjoined before it took effect) belongs in background sections. It should not be presented as current policy.</p>
+<p><strong>Missing is not zero.</strong> When a value can&rsquo;t be measured, the site says so and why. A town with no tax-credit projects has a measured zero; a town whose rent data was withheld for small sample size has an unknown. Showing both as &ldquo;0&rdquo; would mislead.</p>
+</section>
+<section id="reading-the-site-s-charts" aria-labelledby="reading-the-site-s-charts-h">
+<h2 id="reading-the-site-s-charts-h"><span class="num">05</span>Reading the site&rsquo;s charts</h2>
+<ul>
+<li><strong>Burden bars by income:</strong> bar height shows where most burdened households are; the burdened share shows where it is most intense. These can point to different groups.</li>
+<li><strong>Gap bars:</strong> cumulative, so never add them together.</li>
+<li><strong>Population lines:</strong> State Demography Office projections. The scenario presets are scenarios, not forecasts.</li>
+<li><strong>Market-area radar:</strong> a lopsided shape matters more than the total.</li>
+<li><strong>Maps:</strong> boundaries come from census geography and may not match town limits today.</li>
+</ul>
+<p>Every chart names its source and year, and shows a gap in the data as a gap, never as zero.</p>
+</section>
+<section id="current-policy" aria-labelledby="current-policy-h">
+<h2 id="current-policy-h"><span class="num">06</span>Current policy</h2>
+<p>Laws and program rules change faster than a paper. For current status, use the <a href="policy-hub.html#/news">policy watch on the News page</a> and the site&rsquo;s dated policy briefs, which say whether each measure is enacted, pending or proposed and when that was last checked. As of this revision: CHFA&rsquo;s 2027&ndash;28 Qualified Allocation Plan was approved by the Governor on 23 October 2026, and OEDIT published the transit zone map on 3 November 2026. HB26-1313, effective 26 May 2026, changes Proposition 123 commitment rules for the cycle starting 1 January 2027, so check current state guidance before setting a target.</p>
 </section>
 <section id="using-the-work-in-practice" aria-labelledby="using-the-work-in-practice-h">
-<h2 id="using-the-work-in-practice-h"><span class="num">08</span>Using the work in practice</h2>
-<p><strong>For a housing needs assessment.</strong> Treat the site as the first draft of the data chapter. It already gives the standard tables: households by tenure and income, cost burden by income, affordability gap, housing stock, projections. Download them with their sources. Then add what the data cannot show: local rent surveys, employer interviews, recent development activity, and the experience of residents and service providers. Cite the vintage of each figure.</p>
-<p><strong>For a Proposition 123 decision.</strong> Use the gap table (Section 4.3) to judge whether a commitment level is achievable and which income levels new units should serve. The commitment requirements are changing for the 2027 cycle (HB26-1313), so check current state guidance before setting a target.</p>
-<p><strong>For a comprehensive plan housing element.</strong> The five questions make a useful outline:</p>
-<ul><li>who needs housing;</li><li>what the market will support;</li><li>the gap between incomes and prices;</li><li>what can be financed;</li><li>which tools the community controls.</li></ul>
-<p>The Fruita example shows why tenure matters. A plan that measures need only among renters will miss a large share of burdened households.</p>
-<p><strong>For development review and staff reports.</strong> When a developer's market study makes claims about demand or capture rate, compare them with the site's market analysis for the same area. Large differences are not necessarily errors, since the developer's study may use newer or more local data, but they are worth asking about.</p>
-<p><strong>For public meetings.</strong> The site's charts are designed to be shown. When presenting, say what each chart measures, what year it describes, and what it cannot tell the audience. "This shows how many renter households earn less than the income needed for the rents in town, as of the 2020–2024 survey" is more persuasive, and harder to dispute, than a number with no context.</p>
-<p><strong>What to verify locally before relying on any figure:</strong></p>
-<ul><li>current rents from local property managers;</li><li>recent building permits and projects under construction;</li><li>whether municipal boundaries have changed since the Census geography was drawn;</li><li>the current status of any law or program named.</li></ul>
-</section>
-<section id="how-the-site-is-built-and-run" aria-labelledby="how-the-site-is-built-and-run-h">
-<h2 id="how-the-site-is-built-and-run-h"><span class="num">09</span>How the site is built and run</h2>
-<p>The public site is a set of static web pages at cohoanalytics.com. Its data comes from the public sources listed at the end of this paper. Most of it is refreshed by scheduled scripts; a few sources that block automated downloads, such as HUD's CHAS tables, are updated by hand.</p>
-<p>Visits are counted with Cloudflare Web Analytics. It sets no cookies, does not fingerprint a browser and does not track visitors across sites; it records only anonymous page views, the referring site, and coarse browser, device and country information. The <a href="privacy-policy.html">privacy policy</a> gives the details.</p>
-</section>
-<section id="relationship-to-the-technical-working-paper" aria-labelledby="relationship-to-the-technical-working-paper-h">
-<h2 id="relationship-to-the-technical-working-paper-h"><span class="num">10</span>Relationship to the technical working paper</h2>
-<p>The COHO working paper, <a href="working-paper.html"><em>Instrumenting Housing Need</em></a>, and the <a href="methods.html">computational methods page</a> are written for developers, researchers and reviewers of the software. They document how each figure is computed, the weights in each score, the tests that check the calculations, and the known weaknesses in the methods. A planner who needs to defend a figure in a public hearing can find its full derivation there.</p>
-<p>This paper describes the same system from the other side: what it is for and how to use it. Where the two differ in emphasis, the technical paper governs questions of method.</p>
+<h2 id="using-the-work-in-practice-h"><span class="num">07</span>Using the work in practice</h2>
+<div class="ap-cards ap-cards--small">
+<div class="ap-card"><h3>Housing needs assessment</h3><p>Use the site as the first draft of the data chapter. Add local rent surveys, employer interviews and residents&rsquo; experience. Cite the years of each figure.</p></div>
+<div class="ap-card"><h3>Proposition 123 decision</h3><p>Use the gap table to judge whether a commitment level is achievable and which incomes new homes should serve.</p></div>
+<div class="ap-card"><h3>Comprehensive plan</h3><p>The five questions make a ready outline. Count owners as well as renters.</p></div>
+<div class="ap-card"><h3>Staff reports</h3><p>Compare a developer&rsquo;s market study with the site&rsquo;s market analysis. Differences aren&rsquo;t errors, but they are worth asking about.</p></div>
+<div class="ap-card"><h3>Public meetings</h3><p>Say what each chart measures, what year it describes, and what it can&rsquo;t tell the room.</p></div>
+</div>
+<p><strong>Check locally before relying on any figure:</strong> current rents from property managers, recent permits and projects under way, boundary changes since the census, and the current status of any law named.</p>
 </section>
 <section id="sources" aria-labelledby="sources-h">
 <h2 id="sources-h">Sources</h2>
-<p>Paper written October 2026. Each figure names its source and year; today&rsquo;s figures are one tap away on the page linked beside it. Figures last checked 17 October 2026. One exception: Fruita&rsquo;s typical home value in section 4.1 was updated on 27 November 2026 to Zillow&rsquo;s October 2026 index; no other figure was rechecked then. Dated update notes in sections 4 and 7 (29 November 2026) record that the state transit-zone map was published on 3 November 2026; nothing else in those sections was rechecked.</p>
-<ul><li>U.S. Department of Housing and Urban Development, Comprehensive Housing Affordability Strategy (CHAS) data, 2018–2022. <a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noopener">huduser.gov/portal/datasets/cp.html</a></li><li>U.S. Census Bureau, American Community Survey 5-year estimates, 2020–2024: tables DP02, DP04 and B25118, and gross rent as a percentage of household income. <a href="https://data.census.gov/" target="_blank" rel="noopener">data.census.gov</a></li><li>U.S. Department of Housing and Urban Development, FY2026 Income Limits. <a href="https://www.huduser.gov/portal/datasets/il.html" target="_blank" rel="noopener">huduser.gov/portal/datasets/il.html</a></li><li>Colorado Housing and Finance Authority, LIHTC property inventory (retrieved 27 September 2026) and the 2027–28 Qualified Allocation Plan (draft when this paper was written; adopted 23 October 2026). <a href="https://www.chfainfo.com/rental-housing/housing-credit/qualified-allocation-plan" target="_blank" rel="noopener">chfainfo.com</a></li><li>Colorado Department of Local Affairs, State Demography Office, 2024 population estimates and projections; Proposition 123 commitment filings. <a href="https://cdola.colorado.gov/commitment-filings" target="_blank" rel="noopener">cdola.colorado.gov</a></li><li>Colorado Office of Economic Development and International Trade, Transit and Housing Investment Zone map status (checked 11 October 2026; not yet published, due 30 October 2026). <a href="https://oedit.colorado.gov/" target="_blank" rel="noopener">oedit.colorado.gov</a></li><li>Zillow Home Value Index, October 2026. <a href="https://www.zillow.com/research/data/" target="_blank" rel="noopener">zillow.com/research/data</a></li><li>Colorado General Assembly, bill records for <a href="https://leg.colorado.gov/bills/hb24-1313" target="_blank" rel="noopener">HB24-1313</a>, <a href="https://leg.colorado.gov/bills/hb26-1065" target="_blank" rel="noopener">HB26-1065</a> and <a href="https://leg.colorado.gov/bills/hb26-1313" target="_blank" rel="noopener">HB26-1313</a>.</li><li>Congress.gov, <a href="https://www.congress.gov/bill/119th-congress/house-bill/6644" target="_blank" rel="noopener">H.R. 6644</a>; <a href="https://www.congress.gov/bill/119th-congress/house-bill/2725/text" target="_blank" rel="noopener">H.R. 2725</a> and <a href="https://www.congress.gov/bill/119th-congress/senate-bill/1515/all-info" target="_blank" rel="noopener">S. 1515</a> (119th Congress). GovInfo, <a href="https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm" target="_blank" rel="noopener">Public Law 119-21</a> (July 4, 2025).</li><li>Cloudflare, Web Analytics (visit counting) and Privacy Policy. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a></li><li>COHO Analytics, <em>Instrumenting Housing Need</em> (working paper) and <em>What the Numbers Actually Do</em> (methods), cohoanalytics.com.</li></ul>
+<p>Revised December 2026; Cañon City figures checked against the site&rsquo;s data on 4 December 2026. The <a href="working-paper.html">working paper</a> explains why the site works this way, and <a href="methods.html">Methods</a> gives every formula and how the site is built and run. This paper is independent and has not been reviewed or endorsed by the American Planning Association, AICP or any public agency.</p>
+<ul>
+<li>U.S. Department of Housing and Urban Development, Comprehensive Housing Affordability Strategy (CHAS) data, 2018&ndash;2022. <a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noopener">huduser.gov/portal/datasets/cp.html</a></li>
+<li>U.S. Census Bureau, American Community Survey 5-year estimates, 2020&ndash;2024: tables DP03, DP04, B25118 and B25063. <a href="https://data.census.gov" target="_blank" rel="noopener">data.census.gov</a></li>
+<li>U.S. Department of Housing and Urban Development, FY2026 Income Limits. <a href="https://www.huduser.gov/portal/datasets/il.html" target="_blank" rel="noopener">huduser.gov/portal/datasets/il.html</a></li>
+<li>Colorado Housing and Finance Authority, tax-credit property records (fetched 2 December 2026) and the 2027&ndash;28 Qualified Allocation Plan. <a href="https://www.chfainfo.com" target="_blank" rel="noopener">chfainfo.com</a></li>
+<li>Colorado Department of Local Affairs, Proposition 123 commitment filings. <a href="https://cdola.colorado.gov/commitment-filings" target="_blank" rel="noopener">cdola.colorado.gov/commitment-filings</a></li>
+<li>Colorado Office of Economic Development and International Trade, Transit and Housing Investment Zone map (published 3 November 2026). <a href="https://oedit.colorado.gov" target="_blank" rel="noopener">oedit.colorado.gov</a></li>
+<li>Colorado General Assembly, bill record for HB26-1313.</li>
+</ul>
 </section>
+
+        <!-- Shared across apa-white-paper.html, working-paper.html and methods.html;
+             test/document-guide.test.mjs keeps the three copies and the Insights menu in agreement. -->
+        <nav class="doc-guide" aria-labelledby="doc-guide-title">
+          <p class="doc-guide__title" id="doc-guide-title">Which document do you need?</p>
+          <ol class="doc-guide__list">
+            <li class="is-current">
+              <p class="doc-guide__name"><a href="apa-white-paper.html" aria-current="page">White Paper for Planners</a> <span class="doc-guide__here">You are here</span></p>
+              <p class="doc-guide__for">To explain a finding in plain language</p>
+              <p class="doc-guide__about">For planners, councils and boards. What the site helps a community decide, how need, demand, affordability and feasibility fit together, and what the evidence can and cannot establish. No formulas.</p>
+            </li>
+            <li>
+              <p class="doc-guide__name"><a href="working-paper.html">Working Paper</a></p>
+              <p class="doc-guide__for">Why the system works the way it does</p>
+              <p class="doc-guide__about">For researchers and reviewers. The argument and the record: how the data system was built, where it went wrong, and why it now reports a number as unknown rather than guess.</p>
+            </li>
+            <li>
+              <p class="doc-guide__name"><a href="methods.html">Methods</a></p>
+              <p class="doc-guide__for">Every formula, to check a number</p>
+              <p class="doc-guide__about">For anyone checking or reproducing a figure. Each formula, weight and threshold in the needs ranking and the ownership model, read out of the code.</p>
+            </li>
+          </ol>
+        </nav>
 
       </article>
     </div>
