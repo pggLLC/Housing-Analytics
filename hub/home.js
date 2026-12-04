@@ -358,13 +358,46 @@
       .then(function (d) { c.data = d; Shell.render(); }).catch(function () { c.error = true; Shell.render(); });
     return c;
   }
+  // The typical home value on a picked place's card (paul, 3 Dec 2026: "if the assessors sales median is more accurate
+  // show it and the deviation from Zillow"). Where county assessor records give the place 20 or more recorded sales
+  // (data/hna/assessor-sales.json, the same file and median the For-sale page reads, site/market.js salesOf), the card
+  // shows that median, and says how far the digest's own figure (Zillow, or the Census where Zillow has none) sits from
+  // it. Elsewhere the fact stays as the public site's engine writes it: Zillow, then the Census.
+  var SALES = { sales: 'data/hna/assessor-sales.json' };
+  var HOME_TOP = 2000001; // the Census writes "$2,000,000 or more" as this (js/home-jurisdiction-search.js ACS_TOP_CODES)
+  function otherValue(m) {
+    var v = m && Number(m.value);
+    if (!(v > 0)) return null;
+    var id = String(m.source_id || ''), acs = !/zillow|zhvi/i.test(id);
+    if (acs && v === HOME_TOP) return { v: v, label: 'the Census median ($2,000,000 or more)', top: true };
+    return { v: v, label: id === 'zillow-zhvi-county-adjusted' ? 'the county-adjusted Zillow estimate' : acs ? 'the Census median' : 'Zillow’s typical value' };
+  }
+  function withSales(facts, g, digest) {
+    var x = UI.load(SALES), M = global.LabMarket;
+    if (!x.data || !M || !M.salesOf) return facts;
+    var isCounty = String(g).length === 5;
+    var sold = M.salesOf({ x: { sales: x.data.sales }, entry: { geoid: g }, isCounty: isCounty, fips: isCounty ? g : null });
+    if (!sold) return facts;
+    var o = otherValue(digest && digest.metrics && digest.metrics.median_home_value), gap = '';
+    if (o && o.top) gap = '; ' + o.label;
+    else if (o) {
+      var d = Math.round((o.v - sold.median) / sold.median * 100);
+      gap = '; ' + o.label + ' is $' + num(Math.round(o.v)) + ', ' + (d === 0 ? 'about the same' : Math.abs(d) + '% ' + (d > 0 ? 'higher' : 'lower'));
+    }
+    var fact = { key: 'median_home_value', label: 'Typical home value', value: '$' + num(Math.round(sold.median)),
+      note: 'median of ' + num(sold.n) + ' recorded ' + sold.what + ' sales, ' + sold.window + (sold.part ? ' (' + sold.part + ')' : '') + gap,
+      source: sold.source + (sold.window ? ', ' + sold.window : '') };
+    var out = facts.filter(function (f) { return f.key !== 'median_home_value'; });
+    out.push(fact);
+    return out;
+  }
   function answer(params) {
     var g = params.get('town');
     if (!validPlace(g)) return '';
     var e = Pl.entryFor(g), label = e ? e.label : g;
     if (global.LabHna && global.LabHna.setWorking) global.LabHna.setWorking(g, label);
     var c = digestFor(g), HJS = global.HomeJurisdictionSearch;
-    var facts = c.data && HJS ? HJS.answerFacts(c.data) : [], sq = placeSquare(facts);
+    var facts = c.data && HJS ? withSales(HJS.answerFacts(c.data), g, c.data) : [], sq = placeSquare(facts);
     var d = DOORS.filter(function (x) { return x[0] === params.get('door'); })[0];
     var body = c.error ? '<p class="note">This place’s figures did not load. This is a loading problem, not missing data. Its full page is still open below.</p>'
       : !c.data ? '<p role="status" class="note">Loading ' + esc(label) + '’s figures…</p>'

@@ -1986,15 +1986,26 @@
     // homes included, with "$2,000,000 or more" as its top bracket; recorded sales (data/hna/assessor-sales.json,
     // county assessor records) are what homes sold for. Shown where a county's sales are built, or where Zillow and
     // the Census differ by half or more, or where a quarter of owners sit in the top bracket.
-    function homeValueNote() {
-      var sf = extraFile(EXTRA.sales), meta = (sf && sf.meta) || {};
+    // The page's one choice of recorded sales (data/hna/assessor-sales.json), read by "Home values: three readings" and
+    // by Check these numbers, so the two never show different sales (Codex P2 on HA #3176, 3 Dec 2026: Eagle County's
+    // fold read all 1,181 sales while the readings read its 1,123 single-family ones).
+    function salesPick() {
+      var sf = extraFile(EXTRA.sales);
       var rec = sf && (isCounty ? (sf.counties || {})[geoid] : (sf.places || {})[geoid]);
       var cty = sf && (sf.counties || {})[isCounty ? geoid : ((c.summary && c.summary.geo) || {}).containingCounty];
       var sm = rec && rec.summary, hasMk = sm && sm.market;
       // Where a county's records miss most condo units (Eagle in the state layer), the headline is single-family
       // homes, so the figure says what it measures.
       var sfOnly = !!(cty && cty.condos_undercounted);
-      var mk = sm && (sfOnly ? sm.single_family : hasMk ? sm.market : sm.all), dr = sm && sm.deed_restricted;
+      var mk = sm && (sfOnly ? sm.single_family : hasMk ? sm.market : sm.all);
+      return { sf: sf, rec: rec, cty: cty, sm: sm, hasMk: hasMk, sfOnly: sfOnly, mk: mk,
+        srcName: rec && cty ? cty.source : rec ? rec.source : null, srcUrl: cty ? cty.source_url : null,
+        condoNote: 'Most condo units are not separate parcels in this county\u2019s records, so condo sales are left out of this figure.' };
+    }
+
+    function homeValueNote() {
+      var pick = salesPick(), sf = pick.sf, meta = (sf && sf.meta) || {};
+      var rec = pick.rec, cty = pick.cty, sm = pick.sm, hasMk = pick.hasMk, sfOnly = pick.sfOnly, mk = pick.mk, dr = sm && sm.deed_restricted;
       var mv = m('median_home_value'), isZ = mv && /zhvi|zillow/i.test(String(mv.source_id || '') + String(mv.source || ''));
       var zv = isZ ? Number(mv.value) : null, cv = pv('DP04_0089E'), top = pv('B25075_027E'), own = pv('B25075_001E');
       var topShare = top != null && own ? top / own : null;
@@ -2003,7 +2014,7 @@
       if (!showSales && !(apart >= 1.5) && !(topShare >= 0.25)) return '';
       var mon = function (x) { var t = Date.parse(x); return isNaN(t) ? x : new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }); };
       var win = rec && rec.window ? mon(rec.window.start) + ' to ' + mon(rec.window.end) : '';
-      var srcName = rec && cty ? cty.source : rec ? rec.source : null, srcUrl = cty ? cty.source_url : null;
+      var srcName = pick.srcName, srcUrl = pick.srcUrl;
       var part = function (label, x) { return x && x.median != null ? label + ' ' + money(x.median) + ' (' + num(x.n) + ' sales)' : null; };
       // A town in more than one county takes its sales from its main county only (data/hna/assessor-sales.json).
       var cp = !isCounty && rec && rec.county_part, cpName = cp && sf.counties[cp.fips] ? sf.counties[cp.fips].name : null;
@@ -2015,7 +2026,7 @@
         var types = sfOnly ? [] : [part('single-family', sm.single_family), part('condos and townhomes', sm.condo_townhome)].filter(Boolean);
         split = (types.length ? 'Recorded sales by type: ' + types.join('; ') + '.' : '') +
           (dr ? (dr.median != null ? ' Deed-restricted homes, which the Assessor marks: ' + money(dr.median) + ' (' + num(dr.n) + ' sales).' : ' Deed-restricted homes: ' + num(dr.n) + ' sales, too few for a median.') : '') +
-          (sfOnly ? ' Most condo units are not separate parcels in this county\u2019s records, so condo sales are left out of this figure.' : '');
+          (sfOnly ? ' ' + pick.condoNote : '');
       }
       var bits = [];
       if (zv) bits.push('Zillow’s typical value (' + money(zv) + ') is a model of market homes today.');
@@ -2106,14 +2117,16 @@
       var zl = mv0 && /^zillow/.test(sid) ? li(money(mv0.value), sid === 'zillow-zhvi-city-index' ? 'Zillow\u2019s typical home value, a model of market homes, ' +
         (function (t) { return isNaN(t) ? String(mv0.as_of || '') : new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }); })(Date.parse(mv0.as_of)) :
         'Zillow\u2019s county index set to this place\u2019s Census median, an estimate', sourceOf(mv0, ctx), sourceUrl(mv0, ctx)) : null;
-      var sf0 = extraFile(EXTRA.sales), sr = sf0 && (isCounty ? (sf0.counties || {})[geoid] : (sf0.places || {})[geoid]), ss = sr && sr.summary && (sr.summary.market || sr.summary.all);
-      var sl = ss && ss.median != null ? li(money(ss.median), 'recorded sales, median of ' + num(ss.n) + (sr.summary.market ? ' market-home' : '') + ' sales' +
-        (sr.window ? ', ' + [sr.window.start, sr.window.end].map(function (x) { var t = Date.parse(x); return isNaN(t) ? x : new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }); }).join(' to ') : ''), (sf0.counties && sf0.counties[isCounty ? geoid : ((c.summary && c.summary.geo) || {}).containingCounty] || {}).source || 'County assessor records') : null;
+      // Recorded sales: the same sales as "Home values: three readings" (salesPick), with the same condo disclosure.
+      var sp = salesPick(), sr = sp.rec, ss = sp.mk;
+      var sl = ss && ss.median != null ? li(money(ss.median), 'recorded sales, median of ' + num(ss.n) + (sp.sfOnly ? ' single-family' : sp.hasMk ? ' market-home' : '') + ' sales' +
+        (sr.window ? ', ' + [sr.window.start, sr.window.end].map(function (x) { var t = Date.parse(x); return isNaN(t) ? x : new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }); }).join(' to ') : ''), sp.srcName || 'County assessor records', sp.srcUrl) : null;
       if ((hv && hv.e != null) || zl || sl) out.push(row('Home value', [
         hv && hv.e != null && li(money(hv.e) + moe(hv, money), survey(hv) + ', owners\u2019 own estimates, deed-restricted homes included', 'Census ACS, DP04', acsUrl('DP04')), zl, sl],
         [hv && hv.t && TIER[hv.t] ? TIER[hv.t] : '', (zl || sl) && hv && hv.e != null ? 'The readings answer different questions: what owners say their homes are worth' +
           (zl && sl ? ', what a model puts on market homes today, and what homes sold for.' : zl ? ', and what a model puts on market homes today.' : ', and what homes sold for.') : '',
-          homeValueNote() ? 'All three are set side by side under \u201cHome values: three readings\u201d above.' : ''].filter(Boolean).join(' ') || null));
+          sl && sp.sfOnly ? sp.condoNote.replace('this figure', 'the recorded sales figure') : '',
+          homeValueNote() ? 'They are set side by side under \u201cHome values: three readings\u201d above.' : ''].filter(Boolean).join(' ') || null));
       // The 20-year need rests on the State's county forecast; past forecasts' misses for counties of this size.
       var fe = extraFile(EXTRA.forecastError), cf = isCounty ? geoid : fips, pj = cf && extraFile(EXTRA.projection(cf));
       if (fe && fe.errorPct && fe.sizeClasses && pj && pj.population_dola) {
