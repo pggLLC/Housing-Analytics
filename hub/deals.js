@@ -104,7 +104,7 @@
       UI.bars('Summaries by award year', 'Counts of summaries, not of all awards', byYear.map(function (r) { return [String(r[0]), r[1]]; }), UI.num) + T.source('CHFA housing tax credit award reports', AWARDS, latest) +
       '<h2>Every summary</h2>' + roundLinks('') + UI.table('deals', 'Every deal summary, newest awards first', cols, all, { noun: 'deals', placeholder: 'Name, city, county or credit' }) +
       T.source('CHFA housing tax credit award reports', AWARDS, latest) +
-      T.next('Next', [{ href: '#/deal-calculator', label: 'Test a LIHTC deal →' }, { href: '#/deals?round=2026-1', label: '2026 Round One awards', secondary: true }]);
+      T.next('Next', [{ href: '#/deal-calculator', label: 'Test a LIHTC deal →' }, { href: '#/deals?round=2026-2', label: '2026 Round Two awards', secondary: true }]);
   }
 
   function load(slug) {

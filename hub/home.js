@@ -581,7 +581,7 @@
   // the number of places the Opportunities lists cover. Each is text inside its card, with its source named; none is a new figure.
   // Keys match the other pages' own single-file loads (UI.load caches by file path, so a set loaded under another name
   // would reach them without the key they read).
-  var ROUND = { round: 'data/affordable-housing/chfa-awards/2026-round-one.json' };
+  var ROUND = { round: 'data/affordable-housing/chfa-awards/2026-round-two.json' };
   function pathResults() {
     var out = {}, w = global.LabHna && global.LabHna.working ? global.LabHna.working() : null;
     var g = w && validPlace(w.geoid) ? w.geoid : '0862000', name = w && validPlace(w.geoid) ? w.label : 'Pueblo';
@@ -596,7 +596,7 @@
     // The cards are links, so their sources sit in one line under them (a link cannot hold a link).
     var src = [];
     if (out.need) src.push('<a href="' + HSRC.b25070 + '">Census ACS 2020–2024, B25070</a> (renters paying 30% or more)');
-    if (out.deal && m.press_release_url) src.push('<a href="' + esc(m.press_release_url) + '">CHFA 2026 Round One awards, ' + esc(longDate(m.announcement_date)) + '</a>');
+    if (out.deal && m.press_release_url) src.push('<a href="' + esc(m.press_release_url) + '">CHFA ' + esc(m.round) + ' awards, ' + esc(longDate(m.announcement_date)) + '</a>');
     out.src = src.length ? '<p class="metric-source hh-paths-src">Sources: ' + src.join(' · ') + '</p>' : '';
     return out;
   }
@@ -710,7 +710,7 @@
     'Find a site or a property': ['Places that fit 4% or 9% deals, affordable homes at risk of being lost, land value, and where workers commute.',
       ['#/finder', '#/opportunity/preservation', '#/opportunity/land-value', '#/opportunity/commuting']],
     'Where the money went': ['Who won tax credits and Prop 123 land awards, and where housing money from CHFA, OEDIT and others went.',
-      ['#/deals?round=2026-1', '#/opportunity/land-banking', '#/money']],
+      ['#/deals?round=2026-2', '#/opportunity/land-banking', '#/money']],
     'Learn how deals work': ['How tax credits work, who does what, how a project gets built, and what investors pay for credits now.',
       ['#/guide/lihtc-basics', '#/guide/deal-team', '#/pipeline', '#/equity-pricing']],
     'Policy and news': ['Colorado housing news, deadlines and events, the laws COHO tracks, and elections.',

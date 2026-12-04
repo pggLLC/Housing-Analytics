@@ -51,7 +51,8 @@
         { label: 'Land value', lab: '#/opportunity/land-value', desc: 'Estimate a site’s land value and a negotiation range.' },
         { label: 'Commuting and jobs', lab: '#/opportunity/commuting', desc: 'Where workers live, where the jobs are, and the largest employers.' }] },
       { title: 'Where the money went', about: 'Past awards from CHFA, the state and others.', items: [
-        { label: '2026 Round One awards', lab: '#/deals?round=2026-1', desc: 'CHFA’s latest tax credit awards.' },
+        { label: '2026 Round Two awards', lab: '#/deals?round=2026-2', desc: 'CHFA’s latest tax credit awards: 4% and state credits, November 2026.' },
+        { label: '2026 Round One awards', lab: '#/deals?round=2026-1', desc: 'CHFA’s 9% and state credit awards, May 2026.' },
         { label: 'Prop 123 land banking', lab: '#/opportunity/land-banking', desc: 'State awards to buy land for future homes.' },
         { label: 'Where the money goes', lab: '#/money', desc: 'Housing awards from CHFA, OEDIT and others, traced.' }] },
       { title: 'Learn how deals work', about: 'Short guides to tax credits, partners and building.', items: [
