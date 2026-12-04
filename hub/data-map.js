@@ -537,7 +537,7 @@
       }).join('') + '</nav></details>';
     var search = '<form class="dm-search" data-dm-search role="search" autocomplete="off">' +
       '<label for="dm-q">Find an address, town or county</label>' +
-      '<div class="dm-search-row"><input id="dm-q" name="dmq" type="search" placeholder="e.g. Pueblo, Eagle County, 1313 Sherman St Denver" value="' + esc(label || (t && t.kind !== 'point' ? t.label : '')) + '" aria-describedby="dm-q-help" aria-autocomplete="list" aria-controls="dm-suggest">' +
+      '<div class="dm-search-row"><input id="dm-q" name="dmq" type="search" data-geo-suggest placeholder="e.g. Pueblo, Eagle County, 1313 Sherman St Denver" value="' + esc(label || (t && t.kind !== 'point' ? t.label : '')) + '" aria-describedby="dm-q-help" aria-autocomplete="list" aria-controls="dm-suggest">' +
       '<button type="submit">Find</button></div>' +
       '<ul class="dm-suggest" id="dm-suggest" role="listbox" hidden></ul>' +
       '<p class="note" id="dm-q-help">Towns and counties come from the site’s own files. Addresses go to the free <a href="https://geocoding.geo.census.gov/geocoder/" rel="noopener">US Census Geocoder</a> when you press Find, and to <a href="https://nominatim.openstreetmap.org/" rel="noopener">OpenStreetMap</a> if Census has no match.</p>' +

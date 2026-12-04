@@ -470,7 +470,7 @@
   // Search: a town or county from the file, or an address through the Census Geocoder.
   function search(doc, q) {
     return '<form class="wb-search no-print" data-wb-search role="search"><label for="wb-q">Town, county or address</label>' +
-      '<div class="wb-search-row"><input id="wb-q" name="wbq" list="wb-list" autocomplete="off" value="' + esc(q || '') + '" placeholder="Pueblo, Summit County, or 123 Main St, Salida">' +
+      '<div class="wb-search-row"><input id="wb-q" name="wbq" list="wb-list" data-geo-suggest autocomplete="off" value="' + esc(q || '') + '" placeholder="Pueblo, Summit County, or 123 Main St, Salida">' +
       '<button type="submit" class="button-link">Show</button></div><datalist id="wb-list">' +
       Object.keys(doc.counties).map(function (g) { return '<option value="' + esc(doc.counties[g].name) + '"></option>'; }).join('') +
       Object.keys(doc.places).map(function (g) { return '<option value="' + esc(bare(doc.places[g].name)) + '"></option>'; }).join('') + '</datalist>' +
