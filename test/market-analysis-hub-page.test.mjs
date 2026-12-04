@@ -331,7 +331,10 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
   const jsAll = dir => fs.readdirSync(path.join(root, dir), { withFileTypes: true })
     .flatMap(d => d.isDirectory() ? jsAll(dir + '/' + d.name) : d.name.endsWith('.js') ? [dir + '/' + d.name] : []);
   const stillOld = [...htmlFiles('.'), ...htmlFiles('places'), ...jsAll('js'), ...jsAll('hub'), 'scripts/hna/build_place_pages.py', 'scripts/hna/build_hna_views.py']
-    .filter(f => !LEFT_ALONE.has(f) && linkToOld.test(read(f).replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '')));
+    .filter(f => !LEFT_ALONE.has(f) && linkToOld.test(read(f).replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '')
+      // A skip list names the old page in order NOT to link it (hub/shell.js PROJECT_TOOLS_SKIP, lab #453), like a
+      // lookup-table key: an array assigned to a name ending in _SKIP is left out of the scan.
+      .replace(/\b[A-Z_]*_SKIP\s*=\s*\[[^\]]*\]/g, '')));
   ok(stillOld.length === 0, 'these still send visitors to the old page: ' + stillOld.slice(0, 8).join(', '));
   ok(read('js/components/workflow-progress.js').includes("key: 'market',       label: 'Market Analysis',    href: '" + 'deal-market-analysis.html' + "'")
     || /key: 'market',[^}]*href: 'deal-market-analysis\.html'/.test(read('js/components/workflow-progress.js')), 'step 4 of the seven-step bar does not open the new page');

@@ -372,7 +372,11 @@
 .hh-steps b { display: block; color: var(--hero-ink); font-size: 1.05rem; }
 .hh-free { color: var(--hero-text); font-size: 14px; margin: .5rem 0 0; max-width: 34rem; }
 .home-who .hd-ask { color: var(--hero-ink); }
-.hw-list { list-style: none; margin: 0; padding: 0; }
+/* The "Who it's for" rows share the class hw-list with the "Why it matters" cards above, so the cards' white
+   background, border and phone side-scroll leaked onto the rows: white text on white (axe and contrast-audit on
+   HA #3176). The rows sit on the dark hero and stack, at every width. */
+.home-who .hw-list { list-style: none; margin: 0; padding: 0; display: block; overflow: visible; scroll-snap-type: none; }
+.home-who .hw-list > li { background: none; border-top: 0; padding: 0; flex: none; }
 .hw-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; min-height: 44px; padding: .55rem .1rem; border-top: 1px solid color-mix(in srgb, var(--hero-text) 30%, transparent); color: var(--hero-ink); text-decoration: none; }
 .hw-row b { display: block; font-weight: 600; }
 .hw-what { display: block; color: var(--hero-text); font-size: 14px; }

@@ -149,6 +149,10 @@
       ? 'Showing ' + max + ' of ' + entries.length + '. Type more to narrow the list.' : entries.length + (entries.length === 1 ? ' match.' : ' matches.')) + '</p>' + list(shown);
   }
 
+  // Build a deal lists its tools once: not itself, not market-analysis.html (it forwards to
+  // deal-market-analysis.html, already listed), and not the bare brief reader, which needs a brief id.
+  var PROJECT_TOOLS_SKIP = ['deal-hub.html', 'market-analysis.html', 'research-brief.html'];
+
   var VIEWS = {
     home: function () {
       var r = recent();
@@ -190,7 +194,7 @@
         newProjectForm('', '') +
         '<p class="note"><a href="#/open-deal">Open a shared deal</a> from a share link or deal file.</p>' +
         (legacy.subject || legacy.projects.length ? '<div class="callout">This browser also has records from Market Analysis or the older workflow pages. They are not used here unless you import them from a project page.</div>' : '') +
-        '<h2>Current project tools</h2>' + list(inHub('projects'));
+        '<h2>Current project tools</h2>' + list(inHub('projects', function (e) { return PROJECT_TOOLS_SKIP.indexOf(e.path) < 0; }));
     },
     guides: function () {
       return hubHead('guides') +
