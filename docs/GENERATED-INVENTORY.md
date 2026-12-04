@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T16:06:59.458Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T16:58:58.547Z. Do not edit by hand.
 
 ---
 
@@ -2079,7 +2079,7 @@
 
 ## Test Files
 
-849 test files found.
+850 test files found.
 
 | File | Size |
 |------|------|
@@ -2728,6 +2728,7 @@
 | `test/site-comparison-null-score.test.js` | 7.2 KB |
 | `test/site-comparison-save.test.js` | 8.7 KB |
 | `test/site-figures-sync.test.mjs` | 5.8 KB |
+| `test/site-icons.test.mjs` | 2.0 KB |
 | `test/site-name-agreement.test.js` | 2.5 KB |
 | `test/site-qct-dda-evidence.test.js` | 19.1 KB |
 | `test/site-review-build-pause-regressions.test.js` | 10.3 KB |
