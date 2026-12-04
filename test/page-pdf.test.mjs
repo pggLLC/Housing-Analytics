@@ -71,6 +71,8 @@ test('guide cards: a bold name and its note are joined, flow arrows sit under th
     <ol><li>1. Will bonds finance half?</li><li>2. Can it win?</li></ol>
     <figure><figcaption>Equity pays 56%</figcaption><div role="img" aria-label="Equity 56%, Loan 30%"><span><b>56%</b></span><span><b>30%</b></span></div><ul><li>Equity $14.0M \u00B7 56%</li><li>Loan $7.5M \u00B7 30%</li></ul></figure>
     <div role="img" aria-label="Rents rose 20% in ten years"><span>20%</span></div>
+    <figure><figcaption>Pays 56%</figcaption><div role="img" aria-label="Pays 56%"><b>56%</b></div></figure>
+    <figure><p class="sr-only">A long hidden description of the bar that the file does not print</p><div role="img" aria-label="Vacancy fell to 3%"><b>3%</b></div></figure>
   </main>`, { runScripts: 'outside-only', url: 'https://cohoanalytics.com/policy-hub.html' });
   dom.window.eval(SRC);
   const steps = dom.window.CohoPagePdf._collect(dom.window.document.getElementById('g'));
@@ -86,6 +88,8 @@ test('guide cards: a bold name and its note are joined, flow arrows sit under th
   const paras = steps.filter((s) => s.kind === 'para').map((s) => s.text);
   assert.ok(!paras.some((t) => /^56% 30%$|^Equity 56%, Loan 30%$/.test(t)), 'a bar with its own key prints neither its labels nor its description');
   assert.ok(paras.includes('Rents rose 20% in ten years'), 'a bar alone prints its description');
+  assert.ok(paras.filter((x) => x === 'Pays 56%').length <= 1, 'a short caption that says it is not repeated (Codex P2 #3206)');
+  assert.ok(paras.includes('Vacancy fell to 3%'), 'hidden text in the figure does not hide the description (Codex P2 #3206)');
 });
 
 test('text the standard PDF fonts cannot draw is swapped, never dropped silently into boxes', () => {

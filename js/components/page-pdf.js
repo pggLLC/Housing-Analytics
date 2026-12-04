@@ -383,17 +383,27 @@
     function walk(el, depth) {
       for (var c = el.firstElementChild; c; c = c.nextElementSibling) visit(c, depth);
     }
+    // The text of `node` the file would print (by the same skip rules), leaving out `except`.
+    function printedText(node, except) {
+      var out = '';
+      (function walkText(n) {
+        for (var c = n.firstChild; c; c = c.nextSibling) {
+          if (c.nodeType === 3) out += c.nodeValue;
+          else if (c.nodeType === 1 && c !== except && !skipped(c)) walkText(c);
+        }
+      })(node);
+      return clean(out);
+    }
     function visit(el, depth) {
       if (skipped(el)) return;
       var tag = el.tagName.toUpperCase();
       // A picture drawn from boxes (a bar of coloured spans, role="img") cannot be drawn here. Its labels alone ("56%
-      // 30%") read as stray numbers, so its spoken description stands in, unless its figure's own text (a key, a
-      // caption) already says it.
+      // 30%") read as stray numbers, so its spoken description stands in, unless its figure prints other text (a key,
+      // a caption) that says it.
       if (el.getAttribute && el.getAttribute('role') === 'img' && !/^(SVG|IMG|CANVAS)$/.test(tag)) {
         var said = clean(el.getAttribute('aria-label') || '');
         var fig = el.closest && el.closest('figure');
-        var around = fig ? clean(fig.textContent).length - clean(el.textContent).length : 0;
-        if (said && around < 20) steps.push({ kind: 'para', text: said });
+        if (said && !(fig && printedText(fig, el))) steps.push({ kind: 'para', text: said });
         return;
       }
       // A live map (and its own buttons and key) does not print: the file says where to see it.
