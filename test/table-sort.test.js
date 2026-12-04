@@ -270,7 +270,7 @@ const touchTap = (el) => {
   assert.ok(read('js/project-market-study/market-study-report.js').includes('funnelRows, true)'), 'the report buyer funnel opts out of sorting');
   assert.ok(!read('js/components/rent-triangulation.js').includes('Average (existing + asking)'), 'the rent card no longer averages rents measured on different bases');
   const apa = read('apa-white-paper.html');
-  for (const label of ['Fruita cost burden by tenure', 'Fruita rental affordability gap by income level']) {
+  for (const label of ['Cañon City cost burden by tenure', 'Cañon City rental affordability gap by income level']) {
     assert.ok(apa.includes(`aria-label="${label}"><table data-no-sort>`), `${label} keeps its cumulative rows in order`);
   }
 
