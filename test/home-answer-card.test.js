@@ -166,6 +166,18 @@ assert(blank.indexOf('id="home-place"') > 0 && before.length < 500,
 assert(blank.indexOf('<figure') === -1 || blank.indexOf('id="home-place"') < blank.indexOf('<figure'), 'the town search must come before the first map');
 assert(!/class="home-answer"/.test(blank), 'no answer card before a town is picked');
 
+// The recorded sales median Home shows for a place (hub/market.js salesOf): single-family homes where the county's records
+// miss most condos, market homes where the Assessor marks deed-restricted ones, otherwise all homes; null without one.
+const SALES = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/assessor-sales.json'), 'utf8'));
+function recordedSales(geoid) {
+  const isCounty = String(geoid).length === 5, rec = (isCounty ? SALES.counties : SALES.places)[geoid] || null;
+  const sm = rec && rec.summary;
+  if (!sm) return null;
+  const cty = SALES.counties[rec.county_fips || (isCounty ? geoid : '')];
+  const mk = cty && cty.condos_undercounted ? sm.single_family : sm.market || sm.all;
+  return mk && mk.median != null ? { median: mk.median, n: mk.n, source: (cty && cty.source) || 'County assessor records' } : null;
+}
+
 // The card as drawn for a town and for a county: every fact the engine gives is on it with its source, and
 // nothing else is shown as a fact. A place with no supported fact says so and shows no number.
 for (const entry of [place, county]) {
@@ -184,9 +196,25 @@ for (const entry of [place, county]) {
     assert(sq.includes(burden.label) && sq.includes(String(Math.round(parseFloat(burden.value)))) && sq.includes(burden.source),
       `${entry.name}: the renter square must show "${burden.label}" (${burden.value}) with its source (${burden.source}); it shows "${sq}"`);
   }
-  const listed = square ? facts.filter((f) => f.key !== 'pct_cost_burdened') : facts;
+  // Since lab #452 (paul, 3 Dec 2026: "if the assessors sales median is more accurate show it and the deviation from
+  // Zillow"), the home value is the recorded sales median in data/hna/assessor-sales.json where the place has one (20 or
+  // more sales), with how far the engine's own figure (Zillow, or the Census) sits from it. Elsewhere it is the engine's.
+  const sold = recordedSales(entry.geoid);
+  const digestHome = JSON.parse(fs.readFileSync(path.join(digestDir, entry.geoid + '.json'), 'utf8')).metrics.median_home_value;
+  const want = sold ? facts.filter((f) => f.key !== 'median_home_value').concat([{ key: 'median_home_value', label: 'Typical home value',
+    value: '$' + Math.round(sold.median).toLocaleString('en-US'), source: sold.source }]) : facts;
+  const listed = square ? want.filter((f) => f.key !== 'pct_cost_burdened') : want;
   assert.deepEqual(rows.map((r) => [r.label, r.value]), listed.map((f) => [f.label, f.value]), `${entry.name}: the card's facts are not the engine's facts, in its order`);
   rows.forEach((r, i) => assert(r.rest.includes(listed[i].source), `${entry.name}: "${r.label}" is shown without its source (${listed[i].source})`));
+  if (sold) {
+    const hv = rows.find((r) => r.label === 'Typical home value'), z = digestHome && Number(digestHome.value);
+    assert(hv.rest.includes('median of ' + sold.n.toLocaleString('en-US') + ' recorded'), `${entry.name}: the home value does not say how many sales it is the median of`);
+    if (z > 0 && z !== 2000001) {
+      const d = Math.round((z - sold.median) / sold.median * 100);
+      assert(hv.rest.includes('$' + Math.round(z).toLocaleString('en-US') + ', ' + (d === 0 ? 'about the same' : Math.abs(d) + '% ' + (d > 0 ? 'higher' : 'lower'))),
+        `${entry.name}: the home value does not show how far the engine's figure ($${z}) sits from the recorded sales median; it says "${hv.rest}"`);
+    }
+  }
   // The full report is one link away, on the place the card is about; so is the Deal Calculator for this door.
   const next = home.links(card);
   assert(next.some((l) => l.href === 'places-hub.html#/place/' + entry.geoid), `${entry.name}: the card must link the place's full assessment`);
