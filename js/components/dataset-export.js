@@ -214,7 +214,8 @@
       if (!r.ok) throw new Error('Could not load ' + source.localFile + ' (' + r.status + ').');
       return r.json();
     });
-    return got.then(function (json) {
+    return Promise.all([got, TX.ensureBrand ? TX.ensureBrand() : null]).then(function (r) {
+      var json = r[0];
       var tab = tabulate(source.id, json);
       if (!tab || !tab.recordCount) throw new Error('This dataset cannot be laid out as a table.');
       var exportedAt = new Date().toISOString();
@@ -223,9 +224,14 @@
       var sources = TX.sourcesTable({ sources: [source] });
       var about = aboutRows(source, tab, file, page, exportedAt, names);
       var base = 'coho-dataset-' + slug(source.id) + '-' + exportedAt.slice(0, 10);
+      // The COHO Analytics brand lines close each data file (js/components/coho-brand.js); the header stays on line 1.
+      var B = global.CohoBrand;
+      function brand(text) {
+        return B ? B.csvAppend(text, { title: source.name + ' (full dataset)', date: exportedAt.slice(0, 10), original: source.provider || source.name }) : text;
+      }
       function csvZip() {
         var files = tab.sheets.map(function (s, i) {
-          return { name: base + (tab.sheets.length > 1 ? '-' + slug(names[i]) : '') + '.csv', content: TX.toCsv(s.table()) };
+          return { name: base + (tab.sheets.length > 1 ? '-' + slug(names[i]) : '') + '.csv', content: brand(TX.toCsv(s.table())) };
         });
         files.push({ name: base + '-sources.csv', content: TX.toCsv(sources) });
         files.push({ name: 'README.txt', content: about.slice(1).map(function (r) { return r[0] + ': ' + r[1]; }).join('\r\n') + '\r\n' });
@@ -239,7 +245,8 @@
         wb.title = source.name;
         tab.sheets.forEach(function (s, i) { TX.addSheet(wb, names[i], s.table(), { maxWidth: 40 }); });
         TX.addSheet(wb, 'Sources', sources, { maxWidth: 60, wrap: true });
-        TX.addSheet(wb, 'About', about, { maxWidth: 100, wrap: true });
+        if (B) B.xlsxCover(wb, { title: source.name + ' (full dataset)', rows: about.slice(1) });
+        else TX.addSheet(wb, 'About', about, { maxWidth: 100, wrap: true });
         return wb.xlsx.writeBuffer().then(function (buf) {
           return {
             name: base + '.xlsx',

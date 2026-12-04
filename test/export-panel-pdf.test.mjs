@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = fs.readFileSync(path.join(ROOT, 'js/components/export-panel.js'), 'utf8');
 
-function load({ captureHeight = 9000, captureWidth = 1200 } = {}) {
+function load({ captureHeight = 9000, captureWidth = 1200, brand = null } = {}) {
   const added = [];
   let saved = null;
   let prints = 0;
@@ -40,6 +40,7 @@ function load({ captureHeight = 9000, captureWidth = 1200 } = {}) {
     print: () => { prints++; },
     console,
   };
+  if (brand) window.CohoBrand = brand;
   window.window = window;
   vm.runInNewContext(SRC, Object.assign({}, window, { window, globalThis: window, self: window, getComputedStyle: window.getComputedStyle, Blob: class {}, URL: { createObjectURL() { return ''; }, revokeObjectURL() {} } }));
   return { ExportPanel: window.ExportPanel, added, saved: () => saved, prints: () => prints };
@@ -63,4 +64,27 @@ test('Deal Calculator PDF is page-sized JPEG slices, and exportDeal returns a pr
   const total = added.reduce((t, img) => t + img.h, 0);
   assert.ok(Math.abs(total - 9000 * (612 / 1200)) < 0.01, 'the slices cover the whole capture, nothing lost or repeated');
   assert.equal(prints(), 0);
+});
+
+// With the COHO Analytics brand (js/components/coho-brand.js): the picture sits inside 40 pt margins, below the cover
+// band on page 1 and the running head after it, and every page gets the footer; still nothing lost or repeated.
+test('Branded PDF keeps the picture inside the margins, under the cover band, and finishes every page', async () => {
+  const calls = { cover: 0, finish: 0 };
+  const brand = {
+    ready: () => Promise.resolve(),
+    pdfCover: () => { calls.cover++; return 100; },
+    pdfFinish: () => { calls.finish++; },
+  };
+  const { ExportPanel, added, saved } = load({ brand });
+  await ExportPanel.exportDeal({});
+  assert.equal(calls.cover, 1, 'one cover band, on page 1');
+  assert.equal(calls.finish, 1, 'the running head and footer are drawn once, over every page');
+  const ratio = (612 - 80) / 1200;
+  for (const img of added) {
+    assert.equal(img.y, img.page === 1 ? 100 : 40, 'page 1 starts under the cover band, later pages at the top margin');
+    assert.ok(img.y + img.h <= 792 - 40 + ratio, 'the slice ends above the bottom margin (to within one rounded pixel)');
+  }
+  const total = added.reduce((t, img) => t + img.h, 0);
+  assert.ok(Math.abs(total - 9000 * ratio) < 0.01, 'the slices cover the whole capture, nothing lost or repeated');
+  assert.equal(saved().pages, added.length, 'one picture per page');
 });

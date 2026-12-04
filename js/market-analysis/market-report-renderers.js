@@ -950,6 +950,15 @@
    * Collect rendered report HTML and open in a new print-ready window.
    * Captures the current state of all 8 report sections plus site metadata.
    */
+  // The COHO Analytics logo for the printable report, as a full link (the report opens in a blank window).
+  var BRAND_LOGO = (function () {
+    try {
+      var cs = document.currentScript;
+      var base = cs && cs.src ? cs.src.replace(/js\/market-analysis\/market-report-renderers\.js.*$/, '') : '';
+      return new URL(base + 'assets/brand/coho-logo.png', location.href).href;
+    } catch (e) { return ''; }
+  })();
+
   function exportReport() {
     var sections = [
       { id: 'maExecSummaryContent',       title: 'Executive Summary' },
@@ -1063,7 +1072,13 @@
           '  .report-section { break-inside: auto; } h2 { break-after: avoid; } tr, .callout, img { break-inside: avoid; } ' +
           '  thead { display: table-header-group; } img { max-height: 400px; } }' +
           '@page { margin: 0.6in; size: letter; }' +
+          // The COHO Analytics cover band: the logo top left with clear space, the kind of document at right.
+          '.brand-band { display: flex; justify-content: space-between; align-items: center; padding: 0 0 14px; margin-bottom: 18px; border-bottom: 2px solid #8cc4e0; }' +
+          '.brand-band img { width: 160px; height: auto; display: block; }' +
+          '.brand-band span { font-size: .8125rem; font-weight: 700; color: #2e5a73; }' +
         '</style></head><body>' +
+        '<div class="brand-band">' + (BRAND_LOGO ? '<img src="' + _esc(BRAND_LOGO) + '" alt="COHO Analytics">' : '<strong>COHO Analytics</strong>') +
+          '<span>Market analysis report</span></div>' +
         '<div class="report-header">' +
           '<div><h1>PMA Site Analysis Report</h1>' + siteInfo + '</div>' +
           '<div style="text-align:right;">' +
