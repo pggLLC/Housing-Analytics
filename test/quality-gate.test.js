@@ -18,11 +18,43 @@ const found = {};
 const add = (where, key, n) => { if (!n) return; (found[where] = found[where] || {})[key] = n; };
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const count = (text, term, cs) => (text.match(new RegExp('(^|[^A-Za-z0-9-])' + reEsc(term).replace(/'/g, "['’]") + '(?![A-Za-z0-9-])', cs ? 'g' : 'gi')) || []).length;
+// The text a visitor can see in a source file. JS: every string literal, read with a small scanner that skips
+// comments only outside strings and decodes escapes, so "a // b" and 'it\'s' are read as written. HTML: text nodes
+// plus the attributes a visitor sees or hears (alt, title, placeholder, aria-label, value, content of a description).
+function decode(s) {
+  return s.replace(/\\(u\{[0-9a-fA-F]+\}|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|[\s\S])/g, (m, e) => {
+    if (e[0] === 'u') return String.fromCodePoint(parseInt(e.replace(/[u{}]/g, ''), 16));
+    if (e[0] === 'x' && e.length === 3) return String.fromCharCode(parseInt(e.slice(1), 16));
+    return { n: '\n', t: '\t', r: '', b: '', f: '', v: '', '0': '' }[e] != null ? { n: '\n', t: '\t', r: '', b: '', f: '', v: '', '0': '' }[e] : e;
+  });
+}
+function jsStrings(src) {
+  const out = []; let i = 0; const n = src.length;
+  while (i < n) {
+    const c = src[i], d = src[i + 1];
+    if (c === '/' && d === '/') { while (i < n && src[i] !== '\n') i++; continue; }
+    if (c === '/' && d === '*') { const e = src.indexOf('*/', i + 2); i = e < 0 ? n : e + 2; continue; }
+    if (c === '"' || c === "'" || c === '`') {
+      let j = i + 1, buf = '';
+      while (j < n && src[j] !== c) { if (src[j] === '\\') { buf += src.slice(j, j + 2); j += 2; continue; } if (c !== '`' && src[j] === '\n') break; buf += src[j]; j++; }
+      out.push(decode(buf)); i = j + 1; continue;
+    }
+    i++;
+  }
+  return out;
+}
+const SEEN_ATTRS = /\s(?:alt|title|placeholder|aria-label|aria-description|value|label)\s*=\s*("([^"]*)"|'([^']*)')/gi;
+function htmlText(src) {
+  const body = src.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ');
+  const attrs = []; let m;
+  while ((m = SEEN_ATTRS.exec(body))) attrs.push(m[2] != null ? m[2] : m[3]);
+  const desc = body.match(/<meta[^>]+name=["']description["'][^>]*>/gi) || [];
+  desc.forEach(t => { const c = t.match(/content=["']([^"']*)["']/i); if (c) attrs.push(c[1]); });
+  return body.replace(/<[^>]+>/g, ' ') + '\n' + attrs.join('\n');
+}
 function visible(file) {
   const src = read(file);
-  if (file.endsWith('.html')) return src.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ');
-  const code = src.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:'"`\\])\/\/[^\n]*/g, '$1');
-  return (code.match(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g) || []).map(s => s.slice(1, -1).replace(/<[^>]+>/g, ' ')).join('\n');
+  return file.endsWith('.html') ? htmlText(src) : jsStrings(src).map(t => t.replace(/<[^>]+>/g, ' ')).join('\n');
 }
 
 // 1. Plain words.
@@ -53,11 +85,16 @@ for (const [href, n] of Object.entries(by('href'))) if (n > 1) add('menu', 'same
 const rail = arrayFrom('js/components/workflow-progress.js', 'var STEPS = [');
 const bar = arrayFrom('hub/step-bar.js', 'var PATH = [');
 if (rail.length !== bar.length) add('steps', 'count: rail ' + rail.length + ', bar ' + bar.length, 1);
+// 'here' on the hub bar means the place page (#/place/<geoid>), the hub's needs assessment. Only the Needs Assessment
+// step may use it, and then the rail must open one of the needs assessment pages.
+const HNA_PAGE = /^(housing-needs-assessment|hna-[a-z-]+)\.html$/;
 rail.forEach((s, i) => {
   const b = bar[i] || [];
   if (s.label !== b[0]) add('steps', 'step ' + (i + 1) + ' name: ' + s.label + ' / ' + b[0], 1);
   const barPage = b[3] || b[2];
-  if (barPage && barPage !== 'here' && barPage !== s.href) add('steps', 'step ' + (i + 1) + ' page: ' + s.href + ' / ' + barPage, 1);
+  if (barPage === 'here') {
+    if (b[0] !== 'Needs Assessment' || !HNA_PAGE.test(s.href)) add('steps', 'step ' + (i + 1) + ' page: ' + s.href + ' / here (place page)', 1);
+  } else if (!barPage || barPage !== s.href) add('steps', 'step ' + (i + 1) + ' page: ' + s.href + ' / ' + barPage, 1);
 });
 
 if (process.argv.includes('--baseline')) {
