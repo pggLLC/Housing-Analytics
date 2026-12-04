@@ -240,7 +240,22 @@ for (const rec of [amiGapData.statewide, ...amiGapData.counties]) {
   // and the "Who it's for" list right under the search names who it works for. The people working on housing (town
   // and county staff, developers and lenders, housing authorities and nonprofits) come before the public's row.
   const opening = home.text((/<ol class="hh-steps">([\s\S]*?)<\/ol>/.exec(index) || [])[1] || '') + ' ' + home.text((/<p class="lede">([\s\S]*?)<\/p>/.exec(index) || [])[1] || '');
-  assert(/Where things stand/.test(opening) && /What it will take/.test(opening), 'the opening says what the site does');
+  // The steps' wording is a choice (AGENTS.md "pin the agreement, not the copy"), so the guard checks what each
+  // step promises against what the site delivers: (a) there are steps, each a short heading over a sentence;
+  // (b) every horizon the first step names ("over the next 10 and 20 years") is a year the place page's scenario
+  // table reads off (hub/hna.js scenarioTable `[0, 5, 10, 20]`); (c) a step that promises funding sources names
+  // something the menu opens (hub/nav.js "Where the money goes", #/money).
+  const steps = [...((/<ol class="hh-steps">([\s\S]*?)<\/ol>/.exec(index) || [])[1] || '').matchAll(/<li><b>([\s\S]*?)<\/b>([\s\S]*?)<\/li>/g)]
+    .map((m) => ({ head: home.text(m[1]).trim(), body: home.text(m[2]).trim() }));
+  assert(steps.length >= 2 && steps.every((s) => s.head && s.body.split(/\s+/).length >= 5), 'the opening says what the site does, in steps that each have a heading and a sentence: ' + JSON.stringify(steps));
+  const hna = fs.readFileSync(path.join(ROOT, 'hub/hna.js'), 'utf8');
+  const readOff = ((/var at = \[([\d,\s]+)\]\.filter/.exec(hna) || [])[1] || '').split(',').map(Number).filter((n) => n > 0);
+  assert(readOff.length >= 2, 'found the years the place page reads its forecast off (hub/hna.js scenarioTable)');
+  const named = steps.map((s) => s.body).join(' ').match(/next ([\d ,and]+) years/);
+  if (named) named[1].split(/,|and/).map((x) => Number(x.trim())).filter(Boolean).forEach((y) =>
+    assert(readOff.includes(y), `the opening promises a ${y}-year horizon, but the place page reads its forecast off at ${readOff.join(', ')} years`));
+  const nav = fs.readFileSync(path.join(ROOT, 'hub/nav.js'), 'utf8');
+  if (steps.some((s) => /funding|money/i.test(s.body))) assert(/lab: '#\/money'/.test(nav), 'the opening promises funding sources, but the menu opens no money page');
   const who = home.text((/<div class="home-doors[^"]*">([\s\S]*?)<\/details>/.exec(index) || [])[1] || '');
   assert(/^Who it’s for\s*Town and county staff/.test(who.trim()) && who.indexOf('Developers and lenders') < who.indexOf('Looking for a home?') && who.indexOf('Housing authorities and nonprofits') < who.indexOf('Looking for a home?'),
     'Who it\'s for names the people working on housing before the public: ' + who.slice(0, 160));
