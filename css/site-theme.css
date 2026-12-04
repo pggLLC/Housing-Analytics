@@ -338,12 +338,12 @@
        gives 11:1 contrast (passes WCAG AAA). See light-mode definition
        at the top of this file for the rationale. */
     --on-accent:    #0a0f1d;
-    --accent2:      #fbbf24;
-    --accent2-dim:  rgba(251,191,36,.12);
+    --accent2:      #7CC3F3;
+    --accent2-dim:  rgba(124,195,243,.14);
     --good:         #34d399;
     --good-dim:     rgba(52,211,153,.12);
-    --warn:         #fbbf24;
-    --warn-dim:     rgba(251,191,36,.12);
+    --warn:         #F4A37A;
+    --warn-dim:     rgba(244,163,122,.14);
     --bad:          #f87171;
     --bad-dim:      rgba(248,113,113,.12);
     --info:         #60a5fa;
@@ -388,7 +388,7 @@
   --chart-1: #5b9bd5;
   --chart-2: #38bdf8;
   --chart-3: #0fd4cf;
-  --chart-4: #fbbf24;
+  --chart-4: #D98BB8;
   --chart-5: #4ade80;
   --chart-6: #fb923c;
   --chart-7: #f87171;
@@ -1871,12 +1871,12 @@ html.dark-mode {
   --accent:        #0fd4cf;
   --accent-dim:    rgba(15,212,207,.12);
   --on-accent:     #0a0f1d; /* F122 — see top of file for paired-token rationale */
-  --accent2:       #fbbf24;
-  --accent2-dim:   rgba(251,191,36,.12);
+  --accent2:       #7CC3F3;
+  --accent2-dim:   rgba(124,195,243,.14);
   --good:          #34d399;
   --good-dim:      rgba(52,211,153,.12);
-  --warn:          #fbbf24;
-  --warn-dim:      rgba(251,191,36,.12);
+  --warn:          #F4A37A;
+  --warn-dim:      rgba(244,163,122,.14);
   --bad:           #f87171;
   --bad-dim:       rgba(248,113,113,.12);
   --info:          #60a5fa;
@@ -2256,7 +2256,7 @@ html.dark-mode .wf-next-action--current .wf-next-action__cta:hover { color: #0a0
      #d97706 light = 2.5:1; on yellow #fbbf24 dark = 1.4:1. Now use a
      theme-aware pairing: lighten the bg in light mode (so dark text wins)
      and keep the bright yellow in dark mode with the same dark text. */
-  background: #fbbf24;
+  background: #F4A37A;
   color: #1a0a00;
 }
 html.dark-mode .wf-next-action--skipped .wf-next-action__cta {

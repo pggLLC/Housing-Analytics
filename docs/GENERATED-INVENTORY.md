@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T14:24:36.696Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T14:58:46.316Z. Do not edit by hand.
 
 ---
 
@@ -2073,13 +2073,13 @@
 | `data/states-10m.json` | 111.9 KB | ✅ | — |
 | `data/table-header-tips.json` | 15.3 KB | ✅ | — |
 | `data/tax-abatement-inventory.json` | 23.8 KB | ✅ | — |
-| `data/url-health.json` | 1.20 MB | ✅ | — |
+| `data/url-health.json` | 1.23 MB | ✅ | — |
 
 ---
 
 ## Test Files
 
-846 test files found.
+849 test files found.
 
 | File | Size |
 |------|------|
@@ -2525,7 +2525,7 @@
 | `test/lof-lazy-oz.test.js` | 1.4 KB |
 | `test/map-container-resize.test.js` | 3.1 KB |
 | `test/map-pane-order.test.js` | 3.6 KB |
-| `test/market-analysis-hub-page.test.mjs` | 66.9 KB |
+| `test/market-analysis-hub-page.test.mjs` | 67.4 KB |
 | `test/market-construction.test.js` | 6.5 KB |
 | `test/market-direction-tab.test.mjs` | 25.6 KB |
 | `test/market-geography-binding.test.mjs` | 17.9 KB |
@@ -2678,6 +2678,9 @@
 | `test/qct-dda-designation-unknown.test.js` | 10.0 KB |
 | `test/qct-dda-embedded-agreement.test.js` | 8.3 KB |
 | `test/qct-dda-same-origin.test.js` | 3.1 KB |
+| `test/quality-gate.test.js` | 8.6 KB |
+| `test/quality/baseline.json` | 4.0 KB |
+| `test/quality/words.json` | 2.6 KB |
 | `test/ranking-index-augmentation-present.test.js` | 9.6 KB |
 | `test/ranking-index-county-lihtc.test.js` | 4.7 KB |
 | `test/ranking-index-no-coerced-zeros.test.js` | 10.1 KB |

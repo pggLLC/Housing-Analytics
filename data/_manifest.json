@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-04T14:25:25.852Z",
+    "generated_at": "2026-12-04T15:00:34.128Z",
     "root": "data/",
     "file_count": 2021,
-    "total_size_bytes": 249551986,
+    "total_size_bytes": 249584856,
     "kinds": {
       "json": 1972,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-04T14:25:20.972Z",
+      "mtime": "2026-12-04T14:59:31.472Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -1175,7 +1175,7 @@
       "path": "census-multifamily-co.json",
       "kind": "json",
       "size_bytes": 118702,
-      "mtime": "2026-12-03T07:37:18.404Z",
+      "mtime": "2026-12-04T15:00:31.896Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -1291,7 +1291,7 @@
       "path": "co-county-demographics.json",
       "kind": "json",
       "size_bytes": 49065,
-      "mtime": "2026-12-03T07:37:16.191Z",
+      "mtime": "2026-12-04T15:00:31.896Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -39492,7 +39492,7 @@
       "path": "multifamily-inventory-co.json",
       "kind": "json",
       "size_bytes": 102932,
-      "mtime": "2026-12-03T07:37:18.474Z",
+      "mtime": "2026-12-04T15:00:31.897Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -39550,7 +39550,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16274,
-      "mtime": "2026-12-04T14:25:23.346Z",
+      "mtime": "2026-12-04T14:59:33.904Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39574,7 +39574,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-04T14:25:22.808Z",
+      "mtime": "2026-12-04T14:59:33.324Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -43623,8 +43623,8 @@
     {
       "path": "url-health.json",
       "kind": "json",
-      "size_bytes": 1257023,
-      "mtime": "2026-11-27T16:40:26.046Z",
+      "size_bytes": 1289893,
+      "mtime": "2026-12-04T14:50:01.461Z",
       "shape": "object",
       "keys": [
         "lastSweepAt",

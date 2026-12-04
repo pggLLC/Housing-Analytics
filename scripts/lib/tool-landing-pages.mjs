@@ -97,7 +97,7 @@ export function landingPage(file, domain) {
   h1 { color: var(--pine, #1B4D3E); font-size: 2rem; line-height: 1.2; margin: 0 0 .75rem; }
   .lede { font-size: 1.15rem; margin: 0 0 1.5rem; }
   .open { display: inline-block; background: var(--pine, #1B4D3E); color: var(--on-fill, #FFFFFF); padding: .8rem 1.3rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
-  .open:focus-visible, a:focus-visible { outline: 3px solid var(--gold, #F2C14E); outline-offset: 2px; }
+  .open:focus-visible, a:focus-visible { outline: 3px solid var(--gold, #4AA8E8); outline-offset: 2px; }
   h2 { font-size: 1.05rem; margin: 2rem 0 .5rem; }
   ul { padding-left: 1.2rem; margin: 0; }
   li { margin: .25rem 0; }

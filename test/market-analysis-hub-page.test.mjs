@@ -611,11 +611,13 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
   b.release(); await new Promise(r => setTimeout(r, 50));
   ok(b.pressed.length === 1 && b.status().startsWith('Pin dropped at '), 'once the data has loaded, the point should be found (no label, no "Site from Market check")');
   // With the market area: once the picker has loaded round the site, Market check's tracts replace its pick, the reason
-  // is written, and Run Analysis is pressed once. Without it, the 4-mile pick runs as it stands.
+  // is written, and Run Analysis is pressed once. Without it, the site is placed and nothing is run: pressing Run on the
+  // unedited 4-mile ring only raised the page's blocking "Run anyway?" box on opening (signed-in check, 4 Dec 2026).
   ok(/readyAt:\s+readyAt,/.test(picker) && /_readyAt = \{ lat: lat, lon: lon \};/.test(picker), 'js/pma-tract-picker.js no longer says where it finished loading (readyAt), which the site link waits on');
-  const withPicker = async (query, { count = 5, at = [37.2256, -107.5981], pre = '', method = null } = {}) => {
+  const withPicker = async (query, { count = 5, at = [37.2256, -107.5981], pre = '', method = null, origin, before } = {}) => {
     const got = { set: null, why: pre, runs: 0, tabs: 0 };
-    const r = await run(query, { setup: (w) => {
+    const r = await run(query, { origin, setup: (w) => {
+      if (before) before(w);
       const d = w.document, btn = d.createElement('button'), ta = d.createElement('textarea');
       btn.id = 'pmaRunBtn'; ta.id = 'pmaTractRationale'; ta.value = pre; d.body.append(btn, ta);
       btn.addEventListener('click', () => { got.runs++; });
@@ -644,9 +646,11 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
   ok(c.why === c.ta, 'the rationale box and the picker should hold the same reason');
   ok(c.runs === 1, 'the analysis should run once (ran ' + c.runs + ')');
   const e = await withPicker('?site=37.2256,-107.5981');
-  ok(e.set === null && e.runs === 1 && e.ta === '', 'with no market area, the picker\'s own tracts should run unchanged');
+  ok(e.set === null && e.runs === 0 && e.ta === '', 'with no market area, the site should be placed and nothing run (ran ' + e.runs + ')');
+  const kr = await withPicker('', { origin: MEMBER, before: keep({ lat: 37.2256, lon: -107.5981, label: 'Bayfield test point' }) });
+  ok(kr.set === null && kr.runs === 0, 'the member\'s kept site should be placed without running the analysis (ran ' + kr.runs + ')');
   const f = await withPicker('?site=37.2256,-107.5981&tr=12345.abc');
-  ok(f.set === null && f.runs === 1, 'tract numbers that are not 9 digits should be ignored');
+  ok(f.set === null && f.runs === 0, 'tract numbers that are not 9 digits should be ignored (no area, so nothing runs)');
   // A rural site where nothing could be picked (no centroid within 12 miles): the market area still comes in and runs.
   const g = await withPicker('?site=37.7666,-108.9067&tr=033972100&tl=' + encodeURIComponent('Dove Creek area'), { count: 0, at: [37.7666, -108.9067] });
   ok(g.set && g.set.join() === '08033972100' && g.runs === 1, 'with an empty auto-pick, the market area should still be put in and run (set ' + g.set + ', ran ' + g.runs + ')');
