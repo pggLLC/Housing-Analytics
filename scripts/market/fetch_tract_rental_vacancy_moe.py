@@ -26,7 +26,6 @@ estimates disagree with acs_tract_metrics_co.json (the two must be the same ACS 
 """
 
 import json
-import sys
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -111,4 +110,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
