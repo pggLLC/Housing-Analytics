@@ -645,7 +645,8 @@
       var big = (/<strong class="hh-n">([^<]+)<\/strong>/.exec(x[1]) || [])[1] || '';
       return '<li><span class="hh-tag hh-tag-' + x[0].replace(/\W+/g, '').toLowerCase() + '">' + esc(x[0]) + '</span>' +
         (big ? '<span class="hh-fig" aria-hidden="true">' + big + '</span>' : ' ') + x[1] +
-        ' <span class="hf-why">' + esc(x[2]) + '</span> <a class="hh-s" href="' + esc(x[4]) + '">' + esc(x[3]) + '</a></li>';
+        // Why it matters folds under its figure (paul, 4 Dec 2026, visual redesign: fold, not delete).
+        ' <details class="hf-whyd"><summary>Why it matters</summary><span class="hf-why">' + esc(x[2]) + '</span></details> <a class="hh-s" href="' + esc(x[4]) + '">' + esc(x[3]) + '</a></li>';
     }).join('') + '</ol><p class="swipe-hint" aria-hidden="true">Swipe for all five →</p></section>';
   }
 
@@ -807,6 +808,12 @@
   var OWNER_KINDS = ['property-tax-relief'];
   var OWNER_IDS = ['colorado-wap-weatherization'];
 
+  // Help right now: the first number to call, drawn as one bar at the top of Renting (visual redesign, 4 Dec 2026).
+  function callBar(c) {
+    var I = global.LabIcon;
+    return '<aside class="help-call" aria-label="' + esc(c.title) + '">' + (I ? I.svg('phone', 'help-call-ic') : '') + '<div><p class="help-call-t">' + esc(c.title) + '</p>' +
+      '<p class="help-call-n">' + esc(c.phone) + '</p><p>' + esc(c.text) + ' <a href="' + esc(c.link[1]) + '">' + esc(c.link[0]) + ' ↗</a></p></div></aside>';
+  }
   function helpCard(c) {
     return '<article class="help-card"><h3>' + esc(c.title) + '</h3>' + (c.phone ? '<p class="help-phone">' + esc(c.phone) + '</p>' : '') +
       '<p>' + esc(c.text) + '</p><p><a href="' + esc(c.link[1]) + '">' + esc(c.link[0]) + ' ↗</a></p></article>';
@@ -819,8 +826,10 @@
       '<p class="help-worth">' + esc(worth(p)) + '</p>' +
       // The program's own plain summary, as the live Help for Homebuyers card shows it (QA 11-09).
       (p.plain_summary ? '<p>' + esc(p.plain_summary) + '</p>' : '') +
+      // Who it is for and how to start fold under the card's summary (word plan, 4 Dec 2026); the words are unchanged.
+      '<details class="kit-fold help-more"><summary>Who it’s for and how to start</summary>' +
       '<p><span class="rc-k">Who it’s for</span> ' + esc(p.who_its_for) + '</p>' +
-      '<p><span class="rc-k">How to start</span> ' + esc(p.how_to_start) + '</p>' +
+      '<p><span class="rc-k">How to start</span> ' + esc(p.how_to_start) + '</p></details>' +
       '<p class="note"><a href="' + esc(p.source_url) + '">Program page ↗</a> · checked ' + esc(p.last_verified) + '</p></article>';
   }
 
@@ -833,11 +842,13 @@
         return '<a href="#/assistance' + (r[0] ? '?r=' + r[0] : '') + '"' + (r[0] === region ? ' aria-current="true"' : '') + '>' + esc(r[1]) + '</a>';
       }).join('') + '</nav>' +
       '<p class="count" role="status">' + classes.length + (classes.length === 1 ? ' provider' : ' providers') + ', ' + esc(rlabel) + '.</p>' +
+      // The table folds under its count until a region is picked (word plan, 4 Dec 2026); every row is still on the page.
+      '<details class="kit-fold"' + (region ? ' open' : '') + '><summary>Show the list</summary>' +
       '<div class="table-scroll"><table><thead><tr><th scope="col">Provider</th><th scope="col">Area</th><th scope="col">What they offer</th><th scope="col">Phone</th></tr></thead><tbody>' +
       classes.map(function (h) {
         // Where a listing comes from a page other than the provider's own (a city or county list), that page is linked too, as on the old page.
         return '<tr><th scope="row"><a href="' + esc(h.url) + '">' + esc(h.name) + '</a></th><td>' + esc(h.area || '') + '</td><td>' + esc(h.offers || '') + (h.source_url && h.source_url !== h.url ? ' <a class="help-src" href="' + esc(h.source_url) + '">Source</a>' : '') + '</td><td>' + esc(h.phone || '') + '</td></tr>';
-      }).join('') + '</tbody></table></div>' +
+      }).join('') + '</tbody></table></div></details>' +
       '<p class="metric-source"><a href="' + esc(w.local_help_meta.source_url) + '">CHFA homebuyer education provider list</a> · COHO program watchlist, checked ' + esc(w.meta.last_verified) + '</p>';
   }
 
@@ -846,11 +857,13 @@
       kind: 'hub', crumbs: [{ label: 'Home', href: '#/' }, { label: 'Housing help' }], title: 'Housing help',
       answer: 'For people looking for a home to rent or buy, or trying to keep one. COHO is a data site and can’t take a single case; the groups below can. Every link goes to the official program.'
     });
-    var paths = '<ul class="help-paths">' +
-      '<li><a href="#/assistance" data-jump="help-rent"><span class="hp-t">I need a place to rent</span><span class="hp-d">Shelter, rent help, evictions, affordable rentals</span></a></li>' +
-      '<li><a href="#/assistance" data-jump="help-buy"><span class="hp-t">I want to buy a home</span><span class="hp-d">Down payment help and homebuyer classes</span></a></li>' +
-      '<li><a href="#/assistance" data-jump="help-own"><span class="hp-t">I own and need help</span><span class="hp-d">Property tax relief, repairs, foreclosure help</span></a></li></ul>';
-    var rent = '<h2 id="help-rent" tabindex="-1">Renting</h2><div class="help-cards">' + RENT.map(helpCard).join('') + '</div>' +
+    // Three big choices with drawn icons (visual redesign, paul 4 Dec 2026), the same three jumps as before.
+    var paths = T.choices([
+      { icon: 'renter', title: 'I need a place to rent', text: 'Shelter, rent help, evictions, affordable rentals', href: '#/assistance', jump: 'help-rent' },
+      { icon: 'owner', title: 'I want to buy a home', text: 'Down payment help and homebuyer classes', href: '#/assistance', jump: 'help-buy' },
+      { icon: 'keep', title: 'I own and need help', text: 'Property tax relief, repairs, foreclosure help', href: '#/assistance', jump: 'help-own' }
+    ], 'What do you need?') + callBar(RENT[0]);
+    var rent = '<h2 id="help-rent" tabindex="-1">Renting</h2><div class="help-cards">' + RENT.slice(1).map(helpCard).join('') + '</div>' +
       '<p>Your rights as a renter, legal help, vouchers and homeless services are in the <a href="#/guide/renter-help">full renter guide, in English and Spanish</a> (<a href="#/guide/renter-help?at=g-si-necesita-vivienda-ahora" lang="es">en español</a>).</p>' +
       '<p class="metric-source">As listed on the renter help page, each program read on 29 October 2026.</p>';
 
@@ -871,8 +884,9 @@
     var buy = '<h2 id="help-buy" tabindex="-1">Buying a home</h2>' +
       '<p>First, see <a href="#/for-sale">what a household at each income can pay</a> against what homes cost in your town. Then the programs below can close the gap.</p>' +
       '<aside class="callout"><h3>Start here</h3><p>These cards explain programs in plain terms. They are not a substitute for a lender, tax professional, program administrator or HUD-approved housing counselor. Terms change, funding can pause, and eligibility depends on your household, lender, property and timing.</p>' +
+      '<details class="kit-fold"><summary>Quick terms and the usual next step</summary>' +
       '<p>Quick terms: <strong>DPA</strong> means down-payment assistance. <strong>AMI</strong> means area median income. A <strong>tax credit</strong> reduces tax owed dollar for dollar; a deduction reduces taxable income.</p>' +
-      '<p>For CHFA programs the next step is usually a participating lender and <a href="https://www.chfainfo.com/homeownership/homebuyer-education">CHFA-approved homebuyer education ↗</a>. For tax credits, talk with a tax professional before counting a benefit in your budget.</p></aside>' +
+      '<p>For CHFA programs the next step is usually a participating lender and <a href="https://www.chfainfo.com/homeownership/homebuyer-education">CHFA-approved homebuyer education ↗</a>. For tax credits, talk with a tax professional before counting a benefit in your budget.</p></details></aside>' +
       levels.map(function (l) { return (levels.length > 1 ? '<h3>' + esc(l[0]) + '</h3>' : '') + '<div class="help-cards">' + l[1].map(function (p) { return programCard(p, levels.length > 1 ? 'h4' : 'h3'); }).join('') + '</div>'; }).join('') +
       '<p>Every program COHO tracks, with its status, who runs it and its official source, including ones that have ended or are only proposed, is on the <a href="#/guide/homebuyer-help">full Help for Homebuyers page</a>.</p>' +
       '<details class="review-rules"><summary>Data sources and review rules</summary><ul>' +

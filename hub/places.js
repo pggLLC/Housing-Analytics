@@ -487,11 +487,15 @@
       burden;
     var range = st.short > 0 && st.moe != null ? '<p class="lw-moe">' + esc(small ? 'HUD\u2019s sample is small here: likely anywhere from ' + num(lo) + ' to ' + num(hi) + ' homes short.'
       : 'HUD\u2019s estimate has a margin of error: likely ' + num(lo) + ' to ' + num(hi) + ' homes short.') + '</p>' : '';
+    // paul, 4 Dec 2026 ("show it, don't write it"; visual redesign, Home and place page first): the two bars share one
+    // scale and both start with the homes left for this band, so the green parts line up and the rest of the renter bar
+    // is what is left over: the shortfall where the story band's count holds on its face (renters = left + short).
     var max = Math.max(st.hh, st.priced) || 1, pct = function (v) { return (Math.max(v, 0) / max * 100).toFixed(1) + '%'; };
+    var met = Math.min(st.get, st.hh), without = Math.max(st.hh - met, 0), isShort = without > 0 && without === st.short;
     var bars = '<div class="lw-bars" aria-hidden="true">' +
-      '<div class="lw-row"><span class="lw-rl">Renter households</span><span class="lw-track"><i class="lw-hh" style="width:' + pct(st.hh) + '"></i></span><b class="lw-n">' + n(st.hh) + '</b></div>' +
       '<div class="lw-row"><span class="lw-rl">Homes priced for them</span><span class="lw-track"><i class="lw-get" style="width:' + pct(st.get) + '"></i><i class="lw-oth" style="width:' + pct(st.others) + '"></i></span><b class="lw-n">' + n(st.priced) + '</b></div>' +
-      '<ul class="lw-key"><li><i class="lw-get"></i>Left for them: ' + n(st.get) + '</li><li><i class="lw-oth"></i>Rented by higher earners: ' + n(st.others) + '</li></ul></div>';
+      '<div class="lw-row"><span class="lw-rl">Renter households</span><span class="lw-track"><i class="lw-get" style="width:' + pct(met) + '"></i><i class="lw-hh" style="width:' + pct(without) + '">' + (without / max >= 0.2 ? '<em>' + (isShort ? n(without) + ' short' : n(without)) + '</em>' : '') + '</i></span><b class="lw-n">' + n(st.hh) + '</b></div>' +
+      '<ul class="lw-key"><li><i class="lw-get"></i>Left for them: ' + n(st.get) + '</li><li><i class="lw-oth"></i>Rented by higher earners: ' + n(st.others) + '</li>' + (without > 0 ? '<li><i class="lw-hh"></i>' + (isShort ? 'Short' : 'Without one') + ': ' + n(without) + '</li>' : '') + '</ul></div>';
     var lifted = rows.filter(function (r) { return r.own != null && r.short > r.own; });
     var hasCensus = rows.some(function (r) { return r.census != null; });
     var table = '<table class="lw-table" data-nosort><caption>Every income band</caption><thead><tr><th scope="col">Renters</th><th scope="col">Households</th><th scope="col">Homes priced for them</th><th scope="col">Higher earners rent</th><th scope="col">Left for them</th><th scope="col">Short (HUD)</th>' + (hasCensus ? '<th scope="col">Short on price alone (Census)</th>' : '') + '</tr></thead><tbody>' +
@@ -504,9 +508,9 @@
         return src ? 'the gap ' + at(src.band) + ' carries up to \u2264' + r.band + '%' : 'a gap at a lower income carries up to \u2264' + r.band + '%';
       }).join('; ') + '.</p>' : '');
     // paul, 28 Nov ("how do we know this? please make it clear"): where every number comes from, in one line.
-    var how = '<p class="lw-how"><strong>How we know:</strong> HUD\u2019s CHAS counts for ' + esc(String(hud.vintage || '2018-2022').replace('-', '\u2013')) + ', built from the Census Bureau\u2019s American Community Survey. ' +
+    var how = '<details class="lw-howf"><summary>How we know</summary><p class="lw-how"><strong>How we know:</strong> HUD\u2019s CHAS counts for ' + esc(String(hud.vintage || '2018-2022').replace('-', '\u2013')) + ', built from the Census Bureau\u2019s American Community Survey. ' +
       'They count renter households by income, rentals by rent, and the income of the household living in each rental. A home is priced for a band when its rent is no more than 30% of the band\u2019s income limit. ' +
-      'HUD rounds most counts to the nearest 5, and small towns carry wide margins.' + (range ? ' The likely range combines HUD\u2019s published margin for each count it rests on.' : '') + '</p>';
+      'HUD rounds most counts to the nearest 5, and small towns carry wide margins.' + (range ? ' The likely range combines HUD\u2019s published margin for each count it rests on.' : '') + '</p></details>';
     // paul, 1 Dec ("WHY NOT BOTH AND WHY THEY DIFFER?", then "build both"): the two counts sit side by side in the
     // table above, and this says why they differ. It replaces the Census shortfall that the Overview finding, the two
     // "Homes short" glance cards and the share card each repeated lower on the page.
@@ -519,7 +523,7 @@
     // One answer, one next step (paul 2 Dec 2026, "build 1 to 3"): the story band, its bars and how we know stay open;
     // every band and the Census count beside HUD's fold under one summary, so the first screen holds one answer.
     var more = '<details class="lw-bands"><summary>Every income band' + (hasCensus ? ', with the Census count beside HUD\u2019s' : '') + '</summary>' + table + census + '</details>';
-    return { st: st, head: head, story: story, body: '<p class="lw-story">' + esc(story) + '</p>' + bars + range + how + more };
+    return { st: st, head: head, story: story, body: bars + '<p class="lw-story">' + esc(story) + '</p>' + range + how + more }; // picture first, then the words (4 Dec 2026)
   }
 
   function useHref(entry) {
@@ -687,13 +691,7 @@
       // By region, not one statewide list (paul, 26 Nov 2026: one list by count was all Front Range cities, COHO's deals
       // are mostly rural, and a top five of rural towns never reached the San Luis Valley). Six regions, each county in
       // one; the top three places in each, by count, each region's bars scaled to its own first place. Same figures.
-      var REGIONS = [
-        ['Western Slope', '077 045 085 029 107 081 103 091 113', 'Mesa, Garfield, Montrose, Delta, Routt, Moffat, Rio Blanco, Ouray, San Miguel'],
-        ['Mountains', '037 117 097 049 057 065 093 015 051 019 047 119 043 027 053', 'Eagle, Summit, Pitkin, Grand, Jackson, Lake, Park, Chaffee, Gunnison, Clear Creek, Gilpin, Teller, Fremont, Custer, Hinsdale'],
-        ['Southwest', '067 083 007 033 111', 'La Plata, Montezuma, Archuleta, Dolores, San Juan'],
-        ['San Luis Valley', '003 021 023 079 105 109', 'Alamosa, Conejos, Costilla, Mineral, Rio Grande, Saguache'],
-        ['Plains and southeast', '075 087 115 095 125 121 063 017 073 039 061 099 011 089 025 009 071 055', 'Logan, Morgan, Sedgwick, Phillips, Yuma, Washington, Kit Carson, Cheyenne, Lincoln, Elbert, Kiowa, Prowers, Bent, Otero, Crowley, Baca, Las Animas, Huerfano'],
-        ['Front Range', '069 123 013 014 001 031 005 059 035 041 101', 'Larimer, Weld, Boulder, Broomfield, Adams, Denver, Arapahoe, Jefferson, Douglas, El Paso, Pueblo']];
+      var REGIONS = global.LabUI.REGIONS;
       var regionOf = {};
       REGIONS.forEach(function (r, i) { r[1].split(' ').forEach(function (c) { regionOf['08' + c] = i; }); });
       var ranked = profiles.map(function (e) {

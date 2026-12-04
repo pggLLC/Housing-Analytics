@@ -1936,7 +1936,7 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 /* The ladder as one story (site/places.js ladderWho; paul, 26-27 Nov): a plain sentence, one pair of bars for the
    band the headline names, a table of every band, and the Census price-only count folded away. */
 .ladder-who .lw-story { margin: .5rem 0 .75rem; font-size: 16px; line-height: 1.5; color: var(--ink); max-width: 60rem; }
-.ladder-who .lw-bars { margin: 0 0 .9rem; }
+.ladder-who .lw-bars { margin: .75rem 0 .9rem; }
 .ladder-who .lw-row { display: grid; grid-template-columns: minmax(0, 1fr) 3.2rem; grid-template-areas: 'l l' 't n'; column-gap: .6rem; align-items: center; margin: .35rem 0; }
 .ladder-who .lw-rl { grid-area: l; font-size: 13.5px; color: var(--ink-soft); }
 .ladder-who .lw-track { grid-area: t; height: 22px; background: var(--track); border-radius: 5px; display: flex; overflow: hidden; }
@@ -1948,6 +1948,11 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 .ladder-who .lw-key { list-style: none; margin: .4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: 14px; font-weight: 600; }
 .ladder-who .lw-key li { display: inline-flex; align-items: center; gap: .4rem; }
 .ladder-who .lw-key i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; flex: none; }
+.ladder-who .lw-track i.lw-hh { position: relative; }
+.ladder-who .lw-track i.lw-hh em { position: absolute; inset: 0 auto 0 .45rem; display: flex; align-items: center; font-style: normal; font-size: 13px; font-weight: 700; color: var(--on-fill); white-space: nowrap; }
+.ladder-who .lw-howf { margin: 0 0 .6rem; }
+.ladder-who .lw-howf > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: var(--pine); text-decoration: underline; text-underline-offset: 3px; }
+.ladder-who .lw-howf > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .ladder-who .lw-how { margin: 0 0 .9rem; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); max-width: 60rem; }
 /* The shortfall's likely range from HUD's margins (paul 3 Dec 2026, the fairer line): read with the bars, before how we know. */
 .ladder-who .lw-moe { margin: 0 0 .75rem; font-size: 14px; line-height: 1.45; font-weight: 600; color: var(--ink); max-width: 60rem; }
@@ -2006,3 +2011,43 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 .dola-kit-msg { margin: 0; color: var(--rust); }
 .fs-help { margin: 0.25rem 0 0.75rem; padding-left: 1.2rem; }
 .fs-help li { margin: 0.3rem 0; }
+
+/* Picture kit (visual redesign, 4 Dec 2026). Flow: numbered stations on a rail, a row on wide screens and a column
+   on phones, so a sequence reads as a picture. Dots: a drawn count. Choices: big icon forks. Colours from palette.css. */
+.kit-flow { margin: 1rem 0 1.25rem; padding: 1rem 1.1rem .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.kit-flow-t { margin: 0 0 .75rem; font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+.kit-flow-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.kit-flow-steps > li { position: relative; display: grid; align-content: start; grid-template-columns: 2rem minmax(0, 1fr); gap: .7rem; padding: 0 0 .9rem; }
+.kit-flow-steps > li::before { content: ""; position: absolute; left: calc(1rem - 2px); top: 2rem; bottom: 0; width: 4px; background: var(--slate); border-radius: 2px; }
+.kit-flow-steps > li:last-child { padding-bottom: 0; }
+.kit-flow-steps > li:last-child::before { display: none; }
+.kit-flow-n { width: 2rem; height: 2rem; border-radius: 50%; border: 3px solid var(--slate); background: var(--card); display: grid; place-items: center; font-weight: 700; font-size: .9rem; color: var(--ink); position: relative; }
+.kit-flow-steps > li:last-child .kit-flow-n { background: var(--slate); color: var(--on-fill); }
+.kit-flow-b { display: grid; gap: .15rem; align-content: start; padding-top: .2rem; min-width: 0; }
+.kit-flow-b > b { font-size: 1rem; color: var(--ink); line-height: 1.3; }
+.kit-flow-b > span:not(.kit-dots) { font-size: .93rem; line-height: 1.45; color: var(--ink-soft); }
+.kit-flow-src { font-size: .8rem; color: var(--muted); }
+@media (min-width: 900px) {
+  .kit-flow-steps { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: .9rem; }
+  .kit-flow-steps > li { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: 0; }
+  .kit-flow-steps > li::before { left: 2rem; right: calc(-.9rem - 2px); top: calc(1rem - 2px); bottom: auto; width: auto; height: 4px; }
+}
+.kit-dots { display: flex; flex-wrap: wrap; gap: 4px; margin: .35rem 0 .2rem; max-width: 18rem; }
+.kit-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--track); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.kit-dots i.on { background: var(--gold); box-shadow: none; }
+.kit-choices { list-style: none; margin: 1rem 0 1.25rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: .75rem; }
+.kit-choices a { display: grid; grid-template-columns: 3rem minmax(0, 1fr); grid-template-rows: auto auto; column-gap: .8rem; align-items: center; min-height: 44px; padding: .85rem 1rem; background: var(--card); border: 1px solid var(--line-strong); border-radius: 12px; text-decoration: none; color: var(--ink); }
+.kit-choices a:hover .kit-choice-t { text-decoration: underline; }
+.kit-choices a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.kit-choices .kit-ic { grid-row: 1 / 3; width: 3rem; height: 3rem; padding: .55rem; border-radius: 50%; background: var(--member-bg); color: var(--slate); stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kit-choice-t { font-weight: 700; font-size: 1.05rem; }
+.kit-choice-d { font-size: .9rem; color: var(--ink-soft); }
+.kit-fold { margin: .5rem 0 1rem; }
+.kit-fold > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--slate-text); }
+.help-call { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .9rem; align-items: start; margin: .5rem 0 1rem; padding: 1rem 1.1rem; background: var(--pine-deep); color: var(--on-dark); border-radius: 12px; }
+.help-call p { margin: 0 0 .25rem; }
+.help-call a { color: var(--on-dark); }
+.help-call-t { font-weight: 600; color: var(--on-dark-soft); }
+.help-call-n { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+.help-call .help-call-ic { width: 3rem; height: 3rem; padding: .6rem; border-radius: 50%; background: var(--slate); color: var(--on-fill); }
+.help-more > summary { font-size: .93rem; }
