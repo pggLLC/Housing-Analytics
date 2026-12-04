@@ -437,12 +437,19 @@
     return 'coho-' + model.id + '-' + model.exportedAt.slice(0, 10);
   }
 
+  // The COHO Analytics brand lines under the data (js/components/coho-brand.js): the header stays on line 1.
+  function brandCsv(text, model) {
+    if (!global.CohoBrand) return text;
+    return global.CohoBrand.csvAppend(text, { title: model.title, date: model.exportedAt.slice(0, 10),
+      original: model.sources.filter(function (s) { return !s.missing; }).map(function (s) { return s.provider || s.name; }).join('; ') });
+  }
+
   function csvBundle(model) {
     var base = fileBase(model);
     return {
       name: base + '.zip',
       blob: zip([
-        { name: base + '.csv', content: toCsv(dataTable(model)) },
+        { name: base + '.csv', content: brandCsv(toCsv(dataTable(model)), model) },
         { name: base + '-indicators.csv', content: toCsv(indicatorsTable(model)) },
         { name: base + '-sources.csv', content: toCsv(sourcesTable(model)) },
         { name: 'README.txt', content: readme(model) }
@@ -492,7 +499,8 @@
     });
     addSheet(wb, 'Indicators', indicatorsTable(model), { maxWidth: 80, wrap: true });
     addSheet(wb, 'Sources', sourcesTable(model), { maxWidth: 60, wrap: true });
-    addSheet(wb, 'About', aboutTable(model), { maxWidth: 100, wrap: true });
+    if (global.CohoBrand) global.CohoBrand.xlsxCover(wb, { title: model.title, rows: aboutTable(model).slice(1) });
+    else addSheet(wb, 'About', aboutTable(model), { maxWidth: 100, wrap: true });
     return wb.xlsx.writeBuffer().then(function (buf) {
       return new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
     });
@@ -520,6 +528,15 @@
     return loadScript(BASE + 'js/data-source-inventory.js', function () {
       return !!(global.DataSourceInventory && global.DataSourceInventory.getSources);
     });
+  }
+
+  // The logo and brand lines every download carries; a download still works without them.
+  // Never waits more than 4 seconds: a slow or blocked logo must not hold up the file.
+  function ensureBrand() {
+    var load = loadScript(BASE + 'js/components/coho-brand.js', function () { return !!global.CohoBrand; })
+      .then(function () { return global.CohoBrand.ready(); });
+    return Promise.race([load, new Promise(function (r) { setTimeout(r, 4000); })])
+      .catch(function () { /* the file says COHO Analytics in words */ });
   }
 
   function ensureExcel() {
@@ -578,7 +595,7 @@
    * tests can read the file a click would produce.
    */
   function build(table, format) {
-    return ensureInventory().catch(function () { /* sources sheet notes the gap */ }).then(function () {
+    return Promise.all([ensureInventory().catch(function () { /* sources sheet notes the gap */ }), ensureBrand()]).then(function () {
       var model = collect(table);
       if (!model.rows.length) throw new Error('This table has no rows to download yet.');
       if (format !== 'xlsx') {
@@ -787,7 +804,7 @@
     // the same CSV, zip, sheet and Sources code.
     _internal: {
       zip: zip, toCsv: toCsv, addSheet: addSheet, sourcesTable: sourcesTable,
-      fileUrl: fileUrl, ensureExcel: ensureExcel, inventorySources: inventorySources
+      fileUrl: fileUrl, ensureExcel: ensureExcel, ensureBrand: ensureBrand, inventorySources: inventorySources
     },
     buildDataset: buildDataset,
     _zip: zip,

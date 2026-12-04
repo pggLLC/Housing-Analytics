@@ -175,6 +175,8 @@ function stubExcel(log) {
   Worksheet.prototype.eachRow = function (fn) { this.rows.forEach((r) => fn({})); };
   function Workbook() { this.sheets = []; log.push(this); this.xlsx = { writeBuffer: () => Promise.resolve(new Uint8Array([80, 75])) }; }
   Workbook.prototype.addWorksheet = function (name) { const ws = new Worksheet(name); this.sheets.push(ws); return ws; };
+  // As ExcelJS: the sheets in the order they were added (the writer then sorts them by orderNo).
+  Object.defineProperty(Workbook.prototype, 'worksheets', { get() { return this.sheets.slice(); } });
   return { Workbook };
 }
 
@@ -234,6 +236,8 @@ async function modelChecks() {
   w.TableExportRegistry = { tables: { 'fixture-table': { title: 'Fixture table', description: 'One row per fixture place.', sources: ['fred-data', 'not-a-source'], selection: { County: '#pick', 'Fixture option': '#opt' }, notes: 'Fixture note.' } } };
   const fredName = inventoryById['fred-data'].name;
   w.eval(read('js/data-source-inventory.js'));
+  // The COHO Analytics brand (js/components/coho-brand.js): no logo file under jsdom, so the name in words.
+  w.eval(read('js/components/coho-brand.js'));
   w.eval(read('js/components/table-export.js'));
   const TX = w.TableExport;
   const table = w.document.querySelector('table');
@@ -264,10 +268,16 @@ async function modelChecks() {
   const dsFiles = unzip(Buffer.from(await ds.blob.arrayBuffer()));
   const dsBase = ds.name.replace(/\.zip$/, '');
   assert.ok(dsFiles[dsBase + '-series.csv'] && dsFiles[dsBase + '-series-observations.csv'], `the series and, on their own file, their observations; saw ${Object.keys(dsFiles).join(', ')}`);
-  const seriesCsv = parseCsv(dsFiles[dsBase + '-series.csv']);
+  // Each data file ends with the COHO Analytics brand lines after one blank line; the records come before them.
+  const branded = (rows, what) => {
+    const t = rows.slice(-3);
+    assert.ok(t[0].length === 1 && t[0][0] === '' && /^Source: COHO Analytics \(cohoanalytics\.com\)/.test(t[1][0]) && /^Downloaded \d{4}-\d{2}-\d{2}\./.test(t[2][0]), what + ' ends with the brand lines');
+    return rows.slice(0, -3);
+  };
+  const seriesCsv = branded(parseCsv(dsFiles[dsBase + '-series.csv']), 'series.csv');
   assert.equal(seriesCsv.length - 1, Object.keys(fred.series).length, 'one row per series');
   assert.equal(seriesCsv[0][0], 'key', 'an object collection gets its key as the first column');
-  const obsCsv = parseCsv(dsFiles[dsBase + '-series-observations.csv']);
+  const obsCsv = branded(parseCsv(dsFiles[dsBase + '-series-observations.csv']), 'series-observations.csv');
   const obsTotal = Object.values(fred.series).reduce((n, x) => n + (x.observations || []).length, 0);
   assert.equal(obsCsv.length - 1, obsTotal, 'every observation, joined back by the series key');
   assert.equal(obsCsv[0][0], 'series key');
@@ -315,6 +325,11 @@ async function modelChecks() {
   const data = parseCsv(files[base + '.csv']);
   assert.deepEqual(data[0], [...labels, 'Notes from the page (unavailable values and caveats)']);
   assert.deepEqual(data[2].slice(0, 5), ['Beta', '', '', '08003', '0'], 'blank, not 0, in the CSV');
+  // The brand lines close the file after one blank line; the header stays on line 1.
+  const tail = data.slice(-3);
+  assert.deepEqual(tail[0], [''], 'one blank line between the data and the brand lines');
+  assert.match(tail[1][0], /^Source: COHO Analytics \(cohoanalytics\.com\), \u201CFixture table\u201D$/u);
+  assert.match(tail[2][0], /^Downloaded \d{4}-\d{2}-\d{2}\. Original data: .+\.$/);
   const ind = parseCsv(files[base + '-indicators.csv']);
   for (const c of m.columns) {
     const row = ind.find((r) => r[0] === c.label);
@@ -333,6 +348,11 @@ async function modelChecks() {
   const x = await TX.build(table, 'xlsx');
   assert.equal(x.format, 'xlsx');
   assert.deepEqual(plain(log[0].sheets.map((s) => s.name)), ['Data', 'Indicators', 'Sources', 'About']);
+  // The About sheet is the branded cover, and it opens first (ExcelJS writes sheets in orderNo order).
+  const about = log[0].sheets.find((s) => s.name === 'About');
+  assert.equal(about.orderNo, 0, 'the About cover is the first tab');
+  assert.ok(log[0].sheets.filter((s) => s !== about).every((s) => s.orderNo > 0), 'every other sheet follows the cover');
+  assert.ok(about.rows.some((r) => r[0] === 'Made by' && /COHO Analytics \(cohoanalytics\.com\)/.test(r[1])), 'the cover names the publisher');
   const sheet = (n) => log[0].sheets.find((s) => s.name === n).rows;
   assert.deepEqual(plain(sheet('Data')), plain(TX.tables.data(m)));
   assert.equal(sheet('Data')[2][1], null, 'blank, not 0, in Excel');
