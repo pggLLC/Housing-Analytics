@@ -37,8 +37,28 @@
       diagram: function (g) { return partners() + payStack(g) + creditCompare(g); },
       // What a newcomer needs stays open; every other panel folds shut behind a one-line summary.
       // Keys are section id / panel number. The summaries are the lab's, from each panel's own text.
-      open: ['key-concepts/0', 'key-concepts/1'],
+      // Word plan (paul 4 Dec 2026, "go with your picks"): the flow above now carries the first screen, so the two
+      // panels that stayed open fold too, each behind a line from its own text. Nothing is removed.
+      open: [],
+      // The three parties in words fold under the drawing of them.
+      introFold: 'The three parties, in words: the developer, the housing agency and the investor',
+      // How a tax credit becomes homes, in five stations. Each station carries one of the guide's key facts with
+      // its source, so the flow replaces the facts strip without losing a figure.
+      flow: function () {
+        var T = global.LabTpl, F = GUIDES['lihtc-basics'].facts;
+        if (!T || !T.flow) return '';
+        return T.flow({ id: 'lihtc-flow', title: 'How a tax credit becomes homes', steps: [
+          { title: 'CHFA awards the credits', text: F[2].value + ' ' + F[2].label + '.', html: T.dots(32, 14, '14 of 32 applications funded'), src: [F[2].source, F[2].href] },
+          { title: 'Or bonds bring them', text: 'The 4% path: tax-exempt bonds carry the credits. ' + F[3].value + ' ' + F[3].label + '.', src: [F[3].source, F[3].href] },
+          { title: 'A syndicator sells them', text: 'to investors, usually banks, who pay cash up front for credits they claim over 10 years.' },
+          // The two credit facts in one line: same figures and conditions as the facts above, shorter.
+          { title: 'The cash builds the homes', text: 'For each $1M of eligible basis (building costs, not land), when every home is affordable: about $90K a year in 9% credits or $40K in 4% credits, for 10 years. At $0.82 and $0.83 per credit dollar that is about $740K or $330K of cash up front. Less debt means lower rents.', src: [F[0].source, F[0].href] },
+          { title: 'Rents stay low', text: F[4].value + ': ' + F[4].label + '.', src: [F[4].source, F[4].href] }
+        ] });
+      },
       fold: {
+        'key-concepts/0': 'Same federal credit, two ways in: 9% is won in CHFA\u2019s yearly contest, 4% comes with tax-exempt bonds. Two questions decide which, with award counts for 2024 to 2026 and a side-by-side table.',
+        'key-concepts/1': 'Not \u201c15 years and done\u201d: credits for 10 years, compliance for 15, then an extended use agreement for 30 or more, and why qualified-contract exits are rare in Colorado.',
         'developers/0': 'The timeline phase by phase, from site and market study through construction, lease-up and compliance.',
         'developers/1': 'A sample $25M, 100-home budget: tax credit equity covers 56% and the permanent loan 30%.',
         'key-concepts/2': 'An award does not guarantee closing. The risks that stall Colorado deals, such as water supply, with the Colorado rule behind each.',
@@ -466,8 +486,8 @@
         // Inside the public site the guide's own page stays one link away (?classic=1 holds it open; see js/path-resolver.js).
         : g.here ? (gStamp ? gStamp + ' ' : '') + '<a class="guide-own" href="' + esc(g.live) + '?classic=1">Open this guide as its own page</a>.'
         : 'From the full <a href="' + esc(g.live) + '">' + esc(g.title) + '</a> guide.' + (gStamp ? ' ' + gStamp : ''),
-      facts: conf.facts
-    }) + (conf.download ? T.printBar({ word: 'coho-' + slug }) : '') +
+      facts: conf.flow ? null : conf.facts
+    }) + (conf.flow ? conf.flow() : '') + (conf.download ? T.printBar({ word: 'coho-' + slug }) : '') +
       // The live page's own header lines: its disclaimer, kind and dated byline.
       // One- to three-word kickers ("Guide", "Platform") repeat the page kind the lab already shows, so only
       // the longer lines are drawn; the record keeps them all.
@@ -480,7 +500,7 @@
       }).join('') + '</ol></aside>' : '') +
       '<div class="guide-layout">' + T.onThisPage(sections) +
       '<article class="guide-body">' +
-      (hasStart ? '<section id="g-start" tabindex="-1"><h2>' + esc(startTitle) + '</h2>' + (conf.fold ? g.intro : shortened(null, g.intro)) + (conf.diagram ? conf.diagram(g) : '') + '</section>' : '') +
+      (hasStart ? '<section id="g-start" tabindex="-1"><h2>' + esc(startTitle) + '</h2>' + (conf.introFold ? (conf.diagram ? conf.diagram(g) : '') + '<details class="fold"><summary><span class="fold-title">' + esc(conf.introFold) + '</span></summary><div class="panel">' + g.intro + '</div></details>' : (conf.fold ? g.intro : shortened(null, g.intro)) + (conf.diagram ? conf.diagram(g) : '')) + '</section>' : '') +
       g.sections.map(function (s) {
         // Where the Spanish starts, the switch names the other language: "English", back to where the English
         // starts (paul, 24 Nov 2026: "espanol on spanish page should say english").

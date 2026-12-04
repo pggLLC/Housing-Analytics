@@ -691,13 +691,7 @@
       // By region, not one statewide list (paul, 26 Nov 2026: one list by count was all Front Range cities, COHO's deals
       // are mostly rural, and a top five of rural towns never reached the San Luis Valley). Six regions, each county in
       // one; the top three places in each, by count, each region's bars scaled to its own first place. Same figures.
-      var REGIONS = [
-        ['Western Slope', '077 045 085 029 107 081 103 091 113', 'Mesa, Garfield, Montrose, Delta, Routt, Moffat, Rio Blanco, Ouray, San Miguel'],
-        ['Mountains', '037 117 097 049 057 065 093 015 051 019 047 119 043 027 053', 'Eagle, Summit, Pitkin, Grand, Jackson, Lake, Park, Chaffee, Gunnison, Clear Creek, Gilpin, Teller, Fremont, Custer, Hinsdale'],
-        ['Southwest', '067 083 007 033 111', 'La Plata, Montezuma, Archuleta, Dolores, San Juan'],
-        ['San Luis Valley', '003 021 023 079 105 109', 'Alamosa, Conejos, Costilla, Mineral, Rio Grande, Saguache'],
-        ['Plains and southeast', '075 087 115 095 125 121 063 017 073 039 061 099 011 089 025 009 071 055', 'Logan, Morgan, Sedgwick, Phillips, Yuma, Washington, Kit Carson, Cheyenne, Lincoln, Elbert, Kiowa, Prowers, Bent, Otero, Crowley, Baca, Las Animas, Huerfano'],
-        ['Front Range', '069 123 013 014 001 031 005 059 035 041 101', 'Larimer, Weld, Boulder, Broomfield, Adams, Denver, Arapahoe, Jefferson, Douglas, El Paso, Pueblo']];
+      var REGIONS = global.LabUI.REGIONS;
       var regionOf = {};
       REGIONS.forEach(function (r, i) { r[1].split(' ').forEach(function (c) { regionOf['08' + c] = i; }); });
       var ranked = profiles.map(function (e) {
