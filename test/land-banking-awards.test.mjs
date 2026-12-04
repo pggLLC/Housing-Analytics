@@ -168,10 +168,11 @@ ledgerAgreement(DATA);
 // ---- 4. The open-round summary says what its quotes say.
 {
   const o = DATA.meta.open_round;
-  ok(/December 31, 2026/.test(o.summary) && /December 31,\s*2026/.test(o.quote), 'the summary and quote share the closing date');
+  ok(/November 30, 2026/.test(o.summary) && /November 30,\s*2026/.test(o.quote), 'the summary and quote share the closing date');
   ok(/January 2027/.test(o.summary) && /January 2027/.test(o.quote), 'the summary and quote share the statewide start');
   ok(/\$31 million/.test(o.summary) && /\$31 million/.test(o.allocation_quote), 'the summary and quote share the amount');
   ok(/^\d{4}-\d{2}-\d{2}$/.test(o.review_by) && o.review_by >= o.checked, 'the open round carries a re-check date');
+  ok(typeof o.title === 'string' && o.title.length > 0, 'the open round names its heading');
 }
 
 // ---- 5 and 6 (the Jurisdiction Report's awards and Where to build's Prop 123 records) moved to coho-backend with

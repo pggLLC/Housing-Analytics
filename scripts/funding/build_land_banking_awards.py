@@ -298,16 +298,18 @@ def main() -> int:
                                   'Fund must be located in a jurisdiction that has completed a Proposition 123 Local Government '
                                   'Affordable Housing Commitment with the Colorado Department of Local Affairs − Division of Housing.'),
             'open_round': {
-                'checked': '2026-10-15',
-                # the rural window closes then; past it the page stops saying "apply now"
-                'review_by': '2026-12-31',
+                'checked': '2026-12-02',
+                # the statewide round is due in January 2027; past this the round must be re-checked
+                'review_by': '2027-01-31',
+                # the callout's heading: no round is open between the rural close and the statewide opening
+                'title': 'Next round',
                 # plain restatement of the two quotes below; test:land-banking-awards checks its dates and amount
-                'summary': ('Projects in rural and resort areas can apply now, until December 31, 2026 or until the money runs out. '
-                            'Projects anywhere in Colorado can apply from January 2027. About $31 million is available this year.'),
-                'quote': ('CHFA will accept applications for the Proposition 123 Land Banking program for projects located in '
-                          'Rural and Rural Resort communities* beginning September 15, 2026, and continuing through December 31, '
-                          '2026, or until funds are exhausted. Beginning January 2027, applications will be accepted for all '
-                          'projects, including those not located in Rural or Rural Resort communities.'),
+                'summary': ('The rural and resort round closed early, on November 30, 2026, because of demand. Projects '
+                            'anywhere in Colorado can apply from January 2027; CHFA has not posted the day. About $31 million '
+                            'is available this year.'),
+                'quote': ('Due to demand and funding availability, the application round closed on November 30, 2026, at '
+                          '5:00pm MT. As stated in the Fiscal Year 2027 Funding Plan, applications will be accepted for '
+                          'projects, including those not located in Rural or Rural Resort communities, beginning January 2027.'),
                 'allocation_quote': 'The FY27 total Land Banking allocation will be approximately $31 million.',
                 'source_url': PROGRAM_URL},
             'location_note': ('CHFA lists a town for each award, not an address. Each pin sits at the Census 2024 Gazetteer '
