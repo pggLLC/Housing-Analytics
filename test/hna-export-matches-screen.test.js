@@ -510,7 +510,9 @@ async function exportAll(c) {
     assert.strictEqual(words, window.__HNA_exportWords.amiGapSource[code], 'no definition, or a second one, for ' + code);
     assert(words && words !== code && /\s/.test(words), 'the reader gets the code, not words: ' + words);
     const head = summaryRow('AMI gap & affordability');
-    assert.strictEqual(head.n, 'Source: ' + words, 'workbook: ' + head.n);
+    // With HUD's rows in the section, the line names HUD CHAS for them and the Census words for the rest (Codex rehearsal, 4 Dec 2026).
+    const hudVintage = r.data.amiGap.hudVintage;
+    assert.strictEqual(head.n, 'Source: HUD rows: HUD CHAS' + (hudVintage ? ' ' + hudVintage : '') + ', affordable and available. Census rows: ' + words, 'workbook: ' + head.n);
     const codeRe = new RegExp('\\b' + code + '\\b');
     assert(!sheets.Summary.rows.some((x) => [x.k, x.v, x.n].some((c) => codeRe.test(String(c)))), 'the workbook Summary still shows the code');
     assert(!r.pdf.some((s) => codeRe.test(String(s))), 'the PDF still shows the code');
@@ -518,7 +520,7 @@ async function exportAll(c) {
     // The CSV shows both, on separate rows, so the words and the code can be matched.
     const csvWords = r.csvRows.find((x) => x[0] === 'AMI Gap Source');
     const csvCode = r.csvRows.find((x) => x[0] === 'AMI Gap Source (code)');
-    assert(csvWords && csvWords[1] === words && csvCode && csvCode[1] === code, 'CSV rows: ' + JSON.stringify([csvWords, csvCode]));
+    assert(csvWords && csvWords[1] === head.n.replace(/^Source: /, '') && csvWords[1].endsWith(words) && csvCode && csvCode[1] === code, 'CSV rows: ' + JSON.stringify([csvWords, csvCode]));
     // The transit designation row carries the exporter's words for its status, not the status code.
     const tz = summaryRow('Zone designation');
     const tzWords = Object.values(window.__HNA_exportWords.transitDesignation);
@@ -712,13 +714,17 @@ async function exportAll(c) {
       assert(!r.pdf.some((x) => typeof x === 'string' && x.startsWith('HUD households minus')), 'the PDF prints a raw HUD row');
       const pdfLab = 'Homes short, <=' + t + '% AMI (HUD CHAS';
       const pi = r.pdf.findIndex((x) => typeof x === 'string' && x.startsWith(pdfLab));
-      assert(pi !== -1 && r.pdf[pi + 1] === Number(want).toLocaleString('en-US'), `HUD ${t}%: page ${want}, PDF ${pi === -1 ? 'no row' : JSON.stringify(r.pdf[pi + 1])}`);
+      // With the likely range the place page shows beside it: HUD's 90% margin, each end to the nearest 10, low end at least 0.
+      const moe = tiers[t].homes_short_nested_moe_90, r10 = (x) => Math.round(x / 10) * 10;
+      const rangeTxt = typeof moe === 'number' && want > 0 ? ' (likely ' + Math.max(0, r10(want - moe)).toLocaleString('en-US') + '-' + r10(want + moe).toLocaleString('en-US') + ')' : '';
+      assert(pi !== -1 && r.pdf[pi + 1] === Number(want).toLocaleString('en-US') + rangeTxt, `HUD ${t}%: page ${want}, PDF ${pi === -1 ? 'no row' : JSON.stringify(r.pdf[pi + 1])}`);
       const row = sheets.Summary.rows.find((x) => typeof x.k === 'string' && x.k.startsWith('Homes short, ≤' + t + '% AMI (HUD CHAS'));
       assert(row, `the workbook has no HUD homes-short row at ${t}%`);
       assert.strictEqual(row.v, want, `HUD ${t}%: CHAS ${want}, Excel ${JSON.stringify(row.v)}`);
       const csvRow = r.csvRows.find((x) => typeof x[0] === 'string' && x[0].startsWith('Homes short, ≤' + t + '% AMI (HUD CHAS'));
       // HUD's rows carry HUD's definition in the workbook, never the Census method note.
       assert(!/Census|priced-affordable|band households/i.test(String(row.n || '')), `HUD ${t}%: the workbook note carries Census method: ${row.n}`);
+      if (rangeTxt) assert(String(row.n || '').startsWith('Likely ' + rangeTxt.slice(9, -1).replace('-', '\u2013')), `HUD ${t}%: the workbook note lacks the likely range: ${row.n}`);
       assert(csvRow && csvRow[1] === Number(want).toLocaleString('en-US'), `HUD ${t}%: CSV ${csvRow ? csvRow[1] : 'no row'}`);
     }
     const first = r.csvRows.findIndex((x) => typeof x[0] === 'string' && x[0].startsWith('Homes short, ≤30% AMI (HUD CHAS'));
