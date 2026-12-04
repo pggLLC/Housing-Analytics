@@ -66,6 +66,10 @@ def check(tracts, metrics_path=None):
     metrics_path = metrics_path or METRICS_FILE
     if len(tracts) < MIN_TRACTS:
         raise SystemExit("only %d tracts came back (expected at least %d); file left alone" % (len(tracts), MIN_TRACTS))
+    # Every estimate and every margin, or nothing: a file of null margins would throw away what it exists to hold.
+    gaps = [g for g, v in tracts.items() if any(x is None for x in v)]
+    if gaps:
+        raise SystemExit("%d tracts came back without every estimate and margin (first %s); file left alone" % (len(gaps), gaps[:3]))
     if metrics_path.exists():
         m = {t["geoid"]: t for t in json.loads(metrics_path.read_text()).get("tracts", [])}
         both = [g for g in tracts if g in m and m[g].get("vacant_for_rent") is not None and tracts[g][0] is not None]

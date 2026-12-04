@@ -58,6 +58,18 @@ def test_short_answer_stops(mod):
         mod.build(p)
 
 
+def test_missing_margins_stop(mod):
+    p = payload()
+    for v in p["data"].values():
+        del v["B25004"]["error"]
+    with pytest.raises(SystemExit):
+        mod.build(p)
+    p = payload()
+    del p["data"]["14000US08900000200"]["B25003"]["error"]["B25003003"]
+    with pytest.raises(SystemExit):
+        mod.build(p)
+
+
 def test_disagreeing_release_stops(mod):
     with pytest.raises(SystemExit):
         mod.build(payload(**{"14000US08900000200": tract(99.0, 19.0, 300.0, 80.0)}))
@@ -70,6 +82,7 @@ def test_committed_file_matches_metrics():
     both = [g for g in out["tracts"] if g in metrics and metrics[g].get("vacant_for_rent") is not None]
     assert both and sum(metrics[g]["vacant_for_rent"] != out["tracts"][g][0] for g in both) <= 0.01 * len(both)
     assert all(v[1] is not None and v[1] > 0 for v in out["tracts"].values() if v[0] == 0), "a 0 keeps its published margin"
+    assert all(x is not None for v in out["tracts"].values() for x in v), "every estimate and margin present"
     # Every term of the published rate is here: for rent / (renters + for rent + rented, not occupied).
     for g in both[:200]:
         v, t = out["tracts"][g], metrics[g]
