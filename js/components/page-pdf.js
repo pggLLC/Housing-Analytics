@@ -338,11 +338,21 @@
     return /^https?:\/\//.test(href) ? href : null;
   }
   // The text of a block whose parts are blocks too (a source title, then its publisher and date): parts joined, not run together.
+  // An element whose own text is only spaces, holding two or more elements, is a set of parts (a bold name and its
+  // note, a value and its source): the parts are joined with " · " so "CHFA" and "Colorado's tax credit agency" do
+  // not run together. Marks a screen reader skips (step numbers, arrows) are left out: the PDF numbers the list.
+  function partsOnly(x) {
+    if (x.children.length < 2) return false;
+    return Array.prototype.every.call(x.childNodes, function (n) { return n.nodeType !== 3 || !/\S/.test(n.nodeValue); });
+  }
   function joinedText(el) {
     var copy = el.cloneNode(true);
-    Array.prototype.forEach.call(copy.querySelectorAll('ul, ol, ' + SKIP), function (x) { x.remove(); });
+    Array.prototype.forEach.call(copy.querySelectorAll('ul, ol, [aria-hidden="true"], ' + SKIP), function (x) { x.remove(); });
     Array.prototype.forEach.call(copy.querySelectorAll('p, div, small, br'), function (x) {
       x.parentNode.insertBefore(global.document.createTextNode(' \u00B7 '), x);
+    });
+    [copy].concat(Array.prototype.slice.call(copy.querySelectorAll('*'))).filter(partsOnly).forEach(function (x) {
+      Array.prototype.slice.call(x.children, 1).forEach(function (c) { x.insertBefore(global.document.createTextNode(' \u00B7 '), c); });
     });
     return clean(copy.textContent).replace(/\s*\n\s*/g, ' ').replace(/(\s*\u00B7\s*){2,}/g, ' \u00B7 ').replace(/^\s*\u00B7\s*/, '').replace(/\s*\u00B7\s*$/, '');
   }
@@ -376,6 +386,16 @@
     function visit(el, depth) {
       if (skipped(el)) return;
       var tag = el.tagName.toUpperCase();
+      // A picture drawn from boxes (a bar of coloured spans, role="img") cannot be drawn here. Its labels alone ("56%
+      // 30%") read as stray numbers, so its spoken description stands in, unless its figure's own text (a key, a
+      // caption) already says it.
+      if (el.getAttribute && el.getAttribute('role') === 'img' && !/^(SVG|IMG|CANVAS)$/.test(tag)) {
+        var said = clean(el.getAttribute('aria-label') || '');
+        var fig = el.closest && el.closest('figure');
+        var around = fig ? clean(fig.textContent).length - clean(el.textContent).length : 0;
+        if (said && around < 20) steps.push({ kind: 'para', text: said });
+        return;
+      }
       // A live map (and its own buttons and key) does not print: the file says where to see it.
       if (el.matches && el.matches(MAPS)) {
         steps.push({ kind: 'para', text: 'Map: open this page on cohoanalytics.com to see it.', size: 9, color: MUTE });
@@ -396,10 +416,15 @@
         var i = 0;
         Array.prototype.forEach.call(el.children, function (li) {
           if (li.tagName !== 'LI' || skipped(li)) return;
-          i++;
           var nested = Array.prototype.filter.call(li.children, function (x) { return /^(UL|OL)$/.test(x.tagName); });
           var t = joinedText(li);
-          if (t) steps.push({ kind: 'bullet', text: t, depth: depth, marker: tag === 'OL' ? i + '.' : '-', url: linkOf(li) });
+          // A step between two boxes of a drawn flow ("↓ awards the credits") is a note under the box above, not a
+          // numbered item of its own.
+          var link = li.firstElementChild && li.firstElementChild.getAttribute('aria-hidden') === 'true' && /^[\u2190-\u21FF\u27F5-\u27FF\u2794-\u27BF]$/.test(li.firstElementChild.textContent.trim());
+          if (!link) i++;
+          // A list that writes its own numbers ("1. Will tax-exempt bonds…") keeps one number, not two.
+          if (tag === 'OL' && !link) t = t.replace(new RegExp('^' + i + '[.)]\\s+'), '');
+          if (t) steps.push({ kind: 'bullet', text: t, depth: link ? depth + 1 : depth, marker: link ? '-' : tag === 'OL' ? i + '.' : '-', url: linkOf(li) });
           nested.forEach(function (n) { visit(n, depth + 1); });
         });
         return;
