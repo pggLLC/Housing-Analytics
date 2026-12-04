@@ -7,7 +7,8 @@
  *
  * safeFetchJSON(relativePath, options) — fetch with:
  *   - Stable cache-busting query param (?v=<DATA_VERSION|timestamp>)
- *   - Optional localStorage caching (24-hour TTL, stale-while-revalidate)
+ *   - No copy kept in browser storage: the browser's own HTTP cache (GitHub
+ *     Pages, max-age=600) is the only cache, so a deploy shows within minutes
  *   - Retry logic (up to 3 attempts with exponential backoff)
  *   - Timeout (10 s per attempt)
  *   - Console error on failure
@@ -23,12 +24,12 @@
   // Centralised error log — populated by every failed fetch so dashboards and
   // support tooling can inspect `window.dataFetchErrors` without reading the console.
   window.dataFetchErrors = window.dataFetchErrors || [];
-  var CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
-  // Browser storage holds about 5 MB per site, and the map layers alone are
-  // larger than that. Caching them filled storage, so a user's own saved work
-  // (the last market-area run) was silently refused. Only files small enough
-  // to leave room are cached; a larger one is simply fetched again.
-  var CACHE_MAX_CHARS = 256 * 1024;
+  // Saved data copies used to live in localStorage ('_fh_' + path) for 24 h,
+  // and were served again once after that. The key ignored the site build, so
+  // after a deploy a returning visitor kept seeing old figures for a day or
+  // more (paul, 4 Dec 2026). Data now always comes from the network; old
+  // copies are removed on load (see clearSavedCopies below).
+  var CACHE_PREFIX = '_fh_';
 
   // In-flight request de-duplication, keyed by resolved URL. Several
   // independent modules can each kick off their own fetch for the same
@@ -104,39 +105,6 @@
   }
 
   /**
-   * Attempt to read a cached entry from localStorage.
-   * Returns { stale, value } if found, or null if absent.
-   */
-  function readCache(cacheKey) {
-    try {
-      var raw = localStorage.getItem(cacheKey);
-      if (!raw) return null;
-      var entry = JSON.parse(raw);
-      if (!entry || !entry.ts || !('data' in entry)) return null;
-      var age = Date.now() - entry.ts;
-      return { stale: age > CACHE_TTL_MS, value: entry.data };
-    } catch (e) {
-      return null;
-    }
-  }
-
-  /**
-   * Write a value into localStorage under the given cache key.
-   */
-  function writeCache(cacheKey, data) {
-    try {
-      var raw = JSON.stringify({ ts: Date.now(), data: data });
-      if (raw.length > CACHE_MAX_CHARS) {
-        localStorage.removeItem(cacheKey);
-        return;
-      }
-      localStorage.setItem(cacheKey, raw);
-    } catch (e) {
-      // Ignore storage errors (private mode, quota exceeded, etc.)
-    }
-  }
-
-  /**
    * Fetch a URL with an AbortController timeout and exponential backoff retry.
    * Unlike safeFetchJSON, this returns the raw Response (not parsed JSON) and
    * works for any URL (not just local assets).
@@ -203,30 +171,10 @@
       url += (url.indexOf('?') === -1 ? '?' : '&') + 'v=' + version;
     }
 
-    // When the caller passes cache:'no-store', honor it — skip the
-    // stale-while-revalidate layer entirely so a freshly-built data file is
-    // picked up on the same page session (otherwise the cached stale value is
-    // returned immediately and the new fetch only revalidates in the background,
-    // which never updates already-rendered UI).
-    var bypassCache = !!(options && options.cache === 'no-store');
-    var cacheKey = (isLocal && !bypassCache) ? '_fh_' + relativePath : null;
-
-    if (!bypassCache) {
-      // Stale-while-revalidate: serve stale cache immediately, revalidate in background.
-      var cached = cacheKey ? readCache(cacheKey) : null;
-      if (cached && cached.stale) {
-        fetchAndCache(cacheKey, url, maxRetries, timeoutMs, options, relativePath, true);
-        return Promise.resolve(cached.value);
-      }
-      if (cached && !cached.stale) {
-        return Promise.resolve(cached.value);
-      }
-    }
-
-    return fetchAndCache(cacheKey, url, maxRetries, timeoutMs, options, relativePath, false);
+    return fetchJSON(url, maxRetries, timeoutMs, options, relativePath);
   }
 
-  function fetchAndCache(cacheKey, url, maxRetries, timeoutMs, options, relativePath, background) {
+  function fetchJSON(url, maxRetries, timeoutMs, options, relativePath) {
     if (_inflightRequests[url]) return _inflightRequests[url];
 
     function attempt(n) {
@@ -251,7 +199,6 @@
             return res.json();
           })
           .then(function (data) {
-            if (cacheKey) writeCache(cacheKey, data);
             resolve(data);
           })
           .catch(function (err) {
@@ -273,14 +220,12 @@
                 error: err ? (err.message || String(err)) : 'unknown',
                 timestamp: new Date().toISOString()
               });
-              if (!background) {
-                if (err && err.signin) {
-                  showErrorBanner(pathLabel, 'Your sign-in may have run out while this page was open. Reload the page to sign in again.');
-                } else {
-                  showErrorBanner(pathLabel);
-                }
-                updateStatusPanel('Failed to load ' + pathLabel);
+              if (err && err.signin) {
+                showErrorBanner(pathLabel, 'Your sign-in may have run out while this page was open. Reload the page to sign in again.');
+              } else {
+                showErrorBanner(pathLabel);
               }
+              updateStatusPanel('Failed to load ' + pathLabel);
               reject(err);
             }
           });
@@ -299,23 +244,21 @@
   }
 
   /**
-   * Drop cache entries larger than CACHE_MAX_CHARS, including those written
-   * before the limit existed, so the space returns to the user's saved work.
+   * Remove data copies saved by earlier versions of this file. Only keys
+   * starting with '_fh_' are touched; saved projects, sites, runs and
+   * settings use other keys and are kept.
    */
-  function pruneOversizeCache() {
+  function clearSavedCopies() {
     try {
       for (var i = localStorage.length - 1; i >= 0; i--) {
         var key = localStorage.key(i);
-        if (key && key.indexOf('_fh_') === 0) {
-          var raw = localStorage.getItem(key);
-          if (raw && raw.length > CACHE_MAX_CHARS) localStorage.removeItem(key);
-        }
+        if (key && key.indexOf(CACHE_PREFIX) === 0) localStorage.removeItem(key);
       }
     } catch (e) {
-      // Storage unavailable: nothing to prune.
+      // Storage unavailable: nothing to clear.
     }
   }
-  pruneOversizeCache();
+  clearSavedCopies();
 
   // Expose on window
   window.resolveAssetUrl = resolveAssetUrl;
