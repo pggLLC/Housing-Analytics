@@ -3893,6 +3893,8 @@
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); _submit(); }
     });
+    // An address picked from the Colorado list under the box (js/address-geocode.js) drops the pin straight away.
+    input.addEventListener('geopick', function () { _submit(); });
 
     // "Use my location" (paul, 16 Nov 2026): the device's position, read once on the press, dropped as a pin the
     // same way as typed coordinates. Not stored and not sent anywhere; the browser asks permission first.

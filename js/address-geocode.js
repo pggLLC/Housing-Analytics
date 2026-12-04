@@ -10,6 +10,9 @@
 //    typed, so "County Road 233" never lands on County Road 320. When OpenStreetMap knows the
 //    street but not the house number, the answer says the pin is on the street, not at the door.
 //
+// 3. While an address is typed into a box marked data-geo-suggest, a list of Colorado addresses to pick
+//    from drops down (OpenStreetMap through Photon, credited in the list). A picked address is used as is.
+//
 // CohoGeocode.find(text) resolves { lon, lat, label, source: 'census' | 'osm', exact } or null,
 // and rejects only when neither service answered. CohoGeocode.street and .sameStreet are exported
 // for the checks.
@@ -120,6 +123,11 @@
     return zipOk || townOk;
   }
 
+  // How each service is asked. A page whose rules keep the browser from asking these services itself (the
+  // member site asks them through its own server) passes its own functions to CohoGeocode.use().
+  var via = {}, picked = {};
+  function use(fns) { Object.keys(fns || {}).forEach(function (k) { via[k] = fns[k]; }); }
+
   var n = 0;
   function jsonp(url) {
     return new Promise(function (resolve, reject) {
@@ -134,7 +142,7 @@
   }
 
   function census(text) {
-    return jsonp(CENSUS + '?address=' + encodeURIComponent(text) + '&benchmark=Public_AR_Current&format=jsonp').then(function (d) {
+    return (via.census ? via.census(text) : jsonp(CENSUS + '?address=' + encodeURIComponent(text) + '&benchmark=Public_AR_Current&format=jsonp')).then(function (d) {
       var zip = (text.match(/\b(8\d{4})\b/) || [])[1];
       var town = fold(String(text).split(',')[1]).replace(/\b(co|colorado|8\d{4})\b/g, '').replace(/[^a-z\s]/g, '').trim();
       var m = ((d && d.result && d.result.addressMatches) || []).filter(function (x) {
@@ -153,9 +161,10 @@
   }
 
   function osm(text) {
-    if (typeof global.fetch !== 'function') return Promise.resolve(null);
     var url = OSM + '?format=jsonv2&addressdetails=1&limit=5&countrycodes=us&bounded=1&viewbox=' + CO_BOX + '&q=' + encodeURIComponent(text);
-    return global.fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+    var ask = via.osm ? via.osm(text) : typeof global.fetch !== 'function' ? Promise.resolve(null)
+      : global.fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : []; });
+    return ask.then(function (list) {
       var num = (String(text).trim().match(/^(\d+[a-z]?)\b/i) || [])[1];
       var hit = (list || []).filter(function (x) {
         var a = x.address || {}, lon = Number(x.lon), lat = Number(x.lat);
@@ -174,7 +183,10 @@
   }
 
   function find(text) {
-    var q = withState(String(text || '').trim()), censusDown = false;
+    var typed = String(text || '').trim();
+    // An address picked from the list goes where the list said, without asking again.
+    if (Object.prototype.hasOwnProperty.call(picked, typed)) return Promise.resolve(picked[typed]);
+    var q = withState(typed), censusDown = false;
     return census(q).catch(function () { censusDown = true; return null; }).then(function (hit) {
       if (hit) return hit;
       return osm(q).catch(function (err) { if (censusDown) throw err; return null; });
@@ -185,12 +197,161 @@
   function note(hit) {
     if (!hit) return '';
     if (hit.source === 'census') return 'Found by the US Census Geocoder: ' + hit.label + '.';
+    if (hit.picked && hit.exact) return 'Picked from the OpenStreetMap address list: ' + hit.label + '.';
     return hit.exact
       ? 'Found on OpenStreetMap: ' + hit.label + '. The Census address list does not have it yet.'
       : 'Close, not exact: OpenStreetMap knows ' + hit.label.replace(/ \(street only[^)]*\)$/, '') + ' but not this house number, so the pin is on the street. Tap or click the map to move it.';
   }
 
-  var api = { find: find, note: note, street: street, sameStreet: sameStreet, samePlace: samePlace };
+  // Addresses to pick from while typing, Colorado only. Photon (https://photon.komoot.io), a free
+  // OpenStreetMap search with no key, is built for search as you type, which Nominatim's usage policy
+  // does not allow. The list is asked only once the box reads like an address (a house number and a
+  // few letters of the street), a moment after the last key, and the same text is never asked twice.
+  var PHOTON = 'https://photon.komoot.io/api/';
+  var PHOTON_BOX = '-109.1,36.95,-102,41.05';
+  function photonUrl(text) {
+    return PHOTON + '?q=' + encodeURIComponent(text) + '&bbox=' + PHOTON_BOX + '&limit=10&lang=en&layer=house&layer=street';
+  }
+  function wantsList(text) { return /^\s*\d+[a-z]?\s+[^,\s][^,]{2,}/i.test(String(text || '')); }
+  // Every number in the typed street must begin a number in the suggested one, so a list for
+  // "County Road 233" never offers County Road 836.
+  function numbersFit(typed, road) {
+    // A Colorado ZIP typed without a comma ("... Denver CO 80203") is not a street number.
+    var want = street(typed).slice(1).filter(function (w) { return NUM.test(w) && !/^8\d{4}$/.test(w); }), have = street(road).filter(function (w) { return NUM.test(w); });
+    return want.every(function (w) { return have.some(function (h) { return h.indexOf(w) === 0; }); });
+  }
+  function fromPhoton(d, text) {
+    var num = (String(text).trim().match(/^(\d+[a-z]?)\b/i) || [])[1], seen = {}, out = [];
+    ((d && d.features) || []).forEach(function (f) {
+      var p = f.properties || {}, c = (f.geometry && f.geometry.coordinates) || [], lon = Number(c[0]), lat = Number(c[1]);
+      if (p.state !== 'Colorado' || !inColorado(lon, lat)) return;
+      var house = p.housenumber && p.street, road = house ? p.street : p.osm_key === 'highway' && p.name;
+      if (!road || !numbersFit(text, road)) return;
+      if (house && num && String(p.housenumber).toLowerCase().indexOf(num.toLowerCase()) !== 0) return;
+      var town = p.city || (p.county ? p.county.replace(/ County$/, '') + ' County' : '');
+      var where = (town ? ', ' + town : '') + ', CO' + (p.postcode ? ' ' + String(p.postcode).slice(0, 5) : '');
+      var value = (house ? p.housenumber + ' ' : num ? num + ' ' : '') + road + where;
+      if (seen[value]) return;
+      seen[value] = 1;
+      out.push({ value: value, lon: lon, lat: lat, exact: !!house, source: 'osm',
+        label: house ? value : road + where + ' (street only: house number not mapped yet)' });
+    });
+    return out.slice(0, 6);
+  }
+  var asked = {};
+  function suggest(text) {
+    var t = String(text || '').trim();
+    if (!wantsList(t)) return Promise.resolve([]);
+    if (asked[t]) return asked[t];
+    var ask = via.photon ? via.photon(t) : typeof global.fetch !== 'function' ? Promise.resolve(null)
+      : global.fetch(photonUrl(t), { headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; });
+    asked[t] = ask.then(function (d) { return fromPhoton(d, t); }, function () { delete asked[t]; return []; });
+    return asked[t];
+  }
+
+  // The list itself: any text box with data-geo-suggest gets it. Pages draw their boxes again and again,
+  // so it listens on the document, and it puts its list right after the box. Arrow keys move through it,
+  // Enter or a tap picks, Escape closes. Picking fills the box, fires a geopick event on it and sends its
+  // form, as Enter would (data-geo-suggest="fill" only fills it).
+  if (global.document && global.document.addEventListener) {
+    var doc = global.document, listTimer = null, seq = 0;
+    // The lab's tokens (--ink, --paper, --line-strong) first, then the public site's (--text, --accent-dim, --border-strong),
+    // so the list follows light and dark on both.
+    var CSS = '.geo-suggest{position:absolute;z-index:1100;left:0;right:0;top:100%;margin:.25rem 0 0;padding:.25rem 0;list-style:none;' +
+      'background:var(--card,Canvas);color:var(--ink,var(--text,CanvasText));border:1px solid var(--line-strong,var(--border-strong,var(--border,GrayText)));border-radius:8px;box-shadow:0 8px 24px var(--shade-soft,transparent);max-height:22rem;overflow:auto}' +
+      '.geo-suggest[hidden]{display:none}.geo-suggest li{margin:0}.geo-suggest button{display:block;width:100%;min-height:44px;padding:.4rem .75rem;font:inherit;font-size:15px;' +
+      'text-align:left;color:inherit;background:none;border:0;cursor:pointer}.geo-suggest button:hover,.geo-suggest button:focus-visible,.geo-suggest button[aria-selected=true]{background:var(--paper,var(--accent-dim,var(--bg2,ButtonFace)));outline:none}' +
+      '.geo-suggest small{display:block;opacity:.75;font-size:13px}.geo-suggest .geo-credit{padding:.3rem .75rem;font-size:12px;opacity:.75}.geo-suggest .geo-credit a{color:inherit}';
+    var addStyle = function () {
+      if (doc.getElementById('geo-suggest-style')) return;
+      var st = doc.createElement('style'); st.id = 'geo-suggest-style'; st.textContent = CSS; doc.head.appendChild(st);
+    };
+    var escHtml = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var boxOf = function (input) { var b = input.nextElementSibling; return b && b.classList.contains('geo-suggest') ? b : null; };
+    var hideList = function (input) { var b = boxOf(input); if (b) b.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); };
+    var drawList = function (input, list) {
+      var b = boxOf(input);
+      if (!list.length || doc.activeElement !== input) { if (b) hideList(input); return; }
+      addStyle();
+      if (!b) {
+        b = doc.createElement('ul'); b.className = 'geo-suggest'; b.id = (input.id || 'geo') + '-suggest'; b.setAttribute('role', 'listbox');
+        b.setAttribute('aria-label', 'Colorado addresses');
+        input.parentNode.insertBefore(b, input.nextSibling);
+        if (global.getComputedStyle && global.getComputedStyle(input.parentNode).position === 'static') input.parentNode.style.position = 'relative';
+      }
+      input._geoList = list;
+      b.innerHTML = list.map(function (h, i) {
+        return '<li role="option" id="' + b.id + '-' + i + '"><button type="button" tabindex="-1" data-geo-pick="' + i + '">' + escHtml(h.value) +
+          (h.exact ? '' : '<small>Street only: this house number is not on the map yet</small>') + '</button></li>';
+      }).join('') + '<li class="geo-credit" role="presentation">Suggestions: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, via Photon</li>';
+      b.hidden = false;
+      input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list'); input.setAttribute('aria-controls', b.id); input.setAttribute('aria-expanded', 'true');
+    };
+    var pickOne = function (input, i) {
+      var h = (input._geoList || [])[i];
+      if (!h) return;
+      picked[h.value] = { lon: h.lon, lat: h.lat, label: h.label, source: 'osm', exact: h.exact, picked: true };
+      input.value = h.value;
+      hideList(input);
+      input._geoQuiet = true;
+      input.dispatchEvent(new global.Event('input', { bubbles: true }));
+      input.dispatchEvent(new global.Event('change', { bubbles: true }));
+      input._geoQuiet = false;
+      // A page whose box has no form listens for geopick instead.
+      input.dispatchEvent(new global.CustomEvent('geopick', { bubbles: true, detail: picked[h.value] }));
+      var f = input.getAttribute('data-geo-suggest') === 'fill' ? null : input.form;
+      if (f && f.requestSubmit) f.requestSubmit(); else if (f) f.dispatchEvent(new global.Event('submit', { bubbles: true, cancelable: true }));
+    };
+    var buttonsOf = function (input) { var b = boxOf(input); return b ? Array.prototype.slice.call(b.querySelectorAll('[data-geo-pick]')) : []; };
+    doc.addEventListener('input', function (ev) {
+      var input = ev.target;
+      if (!input.hasAttribute || !input.hasAttribute('data-geo-suggest') || input._geoQuiet) return;
+      clearTimeout(listTimer);
+      // Any change closes the list it had, so Enter never picks a suggestion for text no longer in the box.
+      hideList(input);
+      var mine = ++seq, text = input.value;
+      if (!wantsList(text)) return;
+      listTimer = setTimeout(function () {
+        suggest(text).then(function (list) { if (mine === seq && input.value === text) drawList(input, list); });
+      }, 350);
+    });
+    doc.addEventListener('keydown', function (ev) {
+      var input = ev.target;
+      if (!input.hasAttribute || !input.hasAttribute('data-geo-suggest')) return;
+      var b = boxOf(input), btns = buttonsOf(input);
+      if (!b || b.hidden || !btns.length) return;
+      var i = btns.findIndex(function (x) { return x.getAttribute('aria-selected') === 'true'; });
+      var mark = function (j) {
+        btns.forEach(function (x, k) { x.setAttribute('aria-selected', String(k === j)); });
+        input.setAttribute('aria-activedescendant', b.id + '-' + j);
+        if (btns[j].scrollIntoView) btns[j].scrollIntoView({ block: 'nearest' });
+      };
+      if (ev.key === 'ArrowDown') { ev.preventDefault(); mark(Math.min(btns.length - 1, i + 1)); }
+      else if (ev.key === 'ArrowUp') { ev.preventDefault(); if (i > 0) mark(i - 1); }
+      else if (ev.key === 'Enter' && i >= 0) { ev.preventDefault(); ev.stopPropagation(); pickOne(input, i); }
+      else if (ev.key === 'Escape') { ev.preventDefault(); hideList(input); }
+    }, true);
+    // mousedown, not click, so the box keeps focus and the list is still there when the tap lands.
+    doc.addEventListener('mousedown', function (ev) {
+      var btn = ev.target.closest && ev.target.closest('.geo-suggest [data-geo-pick]');
+      if (!btn) return;
+      ev.preventDefault();
+      var input = btn.closest('.geo-suggest').previousElementSibling;
+      if (input) pickOne(input, Number(btn.getAttribute('data-geo-pick')));
+    });
+    doc.addEventListener('click', function (ev) {
+      var btn = ev.target.closest && ev.target.closest('.geo-suggest [data-geo-pick]');
+      if (!btn || btn.closest('.geo-suggest').hidden) return;
+      ev.preventDefault();
+      pickOne(btn.closest('.geo-suggest').previousElementSibling, Number(btn.getAttribute('data-geo-pick')));
+    });
+    doc.addEventListener('focusout', function (ev) {
+      var input = ev.target;
+      if (input.hasAttribute && input.hasAttribute('data-geo-suggest')) setTimeout(function () { if (doc.activeElement !== input) hideList(input); }, 150);
+    });
+  }
+
+  var api = { find: find, note: note, suggest: suggest, use: use, street: street, sameStreet: sameStreet, samePlace: samePlace, fromPhoton: fromPhoton, photonUrl: photonUrl };
   if (typeof module === 'object' && module.exports) module.exports = api;
   global.CohoGeocode = api;
 })(typeof window !== 'undefined' ? window : globalThis);
