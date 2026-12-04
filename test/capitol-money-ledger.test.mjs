@@ -1,11 +1,10 @@
 // Housing bills at the Capitol and the Proposition 123 money ledger (paul 2026-12-04).
 // Guards the rules the two data files promise: every figure carries the quote it rests on,
-// only enacted bills count as money moved out, proposals are never added in, and the
-// awards block matches COHO's award files.
+// only enacted bills count as money moved out, proposals are never added in, and no
+// award total is stored (the page sums COHO's award files when it draws).
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,13 +42,9 @@ for (const s of L.shifted) {
   for (const y of s.fiscal_years) ok(y.quote.includes(`$${Math.round(y.amount)} million`), `${s.id} ${y.fy}: quote carries the amount`);
 }
 
-// awards_read must match the award files (the builder's own check).
-const out = execFileSync('python3', ['scripts/policy/build_prop123_money_ledger.py', '--check'], { cwd: ROOT, encoding: 'utf8' });
-ok(out.includes('matches'), 'awards_read matches the award files');
-ok(L.awards_read.rows.every((r) => r.awarded_dollars >= 0 && r.requested_only_dollars >= 0 && r.mixed_source_dollars >= 0), 'awarded, requested-only and mixed-source stay apart');
-// An award that also names SB22-159 has no published Prop 123 share, so it is never in awarded_dollars (Codex P2, 4 Dec).
-const mixed = L.awards_read.rows.find((r) => r.fy === 'FY 2023-24' && r.agency === 'DOLA' && /AHOP/.test(r.program));
-ok(mixed && mixed.mixed_source_dollars === 9113750 && mixed.mixed_source_count === 2, 'Forest Creek Cabins and Welton Condominiums (SB22-159 + Prop 123) are kept apart');
+// Awards are summed from the award files by the page that draws them, never stored here (Codex P2, 4 Dec:
+// a stored total would go stale when the award refresh runs).
+ok(!('awards_read' in L), 'the ledger stores no award totals');
 
 // Bills
 const B = read('data/policy/capitol-housing-bills.json');
