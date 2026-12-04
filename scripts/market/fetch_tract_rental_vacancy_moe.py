@@ -3,7 +3,8 @@
 scripts/market/fetch_tract_rental_vacancy_moe.py
 
 The Census margins of error behind tract rental vacancy in Colorado: homes vacant and for rent (ACS table B25004,
-line 2) and renter-occupied homes (B25003, line 3), each with its 90% margin of error, for every census tract.
+line 2), rented but not yet occupied (B25004, line 3) and renter-occupied homes (B25003, line 3), each with its 90%
+margin of error, for every census tract: every term of acs_tract_metrics_co.json's rental vacancy rate.
 
 Why (4 Dec 2026): the member CHFA study draft printed "rental vacancy 0.0%" for a market area and called it a tight
 market. The Census publishes the tracts' homes for rent as 0 with a margin of 14 to 19 homes each: its sample found
@@ -56,7 +57,8 @@ def tracts_from(payload):
             continue
         b4, b3 = v.get("B25004") or {}, v.get("B25003") or {}
         e4, m4, e3, m3 = b4.get("estimate") or {}, b4.get("error") or {}, b3.get("estimate") or {}, b3.get("error") or {}
-        out[gid[7:]] = [whole(e4.get("B25004002")), whole(m4.get("B25004002")), whole(e3.get("B25003003")), whole(m3.get("B25003003"))]
+        out[gid[7:]] = [whole(e4.get("B25004002")), whole(m4.get("B25004002")), whole(e3.get("B25003003")), whole(m3.get("B25003003")),
+                        whole(e4.get("B25004003")), whole(m4.get("B25004003"))]
     return out
 
 
@@ -87,14 +89,16 @@ def build(payload, now=None):
             "years": rel.get("years") or "2020-2024",
             "fetched": (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "tract_count": len(tracts),
-            "columns": ["for_rent", "for_rent_moe", "renter_hh", "renter_hh_moe"],
+            "columns": ["for_rent", "for_rent_moe", "renter_hh", "renter_hh_moe", "rented_not_occupied", "rented_not_occupied_moe"],
             "fields": {
                 "for_rent": "B25004_002E: vacant homes for rent",
                 "for_rent_moe": "B25004_002M: its 90% margin of error. A 0 estimate carries the Census's published margin for a zero (for example 0 +/- 14): the sample found none, not that there are none.",
                 "renter_hh": "B25003_003E: renter-occupied homes",
                 "renter_hh_moe": "B25003_003M: its 90% margin of error",
+                "rented_not_occupied": "B25004_003E: vacant homes rented, not yet occupied",
+                "rented_not_occupied_moe": "B25004_003M: its 90% margin of error",
             },
-            "method": "For an area of several tracts, add the estimates and combine the margins as the root of the sum of their squares (ACS Accuracy of the Data). Rental vacancy is for rent / (renter-occupied + for rent), as in acs_tract_metrics_co.json. Where the margin on the homes for rent is as large as the count, the rate is not reliable.",
+            "method": "For an area of several tracts, add the estimates and combine the margins as the root of the sum of their squares (ACS Accuracy of the Data). Rental vacancy is for rent / (renter-occupied + for rent + rented, not occupied), the Census HVS convention acs_tract_metrics_co.json uses. Where the margin on the homes for rent is as large as the count, the rate is not reliable.",
         },
         "tracts": dict(sorted(tracts.items())),
     }

@@ -30,8 +30,8 @@ def mod(tmp_path, monkeypatch):
     return m
 
 
-def tract(fr, frm, r, rm):
-    return {"B25004": {"estimate": {"B25004002": fr}, "error": {"B25004002": frm}},
+def tract(fr, frm, r, rm, rno=3.0, rnom=5.0):
+    return {"B25004": {"estimate": {"B25004002": fr, "B25004003": rno}, "error": {"B25004002": frm, "B25004003": rnom}},
             "B25003": {"estimate": {"B25003003": r}, "error": {"B25003003": rm}}}
 
 
@@ -44,8 +44,8 @@ def payload(**over):
 
 def test_keeps_estimates_and_margins(mod):
     out = mod.build(payload(), now=datetime(2026, 12, 4, tzinfo=timezone.utc))
-    assert out["tracts"]["08900000100"] == [0, 14, 545, 118]
-    assert out["tracts"]["08900000300"] == [40, 33, 900, 150]
+    assert out["tracts"]["08900000100"] == [0, 14, 545, 118, 3, 5]
+    assert out["tracts"]["08900000300"] == [40, 33, 900, 150, 3, 5]
     assert "49000000100" not in out["tracts"]
     assert out["meta"]["tract_count"] == 3 and out["meta"]["columns"][1] == "for_rent_moe"
     assert out["meta"]["release"] == "acs2024_5yr" and out["meta"]["fetched"] == "2026-12-04T00:00:00Z"
@@ -70,3 +70,8 @@ def test_committed_file_matches_metrics():
     both = [g for g in out["tracts"] if g in metrics and metrics[g].get("vacant_for_rent") is not None]
     assert both and sum(metrics[g]["vacant_for_rent"] != out["tracts"][g][0] for g in both) <= 0.01 * len(both)
     assert all(v[1] is not None and v[1] > 0 for v in out["tracts"].values() if v[0] == 0), "a 0 keeps its published margin"
+    # Every term of the published rate is here: for rent / (renters + for rent + rented, not occupied).
+    for g in both[:200]:
+        v, t = out["tracts"][g], metrics[g]
+        if t.get("rental_vacancy_rate") is not None and v[0] + v[2] + v[4] > 0:
+            assert abs(round(v[0] / (v[0] + v[2] + v[4]), 4) - t["rental_vacancy_rate"]) < 0.0011, g
