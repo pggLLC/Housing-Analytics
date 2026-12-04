@@ -1,0 +1,348 @@
+{
+ "meta": {
+  "title": "Proposition 123 money: what came in, what the state moved out, what was awarded",
+  "as_of": "2026-12-04",
+  "last_verified": "2026-12-04",
+  "review_by": "2027-01-13",
+  "method": "Curated, not a feed. Revenue is the Legislative Council Staff (LCS) forecast line \"Portion Diverted for Affordable Housing\", taken from the latest forecast that reports each year as actual, or preliminary for the year just closed. Money moved out is listed only from an enacted bill's final fiscal note; proposals that were not enacted are listed separately and never counted. awards_read is rebuilt from COHO's award files by scripts/policy/build_prop123_money_ledger.py: it is the awards COHO has read, not all spending, because DOLA's homelessness, local planning and some support-fund awards are not in those files. Each quote is copied from the PDF named in its source.",
+  "units": "Millions of dollars unless a field ends in _dollars.",
+  "split": {
+   "text": "40 percent of this revenue is transferred to the Affordable Housing Support Fund (AH Support Fund) for use by the Department of Local Affairs (DOLA) and the Department of Health Care Policy and Financing (HCPF), and 60 percent is transferred to the Affordable Housing Financing Fund (AH Financing Fund) for use by the Governor's Office of Economic Development and International Trade (OEDIT).",
+   "source": {
+    "title": "HB 26-1360 Final Fiscal Note, Legislative Council Staff, July 23, 2026, page 2",
+    "url": "https://leg.colorado.gov/bill_files/117412/download"
+   }
+  }
+ },
+ "revenue": [
+  {
+   "fy": "FY 2022-23",
+   "amount": 160.0,
+   "basis": "actual",
+   "note": "Part year: the diversion began with 2023 income tax collections.",
+   "source": {
+    "title": "LCS Economic & Revenue Forecast, March 2024, Table 9, page 32",
+    "url": "https://leg.colorado.gov/sites/default/files/images/mar2024forecastforposting_0.pdf",
+    "quote": "Less: Portion diverted for Affordable Housing -$160.0",
+    "column": "Actual FY 2022-23"
+   }
+  },
+  {
+   "fy": "FY 2023-24",
+   "amount": 327.0,
+   "basis": "actual",
+   "source": {
+    "title": "LCS Economic & Revenue Forecast, June 2025, page 39 (State Publications Library copy)",
+    "url": "https://spl.cde.state.co.us/artemis/gaserials/ga417internet/ga417202506internet.pdf",
+    "quote": "Less: Portion Diverted for Affordable Housing -$327.0",
+    "column": "Actual FY 2023-24"
+   }
+  },
+  {
+   "fy": "FY 2024-25",
+   "amount": 317.0,
+   "basis": "actual",
+   "source": {
+    "title": "LCS Economic & Revenue Forecast, March 2026, page 42",
+    "url": "https://content.leg.colorado.gov/sites/default/files/March2026ForecastwithCover_0.pdf",
+    "quote": "Less: Portion Diverted for Affordable Housing -$317.0",
+    "column": "Actual FY 2024-25"
+   }
+  },
+  {
+   "fy": "FY 2025-26",
+   "amount": 356.1,
+   "basis": "preliminary",
+   "source": {
+    "title": "LCS Economic & Revenue Forecast, September 2026, Table 11C, page 48",
+    "url": "https://content.leg.colorado.gov/sites/default/files/2026-09/sept2026-forecast-with-cover-for-remediation-and-posting-accessible.pdf",
+    "quote": "Less: Portion Diverted for Affordable Housing -$356.1",
+    "column": "Preliminary FY 2025-26"
+   }
+  },
+  {
+   "fy": "FY 2026-27",
+   "amount": 372.1,
+   "basis": "estimate",
+   "source": {
+    "title": "LCS Economic & Revenue Forecast, September 2026, Table 11C, page 48",
+    "url": "https://content.leg.colorado.gov/sites/default/files/2026-09/sept2026-forecast-with-cover-for-remediation-and-posting-accessible.pdf",
+    "quote": "Less: Portion Diverted for Affordable Housing -$372.1",
+    "column": "Estimate FY 2026-27"
+   }
+  },
+  {
+   "fy": "FY 2027-28",
+   "amount": 370.7,
+   "basis": "estimate",
+   "source": {
+    "title": "LCS Economic & Revenue Forecast, September 2026, Table 11C, page 48",
+    "url": "https://content.leg.colorado.gov/sites/default/files/2026-09/sept2026-forecast-with-cover-for-remediation-and-posting-accessible.pdf",
+    "quote": "Less: Portion Diverted for Affordable Housing -$370.7",
+    "column": "Estimate FY 2027-28"
+   }
+  }
+ ],
+ "moved_out": [
+  {
+   "id": "hb26-1360",
+   "fy": "FY 2025-26",
+   "date": "2026-06-30",
+   "amount": 130.0,
+   "to": "General Fund",
+   "from": "State Affordable Housing Fund (OEDIT's 60% share; DOLA's share held harmless)",
+   "vehicle": "HB26-1360",
+   "status": "enacted",
+   "signed": "2026-05-28",
+   "quote": "On June 30, 2026, this bill transfers $130 million from the AH Fund to the General Fund.",
+   "quote2": "the bill holds harmless the allocation available for DOLA and reduces the allocation available to OEDIT",
+   "source": {
+    "title": "HB 26-1360 Final Fiscal Note, Legislative Council Staff, July 23, 2026, page 2",
+    "url": "https://leg.colorado.gov/bill_files/117412/download"
+   },
+   "bill_url": "https://leg.colorado.gov/bills/hb26-1360"
+  }
+ ],
+ "shifted": [
+  {
+   "id": "hb26-1313",
+   "vehicle": "HB26-1313",
+   "status": "enacted",
+   "signed": "2026-05-26",
+   "what": "Changes the order of the 40/60 split for two years: OEDIT's fund is paid first, then DOLA gets 40 percent of the whole balance. No money leaves housing.",
+   "fiscal_years": [
+    {
+     "fy": "FY 2026-27",
+     "amount": 80.0,
+     "quote": "the first $80 million to the Affordable Housing Financing Cash Fund;"
+    },
+    {
+     "fy": "FY 2027-28",
+     "amount": 40.0,
+     "quote": "the first $40 million to the Affordable Housing Financing Cash Fund;"
+    }
+   ],
+   "quote_net": "Net Transfer $0 $0",
+   "source": {
+    "title": "HB 26-1313 Final Fiscal Note, Legislative Council Staff, September 3, 2026, pages 2-3",
+    "url": "https://leg.colorado.gov/bill_files/117701/download"
+   },
+   "bill_url": "https://leg.colorado.gov/bills/hb26-1313"
+  }
+ ],
+ "proposed_not_enacted": [
+  {
+   "id": "eo-d-2025-014",
+   "date": "2025-08-28",
+   "amount": 105.0,
+   "by": "Governor (budget savings plan sent to the Joint Budget Committee with Executive Order D 2025 014)",
+   "quote": "OEDIT Proposition 123 Transfer -$105,000,000",
+   "quote2": "Diverts Prop 123 funds from OEDIT to the GF.",
+   "outcome": "Needed legislation; the 2026 session enacted HB26-1360 ($130 million) instead.",
+   "source": {
+    "title": "Executive Order D 2025 014 and letter to the Joint Budget Committee, August 28, 2025, Attachment B: Budget Savings Table (PDF page 15)",
+    "url": "https://content.leg.colorado.gov/sites/default/files/letter-08-28-25.pdf"
+   }
+  },
+  {
+   "id": "gov-request-2025-10-31",
+   "date": "2025-10-31",
+   "amount": 110.0,
+   "by": "Governor's FY 2025-26 budget request",
+   "quote": "the largest of which is a $110.0 proposed transfer of income tax revenue that would otherwise be diverted to the State Affordable Housing Fund under Proposition 123",
+   "outcome": "The Joint Budget Committee and the 2026 session enacted HB26-1360 ($130 million) instead.",
+   "source": {
+    "title": "LCS Economic & Revenue Forecast, December 2025, page 14",
+    "url": "https://content.leg.colorado.gov/sites/default/files/2025-12/Dec2025Forecast.pdf"
+   }
+  }
+ ],
+ "watch_2027": [
+  {
+   "id": "jbc-dola-fy2027-28-r8",
+   "what": "DOLA's FY 2027-28 request R8: transfers from the Transformational Affordable Housing Revolving Loan Fund to the General Fund. This is not Proposition 123 money.",
+   "quote": "ongoing statutory transfers to the General Fund totaling $9.6 million over the next five years",
+   "status": "requested",
+   "source": {
+    "title": "JBC Staff Budget Briefing FY 2027-28, Department of Local Affairs, November 13, 2026, PDF page 11",
+    "url": "https://content.leg.colorado.gov/sites/default/files/fy2027-28_LOCbrf_3.pdf"
+   }
+  }
+ ],
+ "awards_read": {
+  "built_by": "scripts/policy/build_prop123_money_ledger.py",
+  "from": {
+   "oedit": {
+    "file": "data/policy/funding-awards/ledger.json",
+    "generated_at": "2026-11-17T04:20:50Z"
+   },
+   "dola": {
+    "file": "data/policy/funding-awards/dola-awards.json",
+    "captured": "2026-10-15"
+   }
+  },
+  "caveat": "Awards COHO has read from award lists and DOLA board records. Not all spending: DOLA homelessness, local planning and some support-fund awards are not in these files, and a selection that prints only the amount requested is kept apart as requested_only.",
+  "rows": [
+   {
+    "fy": "FY 2023-24",
+    "agency": "DOLA",
+    "program": "Prop 123 homeownership (AHOP)",
+    "awarded_dollars": 33901485,
+    "awarded_count": 17,
+    "requested_only_dollars": 0,
+    "requested_only_count": 0,
+    "no_amount_count": 0
+   },
+   {
+    "fy": "FY 2023-24",
+    "agency": "DOLA",
+    "program": "Prop 123 support fund",
+    "awarded_dollars": 1500000,
+    "awarded_count": 1,
+    "requested_only_dollars": 0,
+    "requested_only_count": 0,
+    "no_amount_count": 0
+   },
+   {
+    "fy": "FY 2023-24",
+    "agency": "OEDIT",
+    "program": "Prop 123 Concessionary Debt",
+    "awarded_dollars": 0,
+    "awarded_count": 0,
+    "requested_only_dollars": 14528000,
+    "requested_only_count": 7,
+    "no_amount_count": 0
+   },
+   {
+    "fy": "FY 2023-24",
+    "agency": "OEDIT",
+    "program": "Prop 123 Equity",
+    "awarded_dollars": 0,
+    "awarded_count": 0,
+    "requested_only_dollars": 39390879,
+    "requested_only_count": 6,
+    "no_amount_count": 0
+   },
+   {
+    "fy": "FY 2023-24",
+    "agency": "OEDIT",
+    "program": "Prop 123 Land Banking",
+    "awarded_dollars": 25340000,
+    "awarded_count": 16,
+    "requested_only_dollars": 0,
+    "requested_only_count": 0,
+    "no_amount_count": 0
+   },
+   {
+    "fy": "FY 2024-25",
+    "agency": "DOLA",
+    "program": "Prop 123 homeownership (AHOP)",
+    "awarded_dollars": 18858500,
+    "awarded_count": 16,
+    "requested_only_dollars": 0,
+    "requested_only_count": 0,
+    "no_amount_count": 1
+   },
+   {
+    "fy": "FY 2024-25",
+    "agency": "DOLA",
+    "program": "Prop 123 support fund",
+    "awarded_dollars": 44534180,
+    "awarded_count": 17,
+    "requested_only_dollars": 0,
+    "requested_only_count": 0,
+    "no_amount_count": 0
+   },
+   {
+    "fy": "FY 2024-25",
+    "agency": "OEDIT",
+    "program": "Prop 123 Concessionary Debt",
+    "awarded_dollars": 54393146,
+    "awarded_count": 15,
+    "requested_only_dollars": 0,
+    "requested_only_count": 0,
+    "no_amount_count": 0
+   },
+   {
+    "fy": "FY 2024-25",
+    "agency": "OEDIT",
+    "program": "Prop 123 Equity",
+    "awarded_dollars": 88500074,
+    "awarded_count": 14,
+    "requested_only_dollars": 0,
+    "requested_only_count": 0,
+    "no_amount_count": 0
+   },
+   {
+    "fy": "FY 2024-25",
+    "agency": "OEDIT",
+    "program": "Prop 123 Land Banking",
+    "awarded_dollars": 47994762,
+    "awarded_count": 21,
+    "requested_only_dollars": 0,
+    "requested_only_count": 0,
+    "no_amount_count": 0
+   },
+   {
+    "fy": "FY 2025-26",
+    "agency": "DOLA",
+    "program": "Prop 123 homeownership (AHOP)",
+    "awarded_dollars": 85224190,
+    "awarded_count": 52,
+    "requested_only_dollars": 10066000,
+    "requested_only_count": 5,
+    "no_amount_count": 0
+   },
+   {
+    "fy": "FY 2025-26",
+    "agency": "OEDIT",
+    "program": "Prop 123 Concessionary Debt",
+    "awarded_dollars": 45328917,
+    "awarded_count": 20,
+    "requested_only_dollars": 0,
+    "requested_only_count": 0,
+    "no_amount_count": 0
+   },
+   {
+    "fy": "FY 2025-26",
+    "agency": "OEDIT",
+    "program": "Prop 123 Equity",
+    "awarded_dollars": 0,
+    "awarded_count": 0,
+    "requested_only_dollars": 80452141,
+    "requested_only_count": 9,
+    "no_amount_count": 0
+   },
+   {
+    "fy": "FY 2025-26",
+    "agency": "OEDIT",
+    "program": "Prop 123 Land Banking",
+    "awarded_dollars": 46516000,
+    "awarded_count": 26,
+    "requested_only_dollars": 0,
+    "requested_only_count": 0,
+    "no_amount_count": 0
+   },
+   {
+    "fy": "FY 2026-27",
+    "agency": "DOLA",
+    "program": "Prop 123 homeownership (AHOP)",
+    "awarded_dollars": 3630000,
+    "awarded_count": 2,
+    "requested_only_dollars": 0,
+    "requested_only_count": 0,
+    "no_amount_count": 0
+   },
+   {
+    "fy": "Year not printed",
+    "agency": "OEDIT",
+    "program": "Prop 123 Modular Finance",
+    "awarded_dollars": 18000000,
+    "awarded_count": 6,
+    "requested_only_dollars": 0,
+    "requested_only_count": 0,
+    "no_amount_count": 0
+   }
+  ]
+ }
+}

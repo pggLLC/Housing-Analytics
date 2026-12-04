@@ -1,0 +1,851 @@
+{
+ "meta": {
+  "title": "Housing bills at the Colorado Capitol",
+  "source": "Colorado General Assembly bill search, subject \"Housing\", and each bill page on leg.colorado.gov",
+  "generator": "scripts/policy/fetch_capitol_bills.py",
+  "read": "2026-12-04",
+  "method": "Every field except money is copied from the bill page. money marks a bill whose own \"Concerning\" line or summary names a housing fund, Proposition 123, the General Fund, a transfer or an appropriation. The legislature tags subjects itself; a housing bill it files under another subject is not listed."
+ },
+ "sessions": [
+  {
+   "session": "2027 Regular Session",
+   "listed": false,
+   "read": "2026-12-04",
+   "search_url": "https://leg.colorado.gov/bills/bill-search?bill_subjects%5B%5D=17&sessions%5B%5D=2027+Regular+Session",
+   "bills": []
+  },
+  {
+   "session": "2026 Regular Session",
+   "listed": true,
+   "read": "2026-12-04",
+   "search_url": "https://leg.colorado.gov/bills/bill-search?bill_subjects%5B%5D=17&sessions%5B%5D=2026+Regular+Session",
+   "bills": [
+    {
+     "id": "HB26-1001",
+     "url": "https://leg.colorado.gov/bills/hb26-1001",
+     "short_title": "Housing Developments on Qualifying Properties",
+     "concerning": "Concerning the promotion of residential developments on qualifying properties.",
+     "summary_first_sentence": "The act requires a subject jurisdiction to, on or after December 31, 2027, subject to an administrative approval process, allow the construction of a residential development on a qualifying property that does not contain an exempt parcel;",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-03-25",
+      "where": "Governor",
+      "action": "Governor Signed"
+     },
+     "prime_sponsors": [
+      "Andrew Boesenecker",
+      "Javier Mabrey",
+      "Tony Exum",
+      "Julie Gonzales"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117048/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/113728/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1013",
+     "url": "https://leg.colorado.gov/bills/hb26-1013",
+     "short_title": "Ratio Utility Billing Systems",
+     "concerning": "Concerning the use of a ratio utility billing system by a landlord to allocate utility charges to tenants.",
+     "summary_first_sentence": "The act authorizes landlords to use a ratio utility billing system to allocate utility charges for a residential premises to individual tenants.",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-03-26",
+      "where": "Governor",
+      "action": "Governor Signed"
+     },
+     "prime_sponsors": [
+      "Emily Sirota",
+      "Javier Mabrey",
+      "Lisa Cutter",
+      "Mike Weissman"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117459/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/113776/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1045",
+     "url": "https://leg.colorado.gov/bills/hb26-1045",
+     "short_title": "Disab Housing Protections",
+     "concerning": "Concerning housing protections for individuals with disabilities.",
+     "summary_first_sentence": "The act specifies relevant factors for assessing reasonable accommodations related to assistance animals that may be necessary for an individual with a disability to have an equal opportunity to use and enjoy housing under the 'Colorado Anti-Discrimination Act'.",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-05-28",
+      "where": "Governor",
+      "action": "Governor Signed"
+     },
+     "prime_sponsors": [
+      "Chad Clifford",
+      "Yara Zokaie",
+      "Jessie Danielson",
+      "Cathy Kipp"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117400/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/116808/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1047",
+     "url": "https://leg.colorado.gov/bills/hb26-1047",
+     "short_title": "Protections for Residential Tenants",
+     "concerning": null,
+     "summary_first_sentence": "The bill requires a plaintiff that files a complaint concerning the unlawful detention of real property to include certain documentation with the complaint.",
+     "status": "Lost",
+     "last_action": {
+      "date": "2026-02-24",
+      "where": "House",
+      "action": "House Committee on Judiciary Postpone Indefinitely"
+     },
+     "prime_sponsors": [
+      "Junie Joseph"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117140/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/110796/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1061",
+     "url": "https://leg.colorado.gov/bills/hb26-1061",
+     "short_title": "Community Integration Housing Tax Credits",
+     "concerning": "Concerning funding for community integration housing, and, in connection therewith, requiring ten percent of federal low-income housing tax credits be set aside and priority for state affordable housing tax credits be given to developments that qualify as community integration housing for persons with intellectual and developmental disabilities.",
+     "summary_first_sentence": "The bill creates a targeted allocation priority within Colorado's administration of federal and state affordable housing tax credits to support development of integrated, community-based housing for persons with intellectual and developmental disabilities.",
+     "status": "Lost",
+     "last_action": {
+      "date": "2026-03-25",
+      "where": "House",
+      "action": "House Committee on Transportation, Housing & Local Government Postpone Indefinitely"
+     },
+     "prime_sponsors": [
+      "Max Brooks"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117579/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/110818/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1065",
+     "url": "https://leg.colorado.gov/bills/hb26-1065",
+     "short_title": "Transit and Housing Investment Zones",
+     "concerning": "Concerning transit and housing investment zones, and, in connection therewith, making an appropriation.",
+     "summary_first_sentence": "The act creates the 'Transit Investment Area Act' to facilitate the financing of transit and rail station infrastructure.",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-05-27",
+      "where": "Governor",
+      "action": "Governor Signed"
+     },
+     "prime_sponsors": [
+      "Julie McCluskie",
+      "Steven Woodrow",
+      "Dylan Roberts",
+      "Tony Exum"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117698/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/116742/download",
+     "money": true,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1086",
+     "url": "https://leg.colorado.gov/bills/hb26-1086",
+     "short_title": "Adjust Subdivision Access to State Highway System",
+     "concerning": "Concerning an adjustment to the requirement that subdivision plans must provide access to the state highway system.",
+     "summary_first_sentence": "Current law provides that a person may not submit an application for subdivision approval to a local authority unless the subdivision plan or plat provides that all lots and parcels created by the subdivision will have access to the state highway system.",
+     "status": "Lost",
+     "last_action": {
+      "date": "2026-02-17",
+      "where": "House",
+      "action": "House Committee on Transportation, Housing & Local Government Postpone Indefinitely"
+     },
+     "prime_sponsors": [
+      "Larry Don Suckla"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/116771/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/111148/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1089",
+     "url": "https://leg.colorado.gov/bills/hb26-1089",
+     "short_title": "Uniform Mortgage Modification Act",
+     "concerning": "Concerning mortgage modifications, and, in connection therewith, enacting the \"Uniform Mortgage Modification Act\".",
+     "summary_first_sentence": "The act enacts the 'Uniform Mortgage Modification Act', drafted by the Uniform Law Commission.",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-03-02",
+      "where": "House",
+      "action": "House Second Reading Special Order - Laid Over Daily - No Amendments"
+     },
+     "prime_sponsors": [
+      "Cecelia Espenoza",
+      "Marc Snyder"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117233/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/115301/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1099",
+     "url": "https://leg.colorado.gov/bills/hb26-1099",
+     "short_title": "Protect Financial Condition of HOAs",
+     "concerning": "Concerning protecting the financial condition of common interest communities.",
+     "summary_first_sentence": "The act requires the declarant of a new planned community or condominium, prior to transfer of control from the declarant to the association of a planned community or condominium, to obtain and pay for a reserve study for the planned community or condominium.",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-04-13",
+      "where": "Governor",
+      "action": "Governor Signed"
+     },
+     "prime_sponsors": [
+      "Brianna Titone",
+      "Kenny Nguyen",
+      "Chris Kolker",
+      "Janice Marchman"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117037/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/114514/download",
+     "money": true,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1106",
+     "url": "https://leg.colorado.gov/bills/hb26-1106",
+     "short_title": "Eviction Protections for Tenants",
+     "concerning": "Concerning eviction protections for tenants.",
+     "summary_first_sentence": "The bill limits the number of forcible entry and detainer (eviction) actions that a county court schedules on one business day.",
+     "status": "Lost",
+     "last_action": {
+      "date": "2026-03-24",
+      "where": "House",
+      "action": "House Committee on Judiciary Postpone Indefinitely"
+     },
+     "prime_sponsors": [
+      "Mandy Lindsay",
+      "Elizabeth Velasco",
+      "Mike Weissman",
+      "Katie Wallace"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117142/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/111210/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1114",
+     "url": "https://leg.colorado.gov/bills/hb26-1114",
+     "short_title": "Allowed Minimum Lot Size for Subject Jurisdictions",
+     "concerning": "Concerning an allowed minimum lot size for subject jurisdictions.",
+     "summary_first_sentence": "The bill requires that, on or after October 1, 2031, a subject jurisdiction shall not require: That a parcel lot have an area larger than 2,000 square feet if the parcel's lot's residential use is limited to a single family home;",
+     "status": "Lost",
+     "last_action": {
+      "date": "2026-04-23",
+      "where": "Senate",
+      "action": "Senate Committee on Local Government & Housing Postpone Indefinitely"
+     },
+     "prime_sponsors": [
+      "Rebekah Stewart",
+      "Steven Woodrow",
+      "Matt Ball"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117242/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/112583/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1129",
+     "url": "https://leg.colorado.gov/bills/hb26-1129",
+     "short_title": "Gas Utility Service",
+     "concerning": "Concerning gas utility service.",
+     "summary_first_sentence": "The bill requires a gas distribution utility (utility) to exempt carbon dioxide emissions resulting from the combustion of gas by residential customers from the utility's clean heat plan filed with the public utilities commission (commission).",
+     "status": "Lost",
+     "last_action": {
+      "date": "2026-02-19",
+      "where": "House",
+      "action": "House Committee on Energy & Environment Postpone Indefinitely"
+     },
+     "prime_sponsors": [
+      "Carlos Barron",
+      "Ava Flanell",
+      "Barbara Kirkmeyer",
+      "Byron Pelton"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117457/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/111291/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1147",
+     "url": "https://leg.colorado.gov/bills/hb26-1147",
+     "short_title": "Host Home for People with Intellectual & Dev Disab",
+     "concerning": "Concerning processes related to host homes for individuals with intellectual and developmental disabilities, and, in connection therewith, making an appropriation.",
+     "summary_first_sentence": "The act requires the department of health care policy and financing (state department) to establish a statewide database to provide accurate information about certain individual residential services and supports settings and their associated service provider agencies.",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-06-03",
+      "where": "Governor",
+      "action": "Governor Signed"
+     },
+     "prime_sponsors": [
+      "Kyle Brown",
+      "Andrew Boesenecker",
+      "Lisa Cutter"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117641/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/117061/download",
+     "money": true,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1196",
+     "url": "https://leg.colorado.gov/bills/hb26-1196",
+     "short_title": "Tenant Data Information",
+     "concerning": "Concerning tenant data information.",
+     "summary_first_sentence": "The act requires a landlord to: Comply with applicable court rules governing the protection and redaction of personal identifying information in eviction filings;",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-06-02",
+      "where": "Governor",
+      "action": "Governor Signed"
+     },
+     "prime_sponsors": [
+      "Regina English",
+      "Junie Joseph",
+      "Adrienne Benavidez"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117530/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/116995/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1201",
+     "url": "https://leg.colorado.gov/bills/hb26-1201",
+     "short_title": "Homeowners' Preferred Language Notice to HOA",
+     "concerning": "Concerning a unit owner's notice to a homeowners' association that the unit owner prefers to receive correspondence in a language other than English.",
+     "summary_first_sentence": "Under current law, a unit owner in a homeowners' association (HOA) may notify the HOA that the unit owner prefers to receive correspondence and notices from the HOA in a language other than English.",
+     "status": "Lost",
+     "last_action": {
+      "date": "2026-02-25",
+      "where": "House",
+      "action": "House Committee on Transportation, Housing & Local Government Postpone Indefinitely"
+     },
+     "prime_sponsors": [
+      "Ron Weinberg"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117235/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/111817/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1202",
+     "url": "https://leg.colorado.gov/bills/hb26-1202",
+     "short_title": "Strategy to Reduce & Prevent Homelessness",
+     "concerning": "Concerning strategies to mitigate homelessness, and, in connection therewith, requiring the department of local affairs to present a proposal for a statewide strategy on homelessness prevention and resolution, allowing local governments to create multijurisdictional homelessness authorities, and allowing real estate documentary fees to be used for affordable housing.",
+     "summary_first_sentence": "The act requires the department of local affairs, as part of its SMART Act hearing in January of 2027, to submit and present a proposal for the development of a statewide strategy on homelessness prevention and resolution.",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-06-02",
+      "where": "Governor",
+      "action": "Governor Signed"
+     },
+     "prime_sponsors": [
+      "Manny Rutinel",
+      "Emily Sirota",
+      "Judy Amabile",
+      "Janice Marchman"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117654/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/116968/download",
+     "money": true,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1204",
+     "url": "https://leg.colorado.gov/bills/hb26-1204",
+     "short_title": "Senior Cooperative Housing Authority Projects",
+     "concerning": "Concerning senior cooperative housing projects.",
+     "summary_first_sentence": "Real property or buildings used to provide dwelling accommodations that substantially benefit persons with low income (project property) that is owned, leased, or under construction by a local housing authority, or an entity that is partially or wholly owned by a local housing authority, is exempt from property taxation.",
+     "status": "Lost",
+     "last_action": {
+      "date": "2026-05-14",
+      "where": "House",
+      "action": "House Committee on Appropriations Lay Over Unamended - Amendment(s) Failed"
+     },
+     "prime_sponsors": [
+      "Lori Garcia Sander",
+      "Andrew Boesenecker",
+      "Barbara Kirkmeyer"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117707/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/111820/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1206",
+     "url": "https://leg.colorado.gov/bills/hb26-1206",
+     "short_title": "Improved Funding to Support Development",
+     "concerning": "Concerning improved funding to support affordable housing development.",
+     "summary_first_sentence": "The bill gives city and county housing authorities (housing authority) the power to provide for the levy of a sales tax, sales and use tax, or property tax both within the jurisdiction of the authority, the resulting revenue of which will be directed to the housing authority, subject to the following conditions: The city or county has adopted a resolution determining that the levying of the tax will fairly distribute the costs of the housing authority's activities among the beneficiaries of the housing authority's activities and will not impose an undue burden on any particular group of people",
+     "status": "Lost",
+     "last_action": {
+      "date": "2026-05-13",
+      "where": "House",
+      "action": "House Consideration of First Conference Committee Report result was to Other"
+     },
+     "prime_sponsors": [
+      "Junie Joseph",
+      "Ryan Gonzalez",
+      "William Lindstedt",
+      "Adrienne Benavidez"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117563/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/116301/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1224",
+     "url": "https://leg.colorado.gov/bills/hb26-1224",
+     "short_title": "Protections for Mobile Home Park Residents",
+     "concerning": "Concerning financial protections for mobile home park residents.",
+     "summary_first_sentence": "The act establishes and clarifies financial protections for mobile home park residents.",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-06-02",
+      "where": "Governor",
+      "action": "Governor Signed"
+     },
+     "prime_sponsors": [
+      "Elizabeth Velasco",
+      "Andrew Boesenecker",
+      "Lisa Cutter",
+      "Dylan Roberts"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117634/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/116999/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1284",
+     "url": "https://leg.colorado.gov/bills/hb26-1284",
+     "short_title": "Requirements for Tenant Utility Billing",
+     "concerning": "Concerning the billing of utility service for tenant utility bills.",
+     "summary_first_sentence": "The bill establishes requirements for landlords, unit owners, and associations governing common interest communities (association) for billing a tenant for utility service.",
+     "status": "Lost",
+     "last_action": {
+      "date": "2026-03-18",
+      "where": "House",
+      "action": "House Committee on Transportation, Housing & Local Government Postpone Indefinitely"
+     },
+     "prime_sponsors": [
+      "Jacque Phillips",
+      "Amy Paschal"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117158/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/112479/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1300",
+     "url": "https://leg.colorado.gov/bills/hb26-1300",
+     "short_title": "Health Service District Affordable Housing Service",
+     "concerning": "Concerning the ability of a health service district to provide affordable housing services.",
+     "summary_first_sentence": "Under current law, a special district is required to conform to its approved service plan and must petition the governing body of the county or municipality that approved the formation of the special district for approval of any material modifications of its approved service plan.",
+     "status": "Lost",
+     "last_action": {
+      "date": "2026-04-22",
+      "where": "Senate",
+      "action": "Senate Committee on Local Government & Housing Postpone Indefinitely"
+     },
+     "prime_sponsors": [
+      "Steven Woodrow",
+      "Matt Soper",
+      "Cathy Kipp"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117243/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/113965/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1308",
+     "url": "https://leg.colorado.gov/bills/hb26-1308",
+     "short_title": "Lot Splitting Approval by Subject Jurisdictions",
+     "concerning": "Concerning lot splitting approval by subject jurisdictions.",
+     "summary_first_sentence": "The bill provides that, on or after December 31, 2027, subject to an administrative approval process, a subject jurisdiction shall approve the a lot split of an original lot into 2 new lots if the following conditions are met: The area of the original lot is 2,000 square feet or greater before the split;",
+     "status": "Lost",
+     "last_action": {
+      "date": "2026-03-23",
+      "where": "House",
+      "action": "House Second Reading Passed with Amendments - Committee, Floor"
+     },
+     "prime_sponsors": [
+      "Andrew Boesenecker",
+      "Steven Woodrow",
+      "Judy Amabile",
+      "Matt Ball"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117257/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/113648/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1311",
+     "url": "https://leg.colorado.gov/bills/hb26-1311",
+     "short_title": "Retainage Surety Bond Construction Contracts",
+     "concerning": "Concerning the use of a bond in lieu of retainage in construction contracts.",
+     "summary_first_sentence": "Under Colorado law, a private property owner is prohibited from retaining more than 5% of a construction contract as retainage if the contract is at least $150,000.",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-05-07",
+      "where": "Governor",
+      "action": "Governor Signed"
+     },
+     "prime_sponsors": [
+      "Monica Duran",
+      "Michael Carter",
+      "Scott Bright",
+      "Marc Snyder"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117646/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/116083/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1313",
+     "url": "https://leg.colorado.gov/bills/hb26-1313",
+     "short_title": "Adjust Reqmnts Statewide Affordable Housing Fund",
+     "concerning": "Concerning the adjustment of requirements for governments to receive funding from the statewide affordable housing fund.",
+     "summary_first_sentence": "Current law requires a local government or a tribal government desiring to receive funding from the statewide affordable housing fund to have filed with the division of housing of the department of local affairs (division) a commitment specifying how, within a 3-year cycle, affordable housing units within the local or tribal government's territorial boundaries will be increased by 3% each year over the baseline number of affordable housing units (baseline number).",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-05-26",
+      "where": "Governor",
+      "action": "Governor Signed"
+     },
+     "prime_sponsors": [
+      "Andrew Boesenecker",
+      "Rebekah Stewart",
+      "Matt Ball",
+      "Lisa Frizell"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117701/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/116713/download",
+     "money": true,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1316",
+     "url": "https://leg.colorado.gov/bills/hb26-1316",
+     "short_title": "Private Membership Club Covenants",
+     "concerning": "Concerning private membership club covenants.",
+     "summary_first_sentence": "On and after January 1, 2027, the bill prohibits the recording of a new covenant or declaration that purports to encumber residential property by requiring the owner to acquire and pay for membership in a private membership club.",
+     "status": "Lost",
+     "last_action": {
+      "date": "2026-03-24",
+      "where": "House",
+      "action": "House Committee on Transportation, Housing & Local Government Postpone Indefinitely"
+     },
+     "prime_sponsors": [
+      "Eliza Hamrick"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117223/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/112775/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "HB26-1360",
+     "url": "https://leg.colorado.gov/bills/hb26-1360",
+     "short_title": "Affordable Housing Financing Fund",
+     "concerning": "Concerning the affordable housing financing fund.",
+     "summary_first_sentence": "The act directs the state treasurer to transfer $130 million from the state affordable housing fund (fund) to the general fund on June 30, 2026, and makes 3 corresponding adjustments to the affordable housing financing fund (financing fund).",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-05-28",
+      "where": "Governor",
+      "action": "Governor Signed"
+     },
+     "prime_sponsors": [
+      "Kyle Brown",
+      "Rick Taggart",
+      "Jeff Bridges",
+      "Barbara Kirkmeyer"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117412/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/116799/download",
+     "money": true,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "SB26-001",
+     "url": "https://leg.colorado.gov/bills/sb26-001",
+     "short_title": "Workforce Housing & Housing Tax Credit",
+     "concerning": "Concerning housing, and, in connection therewith, authorizing a board of county commissioners to appropriate money to support specified types of housing and making the middle-income housing tax credit available to transferees who do not own an interest in a qualified development.",
+     "summary_first_sentence": "The act allows a board of county commissioners and the governing body of a municipality to sell and dispose of property owned by the county or municipality, as applicable, to provide for affordable housing and allows a municipality to enter into a long-term rental or lease agreement for the development of affordable housing.",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-03-25",
+      "where": "Governor",
+      "action": "Governor Signed"
+     },
+     "prime_sponsors": [
+      "Dylan Roberts",
+      "Jeff Bridges",
+      "Andrew Boesenecker",
+      "Chris Richardson"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117665/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/113727/download",
+     "money": true,
+     "added_by_coho": "Workforce housing on public land and a housing tax credit; filed under other subjects.",
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "SB26-040",
+     "url": "https://leg.colorado.gov/bills/sb26-040",
+     "short_title": "Affordable Home Ownership Program",
+     "concerning": "Concerning the affordable home ownership program.",
+     "summary_first_sentence": "The division of housing in the department of local affairs (division) administers an affordable home ownership program (program) that makes grants to nonprofit organizations, local governments, community development financial institutions, and community land trusts (eligible organizations) and tribal governments to support affordable home ownership, including the development of residential housing units that are described in an eligible organization's funding request (project).",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-05-06",
+      "where": "Governor",
+      "action": "Governor Signed"
+     },
+     "prime_sponsors": [
+      "Cleave Simpson",
+      "Judy Amabile",
+      "Katie Stewart",
+      "Lesley Smith"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117666/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/116002/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "SB26-049",
+     "url": "https://leg.colorado.gov/bills/sb26-049",
+     "short_title": "Homeowner Natural Disaster Mitigation",
+     "concerning": "Concerning homeowner natural disaster mitigation.",
+     "summary_first_sentence": "The bill adds individuals and homeowners' associations as eligible recipients of assistance from the natural disaster mitigation enterprise fund.",
+     "status": "Lost",
+     "last_action": {
+      "date": "2026-05-14",
+      "where": "Senate",
+      "action": "Senate Committee on Appropriations Lay Over Unamended - Amendment(s) Failed"
+     },
+     "prime_sponsors": [
+      "Marc Snyder",
+      "Lisa Frizell",
+      "Sean Camacho"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117702/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/110985/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "SB26-053",
+     "url": "https://leg.colorado.gov/bills/sb26-053",
+     "short_title": "CHFA Mortgage POST Officers First Responders",
+     "concerning": "Concerning the expansion of eligible borrowers for mortgages through the Colorado housing and finance authority.",
+     "summary_first_sentence": "The act expands eligibility for mortgage loans through the Colorado housing and finance authority to first responders.",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-04-17",
+      "where": "Governor",
+      "action": "Governor Signed"
+     },
+     "prime_sponsors": [
+      "Barbara Kirkmeyer",
+      "Kyle Mullica",
+      "Chad Clifford",
+      "Ryan Gonzalez"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117575/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/114867/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "SB26-054",
+     "url": "https://leg.colorado.gov/bills/sb26-054",
+     "short_title": "Sec Deposits & Post-Closing Occupancy Agreements",
+     "concerning": "Concerning an exception to the statutory limit on the amount that a landlord may require a tenant to provide as a security deposit in cases where the landlord and tenant have executed a post-closing occupancy agreement.",
+     "summary_first_sentence": "Current law prohibits a landlord from requiring a tenant to submit a security deposit in an amount that exceeds 2 monthly rent payments.",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-04-20",
+      "where": "Governor",
+      "action": "Governor Signed"
+     },
+     "prime_sponsors": [
+      "Marc Catlin",
+      "Marc Snyder",
+      "Naquetta Ricks",
+      "Chris Richardson"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117682/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/114953/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "SB26-109",
+     "url": "https://leg.colorado.gov/bills/sb26-109",
+     "short_title": "Building Code Accessibility",
+     "concerning": "Concerning building code standards for accessible housing supported by public money.",
+     "summary_first_sentence": "The act makes the following changes to statutes concerning accessible housing standards: Defines 'accessible story' as a story on an accessible route that contains living, sleeping, cooking, bathing, and toilet facilities and, if available in the dwelling unit, laundry facilities.",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-05-05",
+      "where": "Governor",
+      "action": "Governor Signed"
+     },
+     "prime_sponsors": [
+      "Tony Exum",
+      "Lisa Cutter",
+      "Junie Joseph",
+      "Naquetta Ricks"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117570/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/115906/download",
+     "money": false,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "SB26-139",
+     "url": "https://leg.colorado.gov/bills/sb26-139",
+     "short_title": "Local Education Provider Workforce Housing",
+     "concerning": "Concerning funding for the creation of local education provider workforce housing by local education providers.",
+     "summary_first_sentence": "Section 4 of the bill creates the 'Building Excellent Teacher and Employee Residences Act' (BETER).",
+     "status": "Lost",
+     "last_action": {
+      "date": "2026-05-06",
+      "where": "Senate",
+      "action": "Senate Committee on Education Postpone Indefinitely"
+     },
+     "prime_sponsors": [
+      "Jeff Bridges",
+      "Dylan Roberts",
+      "Katie Stewart",
+      "Meghan Lukens"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117202/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/113228/download",
+     "money": true,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    },
+    {
+     "id": "SB26-155",
+     "url": "https://leg.colorado.gov/bills/sb26-155",
+     "short_title": "Increase Access Homeowner's Insurance Enterprise",
+     "concerning": "Concerning increasing the availability of homeowner's insurance in the state, and, in connection therewith, making an appropriation.",
+     "summary_first_sentence": "The act creates the strengthen Colorado homes enterprise (enterprise), which is a government-owned business created in the division of insurance (division) in the department of regulatory agencies.",
+     "status": "Became Law",
+     "last_action": {
+      "date": "2026-06-04",
+      "where": "Governor",
+      "action": "Governor Signed"
+     },
+     "prime_sponsors": [
+      "Kyle Mullica",
+      "Janice Marchman",
+      "Julie McCluskie",
+      "Kyle Brown"
+     ],
+     "fiscal_note_url": "https://leg.colorado.gov/bill_files/117403/download",
+     "bill_pdf_url": "https://leg.colorado.gov/bill_files/117135/download",
+     "money": true,
+     "added_by_coho": null,
+     "first_seen": "2026-12-04",
+     "changes": []
+    }
+   ]
+  }
+ ]
+}
