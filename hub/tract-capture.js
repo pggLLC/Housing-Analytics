@@ -62,6 +62,9 @@
     chfaSurvey: 'data/market/chfa_apartment_survey_co.json',
     affVac: 'data/market/affordable_vacancy_reports_co.json',
     aamd: 'data/market/aamd-denver-vacancy.json',
+    // The Census margin on each tract's homes for rent (4 Dec 2026): a market area where the Census counted none in
+    // each tract (0 +/- 14 homes) reads 0.0%, which is a sample too small to measure, not an empty market.
+    vacMoe: 'data/market/acs_tract_rental_vacancy_moe_co.json',
     // Older adults (paul approved 18 Nov 2026): renter households with a householder 62 or older, one or two people, by
     // tract and income, in the same shape as the family file, so the same engine counts them.
     older: 'data/market/chfa_older_renter_demand_co.json',
@@ -450,7 +453,8 @@
       get(FILES.hudOcc).catch(function () { return null; }),
       get(FILES.chfaSurvey).catch(function () { return null; }),
       get(FILES.affVac).catch(function () { return null; }),
-      get(FILES.aamd).catch(function () { return null; })
+      get(FILES.aamd).catch(function () { return null; }),
+      get(FILES.vacMoe).catch(function () { return null; })
     ]);
     return light.then(function (a) {
       say('Checking commutes, rivers and interstates round the site…');
@@ -466,6 +470,7 @@
         b.s8 = s8Index(h[6]);
         b.hudOcc = hudIndex(h[7]);
         b.reports = { survey: h[8], aff: h[9], aamd: h[10] };
+        b.vacMoe = h[11] && h[11].tracts ? h[11] : null;
         b.byId = {}; b.sug.tracts.forEach(function (t) { b.byId[t.geoid] = t; });
         b.od = h[0];
         // Existing tax credit homes, by tract: each property's point falls in one tract shape.
@@ -499,7 +504,7 @@
         });
         b.data = { cent: cent, shapes: shapes, sources: { od: h[0] && h[0].meta, drive: h[1] && h[1].meta, barriers: h[2] && h[2][0] && h[2][0].meta, cent: cent.meta, places: b.places && b.places.meta,
           bands: h[3] && h[3].meta, schools: h[4] && h[4].meta, movers: h[5] && h[5].meta, s8: h[6] && h[6].meta, hudOcc: h[7] && h[7].meta,
-          chfaSurvey: h[8] && h[8].meta, affVac: h[9] && h[9].meta, aamd: h[10] && h[10].meta } };
+          chfaSurvey: h[8] && h[8].meta, affVac: h[9] && h[9].meta, aamd: h[10] && h[10].meta, vacMoe: h[11] && h[11].meta } };
         b.pickId = ctx.ta || null;
         b.single = {};
         b.picked = (ctx.edited && ctx.edited.length) ? set(ctx.edited.filter(function (g) { return b.byId[g]; })) : null;
@@ -715,7 +720,12 @@
       st.vfr += v; st.uni += r + v + n;
       if (set[t.geoid]) { ra.vfr += v; ra.uni += r + v + n; ra.tracts++; }
     });
-    var out = { area: ra.uni > 0 ? { rate: ra.vfr / ra.uni, vacant: ra.vfr, homes: ra.uni, tracts: ra.tracts } : null,
+    // The margin on the homes for rent: the root of the tracts' summed squared margins (ACS Accuracy of the Data). Where
+    // it is as large as the count, the rate is not reliable (null: no margins file, or a tract without one).
+    var moes = b.vacMoe && b.vacMoe.tracts, sq = 0, allMoe = !!moes && list.length > 0;
+    if (allMoe) list.forEach(function (g) { var m = moes[g]; if (!m || m[1] == null) allMoe = false; else sq += m[1] * m[1]; });
+    var moe = allMoe ? Math.round(Math.sqrt(sq)) : null;
+    var out = { area: ra.uni > 0 ? { rate: ra.vfr / ra.uni, vacant: ra.vfr, homes: ra.uni, tracts: ra.tracts, moe: moe, reliable: moe == null ? null : moe < ra.vfr } : null,
       state: st.uni > 0 ? { rate: st.vfr / st.uni } : null, hud: null };
     if (!b.hudOcc) return out;
     var props = []; list.forEach(function (g) { props = props.concat(b.hudOcc.by[g] || []); });
@@ -797,7 +807,9 @@
   }
   function vacancyHtml(b, list) {
     var v = vacancyOf(b, list), li = [], older = isOlder(b), grp = older ? 'older adults' : 'families';
-    if (v.area) li.push('<li><strong>Rental vacancy here: ' + p1(v.area.rate) + '</strong> (' + num(v.area.vacant) + ' of about ' + num(v.area.homes) + ' rental homes stood empty for rent; ACS 2020–2024, as published).' +
+    if (v.area && v.area.reliable === false) li.push('<li><strong>Rental vacancy here: ' + p1(v.area.rate) + ', not reliable</strong> (the Census ' + (v.area.vacant ? 'counted about ' + num(v.area.vacant) : 'counted none') + ' of about ' + num(v.area.homes) + ' rental homes empty for rent, ± ' + num(v.area.moe) + ' homes; ACS 2020–2024). Too few to measure: ' + (v.area.vacant ? 'the margin is as large as the count' : 'the sample found none, which does not mean there are none') + ', so this does not show a tight market.' +
+      (v.state ? ' Colorado: ' + p1(v.state.rate) + '.' : '') + '</li>');
+    else if (v.area) li.push('<li><strong>Rental vacancy here: ' + p1(v.area.rate) + '</strong> (' + num(v.area.vacant) + ' of about ' + num(v.area.homes) + ' rental homes stood empty for rent' + (v.area.moe != null ? ', ± ' + num(v.area.moe) + ' homes' : '') + '; ACS 2020–2024, as published).' +
       (v.state ? ' Colorado: ' + p1(v.state.rate) + '.' : '') + ' A survey estimate: in a few tracts it can be off by several points.</li>');
     var h = v.hud, when = h && h.meta && h.meta.layers && h.meta.layers.multifamily && h.meta.layers.multifamily.data_last_edited;
     if (!b.hudOcc) li.push('<li>HUD’s occupancy figures for assisted homes did not load.</li>');
@@ -1759,5 +1771,5 @@
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
   }
 
-  global.LabTractCapture = { vacancyOf: vacancyOf, hudIndex: hudIndex, reportsOf: reportsOf, reportsHtml: reportsHtml, section: section, suggest: suggest, current: current, now: now, keyOf: keyOf, record: record, pickedArea: pickedArea, needsReason: needsReason, parseList: parseList, RULES: RULES, FILES: FILES, mountAll: mountAll, analyse: analyse };
+  global.LabTractCapture = { vacancyOf: vacancyOf, vacancyHtml: vacancyHtml, hudIndex: hudIndex, reportsOf: reportsOf, reportsHtml: reportsHtml, section: section, suggest: suggest, current: current, now: now, keyOf: keyOf, record: record, pickedArea: pickedArea, needsReason: needsReason, parseList: parseList, RULES: RULES, FILES: FILES, mountAll: mountAll, analyse: analyse };
 })(window);

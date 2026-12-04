@@ -645,7 +645,7 @@
     "test:hna-pdf-charts-drawn": "node test/hna-pdf-charts-drawn.test.js",
     "test:predictor-policy": "node test/predictor-policy.test.js && node test/predictor-policy-browser.test.js",
     "test:hna-phone-speed-f9": "node test/hna-phone-speed-f9.test.js",
-    "test:address-geocode": "node test/address-geocode.test.js",
+    "test:address-geocode": "node test/address-geocode.test.js && node test/address-geocode-suggest.test.js",
     "test:site-audit-f1-f7": "node test/pma-vacancy-zero-overlap.test.js && node test/census-acs-state-tenure-field.test.js && node test/housing-outcome-score-site-only-label.test.js",
     "test:loan-obligations": "node test/loan-obligations.test.js && node test/loan-obligations-page.test.js",
     "test:deal-deferred-fee-order": "node test/deal-deferred-fee-order.test.js",

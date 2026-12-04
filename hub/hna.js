@@ -1986,15 +1986,26 @@
     // homes included, with "$2,000,000 or more" as its top bracket; recorded sales (data/hna/assessor-sales.json,
     // county assessor records) are what homes sold for. Shown where a county's sales are built, or where Zillow and
     // the Census differ by half or more, or where a quarter of owners sit in the top bracket.
-    function homeValueNote() {
-      var sf = extraFile(EXTRA.sales), meta = (sf && sf.meta) || {};
+    // The page's one choice of recorded sales (data/hna/assessor-sales.json), read by "Home values: three readings" and
+    // by Check these numbers, so the two never show different sales (Codex P2 on HA #3176, 3 Dec 2026: Eagle County's
+    // fold read all 1,181 sales while the readings read its 1,123 single-family ones).
+    function salesPick() {
+      var sf = extraFile(EXTRA.sales);
       var rec = sf && (isCounty ? (sf.counties || {})[geoid] : (sf.places || {})[geoid]);
       var cty = sf && (sf.counties || {})[isCounty ? geoid : ((c.summary && c.summary.geo) || {}).containingCounty];
       var sm = rec && rec.summary, hasMk = sm && sm.market;
       // Where a county's records miss most condo units (Eagle in the state layer), the headline is single-family
       // homes, so the figure says what it measures.
       var sfOnly = !!(cty && cty.condos_undercounted);
-      var mk = sm && (sfOnly ? sm.single_family : hasMk ? sm.market : sm.all), dr = sm && sm.deed_restricted;
+      var mk = sm && (sfOnly ? sm.single_family : hasMk ? sm.market : sm.all);
+      return { sf: sf, rec: rec, cty: cty, sm: sm, hasMk: hasMk, sfOnly: sfOnly, mk: mk,
+        srcName: rec && cty ? cty.source : rec ? rec.source : null, srcUrl: cty ? cty.source_url : null,
+        condoNote: 'Most condo units are not separate parcels in this county\u2019s records, so condo sales are left out of this figure.' };
+    }
+
+    function homeValueNote() {
+      var pick = salesPick(), sf = pick.sf, meta = (sf && sf.meta) || {};
+      var rec = pick.rec, cty = pick.cty, sm = pick.sm, hasMk = pick.hasMk, sfOnly = pick.sfOnly, mk = pick.mk, dr = sm && sm.deed_restricted;
       var mv = m('median_home_value'), isZ = mv && /zhvi|zillow/i.test(String(mv.source_id || '') + String(mv.source || ''));
       var zv = isZ ? Number(mv.value) : null, cv = pv('DP04_0089E'), top = pv('B25075_027E'), own = pv('B25075_001E');
       var topShare = top != null && own ? top / own : null;
@@ -2003,7 +2014,7 @@
       if (!showSales && !(apart >= 1.5) && !(topShare >= 0.25)) return '';
       var mon = function (x) { var t = Date.parse(x); return isNaN(t) ? x : new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }); };
       var win = rec && rec.window ? mon(rec.window.start) + ' to ' + mon(rec.window.end) : '';
-      var srcName = rec && cty ? cty.source : rec ? rec.source : null, srcUrl = cty ? cty.source_url : null;
+      var srcName = pick.srcName, srcUrl = pick.srcUrl;
       var part = function (label, x) { return x && x.median != null ? label + ' ' + money(x.median) + ' (' + num(x.n) + ' sales)' : null; };
       // A town in more than one county takes its sales from its main county only (data/hna/assessor-sales.json).
       var cp = !isCounty && rec && rec.county_part, cpName = cp && sf.counties[cp.fips] ? sf.counties[cp.fips].name : null;
@@ -2015,7 +2026,7 @@
         var types = sfOnly ? [] : [part('single-family', sm.single_family), part('condos and townhomes', sm.condo_townhome)].filter(Boolean);
         split = (types.length ? 'Recorded sales by type: ' + types.join('; ') + '.' : '') +
           (dr ? (dr.median != null ? ' Deed-restricted homes, which the Assessor marks: ' + money(dr.median) + ' (' + num(dr.n) + ' sales).' : ' Deed-restricted homes: ' + num(dr.n) + ' sales, too few for a median.') : '') +
-          (sfOnly ? ' Most condo units are not separate parcels in this county\u2019s records, so condo sales are left out of this figure.' : '');
+          (sfOnly ? ' ' + pick.condoNote : '');
       }
       var bits = [];
       if (zv) bits.push('Zillow’s typical value (' + money(zv) + ') is a model of market homes today.');
@@ -2041,7 +2052,10 @@
       var t20 = est && est.households_census_2020 ? { occupied: est.households_census_2020,
         share: est.renter_share && est.renter_share.census_2020 != null ? est.renter_share.census_2020 * 100 : null } : null;
       var survey = function (x) { return x.s === 'acs1' ? 'Census survey, ' + x.y : 'Census survey, ' + (x.y - 4) + '–' + x.y; };
-      var TIER = { good: 'a small margin for its size', fair: 'a fair margin: good for comparing, not for fine differences', use_with_caution: 'a wide margin: read it as a rough figure' };
+      // QA, 3 Dec 2026: "The survey's 90% margin is a small margin for its size" said margin twice; one plain sentence each.
+      var TIER = { good: 'The survey\u2019s margin of error is small next to the figure.',
+        fair: 'The survey\u2019s margin of error is moderate: fine for comparing places, not for fine differences.',
+        use_with_caution: 'The survey\u2019s margin of error is wide: read it as a rough figure.' };
       var moe = function (x, f) { return x.m != null ? ' (±' + f(x.m) + ')' : ''; };
       var li = function (val, what, src, url) { return '<li><strong>' + esc(val) + '</strong> ' + esc(what) + (src ? ' <small>(' + Pl.srcLine(src, url) + ')</small>' : '') + '</li>'; };
       var row = function (title, items, note) { items = items.filter(Boolean); return items.length ? '<h3>' + esc(title) + '</h3><ul>' + items.join('') + '</ul>' + (note ? '<p class="note">' + esc(note) + '</p>' : '') : ''; };
@@ -2085,13 +2099,34 @@
       var one = function (title, k, f) {
         var x = ar && ar[k];
         if (!x || x.e == null) return '';
-        return row(title, [li(f(x.e) + moe(x, f), survey(x), 'Census ACS, ' + k.split('_')[0], acsUrl(k.split('_')[0]))], x.t && TIER[x.t] ? 'The survey’s 90% margin is ' + TIER[x.t] + '.' : null);
+        return row(title, [li(f(x.e) + moe(x, f), survey(x), 'Census ACS, ' + k.split('_')[0], acsUrl(k.split('_')[0]))], x.t && TIER[x.t] ? TIER[x.t] : null);
       };
+      // Owners paying over 30% of income: the Census survey (owners with a mortgage, the glance card's reading) and HUD
+      // (all owners, 2018-2022).
+      var oA = pv('DP04_0114PE'), oB = pv('DP04_0115PE'), oH = m('pct_owner_burdened_30plus');
+      out.push(row('Owners paying over 30% of income', [
+        oA != null && oB != null && li(pct(oA + oB), (p._acsYear ? survey({ s: p._acsSeries, y: p._acsYear }) : 'Census survey') + ', owners with a mortgage', 'Census ACS, DP04', acsUrl('DP04')),
+        oH && li(pct(oH.value), 'HUD, 2018\u20132022, all owner households', 'HUD CHAS 2018\u20132022', LINKS.chas)
+      ], oA != null && oB != null && oH ? 'They count different owners: the survey\u2019s figure leaves out owners without a mortgage, who usually pay less, and the years differ.' : null));
       out.push(one('Median household income', 'DP03_0062E', money));
       out.push(one('Median rent', 'DP04_0134E', money));
-      var hv = ar && ar.DP04_0089E;
-      if (hv && hv.e != null) out.push(row('Home value', [li(money(hv.e) + moe(hv, money), survey(hv) + ', owners’ own estimates', 'Census ACS, DP04', acsUrl('DP04'))],
-        (hv.t && TIER[hv.t] ? 'The survey’s 90% margin is ' + TIER[hv.t] + '. ' : '') + (homeValueNote() ? 'Other readings are set beside it under “Home values: three readings” above.' : '')));
+      // Home value: every reading COHO holds (QA, 3 Dec 2026: Salida's fold showed only the Census median while the page's
+      // card and the place CSV read Zillow's): the Census median, the figure the page's home value card reads when it
+      // is Zillow's, and recorded sales where the assessor file has them.
+      var hv = ar && ar.DP04_0089E, mv0 = m('median_home_value'), sid = mv0 ? String(mv0.source_id || '') : '';
+      var zl = mv0 && /^zillow/.test(sid) ? li(money(mv0.value), sid === 'zillow-zhvi-city-index' ? 'Zillow\u2019s typical home value, a model of market homes, ' +
+        (function (t) { return isNaN(t) ? String(mv0.as_of || '') : new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }); })(Date.parse(mv0.as_of)) :
+        'Zillow\u2019s county index set to this place\u2019s Census median, an estimate', sourceOf(mv0, ctx), sourceUrl(mv0, ctx)) : null;
+      // Recorded sales: the same sales as "Home values: three readings" (salesPick), with the same condo disclosure.
+      var sp = salesPick(), sr = sp.rec, ss = sp.mk;
+      var sl = ss && ss.median != null ? li(money(ss.median), 'recorded sales, median of ' + num(ss.n) + (sp.sfOnly ? ' single-family' : sp.hasMk ? ' market-home' : '') + ' sales' +
+        (sr.window ? ', ' + [sr.window.start, sr.window.end].map(function (x) { var t = Date.parse(x); return isNaN(t) ? x : new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }); }).join(' to ') : ''), sp.srcName || 'County assessor records', sp.srcUrl) : null;
+      if ((hv && hv.e != null) || zl || sl) out.push(row('Home value', [
+        hv && hv.e != null && li(money(hv.e) + moe(hv, money), survey(hv) + ', owners\u2019 own estimates, deed-restricted homes included', 'Census ACS, DP04', acsUrl('DP04')), zl, sl],
+        [hv && hv.t && TIER[hv.t] ? TIER[hv.t] : '', (zl || sl) && hv && hv.e != null ? 'The readings answer different questions: what owners say their homes are worth' +
+          (zl && sl ? ', what a model puts on market homes today, and what homes sold for.' : zl ? ', and what a model puts on market homes today.' : ', and what homes sold for.') : '',
+          sl && sp.sfOnly ? sp.condoNote.replace('this figure', 'the recorded sales figure') : '',
+          homeValueNote() ? 'They are set side by side under \u201cHome values: three readings\u201d above.' : ''].filter(Boolean).join(' ') || null));
       // The 20-year need rests on the State's county forecast; past forecasts' misses for counties of this size.
       var fe = extraFile(EXTRA.forecastError), cf = isCounty ? geoid : fips, pj = cf && extraFile(EXTRA.projection(cf));
       if (fe && fe.errorPct && fe.sizeClasses && pj && pj.population_dola) {
@@ -2145,7 +2180,12 @@
         mc('Local jobs held by in-commuters', 'commute_ratio', function (x) { return pct(x, 0); })
       ].join('');
       if (!cards) return '';
-      return '<h2 id="sec-basics" tabindex="-1">Households, homes and jobs</h2><p>The basics the free report and workbook carry, each with its source.</p>' +
+      // QA, 3 Dec 2026: each card's hidden chip sentence ("This figure is measured directly for the selected place")
+      // read the same on every row; the section says it once, and each card keeps its visible chip.
+      var direct = /<span class="visually-hidden">\. [^<]*(?:is measured directly for the selected place|is the selected county\u2019s own published figure|is the selected county’s own published figure)\.<\/span>/g;
+      var once = direct.test(cards) ? ' Cards marked \u201c' + (isCounty ? 'County data' : 'Place data') + '\u201d are ' + (isCounty ? 'the county\u2019s own published figures' : 'measured directly for ' + esc(placeShort || 'this place')) + '.' : '';
+      cards = cards.replace(direct, '');
+      return '<h2 id="sec-basics" tabindex="-1">Households, homes and jobs</h2><p>The basics the free report and workbook carry, each with its source.' + once + '</p>' +
         '<div class="metrics">' + cards + '</div>' + payBands();
     }
     t.overview = function () {
@@ -2178,7 +2218,7 @@
         mc('Homes short for renters at or below 60% AMI', 'ami_gap_60pct', num, 'Renter households minus homes priced for them, or 0 when those homes outnumber them. Never lower than the 30% count: homes priced for 31–60% AMI cost too much for the poorest renters. 0 does not mean no need: a home priced for them may be rented by someone else.')) +
         burdenGlance() +
         // Batch 2 (paul 15 Nov): the owner side, so the glance is not renters only.
-        mc('Owners paying over 30% of income', 'pct_owner_burdened_30plus', function (x) { return pct(x); }) +
+        ownerGlance() +
         needCard('Homes needed over 20 years, rented and owned', 'Resident growth plus in-commuters, from the State Demography Office forecast') +
         '</div>' +
         '<div class="metrics">' +
@@ -2579,6 +2619,18 @@
       var rh = r.renter.households, cb = r.renter.cost_burdened_30pct;
       return ['2026 estimate:', 'about ' + num(rh.est) + ' renter households (likely ' + num(rh.low) + '–' + num(rh.high) + '), ' + num(cb.est) + ' of them paying over 30% of income (likely ' + num(cb.low) + '–' + num(cb.high) + ').'];
     }
+    // Owners paying over 30%, from the same Census survey and years as the renter card beside it (QA of the 2 Dec ships,
+    // paul 3 Dec 2026 "Send all fixes": Salida read renters 58% from the Census survey beside owners 23.5% from HUD's
+    // 2018-2022 counts). The survey splits owner costs by mortgage, and the profile carries owners with a mortgage, as
+    // the Afford tab's owner chart shows them; HUD's count for all owners moves to Check these numbers and the note.
+    function ownerGlance() {
+      var a = pv('DP04_0114PE'), b = pv('DP04_0115PE'), h = m('pct_owner_burdened_30plus');
+      if (a == null || b == null) return mc('Owners paying over 30% of income', 'pct_owner_burdened_30plus', function (x) { return pct(x); });
+      return Pl.card('Owners with a mortgage paying over 30% of income', pct(a + b),
+        'Census survey' + (p._acsYear ? ', ' + (p._acsSeries === 'acs1' ? p._acsYear : (p._acsYear - 4) + '\u2013' + p._acsYear) : '') + ', like the renter card. Owners without a mortgage, who usually pay less, are not in this count.' +
+        (h ? ' HUD\u2019s count for all owners, 2018\u20132022, is ' + pct(h.value) + '; both are under Check these numbers.' : ''), acs + ', DP04', acsUrl('DP04'),
+        Object.assign({}, here, { metric: 'Owners with a mortgage paying over 30% of income' }));
+    }
     // Renters paying over 30%, as one card (paul 2 Dec 2026, decision card "One card, both lines"): the Census share
     // leads; a second line gives HUD's rate and the 2026 count it makes, and says why the two differ. Before, two
     // cards sat side by side (Census 41% beside 56 of 293 at HUD's 19%) with no word why.
@@ -2591,11 +2643,14 @@
       var note = x.note ? String(x.note) + ' ' : '';
       var hud = rate != null ? 'HUD’s rate for 2018–2022 is ' + pct(rate * 100) + ': at that rate, about ' : 'At HUD’s 2018–2022 rate, about ';
       var detail = note + 'Census survey, 2020–2024. ' + hud + num(cb.est) + ' of some ' + num(rh.est) + ' renter households pay over 30% in 2026 (likely ' +
-        num(cb.low) + '–' + num(cb.high) + '; COHO’s estimate, not a HUD figure). The two differ because they come from different surveys and years, and ' + (rh.est < 1500 ? 'a small place’s figures carry wide margins.' : 'each carries a margin of error.') +
+        num(cb.low) + '–' + num(cb.high) + ').';
+      // Why the two differ folds under the figures (paul 3 Dec 2026, "fold the place page"); both lines stay open.
+      var why = 'The 2026 count is COHO’s estimate, not a HUD figure. The two differ because they come from different surveys and years, and ' + (rh.est < 1500 ? 'a small place’s figures carry wide margins.' : 'each carries a margin of error.') +
         ((r.flags || []).indexOf('surveys_disagree_on_tenure') > -1 ? ' The census and the surveys also disagree on how many households here rent.' : '');
       var src = String(sourceOf(x, ctx) || '').replace(x.note ? ' \u00b7 ' + x.note : '', '');
       return Pl.card(title, pct(x.value), detail,
-        [[src, sourceUrl(x, ctx)], [est26Hh(r).label, 'https://demography.dola.colorado.gov/assets/html/population.html'], ['HUD CHAS 2018–2022 burden rates', LINKS.chas]], null, at);
+        [[src, sourceUrl(x, ctx)], [est26Hh(r).label, 'https://demography.dola.colorado.gov/assets/html/population.html'], ['HUD CHAS 2018–2022 burden rates', LINKS.chas]], null, at)
+        .replace('<p class="metric-source">', '<details class="metric-why"><summary>Why the two rates differ</summary><p class="metric-detail">' + esc(why) + '</p></details><p class="metric-source">');
     }
     // Where a 2026 estimate's households come from, read off the record's own method field (Codex P1 on HA #3151):
     // a county reads the State Demography Office's forecast; a town is COHO's estimate grown from the office's July
@@ -2699,7 +2754,12 @@
     function hudRecord() {
       var aa = shared && shared.aa; if (!aa) return null;
       var rec = isCounty ? (aa.counties || {})[geoid] : (aa.places || {})[geoid];
-      return rec && rec.tiers ? { tiers: rec.tiers, byRent: rec.homes_by_rent || null, vintage: (aa.meta && aa.meta.vintage) || '' } : null;
+      if (!rec || !rec.tiers) return null;
+      // HUD's own renter cost burden by income for the place (Table 7, the file the Afford tab's burden chart reads),
+      // for the top block's burden line; never a tract split.
+      var cr = !isCounty ? chasRec() : null;
+      return { tiers: rec.tiers, byRent: rec.homes_by_rent || null, vintage: (aa.meta && aa.meta.vintage) || '',
+        burden: cr && cr.hudPlace && cr.src ? cr.src.renter_hh_by_ami || null : null };
     }
     // The HUD story band the top block tells (Pl.ladder's 'story'), or null: where it is set, the top block carries
     // both counts, so the Overview finding and the glance cards do not repeat the Census shortfall.
@@ -2861,7 +2921,9 @@
         // With the HUD story up top (both counts side by side), the finding says what closes the gap, not the counts again.
         var hs = hudStoryBand();
         if (hs) {
-          var cbh = v('pct_cost_burdened'), cbLine = cbh != null ? ' ' + pct(cbh) + ' of renters pay more than 30% of income for housing.' : '';
+          // Where the top block gives HUD's burden for these renters (the fairer line, paul 3 Dec 2026), the Census
+          // share of all renters is not set beside it one screen apart; it stays on the glance card below.
+          var hr0 = hudRecord(), cbh = hr0 && hr0.burden ? null : v('pct_cost_burdened'), cbLine = cbh != null ? ' ' + pct(cbh) + ' of renters pay more than 30% of income for housing.' : '';
           if (!(hs.short > 0)) return 'HUD counts no shortfall of rental homes renters can get up to ' + hs.band + '% AMI.' + cbLine;
           return 'Closing the gap takes homes that renters at or below ' + hs.band + '% AMI can get and higher earners cannot take: rentals with rents and incomes held to that level. ' +
             (+hs.band <= 30 ? 'At 30% AMI rents that needs deep subsidy, such as project-based vouchers on top of tax credits.'
@@ -3043,9 +3105,18 @@
       var list = function (xs) { return '<ul class="cs-list">' + xs.map(function (it) { return '<li><span class="cs-kind">' + esc(it[0]) + '</span> ' + it[1] + '</li>'; }).join('') + '</ul>'; };
       return '<section class="coming-here" aria-labelledby="coming-h-' + esc(geoid) + '"><p class="cc-kicker">What’s coming here</p>' +
         '<h3 id="coming-h-' + esc(geoid) + '">' + esc(lead) + '</h3>' +
+        // The records and the note fold under one line, with a kind label for each record beside it (paul 3 Dec 2026,
+        // "fold the place page": the card ran 450 to 900px open on a phone). Every record and source stays in the fold.
+        '<details class="cs-fold"><summary>' + esc(foldLine(items.concat(decided))) + '</summary>' +
         (items.length ? list(items) : '') + (decided.length ? '<h4 class="cs-sub">Recent decisions</h4>' + list(decided) : '') +
-        '<p class="cs-links"><a href="#/opportunity/land-banking">Every land banking award on one map →</a> <a href="#/places/plan/' + esc(geoid) + '">A housing plan for ' + esc(String((entry && entry.label) || 'this place').replace(/ \((city|town|CDP)\)$/, '')) + ' →</a></p>' +
-        '<p class="note">Facts only, each from a dated public record; nothing here is scored or ranked. "No later state funding on record" means we found no state building award in the records we check, not that none exists; a land award is not money to build. Built ' + esc(meta.generated || '') + '.</p></section>';
+        '<p class="note">Facts only, each from a dated public record; nothing here is scored or ranked. "No later state funding on record" means we found no state building award in the records we check, not that none exists; a land award is not money to build. Built ' + esc(meta.generated || '') + '.</p></details>' +
+        '<p class="cs-links"><a href="#/opportunity/land-banking">Every land banking award on one map →</a> <a href="#/places/plan/' + esc(geoid) + '">A housing plan for ' + esc(String((entry && entry.label) || 'this place').replace(/ \((city|town|CDP)\)$/, '')) + ' →</a></p></section>';
+    }
+    // The fold's line: how many records, and of which kinds, so a closed fold still says what it holds.
+    function foldLine(xs) {
+      var kinds = [];
+      xs.forEach(function (it) { var k = it[0] === '3 Nov 2026 ballot' ? 'ballot' : String(it[0]).replace(/^Land banked, now funded$/, 'land banked').toLowerCase().replace(/^prop 123$/, 'Prop 123'); if (kinds.indexOf(k) < 0) kinds.push(k); });
+      return 'Show the ' + (xs.length === 1 ? 'record' : xs.length + ' records') + ': ' + kinds.join(', ');
     }
 
     // What area median income means here (Gemini round 5, question 18; big visual pass 11-06): HUD's income limits for
@@ -3157,7 +3228,7 @@
       fold: true, about: geoKey(String(geoid).length === 5, county, true)
     }) : geoKey(String(geoid).length === 5, county);
     var tools = '<div class="place-tools">' + strength +
-      '<div class="actions"><a class="button-link" href="' + esc(Pl.useHref(entry)) + '">Save to a project</a></div></div>';
+      '<div class="actions place-save-top"><a class="button-link" href="' + esc(Pl.useHref(entry)) + '">Save to a project</a></div></div>';
     var lifted = (function (html) {
       var m = /<!--first-strip-->([\s\S]*?)<!--\/first-strip-->/.exec(html);
       return m ? { strip: '<div class="first-strip">' + m[1] + '</div>', body: html.replace(m[0], '') } : { strip: '', body: html };
@@ -3215,10 +3286,11 @@
       [short > 0 ? num(short) : '0', short > 0 ? 'more of those renter households than rentals priced for them' : 'as many rentals priced for those renters as households', 'Census ACS 2020\u20132024']];
     // paul, 1 Dec ("build both"): with HUD's story on the page, the card carries it, not the Census count.
     var st = hud && Pl.ladder ? Pl.ladder(place, hud, 'story') : null, hv = 'HUD CHAS ' + String((hud && hud.vintage) || '2018-2022').replace('-', '\u2013');
-    if (st && st.short > 0) F = [[num(st.short), 'renter households at or below ' + st.band + '% AMI who can\u2019t get a home they can afford', hv],
+    // The fairer line (paul 3 Dec 2026): a count of homes short, in the top block's words.
+    if (st && st.short > 0) F = [[num(st.short), 'rental homes short that renters at or below ' + st.band + '% AMI can afford and get', hv],
       [num(st.others) + ' of ' + num(st.priced), 'rentals priced for them that higher earners rent', hv]];
     if (ami) F.push([money(ami), 'income the rent bands are set from, family of four (twice HUD\u2019s 50% limit)', 'HUD FY2026 income limits']);
-    var alt = (global.LabTpl && global.LabTpl.alt || function (f) { return f; })(st && st.short > 0 ? name + ': about ' + num(st.short) + ' renter households at or below ' + st.band + '% AMI can\u2019t get a home they can afford' : name + ': ' + per + ' homes per 100 renter households at or below 30% AMI', st && st.short > 0 ? hv : 'Census ACS');
+    var alt = (global.LabTpl && global.LabTpl.alt || function (f) { return f; })(st && st.short > 0 ? name + ': about ' + num(st.short) + ' rental homes short that renters at or below ' + st.band + '% AMI can afford and get' : name + ': ' + per + ' homes per 100 renter households at or below 30% AMI', st && st.short > 0 ? hv : 'Census ACS');
     // Folded (simplicity check, paul 1 Dec 2026): most visitors never need the preview; it opens on tap and prints.
     var Tf = global.LabTpl, card = '<p class="note">The picture a shared link to this page would carry, drawn at 1200 \u00d7 630.</p>' +
       '<figure class="pc-card" data-no-source="each figure names its source on the card" role="img" aria-label="' + esc(alt) + '"><div class="pc-text"><p class="pc-brand">COHO Analytics</p>' +
@@ -3272,13 +3344,14 @@
         : 'Those two files are built on the older page for now, which opens on the same place. ' + REPORT_HOLDS) + '</p></details>' +
       // Styled as .muted, not .note: an empty role="status" .note is how the lab marks a section still loading.
       '<p class="muted hna-report-status" role="status" aria-live="polite" data-hna-report-status="' + g + '"></p>' +
-      '<div class="actions">' +
+      // The other five formats fold under one line (paul 3 Dec 2026, "fold the place page").
+      '<details class="hna-dl-more"><summary>More formats: print, CSV, JSON, investor summary, combine places</summary><div class="actions">' +
       '<button type="button" class="button-link secondary" data-hna-dl="print">Print this page or save as PDF</button>' +
       '<button type="button" class="button-link secondary" data-hna-dl="csv" data-hna-g="' + g + '">Download CSV (opens in Excel)</button>' +
       '<button type="button" class="button-link secondary" data-hna-dl="json" data-hna-g="' + g + '">Download JSON</button>' +
       // The live banner's "Export IC summary" link, to the lab's Investor summary for the same place.
       '<a class="button-link secondary" href="#/ic-summary?g=' + g + '">Investor summary for this place →</a>' +
-      '<a class="button-link secondary" href="#/places/compare?g=' + g + '&view=blend">Combine with other places →</a></div></section>';
+      '<a class="button-link secondary" href="#/places/compare?g=' + g + '&view=blend">Combine with other places →</a></div></details></section>';
   }
 
   // The summary report and the workbook, from the HNA page's own builder (js/hna/hna-export.js).

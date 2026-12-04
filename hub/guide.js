@@ -84,7 +84,7 @@
     'homebuyer-help': { answer: 'Down payment help, grants, tax credits and property tax relief you can apply for as a Colorado homebuyer.', ledeAsNote: true, crumbs: [{ label: 'Home', href: '#/' }, { label: 'Housing help', href: '#/assistance' }], introTitle: 'Start here', next: [{ href: '#/assistance', label: 'All housing help \u2192' }, { href: '#/for-sale', label: 'What a household can afford to buy', secondary: true }] },
     // Batch 2 (paul 15 Nov, one home per analysis): how the numbers are made lives on Methods. About's Methodology
     // part becomes a card to it (Site Calculations stays: Methods does not hold those formulas), with About's own short text kept in a fold beneath, so nothing is lost.
-    'about': { menu: 'data', inserts: { 'methodology': aboutToMethods('How COHO builds its figures', 'Tract-to-place apportionment, cost burden, the seven ownership models, the scoring chain, how missing figures are handled, and why each method was chosen.') },
+    'about': { menu: 'data', inserts: { 'methodology': aboutToMethods('How COHO builds its figures', 'Town figures from HUD’s place file, cost burden, the seven ownership models, the scoring chain, how missing figures are handled, and why each method was chosen.') },
       diagram: cardsFrom({ from: 'core-sources', title: 'Where the data comes from' }), introTitle: 'In short', next: [{ href: '#/guide/methods', label: 'How the numbers are made \u2192' }, { href: '#/data/sources', label: 'Data sources', secondary: true }] },
     // Written by the lab (no live page has this), from the primary sources each section links.
     'preservation': {

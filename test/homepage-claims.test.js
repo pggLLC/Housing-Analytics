@@ -236,8 +236,39 @@ for (const rec of [amiGapData.statewide, ...amiGapData.counties]) {
   // opening under it says who the site works for; the full audience statement is under "who it is for". Both
   // are held: the opening names people who work on housing before anything else, and the audience statement
   // names each persona field before it welcomes learners.
-  const opening = home.text((/<p class="lede">([\s\S]*?)<\/p>/.exec(index) || [])[1] || '');
-  assert(/people working on it|people who work on/i.test(opening), 'the opening says the site is for the people working on housing');
+  // 3 Dec 2026 (paul, "build the Home purpose line", lab #451): the opening now says what the site does, in two steps,
+  // and the "Who it's for" list right under the search names who it works for. The people working on housing (town
+  // and county staff, developers and lenders, housing authorities and nonprofits) come before the public's row.
+  const opening = home.text((/<ol class="hh-steps">([\s\S]*?)<\/ol>/.exec(index) || [])[1] || '') + ' ' + home.text((/<p class="lede">([\s\S]*?)<\/p>/.exec(index) || [])[1] || '');
+  // The steps' wording is a choice (AGENTS.md "pin the agreement, not the copy"), so the guard checks what each
+  // step promises against what the site delivers: (a) there are steps, each a short heading over a sentence;
+  // (b) every horizon the first step names ("over the next 10 and 20 years") is a year the place page's scenario
+  // table reads off (hub/hna.js scenarioTable `[0, 5, 10, 20]`); (c) a step that promises funding sources names
+  // something the menu opens (hub/nav.js "Where the money goes", #/money).
+  const steps = [...((/<ol class="hh-steps">([\s\S]*?)<\/ol>/.exec(index) || [])[1] || '').matchAll(/<li><b>([\s\S]*?)<\/b>([\s\S]*?)<\/li>/g)]
+    .map((m) => ({ head: home.text(m[1]).trim(), body: home.text(m[2]).trim() }));
+  assert(steps.length >= 2 && steps.every((s) => s.head && s.body.split(/\s+/).length >= 5), 'the opening says what the site does, in steps that each have a heading and a sentence: ' + JSON.stringify(steps));
+  const hna = fs.readFileSync(path.join(ROOT, 'hub/hna.js'), 'utf8');
+  const readOff = ((/var at = \[([\d,\s]+)\]\.filter/.exec(hna) || [])[1] || '').split(',').map(Number).filter((n) => n > 0);
+  assert(readOff.length >= 2, 'found the years the place page reads its forecast off (hub/hna.js scenarioTable)');
+  const named = steps.map((s) => s.body).join(' ').match(/next ([\d ,and]+) years/);
+  if (named) named[1].split(/,|and/).map((x) => Number(x.trim())).filter(Boolean).forEach((y) =>
+    assert(readOff.includes(y), `the opening promises a ${y}-year horizon, but the place page reads its forecast off at ${readOff.join(', ')} years`));
+  const nav = fs.readFileSync(path.join(ROOT, 'hub/nav.js'), 'utf8');
+  if (steps.some((s) => /funding|money/i.test(s.body))) assert(/lab: '#\/money'/.test(nav), 'the opening promises funding sources, but the menu opens no money page');
+  // Who it's for: the order is checked by the roles' stable ids (DOORS in js/home-jurisdiction-search.js, carried
+  // as ?door= on each row's link), not by their wording. The roles of people who work on housing (council, build,
+  // operate) each have a row, and every one comes before the public's row, which opens #/assistance.
+  const whoHtml = (/<div class="home-doors[^"]*">([\s\S]*?)<\/details>/.exec(index) || [])[1] || '';
+  const hrefs = [...whoHtml.matchAll(/href="([^"]*)"/g)].map((m) => m[1].replace(/&amp;/g, '&'));
+  const doorAt = (id) => hrefs.findIndex((h) => new RegExp('[?&]door=' + id + '(&|$)').test(h));
+  const publicAt = hrefs.indexOf('#/assistance');
+  const doorsSrc = fs.readFileSync(path.join(ROOT, 'js/home-jurisdiction-search.js'), 'utf8');
+  for (const id of ['council', 'build', 'operate']) {
+    assert(new RegExp('\\b' + id + ':').test(doorsSrc), `role "${id}" is a door the code knows (DOORS)`);
+    const i = doorAt(id);
+    assert(i >= 0 && publicAt >= 0 && i < publicAt, `Who it's for offers the "${id}" role (row ${i}) before the public's #/assistance row (row ${publicAt})`);
+  }
   assert(!/anyone can read/i.test(opening), 'the opening does not lead with a general-public audience');
   const sentences = text.split(/(?<=[.!?:])\s+/);
   const at = sentences.findIndex((x) => /learning the field|new to (the field|housing)|student/i.test(x));

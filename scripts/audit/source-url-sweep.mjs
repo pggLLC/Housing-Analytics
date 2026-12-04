@@ -89,6 +89,10 @@ const ALLOW_LIST = new Set([
   // travel_time_matrix_co.json meta as the routing endpoint; healthy when
   // called with parameters (verified via live route re-queries 2026-07-19).
   "https://router.project-osrm.org/table/v1/driving",
+  // Photon search API base (OpenStreetMap address search as you type, js/address-geocode.js and
+  // hub/geocode.js) — returns 400 to a bare GET by design (requires q=). Healthy with a query
+  // (verified 2026-12-04: q=1313 Sherman St, Colorado box, 200 with GeoJSON).
+  "https://photon.komoot.io/api/",
   // Known sources that frequently block CI user-agents.
   // Polymarket sits behind Cloudflare and drops datacenter connections
   // outright (no HTTP status), so the sweep can't classify it as WAF —

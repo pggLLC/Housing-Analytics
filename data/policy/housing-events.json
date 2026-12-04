@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated": "2026-12-03T02:46:33Z",
-    "as_of": "2026-12-03",
+    "generated": "2026-12-04T04:39:29Z",
+    "as_of": "2026-12-04",
     "horizon_days": 120,
     "past_days": 365,
     "categories": {
@@ -4417,30 +4417,6 @@
       "url": null,
       "source": "chfa",
       "category": "developer"
-    },
-    {
-      "title": "Proposition 123 Community Support Team Office Hours: Northwestern Region",
-      "start": "2025-12-03",
-      "end": null,
-      "time": "13:00",
-      "location": null,
-      "online": false,
-      "organizer": "DOLA Proposition 123",
-      "url": "https://dlg.colorado.gov/regional-managers-and-regional-assistants",
-      "source": "prop123",
-      "category": "developer"
-    },
-    {
-      "title": "Training Webinar: CHFA Lender Basic Training",
-      "start": "2025-12-03",
-      "end": null,
-      "time": "10:00",
-      "location": "Online",
-      "online": true,
-      "organizer": "CHFA",
-      "url": "https://events.teams.microsoft.com/event/01062ebd-85de-4643-bee5-12d67872237b@de029520-7a0e-4208-bc91-86b9369ad432",
-      "source": "chfa",
-      "category": "homebuyer"
     }
   ]
 }

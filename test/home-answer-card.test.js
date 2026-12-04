@@ -146,18 +146,37 @@ const home = require('./helpers/render-home');
 const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 assert(index.includes('src="js/home-jurisdiction-search.js"'), 'index.html must load js/home-jurisdiction-search.js: the card\'s facts come from it');
 const blank = home.renderHomeSync();
-const doorsShown = home.links((/<div class="home-doors">[\s\S]*?<\/ul>/.exec(blank) || [''])[0])
-  .map((l) => [(/[?&]door=([a-z]+)/.exec(l.raw) || [])[1], l.text]).filter((d) => d[0]);
-assert.deepEqual(doorsShown, Object.entries(DOORS), 'the doors Home offers must match DOORS in js/home-jurisdiction-search.js');
+// 3 Dec 2026 (paul, "build the Home purpose line", lab #451): the role chips became a stacked "Who it's for" list, each
+// row naming who and what they get ("Developers and lenders: Test a project, find where it fits"), so a row's words
+// are no longer DOORS' chip text. Every role DOORS knows is still offered: five as ?door= rows (funders and
+// researchers under More roles), and "I need a place to live" as the Looking for a home row, which opens Housing help.
+const doorsBlock = (/<div class="home-doors[^"]*">[\s\S]*?<\/details>/.exec(blank) || [''])[0];
+const doorsShown = home.links(doorsBlock).map((l) => (/[?&]door=([a-z]+)/.exec(l.raw) || [])[1]).filter(Boolean);
+assert.deepEqual(doorsShown, Object.keys(DOORS).filter((k) => k !== 'rent'), 'the roles Home offers must match DOORS in js/home-jurisdiction-search.js');
+assert(/class="hh-help"><a href="#\/assistance"/.test(doorsBlock), 'the "I need a place to live" role must open Housing help from Who it\'s for');
 // On the first phone screen: only the headline and a short opening come before the search. (The old page failed
 // this on 14 Oct 2026 with a long paragraph first; the rebuilt one is measured at 390px in the port's persona pass.)
+// The limit rose from 420 to 500 on 3 Dec 2026: paul approved the two-step purpose line above the search ("build the
+// Home purpose line", lab #451), after the first person he showed the site to asked what it was for.
 const before = home.text(blank.slice(0, blank.indexOf('id="home-place"')));
-assert(blank.indexOf('id="home-place"') > 0 && before.length < 420,
+assert(blank.indexOf('id="home-place"') > 0 && before.length < 500,
   `the town search must come before everything but the headline and a short opening (${before.length} characters come first)`);
 // Since 15 Nov 2026 Home draws no map (paul: the county maps live on Places and need); if one comes back, the
 // search still comes first.
 assert(blank.indexOf('<figure') === -1 || blank.indexOf('id="home-place"') < blank.indexOf('<figure'), 'the town search must come before the first map');
 assert(!/class="home-answer"/.test(blank), 'no answer card before a town is picked');
+
+// The recorded sales median Home shows for a place (hub/market.js salesOf): single-family homes where the county's records
+// miss most condos, market homes where the Assessor marks deed-restricted ones, otherwise all homes; null without one.
+const SALES = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/assessor-sales.json'), 'utf8'));
+function recordedSales(geoid) {
+  const isCounty = String(geoid).length === 5, rec = (isCounty ? SALES.counties : SALES.places)[geoid] || null;
+  const sm = rec && rec.summary;
+  if (!sm) return null;
+  const cty = SALES.counties[rec.county_fips || (isCounty ? geoid : '')];
+  const mk = cty && cty.condos_undercounted ? sm.single_family : sm.market || sm.all;
+  return mk && mk.median != null ? { median: mk.median, n: mk.n, source: (cty && cty.source) || 'County assessor records' } : null;
+}
 
 // The card as drawn for a town and for a county: every fact the engine gives is on it with its source, and
 // nothing else is shown as a fact. A place with no supported fact says so and shows no number.
@@ -168,8 +187,34 @@ for (const entry of [place, county]) {
   const facts = answerFacts(JSON.parse(fs.readFileSync(path.join(digestDir, entry.geoid + '.json'), 'utf8')));
   assert(facts.length >= 2, `fixture: ${entry.name} has facts to show`);
   const rows = [...card.matchAll(/<div><dt>([\s\S]*?)<\/dt><dd><b>([\s\S]*?)<\/b>([\s\S]*?)<\/dd><\/div>/g)].map((m) => ({ label: home.text(m[1]), value: home.text(m[2]), rest: home.text(m[3]) }));
-  assert.deepEqual(rows.map((r) => [r.label, r.value]), facts.map((f) => [f.label, f.value]), `${entry.name}: the card's facts are not the engine's facts, in its order`);
-  rows.forEach((r, i) => assert(r.rest.includes(facts[i].source), `${entry.name}: "${r.label}" is shown without its source (${facts[i].source})`));
+  // Since lab #440 (QA pass 3 Dec 2026) the renter square carries the share of renters paying 30% or more, with its
+  // label and source, so the list below it leaves that one fact out instead of saying it twice.
+  const square = (/<figure class="place-square">[\s\S]*?<\/figure>/.exec(card) || [])[0];
+  const burden = facts.find((f) => f.key === 'pct_cost_burdened');
+  if (square && burden) {
+    const sq = home.text(square);
+    assert(sq.includes(burden.label) && sq.includes(String(Math.round(parseFloat(burden.value)))) && sq.includes(burden.source),
+      `${entry.name}: the renter square must show "${burden.label}" (${burden.value}) with its source (${burden.source}); it shows "${sq}"`);
+  }
+  // Since lab #452 (paul, 3 Dec 2026: "if the assessors sales median is more accurate show it and the deviation from
+  // Zillow"), the home value is the recorded sales median in data/hna/assessor-sales.json where the place has one (20 or
+  // more sales), with how far the engine's own figure (Zillow, or the Census) sits from it. Elsewhere it is the engine's.
+  const sold = recordedSales(entry.geoid);
+  const digestHome = JSON.parse(fs.readFileSync(path.join(digestDir, entry.geoid + '.json'), 'utf8')).metrics.median_home_value;
+  const want = sold ? facts.filter((f) => f.key !== 'median_home_value').concat([{ key: 'median_home_value', label: 'Typical home value',
+    value: '$' + Math.round(sold.median).toLocaleString('en-US'), source: sold.source }]) : facts;
+  const listed = square ? want.filter((f) => f.key !== 'pct_cost_burdened') : want;
+  assert.deepEqual(rows.map((r) => [r.label, r.value]), listed.map((f) => [f.label, f.value]), `${entry.name}: the card's facts are not the engine's facts, in its order`);
+  rows.forEach((r, i) => assert(r.rest.includes(listed[i].source), `${entry.name}: "${r.label}" is shown without its source (${listed[i].source})`));
+  if (sold) {
+    const hv = rows.find((r) => r.label === 'Typical home value'), z = digestHome && Number(digestHome.value);
+    assert(hv.rest.includes('median of ' + sold.n.toLocaleString('en-US') + ' recorded'), `${entry.name}: the home value does not say how many sales it is the median of`);
+    if (z > 0 && z !== 2000001) {
+      const d = Math.round((z - sold.median) / sold.median * 100);
+      assert(hv.rest.includes('$' + Math.round(z).toLocaleString('en-US') + ', ' + (d === 0 ? 'about the same' : Math.abs(d) + '% ' + (d > 0 ? 'higher' : 'lower'))),
+        `${entry.name}: the home value does not show how far the engine's figure ($${z}) sits from the recorded sales median; it says "${hv.rest}"`);
+    }
+  }
   // The full report is one link away, on the place the card is about; so is the Deal Calculator for this door.
   const next = home.links(card);
   assert(next.some((l) => l.href === 'places-hub.html#/place/' + entry.geoid), `${entry.name}: the card must link the place's full assessment`);
