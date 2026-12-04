@@ -154,9 +154,21 @@ assert(indexHtml.includes('src="js/home-jurisdiction-search.js"'), 'index.html m
   const drawn = homeHelper.renderHomeSync(shared.hash.replace(/^#\/\??/, ''));
   assert(/class="ha-facts"/.test(drawn) && homeHelper.text(drawn).includes('Aspen'), 'the carried link draws no answer card for Aspen');
   // Since 3 Dec 2026 (lab #451) the role shows as its "Who it's for" row, marked current, with that role's next steps
-  // under the list; the row's words are the list's ("Developers and lenders"), not DOORS' chip text.
-  assert(DOORS.build && /<a class="hw-row"[^>]*aria-current="true">(?:(?!<\/a>)[\s\S])*Developers and lenders/.test(drawn) && homeHelper.text(drawn).includes('Next steps for you') && homeHelper.text(drawn).includes('Test a project: Deal Calculator'),
-    'the carried link does not show the role it was shared with');
+  // under the list. Checked against the role definitions, not their wording (AGENTS.md "pin the agreement"):
+  // every other role's row links its own ?door= id, so the current row is the one the shared role is missing from;
+  // and the next steps open exactly the destinations hub/home.js DOORS gives that role.
+  const homeSrc = fs.readFileSync(path.join(__dirname, '..', 'hub', 'home.js'), 'utf8');
+  const doorDefs = vm.runInNewContext('(' + /var DOORS = (\[[\s\S]*?\n  \]);/.exec(homeSrc)[1] + ')', { LIVE: 'https://cohoanalytics.com/' });
+  const buildDef = doorDefs.find((d) => d[0] === 'build');
+  assert(buildDef && DOORS.build, 'the shared role "build" is a door the code knows');
+  const rows = [...drawn.matchAll(/<a (?:href="([^"]*)" )?class="hw-row"(?: href="([^"]*)")?([^>]*)>/g)].map((m) => ({ href: (m[1] || m[2] || '').replace(/&amp;/g, '&'), current: /aria-current="true"/.test(m[3]) }));
+  const rowDoor = (r) => (/[?&]door=([a-z]+)/.exec(r.href) || [])[1];
+  const current = rows.filter((r) => r.current);
+  assert(current.length === 1 && !rowDoor(current[0]) && !rows.some((r) => rowDoor(r) === 'build') && ['council', 'operate'].every((id) => rows.some((r) => rowDoor(r) === id)),
+    'the carried link does not mark the role it was shared with as the current row: ' + JSON.stringify(rows));
+  const next = homeHelper.links((/<div class="hd-next">[\s\S]*?<\/ul>/.exec(drawn) || [''])[0]).map((l) => l.raw.replace(/&amp;/g, '&').split(/[?&](?:g|town)=/)[0]);
+  // With a town picked, a role's "full needs assessment" step opens that town's own page (hub/home.js onPlace).
+  assert.deepEqual(next, Array.from(buildDef[2], (l) => l).map((l) => (l[1] === '#/places' ? '#/place/' + aspen.geoid : l[1]).split(/[?&](?:g|town)=/)[0]), 'the carried link does not show the next steps of the role it was shared with');
   // Other settings in the address stay where they were, and a link that names its own view is left alone.
   assert.equal(open('?utm_source=x&town=' + aspen.geoid, '').search, '?utm_source=x', 'another setting in the address was dropped');
   assert.equal(open('', '').hash, '#/', 'a plain visit must open Home');
