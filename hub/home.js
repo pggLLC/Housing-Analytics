@@ -645,7 +645,8 @@
       var big = (/<strong class="hh-n">([^<]+)<\/strong>/.exec(x[1]) || [])[1] || '';
       return '<li><span class="hh-tag hh-tag-' + x[0].replace(/\W+/g, '').toLowerCase() + '">' + esc(x[0]) + '</span>' +
         (big ? '<span class="hh-fig" aria-hidden="true">' + big + '</span>' : ' ') + x[1] +
-        ' <span class="hf-why">' + esc(x[2]) + '</span> <a class="hh-s" href="' + esc(x[4]) + '">' + esc(x[3]) + '</a></li>';
+        // Why it matters folds under its figure (paul, 4 Dec 2026, visual redesign: fold, not delete).
+        ' <details class="hf-whyd"><summary>Why it matters</summary><span class="hf-why">' + esc(x[2]) + '</span></details> <a class="hh-s" href="' + esc(x[4]) + '">' + esc(x[3]) + '</a></li>';
     }).join('') + '</ol><p class="swipe-hint" aria-hidden="true">Swipe for all five →</p></section>';
   }
 

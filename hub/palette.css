@@ -8,11 +8,11 @@
   --on-dark: #FFFFFF;     /* text on pine-deep panels; stays white in any theme */
   --figure-bg: #FFFFFF;   /* behind a brief's SVG figure, drawn for a white page; stays white in any theme */
   --on-dark-soft: #E3EAF2; /* body text on pine-deep; 11.6:1 */
-  --gold: #F2C14E;        /* accent fill only; never text on a light background (1.7:1) */
-  --brand-accent: #E0B07A;      /* sandstone: brand accent on the slate hero and dark panels (6.9:1 on pine-deep); fill only on light backgrounds (2.0:1) */
-  --gold-text: #6B4E00;   /* member gold as text on a white card */
-  --member-bg: #FDF6E3;   /* the gold Member tag (Shell.memberTag), as the member site's Member \u2713 */
-  --member-line: #B8860B;
+  --gold: #4AA8E8;        /* sky: data-mark accent (name kept so nothing breaks; no gold, paul 4 Dec 2026). 5.2:1 on pine-deep; fill only on light backgrounds (2.6:1), never text there */
+  --brand-accent: #7CC3F3;      /* light sky: brand accent on the slate hero and dark panels (7.1:1 on pine-deep); fill only on light backgrounds */
+  --gold-text: #155A8C;   /* Member tag text, sky ink (name kept); 6.4:1 on --member-bg */
+  --member-bg: #E6F2FB;   /* the Member tag (Shell.memberTag), sky tint; the member site's Member \u2713 follows in its own PR */
+  --member-line: #2B8FD6;
   --rust: #C2410C;        /* households, warnings, "short"; 5.2:1 on white */
   --ink: #1E293B;         /* body text */
   --muted: #64748B;       /* small print; 4.5:1 on paper, the minimum, so do not lighten */
@@ -31,7 +31,7 @@
   --c-green: #1A8A63;     /* homes; fill only, 4.3:1 is too light for small text */
   --c-blue: #2F6FB0;
   --c-purple: #7A5BA6;    /* close to blue for red-blind readers: never put purple next to blue without a label */
-  --c-amber: #B7841F;     /* fill only (3.3:1) */
+  --c-amber: #A3477F;     /* raspberry (was amber; name kept); fill only, 5.6:1 */
   --c-band: #BFD7F5;      /* forecast range band */
 
   /* Maps: "more of something" (light = less, dark = more) */
@@ -41,7 +41,7 @@
   --map-3: #4FA597;
   --map-4: #1F7F72;
   --map-5: #0B5A50;
-  --map-none: #DEDAA8;    /* not ranked: sand, at least 25 colour-difference units from every teal step and no-data, for red- and green-blind readers too (was #CFCAC2, 4.6 for red-blind; Gemini round 2, 5b) */
+  --map-none: #C0A6E8;    /* not ranked: lavender (was sand, too close to gold), at least 26 colour-difference units from every teal step and no-data for normal, red-blind and green-blind vision (4 Dec 2026) */
   --map-empty: #EEF0F3;   /* no data */
 
   /* Maps: "rose or fell" */
@@ -55,7 +55,7 @@
   --text-rust: #9A3E07;   --tint-rust: #FBEDE3;
   --text-blue: #1E40AF;   --tint-blue: #E8EEFB;
   --tint-grey: #EEF1F4;
-  --text-amber: #8A5A00;
+  --text-amber: #5444B4;  /* violet ink for the middle status (was amber; name kept) */
   --text-red: #991B1B;
 
 
@@ -64,7 +64,7 @@
   --line-strong: var(--grey-line);
   --ink-soft: var(--slate-text);     /* 10.4:1 on white */
   --good: var(--text-green); --good-bg: var(--tint-green);      /* 5.7:1 */
-  --fair: var(--text-amber); --fair-bg: #FBF1DC;      /* 5.3:1 on its tint, 5.9:1 on white */
+  --fair: var(--text-amber); --fair-bg: #F1EEFA;      /* 6.4:1 on its tint, 7.3:1 on white */
   --caution: var(--text-rust); --caution-bg: var(--tint-rust); /* 6.0:1 */
   --diagram-fill: #F4F6F9;
   --green-dark: var(--pine-deep);   /* button hover; white on it is 12.9:1 */
@@ -76,7 +76,7 @@
   --tip-bg: #1F2933;      /* map tooltips; text on it uses --on-fill */
   --shade: rgba(30, 41, 59, .3);
   --shade-soft: rgba(15, 23, 42, .08);
-  --tint-amber: #FFF6DB;  /* light amber row or callout */
+  --tint-amber: #F1EEFA;  /* light violet row or callout (was amber; name kept) */
   --tint-line: #CFDAE6;   /* border on a pine tint */
   --warn: #C05621;        /* "phased out", "could not be read" */
   --c-olive: #5B8C2A;     /* sixth region colour */
@@ -85,7 +85,7 @@
   --hatch-gap: #F2A57F;   /* second stripe of the funding-gap hatch */
 
   /* Home hero and share card: always deep slate blue with white text, in both themes */
-  --hero-bg: var(--pine-deep);   /* deep slate blue; gold on it 8.1:1, sandstone 6.9:1, white 13.6:1 */
+  --hero-bg: var(--pine-deep);   /* deep slate blue; sky on it 5.2:1, light sky 7.1:1, white 13.6:1 */
   --hero-glow: #2A4A6E;  /* soft light in the hero's top corner */
   --hero-met: #284566;   /* a county that is not short, on the hero map */
   --hero-shadow: rgba(0, 0, 0, .28);
@@ -93,7 +93,7 @@
   --hero-text: #E3EAF2;
   --hero-soft: #CBD8E6;
   --hero-state: #2F5278; --hero-state-line: #93ABC8;
-  --hero-mtn: #46668C; --hero-snow: #F4F1EA; --hero-plain: #C9A94B;
+  --hero-mtn: #46668C; --hero-snow: #F4F1EA; --hero-plain: #8FA6BE;
 
   /* Categories with no order: colour-blind safe set (Okabe-Ito). Use in this order. */
   --cat-1: #0072B2; --cat-2: #E69F00; --cat-3: #009E73; --cat-4: #CC79A7;
@@ -107,9 +107,9 @@
   --layer-roads: var(--ink); --layer-water: #1565C0; --layer-commute: #C2410C;
 
   /* Deep dive: rent-to-income bands, renter burden bands, county trend lines, market calls */
-  --ratio-ok: #2CA25F; --ratio-near: #F0AB00; --ratio-burden: #E07B00;
+  --ratio-ok: #2CA25F; --ratio-near: #F4A37A; --ratio-burden: #E07B00;
   --burden-0: #D8EAF6; --burden-1: #9CCAE6; --burden-2: #4F9BCF; --burden-3: #1D5F99;
-  --scatter-1: #0EA5A0; --scatter-2: #6366F1; --scatter-3: #F59E0B; --scatter-4: #EF4444; --scatter-5: #22C55E; --scatter-6: #A855F7;
+  --scatter-1: #0EA5A0; --scatter-2: #6366F1; --scatter-3: #64748B; --scatter-4: #EF4444; --scatter-5: #22C55E; --scatter-6: #A855F7;
   --call-emerging: #1D4ED8; --call-steady: #9CA3AF; --call-softening: #D97706; --call-second-home: #7C3AED; --call-no-data: #E5E7EB;
 
   /* Blue steps for status keys (local records, land value market line) */
@@ -147,13 +147,13 @@
     --paper: #0F141B; --card: #161D27; --line: #2A3341; --grey-line: #3A4452; --track: #1F2733;
     --ink: #E6EBF0; --muted: #A3AFBD; --slate-text: #C9D2DC; --slate: #8A97A6; --grey: #6B7785;
     --pine: #9DBBE0; --pine-deep: #0E1C2C; --rust: #F08A5D;
-    --tint: #1C2636; --tint-grey: #1E242D; --tint-green: #163428; --tint-rust: #3A2016; --tint-blue: #1A2640; --tint-amber: #33290F;
-    --fair-bg: #33290F; --diagram-fill: #18202A; --tint-line: #2E3E52;
-    --text-green: #6FD3A6; --text-rust: #F2A27E; --text-blue: #9DB8F5; --text-amber: #E8C26A; --text-red: #F59A9A;
-    --c-green: #3DBB8C; --c-blue: #6EA6E0; --c-purple: #A88BD6; --c-amber: #D9A441; --c-band: #2B4466;
+    --tint: #1C2636; --tint-grey: #1E242D; --tint-green: #163428; --tint-rust: #3A2016; --tint-blue: #1A2640; --tint-amber: #2A2550;
+    --fair-bg: #2A2550; --diagram-fill: #18202A; --tint-line: #2E3E52;
+    --text-green: #6FD3A6; --text-rust: #F2A27E; --text-blue: #9DB8F5; --text-amber: #B1A6F5; --text-red: #F59A9A;
+    --c-green: #3DBB8C; --c-blue: #6EA6E0; --c-purple: #A88BD6; --c-amber: #D98BB8; --c-band: #2B4466;
     --on-fill: #0B141E; --halo: #161D27; --tip-bg: #E6EBF0; --map-edge: #475569;
     --shade: rgba(0, 0, 0, .6); --shade-soft: rgba(0, 0, 0, .35);
-    --hero-bg: #1A2F47; --gold-text: #F3D98B; --member-bg: #3A2F12; --member-line: #D4A94A;
+    --hero-bg: #1A2F47; --gold-text: #A9D6F7; --member-bg: #16324A; --member-line: #5DB4F0;
   }
 }
 @media screen {
@@ -162,12 +162,12 @@
     --paper: #0F141B; --card: #161D27; --line: #2A3341; --grey-line: #3A4452; --track: #1F2733;
     --ink: #E6EBF0; --muted: #A3AFBD; --slate-text: #C9D2DC; --slate: #8A97A6; --grey: #6B7785;
     --pine: #9DBBE0; --pine-deep: #0E1C2C; --rust: #F08A5D;
-    --tint: #1C2636; --tint-grey: #1E242D; --tint-green: #163428; --tint-rust: #3A2016; --tint-blue: #1A2640; --tint-amber: #33290F;
-    --fair-bg: #33290F; --diagram-fill: #18202A; --tint-line: #2E3E52;
-    --text-green: #6FD3A6; --text-rust: #F2A27E; --text-blue: #9DB8F5; --text-amber: #E8C26A; --text-red: #F59A9A;
-    --c-green: #3DBB8C; --c-blue: #6EA6E0; --c-purple: #A88BD6; --c-amber: #D9A441; --c-band: #2B4466;
+    --tint: #1C2636; --tint-grey: #1E242D; --tint-green: #163428; --tint-rust: #3A2016; --tint-blue: #1A2640; --tint-amber: #2A2550;
+    --fair-bg: #2A2550; --diagram-fill: #18202A; --tint-line: #2E3E52;
+    --text-green: #6FD3A6; --text-rust: #F2A27E; --text-blue: #9DB8F5; --text-amber: #B1A6F5; --text-red: #F59A9A;
+    --c-green: #3DBB8C; --c-blue: #6EA6E0; --c-purple: #A88BD6; --c-amber: #D98BB8; --c-band: #2B4466;
     --on-fill: #0B141E; --halo: #161D27; --tip-bg: #E6EBF0; --map-edge: #475569;
     --shade: rgba(0, 0, 0, .6); --shade-soft: rgba(0, 0, 0, .35);
-    --hero-bg: #1A2F47; --gold-text: #F3D98B; --member-bg: #3A2F12; --member-line: #D4A94A;
+    --hero-bg: #1A2F47; --gold-text: #A9D6F7; --member-bg: #16324A; --member-line: #5DB4F0;
   }
 }
