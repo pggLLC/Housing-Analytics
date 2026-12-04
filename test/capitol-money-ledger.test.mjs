@@ -46,10 +46,25 @@ for (const s of L.shifted) {
 // the fiscal note's "Net Transfer $0" is between two housing funds; OEDIT's own plan counts a net $50M FY2027 cut.
 {
   const G = read('data/policy/co-developer-funding-guide.json');
-  const pilot = JSON.stringify(G).includes('HB26-1313 advances $80M back, a net $50M cut');
+  // Find the guide's HB26-1313 sentences by the bill, not by their amounts, so a changed amount fails here
+  // instead of switching the check off (Codex P1, 4 Dec).
+  const texts = [];
+  (function walk(v) { if (typeof v === 'string') texts.push(v); else if (v && typeof v === 'object') Object.values(v).forEach(walk); })(G);
+  const claims = texts.filter((t) => /HB26-1313[^.]*\$\d+M/.test(t));
+  ok(claims.length >= 1, 'the funding guide states an HB26-1313 amount');
   const h = L.shifted.find((s) => s.id === 'hb26-1313');
-  ok(h && /net reduction of \$50M/.test(h.plan_quote || ''), 'HB26-1313 carries OEDIT\'s net $50M quote');
-  ok(!pilot || /net \$50M/.test(h.what), 'guide and ledger agree on the net $50M FY2027 cut');
+  const planNet = Number(((h && h.plan_quote) || '').match(/net reduction of \$(\d+)M/)?.[1]);
+  const planAdv = Number(((h && h.plan_quote) || '').match(/advance \$(\d+)M/)?.[1]);
+  ok(planNet > 0 && planAdv === h.fiscal_years[0].amount, 'HB26-1313 carries OEDIT\'s advance and net-cut quote, matching the fiscal note');
+  ok(h.what.includes('net $' + planNet + 'M'), 'the ledger\'s plain line repeats OEDIT\'s net cut');
+  for (const t of claims) {
+    const m = t.match(/HB26-1313[^.]*?\$(\d+)M back, a net \$(\d+)M cut/);
+    ok(m, 'guide HB26-1313 sentence is in the advance/net-cut form the ledger checks: ' + t.slice(0, 120));
+    if (m) {
+      ok(Number(m[1]) === planAdv, `guide advance $${m[1]}M matches OEDIT's $${planAdv}M`);
+      ok(Number(m[2]) === planNet, `guide net cut $${m[2]}M matches OEDIT's $${planNet}M`);
+    }
+  }
 }
 
 // Awards are summed from the award files by the page that draws them, never stored here (Codex P2, 4 Dec:
