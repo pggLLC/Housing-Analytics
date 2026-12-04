@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-04T12:25:31.266121Z",
+  "generated": "2026-12-04T13:36:06.674717Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1020125
+      "bytes": 1021577
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -9219,7 +9219,7 @@
     "data/paper/figures.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 16274
+      "bytes": 16272
     },
     "data/paper/model-parameters.json": {
       "featureCount": 0,
@@ -9571,6 +9571,16 @@
       "placeholder": false,
       "bytes": 40337
     },
+    "data/policy/capitol-bills-extra.json": {
+      "featureCount": 0,
+      "placeholder": false,
+      "bytes": 329
+    },
+    "data/policy/capitol-housing-bills.json": {
+      "featureCount": 0,
+      "placeholder": false,
+      "bytes": 38643
+    },
     "data/policy/chfa-2027-r1-scoring.json": {
       "featureCount": 0,
       "placeholder": false,
@@ -9810,6 +9820,11 @@
       "featureCount": 0,
       "placeholder": false,
       "bytes": 36906
+    },
+    "data/policy/prop123-money-ledger.json": {
+      "featureCount": 0,
+      "placeholder": false,
+      "bytes": 8310
     },
     "data/policy/prop123-rental-rules.json": {
       "featureCount": 0,

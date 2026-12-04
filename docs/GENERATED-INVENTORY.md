@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T12:24:52.054Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T13:35:31.411Z. Do not edit by hand.
 
 ---
 
@@ -97,7 +97,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1970 JSON files found.
+1973 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -1983,6 +1983,8 @@
 | `data/policy/ballot-2026/statewide.json` | 6.0 KB | ✅ | — |
 | `data/policy/buyer-assistance-programs.json` | 1.9 KB | ✅ | — |
 | `data/policy/candidate-platforms-2026.json` | 39.4 KB | ✅ | — |
+| `data/policy/capitol-bills-extra.json` | 329 B | ✅ | — |
+| `data/policy/capitol-housing-bills.json` | 37.7 KB | ✅ | — |
 | `data/policy/chfa-2027-r1-scoring.json` | 20.9 KB | ✅ | — |
 | `data/policy/chfa-2027-r2-scoring.json` | 22.4 KB | ✅ | — |
 | `data/policy/chfa-awards-historical.json` | 10.7 KB | ✅ | — |
@@ -2031,6 +2033,7 @@
 | `data/policy/policy-watch.json` | 55.1 KB | ✅ | — |
 | `data/policy/prop123-land-banking-awards.json` | 80.8 KB | ✅ | — |
 | `data/policy/prop123-land-banking-status.json` | 36.0 KB | ✅ | — |
+| `data/policy/prop123-money-ledger.json` | 8.1 KB | ✅ | — |
 | `data/policy/prop123-rental-rules.json` | 33.2 KB | ✅ | — |
 | `data/policy/prop123_jurisdictions.json` | 182.3 KB | ✅ | — |
 | `data/policy/resale-conventions.json` | 7.6 KB | ✅ | — |
@@ -2076,7 +2079,7 @@
 
 ## Test Files
 
-845 test files found.
+846 test files found.
 
 | File | Size |
 |------|------|
@@ -2128,6 +2131,7 @@
 | `test/caching.test.js` | 7.3 KB |
 | `test/calc-pdf-exports-drawn.test.js` | 22.0 KB |
 | `test/canonical-geography-contract.test.js` | 6.9 KB |
+| `test/capitol-money-ledger.test.mjs` | 6.0 KB |
 | `test/capture-relocation.test.mjs` | 7.1 KB |
 | `test/car-estimate-disclosure.test.js` | 5.3 KB |
 | `test/car-report-index.test.js` | 5.2 KB |
@@ -2301,7 +2305,7 @@
 | `test/fee-reductions-surfaces.test.js` | 11.0 KB |
 | `test/fetch-chfa-lihtc-fips.js` | 10.3 KB |
 | `test/fetch-error-surface.test.js` | 4.2 KB |
-| `test/fetch-helper-cache-size.test.js` | 2.7 KB |
+| `test/fetch-helper-cache-size.test.js` | 2.9 KB |
 | `test/fetch-helper-resolve.js` | 7.4 KB |
 | `test/fhfa-hpi-subcounty.test.js` | 9.3 KB |
 | `test/figure-explanations.test.js` | 21.1 KB |
