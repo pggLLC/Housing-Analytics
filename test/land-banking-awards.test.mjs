@@ -168,7 +168,9 @@ ledgerAgreement(DATA);
 // ---- 4. The open-round summary says what its quotes say.
 {
   const o = DATA.meta.open_round;
-  ok(/November 30, 2026/.test(o.summary) && /November 30,\s*2026/.test(o.quote), 'the summary and quote share the closing date');
+  // The closing date CHFA's quote gives ('through December 31, 2026' while open; 'closed on November 30, 2026' after).
+  const close = (o.quote.match(/\b(?:through|on) ([A-Z][a-z]+ \d{1,2}),\s*(\d{4})/) || []).slice(1).join(', ');
+  ok(close && o.summary.includes(close), 'the summary and quote share the closing date');
   ok(/January 2027/.test(o.summary) && /January 2027/.test(o.quote), 'the summary and quote share the statewide start');
   ok(/\$31 million/.test(o.summary) && /\$31 million/.test(o.allocation_quote), 'the summary and quote share the amount');
   ok(/^\d{4}-\d{2}-\d{2}$/.test(o.review_by) && o.review_by >= o.checked, 'the open round carries a re-check date');
