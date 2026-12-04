@@ -2,8 +2,8 @@
   "schema": "vacancy-tax/1",
   "meta": {
     "title": "Colorado vacancy taxes: who can levy one, who has tried, and what it could raise",
-    "as_of": "2026-11-16",
-    "last_verified": "2026-11-16",
+    "as_of": "2026-12-01",
+    "last_verified": "2026-12-01",
     "review_by": "2027-02-16",
     "method": "Curated, not a feed. Each authority and measure record was read from its own source on the check date, and its quote is copied from that source. verification.level \"primary\" means the statute, bill, constitution, ballot language or government release; \"reported\" means a named news or tally page. The revenue estimates are not a source record: they are computed by scripts/policy/vacancy-tax.mjs from ACS 2020-2024 5-year table B25004 (data/hna/vacancy-status.json) and B25001 (data/hna/housing-units-b25001.json), using the cases below, which are COHO assumptions.",
     "renter_owner": "A vacancy tax is paid by the OWNER of a home that is not lived in. Renters pay nothing directly; a home with a long-term tenant counts as occupied.",
@@ -183,7 +183,7 @@
       "expected_revenue_note": "City estimate for 2028, the first full year of collection. The city has not published its method.",
       "use": "General city services",
       "for_housing": false,
-      "summary": "Passed November 3, 2026. Owners of homes occupied 183 days or less a year pay $4,000, indexed to CPI and capped at $7,000, from January 1, 2028. Exemptions, proof of occupancy and enforcement come in a council ordinance in 2027.",
+      "summary": "Passed November 3, 2026, 27,126 to 18,386 (59.6% yes) in Boulder County's certified results. Owners of homes occupied 183 days or less a year pay $4,000, indexed to CPI and capped at $7,000, from January 1, 2028. Exemptions, proof of occupancy and enforcement come in a council ordinance in 2027.",
       "source": {
         "url": "https://bouldercolorado.gov/2026-city-boulder-ballot-measures",
         "title": "2026 City of Boulder Ballot Measures",
@@ -191,6 +191,20 @@
         "quote": "by imposing a $4,000 tax on vacant homes that are occupied for 183 days or less per year, with such amount never falling below $4,000 but increasing annually in accordance with the Denver-Aurora-Lakewood consumer price index up to, but never exceeding $7,000"
       },
       "more_sources": [
+        {
+          "url": "https://assets.bouldercounty.gov/wp-content/uploads/2026/11/2026G-Boulder-County-Official-Summary-of-Votes.pdf",
+          "title": "2026 General Election Official Summary of Votes",
+          "publisher": "Boulder County Clerk and Recorder",
+          "quote": "City of Boulder Ballot Issue 2J Yes/For 49,531 27,126 4,011 8; City of Boulder Ballot Issue 2J No/Against 49,531 18,386 4,011 8",
+          "date": "2026-11-24"
+        },
+        {
+          "url": "https://bouldercounty.gov/news/official-results-for-2026-general-election-posted-following-successful-risk-limiting-audit/",
+          "title": "Official Results for 2026 General Election Posted following successful Risk-Limiting Audit",
+          "publisher": "Boulder County",
+          "quote": "The 2026 General Election is now certified, and the final official results are now available at BoulderCountyVotes.gov.",
+          "date": "2026-11-24"
+        },
         {
           "url": "https://bouldercolorado.gov/news/city-boulder-voters-support-three-ballot-measures-nov-3-2026-election",
           "title": "City of Boulder voters support three ballot measures",
@@ -214,10 +228,10 @@
         }
       ],
       "verification": {
-        "checked": "2026-11-16",
+        "checked": "2026-12-01",
         "level": "primary"
       },
-      "review_by": "2027-02-16"
+      "review_by": "2027-03-01"
     },
     {
       "id": "crested-butte-2b-2026",
@@ -233,7 +247,7 @@
       "expected_revenue_note": "First full year, as stated on the ballot.",
       "use": "Capital fund",
       "for_housing": false,
-      "summary": "Failing with 37.6% yes (384 yes, 637 no) in unofficial results as of November 13, 2026.",
+      "summary": "Failing with 37.6% yes (384 yes, 637 no) in unofficial results as of November 13, 2026. Gunnison County had not posted certified results online when checked on December 1, 2026.",
       "source": {
         "url": "https://keatingresearch.com/local-ballot-measures/colorado-2026/",
         "title": "Colorado Local Ballot Measures 2026",
@@ -242,10 +256,10 @@
         "date": "2026-11-13"
       },
       "verification": {
-        "checked": "2026-11-16",
+        "checked": "2026-12-01",
         "level": "reported"
       },
-      "review_by": "2026-12-10"
+      "review_by": "2027-01-20"
     },
     {
       "id": "steamboat-2025",
