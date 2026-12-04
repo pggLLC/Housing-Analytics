@@ -304,8 +304,10 @@
       var input = ev.target;
       if (!input.hasAttribute || !input.hasAttribute('data-geo-suggest') || input._geoQuiet) return;
       clearTimeout(listTimer);
+      // Any change closes the list it had, so Enter never picks a suggestion for text no longer in the box.
+      hideList(input);
       var mine = ++seq, text = input.value;
-      if (!wantsList(text)) { hideList(input); return; }
+      if (!wantsList(text)) return;
       listTimer = setTimeout(function () {
         suggest(text).then(function (list) { if (mine === seq && input.value === text) drawList(input, list); });
       }, 350);

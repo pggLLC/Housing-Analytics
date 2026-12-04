@@ -89,6 +89,18 @@ check(G.photonUrl('1 A St').indexOf('https://photon.komoot.io/api/?q=1%20A%20St&
   check(picked && picked.lon === -105.01 && picked.lat === 39.70 && picked.source === 'osm', 'a picked address is used as picked');
   check(!/Census/.test(w.CohoGeocode.note(picked)), 'a picked address does not say Census lacks it: ' + w.CohoGeocode.note(picked));
 
+  // An edit closes the old list, so Enter sends the new text instead of an old suggestion.
+  input.value = '412 Example';
+  input.dispatchEvent(new w.Event('input', { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 500));
+  key('ArrowDown');
+  input.value = '999 Different Street';
+  input.dispatchEvent(new w.Event('input', { bubbles: true }));
+  pickedEv = null;
+  key('Enter');
+  check(input.value === '999 Different Street' && pickedEv === null && box.hidden, 'after an edit, Enter does not pick an old suggestion: ' + input.value);
+  sent = 1;
+
   // Escape closes; a "fill" box fills without sending its form.
   input.setAttribute('data-geo-suggest', 'fill');
   input.value = '412 Exampl';
