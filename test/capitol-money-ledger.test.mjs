@@ -40,6 +40,16 @@ for (const p of L.proposed_not_enacted) {
 for (const s of L.shifted) {
   ok(s.quote_net.includes('$0'), `${s.id}: a shift moves no money out of housing`);
   for (const y of s.fiscal_years) ok(y.quote.includes(`$${Math.round(y.amount)} million`), `${s.id} ${y.fy}: quote carries the amount`);
+  if (s.plan_quote) ok(s.plan_source && /^https:\/\//.test(s.plan_source.url) && /page \d+/.test(s.plan_source.title), `${s.id}: the plan quote names its page`);
+}
+// The developer funding guide's HB26-1313 sentence and the ledger must tell the same story (paul 4 Dec):
+// the fiscal note's "Net Transfer $0" is between two housing funds; OEDIT's own plan counts a net $50M FY2027 cut.
+{
+  const G = read('data/policy/co-developer-funding-guide.json');
+  const pilot = JSON.stringify(G).includes('HB26-1313 advances $80M back, a net $50M cut');
+  const h = L.shifted.find((s) => s.id === 'hb26-1313');
+  ok(h && /net reduction of \$50M/.test(h.plan_quote || ''), 'HB26-1313 carries OEDIT\'s net $50M quote');
+  ok(!pilot || /net \$50M/.test(h.what), 'guide and ledger agree on the net $50M FY2027 cut');
 }
 
 // Awards are summed from the award files by the page that draws them, never stored here (Codex P2, 4 Dec:

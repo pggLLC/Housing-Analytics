@@ -109,7 +109,7 @@
    "vehicle": "HB26-1313",
    "status": "enacted",
    "signed": "2026-05-26",
-   "what": "Changes the order of the 40/60 split for two years: OEDIT's fund is paid first, then DOLA gets 40 percent of the whole balance. No money leaves housing.",
+   "what": "Pays OEDIT's fund first for two years. No money leaves housing and DOLA's share is unchanged. OEDIT counts the $80M as an advance that lowers the HB26-1360 cut to a net $50M for FY 2027, paid back by $40M less in each of FY 2028 and FY 2029.",
    "fiscal_years": [
     {
      "fy": "FY 2026-27",
@@ -127,7 +127,12 @@
     "title": "HB 26-1313 Final Fiscal Note, Legislative Council Staff, September 3, 2026, pages 2-3",
     "url": "https://leg.colorado.gov/bill_files/117701/download"
    },
-   "bill_url": "https://leg.colorado.gov/bills/hb26-1313"
+   "bill_url": "https://leg.colorado.gov/bills/hb26-1313",
+   "plan_quote": "HB26-1313 will advance $80M to the fund in late 2026 to lower the impact, resulting in a net reduction of $50M available for FY 2027 AHFF programs. The $80M will be paid back to the State Affordable Housing Fund in FY 2028 and 2029, resulting in a $40M reduction to those FY allocations to the AHFF.",
+   "plan_source": {
+    "title": "Colorado Affordable Housing Financing Fund, Fiscal Year 2027 Funding Plan (OEDIT), page 3",
+    "url": "https://coloradoaffordablehousingfinancingfund.com/wp-content/uploads/2026/09/Prop123-CO-AHFF-FiscalYear2027FundingPlan.pdf"
+   }
   }
  ],
  "proposed_not_enacted": [
