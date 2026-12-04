@@ -81,18 +81,25 @@
   // Where a digest value came from, as a public source name and year. The digest carries some internal
   // labels ("latest committed vintage", "projection cache"); each is mapped to the public source and the
   // year in the pinned files. ctx: { lodes: year read from the digest's own workforce label, chfa: feed date }.
+  // The LEHD LODES year the digest names anywhere in its vintages (e.g. "LEHD LODES 2024 and ACS PUMS ..."),
+  // so a figure whose own vintage reads "latest committed vintage" can still state the year.
+  function lodesYearOf(ms) {
+    var y = null;
+    Object.keys(ms || {}).some(function (k) { var x = String((ms[k] || {}).as_of || '').match(/LEHD LODES (\d{4})/); if (x) y = x[1]; return !!x; });
+    return y;
+  }
   function sourceOf(m, ctx) {
     if (!m) return '';
     ctx = ctx || {};
     var asOf = String(m.as_of || ''), id = String(m.source_id || '');
-    var built = /^\d{4}-\d{2}-\d{2}T/.test(asOf) ? asOf.slice(0, 10) : null;
+    var built = /^\d{4}-\d{2}-\d{2}T/.test(asOf) ? ', built ' + asOf.slice(0, 10) : '';
     var lodes = 'LEHD LODES ' + (ctx.lodes || '(year not stated in source)');
     var chfa = 'CHFA tax credit property list' + (ctx.chfa ? ', ' + ctx.chfa : '');
     var dola = 'Colorado State Demography Office forecast, base year ' + DOLA_BASE;
     var src = {
-      'hna-ranking-index-derived': 'HNA need index, built ' + built,
-      'hna-affordable-ownership-need': 'HNA ownership reading, built ' + built,
-      'economic-housing-bridge': 'HNA wage comparison, built ' + built + ', with county wages from ' + lodes,
+      'hna-ranking-index-derived': 'HNA need index' + built,
+      'hna-affordable-ownership-need': 'HNA ownership reading' + built,
+      'economic-housing-bridge': 'HNA wage comparison' + built + ', with county wages from ' + lodes,
       'lehd-lodes-county': lodes + ', county',
       'lehd-lodes-place-apportioned': lodes + ', shared out to the place',
       'lehd-lodes-wac-county': lodes + ' workplace jobs, county',
@@ -296,17 +303,18 @@
     var q = function (x) { x = x == null ? '' : String(x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
     var ms = (digest && digest.metrics) || {};
     var shownAll = shownShortfall(digest, geoid);
+    var sctx = { lodes: lodesYearOf(ms), geoid: geoid };
     var rows = [['geoid', 'figure', 'value', 'source', 'source id', 'vintage', 'geography', 'confidence', 'why no value', 'definition']].concat(Object.keys(ms).sort().map(function (k) {
       var m = ms[k] || {};
       var def = /^ami_gap_(30|50|60|80)pct$/.test(k) ? 'Raw: renter households minus homes priced for them at this band alone, or 0. The page shows ' + k + '_shown_never_falls.' : '';
-      return [geoid, k, cellOf(m.value), sourceOf(m), m.source_id || '', m.as_of || '', m.geography_level || '', m.confidence || '', whyMissing(m) || '', def];
+      return [geoid, k, cellOf(m.value), sourceOf(m, sctx), m.source_id || '', m.as_of || '', m.geography_level || '', m.confidence || '', whyMissing(m) || '', def];
     }));
     // The Census homes short the page shows, one row per band beside the raw digest rows (raw: CSV downloads keep raw).
     CENSUS_SHORT_BANDS.forEach(function (b) {
       var k = 'ami_gap_' + b + 'pct', m = ms[k];
       if (!m) return;
       var v = shownAll.census[b];
-      rows.push([geoid, k + '_shown_never_falls', v == null ? '' : v, sourceOf(m), m.source_id || '', m.as_of || '', m.geography_level || '', v == null ? 'not published' : (m.confidence || ''), v == null ? (whyMissing(m) || '') : '', SHOWN_DEFINITION.census]);
+      rows.push([geoid, k + '_shown_never_falls', v == null ? '' : v, sourceOf(m, sctx), m.source_id || '', m.as_of || '', m.geography_level || '', v == null ? 'not published' : (m.confidence || ''), v == null ? (whyMissing(m) || '') : '', SHOWN_DEFINITION.census]);
     });
     // HUD's affordable-and-available count, the page's headline, under its own keys and source.
     var h = hudFor(geoid);
@@ -473,7 +481,7 @@
     var acsUrl = function (t) { return acsTable(t, acs, geoid); };
     var shared = Pl.data().data;
     var ctx = {
-      lodes: ((String((d.workforce_gap_units || {}).as_of || '')).match(/LEHD LODES (\d{4})/) || [])[1],
+      lodes: ((String((d.workforce_gap_units || {}).as_of || '')).match(/LEHD LODES (\d{4})/) || [])[1] || lodesYearOf(d),
       chfa: shared && shared.lihtc.fetchedAt ? String(shared.lihtc.fetchedAt).slice(0, 10) : null,
       lihtc: shared ? shared.lihtc.source : null,
       geoid: geoid

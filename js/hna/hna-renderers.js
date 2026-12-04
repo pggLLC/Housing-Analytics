@@ -8293,6 +8293,9 @@
         else vEl.removeAttribute('data-value');
         if (ok(own)) vEl.setAttribute('data-raw', String(own));
         else vEl.removeAttribute('data-raw');
+        // HUD's 90% margin on the shown count, for the downloads' likely range (the place page's range reads the same field).
+        if (ok(short) && t && ok(t.homes_short_nested_moe_90)) vEl.setAttribute('data-moe', String(t.homes_short_nested_moe_90));
+        else vEl.removeAttribute('data-moe');
       }
       if (nEl) {
         nEl.textContent = lifted

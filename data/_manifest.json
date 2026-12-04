@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-04T06:18:27.954Z",
+    "generated_at": "2026-12-04T12:25:28.166Z",
     "root": "data/",
-    "file_count": 2017,
-    "total_size_bytes": 248647752,
+    "file_count": 2018,
+    "total_size_bytes": 249504323,
     "kinds": {
-      "json": 1968,
+      "json": 1969,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-04T05:34:54.210Z",
+      "mtime": "2026-12-04T12:25:24.634Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -37320,8 +37320,8 @@
     {
       "path": "manifest.json",
       "kind": "json",
-      "size_bytes": 256284,
-      "mtime": "2026-12-04T01:24:37.783Z",
+      "size_bytes": 256414,
+      "mtime": "2026-12-04T12:18:57.437Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -37360,6 +37360,23 @@
         "places"
       ],
       "key_count": 3,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
+    },
+    {
+      "path": "market/acs_older_rentals_co.json",
+      "kind": "json",
+      "size_bytes": 856439,
+      "mtime": "2026-12-04T12:15:21.410Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "counties",
+        "places",
+        "tracts"
+      ],
+      "key_count": 4,
       "primary_array_key": null,
       "primary_array_length": null,
       "primary_array_first_keys": null
@@ -39532,8 +39549,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16272,
-      "mtime": "2026-12-04T05:54:57.945Z",
+      "size_bytes": 16274,
+      "mtime": "2026-12-04T12:25:26.282Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39557,7 +39574,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-04T05:54:57.566Z",
+      "mtime": "2026-12-04T12:25:25.902Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
