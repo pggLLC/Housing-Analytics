@@ -34,7 +34,8 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 OUT_FILE = ROOT / "data" / "market" / "acs_tract_rental_vacancy_moe_co.json"
 METRICS_FILE = ROOT / "data" / "market" / "acs_tract_metrics_co.json"
 RELEASE = "acs2024_5yr"
-URL = "https://api.censusreporter.org/1.0/data/show/" + RELEASE + "?table_ids=B25004,B25003&geo_ids=140|04000US08"
+# One literal (the source URL sweep reads URLs from the diff); RELEASE must match it.
+URL = "https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids=B25004,B25003&geo_ids=140|04000US08"
 MIN_TRACTS = 1400
 MAX_DISAGREE = 0.01  # share of tracts whose homes-for-rent estimate may differ from acs_tract_metrics_co.json
 
