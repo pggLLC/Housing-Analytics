@@ -22,6 +22,11 @@
   'use strict';
 
   var JSPDF_URL = 'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';
+  // The COHO Analytics cover band, running head and footer (js/components/coho-brand.js), from this site.
+  var BRAND_URL = (function () {
+    var s = document.currentScript;
+    return (s && s.src ? s.src.replace(/js\/components\/ma-pdf\.js.*$/, '') : '') + 'js/components/coho-brand.js';
+  })();
   var PARTS = [
     { sel: '.pma-map-wrap', title: 'Map', map: true },
     { sel: '.pma-panel', title: 'Market area results' },
@@ -154,10 +159,16 @@
     try {
       status('Building PDF: loading…');
       await loadScript(JSPDF_URL, function () { return !!(window.jspdf && window.jspdf.jsPDF); });
+      // The logo never holds up the file: 4 seconds at most, and without it the PDF names COHO Analytics in words.
+      await Promise.race([
+        loadScript(BRAND_URL, function () { return !!window.CohoBrand; }).then(function () { return window.CohoBrand.ready(); }),
+        new Promise(function (r) { setTimeout(r, 4000); })
+      ]).catch(function () {});
       same();
       if (!window.html2canvas) throw new Error('the page capture library did not load');
       var pdf = new window.jspdf.jsPDF({ orientation: 'p', unit: 'pt', format: 'letter' });
       var pos = { y: 40, margin: 40 };
+      if (window.CohoBrand) pos.y = window.CohoBrand.pdfCover(pdf, { margin: 40, kind: 'Market analysis' }) - 12;
       var bg = getComputedStyle(document.body).backgroundColor || '#ffffff';
       if (/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) bg = '#ffffff';
       var place = placeName();
@@ -197,6 +208,7 @@
       }
       same();
       status('Building PDF: saving…');
+      if (window.CohoBrand) window.CohoBrand.pdfFinish(pdf, { margin: 40, title: 'Market Analysis' + (place ? ': ' + place : '') });
       pdf.save(fileName(s));
       status('PDF downloaded.');
       setTimeout(function () { status(''); }, 6000);

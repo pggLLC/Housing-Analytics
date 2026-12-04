@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T15:06:38.060Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T18:11:04.171Z. Do not edit by hand.
 
 ---
 
@@ -79,10 +79,10 @@
 | `policy-briefs.html` | Housing News | COHO Analytics | 53.6 KB |
 | `policy-hub.html` | Policy and research · COHO Analytics | 7.8 KB |
 | `preservation.html` | Preservation Inventory | COHO Analytics | 16.7 KB |
-| `privacy-policy.html` | Privacy Policy | COHO Analytics | 12.4 KB |
+| `privacy-policy.html` | Privacy Policy | COHO Analytics | 12.7 KB |
 | `recommendation.html` | Recommendation | COHO Analytics | 15.2 KB |
 | `regional.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
-| `research-brief.html` | Research Brief | COHO Analytics | 32.8 KB |
+| `research-brief.html` | Research Brief | COHO Analytics | 34.2 KB |
 | `resident-services.html` | Services in Affordable Housing | COHO Analytics | 27.9 KB |
 | `search.html` | Search · COHO Analytics | 7.7 KB |
 | `select-jurisdiction.html` | Select Jurisdiction | COHO Analytics | 20.7 KB |
@@ -325,7 +325,7 @@
 | `data/derived/market-analysis/neighborhood_access.json` | 3.87 MB | ✅ | — |
 | `data/derived/market-analysis/site_opportunities.json` | 9.3 KB | ✅ | — |
 | `data/derived/market-analysis/subsidy_layers.json` | 1.8 KB | ✅ | — |
-| `data/discovery-reports/latest.json` | 301.3 KB | ✅ | — |
+| `data/discovery-reports/latest.json` | 302.3 KB | ✅ | — |
 | `data/entitled-land/findings.json` | 2.1 KB | ✅ | — |
 | `data/environmental/epa-superfund-co.json` | 333.4 KB | ✅ | — |
 | `data/fixtures/example-for-sale-broad-income.scenario.json` | 7.0 KB | ✅ | — |
@@ -2064,7 +2064,7 @@
 | `data/qct-colorado.json` | 436.2 KB | ✅ | 224 features |
 | `data/reports/a11y-baseline.json` | 15.4 KB | ✅ | — |
 | `data/reports/data-source-health.json` | 7.6 KB | ✅ | — |
-| `data/reports/developer-url-health.json` | 20.6 KB | ✅ | — |
+| `data/reports/developer-url-health.json` | 26.9 KB | ✅ | — |
 | `data/reports/repo-link-audit.json` | 1.92 MB | ✅ | — |
 | `data/research-journal.json` | 44.4 KB | ✅ | — |
 | `data/resort-workforce-housing-programs.json` | 158.8 KB | ✅ | — |
@@ -2079,7 +2079,7 @@
 
 ## Test Files
 
-849 test files found.
+852 test files found.
 
 | File | Size |
 |------|------|
@@ -2129,7 +2129,7 @@
 | `test/bridge-token-guidance.test.js` | 3.9 KB |
 | `test/buyer-assistance-programs.test.js` | 2.6 KB |
 | `test/caching.test.js` | 7.3 KB |
-| `test/calc-pdf-exports-drawn.test.js` | 22.0 KB |
+| `test/calc-pdf-exports-drawn.test.js` | 23.5 KB |
 | `test/canonical-geography-contract.test.js` | 6.9 KB |
 | `test/capitol-money-ledger.test.mjs` | 6.0 KB |
 | `test/capture-relocation.test.mjs` | 7.1 KB |
@@ -2158,6 +2158,7 @@
 | `test/co-developer-funding-guide.test.js` | 12.3 KB |
 | `test/co-historical-allocations.test.js` | 12.9 KB |
 | `test/co-lihtc-map.test.js` | 8.8 KB |
+| `test/coho-brand-wait.test.mjs` | 2.5 KB |
 | `test/coho-reminders.test.mjs` | 15.7 KB |
 | `test/colorado-elections.test.mjs` | 40.2 KB |
 | `test/colorado-equity-pricing-factors.test.js` | 7.5 KB |
@@ -2300,7 +2301,7 @@
 | `test/every-gated-artifact-is-rebuildable.test.mjs` | 5.3 KB |
 | `test/every-guard-runs-or-says-why.test.mjs` | 8.5 KB |
 | `test/explanatory-diagrams.test.js` | 31.2 KB |
-| `test/export-panel-pdf.test.mjs` | 3.1 KB |
+| `test/export-panel-pdf.test.mjs` | 4.4 KB |
 | `test/f116-r1-matching.test.js` | 7.2 KB |
 | `test/fee-reductions-surfaces.test.js` | 11.0 KB |
 | `test/fetch-chfa-lihtc-fips.js` | 10.3 KB |
@@ -2578,6 +2579,7 @@
 | `test/ownership-resale.test.js` | 20.3 KB |
 | `test/package-4-user-visible.test.js` | 7.8 KB |
 | `test/page-dates.test.mjs` | 11.0 KB |
+| `test/page-pdf.test.mjs` | 5.7 KB |
 | `test/pages-availability-check.js` | 19.5 KB |
 | `test/pages-deploy-watchdog.test.js` | 10.7 KB |
 | `test/paper-figures-fresh.test.js` | 21.0 KB |
@@ -2706,7 +2708,7 @@
 | `test/report-text-cleanup.test.js` | 3.1 KB |
 | `test/required-fetch-preserves-data.test.js` | 5.3 KB |
 | `test/resale-waterfall.test.js` | 11.9 KB |
-| `test/research-brief.test.mjs` | 20.1 KB |
+| `test/research-brief.test.mjs` | 20.7 KB |
 | `test/research-catalog.test.mjs` | 8.9 KB |
 | `test/research-journal.test.mjs` | 9.7 KB |
 | `test/resident-services.test.mjs` | 12.1 KB |
@@ -2728,6 +2730,7 @@
 | `test/site-comparison-null-score.test.js` | 7.2 KB |
 | `test/site-comparison-save.test.js` | 8.7 KB |
 | `test/site-figures-sync.test.mjs` | 5.8 KB |
+| `test/site-icons.test.mjs` | 2.0 KB |
 | `test/site-name-agreement.test.js` | 2.5 KB |
 | `test/site-qct-dda-evidence.test.js` | 19.1 KB |
 | `test/site-review-build-pause-regressions.test.js` | 10.3 KB |
@@ -2755,7 +2758,7 @@
 | `test/subject-project-linked-place.test.js` | 4.0 KB |
 | `test/sunday-digest.test.mjs` | 3.3 KB |
 | `test/table-export-rendered.test.js` | 16.2 KB |
-| `test/table-export.test.js` | 25.3 KB |
+| `test/table-export.test.js` | 27.0 KB |
 | `test/table-header-tips.test.js` | 9.2 KB |
 | `test/table-sort.test.js` | 19.8 KB |
 | `test/tariffs-brief.test.mjs` | 19.9 KB |

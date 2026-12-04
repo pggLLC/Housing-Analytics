@@ -86,6 +86,27 @@
     });
   }
 
+  // The COHO Analytics logo for the PDF (js/components/coho-brand.js), loaded on first use. Never waits more
+  // than 4 seconds; without it the PDF is the page picture alone, as before.
+  var BRAND_BASE = (function () {
+    try {
+      var s = global.document && global.document.currentScript;
+      return s && s.src ? s.src.replace(/js\/components\/export-panel\.js.*$/, '') : '';
+    } catch (e) { return ''; }
+  })();
+  function _brandReady() {
+    if (global.CohoBrand) return global.CohoBrand.ready();
+    if (!global.document || !global.document.head) return Promise.resolve();
+    return new Promise(function (done) {
+      var t = global.document.createElement('script');
+      t.src = BRAND_BASE + 'js/components/coho-brand.js';
+      t.onload = function () { if (global.CohoBrand) global.CohoBrand.ready().then(done, done); else done(); };
+      t.onerror = function () { done(); };
+      global.document.head.appendChild(t);
+      setTimeout(done, 4000);
+    });
+  }
+
   function _dateStamp() {
     var d  = new Date();
     var mm = d.getMonth() + 1;
@@ -417,17 +438,22 @@
       // capped to keep the capture under 30,000 px, and on a phone or tablet
       // under 16 million pixels in all (iPhone Safari's limit).
       var tall = Math.max(1, node.scrollHeight || (node.getBoundingClientRect ? node.getBoundingClientRect().height : 0) || 1);
-      return global.html2canvas(node, { scale: Math.min(2, 30000 / tall, global.innerWidth < 800 ? Math.sqrt(16000000 / (tall * Math.max(1, node.scrollWidth || 1))) : Infinity), useCORS: true, backgroundColor: bg })
+      return _brandReady().then(function () { return global.html2canvas(node, { scale: Math.min(2, 30000 / tall, global.innerWidth < 800 ? Math.sqrt(16000000 / (tall * Math.max(1, node.scrollWidth || 1))) : Infinity), useCORS: true, backgroundColor: bg })
         .then(function (canvas) {
           var pdf     = new jsPDF({ orientation: 'p', unit: 'pt', format: 'letter' });
           var pageW   = pdf.internal.pageSize.getWidth();
           var pageH   = pdf.internal.pageSize.getHeight();
-          var ratio   = pageW / canvas.width;
-          // Exact page height in canvas pixels; page edges are rounded from it
-          // so they land where the old whole-image placement put them.
-          var pagePx  = canvas.width * (pageH / pageW);
-          for (var pageNo = 0, top = 0; top < canvas.height; pageNo++, top = Math.round(pageNo * pagePx)) {
-            var h = Math.min(Math.round((pageNo + 1) * pagePx), canvas.height) - top;
+          // With the COHO Analytics brand the picture sits inside 40 pt margins, under the cover band on page 1,
+          // with the running head and footer around it (js/components/coho-brand.js). Without it, edge to edge.
+          var B       = global.CohoBrand;
+          var M       = B ? 40 : 0;
+          var firstTop = B ? B.pdfCover(pdf, { margin: M, kind: (options && options.kind) || 'Report' }) : 0;
+          var ratio   = (pageW - 2 * M) / canvas.width;
+          // Page height in canvas pixels for each page's free space; slice edges are rounded from it.
+          var roomPx  = function (top) { return (pageH - M - top) / ratio; };
+          for (var pageNo = 0, top = 0; top < canvas.height; pageNo++) {
+            var yTop = pageNo === 0 ? firstTop : M;
+            var h = Math.min(Math.round(top + roomPx(yTop)), canvas.height) - top;
             var slice = document.createElement('canvas');
             slice.width = canvas.width;
             slice.height = h;
@@ -435,16 +461,19 @@
             if (pageNo > 0) pdf.addPage();
             if (!sctx) {
               // No 2D canvas (a test DOM): place the whole capture, offset per page.
-              pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, -top * ratio, pageW, canvas.height * ratio);
+              pdf.addImage(canvas.toDataURL('image/png'), 'PNG', M, yTop - top * ratio, pageW - 2 * M, canvas.height * ratio);
+              top += h;
               continue;
             }
             sctx.fillStyle = bg || '#ffffff';
             sctx.fillRect(0, 0, slice.width, h);
             sctx.drawImage(canvas, 0, top, canvas.width, h, 0, 0, canvas.width, h);
-            pdf.addImage(slice.toDataURL('image/jpeg', 0.85), 'JPEG', 0, 0, pageW, h * ratio);
+            pdf.addImage(slice.toDataURL('image/jpeg', 0.85), 'JPEG', M, yTop, pageW - 2 * M, h * ratio);
+            top += h;
           }
+          if (B) B.pdfFinish(pdf, { margin: M, title: (options && options.title) || global.document.title || '' });
           pdf.save(filename);
-        })
+        }); })
         ['catch'](function (e) {
           console.warn('[ExportPanel] PDF export failed; falling back to print()', e);
           global.print();

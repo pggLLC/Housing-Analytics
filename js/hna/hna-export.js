@@ -24,6 +24,27 @@
   // Internal helpers
   // ---------------------------------------------------------------------------
 
+  // The COHO Analytics logo on the PDF and workbook (js/components/coho-brand.js), loaded on first use.
+  // Never waits more than 4 seconds; without it the file names COHO Analytics in words.
+  var _BRAND_BASE = (function () {
+    var s = document.currentScript;
+    return s && s.src ? s.src.replace(/js\/hna\/hna-export\.js.*$/, '') : '';
+  })();
+  function _brandReady() {
+    if (window.CohoBrand) return window.CohoBrand.ready();
+    return new Promise(function (done) {
+      var s = document.createElement('script');
+      s.src = _BRAND_BASE + 'js/components/coho-brand.js';
+      s.onload = function () { if (window.CohoBrand) window.CohoBrand.ready().then(done, done); else done(); };
+      s.onerror = function () { done(); };
+      document.head.appendChild(s);
+      setTimeout(done, 4000);
+    });
+  }
+  // Read the logo once the page has settled, so the CSV (written at once, without waiting) has it by the first click.
+  if (document.readyState === 'complete') setTimeout(_brandReady, 1500);
+  else window.addEventListener('load', function () { setTimeout(_brandReady, 1500); });
+
   /** Trigger a file download for a Blob in browsers that support it. */
   function _triggerDownload(blob, filename) {
     if (!_exportStillCurrent()) return;
@@ -1712,7 +1733,10 @@
 
     function finish(meta) {
       var all = meta ? rows.concat([['', '']], meta.fieldRows) : rows;
-      var blob = new Blob([_toCsv(all)], { type: 'text/csv;charset=utf-8;' });
+      var text = _toCsv(all);
+      // The COHO Analytics brand lines close the file (js/components/coho-brand.js), when it has loaded.
+      if (window.CohoBrand) text = window.CohoBrand.csvAppend(text, { title: _viewTitle('Housing Needs Assessment') + (d.geography && d.geography.label ? ': ' + d.geography.label : '') });
+      var blob = new Blob([text], { type: 'text/csv;charset=utf-8;' });
       _triggerDownload(blob, outFile);
       _showExportToast('CSV downloaded \u2713');
     }
@@ -2135,6 +2159,7 @@
       // data/hna/ranking-index.json.
       try { await _loadRankingIndex(); } catch (_) { /* non-fatal — proceed with whatever we have */ }
       try { await _loadGapFiles(); } catch (_) { /* non-fatal: without the gap file the 40% and 70% bands are not counted */ }
+      await _brandReady();
 
       const jsPDF = window.jspdf.jsPDF;
       const data  = buildReportData();
@@ -2431,6 +2456,12 @@
       }
 
       function drawPageFooter() {
+        // The COHO Analytics running head and footer (publisher, web address, download date, page of pages).
+        if (window.CohoBrand) {
+          window.CohoBrand.pdfFinish(pdf, { margin: MARGIN,
+            title: _viewTitle(free ? 'Housing Needs Assessment: summary' : 'Housing Needs Assessment') + ' \u00B7 ' + (data.geography.label || '') });
+          return;
+        }
         const pageCount = pdf.internal.getNumberOfPages();
         for (let i = 1; i <= pageCount; i++) {
           pdf.setPage(i);
@@ -2447,9 +2478,16 @@
       }
 
       // ── Cover ──
-      pdf.setFillColor.apply(pdf, COLOR_ACCENT);
-      pdf.rect(0, 0, PAGE_W, 6, 'F');
-      y = MARGIN + 16;
+      let coverTop = MARGIN;
+      // The COHO Analytics cover band: the logo top left with its clear space, the kind of document at right.
+      if (window.CohoBrand) {
+        y = window.CohoBrand.pdfCover(pdf, { margin: MARGIN, kind: free ? 'Housing needs assessment: summary' : 'Housing needs assessment' }) + 6;
+        coverTop = y - 16;
+      } else {
+        pdf.setFillColor.apply(pdf, COLOR_ACCENT);
+        pdf.rect(0, 0, PAGE_W, 6, 'F');
+        y = MARGIN + 16;
+      }
       pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(22);
       pdf.setTextColor.apply(pdf, COLOR_INK);
@@ -2478,7 +2516,7 @@
           containingCounty: geoForMap.containingCounty || (gr && gr.rec && gr.rec.containing_county_fips) || null
         });
         if (loc) {
-          const MAP_W = 190, mapH = MAP_W * loc.h / loc.w, mapX = PAGE_W - MARGIN - MAP_W, mapY = MARGIN + 28;
+          const MAP_W = 190, mapH = MAP_W * loc.h / loc.w, mapX = PAGE_W - MARGIN - MAP_W, mapY = coverTop + 28;
           pdf.addImage(loc.dataUrl, 'PNG', mapX, mapY, MAP_W, mapH, undefined, 'FAST');
           pdf.setFont('helvetica', 'normal');
           pdf.setFontSize(8);
@@ -2900,6 +2938,9 @@
       }
       _showExportToast('Generating Excel workbook…', 'info');
 
+      // The COHO Analytics cover sheet (js/components/coho-brand.js) opens the workbook.
+      await _brandReady();
+      var wbTitle = _viewTitle(free ? 'Housing Needs Assessment: summary' : 'Housing Needs Assessment') + (d.geography && d.geography.label ? ': ' + d.geography.label : '');
       var wb = new ExcelJS.Workbook();
       wb.creator = 'COHO Analytics — ' + _viewTitle(free ? 'Housing Needs Assessment: summary' : 'Housing Needs Assessment');
       wb.created = new Date();
@@ -3119,7 +3160,8 @@
           _readableSheet(sh, { filter: name === 'Sources', landscape: widths.length > 2 });
         };
         addSmall('Sources', meta.sources, [34, 30, 40, 40, 60, 24, 16, 14, 60]);
-        addSmall('About', meta.about.concat([['Not in this file', SUMMARY_NOT_IN]]), [26, 110]);
+        if (window.CohoBrand) window.CohoBrand.xlsxCover(wb, { title: wbTitle, rows: meta.about.slice(1).concat([['Not in this file', SUMMARY_NOT_IN]]) });
+        else addSmall('About', meta.about.concat([['Not in this file', SUMMARY_NOT_IN]]), [26, 110]);
       } else if (meta) {
         var addTable = function (name, rows, widths) {
           var sh = wb.addWorksheet(name);
@@ -3131,7 +3173,8 @@
           return sh;
         };
         addTable('Sources', meta.sources, [34, 30, 40, 40, 60, 24, 16, 14, 60]);
-        addTable('About', meta.about.concat([['Chart sheets', chartNote], ['Not in this file', NOT_IN_FILE.xlsx]]), [26, 110]);
+        if (window.CohoBrand) window.CohoBrand.xlsxCover(wb, { title: wbTitle, rows: meta.about.slice(1).concat([['Chart sheets', chartNote], ['Not in this file', NOT_IN_FILE.xlsx]]) });
+        else addTable('About', meta.about.concat([['Chart sheets', chartNote], ['Not in this file', NOT_IN_FILE.xlsx]]), [26, 110]);
       } else {
         var notes = wb.addWorksheet('Notes & sources');
         notes.columns = [{ header: 'Notes', key: 'n', width: 110 }];
@@ -3145,6 +3188,7 @@
           'Source details, with how each is maintained, are on the site’s data sources page (dashboard-data-sources-ui.html).',
         ].forEach(function (line) { notes.addRow({ n: line }); });
         _readableSheet(notes);
+        if (window.CohoBrand) window.CohoBrand.xlsxCover(wb, { title: wbTitle, rows: [['Place', (d.geography && d.geography.label) || ''], ['Downloaded', new Date().toISOString()], ['Notes', 'On the Notes & sources sheet.']] });
       }
 
       var buf  = await wb.xlsx.writeBuffer();
