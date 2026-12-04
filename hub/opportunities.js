@@ -161,7 +161,7 @@
       '</div>' +
       UI.bars('Low-income homes in tax credit properties, by year awarded', 'Five-year periods, all compliance states', UI.tally(f.props, function (p) { var y = p.AwardYear && Math.floor(p.AwardYear / 5) * 5; return !y ? null : y + 4 >= new Date().getFullYear() ? y + ' to date' : y + '–' + (y + 4); }, function (p) { return p.LI_UNITS; })
         .sort(function (a, b) { return a[0] < b[0] ? -1 : 1; }), num) + global.LabTpl.source(LIHTC_SRC, d.lihtc.source, f.fetched) +
-      '<div class="callout"><strong>Land banking is open now.</strong> ' + esc(lb.open_round.summary) + ' <a href="' + esc(lb.open_round.source_url) + '">CHFA program page</a>, checked ' + esc(lb.open_round.checked) + '.</div>' +
+      '<div class="callout"><strong>Land banking: ' + esc((lb.open_round.title || 'open now').toLowerCase()) + '.</strong> ' + esc(lb.open_round.summary) + ' <a href="' + esc(lb.open_round.source_url) + '">CHFA program page</a>, checked ' + esc(lb.open_round.checked) + '.</div>' +
       '<h2>Jobs and commuting</h2><ul class="choices">' + '<li class="choice"><a href="#/opportunity/commuting"><h3>Commuting and jobs</h3><p>How many of a town’s jobs are held by people who live elsewhere, how far away they live, and what a daily drive would cost.</p></a></li>' + '</ul>' +
       '<h2>More tools</h2>' + rest +
       global.LabTpl.next('Next', [{ href: '#/opportunity/preservation', label: 'Homes that could be lost \u2192' }, { href: '#/opportunity/land-value', label: 'Value a site', secondary: true }, { href: '#/deal-calculator', label: 'Test a LIHTC deal', secondary: true }]);
@@ -375,7 +375,7 @@
       '<p><strong>Award year</strong> is the year CHFA awarded the credits. CHFA’s feed publishes no placed-in-service year, and a property typically opens two to three years after its award, so a recent award year can be a project still under construction. Data may lag the current allocation year by 12 to 18 months.</p></section>' +
       T.source(LIHTC_SRC, L.d.lihtc.source, f.fetched) +
       T.source('HUD LIHTC database (basis boost)', 'https://www.huduser.gov/portal/datasets/lihtc.html', 'records through properties placed in service in 2024') +
-      T.next('Next', [{ href: '#/opportunity/preservation', label: 'Preservation candidates →' }, { href: '#/deals?round=2026-1', label: '2026 Round One awards', secondary: true }, { href: '#/places', label: 'Find a place', secondary: true }]);
+      T.next('Next', [{ href: '#/opportunity/preservation', label: 'Preservation candidates →' }, { href: '#/deals?round=2026-2', label: '2026 Round Two awards', secondary: true }, { href: '#/places', label: 'Find a place', secondary: true }]);
   }
 
   // Preservation reads three more public files: HUD's assisted properties, USDA's rural rentals and
@@ -910,6 +910,8 @@
     var byPurpose = UI.tally(lb.awards, function (x) { return x.purpose; }, function (x) { return x.a.estimated_units; });
     var byStatus = LB_STATUS.map(function (k) { return [lb.labels[k] || k, lb.awards.filter(function (x) { return x.status === k; }).length]; }).filter(function (r) { return r[1] > 0; });
     var o = m.open_round;
+    // The round's own heading ("Next round" between rounds); files before 4 Dec 2026 carry none and read "Applying now".
+    var applyTitle = o.title || 'Applying now';
     return T.head({
       kind: 'data', crumbs: T.trail('opportunities', title), title: title,
       answer: 'Since 2024, Colorado has given $' + (m.total_awarded / 1e6).toFixed(1) + ' million' + ' in ' + num(m.award_count) + ' awards to buy land for about ' + num(m.total_estimated_units) + ' future affordable homes in ' + num(townNames.length) + ' towns. The money comes from Proposition 123, the housing fund Colorado voters approved.',
@@ -920,8 +922,8 @@
         { value: num((lb.meta.counts || {}).financed || 0), label: 'Awards whose project has later state building money', source: 'COHO status check, ' + ((lb.meta.generated_from || {}).research_checked || ''), href: m.program_url }
       ]
     }) +
-      '<div class="callout"><strong>Applying now.</strong> ' + esc(o.summary) + ' <a href="#/opportunity/land-banking?at=lb-apply" data-jump="lb-apply">How to apply</a>.</div>' +
-      T.onThisPage([{ id: 'lb-where', title: 'Where the awards are' }, { id: 'lb-every', title: 'Every award' }, { id: 'lb-apply', title: 'Applying now' }, { id: 'lb-how', title: 'How land banking works' }, { id: 'lb-about', title: 'About this data' }], true) +
+      '<div class="callout"><strong>' + esc(applyTitle) + '.</strong> ' + esc(o.summary) + ' <a href="#/opportunity/land-banking?at=lb-apply" data-jump="lb-apply">How to apply</a>.</div>' +
+      T.onThisPage([{ id: 'lb-where', title: 'Where the awards are' }, { id: 'lb-every', title: 'Every award' }, { id: 'lb-apply', title: applyTitle }, { id: 'lb-how', title: 'How land banking works' }, { id: 'lb-about', title: 'About this data' }], true) +
       '<section id="lb-where" tabindex="-1"><h2>Where the awards are</h2>' +
       '<p>Each award buys a site now so homes can be built there later, at rents or prices that households with low or moderate incomes can afford. Use the menus to narrow the awards by round, rental or for-sale homes, who holds the award, or status, and to choose what the pin colours show. The list under the map follows the same menus.</p>' +
       menus(
@@ -961,7 +963,7 @@
         { key: 'printed', label: 'Row as printed', tip: 'The row exactly as CHFA’s award list prints it' }
       ], rows, { noun: 'awards', placeholder: 'Sponsor, project or town' }) + T.source('CHFA land banking award lists', m.program_url, m.generated) +
       '<p class="note">Each status links the dated sources behind it, and the CSV lists them too. A status reads only public state award records and dated public sources.</p></section>' +
-      '<section id="lb-apply" tabindex="-1"><h2>Applying now</h2>' +
+      '<section id="lb-apply" tabindex="-1"><h2>' + esc(applyTitle) + '</h2>' +
       '<p>' + esc(o.summary) + '</p>' +
       '<p>To ask for an application, email <a href="mailto:' + esc(m.program_email) + '">' + esc(m.program_email) + '</a>.</p>' +
       '<blockquote class="opp-quote"><p>CHFA’s words: “' + esc(o.quote) + '” “' + esc(o.allocation_quote) + '”</p><footer><a href="' + esc(o.source_url) + '">Program page</a>, checked ' + esc(usDate(o.checked)) + '</footer></blockquote></section>' +
@@ -978,7 +980,7 @@
       '<p>Award lists: ' + lb.rounds.map(function (r) { return '<a href="' + esc(r.source_url) + '">' + esc(r.title) + '</a>, dated ' + esc(usDate(r.pdf_date)); }).join('; ') + '. Each list’s rows add up to the total it prints.</p>' +
       '<p class="note">A public-data reference. Confirm current terms and contacts with CHFA before relying on them.</p></section>' +
       T.source('CHFA land banking award lists', m.program_url, m.generated) +
-      T.next('Next', [{ href: '#/deals?round=2026-1', label: '2026 Round One awards →' }, { href: '#/places', label: 'Find a place', secondary: true }]);
+      T.next('Next', [{ href: '#/deals?round=2026-2', label: '2026 Round Two awards →' }, { href: '#/places', label: 'Find a place', secondary: true }]);
   }
 
   // The 2026 Round One page now lives on Deal summaries as a round filter (one home for awards; paul "go remaining
