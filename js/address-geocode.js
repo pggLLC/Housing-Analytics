@@ -254,10 +254,12 @@
   // form, as Enter would (data-geo-suggest="fill" only fills it).
   if (global.document && global.document.addEventListener) {
     var doc = global.document, listTimer = null, seq = 0;
-    var CSS = '.geo-suggest{position:absolute;z-index:30;left:0;right:0;top:100%;margin:.25rem 0 0;padding:.25rem 0;list-style:none;' +
-      'background:var(--card,#fff);color:var(--ink,#1a1a1a);border:1px solid var(--line-strong,#999);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:22rem;overflow:auto}' +
+    // The lab's tokens (--ink, --paper, --line-strong) first, then the public site's (--text, --accent-dim, --border-strong),
+    // so the list follows light and dark on both.
+    var CSS = '.geo-suggest{position:absolute;z-index:1100;left:0;right:0;top:100%;margin:.25rem 0 0;padding:.25rem 0;list-style:none;' +
+      'background:var(--card,#fff);color:var(--ink,var(--text,#1a1a1a));border:1px solid var(--line-strong,var(--border-strong,var(--border,#999)));border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:22rem;overflow:auto}' +
       '.geo-suggest[hidden]{display:none}.geo-suggest li{margin:0}.geo-suggest button{display:block;width:100%;min-height:44px;padding:.4rem .75rem;font:inherit;font-size:15px;' +
-      'text-align:left;color:inherit;background:none;border:0;cursor:pointer}.geo-suggest button:hover,.geo-suggest button:focus-visible,.geo-suggest button[aria-selected=true]{background:var(--paper,#f2f2f2);outline:none}' +
+      'text-align:left;color:inherit;background:none;border:0;cursor:pointer}.geo-suggest button:hover,.geo-suggest button:focus-visible,.geo-suggest button[aria-selected=true]{background:var(--paper,var(--accent-dim,var(--bg2,#f2f2f2)));outline:none}' +
       '.geo-suggest small{display:block;opacity:.75;font-size:13px}.geo-suggest .geo-credit{padding:.3rem .75rem;font-size:12px;opacity:.75}.geo-suggest .geo-credit a{color:inherit}';
     var addStyle = function () {
       if (doc.getElementById('geo-suggest-style')) return;
