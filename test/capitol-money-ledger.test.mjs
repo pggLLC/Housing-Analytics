@@ -60,6 +60,7 @@ for (const s of B.sessions) {
     ok(b.url === 'https://leg.colorado.gov/bills/' + b.id.toLowerCase(), `${b.id} links to its bill page`);
     ok(b.status && b.last_action && /^\d{4}-\d{2}-\d{2}$/.test(b.last_action.date), `${b.id} has a status and a dated last action`);
     ok(typeof b.money === 'boolean', `${b.id} money flag is set`);
+    ok(typeof b.concerning === 'string' && b.concerning.startsWith('Concerning'), `${b.id} keeps its whole Concerning line`);
   }
 }
 const extra = read('data/policy/capitol-bills-extra.json');

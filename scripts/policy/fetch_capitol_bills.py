@@ -118,11 +118,10 @@ def parse_bill(bill_id, html):
     number = bill_id.upper()
     short = re.sub(r'\s*\|\s*Colorado General Assembly\s*$', '', og)
     short = short[len(number):].strip() if short.upper().startswith(number) else short
-    plain = text(html)
     concerning = None
-    cm = re.search(r'(Concerning [^.]{3,400}?\.)\s+Recent Bill', plain)
+    cm = re.search(r"<p class='bill-long-title[^']*'>(.*?)</p>", html, flags=re.S)
     if cm:
-        concerning = cm.group(1)
+        concerning = text(cm.group(1)) or None
     summary = None
     sm = re.search(r"<div class='bill-summary-content'>(.*?)</div>", html, flags=re.S)
     if sm:
