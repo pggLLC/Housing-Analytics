@@ -30,7 +30,11 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // The free pages that are not hub pages and keep their own body: each is in the new pages' header, menu and footer.
 // scripts/lib/member-short-pages.mjs puts its short pages in the same chrome when the public build writes them.
-export const PUBLIC_PAGES = ['member-sign-in.html', 'privacy-policy.html', 'terms-of-use.html', 'search.html', 'sitemap.html', 'research-brief.html', '404.html'];
+// select-jurisdiction.html and housing-needs-assessment.html (whose five parts scripts/hna/build_hna_views.py writes
+// from it) forward to the hubs, but stay as written while picking a place for another page (?next=) or for Colorado
+// as a whole, a region or a set of places; there they drew the old menu (site restructure Release 1, 4 Dec 2026).
+export const PUBLIC_PAGES = ['member-sign-in.html', 'privacy-policy.html', 'terms-of-use.html', 'search.html', 'sitemap.html', 'research-brief.html', '404.html',
+  'select-jurisdiction.html', 'housing-needs-assessment.html'];
 // 404.html is served at whatever address was asked for, so its own links and sheets start at the site's root.
 export const rootFor = (name) => (name === '404.html' ? '/' : '');
 const HUB_SHEETS = ['shell.css', 'visual-pass.css', 'templates.css', 'look.css'];
