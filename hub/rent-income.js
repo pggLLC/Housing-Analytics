@@ -67,7 +67,7 @@
     });
     var counties = Object.keys(geo).filter(function (g) { return g !== CO; });
     var big = counties.slice().sort(function (a, b) { return geo[b].hu - geo[a].hu; }).slice(0, BIG);
-    built = { geo: geo, counties: counties, big: big, h: h, cpi: h.meta.cpi_u_annual, date: String(h.meta.generated || '').slice(0, 10) };
+    built = { geo: geo, counties: counties, big: big, h: h, cpi: h.meta.cpi_u_annual, date: longDate(String(h.meta.generated || '').slice(0, 10)) };
     return built;
   }
   // Towns: loaded on first pick. Too small (under 250 households) gets a note and the county, not a line.
@@ -107,6 +107,12 @@
       rReal: inf ? b.r / (a.r * inf) - 1 : null, iReal: inf ? b.i / (a.i * inf) - 1 : null, ds: share(b) - share(a) };
   }
 
+  // The build date reads as words ("November 5, 2026"), not ISO (QA pass 3 Dec 2026).
+  function longDate(iso) {
+    var M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    return m ? M[Number(m[2]) - 1] + ' ' + Number(m[3]) + ', ' + m[1] : iso;
+  }
   function sourceLine(d) {
     return T.source('U.S. Census Bureau: 1980, 1990 and 2000 Census long form (USA Counties); 2000 Census SF3 for towns; American Community Survey 5-year medians 2005–09, 2010–14 and 2020–24 (B25064 rent, B19013 income), as gathered by COHO', REPO, d.date) +
       '<p class="note ri-note source-note">Long-form income is for the year before the census; we move it to the rent year with the BLS consumer price index (CPI-U), and “after inflation” uses the same index to 2024. ' +

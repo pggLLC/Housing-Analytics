@@ -41,7 +41,7 @@ function assertLinkExists(href) {
 // before or after the start cards.
 const search = pos('id="home-place"');
 const startCards = pos('class="hh-paths"');
-const jobRoutes = pos('class="home-doors"');
+const jobRoutes = pos('class="home-doors');
 const workflow = pos('class="hs-list"');
 
 assert(search < startCards, 'the place search must come before the start cards');
@@ -180,8 +180,10 @@ for (const oldPhrase of [
 // links to the for-sale study, and that the for-sale study is still a page
 // about for-sale housing. Repointing it at a renamed or repurposed target
 // fails here instead of silently recreating the bug.
-// On the rebuilt Home the ownership way in is any link that names for-sale or ownership work.
-const ownershipRoutes = homeLinks.filter((l) => /for-sale|ownership|homebuy/i.test(l.text) && /^#\//.test(l.raw));
+// On the rebuilt Home the ownership way in is any link that names for-sale or ownership work. The "Looking for a
+// home?" row (lab #451, 3 Dec 2026) names homebuying help for a household, not for-sale building, and opens Housing
+// help (#/assistance), so it is not an ownership route.
+const ownershipRoutes = homeLinks.filter((l) => /for-sale|ownership|homebuy/i.test(l.text) && /^#\//.test(l.raw) && !/^#\/assistance\b/.test(l.raw));
 assert(ownershipRoutes.length >= 1, 'homepage must offer an ownership route');
 for (const l of ownershipRoutes) {
   assert.equal(home.rebuilds(l.raw), 'for-sale-market-study.html',

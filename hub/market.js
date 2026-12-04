@@ -820,7 +820,7 @@
 
   Shell.views.market = market;
   Shell.views['for-sale'] = forSale;
-  global.LabMarket = { EXTRA: EXTRA, LINKS: LINKS, market: market, forSale: forSale, BANDS: BANDS, gather: gather, picker: picker, metric: metric, shortName: shortName, rentPart: rentPart, supplyPart: supplyPart, reachPart: reachPart, capturePart: capturePart, PEN_TIERS: PEN_TIERS, useHref: useHref, areaFor: areaFor, siteOf: siteOf,
+  global.LabMarket = { EXTRA: EXTRA, LINKS: LINKS, salesOf: salesOf, market: market, forSale: forSale, BANDS: BANDS, gather: gather, picker: picker, metric: metric, shortName: shortName, rentPart: rentPart, supplyPart: supplyPart, reachPart: reachPart, capturePart: capturePart, PEN_TIERS: PEN_TIERS, useHref: useHref, areaFor: areaFor, siteOf: siteOf,
     // pickSite(callback, { mode, radius }): the site picker (site/pick-site.js), for any page that wants a site.
     pickSite: function (cb, o) { return global.LabPickSite ? global.LabPickSite.open(cb, o) : cb(null); } };
 })(window);

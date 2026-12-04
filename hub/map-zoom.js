@@ -27,10 +27,16 @@
     return true;
   }
 
-  function enhance(svg) {
+  // opts.zoom === false: tooltips only (the Denver metro close-up, which has a fixed frame of its own). Its
+  // tooltip sits in the close-up's own box, under the statewide map, not in the statewide map's figure.
+  function enhance(svg, opts) {
     if (svg.__mapZoom) return;
     svg.__mapZoom = true;
-    var frame = svg.parentNode, fig = frame.closest('figure');
+    var zoomable = !(opts && opts.zoom === false);
+    var frame = svg.parentNode, layers = frame.closest('figure');
+    var fig = zoomable ? layers : frame.parentNode;
+    if (!layers) layers = fig;
+    if (!zoomable && global.getComputedStyle && global.getComputedStyle(fig).position === 'static') fig.style.position = 'relative';
     var base = svg.viewBox.baseVal, B = { x: base.x, y: base.y, w: base.width, h: base.height };
     var vb = { x: B.x, y: B.y, w: B.w, h: B.h };
     // A map may ask for a deeper zoom (data-zoom-max) and open already zoomed (data-zoom="x y w h").
@@ -50,12 +56,12 @@
       p.removeChild(t);
     });
     var dots = Array.prototype.slice.call(svg.querySelectorAll('circle[data-tip]'));
-    var sized = svg.getAttribute('data-map') === 'data' ? [] : Array.prototype.slice.call(svg.querySelectorAll('circle')).filter(function (c) {
+    var sized = !zoomable || svg.getAttribute('data-map') === 'data' ? [] : Array.prototype.slice.call(svg.querySelectorAll('circle')).filter(function (c) {
       return !c.closest('.mk-cities, [data-geo-size], [data-mk-anchor]') && isFinite(parseFloat(c.getAttribute('r')));
     }).map(function (c) { return [c, parseFloat(c.getAttribute('r'))]; });
     // Shaped marks (squares, triangles from the map kit) shrink with the circles about their own centres, so
     // marks sized by a value stay comparable across shapes at every zoom.
-    var shaped = svg.getAttribute('data-map') === 'data' ? [] : Array.prototype.slice.call(svg.querySelectorAll('path.mk-g')).filter(function (g) {
+    var shaped = !zoomable || svg.getAttribute('data-map') === 'data' ? [] : Array.prototype.slice.call(svg.querySelectorAll('path.mk-g')).filter(function (g) {
       return !g.closest('.mk-cities, [data-geo-size], [data-mk-anchor]') && typeof g.getBBox === 'function';
     }).map(function (g) {
       var b; try { b = g.getBBox(); } catch (_) { return null; }
@@ -67,22 +73,25 @@
       return a.length === 2 && a.every(isFinite) ? [g, a[0], a[1]] : null;
     }).filter(Boolean));
 
-    svg.classList.add('pm-zoomable');
     var tip = doc.createElement('div');
     tip.className = 'map-tip';
     tip.setAttribute('role', 'status');
     tip.hidden = true;
     fig.appendChild(tip);
-    var controls = doc.createElement('div');
-    controls.className = 'pm-zoom';
-    controls.innerHTML = '<button type="button" data-z="in" aria-label="Zoom in">+</button>' +
-      '<button type="button" data-z="out" aria-label="Zoom out">−</button>' +
-      '<button type="button" data-z="reset" aria-label="Reset: show the whole map">Reset</button>';
-    // Before the map, so the legend that follows the frame sits directly under the map (on a phone the
-    // buttons sit above it; on a wider screen they float in its top-right corner).
-    frame.insertBefore(controls, svg);
-    // The street map or satellite image under the map, its credit and a scale bar (site/map-base.js).
-    if (global.LabMapBase) global.LabMapBase.attach(svg, B);
+    var controls = null;
+    if (zoomable) {
+      svg.classList.add('pm-zoomable');
+      controls = doc.createElement('div');
+      controls.className = 'pm-zoom';
+      controls.innerHTML = '<button type="button" data-z="in" aria-label="Zoom in">+</button>' +
+        '<button type="button" data-z="out" aria-label="Zoom out">−</button>' +
+        '<button type="button" data-z="reset" aria-label="Reset: show the whole map">Reset</button>';
+      // Before the map, so the legend that follows the frame sits directly under the map (on a phone the
+      // buttons sit above it; on a wider screen they float in its top-right corner).
+      frame.insertBefore(controls, svg);
+      // The street map or satellite image under the map, its credit and a scale bar (site/map-base.js).
+      if (global.LabMapBase) global.LabMapBase.attach(svg, B);
+    }
 
     // ---- tooltip ----
     var current = null;
@@ -161,18 +170,18 @@
       var r = svg.getBoundingClientRect();
       zoomAt(k, r.left + r.width / 2, r.top + r.height / 2);
     }
-    controls.addEventListener('click', function (ev) {
+    if (zoomable) controls.addEventListener('click', function (ev) {
       var z = ev.target.getAttribute && ev.target.getAttribute('data-z');
       if (z === 'in') zoomCentre(2);
       else if (z === 'out') zoomCentre(0.5);
       else if (z === 'reset') { vb = { x: B.x, y: B.y, w: B.w, h: B.h }; apply(); }
     });
-    svg.addEventListener('wheel', function (ev) {
+    if (zoomable) svg.addEventListener('wheel', function (ev) {
       if (!ev.ctrlKey && !ev.metaKey) return;
       ev.preventDefault();
       zoomAt(Math.exp(-ev.deltaY * 0.01), ev.clientX, ev.clientY);
     }, { passive: false });
-    svg.addEventListener('dblclick', function (ev) { ev.preventDefault(); zoomAt(2, ev.clientX, ev.clientY); });
+    if (zoomable) svg.addEventListener('dblclick', function (ev) { ev.preventDefault(); zoomAt(2, ev.clientX, ev.clientY); });
 
     // ---- pointers: hover, tap, drag to pan, pinch ----
     var pts = {}, drag = null, pinch = null, moved = false, lastType = 'mouse';
@@ -181,6 +190,7 @@
       lastType = ev.pointerType;
       pts[ev.pointerId] = [ev.clientX, ev.clientY];
       moved = false;
+      if (!zoomable) return;
       if (count() === 2) {
         var a = Object.keys(pts).map(function (k) { return pts[k]; });
         pinch = { d: Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]), w: vb.w };
@@ -251,14 +261,19 @@
     svg.addEventListener('focusout', hide);
     doc.addEventListener('pointerdown', function (ev) { if (!svg.contains(ev.target)) { hide(); tapped = null; } });
     // A layer switched off takes its open tooltip with it.
-    fig.addEventListener('change', function () { if (current && !shown(current, svg)) hide(); });
-    apply();
+    layers.addEventListener('change', function () { if (current && !shown(current, svg)) hide(); });
+    if (zoomable) apply();
   }
 
   function scan(root) {
-    Array.prototype.forEach.call((root || doc).querySelectorAll(MAPS), enhance);
-    // The Denver metro close-up does not zoom, but gets the street map too (site/map-kit.js inset()).
-    if (global.LabMapBase) Array.prototype.forEach.call((root || doc).querySelectorAll('.mk-inset-frame > svg'), function (s) { global.LabMapBase.attach(s, null, { fixed: true }); });
+    Array.prototype.forEach.call((root || doc).querySelectorAll(MAPS), function (s) { enhance(s); });
+    // The Denver metro close-up does not zoom, but gets the street map too (site/map-kit.js inset()) and the
+    // same tooltips as the statewide map: without them its marks showed only the browser's late title on a
+    // mouse and nothing on a phone (paul, 3 Dec 2026: tooltips stopped on the Denver metro map).
+    Array.prototype.forEach.call((root || doc).querySelectorAll('.mk-inset-frame > svg'), function (s) {
+      if (global.LabMapBase) global.LabMapBase.attach(s, null, { fixed: true });
+      enhance(s, { zoom: false });
+    });
   }
   if (typeof MutationObserver !== 'undefined' && doc.body) {
     new MutationObserver(function () { scan(); }).observe(doc.body, { childList: true, subtree: true });
