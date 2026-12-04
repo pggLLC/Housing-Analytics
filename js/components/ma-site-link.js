@@ -18,14 +18,15 @@
  * Market check never sends ?auto=1 with a site.
  *
  * On the member site (*.workers.dev) only, an address with no site in it opens on the member's current site, the one
- * the member pages keep in this browser (kept() below), with no market area: the 4-mile pick runs as for an older link.
+ * the member pages keep in this browser (kept() below). It carries no market area, so the site is placed and nothing runs.
  *
  * Then it runs the market area analysis (paul, 17 Nov 2026: the site "should [transfer] and run the pma"). With tr=,
  * the tract picker takes Market check's own tracts in place of its 4-mile auto-pick, the rationale box says where
  * they came from, and Run Analysis is pressed, as a person would after drawing the area. The page's own steps still
- * apply: its once-a-month "screening tool, not a market study" notice asks to be accepted first. Without tr= (an
- * older link), the site is placed and Run Analysis is pressed on the auto-pick, where the page's own warning about
- * an unedited 4-mile ring asks first.
+ * apply: its once-a-month "screening tool, not a market study" notice asks to be accepted first. Without tr= (no
+ * market area picked, or the member's kept site), the site is placed and Run Analysis is left for the reader: pressing
+ * it on the unedited 4-mile ring only raised the page's blocking "Run anyway?" box the moment the page opened, before
+ * the reader had seen anything (signed-in check, 4 Dec 2026).
  */
 (function () {
   'use strict';
@@ -129,6 +130,8 @@
   // Once the tract picker has loaded round the placed site, put Market check's tracts in, say where they came from,
   // and press Run Analysis. Gives up quietly after 30 seconds (the reader can still press it).
   function run(s) {
+    // No market area: place the site only. The reader runs the analysis after looking at (or editing) the auto-pick.
+    if (!s.tracts.length) return;
     var tries = 0;
     // The area is a set of tracts, so the analysis runs in tract mode. A returning visitor's saved run can restore the
     // Hybrid or Commuting tab, where the picker never loads; press the page's own Tract tab, which starts the picker at
@@ -154,8 +157,7 @@
         }
         if (typeof picker.setRationale === 'function') picker.setRationale(text);
       }
-      // Nothing to run on: no market area came with the link and nothing near the site could be picked. Run Analysis
-      // is left for the reader, who can pick tracts on the map.
+      // Nothing to run on: none of the market area's tracts could be put in. Run Analysis is left for the reader.
       if (typeof picker.getCount === 'function' && picker.getCount() < 1) return;
       btn.click();
     })();
