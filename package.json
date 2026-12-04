@@ -678,7 +678,7 @@
     "test:calc-pdf-exports-drawn": "node test/calc-pdf-exports-drawn.test.js",
     "test:deal-calc-reopen-slow-area-data": "node test/deal-calc-reopen-slow-area-data.test.js",
     "test:hna-zero-population-wording": "node test/hna-zero-population-wording.test.js",
-    "test:export-panel-pdf": "node --test test/export-panel-pdf.test.mjs",
+    "test:export-panel-pdf": "node --test test/export-panel-pdf.test.mjs test/coho-brand-wait.test.mjs",
     "test:deal-calc-pre-county-reason": "node test/deal-calc-pre-county-reason.test.js",
     "check:displacement-baseline": "python3 scripts/hna/build_displacement_baseline.py --check",
     "test:capitol-money-ledger": "node test/capitol-money-ledger.test.mjs"
