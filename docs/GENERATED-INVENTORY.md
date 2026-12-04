@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T16:58:58.547Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T17:33:53.471Z. Do not edit by hand.
 
 ---
 
@@ -2079,7 +2079,7 @@
 
 ## Test Files
 
-850 test files found.
+851 test files found.
 
 | File | Size |
 |------|------|
@@ -2129,7 +2129,7 @@
 | `test/bridge-token-guidance.test.js` | 3.9 KB |
 | `test/buyer-assistance-programs.test.js` | 2.6 KB |
 | `test/caching.test.js` | 7.3 KB |
-| `test/calc-pdf-exports-drawn.test.js` | 22.0 KB |
+| `test/calc-pdf-exports-drawn.test.js` | 23.5 KB |
 | `test/canonical-geography-contract.test.js` | 6.9 KB |
 | `test/capitol-money-ledger.test.mjs` | 6.0 KB |
 | `test/capture-relocation.test.mjs` | 7.1 KB |
@@ -2158,6 +2158,7 @@
 | `test/co-developer-funding-guide.test.js` | 12.3 KB |
 | `test/co-historical-allocations.test.js` | 12.9 KB |
 | `test/co-lihtc-map.test.js` | 8.8 KB |
+| `test/coho-brand-wait.test.mjs` | 2.5 KB |
 | `test/coho-reminders.test.mjs` | 15.7 KB |
 | `test/colorado-elections.test.mjs` | 40.2 KB |
 | `test/colorado-equity-pricing-factors.test.js` | 7.5 KB |
@@ -2300,7 +2301,7 @@
 | `test/every-gated-artifact-is-rebuildable.test.mjs` | 5.3 KB |
 | `test/every-guard-runs-or-says-why.test.mjs` | 8.5 KB |
 | `test/explanatory-diagrams.test.js` | 31.2 KB |
-| `test/export-panel-pdf.test.mjs` | 3.1 KB |
+| `test/export-panel-pdf.test.mjs` | 4.4 KB |
 | `test/f116-r1-matching.test.js` | 7.2 KB |
 | `test/fee-reductions-surfaces.test.js` | 11.0 KB |
 | `test/fetch-chfa-lihtc-fips.js` | 10.3 KB |
@@ -2756,7 +2757,7 @@
 | `test/subject-project-linked-place.test.js` | 4.0 KB |
 | `test/sunday-digest.test.mjs` | 3.3 KB |
 | `test/table-export-rendered.test.js` | 16.2 KB |
-| `test/table-export.test.js` | 25.3 KB |
+| `test/table-export.test.js` | 27.0 KB |
 | `test/table-header-tips.test.js` | 9.2 KB |
 | `test/table-sort.test.js` | 19.8 KB |
 | `test/tariffs-brief.test.mjs` | 19.9 KB |
