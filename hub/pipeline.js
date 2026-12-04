@@ -70,13 +70,24 @@
     return h;
   }
 
+  // The eight stages as one line of stations, each linking to its stage. Stage 6 is where the content file says the
+  // rental and ownership tracks diverge, so its station says so. Confidence is the stage's own rating.
+  function line(c) {
+    if (!T.flow) return '';
+    return T.flow({ id: 'pl-line', title: 'Eight checks, in order, from a short list of places to one named next step',
+      source: 'Stages and confidence ratings: COHO\u2019s public pipeline method, reviewed ' + esc(c._meta.last_reviewed) + ' (<a href="' + esc(LIVE + 'pipeline.html') + '">the full page</a>).', steps: c.steps.map(function (st) {
+      return { title: st.title, href: '#/pipeline', jump: 'pl-' + st.n,
+        text: (st.n === 6 ? 'Rental and ownership tracks part here. ' : '') + 'Confidence: ' + (CONF[st.confidence] || st.confidence) + '.' };
+    }) });
+  }
+
   function view() {
     var s = UI.load({ c: 'data/pipeline/content.json' });
     var crumbs = T.trail('deal', 'How it gets built');
     if (!s.data) return T.head({ kind: 'guide', crumbs: crumbs, title: 'How it gets built' }) + (s.error ? '<p class="callout">' + esc(s.error) + '</p>' : '<p role="status" class="note">Loading…</p>');
     var c = s.data.c, hero = c.hero, stat = hero.stat_strip[0];
     var steps = c.steps.map(function (st) {
-      return '<li class="pl-step" id="pl-' + st.n + '" tabindex="-1"><details' + (st.n === 1 ? ' open' : '') + '><summary><span class="pl-n" aria-hidden="true">' + st.n + '</span><span class="pl-title">' + esc(st.title) + '</span><span class="pl-sum">' + esc(st.summary) + '</span></summary>' +
+      return '<li class="pl-step" id="pl-' + st.n + '" tabindex="-1" data-jump-open><details' + (st.n === 1 ? ' open' : '') + '><summary><span class="pl-n" aria-hidden="true">' + st.n + '</span><span class="pl-title">' + esc(st.title) + '</span><span class="pl-sum">' + esc(st.summary) + '</span></summary>' +
         '<div class="pl-body">' +
         '<p>' + esc(st.what_this_means) + '</p>' + extras(st, hero.stat_strip[2]) +
         '<h4>Why it matters</h4><p>' + esc(st.why_it_matters) + '</p>' + later(st) +
@@ -99,16 +110,23 @@
       meta: '<span class="scope-tag">Public method only</span> Reviewed ' + esc(c._meta.last_reviewed) + '. No specific sites, owners or deal status.',
       facts: [{ value: stat.value, label: stat.label + ', 2023', source: stat.source }]
     }) +
+      // The eight stages drawn as one line first (visual redesign, 4 Dec 2026); each station opens its stage below.
+      // The words under the picture are the content file's own, folded where they are long; nothing is dropped.
+      line(c) +
+      '<details class="kit-fold"><summary>How to read this page, and the shortfall figure</summary>' +
       (stat.sub ? '<p class="note">' + esc(stat.sub) + ' Source: ' + esc(stat.source) + '</p>' : '') +
-      '<p>' + esc(c.intro.why_this_matters) + '</p>' + list(c.intro.how_to_read) +
+      '<p>' + esc(c.intro.why_this_matters) + '</p>' + list(c.intro.how_to_read) + '</details>' +
       '<h2>The eight stages</h2><p class="note">' + (hero.stat_strip[1] && hero.stat_strip[1].sub ? esc(hero.stat_strip[1].sub) + ' ' : '') + 'Open a stage for its sources, confidence and limits.</p>' +
       '<ol class="pl-steps">' + steps + '</ol>' +
-      '<h2>' + esc(ami.title) + '</h2><p>' + esc(ami.preface) + '</p>' + amiTable +
+      '<h2>' + esc(ami.title) + '</h2><p>' + esc(ami.preface) + '</p>' +
+      '<details class="kit-fold"><summary>Show the table, ' + ami.rows.length + ' counties</summary>' + amiTable + '</details>' +
       '<p class="note">' + esc(ami.footnote) + '</p>' + T.source('HUD income limits', ami.source_url, ami.vintage) +
       '<h2>' + esc(c.verification_questions.title) + '</h2><p>' + esc(c.verification_questions.preface) + '</p>' +
-      '<ol>' + c.verification_questions.questions.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+      '<details class="kit-fold"><summary>The ' + c.verification_questions.questions.length + ' questions</summary>' +
+      '<ol>' + c.verification_questions.questions.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></details>' +
       '<h2>' + esc(pp.title) + '</h2><p>' + esc(pp.body) + '</p>' +
-      '<div class="chart-pair"><div><h3>Public here</h3>' + list(pp.what_is_public) + '</div><div><h3>Kept private</h3>' + list(pp.what_stays_private) + '</div></div>' +
+      '<details class="kit-fold"><summary>What is public here and what is kept private</summary>' +
+      '<div class="chart-pair"><div><h3>Public here</h3>' + list(pp.what_is_public) + '</div><div><h3>Kept private</h3>' + list(pp.what_stays_private) + '</div></div></details>' +
       '<p class="callout">' + esc(pp.boundary_rule) + '</p>' +
       '<h2>' + esc(c.closing.title) + '</h2><p>' + esc(c.closing.body) + '</p>' +
       '<ul>' + c.closing.links.map(function (l) { return '<li><a href="' + esc(link(l.href)) + '">' + esc(l.label) + '</a></li>'; }).join('') + '</ul>' +

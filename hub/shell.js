@@ -184,7 +184,7 @@
     projects: function () {
       var mine = LabProjects.list();
       var legacy = LabProjects.legacyPreview();
-      return hubHead('projects') +
+      return hubHead('projects') + rentOwn() +
         '<div class="callout">Exploring never starts a project. Results go into a project only when you choose \u201cSave to a project\u201d.</div>' +
         '<h2>Your projects</h2>' + (LabProjects.persistent() ? '<p class="note">Saved in this browser only. Nothing is sent anywhere.</p>' : NOT_STORED) +
         (mine.length ? '<ul class="route-list">' + mine.map(function (p) {
@@ -380,6 +380,32 @@
 
   // Which of the five menus each hub sits under, for its breadcrumbs.
   var HUB_MENU = { places: 'places', opportunities: 'deal', projects: 'deal', guides: 'policy', data: 'data' };
+  // Rent or own (paul, 4 Dec 2026, proposal "Rent or own paths"): one choice, kept in this browser under the key the step
+  // bar already reads (site/step-bar.js PRODUCT_KEY, the live site's js/components/workflow-progress.js), so the steps
+  // open the for-sale tools for homes for sale. Before this only the old New project page could set it. An open
+  // project's own choice still wins there (step-bar.js product()).
+  var RENT_OWN = [
+    ['lihtc-rental', 'Rental homes', 'Tax credit rentals for households earning up to 80% of the area’s middle income.', [['#/market', 'Rental market check'], ['#/deal-calculator', 'Deal Calculator']]],
+    ['middle-income-rental', 'Middle-income rental', 'Rentals for households earning 80% to 120% of the area’s middle income.', [['#/middle-income', 'Middle-income rental'], ['#/market', 'Rental market check']]],
+    ['for-sale', 'Homes for sale', 'Deed-restricted, land trust or shared-equity homes.', [['#/for-sale', 'Buyer market check'], ['#/sale-deal', 'For-sale deal calculator']]],
+    ['mixed', 'Some of each', 'Rental steps first, with the for-sale tools listed under the step bar.', [['#/market', 'Rental market check'], ['#/for-sale', 'Buyer market check']]]];
+  var RENT_OWN_KEY = 'coho:guided-product';
+  function rentOwnNow() {
+    var S = global.LabStep, p = S && S.product ? S.product() : null;
+    return RENT_OWN.some(function (r) { return r[0] === p; }) ? p : null;
+  }
+  function rentOwn() {
+    var now = rentOwnNow();
+    var pick = RENT_OWN.filter(function (r) { return r[0] === now; })[0];
+    return '<fieldset class="rent-own" id="rent-own" data-no-source="definition"><legend>What are you building?</legend><div class="rent-own-opts">' +
+      RENT_OWN.map(function (r) {
+        return '<label class="rent-own-opt"><input type="radio" name="rent-own" value="' + esc(r[0]) + '"' + (r[0] === now ? ' checked' : '') + '>' +
+          '<span><strong>' + esc(r[1]) + '</strong><span class="note">' + esc(r[2]) + '</span></span></label>';
+      }).join('') + '</div>' +
+      '<p class="note" aria-live="polite">' + (pick ? 'Start with ' + pick[3].map(function (l) { return '<a href="' + esc(PORT_HREF(l[0])) + '">' + esc(l[1]) + '</a>'; }).join(' or ') + '. The step bar follows this choice.'
+        : 'Pick one and the step bar opens the tools that fit: rental tools for rentals, buyer and for-sale tools for homes for sale. Kept in this browser only.') + '</p></fieldset>';
+  }
+  function PORT_HREF(route) { var P = global.LAB_PORT; return P && P.href ? (P.href(route) || route) : route; }
   function hubHead(key) {
     var T = global.LabTpl;
     if (!T) return '<a class="back-link" href="#/">← Home</a><h1>' + esc(HUBS[key].title) + '</h1><p class="lede">' + esc(HUBS[key].lede) + '</p>';
@@ -519,6 +545,15 @@
     }
     history.replaceState(null, '', next);
     render();
+  });
+  main.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (!t || t.name !== 'rent-own') return;
+    try { global.localStorage.setItem(RENT_OWN_KEY, t.value); } catch (e) { /* storage off: the choice lasts this page only */ }
+    render();
+    if (global.LabStep && global.LabStep.refresh) global.LabStep.refresh();
+    var back = document.querySelector('input[name="rent-own"][value="' + t.value + '"]');
+    if (back) back.focus();
   });
   main.addEventListener('submit', function (ev) {
     ev.preventDefault();

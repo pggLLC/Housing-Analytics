@@ -36,9 +36,9 @@
     { id: 'deal', title: 'Money and deals', question: 'Where can homes be built, does the deal pencil, and where did the money go?', summary: 'From a site to a tested deal, and what has already been funded.', hub: '#/projects', views: ['opportunities', 'opportunity', 'finder', 'money', 'projects', 'project', 'homes', 'handoff', 'convert', 'financials', 'open-deal', 'open-calc', 'deal-calculator', 'sale-deal', 'use', 'deals', 'equity-pricing', 'pipeline', 'market', 'for-sale', 'recommendation', 'ic-summary', 'design'], groups: [
       { title: 'Tools', about: 'Test a deal: market check, Deal Calculator, ownership and summaries.', items: [
         { step: 5, label: 'Deal Calculator', lab: '#/deal-calculator', desc: 'Sources and uses, credits, debt and the gap.' },
-        { label: 'Market check', lab: '#/market', desc: 'Renters, rents, supply and a capture rate for any place. Free.' },
+        { label: 'Rental market check', lab: '#/market', desc: 'Renters, rents, supply and a capture rate for any place. Free.' },
         { step: 3, label: 'Market Analysis', path: 'deal-market-analysis.html', desc: 'The full study for one site: market area, demand, rents and capture. A member tool: members sign in to use it.' },
-        { label: 'For-sale and ownership', lab: '#/for-sale', desc: 'What each income can pay for a home, and resale formulas. Free.' },
+        { label: 'Buyer market check', lab: '#/for-sale', desc: 'What each income can pay for a home, and resale formulas. Free.' },
         { step: 6, label: 'Recommendation', lab: '#/recommendation', desc: 'What the public data says a place needs, and how sure. Free.' },
         { label: 'Deal summaries', lab: '#/deals', desc: 'One sourced summary per Colorado tax credit award.' },
         { label: 'Investor summary', lab: '#/ic-summary', desc: 'One place on one page, for lenders and investors.' },

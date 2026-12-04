@@ -2012,6 +2012,26 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 .fs-help { margin: 0.25rem 0 0.75rem; padding-left: 1.2rem; }
 .fs-help li { margin: 0.3rem 0; }
 
+/* Rent or own on Build a deal (4 Dec 2026): four choices, two across on a phone. */
+.rent-own { border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem 1rem; margin: 0 0 1.25rem; background: var(--card); }
+.rent-own legend { font-weight: 700; padding: 0 .35rem; }
+.rent-own-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin: .25rem 0 .5rem; }
+.rent-own-opt { display: flex; gap: .5rem; align-items: flex-start; border: 1px solid var(--line); border-radius: 6px; padding: .6rem .7rem; min-height: 44px; cursor: pointer; }
+.rent-own-opt input { width: 18px; height: 18px; margin-top: 2px; flex: none; }
+.rent-own-opt:has(input:checked) { border-color: var(--pine); box-shadow: inset 3px 0 0 var(--pine); }
+.rent-own-opt input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.rent-own-opt .note { display: block; margin: .1rem 0 0; }
+@media (max-width: 760px) { .rent-own-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 400px) { .rent-own-opts { grid-template-columns: minmax(0, 1fr); } }
+/* Proposition 123 money ledger on Legislation (paul 4 Dec 2026): a thin bar under each amount, scaled
+   to the largest year's revenue. In is blue, moved out is rust; the figure itself is always the text. */
+.ledger-table td .ledger-bar { display: block; height: 6px; margin-top: 4px; margin-left: auto; border-radius: 3px; }
+.ledger-table td .ledger-bar.is-in { background: var(--c-blue); }
+.ledger-table td .ledger-bar.is-out { background: var(--rust); }
+.ledger-table { font-size: 15px; }
+.ledger-table th, .ledger-table td { padding-left: .35rem; padding-right: .35rem; }
+.ledger-table td .note, .ledger-table th .note { font-size: 13px; font-weight: 400; }
+
 /* Picture kit (visual redesign, 4 Dec 2026). Flow: numbered stations on a rail, a row on wide screens and a column
    on phones, so a sequence reads as a picture. Dots: a drawn count. Choices: big icon forks. Colours from palette.css. */
 .kit-flow { margin: 1rem 0 1.25rem; padding: 1rem 1.1rem .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
@@ -2051,3 +2071,11 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 .help-call-n { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
 .help-call .help-call-ic { width: 3rem; height: 3rem; padding: .6rem; border-radius: 50%; background: var(--slate); color: var(--on-fill); }
 .help-more > summary { font-size: .93rem; }
+.kit-flow-b > b a { color: inherit; }
+.money-years > summary { font-weight: 600; }
+.agency-card .kit-fold { margin: .25rem 0 0; }
+.agency-card .kit-fold > summary { min-height: 32px; font-size: .9rem; }
+.kit-fold > summary { list-style: none; gap: .45rem; }
+.kit-fold > summary::-webkit-details-marker { display: none; }
+.kit-fold > summary::before { content: ""; flex: none; width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 150ms ease; margin-right: .15rem; }
+.kit-fold[open] > summary::before { transform: rotate(45deg); }

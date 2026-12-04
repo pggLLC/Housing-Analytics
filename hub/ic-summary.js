@@ -475,7 +475,7 @@
         '<p><a href="#/places/incentives/' + esc(g) + '">Local housing incentives on record →</a></p>' : '<p class="note">No local housing records on file for ' + esc(name) + '.</p>') +
       second() +
       T.source('COHO Investor summary (IC summary)', SRC + '?geoid=' + g) +
-      T.next('Next', [{ href: '#/deal-calculator', label: 'Run the deal →' }, { href: '#/market?g=' + g, label: 'Market check', secondary: true }, { href: '#/report?g=' + g, label: 'Free report', secondary: true }]);
+      T.next('Next', [{ href: '#/deal-calculator', label: 'Run the deal →' }, { href: '#/market?g=' + g, label: 'Rental market check', secondary: true }, { href: '#/report?g=' + g, label: 'Free report', secondary: true }]);
   }
   document.addEventListener('change', function (ev) {
     var el = ev.target;
