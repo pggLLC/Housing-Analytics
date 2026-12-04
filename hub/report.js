@@ -111,7 +111,7 @@
       kind: 'tool', crumbs: T.trail('places', TITLE, [{ label: 'Pick a place', href: '#/report' }]), title: 'Free report: ' + s.entry.label,
       answer: 'A preliminary housing needs and market summary you can print or save as a PDF. Five short sections, every figure sourced.',
       aside: '<div class="actions report-actions"><button type="button" class="button-link" data-print>Download PDF</button>' +
-        '<a class="button-link secondary" href="#/place/' + esc(g) + '">Full needs assessment</a><a class="button-link secondary" href="#/market?g=' + esc(g) + '">Market check</a></div>' +
+        '<a class="button-link secondary" href="#/place/' + esc(g) + '">Full needs assessment</a><a class="button-link secondary" href="#/market?g=' + esc(g) + '">Rental market check</a></div>' +
         '<p class="note">Download opens your browser’s print window; choose “Save as PDF”.</p>'
     }) +
       '<article class="report" aria-label="Preliminary summary for ' + esc(s.entry.label) + '">' +

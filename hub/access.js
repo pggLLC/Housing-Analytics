@@ -184,7 +184,7 @@
       '<section class="ma-panel rq-offer" aria-labelledby="rq-offer-h"><div class="ma-head"><p class="ma-kicker">What members get</p>' +
       '<h2 id="rq-offer-h">The site-level work behind an application</h2></div>' + tiles() +
       '<ul class="rq-terms"><li><b>Pricing:</b> quoted per team after we read your request. Seats and project work are priced separately.</li>' +
-      '<li><b>Free stays free:</b> every town and county page, the Deal Calculator and the market check need no sign-in.</li>' +
+      '<li><b>Free stays free:</b> every town and county page, the Deal Calculator and the rental and buyer market checks need no sign-in.</li>' +
       '<li><b>Conflicts:</b> we check every request for conflicts of interest before we reply.</li></ul></section>' +
       '<h2 class="rq-form-h">Your request</h2>' +
       '<div class="rq-wrap">' + form(p) + '<div class="rq-out"></div></div>';

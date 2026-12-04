@@ -194,6 +194,8 @@
     // A guide part folded behind "Read more" opens when the contents list jumps to it.
     Array.prototype.forEach.call(el.querySelectorAll('details.g-more'), function (d) { d.open = true; });
     if (el.tagName === 'DETAILS') el.open = true;
+    // A target marked data-jump-open opens its own fold too (the eight stages, from their line of stations).
+    if (el.hasAttribute('data-jump-open')) { var own = el.querySelector('details'); if (own) own.open = true; }
     openAround(el);
     var clipped = el.closest('.list-clipped');
     if (clipped) unclipList(clipped);
@@ -692,14 +694,14 @@
   // ---- Picture kit (visual redesign, paul 4 Dec 2026: "more graphic flow charts", "go with your picks") ----------
   // Shared parts that draw what a page already says in a "first, then, finally" paragraph or a list of look-alike links.
   // Display only: each takes the page's own words, figures and sources, so a drawing never states a new fact.
-  // flow: stations on a line (a column on phones). steps: [{ title, text, html, src: [label, href] }]; html is trusted
+  // flow: stations on a line (a column on phones). steps: [{ title, text, html, src: [label, href], href, jump }]; html is trusted
   // markup the caller builds (a dot count, a link). The figure keeps every source under it, small and linked.
   function flow(o) {
     var steps = o.steps || [];
     return '<figure class="kit-flow"' + (o.id ? ' id="' + esc(o.id) + '"' : '') + ' aria-labelledby="' + esc(o.id || 'kf') + '-t">' +
       '<p class="kit-flow-t" id="' + esc(o.id || 'kf') + '-t">' + esc(o.title) + '</p><ol class="kit-flow-steps" style="--n:' + steps.length + '">' +
       steps.map(function (s, i) {
-        return '<li><span class="kit-flow-n" aria-hidden="true">' + (i + 1) + '</span><div class="kit-flow-b"><b>' + esc(s.title) + '</b>' +
+        return '<li><span class="kit-flow-n" aria-hidden="true">' + (i + 1) + '</span><div class="kit-flow-b"><b>' + (s.href ? '<a href="' + esc(s.href) + '"' + (s.jump ? ' data-jump="' + esc(s.jump) + '"' : '') + '>' + esc(s.title) + '</a>' : esc(s.title)) + '</b>' +
           (s.text ? '<span>' + esc(s.text) + '</span>' : '') + (s.html || '') +
           (s.src ? '<a class="kit-flow-src" href="' + esc(s.src[1]) + '" target="_blank" rel="noopener">' + esc(s.src[0]) + '</a>' : '') + '</div></li>';
       }).join('') + '</ol>' + (o.source ? '<figcaption class="metric-source">' + o.source + '</figcaption>' : '') + '</figure>';
