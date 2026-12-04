@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T04:35:07.837065Z",
+  "generated": "2026-12-04T04:40:29.429631Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -104,7 +104,7 @@
     "data/alerts/alerts_archive.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 3577545
+      "bytes": 3660589
     },
     "data/alerts/outlet-decisions.json": {
       "featureCount": 0,
@@ -119,7 +119,7 @@
     "data/alerts/outlet-review.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 27640
+      "bytes": 27658
     },
     "data/alerts/owner-news.json": {
       "featureCount": 0,
@@ -9694,7 +9694,7 @@
     "data/policy/housing-events.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 156333
+      "bytes": 155519
     },
     "data/policy/housing-policy-scorecard.json": {
       "featureCount": 0,
@@ -9899,7 +9899,7 @@
     "data/policy_briefs.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 973004
+      "bytes": 974668
     },
     "data/policy_briefs_curated.json": {
       "featureCount": 0,
