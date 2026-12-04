@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-03T23:50:00.249Z",
+    "generated_at": "2026-12-04T01:17:32.102Z",
     "root": "data/",
-    "file_count": 2016,
-    "total_size_bytes": 248504189,
+    "file_count": 2017,
+    "total_size_bytes": 248555551,
     "kinds": {
-      "json": 1967,
+      "json": 1968,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-03T23:49:56.589Z",
+      "mtime": "2026-12-04T01:17:28.230Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -37441,6 +37441,21 @@
       "primary_array_first_keys": null
     },
     {
+      "path": "market/acs_tract_rental_vacancy_moe_co.json",
+      "kind": "json",
+      "size_bytes": 51360,
+      "mtime": "2026-12-04T01:15:23.091Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "tracts"
+      ],
+      "key_count": 2,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
+    },
+    {
       "path": "market/acs_tract_renter_household_size_co.json",
       "kind": "json",
       "size_bytes": 49396,
@@ -39517,8 +39532,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16272,
-      "mtime": "2026-12-03T23:49:58.305Z",
+      "size_bytes": 16274,
+      "mtime": "2026-12-04T01:17:30.175Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39542,7 +39557,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-03T23:49:57.910Z",
+      "mtime": "2026-12-04T01:17:29.737Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",

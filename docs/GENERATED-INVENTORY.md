@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-03T23:49:26.189Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T01:16:51.362Z. Do not edit by hand.
 
 ---
 
@@ -97,7 +97,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1968 JSON files found.
+1969 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -1827,6 +1827,7 @@
 | `data/market/acs_renter_household_size_co.json` | 158.8 KB | ✅ | — |
 | `data/market/acs_tract_metrics_co.json` | 1.33 MB | ✅ | — |
 | `data/market/acs_tract_movers_co.json` | 50.9 KB | ✅ | — |
+| `data/market/acs_tract_rental_vacancy_moe_co.json` | 50.2 KB | ✅ | — |
 | `data/market/acs_tract_renter_household_size_co.json` | 48.2 KB | ✅ | — |
 | `data/market/acs_tract_year_built_co.json` | 96.9 KB | ✅ | — |
 | `data/market/affordable_vacancy_reports_co.json` | 4.0 KB | ✅ | — |
@@ -2074,7 +2075,7 @@
 
 ## Test Files
 
-842 test files found.
+843 test files found.
 
 | File | Size |
 |------|------|
@@ -2871,6 +2872,7 @@
 | `tests/test_fetch_flood_zones.py` | 4.2 KB |
 | `tests/test_fetch_hud_assisted_occupancy.py` | 6.0 KB |
 | `tests/test_fetch_regrid_pipeline_parcels.py` | 7.3 KB |
+| `tests/test_fetch_tract_rental_vacancy_moe.py` | 4.1 KB |
 | `tests/test_fmr_extractor.py` | 3.4 KB |
 | `tests/test_fmr_parsing.py` | 8.9 KB |
 | `tests/test_funding_awards_parser.py` | 9.4 KB |
