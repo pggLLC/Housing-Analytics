@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T17:33:53.471Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T18:11:04.171Z. Do not edit by hand.
 
 ---
 
@@ -82,7 +82,7 @@
 | `privacy-policy.html` | Privacy Policy | COHO Analytics | 12.7 KB |
 | `recommendation.html` | Recommendation | COHO Analytics | 15.2 KB |
 | `regional.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
-| `research-brief.html` | Research Brief | COHO Analytics | 32.8 KB |
+| `research-brief.html` | Research Brief | COHO Analytics | 34.2 KB |
 | `resident-services.html` | Services in Affordable Housing | COHO Analytics | 27.9 KB |
 | `search.html` | Search · COHO Analytics | 7.7 KB |
 | `select-jurisdiction.html` | Select Jurisdiction | COHO Analytics | 20.7 KB |
@@ -2079,7 +2079,7 @@
 
 ## Test Files
 
-851 test files found.
+852 test files found.
 
 | File | Size |
 |------|------|
@@ -2579,6 +2579,7 @@
 | `test/ownership-resale.test.js` | 20.3 KB |
 | `test/package-4-user-visible.test.js` | 7.8 KB |
 | `test/page-dates.test.mjs` | 11.0 KB |
+| `test/page-pdf.test.mjs` | 5.7 KB |
 | `test/pages-availability-check.js` | 19.5 KB |
 | `test/pages-deploy-watchdog.test.js` | 10.7 KB |
 | `test/paper-figures-fresh.test.js` | 21.0 KB |
@@ -2707,7 +2708,7 @@
 | `test/report-text-cleanup.test.js` | 3.1 KB |
 | `test/required-fetch-preserves-data.test.js` | 5.3 KB |
 | `test/resale-waterfall.test.js` | 11.9 KB |
-| `test/research-brief.test.mjs` | 20.1 KB |
+| `test/research-brief.test.mjs` | 20.7 KB |
 | `test/research-catalog.test.mjs` | 8.9 KB |
 | `test/research-journal.test.mjs` | 9.7 KB |
 | `test/resident-services.test.mjs` | 12.1 KB |
