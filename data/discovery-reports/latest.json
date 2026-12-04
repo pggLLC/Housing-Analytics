@@ -1,14 +1,14 @@
 {
-  "scanTimestamp": "2026-12-03T08:57:47.609Z",
-  "totalScanned": 2019,
-  "newSourceCount": 1987,
+  "scanTimestamp": "2026-12-04T15:53:37.605Z",
+  "totalScanned": 2026,
+  "newSourceCount": 1994,
   "existingCount": 31,
   "staleCount": 0,
   "agingCount": 2,
   "newSources": [
     {
       "path": "data/_manifest.json",
-      "sizeBytes": 1018062,
+      "sizeBytes": 1021577,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -128,7 +128,7 @@
     },
     {
       "path": "data/alerts/alerts_archive.json",
-      "sizeBytes": 3577545,
+      "sizeBytes": 3660589,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -146,7 +146,7 @@
     },
     {
       "path": "data/alerts/outlet-review.json",
-      "sizeBytes": 27640,
+      "sizeBytes": 27658,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -182,7 +182,7 @@
     },
     {
       "path": "data/audit/funding-watch.json",
-      "sizeBytes": 721732,
+      "sizeBytes": 724877,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -1304,7 +1304,7 @@
     },
     {
       "path": "data/discovery-reports/latest.json",
-      "sizeBytes": 307882,
+      "sizeBytes": 308497,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -1394,7 +1394,7 @@
     },
     {
       "path": "data/hna/chas_affordable_available.json",
-      "sizeBytes": 1141034,
+      "sizeBytes": 1272202,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -1826,7 +1826,7 @@
     },
     {
       "path": "data/hna/estimate-2026.json",
-      "sizeBytes": 1390077,
+      "sizeBytes": 1390054,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -2006,7 +2006,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/08021.json",
-      "sizeBytes": 45029,
+      "sizeBytes": 45034,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -2126,7 +2126,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0803950.json",
-      "sizeBytes": 47308,
+      "sizeBytes": 47313,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -2312,7 +2312,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0807190.json",
-      "sizeBytes": 46447,
+      "sizeBytes": 46452,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -2414,7 +2414,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0808345.json",
-      "sizeBytes": 46226,
+      "sizeBytes": 46225,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -2462,13 +2462,13 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0808950.json",
-      "sizeBytes": 45352,
+      "sizeBytes": 45348,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/08091.json",
-      "sizeBytes": 44734,
+      "sizeBytes": 44730,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -2558,7 +2558,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0810985.json",
-      "sizeBytes": 45283,
+      "sizeBytes": 45288,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -2726,13 +2726,13 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0813590.json",
-      "sizeBytes": 45193,
+      "sizeBytes": 45198,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0813845.json",
-      "sizeBytes": 47017,
+      "sizeBytes": 47016,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -2750,13 +2750,13 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0814765.json",
-      "sizeBytes": 46439,
+      "sizeBytes": 46438,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0815165.json",
-      "sizeBytes": 45163,
+      "sizeBytes": 45168,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -2774,7 +2774,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0815440.json",
-      "sizeBytes": 45385,
+      "sizeBytes": 45390,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -2930,7 +2930,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0819630.json",
-      "sizeBytes": 46237,
+      "sizeBytes": 46242,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -2966,7 +2966,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0820495.json",
-      "sizeBytes": 45847,
+      "sizeBytes": 45852,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -2984,7 +2984,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0821155.json",
-      "sizeBytes": 45483,
+      "sizeBytes": 45488,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -3014,7 +3014,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0822145.json",
-      "sizeBytes": 46203,
+      "sizeBytes": 46202,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -3026,7 +3026,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0822575.json",
-      "sizeBytes": 45389,
+      "sizeBytes": 45394,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -3062,7 +3062,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0823520.json",
-      "sizeBytes": 44903,
+      "sizeBytes": 44908,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -3092,7 +3092,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0824235.json",
-      "sizeBytes": 45056,
+      "sizeBytes": 45061,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -3332,7 +3332,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0829955.json",
-      "sizeBytes": 46595,
+      "sizeBytes": 46594,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -3380,7 +3380,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0831550.json",
-      "sizeBytes": 46477,
+      "sizeBytes": 46473,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -3416,7 +3416,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0832650.json",
-      "sizeBytes": 46514,
+      "sizeBytes": 46513,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -3542,13 +3542,13 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0837380.json",
-      "sizeBytes": 46820,
+      "sizeBytes": 46825,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0837545.json",
-      "sizeBytes": 46535,
+      "sizeBytes": 46540,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -3566,7 +3566,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0837820.json",
-      "sizeBytes": 46665,
+      "sizeBytes": 46670,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -3590,7 +3590,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0838480.json",
-      "sizeBytes": 45357,
+      "sizeBytes": 45362,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -3626,7 +3626,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0839195.json",
-      "sizeBytes": 46421,
+      "sizeBytes": 46426,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -3650,7 +3650,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0839855.json",
-      "sizeBytes": 46705,
+      "sizeBytes": 46710,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -3704,7 +3704,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0841010.json",
-      "sizeBytes": 46072,
+      "sizeBytes": 46077,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -3734,7 +3734,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0842055.json",
-      "sizeBytes": 46878,
+      "sizeBytes": 46877,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -3938,7 +3938,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0848060.json",
-      "sizeBytes": 46815,
+      "sizeBytes": 46819,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -4046,7 +4046,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0851635.json",
-      "sizeBytes": 46653,
+      "sizeBytes": 46658,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -4106,7 +4106,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0852820.json",
-      "sizeBytes": 45333,
+      "sizeBytes": 45332,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -4340,7 +4340,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0858592.json",
-      "sizeBytes": 45465,
+      "sizeBytes": 45464,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -4364,7 +4364,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0859005.json",
-      "sizeBytes": 46554,
+      "sizeBytes": 46553,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -4382,7 +4382,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0859830.json",
-      "sizeBytes": 46843,
+      "sizeBytes": 46839,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -4394,7 +4394,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0860160.json",
-      "sizeBytes": 46829,
+      "sizeBytes": 46834,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -4430,7 +4430,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0862220.json",
-      "sizeBytes": 45111,
+      "sizeBytes": 45116,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -4460,7 +4460,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0863320.json",
-      "sizeBytes": 45366,
+      "sizeBytes": 45371,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -4478,13 +4478,13 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0863705.json",
-      "sizeBytes": 45340,
+      "sizeBytes": 45339,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0864090.json",
-      "sizeBytes": 46475,
+      "sizeBytes": 46464,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -4508,7 +4508,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0864970.json",
-      "sizeBytes": 46339,
+      "sizeBytes": 46344,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -4586,7 +4586,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0867830.json",
-      "sizeBytes": 46865,
+      "sizeBytes": 46862,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -4646,7 +4646,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0869480.json",
-      "sizeBytes": 45359,
+      "sizeBytes": 45356,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -4796,7 +4796,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0874375.json",
-      "sizeBytes": 45181,
+      "sizeBytes": 45186,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -5942,7 +5942,7 @@
     },
     {
       "path": "data/hna/ownership-need.json",
-      "sizeBytes": 735768,
+      "sizeBytes": 781833,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10333,6 +10333,12 @@
       "inFilesManifest": true
     },
     {
+      "path": "data/market/acs_older_rentals_co.json",
+      "sizeBytes": 856439,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
       "path": "data/market/acs_renter_bedrooms_co.json",
       "sizeBytes": 176360,
       "inDataManifest": false,
@@ -10351,6 +10357,12 @@
       "inFilesManifest": true
     },
     {
+      "path": "data/market/acs_tract_rental_vacancy_moe_co.json",
+      "sizeBytes": 51360,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
       "path": "data/market/acs_tract_renter_household_size_co.json",
       "sizeBytes": 49396,
       "inDataManifest": false,
@@ -10359,6 +10371,12 @@
     {
       "path": "data/market/acs_tract_year_built_co.json",
       "sizeBytes": 99189,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/market/affordable_vacancy_reports_co.json",
+      "sizeBytes": 4073,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10407,6 +10425,12 @@
     {
       "path": "data/market/chas_tract_co.json",
       "sizeBytes": 3597503,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/market/chfa_apartment_survey_co.json",
+      "sizeBytes": 20268,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10688,7 +10712,7 @@
     },
     {
       "path": "data/market/market-types.json",
-      "sizeBytes": 437564,
+      "sizeBytes": 437566,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10946,7 +10970,7 @@
     },
     {
       "path": "data/paper/figures.json",
-      "sizeBytes": 16273,
+      "sizeBytes": 16274,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11371,6 +11395,18 @@
       "inFilesManifest": true
     },
     {
+      "path": "data/policy/capitol-bills-extra.json",
+      "sizeBytes": 329,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/policy/capitol-housing-bills.json",
+      "sizeBytes": 38643,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
       "path": "data/policy/chfa-2027-r1-scoring.json",
       "sizeBytes": 21354,
       "inDataManifest": false,
@@ -11522,7 +11558,7 @@
     },
     {
       "path": "data/policy/housing-events.json",
-      "sizeBytes": 156333,
+      "sizeBytes": 155519,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11660,13 +11696,19 @@
     },
     {
       "path": "data/policy/prop123-land-banking-awards.json",
-      "sizeBytes": 82778,
+      "sizeBytes": 82727,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/policy/prop123-land-banking-status.json",
       "sizeBytes": 36906,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/policy/prop123-money-ledger.json",
+      "sizeBytes": 8310,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11762,7 +11804,7 @@
     },
     {
       "path": "data/policy/vacancy-tax.json",
-      "sizeBytes": 45804,
+      "sizeBytes": 46916,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11774,13 +11816,13 @@
     },
     {
       "path": "data/policy_briefs.json",
-      "sizeBytes": 973004,
+      "sizeBytes": 974668,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/policy_briefs_curated.json",
-      "sizeBytes": 450213,
+      "sizeBytes": 451531,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11792,13 +11834,13 @@
     },
     {
       "path": "data/polymarket-data.json",
-      "sizeBytes": 20505,
+      "sizeBytes": 20524,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/polymarket-history.json",
-      "sizeBytes": 265709,
+      "sizeBytes": 267947,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11852,7 +11894,7 @@
     },
     {
       "path": "data/reports/developer-url-health.json",
-      "sizeBytes": 21131,
+      "sizeBytes": 27561,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11900,7 +11942,7 @@
     },
     {
       "path": "data/url-health.json",
-      "sizeBytes": 1257023,
+      "sizeBytes": 1289893,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11934,12 +11976,12 @@
     {
       "path": "data/car-market.json",
       "name": "Colorado Association of Realtors (CAR) — Statewide Market Summary",
-      "daysSince": 305
+      "daysSince": 306
     },
     {
       "path": "data/states-10m.json",
       "name": "Natural Earth / US Atlas — US State Boundaries (10m)",
-      "daysSince": 283
+      "daysSince": 284
     }
   ]
 }
