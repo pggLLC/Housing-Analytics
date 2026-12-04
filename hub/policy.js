@@ -432,16 +432,18 @@
   }
   function prop123Awards(oedit, dola) {
     var by = {};
-    var add = function (fy, kind, amt) { if (!fy) return; by[fy] = by[fy] || { awarded: 0, picked: 0, mixed: 0 }; by[fy][kind] += amt; };
+    // An award whose list prints no date or fiscal year goes on its own row (Codex P2, HA #3197): never guessed, never dropped.
+    var NOYEAR = 'Year not printed';
+    var add = function (fy, kind, amt) { fy = fy || NOYEAR; by[fy] = by[fy] || { awarded: 0, picked: 0, mixed: 0 }; by[fy][kind] += amt; };
     ((oedit && oedit.awards) || []).forEach(function (r) {
-      if (!/Prop 123/.test(r.program || '') || !r.fiscal_year) return;
-      var fy = 'FY 20' + r.fiscal_year.slice(2);
+      if (!/Prop 123/.test(r.program || '')) return;
+      var fy = r.fiscal_year ? 'FY 20' + r.fiscal_year.slice(2) : null;
       if (r.amount_awarded) add(fy, 'awarded', r.amount_awarded);
       else if (r.amount_requested) add(fy, 'picked', r.amount_requested);
     });
     ((dola && dola.awards) || []).forEach(function (r) {
-      if (!/Prop 123/.test(r.program || '') || !r.amount || !r.announced) return;
-      var fy = fyOfDate(r.announced);
+      if (!/Prop 123/.test(r.program || '') || !r.amount) return;
+      var fy = r.announced ? fyOfDate(r.announced) : null;
       if (OTHER_SOURCE.test(r.program_as_printed || '')) add(fy, 'mixed', r.amount);
       else add(fy, r.amount_basis === 'awarded' ? 'awarded' : 'picked', r.amount);
     });
@@ -461,7 +463,7 @@
         '<td class="num">' + esc(m1(r.amount)) + bar(r.amount, 'is-in') + '</td>' +
         '<td class="num">' + esc(outBy[r.fy] ? m1(outBy[r.fy]) : '—') + bar(outBy[r.fy], 'is-out') + '</td></tr>';
     }).join('');
-    var awYears = Object.keys(awBy).concat(Object.keys(reqBy)).filter(function (k, i, a) { return /^FY /.test(k) && a.indexOf(k) === i; }).sort();
+    var awYears = Object.keys(awBy).concat(Object.keys(reqBy)).filter(function (k, i, a) { return (/^FY /.test(k) || k === 'Year not printed') && a.indexOf(k) === i; }).sort(function (x, y) { return (x === 'Year not printed') - (y === 'Year not printed') || (x < y ? -1 : x > y ? 1 : 0); });
     var awRows = awYears.map(function (fy) {
       return '<tr><th scope="row">' + esc(fy.replace('FY 20', 'FY ')) + '</th><td class="num">' + esc(awBy[fy] ? m1(awBy[fy]) : '—') + '</td><td class="num">' + esc(reqBy[fy] ? m1(reqBy[fy]) : '—') + '</td></tr>';
     }).join('');
@@ -481,7 +483,7 @@
       (awRows ? '<div class="table-scroll" role="region" aria-label="Proposition 123 awards COHO has read" tabindex="0"><table class="snap-table ledger-table" data-nosort><caption>Awards COHO has read, millions of dollars</caption>' +
         '<thead><tr><th scope="col">Year</th><th scope="col" class="num">Awarded</th><th scope="col" class="num">Picked (amount asked)</th></tr></thead><tbody>' + awRows + '</tbody></table></div>' +
         '<p class="source-line"><span>Source</span> OEDIT award lists as read by COHO (built ' + esc(longDay(String((oedit && oedit.meta && oedit.meta.generated_at) || '').slice(0, 10))) + ') and DOLA Division of Housing awards as read by COHO (captured ' + esc(longDay((dola && dola.meta && dola.meta.captured) || '')) + '); each award links its own document on <a href="#/money">Where the money goes</a>.</p>' +
-      '<p class="note">Not all spending: DOLA homelessness and local planning awards are not in COHO’s files yet. “Picked” is projects selected where the list prints only the amount asked for, so it is not added in. An award that also names another source, such as SB22-159, publishes no Proposition 123 share and is left out. Each award is on <a href="#/money">Where the money goes</a>.</p>' : '') +
+      '<p class="note">Not all spending: DOLA homelessness and local planning awards are not in COHO’s files yet. “Picked” is projects selected where the list prints only the amount asked for, so it is not added in. An award that also names another source, such as SB22-159, publishes no Proposition 123 share and is left out. “Year not printed” is awards whose list gives no date or fiscal year; they are kept on their own row, not placed in a year. Each award is on <a href="#/money">Where the money goes</a>.</p>' : '') +
       '<h3>Money moved out of Proposition 123 by law</h3><ul class="pw-list">' + (L.moved_out || []).map(function (o) { return quoteLi(o, m1(o.amount) + ' to the ' + o.to + ', ' + longDay(o.date)); }).join('') + '</ul>' +
       '<h3>Money moved between the two funds</h3><ul class="pw-list">' + (L.shifted || []).map(function (o) { return quoteLi({ vehicle: o.vehicle, quote: o.fiscal_years.map(function (y) { return y.fy + ': ' + y.quote; }).join(' '), quote2: o.quote_net, source: o.source, bill_url: o.bill_url, plan_quote: o.plan_quote, plan_source: o.plan_source }, o.what); }).join('') + '</ul>' +
       '<h3>Proposed but not enacted</h3><p class="note">Listed so they are not mistaken for cuts that happened. None is counted above.</p><ul class="pw-list">' + (L.proposed_not_enacted || []).map(function (o) { return quoteLi(o, m1(o.amount) + ' proposed ' + longDay(o.date)); }).join('') + '</ul>' +
