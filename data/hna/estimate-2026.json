@@ -8720,7 +8720,7 @@
     "cost_burdened_30pct": {
      "est": 40,
      "low": 0,
-     "high": 134
+     "high": 124
     },
     "cost_burdened_50pct": {
      "est": 7,
@@ -8846,12 +8846,12 @@
     "cost_burdened_30pct": {
      "est": 37,
      "low": 0,
-     "high": 75
+     "high": 67
     },
     "cost_burdened_50pct": {
      "est": 26,
      "low": 0,
-     "high": 75
+     "high": 67
     },
     "burden_rate_chas_2018_2022": 0.5714,
     "by_ami": {
@@ -9264,7 +9264,7 @@
     "cost_burdened_30pct": {
      "est": 37,
      "low": 0,
-     "high": 125
+     "high": 120
     },
     "cost_burdened_50pct": {
      "est": 12,
@@ -9725,12 +9725,12 @@
     "cost_burdened_30pct": {
      "est": 74,
      "low": 0,
-     "high": 182
+     "high": 164
     },
     "cost_burdened_50pct": {
      "est": 65,
      "low": 0,
-     "high": 182
+     "high": 164
     },
     "burden_rate_chas_2018_2022": 0.6875,
     "by_ami": {
@@ -9903,7 +9903,7 @@
     "cost_burdened_30pct": {
      "est": 29,
      "low": 0,
-     "high": 84
+     "high": 71
     },
     "cost_burdened_50pct": {
      "est": 0,
@@ -10764,12 +10764,12 @@
     "cost_burdened_30pct": {
      "est": 38,
      "low": 0,
-     "high": 76
+     "high": 73
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 76
+     "high": 73
     },
     "burden_rate_chas_2018_2022": 1.0,
     "by_ami": {
@@ -11777,12 +11777,12 @@
     "cost_burdened_30pct": {
      "est": 21,
      "low": 0,
-     "high": 60
+     "high": 52
     },
     "cost_burdened_50pct": {
      "est": 8,
      "low": 0,
-     "high": 60
+     "high": 52
     },
     "burden_rate_chas_2018_2022": 0.4151,
     "by_ami": {
@@ -12155,12 +12155,12 @@
     "cost_burdened_30pct": {
      "est": 4,
      "low": 0,
-     "high": 52
+     "high": 43
     },
     "cost_burdened_50pct": {
      "est": 4,
      "low": 0,
-     "high": 52
+     "high": 43
     },
     "burden_rate_chas_2018_2022": 0.1026,
     "by_ami": {
@@ -12281,7 +12281,7 @@
     "cost_burdened_30pct": {
      "est": 29,
      "low": 0,
-     "high": 127
+     "high": 111
     },
     "cost_burdened_50pct": {
      "est": 16,
@@ -12938,12 +12938,12 @@
     "cost_burdened_30pct": {
      "est": 9,
      "low": 0,
-     "high": 36
+     "high": 30
     },
     "cost_burdened_50pct": {
      "est": 9,
      "low": 0,
-     "high": 36
+     "high": 30
     },
     "burden_rate_chas_2018_2022": 0.3333,
     "by_ami": {
@@ -13185,12 +13185,12 @@
     "cost_burdened_30pct": {
      "est": 9,
      "low": 0,
-     "high": 22
+     "high": 15
     },
     "cost_burdened_50pct": {
      "est": 9,
      "low": 0,
-     "high": 22
+     "high": 15
     },
     "burden_rate_chas_2018_2022": 0.6667,
     "by_ami": {
@@ -13392,12 +13392,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 13
+     "high": 9
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 13
+     "high": 9
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -13778,12 +13778,12 @@
     "cost_burdened_30pct": {
      "est": 4,
      "low": 0,
-     "high": 53
+     "high": 51
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 53
+     "high": 51
     },
     "burden_rate_chas_2018_2022": 0.125,
     "by_ami": {
@@ -14153,7 +14153,7 @@
     "cost_burdened_30pct": {
      "est": 30,
      "low": 0,
-     "high": 111
+     "high": 96
     },
     "cost_burdened_50pct": {
      "est": 11,
@@ -14726,7 +14726,7 @@
     "cost_burdened_30pct": {
      "est": 50,
      "low": 0,
-     "high": 187
+     "high": 176
     },
     "cost_burdened_50pct": {
      "est": 0,
@@ -14852,12 +14852,12 @@
     "cost_burdened_30pct": {
      "est": 60,
      "low": 0,
-     "high": 111
+     "high": 103
     },
     "cost_burdened_50pct": {
      "est": 43,
      "low": 0,
-     "high": 111
+     "high": 103
     },
     "burden_rate_chas_2018_2022": 0.6207,
     "by_ami": {
@@ -15028,12 +15028,12 @@
     "cost_burdened_30pct": {
      "est": 4,
      "low": 0,
-     "high": 40
+     "high": 37
     },
     "cost_burdened_50pct": {
      "est": 4,
      "low": 0,
-     "high": 40
+     "high": 37
     },
     "burden_rate_chas_2018_2022": 0.1081,
     "by_ami": {
@@ -15686,12 +15686,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 97
+     "high": 58
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 97
+     "high": 58
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -16068,7 +16068,7 @@
     "cost_burdened_30pct": {
      "est": 24,
      "low": 0,
-     "high": 115
+     "high": 114
     },
     "cost_burdened_50pct": {
      "est": 4,
@@ -16949,7 +16949,7 @@
     "cost_burdened_30pct": {
      "est": 16,
      "low": 0,
-     "high": 71
+     "high": 69
     },
     "cost_burdened_50pct": {
      "est": 12,
@@ -17149,12 +17149,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 110
+     "high": 88
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 110
+     "high": 88
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -17525,7 +17525,7 @@
     "cost_burdened_30pct": {
      "est": 34,
      "low": 0,
-     "high": 101
+     "high": 86
     },
     "cost_burdened_50pct": {
      "est": 23,
@@ -17903,12 +17903,12 @@
     "cost_burdened_30pct": {
      "est": 7,
      "low": 0,
-     "high": 30
+     "high": 26
     },
     "cost_burdened_50pct": {
      "est": 3,
      "low": 0,
-     "high": 30
+     "high": 26
     },
     "burden_rate_chas_2018_2022": 0.2857,
     "by_ami": {
@@ -18162,12 +18162,12 @@
     "cost_burdened_30pct": {
      "est": 7,
      "low": 0,
-     "high": 65
+     "high": 43
     },
     "cost_burdened_50pct": {
      "est": 7,
      "low": 0,
-     "high": 65
+     "high": 43
     },
     "burden_rate_chas_2018_2022": 0.1818,
     "by_ami": {
@@ -18237,12 +18237,12 @@
     "cost_burdened_30pct": {
      "est": 13,
      "low": 0,
-     "high": 65
+     "high": 49
     },
     "cost_burdened_50pct": {
      "est": 6,
      "low": 0,
-     "high": 65
+     "high": 49
     },
     "burden_rate_chas_2018_2022": 0.2857,
     "by_ami": {
@@ -18819,12 +18819,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 26
+     "high": 16
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 26
+     "high": 16
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -19238,12 +19238,12 @@
     "cost_burdened_30pct": {
      "est": 22,
      "low": 0,
-     "high": 59
+     "high": 53
     },
     "cost_burdened_50pct": {
      "est": 16,
      "low": 0,
-     "high": 59
+     "high": 53
     },
     "burden_rate_chas_2018_2022": 0.6364,
     "by_ami": {
@@ -19869,7 +19869,7 @@
     "cost_burdened_30pct": {
      "est": 76,
      "low": 0,
-     "high": 145
+     "high": 140
     },
     "cost_burdened_50pct": {
      "est": 19,
@@ -20069,12 +20069,12 @@
     "cost_burdened_30pct": {
      "est": 24,
      "low": 0,
-     "high": 37
+     "high": 32
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 37
+     "high": 32
     },
     "burden_rate_chas_2018_2022": 1.0,
     "by_ami": {
@@ -20195,7 +20195,7 @@
     "cost_burdened_30pct": {
      "est": 184,
      "low": 62,
-     "high": 286
+     "high": 270
     },
     "cost_burdened_50pct": {
      "est": 87,
@@ -20320,12 +20320,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 38
+     "high": 32
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 38
+     "high": 32
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -20498,12 +20498,12 @@
     "cost_burdened_30pct": {
      "est": 15,
      "low": 0,
-     "high": 60
+     "high": 55
     },
     "cost_burdened_50pct": {
      "est": 15,
      "low": 0,
-     "high": 60
+     "high": 55
     },
     "burden_rate_chas_2018_2022": 0.3077,
     "by_ami": {
@@ -20624,12 +20624,12 @@
     "cost_burdened_30pct": {
      "est": 16,
      "low": 0,
-     "high": 62
+     "high": 61
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 62
+     "high": 61
     },
     "burden_rate_chas_2018_2022": 0.2857,
     "by_ami": {
@@ -21073,12 +21073,12 @@
     "cost_burdened_30pct": {
      "est": 44,
      "low": 0,
-     "high": 165
+     "high": 134
     },
     "cost_burdened_50pct": {
      "est": 22,
      "low": 0,
-     "high": 165
+     "high": 134
     },
     "burden_rate_chas_2018_2022": 0.3636,
     "by_ami": {
@@ -21823,12 +21823,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 40
+     "high": 27
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 40
+     "high": 27
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -22787,12 +22787,12 @@
     "cost_burdened_30pct": {
      "est": 30,
      "low": 0,
-     "high": 117
+     "high": 88
     },
     "cost_burdened_50pct": {
      "est": 7,
      "low": 0,
-     "high": 116
+     "high": 88
     },
     "burden_rate_chas_2018_2022": 0.36,
     "by_ami": {
@@ -23121,7 +23121,7 @@
     "cost_burdened_30pct": {
      "est": 159,
      "low": 0,
-     "high": 416
+     "high": 368
     },
     "cost_burdened_50pct": {
      "est": 0,
@@ -23330,12 +23330,12 @@
     "cost_burdened_30pct": {
      "est": 12,
      "low": 0,
-     "high": 38
+     "high": 32
     },
     "cost_burdened_50pct": {
      "est": 5,
      "low": 0,
-     "high": 38
+     "high": 32
     },
     "burden_rate_chas_2018_2022": 0.383,
     "by_ami": {
@@ -23757,7 +23757,7 @@
     "cost_burdened_30pct": {
      "est": 28,
      "low": 0,
-     "high": 116
+     "high": 111
     },
     "cost_burdened_50pct": {
      "est": 4,
@@ -23883,12 +23883,12 @@
     "cost_burdened_30pct": {
      "est": 113,
      "low": 0,
-     "high": 365
+     "high": 312
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 365
+     "high": 312
     },
     "burden_rate_chas_2018_2022": 0.6,
     "by_ami": {
@@ -27336,12 +27336,12 @@
     "cost_burdened_30pct": {
      "est": 11,
      "low": 0,
-     "high": 19
+     "high": 12
     },
     "cost_burdened_50pct": {
      "est": 11,
      "low": 0,
-     "high": 19
+     "high": 12
     },
     "burden_rate_chas_2018_2022": 1.0,
     "by_ami": {
@@ -28260,12 +28260,12 @@
     "cost_burdened_30pct": {
      "est": 15,
      "low": 0,
-     "high": 30
+     "high": 24
     },
     "cost_burdened_50pct": {
      "est": 8,
      "low": 0,
-     "high": 30
+     "high": 24
     },
     "burden_rate_chas_2018_2022": 0.6667,
     "by_ami": {
@@ -28633,12 +28633,12 @@
     "cost_burdened_30pct": {
      "est": 23,
      "low": 0,
-     "high": 74
+     "high": 61
     },
     "cost_burdened_50pct": {
      "est": 9,
      "low": 0,
-     "high": 74
+     "high": 61
     },
     "burden_rate_chas_2018_2022": 0.4167,
     "by_ami": {
@@ -28960,12 +28960,12 @@
     "cost_burdened_30pct": {
      "est": 18,
      "low": 0,
-     "high": 103
+     "high": 83
     },
     "cost_burdened_50pct": {
      "est": 18,
      "low": 0,
-     "high": 103
+     "high": 83
     },
     "burden_rate_chas_2018_2022": 0.2632,
     "by_ami": {
@@ -29846,7 +29846,7 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 228
+     "high": 197
     },
     "cost_burdened_50pct": {
      "est": 0,
@@ -30295,12 +30295,12 @@
     "cost_burdened_30pct": {
      "est": 25,
      "low": 0,
-     "high": 130
+     "high": 104
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 115
+     "high": 104
     },
     "burden_rate_chas_2018_2022": 0.2857,
     "by_ami": {
@@ -30421,12 +30421,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 35
+     "high": 26
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 35
+     "high": 26
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -30670,12 +30670,12 @@
     "cost_burdened_30pct": {
      "est": 19,
      "low": 0,
-     "high": 102
+     "high": 99
     },
     "cost_burdened_50pct": {
      "est": 14,
      "low": 0,
-     "high": 102
+     "high": 99
     },
     "burden_rate_chas_2018_2022": 0.2059,
     "by_ami": {
@@ -30920,12 +30920,12 @@
     "cost_burdened_30pct": {
      "est": 9,
      "low": 0,
-     "high": 33
+     "high": 31
     },
     "cost_burdened_50pct": {
      "est": 5,
      "low": 0,
-     "high": 33
+     "high": 31
     },
     "burden_rate_chas_2018_2022": 0.3636,
     "by_ami": {
@@ -31556,12 +31556,12 @@
     "cost_burdened_30pct": {
      "est": 14,
      "low": 0,
-     "high": 25
+     "high": 21
     },
     "cost_burdened_50pct": {
      "est": 5,
      "low": 0,
-     "high": 25
+     "high": 21
     },
     "burden_rate_chas_2018_2022": 0.6667,
     "by_ami": {
@@ -31720,12 +31720,12 @@
     "cost_burdened_30pct": {
      "est": 34,
      "low": 0,
-     "high": 94
+     "high": 86
     },
     "cost_burdened_50pct": {
      "est": 28,
      "low": 0,
-     "high": 94
+     "high": 86
     },
     "burden_rate_chas_2018_2022": 0.6053,
     "by_ami": {
@@ -31847,12 +31847,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 44
+     "high": 31
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 44
+     "high": 31
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -31922,7 +31922,7 @@
     "cost_burdened_30pct": {
      "est": 46,
      "low": 0,
-     "high": 135
+     "high": 109
     },
     "cost_burdened_50pct": {
      "est": 14,
@@ -32506,12 +32506,12 @@
     "cost_burdened_30pct": {
      "est": 18,
      "low": 0,
-     "high": 36
+     "high": 31
     },
     "cost_burdened_50pct": {
      "est": 12,
      "low": 0,
-     "high": 36
+     "high": 31
     },
     "burden_rate_chas_2018_2022": 0.6,
     "by_ami": {
@@ -33091,12 +33091,12 @@
     "cost_burdened_30pct": {
      "est": 4,
      "low": 0,
-     "high": 16
+     "high": 13
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 16
+     "high": 13
     },
     "burden_rate_chas_2018_2022": 0.3333,
     "by_ami": {
@@ -33216,7 +33216,7 @@
     "cost_burdened_30pct": {
      "est": 38,
      "low": 0,
-     "high": 185
+     "high": 160
     },
     "cost_burdened_50pct": {
      "est": 31,
@@ -33342,12 +33342,12 @@
     "cost_burdened_30pct": {
      "est": 9,
      "low": 0,
-     "high": 71
+     "high": 69
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 71
+     "high": 69
     },
     "burden_rate_chas_2018_2022": 0.16,
     "by_ami": {
@@ -34021,12 +34021,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 41
+     "high": 38
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 41
+     "high": 38
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -34097,12 +34097,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 63
+     "high": 62
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 63
+     "high": 62
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -34349,12 +34349,12 @@
     "cost_burdened_30pct": {
      "est": 7,
      "low": 0,
-     "high": 40
+     "high": 27
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 40
+     "high": 27
     },
     "burden_rate_chas_2018_2022": 0.2857,
     "by_ami": {
@@ -34475,12 +34475,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 64
+     "high": 56
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 64
+     "high": 56
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -34727,12 +34727,12 @@
     "cost_burdened_30pct": {
      "est": 19,
      "low": 0,
-     "high": 50
+     "high": 42
     },
     "cost_burdened_50pct": {
      "est": 10,
      "low": 0,
-     "high": 50
+     "high": 42
     },
     "burden_rate_chas_2018_2022": 0.6667,
     "by_ami": {
@@ -34854,12 +34854,12 @@
     "cost_burdened_30pct": {
      "est": 12,
      "low": 0,
-     "high": 29
+     "high": 23
     },
     "cost_burdened_50pct": {
      "est": 8,
      "low": 0,
-     "high": 29
+     "high": 23
     },
     "burden_rate_chas_2018_2022": 0.5455,
     "by_ami": {
@@ -35062,12 +35062,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 15
+     "high": 13
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 15
+     "high": 13
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -36120,12 +36120,12 @@
     "cost_burdened_30pct": {
      "est": 13,
      "low": 0,
-     "high": 34
+     "high": 27
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 34
+     "high": 27
     },
     "burden_rate_chas_2018_2022": 0.5,
     "by_ami": {
@@ -36447,12 +36447,12 @@
     "cost_burdened_30pct": {
      "est": 12,
      "low": 0,
-     "high": 56
+     "high": 45
     },
     "cost_burdened_50pct": {
      "est": 6,
      "low": 0,
-     "high": 56
+     "high": 45
     },
     "burden_rate_chas_2018_2022": 0.2857,
     "by_ami": {
@@ -36573,7 +36573,7 @@
     "cost_burdened_30pct": {
      "est": 6,
      "low": 0,
-     "high": 130
+     "high": 118
     },
     "cost_burdened_50pct": {
      "est": 0,
@@ -37030,7 +37030,7 @@
     "cost_burdened_30pct": {
      "est": 40,
      "low": 0,
-     "high": 116
+     "high": 98
     },
     "cost_burdened_50pct": {
      "est": 18,
@@ -37944,12 +37944,12 @@
     "cost_burdened_30pct": {
      "est": 19,
      "low": 0,
-     "high": 47
+     "high": 30
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 47
+     "high": 30
     },
     "burden_rate_chas_2018_2022": 0.6667,
     "by_ami": {
@@ -38320,7 +38320,7 @@
     "cost_burdened_30pct": {
      "est": 66,
      "low": 0,
-     "high": 201
+     "high": 190
     },
     "cost_burdened_50pct": {
      "est": 59,
@@ -38497,12 +38497,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 141
+     "high": 140
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 141
+     "high": 140
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -39527,12 +39527,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 35
+     "high": 31
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 35
+     "high": 31
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -39653,7 +39653,7 @@
     "cost_burdened_30pct": {
      "est": 45,
      "low": 0,
-     "high": 145
+     "high": 126
     },
     "cost_burdened_50pct": {
      "est": 20,
@@ -40733,12 +40733,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 40
+     "high": 37
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 40
+     "high": 37
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -40898,12 +40898,12 @@
     "cost_burdened_30pct": {
      "est": 34,
      "low": 0,
-     "high": 122
+     "high": 86
     },
     "cost_burdened_50pct": {
      "est": 6,
      "low": 0,
-     "high": 107
+     "high": 86
     },
     "burden_rate_chas_2018_2022": 0.4151,
     "by_ami": {
@@ -41450,7 +41450,7 @@
     "cost_burdened_30pct": {
      "est": 14,
      "low": 0,
-     "high": 66
+     "high": 55
     },
     "cost_burdened_50pct": {
      "est": 8,
@@ -41525,12 +41525,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 29
+     "high": 28
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 29
+     "high": 28
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -42278,12 +42278,12 @@
     "cost_burdened_30pct": {
      "est": 41,
      "low": 0,
-     "high": 207
+     "high": 156
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 179
+     "high": 156
     },
     "burden_rate_chas_2018_2022": 0.3333,
     "by_ami": {
@@ -42455,7 +42455,7 @@
     "cost_burdened_30pct": {
      "est": 31,
      "low": 0,
-     "high": 95
+     "high": 84
     },
     "cost_burdened_50pct": {
      "est": 0,
@@ -42581,7 +42581,7 @@
     "cost_burdened_30pct": {
      "est": 79,
      "low": 0,
-     "high": 186
+     "high": 174
     },
     "cost_burdened_50pct": {
      "est": 26,
@@ -42959,12 +42959,12 @@
     "cost_burdened_30pct": {
      "est": 21,
      "low": 0,
-     "high": 51
+     "high": 33
     },
     "cost_burdened_50pct": {
      "est": 11,
      "low": 0,
-     "high": 51
+     "high": 33
     },
     "burden_rate_chas_2018_2022": 0.6667,
     "by_ami": {
@@ -43159,12 +43159,12 @@
     "cost_burdened_30pct": {
      "est": 11,
      "low": 0,
-     "high": 21
+     "high": 19
     },
     "cost_burdened_50pct": {
      "est": 11,
      "low": 0,
-     "high": 21
+     "high": 19
     },
     "burden_rate_chas_2018_2022": 0.7778,
     "by_ami": {
@@ -43616,12 +43616,12 @@
     "cost_burdened_30pct": {
      "est": 12,
      "low": 0,
-     "high": 46
+     "high": 44
     },
     "cost_burdened_50pct": {
      "est": 4,
      "low": 0,
-     "high": 46
+     "high": 44
     },
     "burden_rate_chas_2018_2022": 0.3158,
     "by_ami": {
@@ -43824,7 +43824,7 @@
     "cost_burdened_30pct": {
      "est": 21,
      "low": 0,
-     "high": 135
+     "high": 113
     },
     "cost_burdened_50pct": {
      "est": 16,
@@ -44201,12 +44201,12 @@
     "cost_burdened_30pct": {
      "est": 58,
      "low": 0,
-     "high": 112
+     "high": 90
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 112
+     "high": 90
     },
     "burden_rate_chas_2018_2022": 1.0,
     "by_ami": {
@@ -44455,12 +44455,12 @@
     "cost_burdened_30pct": {
      "est": 31,
      "low": 0,
-     "high": 84
+     "high": 63
     },
     "cost_burdened_50pct": {
      "est": 31,
      "low": 0,
-     "high": 84
+     "high": 63
     },
     "burden_rate_chas_2018_2022": 0.5581,
     "by_ami": {
@@ -44957,12 +44957,12 @@
     "cost_burdened_30pct": {
      "est": 42,
      "low": 0,
-     "high": 82
+     "high": 80
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 82
+     "high": 80
     },
     "burden_rate_chas_2018_2022": 1.0,
     "by_ami": {
@@ -45748,12 +45748,12 @@
     "cost_burdened_30pct": {
      "est": 13,
      "low": 0,
-     "high": 36
+     "high": 24
     },
     "cost_burdened_50pct": {
      "est": 7,
      "low": 0,
-     "high": 36
+     "high": 24
     },
     "burden_rate_chas_2018_2022": 0.6667,
     "by_ami": {
@@ -45873,7 +45873,7 @@
     "cost_burdened_30pct": {
      "est": 63,
      "low": 0,
-     "high": 175
+     "high": 170
     },
     "cost_burdened_50pct": {
      "est": 32,
@@ -46124,12 +46124,12 @@
     "cost_burdened_30pct": {
      "est": 38,
      "low": 0,
-     "high": 64
+     "high": 49
     },
     "cost_burdened_50pct": {
      "est": 31,
      "low": 0,
-     "high": 64
+     "high": 49
     },
     "burden_rate_chas_2018_2022": 0.8148,
     "by_ami": {
@@ -46301,12 +46301,12 @@
     "cost_burdened_30pct": {
      "est": 19,
      "low": 0,
-     "high": 67
+     "high": 62
     },
     "cost_burdened_50pct": {
      "est": 4,
      "low": 0,
-     "high": 67
+     "high": 62
     },
     "burden_rate_chas_2018_2022": 0.3273,
     "by_ami": {
@@ -46427,12 +46427,12 @@
     "cost_burdened_30pct": {
      "est": 19,
      "low": 0,
-     "high": 76
+     "high": 72
     },
     "cost_burdened_50pct": {
      "est": 19,
      "low": 0,
-     "high": 76
+     "high": 72
     },
     "burden_rate_chas_2018_2022": 0.4375,
     "by_ami": {
@@ -46754,7 +46754,7 @@
     "cost_burdened_30pct": {
      "est": 111,
      "low": 3,
-     "high": 218
+     "high": 200
     },
     "cost_burdened_50pct": {
      "est": 58,
@@ -47181,7 +47181,7 @@
     "cost_burdened_30pct": {
      "est": 39,
      "low": 0,
-     "high": 111
+     "high": 101
     },
     "cost_burdened_50pct": {
      "est": 14,
@@ -47633,7 +47633,7 @@
     "cost_burdened_30pct": {
      "est": 81,
      "low": 0,
-     "high": 310
+     "high": 215
     },
     "cost_burdened_50pct": {
      "est": 24,
@@ -47810,12 +47810,12 @@
     "cost_burdened_30pct": {
      "est": 7,
      "low": 0,
-     "high": 25
+     "high": 20
     },
     "cost_burdened_50pct": {
      "est": 4,
      "low": 0,
-     "high": 25
+     "high": 20
     },
     "burden_rate_chas_2018_2022": 0.4,
     "by_ami": {
@@ -48548,12 +48548,12 @@
     "cost_burdened_30pct": {
      "est": 7,
      "low": 0,
-     "high": 25
+     "high": 19
     },
     "cost_burdened_50pct": {
      "est": 7,
      "low": 0,
-     "high": 25
+     "high": 19
     },
     "burden_rate_chas_2018_2022": 0.4,
     "by_ami": {
@@ -48882,12 +48882,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 102
+     "high": 67
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 102
+     "high": 67
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -49257,12 +49257,12 @@
     "cost_burdened_30pct": {
      "est": 15,
      "low": 0,
-     "high": 109
+     "high": 88
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 109
+     "high": 88
     },
     "burden_rate_chas_2018_2022": 0.2105,
     "by_ami": {
@@ -49383,12 +49383,12 @@
     "cost_burdened_30pct": {
      "est": 26,
      "low": 0,
-     "high": 47
+     "high": 39
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 47
+     "high": 39
     },
     "burden_rate_chas_2018_2022": 1.0,
     "by_ami": {
@@ -49643,12 +49643,12 @@
     "cost_burdened_30pct": {
      "est": 3,
      "low": 0,
-     "high": 33
+     "high": 30
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 33
+     "high": 30
     },
     "burden_rate_chas_2018_2022": 0.1176,
     "by_ami": {
@@ -49971,12 +49971,12 @@
     "cost_burdened_30pct": {
      "est": 168,
      "low": 0,
-     "high": 398
+     "high": 235
     },
     "cost_burdened_50pct": {
      "est": 86,
      "low": 0,
-     "high": 335
+     "high": 235
     },
     "burden_rate_chas_2018_2022": 0.7538,
     "by_ami": {
@@ -50306,12 +50306,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 19
+     "high": 18
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 19
+     "high": 18
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -50679,12 +50679,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 18
+     "high": 11
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 18
+     "high": 11
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -50982,12 +50982,12 @@
     "cost_burdened_30pct": {
      "est": 13,
      "low": 0,
-     "high": 47
+     "high": 34
     },
     "cost_burdened_50pct": {
      "est": 7,
      "low": 0,
-     "high": 47
+     "high": 34
     },
     "burden_rate_chas_2018_2022": 0.4,
     "by_ami": {
@@ -51057,12 +51057,12 @@
     "cost_burdened_30pct": {
      "est": 21,
      "low": 0,
-     "high": 44
+     "high": 33
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 44
+     "high": 33
     },
     "burden_rate_chas_2018_2022": 0.6765,
     "by_ami": {
@@ -51474,12 +51474,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 107
+     "high": 95
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 107
+     "high": 95
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -51601,12 +51601,12 @@
     "cost_burdened_30pct": {
      "est": 24,
      "low": 0,
-     "high": 89
+     "high": 61
     },
     "cost_burdened_50pct": {
      "est": 19,
      "low": 0,
-     "high": 89
+     "high": 61
     },
     "burden_rate_chas_2018_2022": 0.4419,
     "by_ami": {
@@ -52062,12 +52062,12 @@
     "cost_burdened_30pct": {
      "est": 5,
      "low": 0,
-     "high": 40
+     "high": 31
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 40
+     "high": 31
     },
     "burden_rate_chas_2018_2022": 0.1818,
     "by_ami": {
@@ -52446,7 +52446,7 @@
     "cost_burdened_30pct": {
      "est": 34,
      "low": 0,
-     "high": 99
+     "high": 98
     },
     "cost_burdened_50pct": {
      "est": 23,
@@ -52520,7 +52520,7 @@
     "cost_burdened_30pct": {
      "est": 62,
      "low": 0,
-     "high": 249
+     "high": 213
     },
     "cost_burdened_50pct": {
      "est": 0,
@@ -52646,12 +52646,12 @@
     "cost_burdened_30pct": {
      "est": 14,
      "low": 0,
-     "high": 47
+     "high": 40
     },
     "cost_burdened_50pct": {
      "est": 14,
      "low": 0,
-     "high": 47
+     "high": 40
     },
     "burden_rate_chas_2018_2022": 0.4444,
     "by_ami": {
@@ -54107,12 +54107,12 @@
     "cost_burdened_30pct": {
      "est": 14,
      "low": 0,
-     "high": 20
+     "high": 16
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 20
+     "high": 16
     },
     "burden_rate_chas_2018_2022": 1.0,
     "by_ami": {
@@ -54283,7 +54283,7 @@
     "cost_burdened_30pct": {
      "est": 18,
      "low": 0,
-     "high": 93
+     "high": 91
     },
     "cost_burdened_50pct": {
      "est": 0,
@@ -54410,12 +54410,12 @@
     "cost_burdened_30pct": {
      "est": 5,
      "low": 0,
-     "high": 73
+     "high": 68
     },
     "cost_burdened_50pct": {
      "est": 5,
      "low": 0,
-     "high": 73
+     "high": 68
     },
     "burden_rate_chas_2018_2022": 0.0741,
     "by_ami": {
@@ -54492,7 +54492,7 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 219
+     "high": 203
     },
     "cost_burdened_50pct": {
      "est": 0,
@@ -54994,12 +54994,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 11
+     "high": 10
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 11
+     "high": 10
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -55623,12 +55623,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 85
+     "high": 78
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 80
+     "high": 78
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -56001,7 +56001,7 @@
     "cost_burdened_30pct": {
      "est": 51,
      "low": 0,
-     "high": 156
+     "high": 147
     },
     "cost_burdened_50pct": {
      "est": 40,
@@ -56634,7 +56634,7 @@
     "cost_burdened_30pct": {
      "est": 15,
      "low": 0,
-     "high": 79
+     "high": 75
     },
     "cost_burdened_50pct": {
      "est": 4,
@@ -56710,12 +56710,12 @@
     "cost_burdened_30pct": {
      "est": 15,
      "low": 0,
-     "high": 137
+     "high": 102
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 123
+     "high": 102
     },
     "burden_rate_chas_2018_2022": 0.1538,
     "by_ami": {
@@ -57012,7 +57012,7 @@
     "cost_burdened_30pct": {
      "est": 17,
      "low": 0,
-     "high": 27
+     "high": 26
     },
     "cost_burdened_50pct": {
      "est": 2,
@@ -57212,12 +57212,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 88
+     "high": 61
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 88
+     "high": 61
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -57842,12 +57842,12 @@
     "cost_burdened_30pct": {
      "est": 120,
      "low": 0,
-     "high": 227
+     "high": 211
     },
     "cost_burdened_50pct": {
      "est": 106,
      "low": 0,
-     "high": 221
+     "high": 211
     },
     "burden_rate_chas_2018_2022": 0.7391,
     "by_ami": {
@@ -58219,12 +58219,12 @@
     "cost_burdened_30pct": {
      "est": 7,
      "low": 0,
-     "high": 55
+     "high": 42
     },
     "cost_burdened_50pct": {
      "est": 7,
      "low": 0,
-     "high": 55
+     "high": 42
     },
     "burden_rate_chas_2018_2022": 0.2,
     "by_ami": {
@@ -58522,12 +58522,12 @@
     "cost_burdened_30pct": {
      "est": 103,
      "low": 0,
-     "high": 187
+     "high": 177
     },
     "cost_burdened_50pct": {
      "est": 59,
      "low": 0,
-     "high": 187
+     "high": 177
     },
     "burden_rate_chas_2018_2022": 1.0,
     "by_ami": {
@@ -58723,12 +58723,12 @@
     "cost_burdened_30pct": {
      "est": 57,
      "low": 0,
-     "high": 93
+     "high": 69
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 93
+     "high": 69
     },
     "burden_rate_chas_2018_2022": 1.0,
     "by_ami": {
@@ -59557,12 +59557,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 52
+     "high": 42
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 52
+     "high": 42
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -59861,12 +59861,12 @@
     "cost_burdened_30pct": {
      "est": 11,
      "low": 0,
-     "high": 21
+     "high": 20
     },
     "cost_burdened_50pct": {
      "est": 11,
      "low": 0,
-     "high": 21
+     "high": 20
     },
     "burden_rate_chas_2018_2022": 1.0,
     "by_ami": {
@@ -61111,7 +61111,7 @@
     "cost_burdened_30pct": {
      "est": 36,
      "low": 0,
-     "high": 134
+     "high": 129
     },
     "cost_burdened_50pct": {
      "est": 18,
@@ -61236,12 +61236,12 @@
     "cost_burdened_30pct": {
      "est": 6,
      "low": 0,
-     "high": 31
+     "high": 27
     },
     "cost_burdened_50pct": {
      "est": 3,
      "low": 0,
-     "high": 31
+     "high": 27
     },
     "burden_rate_chas_2018_2022": 0.2222,
     "by_ami": {
@@ -61563,12 +61563,12 @@
     "cost_burdened_30pct": {
      "est": 33,
      "low": 0,
-     "high": 85
+     "high": 77
     },
     "cost_burdened_50pct": {
      "est": 33,
      "low": 0,
-     "high": 85
+     "high": 77
     },
     "burden_rate_chas_2018_2022": 0.4533,
     "by_ami": {
@@ -61813,7 +61813,7 @@
     "cost_burdened_30pct": {
      "est": 31,
      "low": 0,
-     "high": 118
+     "high": 115
     },
     "cost_burdened_50pct": {
      "est": 26,
@@ -61989,12 +61989,12 @@
     "cost_burdened_30pct": {
      "est": 40,
      "low": 0,
-     "high": 68
+     "high": 67
     },
     "cost_burdened_50pct": {
      "est": 32,
      "low": 0,
-     "high": 68
+     "high": 67
     },
     "burden_rate_chas_2018_2022": 0.7037,
     "by_ami": {
@@ -62064,12 +62064,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 72
+     "high": 50
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 72
+     "high": 50
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -62368,12 +62368,12 @@
     "cost_burdened_30pct": {
      "est": 14,
      "low": 0,
-     "high": 78
+     "high": 76
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 77
+     "high": 76
     },
     "burden_rate_chas_2018_2022": 0.2857,
     "by_ami": {
@@ -62944,12 +62944,12 @@
     "cost_burdened_30pct": {
      "est": 0,
      "low": 0,
-     "high": 24
+     "high": 22
     },
     "cost_burdened_50pct": {
      "est": 0,
      "low": 0,
-     "high": 24
+     "high": 22
     },
     "burden_rate_chas_2018_2022": 0.0,
     "by_ami": {
@@ -63495,7 +63495,7 @@
     "cost_burdened_30pct": {
      "est": 29,
      "low": 0,
-     "high": 146
+     "high": 134
     },
     "cost_burdened_50pct": {
      "est": 21,
@@ -63570,12 +63570,12 @@
     "cost_burdened_30pct": {
      "est": 24,
      "low": 0,
-     "high": 52
+     "high": 51
     },
     "cost_burdened_50pct": {
      "est": 16,
      "low": 0,
-     "high": 52
+     "high": 51
     },
     "burden_rate_chas_2018_2022": 0.5,
     "by_ami": {
@@ -64443,12 +64443,12 @@
     "cost_burdened_30pct": {
      "est": 13,
      "low": 0,
-     "high": 45
+     "high": 37
     },
     "cost_burdened_50pct": {
      "est": 7,
      "low": 0,
-     "high": 45
+     "high": 37
     },
     "burden_rate_chas_2018_2022": 0.4444,
     "by_ami": {
