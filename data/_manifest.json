@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-04T06:15:24.624Z",
+    "generated_at": "2026-12-04T06:18:27.954Z",
     "root": "data/",
     "file_count": 2017,
-    "total_size_bytes": 248644607,
+    "total_size_bytes": 248647752,
     "kinds": {
       "json": 1968,
       "geojson": 35,
@@ -685,8 +685,8 @@
     {
       "path": "audit/funding-watch.json",
       "kind": "json",
-      "size_bytes": 721732,
-      "mtime": "2026-12-03T05:31:35.051Z",
+      "size_bytes": 724877,
+      "mtime": "2026-12-04T06:18:22.108Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -706,7 +706,7 @@
       ],
       "key_count": 16,
       "primary_array_key": "federal_notices",
-      "primary_array_length": 701,
+      "primary_array_length": 704,
       "primary_array_first_keys": [
         "key",
         "source",
