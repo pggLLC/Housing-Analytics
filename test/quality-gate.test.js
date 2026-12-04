@@ -45,12 +45,15 @@ function jsStrings(src) {
 }
 const SEEN_ATTRS = /\s(?:alt|title|placeholder|aria-label|aria-description|value|label)\s*=\s*("([^"]*)"|'([^']*)')/gi;
 function htmlText(src) {
+  // Inline scripts write page copy too: read their strings before the blocks are dropped.
+  const inline = [];
+  src.replace(/<script\b([^>]*)>([\s\S]*?)<\/script[^>]*>/gi, (m, attrs, code) => { if (!/\bsrc\s*=/.test(attrs)) inline.push(jsStrings(code).map(t => t.replace(/<[^>]+>/g, ' ')).join('\n')); return m; });
   const body = src.replace(/<script\b[\s\S]*?<\/script[^>]*>/gi, ' ').replace(/<style\b[\s\S]*?<\/style[^>]*>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ');
   const attrs = []; let m;
   while ((m = SEEN_ATTRS.exec(body))) attrs.push(m[2] != null ? m[2] : m[3]);
   const desc = body.match(/<meta[^>]+name=["']description["'][^>]*>/gi) || [];
   desc.forEach(t => { const c = t.match(/content=["']([^"']*)["']/i); if (c) attrs.push(c[1]); });
-  return body.replace(/<[^>]+>/g, ' ') + '\n' + attrs.join('\n');
+  return body.replace(/<[^>]+>/g, ' ') + '\n' + attrs.join('\n') + '\n' + inline.join('\n');
 }
 function visible(file) {
   const src = read(file);
@@ -76,6 +79,11 @@ const items = [];
 GROUPS.forEach(g => (g.items || []).forEach(it => { if (it.href) items.push(Object.assign({ group: g.label }, it)); }));
 for (const it of items) for (const term of Object.keys(words.jargon)) add('menu:' + it.group + ' > ' + it.label, 'jargon:' + term, count(it.label + ' . ' + (it.desc || ''), term, term === term.toUpperCase()));
 
+// A scan that reads nothing must fail, not pass as an improvement.
+const assert = require('node:assert/strict');
+assert.ok(items.length >= 20, 'the classic menu read only ' + items.length + ' items: js/navigation.js GROUPS changed shape');
+assert.ok(pages.length >= 20 && scripts.length >= 20, 'too few pages or scripts found to scan');
+
 // 2. One home in the classic menu.
 const by = (k) => { const m = {}; items.forEach(it => { const v = k === 'label' ? it.label.toLowerCase() : it.href; m[v] = (m[v] || 0) + 1; }); return m; };
 for (const [label, n] of Object.entries(by('label'))) if (n > 1) add('menu', 'same name: ' + label, n);
@@ -84,6 +92,7 @@ for (const [href, n] of Object.entries(by('href'))) if (n > 1) add('menu', 'same
 // 3. One step list.
 const rail = arrayFrom('js/components/workflow-progress.js', 'var STEPS = [');
 const bar = arrayFrom('hub/step-bar.js', 'var PATH = [');
+assert.ok(rail.length >= 3 && bar.length >= 3, 'a step list read empty: rail ' + rail.length + ', bar ' + bar.length);
 if (rail.length !== bar.length) add('steps', 'count: rail ' + rail.length + ', bar ' + bar.length, 1);
 // 'here' on the hub bar means the place page (#/place/<geoid>), the hub's needs assessment. Only the Needs Assessment
 // step may use it, and then the rail must open one of the needs assessment pages.
