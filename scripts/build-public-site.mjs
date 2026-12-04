@@ -41,7 +41,9 @@ const PUBLIC_ROOT_FILES = new Set([
   'sitemap.html',
   '_headers',
   'LICENSE',
-  'favicon.svg'
+  'favicon.svg',
+  // Phones ask for /apple-touch-icon.png by name when a visitor adds the site to a home screen.
+  'apple-touch-icon.png'
 ]);
 
 const PUBLIC_DIRECTORIES = new Set([

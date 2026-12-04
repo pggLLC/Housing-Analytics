@@ -221,8 +221,8 @@
   function market(params) {
     var g = params.get('g');
     // A site first (paul, 15 Nov 2026: "Market check should allow a site (address)"), then a whole town or county.
-    if (!g) return picker('market', 'Market check', 'Renters, rents, tax credit supply and a capture rate for a site or any Colorado place, from public data.', params.get('q'), null, siteFormHtml('', null, true));
-    var s = gather(g, 'Market check');
+    if (!g) return picker('market', 'Rental market check', 'Renters, rents, tax credit supply and a capture rate for a site or any Colorado place, from public data.', params.get('q'), null, siteFormHtml('', null, true));
+    var s = gather(g, 'Rental market check');
     if (s.html) return s.html;
     if (global.LabHna && global.LabHna.setWorking) global.LabHna.setWorking(g); // the market check's place becomes the working place
     var b60 = s.place ? s.place.bands[3] : null;
@@ -243,7 +243,7 @@
     ];
     var county = siteCounty(params, s);
     var head = lead ? T.head({
-      kind: 'tool', crumbs: T.trail('deal', 'Market check', [{ label: 'Pick a place', href: '#/market' }]), title: 'Market check: ' + siteTitle(site),
+      kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Pick a place', href: '#/market' }]), title: 'Rental market check: ' + siteTitle(site),
       answer: esc(siteWhere(site, s, county)) + ' <a href="#/market">Change site</a>',
       meta: '<span class="scope-tag">Free screen, not a market study</span> <span data-mk-area-scope>' + esc(areaScope(null)) + '</span> Town and county figures follow for comparison.',
       aside: siteFacts(site, units, tier, cap, county, popOf(params) === 'older') +
@@ -251,7 +251,7 @@
         '<a class="button-link secondary" href="' + esc(useHere(params)) + '">Use this site in a project</a></div>' +
         (popOf(params) === 'older' ? '<p class="note">The full Market Analysis counts family renters for now; the older-adult count is on this page.</p>' : '')
     }) + tractSection(params, s, g) : T.head({
-      kind: 'tool', crumbs: T.trail('deal', 'Market check', [{ label: 'Pick a place', href: '#/market' }]), title: 'Market check: ' + s.entry.label,
+      kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Pick a place', href: '#/market' }]), title: 'Rental market check: ' + s.entry.label,
       answer: 'Who rents here, what they can pay, how rents compare with what a tax credit home can charge, how much tax credit housing the county has, and the capture rate a project would need.',
       meta: '<span class="scope-tag">Free screen, not a market study</span> Town figures are for ' + esc(s.entry.label) + '. Supply and the tax credit rent limit are county-wide, the closest public stand-in for a market area.',
       facts: facts
@@ -398,11 +398,11 @@
 
   function forSale(params) {
     var g = params.get('g');
-    if (!g) return picker('for-sale', 'For-sale and ownership', 'What households at each income can pay for a home, against what homes cost, and how shared-equity resale formulas play out. Free.', params.get('q'));
-    var s = gather(g, 'For-sale and ownership');
+    if (!g) return picker('for-sale', 'Buyer market check', 'What households at each income can pay for a home, against what homes cost, and how shared-equity resale formulas play out. Free.', params.get('q'));
+    var s = gather(g, 'Buyer market check');
     if (s.html) return s.html;
     var V = global.LabViz, OF = global.OwnershipFinance, OR = global.OwnershipResale;
-    if (!OF || !OR) return T.head({ kind: 'tool', crumbs: T.trail('deal', 'For-sale and ownership'), title: 'For-sale and ownership' }) + '<p class="callout">The site’s ownership engines did not load.</p>';
+    if (!OF || !OR) return T.head({ kind: 'tool', crumbs: T.trail('deal', 'Buyer market check'), title: 'Buyer market check' }) + '<p class="callout">The site’s ownership engines did not load.</p>';
     var r = reachPart(s), ami = r.ami, home = r.home, homeM = r.homeM, at80 = r.at80, reach = r.fig;
     var sold = salesOf(s);
 
@@ -445,7 +445,7 @@
     ];
     var rec = val(s.c, 'ownership_need_recommendation');
     return T.head({
-      kind: 'tool', crumbs: T.trail('deal', 'For-sale and ownership', [{ label: 'Pick a place', href: '#/for-sale' }]), title: 'For-sale and ownership: ' + s.entry.label,
+      kind: 'tool', crumbs: T.trail('deal', 'Buyer market check', [{ label: 'Pick a place', href: '#/for-sale' }]), title: 'Buyer market check: ' + s.entry.label,
       answer: 'Who can buy here, how far each income falls short of the typical home, and how deed-restricted resale formulas keep homes affordable.',
       meta: '<span class="scope-tag">Free screen, not a for-sale study</span>' + (rec ? ' The HNA reads this place as: ' + esc(rec) + '.' : ''),
       facts: facts.filter(Boolean)
@@ -714,7 +714,7 @@
     }
     if (!form.dataset || form.dataset.mkUse == null) return;
     ev.preventDefault();
-    var params = mp(), g = form.dataset.mkUse, s = gather(g, 'Market check');
+    var params = mp(), g = form.dataset.mkUse, s = gather(g, 'Rental market check');
     if (s.html) return;
     var site = siteOf(params), r = radiusOf(params, site), county = siteCounty(params, s);
     var cent = site && r ? UI.load(CENTROIDS) : { data: { cent: {} } };

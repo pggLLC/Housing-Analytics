@@ -213,7 +213,7 @@
       '<p class="count" role="status">' + (rows.length > 150 ? 'Showing 150 of ' + rows.length : rows.length) + ' places, sorted by ' + esc(sortedBy.toLowerCase()) + '.' + (hide ? ' ' + thinCount + ' places with thin survey data are hidden.' : ' Places with thin survey data come after the rest.') + ' Thin data means we know less about a place, not that its need is lower.</p>' + townMap(rows, x.data, sortedBy) + table +
       '<p class="metric-source">' + Pl.srcLine([['HUD QCT and DDA designations, ' + esc(String(x.data.dda.designationYear || '')), 'https://www.huduser.gov/portal/datasets/qct.html'], ['CHFA Housing Tax Credit property list, ' + String(shared.data.lihtc.fetchedAt).slice(0, 10), shared.data.lihtc.source], ['Census ACS 2020–2024', Pl.SRC.acsGap], ['Census TIGER 2024 place and tract boundaries', 'https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html']]) + '</p>' +
       '<div class="callout">These are facts, not a ranking or a prediction of CHFA points. A Small Area DDA counts only for a site inside the ZIP. Awards match by city name, so a project listed under a neighboring city is not counted here. The full Opportunity Finder adds COHO’s weighted screen, maps and local support.</div>' +
-      T.next('Next', [{ href: '#/market', label: 'Market check a place' }, { href: LIVE + 'lihtc-opportunity-finder.html' + (/^\d{5,7}$/.test(params.get('g') || '') ? '?geoid=' + params.get('g') : ''), label: 'Full Opportunity Finder ↗', secondary: true }]);
+      T.next('Next', [{ href: '#/market', label: 'Rental market check for a place' }, { href: LIVE + 'lihtc-opportunity-finder.html' + (/^\d{5,7}$/.test(params.get('g') || '') ? '?geoid=' + params.get('g') : ''), label: 'Full Opportunity Finder ↗', secondary: true }]);
   }
   document.addEventListener('input', function (ev) {
     var form = ev.target.form;
@@ -504,7 +504,7 @@
       '<div class="rec-cards">' + cards + '</div>' +
       recorded(r, g, sel, saved) + figureSources(r, g) +
       '<p class="metric-source">Assembled by the site’s recommendation contract from the HNA digest' + (c.digest.generated_from && c.digest.generated_from.ranking_index_generated_at ? ', built ' + esc(String(c.digest.generated_from.ranking_index_generated_at).slice(0, 10)) : '') + '. Transit: CDOT and transit agency stops, OEDIT zone status.</p>' +
-      T.next('Next', [{ href: '#/report?g=' + encodeURIComponent(g), label: 'Free report for ' + shortName(entry.label) }, { href: '#/deal-calculator?g=' + encodeURIComponent(g), label: 'Deal Calculator', secondary: true }, { href: '#/market?g=' + encodeURIComponent(g), label: 'Market check', secondary: true }]);
+      T.next('Next', [{ href: '#/report?g=' + encodeURIComponent(g), label: 'Free report for ' + shortName(entry.label) }, { href: '#/deal-calculator?g=' + encodeURIComponent(g), label: 'Deal Calculator', secondary: true }, { href: '#/market?g=' + encodeURIComponent(g), label: 'Rental market check', secondary: true }]);
   }
 
   Shell.views.finder = finder;

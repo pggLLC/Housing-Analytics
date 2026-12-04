@@ -1,10 +1,10 @@
 {
   "meta": {
-    "generated_at_utc": "2026-11-27T16:56:30Z",
+    "generated_at_utc": "2026-12-04T15:18:26Z",
     "total_urls": 436,
-    "broken_count": 50,
-    "warning_count": 44,
-    "ok_count": 342,
+    "broken_count": 51,
+    "warning_count": 64,
+    "ok_count": 321,
     "notes": "WAF-protected city portals often return 403/406 to bare HEAD scrapers but load normally in real browsers \u2014 those are surfaced as 'warning' not 'broken'. True 404 / 5xx / DNS-dead URLs are reported as 'broken' and need a real fix."
   },
   "broken": [
@@ -30,15 +30,6 @@
       ]
     },
     {
-      "url": "https://northsuburban.com/",
-      "status": 404,
-      "found_in": [
-        "local-resources / place:0854330/hospital",
-        "local-resources / place:0877290/hospital",
-        "local-resources / place:0877290/majorEmployers[0]"
-      ]
-    },
-    {
       "url": "https://slvrmc.org/",
       "status": 0,
       "found_in": [
@@ -54,6 +45,14 @@
         "local-resources / county:08065/majorEmployers[1]",
         "local-resources / place:0844320/hospital",
         "local-resources / place:0844320/majorEmployers[1]"
+      ]
+    },
+    {
+      "url": "https://swedishhospital.com/",
+      "status": 0,
+      "found_in": [
+        "local-resources / place:0824785/hospital",
+        "local-resources / place:0824785/majorEmployers[0]"
       ]
     },
     {
@@ -125,6 +124,14 @@
       ]
     },
     {
+      "url": "https://www.cityofaspen.com/",
+      "status": 0,
+      "found_in": [
+        "local-resources / place:0803620/housingLead",
+        "local-resources / place:0803620/majorEmployers[2]"
+      ]
+    },
+    {
       "url": "https://www.co.montezuma.co.us/",
       "status": 0,
       "found_in": [
@@ -168,6 +175,14 @@
       "found_in": [
         "local-resources / place:0842110/majorEmployers[1]",
         "local-resources / place:0842110/schoolDistrict"
+      ]
+    },
+    {
+      "url": "https://www.englewoodco.gov/government/city-departments/community-development/housing/affordable-housing-task-force",
+      "status": 404,
+      "found_in": [
+        "policy-progress / Englewood / dedicated_income",
+        "policy-progress / Englewood / land_banking"
       ]
     },
     {
@@ -220,15 +235,6 @@
       "found_in": [
         "local-resources / place:0817760/majorEmployers[2]",
         "local-resources / place:0817760/schoolDistrict"
-      ]
-    },
-    {
-      "url": "https://www.montrosehealth.com/",
-      "status": 0,
-      "found_in": [
-        "local-resources / county:08085/majorEmployers[0]",
-        "local-resources / place:0851745/hospital",
-        "local-resources / place:0851745/majorEmployers[0]"
       ]
     },
     {
@@ -398,6 +404,40 @@
   ],
   "warnings": [
     {
+      "url": "https://greeleyschools.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / county:08123/majorEmployers[3]",
+        "local-resources / place:0832155/majorEmployers[4]",
+        "local-resources / place:0832155/schoolDistrict"
+      ]
+    },
+    {
+      "url": "https://www.adams12.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / county:08001/majorEmployers[0]",
+        "local-resources / place:0854330/schoolDistrict",
+        "local-resources / place:0877290/majorEmployers[1]",
+        "local-resources / place:0877290/schoolDistrict"
+      ]
+    },
+    {
+      "url": "https://www.adams14.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / place:0816495/majorEmployers[1]",
+        "local-resources / place:0816495/schoolDistrict"
+      ]
+    },
+    {
+      "url": "https://www.arapahoegov.com/",
+      "status": 403,
+      "found_in": [
+        "local-resources / county:08005/majorEmployers[2]"
+      ]
+    },
+    {
       "url": "https://www.arvadaco.gov/1155/Affordable-Housing-in-Arvada",
       "status": 403,
       "found_in": [
@@ -436,6 +476,21 @@
       ]
     },
     {
+      "url": "https://www.bvsd.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / county:08013/majorEmployers[1]",
+        "local-resources / place:0807850/majorEmployers[5]",
+        "local-resources / place:0807850/schoolDistrict",
+        "local-resources / place:0809280/majorEmployers[2]",
+        "local-resources / place:0809280/schoolDistrict",
+        "local-resources / place:0841835/majorEmployers[0]",
+        "local-resources / place:0841835/schoolDistrict",
+        "local-resources / place:0846355/schoolDistrict",
+        "local-resources / place:0875640/schoolDistrict"
+      ]
+    },
+    {
       "url": "https://www.c3gov.com/",
       "status": 403,
       "found_in": [
@@ -458,6 +513,14 @@
         "policy-progress / Centennial / dedicated_income",
         "policy-progress / Centennial / hna",
         "policy-progress / Centennial / land_banking"
+      ]
+    },
+    {
+      "url": "https://www.cherrycreekschools.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / county:08005/majorEmployers[1]",
+        "local-resources / place:0812815/schoolDistrict"
       ]
     },
     {
@@ -508,6 +571,37 @@
       ]
     },
     {
+      "url": "https://www.d11.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / county:08041/majorEmployers[8]",
+        "local-resources / place:0816000/schoolDistrict"
+      ]
+    },
+    {
+      "url": "https://www.d51schools.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / county:08077/majorEmployers[2]",
+        "local-resources / place:0828745/majorEmployers[2]",
+        "local-resources / place:0831660/majorEmployers[0]",
+        "local-resources / place:0831660/schoolDistrict"
+      ]
+    },
+    {
+      "url": "https://www.dcsdk12.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / county:08035/majorEmployers[0]",
+        "local-resources / place:0812415/majorEmployers[0]",
+        "local-resources / place:0812415/schoolDistrict",
+        "local-resources / place:0836410/schoolDistrict",
+        "local-resources / place:0845955/schoolDistrict",
+        "local-resources / place:0857630/majorEmployers[1]",
+        "local-resources / place:0857630/schoolDistrict"
+      ]
+    },
+    {
       "url": "https://www.drcog.org/growth-development/regional-housing-needs-assessment",
       "status": 403,
       "found_in": [
@@ -515,11 +609,30 @@
       ]
     },
     {
-      "url": "https://www.englewoodco.gov/government/city-departments/community-development/housing/affordable-housing-task-force",
+      "url": "https://www.eagleschools.net/",
       "status": 403,
       "found_in": [
-        "policy-progress / Englewood / dedicated_income",
-        "policy-progress / Englewood / land_banking"
+        "local-resources / county:08037/majorEmployers[4]",
+        "local-resources / place:0804110/schoolDistrict",
+        "local-resources / place:0822200/majorEmployers[2]",
+        "local-resources / place:0822200/schoolDistrict",
+        "local-resources / place:0833695/schoolDistrict",
+        "local-resources / place:0880040/schoolDistrict"
+      ]
+    },
+    {
+      "url": "https://www.englewoodschools.net/",
+      "status": 403,
+      "found_in": [
+        "local-resources / place:0824785/majorEmployers[2]",
+        "local-resources / place:0824785/schoolDistrict"
+      ]
+    },
+    {
+      "url": "https://www.estesschools.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / place:0825115/schoolDistrict"
       ]
     },
     {
@@ -546,6 +659,15 @@
       ]
     },
     {
+      "url": "https://www.garfield16.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / place:0805120/schoolDistrict",
+        "local-resources / place:0857400/majorEmployers[2]",
+        "local-resources / place:0857400/schoolDistrict"
+      ]
+    },
+    {
       "url": "https://www.hrrmc.com/",
       "status": 403,
       "found_in": [
@@ -554,6 +676,20 @@
         "local-resources / place:0810105/majorEmployers[0]",
         "local-resources / place:0867280/hospital",
         "local-resources / place:0867280/majorEmployers[0]"
+      ]
+    },
+    {
+      "url": "https://www.jeffcopublicschools.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / county:08059/majorEmployers[0]",
+        "local-resources / place:0803455/majorEmployers[0]",
+        "local-resources / place:0803455/schoolDistrict",
+        "local-resources / place:0830835/schoolDistrict",
+        "local-resources / place:0843000/majorEmployers[1]",
+        "local-resources / place:0843000/schoolDistrict",
+        "local-resources / place:0884440/majorEmployers[1]",
+        "local-resources / place:0884440/schoolDistrict"
       ]
     },
     {
@@ -629,6 +765,15 @@
       ]
     },
     {
+      "url": "https://www.mcsd.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / county:08085/majorEmployers[2]",
+        "local-resources / place:0851745/majorEmployers[2]",
+        "local-resources / place:0851745/schoolDistrict"
+      ]
+    },
+    {
       "url": "https://www.newcastlecolorado.org/",
       "status": 403,
       "found_in": [
@@ -643,10 +788,46 @@
       ]
     },
     {
+      "url": "https://www.psdschools.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / county:08069/majorEmployers[2]",
+        "local-resources / place:0827425/schoolDistrict"
+      ]
+    },
+    {
+      "url": "https://www.pueblod60.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / county:08101/majorEmployers[3]",
+        "local-resources / place:0862000/majorEmployers[3]",
+        "local-resources / place:0862000/schoolDistrict"
+      ]
+    },
+    {
+      "url": "https://www.sd27j.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / place:0808675/majorEmployers[1]",
+        "local-resources / place:0808675/schoolDistrict"
+      ]
+    },
+    {
       "url": "https://www.secha.net/",
       "status": 403,
       "found_in": [
         "local-resources / county:08071/advocacy[1]"
+      ]
+    },
+    {
+      "url": "https://www.summitk12.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / county:08117/majorEmployers[4]",
+        "local-resources / place:0808400/schoolDistrict",
+        "local-resources / place:0820440/schoolDistrict",
+        "local-resources / place:0828690/schoolDistrict",
+        "local-resources / place:0870525/schoolDistrict"
       ]
     },
     {
@@ -655,6 +836,14 @@
       "found_in": [
         "local-resources / county:08001/majorEmployers[3]",
         "local-resources / place:0816495/majorEmployers[0]"
+      ]
+    },
+    {
+      "url": "https://www.thompsonschools.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / place:0846465/majorEmployers[1]",
+        "local-resources / place:0846465/schoolDistrict"
       ]
     },
     {
@@ -729,6 +918,14 @@
       ]
     },
     {
+      "url": "https://www.westminsterpublicschools.org/",
+      "status": 403,
+      "found_in": [
+        "local-resources / place:0883835/majorEmployers[1]",
+        "local-resources / place:0883835/schoolDistrict"
+      ]
+    },
+    {
       "url": "https://www.windsorco.gov/",
       "status": 403,
       "found_in": [
@@ -736,5 +933,5 @@
       ]
     }
   ],
-  "ok_count": 342
+  "ok_count": 321
 }

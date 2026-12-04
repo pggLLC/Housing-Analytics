@@ -615,7 +615,7 @@
       // proposal item 6, paul "go remaining duplicates", 18 Nov 2026).
       sec('site-sel', 'Where to build', '<div class="dd-cards">' + card({ from: 'Opportunity Finder', href: '#/finder', title: 'Every Colorado town on the facts for 4% and 9% deals',
         more: 'Sort towns by renters short at 60% AMI, basis boost (QCT and DDA) and years since the last award; it sets no score. To test one site, the Market check draws its market area and reads the capture rate.',
-        also: [{ href: '#/market', label: 'Market check' }, { href: '#/data/map?layer=qct', label: 'Data map' }] }) + '</div>') +
+        also: [{ href: '#/market', label: 'Rental market check' }, { href: '#/data/map?layer=qct', label: 'Data map' }] }) + '</div>') +
       sec('sig-sources', 'Data sources', list([ext('https://data.census.gov/', 'ACS 5-year, Census Bureau (B25070, B25014, B11001)'), ext('https://www.huduser.gov/portal/datasets/lihtc.html', 'HUD LIHTC tax credit database'), ext('https://www.chfainfo.com/', 'CHFA, Colorado Housing and Finance Authority'),
         ext('https://fred.stlouisfed.org/', 'FRED economic series and housing starts'), ext('https://www.bls.gov/lau/', 'BLS LAUS unemployment and employed residents'), ext('https://cdola.colorado.gov/commitment-filings', 'Prop 123: DOLA commitment filings'), ext('https://lehd.ces.census.gov/', 'LEHD / LODES commuting flows')]) +
         '<p><a href="#/data/sources">Every data source →</a> · <a href="#/data/trust?at=trust-today">Data freshness →</a></p>');
@@ -1270,6 +1270,20 @@
     var still = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
     ch.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
   }
+  // A link that names a chapter (#/places/deep-dive?tab=history, as the Places menu's Historical trends does) lands
+  // on it: the chapter is drawn open, and once the page has its data the view moves to it (paul, 4 Dec 2026).
+  function landOnTab() {
+    if (!onDeepDive()) return;
+    var m = location.hash.match(/[?&]tab=([a-z0-9-]+)/i), tries = 0;
+    if (!m) return;
+    (function go() {
+      var ch = document.getElementById('dd-ch-' + m[1]);
+      if (ch && ch.open) { ch.scrollIntoView({ block: 'start' }); return; }
+      if (++tries < 40) setTimeout(go, 250);
+    })();
+  }
+  if (typeof global.addEventListener === 'function') global.addEventListener('hashchange', landOnTab);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', landOnTab); else landOnTab();
   function redraw(focusId) {
     var y = global.scrollY; Shell.render();
     global.scrollTo(0, y);

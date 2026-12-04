@@ -421,7 +421,9 @@
       var o = ''; for (var y = minY; y <= maxY; y++) o += '<option value="' + y + '"' + (y === cur ? ' selected' : '') + '>' + y + '</option>';
       return '<label class="opp-menu"><span>' + label + '</span><select data-opp-menu="' + k + '" data-default="' + dflt + '">' + o + '</select></label>';
     };
-    var yearPick = '<div class="opp-menus" role="group" aria-label="Years">' + yearMenu('from', 'From year', from, fromDflt) + yearMenu('to', 'To year', to, maxY) + '</div>';
+    // The year pickers fold behind one line naming the years shown (word plan, 4 Dec 2026); open when the reader narrowed them.
+    var yearPick = '<details class="kit-fold money-years"' + (from !== fromDflt || to !== maxY ? ' open' : '') + '><summary>Years shown: ' + from + (to !== from ? ' to ' + to : '') + '. Change years</summary>' +
+      '<div class="opp-menus" role="group" aria-label="Years">' + yearMenu('from', 'From year', from, fromDflt) + yearMenu('to', 'To year', to, maxY) + '</div></details>';
     var all = M.filter(base, { agency: agency });
     var picked = county ? M.filter(all, { county: county }) : all;
     var sum = M.summarise(picked);
@@ -453,7 +455,7 @@
       return '<div class="agency-card"><p class="lever-title">' + esc(M.AGENCIES[k].label) + '</p><p class="metric-value">' + esc(measureText(b, k)) + '</p>' +
         '<p class="dq-n">' + num(b.awards) + ' awards' + (b.homes != null ? ', ' + num(b.homes) + ' homes' : '') +
         // The live page's split line (js/agency-funding.js splitList): CHFA's 4% bond deals outside the rounds print no credit.
-        (k === 'CHFA' && whole.bondDeals && whole.bondDeals.awards ? ' (' + num(whole.bondDeals.awards) + ' of them 4% bond deals outside the rounds, ' + num(whole.bondDeals.homes) + ' homes, credit amount not printed)' : '') + '</p><p class="dq-what">' + esc(M.AGENCIES[k].plain) + '</p></div>';
+        (k === 'CHFA' && whole.bondDeals && whole.bondDeals.awards ? ' (' + num(whole.bondDeals.awards) + ' of them 4% bond deals outside the rounds, ' + num(whole.bondDeals.homes) + ' homes, credit amount not printed)' : '') + '</p><details class="kit-fold"><summary>What ' + esc(M.AGENCIES[k].label) + ' does</summary><p class="dq-what">' + esc(M.AGENCIES[k].plain) + '</p></details></div>';
     }).join('') + '</div>';
     // County map: one hue, light to dark, by the chosen measure. A county opens its awards.
     // The live page opens per resident (js/agency-funding.js state.norm 'per'): homes per 1,000 residents, or dollars or
@@ -498,8 +500,10 @@
         amountNote: a.agency === 'CHFA' ? 'credits a year' : (a.dollarsBasis === 'requested' ? 'requested' : ''), url: a.sourceUrl, source: a.sourceTitle, developer: a.developer };
     });
     return headFor({ ledger: s.data.ledger, rows: s.data.rows, dola: s.data.dola, documents: s.data.documents }) + chips + yearPick + UI.intro('Where has state housing money gone?', finding) +
-      (county ? '<p><a href="' + esc(q('county', null)) + '">← All of Colorado</a></p>' : '') + cards + map +
+      (county ? '<p><a href="' + esc(q('county', null)) + '">← All of Colorado</a></p>' : '') +
+      // The funding flow comes first, right under the answer (visual redesign, 4 Dec 2026): who paid for what, drawn.
       flowFigure(d, picked, county ? ' in ' + where : '', params.get('flow'), function (k) { return q('flow', k); }) + T.source('CHFA, OEDIT and DOLA award lists, as gathered by COHO', LIVE + 'where-housing-money-goes.html', day(d.ledger.meta && d.ledger.meta.generated_at)) +
+      cards + map +
       matrix(d, county ? M.filter(base, { county: county }) : base, MATRIX_ROWS[params.get('rows')] ? params.get('rows') : (county ? 'town' : 'county'), q) + T.source('CHFA, OEDIT and DOLA award lists, as gathered by COHO', LIVE + 'where-housing-money-goes.html', day(d.ledger.meta && d.ledger.meta.generated_at)) +
       '<h2>Every award' + (county ? ' in ' + esc(where) : '') + '</h2>' +
       UI.table('money-awards', 'Each award, as its list prints it', [
@@ -826,7 +830,7 @@
     ['#/digest', 'Sunday digest', 'This week in Colorado housing news, every item linked to its source.'],
     ['#/places/deep-dive', 'Colorado deep dive', 'Tax credit projects, QCTs and DDAs by county.'],
     ['#/places', 'Housing needs assessment', 'Housing need for any Colorado place.'],
-    ['#/market', 'Market check', 'Renters, rents, supply and a capture rate for a place. The full market analysis is for members.']
+    ['#/market', 'Rental market check', 'Renters, rents, supply and a capture rate for a place. The full market analysis is for members.']
   ];
   var newsBase = Shell.views.news;
   if (newsBase) Shell.views.news = function () {

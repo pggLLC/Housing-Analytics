@@ -1504,7 +1504,7 @@
     // The live page's market area tools moved to its Market Analysis page; the lab's is the Market check.
     function pmaLink() {
       return '<h2>Primary market area and CHFA requirements</h2><p>Drawing the market area, CHFA’s market study requirements and the PMA checklist sit with the market check, where a site is tested.</p>' +
-        '<div class="actions"><a class="button-link" href="#/market?g=' + esc(geoid) + '">Market check for ' + esc(placeShort) + '</a>' +
+        '<div class="actions"><a class="button-link" href="#/market?g=' + esc(geoid) + '">Rental market check for ' + esc(placeShort) + '</a>' +
         '<a class="button-link secondary" href="' + esc(Pl.LIVE) + 'deal-market-analysis.html#maChfaRequirements">CHFA checklist in Market Analysis ↗</a></div>';
     }
 
@@ -1795,7 +1795,7 @@
         (t && t.nearLine ? '<p class="note"><strong>Near the line:</strong> the typical home is ' + Math.abs(t.nearLine.pct).toFixed(1) + '% ' + (t.nearLine.pct > 0 ? 'above' : t.nearLine.pct < 0 ? 'below' : 'at') + ' what ' + t.nearLine.amiPct + '% AMI can buy, so a small ' + (t.medianHomeValue > t.nearLine.linePrice ? 'fall' : 'rise') + ' in home prices or mortgage rates would make it ' + esc(CLS[t.nearLine.becomes] || t.nearLine.becomes) + '.</p>' : '') +
         takeFurther(r, ownSrc) + ownStrategy(r, home) +
         '<details><summary>Caveats</summary><ul>' + (r.caveats || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></details>' +
-        '<div class="actions"><a class="button-link secondary" href="#/for-sale?g=' + esc(geoid) + '">For-sale and ownership in ' + esc(placeShort) + '</a></div>' +
+        '<div class="actions"><a class="button-link secondary" href="#/for-sale?g=' + esc(geoid) + '">Buyer market check for ' + esc(placeShort) + '</a></div>' +
         '<p class="metric-source">' + ownSrc + '</p>',
         (PLAIN[r.tenureMixRecommendation] || 'Not enough local data to answer this yet.') + (t ? ' The typical home, ' + money(t.medianHomeValue) + ', is ' + (CLS[t.classification] || t.classification) + '.' : ''));
     }
@@ -2232,7 +2232,10 @@
         '<div class="metrics">' +
         mc('HNA priority score (need and opportunity)', 'overall_need_score', function (x) { return Number(x).toFixed(1); }, 'From 0 to 100: 55% need, 45% opportunity, so not need alone') +
         mc('Statewide need and opportunity rank', 'rank', function (x) { return '#' + x; }, 'Among Colorado counties, places and CDPs. 55% need, 45% opportunity, so not need alone') +
-        '</div>' + checkNumbers();
+        '</div>' +
+        // paul, 4 Dec 2026 (card, "Free 15-year card + menu link"): the town's rent against income since 2009 moved from
+        // the member Afford chapter to the free Overview, which every visitor sees; its survey table folds.
+        fifteenYears(true) + checkNumbers();
     };
 
     t.tenure = tenure;
@@ -2691,8 +2694,9 @@
       return bars('Owners with a mortgage by share of income spent on housing', pct(over) + ' pay 30% or more. Owners without a mortgage are not in this chart.', rows, function (x) { return pct(x); }, 'homes', [acs + ', DP04', acsUrl('DP04')]);
     }
 
-    // Rent, income and rent burden in 2009, 2014 and the latest survey, for the place itself.
-    function fifteenYears() {
+    // Rent, income and rent burden in 2009, 2014 and the latest survey, for the place itself. compact folds the
+    // survey table under the chart.
+    function fifteenYears(compact) {
       if (isCounty) return '';
       var df = extraFile(EXTRA.decade), rec = df && (df.places || {})[geoid];
       var ok = function (c) { return c && Number(c.median_gross_rent) >= 200 && Number(c.median_hh_income) >= 5000; };
@@ -2712,8 +2716,8 @@
           note: 'Each point is a five-year survey, dated by its last year.',
           source: Pl.srcLine('Census ACS 5-year profiles, DP03 and DP04, ' + cs.map(function (c) { return c.year; }).join(', '), LINKS.acs)
         })) +
-        '<div class="table-scroll"><table><caption>Rent against income by survey</caption><thead><tr><th scope="col">Survey</th><th scope="col">Median rent</th><th scope="col">Median household income</th><th scope="col">Rent as share of income</th><th scope="col">Renters paying 30% or more</th></tr></thead><tbody>' +
-        cs.map(function (c) { return '<tr><th scope="row">' + vint(c) + '</th><td>' + money(c.median_gross_rent) + '/mo</td><td>' + money(c.median_hh_income) + '</td><td>' + (c.median_gross_rent * 12 / c.median_hh_income * 100).toFixed(1) + '%</td><td>' + (c.rent_burden_30_plus == null ? '' : (c.rent_burden_30_plus * 100).toFixed(1) + '%') + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+(function (h) { var Tf = global.LabTpl; return compact && Tf && Tf.fold ? Tf.fold('Rent against income by survey', cs.length + ' surveys', h, { level: 3 }) : h; })('<div class="table-scroll"><table><caption>Rent against income by survey</caption><thead><tr><th scope="col">Survey</th><th scope="col">Median rent</th><th scope="col">Median household income</th><th scope="col">Rent as share of income</th><th scope="col">Renters paying 30% or more</th></tr></thead><tbody>' +
+        cs.map(function (c) { return '<tr><th scope="row">' + vint(c) + '</th><td>' + money(c.median_gross_rent) + '/mo</td><td>' + money(c.median_hh_income) + '</td><td>' + (c.median_gross_rent * 12 / c.median_hh_income * 100).toFixed(1) + '%</td><td>' + (c.rent_burden_30_plus == null ? '' : (c.rent_burden_30_plus * 100).toFixed(1) + '%') + '</td></tr>'; }).join('') + '</tbody></table></div>') +
         '<p class="note">Rent as a share of income is a year of median rent over the median income of all households, owners and renters together. It tracks rent against incomes over time; it is not the share a typical renter pays, which the burden figures above measure. The survey home values behind this table are separate from the Zillow index quoted elsewhere on this page.</p>' +
         '<p class="metric-source">' + Pl.srcLine('Census ACS 5-year profiles, DP03 and DP04, ' + cs.map(function (c) { return c.year; }).join(', '), LINKS.acs) + '</p>';
     }
@@ -2811,7 +2815,9 @@
         mc('Yearly income short of renting the median home', 'wage_affordability_rent_gap_dollars', money, 'Income needed at 30% of pay, minus the county median wage') +
         mc('Yearly income short of buying the median home', 'wage_affordability_ownership_gap_dollars', money, 'Same test for the typical home value') +
         mc('County median wage (estimate)', 'county_median_annual_wage_estimate', money, countyName) +
-        '</div>' + buyReach() + fifteenYears() + limitsTables();
+        '</div>' + buyReach() +
+        // Moved to the Overview (paul, 4 Dec 2026; quality gate, one copy): the chapter points to it.
+        (fifteenYears(true) ? '<p class="note">How rent and income here have changed since 2009 is on the <a href="#/place/' + esc(geoid) + '">Overview</a>.</p>' : '') + limitsTables();
     };
 
     t.future = function () {
