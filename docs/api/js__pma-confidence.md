@@ -1,7 +1,7 @@
 # `js/pma-confidence.js`
 
 js/pma-confidence.js
-Heuristic confidence scoring for the PMA (Public Market Analysis) engine.
+Heuristic confidence scoring for the PMA (primary market area) engine.
 
 Computes a 0–100 confidence score from five independent factors:
   1. Data completeness  — % of tracts with non-null ACS metric values

@@ -187,11 +187,15 @@ Higher EJI burden = LOWER site suitability score.
 
 ### `_getFloodRisk(lat, lon)`
 
-Estimate flood risk (0-3) from loaded flood zone GeoJSON data.
-Uses point-in-bbox approximation for speed.
+Flood risk (0-3) for the site from the FEMA flood zones EnvironmentalScreening holds
+(market-analysis.js loads data/market/flood_zones_co.geojson into it): a point-in-polygon test, not a
+bounding box. 3 = Special Flood Hazard Area (A, AE, AO, AH, V, VE...), 2 = moderate (shaded X / X500),
+0 = outside the mapped hazard areas (Zone X). null = not assessed (the layer is still loading, failed,
+or is only the few-county sample), which the report shows as "Not assessed" rather than "None".
+This used to read window._mapLayers.flood, which nothing sets, so every site scored flood risk 0.
 @param {number} lat
 @param {number} lon
-@returns {number} 0=none, 1=low, 2=moderate, 3=high
+@returns {number|null}
 
 ### `_tractCentroidCache`
 
@@ -236,7 +240,7 @@ Orchestrate a full site analysis:
   is a place/county centroid rather than a chosen site (QCT/DDA then
   stays unknown). Defaults to 'site'.
 
-### `_walkabilityReady(lat, lon, bufferMiles)`
+### `_walkabilityReady(lat, lon, bufferMiles, site, opts)`
 
 Resolves once EpaWalkability has loaded (or failed to load) both of its
 files, so walkability is scored from the site's block group rather than

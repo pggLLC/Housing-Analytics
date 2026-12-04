@@ -46,23 +46,17 @@ Compute bounding box from ring.
 
 Point-in-polygon (ray casting).
 
+### `_pointInPolygon(lat, lon, rings)`
+
+Inside the outer ring and outside every hole (interior ring).
+
 ### `_pointInFeature(lat, lon, geometry)`
 
-Check if point (lat, lon) is inside a GeoJSON polygon/multipolygon.
+Check if point (lat, lon) is inside a GeoJSON polygon/multipolygon, holes excluded.
 
 ### `_distanceMiles(lat1, lon1, lat2, lon2)`
 
 Haversine distance in miles.
-
-### `load(floodGeoJSON, epaData)`
-
-Load environmental datasets into memory.
-In a browser environment, fetch the local JSON files.
-In Node.js (tests), pass the data directly.
-
-@param {Object|null} floodGeoJSON  - GeoJSON FeatureCollection or null
-@param {Object|null} epaData       - EPA JSON object or null
-@returns {Promise<void>}
 
 ### `assess(lat, lon, bufferMiles)`
 

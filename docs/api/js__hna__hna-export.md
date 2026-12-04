@@ -93,13 +93,41 @@ the same annualEmployment years, so the latest of those is the WAC year.
 Read from the data, never a literal: the literal said 2021 while the data
 and the page said 2023.
 
+### `_homeValueReadings(d)`
+
+The other home value readings the place page sets beside the headline
+ (hub/hna.js homeValueNote): the Census median with its 90% margin when
+ the headline is not it, and the county Assessor's recorded sales where
+ data/hna/assessor-sales.json has them. Rows: { label, display, sub }.
+
+### `_homeValueReadingsNote(rows)`
+
+Why the readings differ, saying only what the file shows.
+
 ### `_snapshotRows(d)`
 
 Executive-snapshot rows, labelled as the page's stat cards are.
 
-### `_amiGapRows(d)`
+### `CENSUS_GAP_NOTE`
 
 AMI-gap rows: numbers kept as numbers, a real 0 kept as 0.
+
+ HUD's count comes first: homes short for renters, from CHAS "affordable
+ and available", quoted from the page's own cards. It is the figure the
+ HNA tells a reader to cite. The Census rows follow, labelled for what
+ they are: renter households minus rentals priced for them, which counts
+ every cheap rental as available. A bare "80% AMI gap: 37" would be read
+ as 37 homes short.
+
+### `_hudShortFromPage()`
+
+HUD's count as the page's cards show it (renderChasAvailableShortfall);
+ a hidden card or a dash is null, never 0.
+
+### `_hudShortRawFromPage()`
+
+HUD's own homes_short at each band, before the never-falls rule (the
+ card's data-raw); null where the card shows none.
 
 ### `_lihtcRows(d)`
 
@@ -112,6 +140,19 @@ Pull a ranking-index entry for the currently-selected geography by
 matching geoid against window.HNARanking._get().allEntries. Returns
 null if the ranking module isn't loaded yet — HNA single-jurisdiction
 page doesn't load it; Compare does.
+
+### `_exportDataReady()`
+
+Resolves once the ranking index, both gap files and the sales file have loaded or failed.
+
+### `_gapRecordFor(geoid, files)`
+
+The gap record and its sign for a 7-digit place or 5-digit county, or null.
+
+### `_neverFallsCensusShort(metrics, gr)`
+
+Pure. The shown (never-falls) Census shortfall at 30/50/60/80% AMI from
+ the metrics record, with the gap file's record when it has one.
 
 ### `_acsPeriodLabel(series, year)`
 
@@ -144,3 +185,21 @@ Exports the full structured report snapshot as a JSON file.
 @param {object} [reportData] - Pre-built report object (from buildReportData).
   If omitted the function calls buildReportData() automatically.
 @param {string} [filename]   - Output filename (default: housing-needs-assessment.json)
+
+### `_picPainted(canvas)`
+
+True when a canvas has at least one painted (non-transparent) pixel.
+
+### `_chartPicture(canvasId, cssW, cssH)`
+
+A chart on the page, drawn again at cssW x cssH (CSS pixels) at 3x on a canvas of its own, from the
+ chart's own data and options. The page's chart is not touched: resizing it in place is capped at its
+ box's width, so a narrow chart came out stretched with its labels cut off.
+
+### `_locatorPicture(geo)`
+
+Where the place is. geo: { geoid, type, containingCounty }. Null when it cannot be drawn.
+
+### `_gapPicture(geoid)`
+
+Renter households and the homes priced for them, by income band, with the finding as its title.
