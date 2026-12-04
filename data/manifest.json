@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T05:55:03.829662Z",
+  "generated": "2026-12-04T05:57:59.380824Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -1209,7 +1209,7 @@
     "data/fred-data.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1315120
+      "bytes": 1315491
     },
     "data/glossary.json": {
       "featureCount": 0,
