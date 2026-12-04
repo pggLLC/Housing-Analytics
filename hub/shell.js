@@ -397,7 +397,7 @@
   function rentOwn() {
     var now = rentOwnNow();
     var pick = RENT_OWN.filter(function (r) { return r[0] === now; })[0];
-    return '<fieldset class="rent-own" id="rent-own"><legend>What are you building?</legend><div class="rent-own-opts">' +
+    return '<fieldset class="rent-own" id="rent-own" data-no-source="definition"><legend>What are you building?</legend><div class="rent-own-opts">' +
       RENT_OWN.map(function (r) {
         return '<label class="rent-own-opt"><input type="radio" name="rent-own" value="' + esc(r[0]) + '"' + (r[0] === now ? ' checked' : '') + '>' +
           '<span><strong>' + esc(r[1]) + '</strong><span class="note">' + esc(r[2]) + '</span></span></label>';

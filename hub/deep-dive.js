@@ -1282,7 +1282,7 @@
       if (++tries < 40) setTimeout(go, 250);
     })();
   }
-  global.addEventListener('hashchange', landOnTab);
+  if (typeof global.addEventListener === 'function') global.addEventListener('hashchange', landOnTab);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', landOnTab); else landOnTab();
   function redraw(focusId) {
     var y = global.scrollY; Shell.render();
