@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T02:15:17.851Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T03:56:41.612Z. Do not edit by hand.
 
 ---
 
@@ -33,7 +33,7 @@
 | `dashboard-data-sources-ui.html` | Data Sources Dashboard | COHO Analytics | 38.3 KB |
 | `dashboard.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `data-explorer.html` | Data Explorer | COHO Analytics | 17.7 KB |
-| `data-hub.html` | Data and methods · COHO Analytics | 7.5 KB |
+| `data-hub.html` | Data and methods · COHO Analytics | 7.7 KB |
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.0 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.1 KB |
@@ -59,7 +59,7 @@
 | `housing-legislation-2026.html` | Policy &amp; Legislation | COHO Analytics | 25.7 KB |
 | `housing-needs-assessment.html` | Housing Needs Assessment | COHO Analytics | 265.7 KB |
 | `ic-summary.html` | IC Summary — COHO Analytics | 18.2 KB |
-| `index.html` | COHO Analytics · Colorado affordable housing data | 9.5 KB |
+| `index.html` | COHO Analytics · Colorado affordable housing data | 9.7 KB |
 | `insights.html` | Research &amp; Analysis | COHO Analytics | 20.2 KB |
 | `land-banking-awards.html` | Prop 123 Land Banking Awards | COHO Analytics | 13.2 KB |
 | `land-value.html` | Land Value &amp; Negotiation | COHO Analytics | 20.3 KB |
@@ -77,7 +77,7 @@
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
 | `places-hub.html` | Places and need · COHO Analytics | 8.2 KB |
 | `policy-briefs.html` | Housing News | COHO Analytics | 53.6 KB |
-| `policy-hub.html` | Policy and research · COHO Analytics | 7.7 KB |
+| `policy-hub.html` | Policy and research · COHO Analytics | 7.8 KB |
 | `preservation.html` | Preservation Inventory | COHO Analytics | 16.7 KB |
 | `privacy-policy.html` | Privacy Policy | COHO Analytics | 12.4 KB |
 | `recommendation.html` | Recommendation | COHO Analytics | 15.2 KB |
@@ -2446,14 +2446,14 @@
 | `test/hna-view-content-parity.test.js` | 6.9 KB |
 | `test/hna-workflow-autosave.test.js` | 4.2 KB |
 | `test/hna-zero-population-wording.test.js` | 3.1 KB |
-| `test/home-answer-card.test.js` | 11.9 KB |
-| `test/home-jurisdiction-search.test.js` | 8.7 KB |
+| `test/home-answer-card.test.js` | 15.8 KB |
+| `test/home-jurisdiction-search.test.js` | 10.5 KB |
 | `test/home-need-map-legend-colors.test.js` | 4.1 KB |
 | `test/home-step-cards-match-destinations.test.js` | 5.4 KB |
 | `test/home-value-integrity.test.mjs` | 19.1 KB |
 | `test/homeownership-programs.test.js` | 8.7 KB |
-| `test/homepage-claims.test.js` | 20.9 KB |
-| `test/homepage-job-routing.test.js` | 14.0 KB |
+| `test/homepage-claims.test.js` | 24.1 KB |
+| `test/homepage-job-routing.test.js` | 14.2 KB |
 | `test/homepage-snapshot.test.js` | 16.8 KB |
 | `test/homes-short-agreement.test.js` | 4.4 KB |
 | `test/housekeeping-neutral-defaults.test.js` | 6.2 KB |
@@ -2518,7 +2518,7 @@
 | `test/lof-lazy-oz.test.js` | 1.4 KB |
 | `test/map-container-resize.test.js` | 3.1 KB |
 | `test/map-pane-order.test.js` | 3.6 KB |
-| `test/market-analysis-hub-page.test.mjs` | 66.7 KB |
+| `test/market-analysis-hub-page.test.mjs` | 66.9 KB |
 | `test/market-construction.test.js` | 6.5 KB |
 | `test/market-direction-tab.test.mjs` | 25.6 KB |
 | `test/market-geography-binding.test.mjs` | 17.9 KB |
