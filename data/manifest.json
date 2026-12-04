@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T15:07:32.552878Z",
+  "generated": "2026-12-04T15:18:36.092929Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9989,7 +9989,7 @@
     "data/reports/developer-url-health.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 21131
+      "bytes": 27561
     },
     "data/reports/repo-link-audit.json": {
       "featureCount": 0,
