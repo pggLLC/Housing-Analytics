@@ -384,6 +384,8 @@
     lihtc: FILES.lihtc, preservation: FILES.preservation, landBank: FILES.landBank, roundOne: FILES.roundOne, roundTwo: FILES.roundTwo,
     hud: 'data/affordable-housing/preservation/hud-multifamily-assisted.json',
     usda: 'data/affordable-housing/preservation/usda-rural-housing.json',
+    // DOH's mobile home park registry (HA #2529): parks are public, sale notices stay with members (paul, 26 Oct).
+    parks: 'data/affordable-housing/preservation/doh-mobile-home-parks.json',
     awards: 'data/policy/funding-awards/award-rows.json',
     counties: 'data/boundaries/counties_co.geojson',
     // HUD's Section 8 and 202/811 contract list, the property pages the live site has checked, and the
@@ -467,8 +469,47 @@
     // Map kit part 2 (Gemini round 15, pick 3): each list has its own shape as well as its colour.
     { id: 'chfa', label: 'CHFA preservation map', cls: 'pm-chfa', shape: 'circle' },
     { id: 'hud', label: 'HUD-assisted', cls: 'pm-hud', shape: 'square' },
-    { id: 'usda', label: 'USDA rural', cls: 'pm-usda', shape: 'triangle' }
+    { id: 'usda', label: 'USDA rural', cls: 'pm-usda', shape: 'triangle' },
+    { id: 'parks', label: 'Mobile home parks', cls: 'pm-mhp', shape: 'diamond', unit: 'lots', src: 'DOH registry' }
   ];
+  // Mobile home parks (paul, 2 Dec 2026, "Do it", pick 3). DOH's registry, built by HA #2529 and shown on no page
+  // until now. Residents usually own the home and rent the lot, so a park sale is a preservation question. Parks and
+  // lot counts are public; DOH's list of parks with sale notices stays with members (paul, 26 Oct 2026).
+  function parksSection(d) {
+    var P = d.parks, m = P.meta || {}, T = global.LabTpl;
+    var props = P.features.map(function (f) { return f.properties; });
+    var lots = props.reduce(function (t, p) { return t + (count(p.N_UNITS) || 0); }, 0);
+    var own = props.filter(function (p) { return p.community_owned; });
+    var ownLots = own.reduce(function (t, p) { return t + (count(p.N_UNITS) || 0); }, 0);
+    var homeLots = props.reduce(function (t, p) { return t + (count(p.lots_owner_home) || 0); }, 0);
+    var rentedLots = props.reduce(function (t, p) { return t + (count(p.lots_park_owned_rented) || 0); }, 0);
+    var byCounty = UI.tally(props, function (p) { return p.CNTY_NAME ? String(p.CNTY_NAME).trim() : null; }, function (p) { return count(p.N_UNITS) || 0; });
+    var fetched = m.fetched_at ? String(m.fetched_at).slice(0, 10) : '';
+    var src = T.source(m.source || 'Colorado Division of Housing, Mobile Home Park Oversight', m.source_url || 'https://doh.colorado.gov/mobile-home-parks', fetched ? 'fetched ' + fetched : '');
+    var want = chosen('mh.county');
+    var rows = props.filter(function (p) { return !want || String(p.CNTY_NAME || '').trim() === want; }).map(function (p) {
+      return { id: p.REGISTRATION, name: String(p.PROJECT || '').trim(), addr: p.PROJ_ADD, city: cityCase(p.PROJ_CTY), county: p.CNTY_NAME ? String(p.CNTY_NAME).trim() : 'Not given', zip: p.Zip != null ? String(p.Zip) : null, lots: count(p.N_UNITS), owned: p.community_owned ? 'Yes' + (p.community_purchase_year ? ', ' + p.community_purchase_year : '') : null };
+    });
+    return '<section id="p-parks" tabindex="-1"><h2>Mobile home parks</h2>' +
+      '<p class="chapter-finding">The Colorado Division of Housing registers <strong>' + num(props.length) + ' mobile home parks with ' + num(lots) + ' lots</strong>. ' + num(own.length) + ' of them, with ' + num(ownLots) + ' lots, are owned by their residents.</p>' +
+      '<p>In most parks people own their home but rent the ground under it, so a sale or a rent rise can push out households who cannot easily move the home. The registry counts ' + num(homeLots) + ' lots holding a resident-owned home and ' + num(rentedLots) + ' where the park owns the home and rents it. <a href="#/guide/preservation">Preservation in Colorado</a> covers park sales and residents’ chance to buy.</p>' +
+      UI.bars('Mobile home park lots by county (12 largest)', 'Every registered park, by the county DOH lists', byCounty.slice(0, 12).map(function (r) { return [r[0] + ' County', r[1]]; }), num) + src +
+      menus(menu('mh.county', 'County', [['', 'All counties']].concat(byCounty.map(function (r) { return r[0]; }).sort().map(function (c) { return [c, c]; })))) +
+      (want ? '<p class="chapter-finding" role="status">' + num(rows.length) + ' parks with ' + num(rows.reduce(function (t, r) { return t + (r.lots || 0); }, 0)) + ' lots in ' + esc(want) + ' County.</p>' : '') +
+      csvLink('doh-mobile-home-parks', 'Download these parks (CSV)', ['Registration', 'Park', 'Address', 'City', 'County', 'ZIP', 'Lots', 'Owned by residents'],
+        rows.map(function (r) { return [r.id, r.name, r.addr, r.city, r.county, r.zip, r.lots, r.owned]; })) +
+      UI.table('parks', 'Mobile home parks', [
+        { key: 'name', label: 'Park' },
+        { key: 'addr', label: 'Address' },
+        { key: 'city', label: 'City' },
+        { key: 'county', label: 'County', tip: 'As the Division of Housing lists it' },
+        { key: 'zip', label: 'ZIP' },
+        { key: 'lots', label: 'Lots', num: true, fmt: num, tip: 'Total lots DOH lists for the park' },
+        { key: 'owned', label: 'Owned by residents', tip: 'From DOH’s list of community-owned parks, with the purchase year where given' }
+      ], rows, { noun: 'parks', placeholder: 'Name, address or city' }) + src +
+      '<p class="note">' + esc(m.caveat || '') + ' Owner and manager names, and DOH’s list of parks with sale notices, are left out of this public page.</p></section>';
+  }
+
   function presMap(d) {
     var outline = d.counties.features.map(function (f) {
       var rings = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
@@ -481,24 +522,24 @@
       insetGroups.push({ cls: L.cls, layer: L.id, dots: feats.map(function (f) {
         var p = f.properties;
         return { lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], r: Math.max(3, Math.min(12, Math.sqrt(p.N_UNITS || 1) * 0.75)), shape: L.shape, href: L.id === 'chfa' ? '#/opportunity/preservation/' + esc(p.RecordID) : null,
-          label: esc(String(p.PROJECT).trim() + ', ' + String(p.PROJ_CTY || '').trim() + ': ' + (num(p.N_UNITS) || 'no count of') + ' homes (' + L.label + ')') };
+          label: esc(String(p.PROJECT).trim() + ', ' + String(p.PROJ_CTY || '').trim() + ': ' + (num(p.N_UNITS) || 'no count of') + ' ' + (L.unit || 'homes') + ' (' + L.label + ')') };
       }) });
       return '<g class="pm-layer ' + L.cls + '" data-layer="' + L.id + '">' + feats.map(function (f) {
         var p = f.properties, c = xy(f.geometry.coordinates), r = Math.max(2.2, Math.min(9, Math.sqrt(p.N_UNITS || 1) * 0.5)).toFixed(1);
-        var t = '<title>' + esc(String(p.PROJECT).trim() + ', ' + String(p.PROJ_CTY || '').trim() + ': ' + (num(p.N_UNITS) || 'no count of') + ' homes (' + L.label + ')') + '</title>';
+        var t = '<title>' + esc(String(p.PROJECT).trim() + ', ' + String(p.PROJ_CTY || '').trim() + ': ' + (num(p.N_UNITS) || 'no count of') + ' ' + (L.unit || 'homes') + ' (' + L.label + ')' + (p.community_owned ? ', owned by its residents' : '')) + '</title>';
         var dot = L.shape === 'circle' ? '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + r + '">' + t + '</circle>' : '<path class="mk-g" d="' + K.glyph(L.shape, +c[0], +c[1], +r) + '">' + t + '</path>';
         return L.id === 'chfa' ? '<a href="#/opportunity/preservation/' + esc(p.RecordID) + '">' + dot + '</a>' : dot;
       }).join('') + '</g>';
     }).join('');
     return '<figure class="pres-map">' +
-      '<figcaption><span class="cc-kicker">Where the properties are</span><strong>' + esc(num(counts.chfa) + ' CHFA, ' + num(counts.hud) + ' HUD-assisted and ' + num(counts.usda) + ' USDA rural properties to watch across Colorado') + '</strong><span class="note">Each mark is a property, sized by its homes: circles CHFA, squares HUD, triangles USDA. Tap or point to a dot for its name; select a CHFA dot to open its page. The list below has every property.</span></figcaption>' +
+      '<figcaption><span class="cc-kicker">Where the properties are</span><strong>' + esc(num(counts.chfa) + ' CHFA, ' + num(counts.hud) + ' HUD-assisted and ' + num(counts.usda) + ' USDA rural properties, and ' + num(counts.parks) + ' mobile home parks, to watch across Colorado') + '</strong><span class="note">Each mark is a property, sized by its homes or lots: circles CHFA, squares HUD, triangles USDA, diamonds mobile home parks. Tap or point to a dot for its name; select a CHFA dot to open its page. The list below has every property.</span></figcaption>' +
       '<fieldset class="pm-toggles"><legend class="visually-hidden">Show on the map</legend>' + LAYERS.map(function (L) {
         return '<label class="pm-toggle"><input type="checkbox" checked data-pm-layer="' + L.id + '"><span class="pm-key ' + L.cls + '" aria-hidden="true"></span>' + esc(L.label) + ' (' + num(counts[L.id]) + ')</label>';
       }).join('') + '</fieldset>' +
       '<div class="pm-frame"><svg viewBox="0 0 ' + MAP_W + ' ' + MAP_H + '" role="group" aria-label="Map of Colorado preservation properties by source">' +
       '<g class="pm-counties is-quiet">' + outline + '</g>' + dots + K.metroBox() + K.cities() + '</svg></div>' +
       K.inset({ features: d.counties.features, groups: insetGroups }) +
-      '<p class="note">Mobile home parks are not on this map yet. Their registry is kept by the Colorado Division of Housing and is not in the site’s data. County outlines: US Census TIGER.</p></figure>';
+      '<p class="note">Mobile home parks: ' + num(counts.parks) + ' of ' + num(d.parks.features.length) + ' parks on the Colorado Division of Housing registry could be placed from their address; <a href="#/opportunity/preservation?at=p-parks" data-jump="p-parks">the list below</a> has all of them. County outlines: US Census TIGER.</p></figure>';
   }
   document.addEventListener('change', function (ev) {
     var id = ev.target.dataset && ev.target.dataset.pmLayer;
@@ -617,7 +658,7 @@
     var listedHomes = rows.reduce(function (t, r) { return t + (r.homes || 0); }, 0);
     return T.head({
       kind: 'data', crumbs: T.trail('opportunities', 'Preservation inventory'), title: 'Preservation inventory',
-      strip: colStrip(num(sum(y15)) + ' tax credit homes reach year 15 by ' + (THIS_YEAR + 9) + ', when the federal compliance period ends (estimate)', y15, 'Year placed in service plus 15, from ' + LIHTC_SRC + '. The extended-use agreement runs on after it. Fetched ' + f.fetched + '.', 'CHFA tax credit properties, fetched ' + f.fetched),
+      strip: colStrip(num(sum(y15)) + ' tax credit homes reach year 15 by ' + (THIS_YEAR + 9) + ', when the federal compliance period ends (estimate). Most stay restricted: Colorado\u2019s extended use runs 30 to 40 years, and only awards made before 2019 can use the qualified contract exit (CHFA 2027\u201328 QAP)', y15, 'Year placed in service plus 15, from ' + LIHTC_SRC + '. The extended-use agreement runs on after it. Fetched ' + f.fetched + '.', 'CHFA tax credit properties, fetched ' + f.fetched),
       answer: 'Which existing affordable homes could be lost, when, and how Colorado keeps them. CHFA lists ' + num(f.pres.length) + ' properties with ' + num(f.presHomes) + ' homes in ' + num(nCounties) + ' counties; ' + esc(byCounty[0][0]) + ' County has the most, ' + num(byCounty[0][1]) + '.',
       meta: '<span class="scope-tag">Scope: Colorado, by property</span> CHFA’s preservation map, with HUD, USDA and tax credit records matched by address, and HUD’s rent subsidy contracts.',
       facts: [
@@ -631,7 +672,7 @@
     }) +
       '<p>CHFA lists properties that receive or have received an incentive to keep them affordable, such as rent supplements, below-market financing or Housing Tax Credits, drawn from CHFA’s portfolio and from the Colorado Division of Housing, the City and County of Denver, USDA and HUD. This copy of the map layer was retrieved in September 2026; CHFA updates its own portfolio annually and partner data at staggered intervals. The layer gives each property’s name, address, city, ZIP code and total units, not its subsidy or end dates, so this page matches other public records by address and shows <a href="#/opportunity/preservation?at=p-hud" data-jump="p-hud">HUD’s contract end dates</a> further down. Verify current restrictions with CHFA.</p>' +
       '<p class="note">This list covers homes that carry a subsidy or a recorded restriction. Older rentals that are affordable without one, and buildings sold and renovated to higher rents, are not on any public list; <a href="#/opportunity/preservation?at=p-noah" data-jump="p-noah">see below</a>.</p>' +
-      T.onThisPage([{ id: 'p-dates', title: 'When homes could be lost' }, { id: 'p-where', title: 'Where they are' }, { id: 'p-list', title: 'Every property' }, { id: 'p-examples', title: 'Colorado examples' }, { id: 'p-hud', title: 'HUD contracts ending soon' }, { id: 'p-noah', title: 'Homes affordable without a subsidy' }, { id: 'p-how', title: 'How preservation works' }], true) +
+      T.onThisPage([{ id: 'p-dates', title: 'When homes could be lost' }, { id: 'p-where', title: 'Where they are' }, { id: 'p-parks', title: 'Mobile home parks' }, { id: 'p-list', title: 'Every property' }, { id: 'p-examples', title: 'Colorado examples' }, { id: 'p-hud', title: 'HUD contracts ending soon' }, { id: 'p-noah', title: 'Homes affordable without a subsidy' }, { id: 'p-how', title: 'How preservation works' }], true) +
       '<section id="p-dates" tabindex="-1"><h2>When homes could be lost</h2>' +
       // Gemini round 16 picks 1 and 3, round 10 pick A (paul 11-05): the year-15 strip in the page head carries the
       // message; every date chart, year 15 by year included, folds under "Show the numbers".
@@ -648,6 +689,7 @@
       UI.bars('Homes on CHFA’s preservation map, by city', 'The 12 cities with the most', byCity.slice(0, 12), num) + '</div>' + sPres + '</details>' +
       '<p class="note">' + (placed === f.pres.length ? 'Every property was placed in a county from its mapped location.' : num(placed) + ' of ' + num(f.pres.length) + ' properties were placed in a county from their mapped location; the rest show Not assigned.') +
       ' CHFA reports that, as of December 2024, affordability restrictions on nearly 21,000 rental units in Colorado are set to expire in the next 15 years (<a href="https://www.chfainfo.com/rental-housing/preservation">CHFA preservation</a>). The property list does not show which properties those are.</p></section>' +
+      parksSection(L.d) +
       '<section id="p-list" tabindex="-1"><h2>Every property</h2>' +
       '<p class="note">Open a property for its subsidies, dates and next steps. ' + num(matched) + ' of ' + num(rows.length) + ' match a tax credit, HUD or USDA record at the same address.</p>' +
       menus(menu('pr.county', 'County', [['', 'All counties']].concat(byCounty.map(function (r) { return r[0]; }).sort().map(function (c) { return [c, c]; }))) + menu('pr.size', 'Property size', SIZES)) +

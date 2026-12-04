@@ -99,9 +99,12 @@
     (extra || []).forEach(function (fips) { f['b' + fips] = 'data/hna/scenario-baseline/' + fips + '.json'; f['p' + fips] = 'data/hna/projections/' + fips + '.json'; });
     return f;
   }
-  function scenario(params) {
+  // Free mode (paul, 3 Dec 2026, "now me 3, 4 and 5": every step has a simple free version): the public site shows the
+  // State Demography Office forecast and its two presets (half and one and a half times the migration) as three fixed
+  // cases, view only. Members keep the sliders, the other settings and saved scenarios.
+  function scenario(params, free) {
     var s = UI.load({ ranking: 'data/hna/ranking-index.json', fe: 'data/hna/forecast-error.json' });
-    var title = 'Scenario builder';
+    var title = free ? 'Growth scenarios' : 'Scenario builder';
     // Step 5 of the seven steps: the bar shows from the first draw, so nothing moves when the forecast loads. With
     // no place in the address the builder opens on the working place, as every other step does.
     var St = global.LabStep, asked = params.get('g'), work = St && St.working ? St.working() : null;
@@ -110,8 +113,10 @@
     var SB = global.ScenarioBuilder, CCM = global.CohortComponentModel;
     var head = T.head({
       kind: 'tool', crumbs: T.trail('places', title), title: title,
-      answer: 'Change the State Demography Office forecast for any Colorado county, town or CDP and see how many homes it would need.',
-      meta: 'The State Demography Office’s cohort model. At 100% on every setting the figures match the needs assessment.'
+      answer: free ? 'How many homes a Colorado county, town or CDP would need on the state forecast, with half its migration, or with one and a half times its migration.'
+        : 'Change the State Demography Office forecast for any Colorado county, town or CDP and see how many homes it would need.',
+      meta: free ? 'Three fixed cases from the State Demography Office’s cohort model. The state forecast case matches the needs assessment.'
+        : 'The State Demography Office’s cohort model. At 100% on every setting the figures match the needs assessment.'
     }) + bar;
     if (!SB || !CCM) return head + '<p class="callout">The forecast model did not load.</p>';
     var g = asked || (work && work.geoid) || '08077';
@@ -132,6 +137,8 @@
     if (ctx.unavailableReason) return head + placeSelect('sc-g', s.data.ranking, g) + '<p class="callout">' + esc(ctx.unavailableReason) + '</p>';
 
     var p = sbParams(params);
+    // Free: only the three preset cases run; any other setting in the address falls back to the state forecast.
+    if (free) { var fm = [50, 150].indexOf(p.migration_pct) > -1 && p.births_pct === 100 && p.deaths_pct === 100 ? p.migration_pct : 100; p = { migration_pct: fm, births_pct: 100, deaths_pct: 100 }; }
     var past = null, avg = 0, span = null;
     ctx.counties.forEach(function (c) {
       var a = CCM.averageAnnualMigration(c.baseline, SB.HORIZON_YEARS); avg += a == null ? 0 : a;
@@ -153,14 +160,15 @@
     var vacTxt = ctx.counties.length === 1 && ctx.counties[0].vacancy != null ? (Math.round(ctx.counties[0].vacancy * 1000) / 10) + '%'
       : ctx.counties.some(function (c) { return c.vacancy == null; }) ? null : ctx.counties.map(function (c) { return (Math.round(c.vacancy * 1000) / 10) + '%'; }).join(', ');
     var growLabel = 'Homes for new residents since ' + base0;
+    var caseName = isDefault ? 'State forecast' : free ? (p.migration_pct === 50 ? 'Half the migration' : '1.5× the migration') : 'Your scenario';
     var settingsTxt = isDefault ? 'State forecast (every setting at 100%)' : 'Migration ' + p.migration_pct + '%' + (p.migration_from ? ' of the ' + span + ' average' : '') + '; births ' + p.births_pct + '%; deaths ' + p.deaths_pct + '%' +
       (p.headship ? '; households per person held at ' + (ctx.counties[0].baseline.baseYear || 'today') : '') + (p.town_share ? '; town share by age' : '');
     var vintage = String(ctx.counties[0].baseline.vintage || '').replace(/["\u201c\u201d]/g, '').replace(/\s+Prepared\s+/i, ', prepared ').trim();
     var chart = Viz.projection({
       title: 'Homes for new residents in ' + geo.name + ', ' + years[0] + ' to ' + years[years.length - 1],
       series: { years: years, main: pick(rows, 'homesNeeded'), alt: isDefault ? null : pick(sdoRows, 'homesNeeded'), low: band.length ? pick(band, 'low') : null, high: band.length ? pick(band, 'high') : null },
-      labels: { main: isDefault ? 'State forecast' : 'Your scenario', alt: 'State forecast', band: 'Where 2 in 3 past forecasts landed' },
-      answer: fig ? (isDefault ? 'The state forecast' : 'Your scenario') + ' needs ' + num(fig.growth) + ' more homes for residents by ' + fig.year + (isDefault || !figSdo ? '.' : ', against ' + num(figSdo.growth) + ' in the state forecast.') : '',
+      labels: { main: caseName, alt: 'State forecast', band: 'Where 2 in 3 past forecasts landed' },
+      answer: fig ? (isDefault ? 'The state forecast' : free ? caseName : 'Your scenario') + ' needs ' + num(fig.growth) + ' more homes for residents by ' + fig.year + (isDefault || !figSdo ? '.' : ', against ' + num(figSdo.growth) + ' in the state forecast.') : '',
       note: 'The line counts homes for new residents only, from ' + base0 + '. Homes are the rise in households divided by one minus the county’s target vacancy' + (vacTxt ? ' (' + vacTxt + ')' : '') + ', as on the needs assessment. Vacancy is not a setting on this page or the full builder. The shaded range is how far past forecasts for places this size missed.',
       source: '<a href="' + SDO + '">Colorado State Demography Office forecast</a>, ' + esc(vintage) + (ctx.isCounty ? '' : '; ' + esc(geo.name) + '’s share of the county and the homes math are COHO’s')
     });
@@ -178,7 +186,29 @@
     // they move; on a wide screen the result column beside the form already shows them, so the strip hides.
     var strip = fig ? '<p class="sc-live" aria-hidden="true"><span><b>New residents</b> ' + esc(num(fig.growth)) + '</span>' +
       (fig.inCommuters != null ? '<span><b>With in-commuters</b> ' + esc(num(fig.total)) + '</span>' : '') + '<span class="sc-live-y">by ' + esc(fig.year) + '</span></p>' : '';
-    var form = '<form class="lv-form sc-form" data-sc-form="1" onsubmit="return false"><input type="hidden" data-sc="g" value="' + esc(g) + '">' + strip +
+    // Free: the three cases, each with its own 20-year totals, as links (the address keeps the case, so it can be shared).
+    // Case names say what changes, not which way growth goes: where a county loses people to migration, half the
+    // migration means more residents, not fewer (Codex P1, HA #3168).
+    var freeForm = free ? (function () {
+      var cases = (global.ScenarioPresets && global.ScenarioPresets.list || []).map(function (pr) {
+        var pc = { migration_pct: pr.params.migration_pct, births_pct: 100, deaths_pct: 100 };
+        var f = SB.twentyYearFigure(SB.homesSeries(ctx, pc), ctx);
+        var x = new URLSearchParams(); x.set('g', g); if (pc.migration_pct !== 100) x.set('m', pc.migration_pct);
+        var name = pc.migration_pct === 100 ? 'State forecast' : pc.migration_pct === 50 ? 'Half the migration' : '1.5× the migration';
+        var how = pc.migration_pct === 100 ? 'Migration, births and deaths as the state forecasts them' : 'Migration at ' + pc.migration_pct + '% of the state forecast; births and deaths as forecast';
+        return { href: '#/places/scenario?' + x, name: name, how: how, f: f, on: pc.migration_pct === p.migration_pct };
+      });
+      return '<div class="lv-form sc-form sc-free">' + strip + '<h2 class="sc-free-h">Three cases</h2><ul class="sc-cases">' + cases.map(function (c) {
+        return '<li><a href="' + esc(c.href) + '"' + (c.on ? ' class="is-on" aria-current="true"' : '') + '><b>' + esc(c.name) + '</b>' +
+          '<span class="sc-case-v">' + esc(c.f ? num(c.f.total) + ' homes by ' + c.f.year : '—') + '</span><span class="note">' + esc(c.how) +
+          (c.f && c.f.inCommuters != null ? '. ' + num(c.f.growth) + ' for new residents plus ' + num(c.f.inCommuters) + ' for in-commuters.' : '.') + '</span></a></li>';
+      }).join('') + '</ul>' +
+      '<p class="note sc-assume"><strong>Assumed in every case.</strong> The State Demography Office forecast for ' + esc(ctx.counties.map(function (c) { return c.name || c.fips; }).join(', ')) +
+        ' (' + esc(String(ctx.counties[0].baseline.vintage || '').replace(/["\u201c\u201d]/g, '').replace(/\s+Prepared.*$/i, '').trim()) + '). Households per person change as that forecast expects. Target vacancy' + (vacTxt ? ' ' + esc(vacTxt) : '') +
+        ', as on the needs assessment.' + (ctx.isCounty ? '' : ' ' + esc(geo.name) + ' keeps its share of the county.') + ' Homes for people who commute in today stay fixed.</p>' +
+      '<p class="note">' + (Shell.memberTag ? Shell.memberTag() + ' ' : '') + 'Members set each value themselves, start migration from past years, and save scenarios. <a href="' + esc((Shell.MEMBER_SITE || '') + 'places-hub.html#/places/scenario?g=' + g) + '">Member sign in</a></p></div>';
+    })() : '';
+    var form = free ? freeForm : '<form class="lv-form sc-form" data-sc-form="1" onsubmit="return false"><input type="hidden" data-sc="g" value="' + esc(g) + '">' + strip +
       '<fieldset><legend>Presets</legend><ul class="sc-presets">' + presets.map(function (x) { return '<li><a href="' + esc(x[0]) + '"' + (x[2] ? ' class="is-on" aria-current="true"' : '') + '>' + esc(x[1]) + '</a></li>'; }).join('') + '</ul></fieldset>' +
       '<fieldset><legend>Your settings, as a share of their starting point</legend>' + SLIDE.map(function (sl) {
         var v = p[sl.key];
@@ -208,8 +238,8 @@
     var example = !asked && !(work && work.geoid) ? '<p class="sp-example"><strong>Showing ' + esc(geo.name) + ' as an example.</strong> Pick your own place above to change it.</p>' : '';
     return head + placeSelect('sc-g', s.data.ranking, g) + example +
       '<p class="note">' + esc(SB.describeContext(ctx)) + '</p>' +
-      UI.intro('How many homes would ' + geo.name + ' need if growth ran faster or slower?',
-        fig ? (isDefault ? 'On the state forecast, ' : 'In your scenario, ') + num(fig.growth) + ' homes for new residents by ' + fig.year +
+      UI.intro(free ? 'How many homes would ' + geo.name + ' need if migration ran at half or one and a half times the forecast?' : 'How many homes would ' + geo.name + ' need if growth ran faster or slower?',
+        fig ? (isDefault ? 'On the state forecast, ' : free ? 'With ' + caseName.toLowerCase() + ', ' : 'In your scenario, ') + num(fig.growth) + ' homes for new residents by ' + fig.year +
           (fig.inCommuters != null ? ', plus ' + num(fig.inCommuters) + ' for people who commute in today: ' + num(fig.total) + ' in all.' : '.') : '') +
       '<div class="lv-layout sc-layout">' + form + '<section class="lv-out" aria-live="polite"><h2>Result</h2>' +
       '<div class="metrics">' +
@@ -218,17 +248,17 @@
       '<div class="metric"><p class="metric-label">Households added</p><p class="metric-value">' + esc(num(end.householdsAdded)) + '</p><p class="metric-detail">' + esc(rows[0].year + ' to ' + end.year) + '</p></div></div>' +
       '<p class="note sc-fixed"><strong>Fixed here.</strong> Target vacancy' + (vacTxt ? ' (' + esc(vacTxt) + ')' : '') + '.' +
         (fig && fig.inCommuters != null ? ' The ' + esc(num(fig.inCommuters)) + ' homes for people who commute in today, which come from today’s commuting and do not move with these settings.' : '') + '</p>' +
-      chart + '<p class="note">This page keeps your settings in its link, so you can copy the address to share it. Saved scenarios are a member feature.</p></section></div>' +
+      chart + '<p class="note">' + (free ? 'This page keeps the case in its link, so you can copy the address to share it.' : 'This page keeps your settings in its link, so you can copy the address to share it. Saved scenarios are a member feature.') + '</p></section></div>' +
       '<h2>Year by year</h2>' + UI.table('sc-years', 'Every fifth year of the scenario. Running totals since ' + base0 + '; in-commuter homes are not in these columns', [
         { key: 'year', label: 'Year' },
         { key: 'pop', label: 'People', num: true, fmt: num },
         { key: 'hh', label: 'Households added', num: true, fmt: num },
-        { key: 'homes', label: isDefault ? growLabel : growLabel + ', your scenario', num: true, fmt: num },
+        { key: 'homes', label: isDefault ? growLabel : growLabel + ', ' + caseName.toLowerCase(), num: true, fmt: num },
         { key: 'sdo', label: growLabel + ', state forecast', num: true, fmt: num }
       ], tableRows, { noun: 'years', placeholder: 'Year' }) +
-      '<p class="metric-source">Source: <a href="' + SDO + '">Colorado State Demography Office forecast</a>, ' + esc(vintage) + (isDefault ? '' : ', with your changes') + (ctx.isCounty ? '' : '; ' + esc(geo.name) + '’s share of the county and the homes math are COHO’s') + '.</p>' +
-      (global.LabVizData ? '<p class="viz-data-csv"><a class="button-link secondary" download="' + esc('coho-scenario-' + g + (isDefault ? '-state-forecast' : '-your-scenario')) + '.csv" href="data:text/csv;charset=utf-8,' + encodeURIComponent('\ufeff' + global.LabVizData.csvText(
-        ['Place', 'GEOID', 'Settings', 'Year', 'People', 'Households added since ' + base0, isDefault ? growLabel : growLabel + ', your scenario', growLabel + ', state forecast', 'Target vacancy (fixed)', 'Homes for in-commuters (fixed, not in yearly columns)', 'Source'],
+      '<p class="metric-source">Source: <a href="' + SDO + '">Colorado State Demography Office forecast</a>, ' + esc(vintage) + (isDefault ? '' : free ? ', ' + caseName.toLowerCase() + ' case' : ', with your changes') + (ctx.isCounty ? '' : '; ' + esc(geo.name) + '’s share of the county and the homes math are COHO’s') + '.</p>' +
+      (global.LabVizData ? '<p class="viz-data-csv"><a class="button-link secondary" download="' + esc('coho-scenario-' + g + (isDefault ? '-state-forecast' : free ? '-' + caseName.toLowerCase().replace(/ /g, '-') : '-your-scenario')) + '.csv" href="data:text/csv;charset=utf-8,' + encodeURIComponent('\ufeff' + global.LabVizData.csvText(
+        ['Place', 'GEOID', 'Settings', 'Year', 'People', 'Households added since ' + base0, isDefault ? growLabel : growLabel + ', ' + caseName.toLowerCase(), growLabel + ', state forecast', 'Target vacancy (fixed)', 'Homes for in-commuters (fixed, not in yearly columns)', 'Source'],
         horizon.map(function (x) { var b = sdoRows.filter(function (y) { return y.year === x.year; })[0];
           var r0 = function (v) { return v == null ? null : Math.round(v); };
           return [geo.name, g, settingsTxt, x.year, r0(x.population), r0(x.householdsAdded), r0(x.homesNeeded), b ? r0(b.homesNeeded) : null, vacTxt, fig && fig.inCommuters != null ? fig.inCommuters : null,
@@ -594,8 +624,11 @@
 
   // The economic dashboard's rebuild lives in economy.js (wave ticket 2A); this view stays as its fallback.
   // Projection scenarios are a member tool on the public site (paul, 25 Nov 2026, HNA option B).
-  function scenarioGate(p, parts) {
-    return Shell.memberOnly && Shell.memberOnly() ? Shell.memberCard({ page: true, title: 'Projection scenarios are a member tool', what: 'Change the growth, vacancy and household assumptions behind a place’s 20-year need and see the result.', gets: ['Your own growth and vacancy assumptions', 'The 20-year need under each', 'Saved scenarios to compare'], free: [{ href: '#/places', label: 'Find a place for free' }] }) : (Shell.memberMark ? Shell.memberMark(scenario(p)) : scenario(p));
+  // Scenarios is step 5 of the seven, so the member card keeps the seven-step bar above it, as the public site's short
+  // Market Analysis page (step 4) does (paul, 2 Dec 2026: "missing the 7 item sub menu?").
+  function scenarioGate(p) {
+    // The public site draws the free three-case view (paul, 3 Dec 2026); scenario() draws its own step bar.
+    return Shell.memberOnly && Shell.memberOnly() ? scenario(p, true) : (Shell.memberMark ? Shell.memberMark(scenario(p)) : scenario(p));
   }
   var SUB = { scenario: scenarioGate, economy: function (p, parts) { return global.LabEconomy ? global.LabEconomy.view(p, parts) : economy(p, parts); }, 'county-costs': function (p, x) { return global.LabCountyCosts.countyCosts(p, x); }, multifamily: function (p, x) { return global.LabCountyCosts.multifamily(p, x); }, 'deep-dive': deepDive };
   var hub = Shell.views.places;

@@ -604,6 +604,12 @@ output[id$="-v"], .stress-slider output { font-variant-numeric: tabular-nums; fo
 }
 .tc-supply-note { border: 1px solid var(--line); border-left: 4px solid var(--rust); border-radius: 6px; padding: .5rem 1rem; background: var(--card); margin: .75rem 0; }
 .tc-supply-note ul { margin: .25rem 0 0; padding-left: 1.2rem; }
+/* Vacancy evidence beside CHFA's rate (site/tract-capture.js, 1 Dec 2026) */
+.tc-vac { border: 1px solid var(--line); border-left: 4px solid var(--pine); border-radius: 6px; padding: .5rem 1rem; background: var(--card); margin: .75rem 0 1rem; }
+.tc-vac h3 { margin: .25rem 0; font-size: 1rem; }
+.tc-vac-list { margin: .25rem 0 .5rem; padding-left: 1.2rem; }
+.tc-vac-list li { margin: .3rem 0; }
+.tc-vac-props summary { cursor: pointer; }
 /* Who could rent here: six views of the market (site/tract-capture.js, 15 Nov 2026) */
 .tc-views { margin: 1.25rem 0 1.5rem; }
 .tc-vmode { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 .75rem; }

@@ -487,6 +487,18 @@
     combinedOpexPct: 0.05    // combined-scenario: +5% to operating expenses
   };
   var _constants = Object.assign({}, DEFAULT_CONSTANTS);
+  // The stress cases' names from the assumptions actually used (Methodology & Formulas can change them), so a
+  // label never names a default the result did not use (Codex P2 on #3167). The page and the PDF both read these.
+  function stressLabels(c) {
+    c = c || _constants;
+    function n(v) { var x = Math.round(Number(v) * 1000) / 10; return isFinite(x) ? String(x) : '?'; }
+    return {
+      rent10: 'Rent \u2212' + n(c.rentStressPct) + '%',
+      vac5: 'Vacancy +' + n(c.vacStressPp) + ' pts',
+      opex10: 'OpEx +' + n(c.opexStressPct) + '%',
+      combined: 'Rent \u2212' + n(c.combinedRentPct) + '% + Vacancy +' + n(c.combinedVacPp) + ' pts + OpEx +' + n(c.combinedOpexPct) + '%'
+    };
+  }
 
   // -------------------------------------------------------------------
   // Mortgage constant helper
@@ -536,14 +548,24 @@
       (window.HNAOwnershipNeed && window.HNAOwnershipNeed.maxAffordablePrice);
     var target = +input.targetAmiPct;
     if (!isFinite(target) || target <= 0) target = 0.80;
-    var price = typeof maxAffordablePrice === 'function' && isFinite(+input.ami4Person) && +input.ami4Person > 0
-      ? maxAffordablePrice(+input.ami4Person, target, input.assumptions) : null;
+    // The buyer's income is CHFA's published four-person limit at the target (paul, 2 Dec 2026), not HUD's
+    // median times the target: HUD caps the 80% limit in high-income counties and floors it in low-income
+    // ones, and buyers qualify against the published table. Only when no published limit is available does
+    // the price fall back to the median times the target, and buyerIncomeSource says so.
+    var published = Number.isFinite(+input.buyerIncome4Person) && +input.buyerIncome4Person > 0 ? +input.buyerIncome4Person : null;
+    var median = Number.isFinite(+input.ami4Person) && +input.ami4Person > 0 ? +input.ami4Person : null;
+    // The price kernel takes (median, share); passing published / target makes its income exactly the published limit.
+    var incomeBase = published != null && median != null ? published / target : median;
+    var price = typeof maxAffordablePrice === 'function' && incomeBase != null
+      ? maxAffordablePrice(incomeBase, target, input.assumptions) : null;
     var resolved = Object.assign({}, input, {
       hasAffordablePriceHelper: typeof maxAffordablePrice === 'function',
       maxAffordableSalePrice: price,
+      buyerIncome4Person: median == null ? null : (published != null ? published : median * target),
+      buyerIncomeSource: median == null ? null : (published != null ? 'chfa-published-limit' : 'hud-median-times-target'),
       developerFundingPrograms: readDeveloperFundingPrograms(input.developerFundingPrograms),
       ownershipResale: computeOwnershipResale({ maxAffordableSalePrice: price,
-        ami4Person: +input.ami4Person, targetAmiPct: target }, input)
+        ami4Person: incomeBase == null ? NaN : incomeBase, targetAmiPct: target }, input)
     });
     delete resolved.maxAffordablePrice;
     return resolved;
@@ -769,6 +791,13 @@
     var row = counties.filter(function (c) { return c.fips === _countyFips; })[0];
     return row && row.regular_tiers ? row.regular_tiers : null;
   }
+  // CHFA's published four-person income limit at a for-sale target (80, 100, 110 or 120), or null.
+  function saleBuyerIncome(targetPct, countyTiers) {
+    var tiers = countyTiers !== undefined ? countyTiers : saleSizingCountyTiers();
+    var tier = tiers && tiers[String(Math.round(+targetPct))];
+    var v = tier && tier.income_limits ? +tier.income_limits['4p'] : NaN;
+    return Number.isFinite(v) && v > 0 ? v : null;
+  }
   function readSaleSizingInputs(doc) {
     doc = doc || document;
     function val(id) { var el = doc.getElementById(id); return el ? el.value : ''; }
@@ -897,6 +926,12 @@
     var note = result.rawGapPerUnit <= 0
       ? 'Screening result: no per-unit subsidy gap at this AMI under the shared HNA PITI assumptions.'
       : 'Formula (bridge): developer cost per unit minus the resident\'s max affordable sale price from the HNA ownership module. Public subsidy fills this gap.';
+    if (Number.isFinite(+result.buyerIncome4Person) && +result.buyerIncome4Person > 0) {
+      note += ' Buyer income: ' + fmt(result.buyerIncome4Person) + ' a year for a household of four, ' +
+        (result.buyerIncomeSource === 'chfa-published-limit'
+          ? 'CHFA\'s ' + ((_chfaRentTable && _chfaRentTable.meta && _chfaRentTable.meta.fiscal_year) || '') + ' ' + targetLabel + ' limit.'
+          : 'HUD\'s median times ' + targetLabel + ' (no published limit loaded).');
+    }
     setText('dc-own-note', note);
     renderDeveloperOwnershipFundingStack(result.developerFundingStack);
     renderOwnershipResaleScreen(result.ownershipResale);
@@ -1106,7 +1141,8 @@
   //  the proforma over-stated because the ceiling is above market?"
   //
   // Status thresholds (rule-of-thumb for banker review):
-  //   gap ≤ 0     clear       — ceiling at/below market, achievable
+  //   gap ≤ 0     clear       — ceiling at/below HUD FMR (a county-wide benchmark,
+  //                             not proof of achievable rent; a market study confirms that)
   //   gap ≤ $50   tight       — close to market, thin buffer
   //   gap ≤ $200  concerning  — ceiling meaningfully above market
   //   gap > $200  misaligned  — proforma at ceiling likely overstates revenue
@@ -2134,8 +2170,31 @@
   function render(mount) {
     mount.innerHTML = `
 <section class="chart-card" style="margin-top:2rem;" aria-labelledby="dealCalcTitle">
+  <!-- Deal Mode Toggle. It comes before the heading (paul, 3 Dec 2026): the
+       title below follows this choice, so a reader picks rental or for-sale
+       first and never sees homes for sale offered under a LIHTC title. -->
+  <fieldset style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp2) var(--sp3);margin-bottom:var(--sp3);">
+    <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">What are you working on?</legend>
+    <div style="display:flex;flex-wrap:wrap;gap:var(--sp3);align-items:center;">
+      <label style="display:flex;align-items:center;gap:0.5rem;min-height:44px;cursor:pointer;font-size:var(--small);">
+        <input id="dc-mode-rental" type="radio" name="dc-deal-mode" value="rental" checked
+          style="width:16px;height:16px;flex-shrink:0;">
+        <span><strong>Rental homes with tax credits (LIHTC)</strong></span>
+      </label>
+      <label style="display:flex;align-items:center;gap:0.5rem;min-height:44px;cursor:pointer;font-size:var(--small);">
+        <input id="dc-mode-ownership" type="radio" name="dc-deal-mode" value="ownership"
+          style="width:16px;height:16px;flex-shrink:0;">
+        <span><strong>Homes for sale</strong></span>
+      </label>
+    </div>
+    <p style="font-size:var(--tiny);color:var(--muted);margin:0.3rem 0 0;">
+      Homes for sale sizes a per-home subsidy gap for deed-restricted or shared-equity homes
+      using the same max affordable sale-price math as the HNA Affordable Ownership Need module.
+    </p>
+  </fieldset>
+
   <!-- The heading and the screening disclosure follow the Deal Mode toggle
-       below (updateDealModeUi): LIHTC is a rental program, so the for-sale
+       above (updateDealModeUi): LIHTC is a rental program, so the for-sale
        ownership mode must not sit under a LIHTC title or a disclosure about
        credit pricing, qualified basis and CHFA review — none of which apply
        to a deed-restricted sale-price gap. -->
@@ -2175,27 +2234,6 @@
     Outputs depend on assumptions and local soft-funding availability.
     See the methodology note above for scope and limitations.
   </p>
-
-  <!-- Deal Mode Toggle -->
-  <fieldset style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp2) var(--sp3);margin-bottom:var(--sp3);">
-    <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Deal Mode</legend>
-    <div style="display:flex;flex-wrap:wrap;gap:var(--sp3);align-items:center;">
-      <label style="display:flex;align-items:center;gap:0.5rem;min-height:44px;cursor:pointer;font-size:var(--small);">
-        <input id="dc-mode-rental" type="radio" name="dc-deal-mode" value="rental" checked
-          style="width:16px;height:16px;flex-shrink:0;">
-        <span><strong>Rental LIHTC pro forma</strong></span>
-      </label>
-      <label style="display:flex;align-items:center;gap:0.5rem;min-height:44px;cursor:pointer;font-size:var(--small);">
-        <input id="dc-mode-ownership" type="radio" name="dc-deal-mode" value="ownership"
-          style="width:16px;height:16px;flex-shrink:0;">
-        <span><strong>For-sale ownership feasibility</strong></span>
-      </label>
-    </div>
-    <p style="font-size:var(--tiny);color:var(--muted);margin:0.3rem 0 0;">
-      Ownership mode sizes a per-unit subsidy gap for deed-restricted or shared-equity homes
-      using the same max affordable sale-price math as the HNA Affordable Ownership Need module.
-    </p>
-  </fieldset>
 
   <!-- Credit Rate Scenario Toggle -->
   <fieldset id="dc-credit-rate-scenario" data-dc-mode="rental" style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp2) var(--sp3);margin-bottom:var(--sp3);">
@@ -3611,7 +3649,7 @@
             <tr data-scenario="base"><td>Base / stabilized</td><td id="dc-stress-base-noi" style="text-align:right;">—</td><td id="dc-stress-base-dscr" style="text-align:right;">—</td><td id="dc-stress-base-margin" style="text-align:right;">—</td></tr>
             <tr>
               <td style="padding:0.3rem 0.25rem;">
-                Rent &minus;10%
+                <span id="dc-stress-label-rent10">Rent &minus;10%</span>
                 <span style="display:block;font-size:var(--tiny);color:var(--muted);font-weight:400;">
                   Soft market / concessions scenario
                 </span>
@@ -3622,7 +3660,7 @@
             </tr>
             <tr>
               <td style="padding:0.3rem 0.25rem;">
-                Vacancy +5 pts
+                <span id="dc-stress-label-vac5">Vacancy +5 pts</span>
                 <span style="display:block;font-size:var(--tiny);color:var(--muted);font-weight:400;">
                   Slow lease-up / turnover spike scenario
                 </span>
@@ -3633,7 +3671,7 @@
             </tr>
             <tr>
               <td style="padding:0.3rem 0.25rem;">
-                OpEx +10%
+                <span id="dc-stress-label-opex10">OpEx +10%</span>
                 <span style="display:block;font-size:var(--tiny);color:var(--muted);font-weight:400;">
                   Insurance / utility / repair-cost inflation scenario
                 </span>
@@ -3644,7 +3682,7 @@
             </tr>
             <tr style="border-top:1px dashed var(--border);">
               <td style="padding:0.3rem 0.25rem;">
-                <strong>Combined:</strong> Rent &minus;5% + Vacancy +3 pts + OpEx +5%
+                <strong>Combined:</strong> <span id="dc-stress-label-combined">Rent &minus;5% + Vacancy +3 pts + OpEx +5%</span>
                 <span style="display:block;font-size:var(--tiny);color:var(--muted);font-weight:400;">
                   Realistic multi-variable downside — what lenders actually underwrite against
                 </span>
@@ -3671,11 +3709,12 @@
 
       <!-- Rent Achievability Check -->
       <fieldset data-dc-mode="rental" style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-bottom:var(--sp3);">
-        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Rent Achievability Check</legend>
+        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Rent ceilings against HUD Fair Market Rent</legend>
         <p id="dc-rent-ach-intro" style="font-size:var(--tiny);color:var(--muted);margin:0 0 var(--sp2);">
-          Compares the selected rent ceilings (at each AMI tier) against the county's HUD FMR 2BR market rent.
-          When the ceiling exceeds market rent, proforma revenue at the ceiling is over-stated and the
-          deal's actual DSCR will come in below underwriting.
+          Compares each income level's rent ceiling with the county's HUD Fair Market Rent for a 2-bedroom home.
+          FMR is a county-wide benchmark, not proof of what this project can charge or how rents will grow;
+          a market study confirms achievable rent. A ceiling above FMR is a warning that revenue figured at
+          the ceiling may be too high and debt coverage may come in lower.
         </p>
         <table id="dc-rent-ach-table" style="width:100%;border-collapse:collapse;font-size:var(--small);">
           <caption id="dc-rent-limit-caption" style="text-align:left;" aria-live="polite"></caption>
@@ -3689,7 +3728,7 @@
             </tr>
           </thead>
           <tbody id="dc-rent-ach-body">
-            <tr><td colspan="5" style="padding:0.5rem;text-align:center;color:var(--muted);font-size:var(--tiny);">Select a county to see rent-achievability check.</td></tr>
+            <tr><td colspan="5" style="padding:0.5rem;text-align:center;color:var(--muted);font-size:var(--tiny);">Select a county to compare rent ceilings with HUD Fair Market Rent.</td></tr>
           </tbody>
         </table>
         <div id="dc-rent-ach-fmr-grid" style="margin-top:var(--sp3);display:none;">
@@ -4734,17 +4773,31 @@
       breakEvenOccupancy: ['breakEvenOcc', 'percent1'], totalDevelopmentCost: ['tdc'], fundingGap: ['gap'],
       annualOperatingExpenses: ['annualOpex'], annualReserves: ['annualRepReserve'], annualPropertyTax: ['netPropTax'],
       annualSoftDebtService: ['impactDebtService'], exitNoi: ['exit.nNoi'], resaleValue: ['exit.resale'],
-      firstMortgageAtExit: ['exit.firstMortBal'], softDebtAtExit: ['exit.softBal'], netExitProceeds: ['exit.netProceeds']
+      firstMortgageAtExit: ['exit.firstMortBal'], softDebtAtExit: ['exit.softBal'], netExitProceeds: ['exit.netProceeds'],
+      // Shown on screen and now carried by the files too (export reconciliation, 3 Dec 2026): the fee paid at
+      // closing, the four stress rows under Debt Service Coverage, and the two returns in the exit analysis.
+      developerFeeAtClosing: ['devFeeAtClosing'],
+      stressRent10Noi: ['stress.rent10.noi'], stressRent10Dscr: ['stress.rent10.dscr', 'ratio'], stressRent10Margin: ['stress.rent10.margin', 'margin'],
+      stressVac5Noi: ['stress.vac5.noi'], stressVac5Dscr: ['stress.vac5.dscr', 'ratio'], stressVac5Margin: ['stress.vac5.margin', 'margin'],
+      stressOpex10Noi: ['stress.opex10.noi'], stressOpex10Dscr: ['stress.opex10.dscr', 'ratio'], stressOpex10Margin: ['stress.opex10.margin', 'margin'],
+      stressCombinedNoi: ['stress.combined.noi'], stressCombinedDscr: ['stress.combined.dscr', 'ratio'], stressCombinedMargin: ['stress.combined.margin', 'margin'],
+      sponsorReturn: ['waterfall.sponsorIrr', 'percent1'], sponsorCashOverHold: ['waterfall.sponsorCash'],
+      returnOnDeferredFee: ['exit.irr', 'percent1']
     };
+    var STRESS_MANUAL = 'The stress tests need the itemized operating budget; net operating income was entered by hand.';
     var records = {};
     Object.keys(paths).forEach(function (key) {
       var path = paths[key][0], style = paths[key][1];
       var value = path.split('.').reduce(function (obj, part) { return obj == null ? null : obj[part]; }, result);
       var reason = result && result.unavailable[path];
+      if (!reason && result && /^stress\./.test(path) && !result.stress) reason = result.dscrAutoMode ? 'The stress tests need a first mortgage payment.' : STRESS_MANUAL;
+      // Each waterfall figure keeps its own reason; only a missing waterfall stops them all (sponsor cash can exist with no IRR).
+      if (!reason && result && /^waterfall\./.test(path) && !result.waterfall) reason = result.unavailable.waterfall;
       if (typeof value !== 'number' || !isFinite(value)) {
         value = null; reason = reason || 'The deal calculation is unavailable.';
       }
       var display = value == null ? 'Unavailable — ' + reason : style === 'ratio' ? value.toFixed(2) + 'x'
+        : style === 'margin' ? (value >= 0 ? '+' : '') + value.toFixed(2)
         : style === 'percent4' ? (value * 100).toFixed(4) + '%'
         : style === 'percent1' ? (value * 100).toFixed(1) + '%' : '$' + Math.round(value).toLocaleString('en-US');
       if (value != null && key === 'stabilizedNoi' && !result.dscrAutoMode && value > 0) display += ' (manual)';
@@ -4753,6 +4806,24 @@
       }
       records[key] = { value: value, display: display, unavailableReason: reason || null };
     });
+    // The year the deferred fee is repaid, as the exit analysis shows it ("Year 7"). Not repaid within the hold, or no
+    // fee deferred, is a fact with no year, so the value is null and the reason says which.
+    if (mode !== 'ownership') {
+      // The engine's own reason comes first (an unknown fee or hold is unknown, not zero: AGENTS.md); only a known
+      // fee of exactly 0, or a known fee still owed at a known hold, is stated as a fact (Codex P2 on #3167).
+      var dfYr = result && result.exit && Number.isInteger(result.exit.dfYr) ? result.exit.dfYr : null;
+      var exitObj = result && result.exit;
+      var hold = exitObj && Number.isFinite(exitObj.holdYears) && exitObj.holdYears > 0 ? exitObj.holdYears : null;
+      var fee = result && Number.isFinite(result.deferredDevFee) ? result.deferredDevFee : null;
+      var engineWhy = result && result.unavailable && result.unavailable['exit.dfYr'];
+      var dfWhy = dfYr != null ? null : !result ? 'The deal calculation is unavailable.'
+        : engineWhy ? engineWhy
+        : fee == null ? ((result.unavailable && result.unavailable.deferredDevFee) || 'The deferred developer fee is unavailable.')
+        : fee === 0 ? 'No developer fee is deferred.'
+        : hold != null ? 'The deferred fee is not repaid within the ' + hold + '-year hold.'
+        : ((result.unavailable && (result.unavailable['exit.holdYears'])) || 'The hold period is unavailable.');
+      records.deferredFeeRepaidYear = { value: dfYr, display: dfYr != null ? 'Year ' + dfYr : 'Unavailable — ' + dfWhy, unavailableReason: dfWhy };
+    }
     // #2161: an added credit's results travel with the deal only when one is entered.
     var ac = mode !== 'ownership' && result && result.costBasis && result.costBasis.addedCredit;
     if (ac) [['addedCreditGrossEquity', ac.gross], ['addedCreditNetNewEquity', ac.net], ['fundingGapWithAddedCredit', ac.gapAfter]].forEach(function (p) {
@@ -4787,9 +4858,11 @@
     // Whether Market Analysis placed the site in a Transit Zone. Read from the last
     // result, not an input, so a saved or shared deal never carries a stale answer.
     fields['dc-tz-in-zone'] = transitZoneInZone(_tzLastResult);
+    var saleTargetPct = parseFloat(fields['dc-sale-target-ami']) || 80;
     var ownership = readOwnershipSources({
       ami4Person: getCurrentAmi4Person(),
-      targetAmiPct: (parseFloat(fields['dc-sale-target-ami']) || 80) / 100,
+      targetAmiPct: saleTargetPct / 100,
+      buyerIncome4Person: saleBuyerIncome(saleTargetPct),
       developerFundingPrograms: _developerOwnershipFunding, resaleConventions: _resaleConventions,
       resaleHoldingYears: parseFloat(fields['dc-own-resale-years']) || 5,
       // Blank stays unknown (null), not $0: owner equity then says what is missing (Codex launch audit B3).
@@ -5794,6 +5867,11 @@
     document.getElementById('dc-stress-base-noi').textContent = baseRow ? fmt(baseRow.noi) : '—';
     _setDscr('dc-stress-base-dscr', baseRow && baseRow.dscr);
     _setMargin('dc-stress-base-margin', baseRow && baseRow.margin);
+    var labels = stressLabels();
+    ['rent10', 'vac5', 'opex10', 'combined'].forEach(function (k) {
+      var lab = document.getElementById('dc-stress-label-' + k);
+      if (lab) lab.textContent = labels[k];
+    });
     if (stress) {
       ['rent10', 'vac5', 'opex10', 'combined'].forEach(function (k) {
         var row = stress[k];
@@ -5822,10 +5900,10 @@
       if (fmrGrid) fmrGrid.style.display = 'none';
     } else if (achBody && achResult) {
       var statusLabel = {
-        clear:       '✓ Rents clear market',
-        tight:       '~ Tight — thin buffer',
-        concerning:  '⚠ Above market',
-        misaligned:  '⚠⚠ Ceiling > market'
+        clear:       '✓ At or below FMR',
+        tight:       '~ Within $50 above FMR',
+        concerning:  '⚠ Above FMR',
+        misaligned:  '⚠⚠ Far above FMR'
       };
       var statusColor = {
         clear:       'var(--good, #047857)',
@@ -5866,7 +5944,7 @@
         });
       }
     } else if (achBody) {
-      achBody.innerHTML = '<tr><td colspan="5" style="padding:0.5rem;text-align:center;color:var(--muted);font-size:var(--tiny);">Select a county to see rent-achievability check.</td></tr>';
+      achBody.innerHTML = '<tr><td colspan="5" style="padding:0.5rem;text-align:center;color:var(--muted);font-size:var(--tiny);">Select a county to compare rent ceilings with HUD Fair Market Rent.</td></tr>';
       if (fmrGrid) fmrGrid.style.display = 'none';
     }
 
@@ -8827,7 +8905,9 @@
     getUtilityAllowanceMetadata: getUtilityAllowanceMetadata,
     getRentScheduleMetadata: getRentScheduleMetadata,
     setSharedRentSchedule: setSharedRentSchedule,
-    beginSharedScenario: function () { _hydratingSharedScenario = true; _permRateWritten = true; _manualBaseValues = null; _equityPriceWritten = _linkHasEquityPrice(); },
+    // A link that carries no perm rate (a For-sale deal file leaves rental inputs out, PC-2) takes today's rate like a
+    // fresh page, instead of the 6.50% field default (release check 2 Dec 2026). A link with a rate keeps it.
+    beginSharedScenario: function () { _hydratingSharedScenario = true; _permRateWritten = linkParams().has('rate'); _manualBaseValues = null; _equityPriceWritten = _linkHasEquityPrice(); },
     endSharedScenario: function () { restoreMarketOverrideDisplay(); _hydratingSharedScenario = false; recalculate(); },
     setSharedUtilityAllowance: setSharedUtilityAllowance,
     getAmiLimitsByBr: function () { return _amiLimitsByBr == null ? null : JSON.parse(JSON.stringify(_amiLimitsByBr)); },
@@ -8838,6 +8918,7 @@
     computeDscrStressScenarios: computeDscrStressScenarios,
     computeForSaleFeasibility:  computeForSaleFeasibility,
     computeSaleSizing:          computeSaleSizing,
+    saleBuyerIncome:            saleBuyerIncome,
     computeOwnershipResale:     computeOwnershipResale,
     setPermitsData:             setPermitsData,
     renderPermitContext:        renderPermitContext,
@@ -8871,6 +8952,7 @@
     DEFAULT_CONSTANTS:          DEFAULT_CONSTANTS,
     /* Test helpers — mutate the live constants and read back */
     _getConstants:              function () { return Object.assign({}, _constants); },
+    getStressLabels:            function () { return stressLabels(); },
     _setConstantsForTest:       function (overrides) {
       Object.keys(overrides || {}).forEach(function (k) {
         if (Object.prototype.hasOwnProperty.call(DEFAULT_CONSTANTS, k)) _constants[k] = overrides[k];

@@ -51,6 +51,8 @@
         box.insertBefore(p, box.firstChild);
       });
     });
+    // Exports ask the same question (js/deal-calculator-share.js): the member site's files carry the lender schedules.
+    window.DcMemberGate = { memberOnly: memberOnly, run: function () {} };
     return;
   }
 

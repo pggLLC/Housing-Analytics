@@ -2,7 +2,7 @@
   "meta": {
     "title": "Colorado developer funding resources",
     "as_of": "2026-10-10",
-    "last_checked": "2026-11-30",
+    "last_checked": "2026-12-02",
     "review_by": "2027-01-15",
     "scope": "Programs that finance affordable rental and for-sale housing development in Colorado: federal and state tax credits, CHFA loans, Proposition 123 funds, Division of Housing funds, federal and agency debt and grants, rental assistance, the largest city funds, and the state and federal programs that pay for public infrastructure serving housing sites.",
     "method": "Every term was read from the administrator's own page, the statute, eCFR, IRS, Federal Register (govinfo) or the CHFA QAP on the date in last_checked, and each one carries a verbatim quote and its URL in evidence. A term the official source does not publish is null and listed in unverified with the reason. Nothing is filled from memory or from third-party summaries.",
@@ -3639,7 +3639,7 @@
         "grant",
         "forgivable_loan"
       ],
-      "status": "open",
+      "status": "rounds",
       "soft_funding_id": "PROP123-LBTF",
       "what_it_funds": "Land acquisition for future affordable rental or for-sale housing (mixed use allowed if affordable housing is the predominant use).",
       "award_size": "Lesser of $5 million or CHFA's concluded appraised value.",
@@ -3793,7 +3793,7 @@
           "reason": "FY27 land banking allocation differs between the program page (~$31 million) and the FY2027 Funding Plan ($32M); treat as approximate."
         }
       ],
-      "last_checked": "2026-11-30",
+      "last_checked": "2026-12-02",
       "fit": {
         "role": "capital",
         "execution": [
@@ -3818,9 +3818,9 @@
           "label": "Rural and Rural Resort round",
           "opens": "2026-09-15T00:00:00-06:00",
           "closes": "2026-11-30T17:00:00-07:00",
-          "quote": "CHFA began accepting applications for the Proposition 123 Land Banking program for projects located in Rural and Rural Resort communities* on September 15, 2026. Due to demand and funding availability, the application round will close on November 30, 2026, at 5:00pm MT.",
+          "quote": "CHFA began accepting applications for the Proposition 123 Land Banking program for projects located in Rural and Rural Resort communities* on September 15, 2026. Due to demand and funding availability, the application round closed on November 30, 2026, at 5:00pm MT.",
           "source": "https://coloradoaffordablehousingfinancingfund.com/land-banking/",
-          "checked": "2026-11-30"
+          "checked": "2026-12-02"
         },
         {
           "label": "Round for all projects",
@@ -4286,16 +4286,16 @@
       "administrator": "DOLA Division of Local Government",
       "official_url": "https://dlg.colorado.gov/local-planning-capacity-grant-program",
       "funding_type": "grant",
-      "status": "closed",
+      "status": "rounds",
       "what_it_funds": "Local and tribal government planning and permitting capacity, especially implementing Prop 123 fast-track review and meeting unit goals. Not project capital.",
-      "award_size": "Suggested maximum $250,000 (larger considered, especially multi-jurisdictional); 20% local match (50% for comprehensive plan and land use code updates).",
+      "award_size": "Suggested maximum $300,000 (larger considered, especially multi-jurisdictional); 20% local match (50% for comprehensive plan and land use code updates).",
       "rate": null,
       "term": null,
       "ami_restriction": null,
       "affordability_period": null,
       "eligible_applicants": "Municipalities, counties and tribal governments whose Prop 123 commitment has been accepted by DOLA.",
       "eligible_projects": "Land use planning or community development work leading to affordable housing, or added planning and permitting capacity to meet Prop 123 requirements.",
-      "application_cycle": "Fall 2026 cycle closed September 24, 2026. Spring 2027 cycle opens early 2027, dates TBD. About $6.8 million available in FY2026-27.",
+      "application_cycle": "Spring 2027 cycle: March 1 to 31, 2027; applications due Wednesday, March 31, 2027 at 12:00 noon. Informational webinar Thursday, January 28, 2027, 12 to 1 pm. Cycles run twice a year, typically September and March. About $6.8 million available in FY2026-27.",
       "key_considerations": [
         "Developers cannot apply; it helps the local government that must approve your project.",
         "Useful to ask a city or county about if it has not yet adopted a 90-day fast-track process.",
@@ -4310,7 +4310,7 @@
       "evidence": [
         {
           "field": "award_size",
-          "quote": "The suggested maximum award amount is $250,000.",
+          "quote": "The suggested maximum award amount is $300,000.",
           "url": "https://dlg.colorado.gov/local-planning-capacity-grant-program"
         },
         {
@@ -4325,12 +4325,17 @@
         },
         {
           "field": "application_cycle",
-          "quote": "The fall 2026 funding cycle closed on September 24, 2026.",
+          "quote": "The spring 2027 funding cycle opens March 1 – 31.",
           "url": "https://dlg.colorado.gov/local-planning-capacity-grant-program"
         },
         {
           "field": "application_cycle",
-          "quote": "The spring 2027 funding cycle opens in early 2027, dates tbd.",
+          "quote": "Applications will be due on Wednesday, March 31, 2027 at 12:00 noon. An informational webinar is scheduled for Thursday, January 28, 2027 from 12-1pm.",
+          "url": "https://dlg.colorado.gov/local-planning-capacity-grant-program"
+        },
+        {
+          "field": "application_cycle",
+          "quote": "Application cycles are scheduled twice annually in fall and spring, typically in September and March.",
           "url": "https://dlg.colorado.gov/local-planning-capacity-grant-program"
         },
         {
@@ -4362,7 +4367,7 @@
           "reason": "Not stated in the sources checked."
         }
       ],
-      "last_checked": "2026-10-10",
+      "last_checked": "2026-12-02",
       "fit": {
         "role": "support",
         "execution": [],
@@ -4373,7 +4378,17 @@
         "basis": {
           "role": "Not project capital."
         }
-      }
+      },
+      "rounds": [
+        {
+          "label": "Spring 2027 cycle",
+          "opens": "2027-03-01T00:00:00-07:00",
+          "closes": "2027-03-31T12:00:00-06:00",
+          "quote": "The spring 2027 funding cycle opens March 1 – 31. Applications will be due on Wednesday, March 31, 2027 at 12:00 noon.",
+          "source": "https://dlg.colorado.gov/local-planning-capacity-grant-program",
+          "checked": "2026-12-02"
+        }
+      ]
     },
     {
       "id": "doh-housing-development-grant",

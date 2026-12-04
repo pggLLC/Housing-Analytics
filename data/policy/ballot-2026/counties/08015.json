@@ -164,6 +164,10 @@
         {
           "section": "Chaffee County official sample ballot, 2026 General Election, City of Salida style (Precinct 7041308008), \"City of Salida Measures\", question",
           "quote": "Shall Ordinance No. 2026-09, concerning the zoning of the 5-H LLC Property, be approved?"
+        },
+        {
+          "section": "certified results",
+          "quote": "5-H LLC R-2 Zoning Yes/For 37.50% 1,338 No/Against 62.50% 2,230"
         }
       ],
       "verification": {
@@ -172,7 +176,7 @@
         "checked": "2026-09-26"
       },
       "limitations": [
-        "Unofficial result read 2026-11-04 from the Chaffee County election night results page (last updated 11/3/2026 11:05 PM MST): Yes 1,314 (37.5%), No 2,193 (62.5%), 3,507 votes. Recorded as failed; the count is not final until the county canvass certifies it.",
+        "Certified result read 2026-12-02 from the Chaffee County official results page (\"Official Results\", last updated 2026-11-24): Yes 1,338 (37.5%), No 2,230 (62.5%), 3,568 votes. Recorded as failed; the county canvass has certified it.",
         "The sample ballot prints no letter or number for this measure; the measure number shown here repeats its ballot heading.",
         "Origin is recorded as initiated because the measure is a referendum on an adopted ordinance; the City of Salida's referendum petition page could not be opened. The origin still needs to be confirmed.",
         "Ordinance No. 2026-09 itself could not be retrieved (the city website refused access), so no ordinance source is linked for this measure.",
@@ -180,12 +184,12 @@
       ],
       "result": {
         "outcome": "failed",
-        "stage": "unofficial",
+        "stage": "certified",
         "source": {
           "url": "https://results.enr.clarityelections.com/CO/Chaffee/127417/",
-          "retrieved": "2026-11-04"
+          "retrieved": "2026-12-02"
         },
-        "as_of": "2026-11-04"
+        "as_of": "2026-11-24"
       },
       "history": [
         {
@@ -195,9 +199,17 @@
             "url": "https://results.enr.clarityelections.com/CO/Chaffee/127417/",
             "retrieved": "2026-11-04"
           }
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "Certified result read 2026-12-02 from the Chaffee County official results page (\"Official Results\", last updated 2026-11-24): Yes 1,338 (37.5%), No 2,230 (62.5%), 3,568 votes. Recorded as failed; the county canvass has certified it.",
+          "source": {
+            "url": "https://results.enr.clarityelections.com/CO/Chaffee/127417/",
+            "retrieved": "2026-12-02"
+          }
         }
       ],
-      "archived": false
+      "archived": true
     }
   ]
 }

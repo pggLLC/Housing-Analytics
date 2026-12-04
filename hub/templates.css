@@ -272,6 +272,17 @@ html { overflow-x: clip; }
 .strength-detail[open] { flex-basis: 100%; min-width: 0; max-width: 100%; overflow-x: auto; }
 .strength-why summary { cursor: pointer; color: var(--pine); min-height: 44px; display: inline-flex; align-items: center; gap: .25rem; text-decoration: underline; }
 .strength-why[open] { flex-basis: 100%; }
+/* "About these numbers" on place pages (simplicity check, 1 Dec 2026): one fold for the why, the label key and the
+   margins, beside the rating. */
+.strength-about summary { cursor: pointer; color: var(--pine); min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; }
+.strength-about summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.strength-about[open] { flex-basis: 100%; min-width: 0; max-width: 100%; }
+.strength-about .sa-body { padding: .25rem 0 .5rem; }
+.strength-about .sa-body p { margin: 0 0 .5rem; max-width: 40rem; }
+.strength-about .geo-legend-in { margin: 0 0 .5rem; }
+.page-place .place-tools .strength:has(.strength-about[open]) { flex-basis: 100%; }
+.hna-report-what > summary { cursor: pointer; color: var(--pine); min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; text-decoration: underline; }
+.hna-report-what > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .strength-why p { margin: 0 0 .5rem; max-width: 40rem; }
 .page-place .place-tools .strength:has(.strength-why[open]) { flex-basis: 100%; }
 .strength-strong { border-left-color: var(--good); }
@@ -406,6 +417,7 @@ html.dark-mode .mb-tiles[data-base="street"] .mb-tile { filter: invert(1) hue-ro
 .pm-chfa circle, .pm-key.pm-chfa { fill: var(--src-equity); background: var(--src-equity); }
 .pm-hud circle, .pm-hud path, .pm-key.pm-hud { fill: var(--src-mortgage); background: var(--src-mortgage); }
 .pm-usda circle, .pm-usda path, .pm-key.pm-usda { fill: var(--src-fee); background: var(--src-fee); }
+.pm-mhp circle, .pm-mhp path, .pm-key.pm-mhp { fill: var(--src-soft); background: var(--src-soft); }
 .pm-both circle, .pm-key.pm-both { fill: var(--src-soft); background: var(--src-soft); }
 .pm-layer a:hover circle, .pm-layer a:focus circle, .pm-layer a:hover path.mk-g, .pm-layer a:focus path.mk-g, .pm-chfa a:hover circle, .pm-chfa a:focus circle { stroke: var(--ink); stroke-width: 2; fill-opacity: 1; }
 .pm-layer a:focus { outline: none; }
@@ -1035,6 +1047,24 @@ th[aria-sort="descending"] > button.th-sort::after { content: "\2193"; color: va
 .sc-more > summary { cursor: pointer; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .6rem; padding: .35rem .75rem; font-weight: 700; }
 .sc-more-v { font-weight: 400; color: var(--muted); font-size: .9rem; }
 .sc-more > fieldset { margin: .25rem .75rem .75rem; }
+/* Free buyer count on For-sale and ownership (3 Dec 2026). */
+.fs-buy-form { display: grid; gap: .3rem; max-width: 16rem; margin: 0 0 .75rem; }
+.fs-buy-form label { font-weight: 600; }
+.fs-buy-form input { font-size: 16px; min-height: 44px; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); }
+.fs-buy-of { font-size: 1rem; font-weight: 400; color: var(--muted, #555); }
+.fs-buy-n { margin: .25rem 0 0; }
+.fs-buy-table { width: 100%; margin: .5rem 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.fs-buy-table th, .fs-buy-table td { padding: .35rem .5rem; border-bottom: 1px solid var(--line); text-align: left; }
+.fs-buy-table .num { text-align: right; }
+.fs-buy-table caption { text-align: left; font-weight: 600; padding-bottom: .3rem; }
+/* Free scenarios (3 Dec 2026): three cases as large links, each with its 20-year total. */
+.sc-free-h { font-size: 1.05rem; margin: 0 0 .5rem; }
+.sc-cases { list-style: none; margin: 0 0 .75rem; padding: 0; display: grid; gap: .5rem; }
+.sc-cases a { display: grid; gap: .1rem; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--ink); background: var(--card); min-height: 44px; }
+.sc-cases a.is-on { border-color: var(--green); border-left: 4px solid var(--green); }
+.sc-cases a.is-on b::after { content: " (shown)"; font-weight: 400; color: var(--muted); }
+.sc-case-v { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sc-cases .note { margin: 0; }
 .sc-presets { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
 .sc-presets a.is-on { font-weight: 700; text-decoration: none; color: var(--ink); }
 .sc-presets a.is-on::before { content: "✓ "; }
@@ -1346,6 +1376,9 @@ main details > summary { min-height: 44px; box-sizing: border-box; padding-top: 
   html.sp-folded .tabs.tabs-more { position: relative; }
   .tabs a { white-space: nowrap; padding: 0 .6rem; }
   .page-place .place-tools .actions { margin: 0; }
+  /* The rating and "About these numbers" share one line (simplicity check, 1 Dec 2026). */
+  .page-place .place-tools .strength:has(.strength-about) { column-gap: .5rem; padding: 0 .5rem; flex: 1 1 100%; }
+  .page-place .place-tools .strength-about summary { font-size: 14px; }
   .page-place .place-tools .geo-legend { flex: 1 1 auto; }
   .metrics { gap: .5rem; }
   .metric { padding: .75rem; }
@@ -1524,15 +1557,15 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 .ma-panel { background: var(--pine-deep); color: var(--on-dark); border-radius: 10px; padding: 1.25rem 1.25rem 1.1rem; margin: 1.5rem 0; }
 .ma-panel h2 { color: var(--on-dark); margin: .1rem 0 .4rem; }
 .ma-panel .ma-head p { margin: 0 0 .9rem; color: var(--on-dark-soft); }
-.ma-kicker { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--gold) !important; font-weight: 700; margin: 0 !important; }
+.ma-kicker { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--brand-accent) !important; font-weight: 700; margin: 0 !important; }
 .ma-tiles { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: .7rem; }
 .ma-tiles li { background: color-mix(in srgb, var(--on-dark) 7%, transparent); border: 1px solid color-mix(in srgb, var(--on-dark) 18%, transparent); border-top: 4px solid var(--gold); border-radius: 8px; padding: .8rem .9rem; display: grid; grid-template-columns: 2.4rem 1fr; column-gap: .7rem; align-items: start; }
-.ma-icon { grid-row: span 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--gold); border: 1.5px solid currentColor; border-radius: 10px; }
+.ma-icon { grid-row: span 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--brand-accent); border: 1.5px solid currentColor; border-radius: 10px; }
 .ma-icon .ic { width: 26px; height: 26px; }
 .ma-tiles h3 { margin: 0 0 .2rem; font-size: 1.02rem; color: var(--on-dark); }
 .ma-tiles p { margin: 0; font-size: 14px; color: var(--on-dark-soft); }
 .ma-cta { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
-.ma-cta .button-link { background: var(--gold); border-color: var(--gold); color: var(--pine-deep); }
+.ma-cta .button-link { background: var(--brand-accent); border-color: var(--brand-accent); color: var(--pine-deep); }
 .ma-cta .button-link.secondary { background: transparent; color: var(--on-dark); border-color: color-mix(in srgb, var(--on-dark) 60%, transparent); }
 .ma-cta .note { flex-basis: 100%; margin: .2rem 0 0; color: var(--on-dark-soft); font-size: 14px; }
 .rq-form fieldset { display: grid; gap: .25rem; margin-bottom: 1rem; }
@@ -1688,6 +1721,7 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 .pm-layer path.mk-g { stroke: var(--halo); stroke-width: .7; fill-opacity: .85; }
 .pm-key.pm-hud { border-radius: 2px; }
 .pm-key.pm-usda { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.pm-key.pm-mhp { border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .wb-title { margin: 0 0 .5rem; font-size: 1rem; line-height: 1.35; } .wb-title strong { display: block; }
 /* Map kit part 3: the Denver metro close-up under a statewide dot map, and its box on the state map. */
 .mk-metro-box { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 3; vector-effect: non-scaling-stroke; }
@@ -1901,6 +1935,10 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 .ladder-who .lw-key li { display: inline-flex; align-items: center; gap: .4rem; }
 .ladder-who .lw-key i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; flex: none; }
 .ladder-who .lw-how { margin: 0 0 .9rem; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); max-width: 60rem; }
+.ladder-who .lw-bands { margin: 0 0 .6rem; }
+.ladder-who .lw-bands > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: var(--pine); text-decoration: underline; text-underline-offset: 3px; }
+.ladder-who .lw-bands > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.ladder-who .lw-bands[open] > summary { margin-bottom: .4rem; }
 .ladder-who .lw-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 .ladder-who .lw-table caption { text-align: left; font-weight: 700; font-size: 14px; padding: 0 0 .3rem; }
 .ladder-who .lw-table th, .ladder-who .lw-table td { padding: .35rem .3rem; border-top: 1px solid var(--line); text-align: right; vertical-align: bottom; }
@@ -1927,3 +1965,28 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
   .ladder-who .lw-table { font-size: 14px; max-width: 48rem; }
   .ladder-who .lw-table thead th { font-size: 13px; }
 }
+/* A later estimate beside sourced figures (2026 estimate, site/viz.js figure o.est): its own labelled line under the chart. */
+.viz .viz-est { margin: .5rem 0 0; font-size: 1rem; color: var(--ink); max-width: 65ch; }
+/* DOLA Output VI (hna-dola.js displacementHtml): tract table and map. */
+.dola-disp .dola-num td.dola-up, .dola-disp .dola-num td.dola-up strong { font-weight: 700; background: color-mix(in srgb, var(--map-2) 45%, transparent); }
+.dola-disp .dola-num tbody th { font-weight: 600; }
+.dola-disp tr.dola-few { color: var(--muted); }
+.dola-disp .table-scroll { position: relative; } /* keeps the hidden "(above Colorado)" words inside the scroll box */
+.dola-disp-map { margin: 0; }
+.dola-disp-map svg { width: 100%; height: auto; max-height: 420px; display: block; }
+.dola-disp-map figcaption { margin-top: .3rem; }
+/* The filing kit request (hna-dola.js kitHtml). */
+.dola-kit-form { display: grid; gap: .9rem; max-width: 46rem; }
+.dola-kit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: .8rem 1rem; }
+.dola-kit-form label { display: grid; gap: .3rem; font-weight: 600; }
+.dola-kit-form input:not([type="checkbox"]), .dola-kit-form select, .dola-kit-form textarea { font: inherit; font-size: 16px; min-height: 44px; padding: .5rem .6rem; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--card); color: var(--ink); width: 100%; }
+.dola-kit-form fieldset { border: 0; padding: 0; margin: 0; }
+.dola-kit-form legend { font-weight: 600; margin-bottom: .4rem; }
+.dola-kit-parts { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+.dola-kit-parts label { display: flex; gap: .55rem; align-items: flex-start; font-weight: 400; }
+.dola-kit-parts input { width: 20px; height: 20px; margin-top: .15rem; flex: none; }
+.dola-kit-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.dola-kit-msg:empty { display: none; }
+.dola-kit-msg { margin: 0; color: var(--rust); }
+.fs-help { margin: 0.25rem 0 0.75rem; padding-left: 1.2rem; }
+.fs-help li { margin: 0.3rem 0; }

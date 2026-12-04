@@ -103,7 +103,7 @@
       '<p class="note" data-role="slider-pointer"><strong>Stress sliders</strong> (deep-tier rent cut, coverage floor, lease-up, and rent, vacancy and expense cases) are on a project\u2019s results page. Start from a place and save homes and rents, then open <em>results</em> and use <em>Jump to Stress sliders</em> under Full result. The quick estimate above has no sliders.</p></section>' +
       '<section class="tool-section">' + start() + '</section>' +
       '<section class="tool-section"><h2>What the engine reads</h2><p class="note">Every figure the engine uses comes from one of these files or from what you enter.</p>' + dataTable() + '</section>' +
-      '<section class="tool-section"><h2>What the calculator does not show</h2><p>Credit pricing, basis, the 9% competition, the structural gap, 30 years of compliance, services budgets, CRA lenders, soft funding and the partnership and Colorado checklists to work through before predevelopment money goes in.</p>' +
+      '<section class="tool-section"><h2>What to read before you underwrite</h2><p>The guides below go deeper than the calculator can: how credits are priced, what counts in basis, the 9% competition, the structural gap, 30 years or more of compliance, services budgets, CRA lenders, soft funding, and the partnership and Colorado checklists to work through before predevelopment money goes in.</p>' +
       '<div class="actions"><a class="button-link secondary" href="#/guide/deal-reading' + (place() ? '?g=' + place() : '') + '">Before you underwrite</a></div></section>' +
       T.next('Before you start', [{ href: '#/guide/lihtc-basics', label: 'LIHTC basics' }, { href: '#/opportunity/preservation', label: 'Preservation inventory', secondary: true }]);
   }

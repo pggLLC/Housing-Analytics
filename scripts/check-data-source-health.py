@@ -171,8 +171,15 @@ def main() -> int:
         else:
             age_days = None
             stale = True
+        # A source that answers and parses right now is live, whatever last_ok
+        # says. last_ok only moves when the snapshot PR below merges, and with
+        # --fail-on-error a "stale" verdict stopped the job before that PR was
+        # opened, so a 30-day source went stale for good 30 days after the
+        # last merged snapshot (#3104: zillow, redfin and TIGERweb failed every
+        # week from 22 Nov while each answered 200 with a valid body).
+        # Staleness now only describes a source that is also failing now.
         if stale and status == 'ok':
-            status = 'stale'
+            stale = False
 
         counts[status] = counts.get(status, 0) + 1
         records.append({

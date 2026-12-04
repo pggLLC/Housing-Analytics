@@ -770,6 +770,13 @@
     var who = '<p><strong>Who to call:</strong> the ' + esc(a ? a.office : 'county assessor') + ' for the exempt share on a housing authority deal' + (np ? '; the ' + (npu ? '<a href="' + esc(npu) + '">' + esc(np.office) + '</a>' : esc(np.office)) + ' for a nonprofit owner' : '') + '. Named contacts are on the member site.</p>';
     return head + rule + '<h3>Routes</h3>' + routeList + '<h3>' + esc(county ? county.name : name) + ' assessor record</h3>' + hist + who + notes + fileSrc + '</section>';
   }
+  // DOLA writes the commitment as "3-Year (9%)". On a tax credit site "9%" reads as a 9% credit deal; it is the
+  // Prop 123 target of 3% more affordable homes a year (skeptic read, 1 Dec 2026).
+  function p123Length(t) {
+    var m = /^(\d)-Year \((\d+)%\)$/.exec(String(t || '').trim());
+    if (!m) return t;
+    return 'a goal of ' + m[2] + '% more affordable homes over ' + m[1] + (m[1] === '1' ? ' year' : ' years') + ' (3% a year)';
+  }
   function jurisdiction(geoid) {
     var x = liModel();
     if (!x.m) return waiting('Local incentives', x.s);
@@ -783,7 +790,7 @@
         (items.length ? '<ul class="li-items">' + items.map(itemLine).join('') + '</ul>' :
           '<p class="note">' + esc(p.states[sc] === 'none_found' ? 'The official source was read and has no such measure' + (p.ledger && p.ledger.checked ? ' (checked ' + p.ledger.checked + ')' : '') + '.' : p.states[sc] === 'unreadable' ? 'The official source could not be read, so this is unknown.' : 'Nobody has checked yet. This does not mean there are none.') + '</p>') + '</section>';
     }).join('');
-    var p123 = p.prop123 ? '<section id="li-p123"><h2>Prop 123 commitment</h2><p>' + esc(p.prop123.status + (p.prop123.compliance_verified && p.prop123.compliance_verified.unit_commitment ? ', verified by DOLA ' + p.prop123.compliance_verified.unit_commitment + (p.prop123.compliance_verified.required_units_met != null ? ' (' + num(p.prop123.compliance_verified.required_units_met) + ' homes required)' : '') : '') + (p.prop123.proposed_units != null ? ', ' + num(p.prop123.proposed_units) + ' homes proposed' : '') + (p.prop123.commitment_length ? ', ' + p.prop123.commitment_length : '') + (p.prop123.fast_track ? '. Fast-track review adopted' + (p.prop123.fast_track_adopted ? ' ' + p.prop123.fast_track_adopted : '') + '.' : '.')) + '</p>' + T.source('DOLA commitment filings', p.prop123.source_url, 'filed ' + p.prop123.filing_date) + '</section>' : '';
+    var p123 = p.prop123 ? '<section id="li-p123"><h2>Prop 123 commitment</h2><p>' + esc(p.prop123.status + (p.prop123.compliance_verified && p.prop123.compliance_verified.unit_commitment ? ', verified by DOLA ' + p.prop123.compliance_verified.unit_commitment + (p.prop123.compliance_verified.required_units_met != null ? ' (' + num(p.prop123.compliance_verified.required_units_met) + ' homes required)' : '') : '') + (p.prop123.proposed_units != null ? ', ' + num(p.prop123.proposed_units) + ' homes proposed' : '') + (p.prop123.commitment_length ? ', ' + p123Length(p.prop123.commitment_length) : '') + (p.prop123.fast_track ? '. Fast-track review adopted' + (p.prop123.fast_track_adopted ? ' ' + p.prop123.fast_track_adopted : '') + '.' : '.')) + '</p>' + T.source('DOLA commitment filings', p.prop123.source_url, 'filed ' + p.prop123.filing_date) + '</section>' : '';
     var sugg = a.suggestions.slice(0, 8);
     var subject = heir ? cleanName(heir.name) : name, subjectId = global.LocalIncentivesData.canonicalGeoid(p.inheritsFrom || p.geoid);
     // State-required tools: covered for certain when the place is on the tool's known list, otherwise "where it applies".
@@ -992,13 +999,117 @@
     return '<div id="costs-labor" tabindex="-1">' + p.labor + '</div>' + p.mat + p.month;
   }
 
+  // ---- Town housing plan ------------------------------------------------------------------------
+  // #/places/plan[/<geoid>] (paul, 2 Dec 2026, "Do it", pick 4; idea from the Version 8 prototype's "Jurisdiction
+  // Strategy", rebuilt from public data, not its sample figures). One page that walks a town or county from its need
+  // to a plan: what the need is, what the state asks and when, what is already on record (land, money, votes, homes
+  // that could be lost), and the next moves, each a link to the page that does the work. Facts only, each with its
+  // source; nothing is scored, and nothing here counts a home toward a commitment.
+  var PLAN_FILES = { geo: 'data/hna/geo-config.json', ls: 'data/policy/leading-signals.json', parks: 'data/affordable-housing/preservation/doh-mobile-home-parks.json', lihtc: 'data/chfa-lihtc.json' };
+  var DOLA_PLANS = 'https://dlg.colorado.gov/housing-plans', DOLA_P123 = 'https://cdola.colorado.gov/deadlines-and-timeframes', DOLA_FILINGS = 'https://cdola.colorado.gov/commitment-filings';
+  function planPick(d) {
+    var rows = d.geo.places.map(function (g) { return { geoid: g.geoid, name: cleanName(g.label), kind: 'Town or city' }; })
+      .concat(d.geo.counties.map(function (g) { return { geoid: g.geoid, name: g.label, kind: 'County' }; }))
+      .sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+    return T.head({ kind: 'guide', crumbs: crumbs('Town housing plan'), title: 'Town housing plan',
+      answer: 'From a needs assessment to a housing plan, one town or county at a time: the need, what the state asks and by when, what is already on record, and the next moves.' }) +
+      '<ol class="plan-steps-intro"><li><strong>The need</strong>: homes short, by income.</li><li><strong>What the state asks</strong>: SB24-174 plans and Prop 123 commitments.</li><li><strong>What is on record</strong>: land, money, votes and homes that could be lost.</li><li><strong>Next moves</strong>: the tools for each.</li></ol>' +
+      UI().table('plan-pick', 'Pick a town or county', [{ key: 'name', label: 'Town or county', href: function (r) { return '#/places/plan/' + r.geoid; } }, { key: 'kind', label: 'Type' }], rows, { noun: 'places', placeholder: 'Town or county name' });
+  }
+  function UI() { return global.LabUI; }
+  function townPlan(params, parts) {
+    var s = load(PLAN_FILES);
+    if (!s.data) return waiting('Town housing plan', s);
+    var d = s.data, geoid = parts[2];
+    if (!geoid) return planPick(d);
+    var isCounty = geoid.length === 5;
+    var g = (isCounty ? d.geo.counties : d.geo.places).filter(function (x) { return x.geoid === geoid; })[0];
+    if (!g) return planPick(d);
+    var name = isCounty ? g.label : cleanName(g.label), short = isCounty ? name.replace(/ County$/, '') : name;
+    var H = global.LabHna, c = H && H.loadPlace ? H.loadPlace(geoid) : null;
+    var sig = (d.ls.places && d.ls.places[geoid] && d.ls.places[geoid].signals) || {};
+    var up = function (x) { return String(x || '').trim().toUpperCase(); };
+    var here = function (p) { return isCounty ? up(p.CNTY_NAME).replace(/ COUNTY$/, '') === up(short) : up(p.PROJ_CTY) === up(short); };
+    var src = function (label, url, when) { return T.source(label, url, when || ''); };
+    var link = function (href, label) { return '<a href="' + esc(href) + '">' + esc(label) + '</a>'; };
+    var out = function (href, label) { return '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label) + '</a>'; };
+
+    // 1. The need: the same homes-short figures the town's Overview shows (never-falls rule), from its own files.
+    var need = '';
+    if (c && c.digest) {
+      var sh = H.shownShortfall(c.digest, geoid), useHud = !!sh.hud, cen = (useHud ? sh.hud : sh.census) || {};
+      // The Overview leads with HUD's affordable-and-available count where HUD publishes one, so the plan does
+      // too; the Census price-only count is the fallback and says so. A band whose count equals the band below
+      // it adds nothing new, so it is left out (the counts are cumulative).
+      var last = null, bands = [['30', 'at or below 30% of area median income'], ['50', 'at or below 50%'], ['80', 'at or below 80%']].filter(function (b) {
+        var v = cen[b[0]]; if (v == null || v === last) return false; last = v; return true;
+      });
+      var verb = useHud ? ' have no home both priced for them and not rented by a higher-income household.' : ' have no home priced for them here.';
+      need = bands.length ? '<ul class="plan-facts">' + bands.map(function (b) { return '<li><strong>' + esc(num(cen[b[0]])) + '</strong> renter households ' + esc(b[1]) + esc(verb) + '</li>'; }).join('') + '</ul>' +
+        '<p class="note">' + (useHud
+          ? 'HUD CHAS affordable and available, the headline the ' + link('#/place/' + geoid, short + ' Overview') + ' leads with: renter households minus homes they can afford that are not rented by someone with a higher income, counting every lower band too. The Overview also shows a Census count of homes priced for each band, whoever rents them, which can read differently.'
+          : 'Census figures as the ' + link('#/place/' + geoid, short + ' Overview') + ' shows them (HUD publishes no affordable-and-available count here): renter households minus homes priced for them, whoever rents them, counting every lower band too.') + '</p>' : '';
+    } else if (c && c.error) need = '<p class="callout">' + esc(c.error) + '</p>';
+    else need = '<p role="status" class="note">Loading this place’s figures…</p>';
+    var hna = (sig.hna || [])[0];
+    need += '<p>' + (hna ? 'On DOLA’s list: ' + esc(hna.title || hna.name || 'a housing needs assessment') + (hna.dola_approved ? ', DOLA approved ' + esc(hna.dola_approved) : '') + '. ' : 'No housing needs assessment for ' + esc(short) + ' is on the list we read. ') +
+      link('#/place/' + geoid, 'Open COHO’s needs assessment for ' + short + ' →') + '</p>';
+
+    // 2. What the state asks, and by when.
+    var p = (sig.prop123 || [])[0];
+    var p123 = p ? 'Prop 123: <strong>' + esc(p.status || 'on file') + '</strong>' + (p.filing_date ? ', first filed ' + esc(p.filing_date) : '') + (p.proposed_units ? ' (' + esc(num(p.proposed_units)) + ' homes for 2024–26)' : '') + '. ' +
+      (p.cycle2_submitted ? '2027–29 commitment filed ' + esc(p.cycle2_submitted) + (p.cycle2_unit_goal ? ', goal ' + esc(num(p.cycle2_unit_goal)) + ' homes' : '') + '.' : '<strong>No 2027–29 commitment on DOLA’s list yet.</strong> DOLA still takes late filings: a two-year commitment by 1 November 2027, or a one-year commitment by 1 November 2028. The goal is average yearly permits over the past three years × years committed × 10%, 15% or 20% by county job growth, at least one home a year (HB26-1313).') +
+      (p.fast_track ? ' Fast-track review adopted' + (p.fast_track_adopted ? ' ' + esc(p.fast_track_adopted) : '') + '.' : '')
+      : 'Prop 123: <strong>no commitment on DOLA’s list for ' + esc(short) + '.</strong> A local government can still join part-way: a two-year commitment by 1 November 2027, or a one-year commitment by 1 November 2028. The goal is average yearly permits over the past three years × years committed × 10%, 15% or 20% by county job growth, at least one home a year (HB26-1313).';
+    var asks = '<ul class="plan-facts"><li>SB24-174: local governments the law covers complete a housing needs assessment by <strong>31 December 2026</strong> and a housing action plan by <strong>1 January 2028</strong>. ' + out(DOLA_PLANS, 'DOLA housing plans') + '</li>' +
+      '<li>' + p123 + ' ' + out(DOLA_FILINGS, 'DOLA filings') + ' · ' + out(DOLA_P123, 'Deadlines') + '</li></ul>';
+
+    // 3. What is on record: land, money, votes, homes that exist and homes that could be lost.
+    var rec = [];
+    (sig.land_banking || []).forEach(function (r) {
+      rec.push('<li><strong>Land banked:</strong> ' + esc(r.project) + (r.sponsor ? ', ' + esc(r.sponsor) : '') + (r.estimated_units ? ', about ' + esc(num(r.estimated_units)) + ' homes' : '') + '. ' +
+        (r.building_finance === 'award_recorded' ? 'State building money on record.' : '<strong>No state building money on record yet.</strong>') + (r.source_url ? ' ' + out(r.source_url, 'Award list') : '') + '</li>');
+    });
+    (sig.pipeline || []).filter(function (r) { return r.stage !== 'land_funded'; }).forEach(function (r) {
+      rec.push('<li><strong>In the pipeline:</strong> ' + esc(r.project) + ', ' + esc(r.stage_label || r.stage) + (r.restricted_units ? ', ' + esc(num(r.restricted_units)) + ' income-restricted homes' : '') + (r.source_url ? ' ' + out(r.source_url, 'Source') : '') + '</li>');
+    });
+    (sig.local_funds || []).forEach(function (r) { rec.push('<li><strong>Local money and tools:</strong> ' + esc(r.summary || r.name || 'a local housing fund') + (r.source_url ? ' ' + out(r.source_url, 'Source') : '') + '</li>'); });
+    (sig.ballot_2026 || []).forEach(function (r) { rec.push('<li><strong>3 Nov 2026 ballot:</strong> ' + esc(r.title || r.measure) + ', ' + esc(r.result ? r.result + (r.result_status ? ' (' + r.result_status + ')' : '') : 'result not yet published') + (r.source_url ? ' ' + out(r.result_source || r.source_url, 'Source') : '') + '</li>'); });
+    var lihtc = d.lihtc.features.map(function (f) { return f.properties; }).filter(here);
+    var active = lihtc.filter(function (x) { return x.ComplianceStatus === 'Active Compliance'; });
+    if (lihtc.length) rec.push('<li><strong>Tax credit rentals:</strong> ' + esc(num(active.length)) + ' properties in active compliance with ' + esc(num(active.reduce(function (t, x) { return t + (x.LI_UNITS || 0); }, 0))) + ' low-income homes. ' + link('#/opportunity/preservation', 'Which could be lost, and when') + '</li>');
+    var parks = d.parks.features.map(function (f) { return f.properties; }).filter(here);
+    if (parks.length) rec.push('<li><strong>Mobile home parks:</strong> ' + esc(num(parks.length)) + ' registered, with ' + esc(num(parks.reduce(function (t, x) { return t + (Number(x.N_UNITS) > 0 ? Number(x.N_UNITS) : 0); }, 0))) + ' lots' + (parks.some(function (x) { return x.community_owned; }) ? ', ' + esc(num(parks.filter(function (x) { return x.community_owned; }).length)) + ' owned by residents' : '') + '. ' + link('#/opportunity/preservation?at=p-parks', 'Every park') + '</li>');
+    rec.push('<li><strong>Local tools:</strong> fee relief, land-use incentives and local funds. ' + link('#/places/incentives/' + geoid, 'See what ' + short + ' has on record') + '</li>');
+
+    // 4. Next moves: each is a page that does the work, not a recommendation.
+    var moves = [
+      ['Count the need by income', 'Who is short, by income band, renter and owner.', '#/place/' + geoid],
+      ['Find sites and deal types', 'Places and tracts that fit 4% or 9% tax credit deals.', '#/finder'],
+      ['Test a project', 'Sources, uses and the gap for a rental or for-sale project.', '#/deal-calculator'],
+      ['Keep the homes you have', 'Tax credit, HUD and USDA homes, and mobile home parks.', '#/opportunity/preservation'],
+      ['Attract builders', 'The moves towns use, from fees to land.', '#/places/attract-housing']
+    ];
+    return T.head({ kind: 'guide', crumbs: crumbs('Town housing plan'), title: 'Housing plan: ' + name,
+      answer: 'The need in ' + short + ', what the state asks and by when, what is already on record, and the next moves. Facts only, each with its source; nothing here is scored.' }) +
+      '<p>' + link('#/places/plan', 'Pick another town or county') + '</p>' +
+      '<section class="plan-step" id="plan-need"><h2><span class="plan-n">1</span> The need</h2>' + need + '</section>' +
+      '<section class="plan-step" id="plan-asks"><h2><span class="plan-n">2</span> What the state asks, and by when</h2>' + asks + '</section>' +
+      '<section class="plan-step" id="plan-record"><h2><span class="plan-n">3</span> What is already on record</h2><ul class="plan-facts">' + rec.join('') + '</ul>' +
+        src('Leading signals: Prop 123 filings, land banking, pipeline, local funds, ballots', LIVE + 'data/policy/leading-signals.json', 'built ' + ((d.ls.meta || {}).generated || '')) +
+        src('Colorado Division of Housing, mobile home park registry', (d.parks.meta || {}).source_url || 'https://doh.colorado.gov/mobile-home-parks', (d.parks.meta || {}).fetched_at ? 'fetched ' + String(d.parks.meta.fetched_at).slice(0, 10) : '') + '</section>' +
+      '<section class="plan-step" id="plan-moves"><h2><span class="plan-n">4</span> Next moves</h2><div class="hp-grid">' + moves.map(function (m) {
+        return '<article class="hp-card"><h3>' + link(m[2], m[0]) + '</h3><p>' + esc(m[1]) + '</p></article>';
+      }).join('') + '</div></section>';
+  }
+
   // The ranking and compare are member tools on the public site (paul, 25 Nov 2026, HNA option B); the member site
   // shows them in full (Shell.memberOnly).
   function gated(f, card) { card.page = true; return function (p, parts) { return Shell.memberOnly && Shell.memberOnly() ? Shell.memberCard(card) : (Shell.memberMark ? Shell.memberMark(f(p, parts)) : f(p, parts)); }; }
   var SUB = {
     ranking: gated(ranking, { title: 'The needs ranking is a member tool', what: 'Every Colorado county, town and place ranked on housing need, with lenses for the deal you are chasing.', gets: ['The full ranking, sortable and filterable by region', 'Lenses that reorder it for a deal type', 'A download of every row'], free: [{ href: '#/places', label: 'Find a place for free' }] }),
     compare: gated(compare, { title: 'Compare places is a member tool', what: 'Up to six places side by side on need, rents and deal fit.', gets: ['Up to six places side by side', 'Deal fit for 4% and 9% tax credit deals', 'A download of the comparison'], free: [{ href: '#/places', label: 'Find a place for free' }] }),
-    incentives: incentives, costs: costs };
+    incentives: incentives, costs: costs, plan: townPlan };
   var hub = Shell.views.places;
   Shell.views.places = function (params, parts) {
     var f = parts && SUB[parts[1]];

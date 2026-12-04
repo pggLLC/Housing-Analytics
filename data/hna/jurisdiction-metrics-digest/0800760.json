@@ -1,7 +1,7 @@
 {
   "schema": "jurisdiction-metrics-digest/v1",
   "generated_from": {
-    "ranking_index_generated_at": "2026-12-01T06:35:51Z",
+    "ranking_index_generated_at": "2026-12-03T15:35:12Z",
     "ranking_index_version": "1.0",
     "builder": "scripts/hna/build_jurisdiction_metrics_digest.mjs",
     "economic_bridge": "scripts/hna/economic_housing_bridge.py"
@@ -13,7 +13,7 @@
     "region": "Eastern Plains",
     "containingCounty": "08071"
   },
-  "metric_count": 153,
+  "metric_count": 159,
   "min_rate_denominator": 50,
   "metrics": {
     "housing_gap_units": {
@@ -285,7 +285,7 @@
       "geography_level": "place",
       "confidence": "missing",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "level"
     },
     "future_units_reading": {
@@ -293,7 +293,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "level"
     },
     "future_units_growth_20yr": {
@@ -448,7 +448,10 @@
       "confidence": "low",
       "source_id": "acs-profile",
       "as_of": "ACS 2020-2024 5-year",
-      "measure_type": "level"
+      "measure_type": "level",
+      "count": 5,
+      "count_moe": 17,
+      "note": "Census counted about 5 (±17 homes). Las Animas County: 0.2%."
     },
     "raw_rental_vacancy_rate_pct": {
       "value": 0,
@@ -559,7 +562,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "resident_gap_pressure_score": {
@@ -567,7 +570,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "workforce_gap_pressure_score": {
@@ -575,7 +578,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "cost_burden_pressure_score": {
@@ -591,7 +594,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "future_pressure_score": {
@@ -607,7 +610,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "commuter_pressure_score": {
@@ -631,7 +634,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "community_need_augmented_raw": {
@@ -647,7 +650,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "opportunity_score": {
@@ -663,7 +666,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "score_confidence_multiplier": {
@@ -671,7 +674,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "overall_need_score": {
@@ -679,7 +682,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "latest_lihtc_year": {
@@ -727,7 +730,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "recency_basis": {
@@ -807,7 +810,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "recency_score_4pct": {
@@ -815,7 +818,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "recency_score_state_credit": {
@@ -823,7 +826,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "recency_score_competitive": {
@@ -831,7 +834,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "regional_latest_lihtc_year": {
@@ -879,7 +882,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "regional_recency_score_9pct": {
@@ -887,7 +890,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "regional_recency_score_4pct": {
@@ -895,7 +898,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "regional_recency_score_state_credit": {
@@ -903,7 +906,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "regional_recency_score_competitive": {
@@ -911,7 +914,7 @@
       "geography_level": "place",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "regional_pma_miles": {
@@ -1164,7 +1167,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived",
       "formula_note": "Bounded 0-100 descriptive blend: place home-value pressure (30%), county service-sector share pressure (25%), place commute-ratio pressure (25%), county wage-gap pressure (20%). Not used for ranking."
     },
@@ -1173,7 +1176,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "workforce_housing_commute_pressure": {
@@ -1181,7 +1184,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "workforce_housing_service_sector_pressure": {
@@ -1205,7 +1208,7 @@
       "geography_level": "place",
       "confidence": "missing",
       "source_id": "economic-housing-bridge",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "level",
       "unavailable_reason_code": "median_gross_rent_not_published",
       "unavailable_reason": "The Census publishes no median gross rent for this place, so the rent gap and rent burden cannot be calculated."
@@ -1215,7 +1218,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "level"
     },
     "wage_affordability_rent_burden_pct": {
@@ -1223,7 +1226,7 @@
       "geography_level": "place",
       "confidence": "missing",
       "source_id": "economic-housing-bridge",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "rate",
       "unavailable_reason_code": "median_gross_rent_not_published",
       "unavailable_reason": "The Census publishes no median gross rent for this place, so the rent gap and rent burden cannot be calculated."
@@ -1289,7 +1292,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "ownership_need_data_quality": {
@@ -1297,7 +1300,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "level"
     },
     "ownership_need_renter_cost_burdened": {
@@ -1305,7 +1308,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "level"
     },
     "ownership_need_owner_cost_burdened": {
@@ -1313,7 +1316,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "level"
     },
     "ownership_need_severe_renter_cost_burdened": {
@@ -1321,7 +1324,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "level"
     },
     "ownership_need_moderate_income_renter_households": {
@@ -1329,7 +1332,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "level"
     },
     "ownership_need_moderate_income_owner_cost_burdened": {
@@ -1337,7 +1340,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "level"
     },
     "ownership_need_existing_rental_gap_lte80": {
@@ -1345,7 +1348,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "level"
     },
     "ownership_need_rental_pressure_tier": {
@@ -1353,7 +1356,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "ownership_need_ownership_pressure_tier": {
@@ -1361,7 +1364,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "ownership_need_ownership_fit_tier": {
@@ -1369,7 +1372,7 @@
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
     },
     "ownership_need_affordability_classification": {
@@ -1377,7 +1380,7 @@
       "geography_level": "place",
       "confidence": "missing",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "level"
     },
     "rank": {
@@ -1385,8 +1388,80 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-01T06:35:51Z",
+      "as_of": "2026-12-03T15:35:12Z",
       "measure_type": "derived"
+    },
+    "estimate_2026_renter_households": {
+      "value": 56,
+      "geography_level": "place",
+      "confidence": "low",
+      "source_id": "coho-estimate-2026",
+      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates",
+      "measure_type": "estimate",
+      "label": "2026 estimate",
+      "range": null,
+      "rounding": "nearest 10 (whole number under 100)",
+      "households_basis": "SDO town households July 2025 x county SDO growth 2025-2026"
+    },
+    "estimate_2026_renter_households_low": {
+      "value": 51,
+      "geography_level": "place",
+      "confidence": "low",
+      "source_id": "coho-estimate-2026",
+      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates",
+      "measure_type": "estimate",
+      "label": "2026 estimate",
+      "range": "90% range",
+      "rounding": "nearest 10 (whole number under 100)",
+      "households_basis": "SDO town households July 2025 x county SDO growth 2025-2026"
+    },
+    "estimate_2026_renter_households_high": {
+      "value": 61,
+      "geography_level": "place",
+      "confidence": "low",
+      "source_id": "coho-estimate-2026",
+      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates",
+      "measure_type": "estimate",
+      "label": "2026 estimate",
+      "range": "90% range",
+      "rounding": "nearest 10 (whole number under 100)",
+      "households_basis": "SDO town households July 2025 x county SDO growth 2025-2026"
+    },
+    "estimate_2026_renter_cost_burdened": {
+      "value": 27,
+      "geography_level": "place",
+      "confidence": "low",
+      "source_id": "coho-estimate-2026",
+      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates",
+      "measure_type": "estimate",
+      "label": "2026 estimate",
+      "range": null,
+      "rounding": "nearest 10 (whole number under 100)",
+      "households_basis": "SDO town households July 2025 x county SDO growth 2025-2026"
+    },
+    "estimate_2026_renter_cost_burdened_low": {
+      "value": 0,
+      "geography_level": "place",
+      "confidence": "low",
+      "source_id": "coho-estimate-2026",
+      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates",
+      "measure_type": "estimate",
+      "label": "2026 estimate",
+      "range": "90% range",
+      "rounding": "nearest 10 (whole number under 100)",
+      "households_basis": "SDO town households July 2025 x county SDO growth 2025-2026"
+    },
+    "estimate_2026_renter_cost_burdened_high": {
+      "value": 61,
+      "geography_level": "place",
+      "confidence": "low",
+      "source_id": "coho-estimate-2026",
+      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates",
+      "measure_type": "estimate",
+      "label": "2026 estimate",
+      "range": "90% range",
+      "rounding": "nearest 10 (whole number under 100)",
+      "households_basis": "SDO town households July 2025 x county SDO growth 2025-2026"
     }
   }
 }

@@ -79,11 +79,11 @@
 .og-frame { margin: 0 0 1.5rem; max-width: 720px; }
 .og-card { aspect-ratio: 1200 / 630; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 6% 7%; border-radius: 10px; border-left: 1.2cqi solid var(--gold); background: var(--hero-bg); color: var(--on-dark); container-type: inline-size; }
 /* The share card is a fixed picture (assets/og-image.png, live since HA #2980): the deep green and gold names, the same in either theme. */
-.og-brand { margin: 0 0 .9em; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: clamp(9px, 2cqi, 22px); color: var(--gold); }
+.og-brand { margin: 0 0 .9em; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: clamp(9px, 2cqi, 22px); color: var(--brand-accent); }
 .og-title { margin: 0 0 .45em; padding: 0; border: 0; font-family: var(--font-display, Georgia, serif); font-size: clamp(18px, 6.2cqi, 64px); line-height: 1.08; color: var(--on-dark); }
 .og-tag { margin: 0 0 1.6em; font-size: clamp(11px, 2.6cqi, 26px); line-height: 1.4; color: var(--on-dark-soft); max-width: 70%; }
 .og-foot { margin: 0; display: flex; justify-content: space-between; gap: 1em; font-size: clamp(9px, 2.1cqi, 22px); font-weight: 600; color: var(--on-dark); }
-.og-foot .og-free { margin-left: auto; color: var(--gold); }
+.og-foot .og-free { margin-left: auto; color: var(--brand-accent); }
 
 /* Home hero (big visual pass, 11-06): the promise on the left, Colorado's counties on the right, the town search
    under the promise. On a phone: promise, then the map finding, then the search. */
@@ -93,7 +93,7 @@
 .hh-find { grid-area: find; align-self: end; }
 .hh-warm h1 { color: var(--hero-ink); font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.08; letter-spacing: -.01em; margin: .5rem 0 1rem; text-wrap: balance; }
 .hh-warm .lede { color: var(--hero-text); max-width: 34rem; margin-bottom: 0; }
-.hh-kicker { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.hh-kicker { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-accent); }
 .hh-warm .search { background: var(--card); color: var(--ink); border-radius: 12px; padding: .9rem 1rem; border: 0; max-width: 32rem; box-shadow: 0 8px 24px var(--hero-shadow); }
 .hh-warm .search label { color: var(--ink); }
 .hh-warm form.search, .hh-warm .search { margin-bottom: 0; }
@@ -104,7 +104,7 @@
 .hh-counties { grid-area: fig; margin: 0; align-self: center; }
 .hh-counties figcaption { display: grid; gap: .2rem; margin-bottom: .9rem; }
 .hh-big { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1; color: var(--hero-text); font-variant-numeric: lining-nums; }
-.hh-big b { font-size: 1.9em; font-weight: 700; color: var(--gold); letter-spacing: -.02em; }
+.hh-big b { font-size: 1.9em; font-weight: 700; color: var(--brand-accent); letter-spacing: -.02em; }
 .hh-counties figcaption strong { display: block; color: var(--hero-ink); font-size: 17px; line-height: 1.35; font-weight: 600; max-width: 26rem; }
 .hh-cmap { display: block; width: 100%; height: auto; }
 .hh-cmap path { stroke: var(--hero-bg); stroke-width: 1.6; stroke-linejoin: round; }
@@ -125,15 +125,15 @@
 .hh-csrc { margin: .3rem 0 0; font-size: 13px; color: var(--hero-text); }
 .hh-csrc a { color: var(--hero-ink); }
 .hh-paths ul { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: .9rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.hh-paths a { display: grid; gap: .35rem; height: 100%; box-sizing: border-box; padding: 1.1rem 1.15rem 1.2rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); box-shadow: 0 1px 2px var(--shade-soft); transition: border-color 150ms ease, box-shadow 150ms ease; }
-.hh-paths a:hover { border-color: var(--green); box-shadow: 0 4px 14px var(--shade-soft); }
+.hh-paths li > a { display: grid; gap: .35rem; height: 100%; box-sizing: border-box; padding: 1.1rem 1.15rem 1.2rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); box-shadow: 0 1px 2px var(--shade-soft); transition: border-color 150ms ease, box-shadow 150ms ease; }
+.hh-paths li > a:hover { border-color: var(--green); box-shadow: 0 4px 14px var(--shade-soft); }
 .hh-icon { display: grid; place-items: center; width: 44px; height: 44px; color: var(--green); background: var(--tint); border-radius: 10px; }
 .hh-icon .ic { width: 26px; height: 26px; }
 .hh-path-t { font-size: 1.15rem; font-weight: 700; }
 .hh-path-d { color: var(--ink-soft); font-size: 15px; line-height: 1.45; }
 .hh-path-go { color: var(--green); font-weight: 600; font-size: 15px; margin-top: .2rem; }
 .hh-strip ul { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: .9rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.hh-strip li { display: grid; gap: .2rem; align-content: start; padding: .9rem 1rem; border-left: 4px solid var(--gold); background: var(--card); border-radius: 0 10px 10px 0; }
+.hh-strip li { display: grid; gap: .2rem; align-content: start; padding: .9rem 1rem; border-left: 4px solid var(--brand-accent); background: var(--card); border-radius: 0 10px 10px 0; }
 .hh-n { font-size: 1.75rem; font-weight: 700; color: var(--green); line-height: 1.1; }
 .hh-l { font-size: 15px; line-height: 1.4; }
 .hh-s { font-size: 13px; color: var(--muted); }
@@ -149,8 +149,8 @@
   .hh-counties.has-map .hh-ckey { margin-top: .4rem; }
   .hh-cmap .mk-cities { display: none; }
   .hh-paths ul, .hh-strip ul { grid-template-columns: minmax(0, 1fr); }
-  .hh-paths a { grid-template-columns: auto minmax(0, 1fr); column-gap: .85rem; }
-  .hh-paths a > :not(.hh-icon) { grid-column: 2; }
+  .hh-paths li > a { grid-template-columns: auto minmax(0, 1fr); column-gap: .85rem; }
+  .hh-paths li > a > :not(.hh-icon) { grid-column: 2; }
   .hh-icon { grid-row: span 3; }
 }
 
@@ -187,7 +187,7 @@
 /* Home (paul, 15 Nov): the hero and the snapshot in one block; four numbers where the county map was. */
 .hh-facts { grid-area: fig; align-self: center; }
 .hh-facts ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.hh-facts li { display: grid; gap: .25rem; align-content: start; padding: .85rem .95rem; background: var(--card); color: var(--ink); border-radius: 12px; border-left: 4px solid var(--gold); box-shadow: 0 8px 24px var(--hero-shadow); }
+.hh-facts li { display: grid; gap: .25rem; align-content: start; padding: .85rem .95rem; background: var(--card); color: var(--ink); border-radius: 12px; border-left: 4px solid var(--brand-accent); box-shadow: 0 8px 24px var(--hero-shadow); }
 .hh-facts .hh-n { font-size: 2rem; }
 .hh-facts .hh-l { font-size: 14px; line-height: 1.4; color: var(--ink); }
 .hh-facts .hh-s { font-size: 12px; }
@@ -235,7 +235,7 @@
 .hh-five h2 { font-size: 1.25rem; margin: 0 0 .75rem; padding-bottom: .4rem; color: var(--hero-ink); border-bottom: 1px solid var(--hero-state); }
 /* Five things as tiles, each led by its figure (paul, 23 Nov: "the graphic nature and ux are important too"). */
 .hh-five ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.hh-facts.hh-five li { display: block; padding: .8rem .95rem .85rem; background: var(--card); border: 0; border-left: 4px solid var(--gold); border-radius: 12px; box-shadow: 0 8px 24px var(--hero-shadow); font-size: 14px; line-height: 1.45; color: var(--ink); }
+.hh-facts.hh-five li { display: block; padding: .8rem .95rem .85rem; background: var(--card); border: 0; border-left: 4px solid var(--brand-accent); border-radius: 12px; box-shadow: 0 8px 24px var(--hero-shadow); font-size: 14px; line-height: 1.45; color: var(--ink); }
 .hh-facts.hh-five li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .hh-five .hh-fig { display: block; margin: .35rem 0 .2rem; font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; font-size: 1.9rem; font-weight: 700; line-height: 1.1; color: var(--green); }
 .hh-facts.hh-five .hh-n { font-family: inherit; font-size: inherit; color: inherit; font-weight: 700; line-height: inherit; }
@@ -244,7 +244,7 @@
 .hh-five .hh-s { display: block; margin-top: .3rem; font-size: 12px; }
 @media (max-width: 767px) { .hh-five ol { grid-template-columns: minmax(0, 1fr); } .hh-five .hh-fig { font-size: 1.6rem; } }
 .hh-paths ul { margin-top: 1.25rem; }
-.hh-paths a { padding: .8rem 1rem .9rem; }
+.hh-paths li > a { padding: .8rem 1rem .9rem; }
 /* Why it matters as three cards again (paul, 23 Nov). */
 .hw-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .hw-list li { background: var(--card); border-top: 4px solid var(--pine); padding: 1rem 1.1rem; line-height: 1.5; }
@@ -266,8 +266,8 @@
 .home-hero.hh-warm { grid-template-areas: "copy fig" "find fig" "paths fig"; grid-template-rows: auto auto 1fr; }
 .home-hero > .hh-paths { grid-area: paths; align-self: start; }
 .home-hero > .hh-paths ul { grid-template-columns: minmax(0, 1fr); gap: .6rem; margin: 0; }
-.home-hero > .hh-paths a { grid-template-columns: auto minmax(0, 1fr); column-gap: .8rem; row-gap: .1rem; align-items: center; padding: .6rem .9rem; }
-.home-hero > .hh-paths a > :not(.hh-icon) { grid-column: 2; margin: 0; }
+.home-hero > .hh-paths li > a { grid-template-columns: auto minmax(0, 1fr); column-gap: .8rem; row-gap: .1rem; align-items: center; padding: .6rem .9rem; }
+.home-hero > .hh-paths li > a > :not(.hh-icon) { grid-column: 2; margin: 0; }
 .home-hero > .hh-paths .hh-icon { grid-row: span 2; }
 .home-hero > .hh-paths .hh-path-d { display: none; }
 @media (min-width: 768px) {
@@ -291,3 +291,69 @@
   .hw-list { gap: .6rem; }
   .hw-list li { padding: .75rem .9rem; }
 }
+
+/* The five use-first ideas (paul, 2 Dec 2026 "build these five ideas"). No photos: the visitor's own place and its
+   numbers are the picture. */
+/* 1. The top match's figures while the visitor types. */
+.hh-preview { margin-top: .5rem; background: var(--card); color: var(--ink); border-radius: 12px; padding: .9rem 1rem; max-width: 32rem; box-shadow: 0 8px 24px var(--hero-shadow); }
+.hh-preview .hp-name { margin: 0 0 .4rem; font-weight: 700; font-size: 1.05rem; }
+.hh-preview .hp-facts { margin: 0; display: grid; gap: .35rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.hh-preview .hp-facts > div { border: 0; padding: 0; margin: 0; }
+.hh-preview .hp-facts dt { font-size: 13px; color: var(--muted); font-weight: 600; }
+.hh-preview .hp-facts dd { margin: 0; font-size: 15px; }
+.hh-preview a.hp-open { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem 0 0; color: var(--pine); font-weight: 700; }
+/* 2. A place's own picture: its renters as 100 squares, the share paying 30% or more filled. */
+.place-square { margin: 0 0 .6rem; display: flex; gap: .6rem; align-items: center; }
+.place-square svg { flex: none; display: block; }
+.place-square rect { fill: var(--line-strong); }
+.place-square rect.on { fill: var(--gold); }
+.place-square figcaption { font-size: 13px; line-height: 1.35; color: var(--muted); max-width: 16rem; }
+.place-square figcaption b { color: var(--ink); font-size: 15px; }
+.home-answer .ha-due { margin: 0 0 .75rem; font-size: 14px; line-height: 1.45; }
+/* 3. Roles under the search, on the hero. */
+.hh-find, .hh-find .home-doors { min-width: 0; }
+.hh-find .home-doors { margin-top: 1rem; }
+.hh-find .hd-ask { color: var(--hero-ink); font-weight: 600; margin: 0 0 .45rem; }
+.hh-find .home-chips a { background: transparent; color: var(--hero-ink); border-color: var(--hero-text); }
+.hh-find .home-chips a:hover { color: var(--hero-ink); border-color: var(--brand-accent); }
+.hh-find .home-chips a[aria-current="true"] { background: var(--brand-accent); border-color: var(--brand-accent); color: var(--hero-bg); }
+.hh-find .hd-next { background: var(--card); color: var(--ink); border-radius: 12px; padding: .8rem 1rem; max-width: 32rem; }
+.hh-find .hd-next .hd-title { margin: 0 0 .25rem; font-weight: 700; }
+.hh-find .hd-next ul { list-style: none; margin: 0; padding: 0; }
+.hh-find .hd-next a { display: block; padding: .45rem 0; min-height: 44px; box-sizing: border-box; color: var(--pine); font-weight: 600; }
+.hd-hands { margin: 1.5rem 0 0; max-width: 46rem; }
+/* 4. Due next. */
+.home-due { margin: 1.25rem 0 0; }
+.home-due h2 { font-size: 1.25rem; margin: 0 0 .6rem; }
+.home-due ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.home-due li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .75rem; padding: .75rem .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.home-due .hd-date { grid-column: 1; color: var(--muted); font-size: 13px; }
+.home-due .hd-date b { color: var(--ink); font-size: 1.15rem; font-family: var(--font-display); }
+.home-due .hd-left { grid-column: 2; grid-row: 1; align-self: start; white-space: nowrap; font-weight: 700; color: var(--pine); font-variant-numeric: tabular-nums; }
+.home-due .hd-what { grid-column: 1 / -1; font-weight: 600; line-height: 1.35; }
+.home-due .hd-who { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+.home-due .hd-src { grid-column: 1 / -1; font-size: 12px; }
+.home-due .hd-all { margin: .5rem 0 0; }
+/* 5. Each way in shows a real result. */
+.hh-paths .hh-path-live { display: block; font-size: 13px; line-height: 1.35; color: var(--ink); background: color-mix(in srgb, var(--brand-accent) 14%, transparent); border-radius: 8px; padding: .35rem .5rem; }
+.hh-paths .hh-path-live b { font-weight: 700; }
+.hh-paths .hl-k { display: inline-block; font-size: 11px; font-weight: 700; color: var(--slate-text); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 .3rem; margin-right: .2rem; }
+.hh-paths .hl-s { display: block; font-size: 12px; color: var(--slate-text); }
+.home-hero > .hh-paths .hh-path-live { grid-column: 2; }
+/* 3. A shorter phone Home: the figures, the three reasons and the two rent cards each sit in one row that swipes
+   sideways, with the next card peeking so the row reads as more. Nothing is hidden; on wider screens nothing changes. */
+@media (max-width: 767px) {
+  .hh-find .home-chips { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: .4rem; }
+  .hh-find .home-chips li { flex: none; scroll-snap-align: start; }
+  .hh-five ol, .hw-list, .home-rent .hr-row, .home-due ol { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: .5rem; -webkit-overflow-scrolling: touch; }
+  .hh-five ol > li, .hw-list > li, .home-due ol > li { flex: 0 0 82%; scroll-snap-align: start; min-width: 0; }
+  .home-rent .hr-row > * { flex: 0 0 90%; scroll-snap-align: start; min-width: 0; margin: 0; }
+  .hh-facts.hh-five li:last-child:nth-child(odd) { grid-column: auto; }
+  .hh-five ol:focus-visible, .hw-list:focus-visible, .home-rent .hr-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .swipe-hint { display: block; margin: .35rem 0 0; font-size: 13px; color: var(--muted); }
+  .hh-five .swipe-hint { color: var(--hero-text); }
+}
+.swipe-hint { display: none; }
+.hh-preview .metric-source, .hh-paths .metric-source { display: inline; border: 0; padding: 0; margin: 0; font-size: 12px; }
+.hh-paths .hh-paths-src { display: block; margin: .6rem 0 0; color: var(--hero-text); }
+.hh-paths .hh-paths-src a { color: var(--hero-ink); }

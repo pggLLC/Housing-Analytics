@@ -135,3 +135,27 @@ test('fair-housing article: the AFFH row dates and cites the rule its source lin
   // HB22-1093 is a bingo-and-raffles bill; it has nothing to do with housing.
   assert.doesNotMatch(html, /22-1093/);
 });
+
+test('white paper: Fruita cost-burden figures in 4.2 agree with HUD\'s place file', () => {
+  const html = read('apa-white-paper.html');
+  const f = json('data/hna/place-chas.json').places['0828745'];
+  assert.equal(f.source, 'hud-place-file', 'Fruita comes from HUD\'s own place file');
+  const n = (x) => Math.round(x).toLocaleString('en-US');
+  const pct = (x) => Math.round(x * 100) + '%';
+  const s = f.summary;
+  assert.ok(html.includes(`<td>${n(s.total_renter_hh)}</td><td>${n(s.total_owner_hh)}</td>`), 'household row');
+  assert.ok(html.includes(`<td>${n(s.renter_cb30_count)} (${pct(s.renter_cb30_share)})</td><td>${n(s.owner_cb30_count)} (${pct(s.owner_cb30_share)})</td>`), 'burdened row');
+  assert.ok(html.includes(`<td>${n(s.renter_cb50_count)} (${pct(s.renter_cb50_share)})</td><td>${n(s.owner_cb50_count)} (${pct(s.owner_cb50_share)})</td>`), 'severely burdened row');
+  const r30 = f.renter_hh_by_ami.lte30, o30 = f.owner_hh_by_ami.lte30;
+  const r51 = f.renter_hh_by_ami['51to80'], o51 = f.owner_hh_by_ami['51to80'];
+  assert.equal(r30.pct_cost_burdened_30, 1, 'the sentence says all lowest-income renters are burdened');
+  assert.equal(o30.pct_cost_burdened_30, 1, 'the sentence says all lowest-income owners are burdened');
+  assert.ok(html.includes(`roughly ${n(r30.total)} renter households at or below 30 percent of AMI`), 'renters at 30% AMI');
+  assert.ok(html.includes(`${Math.round(r30.pct_cost_burdened_50 * 100)} percent are severely burdened`), 'severe share at 30% AMI');
+  assert.ok(html.includes(`All ${n(o30.total)} owner households in that income group`), 'owners at 30% AMI');
+  assert.ok(html.includes(`renter burden rate falls to ${Math.round(r51.pct_cost_burdened_30 * 100)} percent`), 'renters 51-80%');
+  assert.ok(html.includes(`About ${n(o51.cost_burdened_30pct)} of the ${n(o51.total)} owner households`), 'owners 51-80%');
+  assert.ok(html.includes(`CHAS gives ${(s.renter_cb30_share * 100).toFixed(1)} percent for 2018–2022`), 'CHAS renter rate');
+  assert.ok(s.owner_cb30_count > 2 * s.renter_cb30_count, '"more than twice as many burdened owners" still holds');
+  assert.ok(html.includes(`Saying that ${n(s.renter_cb30_count)} renter households are cost-burdened`), 'section 3 example');
+});

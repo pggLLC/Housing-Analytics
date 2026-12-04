@@ -201,7 +201,9 @@
     "moderate_income_renter_households": 700,
     "moderate_income_owner_cost_burdened": 510,
     "existing_rental_gap_lte80": 0,
-    "rental_pressure_tier": "High",
+    "rental_pressure_tier": "Very High",
+    "rental_pressure_raised_by_crowding": true,
+    "overcrowding_rate": 0.051,
     "ownership_pressure_tier": "High",
     "ownership_fit_tier": "Moderate",
     "affordability_classification": "stretch",
@@ -286,7 +288,7 @@
         <div class="place-stat"><span class="label">Ownership pressure</span><span class="value" id="psOwnOwnershipPressure">—</span></div>
         <div class="place-stat"><span class="label">Renters who might buy</span><span class="value" id="psOwnFitBase">—</span></div>
         <p class="place-explain">Screening estimate only. <a href="../housing-needs-assessment.html?type=place&geoid=0815165#hnaAffordableOwnershipNeed">Full HNA section</a> · <a href="../docs/methodology/AFFORDABLE-OWNERSHIP-METHODOLOGY.md">Methodology</a></p>
-        <p class="place-src">Source: screening built from <a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS 2018-2022</a> renter and owner cost burden (<a href="../data/hna/ownership-need.json">site copy</a>).</p>
+        <p class="place-src">Source: screening built from <a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS 2018-2022</a> renter and owner cost burden, and crowding from <a href="https://data.census.gov/table/ACSDP5Y2024.DP04">Census ACS 2020-2024</a> (table DP04), which can raise rental pressure but never lower it (<a href="../data/hna/ownership-need.json">site copy</a>).</p>
       </div>
       <div class="place-card" id="psPlayersCard" hidden>
         <h2>Who works on housing here</h2>
@@ -303,12 +305,12 @@
       <div class="place-card">
         <h2>Methodology</h2>
         <div class="place-stat"><span class="label">CHAS vintage</span><span class="value" id="psChasVintage">—</span></div>
-        <div class="place-stat"><span class="label">Spatial source</span><span class="value" id="psSource">—</span></div>
-        <div class="place-stat"><span class="label">Apportionment</span><span class="value" id="psChasMethod">—</span></div>
-        <div class="place-stat"><span class="label">Underlying tracts</span><span class="value" id="psTracts">—</span></div>
+        <div class="place-stat"><span class="label">Source</span><span class="value" id="psSource">—</span></div>
+        <div class="place-stat"><span class="label">Method</span><span class="value" id="psChasMethod">—</span></div>
+        <div class="place-stat" id="psTractsRow"><span class="label">Underlying tracts</span><span class="value" id="psTracts">—</span></div>
         <div class="place-stat"><span class="label">Coverage</span><span class="value" id="psCoverage">—</span></div>
         <p id="psChasWarning" class="place-explain" role="note" hidden></p>
-        <p class="place-src">Source: <a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS 2018-2022</a> tracts joined to place boundaries from <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER/Line 2024</a> (<a href="../data/hna/place-chas.json">site copy</a>).</p>
+        <p class="place-src">Source: <a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS 2018-2022</a> place file; only where HUD publishes no place row, tract figures joined to the place with <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER/Line 2024</a> (<a href="../data/hna/place-chas.json">site copy</a>).</p>
       </div>
     </div>
 
@@ -322,14 +324,14 @@
     </div>
 
     <div class="place-source">
-      Source: HUD CHAS 2018-2022 + TIGER 2024 spatial join. Building permits: U.S. Census Building Permits Survey (annual place files). Housing-need projections: Colorado State Demography Office (DOLA). Data refreshed by automated workflows.
+      Source: HUD CHAS 2018-2022 place file (TIGER 2024 tract join only where HUD publishes no place row). Building permits: U.S. Census Building Permits Survey (annual place files). Housing-need projections: Colorado State Demography Office (DOLA). Data refreshed by automated workflows.
       <br>
-      Data vintage: HUD CHAS 2018-2022 + TIGER 2024 + Census BPS 2016-2025.
+      Data vintage: HUD CHAS 2018-2022 + Census BPS 2016-2025.
     </div>
   </main>
 
   <footer class="site-footer">
-    <p class="footer-terms">Free, and worth every penny. COHO Analytics is offered as-is, with no warranty. It isn’t legal, tax or financial advice, and pggLLC isn’t liable for what you do with it. Using the site means you accept the terms.</p>
+    <p class="footer-terms">COHO Analytics is free to use and offered as-is, with no warranty. It isn’t legal, tax or financial advice, and pggLLC isn’t liable for what you do with it. Using the site means you accept the terms.</p>
     <p class="footer-links"><a class="footer-link" href="../terms-of-use.html">Terms of use</a> <a class="footer-link" href="../privacy-policy.html">Privacy</a> <a class="footer-link" href="../about.html">About this site</a> <a class="footer-link" href="../methods.html#how-we-check">How we check our figures</a> <a class="footer-link" href="../sitemap.html">Site map</a> <a class="footer-link" data-feedback href="https://docs.google.com/forms/d/e/1FAIpQLSfC1m7Y1_b3VL_U9rOg8f0nIE14RVg8qm4gvhQaG2Qw8vVOdw/viewform">Questions or feedback</a> <a class="footer-link" href="mailto:info@cohoanalytics.com">info@cohoanalytics.com</a> <a class="footer-link" href="https://translate.google.com/translate?sl=en&tl=es&hl=es&u=https%3A%2F%2Fcohoanalytics.com%2Fplaces%2F0815165.html" lang="es" title="Español: traducción automática de Google">Español</a> <a class="footer-link" href="https://coho-backend.communityplanner.workers.dev/">Member sign in</a></p>
     <p>Developed and maintained by <a class="footer-link" href="https://pggllc.org">pggLLC</a>.</p>
   </footer>
@@ -381,7 +383,10 @@
         }
         card.hidden = false;
         setV('psOwnRecommendation', own.recommendation || 'Verify locally');
-        setVc('psOwnRentalPressure', own.rental_pressure_tier || 'Verify locally', tierClass(own.rental_pressure_tier));
+        // Overcrowding can lift the rental pressure tier, never lower it (3 Dec 2026); the card says when it did.
+        setVc('psOwnRentalPressure', (own.rental_pressure_tier || 'Verify locally') +
+          (own.rental_pressure_raised_by_crowding && own.overcrowding_rate != null ? ' (raised by crowding: ' + (own.overcrowding_rate * 100).toFixed(1) + '% of homes have more than one person per room)' : ''),
+          tierClass(own.rental_pressure_tier));
         setVc('psOwnOwnershipPressure', own.ownership_pressure_tier || 'Verify locally', tierClass(own.ownership_pressure_tier));
         setV('psOwnFitBase', fmt(own.moderate_income_renter_households) + ' renter households earning 51–100% of area median income');
       })();
@@ -417,6 +422,9 @@
       setV('psSource', hudPlace ? 'HUD CHAS place file' : 'TIGER 2024 tract join');
       setV('psChasMethod', chasMethod.label);
       setV('psTracts', data.tract_count);
+      // HUD's place file is not built from tracts, so the tract count says nothing about a HUD-published place.
+      var tractsRow = document.getElementById('psTractsRow');
+      if (tractsRow) tractsRow.hidden = hudPlace;
       setV('psCoverage', hudPlace ? 'Whole place' : (data.coverage_share * 100).toFixed(1) + '%');
       var chasWarning = document.getElementById('psChasWarning');
       if (chasWarning) {

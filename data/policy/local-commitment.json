@@ -2,10 +2,10 @@
   "generated_by": "scripts/policy/build_local_commitment.py",
   "sources": {
     "dola": {
-      "label": "DOLA SB24-174 approved housing needs assessments (copy of 2026-10-22)",
+      "label": "DOLA SB24-174 approved housing needs assessments (copy of 2026-12-02)",
       "url": "https://dlg.colorado.gov/housing-plans",
       "sheet": "https://docs.google.com/spreadsheets/d/1ea3SU0IQSw6CYARg-YblGj9Iy2y8LUefT-NCCoWtzR4",
-      "as_of": "2026-10-22"
+      "as_of": "2026-12-02"
     },
     "research": {
       "label": "Town and county documents read for the top-ranked places (research.jsonl)",
@@ -156,6 +156,16 @@
         "source": "dola"
       }
     ],
+    "0803620": [
+      {
+        "kind": "regional",
+        "date": "2026-10-07",
+        "dola_approved": "2026-10-07",
+        "title": "Roaring Fork Valley and Colorado River Valley Regional Housing Needs Assessment",
+        "url": "https://aspen.gov/1815/Regional-Housing-Needs-Assessment",
+        "source": "dola"
+      }
+    ],
     "08037": [
       {
         "kind": "regional",
@@ -181,6 +191,16 @@
         "dola_approved": "2025-12-23",
         "title": "East Central Council of Local Governments Regional Housing Needs Assessment Study",
         "url": "https://www.eccog.com/wp-content/uploads/2025/10/ECCOG-RHNA-Phase-I-and-Phase-II-FINAL-10012025-awaiting-DOLA-approval.pdf",
+        "source": "dola"
+      }
+    ],
+    "0803950": [
+      {
+        "kind": "local",
+        "date": "2026-10-07",
+        "dola_approved": "2026-10-07",
+        "title": "Ault 2026 Housing Needs Assessment",
+        "url": "https://www.aultcolorado.gov/planningandzoning",
         "source": "dola"
       }
     ],
@@ -390,6 +410,16 @@
         "checked": "2026-10-22"
       }
     ],
+    "08097": [
+      {
+        "kind": "regional",
+        "date": "2026-10-07",
+        "dola_approved": "2026-10-07",
+        "title": "Roaring Fork Valley and Colorado River Valley Regional Housing Needs Assessment",
+        "url": "https://aspen.gov/1815/Regional-Housing-Needs-Assessment",
+        "source": "dola"
+      }
+    ],
     "08101": [
       {
         "kind": "local",
@@ -398,6 +428,16 @@
         "url": "https://www.pueblo.us/DocumentCenter/View/38865/Final-2024-Pueblo-Housing-Assessment-Update",
         "source": "research",
         "checked": "2026-10-22"
+      }
+    ],
+    "08103": [
+      {
+        "kind": "local",
+        "date": "2026-10-07",
+        "dola_approved": "2026-10-07",
+        "title": "Rio Blanco County Housing Needs Assessment 2026",
+        "url": "https://www.rbc.us/departments/community_development/planning.php",
+        "source": "dola"
       }
     ],
     "08113": [
@@ -435,6 +475,16 @@
         "dola_approved": "2026-01-21",
         "title": "Weld County HNA",
         "url": "https://www.weld.gov/files/sharedassets/public/v/1/departments/planning-and-zoning/documents/long-range/hna-housing-needs-assessment.pdf",
+        "source": "dola"
+      }
+    ],
+    "0812635": [
+      {
+        "kind": "local",
+        "date": "2026-11-04",
+        "dola_approved": "2026-11-04",
+        "title": "Town of Cedaredge Housing Needs Assessment 2026",
+        "url": "https://www.cedaredgecolorado.com/323/Planning-Documents",
         "source": "dola"
       }
     ],
@@ -476,6 +526,16 @@
         "checked": "2026-10-22"
       }
     ],
+    "0819850": [
+      {
+        "kind": "local",
+        "date": "2026-09-08",
+        "dola_approved": "2026-09-08",
+        "title": "February 2026 City of Delta Housing Needs Assessment",
+        "url": "https://www.cityofdelta.net/AgendaCenter/ViewFile/Agenda/_06162026-118",
+        "source": "dola"
+      }
+    ],
     "0822200": [
       {
         "kind": "regional",
@@ -514,6 +574,16 @@
         "url": "https://www.larimer.gov/sites/default/files/larimer-rhna-final-4-17-26.pdf",
         "source": "research",
         "checked": "2026-10-22"
+      }
+    ],
+    "0827700": [
+      {
+        "kind": "local",
+        "date": "2026-07-23",
+        "dola_approved": "2026-07-23",
+        "title": "2026 Fort Lupton Housing Needs Assessment",
+        "url": "https://www.fortluptonco.gov/1324/Comprehensive-Plan-Updates",
+        "source": "dola"
       }
     ],
     "0828690": [
@@ -732,6 +802,26 @@
         "checked": "2026-10-22"
       }
     ],
+    "0871755": [
+      {
+        "kind": "regional",
+        "date": "2026-10-07",
+        "dola_approved": "2026-10-07",
+        "title": "Roaring Fork Valley and Colorado River Valley Regional Housing Needs Assessment",
+        "url": "https://aspen.gov/1815/Regional-Housing-Needs-Assessment",
+        "source": "dola"
+      }
+    ],
+    "0873825": [
+      {
+        "kind": "local",
+        "date": "2026-10-07",
+        "dola_approved": "2026-10-07",
+        "title": "City of Steamboat Springs 2026 Housing Needs Assessment",
+        "url": "https://www.steamboatsprings.net/1535/Housing",
+        "source": "dola"
+      }
+    ],
     "0877290": [
       {
         "kind": "local",
@@ -769,6 +859,16 @@
         "dola_approved": "2026-02-04",
         "title": "Wellington Housing Needs & Affordability Assessment",
         "url": "https://www.wellingtoncolorado.gov/633/Housing-Needs-Assessment",
+        "source": "dola"
+      }
+    ],
+    "0885485": [
+      {
+        "kind": "local",
+        "date": "2026-09-08",
+        "dola_approved": "2026-09-08",
+        "title": "2026 Town of Windsor Housing Needs Assessment",
+        "url": "https://windsorprojectconnect.com/housingactionplan",
         "source": "dola"
       }
     ]

@@ -74,20 +74,22 @@
       ' within a 15-minute bike ride, measured along streets and trails.';
   }
 
-  function card(doc, key, title, v, sub, extra) {
-    var b = bandOf(doc, key, v);
+  // The state as a whole is not ranked against its own towns (skeptic read, 1 Dec 2026).
+  function card(doc, key, title, v, sub, extra, noBand) {
+    var b = noBand ? null : bandOf(doc, key, v);
     return '<div class="wb-card ' + (BAND_CLASS[b] || '') + '"><p class="wb-card-k">' + esc(title) + '</p>' +
-      '<p class="wb-card-band">' + esc(shown(b) || 'No data') + '</p>' + (b ? '<p class="wb-card-x">of Colorado towns</p>' : '') +
+      (noBand ? '' : '<p class="wb-card-band">' + esc(shown(b) || 'No data') + '</p>') + (b ? '<p class="wb-card-x">of Colorado towns</p>' : '') +
       '<div class="wb-meter" role="img" aria-label="' + esc(title + ': ' + pct(v)) + '"><span style="width:' + Math.max(0, Math.min(100, v || 0)).toFixed(0) + '%"></span></div>' +
       '<p class="wb-card-v"><strong>' + esc(pct(v)) + '</strong> ' + esc(sub) + '</p>' + (extra || '') + '</div>';
   }
 
   function cards(doc, r) {
     var epa = r.epa_walk_index != null ? '<p class="wb-card-x">EPA walkability index <strong>' + esc(r.epa_walk_index.toFixed(1)) + '</strong> of 20 (' + esc(epaBand(r.epa_walk_index)) + ')</p>' : '';
+    var st = r.kind === 'state';
     return '<div class="wb-cards">' +
-      card(doc, 'walk_reach', 'Walking', r.walk_reach, 'of homes, on average, within a 10-minute walk of a grocery store, school, health care and a park', epa) +
-      card(doc, 'bike_reach', 'Biking', r.bike_reach, 'of homes, on average, within a 15-minute ride of the same four', '<p class="wb-card-x">Estimate: any street except interstates and highways CDOT closes to bikes; hills not counted</p>') +
-      card(doc, 'transit_reach', 'Transit', r.transit_reach, 'of homes within a 10-minute walk of a fixed-route stop', '<p class="wb-card-x">How often buses come is not counted yet</p>') +
+      card(doc, 'walk_reach', 'Walking', r.walk_reach, 'of homes within a 10-minute walk, averaged across four places: a grocery store, a school, health care and a park', epa, st) +
+      card(doc, 'bike_reach', 'Biking', r.bike_reach, 'of homes within a 15-minute ride, averaged across the same four', '<p class="wb-card-x">Estimate: any street except interstates and highways CDOT closes to bikes; hills not counted</p>', st) +
+      card(doc, 'transit_reach', 'Transit', r.transit_reach, 'of homes within a 10-minute walk of a fixed-route stop', '<p class="wb-card-x">How often buses come is not counted yet</p>', st) +
       '</div>';
   }
 

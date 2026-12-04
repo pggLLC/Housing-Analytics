@@ -181,33 +181,45 @@
         { key: 'from', label: 'Date read from', tip: 'The field in the file that carries its date' }
       ], frRows, { noun: 'files', placeholder: 'File name' }) + '</div>' +
       '<h2>Is my place using precise or estimated figures?</h2>' +
-      '<p>Affordability figures for a town come from Census tracts added up to the town’s boundary (a match against the Census Bureau’s 2024 place map). That is precise even for towns that cross a county line, such as Erie, Aurora or Longmont. A place the map does not cover uses its county’s rates instead, which is an estimate. ' + esc(num(tot.covered_direct)) + ' places match directly and ' + esc(num(tot.covered_via_alias)) + ' through another name the Census uses; ' +
-      esc(num(tot.uncovered_county_fallback || 0)) + ' fall back to county figures.</p>' +
+      (Number.isFinite(tot.hud_place_file)
+        ? '<p>Affordability figures for a town come from HUD’s own CHAS place file wherever HUD publishes the town. Where HUD publishes no row for a place, its census tracts are split to it by population, which is less reliable. A place with no match uses its county’s rates instead, which is an estimate. ' +
+          esc(num(tot.hud_place_file)) + ' places use HUD’s own figures, ' + esc(num(tot.tract_split)) + ' ' + (tot.tract_split === 1 ? 'is' : 'are') + ' split from tracts, and ' +
+          esc(num(tot.uncovered_county_fallback || 0)) + ' fall back to county figures.</p>'
+        : '<p>Affordability figures for a town come from Census tracts added up to the town’s boundary (a match against the Census Bureau’s 2024 place map). That is precise even for towns that cross a county line, such as Erie, Aurora or Longmont. A place the map does not cover uses its county’s rates instead, which is an estimate. ' + esc(num(tot.covered_direct)) + ' places match directly and ' + esc(num(tot.covered_via_alias)) + ' through another name the Census uses; ' +
+          esc(num(tot.uncovered_county_fallback || 0)) + ' fall back to county figures.</p>') +
       placeBuckets(tot, cov) +
       (short.length ? UI.table('cov', 'Counties with a place that falls back to county figures', [
         { key: 'name', label: 'County' }, { key: 'total_places', label: 'Places', num: true }, { key: 'uncovered', label: 'Falling back', num: true }
       ], short, { noun: 'counties', placeholder: 'County' }) : '<p class="note">No county has a place that falls back.</p>') +
-      T.source('COHO place coverage, from HUD CHAS 2018–2022 tracts and Census TIGER 2024 places', LIVE + 'dashboard-data-quality.html', day(cov.meta && cov.meta.generated_at)) +
+      T.source(Number.isFinite(tot.hud_place_file) ? 'COHO place coverage, from HUD CHAS 2018–2022 place file (tracts only where HUD publishes no place row)' : 'COHO place coverage, from HUD CHAS 2018–2022 tracts and Census TIGER 2024 places', LIVE + 'dashboard-data-quality.html', day(cov.meta && cov.meta.generated_at)) +
       sourceHealth() + pipelineLog(qa) + apiSetup()), { id: 'trust-checks' });
   }
 
 
-  // The four buckets every registry place falls into (js/place-chas-coverage-panel.js), with what each means.
+  // The buckets every registry place falls into (js/place-chas-coverage-panel.js), with what each means.
   function placeBuckets(t, cov) {
     var pct = function (n) { return t.registry_places ? (n / t.registry_places * 100).toFixed(1) + '%' : '—'; };
-    var b = [
-      ['Matched directly', t.covered_direct, 'Tracts added up to the town’s own boundary.', 'ok'],
+    // Coverage files from HA #3142 on split direct matches by source: HUD's own place file or split from tracts.
+    var bySource = Number.isFinite(t.hud_place_file) && Number.isFinite(t.tract_split);
+    var direct = bySource ? [
+      ['HUD’s own place figures', t.hud_place_file, 'From HUD’s CHAS place file as HUD publishes it, with no splitting from census tracts.', 'ok'],
+      ['Split from census tracts', t.tract_split, 'HUD publishes no row for the place, so its census tracts are split to it by population. Less reliable.', 'mid']
+    ] : [['Matched directly', t.covered_direct, 'Tracts added up to the town’s own boundary.', 'ok']];
+    var b = direct.concat([
+
       ['Matched through another name', t.covered_via_alias, 'Duplicate names in the place list, such as Pueblo, Englewood or Parker, matched to the Census record.', 'ok'],
-      ['Matched, but rounds to zero', t.covered_with_zero_apportion, 'Very small places, such as Eads, Walden or Dinosaur, where the share of a tract rounds to nothing. Shown as low confidence.', 'mid'],
+      bySource
+        ? ['No households counted', t.covered_with_zero_apportion, 'Very small places, such as Eads, Walden or Dinosaur, where the figures count no households. Shown as low confidence.', 'mid']
+        : ['Matched, but rounds to zero', t.covered_with_zero_apportion, 'Very small places, such as Eads, Walden or Dinosaur, where the share of a tract rounds to nothing. Shown as low confidence.', 'mid'],
       ['County figures instead', t.uncovered_county_fallback, 'No match on the Census map, so the place shows its county’s rates. Mostly military bases, tribal lands and the smallest unincorporated places.', 'low']
-    ];
+    ]);
     var list = cov.uncovered_places || [];
     return '<ul class="dq-buckets">' + b.map(function (x) {
       return '<li class="dq-b-' + x[3] + '"><span class="fresh-n">' + esc(num(x[1] || 0)) + '</span><span class="fresh-word">' + esc(x[0]) + '</span><span class="note">' + esc(pct(x[1] || 0)) + ' of ' + esc(num(t.registry_places)) + ' places</span><span class="fresh-why">' + esc(x[2]) + '</span></li>';
     }).join('') + '</ul>' +
       (list.length ? '<details><summary>Places using county figures (' + list.length + ')</summary><ul>' + list.map(function (p) {
         return '<li>' + esc(p.name) + ' <span class="note">(' + esc(((cov.by_county || {})[p.county_fips] || {}).name || p.county_fips) + ' County)</span></li>';
-      }).join('') + '</ul></details>' : '<p class="note">Every place in the list has its own tract-based figures today.</p>');
+      }).join('') + '</ul></details>' : '<p class="note">' + (bySource ? 'No place in the list falls back to county figures today.' : 'Every place in the list has its own tract-based figures today.') + '</p>');
   }
 
   // ---------- Data source health ----------

@@ -250,7 +250,10 @@ DEFAULT_TEMPLATE = '''<!DOCTYPE html>
         }
         card.hidden = false;
         setV('psOwnRecommendation', own.recommendation || 'Verify locally');
-        setVc('psOwnRentalPressure', own.rental_pressure_tier || 'Verify locally', tierClass(own.rental_pressure_tier));
+        // Overcrowding can lift the rental pressure tier, never lower it (3 Dec 2026); the card says when it did.
+        setVc('psOwnRentalPressure', (own.rental_pressure_tier || 'Verify locally') +
+          (own.rental_pressure_raised_by_crowding && own.overcrowding_rate != null ? ' (raised by crowding: ' + (own.overcrowding_rate * 100).toFixed(1) + '% of homes have more than one person per room)' : ''),
+          tierClass(own.rental_pressure_tier));
         setVc('psOwnOwnershipPressure', own.ownership_pressure_tier || 'Verify locally', tierClass(own.ownership_pressure_tier));
         setV('psOwnFitBase', fmt(own.moderate_income_renter_households) + ' renter households earning 51–100% of area median income');
       })();
@@ -666,7 +669,7 @@ def build_index(places: list[tuple[str, str, str]], template_dir: str) -> str:
     </ul>
   </main>
   <footer class="site-footer">
-    <p class="footer-terms">Free, and worth every penny. COHO Analytics is offered as-is, with no warranty. It isn’t legal, tax or financial advice, and pggLLC isn’t liable for what you do with it. Using the site means you accept the terms.</p>
+    <p class="footer-terms">COHO Analytics is free to use and offered as-is, with no warranty. It isn’t legal, tax or financial advice, and pggLLC isn’t liable for what you do with it. Using the site means you accept the terms.</p>
     <p class="footer-links"><a class="footer-link" href="../terms-of-use.html">Terms of use</a> <a class="footer-link" href="../privacy-policy.html">Privacy</a> <a class="footer-link" href="../about.html">About this site</a> <a class="footer-link" href="../methods.html#how-we-check">How we check our figures</a> <a class="footer-link" href="../sitemap.html">Site map</a> <a class="footer-link" data-feedback href="https://docs.google.com/forms/d/e/1FAIpQLSfC1m7Y1_b3VL_U9rOg8f0nIE14RVg8qm4gvhQaG2Qw8vVOdw/viewform">Questions or feedback</a> <a class="footer-link" href="mailto:info@cohoanalytics.com">info@cohoanalytics.com</a> <a class="footer-link" href="https://translate.google.com/translate?sl=en&tl=es&hl=es&u=https%3A%2F%2Fcohoanalytics.com%2Fplaces%2Findex.html" lang="es" title="Español: traducción automática de Google">Español</a> <a class="footer-link" href="https://coho-backend.communityplanner.workers.dev/">Member sign in</a></p>
     <p>Developed and maintained by <a class="footer-link" href="https://pggllc.org">pggLLC</a>.</p>
   </footer>

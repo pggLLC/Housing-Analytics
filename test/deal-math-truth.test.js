@@ -93,7 +93,7 @@ test('the coverage default is one value in the rules file and every calculator c
   // the Deal Hub copy follows in the next port. HUB_DCR_PENDING_PORT names the value it may show until then, and
   // fails once the port lands so the exception cannot outlive it.
   // Set it to 0 after the port.
-  const HUB_DCR_PENDING_PORT = 1.2;
+  const HUB_DCR_PENDING_PORT = 0;
   if (HUB_DCR_PENDING_PORT) {
     assert.equal(Number(hub[1]), HUB_DCR_PENDING_PORT, 'the Deal Hub port landed: set HUB_DCR_PENDING_PORT to 0');
     return;

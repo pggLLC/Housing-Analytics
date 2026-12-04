@@ -728,6 +728,24 @@ async function exportAll(c) {
     assert(!/METHODOLOGY-GAPS/.test(pdfText), 'the PDF still names an internal docs file');
   });
 
+  await test('a county PDF leads with the place page\'s ten-year headline; a town PDF does not (release check 2 Dec 2026, finding 3)', async () => {
+    // The county place page opens "Five things to know" with the homes needed 2026 to 2036 and the matched
+    // minimum short at 30% AMI (lab site/place-brief.js). Worked here from the same files, not from the export.
+    const proj = readJson('data/hna/projections/08077.json'), hn = proj.housing_need, ys = proj.years;
+    const d10 = (xs) => xs[ys.indexOf(2036)] - xs[ys.indexOf(2026)];
+    const need10 = d10(hn.incremental_units_needed_dola) + Math.max(0, d10(hn.replacement.cumulative_units));
+    const about = (n) => Number(Math.round(n / (Math.abs(n) >= 1000 ? 100 : 10)) * (Math.abs(n) >= 1000 ? 100 : 10)).toLocaleString('en-US');
+    const cty = readJson('data/co_ami_gap_by_county.json').counties.find((x) => x.fips === '08077');
+    const short30 = cty.min_shortfall_matched_le_ami_pct['30'];
+    const mesa = (await exportAll(CASES.find((c) => c.geoid === '08077'))).pdf.map(String).join(' ').replace(/\s+/g, ' ');
+    const head = 'Mesa County needs about ' + about(need10) + ' more homes from 2026 to 2036.';
+    const i = mesa.indexOf(head), j = mesa.indexOf('at least ' + Number(short30).toLocaleString('en-US') + ' would be short'), k = mesa.indexOf('1. Demographic snapshot');
+    assert(i !== -1, 'the Mesa PDF has no ten-year headline: wanted "' + head + '"');
+    assert(j > i && j < k, 'the Mesa PDF does not give the 30% AMI matched minimum (' + short30 + ') before its first section');
+    const town = (await exportAll(CASES.find((c) => c.geoid === '0828745'))).pdf.map(String).join(' ');
+    assert(!/more homes from 2026 to 2036\./.test(town), 'a town PDF carries the county lead');
+  });
+
   await test('HUD counts survive a browser that groups digits without commas (Codex P2, PR 2769)', async () => {
     // Still on Fruita from the test above. A German or French browser prints
     // 119735 as "119.735" or "119 735"; the export must not read the text.
@@ -956,6 +974,65 @@ async function exportAll(c) {
       delete FETCH_DELAYS['data/co_ami_gap_by_place.json'];
       delete FETCH_OVERRIDES['data/co_ami_gap_by_place.json'];
       if (release) release();
+    }
+  });
+
+  // The free summary (paul, 2 Dec 2026, "Trim the free files"): on the public site the place page asks for the
+  // summary edition, which carries what its free Overview shows and none of the members' chapters.
+  await test('the free summary PDF and workbook carry the Overview only, and the full files are unchanged', async () => {
+    const full = await exportAll(CASES[1]);
+    const fullSheets = Object.keys(sheets);
+    window.__HNA_summaryEdition = true;
+    try {
+      warned.length = 0;
+      const free = await exportAll(CASES[1]);
+      assert(!warned.some((w) => /export failed/i.test(w)), 'a summary export failed: ' + warned.filter((w) => /export failed/i.test(w)).join(' | '));
+      const names = Object.keys(sheets);
+      assert.deepStrictEqual(names.filter((n) => !['Summary', 'SB24-174 basics', 'Sources', 'About', 'Notes & sources'].includes(n)), [],
+        'the summary workbook has chapter sheets: ' + names.join(', '));
+      assert(fullSheets.some((n) => !names.includes(n)), 'fixture: the full workbook should have sheets the summary lacks');
+      const keys = sheets.Summary.rows.map((r) => r.k || '');
+      assert(keys.some((k) => /Homes short/.test(k)), 'the summary workbook lost homes short by income');
+      assert(!keys.some((k) => /LIHTC|transit|Current housing units/i.test(k)), 'the summary workbook carries a chapter row: ' + keys.join(' | '));
+      const pdfText = free.pdf.join(' ');
+      assert(/AMI gap/.test(pdfText) && /Demographic snapshot/.test(pdfText), 'the summary PDF lost the snapshot or the AMI gap');
+      assert(/2\. Households/.test(pdfText) && /3\. Existing housing stock/.test(pdfText), 'the summary PDF lost households or the housing stock');
+      // Without the place page there are no DOLA tables: the file says so, never a blank or a zero.
+      assert(/SB24-174 tables did not load/.test(pdfText), 'the summary PDF does not say the SB24-174 tables did not load');
+      assert(sheets['SB24-174 basics'], 'the summary workbook has no SB24-174 basics sheet');
+      for (const gone of ['Household composition', 'Race & ethnicity', 'Educational attainment', 'Housing market & cost burden',
+        'How the need figures fit together', 'Employment & commute', 'LIHTC properties', 'transit zone', 'Ranking index built']) {
+        assert(!pdfText.includes(gone), 'the summary PDF still carries ' + gone);
+      }
+      assert(/for members/.test(pdfText), 'the summary PDF does not say the chapters are for members');
+      assert(full.pdf.join(' ').includes('Household composition'), 'the full PDF lost its chapters');
+    } finally {
+      delete window.__HNA_summaryEdition;
+    }
+  });
+
+  await test('the free summary carries DOLA\'s tables and the SB24-174 check from the place page\'s payload', async () => {
+    const row = (label, dola, owner, renter) => ({ label, dola, owner, renter, total: owner + renter });
+    const t = (rs) => ({ rows: rs, owner: rs.reduce((a, r) => a + r.owner, 0), renter: rs.reduce((a, r) => a + r.renter, 0), total: rs.reduce((a, r) => a + r.total, 0), parts: {} });
+    const cu = t([row('≤30% AMI', 'Extremely low income', 10, 20), row('31–50% AMI', 'Very low income', 5, 7)]);
+    cu.parts = { rentVacNow: 0.021, ownVacNow: null, forRent: 33, forSale: 12 };
+    const ku = t([row('≤30% AMI', 'Extremely low income', 30, 40), row('31–50% AMI', 'Very low income', 6, 8)]);
+    window.__HNA_summaryEdition = true;
+    window.__HNA_summaryBasics = { status: 'Needs an assessment by 31 December 2026.', years: '2024–2034', catchUp: cu, keepUp: ku,
+      accessible: { units: 9, share: 0.112, base: 'people in households' }, pay: { year: 2023, town: true, rows: [{ label: '$15,000 a year or less', jobs: 812 }] },
+      checklist: [{ ref: 'VI', item: 'Areas at elevated risk of displacement', state: 'Not built yet' }], prop123: 'Fruita: 2024–2026 commitment Commitment Met.', sources: 'SB24-174.' };
+    try {
+      const r = await exportAll(CASES[1]);
+      const pdfText = r.pdf.join(' ');
+      for (const want of ['Table 1', 'Table 2 · Next 10 years, 2024-2034', 'Table 3', 'Table 4', 'About 126 homes', 'Total 30', 'Jobs paying $15,000 a year or less', '812',
+        'SB24-174 check', 'Not built yet', 'Rental vacancy now, without seasonal homes (target 5%)', '2.1%', 'Unavailable: not published for this place', 'Commitment Met', 'About 9 (11.2% of people in households have a disability)']) {
+        assert(pdfText.includes(want), 'the summary PDF lacks ' + want);
+      }
+      const ks = sheets['SB24-174 basics'].rows.map((x) => (x.k || '') + ' ' + (x.v || '')).join(' | ');
+      assert(ks.includes('All homes 126') && ks.includes('Jobs paying $15,000 a year or less 812') && ks.includes('Not built yet'), 'the basics sheet differs from the PDF: ' + ks.slice(0, 300));
+    } finally {
+      delete window.__HNA_summaryEdition;
+      delete window.__HNA_summaryBasics;
     }
   });
 

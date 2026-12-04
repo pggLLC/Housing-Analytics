@@ -558,9 +558,36 @@
   // this one. Steps saved before the stamp existed carry no savedForGeoid and
   // are read as before, since nothing says where they were saved.
   function savedElsewhere(project, step, data) {
+    if (step.key === 'hsa') return hnaSavedElsewhere(project, data);
     if (PROJECT_STEPS.indexOf(step.key) === -1 || !data.savedForGeoid) return false;
     var current = project && project.jurisdiction && project.jurisdiction.geoid;
     return !!current && String(current) !== String(data.savedForGeoid);
+  }
+
+  // The needs assessment step is the old HNA pages' snapshot (population, median
+  // rent, cost burden as shown). Those pages never stamped a place on it, so a
+  // place changed afterwards left the old place's figures quoted under the new
+  // one (Codex review, 2 Dec 2026: a Mesa County Recommendation quoted Fruita's
+  // population, rent and burden from a record saved before the change). The
+  // snapshot does carry the page's place label (geography: the HNA place pill,
+  // the same option text the page saved as the jurisdiction's name), so the two
+  // are compared. A snapshot without that label is read as saved elsewhere when
+  // the place was recorded after it. In doubt the figures are not quoted: the
+  // step still shows as recorded, with a note to reopen it.
+  function placeKey(x) {
+    // "Fruita (city)", "Fruita city" and "Fruita" are one place; "Mesa County" stays a county.
+    return String(x || '').toLowerCase().split(/\s[\u00b7|,]\s/)[0].replace(/\([^)]*\)/g, ' ')
+      .replace(/\s+(city|town|cdp)\s*$/, '').replace(/\s+/g, ' ').trim();
+  }
+  function hnaSavedElsewhere(project, data) {
+    var j = project && project.jurisdiction;
+    if (!j || !j.geoid) return false;
+    if (data.savedForGeoid) return String(j.geoid) !== String(data.savedForGeoid);
+    var names = [j.name, j.displayName].map(placeKey).filter(Boolean);
+    var label = placeKey(data.geography);
+    if (label && names.length) return names.indexOf(label) === -1;
+    var at = Date.parse(j.completedAt || ''), saved = Date.parse(data.completedAt || '');
+    return isFinite(at) && isFinite(saved) && at > saved;
   }
 
   function projectRecord(project) {
@@ -591,7 +618,7 @@
       }
       if (stale) {
         pairs = [];
-        note = 'Saved for ' + (data.savedForName || 'another jurisdiction')
+        note = 'Saved for ' + (data.savedForName || (step.key === 'hsa' && data.geography) || 'another jurisdiction')
           + ', before the jurisdiction changed, so its figures are not quoted here. '
           + 'Reopen the step and save it for this place.';
       }

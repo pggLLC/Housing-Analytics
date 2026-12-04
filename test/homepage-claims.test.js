@@ -169,7 +169,6 @@ assert.equal(/no 60% (figure|tier)/i.test(gapCards['50'].note), !('60' in t),
 // Income limits: the data measures each household against its own area's
 // median, not one statewide figure; the page must not claim otherwise for HUD's count.
 assert(/for each area/.test(aaData.meta.income_basis), 'fixture: income basis is per area');
-assert(/each county/i.test(gapCards['30'].note), 'the ≤30% card says HUD uses each county\'s own limits');
 // The data's own arithmetic, for every county and the state: available =
 // occupied within the group + vacant; HUD's shortfall = households − homes,
 // floored at 0; the nested figure never falls as the tier widens.
@@ -190,45 +189,25 @@ for (const [name, rec] of [['statewide', aaData.statewide], ...Object.entries(aa
 const st = aaData.statewide.tiers;
 assert(st['50'].homes_short >= st['30'].homes_short,
   'statewide ≤50% shortfall is at least the ≤30% one; if not, the homepage needs the nested figure and a note saying so');
-// Under HUD's count, each figure keeps the ACS minimum (paul, 2026-10-15: show both, HUD's figure on top).
-// Pinned to data/co_ami_gap_by_county.json, which hub/home.js draws it from.
+// Home shows HUD's count only (paul, lab #400: "home shows HUD only"; this replaces the 2026-10-15 "show both").
+// The newer ACS price-only count and its no-cash-rent minimum are on the Colorado deep dive, which the ≤30% card links to,
+// so Home never shows two numbers for one gap.
 const amiGapData = json('data/co_ami_gap_by_county.json');
-assert(hubHome.includes('data/co_ami_gap_by_county.json'), 'hub/home.js draws the ACS minimum from data/co_ami_gap_by_county.json');
-const acsYear = String(amiGapData.meta.acs_year);
-const minNote = {};
-{
-  // ≤30%: the second paragraph under "How this is counted" on the ≤30% card.
-  const paras = [...card30.html.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => home.text(m[1]));
-  minNote['30'] = paras.find((x) => /minimum/i.test(x) && x.includes(n(amiGapData.statewide.min_shortfall_matched_le_ami_pct['30'])));
-  assert(minNote['30'], 'the ≤30% card shows HUD\'s count and the ACS minimum from the data');
-  assert(card30.html.indexOf(n(aaData.statewide.tiers['30'].homes_short)) < card30.html.indexOf(n(amiGapData.statewide.min_shortfall_matched_le_ami_pct['30'])),
-    'HUD\'s count comes before the ACS minimum on the ≤30% card');
-  // ≤60%: rides on the ≤50% row, as a floor by a different method.
-  minNote['60'] = gapCards['50'].note.slice(gapCards['50'].note.search(/The ACS/));
-  assert(minNote['60'].includes(n(amiGapData.statewide.min_shortfall_matched_le_ami_pct['60'])), 'the ≤50% row shows the ACS ≤60% floor from the data');
-}
 for (const tier of ['30', '60']) {
-  assert(minNote[tier].includes(acsYear), `ACS ≤${tier}% note shows the ACS year from the data`);
-  assert(amiGapData.statewide.min_shortfall_matched_le_ami_pct[tier] != null, `the data carries the ≤${tier}% minimum`);
+  const m = n(amiGapData.statewide.min_shortfall_matched_le_ami_pct[tier]);
+  assert(!card30.html.includes(m) && !gapCards['50'].note.includes(m), `Home shows no ACS ≤${tier}% minimum (${m}) beside HUD's count`);
 }
-assert(/≤60% AMI/.test(minNote['60']) && !/≤(?!60)\d+% AMI/.test(minNote['60']), 'ACS ≤60% note names the tier it renders, which the data carries');
-assert.equal(amiGapData.statewide.demand_tenure, 'renter', 'fixture: the gap demand side is renter households');
-assert(/renter households/i.test(minNote['30']) && /afford/i.test(minNote['30']), 'ACS ≤30% note states its basis');
-assert.equal(/no cash rent/i.test(minNote['30']), amiGapData.statewide.renter_units_no_cash_rent > 0,
-  'ACS ≤30% note names the no-cash-rent homes the figure subtracts');
-// Why it differs from HUD's: one statewide limit (the data's own figure) against HUD's per-area limits.
-const amiShown = /AMI[^$]{0,40}\$([\d,]+)/.exec(minNote['30']);
-assert(amiShown && Number(amiShown[1].replace(/,/g, '')) === amiGapData.statewide.ami_4person && /4-person/.test(minNote['30']),
-  'the statewide AMI on the homepage equals statewide.ami_4person for the 4-person household the data uses');
-assert(!/\$1\d\d,\d{3} for a 4-person/.test(hubHome), 'hub/home.js types the statewide AMI instead of reading statewide.ami_4person');
-assert(minNote['30'].includes('FY' + amiGapData.meta.hud_income_limits_year), 'ACS ≤30% note names the HUD income-limit year the data records');
-assert(/for each area/.test(aaData.meta.income_basis) && /each county/i.test(minNote['30']),
-  'ACS ≤30% note says HUD uses each county\'s limits, as the HUD data does');
-assert(/higher-income/i.test(minNote['30']), 'ACS ≤30% note says it counts homes higher-income households rent');
-assert(/floor|at least|minimum/i.test(minNote['60']) && /occupied/i.test(minNote['60']),
-  'ACS ≤60% note says it is a floor and carries the occupancy caveat');
-assert(/lower/i.test(minNote['60']) === (amiGapData.statewide.min_shortfall_matched_le_ami_pct['60'] < aaData.statewide.tiers['50'].homes_short),
-  'the ≤50% row says the ACS ≤60% floor is lower exactly when it is');
+assert(!/The ACS/.test(gapCards['50'].note), 'the ≤50% row carries no ACS floor');
+assert(/#\/places\/deep-dive/.test(card30.html), 'the ≤30% card links to the deep dive for the ACS count');
+{
+  // The page the card links to, drawn as a reader gets it, shows the ACS figures from the data Home left out.
+  const deep = home.text(await home.renderRoute('#/places/deep-dive'));
+  const sw = amiGapData.statewide;
+  for (const [what, v] of [['renter households at or below 30% AMI', sw.households_le_ami_pct['30']], ['homes priced for them', sw.units_priced_affordable_le_ami_pct['30']],
+    ['the ACS shortfall', -sw.gap_units_minus_households_le_ami_pct['30']], ['homes rented for no cash rent', sw.renter_units_no_cash_rent], ['the ACS ≤30% minimum', sw.min_shortfall_matched_le_ami_pct['30']]]) {
+    assert(Number.isFinite(v) && deep.includes(n(v)), `the deep dive shows ${what} from data/co_ami_gap_by_county.json (${n(v)})`);
+  }
+}
 for (const rec of [amiGapData.statewide, ...amiGapData.counties]) {
   const m = rec.min_shortfall_matched_le_ami_pct;
   assert(m && m['60'] >= m['30'] && m['30'] >= 0, `${rec.county_name}: ≤60% minimum is at least the ≤30% one and never negative`);

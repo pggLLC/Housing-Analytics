@@ -1,0 +1,3290 @@
+{
+ "meta": {
+  "source": "U.S. Census Bureau, 2020 Census Demographic and Housing Characteristics (DHC), table H4 (tenure)",
+  "source_url": "https://data.census.gov/table/DECENNIALDHC2020.H4",
+  "reference_date": "2020-04-01",
+  "fields": "occupied = H4_001N; renter = H4_004N (renter occupied); owner = occupied - renter",
+  "place_count": 482,
+  "county_count": 64
+ },
+ "places": {
+  "0800320": {
+   "name": "Acres Green CDP",
+   "occupied": 1036,
+   "renter": 134,
+   "owner": 902
+  },
+  "0800620": {
+   "name": "Aetna Estates CDP",
+   "occupied": 419,
+   "renter": 215,
+   "owner": 204
+  },
+  "0800760": {
+   "name": "Aguilar town",
+   "occupied": 214,
+   "renter": 52,
+   "owner": 162
+  },
+  "0800870": {
+   "name": "Air Force Academy CDP",
+   "occupied": 661,
+   "renter": 653,
+   "owner": 8
+  },
+  "0800925": {
+   "name": "Akron town",
+   "occupied": 700,
+   "renter": 213,
+   "owner": 487
+  },
+  "0801090": {
+   "name": "Alamosa city",
+   "occupied": 3839,
+   "renter": 2127,
+   "owner": 1712
+  },
+  "0801145": {
+   "name": "Alamosa East CDP",
+   "occupied": 576,
+   "renter": 184,
+   "owner": 392
+  },
+  "0801420": {
+   "name": "Allenspark CDP",
+   "occupied": 304,
+   "renter": 69,
+   "owner": 235
+  },
+  "0801530": {
+   "name": "Alma town",
+   "occupied": 141,
+   "renter": 58,
+   "owner": 83
+  },
+  "0801640": {
+   "name": "Alpine CDP",
+   "occupied": 79,
+   "renter": 28,
+   "owner": 51
+  },
+  "0801740": {
+   "name": "Altona CDP",
+   "occupied": 219,
+   "renter": 12,
+   "owner": 207
+  },
+  "0801915": {
+   "name": "Amherst CDP",
+   "occupied": 12,
+   "renter": 1,
+   "owner": 11
+  },
+  "0802355": {
+   "name": "Antonito town",
+   "occupied": 298,
+   "renter": 116,
+   "owner": 182
+  },
+  "0802575": {
+   "name": "Applewood CDP",
+   "occupied": 3178,
+   "renter": 838,
+   "owner": 2340
+  },
+  "0802850": {
+   "name": "Arapahoe CDP",
+   "occupied": 47,
+   "renter": 10,
+   "owner": 37
+  },
+  "0802905": {
+   "name": "Arboles CDP",
+   "occupied": 138,
+   "renter": 13,
+   "owner": 125
+  },
+  "0803015": {
+   "name": "Aristocrat Ranchettes CDP",
+   "occupied": 525,
+   "renter": 114,
+   "owner": 411
+  },
+  "0803235": {
+   "name": "Arriba town",
+   "occupied": 93,
+   "renter": 29,
+   "owner": 64
+  },
+  "0803455": {
+   "name": "Arvada city",
+   "occupied": 49545,
+   "renter": 13476,
+   "owner": 36069
+  },
+  "0803620": {
+   "name": "Aspen city",
+   "occupied": 3540,
+   "renter": 1600,
+   "owner": 1940
+  },
+  "0803730": {
+   "name": "Aspen Park CDP",
+   "occupied": 335,
+   "renter": 42,
+   "owner": 293
+  },
+  "0803840": {
+   "name": "Atwood CDP",
+   "occupied": 55,
+   "renter": 10,
+   "owner": 45
+  },
+  "0803950": {
+   "name": "Ault town",
+   "occupied": 709,
+   "renter": 171,
+   "owner": 538
+  },
+  "0804000": {
+   "name": "Aurora city",
+   "occupied": 140590,
+   "renter": 56285,
+   "owner": 84305
+  },
+  "0804110": {
+   "name": "Avon town",
+   "occupied": 2375,
+   "renter": 1242,
+   "owner": 1133
+  },
+  "0804165": {
+   "name": "Avondale CDP",
+   "occupied": 230,
+   "renter": 68,
+   "owner": 162
+  },
+  "0804620": {
+   "name": "Bark Ranch CDP",
+   "occupied": 105,
+   "renter": 29,
+   "owner": 76
+  },
+  "0804935": {
+   "name": "Basalt town",
+   "occupied": 1758,
+   "renter": 761,
+   "owner": 997
+  },
+  "0805120": {
+   "name": "Battlement Mesa CDP",
+   "occupied": 2109,
+   "renter": 706,
+   "owner": 1403
+  },
+  "0805265": {
+   "name": "Bayfield town",
+   "occupied": 1049,
+   "renter": 297,
+   "owner": 752
+  },
+  "0806090": {
+   "name": "Bennett town",
+   "occupied": 985,
+   "renter": 198,
+   "owner": 787
+  },
+  "0806172": {
+   "name": "Berkley CDP",
+   "occupied": 4310,
+   "renter": 1811,
+   "owner": 2499
+  },
+  "0806255": {
+   "name": "Berthoud town",
+   "occupied": 3879,
+   "renter": 768,
+   "owner": 3111
+  },
+  "0806530": {
+   "name": "Bethune town",
+   "occupied": 69,
+   "renter": 15,
+   "owner": 54
+  },
+  "0806602": {
+   "name": "Beulah Valley CDP",
+   "occupied": 255,
+   "renter": 31,
+   "owner": 224
+  },
+  "0806970": {
+   "name": "Black Forest CDP",
+   "occupied": 5300,
+   "renter": 254,
+   "owner": 5046
+  },
+  "0807025": {
+   "name": "Black Hawk city",
+   "occupied": 57,
+   "renter": 27,
+   "owner": 30
+  },
+  "0807190": {
+   "name": "Blanca town",
+   "occupied": 118,
+   "renter": 16,
+   "owner": 102
+  },
+  "0807245": {
+   "name": "Blende CDP",
+   "occupied": 353,
+   "renter": 65,
+   "owner": 288
+  },
+  "0807410": {
+   "name": "Blue River town",
+   "occupied": 350,
+   "renter": 87,
+   "owner": 263
+  },
+  "0807420": {
+   "name": "Blue Sky CDP",
+   "occupied": 16,
+   "renter": 0,
+   "owner": 16
+  },
+  "0807455": {
+   "name": "Blue Valley CDP",
+   "occupied": 80,
+   "renter": 14,
+   "owner": 66
+  },
+  "0807571": {
+   "name": "Bonanza town",
+   "occupied": 14,
+   "renter": 4,
+   "owner": 10
+  },
+  "0807580": {
+   "name": "Bonanza Mountain Estates CDP",
+   "occupied": 67,
+   "renter": 19,
+   "owner": 48
+  },
+  "0807795": {
+   "name": "Boone town",
+   "occupied": 117,
+   "renter": 28,
+   "owner": 89
+  },
+  "0807850": {
+   "name": "Boulder city",
+   "occupied": 43565,
+   "renter": 23324,
+   "owner": 20241
+  },
+  "0808070": {
+   "name": "Bow Mar town",
+   "occupied": 294,
+   "renter": 14,
+   "owner": 280
+  },
+  "0808290": {
+   "name": "Brandon CDP",
+   "occupied": 7,
+   "renter": 0,
+   "owner": 7
+  },
+  "0808345": {
+   "name": "Branson town",
+   "occupied": 23,
+   "renter": 8,
+   "owner": 15
+  },
+  "0808400": {
+   "name": "Breckenridge town",
+   "occupied": 2275,
+   "renter": 935,
+   "owner": 1340
+  },
+  "0808530": {
+   "name": "Brick Center CDP",
+   "occupied": 42,
+   "renter": 8,
+   "owner": 34
+  },
+  "0808620": {
+   "name": "Briggsdale CDP",
+   "occupied": 50,
+   "renter": 11,
+   "owner": 39
+  },
+  "0808675": {
+   "name": "Brighton city",
+   "occupied": 13246,
+   "renter": 4177,
+   "owner": 9069
+  },
+  "0808950": {
+   "name": "Brook Forest CDP",
+   "occupied": 277,
+   "renter": 28,
+   "owner": 249
+  },
+  "0809115": {
+   "name": "Brookside town",
+   "occupied": 95,
+   "renter": 7,
+   "owner": 88
+  },
+  "0809280": {
+   "name": "Broomfield city",
+   "occupied": 29682,
+   "renter": 11205,
+   "owner": 18477
+  },
+  "0809555": {
+   "name": "Brush city",
+   "occupied": 1952,
+   "renter": 738,
+   "owner": 1214
+  },
+  "0810105": {
+   "name": "Buena Vista town",
+   "occupied": 1276,
+   "renter": 435,
+   "owner": 841
+  },
+  "0810600": {
+   "name": "Burlington city",
+   "occupied": 1256,
+   "renter": 453,
+   "owner": 803
+  },
+  "0810985": {
+   "name": "Byers CDP",
+   "occupied": 498,
+   "renter": 115,
+   "owner": 383
+  },
+  "0811260": {
+   "name": "Calhan town",
+   "occupied": 299,
+   "renter": 96,
+   "owner": 203
+  },
+  "0811645": {
+   "name": "Campo town",
+   "occupied": 42,
+   "renter": 8,
+   "owner": 34
+  },
+  "0811810": {
+   "name": "Cañon City city",
+   "occupied": 7107,
+   "renter": 2354,
+   "owner": 4753
+  },
+  "0811975": {
+   "name": "Capulin CDP",
+   "occupied": 47,
+   "renter": 23,
+   "owner": 24
+  },
+  "0812030": {
+   "name": "Carbonate town",
+   "occupied": 0,
+   "renter": 0,
+   "owner": 0
+  },
+  "0812045": {
+   "name": "Carbondale town",
+   "occupied": 2416,
+   "renter": 984,
+   "owner": 1432
+  },
+  "0812325": {
+   "name": "Cascade-Chipita Park CDP",
+   "occupied": 725,
+   "renter": 101,
+   "owner": 624
+  },
+  "0812387": {
+   "name": "Castle Pines city",
+   "occupied": 3846,
+   "renter": 526,
+   "owner": 3320
+  },
+  "0812393": {
+   "name": "Castle Pines Village CDP",
+   "occupied": 1594,
+   "renter": 41,
+   "owner": 1553
+  },
+  "0812415": {
+   "name": "Castle Rock town",
+   "occupied": 25405,
+   "renter": 5922,
+   "owner": 19483
+  },
+  "0812450": {
+   "name": "Cathedral CDP",
+   "occupied": 9,
+   "renter": 2,
+   "owner": 7
+  },
+  "0812460": {
+   "name": "Catherine CDP",
+   "occupied": 102,
+   "renter": 0,
+   "owner": 102
+  },
+  "0812470": {
+   "name": "Cattle Creek CDP",
+   "occupied": 196,
+   "renter": 57,
+   "owner": 139
+  },
+  "0812635": {
+   "name": "Cedaredge town",
+   "occupied": 1108,
+   "renter": 307,
+   "owner": 801
+  },
+  "0812815": {
+   "name": "Centennial city",
+   "occupied": 40406,
+   "renter": 8401,
+   "owner": 32005
+  },
+  "0812855": {
+   "name": "Center town",
+   "occupied": 737,
+   "renter": 354,
+   "owner": 383
+  },
+  "0812910": {
+   "name": "Central City city",
+   "occupied": 402,
+   "renter": 219,
+   "owner": 183
+  },
+  "0812945": {
+   "name": "Chacra CDP",
+   "occupied": 114,
+   "renter": 8,
+   "owner": 106
+  },
+  "0813460": {
+   "name": "Cheraw town",
+   "occupied": 94,
+   "renter": 29,
+   "owner": 65
+  },
+  "0813590": {
+   "name": "Cherry Creek CDP",
+   "occupied": 4033,
+   "renter": 985,
+   "owner": 3048
+  },
+  "0813845": {
+   "name": "Cherry Hills Village city",
+   "occupied": 2068,
+   "renter": 83,
+   "owner": 1985
+  },
+  "0814175": {
+   "name": "Cheyenne Wells town",
+   "occupied": 348,
+   "renter": 98,
+   "owner": 250
+  },
+  "0814587": {
+   "name": "Cimarron Hills CDP",
+   "occupied": 7070,
+   "renter": 2065,
+   "owner": 5005
+  },
+  "0814765": {
+   "name": "City of Creede town",
+   "occupied": 145,
+   "renter": 47,
+   "owner": 98
+  },
+  "0815165": {
+   "name": "Clifton CDP",
+   "occupied": 7790,
+   "renter": 2327,
+   "owner": 5463
+  },
+  "0815302": {
+   "name": "Coal Creek CDP",
+   "occupied": 1140,
+   "renter": 110,
+   "owner": 1030
+  },
+  "0815330": {
+   "name": "Coal Creek town",
+   "occupied": 154,
+   "renter": 22,
+   "owner": 132
+  },
+  "0815440": {
+   "name": "Coaldale CDP",
+   "occupied": 163,
+   "renter": 31,
+   "owner": 132
+  },
+  "0815550": {
+   "name": "Cokedale town",
+   "occupied": 59,
+   "renter": 14,
+   "owner": 45
+  },
+  "0815605": {
+   "name": "Collbran town",
+   "occupied": 185,
+   "renter": 46,
+   "owner": 139
+  },
+  "0815825": {
+   "name": "Colona CDP",
+   "occupied": 19,
+   "renter": 3,
+   "owner": 16
+  },
+  "0815935": {
+   "name": "Colorado City CDP",
+   "occupied": 944,
+   "renter": 184,
+   "owner": 760
+  },
+  "0816000": {
+   "name": "Colorado Springs city",
+   "occupied": 190219,
+   "renter": 75529,
+   "owner": 114690
+  },
+  "0816110": {
+   "name": "Columbine CDP",
+   "occupied": 9542,
+   "renter": 1174,
+   "owner": 8368
+  },
+  "0816385": {
+   "name": "Columbine Valley town",
+   "occupied": 556,
+   "renter": 14,
+   "owner": 542
+  },
+  "0816465": {
+   "name": "Comanche Creek CDP",
+   "occupied": 154,
+   "renter": 19,
+   "owner": 135
+  },
+  "0816495": {
+   "name": "Commerce City city",
+   "occupied": 19145,
+   "renter": 4944,
+   "owner": 14201
+  },
+  "0816715": {
+   "name": "Conejos CDP",
+   "occupied": 25,
+   "renter": 3,
+   "owner": 22
+  },
+  "0817100": {
+   "name": "Cope CDP",
+   "occupied": 29,
+   "renter": 0,
+   "owner": 29
+  },
+  "0817150": {
+   "name": "Copper Mountain CDP",
+   "occupied": 229,
+   "renter": 70,
+   "owner": 159
+  },
+  "0817375": {
+   "name": "Cortez city",
+   "occupied": 3726,
+   "renter": 1483,
+   "owner": 2243
+  },
+  "0817485": {
+   "name": "Cotopaxi CDP",
+   "occupied": 23,
+   "renter": 9,
+   "owner": 14
+  },
+  "0817760": {
+   "name": "Craig city",
+   "occupied": 3703,
+   "renter": 1420,
+   "owner": 2283
+  },
+  "0817925": {
+   "name": "Crawford town",
+   "occupied": 185,
+   "renter": 59,
+   "owner": 126
+  },
+  "0818310": {
+   "name": "Crested Butte town",
+   "occupied": 771,
+   "renter": 375,
+   "owner": 396
+  },
+  "0818420": {
+   "name": "Crestone town",
+   "occupied": 73,
+   "renter": 24,
+   "owner": 49
+  },
+  "0818530": {
+   "name": "Cripple Creek city",
+   "occupied": 530,
+   "renter": 246,
+   "owner": 284
+  },
+  "0818585": {
+   "name": "Crisman CDP",
+   "occupied": 88,
+   "renter": 17,
+   "owner": 71
+  },
+  "0818640": {
+   "name": "Crook town",
+   "occupied": 57,
+   "renter": 16,
+   "owner": 41
+  },
+  "0818750": {
+   "name": "Crowley town",
+   "occupied": 78,
+   "renter": 21,
+   "owner": 57
+  },
+  "0819080": {
+   "name": "Dacono city",
+   "occupied": 2115,
+   "renter": 427,
+   "owner": 1688
+  },
+  "0819150": {
+   "name": "Dakota Ridge CDP",
+   "occupied": 12877,
+   "renter": 2396,
+   "owner": 10481
+  },
+  "0819355": {
+   "name": "De Beque town",
+   "occupied": 182,
+   "renter": 35,
+   "owner": 147
+  },
+  "0819630": {
+   "name": "Deer Trail town",
+   "occupied": 385,
+   "renter": 84,
+   "owner": 301
+  },
+  "0819795": {
+   "name": "Del Norte town",
+   "occupied": 633,
+   "renter": 254,
+   "owner": 379
+  },
+  "0819850": {
+   "name": "Delta city",
+   "occupied": 3670,
+   "renter": 1283,
+   "owner": 2387
+  },
+  "0820000": {
+   "name": "Denver city",
+   "occupied": 317326,
+   "renter": 169252,
+   "owner": 148074
+  },
+  "0820275": {
+   "name": "Derby CDP",
+   "occupied": 2377,
+   "renter": 705,
+   "owner": 1672
+  },
+  "0820440": {
+   "name": "Dillon town",
+   "occupied": 519,
+   "renter": 271,
+   "owner": 248
+  },
+  "0820495": {
+   "name": "Dinosaur town",
+   "occupied": 101,
+   "renter": 26,
+   "owner": 75
+  },
+  "0820605": {
+   "name": "Divide CDP",
+   "occupied": 57,
+   "renter": 38,
+   "owner": 19
+  },
+  "0820770": {
+   "name": "Dolores town",
+   "occupied": 438,
+   "renter": 208,
+   "owner": 230
+  },
+  "0821155": {
+   "name": "Dotsero CDP",
+   "occupied": 327,
+   "renter": 52,
+   "owner": 275
+  },
+  "0821265": {
+   "name": "Dove Creek town",
+   "occupied": 279,
+   "renter": 64,
+   "owner": 215
+  },
+  "0821330": {
+   "name": "Dove Valley CDP",
+   "occupied": 2308,
+   "renter": 1405,
+   "owner": 903
+  },
+  "0821390": {
+   "name": "Downieville-Lawson-Dumont CDP",
+   "occupied": 232,
+   "renter": 60,
+   "owner": 172
+  },
+  "0822035": {
+   "name": "Durango city",
+   "occupied": 8158,
+   "renter": 4252,
+   "owner": 3906
+  },
+  "0822145": {
+   "name": "Eads town",
+   "occupied": 288,
+   "renter": 86,
+   "owner": 202
+  },
+  "0822200": {
+   "name": "Eagle town",
+   "occupied": 2560,
+   "renter": 746,
+   "owner": 1814
+  },
+  "0822575": {
+   "name": "East Pleasant View CDP",
+   "occupied": 138,
+   "renter": 34,
+   "owner": 104
+  },
+  "0822860": {
+   "name": "Eaton town",
+   "occupied": 2096,
+   "renter": 344,
+   "owner": 1752
+  },
+  "0822882": {
+   "name": "Echo Hills CDP",
+   "occupied": 133,
+   "renter": 17,
+   "owner": 116
+  },
+  "0823025": {
+   "name": "Eckley town",
+   "occupied": 95,
+   "renter": 30,
+   "owner": 65
+  },
+  "0823135": {
+   "name": "Edgewater city",
+   "occupied": 2314,
+   "renter": 1330,
+   "owner": 984
+  },
+  "0823300": {
+   "name": "Edwards CDP",
+   "occupied": 4109,
+   "renter": 1248,
+   "owner": 2861
+  },
+  "0823520": {
+   "name": "Elbert CDP",
+   "occupied": 84,
+   "renter": 15,
+   "owner": 69
+  },
+  "0823575": {
+   "name": "Eldora CDP",
+   "occupied": 80,
+   "renter": 35,
+   "owner": 45
+  },
+  "0823630": {
+   "name": "Eldorado Springs CDP",
+   "occupied": 267,
+   "renter": 63,
+   "owner": 204
+  },
+  "0823740": {
+   "name": "Elizabeth town",
+   "occupied": 600,
+   "renter": 153,
+   "owner": 447
+  },
+  "0823795": {
+   "name": "El Jebel CDP",
+   "occupied": 1328,
+   "renter": 365,
+   "owner": 963
+  },
+  "0824235": {
+   "name": "Ellicott CDP",
+   "occupied": 398,
+   "renter": 176,
+   "owner": 222
+  },
+  "0824290": {
+   "name": "El Moro CDP",
+   "occupied": 85,
+   "renter": 8,
+   "owner": 77
+  },
+  "0824620": {
+   "name": "Empire town",
+   "occupied": 180,
+   "renter": 64,
+   "owner": 116
+  },
+  "0824785": {
+   "name": "Englewood city",
+   "occupied": 15950,
+   "renter": 8639,
+   "owner": 7311
+  },
+  "0824950": {
+   "name": "Erie town",
+   "occupied": 10047,
+   "renter": 1242,
+   "owner": 8805
+  },
+  "0825115": {
+   "name": "Estes Park town",
+   "occupied": 2791,
+   "renter": 1012,
+   "owner": 1779
+  },
+  "0825280": {
+   "name": "Evans city",
+   "occupied": 7758,
+   "renter": 2970,
+   "owner": 4788
+  },
+  "0825390": {
+   "name": "Evergreen CDP",
+   "occupied": 3744,
+   "renter": 657,
+   "owner": 3087
+  },
+  "0825550": {
+   "name": "Fairmount CDP",
+   "occupied": 3482,
+   "renter": 260,
+   "owner": 3222
+  },
+  "0825610": {
+   "name": "Fairplay town",
+   "occupied": 341,
+   "renter": 144,
+   "owner": 197
+  },
+  "0826270": {
+   "name": "Federal Heights city",
+   "occupied": 5254,
+   "renter": 2316,
+   "owner": 2938
+  },
+  "0826600": {
+   "name": "Firestone town",
+   "occupied": 5383,
+   "renter": 1102,
+   "owner": 4281
+  },
+  "0826765": {
+   "name": "Flagler town",
+   "occupied": 271,
+   "renter": 84,
+   "owner": 187
+  },
+  "0826875": {
+   "name": "Fleming town",
+   "occupied": 181,
+   "renter": 41,
+   "owner": 140
+  },
+  "0827040": {
+   "name": "Florence city",
+   "occupied": 1604,
+   "renter": 481,
+   "owner": 1123
+  },
+  "0827095": {
+   "name": "Florissant CDP",
+   "occupied": 54,
+   "renter": 7,
+   "owner": 47
+  },
+  "0827175": {
+   "name": "Floyd Hill CDP",
+   "occupied": 446,
+   "renter": 20,
+   "owner": 426
+  },
+  "0827370": {
+   "name": "Fort Carson CDP",
+   "occupied": 2917,
+   "renter": 2892,
+   "owner": 25
+  },
+  "0827425": {
+   "name": "Fort Collins city",
+   "occupied": 67731,
+   "renter": 32837,
+   "owner": 34894
+  },
+  "0827535": {
+   "name": "Fort Garland CDP",
+   "occupied": 170,
+   "renter": 53,
+   "owner": 117
+  },
+  "0827700": {
+   "name": "Fort Lupton city",
+   "occupied": 2620,
+   "renter": 781,
+   "owner": 1839
+  },
+  "0827810": {
+   "name": "Fort Morgan city",
+   "occupied": 4057,
+   "renter": 1602,
+   "owner": 2455
+  },
+  "0827865": {
+   "name": "Fountain city",
+   "occupied": 9931,
+   "renter": 2905,
+   "owner": 7026
+  },
+  "0827950": {
+   "name": "Four Square Mile CDP",
+   "occupied": 10073,
+   "renter": 7364,
+   "owner": 2709
+  },
+  "0827975": {
+   "name": "Fowler town",
+   "occupied": 552,
+   "renter": 201,
+   "owner": 351
+  },
+  "0828105": {
+   "name": "Foxfield town",
+   "occupied": 262,
+   "renter": 11,
+   "owner": 251
+  },
+  "0828250": {
+   "name": "Franktown CDP",
+   "occupied": 151,
+   "renter": 50,
+   "owner": 101
+  },
+  "0828305": {
+   "name": "Fraser town",
+   "occupied": 632,
+   "renter": 323,
+   "owner": 309
+  },
+  "0828360": {
+   "name": "Frederick town",
+   "occupied": 4805,
+   "renter": 350,
+   "owner": 4455
+  },
+  "0828690": {
+   "name": "Frisco town",
+   "occupied": 1380,
+   "renter": 500,
+   "owner": 880
+  },
+  "0828745": {
+   "name": "Fruita city",
+   "occupied": 5253,
+   "renter": 1198,
+   "owner": 4055
+  },
+  "0828800": {
+   "name": "Fruitvale CDP",
+   "occupied": 3272,
+   "renter": 431,
+   "owner": 2841
+  },
+  "0828830": {
+   "name": "Fulford CDP",
+   "occupied": 1,
+   "renter": 0,
+   "owner": 1
+  },
+  "0829185": {
+   "name": "Garden City town",
+   "occupied": 125,
+   "renter": 103,
+   "owner": 22
+  },
+  "0829240": {
+   "name": "Gardner CDP",
+   "occupied": 50,
+   "renter": 18,
+   "owner": 32
+  },
+  "0829295": {
+   "name": "Garfield CDP",
+   "occupied": 19,
+   "renter": 6,
+   "owner": 13
+  },
+  "0829625": {
+   "name": "Genesee CDP",
+   "occupied": 1532,
+   "renter": 115,
+   "owner": 1417
+  },
+  "0829680": {
+   "name": "Genoa town",
+   "occupied": 67,
+   "renter": 16,
+   "owner": 51
+  },
+  "0829735": {
+   "name": "Georgetown town",
+   "occupied": 535,
+   "renter": 194,
+   "owner": 341
+  },
+  "0829845": {
+   "name": "Gerrard CDP",
+   "occupied": 133,
+   "renter": 38,
+   "owner": 95
+  },
+  "0829955": {
+   "name": "Gilcrest town",
+   "occupied": 327,
+   "renter": 77,
+   "owner": 250
+  },
+  "0830340": {
+   "name": "Glendale city",
+   "occupied": 2806,
+   "renter": 2637,
+   "owner": 169
+  },
+  "0830350": {
+   "name": "Glendale CDP",
+   "occupied": 35,
+   "renter": 12,
+   "owner": 23
+  },
+  "0830420": {
+   "name": "Gleneagle CDP",
+   "occupied": 2386,
+   "renter": 411,
+   "owner": 1975
+  },
+  "0830780": {
+   "name": "Glenwood Springs city",
+   "occupied": 3916,
+   "renter": 1910,
+   "owner": 2006
+  },
+  "0830835": {
+   "name": "Golden city",
+   "occupied": 7892,
+   "renter": 3482,
+   "owner": 4410
+  },
+  "0830890": {
+   "name": "Goldfield CDP",
+   "occupied": 25,
+   "renter": 1,
+   "owner": 24
+  },
+  "0830945": {
+   "name": "Gold Hill CDP",
+   "occupied": 111,
+   "renter": 9,
+   "owner": 102
+  },
+  "0831550": {
+   "name": "Granada town",
+   "occupied": 165,
+   "renter": 44,
+   "owner": 121
+  },
+  "0831605": {
+   "name": "Granby town",
+   "occupied": 865,
+   "renter": 312,
+   "owner": 553
+  },
+  "0831660": {
+   "name": "Grand Junction city",
+   "occupied": 27584,
+   "renter": 10384,
+   "owner": 17200
+  },
+  "0831715": {
+   "name": "Grand Lake town",
+   "occupied": 225,
+   "renter": 95,
+   "owner": 130
+  },
+  "0831935": {
+   "name": "Grand View Estates CDP",
+   "occupied": 231,
+   "renter": 24,
+   "owner": 207
+  },
+  "0832155": {
+   "name": "Greeley city",
+   "occupied": 38012,
+   "renter": 15808,
+   "owner": 22204
+  },
+  "0832650": {
+   "name": "Green Mountain Falls town",
+   "occupied": 326,
+   "renter": 95,
+   "owner": 231
+  },
+  "0833035": {
+   "name": "Greenwood Village city",
+   "occupied": 6290,
+   "renter": 2340,
+   "owner": 3950
+  },
+  "0833310": {
+   "name": "Grover town",
+   "occupied": 70,
+   "renter": 29,
+   "owner": 41
+  },
+  "0833420": {
+   "name": "Guffey CDP",
+   "occupied": 61,
+   "renter": 16,
+   "owner": 45
+  },
+  "0833502": {
+   "name": "Gunbarrel CDP",
+   "occupied": 4398,
+   "renter": 1419,
+   "owner": 2979
+  },
+  "0833640": {
+   "name": "Gunnison city",
+   "occupied": 2564,
+   "renter": 1458,
+   "owner": 1106
+  },
+  "0833695": {
+   "name": "Gypsum town",
+   "occupied": 2531,
+   "renter": 664,
+   "owner": 1867
+  },
+  "0834520": {
+   "name": "Hartman town",
+   "occupied": 23,
+   "renter": 4,
+   "owner": 19
+  },
+  "0834630": {
+   "name": "Hartsel CDP",
+   "occupied": 4,
+   "renter": 1,
+   "owner": 3
+  },
+  "0834685": {
+   "name": "Hasty CDP",
+   "occupied": 80,
+   "renter": 8,
+   "owner": 72
+  },
+  "0834740": {
+   "name": "Haswell town",
+   "occupied": 27,
+   "renter": 4,
+   "owner": 23
+  },
+  "0834960": {
+   "name": "Haxtun town",
+   "occupied": 430,
+   "renter": 106,
+   "owner": 324
+  },
+  "0835070": {
+   "name": "Hayden town",
+   "occupied": 790,
+   "renter": 226,
+   "owner": 564
+  },
+  "0835400": {
+   "name": "Heeney CDP",
+   "occupied": 41,
+   "renter": 22,
+   "owner": 19
+  },
+  "0835860": {
+   "name": "Hidden Lake CDP",
+   "occupied": 6,
+   "renter": 2,
+   "owner": 4
+  },
+  "0836410": {
+   "name": "Highlands Ranch CDP",
+   "occupied": 37411,
+   "renter": 7978,
+   "owner": 29433
+  },
+  "0836610": {
+   "name": "Hillrose town",
+   "occupied": 119,
+   "renter": 30,
+   "owner": 89
+  },
+  "0836940": {
+   "name": "Hoehne CDP",
+   "occupied": 36,
+   "renter": 1,
+   "owner": 35
+  },
+  "0837215": {
+   "name": "Holly town",
+   "occupied": 318,
+   "renter": 99,
+   "owner": 219
+  },
+  "0837220": {
+   "name": "Holly Hills CDP",
+   "occupied": 1030,
+   "renter": 104,
+   "owner": 926
+  },
+  "0837270": {
+   "name": "Holyoke city",
+   "occupied": 918,
+   "renter": 307,
+   "owner": 611
+  },
+  "0837380": {
+   "name": "Hooper town",
+   "occupied": 38,
+   "renter": 14,
+   "owner": 24
+  },
+  "0837545": {
+   "name": "Hotchkiss town",
+   "occupied": 397,
+   "renter": 143,
+   "owner": 254
+  },
+  "0837600": {
+   "name": "Hot Sulphur Springs town",
+   "occupied": 290,
+   "renter": 63,
+   "owner": 227
+  },
+  "0837655": {
+   "name": "Howard CDP",
+   "occupied": 415,
+   "renter": 46,
+   "owner": 369
+  },
+  "0837820": {
+   "name": "Hudson town",
+   "occupied": 600,
+   "renter": 145,
+   "owner": 455
+  },
+  "0837875": {
+   "name": "Hugo town",
+   "occupied": 319,
+   "renter": 110,
+   "owner": 209
+  },
+  "0838370": {
+   "name": "Idaho Springs city",
+   "occupied": 865,
+   "renter": 403,
+   "owner": 462
+  },
+  "0838425": {
+   "name": "Idalia CDP",
+   "occupied": 28,
+   "renter": 14,
+   "owner": 14
+  },
+  "0838480": {
+   "name": "Idledale CDP",
+   "occupied": 119,
+   "renter": 33,
+   "owner": 86
+  },
+  "0838535": {
+   "name": "Ignacio town",
+   "occupied": 330,
+   "renter": 164,
+   "owner": 166
+  },
+  "0838590": {
+   "name": "Iliff town",
+   "occupied": 104,
+   "renter": 24,
+   "owner": 80
+  },
+  "0838810": {
+   "name": "Indian Hills CDP",
+   "occupied": 597,
+   "renter": 53,
+   "owner": 544
+  },
+  "0838910": {
+   "name": "Inverness CDP",
+   "occupied": 1311,
+   "renter": 1069,
+   "owner": 242
+  },
+  "0839160": {
+   "name": "Jackson Lake CDP",
+   "occupied": 74,
+   "renter": 18,
+   "owner": 56
+  },
+  "0839195": {
+   "name": "Jamestown town",
+   "occupied": 113,
+   "renter": 23,
+   "owner": 90
+  },
+  "0839250": {
+   "name": "Jansen CDP",
+   "occupied": 52,
+   "renter": 17,
+   "owner": 35
+  },
+  "0839745": {
+   "name": "Joes CDP",
+   "occupied": 38,
+   "renter": 9,
+   "owner": 29
+  },
+  "0839800": {
+   "name": "Johnson Village CDP",
+   "occupied": 133,
+   "renter": 25,
+   "owner": 108
+  },
+  "0839855": {
+   "name": "Johnstown town",
+   "occupied": 6185,
+   "renter": 1433,
+   "owner": 4752
+  },
+  "0839965": {
+   "name": "Julesburg town",
+   "occupied": 591,
+   "renter": 231,
+   "owner": 360
+  },
+  "0840185": {
+   "name": "Keenesburg town",
+   "occupied": 475,
+   "renter": 131,
+   "owner": 344
+  },
+  "0840377": {
+   "name": "Ken Caryl CDP",
+   "occupied": 13428,
+   "renter": 2493,
+   "owner": 10935
+  },
+  "0840515": {
+   "name": "Kersey town",
+   "occupied": 528,
+   "renter": 150,
+   "owner": 378
+  },
+  "0840550": {
+   "name": "Keystone CDP",
+   "occupied": 616,
+   "renter": 288,
+   "owner": 328
+  },
+  "0840570": {
+   "name": "Kim town",
+   "occupied": 34,
+   "renter": 10,
+   "owner": 24
+  },
+  "0840790": {
+   "name": "Kiowa town",
+   "occupied": 293,
+   "renter": 75,
+   "owner": 218
+  },
+  "0840900": {
+   "name": "Kirk CDP",
+   "occupied": 26,
+   "renter": 0,
+   "owner": 26
+  },
+  "0841010": {
+   "name": "Kit Carson town",
+   "occupied": 113,
+   "renter": 44,
+   "owner": 69
+  },
+  "0841065": {
+   "name": "Kittredge CDP",
+   "occupied": 529,
+   "renter": 116,
+   "owner": 413
+  },
+  "0841560": {
+   "name": "Kremmling town",
+   "occupied": 619,
+   "renter": 218,
+   "owner": 401
+  },
+  "0841835": {
+   "name": "Lafayette city",
+   "occupied": 12070,
+   "renter": 3988,
+   "owner": 8082
+  },
+  "0842000": {
+   "name": "Laird CDP",
+   "occupied": 29,
+   "renter": 7,
+   "owner": 22
+  },
+  "0842055": {
+   "name": "La Jara town",
+   "occupied": 280,
+   "renter": 94,
+   "owner": 186
+  },
+  "0842110": {
+   "name": "La Junta city",
+   "occupied": 2973,
+   "renter": 1308,
+   "owner": 1665
+  },
+  "0842165": {
+   "name": "La Junta Gardens CDP",
+   "occupied": 54,
+   "renter": 5,
+   "owner": 49
+  },
+  "0842330": {
+   "name": "Lake City town",
+   "occupied": 211,
+   "renter": 61,
+   "owner": 150
+  },
+  "0842495": {
+   "name": "Lakeside town",
+   "occupied": 7,
+   "renter": 5,
+   "owner": 2
+  },
+  "0843000": {
+   "name": "Lakewood city",
+   "occupied": 67292,
+   "renter": 29027,
+   "owner": 38265
+  },
+  "0843110": {
+   "name": "Lamar city",
+   "occupied": 3012,
+   "renter": 1170,
+   "owner": 1842
+  },
+  "0843220": {
+   "name": "Laporte CDP",
+   "occupied": 1062,
+   "renter": 331,
+   "owner": 731
+  },
+  "0843550": {
+   "name": "Larkspur town",
+   "occupied": 96,
+   "renter": 27,
+   "owner": 69
+  },
+  "0843605": {
+   "name": "La Salle town",
+   "occupied": 815,
+   "renter": 141,
+   "owner": 674
+  },
+  "0843660": {
+   "name": "Las Animas city",
+   "occupied": 1007,
+   "renter": 443,
+   "owner": 564
+  },
+  "0844100": {
+   "name": "La Veta town",
+   "occupied": 445,
+   "renter": 166,
+   "owner": 279
+  },
+  "0844265": {
+   "name": "Lazear CDP",
+   "occupied": 76,
+   "renter": 11,
+   "owner": 65
+  },
+  "0844270": {
+   "name": "Lazy Acres CDP",
+   "occupied": 433,
+   "renter": 18,
+   "owner": 415
+  },
+  "0844320": {
+   "name": "Leadville city",
+   "occupied": 1250,
+   "renter": 535,
+   "owner": 715
+  },
+  "0844375": {
+   "name": "Leadville North CDP",
+   "occupied": 791,
+   "renter": 297,
+   "owner": 494
+  },
+  "0844595": {
+   "name": "Lewis CDP",
+   "occupied": 106,
+   "renter": 17,
+   "owner": 89
+  },
+  "0844695": {
+   "name": "Leyner CDP",
+   "occupied": 13,
+   "renter": 0,
+   "owner": 13
+  },
+  "0844980": {
+   "name": "Limon town",
+   "occupied": 846,
+   "renter": 367,
+   "owner": 479
+  },
+  "0845145": {
+   "name": "Lincoln Park CDP",
+   "occupied": 1717,
+   "renter": 340,
+   "owner": 1377
+  },
+  "0845255": {
+   "name": "Littleton city",
+   "occupied": 20204,
+   "renter": 8513,
+   "owner": 11691
+  },
+  "0845530": {
+   "name": "Lochbuie town",
+   "occupied": 2515,
+   "renter": 265,
+   "owner": 2250
+  },
+  "0845680": {
+   "name": "Loghill Village CDP",
+   "occupied": 294,
+   "renter": 18,
+   "owner": 276
+  },
+  "0845695": {
+   "name": "Log Lane Village town",
+   "occupied": 299,
+   "renter": 116,
+   "owner": 183
+  },
+  "0845750": {
+   "name": "Loma CDP",
+   "occupied": 486,
+   "renter": 36,
+   "owner": 450
+  },
+  "0845955": {
+   "name": "Lone Tree city",
+   "occupied": 6120,
+   "renter": 2750,
+   "owner": 3370
+  },
+  "0845970": {
+   "name": "Longmont city",
+   "occupied": 39683,
+   "renter": 16089,
+   "owner": 23594
+  },
+  "0846355": {
+   "name": "Louisville city",
+   "occupied": 8628,
+   "renter": 2860,
+   "owner": 5768
+  },
+  "0846410": {
+   "name": "Louviers CDP",
+   "occupied": 117,
+   "renter": 12,
+   "owner": 105
+  },
+  "0846465": {
+   "name": "Loveland city",
+   "occupied": 32309,
+   "renter": 11647,
+   "owner": 20662
+  },
+  "0847015": {
+   "name": "Lynn CDP",
+   "occupied": 5,
+   "renter": 1,
+   "owner": 4
+  },
+  "0847070": {
+   "name": "Lyons town",
+   "occupied": 874,
+   "renter": 223,
+   "owner": 651
+  },
+  "0847235": {
+   "name": "McClave CDP",
+   "occupied": 46,
+   "renter": 18,
+   "owner": 28
+  },
+  "0847345": {
+   "name": "McCoy CDP",
+   "occupied": 13,
+   "renter": 7,
+   "owner": 6
+  },
+  "0848060": {
+   "name": "Manassa town",
+   "occupied": 362,
+   "renter": 79,
+   "owner": 283
+  },
+  "0848115": {
+   "name": "Mancos town",
+   "occupied": 527,
+   "renter": 205,
+   "owner": 322
+  },
+  "0848445": {
+   "name": "Manitou Springs city",
+   "occupied": 2438,
+   "renter": 1030,
+   "owner": 1408
+  },
+  "0848500": {
+   "name": "Manzanola town",
+   "occupied": 151,
+   "renter": 47,
+   "owner": 104
+  },
+  "0848555": {
+   "name": "Marble town",
+   "occupied": 68,
+   "renter": 16,
+   "owner": 52
+  },
+  "0848940": {
+   "name": "Marvel CDP",
+   "occupied": 35,
+   "renter": 14,
+   "owner": 21
+  },
+  "0849215": {
+   "name": "Matheson CDP",
+   "occupied": 42,
+   "renter": 10,
+   "owner": 32
+  },
+  "0849325": {
+   "name": "Maybell CDP",
+   "occupied": 33,
+   "renter": 8,
+   "owner": 25
+  },
+  "0849490": {
+   "name": "Maysville CDP",
+   "occupied": 82,
+   "renter": 24,
+   "owner": 58
+  },
+  "0849600": {
+   "name": "Mead town",
+   "occupied": 1562,
+   "renter": 107,
+   "owner": 1455
+  },
+  "0849875": {
+   "name": "Meeker town",
+   "occupied": 987,
+   "renter": 385,
+   "owner": 602
+  },
+  "0850012": {
+   "name": "Meridian CDP",
+   "occupied": 2453,
+   "renter": 2011,
+   "owner": 442
+  },
+  "0850026": {
+   "name": "Meridian Village CDP",
+   "occupied": 1057,
+   "renter": 109,
+   "owner": 948
+  },
+  "0850040": {
+   "name": "Merino town",
+   "occupied": 115,
+   "renter": 36,
+   "owner": 79
+  },
+  "0850380": {
+   "name": "Midland CDP",
+   "occupied": 86,
+   "renter": 7,
+   "owner": 79
+  },
+  "0850480": {
+   "name": "Milliken town",
+   "occupied": 2756,
+   "renter": 353,
+   "owner": 2403
+  },
+  "0850920": {
+   "name": "Minturn town",
+   "occupied": 450,
+   "renter": 227,
+   "owner": 223
+  },
+  "0851250": {
+   "name": "Moffat town",
+   "occupied": 50,
+   "renter": 16,
+   "owner": 34
+  },
+  "0851635": {
+   "name": "Monte Vista city",
+   "occupied": 1770,
+   "renter": 699,
+   "owner": 1071
+  },
+  "0851690": {
+   "name": "Montezuma town",
+   "occupied": 34,
+   "renter": 22,
+   "owner": 12
+  },
+  "0851745": {
+   "name": "Montrose city",
+   "occupied": 8842,
+   "renter": 2891,
+   "owner": 5951
+  },
+  "0851800": {
+   "name": "Monument town",
+   "occupied": 3580,
+   "renter": 782,
+   "owner": 2798
+  },
+  "0851975": {
+   "name": "Morgan Heights CDP",
+   "occupied": 107,
+   "renter": 0,
+   "owner": 107
+  },
+  "0852075": {
+   "name": "Morrison town",
+   "occupied": 125,
+   "renter": 41,
+   "owner": 84
+  },
+  "0852210": {
+   "name": "Mountain Meadows CDP",
+   "occupied": 111,
+   "renter": 30,
+   "owner": 81
+  },
+  "0852350": {
+   "name": "Mountain View town",
+   "occupied": 263,
+   "renter": 110,
+   "owner": 153
+  },
+  "0852550": {
+   "name": "Mountain Village town",
+   "occupied": 652,
+   "renter": 431,
+   "owner": 221
+  },
+  "0852570": {
+   "name": "Mount Crested Butte town",
+   "occupied": 460,
+   "renter": 159,
+   "owner": 301
+  },
+  "0852820": {
+   "name": "Mulford CDP",
+   "occupied": 112,
+   "renter": 40,
+   "owner": 72
+  },
+  "0853010": {
+   "name": "Nathrop CDP",
+   "occupied": 159,
+   "renter": 20,
+   "owner": 139
+  },
+  "0853120": {
+   "name": "Naturita town",
+   "occupied": 228,
+   "renter": 59,
+   "owner": 169
+  },
+  "0853175": {
+   "name": "Nederland town",
+   "occupied": 673,
+   "renter": 243,
+   "owner": 430
+  },
+  "0853395": {
+   "name": "New Castle town",
+   "occupied": 1816,
+   "renter": 501,
+   "owner": 1315
+  },
+  "0853780": {
+   "name": "Niwot CDP",
+   "occupied": 1665,
+   "renter": 244,
+   "owner": 1421
+  },
+  "0853875": {
+   "name": "No Name CDP",
+   "occupied": 53,
+   "renter": 25,
+   "owner": 28
+  },
+  "0853945": {
+   "name": "Norrie CDP",
+   "occupied": 1,
+   "renter": 1,
+   "owner": 0
+  },
+  "0854330": {
+   "name": "Northglenn city",
+   "occupied": 13954,
+   "renter": 5935,
+   "owner": 8019
+  },
+  "0854495": {
+   "name": "North La Junta CDP",
+   "occupied": 219,
+   "renter": 64,
+   "owner": 155
+  },
+  "0854750": {
+   "name": "North Washington CDP",
+   "occupied": 222,
+   "renter": 123,
+   "owner": 99
+  },
+  "0854880": {
+   "name": "Norwood town",
+   "occupied": 223,
+   "renter": 100,
+   "owner": 123
+  },
+  "0854935": {
+   "name": "Nucla town",
+   "occupied": 282,
+   "renter": 94,
+   "owner": 188
+  },
+  "0855045": {
+   "name": "Nunn town",
+   "occupied": 193,
+   "renter": 21,
+   "owner": 172
+  },
+  "0855155": {
+   "name": "Oak Creek town",
+   "occupied": 423,
+   "renter": 167,
+   "owner": 256
+  },
+  "0855540": {
+   "name": "Olathe town",
+   "occupied": 558,
+   "renter": 243,
+   "owner": 315
+  },
+  "0855705": {
+   "name": "Olney Springs town",
+   "occupied": 129,
+   "renter": 44,
+   "owner": 85
+  },
+  "0855870": {
+   "name": "Ophir town",
+   "occupied": 77,
+   "renter": 17,
+   "owner": 60
+  },
+  "0855925": {
+   "name": "Orchard CDP",
+   "occupied": 34,
+   "renter": 5,
+   "owner": 29
+  },
+  "0855980": {
+   "name": "Orchard City town",
+   "occupied": 1341,
+   "renter": 230,
+   "owner": 1111
+  },
+  "0856035": {
+   "name": "Orchard Mesa CDP",
+   "occupied": 2613,
+   "renter": 445,
+   "owner": 2168
+  },
+  "0856145": {
+   "name": "Ordway town",
+   "occupied": 456,
+   "renter": 157,
+   "owner": 299
+  },
+  "0856365": {
+   "name": "Otis town",
+   "occupied": 197,
+   "renter": 58,
+   "owner": 139
+  },
+  "0856420": {
+   "name": "Ouray city",
+   "occupied": 425,
+   "renter": 141,
+   "owner": 284
+  },
+  "0856475": {
+   "name": "Ovid town",
+   "occupied": 130,
+   "renter": 31,
+   "owner": 99
+  },
+  "0856695": {
+   "name": "Padroni CDP",
+   "occupied": 24,
+   "renter": 8,
+   "owner": 16
+  },
+  "0856860": {
+   "name": "Pagosa Springs town",
+   "occupied": 637,
+   "renter": 295,
+   "owner": 342
+  },
+  "0856970": {
+   "name": "Palisade town",
+   "occupied": 1185,
+   "renter": 423,
+   "owner": 762
+  },
+  "0857025": {
+   "name": "Palmer Lake town",
+   "occupied": 1072,
+   "renter": 198,
+   "owner": 874
+  },
+  "0857245": {
+   "name": "Paoli town",
+   "occupied": 20,
+   "renter": 4,
+   "owner": 16
+  },
+  "0857300": {
+   "name": "Paonia town",
+   "occupied": 655,
+   "renter": 226,
+   "owner": 429
+  },
+  "0857400": {
+   "name": "Parachute town",
+   "occupied": 504,
+   "renter": 289,
+   "owner": 215
+  },
+  "0857445": {
+   "name": "Paragon Estates CDP",
+   "occupied": 371,
+   "renter": 18,
+   "owner": 353
+  },
+  "0857465": {
+   "name": "Park Center CDP",
+   "occupied": 1130,
+   "renter": 226,
+   "owner": 904
+  },
+  "0857630": {
+   "name": "Parker town",
+   "occupied": 20768,
+   "renter": 5823,
+   "owner": 14945
+  },
+  "0857850": {
+   "name": "Parshall CDP",
+   "occupied": 28,
+   "renter": 0,
+   "owner": 28
+  },
+  "0858235": {
+   "name": "Peetz town",
+   "occupied": 92,
+   "renter": 17,
+   "owner": 75
+  },
+  "0858400": {
+   "name": "Penrose CDP",
+   "occupied": 1495,
+   "renter": 252,
+   "owner": 1243
+  },
+  "0858510": {
+   "name": "Peoria CDP",
+   "occupied": 55,
+   "renter": 9,
+   "owner": 46
+  },
+  "0858592": {
+   "name": "Perry Park CDP",
+   "occupied": 796,
+   "renter": 57,
+   "owner": 739
+  },
+  "0858675": {
+   "name": "Peyton CDP",
+   "occupied": 82,
+   "renter": 18,
+   "owner": 64
+  },
+  "0858785": {
+   "name": "Phippsburg CDP",
+   "occupied": 100,
+   "renter": 27,
+   "owner": 73
+  },
+  "0858960": {
+   "name": "Piedra CDP",
+   "occupied": 13,
+   "renter": 2,
+   "owner": 11
+  },
+  "0859005": {
+   "name": "Pierce town",
+   "occupied": 399,
+   "renter": 82,
+   "owner": 317
+  },
+  "0859240": {
+   "name": "Pine Brook Hill CDP",
+   "occupied": 410,
+   "renter": 42,
+   "owner": 368
+  },
+  "0859520": {
+   "name": "Pine Valley CDP",
+   "occupied": 172,
+   "renter": 20,
+   "owner": 152
+  },
+  "0859830": {
+   "name": "Pitkin town",
+   "occupied": 30,
+   "renter": 0,
+   "owner": 30
+  },
+  "0859885": {
+   "name": "Placerville CDP",
+   "occupied": 151,
+   "renter": 21,
+   "owner": 130
+  },
+  "0860160": {
+   "name": "Platteville town",
+   "occupied": 993,
+   "renter": 216,
+   "owner": 777
+  },
+  "0860600": {
+   "name": "Poncha Springs town",
+   "occupied": 432,
+   "renter": 133,
+   "owner": 299
+  },
+  "0860655": {
+   "name": "Ponderosa Park CDP",
+   "occupied": 1201,
+   "renter": 43,
+   "owner": 1158
+  },
+  "0860765": {
+   "name": "Portland CDP",
+   "occupied": 49,
+   "renter": 13,
+   "owner": 36
+  },
+  "0861315": {
+   "name": "Pritchett town",
+   "occupied": 47,
+   "renter": 15,
+   "owner": 32
+  },
+  "0862000": {
+   "name": "Pueblo city",
+   "occupied": 45648,
+   "renter": 18953,
+   "owner": 26695
+  },
+  "0862220": {
+   "name": "Pueblo West CDP",
+   "occupied": 12121,
+   "renter": 2020,
+   "owner": 10101
+  },
+  "0862660": {
+   "name": "Ramah town",
+   "occupied": 55,
+   "renter": 11,
+   "owner": 44
+  },
+  "0862880": {
+   "name": "Rangely town",
+   "occupied": 854,
+   "renter": 291,
+   "owner": 563
+  },
+  "0863045": {
+   "name": "Raymer (New Raymer) town",
+   "occupied": 43,
+   "renter": 10,
+   "owner": 33
+  },
+  "0863265": {
+   "name": "Red Cliff town",
+   "occupied": 114,
+   "renter": 32,
+   "owner": 82
+  },
+  "0863320": {
+   "name": "Red Feather Lakes CDP",
+   "occupied": 245,
+   "renter": 15,
+   "owner": 230
+  },
+  "0863375": {
+   "name": "Redlands CDP",
+   "occupied": 3631,
+   "renter": 450,
+   "owner": 3181
+  },
+  "0863650": {
+   "name": "Redstone CDP",
+   "occupied": 67,
+   "renter": 9,
+   "owner": 58
+  },
+  "0863705": {
+   "name": "Redvale CDP",
+   "occupied": 81,
+   "renter": 34,
+   "owner": 47
+  },
+  "0864090": {
+   "name": "Rico town",
+   "occupied": 144,
+   "renter": 51,
+   "owner": 93
+  },
+  "0864200": {
+   "name": "Ridgway town",
+   "occupied": 540,
+   "renter": 194,
+   "owner": 346
+  },
+  "0864255": {
+   "name": "Rifle city",
+   "occupied": 3588,
+   "renter": 1496,
+   "owner": 2092
+  },
+  "0864870": {
+   "name": "Rock Creek Park CDP",
+   "occupied": 23,
+   "renter": 10,
+   "owner": 13
+  },
+  "0864970": {
+   "name": "Rockvale town",
+   "occupied": 220,
+   "renter": 26,
+   "owner": 194
+  },
+  "0865190": {
+   "name": "Rocky Ford city",
+   "occupied": 1595,
+   "renter": 656,
+   "owner": 939
+  },
+  "0865685": {
+   "name": "Rollinsville CDP",
+   "occupied": 94,
+   "renter": 34,
+   "owner": 60
+  },
+  "0865740": {
+   "name": "Romeo town",
+   "occupied": 112,
+   "renter": 24,
+   "owner": 88
+  },
+  "0866197": {
+   "name": "Roxborough Park CDP",
+   "occupied": 3374,
+   "renter": 172,
+   "owner": 3202
+  },
+  "0866895": {
+   "name": "Rye town",
+   "occupied": 85,
+   "renter": 35,
+   "owner": 50
+  },
+  "0866995": {
+   "name": "Saddle Ridge CDP",
+   "occupied": 19,
+   "renter": 0,
+   "owner": 19
+  },
+  "0867005": {
+   "name": "Saguache town",
+   "occupied": 256,
+   "renter": 100,
+   "owner": 156
+  },
+  "0867040": {
+   "name": "St. Ann Highlands CDP",
+   "occupied": 136,
+   "renter": 25,
+   "owner": 111
+  },
+  "0867142": {
+   "name": "St. Mary's CDP",
+   "occupied": 167,
+   "renter": 29,
+   "owner": 138
+  },
+  "0867280": {
+   "name": "Salida city",
+   "occupied": 2744,
+   "renter": 1061,
+   "owner": 1683
+  },
+  "0867445": {
+   "name": "Salt Creek CDP",
+   "occupied": 224,
+   "renter": 65,
+   "owner": 159
+  },
+  "0867500": {
+   "name": "San Acacio CDP",
+   "occupied": 19,
+   "renter": 2,
+   "owner": 17
+  },
+  "0867830": {
+   "name": "Sanford town",
+   "occupied": 312,
+   "renter": 71,
+   "owner": 241
+  },
+  "0868105": {
+   "name": "San Luis town",
+   "occupied": 276,
+   "renter": 129,
+   "owner": 147
+  },
+  "0868655": {
+   "name": "Sawpit town",
+   "occupied": 16,
+   "renter": 1,
+   "owner": 15
+  },
+  "0868847": {
+   "name": "Security-Widefield CDP",
+   "occupied": 13030,
+   "renter": 2094,
+   "owner": 10936
+  },
+  "0868875": {
+   "name": "Sedalia CDP",
+   "occupied": 81,
+   "renter": 21,
+   "owner": 60
+  },
+  "0868930": {
+   "name": "Sedgwick town",
+   "occupied": 75,
+   "renter": 16,
+   "owner": 59
+  },
+  "0868985": {
+   "name": "Segundo CDP",
+   "occupied": 48,
+   "renter": 5,
+   "owner": 43
+  },
+  "0869040": {
+   "name": "Seibert town",
+   "occupied": 89,
+   "renter": 19,
+   "owner": 70
+  },
+  "0869110": {
+   "name": "Seven Hills CDP",
+   "occupied": 47,
+   "renter": 0,
+   "owner": 47
+  },
+  "0869150": {
+   "name": "Severance town",
+   "occupied": 2488,
+   "renter": 164,
+   "owner": 2324
+  },
+  "0869480": {
+   "name": "Shaw Heights CDP",
+   "occupied": 1715,
+   "renter": 369,
+   "owner": 1346
+  },
+  "0869645": {
+   "name": "Sheridan city",
+   "occupied": 2469,
+   "renter": 1250,
+   "owner": 1219
+  },
+  "0869700": {
+   "name": "Sheridan Lake town",
+   "occupied": 23,
+   "renter": 11,
+   "owner": 12
+  },
+  "0869810": {
+   "name": "Sherrelwood CDP",
+   "occupied": 6147,
+   "renter": 2112,
+   "owner": 4035
+  },
+  "0870112": {
+   "name": "Sierra Ridge CDP",
+   "occupied": 1124,
+   "renter": 324,
+   "owner": 800
+  },
+  "0870195": {
+   "name": "Silt town",
+   "occupied": 1176,
+   "renter": 291,
+   "owner": 885
+  },
+  "0870250": {
+   "name": "Silver Cliff town",
+   "occupied": 303,
+   "renter": 105,
+   "owner": 198
+  },
+  "0870360": {
+   "name": "Silver Plume town",
+   "occupied": 107,
+   "renter": 42,
+   "owner": 65
+  },
+  "0870525": {
+   "name": "Silverthorne town",
+   "occupied": 1684,
+   "renter": 592,
+   "owner": 1092
+  },
+  "0870580": {
+   "name": "Silverton town",
+   "occupied": 319,
+   "renter": 121,
+   "owner": 198
+  },
+  "0870635": {
+   "name": "Simla town",
+   "occupied": 210,
+   "renter": 75,
+   "owner": 135
+  },
+  "0871625": {
+   "name": "Smeltertown CDP",
+   "occupied": 40,
+   "renter": 12,
+   "owner": 28
+  },
+  "0871755": {
+   "name": "Snowmass Village town",
+   "occupied": 1388,
+   "renter": 633,
+   "owner": 755
+  },
+  "0871790": {
+   "name": "Snyder CDP",
+   "occupied": 62,
+   "renter": 22,
+   "owner": 40
+  },
+  "0871845": {
+   "name": "Somerset CDP",
+   "occupied": 21,
+   "renter": 7,
+   "owner": 14
+  },
+  "0872320": {
+   "name": "Southern Ute CDP",
+   "occupied": 66,
+   "renter": 2,
+   "owner": 64
+  },
+  "0872395": {
+   "name": "South Fork town",
+   "occupied": 248,
+   "renter": 92,
+   "owner": 156
+  },
+  "0873330": {
+   "name": "Springfield town",
+   "occupied": 624,
+   "renter": 218,
+   "owner": 406
+  },
+  "0873715": {
+   "name": "Starkville town",
+   "occupied": 40,
+   "renter": 8,
+   "owner": 32
+  },
+  "0873825": {
+   "name": "Steamboat Springs city",
+   "occupied": 5553,
+   "renter": 1929,
+   "owner": 3624
+  },
+  "0873925": {
+   "name": "Stepping Stone CDP",
+   "occupied": 857,
+   "renter": 38,
+   "owner": 819
+  },
+  "0873935": {
+   "name": "Sterling city",
+   "occupied": 4780,
+   "renter": 2089,
+   "owner": 2691
+  },
+  "0873943": {
+   "name": "Sterling Ranch CDP",
+   "occupied": 580,
+   "renter": 5,
+   "owner": 575
+  },
+  "0874080": {
+   "name": "Stonegate CDP",
+   "occupied": 3148,
+   "renter": 355,
+   "owner": 2793
+  },
+  "0874275": {
+   "name": "Stonewall Gap CDP",
+   "occupied": 31,
+   "renter": 3,
+   "owner": 28
+  },
+  "0874375": {
+   "name": "Strasburg CDP",
+   "occupied": 1166,
+   "renter": 174,
+   "owner": 992
+  },
+  "0874430": {
+   "name": "Stratmoor CDP",
+   "occupied": 2341,
+   "renter": 928,
+   "owner": 1413
+  },
+  "0874485": {
+   "name": "Stratton town",
+   "occupied": 262,
+   "renter": 74,
+   "owner": 188
+  },
+  "0874815": {
+   "name": "Sugar City town",
+   "occupied": 115,
+   "renter": 29,
+   "owner": 86
+  },
+  "0874980": {
+   "name": "Sugarloaf CDP",
+   "occupied": 121,
+   "renter": 6,
+   "owner": 115
+  },
+  "0875585": {
+   "name": "Sunshine CDP",
+   "occupied": 81,
+   "renter": 9,
+   "owner": 72
+  },
+  "0875640": {
+   "name": "Superior town",
+   "occupied": 4805,
+   "renter": 1863,
+   "owner": 2942
+  },
+  "0875970": {
+   "name": "Swink town",
+   "occupied": 248,
+   "renter": 66,
+   "owner": 182
+  },
+  "0876190": {
+   "name": "Tabernash CDP",
+   "occupied": 184,
+   "renter": 45,
+   "owner": 139
+  },
+  "0876325": {
+   "name": "Tall Timber CDP",
+   "occupied": 89,
+   "renter": 3,
+   "owner": 86
+  },
+  "0876795": {
+   "name": "Telluride town",
+   "occupied": 1207,
+   "renter": 598,
+   "owner": 609
+  },
+  "0877235": {
+   "name": "The Pinery CDP",
+   "occupied": 3874,
+   "renter": 151,
+   "owner": 3723
+  },
+  "0877290": {
+   "name": "Thornton city",
+   "occupied": 48849,
+   "renter": 13927,
+   "owner": 34922
+  },
+  "0877510": {
+   "name": "Timnath town",
+   "occupied": 2002,
+   "renter": 130,
+   "owner": 1872
+  },
+  "0877757": {
+   "name": "Todd Creek CDP",
+   "occupied": 1648,
+   "renter": 30,
+   "owner": 1618
+  },
+  "0878280": {
+   "name": "Towaoc CDP",
+   "occupied": 347,
+   "renter": 188,
+   "owner": 159
+  },
+  "0878335": {
+   "name": "Towner CDP",
+   "occupied": 7,
+   "renter": 0,
+   "owner": 7
+  },
+  "0878345": {
+   "name": "Trail Side CDP",
+   "occupied": 55,
+   "renter": 17,
+   "owner": 38
+  },
+  "0878610": {
+   "name": "Trinidad city",
+   "occupied": 3734,
+   "renter": 1441,
+   "owner": 2293
+  },
+  "0879100": {
+   "name": "Twin Lakes CDP (Adams County)",
+   "occupied": 3030,
+   "renter": 901,
+   "owner": 2129
+  },
+  "0879105": {
+   "name": "Twin Lakes CDP (Lake County)",
+   "occupied": 102,
+   "renter": 38,
+   "owner": 64
+  },
+  "0879270": {
+   "name": "Two Buttes town",
+   "occupied": 24,
+   "renter": 3,
+   "owner": 21
+  },
+  "0879785": {
+   "name": "Upper Bear Creek CDP",
+   "occupied": 438,
+   "renter": 39,
+   "owner": 399
+  },
+  "0879800": {
+   "name": "Upper Witter Gulch CDP",
+   "occupied": 171,
+   "renter": 6,
+   "owner": 165
+  },
+  "0880040": {
+   "name": "Vail town",
+   "occupied": 2388,
+   "renter": 1158,
+   "owner": 1230
+  },
+  "0880095": {
+   "name": "Valdez CDP",
+   "occupied": 17,
+   "renter": 0,
+   "owner": 17
+  },
+  "0880370": {
+   "name": "Valmont CDP",
+   "occupied": 28,
+   "renter": 12,
+   "owner": 16
+  },
+  "0880755": {
+   "name": "Vernon CDP",
+   "occupied": 10,
+   "renter": 4,
+   "owner": 6
+  },
+  "0880865": {
+   "name": "Victor city",
+   "occupied": 190,
+   "renter": 63,
+   "owner": 127
+  },
+  "0881030": {
+   "name": "Vilas town",
+   "occupied": 32,
+   "renter": 9,
+   "owner": 23
+  },
+  "0881305": {
+   "name": "Vineland CDP",
+   "occupied": 102,
+   "renter": 13,
+   "owner": 89
+  },
+  "0881690": {
+   "name": "Vona town",
+   "occupied": 39,
+   "renter": 14,
+   "owner": 25
+  },
+  "0882130": {
+   "name": "Walden town",
+   "occupied": 287,
+   "renter": 81,
+   "owner": 206
+  },
+  "0882350": {
+   "name": "Walsenburg city",
+   "occupied": 1386,
+   "renter": 556,
+   "owner": 830
+  },
+  "0882460": {
+   "name": "Walsh town",
+   "occupied": 265,
+   "renter": 108,
+   "owner": 157
+  },
+  "0882735": {
+   "name": "Ward town",
+   "occupied": 72,
+   "renter": 13,
+   "owner": 59
+  },
+  "0882900": {
+   "name": "Watkins CDP",
+   "occupied": 243,
+   "renter": 29,
+   "owner": 214
+  },
+  "0883120": {
+   "name": "Welby CDP",
+   "occupied": 5220,
+   "renter": 1600,
+   "owner": 3620
+  },
+  "0883175": {
+   "name": "Weldona CDP",
+   "occupied": 52,
+   "renter": 15,
+   "owner": 37
+  },
+  "0883230": {
+   "name": "Wellington town",
+   "occupied": 3794,
+   "renter": 690,
+   "owner": 3104
+  },
+  "0883450": {
+   "name": "Westcliffe town",
+   "occupied": 225,
+   "renter": 90,
+   "owner": 135
+  },
+  "0883500": {
+   "name": "Westcreek CDP",
+   "occupied": 59,
+   "renter": 6,
+   "owner": 53
+  },
+  "0883835": {
+   "name": "Westminster city",
+   "occupied": 46794,
+   "renter": 17881,
+   "owner": 28913
+  },
+  "0884000": {
+   "name": "Weston CDP",
+   "occupied": 30,
+   "renter": 14,
+   "owner": 16
+  },
+  "0884042": {
+   "name": "West Pleasant View CDP",
+   "occupied": 1727,
+   "renter": 779,
+   "owner": 948
+  },
+  "0884440": {
+   "name": "Wheat Ridge city",
+   "occupied": 14663,
+   "renter": 6883,
+   "owner": 7780
+  },
+  "0884770": {
+   "name": "Wiggins town",
+   "occupied": 507,
+   "renter": 125,
+   "owner": 382
+  },
+  "0885045": {
+   "name": "Wiley town",
+   "occupied": 177,
+   "renter": 58,
+   "owner": 119
+  },
+  "0885155": {
+   "name": "Williamsburg town",
+   "occupied": 284,
+   "renter": 43,
+   "owner": 241
+  },
+  "0885485": {
+   "name": "Windsor town",
+   "occupied": 11807,
+   "renter": 2402,
+   "owner": 9405
+  },
+  "0885705": {
+   "name": "Winter Park town",
+   "occupied": 511,
+   "renter": 233,
+   "owner": 278
+  },
+  "0885760": {
+   "name": "Wolcott CDP",
+   "occupied": 10,
+   "renter": 0,
+   "owner": 10
+  },
+  "0886090": {
+   "name": "Woodland Park city",
+   "occupied": 3340,
+   "renter": 853,
+   "owner": 2487
+  },
+  "0886117": {
+   "name": "Woodmoor CDP",
+   "occupied": 3390,
+   "renter": 273,
+   "owner": 3117
+  },
+  "0886200": {
+   "name": "Woody Creek CDP",
+   "occupied": 121,
+   "renter": 71,
+   "owner": 50
+  },
+  "0886310": {
+   "name": "Wray city",
+   "occupied": 899,
+   "renter": 344,
+   "owner": 555
+  },
+  "0886475": {
+   "name": "Yampa town",
+   "occupied": 166,
+   "renter": 36,
+   "owner": 130
+  },
+  "0886750": {
+   "name": "Yuma city",
+   "occupied": 1347,
+   "renter": 435,
+   "owner": 912
+  }
+ },
+ "counties": {
+  "08001": {
+   "name": "Adams County",
+   "occupied": 178525,
+   "renter": 59891,
+   "owner": 118634
+  },
+  "08003": {
+   "name": "Alamosa County",
+   "occupied": 6377,
+   "renter": 2678,
+   "owner": 3699
+  },
+  "08005": {
+   "name": "Arapahoe County",
+   "occupied": 250206,
+   "renter": 93889,
+   "owner": 156317
+  },
+  "08007": {
+   "name": "Archuleta County",
+   "occupied": 5792,
+   "renter": 1238,
+   "owner": 4554
+  },
+  "08009": {
+   "name": "Baca County",
+   "occupied": 1575,
+   "renter": 464,
+   "owner": 1111
+  },
+  "08011": {
+   "name": "Bent County",
+   "occupied": 1805,
+   "renter": 642,
+   "owner": 1163
+  },
+  "08013": {
+   "name": "Boulder County",
+   "occupied": 132551,
+   "renter": 51760,
+   "owner": 80791
+  },
+  "08014": {
+   "name": "Broomfield County",
+   "occupied": 29682,
+   "renter": 11205,
+   "owner": 18477
+  },
+  "08015": {
+   "name": "Chaffee County",
+   "occupied": 8411,
+   "renter": 2197,
+   "owner": 6214
+  },
+  "08017": {
+   "name": "Cheyenne County",
+   "occupied": 745,
+   "renter": 195,
+   "owner": 550
+  },
+  "08019": {
+   "name": "Clear Creek County",
+   "occupied": 4391,
+   "renter": 1088,
+   "owner": 3303
+  },
+  "08021": {
+   "name": "Conejos County",
+   "occupied": 2896,
+   "renter": 659,
+   "owner": 2237
+  },
+  "08023": {
+   "name": "Costilla County",
+   "occupied": 1594,
+   "renter": 359,
+   "owner": 1235
+  },
+  "08025": {
+   "name": "Crowley County",
+   "occupied": 1317,
+   "renter": 354,
+   "owner": 963
+  },
+  "08027": {
+   "name": "Custer County",
+   "occupied": 2219,
+   "renter": 390,
+   "owner": 1829
+  },
+  "08029": {
+   "name": "Delta County",
+   "occupied": 13075,
+   "renter": 3187,
+   "owner": 9888
+  },
+  "08031": {
+   "name": "Denver County",
+   "occupied": 317326,
+   "renter": 169252,
+   "owner": 148074
+  },
+  "08033": {
+   "name": "Dolores County",
+   "occupied": 932,
+   "renter": 186,
+   "owner": 746
+  },
+  "08035": {
+   "name": "Douglas County",
+   "occupied": 129862,
+   "renter": 29774,
+   "owner": 100088
+  },
+  "08037": {
+   "name": "Eagle County",
+   "occupied": 20760,
+   "renter": 7293,
+   "owner": 13467
+  },
+  "08039": {
+   "name": "Elbert County",
+   "occupied": 9376,
+   "renter": 838,
+   "owner": 8538
+  },
+  "08041": {
+   "name": "El Paso County",
+   "occupied": 272683,
+   "renter": 93740,
+   "owner": 178943
+  },
+  "08043": {
+   "name": "Fremont County",
+   "occupied": 17871,
+   "renter": 4288,
+   "owner": 13583
+  },
+  "08045": {
+   "name": "Garfield County",
+   "occupied": 22364,
+   "renter": 7626,
+   "owner": 14738
+  },
+  "08047": {
+   "name": "Gilpin County",
+   "occupied": 2608,
+   "renter": 510,
+   "owner": 2098
+  },
+  "08049": {
+   "name": "Grand County",
+   "occupied": 7006,
+   "renter": 2140,
+   "owner": 4866
+  },
+  "08051": {
+   "name": "Gunnison County",
+   "occupied": 7135,
+   "renter": 2674,
+   "owner": 4461
+  },
+  "08053": {
+   "name": "Hinsdale County",
+   "occupied": 375,
+   "renter": 90,
+   "owner": 285
+  },
+  "08055": {
+   "name": "Huerfano County",
+   "occupied": 3195,
+   "renter": 892,
+   "owner": 2303
+  },
+  "08057": {
+   "name": "Jackson County",
+   "occupied": 656,
+   "renter": 194,
+   "owner": 462
+  },
+  "08059": {
+   "name": "Jefferson County",
+   "occupied": 237676,
+   "renter": 73020,
+   "owner": 164656
+  },
+  "08061": {
+   "name": "Kiowa County",
+   "occupied": 581,
+   "renter": 158,
+   "owner": 423
+  },
+  "08063": {
+   "name": "Kit Carson County",
+   "occupied": 2893,
+   "renter": 861,
+   "owner": 2032
+  },
+  "08065": {
+   "name": "Lake County",
+   "occupied": 3075,
+   "renter": 1059,
+   "owner": 2016
+  },
+  "08067": {
+   "name": "La Plata County",
+   "occupied": 23487,
+   "renter": 7695,
+   "owner": 15792
+  },
+  "08069": {
+   "name": "Larimer County",
+   "occupied": 144360,
+   "renter": 52325,
+   "owner": 92035
+  },
+  "08071": {
+   "name": "Las Animas County",
+   "occupied": 6373,
+   "renter": 1931,
+   "owner": 4442
+  },
+  "08073": {
+   "name": "Lincoln County",
+   "occupied": 1980,
+   "renter": 686,
+   "owner": 1294
+  },
+  "08075": {
+   "name": "Logan County",
+   "occupied": 7919,
+   "renter": 2628,
+   "owner": 5291
+  },
+  "08077": {
+   "name": "Mesa County",
+   "occupied": 63133,
+   "renter": 18089,
+   "owner": 45044
+  },
+  "08079": {
+   "name": "Mineral County",
+   "occupied": 424,
+   "renter": 84,
+   "owner": 340
+  },
+  "08081": {
+   "name": "Moffat County",
+   "occupied": 5352,
+   "renter": 1687,
+   "owner": 3665
+  },
+  "08083": {
+   "name": "Montezuma County",
+   "occupied": 10806,
+   "renter": 3030,
+   "owner": 7776
+  },
+  "08085": {
+   "name": "Montrose County",
+   "occupied": 17482,
+   "renter": 4695,
+   "owner": 12787
+  },
+  "08087": {
+   "name": "Morgan County",
+   "occupied": 10519,
+   "renter": 3373,
+   "owner": 7146
+  },
+  "08089": {
+   "name": "Otero County",
+   "occupied": 7676,
+   "renter": 2745,
+   "owner": 4931
+  },
+  "08091": {
+   "name": "Ouray County",
+   "occupied": 2297,
+   "renter": 555,
+   "owner": 1742
+  },
+  "08093": {
+   "name": "Park County",
+   "occupied": 7810,
+   "renter": 1018,
+   "owner": 6792
+  },
+  "08095": {
+   "name": "Phillips County",
+   "occupied": 1814,
+   "renter": 502,
+   "owner": 1312
+  },
+  "08097": {
+   "name": "Pitkin County",
+   "occupied": 8027,
+   "renter": 3205,
+   "owner": 4822
+  },
+  "08099": {
+   "name": "Prowers County",
+   "occupied": 4730,
+   "renter": 1580,
+   "owner": 3150
+  },
+  "08101": {
+   "name": "Pueblo County",
+   "occupied": 67095,
+   "renter": 22663,
+   "owner": 44432
+  },
+  "08103": {
+   "name": "Rio Blanco County",
+   "occupied": 2592,
+   "renter": 795,
+   "owner": 1797
+  },
+  "08105": {
+   "name": "Rio Grande County",
+   "occupied": 4789,
+   "renter": 1494,
+   "owner": 3295
+  },
+  "08107": {
+   "name": "Routt County",
+   "occupied": 10388,
+   "renter": 2945,
+   "owner": 7443
+  },
+  "08109": {
+   "name": "Saguache County",
+   "occupied": 2835,
+   "renter": 847,
+   "owner": 1988
+  },
+  "08111": {
+   "name": "San Juan County",
+   "occupied": 369,
+   "renter": 142,
+   "owner": 227
+  },
+  "08113": {
+   "name": "San Miguel County",
+   "occupied": 3597,
+   "renter": 1451,
+   "owner": 2146
+  },
+  "08115": {
+   "name": "Sedgwick County",
+   "occupied": 1086,
+   "renter": 338,
+   "owner": 748
+  },
+  "08117": {
+   "name": "Summit County",
+   "occupied": 12939,
+   "renter": 4666,
+   "owner": 8273
+  },
+  "08119": {
+   "name": "Teller County",
+   "occupied": 10621,
+   "renter": 1889,
+   "owner": 8732
+  },
+  "08121": {
+   "name": "Washington County",
+   "occupied": 1933,
+   "renter": 507,
+   "owner": 1426
+  },
+  "08123": {
+   "name": "Weld County",
+   "occupied": 113995,
+   "renter": 31475,
+   "owner": 82520
+  },
+  "08125": {
+   "name": "Yuma County",
+   "occupied": 3852,
+   "renter": 1192,
+   "owner": 2660
+  }
+ }
+}

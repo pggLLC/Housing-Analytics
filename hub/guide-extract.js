@@ -91,8 +91,26 @@
     const comments = [];
     while (walker.nextNode()) comments.push(walker.currentNode);
     comments.forEach(c => c.remove());
+    // An element the page set on its own line (display:block, flex or grid in its style, or a block tag the guide
+    // does not keep) runs into the words before it once its styling or wrapper is gone: "Calculator</a><span>Free
+    // calculator" read "CalculatorFree calculator" (paul, 1 Dec 2026). Keep a space where the line break was.
+    const BLOCKISH = /(^|;)\s*display\s*:\s*(block|flex|grid|list-item|table)/i;
+    const BLOCK_TAGS = /^(div|section|article|aside|header|footer|figure|figcaption|address|details|summary|nav|main)$/;
+    const spaceBefore = (el) => {
+      const prev = el.previousSibling;
+      if (!prev) return;
+      const t = prev.nodeType === 3 ? prev.nodeValue : prev.textContent;
+      if (t && !/\s$/.test(t)) el.parentNode.insertBefore(doc.createTextNode(' '), el);
+    };
+    const spaceAfter = (el) => {
+      const next = el.nextSibling;
+      if (!next) return;
+      const t = next.nodeType === 3 ? next.nodeValue : next.textContent;
+      if (t && !/^\s/.test(t)) el.parentNode.insertBefore(doc.createTextNode(' '), next);
+    };
     [...node.querySelectorAll('*')].reverse().forEach(el => {
       const tag = el.tagName.toLowerCase();
+      if (el.parentNode && (BLOCKISH.test(el.getAttribute('style') || '') || BLOCK_TAGS.test(tag))) { spaceBefore(el); spaceAfter(el); }
       if (!KEEP.has(tag)) {
         // A wrapper that is not kept hands its anchor to the first thing inside it, so a link to it still lands.
         const gone = el.getAttribute('id'), first = el.firstElementChild;

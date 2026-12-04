@@ -870,6 +870,8 @@ function buildOwnershipRecords(ranking) {
       geoLevel: isCounty ? 'county' : 'place',
       amiGapEntry,
       homeValueEntry: homeValueEntry(entry, summary, homeValueCascade, flaggedHomeValues),
+      // The rental pressure tier reads overcrowding from the ACS profile (3 Dec 2026).
+      overcrowdingProfile: summary?.acsProfile || null,
     });
     records[entry.geoid] = {
       geoid: entry.geoid,
@@ -885,6 +887,9 @@ function buildOwnershipRecords(ranking) {
       moderate_income_owner_cost_burdened: result.moderateIncomeOwnerCostBurdened,
       existing_rental_gap_lte80: result.existingRentalGap,
       rental_pressure_tier: result.rentalPressure?.tier || null,
+      // True where overcrowding lifted the tier above its renter-share reading (3 Dec 2026, "crowding only raises").
+      rental_pressure_raised_by_crowding: !!result.rentalPressure?.inputs?.raisedByCrowding,
+      overcrowding_rate: result.rentalPressure?.inputs?.overcrowdingRate ?? null,
       ownership_pressure_tier: result.ownershipPressure?.tier || null,
       ownership_fit_tier: result.ownershipFit?.tier || null,
       affordability_classification: result.affordabilityTest?.classification || null,
@@ -1006,6 +1011,100 @@ function ownershipDigestMetric(metric, value, entry, rankingMeta) {
   };
 }
 
+// The "2026 estimate" layer (data/hna/estimate-2026.json, built by
+// scripts/hna/build_estimate_2026.py): renter households and renters paying
+// over 30% of income, carried forward to 2026 from SDO households and HUD
+// CHAS 2018-2022 rates. Its own fields, beside and never instead of the HUD
+// CHAS and ACS metrics. Values of 100 or more are rounded to the nearest 10 so a small
+// rebuild does not move a figure a brief quotes. Feeds no model here.
+let ESTIMATE_2026 = null;
+const ESTIMATE_2026_AS_OF = '2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates';
+function estimate2026Record(entry) {
+  if (!ESTIMATE_2026) {
+    try {
+      const doc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/estimate-2026.json'), 'utf8'));
+      ESTIMATE_2026 = { places: doc.places || {}, counties: doc.counties || {} };
+    } catch { ESTIMATE_2026 = { places: {}, counties: {} }; }
+  }
+  const geoid = String(entry && entry.geoid);
+  return entry.type === 'county' ? ESTIMATE_2026.counties[geoid] : ESTIMATE_2026.places[geoid];
+}
+function round10(v) {
+  const n = numberOrNull(v);
+  if (n == null) return null;
+  // Under 100, rounding to 10 would turn 4 renter households into 0.
+  return Math.abs(n) < 100 ? Math.round(n) : Math.round(n / 10) * 10;
+}
+function estimate2026Metrics(entry) {
+  const rec = estimate2026Record(entry);
+  const out = {};
+  const renter = rec && rec.renter;
+  const flags = (rec && rec.flags) || [];
+  const wide = Array.isArray(flags) && (flags.includes('renter_wide_range') || flags.includes('surveys_disagree_on_tenure'));
+  const series = {
+    estimate_2026_renter_households: renter && renter.households,
+    estimate_2026_renter_cost_burdened: renter && renter.cost_burdened_30pct,
+  };
+  for (const [base, triple] of Object.entries(series)) {
+    for (const [suffix, key] of [['', 'est'], ['_low', 'low'], ['_high', 'high']]) {
+      const value = triple ? round10(triple[key]) : null;
+      out[base + suffix] = {
+        value,
+        geography_level: entry.type === 'county' ? 'county' : 'place',
+        confidence: value == null ? 'missing' : (wide ? 'low' : 'medium'),
+        source_id: 'coho-estimate-2026',
+        as_of: ESTIMATE_2026_AS_OF,
+        measure_type: 'estimate',
+        label: '2026 estimate',
+        range: suffix ? '90% range' : null,
+        rounding: 'nearest 10 (whole number under 100)',
+        households_basis: rec ? rec.households_source || null : null,
+      };
+    }
+  }
+  return out;
+}
+
+// Homes vacant and for rent or sale (ACS B25004 for rent + for sale only) are small counts with wide margins in a
+// town: 238 of 546 places publish 0, which ACS gives as "0 ± 19" (Salida), so a 0% here means the survey counted
+// none, not that there are none (QA, paul's "send all fixes", 3 Dec 2026). Where the margin is as wide as the count,
+// the figure is low confidence, and the note says what was counted and gives the county's rate beside it. The rate
+// itself and the need scores are unchanged. The two counts' margins are combined the Census way (root of the sum of
+// squares, ACS Accuracy of the Data).
+const VACANCY_STATUS_PATH = path.join(ROOT, 'data', 'hna', 'vacancy-status.json');
+let vacancyStatusCache = null;
+function vacancyStatus() {
+  if (!vacancyStatusCache) vacancyStatusCache = fs.existsSync(VACANCY_STATUS_PATH) ? (readJson(VACANCY_STATUS_PATH).geographies || {}) : {};
+  return vacancyStatusCache;
+}
+let countyVacancyCache = null;
+function countyVacancy(geoid) {
+  if (!countyVacancyCache) {
+    countyVacancyCache = {};
+    for (const e of readJson(RANKING_PATH).rankings || []) {
+      if (e.type === 'county') countyVacancyCache[e.geoid] = { name: e.name, rate: numberOrNull(e.metrics?.active_market_vacancy_rate_pct) };
+    }
+  }
+  return countyVacancyCache[geoid] || null;
+}
+export function activeVacancyEvidence(entry, status = vacancyStatus(), county = countyVacancy) {
+  const rec = status[entry.geoid];
+  const rate = numberOrNull(entry.metrics?.active_market_vacancy_rate_pct);
+  if (!rec || rate === null) return null;
+  const est = numberOrNull(rec.active_market_vacant);
+  const moeRent = numberOrNull(rec.moe?.for_rent), moeSale = numberOrNull(rec.moe?.for_sale_only);
+  if (est === null || moeRent === null || moeSale === null) return null;
+  const moe = Math.round(Math.sqrt(moeRent * moeRent + moeSale * moeSale));
+  const out = { count: est, count_moe: moe };
+  if (moe < est || moe === 0) return out;
+  const c = entry.type !== 'county' && entry.containingCounty ? county(entry.containingCounty) : null;
+  const countyLine = c && c.rate !== null ? ` ${String(c.name || 'County').replace(/, CO$/, '')}: ${c.rate.toFixed(1)}%.` : '';
+  const counted = est === 0
+    ? `Census counted none (±${moe.toLocaleString('en-US')} homes).`
+    : `Census counted about ${est.toLocaleString('en-US')} (±${moe.toLocaleString('en-US')} homes).`;
+  return { ...out, confidence: 'low', note: counted + countyLine };
+}
+
 function buildDigest(entry, rankingMeta, economicLayer, ownershipRecords, chasSources, amiGapSources) {
   const summary = loadSummary(entry.geoid);
   const denom = denominators(summary);
@@ -1021,6 +1120,10 @@ function buildDigest(entry, rankingMeta, economicLayer, ownershipRecords, chasSo
       && metrics.vacancy_rate_pct) {
     const countyDenom = denominators(loadSummary(entry.containingCounty));
     metrics.vacancy_rate_pct = digestMetric('vacancy_rate_pct', entry.metrics.vacancy_rate_pct, entry, summary, countyDenom);
+  }
+  if (metrics.active_market_vacancy_rate_pct) {
+    const ev = activeVacancyEvidence(entry);
+    if (ev) Object.assign(metrics.active_market_vacancy_rate_pct, ev);
   }
   Object.assign(metrics, regionalComparisonMetrics(entry, summary, chasSources, amiGapSources));
   const economic = economicLayer[entry.geoid] || {};
@@ -1065,6 +1168,7 @@ function buildDigest(entry, rankingMeta, economicLayer, ownershipRecords, chasSo
     as_of: rankingMeta.generatedAt,
     measure_type: 'derived',
   };
+  Object.assign(metrics, estimate2026Metrics(entry));
   return {
     schema: 'jurisdiction-metrics-digest/v1',
     generated_from: {

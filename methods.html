@@ -132,7 +132,7 @@
         <p class="mx-byline">
           <span>Paul Glasgow &mdash; <a href="https://pggllc.org">pggLLC</a>, working with AI</span>
           <span>COHO Analytics &mdash; the sole product of pggLLC</span>
-          <span>Constants extracted from source at commit <code data-figure="methods.extracted_at_commit">855905e2dc</code></span>
+          <span>Constants extracted from source at commit <code data-figure="methods.extracted_at_commit">1a7835f656</code></span>
           <span>Companion to the <a href="working-paper.html">working paper</a></span>
           <span>Every section last read against its code on <time data-spec-reviewed>2026-10-10</time></span>
         </p>
@@ -218,7 +218,7 @@
       <nav class="mx-toc col" aria-label="Contents">
         <ol>
           <li><a href="#m-notation">Notation and conventions</a></li>
-          <li><a href="#m-apportion">Apportionment: tract to place</a></li>
+          <li><a href="#m-apportion">Town figures: HUD place file, tract split as fallback</a></li>
           <li><a href="#m-anchor">The ACS occupied-household anchor</a></li>
           <li><a href="#m-burden">Cost burden and published shares</a></li>
           <li><a href="#m-affordability">Ownership affordability &mdash; seven models</a></li>
@@ -255,7 +255,7 @@
       </section>
 
       <section aria-labelledby="m-apportion">
-        <h2 id="m-apportion"><span class="num">02</span> Apportionment: tract to place</h2>
+        <h2 id="m-apportion"><span class="num">02</span> Town figures: HUD place file, tract split as fallback</h2>
         <div class="col">
           <p>
             HUD's CHAS tables are the only public source crossing cost burden with AMI band and
@@ -1129,6 +1129,14 @@ weighted_avg(F)  =  ───────────────       F* = { f
             limits, while the priced count uses the <span data-figure="methods_data.gap30_priced_vintage">2020–2024</span> ACS against the four-person
             limit. What the priced count gives up is accuracy at the bottom of the income range:
             it overstates the supply open to the lowest-income renters.
+          </p>
+          <p>
+            HUD publishes a margin of error for each table cell, but none for the affordable-and-available
+            shortfall. The data file carries an approximate 90% margin for each band&rsquo;s shortfall, worked
+            from HUD&rsquo;s cell margins with the Census Bureau&rsquo;s formula for sums (the square root of
+            the sum of squared margins). It is built from the parts that make the shortfall up without
+            sharing households: renters in the band living in homes priced above it, homes not split by
+            rent, and vacant homes at the band. Because all homes not split by rent count, it errs wide.
           </p>
           <p>
             A second family of methods estimates underproduction: the homes a region would need for

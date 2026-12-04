@@ -133,3 +133,47 @@
 .need-map.cn-trending svg a:hover path, .need-map.cn-trending svg a:focus path { stroke: var(--ink); stroke-width: 2.5; }
 .ca-town { cursor: pointer; }
 .ca-town:hover, .ca-town:focus-visible { fill-opacity: .55 !important; stroke: var(--ink) !important; stroke-opacity: 1 !important; outline: none; }
+
+/* What's coming here (place overview): dated public signals before an application, from leading-signals.json. */
+.coming-here { margin: 1.5rem 0; padding: 1rem 1.1rem; border: 1px solid var(--line); border-left: 4px solid var(--pine); border-radius: 12px; background: var(--card); }
+.coming-here h3 { margin: .15rem 0 .6rem; font-size: 1.1rem; line-height: 1.35; }
+.coming-here .cs-list { list-style: none; margin: 0 0 .6rem; padding: 0; display: grid; gap: .5rem; }
+.coming-here .cs-list li { line-height: 1.45; overflow-wrap: anywhere; }
+.coming-here .cs-kind { display: inline-block; margin-right: .35rem; padding: 0 .45rem; border-radius: 999px; background: var(--tint); font-size: 13px; font-weight: 600; }
+.coming-here .cs-flag { font-weight: 600; }
+.coming-here .cs-src { font-size: 14px; white-space: nowrap; }
+.coming-here .cs-sub { margin: .8rem 0 .4rem; font-size: 1rem; }
+.coming-here .cs-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: .4rem 0 .6rem; font-weight: 600; }
+
+/* Town housing plan (#/places/plan). */
+.plan-step { margin: 1.4rem 0; }
+.plan-step h2 { display: flex; align-items: center; gap: .55rem; }
+.plan-n { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--pine); color: var(--card); font-size: 1rem; flex: none; }
+.plan-facts { padding-left: 1.1rem; }
+.plan-facts li { margin: .35rem 0; }
+.plan-steps-intro li { margin: .25rem 0; }
+/* Then and now (place Overview, pilot towns): one Library of Congress map, 1950 against today. */
+.then-now { margin: 1.25rem 0; padding: 1rem 1.1rem; border: 1px solid var(--line); border-left: 4px solid var(--brand-accent); border-radius: 10px; background: var(--card); }
+.then-now .tn-lead { margin: .2rem 0 .8rem; font-size: 1.12rem; line-height: 1.35; }
+.then-now .tn-fig { margin: 0 0 .8rem; }
+.then-now .tn-fig img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; object-position: center; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); }
+.then-now .tn-fig figcaption { font-size: .86rem; margin-top: .4rem; line-height: 1.4; }
+.then-now .tn-credit { display: block; color: var(--muted); font-size: .8rem; margin-top: .2rem; }
+.then-now .tn-facts { margin: 0 0 .6rem; padding-left: 1.1rem; }
+.then-now .tn-facts li { margin: .25rem 0; }
+.then-now .tn-sec { margin-top: .9rem; }
+.then-now .tn-sec h4 { margin: 0 0 .35rem; font-size: 1rem; }
+.then-now .tn-sec p { margin: .2rem 0; }
+.then-now .tn-src { color: var(--muted); font-size: .8rem; }
+.then-now .tn-pair { margin: .4rem 0 .7rem; }
+.then-now .tn-pair-t { font-weight: 600; margin: 0 0 .25rem; }
+.then-now .tn-row { display: grid; grid-template-columns: 4.2rem 1fr 6rem; align-items: center; gap: .5rem; margin: .2rem 0; }
+.then-now .tn-yr { font-size: .85rem; color: var(--muted); }
+.then-now .tn-track { height: 14px; background: var(--tint); border-radius: 7px; overflow: hidden; }
+.then-now .tn-bar { display: block; height: 100%; border-radius: 7px; }
+.then-now .tn-then { background: var(--brand-accent); }
+.then-now .tn-now { background: var(--pine); }
+.then-now .tn-v { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+.then-now .tn-more { margin: 0; padding-left: 1.1rem; }
+.then-now .tn-more-fold { margin: .6rem 0 .8rem; }
+.then-now .tn-more-fold > summary { cursor: pointer; font-weight: 600; color: var(--pine); padding: .35rem 0; min-height: 44px; display: flex; align-items: center; }

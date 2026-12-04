@@ -407,7 +407,7 @@
     if (!info || !info.display) return null;
     var parts = [];
     if (info.lowConfidence) {
-      parts.push('The median home value is a low-confidence estimate' +
+      parts.push('The ' + (info.source === 'zhvi' || info.source === 'county_zhvi_adjusted' ? 'typical' : 'median') + ' home value is a low-confidence estimate' +
         (info.source !== 'zhvi' ? ': no current Zillow index is published for this place.' : '.'));
     }
     if (info.display.review_flag && info.display.review_flag.note) parts.push(_esc(info.display.review_flag.note));
@@ -529,7 +529,9 @@
     }
     var info = ctx.medianHomeValueInfo;
     if (ctx.medianHomeVal != null && !(info && info.suppressIncomeToOwn)) {
-      sentences.push('The median home value is ' + _fmtMoney(ctx.medianHomeVal) + _cite(_esc(_homeValueCitation(info))) + '.');
+      // Zillow's index is a typical value, not a median (paul, 2 Dec 2026: Aspen's report called $3,512,121 the median).
+      var hvWord = info && (info.source === 'zhvi' || info.source === 'county_zhvi_adjusted') ? 'typical' : 'median';
+      sentences.push('The ' + hvWord + ' home value is ' + _fmtMoney(ctx.medianHomeVal) + _cite(_esc(_homeValueCitation(info))) + '.');
       var incomeNeededHome = _incomeNeededForHomeValue(ctx.medianHomeVal);
       if (incomeNeededHome != null) {
         var buyLine = 'Buying a home at that price takes a household income of about ' + _fmtMoney(incomeNeededHome) +
