@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T15:21:59.208Z",
+  "generated_at": "2026-12-04T14:01:44.468Z",
   "sources": [
     {
       "source": "HUD CHAS",
@@ -19,7 +19,7 @@
     {
       "source": "Census ACS 5-year",
       "current_vintage": "2024",
-      "latest_vintage": "2024",
+      "latest_vintage": "2025",
       "is_outdated": false,
       "notes": "Within expected refresh window (ACS 5-year ships annually in December)."
     },

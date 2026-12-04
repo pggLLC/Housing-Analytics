@@ -1,0 +1,6 @@
+{
+ "_note": "Bills COHO follows that the legislature did not tag with the Housing subject. Each needs a reason; the fetcher copies the reason onto the bill as added_by_coho.",
+ "2026 Regular Session": [
+  {"id": "SB26-001", "reason": "Workforce housing on public land and a housing tax credit; filed under other subjects."}
+ ]
+}

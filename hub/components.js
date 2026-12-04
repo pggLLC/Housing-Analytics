@@ -187,5 +187,14 @@
     return hit ? '#/place/' + hit.geoid : null;
   }
 
-  global.LabUI = { load: load, intro: intro, next: next, linkCard: linkCard, bars: bars, tally: tally, table: table, placeFor: placeFor, num: num, money: money, millions: millions };
+  // Colorado's six regions, each county in exactly one (paul, 26 Nov 2026: rural places must not be overshadowed by
+  // the Front Range). [name, county FIPS without the 08, county names]. Places and Preservation both read this list.
+  var REGIONS = [
+    ['Western Slope', '077 045 085 029 107 081 103 091 113', 'Mesa, Garfield, Montrose, Delta, Routt, Moffat, Rio Blanco, Ouray, San Miguel'],
+    ['Mountains', '037 117 097 049 057 065 093 015 051 019 047 119 043 027 053', 'Eagle, Summit, Pitkin, Grand, Jackson, Lake, Park, Chaffee, Gunnison, Clear Creek, Gilpin, Teller, Fremont, Custer, Hinsdale'],
+    ['Southwest', '067 083 007 033 111', 'La Plata, Montezuma, Archuleta, Dolores, San Juan'],
+    ['San Luis Valley', '003 021 023 079 105 109', 'Alamosa, Conejos, Costilla, Mineral, Rio Grande, Saguache'],
+    ['Plains and southeast', '075 087 115 095 125 121 063 017 073 039 061 099 011 089 025 009 071 055', 'Logan, Morgan, Sedgwick, Phillips, Yuma, Washington, Kit Carson, Cheyenne, Lincoln, Elbert, Kiowa, Prowers, Bent, Otero, Crowley, Baca, Las Animas, Huerfano'],
+    ['Front Range', '069 123 013 014 001 031 005 059 035 041 101', 'Larimer, Weld, Boulder, Broomfield, Adams, Denver, Arapahoe, Jefferson, Douglas, El Paso, Pueblo']];
+  global.LabUI = { REGIONS: REGIONS, load: load, intro: intro, next: next, linkCard: linkCard, bars: bars, tally: tally, table: table, placeFor: placeFor, num: num, money: money, millions: millions };
 })(window);

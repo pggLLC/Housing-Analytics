@@ -595,7 +595,7 @@
     global.addEventListener('beforeprint', function () {
       // A print is the whole page: section and source folds, a guide's folded parts, and each chart's table of numbers, whether or not
       // the reader had opened them. (Long lists print every row through CSS; see shell.css.)
-      printOpened = Array.prototype.filter.call(document.querySelectorAll('details.fold-sec:not([open]), details.fold-src:not([open]), details.viz-data:not([open]), .guide-body details:not([open])'), function (d) { d.open = true; return true; });
+      printOpened = Array.prototype.filter.call(document.querySelectorAll('details.fold-sec:not([open]), details.fold-src:not([open]), details.kit-fold:not([open]), details.lw-howf:not([open]), details.hf-whyd:not([open]), details.viz-data:not([open]), .guide-body details:not([open])'), function (d) { d.open = true; return true; });
     });
     global.addEventListener('afterprint', function () { printOpened.forEach(function (d) { d.open = false; }); printOpened = []; });
   }
@@ -688,5 +688,36 @@
   }
   var B25119_URL = 'https://data.census.gov/table/ACSDT5Y2024.B25119';
 
-  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, foldSources: foldSources, sortable: sortable };
+
+  // ---- Picture kit (visual redesign, paul 4 Dec 2026: "more graphic flow charts", "go with your picks") ----------
+  // Shared parts that draw what a page already says in a "first, then, finally" paragraph or a list of look-alike links.
+  // Display only: each takes the page's own words, figures and sources, so a drawing never states a new fact.
+  // flow: stations on a line (a column on phones). steps: [{ title, text, html, src: [label, href] }]; html is trusted
+  // markup the caller builds (a dot count, a link). The figure keeps every source under it, small and linked.
+  function flow(o) {
+    var steps = o.steps || [];
+    return '<figure class="kit-flow"' + (o.id ? ' id="' + esc(o.id) + '"' : '') + ' aria-labelledby="' + esc(o.id || 'kf') + '-t">' +
+      '<p class="kit-flow-t" id="' + esc(o.id || 'kf') + '-t">' + esc(o.title) + '</p><ol class="kit-flow-steps" style="--n:' + steps.length + '">' +
+      steps.map(function (s, i) {
+        return '<li><span class="kit-flow-n" aria-hidden="true">' + (i + 1) + '</span><div class="kit-flow-b"><b>' + esc(s.title) + '</b>' +
+          (s.text ? '<span>' + esc(s.text) + '</span>' : '') + (s.html || '') +
+          (s.src ? '<a class="kit-flow-src" href="' + esc(s.src[1]) + '" target="_blank" rel="noopener">' + esc(s.src[0]) + '</a>' : '') + '</div></li>';
+      }).join('') + '</ol>' + (o.source ? '<figcaption class="metric-source">' + o.source + '</figcaption>' : '') + '</figure>';
+  }
+  // A drawn count: one dot per item, the first `on` filled, with the count in words beside it for screen readers.
+  function dots(n, on, label) {
+    var out = '<span class="kit-dots" role="img" aria-label="' + esc(label || (on + ' of ' + n)) + '">';
+    for (var i = 0; i < n; i++) out += '<i' + (i < on ? ' class="on"' : '') + '></i>';
+    return out + '</span>';
+  }
+  // A fork of big choices, each with a drawn icon: [{ icon, title, text, href, jump }].
+  function choices(items, label) {
+    var I = global.LabIcon;
+    return '<ul class="kit-choices" aria-label="' + esc(label || 'Choose one') + '">' + items.map(function (c) {
+      return '<li><a href="' + esc(c.href) + '"' + (c.jump ? ' data-jump="' + esc(c.jump) + '"' : '') + '>' + (I ? I.svg(c.icon, 'kit-ic') : '') +
+        '<span class="kit-choice-t">' + esc(c.title) + '</span><span class="kit-choice-d">' + esc(c.text) + '</span></a></li>';
+    }).join('') + '</ul>';
+  }
+
+  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices };
 })(window);

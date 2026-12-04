@@ -161,10 +161,12 @@
 .hh-found ul, .home-answer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
 .hh-found a, .home-answer li a { display: block; padding: .55rem .25rem; min-height: 44px; box-sizing: border-box; color: var(--pine); font-weight: 600; }
 .home-answer h2 { margin: 0 0 .5rem; font-size: 1.3rem; }
-.home-answer .ha-facts { margin: 0 0 .75rem; display: grid; gap: .6rem; }
+.home-answer .ha-facts { margin: 0 0 .75rem; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+.home-answer .ha-facts > div { border-top: 3px solid var(--pine); padding-top: .5rem; }
 .home-answer .ha-facts dt { font-size: 14px; color: var(--muted); font-weight: 600; }
 .home-answer .ha-facts dd { margin: 0; font-weight: 400; font-size: 16px; line-height: 1.45; }
-.home-answer .ha-facts b { font-size: 1.25rem; }
+.home-answer .ha-facts b { display: block; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.15; margin-bottom: .15rem; }
+.home-answer .ha-facts dd { font-size: 14px; }
 .home-answer .metric-source { display: block; }
 .home-answer .actions { margin: 0 0 .5rem; }
 .home-answer .hd-title { margin: .75rem 0 .25rem; font-weight: 700; }
@@ -240,7 +242,10 @@
 .hh-five .hh-fig { display: block; margin: .35rem 0 .2rem; font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; font-size: 1.9rem; font-weight: 700; line-height: 1.1; color: var(--green); }
 .hh-facts.hh-five .hh-n { font-family: inherit; font-size: inherit; color: inherit; font-weight: 700; line-height: inherit; }
 .hh-five .hh-tag { display: inline-block; }
-.hf-why { display: block; font-size: 13px; color: var(--ink-soft); margin-top: .5rem; padding-top: .45rem; border-top: 1px solid var(--line); }
+.hf-whyd { margin-top: .45rem; padding-top: .35rem; border-top: 1px solid var(--line); font-size: 13px; }
+.hf-whyd > summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; color: var(--ink-soft); font-weight: 600; }
+.hf-whyd > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.hf-why { display: block; font-size: 13px; color: var(--ink-soft); margin-top: .2rem; }
 .hh-five .hh-s { display: block; margin-top: .3rem; font-size: 12px; }
 @media (max-width: 767px) { .hh-five ol { grid-template-columns: minmax(0, 1fr); } .hh-five .hh-fig { font-size: 1.6rem; } }
 .hh-paths ul { margin-top: 1.25rem; }
@@ -286,7 +291,7 @@
   .home-hero.hh-warm { grid-template-areas: "copy" "find" "fig" "paths"; grid-template-rows: none; }
   .hh-facts.hh-five li { padding: .65rem .8rem; }
   .hh-five .hh-fig { font-size: 1.45rem; margin: .2rem 0 .1rem; }
-  .hf-why { margin-top: .35rem; padding-top: .3rem; }
+  .hf-whyd { margin-top: .3rem; padding-top: .25rem; }
   .home-why { margin: 1.5rem 0 1rem; }
   .hw-list { gap: .6rem; }
   .hw-list li { padding: .75rem .9rem; }
@@ -313,7 +318,7 @@
 /* Each source sits right under its own figure, and the line falls between one figure and the next (QA pass 3 Dec 2026:
    the shared .metric-source top rule put a line between each figure and its source). */
 .home-answer .ha-facts .metric-source, .place-square .metric-source { display: block; border: 0; margin: 0; padding: .15rem 0 0; font-size: 13px; }
-.home-answer .ha-facts > div + div { border-top: 1px solid var(--line); padding-top: .6rem; }
+.home-answer .ha-facts > div + div { border-top: 3px solid var(--pine); padding-top: .5rem; }
 .home-answer .ha-due { margin: 0 0 .75rem; font-size: 14px; line-height: 1.45; }
 /* 3. Roles under the search, on the hero. */
 .hh-find, .hh-find .home-doors { min-width: 0; }

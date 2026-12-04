@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T12:24:52.054Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T14:20:23.708Z. Do not edit by hand.
 
 ---
 
@@ -14,7 +14,7 @@
 | `LIHTC-dashboard.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `about.html` | About | COHO Analytics | 11.5 KB |
 | `affordable-deal-team.html` | Who Does What in a Colorado Affordable Deal | COHO Analytics | 57.7 KB |
-| `apa-white-paper.html` | Deciding About Housing With Public Data: A White Paper for Planners | COHO Analytics | 48.4 KB |
+| `apa-white-paper.html` | Deciding About Housing With Public Data: A White Paper for Planners | COHO Analytics | 29.3 KB |
 | `article-co-housing-costs.html` | Colorado Housing Costs: County-Level Analysis | COHO Analytics | 44.6 KB |
 | `article-fair-housing-rollback.html` | Fair Housing Without the Rulebook | COHO Analytics | 23.2 KB |
 | `article-federal-rule-changes.html` | Federal Rule Changes That Would Help Affordable Housing | COHO Analytics | 86.2 KB |
@@ -71,7 +71,7 @@
 | `market-analysis.html` | Market Analysis | COHO Analytics | 159.9 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 8.8 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 102.8 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 111.3 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 7.7 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -91,17 +91,17 @@
 | `sunday-digest.html` | Sunday Digest | COHO Analytics | 4.2 KB |
 | `terms-of-use.html` | Terms of Use | COHO Analytics | 8.9 KB |
 | `where-housing-money-goes.html` | Where Colorado's Housing Money Goes | COHO Analytics | 3.4 KB |
-| `working-paper.html` | Instrumenting Housing Need | COHO Analytics | 77.7 KB |
+| `working-paper.html` | Instrumenting Housing Need | COHO Analytics | 34.3 KB |
 
 ---
 
 ## Data Files (`data/**/*.json`)
 
-1970 JSON files found.
+1973 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 996.2 KB | ✅ | — |
+| `data/_manifest.json` | 997.6 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -1820,7 +1820,7 @@
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 437.2 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 10.9 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
-| `data/manifest.json` | 250.4 KB | ✅ | — |
+| `data/manifest.json` | 250.8 KB | ✅ | — |
 | `data/market/aamd-denver-vacancy.json` | 2.2 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_older_rentals_co.json` | 836.4 KB | ✅ | — |
@@ -1983,6 +1983,8 @@
 | `data/policy/ballot-2026/statewide.json` | 6.0 KB | ✅ | — |
 | `data/policy/buyer-assistance-programs.json` | 1.9 KB | ✅ | — |
 | `data/policy/candidate-platforms-2026.json` | 39.4 KB | ✅ | — |
+| `data/policy/capitol-bills-extra.json` | 329 B | ✅ | — |
+| `data/policy/capitol-housing-bills.json` | 37.7 KB | ✅ | — |
 | `data/policy/chfa-2027-r1-scoring.json` | 20.9 KB | ✅ | — |
 | `data/policy/chfa-2027-r2-scoring.json` | 22.4 KB | ✅ | — |
 | `data/policy/chfa-awards-historical.json` | 10.7 KB | ✅ | — |
@@ -2031,6 +2033,7 @@
 | `data/policy/policy-watch.json` | 55.1 KB | ✅ | — |
 | `data/policy/prop123-land-banking-awards.json` | 80.8 KB | ✅ | — |
 | `data/policy/prop123-land-banking-status.json` | 36.0 KB | ✅ | — |
+| `data/policy/prop123-money-ledger.json` | 8.1 KB | ✅ | — |
 | `data/policy/prop123-rental-rules.json` | 33.2 KB | ✅ | — |
 | `data/policy/prop123_jurisdictions.json` | 182.3 KB | ✅ | — |
 | `data/policy/resale-conventions.json` | 7.6 KB | ✅ | — |
@@ -2076,7 +2079,7 @@
 
 ## Test Files
 
-845 test files found.
+846 test files found.
 
 | File | Size |
 |------|------|
@@ -2128,6 +2131,7 @@
 | `test/caching.test.js` | 7.3 KB |
 | `test/calc-pdf-exports-drawn.test.js` | 22.0 KB |
 | `test/canonical-geography-contract.test.js` | 6.9 KB |
+| `test/capitol-money-ledger.test.mjs` | 6.0 KB |
 | `test/capture-relocation.test.mjs` | 7.1 KB |
 | `test/car-estimate-disclosure.test.js` | 5.3 KB |
 | `test/car-report-index.test.js` | 5.2 KB |
@@ -2301,7 +2305,7 @@
 | `test/fee-reductions-surfaces.test.js` | 11.0 KB |
 | `test/fetch-chfa-lihtc-fips.js` | 10.3 KB |
 | `test/fetch-error-surface.test.js` | 4.2 KB |
-| `test/fetch-helper-cache-size.test.js` | 2.7 KB |
+| `test/fetch-helper-cache-size.test.js` | 2.9 KB |
 | `test/fetch-helper-resolve.js` | 7.4 KB |
 | `test/fhfa-hpi-subcounty.test.js` | 9.3 KB |
 | `test/figure-explanations.test.js` | 21.1 KB |
@@ -2576,9 +2580,9 @@
 | `test/page-dates.test.mjs` | 11.0 KB |
 | `test/pages-availability-check.js` | 19.5 KB |
 | `test/pages-deploy-watchdog.test.js` | 10.7 KB |
-| `test/paper-figures-fresh.test.js` | 20.6 KB |
+| `test/paper-figures-fresh.test.js` | 21.0 KB |
 | `test/paper-names-its-author.test.mjs` | 5.7 KB |
-| `test/paper-typed-facts.test.mjs` | 10.6 KB |
+| `test/paper-typed-facts.test.mjs` | 12.0 KB |
 | `test/parcel-source-honesty.test.js` | 5.4 KB |
 | `test/past-migration-option.test.js` | 18.6 KB |
 | `test/pbv-by-pha.test.mjs` | 2.4 KB |

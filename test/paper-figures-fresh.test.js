@@ -192,7 +192,8 @@ test('no placeholder survived injection', () => {
  * injector does. A non-greedy regex stops at the first closing tag, which for a
  * <div> block full of <div> rows is the wrong one.
  */
-function blockInner(name) {
+function blockInner(name, doc = pageFor(name)) {
+  const html = doc;
   const open = new RegExp(`<(\\w+)[^>]*\\bdata-figure-block="${name}"[^>]*>`);
   const m = html.match(open);
   if (!m) return null;
@@ -216,6 +217,11 @@ function blockInner(name) {
 // <div> or <tr>. It passed against a page whose commit chart held 22 rows for 8
 // months, because 22 rows contain a <div> just as surely as 8 do. A guard that
 // checks for the presence of markup does not check the markup.
+// The commit chart moved to Methods (section 11) in the December 2026 plain-language
+// revision, with the rest of the build material; the housing tables stay in the paper.
+const BLOCK_PAGE = { 'commit-bars': () => methodsHtml };
+function pageFor(name) { return BLOCK_PAGE[name] ? BLOCK_PAGE[name]() : html; }
+
 const BLOCK_ROWS = [
   ['commit-bars', 'repo.commits_by_month', /class="wp-bar-row"/g],
   ['case-bands', 'case.bands', /<tr>/g],
@@ -263,7 +269,7 @@ test('no generated row survives OUTSIDE its block', () => {
     // CSS rules are written `.wp-bar-row {`, never `class="wp-bar-row"`, and
     // `<tr>` appears nowhere but a table body, so a document-wide count of the
     // row marker is comparable with the in-block count.
-    const inDocument = (html.match(rowRe) || []).length;
+    const inDocument = (pageFor(name).match(rowRe) || []).length;
     const expected = at(regenerated, dataPath);
     if (!Array.isArray(expected)) continue;
     // <tr> is shared by every table on the page, so only the chart — whose row

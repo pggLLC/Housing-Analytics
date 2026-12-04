@@ -394,6 +394,8 @@
     sites: 'data/affordable-housing/property-websites.json',
     coBounds: 'data/co-county-boundaries.json'
   };
+  // Older rentals by place (see olderRentals): loaded on their own so the page stands without them.
+  var OLDER_FILES = { older: 'data/market/acs_older_rentals_co.json', geo: 'data/hna/geo-config.json' };
   var HUD_URL = 'https://hudgis-hud.opendata.arcgis.com/datasets/HUD::multifamily-properties-assisted/';
   var USDA_URL = 'https://www.rd.usda.gov/data-sets/multi-family-housing-rentals';
   var AWARDS_URL = 'https://www.chfainfo.com/rental-housing/housing-credit/awards';
@@ -618,6 +620,7 @@
   }
 
   function preservation() {
+    UI.load(OLDER_FILES); // starts with the page's own files, not after them
     var L = presLoading('Preservation inventory');
     if (L.html) return L.html;
     var f = facts(L.d), x = presData(L.d);
@@ -721,12 +724,13 @@
       ], x.examples, { noun: 'awards', placeholder: 'Name or city' }) + sAwards + '</section>' +
       contractsSection(L.d) +
       // NOAH and renovation pressure (paul 26 Nov, thread "Explore tracking unsubsidized affordable homes"): what the
-      // public record can and cannot say, and the two Colorado rules that reach these homes. Words only; no lab data.
+      // public record can and cannot say, the two Colorado rules that reach these homes, and older rentals by town from HA's ACS file.
       '<section id="p-noah" tabindex="-1"><h2>Homes affordable without a subsidy</h2>' +
-      '<p>Many Colorado renters live in older apartments that are affordable only because of their age and condition, with no subsidy or restriction. These homes are lost quietly: a building sells, is renovated and re-rents higher. No public list tracks them, so this page cannot show them.</p>' +
+      '<p>Many Colorado renters live in older apartments that are affordable only because of their age and condition, with no subsidy or restriction. These homes are lost quietly: a building sells, is renovated and re-rents higher. No public list tracks them by building.</p>' +
       '<div class="panel"><h3>Older apartment buildings for sale</h3><p>For rental buildings of 15 to 100 homes with no affordability restriction, whose first certificate of occupancy is more than 30 years old, Colorado gives the local government a right of first offer before the owner sells. It has 7 days to respond and 14 days to make an offer once the owner shares the rent roll. A city, town or county can waive the right; El Paso County, Weld County, Colorado Springs and Cortez had waived it as of July 2025. The right ends December 31, 2029.</p></div>' +
       '<div class="panel"><h3>Prop 123 counts these homes</h3><p>A town or county can count unsubsidized homes toward its Prop 123 commitment if they are newly preserved after its filing date, rent at or below 60% of area median income, and stay affordable to the end of the cycle. DOLA suggests assessor records, MLS, lease records or rent rolls as proof. Documentation for the 2024–2026 cycle is due December 31, 2026.</p></div>' +
       '<p class="source-line"><span>Sources</span> <a href="https://leg.colorado.gov/bills/hb24-1175">HB24-1175, C.R.S. 29-4-1201 to 1208</a>; <a href="https://cl.cobar.org/features/new-law-gives-local-governments-rights-to-purchase-multifamily-rental-properties/">Colorado Lawyer, September/October 2025</a> (waivers as of July 28, 2025); <a href="https://cdola.colorado.gov/unit-counting">DOLA, Prop 123 unit counting</a>, checked 2026-11-26.</p>' +
+      olderRentals() +
       '<p>Towns that act on this use local money: paying owners for deed restrictions, paying short-term rental owners to lease to locals, or lending for homes rented below market. <a href="#/places/incentives">See which local tools each town has on record</a>.</p></section>' +
       '<section id="p-how\" tabindex="-1"><h2>How preservation works</h2>' +
       '<p>The tools Colorado owners, buyers and local governments use to keep these homes affordable are in the guide.</p>' +
@@ -739,6 +743,74 @@
       T.source(LIHTC_SRC, L.d.lihtc.source, f.fetched) +
       T.source('County outlines: US Census Bureau TIGER/Line', 'https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html') +
       T.next('Next', [{ href: '#/guide/preservation', label: 'Preservation in Colorado →' }, { href: '#/deal-calculator', label: 'Test an acquisition and rehab deal', secondary: true }, { href: '#/opportunity/portfolio', label: 'CHFA portfolio', secondary: true }]);
+  }
+
+  // Older rentals by place (paul 26 Nov, thread "Explore tracking unsubsidized affordable homes"). No public list
+  // names unsubsidized affordable buildings, so this counts renter households in older small and mid-size buildings
+  // (2 to 49 homes, built before 1980), from ACS 2020-2024 table B25127 as HA's data/market/acs_older_rentals_co.json
+  // publishes it, with its margin. A count is shown as usable only where the file marks it reliable (CV 30% or
+  // less); every other count is shown, labelled too uncertain to compare. Renter households only. It loads on its
+  // own, so the rest of the page stands if the file is missing.
+  var OLDER_KEY = 'older_small_mid_pre1980';
+  function olderRentals() {
+    var T = global.LabTpl, s = UI.load(OLDER_FILES);
+    if (s.error) return '<p class="note">The count of older rentals by town is not available in this build.</p>';
+    if (!s.data) return '<p role="status" class="note">Loading older rentals by town…</p>';
+    var o = s.data.older, g = s.data.geo, m = o.meta, R = UI.REGIONS, regionOf = {};
+    R.forEach(function (r, i) { r[1].split(' ').forEach(function (c) { regionOf['08' + c] = i; }); });
+    var countyName = {}, placeName = {}, placeCounty = {};
+    g.counties.forEach(function (c) { countyName[c.geoid] = c.label; });
+    g.places.concat(g.cdps || []).forEach(function (p) { placeName[p.geoid] = p.label; placeCounty[p.geoid] = p.containingCounty; });
+    var pct = function (a, b) { return b > 0 ? Math.round(1000 * a / b) / 10 : null; };
+    function row(geoid, rec, name, county) {
+      var c = rec[OLDER_KEY], t = rec.renter_total;
+      if (!c || !t) return null;
+      var r = regionOf[county];
+      return { geoid: geoid, name: name, county: county ? (countyName[county] || '').replace(/ County$/, '') : '', region: r == null ? '' : R[r][0],
+        renters: t.est, older: c.est, moe: c.moe, share: c.reliable ? pct(c.est, t.est) : null, sure: c.reliable ? 'Usable' : 'Too uncertain' };
+    }
+    var counties = Object.keys(o.counties).map(function (k) { return row(k, o.counties[k], (countyName[k] || k).replace(/ County$/, ''), k); }).filter(Boolean);
+    var places = Object.keys(o.places).filter(function (k) { return placeName[k]; })
+      .map(function (k) { return row(k, o.places[k], placeName[k].replace(/ \((town|city|CDP)\)$/, function (x, t) { return t === 'CDP' ? ' (community)' : ''; }), placeCounty[k]); }).filter(Boolean);
+    // Each region on its own line, its own total and margin (square root of the sum of squared county margins).
+    var regions = R.map(function (r, i) {
+      var cs = counties.filter(function (c) { return regionOf[c.geoid] === i; });
+      var est = cs.reduce(function (t, c) { return t + c.older; }, 0), ren = cs.reduce(function (t, c) { return t + c.renters; }, 0);
+      var known = cs.every(function (c) { return c.moe != null; });
+      var moe = known ? Math.sqrt(cs.reduce(function (t, c) { return t + c.moe * c.moe; }, 0)) : null;
+      var ok = moe != null && est > 0 && moe / 1.645 / est <= 0.30;
+      return { name: r[0], est: est, moe: moe, share: ok ? pct(est, ren) : null, ok: ok, usable: cs.filter(function (c) { return c.sure === 'Usable'; }).length, n: cs.length };
+    });
+    var st = counties.reduce(function (t, c) { return [t[0] + c.older, t[1] + c.renters]; }, [0, 0]);
+    var nPlaceOk = places.filter(function (p) { return p.sure === 'Usable'; }).length;
+    var pm = function (v, r) { return UI.num(v) + (r.moe == null ? ' (margin not published)' : ' ± ' + UI.num(r.moe)); };
+    var cols = function (label) {
+      return [
+        { key: 'name', label: label },
+        label === 'Town' ? { key: 'county', label: 'County' } : null,
+        { key: 'region', label: 'Region' },
+        { key: 'older', label: 'Older 2–49 home buildings', num: true, fmt: pm, tip: 'Renter homes in buildings of 2 to 49 homes built before 1980; ± is the Census margin at 90%' },
+        { key: 'share', label: 'Share of renter homes', num: true, fmt: function (v) { return v + '%'; }, tip: 'Shown only where the count is usable' },
+        { key: 'sure', label: 'How sure', cls: function (r) { return r.sure === 'Usable' ? '' : 'muted'; }, tip: 'Usable: the margin is no more than about half the count (coefficient of variation 30% or less)' }
+      ].filter(Boolean);
+    };
+    var csvRow = function (r) { return [r.geoid, r.name, r.county, r.region, r.renters, r.older, r.moe == null ? 'not published' : r.moe, r.share, r.sure]; };
+    var byRegion = function (a, b) { return a.region === b.region ? b.older - a.older : 0; };
+    var order = function (rows) { return R.map(function (r) { return rows.filter(function (x) { return x.region === r[0]; }).sort(byRegion); }).reduce(function (a, b) { return a.concat(b); }, []); };
+    var src = T.source('US Census Bureau, American Community Survey ' + m.vintage + ' 5-year estimates, table B25127 (renter households)', m.source_url, 'built ' + String(m.generated).slice(0, 10));
+    return '<h3>Older rentals by region and town</h3>' +
+      '<p>The closest public measure is how many renter households live in older small and mid-size buildings: 2 to 49 homes, built before 1980. In Colorado that is ' + UI.num(st[0]) + ' of ' + UI.num(st[1]) + ' renter homes (' + pct(st[0], st[1]) + '%). It does not say what they pay, and some are subsidized; it shows where this kind of building is common.</p>' +
+      '<table class="compact"><caption>Each region on its own: renter homes in older 2–49 home buildings</caption><thead><tr><th scope="col">Region</th><th scope="col" class="num">Homes ± margin</th><th scope="col" class="num">Share</th><th scope="col">Usable in</th></tr></thead><tbody>' +
+      regions.map(function (r) {
+        return '<tr><th scope="row">' + esc(r.name) + '</th><td class="num">' + UI.num(r.est) + (r.moe != null ? ' ± ' + UI.num(r.moe) : '') + '</td><td class="num">' + (r.share != null ? r.share + '%' : '—') + '</td><td>' + r.usable + ' of ' + r.n + ' counties</td></tr>';
+      }).join('') + '</tbody></table>' +
+      '<p class="note">Small places often have a margin larger than the count. Those rows are kept and marked too uncertain to compare; their share is left blank. ' +
+      'The count is usable in ' + counties.filter(function (c) { return c.sure === 'Usable'; }).length + ' of ' + counties.length + ' counties and ' + nPlaceOk + ' of ' + places.length + ' towns and communities. ' +
+      'Census building sizes (5–19, 20–49) and ages (before 1980) do not line up exactly with the right of first offer (15 to 100 homes, over 30 years old).</p>' +
+      UI.table('older-county', 'Older rentals by county, renter households', cols('County'), order(counties), { noun: 'counties', placeholder: 'County or region', clip: 12 }) +
+      UI.table('older-place', 'Older rentals by town, renter households', cols('Town'), order(places), { noun: 'towns', placeholder: 'Town, county or region', clip: 12 }) +
+      csvLink('older-rentals-by-town', 'Download counties and towns (CSV)', ['Kind', 'Census code', 'Name', 'County', 'Region', 'All renter homes', 'Renter homes in older 2-49 home buildings', 'Margin (90%)', 'Share of renter homes (usable only)', 'How sure'],
+        counties.map(function (r) { return ['County'].concat(csvRow(r)); }).concat(places.map(function (r) { return ['Town'].concat(csvRow(r)); }))) + src;
   }
 
   function property(id) {

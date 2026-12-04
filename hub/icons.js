@@ -9,6 +9,7 @@
     place: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
     renter: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><circle cx="10" cy="15" r="2"/><path d="M12 15h4m-1.5 0v2"/>',
     owner: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+    keep: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 15l2.2 2.2L15.5 13"/>',
     short: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10" stroke-dasharray="3 2.5"/><path d="M9.5 15h5"/>',
     money: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5m12-5v5"/>',
     credit: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9.5 15.5l2 2 4-4.5"/><path d="M9.5 10h6"/>',
@@ -40,7 +41,7 @@
 
   // What each icon stands for, for the reference sheet and checks.
   var MEANS = {
-    place: 'A town or county', renter: 'Renter households', owner: 'Owner households', short: 'Homes short',
+    place: 'A town or county', renter: 'Renter households', owner: 'Owner households', keep: 'Keep a home', short: 'Homes short',
     money: 'Money, cost or rent', credit: 'Tax credit', bond: 'Private activity bond', land: 'Land and sites',
     permit: 'Permits and approvals', map: 'Map', chart: 'Chart', trend: 'Change over time', calendar: 'Calendar',
     deadline: 'Deadline', report: 'Report or brief', sheet: 'Workbook or table', download: 'Download', share: 'Share',
