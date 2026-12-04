@@ -116,7 +116,7 @@
     "test:fred-commodities-config": "python3 -m pytest test/test_fetch_fred_data.py -q && node test/fred-commodities-config.test.js",
     "test:polymarket-resolved": "node test/polymarket-resolved.test.js",
     "test:a11y-contrast-labels": "node test/a11y-contrast-labels.test.js",
-    "test:public-build": "node test/public-build-metadata.test.mjs",
+    "test:public-build": "node test/public-build-metadata.test.mjs && node --test test/site-icons.test.mjs",
     "test:site-search": "node test/site-search.test.mjs",
     "test:sunday-digest": "node test/sunday-digest.test.mjs",
     "test:page-dates": "node test/page-dates.test.mjs",
