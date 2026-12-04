@@ -3967,7 +3967,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     updateJurisdictionBanner();
     updateWorkflowStepState();
     // Fix #2: update progress bar step completion from WorkflowState
-    if (window.WorkflowProgress) WorkflowProgress.refreshSteps('hnaWorkflowProgress', 3);
+    if (window.WorkflowProgress) WorkflowProgress.refreshSteps('hnaWorkflowProgress', 2);
 
     // The assessment counts as done once it has been read: save the snapshot
     // automatically when the headline stats have rendered for the selected
@@ -3978,7 +3978,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       HnaWorkflowAutosave.init({
         save: function () {
           var ok = saveHnaToProject();
-          if (ok && window.WorkflowProgress) WorkflowProgress.refreshSteps('hnaWorkflowProgress', 3);
+          if (ok && window.WorkflowProgress) WorkflowProgress.refreshSteps('hnaWorkflowProgress', 2);
           return ok;
         }
       });

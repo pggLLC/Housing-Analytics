@@ -696,7 +696,7 @@
     document.addEventListener('sitestate:county-changed', updateBanner);
     document.addEventListener('workflow:step-updated', updateBanner);
     // Fix #2: update progress bar step completion from WorkflowState
-    if (window.WorkflowProgress) WorkflowProgress.refreshSteps('sbWorkflowProgress', 5);
+    if (window.WorkflowProgress) WorkflowProgress.refreshSteps('sbWorkflowProgress', 2);
     // LIHTC contextual tips for this step
     if (window.LihtcTips) {
       LihtcTips.render('lihtcTipsMount-sb',

@@ -2100,7 +2100,7 @@
     if (narrative) new MutationObserver(updateMaJurisdictionBanner).observe(narrative,
       { childList: true, characterData: true, subtree: true });
     // Fix #2: update progress bar step completion from WorkflowState
-    if (window.WorkflowProgress) WorkflowProgress.refreshSteps('maWorkflowProgress', 4);
+    if (window.WorkflowProgress) WorkflowProgress.refreshSteps('maWorkflowProgress', 3);
     // LIHTC contextual tips for this step
     if (window.LihtcTips) {
       LihtcTips.render('lihtcTipsMount-ma',

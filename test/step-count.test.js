@@ -50,14 +50,14 @@ function walk(dir, out) {
 }
 const files = walk('', []);
 
-// Comments are the only text no visitor meets. A `//` inside a URL ("https://") is not a comment.
+// Comments are the only text no visitor meets. A `//` right after a colon (a web address) is not a comment.
 function visible(f, src) {
   if (/\.json$/.test(f)) return src;
   let s = src.replace(/<!--[\s\S]*?-->/g, ' ');
   if (/\.html$/.test(f)) {
     // Script and style bodies: strip their comments, keep their strings (a script may draw them).
-    return s.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/gi, (m, a, body, z) => a + stripCode(body) + z)
-      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ');
+    return s.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script[^>]*>)/gi, (m, a, body, z) => a + stripCode(body) + z)
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style[^>]*>/gi, ' ');
   }
   return stripCode(s);
 }
@@ -116,6 +116,24 @@ for (const rel of files) {
     check(Number(k[1]) >= 1 && Number(k[1]) <= STEPS, rel + ': "' + k[0] + '" but the rail has ' + STEPS + ' steps (\u2026' + around + '\u2026)');
   }
 }
+// A page's script re-marks its rail with WorkflowProgress.refreshSteps(id, N) (Codex on #3205): N must be the
+// step the page itself says it is (its rail's highlighted item, else its analytics step tag), or the script
+// overwrites the corrected rail with an old number.
+let refreshes = 0;
+for (const rel of files.filter((f) => /\.html$/.test(f) && !f.includes('/'))) {
+  const src = read(rel);
+  const active = src.match(/class="wf-step wf-step--active"[^>]*data-step="(\d+)"/) || src.match(/<script[^>]*data-step="(\d+)"/);
+  const re = /refreshSteps\(\s*'[^']+'\s*,\s*(\d+)/g;
+  let r;
+  while ((r = re.exec(src))) {
+    refreshes++;
+    check(active && Number(r[1]) === Number(active[1]),
+      rel + ': refreshSteps(\u2026, ' + r[1] + ') but the page is step ' + (active ? active[1] : '(none found)'));
+    check(Number(r[1]) >= 1 && Number(r[1]) <= STEPS, rel + ': refreshSteps(\u2026, ' + r[1] + ') is past the rail\u2019s ' + STEPS + ' steps');
+  }
+}
+check(refreshes >= 5, 'the scan found only ' + refreshes + ' refreshSteps calls');
+
 // The scan must reach the text it guards: Home's strip, the menu and the step pages all count or name the steps.
 check(seen >= 3, 'the scan found only ' + seen + ' step counts; it is not reading the pages');
 check(named.length >= 5, 'the scan found only ' + named.length + ' named steps; it is not reading the pages');

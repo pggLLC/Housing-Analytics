@@ -237,7 +237,7 @@
           .map(function (step) { return byKey[step.key]; })
           .filter(function (num) { return !!num; });
         try {
-          window.WorkflowProgress.refreshSteps('recWorkflowProgress', 7, { doneSteps: done });
+          window.WorkflowProgress.refreshSteps('recWorkflowProgress', 5, { doneSteps: done });
         } catch (_) {}
       }
 
