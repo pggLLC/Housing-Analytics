@@ -469,6 +469,7 @@
       global.LabHna && global.LabHna.stepPath ? global.LabHna.stepPath(true, '#/recommendation') : '');
     var entry = Pl.entryFor(g), title = 'Recommendation';
     var headOnly = function (body) { return T.head({ kind: 'tool', crumbs: T.trail('deal', title), title: title }) + body; };
+    if (!entry && Pl.entryPending && Pl.entryPending(g)) return headOnly('<p role="status" class="note">Loading the public data…</p>');
     if (!entry) return headOnly('<p class="callout">No Colorado place has the ID ' + esc(g) + '.</p>');
     var RC = global.RecommendationContract, TZ = global.TransitZone;
     if (!RC) return headOnly('<p class="callout">The site’s recommendation engine did not load.</p>');

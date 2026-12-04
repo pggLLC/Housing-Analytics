@@ -588,6 +588,11 @@
     var a = data && data.aliases && data.aliases.aliases, to = a && /^\d{7}$/.test(String(geoid)) && Object.prototype.hasOwnProperty.call(a, geoid) ? a[geoid] : null;
     return to && Shell.catalog().entries.some(function (x) { return x.geoid === to; }) ? to : null;
   }
+  // True while a county ID cannot be looked up yet because the county list is still loading, so a page
+  // shows a loading line then, not "no Colorado place has the ID" (Codex rehearsal note, 4 Dec 2026).
+  function entryPending(geoid) {
+    return String(geoid).length === 5 && !data && !error;
+  }
   function entryFor(geoid) {
     var e = Shell.catalog().entries.filter(function (x) { return x.geoid === geoid; })[0];
     if (e || String(geoid).length !== 5) return e || null;
@@ -796,7 +801,7 @@
 
   Shell.views.places = placesView;
   Shell.views.place = placeView;
-  global.LabPlaces = { entryFor: entryFor, retiredTo: retiredTo, countyEntries: countyEntries, TERMS: TERMS, bandsOwn: bandsOwn, needMap: needMap, per10: per10, MAP_BINS: MAP_BINS,
+  global.LabPlaces = { entryFor: entryFor, entryPending: entryPending, retiredTo: retiredTo, countyEntries: countyEntries, TERMS: TERMS, bandsOwn: bandsOwn, needMap: needMap, per10: per10, MAP_BINS: MAP_BINS,
     shortfall: shortfall, shortNested: shortNested, gapMetric: gapMetric, gapRecordFor: gapRecordFor, GAP_KEYS: GAP_KEYS, netGap: netGap, placeFacts: placeFacts, countyFacts: countyFacts, QUESTIONS: QUESTIONS, FILES: FILES, LIVE: LIVE,
     // Shared with hna.js, which builds the place page's chapters.
     data: function () { load(); return { data: data, error: error }; }, card: card, scope: scope, AT: AT, srcLine: srcLine, SRC: SRC, gapCard: gapCard, gapChart: gapChart, ladder: ladder, useHref: useHref, num: num, money: money

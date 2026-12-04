@@ -99,6 +99,7 @@
   function gather(geoid, title, menu) {
     var entry = Pl.entryFor(geoid);
     var head = function (body) { return T.head({ kind: 'tool', crumbs: T.trail(menu || 'deal', title), title: title }) + body; };
+    if (!entry && Pl.entryPending && Pl.entryPending(geoid)) return { html: head('<p role="status" class="note">Loading the public data…</p>') };
     if (!entry) return { html: head('<p class="callout">No Colorado place has the ID ' + esc(geoid) + '.</p>') };
     var shared = Pl.data(), c = global.LabHna.loadPlace(geoid), extra = UI.load(EXTRA);
     var err = shared.error || c.error || extra.error;
