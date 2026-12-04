@@ -621,7 +621,7 @@
   function siteFormHtml(g, site, start) {
     return '<form class="stack' + (start ? ' search mk-start' : '') + '" data-mk-site="' + esc(g) + '" autocomplete="off">' +
       '<label for="mk-site-q">' + (start ? 'A site: its address' : 'Site address') + '</label>' +
-      '<div class="dm-search-row"><input id="mk-site-q" name="mkq" type="search" value="' + esc(site ? site.label : '') + '" placeholder="e.g. 250 N 5th St, Grand Junction" aria-describedby="mk-site-help"><button type="submit">Find</button></div>' +
+      '<div class="dm-search-row"><input id="mk-site-q" name="mkq" type="search" data-geo-suggest value="' + esc(site ? site.label : '') + '" placeholder="e.g. 250 N 5th St, Grand Junction" aria-describedby="mk-site-help"><button type="submit">Find</button></div>' +
       // Or where you are, or a tap on a map (LabPickSite): the county and town are worked out in the browser.
       (global.LabPickSite ? '<div class="actions mk-pick"><button type="button" class="button-link secondary" data-mk-pick="locate">Use my location</button>' +
         '<button type="button" class="button-link secondary" data-mk-pick="map">Pick on the map</button></div>' : '') +

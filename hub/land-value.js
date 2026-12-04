@@ -312,7 +312,7 @@
     }) +
       '<div class="lv-layout"><form class="lv-form" data-lv-form="1" data-lv-rows="' + rows + '" onsubmit="return false">' +
       '<fieldset><legend>The site</legend>' +
-      (global.LandComps && global.CohoGeocode ? '<label class="lv-field"><span>Site address</span><input type="text" autocomplete="street-address" data-lv="addr" value="' + esc(p.get('addr') || '') + '" placeholder="For example 1200 Main St, Durango"></label>' : '') +
+      (global.LandComps && global.CohoGeocode ? '<label class="lv-field"><span>Site address</span><input type="text" autocomplete="off" data-geo-suggest="fill" data-lv="addr" value="' + esc(p.get('addr') || '') + '" placeholder="For example 1200 Main St, Durango"></label>' : '') +
       FIELDS.slice(0, 2).map(input).join('') + input(ASK) +
       (global.LandComps && global.CohoGeocode ? '<p class="lv-add"><button type="button" class="button-link" data-lv-find="1">Find sales near this site</button></p>' : '') +
       '<label class="lv-field"><span>Zoning</span><select data-lv="zoning">' + ZONING.map(function (z) { return '<option value="' + z[0] + '"' + (p.get('zoning') === z[0] ? ' selected' : '') + '>' + esc(z[1]) + '</option>'; }).join('') + '</select></label></fieldset>' +
