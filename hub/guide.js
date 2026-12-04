@@ -294,8 +294,9 @@
       } else {
         Array.prototype.forEach.call(box.querySelectorAll('h3'), function (h) {
           var d = '', n = h.nextElementSibling;
-          while (n && !d) {
+          while (n && !d && !/^H[1-6]$/.test(n.tagName)) {
             if (/^(P|UL|OL)$/.test(n.tagName)) d = (n.tagName === 'P' ? n : n.querySelector('li') || n).textContent;
+            else if (n.tagName === 'DIV') { var inner = n.querySelector('p, li'); if (inner) d = inner.textContent; }
             n = n.nextElementSibling;
           }
           if (!d && h.parentNode) { var p = h.parentNode.querySelector('p'); d = p ? p.textContent : ''; }
