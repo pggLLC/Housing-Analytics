@@ -12,6 +12,7 @@ touched. Run after either award file changes:
   python3 scripts/policy/build_prop123_money_ledger.py --check   # exit 1 if stale
 """
 import collections
+import re
 import json
 import os
 import sys
@@ -20,6 +21,10 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 LEDGER = os.path.join(ROOT, 'data', 'policy', 'prop123-money-ledger.json')
 OEDIT = os.path.join(ROOT, 'data', 'policy', 'funding-awards', 'ledger.json')
 DOLA = os.path.join(ROOT, 'data', 'policy', 'funding-awards', 'dola-awards.json')
+# An award whose printed program also names another source (for example "Prop 123 AHOP, SB22-159") publishes no
+# Prop 123 share, so its dollars are kept apart as mixed_source and never added to the Prop 123 total.
+# HOME (the federal program) is matched in capitals only, so "Home Ownership" is not read as HOME.
+OTHER_SOURCE = re.compile(r'SB\s?22-?159|\bHOME\b|\bHDG\b|Housing Development Grant|\bCDBG\b|Housing Trust Fund|\bHTF\b')
 
 
 def fy_label(short):
@@ -35,7 +40,7 @@ def fy_from_date(iso):
 
 
 def build():
-    rows = collections.defaultdict(lambda: {'awarded_dollars': 0, 'awarded_count': 0, 'requested_only_dollars': 0, 'requested_only_count': 0, 'no_amount_count': 0})
+    rows = collections.defaultdict(lambda: {'awarded_dollars': 0, 'awarded_count': 0, 'requested_only_dollars': 0, 'requested_only_count': 0, 'mixed_source_dollars': 0, 'mixed_source_count': 0, 'no_amount_count': 0})
     with open(OEDIT) as f:
         oedit = json.load(f)
     for r in oedit['awards']:
@@ -57,7 +62,9 @@ def build():
         fy = fy_from_date(r['announced']) if r.get('announced') else 'Year not printed'
         k = (fy, 'DOLA', r['program'])
         amt = r.get('amount') or 0
-        if amt and r.get('amount_basis') == 'awarded':
+        if amt and OTHER_SOURCE.search(r.get('program_as_printed') or ''):
+            rows[k]['mixed_source_dollars'] += amt; rows[k]['mixed_source_count'] += 1
+        elif amt and r.get('amount_basis') == 'awarded':
             rows[k]['awarded_dollars'] += amt; rows[k]['awarded_count'] += 1
         elif amt:
             rows[k]['requested_only_dollars'] += amt; rows[k]['requested_only_count'] += 1
@@ -73,7 +80,7 @@ def build():
             'oedit': {'file': 'data/policy/funding-awards/ledger.json', 'generated_at': oedit['meta'].get('generated_at')},
             'dola': {'file': 'data/policy/funding-awards/dola-awards.json', 'captured': dola['meta'].get('captured')},
         },
-        'caveat': 'Awards COHO has read from award lists and DOLA board records. Not all spending: DOLA homelessness, local planning and some support-fund awards are not in these files, and a selection that prints only the amount requested is kept apart as requested_only.',
+        'caveat': 'Awards COHO has read from award lists and DOLA board records. Not all spending: DOLA homelessness, local planning and some support-fund awards are not in these files, a selection that prints only the amount requested is kept apart as requested_only, and an award that also names another source (no Prop 123 share published) is kept apart as mixed_source.',
         'rows': out,
     }
 

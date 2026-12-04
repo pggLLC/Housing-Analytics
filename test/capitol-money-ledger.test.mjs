@@ -46,7 +46,10 @@ for (const s of L.shifted) {
 // awards_read must match the award files (the builder's own check).
 const out = execFileSync('python3', ['scripts/policy/build_prop123_money_ledger.py', '--check'], { cwd: ROOT, encoding: 'utf8' });
 ok(out.includes('matches'), 'awards_read matches the award files');
-ok(L.awards_read.rows.every((r) => r.awarded_dollars >= 0 && r.requested_only_dollars >= 0), 'awarded and requested-only stay apart');
+ok(L.awards_read.rows.every((r) => r.awarded_dollars >= 0 && r.requested_only_dollars >= 0 && r.mixed_source_dollars >= 0), 'awarded, requested-only and mixed-source stay apart');
+// An award that also names SB22-159 has no published Prop 123 share, so it is never in awarded_dollars (Codex P2, 4 Dec).
+const mixed = L.awards_read.rows.find((r) => r.fy === 'FY 2023-24' && r.agency === 'DOLA' && /AHOP/.test(r.program));
+ok(mixed && mixed.mixed_source_dollars === 9113750 && mixed.mixed_source_count === 2, 'Forest Creek Cabins and Welton Condominiums (SB22-159 + Prop 123) are kept apart');
 
 // Bills
 const B = read('data/policy/capitol-housing-bills.json');
