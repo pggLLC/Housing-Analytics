@@ -527,11 +527,11 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       }());
     }());
   </script>
+<script src="js/components/page-pdf.js"></script>
 <!-- member-chrome:scripts (scripts/build-member-chrome.mjs; do not edit by hand) -->
 <script type="module">/* The glossary and the header announcement, as js/navigation.js did them. */
 if (!document.getElementById('glossary-script')) { const gs = document.createElement('script'); gs.id = 'glossary-script'; gs.src = 'js/glossary.js'; document.body.appendChild(gs); }
 document.dispatchEvent(new CustomEvent('nav:rendered'));</script>
-<script src="js/components/page-pdf.js"></script>
 <script src="hub/lab-config.js"></script>
 <script src="hub/page-chrome.js"></script>
 <script src="hub/nav.js"></script>

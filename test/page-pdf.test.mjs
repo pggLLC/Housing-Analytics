@@ -12,7 +12,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = fs.readFileSync(path.join(ROOT, 'js/components/page-pdf.js'), 'utf8');
 
 const PAGE = `<!doctype html><html><body><main><article id="a">
-  <header><h1>Fee reductions</h1><p class="brief-meta">Published Sep 26, 2026</p></header>
+  <header><h1>Fee reductions</h1><p class="brief-meta">Published Sep 26, 2026<button class="brief-download-top" data-page-pdf="#a">Making the PDF…</button></p></header>
   <section><h2>Takeaway</h2><p>Towns waive fees — some of them… ≤ 50%.</p></section>
   <section><h2>Rules</h2><ul><li>One</li><li>Two<ul><li>Two, inner</li></ul></li></ul>
     <table><caption>How the fee changes</caption><thead><tr><th>Type</th><th>Records</th></tr></thead>
@@ -22,7 +22,7 @@ const PAGE = `<!doctype html><html><body><main><article id="a">
     <details><summary>More detail</summary><p>Hidden fold text.</p></details>
   </section>
   <section><h2>Sources</h2><ol><li><a href="https://example.org/a">Title A</a><p class="brief-meta">Publisher · 2026-06-10</p></li></ol>
-    <p><a href="data/x.json">Download the data (JSON)</a></p></section>
+    <p><a href="data/policy_briefs_curated.json">Download the data (JSON)</a></p></section>
 </article></main></body></html>`;
 
 function load(withPdf) {
@@ -55,13 +55,13 @@ test('reads the page in order: headings, text, nested lists, tables, folds; leav
   const flat = steps.map((s) => s.kind + ':' + (s.text || (s.rows && s.rows.map((r) => r.join('|')).join('/')) || s.url || ''));
   const want = ['para:Published Sep 26, 2026', 'heading:Takeaway', 'heading:Rules', 'bullet:One', 'bullet:Two', 'bullet:Two, inner',
     'table:Type|Records/Waived|53', 'para:Map: open this page on cohoanalytics.com to see it.', 'heading:More detail', 'para:Hidden fold text.',
-    'heading:Sources', 'bullet:Title A · Publisher · 2026-06-10', 'para:Download the data (JSON)', 'link:https://cohoanalytics.com/data/x.json'];
+    'heading:Sources', 'bullet:Title A · Publisher · 2026-06-10', 'para:Download the data (JSON)', 'link:https://cohoanalytics.com/data/policy_briefs_curated.json'];
   for (const x of want) assert.ok(flat.includes(x), `missing ${x}\n${flat.join('\n')}`);
   assert.ok(flat.indexOf('heading:Takeaway') < flat.indexOf('heading:Rules') && flat.indexOf('heading:Rules') < flat.indexOf('heading:Sources'));
   assert.equal(steps.find((s) => s.text === 'Two, inner').depth, 1);
   assert.equal(steps.find((s) => s.kind === 'table').headRows, 1);
   assert.equal(steps.find((s) => /^Title A/.test(s.text || '')).url, 'https://example.org/a');
-  assert.ok(!flat.some((x) => /All of Colorado|Awarded \(9\)|Open the table|Fee reductions$/.test(x)), 'controls, map key or the title (it is on the cover) leaked in');
+  assert.ok(!flat.some((x) => /All of Colorado|Awarded \(9\)|Open the table|Making the PDF|Fee reductions$/.test(x)), 'controls (including a button inside the date line, Codex P1 #3203), map key or the title (it is on the cover) leaked in');
 });
 
 test('text the standard PDF fonts cannot draw is swapped, never dropped silently into boxes', () => {
@@ -80,6 +80,6 @@ test('the file has the COHO cover and footer, the title, every source address as
   const all = calls.text.join('\n');
   for (const t of ['Fee reductions', 'Takeaway', 'Towns waive fees - some of them... <= 50%.', 'Waived', 'Hidden fold text.', 'How to cite: COHO Analytics, "Fee reductions," cohoanalytics.com/research-brief.html?id=x'])
     assert.ok(all.includes(t), `missing ${t}`);
-  assert.deepEqual(calls.links, ['https://example.org/a', 'https://cohoanalytics.com/data/x.json']);
+  assert.deepEqual(calls.links, ['https://example.org/a', 'https://cohoanalytics.com/data/policy_briefs_curated.json']);
   assert.equal(root.querySelector('details').open, false, 'a closed fold is put back closed');
 });

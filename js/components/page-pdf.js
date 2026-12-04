@@ -37,6 +37,9 @@
 
   // Letter, 0.75 in margins: a reading measure of about 90 characters at 10 pt.
   var M = 54, BODY = 10, LH = 1.42;
+  // A figure is drawn at the page's full measure (612 - 2 x 54 = 504 pt = 672 CSS px), whatever the width
+  // it had on screen: a phone's narrow figure is not carried into the file (Codex P2, #3203).
+  var FIG_PX = (612 - 2 * M) / 0.75;
   var INK = [18, 18, 18], MUTE = [86, 97, 107], SLATE = [46, 90, 115], LINK = [31, 95, 140], RULE = [207, 217, 223], SKYFILL = [236, 245, 250];
 
   var loading = {};
@@ -75,8 +78,18 @@
     t = t.replace(/[\uD800-\uDFFF]/g, '').replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/g, '');
     return t.replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim();
   }
+  // A block's own text. Buttons and other left-out parts inside it are taken out first, so a control's
+  // label (the date line's own Download PDF, which reads "Making the PDF..." while it works) never runs
+  // into the text (Codex P1, #3203).
   function textOf(el) {
-    var t = el.innerText != null && el.isConnected ? el.innerText : el.textContent;
+    var t;
+    if (el.querySelector && el.querySelector(SKIP)) {
+      var copy = el.cloneNode(true);
+      Array.prototype.forEach.call(copy.querySelectorAll(SKIP), function (x) { x.remove(); });
+      t = copy.textContent;
+    } else {
+      t = el.innerText != null && el.isConnected ? el.innerText : el.textContent;
+    }
     return clean(t).replace(/\s*\n\s*/g, ' ');
   }
 
@@ -269,9 +282,12 @@
         if (el.tagName && /^(text|tspan)$/i.test(el.tagName)) d.style.setProperty('fill', cs.getPropertyValue('fill') || cs.getPropertyValue('color'));
       });
       copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-      copy.setAttribute('width', r.width); copy.setAttribute('height', r.height);
+      // Drawn again at the full measure: a drawing scales without blur, so it is not tied to the screen's width.
+      if (!copy.getAttribute('viewBox')) copy.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height);
+      var w = FIG_PX, h = FIG_PX * r.height / r.width;
+      copy.setAttribute('width', w); copy.setAttribute('height', h);
       var xml = new XMLSerializer().serializeToString(copy);
-      return rasterize('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml), r.width, r.height);
+      return rasterize('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml), w, h);
     } catch (e) { return Promise.resolve(null); }
   }
   // A picture further down the page may not have loaded yet (lazy loading, or a reader who
@@ -286,9 +302,7 @@
     return loaded.then(function () {
       var nw = img.naturalWidth, nh = img.naturalHeight;
       if (!nw || !nh) return null;
-      var r = img.getBoundingClientRect();
-      var w = r.width > 40 ? r.width : Math.min(nw, 720);
-      return rasterize(img.currentSrc || img.src, w, w * nh / nw);
+      return rasterize(img.currentSrc || img.src, FIG_PX, FIG_PX * nh / nw);
     });
   }
 
