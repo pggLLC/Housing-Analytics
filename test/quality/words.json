@@ -1,0 +1,27 @@
+{
+  "_about": "The quality gate's word lists (site restructure, paul 4 Dec 2026: 'I need quality control'). The lab keeps the same file at qa/quality/words.json: change both together. aiSpeak is checked in every visible string; jargon only on first screens (menu labels and lines, page titles), where a first-time visitor meets it with no help. Each entry gives the plain word to use instead.",
+  "aiSpeak": {
+    "delve": "look at", "leverage": "use", "robust": "strong", "seamless": "smooth", "seamlessly": "smoothly",
+    "unlock": "open", "unlocks": "opens", "empower": "help", "empowers": "helps", "holistic": "whole",
+    "streamline": "simplify", "cutting-edge": "new", "game-changer": "(say what changed)", "landscape": "(name the thing)",
+    "tapestry": "(name the thing)", "comprehensive": "full", "actionable": "(say what to do)", "synergy": "(say how they help each other)",
+    "harness": "use", "elevate": "raise", "it's important to note": "(cut it)", "it is important to note": "(cut it)",
+    "key takeaways": "In short", "dive into": "read", "best-in-class": "(cut it)", "world-class": "(cut it)",
+    "state-of-the-art": "new", "transformative": "(say what changes)", "foster": "build", "pivotal": "key", "paramount": "most important",
+    "meticulous": "careful", "meticulously": "carefully", "utilize": "use", "utilizes": "uses", "utilization": "use",
+    "facilitate": "help", "facilitates": "helps", "optimize": "improve", "in today's": "(cut it)", "navigate the": "(say what to do)",
+    "a myriad of": "many", "plethora": "many", "embark": "start", "realm": "(name the thing)", "bespoke": "custom",
+    "empowering": "helping", "unleash": "(cut it)", "supercharge": "(cut it)", "revolutionize": "change", "ever-evolving": "changing",
+    "deep dive": "full look", "insightful": "(cut it)"
+  },
+  "jargon": {
+    "AMI": "area median income (say it in words first)", "LIHTC": "housing tax credit", "PMA": "market area", "QCT": "low-income tract",
+    "DDA": "high-cost area", "HNA": "needs assessment", "CDP": "unincorporated community", "pro forma": "deal budget",
+    "sources and uses": "where the money comes from and goes", "capture rate": "share of qualified renters a project needs",
+    "syndicator": "tax credit investor", "basis": "eligible costs", "QAP": "CHFA's rules for awarding credits", "PAB": "private activity bonds",
+    "ACS": "Census survey", "CHAS": "HUD income data", "LODES": "Census job data", "FMR": "HUD fair market rent", "MIHTC": "middle-income tax credit",
+    "DSCR": "cash flow to debt", "NOI": "net operating income", "OZ": "Opportunity Zone"
+  },
+  "readingGrade": 9,
+  "menuLineWords": 14
+}

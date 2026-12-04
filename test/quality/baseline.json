@@ -1,0 +1,189 @@
+{
+ "_about": "Known problems when the quality gate started (4 Dec 2026). Counts may only go down; the site restructure clears them.",
+ "found": {
+  "LIHTC-dashboard.html": {
+   "ai:deep dive": 1
+  },
+  "affordable-deal-team.html": {
+   "ai:unlock": 1
+  },
+  "apa-white-paper.html": {
+   "ai:comprehensive": 4
+  },
+  "article-co-housing-costs.html": {
+   "ai:deep dive": 1
+  },
+  "article-fair-housing-rollback.html": {
+   "ai:actionable": 1
+  },
+  "colorado-deep-dive.html": {
+   "ai:landscape": 2,
+   "ai:comprehensive": 1,
+   "ai:deep dive": 7
+  },
+  "colorado-elections.html": {
+   "ai:deep dive": 1
+  },
+  "colorado-market.html": {
+   "ai:deep dive": 3
+  },
+  "commuting.html": {
+   "ai:comprehensive": 1
+  },
+  "cra-expansion-analysis.html": {
+   "ai:comprehensive": 1,
+   "ai:transformative": 2
+  },
+  "dashboard.html": {
+   "ai:deep dive": 1
+  },
+  "deal-calculator.html": {
+   "ai:deep dive": 1
+  },
+  "economic-dashboard.html": {
+   "ai:deep dive": 1
+  },
+  "green-building-guide.html": {
+   "ai:deep dive": 1
+  },
+  "historical-trends.html": {
+   "ai:deep dive": 3
+  },
+  "hna-comparative-analysis.html": {
+   "ai:comprehensive": 1
+  },
+  "hna-what-households-can-afford.html": {
+   "ai:comprehensive": 1
+  },
+  "hna-what-to-do.html": {
+   "ai:streamline": 1,
+   "ai:deep dive": 1
+  },
+  "housing-needs-assessment.html": {
+   "ai:streamline": 1,
+   "ai:comprehensive": 1,
+   "ai:deep dive": 1
+  },
+  "insights.html": {
+   "ai:deep dive": 1
+  },
+  "lihtc-allocations.html": {
+   "ai:deep dive": 1
+  },
+  "lihtc-guide-for-stakeholders.html": {
+   "ai:unlock": 1,
+   "ai:deep dive": 1
+  },
+  "lihtc-opportunity-finder.html": {
+   "ai:unlock": 1,
+   "ai:comprehensive": 2
+  },
+  "local-incentives.html": {
+   "ai:deep dive": 2
+  },
+  "market-intelligence.html": {
+   "ai:deep dive": 3
+  },
+  "policy-briefs.html": {
+   "ai:deep dive": 1
+  },
+  "recommendation.html": {
+   "ai:deep dive": 1
+  },
+  "regional.html": {
+   "ai:deep dive": 1
+  },
+  "resident-services.html": {
+   "ai:deep dive": 1
+  },
+  "sitemap.html": {
+   "ai:deep dive": 1
+  },
+  "state-allocation-map.html": {
+   "ai:deep dive": 1
+  },
+  "working-paper.html": {
+   "ai:unlock": 1,
+   "ai:actionable": 1
+  },
+  "js/components/agenda-search-links.js": {
+   "ai:comprehensive": 2
+  },
+  "js/components/development-realism.js": {
+   "ai:unlocks": 1
+  },
+  "js/components/inline-glossary.js": {
+   "ai:comprehensive": 1
+  },
+  "js/components/search-links.js": {
+   "ai:comprehensive": 1
+  },
+  "js/components/tax-credit-equity-markets.js": {
+   "ai:leverage": 2
+  },
+  "js/components/vacancy-context.js": {
+   "ai:landscape": 1
+  },
+  "js/cra-expansion-forecast.js": {
+   "ai:transformative": 1
+  },
+  "js/data-review-hub.js": {
+   "ai:deep dive": 1
+  },
+  "js/data-source-inventory.js": {
+   "ai:comprehensive": 1,
+   "ai:deep dive": 2
+  },
+  "js/hna/hna-dev-context.js": {
+   "ai:unlock": 1,
+   "ai:transformative": 1
+  },
+  "js/hna/hna-export.js": {
+   "ai:landscape": 1
+  },
+  "js/hna/hna-ranking-index.js": {
+   "ai:comprehensive": 2
+  },
+  "js/hna/hna-renderers.js": {
+   "ai:state-of-the-art": 1
+  },
+  "js/local-support-data.js": {
+   "ai:comprehensive": 1
+  },
+  "js/market-analysis/market-analysis-controller.js": {
+   "ai:comprehensive": 2
+  },
+  "js/navigation.js": {
+   "ai:deep dive": 3
+  },
+  "js/public-land-overlay.js": {
+   "ai:unlock": 1
+  },
+  "menu:Scoping a Project > LIHTC Guide": {
+   "jargon:LIHTC": 2
+  },
+  "menu:Scoping a Project > Deal Calculator": {
+   "jargon:LIHTC": 1,
+   "jargon:pro forma": 1
+  },
+  "menu:Explore > Colorado Deep Dive": {
+   "jargon:LIHTC": 1
+  },
+  "menu:Explore > CHFA Portfolio": {
+   "jargon:LIHTC": 1
+  },
+  "menu:Data > Data Map": {
+   "jargon:LIHTC": 1,
+   "jargon:QCT": 1,
+   "jargon:DDA": 1,
+   "jargon:OZ": 1
+  },
+  "steps": {
+   "step 1 page: select-jurisdiction.html / #/places": 1,
+   "step 2 page: lihtc-opportunity-finder.html / #/finder": 1,
+   "step 5 page: hna-scenario-builder.html / #/places/scenario": 1,
+   "step 6 page: deal-calculator.html / #/deal-calculator": 1,
+   "step 7 page: recommendation.html / #/recommendation": 1
+  }
+ }
+}

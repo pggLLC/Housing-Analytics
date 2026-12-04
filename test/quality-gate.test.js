@@ -1,0 +1,78 @@
+#!/usr/bin/env node
+'use strict';
+// Quality gate (site restructure, paul 4 Dec 2026: "I need quality control"). The hub pages (hub/) are built in the
+// lab and checked there (qa/plain-words.test.js, qa/one-home.test.js); this checks the pages made here:
+//  1. Plain words: no AI-speak (test/quality/words.json aiSpeak) in the text of a root page or a js/ string, and no
+//     unexplained jargon in the classic menu's labels and lines (js/navigation.js GROUPS).
+//  2. One home: the classic menu lists each page once, under one name.
+//  3. One step list: the classic step rail (js/components/workflow-progress.js) and the hub step bar (hub/step-bar.js)
+//     name the same steps in the same order, and a step opens the same page from both.
+// Problems already on the site when the gate started are in test/quality/baseline.json; counts may only go down.
+// Run with --baseline after a clean-up to lower it, never to let a new problem in.
+const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
+const ROOT = path.resolve(__dirname, '..');
+const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const words = JSON.parse(read('test/quality/words.json'));
+const basePath = path.join(ROOT, 'test/quality/baseline.json');
+const found = {};
+const add = (where, key, n) => { if (!n) return; (found[where] = found[where] || {})[key] = n; };
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const count = (text, term, cs) => (text.match(new RegExp('(^|[^A-Za-z0-9-])' + reEsc(term).replace(/'/g, "['’]") + '(?![A-Za-z0-9-])', cs ? 'g' : 'gi')) || []).length;
+function visible(file) {
+  const src = read(file);
+  if (file.endsWith('.html')) return src.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ');
+  const code = src.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:'"`\\])\/\/[^\n]*/g, '$1');
+  return (code.match(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g) || []).map(s => s.slice(1, -1).replace(/<[^>]+>/g, ' ')).join('\n');
+}
+
+// 1. Plain words.
+const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html'));
+const scripts = [];
+(function walk(dir) { for (const f of fs.readdirSync(path.join(ROOT, dir))) { const p = path.join(dir, f); if (fs.statSync(path.join(ROOT, p)).isDirectory()) { if (!/vendor/.test(f)) walk(p); } else if (f.endsWith('.js')) scripts.push(p); } })('js');
+for (const f of pages.concat(scripts)) { const t = visible(f); for (const term of Object.keys(words.aiSpeak)) add(f, 'ai:' + term, count(t, term, false)); }
+// An array literal from a source file, by the name it is declared with.
+function arrayFrom(file, decl) {
+  const src = read(file), at = src.indexOf(decl);
+  if (at < 0) throw new Error(file + ' has no ' + decl);
+  const open = src.indexOf('[', at);
+  let depth = 0, end = open;
+  for (; end < src.length; end++) { if (src[end] === '[') depth++; if (src[end] === ']' && --depth === 0) break; }
+  return vm.runInNewContext('(' + src.slice(open, end + 1) + ')');
+}
+const GROUPS = arrayFrom('js/navigation.js', 'const GROUPS = [');
+const items = [];
+GROUPS.forEach(g => (g.items || []).forEach(it => { if (it.href) items.push(Object.assign({ group: g.label }, it)); }));
+for (const it of items) for (const term of Object.keys(words.jargon)) add('menu:' + it.group + ' > ' + it.label, 'jargon:' + term, count(it.label + ' . ' + (it.desc || ''), term, term === term.toUpperCase()));
+
+// 2. One home in the classic menu.
+const by = (k) => { const m = {}; items.forEach(it => { const v = k === 'label' ? it.label.toLowerCase() : it.href; m[v] = (m[v] || 0) + 1; }); return m; };
+for (const [label, n] of Object.entries(by('label'))) if (n > 1) add('menu', 'same name: ' + label, n);
+for (const [href, n] of Object.entries(by('href'))) if (n > 1) add('menu', 'same page: ' + href, n);
+
+// 3. One step list.
+const rail = arrayFrom('js/components/workflow-progress.js', 'var STEPS = [');
+const bar = arrayFrom('hub/step-bar.js', 'var PATH = [');
+if (rail.length !== bar.length) add('steps', 'count: rail ' + rail.length + ', bar ' + bar.length, 1);
+rail.forEach((s, i) => {
+  const b = bar[i] || [];
+  if (s.label !== b[0]) add('steps', 'step ' + (i + 1) + ' name: ' + s.label + ' / ' + b[0], 1);
+  const barPage = b[3] || b[2];
+  if (barPage && barPage !== 'here' && barPage !== s.href) add('steps', 'step ' + (i + 1) + ' page: ' + s.href + ' / ' + barPage, 1);
+});
+
+if (process.argv.includes('--baseline')) {
+  fs.writeFileSync(basePath, JSON.stringify({ _about: 'Known problems when the quality gate started (4 Dec 2026). Counts may only go down; the site restructure clears them.', found }, null, 1) + '\n');
+  console.log('PASS quality-gate: baseline written (' + Object.keys(found).length + ' places)');
+  process.exit(0);
+}
+const base = fs.existsSync(basePath) ? JSON.parse(fs.readFileSync(basePath, 'utf8')).found : {};
+const fails = []; let n = 0, lower = 0;
+for (const where of Object.keys(found)) for (const key of Object.keys(found[where])) {
+  n++;
+  const was = (base[where] || {})[key] || 0, now = found[where][key];
+  if (now > was) { const term = key.split(':')[1]; fails.push(where + ': ' + key + ' ' + now + 'x (was ' + was + ')' + (words.aiSpeak[term] || words.jargon[term] ? '; try "' + (words.aiSpeak[term] || words.jargon[term]) + '"' : '')); }
+}
+for (const where of Object.keys(base)) for (const key of Object.keys(base[where])) if (((found[where] || {})[key] || 0) < base[where][key]) lower++;
+if (lower) console.log('note: ' + lower + ' baseline entries can come down (run with --baseline)');
+console.log(fails.length ? 'FAIL quality-gate: ' + fails.join(' | ') : 'PASS quality-gate (' + n + ' known, none new)');
+process.exit(fails.length ? 1 : 0);
