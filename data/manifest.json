@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T01:25:25.096542Z",
+  "generated": "2026-12-04T02:15:52.640983Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9889,7 +9889,7 @@
     "data/policy/vacancy-tax.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 45804
+      "bytes": 46916
     },
     "data/policy/where-to-build-context.json": {
       "featureCount": 0,
@@ -9904,7 +9904,7 @@
     "data/policy_briefs_curated.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 450213
+      "bytes": 451531
     },
     "data/polymarket-curated.json": {
       "featureCount": 0,

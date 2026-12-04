@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T01:24:50.347Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T02:15:17.851Z. Do not edit by hand.
 
 ---
 
@@ -2045,10 +2045,10 @@
 | `data/policy/thiz-map-status.json` | 4.7 KB | ✅ | — |
 | `data/policy/tool-watch.json` | 5.4 KB | ✅ | — |
 | `data/policy/unit-size-standards.json` | 4.9 KB | ✅ | — |
-| `data/policy/vacancy-tax.json` | 44.7 KB | ✅ | — |
+| `data/policy/vacancy-tax.json` | 45.8 KB | ✅ | — |
 | `data/policy/where-to-build-context.json` | 34.0 KB | ✅ | — |
 | `data/policy_briefs.json` | 950.2 KB | ✅ | — |
-| `data/policy_briefs_curated.json` | 439.7 KB | ✅ | — |
+| `data/policy_briefs_curated.json` | 440.9 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
 | `data/polymarket-data.json` | 20.0 KB | ✅ | — |
 | `data/polymarket-history.json` | 259.5 KB | ✅ | — |
