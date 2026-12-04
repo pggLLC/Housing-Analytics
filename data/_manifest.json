@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-04T04:59:10.770Z",
+    "generated_at": "2026-12-04T05:34:59.069Z",
     "root": "data/",
     "file_count": 2017,
-    "total_size_bytes": 248642032,
+    "total_size_bytes": 248641981,
     "kinds": {
       "json": 1968,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-04T04:59:06.796Z",
+      "mtime": "2026-12-04T05:34:54.210Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -39533,7 +39533,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16274,
-      "mtime": "2026-12-04T04:59:08.485Z",
+      "mtime": "2026-12-04T05:34:56.587Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39557,7 +39557,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-04T04:59:08.097Z",
+      "mtime": "2026-12-04T05:34:56.032Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -42496,8 +42496,8 @@
     {
       "path": "policy/prop123-land-banking-awards.json",
       "kind": "json",
-      "size_bytes": 82778,
-      "mtime": "2026-11-26T14:58:31.990Z",
+      "size_bytes": 82727,
+      "mtime": "2026-12-04T05:32:46.891Z",
       "shape": "object",
       "keys": [
         "meta",
