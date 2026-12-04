@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T03:56:41.612Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T04:34:14.827Z. Do not edit by hand.
 
 ---
 
@@ -2075,7 +2075,7 @@
 
 ## Test Files
 
-843 test files found.
+844 test files found.
 
 | File | Size |
 |------|------|
@@ -2088,6 +2088,7 @@
 | `test/acs-sentinel-absence.test.js` | 4.1 KB |
 | `test/acs-tract-year-built.test.js` | 3.0 KB |
 | `test/acs-vintage-label-integrity.test.js` | 3.9 KB |
+| `test/address-geocode-suggest.test.js` | 9.5 KB |
 | `test/address-geocode.test.js` | 9.2 KB |
 | `test/affordability-defaults-inventory.test.js` | 6.7 KB |
 | `test/affordable-housing-preservation-risk.test.js` | 8.2 KB |
