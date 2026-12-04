@@ -38,7 +38,7 @@ const PDF_STUB = `
     var api = {
       internal: { pageSize: { getWidth: function () { return 612; }, getHeight: function () { return 792; } }, getNumberOfPages: function () { return doc.pages.length; } },
       addPage: function () { doc.pages.push([]); doc.pageText.push(0); cur = doc.pages.length - 1; return api; },
-      addImage: function (d, fmt, x, y, w, h) { doc.pages[cur].push({ data: String(d), fmt: fmt, y: y, h: h }); return api; },
+      addImage: function (d, fmt, x, y, w, h, alias) { doc.pages[cur].push({ data: String(d), fmt: fmt, x: x, y: y, w: w, h: h, alias: alias }); return api; },
       text: function (t) { doc.text.push(Array.isArray(t) ? t.join(' ') : String(t)); doc.pageText[cur] += 1; return api; },
       textWithLink: function (t, x, y, o) { doc.text.push(String(t)); doc.links.push({ page: cur + 1, url: o && o.url }); doc.pageText[cur] += 1; return api; },
       setPage: function (n) { cur = n - 1; return api; },
@@ -69,9 +69,9 @@ async function inspect(page) {
             const d = x.getImageData(0, 0, c.width, c.height).data;
             let ink = 0; let n = 0;
             for (let i = 0; i < d.length; i += 4 * 97) { n++; if (d[i] < 200 || d[i + 1] < 200 || d[i + 2] < 200) ink++; }
-            res({ fmt: im.fmt, y: im.y, h: im.h, w: el.width, px: el.height, ink: ink / n });
+            res({ fmt: im.fmt, x: im.x, y: im.y, h: im.h, wPt: im.w, alias: im.alias, w: el.width, px: el.height, ink: ink / n });
           };
-          el.onerror = () => res({ fmt: im.fmt, y: im.y, h: im.h, w: 0, px: 0, ink: 0 });
+          el.onerror = () => res({ fmt: im.fmt, x: im.x, y: im.y, h: im.h, wPt: im.w, alias: im.alias, w: 0, px: 0, ink: 0 });
           el.src = im.data;
         }));
       }
@@ -131,15 +131,31 @@ async function expected(page) {
 }
 
 // The screenshot PDF, kept as the fallback if the report cannot be built.
-function checkScreenshot(label, r, expectPt) {
+// With the COHO Analytics brand (js/components/coho-brand.js, paul 4 Dec 2026) the picture sits inside the
+// page margins under the logo band, so the logo and the small mark are set aside before the checks below, and
+// the capture's height is measured at the narrower picture width. pageW 612 pt is US Letter.
+const BRAND = new Set(['coho-logo', 'coho-mark']);
+function checkScreenshot(label, r, expectPt, opts = {}) {
+  const branded = r.pages.some((p) => p.some((im) => BRAND.has(im.alias)));
+  if (opts.branded !== undefined) assert.equal(branded, opts.branded, `${label}: ${opts.branded ? 'carries' : 'does not carry'} the COHO Analytics logo`);
+  r = Object.assign({}, r, { pages: r.pages.map((p) => p.filter((im) => !BRAND.has(im.alias))) });
   const imagePages = r.pages.filter((p) => p.length);
+  const margin = branded ? imagePages[0][0].x : 0;
+  if (branded) {
+    assert.ok(margin > 0 && imagePages.every((p) => Math.abs(p[0].x - margin) < 0.01), `${label}: every picture sits inside the same side margin`);
+    expectPt *= (612 - 2 * margin) / 612;
+  }
   assert.ok(imagePages.length >= 5, `${label}: the PDF has the whole calculator (got ${imagePages.length} image pages)`);
   let coverPt = 0;
   imagePages.forEach((imgs, i) => {
     assert.equal(imgs.length, 1, `${label}: page ${i + 1} carries one image, not the whole capture again`);
     const im = imgs[0];
     coverPt += im.h;
-    assert.equal(im.y, 0, `${label}: page ${i + 1} image starts at the top of the page`);
+    // Unbranded: edge to edge from the top. Branded: page 1 under the logo band, the rest at the top margin.
+    if (!branded) assert.equal(im.y, 0, `${label}: page ${i + 1} image starts at the top of the page`);
+    else if (i === 0) assert.ok(im.y >= 90, `${label}: page 1 picture starts under the logo band (y ${im.y})`);
+    else assert.equal(im.y, margin, `${label}: page ${i + 1} picture starts at the top margin`);
+    if (branded) assert.ok(im.y + im.h <= 792 - margin + 0.5, `${label}: page ${i + 1} picture ends above the bottom margin and footer`);
     // The last page may be a short strip (under an inch) of the page's bottom margin, depending on where the page height
     // falls against a page break (it did once the member mix card joined the page, 29 Nov 2026); every other page must carry ink.
     const tail = i === imagePages.length - 1 && im.h < 72;
@@ -276,7 +292,7 @@ function checkScreenshot(label, r, expectPt) {
     await page.evaluate(() => { window.DealReportPdf = undefined; window.__pdfs.length = 0; });
     await page.click('#dcExportBtn');
     await page.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: +(process.env.PDF_TIMEOUT || 120000), polling: 500 });
-    checkScreenshot('Export PDF, fallback', await inspect(page), await page.evaluate(() => window.__capturePt));
+    checkScreenshot('Export PDF, fallback', await inspect(page), await page.evaluate(() => window.__capturePt), { branded: true });
     await page.waitForFunction(() => !document.body.classList.contains('dc-print-mode'), null, { timeout: 5000, polling: 200 })
       .catch(() => assert.fail('Export PDF fallback leaves the page in print layout'));
 

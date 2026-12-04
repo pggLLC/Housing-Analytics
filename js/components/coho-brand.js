@@ -80,13 +80,18 @@
 
   var images = { logo: null, mark: null };
   var readyPromise = null;
-  // Resolves when the logo pictures are read (or known to be missing). Never rejects.
+  // How long a download waits for the logo before it goes ahead with the name in words.
+  var WAIT_MS = 4000;
+  // Resolves when the logo pictures are read, known to be missing, or after WAIT_MS, whichever is first:
+  // a stalled logo request never holds up a file (Codex P2, #3202). Never rejects. A logo that arrives
+  // after the wait is still kept, so the next download carries it.
   function ready() {
     if (!readyPromise) {
-      readyPromise = Promise.all([readAsDataUrl(FILES.logoJpg), readAsDataUrl(FILES.markJpg)]).then(function (r) {
+      var read = Promise.all([readAsDataUrl(FILES.logoJpg), readAsDataUrl(FILES.markJpg)]).then(function (r) {
         images.logo = r[0]; images.mark = r[1];
         return images;
       });
+      readyPromise = Promise.race([read, new Promise(function (resolve) { setTimeout(function () { resolve(images); }, WAIT_MS); })]);
     }
     return readyPromise;
   }
@@ -103,7 +108,7 @@
   // The standard PDF fonts hold Latin-1 only.
   function latin(s) {
     return String(s == null ? '' : s).replace(/[‐-―−]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
-      .replace(/…/g, '...').replace(/·/g, '·').replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/g, '');
+      .replace(/…/g, '...').replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/g, '');
   }
 
   /* ── PDF (jsPDF, points) ─────────────────────────────────────────── */
