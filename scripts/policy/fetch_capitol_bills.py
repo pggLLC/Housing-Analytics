@@ -3,8 +3,8 @@
 
 Reads the General Assembly's own bill search (subject "Housing") and each bill's
 page on leg.colorado.gov. Nothing is written in COHO's words except the
-``money`` flag, which marks a bill whose official summary names a housing fund,
-Proposition 123, the General Fund or a transfer, so a reader can find the bills
+``money`` flag, which marks a bill whose official summary names a state housing
+fund or Proposition 123, a General Fund transfer or a dollar amount in millions, so a reader can find the bills
 that move housing money. Every other field is copied from the bill page:
 number, short title, the "Concerning ..." line, the first sentence of the
 legislature's summary, status, the latest history line, prime sponsors and
@@ -39,8 +39,9 @@ BASE = 'https://leg.colorado.gov'
 HOUSING_SUBJECT = '17'  # the bill search's "Housing" subject id (bill_subjects[]=17)
 UA = 'Mozilla/5.0 (compatible; COHO-Analytics-bill-reader)'
 MONEY_RE = re.compile(
-    r'affordable housing (financing |support )?fund|proposition 123|general fund|'
-    r'\btransfer(s|red)?\b|appropriat', re.I)
+    r'affordable housing (financing |support )?(cash )?fund|proposition 123|housing development grant fund|'
+    r'transfers? [^.]{0,80}?(from|to) the (state )?general fund|general fund (to|into)|'
+    r'\$[0-9][0-9,.]* (million|billion)', re.I)
 BILL_HREF = re.compile(r'href="/bills/([a-zA-Z]{2}\d{2}[a-zA-Z]?-\d+)"')
 
 
@@ -193,7 +194,7 @@ def main(argv=None):
             'source': 'Colorado General Assembly bill search, subject "Housing", and each bill page on leg.colorado.gov',
             'generator': 'scripts/policy/fetch_capitol_bills.py',
             'read': a.today,
-            'method': 'Every field except money is copied from the bill page. money marks a bill whose own "Concerning" line or summary names a housing fund, Proposition 123, the General Fund, a transfer or an appropriation. The legislature tags subjects itself; a housing bill it files under another subject is not listed.',
+            'method': 'Every field except money is copied from the bill page. money marks a bill whose own "Concerning" line or summary names a state housing fund or Proposition 123, a transfer to or from the General Fund, or a dollar amount in millions. The legislature tags subjects itself; a housing bill it files under another subject is not listed.',
         },
         'sessions': sessions,
     }

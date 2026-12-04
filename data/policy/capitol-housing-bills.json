@@ -4,7 +4,7 @@
   "source": "Colorado General Assembly bill search, subject \"Housing\", and each bill page on leg.colorado.gov",
   "generator": "scripts/policy/fetch_capitol_bills.py",
   "read": "2026-12-04",
-  "method": "Every field except money is copied from the bill page. money marks a bill whose own \"Concerning\" line or summary names a housing fund, Proposition 123, the General Fund, a transfer or an appropriation. The legislature tags subjects itself; a housing bill it files under another subject is not listed."
+  "method": "Every field except money is copied from the bill page. money marks a bill whose own \"Concerning\" line or summary names a state housing fund or Proposition 123, a transfer to or from the General Fund, or a dollar amount in millions. The legislature tags subjects itself; a housing bill it files under another subject is not listed."
  },
  "sessions": [
   {
@@ -229,7 +229,7 @@
      ],
      "fiscal_note_url": "https://leg.colorado.gov/bill_files/117037/download",
      "bill_pdf_url": "https://leg.colorado.gov/bill_files/114514/download",
-     "money": true,
+     "money": false,
      "added_by_coho": null,
      "first_seen": "2026-12-04",
      "changes": []
@@ -398,7 +398,7 @@
      ],
      "fiscal_note_url": "https://leg.colorado.gov/bill_files/117654/download",
      "bill_pdf_url": "https://leg.colorado.gov/bill_files/116968/download",
-     "money": true,
+     "money": false,
      "added_by_coho": null,
      "first_seen": "2026-12-04",
      "changes": []
@@ -666,7 +666,7 @@
      ],
      "fiscal_note_url": "https://leg.colorado.gov/bill_files/117665/download",
      "bill_pdf_url": "https://leg.colorado.gov/bill_files/113727/download",
-     "money": true,
+     "money": false,
      "added_by_coho": "Workforce housing on public land and a housing tax credit; filed under other subjects.",
      "first_seen": "2026-12-04",
      "changes": []
