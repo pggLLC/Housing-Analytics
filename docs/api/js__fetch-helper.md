@@ -25,7 +25,7 @@ Resolve a relative asset path against the detected base path.
 - Root-relative paths (starting with "/") are returned unchanged.
 - Relative paths (optionally prefixed with "./") have BASE prepended.
 
-### `showErrorBanner(message)`
+### `showErrorBanner(message, advice)`
 
 Show a persistent red error banner at the top of the page.
 Safe to call multiple times — only one banner is created.

@@ -33,6 +33,13 @@ file is not loaded, the geography is unknown, or the number differs.
 
 "2024 1-year" or "2020-2024 5-year" for an ACS series code and end year.
 
+### `homeValueLabel(info)`
+
+The name of the home value reading the page shows, from the same source
+field as homeValueSourceText. A Zillow index is a typical value, not a
+median, so only the Census figure is called a median. The page card and
+the downloads both use this, so the file says what the screen says.
+
 ### `countyFromGeoid(geoType, geoid)`
 
 Map a Colorado geography (place / CDP / county / state) to its

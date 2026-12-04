@@ -12,9 +12,10 @@ unit_mix and computes, for each row:
   • Rent advantage vs HUD FMR  (proposed − FMR for matching bedroom)
     — only available where FMR is published (Eff/1BR/2BR/3BR/4BR).
 
-The "rent advantage" surfaces whether the LIHTC-restricted rent is
-meaningfully below market — the headline finding in any CHFA-graded
-market study. Negative % = below FMR = market-achievable.
+The "rent advantage" shows whether the LIHTC-restricted rent sits below
+HUD's county-wide FMR benchmark. Negative % = below FMR. FMR is not a
+market study: it does not establish project-specific achievable rent or
+rent growth, and the card says so.
 
 Mount target: any container with id="subjectRentComparisonMount".
 Refreshes automatically when SubjectProject.subscribe fires.

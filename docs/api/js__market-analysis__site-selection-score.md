@@ -133,7 +133,7 @@ environmental risk, not foundation engineering suitability.
 These scores are directional flags from public data. They do NOT
 replace Phase I ESA, geotechnical survey, or FEMA LOMA determination.
 
-@param {number}  floodRisk   - 0 (none) – 3 (high); FEMA zone indicator.
+@param {number|null} floodRisk - 0 (none) – 3 (high); FEMA zone indicator. null = not assessed (component excluded).
 @param {number}  soilScore   - 0–100; EJI environmental burden proxy (NOT geotechnical).
 @param {boolean} cleanupFlag - True when EJI burden is in high percentile.
 @returns {number} 0–100
@@ -205,7 +205,7 @@ across the remaining available components — no fabricated neutral
 @param {boolean} inputs.ddaFlag            - DDA designation.
 @param {number}  inputs.fmrRatio           - Market rent / FMR.
 @param {number}  inputs.nearbySubsidized   - Subsidised units in buffer.
-@param {number}  inputs.floodRisk          - 0–3 flood risk level.
+@param {number|null} inputs.floodRisk      - 0–3 flood risk level; null = not assessed.
 @param {number}  inputs.soilScore          - 0–100 soil bearing score.
 @param {boolean} inputs.cleanupFlag        - Brownfield cleanup required.
 @param {object}  inputs.amenities          - Distance-to-amenities map (miles).

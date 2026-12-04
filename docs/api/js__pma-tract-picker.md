@@ -17,6 +17,11 @@ data/market/.
 
 ## Symbols
 
+### `homeTracts(lat, lon, tractFeatures, placeFC, placeHomes)`
+
+The site's home: the tract it is in, and its town with the tracts that
+hold at least TOWN_TRACT_SHARE of the town's homes. Pure: a test can run it.
+
 ### `init(map, lat, lon, onChange)`
 
 Initialize the tract picker at a given click point.
@@ -61,9 +66,9 @@ right answer and the analyst explains why.
 
 @returns {object} metadata for justification narrative + audit trail
 
-### `getSelectedGeoids()`
+### `getHome()`
 
-@returns {string[]} currently-selected tract GEOIDs
+The site's own tract and town from the last init: { siteTract, town } or null.
 
 ### `getBoundary()`
 

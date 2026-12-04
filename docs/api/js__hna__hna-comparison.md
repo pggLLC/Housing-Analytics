@@ -33,14 +33,14 @@ existing equity (median equity ≈ 40% of home value per Fed data).
 Small pill rendering the data source for a CHAS column.
 Mirrors the three-state machine on the single-jurisdiction HNA
 page's chasProvenanceBadge:
-  'place'  → green "Place" (TIGER 2024 place-level apportionment)
+  'place'  → green "Place" (HUD CHAS place file)
   'county' → amber "County" (parent county fallback)
   'none'   → muted "—" (no CHAS data)
 
 ### `_deriveBurdenTiersForEntry(entry)`
 
 Compute per-place renter cost-burden rates by AMI tier from the
-TIGER-apportioned place-CHAS dataset (data/hna/place-chas.json).
+place-CHAS dataset (data/hna/place-chas.json: HUD's place file, tract split only where HUD has no row).
 Falls back to the entry's county-derived metrics when no place
 blob exists, so the section keeps working for the 31 places not
 in the TIGER spatial join.
