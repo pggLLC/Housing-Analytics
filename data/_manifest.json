@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-04T06:18:27.954Z",
+    "generated_at": "2026-12-04T12:17:36.418Z",
     "root": "data/",
-    "file_count": 2017,
-    "total_size_bytes": 248647752,
+    "file_count": 2018,
+    "total_size_bytes": 249504193,
     "kinds": {
-      "json": 1968,
+      "json": 1969,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-04T05:34:54.210Z",
+      "mtime": "2026-12-04T12:17:31.600Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -37365,6 +37365,23 @@
       "primary_array_first_keys": null
     },
     {
+      "path": "market/acs_older_rentals_co.json",
+      "kind": "json",
+      "size_bytes": 856439,
+      "mtime": "2026-12-04T12:15:21.410Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "counties",
+        "places",
+        "tracts"
+      ],
+      "key_count": 4,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
+    },
+    {
       "path": "market/acs_renter_bedrooms_co.json",
       "kind": "json",
       "size_bytes": 176360,
@@ -39532,8 +39549,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16272,
-      "mtime": "2026-12-04T05:54:57.945Z",
+      "size_bytes": 16274,
+      "mtime": "2026-12-04T12:17:33.982Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39557,7 +39574,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-04T05:54:57.566Z",
+      "mtime": "2026-12-04T12:17:33.423Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
