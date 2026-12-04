@@ -471,6 +471,13 @@
     none: 'Not available for this geography',
     unavailable: 'Not available for this geography'
   };
+  /* The AMI gap section's source line: the Census rows' source, and HUD CHAS for HUD's rows when the section has them. */
+  function _amiGapSourceLine(g) {
+    g = g || {};
+    var census = g.sourceLabel || _sourceWords(AMI_GAP_SOURCE_WORDS, g.source) || AMI_GAP_SOURCE_WORDS.unavailable;
+    var hasHud = ['30', '50', '80'].some(function (t) { return _numOrNull((g.hudShort || {})[t]) !== null; });
+    return hasHud ? 'HUD rows: HUD CHAS' + (g.hudVintage ? ' ' + g.hudVintage : '') + ', affordable and available. Census rows: ' + census : census;
+  }
   /* The transit zone screen's status code (js/transit-zone.js), in words. */
   var TZ_DESIGNATION_WORDS = {
     provisional: 'Provisional screen: the state has not published its zone map',
@@ -717,10 +724,12 @@
     var hudReason = src === 'combined'
       ? 'HUD publishes this count per place or county, not for a combined area.'
       : 'HUD CHAS has no affordable-and-available count for this geography.';
+    var hudMoe = g.hudShortMoe || {};
     var hudRows = ['30', '50', '80'].map(function (t) {
-      var v = _numOrNull(hud[t]);
+      var v = _numOrNull(hud[t]), range = _hudLikelyRange(v, _numOrNull(hudMoe[t]));
+      var likely = range ? 'likely ' + _unitsDisplay(range.lo) + '\u2013' + _unitsDisplay(range.hi) + ' (HUD\u2019s margin of error)' : null;
       return { key: 'hudShort' + t, label: 'Homes short, ≤' + t + '% AMI (HUD CHAS' + hudVintage + ', affordable and available; never lower than the count at a lower income)',
-        value: v, display: _unitsDisplay(v), reason: v === null ? hudReason : null };
+        value: v, display: _unitsDisplay(v), range: range, likely: likely, reason: v === null ? hudReason : null };
     });
     // HUD's own count at each band, before the never-falls rule: workbook and CSV only.
     var hudRaw = g.hudShortRaw || {};
@@ -772,6 +781,25 @@
       out[t] = raw != null && /^\d+$/.test(raw) ? Number(raw) : null;
     });
     return out;
+  }
+  /** HUD's 90% margin on each band's shown count (the card's data-moe); null where the card has none. */
+  function _hudShortMoeFromPage() {
+    var box = document.getElementById('hnaChasShortfall');
+    var out = { '30': null, '50': null, '80': null };
+    if (!box || box.hidden) return out;
+    Object.keys(out).forEach(function (t) {
+      var el = document.getElementById('statChasShort' + t);
+      var raw = el && el.getAttribute ? el.getAttribute('data-moe') : null;
+      out[t] = raw != null && /^\d+$/.test(raw) ? Number(raw) : null;
+    });
+    return out;
+  }
+  /** The likely range the place page shows beside HUD's count: the count plus or minus HUD's margin, each end
+   *  rounded to the nearest 10, the low end never below 0. Null without a margin or a shortfall. */
+  function _hudLikelyRange(v, moe) {
+    if (v === null || moe === null || !(v > 0)) return null;
+    var r10 = function (x) { return Math.round(x / 10) * 10; };
+    return { lo: Math.max(0, r10(v - moe)), hi: r10(v + moe) };
   }
   /** HUD's own homes_short at each band, before the never-falls rule (the
    *  card's data-raw); null where the card shows none. */
@@ -1337,6 +1365,7 @@
         neverFalls:         !!gapShown,
         hudShort:           _hudShortFromPage(),
         hudShortRaw:        _hudShortRawFromPage(),
+        hudShortMoe:        _hudShortMoeFromPage(),
         hudVintage:         ((_elText('statChasShort30Src') || '').match(/\d{4}[–-]\d{4}/) || [null])[0],
         missingAmiTiers:    m.missing_ami_tiers || [],
         source:             m._ami_gap_source || 'unavailable',
@@ -1649,7 +1678,7 @@
       return [r.label, r.reason ? r.display + ' \u2014 ' + r.reason : r.display];
     })).concat([
       ['Missing AMI Tiers',                      (gap.missingAmiTiers || []).join(', ')],
-      ['AMI Gap Source',                         gap.sourceLabel || _sourceWords(AMI_GAP_SOURCE_WORDS, gap.source) || ''],
+      ['AMI Gap Source',                         _amiGapSourceLine(gap)],
       ['AMI Gap Source (code)',                  gap.source || ''],
       ['AMI Gap Field Note',                     gap.note || ''],
       ['', ''],
@@ -2596,10 +2625,11 @@
       // A real 0 prints as 0; an absent gap prints Unavailable, never blank.
       const gapRows = _amiGapRows(data, { noRaw: true });
       drawTableSimple(gapRows.map(function (r) {
-        return { label: _pdfPlain(r.label), value: r.display };
+        return { label: _pdfPlain(r.label), value: _pdfPlain(r.display + (r.range ? ' (likely ' + _unitsDisplay(r.range.lo) + '\u2013' + _unitsDisplay(r.range.hi) + ')' : '')) };
       }).concat([
-        { label: 'AMI gap source',             value: _pdfPlain(data.amiGap.sourceLabel || _sourceWords(AMI_GAP_SOURCE_WORDS, data.amiGap.source)) },
       ]));
+      // A sentence, not a table cell: with HUD's rows it names both sources, too long for the value column.
+      drawNarrative(_pdfPlain('AMI gap source: ' + _amiGapSourceLine(data.amiGap)));
       // A sentence, not a table cell: the value column is too narrow for it.
       drawNarrative(_pdfPlain('CHAS data source: ' + (data.chasCostBurden.sourceLabel || data.chasCostBurden.source)));
       gapRows.forEach(function (r) { if (r.reason) drawNarrative(_pdfPlain(r.label + ': ' + r.reason)); });
@@ -2903,10 +2933,10 @@
 
       // AMI gap: numbers as numbers (a real 0 stays 0), same labels as the PDF.
       summary.addRow({});
-      _sectionRow(summary.addRow({ k: 'AMI gap & affordability', n: 'Source: ' + ((d.amiGap && (d.amiGap.sourceLabel || _sourceWords(AMI_GAP_SOURCE_WORDS, d.amiGap.source))) || AMI_GAP_SOURCE_WORDS.unavailable) }));
+      _sectionRow(summary.addRow({ k: 'AMI gap & affordability', n: 'Source: ' + _amiGapSourceLine(d.amiGap) }));
       _amiGapRows(d).forEach(function (r) {
-        // HUD's rows carry HUD's definition, never the Census method note.
-        var note = /^hudShort/.test(r.key) ? HUD_SHORT_NOTE : ((d.amiGap && d.amiGap.note) || '');
+        // HUD's rows carry HUD's definition, never the Census method note, and the likely range the page shows.
+        var note = /^hudShort/.test(r.key) ? (r.likely ? r.likely.charAt(0).toUpperCase() + r.likely.slice(1) + '. ' : '') + HUD_SHORT_NOTE : ((d.amiGap && d.amiGap.note) || '');
         summary.addRow({ k: r.label, v: r.value === null ? UNAVAILABLE : r.value, n: r.reason || note });
       });
 
