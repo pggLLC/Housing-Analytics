@@ -12,7 +12,7 @@
   var LIVE = 'https://cohoanalytics.com/';
   var NEWS = { briefs: 'data/policy_briefs.json' };
   var POSTS = { watch: 'data/policy/policy-watch.json' };
-  var LAW = { law: 'data/policy/tax-credit-legislation.json', watch: 'data/policy/policy-watch.json' };
+  var LAW = { law: 'data/policy/tax-credit-legislation.json', watch: 'data/policy/policy-watch.json', bills: 'data/policy/capitol-housing-bills.json', ledger: 'data/policy/prop123-money-ledger.json', awardsOedit: 'data/policy/funding-awards/ledger.json', awardsDola: 'data/policy/funding-awards/dola-awards.json' };
   var SCOPE = { lihtc: 'Housing tax credits', nmtc: 'New Markets', oz: 'Opportunity Zones', homebuyer: 'Homes and energy', 'itc-ptc': 'Clean-energy credits', cra: 'Bank CRA rules' };
   var STATUS = { enacted: 'Enacted', proposed: 'Proposed', 'phased-out': 'Phased out', 'rule-pending': 'Rule pending' };
 
@@ -364,6 +364,134 @@
     if (i0 > -1) html = html.slice(0, i0) + global.LabTpl.fold(esc(ltTitle), esc(ltTake), html.slice(i0 + 1), { id: 'lt-h' });
     return html + '</section>';
   }
+
+  // ---------- Housing bills at the Capitol (paul 4 Dec 2026) ----------
+  // data/policy/capitol-housing-bills.json, read from the General Assembly's own bill pages by
+  // scripts/policy/fetch_capitol_bills.py. Every line here is the legislature's wording; COHO adds
+  // only the "Names money" tag (the bill's own summary names a housing fund, Prop 123, the General
+  // Fund, a transfer or an appropriation).
+  var BILL_ORDER = ['Introduced', 'Passed', 'Became Law', 'Lost', 'Vetoed'];
+  function longDay(iso) {
+    var d = new Date(String(iso) + 'T12:00:00Z');
+    return isNaN(d) ? String(iso || '') : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  }
+  function billItem(b) {
+    var la = b.last_action || {};
+    return '<li><p><a href="' + esc(safe(b.url)) + '"><strong>' + esc(b.id) + '</strong></a> ' + esc(b.short_title || '') +
+      (b.money ? ' <span class="scope-tag">Names money</span>' : '') + '</p>' +
+      (b.summary_first_sentence ? '<p>' + esc(b.summary_first_sentence) + '</p>' : '') +
+      '<p class="note">' + esc(b.status || '') + (la.date ? ' · ' + esc(longDay(la.date)) + ': ' + esc(la.action || '') : '') +
+      (b.prime_sponsors && b.prime_sponsors.length ? ' · Sponsors: ' + esc(b.prime_sponsors.join(', ')) : '') +
+      (safe(b.fiscal_note_url) ? ' · <a href="' + esc(safe(b.fiscal_note_url)) + '">Fiscal note (PDF)</a>' : '') + '</p>' +
+      (b.added_by_coho ? '<p class="note">Not tagged Housing by the legislature; COHO follows it: ' + esc(b.added_by_coho) + '</p>' : '') + '</li>';
+  }
+  function billSession(sess) {
+    var bills = sess.bills || [];
+    var money = bills.filter(function (b) { return b.money; });
+    var statuses = BILL_ORDER.filter(function (k) { return bills.some(function (b) { return b.status === k; }); })
+      .concat(bills.map(function (b) { return b.status; }).filter(function (k, i, a) { return k && BILL_ORDER.indexOf(k) < 0 && a.indexOf(k) === i; }));
+    var tally = statuses.map(function (k) { return bills.filter(function (b) { return b.status === k; }).length + ' ' + k.toLowerCase(); }).join(', ');
+    return '<p>' + esc(String(bills.length)) + ' housing bills: ' + esc(tally) + '. ' + esc(String(money.length)) + ' name money in their own summary.</p>' +
+      (money.length ? '<h3>Bills that name money</h3><p class="note">The bill’s own summary names a state housing fund or Proposition 123, a transfer to or from the General Fund, or a sum in millions.</p><ul class="pw-list">' + money.map(billItem).join('') + '</ul>' : '') +
+      statuses.map(function (k) {
+        var items = bills.filter(function (b) { return b.status === k && !b.money; });
+        return items.length ? '<h3>' + esc(k) + ' (' + items.length + ')</h3><ul class="pw-list">' + items.map(billItem).join('') + '</ul>' : '';
+      }).join('') +
+      '<p class="note">Read from <a href="' + esc(safe(sess.search_url)) + '">the legislature’s bill search, subject Housing</a> on ' + esc(longDay(sess.read)) + '.</p>';
+  }
+  function capitolSection(B) {
+    var sessions = (B && B.sessions) || [];
+    var open = sessions.filter(function (x) { return x.listed && x.bills && x.bills.length; });
+    var waiting = sessions.filter(function (x) { return !x.listed; });
+    var head = waiting.map(function (x) {
+      return '<p class="callout">' + esc(x.session) + ': the legislature has not listed its bills yet (checked ' + esc(longDay(x.read)) + '). They show here, read from the bill pages, once it does.</p>';
+    }).join('');
+    return '<section id="capitol-bills"><h2>Colorado housing bills</h2>' + head +
+      open.map(function (x, i) {
+        return T.fold(esc(x.session), esc(x.bills.length + ' housing bills, each with its status, latest action and fiscal note, in the legislature’s own words.'), billSession(x), { id: 'bills-' + x.session.slice(0, 4), level: 3, open: i === 0 && !waiting.length });
+      }).join('') + '</section>';
+  }
+
+  // ---------- Proposition 123 money (paul 4 Dec 2026) ----------
+  // data/policy/prop123-money-ledger.json: revenue from Legislative Council forecasts, money moved out
+  // only by an enacted bill's final fiscal note, proposals kept apart and never added in, and the awards
+  // COHO has read (scripts/policy/build_prop123_money_ledger.py). Millions of dollars.
+  function m1(x) { return x == null ? '—' : '$' + Number(x).toFixed(1) + 'M'; }
+  function srcLink(src) { return src && safe(src.url) ? '<a href="' + esc(safe(src.url)) + '">' + esc(src.title) + '</a>' : ''; }
+  // The Prop 123 awards COHO has read, summed by state fiscal year from the award files themselves (never stored,
+  // so it cannot go stale; Codex on HA #3188). OEDIT's programs (with CHFA) come from the award ledger with the
+  // fiscal year the list prints; DOLA's from its awards, by announcement date. An award that prints only the
+  // amount requested is "picked", and one whose printed program also names another source (SB22-159, HOME, HDG,
+  // CDBG, Housing Trust Fund) publishes no Prop 123 share, so neither is added to "awarded".
+  var OTHER_SOURCE = /SB\s?22-?159|\bHOME\b|\bHDG\b|Housing Development Grant|\bCDBG\b|Housing Trust Fund|\bHTF\b/;
+  function fyOfDate(iso) {
+    var y = +String(iso).slice(0, 4), m = +String(iso).slice(5, 7);
+    if (!y || !m) return null;
+    var end = m >= 7 ? y + 1 : y;
+    return 'FY ' + (end - 1) + '-' + String(end % 100).padStart(2, '0');
+  }
+  function prop123Awards(oedit, dola) {
+    var by = {};
+    var add = function (fy, kind, amt) { if (!fy) return; by[fy] = by[fy] || { awarded: 0, picked: 0, mixed: 0 }; by[fy][kind] += amt; };
+    ((oedit && oedit.awards) || []).forEach(function (r) {
+      if (!/Prop 123/.test(r.program || '') || !r.fiscal_year) return;
+      var fy = 'FY 20' + r.fiscal_year.slice(2);
+      if (r.amount_awarded) add(fy, 'awarded', r.amount_awarded);
+      else if (r.amount_requested) add(fy, 'picked', r.amount_requested);
+    });
+    ((dola && dola.awards) || []).forEach(function (r) {
+      if (!/Prop 123/.test(r.program || '') || !r.amount || !r.announced) return;
+      var fy = fyOfDate(r.announced);
+      if (OTHER_SOURCE.test(r.program_as_printed || '')) add(fy, 'mixed', r.amount);
+      else add(fy, r.amount_basis === 'awarded' ? 'awarded' : 'picked', r.amount);
+    });
+    return by;
+  }
+  function moneyLedger(L, oedit, dola) {
+    if (!L || !L.revenue) return '';
+    var outBy = {}, awBy = {}, reqBy = {};
+    (L.moved_out || []).forEach(function (o) { outBy[o.fy] = (outBy[o.fy] || 0) + o.amount; });
+    var A = prop123Awards(oedit, dola);
+    Object.keys(A).forEach(function (fy) { awBy[fy] = A[fy].awarded / 1e6; reqBy[fy] = A[fy].picked / 1e6; });
+    var max = Math.max.apply(null, L.revenue.map(function (r) { return r.amount; }));
+    var bar = function (v, cls) { return v ? '<span class="ledger-bar ' + cls + '" style="width:' + Math.max(2, Math.round(100 * v / max)) + '%"></span>' : ''; };
+    var rows = L.revenue.map(function (r) {
+      var basis = r.basis === 'actual' ? '' : '<br><span class="note">' + esc(r.basis) + '</span>';
+      return '<tr><th scope="row">' + esc(r.fy.replace('FY 20', 'FY ')) + basis + '</th>' +
+        '<td class="num">' + esc(m1(r.amount)) + bar(r.amount, 'is-in') + '</td>' +
+        '<td class="num">' + esc(outBy[r.fy] ? m1(outBy[r.fy]) : '—') + bar(outBy[r.fy], 'is-out') + '</td></tr>';
+    }).join('');
+    var awYears = Object.keys(awBy).concat(Object.keys(reqBy)).filter(function (k, i, a) { return /^FY /.test(k) && a.indexOf(k) === i; }).sort();
+    var awRows = awYears.map(function (fy) {
+      return '<tr><th scope="row">' + esc(fy.replace('FY 20', 'FY ')) + '</th><td class="num">' + esc(awBy[fy] ? m1(awBy[fy]) : '—') + '</td><td class="num">' + esc(reqBy[fy] ? m1(reqBy[fy]) : '—') + '</td></tr>';
+    }).join('');
+    var quoteLi = function (o, extra) {
+      return '<li><p><strong>' + esc(o.vehicle || o.by || o.id) + '</strong>' + (extra ? ': ' + esc(extra) : '') + '</p><p>“' + esc(o.quote) + '”</p>' +
+        (o.quote2 ? '<p>“' + esc(o.quote2) + '”</p>' : '') + (o.outcome ? '<p class="note">' + esc(o.outcome) + '</p>' : '') +
+        '<p class="note">' + srcLink(o.source) + (safe(o.bill_url) ? ' · <a href="' + esc(safe(o.bill_url)) + '">Bill page</a>' : '') + '</p>' +
+        (o.plan_quote ? '<p>“' + esc(o.plan_quote) + '”</p><p class="note">' + srcLink(o.plan_source) + '</p>' : '') + '</li>';
+    };
+    var body =
+      '<p>Proposition 123 sets aside part of state income tax for housing: 40 percent goes to the Department of Local Affairs (DOLA), mostly for homeownership and homelessness, and 60 percent to the Office of Economic Development and International Trade (OEDIT) for loans, equity and land banking.</p>' +
+      '<details class="counted"><summary>What the source says</summary><p>“' + esc(L.meta.split.text) + '”</p><p class="note">' + srcLink(L.meta.split.source) + '</p></details>' +
+      '<div class="table-scroll" role="region" aria-label="Proposition 123 money in and moved out" tabindex="0"><table class="snap-table ledger-table" data-nosort><caption>Came in and moved out, millions of dollars, by state fiscal year (July to June)</caption>' +
+      '<thead><tr><th scope="col">Year</th><th scope="col" class="num">Came in</th><th scope="col" class="num">Moved out by law</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="source-line"><span>Source</span> ' + (L.revenue || []).map(function (r) { return srcLink(r.source); }).concat((L.moved_out || []).map(function (o) { return srcLink(o.source); })).join('; ') + '</p>' +
+      '<p class="note">Came in: the Legislative Council forecast line for income tax set aside under Proposition 123, from each year’s latest forecast; “preliminary” and “estimate” years will change. Moved out: by an enacted law only.</p>' +
+      (awRows ? '<div class="table-scroll" role="region" aria-label="Proposition 123 awards COHO has read" tabindex="0"><table class="snap-table ledger-table" data-nosort><caption>Awards COHO has read, millions of dollars</caption>' +
+        '<thead><tr><th scope="col">Year</th><th scope="col" class="num">Awarded</th><th scope="col" class="num">Picked (amount asked)</th></tr></thead><tbody>' + awRows + '</tbody></table></div>' +
+        '<p class="source-line"><span>Source</span> OEDIT award lists as read by COHO (built ' + esc(longDay(String((oedit && oedit.meta && oedit.meta.generated_at) || '').slice(0, 10))) + ') and DOLA Division of Housing awards as read by COHO (captured ' + esc(longDay((dola && dola.meta && dola.meta.captured) || '')) + '); each award links its own document on <a href="#/money">Where the money goes</a>.</p>' +
+      '<p class="note">Not all spending: DOLA homelessness and local planning awards are not in COHO’s files yet. “Picked” is projects selected where the list prints only the amount asked for, so it is not added in. An award that also names another source, such as SB22-159, publishes no Proposition 123 share and is left out. Each award is on <a href="#/money">Where the money goes</a>.</p>' : '') +
+      '<h3>Money moved out of Proposition 123 by law</h3><ul class="pw-list">' + (L.moved_out || []).map(function (o) { return quoteLi(o, m1(o.amount) + ' to the ' + o.to + ', ' + longDay(o.date)); }).join('') + '</ul>' +
+      '<h3>Money moved between the two funds</h3><ul class="pw-list">' + (L.shifted || []).map(function (o) { return quoteLi({ vehicle: o.vehicle, quote: o.fiscal_years.map(function (y) { return y.fy + ': ' + y.quote; }).join(' '), quote2: o.quote_net, source: o.source, bill_url: o.bill_url, plan_quote: o.plan_quote, plan_source: o.plan_source }, o.what); }).join('') + '</ul>' +
+      '<h3>Proposed but not enacted</h3><p class="note">Listed so they are not mistaken for cuts that happened. None is counted above.</p><ul class="pw-list">' + (L.proposed_not_enacted || []).map(function (o) { return quoteLi(o, m1(o.amount) + ' proposed ' + longDay(o.date)); }).join('') + '</ul>' +
+      ((L.watch_2027 || []).length ? '<h3>On the table for 2027</h3><ul class="pw-list">' + L.watch_2027.map(function (o) { return quoteLi({ vehicle: o.status === 'requested' ? 'Requested' : o.status, quote: o.quote, source: o.source }, o.what); }).join('') + '</ul>' : '') +
+      '<p class="note">Checked ' + esc(longDay(L.meta.last_verified)) + '. Next review by ' + esc(longDay(L.meta.review_by)) + '.</p>';
+    var last = L.revenue.filter(function (r) { return r.basis !== 'estimate'; }).slice(-1)[0];
+    var take = 'Voters set aside ' + m1(last.amount) + ' in ' + last.fy + '. Lawmakers moved ' + m1(outBy[last.fy] || 0) + ' of it to the General Fund. Every figure is quoted from its source.';
+    return T.fold('Proposition 123 money: in, moved out, awarded', esc(take), body, { id: 'prop123-money' });
+  }
+
   function legislation() {
     var s = UI.load(LAW);
     if (!s.data) return wait('Legislation', s);
@@ -383,10 +511,13 @@
     }).join('');
     return T.head({
       kind: 'data', crumbs: T.trail('policy', 'Legislation'), title: 'Legislation',
-      answer: 'The federal and Colorado tax credit laws and rules COHO tracks: ' + count('enacted') + ' enacted, ' + count('proposed') + ' proposed, and what each one does to deals.',
+      answer: 'Colorado housing bills at the Capitol, where Proposition 123 money went, and the federal and Colorado tax credit laws COHO tracks: ' + count('enacted') + ' enacted, ' + count('proposed') + ' proposed.',
       meta: '<span class="scope-tag">Checked ' + esc(m.last_verified) + '</span> Next review by ' + esc(m.review_by) + '. Status links go to official federal or Colorado sources.',
       facts: byStatus.map(function (r) { return { value: num(r[1]), label: r[0], source: 'Official legislative sources', href: LIVE + 'housing-legislation-2026.html' }; })
     }) +
+      capitolSection(s.data.bills) +
+      moneyLedger(s.data.ledger, s.data.awardsOedit, s.data.awardsDola) +
+      '<h2>Tax credit laws COHO tracks</h2>' +
       lawTimeline(e) +
       cards +
       roadSections() +
@@ -422,5 +553,5 @@
   Shell.views['housing-posts'] = posts;
   Shell.views.legislation = legislation;
   Shell.views.guides = hub;
-  global.LabPolicy = { news: news, posts: posts, legislation: legislation, hub: hub, NEWS: NEWS, POSTS: POSTS, LAW: LAW };
+  global.LabPolicy = { news: news, posts: posts, legislation: legislation, capitolSection: capitolSection, moneyLedger: moneyLedger, prop123Awards: prop123Awards, hub: hub, NEWS: NEWS, POSTS: POSTS, LAW: LAW };
 })(window);

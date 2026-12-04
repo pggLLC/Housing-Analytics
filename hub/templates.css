@@ -2012,6 +2012,15 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 .fs-help { margin: 0.25rem 0 0.75rem; padding-left: 1.2rem; }
 .fs-help li { margin: 0.3rem 0; }
 
+/* Proposition 123 money ledger on Legislation (paul 4 Dec 2026): a thin bar under each amount, scaled
+   to the largest year's revenue. In is blue, moved out is rust; the figure itself is always the text. */
+.ledger-table td .ledger-bar { display: block; height: 6px; margin-top: 4px; margin-left: auto; border-radius: 3px; }
+.ledger-table td .ledger-bar.is-in { background: var(--c-blue); }
+.ledger-table td .ledger-bar.is-out { background: var(--rust); }
+.ledger-table { font-size: 15px; }
+.ledger-table th, .ledger-table td { padding-left: .35rem; padding-right: .35rem; }
+.ledger-table td .note, .ledger-table th .note { font-size: 13px; font-weight: 400; }
+
 /* Picture kit (visual redesign, 4 Dec 2026). Flow: numbered stations on a rail, a row on wide screens and a column
    on phones, so a sequence reads as a picture. Dots: a drawn count. Choices: big icon forks. Colours from palette.css. */
 .kit-flow { margin: 1rem 0 1.25rem; padding: 1rem 1.1rem .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
