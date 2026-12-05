@@ -22,6 +22,7 @@
   function pct(v) { return (Math.round(v * 10) / 10).toFixed(1) + '%'; }
   function yrs(v) { return (Math.round(v * 10) / 10).toFixed(1); }
   function day(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? (+m[3]) + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m[2] - 1] + ' ' + m[1] : iso; }
+  var INCOME = 'https://www2.census.gov/programs-surveys/decennial/tables/time-series/historical-income-states/state1.csv';
   function link(text, href) { return '<a href="' + esc(href) + '">' + esc(text) + '</a>'; }
   function src(html) { return '<p class="metric-source">' + html + '</p>'; }
   function sec(id, title, body) { return '<section id="' + id + '" tabindex="-1" class="th-sec"><h2>' + esc(title) + '</h2>' + body + '</section>'; }
@@ -32,7 +33,6 @@
   function first(s) { return s.points[0]; }
   function last(s) { return s.points[s.points.length - 1]; }
   function pts(s) { return s.points.map(function (p) { return [p.year, p.value]; }); }
-  function tenureWord(t) { return t === 'renter' ? 'Renters' : t === 'owner' ? 'Owners' : 'All households'; }
 
   // Where a line's points came from, linked: Census tables, FRED series pages, or the ACS file.
   function sourceOf(ss) {
@@ -40,10 +40,14 @@
     ss.forEach(function (s) {
       s.points.forEach(function (p) {
         var u = p.source_url || '';
-        var key = /census\.gov/.test(u) ? 'census' : /fred\.stlouisfed/.test(u) ? u : /census-acs/.test(u) || p.vintage ? 'acs' : null;
+        // Income and ACS points come from other Census files than the census of housing tables, so each keeps its own
+        // citation (Codex on HA #3222: the income chart pointed at the housing tables).
+        var key = /historical-income-states/.test(u) ? 'income' : /census-acs|programs-surveys\/acs/.test(u) || p.vintage ? 'acs' :
+          /census\.gov/.test(u) ? 'census' : /fred\.stlouisfed/.test(u) ? u : null;
         if (!key || seen[key]) return;
         seen[key] = 1;
-        if (key === 'census') out.push(link('Census Bureau historical census of housing tables', COH));
+        if (key === 'income') out.push(link('Census Bureau historical income tables, median household income by state', INCOME));
+        else if (key === 'census') out.push(link('Census Bureau historical census of housing tables', COH));
         else if (key === 'acs') out.push('Census Bureau ' + esc(p.vintage || 'ACS 5-year'));
         else out.push(link('FRED, ' + u.split('/').pop(), u));
       });
@@ -193,7 +197,7 @@
 
   var hub = Shell.views.places;
   Shell.views.places = function (params, parts) {
-    return parts && parts[1] === 'then-and-now' ? view(params) : hub(params, parts);
+    return parts && parts[1] === 'then-and-now' ? view() : hub(params, parts);
   };
   global.LabCoHistory = { view: view, FILES: FILES, ROUTE: ROUTE, BUILDERS: BUILDERS };
 })(window);
