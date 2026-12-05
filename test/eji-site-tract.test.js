@@ -38,6 +38,9 @@ ok(eji.features.every(f => {
   return p.risk_category === (e == null ? 'unknown' : e >= 0.75 ? 'high' : e >= 0.5 ? 'moderate' : 'low');
 }), 'risk_category is the stated cut of the overall EJI percentile');
 
+ok(eji.features.every(f => ['air', 'toxic_sites', 'transport', 'water'].every(k => k in f.properties)),
+  'every record carries the four site-relevant parts (air, toxic sites, transport, water)');
+
 // 2. The controller: the containing tract, from the real files.
 const win = { console: { log() {}, warn() {}, info() {} }, setTimeout, clearTimeout, Promise };
 win.window = win; win.self = win;
@@ -78,8 +81,10 @@ C._ejiReady().then(() => {
     const m = C._getEjiMetrics(lat, lon), g = own(lat, lon);
     const rec = eji.features.find(f => f.properties.geoid === g).properties;
     ok(m.tractGeoid === g, name + ': the site\'s own tract (' + g + ')');
-    ok(m.envBurden === rec.env_burden && m.riskCategory === rec.risk_category,
-      name + ': that tract\'s EJI record (environmental burden ' + rec.env_burden + ', ' + rec.risk_category + ')');
+    const parts = [rec.air, rec.toxic_sites, rec.transport, rec.water].filter(v => v != null);
+    const mean = parts.reduce((a, b) => a + b, 0) / parts.length;
+    ok(m.riskCategory === rec.risk_category && Math.abs(m.siteBurden - mean) < 1e-9,
+      name + ': that tract\'s record (site burden ' + mean.toFixed(3) + ' from ' + parts.length + ' parts, ' + rec.risk_category + ')');
   });
   const out = C._getEjiMetrics(41.5, -100.0);
   ok(out.tractGeoid === '' && out.envBurden == null && /not inside a Colorado census tract/.test(out.unavailableReason),
@@ -89,6 +94,8 @@ C._ejiReady().then(() => {
   ok(!/minDist > 5/.test(src), 'the 5-mile nearest-point lookup is gone');
   ok(/_ejiReady\(\)/.test(src.slice(src.indexOf('Promise.all([_siteTransitMetrics'))), 'the analysis waits for the EJI files before scoring');
   const r = fs.readFileSync(path.join(root, 'js/market-analysis/market-report-renderers.js'), 'utf8');
-  ok(!/_metricRow\('Cleanup Concern'/.test(r) && /_metricRow\('High EJI tract'/.test(r), 'the report says "High EJI tract", not "Cleanup Concern"');
+  ok(!/_metricRow\('Cleanup Concern'/.test(r) && !/_metricRow\('High EJI tract'/.test(r), 'the report has no overall-EJI penalty row');
+  ok(/cleanupFlag:\s+false,/.test(src), 'a high overall EJI rank no longer takes 10 points off');
+  ok(/_envBurdenToScore\(ejiMetrics\.siteBurden\)/.test(src), 'the environmental score uses the site parts, not the whole burden module');
   console.log('eji-site-tract: ' + passed + ' passed');
 }).catch(e => { console.error(e); process.exit(1); });

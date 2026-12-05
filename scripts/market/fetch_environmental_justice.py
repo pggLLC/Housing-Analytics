@@ -91,7 +91,8 @@ def fetch_eji():
         params = urllib.parse.urlencode({
             "where": "STATEFP='08'",
             "outFields": "GEOID,STATEFP,COUNTYFP,TRACTCE,"
-                         "RPL_EJI,RPL_EBM,RPL_SVM,RPL_HVM",
+                         "RPL_EJI,RPL_EBM,RPL_SVM,RPL_HVM,"
+                         "RPL_EBM_DOM1,RPL_EBM_DOM2,RPL_EBM_DOM4,RPL_EBM_DOM5",
             "returnGeometry": "false",
             "f": "json",
             "resultRecordCount": "2000",
@@ -153,6 +154,15 @@ def normalize_features(raw_features):
         svm = p.get("RPL_SVM")
         hvm = p.get("RPL_HVM")
 
+        # Site-relevant parts of the environmental burden module (EJI 2024 documentation): domain 1 air
+        # pollution, 2 potentially hazardous and toxic sites, 4 transportation infrastructure (highways, rail,
+        # airports), 5 water pollution. Domain 3 (built environment: parks, walkability, pre-1980 homes) is left
+        # out: the access score already counts those (paul, 5 Dec 2026, "site-relevant parts, ratings first").
+        def _rank(v):
+            return round(v, 3) if v is not None and v >= 0 else None
+        doms = {k: _rank(p.get(f)) for k, f in (("air", "RPL_EBM_DOM1"), ("toxic_sites", "RPL_EBM_DOM2"),
+                                                ("transport", "RPL_EBM_DOM4"), ("water", "RPL_EBM_DOM5"))}
+
         # Convert -999 sentinel values to None
         if eji is not None and eji < 0:
             eji = None
@@ -185,6 +195,7 @@ def normalize_features(raw_features):
                 "social_vuln": round(svm, 3) if svm is not None else None,
                 "health_vuln": round(hvm, 3) if hvm is not None else None,
                 "risk_category": classify_risk(eji),
+                **doms,
                 "source": "CDC EJI 2024",
             },
         })
@@ -220,6 +231,7 @@ def main():
             "tract_vintage": "2020 census tracts",
             "acs_years": "2018-2022 American Community Survey (social vulnerability indicators)",
             "documentation": "https://www.atsdr.cdc.gov/place-health/media/pdfs/2024/10/EJI_2024_Technical_Documentation.pdf",
+            "site_parts": "air = RPL_EBM_DOM1 (air pollution), toxic_sites = RPL_EBM_DOM2 (potentially hazardous and toxic sites), transport = RPL_EBM_DOM4 (highways, railways, airports), water = RPL_EBM_DOM5 (impaired surface water); national percentile ranks",
             "risk_category_rule": "Site's own cut of RPL_EJI (national percentile rank): 0.75 and up high, 0.50 to 0.75 moderate, below 0.50 low",
             "state": "Colorado",
             "state_fips": "08",

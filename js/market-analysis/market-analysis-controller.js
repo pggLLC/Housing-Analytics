@@ -475,9 +475,12 @@
    *             ejiPercentile: number|null, riskCategory: string, tractGeoid: string,
    *             unavailableReason: string|null }}
    */
+  function _num(v) { return typeof v === 'number' && isFinite(v) && v >= 0 ? v : null; }
+
   function _getEjiMetrics(lat, lon) {
     var out = { envBurden: null, socialVuln: null, healthVuln: null,
-                ejiPercentile: null, riskCategory: 'unknown', tractGeoid: '', unavailableReason: null };
+                ejiPercentile: null, riskCategory: 'unknown', tractGeoid: '', unavailableReason: null,
+                parts: null, siteBurden: null };
     if (!_ejiByGeoid || !_ejiShapes) {
       out.unavailableReason = 'the EJI file or the tract shapes did not load';
       return out;
@@ -492,7 +495,14 @@
     out.healthVuln = p.health_vuln != null ? p.health_vuln : null;
     out.ejiPercentile = p.eji_percentile != null ? p.eji_percentile : null;
     out.riskCategory = p.risk_category || 'unknown';
-    if (out.envBurden == null) out.unavailableReason = 'CDC publishes no environmental burden rank for tract ' + geoid;
+    // The site score uses only the site-relevant parts of CDC's environmental burden module (paul, 5 Dec 2026,
+    // "site-relevant parts, ratings first"): air pollution, hazardous and toxic sites, highways/rail/airports,
+    // and water. Social and health vulnerability measure need, which the demand score already rewards, and the
+    // built-environment part (parks, walkability, older homes) is counted by the access score.
+    out.parts = { air: _num(p.air), toxicSites: _num(p.toxic_sites), transport: _num(p.transport), water: _num(p.water) };
+    var have = [out.parts.air, out.parts.toxicSites, out.parts.transport, out.parts.water].filter(function (v) { return v != null; });
+    out.siteBurden = have.length ? have.reduce(function (a, b) { return a + b; }, 0) / have.length : null;
+    if (out.siteBurden == null) out.unavailableReason = 'CDC publishes no environmental ranks for tract ' + geoid;
     return out;
   }
 
@@ -506,10 +516,10 @@
   }
 
   /**
-   * Convert CDC EJI environmental burden percentile (0-1) to a soil/environmental
-   * score (0-100) for the feasibility assessment.
-   * Higher EJI burden = LOWER site suitability score.
-   * @param {number|null} envBurden - EJI environmental burden percentile (0-1)
+   * Convert the site's environmental burden (the average of CDC EJI 2024's air, hazardous and toxic sites,
+   * transportation and water ranks, 0-1) to the environmental score (0-100) for the feasibility assessment.
+   * Higher burden = LOWER site suitability score.
+   * @param {number|null} envBurden - average of the four site-relevant EJI ranks (0-1)
    * @returns {number} Score 0-100 (100 = cleanest/best, 0 = worst burden)
    */
   function _envBurdenToScore(envBurden) {
@@ -987,8 +997,10 @@
           fmrRatio:         _computeFmrRatio(lat, lon, acs),
           nearbySubsidized: lihtc ? lihtc.length : 0,
           floodRisk:        floodRisk,
-          soilScore:        _envBurdenToScore(ejiMetrics.envBurden),
-          cleanupFlag:      ejiMetrics.riskCategory === 'high',
+          soilScore:        _envBurdenToScore(ejiMetrics.siteBurden),
+          // No penalty for a high overall EJI rank any more: half of that index is social and health
+          // vulnerability, so it mostly marked down Qualified Census Tracts (103 of the 158 high tracts).
+          cleanupFlag:      false,
           amenities:        amenityInputs,
           walkabilityCtx:   walkabilityCtx,
           walkabilityUnavailableReason: walkabilityUnavailableReason,
