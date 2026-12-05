@@ -182,12 +182,12 @@
       '<li>DOLA: projects “may be eligible to apply for Proposition 123 funds if their project is located in a jurisdiction with an approved commitment.”</li>' +
       '<li>DOLA: “Counties cannot make a filing for municipalities within their jurisdiction.”</li>' +
       '<li>DOLA: “Programs from the Office of Homeless Initiatives are exempt from filing a commitment through Proposition 123.”</li>' +
-      '<li>CHFA’s plan, p. 23: “If an application is outside of a Proposition 123 eligible jurisdiction and does not meet DOH gap funding eligibility described below, or if there are insufficient Proposition 123 gap funds, DOH will provide a loan with 2.5 percent interest and a 40-year amortization schedule.” Reading this as a loan open to towns outside Prop 123 is our interpretation.</li>' +
+      '<li>CHFA’s plan, p. 23: “If an application is outside of a Proposition 123 eligible jurisdiction and does not meet DOH gap funding eligibility described below, or if there are insufficient Proposition 123 gap funds, DOH will provide a loan with 2.5 percent interest and a 40-year amortization schedule.” Reading this as DOH’s fallback loan for projects outside Prop 123 towns is our interpretation.</li>' +
       '<li>DOLA’s Housing Development Grant lists “Non-Profit Developers,” “Housing Authorities” and “Local Governments” as grantees, with no Prop 123 condition.</li>' +
       '<li>DOLA’s deadlines page: late filings are due 1 November 2027 (two years) or 1 November 2028 (one year), and both end 31 December 2029.</li></ul>';
     return '<section id="ah-cost" class="ah-sec ah-cost"><h2>What a town gives up</h2>' +
       '<p><strong>Projects inside the town can’t get Prop 123 money.</strong> A county’s filing doesn’t cover its towns. DOLA’s homelessness programs are the one exception.</p>' +
-      '<ul class="mi-list"><li>A tax credit rental can still get a state gap loan at 2.5% over 40 years (our reading of CHFA’s plan).</li>' +
+      '<ul class="mi-list"><li>A tax credit rental can still get DOH gap money. If it misses DOH’s usual gap criteria, the fallback is a loan at 2.5% amortized over 40 years (our reading of CHFA’s plan). Projects that meet those criteria get DOH’s regular gap terms instead.</li>' +
       '<li>DOLA’s Housing Development Grant has no Prop 123 condition.</li>' +
       '<li>The choice can change: a town can still file by 1 November 2027 or 1 November 2028.</li>' +
       '<li>SB24-174 needs assessment duties apply either way.</li></ul>' +
@@ -324,7 +324,7 @@
       meta: 'Rental and for-sale, for a town without a Prop 123 commitment. The order comes from what state law and agency rules require and reward. It is not a prediction of any town’s chances.',
       facts: [
         { value: '7 pts', label: 'CHFA points for a housing authority as sole or majority general partner, in any town', source: 'CHFA QAP 5.B.4.b', href: S.qap.u },
-        { value: '2.5%', label: 'State gap loan rate, over 40 years, for tax credit rentals outside a Prop 123 town (our reading)', source: 'CHFA QAP p. 23', href: S.qap.u },
+        { value: '2.5%', label: 'DOH fallback gap loan, 40-year amortization, for a tax credit rental outside a Prop 123 town that misses DOH’s usual gap criteria (our reading)', source: 'CHFA QAP p. 23', href: S.qap.u },
         { value: '1 Nov 2027', label: 'Next date a town can file a Prop 123 commitment, for 2028 and 2029', source: 'DOLA deadlines, read 5 Dec 2026', href: S.deadlines.u }
       ]
     } : {
