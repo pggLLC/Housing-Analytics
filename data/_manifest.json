@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-05T15:45:38.868Z",
+    "generated_at": "2026-12-05T15:59:33.285Z",
     "root": "data/",
     "file_count": 2024,
-    "total_size_bytes": 250147854,
+    "total_size_bytes": 250147877,
     "kinds": {
       "json": 1975,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-05T15:30:00.208Z",
+      "mtime": "2026-12-05T15:59:28.379Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -1290,8 +1290,8 @@
     {
       "path": "co-county-demographics.json",
       "kind": "json",
-      "size_bytes": 49065,
-      "mtime": "2026-12-05T15:45:33.966Z",
+      "size_bytes": 49088,
+      "mtime": "2026-12-05T15:58:42.605Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -1311,7 +1311,7 @@
       "path": "co-county-economic-indicators.json",
       "kind": "json",
       "size_bytes": 15294,
-      "mtime": "2026-11-28T15:51:14.959Z",
+      "mtime": "2026-12-05T15:58:42.605Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -37374,7 +37374,7 @@
       "path": "manifest.json",
       "kind": "json",
       "size_bytes": 257172,
-      "mtime": "2026-12-05T15:45:36.301Z",
+      "mtime": "2026-12-05T15:58:42.606Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39603,7 +39603,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16274,
-      "mtime": "2026-12-05T15:30:02.555Z",
+      "mtime": "2026-12-05T15:59:30.793Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39627,7 +39627,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-05T15:30:02.028Z",
+      "mtime": "2026-12-05T15:59:30.209Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
