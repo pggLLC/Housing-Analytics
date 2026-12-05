@@ -56,7 +56,8 @@
       rows.map(function (r) { return '<tr>' + r.map(function (v, i) { return i ? (gone(v) ? '<td class="num viz-na" title="' + esc(why.charAt(0).toUpperCase() + why.slice(1)) + '">' + NO_VALUE + '</td>' : '<td class="num">' + esc(o.fmt && o.fmt[i] && isNum(v) ? o.fmt[i](v) : show(v)) + '</td>') : '<th scope="row">' + esc(show(v)) + '</th>'; }).join('') + '</tr>'; }).join('') +
       '</tbody></table></div>' +
       (o.note ? '<p class="note">' + esc(o.note) + '</p>' : '') +
-      '<p class="viz-data-csv"><a class="button-link secondary" href="' + href + '" download="' + esc(file) + '.csv">Download CSV</a></p></details>';
+      // o.noCsv: the source's terms do not allow handing out its data as a file (IPUMS NHGIS), so the table shows without one.
+      (o.noCsv ? '' : '<p class="viz-data-csv"><a class="button-link secondary" href="' + href + '" download="' + esc(file) + '.csv">Download CSV</a></p>') + '</details>';
   }
 
   // Lines over time: one row per x value, one column per line. x is a Date, a year or a number.
@@ -147,7 +148,7 @@
     var t;
     try { t = tableFor(name, o); } catch (e) { t = null; }
     if (!t || !t.rows.length) return html;
-    var b = block(o.title, t.cols, t.rows, { note: o.tableNote, fmt: t.fmt, source: o.source, missing: o.missing });
+    var b = block(o.title, t.cols, t.rows, { note: o.tableNote, fmt: t.fmt, source: o.source, missing: o.missing, noCsv: o.noCsv });
     var at = html.lastIndexOf('</figure>');
     return at < 0 ? html : html.slice(0, at) + b + html.slice(at);
   }
