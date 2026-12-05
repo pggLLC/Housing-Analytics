@@ -296,7 +296,7 @@
       '.geo-suggest small{display:block;opacity:.75;font-size:13px}.geo-suggest .geo-credit{padding:.3rem .75rem;font-size:12px;opacity:.75}.geo-suggest .geo-credit a{color:inherit}';
     // The location tag: small, grey, never cut off (it wraps as a whole), the sentence below it when tapped.
     var TAG_CSS = '.geo-precision{display:inline;font-size:13px;line-height:1.35}' +
-      '.geo-precision-tag{display:inline-block;margin:0 0 0 .35rem;padding:.05rem .55rem;min-height:0;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer;vertical-align:baseline;' +
+      '.geo-precision-tag{display:inline-block;margin:0 0 0 .35rem;padding:.1rem .55rem;min-height:24px;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer;vertical-align:baseline;' +
       'border-radius:999px;border:1px solid var(--line-strong,var(--border-strong,var(--border,GrayText)));color:var(--muted,var(--ink,var(--text,CanvasText)));background:var(--paper,var(--bg2,transparent))}' +
       '.geo-precision-tag:focus-visible{outline:2px solid currentColor;outline-offset:2px}' +
       '.geo-precision-why{display:block;margin:.3rem 0 0;color:var(--ink,var(--text,CanvasText))}.geo-precision-why[hidden]{display:none}' +
