@@ -576,15 +576,15 @@
       "status": "rule-pending",
       "effective_date": null,
       "sunset_date": null,
-      "pricing_impact": "The Colorado Energy Office lists its Home Energy Rebates program as closed: single-family HEAR rebates took applications from November 13, 2025 to August 1, 2026, and no multifamily or manufactured-home phase is published. Do not budget a rebate.",
+      "pricing_impact": "Partly open: manufactured and mobile home efficiency rebates (HER) run to summer 2029 or until funds run out; single-family HEAR closed August 1, 2026; multifamily rebates are listed as coming soon. Do not budget a multifamily rebate yet.",
       "source_url": "https://www.energy.gov/cmei/scep/home-energy-rebates-program",
       "related_source_urls": [
         "https://energyoffice.colorado.gov/home-energy-rebates",
         "https://content.govdelivery.com/accounts/USDOESCEP/bulletins/3bf14ad"
       ],
-      "source_note": "Colorado Energy Office home energy rebates page, as copied by the repo's funding watch on 2026-11-03 (issue #2552; the page answers a direct fetch from here with 403): \"Program Status: Closed\" and \"Rebates through the HEAR Program for single-family homes are no longer available. CEO accepted applications for rebates through this program from November 13, 2025 - August 1, 2026.\" The earlier line \"Rebates for small multifamily buildings will be available in 2026.\" is gone from the page.",
-      "last_verified": "2026-11-03",
-      "review_by": "2026-12-01"
+      "source_note": "The Colorado Energy Office Home Energy Rebates page (\"Last Updated: December 2026\"), read in a browser on 2026-12-05 (it answers a plain fetch from here with 403), says: \"HER Program for Manufactured/Mobile Homes ... Program Status: Open\" and \"Rebates for manufactured/mobile homes through the HER Program are now available through the summer of 2029 or until funds are spent, whichever occurs first. Current Funding Total: $5.2M\"; \"Rebates through the HEAR Program for single-family homes are no longer available. CEO accepted applications for rebates through this program from November 13, 2025 - August 1, 2026. Program Status: Closed\"; and both multifamily programs (HER for buildings 50,000 square feet or larger covered by Building Performance Colorado, and HEAR for smaller buildings) show \"Program Status: Coming Soon\".",
+      "last_verified": "2026-12-05",
+      "review_by": "2027-02-05"
     },
     {
       "id": "ggrf-solar-for-all-colorado-watch",
