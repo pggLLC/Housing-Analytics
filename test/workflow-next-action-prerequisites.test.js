@@ -41,7 +41,8 @@ run('deal calculator after the HNA, market and scenario skipped: guidance plus a
   assert.ok(!/wf-next-action--skipped/.test(r.cls), 'no amber warning: ' + r.text);
   assert.match(r.cls, /wf-next-action--current/);
   assert.match(r.text, /Model your capital stack/);
-  assert.match(r.text, /Optional context not yet run: Market Analysis, Scenario Builder/);
+  // Five steps since 4 Dec 2026: the Scenario Builder is part of step 2, so only the market study is skipped context.
+  assert.match(r.text, /Optional context not yet run: Market study\./);
   assert.match(r.html, /href="deal-market-analysis\.html"/, 'the first skipped analysis is one click away');
   assert.match(r.text, /Results here do not depend on it/);
 });
@@ -103,7 +104,7 @@ run('Select Jurisdiction gives one next step: the banner agrees with the page bu
   const link = (r.html.match(/<a [^>]*>([\s\S]*?)<\/a>/) || [])[1] || '';
   assert.ok(!/Opportunity Finder/.test(normalize(link)), 'the banner sends the reader to the optional finder: ' + r.text);
   const named = normalize(link).replace(/^(Go on to|Continue to)\s+/, '').replace(/\s*\u2192$/, '');
-  assert.ok(named && btn.includes(named), `banner says "${normalize(link)}", page button says "${btn}"`);
+  assert.ok(named && btn.toLowerCase().includes(named.toLowerCase()), `banner says "${normalize(link)}", page button says "${btn}"`);
 });
 
 run('the statewide Opportunity Finder never asks for a jurisdiction', () => {
@@ -126,7 +127,7 @@ run('and it carries the reader back to the page they asked for', () => {
 run('a jurisdiction in the URL counts as the prerequisite met', () => {
   const r = render('deal-calculator.html', [], { jurisdictionInUrl: true });
   assert.ok(!/wf-next-action--skipped/.test(r.cls), r.text);
-  assert.match(r.text, /Optional context not yet run: Housing Needs Assessment, Market Analysis, Scenario Builder/);
+  assert.match(r.text, /Optional context not yet run: Your town\u2019s housing needs, Market study\./);
 });
 
 run('nothing skipped: plain current-step guidance, no context line', () => {

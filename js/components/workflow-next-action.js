@@ -28,7 +28,8 @@
    * it. It used to keep a parallel copy, and the copy drifted — six keys with
    * Opportunity Finder first, against the rail's seven with Jurisdiction
    * first. Two producers of one sequence, so the same screen could show the
-   * rail reading "step 1 of 7" and this banner reading "Step 2 of 6".
+   * rail reading one step number and this banner reading another
+   * (before 4 Dec 2026, "step 1 of 7" against "Step 2 of 6").
    *
    * The comment that stood here described an EARLIER instance of the same
    * drift ("Step 2 of 5" against "step 3 of 6") and its fix was to re-type the
@@ -46,13 +47,11 @@
    * on every guided-path page workflow-progress.js is loaded first.
    */
   var FALLBACK_STEPS = [
-    { key: 'jurisdiction',   label: 'Select Jurisdiction',      href: 'select-jurisdiction.html' },
-    { key: 'opportunity',    label: 'Opportunity Finder',       href: 'lihtc-opportunity-finder.html' },
-    { key: 'hsa',            label: 'Housing Needs Assessment', href: 'hna-what-housing-exists.html' },
-    { key: 'market',         label: 'Market Analysis',          href: 'deal-market-analysis.html' },
-    { key: 'scenario',       label: 'Scenario Builder',         href: 'hna-scenario-builder.html' },
-    { key: 'deal',           label: 'Deal Calculator',          href: 'deal-calculator.html' },
-    { key: 'recommendation', label: 'Recommendation',           href: 'recommendation.html' }
+    { key: 'jurisdiction',   label: 'Pick a place',                     href: 'select-jurisdiction.html' },
+    { key: 'hsa',            label: 'Your town\u2019s housing needs',     href: 'hna-what-housing-exists.html' },
+    { key: 'market',         label: 'Market study',                     href: 'deal-market-analysis.html' },
+    { key: 'deal',           label: 'Deal Calculator',                  href: 'deal-calculator.html' },
+    { key: 'recommendation', label: 'Recommendation',                   href: 'recommendation.html' }
   ];
 
   var _canon = null;
@@ -83,11 +82,9 @@
     return out;
   }
 
-  /* The rail's labels are short enough to fit a 7-node strip ("Deal",
+  /* The rail's labels are short enough to fit the rail's node strip ("Deal",
    * "Scenarios"). Prose needs the full name. Keys absent here use the rail's. */
   var STEP_LABEL_OVERRIDES = {
-    hsa:      'Housing Needs Assessment',
-    scenario: 'Scenario Builder',
     deal:     'Deal Calculator'
   };
 
@@ -118,7 +115,11 @@
     'hna-what-to-do.html':                'hsa',
     // The rail sends step 4 to Market Analysis in the new format (written from market-analysis.html by
     // scripts/build-market-analysis-hub.mjs). The old page stays up at its address and is the same step.
-    'market-analysis.html':               'market'
+    'market-analysis.html':               'market',
+    // Five steps since 4 Dec 2026: the Opportunity Finder chooses a place, so it is part of step 1; the Scenario
+    // Builder refines the need, so it is part of step 2. Both keep their addresses.
+    'lihtc-opportunity-finder.html':      'jurisdiction',
+    'hna-scenario-builder.html':          'hsa'
   };
   var STEP_ACTIONS = {
     opportunity:  'Find a jurisdiction with strong LIHTC opportunity to focus your analysis.',
@@ -249,9 +250,8 @@
     // action to gate on (it's a browse view). Treat it as auto-complete so
     // downstream pages don't render a misleading "Earlier Step Incomplete →
     // Go to Opportunity Finder" banner just because the user landed via a
-    // direct URL. The OF page itself still shows "Step 1 of 6 / Find a
-    // jurisdiction…" because the page's own current-step short-circuit
-    // ignores the completed list for the current step.
+    // direct URL. (Since the five steps of 4 Dec 2026 the finder is part of
+    // step 1 and has no key in the route, so this no longer counts anywhere.)
     if (completed.indexOf('opportunity') === -1) completed.push('opportunity');
     var CANON = canon();
     var STEP_KEYS = CANON.keys;
@@ -261,10 +261,12 @@
     var currentDone = completed.indexOf(currentStep) !== -1;
     // Counted over TRACKED steps only. `completed` carries an auto-added
     // 'opportunity', so comparing its raw length against the tracked total
-    // declared the workflow finished one real step early.
+    // declared the workflow finished one real step early. Only keys the route
+    // has count: since the five steps (4 Dec 2026) a saved 'scenario' is part of
+    // step 2 and no step of its own, and counting it ended the path one step early.
     var completedCount = 0;
     for (var cc = 0; cc < completed.length; cc++) {
-      if (!UNTRACKED_STEPS[completed[cc]]) completedCount++;
+      if (!UNTRACKED_STEPS[completed[cc]] && STEP_KEYS.indexOf(completed[cc]) !== -1) completedCount++;
     }
     var nextIncomplete = null;
     // Only the jurisdiction is a prerequisite: every page keys its data off
@@ -348,7 +350,10 @@
       var here = STEP_URLS[currentStep];
       // The needs assessment waits for a pick (#2536) and also offers State of
       // Colorado, so name that choice rather than a statewide view it no longer shows.
-      if (currentStep === 'hsa') {
+      // The Scenario Builder is part of the same step since the five steps
+      // (4 Dec 2026) but keeps the general prompt.
+      var onScenarioPage = /^hna-scenario-builder\.html$/.test((global.location.pathname.split('/').pop() || '').toLowerCase());
+      if (currentStep === 'hsa' && !onScenarioPage) {
         heading = 'Pick a place to see its numbers';
         body    = 'Choose a county, a town, or State of Colorado and this page fills in. '
                 + 'You\'ll come straight back here.';

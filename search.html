@@ -118,6 +118,12 @@ if (!document.getElementById('glossary-script')) { const gs = document.createEle
 document.dispatchEvent(new CustomEvent('nav:rendered'));</script>
 <script src="hub/lab-config.js"></script>
 <script src="hub/page-chrome.js"></script>
+<script src="hub/step-bar.js"></script>
+<script>(function () { var S = window.LabStep, W = window.WorkflowState, G = /^08\d{3}(\d{2})?$/, a = ''; if (!S || !S.working || !S.setWorking) return;
+  try { a = new URLSearchParams(location.search).get('geoid') || ''; } catch (e) { /* no address */ }
+  if (G.test(a)) { var w = S.working(); if (!w || w.geoid !== a) S.setWorking(a, ''); return; }
+  if (S.working() || !W || !W.getJurisdiction) return;
+  try { var j = W.getJurisdiction() || {}, g = String(j.geoid || ''); if (/^08\d{3}(\d{2})?$/.test(g)) S.setWorking(g, String(j.name || j.displayName || '')); } catch (e) { /* no saved place */ } })();</script>
 <script src="hub/nav.js"></script>
 <!-- /member-chrome:scripts -->
 </body>

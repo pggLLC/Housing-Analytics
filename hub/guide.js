@@ -488,7 +488,7 @@
         : g.here ? (gStamp ? gStamp + ' ' : '') + '<a class="guide-own" href="' + esc(g.live) + '?classic=1">Open this guide as its own page</a>.'
         : 'From the full <a href="' + esc(g.live) + '">' + esc(g.title) + '</a> guide.' + (gStamp ? ' ' + gStamp : ''),
       facts: conf.flow ? null : conf.facts
-    }) + (conf.flow ? conf.flow() : '') + (conf.download ? T.printBar({ word: 'coho-' + slug }) : '') +
+    }) + (conf.flow ? conf.flow() : '') + T.printBar({ pdf: 'Guide', word: conf.download ? 'coho-' + slug : null }) +
       // The live page's own header lines: its disclaimer, kind and dated byline.
       // One- to three-word kickers ("Guide", "Platform") repeat the page kind the lab already shows, so only
       // the longer lines are drawn; the record keeps them all.

@@ -136,8 +136,8 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       var product = WP && WP.getProduct();
       if (product !== 'for-sale' && product !== 'mixed') return;
       document.getElementById('forSaleRouteProgress').hidden = false;
-      // In a rental and for-sale project this page sits beside step 4's rental page.
-      WP.render('forSaleRouteProgress', 4, { companion: product === 'mixed' });
+      // In a rental and for-sale project this page sits beside step 3's rental page.
+      WP.render('forSaleRouteProgress', 3, { companion: product === 'mixed' });
     });
   </script>
   <main id="main-content" class="ms-shell">
@@ -275,6 +275,12 @@ if (!document.getElementById('glossary-script')) { const gs = document.createEle
 document.dispatchEvent(new CustomEvent('nav:rendered'));</script>
 <script src="hub/lab-config.js"></script>
 <script src="hub/page-chrome.js"></script>
+<script src="hub/step-bar.js"></script>
+<script>(function () { var S = window.LabStep, W = window.WorkflowState, G = /^08\d{3}(\d{2})?$/, a = ''; if (!S || !S.working || !S.setWorking) return;
+  try { a = new URLSearchParams(location.search).get('geoid') || ''; } catch (e) { /* no address */ }
+  if (G.test(a)) { var w = S.working(); if (!w || w.geoid !== a) S.setWorking(a, ''); return; }
+  if (S.working() || !W || !W.getJurisdiction) return;
+  try { var j = W.getJurisdiction() || {}, g = String(j.geoid || ''); if (/^08\d{3}(\d{2})?$/.test(g)) S.setWorking(g, String(j.name || j.displayName || '')); } catch (e) { /* no saved place */ } })();</script>
 <script src="hub/nav.js"></script>
 <script>/* On a member page, the header's Members link is the current one. */
 document.querySelectorAll('.site-nav a[data-hub="members"]').forEach(function (a) { a.setAttribute('aria-current', 'page'); });</script>

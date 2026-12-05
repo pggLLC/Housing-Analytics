@@ -37,7 +37,7 @@ main h2.fold-title, main .fold-title { font-family: inherit; letter-spacing: 0; 
   .lc-cap { font-size: 12px; }
 }
 
-/* Seven steps from a town to a deal: numbered stops on one line. */
+/* The steps from a town to a deal (five since 4 Dec 2026): numbered stops on one line. */
 .step-path ol { gap: 0; }
 .step-path li { position: relative; }
 .step-path li::before { content: ""; position: absolute; top: calc(.5rem + 13px); left: 0; right: 0; height: 2px; background: var(--grey-line); }

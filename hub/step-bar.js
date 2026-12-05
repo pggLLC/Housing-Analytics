@@ -1,4 +1,4 @@
-// The seven-step bar from a town to a deal, the working place it names, and the slim line that rides at the top once
+// The five-step bar from a town to a deal, the working place it names, and the slim line that rides at the top once
 // the bar scrolls away. Moved out of site/hna.js (15 Nov 2026) so every step page draws the same bar: the hub views
 // call LabStep.path, and the full Market Analysis (the public site's deal-market-analysis.html, built by its
 // scripts/build-market-analysis-hub.mjs) calls LabStep.mount. Loads after shell.js and before hna.js.
@@ -15,28 +15,34 @@
     return to || h;
   };
 
-  // The live site's seven steps from a town to a deal recommendation (js/components/workflow-progress.js keeps the
-  // same order and names). Only "you are here" is marked: the lab records no progress, because visiting a page is
+  // The steps from a town to a deal recommendation (js/components/workflow-progress.js kept the live site's seven;
+  // the lab has five since 4 Dec 2026). Only "you are here" is marked: the lab records no progress, because visiting a page is
   // not evidence that a step is done. Every step is a page that draws this same bar (paul, 15 Nov: the bar was
-  // missing on Scenarios and drawn differently on Market Analysis); qa/journey-steps.js walks all seven.
+  // missing on Scenarios and drawn differently on Market Analysis); qa/journey-steps.js walks them all.
+  // Five steps since 4 Dec 2026 (paul picked "5 steps" in the nav review): only place, need, market, deal and
+  // recommendation follow one from another. The Opportunity Finder chooses a place, so it is part of step 1; growth
+  // scenarios refine the need, so they are part of step 2. A step's fifth entry lists the routes that count as it.
   var PATH = [
-    ['Jurisdiction', 'Pick a town or county', '#/places'], ['Opportunity Finder', 'Places that fit 4% or 9% deals', '#/finder'],
-    ['Needs Assessment', 'Need by income level', 'here'], ['Market Analysis', 'Demand and rents for a site', null, 'deal-market-analysis.html'],
-    ['Scenarios', 'Change the forecast', '#/places/scenario'], ['Deal Calculator', 'Sources, uses and the gap', '#/deal-calculator'],
+    ['Pick a place', 'A town or county, or find one with the Opportunity Finder', '#/places', null, ['#/finder']],
+    ['Your town’s housing needs', 'Need by income level, and growth scenarios', 'here', null, ['#/places/scenario']],
+    ['Market study', 'The full rental market study for a site', null, 'deal-market-analysis.html'],
+    ['Deal Calculator', 'Sources, uses and the gap', '#/deal-calculator'],
     ['Recommendation', 'What the data says, and how sure', '#/recommendation']];
   // The product a developer chose on the live site (js/components/workflow-progress.js getProduct: the open
-  // project's choice, else this browser's). For-sale homes walk the same seven slots, but four of them are rental
+  // project's choice, else this browser's). For-sale homes walk the same slots, but two of them are rental
   // tools, so they open the ownership tools instead; a project with rental and for-sale homes keeps the rental steps
   // and lists the ownership tools under the bar. The step a page is stays as it is. (Codex P2 on HA #2878: the full
   // Market Analysis's old rail did this, and the shared bar had dropped it.) Keyed by step, counted from 0.
   var PRODUCT_KEY = 'coho:guided-product';
   var PRODUCTS = ['lihtc-rental', 'middle-income-rental', 'for-sale', 'mixed'];
+  // Five steps (4 Dec 2026): the market and deal steps swap to the ownership tools; who can afford to buy is in the
+  // needs assessment's What to do chapter, and land value is listed under the bar.
   var OWN = {
-    1: ['Ownership Need', 'Who can afford to buy here', 'hna-what-to-do.html#affordable-ownership-need-section'],
-    3: ['For-Sale Market Study', 'Buyer demand, capture and resale', 'for-sale-market-study.html'],
-    4: ['Land Value', 'What the land is worth', 'land-value.html'],
-    5: ['For-Sale Feasibility', 'The subsidy gap per home', 'deal-calculator.html?mode=ownership']
+    2: ['For-Sale Market Study', 'Buyer demand, capture and resale', 'for-sale-market-study.html'],
+    // The for-sale deal calculator is its own lab page (paul, 4 Dec 2026, rent-or-own paths): a fourth entry is a lab route.
+    3: ['For-sale deal calculator', 'The subsidy gap per home', 'deal-calculator.html?mode=ownership', '#/sale-deal']
   };
+  var OWN_ALSO = [['Ownership Need', 'hna-what-to-do.html#affordable-ownership-need-section'], ['Land Value', 'land-value.html']];
   function product() {
     try {
       var WS = global.WorkflowState, p = WS && typeof WS.get === 'function' ? WS.get('product') : null;
@@ -161,14 +167,20 @@
     var free = !!(global.LabShell && global.LabShell.memberOnly && global.LabShell.memberOnly());
     var hereAt = -1, hereName = '';
     var items = PATH.map(function (s, i) {
-      if (free && !s[2] && s[3] === 'deal-market-analysis.html') s = [s[0], 'Free market check: renters, rents, capture', '#/market'];
-      var ownFree = free && prod === 'for-sale' && (i === 1 || i === 3) ? [OWN[i][0], i === 1 ? 'Free: what each income can pay' : 'Free: buyers, prices and resale', '#/for-sale'] : null;
+      // Named for the tool it opens (nav review, 4 Dec 2026), under the menu's names (one menu, 4 Dec 2026): the free
+      // Rental market check, or the members' Market study. On the public site the bar never says "live site": it is one.
+      if (free && !s[2] && s[3] === 'deal-market-analysis.html') s = ['Rental market check', 'Renters, rents, capture. Full study: members', '#/market'];
+      var also = s[4] || [];
+      var ownFree = free && prod === 'for-sale' && i === 2 ? [OWN[i][0], 'Free: buyers, prices and resale', '#/for-sale'] : null;
       // The step this page is: matched on the step's own route (or, for a live-site step, its file) before the
       // Needs Assessment step is pointed elsewhere, so a page is never two steps at once. The free For-sale page is
       // the for-sale study's step (4), not Ownership Need's, which also links to it.
-      var isAt = !!at && (s[2] === at || (!s[2] && s[3] === at) || (i === 3 && !!ownFree && ownFree[2] === at));
+      // The for-sale deal calculator (#/sale-deal) is step 4 on the for-sale path, under its own name.
+      var ownAt = !!at && !!OWN[i] && OWN[i][3] === at;
+      var isAt = !!at && (s[2] === at || (!s[2] && s[3] === at) || also.indexOf(at) > -1 || (i === 2 && !!ownFree && ownFree[2] === at) || ownAt);
+      if (ownAt) s = [OWN[i][0], OWN[i][1], at];
       // For-sale homes: the ownership tool, on the live site (or its free page), unless this page is that step.
-      if (prod === 'for-sale' && OWN[i] && !isAt) s = ownFree || [OWN[i][0], OWN[i][1], null, OWN[i][2]];
+      if (prod === 'for-sale' && OWN[i] && !isAt) s = ownFree || (OWN[i][3] ? [OWN[i][0], OWN[i][1], OWN[i][3]] : [OWN[i][0], OWN[i][1], null, OWN[i][2]]);
       else if (ownFree && isAt) s = ownFree;
       if (away && s[2] === 'here') s = [s[0], s[1], w ? '#/place/' + g : '#/places'];
       if (isAt) s = [s[0], s[1], 'here'];
@@ -176,27 +188,29 @@
       s = placedStep(s, w);
       var here = s[2] === 'here', live = !s[2];
       if (here) { hereAt = i; hereName = s[0]; }
-      var label = '<span class="sp-n" aria-hidden="true">' + (i + 1) + '</span><span class="sp-title">' + esc(s[0]) + (live ? ' <span class="live-tag">live site ↗</span>' : '') + '</span>' +
+      var label = '<span class="sp-n" aria-hidden="true">' + (i + 1) + '</span><span class="sp-title">' + esc(s[0]) + (live && !global.LAB_PORT ? ' <span class="live-tag">live site ↗</span>' : '') + '</span>' +
         '<span class="sp-text">' + esc(s[1]) + '</span>' + (here ? '<span class="sp-here">You are here</span>' : '');
       return '<li class="' + (here ? 'sp-current' : '') + '"' + (here ? ' aria-current="step"' : '') + '>' +
         (here ? '<span class="sp-box">' + label + '</span>' : '<a class="sp-box" href="' + esc(live ? LIVE() + withPlace(s[3], g) : go(s[2])) + '">' + label + '</a>') + '</li>';
     });
     // Rental and for-sale homes: the ownership tools, listed under the bar.
+    // For-sale homes alone: who can buy and the land value, which have no step of their own since the bar has five.
+    var ownAlso = OWN_ALSO.map(function (x) { return '<a href="' + esc(LIVE() + withPlace(x[1], g)) + '">' + esc(x[0]) + '</a>'; });
     var also = prod === 'mixed' ? '<p class="sp-also">For the for-sale homes, also: ' + Object.keys(OWN).map(function (i) {
-      return '<a href="' + esc(LIVE() + withPlace(OWN[i][2], g)) + '">' + esc(OWN[i][0]) + '</a> (step ' + (+i + 1) + ')';
-    }).join(' · ') + '</p>' : '';
+      return '<a href="' + esc(OWN[i][3] ? go(placed(OWN[i][3], w)) : LIVE() + withPlace(OWN[i][2], g)) + '">' + esc(OWN[i][0]) + '</a> (step ' + (+i + 1) + ')';
+    }).concat(ownAlso).join(' · ') + '</p>' : prod === 'for-sale' ? '<p class="sp-also">Also for homes for sale: ' + ownAlso.join(' · ') + '</p>' : '';
     // One line says where you are: the step, and the place, with a way to change or clear it. The same line rides
     // at the top of the screen once the bar scrolls away (bindStepBar).
-    var step = hereAt > -1 ? '<span class="sp-of">Step ' + (hereAt + 1) + ' of ' + PATH.length + ': <strong>' + esc(hereName || PATH[hereAt][0]) + '</strong></span>' : '';
+    var step = hereAt > -1 ? '<span class="sp-of">Step ' + (hereAt + 1) + ' of ' + PATH.length + ' · <strong>' + esc(hereName || PATH[hereAt][0]) + '</strong></span>' : '';
     var place = '<span class="sp-place">' + (w ? 'Working on: <strong>' + esc(w.label) + '</strong> <a href="' + esc(go('#/places')) + '">Change</a>' + (geoid ? '' : ' <button type="button" class="sp-clear" data-sp-clear="1">Clear</button>')
       : '<span class="sp-none">No place picked yet.</span> <a class="sp-need" data-sp-need="1" href="' + esc(go('#/places')) + '">' + NEED + '</a>') + '</span>';
     var where = step + place;
-    return '<nav class="step-path" aria-label="From a town to a deal, seven steps"><p class="sp-where">' + where +
-      '<button type="button" class="sp-all" data-sp-all="1" aria-expanded="false">All 7 steps</button></p><ol>' + items.join('') + '</ol>' + also + '</nav>' +
+    return '<nav class="step-path" aria-label="From a town to a deal, ' + PATH.length + ' steps"><p class="sp-where">' + where +
+      '<button type="button" class="sp-all" data-sp-all="1" aria-expanded="false">All ' + PATH.length + ' steps</button></p><ol>' + items.join('') + '</ol>' + also + '</nav>' +
       '<div class="sp-sticky" data-sp-sticky="1" hidden><p class="sp-where">' + where + '<a class="sp-up" href="#" data-sp-up="1">Steps</a>' +
       '<button type="button" class="sp-toggle" data-sp-fold="1" aria-expanded="' + (spFolded() ? 'false' : 'true') + '">' + (spFolded() ? 'Show steps' : 'Hide') + '</button></p></div>';
   }
-  // Once per page load: Clear, All 7 steps, and the slim bar that shows while the step bar is scrolled out of view.
+  // Once per page load: Clear, All steps, and the slim bar that shows while the step bar is scrolled out of view.
   // On a phone the slim line and the tab row can be folded away (paul, 12 Nov); the choice holds for the visit.
   function spFolded() { return !!(global.document && global.document.documentElement.classList.contains('sp-folded')); }
   function bindStepBar() {
@@ -219,7 +233,7 @@
         check(); return;
       }
       if (t.hasAttribute('data-sp-clear')) { clearWorking(); if (global.LabShell && global.LabShell.render) global.LabShell.render(); else if (mount.el) mount(mount.el, mount.at); headerPlace(); }
-      else if (t.hasAttribute('data-sp-all')) { var nav = t.closest('.step-path'), on = !nav.classList.contains('sp-open'); nav.classList.toggle('sp-open', on); t.setAttribute('aria-expanded', on ? 'true' : 'false'); t.textContent = on ? 'Fewer steps' : 'All 7 steps'; }
+      else if (t.hasAttribute('data-sp-all')) { var nav = t.closest('.step-path'), on = !nav.classList.contains('sp-open'); nav.classList.toggle('sp-open', on); t.setAttribute('aria-expanded', on ? 'true' : 'false'); t.textContent = on ? 'Fewer steps' : 'All ' + PATH.length + ' steps'; }
       else { ev.preventDefault(); var bar = document.querySelector('.step-path'); if (bar) bar.scrollIntoView({ block: 'start' }); }
     });
     // On scroll (one check a frame): the slim bar shows once the step bar's bottom has passed the top of the screen.

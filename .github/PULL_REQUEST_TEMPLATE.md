@@ -22,6 +22,7 @@ One line each. "Not visitor-facing" is a fine answer for code or data only. Accu
 - [ ] **Answer first:** does each changed page open with its answer (or one instruction), then one next step, with detail folded?
 - [ ] **Inputs explained:** does every box say what it is, its unit and why its starting value, with an example result before anything is typed?
 - [ ] **Checks:** `npm run test:quality-gate` passes (banned words, menu jargon, one home per tool, one step list).
+- [ ] **Open every fold:** open every fold and collapsed section of each changed page and read it; `npm run test:step-count` passes (any "N steps", "Step X of N" or "Step N" matches the step rail).
 - Rural places: does anything here put the Front Range ahead of rural towns?
 
 ## Persona pass and skeptic read (if visitors see the change; see AGENTS.md)

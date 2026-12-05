@@ -1,5 +1,5 @@
 /*
- * The seven-step bar on deal-calculator.html: the same bar, in the same place, as on every other step (hub/step-bar.js
+ * The step bar on deal-calculator.html: the same bar, in the same place, as on every other step (hub/step-bar.js
  * draws it; js/components/ma-step-bar.js does the same on Market Analysis). This file says which step this page is
  * and which place it is on.
  *

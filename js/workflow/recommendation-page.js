@@ -132,9 +132,9 @@
      and links to it. */
   function renderPath(contract) {
     if (!contract.geography) return '';
-    // No step numbers: the contract records five of the rail's seven steps
-    // (the Opportunity Finder saves nothing), so counting tiles would number
-    // them differently from the rail above the page.
+    // No step numbers: the contract's tiles do not match the rail's five
+    // steps one for one (the rail joins some of them), so counting tiles would
+    // number them differently from the rail above the page.
     var tiles = contract.project.map(function (step) {
       var first = step.fields && step.fields[0];
       var body = step.status === 'not_run'

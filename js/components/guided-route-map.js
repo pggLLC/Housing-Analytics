@@ -26,14 +26,15 @@
     opportunity:    'Where in Colorado does a tax-credit project score well?',
     hsa:            'Who lives here, and which households are short of housing?',
     market:         'Can a site here fill its units?',
-    // Step 5 projects population (births, deaths, people moving in); it has
-    // no rent or unit-mix inputs, which belong to the Deal Calculator.
+    // The Scenario Builder (part of step 2 since the five steps, 4 Dec 2026)
+    // projects population (births, deaths, people moving in); it has no rent
+    // or unit-mix inputs, which belong to the Deal Calculator.
     scenario:       'How could births, deaths and people moving in change the homes needed?',
     deal:           'Does the project pencil, and how big is the gap?',
     recommendation: 'What does it all add up to?'
   };
-  // Step 2 is the one stop the path does not require (select-jurisdiction.html
-  // says so in its step-2 note).
+  // The Opportunity Finder was the one stop the path did not require; since the
+  // five steps (4 Dec 2026) it is part of step 1 and no stop of its own.
   var OPTIONAL = { opportunity: true };
 
   function esc(v) {

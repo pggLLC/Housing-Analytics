@@ -1,5 +1,5 @@
 // Home and Housing help, rebuilt (gaps doc, paul 30 Oct "build home and help").
-//   #/            Home: find a place, member access (paul 5 Nov: sell it, no free-tools list), the seven steps from a town to a deal, and where
+//   #/            Home: find a place, member access (paul 5 Nov: sell it, no free-tools list), the five steps from a town to a deal, and where
 //                 else to start. Statewide figures are the AMI gap file's own totals.
 //   #/assistance  Housing help: renting, buying and keeping a home. Buyer programs and homebuyer classes come
 //                 from the public site's watchlist (data/policy/homeownership-programs.json). The renter
@@ -495,14 +495,14 @@
     }).join('') + '</ul></nav>';
   }
 
-  // The live homepage's seven steps, each with what it does and the lab page that does it.
+  // The five steps from a town to a deal (paul picked "5 steps", nav review 4 Dec 2026), each with what it does and the
+  // lab page that does it. The Opportunity Finder chooses a place and the scenario builder refines the need, so each
+  // is a second link on its step's card ([label, route] at s[5]).
   var STEPS = [
-    ['Select your jurisdiction', 'Set the place for the analysis. It decides the income limits, HUD Fair Market Rents, QCT and DDA areas, Census figures and CHFA history used everywhere else.', '#/places', 'Pick a place'],
-    ['Opportunity Finder', 'Optional, for deciding where to look. Compare Colorado places on housing need, recent CHFA investment, QCT and DDA basis boost, size and local capacity, read for a 4% bond or a 9% competitive deal.', '#/finder', 'Browse places statewide'],
-    ['Housing needs assessment', 'Who needs housing: incomes, cost burden, renters and owners, the gap between what exists and what is needed, 10-year demand, and a recommended income mix.', '#/place/0828745', 'Open Fruita’s assessment'],
+    ['Pick a place', 'Set the place for the analysis. It decides the income limits, HUD Fair Market Rents, QCT and DDA areas, Census figures and CHFA history used everywhere else. No place in mind yet? The Opportunity Finder compares Colorado places on need, recent CHFA investment, basis boost, size and local capacity, for a 4% bond or a 9% competitive deal.', '#/places', 'Pick a place', null, ['Find one with the Opportunity Finder', '#/finder']],
+    ['Your town’s housing needs', 'Who needs housing: incomes, cost burden, renters and owners, the gap between what exists and what is needed, 10-year demand, and a recommended income mix. Growth scenarios compare 20-year forecasts under baseline, low and high growth; in Colorado, tax credit homes stay affordable for at least 30 years, 40 for 9% deals, so lenders and CHFA look for demand that lasts.', '#/place/0828745', 'Open Fruita’s assessment', ['CHFA 2027–28 QAP', 'https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US'], ['Change the forecast', '#/places/scenario']],
     ['Rental market check', 'Renters and the homes priced for them, rents against the tax credit limit, tax credit supply and a capture rate, with a market area you can draw. CHFA requires a market study with every application. The full Market Analysis, which scores a site, is a member tool.', '#/market', 'Run a market check'],
-    ['Scenario builder', 'Compare 20-year population and housing forecasts under baseline, low and high growth. In Colorado, tax credit homes stay affordable for at least 30 years, 40 for 9% deals, so lenders and CHFA look for demand that lasts.', '#/places/scenario', 'Change the forecast', ['CHFA 2027–28 QAP', 'https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US']],
-    ['Deal calculator', 'Size the capital stack: credit equity, the permanent loan from net operating income, and the gap soft funding must fill. Compare 9% and 4% side by side, or size an ownership subsidy.', '#/deal-calculator', 'Open the Deal Calculator'],
+    ['Deal Calculator', 'Size the capital stack: credit equity, the permanent loan from net operating income, and the gap soft funding must fill. Compare 9% and 4% side by side, or size an ownership subsidy.', '#/deal-calculator', 'Open the Deal Calculator'],
     ['Recommendation', 'The earlier steps on one page: what the public data says the place needs, what you recorded, and what the data cannot answer. Prints for a council or a board.', '#/recommendation', 'See the recommendation']
   ];
   // A dated public source after a card's figures: [link text with its date, url].
@@ -511,7 +511,7 @@
     return '<section class="home-steps" aria-labelledby="h-steps"><h2 id="h-steps">From public data to a housing decision</h2>' +
       '<p>Tax credit rental, deed-restricted or shared-equity ownership, or keeping homes that are already affordable: the questions come in the same order. Where, who needs what, does the market support it, does the deal pencil, and what do you recommend. Pick a place once and the tools open on it. Visiting a step does not mark it done.</p>' +
       '<ol class="hs-list">' + STEPS.map(function (s, i) {
-        return '<li><span class="hs-n" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><div><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p><p class="hs-go"><a href="' + esc(s[2]) + '">' + esc(s[3]) + ' →</a></p>' +
+        return '<li><span class="hs-n" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><div><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p><p class="hs-go"><a href="' + esc(s[2]) + '">' + esc(s[3]) + ' →</a>' + (s[5] ? ' · <a class="hs-also" href="' + esc(s[5][1]) + '">' + esc(s[5][0]) + '</a>' : '') + '</p>' +
           // The source goes after the step's own link, which stays the card's first link (the step it opens).
           (s[4] ? '<p class="hs-src"><small>Source: <a href="' + esc(s[4][1]) + '" rel="noopener">' + esc(s[4][0]) + '</a></small></p>' : '') + '</div></li>';
       }).join('') + '</ol></section>';
@@ -696,32 +696,31 @@
   // list for the four areas ... the four areas and the two sub areas in them"). It replaced a list of every page,
   // which repeated the menus. Each part names its most-used pages; the menus and each area's own page list the rest.
   var AREAS = {
-    places: 'Start with a town or county: how many homes it needs, for whom, and how Colorado compares.',
-    deal: 'For developers, funders and housing teams: test a deal, find a site, follow the money and learn how deals work.',
-    policy: 'Housing news, deadlines and laws as they change, and dated briefs and papers on Colorado housing.',
-    data: 'Every source is linked and dated. See how each figure is worked out, how fresh each source is, and open the data yourself.'
+    help: 'For anyone looking for a home: help to rent, buy or keep one, and where to search.',
+    places: 'For towns, counties and housing authorities: how many homes a place needs, for whom, and what it can do.',
+    deal: 'For developers, lenders and investors: five steps from a town to a tested deal, rent or own, and who got funded.',
+    policy: 'Housing news, deadlines and laws as they change, dated research, and where every figure comes from.'
   };
+  // The parts of each area as the menu groups them (one menu, 4 Dec 2026), each with its most-used pages.
   var PARTS = {
-    'Look up a place': ['Any town, county or CDP: its needs assessment, the need at each income level, a free printable report, and scenarios that change the forecast.',
-      ['#/places', '#/place/0828745', '#/report', '#/places/ranking', '#/places/scenario']],
-    'The state picture': ['Colorado as a whole: county markets, the economy, housing and construction costs, and what towns have adopted.',
-      ['#/places/deep-dive', '#/places/economy', '#/places/county-costs', '#/places/incentives']],
-    'Tools': ['Test whether a tax credit deal pencils, check a market, study homes for sale, and see what the data says a place needs.',
-      ['#/deal-calculator', '#/market', '#/for-sale', '#/recommendation']],
-    'Find a site or a property': ['Places that fit 4% or 9% deals, affordable homes at risk of being lost, land value, and where workers commute.',
-      ['#/finder', '#/opportunity/preservation', '#/opportunity/land-value', '#/opportunity/commuting']],
-    'Where the money went': ['Who won tax credits and Prop 123 land awards, and where housing money from CHFA, OEDIT and others went.',
-      ['#/deals?round=2026-2', '#/opportunity/land-banking', '#/money']],
-    'Learn how deals work': ['How tax credits work, who does what, how a project gets built, and what investors pay for credits now.',
-      ['#/guide/lihtc-basics', '#/guide/deal-team', '#/pipeline', '#/equity-pricing']],
-    'Policy and news': ['Colorado housing news, deadlines and events, the laws COHO tracks, and elections.',
+    'Housing help': ['Rent help, eviction help and vouchers, help for first-time buyers, a free help line, and a search for income-restricted rentals.',
+      ['#/assistance', '#/guide/homebuyer-help', 'https://coloradohousingconnects.org/', 'https://www.coloradohousingsearch.com/']],
+    'Your place': ['Any town, county or community: its housing need at each income level, its Prop 123 plan, what it can do, and homes at risk.',
+      ['#/place/0828745', '#/places/plan', '#/places/attract-housing', '#/opportunity/preservation']],
+    'Across Colorado': ['How places compare, county markets and history, the economy, and what building costs.',
+      ['#/places/ranking', '#/places/deep-dive', '#/places/economy']],
+    'Rentals': ['Check a rental market for any place, run the full study for a site, and test whether the deal pencils.',
+      ['#/market', 'deal-market-analysis.html', '#/deal-calculator']],
+    'Homes for sale': ['Who can buy in a place, and what a for-sale project needs to close its gap.',
+      ['#/for-sale', '#/sale-deal']],
+    'Find a site': ['Places that fit 4% or 9% deals, what land is worth, and where workers commute.',
+      ['lihtc-opportunity-finder.html', '#/opportunity/land-value', '#/opportunity/commuting']],
+    'Results and how-to': ['What the data says a place needs, who got funded, what credits sell for, and how deals work.',
+      ['#/recommendation', '#/deals', '#/equity-pricing', '#/guide/lihtc-basics']],
+    'News and law': ['Colorado housing news, deadlines and events, the laws COHO tracks, and elections.',
       ['#/news', '#/calendar', '#/legislation', '#/elections']],
-    'Research': ['Every paper and brief, each dated, from how tax credit deals have changed to starting a housing authority.',
-      ['#/guides?at=research-all', '#/tax-credit-history', '#/middle-income', '#/guide/housing-authority']],
-    'How it works': ['How each figure is worked out, how fresh each source is, and plain definitions of the terms.',
-      ['#/guide/methods', '#/data/trust', '#/data/glossary']],
-    'The data': ['Every data file and source behind the site, with previews and a map.',
-      ['#/data/explorer', '#/data/map', '#/data/sources']]
+    'Research and data': ['Every paper and brief, each dated, how each figure is worked out, how fresh each source is, and the data files.',
+      ['#/guides?at=research-all', '#/guide/methods', '#/data/trust', '#/data/explorer', '#/data/map']]
   };
   function areas() {
     var N = global.LabNav;
@@ -738,9 +737,10 @@
             var part = PARTS[g.title] || ['', []];
             // A lab route stays a route here, like every other link on Home, so the port points it at its hub page.
             // The ranking says how many places it covers, counted (the public site's count check reads it).
-            var links = part[1].map(function (h) { return g.items.filter(function (it) { return it.lab === h; })[0]; }).filter(Boolean).map(function (it) {
+            var parts = []; g.items.forEach(function (it) { parts.push(it); (it.also || []).forEach(function (x) { parts.push(x); }); });
+            var links = part[1].map(function (h) { return parts.filter(function (it) { return (it.lab || it.path || it.out) === h; })[0]; }).filter(Boolean).map(function (it) {
               var text = it.lab === '#/places/ranking' && placeCount() ? 'Rank ' + allPlaces() : it.label;
-              return '<a href="' + esc(it.lab || N.href(it)) + '" title="' + esc(it.desc || '') + '">' + esc(text) + '</a>';
+              return '<a href="' + esc(it.lab || N.href(it)) + '" title="' + esc(it.desc || '') + '">' + esc(text) + (it.members ? ' <span class="access-tag">Members</span>' : '') + '</a>';
             });
             // The parts describe what is on each page ("4% or 9% deals" names a kind of deal, not a figure to source).
             return '<div class="hall-part"><h4>' + esc(g.title) + '</h4>' + (part[0] ? '<p data-no-source="definition">' + esc(part[0]) + '</p>' : '') +
@@ -958,6 +958,8 @@
   var SEARCH_WORDS = {
     '#/assistance': 'help paying rent rental assistance rent help eviction help emergency housing homeless shelter find affordable housing apply voucher section 8 first-time homebuyer down payment help buy a home',
     '#/guide/methods': 'how numbers are calculated methodology',
+    // Homes at risk is the preservation inventory's menu name (one menu, 4 Dec 2026); a search for its old name finds it.
+    '#/opportunity/preservation': 'preservation preservation inventory expiring affordability',
     '#/data/trust': 'where the data comes from how current data freshness',
     '#/guide/lihtc-basics': 'what is lihtc tax credit basics how tax credits work',
     '#/guide/housing-authority': 'start create a housing authority'
@@ -981,9 +983,10 @@
     // own place record must still be found by its name.
     function add(r) { var key = r.u + ' ' + (r.kind || ''); if (!r.u || seen[key] || SEARCH_HIDDEN.indexOf(r.u) > -1) return; seen[key] = true; r.a = SEARCH_WORDS[r.u] || ''; out.push(r); }
     add({ t: 'Housing help', u: '#/assistance', d: 'Help to rent, buy or keep a home in Colorado: rent help, eviction and legal help, vouchers and homebuyer programs.' });
-    ((global.LabNav && global.LabNav.MENUS) || []).forEach(function (m) {
-      m.groups.forEach(function (g) { g.items.forEach(function (it) { if (it.lab) add({ t: it.label, u: it.lab, d: it.desc || '', k: m.title + ' ' + g.title }); }); });
-    });
+    // Every menu entry and every page it folds in, so a page that left the menu is still found by its name.
+    var N = global.LabNav, titles = {};
+    ((N && N.MENUS) || []).forEach(function (m) { titles[m.id] = m.title; });
+    ((N && N.pages && N.pages()) || []).forEach(function (p) { var it = p.item; if (it.lab) add({ t: it.label, u: it.lab, d: it.desc || '', k: titles[p.menu] + ' ' + p.group }); });
     countyRecords().forEach(add);
     Shell.catalog().entries.filter(function (e) { return e.role === 'generated-place' && e.geoid; }).forEach(function (e) {
       add({ t: e.label, u: '#/place/' + e.geoid, d: '', kind: 'Place profile' });

@@ -105,7 +105,7 @@
   function scenario(params, free) {
     var s = UI.load({ ranking: 'data/hna/ranking-index.json', fe: 'data/hna/forecast-error.json' });
     var title = free ? 'Growth scenarios' : 'Scenario builder';
-    // Step 5 of the seven steps: the bar shows from the first draw, so nothing moves when the forecast loads. With
+    // Scenarios (step 5 of the old seven; since 4 Dec 2026 a part of step 2, Your town’s housing needs): the bar shows from the first draw, so nothing moves when the forecast loads. With
     // no place in the address the builder opens on the working place, as every other step does.
     var St = global.LabStep, asked = params.get('g'), work = St && St.working ? St.working() : null;
     var bar = St ? St.path(true, '#/places/scenario', asked && /^08\d{3}(\d{2})?$/.test(asked) ? asked : undefined) : '';
@@ -624,7 +624,7 @@
 
   // The economic dashboard's rebuild lives in economy.js (wave ticket 2A); this view stays as its fallback.
   // Projection scenarios are a member tool on the public site (paul, 25 Nov 2026, HNA option B).
-  // Scenarios is step 5 of the seven, so the member card keeps the seven-step bar above it, as the public site's short
+  // Scenarios sits under step 2 of the five, so the member card keeps the step bar above it, as the public site's short
   // Market Analysis page (step 4) does (paul, 2 Dec 2026: "missing the 7 item sub menu?").
   function scenarioGate(p) {
     // The public site draws the free three-case view (paul, 3 Dec 2026); scenario() draws its own step bar.

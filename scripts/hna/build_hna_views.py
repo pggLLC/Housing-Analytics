@@ -272,10 +272,11 @@ def handoff(out, view, all_views):
     else:
         # data-carry-place: workflow-next-action.js adds the selected place
         # (?fips=&geoType=&auto=1) when the reader follows it, so Market
-        # Analysis opens on the place this assessment was about.
+        # Analysis opens on the place this assessment was about. Named as the
+        # step bar names step 3 since the five steps (4 Dec 2026): Market study.
         cta = ('<a class="btn btn-primary" href="deal-market-analysis.html" data-carry-place>'
-               'Continue to Market Analysis \u2192</a>')
-        heading = 'Next &mdash; Market Analysis'
+               'Continue to Market study \u2192</a>')
+        heading = 'Next &mdash; Market study'
 
     others = ''.join(
         f'<a href="{v["slug"]}">{htmllib.escape(v["nav"])}</a>'

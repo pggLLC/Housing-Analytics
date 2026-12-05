@@ -538,7 +538,9 @@
   // The hub: one card per page in the menu, each with what it answers. No figure shows twice.
   var LIVE_HUB = Shell.views.guides;
   function hub() {
-    var m = global.LabNav.MENUS.filter(function (x) { return x.id === 'policy'; })[0];
+    // Learn's columns, each card an entry or a page it folds in (one menu, 4 Dec 2026), so no card is lost.
+    var lm = global.LabNav.MENUS.filter(function (x) { return x.id === 'policy'; })[0];
+    var m = { title: lm.title, question: lm.question, groups: lm.groups.map(function (g) { return { title: g.title, items: global.LabNav.pages().filter(function (p) { return p.menu === 'policy' && p.group === g.title; }).map(function (p) { return p.item; }) }; }) };
     var card = function (it) {
       var lab = !!it.lab;
       return '<a class="hub-card' + (lab ? '' : ' is-live') + '" href="' + esc(global.LabNav.href(it)) + '"><span class="hub-card-title">' + esc(it.label) + (lab ? '' : ' <span class="live-tag">live site ↗</span>') + '</span><span class="hub-card-desc">' + esc(it.desc) + '</span></a>';

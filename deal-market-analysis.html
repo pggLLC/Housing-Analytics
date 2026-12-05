@@ -24,7 +24,7 @@
   <script src="js/components/workflow-progress.js" defer></script>
   <script src="js/components/lihtc-tips.js" defer></script>
   <script src="js/components/data-vintage-badge.js" defer></script>
-  <script src="js/components/analytics.js" data-step="4" data-step-label="market_analysis"></script>
+  <script src="js/components/analytics.js" data-step="3" data-step-label="market_analysis"></script>
   <script defer src="js/components/page-context.js"></script>
   <script src="js/path-resolver.js"></script>
   <script src="js/fetch-helper.js"></script>
@@ -101,7 +101,7 @@
   <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark</button>
 </header>
 
-  <!-- The seven-step bar, as on every other step: js/components/ma-step-bar.js draws it (hub/step-bar.js). -->
+  <!-- The step bar, as on every other step: js/components/ma-step-bar.js draws it (hub/step-bar.js). -->
   <div id="maStepBar" class="ma-step-bar"></div>
 
   <div id="maPlaceRow" class="ma-place-row" role="region" aria-label="Place and saved projects" hidden></div>
@@ -1453,13 +1453,14 @@
     <section class="hna-continue-panel" id="maContinuePanel">
       <div class="hna-continue-panel__inner">
         <div class="hna-continue-panel__text">
-          <strong>Step 4 complete?</strong>
-          <span>Save your PMA score and site analysis to this project, then continue to Scenario Builder.</span>
+          <strong>Step 3 complete?</strong>
+          <span>Save your PMA score and site analysis to this project, then continue to the Deal Calculator.</span>
         </div>
         <div class="hna-continue-panel__actions">
           <button class="btn hna-save-btn" id="maSaveProjectBtn" type="button" disabled title="Score a site above to enable saving">Save PMA to Project</button>
-          <a class="btn btn-primary hna-continue-btn" href="hna-scenario-builder.html">
-            Continue to Scenarios →
+          <!-- Step 3's next step is step 4 since the five steps (4 Dec 2026); Scenarios is part of step 2. -->
+          <a class="btn btn-primary hna-continue-btn" href="deal-calculator.html">
+            Continue to Deal Calculator →
           </a>
         </div>
       </div>
@@ -2096,7 +2097,7 @@
     if (narrative) new MutationObserver(updateMaJurisdictionBanner).observe(narrative,
       { childList: true, characterData: true, subtree: true });
     // Fix #2: update progress bar step completion from WorkflowState
-    if (window.WorkflowProgress) WorkflowProgress.refreshSteps('maWorkflowProgress', 4);
+    if (window.WorkflowProgress) WorkflowProgress.refreshSteps('maWorkflowProgress', 3);
     // LIHTC contextual tips for this step
     if (window.LihtcTips) {
       LihtcTips.render('lihtcTipsMount-ma',

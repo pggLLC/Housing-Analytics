@@ -110,7 +110,9 @@
 
     var sub = doc.createElement('p');
     sub.className = 'hna-rail__path-sub';
-    sub.textContent = 'The assessment as an argument, in ' + resolved.steps.length + ' steps.';
+    // "parts", not "steps": the five steps of the path from a town to a deal (site restructure, 4 Dec 2026) sit in
+    // the bar above, and a second count of "steps" beside them read as the old seven-step path.
+    sub.textContent = 'The assessment as an argument, in ' + resolved.steps.length + ' parts.';
     wrap.appendChild(sub);
 
     var ol = doc.createElement('ol');

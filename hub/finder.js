@@ -1,4 +1,4 @@
-// Two free pages that finish the seven steps (paul, 30 Oct "build finder and recommendation").
+// Two free pages that finish the steps from a town to a deal (paul, 30 Oct "build finder and recommendation").
 //   #/finder           Opportunity Finder lite: every Colorado town and CDP on the facts that matter for 4% and 9%
 //                      tax credit deals, sortable and filterable. It sets no score: the live Finder's weighted
 //                      opportunity score (js/lihtc-opportunity-finder.js SCORE_WEIGHTS) stays on the live page,
@@ -463,7 +463,7 @@
 
   function recommendation(params) {
     var g = params.get('g');
-    // Opened with no place (recommendation.html, or the menu): the seven-step bar still shows, saying no place is
+    // Opened with no place (recommendation.html, or the menu): the step bar still shows, saying no place is
     // picked yet, so the page is the same seventh step as when a place is open (launch audit, 25 Nov).
     if (!g) return M.picker('recommendation', 'Recommendation', 'What the public data says a Colorado town or county needs, one conclusion at a time, and how sure it is. Free.', params.get('q'), 'deal', '',
       global.LabHna && global.LabHna.stepPath ? global.LabHna.stepPath(true, '#/recommendation') : '');

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Step 3 of the guided path opens the assessment in parts, not the full report.
+ * Step 2 of the guided path opens the assessment in parts, not the full report.
+ * (Step 2 before 4 Dec 2026, when the path had seven steps; the five steps made it step 2.)
  *
  * The canonical housing-needs-assessment.html is 53 sections and ~15,800 words.
  * A planner who had just chosen their town was redirected straight into it —
@@ -39,7 +40,7 @@ const test = (name, fn) => {
 console.log('guided-path-enters-the-chapters');
 
 const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
-const railed = pages.filter((f) => read(f).includes('data-step="3"'));
+const railed = pages.filter((f) => read(f).includes('data-step="2"'));
 
 test('the scan finds the hard-coded rails', () => {
   // Without this every assertion below passes by finding nothing — which is
@@ -48,31 +49,31 @@ test('the scan finds the hard-coded rails', () => {
     `only ${railed.length} pages carry a rail; the markup has changed shape and this guard is now blind`);
 });
 
-test('no rail sends step 3 to the full report', () => {
+test('no rail sends step 2 to the full report', () => {
   const offenders = [];
   for (const f of railed) {
-    const m = /<a class="wf-step[^"]*" href="([^"]+)"[^>]*data-step="3"/.exec(read(f));
+    const m = /<a class="wf-step[^"]*" href="([^"]+)"[^>]*data-step="2"/.exec(read(f));
     if (m && m[1] !== CHAPTER) offenders.push(`${f} → ${m[1]}`);
   }
   assert.deepStrictEqual([...offenders], [],
     `these send a novice into the 53-section full report: ${offenders.join(', ')}`);
 });
 
-test('at least one rail actually links to step 3', () => {
-  // On the assessment pages themselves step 3 is the current step and renders
+test('at least one rail actually links to step 2', () => {
+  // On the assessment pages themselves step 2 is the current step and renders
   // unlinked. If NO page links it, the assertion above is vacuous.
-  const linking = railed.filter((f) => new RegExp(`<a class="wf-step[^"]*" href="${CHAPTER}"[^>]*data-step="3"`).test(read(f)));
+  const linking = railed.filter((f) => new RegExp(`<a class="wf-step[^"]*" href="${CHAPTER}"[^>]*data-step="2"`).test(read(f)));
   assert.ok(linking.length >= 3,
-    `only ${linking.length} pages link step 3; expected the other steps' pages to link it`);
+    `only ${linking.length} pages link step 2; expected the other steps' pages to link it`);
 });
 
 test('the rail component agrees with the markup', () => {
   // Two producers of the same rail. They diverged silently once already.
   const src = read('js/components/workflow-progress.js');
-  const m = /num: 3[\s\S]{0,400}?href: '([^']+)'/.exec(src);
-  assert.ok(m, 'step 3 is gone from the rail component');
+  const m = /num: 2[\s\S]{0,400}?href: '([^']+)'/.exec(src);
+  assert.ok(m, 'step 2 is gone from the rail component');
   assert.strictEqual(m[1], CHAPTER,
-    `the rail component points step 3 at ${m[1]} while the markup points at ${CHAPTER}`);
+    `the rail component points step 2 at ${m[1]} while the markup points at ${CHAPTER}`);
 });
 
 test('choosing a jurisdiction opens part 1, not the full report', () => {
@@ -92,9 +93,9 @@ test('choosing a jurisdiction opens part 1, not the full report', () => {
     'the redirect into the full report is back');
 });
 
-// Home is drawn by hub/home.js since the 13 Nov 2026 rebuild, so its step 3 is read from the page as drawn.
+// Home is drawn by hub/home.js since the 13 Nov 2026 rebuild, so its step 2 is read from the page as drawn.
 const { renderHome, steps: homeSteps } = createRequire(import.meta.url)('./helpers/render-home.js');
-const HOME_STEP_3 = homeSteps(await renderHome()).find((c) => Number(c.num) === 3);
+const HOME_STEP_3 = homeSteps(await renderHome()).find((c) => Number(c.num) === 2);
 
 test('the homepage entry opens the chapters, not the full report', () => {
   // The old card linked the first chapter page. The rebuilt card opens a place's assessment on the Places hub
@@ -102,16 +103,16 @@ test('the homepage entry opens the chapters, not the full report', () => {
   // is for: a first-time visitor lands in the chaptered assessment, with part 1 one tab away, and is not sent
   // into the full report (housing-needs-assessment.html).
   const step3 = HOME_STEP_3;
-  assert.ok(step3 && step3.raw, 'the homepage has a step 3 link');
-  assert.ok(/^#\/place\/\d{5,7}$/.test(step3.raw), `step 3 opens ${step3.raw}, not a place's assessment`);
-  assert.ok(step3.href.startsWith('places-hub.html#/place/'), `step 3 opens ${step3.href}, not the chaptered assessment on the Places hub`);
+  assert.ok(step3 && step3.raw, 'the homepage has a step 2 link');
+  assert.ok(/^#\/place\/\d{5,7}$/.test(step3.raw), `step 2 opens ${step3.raw}, not a place's assessment`);
+  assert.ok(step3.href.startsWith('places-hub.html#/place/'), `step 2 opens ${step3.href}, not the chaptered assessment on the Places hub`);
   assert.ok(!step3.href.includes('housing-needs-assessment.html'),
     'the homepage sends a first-time visitor into the full report');
   const tabs = /var TABS = \[([\s\S]*?)\];/.exec(read('hub/hna.js'));
   assert.ok(tabs, 'hub/hna.js no longer lists the assessment chapters as TABS');
   const live = [...tabs[1].matchAll(/live:\s*'([^']+)'/g)].map((m) => m[1]);
   assert.ok(live.length >= 4, `only ${live.length} chapters found in hub/hna.js`);
-  assert.ok(live.includes(CHAPTER), `the place page step 3 opens has no tab for part 1 (${CHAPTER})`);
+  assert.ok(live.includes(CHAPTER), `the place page step 2 opens has no tab for part 1 (${CHAPTER})`);
 });
 
 test('resuming a saved project still opens the full report, on purpose', () => {
@@ -147,13 +148,13 @@ test('the comparison table opens part 1, from every producer of that link', () =
 });
 
 test('the comparison page keeps the reader in the guided path', () => {
-  // An excursion FROM step 3, reached by "Compare all jurisdictions →". With
+  // An excursion FROM step 2, reached by "Compare all jurisdictions →". With
   // no rail a reader lost their place entirely — the back button was the only
   // way home.
   const src = read('hna-comparative-analysis.html');
-  assert.ok(src.includes('data-step="3"'), 'hna-comparative-analysis.html has no workflow rail');
-  assert.ok(/<a class="wf-step[^"]*" href="hna-what-housing-exists\.html"[^>]*data-step="3"/.test(src),
-    'step 3 is not a link back to the assessment. It must not be marked active: '
+  assert.ok(src.includes('data-step="2"'), 'hna-comparative-analysis.html has no workflow rail');
+  assert.ok(/<a class="wf-step[^"]*" href="hna-what-housing-exists\.html"[^>]*data-step="2"/.test(src),
+    'step 2 is not a link back to the assessment. It must not be marked active: '
     + 'this page is not the needs assessment, and an active step renders unlinked, '
     + 'leaving no way back to what the reader stepped away from');
   assert.ok(src.includes('js/components/workflow-progress.js'),
