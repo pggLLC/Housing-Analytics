@@ -15,7 +15,7 @@
   var ROUTE = '#/places/then-and-now';
   var FILES = { d: 'data/history/colorado-decades.json' };
   var C = Viz.COLORS;
-  var COH = 'https://www.census.gov/data/tables/time-series/dec/coh.html';
+  var COH = 'https://www2.census.gov/programs-surveys/decennial/tables/time-series/';
 
   function num(v) { return Math.round(v).toLocaleString('en-US'); }
   function money(v) { return '$' + num(v); }

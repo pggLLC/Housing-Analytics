@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "b8857e065dc8e45f6cdd8cce58d203b7d7dce10a",
+  "commit": "e5693625d9c6ce7935572d41955b9dd529edbe62",
   "dirty": false
  },
  "files": {
@@ -41,7 +41,7 @@
   "hub/calculators.css": "6ea5e65000f70687a6c84cd9c09e1c1ae827a5d9a208fc66331848df2498e3f8",
   "hub/calendar.js": "adcc87511aca34439a92555bd58b5edca09868b05bb464a474d4830d1c9c3efa",
   "hub/change-arrows.js": "3bfb7835e88183749dd64cacc43d91af9ae80d65038bb60ed70190d7755d4f3d",
-  "hub/co-history.js": "0a497e639d4cf30cb4bd0c99c8b9b8222afd2e9e6a9603bb8846773a60f74f40",
+  "hub/co-history.js": "8c3a38be0de7cdbfba7d896a292fc17007466b1179881a8cadeaa29aeb7f9059",
   "hub/commuting.js": "b500615cc92f519732369479fe773a0973d4de12e756d3d6f5ad172d19100050",
   "hub/compare-records.js": "99a84a3a4f76b73819016dc6c338859cfc3ee31b9226289e0cb11074244fd4d3",
   "hub/components.js": "6fa3d86cb7d79ceea247e711730327c9ba3f5c918ecbcd801e6ea059036506cf",
