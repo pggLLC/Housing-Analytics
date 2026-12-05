@@ -250,6 +250,37 @@
     opened = { key: key, got: Object.keys(got), notes: notes, unread: unread, back: LIVE_TOOL.split('?')[0] + '#' + back.toString() };
     return opened;
   }
+  // The county follows the working place (Codex P2 on HA #3205: step 4 of the for-sale path showed "Working on: Denver
+  // County" over an empty County box), as the quick estimate's boxes do (deal-quick.js follow): the place in the
+  // address, else the working place. A county is the county; a town gives the county it lies in. A county picked here
+  // becomes the working place (deal-quick-sale.js), so the two stay one place. A link from the calculator sets the
+  // county itself and wins.
+  var followed = null;
+  // The place in the address (#/sale-deal?g=...), else ''.
+  function inAddress() {
+    var h = typeof location !== 'undefined' && location ? String(location.hash || '') : '';
+    var g = h.indexOf('?') > -1 ? new URLSearchParams(h.split('?')[1]).get('g') || '' : '';
+    return GEO.test(g) ? g : '';
+  }
+  function pagePlace() {
+    var g = inAddress();
+    if (g) return g;
+    var w = global.LabHna && global.LabHna.working ? global.LabHna.working() : null;
+    return w && GEO.test(String(w.geoid || '')) ? String(w.geoid) : '';
+  }
+  function follow(s) {
+    var p = pagePlace();
+    if (p === followed) return;
+    var known = function (f) { return (data.hud.counties || []).some(function (c) { return c.fips === f; }); };
+    if (!p) { if (followed) s.county = ''; }
+    else if (p.length === 5) { if (known(p)) s.county = p; }
+    else {
+      var t = global.LabDealTown && global.LabDealTown.lookup ? global.LabDealTown.lookup(p, function () { Shell.render(); }) : { county: '' };
+      if (t === null) return; // the town lists are still loading; the next draw sets the county
+      if (t && t.county && known(t.county)) s.county = t.county;
+    }
+    followed = p;
+  }
   function linkNote(o) {
     if (!o) return '';
     var list = o.got.length ? o.got.join(', ').replace(/, ([^,]*)$/, ' and $1') : 'nothing this screen uses';
@@ -261,12 +292,18 @@
 
   function view(params) {
     var head = T.head({ kind: 'tool', crumbs: T.trail('deal', 'Homes for sale', [{ label: 'Deal Calculator', href: '#/deal-calculator' }]), title: 'Homes for sale',
-      answer: 'Does a for-sale project close? What each home costs against the price a buyer at the target income can pay, what may fill the gap, and what the public keeps when the home resells.' });
+      answer: 'Does a for-sale project close? What each home costs against the price a buyer at the target income can pay, what may fill the gap, and what the public keeps when the home resells.' }) +
+      // The for-sale path's step 4 (Codex P2 on HA #3205): the shared step bar, so the path and its next step stay in view.
+      // A place in the address becomes the working place, so the bar, its onward links and the County box name one place
+      // (Codex P2 on HA #3205, as deal-tool.js does for the rental calculator).
+      (global.LabHna && global.LabHna.stepPath ? global.LabHna.stepPath(true, '#/sale-deal', inAddress() || undefined) : '');
     if (!Q()) return head;
     Q().load(); load();
     if (failed || Q().failed()) return head + '<p class="callout" role="status">The data did not load (' + esc(failed || Q().failed()) + ').</p>';
     if (!data || !Q().ready()) return head + '<p class="note" role="status">Loading the income limits, programs and resale rules…</p>';
-    var link = linkNote(fromLink(params));
+    var o = fromLink(params);
+    if (o) followed = pagePlace(); else follow(quick());
+    var link = linkNote(o);
     var s = quick(), bad = Q().problem(s), r = s.county && !bad ? run(s, x, data) : null, ok = r && r.status === 'ok';
     var counties = (data.hud.counties || []).slice().sort(function (a, b) { return String(a.county_name).localeCompare(String(b.county_name)); });
     var county = counties.filter(function (c) { return c.fips === s.county; })[0];
@@ -299,7 +336,8 @@
     return head + link + '<div class="sale-layout">' + board + inputs + '</div>' + priceTiles(r, build(s, x, data)) +
       '<section class="tool-section" aria-labelledby="sale-resale-h"><h2 id="sale-resale-h">When the home resells</h2><p>How each resale rule keeps the home affordable for the next buyer, after ' + esc(x['dc-own-resale-years'] || '5') + ' years, in a falling, steady and rising market.</p>' + resaleTable(r) + '</section>' +
       '<p class="note">Calculated by the COHO Deal Engine for homes for sale. Funding programs checked ' + esc(data.programs.meta && data.programs.meta.last_verified || '') + '. Screening only, not underwriting.</p>' +
-      T.next('Next', [{ href: '#/for-sale', label: 'For-sale market study' }, { href: LIVE_TOOL, label: 'Every for-sale input on the full Deal Calculator ↗', secondary: true }, { href: '#/deal-calculator', label: 'Back to the Deal Calculator', secondary: true }]);
+      // Step 5 is next on the for-sale path, as on the rental one (Codex P2 on HA #3205).
+      T.next('Next', [{ href: '#/recommendation', label: 'Recommendation →' }, { href: '#/for-sale', label: 'For-sale market study', secondary: true }, { href: LIVE_TOOL, label: 'Every for-sale input on the full Deal Calculator ↗', secondary: true }, { href: '#/deal-calculator', label: 'Back to the Deal Calculator', secondary: true }]);
   }
 
   document.addEventListener('change', function (ev) {
@@ -318,5 +356,5 @@
   Shell.views['sale-deal'] = view;
   global.LabSaleDeal = { RESALE: RESALE, build: build,
     _result: function () { var s = Q() && quick(); return data && s && s.county ? run(s, x, data) : null; },
-    _set: function (o) { x = Object.assign(JSON.parse(JSON.stringify(START)), o); opened = null; }, _ext: function () { return x; } };
+    _set: function (o) { x = Object.assign(JSON.parse(JSON.stringify(START)), o); opened = null; followed = null; }, _ext: function () { return x; } };
 })(window);

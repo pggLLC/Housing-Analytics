@@ -30,7 +30,11 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // The free pages that are not hub pages and keep their own body: each is in the new pages' header, menu and footer.
 // scripts/lib/member-short-pages.mjs puts its short pages in the same chrome when the public build writes them.
-export const PUBLIC_PAGES = ['member-sign-in.html', 'privacy-policy.html', 'terms-of-use.html', 'search.html', 'sitemap.html', 'research-brief.html', '404.html'];
+// select-jurisdiction.html and housing-needs-assessment.html (whose five parts scripts/hna/build_hna_views.py writes
+// from it) forward to the hubs, but stay as written while picking a place for another page (?next=) or for Colorado
+// as a whole, a region or a set of places; there they drew the old menu (site restructure Release 1, 4 Dec 2026).
+export const PUBLIC_PAGES = ['member-sign-in.html', 'privacy-policy.html', 'terms-of-use.html', 'search.html', 'sitemap.html', 'research-brief.html', '404.html',
+  'select-jurisdiction.html', 'housing-needs-assessment.html'];
 // 404.html is served at whatever address was asked for, so its own links and sheets start at the site's root.
 export const rootFor = (name) => (name === '404.html' ? '/' : '');
 const HUB_SHEETS = ['shell.css', 'visual-pass.css', 'templates.css', 'look.css'];
@@ -83,7 +87,17 @@ export function blocks(hubPage, palette, opts = {}) {
       'if (!document.getElementById(\'glossary-script\')) { const gs = document.createElement(\'script\'); gs.id = \'glossary-script\'; gs.src = \'js/glossary.js\'; document.body.appendChild(gs); }\n' +
       'document.dispatchEvent(new CustomEvent(\'nav:rendered\'));</script>\n' +
       (r ? '<script>window.LAB_ROOT = ' + JSON.stringify(r) + ';</script>\n' : '') +
-      '<script src="hub/lab-config.js"></script>\n<script src="hub/page-chrome.js"></script>\n<script src="hub/nav.js"></script>' +
+      // The step bar's working place (hub/step-bar.js LabStep) lets the menu's place links open on the place you are
+      // working on, as they do on the hub pages; where it has none, the picker's saved jurisdiction is taken (Codex P2
+      // on HA #3205: without it "Your town's housing needs" opened Fruita on these pages). A place in the page's address
+      // (?geoid=) comes first and becomes the working place, as the hub step pages do (Codex P2 on HA #3205, sale-deal).
+      '<script src="hub/lab-config.js"></script>\n<script src="hub/page-chrome.js"></script>\n<script src="hub/step-bar.js"></script>\n' +
+      '<script>(function () { var S = window.LabStep, W = window.WorkflowState, G = /^08\\d{3}(\\d{2})?$/, a = \'\'; if (!S || !S.working || !S.setWorking) return;\n' +
+      '  try { a = new URLSearchParams(location.search).get(\'geoid\') || \'\'; } catch (e) { /* no address */ }\n' +
+      '  if (G.test(a)) { var w = S.working(); if (!w || w.geoid !== a) S.setWorking(a, \'\'); return; }\n' +
+      '  if (S.working() || !W || !W.getJurisdiction) return;\n' +
+      '  try { var j = W.getJurisdiction() || {}, g = String(j.geoid || \'\'); if (/^08\\d{3}(\\d{2})?$/.test(g)) S.setWorking(g, String(j.name || j.displayName || \'\')); } catch (e) { /* no saved place */ } })();</script>\n' +
+      '<script src="hub/nav.js"></script>' +
       (opts.public ? '' : '\n<script>/* On a member page, the header\'s Members link is the current one. */\n' +
       'document.querySelectorAll(\'.site-nav a[data-hub="members"]\').forEach(function (a) { a.setAttribute(\'aria-current\', \'page\'); });</script>'))
   };

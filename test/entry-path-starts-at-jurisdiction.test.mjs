@@ -11,6 +11,11 @@
  * #1620 §7 slice 1 swaps steps 1 and 2. Route and copy only: the finder stays
  * on the path as the optional branch, and nothing is moved or deleted.
  *
+ * Five steps since 4 Dec 2026 (paul picked "5 steps" in the nav review; site
+ * restructure Release 1): the finder is part of step 1, since it chooses a
+ * place, and the Scenario Builder part of step 2. Both pages keep their
+ * addresses and their rails; on the finder's own rail step 1 is the active step.
+ *
  * What this file mostly guards is the swap's blast radius, because a step
  * number is used as an identity in four separate places that can disagree:
  *
@@ -69,7 +74,7 @@ test('every rail puts the jurisdiction at step 1', () => {
     // Step 1 is either a link to the jurisdiction page, or — on that page —
     // the active step, which renders as an unlinked div.
     const linked = new RegExp(`<a class="wf-step[^"]*" href="${JURIS}"[^>]*data-step="1"`).test(src);
-    const active = f === JURIS && /<div class="wf-step[^"]*wf-step--active"[^>]*data-step="1"/.test(src);
+    const active = (f === JURIS || f === FINDER) && /<div class="wf-step[^"]*wf-step--active"[^>]*data-step="1"/.test(src);
     if (!linked && !active) offenders.push(f);
   }
   assert.deepStrictEqual([...offenders], [],
@@ -103,14 +108,18 @@ test('the circle a reader sees matches the step it belongs to', () => {
   assert.deepStrictEqual([...offenders], [], offenders.join('; '));
 });
 
-test('the finder is still on the path, as step 2', () => {
+test('the finder is still on the path, as part of step 1', () => {
   // Route change, not a removal. If the finder ever stops being reachable from
-  // the rail this is a deletion wearing a reorder's clothes.
+  // step 1 this is a deletion wearing a reorder's clothes. Since the five steps
+  // (4 Dec 2026) it is part of step 1: its own rail marks step 1 as the step it
+  // belongs to, and step 1's page links to it.
   assert.ok(fs.existsSync(path.join(ROOT, FINDER)), `${FINDER} is gone`);
-  const linking = railed.filter((f) =>
-    new RegExp(`<a class="wf-step[^"]*" href="${FINDER}"[^>]*data-step="2"`).test(read(f)));
-  assert.ok(linking.length >= 8,
-    `only ${linking.length} rails link the finder at step 2; it has fallen off the path`);
+  assert.ok(/<div class="wf-step[^"]*wf-step--active"[^>]*data-step="1"/.test(read(FINDER)),
+    'the finder\'s rail no longer marks step 1 as the step it is part of');
+  assert.ok(read(JURIS).includes(`href="${FINDER}"`),
+    `step 1 (${JURIS}) no longer links the finder; it has fallen off the path`);
+  assert.ok(!railed.some((f) => new RegExp(`<a class="wf-step[^"]*" href="${FINDER}"`).test(read(f))),
+    'a rail still links the finder as a step of its own');
 });
 
 test('the rail component agrees with the markup', () => {
@@ -120,8 +129,8 @@ test('the rail component agrees with the markup', () => {
   const src = read('js/components/workflow-progress.js');
   const steps = [...src.matchAll(/\{ num: (\d)[^}]*?href: '([^']+)' \}/g)]
     .map((m) => [Number(m[1]), m[2]]);
-  assert.ok(steps.length >= 6, `the STEPS table no longer parses (${steps.length} steps found)`);
-  assert.deepStrictEqual(steps.slice(0, 2), [[1, JURIS], [2, FINDER]],
+  assert.ok(steps.length >= 5, `the STEPS table no longer parses (${steps.length} steps found)`);
+  assert.deepStrictEqual(steps.slice(0, 2), [[1, JURIS], [2, 'hna-what-housing-exists.html']],
     'the rail component and the page markup disagree about steps 1 and 2');
 });
 
@@ -160,7 +169,9 @@ test('the WorkflowState step map is derived, not duplicated', () => {
   assert.ok(!/var map = \{\s*\w+:\s*\d/.test(src),
     'a parallel key → number literal is back; it disagreed with STEPS through two '
     + 'renumbers and would tick the wrong step as done');
-  for (const key of ['jurisdiction', 'opportunity', 'hsa', 'market', 'scenario', 'deal']) {
+  // 'opportunity' and 'scenario' left STEPS with the five steps (4 Dec 2026): WorkflowState never writes
+  // 'opportunity', and a saved scenario refines step 2, which is done when the needs assessment ('hsa') is.
+  for (const key of ['jurisdiction', 'hsa', 'market', 'deal', 'recommendation']) {
     assert.ok(new RegExp(`key: '${key}'`).test(src),
       `STEPS lost the '${key}' key, so that WorkflowState step can never be marked done`);
   }
@@ -222,7 +233,7 @@ test('the compaction breakpoint is wide enough for the steps that exist', () => 
   // 666px a reader simply never learned "Recommendation" existed.
   const component = read('js/components/workflow-progress.js');
   const steps = [...component.matchAll(/\{ num: (\d+), key:/g)].length;
-  assert.ok(steps >= 6, `only ${steps} steps parsed from the component`);
+  assert.ok(steps >= 5, `only ${steps} steps parsed from the component`);
 
   const needed = (steps * 80) + ((steps - 1) * 20) + 36;
 
@@ -269,10 +280,10 @@ test('no page keeps its own copy of the rail CSS', () => {
 });
 
 test('the homepage cards open on the jurisdiction', () => {
-  assert.ok(HOME_STEPS.length >= 6, `only ${HOME_STEPS.length} homepage step cards parsed`);
+  assert.ok(HOME_STEPS.length >= 5, `only ${HOME_STEPS.length} homepage step cards parsed`);
   assert.deepStrictEqual(
     HOME_STEPS.slice(0, 2).map((c) => [c.num, rebuilds(c.raw)]),
-    [['01', JURIS], ['02', FINDER]],
+    [['01', JURIS], ['02', 'housing-needs-assessment.html']],
     'the homepage still presents the finder as the first step');
   for (const c of HOME_STEPS) {
     assert.ok(c.href && fs.existsSync(path.join(ROOT, c.page)), `step ${c.num} opens ${c.href}, which is not a page here`);
@@ -286,7 +297,7 @@ test('the numeral and the link never disagree with the rail', () => {
   // and step n on Home is step n on the rail (js/components/workflow-progress.js STEPS), by the page it stands for.
   const rail = [...read('js/components/workflow-progress.js').matchAll(/\{ num: (\d+),\s*key: '([a-z]+)',[^}]*href: '([^']+)' \}/g)]
     .map((m) => ({ num: Number(m[1]), key: m[2], href: m[3] }));
-  assert.ok(rail.length >= 7, `only ${rail.length} rail steps parsed`);
+  assert.ok(rail.length >= 5, `only ${rail.length} rail steps parsed`);
   assert.deepStrictEqual(HOME_STEPS.map((c) => Number(c.num)), HOME_STEPS.map((_, i) => i + 1), 'the homepage numerals do not run 1..n in order');
   const offenders = [];
   for (const c of HOME_STEPS) {

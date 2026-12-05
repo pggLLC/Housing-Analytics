@@ -71,23 +71,23 @@
     return null;
   }
 
-  // The page's own slot on the 1-7 path. The next step is the slot after it
+  // The page's own slot on the 1-5 path (five steps since 4 Dec 2026; the
+  // Opportunity Finder is part of step 1). The next step is the slot after it
   // on the reader's product route (WorkflowProgress.routeSteps(): a for-sale
-  // project's step 4 is the for-sale market study, not Market Analysis), so
+  // project's step 3 is the for-sale market study, not the market study), so
   // this block and the step rail cannot disagree. Walkthrough 2026-10-20
   // (R1): the old strip pinned three equal buttons to the bottom of the phone
   // screen (about a fifth of it) and competed with the rail. Now there is one
   // next action, at the end of the page, and the other tools stay as plain
   // links under it.
-  var SLOT = { 'of': 2, 'hna': 3, 'pma': 4, 'deal': 6 };
+  var SLOT = { 'of': 1, 'hna': 2, 'pma': 3, 'deal': 4 };
   // Used only when workflow-progress.js is not on the page; mirrors its
   // STEPS (test/next-step-link.test.js checks that it does).
   var FALLBACK_ROUTE = [
-    { num: 3, key: 'hsa',            label: 'Needs Assessment', href: 'hna-what-housing-exists.html' },
-    { num: 4, key: 'market',         label: 'Market Analysis',  href: 'deal-market-analysis.html' },
-    { num: 5, key: 'scenario',       label: 'Scenarios',        href: 'hna-scenario-builder.html' },
-    { num: 6, key: 'deal',           label: 'Deal Calculator',  href: 'deal-calculator.html' },
-    { num: 7, key: 'recommendation', label: 'Recommendation',   href: 'recommendation.html' }
+    { num: 2, key: 'hsa',            label: 'Your town\u2019s housing needs', href: 'hna-what-housing-exists.html' },
+    { num: 3, key: 'market',         label: 'Market study',     href: 'deal-market-analysis.html' },
+    { num: 4, key: 'deal',           label: 'Deal Calculator',  href: 'deal-calculator.html' },
+    { num: 5, key: 'recommendation', label: 'Recommendation',   href: 'recommendation.html' }
   ];
   // Which PAGES entry a route slot opens, so it is not listed twice.
   var KEY_TO_PAGE = { hsa: 'hna', market: 'pma', deal: 'deal', opportunity: 'of' };

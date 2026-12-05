@@ -6,6 +6,7 @@ import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { contentChangedDate, isArticle, isScriptDrawn, isStampable, parseHistory, stampPage, visibleText } from './lib/page-dates.mjs';
 import { isSensitive } from './lib/public-sensitive-patterns.mjs';
+import { minifyDistScripts } from './lib/minify-scripts.mjs';
 import { SHORT_PAGES, shortPage } from './lib/member-short-pages.mjs';
 import { LANDING_PAGES, landingPage } from './lib/tool-landing-pages.mjs';
 import { briefRecords, countyRecords, fundingProgramRecords, glossaryRecords, markdownRecord, pageRecords, redirectAlias, SEARCH_HIDDEN } from './lib/search-index.mjs';
@@ -230,6 +231,14 @@ async function main() {
   await generateSearchIndex();
   await generateSitemap();
   await validateServedHtmlLinks();
+  // Last, after every step above that reads a script's text (the sitemap reads js/path-resolver.js).
+  // The deploy sets COHO_MINIFY=1; local and test builds keep readable scripts (scripts/lib/minify-scripts.mjs).
+  if (process.env.COHO_MINIFY === '1') {
+    const m = await minifyDistScripts(DIST);
+    const kb = (n) => Math.round(n / 1024).toLocaleString('en-US');
+    console.log(`Shrank ${m.shrunk} of ${m.files} scripts: ${kb(m.before)} KB -> ${kb(m.after)} KB before gzip.`);
+    if (m.kept.length) console.log(`Shipped as written (would not parse or shrink): ${m.kept.join(', ')}`);
+  }
 
   console.log(`Built public site artifact at ${path.relative(ROOT, DIST)}/`);
 }

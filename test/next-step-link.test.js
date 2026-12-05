@@ -1,7 +1,7 @@
 'use strict';
 // Walkthrough 2026-10-20 (R1, R4), approved by paul.
 // 1. The end-of-page "Next" block is not pinned to the screen, and the step it
-//    names is the next step on the canonical 1-7 path (workflow-next-action.js
+//    names is the next step on the canonical path (1-5 since 4 Dec 2026) (workflow-next-action.js
 //    FALLBACK_STEPS), so the two cannot drift apart.
 // 2. A town opened in the Deal Calculator says why the header shows its county.
 const assert = require('node:assert/strict');
@@ -35,7 +35,7 @@ function renderNext(win, fromPage, jurisdiction) {
   return { num: Number(m[1]), label: m[2], href: next[0].getAttribute('href'), viaPicker: /^Next: pick a place/.test(next[0].textContent.trim()) };
 }
 
-const SLOT = { of: 2, hna: 3, pma: 4, deal: 6 };
+const SLOT = { of: 1, hna: 2, pma: 3, deal: 4 };
 let routedChecked = 0;
 for (const product of [null, 'for-sale']) {
   for (const [fromPage, slot] of Object.entries(SLOT)) {
@@ -63,7 +63,7 @@ for (const [fromPage, slot] of Object.entries(SLOT)) {
 // A page anchor stays at the end of the link.
 {
   const win = new JSDOM('', { runScripts: 'outside-only' }).window;
-  win.WorkflowProgress = { routeSteps: () => [{ num: 3, key: 'x', label: 'Need', href: 'hna-what-to-do.html#own',
+  win.WorkflowProgress = { routeSteps: () => [{ num: 2, key: 'x', label: 'Need', href: 'hna-what-to-do.html#own',
     companion: { label: 'Other', href: 'land-value.html#top' } }] };
   win.eval(cta);
   const html = win.NextActionCTA.render({ fromPage: 'of', jurisdiction: { fips: '08103', geoType: 'county' } });
@@ -83,7 +83,7 @@ for (const [fromPage, slot] of Object.entries(SLOT)) {
     dom.window.eval(cta);
     const html = dom.window.NextActionCTA.render({ fromPage, jurisdiction: { fips: '0862880', geoType: 'place' } });
     const hrefs = [...new JSDOM(html).window.document.querySelectorAll('.naca-also a')].map((a) => a.getAttribute('href'));
-    assert(hrefs.some((h) => h.startsWith(step.companion.href + '?') && h.includes('0862880')),
+    assert(hrefs.some((h) => h.startsWith(step.companion.href + (step.companion.href.includes('?') ? '&' : '?')) && h.includes('0862880')),
       `mixed ${fromPage}: the companion page ${step.companion.href} is offered with the place carried`);
     checked++;
   }
@@ -99,8 +99,10 @@ for (const ev of ['workflow:product-changed', 'workflow:project-loaded']) {
 // The place travels in the form each page reads.
 {
   const jx = { fips: '0862880', geoType: 'place' };
+  // Since the five steps (4 Dec 2026) no step leads on to the Scenario Builder (part of step 2), so this block no
+  // longer opens it; the market study leads on to the Deal Calculator.
   const pma = renderNext(routeFor(null).dom.window, 'pma', jx);
-  assert.equal(pma.href, 'hna-scenario-builder.html?geoType=place&geoid=0862880&auto=1', 'Scenario Builder gets geoid/geoType/auto');
+  assert.equal(pma.href, 'deal-calculator.html?fips=0862880&geoType=place&auto=1', 'the Deal Calculator gets fips/geoType/auto');
   const hna = renderNext(routeFor(null).dom.window, 'hna', jx);
   assert.equal(hna.href, 'deal-market-analysis.html?fips=0862880&geoType=place&auto=1', 'Market Analysis gets fips/geoType/auto');
   const deal = renderNext(routeFor(null).dom.window, 'deal', jx);

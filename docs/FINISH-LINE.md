@@ -36,17 +36,20 @@ regresses.
 A person unfamiliar with housing finance can complete the guided path for their
 own jurisdiction and come out with something they trust enough to act on.
 
-Seven steps, in the order the rail (`js/components/workflow-progress.js` STEPS) ships them:
+Five steps, in the order the rail (`js/components/workflow-progress.js` STEPS) ships them:
 
 | # | Step | Page |
 |---|------|------|
-| 1 | Jurisdiction | `select-jurisdiction.html` |
-| 2 | Opportunity Finder | `lihtc-opportunity-finder.html` |
-| 3 | Needs Assessment | `hna-what-housing-exists.html` |
-| 4 | Market Analysis | `deal-market-analysis.html` |
-| 5 | Scenarios | `hna-scenario-builder.html` |
-| 6 | Deal Calculator | `deal-calculator.html` |
-| 7 | Recommendation | `recommendation.html` |
+| 1 | Pick a place | `select-jurisdiction.html` |
+| 2 | Your town’s housing needs | `hna-what-housing-exists.html` |
+| 3 | Market study | `deal-market-analysis.html` |
+| 4 | Deal Calculator | `deal-calculator.html` |
+| 5 | Recommendation | `recommendation.html` |
+
+Five since 4 Dec 2026 (the site restructure, Release 1); there were seven
+before. The Opportunity Finder (`lihtc-opportunity-finder.html`) is part of
+step 1 and Scenarios (`hna-scenario-builder.html`) part of step 2: both keep
+their pages, and both are optional.
 
 ## Pass criteria
 

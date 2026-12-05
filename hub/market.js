@@ -71,7 +71,7 @@
 
   // The place picker both pages open on: no figures until a place is chosen (as the HNA starts, paul 26 Oct).
   // before: a block above the place search (the Market check's site box); the search then reads as the other way in.
-  // bar: drawn under the title and above everything else (the seven-step bar on a step page opened with no place).
+  // bar: drawn under the title and above everything else (the step bar on a step page opened with no place).
   function picker(route, title, answer, q, menu, before, bar) {
     var hits = q ? Shell.catalog().entries.filter(function (e) { return e.geoid; }).filter(Shell.matches(q)).slice(0, 12) : [];
     // The place this browser is already working on (paul, 26 Nov 2026: the step bar said "Working on: Salida" above an
@@ -300,7 +300,7 @@
   }
 
   // On the public site the free Market check is step 4 and, for for-sale homes, the free For-sale page is too, so they
-  // draw the seven-step bar (3 Dec 2026). On the member site the full tools are those steps, so these pages draw none.
+  // draw the step bar (3 Dec 2026). On the member site the full tools are those steps, so these pages draw none.
   function freeStepBar(route, g) {
     var S = global.LabStep;
     if (!S || !S.path || !(Shell.memberOnly && Shell.memberOnly())) return '';

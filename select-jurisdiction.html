@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- member-chrome:theme (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<script>/* Light or dark, before the page paints (the site's own key and classes). */
+try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' || s === 'light') document.documentElement.classList.add(s + '-mode'); } catch (e) {}</script>
+<!-- /member-chrome:theme -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#096e65" media="(prefers-color-scheme: light)">
@@ -29,9 +33,6 @@
   <script src="js/workflow-state-core.js"></script>
   <script src="js/workflow-state-api.js"></script>
   <script src="js/scroll-fix.js"></script>
-  <script defer src="js/navigation.js"></script>
-  <script defer src="js/dark-mode-toggle.js"></script>
-  <script defer src="js/mobile-menu.js"></script>
   <script src="js/components/workflow-progress.js"></script>
   <script src="js/components/guided-route-map.js"></script>
   <script src="js/components/edu-callout.js"></script>
@@ -41,11 +42,32 @@
   <script defer src="js/jurisdiction-selector.js"></script>
   <script defer src="js/components/workflow-next-action.js"></script>
   <script defer src="js/components/inline-glossary.js"></script>
+<!-- member-chrome:head (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="hub/palette.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+<style>@import url("hub/shell.css") layer(hub); @import url("hub/visual-pass.css") layer(hub); @import url("hub/templates.css") layer(hub); @import url("hub/look.css") layer(hub);</style>
+<link rel="stylesheet" href="css/member-chrome.css">
+<style>/* The header and footer keep the new pages' small-print colour (hub/palette.css, read at build). */
+:is(.skip-link, .site-header, .site-footer) { --muted: #64748B; }
+@media screen and (prefers-color-scheme: dark) { :root:not(.light-mode) :is(.skip-link, .site-header, .site-footer) { --muted: #A3AFBD; } }
+@media screen { :root.dark-mode :is(.skip-link, .site-header, .site-footer) { --muted: #A3AFBD; } }</style>
+<!-- /member-chrome:head -->
 </head>
-<body>
+<body class="chrome-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
+<!-- member-chrome:header (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<header class="site-header">
+  <a class="brand" href="index.html">COHO Analytics</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav id="site-nav" class="site-nav" aria-label="Main"></nav>
+  <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark</button>
+</header>
+<!-- /member-chrome:header -->
 
-  <!-- Step progress bar (Step 2 of 7) — outside <main class="js-glossary-auto"> so it sticks independently -->
+  <!-- Step progress bar (Step 1 of 5) — outside <main class="js-glossary-auto"> so it sticks independently -->
   <div class="workflow-progress" id="workflowProgress">
     <div class="workflow-progress__steps">
       <!-- F130 — added .wf-step-connector divs between every step to match
@@ -57,36 +79,26 @@
            controls everything. -->
       <div class="wf-step wf-step--active" data-step="1">
         <span class="wf-step__num">1</span>
-        <span class="wf-step__label">Jurisdiction</span>
+        <span class="wf-step__label">Pick a place</span>
       </div>
       <div class="wf-step-connector"></div>
-      <a class="wf-step" href="lihtc-opportunity-finder.html" data-step="2">
+      <div class="wf-step" data-step="2">
         <span class="wf-step__num">2</span>
-        <span class="wf-step__label">Opportunity Finder</span>
-      </a>
+        <span class="wf-step__label">Your town’s housing needs</span>
+      </div>
       <div class="wf-step-connector"></div>
       <div class="wf-step" data-step="3">
         <span class="wf-step__num">3</span>
-        <span class="wf-step__label">Needs Assessment</span>
+        <span class="wf-step__label">Market study</span>
       </div>
       <div class="wf-step-connector"></div>
       <div class="wf-step" data-step="4">
         <span class="wf-step__num">4</span>
-        <span class="wf-step__label">Market Analysis</span>
+        <span class="wf-step__label">Deal Calculator</span>
       </div>
       <div class="wf-step-connector"></div>
       <div class="wf-step" data-step="5">
         <span class="wf-step__num">5</span>
-        <span class="wf-step__label">Scenarios</span>
-      </div>
-      <div class="wf-step-connector"></div>
-      <div class="wf-step" data-step="6">
-        <span class="wf-step__num">6</span>
-        <span class="wf-step__label">Deal Calculator</span>
-      </div>
-      <div class="wf-step-connector"></div>
-      <div class="wf-step" data-step="7">
-        <span class="wf-step__num">7</span>
         <span class="wf-step__label">Recommendation</span>
       </div>
     </div>
@@ -195,7 +207,7 @@
              product: for-sale swaps three rental-only steps for the ownership
              tools, and rental and for-sale lists them beside the rental ones (js/components/workflow-progress.js, "Product routes";
              docs/DEVELOPER-TRACKS.md). -->
-        <fieldset class="sj-product" id="sjProduct">
+        <fieldset class="sj-product" id="sjProduct" data-no-source="definition">
           <legend class="sj-label">What are you planning?</legend>
           <label class="sj-product__opt">
             <input type="radio" name="sjProduct" value="lihtc-rental">
@@ -224,10 +236,10 @@
         <!-- Continue button -->
         <div class="sj-actions">
           <button class="btn btn-primary sj-continue" id="sjContinueBtn" type="button" disabled>
-            Begin Housing Needs Assessment (step 3) →
+            See your town’s housing needs (step 2) →
           </button>
           <p class="sj-actions__note" id="sjActionNote">Select a county above to continue.</p>
-          <p class="sj-actions__note" id="sjStepTwoNote">Step 2, the <a href="lihtc-opportunity-finder.html">Opportunity Finder</a>, is statewide site discovery and is not required. Open it first if you have no site yet.</p>
+          <p class="sj-actions__note" id="sjStepTwoNote">No place yet? The <a href="lihtc-opportunity-finder.html">Opportunity Finder</a> compares every Colorado place; it is part of step 1 and not required.</p>
         </div>
 
         <!-- The whole path for the product chosen above, drawn from the
@@ -289,6 +301,13 @@
     </section>
 
   </main>
+<!-- member-chrome:footer (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<footer class="site-footer">
+  <p class="footer-terms">COHO Analytics is free to use and offered as-is, with no warranty. It isn’t legal, tax or financial advice, and pggLLC isn’t liable for what you do with it. Using the site means you accept the terms.</p>
+  <p class="footer-links"><a class="footer-link" href="terms-of-use.html">Terms of use</a> <a class="footer-link" href="privacy-policy.html">Privacy</a> <a class="footer-link" href="sitemap.html">Site map</a> <a class="footer-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfC1m7Y1_b3VL_U9rOg8f0nIE14RVg8qm4gvhQaG2Qw8vVOdw/viewform">Questions or feedback</a> <a class="footer-link" href="mailto:info@cohoanalytics.com">info@cohoanalytics.com</a> <a class="footer-link" href="#" lang="es" title="Español: traducción automática de Google">Español</a> <a class="footer-link" href="https://coho-backend.communityplanner.workers.dev/">Member sign in</a></p>
+  <p>Developed and maintained by <a class="footer-link" href="https://pggllc.org">pggLLC</a>.</p>
+</footer>
+<!-- /member-chrome:footer -->
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -309,12 +328,10 @@
           for (var i = 0; i < radios.length; i++) radios[i].checked = radios[i].value === product;
           if (window.GuidedRouteMap) window.GuidedRouteMap.render(mapMount, product);
           if (!note) return;
-          var step2 = WP.stepsFor(product)[1];
-          note.innerHTML = step2.routed
-            ? 'Step 2, <a href="' + step2.href + '">' + step2.label + '</a>, is optional context. Open it first to check whether ownership fits this place.'
-            : step2.companion
-              ? rentalNote + ' For the for-sale homes, <a href="' + step2.companion.href + '">' + step2.companion.label + '</a> checks who can afford to buy here.'
-              : rentalNote;
+          // Five steps since 4 Dec 2026: who can afford to buy has no step of its own, so homes for sale name it here.
+          note.innerHTML = product === 'for-sale' || product === 'mixed'
+            ? rentalNote + ' For the homes for sale, <a href="hna-what-to-do.html#affordable-ownership-need-section">Ownership Need</a> checks who can afford to buy here.'
+            : rentalNote;
         }
         sync(WP.getProduct() || 'lihtc-rental');
         document.addEventListener('workflow:project-loaded', function () { sync(WP.getProduct() || 'lihtc-rental'); });
@@ -370,5 +387,19 @@
     });
   </script>
 
+<!-- member-chrome:scripts (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<script type="module">/* The glossary and the header announcement, as js/navigation.js did them. */
+if (!document.getElementById('glossary-script')) { const gs = document.createElement('script'); gs.id = 'glossary-script'; gs.src = 'js/glossary.js'; document.body.appendChild(gs); }
+document.dispatchEvent(new CustomEvent('nav:rendered'));</script>
+<script src="hub/lab-config.js"></script>
+<script src="hub/page-chrome.js"></script>
+<script src="hub/step-bar.js"></script>
+<script>(function () { var S = window.LabStep, W = window.WorkflowState, G = /^08\d{3}(\d{2})?$/, a = ''; if (!S || !S.working || !S.setWorking) return;
+  try { a = new URLSearchParams(location.search).get('geoid') || ''; } catch (e) { /* no address */ }
+  if (G.test(a)) { var w = S.working(); if (!w || w.geoid !== a) S.setWorking(a, ''); return; }
+  if (S.working() || !W || !W.getJurisdiction) return;
+  try { var j = W.getJurisdiction() || {}, g = String(j.geoid || ''); if (/^08\d{3}(\d{2})?$/.test(g)) S.setWorking(g, String(j.name || j.displayName || '')); } catch (e) { /* no saved place */ } })();</script>
+<script src="hub/nav.js"></script>
+<!-- /member-chrome:scripts -->
 </body>
 </html>

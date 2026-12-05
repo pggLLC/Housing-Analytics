@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T01:05:08.612Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T05:31:28.335Z. Do not edit by hand.
 
 ---
 
@@ -10,7 +10,7 @@
 
 | File | Title | Size |
 |------|-------|------|
-| `404.html` | Page not found | COHO Analytics | 7.7 KB |
+| `404.html` | Page not found | COHO Analytics | 8.3 KB |
 | `LIHTC-dashboard.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `about.html` | About | COHO Analytics | 11.5 KB |
 | `affordable-deal-team.html` | Who Does What in a Colorado Affordable Deal | COHO Analytics | 57.7 KB |
@@ -33,63 +33,63 @@
 | `dashboard-data-sources-ui.html` | Data Sources Dashboard | COHO Analytics | 38.3 KB |
 | `dashboard.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `data-explorer.html` | Data Explorer | COHO Analytics | 17.7 KB |
-| `data-hub.html` | Data and methods · COHO Analytics | 7.7 KB |
+| `data-hub.html` | Data and methods · COHO Analytics | 7.8 KB |
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.0 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.1 KB |
 | `deal-calculator.html` | Deal Calculator | COHO Analytics | 100.4 KB |
-| `deal-hub.html` | Build a deal · COHO Analytics | 9.0 KB |
-| `deal-market-analysis.html` | Market Analysis · COHO Analytics | 162.0 KB |
+| `deal-hub.html` | Build a deal · COHO Analytics | 9.1 KB |
+| `deal-market-analysis.html` | Market Analysis · COHO Analytics | 162.2 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 16.8 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
 | `economic-dashboard.html` | Economic Dashboard | COHO Analytics | 95.7 KB |
-| `for-sale-market-study.html` | For-Sale Market Study Screening | COHO Analytics | 23.2 KB |
+| `for-sale-market-study.html` | For-Sale Market Study Screening | COHO Analytics | 23.8 KB |
 | `green-building-guide.html` | Green Building in a Colorado Deal | COHO Analytics | 16.8 KB |
 | `help-for-homebuyers.html` | Help for Homebuyers | COHO Analytics | 6.0 KB |
 | `historical-trends.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
-| `hna-comparative-analysis.html` | HNA Comparative Ranking | COHO Analytics | 37.9 KB |
-| `hna-scenario-builder.html` | Projection Scenario Builder | COHO Analytics | 43.8 KB |
-| `hna-what-households-can-afford.html` | What households can afford — Housing Needs Assessment | COHO Analytics | 149.2 KB |
-| `hna-what-housing-exists.html` | What housing exists — Housing Needs Assessment | COHO Analytics | 149.7 KB |
-| `hna-what-to-do.html` | What to do about it — Housing Needs Assessment | COHO Analytics | 187.5 KB |
-| `hna-where-its-heading.html` | Where it&#x27;s heading — Housing Needs Assessment | COHO Analytics | 180.0 KB |
-| `hna-who-lives-here.html` | Who lives here — Housing Needs Assessment | COHO Analytics | 148.3 KB |
+| `hna-comparative-analysis.html` | HNA Comparative Ranking | COHO Analytics | 37.4 KB |
+| `hna-scenario-builder.html` | Projection Scenario Builder | COHO Analytics | 43.3 KB |
+| `hna-what-households-can-afford.html` | What households can afford — Housing Needs Assessment | COHO Analytics | 152.8 KB |
+| `hna-what-housing-exists.html` | What housing exists — Housing Needs Assessment | COHO Analytics | 153.3 KB |
+| `hna-what-to-do.html` | What to do about it — Housing Needs Assessment | COHO Analytics | 191.0 KB |
+| `hna-where-its-heading.html` | Where it&#x27;s heading — Housing Needs Assessment | COHO Analytics | 183.6 KB |
+| `hna-who-lives-here.html` | Who lives here — Housing Needs Assessment | COHO Analytics | 151.8 KB |
 | `housing-authority-guide.html` | Starting a Housing Authority | COHO Analytics | 53.4 KB |
 | `housing-help.html` | If You Need Housing Now | COHO Analytics | 17.2 KB |
 | `housing-legislation-2026.html` | Policy &amp; Legislation | COHO Analytics | 25.7 KB |
-| `housing-needs-assessment.html` | Housing Needs Assessment | COHO Analytics | 265.7 KB |
+| `housing-needs-assessment.html` | Housing Needs Assessment | COHO Analytics | 269.3 KB |
 | `ic-summary.html` | IC Summary — COHO Analytics | 18.2 KB |
-| `index.html` | COHO Analytics · Colorado affordable housing data | 9.7 KB |
+| `index.html` | COHO Analytics · Colorado affordable housing data | 9.8 KB |
 | `insights.html` | Research &amp; Analysis | COHO Analytics | 20.2 KB |
 | `land-banking-awards.html` | Prop 123 Land Banking Awards | COHO Analytics | 13.2 KB |
-| `land-value.html` | Land Value &amp; Negotiation | COHO Analytics | 20.3 KB |
+| `land-value.html` | Land Value &amp; Negotiation | COHO Analytics | 20.4 KB |
 | `lihtc-allocations.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `lihtc-enhancement-ahcia.html` | AHCIA LIHTC Enhancement — Status Update | COHO Analytics | 17.3 KB |
 | `lihtc-guide-for-stakeholders.html` | LIHTC Basics | COHO Analytics | 78.6 KB |
-| `lihtc-opportunity-finder.html` | LIHTC Opportunity Finder | COHO Analytics | 141.4 KB |
+| `lihtc-opportunity-finder.html` | LIHTC Opportunity Finder | COHO Analytics | 141.6 KB |
 | `local-incentives.html` | Local Housing Incentives | COHO Analytics | 9.6 KB |
-| `market-analysis.html` | Market Analysis | COHO Analytics | 159.9 KB |
+| `market-analysis.html` | Market Analysis | COHO Analytics | 159.6 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
-| `member-sign-in.html` | Member sign in | COHO Analytics | 8.8 KB |
+| `member-sign-in.html` | Member sign in | COHO Analytics | 9.5 KB |
 | `methods.html` | Computational Methods | COHO Analytics | 111.3 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
-| `opportunities-hub.html` | Opportunities · COHO Analytics | 7.7 KB |
+| `opportunities-hub.html` | Opportunities · COHO Analytics | 7.8 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
-| `places-hub.html` | Places and need · COHO Analytics | 8.2 KB |
+| `places-hub.html` | Places and need · COHO Analytics | 8.3 KB |
 | `policy-briefs.html` | Housing News | COHO Analytics | 53.6 KB |
-| `policy-hub.html` | Policy and research · COHO Analytics | 7.8 KB |
+| `policy-hub.html` | Policy and research · COHO Analytics | 8.0 KB |
 | `preservation.html` | Preservation Inventory | COHO Analytics | 16.7 KB |
-| `privacy-policy.html` | Privacy Policy | COHO Analytics | 12.7 KB |
-| `recommendation.html` | Recommendation | COHO Analytics | 15.2 KB |
+| `privacy-policy.html` | Privacy Policy | COHO Analytics | 13.3 KB |
+| `recommendation.html` | Recommendation | COHO Analytics | 14.8 KB |
 | `regional.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
-| `research-brief.html` | Research Brief | COHO Analytics | 34.2 KB |
+| `research-brief.html` | Research Brief | COHO Analytics | 34.8 KB |
 | `resident-services.html` | Services in Affordable Housing | COHO Analytics | 27.9 KB |
-| `search.html` | Search · COHO Analytics | 7.7 KB |
-| `select-jurisdiction.html` | Select Jurisdiction | COHO Analytics | 20.7 KB |
-| `sitemap.html` | Sitemap | COHO Analytics | 22.5 KB |
+| `search.html` | Search · COHO Analytics | 8.3 KB |
+| `select-jurisdiction.html` | Select Jurisdiction | COHO Analytics | 24.4 KB |
+| `sitemap.html` | Sitemap | COHO Analytics | 23.1 KB |
 | `state-allocation-map.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `sunday-digest.html` | Sunday Digest | COHO Analytics | 4.2 KB |
-| `terms-of-use.html` | Terms of Use | COHO Analytics | 8.9 KB |
+| `terms-of-use.html` | Terms of Use | COHO Analytics | 9.5 KB |
 | `where-housing-money-goes.html` | Where Colorado's Housing Money Goes | COHO Analytics | 3.4 KB |
 | `working-paper.html` | Instrumenting Housing Need | COHO Analytics | 34.3 KB |
 
@@ -2079,7 +2079,7 @@
 
 ## Test Files
 
-852 test files found.
+855 test files found.
 
 | File | Size |
 |------|------|
@@ -2152,6 +2152,7 @@
 | `test/chfa-qap-calendar.test.js` | 12.9 KB |
 | `test/chfa-rent-limits.test.js` | 11.3 KB |
 | `test/chfa-round-two-brief.test.mjs` | 7.4 KB |
+| `test/chrome-working-place.test.mjs` | 3.4 KB |
 | `test/ci-tools-are-declared.test.mjs` | 9.3 KB |
 | `test/ci-verifies-bot-commits.test.js` | 5.4 KB |
 | `test/co-construction-labor-cost.test.js` | 15.8 KB |
@@ -2290,7 +2291,7 @@
 | `test/election-figures.test.mjs` | 3.1 KB |
 | `test/energy-retrofit-funding.test.js` | 5.7 KB |
 | `test/entitled-land-findings.test.mjs` | 2.0 KB |
-| `test/entry-path-starts-at-jurisdiction.test.mjs` | 18.0 KB |
+| `test/entry-path-starts-at-jurisdiction.test.mjs` | 18.9 KB |
 | `test/epa-sld-local-lookup.test.js` | 13.2 KB |
 | `test/epa-walkability-d4a-distance.test.js` | 14.4 KB |
 | `test/epa-walkability-site-lookup.test.js` | 11.1 KB |
@@ -2300,7 +2301,7 @@
 | `test/equity-pricing-watch.test.mjs` | 6.5 KB |
 | `test/every-gated-artifact-is-rebuildable.test.mjs` | 5.3 KB |
 | `test/every-guard-runs-or-says-why.test.mjs` | 8.5 KB |
-| `test/explanatory-diagrams.test.js` | 31.2 KB |
+| `test/explanatory-diagrams.test.js` | 31.4 KB |
 | `test/export-panel-pdf.test.mjs` | 4.4 KB |
 | `test/f116-r1-matching.test.js` | 7.2 KB |
 | `test/fee-reductions-surfaces.test.js` | 11.0 KB |
@@ -2315,7 +2316,7 @@
 | `test/finder-and-narrative-agree.test.js` | 10.3 KB |
 | `test/finder-chfa-location-points.test.js` | 2.8 KB |
 | `test/finder-thin-data-and-demand.test.js` | 5.7 KB |
-| `test/finish-line-holds.test.mjs` | 15.7 KB |
+| `test/finish-line-holds.test.mjs` | 15.8 KB |
 | `test/fixtures/car-showingtime/202605-0SF.htm` | 1.3 KB |
 | `test/fixtures/car-showingtime/202605-0TC.htm` | 1.1 KB |
 | `test/fixtures/credit-stack/invented.json` | 939 B |
@@ -2363,8 +2364,8 @@
 | `test/growth-figure-agrees.test.js` | 15.7 KB |
 | `test/guided-path-a11y.test.js` | 3.4 KB |
 | `test/guided-path-enters-the-chapters.test.mjs` | 10.6 KB |
-| `test/guided-path-forward-and-doc.test.mjs` | 5.0 KB |
-| `test/guided-path-product-routes.test.js` | 16.7 KB |
+| `test/guided-path-forward-and-doc.test.mjs` | 5.1 KB |
+| `test/guided-path-product-routes.test.js` | 17.2 KB |
 | `test/guides-open-in-hub.test.mjs` | 22.1 KB |
 | `test/hamilton-perry-option.test.js` | 17.7 KB |
 | `test/headship-held-option.test.js` | 13.5 KB |
@@ -2390,7 +2391,7 @@
 | `test/hna-build-rebase-recovery.test.js` | 8.3 KB |
 | `test/hna-car-loader.test.js` | 5.5 KB |
 | `test/hna-cdp-deep-link.test.js` | 8.2 KB |
-| `test/hna-chapter-handoff.test.mjs` | 10.8 KB |
+| `test/hna-chapter-handoff.test.mjs` | 11.3 KB |
 | `test/hna-chas-rerender.test.js` | 2.3 KB |
 | `test/hna-chas-vintage-disclosure.test.js` | 5.4 KB |
 | `test/hna-comparison-place-cost-burden.test.js` | 3.9 KB |
@@ -2457,11 +2458,11 @@
 | `test/home-answer-card.test.js` | 15.8 KB |
 | `test/home-jurisdiction-search.test.js` | 10.5 KB |
 | `test/home-need-map-legend-colors.test.js` | 4.1 KB |
-| `test/home-step-cards-match-destinations.test.js` | 5.4 KB |
+| `test/home-step-cards-match-destinations.test.js` | 5.7 KB |
 | `test/home-value-integrity.test.mjs` | 19.1 KB |
 | `test/homeownership-programs.test.js` | 8.7 KB |
-| `test/homepage-claims.test.js` | 24.1 KB |
-| `test/homepage-job-routing.test.js` | 14.2 KB |
+| `test/homepage-claims.test.js` | 24.4 KB |
+| `test/homepage-job-routing.test.js` | 14.8 KB |
 | `test/homepage-snapshot.test.js` | 16.8 KB |
 | `test/homes-short-agreement.test.js` | 4.4 KB |
 | `test/housekeeping-neutral-defaults.test.js` | 6.2 KB |
@@ -2526,7 +2527,7 @@
 | `test/lof-lazy-oz.test.js` | 1.4 KB |
 | `test/map-container-resize.test.js` | 3.1 KB |
 | `test/map-pane-order.test.js` | 3.6 KB |
-| `test/market-analysis-hub-page.test.mjs` | 67.4 KB |
+| `test/market-analysis-hub-page.test.mjs` | 67.7 KB |
 | `test/market-construction.test.js` | 6.5 KB |
 | `test/market-direction-tab.test.mjs` | 25.6 KB |
 | `test/market-geography-binding.test.mjs` | 17.9 KB |
@@ -2537,8 +2538,8 @@
 | `test/market-types.test.mjs` | 10.9 KB |
 | `test/mcm-palette.test.js` | 1.2 KB |
 | `test/member-chrome-popups.test.mjs` | 4.9 KB |
-| `test/member-short-pages.test.mjs` | 9.6 KB |
-| `test/member-sign-in.test.mjs` | 7.5 KB |
+| `test/member-short-pages.test.mjs` | 9.8 KB |
+| `test/member-sign-in.test.mjs` | 7.7 KB |
 | `test/messaging-need-not-erased.test.js` | 10.4 KB |
 | `test/methodology-registry.test.js` | 2.7 KB |
 | `test/methods-spec-sources.test.mjs` | 6.3 KB |
@@ -2546,6 +2547,7 @@
 | `test/metric-trust-map-metadata.test.js` | 1.6 KB |
 | `test/metric-truth-crosssurface.test.js` | 8.2 KB |
 | `test/mi-supply-co-vs-national.test.js` | 3.9 KB |
+| `test/minify-scripts.test.mjs` | 3.0 KB |
 | `test/mix-check-recommenders.test.mjs` | 16.1 KB |
 | `test/mix-check.test.mjs` | 7.8 KB |
 | `test/mobile-overflow-css-rules-present.test.js` | 5.6 KB |
@@ -2557,7 +2559,7 @@
 | `test/need-severity-is-place-level.test.mjs` | 17.2 KB |
 | `test/neuro-inclusive-brief.test.mjs` | 5.6 KB |
 | `test/news-local-line-matches-old-page.test.js` | 4.7 KB |
-| `test/next-step-link.test.js` | 8.7 KB |
+| `test/next-step-link.test.js` | 9.0 KB |
 | `test/nhpd-coverage.test.js` | 14.1 KB |
 | `test/nlihc-out-of-reach.test.mjs` | 4.7 KB |
 | `test/no-synthesized-chfa-awards.test.js` | 4.5 KB |
@@ -2680,8 +2682,8 @@
 | `test/qct-dda-designation-unknown.test.js` | 10.0 KB |
 | `test/qct-dda-embedded-agreement.test.js` | 8.3 KB |
 | `test/qct-dda-same-origin.test.js` | 3.1 KB |
-| `test/quality-gate.test.js` | 8.6 KB |
-| `test/quality/baseline.json` | 4.0 KB |
+| `test/quality-gate.test.js` | 8.7 KB |
+| `test/quality/baseline.json` | 3.9 KB |
 | `test/quality/words.json` | 2.6 KB |
 | `test/ranking-index-augmentation-present.test.js` | 9.6 KB |
 | `test/ranking-index-county-lihtc.test.js` | 4.7 KB |
@@ -2689,7 +2691,7 @@
 | `test/ranking-scenarios.test.js` | 3.1 KB |
 | `test/rebuild-derived-chain.test.mjs` | 8.9 KB |
 | `test/recommendation-burden-vintages.test.js` | 2.0 KB |
-| `test/recommendation-leads-with-the-conclusion.test.mjs` | 35.2 KB |
+| `test/recommendation-leads-with-the-conclusion.test.mjs` | 35.7 KB |
 | `test/recommendation-transit-zone.test.mjs` | 13.6 KB |
 | `test/redfin-place-market-tracker.test.js` | 4.8 KB |
 | `test/region-membership.test.js` | 4.0 KB |
@@ -2752,8 +2754,9 @@
 | `test/split-lihtc-by-county.js` | 8.3 KB |
 | `test/state-allocations-abbr.test.js` | 3.2 KB |
 | `test/state-housing-laws.test.js` | 6.0 KB |
-| `test/step-count-agreement.test.mjs` | 10.8 KB |
-| `test/step-labels-agree.test.mjs` | 6.9 KB |
+| `test/step-count-agreement.test.mjs` | 11.1 KB |
+| `test/step-count.test.js` | 8.0 KB |
+| `test/step-labels-agree.test.mjs` | 7.3 KB |
 | `test/stewardship-providers.test.js` | 3.8 KB |
 | `test/subject-project-linked-place.test.js` | 4.0 KB |
 | `test/sunday-digest.test.mjs` | 3.3 KB |
@@ -2822,7 +2825,7 @@
 | `test/vintage-badge-fresh-on-return.test.js` | 3.1 KB |
 | `test/walk-bike-access.test.js` | 10.8 KB |
 | `test/walkability-layer.test.js` | 2.7 KB |
-| `test/walkthrough-record.test.mjs` | 12.1 KB |
+| `test/walkthrough-record.test.mjs` | 12.3 KB |
 | `test/wcag-pill-contrast.test.js` | 12.4 KB |
 | `test/website-monitor-config.js` | 1.4 KB |
 | `test/website-monitor-enhanced.js` | 13.2 KB |
@@ -2830,11 +2833,11 @@
 | `test/website-monitor.js` | 3.2 KB |
 | `test/website-monitor.test.js` | 7.4 KB |
 | `test/whats-near.test.js` | 5.9 KB |
-| `test/workflow-next-action-prerequisites.test.js` | 8.3 KB |
+| `test/workflow-next-action-prerequisites.test.js` | 8.4 KB |
 | `test/workflow-outcome-monitor.test.js` | 57.9 KB |
 | `test/workflow-push-dispatches-deploy.test.js` | 7.0 KB |
-| `test/workflow-rail-circles.test.mjs` | 3.9 KB |
-| `test/workflow-rail-truthful.test.js` | 7.2 KB |
+| `test/workflow-rail-circles.test.mjs` | 4.3 KB |
+| `test/workflow-rail-truthful.test.js` | 7.3 KB |
 | `test/workflow-state-set-jurisdiction.test.js` | 8.9 KB |
 | `test/workflows-rebuild-derived-chain.test.mjs` | 11.6 KB |
 | `test/workforce-gap-is-job-based.test.mjs` | 16.5 KB |
@@ -2974,7 +2977,7 @@
 | `.github/workflows/data-refresh.yml` | 5.8 KB |
 | `.github/workflows/data-sentinels-check.yml` | 6.1 KB |
 | `.github/workflows/data-source-monitoring.yml` | 13.7 KB |
-| `.github/workflows/deploy.yml` | 6.0 KB |
+| `.github/workflows/deploy.yml` | 6.5 KB |
 | `.github/workflows/developer-url-health.yml` | 3.3 KB |
 | `.github/workflows/discover-agenda-urls.yml` | 3.5 KB |
 | `.github/workflows/discover-local-resources-weekly.yml` | 6.6 KB |

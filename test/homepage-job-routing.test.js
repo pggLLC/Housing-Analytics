@@ -182,10 +182,16 @@ for (const oldPhrase of [
 // fails here instead of silently recreating the bug.
 // On the rebuilt Home the ownership way in is any link that names for-sale or ownership work. The "Looking for a
 // home?" row (lab #451, 3 Dec 2026) names homebuying help for a household, not for-sale building, and opens Housing
-// help (#/assistance), so it is not an ownership route.
-const ownershipRoutes = homeLinks.filter((l) => /for-sale|ownership|homebuy/i.test(l.text) && /^#\//.test(l.raw) && !/^#\/assistance\b/.test(l.raw));
+// help (#/assistance), so it is not an ownership route; nor is "Help for homebuyers" (#/guide/homebuyer-help, in
+// Home's Housing help area since the one menu, 4 Dec 2026), the buyer programs for a household. The for-sale deal
+// calculator (#/sale-deal, also since then) is the calculator's ownership screen: an ownership route, and not the
+// LIHTC rental mode this guards against.
+const ownershipRoutes = homeLinks.filter((l) => /for-sale|ownership|homebuy/i.test(l.text) && /^#\//.test(l.raw)
+  && !/^#\/assistance\b/.test(l.raw) && !/^#\/guide\/homebuyer-help\b/.test(l.raw));
 assert(ownershipRoutes.length >= 1, 'homepage must offer an ownership route');
+assert(ownershipRoutes.some((l) => home.rebuilds(l.raw) === 'for-sale-market-study.html'), 'an ownership route opens the for-sale market study');
 for (const l of ownershipRoutes) {
+  if (/^#\/sale-deal\b/.test(l.raw)) continue;
   assert.equal(home.rebuilds(l.raw), 'for-sale-market-study.html',
     `"${l.text}" must route to the for-sale market study, not a rental tool (it opens ${l.href})`);
   assert.notEqual(home.rebuilds(l.raw), 'deal-calculator.html',

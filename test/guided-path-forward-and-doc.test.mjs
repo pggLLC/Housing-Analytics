@@ -1,8 +1,9 @@
 // #1837 — three things the guided path must keep true:
-//   F3  every current-step banner from step 1 to 6 offers a FORWARD link to
+//   F3  every current-step banner but the last offers a FORWARD link to
 //       the next step (the only link used to point back to optional context);
-//   F4  the jurisdiction picker's button names the step it lands on (3) and
-//       offers step 2 beside it instead of silently skipping it;
+//   F4  the jurisdiction picker's button names the step it lands on (2) and
+//       offers the optional Opportunity Finder beside it (part of step 1 since
+//       the five steps of 4 Dec 2026; step 2 of seven before);
 //   F6  docs/FINISH-LINE.md lists the same steps, in the same order, with the
 //       same pages as the rail — pinned to the rail, never retyped.
 import assert from 'node:assert/strict';
@@ -34,7 +35,7 @@ function banner(page, completedSteps) {
 
 console.log('guided-path-forward-and-doc (#1837)');
 const STEPS = rail();
-assert.equal(STEPS.length, 7, 'the rail ships seven steps');
+assert.equal(STEPS.length, 5, 'the rail ships five steps (4 Dec 2026; seven before)');
 
 // F3 — forward link on every current-step banner except the last.
 const priorsDone = (i) => STEPS.slice(0, i).map((s) => s.key);
@@ -50,27 +51,27 @@ for (let i = 0; i < STEPS.length; i++) {
   assert.match(r.cls, expectCls, step.href + ' renders the expected state; got ' + r.cls);
   if (i < STEPS.length - 1) {
     assert.ok(r.cta, step.href + ' (step ' + step.num + ') offers a forward link');
-    // The next step, skipping the optional Opportunity Finder: a reader who
-    // has chosen a place is sent on to step 3, as the picker's own button
-    // does (the picker offers step 2 beside it; see F4).
-    const next = STEPS.slice(i + 1).find((s) => s.key !== 'opportunity');
+    // The next step. The optional Opportunity Finder is part of step 1 since
+    // the five steps, so a reader who has chosen a place is sent on to step 2,
+    // as the picker's own button does (the picker offers the finder beside it; see F4).
+    const next = STEPS[i + 1];
     assert.equal(r.cta.getAttribute('href'), next.href, step.href + ' forward link goes to the NEXT step, not back');
     assert.match(r.cta.textContent, /Go on to |Continue to /, 'forward link is worded as an offer');
   } else {
     assert.equal(r.cta, null, 'the last step offers no forward link');
   }
 }
-console.log('  ✓ every step 1-6 banner links forward to the next required step; step 7 does not');
+console.log('  ✓ every step banner but the last links forward to the next step; the last does not');
 
-// F4 — the picker names step 3 and offers step 2.
+// F4 — the picker names step 2 and offers the optional Opportunity Finder.
 const picker = read('select-jurisdiction.html');
 const btn = picker.match(/<button[^>]*id="sjContinueBtn"[^>]*>([\s\S]*?)<\/button>/);
 assert.ok(btn, 'picker continue button exists');
-assert.match(btn[1], /\(step 3\)/, 'the button says which step it lands on');
-assert.match(picker, /id="sjStepTwoNote"[\s\S]*?href="lihtc-opportunity-finder\.html"/, 'step 2 is offered beside the button');
-assert.match(picker, /not required/, 'the note says step 2 is optional');
-assert.equal(STEPS[2].href, 'hna-what-housing-exists.html', 'step 3 is still the needs assessment chapter the button lands on');
-console.log('  ✓ picker button names step 3 and offers step 2');
+assert.match(btn[1], /\(step 2\)/, 'the button says which step it lands on');
+assert.match(picker, /id="sjStepTwoNote"[\s\S]*?href="lihtc-opportunity-finder\.html"/, 'the finder is offered beside the button');
+assert.match(picker, /not required/, 'the note says the finder is optional');
+assert.equal(STEPS[1].href, 'hna-what-housing-exists.html', 'step 2 is still the needs assessment chapter the button lands on');
+console.log('  ✓ picker button names step 2 and offers the Opportunity Finder');
 
 // F6 — the doc table equals the rail.
 const doc = read('docs/FINISH-LINE.md');
@@ -84,6 +85,6 @@ assert.equal(
   JSON.stringify(STEPS.map((s) => ({ num: s.num, label: s.label, href: s.href }))),
   'FINISH-LINE.md steps table matches the rail, row for row'
 );
-assert.ok(!/Six steps/.test(doc), 'the doc no longer says six steps');
+assert.ok(!/(Six|Seven) steps/.test(doc), 'the doc no longer says six or seven steps');
 console.log('  ✓ FINISH-LINE.md steps table matches the rail');
 console.log('\nAll tests passed');

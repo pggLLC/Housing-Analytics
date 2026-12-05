@@ -79,7 +79,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
         <h2 id="msi-why">What members get</h2>
         <p>The free site shows what a town needs. Members get the tools to build a deal that meets it.</p>
         <ul>
-          <li><strong>Market Analysis.</strong> Draw a market area around a site, compare areas, and see how much demand a project could capture.</li>
+          <li><strong>Market study.</strong> Draw a market area around a site, compare areas, and see how much demand a project could capture.</li>
           <li><strong>Full housing needs chapters</strong> for each place. The free site gives a one-page summary.</li>
           <li><strong>Deal Calculator extras.</strong> Lender schedules and side-by-side A/B scenarios.</li>
           <li data-no-source="definition: names of credit types, not figures"><strong>Research library.</strong> Briefs such as 4% and 9% twinning, set-asides and CHFA parking.</li>
@@ -129,6 +129,12 @@ if (!document.getElementById('glossary-script')) { const gs = document.createEle
 document.dispatchEvent(new CustomEvent('nav:rendered'));</script>
 <script src="hub/lab-config.js"></script>
 <script src="hub/page-chrome.js"></script>
+<script src="hub/step-bar.js"></script>
+<script>(function () { var S = window.LabStep, W = window.WorkflowState, G = /^08\d{3}(\d{2})?$/, a = ''; if (!S || !S.working || !S.setWorking) return;
+  try { a = new URLSearchParams(location.search).get('geoid') || ''; } catch (e) { /* no address */ }
+  if (G.test(a)) { var w = S.working(); if (!w || w.geoid !== a) S.setWorking(a, ''); return; }
+  if (S.working() || !W || !W.getJurisdiction) return;
+  try { var j = W.getJurisdiction() || {}, g = String(j.geoid || ''); if (/^08\d{3}(\d{2})?$/.test(g)) S.setWorking(g, String(j.name || j.displayName || '')); } catch (e) { /* no saved place */ } })();</script>
 <script src="hub/nav.js"></script>
 <!-- /member-chrome:scripts -->
 </body>
