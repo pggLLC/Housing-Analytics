@@ -21,12 +21,12 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "99631baa53f6c36cb7a7ba550aea6ff194a33f5d",
+  "commit": "d6695bcf89bc6fd89cdfd914d4f4a73ec380f389",
   "dirty": false
  },
  "files": {
-  "data-hub.html": "1c36ef6739f5bc814f632dde8077e3529a1c15650b5fdb907e754558b9607784",
-  "deal-hub.html": "eb8f35fb9e56bff28220d823ad29c16608ac77a14455c5bb020cbf349cd7ac8b",
+  "data-hub.html": "7784b1f0a6648da5f6bd82d128af8d34c31efd948d1ebfcb6901e348a8f48032",
+  "deal-hub.html": "f2a7db95818f9b7d1c001a8b2242043cdbd62a1c80779c32d0f76711ccbe2e66",
   "hub/access.js": "57bcd7015e335e880046e9cb265404cb60ec0c489fe8463f54c4edede224bc01",
   "hub/attract-housing.css": "714879c70d8e449b9641f64885ef55c69ea2ffb5e76711e55d11611e2944514d",
   "hub/attract-housing.js": "f6617a17909d458f8da7069a2f803cbad09b39a0be6c2ee6d3d8b4fb63622246",
@@ -109,7 +109,7 @@
   "hub/places-combine.js": "895859a244f104ca1944fb43dd2c1ff761dd2e5b75998ee5021bfd5de3ae4e4d",
   "hub/places-more.js": "23693f1cb8bfd0e667df9ae61acac24213f8c53821f909bbe25fa6f65161a3c5",
   "hub/places-state.js": "603e461c97a1739411ffb1ff3fe1de2bf9034d872a0f095f0c934e4b1eb066f3",
-  "hub/places.js": "3b4861babb47dc04472c346a2b03fd915b15b727b4b5330a547719e81e9f9eb1",
+  "hub/places.js": "d5a47e544a68e433404bfd1a67b907e53be7254d0c641715daafc5276b562035",
   "hub/policy-more.js": "fec9e4285efde42475a165e1f8ead545c0072d3b5cada402ef2c3d17a14ab9d4",
   "hub/policy.js": "9d3edeff6ab679de7aace430888914517feca52697bf8a020ba634a27343f08a",
   "hub/profile.css": "d18e7355133687b3c43099751dc234a12da6cbfe743fb65d932e414e171015a2",
@@ -133,16 +133,17 @@
   "hub/text-fit.css": "2f9a594ab90789848a6c65c024c9490b05d731b17cf57a31bc57a2a02a67455a",
   "hub/text-fit.js": "583c08d1ce2e9c0b7fd7cd3baca0bee436da9f3741625d9aa7eb683276ea78f8",
   "hub/tract-capture.js": "4d9a4f76715281663fef4ed35574296f7b0e27029829d676ca9ba90c61de94e6",
+  "hub/type-scale.css": "a31e57e34d040077a261777fdbcde9b23c1999723c4d9754f4a15589f6d43f86",
   "hub/visual-pass.css": "c4ead044c619d3b38e1dfad1a52198b3825a1c770c0c46e5a8f684d03778df45",
   "hub/viz-data.js": "c0705220d4ce398264d6b62c8356c54278f10349d948948018bb2f45ba83a9e2",
   "hub/viz-tip.js": "0d9ccb4a63a5da29953d75fbc47f71d40f57fa2e74afea832b1e02b305dc1dbc",
   "hub/viz.js": "03deea42f4a39ad2856014323f028c4c9b0a7e05037f7c727610cf889922ed99",
   "hub/walk-bike.css": "3585a8a901f75a73a5ca304ab3a90d6b78562dac77471efd0e7ecd4d06ead2ea",
   "hub/walk-bike.js": "0aec13fe89c589f428f075d8ee9903fc29f6492da0a4c872bbe2148701906dac",
-  "index.html": "0ed5ee11860633b1bb785debe00c95f2487a7b0a697129b8d6a656c16e6eb06c",
-  "opportunities-hub.html": "d4d804651b96fe04f995886c7ed7baf4ebf70f2a786ae6cb52747abc335f8db0",
-  "places-hub.html": "114f9909256074791bce85ed81980a08bb5b2782ae6f527f921f5c93c34b0053",
-  "policy-hub.html": "61e48ec1e083c9005004036818f25dc7fb4cda587cebcccafd00751faba28b89"
+  "index.html": "9aa56956713cc2b517aad66d8556e15ea5017f964073c30448899d113413c11d",
+  "opportunities-hub.html": "1d5d46b7ebbf002816f4200b66b2d3cc9fa2680869792b4e1d45e3ae6d331727",
+  "places-hub.html": "fd89091429979d01a36d0f28cf8dbdfbdae552f581070fc8c86851c667d8514f",
+  "policy-hub.html": "951ca00707695c27294bdcf4f6ea83253310514379b1031c2c16a0ebe3ddb204"
  },
  "engines": {
   "js/deal-calculator-math.js": "305fc93936feecf0756732ccf52046adfc2af113ab232abe4769b7ff83701612",

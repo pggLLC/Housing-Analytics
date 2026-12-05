@@ -285,7 +285,7 @@
     if (!h) return 'Homes at this price, not spare homes: renters at other incomes rent them';
     // HUD's count finds no rentals at this rent (small places, rounded counts): say so instead of inventing who rents.
     if (!h.total) return 'Not spare homes. HUD counts no rentals priced for ' + h.g.label + ' in ' + (name || 'this place') + '. The two counts cover different years and HUD rounds small counts, so they can differ.';
-    if (pointTo) return 'Not spare homes: HUD\u2019s count for rents priced for ' + h.g.label + ' is on the ' + pointTo + ' row above';
+    if (pointTo) return 'Not spare homes: HUD\u2019s count for rents priced for ' + h.g.label + ' is in the ' + pointTo + ' note above';
     var who = [], mid = h.total - h.above - h.below - h.vacant;
     if (h.above) who.push(num(h.above) + ' rented by households ' + h.g.aboveLabel);
     if (h.below) who.push(num(h.below) + ' by households ' + h.g.belowLabel + ', who likely pay more than 30% of income');
@@ -329,7 +329,7 @@
       return '<div class="bar-row"><span class="bar ' + cls + '" style="width:calc((100% - 7rem) * ' + (w / 100).toFixed(4) + ')" title="' + esc(what + ', ' + label(b) + ': ' + num(v)) + '"></span>' +
         '<span class="bar-value">' + esc(num(v)) + '</span></div>';
     };
-    var first = rows[0], lead = '';
+    var first = rows[0], lead = '', notes = [];
     if (first && first.households > 0 && first.homes != null) {
       var short = first.households - first.homes, r = first.homes / first.households * 10;
       var cr = county && county.households > 0 && county.homes != null ? county.homes / county.households * 10 : null;
@@ -342,18 +342,22 @@
     var what = 'Renter households and the homes priced for them, by income' + (name ? ', ' + name : '');
     return '<figure class="gap-chart"' + (lead ? ' aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(lead, 'Census ACS, HUD')) + '"' : ' aria-labelledby="gap-chart-title"') + '>' +
       '<figcaption id="gap-chart-title"><strong>' + esc(lead || what) + '</strong>' + (lead ? '<span class="gap-what">' + esc(what) + '</span>' : '') + scope(at || f.at || AT.gap(false)) +
-      '<span class="note">Each row is one income band. A home is priced for a band when its gross rent is no more than 30% of the band\u2019s income limit; renters with higher incomes can also rent it. Every home counted here is already rented, so more homes than renters in a band does not mean spare homes. Running totals, at or below each band, are under each label.</span></figcaption>' +
+      '<span class="note">Each row is one income band. A home is priced for a band when its gross rent is no more than 30% of the band\u2019s income limit; renters with higher incomes can also rent it. Every home counted here is already rented, so more homes than renters in a band does not mean spare homes; who rents those homes is in the fold under the bars. Running totals, at or below each band, are under each label.</span></figcaption>' +
       '<ul class="legend"><li><span class="key households"></span>Renter households in the band</li><li><span class="key homes"></span>Homes priced for the band</li></ul>' +
       '<div class="gap-rows">' + rows.map(function (b) {
+        // A row with more homes than renters gets a note on who rents those homes. The notes sit in one fold under
+        // the chart, each led by its band, so the bars read as one short list on a phone (paul 5 Dec, "go text a+b").
+        if (b.households != null && b.homes != null && b.homes > b.households) {
+          var h = hudRentGroup(aRec, b.from, b.band), first = h ? seen[h.g.key] : null;
+          if (h && !first) seen[h.g.key] = label(b);
+          notes.push('<li class="gap-surplus"><b class="gap-band">' + esc(label(b)) + '</b> ' + esc(surplusNote(h, first, name)) + (h && !first ? ' ' + hudSrc : '') + '</li>');
+        }
         return '<div class="gap-row"><p class="gap-band">' + esc(label(b)) + '<span class="note">Rent ' + esc(b.fromRent == null ? 'up to ' + money(b.rent) : money(b.fromRent + 1) + '\u2013' + money(b.rent)) + '</span>' +
-          '<span class="note gap-cum">At or below: ' + esc(num(b.cumHouseholds)) + (b.cumHouseholds === 1 ? ' renter, ' : ' renters, ') + esc(num(b.cumHomes)) + (b.cumHomes === 1 ? ' home' : ' homes') + '</span>' +
-          (b.households != null && b.homes != null && b.homes > b.households ? (function () {
-            var h = hudRentGroup(aRec, b.from, b.band), first = h ? seen[h.g.key] : null;
-            if (h && !first) seen[h.g.key] = label(b);
-            return '<span class="note gap-surplus">' + esc(surplusNote(h, first, name)) + (h && !first ? ' ' + hudSrc : '') + '</span>';
-          })() : '') + '</p>' +
+          '<span class="note gap-cum">At or below: ' + esc(num(b.cumHouseholds)) + (b.cumHouseholds === 1 ? ' renter, ' : ' renters, ') + esc(num(b.cumHomes)) + (b.cumHomes === 1 ? ' home' : ' homes') + '</span></p>' +
           '<div class="gap-bars">' + bar('households', b.households, 'Renter households', b) + bar('homes', b.homes, 'Homes priced for the band', b) + '</div></div>';
-      }).join('') + '</div><p class="metric-source">' + srcLine([['Census ACS 2020\u20132024', SRC.acsGap], ['HUD FY2026 income limits', SRC.hudIl]]) + '</p>' + whoRents(f, d, name) + '</figure>';
+      }).join('') + '</div>' +
+      (notes.length ? '<details class="gap-notes"><summary>Bands with more homes than renters: who rents them (' + notes.length + ')</summary><ul>' + notes.join('') + '</ul></details>' : '') +
+      '<p class="metric-source">' + srcLine([['Census ACS 2020\u20132024', SRC.acsGap], ['HUD FY2026 income limits', SRC.hudIl]]) + '</p>' + whoRents(f, d, name) + '</figure>';
   }
 
   // Gemini round 10, pick B (paul 11-05): the affordability ladder, a strip under 200 px for the first phone
