@@ -91,12 +91,16 @@ export function blocks(hubPage, palette, opts = {}) {
       // working on, as they do on the hub pages; where it has none, the picker's saved jurisdiction is taken (Codex P2
       // on HA #3205: without it "Your town's housing needs" opened Fruita on these pages). A place in the page's address
       // (?geoid=) comes first and becomes the working place, as the hub step pages do (Codex P2 on HA #3205, sale-deal).
+      // On member pages the bridge is left out: there the working place is also the member's kept site (MEMBER_KEY,
+      // gated/js/whitepaper/member-place.js), which a link may show but only "Make this my site" sets. A ?geoid= link or
+      // the picker's saved place must not overwrite it (RC deploy thread, 5 Dec 2026; backend member-place.test.mjs).
+      // The menu still reads the working place there through hub/step-bar.js.
       '<script src="hub/lab-config.js"></script>\n<script src="hub/page-chrome.js"></script>\n<script src="hub/step-bar.js"></script>\n' +
-      '<script>(function () { var S = window.LabStep, W = window.WorkflowState, G = /^08\\d{3}(\\d{2})?$/, a = \'\'; if (!S || !S.working || !S.setWorking) return;\n' +
+      (opts.public ? '<script>(function () { var S = window.LabStep, W = window.WorkflowState, G = /^08\\d{3}(\\d{2})?$/, a = \'\'; if (!S || !S.working || !S.setWorking) return;\n' +
       '  try { a = new URLSearchParams(location.search).get(\'geoid\') || \'\'; } catch (e) { /* no address */ }\n' +
       '  if (G.test(a)) { var w = S.working(); if (!w || w.geoid !== a) S.setWorking(a, \'\'); return; }\n' +
       '  if (S.working() || !W || !W.getJurisdiction) return;\n' +
-      '  try { var j = W.getJurisdiction() || {}, g = String(j.geoid || \'\'); if (/^08\\d{3}(\\d{2})?$/.test(g)) S.setWorking(g, String(j.name || j.displayName || \'\')); } catch (e) { /* no saved place */ } })();</script>\n' +
+      '  try { var j = W.getJurisdiction() || {}, g = String(j.geoid || \'\'); if (/^08\\d{3}(\\d{2})?$/.test(g)) S.setWorking(g, String(j.name || j.displayName || \'\')); } catch (e) { /* no saved place */ } })();</script>\n' : '') +
       '<script src="hub/nav.js"></script>' +
       (opts.public ? '' : '\n<script>/* On a member page, the header\'s Members link is the current one. */\n' +
       'document.querySelectorAll(\'.site-nav a[data-hub="members"]\').forEach(function (a) { a.setAttribute(\'aria-current\', \'page\'); });</script>'))
