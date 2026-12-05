@@ -1,4 +1,4 @@
-// The one menu: four menus (Get help, Town or county, Build a deal, Learn; site map gate 2, 4 Dec 2026) and Members, the fifth. Each opens a panel
+// The one menu: four menus (Town or county, Build a deal, Learn, Get help; site map gate 2, 4 Dec 2026; Get help at the right end, 5 Dec) and Members, before Get help. Each opens a panel
 // listing its pages with one line on what each answers.
 // Pages rebuilt in the lab open here; the rest open the live site, and the panel says which.
 (function (global) {
@@ -15,14 +15,6 @@
   // the place you are working on, as the steps do. The five steps are the path strip on Build a deal (PATH below), not
   // menu entries.
   var MENUS = [
-    { id: 'help', title: 'Get help', question: 'I need a place to live', summary: 'Help to rent, buy or keep a home in Colorado.', hub: '#/assistance', views: ['assistance'], groups: [
-      { title: 'Housing help', about: 'Rent help, eviction help, buying a home, and where to search.', items: [
-        { label: 'Housing help', lab: '#/assistance', desc: 'Rent help, eviction help and vouchers. English y español.', also: [
-          { label: 'Help for renters', lab: '#/guide/renter-help', desc: 'Rent help, eviction and legal help, and vouchers.' }] },
-        { label: 'Help for homebuyers', lab: '#/guide/homebuyer-help', desc: 'Down payment help, grants and tax relief for Colorado buyers.' },
-        { label: 'Find an affordable rental', out: 'https://www.coloradohousingsearch.com/', desc: 'Income-restricted rentals on ColoradoHousingSearch.com.' },
-        { label: 'Housing help line', out: 'https://coloradohousingconnects.org/', desc: 'Colorado Housing Connects, free: 1-844-926-6632.' }] }
-    ] },
     { id: 'places', title: 'Town or county', question: 'How much housing does my town or county need, and what can it do?', summary: 'For towns, counties and housing authorities.', hub: '#/places', views: ['places', 'place', 'report'], groups: [
       { title: 'Your place', about: 'One town, county or community: its need, its plan and its options.', items: [
         { placed: true, placePage: true, label: 'Housing needs', lab: '#/place/0828745', desc: 'Need by income level. Summary free; chapters for members.', also: [
@@ -44,6 +36,8 @@
           { label: 'Multifamily lens', lab: '#/places/multifamily', desc: 'Apartment stock, tenure, rent and cost burden.' },
           // paul, 4 Dec 2026 (Places history card: "Free 15-year card + menu link"): the deep dive's history chapter.
           { label: 'Historical trends', lab: '#/places/deep-dive?tab=history', desc: 'Colorado tax credit awards each year since 1987, stock growth and project size.' }] },
+        // paul, 5 Dec 2026 ("which is better own page?"): Colorado's housing since 1940, in the state study's chapters.
+        { label: 'Colorado then and now', lab: '#/places/then-and-now', desc: 'Homes, rents, owning and crowding since 1940, chapter by chapter.' },
         { label: 'Economy and building costs', lab: '#/places/economy', desc: 'Rates, jobs and inflation that shape deals.', also: [
           { label: 'Construction costs', lab: '#/places/costs', desc: 'Apartment building prices since 2020, and what happened.' }] }] }
     ] },
@@ -105,6 +99,14 @@
         { label: 'Browse the data', lab: '#/data/explorer', desc: 'Every data file behind the site, listed or mapped.', also: [
           { label: 'Data map', lab: '#/data/map', desc: 'Every geographic dataset on a map.' }] },
         { label: 'Glossary', lab: '#/data/glossary', desc: 'Plain definitions of tax credit and housing terms.' }] }
+    ] },
+    { id: 'help', title: 'Get help', question: 'I need a place to live', summary: 'Help to rent, buy or keep a home in Colorado.', hub: '#/assistance', views: ['assistance'], groups: [
+      { title: 'Housing help', about: 'Rent help, eviction help, buying a home, and where to search.', items: [
+        { label: 'Housing help', lab: '#/assistance', desc: 'Rent help, eviction help and vouchers. English y español.', also: [
+          { label: 'Help for renters', lab: '#/guide/renter-help', desc: 'Rent help, eviction and legal help, and vouchers.' }] },
+        { label: 'Help for homebuyers', lab: '#/guide/homebuyer-help', desc: 'Down payment help, grants and tax relief for Colorado buyers.' },
+        { label: 'Find an affordable rental', out: 'https://www.coloradohousingsearch.com/', desc: 'Income-restricted rentals on ColoradoHousingSearch.com.' },
+        { label: 'Housing help line', out: 'https://coloradohousingconnects.org/', desc: 'Colorado Housing Connects, free: 1-844-926-6632.' }] }
     ] }
   ];
   // The five steps from a town to a deal (paul picked "5 steps", 4 Dec 2026): the path strip at the top of Build a deal,
@@ -323,6 +325,16 @@
       (it.desc ? '<span class="mega-desc">' + esc(it.desc) + '</span>' : '') + '</a>';
   }
 
+  // The pages an entry folds in (it.also), as one small "Also:" line under it (paul, 5 Dec 2026: the larger menu
+  // told him more about each hub). Each link keeps its one-line description as a tooltip and for screen readers.
+  function alsoLine(it) {
+    var xs = (it.also || []).filter(function (x) { return href(x) != null; });
+    if (!xs.length) return '';
+    return '<p class="mega-also"><span class="mega-also-k">Also:</span> ' + xs.map(function (x) {
+      return '<a href="' + esc(href(x)) + '"' + (x.desc ? ' title="' + esc(x.desc) + '" aria-label="' + esc(x.label + ': ' + x.desc) + '"' : '') + (x.out ? ' rel="noopener"' : '') + '>' + esc(x.label) + (x.members ? MEMBERS_TAG : '') + '</a>';
+    }).join('<span aria-hidden="true"> · </span>') + '</p>';
+  }
+
   // The path strip (site map, 4 Dec 2026: "the 5 steps are a path, not menu items"): the five steps in order and
   // numbered, at the top of Build a deal, in one even row. Each opens on the place you are working on, as the step bar
   // does, and the title says which. A step's side route is one small "Or:" line under its text (design review, 4 Dec
@@ -347,7 +359,7 @@
       var items = g.items.filter(function (it) { return href(it) != null && !skip[target(it)]; });
       // A run label (it.run) closes the list so far and opens a new one under a small subhead.
       var body = '<ul>' + items.map(function (it, i) {
-        return (it.run ? (i ? '</ul>' : '') + '<h3 class="mega-run">' + esc(it.run) + '</h3>' + (i ? '<ul>' : '') : '') + '<li>' + link(it) + '</li>';
+        return (it.run ? (i ? '</ul>' : '') + '<h3 class="mega-run">' + esc(it.run) + '</h3>' + (i ? '<ul>' : '') : '') + '<li>' + link(it) + alsoLine(it) + '</li>';
       }).join('') + '</ul>';
       if (items[0] && items[0].run) body = body.replace(/^<ul>(<h3 class="mega-run">[^<]*<\/h3>)/, '$1<ul>');
       return items.length ? { n: items.length + 1, html: '<div class="mega-group"' + (g.team ? ' data-team-only' : '') + '><h2 class="mega-title">' + esc(g.title) + '</h2>' + body + '</div>' } : null;
@@ -381,11 +393,15 @@
 
   function render() {
     var nav = document.getElementById('site-nav');
-    nav.innerHTML = '<ul class="menus">' +
-      MENUS.map(function (m) {
-      return '<li class="menu"><button type="button" class="menu-button" aria-expanded="false" aria-controls="mega-' + m.id + '" data-menu="' + m.id + '">' +
+    // Get help sits at the right end, after Members (paul, 5 Dec 2026: "get help should be at the right of the menu,
+    // not the first"); on a phone that is the last row of the Menu sheet.
+    var li = function (m) {
+      return '<li class="menu' + (m.id === 'help' ? ' menu-help' : '') + '"><button type="button" class="menu-button" aria-expanded="false" aria-controls="mega-' + m.id + '" data-menu="' + m.id + '">' +
         esc(m.title) + '<span class="chev" aria-hidden="true"></span></button>' + panel(m) + '</li>';
-    }).join('') + membersMenu() + '</ul>' +
+    };
+    nav.innerHTML = '<ul class="menus">' +
+      MENUS.filter(function (m) { return m.id !== 'help'; }).map(li).join('') + membersMenu() +
+      MENUS.filter(function (m) { return m.id === 'help'; }).map(li).join('') + '</ul>' +
       '<span class="nav-utilities">' +
       [['#/search', 'search', 'Search', 'nav-search']].map(function (u) {
         var to = PORT ? PORT.href(u[0]) : u[0];
@@ -453,7 +469,7 @@
     var mine = function (it) { return it.lab && (at === it.lab || at.indexOf(it.lab + '/') === 0); };
     var m = MENUS.filter(function (x) { return x.groups.some(function (g) { return g.items.some(function (it) { return mine(it) || (it.also || []).some(mine); }); }); })[0] || menuFor(view);
     // The resident guides belong to Get help, though guides as a kind belong to Learn.
-    if (/^#\/(assistance|guide\/(renter-help|homebuyer-help))$/.test(at.replace(/\/$/, ''))) m = MENUS[0];
+    if (/^#\/(assistance|guide\/(renter-help|homebuyer-help))$/.test(at.replace(/\/$/, ''))) m = MENUS.filter(function (x) { return x.id === 'help'; })[0];
     // On the member site, a member page (developer-*, dossiers) belongs to Members.
     var file = location.pathname.split('/').pop() || '';
     if (SIGNED_IN && ON_MEMBER_SITE && (/^developer/.test(file) || /\/dossiers\//.test(location.pathname))) m = MEMBERS_MENU;

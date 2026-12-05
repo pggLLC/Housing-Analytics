@@ -4,6 +4,8 @@
 .ah-lanes { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 0; }
 .ah-lanes a { padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 600; }
 .ah-lanes a.on { background: var(--pine); border-color: var(--pine); color: var(--on-fill); }
+.ah-switches .ah-use { margin-top: .5rem; }
+.ah-cost p { max-width: 68ch; }
 .ah-top { list-style: none; margin: .75rem 0 0; padding: 0; display: grid; gap: .55rem; }
 .ah-top li { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); column-gap: .6rem; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .75rem; }
 .ah-top-n { grid-row: span 2; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--pine); color: var(--on-fill); font-weight: 800; }

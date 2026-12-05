@@ -21,6 +21,21 @@
     laws: 'data/policy/state-housing-laws.json'
   };
   var ROUTE = '#/places/attract-housing';
+  // The Prop 123 switch (restructure thread, 5 Dec 2026): ?p123=no shows the path for a town that does not use
+  // Prop 123. It leaves out the moves that only matter for Prop 123 eligibility and leads with the moves that work
+  // in every town. Nothing is removed from the default view.
+  var P123_ONLY = { 'fast-track': true, commitment: true, counting: true };
+  var NO_LEAD = ['zoning', 'contribution', 'land_bank_public_land', 'pha', 'priority'];
+  var LAND_NO_P123 = 'From 31 December 2027, housing on land owned by housing authorities, school districts, colleges, transit agencies and affordable housing nonprofits gets administrative approval under HB26-1001.';
+  // One address for every link on the page, so the lane, the Prop 123 switch and the picked town carry over.
+  function link(o) {
+    var q = [];
+    if (o.lane && o.lane !== 'all') q.push('lane=' + o.lane);
+    if (o.use === 'no') q.push('p123=no');
+    if (o.g) q.push('g=' + encodeURIComponent(o.g));
+    if (o.at) q.push('at=' + o.at);
+    return ROUTE + (q.length ? '?' + q.join('&') : '');
+  }
 
   // Primary sources, each with the date it was issued or read.
   var S = {
@@ -35,7 +50,10 @@
     plans: { t: 'DOLA, housing needs assessments and action plans (SB24-174)', u: 'https://dlg.colorado.gov/housing-plans', d: 'read 5 Nov 2026' },
     toc: { t: 'HB24-1313, Housing in Transit-Oriented Communities', u: 'https://leg.colorado.gov/bills/hb24-1313', d: 'signed 2024' },
     pha: { t: 'C.R.S. 29-4-227, housing authority property tax exemption', u: 'https://colorado.public.law/statutes/crs_29-4-227', d: 'current' },
-    hb1001: { t: 'HB26-1001, housing on qualifying properties', u: 'https://leg.colorado.gov/bills/hb26-1001', d: '2026' }
+    hb1001: { t: 'HB26-1001, housing on qualifying properties', u: 'https://leg.colorado.gov/bills/hb26-1001', d: '2026' },
+    faq: { t: 'DOLA, Proposition 123 frequently asked questions', u: 'https://cdola.colorado.gov/prop-123-frequently-asked-questions', d: 'read 5 Dec 2026' },
+    deadlines: { t: 'DOLA, Proposition 123 deadlines and timeframes', u: 'https://cdola.colorado.gov/deadlines-and-timeframes', d: 'read 5 Dec 2026' },
+    hdg: { t: 'DOLA Division of Housing, Housing Development Grant funds', u: 'https://doh.colorado.gov/housing-development-grant-funds-hdg', d: 'read 5 Dec 2026' }
   };
   function cite(k) { var x = Array.isArray(k) ? k : [k], s = S[x[0]]; return '<a href="' + esc(s.u) + '">' + esc(s.t) + '</a>' + (x[1] ? ', ' + esc(x[1]) : '') + ', ' + esc(s.d); }
   function src(keys) { return '<p class="metric-source">Source: ' + keys.map(cite).join('; ') + '.</p>'; }
@@ -132,7 +150,7 @@
   // amber = for-sale only. Drawn as HTML so labels wrap at 390px; the figure carries its own text alternative.
   var DOT = { both: 'Rental and for-sale', rental: 'Rental only', sale: 'For-sale only' };
   function laneKey(l) { return l.rental && l.sale ? 'both' : l.rental ? 'rental' : 'sale'; }
-  function ladder(all, lane) {
+  function ladder(all, lane, use) {
     var alt = TIERS.map(function (t) {
       return 'Tier ' + t.n + ', ' + t.name + ': ' + all.filter(function (x) { return x.tier === t.n; }).map(function (x) { return x.short + ' (' + DOT[laneKey(x.lanes)].toLowerCase() + ')'; }).join(', ');
     }).join('. ') + '.';
@@ -141,24 +159,51 @@
         return '<li class="ah-rung ah-rung-' + t.n + '"><p class="ah-rung-name"><span class="ah-rung-n">' + t.n + '</span>' + esc(t.name) + '</p><ul class="ah-dots">' +
           all.filter(function (x) { return x.tier === t.n; }).map(function (x) {
             var k = laneKey(x.lanes), off = lane !== 'all' && !x.lanes[lane];
-            return '<li class="ah-dot ah-dot-' + k + (off ? ' ah-off' : '') + '"><a href="' + ROUTE + (lane !== 'all' ? '?lane=' + lane + '&' : '?') + 'at=ah-' + esc(x.id) + '" data-jump="ah-' + esc(x.id) + '">' + esc(x.short) + '</a></li>';
+            return '<li class="ah-dot ah-dot-' + k + (off ? ' ah-off' : '') + '"><a href="' + esc(link({ lane: lane, use: use, at: 'ah-' + x.id })) + '" data-jump="ah-' + esc(x.id) + '">' + esc(x.short) + '</a></li>';
           }).join('') + '</ul></li>';
       }).join('') + '</ol>' +
       '<p class="ah-key" aria-hidden="true">' + Object.keys(DOT).map(function (k) { return '<span class="ah-dot ah-dot-' + k + '">' + esc(DOT[k]) + '</span>'; }).join(' ') + '</p>' +
       '<p class="metric-source">Source: tiers 1 and 2 from ' + cite(['qap']) + ' and ' + cite(['dola']) + '; tiers 3 and 4 from the Local Incentives tool catalog. The order inside tiers 3 and 4 is our judgment.</p></figure>';
   }
 
-  function laneSwitch(lane) {
+  function laneSwitch(lane, use, g) {
     var opts = [['all', 'All homes'], ['rental', 'Rental'], ['sale', 'For-sale']];
-    return '<nav class="ah-lanes" aria-label="Show moves for">' + opts.map(function (o) {
-      return '<a href="' + ROUTE + (o[0] === 'all' ? '' : '?lane=' + o[0]) + '"' + (o[0] === lane ? ' aria-current="true" class="on"' : '') + '>' + esc(o[1]) + '</a>';
-    }).join('') + '</nav>';
+    var uses = [['yes', 'Using Prop 123'], ['no', 'Not using Prop 123']];
+    return '<div class="ah-switches"><nav class="ah-lanes" aria-label="Show moves for">' + opts.map(function (o) {
+      return '<a href="' + esc(link({ lane: o[0], use: use, g: g })) + '"' + (o[0] === lane ? ' aria-current="true" class="on"' : '') + '>' + esc(o[1]) + '</a>';
+    }).join('') + '</nav><nav class="ah-lanes ah-use" aria-label="Does the town use Prop 123?">' + uses.map(function (o) {
+      return '<a href="' + esc(link({ lane: lane, use: o[0], g: g })) + '"' + (o[0] === use ? ' aria-current="true" class="on"' : '') + '>' + esc(o[1]) + '</a>';
+    }).join('') + '</nav></div>';
   }
 
-  function top5(all, lane) {
-    var five = all.filter(function (x) { return lane === 'all' || x.lanes[lane]; }).slice(0, 5);
+  // What a town gives up when it does not use Prop 123, and what still applies. Each line quotes its source.
+  function costLine() {
+    var quotes = '<ul class="mi-list">' +
+      '<li>DOLA: projects “may be eligible to apply for Proposition 123 funds if their project is located in a jurisdiction with an approved commitment.”</li>' +
+      '<li>DOLA: “Counties cannot make a filing for municipalities within their jurisdiction.”</li>' +
+      '<li>DOLA: “Programs from the Office of Homeless Initiatives are exempt from filing a commitment through Proposition 123.”</li>' +
+      '<li>CHFA’s plan, p. 23: “If an application is outside of a Proposition 123 eligible jurisdiction and does not meet DOH gap funding eligibility described below, or if there are insufficient Proposition 123 gap funds, DOH will provide a loan with 2.5 percent interest and a 40-year amortization schedule.” Reading this as DOH’s fallback loan for projects outside Prop 123 towns is our interpretation.</li>' +
+      '<li>DOLA’s Housing Development Grant lists “Non-Profit Developers,” “Housing Authorities” and “Local Governments” as grantees, with no Prop 123 condition.</li>' +
+      '<li>DOLA’s deadlines page: late filings are due 1 November 2027 (two years) or 1 November 2028 (one year), and both end 31 December 2029.</li></ul>';
+    return '<section id="ah-cost" class="ah-sec ah-cost"><h2>What a town gives up</h2>' +
+      '<p><strong>Projects inside the town can’t get Prop 123 money.</strong> A county’s filing doesn’t cover its towns. DOLA’s homelessness programs are the one exception.</p>' +
+      '<ul class="mi-list"><li>A tax credit rental can still get DOH gap money. If it misses DOH’s usual gap criteria, the fallback is a loan at 2.5% amortized over 40 years (our reading of CHFA’s plan). Projects that meet those criteria get DOH’s regular gap terms instead.</li>' +
+      '<li>DOLA’s Housing Development Grant has no Prop 123 condition.</li>' +
+      '<li>The choice can change: a town can still file by 1 November 2027 or 1 November 2028.</li>' +
+      '<li>SB24-174 needs assessment duties apply either way.</li></ul>' +
+      (T.fold ? T.fold('What the sources say', 'Six dated quotes.', quotes, { id: 'ah-cost-q', level: 3 }) : quotes) +
+      src([['faq', 'eligibility and filing questions'], ['qap', 'p. 23'], 'hdg', 'deadlines', 'plans']) + '</section>';
+  }
+
+  function top5(all, lane, use) {
+    var list = all.filter(function (x) { return lane === 'all' || x.lanes[lane]; });
+    if (use === 'no') list = list.slice().sort(function (a, b) {
+      var i = NO_LEAD.indexOf(a.id), j = NO_LEAD.indexOf(b.id);
+      return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || all.indexOf(a) - all.indexOf(b);
+    });
+    var five = list.slice(0, 5);
     return '<ol class="ah-top">' + five.map(function (x, i) {
-      return '<li><span class="ah-top-n">' + (i + 1) + '</span><a href="' + ROUTE + (lane !== 'all' ? '?lane=' + lane + '&' : '?') + 'at=ah-' + esc(x.id) + '" data-jump="ah-' + esc(x.id) + '"><strong>' + esc(x.title) + '</strong></a><span class="ah-top-why">' + esc(x.kind === 'rule' ? x.why.split('. ')[0].replace(/\.$/, '') + '.' : x.what) + '</span></li>';
+      return '<li><span class="ah-top-n">' + (i + 1) + '</span><a href="' + esc(link({ lane: lane, use: use, at: 'ah-' + x.id })) + '" data-jump="ah-' + esc(x.id) + '"><strong>' + esc(x.title) + '</strong></a><span class="ah-top-why">' + esc(x.kind === 'rule' ? x.why.split('. ')[0].replace(/\.$/, '') + '.' : x.what) + '</span></li>';
     }).join('') + '</ol>';
   }
 
@@ -210,7 +255,7 @@
   function gate(ok, label, text, source, missWord) {
     return '<li class="ah-gate ' + (ok ? 'ah-yes' : 'ah-no') + '"><p class="ah-gate-head"><span class="ah-pill">' + (ok ? 'On DOLA’s list' : esc(missWord || 'Not on DOLA’s list')) + '</span> <strong>' + esc(label) + '</strong></p><p>' + text + '</p>' + source + '</li>';
   }
-  function townCheck(d, m, g) {
+  function townCheck(d, m, g, use) {
     var D = global.LocalIncentivesData, opts = options(m);
     var pick = '<label class="opp-menu ah-pick"><span>Town or county</span><select data-ah-pick="g"><option value="">Choose one</option>' + opts.map(function (o) {
       return '<option value="' + esc(o.id) + '"' + (o.id === g ? ' selected' : '') + '>' + esc(o.name) + '</option>';
@@ -238,10 +283,13 @@
         (hna.length ? hna.map(function (h) { return '<a href="' + esc(h.url) + '">' + esc(h.title) + '</a>, ' + esc(h.date); }).join('; ') + '.'
           : esc(name) + ' is not on DOLA’s list of approved assessments.') + (req ? ' What state law asks of ' + esc(name) + ': ' + esc(req) + '.' : ''),
         T.source(hm.label || 'DOLA approved housing needs assessments', hm.url || S.plans.u, 'as of ' + (hm.as_of || '')));
-      body = (p.inheritsFrom ? '<p class="note">' + esc(cleanName(p.name)) + ' is a CDP, so ' + esc(name) + '’s answers apply.</p>' : '') + '<ul class="ah-gates">' + ft + cm + hn + '</ul>' +
+      body = (p.inheritsFrom ? '<p class="note">' + esc(cleanName(p.name)) + ' is a CDP, so ' + esc(name) + '’s answers apply.</p>' : '') + '<ul class="ah-gates">' + (use === 'no' ? hn : ft + cm + hn) + '</ul>' +
         '<p><a class="button-link secondary" href="#/places/incentives/' + esc(subject) + '">Fees, land and funds on record for ' + esc(name) + ' →</a></p>';
     }
-    return '<section id="ah-check" tabindex="-1" class="ah-sec"><h2>Check a town</h2><p>DOLA publishes three lists that can be checked for any Colorado county or municipality. Together they show whether a place has passed the tier 1 gates. For fee waivers, land and local funds, open the place’s full incentives record.</p>' + pick + body + '</section>';
+    var intro = use === 'no'
+      ? 'The Prop 123 lists don’t apply to a town that doesn’t use Prop 123, so only DOLA’s list of approved needs assessments is shown. SB24-174 needs assessment duties apply whether or not the town uses Prop 123. For fee waivers, land and local funds, open the place’s full incentives record.'
+      : 'DOLA publishes three lists that can be checked for any Colorado county or municipality. Together they show whether a place has passed the tier 1 gates. For fee waivers, land and local funds, open the place’s full incentives record.';
+    return '<section id="ah-check" tabindex="-1" class="ah-sec"><h2>Check a town</h2><p>' + intro + '</p>' + pick + body + '</section>';
   }
 
   function params() { var h = location.hash || '', q = h.indexOf('?'); return new URLSearchParams(q > -1 ? h.slice(q + 1) : ''); }
@@ -264,9 +312,22 @@
     if (!s.data || !global.LocalIncentivesData) return T.head({ kind: 'guide', crumbs: crumbs, title: title }) + (s.error ? '<p class="callout">' + esc(s.error) + '</p>' : '<p role="status" class="note">Loading…</p>');
     var d = s.data, m = build(d), all = moves(d, m);
     var lane = { rental: 'rental', sale: 'sale' }[params.get('lane')] || 'all';
+    var use = params.get('p123') === 'no' ? 'no' : 'yes', no = use === 'no';
+    if (no) all = all.filter(function (x) { return !P123_ONLY[x.id]; }).map(function (x) {
+      return x.id === 'land_bank_public_land' ? Object.assign({}, x, { note: LAND_NO_P123, src: ['hb1001'] }) : x;
+    });
     var g = params.get('g') || '';
     var p123 = d.prop123, ftSrc = (p123.sources || {}).fast_track || {};
-    return T.head({
+    var head = no ? {
+      kind: 'guide', crumbs: crumbs, title: title,
+      answer: 'A town that doesn’t use Prop 123 can still get affordable homes built. Zoning that already allows the project, a local contribution, public land and a housing authority partner work in every town. The cost: projects inside the town can’t get Prop 123 money.',
+      meta: 'Rental and for-sale, for a town without a Prop 123 commitment. The order comes from what state law and agency rules require and reward. It is not a prediction of any town’s chances.',
+      facts: [
+        { value: '7 pts', label: 'CHFA points for a housing authority as sole or majority general partner, in any town', source: 'CHFA QAP 5.B.4.b', href: S.qap.u },
+        { value: '2.5%', label: 'DOH fallback gap loan, 40-year amortization, for a tax credit rental outside a Prop 123 town that misses DOH’s usual gap criteria (our reading)', source: 'CHFA QAP p. 23', href: S.qap.u },
+        { value: '1 Nov 2027', label: 'Next date a town can file a Prop 123 commitment, for 2028 and 2029', source: 'DOLA deadlines, read 5 Dec 2026', href: S.deadlines.u }
+      ]
+    } : {
       kind: 'guide', crumbs: crumbs, title: title,
       // The page story (paul 11-06): the deadline that matters most leads; the order's basis moves to the line below.
       answer: 'By 1 January 2027 a town needs a 90-day fast-track review that DOLA has verified, or projects inside it lose Prop 123 money. ' + esc(String(p123.fast_track_count)) + ' places have one. Below are the first five moves, then every move in order.',
@@ -277,31 +338,35 @@
         { value: String(p123.commitment_met_count), label: 'Places DOLA lists as fully compliant for 2024-2026', source: 'DOLA, ' + p123.updated, href: ((p123.sources || {}).fully_compliant || {}).page || S.filings.u },
         { value: '7 pts', label: 'CHFA points for a housing authority as sole or majority general partner', source: 'CHFA QAP 5.B.4.b', href: S.qap.u }
       ]
-    }) +
-      laneSwitch(lane) +
-      '<section id="ah-first" class="ah-sec"><h2>The first five moves' + (lane === 'all' ? '' : ' for ' + (lane === 'rental' ? 'rental' : 'for-sale') + ' homes') + '</h2>' + top5(all, lane) + '</section>' +
+    };
+    return T.head(head) +
+      laneSwitch(lane, use, g) +
+      '<section id="ah-first" class="ah-sec"><h2>The first five moves' + (lane === 'all' ? '' : ' for ' + (lane === 'rental' ? 'rental' : 'for-sale') + ' homes') + (no ? ' without Prop 123' : '') + '</h2>' + top5(all, lane, use) + '</section>' +
+      (no ? costLine() : '') +
       // Where a town stands comes right after the five moves, so a reader can act on them (paul 11-06).
-      townCheck(d, m, g) +
+      townCheck(d, m, g, use) +
       T.means([
-        { text: 'Tier 1 moves are gates: without them, a project in the town cannot get Prop 123 money or cannot compete for tax credits. The other tiers earn points, cut cost or keep projects coming.' }
+        { text: no ? 'Tier 1 moves are gates: without them, a project in the town cannot compete for tax credits. They apply in every town, with or without Prop 123. The other tiers earn points, cut cost or keep projects coming.'
+          : 'Tier 1 moves are gates: without them, a project in the town cannot get Prop 123 money or cannot compete for tax credits. The other tiers earn points, cut cost or keep projects coming.' }
       ]) +
-      T.onThisPage([{ id: 'ah-check', title: 'Check a town' }, { id: 'ah-ladder', title: 'Every move' }, { id: 'ah-t1', title: 'Opens the door' }, { id: 'ah-t2', title: 'Earns points' }, { id: 'ah-t3', title: 'Cuts cost' }, { id: 'ah-t4', title: 'Keeps them coming' }, { id: 'ah-method', title: 'How we ranked' }], true) +
-      '<section id="ah-ladder" tabindex="-1" class="ah-sec"><h2>Every move, by tier</h2>' + ladder(all, lane) + '</section>' +
+      T.onThisPage([].concat(no ? [{ id: 'ah-cost', title: 'What a town gives up' }] : [], [{ id: 'ah-check', title: 'Check a town' }, { id: 'ah-ladder', title: 'Every move' }, { id: 'ah-t1', title: 'Opens the door' }, { id: 'ah-t2', title: 'Earns points' }, { id: 'ah-t3', title: 'Cuts cost' }, { id: 'ah-t4', title: 'Keeps them coming' }, { id: 'ah-method', title: 'How we ranked' }]), true) +
+      '<section id="ah-ladder" tabindex="-1" class="ah-sec"><h2>Every move, by tier</h2>' + ladder(all, lane, use) + '</section>' +
       TIERS.map(function (t) {
         var moves = all.filter(function (x) { return x.tier === t.n; });
-        var body = '<p class="ah-q">' + esc(t.q) + (t.n > 2 ? ' No rule sets the order here; it is our judgment of how much each move saves and how fast a town can act.' : '') + '</p>' +
+        var body = '<p class="ah-q">' + esc(no && t.n === 2 ? 'Does it raise a CHFA score?' : t.q) + (t.n > 2 ? ' No rule sets the order here; it is our judgment of how much each move saves and how fast a town can act.' : '') + '</p>' +
           '<div class="ah-cards">' + moves.map(function (x) { return card(x, lane); }).join('') + '</div>';
         // Tiers 3 and 4 fold shut on the page (paul, 10 Nov: phone length); tiers 1 and 2 stay open.
         if (t.n > 2 && global.LabTpl && global.LabTpl.fold) return '<section id="ah-t' + t.n + '" tabindex="-1" class="ah-sec">' + global.LabTpl.fold(t.n + '. ' + esc(t.name), esc(t.q) + ' ' + moves.length + ' moves.', body, { id: 'ah-t' + t.n + '-h' }) + '</section>';
         return '<section id="ah-t' + t.n + '" tabindex="-1" class="ah-sec"><h2>' + t.n + '. ' + esc(t.name) + '</h2>' + body + '</section>';
       }).join('') +
       '<section id="ah-method" tabindex="-1" class="ah-sec"><h2>How we ranked</h2><ul class="mi-list">' +
-      '<li><strong>Tier 1</strong> holds moves a state rule makes a gate: without them a project cannot get Prop 123 money, or cannot compete for tax credits.</li>' +
-      '<li><strong>Tier 2</strong> holds moves a state rule rewards: CHFA scoring points or extra Prop 123 counting credit.</li>' +
+      (no ? '<li><strong>Not using Prop 123</strong> leaves out the three moves that only matter for Prop 123: fast-track review, the commitment and the homes that count extra. Switch to “Using Prop 123” to see them.</li>' : '') +
+      '<li><strong>Tier 1</strong> holds moves a state rule makes a gate: without them a project ' + (no ? 'cannot compete for tax credits.' : 'cannot get Prop 123 money, or cannot compete for tax credits.') + '</li>' +
+      '<li><strong>Tier 2</strong> holds moves a state rule rewards: ' + (no ? 'CHFA scoring points.' : 'CHFA scoring points or extra Prop 123 counting credit.') + '</li>' +
       '<li><strong>Tiers 3 and 4</strong> hold the local tools in Colorado law. No state rule ranks them, so their order is our judgment, and each card shows how many Colorado places already use the tool.</li>' +
       '<li>There is no single score, and no forecast of whether a project will be funded. CHFA keeps its discretion: scoring “does not operate to vest in an Applicant or project any right” to credits.</li>' +
-      '<li>Only Colorado rules and records are used. The CHFA plan covers rental tax credit deals; for-sale homes rely on Prop 123 and DOLA programs instead.</li></ul>' +
-      src([['qap', 'Section 5, p. 41'], 'dola']) + '</section>' +
+      '<li>Only Colorado rules and records are used. The CHFA plan covers rental tax credit deals; ' + (no ? 'for-sale homes rely on DOLA programs such as the Housing Development Grant, and on local tools.' : 'for-sale homes rely on Prop 123 and DOLA programs instead.') + '</li></ul>' +
+      src(no ? [['qap', 'Section 5, p. 41'], 'hdg'] : [['qap', 'Section 5, p. 41'], 'dola']) + '</section>' +
       T.next('What to do next', [{ href: '#/places/incentives', label: 'See what your town already has →' }, { href: '#/places', label: 'Open your town\u2019s needs assessment', secondary: true }, { href: '#/finder', label: 'Where 4% and 9% deals fit', secondary: true }]);
   }
 

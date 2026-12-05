@@ -1,0 +1,66 @@
+/* Tighter type and spacing (paul 5 Dec 2026, "go text a+b"; proposal https://claude.ai/artifact/UtqMHFnL1J9Skb7ouSviHS).
+   Loads last, after text-fit.css, so it is the one place the page type scale is set. Body text stays 16px, notes
+   never drop under 13px, colours and fonts are unchanged. Measured on the live site before building: titles,
+   line height and padding were the parts that were big; body text was not. */
+
+/* Line height 1.6 -> 1.5 on running text. */
+body { line-height: 1.5; }
+main p, main li, main dd { line-height: 1.5; }
+.callout { line-height: 1.45; }
+
+/* Titles. Page title 48 -> 36px on desktop and 32 -> 28px on phones; Home's hero title 50 -> 40px. */
+main h1, .page-head h1 { font-size: clamp(28px, 2.6vw + 12px, 36px); line-height: 1.12; }
+main .home-hero h1 { font-size: clamp(28px, 2.6vw + 14px, 40px); line-height: 1.1; }
+main h2 { font-size: 22px; line-height: 1.25; margin-top: 1.5rem; }
+main h3 { font-size: 17px; line-height: 1.3; }
+.page-answer, .lede { font-size: 17px; line-height: 1.45; }
+.page-kind { margin-bottom: 4px; }
+
+/* Spacing around blocks. */
+.page-head { padding-top: 12px; padding-bottom: 12px; }
+.callout { margin: 1rem 0; }
+.next-step { margin-top: 1.5rem; padding: 1rem; }
+.gap-chart, .viz { padding: 1rem; margin-bottom: 1.25rem; }
+.fact-strip li { padding: .7rem .85rem; }
+
+@media (max-width: 600px) {
+  main h2 { font-size: 20px; }
+  .page-answer, .lede { font-size: 16px; }
+  /* The breadcrumb stays on one line and scrolls sideways; its links keep their 44px tap height. */
+  .crumbs ol { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .crumbs ol::-webkit-scrollbar { display: none; }
+  .fact-strip { gap: .5rem; }
+  .gap-chart, .viz { padding: .75rem; }
+}
+
+/* Rental market check and place pages: the notes on bands with more homes than renters, in one fold under the bars
+   (site/places.js gapChart). Styled like the Source folds. */
+.gap-notes { margin: .5rem 0 .75rem; border-top: 1px solid var(--line); }
+.gap-notes > summary { display: flex; align-items: center; gap: .4rem; min-height: 44px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink-soft); list-style: none; }
+.gap-notes > summary::-webkit-details-marker { display: none; }
+.gap-notes > summary::after { content: ""; flex: none; width: .4rem; height: .4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.gap-notes[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.gap-notes > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.gap-notes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.gap-notes li { font-size: 14px; color: var(--ink-soft); }
+.gap-notes li .gap-band { display: block; color: var(--ink); font-weight: 600; }
+
+/* Home, "Who it's for": on phones each role is one line by name; the help row keeps its line (English y español).
+   Wider screens keep the full rows. */
+@media (max-width: 600px) {
+  .home-who > .hw-list > li:not(.hh-help) .hw-what { display: none; }
+  .home-who > .hw-list > li:not(.hh-help) .hw-row { padding-top: .35rem; padding-bottom: .35rem; }
+}
+
+/* Home hero: five sizes instead of twelve (paul 5 Dec, "text variation still large"). Title 34px, headline figures
+   26px, titles 18px, text 16px, small print 13-14px. The tags and source links come up from 11-12px to 13px. */
+main .home-hero h1 { font-size: clamp(28px, 1.6vw + 16px, 34px); line-height: 1.12; }
+.home-hero .hh-fig { font-size: 26px; }
+.home-hero h2, .home-hero .hh-path-t, .home-hero .hh-steps b { font-size: 18px; }
+.home-hero .lede, .home-hero .hh-steps li { font-size: 16px; }
+.home-hero .hh-try, .home-hero .hh-find label { font-size: 16px; }
+.home-hero .hw-go { font-size: 16px; }
+.home-hero .hh-free, .home-hero .hw-what, .home-hero .hf-why { font-size: 14px; }
+.home-hero .hh-kicker, .home-hero .hh-tag, .home-hero .hh-s, .home-hero summary { font-size: 13px; }
+.home-hero .hh-path-go { font-size: 16px; }
+.home-hero .hl-s, .home-hero .metric-source { font-size: 13px; }
