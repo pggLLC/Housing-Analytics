@@ -718,7 +718,7 @@
     if (s.error) return T.head({ kind: 'guide', crumbs: crumbs, title: 'Research brief' }) + '<p class="callout">' + esc(s.error) + '</p>';
     if (!s.data) return T.head({ kind: 'guide', crumbs: crumbs, title: 'Research brief' }) + '<p role="status" class="note">Loading the brief…</p>';
     var b = briefList(s.data.feed).filter(function (x) { return x.id === id; })[0];
-    if (!b) return T.head({ kind: 'guide', crumbs: crumbs, title: 'Brief not found' }) + '<p>This research brief is not in the list. <a href="#/guides?at=research-all">All research</a></p>';
+    if (!b) return T.head({ kind: 'guide', crumbs: crumbs, title: 'Brief not found' }) + '<p>This research brief is not in the list. <a href="#/research">Research library</a></p>';
     var fees = null;
     if (b.related_data === 'data/policy/fee-reductions.json') {
       var f = UI.load({ fees: 'data/policy/fee-reductions.json' });
@@ -740,7 +740,7 @@
         var href = safeHref(a.link), t = esc(a.title || a.link || 'Source');
         return '<li>' + (href ? '<a href="' + esc(href) + '">' + t + '</a>' : t + ' (link unavailable)') + ([a.source, a.date].filter(Boolean).length ? '<span class="research-meta">' + esc([a.source, a.date].filter(Boolean).join(' · ')) + '</span>' : '') + '</li>';
       }).join('') + '</ol>') + '</section></article>' +
-      T.next('Next', [{ href: '#/guides?at=research-all', label: 'All research →' }, { href: '#/news', label: 'Housing news', secondary: true }]);
+      T.next('Next', [{ href: '#/research', label: 'Research library →' }, { href: '#/news', label: 'Housing news', secondary: true }]);
   }
 
   // The publishers the research draws on, as the old Research page listed them under "Data Sources & Methodology"
@@ -767,8 +767,135 @@
   // its own address (#/research/brief/<id>).
   function research(params, parts) {
     if (parts && parts[1] === 'brief') return brief(decodeURIComponent(parts[2] || ''));
-    history.replaceState(null, '', '#/guides?at=research-all');
-    return Shell.views.guides();
+    return library(params);
+  }
+
+  // ---------- Research library (#/research) ----------
+  // One list of everything COHO has written for the public (paul picked option A, 4 Dec 2026: "every brief and paper,
+  // sortable"): the source-reviewed briefs and the research catalog's papers, analysis, guides and data pages. Search
+  // it, sort it newest, oldest or A to Z, and narrow it by type, topic or place. Every choice is kept in the address
+  // (#/research?q=&sort=&type=&topic=&place=), so a narrowed list can be shared and Back returns to it. Free items
+  // only: member briefs stay on the member site's own library. On a phone the controls fold behind one "Filter and
+  // sort" button. Topic and place come from the briefs, which carry them; a catalog page has neither, so it leaves the
+  // list when a topic or a place is chosen.
+  var RL_TYPES = { current: 'Policy status', analysis: 'Analysis', papers: 'Paper', reference: 'Guide', data: 'Data' };
+  var RL_SORTS = [['new', 'Newest first'], ['old', 'Oldest first'], ['az', 'A to Z']];
+  // A region a brief names only to say where it applies broadly is not a place to filter by.
+  var RL_NOT_PLACE = { 'Colorado': 1, 'United States': 1 };
+  function libraryItems(cat, feed) {
+    var out = briefList(feed).map(function (b) {
+      return { title: String(b.title || ''), href: '#/research/brief/' + encodeURIComponent(b.id), type: 'Brief', kind: b.source_reviewed ? 'Source-reviewed brief' : 'Research brief',
+        topic: String(b.policy_topic || ''), places: (b.regions || []).filter(function (r) { return typeof r === 'string' && !RL_NOT_PLACE[r]; }),
+        date: day(b.generated) || '', dated: 'Published', desc: String(b.takeaway || b.summary || '').split(/(?<=\.)\s+(?=[A-Z])/)[0] };
+    });
+    ((cat && cat.entries) || []).forEach(function (e) {
+      var lab = LAB_ROUTE[e.url] || (global.LabNav && global.LabNav.movedHref(e.url)) || null;
+      out.push({ title: String(e.title || ''), href: lab || LIVE + e.url, live: !lab, type: RL_TYPES[e.section] || 'Guide', kind: e.type || '', topic: '', places: [],
+        date: e.updated || e.published || '', dated: e.updated ? 'Updated' : 'Published', keep: e.updated || e.published ? '' : KEEP[e.maintenance] || '', desc: String(e.summary || '') });
+    });
+    return out;
+  }
+  function libraryHref(st) {
+    var q = new URLSearchParams();
+    if (st.q && st.q.trim()) q.set('q', st.q);
+    if (st.sort && st.sort !== 'new') q.set('sort', st.sort);
+    ['type', 'topic', 'place'].forEach(function (k) { if (st[k]) q.set(k, st[k]); });
+    var t = q.toString();
+    return '#/research' + (t ? '?' + t : '');
+  }
+  // The items a choice leaves, in its order. Exported for the checks.
+  function libraryPick(items, st) {
+    var words = String(st.q || '').toLowerCase().split(/\s+/).filter(Boolean);
+    var hit = items.filter(function (it) {
+      var text = (it.title + ' ' + it.desc + ' ' + it.kind + ' ' + it.topic + ' ' + it.places.join(' ')).toLowerCase();
+      return words.every(function (w) { return text.indexOf(w) > -1; }) && (!st.type || it.type === st.type) &&
+        (!st.topic || it.topic === st.topic) && (!st.place || it.places.indexOf(st.place) > -1);
+    });
+    var az = function (a, b) { return a.title.localeCompare(b.title); };
+    // Undated items go last in either date order, A to Z among themselves.
+    var byDate = function (dir) { return function (a, b) { return a.date && b.date ? (a.date < b.date ? -dir : a.date > b.date ? dir : az(a, b)) : a.date ? -1 : b.date ? 1 : az(a, b); }; };
+    return hit.sort(st.sort === 'az' ? az : st.sort === 'old' ? byDate(1) : byDate(-1));
+  }
+  function libraryState(params, items) {
+    var get = function (k) { return params && typeof params.get === 'function' ? String(params.get(k) || '').slice(0, 120) : ''; };
+    var has = function (k, v) { return items.some(function (it) { return k === 'place' ? it.places.indexOf(v) > -1 : it[k] === v; }); };
+    // The search keeps its spaces as typed (a trailing space is the next word starting); matching splits on them.
+    var st = { q: get('q').replace(/^\s+/, ''), sort: get('sort'), type: get('type'), topic: get('topic'), place: get('place') };
+    if (!RL_SORTS.some(function (x) { return x[0] === st.sort; })) st.sort = 'new';
+    // A choice the list no longer has (a renamed topic in an old link) is dropped rather than showing nothing.
+    ['type', 'topic', 'place'].forEach(function (k) { if (st[k] && !has(k, st[k])) st[k] = ''; });
+    return st;
+  }
+  function libraryOptions(items, key) {
+    var seen = {};
+    items.forEach(function (it) { (key === 'place' ? it.places : [it[key]]).forEach(function (v) { if (v) seen[v] = (seen[v] || 0) + 1; }); });
+    return Object.keys(seen).sort(function (a, b) { return a.localeCompare(b); }).map(function (v) { return [v, seen[v]]; });
+  }
+  function library(params) {
+    var crumbs = T.trail('policy', 'Research library');
+    var s = UI.load({ cat: 'data/insights/catalog.json', feed: BRIEFS });
+    var head = function (meta) { return T.head({ kind: 'hub', kindLabel: 'Library', crumbs: crumbs, title: 'Research library', answer: 'Every COHO brief, paper and guide in one list. Search it, sort it, or narrow it by type, topic or place.', meta: meta }); };
+    if (s.error) return head() + '<p class="callout">' + esc(s.error) + '</p>';
+    if (!s.data) return head() + '<p role="status" class="note">Loading the research list…</p>';
+    var items = libraryItems(s.data.cat, s.data.feed), st = libraryState(params, items), shown = libraryPick(items, st);
+    var narrowed = !!(st.q.trim() || st.type || st.topic || st.place);
+    var select = function (key, label, all, opts) {
+      return '<div class="rl-field"><label for="rl-' + key + '">' + label + '</label><select id="rl-' + key + '" data-rl="' + key + '">' +
+        (all ? '<option value="">' + esc(all) + '</option>' : '') + opts.map(function (o) {
+          return '<option value="' + esc(o[0]) + '"' + (st[key] === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>';
+        }).join('') + '</select></div>';
+    };
+    var count = function (o) { return [o[0], o[0] + ' (' + o[1] + ')']; };
+    var controls = '<form class="rl-controls" role="search" aria-label="Search and filter the research" data-rl-form>' +
+      '<button type="button" class="rl-toggle" aria-expanded="' + (narrowed ? 'true' : 'false') + '" aria-controls="rl-panel" data-rl-toggle>Filter and sort' + (narrowed ? ' <span class="rl-on">(on)</span>' : '') + '</button>' +
+      '<div class="rl-panel' + (narrowed ? ' is-open' : '') + '" id="rl-panel">' +
+      '<div class="rl-field rl-search"><label for="rl-q">Search</label><input id="rl-q" type="search" data-rl="q" value="' + esc(st.q) + '" placeholder="Title, topic or place" autocomplete="off"></div>' +
+      select('sort', 'Sort', '', RL_SORTS) +
+      select('type', 'Type', 'All types', libraryOptions(items, 'type').map(count)) +
+      select('topic', 'Topic', 'All topics', libraryOptions(items, 'topic').map(count)) +
+      select('place', 'Place', 'All places', libraryOptions(items, 'place').map(count)) +
+      '</div></form>';
+    var meta = function (it) {
+      return [it.date ? it.dated + ' ' + (longDate(it.date) || it.date) : it.keep, it.topic, it.places.join(', ')].filter(Boolean).join(' · ');
+    };
+    var list = shown.length ? '<ul class="rl-list">' + shown.map(function (it) {
+      return '<li class="rl-item"><span class="page-kind">' + esc(it.type) + (it.kind && it.kind !== it.type ? ' · ' + esc(it.kind) : '') + '</span>' +
+        '<a class="rl-title' + (it.live ? ' is-live' : '') + '" href="' + esc(it.href) + '">' + esc(it.title) + (it.live ? ' <span class="live-tag">live site ↗</span>' : '') + '</a>' +
+        (it.desc ? '<p class="rl-desc">' + esc(it.desc) + '</p>' : '') + (meta(it) ? '<p class="research-meta">' + esc(meta(it)) + '</p>' : '') + '</li>';
+    }).join('') + '</ul>' : '<p class="callout">Nothing in the library matches. <a href="#/research">Show everything</a></p>';
+    return head(esc(items.length + ' items, all free to read')) + controls +
+      '<p class="rl-count" role="status" aria-live="polite">' + (narrowed ? 'Showing ' + shown.length + ' of ' + items.length + ' · <a href="' + esc(libraryHref({ sort: st.sort })) + '">Clear filters</a>' : 'Showing all ' + items.length + ', ' + esc(RL_SORTS.filter(function (x) { return x[0] === st.sort; })[0][1].toLowerCase())) + '</p>' +
+      list + '<p class="note">Members also see the member briefs in the member site’s own library.</p>' +
+      T.source('COHO research catalog and policy briefs', LIVE + 'insights.html', s.data.cat.meta && s.data.cat.meta.updated) +
+      T.next('Next', [{ href: '#/guide/methods', label: 'Methods →' }, { href: '#/news', label: 'Housing news', secondary: true }]);
+  }
+  // A change to any control rewrites the address (replaced, so Back leaves the library rather than undoing a keystroke),
+  // redraws the list and puts the focus back where it was, with the caret at the end of the search.
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    var rlRedraw = function (ev) {
+      var el = ev.target;
+      if (!el || !el.getAttribute || !el.getAttribute('data-rl')) return;
+      var form = el.closest('[data-rl-form]');
+      if (!form) return;
+      var st = {};
+      Array.prototype.forEach.call(form.querySelectorAll('[data-rl]'), function (c) { st[c.getAttribute('data-rl')] = c.value; });
+      history.replaceState(null, '', libraryHref(st));
+      var id = el.id, at = el.value.length;
+      Shell.render();
+      var back = document.getElementById(id);
+      if (back) { back.focus(); if (back.setSelectionRange && back.type === 'search') back.setSelectionRange(at, at); }
+    };
+    document.addEventListener('input', function (ev) { if (ev.target && ev.target.id === 'rl-q') rlRedraw(ev); });
+    document.addEventListener('change', function (ev) { if (ev.target && ev.target.id !== 'rl-q') rlRedraw(ev); });
+    document.addEventListener('submit', function (ev) { if (ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-rl-form')) ev.preventDefault(); });
+    document.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest && ev.target.closest('[data-rl-toggle]');
+      if (!b) return;
+      var on = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(on));
+      var p = document.getElementById(b.getAttribute('aria-controls'));
+      if (p) p.classList.toggle('is-open', on);
+    });
   }
   function h3(html) { return String(html).replace(/<h2(\s|>)/g, '<h3$1').replace(/<\/h2>/g, '</h3>'); }
   function researchSection() {
@@ -897,5 +1024,5 @@
   Shell.views.digest = digest;
   Shell.views.money = moneyPage;
   Shell.views.research = research;
-  global.LabPolicyMore = { researchSection: researchSection, ballotSummary: ballotSummary, BALLOT_FILES: BALLOT_FILES, elections: elections, money: moneyPage, research: research, LAB_ROUTE: LAB_ROUTE, ELECTION: ELECTION };
+  global.LabPolicyMore = { researchSection: researchSection, libraryItems: libraryItems, libraryPick: libraryPick, libraryState: libraryState, libraryHref: libraryHref, ballotSummary: ballotSummary, BALLOT_FILES: BALLOT_FILES, elections: elections, money: moneyPage, research: research, LAB_ROUTE: LAB_ROUTE, ELECTION: ELECTION };
 })(window);
