@@ -93,6 +93,15 @@ def main():
                 reg[region][lab] = add(reg[region].get(lab, 0), v)
                 state[lab] = add(state.get(lab, 0), v)
         missing = sorted(set(regions) - set(rows))
+        # Every statewide file carries all 64 counties (AGENTS.md). A county
+        # HUD's file leaves out gets a record with reported: false and no
+        # units, which is not the same as a measured zero.
+        for fips in missing:
+            name, region = regions[fips]
+            counties[fips] = {"name": name, "region": region, "reported": False, "units": {}}
+        for fips, c in counties.items():
+            c.setdefault("reported", True)
+        counties = dict(sorted(counties.items()))
         assert not any(c["region"] == "Not matched to a region" for c in counties.values()), y
         years[y] = {"colorado": state, "regions": reg, "counties": counties, "counties_not_listed": missing}
     out = {
@@ -109,7 +118,7 @@ def main():
                 "Null means HUD suppressed or did not report the count. A region or state total with a null part is null.",
                 "LIHTC rows in the 2009-2013 files are left out: not a HUD program and not in HUD's summary row.",
                 "Program names change over the years (e.g. Section 8 NC/SR becomes Project Based Section 8 in 2014).",
-                "A county missing from a year's file (counties_not_listed) had no HUD-assisted units reported that year; a blank count in the 2009-2013 files is zero.",
+                "Every year lists all 64 counties. A county HUD's file leaves out has reported: false and no units (not a zero); it is also named in counties_not_listed and adds nothing to region and state totals. A blank count in the 2009-2013 files is zero.",
                 "HUD's 'no county code' rows are kept as 'County not known' so the state total matches HUD's.",
             ],
             "series_break": {"between": ["2013", "2014"],

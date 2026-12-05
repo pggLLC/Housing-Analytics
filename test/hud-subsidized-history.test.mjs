@@ -15,8 +15,14 @@ test('carries a dated, linked HUD source and the renter label', () => {
   assert.deepEqual(years, Array.from({ length: 17 }, (_, i) => String(2009 + i)));
 });
 
-test('Colorado counties only, every county placed in a region', () => {
+test('Colorado counties only, all 64 in every year, every county placed in a region', () => {
   for (const y of years) {
+    const real = Object.keys(d.years[y].counties).filter((f) => f !== 'unknown');
+    assert.equal(real.length, 64, y);
+    for (const f of d.years[y].counties_not_listed) {
+      assert.equal(d.years[y].counties[f].reported, false, `${y} ${f}`);
+      assert.deepEqual(d.years[y].counties[f].units, {}, `${y} ${f}`);
+    }
     for (const [fips, c] of Object.entries(d.years[y].counties)) {
       assert.ok(fips === 'unknown' || /^08\d{3}$/.test(fips), `${y} ${fips}`);
       assert.ok(c.region && c.region !== 'Not matched to a region', `${y} ${fips}`);
