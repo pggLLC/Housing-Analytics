@@ -89,9 +89,13 @@ export function blocks(hubPage, palette, opts = {}) {
       (r ? '<script>window.LAB_ROOT = ' + JSON.stringify(r) + ';</script>\n' : '') +
       // The step bar's working place (hub/step-bar.js LabStep) lets the menu's place links open on the place you are
       // working on, as they do on the hub pages; where it has none, the picker's saved jurisdiction is taken (Codex P2
-      // on HA #3205: without it "Your town's housing needs" opened Fruita on these pages).
+      // on HA #3205: without it "Your town's housing needs" opened Fruita on these pages). A place in the page's address
+      // (?geoid=) comes first and becomes the working place, as the hub step pages do (Codex P2 on HA #3205, sale-deal).
       '<script src="hub/lab-config.js"></script>\n<script src="hub/page-chrome.js"></script>\n<script src="hub/step-bar.js"></script>\n' +
-      '<script>(function () { var S = window.LabStep, W = window.WorkflowState; if (!S || !S.working || S.working() || !W || !W.getJurisdiction) return;\n' +
+      '<script>(function () { var S = window.LabStep, W = window.WorkflowState, G = /^08\\d{3}(\\d{2})?$/, a = \'\'; if (!S || !S.working || !S.setWorking) return;\n' +
+      '  try { a = new URLSearchParams(location.search).get(\'geoid\') || \'\'; } catch (e) { /* no address */ }\n' +
+      '  if (G.test(a)) { var w = S.working(); if (!w || w.geoid !== a) S.setWorking(a, \'\'); return; }\n' +
+      '  if (S.working() || !W || !W.getJurisdiction) return;\n' +
       '  try { var j = W.getJurisdiction() || {}, g = String(j.geoid || \'\'); if (/^08\\d{3}(\\d{2})?$/.test(g)) S.setWorking(g, String(j.name || j.displayName || \'\')); } catch (e) { /* no saved place */ } })();</script>\n' +
       '<script src="hub/nav.js"></script>' +
       (opts.public ? '' : '\n<script>/* On a member page, the header\'s Members link is the current one. */\n' +

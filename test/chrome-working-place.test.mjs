@@ -21,17 +21,23 @@ for (const f of pages) {
   check(bar > -1 && nav > bar, f + ': hub/step-bar.js does not load before hub/nav.js');
   const m = block.match(/<script>(\(function \(\) \{ var S = window\.LabStep[\s\S]*?)<\/script>/);
   check(!!m && m.index < nav, f + ': no working-place bridge before the menu');
+  if (m && bridge && m[1] !== bridge) check(false, f + ': its working-place bridge differs from the other pages (rebuild it)');
   if (m) bridge = m[1];
 }
 // The bridge, run: no step-bar place and a saved jurisdiction -> the jurisdiction; a step-bar place wins.
-const run = (working, jur) => {
+const run = (working, jur, search) => {
   let set = null;
   const LabStep = { working: () => working, setWorking: (g, l) => { set = [g, l]; } };
-  vm.runInNewContext(bridge, { window: { LabStep, WorkflowState: { getJurisdiction: () => jur } } });
+  vm.runInNewContext(bridge, { URLSearchParams, location: { search: search || '' }, window: { LabStep, WorkflowState: { getJurisdiction: () => jur } } });
   return set;
 };
 check(JSON.stringify(run(null, { geoid: '08031', name: 'Denver County' })) === '["08031","Denver County"]', 'the saved jurisdiction is not taken');
 check(run({ geoid: '08077', label: 'Mesa County' }, { geoid: '08031', name: 'Denver County' }) === null, 'the step bar’s place was overwritten');
 check(run(null, { geoid: '12345' }) === null && run(null, null) === null, 'a bad or missing jurisdiction was taken');
+// A place in the address wins over the step bar's and the picker's (Codex P2 on HA #3205: the bar named the saved
+// county while the page was on another).
+check(JSON.stringify(run({ geoid: '08077', label: 'Mesa County' }, { geoid: '08077' }, '?geoid=08031')) === '["08031",""]', 'the address place did not become the working place');
+check(run({ geoid: '08031', label: 'Denver County' }, null, '?geoid=08031') === null, 'the same place was set again');
+check(run(null, null, '?geoid=99999') === null, 'a bad address place was taken');
 console.log(fails.length ? 'FAIL chrome-working-place (' + (n - fails.length) + ' of ' + n + '):\n  ' + fails.join('\n  ') : 'PASS chrome-working-place (' + n + ' checks, ' + pages.length + ' pages)');
 process.exitCode = fails.length ? 1 : 0;
