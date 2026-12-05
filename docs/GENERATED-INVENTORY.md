@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T06:01:05.260Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T06:07:41.789Z. Do not edit by hand.
 
 ---
 
@@ -2052,7 +2052,7 @@
 | `data/policy/vacancy-tax.json` | 45.8 KB | ✅ | — |
 | `data/policy/where-to-build-context.json` | 34.0 KB | ✅ | — |
 | `data/policy_briefs.json` | 951.8 KB | ✅ | — |
-| `data/policy_briefs_curated.json` | 440.9 KB | ✅ | — |
+| `data/policy_briefs_curated.json` | 457.4 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
 | `data/polymarket-data.json` | 20.0 KB | ✅ | — |
 | `data/polymarket-history.json` | 261.7 KB | ✅ | — |
@@ -2066,7 +2066,7 @@
 | `data/reports/data-source-health.json` | 7.6 KB | ✅ | — |
 | `data/reports/developer-url-health.json` | 26.9 KB | ✅ | — |
 | `data/reports/repo-link-audit.json` | 1.92 MB | ✅ | — |
-| `data/research-journal.json` | 44.4 KB | ✅ | — |
+| `data/research-journal.json` | 45.9 KB | ✅ | — |
 | `data/resort-workforce-housing-programs.json` | 158.8 KB | ✅ | — |
 | `data/schema/semantic-label-evidence.json` | 6.0 KB | ✅ | — |
 | `data/source-registry.json` | 6.2 KB | ✅ | — |
@@ -2079,7 +2079,7 @@
 
 ## Test Files
 
-855 test files found.
+856 test files found.
 
 | File | Size |
 |------|------|
@@ -2754,6 +2754,7 @@
 | `test/split-lihtc-by-county.js` | 8.3 KB |
 | `test/state-allocations-abbr.test.js` | 3.2 KB |
 | `test/state-housing-laws.test.js` | 6.0 KB |
+| `test/state-housing-study-brief.test.mjs` | 5.4 KB |
 | `test/step-count-agreement.test.mjs` | 11.1 KB |
 | `test/step-count.test.js` | 8.0 KB |
 | `test/step-labels-agree.test.mjs` | 7.3 KB |

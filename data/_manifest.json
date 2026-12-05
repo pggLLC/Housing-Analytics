@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-05T06:01:41.227Z",
+    "generated_at": "2026-12-05T06:08:24.096Z",
     "root": "data/",
     "file_count": 2021,
-    "total_size_bytes": 249592392,
+    "total_size_bytes": 249610803,
     "kinds": {
       "json": 1972,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-05T06:01:37.464Z",
+      "mtime": "2026-12-05T06:08:20.037Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -39550,7 +39550,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16274,
-      "mtime": "2026-12-05T06:01:39.099Z",
+      "mtime": "2026-12-05T06:08:22.021Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39574,7 +39574,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-05T06:01:38.713Z",
+      "mtime": "2026-12-05T06:08:21.577Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -43116,8 +43116,8 @@
     {
       "path": "policy_briefs_curated.json",
       "kind": "json",
-      "size_bytes": 451531,
-      "mtime": "2026-12-04T02:14:18.467Z",
+      "size_bytes": 468412,
+      "mtime": "2026-12-05T06:07:25.786Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43125,7 +43125,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "briefs",
-      "primary_array_length": 18,
+      "primary_array_length": 19,
       "primary_array_first_keys": [
         "id",
         "title",
@@ -43459,8 +43459,8 @@
     {
       "path": "research-journal.json",
       "kind": "json",
-      "size_bytes": 45425,
-      "mtime": "2026-11-29T23:27:07.404Z",
+      "size_bytes": 46955,
+      "mtime": "2026-12-05T06:07:25.792Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -43469,7 +43469,7 @@
       ],
       "key_count": 3,
       "primary_array_key": "entries",
-      "primary_array_length": 15,
+      "primary_array_length": 16,
       "primary_array_first_keys": [
         "id",
         "type",
