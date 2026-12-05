@@ -147,7 +147,7 @@ html:not(.coho-team) .mega-group[data-team-only] { display: none; }
   .mega-key { display: none; }
   .nav-utilities { margin: .5rem 0 0; flex-direction: column; align-items: stretch; gap: 0; }
   .nav-utilities a { border-bottom: 1px solid var(--line); padding: 0 .5rem; min-height: 44px; }
-  .nav-members { min-height: 44px !important; }
+  .nav-members { min-height: 44px !important; border-bottom: 1px solid var(--line) !important; }
 }
 /* Design review, 4 Dec 2026 (paul: "utterly ux professional"; benchmarked on Census, Urban, USWDS and GOV.UK):
    at most two columns of links, a 16px label over one 14px line, spacing on an 8px grid, one heading style, and the
