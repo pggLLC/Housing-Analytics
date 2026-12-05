@@ -3749,6 +3749,7 @@
       }
       placeSiteMarker(e.latlng.lat, e.latlng.lng);
       analyzeNewSite(e.latlng.lat, e.latlng.lng);
+      _setPrecision('click');
     });
 
     // Address-based site selection via free US Census Geocoder.
@@ -3764,6 +3765,22 @@
    * (STATE=08), then fires the existing placeSiteMarker + runAnalysis
    * flow — same code path as a map click.
    */
+  // How exact the site's point is (paul, 5 Dec 2026): a short tag after the address status line, always shown, the
+  // full sentence on tap (js/address-geocode.js). kind: exact | street | click | device; null clears it (typed
+  // coordinates are the reader's own numbers).
+  function _setPrecision(kind, src) {
+    var status = document.getElementById('pmaAddressStatus');
+    if (!status || !status.parentNode) return;
+    var tag = document.getElementById('pmaPrecision');
+    if (!tag) {
+      tag = document.createElement('span');
+      tag.id = 'pmaPrecision';
+      status.parentNode.insertBefore(tag, status.nextSibling);
+    }
+    var G = window.CohoGeocode;
+    tag.innerHTML = kind && G && G.precisionTag ? G.precisionTag(kind, src) : '';
+  }
+
   function _wireAddressSearch() {
     var input = document.getElementById('pmaAddressInput');
     var btn   = document.getElementById('pmaAddressSearchBtn');
@@ -3846,6 +3863,7 @@
         map.setView([pin.lat, pin.lon], 13);
         placeSiteMarker(pin.lat, pin.lon);
         analyzeNewSite(pin.lat, pin.lon);
+        _setPrecision(null);
         _setStatus(
           'Pin dropped at ' + pin.lat.toFixed(4) + ', ' + pin.lon.toFixed(4) +
           (flippedLon ? ' (flipped positive lon to negative — CO is west of the prime meridian)' : ''),
@@ -3880,6 +3898,7 @@
           placeSiteMarker(lat, lon);
           analyzeNewSite(lat, lon);
           _setStatus(window.CohoGeocode.note(hit) + ' (' + lat.toFixed(4) + ', ' + lon.toFixed(4) + ')', 'ok');
+          _setPrecision(window.CohoGeocode.precision ? window.CohoGeocode.precision(hit.source, hit.label, hit.exact) : null, hit.source);
         })
         .catch(function (err) {
           _setStatus(err && err.message && !/^(timeout|blocked|Failed to fetch)$/.test(err.message) ? err.message : 'The address lookup did not answer. Try again, or click the map instead.', 'error');
@@ -3915,6 +3934,7 @@
         map.setView([lat, lon], 15);
         placeSiteMarker(lat, lon, { transient: true });
         analyzeNewSite(lat, lon);
+        _setPrecision('device');
         var within = Number.isFinite(acc) ? (acc >= 1000 ? (Math.round(acc / 100) / 10) + ' km' : Math.round(acc) + ' m') : '';
         _setStatus('Pin dropped at your location (' + lat.toFixed(4) + ', ' + lon.toFixed(4) + ')' +
           (within ? ', within ' + within + '.' : '.') +
@@ -5211,6 +5231,8 @@
       placeSiteMarker(p.lat, p.lng, { transient: !!window.CohoSiteTransient });
       analyzeNewSite(p.lat, p.lng);
       if (st) st.textContent = 'Pin moved to ' + p.lat.toFixed(4) + ', ' + p.lng.toFixed(4) + '. Checking the new spot.';
+      // The point is now where the reader put it, not where the lookup did (Codex on HA #3229).
+      _setPrecision('click');
     });
 
     var radiusMeters = bufferMiles * 1609.34;
