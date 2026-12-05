@@ -48,28 +48,14 @@
   function probe(src) {
     var t0 = Date.now();
     var testFn = src.test || function () {
-      // Route through the shared de-duped fetcher instead of firing our own
-      // independent GET for the same file. This probe and the page's real
-      // data-loading code often want the same asset (e.g. ranking-index.json,
-      // chfa-lihtc.json) around page-load; two unrelated concurrent requests
-      // for the identical URL can have one cancelled by the browser as
-      // net::ERR_ABORTED, which used to show up here as a false "unavailable".
-      if (typeof window.safeFetchJSON === 'function') {
-        return window.safeFetchJSON(src.path).then(function () { return true; });
-      }
+      // Ask only whether the file is there (HEAD), never download it (phone speed, 5 Dec 2026). The probe used to GET
+      // every file in full: on the calculator and the needs assessment pages that was about 0.7 MB (the ranking index,
+      // FRED series, CHFA list, DDA overlay, county outlines) a phone downloaded just to colour this badge, alongside
+      // the data the page itself was still loading. A HEAD answers with the same status and no body, so it cannot
+      // race the page's own GET for the file either (the reason this once went through safeFetchJSON).
       var url = (typeof window.resolveAssetUrl === 'function')
         ? window.resolveAssetUrl(src.path) : src.path;
-      // Use GET with default cache. Immediately cancel the response body after
-      // reading the status so the HTTP connection is released cleanly. Without
-      // body cancellation the browser keeps the connection open until the full
-      // file is downloaded; when Playwright closes the browser context mid-download
-      // (as it does in the site-audit workflow) those open connections are aborted
-      // and appear as net::ERR_ABORTED hard failures in the audit report.
-      return fetch(url, { cache: 'default' }).then(function (r) {
-        var ok = r.ok;
-        if (r.body) { r.body.cancel().catch(function () {}); }
-        return ok;
-      });
+      return fetch(url, { method: 'HEAD', cache: 'no-cache' }).then(function (r) { return r.ok; });
     };
 
     return Promise.race([
