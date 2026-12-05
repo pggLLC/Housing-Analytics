@@ -1,0 +1,2768 @@
+{
+ "meta": {
+  "title": "Colorado housing then and now (statewide)",
+  "generated": "2026-12-05T06:11:50Z",
+  "read": "2026-12-05",
+  "builder": "scripts/history/build_colorado_decades.py",
+  "frame": "Chapters follow the Colorado statewide housing needs assessment (DOLA, Nov 2026).",
+  "rule": "A chapter is shown only with at least 4 dated statewide points.",
+  "dollars": "Census inflation-adjusted values and rents are in 2000 dollars (CPI-U-RS), as published.",
+  "not_yet": [
+   {
+    "chapter": "Homelessness",
+    "why": "HUD point-in-time counts (from 2007) block automated download."
+   },
+   {
+    "chapter": "Regions and counties",
+    "why": "County tables 1940-1990 need NHGIS (IPUMS API key)."
+   }
+  ],
+  "sources": [
+   {
+    "name": "Census Bureau, historical census of housing tables",
+    "url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/"
+   },
+   {
+    "name": "Census Bureau, historical income tables (states)",
+    "url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/historical-income-states/"
+   },
+   {
+    "name": "FRED, Federal Reserve Bank of St. Louis",
+    "url": "https://fred.stlouisfed.org/"
+   },
+   {
+    "name": "Census Bureau ACS 5-year, via data/census-acs-state.json",
+    "url": "https://www.census.gov/programs-surveys/acs"
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "id": "population",
+   "hna_chapter": "Population",
+   "question": "How fast has Colorado grown?",
+   "series": [
+    {
+     "id": "population",
+     "label": "People living in Colorado (thousands)",
+     "unit": "thousand people",
+     "tenure": "all",
+     "points": [
+      {
+       "year": 1940,
+       "value": 1130.0,
+       "source_url": "https://fred.stlouisfed.org/series/COPOP",
+       "quote": "1940-01-01,1130.000",
+       "method": "single"
+      },
+      {
+       "year": 1950,
+       "value": 1325.0,
+       "source_url": "https://fred.stlouisfed.org/series/COPOP",
+       "quote": "1950-01-01,1325.000",
+       "method": "single"
+      },
+      {
+       "year": 1960,
+       "value": 1769.0,
+       "source_url": "https://fred.stlouisfed.org/series/COPOP",
+       "quote": "1960-01-01,1769.000",
+       "method": "single"
+      },
+      {
+       "year": 1970,
+       "value": 2209.596,
+       "source_url": "https://fred.stlouisfed.org/series/COPOP",
+       "quote": "1970-01-01,2209.596",
+       "method": "single"
+      },
+      {
+       "year": 1980,
+       "value": 2908.803,
+       "source_url": "https://fred.stlouisfed.org/series/COPOP",
+       "quote": "1980-01-01,2908.803",
+       "method": "single"
+      },
+      {
+       "year": 1990,
+       "value": 3303.862,
+       "source_url": "https://fred.stlouisfed.org/series/COPOP",
+       "quote": "1990-01-01,3303.862",
+       "method": "single"
+      },
+      {
+       "year": 2000,
+       "value": 4326.921,
+       "source_url": "https://fred.stlouisfed.org/series/COPOP",
+       "quote": "2000-01-01,4326.921",
+       "method": "single"
+      },
+      {
+       "year": 2010,
+       "value": 5047.539,
+       "source_url": "https://fred.stlouisfed.org/series/COPOP",
+       "quote": "2010-01-01,5047.539",
+       "method": "single"
+      },
+      {
+       "year": 2020,
+       "value": 5786.873,
+       "source_url": "https://fred.stlouisfed.org/series/COPOP",
+       "quote": "2020-01-01,5786.873",
+       "method": "single"
+      },
+      {
+       "year": 2025,
+       "value": 6012.561,
+       "source_url": "https://fred.stlouisfed.org/series/COPOP",
+       "quote": "2025-01-01,6012.561",
+       "method": "single"
+      }
+     ]
+    }
+   ],
+   "dated_points": 10,
+   "meets_rule": true
+  },
+  {
+   "id": "households",
+   "hna_chapter": "Households and size",
+   "question": "How many households, and how big are they?",
+   "series": [
+    {
+     "id": "households",
+     "label": "Households (occupied homes)",
+     "unit": "households",
+     "tenure": "all",
+     "points": [
+      {
+       "year": 1940,
+       "value": 311232.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-crowding/crowding1940.txt",
+       "quote": "CO 311,232 71,533 23.0% 37,024 11.9%"
+      },
+      {
+       "year": 1950,
+       "value": 384684.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-crowding/crowding1950.txt",
+       "quote": "CO 384,684 69,216 18.0% 30,737 8.0%"
+      },
+      {
+       "year": 1960,
+       "value": 529419.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-crowding/crowding1960.txt",
+       "quote": "CO 529,419 61,283 11.6% 17,824 3.4%"
+      },
+      {
+       "year": 1970,
+       "value": 690928.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-crowding/crowding1970.txt",
+       "quote": "CO 690,928 47,971 6.9% 12,100 1.8%"
+      },
+      {
+       "year": 1980,
+       "value": 1061249.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-crowding/crowding1980.txt",
+       "quote": "CO 1,061,249 30,216 2.8% 8,893 0.8%"
+      },
+      {
+       "year": 1990,
+       "value": 1282489.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-crowding/crowding1990.txt",
+       "quote": "CO 1,282,489 38,139 3.0% 13,500 1.1%"
+      },
+      {
+       "year": 2000,
+       "value": 1658238.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-crowding/crowding2000.txt",
+       "quote": "Colorado 1,658,238 75,587 4.6% 35,278 2.1%"
+      },
+      {
+       "year": 2024,
+       "value": 2374218,
+       "source_url": "data/census-acs-state.json",
+       "quote": "occupied_housing_units: 2374218",
+       "vintage": "ACS 5-year 2020 to 2024",
+       "measure_note": "ACS 5-year estimate, same measure as the Census history"
+      }
+     ]
+    },
+    {
+     "id": "living_alone",
+     "label": "Homes with one person living alone",
+     "unit": "percent",
+     "tenure": "all",
+     "points": [
+      {
+       "year": 1940,
+       "value": 11.5,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-livealone/livealone-rates.txt",
+       "quote": "Colorado 26.3% 26.6% 23.5% 18.0% 15.5% 12.5% 11.5%",
+       "column": "1940"
+      },
+      {
+       "year": 1950,
+       "value": 12.5,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-livealone/livealone-rates.txt",
+       "quote": "Colorado 26.3% 26.6% 23.5% 18.0% 15.5% 12.5% 11.5%",
+       "column": "1950"
+      },
+      {
+       "year": 1960,
+       "value": 15.5,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-livealone/livealone-rates.txt",
+       "quote": "Colorado 26.3% 26.6% 23.5% 18.0% 15.5% 12.5% 11.5%",
+       "column": "1960"
+      },
+      {
+       "year": 1970,
+       "value": 18.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-livealone/livealone-rates.txt",
+       "quote": "Colorado 26.3% 26.6% 23.5% 18.0% 15.5% 12.5% 11.5%",
+       "column": "1970"
+      },
+      {
+       "year": 1980,
+       "value": 23.5,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-livealone/livealone-rates.txt",
+       "quote": "Colorado 26.3% 26.6% 23.5% 18.0% 15.5% 12.5% 11.5%",
+       "column": "1980"
+      },
+      {
+       "year": 1990,
+       "value": 26.6,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-livealone/livealone-rates.txt",
+       "quote": "Colorado 26.3% 26.6% 23.5% 18.0% 15.5% 12.5% 11.5%",
+       "column": "1990"
+      },
+      {
+       "year": 2000,
+       "value": 26.3,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-livealone/livealone-rates.txt",
+       "quote": "Colorado 26.3% 26.6% 23.5% 18.0% 15.5% 12.5% 11.5%",
+       "column": "2000"
+      }
+     ]
+    }
+   ],
+   "state_study_today": [
+    {
+     "text": "2.43 people per household in 2026 (peak 2.57 in 1998), State Demography Office",
+     "pdf_page": 34,
+     "quote": "The statewide average household size peaked at 2.57 in 1998 and was 2.43 as of 2026",
+     "source": "Colorado Statewide Housing Needs Assessment, DOLA, November 2026",
+     "source_url": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4"
+    }
+   ],
+   "dated_points": 8,
+   "meets_rule": true
+  },
+  {
+   "id": "tenure",
+   "hna_chapter": "Tenure",
+   "question": "How many households own their home?",
+   "series": [
+    {
+     "id": "ownership_census",
+     "label": "Households that own their home (Census)",
+     "unit": "percent",
+     "tenure": "owner",
+     "points": [
+      {
+       "year": 1940,
+       "value": 46.3,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-owner/owner-tab.txt",
+       "quote": "Colorado 67.3% 62.2% 64.5% 63.4% 63.8% 58.1% 46.3% 50.7% 51.6% 51.5% 46.6%",
+       "column": "1940"
+      },
+      {
+       "year": 1950,
+       "value": 58.1,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-owner/owner-tab.txt",
+       "quote": "Colorado 67.3% 62.2% 64.5% 63.4% 63.8% 58.1% 46.3% 50.7% 51.6% 51.5% 46.6%",
+       "column": "1950"
+      },
+      {
+       "year": 1960,
+       "value": 63.8,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-owner/owner-tab.txt",
+       "quote": "Colorado 67.3% 62.2% 64.5% 63.4% 63.8% 58.1% 46.3% 50.7% 51.6% 51.5% 46.6%",
+       "column": "1960"
+      },
+      {
+       "year": 1970,
+       "value": 63.4,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-owner/owner-tab.txt",
+       "quote": "Colorado 67.3% 62.2% 64.5% 63.4% 63.8% 58.1% 46.3% 50.7% 51.6% 51.5% 46.6%",
+       "column": "1970"
+      },
+      {
+       "year": 1980,
+       "value": 64.5,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-owner/owner-tab.txt",
+       "quote": "Colorado 67.3% 62.2% 64.5% 63.4% 63.8% 58.1% 46.3% 50.7% 51.6% 51.5% 46.6%",
+       "column": "1980"
+      },
+      {
+       "year": 1990,
+       "value": 62.2,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-owner/owner-tab.txt",
+       "quote": "Colorado 67.3% 62.2% 64.5% 63.4% 63.8% 58.1% 46.3% 50.7% 51.6% 51.5% 46.6%",
+       "column": "1990"
+      },
+      {
+       "year": 2000,
+       "value": 67.3,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-owner/owner-tab.txt",
+       "quote": "Colorado 67.3% 62.2% 64.5% 63.4% 63.8% 58.1% 46.3% 50.7% 51.6% 51.5% 46.6%",
+       "column": "2000"
+      }
+     ]
+    },
+    {
+     "id": "ownership_survey",
+     "label": "Households that own their home (Census survey, yearly)",
+     "unit": "percent",
+     "tenure": "owner",
+     "points": [
+      {
+       "year": 1984,
+       "value": 64.7,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "1984-01-01,64.7",
+       "method": "single"
+      },
+      {
+       "year": 1985,
+       "value": 63.6,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "1985-01-01,63.6",
+       "method": "single"
+      },
+      {
+       "year": 1986,
+       "value": 63.7,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "1986-01-01,63.7",
+       "method": "single"
+      },
+      {
+       "year": 1987,
+       "value": 61.8,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "1987-01-01,61.8",
+       "method": "single"
+      },
+      {
+       "year": 1988,
+       "value": 60.1,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "1988-01-01,60.1",
+       "method": "single"
+      },
+      {
+       "year": 1989,
+       "value": 58.6,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "1989-01-01,58.6",
+       "method": "single"
+      },
+      {
+       "year": 1990,
+       "value": 59.0,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "1990-01-01,59.0",
+       "method": "single"
+      },
+      {
+       "year": 1991,
+       "value": 59.8,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "1991-01-01,59.8",
+       "method": "single"
+      },
+      {
+       "year": 1992,
+       "value": 60.9,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "1992-01-01,60.9",
+       "method": "single"
+      },
+      {
+       "year": 1993,
+       "value": 61.8,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "1993-01-01,61.8",
+       "method": "single"
+      },
+      {
+       "year": 1994,
+       "value": 62.9,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "1994-01-01,62.9",
+       "method": "single"
+      },
+      {
+       "year": 1995,
+       "value": 64.6,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "1995-01-01,64.6",
+       "method": "single"
+      },
+      {
+       "year": 1996,
+       "value": 64.5,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "1996-01-01,64.5",
+       "method": "single"
+      },
+      {
+       "year": 1997,
+       "value": 64.1,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "1997-01-01,64.1",
+       "method": "single"
+      },
+      {
+       "year": 1998,
+       "value": 65.2,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "1998-01-01,65.2",
+       "method": "single"
+      },
+      {
+       "year": 1999,
+       "value": 68.1,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "1999-01-01,68.1",
+       "method": "single"
+      },
+      {
+       "year": 2000,
+       "value": 68.3,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2000-01-01,68.3",
+       "method": "single"
+      },
+      {
+       "year": 2001,
+       "value": 68.5,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2001-01-01,68.5",
+       "method": "single"
+      },
+      {
+       "year": 2002,
+       "value": 68.9,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2002-01-01,68.9",
+       "method": "single"
+      },
+      {
+       "year": 2003,
+       "value": 71.3,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2003-01-01,71.3",
+       "method": "single"
+      },
+      {
+       "year": 2004,
+       "value": 71.1,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2004-01-01,71.1",
+       "method": "single"
+      },
+      {
+       "year": 2005,
+       "value": 71.0,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2005-01-01,71.0",
+       "method": "single"
+      },
+      {
+       "year": 2006,
+       "value": 70.1,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2006-01-01,70.1",
+       "method": "single"
+      },
+      {
+       "year": 2007,
+       "value": 70.2,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2007-01-01,70.2",
+       "method": "single"
+      },
+      {
+       "year": 2008,
+       "value": 69.0,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2008-01-01,69.0",
+       "method": "single"
+      },
+      {
+       "year": 2009,
+       "value": 68.4,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2009-01-01,68.4",
+       "method": "single"
+      },
+      {
+       "year": 2010,
+       "value": 68.5,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2010-01-01,68.5",
+       "method": "single"
+      },
+      {
+       "year": 2011,
+       "value": 65.9,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2011-01-01,65.9",
+       "method": "single"
+      },
+      {
+       "year": 2012,
+       "value": 65.3,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2012-01-01,65.3",
+       "method": "single"
+      },
+      {
+       "year": 2013,
+       "value": 64.4,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2013-01-01,64.4",
+       "method": "single"
+      },
+      {
+       "year": 2014,
+       "value": 65.0,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2014-01-01,65.0",
+       "method": "single"
+      },
+      {
+       "year": 2015,
+       "value": 63.6,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2015-01-01,63.6",
+       "method": "single"
+      },
+      {
+       "year": 2016,
+       "value": 62.4,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2016-01-01,62.4",
+       "method": "single"
+      },
+      {
+       "year": 2017,
+       "value": 63.7,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2017-01-01,63.7",
+       "method": "single"
+      },
+      {
+       "year": 2018,
+       "value": 64.4,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2018-01-01,64.4",
+       "method": "single"
+      },
+      {
+       "year": 2019,
+       "value": 64.7,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2019-01-01,64.7",
+       "method": "single"
+      },
+      {
+       "year": 2020,
+       "value": 64.9,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2020-01-01,64.9",
+       "method": "single"
+      },
+      {
+       "year": 2021,
+       "value": 65.9,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2021-01-01,65.9",
+       "method": "single"
+      },
+      {
+       "year": 2022,
+       "value": 67.4,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2022-01-01,67.4",
+       "method": "single"
+      },
+      {
+       "year": 2023,
+       "value": 67.2,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2023-01-01,67.2",
+       "method": "single"
+      },
+      {
+       "year": 2024,
+       "value": 65.7,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2024-01-01,65.7",
+       "method": "single"
+      },
+      {
+       "year": 2025,
+       "value": 62.9,
+       "source_url": "https://fred.stlouisfed.org/series/COHOWN",
+       "quote": "2025-01-01,62.9",
+       "method": "single"
+      }
+     ]
+    },
+    {
+     "id": "ownership_acs",
+     "label": "Households that own their home (ACS)",
+     "unit": "percent",
+     "tenure": "owner",
+     "points": [
+      {
+       "year": 2024,
+       "value": 66.2,
+       "vintage": "ACS 5-year 2020 to 2024",
+       "source_url": "data/census-acs-state.json",
+       "calc": "owner_occupied 1,571,735 / occupied_housing_units 2,374,218"
+      }
+     ]
+    }
+   ],
+   "state_study_today": [
+    {
+     "text": "64.1% of households own, 2026",
+     "pdf_page": 31,
+     "quote": "An estimated 64.1% of households in Colorado are currently homeowners",
+     "source": "Colorado Statewide Housing Needs Assessment, DOLA, November 2026",
+     "source_url": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4"
+    }
+   ],
+   "dated_points": 47,
+   "meets_rule": true
+  },
+  {
+   "id": "economy",
+   "hna_chapter": "Economy",
+   "question": "Have incomes kept up?",
+   "series": [
+    {
+     "id": "income_real_1999",
+     "label": "Median household income (1999 dollars)",
+     "unit": "dollars_1999",
+     "tenure": "all",
+     "points": [
+      {
+       "year": 1969,
+       "value": 33002.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/historical-income-states/state1.csv",
+       "quote": "Colorado,47,203,30,140,39,322,18,056,38,628,8,423,33,002",
+       "column": "1969 (1999 dollars)"
+      },
+      {
+       "year": 1979,
+       "value": 38628.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/historical-income-states/state1.csv",
+       "quote": "Colorado,47,203,30,140,39,322,18,056,38,628,8,423,33,002",
+       "column": "1979 (1999 dollars)"
+      },
+      {
+       "year": 1989,
+       "value": 39322.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/historical-income-states/state1.csv",
+       "quote": "Colorado,47,203,30,140,39,322,18,056,38,628,8,423,33,002",
+       "column": "1989 (1999 dollars)"
+      },
+      {
+       "year": 1999,
+       "value": 47203.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/historical-income-states/state1.csv",
+       "quote": "Colorado,47,203,30,140,39,322,18,056,38,628,8,423,33,002",
+       "column": "1999"
+      }
+     ]
+    },
+    {
+     "id": "income_real_survey",
+     "label": "Median household income (Census survey, inflation-adjusted)",
+     "unit": "dollars_real",
+     "tenure": "all",
+     "points": [
+      {
+       "year": 1984,
+       "value": 71260.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "1984-01-01,71260",
+       "method": "single"
+      },
+      {
+       "year": 1985,
+       "value": 75280.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "1985-01-01,75280",
+       "method": "single"
+      },
+      {
+       "year": 1986,
+       "value": 71460.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "1986-01-01,71460",
+       "method": "single"
+      },
+      {
+       "year": 1987,
+       "value": 67300.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "1987-01-01,67300",
+       "method": "single"
+      },
+      {
+       "year": 1988,
+       "value": 64260.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "1988-01-01,64260",
+       "method": "single"
+      },
+      {
+       "year": 1989,
+       "value": 62950.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "1989-01-01,62950",
+       "method": "single"
+      },
+      {
+       "year": 1990,
+       "value": 68820.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "1990-01-01,68820",
+       "method": "single"
+      },
+      {
+       "year": 1991,
+       "value": 68060.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "1991-01-01,68060",
+       "method": "single"
+      },
+      {
+       "year": 1992,
+       "value": 68450.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "1992-01-01,68450",
+       "method": "single"
+      },
+      {
+       "year": 1993,
+       "value": 70920.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "1993-01-01,70920",
+       "method": "single"
+      },
+      {
+       "year": 1994,
+       "value": 76130.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "1994-01-01,76130",
+       "method": "single"
+      },
+      {
+       "year": 1995,
+       "value": 80020.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "1995-01-01,80020",
+       "method": "single"
+      },
+      {
+       "year": 1996,
+       "value": 78430.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "1996-01-01,78430",
+       "method": "single"
+      },
+      {
+       "year": 1997,
+       "value": 81070.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "1997-01-01,81070",
+       "method": "single"
+      },
+      {
+       "year": 1998,
+       "value": 86200.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "1998-01-01,86200",
+       "method": "single"
+      },
+      {
+       "year": 1999,
+       "value": 87310.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "1999-01-01,87310",
+       "method": "single"
+      },
+      {
+       "year": 2000,
+       "value": 84510.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2000-01-01,84510",
+       "method": "single"
+      },
+      {
+       "year": 2001,
+       "value": 84630.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2001-01-01,84630",
+       "method": "single"
+      },
+      {
+       "year": 2002,
+       "value": 81720.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2002-01-01,81720",
+       "method": "single"
+      },
+      {
+       "year": 2003,
+       "value": 82790.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2003-01-01,82790",
+       "method": "single"
+      },
+      {
+       "year": 2004,
+       "value": 82290.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2004-01-01,82290",
+       "method": "single"
+      },
+      {
+       "year": 2005,
+       "value": 79290.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2005-01-01,79290",
+       "method": "single"
+      },
+      {
+       "year": 2006,
+       "value": 85070.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2006-01-01,85070",
+       "method": "single"
+      },
+      {
+       "year": 2007,
+       "value": 91050.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2007-01-01,91050",
+       "method": "single"
+      },
+      {
+       "year": 2008,
+       "value": 87540.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2008-01-01,87540",
+       "method": "single"
+      },
+      {
+       "year": 2009,
+       "value": 80670.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2009-01-01,80670",
+       "method": "single"
+      },
+      {
+       "year": 2010,
+       "value": 85700.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2010-01-01,85700",
+       "method": "single"
+      },
+      {
+       "year": 2011,
+       "value": 80900.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2011-01-01,80900",
+       "method": "single"
+      },
+      {
+       "year": 2012,
+       "value": 77510.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2012-01-01,77510",
+       "method": "single"
+      },
+      {
+       "year": 2013,
+       "value": 90840.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2013-01-01,90840",
+       "method": "single"
+      },
+      {
+       "year": 2014,
+       "value": 80370.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2014-01-01,80370",
+       "method": "single"
+      },
+      {
+       "year": 2015,
+       "value": 87890.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2015-01-01,87890",
+       "method": "single"
+      },
+      {
+       "year": 2016,
+       "value": 92310.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2016-01-01,92310",
+       "method": "single"
+      },
+      {
+       "year": 2017,
+       "value": 96400.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2017-01-01,96400",
+       "method": "single"
+      },
+      {
+       "year": 2018,
+       "value": 92040.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2018-01-01,92040",
+       "method": "single"
+      },
+      {
+       "year": 2019,
+       "value": 90030.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2019-01-01,90030",
+       "method": "single"
+      },
+      {
+       "year": 2020,
+       "value": 103000.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2020-01-01,103000",
+       "method": "single"
+      },
+      {
+       "year": 2021,
+       "value": 99940.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2021-01-01,99940",
+       "method": "single"
+      },
+      {
+       "year": 2022,
+       "value": 98240.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2022-01-01,98240",
+       "method": "single"
+      },
+      {
+       "year": 2023,
+       "value": 101600.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2023-01-01,101600",
+       "method": "single"
+      },
+      {
+       "year": 2024,
+       "value": 108100.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2024-01-01,108100",
+       "method": "single"
+      },
+      {
+       "year": 2025,
+       "value": 102500.0,
+       "source_url": "https://fred.stlouisfed.org/series/MEHOINUSCOA672N",
+       "quote": "2025-01-01,102500",
+       "method": "single"
+      }
+     ],
+     "note": "FRED states the dollar year on the series page; the Census survey (CPS) is a different measure from the decennial census."
+    }
+   ],
+   "dated_points": 44,
+   "meets_rule": true
+  },
+  {
+   "id": "stock",
+   "hna_chapter": "Housing stock and building",
+   "question": "How many homes, and what kind?",
+   "series": [
+    {
+     "id": "homes",
+     "label": "All homes (housing units)",
+     "unit": "units",
+     "tenure": "all",
+     "points": [
+      {
+       "year": 1940,
+       "value": 354660.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-vacation/vacation1940.txt",
+       "quote": "CO 354,660 14,806 4.2%"
+      },
+      {
+       "year": 1950,
+       "value": 436226.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-vacation/vacation1950.txt",
+       "quote": "CO 436,226 19,924 4.6%"
+      },
+      {
+       "year": 1960,
+       "value": 594522.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-vacation/vacation1960.txt",
+       "quote": "CO 594,522 28,690 4.8% 24,523 4.1% 4,167 0.7%"
+      },
+      {
+       "year": 1970,
+       "value": 757070.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-vacation/vacation1970.txt",
+       "quote": "CO 757,070 31,610 4.2% 15,420 2.0% 16,190 2.1%"
+      },
+      {
+       "year": 1980,
+       "value": 1194253.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-vacation/vacation1980.txt",
+       "quote": "CO 1,194,253 48,116 4.0% 25,572 2.1% 22,544 1.9%"
+      },
+      {
+       "year": 1990,
+       "value": 1477349.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-vacation/vacation1990.txt",
+       "quote": "CO 1,477,349 64,621 4.4% 807"
+      },
+      {
+       "year": 2000,
+       "value": 1808037.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-vacation/vacation2000.txt",
+       "quote": "Colorado 1,808,037 72,712 4.0% 449"
+      },
+      {
+       "year": 2024,
+       "value": 2589053,
+       "source_url": "data/census-acs-state.json",
+       "quote": "housing_units_year_built_total: 2589053",
+       "vintage": "ACS 5-year 2020 to 2024",
+       "measure_note": "ACS 5-year estimate, same measure as the Census history"
+      }
+     ]
+    },
+    {
+     "id": "apartments_share",
+     "label": "Homes in buildings of 5 or more units",
+     "unit": "percent",
+     "tenure": "all",
+     "points": [
+      {
+       "year": 1940,
+       "value": 9.1,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-units/units1940.txt",
+       "quote": "CO 261068 73.6% 19342 5.5% 31919 9.0% 32234 9.1% 10,097 2.8%"
+      },
+      {
+       "year": 1950,
+       "value": 10.4,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-units/units1950.txt",
+       "quote": "CO 308154 70.6% 19861 4.6% 57729 13.2% 45200 10.4% 5282 1.2%"
+      },
+      {
+       "year": 1960,
+       "value": 10.4,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-units/units1960.txt",
+       "quote": "CO 434660 73.1% 32164 5.4% 52494 8.8% 62111 10.4% 12979 2.2%"
+      },
+      {
+       "year": 1970,
+       "value": 15.5,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-units/units1970.txt",
+       "quote": "CO 519105 69.9% 13934 1.9% 63646 8.6% 115026 15.5% 31147 4.2%"
+      },
+      {
+       "year": 1980,
+       "value": 21.4,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-units/units1980.txt",
+       "quote": "CO 726383 62.1% 40915 3.5% 84484 7.2% 249962 21.4% 67692 5.8% 138 0.0%"
+      },
+      {
+       "year": 1990,
+       "value": 21.2,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-units/units1990.txt",
+       "quote": "CO 884431 59.9% 87437 5.9% 89997 6.1% 313215 21.2% 88683 6.0% 13586 0.9%"
+      },
+      {
+       "year": 2000,
+       "value": 19.9,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-units/units2000.txt",
+       "quote": "Colorado 1,122,331 62.1% 114,410 6.3% 105,516 5.8% 359,992 19.9% 102,582 5.7% 3,206 0.2%"
+      }
+     ]
+    },
+    {
+     "id": "mobile_share",
+     "label": "Mobile homes",
+     "unit": "percent",
+     "tenure": "all",
+     "points": [
+      {
+       "year": 1980,
+       "value": 5.8,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-units/units1980.txt",
+       "quote": "CO 726383 62.1% 40915 3.5% 84484 7.2% 249962 21.4% 67692 5.8% 138 0.0%"
+      },
+      {
+       "year": 1990,
+       "value": 6.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-units/units1990.txt",
+       "quote": "CO 884431 59.9% 87437 5.9% 89997 6.1% 313215 21.2% 88683 6.0% 13586 0.9%"
+      },
+      {
+       "year": 2000,
+       "value": 5.7,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-units/units2000.txt",
+       "quote": "Colorado 1,122,331 62.1% 114,410 6.3% 105,516 5.8% 359,992 19.9% 102,582 5.7% 3,206 0.2%"
+      }
+     ]
+    },
+    {
+     "id": "seasonal_share",
+     "label": "Homes held for seasonal or occasional use",
+     "unit": "percent",
+     "tenure": "all",
+     "points": [
+      {
+       "year": 1940,
+       "value": 4.2,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-vacation/vacation1940.txt",
+       "quote": "CO 354,660 14,806 4.2%"
+      },
+      {
+       "year": 1950,
+       "value": 4.6,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-vacation/vacation1950.txt",
+       "quote": "CO 436,226 19,924 4.6%"
+      },
+      {
+       "year": 1960,
+       "value": 4.8,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-vacation/vacation1960.txt",
+       "quote": "CO 594,522 28,690 4.8% 24,523 4.1% 4,167 0.7%"
+      },
+      {
+       "year": 1970,
+       "value": 4.2,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-vacation/vacation1970.txt",
+       "quote": "CO 757,070 31,610 4.2% 15,420 2.0% 16,190 2.1%"
+      },
+      {
+       "year": 1980,
+       "value": 4.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-vacation/vacation1980.txt",
+       "quote": "CO 1,194,253 48,116 4.0% 25,572 2.1% 22,544 1.9%"
+      },
+      {
+       "year": 1990,
+       "value": 4.4,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-vacation/vacation1990.txt",
+       "quote": "CO 1,477,349 64,621 4.4% 807"
+      },
+      {
+       "year": 2000,
+       "value": 4.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-vacation/vacation2000.txt",
+       "quote": "Colorado 1,808,037 72,712 4.0% 449"
+      }
+     ]
+    },
+    {
+     "id": "permits",
+     "label": "Homes permitted each year (privately owned)",
+     "unit": "units",
+     "tenure": "all",
+     "points": [
+      {
+       "year": 1988,
+       "value": 12555,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "1988-01-01,567 ... 1988-12-01,574 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 1989,
+       "value": 11157,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "1989-01-01,530 ... 1989-12-01,665 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 1990,
+       "value": 11568,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "1990-01-01,733 ... 1990-12-01,681 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 1991,
+       "value": 13418,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "1991-01-01,609 ... 1991-12-01,1059 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 1992,
+       "value": 22644,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "1992-01-01,1192 ... 1992-12-01,1731 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 1993,
+       "value": 28786,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "1993-01-01,1600 ... 1993-12-01,2054 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 1994,
+       "value": 36891,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "1994-01-01,2099 ... 1994-12-01,2213 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 1995,
+       "value": 40007,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "1995-01-01,2564 ... 1995-12-01,4105 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 1996,
+       "value": 42047,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "1996-01-01,2651 ... 1996-12-01,3151 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 1997,
+       "value": 42562,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "1997-01-01,2876 ... 1997-12-01,3261 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 1998,
+       "value": 48636,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "1998-01-01,3230 ... 1998-12-01,3902 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 1999,
+       "value": 48477,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "1999-01-01,3254 ... 1999-12-01,3811 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2000,
+       "value": 52297,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2000-01-01,3911 ... 2000-12-01,4294 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2001,
+       "value": 53914,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2001-01-01,3781 ... 2001-12-01,2971 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2002,
+       "value": 47785,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2002-01-01,3319 ... 2002-12-01,3731 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2003,
+       "value": 40500,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2003-01-01,2831 ... 2003-12-01,3044 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2004,
+       "value": 44974,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2004-01-01,3039 ... 2004-12-01,3622 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2005,
+       "value": 45208,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2005-01-01,3281 ... 2005-12-01,3273 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2006,
+       "value": 39297,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2006-01-01,3150 ... 2006-12-01,2548 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2007,
+       "value": 30346,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2007-01-01,2114 ... 2007-12-01,2171 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2008,
+       "value": 19517,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2008-01-01,1650 ... 2008-12-01,563 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2009,
+       "value": 9483,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2009-01-01,489 ... 2009-12-01,824 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2010,
+       "value": 11449,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2010-01-01,673 ... 2010-12-01,1043 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2011,
+       "value": 13550,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2011-01-01,643 ... 2011-12-01,1090 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2012,
+       "value": 21558,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2012-01-01,989 ... 2012-12-01,1798 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2013,
+       "value": 27080,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2013-01-01,1878 ... 2013-12-01,2410 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2014,
+       "value": 29281,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2014-01-01,1539 ... 2014-12-01,2093 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2015,
+       "value": 30583,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2015-01-01,1489 ... 2015-12-01,2979 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2016,
+       "value": 36783,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2016-01-01,2149 ... 2016-12-01,2864 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2017,
+       "value": 41068,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2017-01-01,3146 ... 2017-12-01,2639 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2018,
+       "value": 46583,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2018-01-01,3875 ... 2018-12-01,4293 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2019,
+       "value": 42098,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2019-01-01,3026 ... 2019-12-01,4037 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2020,
+       "value": 47060,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2020-01-01,3242 ... 2020-12-01,5336 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2021,
+       "value": 59495,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2021-01-01,4807 ... 2021-12-01,5694 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2022,
+       "value": 48082,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2022-01-01,4122 ... 2022-12-01,2943 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2023,
+       "value": 40793,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2023-01-01,3235 ... 2023-12-01,4177 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2024,
+       "value": 31850,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2024-01-01,2562 ... 2024-12-01,2916 (12 values)",
+       "method": "sum"
+      },
+      {
+       "year": 2025,
+       "value": 33451,
+       "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+       "quote": "2025-01-01,2133 ... 2025-12-01,3434 (12 values)",
+       "method": "sum"
+      }
+     ]
+    }
+   ],
+   "state_study_today": [
+    {
+     "text": "2.75 million homes, 1 July 2026",
+     "pdf_page": 10,
+     "quote": "As of July 1, 2026, there were 2.75 million housing units in Colorado",
+     "source": "Colorado Statewide Housing Needs Assessment, DOLA, November 2026",
+     "source_url": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4"
+    },
+    {
+     "text": "17,400 single-family homes permitted in 2025 (single-family and townhomes only, so lower than all permits)",
+     "pdf_page": 61,
+     "quote": "to 17,400 permitted in 2025",
+     "source": "Colorado Statewide Housing Needs Assessment, DOLA, November 2026",
+     "source_url": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4"
+    }
+   ],
+   "dated_points": 43,
+   "meets_rule": true
+  },
+  {
+   "id": "owner_market",
+   "hna_chapter": "Owner market",
+   "question": "What has happened to home values?",
+   "series": [
+    {
+     "id": "value_real",
+     "label": "Median home value, owner homes (2000 dollars)",
+     "unit": "dollars_2000",
+     "tenure": "owner",
+     "points": [
+      {
+       "year": 1940,
+       "value": 21800.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-values/values-adj.txt",
+       "quote": "Colorado $166,600 $105,700 $126,900 $66,400 $60,600 $43,300 $21,800",
+       "column": "1940"
+      },
+      {
+       "year": 1950,
+       "value": 43300.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-values/values-adj.txt",
+       "quote": "Colorado $166,600 $105,700 $126,900 $66,400 $60,600 $43,300 $21,800",
+       "column": "1950"
+      },
+      {
+       "year": 1960,
+       "value": 60600.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-values/values-adj.txt",
+       "quote": "Colorado $166,600 $105,700 $126,900 $66,400 $60,600 $43,300 $21,800",
+       "column": "1960"
+      },
+      {
+       "year": 1970,
+       "value": 66400.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-values/values-adj.txt",
+       "quote": "Colorado $166,600 $105,700 $126,900 $66,400 $60,600 $43,300 $21,800",
+       "column": "1970"
+      },
+      {
+       "year": 1980,
+       "value": 126900.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-values/values-adj.txt",
+       "quote": "Colorado $166,600 $105,700 $126,900 $66,400 $60,600 $43,300 $21,800",
+       "column": "1980"
+      },
+      {
+       "year": 1990,
+       "value": 105700.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-values/values-adj.txt",
+       "quote": "Colorado $166,600 $105,700 $126,900 $66,400 $60,600 $43,300 $21,800",
+       "column": "1990"
+      },
+      {
+       "year": 2000,
+       "value": 166600.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-values/values-adj.txt",
+       "quote": "Colorado $166,600 $105,700 $126,900 $66,400 $60,600 $43,300 $21,800",
+       "column": "2000"
+      }
+     ]
+    },
+    {
+     "id": "price_index",
+     "label": "Home price index (1980 Q1 = 100; yearly average of quarters)",
+     "unit": "index",
+     "tenure": "owner",
+     "points": [
+      {
+       "year": 1975,
+       "value": 54.85,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1975-01-01,54.68; 1975-04-01,54.53; 1975-07-01,55.54; 1975-10-01,54.66",
+       "method": "mean"
+      },
+      {
+       "year": 1976,
+       "value": 59.33,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1976-01-01,55.16; 1976-04-01,59.83; 1976-07-01,60.11; 1976-10-01,62.20",
+       "method": "mean"
+      },
+      {
+       "year": 1977,
+       "value": 68.12,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1977-01-01,64.79; 1977-04-01,65.48; 1977-07-01,69.25; 1977-10-01,72.94",
+       "method": "mean"
+      },
+      {
+       "year": 1978,
+       "value": 81.78,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1978-01-01,75.93; 1978-04-01,79.87; 1978-07-01,83.91; 1978-10-01,87.43",
+       "method": "mean"
+      },
+      {
+       "year": 1979,
+       "value": 95.7,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1979-01-01,91.57; 1979-04-01,94.45; 1979-07-01,97.56; 1979-10-01,99.22",
+       "method": "mean"
+      },
+      {
+       "year": 1980,
+       "value": 104.17,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1980-01-01,100.00; 1980-04-01,102.63; 1980-07-01,107.51; 1980-10-01,106.53",
+       "method": "mean"
+      },
+      {
+       "year": 1981,
+       "value": 109.92,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1981-01-01,106.43; 1981-04-01,108.57; 1981-07-01,114.25; 1981-10-01,110.42",
+       "method": "mean"
+      },
+      {
+       "year": 1982,
+       "value": 122.31,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1982-01-01,119.55; 1982-04-01,120.91; 1982-07-01,122.63; 1982-10-01,126.16",
+       "method": "mean"
+      },
+      {
+       "year": 1983,
+       "value": 124.84,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1983-01-01,126.20; 1983-04-01,125.24; 1983-07-01,126.33; 1983-10-01,121.60",
+       "method": "mean"
+      },
+      {
+       "year": 1984,
+       "value": 125.02,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1984-01-01,125.83; 1984-04-01,125.33; 1984-07-01,125.67; 1984-10-01,123.25",
+       "method": "mean"
+      },
+      {
+       "year": 1985,
+       "value": 125.47,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1985-01-01,126.11; 1985-04-01,125.37; 1985-07-01,126.29; 1985-10-01,124.12",
+       "method": "mean"
+      },
+      {
+       "year": 1986,
+       "value": 128.58,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1986-01-01,128.71; 1986-04-01,129.29; 1986-07-01,128.51; 1986-10-01,127.82",
+       "method": "mean"
+      },
+      {
+       "year": 1987,
+       "value": 126.76,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1987-01-01,129.59; 1987-04-01,128.03; 1987-07-01,125.30; 1987-10-01,124.13",
+       "method": "mean"
+      },
+      {
+       "year": 1988,
+       "value": 124.34,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1988-01-01,125.29; 1988-04-01,124.92; 1988-07-01,123.77; 1988-10-01,123.37",
+       "method": "mean"
+      },
+      {
+       "year": 1989,
+       "value": 125.19,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1989-01-01,123.35; 1989-04-01,124.38; 1989-07-01,126.70; 1989-10-01,126.35",
+       "method": "mean"
+      },
+      {
+       "year": 1990,
+       "value": 128.25,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1990-01-01,126.95; 1990-04-01,127.92; 1990-07-01,128.95; 1990-10-01,129.17",
+       "method": "mean"
+      },
+      {
+       "year": 1991,
+       "value": 133.07,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1991-01-01,130.67; 1991-04-01,132.29; 1991-07-01,133.52; 1991-10-01,135.81",
+       "method": "mean"
+      },
+      {
+       "year": 1992,
+       "value": 142.19,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1992-01-01,137.68; 1992-04-01,140.72; 1992-07-01,143.84; 1992-10-01,146.50",
+       "method": "mean"
+      },
+      {
+       "year": 1993,
+       "value": 155.1,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1993-01-01,149.20; 1993-04-01,152.86; 1993-07-01,157.23; 1993-10-01,161.13",
+       "method": "mean"
+      },
+      {
+       "year": 1994,
+       "value": 174.06,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1994-01-01,165.80; 1994-04-01,173.42; 1994-07-01,177.79; 1994-10-01,179.24",
+       "method": "mean"
+      },
+      {
+       "year": 1995,
+       "value": 187.83,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1995-01-01,182.59; 1995-04-01,186.13; 1995-07-01,189.84; 1995-10-01,192.77",
+       "method": "mean"
+      },
+      {
+       "year": 1996,
+       "value": 198.78,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1996-01-01,195.16; 1996-04-01,197.60; 1996-07-01,199.86; 1996-10-01,202.51",
+       "method": "mean"
+      },
+      {
+       "year": 1997,
+       "value": 209.2,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1997-01-01,204.72; 1997-04-01,207.39; 1997-07-01,210.70; 1997-10-01,214.01",
+       "method": "mean"
+      },
+      {
+       "year": 1998,
+       "value": 221.66,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1998-01-01,216.99; 1998-04-01,219.63; 1998-07-01,223.65; 1998-10-01,226.36",
+       "method": "mean"
+      },
+      {
+       "year": 1999,
+       "value": 241.05,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "1999-01-01,230.69; 1999-04-01,237.83; 1999-07-01,245.69; 1999-10-01,249.98",
+       "method": "mean"
+      },
+      {
+       "year": 2000,
+       "value": 269.13,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2000-01-01,259.32; 2000-04-01,265.74; 2000-07-01,272.66; 2000-10-01,278.81",
+       "method": "mean"
+      },
+      {
+       "year": 2001,
+       "value": 294.26,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2001-01-01,286.60; 2001-04-01,292.40; 2001-07-01,297.85; 2001-10-01,300.21",
+       "method": "mean"
+      },
+      {
+       "year": 2002,
+       "value": 308.89,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2002-01-01,303.71; 2002-04-01,307.07; 2002-07-01,311.45; 2002-10-01,313.35",
+       "method": "mean"
+      },
+      {
+       "year": 2003,
+       "value": 316.87,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2003-01-01,314.26; 2003-04-01,315.59; 2003-07-01,317.01; 2003-10-01,320.62",
+       "method": "mean"
+      },
+      {
+       "year": 2004,
+       "value": 328.03,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2004-01-01,323.09; 2004-04-01,325.53; 2004-07-01,330.17; 2004-10-01,333.35",
+       "method": "mean"
+      },
+      {
+       "year": 2005,
+       "value": 344.09,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2005-01-01,336.87; 2005-04-01,341.79; 2005-07-01,347.12; 2005-10-01,350.58",
+       "method": "mean"
+      },
+      {
+       "year": 2006,
+       "value": 354.54,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2006-01-01,351.56; 2006-04-01,353.28; 2006-07-01,355.06; 2006-10-01,358.28",
+       "method": "mean"
+      },
+      {
+       "year": 2007,
+       "value": 359.05,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2007-01-01,359.21; 2007-04-01,360.19; 2007-07-01,357.90; 2007-10-01,358.90",
+       "method": "mean"
+      },
+      {
+       "year": 2008,
+       "value": 355.82,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2008-01-01,360.72; 2008-04-01,358.60; 2008-07-01,351.48; 2008-10-01,352.48",
+       "method": "mean"
+      },
+      {
+       "year": 2009,
+       "value": 350.25,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2009-01-01,359.05; 2009-04-01,353.20; 2009-07-01,344.80; 2009-10-01,343.95",
+       "method": "mean"
+      },
+      {
+       "year": 2010,
+       "value": 338.68,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2010-01-01,339.94; 2010-04-01,335.98; 2010-07-01,340.21; 2010-10-01,338.57",
+       "method": "mean"
+      },
+      {
+       "year": 2011,
+       "value": 328.02,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2011-01-01,330.06; 2011-04-01,324.15; 2011-07-01,327.41; 2011-10-01,330.46",
+       "method": "mean"
+      },
+      {
+       "year": 2012,
+       "value": 332.76,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2012-01-01,328.64; 2012-04-01,329.54; 2012-07-01,334.90; 2012-10-01,337.95",
+       "method": "mean"
+      },
+      {
+       "year": 2013,
+       "value": 352.25,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2013-01-01,342.07; 2013-04-01,349.05; 2013-07-01,357.48; 2013-10-01,360.41",
+       "method": "mean"
+      },
+      {
+       "year": 2014,
+       "value": 380.45,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2014-01-01,365.48; 2014-04-01,377.99; 2014-07-01,386.32; 2014-10-01,392.02",
+       "method": "mean"
+      },
+      {
+       "year": 2015,
+       "value": 420.91,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2015-01-01,399.56; 2015-04-01,416.07; 2015-07-01,431.02; 2015-10-01,437.00",
+       "method": "mean"
+      },
+      {
+       "year": 2016,
+       "value": 464.47,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2016-01-01,444.80; 2016-04-01,460.51; 2016-07-01,472.83; 2016-10-01,479.75",
+       "method": "mean"
+      },
+      {
+       "year": 2017,
+       "value": 506.43,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2017-01-01,487.76; 2017-04-01,504.89; 2017-07-01,513.09; 2017-10-01,519.97",
+       "method": "mean"
+      },
+      {
+       "year": 2018,
+       "value": 548.79,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2018-01-01,533.96; 2018-04-01,547.57; 2018-07-01,556.00; 2018-10-01,557.64",
+       "method": "mean"
+      },
+      {
+       "year": 2019,
+       "value": 575.89,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2019-01-01,565.32; 2019-04-01,574.25; 2019-07-01,579.59; 2019-10-01,584.39",
+       "method": "mean"
+      },
+      {
+       "year": 2020,
+       "value": 603.79,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2020-01-01,590.76; 2020-04-01,597.71; 2020-07-01,607.14; 2020-10-01,619.55",
+       "method": "mean"
+      },
+      {
+       "year": 2021,
+       "value": 695.88,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2021-01-01,636.37; 2021-04-01,681.95; 2021-07-01,722.42; 2021-10-01,742.78",
+       "method": "mean"
+      },
+      {
+       "year": 2022,
+       "value": 806.54,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2022-01-01,773.35; 2022-04-01,830.32; 2022-07-01,821.59; 2022-10-01,800.88",
+       "method": "mean"
+      },
+      {
+       "year": 2023,
+       "value": 816.58,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2023-01-01,804.37; 2023-04-01,824.25; 2023-07-01,823.28; 2023-10-01,814.40",
+       "method": "mean"
+      },
+      {
+       "year": 2024,
+       "value": 838.23,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2024-01-01,827.83; 2024-04-01,840.14; 2024-07-01,842.49; 2024-10-01,842.47",
+       "method": "mean"
+      },
+      {
+       "year": 2025,
+       "value": 849.36,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2025-01-01,844.89; 2025-04-01,849.74; 2025-07-01,848.48; 2025-10-01,854.34",
+       "method": "mean"
+      },
+      {
+       "year": 2026,
+       "value": 852.31,
+       "source_url": "https://fred.stlouisfed.org/series/COSTHPI",
+       "quote": "2026-01-01,852.77; 2026-04-01,852.36; 2026-07-01,851.79",
+       "method": "mean"
+      }
+     ]
+    },
+    {
+     "id": "owner_vacancy",
+     "label": "Owner vacancy rate",
+     "unit": "percent",
+     "tenure": "owner",
+     "points": [
+      {
+       "year": 1986,
+       "value": 2.6,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "1986-01-01,2.6",
+       "method": "single"
+      },
+      {
+       "year": 1987,
+       "value": 2.9,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "1987-01-01,2.9",
+       "method": "single"
+      },
+      {
+       "year": 1988,
+       "value": 2.7,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "1988-01-01,2.7",
+       "method": "single"
+      },
+      {
+       "year": 1989,
+       "value": 3.8,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "1989-01-01,3.8",
+       "method": "single"
+      },
+      {
+       "year": 1990,
+       "value": 2.2,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "1990-01-01,2.2",
+       "method": "single"
+      },
+      {
+       "year": 1991,
+       "value": 2.1,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "1991-01-01,2.1",
+       "method": "single"
+      },
+      {
+       "year": 1992,
+       "value": 1.8,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "1992-01-01,1.8",
+       "method": "single"
+      },
+      {
+       "year": 1993,
+       "value": 1.5,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "1993-01-01,1.5",
+       "method": "single"
+      },
+      {
+       "year": 1994,
+       "value": 0.8,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "1994-01-01,0.8",
+       "method": "single"
+      },
+      {
+       "year": 1995,
+       "value": 0.9,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "1995-01-01,0.9",
+       "method": "single"
+      },
+      {
+       "year": 1996,
+       "value": 0.9,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "1996-01-01,0.9",
+       "method": "single"
+      },
+      {
+       "year": 1997,
+       "value": 0.6,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "1997-01-01,0.6",
+       "method": "single"
+      },
+      {
+       "year": 1998,
+       "value": 0.7,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "1998-01-01,0.7",
+       "method": "single"
+      },
+      {
+       "year": 1999,
+       "value": 1.0,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "1999-01-01,1.0",
+       "method": "single"
+      },
+      {
+       "year": 2000,
+       "value": 1.6,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2000-01-01,1.6",
+       "method": "single"
+      },
+      {
+       "year": 2001,
+       "value": 2.0,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2001-01-01,2.0",
+       "method": "single"
+      },
+      {
+       "year": 2002,
+       "value": 1.9,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2002-01-01,1.9",
+       "method": "single"
+      },
+      {
+       "year": 2003,
+       "value": 2.1,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2003-01-01,2.1",
+       "method": "single"
+      },
+      {
+       "year": 2004,
+       "value": 2.8,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2004-01-01,2.8",
+       "method": "single"
+      },
+      {
+       "year": 2005,
+       "value": 2.7,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2005-01-01,2.7",
+       "method": "single"
+      },
+      {
+       "year": 2006,
+       "value": 3.0,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2006-01-01,3.0",
+       "method": "single"
+      },
+      {
+       "year": 2007,
+       "value": 3.1,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2007-01-01,3.1",
+       "method": "single"
+      },
+      {
+       "year": 2008,
+       "value": 3.1,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2008-01-01,3.1",
+       "method": "single"
+      },
+      {
+       "year": 2009,
+       "value": 3.0,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2009-01-01,3.0",
+       "method": "single"
+      },
+      {
+       "year": 2010,
+       "value": 2.7,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2010-01-01,2.7",
+       "method": "single"
+      },
+      {
+       "year": 2011,
+       "value": 2.4,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2011-01-01,2.4",
+       "method": "single"
+      },
+      {
+       "year": 2012,
+       "value": 1.7,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2012-01-01,1.7",
+       "method": "single"
+      },
+      {
+       "year": 2013,
+       "value": 1.4,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2013-01-01,1.4",
+       "method": "single"
+      },
+      {
+       "year": 2014,
+       "value": 1.2,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2014-01-01,1.2",
+       "method": "single"
+      },
+      {
+       "year": 2015,
+       "value": 1.1,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2015-01-01,1.1",
+       "method": "single"
+      },
+      {
+       "year": 2016,
+       "value": 1.0,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2016-01-01,1.0",
+       "method": "single"
+      },
+      {
+       "year": 2017,
+       "value": 0.7,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2017-01-01,0.7",
+       "method": "single"
+      },
+      {
+       "year": 2018,
+       "value": 0.9,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2018-01-01,0.9",
+       "method": "single"
+      },
+      {
+       "year": 2019,
+       "value": 0.7,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2019-01-01,0.7",
+       "method": "single"
+      },
+      {
+       "year": 2020,
+       "value": 0.6,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2020-01-01,0.6",
+       "method": "single"
+      },
+      {
+       "year": 2021,
+       "value": 1.2,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2021-01-01,1.2",
+       "method": "single"
+      },
+      {
+       "year": 2022,
+       "value": 0.3,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2022-01-01,0.3",
+       "method": "single"
+      },
+      {
+       "year": 2023,
+       "value": 0.9,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2023-01-01,0.9",
+       "method": "single"
+      },
+      {
+       "year": 2024,
+       "value": 0.7,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2024-01-01,0.7",
+       "method": "single"
+      },
+      {
+       "year": 2025,
+       "value": 1.2,
+       "source_url": "https://fred.stlouisfed.org/series/COHVAC",
+       "quote": "2025-01-01,1.2",
+       "method": "single"
+      }
+     ]
+    }
+   ],
+   "state_study_today": [
+    {
+     "text": "Median sale price $547,900, June 2026 (a sale price, not the Census median value)",
+     "pdf_page": 10,
+     "quote": "The current median Colorado home sales price of $547,900",
+     "source": "Colorado Statewide Housing Needs Assessment, DOLA, November 2026",
+     "source_url": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4"
+    }
+   ],
+   "dated_points": 56,
+   "meets_rule": true
+  },
+  {
+   "id": "renter_market",
+   "hna_chapter": "Renter market",
+   "question": "What has happened to rents?",
+   "series": [
+    {
+     "id": "rent_real",
+     "label": "Median gross rent, renter homes (2000 dollars)",
+     "unit": "dollars_2000",
+     "tenure": "renter",
+     "points": [
+      {
+       "year": 1940,
+       "value": 230.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-grossrents/grossrents-adj.txt",
+       "quote": "Colorado $671 $534 $499 $422 $355 $238 $230",
+       "column": "1940"
+      },
+      {
+       "year": 1950,
+       "value": 238.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-grossrents/grossrents-adj.txt",
+       "quote": "Colorado $671 $534 $499 $422 $355 $238 $230",
+       "column": "1950"
+      },
+      {
+       "year": 1960,
+       "value": 355.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-grossrents/grossrents-adj.txt",
+       "quote": "Colorado $671 $534 $499 $422 $355 $238 $230",
+       "column": "1960"
+      },
+      {
+       "year": 1970,
+       "value": 422.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-grossrents/grossrents-adj.txt",
+       "quote": "Colorado $671 $534 $499 $422 $355 $238 $230",
+       "column": "1970"
+      },
+      {
+       "year": 1980,
+       "value": 499.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-grossrents/grossrents-adj.txt",
+       "quote": "Colorado $671 $534 $499 $422 $355 $238 $230",
+       "column": "1980"
+      },
+      {
+       "year": 1990,
+       "value": 534.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-grossrents/grossrents-adj.txt",
+       "quote": "Colorado $671 $534 $499 $422 $355 $238 $230",
+       "column": "1990"
+      },
+      {
+       "year": 2000,
+       "value": 671.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-grossrents/grossrents-adj.txt",
+       "quote": "Colorado $671 $534 $499 $422 $355 $238 $230",
+       "column": "2000"
+      }
+     ]
+    },
+    {
+     "id": "rental_vacancy",
+     "label": "Rental vacancy rate",
+     "unit": "percent",
+     "tenure": "renter",
+     "points": [
+      {
+       "year": 1986,
+       "value": 13.6,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "1986-01-01,13.6",
+       "method": "single"
+      },
+      {
+       "year": 1987,
+       "value": 11.6,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "1987-01-01,11.6",
+       "method": "single"
+      },
+      {
+       "year": 1988,
+       "value": 13.0,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "1988-01-01,13.0",
+       "method": "single"
+      },
+      {
+       "year": 1989,
+       "value": 12.4,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "1989-01-01,12.4",
+       "method": "single"
+      },
+      {
+       "year": 1990,
+       "value": 10.2,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "1990-01-01,10.2",
+       "method": "single"
+      },
+      {
+       "year": 1991,
+       "value": 5.8,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "1991-01-01,5.8",
+       "method": "single"
+      },
+      {
+       "year": 1992,
+       "value": 5.8,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "1992-01-01,5.8",
+       "method": "single"
+      },
+      {
+       "year": 1993,
+       "value": 4.9,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "1993-01-01,4.9",
+       "method": "single"
+      },
+      {
+       "year": 1994,
+       "value": 5.3,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "1994-01-01,5.3",
+       "method": "single"
+      },
+      {
+       "year": 1995,
+       "value": 4.3,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "1995-01-01,4.3",
+       "method": "single"
+      },
+      {
+       "year": 1996,
+       "value": 6.1,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "1996-01-01,6.1",
+       "method": "single"
+      },
+      {
+       "year": 1997,
+       "value": 3.7,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "1997-01-01,3.7",
+       "method": "single"
+      },
+      {
+       "year": 1998,
+       "value": 5.3,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "1998-01-01,5.3",
+       "method": "single"
+      },
+      {
+       "year": 1999,
+       "value": 6.8,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "1999-01-01,6.8",
+       "method": "single"
+      },
+      {
+       "year": 2000,
+       "value": 5.4,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2000-01-01,5.4",
+       "method": "single"
+      },
+      {
+       "year": 2001,
+       "value": 9.1,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2001-01-01,9.1",
+       "method": "single"
+      },
+      {
+       "year": 2002,
+       "value": 10.5,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2002-01-01,10.5",
+       "method": "single"
+      },
+      {
+       "year": 2003,
+       "value": 12.2,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2003-01-01,12.2",
+       "method": "single"
+      },
+      {
+       "year": 2004,
+       "value": 12.7,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2004-01-01,12.7",
+       "method": "single"
+      },
+      {
+       "year": 2005,
+       "value": 13.5,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2005-01-01,13.5",
+       "method": "single"
+      },
+      {
+       "year": 2006,
+       "value": 10.5,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2006-01-01,10.5",
+       "method": "single"
+      },
+      {
+       "year": 2007,
+       "value": 10.1,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2007-01-01,10.1",
+       "method": "single"
+      },
+      {
+       "year": 2008,
+       "value": 8.3,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2008-01-01,8.3",
+       "method": "single"
+      },
+      {
+       "year": 2009,
+       "value": 10.9,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2009-01-01,10.9",
+       "method": "single"
+      },
+      {
+       "year": 2010,
+       "value": 7.9,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2010-01-01,7.9",
+       "method": "single"
+      },
+      {
+       "year": 2011,
+       "value": 7.4,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2011-01-01,7.4",
+       "method": "single"
+      },
+      {
+       "year": 2012,
+       "value": 5.8,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2012-01-01,5.8",
+       "method": "single"
+      },
+      {
+       "year": 2013,
+       "value": 6.8,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2013-01-01,6.8",
+       "method": "single"
+      },
+      {
+       "year": 2014,
+       "value": 4.9,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2014-01-01,4.9",
+       "method": "single"
+      },
+      {
+       "year": 2015,
+       "value": 5.3,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2015-01-01,5.3",
+       "method": "single"
+      },
+      {
+       "year": 2016,
+       "value": 4.7,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2016-01-01,4.7",
+       "method": "single"
+      },
+      {
+       "year": 2017,
+       "value": 5.5,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2017-01-01,5.5",
+       "method": "single"
+      },
+      {
+       "year": 2018,
+       "value": 3.4,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2018-01-01,3.4",
+       "method": "single"
+      },
+      {
+       "year": 2019,
+       "value": 4.1,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2019-01-01,4.1",
+       "method": "single"
+      },
+      {
+       "year": 2020,
+       "value": 4.0,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2020-01-01,4.0",
+       "method": "single"
+      },
+      {
+       "year": 2021,
+       "value": 4.5,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2021-01-01,4.5",
+       "method": "single"
+      },
+      {
+       "year": 2022,
+       "value": 4.1,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2022-01-01,4.1",
+       "method": "single"
+      },
+      {
+       "year": 2023,
+       "value": 5.1,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2023-01-01,5.1",
+       "method": "single"
+      },
+      {
+       "year": 2024,
+       "value": 4.5,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2024-01-01,4.5",
+       "method": "single"
+      },
+      {
+       "year": 2025,
+       "value": 5.8,
+       "source_url": "https://fred.stlouisfed.org/series/CORVAC",
+       "quote": "2025-01-01,5.8",
+       "method": "single"
+      }
+     ]
+    }
+   ],
+   "state_study_today": [
+    {
+     "text": "Average asking apartment rent $1,752, second quarter 2026 (an asking rent for apartments, not the Census median gross rent)",
+     "pdf_page": 65,
+     "quote": "fell 1.5% to $1,752",
+     "source": "Colorado Statewide Housing Needs Assessment, DOLA, November 2026",
+     "source_url": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4"
+    }
+   ],
+   "dated_points": 45,
+   "meets_rule": true
+  },
+  {
+   "id": "quality",
+   "hna_chapter": "Housing quality (not in the state study)",
+   "question": "Are homes crowded or missing basics?",
+   "series": [
+    {
+     "id": "crowded",
+     "label": "Homes with more than one person per room",
+     "unit": "percent",
+     "tenure": "all",
+     "points": [
+      {
+       "year": 1940,
+       "value": 23.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-crowding/crowding1940.txt",
+       "quote": "CO 311,232 71,533 23.0% 37,024 11.9%"
+      },
+      {
+       "year": 1950,
+       "value": 18.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-crowding/crowding1950.txt",
+       "quote": "CO 384,684 69,216 18.0% 30,737 8.0%"
+      },
+      {
+       "year": 1960,
+       "value": 11.6,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-crowding/crowding1960.txt",
+       "quote": "CO 529,419 61,283 11.6% 17,824 3.4%"
+      },
+      {
+       "year": 1970,
+       "value": 6.9,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-crowding/crowding1970.txt",
+       "quote": "CO 690,928 47,971 6.9% 12,100 1.8%"
+      },
+      {
+       "year": 1980,
+       "value": 2.8,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-crowding/crowding1980.txt",
+       "quote": "CO 1,061,249 30,216 2.8% 8,893 0.8%"
+      },
+      {
+       "year": 1990,
+       "value": 3.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-crowding/crowding1990.txt",
+       "quote": "CO 1,282,489 38,139 3.0% 13,500 1.1%"
+      },
+      {
+       "year": 2000,
+       "value": 4.6,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-crowding/crowding2000.txt",
+       "quote": "Colorado 1,658,238 75,587 4.6% 35,278 2.1%"
+      }
+     ]
+    },
+    {
+     "id": "no_plumbing",
+     "label": "Homes lacking complete plumbing",
+     "unit": "percent",
+     "tenure": "all",
+     "points": [
+      {
+       "year": 1940,
+       "value": 53.7,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-plumbing/plumbing-tab.txt",
+       "quote": "CO 262,934 159,353 37.7% 153,340 177,887 53.7%",
+       "column": "1940"
+      },
+      {
+       "year": 1950,
+       "value": 37.7,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-plumbing/plumbing-tab.txt",
+       "quote": "CO 262,934 159,353 37.7% 153,340 177,887 53.7%",
+       "column": "1950"
+      },
+      {
+       "year": 1960,
+       "value": 14.1,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-plumbing/plumbing-tab.txt",
+       "quote": "CO 704,929 36,721 5.0% 510,377 84,031 14.1%",
+       "column": "1960"
+      },
+      {
+       "year": 1970,
+       "value": 5.0,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-plumbing/plumbing-tab.txt",
+       "quote": "CO 704,929 36,721 5.0% 510,377 84,031 14.1%",
+       "column": "1970"
+      },
+      {
+       "year": 1980,
+       "value": 1.8,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-plumbing/plumbing-tab.txt",
+       "quote": "CO 1,465,571 11,778 0.8% 1,147,652 21,029 1.8%",
+       "column": "1980"
+      },
+      {
+       "year": 1990,
+       "value": 0.8,
+       "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-plumbing/plumbing-tab.txt",
+       "quote": "CO 1,465,571 11,778 0.8% 1,147,652 21,029 1.8%",
+       "column": "1990"
+      }
+     ]
+    }
+   ],
+   "dated_points": 7,
+   "meets_rule": true
+  },
+  {
+   "id": "affordability",
+   "hna_chapter": "Affordability",
+   "question": "How far does a typical income go?",
+   "series": [
+    {
+     "id": "price_to_income",
+     "label": "Median home value divided by median household income",
+     "unit": "ratio",
+     "tenure": "owner",
+     "points": [
+      {
+       "year": 1970,
+       "value": 2.05,
+       "calc": "median value 17,300 / median household income 8,423 (1969)"
+      },
+      {
+       "year": 1980,
+       "value": 3.55,
+       "calc": "median value 64,100 / median household income 18,056 (1979)"
+      },
+      {
+       "year": 1990,
+       "value": 2.74,
+       "calc": "median value 82,700 / median household income 30,140 (1989)"
+      },
+      {
+       "year": 2000,
+       "value": 3.53,
+       "calc": "median value 166,600 / median household income 47,203 (1999)"
+      },
+      {
+       "year": 2024,
+       "value": 5.65,
+       "calc": "ACS median value 539,400 / median household income 95,470 (ACS 5-year 2020 to 2024)"
+      }
+     ],
+     "note": "COHO calculation from the Census figures above; current dollars on both sides. Value counts owner homes; income counts all households."
+    },
+    {
+     "id": "rent_to_income",
+     "label": "A year of median rent as a share of median household income",
+     "unit": "percent",
+     "tenure": "renter",
+     "points": [
+      {
+       "year": 1970,
+       "value": 15.7,
+       "calc": "12 x median gross rent 110 / median household income 8,423 (1969)"
+      },
+      {
+       "year": 1980,
+       "value": 16.7,
+       "calc": "12 x median gross rent 252 / median household income 18,056 (1979)"
+      },
+      {
+       "year": 1990,
+       "value": 16.6,
+       "calc": "12 x median gross rent 418 / median household income 30,140 (1989)"
+      },
+      {
+       "year": 2000,
+       "value": 17.1,
+       "calc": "12 x median gross rent 671 / median household income 47,203 (1999)"
+      },
+      {
+       "year": 2024,
+       "value": 22.1,
+       "calc": "12 x ACS median gross rent 1,761 / median household income 95,470 (ACS 5-year 2020 to 2024)"
+      }
+     ],
+     "note": "COHO calculation; income counts all households, not only renters, so it understates renters' own burden."
+    }
+   ],
+   "dated_points": 5,
+   "meets_rule": true
+  }
+ ]
+}
