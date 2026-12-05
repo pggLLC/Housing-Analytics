@@ -64,6 +64,34 @@ test('reads the page in order: headings, text, nested lists, tables, folds; leav
   assert.ok(!flat.some((x) => /All of Colorado|Awarded \(9\)|Open the table|Making the PDF|Fee reductions$/.test(x)), 'controls (including a button inside the date line, Codex P1 #3203), map key or the title (it is on the cover) leaked in');
 });
 
+test('guide cards: a bold name and its note are joined, flow arrows sit under their box, a list keeps one number, a bar of boxes is not stray numbers', () => {
+  const dom = new JSDOM(`<!doctype html><main id="g">
+    <ol class="kit-flow-steps"><li><span aria-hidden="true">1</span><div><b>CHFA awards the credits</b><span>14 of 32 funded.</span><span role="img" aria-label="14 of 32"><i></i></span><a href="https://example.org/s">CHFA award reports</a></div></li></ol>
+    <ol class="dg-stack"><li><strong>CHFA</strong><span>Colorado's tax credit agency</span></li><li><span aria-hidden="true">\u2193</span> awards the credits</li><li><strong>The project</strong><span>The developer builds it</span></li></ol>
+    <ol><li>1. Will bonds finance half?</li><li>2. Can it win?</li></ol>
+    <figure><figcaption>Equity pays 56%</figcaption><div role="img" aria-label="Equity 56%, Loan 30%"><span><b>56%</b></span><span><b>30%</b></span></div><ul><li>Equity $14.0M \u00B7 56%</li><li>Loan $7.5M \u00B7 30%</li></ul></figure>
+    <div role="img" aria-label="Rents rose 20% in ten years"><span>20%</span></div>
+    <figure><figcaption>Pays 56%</figcaption><div role="img" aria-label="Pays 56%"><b>56%</b></div></figure>
+    <figure><p class="sr-only">A long hidden description of the bar that the file does not print</p><div role="img" aria-label="Vacancy fell to 3%"><b>3%</b></div></figure>
+  </main>`, { runScripts: 'outside-only', url: 'https://cohoanalytics.com/policy-hub.html' });
+  dom.window.eval(SRC);
+  const steps = dom.window.CohoPagePdf._collect(dom.window.document.getElementById('g'));
+  const b = steps.filter((s) => s.kind === 'bullet').map((s) => s.marker + ' ' + s.depth + ' ' + s.text);
+  assert.deepEqual(Array.from(b.slice(0, 6)), [
+    '1. 0 CHFA awards the credits \u00B7 14 of 32 funded. \u00B7 CHFA award reports',
+    '1. 0 CHFA \u00B7 Colorado\'s tax credit agency',
+    '- 1 awards the credits',
+    '2. 0 The project \u00B7 The developer builds it',
+    '1. 0 Will bonds finance half?',
+    '2. 0 Can it win?'
+  ]);
+  const paras = steps.filter((s) => s.kind === 'para').map((s) => s.text);
+  assert.ok(!paras.some((t) => /^56% 30%$|^Equity 56%, Loan 30%$/.test(t)), 'a bar with its own key prints neither its labels nor its description');
+  assert.ok(paras.includes('Rents rose 20% in ten years'), 'a bar alone prints its description');
+  assert.ok(paras.filter((x) => x === 'Pays 56%').length <= 1, 'a short caption that says it is not repeated (Codex P2 #3206)');
+  assert.ok(paras.includes('Vacancy fell to 3%'), 'hidden text in the figure does not hide the description (Codex P2 #3206)');
+});
+
 test('text the standard PDF fonts cannot draw is swapped, never dropped silently into boxes', () => {
   const { w } = load(false);
   assert.equal(w.CohoPagePdf._clean('a — b … ≤ 5 “q” 🏠'), 'a - b ... <= 5 "q"');
