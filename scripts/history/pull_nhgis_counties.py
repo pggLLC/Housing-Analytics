@@ -112,17 +112,30 @@ def regional_sums(rows, regions):
     for r in co:
         name = r.get("COUNTY") or county_fips(r) or "?"
         reg = regions.get(county_fips(r))
-        if reg is None:
+        former = reg is None
+        if former:
+            # Not one of today's 64 counties: a former county (e.g. Greenwood,
+            # 1870-1874) in NHGIS's year-by-year county tables. Its counts go
+            # to their own bucket and still count toward the state total.
             unmatched.add(name)
-            reg = "Not matched to a region"
-        # Only documented nonexistence counts as absent: Broomfield County
-        # (08014) was formed in 2001. Any other blank cell is missing (null).
+            reg = "Former county (no longer exists)"
+        # Only documented nonexistence counts as absent. In NHGIS time series
+        # tables with nominal integration, a county row covers every year and
+        # is blank in the years the county did not exist (NHGIS time series
+        # documentation: geographic units "as they existed" in each year), so a
+        # county blank in every column of one year is absent that year: Adams
+        # before 1902, Broomfield before 2001, a former county after it ended.
+        # A blank among other figures for the same year is missing (null).
+        # Source tables (one census year per file) have no such rule: any blank
+        # there is missing, except Broomfield, which was formed in 2001.
         gone = set()
-        if county_fips(r) == "014":
-            for p in periods:
-                yr = r.get("YEAR") if p == "all" else p
-                if yr and len(str(yr)) == 4 and int(str(yr)[:4]) < 2001:
+        for p, pcs in periods.items():
+            if p == "all":
+                yr = r.get("YEAR")
+                if county_fips(r) == "014" and yr and str(yr)[:4].isdigit() and int(str(yr)[:4]) < 2001:
                     gone.add(p)
+            elif all(not (r.get(c) or "").strip() for c in pcs):
+                gone.add(p)
         for p in gone:
             absent.setdefault(p, []).append(name)
         for c in cols:
@@ -139,6 +152,13 @@ def regional_sums(rows, regions):
     for reg, cs in missing.items():
         for c in cs:
             sums[reg][c] = None
+    # A year with no county at all (e.g. 1790-1850, before Colorado Territory)
+    # has no total, not a total of zero.
+    for p, pcs in periods.items():
+        if co and len(absent.get(p, [])) == len(co):
+            for reg in sums:
+                for c in pcs:
+                    sums[reg][c] = None
     state = {}
     for c in cols:
         parts = [v.get(c) for v in sums.values()]
