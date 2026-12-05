@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "b95879d9eb83297d74994bcf00c216c265950b49",
+  "commit": "37679a001526b3cd1bd7ddc113dd62b851d960b4",
   "dirty": false
  },
  "files": {
@@ -119,15 +119,15 @@
   "hub/rent-income.js": "66c1152438f96da197f8d30713b466476849ccee4e467cb1db6d9b7de83e1222",
   "hub/report.js": "7177a729851ccdd025ee9de5f08990e320a5fa0e0be992303a87e82ccf215871",
   "hub/route-catalog.json": "6e790e7fb81cfb909eb0c871705cbbdafc77c201ec76a51d0c599629aeeb8ffe",
-  "hub/sale-deal.js": "807864cd37c88e5eb500067e239333d5a48678d51255203c81ba1ae09184f2b9",
+  "hub/sale-deal.js": "ba3b5034b36410a13a99bbb92ff0a2e701f123a6d6421c60f8c5eae38da9a1c1",
   "hub/shell.css": "acf771dd030aa8c9b73b34ca56fa3bdc97bf58c08df9f77b42f901a07fe5f672",
   "hub/shell.js": "0a9a6817d26a3b7b835f2ef2ed78bd267f683bcdc9ad9df1fb0534789fdd6d0a",
   "hub/slider.js": "8af257af0c99e0dd98be109775e5e0c8abc6c61b77e2ad2eae90351001d3c76e",
   "hub/small-pages.css": "01c03c267e836964d60cf723e0fb1ba0c1e6bc13a3ef7b1b3cb10bd179d5c9d8",
   "hub/start-numbers.js": "25ff4c93d940453dfbff5fbef207db487718d8dcb37c11cab1a447abeb9b67a3",
-  "hub/step-bar.js": "9fd9f128bde90657f1ca8e807505945290eeee775205bcbf78f108c1d36279a4",
+  "hub/step-bar.js": "b661e53d911288ff14ae7c8b65bc803f22c7a674c2a761ca487d670cc7739f7a",
   "hub/strength.js": "a3785e656a3cdbcdc0ec83ab77252a76657be6f1e686e7002f852d921590e6a9",
-  "hub/templates.css": "6af7f2ac827f62a27b89d84b4a8891bed2c8613ebc448795271795d17b666d28",
+  "hub/templates.css": "51afa19529ad0b8eb1fc891516c68584ed87ef2fba13298ddfd15ee6a193b892",
   "hub/templates.js": "22655eb096fbe4d4c9f0bcafd639014eda78cc7bbdcd8d3161bde8feec552c49",
   "hub/terms.js": "e9ce9e5686a7b1b795a944829145fa369f9555eebb5ada97407ccc0398b1e375",
   "hub/text-fit.css": "2f9a594ab90789848a6c65c024c9490b05d731b17cf57a31bc57a2a02a67455a",

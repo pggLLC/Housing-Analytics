@@ -2187,7 +2187,10 @@ nav.step-path .sp-where { gap: 0 16px; margin: 0 0 8px; }
   nav.step-path .sp-where a, nav.step-path .sp-where button { min-height: 44px; margin-top: -10px; margin-bottom: -10px; }
   nav.step-path ol { margin: 4px 0 8px; }
   /* Closed: five thin segments, the words kept for screen readers. */
-  nav.step-path:not(.sp-open) .sp-box { min-height: 0; padding: 0; }
+  /* Each closed segment keeps a 44px tap target (Codex P1 on HA #3205): the box is 44px tall around its thin segment and
+     overlaps the space above and below it, so the closed bar stays as slim as it looks. */
+  nav.step-path:not(.sp-open) .sp-box { min-height: 44px; padding: 0; margin: -18px 0; display: flex; flex-direction: column; justify-content: center; }
+  nav.step-path:not(.sp-open) ol { margin-top: 22px; margin-bottom: 26px; }
   nav.step-path:not(.sp-open) ol > li > .sp-box::before { margin-bottom: 0; }
   nav.step-path.sp-open ol > li > .sp-box::before { display: none; }
   nav.step-path:not(.sp-open) .sp-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

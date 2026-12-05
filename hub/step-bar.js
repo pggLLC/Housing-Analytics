@@ -175,7 +175,10 @@
       // The step this page is: matched on the step's own route (or, for a live-site step, its file) before the
       // Needs Assessment step is pointed elsewhere, so a page is never two steps at once. The free For-sale page is
       // the for-sale study's step (4), not Ownership Need's, which also links to it.
-      var isAt = !!at && (s[2] === at || (!s[2] && s[3] === at) || also.indexOf(at) > -1 || (i === 2 && !!ownFree && ownFree[2] === at));
+      // The for-sale deal calculator (#/sale-deal) is step 4 on the for-sale path, under its own name.
+      var ownAt = !!at && !!OWN[i] && OWN[i][3] === at;
+      var isAt = !!at && (s[2] === at || (!s[2] && s[3] === at) || also.indexOf(at) > -1 || (i === 2 && !!ownFree && ownFree[2] === at) || ownAt);
+      if (ownAt) s = [OWN[i][0], OWN[i][1], at];
       // For-sale homes: the ownership tool, on the live site (or its free page), unless this page is that step.
       if (prod === 'for-sale' && OWN[i] && !isAt) s = ownFree || (OWN[i][3] ? [OWN[i][0], OWN[i][1], OWN[i][3]] : [OWN[i][0], OWN[i][1], null, OWN[i][2]]);
       else if (ownFree && isAt) s = ownFree;
