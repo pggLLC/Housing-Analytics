@@ -11,11 +11,18 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const fails = []; let n = 0;
 const check = (ok, msg) => { n++; if (!ok) fails.push(msg); };
+import { SHORT_PAGES, shortPage } from '../scripts/lib/member-short-pages.mjs';
+// The full member tools kept here (for-sale-market-study.html, lihtc-opportunity-finder.html) are the copies the member
+// site serves, so they carry no bridge (see the end); the public site serves their short page, checked in its place.
+const isMember = (html) => /<body[^>]*class="[^"]*\bmember-page\b/.test(html);
 const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && fs.readFileSync(path.join(ROOT, f), 'utf8').includes('<!-- member-chrome:scripts'));
+const served = (f) => { const html = fs.readFileSync(path.join(ROOT, f), 'utf8'); return isMember(html) && SHORT_PAGES.has(f) ? shortPage(f, html) : html; };
 check(pages.includes('select-jurisdiction.html') && pages.includes('housing-needs-assessment.html'), 'the picker and the needs assessment are not in the member chrome');
 let bridge = null;
 for (const f of pages) {
-  const html = fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const full = fs.readFileSync(path.join(ROOT, f), 'utf8'), html = served(f);
+  if (isMember(full)) check(!/var S = window\.LabStep/.test(full), f + ': the full member tool carries the working-place bridge');
+  if (isMember(html)) continue;
   const block = html.slice(html.indexOf('<!-- member-chrome:scripts'), html.indexOf('<!-- /member-chrome:scripts'));
   const bar = block.search(/src="\/?hub\/step-bar\.js"/), nav = block.search(/src="\/?hub\/nav\.js"/);
   check(bar > -1 && nav > bar, f + ': hub/step-bar.js does not load before hub/nav.js');
