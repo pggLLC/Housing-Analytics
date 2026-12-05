@@ -168,7 +168,29 @@
         "wastewater infrastructure",
         "drinking water infrastructure",
         "broadband infrastructure"
-      ]
+      ],
+      "keep": {
+        "why": "The keywords match loosely: on 2026-12-05 every new notice was NIH, EPA research, AmeriCorps or a foreign mission, none of them housing (paul: 'tighten the federal funding search'). Only these agencies count; EPA and EDA titles must also name housing or its infrastructure; EPA's research office (EPA-OA-) and research, clinical-trial and fellowship titles never count. Checked against the live results 2026-12-05: 379 hits, 21 kept (HUD, VA homeless grants, USDA Rural Utilities, EDA public works and disaster, EPA brownfields).",
+        "agencies": [
+          "HUD",
+          "USDA-RHS",
+          "USDA-RD",
+          "USDA-RUS",
+          "TREAS",
+          "VA-HPGPDP",
+          "DOC-EDA",
+          "EPA"
+        ],
+        "title_required": {
+          "agencies": [
+            "EPA",
+            "DOC-EDA"
+          ],
+          "pattern": "brownfield|water|sewer|waste|infrastructure|public works|revolving loan|broadband|disaster|housing|community"
+        },
+        "drop_numbers": "^EPA-OA-",
+        "drop_titles": "clinical trial|\\bresearch\\b|fellowship|\\bSBIR\\b|\\bSTTR\\b"
+      }
     },
     "federal_register": {
       "endpoint": "https://www.federalregister.gov/api/v1/documents.json",
