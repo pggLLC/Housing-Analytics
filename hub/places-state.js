@@ -615,7 +615,7 @@
         ['#/equity-pricing', 'Tax credit prices', 'What investors pay for credits now.'],
         ['#/places/costs', 'Construction costs', 'Apartment building prices since 2020.'],
         ['#/data/map?layer=qct', 'Data map', 'Qualified census tracts, difficult development areas and tax credit buildings.'],
-        ['#/opportunity/preservation', 'Preservation inventory', 'Affordable homes that could be lost, and when.']
+        ['#/opportunity/preservation', 'Preservation inventory', 'Affordable homes whose restrictions end, and when.']
       ].map(function (c) { return '<a class="hub-card research-card" href="' + c[0] + '"><span class="hub-card-title">' + esc(c[1]) + '</span><span class="hub-card-desc">' + esc(c[2]) + '</span></a>'; }).join('') + '</div>' +
       '<p>Concessions, foreclosure, lender volume and market confidence stay on <a href="' + DD_SRC + '">the full Colorado Deep Dive ↗</a>.</p>' +
       T.source('HUD income limits, Census ACS B25118 and B25063, CHFA and OEDIT award lists', DD_SRC, String(fvn.meta.generatedAt).slice(0, 10)) +

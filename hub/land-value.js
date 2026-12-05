@@ -323,7 +323,7 @@
       '</form><div class="lv-side"><section class="lv-auto" aria-live="polite">' + autoPanel(p) + '</section><section class="lv-out" aria-live="polite">' + results(p) + '</section></div></div>' +
       guide() +
       '<details class="counted"><summary>What this does not cover</summary><p>The sales look-up uses each parcel’s last recorded sale in the counties that send prices to the state (22 of 64 counties). It does not cover entitlement risk or a ground lease. Off-site and cleanup costs count only if you enter them. The arithmetic is the same as the <a href="' + LIVE + '">full Land value tool</a>.</p></details>' +
-      T.next('Next', [{ href: '#/deal-calculator', label: 'Test the deal with this land cost →' }, { href: '#/opportunity/preservation', label: 'Homes that could be lost', secondary: true }]);
+      T.next('Next', [{ href: '#/deal-calculator', label: 'Test the deal with this land cost →' }, { href: '#/opportunity/preservation', label: 'Homes whose restrictions end', secondary: true }]);
   }
 
   // The form's fields as the address carries them. Rows added with "Add a sale" stay, filled in or not.

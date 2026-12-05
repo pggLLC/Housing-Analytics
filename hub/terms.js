@@ -6,6 +6,7 @@
 
   var Shell = global.LabShell, T = global.LabTpl;
   var UPDATED = '1 November 2026';
+  var ADDR = ['info', 'cohoanalytics.com'].join('@'); // assembled here so address-harvesting bots don't find it
   var SECTIONS = [
     { id: 'free', title: 'It’s free', html: 'COHO Analytics is a free reference on Colorado affordable housing, run by pggLLC. Using the site means you accept these terms. If you don’t, please don’t use it.' },
     { id: 'as-is', title: 'It’s as-is', html: 'The site, its data, tools, calculators and downloads are provided “as is” and “as available,” with no warranty of any kind, express or implied, including accuracy, completeness, timeliness, merchantability or fitness for a particular purpose.' },
@@ -16,7 +17,7 @@
     { id: 'changes', title: 'Changes', html: 'We may change the site or these terms at any time. The date at the top shows the latest version.' },
     { id: 'law', title: 'Colorado law', html: 'These terms are governed by Colorado law. Any dispute goes to the state or federal courts in Colorado.' },
     { id: 'privacy', title: 'Privacy', html: 'How the site handles data and cookies is in the <a href="#/privacy">Privacy Policy</a>.' },
-    { id: 'questions', title: 'Questions', html: 'Email <a href="mailto:info@cohoanalytics.com">info@cohoanalytics.com</a>.' }
+    { id: 'questions', title: 'Questions', html: 'Email <a href="mailto:' + ADDR + '">' + ADDR + '</a>.' }
   ];
 
   function view() {

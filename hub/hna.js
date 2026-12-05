@@ -238,6 +238,7 @@
       body = JSON.stringify({ geoid: g, pinnedCommit: global.LAB_PIN || null, digest: c.digest, summary: c.summary, unavailableReasons: missingReasons(c.digest), hudAffordableAvailable: hudFor(g), shownShortfall: shownShortfall(c.digest, g) }, null, 1); type = 'application/json'; name += '.json';
     } else {
       body = '﻿' + csvOf(c.digest, g); type = 'text/csv'; name += '.csv';
+      if (global.LabTpl) body = global.LabTpl.brandCsv(body);
     }
     var url = URL.createObjectURL(new Blob([body], { type: type })), a = global.document.createElement('a');
     a.href = url; a.download = name; global.document.body.appendChild(a); a.click(); a.remove();

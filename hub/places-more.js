@@ -6,6 +6,7 @@
 //                                    (js/local-incentives-data.js), which keeps "no record" apart from "none"
 (function (global) {
   'use strict';
+  var ADDR = ['info', 'cohoanalytics.com'].join('@'); // assembled here so address-harvesting bots don't find it
 
   var Shell = global.LabShell, T = global.LabTpl, Pl = global.LabPlaces;
   var esc = Shell.esc, num = Pl.num;
@@ -94,7 +95,7 @@
       '<ol class="rank">' + items.map(function (x) {
         return '<li><span class="rank-label">' + esc(x.label) + '</span><span class="rank-bar"><span class="bar homes" style="width:' + x.pct + '%" title="' + esc(x.label + ': ' + num(x.known) + ' of ' + num(total) + ' places confirmed') + '"></span></span><span class="bar-value">' + x.pct + '%</span></li>';
       }).join('') + '</ol>' +
-      '<p class="note">Know your place’s housing authority, plan or inclusionary zoning rule? Send it to <a href="mailto:info@cohoanalytics.com?subject=Housing%20policy%20data%20submission">info@cohoanalytics.com</a>.</p>' +
+      '<p class="note">Know your place’s housing authority, plan or inclusionary zoning rule? Send it to <a href="mailto:' + ADDR + '?subject=Housing%20policy%20data%20submission">' + ADDR + '</a>.</p>' +
       T.source('Housing policy scorecard (DOLA Prop 123 filings, local resources, inclusionary zoning, local funds)', RANK_SRC, String(((sc.metadata || {}).generatedAt) || '').slice(0, 10));
   }
 

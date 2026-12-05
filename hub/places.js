@@ -747,7 +747,9 @@
     var recent = !q ? recentProjects() : null;
     var side = !q ? (recent.has ? recent.html : notSure()) : '';
     var start = side ? '<div class="start-row">' + search + '<div class="start-side">' + side + '</div></div>' : search;
-    return head + start + results + glance + groups + (rest.length ? '<h2>More tools</h2>' + Shell.list(rest) : '') +
+    // Deadlines for towns and counties, moved here from Home's old "Due next" (paul, 5 Dec 2026; site/home.js dueSection).
+    var due = !q && global.LabDue ? global.LabDue.section('towns') : '';
+    return head + start + results + glance + groups + (rest.length ? '<h2>More tools</h2>' + Shell.list(rest) : '') + due +
       (!q && recent.has ? notSure() : '') + (recent && !recent.has ? recent.html : '') +
       (!q ? '<p class="count">' + profiles.length + ' place profiles. Type a name above to find one.</p>' : '') +
       // The first link opens the place being worked on (member rehearsal, 13 Nov 2026: it read Fruita whatever

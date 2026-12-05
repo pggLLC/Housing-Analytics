@@ -1063,6 +1063,8 @@ th[aria-sort="descending"] > button.th-sort::after { content: "\2193"; color: va
 .data-map .pm-counties path.is-picked { stroke: var(--ink); stroke-width: 2; fill-opacity: .9; }
 .dm-point circle, .dm-point path.dm-g { fill: var(--c); stroke: var(--halo); stroke-width: .7; fill-opacity: .9; fill-rule: evenodd; }
 .dm-fill path { fill: var(--c); fill-opacity: .28; stroke: var(--c); stroke-width: .7; stroke-opacity: .8; }
+.dm-fill path[data-level="high"] { fill-opacity: .55; }
+.mb-on.mb-on .dm-layer.dm-fill path[data-level="high"] { fill-opacity: .55; }
 .dm-hatch path { stroke: var(--c); stroke-width: .9; stroke-opacity: .85; }
 .dm-outline path { fill: var(--c); fill-opacity: .06; stroke: var(--c); stroke-width: 1.6; stroke-dasharray: 4 3; }
 .dm-pin circle { fill: var(--ink); stroke: var(--halo); stroke-width: 2.5; }
@@ -2275,3 +2277,15 @@ nav.step-path .sp-where { gap: 0 16px; margin: 0 0 8px; }
     grid-row: span 3; grid-template-rows: subgrid; row-gap: .25rem;
   }
 }
+
+/* Deadlines for one group, on the Town or county page and Build a deal (moved from Home's "Due next", paul 5 Dec 2026). */
+.due-rows { margin: 1.5rem 0 0; }
+.due-rows ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.due-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .75rem; padding: .75rem .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.due-rows .hd-date { grid-column: 1; color: var(--muted); font-size: 13px; }
+.due-rows .hd-date b { color: var(--ink); font-size: 1.15rem; font-family: var(--font-display); }
+.due-rows .hd-left { grid-column: 2; grid-row: 1; align-self: start; white-space: nowrap; font-weight: 700; color: var(--pine); font-variant-numeric: tabular-nums; }
+.due-rows .hd-what { grid-column: 1 / -1; font-weight: 600; line-height: 1.35; }
+.due-rows .hd-who { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+.due-rows .hd-src { grid-column: 1 / -1; font-size: 14px; }
+.due-rows .hd-all { margin: .5rem 0 0; }

@@ -1,7 +1,7 @@
 // Member access: the Home panel that sells it, and the quote request form (#/request-access).
 // paul, 5 Nov 2026: Home should sell advanced access, not list free tools; no seat price on the site; visitors
 // ask for a quote through a form that sizes their scope and timeline, then send it.
-// The lab has no server, so "Send request" opens an email to info@cohoanalytics.com with the request written
+// The lab has no server, so "Send request" opens an email to the site's info@ mailbox with the request written
 // out, plus a block of plain "key: value" lines that the team reads to size the work. Nothing is stored and
 // no price, rate or estimate is shown here: sizing and pricing happen privately after the request arrives.
 // The member tools themselves stay behind the member gate; this file only describes them and links the
@@ -11,7 +11,7 @@
 
   var Shell = global.LabShell, T = global.LabTpl;
   var esc = Shell.esc;
-  var TO = 'info@cohoanalytics.com';
+  var TO = ['info', 'cohoanalytics.com'].join('@'); // assembled here so address-harvesting bots reading this file don't find it
   var ROUTE = '#/request-access';
 
   // What member access adds. Plain descriptions only; no member data or figures.
