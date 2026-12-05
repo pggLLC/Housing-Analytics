@@ -116,6 +116,11 @@
     return '<h3 style="margin:0 0 1rem;font-size:1rem;font-weight:700;color:var(--text);">' + _esc(title) + '</h3>';
   }
 
+  // One "How this is scored" link per section, to the matching Methods section (paul, 5 Dec 2026).
+  function _methodLink(anchor) {
+    return '<div style="font-size:.8125rem;margin:-0.75rem 0 0.25rem;"><a data-method-link href="methods.html#' + _esc(anchor) + '">How this is scored</a></div>';
+  }
+
   /* ── Format helpers (falls back to plain maths if MAUtils absent) ── */
 
   function _fmtN(n, d) {
@@ -560,6 +565,17 @@
    * Render the site feasibility section.
    * @param {object|null} feasibilityData - e.g. { floodRisk, soilScore, cleanupFlag, feasibility_score }.
    */
+  /**
+   * A CDC EJI national percentile rank (0-1) as a rating first, with the percentile as the detail:
+   * by quarter of US tracts, Low (under 25th), Moderate (25th-50th), High (50th-75th), Very high (75th and up).
+   */
+  function _ejiRating(v) {
+    var label = v >= 0.75 ? 'Very high' : v >= 0.5 ? 'High' : v >= 0.25 ? 'Moderate' : 'Low';
+    var cls = v >= 0.75 ? 'bad' : v >= 0.5 ? 'warn' : v >= 0.25 ? '' : 'good';
+    return '<span class="pill' + (cls ? ' ' + cls : '') + '">' + label + '</span>' +
+      ' <span style="font-size:.8125rem;color:var(--muted);">higher than ' + Math.floor(v * 100) + '% of US tracts</span>';
+  }
+
   function renderSiteFeasibility(feasibilityData) {
     if (!feasibilityData || typeof feasibilityData !== 'object') {
       _render('maSiteFeasibilityContent', _unavailableCard('Site Feasibility'));
@@ -580,35 +596,44 @@
 
     var html = (
       '<div style="display:grid;gap:0.5rem;">' +
-        _sectionHeading('Physical Site Conditions') +
+        _sectionHeading('Physical Site Conditions') + _methodLink('m-site-feasibility') +
         _metricRow('FEMA Flood Risk', floodLabel, floodColor) +
         (!floodKnown && fd.floodUnavailableReason
           ? '<div data-flood-unavailable style="font-size:.8125rem;color:var(--muted);">Feasibility is scored without flood risk: ' + _esc(fd.floodUnavailableReason) + '.</div>'
           : '') +
         _metricRow('Environmental Score', _fmtN(envScore, 0) + ' / 100', envColor) +
-        _metricRow('Cleanup Concern',
-          fd.cleanupFlag
-            ? '<span class="pill warn">Yes — High EJI</span>'
-            : '<span class="pill good">No</span>')
+        (fd.ejiMetrics && fd.ejiMetrics.unavailableReason
+          ? '<div data-eji-unavailable style="font-size:.8125rem;color:var(--muted);">Environmental score set to a neutral 50: ' + _esc(fd.ejiMetrics.unavailableReason) + '.</div>'
+          : '')
     );
 
-    // Show EJI breakdown if available
+    // CDC EJI 2024 for the site's own tract. Ratings lead and the percentile is the detail (paul, 5 Dec 2026,
+    // "site-relevant parts, ratings first"). Only the four site parts feed the Environmental Score; the
+    // neighborhood measures are shown for context and are not scored.
     var eji = fd.ejiMetrics;
-    if (eji && eji.ejiPercentile != null) {
-      var riskColor = eji.riskCategory === 'high' ? 'var(--bad)' :
-                      eji.riskCategory === 'moderate' ? 'var(--warn)' : 'var(--good)';
+    if (eji && (eji.parts || eji.ejiPercentile != null)) {
+      var partsRow = function (label, v) {
+        return _metricRow(label, v == null ? 'No CDC data' : _ejiRating(v));
+      };
+      var p = eji.parts || {};
       html += '<div style="margin-top:0.75rem;"></div>' +
-        _sectionHeading('CDC Environmental Justice Index') +
-        _metricRow('EJI Percentile', _fmtPct(eji.ejiPercentile, 1), riskColor) +
-        _metricRow('Environmental Burden', eji.envBurden != null ? _fmtPct(eji.envBurden, 1) : '—') +
-        _metricRow('Social Vulnerability', eji.socialVuln != null ? _fmtPct(eji.socialVuln, 1) : '—') +
-        _metricRow('Health Vulnerability', eji.healthVuln != null ? _fmtPct(eji.healthVuln, 1) : '—') +
-        _metricRow('Risk Category',
-          '<span class="pill" style="background:' + riskColor + ';color:#fff;border-color:' + riskColor + ';">' +
-            _esc(eji.riskCategory || 'unknown') + '</span>');
-      if (eji.tractGeoid) {
-        html += '<div style="font-size:.8125rem;color:var(--muted);margin-top:0.25rem;">Tract: ' + _esc(eji.tractGeoid) + '</div>';
-      }
+        _sectionHeading('Site environment (scored)') + _methodLink('m-site-env') +
+        partsRow('Air pollution', p.air) +
+        partsRow('Hazardous and toxic sites', p.toxicSites) +
+        partsRow('Highways, rail and airports', p.transport) +
+        partsRow('Water pollution', p.water) +
+        '<div data-eji-screen style="font-size:.8125rem;color:var(--muted);">The Environmental Score is 100 minus the average of these four ranks. ' +
+          'It is a screen from tract data, not a site finding: CHFA requires a Phase I environmental report for every application.</div>' +
+        '<div style="margin-top:0.75rem;"></div>' +
+        _sectionHeading('Neighborhood need (shown, not scored)') + _methodLink('m-site-need') +
+        _metricRow('Overall environmental justice index', eji.ejiPercentile != null ? _ejiRating(eji.ejiPercentile) : '—') +
+        _metricRow('Social vulnerability', eji.socialVuln != null ? _ejiRating(eji.socialVuln) : '—') +
+        // CDC's health module is not a percentile: it counts how many of five conditions (heart disease,
+        // asthma, cancer, poor mental health, diabetes) are in the top third, times 0.2 (EJI 2024 docs).
+        _metricRow('Health conditions', eji.healthVuln != null ? Math.round(eji.healthVuln * 5) + ' of 5 high' : '—');
+      html += '<div data-eji-source style="font-size:.8125rem;color:var(--muted);margin-top:0.25rem;">' +
+        (eji.tractGeoid ? 'Tract ' + _esc(eji.tractGeoid) + ', the census tract the site sits in. ' : '') +
+        'Source: CDC Environmental Justice Index 2024 (2020 tracts). Ratings are by quarter of all US tracts.</div>';
     }
 
     html += (typeof score === 'number'

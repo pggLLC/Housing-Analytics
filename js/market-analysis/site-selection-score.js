@@ -234,8 +234,9 @@
    * Score the physical site feasibility — INDICATOR ONLY.
    *
    * NOTE: "soilScore" is actually derived from CDC Environmental Justice
-   * Index (EJI) environmental burden, NOT from geotechnical soil data.
-   * A high EJI burden → low "soil" score. This is a proxy for
+   * Index (EJI) 2024 site-relevant environmental ranks (air, hazardous and
+   * toxic sites, highways/rail/airports, water), NOT from geotechnical soil
+   * data. A high burden → low "soil" score. This is a proxy for
    * environmental risk, not foundation engineering suitability.
    *
    * These scores are directional flags from public data. They do NOT
@@ -243,7 +244,8 @@
    *
    * @param {number|null} floodRisk - 0 (none) – 3 (high); FEMA zone indicator. null = not assessed (component excluded).
    * @param {number}  soilScore   - 0–100; EJI environmental burden proxy (NOT geotechnical).
-   * @param {boolean} cleanupFlag - True when EJI burden is in high percentile.
+   * @param {boolean} cleanupFlag - A known cleanup concern. The market analysis passes false since
+   *                               5 Dec 2026: the overall EJI rank it used is not a cleanup finding.
    * @returns {number} 0–100
    */
   function scoreFeasibility(floodRisk, soilScore, cleanupFlag) {

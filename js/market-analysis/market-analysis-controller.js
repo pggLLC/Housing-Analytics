@@ -431,85 +431,95 @@
     return EARTH_R_MI * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
 
-  /** @type {Array|null} Cached EJI features for proximity lookup */
-  var _ejiCache = null;
+  // CDC EJI scores, by tract GEOID, and the 2020 tract shapes used to find the tract a site sits in.
+  // The site's own tract is used, not the nearest tract's point (paul, 5 Dec 2026, "fix the EJI site
+  // score"): the old nearest-point lookup gave 438 of 926 tax credit sites another tract's score.
+  // The shapes are tract_boundaries_co.geojson, the site's canonical 2020 tract boundaries. The simplified
+  // pma_tract_display_geometry.geojson is for drawing only: it put 11 of the 926 sites in another tract or
+  // in none (Codex, HA #3225).
+  var _ejiByGeoid = null;
+  var _ejiShapes = null;
+  var _ejiLoad = null;
 
-  /**
-   * Load EJI features from the environmental_constraints layer on the map.
-   * Falls back to fetching the GeoJSON file directly.
-   */
-  function _getEjiFeatures() {
-    if (_ejiCache) return _ejiCache;
-
-    // Try the map layer cache first (populated by market-analysis.js)
-    var mapLayers = window._mapLayers || window._maMapLayers;
-    if (mapLayers && mapLayers.envJustice) {
-      var feats = [];
-      mapLayers.envJustice.eachLayer(function (layer) {
-        var ll = layer.getLatLng ? layer.getLatLng() : null;
-        var props = (layer.feature && layer.feature.properties) ? layer.feature.properties : {};
-        if (ll) feats.push({ lat: ll.lat, lon: ll.lng, props: props });
-      });
-      if (feats.length > 0) {
-        _ejiCache = feats;
-        return _ejiCache;
+  function _inRings(x, y, rings) {
+    var inside = false;
+    for (var r = 0; r < rings.length; r++) {
+      var ring = rings[r];
+      for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        var xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+        if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
       }
     }
+    return inside;
+  }
 
-    // Try DataService direct fetch (synchronous from cache)
-    var ds = _ds();
-    if (ds && ds._ejiCache) {
-      _ejiCache = ds._ejiCache;
-      return _ejiCache;
+  /** GEOID of the 2020 tract that contains the point, or '' when none does or the shapes are not loaded. */
+  function _tractAt(lat, lon) {
+    var feats = (_ejiShapes && _ejiShapes.features) || [];
+    for (var i = 0; i < feats.length; i++) {
+      var g = feats[i].geometry;
+      if (!g || !g.coordinates) continue;
+      var hit = g.type === 'Polygon' ? _inRings(lon, lat, g.coordinates)
+        : g.type === 'MultiPolygon' ? g.coordinates.some(function (poly) { return _inRings(lon, lat, poly); })
+        : false;
+      if (hit) return String((feats[i].properties || {}).GEOID || '');
     }
-
-    return null;
+    return '';
   }
 
   /**
-   * Get EJI environmental burden percentile for a site location.
-   * Finds the nearest census tract with EJI data.
+   * CDC EJI 2024 percentiles for the census tract the site sits in.
    * @param {number} lat
    * @param {number} lon
    * @returns {{ envBurden: number|null, socialVuln: number|null, healthVuln: number|null,
-   *             ejiPercentile: number|null, riskCategory: string, tractGeoid: string }}
+   *             ejiPercentile: number|null, riskCategory: string, tractGeoid: string,
+   *             unavailableReason: string|null }}
    */
+  function _num(v) { return typeof v === 'number' && isFinite(v) && v >= 0 ? v : null; }
+
   function _getEjiMetrics(lat, lon) {
-    var defaults = { envBurden: null, socialVuln: null, healthVuln: null,
-                     ejiPercentile: null, riskCategory: 'unknown', tractGeoid: '' };
-    var feats = _getEjiFeatures();
-    if (!feats || feats.length === 0) return defaults;
-
-    var nearest = null;
-    var minDist = Infinity;
-
-    for (var i = 0; i < feats.length; i++) {
-      var f = feats[i];
-      var d = _haversine(lat, lon, f.lat, f.lon);
-      if (d < minDist) {
-        minDist = d;
-        nearest = f;
-      }
+    var out = { envBurden: null, socialVuln: null, healthVuln: null,
+                ejiPercentile: null, riskCategory: 'unknown', tractGeoid: '', unavailableReason: null,
+                parts: null, siteBurden: null };
+    if (!_ejiByGeoid || !_ejiShapes) {
+      out.unavailableReason = 'the EJI file or the tract shapes did not load';
+      return out;
     }
+    var geoid = _tractAt(lat, lon);
+    out.tractGeoid = geoid;
+    if (!geoid) { out.unavailableReason = 'the site is not inside a Colorado census tract'; return out; }
+    var p = _ejiByGeoid[geoid];
+    if (!p) { out.unavailableReason = 'CDC has no EJI record for tract ' + geoid; return out; }
+    out.envBurden = p.env_burden != null ? p.env_burden : null;
+    out.socialVuln = p.social_vuln != null ? p.social_vuln : null;
+    out.healthVuln = p.health_vuln != null ? p.health_vuln : null;
+    out.ejiPercentile = p.eji_percentile != null ? p.eji_percentile : null;
+    out.riskCategory = p.risk_category || 'unknown';
+    // The site score uses only the site-relevant parts of CDC's environmental burden module (paul, 5 Dec 2026,
+    // "site-relevant parts, ratings first"): air pollution, hazardous and toxic sites, highways/rail/airports,
+    // and water. Social and health vulnerability measure need, which the demand score already rewards, and the
+    // built-environment part (parks, walkability, older homes) is counted by the access score.
+    out.parts = { air: _num(p.air), toxicSites: _num(p.toxic_sites), transport: _num(p.transport), water: _num(p.water) };
+    var have = [out.parts.air, out.parts.toxicSites, out.parts.transport, out.parts.water].filter(function (v) { return v != null; });
+    out.siteBurden = have.length ? have.reduce(function (a, b) { return a + b; }, 0) / have.length : null;
+    if (out.siteBurden == null) out.unavailableReason = 'CDC publishes no environmental ranks for tract ' + geoid;
+    return out;
+  }
 
-    if (!nearest || minDist > 5) return defaults;  // >5 miles away = no data
-
-    var p = nearest.props;
-    return {
-      envBurden:      p.env_burden != null ? p.env_burden : null,
-      socialVuln:     p.social_vuln != null ? p.social_vuln : null,
-      healthVuln:     p.health_vuln != null ? p.health_vuln : null,
-      ejiPercentile:  p.eji_percentile != null ? p.eji_percentile : null,
-      riskCategory:   p.risk_category || 'unknown',
-      tractGeoid:     p.geoid || ''
-    };
+  /** Resolves once both EJI files are in (or failed), waiting at most FLOOD_WAIT_MS like the flood layer. */
+  function _ejiReady() {
+    if (_ejiByGeoid && _ejiShapes) return Promise.resolve();
+    var load = _ejiLoad || _loadEji();
+    if (!load) return Promise.resolve();
+    return Promise.race([load, new Promise(function (resolve) { setTimeout(resolve, FLOOD_WAIT_MS); })])
+      .then(null, function () {});
   }
 
   /**
-   * Convert CDC EJI environmental burden percentile (0-1) to a soil/environmental
-   * score (0-100) for the feasibility assessment.
-   * Higher EJI burden = LOWER site suitability score.
-   * @param {number|null} envBurden - EJI environmental burden percentile (0-1)
+   * Convert the site's environmental burden (the average of CDC EJI 2024's air, hazardous and toxic sites,
+   * transportation and water ranks, 0-1) to the environmental score (0-100) for the feasibility assessment.
+   * Higher burden = LOWER site suitability score.
+   * @param {number|null} envBurden - average of the four site-relevant EJI ranks (0-1)
    * @returns {number} Score 0-100 (100 = cleanest/best, 0 = worst burden)
    */
   function _envBurdenToScore(envBurden) {
@@ -687,31 +697,40 @@
   /**
    * Attempt to load and cache EJI features asynchronously at init time.
    */
+  function _fetchQuiet(url, fallback) {
+    var fetcher = window.fetchWithBase || (typeof window.fetch === 'function' ? window.fetch.bind(window) : null);
+    if (!fetcher) return fallback(url);
+    return fetcher(url).then(function (r) {
+      if (!r || !r.ok) throw new Error('HTTP ' + (r ? r.status : '?'));
+      return r.json();
+    });
+  }
+
   function _loadEji() {
     var fetch = (typeof window.safeFetchJSON === 'function') ? window.safeFetchJSON : null;
-    if (!fetch) return;
-    fetch('data/market/environmental_constraints_co.geojson')
-      .then(function (data) {
-        if (data && data.features) {
-          _ejiCache = [];
-          for (var i = 0; i < data.features.length; i++) {
-            var feat = data.features[i];
-            var geom = feat.geometry;
-            var props = feat.properties || {};
-            if (geom && geom.type === 'Point' && geom.coordinates) {
-              _ejiCache.push({
-                lat: geom.coordinates[1],
-                lon: geom.coordinates[0],
-                props: props
-              });
-            }
-          }
-          _log('EJI data loaded: ' + _ejiCache.length + ' tracts');
+    if (!fetch) return null;
+    _ejiLoad = Promise.all([
+      fetch('data/market/environmental_constraints_co.geojson').then(function (data) {
+        if (!data || !data.features) return;
+        var by = {};
+        for (var i = 0; i < data.features.length; i++) {
+          var props = data.features[i].properties || {};
+          if (props.geoid) by[String(props.geoid)] = props;
         }
+        _ejiByGeoid = by;
+        _log('EJI data loaded: ' + Object.keys(by).length + ' tracts');
+      }),
+      // The PMA tract picker reads the same file and says when it cannot; read it the same quiet way, so a
+      // bad copy is a stated "not assessed" here, not a second console error (fetch-helper logs one).
+      _fetchQuiet('data/market/tract_boundaries_co.geojson', fetch).then(function (data) {
+        if (data && data.features) _ejiShapes = data;
+      }, function (e) {
+        _warn('Tract shapes for the EJI lookup did not load: ' + (e && e.message));
       })
-      .catch(function (e) {
-        _warn('EJI data load failed: ' + (e && e.message));
-      });
+    ]).catch(function (e) {
+      _warn('EJI data load failed: ' + (e && e.message));
+    });
+    return _ejiLoad;
   }
 
   // The map gate writes into the existing site state before analysis starts.
@@ -817,7 +836,7 @@
     // rendered: the newer run owns the page. The EPA walkability files are
     // waited for the same way, for the same reason.
     setTimeout(function () {
-      Promise.all([_siteTransitMetrics(lat, lon, bufferMiles), _walkabilityReady(lat, lon, bufferMiles, site, opts), _floodReady(lat, lon, bufferMiles, site, opts)]).then(function (waited) {
+      Promise.all([_siteTransitMetrics(lat, lon, bufferMiles), _walkabilityReady(lat, lon, bufferMiles, site, opts), _ejiReady(), _floodReady(lat, lon, bufferMiles, site, opts)]).then(function (waited) {
       var siteTransitMetrics = waited[0];
       if (_currentSite !== site) return;
       try {
@@ -978,8 +997,10 @@
           fmrRatio:         _computeFmrRatio(lat, lon, acs),
           nearbySubsidized: lihtc ? lihtc.length : 0,
           floodRisk:        floodRisk,
-          soilScore:        _envBurdenToScore(ejiMetrics.envBurden),
-          cleanupFlag:      ejiMetrics.riskCategory === 'high',
+          soilScore:        _envBurdenToScore(ejiMetrics.siteBurden),
+          // No penalty for a high overall EJI rank any more: half of that index is social and health
+          // vulnerability, so it mostly marked down Qualified Census Tracts (103 of the 158 high tracts).
+          cleanupFlag:      false,
           amenities:        amenityInputs,
           walkabilityCtx:   walkabilityCtx,
           walkabilityUnavailableReason: walkabilityUnavailableReason,
@@ -1497,7 +1518,9 @@
     },
     resetAll:    resetAll,
     _siteTransitMetrics: _siteTransitMetrics,
-    _getFloodRisk: _getFloodRisk
+    _getFloodRisk: _getFloodRisk,
+    _getEjiMetrics: _getEjiMetrics,
+    _ejiReady: _ejiReady
   };
 
 }());

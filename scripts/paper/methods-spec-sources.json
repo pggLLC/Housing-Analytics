@@ -314,6 +314,28 @@
         }
       ],
       "reviewed": "2026-11-24"
+    },
+    {
+      "section": "m-site-score",
+      "title": "Site score: feasibility and the site's environment",
+      "sources": [
+        {
+          "file": "js/market-analysis/site-selection-score.js",
+          "function": "scoreFeasibility",
+          "sha": "f2b63e1c098a3067"
+        },
+        {
+          "file": "js/market-analysis/market-analysis-controller.js",
+          "function": "_getEjiMetrics",
+          "sha": "7d92ca2550ab2f2b"
+        },
+        {
+          "file": "js/market-analysis/market-report-renderers.js",
+          "function": "_ejiRating",
+          "sha": "8ced53f8940216e0"
+        }
+      ],
+      "reviewed": "2026-12-05"
     }
   ]
 }

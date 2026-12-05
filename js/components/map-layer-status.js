@@ -83,7 +83,7 @@
       { name: 'DDA Overlay (HUD)',        map: true,  report: true,  scoring: true },
       { name: 'HUD FMR / Income Limits',  map: false, report: true,  scoring: true },
       { name: 'FEMA Flood Zones',         map: true,  report: true,  scoring: true },
-      { name: 'EPA EJI / Cleanup',        map: false, report: true,  scoring: true },
+      { name: 'CDC EJI 2024',             map: true,  report: true,  scoring: true },
       { name: 'OSM Amenities',            map: false, report: true,  scoring: true },
       { name: 'EPA Walkability',          map: false, report: true,  scoring: true },
       { name: 'LEHD LODES Commuting',     map: false, report: false, scoring: true,  note: 'workforce sub-score' },
