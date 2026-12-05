@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T16:17:10.135Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T16:37:21.389Z. Do not edit by hand.
 
 ---
 
@@ -325,7 +325,7 @@
 | `data/derived/market-analysis/neighborhood_access.json` | 3.87 MB | ✅ | — |
 | `data/derived/market-analysis/site_opportunities.json` | 9.3 KB | ✅ | — |
 | `data/derived/market-analysis/subsidy_layers.json` | 1.8 KB | ✅ | — |
-| `data/discovery-reports/latest.json` | 302.3 KB | ✅ | — |
+| `data/discovery-reports/latest.json` | 303.0 KB | ✅ | — |
 | `data/entitled-land/findings.json` | 2.1 KB | ✅ | — |
 | `data/environmental/epa-superfund-co.json` | 333.4 KB | ✅ | — |
 | `data/fixtures/example-for-sale-broad-income.scenario.json` | 7.0 KB | ✅ | — |
@@ -2082,7 +2082,7 @@
 
 ## Test Files
 
-860 test files found.
+861 test files found.
 
 | File | Size |
 |------|------|
@@ -2096,6 +2096,7 @@
 | `test/acs-sentinel-absence.test.js` | 4.1 KB |
 | `test/acs-tract-year-built.test.js` | 3.0 KB |
 | `test/acs-vintage-label-integrity.test.js` | 3.9 KB |
+| `test/address-geocode-precision.test.js` | 3.6 KB |
 | `test/address-geocode-suggest.test.js` | 9.5 KB |
 | `test/address-geocode.test.js` | 9.2 KB |
 | `test/affordability-defaults-inventory.test.js` | 6.7 KB |
