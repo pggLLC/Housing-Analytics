@@ -4202,8 +4202,12 @@
                          tileLayers: '28',
                          tileLabel: 'FEMA Flood Zones' },
     barriers:          { src: 'market/natural_barriers_co.geojson',           style: { color: '#ef4444', weight: 1.5, fillOpacity: 0.15 } },
+    // CDC EJI scores one whole tract each, so the layer shades the tract (the 2020 shapes in
+    // pma_tract_display_geometry), not a dot at its middle (paul, 5 Dec 2026). Only high and moderate
+    // tracts are drawn, as on the Data map: red is high (75th US percentile and up), amber moderate.
     envJustice:        { src: 'market/environmental_constraints_co.geojson',
-                         pointStyle: { radius: 5, fillColor: '#f59e0b', color: '#ef4444', weight: 1.5, fillOpacity: 0.7 } },
+                         shapes: 'market/pma_tract_display_geometry.geojson',
+                         keep: function (p) { return p.risk_category === 'high' || p.risk_category === 'moderate'; } },
     commuting:         { src: 'market/commuting_co.geojson',
                          pointStyle: { radius: 5, fillColor: '#6366f1', color: '#312e81', weight: 1, fillOpacity: 0.6 } },
     walkability:       { src: 'market/walkability_co.geojson',
@@ -4514,6 +4518,13 @@
               if (cfg.style) {
                 opts.style = cfg.style;
               }
+              if (key === 'envJustice') {
+                opts.style = function (feature) {
+                  var high = (feature.properties || {}).risk_category === 'high';
+                  return { fillColor: high ? '#ef4444' : '#f59e0b', color: high ? '#b91c1c' : '#b45309',
+                           weight: 0.8, fillOpacity: high ? 0.45 : 0.3 };
+                };
+              }
               // Arc style for commuting OD flows
               if (key === 'commutingFlows') {
                 opts.style = function (feature) {
@@ -4663,6 +4674,29 @@
               var fetchPromise = (DS && typeof DS.getJSON === 'function')
                 ? DS.getJSON(url)
                 : fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+              if (cfg.shapes) {
+                // Tract scores joined onto tract shapes by GEOID.
+                var shapesUrl = (DS && typeof DS.baseData === 'function') ? DS.baseData(cfg.shapes) : ('data/' + cfg.shapes);
+                var shapesPromise = (DS && typeof DS.getJSON === 'function')
+                  ? DS.getJSON(shapesUrl)
+                  : fetch(shapesUrl).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+                fetchPromise = Promise.all([fetchPromise, shapesPromise]).then(function (both) {
+                  var byGeoid = {};
+                  ((both[0] && both[0].features) || []).forEach(function (f) {
+                    var p = f.properties || {};
+                    if (p.geoid && (!cfg.keep || cfg.keep(p))) byGeoid[String(p.geoid)] = p;
+                  });
+                  return {
+                    type: 'FeatureCollection',
+                    meta: both[0] && both[0].meta,
+                    features: ((both[1] && both[1].features) || []).filter(function (f) {
+                      return f.geometry && byGeoid[String((f.properties || {}).GEOID)];
+                    }).map(function (f) {
+                      return { type: 'Feature', geometry: f.geometry, properties: byGeoid[String(f.properties.GEOID)] };
+                    })
+                  };
+                });
+              }
               fetchPromise.then(_createLayer).catch(function (err) {
                 console.warn('[market-analysis] Local fallback failed for "' + key + '":', err);
                 _showLayerToast('⚠ ' + key + ' — data unavailable', true);

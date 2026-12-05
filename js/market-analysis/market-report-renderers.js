@@ -586,10 +586,15 @@
           ? '<div data-flood-unavailable style="font-size:.8125rem;color:var(--muted);">Feasibility is scored without flood risk: ' + _esc(fd.floodUnavailableReason) + '.</div>'
           : '') +
         _metricRow('Environmental Score', _fmtN(envScore, 0) + ' / 100', envColor) +
-        _metricRow('Cleanup Concern',
+        // "High EJI tract" (not "Cleanup Concern"): the flag is CDC's overall EJI rank at the 75th US
+        // percentile or above for the site's own tract. It is not a brownfield or cleanup finding.
+        _metricRow('High EJI tract',
           fd.cleanupFlag
-            ? '<span class="pill warn">Yes — High EJI</span>'
-            : '<span class="pill good">No</span>')
+            ? '<span class="pill warn">Yes (−10 points)</span>'
+            : '<span class="pill good">No</span>') +
+        (fd.ejiMetrics && fd.ejiMetrics.unavailableReason
+          ? '<div data-eji-unavailable style="font-size:.8125rem;color:var(--muted);">Environmental score set to a neutral 50: ' + _esc(fd.ejiMetrics.unavailableReason) + '.</div>'
+          : '')
     );
 
     // Show EJI breakdown if available
@@ -602,13 +607,15 @@
         _metricRow('EJI Percentile', _fmtPct(eji.ejiPercentile, 1), riskColor) +
         _metricRow('Environmental Burden', eji.envBurden != null ? _fmtPct(eji.envBurden, 1) : '—') +
         _metricRow('Social Vulnerability', eji.socialVuln != null ? _fmtPct(eji.socialVuln, 1) : '—') +
-        _metricRow('Health Vulnerability', eji.healthVuln != null ? _fmtPct(eji.healthVuln, 1) : '—') +
+        // CDC's health module is not a percentile: it counts how many of five conditions (heart disease,
+        // asthma, cancer, poor mental health, diabetes) are in the top third, times 0.2 (EJI 2024 docs).
+        _metricRow('Health Vulnerability', eji.healthVuln != null ? Math.round(eji.healthVuln * 5) + ' of 5 conditions high' : '—') +
         _metricRow('Risk Category',
           '<span class="pill" style="background:' + riskColor + ';color:#fff;border-color:' + riskColor + ';">' +
             _esc(eji.riskCategory || 'unknown') + '</span>');
-      if (eji.tractGeoid) {
-        html += '<div style="font-size:.8125rem;color:var(--muted);margin-top:0.25rem;">Tract: ' + _esc(eji.tractGeoid) + '</div>';
-      }
+      html += '<div data-eji-source style="font-size:.8125rem;color:var(--muted);margin-top:0.25rem;">' +
+        (eji.tractGeoid ? 'Tract ' + _esc(eji.tractGeoid) + ', the census tract the site sits in. ' : '') +
+        'Source: CDC Environmental Justice Index 2024 (2020 tracts, ranked against every US tract).</div>';
     }
 
     html += (typeof score === 'number'

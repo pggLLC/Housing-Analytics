@@ -13,7 +13,7 @@ This rewrites each Point from the tract's INTPTLAT/INTPTLON in Census TIGERweb
 (Census 2020 tracts layer), read directly rather than from
 tract_centroids_co.json, whose stored point differs from TIGER for 14 tracts
 (up to 402 m). A feature whose geoid is not a 2020 tract is dropped, as
-fetch_environmental_justice.py already does: CDC EJI 2022 still uses some 2010 tract ids that have no single 2020 location.
+fetch_environmental_justice.py already does (CDC EJI 2022 used 2010 tract ids; EJI 2024, used since 5 Dec 2026, has every 2020 tract, so none drop).
 
 Usage: python3 scripts/market/place_tract_points.py
 (fetch_environmental_justice.py runs it after every EJI rebuild.)

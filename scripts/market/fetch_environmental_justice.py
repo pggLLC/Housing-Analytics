@@ -33,10 +33,13 @@ OUT_FILE = ROOT / "data" / "market" / "environmental_constraints_co.geojson"
 CACHE_DIR = Path(os.environ.get("TMPDIR", "/tmp")) / "pma_eji_cache"
 CACHE_TTL_HOURS = 720  # 30 days
 
-# CDC Environmental Justice Index 2022 — public ArcGIS MapServer
+# CDC Environmental Justice Index 2024 (released 3 Dec 2024) — public ArcGIS MapServer.
+# EJI 2024 uses 2020 census tracts, so every Colorado tract (1,447) has a record. EJI 2022 used 2010 tracts:
+# 384 of today's tracts had no record, and the site score borrowed the nearest tract's (paul, 5 Dec 2026,
+# "fix the EJI site score").
 EJI_URL = (
     "https://onemap.cdc.gov/onemapservices/rest/services/"
-    "EJI/Environmental_Justice_Index_2022/MapServer/64"
+    "EJI/EJI_2024_Data_Service/MapServer/0"
 )
 
 
@@ -182,7 +185,7 @@ def normalize_features(raw_features):
                 "social_vuln": round(svm, 3) if svm is not None else None,
                 "health_vuln": round(hvm, 3) if hvm is not None else None,
                 "risk_category": classify_risk(eji),
-                "source": "CDC EJI 2022",
+                "source": "CDC EJI 2024",
             },
         })
 
@@ -210,8 +213,14 @@ def main():
     result = {
         "type": "FeatureCollection",
         "meta": {
-            "source": "CDC Environmental Justice Index (EJI) 2022",
-            "url": "https://www.atsdr.cdc.gov/placeandhealth/eji/index.html",
+            "source": "CDC Environmental Justice Index (EJI) 2024",
+            "url": "https://www.atsdr.cdc.gov/place-health/php/eji/index.html",
+            "service": EJI_URL,
+            "release": "EJI 2024, released 2024-12-03",
+            "tract_vintage": "2020 census tracts",
+            "acs_years": "2018-2022 American Community Survey (social vulnerability indicators)",
+            "documentation": "https://www.atsdr.cdc.gov/place-health/media/pdfs/2024/10/EJI_2024_Technical_Documentation.pdf",
+            "risk_category_rule": "Site's own cut of RPL_EJI (national percentile rank): 0.75 and up high, 0.50 to 0.75 moderate, below 0.50 low",
             "state": "Colorado",
             "state_fips": "08",
             "generated": generated,

@@ -1,0 +1,89 @@
+'use strict';
+
+/**
+ * The site score's EJI input is the score of the census tract the site sits in (paul, 5 Dec 2026,
+ * "fix the EJI site score").
+ *
+ * market-analysis-controller.js used to take the EJI record whose tract point was nearest the site, up to
+ * 5 miles away. On the 926 CHFA tax credit sites that picked another tract's record for 438 of them.
+ * The EJI file was also CDC EJI 2022, on 2010 tracts: 384 of Colorado's 1,447 2020 tracts had no record.
+ * The file is now CDC EJI 2024 (2020 tracts), and the controller finds the containing tract in
+ * data/market/pma_tract_display_geometry.geojson, then reads that tract's EJI record by GEOID.
+ */
+
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const root = path.join(__dirname, '..');
+let passed = 0;
+function ok(cond, msg) { assert(cond, msg); passed++; console.log('  ok  ' + msg); }
+const read = f => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
+
+// 1. The file: CDC EJI 2024, one record for every 2020 tract.
+const eji = read('data/market/environmental_constraints_co.geojson');
+const shapes = read('data/market/pma_tract_display_geometry.geojson');
+const tractIds = new Set(shapes.features.map(f => String(f.properties.GEOID)));
+ok(/EJI\) 2024/.test(eji.meta.source), 'the EJI file is CDC EJI 2024 (' + eji.meta.source + ')');
+ok(/2020/.test(eji.meta.tract_vintage || ''), 'the file says it is on 2020 tracts');
+const ejiIds = eji.features.map(f => String(f.properties.geoid));
+ok(ejiIds.every(g => tractIds.has(g)), 'every EJI record names a 2020 tract');
+ok([...tractIds].every(g => ejiIds.includes(g)), 'every 2020 tract has an EJI record (' + tractIds.size + ')');
+const cat = c => eji.features.filter(f => f.properties.risk_category === c).length;
+ok(cat('high') === eji.meta.high_risk_tracts && cat('moderate') === eji.meta.moderate_risk_tracts,
+  'the meta counts match the features (' + cat('high') + ' high, ' + cat('moderate') + ' moderate)');
+ok(eji.features.every(f => {
+  const p = f.properties, e = p.eji_percentile;
+  return p.risk_category === (e == null ? 'unknown' : e >= 0.75 ? 'high' : e >= 0.5 ? 'moderate' : 'low');
+}), 'risk_category is the stated cut of the overall EJI percentile');
+
+// 2. The controller: the containing tract, from the real files.
+const win = { console: { log() {}, warn() {}, info() {} }, setTimeout, clearTimeout, Promise };
+win.window = win; win.self = win;
+win.document = { getElementById() { return null; }, addEventListener() {}, querySelector() { return null; }, readyState: 'complete' };
+win.safeFetchJSON = url => Promise.resolve(read(url));
+vm.createContext(win);
+vm.runInContext(fs.readFileSync(path.join(root, 'js/market-analysis/market-analysis-controller.js'), 'utf8'), win);
+const C = win.MAController;
+ok(typeof C._getEjiMetrics === 'function' && typeof C._ejiReady === 'function', 'controller exposes the EJI lookup');
+
+// An independent point-in-polygon over the same shapes, so the answer is checked, not echoed.
+function inside(x, y, g) {
+  const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+  return polys.some(poly => poly.reduce((k, ring) => {
+    let c = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+    }
+    return k + (c ? 1 : 0);
+  }, 0) % 2 === 1);
+}
+const own = (lat, lon) => (shapes.features.find(f => inside(lon, lat, f.geometry)) || { properties: {} }).properties.GEOID;
+
+C._ejiReady().then(() => {
+  // Three tax credit sites the old lookup gave another tract's record (CHFA file coordinates).
+  const sites = [
+    ['Woodlands Boulder', 40.026451, -105.260192],
+    ['Otero Villas La Junta', 37.973039, -103.549099],
+    ['Casa Loma, Denver', 39.769267, -105.017252]
+  ];
+  sites.forEach(([name, lat, lon]) => {
+    const m = C._getEjiMetrics(lat, lon), g = own(lat, lon);
+    const rec = eji.features.find(f => f.properties.geoid === g).properties;
+    ok(m.tractGeoid === g, name + ': the site\'s own tract (' + g + ')');
+    ok(m.envBurden === rec.env_burden && m.riskCategory === rec.risk_category,
+      name + ': that tract\'s EJI record (environmental burden ' + rec.env_burden + ', ' + rec.risk_category + ')');
+  });
+  const out = C._getEjiMetrics(41.5, -100.0);
+  ok(out.tractGeoid === '' && out.envBurden == null && /not inside a Colorado census tract/.test(out.unavailableReason),
+    'a point outside Colorado gets no score, with the reason, not a neighbour\'s');
+
+  const src = fs.readFileSync(path.join(root, 'js/market-analysis/market-analysis-controller.js'), 'utf8');
+  ok(!/minDist > 5/.test(src), 'the 5-mile nearest-point lookup is gone');
+  ok(/_ejiReady\(\)/.test(src.slice(src.indexOf('Promise.all([_siteTransitMetrics'))), 'the analysis waits for the EJI files before scoring');
+  const r = fs.readFileSync(path.join(root, 'js/market-analysis/market-report-renderers.js'), 'utf8');
+  ok(!/_metricRow\('Cleanup Concern'/.test(r) && /_metricRow\('High EJI tract'/.test(r), 'the report says "High EJI tract", not "Cleanup Concern"');
+  console.log('eji-site-tract: ' + passed + ' passed');
+}).catch(e => { console.error(e); process.exit(1); });
