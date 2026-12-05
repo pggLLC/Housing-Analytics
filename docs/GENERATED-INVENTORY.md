@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T13:40:26.836Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T14:21:50.293Z. Do not edit by hand.
 
 ---
 
@@ -12,7 +12,7 @@
 |------|-------|------|
 | `404.html` | Page not found | COHO Analytics | 8.5 KB |
 | `LIHTC-dashboard.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
-| `about.html` | About | COHO Analytics | 15.0 KB |
+| `about.html` | About | COHO Analytics | 15.3 KB |
 | `affordable-deal-team.html` | Who Does What in a Colorado Affordable Deal | COHO Analytics | 57.7 KB |
 | `apa-white-paper.html` | Deciding About Housing With Public Data: A White Paper for Planners | COHO Analytics | 29.3 KB |
 | `article-co-housing-costs.html` | Colorado Housing Costs: County-Level Analysis | COHO Analytics | 44.6 KB |
@@ -47,7 +47,7 @@
 | `green-building-guide.html` | Green Building in a Colorado Deal | COHO Analytics | 16.8 KB |
 | `help-for-homebuyers.html` | Help for Homebuyers | COHO Analytics | 6.0 KB |
 | `historical-trends.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
-| `hna-comparative-analysis.html` | HNA Comparative Ranking | COHO Analytics | 37.4 KB |
+| `hna-comparative-analysis.html` | HNA Comparative Ranking | COHO Analytics | 37.6 KB |
 | `hna-scenario-builder.html` | Projection Scenario Builder | COHO Analytics | 43.3 KB |
 | `hna-what-households-can-afford.html` | What households can afford — Housing Needs Assessment | COHO Analytics | 153.0 KB |
 | `hna-what-housing-exists.html` | What housing exists — Housing Needs Assessment | COHO Analytics | 153.4 KB |
@@ -71,7 +71,7 @@
 | `market-analysis.html` | Market Analysis | COHO Analytics | 159.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.6 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 111.4 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 111.5 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 12.5 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -79,7 +79,7 @@
 | `policy-briefs.html` | Housing News | COHO Analytics | 53.6 KB |
 | `policy-hub.html` | Policy and research · COHO Analytics | 19.0 KB |
 | `preservation.html` | Preservation Inventory | COHO Analytics | 16.7 KB |
-| `privacy-policy.html` | Privacy Policy | COHO Analytics | 13.6 KB |
+| `privacy-policy.html` | Privacy Policy | COHO Analytics | 14.2 KB |
 | `recommendation.html` | Recommendation | COHO Analytics | 14.8 KB |
 | `regional.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `research-brief.html` | Research Brief | COHO Analytics | 34.9 KB |
@@ -89,7 +89,7 @@
 | `sitemap.html` | Sitemap | COHO Analytics | 23.3 KB |
 | `state-allocation-map.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `sunday-digest.html` | Sunday Digest | COHO Analytics | 4.2 KB |
-| `terms-of-use.html` | Terms of Use | COHO Analytics | 9.7 KB |
+| `terms-of-use.html` | Terms of Use | COHO Analytics | 9.8 KB |
 | `where-housing-money-goes.html` | Where Colorado's Housing Money Goes | COHO Analytics | 3.4 KB |
 | `working-paper.html` | Instrumenting Housing Need | COHO Analytics | 34.3 KB |
 
@@ -101,7 +101,7 @@
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 998.1 KB | ✅ | — |
+| `data/_manifest.json` | 998.5 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -332,7 +332,7 @@
 | `data/fixtures/example-for-sale-compact.scenario.json` | 6.6 KB | ✅ | — |
 | `data/fixtures/example-for-sale-family.scenario.json` | 6.6 KB | ✅ | — |
 | `data/fixtures/example-for-sale.scenario.json` | 6.5 KB | ✅ | — |
-| `data/fred-data.json` | 1.25 MB | ✅ | — |
+| `data/fred-data.json` | 1.26 MB | ✅ | — |
 | `data/glossary.json` | 84.1 KB | ✅ | — |
 | `data/history/colorado-decades.json` | 84.2 KB | ✅ | — |
 | `data/history/hud-subsidized-co.json` | 336.1 KB | ✅ | — |
@@ -1822,7 +1822,7 @@
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 437.2 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 10.9 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
-| `data/manifest.json` | 250.9 KB | ✅ | — |
+| `data/manifest.json` | 251.0 KB | ✅ | — |
 | `data/market/aamd-denver-vacancy.json` | 2.2 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_older_rentals_co.json` | 836.4 KB | ✅ | — |
@@ -2612,7 +2612,7 @@
 | `test/place-glossary-path.test.js` | 1.5 KB |
 | `test/place-lehd-apportionment.test.js` | 4.8 KB |
 | `test/place-pages.test.js` | 7.6 KB |
-| `test/place-profile-format.test.mjs` | 7.0 KB |
+| `test/place-profile-format.test.mjs` | 7.8 KB |
 | `test/places-hub-port.test.js` | 9.5 KB |
 | `test/planned-sources-are-not-unknown.test.js` | 8.1 KB |
 | `test/pma-affordable-supply-label.test.js` | 3.0 KB |
