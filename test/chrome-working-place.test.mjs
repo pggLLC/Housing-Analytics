@@ -39,5 +39,14 @@ check(run(null, { geoid: '12345' }) === null && run(null, null) === null, 'a bad
 check(JSON.stringify(run({ geoid: '08077', label: 'Mesa County' }, { geoid: '08077' }, '?geoid=08031')) === '["08031",""]', 'the address place did not become the working place');
 check(run({ geoid: '08031', label: 'Denver County' }, null, '?geoid=08031') === null, 'the same place was set again');
 check(run(null, null, '?geoid=99999') === null, 'a bad address place was taken');
+// On member pages (coho-backend gated/developer*.html, built with this script) the working place is also the member's
+// kept site, which only "Make this my site" sets (member-place.js): a ?geoid= link or the picker's saved place must not
+// write it, so their chrome loads the step bar for the menu but carries no bridge (RC deploy thread, 5 Dec 2026).
+const { blocks } = await import(path.join(ROOT, 'scripts/build-member-chrome.mjs'));
+const hubPage = fs.readFileSync(path.join(ROOT, 'deal-hub.html'), 'utf8'), palette = fs.readFileSync(path.join(ROOT, 'hub/palette.css'), 'utf8');
+const member = blocks(hubPage, palette, {}).scripts, pub = blocks(hubPage, palette, { public: true }).scripts;
+check(/src="hub\/step-bar\.js"/.test(member) && member.search(/src="hub\/step-bar\.js"/) < member.search(/src="hub\/nav\.js"/), 'a member page does not load the step bar before the menu');
+check(!/setWorking|window\.LabStep/.test(member), 'a member page carries the working-place bridge, so a ?geoid= link would overwrite the member\'s kept site');
+check(pub.includes(bridge || '(function () { var S = window.LabStep'), 'the public pages lost the bridge');
 console.log(fails.length ? 'FAIL chrome-working-place (' + (n - fails.length) + ' of ' + n + '):\n  ' + fails.join('\n  ') : 'PASS chrome-working-place (' + n + ' checks, ' + pages.length + ' pages)');
 process.exitCode = fails.length ? 1 : 0;
