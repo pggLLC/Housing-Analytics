@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-05T15:59:33.285Z",
+    "generated_at": "2026-12-05T16:18:01.185Z",
     "root": "data/",
     "file_count": 2024,
-    "total_size_bytes": 250147877,
+    "total_size_bytes": 250481302,
     "kinds": {
       "json": 1975,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-05T15:59:28.379Z",
+      "mtime": "2026-12-05T16:17:56.116Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -38173,10 +38173,10 @@
     {
       "path": "market/environmental_constraints_co.geojson",
       "kind": "geojson",
-      "size_bytes": 508428,
-      "mtime": "2026-10-18T09:47:37.751Z",
+      "size_bytes": 841853,
+      "mtime": "2026-12-05T16:16:50.551Z",
       "shape": "geojson",
-      "feature_count": 1063,
+      "feature_count": 1447,
       "property_keys": [
         "geoid",
         "name",
@@ -38186,6 +38186,10 @@
         "social_vuln",
         "health_vuln",
         "risk_category",
+        "air",
+        "toxic_sites",
+        "transport",
+        "water",
         "source"
       ],
       "geometry_type": "Point"
@@ -39603,7 +39607,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16274,
-      "mtime": "2026-12-05T15:59:30.793Z",
+      "mtime": "2026-12-05T16:17:58.534Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39627,7 +39631,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-05T15:59:30.209Z",
+      "mtime": "2026-12-05T16:17:57.960Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",

@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T15:58:42.658Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T16:17:10.135Z. Do not edit by hand.
 
 ---
 
@@ -39,7 +39,7 @@
 | `data-status.html` | Data Status | COHO Analytics | 25.1 KB |
 | `deal-calculator.html` | Deal Calculator | COHO Analytics | 100.5 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 14.8 KB |
-| `deal-market-analysis.html` | Market Analysis · COHO Analytics | 162.3 KB |
+| `deal-market-analysis.html` | Market Analysis · COHO Analytics | 162.4 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.0 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
 | `economic-dashboard.html` | Economic Dashboard | COHO Analytics | 95.7 KB |
@@ -68,10 +68,10 @@
 | `lihtc-guide-for-stakeholders.html` | LIHTC Basics | COHO Analytics | 78.6 KB |
 | `lihtc-opportunity-finder.html` | LIHTC Opportunity Finder | COHO Analytics | 141.1 KB |
 | `local-incentives.html` | Local Housing Incentives | COHO Analytics | 9.6 KB |
-| `market-analysis.html` | Market Analysis | COHO Analytics | 159.5 KB |
+| `market-analysis.html` | Market Analysis | COHO Analytics | 159.7 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.6 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 111.5 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 115.4 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 12.5 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -2082,7 +2082,7 @@
 
 ## Test Files
 
-859 test files found.
+860 test files found.
 
 | File | Size |
 |------|------|
@@ -2292,6 +2292,7 @@
 | `test/econ-dash-series-labels.test.js` | 975 B |
 | `test/econ-dash-yoy-change.test.js` | 5.1 KB |
 | `test/effective-demand.test.js` | 6.9 KB |
+| `test/eji-site-tract.test.js` | 6.4 KB |
 | `test/election-figures.test.mjs` | 3.1 KB |
 | `test/energy-retrofit-funding.test.js` | 5.7 KB |
 | `test/entitled-land-findings.test.mjs` | 2.0 KB |

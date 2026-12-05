@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-05T15:59:37.879818Z",
+  "generated": "2026-12-05T16:18:05.758140Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1022826
+      "bytes": 1022902
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -8867,9 +8867,9 @@
       "bytes": 774664
     },
     "data/market/environmental_constraints_co.geojson": {
-      "featureCount": 1063,
+      "featureCount": 1447,
       "placeholder": false,
-      "bytes": 508428
+      "bytes": 841853
     },
     "data/market/epa_sld_bg_geometry_co.geojson": {
       "featureCount": 3532,
