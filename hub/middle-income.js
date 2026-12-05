@@ -14,7 +14,7 @@
   var S = {
     law: { t: 'HB24-1316, Middle-Income Housing Tax Credit', u: 'https://leg.colorado.gov/bills/HB24-1316', d: 'signed 30 May 2024' },
     plan26: { t: 'CHFA 2026 MIHTC Allocation Plan (amended)', u: 'https://www.chfainfo.com/getattachment/72c474a6-bbe5-40d2-a889-784447fe09b5/2026-MIHTC-AllocationPlan-Amended.pdf', d: 'adopted 12 Mar 2026' },
-    draft27: { t: 'CHFA 2027 MIHTC Allocation Plan, first draft', u: 'https://www.chfainfo.com/getattachment/d480fa92-248d-46ff-927c-d5b1608a7673/2027-MIHTC-Allocation-Plan-FirstDraft.pdf', d: 'hearing 29 Oct 2026' },
+    draft27: { t: 'CHFA 2027 MIHTC Allocation Plan', u: 'https://www.chfainfo.com/getContentAsset/c6cee66f-3aee-4757-9da2-be778f946f76/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-MIHTC-AllocationPlan.pdf?language=en-US', d: 'adopted 19 Nov 2026' },
     award26: { t: 'CHFA 2026 MIHTC Award Report', u: 'https://www.chfainfo.com/getattachment/743ba3e4-5c64-4b1a-84d5-85d209bd1990/2026-MIHTC-Award-Report.pdf', d: 'as of 24 Jul 2026' },
     mihtc: { t: 'CHFA MIHTC page', u: 'https://www.chfainfo.com/rental-housing/housing-credit/middle-income-housing-tax-credit-mihtc', d: 'read 3 Nov 2026' },
     chfaLimits: { t: 'CHFA 2026 income and rent limits', u: 'https://www.chfainfo.com/getattachment/620a2abf-e2d3-44a6-868b-4318906acc3e/2026-Rent-and-income-limits.pdf', d: 'effective 1 May 2026' },
@@ -87,7 +87,7 @@
       '<div class="mi-cards">' +
       card('5 years', 'The credit is taken over 5 years from placed in service, not the federal 10.', ['law']) +
       card('30%', 'Of qualified basis, over the whole 5 years, for new construction. Annual credit = eligible basis × applicable fraction × 30% ÷ 5.', [['plan26', 'pp. 23, 25']]) +
-      card('$1.65M to $5M', 'Of annual MIHTC a project can apply for in 2026. The 2027 draft lowers the floor to $1M.', [['plan26', 'p. 22'], 'draft27']) +
+      card('$1.65M to $5M', 'Of annual MIHTC a project can apply for in 2026. The 2027 plan lowers the floor to $1M.', [['plan26', 'p. 22'], 'draft27']) +
       card('15 years', 'Minimum affordability, up to 40. Longer terms score better.', [['plan26', 'pp. 3, 10']]) +
       '</div>' +
       '<h3>How much there is</h3>' +
@@ -101,7 +101,7 @@
         '<p class="metric-source">Source: <a href="https://services3.arcgis.com/gSW3qyxbcpEXSMfe/arcgis/rest/services/HousingTaxCreditProperties_view/FeatureServer/layers">CHFA tax credit property records</a>, as copied by COHO' + (fetched ? ', fetched ' + esc(String(fetched).slice(0, 10)) : '') + '.</p>' : '<p class="callout">CHFA’s property records list no MIHTC award yet.</p>') +
       '<p>CHFA’s 2026 award report lists one more: Lumberyard Apartments in Aspen, 118 MIHTC homes of 173, $2.89 million requested.</p>' + src(['award26']) +
       '<h3>What changes next</h3>' +
-      '<p>CHFA held the hearing on its 2027 draft plan on 29 October 2026. The draft raises the credit to $10 million and lowers the smallest application to $1 million. Check the adopted plan before relying on any figure here.</p>' + src(['draft27', 'mihtc']));
+      '<p>CHFA’s Board adopted the 2027 plan on 19 November 2026. It raises the credit to $10 million a year and lowers the smallest application to $1 million.</p>' + src(['draft27', 'mihtc']));
   }
   function card(value, text, keys) { return '<div class="mi-card"><p class="mi-val">' + esc(value) + '</p><p>' + esc(text) + '</p>' + src(keys) + '</div>'; }
 
@@ -134,7 +134,7 @@
     return sec('mi-calc', 'What the Deal Calculator does today',
       '<ul class="mi-list">' +
       '<li>Homes at 110% and 120% AMI are planning bands: their rents come from CHFA’s published tiers, and they earn no credit.</li>' +
-      '<li>MIHTC is not sized yet. A deal of only middle-income homes shows no credit equity. It will be added when CHFA adopts its 2027 plan, so the rent rule and amounts are settled.</li>' +
+      '<li>MIHTC is not sized yet. A deal of only middle-income homes shows no credit equity. Sizing under CHFA’s adopted 2027 plan is being built; until then, size MIHTC by hand from the plan.</li>' +
       '<li>For Prop 123, choose the Prop 123 rent setting on the full Deal Calculator, with the program and any approved petition. Saved rent schedules use CHFA limits only.</li>' +
       '</ul>');
   }
