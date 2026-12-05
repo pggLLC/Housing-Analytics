@@ -687,6 +687,15 @@
   /**
    * Attempt to load and cache EJI features asynchronously at init time.
    */
+  function _fetchQuiet(url, fallback) {
+    var fetcher = window.fetchWithBase || (typeof window.fetch === 'function' ? window.fetch.bind(window) : null);
+    if (!fetcher) return fallback(url);
+    return fetcher(url).then(function (r) {
+      if (!r || !r.ok) throw new Error('HTTP ' + (r ? r.status : '?'));
+      return r.json();
+    });
+  }
+
   function _loadEji() {
     var fetch = (typeof window.safeFetchJSON === 'function') ? window.safeFetchJSON : null;
     if (!fetch) return null;
@@ -701,8 +710,12 @@
         _ejiByGeoid = by;
         _log('EJI data loaded: ' + Object.keys(by).length + ' tracts');
       }),
-      fetch('data/market/tract_boundaries_co.geojson').then(function (data) {
+      // The PMA tract picker reads the same file and says when it cannot; read it the same quiet way, so a
+      // bad copy is a stated "not assessed" here, not a second console error (fetch-helper logs one).
+      _fetchQuiet('data/market/tract_boundaries_co.geojson', fetch).then(function (data) {
         if (data && data.features) _ejiShapes = data;
+      }, function (e) {
+        _warn('Tract shapes for the EJI lookup did not load: ' + (e && e.message));
       })
     ]).catch(function (e) {
       _warn('EJI data load failed: ' + (e && e.message));
