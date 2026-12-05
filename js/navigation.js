@@ -184,6 +184,8 @@
   // page opened on the member site (the Deal Calculator from the member home)
   // links back there instead.
   const MEMBER_SITE_URL = 'https://coho-backend.communityplanner.workers.dev/';
+  // Assembled at run time so address-harvesting bots reading this file don't find the address (paul, 5 Dec 2026).
+  const SITE_EMAIL = ['info', 'cohoanalytics.com'].join('@');
   function onMemberHost() { return /\.workers\.dev$/.test(location.hostname); }
   function memberLink(cls) {
     const page = (location.pathname.split('/').pop() || '');
@@ -566,7 +568,7 @@
             <a href="${normalizeHref('about.html')}">About this site</a>
             <a href="${normalizeHref('sitemap.html')}">Sitemap</a>
             <a href="${feedbackFormHref()}" target="_blank" rel="noopener" data-feedback-link>Questions or feedback</a>
-            <a href="mailto:info@cohoanalytics.com">info@cohoanalytics.com</a>
+            <a href="mailto:${SITE_EMAIL}">${SITE_EMAIL}</a>
             ${spanishLink('footer-lang-link')}
             ${memberLink('footer-member-signin')}
           </p>
@@ -940,4 +942,27 @@
   } else {
     boot();
   }
+})();
+
+// The site's email address is not written into any page, so address-harvesting bots that read page source don't find
+// it (paul, 5 Dec 2026). A link carries it encoded instead: data-h is the mailto: address and data-l the link's words,
+// each reversed and then base64. hub/nav.js does the same on the hub pages; this covers the pages that load only this
+// file (about, methods, comparative analysis). Without JavaScript the link reads "Email us" and opens the feedback form.
+(function () {
+  'use strict';
+  function unhide(s) {
+    try { return new TextDecoder().decode(Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); })).split('').reverse().join(''); } catch (e) { return ''; }
+  }
+  function run() {
+    var links = document.querySelectorAll('a[data-h]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i], h = unhide(a.getAttribute('data-h'));
+      if (h.indexOf('mailto:') !== 0) continue;
+      a.setAttribute('href', h);
+      var l = unhide(a.getAttribute('data-l') || '');
+      if (l) a.textContent = l;
+      a.removeAttribute('data-h'); a.removeAttribute('data-l');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();

@@ -45,7 +45,13 @@ test('nothing a profile had is dropped: every card, figure holder, link and the 
   assert.ok(/getElementById\('psPlayersCard'\)/.test(tpl) && holders.every((id) => tpl.includes("'" + id + "'")), 'the page script no longer fills the housing-organizations card');
   ['../deal-market-analysis.html?fips={{PLACE_GEOID}}&geoType=place&auto=1', '../deal-calculator.html?geoid={{PLACE_GEOID}}',
     '../housing-needs-assessment.html?type={{PLACE_TYPE}}&geoid={{PLACE_GEOID}}', '../about.html', '../methods.html#how-we-check', '../terms-of-use.html',
-    '../privacy-policy.html', '../sitemap.html', 'mailto:info@cohoanalytics.com'].forEach((h) => assert.ok(tpl.includes('href="' + h + '"'), 'the template lost the link to ' + h));
+    '../privacy-policy.html', '../sitemap.html'].forEach((h) => assert.ok(tpl.includes('href="' + h + '"'), 'the template lost the link to ' + h));
+  // The email link carries the address encoded (hub/nav.js restores it), never as page text (paul, 5 Dec 2026).
+  const mail = /<a class="footer-link" href="https:\/\/docs\.google\.com\/forms\/[^"]+" data-h="([^"]+)" data-l="([^"]+)">Email us<\/a>/.exec(tpl);
+  const unhide = (v) => Buffer.from(v, 'base64').toString('utf8').split('').reverse().join('');
+  assert.ok(mail && unhide(mail[1]) === 'mailto:' + ['info', 'cohoanalytics.com'].join('@') && unhide(mail[2]) === ['info', 'cohoanalytics.com'].join('@'), 'the template lost the encoded email link');
+  assert.ok(!tpl.includes(['info', 'cohoanalytics.com'].join('@')), 'the template shows the email address as plain text');
+  assert.ok(tpl.includes('src="../hub/nav.js"'), 'the template no longer loads hub/nav.js, which restores the email link');
   assert.ok(tpl.includes('src="../js/glossary.js"'), 'glossary definitions are no longer loaded on a profile (js/navigation.js used to load them)');
   assert.ok(tpl.includes('lang="es"') && tpl.includes('data-feedback'), 'the Español or feedback link is gone');
 });
