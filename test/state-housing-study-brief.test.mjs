@@ -69,10 +69,18 @@ test('renters and owners are side by side, and the 30,600 headline carries its f
   const many = brief.sections.find((s) => s.id === 'how-many').paragraphs.join(' ');
   assert.match(many, /30,600[^.]*\.[^.]*17,600/);
   assert.match(many, /106,000/);
-  // Codex P1 on #3209: the headline reconciles from the stated parts (Table 12 + Table 11 - the Region III surplus).
+  // Codex P1 on #3209: read the published reconciliation itself, check each operand is the report's figure
+  // for what it names, and that the stated operations give the stated headline.
   const n = (s) => Number(s.replace(/,/g, ''));
-  assert.match(many, /9,245/);
-  assert.ok(Math.abs((n('314,350') + n('9,245') - n('17,600')) / 10 - n('30,600')) < 50, 'the stated parts must add up to 30,600 a year');
+  const m = many.match(/([\d,]+) plus ([\d,]+) minus ([\d,]+), over ten years, is about ([\d,]+) a year/);
+  assert.ok(m, 'the brief must spell out the reconciliation as "A plus B minus C, over ten years, is about D a year"');
+  const [, need, market, surplus, headline] = m.map(String);
+  const q = (re) => brief.source_quotes.map((x) => x.quote).join(' ').match(re);
+  assert.equal(need, q(/an additional ([\d,]+) units are needed/)[1], 'A must be the ten-year need the report states');
+  assert.equal(market, q(/([\d,]+) Units Number of additional units that would be purchased or rented at market rates/)[1], 'B must be the market-rate demand');
+  assert.equal(surplus, q(/currently ([\d,]+) surplus apartment units/)[1], 'C must be the Front Range apartment surplus');
+  assert.equal(headline, q(/additional ([\d,]+) units each year/)[1], 'D must be the report headline');
+  assert.ok(Math.abs((n(need) + n(market) - n(surplus)) / 10 - n(headline)) < 50, 'A plus B minus C over ten years must give D');
 });
 
 test('Colorado only: no national comparisons', () => {
