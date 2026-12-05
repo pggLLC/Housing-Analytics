@@ -720,7 +720,7 @@
     'News and law': ['Colorado housing news, deadlines and events, the laws COHO tracks, and elections.',
       ['#/news', '#/calendar', '#/legislation', '#/elections']],
     'Research and data': ['Every paper and brief, each dated, how each figure is worked out, how fresh each source is, and the data files.',
-      ['#/guides?at=research-all', '#/guide/methods', '#/data/trust', '#/data/explorer', '#/data/map']]
+      ['#/research', '#/guide/methods', '#/data/trust', '#/data/explorer', '#/data/map']]
   };
   function areas() {
     var N = global.LabNav;
@@ -1114,7 +1114,7 @@
       ['Colorado deep dive', 'Market signals, construction labor and costs, tax credit history, counties', '#/places/deep-dive']]],
     ['Dashboards', [['Economic dashboard', 'FRED economic indicators', '#/places/economy'], ['CHFA portfolio', 'CHFA tax credit projects', '#/opportunity/portfolio'], ['Where Colorado’s housing money goes', 'State housing awards by place and developer', '#/money'],
       ['Prop 123 land banking awards', 'Where Prop 123 has paid for land', '#/opportunity/land-banking'], ['Commuting and jobs', 'Who drives in to work, and the largest employers', '#/opportunity/commuting'], ['Preservation tracking', 'Federal subsidy contracts ending', '#/opportunity/preservation']]],
-    ['Insights', [['Research and analysis', 'Dated analysis and research briefs', '#/guides?at=research-all'], ['LIHTC guide', 'Tax credit basics for stakeholders', '#/guide/lihtc-basics'], ['Who does what in a Colorado affordable deal', 'Bankers, syndicators, lawyers, community work and CRA', '#/guide/deal-team'],
+    ['Insights', [['Research and analysis', 'Dated analysis and research briefs', '#/research'], ['LIHTC guide', 'Tax credit basics for stakeholders', '#/guide/lihtc-basics'], ['Who does what in a Colorado affordable deal', 'Bankers, syndicators, lawyers, community work and CRA', '#/guide/deal-team'],
       ['Green building in a Colorado deal', 'CHFA rules, utility allowances, programs', '#/guide/green-building'], ['Affordable Housing Credit Improvement Act', 'Enacted provisions and pending bills', '#/guide/ahcia'], ['Policy and legislation', 'Laws, rules and CHFA plan changes we track', '#/legislation'],
       ['If you need housing now', 'Rent help, eviction help and vouchers, in English and Spanish', '#/guide/renter-help'], ['Help for homebuyers', 'Credits, grants and down payment help', '#/assistance'], ['Starting a housing authority', 'Colorado steps, the board, and tax exemptions', '#/guide/housing-authority'],
       ['Housing news', 'Headlines, newest first, with a policy watch', '#/news'], ['Colorado elections', '2026 ballot, candidates, housing officials', '#/elections'], ['White paper for planners', 'A finding in plain language', '#/guide/white-paper'],

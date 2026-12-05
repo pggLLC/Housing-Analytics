@@ -27,6 +27,14 @@
 .chev { width: .45rem; height: .45rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 150ms ease; }
 .menu-button[aria-expanded="true"] .chev { transform: translateY(1px) rotate(-135deg); }
 .nav-utilities { display: flex; align-items: center; gap: .25rem 1rem; margin-left: auto; white-space: nowrap; }
+/* Members, the fifth menu (paul picked option A, 4 Dec 2026). Signed out it is a link styled as a menu, so it sits in
+   the row and on the phone sheet like the other four. The Team column shows only to a team sign-in (nav.js asks the
+   member site's /api/me and sets html.coho-team). */
+a.menu-button { text-decoration: none; }
+html:not(.coho-team) .mega-group[data-team-only] { display: none; }
+/* A run inside a group (Members' Site and Deal): a small subhead, quieter than the group's title. */
+.mega-run { margin: 12px 0 0; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.mega-group .mega-run:first-of-type { margin-top: 0; }
 .nav-utilities a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; border-bottom: 3px solid transparent; }
 .nav-utilities a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 /* Member sign in is a quiet text link, as news sites show "Sign in" (paul picked the quiet cue, 4 Dec 2026): the
@@ -2206,6 +2214,37 @@ nav.step-path .sp-where { gap: 0 16px; margin: 0 0 8px; }
   nav.step-path.sp-open .sp-current .sp-here { display: block; grid-column: 2; font-size: 14px; }
 }
 
+/* ---------- Research library (#/research; policy-more.js library) ----------
+   One list with its controls above it: search across the row's width, then sort, type, topic and place. On a phone
+   the controls fold behind one "Filter and sort" button, open when a choice is already on. Each item: its kind, the
+   title as a 16px link, one line on what it is, and a quiet line with its date, topic and places. */
+.rl-controls { margin: 0 0 16px; }
+.rl-toggle { display: none; }
+.rl-panel { display: grid; grid-template-columns: minmax(220px, 2fr) repeat(4, minmax(0, 1fr)); gap: 12px 16px; align-items: end; }
+.rl-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rl-field label { font-size: 14px; font-weight: 600; color: var(--ink); }
+.rl-field input, .rl-field select { min-height: 44px; width: 100%; padding: 0 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--card); border: 1px solid var(--line-strong); border-radius: 6px; }
+.rl-field input:focus-visible, .rl-field select:focus-visible, .rl-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.rl-count { margin: 0 0 8px; font-size: 14px; color: var(--ink-soft); }
+.rl-count a { padding-block: 12px; }
+.rl-list { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid var(--line); }
+.rl-item { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.rl-item .page-kind { margin: 0; font-size: 12px; letter-spacing: .06em; }
+.rl-title { font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.rl-title:hover { text-decoration-color: currentColor; }
+.rl-desc { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-soft); max-width: 72ch; }
+.rl-item .research-meta { margin: 0; font-size: 13px; color: var(--slate); }
+@media (max-width: 960px) {
+  .rl-panel { grid-template-columns: 1fr 1fr; }
+  .rl-search { grid-column: 1 / -1; }
+}
+@media (max-width: 719px) {
+  .rl-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line-strong); border-radius: 6px; cursor: pointer; }
+  .rl-on { font-weight: 500; color: var(--slate); }
+  .rl-panel { grid-template-columns: 1fr; margin-top: 12px; }
+  .rl-panel:not(.is-open) { display: none; }
+}
+
 /* One standard for every hub form box (paul, 5 Dec 2026: the boxes on "Homes and buyers" had three heights, three
    top edges and help lines in two styles). Every text box and drop-down is 48px tall with its label above and its
    help below in 14px regular muted text; boxes in one row share a top edge; a drop-down takes the same width rules as
@@ -2214,7 +2253,7 @@ nav.step-path .sp-where { gap: 0 16px; margin: 0 0 8px; }
    qa/templates.test.js holds the rule. */
 :root .field-grid { align-items: start; }
 :root .field { align-content: start; }
-:root :is(.field, .lv-field, .lv-comps, .capture-form, .dola-kit-form, .search, .dm-search-row, .table-tools, .wb-search-row, .cg-row, .dg-tool-in)
+:root :is(.field, .rl-field, .lv-field, .lv-comps, .capture-form, .dola-kit-form, .search, .dm-search-row, .table-tools, .wb-search-row, .cg-row, .dg-tool-in)
   > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]), select),
 :root .field :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]), select),
 :root :is(.lv-field, .capture-form, .dola-kit-form, .rq-form) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]), select),

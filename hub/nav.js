@@ -1,4 +1,4 @@
-// The one menu: four menus (Get help, Town or county, Build a deal, Learn; site map gate 2, 4 Dec 2026). Each opens a panel
+// The one menu: four menus (Get help, Town or county, Build a deal, Learn; site map gate 2, 4 Dec 2026) and Members, the fifth. Each opens a panel
 // listing its pages with one line on what each answers.
 // Pages rebuilt in the lab open here; the rest open the live site, and the panel says which.
 (function (global) {
@@ -93,7 +93,7 @@
           { label: 'Who holds housing posts', lab: '#/housing-posts', desc: 'State housing appointments at DOLA, CHFA, OEDIT and the State Housing Board.' }] },
         { label: 'Elections', lab: '#/elections', desc: 'Ballot measures and results that shape housing policy.' }] },
       { title: 'Research and data', about: 'Briefs and papers, methods, and every data file.', items: [
-        { label: 'Research library', lab: '#/guides?at=research-all', desc: 'Every paper, brief and analysis, each with its date.', also: [
+        { label: 'Research library', lab: '#/research', desc: 'Every paper, brief and guide in one list: search, sort and filter.', also: [
           { draft: true, label: 'Commuters and capture rates', lab: '#/guide/commuters-capture', desc: 'How workers who drive in can widen a rental’s market, and the proof CHFA asks for.' },
           { label: 'Middle-income rental', lab: '#/middle-income', desc: 'The middle-income credit, Prop 123 Equity and town deed restrictions: who each serves.' },
           { label: 'White paper', lab: '#/guide/white-paper', desc: 'Deciding about housing with public data.' },
@@ -116,6 +116,56 @@
     { step: 2, placed: true, label: 'Rental market check', lab: '#/market', desc: 'Renters, rents and the share a project needs.', sub: { label: 'Market study', path: 'deal-market-analysis.html', members: true, placed: true } },
     { step: 3, placed: true, label: 'Deal Calculator', lab: '#/deal-calculator', desc: 'Sources, uses and the gap.' },
     { step: 4, placed: true, label: 'Recommendation', lab: '#/recommendation', desc: 'What the steps add up to, and how sure.' }];
+  // Members, the fifth menu (paul picked option A, 4 Dec 2026: "Members becomes the fifth top menu"). Signed out it is one
+  // link, "Member sign in". Signed in, it opens the member tools in the member menu's five groups, under the member
+  // site's own names and addresses (coho-backend gated/js/whitepaper/developer-nav.js, backend #220), plus Team for the
+  // team only. These are links into the member site; the public site carries none of these pages, and they are not in
+  // MENUS, so they never reach the hubs' cards, Search or the site map. mem: the member site's page. desc: one line of
+  // ten words or fewer, from member home's own lines where it has one. run: starts a small subhead in its group, as the
+  // member menu's page row does ("Site", "Deal"), so no run in a column is over eight links.
+  var MEMBER_GROUPS = [
+    { title: 'Site and deal', items: [
+      { run: 'Site', label: 'Site brief', mem: 'developer-site-brief.html', desc: 'One site: zoning, hazards, market and who to call' },
+      { label: 'Market screen', mem: 'developer-market-screen.html', desc: 'How a town’s rental market scores for a tax-credit project' },
+      { label: 'Compare market areas', mem: 'developer-pma-compare.html', desc: 'The analyst’s or CHFA’s tracts beside COHO’s best fit' },
+      { label: 'Environmental screen', mem: 'developer-env-screen.html', desc: 'Public hazard records on and around a site' },
+      { label: 'Commuters', mem: 'developer-commuters.html', desc: 'Who drives in, out and through a town or county' },
+      { label: 'Market study', mem: 'deal-market-analysis.html', desc: 'Market area, capture, rents and comparables for one site' },
+      { label: 'For-sale study', mem: 'for-sale-market-study.html', desc: 'Buyer demand, capture and resale for one project' },
+      { run: 'Deal', label: 'Deal Calculator', mem: 'deal-calculator.html', desc: 'Build a deal and save it to your workbook' },
+      { label: 'Deal workbook', mem: 'developer-deal-workbook.html', desc: 'Your saved deals, set out for a lender or partner' },
+      { label: 'Investor returns', mem: 'developer-investor-returns.html', desc: 'Credits, depreciation, exit taxes and the investor’s yield' },
+      { label: 'State credit price', mem: 'developer-state-credit-price.html', desc: 'What Colorado deals expect per dollar of state credit' },
+      { label: 'My partners', mem: 'developer-my-partners.html', desc: 'Your own list of lenders, investors and consultants' }] },
+    { title: 'CHFA application', items: [
+      { label: 'Submittal review', mem: 'developer-submittal-review.html', desc: 'Check a draft 9% application against CHFA’s scoring' },
+      { label: 'CHFA market study draft', mem: 'developer-chfa-market-study.html', desc: 'A market study in the order of CHFA’s guide' },
+      { label: 'Tax credit readiness', mem: 'developer-app-readiness.html', desc: 'What a place and project score before you apply' },
+      { label: 'Jurisdiction report', mem: 'developer-brief.html', desc: 'One town or county’s full housing report' }] },
+    { title: 'Rounds and places', items: [
+      { label: 'Next round', mem: 'developer-round-watch.html', desc: 'Who is likely to apply in CHFA’s next round' },
+      { label: 'Where to build', mem: 'developer-where.html', desc: 'Every place ranked for the deal type you chase' },
+      { label: 'Entitled land', mem: 'developer-entitled-land.html', desc: 'Land for sale approved or zoned for a townhome deal' },
+      { label: 'Parcel sales', mem: 'developer-parcel-sales.html', desc: 'What land and homes last sold for, parcel by parcel' },
+      { label: 'Preservation first', mem: 'developer-preservation-first.html', desc: 'Affordable rentals whose restrictions end soon, most at risk first' }] },
+    { title: 'Town work', items: [
+      { label: 'Prop 123 strategy', mem: 'developer-prop123.html', desc: 'Land holder, developer and housing authority: who does what' },
+      { label: 'Prop 123 filing kit', mem: 'developer-prop123-filing.html', desc: 'A town’s Prop 123 standing, goal and counting homes' },
+      { label: 'Action plan builder', mem: 'developer-action-plan.html', desc: 'A town’s housing action plan, drafted from COHO’s data' },
+      { label: 'Displacement risk', mem: 'developer-sb174-pack.html', desc: 'SB24-174 displacement indicators by census tract' },
+      { label: 'Fiscal impact and land', mem: 'developer-fiscal-impact.html', desc: 'Taxes, fees and land value with and without exemptions' }] },
+    { title: 'Research', items: [
+      { label: 'Research library', mem: 'developer-research.html', desc: 'Every member brief, the full Methods and papers' },
+      { label: 'Methods', mem: 'developer-methods.html', desc: 'What each member reading means and where it comes from' }] },
+    // The owners' and team's own pages. The member site already refuses them to other sign-ins; the menu hides them
+    // too until /api/me says this sign-in is on the team (html.coho-team, as the member menu does), so a member meets
+    // no dead link.
+    { title: 'Team', team: true, items: [
+      { label: 'Pipeline', mem: 'developer-pipeline.html', desc: 'Your pipeline places and the sites in them' },
+      { label: 'Dossiers', mem: 'dossiers/', desc: 'The team’s working files' },
+      { label: 'Brief figure changes', mem: 'developer-brief-changes.html', desc: 'Every brief figure version and its approval' },
+      { label: 'Filing kit requests', mem: 'developer-kit-requests.html', desc: 'Towns that asked for the filing kit' }] }];
+  var MEMBERS_MENU = { id: 'members', title: 'Members', question: 'Your member tools', summary: 'Site and deal checks, CHFA applications, rounds, town work and research.', views: [], groups: MEMBER_GROUPS };
   // A guide still in draft (site/guides/<slug>.json has no public page yet) shows in the lab only. The public site has
   // no page for it, so its link opened nothing there (paul's site sweep, 15 Nov 2026).
   if (global.LAB_PORT) MENUS.forEach(function (m) { m.groups.forEach(function (g) { g.items = g.items.filter(function (it) { return !it.draft; }); g.items.forEach(function (it) { if (it.also) it.also = it.also.filter(function (x) { return !x.draft; }); }); }); });
@@ -127,13 +177,50 @@
   // In a port into the public site (window.LAB_PORT), a lab route the hub carries stays a route, one it does
   // not carry opens the public page it rebuilds, and a lab page with no public page yet is left out (null).
   var PORT = global.LAB_PORT || null;
-  function href(it) { return it.out ? it.out : it.lab ? (PORT ? PORT.href(it.lab) : it.lab) : LIVE + it.path; }
-  function isLive(it) { return !PORT && !it.lab && !it.out; }
+  // Signed in as a member: the page is served by the member site, which serves every page, public ones included, only
+  // behind its sign-in. That is the same signal the member site's "Member ✓" (coho-backend js/member/member-mark.js)
+  // stands on. LAB_SIGNED_IN lets the lab's checks and screenshots draw the signed-in menu.
+  var ON_MEMBER_SITE = /\.workers\.dev$/.test(String((global.location && global.location.hostname) || ''));
+  var SIGNED_IN = ON_MEMBER_SITE || global.LAB_SIGNED_IN === true;
+  var MEMBER_SITE = 'https://coho-backend.communityplanner.workers.dev/';
+  function memberHref(file) { return (ON_MEMBER_SITE ? '/' : MEMBER_SITE) + file; }
+  function href(it) { return it.mem ? memberHref(it.mem) : it.out ? it.out : it.lab ? (PORT ? PORT.href(it.lab) : it.lab) : LIVE + it.path; }
+  function isLive(it) { return !PORT && !it.lab && !it.out && !it.mem; }
   // Every drawn link, in order: the menu entries, then the path strip's steps and their parts. A drawn link names its
   // item by its place here (data-item).
   var FLAT = [];
   MENUS.forEach(function (m) { m.groups.forEach(function (g) { g.items.forEach(function (it) { FLAT.push(it); }); }); });
   PATH.forEach(function (st) { FLAT.push(st); if (st.sub) FLAT.push(st.sub); });
+  MEMBER_GROUPS.forEach(function (g) { g.items.forEach(function (it) { FLAT.push(it); }); });
+  // On member pages the member site's own menu (coho-backend developer-nav.js) publishes its groups as
+  // window.DeveloperNav.GROUPS (label, title, pages; team: true is team-only). Where it is there, the Members menu
+  // takes its groups and pages from it, so the two cannot drift (member UX thread, 4 Dec 2026); the list above is the
+  // fallback everywhere else. A page it lists "under" another, or hides, stays out, as in the member row. The lines
+  // under each link stay this file's, matched by address; a page this file does not know yet shows without one.
+  var adopted = false;
+  function adoptDeveloperNav() {
+    var D = global.DeveloperNav;
+    if (adopted || !D || !Array.isArray(D.GROUPS)) return false;
+    var known = {};
+    MEMBER_GROUPS.forEach(function (g) { g.items.forEach(function (it) { known[it.mem] = it; }); });
+    var safe = function (h) { return typeof h === 'string' && /^[\w][\w\-\/.]*$/.test(h) && h.indexOf('..') === -1; };
+    var groups = D.GROUPS.map(function (g) {
+      var items = (g && Array.isArray(g.pages) ? g.pages : []).filter(function (p) { return p && safe(p.href) && typeof p.label === 'string' && !p.hidden && !p.under; })
+        .map(function (p) {
+          var it = { label: p.label, mem: p.href };
+          if (typeof p.run === 'string') it.run = p.run;
+          if (known[p.href] && known[p.href].desc) it.desc = known[p.href].desc;
+          return it;
+        });
+      return { title: String(g && g.label || ''), team: !!(g && g.team), items: items };
+    }).filter(function (g) { return g.title && g.items.length; });
+    if (!groups.length) return false;
+    adopted = true;
+    MEMBER_GROUPS.length = 0;
+    groups.forEach(function (g) { MEMBER_GROUPS.push(g); g.items.forEach(function (it) { FLAT.push(it); }); });
+    return true;
+  }
+
   // Every page the menu reaches: its entries and the pages each folds in (also), for the hubs' cards, Search and the
   // site map. menu: the menu's id; group: the column's title.
   function pages() {
@@ -157,7 +244,7 @@
     return (PORT ? PORT.href(route) : route) || href(it);
   }
   // Where an item points, for matching it to the page you are on.
-  function target(it) { return it.path || it.lab || it.out; }
+  function target(it) { return it.mem ? 'member:' + it.mem : it.path || it.lab || it.out; }
   // The item for the page you are on: a live page by its file, a place's page (any chapter) as the town's housing
   // needs, an item with a query only at that exact address, and otherwise the longest route the address starts with.
   // Pick a place (#/places) is marked on its own page only, not on every Places page under it. A step and a menu entry
@@ -168,7 +255,8 @@
     FLAT.forEach(function (it) {
       var hit, l;
       if (it.out) return;
-      if (it.path) { hit = file === it.path; l = 1000; }
+      if (it.mem) { hit = ON_MEMBER_SITE && (it.mem === 'dossiers/' ? /\/dossiers\//.test(location.pathname) : file === it.mem); l = 1000; }
+      else if (it.path) { hit = file === it.path; l = 1000; }
       else if (it.lab.indexOf('?') > -1) { hit = hash === it.lab; l = it.lab.length; }
       else if (it.placePage) { hit = /^#\/place\/\d/.test(at); l = it.lab.length; }
       else if (it.lab === '#/places') { hit = at === it.lab || at === it.lab + '/'; l = it.lab.length; }
@@ -242,7 +330,12 @@
     var skip = m.id === 'deal' ? stripDest() : {};
     var groups = m.groups.map(function (g) {
       var items = g.items.filter(function (it) { return href(it) != null && !skip[target(it)]; });
-      return items.length ? { n: items.length + 1, html: '<div class="mega-group"><h2 class="mega-title">' + esc(g.title) + '</h2><ul>' + items.map(function (it) { return '<li>' + link(it) + '</li>'; }).join('') + '</ul></div>' } : null;
+      // A run label (it.run) closes the list so far and opens a new one under a small subhead.
+      var body = '<ul>' + items.map(function (it, i) {
+        return (it.run ? (i ? '</ul>' : '') + '<h3 class="mega-run">' + esc(it.run) + '</h3>' + (i ? '<ul>' : '') : '') + '<li>' + link(it) + '</li>';
+      }).join('') + '</ul>';
+      if (items[0] && items[0].run) body = body.replace(/^<ul>(<h3 class="mega-run">[^<]*<\/h3>)/, '$1<ul>');
+      return items.length ? { n: items.length + 1, html: '<div class="mega-group"' + (g.team ? ' data-team-only' : '') + '><h2 class="mega-title">' + esc(g.title) + '</h2>' + body + '</div>' } : null;
     }).filter(Boolean);
     var cols = groups.map(function (g) { return g.html; });
     if (groups.length > 2) {
@@ -254,13 +347,22 @@
       // The question and one short line on who the menu is for (paul, 25 Nov 2026; two lines at most, design review 4 Dec 2026).
       '<div class="mega-intro"><p class="mega-question">' + esc(m.question) + '</p>' +
       (m.summary ? '<p class="mega-summary">' + esc(m.summary) + '</p>' : '') +
-      (!PORT || PORT.href(m.hub) === m.hub ? '<a class="mega-hub" href="' + esc(m.hub) + '" data-hub="' + esc(m.views[0]) + '">All of ' + esc(m.title) + ' →</a>' : '') + '</div>' +
+      // The member home link carries data-hub="members", so the member site marks it "Member ✓" with Sign out beside it.
+      (m.id === 'members' ? '<a class="mega-hub" href="' + esc(memberHref('developer.html')) + '" data-hub="members">Member home →</a>' :
+        !PORT || PORT.href(m.hub) === m.hub ? '<a class="mega-hub" href="' + esc(m.hub) + '" data-hub="' + esc(m.views[0]) + '">All of ' + esc(m.title) + ' →</a>' : '') + '</div>' +
       cols.join('') + '</div></div>';
   }
 
-  // The header's member link says what it does (nav review, 4 Dec 2026: "Members" did not read as a sign-in). On the
-  // member site, which serves these same pages, it is the way back to the member home.
-  var ON_MEMBER_SITE = /\.workers\.dev$/.test(String((global.location && global.location.hostname) || ''));
+  // The fifth menu. Signed out: one link that says what it does (nav review, 4 Dec 2026: "Members" did not read as a
+  // sign-in), styled as a menu so it sits in the row and on the phone sheet with the others. Signed in: a menu like
+  // the other four.
+  function membersMenu() {
+    if (SIGNED_IN) adoptDeveloperNav();
+    if (SIGNED_IN) return '<li class="menu menu-members"><button type="button" class="menu-button" aria-expanded="false" aria-controls="mega-members" data-menu="members">' +
+      'Members<span class="chev" aria-hidden="true"></span></button>' + panel(MEMBERS_MENU) + '</li>';
+    var to = PORT ? PORT.href('#/members') : '#/members';
+    return to == null ? '' : '<li class="menu menu-members"><a class="menu-button nav-members" href="' + esc(to) + '" data-hub="members">Member sign in</a></li>';
+  }
 
   function render() {
     var nav = document.getElementById('site-nav');
@@ -268,16 +370,27 @@
       MENUS.map(function (m) {
       return '<li class="menu"><button type="button" class="menu-button" aria-expanded="false" aria-controls="mega-' + m.id + '" data-menu="' + m.id + '">' +
         esc(m.title) + '<span class="chev" aria-hidden="true"></span></button>' + panel(m) + '</li>';
-    }).join('') + '</ul>' +
+    }).join('') + membersMenu() + '</ul>' +
       '<span class="nav-utilities">' +
-      [['#/search', 'search', 'Search', 'nav-search'], ['#/members', 'members', ON_MEMBER_SITE ? 'Member home' : 'Member sign in', 'nav-members']].map(function (u) {
+      [['#/search', 'search', 'Search', 'nav-search']].map(function (u) {
         var to = PORT ? PORT.href(u[0]) : u[0];
         return to == null ? '' : '<a href="' + esc(to) + '" data-hub="' + u[1] + '"' + (u[3] ? ' class="' + u[3] + '"' : '') + '>' + u[2] + '</a>';
       }).join('') + '</span>';
   }
 
+  // Draws the Members menu again (after it takes the member site's groups); returns its new button.
+  function redrawMembers() {
+    var li = document.querySelector('#site-nav .menu-members');
+    if (!li) return null;
+    var tmp = document.createElement('ul');
+    tmp.innerHTML = membersMenu();
+    li.parentNode.replaceChild(tmp.firstChild, li);
+    refresh();
+    return document.querySelector('#site-nav button[data-menu="members"]');
+  }
   function closeAll(except) {
-    document.querySelectorAll('.menu-button').forEach(function (b) {
+    // Buttons only: signed out, the Members entry is a link styled as a menu.
+    document.querySelectorAll('button.menu-button').forEach(function (b) {
       if (b === except) return;
       b.setAttribute('aria-expanded', 'false');
       document.getElementById(b.getAttribute('aria-controls')).hidden = true;
@@ -319,6 +432,9 @@
     var m = MENUS.filter(function (x) { return x.groups.some(function (g) { return g.items.some(function (it) { return mine(it) || (it.also || []).some(mine); }); }); })[0] || menuFor(view);
     // The resident guides belong to Get help, though guides as a kind belong to Learn.
     if (/^#\/(assistance|guide\/(renter-help|homebuyer-help))$/.test(at.replace(/\/$/, ''))) m = MENUS[0];
+    // On the member site, a member page (developer-*, dossiers) belongs to Members.
+    var file = location.pathname.split('/').pop() || '';
+    if (SIGNED_IN && ON_MEMBER_SITE && (/^developer/.test(file) || /\/dossiers\//.test(location.pathname))) m = MEMBERS_MENU;
     document.querySelectorAll('.menu-button').forEach(function (b) {
       if (m && b.dataset.menu === m.id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
@@ -345,7 +461,9 @@
     if (global.MutationObserver) new MutationObserver(sheet).observe(nav, { attributes: true, attributeFilter: ['class'] });
     global.addEventListener('resize', sheet);
     nav.addEventListener('click', function (ev) {
-      var btn = ev.target.closest('.menu-button');
+      var btn = ev.target.closest('button.menu-button');
+      // The member site's menu may load after this file: take its groups the first time Members opens.
+      if (btn && btn.getAttribute('data-menu') === 'members' && adoptDeveloperNav()) btn = redrawMembers() || btn;
       if (btn) toggle(btn);
     });
     document.addEventListener('click', function (ev) { if (!ev.target.closest('#site-nav')) closeAll(); });
@@ -354,6 +472,10 @@
       var open = document.querySelector('.menu-button[aria-expanded="true"]');
       if (open) { closeAll(); open.focus(); }
     });
+    // Team or member: the member site's /api/me answers { team: true|false } for this sign-in (as the member menu asks).
+    if (ON_MEMBER_SITE && global.fetch) global.fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (me) { if (me && me.team) document.documentElement.classList.add('coho-team'); }).catch(function () { /* stay a member's menu */ });
+    if (SIGNED_IN) document.addEventListener('DOMContentLoaded', function () { if (adoptDeveloperNav()) redrawMembers(); });
     window.addEventListener('hashchange', mark);
     window.addEventListener('resize', fit);
     window.addEventListener('scroll', fit, { passive: true });
@@ -467,7 +589,7 @@
     });
   }
 
-  global.LabNav = { MENUS: MENUS, PATH: PATH, pages: pages, menuFor: menuFor, href: href, stepHref: stepHref, hereItem: hereItem, refresh: refresh, LIVE: LIVE, MOVED: MOVED, movedHref: movedHref, linkTo: linkTo, retarget: retarget };
+  global.LabNav = { MENUS: MENUS, PATH: PATH, pages: pages, menuFor: menuFor, href: href, stepHref: stepHref, hereItem: hereItem, refresh: refresh, LIVE: LIVE, MOVED: MOVED, movedHref: movedHref, linkTo: linkTo, retarget: retarget, MEMBER_GROUPS: MEMBER_GROUPS, SIGNED_IN: SIGNED_IN, membersMenu: membersMenu, adoptDeveloperNav: adoptDeveloperNav };
 })(window);
 
 // Member sign in (paul, 26 Nov 2026). Every "Member sign in" link points at the member site, which
