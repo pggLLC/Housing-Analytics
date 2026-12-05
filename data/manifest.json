@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T14:38:22.804524Z",
+  "generated": "2026-12-05T14:42:52.532176Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -174,7 +174,7 @@
     "data/audit/funding-watch.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 724877
+      "bytes": 730527
     },
     "data/audit/quarantine-candidates.json": {
       "featureCount": 0,
