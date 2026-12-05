@@ -44,7 +44,9 @@ test('each sourced point appears in its stored source line', () => {
 
 test('Census rows are Colorado rows, never national', () => {
   for (const ch of d.chapters) for (const s of ch.series) for (const p of s.points) {
-    if (!p.source_url || !p.source_url.includes('census.gov')) continue;
+    let host = '';
+    try { host = new URL(p.source_url).hostname; } catch { continue; }
+    if (!(host === 'census.gov' || host.endsWith('.census.gov'))) continue;
     assert.match(p.quote, /^(CO |Colorado)/, `${s.id} ${p.year}`);
     assert.doesNotMatch(p.quote, /United States|^US /);
   }
