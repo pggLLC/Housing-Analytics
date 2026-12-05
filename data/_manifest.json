@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-05T14:22:27.217Z",
+    "generated_at": "2026-12-05T14:38:18.300Z",
     "root": "data/",
     "file_count": 2023,
     "total_size_bytes": 250126900,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-05T14:22:23.634Z",
+      "mtime": "2026-12-05T14:38:13.327Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6967,7 +6967,7 @@
       "path": "hmda/co-county-aggregates.json",
       "kind": "json",
       "size_bytes": 280908,
-      "mtime": "2026-11-05T13:39:45.843Z",
+      "mtime": "2026-12-05T14:37:04.210Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -6982,7 +6982,7 @@
       "path": "hmda/co-state-trends.json",
       "kind": "json",
       "size_bytes": 4196,
-      "mtime": "2026-11-05T13:39:45.843Z",
+      "mtime": "2026-12-05T14:37:04.210Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -37358,7 +37358,7 @@
       "path": "manifest.json",
       "kind": "json",
       "size_bytes": 257047,
-      "mtime": "2026-12-05T14:21:37.210Z",
+      "mtime": "2026-12-05T14:37:04.525Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39587,7 +39587,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16274,
-      "mtime": "2026-12-05T14:22:25.245Z",
+      "mtime": "2026-12-05T14:38:15.681Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39611,7 +39611,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-05T14:22:24.877Z",
+      "mtime": "2026-12-05T14:38:15.161Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
