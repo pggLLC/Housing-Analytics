@@ -10,9 +10,9 @@ never prints it. Steps:
   4. write data/history/nhgis-co-counties.json with the NHGIS citation.
 
 License (NHGIS terms, read 5 Dec 2026): results may be published with the
-citation; the raw data are NOT redistributed. The JSON keeps only the Colorado
-county values the page charts, with the citation, and no page offers it as a
-download until NHGIS grants permission.
+citation; the raw data are NOT redistributed. County rows never leave the
+runner: the JSON holds only COHO's regional sums of county counts (results),
+with the citation. County-level figures wait for NHGIS permission.
 
 Usage: IPUMS_API_KEY=... python3 scripts/history/pull_nhgis_counties.py [--list-only]
 """
@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 
 API = "https://api.ipums.org"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "data", "history", "nhgis-co-counties.json")
+OUT = os.path.join(ROOT, "data", "history", "nhgis-co-regions.json")
 PICKS = os.path.join(ROOT, "data", "history", "nhgis-co-counties-tables.json")
 CITATION = ("Jonathan Schroeder, David Van Riper, Steven Manson, Grace Cooper, Zachary Krause, Tracy Kugler, "
             "Tsu Zhu, and Steven Ruggles. IPUMS National Historical Geographic Information System: Version 21.0 "
@@ -31,8 +31,10 @@ WANT = {
     "homes": [r"^housing units$", r"housing units by occupancy status"],
     "tenure": [r"occupied housing units by tenure$", r"housing units by tenure$"],
     "persons": [r"^total population$", r"^persons$"],
-    "value": [r"median value", r"owner-occupied.*value"],
-    "rent": [r"median (gross|contract) rent", r"renter-occupied.*rent"],
+    # Medians cannot be summed into regions; value and rent tables here are the
+    # count-by-bracket tables, which can.
+    "value": [r"owner-occupied.*by value"],
+    "rent": [r"renter-occupied.*by (gross|contract) rent"],
     "vacancy": [r"vacancy status", r"vacant housing units"],
 }
 
@@ -59,7 +61,7 @@ def list_tables(key):
 def pick(tables):
     chosen = {}
     for t in tables:
-        desc = (t.get("description") or "").strip().lower()
+        desc = re.sub(r"\s*\[\d+\]$", "", (t.get("description") or "").strip()).lower()
         geogs = [g.get("name") if isinstance(g, dict) else g for g in t.get("geogLevels", [])]
         years = [str(y.get("name") if isinstance(y, dict) else y) for y in t.get("years", [])]
         if "county" not in geogs or not any(y.startswith(("1940", "1950", "1960", "1970", "1980")) for y in years):
@@ -68,6 +70,38 @@ def pick(tables):
             if any(re.search(p, desc) for p in pats):
                 chosen.setdefault(ch, []).append({"name": t["name"], "description": t.get("description"), "years": years})
     return chosen
+
+
+# A count column is a table code plus a year (e.g. AV0AA1970). Margin-of-error
+# columns end in M and are left out. Medians cannot be summed across counties,
+# so tables whose description says median are reported as skipped.
+COUNT_COL = re.compile(r"^[A-Z0-9]{5,}(19[4-9]\d|20\d\d)$")
+
+
+def region_map():
+    with open(os.path.join(ROOT, "data", "derived", "funding-vs-need.json")) as f:
+        return {c["fips"][2:]: c["region"] for c in json.load(f)["counties"]}
+
+
+def regional_sums(rows, regions):
+    co = [r for r in rows if r.get("STATEFP") == "08"]
+    cols = [c for c in (co[0].keys() if co else []) if COUNT_COL.match(c)]
+    sums, unmatched = {}, set()
+    for r in co:
+        reg = regions.get(r.get("COUNTYFP", ""))
+        if reg is None:
+            unmatched.add(r.get("COUNTY") or r.get("COUNTYFP") or "?")
+            reg = "Not matched to a region"
+        for c in cols:
+            try:
+                v = float(r[c])
+            except (TypeError, ValueError):
+                continue
+            sums.setdefault(reg, {}).setdefault(c, 0.0)
+            sums[reg][c] += v
+    for c in cols:
+        sums.setdefault("Colorado", {})[c] = sum(v.get(c, 0.0) for k, v in sums.items() if k != "Colorado")
+    return {"counties_read": len(co), "unmatched_counties": sorted(unmatched), "sums": sums}
 
 
 def main():
@@ -104,22 +138,25 @@ def main():
     else:
         sys.exit("extract did not finish in an hour")
     blob = req(st["downloadLinks"]["tableData"]["url"], key)
-    out = {"meta": {"title": "Colorado counties, NHGIS time series", "citation": CITATION,
-                    "license": "NHGIS terms: publish results with citation; no redistribution of the data without permission. Not offered as a download.",
-                    "terms_url": "https://nhgis.org/ipums-nhgis-terms-use", "extract": num,
-                    "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "tables": chosen}, "tables": {}}
+    regions = region_map()
+    out = {"meta": {"title": "Colorado regions, from NHGIS county time series", "citation": CITATION,
+                    "license": ("NHGIS terms: results may be published with the citation; the data are not "
+                                "redistributed without permission. This file holds only COHO's regional sums "
+                                "of county counts. County rows never leave the runner."),
+                    "terms_url": "https://www.nhgis.org/ipums-nhgis-terms-use", "extract": num,
+                    "regions_from": "data/derived/funding-vs-need.json (counties[].region)",
+                    "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "tables": chosen},
+           "tables": {}}
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         for n in z.namelist():
-            if not n.endswith(".csv"):
-                continue
-            rows = list(csv.DictReader(io.TextIOWrapper(z.open(n), encoding="latin-1")))
-            co = [r for r in rows if r.get("STATEFP") == "08" or r.get("STATE") == "Colorado"]
-            out["tables"][os.path.basename(n)] = co
+            if n.endswith(".csv"):
+                with z.open(n) as fh:
+                    rows = list(csv.DictReader(io.TextIOWrapper(fh, encoding="latin-1")))
+                out["tables"][os.path.basename(n)] = regional_sums(rows, regions)
     with open(OUT, "w") as f:
         json.dump(out, f, indent=1)
         f.write("\n")
-    print("wrote", OUT, sum(len(v) for v in out["tables"].values()), "Colorado rows")
-
+    print("wrote", OUT, "with regional sums for", len(out["tables"]), "tables")
 
 if __name__ == "__main__":
     main()

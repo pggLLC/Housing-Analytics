@@ -5,13 +5,13 @@ name: NHGIS county history pull (run by hand)
 # (CI freeze): manual trigger only, no schedule, no push, no commit.
 #
 # mode=list  prints the NHGIS time series tables the script would request.
-# mode=pull  submits the extract, keeps Colorado rows only and uploads the
-#            JSON as a short-lived artifact; a reviewed PR brings the chart
-#            values into data/history/.
+# mode=pull  submits the extract and, on the runner, sums Colorado county counts
+#            into COHO's six regions plus the state. Only those regional sums
+#            (results) are uploaded; a reviewed PR brings them into data/history/.
 #
 # License (NHGIS terms): results may be published with the NHGIS citation; the
-# data are not redistributed without permission. The raw extract never leaves
-# the runner, and the artifact expires after one day.
+# data are not redistributed without permission. The extract and the county
+# rows never leave the runner. County-level figures wait for NHGIS permission.
 
 on:
   workflow_dispatch:
@@ -45,12 +45,12 @@ jobs:
           else
             python3 scripts/history/pull_nhgis_counties.py
           fi
-      - name: Upload Colorado county JSON
+      - name: Upload regional sums (no county rows)
         if: inputs.mode == 'pull'
         uses: actions/upload-artifact@v7
         with:
-          name: nhgis-co-counties
+          name: nhgis-co-regions
           path: |
-            data/history/nhgis-co-counties.json
+            data/history/nhgis-co-regions.json
             data/history/nhgis-co-counties-tables.json
           retention-days: 1
