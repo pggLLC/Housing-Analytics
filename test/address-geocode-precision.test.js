@@ -38,6 +38,8 @@ check(/_setPrecision\('click'\)/.test(ma), 'Market Analysis: a map click sets th
 check(/_setPrecision\('device'\)/.test(ma), 'Market Analysis: Use my location sets its tag');
 check(/_setPrecision\(window\.CohoGeocode\.precision/.test(ma), 'Market Analysis: an address sets the tag from the lookup');
 check(/_setPrecision\(null\)/.test(ma), 'Market Analysis: typed coordinates clear it');
+const drag = ma.slice(ma.indexOf("siteMarker.on('dragend'"), ma.indexOf("siteMarker.on('dragend'") + 1200);
+check(/_setPrecision\('click'\)/.test(drag), 'Market Analysis: dragging the pin makes it a map click, so an address tag never describes a moved point');
 
 console.log(fails.length ? 'geocode precision: FAIL ' + fails.length + '/' + n + '\n  ' + fails.join('\n  ') : 'geocode precision: PASS ' + n + ' checks');
 process.exit(fails.length ? 1 : 0);

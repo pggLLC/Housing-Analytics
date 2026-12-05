@@ -5197,6 +5197,8 @@
       placeSiteMarker(p.lat, p.lng, { transient: !!window.CohoSiteTransient });
       analyzeNewSite(p.lat, p.lng);
       if (st) st.textContent = 'Pin moved to ' + p.lat.toFixed(4) + ', ' + p.lng.toFixed(4) + '. Checking the new spot.';
+      // The point is now where the reader put it, not where the lookup did (Codex on HA #3229).
+      _setPrecision('click');
     });
 
     var radiusMeters = bufferMiles * 1609.34;
