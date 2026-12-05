@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T04:49:53.480Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T05:31:28.335Z. Do not edit by hand.
 
 ---
 
@@ -2079,7 +2079,7 @@
 
 ## Test Files
 
-854 test files found.
+855 test files found.
 
 | File | Size |
 |------|------|
@@ -2547,6 +2547,7 @@
 | `test/metric-trust-map-metadata.test.js` | 1.6 KB |
 | `test/metric-truth-crosssurface.test.js` | 8.2 KB |
 | `test/mi-supply-co-vs-national.test.js` | 3.9 KB |
+| `test/minify-scripts.test.mjs` | 3.0 KB |
 | `test/mix-check-recommenders.test.mjs` | 16.1 KB |
 | `test/mix-check.test.mjs` | 7.8 KB |
 | `test/mobile-overflow-css-rules-present.test.js` | 5.6 KB |
@@ -2976,7 +2977,7 @@
 | `.github/workflows/data-refresh.yml` | 5.8 KB |
 | `.github/workflows/data-sentinels-check.yml` | 6.1 KB |
 | `.github/workflows/data-source-monitoring.yml` | 13.7 KB |
-| `.github/workflows/deploy.yml` | 6.0 KB |
+| `.github/workflows/deploy.yml` | 6.5 KB |
 | `.github/workflows/developer-url-health.yml` | 3.3 KB |
 | `.github/workflows/discover-agenda-urls.yml` | 3.5 KB |
 | `.github/workflows/discover-local-resources-weekly.yml` | 6.6 KB |
