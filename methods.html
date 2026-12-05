@@ -236,6 +236,7 @@
           <li><a href="#m-footprint">How the site is built, and its environmental footprint</a></li>
           <li><a href="#m-conventions">Site-wide conventions and core sources</a></li>
           <li><a href="#m-capture">Capture rate: one definition, named counts</a></li>
+          <li><a href="#m-site-score">Site score: feasibility and the site's environment</a></li>
         </ol>
       </nav>
 
@@ -1524,6 +1525,24 @@ weighted_avg(F)  =  ───────────────       F* = { f
         <div class="col">
           <p><strong>Why the counts differ for the same project.</strong> A bigger area holds more renters, so the county count reads lower than a market area drawn round a site. CHFA&rsquo;s rule leaves out renters whose income is too low for the rent or whose household does not fit the home, so it reads higher than the county share. The start panel counts 1 to 3 bedroom homes; Financials counts the sizes the deal&rsquo;s homes come in, so the two agree only for a deal of 1 to 3 bedroom homes.</p>
           <p><strong>Where the count is made.</strong> CHFA&rsquo;s rule is one function, <code>chfaQualifiedRenters</code> in <code>js/market-analysis-scoring.js</code>, used by Market check, the tract map, the start panel, Financials and the Market Analysis simulator and panel. The county share is the one count made outside it, from <code>data/co_ami_gap_by_county.json</code>. Data: HUD CHAS 2018&ndash;2022, Census ACS 2020&ndash;2024 and PUMS, CHFA 2026 rent limits, CHFA&rsquo;s Housing Tax Credit property list.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="m-site-score">
+        <h2 id="m-site-score"><span class="num">14</span> Site score: feasibility and the site&rsquo;s environment</h2>
+        <div class="col">
+          <p>Market Analysis scores a picked site on six parts, weighted demand 25%, subsidy 20%, feasibility 15%, access 15%, policy 15% and market 10% (<code>js/market-analysis/site-selection-score.js</code>). This section covers the feasibility part: flood risk and the site&rsquo;s environment.</p>
+          <h3 id="m-site-feasibility">14.1 &middot; Feasibility</h3>
+          <p>Feasibility is out of 100. Flood risk gives up to 60 points: each FEMA flood level above none takes off 20. The environmental score gives up to 30. When the flood layer gives no answer for a site, flood drops out and the environmental part is scaled up to fill the range, and the report says flood was not assessed. A known cleanup site would take off 10 points; no data source feeds that flag today, so it is off.</p>
+          <h3 id="m-site-env">14.2 &middot; The site&rsquo;s environment (scored)</h3>
+          <p><strong>Source.</strong> The <a href="https://www.atsdr.cdc.gov/place-health/php/eji/index.html" target="_blank" rel="noopener">CDC Environmental Justice Index 2024</a>, released December 2024, on 2020 census tracts, with American Community Survey 2018&ndash;2022 data (<a href="https://www.atsdr.cdc.gov/place-health/media/pdfs/2024/10/EJI_2024_Technical_Documentation.pdf" target="_blank" rel="noopener">technical documentation</a>). The site is placed in the census tract that contains it, using the Census tract boundaries, and that tract&rsquo;s record is read.</p>
+          <p><strong>What counts.</strong> Four of CDC&rsquo;s five environmental burden domains, each a rank among all US tracts: air pollution, hazardous and toxic sites, transportation infrastructure (highways, rail and airports), and water pollution. The fifth domain, the built environment (parks, walkability and older housing), is left out because the access part of the site score already measures those.</p>
+          <p><strong>The score.</strong> 100 minus the average of the four ranks, times 100. A tract ranked higher than 60% of US tracts on every part scores 40. A part CDC does not publish is skipped. With no tract or no record, the score is a neutral 50 and the report says why.</p>
+          <p><strong>The ratings.</strong> Each rank is shown by quarter of all US tracts: Low (below 25%), Moderate (25&ndash;50%), High (50&ndash;75%) and Very high (75% and up), with the rank as detail.</p>
+          <p><strong>What it is not.</strong> It is a screen from tract-wide data, not a finding about the parcel. CHFA&rsquo;s Qualified Allocation Plan requires a Phase I environmental site assessment with each application, and that is where contamination on a site is checked.</p>
+          <h3 id="m-site-need">14.3 &middot; Neighborhood need (shown, not scored)</h3>
+          <p>The report also shows the tract&rsquo;s overall environmental justice index, its social vulnerability rank, and how many of five health conditions are high. CDC&rsquo;s health module counts conditions in the top third and is not a percentile, so it is shown as a count.</p>
+          <p>These are not scored. The overall index is mostly social vulnerability, and in Colorado 103 of the 158 tracts rated high are Qualified Census Tracts, where federal law gives tax credit projects a 30% basis boost to draw them there (26 U.S.C. 42(d)(5)(B)). Docking points there would work against that purpose.</p>
         </div>
       </section>
 

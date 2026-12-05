@@ -116,6 +116,11 @@
     return '<h3 style="margin:0 0 1rem;font-size:1rem;font-weight:700;color:var(--text);">' + _esc(title) + '</h3>';
   }
 
+  // One "How this is scored" link per section, to the matching Methods section (paul, 5 Dec 2026).
+  function _methodLink(anchor) {
+    return '<div style="font-size:.8125rem;margin:-0.75rem 0 0.25rem;"><a data-method-link href="methods.html#' + _esc(anchor) + '">How this is scored</a></div>';
+  }
+
   /* ── Format helpers (falls back to plain maths if MAUtils absent) ── */
 
   function _fmtN(n, d) {
@@ -591,7 +596,7 @@
 
     var html = (
       '<div style="display:grid;gap:0.5rem;">' +
-        _sectionHeading('Physical Site Conditions') +
+        _sectionHeading('Physical Site Conditions') + _methodLink('m-site-feasibility') +
         _metricRow('FEMA Flood Risk', floodLabel, floodColor) +
         (!floodKnown && fd.floodUnavailableReason
           ? '<div data-flood-unavailable style="font-size:.8125rem;color:var(--muted);">Feasibility is scored without flood risk: ' + _esc(fd.floodUnavailableReason) + '.</div>'
@@ -612,7 +617,7 @@
       };
       var p = eji.parts || {};
       html += '<div style="margin-top:0.75rem;"></div>' +
-        _sectionHeading('Site environment (scored)') +
+        _sectionHeading('Site environment (scored)') + _methodLink('m-site-env') +
         partsRow('Air pollution', p.air) +
         partsRow('Hazardous and toxic sites', p.toxicSites) +
         partsRow('Highways, rail and airports', p.transport) +
@@ -620,7 +625,7 @@
         '<div data-eji-screen style="font-size:.8125rem;color:var(--muted);">The Environmental Score is 100 minus the average of these four ranks. ' +
           'It is a screen from tract data, not a site finding: CHFA requires a Phase I environmental report for every application.</div>' +
         '<div style="margin-top:0.75rem;"></div>' +
-        _sectionHeading('Neighborhood need (shown, not scored)') +
+        _sectionHeading('Neighborhood need (shown, not scored)') + _methodLink('m-site-need') +
         _metricRow('Overall environmental justice index', eji.ejiPercentile != null ? _ejiRating(eji.ejiPercentile) : '—') +
         _metricRow('Social vulnerability', eji.socialVuln != null ? _ejiRating(eji.socialVuln) : '—') +
         // CDC's health module is not a percentile: it counts how many of five conditions (heart disease,

@@ -97,5 +97,10 @@ C._ejiReady().then(() => {
   ok(!/_metricRow\('Cleanup Concern'/.test(r) && !/_metricRow\('High EJI tract'/.test(r), 'the report has no overall-EJI penalty row');
   ok(/cleanupFlag:\s+false,/.test(src), 'a high overall EJI rank no longer takes 10 points off');
   ok(/_envBurdenToScore\(ejiMetrics\.siteBurden\)/.test(src), 'the environmental score uses the site parts, not the whole burden module');
+  const meth = fs.readFileSync(path.join(root, 'methods.html'), 'utf8');
+  ['m-site-feasibility', 'm-site-env', 'm-site-need'].forEach(id => {
+    ok(r.includes("_methodLink('" + id + "')") && meth.includes('id="' + id + '"'),
+      'the report links each section to Methods (#' + id + ') and the section exists');
+  });
   console.log('eji-site-tract: ' + passed + ' passed');
 }).catch(e => { console.error(e); process.exit(1); });
