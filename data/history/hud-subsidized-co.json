@@ -41,7 +41,7 @@
    "why": "HUD regrouped its programs with the 2014 file (Section 8 NC/SR, Section 236 and Multi-Family Other became Project Based Section 8, 202/PRAC, 811/PRAC, S236/BMIR and RentSup/RAP). Colorado's summary falls from 63,325 to 60,751 across the break; COHO has not traced how much is regrouping and how much is real."
   },
   "regions_from": "data/derived/funding-vs-need.json (counties[].region)",
-  "generated": "2026-12-05T12:48:05Z",
+  "generated": "2026-12-05T12:52:52Z",
   "builder": "scripts/history/build_hud_subsidized.py"
  },
  "years": {

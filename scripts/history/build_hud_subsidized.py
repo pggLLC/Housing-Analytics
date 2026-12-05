@@ -33,15 +33,19 @@ def region_map():
         return {c["fips"]: (c["name"], c["region"]) for c in json.load(f)["counties"]}
 
 
-def num(v):
-    # Blank = HUD lists the program with no units (the 2009-2013 files list
-    # every program for every county): zero. Negative = a suppression code: null.
+LEGACY_FULL_LISTING = range(2009, 2014)
+
+
+def num(v, year):
+    # In the 2009-2013 files HUD lists every program for every county, and a
+    # blank count means the program has no units there: zero. A blank in any
+    # later file is unavailable: null. Negative = a suppression code: null.
     if v is None or v == "":
-        return 0
+        return 0 if year in LEGACY_FULL_LISTING else None
     return v if isinstance(v, (int, float)) and v >= 0 else None
 
 
-def read_year(path):
+def read_year(path, year):
     wb = openpyxl.load_workbook(path, read_only=True)
     try:
         it = wb.worksheets[0].iter_rows(values_only=True)
@@ -60,7 +64,7 @@ def read_year(path):
                 continue
             # 08999 (2009-2013) and 08XXX (later) are HUD's "no county code" rows.
             fips = "unknown" if m.group(1) in ("08999", "08XXX") else m.group(1)
-            rows.setdefault(fips, {})[label] = num(r[ix["total_units"]])
+            rows.setdefault(fips, {})[label] = num(r[ix["total_units"]], year)
         return rows
     finally:
         wb.close()
@@ -82,7 +86,7 @@ def main():
             continue
         y = m.group(1)
         files[y] = fn
-        rows = read_year(os.path.join(a.src, fn))
+        rows = read_year(os.path.join(a.src, fn), int(y))
         counties, reg, state = {}, {}, {}
         for fips, progs in sorted(rows.items()):
             name, region = regions.get(fips, ("County not known (HUD)", "County not known") if fips == "unknown"
