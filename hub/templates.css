@@ -1728,6 +1728,9 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 .hna-dl h2 { margin-top: 0; font-size: 1.15rem; }
 @media print { .hna-dl, .own-ctls { display: none; } }
 .print-bar { margin: .5rem 0 1rem; }
+.print-bar { align-items: center; }
+.print-bar .page-pdf-status { flex-basis: 100%; font-size: .875rem; color: var(--muted, inherit); }
+.print-bar .page-pdf-status:empty { display: none; }
 @media print { .print-bar, .viz-data-csv { display: none; } }
 .county-need figcaption > .cn-what { display: block; }
 

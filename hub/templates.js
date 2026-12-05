@@ -619,15 +619,47 @@
 
   // Print or save as PDF (the browser's print dialog, with the print rules in templates.css), and Word, the way the
   // live working paper offers it (js/components/working-paper-download.js): the page's own HTML handed to Word as .doc.
+  // o.pdf: the kind named on the PDF's cover ("Guide"). Download PDF (paul, 4 Dec 2026: "allow each research page to
+  // have a download, all downloads should have a cohoanalytics logo") is the public site's own text PDF with the
+  // COHO Analytics logo (js/components/page-pdf.js and coho-brand.js from the pinned copy, loaded on first use).
   function printBar(o) {
     o = o || {};
     return '<div class="actions print-bar" role="group" aria-label="Save this page">' +
-      '<button type="button" class="button-link secondary" data-lab-print>Print or save as PDF</button>' +
-      (o.word ? '<button type="button" class="button-link secondary" data-lab-word="' + esc(o.word) + '">Download Word (.doc)</button>' : '') + '</div>';
+      (o.pdf ? '<button type="button" class="button-link" data-lab-pdf="' + esc(o.pdf) + '">Download PDF</button>' : '') +
+      '<button type="button" class="button-link secondary" data-lab-print>' + (o.pdf ? 'Print' : 'Print or save as PDF') + '</button>' +
+      (o.word ? '<button type="button" class="button-link secondary" data-lab-word="' + esc(o.word) + '">Download Word (.doc)</button>' : '') +
+      (o.pdf ? '<span class="page-pdf-status" role="status" aria-live="polite"></span>' : '') + '</div>';
+  }
+  var PDF_SCRIPTS = ['js/components/coho-brand.js', 'js/components/page-pdf.js'];
+  function loadPdfTools() {
+    if (global.CohoPagePdf) return Promise.resolve(global.CohoPagePdf);
+    return PDF_SCRIPTS.reduce(function (p, f) {
+      return p.then(function () {
+        return new Promise(function (resolve, reject) {
+          var el = global.document.createElement('script');
+          el.src = (global.LAB_VENDOR || '') + f; el.onload = resolve;
+          el.onerror = function () { reject(new Error('could not load ' + f)); };
+          global.document.head.appendChild(el);
+        });
+      });
+    }, Promise.resolve()).then(function () { if (!global.CohoPagePdf) throw new Error('PDF tools missing'); return global.CohoPagePdf; });
+  }
+  function downloadPdf(b) {
+    var status = b.parentElement && b.parentElement.querySelector('.page-pdf-status');
+    var say = function (t) { if (status) status.textContent = t; };
+    var root = global.document.querySelector('main') || global.document.body, h1 = root.querySelector('h1');
+    b.disabled = true; say('Making the PDF\u2026');
+    return loadPdfTools().then(function (P) {
+      return P.download({ root: root, title: h1 ? h1.textContent.trim() : global.document.title, kind: b.getAttribute('data-lab-pdf') || 'Guide',
+        url: String(global.location.href).split('#')[0].replace(/^https?:\/\//, '') + (global.location.hash || '') });
+    }).then(function () { say('PDF downloaded.'); }, function (e) {
+      say('The PDF could not be made here (' + ((e && e.message) || 'error') + '). Use Print, then Save as PDF.');
+    }).then(function () { b.disabled = false; setTimeout(function () { say(''); }, 6000); });
   }
   if (global.document) global.document.addEventListener('click', function (ev) {
-    var b = ev.target.closest && ev.target.closest('[data-lab-print],[data-lab-word]');
+    var b = ev.target.closest && ev.target.closest('[data-lab-print],[data-lab-word],[data-lab-pdf]');
     if (!b) return;
+    if (b.hasAttribute('data-lab-pdf')) { downloadPdf(b); return; }
     if (b.hasAttribute('data-lab-print')) { global.print(); return; }
     var main = global.document.querySelector('main') || global.document.body, clone = main.cloneNode(true);
     clone.querySelectorAll('.print-bar, button, script, nav, .viz-data, svg.viz-p').forEach(function (n) { n.remove(); });
@@ -722,5 +754,5 @@
     }).join('') + '</ul>';
   }
 
-  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices };
+  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices };
 })(window);

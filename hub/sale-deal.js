@@ -250,6 +250,32 @@
     opened = { key: key, got: Object.keys(got), notes: notes, unread: unread, back: LIVE_TOOL.split('?')[0] + '#' + back.toString() };
     return opened;
   }
+  // The county follows the working place (Codex P2 on HA #3205: step 4 of the for-sale path showed "Working on: Denver
+  // County" over an empty County box), as the quick estimate's boxes do (deal-quick.js follow): the place in the
+  // address, else the working place. A county is the county; a town gives the county it lies in. A county picked here
+  // becomes the working place (deal-quick-sale.js), so the two stay one place. A link from the calculator sets the
+  // county itself and wins.
+  var followed = null;
+  function pagePlace() {
+    var h = typeof location !== 'undefined' && location ? String(location.hash || '') : '';
+    var g = h.indexOf('?') > -1 ? new URLSearchParams(h.split('?')[1]).get('g') || '' : '';
+    if (GEO.test(g)) return g;
+    var w = global.LabHna && global.LabHna.working ? global.LabHna.working() : null;
+    return w && GEO.test(String(w.geoid || '')) ? String(w.geoid) : '';
+  }
+  function follow(s) {
+    var p = pagePlace();
+    if (p === followed) return;
+    var known = function (f) { return (data.hud.counties || []).some(function (c) { return c.fips === f; }); };
+    if (!p) { if (followed) s.county = ''; }
+    else if (p.length === 5) { if (known(p)) s.county = p; }
+    else {
+      var t = global.LabDealTown && global.LabDealTown.lookup ? global.LabDealTown.lookup(p, function () { Shell.render(); }) : { county: '' };
+      if (t === null) return; // the town lists are still loading; the next draw sets the county
+      if (t && t.county && known(t.county)) s.county = t.county;
+    }
+    followed = p;
+  }
   function linkNote(o) {
     if (!o) return '';
     var list = o.got.length ? o.got.join(', ').replace(/, ([^,]*)$/, ' and $1') : 'nothing this screen uses';
@@ -268,7 +294,9 @@
     Q().load(); load();
     if (failed || Q().failed()) return head + '<p class="callout" role="status">The data did not load (' + esc(failed || Q().failed()) + ').</p>';
     if (!data || !Q().ready()) return head + '<p class="note" role="status">Loading the income limits, programs and resale rules…</p>';
-    var link = linkNote(fromLink(params));
+    var o = fromLink(params);
+    if (o) followed = pagePlace(); else follow(quick());
+    var link = linkNote(o);
     var s = quick(), bad = Q().problem(s), r = s.county && !bad ? run(s, x, data) : null, ok = r && r.status === 'ok';
     var counties = (data.hud.counties || []).slice().sort(function (a, b) { return String(a.county_name).localeCompare(String(b.county_name)); });
     var county = counties.filter(function (c) { return c.fips === s.county; })[0];
@@ -321,5 +349,5 @@
   Shell.views['sale-deal'] = view;
   global.LabSaleDeal = { RESALE: RESALE, build: build,
     _result: function () { var s = Q() && quick(); return data && s && s.county ? run(s, x, data) : null; },
-    _set: function (o) { x = Object.assign(JSON.parse(JSON.stringify(START)), o); opened = null; }, _ext: function () { return x; } };
+    _set: function (o) { x = Object.assign(JSON.parse(JSON.stringify(START)), o); opened = null; followed = null; }, _ext: function () { return x; } };
 })(window);
