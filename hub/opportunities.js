@@ -76,7 +76,7 @@
     var a = ev.target.closest && ev.target.closest('[data-opp-csv]');
     if (!a || !CSV[a.dataset.oppCsv]) return;
     ev.preventDefault();
-    var url = URL.createObjectURL(new Blob(['﻿' + csvText(CSV[a.dataset.oppCsv])], { type: 'text/csv' }));
+    var url = URL.createObjectURL(new Blob(['﻿' + (global.LabTpl ? global.LabTpl.brandCsv(csvText(CSV[a.dataset.oppCsv])) : csvText(CSV[a.dataset.oppCsv]))], { type: 'text/csv' }));
     var t = document.createElement('a');
     t.href = url; t.download = a.getAttribute('download');
     document.body.appendChild(t); t.click(); t.remove();
@@ -142,7 +142,7 @@
     if (s.data) {
       head = global.LabTpl.head({
         kind: 'hub', crumbs: [{ label: 'Home', href: '#/' }, { label: 'Opportunities' }], title: 'Opportunities',
-        answer: 'Where affordable homes already stand, which ones could be lost, and where the state is putting money now.',
+        answer: 'Where affordable homes already stand, whose restrictions end soon, and where the state is putting money now.',
         meta: '<span class="scope-tag">Scope: Colorado</span> CHFA Housing Tax Credit properties; HUD Multifamily Assisted properties; USDA Rural Development multifamily rentals.'
       });
     }
@@ -164,7 +164,7 @@
       '<div class="callout"><strong>Land banking: ' + esc((lb.open_round.title || 'open now').toLowerCase()) + '.</strong> ' + esc(lb.open_round.summary) + ' <a href="' + esc(lb.open_round.source_url) + '">CHFA program page</a>, checked ' + esc(lb.open_round.checked) + '.</div>' +
       '<h2>Jobs and commuting</h2><ul class="choices">' + '<li class="choice"><a href="#/opportunity/commuting"><h3>Commuting and jobs</h3><p>How many of a town’s jobs are held by people who live elsewhere, how far away they live, and what a daily drive would cost.</p></a></li>' + '</ul>' +
       '<h2>More tools</h2>' + rest +
-      global.LabTpl.next('Next', [{ href: '#/opportunity/preservation', label: 'Homes that could be lost \u2192' }, { href: '#/opportunity/land-value', label: 'Value a site', secondary: true }, { href: '#/deal-calculator', label: 'Test a LIHTC deal', secondary: true }]);
+      global.LabTpl.next('Next', [{ href: '#/opportunity/preservation', label: 'Homes whose restrictions end \u2192' }, { href: '#/opportunity/land-value', label: 'Value a site', secondary: true }, { href: '#/deal-calculator', label: 'Test a LIHTC deal', secondary: true }]);
   }
 
   // The portfolio map adds the county outlines and HUD's two designated-area layers.
@@ -662,7 +662,7 @@
     return T.head({
       kind: 'data', crumbs: T.trail('opportunities', 'Preservation inventory'), title: 'Preservation inventory',
       strip: colStrip(num(sum(y15)) + ' tax credit homes reach year 15 by ' + (THIS_YEAR + 9) + ', when the federal compliance period ends (estimate). Most stay restricted: Colorado\u2019s extended use runs 30 to 40 years, and only awards made before 2019 can use the qualified contract exit (CHFA 2027\u201328 QAP)', y15, 'Year placed in service plus 15, from ' + LIHTC_SRC + '. The extended-use agreement runs on after it. Fetched ' + f.fetched + '.', 'CHFA tax credit properties, fetched ' + f.fetched),
-      answer: 'Which existing affordable homes could be lost, when, and how Colorado keeps them. CHFA lists ' + num(f.pres.length) + ' properties with ' + num(f.presHomes) + ' homes in ' + num(nCounties) + ' counties; ' + esc(byCounty[0][0]) + ' County has the most, ' + num(byCounty[0][1]) + '.',
+      answer: 'Which existing affordable homes have restrictions that end, when, and how Colorado keeps them. CHFA lists ' + num(f.pres.length) + ' properties with ' + num(f.presHomes) + ' homes in ' + num(nCounties) + ' counties; ' + esc(byCounty[0][0]) + ' County has the most, ' + num(byCounty[0][1]) + '.',
       meta: '<span class="scope-tag">Scope: Colorado, by property</span> CHFA’s preservation map, with HUD, USDA and tax credit records matched by address, and HUD’s rent subsidy contracts.',
       facts: [
         // The sentence above already gives the property, home and county counts (paul, 29 Nov: no repeats), so the
@@ -675,13 +675,13 @@
     }) +
       '<p>CHFA lists properties that receive or have received an incentive to keep them affordable, such as rent supplements, below-market financing or Housing Tax Credits, drawn from CHFA’s portfolio and from the Colorado Division of Housing, the City and County of Denver, USDA and HUD. This copy of the map layer was retrieved in September 2026; CHFA updates its own portfolio annually and partner data at staggered intervals. The layer gives each property’s name, address, city, ZIP code and total units, not its subsidy or end dates, so this page matches other public records by address and shows <a href="#/opportunity/preservation?at=p-hud" data-jump="p-hud">HUD’s contract end dates</a> further down. Verify current restrictions with CHFA.</p>' +
       '<p class="note">This list covers homes that carry a subsidy or a recorded restriction. Older rentals that are affordable without one, and buildings sold and renovated to higher rents, are not on any public list; <a href="#/opportunity/preservation?at=p-noah" data-jump="p-noah">see below</a>.</p>' +
-      T.onThisPage([{ id: 'p-dates', title: 'When homes could be lost' }, { id: 'p-where', title: 'Where they are' }, { id: 'p-parks', title: 'Mobile home parks' }, { id: 'p-list', title: 'Every property' }, { id: 'p-examples', title: 'Colorado examples' }, { id: 'p-hud', title: 'HUD contracts ending soon' }, { id: 'p-noah', title: 'Homes affordable without a subsidy' }, { id: 'p-how', title: 'How preservation works' }], true) +
-      '<section id="p-dates" tabindex="-1"><h2>When homes could be lost</h2>' +
+      T.onThisPage([{ id: 'p-dates', title: 'When restrictions end' }, { id: 'p-where', title: 'Where they are' }, { id: 'p-parks', title: 'Mobile home parks' }, { id: 'p-list', title: 'Every property' }, { id: 'p-examples', title: 'Colorado examples' }, { id: 'p-hud', title: 'HUD contracts ending soon' }, { id: 'p-noah', title: 'Homes affordable without a subsidy' }, { id: 'p-how', title: 'How preservation works' }], true) +
+      '<section id="p-dates" tabindex="-1"><h2>When restrictions end</h2>' +
       // Gemini round 16 picks 1 and 3, round 10 pick A (paul 11-05): the year-15 strip in the page head carries the
       // message; every date chart, year 15 by year included, folds under "Show the numbers".
-      '<details class="fold"><summary>Show the numbers: year 15, year 30, USDA and HUD dates</summary><div class="chart-pair">' +
-      UI.bars(num(sum(y15)) + ' tax credit homes reach year 15 by ' + (THIS_YEAR + 9) + ' (estimate), by year', 'Estimate: year placed in service plus 15, when the federal compliance period ends. The extended-use agreement runs on after it.', y15, num) +
+      '<details class="fold"><summary>Show the numbers: year 30, year 15, USDA and HUD dates</summary><div class="chart-pair">' +
       UI.bars('Tax credit homes reaching year 30, by year', 'Estimate: year placed in service plus 30, the federal minimum. Many Colorado agreements run longer.', y30, num) +
+      UI.bars(num(sum(y15)) + ' tax credit homes reach year 15 by ' + (THIS_YEAR + 9) + ' (estimate), by year', 'Estimate: year placed in service plus 15, when the federal compliance period ends. The extended-use agreement runs on after it.', y15, num) +
       '</div>' + sLihtc + '<div class="chart-pair">' +
       UI.bars('USDA rural homes, by restriction end date', 'As USDA lists it. A past date does not mean the homes have left the program; USDA still lists them.' + (usdaNone ? ' ' + usdaNone + (usdaNone === 1 ? ' property gives' : ' properties give') + ' no date.' : ''), usdaBands, num) +
       UI.bars('HUD-assisted low-income homes, by HUD category', 'HUD’s own property categories', hudTypes, num) +

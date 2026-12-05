@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T07:44:09.701Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T13:40:26.836Z. Do not edit by hand.
 
 ---
 
@@ -10,7 +10,7 @@
 
 | File | Title | Size |
 |------|-------|------|
-| `404.html` | Page not found | COHO Analytics | 8.3 KB |
+| `404.html` | Page not found | COHO Analytics | 8.5 KB |
 | `LIHTC-dashboard.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `about.html` | About | COHO Analytics | 15.0 KB |
 | `affordable-deal-team.html` | Who Does What in a Colorado Affordable Deal | COHO Analytics | 57.7 KB |
@@ -33,63 +33,63 @@
 | `dashboard-data-sources-ui.html` | Data Sources Dashboard | COHO Analytics | 38.3 KB |
 | `dashboard.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `data-explorer.html` | Data Explorer | COHO Analytics | 17.7 KB |
-| `data-hub.html` | Data and methods · COHO Analytics | 8.5 KB |
+| `data-hub.html` | Data and methods · COHO Analytics | 12.0 KB |
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.0 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.1 KB |
-| `deal-calculator.html` | Deal Calculator | COHO Analytics | 100.4 KB |
-| `deal-hub.html` | Build a deal · COHO Analytics | 9.8 KB |
-| `deal-market-analysis.html` | Market Analysis · COHO Analytics | 162.2 KB |
-| `deal-reference.html` | Deal reference | COHO Analytics | 16.8 KB |
+| `deal-calculator.html` | Deal Calculator | COHO Analytics | 100.5 KB |
+| `deal-hub.html` | Build a deal · COHO Analytics | 14.8 KB |
+| `deal-market-analysis.html` | Market Analysis · COHO Analytics | 162.3 KB |
+| `deal-reference.html` | Deal reference | COHO Analytics | 17.0 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
 | `economic-dashboard.html` | Economic Dashboard | COHO Analytics | 95.7 KB |
-| `for-sale-market-study.html` | For-Sale Market Study Screening | COHO Analytics | 23.8 KB |
+| `for-sale-market-study.html` | For-Sale Market Study Screening | COHO Analytics | 23.4 KB |
 | `green-building-guide.html` | Green Building in a Colorado Deal | COHO Analytics | 16.8 KB |
 | `help-for-homebuyers.html` | Help for Homebuyers | COHO Analytics | 6.0 KB |
 | `historical-trends.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `hna-comparative-analysis.html` | HNA Comparative Ranking | COHO Analytics | 37.4 KB |
 | `hna-scenario-builder.html` | Projection Scenario Builder | COHO Analytics | 43.3 KB |
-| `hna-what-households-can-afford.html` | What households can afford — Housing Needs Assessment | COHO Analytics | 152.8 KB |
-| `hna-what-housing-exists.html` | What housing exists — Housing Needs Assessment | COHO Analytics | 153.3 KB |
-| `hna-what-to-do.html` | What to do about it — Housing Needs Assessment | COHO Analytics | 191.0 KB |
-| `hna-where-its-heading.html` | Where it&#x27;s heading — Housing Needs Assessment | COHO Analytics | 183.6 KB |
-| `hna-who-lives-here.html` | Who lives here — Housing Needs Assessment | COHO Analytics | 151.8 KB |
+| `hna-what-households-can-afford.html` | What households can afford — Housing Needs Assessment | COHO Analytics | 153.0 KB |
+| `hna-what-housing-exists.html` | What housing exists — Housing Needs Assessment | COHO Analytics | 153.4 KB |
+| `hna-what-to-do.html` | What to do about it — Housing Needs Assessment | COHO Analytics | 191.2 KB |
+| `hna-where-its-heading.html` | Where it&#x27;s heading — Housing Needs Assessment | COHO Analytics | 183.7 KB |
+| `hna-who-lives-here.html` | Who lives here — Housing Needs Assessment | COHO Analytics | 152.0 KB |
 | `housing-authority-guide.html` | Starting a Housing Authority | COHO Analytics | 53.4 KB |
 | `housing-help.html` | If You Need Housing Now | COHO Analytics | 17.2 KB |
 | `housing-legislation-2026.html` | Policy &amp; Legislation | COHO Analytics | 25.7 KB |
-| `housing-needs-assessment.html` | Housing Needs Assessment | COHO Analytics | 269.3 KB |
+| `housing-needs-assessment.html` | Housing Needs Assessment | COHO Analytics | 269.5 KB |
 | `ic-summary.html` | IC Summary — COHO Analytics | 18.2 KB |
-| `index.html` | COHO Analytics · Colorado affordable housing data | 10.8 KB |
+| `index.html` | COHO Analytics · Colorado affordable housing data | 12.8 KB |
 | `insights.html` | Research &amp; Analysis | COHO Analytics | 20.2 KB |
 | `land-banking-awards.html` | Prop 123 Land Banking Awards | COHO Analytics | 13.2 KB |
 | `land-value.html` | Land Value &amp; Negotiation | COHO Analytics | 20.4 KB |
 | `lihtc-allocations.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `lihtc-enhancement-ahcia.html` | AHCIA LIHTC Enhancement — Status Update | COHO Analytics | 17.3 KB |
 | `lihtc-guide-for-stakeholders.html` | LIHTC Basics | COHO Analytics | 78.6 KB |
-| `lihtc-opportunity-finder.html` | LIHTC Opportunity Finder | COHO Analytics | 141.6 KB |
+| `lihtc-opportunity-finder.html` | LIHTC Opportunity Finder | COHO Analytics | 141.1 KB |
 | `local-incentives.html` | Local Housing Incentives | COHO Analytics | 9.6 KB |
 | `market-analysis.html` | Market Analysis | COHO Analytics | 159.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
-| `member-sign-in.html` | Member sign in | COHO Analytics | 9.5 KB |
+| `member-sign-in.html` | Member sign in | COHO Analytics | 9.6 KB |
 | `methods.html` | Computational Methods | COHO Analytics | 111.4 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
-| `opportunities-hub.html` | Opportunities · COHO Analytics | 8.5 KB |
+| `opportunities-hub.html` | Opportunities · COHO Analytics | 12.5 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
-| `places-hub.html` | Places and need · COHO Analytics | 8.8 KB |
+| `places-hub.html` | Places and need · COHO Analytics | 14.1 KB |
 | `policy-briefs.html` | Housing News | COHO Analytics | 53.6 KB |
-| `policy-hub.html` | Policy and research · COHO Analytics | 8.6 KB |
+| `policy-hub.html` | Policy and research · COHO Analytics | 19.0 KB |
 | `preservation.html` | Preservation Inventory | COHO Analytics | 16.7 KB |
-| `privacy-policy.html` | Privacy Policy | COHO Analytics | 13.5 KB |
+| `privacy-policy.html` | Privacy Policy | COHO Analytics | 13.6 KB |
 | `recommendation.html` | Recommendation | COHO Analytics | 14.8 KB |
 | `regional.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
-| `research-brief.html` | Research Brief | COHO Analytics | 34.8 KB |
+| `research-brief.html` | Research Brief | COHO Analytics | 34.9 KB |
 | `resident-services.html` | Services in Affordable Housing | COHO Analytics | 27.9 KB |
-| `search.html` | Search · COHO Analytics | 8.3 KB |
-| `select-jurisdiction.html` | Select Jurisdiction | COHO Analytics | 24.4 KB |
-| `sitemap.html` | Sitemap | COHO Analytics | 23.1 KB |
+| `search.html` | Search · COHO Analytics | 8.4 KB |
+| `select-jurisdiction.html` | Select Jurisdiction | COHO Analytics | 24.5 KB |
+| `sitemap.html` | Sitemap | COHO Analytics | 23.3 KB |
 | `state-allocation-map.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `sunday-digest.html` | Sunday Digest | COHO Analytics | 4.2 KB |
-| `terms-of-use.html` | Terms of Use | COHO Analytics | 9.5 KB |
+| `terms-of-use.html` | Terms of Use | COHO Analytics | 9.7 KB |
 | `where-housing-money-goes.html` | Where Colorado's Housing Money Goes | COHO Analytics | 3.4 KB |
 | `working-paper.html` | Instrumenting Housing Need | COHO Analytics | 34.3 KB |
 
@@ -97,7 +97,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1974 JSON files found.
+1975 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -121,7 +121,7 @@
 | `data/affordable-housing/property-aliases.json` | 1.3 KB | ✅ | — |
 | `data/affordable-housing/property-websites.json` | 31.2 KB | ✅ | — |
 | `data/affordable-housing/regrid-parcels-by-place.json` | 957 B | ✅ | — |
-| `data/alerts/alerts_archive.json` | 3.49 MB | ✅ | — |
+| `data/alerts/alerts_archive.json` | 3.58 MB | ✅ | — |
 | `data/alerts/outlet-decisions.json` | 5.8 KB | ✅ | — |
 | `data/alerts/outlet-register.json` | 31.0 KB | ✅ | — |
 | `data/alerts/outlet-review.json` | 27.0 KB | ✅ | — |
@@ -335,6 +335,7 @@
 | `data/fred-data.json` | 1.25 MB | ✅ | — |
 | `data/glossary.json` | 84.1 KB | ✅ | — |
 | `data/history/colorado-decades.json` | 84.2 KB | ✅ | — |
+| `data/history/hud-subsidized-co.json` | 336.1 KB | ✅ | — |
 | `data/history/then-and-now.json` | 9.3 KB | ✅ | — |
 | `data/hmda/co-county-aggregates.json` | 274.3 KB | ✅ | — |
 | `data/hmda/co-state-trends.json` | 4.1 KB | ✅ | — |
@@ -2011,7 +2012,7 @@
 | `data/policy/green-building.json` | 58.3 KB | ✅ | — |
 | `data/policy/homeownership-programs.json` | 32.6 KB | ✅ | — |
 | `data/policy/housing-events-curated.json` | 2.9 KB | ✅ | — |
-| `data/policy/housing-events.json` | 151.9 KB | ✅ | — |
+| `data/policy/housing-events.json` | 150.8 KB | ✅ | — |
 | `data/policy/housing-policy-scorecard.json` | 178.8 KB | ✅ | — |
 | `data/policy/housing-roll-calls.json` | 5.7 KB | ✅ | — |
 | `data/policy/hud-state-median-family-income.json` | 1.0 KB | ✅ | — |
@@ -2052,7 +2053,7 @@
 | `data/policy/unit-size-standards.json` | 4.9 KB | ✅ | — |
 | `data/policy/vacancy-tax.json` | 45.8 KB | ✅ | — |
 | `data/policy/where-to-build-context.json` | 34.0 KB | ✅ | — |
-| `data/policy_briefs.json` | 951.8 KB | ✅ | — |
+| `data/policy_briefs.json` | 940.0 KB | ✅ | — |
 | `data/policy_briefs_curated.json` | 457.4 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
 | `data/polymarket-data.json` | 20.0 KB | ✅ | — |
@@ -2080,7 +2081,7 @@
 
 ## Test Files
 
-857 test files found.
+858 test files found.
 
 | File | Size |
 |------|------|
@@ -2130,7 +2131,7 @@
 | `test/bridge-token-guidance.test.js` | 3.9 KB |
 | `test/buyer-assistance-programs.test.js` | 2.6 KB |
 | `test/caching.test.js` | 7.3 KB |
-| `test/calc-pdf-exports-drawn.test.js` | 23.5 KB |
+| `test/calc-pdf-exports-drawn.test.js` | 23.9 KB |
 | `test/canonical-geography-contract.test.js` | 6.9 KB |
 | `test/capitol-money-ledger.test.mjs` | 6.0 KB |
 | `test/capture-relocation.test.mjs` | 7.1 KB |
@@ -2153,7 +2154,7 @@
 | `test/chfa-qap-calendar.test.js` | 12.9 KB |
 | `test/chfa-rent-limits.test.js` | 11.3 KB |
 | `test/chfa-round-two-brief.test.mjs` | 7.4 KB |
-| `test/chrome-working-place.test.mjs` | 3.4 KB |
+| `test/chrome-working-place.test.mjs` | 5.3 KB |
 | `test/ci-tools-are-declared.test.mjs` | 9.3 KB |
 | `test/ci-verifies-bot-commits.test.js` | 5.4 KB |
 | `test/co-construction-labor-cost.test.js` | 15.8 KB |
@@ -2233,7 +2234,7 @@
 | `test/deal-calc-sale-sizing.test.js` | 9.1 KB |
 | `test/deal-calc-schedule.test.js` | 25.2 KB |
 | `test/deal-calc-screening-apply.test.js` | 7.3 KB |
-| `test/deal-calc-share-roundtrip.test.js` | 25.5 KB |
+| `test/deal-calc-share-roundtrip.test.js` | 25.6 KB |
 | `test/deal-calc-soft-funding-links-wrap.test.js` | 2.8 KB |
 | `test/deal-calc-studio-units.test.js` | 3.2 KB |
 | `test/deal-calc-unit-size-derivation.test.js` | 10.2 KB |
@@ -2372,7 +2373,7 @@
 | `test/hamilton-perry-option.test.js` | 17.7 KB |
 | `test/headship-held-option.test.js` | 13.5 KB |
 | `test/helpers/ci-wiring.js` | 1.9 KB |
-| `test/helpers/deal-calculator-page.cjs` | 5.0 KB |
+| `test/helpers/deal-calculator-page.cjs` | 5.1 KB |
 | `test/helpers/deal-engine-b1-expected.cjs` | 3.7 KB |
 | `test/helpers/deal-engine-g-expected.cjs` | 1.7 KB |
 | `test/helpers/deal-engine-gc-expected.cjs` | 2.3 KB |
@@ -2483,6 +2484,7 @@
 | `test/hud-home-rent-limits.test.js` | 3.2 KB |
 | `test/hud-lihtc-match.test.js` | 3.9 KB |
 | `test/hud-s8-contracts.test.js` | 5.0 KB |
+| `test/hud-subsidized-history.test.mjs` | 2.1 KB |
 | `test/hud-vintage-labels-sync.test.mjs` | 6.3 KB |
 | `test/hud-zip-tract-crosswalk.test.js` | 3.2 KB |
 | `test/input-provenance.test.js` | 6.4 KB |
@@ -2946,7 +2948,7 @@
 
 ## GitHub Actions Workflows
 
-84 workflow files found.
+85 workflow files found.
 
 | File | Size |
 |------|------|
@@ -3006,6 +3008,7 @@
 | `.github/workflows/local-incentives-watch.yml` | 1.8 KB |
 | `.github/workflows/market_data_build.yml` | 22.4 KB |
 | `.github/workflows/merge-ref-gate.yml` | 3.6 KB |
+| `.github/workflows/nhgis-county-pull.yml` | 2.7 KB |
 | `.github/workflows/pab-allocations-annual.yml` | 4.0 KB |
 | `.github/workflows/pages-deploy-watchdog.yml` | 652 B |
 | `.github/workflows/policy-review-reminders.yml` | 2.1 KB |

@@ -1001,7 +1001,7 @@
     var eds = (s.data.idx.editions || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
     if (!eds.length) return head0() + '<p>No edition has been published yet.</p>';
     var want = params.get('date'), ed = eds.filter(function (e) { return e.date === want; })[0] || eds[0];
-    var stamp = '<span class="scope-tag">Colorado</span> Week of ' + esc(longDate(ed.window_start)) + ' to ' + esc(longDate(ed.window_end)) + ' · Prepared ' + esc(longDate(ed.date));
+    var stamp = '<span class="scope-tag">Colorado</span> Week of ' + esc(longDate(ed.window_start)) + ' to ' + esc(longDate(ed.window_end)) + ' · Prepared ' + esc(longDate(ed.date)) + ' · Written by pggLLC with AI assistance; every item links to its source.';
     var md = digestText(ed.file), R = digestReader();
     var body;
     if (md.error) body = '<p class="callout">' + esc(md.error) + '</p>';

@@ -102,6 +102,7 @@ async function openPage(search, savedSubject) {
     if (src && s.hasAttribute('defer')) deferred.push(run); else run();
   });
   deferred.forEach((run) => run());
+  if (w.CohoLazy) w.CohoLazy.timeoutMs = 50; // jsdom fetches no scripts (js/components/lazy-libs.js)
   w.document.dispatchEvent(new w.Event('DOMContentLoaded', { bubbles: true }));
   w.dispatchEvent(new w.Event('load'));
   const d = w.document;

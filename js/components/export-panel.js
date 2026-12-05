@@ -409,6 +409,12 @@
      * @param {Object} [options]  Unused today; reserved for caller-supplied node.
      */
     _exportPdf: function (filename, options) {
+      // Pages that load the PDF libraries on demand (js/components/lazy-libs.js) get them here first.
+      if (global.CohoLazy && (!global.html2canvas || !global.jspdf) && !(options && options.__lazyTried)) {
+        var again = Object.assign({}, options, { __lazyTried: true });
+        return global.CohoLazy.load('pdf').then(function () { return ExportPanel._exportPdf(filename, again); },
+          function () { return ExportPanel._exportPdf(filename, again); });
+      }
       if (!global.html2canvas || !global.jspdf) {
         console.warn('[ExportPanel] html2canvas/jsPDF not loaded; falling back to print().');
         global.print();

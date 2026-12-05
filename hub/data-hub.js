@@ -208,6 +208,7 @@
     if (kind === 'csv') {
       body = [EXPORT_COLS.join(',')].concat(all.map(function (s) { return EXPORT_COLS.map(function (h) { return '"' + (s[h] != null ? plain(s[h]) : '').replace(/"/g, '""') + '"'; }).join(','); })).join('\n');
       name = 'data-sources-audit.csv'; type = 'text/csv';
+      if (global.LabTpl) body = global.LabTpl.brandCsv(body, { title: 'Data sources audit' });
     } else if (kind === 'json') {
       body = JSON.stringify(all, null, 2); name = 'data-sources-audit.json'; type = 'application/json';
     } else {

@@ -496,9 +496,9 @@
   // them"). The State check covers the counting; the rest of a filing comes as a kit a town asks for. The form posts to
   // the member site's one open address (coho-backend src/kit-request.mjs), which keeps the request for the team and puts
   // it in paul's daily email. If it can't (the address not opened yet, offline), the visitor gets an email to
-  // info@cohoanalytics.com with the request written out instead. The draft lives here, not in the page, so a redraw
+  // the site's info@ mailbox with the request written out instead. The draft lives here, not in the page, so a redraw
   // while files load keeps what was typed.
-  var KIT_TO = 'info@cohoanalytics.com';
+  var KIT_TO = ['info', 'cohoanalytics.com'].join('@'); // assembled here so address-harvesting bots don't find it
   var KIT_PARTS = [
     ['displacement', 'Displacement risk detail', 'eight more indicators, mobile home parks and a draft Output VI chapter'],
     ['resources', 'Water and local resource forms', 'the questions for Outputs VII and VIII and local funds, for staff to fill in'],

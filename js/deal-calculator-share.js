@@ -821,8 +821,15 @@
     var btn = document.getElementById('dc-share-pdf');
     var snapshot;
     try {
-      snapshot = buildSnapshot();
       if (btn) btn.disabled = true;
+      // The PDF libraries load on the first press (js/components/lazy-libs.js); if they cannot, print below.
+      // The deal is read after the wait, so the report and DealReportPdf's own read of the result are one deal
+      // even if an input changes while the libraries load (Codex P2, #3219).
+      if (window.CohoLazy && (!window.jspdf || !window.html2canvas)) {
+        _showShareToast('Getting the PDF ready…', 'info');
+        try { await window.CohoLazy.load('pdf'); } catch (_) { /* the check below falls back to print */ }
+      }
+      snapshot = buildSnapshot();
       if (!window.jspdf || (!window.DealReportPdf && !window.html2canvas)) {
         _showShareToast('PDF libs not loaded — using print dialog', 'warn');
         printReport(snapshot.reportMeta);

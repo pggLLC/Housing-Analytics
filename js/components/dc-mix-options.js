@@ -323,6 +323,17 @@
     if (st) st.textContent = '"' + x.name + '" is now the deal above. Every figure on the page uses it.';
   }
   function pdf() {
+    // jsPDF loads on the first PDF press (js/components/lazy-libs.js).
+    // It needs jsPDF only, so a page-picture library that fails to load does not stop it (Codex P2, #3219).
+    if (global.CohoLazy && !global.jspdf) {
+      var after = function () {
+        if (global.jspdf) return pdf();
+        var st = document.querySelector('#dc-mix-options [data-mix-status]');
+        if (st) st.textContent = 'The PDF could not be made: its library did not load. Check your connection and try again.';
+      };
+      global.CohoLazy.load('pdf').then(after, after);
+      return;
+    }
     if (!last || last.unavailable || !global.jspdf || !global.DealReportPdf || !global.DealReportPdf.buildMixComparison) return;
     // The link opens the deal as it stood when the mixes were worked out, so it reproduces every figure in the PDF.
     var doc = global.DealReportPdf.buildMixComparison(global.jspdf.jsPDF, { comparison: last, link: last.link || null, place: last.need.label });

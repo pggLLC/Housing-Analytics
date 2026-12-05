@@ -457,7 +457,11 @@
       });
       ctx.fillStyle = tok['--muted']; ctx.font = '15px system-ui, sans-serif';
       (node.getAttribute('data-source') || '').split('|').forEach(function (l) { ctx.fillText(l, pad, y + 16); y += 22; });
-      return new Promise(function (res) { c.toBlob(function (b) { save(name, b); res(); }, 'image/png'); });
+      // The COHO logo strip along the bottom, as on the public site's chart images; the plain image if the helper cannot load.
+      return (global.LabTpl ? global.LabTpl.loadBrand() : Promise.resolve(null)).then(function (B) {
+        var out = B && B.canvasStrip ? B.canvasStrip(c, { source: 'cohoanalytics.com  \u00B7  Downloaded ' + (B.longDate ? B.longDate() : new Date().toISOString().slice(0, 10)) }) : c;
+        return new Promise(function (res) { out.toBlob(function (b) { save(name, b); res(); }, 'image/png'); });
+      });
     });
   }
 
@@ -567,7 +571,7 @@
     if (b.dataset.wbKind) { kindPick = b.dataset.wbKind; Shell.render(); return; }
     var s = UI.load(FILES), doc = s.data && s.data.access, st = document.querySelector('.wb-export-status');
     if (!doc) return;
-    if (b.dataset.wbExport === 'csv') { save('colorado-walking-biking-by-place.csv', new Blob([csv(doc)], { type: 'text/csv;charset=utf-8' })); if (st) st.textContent = 'CSV saved, with a Sources block at the end.'; }
+    if (b.dataset.wbExport === 'csv') { save('colorado-walking-biking-by-place.csv', new Blob([global.LabTpl ? global.LabTpl.brandCsv(csv(doc)) : csv(doc)], { type: 'text/csv;charset=utf-8' })); if (st) st.textContent = 'CSV saved, with a Sources block at the end.'; }
     if (b.dataset.wbExport === 'pdf') { global.print(); }
     if (b.dataset.wbExport === 'png') {
       var card = document.getElementById('wb-card');

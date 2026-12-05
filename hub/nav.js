@@ -34,7 +34,7 @@
         { label: 'What towns can do', lab: '#/places/attract-housing', desc: 'Local tools to get homes built, most useful first.', also: [
           { label: 'Local incentives', lab: '#/places/incentives', desc: 'Which housing tools each county and town has adopted.' }] },
         { label: 'Starting a housing authority', lab: '#/guide/housing-authority', desc: 'How a Colorado town or county creates one.' },
-        { label: 'Homes at risk', lab: '#/opportunity/preservation', desc: 'Affordable homes that could be lost, and when.', also: [
+        { label: 'Homes at risk', lab: '#/opportunity/preservation', desc: 'Affordable homes whose restrictions end, and when.', also: [
           { draft: true, label: 'Preservation in Colorado', lab: '#/guide/preservation', desc: 'Right to buy, park sales and money to keep homes affordable.' }] }] },
       { title: 'Across Colorado', about: 'How places compare, and the state picture.', items: [
         { members: true, label: 'Compare places', lab: '#/places/ranking', desc: 'Places ranked on need, or two to six side by side.', also: [
@@ -89,7 +89,7 @@
         { label: 'Laws and who decides', lab: '#/legislation', desc: 'Federal and Colorado housing laws, and who holds housing posts.', also: [
           { label: 'AHCIA status', lab: '#/guide/ahcia', desc: 'Where the federal credit expansion stands.' },
           { label: 'Federal rule changes', lab: '#/guide/federal-rules', desc: 'Federal fixes that would help affordable housing, ranked.' },
-          { label: 'Fair housing', lab: '#/guide/fair-housing', desc: 'What the federal rollback did, and what survives.' },
+          { label: 'Fair housing', lab: '#/guide/fair-housing', desc: 'What changed in federal fair housing rules, and what stays.' },
           { label: 'Who holds housing posts', lab: '#/housing-posts', desc: 'State housing appointments at DOLA, CHFA, OEDIT and the State Housing Board.' }] },
         { label: 'Elections', lab: '#/elections', desc: 'Ballot measures and results that shape housing policy.' }] },
       { title: 'Research and data', about: 'Briefs and papers, methods, and every data file.', items: [
@@ -653,4 +653,38 @@
     e.preventDefault();
     location.href = location.origin + '/member-sign-in.html#to=' + encodeURIComponent(u.href);
   });
+}());
+
+// The site's email address is not written into any page, so address-harvesting bots that read page source don't find it
+// (paul, 5 Dec 2026: "code the phone number and email to be protected"). A link carries it encoded instead: data-h is
+// the mailto: address and data-l the link's words, each reversed and then base64. This turns each such link back into an
+// ordinary mailto: link for people, on the page as it loads and on views drawn later (guides, routes). Without
+// JavaScript the link reads "Email us" and opens the questions and feedback form.
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+  function unhide(s) {
+    try { return new TextDecoder().decode(Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); })).split('').reverse().join(''); } catch (e) { return ''; }
+  }
+  function run(root) {
+    var links = (root || document).querySelectorAll ? (root || document).querySelectorAll('a[data-h]') : [];
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i], h = unhide(a.getAttribute('data-h'));
+      if (h.indexOf('mailto:') !== 0) continue;
+      a.setAttribute('href', h);
+      var l = unhide(a.getAttribute('data-l') || '');
+      if (l) a.textContent = l;
+      a.removeAttribute('data-h'); a.removeAttribute('data-l');
+    }
+  }
+  run(document);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { run(document); });
+  if (typeof MutationObserver === 'function' && document.body) {
+    var queued = false;
+    new MutationObserver(function () {
+      if (queued) return;
+      queued = true;
+      (window.requestAnimationFrame || setTimeout)(function () { queued = false; run(document); });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
 }());

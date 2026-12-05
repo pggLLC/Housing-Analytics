@@ -631,10 +631,12 @@
       (o.pdf ? '<span class="page-pdf-status" role="status" aria-live="polite"></span>' : '') + '</div>';
   }
   var PDF_SCRIPTS = ['js/components/coho-brand.js', 'js/components/page-pdf.js'];
-  function loadPdfTools() {
-    if (global.CohoPagePdf) return Promise.resolve(global.CohoPagePdf);
-    return PDF_SCRIPTS.reduce(function (p, f) {
+  // Vendored scripts loaded on first use, in order; a script whose global is already there is skipped.
+  var LOADED = { 'js/components/coho-brand.js': 'CohoBrand', 'js/components/page-pdf.js': 'CohoPagePdf' };
+  function loadScripts(files) {
+    return files.reduce(function (p, f) {
       return p.then(function () {
+        if (LOADED[f] && global[LOADED[f]]) return;
         return new Promise(function (resolve, reject) {
           var el = global.document.createElement('script');
           el.src = (global.LAB_VENDOR || '') + f; el.onload = resolve;
@@ -642,8 +644,58 @@
           global.document.head.appendChild(el);
         });
       });
-    }, Promise.resolve()).then(function () { if (!global.CohoPagePdf) throw new Error('PDF tools missing'); return global.CohoPagePdf; });
+    }, Promise.resolve());
   }
+  function loadPdfTools() {
+    if (global.CohoPagePdf) return Promise.resolve(global.CohoPagePdf);
+    return loadScripts(PDF_SCRIPTS).then(function () { if (!global.CohoPagePdf) throw new Error('PDF tools missing'); return global.CohoPagePdf; });
+  }
+  // The brand helper alone (logo strip on images). Resolves with null when it cannot load, so a download still happens.
+  function loadBrand() {
+    var B;
+    return loadScripts(PDF_SCRIPTS.slice(0, 1)).then(function () {
+      B = global.CohoBrand;
+      return B && B.ready ? B.ready() : null;
+    }).then(function (im) {
+      // CohoBrand decodes its logo after ready() resolves; decode the same image here, queued behind its own, so the strip has it.
+      if (!B) return null;
+      return new Promise(function (resolve) {
+        if (!im || !im.logo || !global.Image) { resolve(B); return; }
+        var img = new global.Image(), done = function () { setTimeout(function () { resolve(B); }, 0); };
+        img.onload = done; img.onerror = done; img.src = im.logo;
+      });
+    }, function () { return null; });
+  }
+  // Every CSV a visitor downloads ends with the same two COHO lines the public site's files carry (CohoBrand.csvTail).
+  //   Synchronous, so it needs no script: it uses CohoBrand when loaded and the same words when not. Adds them once.
+  var CSV_MARK = 'Source: COHO Analytics (cohoanalytics.com)';
+  function pageTitle() {
+    var h = global.document && global.document.querySelector('main h1');
+    return h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
+  }
+  function isoToday() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function brandCsv(text, o) {
+    o = o || {};
+    var t = String(text == null ? '' : text);
+    if (t.indexOf(CSV_MARK) !== -1) return t;
+    var title = o.title != null ? o.title : pageTitle();
+    if (global.CohoBrand && global.CohoBrand.csvAppend) return global.CohoBrand.csvAppend(t, { title: title, original: o.original });
+    var eol = /\r\n/.test(t) ? '\r\n' : '\n';
+    if (t && !/\n$/.test(t)) t += eol;
+    var cell = function (v) { return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    return t + eol + cell(CSV_MARK + (title ? ', \u201C' + title + '\u201D' : '')) + eol +
+      cell('Downloaded ' + isoToday() + '.' + (o.original ? ' Original data: ' + o.original + '.' : '')) + eol;
+  }
+  // CSV links built as data: URLs (charts, place lists, comparisons, awards) gain the lines as they are tapped.
+  if (global.document) global.document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest && ev.target.closest('a[download][href^="data:text/csv"]');
+    if (!a) return;
+    var href = a.getAttribute('href'), i = href.indexOf(',');
+    try { a.setAttribute('href', href.slice(0, i + 1) + encodeURIComponent(brandCsv(decodeURIComponent(href.slice(i + 1))))); } catch (e) { /* keep the plain file */ }
+  }, true);
   function downloadPdf(b) {
     var status = b.parentElement && b.parentElement.querySelector('.page-pdf-status');
     var say = function (t) { if (status) status.textContent = t; };
@@ -754,5 +806,5 @@
     }).join('') + '</ul>';
   }
 
-  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices };
+  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, loadBrand: loadBrand, brandCsv: brandCsv, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices };
 })(window);
