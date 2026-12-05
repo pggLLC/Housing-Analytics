@@ -5,7 +5,7 @@
 // and the site's service files). The EPA National Walkability Index and the Census commute shares are shown
 // beside it as published. Nothing on the page makes a figure of its own; the bands come from the file.
 //
-// Address: ?g=<place or county GEOID> | ?pt=<lng>,<lat>&label=<address>. Exports: CSV of every place,
+// Address: ?g=<place or county GEOID> | ?pt=<lng>,<lat>&label=<address>&ps=<census|osm> (how the point was found). Exports: CSV of every place,
 // a PNG of the place card, and a print view (save as PDF from the browser's print dialog).
 (function (global) {
   'use strict';
@@ -495,7 +495,7 @@
     var s = UI.load(FILES);
     if (s.error) return head() + '<p class="callout">' + esc(s.error) + '</p>';
     if (!s.data) return head() + '<p role="status" class="note">Loading the walking and biking file…</p>';
-    var doc = s.data.access, q = params(), pt = null, r = null, label = q.get('label');
+    var doc = s.data.access, q = params(), pt = null, r = null, label = q.get('label'), G = global.CohoGeocode;
     if (q.get('pt')) {
       pt = q.get('pt').split(',').map(Number);
       if (!(pt.length === 2 && isFinite(pt[0]) && isFinite(pt[1]))) pt = null;
@@ -504,7 +504,7 @@
     if (pt && M.data) {
       var hitBg = M.data.bg.features.filter(function (f) { return inGeom(pt, f.geometry); })[0];
       r = hitBg ? bgRecord(doc, hitBg.properties.geoid || hitBg.properties.GEOID10) : null;
-      if (r) r.name = label || 'This address';
+      if (r) r.name = (G && G.bare ? G.bare(label) : label) || 'This address';
     } else if (!pt) {
       r = record(doc, q.get('g'));
     }
@@ -524,7 +524,7 @@
     var figSrc = '<p class="metric-source">Source: COHO walking and biking access, from Census TIGER/Line 2025 streets, CPW COTREX trails and 2020 Census homes; built ' + esc(String(doc.meta.generated).slice(0, 10)) + '.</p>';
     out += '<section class="wb-place" id="wb-card" data-title="' + esc('Walking and biking: ' + (r.name || '')) + '" data-lines="' + esc(lines.join('|')) + '" data-source="' + esc(srcLine) + '">' +
       '<p class="print-only wb-print-title">Walking and biking \u00b7 COHO Analytics \u00b7 ' + esc(String(doc.meta.generated).slice(0, 10)) + '</p>' + '<h2>' + esc(r.kind === 'bg' ? 'Around ' + r.name : r.name) + (r.homes ? ' <span class="note">' + esc(num(r.homes)) + ' homes</span>' : '') + '</h2>' +
-      (r.kind === 'bg' ? '<p class="note">Readings for the 2010 block group this address sits in, the smallest area the file reports.</p>' : '') +
+      (r.kind === 'bg' ? '<p class="note">Readings for the 2010 block group this address sits in, the smallest area the file reports.' + (G && G.precisionTag ? G.precisionTag(G.precision(q.get('ps'), label), q.get('ps')) : '') + '</p>' : '') +
       cards(doc, r) +
       // A short dated source under each chart (format rule, 12 Nov); the full list stays at the foot of the card.
       ('<h3>What is within reach</h3>' + reachChart(r) + routeGap(r) + adds(r) + lanesAndSidewalks(r) + nearTransit(doc, r)).replace(/<\/figure>/g, '</figure>' + figSrc) +
@@ -561,7 +561,7 @@
     st.textContent = 'Looking up the address…';
     global.CohoGeocode.find(text).then(function (hit) {
       if (!hit) { st.textContent = 'No Colorado match from the US Census Geocoder or OpenStreetMap. Check the street name and town.'; return; }
-      location.hash = href({ pt: hit.lon.toFixed(5) + ',' + hit.lat.toFixed(5), label: hit.label });
+      location.hash = href({ pt: hit.lon.toFixed(5) + ',' + hit.lat.toFixed(5), label: hit.label, ps: hit.source || '' });
     }, function () { st.textContent = 'The address lookup did not answer. Try a town or county name, or try again.'; });
   });
   document.addEventListener('click', function (ev) {

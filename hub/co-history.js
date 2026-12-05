@@ -13,7 +13,7 @@
   var Shell = global.LabShell, T = global.LabTpl, UI = global.LabUI, Viz = global.LabViz;
   var esc = Shell.esc;
   var ROUTE = '#/places/then-and-now';
-  var FILES = { d: 'data/history/colorado-decades.json' };
+  var FILES = { d: 'data/history/colorado-decades.json', r: 'data/history/nhgis-co-regions.json', h: 'data/history/hud-subsidized-co.json' };
   var C = Viz.COLORS;
   var COH = 'https://www2.census.gov/programs-surveys/decennial/tables/time-series/';
 
@@ -128,7 +128,7 @@
         lines: [{ label: 'In buildings of 5+ units', color: C.blue, s: apt }, { label: 'Held for seasonal use', color: C.households, s: sea }, { label: 'Mobile homes (from 1980)', color: C.purple, dash: true, s: mob }], fmt: pct }) +
       chart({ title: 'Homes permitted each year, ' + first(pm).year + ' to ' + last(pm).year, answer: 'The most in one year was ' + num(peak.value) + ' in ' + peak.year + '; ' + num(last(pm).value) + ' in ' + last(pm).year + '.',
         lines: [{ label: 'Homes permitted (all types)', color: C.pine, s: pm }] }) +
-      '<p class="note">Vacation homes are a small share statewide but much larger in mountain counties. County lines need the census county tables, which are next.</p>' +
+      '<p class="note">Vacation homes are a small share statewide but much larger in the mountains: see <a href="#th-regions">Across Colorado</a> below.</p>' +
       stateStudy(ch);
   }
 
@@ -165,6 +165,66 @@
       src(link('Census Bureau historical census of housing tables', COH) + '; ' + link('Census Bureau historical income tables', 'https://www.census.gov/data/tables/time-series/dec/historical-income-states.html') + '. Read ' + esc(ssRead) + '.');
   }
 
+  // Across Colorado: the six regions side by side, so the Front Range does not drown out the rest. Counts are COHO's
+  // sums of NHGIS county tables (HA data/history/nhgis-co-regions.json, never county rows: NHGIS terms) and HUD's
+  // county files (HA data/history/hud-subsidized-co.json). Every chart is a share or a ratio, so a small region's
+  // bar is as long as its story, not its population.
+  var NHGIS = 'https://www.nhgis.org';
+  function nhgisSrc(r) { return link('IPUMS NHGIS, University of Minnesota, www.nhgis.org', NHGIS) + ' (Census county tables, summed by COHO into six regions). Read ' + esc(day(r.meta.generated)) + '.'; }
+  function times(v) { return (Math.round(v * 10) / 10).toFixed(1) + ' times'; }
+  function regionSec(r, h) {
+    var S = r.series, regs = r.regions.filter(function (x) { return x !== 'Colorado'; }), all = regs.concat(['Colorado']);
+    var V = function (k, reg, y) { var v = S[k].values[reg]; return v ? v[y] : null; };
+    var share = function (k, reg, y) { var a = V(k, reg, y), b = V('housing_units', reg, y); return a == null || !b ? null : 100 * a / b; };
+    var by = function (f) { return regs.map(function (x) { return [x, f(x)]; }).filter(function (x) { return x[1] != null; }).sort(function (a, b) { return a[1] - b[1]; }); };
+    var name = function (x) { return x === 'Front Range' ? 'the Front Range' : x === 'Colorado' ? 'Colorado' : 'the ' + x; };
+    var cap = function (x) { return x.charAt(0).toUpperCase() + x.slice(1); };
+
+    var o40 = by(function (x) { return V('owner_share', x, '1940'); }), o20 = by(function (x) { return V('owner_share', x, '2020'); });
+    var own = Viz.pairedBars({ title: 'Owners: share of households that own their home, 1940 and 2020', label: 'Owner share by region, 1940 and 2020',
+      answer: 'In 1940 owners ranged from ' + pct(o40[0][1]) + ' (' + name(o40[0][0]) + ') to ' + pct(o40[o40.length - 1][1]) + ' (' + name(o40[o40.length - 1][0]) + '). By 2020 every region was above ' + Math.floor(o20[0][1]) + '%, highest in ' + name(o20[o20.length - 1][0]) + ' (' + pct(o20[o20.length - 1][1]) + '). Everyone else rents.',
+      rows: all.map(function (x) { return [x, V('owner_share', x, '1940'), V('owner_share', x, '2020')]; }), series: [['1940', C.muted], ['2020', C.pine]], source: nhgisSrc(r), noCsv: true });
+
+    var nb = by(function (x) { return share('no_bath_1940', x, '1940'); });
+    var bath = Viz.orderedBars({ title: 'Homes with no bathtub or shower, 1940', label: 'Homes with no bathtub or shower by region, 1940', noShare: true, fmt: pct, unit: 'of homes',
+      answer: cap(name(nb[nb.length - 1][0])) + ': ' + pct(nb[nb.length - 1][1]) + ' of homes. ' + cap(name(nb[0][0])) + ': ' + pct(nb[0][1]) + '. Colorado: ' + pct(share('no_bath_1940', 'Colorado', '1940')) + '.',
+      rows: all.map(function (x) { return [x, share('no_bath_1940', x, '1940')]; }), colorOf: function (row) { return row[0] === 'Colorado' ? C.ink : C.purple; }, source: nhgisSrc(r), noCsv: true });
+
+    var gr = by(function (x) { var a = V('housing_units', x, '1940'), b = V('housing_units', x, '2020'); return a && b != null ? b / a : null; });
+    var grow = Viz.orderedBars({ title: 'Homes in 2020 for every home in 1940', label: 'Growth in homes by region, 1940 to 2020', noShare: true, fmt: times,
+      answer: cap(name(gr[gr.length - 1][0])) + ' has ' + times(gr[gr.length - 1][1]) + ' as many homes as in 1940; ' + name(gr[0][0]) + ', ' + times(gr[0][1]) + '. Colorado went from ' + num(V('housing_units', 'Colorado', '1940')) + ' homes to ' + num(V('housing_units', 'Colorado', '2020')) + '.',
+      rows: all.map(function (x) { var a = V('housing_units', x, '1940'), b = V('housing_units', x, '2020'); return [x, a && b != null ? b / a : null]; }), colorOf: function (row) { return row[0] === 'Colorado' ? C.ink : C.homes; }, source: nhgisSrc(r), noCsv: true });
+
+    var s20 = by(function (x) { return share('seasonal', x, '2020'); });
+    var sea = Viz.pairedBars({ title: 'Homes held for seasonal or occasional use, 1980 and 2020', label: 'Seasonal homes by region, 1980 and 2020',
+      answer: cap(name(s20[s20.length - 1][0])) + ': ' + pct(s20[s20.length - 1][1]) + ' of homes in 2020, against ' + pct(share('seasonal', 'Colorado', '2020')) + ' statewide. These homes have no year-round household, renter or owner.',
+      rows: all.map(function (x) { return [x, share('seasonal', x, '1980'), share('seasonal', x, '2020')]; }), series: [['1980', C.muted], ['2020', C.households]], source: nhgisSrc(r), noCsv: true });
+
+    var out = '<p class="note">Colorado’s six regions side by side. Each chart is a share or a ratio, so a small region counts as much as a big one. The census county tables cover 1940 and 1970 on; the Census has no county housing tables for 1950 or 1960 in this source.</p>' +
+      own + '<p class="note">' + esc(S.owner_share.calc ? 'COHO worked the share from owner and renter counts: ' + S.owner_share.calc + '.' : '') + '</p>' + bath +
+      '<p class="note">Counts homes that reported no bathtub or shower, out of all homes. Some homes did not answer, so this is a floor.</p>' + grow + sea +
+      '<p class="note">1970 is left out: the 1970 county tables count seasonal homes under a different definition from the Census history table.</p>';
+
+    if (h && h.years) {
+      var ys = Object.keys(h.years).sort(), y0 = ys[0], y1 = ys[ys.length - 1], SUM = h.meta.summary_row;
+      var hv = function (y, reg) { var g = reg === 'Colorado' ? h.years[y].colorado : (h.years[y].regions || {})[reg]; return g && g[SUM] != null ? g[SUM] : null; };
+      var rows = all.map(function (x) {
+        var a = hv(y0, x), b = hv(y1, x), ch = a && b != null ? Math.round((b - a) / a * 1000) / 10 : null;
+        return '<tr' + (x === 'Colorado' ? ' class="total"' : '') + '><th scope="row">' + esc(x) + '</th><td>' + (a == null ? 'Not reported' : num(a)) + '</td><td>' + (b == null ? 'Not reported' : num(b)) + '</td><td>' + (ch == null ? '–' : (ch > 0 ? '+' : '') + ch.toFixed(1) + '%') + '</td></tr>';
+      }).join('');
+      var br = h.meta.series_break, chg = function (x) { var a = hv(y0, x), b = hv(y1, x); return a && b != null ? b - a : null; };
+      var up = regs.filter(function (x) { return chg(x) > 0; }), down = regs.filter(function (x) { return chg(x) < 0; });
+      var list = function (xs) { return xs.map(name).join(', ').replace(/, ([^,]*)$/, ' and $1'); };
+      out += '<h3>Renters: homes with HUD rental help, ' + y0 + ' and ' + y1 + '</h3>' +
+        '<p>' + (up.length ? cap(list(up)) + ' had more homes with HUD help in ' + y1 + ' than in ' + y0 + '. ' : '') + (down.length ? cap(list(down)) + ' had fewer.' : '') + '</p>' +
+        '<div class="table-wrap"><table class="data-table"><caption>Renter homes and vouchers under HUD programs, by region</caption><thead><tr><th scope="col">Region</th><th scope="col">' + y0 + '</th><th scope="col">' + y1 + '</th><th scope="col">Change</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<p class="note">Public housing, project-based homes and Housing Choice Vouchers, counted where the household lives. Tax credit homes are not HUD programs and are not in these counts. Colorado’s total includes a few homes HUD lists with no county.' +
+        (br ? ' HUD regrouped its programs between ' + esc(br.between[0]) + ' and ' + esc(br.between[1]) + ', so read the change as a rough guide.' : '') + '</p>' +
+        src(link('HUD, Picture of Subsidized Households (county files ' + y0 + '–' + y1 + ')', h.meta.source_url) + ', summed by COHO into six regions. Read ' + esc(day(h.meta.generated)) + '.');
+    }
+    return out + '<details class="th-cite"><summary>How to cite the census county tables</summary><p class="note">' + esc(r.meta.citation) + '</p><p class="note">' + esc(r.meta.license) + '</p></details>';
+  }
+
   var BUILDERS = { population: popSec, households: hhSec, tenure: tenureSec, economy: econSec, stock: stockSec, owner_market: ownerSec, renter_market: renterSec, quality: qualitySec, affordability: affordSec };
 
   function view() {
@@ -172,7 +232,7 @@
     var crumbs = T.trail('places', 'Colorado then and now');
     var title = 'Colorado then and now';
     if (!s.data) return T.head({ kind: 'brief', crumbs: crumbs, title: title }) + (s.error ? '<p class="callout">' + esc(s.error) + '</p>' : '<p role="status" class="note">Loading…</p>');
-    var d = s.data.d;
+    var d = s.data.d, reg = s.data.r && s.data.r.series ? regionSec(s.data.r, s.data.h) : '';
     ssRead = day(d.meta.read);
     var shown = d.chapters.filter(function (c) { return c.meets_rule && BUILDERS[c.id]; });
     var own = series(chapter(d, 'tenure'), 'ownership_census'), p2i = series(chapter(d, 'affordability'), 'price_to_income'),
@@ -187,10 +247,11 @@
         { value: pct(first(crowd).value), label: 'Homes with more than one person per room, ' + first(crowd).year + ' (' + pct(at(crowd, 1980)) + ' in 1980)', source: 'Census', href: COH }
       ]
     }) +
-      T.onThisPage([{ id: 'th-story', title: 'The short story' }].concat(shown.map(function (c) { return { id: 'th-' + c.id, title: c.hna_chapter.replace(/ \(.*\)$/, '') }; }), [{ id: 'th-next', title: 'Coming next' }]), true) +
+      T.onThisPage([{ id: 'th-story', title: 'The short story' }].concat(shown.map(function (c) { return { id: 'th-' + c.id, title: c.hna_chapter.replace(/ \(.*\)$/, '') }; }), reg ? [{ id: 'th-regions', title: 'Across Colorado' }] : [], [{ id: 'th-next', title: 'Coming next' }]), true) +
       sec('th-story', 'The short story', story(d) + '<p class="note">Each chapter below follows the state study’s order and asks its question of every decade we have data for. A chapter appears only if it has at least four dated points.</p>') +
       shown.map(function (c) { return sec('th-' + c.id, c.question, '<p class="th-chapter">State study chapter: ' + esc(c.hna_chapter) + '</p>' + BUILDERS[c.id](c)); }).join('') +
-      sec('th-next', 'Coming next', '<ul>' + (d.meta.not_yet || []).map(function (n) { return '<li><strong>' + esc(n.chapter) + '.</strong> ' + esc(n.why.replace(/\(IPUMS API key\)/, '(a free data account COHO is setting up)').replace(/block automated download/, 'cannot yet be downloaded automatically')) + '</li>'; }).join('') +
+      (reg ? sec('th-regions', 'How has each part of Colorado changed?', reg) : '') +
+      sec('th-next', 'Coming next', '<ul>' + (d.meta.not_yet || []).filter(function (n) { return !(reg && /^Regions/.test(n.chapter)); }).map(function (n) { return '<li><strong>' + esc(n.chapter) + '.</strong> ' + esc(n.why.replace(/\(IPUMS API key\)/, '(a free data account COHO is setting up)').replace(/block automated download/, 'cannot yet be downloaded automatically')) + '</li>'; }).join('') +
         '<li><strong>Laws on the timeline.</strong> Dated state housing laws, from the Division of Housing in 1970 to Proposition 123 in 2022, marked on these charts.</li></ul>') +
       T.next('Next', [{ href: '#/places/deep-dive?tab=history', label: 'Tax credit homes each year since 1987 →' }, { href: '#/research/brief/co-state-housing-study-2026', label: 'What Colorado’s first statewide housing study found', secondary: true }, { href: '#/places', label: 'Your town’s needs today', secondary: true }]);
   }

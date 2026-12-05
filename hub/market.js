@@ -244,7 +244,7 @@
     var county = siteCounty(params, s);
     var head = lead ? T.head({
       kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Pick a place', href: '#/market' }]), title: 'Rental market check: ' + siteTitle(site),
-      answer: esc(siteWhere(site, s, county)) + ' <a href="#/market">Change site</a>',
+      answer: esc(siteWhere(site, s, county)) + siteTag(params, site) + ' <a href="#/market">Change site</a>',
       meta: '<span class="scope-tag">Free screen, not a market study</span> <span data-mk-area-scope>' + esc(areaScope(null)) + '</span> Town and county figures follow for comparison.',
       aside: siteFacts(site, units, tier, cap, county, popOf(params) === 'older') +
         '<div class="actions mk-lead-actions"><a class="button-link" href="' + esc(maHref) + '" rel="noopener">Full Market Analysis for this site ↗</a>' +
@@ -549,6 +549,14 @@
       return /^(n|s|e|w|ne|nw|se|sw|co|us|sh|cr)$/.test(w) ? w.toUpperCase() : a.toUpperCase() + b;
     });
   }
+  // How exact the site's point is (an address, the street only, a map click, the device), beside the site line.
+  function siteTag(params, site) {
+    var G = global.CohoGeocode;
+    if (!site || !G || !G.precisionTag) return '';
+    var ss = params.get('ss');
+    return G.precisionTag(G.precision(ss, site.label), ss);
+  }
+  function bareLabel(t) { return global.CohoGeocode && global.CohoGeocode.bare ? global.CohoGeocode.bare(t) : t; }
   function siteTitle(site) {
     var first = tidy(String(site.label || '').split(',')[0].trim());
     return first && !/^-?\d+(\.\d+)?$/.test(first) ? first : 'a site at ' + site.lat.toFixed(5) + ', ' + site.lon.toFixed(5);
@@ -627,7 +635,7 @@
       (global.LabPickSite ? '<div class="actions mk-pick"><button type="button" class="button-link secondary" data-mk-pick="locate">Use my location</button>' +
         '<button type="button" class="button-link secondary" data-mk-pick="map">Pick on the map</button></div>' : '') +
       '<p class="note" id="mk-site-help">' + (start ? '' : 'Optional. ') + 'Addresses go to the free <a href="https://geocoding.geo.census.gov/geocoder/" rel="noopener">US Census Geocoder</a> when you press Find, and to <a href="https://nominatim.openstreetmap.org/" rel="noopener">OpenStreetMap</a> if Census has no match.' + (start ? ' The town and county are worked out in your browser.' : '') + '</p>' +
-      '<p class="mk-site-status note" aria-live="polite">' + (site ? 'Site: ' + esc(site.label) + ' (' + site.lat.toFixed(5) + ', ' + site.lon.toFixed(5) + ').' : '') + '</p></form>';
+      '<p class="mk-site-status note" aria-live="polite">' + (site ? 'Site: ' + esc(bareLabel(site.label)) + ' (' + site.lat.toFixed(5) + ', ' + site.lon.toFixed(5) + ').' + siteTag(mp(), site) : '') + '</p></form>';
   }
   function useSection(params, s, g) {
     var site = siteOf(params), r = radiusOf(params, site), county = siteCounty(params, s);

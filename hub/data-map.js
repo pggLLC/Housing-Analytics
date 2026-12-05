@@ -53,7 +53,7 @@
     // any sense?"). The category is the site's own cut of CDC's overall index, ranked against every US tract:
     // 75th percentile and up is high, 50th to 75th moderate. The overall index adds environmental burden to social
     // and health vulnerability, so the label names the index, not "environmental burden" alone.
-    { id: 'eji', group: 'Environment', label: 'Tracts high or moderate on CDC’s environmental justice index', unit: 'tracts', file: 'data/market/tract_boundaries_co.geojson', join: 'data/market/environmental_constraints_co.geojson', kind: 'area', shape: 'fill', color: 'var(--layer-eji)', src: 'CDC Environmental Justice Index 2022',
+    { id: 'eji', group: 'Environment', label: 'Tracts high or moderate on CDC’s environmental justice index', unit: 'tracts', file: 'data/market/tract_boundaries_co.geojson', join: 'data/market/environmental_constraints_co.geojson', kind: 'area', shape: 'fill', color: 'var(--layer-eji)', src: 'CDC Environmental Justice Index 2024 (2020 tracts)',
       keep: function (j) { var set = {}; ((j && j.features) || []).forEach(function (f) { var p = f.properties || {}; if (p.risk_category === 'high' || p.risk_category === 'moderate') set[p.geoid] = p; }); return set; },
       mix: function (p, r) { p.eji = r; },
       level: function (p) { return p.eji && p.eji.risk_category; },
@@ -389,10 +389,12 @@
     var seen = {};
     return raw.split(',').filter(function (id) { if (!BY_ID[id] || seen[id]) return false; seen[id] = 1; return true; }).slice(-MAX_ON);
   }
-  function href(ids, at, label) {
+  function href(ids, at, label, src) {
     var q = 'layers=' + ids.join(',');
     if (at) q += '&at=' + encodeURIComponent(at);
     if (at && label) q += '&label=' + encodeURIComponent(label);
+    // How an address was found (census or osm), for the tag that says how exact the spot is.
+    if (at && label && src) q += '&src=' + encodeURIComponent(src);
     return '#/data/map?' + q;
   }
   function toggled(ids, id) {
@@ -490,11 +492,15 @@
   }
   function herePanel(t, ids, counties) {
     if (!t) return '<aside class="dm-here" aria-live="polite"><h2>What’s here</h2><p class="note">Tap the map, or find an address, town or county, to see what is true at that spot.</p></aside>';
-    var title = t.kind === 'point' ? (t.label || 'This spot') : t.label;
-    var sub = t.kind === 'county' ? 'County' : t.kind === 'place' ? 'Town center (' + t.sub + ')' : (t.label ? 'Address' : 'Tapped spot');
+    var G = global.CohoGeocode, src = new URLSearchParams((location.hash.split('?')[1]) || '').get('src');
+    var title = t.kind === 'point' ? ((G && G.bare ? G.bare(t.label) : t.label) || 'This spot') : t.label;
+    // How exact the spot is: an address (or its street only), a tap, or a town's centre. A county answers for the whole county.
+    var kind = t.kind === 'place' ? 'centre' : t.kind !== 'point' ? null : t.label ? (G && G.precision ? G.precision(src, t.label) : null) : 'click';
+    var tag = kind && G && G.precisionTag ? G.precisionTag(kind, src) : '';
+    var sub = t.kind === 'county' ? 'County' : t.kind === 'place' ? (tag ? t.sub : 'Town center (' + t.sub + ')') : (t.label ? 'Address' : 'Tapped spot');
     var rows = hereRows(t, ids, counties);
     return '<aside class="dm-here" aria-live="polite"><h2>What’s here</h2>' +
-      '<p class="dm-here-place"><strong>' + esc(title) + '</strong> <span class="note">' + esc(sub) + '</span></p>' +
+      '<p class="dm-here-place"><strong>' + esc(title) + '</strong> <span class="note">' + esc(sub) + '</span>' + tag + '</p>' +
       '<dl>' + rows.map(function (r) {
         var name = r.head || r.L.label;
         return '<div class="dm-row' + (r.yes ? ' is-yes' : '') + '"><dt>' + (r.L ? swatch(r.L) : '') + esc(name) + '</dt><dd>' + esc(r.text) + '</dd></div>';
@@ -658,7 +664,7 @@
     return out.slice(0, 6);
   }
   function currentIds() { return onIds(new URLSearchParams((location.hash.split('?')[1]) || '')); }
-  function go(at, label) { location.hash = href(currentIds(), at, label); }
+  function go(at, label, src) { location.hash = href(currentIds(), at, label, src); }
   function status(form, text) { var s = form.querySelector('.dm-status'); if (s) s.textContent = text; }
 
   // Addresses: the US Census Geocoder first, OpenStreetMap when Census has no match (site/geocode.js).
@@ -667,7 +673,7 @@
     global.CohoGeocode.find(q).then(function (hit) {
       if (!hit) { status(form, 'No Colorado match from the US Census Geocoder or OpenStreetMap. Check the street name and town, or tap the map.'); return; }
       if (!inColorado([hit.lon, hit.lat])) { status(form, 'That address is outside Colorado.'); return; }
-      go('pt:' + hit.lon.toFixed(5) + ',' + hit.lat.toFixed(5), hit.label);
+      go('pt:' + hit.lon.toFixed(5) + ',' + hit.lat.toFixed(5), hit.label, hit.source);
       status(form, global.CohoGeocode.note(hit));
     }, function () {
       status(form, 'The address lookup did not answer. Try a town or county name, or try again.');
