@@ -19,7 +19,7 @@
   <script src="js/components/workflow-progress.js" defer></script>
   <script src="js/components/lihtc-tips.js" defer></script>
   <script src="js/components/data-vintage-badge.js" defer></script>
-  <script src="js/components/analytics.js" data-step="4" data-step-label="market_analysis"></script>
+  <script src="js/components/analytics.js" data-step="3" data-step-label="market_analysis"></script>
   <script defer src="js/components/page-context.js"></script>
   <script src="js/path-resolver.js"></script>
   <script src="js/fetch-helper.js"></script>
@@ -83,41 +83,31 @@
     <!-- Injected by navigation.js -->
   </header>
 
-  <!-- Workflow progress bar (Step 4 of 7) — outside <main class="js-glossary-auto"> so it sticks independently -->
+  <!-- Workflow progress bar (Step 3 of 5) — outside <main class="js-glossary-auto"> so it sticks independently -->
   <div class="wf-progress-wrap" id="maWorkflowProgress">
     <div class="wf-progress-steps" role="navigation" aria-label="Workflow steps">
       <a class="wf-step" href="select-jurisdiction.html" data-step="1">
         <span class="wf-step__num">1</span>
-        <span class="wf-step__label">Jurisdiction</span>
+        <span class="wf-step__label">Pick a place</span>
       </a>
       <div class="wf-step-connector"></div>
-      <a class="wf-step" href="lihtc-opportunity-finder.html" data-step="2">
+      <a class="wf-step" href="hna-what-housing-exists.html" data-step="2">
         <span class="wf-step__num">2</span>
-        <span class="wf-step__label">Opportunity Finder</span>
+        <span class="wf-step__label">Your town’s housing needs</span>
       </a>
       <div class="wf-step-connector"></div>
-      <a class="wf-step" href="hna-what-housing-exists.html" data-step="3">
+      <div class="wf-step wf-step--active" data-step="3" aria-current="step">
         <span class="wf-step__num">3</span>
-        <span class="wf-step__label">Needs Assessment</span>
-      </a>
-      <div class="wf-step-connector"></div>
-      <div class="wf-step wf-step--active" data-step="4" aria-current="step">
-        <span class="wf-step__num">4</span>
-        <span class="wf-step__label">Market Analysis</span>
+        <span class="wf-step__label">Market study</span>
       </div>
       <div class="wf-step-connector"></div>
-      <a class="wf-step" href="hna-scenario-builder.html" data-step="5">
-        <span class="wf-step__num">5</span>
-        <span class="wf-step__label">Scenarios</span>
-      </a>
-      <div class="wf-step-connector"></div>
-      <a class="wf-step" href="deal-calculator.html" data-step="6">
-        <span class="wf-step__num">6</span>
+      <a class="wf-step" href="deal-calculator.html" data-step="4">
+        <span class="wf-step__num">4</span>
         <span class="wf-step__label">Deal Calculator</span>
       </a>
       <div class="wf-step-connector"></div>
-      <a class="wf-step" href="recommendation.html" data-step="7">
-        <span class="wf-step__num">7</span>
+      <a class="wf-step" href="recommendation.html" data-step="5">
+        <span class="wf-step__num">5</span>
         <span class="wf-step__label">Recommendation</span>
       </a>
     </div>
@@ -1470,13 +1460,14 @@
     <section class="hna-continue-panel" id="maContinuePanel">
       <div class="hna-continue-panel__inner">
         <div class="hna-continue-panel__text">
-          <strong>Step 4 complete?</strong>
-          <span>Save your PMA score and site analysis to this project, then continue to Scenario Builder.</span>
+          <strong>Step 3 complete?</strong>
+          <span>Save your PMA score and site analysis to this project, then continue to the Deal Calculator.</span>
         </div>
         <div class="hna-continue-panel__actions">
           <button class="btn hna-save-btn" id="maSaveProjectBtn" type="button" disabled title="Score a site above to enable saving">Save PMA to Project</button>
-          <a class="btn btn-primary hna-continue-btn" href="hna-scenario-builder.html">
-            Continue to Scenarios →
+          <!-- Step 3's next step is step 4 since the five steps (4 Dec 2026); Scenarios is part of step 2. -->
+          <a class="btn btn-primary hna-continue-btn" href="deal-calculator.html">
+            Continue to Deal Calculator →
           </a>
         </div>
       </div>
@@ -2109,7 +2100,7 @@
     if (narrative) new MutationObserver(updateMaJurisdictionBanner).observe(narrative,
       { childList: true, characterData: true, subtree: true });
     // Fix #2: update progress bar step completion from WorkflowState
-    if (window.WorkflowProgress) WorkflowProgress.refreshSteps('maWorkflowProgress', 4);
+    if (window.WorkflowProgress) WorkflowProgress.refreshSteps('maWorkflowProgress', 3);
     // LIHTC contextual tips for this step
     if (window.LihtcTips) {
       LihtcTips.render('lihtcTipsMount-ma',

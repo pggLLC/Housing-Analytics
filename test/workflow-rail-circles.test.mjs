@@ -1,4 +1,4 @@
-// The seven-step rail: every circle on one row, the connecting line through their middles.
+// The rail (five steps since 4 Dec 2026; seven before): every circle on one row, the connecting line through their middles.
 //
 // paul, 23 Nov 2026: "the 7 step menu has circles that jump around". The strip centred each step column against
 // the tallest label, so a step whose label ran to two lines (Needs Assessment) or three (Opportunity Finder's
@@ -16,6 +16,9 @@ const ORIGIN = 'http://example.org';
 // The Deal Calculator draws the new pages' bar since 25 Nov 2026 (hub/step-bar.js), so it is no longer on this list.
 const PAGES = ['lihtc-opportunity-finder.html', 'market-analysis.html?classic=1'];
 const WIDTHS = [390, 700, 1366];
+// The count comes from the rail itself (js/components/workflow-progress.js STEPS), never retyped.
+const STEPS = [...fs.readFileSync(path.join(ROOT, 'js/components/workflow-progress.js'), 'utf8').matchAll(/\{\s*num:\s*\d+,\s*key:\s*'\w+'/g)].length;
+assert.ok(STEPS >= 3, `read the rail's steps (${STEPS})`);
 const mime = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.json': 'application/json', '.geojson': 'application/json' };
 let checks = 0;
 const ok = (c, m) => { assert.ok(c, m); checks++; };
@@ -49,11 +52,11 @@ try {
         return { circles: nums.map(mid), lines: lines.map(mid) };
       });
       const where = `${page} at ${width}px`;
-      ok(m.circles.length === 7, `${where}: ${m.circles.length} circles, not 7`);
+      ok(m.circles.length === STEPS, `${where}: ${m.circles.length} circles, not ${STEPS}`);
       const spread = Math.max(...m.circles) - Math.min(...m.circles);
       ok(spread <= 1, `${where}: the circles sit at different heights (${spread.toFixed(1)}px apart: ${m.circles.map((c) => Math.round(c)).join(', ')})`);
       const off = m.lines.filter((l) => Math.abs(l - m.circles[0]) > 2);
-      ok(m.lines.length === 6 && off.length === 0, `${where}: the connecting lines do not run through the circles' middles (${m.lines.map((l) => Math.round(l)).join(', ')} against ${Math.round(m.circles[0])})`);
+      ok(m.lines.length === STEPS - 1 && off.length === 0, `${where}: the connecting lines do not run through the circles' middles (${m.lines.map((l) => Math.round(l)).join(', ')} against ${Math.round(m.circles[0])})`);
     }
     await ctx.close();
   }

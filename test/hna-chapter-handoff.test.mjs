@@ -148,11 +148,17 @@ test('it stays quiet', () => {
 });
 
 test('the step label matches the rail', () => {
-  // The rail numbers the assessment 3 of 6; the closing panel asked whether
-  // step 2 was complete.
+  // The rail numbered the assessment 3 of 6 while the closing panel asked
+  // whether step 2 was complete. Since the five steps (4 Dec 2026) the rail
+  // numbers it 2 of 5, and the panel asks about step 2; the number is read
+  // from the rail rather than pinned.
   const canonical = fs.readFileSync(path.join(ROOT, 'housing-needs-assessment.html'), 'utf8');
-  assert.ok(/Step 3 complete\?/.test(canonical), 'the closing panel no longer matches the rail number');
-  assert.ok(!/Step 2 complete\?/.test(canonical), 'the old step number is back');
+  const wp = fs.readFileSync(path.join(ROOT, 'js/components/workflow-progress.js'), 'utf8');
+  const num = (/\{ num: (\d+), key: 'hsa'/.exec(wp) || [])[1];
+  assert.ok(num, 'the rail has no needs assessment step');
+  assert.ok(new RegExp('Step ' + num + ' complete\\?').test(canonical), 'the closing panel no longer matches the rail number');
+  const others = (canonical.match(/Step \d+ complete\?/g) || []).filter((m) => m !== 'Step ' + num + ' complete?');
+  assert.deepEqual(others, [], 'another step number is back');
 });
 
 // "Where it's heading" summarised three year-over-year cells that no script

@@ -16,7 +16,7 @@
     "select-jurisdiction.html": {
       "ready": {
         "selector": "#sjRouteMap li",
-        "min": 7
+        "min": 5
       }
     },
     "lihtc-opportunity-finder.html": {

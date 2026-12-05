@@ -131,9 +131,10 @@ test('every step the rail knows has a plain-language question on the map', () =>
     assert.ok(win.GuidedRouteMap.ANSWERS[step.key], `no question for step "${step.key}"`);
     checks += 1;
   }
-  assert.ok(win.GuidedRouteMap.OPTIONAL.opportunity, 'step 2 is no longer marked optional');
-  assert.ok(/Step 2[\s\S]{0,200}not required/.test(sjHtml),
-    'select-jurisdiction.html no longer says step 2 is not required, but the map still marks it optional');
+  // The Opportunity Finder is part of step 1 since the five steps (4 Dec 2026), and still optional.
+  assert.ok(win.GuidedRouteMap.OPTIONAL.opportunity, 'the Opportunity Finder is no longer marked optional');
+  assert.ok(/Opportunity Finder[\s\S]{0,200}not required/.test(sjHtml),
+    'select-jurisdiction.html no longer says the Opportunity Finder is not required, but the map still marks it optional');
 });
 
 test('the start page mounts the map and redraws it when the product changes', () => {

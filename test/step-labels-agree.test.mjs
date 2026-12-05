@@ -25,7 +25,7 @@ w.eval(read('js/components/guided-route-map.js'));
 const progressSrc = read('js/components/workflow-progress.js');
 const steps = [...progressSrc.matchAll(/\{\s*num:\s*(\d+),\s*key:\s*'(\w+)'[^}]*href:\s*'([^']+)'/g)]
   .map((m) => ({ num: Number(m[1]), key: m[2], href: m[3] }));
-assert(steps.length >= 7, `read the canonical steps (${steps.length})`);
+assert(steps.length >= 5, `read the canonical steps (${steps.length})`);
 
 // 1. footers. The HNA chapter pages are views generated from the canonical
 //    HNA page, so they resolve to the same rail step as it does.
@@ -35,10 +35,13 @@ const isHnaFamily = (f) => f === 'housing-needs-assessment.html' || hnaViews.inc
 // scripts/build-market-analysis-hub.mjs) is the same rail step as the page it is written from, whichever of the
 // two the rail sends visitors to.
 const WRITTEN_FROM = { 'deal-market-analysis.html': 'market-analysis.html' };
+// Since the five steps (4 Dec 2026) the Scenario Builder is part of step 2 (the needs step) and the Opportunity
+// Finder part of step 1, so each resolves to the step it is part of.
+const PART_OF = { 'hna-scenario-builder.html': 'hsa', 'lihtc-opportunity-finder.html': 'jurisdiction' };
 const railStepFor = (f) => steps.find((s) => s.href === f || s.href === WRITTEN_FROM[f] || WRITTEN_FROM[s.href] === f) ||
-  (isHnaFamily(f) ? steps.find((s) => isHnaFamily(s.href)) : undefined);
+  (isHnaFamily(f) ? steps.find((s) => isHnaFamily(s.href)) : undefined) || steps.find((s) => s.key === PART_OF[f]);
 const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
-// A page that draws the new pages' seven-step bar (hub/step-bar.js) instead of the old one: the bar is drawn by
+// A page that draws the new pages' step bar (hub/step-bar.js) instead of the old one: the bar is drawn by
 // script, and the step it marks is the one whose page is this file (deal-market-analysis.html, paul 15 Nov 2026).
 const newBar = (() => { const win = {}; vm.runInNewContext(read('hub/step-bar.js'), { window: win }); return win.LabStep.PATH; })();
 const newBarStep = (f) => newBar.findIndex((s) => s[3] === f) + 1;
@@ -84,9 +87,10 @@ for (const f of pages) {
 assert(footers >= 3, `the scan found step footers to check (${footers})`);
 
 // 2. the scenario question vs the scenario page's controls
-const scenarioStep = steps.find((s) => s.key === 'scenario');
+// The Scenario Builder is part of step 2 since the five steps (4 Dec 2026), not a step of its own; its question
+// stays in the route map for that page.
 const question = w.GuidedRouteMap.ANSWERS.scenario.toLowerCase();
-const page = new JSDOM(read(scenarioStep.href)).window.document;
+const page = new JSDOM(read('hna-scenario-builder.html')).window.document;
 const controls = [...page.querySelectorAll('.sb-slider-label span:first-child, input[type=range][aria-label]')]
   .map((e) => (e.getAttribute('aria-label') || e.textContent).toLowerCase()).join(' | ');
 assert(controls.length > 0, 'the scan found the Scenario Builder controls');

@@ -69,7 +69,7 @@
   <script src="js/components/workflow-progress.js" defer></script>
   <script src="js/components/lihtc-tips.js" defer></script>
   <script src="js/components/export-panel.js" defer></script>
-  <script src="js/components/analytics.js" data-step="6" data-step-label="deal_calculator"></script>
+  <script src="js/components/analytics.js" data-step="4" data-step-label="deal_calculator"></script>
   <script defer src="js/components/page-context.js"></script>
   <script src="js/fetch-helper.js"></script>
   <script src="js/data-freshness.js"></script>
@@ -197,7 +197,7 @@
   <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark</button>
 </header>
 
-  <!-- The seven-step bar, as on every other step: js/components/dc-step-bar.js draws it (hub/step-bar.js). -->
+  <!-- The step bar, as on every other step: js/components/dc-step-bar.js draws it (hub/step-bar.js). -->
   <div id="dcStepBar" class="ma-step-bar"></div>
 
   <main id="main-content">
@@ -1213,7 +1213,7 @@
       });
       wireSaveExport();
       // Fix #2: update progress bar step completion from WorkflowState
-      if (window.WorkflowProgress) WorkflowProgress.refreshSteps('dcWorkflowProgress', 6);
+      if (window.WorkflowProgress) WorkflowProgress.refreshSteps('dcWorkflowProgress', 4);
       // LIHTC contextual tips for this step
       if (window.LihtcTips) {
         LihtcTips.render('lihtcTipsMount-dc',
