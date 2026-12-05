@@ -16,10 +16,11 @@ with the citation. County-level figures wait for NHGIS permission.
 
 Usage: IPUMS_API_KEY=... python3 scripts/history/pull_nhgis_counties.py [--list-only]
 """
-import argparse, csv, io, json, os, re, sys, time, urllib.request, zipfile
+import argparse, csv, io, json, os, re, sys, time, urllib.parse, urllib.request, zipfile
 from datetime import datetime, timezone
 
-API = "https://api.ipums.org"
+IPUMS_HOST = "api.ipums.org"
+API = f"https://{IPUMS_HOST}"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data", "history", "nhgis-co-regions.json")
 PICKS = os.path.join(ROOT, "data", "history", "nhgis-co-counties-tables.json")
@@ -41,7 +42,7 @@ WANT = {
 
 def req(path, key, method="GET", body=None):
     data = json.dumps(body).encode() if body is not None else None
-    url = path if path.startswith("https://") else API + path
+    url = path if urllib.parse.urlsplit(path).scheme else API + path
     r = urllib.request.Request(url, data=data, method=method,
                                headers={"Authorization": key, "Content-Type": "application/json"})
     with urllib.request.urlopen(r, timeout=120) as resp:
