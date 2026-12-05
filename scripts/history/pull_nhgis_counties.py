@@ -102,7 +102,7 @@ def region_map():
 def regional_sums(rows, regions):
     """Sum county counts by region. A total with any county value missing is
     null, with the counties that lacked it, never a partial sum or a zero.
-    A county with no values at all in a period is absent then, not missing."""
+    Broomfield before 2001 (not yet formed) is absent, not missing."""
     co = [r for r in rows if is_colorado(r)]
     cols = [c for c in (co[0].keys() if co else []) if COUNT_COL.match(c)]
     sums, missing, absent, unmatched = {}, {}, {}, set()
@@ -115,9 +115,14 @@ def regional_sums(rows, regions):
         if reg is None:
             unmatched.add(name)
             reg = "Not matched to a region"
-        # A county blank in every column of a period did not exist then (e.g.
-        # Broomfield before 2001): it adds nothing and is listed as absent.
-        gone = {p for p, pcs in periods.items() if all(not (r.get(c) or "").strip() for c in pcs)}
+        # Only documented nonexistence counts as absent: Broomfield County
+        # (08014) was formed in 2001. Any other blank cell is missing (null).
+        gone = set()
+        if county_fips(r) == "014":
+            for p in periods:
+                yr = r.get("YEAR") if p == "all" else p
+                if yr and len(str(yr)) == 4 and int(str(yr)[:4]) < 2001:
+                    gone.add(p)
         for p in gone:
             absent.setdefault(p, []).append(name)
         for c in cols:
@@ -179,7 +184,8 @@ def catalog(key):
 
 def explicit(spec, key):
     """--tables 'A43,B37,1950_cHsgA:NT5' -> time series names and dataset tables.
-    Median tables are refused: medians cannot be summed into regions."""
+    Medians, averages, rates and other non-counts are refused: they cannot be
+    summed into regions."""
     ts, ds = [], {}
     for item in [x.strip() for x in spec.split(",") if x.strip()]:
         if ":" in item:
@@ -187,14 +193,22 @@ def explicit(spec, key):
             ds.setdefault(dset, []).append(tab)
         else:
             ts.append(item)
+    NON_ADDITIVE = re.compile(r"median|average|\bmean\b|per capita|\brates?\b|percent", re.I)
+    if ts:
+        known = {t["name"]: t.get("description") or "" for t in list_tables(key)}
+        for n in ts:
+            if n not in known:
+                sys.exit(f"{n} is not an NHGIS time series table")
+            if NON_ADDITIVE.search(known[n]):
+                sys.exit(f"{n} is not a count ({known[n]}); it cannot be summed into regions")
     for dset, tabs in ds.items():
         det = json.loads(req(f"/metadata/datasets/{dset}?collection=nhgis&version=2", key))
         descs = {t.get("name"): t.get("description") or "" for t in det.get("dataTables", [])}
         for t in tabs:
             if t not in descs:
                 sys.exit(f"{dset}:{t} is not an NHGIS table")
-            if re.search(r"median", descs[t], re.I):
-                sys.exit(f"{dset}:{t} is a median table ({descs[t]}); medians cannot be summed")
+            if NON_ADDITIVE.search(descs[t]):
+                sys.exit(f"{dset}:{t} is not a count ({descs[t]}); it cannot be summed into regions")
     return ts, ds
 
 
@@ -220,7 +234,8 @@ def main():
             body["timeSeriesTableLayout"] = "time_by_column_layout"
         if ds:
             body["datasets"] = {k: {"dataTables": v, "geogLevels": ["county"]} for k, v in ds.items()}
-        return run_extract(key, body, chosen)
+        run_extract(key, body, chosen)
+        return
     chosen = pick(list_tables(key))
     os.makedirs(os.path.dirname(PICKS), exist_ok=True)
     with open(PICKS, "w") as f:
