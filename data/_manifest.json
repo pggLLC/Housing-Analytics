@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-05T13:31:39.640Z",
+    "generated_at": "2026-12-05T13:41:16.904Z",
     "root": "data/",
-    "file_count": 2022,
-    "total_size_bytes": 249782129,
+    "file_count": 2023,
+    "total_size_bytes": 250126262,
     "kinds": {
-      "json": 1973,
+      "json": 1974,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-05T13:31:34.718Z",
+      "mtime": "2026-12-05T13:41:11.905Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6932,6 +6932,21 @@
         "dated_points",
         "meets_rule"
       ]
+    },
+    {
+      "path": "history/hud-subsidized-co.json",
+      "kind": "json",
+      "size_bytes": 344133,
+      "mtime": "2026-12-05T13:40:09.422Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "years"
+      ],
+      "key_count": 2,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
     },
     {
       "path": "history/then-and-now.json",
@@ -39572,7 +39587,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16274,
-      "mtime": "2026-12-05T13:31:37.074Z",
+      "mtime": "2026-12-05T13:41:14.313Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39596,7 +39611,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-05T13:31:36.619Z",
+      "mtime": "2026-12-05T13:41:13.744Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",

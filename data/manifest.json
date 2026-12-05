@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-05T13:31:43.325216Z",
+  "generated": "2026-12-05T13:41:21.234374Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1022074
+      "bytes": 1022440
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -1220,6 +1220,11 @@
       "featureCount": 0,
       "placeholder": false,
       "bytes": 86264
+    },
+    "data/history/hud-subsidized-co.json": {
+      "featureCount": 0,
+      "placeholder": false,
+      "bytes": 344133
     },
     "data/history/then-and-now.json": {
       "featureCount": 0,

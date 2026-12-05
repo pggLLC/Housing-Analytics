@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T13:30:54.661Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T13:40:26.836Z. Do not edit by hand.
 
 ---
 
@@ -97,7 +97,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1974 JSON files found.
+1975 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -335,6 +335,7 @@
 | `data/fred-data.json` | 1.25 MB | ✅ | — |
 | `data/glossary.json` | 84.1 KB | ✅ | — |
 | `data/history/colorado-decades.json` | 84.2 KB | ✅ | — |
+| `data/history/hud-subsidized-co.json` | 336.1 KB | ✅ | — |
 | `data/history/then-and-now.json` | 9.3 KB | ✅ | — |
 | `data/hmda/co-county-aggregates.json` | 274.3 KB | ✅ | — |
 | `data/hmda/co-state-trends.json` | 4.1 KB | ✅ | — |
@@ -2080,7 +2081,7 @@
 
 ## Test Files
 
-857 test files found.
+858 test files found.
 
 | File | Size |
 |------|------|
@@ -2483,6 +2484,7 @@
 | `test/hud-home-rent-limits.test.js` | 3.2 KB |
 | `test/hud-lihtc-match.test.js` | 3.9 KB |
 | `test/hud-s8-contracts.test.js` | 5.0 KB |
+| `test/hud-subsidized-history.test.mjs` | 2.1 KB |
 | `test/hud-vintage-labels-sync.test.mjs` | 6.3 KB |
 | `test/hud-zip-tract-crosswalk.test.js` | 3.2 KB |
 | `test/input-provenance.test.js` | 6.4 KB |
@@ -3006,7 +3008,7 @@
 | `.github/workflows/local-incentives-watch.yml` | 1.8 KB |
 | `.github/workflows/market_data_build.yml` | 22.4 KB |
 | `.github/workflows/merge-ref-gate.yml` | 3.6 KB |
-| `.github/workflows/nhgis-county-pull.yml` | 1.9 KB |
+| `.github/workflows/nhgis-county-pull.yml` | 2.7 KB |
 | `.github/workflows/pab-allocations-annual.yml` | 4.0 KB |
 | `.github/workflows/pages-deploy-watchdog.yml` | 652 B |
 | `.github/workflows/policy-review-reminders.yml` | 2.1 KB |
