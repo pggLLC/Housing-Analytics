@@ -95,7 +95,7 @@ const bar = arrayFrom('hub/step-bar.js', 'var PATH = [');
 assert.ok(rail.length >= 3 && bar.length >= 3, 'a step list read empty: rail ' + rail.length + ', bar ' + bar.length);
 if (rail.length !== bar.length) add('steps', 'count: rail ' + rail.length + ', bar ' + bar.length, 1);
 // 'here' on the hub bar means the place page (#/place/<geoid>), the hub's needs assessment. Only the needs step (the
-// rail's key 'hsa', "Your town's housing needs" since the five steps of 4 Dec 2026) may use it, and then the rail
+// rail's key 'hsa', "Housing needs" since 5 Dec 2026, "Your town's housing needs" from the five steps of 4 Dec 2026) may use it, and then the rail
 // must open one of the needs assessment pages.
 const HNA_PAGE = /^(housing-needs-assessment|hna-[a-z-]+)\.html$/;
 rail.forEach((s, i) => {
