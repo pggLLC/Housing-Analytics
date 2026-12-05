@@ -203,6 +203,38 @@
       : 'Close, not exact: OpenStreetMap knows ' + hit.label.replace(/ \(street only[^)]*\)$/, '') + ' but not this house number, so the pin is on the street. Tap or click the map to move it.';
   }
 
+  // How exact a site's point is (paul, 5 Dec 2026): a short tag that always shows beside the site line, with the
+  // full sentence on tap, on results that depend on the point (capture area, distances, flood, the map pin) and
+  // never on town or county figures. Kinds: exact (Census or OpenStreetMap found the house number), street (the
+  // street is mapped but not the house number, so the point is on the road), click (placed on the map), device
+  // (the device's location), centre (no site: the town's centre stands in).
+  var STREET_ONLY = /\s*\(street only[^)]*\)\s*$/i;
+  function precision(source, label, exact) {
+    var s = String(source || '').toLowerCase();
+    if (/^(map|click|map-click|pin)$/.test(s)) return 'click';
+    if (/^(device|device-location|gps)$/.test(s)) return 'device';
+    if (/^(centre|center|town|place|centroid)$/.test(s)) return 'centre';
+    if (/^(census|census-geocoder|osm|openstreetmap|address)$/.test(s)) return exact === false || STREET_ONLY.test(String(label || '')) ? 'street' : 'exact';
+    return null;
+  }
+  var PRECISION = {
+    exact: ['Exact address', function (src) { return 'Placed at this address by ' + (/census/i.test(src || '') ? 'the US Census Geocoder' : /osm|openstreetmap/i.test(src || '') ? 'OpenStreetMap' : 'the US Census Geocoder or OpenStreetMap') + '.'; }],
+    street: ['Street only', function () { return 'This house number isn’t on the map yet, so the point sits on the road. Click the map to move it to the lot.'; }],
+    click: ['Map click', function () { return 'You placed this point on the map.'; }],
+    device: ['Your location', function () { return 'Placed where your device said you are. Check the pin.'; }],
+    centre: ['Town center', function () { return 'No site picked. Distances are from the town’s center.'; }]
+  };
+  function precisionText(kind, source) { var k = PRECISION[kind]; return k ? k[0] + ': ' + k[1](source) : ''; }
+  function precisionTag(kind, source) {
+    var k = PRECISION[kind];
+    if (!k) return '';
+    // A button, not <details>, so a printed page or PDF can still show the sentence.
+    return '<span class="geo-precision" data-precision="' + kind + '"><button type="button" class="geo-precision-tag" aria-expanded="false">' + k[0] + '</button>' +
+      '<span class="geo-precision-why" hidden> ' + k[1](source) + '</span></span>';
+  }
+  // The address without its "(street only: ...)" ending, for a site line that carries the tag instead.
+  function bare(label) { return String(label || '').replace(STREET_ONLY, ''); }
+
   // Addresses to pick from while typing, Colorado only. Photon (https://photon.komoot.io), a free
   // OpenStreetMap search with no key, is built for search as you type, which Nominatim's usage policy
   // does not allow. The list is asked only once the box reads like an address (a house number and a
@@ -262,6 +294,21 @@
       '.geo-suggest[hidden]{display:none}.geo-suggest li{margin:0}.geo-suggest button{display:block;width:100%;min-height:44px;padding:.4rem .75rem;font:inherit;font-size:15px;' +
       'text-align:left;color:inherit;background:none;border:0;cursor:pointer}.geo-suggest button:hover,.geo-suggest button:focus-visible,.geo-suggest button[aria-selected=true]{background:var(--paper,var(--accent-dim,var(--bg2,ButtonFace)));outline:none}' +
       '.geo-suggest small{display:block;opacity:.75;font-size:13px}.geo-suggest .geo-credit{padding:.3rem .75rem;font-size:12px;opacity:.75}.geo-suggest .geo-credit a{color:inherit}';
+    // The location tag: small, grey, never cut off (it wraps as a whole), the sentence below it when tapped.
+    var TAG_CSS = '.geo-precision{display:inline;font-size:13px;line-height:1.35}' +
+      '.geo-precision-tag{display:inline-block;margin:0 0 0 .35rem;padding:.05rem .55rem;min-height:0;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer;vertical-align:baseline;' +
+      'border-radius:999px;border:1px solid var(--line-strong,var(--border-strong,var(--border,GrayText)));color:var(--muted,var(--ink,var(--text,CanvasText)));background:var(--paper,var(--bg2,transparent))}' +
+      '.geo-precision-tag:focus-visible{outline:2px solid currentColor;outline-offset:2px}' +
+      '.geo-precision-why{display:block;margin:.3rem 0 0;color:var(--ink,var(--text,CanvasText))}.geo-precision-why[hidden]{display:none}' +
+      '@media print{.geo-precision-tag{border:0;padding:0;margin-left:.35rem;font-weight:700}.geo-precision-tag::after{content:":"}.geo-precision-why[hidden],.geo-precision-why{display:inline!important;margin:0}}';
+    if (doc.head && !doc.getElementById('geo-precision-style')) { var tst = doc.createElement('style'); tst.id = 'geo-precision-style'; tst.textContent = TAG_CSS; doc.head.appendChild(tst); }
+    doc.addEventListener('click', function (ev) {
+      var t = ev.target.closest && ev.target.closest('.geo-precision-tag');
+      if (!t) return;
+      var why = t.nextElementSibling, open = t.getAttribute('aria-expanded') !== 'true';
+      t.setAttribute('aria-expanded', String(open));
+      if (why) why.hidden = !open;
+    });
     var addStyle = function () {
       if (doc.getElementById('geo-suggest-style')) return;
       var st = doc.createElement('style'); st.id = 'geo-suggest-style'; st.textContent = CSS; doc.head.appendChild(st);
@@ -351,7 +398,7 @@
     });
   }
 
-  var api = { find: find, note: note, suggest: suggest, use: use, street: street, sameStreet: sameStreet, samePlace: samePlace, fromPhoton: fromPhoton, photonUrl: photonUrl };
+  var api = { find: find, note: note, precision: precision, precisionTag: precisionTag, precisionText: precisionText, bare: bare, suggest: suggest, use: use, street: street, sameStreet: sameStreet, samePlace: samePlace, fromPhoton: fromPhoton, photonUrl: photonUrl };
   if (typeof module === 'object' && module.exports) module.exports = api;
   global.CohoGeocode = api;
 })(typeof window !== 'undefined' ? window : globalThis);
