@@ -105,7 +105,7 @@
   function scenario(params, free) {
     var s = UI.load({ ranking: 'data/hna/ranking-index.json', fe: 'data/hna/forecast-error.json' });
     var title = free ? 'Growth scenarios' : 'Scenario builder';
-    // Scenarios (step 5 of the old seven; since 4 Dec 2026 a part of step 2, Your town’s housing needs): the bar shows from the first draw, so nothing moves when the forecast loads. With
+    // Scenarios (step 5 of the old seven; since 4 Dec 2026 a part of step 2, Housing needs): the bar shows from the first draw, so nothing moves when the forecast loads. With
     // no place in the address the builder opens on the working place, as every other step does.
     var St = global.LabStep, asked = params.get('g'), work = St && St.working ? St.working() : null;
     var bar = St ? St.path(true, '#/places/scenario', asked && /^08\d{3}(\d{2})?$/.test(asked) ? asked : undefined) : '';

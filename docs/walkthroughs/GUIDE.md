@@ -99,7 +99,7 @@ you can.
   list. In your own words, why does it rank where it does? What do the labels
   next to places mean to you?
 
-### 2. Your town’s housing needs
+### 2. Housing needs
 
 - Name one thing you learned about housing in your place.
 - Did any number look wrong for a place you know?

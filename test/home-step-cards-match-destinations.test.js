@@ -67,7 +67,7 @@ const unnamed = (heading, headings) => {
 
 for (const c of cards) {
   check(`"${c.heading}" names the view it opens, ${c.opens} ("${c.h1}")`, () => {
-    // "Your town's housing needs" (step 2 since the five steps, 4 Dec 2026) opens a place page, which is headed with
+    // "Housing needs" (step 2 since the five steps, 4 Dec 2026; renamed 5 Dec) opens a place page, which is headed with
     // the place's own name: there "town" stands for that name.
     const missing = unnamed(c.heading, c.headings).filter((w) => !(w === 'town' && /^#\/place\/\d{5,7}$/.test(c.route)));
     assert.ok(!missing.length,

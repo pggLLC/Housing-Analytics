@@ -58,6 +58,8 @@ const SHELL = '<!-- The site uses <main id="main-content">; views draw into #mai
 assert(isScriptDrawn(SHELL), 'an empty #main drawn by script is a hub shell');
 assert(!isScriptDrawn('<main><h1>Methods</h1><p>How the figures are made.</p></main>'), 'a page with its own words is not a shell');
 assert(!isScriptDrawn('<body><p>No main element.</p></body>'), 'a page without <main> is not a shell');
+assert(isScriptDrawn('<main id="main-content"><div id="main" tabindex="-1"><h1>Home</h1></div><!--/first-screen--></main>'), 'a first screen the scripts redraw is still a hub shell');
+assert(!isScriptDrawn('<main><div id="main"><h1>Methods</h1></div><p>Words</p></main>'), 'words outside the first screen are the page\u2019s own');
 for (const f of ['index.html', 'places-hub.html', 'deal-hub.html', 'opportunities-hub.html', 'data-hub.html', 'policy-hub.html']) {
   assert(isScriptDrawn(readFileSync(f, 'utf8')), `${f} is a hub shell`);
 }

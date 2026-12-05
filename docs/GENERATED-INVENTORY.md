@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T05:31:28.335Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T06:07:41.789Z. Do not edit by hand.
 
 ---
 
@@ -33,12 +33,12 @@
 | `dashboard-data-sources-ui.html` | Data Sources Dashboard | COHO Analytics | 38.3 KB |
 | `dashboard.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `data-explorer.html` | Data Explorer | COHO Analytics | 17.7 KB |
-| `data-hub.html` | Data and methods · COHO Analytics | 7.8 KB |
+| `data-hub.html` | Data and methods · COHO Analytics | 8.5 KB |
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.0 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.1 KB |
 | `deal-calculator.html` | Deal Calculator | COHO Analytics | 100.4 KB |
-| `deal-hub.html` | Build a deal · COHO Analytics | 9.1 KB |
+| `deal-hub.html` | Build a deal · COHO Analytics | 9.8 KB |
 | `deal-market-analysis.html` | Market Analysis · COHO Analytics | 162.2 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 16.8 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
@@ -59,7 +59,7 @@
 | `housing-legislation-2026.html` | Policy &amp; Legislation | COHO Analytics | 25.7 KB |
 | `housing-needs-assessment.html` | Housing Needs Assessment | COHO Analytics | 269.3 KB |
 | `ic-summary.html` | IC Summary — COHO Analytics | 18.2 KB |
-| `index.html` | COHO Analytics · Colorado affordable housing data | 9.8 KB |
+| `index.html` | COHO Analytics · Colorado affordable housing data | 10.8 KB |
 | `insights.html` | Research &amp; Analysis | COHO Analytics | 20.2 KB |
 | `land-banking-awards.html` | Prop 123 Land Banking Awards | COHO Analytics | 13.2 KB |
 | `land-value.html` | Land Value &amp; Negotiation | COHO Analytics | 20.4 KB |
@@ -68,16 +68,16 @@
 | `lihtc-guide-for-stakeholders.html` | LIHTC Basics | COHO Analytics | 78.6 KB |
 | `lihtc-opportunity-finder.html` | LIHTC Opportunity Finder | COHO Analytics | 141.6 KB |
 | `local-incentives.html` | Local Housing Incentives | COHO Analytics | 9.6 KB |
-| `market-analysis.html` | Market Analysis | COHO Analytics | 159.6 KB |
+| `market-analysis.html` | Market Analysis | COHO Analytics | 159.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.5 KB |
 | `methods.html` | Computational Methods | COHO Analytics | 111.3 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
-| `opportunities-hub.html` | Opportunities · COHO Analytics | 7.8 KB |
+| `opportunities-hub.html` | Opportunities · COHO Analytics | 8.5 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
-| `places-hub.html` | Places and need · COHO Analytics | 8.3 KB |
+| `places-hub.html` | Places and need · COHO Analytics | 8.8 KB |
 | `policy-briefs.html` | Housing News | COHO Analytics | 53.6 KB |
-| `policy-hub.html` | Policy and research · COHO Analytics | 8.0 KB |
+| `policy-hub.html` | Policy and research · COHO Analytics | 8.6 KB |
 | `preservation.html` | Preservation Inventory | COHO Analytics | 16.7 KB |
 | `privacy-policy.html` | Privacy Policy | COHO Analytics | 13.3 KB |
 | `recommendation.html` | Recommendation | COHO Analytics | 14.8 KB |
@@ -2052,7 +2052,7 @@
 | `data/policy/vacancy-tax.json` | 45.8 KB | ✅ | — |
 | `data/policy/where-to-build-context.json` | 34.0 KB | ✅ | — |
 | `data/policy_briefs.json` | 951.8 KB | ✅ | — |
-| `data/policy_briefs_curated.json` | 440.9 KB | ✅ | — |
+| `data/policy_briefs_curated.json` | 457.4 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
 | `data/polymarket-data.json` | 20.0 KB | ✅ | — |
 | `data/polymarket-history.json` | 261.7 KB | ✅ | — |
@@ -2066,7 +2066,7 @@
 | `data/reports/data-source-health.json` | 7.6 KB | ✅ | — |
 | `data/reports/developer-url-health.json` | 26.9 KB | ✅ | — |
 | `data/reports/repo-link-audit.json` | 1.92 MB | ✅ | — |
-| `data/research-journal.json` | 44.4 KB | ✅ | — |
+| `data/research-journal.json` | 45.9 KB | ✅ | — |
 | `data/resort-workforce-housing-programs.json` | 158.8 KB | ✅ | — |
 | `data/schema/semantic-label-evidence.json` | 6.0 KB | ✅ | — |
 | `data/source-registry.json` | 6.2 KB | ✅ | — |
@@ -2079,7 +2079,7 @@
 
 ## Test Files
 
-855 test files found.
+856 test files found.
 
 | File | Size |
 |------|------|
@@ -2365,7 +2365,7 @@
 | `test/guided-path-a11y.test.js` | 3.4 KB |
 | `test/guided-path-enters-the-chapters.test.mjs` | 10.6 KB |
 | `test/guided-path-forward-and-doc.test.mjs` | 5.1 KB |
-| `test/guided-path-product-routes.test.js` | 17.2 KB |
+| `test/guided-path-product-routes.test.js` | 17.3 KB |
 | `test/guides-open-in-hub.test.mjs` | 22.1 KB |
 | `test/hamilton-perry-option.test.js` | 17.7 KB |
 | `test/headship-held-option.test.js` | 13.5 KB |
@@ -2580,7 +2580,7 @@
 | `test/ownership-rental-separation.test.js` | 16.3 KB |
 | `test/ownership-resale.test.js` | 20.3 KB |
 | `test/package-4-user-visible.test.js` | 7.8 KB |
-| `test/page-dates.test.mjs` | 11.0 KB |
+| `test/page-dates.test.mjs` | 11.3 KB |
 | `test/page-pdf.test.mjs` | 8.3 KB |
 | `test/pages-availability-check.js` | 19.5 KB |
 | `test/pages-deploy-watchdog.test.js` | 10.7 KB |
@@ -2754,6 +2754,7 @@
 | `test/split-lihtc-by-county.js` | 8.3 KB |
 | `test/state-allocations-abbr.test.js` | 3.2 KB |
 | `test/state-housing-laws.test.js` | 6.0 KB |
+| `test/state-housing-study-brief.test.mjs` | 5.4 KB |
 | `test/step-count-agreement.test.mjs` | 11.1 KB |
 | `test/step-count.test.js` | 8.0 KB |
 | `test/step-labels-agree.test.mjs` | 7.3 KB |
@@ -2833,7 +2834,7 @@
 | `test/website-monitor.js` | 3.2 KB |
 | `test/website-monitor.test.js` | 7.4 KB |
 | `test/whats-near.test.js` | 5.9 KB |
-| `test/workflow-next-action-prerequisites.test.js` | 8.4 KB |
+| `test/workflow-next-action-prerequisites.test.js` | 9.0 KB |
 | `test/workflow-outcome-monitor.test.js` | 57.9 KB |
 | `test/workflow-push-dispatches-deploy.test.js` | 7.0 KB |
 | `test/workflow-rail-circles.test.mjs` | 4.3 KB |

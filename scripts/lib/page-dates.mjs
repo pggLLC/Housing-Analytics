@@ -49,8 +49,12 @@ export function isStampable(relPath) {
 // and no sitemap <lastmod>, an unknown date rather than a wrong one; their
 // figures carry their own data dates. Comments are dropped first because the
 // shells describe <main> in one.
+// Since phone speed plan A (lab #482, 5 Dec 2026) a hub page carries its start route's heading in #main, closed by
+// <!--/first-screen-->, so phones show it before the scripts run; the scripts then redraw #main whole. That copy is
+// still script-drawn, so it is set aside before the check.
+const FIRST_SCREEN = /(<div id="main"[^>]*>)[\s\S]*?<\/div><!--\/first-screen-->/i;
 export function isScriptDrawn(html) {
-  const m = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(withoutComments(String(html || '')));
+  const m = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(withoutComments(String(html || '').replace(FIRST_SCREEN, '$1</div>')));
   return !!m && visibleText(m[1]) === '';
 }
 

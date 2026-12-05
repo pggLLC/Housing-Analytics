@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T05:32:16.058392Z",
+  "generated": "2026-12-05T06:08:27.635450Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9924,7 +9924,7 @@
     "data/policy_briefs_curated.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 451531
+      "bytes": 468412
     },
     "data/polymarket-curated.json": {
       "featureCount": 0,
@@ -9999,7 +9999,7 @@
     "data/research-journal.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 45425
+      "bytes": 46955
     },
     "data/resort-workforce-housing-programs.json": {
       "featureCount": 0,

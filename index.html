@@ -69,7 +69,9 @@ try { (function () {
   <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark</button>
 </header>
 <!-- The site's pages use <main id="main-content">; the lab's views draw into #main inside it. -->
-<main id="main-content"><div id="main" tabindex="-1"></div></main>
+<main id="main-content"><div id="main" tabindex="-1"><section class="home-hero hh-warm" aria-labelledby="home-h1"><div class="hh-copy"><p class="hh-kicker">COHO Analytics · Colorado housing</p><h1 id="home-h1">Colorado needs more homes that people can afford.</h1><ol class="hh-steps"><li><b>Where things stand</b> What each town and county is short, for renters and buyers, now and over the next 10 and 20 years.</li><li><b>What it will take</b> Strategies, funding sources and local data to build, preserve and finance what’s needed.</li></ol><p class="lede">So every community can plan for housing with dignity for all.</p><p class="hh-free">Every figure sourced and dated. Much of it is free; members get deeper tools.</p></div></section></div><!--/first-screen-->
+<script>/* The heading above is #/'s; any other address starts empty, as before. */
+(function () { var h = (location.hash || '#/').split('?')[0].replace(/\/$/, '') || '#'; if (h !== "#") document.getElementById('main').innerHTML = ''; })();</script></main>
 <p id="announce" class="visually-hidden" aria-live="polite"></p>
 <footer class="site-footer">
   <p class="footer-terms">COHO Analytics is free to use and offered as-is, with no warranty. It isn’t legal, tax or financial advice, and pggLLC isn’t liable for what you do with it. Using the site means you accept the terms.</p>
