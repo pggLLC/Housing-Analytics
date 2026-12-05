@@ -93,6 +93,51 @@ def county_fips(r):
     a = r.get("COUNTYA") or ""
     return a[:3] if len(a) == 4 else a
 
+# When each of today's 64 counties was formed (source: List of counties in Colorado,
+# https://en.wikipedia.org/wiki/List_of_counties_in_Colorado ; read 5 Dec 2026),
+# and the one former county that existed on a census day. A county is absent
+# from a census only if it had not been formed, or had been dissolved, by that
+# census day; any other blank is missing (null).
+COUNTY_FORMED = {
+    "001": "1902-11-15", "003": "1913-03-08", "005": "1861-11-01", "007": "1885-04-14",
+    "009": "1889-04-16", "011": "1870-02-11", "013": "1861-11-01", "014": "2001-11-15",
+    "015": "1879-02-10", "017": "1889-03-25", "019": "1861-11-01", "021": "1861-11-01",
+    "023": "1861-11-01", "025": "1911-05-29", "027": "1877-03-09", "029": "1883-02-11",
+    "031": "1902-11-15", "033": "1881-02-19", "035": "1861-11-01", "037": "1883-02-11",
+    "039": "1874-02-02", "041": "1861-11-01", "043": "1861-11-01", "045": "1883-02-10",
+    "047": "1861-11-01", "049": "1874-02-02", "051": "1877-03-09", "053": "1874-02-10",
+    "055": "1861-11-01", "057": "1909-05-05", "059": "1861-11-01", "061": "1889-04-11",
+    "063": "1889-04-11", "065": "1861-11-01", "067": "1874-02-10", "069": "1861-11-01",
+    "071": "1866-02-09", "073": "1889-04-11", "075": "1887-02-25", "077": "1883-02-14",
+    "079": "1893-03-27", "081": "1911-02-27", "083": "1889-04-16", "085": "1883-02-11",
+    "087": "1889-02-19", "089": "1889-03-25", "091": "1877-01-18", "093": "1861-11-01",
+    "095": "1889-03-27", "097": "1881-02-23", "099": "1889-04-11", "101": "1861-11-01",
+    "103": "1889-03-25", "105": "1874-02-10", "107": "1877-01-29", "109": "1866-12-29",
+    "111": "1876-05-01", "113": "1883-03-02", "115": "1889-04-09", "117": "1861-11-01",
+    "119": "1899-03-23", "121": "1887-02-09", "123": "1861-11-01", "125": "1889-03-15"
+}
+FORMER_COUNTIES = {"Greenwood County": ("1870-02-11", "1874-02-06")}
+# Census days: 1870-1900 June 1, 1910 April 15, 1920 January 1, 1930 on April 1.
+CENSUS_DAY = {1870: "06-01", 1880: "06-01", 1890: "06-02", 1900: "06-01", 1910: "04-15", 1920: "01-01"}
+
+
+def census_date(year):
+    return f"{year}-{CENSUS_DAY.get(year, '04-01')}"
+
+
+def existed(fips, name, period, row_year):
+    """True/False when the county's lifetime decides it, None when unknown."""
+    yr = row_year if period == "all" else period
+    if not (yr and str(yr)[:4].isdigit() and len(str(yr)) == 4):
+        return True  # three-digit ACS periods are all 2006 or later
+    day = census_date(int(str(yr)[:4]))
+    if fips in COUNTY_FORMED:
+        return COUNTY_FORMED[fips] <= day
+    for n, (start, end) in FORMER_COUNTIES.items():
+        if n.lower() in (name or "").lower():
+            return start <= day <= end
+    return None
+
 
 def region_map():
     with open(os.path.join(ROOT, "data", "derived", "funding-vs-need.json")) as f:
@@ -105,26 +150,27 @@ def regional_sums(rows, regions):
     Broomfield before 2001 (not yet formed) is absent, not missing."""
     co = [r for r in rows if is_colorado(r)]
     cols = [c for c in (co[0].keys() if co else []) if COUNT_COL.match(c)]
-    sums, missing, absent, unmatched = {}, {}, {}, set()
+    sums, missing, absent, unmatched, rows_in = {}, {}, {}, set(), {}
     periods = {}
     for c in cols:
         periods.setdefault(c[5:] if len(c) > 6 else "all", []).append(c)
     for r in co:
         name = r.get("COUNTY") or county_fips(r) or "?"
         reg = regions.get(county_fips(r))
-        if reg is None:
+        former = reg is None
+        if former:
+            # Not one of today's 64 counties: a former county (Greenwood,
+            # 1870-1874) in NHGIS's year-by-year county tables. Its counts go
+            # to their own bucket and still count toward the state total.
             unmatched.add(name)
-            reg = "Not matched to a region"
-        # Only documented nonexistence counts as absent: Broomfield County
-        # (08014) was formed in 2001. Any other blank cell is missing (null).
-        gone = set()
-        if county_fips(r) == "014":
-            for p in periods:
-                yr = r.get("YEAR") if p == "all" else p
-                if yr and len(str(yr)) == 4 and int(str(yr)[:4]) < 2001:
-                    gone.add(p)
+            reg = "Former county (no longer exists)"
+        # Only documented nonexistence counts as absent: a census before the
+        # county was formed or after it was dissolved (COUNTY_FORMED,
+        # FORMER_COUNTIES). Any other blank cell is missing (null).
+        gone = {p for p in periods if existed(county_fips(r), name, p, r.get("YEAR")) is False}
         for p in gone:
             absent.setdefault(p, []).append(name)
+        rows_in.setdefault(reg, []).append(gone)
         for c in cols:
             sums.setdefault(reg, {}).setdefault(c, 0.0)
             if (c[5:] if len(c) > 6 else "all") in gone:
@@ -139,10 +185,20 @@ def regional_sums(rows, regions):
     for reg, cs in missing.items():
         for c in cs:
             sums[reg][c] = None
+    # A region (or a year) with no county in existence has no total, not a
+    # total of zero (e.g. 1790-1850, before Colorado Territory).
+    none_existed = set()
+    for reg, gones in rows_in.items():
+        for p, pcs in periods.items():
+            if all(p in g for g in gones):
+                for c in pcs:
+                    none_existed.add((reg, c))
     state = {}
     for c in cols:
-        parts = [v.get(c) for v in sums.values()]
+        parts = [v.get(c) for k, v in sums.items() if (k, c) not in none_existed]
         state[c] = None if (not parts or any(p is None for p in parts)) else sum(parts)
+    for reg, c in none_existed:
+        sums[reg][c] = None
     sums["Colorado"] = state
     return {"counties_read": len(co), "unmatched_counties": sorted(unmatched),
             "absent_by_period": absent, "missing": missing, "sums": sums}
