@@ -8,7 +8,7 @@
  * 5 miles away. On the 926 CHFA tax credit sites that picked another tract's record for 438 of them.
  * The EJI file was also CDC EJI 2022, on 2010 tracts: 384 of Colorado's 1,447 2020 tracts had no record.
  * The file is now CDC EJI 2024 (2020 tracts), and the controller finds the containing tract in
- * data/market/pma_tract_display_geometry.geojson, then reads that tract's EJI record by GEOID.
+ * data/market/tract_boundaries_co.geojson (canonical, not the simplified display shapes), then reads that tract's EJI record by GEOID.
  */
 
 const assert = require('assert');
@@ -23,7 +23,7 @@ const read = f => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 
 // 1. The file: CDC EJI 2024, one record for every 2020 tract.
 const eji = read('data/market/environmental_constraints_co.geojson');
-const shapes = read('data/market/pma_tract_display_geometry.geojson');
+const shapes = read('data/market/tract_boundaries_co.geojson');
 const tractIds = new Set(shapes.features.map(f => String(f.properties.GEOID)));
 ok(/EJI\) 2024/.test(eji.meta.source), 'the EJI file is CDC EJI 2024 (' + eji.meta.source + ')');
 ok(/2020/.test(eji.meta.tract_vintage || ''), 'the file says it is on 2020 tracts');
@@ -60,6 +60,10 @@ function inside(x, y, g) {
     return k + (c ? 1 : 0);
   }, 0) % 2 === 1);
 }
+function lihtc(names) {
+  return read('data/chfa-lihtc.json').features.filter(f => names.includes(f.properties.PROJECT) && f.geometry)
+    .map(f => [f.properties.PROJECT, f.geometry.coordinates[1], f.geometry.coordinates[0]]);
+}
 const own = (lat, lon) => (shapes.features.find(f => inside(lon, lat, f.geometry)) || { properties: {} }).properties.GEOID;
 
 C._ejiReady().then(() => {
@@ -67,7 +71,8 @@ C._ejiReady().then(() => {
   const sites = [
     ['Woodlands Boulder', 40.026451, -105.260192],
     ['Otero Villas La Junta', 37.973039, -103.549099],
-    ['Casa Loma, Denver', 39.769267, -105.017252]
+    ['Casa Loma, Denver', 39.769267, -105.017252],
+    ...lihtc(['Kings Point', 'DHA 655 Broadway'])   // the simplified display shapes got these wrong (Codex, HA #3225)
   ];
   sites.forEach(([name, lat, lon]) => {
     const m = C._getEjiMetrics(lat, lon), g = own(lat, lon);

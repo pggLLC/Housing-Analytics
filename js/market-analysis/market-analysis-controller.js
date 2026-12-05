@@ -434,7 +434,9 @@
   // CDC EJI scores, by tract GEOID, and the 2020 tract shapes used to find the tract a site sits in.
   // The site's own tract is used, not the nearest tract's point (paul, 5 Dec 2026, "fix the EJI site
   // score"): the old nearest-point lookup gave 438 of 926 tax credit sites another tract's score.
-  // The shapes are pma_tract_display_geometry.geojson, the file What's Near and the PMA step already load.
+  // The shapes are tract_boundaries_co.geojson, the site's canonical 2020 tract boundaries. The simplified
+  // pma_tract_display_geometry.geojson is for drawing only: it put 11 of the 926 sites in another tract or
+  // in none (Codex, HA #3225).
   var _ejiByGeoid = null;
   var _ejiShapes = null;
   var _ejiLoad = null;
@@ -699,7 +701,7 @@
         _ejiByGeoid = by;
         _log('EJI data loaded: ' + Object.keys(by).length + ' tracts');
       }),
-      fetch('data/market/pma_tract_display_geometry.geojson').then(function (data) {
+      fetch('data/market/tract_boundaries_co.geojson').then(function (data) {
         if (data && data.features) _ejiShapes = data;
       })
     ]).catch(function (e) {
