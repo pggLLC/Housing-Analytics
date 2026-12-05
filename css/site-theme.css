@@ -2092,23 +2092,18 @@ html.dark-mode ::-moz-selection { background: var(--accent); color: #0d1f35; }
 .workflow-progress__step--done .workflow-progress__step__label {
   color: var(--good, #047857) !important;
 }
-/* Step 2 (statewide Opportunity Finder) is a detour for someone who already
-   knows their town; say so on the rail, where a first-time reader decides
-   whether to open it. Lives here because several pages inject their own rail
-   styles under the same id, which stops workflow-progress.js adding its own. */
-.wf-step[data-step="2"] .wf-step__label::after {
-  content: "optional";
-  display: block;
-  font-weight: 400;
-  font-style: italic;
-  opacity: .85;
-}
+/* No rail step is optional since the five steps (4 Dec 2026). Step 2 used to be
+   the statewide Opportunity Finder and this sheet labelled it "optional"; the
+   finder is now part of step 1 (select-jurisdiction.html says it is not
+   required), and step 2 is the needs assessment, so the label is gone. */
 
 /* The width at which the full-size workflow rail stops fitting.
  *
  * Derived from the rail's own geometry, not chosen: a full-size step is
  * min-width 80px and a connector 20px, so seven steps need
- * (7 x 80) + (6 x 20) + 36px of wrap padding = 716px.
+ * (7 x 80) + (6 x 20) + 36px of wrap padding = 716px. Since 4 Dec 2026 the
+ * rail has five steps, which need 516px; the breakpoint stays at 716px, wide
+ * enough for both (test:entry-path asserts it is at least what STEPS needs).
  *
  * It was 480px, sized when the rail had five steps. Step 7 landed in #1715
  * and pushed the minimum from 580px to 680px, which opened a band between

@@ -1,6 +1,6 @@
 /**
  * workflow-progress.js — COHO Analytics
- * Reusable 7-step workflow progress bar component.
+ * Reusable 5-step workflow progress bar component (five steps since 4 Dec 2026).
  *
  * Reads step completion from WorkflowState when available, so each page no
  * longer needs to inline duplicate progress-bar styles and markup.
@@ -17,62 +17,41 @@
 
   /* ── Step definitions ───────────────────────────────────────────────────── */
 
-  // 7-step model. Page-level workflow bars carry the same numbering inline;
-  // this constant is used by the dynamic .render() path and is the ONLY place
-  // a step number is written down — getDoneSteps() derives its WorkflowState
-  // key → number map from `key` below rather than keeping a second table that
-  // can disagree with this one (it did, through two renumbers).
+  // Five steps since 4 Dec 2026 (paul picked "5 steps" in the nav review; Release 1 of the site restructure), the
+  // same five, in the same order and under the same names, as the new pages' step bar (hub/step-bar.js PATH) and
+  // the menu's path strip. Page-level workflow bars carry the same numbering inline; this constant is used by the
+  // dynamic .render() path and is the ONLY place a step number is written down: getDoneSteps() derives its
+  // WorkflowState key → number map from `key` below. The WorkflowState keys are unchanged, so saved progress still
+  // maps: the Opportunity Finder (key 'opportunity') is part of step 1, since it chooses a place, and the Scenario
+  // Builder (key 'scenario') is part of step 2, since it refines the need. Both pages keep their addresses.
   var STEPS = [
-    // Jurisdiction first. A novice's step 1 is "pick my town" — the
-    // Opportunity Finder is a STATEWIDE screening tool, useful to someone
-    // deciding where to look and a detour for the far more common visitor who
-    // already knows which town they are working on. Putting it first made the
-    // guided path open on a question most readers had already answered.
-    //
-    // The finder stays on the route as step 2 rather than being removed: it is
-    // the right tool for "where should we build", and #1620 §7 is explicit that
-    // this slice is route and copy only — no page moves, no deletions.
-    { num: 1, key: 'jurisdiction', label: 'Jurisdiction',       href: 'select-jurisdiction.html' },
-    { num: 2, key: 'opportunity',  label: 'Opportunity Finder', href: 'lihtc-opportunity-finder.html' },
-    // Part 1 of 5, not the full report. The canonical assessment is 53
-    // sections and ~15,800 words; sending someone who has just chosen their
-    // town into that is where the guided path stopped being guided. The
-    // chapters carry the same content in 11-15 section parts and each one
-    // offers 'Full report →' for anyone who wants the whole thing.
-    { num: 3, key: 'hsa',          label: 'Needs Assessment',   href: 'hna-what-housing-exists.html' },
-    { num: 4, key: 'market',       label: 'Market Analysis',    href: 'deal-market-analysis.html' },
-    { num: 5, key: 'scenario',     label: 'Scenarios',          href: 'hna-scenario-builder.html' },
-    { num: 6, key: 'deal',         label: 'Deal Calculator',    href: 'deal-calculator.html' },
-    // Step 7 is the synthesis. Every conclusion the workflow reaches is
-    // computed on one of steps 1-6 and then left there; before this the
-    // reader finished the route holding six pages and no answer.
-    { num: 7, key: 'recommendation', label: 'Recommendation',  href: 'recommendation.html' }
+    { num: 1, key: 'jurisdiction', label: 'Pick a place',              href: 'select-jurisdiction.html' },
+    // Part 1 of 5, not the full report: the chapters carry the 53-section assessment in 11-15 section parts.
+    { num: 2, key: 'hsa',          label: 'Your town’s housing needs', href: 'hna-what-housing-exists.html' },
+    { num: 3, key: 'market',       label: 'Market study',              href: 'deal-market-analysis.html' },
+    { num: 4, key: 'deal',         label: 'Deal Calculator',           href: 'deal-calculator.html' },
+    // The synthesis: every conclusion the earlier steps compute, on one page.
+    { num: 5, key: 'recommendation', label: 'Recommendation',          href: 'recommendation.html' }
   ];
 
   /* ── Product routes ────────────────────────────────────────────────────────
    *
-   * The seven steps above are the LIHTC rental route, and stay the canonical
-   * list (FINISH-LINE.md, the banner fallback and the tests read them). A
-   * developer planning for-sale homes walks the same seven slots, but three of
-   * them are rental-only tools: the Opportunity Finder ranks LIHTC
-   * opportunity, Market Analysis is a LIHTC primary market area, and the
-   * Scenario Builder sets rents. For that product those slots open the
-   * ownership tools instead. Slot numbers and keys do not change, so step
-   * completion, the banner and saved projects keep working; only where a slot
-   * leads, and what it is called, follows the product.
+   * The five steps above are the rental route, and stay the canonical list (FINISH-LINE.md, the banner fallback and
+   * the tests read them). A developer planning for-sale homes walks the same five slots, but two of them are rental
+   * tools: the market study and the deal calculator's rental mode. For that product those slots open the ownership
+   * tools instead, as the new pages' bar does (hub/step-bar.js OWN). Who can afford to buy and the land value have no
+   * step of their own since the rail has five, so they are listed under the rail. Slot numbers and keys do not change
+   * with the product, so step completion, the banner and saved projects keep working; only where a slot leads, and
+   * what it is called, follows the product.
    *
-   * Middle-income rental (80–120% AMI) walks the LIHTC route: every step
-   * applies, but the Deal step sizes federal LIHTC only — the chooser on
-   * select-jurisdiction.html says so.
+   * Middle-income rental (80–120% AMI) walks the rental route: every step applies, but the Deal step sizes federal
+   * LIHTC only — the chooser on select-jurisdiction.html says so.
    *
-   * A project with both rental and for-sale homes ("mixed") walks the LIHTC
-   * route too, and the for-sale tool for slots 2, 4, 5 and 6 rides along as a
-   * companion: listed under the rail and named by the next-step banner. The
-   * Deal Calculator still models one tenure at a time; a combined deal is not
-   * built. docs/DEVELOPER-TRACKS.md maps all four.
+   * A project with both rental and for-sale homes ("mixed") walks the rental route too, and the for-sale tool for
+   * slots 3 and 4 rides along as a companion, listed under the rail and named by the next-step banner. The Deal
+   * Calculator still models one tenure at a time; a combined deal is not built. docs/DEVELOPER-TRACKS.md maps all four.
    *
-   * Labels match the site nav's labels for the same pages (js/navigation.js),
-   * which test/guided-path-product-routes.test.js holds. */
+   * Labels match the site nav's labels for the same pages, which test/guided-path-product-routes.test.js holds. */
   var PRODUCTS = {
     'lihtc-rental':         { label: 'LIHTC rental' },
     'middle-income-rental': { label: 'Middle-income rental' },
@@ -82,20 +61,26 @@
   var DEFAULT_PRODUCT = 'lihtc-rental';
   // The ownership tool for each slot that has a rental-only tool.
   var FOR_SALE_SLOTS = {
+    3: { label: 'For-Sale Market Study', href: 'for-sale-market-study.html',
+         action: 'Screen buyer demand, capture, absorption and resale for your project.' },
+    // The same calculator, opened in its ownership mode.
+    4: { label: 'For-sale deal calculator', href: 'deal-calculator.html?mode=ownership',
+         action: 'Size the subsidy gap per home and what the public keeps at resale.' }
+  };
+  // Ownership tools with no slot of their own, listed under the rail for for-sale and mixed projects, each beside the
+  // step it belongs with.
+  var FOR_SALE_ALSO = {
     2: { label: 'Ownership Need', href: 'hna-what-to-do.html#affordable-ownership-need-section',
          action: 'Check who can afford to buy here and what is missing.' },
-    4: { label: 'For-Sale Market Study', href: 'for-sale-market-study.html',
-         action: 'Screen buyer demand, capture, absorption and resale for your project.' },
-    5: { label: 'Land Value', href: 'land-value.html',
-         action: 'Test what the land is worth against what the homes can sell for.' },
-    // The same calculator, opened in its ownership mode.
-    6: { label: 'For-Sale Feasibility', href: 'deal-calculator.html?mode=ownership',
-         action: 'Size the subsidy gap per home and what the public keeps at resale.' }
+    4: { label: 'Land Value', href: 'land-value.html',
+         action: 'Test what the land is worth against what the homes can sell for.' }
   };
   // Slots whose page is replaced, by product.
   var ROUTE_OVERRIDES = { 'for-sale': FOR_SALE_SLOTS };
   // Slots that keep their page and gain a second one, by product.
   var ROUTE_COMPANIONS = { 'mixed': FOR_SALE_SLOTS };
+  // Pages listed under the rail with no slot of their own, by product.
+  var ROUTE_ALSO = { 'for-sale': FOR_SALE_ALSO, 'mixed': FOR_SALE_ALSO };
   var PRODUCT_STORAGE_KEY = 'coho:guided-product';
 
   function isProduct(p) { return Object.prototype.hasOwnProperty.call(PRODUCTS, p); }
@@ -161,8 +146,13 @@
       if (!s.companion) return;
       links.push('<a href="' + relToRoot() + withPlace(s.companion.href) + '">' + s.companion.label + '</a> (step ' + s.num + ')');
     });
+    // Who can afford to buy and the land value: no slot of their own since the rail has five (4 Dec 2026).
+    var prod = getProduct() || DEFAULT_PRODUCT, also = ROUTE_ALSO[prod] || {};
+    Object.keys(also).forEach(function (n) {
+      links.push('<a href="' + relToRoot() + withPlace(also[n].href) + '">' + also[n].label + '</a>');
+    });
     return links.length
-      ? '<p class="wf-companions">For the for-sale homes, also: ' + links.join(' \u00b7 ') + '</p>'
+      ? '<p class="wf-companions">' + (prod === 'for-sale' ? 'Also for homes for sale: ' : 'For the for-sale homes, also: ') + links.join(' \u00b7 ') + '</p>'
       : '';
   }
 
@@ -249,7 +239,8 @@
    *
    * Derived, not picked. A full-size step is min-width 80px and a connector
    * min-width 20px, so N steps need (N * 80) + ((N - 1) * 20) plus the wrap's
-   * 36px of side padding. At seven steps that is 716px.
+   * 36px of side padding. At five steps that is 516px; at the seven the rail
+   * had before 4 Dec 2026 it was 716px.
    *
    * It used to be a literal 480, sized for six steps when the rail had five.
    * Adding step 7 (#1715) pushed the minimum from 580px to 680px, which opened
@@ -331,8 +322,9 @@
     // Derived from STEPS, so a reorder moves the numbers here too. A parallel
     // literal used to live at this line and survived the #1620 reorder pointing
     // at the wrong steps — a finished jurisdiction would have ticked the finder.
-    // "opportunity" is a forward-compat key; WorkflowState doesn't write it
-    // today, so the optional Opportunity Finder step is never ticked.
+    // Five steps since 4 Dec 2026: the Opportunity Finder ('opportunity', never
+    // written by WorkflowState) and the Scenario Builder ('scenario') are parts of
+    // steps 1 and 2, which are done when 'jurisdiction' and 'hsa' are.
     var map = {};
     for (var m = 0; m < STEPS.length; m++) { map[STEPS[m].key] = STEPS[m].num; }
     var keys = Object.keys(map);
@@ -353,7 +345,7 @@
 
   /* ── Build HTML for a single step ──────────────────────────────────────── */
 
-  function buildStepHtml(step, activeStep, doneSteps, onCompanion) {
+  function buildStepHtml(step, activeStep, doneSteps, onCompanion, pageLabel) {
     var isDone   = (doneSteps.indexOf(step.num) !== -1);
     var isActive = (step.num === activeStep);
 
@@ -365,7 +357,8 @@
     var numText   = isDone ? '\u2713' : String(step.num);
     // On a companion page (the for-sale study inside a mixed route) the active
     // slot is named for the page the reader is on.
-    var labelText = (isActive && onCompanion && step.companion) ? step.companion.label : step.label;
+    // A page listed under the rail (Land Value) names itself on the slot it belongs with.
+    var labelText = (isActive && pageLabel) ? pageLabel : (isActive && onCompanion && step.companion) ? step.companion.label : step.label;
 
     // Done and upcoming steps (not the active step) get links; active stays div
     var useLink = !isActive;
@@ -392,7 +385,7 @@
 
   /* ── Build complete progress bar HTML ───────────────────────────────────── */
 
-  function buildHtml(activeStep, doneSteps, onCompanion) {
+  function buildHtml(activeStep, doneSteps, onCompanion, pageLabel) {
     var parts = [];
     var route = currentSteps();
     var i;
@@ -400,7 +393,7 @@
       if (i > 0) {
         parts.push('<div class="wf-step-connector"></div>');
       }
-      parts.push(buildStepHtml(route[i], activeStep, doneSteps, onCompanion));
+      parts.push(buildStepHtml(route[i], activeStep, doneSteps, onCompanion, pageLabel));
     }
     return (
       '<div class="wf-progress-wrap">' +
@@ -480,7 +473,7 @@
       var step = parseInt(activeStep, 10) || 1;
       var done = resolveDoneSteps(step, options);
 
-      container.innerHTML = buildHtml(step, done, !!(options && options.companion));
+      container.innerHTML = buildHtml(step, done, !!(options && options.companion), options && options.label);
 
       // Remember args so refresh() can re-render without caller knowledge
       _lastArgs[containerId] = { activeStep: step, options: options || null };

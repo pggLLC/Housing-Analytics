@@ -3485,7 +3485,7 @@
     fullReport(b.getAttribute('data-hna-report'), b.getAttribute('data-hna-g'), b);
   });
 
-  // The seven-step bar, the working place and the slim bar live in site/step-bar.js, which pages outside the hubs
+  // The step bar, the working place and the slim bar live in site/step-bar.js, which pages outside the hubs
   // (the full Market Analysis) load too, so every step draws the same bar.
   var Step = global.LabStep, PATH = Step.PATH, WORK_KEY = Step.WORK_KEY, MEMBER_KEY = Step.MEMBER_KEY;
   var working = Step.working, setWorking = Step.setWorking, clearWorking = Step.clearWorking, stepPath = Step.path;

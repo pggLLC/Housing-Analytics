@@ -847,7 +847,7 @@
    * Save the current pick as the project's jurisdiction.
    *
    * Runs on every pick, not only on Continue. Step 1 has other ways out — the
-   * "Step 1 of 7 · Go on to Opportunity Finder" box, the step rail, the site
+   * "Go on to Opportunity Finder" box (then "Step 1 of 7"; five steps since 4 Dec 2026), the step rail, the site
    * nav — and until 2026-09-25 each of them left with nothing saved: the
    * header still read "+ Choose jurisdiction" after a pick, and steps 3-7
    * showed the State of Colorado. Following the numbered steps, 1 then 2,

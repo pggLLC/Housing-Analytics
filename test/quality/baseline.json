@@ -180,10 +180,8 @@
   },
   "steps": {
    "step 1 page: select-jurisdiction.html / #/places": 1,
-   "step 2 page: lihtc-opportunity-finder.html / #/finder": 1,
-   "step 5 page: hna-scenario-builder.html / #/places/scenario": 1,
-   "step 6 page: deal-calculator.html / #/deal-calculator": 1,
-   "step 7 page: recommendation.html / #/recommendation": 1
+   "step 4 page: deal-calculator.html / #/deal-calculator": 1,
+   "step 5 page: recommendation.html / #/recommendation": 1
   }
  }
 }

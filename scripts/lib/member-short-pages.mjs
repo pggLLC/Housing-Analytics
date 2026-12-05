@@ -247,7 +247,9 @@ export function shortPage(file, html) {
   if (TOOLS[file]) {
     const html = inChrome(toolPage(file, TOOLS[file]), file);
     // After the chrome's scripts: the bar links each step through hub/lab-config.js (LAB_PORT), as on the full page.
-    return TOOLS[file].step ? html.replace(/<\/body>(?![\s\S]*<\/body>)/, STEP_SCRIPTS + '</body>') : html;
+    // The chrome already loads hub/step-bar.js (the menu's working place, scripts/build-member-chrome.mjs): load it once.
+    const steps = /src="\/?hub\/step-bar\.js"/.test(html) ? STEP_SCRIPTS.replace('<script src="hub/step-bar.js"></script>\n', '') : STEP_SCRIPTS;
+    return TOOLS[file].step ? html.replace(/<\/body>(?![\s\S]*<\/body>)/, steps + '</body>') : html;
   }
   if (LONG[file]) return longPage(file, html);
   throw new Error(`member-short-pages: no short page for ${file}`);

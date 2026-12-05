@@ -57,8 +57,8 @@
       var product = WP && WP.getProduct();
       if (product !== 'for-sale' && product !== 'mixed') return;
       document.getElementById('forSaleRouteProgress').hidden = false;
-      // In a rental and for-sale project this page sits beside step 5's rental page.
-      WP.render('forSaleRouteProgress', 5, { companion: product === 'mixed' });
+      // Land Value has no step of its own since the rail has five (4 Dec 2026): it belongs with step 4, the deal.
+      WP.render('forSaleRouteProgress', 4, { companion: product === 'mixed', label: 'Land Value' });
     });
   </script>
 

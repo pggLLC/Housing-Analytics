@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- member-chrome:theme (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<script>/* Light or dark, before the page paints (the site's own key and classes). */
+try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' || s === 'light') document.documentElement.classList.add(s + '-mode'); } catch (e) {}</script>
+<!-- /member-chrome:theme -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#096e65" media="(prefers-color-scheme: light)">
@@ -248,7 +252,7 @@
   <script src="js/components/workflow-progress.js" defer></script>
   <script src="js/components/lihtc-tips.js" defer></script>
   <script src="js/components/data-vintage-badge.js" defer></script>
-  <script src="js/components/analytics.js" data-step="3" data-step-label="housing_needs_assessment"></script>
+  <script src="js/components/analytics.js" data-step="2" data-step-label="housing_needs_assessment"></script>
   <script defer src="js/components/page-context.js"></script>
   <!-- Per-chart "Methodology" ℹ popover — what / source / method /
        drift / caveats for each major HNA stat or chart. Attached
@@ -299,14 +303,11 @@
   <script defer src="js/components/jurisdiction-url-context.js"></script>
   <script defer src="js/components/census-link-geo.js"></script>
   <script defer src="js/components/next-action-cta.js" data-next-action-auto="true" data-from-page="hna"></script>
-  <script defer src="js/navigation.js"></script>
   <script defer src="js/components/inline-glossary.js"></script>
   <script defer src="js/components/table-header-tips.js"></script>
   <script defer src="js/components/table-sort.js"></script>
   <script src="js/components/rent-triangulation.js"></script>
   <script src="js/components/mhi-ami-clarifier.js"></script>
-  <script defer src="js/dark-mode-toggle.js"></script>
-  <script defer src="js/mobile-menu.js"></script>
   <script defer src="js/prop123-historical-tracker.js"></script>
   <!-- Shared Prop 123 jurisdiction loader/lookup; the map-specific initializer
        exits on this page, while HNA reuses its cached policy-data path. -->
@@ -411,50 +412,58 @@
   <script defer src="js/hna/hna-workflow-autosave.js"></script>
   <script defer src="js/housing-needs-assessment.js"></script>
   <script defer src="js/components/workflow-next-action.js"></script>
+<!-- member-chrome:head (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="hub/palette.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+<style>@import url("hub/shell.css") layer(hub); @import url("hub/visual-pass.css") layer(hub); @import url("hub/templates.css") layer(hub); @import url("hub/look.css") layer(hub);</style>
+<link rel="stylesheet" href="css/member-chrome.css">
+<style>/* The header and footer keep the new pages' small-print colour (hub/palette.css, read at build). */
+:is(.skip-link, .site-header, .site-footer) { --muted: #64748B; }
+@media screen and (prefers-color-scheme: dark) { :root:not(.light-mode) :is(.skip-link, .site-header, .site-footer) { --muted: #A3AFBD; } }
+@media screen { :root.dark-mode :is(.skip-link, .site-header, .site-footer) { --muted: #A3AFBD; } }</style>
+<!-- /member-chrome:head -->
 </head>
 <body data-page-update-key="hna"
-      data-page-source="Census ACS · HUD · DOLA · LEHD">
+      data-page-source="Census ACS · HUD · DOLA · LEHD" class="chrome-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
+<!-- member-chrome:header (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<header class="site-header">
+  <a class="brand" href="index.html">COHO Analytics</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav id="site-nav" class="site-nav" aria-label="Main"></nav>
+  <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark</button>
+</header>
+<!-- /member-chrome:header -->
 
-  <header class="site-header">
-    <!-- Injected by navigation.js -->
-  </header>
 
-  <!-- Workflow progress bar (Step 3 of 7) — outside <main class="js-glossary-auto"> so it sticks independently -->
+  <!-- Workflow progress bar (Step 2 of 5) — outside <main class="js-glossary-auto"> so it sticks independently -->
   <div class="wf-progress-wrap" id="hnaWorkflowProgress">
     <div class="wf-progress-steps" role="navigation" aria-label="Workflow steps">
       <a class="wf-step" href="select-jurisdiction.html" data-step="1">
         <span class="wf-step__num">1</span>
-        <span class="wf-step__label">Jurisdiction</span>
+        <span class="wf-step__label">Pick a place</span>
       </a>
       <div class="wf-step-connector"></div>
-      <a class="wf-step" href="lihtc-opportunity-finder.html" data-step="2">
+      <div class="wf-step wf-step--active" data-step="2" aria-current="step">
         <span class="wf-step__num">2</span>
-        <span class="wf-step__label">Opportunity Finder</span>
-      </a>
-      <div class="wf-step-connector"></div>
-      <div class="wf-step wf-step--active" data-step="3" aria-current="step">
-        <span class="wf-step__num">3</span>
-        <span class="wf-step__label">Needs Assessment</span>
+        <span class="wf-step__label">Your town’s housing needs</span>
       </div>
       <div class="wf-step-connector"></div>
-      <a class="wf-step" href="deal-market-analysis.html" data-step="4">
+      <a class="wf-step" href="deal-market-analysis.html" data-step="3">
+        <span class="wf-step__num">3</span>
+        <span class="wf-step__label">Market study</span>
+      </a>
+      <div class="wf-step-connector"></div>
+      <a class="wf-step" href="deal-calculator.html" data-step="4">
         <span class="wf-step__num">4</span>
-        <span class="wf-step__label">Market Analysis</span>
-      </a>
-      <div class="wf-step-connector"></div>
-      <a class="wf-step" href="hna-scenario-builder.html" data-step="5">
-        <span class="wf-step__num">5</span>
-        <span class="wf-step__label">Scenarios</span>
-      </a>
-      <div class="wf-step-connector"></div>
-      <a class="wf-step" href="deal-calculator.html" data-step="6">
-        <span class="wf-step__num">6</span>
         <span class="wf-step__label">Deal Calculator</span>
       </a>
       <div class="wf-step-connector"></div>
-      <a class="wf-step" href="recommendation.html" data-step="7">
-        <span class="wf-step__num">7</span>
+      <a class="wf-step" href="recommendation.html" data-step="5">
+        <span class="wf-step__num">5</span>
         <span class="wf-step__label">Recommendation</span>
       </a>
     </div>
@@ -2706,11 +2715,11 @@
     <section class="hna-continue-panel" id="hnaContinuePanel">
       <div class="hna-continue-panel__inner">
         <div class="hna-continue-panel__text">
-          <!-- Step 3: the rail numbers this page 3 of 6 (F21 moved Opportunity
-               Finder to step 1 and this label was not moved with it). A reader
-               who has just been told they are on step 3 should not then be
-               asked whether step 2 is complete. -->
-          <strong>Step 3 complete?</strong>
+          <!-- Step 2: the rail numbers this page 2 of 5 (five steps since
+               4 Dec 2026; 3 of 6 when F21 moved Opportunity Finder to step 1 and
+               this label was not moved with it). A reader who has just been
+               told which step they are on should not be asked about another. -->
+          <strong>Step 2 complete?</strong>
           <span id="hnaContinueDesc">Save your Housing Needs Assessment findings to this project.</span>
         </div>
         <!-- One "next" per page: the part's own handoff above names the next
@@ -2728,6 +2737,13 @@
       </div>
     </section>
   </main>
+<!-- member-chrome:footer (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<footer class="site-footer">
+  <p class="footer-terms">COHO Analytics is free to use and offered as-is, with no warranty. It isn’t legal, tax or financial advice, and pggLLC isn’t liable for what you do with it. Using the site means you accept the terms.</p>
+  <p class="footer-links"><a class="footer-link" href="terms-of-use.html">Terms of use</a> <a class="footer-link" href="privacy-policy.html">Privacy</a> <a class="footer-link" href="sitemap.html">Site map</a> <a class="footer-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfC1m7Y1_b3VL_U9rOg8f0nIE14RVg8qm4gvhQaG2Qw8vVOdw/viewform">Questions or feedback</a> <a class="footer-link" href="mailto:info@cohoanalytics.com">info@cohoanalytics.com</a> <a class="footer-link" href="#" lang="es" title="Español: traducción automática de Google">Español</a> <a class="footer-link" href="https://coho-backend.communityplanner.workers.dev/">Member sign in</a></p>
+  <p>Developed and maintained by <a class="footer-link" href="https://pggllc.org">pggLLC</a>.</p>
+</footer>
+<!-- /member-chrome:footer -->
 <script defer src="js/audit-hook.js"></script>
 <script>
 (function () {
@@ -3951,7 +3967,7 @@
     updateJurisdictionBanner();
     updateWorkflowStepState();
     // Fix #2: update progress bar step completion from WorkflowState
-    if (window.WorkflowProgress) WorkflowProgress.refreshSteps('hnaWorkflowProgress', 3);
+    if (window.WorkflowProgress) WorkflowProgress.refreshSteps('hnaWorkflowProgress', 2);
 
     // The assessment counts as done once it has been read: save the snapshot
     // automatically when the headline stats have rendered for the selected
@@ -3962,7 +3978,7 @@
       HnaWorkflowAutosave.init({
         save: function () {
           var ok = saveHnaToProject();
-          if (ok && window.WorkflowProgress) WorkflowProgress.refreshSteps('hnaWorkflowProgress', 3);
+          if (ok && window.WorkflowProgress) WorkflowProgress.refreshSteps('hnaWorkflowProgress', 2);
           return ok;
         }
       });
@@ -4015,8 +4031,19 @@
 </script>
 
 
-  <footer class="site-footer">
-    <!-- Injected by navigation.js -->
-  </footer>
+<!-- member-chrome:scripts (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<script type="module">/* The glossary and the header announcement, as js/navigation.js did them. */
+if (!document.getElementById('glossary-script')) { const gs = document.createElement('script'); gs.id = 'glossary-script'; gs.src = 'js/glossary.js'; document.body.appendChild(gs); }
+document.dispatchEvent(new CustomEvent('nav:rendered'));</script>
+<script src="hub/lab-config.js"></script>
+<script src="hub/page-chrome.js"></script>
+<script src="hub/step-bar.js"></script>
+<script>(function () { var S = window.LabStep, W = window.WorkflowState, G = /^08\d{3}(\d{2})?$/, a = ''; if (!S || !S.working || !S.setWorking) return;
+  try { a = new URLSearchParams(location.search).get('geoid') || ''; } catch (e) { /* no address */ }
+  if (G.test(a)) { var w = S.working(); if (!w || w.geoid !== a) S.setWorking(a, ''); return; }
+  if (S.working() || !W || !W.getJurisdiction) return;
+  try { var j = W.getJurisdiction() || {}, g = String(j.geoid || ''); if (/^08\d{3}(\d{2})?$/.test(g)) S.setWorking(g, String(j.name || j.displayName || '')); } catch (e) { /* no saved place */ } })();</script>
+<script src="hub/nav.js"></script>
+<!-- /member-chrome:scripts -->
 </body>
 </html>

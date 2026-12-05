@@ -13,9 +13,9 @@
  *     (the trail back to Build a deal);
  *  3. every id on the old page is on the new one, except the old step bar's, which the new pages' bar replaces;
  *  4. the same scripts load in the same order, less the three the new header replaces, plus the new header's
- *     three, the seven-step bar's two, the place row's, and the calculator hand-off's two (section 10); the glossary,
+ *     three, the step bar's two, the place row's, and the calculator hand-off's two (section 10); the glossary,
  *     which js/navigation.js used to load, is loaded the same way;
- *  5. the seven-step bar is the new pages' own, in the old bar's place, with the same seven steps, so it looks and
+ *  5. the step bar is the new pages' own, in the old bar's place, with the same steps, so it looks and
  *     sits as on every other step (paul, 15 Nov 2026); every other link the old page offers is on the new one;
  *  6. the header and footer are the hub pages' own, and the visit is counted once;
  *  7. the place the visitor is working on and the saved projects, which the old header's pill showed, are in a row
@@ -72,7 +72,7 @@ DROPPED.forEach(f => { ok(oldScripts.includes(f), 'market-analysis.html no longe
 ADDED.forEach(f => ok(newScripts.includes(f), 'the new page does not load ' + f));
 assert.deepEqual(newScripts.filter(f => !ADDED.includes(f)), oldScripts.filter(f => !DROPPED.includes(f)), 'the new page loads different scripts, or in a different order');
 checks++;
-ok(newScripts.slice(-6).join() === 'hub/lab-config.js,hub/page-chrome.js,hub/nav.js,hub/step-bar.js,js/components/ma-step-bar.js,js/components/ma-section-nav.js', 'the new header\'s scripts, then the seven-step bar\'s, then the section row\'s, must load last, in order');
+ok(newScripts.slice(-6).join() === 'hub/lab-config.js,hub/page-chrome.js,hub/nav.js,hub/step-bar.js,js/components/ma-step-bar.js,js/components/ma-section-nav.js', 'the new header\'s scripts, then the step bar\'s, then the section row\'s, must load last, in order');
 // The page's own inline scripts ride along unchanged.
 const inline = html => [...html.matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1].trim()).filter(Boolean);
 const newInline = inline(newPage).filter(s => !/coho-analytics-scheme|glossary-script/.test(s));
@@ -89,15 +89,15 @@ ok(/<link rel="icon" href="favicon\.svg"/.test(newPage) && fs.existsSync(path.jo
 assert.deepEqual(newInline, inline(oldPage), 'an inline script differs between the two pages');
 checks++;
 
-// 5. The seven-step bar is the new pages' own (hub/step-bar.js), drawn by js/components/ma-step-bar.js into an empty
-//    block where the old page has its bar, so all seven steps draw the same bar in the same place (paul, 15 Nov 2026:
-//    it looked and sat differently here). The lab's qa/journey-steps.js walks the seven steps in a browser.
+// 5. The step bar is the new pages' own (hub/step-bar.js), drawn by js/components/ma-step-bar.js into an empty
+//    block where the old page has its bar, so every step draws the same bar in the same place (paul, 15 Nov 2026:
+//    it looked and sat differently here). The lab's qa/journey-steps.js walks the steps in a browser.
 const barOf = html => (/<div class="wf-progress-wrap" id="maWorkflowProgress">[\s\S]*?\n  <\/div>\n/.exec(html) || [''])[0];
 const oldBar = barOf(oldPage);
-ok(oldBar.length > 0, 'market-analysis.html no longer has its seven-step bar; update the build script');
+ok(oldBar.length > 0, 'market-analysis.html no longer has its step bar; update the build script');
 ok(barOf(newPage) === '', 'the new page still carries the old page\'s step bar');
 ok(/\n  <div id="maStepBar" class="ma-step-bar"><\/div>\n/.test(newPage) && newPage.indexOf('id="maStepBar"') < newPage.indexOf('id="maPlaceRow"'),
-  'the new page has no empty block for the seven-step bar above the place row, where the old bar sat');
+  'the new page has no empty block for the step bar above the place row, where the old bar sat');
 {
   const vm = await import('node:vm');
   const win = {};
@@ -106,14 +106,14 @@ ok(/\n  <div id="maStepBar" class="ma-step-bar"><\/div>\n/.test(newPage) && newP
   const oldNames = [...oldBar.matchAll(/wf-step__label">([^<]+)</g)].map(m => m[1].trim());
   ok(PATH && PATH.map(s => s[0]).join() === oldNames.join(), 'the new bar\'s steps (' + (PATH || []).map(s => s[0]).join(', ') + ') are not the old bar\'s (' + oldNames.join(', ') + ')');
   const mine = PATH && PATH.findIndex(s => s[3] === 'deal-market-analysis.html');
-  ok(mine === oldNames.indexOf('Market Analysis'), 'the new bar does not send its Market Analysis step to this page');
+  ok(mine === oldNames.indexOf('Market study'), 'the new bar does not send its Market study step to this page');
   ok(/Step\.mount\(el, AT\b/.test(read('js/components/ma-step-bar.js')) && /var AT = 'deal-market-analysis\.html'/.test(read('js/components/ma-step-bar.js')),
     'js/components/ma-step-bar.js does not draw the bar with this page as the step it is on');
   ok(PATH && PATH.every(s => s[2] || s[3]), 'a step of the new bar links nowhere');
 }
 // The bar follows the page's place and product as they change (Codex P2s on #2878). With no place in the address, it
 // is drawn from the open project or the chosen county, so opening another project draws it again; and a for-sale or
-// mixed product sends four steps to the ownership tools as the old bar did (js/components/workflow-progress.js).
+// mixed product sends two steps to the ownership tools (five steps, 4 Dec 2026) as the old bar did (js/components/workflow-progress.js).
 {
   const { JSDOM } = await import('jsdom');
   const dom = new JSDOM('<!doctype html><body><div id="maStepBar" class="ma-step-bar"></div></body>', { runScripts: 'outside-only', url: 'https://cohoanalytics.com/deal-market-analysis.html' });
@@ -127,14 +127,14 @@ ok(/\n  <div id="maStepBar" class="ma-step-bar"><\/div>\n/.test(newPage) && newP
   if (w.document.readyState === 'loading') await new Promise(r => w.document.addEventListener('DOMContentLoaded', r));
   const links = () => [...w.document.querySelectorAll('#maStepBar .step-path ol > li')].map(li => { const a = li.querySelector('a.sp-box'); return a ? a.getAttribute('href') : null; });
   const titles = () => [...w.document.querySelectorAll('#maStepBar .sp-title')].map(t => t.firstChild.textContent.trim());
-  ok(/deal-calculator\?g=08077$/.test(links()[5]), 'the bar is not drawn on the open project (Mesa): ' + links()[5]);
+  ok(/deal-calculator\?g=08077$/.test(links()[3]), 'the bar is not drawn on the open project (Mesa): ' + links()[3]);
   ctx = { geoid: '08013', fips: '08013', displayName: 'Boulder County' };
   w.document.dispatchEvent(new w.CustomEvent('workflow:project-loaded', { detail: { id: 'b' } }));
-  ok(/deal-calculator\?g=08013$/.test(links()[5]) && /Boulder/.test(w.document.querySelector('#maStepBar .sp-place').textContent),
-    'opening another project left the bar on the last one: ' + links()[5] + ' / ' + w.document.querySelector('#maStepBar .sp-place').textContent);
+  ok(/deal-calculator\?g=08013$/.test(links()[3]) && /Boulder/.test(w.document.querySelector('#maStepBar .sp-place').textContent),
+    'opening another project left the bar on the last one: ' + links()[3] + ' / ' + w.document.querySelector('#maStepBar .sp-place').textContent);
   ctx = { geoid: '08045', fips: '08045', displayName: 'Garfield County' };
   w.document.dispatchEvent(new w.CustomEvent('sitestate:county-changed'));
-  ok(/deal-calculator\?g=08045$/.test(links()[5]), 'choosing another county left the bar on the last place: ' + links()[5]);
+  ok(/deal-calculator\?g=08045$/.test(links()[3]), 'choosing another county left the bar on the last place: ' + links()[3]);
   // The old bar's for-sale route, read from the code that drew it.
   const wp = new JSDOM('<!doctype html><main></main>', { runScripts: 'outside-only', url: 'https://cohoanalytics.com/' });
   wp.window.localStorage.setItem('coho:guided-product', 'for-sale');
@@ -145,17 +145,20 @@ ok(/\n  <div id="maStepBar" class="ma-step-bar"><\/div>\n/.test(newPage) && newP
   const t = titles(), l = links();
   oldRoute.forEach((s, i) => {
     // This page's own step stays itself, as on the old bar (checked below).
-    if (!s.routed || i === 3) return;
+    if (!s.routed || i === 2) return;
     ok(t[i] === s.label, 'for-sale step ' + (i + 1) + ' reads "' + t[i] + '"; the old bar read "' + s.label + '"');
     const want = s.href.replace(/(#.*)?$/, m => (s.href.split('#')[0].includes('?') ? '&' : '?') + 'geoid=08045' + m);
+    // The deal step's for-sale tool is the for-sale deal calculator, its own screen in the new format (#/sale-deal,
+    // paul's rent-or-own paths, 4 Dec 2026); the old bar opens the same calculator's ownership mode.
+    if (s.key === 'deal') { ok(l[i] === '#/sale-deal', 'for-sale step ' + (i + 1) + ' links ' + l[i] + ', not the for-sale deal calculator'); return; }
     ok(l[i] === want, 'for-sale step ' + (i + 1) + ' links ' + l[i] + '; the old bar linked ' + want);
   });
-  ok(oldRoute.filter(s => s.routed).length === 4, 'the old bar\'s for-sale route no longer replaces four steps; update hub/step-bar.js OWN to match');
-  ok(t[3] === 'Market Analysis' && l[3] === null, 'with a for-sale product this page is no longer its own step');
+  ok(oldRoute.filter(s => s.routed).length === 2, 'the old bar\'s for-sale route no longer replaces two steps (five steps, 4 Dec 2026); update hub/step-bar.js OWN to match');
+  ok(t[2] === 'Market study' && l[2] === null, 'with a for-sale product this page is no longer its own step');
   w.localStorage.setItem('coho:guided-product', 'mixed');
   w.document.dispatchEvent(new w.CustomEvent('workflow:product-changed', { detail: { product: 'mixed' } }));
   const also = w.document.querySelector('#maStepBar .sp-also');
-  ok(also && [...also.querySelectorAll('a')].map(a => a.textContent).join() === 'Ownership Need,For-Sale Market Study,Land Value,For-Sale Feasibility' && titles()[5] === 'Deal Calculator',
+  ok(also && [...also.querySelectorAll('a')].map(a => a.textContent).join() === 'For-Sale Market Study,For-sale deal calculator,Ownership Need,Land Value' && titles()[3] === 'Deal Calculator',
     'a mixed project does not keep the rental steps and list the ownership tools under the bar');
   w.close(); wp.window.close();
 }
@@ -171,7 +174,7 @@ ok(part(newPage, /<header class="site-header">[\s\S]*?<\/header>/, 'no header') 
 ok(part(newPage, /<footer class="site-footer">[\s\S]*?<\/footer>/, 'no footer') === part(hubPage, /<footer class="site-footer">[\s\S]*?<\/footer>/, 'no hub footer'), 'the footer is not the hub pages\' footer');
 ok(/<body[^>]*\sdata-menu="deal"/.test(newPage), 'the page does not name its menu (data-menu="deal")');
 ok(/<link rel="canonical" href="https:\/\/cohoanalytics\.com\/deal-market-analysis\.html">/.test(newPage), 'no canonical address');
-// The menus and the seven-step bar send visitors here (section 9), so search engines may list it.
+// The menus and the step bar send visitors here (section 9), so search engines may list it.
 ok(!/<meta name="robots"[^>]*noindex/.test(newPage), 'the page every link now opens is hidden from search');
 ['hub/palette.css', 'css/pages/market-analysis-hub.css'].forEach(f => { ok(newPage.includes('href="' + f + '"'), 'the page does not load ' + f); ok(fs.existsSync(path.join(root, f)), f + ' is missing'); });
 // The new pages' sheets come in a cascade layer, so they can never restyle the tool: an unlayered rule (every rule in
@@ -181,7 +184,7 @@ ok(!/<meta name="robots"[^>]*noindex/.test(newPage), 'the page every link now op
   ok(!newPage.includes('href="' + f + '"'), f + ' is also linked outside the layer, where it would restyle the tool');
   ok(fs.existsSync(path.join(root, f)), f + ' is missing');
 });
-// An open header menu must paint above the tool: above its seven-step bar, its sticky section row and its map. The
+// An open header menu must paint above the tool: above its step bar, its sticky section row and its map. The
 // new header is sticky (a stacking context that carries the menus), and on this page it takes the old header's
 // level, which the tool's own sheets stack everything else under.
 {
@@ -195,11 +198,11 @@ ok(!/<meta name="robots"[^>]*noindex/.test(newPage), 'the page every link now op
     .map(m => /z-index:\s*(\d+)/.exec(m[1])).filter(Boolean).map(m => Number(m[1]));
   ok(/position:\s*sticky/.test(headerRule), 'the new header is no longer sticky, so it no longer carries its menus above the page');
   ok(headerZ, 'the bridging sheet no longer gives the header a level of its own on this page');
-  ok(barZ.length > 0, 'css/site-theme.css no longer gives the seven-step bar a z-index the way this reads it');
-  ok(headerZ && barZ.every(z => Number(headerZ[1]) > z), 'the seven-step bar would paint over an open header menu');
+  ok(barZ.length > 0, 'css/site-theme.css no longer gives the step bar a z-index the way this reads it');
+  ok(headerZ && barZ.every(z => Number(headerZ[1]) > z), 'the step bar would paint over an open header menu');
   ok(headerZ && rowZ && Number(headerZ[1]) > Number(rowZ[1]), 'the section row would paint over an open header menu');
   const slimZ = /\.ma-step-bar \.sp-sticky:not\(#_\)\s*\{\s*z-index:\s*(\d+)\s*!important/.exec(bridge);
-  ok(slimZ && headerZ && Number(headerZ[1]) > Number(slimZ[1]) && rowZ && Number(slimZ[1]) > Number(rowZ[1]), 'the seven-step bar\'s slim line must sit above the section row and below an open header menu');
+  ok(slimZ && headerZ && Number(headerZ[1]) > Number(slimZ[1]) && rowZ && Number(slimZ[1]) > Number(rowZ[1]), 'the step bar\'s slim line must sit above the section row and below an open header menu');
 }
 // The header, footer and trail keep the palette's small-print colour, light and dark.
 const mutedLight = /--muted:\s*([^;]+);/.exec(read('hub/palette.css'))[1].trim();
@@ -299,11 +302,11 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
   const ev = new t.w.MouseEvent('click', { bubbles: true, cancelable: true });
   t.q('.ma-place-row__new').dispatchEvent(ev);
   ok(t.calls.join() === 'county null' && !ev.defaultPrevented, '"New project" should clear the county and follow its link');
-  // The open list paints above the map (whose layers go up to 1000) and below the seven-step bar.
+  // The open list paints above the map (whose layers go up to 1000) and below the step bar.
   const bridge = read('css/pages/market-analysis-hub.css');
   const menuZ = /\.ma-place-row__menu\s*\{[^}]*z-index:\s*(\d+)/.exec(bridge);
   const barZ = [...read('css/site-theme.css').matchAll(/\.(?:wf-progress-wrap|workflow-progress)\b[^{}]*\{([^}]*)\}/g)].map(m => /z-index:\s*(\d+)/.exec(m[1])).filter(Boolean).map(m => Number(m[1]));
-  ok(menuZ && Number(menuZ[1]) > 1000 && barZ.every(z => Number(menuZ[1]) < z), 'the open list should sit above the map and below the seven-step bar');
+  ok(menuZ && Number(menuZ[1]) > 1000 && barZ.every(z => Number(menuZ[1]) < z), 'the open list should sit above the map and below the step bar');
 }
 
 // 8. The bridging sheet only lays out what the tool draws. A rule naming an id the tool no longer draws, or written
@@ -337,7 +340,7 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
       .replace(/\b[A-Z_]*_SKIP\s*=\s*\[[^\]]*\]/g, '')));
   ok(stillOld.length === 0, 'these still send visitors to the old page: ' + stillOld.slice(0, 8).join(', '));
   ok(read('js/components/workflow-progress.js').includes("key: 'market',       label: 'Market Analysis',    href: '" + 'deal-market-analysis.html' + "'")
-    || /key: 'market',[^}]*href: 'deal-market-analysis\.html'/.test(read('js/components/workflow-progress.js')), 'step 4 of the seven-step bar does not open the new page');
+    || /key: 'market',[^}]*href: 'deal-market-analysis\.html'/.test(read('js/components/workflow-progress.js')), 'step 4 of the step bar does not open the new page');
   ok(/href: "deal-market-analysis\.html"/.test(read('js/navigation.js')), 'the menu does not open the new page');
   // Scripts that know the Market Analysis link by its file name.
   const reFrom = (f, re, what) => { const m = re.exec(read(f)); ok(m, f + ' no longer ' + what); return m ? new RegExp(m[1]) : /$^/; };

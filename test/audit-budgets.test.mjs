@@ -154,9 +154,9 @@ test('the usability pass covers every step in the step bar', () => {
   // Agreement, not a pinned list: the pages the step bar sends a visitor to
   // must all be measured.
   const rail = read('js/components/workflow-progress.js');
-  // The seven steps of the guided path ("{ num: 1, ... href: 'x.html' }").
+  // The steps of the guided path ("{ num: 1, ... href: 'x.html' }"), five since 4 Dec 2026.
   const steps = [...rail.matchAll(/num:\s*\d+[^}]*?href:\s*'([\w-]+\.html)'/g)].map((m) => m[1]);
-  assert.ok(steps.length >= 7, `found only ${steps.length} step pages in the step bar`);
+  assert.ok(steps.length >= 5, `found only ${steps.length} step pages in the step bar`);
   const src = read('scripts/audit/ux-pass.mjs');
   const listed = src.slice(src.indexOf('UX_PAGES = ['), src.indexOf('];', src.indexOf('UX_PAGES = [')));
   const missing = steps.filter((s) => !listed.includes(`'${s}'`));

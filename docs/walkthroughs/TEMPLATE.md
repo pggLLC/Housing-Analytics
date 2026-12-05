@@ -21,31 +21,23 @@ far more use than nobody having checked. Do not smooth it over.
 For each: what you expected, what you did, where you hesitated or went back,
 and any word you did not know.
 
-### 1. Jurisdiction — `select-jurisdiction.html`
+### 1. Pick a place — `select-jurisdiction.html` (and the Opportunity Finder, `lihtc-opportunity-finder.html`)
 
 <what you expected, what you did, where you hesitated>
 
-### 2. Opportunity Finder — `lihtc-opportunity-finder.html`
+### 2. Your town’s housing needs — `hna-what-housing-exists.html` (and Scenarios, `hna-scenario-builder.html`)
 
 <what you expected, what you did, where you hesitated>
 
-### 3. Needs Assessment — `hna-what-housing-exists.html`
+### 3. Market study — `deal-market-analysis.html`
 
 <what you expected, what you did, where you hesitated>
 
-### 4. Market Analysis — `market-analysis.html`
+### 4. Deal Calculator — `deal-calculator.html`
 
 <what you expected, what you did, where you hesitated>
 
-### 5. Scenarios — `hna-scenario-builder.html`
-
-<what you expected, what you did, where you hesitated>
-
-### 6. Deal Calculator — `deal-calculator.html`
-
-<what you expected, what you did, where you hesitated>
-
-### 7. Recommendation — `recommendation.html`
+### 5. Recommendation — `recommendation.html`
 
 <what you expected, what you did, where you hesitated>
 
