@@ -53,7 +53,9 @@ jobs:
 
       - name: Check the built file
         if: env.HAS_CHANGES == '1'
-        run: python3 -m pytest -q tests/test_build_chfa_apartment_survey.py
+        run: |
+          python3 -m pip install -q pytest
+          python3 -m pytest -q tests/test_build_chfa_apartment_survey.py
 
       - name: Open PR
         if: env.HAS_CHANGES == '1'
