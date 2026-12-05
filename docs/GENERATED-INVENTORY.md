@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T06:57:18.236Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T07:01:12.759Z. Do not edit by hand.
 
 ---
 
@@ -12,12 +12,12 @@
 |------|-------|------|
 | `404.html` | Page not found | COHO Analytics | 8.3 KB |
 | `LIHTC-dashboard.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
-| `about.html` | About | COHO Analytics | 11.5 KB |
+| `about.html` | About | COHO Analytics | 15.0 KB |
 | `affordable-deal-team.html` | Who Does What in a Colorado Affordable Deal | COHO Analytics | 57.7 KB |
 | `apa-white-paper.html` | Deciding About Housing With Public Data: A White Paper for Planners | COHO Analytics | 29.3 KB |
 | `article-co-housing-costs.html` | Colorado Housing Costs: County-Level Analysis | COHO Analytics | 44.6 KB |
-| `article-fair-housing-rollback.html` | Fair Housing Without the Rulebook | COHO Analytics | 23.2 KB |
-| `article-federal-rule-changes.html` | Federal Rule Changes That Would Help Affordable Housing | COHO Analytics | 86.2 KB |
+| `article-fair-housing-rollback.html` | Fair Housing Without the Rulebook | COHO Analytics | 23.4 KB |
+| `article-federal-rule-changes.html` | Federal Rule Changes That Would Help Affordable Housing | COHO Analytics | 87.0 KB |
 | `article-pricing.html` | Tax Credit Equity Markets | COHO Analytics | 13.7 KB |
 | `census-dashboard.html` | Multifamily Lens | COHO Analytics | 17.3 KB |
 | `chfa-portfolio.html` | CHFA Multifamily Portfolio | COHO Analytics | 42.9 KB |
@@ -71,7 +71,7 @@
 | `market-analysis.html` | Market Analysis | COHO Analytics | 159.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.5 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 111.3 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 111.4 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 8.5 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -79,7 +79,7 @@
 | `policy-briefs.html` | Housing News | COHO Analytics | 53.6 KB |
 | `policy-hub.html` | Policy and research · COHO Analytics | 8.6 KB |
 | `preservation.html` | Preservation Inventory | COHO Analytics | 16.7 KB |
-| `privacy-policy.html` | Privacy Policy | COHO Analytics | 13.3 KB |
+| `privacy-policy.html` | Privacy Policy | COHO Analytics | 13.5 KB |
 | `recommendation.html` | Recommendation | COHO Analytics | 14.8 KB |
 | `regional.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `research-brief.html` | Research Brief | COHO Analytics | 34.8 KB |
@@ -101,7 +101,7 @@
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 997.6 KB | ✅ | — |
+| `data/_manifest.json` | 998.1 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -218,7 +218,7 @@
 | `data/deals/fitzsimons-gateway-apartments-aurora.json` | 13.7 KB | ✅ | — |
 | `data/deals/flats-at-sand-creek-colorado-springs.json` | 20.2 KB | ✅ | — |
 | `data/deals/flocrit-decatur-place-denver.json` | 13.8 KB | ✅ | — |
-| `data/deals/fruita-mews-fruita.json` | 4.9 KB | ✅ | — |
+| `data/deals/fruita-mews-fruita.json` | 4.8 KB | ✅ | — |
 | `data/deals/gardenwalk-of-canon-city.json` | 14.9 KB | ✅ | — |
 | `data/deals/gateway-village-fort-morgan.json` | 15.1 KB | ✅ | — |
 | `data/deals/glenwood-gardens-glenwood-springs.json` | 20.3 KB | ✅ | — |
@@ -1821,7 +1821,7 @@
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 437.2 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 10.9 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
-| `data/manifest.json` | 250.8 KB | ✅ | — |
+| `data/manifest.json` | 250.9 KB | ✅ | — |
 | `data/market/aamd-denver-vacancy.json` | 2.2 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_older_rentals_co.json` | 836.4 KB | ✅ | — |
@@ -2882,7 +2882,7 @@
 | `tests/test_chfa_qap_watch.py` | 24.7 KB |
 | `tests/test_co_construction_labor_cost.py` | 10.0 KB |
 | `tests/test_data_plausibility.py` | 23.8 KB |
-| `tests/test_deal_summaries.py` | 4.7 KB |
+| `tests/test_deal_summaries.py` | 3.9 KB |
 | `tests/test_development_activity.py` | 45.6 KB |
 | `tests/test_epa_sld_walk_index.py` | 2.1 KB |
 | `tests/test_estimate_2026.py` | 4.1 KB |
