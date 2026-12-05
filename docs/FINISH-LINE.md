@@ -41,7 +41,7 @@ Five steps, in the order the rail (`js/components/workflow-progress.js` STEPS) s
 | # | Step | Page |
 |---|------|------|
 | 1 | Pick a place | `select-jurisdiction.html` |
-| 2 | Your town’s housing needs | `hna-what-housing-exists.html` |
+| 2 | Housing needs | `hna-what-housing-exists.html` |
 | 3 | Market study | `deal-market-analysis.html` |
 | 4 | Deal Calculator | `deal-calculator.html` |
 | 5 | Recommendation | `recommendation.html` |
