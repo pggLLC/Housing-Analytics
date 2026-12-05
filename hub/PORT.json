@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "4c5c9fd2525333a747b02e749487e8db5c4e4d4f",
+  "commit": "f614d7a57dd054acd60fd523e616789add34e6f9",
   "dirty": false
  },
  "files": {
@@ -119,7 +119,7 @@
   "hub/rent-income.js": "66c1152438f96da197f8d30713b466476849ccee4e467cb1db6d9b7de83e1222",
   "hub/report.js": "7177a729851ccdd025ee9de5f08990e320a5fa0e0be992303a87e82ccf215871",
   "hub/route-catalog.json": "4f8a66cada91f6918bd464c69236bff96f9376a5995b54c7c84a7f80183684c6",
-  "hub/sale-deal.js": "10d081c4d934159874aa3c24b4900421d4aa3f4183f92f227fa52157ea0480b1",
+  "hub/sale-deal.js": "0295382a26c6054e48116fe01bec7cbfdba9252ee76f37bc4315baacb2d3ae82",
   "hub/shell.css": "acf771dd030aa8c9b73b34ca56fa3bdc97bf58c08df9f77b42f901a07fe5f672",
   "hub/shell.js": "0a9a6817d26a3b7b835f2ef2ed78bd267f683bcdc9ad9df1fb0534789fdd6d0a",
   "hub/slider.js": "8af257af0c99e0dd98be109775e5e0c8abc6c61b77e2ad2eae90351001d3c76e",

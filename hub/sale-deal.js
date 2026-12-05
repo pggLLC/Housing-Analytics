@@ -256,10 +256,15 @@
   // becomes the working place (deal-quick-sale.js), so the two stay one place. A link from the calculator sets the
   // county itself and wins.
   var followed = null;
-  function pagePlace() {
+  // The place in the address (#/sale-deal?g=...), else ''.
+  function inAddress() {
     var h = typeof location !== 'undefined' && location ? String(location.hash || '') : '';
     var g = h.indexOf('?') > -1 ? new URLSearchParams(h.split('?')[1]).get('g') || '' : '';
-    if (GEO.test(g)) return g;
+    return GEO.test(g) ? g : '';
+  }
+  function pagePlace() {
+    var g = inAddress();
+    if (g) return g;
     var w = global.LabHna && global.LabHna.working ? global.LabHna.working() : null;
     return w && GEO.test(String(w.geoid || '')) ? String(w.geoid) : '';
   }
@@ -289,7 +294,9 @@
     var head = T.head({ kind: 'tool', crumbs: T.trail('deal', 'Homes for sale', [{ label: 'Deal Calculator', href: '#/deal-calculator' }]), title: 'Homes for sale',
       answer: 'Does a for-sale project close? What each home costs against the price a buyer at the target income can pay, what may fill the gap, and what the public keeps when the home resells.' }) +
       // The for-sale path's step 4 (Codex P2 on HA #3205): the shared step bar, so the path and its next step stay in view.
-      (global.LabHna && global.LabHna.stepPath ? global.LabHna.stepPath(true, '#/sale-deal') : '');
+      // A place in the address becomes the working place, so the bar, its onward links and the County box name one place
+      // (Codex P2 on HA #3205, as deal-tool.js does for the rental calculator).
+      (global.LabHna && global.LabHna.stepPath ? global.LabHna.stepPath(true, '#/sale-deal', inAddress() || undefined) : '');
     if (!Q()) return head;
     Q().load(); load();
     if (failed || Q().failed()) return head + '<p class="callout" role="status">The data did not load (' + esc(failed || Q().failed()) + ').</p>';
