@@ -191,7 +191,7 @@ try {
   ok(!/no gap/.test(words) && /could not be worked out/.test(words), 'an unknown gap is said to be unknown, not "no gap": ' + words);
 
   // The comparison PDF.
-  await tab.evaluate(() => { window.__pdfs.length = 0; });
+  await tab.evaluate(() => { window.__pdfs = []; });
   await tab.click('#dc-mix-options [data-mix-pdf]');
   await tab.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: 30000 });
   const doc = await tab.evaluate(() => window.__pdfs[0]);
