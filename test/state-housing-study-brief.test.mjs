@@ -69,6 +69,10 @@ test('renters and owners are side by side, and the 30,600 headline carries its f
   const many = brief.sections.find((s) => s.id === 'how-many').paragraphs.join(' ');
   assert.match(many, /30,600[^.]*\.[^.]*17,600/);
   assert.match(many, /106,000/);
+  // Codex P1 on #3209: the headline reconciles from the stated parts (Table 12 + Table 11 - the Region III surplus).
+  const n = (s) => Number(s.replace(/,/g, ''));
+  assert.match(many, /9,245/);
+  assert.ok(Math.abs((n('314,350') + n('9,245') - n('17,600')) / 10 - n('30,600')) < 50, 'the stated parts must add up to 30,600 a year');
 });
 
 test('Colorado only: no national comparisons', () => {
