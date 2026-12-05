@@ -205,7 +205,7 @@
   // as the chips did. A row opens the same next steps the chip did; Looking for a home goes straight to Housing help;
   // funders and researchers are one tap away under More roles. All six roles and their links are kept, and an old
   // ?door=rent address still shows that role's next steps.
-  var WHO = { council: ['Town and county staff, councils', 'Your town’s need, ready for a housing plan'],
+  var WHO = { council: ['Town and county staff, councils', 'Your town or county’s need, ready for a housing plan'],
     build: ['Developers and lenders', 'Test a project, find where it fits'],
     operate: ['Housing authorities and nonprofits', 'Homes at risk, and what you can do'],
     fund: ['Funders and investors', 'Where housing money goes, and funded deals'],
@@ -500,7 +500,7 @@
   // is a second link on its step's card ([label, route] at s[5]).
   var STEPS = [
     ['Pick a place', 'Set the place for the analysis. It decides the income limits, HUD Fair Market Rents, QCT and DDA areas, Census figures and CHFA history used everywhere else. No place in mind yet? The Opportunity Finder compares Colorado places on need, recent CHFA investment, basis boost, size and local capacity, for a 4% bond or a 9% competitive deal.', '#/places', 'Pick a place', null, ['Find one with the Opportunity Finder', '#/finder']],
-    ['Your town’s housing needs', 'Who needs housing: incomes, cost burden, renters and owners, the gap between what exists and what is needed, 10-year demand, and a recommended income mix. Growth scenarios compare 20-year forecasts under baseline, low and high growth; in Colorado, tax credit homes stay affordable for at least 30 years, 40 for 9% deals, so lenders and CHFA look for demand that lasts.', '#/place/0828745', 'Open Fruita’s assessment', ['CHFA 2027–28 QAP', 'https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US'], ['Change the forecast', '#/places/scenario']],
+    ['Housing needs', 'Who needs housing: incomes, cost burden, renters and owners, the gap between what exists and what is needed, 10-year demand, and a recommended income mix. Growth scenarios compare 20-year forecasts under baseline, low and high growth; in Colorado, tax credit homes stay affordable for at least 30 years, 40 for 9% deals, so lenders and CHFA look for demand that lasts.', '#/place/0828745', 'Open Fruita’s assessment', ['CHFA 2027–28 QAP', 'https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US'], ['Change the forecast', '#/places/scenario']],
     ['Rental market check', 'Renters and the homes priced for them, rents against the tax credit limit, tax credit supply and a capture rate, with a market area you can draw. CHFA requires a market study with every application. The full Market Analysis, which scores a site, is a member tool.', '#/market', 'Run a market check'],
     ['Deal Calculator', 'Size the capital stack: credit equity, the permanent loan from net operating income, and the gap soft funding must fill. Compare 9% and 4% side by side, or size an ownership subsidy.', '#/deal-calculator', 'Open the Deal Calculator'],
     ['Recommendation', 'The earlier steps on one page: what the public data says the place needs, what you recorded, and what the data cannot answer. Prints for a council or a board.', '#/recommendation', 'See the recommendation']

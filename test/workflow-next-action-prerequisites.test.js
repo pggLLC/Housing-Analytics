@@ -127,7 +127,7 @@ run('and it carries the reader back to the page they asked for', () => {
 run('a jurisdiction in the URL counts as the prerequisite met', () => {
   const r = render('deal-calculator.html', [], { jurisdictionInUrl: true });
   assert.ok(!/wf-next-action--skipped/.test(r.cls), r.text);
-  assert.match(r.text, /Optional context not yet run: Your town\u2019s housing needs, Market study\./);
+  assert.match(r.text, /Optional context not yet run: Housing needs, Market study\./);
 });
 
 run('nothing skipped: plain current-step guidance, no context line', () => {

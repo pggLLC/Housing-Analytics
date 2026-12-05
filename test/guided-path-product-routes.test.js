@@ -101,7 +101,7 @@ test('hard-coded rails follow the choice, except the page the reader is on', () 
   assert.strictEqual(label(3), 'For-Sale Market Study');
   assert.strictEqual(href(3), 'for-sale-market-study.html');
   assert.strictEqual(label(4), 'For-sale deal calculator');
-  assert.strictEqual(label(2), 'Your town\u2019s housing needs', 'the active slot is left alone');
+  assert.strictEqual(label(2), 'Housing needs', 'the active slot is left alone');
   WP.setProduct('lihtc-rental');
   assert.strictEqual(label(3), 'Market study', 'switching back restores the rental route');
   assert.strictEqual(href(3), 'deal-market-analysis.html');

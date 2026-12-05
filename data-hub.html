@@ -47,7 +47,9 @@ if (!location.hash || location.hash === '#' || location.hash === '#/') history.r
   <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark</button>
 </header>
 <!-- The site's pages use <main id="main-content">; the lab's views draw into #main inside it. -->
-<main id="main-content"><div id="main" tabindex="-1"></div></main>
+<main id="main-content"><div id="main" tabindex="-1"><header class="page-head page-hub" data-template="prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html#/">Home</a></li><li><span aria-current="page">Data and methods</span></li></ol></nav><p class="page-kind">Section</p><h1>Data and methods</h1><p class="page-answer">Where does each number come from, and can I trust it?</p></header></div><!--/first-screen-->
+<script>/* The heading above is #/data's; any other address starts empty, as before. */
+(function () { var h = (location.hash || '#/').split('?')[0].replace(/\/$/, '') || '#'; if (h !== "#/data") document.getElementById('main').innerHTML = ''; })();</script></main>
 <p id="announce" class="visually-hidden" aria-live="polite"></p>
 <footer class="site-footer">
   <p class="footer-terms">COHO Analytics is free to use and offered as-is, with no warranty. It isn’t legal, tax or financial advice, and pggLLC isn’t liable for what you do with it. Using the site means you accept the terms.</p>
