@@ -1,7 +1,7 @@
 {
   "meta": {
-    "updated": "2026-11-18T00:00:00Z",
-    "brief_count": 18,
+    "updated": "2026-12-04T00:00:00Z",
+    "brief_count": 19,
     "methodology": "Human-curated briefs reviewed against linked primary sources. These records are merged with, but not overwritten by, the automated policy-brief pipeline."
   },
   "briefs": [
@@ -6830,6 +6830,283 @@
       "regions": [
         "Colorado",
         "Mountain resort communities"
+      ]
+    },
+    {
+      "id": "co-state-housing-study-2026",
+      "title": "What Colorado's first statewide housing study found",
+      "policy_topic": "Colorado Housing Policy & LIHTC",
+      "is_curated": true,
+      "source_reviewed": true,
+      "generated": "2026-12-04T00:00:00Z",
+      "verified": "2026-12-04",
+      "takeaway": "Colorado's first statewide housing needs assessment, released by the state in November 2026, finds that about one household in three pays more for housing than it can afford. Renters carry the heaviest load: about half of them, against a quarter of owners. The state needs about 314,350 more homes by 2036, but the report says building them for the market alone would not fix prices for households with lower incomes.",
+      "summary": "The Colorado Housing Needs Assessment: Statewide Analysis was written by the State Demography Office with the Division of Housing. It counts 843,100 cost-burdened households in 2026: households that spend more than 30% of their income on housing. About 445,000 are renters and 398,100 are owners. To rent the average apartment without that strain takes an income of $72,900; to buy the median home takes $153,700. Owning was last within reach of a median-income household in 2014, and rents rose faster than renter incomes from 2011 to 2024.",
+      "implications": "For a resident, the study says the strain is real and statewide, and heaviest for renters. For a town, it sets the frame for the local housing needs assessment that most local governments must finish by December 31, 2026. Two things to keep in mind: the state counts how many homes are needed at all incomes, not which incomes they must reach, and its regional figures can hide a town's own picture. COHO's town and county pages break the same questions down further.",
+      "related_data": "data/hna/chas_affordable_available.json",
+      "sections": [
+        {
+          "id": "renters-owners",
+          "heading": "Renters and owners, side by side",
+          "paragraphs": [
+            "Every figure in this table is from the state report, for 2026 unless it says otherwise. Cost-burdened means spending more than 30% of income on housing."
+          ],
+          "table": {
+            "caption": "Renters and owners in Colorado, 2026 (state housing needs assessment)",
+            "columns": [
+              "Measure",
+              "Renters",
+              "Owners",
+              "Report page"
+            ],
+            "rows": [
+              [
+                "Households",
+                "892,200",
+                "1.59 million (64.1%)",
+                "p.74"
+              ],
+              [
+                "Cost-burdened",
+                "About 445,000, half of renters",
+                "398,100, 25% of owners",
+                "p.85"
+              ],
+              [
+                "Income needed",
+                "$72,900 to rent the average apartment",
+                "$153,700 to buy the median home",
+                "p.78"
+              ],
+              [
+                "More homes needed by 2036",
+                "123,925",
+                "190,425",
+                "p.74"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "how-it-changed",
+          "heading": "How it got harder",
+          "paragraphs": [
+            "Owning slipped first. The report says 2014 was the last year a median-income household could buy the median-priced home without spending more than 30% of its income. The gap between what that household earned and what it needed grew from $225 in 2014 to $63,700 in 2023, then eased to $48,100 in 2026.",
+            "Renting got harder more slowly. From 2011 to 2024 the median rent rose 102%, while the median renter's income rose 93%. In 2024 the income needed for the median rent was about 11% more than the median renter earned.",
+            "More homes are on the market now than at any time since 2012, and some prices have fallen. The report says those declines \"have not significantly improved affordability.\""
+          ]
+        },
+        {
+          "id": "how-many",
+          "heading": "How many homes Colorado needs",
+          "paragraphs": [
+            "The report's cleanest figure is 314,350 more homes from 2026 to 2036, about 31,435 a year, for new households and to replace homes that are lost.",
+            "Its headline of 30,600 homes a year is a slightly different number. It also subtracts the 17,600 extra apartments now sitting empty on the Front Range.",
+            "Neither figure includes the state's separate estimate of a 106,000-home shortfall in 2023, measured by how many young adults now share housing who would rather live on their own. That shortfall peaked at 140,000 in 2019.",
+            "The report is plain that building for the market is not enough: the extra homes \"would not necessarily ease current housing affordability issues.\""
+          ]
+        },
+        {
+          "id": "regions",
+          "heading": "Outside the Front Range",
+          "paragraphs": [
+            "The state splits Colorado into four regions. The report says why that matters: \"an apartment available for rent in Denver cannot meet the needs of a family in Grand Junction.\"",
+            "The mountain region has the highest average apartment rent, and the Western Slope and plains still need more apartments, while the Front Range has a surplus."
+          ],
+          "table": {
+            "caption": "The four regions of the state housing needs assessment",
+            "columns": [
+              "Region",
+              "Example counties",
+              "More homes needed, 2026 to 2036",
+              "Average apartment rent, June 2026"
+            ],
+            "rows": [
+              [
+                "I: Western Slope",
+                "Mesa, Garfield, Montrose, Routt",
+                "25,025",
+                "$1,588"
+              ],
+              [
+                "II: Mountains and southwest",
+                "Eagle, Summit, Chaffee, La Plata",
+                "18,825",
+                "$1,884"
+              ],
+              [
+                "III: Front Range",
+                "Denver metro, Larimer, Weld, El Paso, Pueblo",
+                "264,500",
+                "$1,755"
+              ],
+              [
+                "IV: Eastern Plains and San Luis Valley",
+                "Morgan, Logan, Otero, Alamosa",
+                "6,000",
+                "$1,045"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "strain",
+          "heading": "Other signs of strain",
+          "items": [
+            "Evictions tripled, from around 20,000 in 2020 to more than 60,000 in 2025.",
+            "About 13,661 households experiencing homelessness got help from service providers in June 2026.",
+            "About 1,153 homes with affordable rents reach the end of their rules in 2026, and about 4,171 within five years, unless they are preserved.",
+            "Building affordable rentals got more expensive: the average cost per home in tax-credit projects rose 53%, from $325,007 in 2021 to $497,900 in 2025."
+          ]
+        },
+        {
+          "id": "what-coho-adds",
+          "heading": "What the state report does not say",
+          "items": [
+            "Which incomes the homes must reach. The state counts homes needed at all incomes. HUD's data shows Colorado about 119,735 homes short for renters at the lowest incomes, at or below 30% of area median income (HUD CHAS 2018 to 2022). That is a different measure from the 106,000 shortfall; don't add the two.",
+            "Towns and counties. The state reports four regions. COHO's town and county pages show need and cost burden place by place.",
+            "Second homes. COHO reads the mountain region's need figure as counting some homes that will become second homes, because the state holds each region's share of empty homes steady. That is COHO's reading, not something the report says."
+          ]
+        },
+        {
+          "id": "how-to-quote",
+          "heading": "Quoting the report",
+          "items": [
+            "Use 314,350 homes from 2026 to 2036 for the ten-year need, and say that 30,600 a year is net of the Front Range apartment surplus.",
+            "Quote the report, not the state's press release: a few figures differ slightly between the two.",
+            "The report's summary page and its detail pages give different numbers for the owner affordability gap. This brief uses the detail pages."
+          ]
+        }
+      ],
+      "sources": [
+        "Colorado State Demography Office and Division of Housing",
+        "U.S. Department of Housing and Urban Development",
+        "Colorado General Assembly"
+      ],
+      "articles": [
+        {
+          "title": "Colorado Housing Needs Assessment: Statewide Analysis (November 2026)",
+          "source": "Colorado State Demography Office and Division of Housing",
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4"
+        },
+        {
+          "title": "Comprehensive Housing Affordability Strategy (CHAS) data, 2018 to 2022",
+          "source": "U.S. Department of Housing and Urban Development",
+          "link": "https://www.huduser.gov/portal/datasets/cp.html"
+        },
+        {
+          "title": "SB24-174 Sustainable Affordable Housing Assistance (housing needs assessments)",
+          "source": "Colorado General Assembly",
+          "link": "https://leg.colorado.gov/bills/SB24-174"
+        }
+      ],
+      "source_quotes": [
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "Nearly 34% of Colorado households are cost burdened, with the strain falling heaviest on renters (49%) compared to owners (25%). The state currently has 843,100 households that are cost burdened."
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "In 2026, an estimated 25% of all homeowner households, or 398,100, were considered cost burdened in Colorado. Half of all renters are cost burdened, or approximately 445,000 households."
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "This includes 1.59 million owner households (64.1%) and 892,200 renter households (35.9%). By 2036, an additional 314,350 units are needed to meet projected population growth. On average, this equates to about 31,435 units needed each year during the next 10 years. This includes 190,425 owner units and 123,925 renter units (Table 12)."
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "$153,700 Income Needed to buy the median priced home in the current market conditions"
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "$72,900 Income Needed to rent the average priced apartment and spend less than 30% of income on rent."
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "The gap between a household’s income and the income needed to purchase a home rose from a difference of $225 in 2014 to $63,700 in 2023, before falling to $48,100 in 2026 (Figure 33)."
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "From 2011 through 2024, the median gross rent doubled (rose 102%)"
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "Meanwhile, the median renter income rose only 93%."
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "In 2024, the qualifying income needed to afford the median rent in Colorado was roughly 11% higher than the median renter income."
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "While this has led to lower prices in some regions, those declines have not significantly improved affordability."
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "Through 2036, Colorado needs to produce an additional 30,600 units each year to accommodate expected future growth in households."
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "In Region III, which includes Colorado’s Front Range counties, there are currently 17,600 surplus apartment units."
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "An additional 106,000 housing units would be required to meet pent-up demand for housing."
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "The shortfall peaked in 2019 at 140,000 units and has since fallen 24% to 106,000 units as of 2023."
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "Notably, these additional units would not necessarily ease current housing affordability issues"
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "For example, an apartment available for rent in Denver cannot meet the needs of a family in Grand Junction."
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "Total Housing Units 25,025 18,825 264,500 6,000 314,350"
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "Apartment Rent $1,588 1.4% $1,884 0.4% $1,755 -1.6% $1,045 3.9%"
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "In Colorado, tenant evictions have tripled since 2020 across the state, from around 20,000 in 2020 to more than 60,000 in 2025."
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "In June 2026, approximately 13,661 households experiencing homelessness received services in Colorado"
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "As of July 1, 2026, there are approximately 1,153 units expiring in 2026. That number rises to approximately 4,171 units expiring within the next five years that will need to be preserved."
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "tax-credit-supported, affordable multifamily rental developments in Colorado saw a per-unit average cost increase of 53% between 2021 and 2025, from $325,007 to $497,900."
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "Colorado had more inventory of for-sale homes as of July 1, 2026 than any time previously since the start of the dataset in 2012."
+        },
+        {
+          "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+          "quote": "Pursuant to Senate Bill 24-174, local or regional housing needs assessments are required for most local governments by December 31, 2026"
+        }
+      ],
+      "alert_count": 0,
+      "regions": [
+        "Colorado",
+        "Statewide",
+        "Western Slope",
+        "Mountain resort communities",
+        "Front Range",
+        "Eastern Plains",
+        "San Luis Valley"
       ]
     }
   ]

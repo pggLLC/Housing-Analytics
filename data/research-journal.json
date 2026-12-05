@@ -1008,6 +1008,49 @@
    "open_questions": [
     "Which local programs changed their 2027 budgets or rules."
    ]
+  },
+  {
+   "id": "co-state-housing-study-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=co-state-housing-study-2026",
+   "title": "What Colorado's first statewide housing study found",
+   "last_verified": "2026-12-04",
+   "review_by": "2027-01-04",
+   "cadence": "monthly",
+   "source_url": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+   "journal": [
+    {
+     "date": "2026-12-04",
+     "kind": "recheck",
+     "text": "Read the state report in full when writing the brief (Colorado Housing Needs Assessment: Statewide Analysis, November 2026). Every figure in the brief is quoted from it.",
+     "source": "Colorado State Demography Office and Division of Housing",
+     "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4",
+     "read": "2026-12-04"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado State Demography Office",
+     "role": "Wrote the statewide assessment and its forecasts."
+    },
+    {
+     "name": "Colorado Division of Housing",
+     "role": "Co-wrote the assessment; runs state housing programs."
+    },
+    {
+     "name": "Towns and counties",
+     "role": "Must finish local housing needs assessments by 31 December 2026."
+    }
+   ],
+   "watch": [
+    {
+     "what": "Local housing needs assessments due 31 December 2026",
+     "status": "Not yet compiled by COHO."
+    }
+   ],
+   "open_questions": [
+    "Whether the state publishes county tables or corrects the summary-page owner gap figure."
+   ]
   }
  ]
 }
