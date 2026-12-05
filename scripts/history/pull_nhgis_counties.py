@@ -77,7 +77,21 @@ def pick(tables):
 # (AV0AA1970) or an ACS period code (AV0AA175 = 2013-2017). Margin-of-error
 # columns end in M and are left out. Medians cannot be summed across counties,
 # so no median tables are requested.
-COUNT_COL = re.compile(r"^[A-Z0-9]{5}(\d{4}|\d{3})$")
+COUNT_COL = re.compile(r"^[A-Z0-9]{5}(\d{4}|\d{3})$|^[A-Z0-9]{3}\d{3}$")
+# Source (dataset) tables are coded three characters + a three-digit cell
+# (e.g. BXR001) and carry NHGIS codes STATEA "080" / COUNTYA "0010" instead of
+# FIPS; time series tables carry STATEFP "08" / COUNTYFP "001".
+
+
+def is_colorado(r):
+    return r.get("STATEFP") == "08" or r.get("STATEA") in ("08", "080")
+
+
+def county_fips(r):
+    if r.get("COUNTYFP"):
+        return r["COUNTYFP"]
+    a = r.get("COUNTYA") or ""
+    return a[:3] if len(a) == 4 else a
 
 
 def region_map():
@@ -89,15 +103,15 @@ def regional_sums(rows, regions):
     """Sum county counts by region. A total with any county value missing is
     null, with the counties that lacked it, never a partial sum or a zero.
     A county with no values at all in a period is absent then, not missing."""
-    co = [r for r in rows if r.get("STATEFP") == "08"]
+    co = [r for r in rows if is_colorado(r)]
     cols = [c for c in (co[0].keys() if co else []) if COUNT_COL.match(c)]
     sums, missing, absent, unmatched = {}, {}, {}, set()
     periods = {}
     for c in cols:
-        periods.setdefault(c[5:], []).append(c)
+        periods.setdefault(c[5:] if len(c) > 6 else "all", []).append(c)
     for r in co:
-        name = r.get("COUNTY") or r.get("COUNTYFP") or "?"
-        reg = regions.get(r.get("COUNTYFP", ""))
+        name = r.get("COUNTY") or county_fips(r) or "?"
+        reg = regions.get(county_fips(r))
         if reg is None:
             unmatched.add(name)
             reg = "Not matched to a region"
@@ -108,7 +122,7 @@ def regional_sums(rows, regions):
             absent.setdefault(p, []).append(name)
         for c in cols:
             sums.setdefault(reg, {}).setdefault(c, 0.0)
-            if c[5:] in gone:
+            if (c[5:] if len(c) > 6 else "all") in gone:
                 continue
             try:
                 v = float(r[c])
@@ -129,13 +143,84 @@ def regional_sums(rows, regions):
             "absent_by_period": absent, "missing": missing, "sums": sums}
 
 
+HOUSING_WORDS = re.compile(r"housing|dwelling|rent|value|tenure|occupan|vacan|plumb|room|structure|units|mortgage|household", re.I)
+
+
+def paged(path, key):
+    out, page = [], 1
+    while True:
+        j = json.loads(req(f"{path}?collection=nhgis&version=2&pageNumber={page}&pageSize=2500", key))
+        out += j.get("data", [])
+        if not j.get("links", {}).get("nextPage"):
+            return out
+        page += 1
+
+
+def catalog(key):
+    """Print NHGIS source datasets 1940-1990 with county data, and their housing
+    tables (names and descriptions only: metadata, not data)."""
+    found = []
+    for d in paged("/metadata/datasets", key):
+        name = d.get("name", "")
+        if not re.match(r"^19[4-9]0_", name):
+            continue
+        det = json.loads(req(f"/metadata/datasets/{name}?collection=nhgis&version=2", key))
+        geogs = [g.get("name") for g in det.get("geogLevels", [])]
+        if "county" not in geogs:
+            continue
+        for t in det.get("dataTables", []):
+            desc = t.get("description") or ""
+            if HOUSING_WORDS.search(desc):
+                found.append({"dataset": name, "table": t.get("name"), "code": t.get("nhgisCode"),
+                              "description": desc, "universe": t.get("universe")})
+                print(f"{name}:{t.get('name')} | {t.get('nhgisCode')} | {desc} | {t.get('universe')}")
+    return found
+
+
+def explicit(spec, key):
+    """--tables 'A43,B37,1950_cHsgA:NT5' -> time series names and dataset tables.
+    Median tables are refused: medians cannot be summed into regions."""
+    ts, ds = [], {}
+    for item in [x.strip() for x in spec.split(",") if x.strip()]:
+        if ":" in item:
+            dset, tab = item.split(":", 1)
+            ds.setdefault(dset, []).append(tab)
+        else:
+            ts.append(item)
+    for dset, tabs in ds.items():
+        det = json.loads(req(f"/metadata/datasets/{dset}?collection=nhgis&version=2", key))
+        descs = {t.get("name"): t.get("description") or "" for t in det.get("dataTables", [])}
+        for t in tabs:
+            if t not in descs:
+                sys.exit(f"{dset}:{t} is not an NHGIS table")
+            if re.search(r"median", descs[t], re.I):
+                sys.exit(f"{dset}:{t} is a median table ({descs[t]}); medians cannot be summed")
+    return ts, ds
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--list-only", action="store_true")
+    ap.add_argument("--catalog", action="store_true")
+    ap.add_argument("--tables", default="")
     a = ap.parse_args()
     key = os.environ.get("IPUMS_API_KEY")
     if not key:
         sys.exit("IPUMS_API_KEY is not set")
+    if a.catalog:
+        found = catalog(key)
+        print(len(found), "housing tables with county data, 1940-1990")
+        return
+    if a.tables:
+        ts, ds = explicit(a.tables, key)
+        chosen = {"explicit": [{"name": n} for n in ts] + [{"name": f"{k}:{t}"} for k, v in ds.items() for t in v]}
+        body = {"dataFormat": "csv_header", "description": "COHO Colorado then and now: county history"}
+        if ts:
+            body["timeSeriesTables"] = {n: {"geogLevels": ["county"]} for n in ts}
+            body["timeSeriesTableLayout"] = "time_by_column_layout"
+        if ds:
+            body["datasets"] = {k: {"dataTables": v, "geogLevels": ["county"]} for k, v in ds.items()}
+        return run_extract(key, body, chosen)
     chosen = pick(list_tables(key))
     os.makedirs(os.path.dirname(PICKS), exist_ok=True)
     with open(PICKS, "w") as f:
@@ -149,6 +234,10 @@ def main():
     body = {"timeSeriesTables": {n: {"geogLevels": ["county"]} for n in names},
             "timeSeriesTableLayout": "time_by_column_layout", "dataFormat": "csv_header",
             "description": "COHO Colorado then and now: county history"}
+    run_extract(key, body, chosen)
+
+
+def run_extract(key, body, chosen):
     ext = json.loads(req("/extracts/?collection=nhgis&version=2", key, "POST", body))
     num = ext["number"]
     print("extract", num, "submitted")
@@ -164,7 +253,7 @@ def main():
         sys.exit("extract did not finish in an hour")
     blob = req(st["downloadLinks"]["tableData"]["url"], key)
     regions = region_map()
-    out = {"meta": {"title": "Colorado regions, from NHGIS county time series", "citation": CITATION,
+    out = {"meta": {"title": "Colorado regions, from NHGIS county tables", "citation": CITATION,
                     "license": ("NHGIS terms: results may be published with the citation; the data are not "
                                 "redistributed without permission. This file holds only COHO's regional sums "
                                 "of county counts. County rows never leave the runner."),
