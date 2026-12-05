@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-05T16:59:48.243Z",
+    "generated_at": "2026-12-05T17:07:35.024Z",
     "root": "data/",
     "file_count": 2024,
-    "total_size_bytes": 250481941,
+    "total_size_bytes": 250483529,
     "kinds": {
       "json": 1975,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-05T16:58:50.025Z",
+      "mtime": "2026-12-05T17:07:31.526Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -1147,7 +1147,7 @@
       "path": "census-acs-state.json",
       "kind": "json",
       "size_bytes": 26927,
-      "mtime": "2026-11-28T16:40:30.372Z",
+      "mtime": "2026-12-05T17:06:44.211Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -2978,8 +2978,8 @@
     {
       "path": "deals/diagonal-plaza-boulder.json",
       "kind": "json",
-      "size_bytes": 17743,
-      "mtime": "2026-10-21T20:40:07.575Z",
+      "size_bytes": 17829,
+      "mtime": "2026-12-05T17:06:44.227Z",
       "shape": "object",
       "keys": [
         "slug",
@@ -37374,7 +37374,7 @@
       "path": "manifest.json",
       "kind": "json",
       "size_bytes": 257172,
-      "mtime": "2026-12-05T16:37:04.917Z",
+      "mtime": "2026-12-05T17:06:44.511Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39607,7 +39607,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16274,
-      "mtime": "2026-12-05T16:59:46.132Z",
+      "mtime": "2026-12-05T17:07:33.238Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39631,7 +39631,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-05T16:59:45.578Z",
+      "mtime": "2026-12-05T17:07:32.844Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -42037,8 +42037,8 @@
     {
       "path": "policy/green-building.json",
       "kind": "json",
-      "size_bytes": 59692,
-      "mtime": "2026-11-18T15:40:29.456Z",
+      "size_bytes": 59861,
+      "mtime": "2026-12-05T17:06:44.786Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -42066,8 +42066,8 @@
     {
       "path": "policy/homeownership-programs.json",
       "kind": "json",
-      "size_bytes": 33332,
-      "mtime": "2026-11-05T07:03:10.978Z",
+      "size_bytes": 34017,
+      "mtime": "2026-12-05T17:06:44.786Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -42829,8 +42829,8 @@
     {
       "path": "policy/soft-funding-status.json",
       "kind": "json",
-      "size_bytes": 47949,
-      "mtime": "2026-12-02T16:35:57.459Z",
+      "size_bytes": 48263,
+      "mtime": "2026-12-05T17:06:44.790Z",
       "shape": "object",
       "keys": [
         "lastUpdated",
@@ -42944,8 +42944,8 @@
     {
       "path": "policy/tax-credit-legislation.json",
       "kind": "json",
-      "size_bytes": 41934,
-      "mtime": "2026-11-29T19:54:59.267Z",
+      "size_bytes": 42268,
+      "mtime": "2026-12-05T17:06:44.791Z",
       "shape": "object",
       "keys": [
         "schema",

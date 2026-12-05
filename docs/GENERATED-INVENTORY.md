@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T16:57:58.303Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T17:06:59.924Z. Do not edit by hand.
 
 ---
 
@@ -65,7 +65,7 @@
 | `land-value.html` | Land Value &amp; Negotiation | COHO Analytics | 20.4 KB |
 | `lihtc-allocations.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `lihtc-enhancement-ahcia.html` | AHCIA LIHTC Enhancement — Status Update | COHO Analytics | 17.3 KB |
-| `lihtc-guide-for-stakeholders.html` | LIHTC Basics | COHO Analytics | 78.6 KB |
+| `lihtc-guide-for-stakeholders.html` | LIHTC Basics | COHO Analytics | 78.7 KB |
 | `lihtc-opportunity-finder.html` | LIHTC Opportunity Finder | COHO Analytics | 141.1 KB |
 | `local-incentives.html` | Local Housing Incentives | COHO Analytics | 9.6 KB |
 | `market-analysis.html` | Market Analysis | COHO Analytics | 159.7 KB |
@@ -209,7 +209,7 @@
 | `data/deals/current-grand-junction.json` | 20.9 KB | ✅ | — |
 | `data/deals/dawson-square-denver.json` | 14.0 KB | ✅ | — |
 | `data/deals/denver-dry-goods-denver.json` | 21.7 KB | ✅ | — |
-| `data/deals/diagonal-plaza-boulder.json` | 17.3 KB | ✅ | — |
+| `data/deals/diagonal-plaza-boulder.json` | 17.4 KB | ✅ | — |
 | `data/deals/eagle-villas-eagle.json` | 16.1 KB | ✅ | — |
 | `data/deals/edge-iii-loveland.json` | 19.4 KB | ✅ | — |
 | `data/deals/elevate-at-aurora-aurora.json` | 14.3 KB | ✅ | — |
@@ -2010,8 +2010,8 @@
 | `data/policy/funding-awards/ledger.json` | 385.4 KB | ✅ | — |
 | `data/policy/funding-awards/reviewed-documents.json` | 23.0 KB | ✅ | — |
 | `data/policy/funding-watch-sources.json` | 11.8 KB | ✅ | — |
-| `data/policy/green-building.json` | 58.3 KB | ✅ | — |
-| `data/policy/homeownership-programs.json` | 32.6 KB | ✅ | — |
+| `data/policy/green-building.json` | 58.5 KB | ✅ | — |
+| `data/policy/homeownership-programs.json` | 33.2 KB | ✅ | — |
 | `data/policy/housing-events-curated.json` | 2.9 KB | ✅ | — |
 | `data/policy/housing-events.json` | 150.8 KB | ✅ | — |
 | `data/policy/housing-policy-scorecard.json` | 178.8 KB | ✅ | — |
@@ -2042,12 +2042,12 @@
 | `data/policy/resale-conventions.json` | 7.6 KB | ✅ | — |
 | `data/policy/research-orgs-housing.json` | 7.8 KB | ✅ | — |
 | `data/policy/resident-services.json` | 36.8 KB | ✅ | — |
-| `data/policy/soft-funding-status.json` | 46.8 KB | ✅ | — |
+| `data/policy/soft-funding-status.json` | 47.1 KB | ✅ | — |
 | `data/policy/state-housing-laws.json` | 196.8 KB | ✅ | — |
 | `data/policy/stewardship-providers.json` | 1.8 KB | ✅ | — |
 | `data/policy/tariffs-construction-costs.json` | 32.3 KB | ✅ | — |
 | `data/policy/tariffs-cost-note.json` | 2.0 KB | ✅ | — |
-| `data/policy/tax-credit-legislation.json` | 41.0 KB | ✅ | — |
+| `data/policy/tax-credit-legislation.json` | 41.3 KB | ✅ | — |
 | `data/policy/tax-exemption-routes.json` | 20.8 KB | ✅ | — |
 | `data/policy/thiz-map-status.json` | 4.7 KB | ✅ | — |
 | `data/policy/tool-watch.json` | 5.4 KB | ✅ | — |
