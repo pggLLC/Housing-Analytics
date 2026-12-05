@@ -15,6 +15,15 @@ const { JSDOM } = require('jsdom');
 
 const ROOT = path.resolve(__dirname, '..');
 const src = fs.readFileSync(path.join(ROOT, 'js', 'components', 'workflow-next-action.js'), 'utf8');
+// The canonical step names are the rail's (js/components/workflow-progress.js STEPS): the banner must agree with
+// them, so these checks read the names from there instead of pinning the wording (Codex P1 on HA #3211; AGENTS.md).
+const RAIL = fs.readFileSync(path.join(ROOT, 'js', 'components', 'workflow-progress.js'), 'utf8');
+const railLabel = (key) => {
+  const m = new RegExp("key: '" + key + "',\\s*label: '([^']+)'").exec(RAIL);
+  if (!m) throw new Error('workflow-progress.js has no step ' + key);
+  return m[1].replace(/\\u2019/g, '\u2019');
+};
+const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const normalize = (t) => t.replace(/\s+/g, ' ').trim();
 
 function render(page, completedSteps, opts = {}) {
@@ -127,7 +136,7 @@ run('and it carries the reader back to the page they asked for', () => {
 run('a jurisdiction in the URL counts as the prerequisite met', () => {
   const r = render('deal-calculator.html', [], { jurisdictionInUrl: true });
   assert.ok(!/wf-next-action--skipped/.test(r.cls), r.text);
-  assert.match(r.text, /Optional context not yet run: Housing needs, Market study\./);
+  assert.match(r.text, new RegExp('Optional context not yet run: ' + reEsc(railLabel('hsa')) + ', ' + reEsc(railLabel('market')) + '\\.'));
 });
 
 run('nothing skipped: plain current-step guidance, no context line', () => {
