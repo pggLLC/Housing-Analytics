@@ -123,6 +123,20 @@
   // MENUS, so they never reach the hubs' cards, Search or the site map. mem: the member site's page. desc: one line of
   // ten words or fewer, from member home's own lines where it has one. run: starts a small subhead in its group, as the
   // member menu's page row does ("Site", "Deal"), so no run in a column is over eight links.
+  // This file ships on the public site, whose artifact guard (Housing-Analytics scripts/audit/public-artifact-guard.mjs,
+  // FORBIDDEN_REFERENCES) refuses the names of the member site's private pages. So the list below names none of them,
+  // and Member home opens the member site's root. Members lose nothing: on member pages the member site's own menu
+  // (window.DeveloperNav, read by adoptDeveloperNav below) supplies the full list, private pages included. The lines
+  // for those pages are kept here by label (MORE_DESC), so a link the member site supplies still gets its line.
+  var MORE_DESC = {
+    'Deal workbook': 'Your saved deals, set out for a lender or partner',
+    'Submittal review': 'Check a draft 9% application against CHFA’s scoring',
+    'Jurisdiction report': 'One town or county’s full housing report',
+    'Next round': 'Who is likely to apply in CHFA’s next round',
+    'Where to build': 'Every place ranked for the deal type you chase',
+    'Methods': 'What each member reading means and where it comes from',
+    'Pipeline': 'Your pipeline places and the sites in them'
+  };
   var MEMBER_GROUPS = [
     { title: 'Site and deal', items: [
       { run: 'Site', label: 'Site brief', mem: 'developer-site-brief.html', desc: 'One site: zoning, hazards, market and who to call' },
@@ -133,18 +147,13 @@
       { label: 'Market study', mem: 'deal-market-analysis.html', desc: 'Market area, capture, rents and comparables for one site' },
       { label: 'For-sale study', mem: 'for-sale-market-study.html', desc: 'Buyer demand, capture and resale for one project' },
       { run: 'Deal', label: 'Deal Calculator', mem: 'deal-calculator.html', desc: 'Build a deal and save it to your workbook' },
-      { label: 'Deal workbook', mem: 'developer-deal-workbook.html', desc: 'Your saved deals, set out for a lender or partner' },
       { label: 'Investor returns', mem: 'developer-investor-returns.html', desc: 'Credits, depreciation, exit taxes and the investor’s yield' },
       { label: 'State credit price', mem: 'developer-state-credit-price.html', desc: 'What Colorado deals expect per dollar of state credit' },
       { label: 'My partners', mem: 'developer-my-partners.html', desc: 'Your own list of lenders, investors and consultants' }] },
     { title: 'CHFA application', items: [
-      { label: 'Submittal review', mem: 'developer-submittal-review.html', desc: 'Check a draft 9% application against CHFA’s scoring' },
       { label: 'CHFA market study draft', mem: 'developer-chfa-market-study.html', desc: 'A market study in the order of CHFA’s guide' },
-      { label: 'Tax credit readiness', mem: 'developer-app-readiness.html', desc: 'What a place and project score before you apply' },
-      { label: 'Jurisdiction report', mem: 'developer-brief.html', desc: 'One town or county’s full housing report' }] },
+      { label: 'Tax credit readiness', mem: 'developer-app-readiness.html', desc: 'What a place and project score before you apply' }] },
     { title: 'Rounds and places', items: [
-      { label: 'Next round', mem: 'developer-round-watch.html', desc: 'Who is likely to apply in CHFA’s next round' },
-      { label: 'Where to build', mem: 'developer-where.html', desc: 'Every place ranked for the deal type you chase' },
       { label: 'Entitled land', mem: 'developer-entitled-land.html', desc: 'Land for sale approved or zoned for a townhome deal' },
       { label: 'Parcel sales', mem: 'developer-parcel-sales.html', desc: 'What land and homes last sold for, parcel by parcel' },
       { label: 'Preservation first', mem: 'developer-preservation-first.html', desc: 'Affordable rentals whose restrictions end soon, most at risk first' }] },
@@ -155,13 +164,11 @@
       { label: 'Displacement risk', mem: 'developer-sb174-pack.html', desc: 'SB24-174 displacement indicators by census tract' },
       { label: 'Fiscal impact and land', mem: 'developer-fiscal-impact.html', desc: 'Taxes, fees and land value with and without exemptions' }] },
     { title: 'Research', items: [
-      { label: 'Research library', mem: 'developer-research.html', desc: 'Every member brief, the full Methods and papers' },
-      { label: 'Methods', mem: 'developer-methods.html', desc: 'What each member reading means and where it comes from' }] },
+      { label: 'Research library', mem: 'developer-research.html', desc: 'Every member brief, the full Methods and papers' }] },
     // The owners' and team's own pages. The member site already refuses them to other sign-ins; the menu hides them
     // too until /api/me says this sign-in is on the team (html.coho-team, as the member menu does), so a member meets
     // no dead link.
     { title: 'Team', team: true, items: [
-      { label: 'Pipeline', mem: 'developer-pipeline.html', desc: 'Your pipeline places and the sites in them' },
       { label: 'Dossiers', mem: 'dossiers/', desc: 'The team’s working files' },
       { label: 'Brief figure changes', mem: 'developer-brief-changes.html', desc: 'Every brief figure version and its approval' },
       { label: 'Filing kit requests', mem: 'developer-kit-requests.html', desc: 'Towns that asked for the filing kit' }] }];
@@ -198,18 +205,26 @@
   // fallback everywhere else. A page it lists "under" another, or hides, stays out, as in the member row. The lines
   // under each link stay this file's, matched by address; a page this file does not know yet shows without one.
   var adopted = false;
+  // Member home: the member site's root (which lands on member home), unless its own menu names its home page
+  // (window.DeveloperNav.HOME, { href, label }, backend #225).
+  var safeMem = function (h) { return typeof h === 'string' && /^[\w][\w\-\/.]*$/.test(h) && h.indexOf('..') === -1; };
+  function memberHome() {
+    var H = global.DeveloperNav && global.DeveloperNav.HOME, h = H && typeof H === 'object' ? H.href : H;
+    return safeMem(h) ? h : '';
+  }
   function adoptDeveloperNav() {
     var D = global.DeveloperNav;
     if (adopted || !D || !Array.isArray(D.GROUPS)) return false;
     var known = {};
     MEMBER_GROUPS.forEach(function (g) { g.items.forEach(function (it) { known[it.mem] = it; }); });
-    var safe = function (h) { return typeof h === 'string' && /^[\w][\w\-\/.]*$/.test(h) && h.indexOf('..') === -1; };
+    var safe = safeMem;
     var groups = D.GROUPS.map(function (g) {
       var items = (g && Array.isArray(g.pages) ? g.pages : []).filter(function (p) { return p && safe(p.href) && typeof p.label === 'string' && !p.hidden && !p.under; })
         .map(function (p) {
           var it = { label: p.label, mem: p.href };
           if (typeof p.run === 'string') it.run = p.run;
-          if (known[p.href] && known[p.href].desc) it.desc = known[p.href].desc;
+          var d = (known[p.href] && known[p.href].desc) || (Object.prototype.hasOwnProperty.call(MORE_DESC, p.label) && MORE_DESC[p.label]);
+          if (d) it.desc = d;
           return it;
         });
       return { title: String(g && g.label || ''), team: !!(g && g.team), items: items };
@@ -348,7 +363,7 @@
       '<div class="mega-intro"><p class="mega-question">' + esc(m.question) + '</p>' +
       (m.summary ? '<p class="mega-summary">' + esc(m.summary) + '</p>' : '') +
       // The member home link carries data-hub="members", so the member site marks it "Member ✓" with Sign out beside it.
-      (m.id === 'members' ? '<a class="mega-hub" href="' + esc(memberHref('developer.html')) + '" data-hub="members">Member home →</a>' :
+      (m.id === 'members' ? '<a class="mega-hub" href="' + esc(memberHref(memberHome())) + '" data-hub="members">Member home →</a>' :
         !PORT || PORT.href(m.hub) === m.hub ? '<a class="mega-hub" href="' + esc(m.hub) + '" data-hub="' + esc(m.views[0]) + '">All of ' + esc(m.title) + ' →</a>' : '') + '</div>' +
       cols.join('') + '</div></div>';
   }
@@ -379,6 +394,13 @@
   }
 
   // Draws the Members menu again (after it takes the member site's groups); returns its new button.
+  // The member site calls this once its menu has loaded (coho-backend member-mark.js, backend #225). Where the header is
+  // already drawn, the Members menu is redrawn at once, so it never keeps the fallback list after the groups are taken.
+  function adoptAndRedraw() {
+    var ok = adoptDeveloperNav();
+    if (ok && typeof document !== 'undefined' && document.querySelector) redrawMembers();
+    return ok;
+  }
   function redrawMembers() {
     var li = document.querySelector('#site-nav .menu-members');
     if (!li) return null;
@@ -589,7 +611,7 @@
     });
   }
 
-  global.LabNav = { MENUS: MENUS, PATH: PATH, pages: pages, menuFor: menuFor, href: href, stepHref: stepHref, hereItem: hereItem, refresh: refresh, LIVE: LIVE, MOVED: MOVED, movedHref: movedHref, linkTo: linkTo, retarget: retarget, MEMBER_GROUPS: MEMBER_GROUPS, SIGNED_IN: SIGNED_IN, membersMenu: membersMenu, adoptDeveloperNav: adoptDeveloperNav };
+  global.LabNav = { MENUS: MENUS, PATH: PATH, pages: pages, menuFor: menuFor, href: href, stepHref: stepHref, hereItem: hereItem, refresh: refresh, LIVE: LIVE, MOVED: MOVED, movedHref: movedHref, linkTo: linkTo, retarget: retarget, MEMBER_GROUPS: MEMBER_GROUPS, SIGNED_IN: SIGNED_IN, membersMenu: membersMenu, adoptDeveloperNav: adoptAndRedraw };
 })(window);
 
 // Member sign in (paul, 26 Nov 2026). Every "Member sign in" link points at the member site, which
