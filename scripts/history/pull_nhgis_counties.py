@@ -93,8 +93,8 @@ def county_fips(r):
     a = r.get("COUNTYA") or ""
     return a[:3] if len(a) == 4 else a
 
-# When each of today's 64 counties was formed (List of counties in Colorado,
-# https://en.wikipedia.org/wiki/List_of_counties_in_Colorado, read 5 Dec 2026),
+# When each of today's 64 counties was formed (source: List of counties in Colorado,
+# https://en.wikipedia.org/wiki/List_of_counties_in_Colorado ; read 5 Dec 2026),
 # and the one former county that existed on a census day. A county is absent
 # from a census only if it had not been formed, or had been dissolved, by that
 # census day; any other blank is missing (null).
