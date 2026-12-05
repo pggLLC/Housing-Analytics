@@ -1,4 +1,4 @@
-// The one menu: four menus (Get help, Your town, Build a deal, Learn; site map gate 2, 4 Dec 2026). Each opens a panel
+// The one menu: four menus (Get help, Town or county, Build a deal, Learn; site map gate 2, 4 Dec 2026). Each opens a panel
 // listing its pages with one line on what each answers.
 // Pages rebuilt in the lab open here; the rest open the live site, and the panel says which.
 (function (global) {
@@ -23,9 +23,9 @@
         { label: 'Find an affordable rental', out: 'https://www.coloradohousingsearch.com/', desc: 'Income-restricted rentals on ColoradoHousingSearch.com.' },
         { label: 'Housing help line', out: 'https://coloradohousingconnects.org/', desc: 'Colorado Housing Connects, free: 1-844-926-6632.' }] }
     ] },
-    { id: 'places', title: 'Your town', question: 'How much housing does my town need, and what can it do?', summary: 'For towns, counties and housing authorities.', hub: '#/places', views: ['places', 'place', 'report'], groups: [
+    { id: 'places', title: 'Town or county', question: 'How much housing does my town or county need, and what can it do?', summary: 'For towns, counties and housing authorities.', hub: '#/places', views: ['places', 'place', 'report'], groups: [
       { title: 'Your place', about: 'One town, county or community: its need, its plan and its options.', items: [
-        { placed: true, placePage: true, label: 'Your town’s housing needs', lab: '#/place/0828745', desc: 'Need by income level. Summary free; chapters for members.', also: [
+        { placed: true, placePage: true, label: 'Housing needs', lab: '#/place/0828745', desc: 'Need by income level. Summary free; chapters for members.', also: [
           { label: 'Pick a place', lab: '#/places', desc: 'Find any Colorado town, county or CDP.' },
           { label: 'Free report', lab: '#/report', desc: 'A printable needs and market summary for any place.' },
           { label: 'Scenarios', lab: '#/places/scenario', desc: 'Change the state forecast and see the homes needed.' },
@@ -112,7 +112,7 @@
   // Step 3's link is the free check, with the members' full study under it.
   var PATH = [
     { step: 0, label: 'Pick a place', lab: '#/places', desc: 'A town or county.', sub: { label: 'Opportunity Finder', path: 'lihtc-opportunity-finder.html' } },
-    { step: 1, placed: true, placePage: true, label: 'Your town’s housing needs', lab: '#/place/0828745', desc: 'Need by income level. Summary free; chapters for members.', sub: { label: 'Growth scenarios', lab: '#/places/scenario', placed: true } },
+    { step: 1, placed: true, placePage: true, label: 'Housing needs', lab: '#/place/0828745', desc: 'Need by income level. Summary free; chapters for members.', sub: { label: 'Growth scenarios', lab: '#/places/scenario', placed: true } },
     { step: 2, placed: true, label: 'Rental market check', lab: '#/market', desc: 'Renters, rents and the share a project needs.', sub: { label: 'Market study', path: 'deal-market-analysis.html', members: true, placed: true } },
     { step: 3, placed: true, label: 'Deal Calculator', lab: '#/deal-calculator', desc: 'Sources, uses and the gap.' },
     { step: 4, placed: true, label: 'Recommendation', lab: '#/recommendation', desc: 'What the steps add up to, and how sure.' }];

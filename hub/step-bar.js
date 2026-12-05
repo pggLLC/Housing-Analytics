@@ -24,7 +24,7 @@
   // scenarios refine the need, so they are part of step 2. A step's fifth entry lists the routes that count as it.
   var PATH = [
     ['Pick a place', 'A town or county, or find one with the Opportunity Finder', '#/places', null, ['#/finder']],
-    ['Your town’s housing needs', 'Need by income level, and growth scenarios', 'here', null, ['#/places/scenario']],
+    ['Housing needs', 'Need by income level, and growth scenarios', 'here', null, ['#/places/scenario']],
     ['Market study', 'The full rental market study for a site', null, 'deal-market-analysis.html'],
     ['Deal Calculator', 'Sources, uses and the gap', '#/deal-calculator'],
     ['Recommendation', 'What the data says, and how sure', '#/recommendation']];

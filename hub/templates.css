@@ -2205,3 +2205,34 @@ nav.step-path .sp-where { gap: 0 16px; margin: 0 0 8px; }
   nav.step-path.sp-open .sp-text { display: block; grid-column: 2; font-size: 14px; color: var(--ink-soft); }
   nav.step-path.sp-open .sp-current .sp-here { display: block; grid-column: 2; font-size: 14px; }
 }
+
+/* One standard for every hub form box (paul, 5 Dec 2026: the boxes on "Homes and buyers" had three heights, three
+   top edges and help lines in two styles). Every text box and drop-down is 48px tall with its label above and its
+   help below in 14px regular muted text; boxes in one row share a top edge; a drop-down takes the same width rules as
+   a text box. :root raises these over the hub sheets that load after this one. Boxes inside a table's cells (the cost
+   grid, the budget tables) keep their compact rows. Layout only: no box, value or calculation changes.
+   qa/templates.test.js holds the rule. */
+:root .field-grid { align-items: start; }
+:root .field { align-content: start; }
+:root :is(.field, .lv-field, .lv-comps, .capture-form, .dola-kit-form, .search, .dm-search-row, .table-tools, .wb-search-row, .cg-row, .dg-tool-in)
+  > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]), select),
+:root .field :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]), select),
+:root :is(.lv-field, .capture-form, .dola-kit-form, .rq-form) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]), select),
+:root :is(.sc-pick, .cn-pick, .cn-county, .own-ctl, .dd-pick, .opp-menu, .ri-pick) :is(select, input:not([type="checkbox"]):not([type="radio"]):not([type="range"])) {
+  box-sizing: border-box; height: 48px; min-height: 48px; padding-top: 0; padding-bottom: 0; line-height: normal; font-size: 16px;
+}
+/* The buttons that sit in a row with a search box match its height. */
+:root :is(.search, .dm-search-row, .wb-search-row, .table-tools) > button { min-height: 48px; }
+/* A drop-down in a form row takes a text box's width rules. */
+:root .field select { width: 100%; max-width: 100%; min-width: 0; }
+:root :is(.field, .quick, .lv-field, .capture-form) .hint, :root .field > .note {
+  display: block; font-size: 14px; font-weight: 400; line-height: 1.4; color: var(--muted);
+}
+:root :is(.quick, .field) .hint.warn { color: var(--caution); font-weight: 600; }
+/* Boxes in a row share a top edge even when one label wraps to two lines: a simple field (label, box, help) takes
+   three rows of the grid it sits in, so labels, boxes and help lines each line up across the row. */
+@supports (grid-template-rows: subgrid) {
+  :root .field-grid > .field:not(.check):not(fieldset):has(> :is(input, select)):not(:has(> :nth-child(3))) {
+    grid-row: span 3; grid-template-rows: subgrid; row-gap: .25rem;
+  }
+}

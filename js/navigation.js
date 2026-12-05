@@ -43,7 +43,7 @@
         { label: "— Rental (LIHTC) —", isHeader: true },
         { label: "Select Jurisdiction",     href: "select-jurisdiction.html",       desc: "Step 1, pick a place: a county or town" },
         { label: "Opportunity Finder",      href: "lihtc-opportunity-finder.html",  desc: "Step 1 (optional): Rank places for 4% and 9% credits", isNew: true },
-        { label: "Housing Needs Assessment",href: "housing-needs-assessment.html",  desc: "Step 2, your town’s housing needs: full report" },
+        { label: "Housing Needs Assessment",href: "housing-needs-assessment.html",  desc: "Step 2, housing needs: full report" },
         { label: "What housing exists", href: "hna-what-housing-exists.html", isSub: true, desc: "What housing is here, and what shape is it in?" },
         { label: "Who lives here", href: "hna-who-lives-here.html", isSub: true, desc: "Who lives here, and how is that changing?" },
         { label: "What households can afford", href: "hna-what-households-can-afford.html", isSub: true, desc: "What can households here actually afford, and where is the gap?" },

@@ -27,7 +27,7 @@
   var STEPS = [
     { num: 1, key: 'jurisdiction', label: 'Pick a place',              href: 'select-jurisdiction.html' },
     // Part 1 of 5, not the full report: the chapters carry the 53-section assessment in 11-15 section parts.
-    { num: 2, key: 'hsa',          label: 'Your town’s housing needs', href: 'hna-what-housing-exists.html' },
+    { num: 2, key: 'hsa',          label: 'Housing needs', href: 'hna-what-housing-exists.html' },
     { num: 3, key: 'market',       label: 'Market study',              href: 'deal-market-analysis.html' },
     { num: 4, key: 'deal',         label: 'Deal Calculator',           href: 'deal-calculator.html' },
     // The synthesis: every conclusion the earlier steps compute, on one page.

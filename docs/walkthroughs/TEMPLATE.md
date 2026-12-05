@@ -25,7 +25,7 @@ and any word you did not know.
 
 <what you expected, what you did, where you hesitated>
 
-### 2. Your town’s housing needs — `hna-what-housing-exists.html` (and Scenarios, `hna-scenario-builder.html`)
+### 2. Housing needs — `hna-what-housing-exists.html` (and Scenarios, `hna-scenario-builder.html`)
 
 <what you expected, what you did, where you hesitated>
 
