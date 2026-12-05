@@ -72,10 +72,11 @@ def pick(tables):
     return chosen
 
 
-# A count column is a table code plus a year (e.g. AV0AA1970). Margin-of-error
+# A count column is a five-character table code plus a period: a census year
+# (AV0AA1970) or an ACS period code (AV0AA175 = 2013-2017). Margin-of-error
 # columns end in M and are left out. Medians cannot be summed across counties,
-# so tables whose description says median are reported as skipped.
-COUNT_COL = re.compile(r"^[A-Z0-9]{5,}(19[4-9]\d|20\d\d)$")
+# so no median tables are requested.
+COUNT_COL = re.compile(r"^[A-Z0-9]{5}(\d{4}|\d{3})$")
 
 
 def region_map():
@@ -84,24 +85,47 @@ def region_map():
 
 
 def regional_sums(rows, regions):
+    """Sum county counts by region. A total with any county value missing is
+    null, with the counties that lacked it, never a partial sum or a zero.
+    A county with no values at all in a period is absent then, not missing."""
     co = [r for r in rows if r.get("STATEFP") == "08"]
     cols = [c for c in (co[0].keys() if co else []) if COUNT_COL.match(c)]
-    sums, unmatched = {}, set()
+    sums, missing, absent, unmatched = {}, {}, {}, set()
+    periods = {}
+    for c in cols:
+        periods.setdefault(c[5:], []).append(c)
     for r in co:
+        name = r.get("COUNTY") or r.get("COUNTYFP") or "?"
         reg = regions.get(r.get("COUNTYFP", ""))
         if reg is None:
-            unmatched.add(r.get("COUNTY") or r.get("COUNTYFP") or "?")
+            unmatched.add(name)
             reg = "Not matched to a region"
+        # A county blank in every column of a period did not exist then (e.g.
+        # Broomfield before 2001): it adds nothing and is listed as absent.
+        gone = {p for p, pcs in periods.items() if all(not (r.get(c) or "").strip() for c in pcs)}
+        for p in gone:
+            absent.setdefault(p, []).append(name)
         for c in cols:
+            sums.setdefault(reg, {}).setdefault(c, 0.0)
+            if c[5:] in gone:
+                continue
             try:
                 v = float(r[c])
             except (TypeError, ValueError):
+                missing.setdefault(reg, {}).setdefault(c, []).append(name)
                 continue
-            sums.setdefault(reg, {}).setdefault(c, 0.0)
-            sums[reg][c] += v
+            if sums[reg][c] is not None:
+                sums[reg][c] += v
+    for reg, cs in missing.items():
+        for c in cs:
+            sums[reg][c] = None
+    state = {}
     for c in cols:
-        sums.setdefault("Colorado", {})[c] = sum(v.get(c, 0.0) for k, v in sums.items() if k != "Colorado")
-    return {"counties_read": len(co), "unmatched_counties": sorted(unmatched), "sums": sums}
+        parts = [v.get(c) for v in sums.values()]
+        state[c] = None if (not parts or any(p is None for p in parts)) else sum(parts)
+    sums["Colorado"] = state
+    return {"counties_read": len(co), "unmatched_counties": sorted(unmatched),
+            "absent_by_period": absent, "missing": missing, "sums": sums}
 
 
 def main():
