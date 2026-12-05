@@ -1,14 +1,14 @@
 {
-  "scanTimestamp": "2026-12-04T15:53:37.605Z",
-  "totalScanned": 2026,
-  "newSourceCount": 1994,
+  "scanTimestamp": "2026-12-05T16:19:09.933Z",
+  "totalScanned": 2029,
+  "newSourceCount": 1997,
   "existingCount": 31,
   "staleCount": 0,
-  "agingCount": 2,
+  "agingCount": 3,
   "newSources": [
     {
       "path": "data/_manifest.json",
-      "sizeBytes": 1021577,
+      "sizeBytes": 1022902,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -128,7 +128,7 @@
     },
     {
       "path": "data/alerts/alerts_archive.json",
-      "sizeBytes": 3660589,
+      "sizeBytes": 3758864,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -146,7 +146,7 @@
     },
     {
       "path": "data/alerts/outlet-review.json",
-      "sizeBytes": 27658,
+      "sizeBytes": 27644,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -182,7 +182,7 @@
     },
     {
       "path": "data/audit/funding-watch.json",
-      "sizeBytes": 724877,
+      "sizeBytes": 730527,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -662,7 +662,7 @@
     },
     {
       "path": "data/deals/fruita-mews-fruita.json",
-      "sizeBytes": 4992,
+      "sizeBytes": 4869,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -1304,7 +1304,7 @@
     },
     {
       "path": "data/discovery-reports/latest.json",
-      "sizeBytes": 308497,
+      "sizeBytes": 309603,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -1353,6 +1353,24 @@
     {
       "path": "data/glossary.json",
       "sizeBytes": 86125,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/history/colorado-decades.json",
+      "sizeBytes": 86264,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/history/hud-subsidized-co.json",
+      "sizeBytes": 344133,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/history/nhgis-co-regions.json",
+      "sizeBytes": 12919,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10562,7 +10580,7 @@
     },
     {
       "path": "data/market/environmental_constraints_co.geojson",
-      "sizeBytes": 508428,
+      "sizeBytes": 841853,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10706,13 +10724,13 @@
     },
     {
       "path": "data/market/market-direction.json",
-      "sizeBytes": 788363,
+      "sizeBytes": 788359,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/market/market-types.json",
-      "sizeBytes": 437566,
+      "sizeBytes": 437562,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11558,7 +11576,7 @@
     },
     {
       "path": "data/policy/housing-events.json",
-      "sizeBytes": 155519,
+      "sizeBytes": 154386,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11594,7 +11612,7 @@
     },
     {
       "path": "data/policy/incentive-peer-profiles.json",
-      "sizeBytes": 41051,
+      "sizeBytes": 41047,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11816,13 +11834,13 @@
     },
     {
       "path": "data/policy_briefs.json",
-      "sizeBytes": 974668,
+      "sizeBytes": 962600,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/policy_briefs_curated.json",
-      "sizeBytes": 451531,
+      "sizeBytes": 468412,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11834,13 +11852,13 @@
     },
     {
       "path": "data/polymarket-data.json",
-      "sizeBytes": 20524,
+      "sizeBytes": 20554,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/polymarket-history.json",
-      "sizeBytes": 267947,
+      "sizeBytes": 270177,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11906,7 +11924,7 @@
     },
     {
       "path": "data/research-journal.json",
-      "sizeBytes": 45425,
+      "sizeBytes": 46955,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11976,12 +11994,17 @@
     {
       "path": "data/car-market.json",
       "name": "Colorado Association of Realtors (CAR) — Statewide Market Summary",
-      "daysSince": 306
+      "daysSince": 307
+    },
+    {
+      "path": "data/car-market-report-2026-02.json",
+      "name": "Colorado Association of Realtors (CAR) — Monthly Market Report (Feb 2026)",
+      "daysSince": 281
     },
     {
       "path": "data/states-10m.json",
       "name": "Natural Earth / US Atlas — US State Boundaries (10m)",
-      "daysSince": 284
+      "daysSince": 285
     }
   ]
 }

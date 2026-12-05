@@ -1,20 +1,20 @@
 # Data Source Discovery Report
 
-**Scan timestamp:** 2026-12-04T15:53:37.605Z
+**Scan timestamp:** 2026-12-05T16:19:09.933Z
 
 ## Summary
 
 | Metric | Count |
 |---|---|
-| Files scanned | 2026 |
-| New (unregistered) | 1994 |
+| Files scanned | 2029 |
+| New (unregistered) | 1997 |
 | Registered | 31 |
 | Stale (overdue) | 0 |
-| Aging (due soon) | 2 |
+| Aging (due soon) | 3 |
 
 ## 🆕 New Unregistered Sources
 
-- `data/_manifest.json` (998 KB)
+- `data/_manifest.json` (999 KB)
 - `data/_qa-status.json` (7 KB)
 - `data/affordable-housing/chfa-awards/2026-round-one.json` (16 KB)
 - `data/affordable-housing/chfa-awards/2026-round-two.json` (29 KB)
@@ -34,7 +34,7 @@
 - `data/affordable-housing/property-aliases.json` (1 KB)
 - `data/affordable-housing/property-websites.json` (31 KB)
 - `data/affordable-housing/regrid-parcels-by-place.json` (1 KB)
-- `data/alerts/alerts_archive.json` (3575 KB)
+- `data/alerts/alerts_archive.json` (3671 KB)
 - `data/alerts/outlet-decisions.json` (6 KB)
 - `data/alerts/outlet-register.json` (31 KB)
 - `data/alerts/outlet-review.json` (27 KB)
@@ -43,7 +43,7 @@
 - `data/amenities/transit_stops_co.geojson` (2342 KB)
 - `data/amenities/transit_stops_statewide_co.geojson` (3877 KB)
 - `data/audit/chfa-qap-watch.json` (3487 KB)
-- `data/audit/funding-watch.json` (708 KB)
+- `data/audit/funding-watch.json` (713 KB)
 - `data/audit/quarantine-candidates.json` (0 KB)
 - `data/audit/upstream-vintage-watch.json` (1 KB)
 - `data/benchmarks/str-license-counts.json` (6 KB)
@@ -230,7 +230,7 @@
 - `data/derived/market-analysis/neighborhood_access.json` (3961 KB)
 - `data/derived/market-analysis/site_opportunities.json` (9 KB)
 - `data/derived/market-analysis/subsidy_layers.json` (2 KB)
-- `data/discovery-reports/latest.json` (301 KB)
+- `data/discovery-reports/latest.json` (302 KB)
 - `data/entitled-land/findings.json` (2 KB)
 - `data/environmental/epa-superfund-co.json` (333 KB)
 - `data/environmental/fema-flood-co.geojson` (2 KB)
@@ -239,6 +239,9 @@
 - `data/fixtures/example-for-sale-family.scenario.json` (7 KB)
 - `data/fixtures/example-for-sale.scenario.json` (6 KB)
 - `data/glossary.json` (84 KB)
+- `data/history/colorado-decades.json` (84 KB)
+- `data/history/hud-subsidized-co.json` (336 KB)
+- `data/history/nhgis-co-regions.json` (13 KB)
 - `data/history/then-and-now.json` (9 KB)
 - `data/hmda/co-county-aggregates.json` (274 KB)
 - `data/hmda/co-state-trends.json` (4 KB)
@@ -1773,7 +1776,7 @@
 - `data/market/dola_muni_household_population.json` (75 KB)
 - `data/market/dola_rent_survey_co.json` (1 KB)
 - `data/market/employment_centers_co.geojson` (757 KB)
-- `data/market/environmental_constraints_co.geojson` (497 KB)
+- `data/market/environmental_constraints_co.geojson` (822 KB)
 - `data/market/epa_sld_bg_geometry_co.geojson` (2495 KB)
 - `data/market/epa_sld_co.json` (1120 KB)
 - `data/market/fhfa_hpi_subcounty_co.json` (566 KB)
@@ -1939,7 +1942,7 @@
 - `data/policy/green-building.json` (58 KB)
 - `data/policy/homeownership-programs.json` (33 KB)
 - `data/policy/housing-events-curated.json` (3 KB)
-- `data/policy/housing-events.json` (152 KB)
+- `data/policy/housing-events.json` (151 KB)
 - `data/policy/housing-policy-scorecard.json` (179 KB)
 - `data/policy/housing-roll-calls.json` (6 KB)
 - `data/policy/hud-state-median-family-income.json` (1 KB)
@@ -1982,11 +1985,11 @@
 - `data/policy/unit-size-standards.json` (5 KB)
 - `data/policy/vacancy-tax.json` (46 KB)
 - `data/policy/where-to-build-context.json` (34 KB)
-- `data/policy_briefs.json` (952 KB)
-- `data/policy_briefs_curated.json` (441 KB)
+- `data/policy_briefs.json` (940 KB)
+- `data/policy_briefs_curated.json` (457 KB)
 - `data/polymarket-curated.json` (6 KB)
 - `data/polymarket-data.json` (20 KB)
-- `data/polymarket-history.json` (262 KB)
+- `data/polymarket-history.json` (264 KB)
 - `data/processed/co_county_housing_indicators.geojson` (447 KB)
 - `data/processed/rent_burden_crosscheck.json` (647 KB)
 - `data/provenance/deal-calculator.json` (3 KB)
@@ -1997,7 +2000,7 @@
 - `data/reports/data-source-health.json` (8 KB)
 - `data/reports/developer-url-health.json` (27 KB)
 - `data/reports/repo-link-audit.json` (1965 KB)
-- `data/research-journal.json` (44 KB)
+- `data/research-journal.json` (46 KB)
 - `data/resort-workforce-housing-programs.json` (159 KB)
 - `data/schema/semantic-label-evidence.json` (6 KB)
 - `data/source-registry.json` (6 KB)
@@ -2011,5 +2014,6 @@
 
 ## ⏳ Aging Sources
 
-- undefined — 306 days since last update
-- undefined — 284 days since last update
+- undefined — 307 days since last update
+- undefined — 281 days since last update
+- undefined — 285 days since last update
