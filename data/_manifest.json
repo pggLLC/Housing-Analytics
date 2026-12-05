@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-05T17:07:35.024Z",
+    "generated_at": "2026-12-05T17:36:15.479Z",
     "root": "data/",
     "file_count": 2024,
-    "total_size_bytes": 250483529,
+    "total_size_bytes": 250484669,
     "kinds": {
       "json": 1975,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-05T17:07:31.526Z",
+      "mtime": "2026-12-05T17:36:11.770Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -39607,7 +39607,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16274,
-      "mtime": "2026-12-05T17:07:33.238Z",
+      "mtime": "2026-12-05T17:36:13.406Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39631,7 +39631,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-05T17:07:32.844Z",
+      "mtime": "2026-12-05T17:36:13.028Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -42013,8 +42013,8 @@
     {
       "path": "policy/funding-watch-sources.json",
       "kind": "json",
-      "size_bytes": 12123,
-      "mtime": "2026-10-22T10:35:40.765Z",
+      "size_bytes": 13263,
+      "mtime": "2026-12-05T17:35:26.255Z",
       "shape": "object",
       "keys": [
         "schema",

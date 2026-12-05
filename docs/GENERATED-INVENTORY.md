@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T17:06:59.924Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T17:35:40.995Z. Do not edit by hand.
 
 ---
 
@@ -2009,7 +2009,7 @@
 | `data/policy/funding-awards/land-banking-status-research.json` | 8.2 KB | ✅ | — |
 | `data/policy/funding-awards/ledger.json` | 385.4 KB | ✅ | — |
 | `data/policy/funding-awards/reviewed-documents.json` | 23.0 KB | ✅ | — |
-| `data/policy/funding-watch-sources.json` | 11.8 KB | ✅ | — |
+| `data/policy/funding-watch-sources.json` | 13.0 KB | ✅ | — |
 | `data/policy/green-building.json` | 58.5 KB | ✅ | — |
 | `data/policy/homeownership-programs.json` | 33.2 KB | ✅ | — |
 | `data/policy/housing-events-curated.json` | 2.9 KB | ✅ | — |
@@ -2901,7 +2901,7 @@
 | `tests/test_fmr_extractor.py` | 3.4 KB |
 | `tests/test_fmr_parsing.py` | 8.9 KB |
 | `tests/test_funding_awards_parser.py` | 9.4 KB |
-| `tests/test_funding_watch.py` | 72.6 KB |
+| `tests/test_funding_watch.py` | 75.6 KB |
 | `tests/test_governance_stress.py` | 30.7 KB |
 | `tests/test_gtfs_transit_carry_forward.py` | 11.2 KB |
 | `tests/test_gtfs_transit_fallback.py` | 2.7 KB |

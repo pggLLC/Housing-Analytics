@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T17:07:38.233665Z",
+  "generated": "2026-12-05T17:36:18.646644Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9704,7 +9704,7 @@
     "data/policy/funding-watch-sources.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 12123
+      "bytes": 13263
     },
     "data/policy/green-building.json": {
       "featureCount": 0,
