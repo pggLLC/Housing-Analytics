@@ -59,6 +59,7 @@ def main():
     ap.add_argument("--artifact", required=True)
     ap.add_argument("--run", required=True)
     a = ap.parse_args()
+    run_id = a.run
     with open(a.artifact) as f:
         art = json.load(f)
     merged = {}
@@ -94,7 +95,7 @@ def main():
             "license": ("Regional totals are COHO's sums of NHGIS county counts (results). County rows were never "
                         "downloaded or stored (NHGIS terms: no redistribution of the data without permission)."),
             "extract": art["meta"]["extract"],
-            "workflow_run": f"https://github.com/pggLLC/Housing-Analytics/actions/runs/{a.run}",
+            "workflow_run": f"https://github.com/pggLLC/Housing-Analytics/actions/runs/{run_id}",
             "regions_from": art["meta"]["regions_from"],
             "years_note": "NHGIS has county housing tables for 1940 and 1970 on; none for 1950 or 1960. People are counted every decade.",
             "former_county": "Greenwood County (1870-1874) is in NHGIS's county tables; it existed in no year shown here.",
