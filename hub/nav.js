@@ -485,7 +485,9 @@
     nav.addEventListener('click', function (ev) {
       var btn = ev.target.closest('button.menu-button');
       // The member site's menu may load after this file: take its groups the first time Members opens.
-      if (btn && btn.getAttribute('data-menu') === 'members' && adoptDeveloperNav()) btn = redrawMembers() || btn;
+      // The redraw detaches the clicked button, so the page-level listener below would read this click as outside the
+      // menu and close it again: the click stops here, so the first click opens the redrawn menu (Codex, HA #3212).
+      if (btn && btn.getAttribute('data-menu') === 'members' && adoptDeveloperNav()) { btn = redrawMembers() || btn; ev.stopPropagation(); }
       if (btn) toggle(btn);
     });
     document.addEventListener('click', function (ev) { if (!ev.target.closest('#site-nav')) closeAll(); });

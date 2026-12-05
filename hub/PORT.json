@@ -21,12 +21,12 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "aedb44336db15396ea55f72244ee4a122ec47f03",
+  "commit": "caffdd77edc4ab8225b9c8da027b385195a14ac5",
   "dirty": false
  },
  "files": {
-  "data-hub.html": "df387c4fded8bec7bce3440cda5bc0422593d8516a1bae1d34d4bc6eb421da41",
-  "deal-hub.html": "39f2d9d3ad5b8d0077102556ebdc7c899cf7e522e752f830cfa494a87f28a291",
+  "data-hub.html": "6ef816170e33e5b78cf798a3dff5358caf6be533f44feb5a2f33dadee4d5b3a4",
+  "deal-hub.html": "ed92943af11f98cdfb77ef4012e5281c7ec96adef8085df63b0e05f587c0374b",
   "hub/access.js": "2c57c55a5980bdd73ab40ae526f0e86b3a554ab14554dcf67b934f39955a3fde",
   "hub/attract-housing.css": "28bcd998512f3ce04d0a3e094e614dbfa727e9266f6765bdef65484515887161",
   "hub/attract-housing.js": "eb9f85d22889e47b69a01e9664ed943777817b47a54a59cd0acd10b89571aec1",
@@ -96,7 +96,7 @@
   "hub/market.js": "341824d4f0ec0a9b2529cd801fcd77a020de1139c34e2839ae790cf07f788f56",
   "hub/middle-income.css": "d6ee8edc88955d68fc798e4ed247954c3d0900fd11bf62fba990ad09855ed22e",
   "hub/middle-income.js": "5301fa977060cca905ef65201fcdf54cc58f3f831580abcd49f5b3088835bb29",
-  "hub/nav.js": "48fa88637ecc6574b7e235f06d7fcf6ccdfd9e94a4232731b65dadbb1b2a45b0",
+  "hub/nav.js": "822a54ce37d848c923e3d9c112e4f9476b205e12aa7a0fe8eaeffea3dc2b7b5a",
   "hub/need-scorecard.js": "a8c89af9acc59264b61eb5ccb5d8f553bc49ac1dfbff5d15a4fa95914ddf16a0",
   "hub/opportunities.css": "f4d29f9760b0139c6dbf5d6e0de5e2f0e525a7553ed8c4a03eb6c12f3745cac0",
   "hub/opportunities.js": "1092c437e404b2362f86534d4f24e18579d4000937073a4521c3efae7d903025",
@@ -139,10 +139,10 @@
   "hub/viz.js": "03deea42f4a39ad2856014323f028c4c9b0a7e05037f7c727610cf889922ed99",
   "hub/walk-bike.css": "3585a8a901f75a73a5ca304ab3a90d6b78562dac77471efd0e7ecd4d06ead2ea",
   "hub/walk-bike.js": "4400bbfceb602131bb8c3157ac96f1d56b6207c782b0e465857c0128b589df59",
-  "index.html": "84fc2c7dd57430b0dbb54894a55ea6faaa9ef3966f4f85c29629b7d9f79d5b2f",
-  "opportunities-hub.html": "0ded609154a9ed7e930925d312805230014f38a7fb5c5b0401f4d40c043d797d",
-  "places-hub.html": "b4d220d4f1aa5ab14b928ed8f816a8de5051136690fbb7c1f0ce327d3948d6e2",
-  "policy-hub.html": "9fca00dcdd642ec867e43dee2fc0b50bd746dfd5f91a75a2e8d0a876dadf155c"
+  "index.html": "1561fa8068a91662f2b261385e2621fa25079ed05b04b5c2e499985062bdcf8b",
+  "opportunities-hub.html": "8153ef2f5f4a5fc1a4c02c41d0d1a36e44fe7078e9923104426ada7ed9f33c96",
+  "places-hub.html": "29e3798560c69b67154ef9f10b05b256edfa564eb52309e851904cb0535e3b5a",
+  "policy-hub.html": "a702af6b0c1b0dde0dc5cb9217844400957f54d6c491b9a8c4c8c0e493d280de"
  },
  "engines": {
   "js/deal-calculator-math.js": "305fc93936feecf0756732ccf52046adfc2af113ab232abe4769b7ff83701612",
