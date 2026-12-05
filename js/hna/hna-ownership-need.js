@@ -75,8 +75,8 @@
       // engine-less vm contexts; test/mortgage-rate-one-source.test.js pins it
       // to MORTGAGE_RATE so the two cannot drift.
       pmms30YearRate: MORTGAGE_RATE ? MORTGAGE_RATE.rateAnnual : 0.0721,
-      pmmsDate: MORTGAGE_RATE ? MORTGAGE_RATE.week : '2026-11-25',
-      pmmsSource: MORTGAGE_RATE ? MORTGAGE_RATE.source : 'Freddie Mac PMMS 30-year fixed average, week of November 25, 2026',
+      pmmsDate: MORTGAGE_RATE ? MORTGAGE_RATE.week : '2026-12-03',
+      pmmsSource: MORTGAGE_RATE ? MORTGAGE_RATE.source : 'Freddie Mac PMMS 30-year fixed average, week of December 3, 2026',
       termYears: 30,
       frontEndRatio: 0.30,
       downPaymentRate: 0.10,
