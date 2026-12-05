@@ -28,6 +28,7 @@
    "tenure": "all",
    "unit": "people",
    "nhgis": "Time series A00 Total Population (nominal)",
+   "note": "Census counts on census day (1 April 2020: 5,773,714). FRED COPOP, used in colorado-decades.json, is the Census Bureau's yearly estimate series, so it differs by up to 0.9% (1960); the counts here are the census figures.",
    "values": {
     "Eastern Plains": {
      "1940": 196465,
@@ -184,6 +185,7 @@
    "tenure": "all",
    "unit": "homes",
    "nhgis": "1940 table NT44 Occupied Dwelling Units; time series A43 (occupied)",
+   "note": "1940 counts every occupied dwelling (316,000 = 146,455 owner + 169,545 tenant). The Census crowding table in colorado-decades.json counts only the 311,232 occupied homes that reported persons per room, so its 1940 household figure is smaller; 1970-2000 match exactly.",
    "values": {
     "Eastern Plains": {
      "1940": 51772,

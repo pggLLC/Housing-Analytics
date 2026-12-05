@@ -45,3 +45,22 @@ test('Colorado totals match the Census history figures COHO already publishes', 
     assert.equal(S.owner_share.values.Colorado[y], own[y], `owner share ${y}`);
   }
 });
+
+test('Colorado people and households agree with the history file, and differences are explained', () => {
+  const find = (id) => decades.chapters.flatMap((c) => c.series).find((s) => s.id === id);
+  const hh = Object.fromEntries(find('households').points.map((p) => [String(p.year), p.value]));
+  const pop = Object.fromEntries(find('population').points.map((p) => [String(p.year), p.value * 1000]));
+  // Occupied homes: same Census universe 1970-2000, exact match.
+  for (const y of ['1970', '1980', '1990', '2000']) assert.equal(S.occupied.values.Colorado[y], hh[y], `households ${y}`);
+  // 1940: the crowding table counts only homes reporting persons per room, so it is smaller.
+  assert.equal(S.occupied.values.Colorado['1940'], S.owner.values.Colorado['1940'] + S.renter.values.Colorado['1940']);
+  assert.ok(hh['1940'] < S.occupied.values.Colorado['1940']);
+  assert.match(S.occupied.note, /311,232/);
+  // People: census counts here vs FRED yearly estimates there; within 1% every decade, and the note says why.
+  for (const y of Object.keys(S.population.values.Colorado)) {
+    const gap = Math.abs(S.population.values.Colorado[y] - pop[y]) / pop[y];
+    assert.ok(gap < 0.01, `population ${y} differs by ${(gap * 100).toFixed(2)}%`);
+  }
+  assert.equal(S.population.values.Colorado['2020'], 5773714);
+  assert.match(S.population.note, /FRED COPOP/);
+});

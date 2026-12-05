@@ -21,13 +21,18 @@ DECADES = ["1970", "1980", "1990", "2000", "2010", "2020"]
 SERIES = {
     "population": {"label": "People", "tenure": "all", "unit": "people",
                    "codes": {"A00AA" + y: y for y in ["1940", "1950", "1960"] + DECADES},
-                   "nhgis": "Time series A00 Total Population (nominal)"},
+                   "nhgis": "Time series A00 Total Population (nominal)",
+                   "note": ("Census counts on census day (1 April 2020: 5,773,714). FRED COPOP, used in colorado-decades.json, is the Census "
+                            "Bureau's yearly estimate series, so it differs by up to 0.9% (1960); the counts here are the census figures.")},
     "housing_units": {"label": "Homes (housing units)", "tenure": "all", "unit": "homes",
                       "codes": {"BXR001": "1940", **{("A43AA" + y, "A43AB" + y): y for y in DECADES}},
                       "nhgis": "1940 table NT43 Dwelling Units; time series A43 Housing Units by Occupancy Status (occupied + vacant)"},
     "occupied": {"label": "Occupied homes (households)", "tenure": "all", "unit": "homes",
                  "codes": {"BXS001": "1940", **{"A43AA" + y: y for y in DECADES}},
-                 "nhgis": "1940 table NT44 Occupied Dwelling Units; time series A43 (occupied)"},
+                 "nhgis": "1940 table NT44 Occupied Dwelling Units; time series A43 (occupied)",
+                 "note": ("1940 counts every occupied dwelling (316,000 = 146,455 owner + 169,545 tenant). The Census crowding table in "
+                          "colorado-decades.json counts only the 311,232 occupied homes that reported persons per room, so its 1940 "
+                          "household figure is smaller; 1970-2000 match exactly.")},
     "owner": {"label": "Owner-occupied homes", "tenure": "owner", "unit": "homes",
               "codes": {"BXV001": "1940", **{"B37AA" + y: y for y in DECADES}},
               "nhgis": "1940 table NT47 Occupied Dwelling Units by Tenancy Status (owner); time series B37 Occupied Housing Units by Tenure (owner)"},
