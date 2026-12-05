@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T16:59:53.634206Z",
+  "generated": "2026-12-05T17:06:04.699555Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -589,7 +589,7 @@
     "data/deals/diagonal-plaza-boulder.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 17743
+      "bytes": 17829
     },
     "data/deals/eagle-villas-eagle.json": {
       "featureCount": 0,
@@ -9709,12 +9709,12 @@
     "data/policy/green-building.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 59692
+      "bytes": 59861
     },
     "data/policy/homeownership-programs.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 33332
+      "bytes": 34017
     },
     "data/policy/housing-events-curated.json": {
       "featureCount": 0,
@@ -9869,7 +9869,7 @@
     "data/policy/soft-funding-status.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 47949
+      "bytes": 48263
     },
     "data/policy/state-housing-laws.json": {
       "featureCount": 0,
@@ -9894,7 +9894,7 @@
     "data/policy/tax-credit-legislation.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 41934
+      "bytes": 42268
     },
     "data/policy/tax-exemption-routes.json": {
       "featureCount": 0,
