@@ -74,6 +74,8 @@ async function openPage(search, savedSubject, options = {}) {
     if (src && s.hasAttribute('defer')) deferred.push(run); else run();
   });
   deferred.forEach((run) => run());
+  // jsdom fetches no scripts, so a library loaded on demand (js/components/lazy-libs.js) never arrives: give up at once.
+  if (w.CohoLazy) w.CohoLazy.timeoutMs = 50;
   w.document.dispatchEvent(new w.Event('DOMContentLoaded', { bubbles: true }));
   w.dispatchEvent(new w.Event('load'));
   const d = w.document;

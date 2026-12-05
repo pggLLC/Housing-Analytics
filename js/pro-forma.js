@@ -26,6 +26,7 @@
   // ── rendering ─────────────────────────────────────────────────────
   var _containerId = null;
   var _chart = null;
+  var _chartWait = false, _chartRows = null;
 
   function buildUI(containerId) {
     var c = $(containerId);
@@ -216,6 +217,37 @@
     var canvas = $('pf-chart');
     if (!canvas) return;
 
+    // Chart.js loads when the chart nears the screen (js/components/lazy-libs.js), then draws these rows.
+    if (typeof Chart === 'undefined' && window.CohoLazy && !_chartWait) {
+      _chartRows = rows;
+      _chartWait = true;
+      var started = false;
+      var load = function () {
+        if (started) return;
+        started = true;
+        window.CohoLazy.load('chart').then(function () { _chartWait = false; renderChart(_chartRows); },
+          function () { _chartWait = 'failed'; renderChart(_chartRows); });
+      };
+      if (window.IntersectionObserver) {
+        var io = new IntersectionObserver(function (entries) {
+          if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
+        }, { rootMargin: '800px 0px' });
+        io.observe(canvas);
+        // A PDF loads the chart too; draw the moment it is there, before the page is captured.
+        document.addEventListener('coho:chart-ready', function ready() {
+          document.removeEventListener('coho:chart-ready', ready);
+          io.disconnect();
+          if (started || typeof Chart === 'undefined') return;
+          started = true;
+          _chartWait = false;
+          renderChart(_chartRows);
+        });
+      } else {
+        load();
+      }
+      return;
+    }
+    if (_chartWait === true) { _chartRows = rows; return; }
     // Chart.js may not be loaded yet
     if (typeof Chart === 'undefined') {
       var parent = canvas.parentNode;

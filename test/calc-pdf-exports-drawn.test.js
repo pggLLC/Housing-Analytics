@@ -189,8 +189,12 @@ function checkScreenshot(label, r, expectPt, opts = {}) {
       return route.fulfill({ body: fs.readFileSync(file), contentType: mime[path.extname(file)] || 'application/octet-stream' });
     });
     await page.goto(`${ORIGIN}/deal-calculator.html`, { waitUntil: 'load' });
-    await page.waitForFunction(() => window.ExportPanel && window.html2canvas && window.jspdf && window.DealReportPdf
+    // html2canvas, jsPDF and Chart.js load on the first PDF press (js/components/lazy-libs.js, 5 Dec 2026), so the page
+    // opens without them.
+    await page.waitForFunction(() => window.ExportPanel && window.DealReportPdf && window.CohoLazy
       && document.querySelectorAll('#dc-county-select option').length > 10, null, { timeout: 60000, polling: 300 });
+    assert.equal(await page.evaluate(() => !!(window.html2canvas || window.jspdf)), false,
+      'the PDF libraries wait for a PDF press (phone speed)');
     // The page opens as the quick estimate at every width (1 Dec 2026); this test drives the full calculator, so open it.
     await page.evaluate(() => { const b = document.querySelector('.dcq-btn'); if (b && document.body.classList.contains('dcq-quick')) b.click(); });
     const county = await page.$$eval('#dc-county-select option', (os) => (os.find((o) => /Mesa/.test(o.text)) || {}).value);
@@ -202,14 +206,14 @@ function checkScreenshot(label, r, expectPt, opts = {}) {
     assert.ok(Object.keys(want.figures).length >= 8 && want.rows.length >= 1, 'the calculator results were read');
 
     // "Export PDF" (results panel) and "Download PDF" (share bar) both make the deal report.
-    await page.evaluate(() => { window.__pdfs.length = 0; });
+    await page.evaluate(() => { window.__pdfs = []; });
     await page.click('#dcExportBtn');
     await page.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: +(process.env.PDF_TIMEOUT || 120000), polling: 500 });
     checkReport('Export PDF', await inspect(page), want);
     await page.waitForFunction(() => !document.body.classList.contains('dc-print-mode'), null, { timeout: 5000, polling: 200 })
       .catch(() => assert.fail('Export PDF leaves the page in print layout'));
 
-    await page.evaluate(() => { window.__pdfs.length = 0; });
+    await page.evaluate(() => { window.__pdfs = []; });
     await page.click('#dc-share-pdf');
     await page.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: +(process.env.PDF_TIMEOUT || 120000), polling: 500 });
     checkReport('Download PDF', await inspect(page), want);
@@ -229,7 +233,7 @@ function checkScreenshot(label, r, expectPt, opts = {}) {
     assert.ok(mix.some((m) => m.split.filter((n) => n > 0).length > 1), 'at least one band gets more than one size');
     assert.ok(mix.filter((m) => m.units).every((m) => m.prov === 'data'), 'each split is marked with its source');
     const mixed = await expected(page);
-    await page.evaluate(() => { window.__pdfs.length = 0; });
+    await page.evaluate(() => { window.__pdfs = []; });
     await page.click('#dc-share-pdf');
     await page.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: +(process.env.PDF_TIMEOUT || 120000), polling: 500 });
     const mixedR = await inspect(page);
@@ -239,7 +243,7 @@ function checkScreenshot(label, r, expectPt, opts = {}) {
     // Market-rate rents carry no credits: the report must not say the deal is financed with them (Codex P2, #3072).
     await page.selectOption('#dc-rent-limit-regime', 'market');
     await page.waitForTimeout(1500);
-    await page.evaluate(() => { window.__pdfs.length = 0; });
+    await page.evaluate(() => { window.__pdfs = []; });
     await page.click('#dc-share-pdf');
     await page.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: +(process.env.PDF_TIMEOUT || 120000), polling: 500 });
     const mkt = norm((await inspect(page)).text.join(' '));
@@ -256,7 +260,7 @@ function checkScreenshot(label, r, expectPt, opts = {}) {
     const withMkt = await expected(page);
     const mktRows = withMkt.rows.filter((x) => x.tier === 'Market rate');
     assert.ok(mktRows.length && mktRows.every((x) => typeof x.rent === 'number'), 'the calculator prices the unrestricted homes');
-    await page.evaluate(() => { window.__pdfs.length = 0; });
+    await page.evaluate(() => { window.__pdfs = []; });
     await page.click('#dc-share-pdf');
     await page.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: +(process.env.PDF_TIMEOUT || 120000), polling: 500 });
     checkReport('Download PDF, with unrestricted homes', await inspect(page), withMkt);
@@ -266,6 +270,8 @@ function checkScreenshot(label, r, expectPt, opts = {}) {
 
     // If the report cannot be built, both buttons still give a whole, drawn screenshot PDF.
     // Record, at the moment each PDF captures the page, whether every chart on it is drawn.
+    // Load them as a PDF press does, so the capture can be watched.
+    await page.evaluate(() => window.CohoLazy.load('pdf'));
     await page.evaluate(() => {
       window.__report = window.DealReportPdf; window.__realBuild = window.DealReportPdf.build;
       window.DealReportPdf.build = function () { return Promise.reject(new Error('report unavailable (test)')); };
@@ -282,14 +288,14 @@ function checkScreenshot(label, r, expectPt, opts = {}) {
         return real.call(this, node, opts).then((cv) => { window.__capturePt = cv.height * (612 / cv.width); return cv; });
       };
     });
-    await page.evaluate(() => { window.__pdfs.length = 0; });
+    await page.evaluate(() => { window.__pdfs = []; });
     await page.click('#dc-share-pdf');
     await page.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: +(process.env.PDF_TIMEOUT || 120000), polling: 500 });
     const shareR = await inspect(page);
     checkScreenshot('Download PDF, fallback', shareR, await page.evaluate(() => window.__capturePt));
     assert.ok(shareR.text.length > 0, 'the fallback keeps its searchable report pages');
 
-    await page.evaluate(() => { window.DealReportPdf = undefined; window.__pdfs.length = 0; });
+    await page.evaluate(() => { window.DealReportPdf = undefined; window.__pdfs = []; });
     await page.click('#dcExportBtn');
     await page.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: +(process.env.PDF_TIMEOUT || 120000), polling: 500 });
     checkScreenshot('Export PDF, fallback', await inspect(page), await page.evaluate(() => window.__capturePt), { branded: true });
@@ -310,11 +316,11 @@ function checkScreenshot(label, r, expectPt, opts = {}) {
     if (!(await page.isVisible('#dc-county-select')) && (await page.$('.dcq-btn'))) { await page.click('.dcq-btn'); await page.waitForTimeout(1500); }
     const phoneTall = await page.$eval('main', (m) => m.scrollHeight);
     assert.ok(phoneTall > 30000, `the phone layout is the tall case (${phoneTall} px)`);
-    await page.evaluate(() => { window.DealReportPdf = undefined; window.__pdfs.length = 0; });
+    await page.evaluate(() => { window.DealReportPdf = undefined; window.__pdfs = []; });
     await page.click('#dc-share-pdf');
     await page.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: +(process.env.PDF_TIMEOUT || 120000), polling: 500 });
     checkScreenshot('Download PDF fallback on a phone', await inspect(page), await page.evaluate(() => window.__capturePt));
-    await page.evaluate(() => { window.DealReportPdf = window.__report; window.DealReportPdf.build = window.__realBuild; window.__pdfs.length = 0; });
+    await page.evaluate(() => { window.DealReportPdf = window.__report; window.DealReportPdf.build = window.__realBuild; window.__pdfs = []; });
     await page.click('#dc-share-pdf');
     await page.waitForFunction(() => window.__pdfs.length === 1, null, { timeout: +(process.env.PDF_TIMEOUT || 120000), polling: 500 });
     const phone = await inspect(page);

@@ -323,6 +323,11 @@
     if (st) st.textContent = '"' + x.name + '" is now the deal above. Every figure on the page uses it.';
   }
   function pdf() {
+    // jsPDF loads on the first PDF press (js/components/lazy-libs.js).
+    if (global.CohoLazy && !global.jspdf) {
+      global.CohoLazy.load('pdf').then(function () { if (global.jspdf) pdf(); }, function () {});
+      return;
+    }
     if (!last || last.unavailable || !global.jspdf || !global.DealReportPdf || !global.DealReportPdf.buildMixComparison) return;
     // The link opens the deal as it stood when the mixes were worked out, so it reproduces every figure in the PDF.
     var doc = global.DealReportPdf.buildMixComparison(global.jspdf.jsPDF, { comparison: last, link: last.link || null, place: last.need.label });

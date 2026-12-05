@@ -823,6 +823,11 @@
     try {
       snapshot = buildSnapshot();
       if (btn) btn.disabled = true;
+      // The PDF libraries load on the first press (js/components/lazy-libs.js); if they cannot, print below.
+      if (window.CohoLazy && (!window.jspdf || !window.html2canvas)) {
+        _showShareToast('Getting the PDF ready…', 'info');
+        try { await window.CohoLazy.load('pdf'); } catch (_) { /* the check below falls back to print */ }
+      }
       if (!window.jspdf || (!window.DealReportPdf && !window.html2canvas)) {
         _showShareToast('PDF libs not loaded — using print dialog', 'warn');
         printReport(snapshot.reportMeta);
