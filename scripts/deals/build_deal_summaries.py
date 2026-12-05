@@ -183,10 +183,8 @@ MATCH = {
 # developer's name (2022 Round One award report and award descriptions). Any other mention
 # of the developer, in this record or any other, still fails.
 CHFA_RECORD_ONLY = {
-    'fruita-mews-fruita': {'fruita': True, 'parties': [
-        ("Owner (as CHFA's award report prints it)", 'Indibuild llc'),
-        ("Developer (as CHFA's award description prints it)", 'Indibuild LLC'),
-    ]},
+    # From 5 Dec 2026 no row names the developer: the record carries a disclosure instead.
+    'fruita-mews-fruita': {'fruita': True, 'parties': []},
 }
 
 REQUIRED = ['slug', 'name', 'city', 'award', 'researched_on', 'headline', 'status', 'key_numbers', 'sources']
