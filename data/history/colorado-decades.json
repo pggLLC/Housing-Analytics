@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Colorado housing then and now (statewide)",
-  "generated": "2026-12-05T04:56:33Z",
+  "generated": "2026-12-05T06:11:50Z",
   "read": "2026-12-05",
   "builder": "scripts/history/build_colorado_decades.py",
   "frame": "Chapters follow the Colorado statewide housing needs assessment (DOLA, Nov 2026).",
@@ -1544,7 +1544,7 @@
     },
     {
      "id": "price_index",
-     "label": "Home price index (1980 = 100)",
+     "label": "Home price index (1980 Q1 = 100; yearly average of quarters)",
      "unit": "index",
      "tenure": "owner",
      "points": [

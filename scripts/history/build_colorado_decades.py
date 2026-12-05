@@ -224,7 +224,7 @@ def main():
                     series("permits", "Homes permitted each year (privately owned)", "units", "all", fred("COBPPRIV", c, annual="sum"))]},
         {"id": "owner_market", "hna_chapter": "Owner market", "question": "What has happened to home values?",
          "series": [series("value_real", "Median home value, owner homes (2000 dollars)", "dollars_2000", "owner", values_real),
-                    series("price_index", "Home price index (1980 = 100)", "index", "owner", fred("COSTHPI", c, annual="mean")),
+                    series("price_index", "Home price index (1980 Q1 = 100; yearly average of quarters)", "index", "owner", fred("COSTHPI", c, annual="mean")),
                     series("owner_vacancy", "Owner vacancy rate", "percent", "owner", fred("COHVAC", c, annual="first"))]},
         {"id": "renter_market", "hna_chapter": "Renter market", "question": "What has happened to rents?",
          "series": [series("rent_real", "Median gross rent, renter homes (2000 dollars)", "dollars_2000", "renter", rents_real),
