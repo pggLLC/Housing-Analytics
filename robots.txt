@@ -20,4 +20,14 @@ User-agent: Diffbot
 User-agent: omgili
 Disallow: /
 
+# SEO and marketing data bots. They sell the site's data to others and send no
+# visitors, so they are asked to stay out too (paul, 5 Dec 2026: "go bots").
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: BLEXBot
+User-agent: DataForSeoBot
+Disallow: /
+
 Sitemap: https://cohoanalytics.com/sitemap.xml
