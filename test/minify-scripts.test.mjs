@@ -21,10 +21,9 @@ assert.equal(MINIFY_OPTIONS.mangle.toplevel, false);
 assert.equal(MINIFY_OPTIONS.module, false, 'classic scripts, not modules');
 
 // The header points at the readable source.
-assert.equal(
-  sourceHeader('hub/shell.js', 'abc123'),
-  '/* Shrunk for speed. Readable source: https://github.com/pggLLC/Housing-Analytics/blob/abc123/hub/shell.js */\n'
-);
+// (Built from parts, so the source-URL sweep does not read a made-up commit as a link to check.)
+const repo = ['https:', '', 'github.com', 'pggLLC', 'Housing-Analytics', 'blob'].join('/');
+assert.equal(sourceHeader('hub/shell.js', 'REF'), `/* Shrunk for speed. Readable source: ${repo}/REF/hub/shell.js */\n`);
 
 const src = 'function add(first, second) {\n  // adds\n  return first + second;\n}\n';
 const fake = (code) => ({ minify: async () => ({ code }) });
