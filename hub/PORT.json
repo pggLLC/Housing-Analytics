@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "caffdd77edc4ab8225b9c8da027b385195a14ac5",
+  "commit": "76ed2d4214459b1bc7570b4633a8764cfc356126",
   "dirty": false
  },
  "files": {
@@ -89,7 +89,7 @@
   "hub/lender-schedules.js": "d540caedeb111c4440fa773e80a45f85c9ced6d4c0ffe7014e54abb2bbffb0b7",
   "hub/lihtc-history.css": "466ec422410ecd3d0f14cf00089648a29ce0e400774871dde69a775414078d56",
   "hub/lihtc-history.js": "047ff4dbe3918313d1a5428cf1bdeb165f54ed6924a725c9d92501d82d688ca5",
-  "hub/look.css": "6f68c4adb9a8d20eff67fe0b8eafc553033242641f72f671831784a93866955b",
+  "hub/look.css": "1f7b849ba9909ae82406c0933579c07bf4b5534997cc4313b19271193b7425da",
   "hub/map-base.js": "efd78d9d9aed663020e5cb0f5338be2527763793d47e30bd952f57c73597e7de",
   "hub/map-kit.js": "47a8f51eb8708a4c4c6571934daf99ebb1641db6d7ffbd475630e4eb142be007",
   "hub/map-zoom.js": "305777fd30b0de23942b0d6e8a65df09c34b80914538182777dfa1e012f47e26",
