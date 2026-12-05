@@ -115,6 +115,8 @@
       var reason = result && result.unavailable.projection || 'The deal calculation is unavailable.';
       if (wrap) { wrap.dataset.unavailableReason = reason; wrap.textContent = 'Unavailable — ' + reason; }
       if (_chart) { _chart.destroy(); _chart = null; }
+      // A chart still waiting for Chart.js must not draw the earlier deal beside this note (Codex P2, #3219).
+      _chartRows = null;
       return;
     }
     if (wrap) delete wrap.dataset.unavailableReason;
@@ -225,8 +227,8 @@
       var load = function () {
         if (started) return;
         started = true;
-        window.CohoLazy.load('chart').then(function () { _chartWait = false; renderChart(_chartRows); },
-          function () { _chartWait = 'failed'; renderChart(_chartRows); });
+        window.CohoLazy.load('chart').then(function () { _chartWait = false; if (_chartRows) renderChart(_chartRows); },
+          function () { _chartWait = 'failed'; if (_chartRows) renderChart(_chartRows); });
       };
       if (window.IntersectionObserver) {
         var io = new IntersectionObserver(function (entries) {
@@ -240,7 +242,7 @@
           if (started || typeof Chart === 'undefined') return;
           started = true;
           _chartWait = false;
-          renderChart(_chartRows);
+          if (_chartRows) renderChart(_chartRows);
         });
       } else {
         load();

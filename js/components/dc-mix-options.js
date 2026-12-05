@@ -324,8 +324,14 @@
   }
   function pdf() {
     // jsPDF loads on the first PDF press (js/components/lazy-libs.js).
+    // It needs jsPDF only, so a page-picture library that fails to load does not stop it (Codex P2, #3219).
     if (global.CohoLazy && !global.jspdf) {
-      global.CohoLazy.load('pdf').then(function () { if (global.jspdf) pdf(); }, function () {});
+      var after = function () {
+        if (global.jspdf) return pdf();
+        var st = document.querySelector('#dc-mix-options [data-mix-status]');
+        if (st) st.textContent = 'The PDF could not be made: its library did not load. Check your connection and try again.';
+      };
+      global.CohoLazy.load('pdf').then(after, after);
       return;
     }
     if (!last || last.unavailable || !global.jspdf || !global.DealReportPdf || !global.DealReportPdf.buildMixComparison) return;
