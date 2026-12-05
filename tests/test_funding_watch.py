@@ -1257,3 +1257,39 @@ def test_a_round_document_renamed_at_the_same_address_is_a_round_change():
     [ch] = r["changes"]["changed_pages"]
     assert ch["round_change"] is True
     assert ch["round_lines"] == ["document renamed: 2027 Application Guidelines (was 2026 Application Guidelines)"]
+
+
+def test_grants_gov_keeps_only_housing_and_community_development_notices():
+    """paul, 2026-12-05: "tighten the federal funding search". The seven notices flagged that
+    day were NIH, EPA research, AmeriCorps and a foreign mission; none may count, while HUD,
+    EPA brownfields, EDA public works and USDA Rural Utilities still do."""
+    cfg = json.loads((ROOT / "data" / "policy" / "funding-watch-sources.json").read_text(encoding="utf-8"))
+    keep = cfg["federal"]["grants_gov"]["keep"]
+    noise = [
+        {"agencyCode": "HHS-NIH11", "number": "PAR-27-001", "title": "Mechanistic Toxicology of METALS"},
+        {"agencyCode": "HHS-NIH11", "number": "PAR-27-002", "title": "Clinical Trials Conducted within NIH-Funded Networks"},
+        {"agencyCode": "AC", "number": "AC-27-01", "title": "FY 2027 AmeriCorps State and National Native Nations Grants"},
+        {"agencyCode": "DOS-TUN", "number": "TUN-27", "title": "Annual Program Statement (APS) for Fiscal Year 2027"},
+        {"agencyCode": "EPA", "number": "EPA-OA-OASES-26-12", "title": "Recovery and Recycling of Critical Minerals from Waste Materials"},
+        {"agencyCode": "EPA", "number": "EPA-OA-OASES-26-11", "title": "Micro- and Nanoplastics in Drinking Water"},
+        {"agencyCode": "EPA", "number": "EPA-OAR-OTAQ-26-01", "title": "2026 Diesel Emissions Reduction Act (DERA) National Program"},
+        {"agencyCode": "DOC-EDA", "number": "EDA-B2S-2027", "title": "FY 2027 Build to Scale Notice of Funding Opportunity"},
+        {"agencyCode": "HUD", "number": "FR-6900-N-99", "title": "Research Partnerships"},
+        {"agencyCode": "USDA-RBCS", "number": "RBCS-1", "title": "Agriculture Innovation Center Grant Program"},
+    ]
+    housing = [
+        {"agencyCode": "HUD", "number": "FR-6900-N-01", "title": "Preservation and Reinvestment Initiative for Community Enhancement (PRICE)"},
+        {"agencyCode": "EPA", "number": "EPA-OLEM-OBLR-26-05", "title": "FY27 Guidelines for Brownfield Revolving Loan Fund Grants"},
+        {"agencyCode": "DOC-EDA", "number": "EDA-PWEAA2025", "title": "FY 2025 EDA Public Works and Economic Adjustment Assistance Programs"},
+        {"agencyCode": "USDA-RUS", "number": "RUS-26-TAT", "title": "Technical Assistance and Training Grant Program"},
+        {"agencyCode": "VA-HPGPDP", "number": "VA-GPD-27", "title": "GPD Grant Forecast"},
+    ]
+    assert [h["title"] for h in noise if watch.grants_gov_relevant(h, keep)] == []
+    assert all(watch.grants_gov_relevant(h, keep) for h in housing)
+    assert watch.grants_gov_relevant(noise[0], None), "with no keep rule every hit counts"
+    # the filter is applied to what grants_gov returns
+    hits = [{"id": str(i), **h} for i, h in enumerate(noise + housing)]
+    notices, failures = watch.grants_gov({"endpoint": GG, "keywords": ["housing"], "rows": 25, "keep": keep},
+                                         site(gg_hits=hits))
+    assert not failures and len(notices) == len(housing)
+    assert notices[0]["agency_code"] == "HUD"

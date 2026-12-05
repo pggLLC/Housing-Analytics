@@ -427,8 +427,39 @@ def check_page(target: dict, prev: dict, fetch: Fetcher, now: str) -> tuple[dict
     }, None
 
 
+def _agency_in(code: str, prefixes) -> bool:
+    return any(code == p or code.startswith(p + '-') for p in prefixes or [])
+
+
+def grants_gov_relevant(hit: dict, keep: dict | None) -> bool:
+    """Whether a Grants.gov hit is housing or community development funding.
+
+    The keywords are unquoted, so search2 matches loosely: on 2026-12-05 the seven
+    "new" notices were NIH clinical trials, EPA research, AmeriCorps and a U.S. Mission
+    to Tunisia statement, none of them housing (paul: "tighten the federal funding
+    search"). `keep` names the agencies whose notices count (agencyCode prefix, so
+    "USDA-RUS" keeps "USDA-RUS" and "USDA-RUS-xx"), agencies whose titles must also name
+    housing or its infrastructure, and opportunity numbers and titles that never count
+    (research offices, clinical trials). With no `keep`, every hit counts."""
+    if not keep:
+        return True
+    code = str(hit.get('agencyCode') or '')
+    title = str(hit.get('title') or '')
+    if not _agency_in(code, keep.get('agencies')):
+        return False
+    if keep.get('drop_numbers') and re.search(keep['drop_numbers'], str(hit.get('number') or ''), re.I):
+        return False
+    if keep.get('drop_titles') and re.search(keep['drop_titles'], title, re.I):
+        return False
+    req = keep.get('title_required') or {}
+    if _agency_in(code, req.get('agencies')) and not re.search(req.get('pattern') or '.', title, re.I):
+        return False
+    return True
+
+
 def grants_gov(cfg: dict, fetch: Fetcher, capped: list | None = None) -> tuple[list, list]:
-    """(notices, failures) from Grants.gov search2, one query per keyword."""
+    """(notices, failures) from Grants.gov search2, one query per keyword, kept to the
+    agencies and titles in cfg['keep'] (grants_gov_relevant)."""
     notices, failures = [], []
     rows = int(cfg.get('rows', 25))
     cap = int(cfg.get('max_records', 100))
@@ -474,12 +505,15 @@ def grants_gov(cfg: dict, fetch: Fetcher, capped: list | None = None) -> tuple[l
         if capped is not None and total is not None and total > len(hits):
             capped.append({'source': 'grants.gov', 'query': kw, 'read': len(hits), 'total': total})
         for h in hits:
+            if not grants_gov_relevant(h, cfg.get('keep')):
+                continue
             # Not deduplicated here: run() keeps one record per notice but needs every
             # query that matched it for the per-query baseline.
             key = f"grants.gov:{h.get('id')}"
             notices.append({
                 'key': key, 'source': 'grants.gov', 'query': kw,
                 'number': h.get('number'), 'title': (h.get('title') or '')[:300], 'agency': h.get('agency') or h.get('agencyName'),
+                'agency_code': h.get('agencyCode'),
                 'status': h.get('oppStatus'), 'open_date': h.get('openDate'), 'close_date': h.get('closeDate'),
                 'url': f"https://www.grants.gov/search-results-detail/{h.get('id')}",
             })
