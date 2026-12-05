@@ -421,23 +421,25 @@
   // GOVERNMENT SHALL MAKE A HOUSING ACTION PLAN" (24-32-3705(1)(a)). Past dates drop off; nothing is shown before the files load.
   var SB174 = 'https://leg.colorado.gov/bills/sb24-174';
   var LAW_DUE = [
-    { date: '2026-12-31', title: 'Local housing needs assessments due', who: 'Towns and counties (SB24-174)', url: SB174, src: 'C.R.S. 24-32-3703(1)(a)' },
-    { date: '2028-01-01', title: 'Housing action plans due', who: 'Towns and counties (SB24-174)', url: SB174, src: 'C.R.S. 24-32-3705(1)(a)' }
+    { date: '2026-12-31', title: 'Local housing needs assessments due', who: 'Towns and counties (SB24-174)', aud: 'towns', url: SB174, src: 'C.R.S. 24-32-3703(1)(a)' },
+    { date: '2028-01-01', title: 'Housing action plans due', who: 'Towns and counties (SB24-174)', aud: 'towns', url: SB174, src: 'C.R.S. 24-32-3705(1)(a)' }
   ];
   var CAL_FILES = { qap: 'data/chfa-qap-calendar.json', events: 'data/policy/housing-events.json', law: 'data/policy/tax-credit-legislation.json', watch: 'data/policy/policy-watch.json' };
   function isoDay(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function daysTo(day, today) { return Math.round((Date.parse(day + 'T12:00:00') - Date.parse(today + 'T12:00:00')) / 86400000); }
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  function dueList(cal, today) {
+  function dueAll(cal, today) {
     var picked = (global.LabCalendar ? global.LabCalendar.entries(cal) : []).filter(function (x) {
       if (!x.date || x.date < today || !x.url) return false;
       if (x.agency === 'CHFA') return x.kind === 'round' && /Letter of Intent due|application deadline/i.test(x.title);
       return /Proposition 123/.test(x.agency) && x.kind === 'deadline';
-    }).map(function (x) { return { date: x.date, title: plainDue(x), who: x.agency === 'CHFA' ? 'Tax credit developers' : 'Towns and counties with a Prop 123 commitment', url: x.url, src: x.agency === 'CHFA' ? 'CHFA 2027–28 QAP calendar' : 'DOLA Proposition 123' }; });
+    }).map(function (x) { var dev = x.agency === 'CHFA'; return { date: x.date, title: plainDue(x), who: dev ? 'Tax credit developers' : 'Towns and counties with a Prop 123 commitment', aud: dev ? 'developers' : 'towns', url: x.url, src: dev ? 'CHFA 2027–28 QAP calendar' : 'DOLA Proposition 123' }; });
     var all = LAW_DUE.filter(function (x) { return x.date >= today; }).concat(picked).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
     var seen = {};
-    return all.filter(function (x) { var k = x.date + x.title; if (seen[k]) return false; seen[k] = 1; return true; }).slice(0, 4);
+    return all.filter(function (x) { var k = x.date + x.title; if (seen[k]) return false; seen[k] = 1; return true; });
   }
+  // The nearest four, as Home showed them before "Coming up" (kept for the checks that read it).
+  function dueList(cal, today) { return dueAll(cal, today).slice(0, 4); }
   // CHFA's own titles ("2027 R1 9% LIHTC + State Credit — application deadline") in plain words, with nothing added.
   function plainDue(x) {
     var t = x.title, m = /^(\d{4}) R([12])\b/.exec(t);
@@ -448,18 +450,54 @@
     if (/Proposition 123 Compliance/i.test(t)) return 'Prop 123 compliance reports due';
     return t;
   }
-  function dueNext() {
+  // Coming up (paul, 5 Dec 2026, card): Home keeps only the two nearest dates, rows that share a date merged into one,
+  // each with who it is for and how many days are left, and one link to every deadline by who it is for. The full rows,
+  // with their sources, sit where their people work: towns and counties (SB24-174 and Prop 123) on the Town or county
+  // page, CHFA's on Build a deal (dueSection below). Same files, same rows: nothing is dropped, only placed.
+  var AUD = { towns: 'For towns and counties', developers: 'For developers' };
+  var AUD_PAGE = { towns: { href: '#/places?at=deadlines', label: 'Town or county' }, developers: { href: '#/projects?at=deadlines', label: 'Build a deal' } };
+  function dayCount(n) { return n === 0 ? 'Today' : n === 1 ? '1 day' : num(n) + ' days'; }
+  function shortDay(day) { var p = day.split('-'); return Number(p[2]) + ' ' + MON[Number(p[1]) - 1]; }
+  // One line for the rows of one date: "A due" and "B due" read "A and B due"; anything else is joined with a semicolon.
+  function mergeTitles(rows) {
+    var t = rows.map(function (x) { return x.title.replace(/\s+—\s+/, ': '); });
+    if (t.length === 1) return t[0];
+    return t.every(function (x) { return / due$/.test(x); }) ? t.map(function (x) { return x.replace(/ due$/, ''); }).join(' and ') + ' due' : t.join('; ');
+  }
+  function comingList(cal, today) {
+    var byDay = [], at = {};
+    dueAll(cal, today).forEach(function (x) { if (!at[x.date]) { at[x.date] = { date: x.date, rows: [] }; byDay.push(at[x.date]); } at[x.date].rows.push(x); });
+    return byDay.slice(0, 2).map(function (d) {
+      var auds = d.rows.map(function (x) { return x.aud; }).filter(function (a, i, all) { return all.indexOf(a) === i; });
+      return { date: d.date, title: mergeTitles(d.rows), aud: auds, days: daysTo(d.date, today) };
+    });
+  }
+  function comingUp() {
     var c = UI.load(CAL_FILES);
     if (!c.data) return '';
-    var today = isoDay(new Date()), list = dueList(c.data, today);
+    var today = isoDay(new Date()), list = comingList(c.data, today);
     if (!list.length) return '';
-    return '<section class="home-due" aria-labelledby="h-due"><h2 id="h-due">Due next</h2><ol tabindex="0" aria-label="Dates due next, a row you can scroll sideways">' + list.map(function (x) {
-      var n = daysTo(x.date, today), p = x.date.split('-');
-      return '<li><span class="hd-date"><b>' + Number(p[2]) + ' ' + MON[Number(p[1]) - 1] + '</b> ' + p[0] + '</span>' +
-        '<span class="hd-what">' + esc(x.title.replace(/\s+—\s+/, ': ')) + '<span class="hd-who">' + esc(x.who) + '</span></span>' +
-        '<span class="hd-left">' + (n === 0 ? 'Today' : n === 1 ? '1 day' : num(n) + ' days') + '</span>' +
-        '<a class="hd-src" href="' + esc(x.url) + '">' + esc(x.src) + '</a></li>';
-    }).join('') + '</ol><p class="swipe-hint" aria-hidden="true">Swipe for more dates →</p><p class="hd-all"><a href="#/calendar">Every date on the calendar →</a></p></section>';
+    return '<section class="home-due" aria-labelledby="h-due"><h2 id="h-due">Coming up</h2><ul class="hd-list">' + list.map(function (x) {
+      return '<li><span class="hd-what"><b>' + esc(shortDay(x.date)) + '</b> · ' + esc(x.title) + '</span>' +
+        '<span class="hd-who">' + esc(x.aud.map(function (a) { return AUD[a]; }).join(' · ')) + ' · ' + esc(dayCount(x.days)) + '</span></li>';
+    }).join('') + '</ul><p class="hd-all"><a href="#/places?at=deadlines">All deadlines, by who they are for →</a></p></section>';
+  }
+  // Every coming deadline for one group (aud: towns or developers), each with its date, days left and source, and a line
+  // to the other group's deadlines. id="deadlines", so "?at=deadlines" opens on it.
+  function dueSection(aud) {
+    var c = UI.load(CAL_FILES);
+    if (!c.data || !AUD[aud]) return '';
+    var today = isoDay(new Date()), list = dueAll(c.data, today).filter(function (x) { return x.aud === aud; });
+    var other = AUD_PAGE[aud === 'towns' ? 'developers' : 'towns'];
+    return '<section class="due-rows" id="deadlines" aria-labelledby="h-deadlines"><h2 id="h-deadlines">Deadlines ' + esc(AUD[aud].toLowerCase()) + '</h2>' +
+      (list.length ? '<ol>' + list.map(function (x) {
+        var n = daysTo(x.date, today), p = x.date.split('-');
+        return '<li><span class="hd-date"><b>' + Number(p[2]) + ' ' + MON[Number(p[1]) - 1] + '</b> ' + p[0] + '</span>' +
+          '<span class="hd-what">' + esc(x.title.replace(/\s+—\s+/, ': ')) + '<span class="hd-who">' + esc(x.who) + '</span></span>' +
+          '<span class="hd-left">' + dayCount(n) + '</span>' +
+          '<a class="hd-src" href="' + esc(x.url) + '">' + esc(x.src) + '</a></li>';
+      }).join('') + '</ol>' : '<p class="note">No dates on record ahead of today.</p>') +
+      '<p class="hd-all"><a href="' + esc(other.href) + '">Deadlines ' + esc(AUD[aud === 'towns' ? 'developers' : 'towns'].toLowerCase()) + ' are on ' + esc(other.label) + ' →</a> · <a href="#/calendar">Every date on the calendar →</a></p></section>';
   }
   // On a picked town's card: where it stands on Prop 123, from DOLA's own lists (data/policy/prop123_jurisdictions.json,
   // matched by name as the place page's Prop 123 fold matches it, site/hna.js). A census-designated place has no town
@@ -778,7 +816,7 @@
       (f && global.LabTpl.newest(x.data) ? '<p class="page-meta home-stamp">' + global.LabTpl.stamp('Figures updated', global.LabTpl.newest(x.data)) + '</p>' : '') +
       // Search, five things and the three ways in (the one "Start here" entry the public site's tests hold), then one
       // row of goals; the rest in folds (reorg step 2b).
-      dueNext() + (g ? quick(g) : '') +
+      (g ? quick(g) : '') +
       '<p class="hd-hands"><strong>It takes many hands, working from the same facts.</strong> Town staff, builders, lenders, nonprofits and neighbors each have a part. Plans move faster when everyone starts from the same numbers, and every number here links to where it came from.</p>' + why() +
       // Colorado only: one picker on Home (the search above); counties and towns are on their own pages.
       // The chart shows open again (paul, 23 Nov: "the graphic nature and ux are important too").
@@ -786,6 +824,7 @@
       '<p class="ha-lede">Statewide, for renters and for owners. For your own town, use the search at the top.</p>' +
       '<div class="hr-row" tabindex="0" aria-label="Renters and owners, a row you can scroll sideways">' + (global.LabRentIncome ? global.LabRentIncome.card('08') : '') + ownCard(f) + '</div><p class="swipe-hint" aria-hidden="true">Swipe for owners →</p></section>' +
       '<details class="home-about home-all-fold" data-fold="all"><summary>The four areas of the site, and what is in each</summary><div class="hf-body">' + areas() + '</div></details>' +
+      comingUp() +
       '<p class="callout home-member"><strong>For developers and housing teams.</strong> The rental market check and the buyer market check are free here. Members get the full versions, site dossiers and deal workbooks. <a href="#/members">Member tools</a></p>' +
       figures + (f ? '<details class="home-about home-counted"><summary>How the Colorado numbers are counted, and more of them</summary>' + glance(f) + moreNumbers(f) + '</details>' : '') +
       '<details class="home-about" id="home-about"><summary>How COHO works, who it is for, and the research behind it</summary>' + steps() + paths() + audiences() + research() + '</details>' +
@@ -928,7 +967,8 @@
 
   // privacy-policy.html, section by section (read 1 Nov 2026).
   var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfC1m7Y1_b3VL_U9rOg8f0nIE14RVg8qm4gvhQaG2Qw8vVOdw/viewform';
-  var MAIL = '<a href="mailto:info@cohoanalytics.com">info@cohoanalytics.com</a>';
+  var ADDR = ['info', 'cohoanalytics.com'].join('@'); // assembled here so address-harvesting bots don't find it
+  var MAIL = '<a href="mailto:' + ADDR + '">' + ADDR + '</a>';
   var PRIVACY = [
     ['data', 'Data collection', 'The site does not sell personal information and needs no account. It asks for information in two places only. The optional <a href="' + FORM + '">questions or feedback form</a> (a Google Form) records what you type, the page you sent it from, the role you pick, and an email address only if you give one. Responses sit in a private spreadsheet read by the site’s maintainers and are not published or shared; <a href="https://policies.google.com/privacy">Google’s privacy policy</a> applies to the form. Email to ' + MAIL + ' is passed by an email-forwarding service to the maintainers’ private mailbox, where your address and message are kept. Emails are not published or shared.'],
     ['analytics', 'Analytics and tracking', 'Visits are counted with Cloudflare Web Analytics. It sets no cookies, does not fingerprint your browser and does not track you across sites; it records only anonymous page views, the referring site, and coarse browser, device and country. Developer pages are not measured. No advertising trackers are used. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.'],
@@ -1150,5 +1190,6 @@
   Shell.views['share-card'] = shareCard;
   Shell.views.home = home;
   Shell.views.assistance = assistance;
-  global.LabHome = { placeSquare: placeSquare, longDate: longDate, afterSquare: afterSquare, dueList: dueList, plainDue: plainDue, duesFor: duesFor, LAW_DUE: LAW_DUE, home: home, firstMatch: firstMatch, homeHref: homeHref, QUICK: QUICK, DOORS: DOORS, assistance: assistance, notFound: notFound, privacy: privacy, search: search, searchRecords: searchRecords, rankSearch: rankSearch, COUNTY_FIPS: COUNTY_FIPS, sitemap: sitemap, shareCard: shareCard, TOOLS: TOOLS, RENT: RENT, STEPS: STEPS, SITEMAP: SITEMAP, homeFigures: homeFigures, HOME_FILES: HOME_FILES, stateSummary: stateSummary };
+  global.LabDue = { section: dueSection, FILES: CAL_FILES };
+  global.LabHome = { placeSquare: placeSquare, longDate: longDate, afterSquare: afterSquare, dueList: dueList, dueAll: dueAll, comingList: comingList, mergeTitles: mergeTitles, plainDue: plainDue, duesFor: duesFor, LAW_DUE: LAW_DUE, home: home, firstMatch: firstMatch, homeHref: homeHref, QUICK: QUICK, DOORS: DOORS, assistance: assistance, notFound: notFound, privacy: privacy, search: search, searchRecords: searchRecords, rankSearch: rankSearch, COUNTY_FIPS: COUNTY_FIPS, sitemap: sitemap, shareCard: shareCard, TOOLS: TOOLS, RENT: RENT, STEPS: STEPS, SITEMAP: SITEMAP, homeFigures: homeFigures, HOME_FILES: HOME_FILES, stateSummary: stateSummary };
 })(window);

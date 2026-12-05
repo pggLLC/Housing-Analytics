@@ -48,9 +48,19 @@
       name: function (p) { return (p.name || 'Unnamed') + ' (' + String(p.shop || p.amenity || p.leisure || 'shop').replace(/_/g, ' ') + ')'; } },
     { id: 'flood', group: 'Environment', label: 'FEMA high-risk flood zones', file: 'data/market/flood_zones_co.geojson', kind: 'area', shape: 'fill', color: 'var(--layer-flood)', src: 'FEMA National Flood Hazard Layer, simplified',
       name: function (p) { return 'FEMA flood zone ' + (p.FLD_ZONE || '') + ' (1% annual chance)'; } },
-    { id: 'eji', glyph: 'diamond', group: 'Environment', label: 'Tracts with high or moderate environmental burden', unit: 'tracts', file: 'data/market/environmental_constraints_co.geojson', kind: 'point', shape: 'dot', color: 'var(--layer-eji)', src: 'CDC Environmental Justice Index 2022',
-      min: function (p) { return p.risk_category === 'high' || p.risk_category === 'moderate'; },
-      county: function (p) { return p.county_fips || null; }, name: function (p) { return p.name + ', ' + p.risk_category + ' risk (EJI ' + Math.round(p.eji_percentile * 100) + 'th percentile)'; } },
+    // CDC's index is a score for each whole tract, so it is drawn as the tract's shape (the 2020 Census tract shapes
+    // the 2027 zones use), not as a dot at the tract's middle (paul, 5 Dec 2026: "are these centroids, does that make
+    // any sense?"). The category is the site's own cut of CDC's overall index, ranked against every US tract:
+    // 75th percentile and up is high, 50th to 75th moderate. The overall index adds environmental burden to social
+    // and health vulnerability, so the label names the index, not "environmental burden" alone.
+    { id: 'eji', group: 'Environment', label: 'Tracts high or moderate on CDC’s environmental justice index', unit: 'tracts', file: 'data/market/tract_boundaries_co.geojson', join: 'data/market/environmental_constraints_co.geojson', kind: 'area', shape: 'fill', color: 'var(--layer-eji)', src: 'CDC Environmental Justice Index 2022',
+      keep: function (j) { var set = {}; ((j && j.features) || []).forEach(function (f) { var p = f.properties || {}; if (p.risk_category === 'high' || p.risk_category === 'moderate') set[p.geoid] = p; }); return set; },
+      mix: function (p, r) { p.eji = r; },
+      level: function (p) { return p.eji && p.eji.risk_category; },
+      note: 'Each shaded area is a whole tract. Darker is high (75th US percentile or above), lighter is moderate (50th to 75th). CDC’s index adds social and health factors to environmental burden.',
+      asOf: function (j) { return j && j.meta && String(j.meta.generated || '').slice(0, 10); },
+      county: function (p) { return p.GEOID ? String(p.GEOID).slice(0, 5) : null; },
+      name: function (p) { var r = p.eji || {}; return 'Tract ' + p.GEOID + ', ' + r.risk_category + ' (CDC index ' + Math.round(r.eji_percentile * 100) + 'th US percentile; environmental burden ' + Math.round(r.env_burden * 100) + 'th)'; } },
     // The last three from the full Data Map (paul, 14 Nov 2026: "add the last three layers").
     // Highways, rivers and lakes: the full Data Map's "natural and road barriers" file. 43,599 shapes are drawn as
     // four paths (interstates, US highways, rivers, lakes), not one element each, so the map stays quick on a phone.
@@ -365,7 +375,7 @@
       f.lists[L.id] = (f.data.features || []).filter(function (x) {
         var p = x.properties || {};
         if (keep && !keep[p.GEOID]) return false;
-        if (keep) p.rural = !!keep[p.GEOID].rural;
+        if (keep) { if (L.mix) L.mix(p, keep[p.GEOID]); else p.rural = !!keep[p.GEOID].rural; }
         return x.geometry && (!L.min || L.min(p));
       });
     }
@@ -585,7 +595,7 @@
       }
       list.forEach(function (f) {
         var tip = '<title>' + esc(L.name(f.properties || {})) + '</title>';
-        if (L.kind === 'area') { var d = pathOf(f.geometry); if (d) { shapes.push('<path d="' + d + '">' + tip + '</path>'); drawn++; } return; }
+        if (L.kind === 'area') { var d = pathOf(f.geometry), lvl = L.level ? L.level(f.properties || {}) : null; if (d) { shapes.push('<path' + (lvl ? ' data-level="' + esc(lvl) + '"' : '') + ' d="' + d + '">' + tip + '</path>'); drawn++; } return; }
         var c = pointOf(f);
         if (!c || c[0] > -100 || c[0] < -110) return;
         var p = xy(c);
@@ -598,7 +608,7 @@
       });
       var meta = st.data.meta || {};
       var asOf = L.asOf ? L.asOf(files[L.join] && files[L.join].data) : day(st.data.fetchedAt || meta.generated || meta.generated_at) || (st.data.designationYear ? String(st.data.designationYear) : null);
-      legend.push({ L: L, n: drawn, asOf: asOf });
+      legend.push({ L: L, n: drawn, asOf: asOf, note: L.note });
       if (L.kind === 'point' && near.length) insetGroups.push({ cls: 'dm-point dm-inset-' + L.id, style: '--c:' + L.color, dots: near });
       return '<g class="dm-layer dm-' + L.kind + ' dm-' + L.shape + '" data-layer="' + L.id + '" style="--c:' + L.color + '"' + (L.shape === 'hatch' ? ' fill="url(#dm-hatch-' + L.id + ')"' : '') + '>' + shapes.join('') + '</g>';
     }).join('');
@@ -612,7 +622,7 @@
       var said = r.text ? esc(r.text)
         : r.live ? '<span class="dm-live-status" role="status">' + esc(r.live) + '</span> ' + esc(L.src + '.')
         : esc(num(r.n) + (L.unit ? ' ' + L.unit : L.kind === 'area' ? ' areas' : ' places') + (L.id === 'jobs' ? ' (tracts with 2,000 or more jobs)' : '') + '. ' + (r.note ? r.note + ' ' : '') + L.src + (r.asOf ? ', ' + r.asOf : '') + '.');
-      var src = L.file ? '<a href="' + esc('#/data/explorer?file=' + encodeURIComponent(L.file.replace(/^data\//, ''))) + '">File</a>' : '<a href="' + esc(L.link) + '" rel="noopener">FEMA service ↗</a>';
+      var src = L.file ? '<a href="' + esc('#/data/explorer?file=' + encodeURIComponent((L.mix ? L.join : L.file).replace(/^data\//, ''))) + '">File</a>' : '<a href="' + esc(L.link) + '" rel="noopener">FEMA service ↗</a>';
       return '<li>' + swatch(L) + '<span class="dm-legend-name"><strong>' + esc(L.label) + '</strong> <span class="note">' + said + ' ' + src + '</span></span>' +
         '<a class="dm-off" href="' + esc(href(toggled(ids, L.id), at, label)) + '" aria-label="' + esc('Turn off ' + L.label) + '">Off</a></li>';
     }).join('') + '</ul>' : '<p class="note dm-legend-empty">No layers on. Pick one above.</p>';

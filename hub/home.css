@@ -332,18 +332,16 @@
 .hh-find .hd-next ul { list-style: none; margin: 0; padding: 0; }
 .hh-find .hd-next a { display: block; padding: .45rem 0; min-height: 44px; box-sizing: border-box; color: var(--pine); font-weight: 600; }
 .hd-hands { margin: 1.5rem 0 0; max-width: 46rem; }
-/* 4. Due next. */
-.home-due { margin: 1.25rem 0 0; }
+/* 4. Coming up: the two nearest dates, who each is for and the days left (paul, 5 Dec 2026). */
+.home-due { margin: 1.5rem 0 0; max-width: 46rem; }
 .home-due h2 { font-size: 1.25rem; margin: 0 0 .6rem; }
-.home-due ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
-.home-due li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .75rem; padding: .75rem .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
-.home-due .hd-date { grid-column: 1; color: var(--muted); font-size: 13px; }
-.home-due .hd-date b { color: var(--ink); font-size: 1.15rem; font-family: var(--font-display); }
-.home-due .hd-left { grid-column: 2; grid-row: 1; align-self: start; white-space: nowrap; font-weight: 700; color: var(--pine); font-variant-numeric: tabular-nums; }
-.home-due .hd-what { grid-column: 1 / -1; font-weight: 600; line-height: 1.35; }
-.home-due .hd-who { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
-.home-due .hd-src { grid-column: 1 / -1; font-size: 12px; }
-.home-due .hd-all { margin: .5rem 0 0; }
+.home-due .hd-list { list-style: none; margin: 0; padding: 0 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.home-due .hd-list li { display: grid; gap: .15rem; padding: .8rem 0; }
+.home-due .hd-list li + li { border-top: 1px solid var(--line); }
+.home-due .hd-what { font-weight: 600; line-height: 1.35; }
+.home-due .hd-what b { font-weight: 700; }
+.home-due .hd-who { font-size: 14px; color: var(--muted); }
+.home-due .hd-all { margin: .6rem 0 0; }
 /* 5. Each way in shows a real result. */
 .hh-paths .hh-path-live { display: block; font-size: 13px; line-height: 1.35; color: var(--ink); background: color-mix(in srgb, var(--brand-accent) 14%, transparent); border-radius: 8px; padding: .35rem .5rem; }
 .hh-paths .hh-path-live b { font-weight: 700; }

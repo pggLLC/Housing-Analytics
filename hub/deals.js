@@ -85,7 +85,7 @@
         kind: 'data', crumbs: crumbs(want + ' County', [{ label: 'Deal summaries', href: '#/deals' }]), title: 'Deal summaries for ' + want + ' County',
         answer: (mine.length ? UI.num(mine.length) + ' of the ' + UI.num(all.length) + ' sourced summaries of Colorado housing tax credit awards are in ' + esc(want) + ' County.'
           : 'No summary for ' + esc(want) + ' County yet. Summaries are added in batches.') + ' <a href="#/deals">Show every summary</a>',
-        meta: '<span class="scope-tag">Scope: CHFA awards</span> Researched through ' + esc(latest) + ' from public records. Each summary lists its own dated sources.'
+        meta: '<span class="scope-tag">Scope: CHFA awards</span> Researched through ' + esc(latest) + ' from public records. Each summary lists its own dated sources. Written by pggLLC with AI assistance.'
       }) +
         (mine.length ? UI.table('deals', 'Deal summaries in ' + want + ' County, newest awards first', cols, mine, { noun: 'deals', placeholder: 'Name, city or credit' }) + T.source('CHFA housing tax credit award reports', AWARDS, latest) : '') +
         T.next('Next', [{ href: '#/deals', label: 'Every deal summary →' }, { href: '#/deal-calculator', label: 'Test a LIHTC deal', secondary: true }]);
@@ -93,7 +93,7 @@
     return T.head({
       kind: 'data', crumbs: crumbs('Deal summaries'), title: 'Deal summaries',
       answer: 'One sourced summary per Colorado housing tax credit award: the homes, who they serve, the public money and what is still open.',
-      meta: '<span class="scope-tag">Scope: CHFA awards</span> Researched through ' + esc(latest) + ' from public records. Each summary lists its own dated sources. A few deals have both 9% and 4% credits or neither, so those two counts do not add to the total.',
+      meta: '<span class="scope-tag">Scope: CHFA awards</span> Researched through ' + esc(latest) + ' from public records. Each summary lists its own dated sources. Written by pggLLC with AI assistance. A few deals have both 9% and 4% credits or neither, so those two counts do not add to the total.',
       facts: [
         { value: UI.num(all.length), label: 'Summaries so far', source: 'COHO deal summaries', href: LIVE },
         { value: UI.num(homes), label: 'Homes in them', source: 'CHFA award reports', href: AWARDS },
