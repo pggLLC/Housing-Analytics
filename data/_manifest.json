@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-05T15:30:05.526Z",
+    "generated_at": "2026-12-05T15:45:38.868Z",
     "root": "data/",
     "file_count": 2024,
-    "total_size_bytes": 250147729,
+    "total_size_bytes": 250147854,
     "kinds": {
       "json": 1975,
       "geojson": 35,
@@ -1175,7 +1175,7 @@
       "path": "census-multifamily-co.json",
       "kind": "json",
       "size_bytes": 118702,
-      "mtime": "2026-12-04T15:00:31.896Z",
+      "mtime": "2026-12-05T15:45:35.979Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -1291,7 +1291,7 @@
       "path": "co-county-demographics.json",
       "kind": "json",
       "size_bytes": 49065,
-      "mtime": "2026-12-04T15:00:31.896Z",
+      "mtime": "2026-12-05T15:45:33.966Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -37373,8 +37373,8 @@
     {
       "path": "manifest.json",
       "kind": "json",
-      "size_bytes": 257047,
-      "mtime": "2026-12-05T15:28:54.952Z",
+      "size_bytes": 257172,
+      "mtime": "2026-12-05T15:45:36.301Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39545,7 +39545,7 @@
       "path": "multifamily-inventory-co.json",
       "kind": "json",
       "size_bytes": 102932,
-      "mtime": "2026-12-04T15:00:31.897Z",
+      "mtime": "2026-12-05T15:45:36.064Z",
       "shape": "object",
       "keys": [
         "meta",
