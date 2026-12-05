@@ -8,14 +8,11 @@ import { findPrivateTerms } from '../lib/private-terms.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DIST = path.resolve(ROOT, process.argv[2] || 'dist');
 
-// One public record may print the developer's name, exactly as CHFA's 2022 Round One award
-// report and award descriptions print it (paul, 2026-10-23). In this one file, each listed
-// parties row is let through once, by role and name; a repeat or any other mention still fails.
+// The Fruita Mews record once printed the developer's name as CHFA's 2022 award report prints it
+// (paul, 2026-10-23). From 5 Dec 2026 it prints a disclosure instead and no name, so no row is let
+// through; the file still gets the letters-only scan below, so a hidden mention fails too.
 const CHFA_RECORD_ONLY = {
-  'data/deals/fruita-mews-fruita.json': [
-    { role: "Owner (as CHFA's award report prints it)", name: 'Indibuild llc' },
-    { role: "Developer (as CHFA's award description prints it)", name: 'Indibuild LLC' }
-  ]
+  'data/deals/fruita-mews-fruita.json': []
 };
 
 function withoutChfaQuotes(rel, content) {
@@ -25,7 +22,9 @@ function withoutChfaQuotes(rel, content) {
   try { rec = JSON.parse(content); } catch { return content; }
   // The exception holds only for the file exactly as the deal builder writes it (indent 1,
   // no escaped letters, no repeated keys), so the parsed record is the whole raw text.
-  if (content !== JSON.stringify(rec, null, 1) + '\n') return content;
+  // Any other format is checked as written and as decoded, so neither an escaped letter nor a
+  // repeated key can hide a name.
+  if (content !== JSON.stringify(rec, null, 1) + '\n') return content + '\n' + JSON.stringify(rec, null, 1);
   const left = [...allowed];
   rec.parties = (rec.parties || []).map((p) => {
     const i = left.findIndex((a) => a.role === p?.role && a.name === p?.name);
