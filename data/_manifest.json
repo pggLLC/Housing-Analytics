@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-05T15:02:23.950Z",
+    "generated_at": "2026-12-05T15:30:05.526Z",
     "root": "data/",
-    "file_count": 2023,
-    "total_size_bytes": 250134810,
+    "file_count": 2024,
+    "total_size_bytes": 250147729,
     "kinds": {
-      "json": 1974,
+      "json": 1975,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-05T14:38:13.327Z",
+      "mtime": "2026-12-05T15:30:00.208Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6946,6 +6946,22 @@
       "key_count": 2,
       "primary_array_key": null,
       "primary_array_length": null,
+      "primary_array_first_keys": null
+    },
+    {
+      "path": "history/nhgis-co-regions.json",
+      "kind": "json",
+      "size_bytes": 12919,
+      "mtime": "2026-12-05T15:28:54.641Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "regions",
+        "series"
+      ],
+      "key_count": 3,
+      "primary_array_key": "regions",
+      "primary_array_length": 7,
       "primary_array_first_keys": null
     },
     {
@@ -37358,7 +37374,7 @@
       "path": "manifest.json",
       "kind": "json",
       "size_bytes": 257047,
-      "mtime": "2026-12-05T14:37:04.525Z",
+      "mtime": "2026-12-05T15:28:54.952Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39587,7 +39603,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16274,
-      "mtime": "2026-12-05T14:38:15.681Z",
+      "mtime": "2026-12-05T15:30:02.555Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39611,7 +39627,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-05T14:38:15.161Z",
+      "mtime": "2026-12-05T15:30:02.028Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",

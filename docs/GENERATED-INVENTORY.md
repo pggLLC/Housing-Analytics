@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T14:37:28.027Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T15:29:14.816Z. Do not edit by hand.
 
 ---
 
@@ -97,7 +97,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1975 JSON files found.
+1976 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -128,7 +128,7 @@
 | `data/alerts/owner-news.json` | 324 B | ✅ | — |
 | `data/allocations.json` | 15.6 KB | ✅ | — |
 | `data/audit/chfa-qap-watch.json` | 3.41 MB | ✅ | — |
-| `data/audit/funding-watch.json` | 707.9 KB | ✅ | — |
+| `data/audit/funding-watch.json` | 713.4 KB | ✅ | — |
 | `data/audit/quarantine-candidates.json` | 483 B | ✅ | — |
 | `data/audit/upstream-vintage-watch.json` | 1.2 KB | ✅ | — |
 | `data/benchmarks/str-license-counts.json` | 5.8 KB | ✅ | — |
@@ -336,6 +336,7 @@
 | `data/glossary.json` | 84.1 KB | ✅ | — |
 | `data/history/colorado-decades.json` | 84.2 KB | ✅ | — |
 | `data/history/hud-subsidized-co.json` | 336.1 KB | ✅ | — |
+| `data/history/nhgis-co-regions.json` | 12.6 KB | ✅ | — |
 | `data/history/then-and-now.json` | 9.3 KB | ✅ | — |
 | `data/hmda/co-county-aggregates.json` | 274.3 KB | ✅ | — |
 | `data/hmda/co-state-trends.json` | 4.1 KB | ✅ | — |
@@ -2056,8 +2057,8 @@
 | `data/policy_briefs.json` | 940.0 KB | ✅ | — |
 | `data/policy_briefs_curated.json` | 457.4 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
-| `data/polymarket-data.json` | 20.0 KB | ✅ | — |
-| `data/polymarket-history.json` | 261.7 KB | ✅ | — |
+| `data/polymarket-data.json` | 20.1 KB | ✅ | — |
+| `data/polymarket-history.json` | 263.8 KB | ✅ | — |
 | `data/processed/rent_burden_crosscheck.json` | 647.5 KB | ✅ | — |
 | `data/provenance/deal-calculator.json` | 3.0 KB | ✅ | — |
 | `data/provenance/hna-scenario-builder.json` | 4.1 KB | ✅ | — |
@@ -2081,7 +2082,7 @@
 
 ## Test Files
 
-858 test files found.
+859 test files found.
 
 | File | Size |
 |------|------|
@@ -2564,6 +2565,7 @@
 | `test/neuro-inclusive-brief.test.mjs` | 5.6 KB |
 | `test/news-local-line-matches-old-page.test.js` | 4.7 KB |
 | `test/next-step-link.test.js` | 9.0 KB |
+| `test/nhgis-regions-history.test.mjs` | 3.7 KB |
 | `test/nhpd-coverage.test.js` | 14.1 KB |
 | `test/nlihc-out-of-reach.test.mjs` | 4.7 KB |
 | `test/no-synthesized-chfa-awards.test.js` | 4.5 KB |

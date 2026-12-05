@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-05T15:22:32.761135Z",
+  "generated": "2026-12-05T15:30:09.981478Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1022440
+      "bytes": 1022826
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -1225,6 +1225,11 @@
       "featureCount": 0,
       "placeholder": false,
       "bytes": 344133
+    },
+    "data/history/nhgis-co-regions.json": {
+      "featureCount": 0,
+      "placeholder": false,
+      "bytes": 12919
     },
     "data/history/then-and-now.json": {
       "featureCount": 0,
