@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T12:43:37.552Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T12:51:37.017Z. Do not edit by hand.
 
 ---
 
@@ -2130,7 +2130,7 @@
 | `test/bridge-token-guidance.test.js` | 3.9 KB |
 | `test/buyer-assistance-programs.test.js` | 2.6 KB |
 | `test/caching.test.js` | 7.3 KB |
-| `test/calc-pdf-exports-drawn.test.js` | 23.5 KB |
+| `test/calc-pdf-exports-drawn.test.js` | 23.9 KB |
 | `test/canonical-geography-contract.test.js` | 6.9 KB |
 | `test/capitol-money-ledger.test.mjs` | 6.0 KB |
 | `test/capture-relocation.test.mjs` | 7.1 KB |
@@ -2233,7 +2233,7 @@
 | `test/deal-calc-sale-sizing.test.js` | 9.1 KB |
 | `test/deal-calc-schedule.test.js` | 25.2 KB |
 | `test/deal-calc-screening-apply.test.js` | 7.3 KB |
-| `test/deal-calc-share-roundtrip.test.js` | 25.5 KB |
+| `test/deal-calc-share-roundtrip.test.js` | 25.6 KB |
 | `test/deal-calc-soft-funding-links-wrap.test.js` | 2.8 KB |
 | `test/deal-calc-studio-units.test.js` | 3.2 KB |
 | `test/deal-calc-unit-size-derivation.test.js` | 10.2 KB |
@@ -2372,7 +2372,7 @@
 | `test/hamilton-perry-option.test.js` | 17.7 KB |
 | `test/headship-held-option.test.js` | 13.5 KB |
 | `test/helpers/ci-wiring.js` | 1.9 KB |
-| `test/helpers/deal-calculator-page.cjs` | 5.0 KB |
+| `test/helpers/deal-calculator-page.cjs` | 5.1 KB |
 | `test/helpers/deal-engine-b1-expected.cjs` | 3.7 KB |
 | `test/helpers/deal-engine-g-expected.cjs` | 1.7 KB |
 | `test/helpers/deal-engine-gc-expected.cjs` | 2.3 KB |
