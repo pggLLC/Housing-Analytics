@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-05T06:58:01.491Z",
+    "generated_at": "2026-12-05T07:01:48.361Z",
     "root": "data/",
     "file_count": 2022,
     "total_size_bytes": 249697067,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-05T06:57:56.650Z",
+      "mtime": "2026-12-05T07:01:44.934Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -3267,8 +3267,8 @@
     {
       "path": "deals/fruita-mews-fruita.json",
       "kind": "json",
-      "size_bytes": 4992,
-      "mtime": "2026-10-23T18:16:39.285Z",
+      "size_bytes": 4869,
+      "mtime": "2026-12-05T07:00:59.829Z",
       "shape": "object",
       "keys": [
         "slug",
@@ -37342,8 +37342,8 @@
     {
       "path": "manifest.json",
       "kind": "json",
-      "size_bytes": 256795,
-      "mtime": "2026-12-04T16:58:34.965Z",
+      "size_bytes": 256920,
+      "mtime": "2026-12-05T07:01:00.106Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39571,8 +39571,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16274,
-      "mtime": "2026-12-05T06:57:58.601Z",
+      "size_bytes": 16272,
+      "mtime": "2026-12-05T07:01:46.502Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39596,7 +39596,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-05T06:57:58.162Z",
+      "mtime": "2026-12-05T07:01:46.143Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",

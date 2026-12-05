@@ -70,9 +70,36 @@
           a Boulder, Colorado planning, strategy and housing development firm founded in 2013 and incorporated in 2015.
         </p>
         <p style="color:var(--muted);line-height:1.8;">
-          pggLLC also works on affordable housing projects in Colorado. COHO's rankings, scores and
+          pggLLC also works on affordable housing projects in Colorado, including tax credit projects
+          that compete in the CHFA rounds this site reports on. We will disclose any known conflicts.
+          COHO's rankings, scores and
           reports apply the same method to every county,
           town and place, including places where pggLLC works.
+        </p>
+      </section>
+
+      <!-- Corrections: figure changes since launch, newest first. Add a row in the same PR as any
+           "(figure change)" PR, linking it. -->
+      <section id="corrections" class="chart-card" aria-labelledby="corrections-heading" style="margin-bottom:var(--sp4);">
+        <h2 id="corrections-heading" style="margin:0 0 var(--sp3);">Corrections</h2>
+        <p style="color:var(--muted);line-height:1.8;">
+          When a fix changes figures the site already showed, it is listed here, newest first, with
+          the change that made it. If you quoted a page before the date shown, check it again.
+          Listed from the site's launch on 28 November 2026; the dates below are all December 2026.
+        </p>
+        <ul style="color:var(--muted);line-height:1.8;">
+          <li><strong>Dec 3: 2026 estimates on town pages:</strong> the estimated range of cost-burdened households can no longer be larger than the range of households it is part of. (<a href="https://github.com/pggLLC/Housing-Analytics/pull/3177" target="_blank" rel="noopener">change</a>)</li>
+          <li><strong>Dec 3: needs assessment rental pressure:</strong> crowded homes can now only raise a place's rental pressure reading, never lower it. (<a href="https://github.com/pggLLC/Housing-Analytics/pull/3166" target="_blank" rel="noopener">change</a>)</li>
+          <li><strong>Dec 3: vacancy rates:</strong> a vacancy count no larger than its Census margin of error is now marked low confidence, with the margin and the county rate beside it. (<a href="https://github.com/pggLLC/Housing-Analytics/pull/3164" target="_blank" rel="noopener">change</a>)</li>
+          <li><strong>Dec 2: site score:</strong> flood risk now counts in the site score; before, the flood input was always zero. (<a href="https://github.com/pggLLC/Housing-Analytics/pull/3142" target="_blank" rel="noopener">change</a>)</li>
+          <li><strong>Dec 2: white paper and for-sale buyer income:</strong> white paper section 4.2 now uses HUD's own Fruita figures, and for-sale buyer incomes come from CHFA's published limits. (<a href="https://github.com/pggLLC/Housing-Analytics/pull/3137" target="_blank" rel="noopener">change</a>)</li>
+          <li><strong>Dec 1: town renter figures:</strong> renter cost burden and homes short by income on town pages now come from HUD's own place file (CHAS 2018–2022) instead of splitting census tracts by population. Many town figures changed, some by more than 10 percentage points. (<a href="https://github.com/pggLLC/Housing-Analytics/pull/3110" target="_blank" rel="noopener">change</a>)</li>
+          <li><strong>Dec 1: flood zones:</strong> the FEMA flood map now covers the whole state, 24,384 flood zone areas instead of 12,537; missing map tiles had been dropped. (<a href="https://github.com/pggLLC/Housing-Analytics/pull/3112" target="_blank" rel="noopener">change</a>)</li>
+          <li><strong>Dec 1: market analysis:</strong> a census tract that crosses a town line is now counted by where its homes are, not by land area. In rural towns this changed the renter counts, most visibly in Meeker. (<a href="https://github.com/pggLLC/Housing-Analytics/pull/3109" target="_blank" rel="noopener">change</a>)</li>
+        </ul>
+        <p style="color:var(--muted);line-height:1.8;">
+          Found a figure that looks wrong? Use the form below or email
+          <a href="mailto:info@cohoanalytics.com">info@cohoanalytics.com</a>.
         </p>
       </section>
 
