@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-04T18:11:04.171Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T01:05:08.612Z. Do not edit by hand.
 
 ---
 
@@ -2579,7 +2579,7 @@
 | `test/ownership-resale.test.js` | 20.3 KB |
 | `test/package-4-user-visible.test.js` | 7.8 KB |
 | `test/page-dates.test.mjs` | 11.0 KB |
-| `test/page-pdf.test.mjs` | 5.7 KB |
+| `test/page-pdf.test.mjs` | 8.3 KB |
 | `test/pages-availability-check.js` | 19.5 KB |
 | `test/pages-deploy-watchdog.test.js` | 10.7 KB |
 | `test/paper-figures-fresh.test.js` | 21.0 KB |
