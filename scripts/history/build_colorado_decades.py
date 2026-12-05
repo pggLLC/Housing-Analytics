@@ -25,13 +25,15 @@ def fetch(url, cache):
     name = re.sub(r"[^A-Za-z0-9._-]", "_", url.split("//", 1)[1])
     path = os.path.join(cache, name) if cache else None
     if path and os.path.exists(path):
-        return open(path, encoding="latin-1").read()
+        with open(path, encoding="latin-1") as f:
+            return f.read()
     # curl, because FRED drops urllib connections.
     text = subprocess.run(["curl", "-sSfL", "--retry", "3", "-m", "60", url],
                           check=True, capture_output=True).stdout.decode("latin-1")
     if path:
         os.makedirs(cache, exist_ok=True)
-        open(path, "w", encoding="latin-1").write(text)
+        with open(path, "w", encoding="latin-1") as f:
+            f.write(text)
     return text
 
 
@@ -108,7 +110,8 @@ def fred(series, cache, annual="mean", years=None):
 
 
 def acs_today():
-    d = json.load(open(os.path.join(ROOT, "data", "census-acs-state.json")))
+    with open(os.path.join(ROOT, "data", "census-acs-state.json")) as f:
+        d = json.load(f)
     co = next(r for r in d["data"] if r["state_fips"] == "08")
     src = "data/census-acs-state.json"
     yr = co["year"]
