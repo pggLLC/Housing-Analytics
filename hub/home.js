@@ -477,7 +477,7 @@
     if (!c.data) return '';
     var today = isoDay(new Date()), list = comingList(c.data, today);
     if (!list.length) return '';
-    return '<section class="home-due" aria-labelledby="h-due"><h2 id="h-due">Coming up</h2><ul class="hd-list">' + list.map(function (x) {
+    return '<section class="home-due" aria-labelledby="h-due" data-no-source="catalog: dates and days left, each with its statute or agency source on the full deadline list it links to"><h2 id="h-due">Coming up</h2><ul class="hd-list">' + list.map(function (x) {
       return '<li><span class="hd-what"><b>' + esc(shortDay(x.date)) + '</b> · ' + esc(x.title) + '</span>' +
         '<span class="hd-who">' + esc(x.aud.map(function (a) { return AUD[a]; }).join(' · ')) + ' · ' + esc(dayCount(x.days)) + '</span></li>';
     }).join('') + '</ul><p class="hd-all"><a href="#/places?at=deadlines">All deadlines, by who they are for →</a></p></section>';
