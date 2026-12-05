@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T08:08:12.194Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-05T12:43:37.552Z. Do not edit by hand.
 
 ---
 
@@ -43,7 +43,7 @@
 | `deal-reference.html` | Deal reference | COHO Analytics | 16.8 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
 | `economic-dashboard.html` | Economic Dashboard | COHO Analytics | 95.7 KB |
-| `for-sale-market-study.html` | For-Sale Market Study Screening | COHO Analytics | 23.8 KB |
+| `for-sale-market-study.html` | For-Sale Market Study Screening | COHO Analytics | 23.2 KB |
 | `green-building-guide.html` | Green Building in a Colorado Deal | COHO Analytics | 16.8 KB |
 | `help-for-homebuyers.html` | Help for Homebuyers | COHO Analytics | 6.0 KB |
 | `historical-trends.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
@@ -66,7 +66,7 @@
 | `lihtc-allocations.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `lihtc-enhancement-ahcia.html` | AHCIA LIHTC Enhancement — Status Update | COHO Analytics | 17.3 KB |
 | `lihtc-guide-for-stakeholders.html` | LIHTC Basics | COHO Analytics | 78.6 KB |
-| `lihtc-opportunity-finder.html` | LIHTC Opportunity Finder | COHO Analytics | 141.6 KB |
+| `lihtc-opportunity-finder.html` | LIHTC Opportunity Finder | COHO Analytics | 141.0 KB |
 | `local-incentives.html` | Local Housing Incentives | COHO Analytics | 9.6 KB |
 | `market-analysis.html` | Market Analysis | COHO Analytics | 159.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
@@ -121,7 +121,7 @@
 | `data/affordable-housing/property-aliases.json` | 1.3 KB | ✅ | — |
 | `data/affordable-housing/property-websites.json` | 31.2 KB | ✅ | — |
 | `data/affordable-housing/regrid-parcels-by-place.json` | 957 B | ✅ | — |
-| `data/alerts/alerts_archive.json` | 3.49 MB | ✅ | — |
+| `data/alerts/alerts_archive.json` | 3.58 MB | ✅ | — |
 | `data/alerts/outlet-decisions.json` | 5.8 KB | ✅ | — |
 | `data/alerts/outlet-register.json` | 31.0 KB | ✅ | — |
 | `data/alerts/outlet-review.json` | 27.0 KB | ✅ | — |
@@ -2011,7 +2011,7 @@
 | `data/policy/green-building.json` | 58.3 KB | ✅ | — |
 | `data/policy/homeownership-programs.json` | 32.6 KB | ✅ | — |
 | `data/policy/housing-events-curated.json` | 2.9 KB | ✅ | — |
-| `data/policy/housing-events.json` | 151.9 KB | ✅ | — |
+| `data/policy/housing-events.json` | 150.8 KB | ✅ | — |
 | `data/policy/housing-policy-scorecard.json` | 178.8 KB | ✅ | — |
 | `data/policy/housing-roll-calls.json` | 5.7 KB | ✅ | — |
 | `data/policy/hud-state-median-family-income.json` | 1.0 KB | ✅ | — |
@@ -2052,7 +2052,7 @@
 | `data/policy/unit-size-standards.json` | 4.9 KB | ✅ | — |
 | `data/policy/vacancy-tax.json` | 45.8 KB | ✅ | — |
 | `data/policy/where-to-build-context.json` | 34.0 KB | ✅ | — |
-| `data/policy_briefs.json` | 951.8 KB | ✅ | — |
+| `data/policy_briefs.json` | 940.0 KB | ✅ | — |
 | `data/policy_briefs_curated.json` | 457.4 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
 | `data/polymarket-data.json` | 20.0 KB | ✅ | — |
@@ -2153,7 +2153,7 @@
 | `test/chfa-qap-calendar.test.js` | 12.9 KB |
 | `test/chfa-rent-limits.test.js` | 11.3 KB |
 | `test/chfa-round-two-brief.test.mjs` | 7.4 KB |
-| `test/chrome-working-place.test.mjs` | 3.4 KB |
+| `test/chrome-working-place.test.mjs` | 5.3 KB |
 | `test/ci-tools-are-declared.test.mjs` | 9.3 KB |
 | `test/ci-verifies-bot-commits.test.js` | 5.4 KB |
 | `test/co-construction-labor-cost.test.js` | 15.8 KB |
@@ -2946,7 +2946,7 @@
 
 ## GitHub Actions Workflows
 
-84 workflow files found.
+85 workflow files found.
 
 | File | Size |
 |------|------|
@@ -3006,6 +3006,7 @@
 | `.github/workflows/local-incentives-watch.yml` | 1.8 KB |
 | `.github/workflows/market_data_build.yml` | 22.4 KB |
 | `.github/workflows/merge-ref-gate.yml` | 3.6 KB |
+| `.github/workflows/nhgis-county-pull.yml` | 1.9 KB |
 | `.github/workflows/pab-allocations-annual.yml` | 4.0 KB |
 | `.github/workflows/pages-deploy-watchdog.yml` | 652 B |
 | `.github/workflows/policy-review-reminders.yml` | 2.1 KB |

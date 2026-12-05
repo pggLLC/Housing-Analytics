@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated": "2026-12-04T04:39:29Z",
-    "as_of": "2026-12-04",
+    "generated": "2026-12-05T12:22:46Z",
+    "as_of": "2026-12-05",
     "horizon_days": 120,
     "past_days": 365,
     "categories": {
@@ -79,8 +79,8 @@
       "name": "FRED release calendar: CPI, jobs report, housing starts",
       "url": "https://fred.stlouisfed.org/",
       "status": "ok",
-      "listed": 4,
-      "upcoming": 4
+      "listed": 3,
+      "upcoming": 3
     },
     {
       "id": "curated",
@@ -92,18 +92,6 @@
     }
   ],
   "events": [
-    {
-      "title": "Jobs report (Employment Situation) released",
-      "start": "2026-12-04",
-      "end": null,
-      "time": null,
-      "location": null,
-      "online": true,
-      "organizer": "U.S. Bureau of Labor Statistics",
-      "url": "http://www.bls.gov/ces/",
-      "source": "fred",
-      "category": "release"
-    },
     {
       "title": "Colorado Emergency Rental Assistance Pre-Application Period (December)",
       "start": "2026-12-07",
@@ -347,6 +335,18 @@
     }
   ],
   "past": [
+    {
+      "title": "Jobs report (Employment Situation) released",
+      "start": "2026-12-04",
+      "end": null,
+      "time": null,
+      "location": null,
+      "online": true,
+      "organizer": "U.S. Bureau of Labor Statistics",
+      "url": "http://www.bls.gov/ces/",
+      "source": "fred",
+      "category": "release"
+    },
     {
       "title": "Notice of Funding: Division of Housing CDBG Abatement and Demolition Program Draft Notice of Funding Availability",
       "start": "2026-10-01",
@@ -4381,42 +4381,6 @@
       "url": "https://web.cvent.com/event/3ec957a1-7bcc-48f8-b920-003915b80b2a/summary",
       "source": "chfa",
       "category": "other"
-    },
-    {
-      "title": "Training Webinar: CHFA Income Calculation Training for Underwriters and Processors",
-      "start": "2025-12-04",
-      "end": null,
-      "time": "13:30",
-      "location": "Online",
-      "online": true,
-      "organizer": "CHFA",
-      "url": "https://attendee.gotowebinar.com/register/4888627059774013279",
-      "source": "chfa",
-      "category": "other"
-    },
-    {
-      "title": "Training Webinar: CHFA FirstStep and CHFA FirstGeneration Webinar",
-      "start": "2025-12-04",
-      "end": null,
-      "time": "13:00",
-      "location": "Online",
-      "online": true,
-      "organizer": "CHFA",
-      "url": "https://events.teams.microsoft.com/event/49e167ef-daa9-4bb0-b1ed-5a28b5a666ae@de029520-7a0e-4208-bc91-86b9369ad432",
-      "source": "chfa",
-      "category": "other"
-    },
-    {
-      "title": "Virtual: Private Activity Bonds (PAB) Stakeholder Meeting",
-      "start": "2025-12-04",
-      "end": null,
-      "time": "11:00",
-      "location": "Online - Zoom",
-      "online": true,
-      "organizer": "CHFA",
-      "url": null,
-      "source": "chfa",
-      "category": "developer"
     }
   ]
 }

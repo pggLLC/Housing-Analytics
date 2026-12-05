@@ -1,0 +1,56 @@
+name: NHGIS county history pull (run by hand)
+
+# One-time pull of IPUMS NHGIS county time series for Colorado, for the
+# "Colorado then and now" page. paul chose a run-by-hand workflow on 5 Dec 2026
+# (CI freeze): manual trigger only, no schedule, no push, no commit.
+#
+# mode=list  prints the NHGIS time series tables the script would request.
+# mode=pull  submits the extract and, on the runner, sums Colorado county counts
+#            into COHO's six regions plus the state. Only those regional sums
+#            (results) are uploaded; a reviewed PR brings them into data/history/.
+#
+# License (NHGIS terms): results may be published with the NHGIS citation; the
+# data are not redistributed without permission. The extract and the county
+# rows never leave the runner. County-level figures wait for NHGIS permission.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'list = show tables only; pull = run the extract'
+        required: true
+        default: list
+        type: choice
+        options: [list, pull]
+
+permissions:
+  contents: read
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Pull from IPUMS NHGIS
+        env:
+          IPUMS_API_KEY: ${{ secrets.IPUMS_API_KEY }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          if [ "$MODE" = "list" ]; then
+            python3 scripts/history/pull_nhgis_counties.py --list-only
+          else
+            python3 scripts/history/pull_nhgis_counties.py
+          fi
+      - name: Upload regional sums (no county rows)
+        if: inputs.mode == 'pull'
+        uses: actions/upload-artifact@v7
+        with:
+          name: nhgis-co-regions
+          path: |
+            data/history/nhgis-co-regions.json
+            data/history/nhgis-co-counties-tables.json
+          retention-days: 1
