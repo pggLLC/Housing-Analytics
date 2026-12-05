@@ -36,6 +36,8 @@
           { label: 'Multifamily lens', lab: '#/places/multifamily', desc: 'Apartment stock, tenure, rent and cost burden.' },
           // paul, 4 Dec 2026 (Places history card: "Free 15-year card + menu link"): the deep dive's history chapter.
           { label: 'Historical trends', lab: '#/places/deep-dive?tab=history', desc: 'Colorado tax credit awards each year since 1987, stock growth and project size.' }] },
+        // paul, 5 Dec 2026 ("which is better own page?"): Colorado's housing since 1940, in the state study's chapters.
+        { label: 'Colorado then and now', lab: '#/places/then-and-now', desc: 'Homes, rents, owning and crowding since 1940, chapter by chapter.' },
         { label: 'Economy and building costs', lab: '#/places/economy', desc: 'Rates, jobs and inflation that shape deals.', also: [
           { label: 'Construction costs', lab: '#/places/costs', desc: 'Apartment building prices since 2020, and what happened.' }] }] }
     ] },
@@ -323,6 +325,16 @@
       (it.desc ? '<span class="mega-desc">' + esc(it.desc) + '</span>' : '') + '</a>';
   }
 
+  // The pages an entry folds in (it.also), as one small "Also:" line under it (paul, 5 Dec 2026: the larger menu
+  // told him more about each hub). Each link keeps its one-line description as a tooltip and for screen readers.
+  function alsoLine(it) {
+    var xs = (it.also || []).filter(function (x) { return href(x) != null; });
+    if (!xs.length) return '';
+    return '<p class="mega-also"><span class="mega-also-k">Also:</span> ' + xs.map(function (x) {
+      return '<a href="' + esc(href(x)) + '"' + (x.desc ? ' title="' + esc(x.desc) + '" aria-label="' + esc(x.label + ': ' + x.desc) + '"' : '') + (x.out ? ' rel="noopener"' : '') + '>' + esc(x.label) + (x.members ? MEMBERS_TAG : '') + '</a>';
+    }).join('<span aria-hidden="true"> · </span>') + '</p>';
+  }
+
   // The path strip (site map, 4 Dec 2026: "the 5 steps are a path, not menu items"): the five steps in order and
   // numbered, at the top of Build a deal, in one even row. Each opens on the place you are working on, as the step bar
   // does, and the title says which. A step's side route is one small "Or:" line under its text (design review, 4 Dec
@@ -347,7 +359,7 @@
       var items = g.items.filter(function (it) { return href(it) != null && !skip[target(it)]; });
       // A run label (it.run) closes the list so far and opens a new one under a small subhead.
       var body = '<ul>' + items.map(function (it, i) {
-        return (it.run ? (i ? '</ul>' : '') + '<h3 class="mega-run">' + esc(it.run) + '</h3>' + (i ? '<ul>' : '') : '') + '<li>' + link(it) + '</li>';
+        return (it.run ? (i ? '</ul>' : '') + '<h3 class="mega-run">' + esc(it.run) + '</h3>' + (i ? '<ul>' : '') : '') + '<li>' + link(it) + alsoLine(it) + '</li>';
       }).join('') + '</ul>';
       if (items[0] && items[0].run) body = body.replace(/^<ul>(<h3 class="mega-run">[^<]*<\/h3>)/, '$1<ul>');
       return items.length ? { n: items.length + 1, html: '<div class="mega-group"' + (g.team ? ' data-team-only' : '') + '><h2 class="mega-title">' + esc(g.title) + '</h2>' + body + '</div>' } : null;

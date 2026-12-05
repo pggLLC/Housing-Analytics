@@ -51,3 +51,16 @@ main h3 { font-size: 17px; line-height: 1.3; }
   .home-who > .hw-list > li:not(.hh-help) .hw-what { display: none; }
   .home-who > .hw-list > li:not(.hh-help) .hw-row { padding-top: .35rem; padding-bottom: .35rem; }
 }
+
+/* Home hero: five sizes instead of twelve (paul 5 Dec, "text variation still large"). Title 34px, headline figures
+   26px, titles 18px, text 16px, small print 13-14px. The tags and source links come up from 11-12px to 13px. */
+main .home-hero h1 { font-size: clamp(28px, 1.6vw + 16px, 34px); line-height: 1.12; }
+.home-hero .hh-fig { font-size: 26px; }
+.home-hero h2, .home-hero .hh-path-t, .home-hero .hh-steps b { font-size: 18px; }
+.home-hero .lede, .home-hero .hh-steps li { font-size: 16px; }
+.home-hero .hh-try, .home-hero .hh-find label { font-size: 16px; }
+.home-hero .hw-go { font-size: 16px; }
+.home-hero .hh-free, .home-hero .hw-what, .home-hero .hf-why { font-size: 14px; }
+.home-hero .hh-kicker, .home-hero .hh-tag, .home-hero .hh-s, .home-hero summary { font-size: 13px; }
+.home-hero .hh-path-go { font-size: 16px; }
+.home-hero .hl-s, .home-hero .metric-source { font-size: 13px; }
