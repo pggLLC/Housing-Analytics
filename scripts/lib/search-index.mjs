@@ -50,6 +50,9 @@ export const SEARCH_WORDS = new Map([
   ['lihtc-guide-for-stakeholders.html', 'what is LIHTC · housing tax credit basics · how tax credits work'],
   ['housing-authority-guide.html', 'how to start a housing authority · create a housing authority'],
   ['sitemap.html', 'all pages · site directory · site map'],
+  // The step-3 member tool's retired names, which readers still type (step names, 6 Dec 2026).
+  ['market-analysis.html', 'market analysis · PMA · primary market area · market study'],
+  ['deal-market-analysis.html', 'market analysis · PMA · primary market area · market study'],
 ]);
 
 function clean(text) {
