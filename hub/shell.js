@@ -240,8 +240,8 @@
       '<label for="np-name">Project name</label><input id="np-name" name="name" required value="' + esc(name) + '">' +
       '<fieldset><legend>What kind of project?</legend>' +
       '<label><input type="radio" name="kind" value="development" checked> A development site: one site, its homes and its numbers</label>' +
-      '<label><input type="radio" name="kind" value="strategy"> A place strategy: a town or county plan that can list several sites</label></fieldset>' +
-      '<p class="note">' + (place ? 'Place: ' + esc(place) : 'You pick its town or county on the next page.') + '</p>' +
+      '<label><input type="radio" name="kind" value="strategy"> A place strategy: a plan for one jurisdiction that can list several sites</label></fieldset>' +
+      '<p class="note">' + (place ? 'Place: ' + esc(place) : 'On the next page you give the site\u2019s address, or its jurisdiction (town, city or county).') + '</p>' +
       '<button type="submit">Start project</button></form>';
   }
 
@@ -278,20 +278,28 @@
     return hits.length === 1 ? hits[0] : null;
   }
 
+  // A site found by its address (paul, 5 Dec 2026: "not an address now?"). The Rental market check finds it, works
+  // out its town and county, and saves the site to this project and scenario, then comes back here.
+  function addressHref(p, s) {
+    return '#/market?p=' + encodeURIComponent(p.projectId) + '&s=' + encodeURIComponent(s.scenarioId) + '&back=' + encodeURIComponent('#/project/' + p.projectId);
+  }
+
   // Where the project is. With no place the project page asks for one first: the Recommendation and the place's
   // need figures read the project's place, and nothing else on these pages sets it.
   function placeSection(p, q) {
     var opts = placeOptions(), hits = q ? placeHits(q, opts).slice(0, 8) : [];
     var guess = !p.jurisdiction ? namedPlace(p.name, opts) : null;
     var pick = function (e, words, cls) { return '<button type="submit" name="geoid" value="' + esc(e.geoid) + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(words) + '</button>'; };
-    var body = '<form class="search" role="search" data-place-search="' + esc(p.projectId) + '"><label for="project-place-q">Find a town, city or county</label>' +
+    var body = '<form class="search" role="search" data-place-search="' + esc(p.projectId) + '"><label for="project-place-q">Find a jurisdiction: town, city or county</label>' +
       '<input id="project-place-q" name="q" type="search" autocomplete="off" value="' + esc(q) + '" placeholder="For example Grand Junction or Mesa County"></form>' +
       (q ? (hits.length ? '<form data-action="set-place" data-project="' + esc(p.projectId) + '"><ul class="place-picks">' +
         hits.map(function (e) { return '<li>' + pick(e, placeLabel(e, opts), 'quiet') + '</li>'; }).join('') + '</ul></form>'
         : '<p class="note">No Colorado place matches that name.</p>') : '');
     if (!p.jurisdiction) {
       return '<section class="callout project-place" aria-labelledby="project-place-h"><h2 id="project-place-h">Where is this project?</h2>' +
-        '<p>Pick its town or county first. The Recommendation reads the project\u2019s place, and so do the place\u2019s need figures.</p>' +
+        '<p>' + (p.kind === 'development' ? 'Start with the site\u2019s address, or its jurisdiction (town, city or county).' : 'Pick its jurisdiction (town, city or county) first.') + ' The Recommendation reads the project\u2019s place, and so do the place\u2019s need figures.</p>' +
+        (p.kind === 'development' && p.scenarios && p.scenarios[0] ? '<p>Have the site\u2019s address? <a class="button-link secondary" href="' + esc(addressHref(p, p.scenarios[0])) + '">Find the site by address</a></p>' +
+          '<p class="note">The address sets the jurisdiction for you, and the site is saved with the project.</p><p class="note">Or pick the jurisdiction:</p>' : '') +
         (guess && !q ? '<form data-action="set-place" data-project="' + esc(p.projectId) + '"><p>Is it in ' + esc(placeLabel(guess, opts)) + '?</p>' + pick(guess, 'Use ' + guess.label) + '</form><p class="note">Or find another place:</p>' : '') +
         body + '</section>';
     }
@@ -306,7 +314,7 @@
     // A unit-grid scenario carries its homes and rents in Financials, so it needs no saved schedule.
     var grid = p.overrides && p.overrides[s.scenarioId] && p.overrides[s.scenarioId].manualMix;
     var go = function (href, words, why) { return '<p class="next-step"><strong>Next:</strong> ' + (why ? esc(why) + ' ' : '') + '<a class="button-link" href="' + href + '">' + esc(words) + '</a></p>'; };
-    if (!p.jurisdiction) return '<p class="next-step"><strong>Next:</strong> pick the project\u2019s town or county, above.</p>';
+    if (!p.jurisdiction) return '<p class="next-step"><strong>Next:</strong> pick the project\u2019s jurisdiction, above.</p>';
     if (!grid && st('rent-schedule') === 'not attached') return go('#/homes/' + at, 'Set homes and rents');
     if (!grid && st('rent-schedule') === 'stale') return go('#/homes/' + at, 'Save homes and rents again', 'The homes and rents are out of date.');
     if (st('financials') === 'not attached') return go('#/financials/' + at, 'Run Financials');
@@ -324,6 +332,7 @@
         var detail = att ? esc(att.label) + '. ' + (att.staleReason ? esc(att.staleReason) + '. ' : '') + 'Added ' + esc(when(att.attachedAt)) + '.'
           : ev.step && ev.kind !== 'rent-schedule' ? 'Not built yet (step ' + ev.step + ').' : 'Nothing added yet.';
         var back = att && att.origin && att.origin.route ? ' <a href="' + esc(att.origin.route) + '">Open where it came from</a>' : '';
+        if (ev.kind === 'site-reference' && !att) back += ' <a href="' + esc(addressHref(p, s)) + '">Find the site by address</a>';
         if (ev.kind === 'rent-schedule') back += ' <a href="#/homes/' + esc(p.projectId) + '/' + esc(s.scenarioId) + '">' + (att ? 'Open the schedule' : 'Set homes and rents') + '</a>';
         return '<li><span class="unlinked">' + esc(ev.title) + '</span><span class="status state-' + esc(st.replace(' ', '-')) + '">' + esc(STATE[st]) + '</span>' +
           '<p class="note">' + detail + back + '</p></li>';
@@ -619,24 +628,37 @@
     var a = ev.target.closest('a[data-route-path]');
     if (a) remember({ label: a.textContent, href: a.getAttribute('href') });
   });
-  // Light or dark: follows the device until the reader picks one; the pick is kept (same key as the live site).
   (function () {
-    var btn = document.querySelector('.theme-toggle'), html = document.documentElement;
-    if (!btn) return;
-    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-    function isDark() { return html.classList.contains('dark-mode') || (!html.classList.contains('light-mode') && !!(mq && mq.matches)); }
-    function label() { var d = isDark(); btn.textContent = d ? 'Light mode' : 'Dark mode'; btn.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); btn.setAttribute('aria-pressed', String(d)); }
-    btn.addEventListener('click', function () {
-      var next = isDark() ? 'light' : 'dark';
-      html.classList.remove('dark-mode', 'light-mode'); html.classList.add(next + '-mode');
-      try { localStorage.setItem('coho-analytics-scheme', next); } catch (e) {}
+    var html = document.documentElement;
+    // Light or dark: follows the device until the reader picks one; the pick is kept (the site's own key).
+    // paul, 5 Dec 2026: the switch had moved to the footer and could not be found, so it is back in the header as a
+    // small sun/moon button next to Menu; the footer keeps a worded copy. Both buttons drive the same choice.
+    var btn = document.querySelector('.theme-toggle');
+    if (btn) {
+      var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      var isDark = function () { return html.classList.contains('dark-mode') || (!html.classList.contains('light-mode') && !!(mq && mq.matches)); };
+      var SUN = '<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+      var MOON = '<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
+      var foot = document.querySelector('.site-footer'), footBtn = null;
+      if (foot && foot.contains(btn)) { footBtn = btn; btn = null; }
+      else if (foot && !foot.querySelector('.theme-toggle')) { footBtn = document.createElement('button'); footBtn.type = 'button'; footBtn.className = 'theme-toggle in-footer'; var holder = document.createElement('p'); holder.className = 'footer-theme'; holder.appendChild(footBtn); foot.appendChild(holder); }
+      if (btn) btn.classList.add('in-header');
+      var label = function () {
+        var d = isDark(), word = d ? 'Light mode' : 'Dark mode', aria = d ? 'Switch to light mode' : 'Switch to dark mode';
+        if (btn) { btn.innerHTML = d ? SUN : MOON; btn.setAttribute('aria-label', aria); btn.setAttribute('title', word); btn.setAttribute('aria-pressed', String(d)); }
+        if (footBtn) { footBtn.textContent = word; footBtn.setAttribute('aria-label', aria); footBtn.setAttribute('aria-pressed', String(d)); }
+      };
+      var flip = function () {
+        var next = isDark() ? 'light' : 'dark';
+        html.classList.remove('dark-mode', 'light-mode'); html.classList.add(next + '-mode');
+        try { localStorage.setItem('coho-analytics-scheme', next); } catch (e) {}
+        label();
+      };
+      if (btn) btn.addEventListener('click', flip);
+      if (footBtn) footBtn.addEventListener('click', flip);
+      if (mq && mq.addEventListener) mq.addEventListener('change', label);
       label();
-    });
-    if (mq && mq.addEventListener) mq.addEventListener('change', label);
-    label();
-    // Light or dark sits in the footer, out of the header row (design review, 4 Dec 2026, benchmarked on Census and GOV.UK).
-    var foot = document.querySelector('.site-footer');
-    if (foot && !foot.contains(btn)) { var holder = document.createElement('p'); holder.className = 'footer-theme'; holder.appendChild(btn); foot.appendChild(holder); btn.classList.add('in-footer'); }
+    }
   })();
   document.querySelector('.menu-toggle').addEventListener('click', function () {
     var nav = document.getElementById('site-nav');
