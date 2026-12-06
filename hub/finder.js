@@ -194,15 +194,19 @@
     });
 
     var sortedBy = COLS.filter(function (c) { return c[0] === sort; })[0][1];
+    var onCount = (boost ? 1 : 0) + (nm ? 1 : 0) + (hide ? 1 : 0);
     var toggles = '<div class="finder-controls">' +
       T.seg('Deal type', [['9', '9% competitive'], ['4', '4% with bonds']].map(function (o) {
         return { label: o[1], href: finderHref(params, { t: o[0], sort: '' }), current: o[0] === t };
       }), '', 'finder-type') +
+      // One row (UX re-test, 6 Dec 2026): deal type, one "Filters" fold and the place filter, so the list's first rows
+      // sit on the first screen at 1280x900. The same three filters and the same links; nothing about the rows changes.
+      '<details class="finder-filters"' + (onCount ? ' data-on="' + onCount + '"' : '') + '><summary>Filters' + (onCount ? ' <span class="finder-on">' + onCount + ' on</span>' : '') + '</summary>' +
       '<nav class="region-nav" aria-label="Filters">' +
       '<a href="' + esc(finderHref(params, { boost: boost ? '' : '1' })) + '"' + (boost ? ' aria-current="true"' : '') + '>Basis boost (QCT or DDA)</a>' +
       '<a href="' + esc(finderHref(params, { nm: nm ? '' : '1' })) + '"' + (nm ? ' aria-current="true"' : '') + '>Non-metro counties</a>' +
-      '<a href="' + esc(finderHref(params, { thin: hide ? '' : 'hide' })) + '"' + (hide ? ' aria-current="true"' : '') + '>Hide thin-data places (' + thinCount + ')</a></nav>' +
-      '<form class="search" role="search" data-finder="1"><label for="finder-q">Filter by place or county</label><input id="finder-q" name="q" type="search" autocomplete="off" value="' + esc(params.get('q') || '') + '" placeholder="For example Mesa or Salida"></form></div>';
+      '<a href="' + esc(finderHref(params, { thin: hide ? '' : 'hide' })) + '"' + (hide ? ' aria-current="true"' : '') + '>Hide thin-data places (' + thinCount + ')</a></nav></details>' +
+      '<form class="search" role="search" data-finder="1"><label for="finder-q" class="sr-only">Filter by place or county</label><input id="finder-q" name="q" type="search" autocomplete="off" value="' + esc(params.get('q') || '') + '" placeholder="Filter by place or county"></form></div>';
     var why = t === '9'
       ? 'For a 9% deal, CHFA weighs need, a place that has waited longest for an award, the 30% basis boost and non-metro priority. Sorted by years since the last award.'
       : 'For a 4% deal with bonds, the deal needs a deep renter pool and benefits from the basis boost. Sorted by renters short at 60% AMI.';
@@ -219,8 +223,10 @@
         '<td class="num"><span class="tier tier-' + (r.strength === 'strong' ? 'good' : r.strength === 'mixed' ? 'fair' : 'use_with_caution') + '">' + STRENGTH[r.strength] + '</span></td></tr>';
     }).join('') + '</tbody></table></div>';
 
-    return headFor(Object.assign({}, x.data, shared.data)) + toggles + '<p class="chapter-finding">' + esc(why) + '</p>' +
-      '<p class="count" role="status">' + (rows.length > 150 ? 'Showing 150 of ' + rows.length : rows.length) + ' places, sorted by ' + esc(sortedBy.toLowerCase()) + '.' + (hide ? ' ' + thinCount + ' places with thin survey data are hidden.' : ' Places with thin survey data come after the rest.') + ' Thin data means we know less about a place, not that its need is lower.</p>' + townMap(rows, x.data, sortedBy) + table +
+    // The list comes before its map (UX re-test, 6 Dec 2026), so the first rows show on the first screen. Same rows, same order.
+    return headFor(Object.assign({}, x.data, shared.data)) + toggles +
+      '<p class="count" role="status">' + (rows.length > 150 ? 'Showing 150 of ' + rows.length : rows.length) + ' places, sorted by ' + esc(sortedBy.toLowerCase()) + '.' + (hide ? ' ' + thinCount + ' places with thin survey data are hidden.' : ' Places with thin survey data come after the rest.') + ' Thin data means we know less about a place, not that its need is lower.</p>' + table +
+      '<p class="chapter-finding">' + esc(why) + '</p>' + townMap(rows, x.data, sortedBy) +
       '<p class="metric-source">' + Pl.srcLine([['HUD QCT and DDA designations, ' + esc(String(x.data.dda.designationYear || '')), 'https://www.huduser.gov/portal/datasets/qct.html'], ['CHFA Housing Tax Credit property list, ' + String(shared.data.lihtc.fetchedAt).slice(0, 10), shared.data.lihtc.source], ['Census ACS 2020–2024', Pl.SRC.acsGap], ['Census TIGER 2024 place and tract boundaries', 'https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html']]) + '</p>' +
       '<div class="callout">These are facts, not a ranking or a prediction of CHFA points. A Small Area DDA counts only for a site inside the ZIP. Awards match by city name, so a project listed under a neighboring city is not counted here. The full Opportunity finder adds COHO’s weighted screen, maps and local support.</div>' +
       T.next('Next', [{ href: '#/market', label: 'Rental market check for a place' }, { href: LIVE + 'lihtc-opportunity-finder.html' + (/^\d{5,7}$/.test(params.get('g') || '') ? '?geoid=' + params.get('g') : ''), label: 'Full Opportunity finder ↗', secondary: true }]);
