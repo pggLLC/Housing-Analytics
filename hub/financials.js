@@ -815,7 +815,7 @@
   function trancheRow(t, i, count) {
     var name = function (k) { return 'tr:' + i + ':' + k; };
     var num = function (k, label, attrs, note) {
-      return '<label class="field"><span>' + esc(label) + '</span><input name="' + name(k) + '" type="number" inputmode="decimal"' + attrs + ' value="' + esc(t[k]) + '">' + (note ? '<small class="note">' + esc(note) + '</small>' : '') + '</label>';
+      return '<label class="field"><span>' + esc(label) + '</span><input name="' + name(k) + '" type="number" inputmode="decimal"' + attrs + (/\(\$|\$ (a|per) /.test(label) ? ' data-money' : '') + ' value="' + esc(t[k]) + '">' + (note ? '<small class="note">' + esc(note) + '</small>' : '') + '</label>';
     };
     var opt = function (o) { return '<option value="' + o[0] + '"' + (o[0] === t.program ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; };
     var retired = SOFT_PROGRAMS.filter(function (o) { return o[2]; });
@@ -865,7 +865,7 @@
         ? '<select name="' + i.id + '">' + (v != null && v !== '' && !i.options.some(function (o) { return o[0] === v; }) ? [[v, v + ' (saved earlier)']] : []).concat(i.options).map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === v ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>'
         : i.type === 'text'
         ? '<input name="' + i.id + '" type="text" maxlength="200" value="' + esc(v) + '" placeholder="' + esc(i.placeholder || '') + '">'
-        : '<input name="' + i.id + '" type="number" step="' + i.step + '"' + (i.min ? ' min="' + i.min + '"' : '') + (i.max ? ' max="' + i.max + '"' : '') + ' inputmode="decimal" value="' + esc(v) + '"' +
+        : '<input name="' + i.id + '" type="number" step="' + i.step + '"' + (i.min ? ' min="' + i.min + '"' : '') + (i.max ? ' max="' + i.max + '"' : '') + (/\(\$|\$ (a|per) /.test(i.label) ? ' data-money' : '') + ' inputmode="decimal" value="' + esc(v) + '"' +
           (i.id === 'dc-equity-price' ? ' placeholder="' + equityDefault(d.fields['dc-credit'] === '4' ? '4' : '9', data.equity) + '"' : i.id === 'dc-boost-pct' ? ' placeholder="not entered"' : i.placeholder ? ' placeholder="' + esc(i.placeholder) + '"' : '') + '>';
       return '<label class="field"><span>' + esc(i.label) + '</span>' + ctl + (i.note ? '<small class="note">' + esc(i.note) + '</small>' : '') + sourceTag(i) + '</label>' + (i.after || '');
     }).join('') + '</div>';
@@ -1356,7 +1356,7 @@
     var saved = p.attachments.filter(function (a) { return a.scenarioId === s.scenarioId && a.kind === 'financials' && a.state !== 'replaced'; })[0];
     var cm = captureMarket(p, s, inputs, G);
     var money$ = function (name, value, label) {
-      return '<input name="' + esc(name) + '" type="number" min="0" step="1000" inputmode="numeric" value="' + esc(value == null ? '' : value) + '" placeholder="not entered" aria-label="' + esc(label) + '">';
+      return '<input name="' + esc(name) + '" type="number" min="0" step="1000" inputmode="numeric" value="' + esc(value == null ? '' : value) + '" placeholder="not entered" aria-label="' + esc(label) + '" data-money>';
     };
     // A chapter of the workspace pilot (#/financials/<project>/<scenario>/costs): the same draft, inputs and engine
     // run, laid out by site/fin-chapters.js.
@@ -1409,7 +1409,7 @@
     var sum = OB().summarizeOperating(inputs.operatingLines, inputs.otherIncomeLines);
     var perYear = function (v) { return v == null || !isFinite(v) ? '\u2014' : esc(money(v)); };
     var box = function (name, value, label) {
-      return '<input name="' + esc(name) + '" type="number" min="0" step="10" inputmode="numeric" value="' + esc(value == null ? '' : value) + '" placeholder="not entered" aria-label="' + esc(label) + '">';
+      return '<input name="' + esc(name) + '" type="number" min="0" step="10" inputmode="numeric" value="' + esc(value == null ? '' : value) + '" placeholder="not entered" aria-label="' + esc(label) + '" data-money>';
     };
     var groups = OB().GROUPS.map(function (g) {
       // Taxes and the reserve sit where DOH's sheet puts them, before the line each precedes.

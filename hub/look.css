@@ -255,3 +255,9 @@ td.mt-softening::before { content: "\2193"; } td.mt-steady::before { content: "=
 .pc-map .locator .lc-home { fill: var(--gold); stroke: var(--hero-bg); }
 .pc-map .locator .lc-ring { stroke: var(--on-dark); }
 .pc-map .locator .lc-dot { fill: var(--rust); stroke: var(--on-dark); }
+
+/* Colorado then and now: the before-1940 timeline */
+.th-timeline { list-style: none; padding: 0; margin: 1rem 0; }
+.th-timeline > li { border-left: 3px solid var(--line); padding: 0 0 .9rem .9rem; margin-left: .2rem; }
+.th-timeline .th-when { margin: 0 0 .2rem; color: var(--ink-soft); }
+.th-timeline .th-when strong { color: var(--pine); }
