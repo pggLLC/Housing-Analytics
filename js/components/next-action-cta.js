@@ -85,7 +85,7 @@
   // STEPS (test/next-step-link.test.js checks that it does).
   var FALLBACK_ROUTE = [
     { num: 2, key: 'hsa',            label: 'Housing needs', href: 'hna-what-housing-exists.html' },
-    { num: 3, key: 'market',         label: 'Market study',     href: 'deal-market-analysis.html' },
+    { num: 3, key: 'market',         label: 'Market check',     href: 'deal-market-analysis.html' },
     { num: 4, key: 'deal',           label: 'Deal Calculator',  href: 'deal-calculator.html' },
     { num: 5, key: 'recommendation', label: 'Recommendation',   href: 'recommendation.html' }
   ];
