@@ -21,6 +21,15 @@ const TZ = require('../js/transit-zone.js');
 const root = path.resolve(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const readJson = (p) => JSON.parse(read(p));
+// The calculator section the Transit Zone line sits in, found by structure (the fieldset around #dc-tz-note), with its
+// legend read as written, so the pointer is checked against it whatever the section is called.
+function fundingLegend() {
+  const src = read('js/deal-calculator.js');
+  const i = src.indexOf('id="dc-tz-note"');
+  const m = /<legend[^>]*>([^<]+)</.exec(src.slice(src.lastIndexOf('<fieldset', i), i));
+  return m ? m[1].trim() : '';
+}
+const legendRe = () => new RegExp(fundingLegend().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
 
 let passed = 0;
 function test(name, fn) { fn(); passed++; console.log('  ✓ ' + name); }
@@ -127,7 +136,7 @@ test('a site near confirmed transit has access but unknown THIZ; the calculator 
   assert.equal(box.getAttribute('data-tz-state'), 'within_2mi');
   assert.equal(r.program.qualified, null);
   assert.equal(box.querySelector('[data-thiz-qualified]').dataset.thizQualified, 'null');
-  assert.doesNotMatch(box.textContent, /Soft Funding Stack/);
+  assert.doesNotMatch(box.textContent, legendRe());
   assert.equal(box.querySelector('[data-tz-designation]').textContent, r.program.unavailableReason);
   assert.equal(dcArg, r, 'the deal calculator did not receive the gate result');
 });
@@ -137,7 +146,7 @@ test('a site far from transit is outside, with no funding pointer', () => {
   assert.equal(r.status, 'outside');
   assert.equal(r.program.qualified, null);
   assert.equal(box.querySelector('[data-thiz-qualified]').dataset.thizQualified, 'null');
-  assert.doesNotMatch(box.textContent, /Soft Funding Stack/);
+  assert.doesNotMatch(box.textContent, legendRe());
 });
 
 for (const [label, opts, re] of [
@@ -173,7 +182,7 @@ test('a published map that excludes the site suppresses the funding path, even b
   assert.equal(r.designation, 'official_out');
   assert.equal(r.program.qualified, false);
   assert.equal(b.querySelector('[data-thiz-qualified]').dataset.thizQualified, 'false');
-  assert.doesNotMatch(b.textContent, /Soft Funding Stack/);
+  assert.doesNotMatch(b.textContent, legendRe());
   assert.equal(TZ.fundingPath(dcArg), null);
 });
 
@@ -181,7 +190,9 @@ test('a published map that includes the site gives the funding path, even far fr
   const { r, box: b } = runGate(PLAINS[0], PLAINS[1], { mapStatus: published, zones: zonesAroundPlains, zonesState: 'ok' });
   assert.equal(r.status, 'outside');
   assert.equal(r.designation, 'official_in');
-  assert.match(b.textContent, /Soft Funding Stack/);
+  // The pointer names the calculator's own section, as its legend spells it (agreement, not pinned wording).
+  const legend = fundingLegend();
+  assert.ok(legend && b.textContent.includes(legend), 'the funding path names the calculator section: ' + legend);
   assert.equal(TZ.fundingPath(r), 'official');
 });
 
@@ -262,7 +273,7 @@ test('the line sits in the rental-only Soft Funding Stack (ownership never sees 
   const i = src.indexOf('id="dc-tz-note"');
   const fieldsetOpen = src.lastIndexOf('<fieldset', i);
   assert.match(src.slice(fieldsetOpen, fieldsetOpen + 120), /data-dc-mode="rental"/);
-  assert.ok(src.slice(fieldsetOpen, i).includes('Soft Funding Stack'));
+  assert.ok(fundingLegend().length > 0, 'the fieldset has a legend the pointer can name');
 });
 
 test('the statewide cap and QAP section agree with the repo\'s sources', () => {

@@ -11,6 +11,8 @@ const hud = require('../data/hud-fmr-income-limits.json');
 const zori = require('../data/market/zori_rents_co.json');
 const bedroomMix = require('../data/market/acs_renter_bedrooms_co.json');
 const read = p => fs.readFileSync(p, 'utf8');
+// The market study page's own name, from its title, so these lines agree with it rather than pin a wording.
+const STUDY = (/<title>([^|<]+?)\s*\|/.exec(require('fs').readFileSync(require('path').join(__dirname, '..', 'market-analysis.html'), 'utf8')) || [])[1];
 const plain = v => JSON.parse(JSON.stringify(v));
 const settle = () => new Promise(resolve => setImmediate(resolve));
 const fips = '08077';
@@ -113,7 +115,7 @@ async function test(name, fn) {
       assert.equal(w.__DealCalc.getUtilityAllowanceMetadata().reason, 'included_in_schedule_rents');
       assert.equal(w.__DealCalcShare.buildSnapshot().utilityAllowance.applied, false);
       assert.equal(w.document.getElementById('dc-unit-mix-status').dataset.mode, 'schedule');
-      assert(text(w, 'dc-unit-mix-status').includes('Market Analysis'));
+      assert(STUDY && text(w, 'dc-unit-mix-status').includes(STUDY), 'the status names the market study page: ' + STUDY);
       assert(w.document.getElementById('dc-manual-unit-mix').hidden);
       assert(w.document.getElementById('dc-vacancy').readOnly && w.document.getElementById('dc-units').readOnly);
       assert.equal(w.document.getElementById('dc-units-90-1br'), null, 'there is no 90% grid column');
@@ -192,7 +194,7 @@ async function test(name, fn) {
       assert.equal(status.dataset.mode, 'manual');
       assert.match(status.dataset.unavailableReason, /^schedule_unavailable:/, 'the code stays on the data attribute');
       assert(!/[a-z]+_[a-z_]+/.test(status.textContent), 'no raw code on the page: ' + status.textContent);
-      assert.match(status.textContent, /No Market Analysis rent schedule yet/);
+      assert(status.textContent.includes('No ' + STUDY + ' rent schedule yet'), status.textContent);
     } finally { w.close(); }
   });
   await test('manual fallback without a county stays unavailable rather than becoming zero revenue', async () => {

@@ -911,7 +911,7 @@
       var message = result.status === 'missing-ami'
         ? 'Select a county to load HUD AMI and price the ownership affordability limit.'
         : (result.status === 'missing-helper'
-          ? 'For-sale results could not be worked out: the ownership math did not load on this page. Open the Deal Calculator page for this mode.'
+          ? 'For-sale results could not be worked out: the ownership math did not load on this page. Open the Deal calculator page for this mode.'
           : 'Enter total development cost and units to size the ownership gap.');
       setText('dc-own-note', message);
       renderDeveloperOwnershipFundingStack(null);
@@ -1814,17 +1814,17 @@
     if (!status) return;
     status.dataset.mode = active ? 'schedule' : 'manual';
     status.dataset.unavailableReason = active ? '' : mix.reason;
-    status.textContent = active ? 'Unit mix source: From Market Analysis rent schedule — edit it there' +
+    status.textContent = active ? 'Unit mix source: From the Full market study rent schedule — edit it there' +
       (_sharedRentSchedule ? ' (from shared scenario)' : '')
       : mixPreference() === 'manual' || mix.reason === 'manual_selection' ? "Unit mix source: Using this page's unit mix — manual editing selected"
-      : mix.notStarted ? "Unit mix source: Using this page's unit mix. No Market Analysis rent schedule yet; build one there to use it here."
-      : "Unit mix source: Using this page's unit mix. Market Analysis rent schedule not in use: " + dealMixReasonText(mix.reason) + '.';
+      : mix.notStarted ? "Unit mix source: Using this page's unit mix. No Full market study rent schedule yet; build one there to use it here."
+      : "Unit mix source: Using this page's unit mix. Full market study rent schedule not in use: " + dealMixReasonText(mix.reason) + '.';
     var notice = document.getElementById('dc-schedule-local-notice');
     notice.hidden = !_scheduleSourceChanged;
-    notice.textContent = _scheduleSourceChanged ? 'County or rent setting changed — unit mix now uses your local Market Analysis schedule when available.' : '';
+    notice.textContent = _scheduleSourceChanged ? 'County or rent setting changed — unit mix now uses your local Full market study schedule when available.' : '';
     var edit = document.getElementById('dc-edit-unit-mix');
     edit.hidden = !active && mixPreference() !== 'manual';
-    edit.textContent = active ? 'Edit here instead' : 'Use Market Analysis schedule';
+    edit.textContent = active ? 'Edit here instead' : 'Use the Full market study schedule';
     document.getElementById('dc-manual-unit-mix').hidden = active;
     var cap = document.getElementById('dc-achievable-cap-wrap');
     if (cap) cap.hidden = active;
@@ -2016,7 +2016,7 @@
         var place = linkParams().get('geoid') || (j && j.geoid) || '';
         a.href = 'deal-market-analysis.html' + (/^08\d{3}(\d{2})?$/.test(place) ? '?geoid=' + place : '')
           + '#subjectProjectMount';
-        a.textContent = 'Set the utility allowance in Market Analysis \u2192';
+        a.textContent = 'Set the utility allowance in the Full market study \u2192';
         el.appendChild(document.createTextNode(' '));
         el.appendChild(a);
       }
@@ -2203,8 +2203,8 @@
        credit pricing, qualified basis and CHFA review — none of which apply
        to a deed-restricted sale-price gap. -->
   <h2 id="dealCalcTitle" style="font-size:1rem;font-weight:700;margin-bottom:0.25rem;">
-    <span data-dc-mode="rental">LIHTC Feasibility Calculator</span>
-    <span data-dc-mode="ownership" hidden>For-Sale Ownership Feasibility Calculator</span>
+    <span data-dc-mode="rental">LIHTC feasibility calculator</span>
+    <span data-dc-mode="ownership" hidden>For-sale ownership feasibility calculator</span>
   </h2>
   <!-- Screening-level model disclosure — rental LIHTC mode -->
   <div role="note" data-dc-mode="rental" style="display:flex;align-items:flex-start;gap:0.5rem;margin-bottom:var(--sp3);padding:0.5rem 0.75rem;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg2);font-size:var(--tiny);">
@@ -2241,7 +2241,7 @@
 
   <!-- Credit Rate Scenario Toggle -->
   <fieldset id="dc-credit-rate-scenario" data-dc-mode="rental" style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp2) var(--sp3);margin-bottom:var(--sp3);">
-    <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Credit Rate Scenario</legend>
+    <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Credit rate scenario</legend>
     <div style="display:flex;flex-wrap:wrap;gap:var(--sp3);align-items:center;">
       <label style="display:flex;align-items:center;gap:0.5rem;min-height:44px;cursor:pointer;font-size:var(--small);">
         <input id="dc-rate-9" type="radio" name="dc-credit-rate" value="0.09" checked
@@ -2272,10 +2272,10 @@
     <!-- Inputs column -->
     <div id="dc-inputs-col" style="min-width:0;">
       <h3 style="font-size:.8125rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp2);padding:0 .15rem .35rem;border-bottom:1px solid var(--border);">
-        Deal Assumptions
+        Deal assumptions
       </h3>
       <fieldset style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-bottom:var(--sp3);">
-        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Project Inputs</legend>
+        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Project inputs</legend>
 
         <label style="display:block;margin-bottom:var(--sp2);">
           <span style="font-size:var(--small);color:var(--muted);">Total Development Cost ($)</span>
@@ -2708,7 +2708,7 @@
       <!-- #2160: itemized development costs set eligible basis, the developer
            fee and the contractor contract. -->
       <fieldset id="dc-costs" data-dc-mode="rental" style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-bottom:var(--sp3);">
-        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Development Costs</legend>
+        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Development costs</legend>
         <p id="dc-cost-example-note" role="note" style="margin:0 0 var(--sp2);padding:0.4rem 0.6rem;font-size:var(--tiny);background:rgba(217,119,6,.08);border-left:3px solid var(--warn,#d97706);border-radius:0 4px 4px 0;line-height:1.45;">
           An <strong>invented example budget</strong> is loaded so the figures work. Replace each line with your project's budget.
         </p>
@@ -2743,7 +2743,7 @@
       </fieldset>
 
       <fieldset id="dc-credit-figures" data-dc-mode="rental" style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-bottom:var(--sp3);">
-        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Tax Credits Requested and Awarded</legend>
+        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Tax credits requested and awarded</legend>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--sp2);margin-bottom:var(--sp2);">
           <label style="display:block;font-size:var(--small);color:var(--muted);">CHFA credit year (sets the per-project limits)
             <select id="dc-qap-year" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;">
@@ -2848,7 +2848,7 @@
               </select></label>
             <label style="display:block;font-size:var(--small);color:var(--muted);margin-top:.35rem;">Eligibility evidence (the designation, map or letter showing the site qualifies)
               <input id="dc-add-evidence" type="text" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
-            <p id="dc-add-tz-note" hidden style="font-size:var(--tiny);color:var(--muted);margin:.35rem 0 0;line-height:1.45;">The Transit Zone credit counts only when Market Analysis places the site inside a zone on OEDIT's map and you enter the evidence, so choose the site on the Market Analysis page and open this calculator from its link (the site is checked here). CHFA's adopted 2027-28 QAP takes it in place of standard state credit, as one allowance: if that applies, choose that it replaces the Colorado state credit.</p>
+            <p id="dc-add-tz-note" hidden style="font-size:var(--tiny);color:var(--muted);margin:.35rem 0 0;line-height:1.45;">The Transit Zone credit counts only when the Full market study places the site inside a zone on OEDIT's map and you enter the evidence, so choose the site in the Full market study and open this calculator from its link (the site is checked here). CHFA's adopted 2027-28 QAP takes it in place of standard state credit, as one allowance: if that applies, choose that it replaces the Colorado state credit.</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--sp2);margin-top:.35rem;">
               <label style="display:block;font-size:var(--small);color:var(--muted);">Annual credit ($)
                 <input id="dc-add-annual" type="number" data-money min="1" step="1000" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
@@ -2901,7 +2901,7 @@
 
       <!-- Debt / Mortgage Inputs -->
       <fieldset data-dc-mode="rental" style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-bottom:var(--sp3);">
-        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Operating Income &amp; NOI</legend>
+        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Operating income and NOI</legend>
 
         <!-- Housing authority partner: outside the auto-NOI inputs, so it can be answered in either NOI mode (Codex on HA #3105). -->
         <label style="display:block;margin-bottom:var(--sp2);">
@@ -3003,7 +3003,7 @@
 
       <!-- Developer Fee -->
       <fieldset style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-bottom:var(--sp3);">
-        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Developer Fee</legend>
+        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Developer fee</legend>
         <p style="font-size:var(--small);color:var(--muted);margin:0 0 var(--sp2);line-height:1.45;">
           The developer fee is the Developer fee line in Development Costs. CHFA tests the developer fee plus any consultant fee, before deferral, against its limit.
         </p>
@@ -3082,7 +3082,7 @@
       </fieldset>
 
       <fieldset data-dc-mode="rental" style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);">
-        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Debt Sizing</legend>
+        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Debt sizing</legend>
         <label style="display:block;">Senior loan amount mode
           <select id="dc-senior-mode" style="width:100%;min-height:44px;"><option value="sized">Size from NOI and target DCR</option><option value="entered">Enter loan amount</option></select>
         </label>
@@ -3156,7 +3156,7 @@
            Each tranche is { program, amount, mode (loan|grant), rate, term }
            and aggregates into the sources/uses + pro forma debt service. -->
       <fieldset data-dc-mode="rental" style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-top:var(--sp3);">
-        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Soft Funding Stack</legend>
+        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Soft funding stack</legend>
         <p style="font-size:var(--tiny);color:var(--muted);margin:0 0 var(--sp2);">
           Stack up to 5 subordinate sources (CHFA HTF, Prop 123, local PHA, sponsor loan, impact fees, etc.).
           Choose the repayment obligation for each loan; grants reduce eligible basis under §42(d)(5)(A) and fill the gap at closing.
@@ -3194,7 +3194,7 @@
          to the right at desktop widths. -->
     <div id="dc-pro-forma-col" style="min-width:0;">
       <h3 style="font-size:.8125rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp2);padding:0 .15rem .35rem;border-bottom:1px solid var(--border);">
-        <span data-dc-mode="rental">LIHTC Pro Forma</span><span data-dc-mode="ownership" hidden>Ownership Feasibility</span>
+        <span data-dc-mode="rental">LIHTC pro forma</span><span data-dc-mode="ownership" hidden>Ownership feasibility</span>
       </h3>
 
       <!-- Methodology & Formulas — collapsed by default. Shows every formula
@@ -3205,7 +3205,7 @@
       <details id="dc-formulas-panel" data-dc-mode="rental" style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-bottom:var(--sp3);background:var(--bg2);">
         <summary style="font-size:var(--small);font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;gap:0.5rem;">
           <span aria-hidden="true">▶</span>
-          Methodology &amp; Formulas
+          Methodology and formulas
           <span style="font-weight:400;font-size:var(--tiny);color:var(--muted);">— see every formula, override industry-standard constants</span>
         </summary>
         <div style="margin-top:var(--sp3);font-size:var(--small);line-height:1.6;">
@@ -3376,7 +3376,7 @@
       </details>
 
       <fieldset style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-bottom:var(--sp3);">
-        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;"><span data-dc-mode="rental">LIHTC Credit Estimates</span><span data-dc-mode="ownership" hidden>For-Sale Ownership Feasibility</span> <span style="font-weight:400;font-size:var(--tiny);color:var(--muted);">(screening-level)</span></legend>
+        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;"><span data-dc-mode="rental">LIHTC credit estimates</span><span data-dc-mode="ownership" hidden>For-sale ownership feasibility</span> <span style="font-weight:400;font-size:var(--tiny);color:var(--muted);">(screening-level)</span></legend>
 
         <div data-dc-mode="rental">
         <!-- Adjacent-to-headline disclaimer (per methodology-gaps deep-dive):
@@ -3545,7 +3545,7 @@
              a new-construction 9% deal in Colorado; vary by site
              conditions and project type. -->
         <details id="dc-budget-breakdown-wrap" data-dc-mode="rental" style="margin-top:var(--sp3);border:1px solid var(--border);border-radius:var(--radius);padding:.55rem .75rem;background:var(--bg2);">
-          <summary style="cursor:pointer;font-weight:700;font-size:var(--small);">Development Budget — from your cost lines</summary>
+          <summary style="cursor:pointer;font-weight:700;font-size:var(--small);">Development budget — from your cost lines</summary>
           <p style="margin:.45rem 0 .35rem;font-size:var(--tiny);color:var(--muted);line-height:1.5;">
             Totals of the cost lines entered in Development Costs. The contractor contract is one of these groups, counted once.
           </p>
@@ -3600,14 +3600,14 @@
               <li><strong>Mid-rise / Type III:</strong> add ~$400–$700 PUPA over the Type V baseline for elevator + life-safety maintenance.</li>
             </ul>
             <p style="margin:.1rem 0 .25rem;font-size:var(--tiny);color:var(--muted);">
-              Operating expenses are the largest swing factor in supportable NOI. CHFA's market study guide directs underwriters to compare proposed expenses against current peer-property data in the PMA. The supportable-mortgage estimate above uses a single OpEx assumption; for sponsor-level work, expense PUPA should be tightened against the specific building type and management plan.
+              Operating expenses are the largest swing factor in supportable NOI. CHFA's market study guide directs underwriters to compare proposed expenses against current peer-property data in the primary market area (PMA). The supportable-mortgage estimate above uses a single OpEx assumption; for sponsor-level work, expense PUPA should be tightened against the specific building type and management plan.
             </p>
           </div>
         </details>
       </fieldset>
 
       <fieldset data-dc-mode="rental" style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-bottom:var(--sp3);">
-        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Supportable First Mortgage <span style="font-weight:400;font-size:var(--tiny);color:var(--muted);">(estimate · screening-level)</span></legend>
+        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Supportable first mortgage <span style="font-weight:400;font-size:var(--tiny);color:var(--muted);">(estimate · screening-level)</span></legend>
         <dl id="dc-mortgage-results" style="display:grid;grid-template-columns:1fr auto;gap:0.5rem 1rem;font-size:var(--small);">
           <dt style="color:var(--muted);">Mortgage Constant (annual)</dt>
           <dd id="dc-r-mc" style="font-weight:700;text-align:right;">—</dd>
@@ -3638,7 +3638,7 @@
 
       <!-- Debt Service Coverage & Stress -->
       <fieldset data-dc-mode="rental" style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-bottom:var(--sp3);">
-        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Debt Service Coverage &amp; Stress Tests</legend>
+        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Debt service coverage and stress tests</legend>
         <p id="dc-noi-allowance-status" role="status" aria-live="polite" style="font-size:var(--tiny);line-height:1.45;"></p>
         <dl id="dc-dscr-summary" style="display:grid;grid-template-columns:1fr auto;gap:0.5rem 1rem;font-size:var(--small);">
           <dt style="color:var(--muted);"><abbr data-glossary="NOI">NOI</abbr> (stabilized, annual)</dt>
@@ -3657,8 +3657,8 @@
         <table id="dc-dscr-stress-table" style="width:100%;border-collapse:collapse;font-size:var(--small);margin-top:var(--sp2);">
           <thead>
             <tr>
-              <th style="text-align:left;color:var(--muted);font-weight:600;padding:0.3rem 0.25rem;border-bottom:1px solid var(--border);">Stress Scenario</th>
-              <th style="text-align:right;color:var(--muted);font-weight:600;padding:0.3rem 0.25rem;border-bottom:1px solid var(--border);">Annual Stressed NOI</th>
+              <th style="text-align:left;color:var(--muted);font-weight:600;padding:0.3rem 0.25rem;border-bottom:1px solid var(--border);">Stress scenario</th>
+              <th style="text-align:right;color:var(--muted);font-weight:600;padding:0.3rem 0.25rem;border-bottom:1px solid var(--border);">Annual stressed NOI</th>
               <th style="text-align:right;color:var(--muted);font-weight:600;padding:0.3rem 0.25rem;border-bottom:1px solid var(--border);">DSCR</th>
               <th style="text-align:right;color:var(--muted);font-weight:600;padding:0.3rem 0.25rem;border-bottom:1px solid var(--border);">vs target</th>
             </tr>
@@ -3738,7 +3738,7 @@
           <caption id="dc-rent-limit-caption" style="text-align:left;" aria-live="polite"></caption>
           <thead>
             <tr>
-              <th style="text-align:left;color:var(--muted);font-weight:600;padding:0.3rem 0.25rem;border-bottom:1px solid var(--border);">AMI Tier</th>
+              <th style="text-align:left;color:var(--muted);font-weight:600;padding:0.3rem 0.25rem;border-bottom:1px solid var(--border);">AMI tier</th>
               <th style="text-align:right;color:var(--muted);font-weight:600;padding:0.3rem 0.25rem;border-bottom:1px solid var(--border);">Rent ceiling</th>
               <th style="text-align:right;color:var(--muted);font-weight:600;padding:0.3rem 0.25rem;border-bottom:1px solid var(--border);">HUD FMR 2BR</th>
               <th style="text-align:right;color:var(--muted);font-weight:600;padding:0.3rem 0.25rem;border-bottom:1px solid var(--border);">Gap</th>
@@ -3782,7 +3782,7 @@
 
       <!-- Peer Deals — comparable LIHTC projects in same county + credit type -->
       <fieldset data-dc-mode="rental" style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-bottom:var(--sp3);">
-        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Peer Deals <span style="font-weight:400;font-size:var(--tiny);color:var(--muted);">(real comparable CO LIHTC projects)</span></legend>
+        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Peer deals <span style="font-weight:400;font-size:var(--tiny);color:var(--muted);">(real comparable CO LIHTC projects)</span></legend>
         <p id="dc-peers-intro" style="font-size:var(--tiny);color:var(--muted);margin:0 0 var(--sp2);">
           Top 5 LIHTC projects in the selected county with the same credit type, sorted by recency then by size proximity to your proposed unit count.
           Source: HUD LIHTC Database (716 CO projects).
@@ -3833,12 +3833,12 @@
          it stacks below Pro Forma. -->
     <div id="dc-capital-stack-col" data-dc-mode="rental" style="min-width:0;">
       <h3 style="font-size:.8125rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp2);padding:0 .15rem .35rem;border-bottom:1px solid var(--border);">
-        Capital Stack &amp; Exit
+        Capital stack and exit
       </h3>
 
       <!-- Sources & Uses Panel -->
       <fieldset style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);">
-        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Sources &amp; Uses Summary</legend>
+        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Sources and uses summary</legend>
         <table id="dc-su-table" data-no-sort style="width:100%;border-collapse:collapse;font-size:var(--small);">
           <thead>
             <tr>
@@ -3893,7 +3893,7 @@
               <td style="padding:0.3rem 0.25rem;">
                 <span id="dc-su-impact-label">Soft-funding stack</span>
                 <span id="dc-su-impact-note" style="display:block;font-size:var(--tiny);color:var(--muted);font-weight:400;">
-                  Add tranches under "Soft Funding Stack" — CHFA, Prop 123, local PHA, sponsor loan, impact fees.
+                  Add tranches under "Soft funding stack" — CHFA, Prop 123, local PHA, sponsor loan, impact fees.
                 </span>
               </td>
               <td id="dc-su-impact-ds" style="text-align:right;font-weight:700;padding:0.3rem 0.25rem;">—</td>
@@ -3920,7 +3920,7 @@
       <!-- DOH PR 3 — Permanent financing in the Division of Housing layout.
            Regroups the sources above; it changes no result. -->
       <fieldset id="dc-pf-doh" data-no-source="calculator output: regroups the inputs and sources above" style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-top:var(--sp3);">
-        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Permanent Financing (Colorado DOH layout)</legend>
+        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Permanent financing (Colorado DOH layout)</legend>
         <p style="font-size:var(--tiny);color:var(--muted);margin:0 0 var(--sp2);line-height:1.45;">
           The same sources as above, grouped as the Colorado Division of Housing (DOH) application's Permanent Financing Sources tab groups them.
           Set each soft-funding tranche's group under "Counts in DOH's sources as".
@@ -3995,7 +3995,7 @@
            at hold-period end, remaining debt balances, net sale proceeds,
            deferred-fee payback timing, return on the deferred fee. -->
       <fieldset style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-top:var(--sp3);">
-        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Exit Analysis at the End of the Hold Period</legend>
+        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Exit analysis at the end of the hold period</legend>
         <p style="font-size:var(--tiny);color:var(--muted);margin:0 0 var(--sp2);">
           Projects a sale at the end of the hold period you enter below (15 years unless changed). NOI growth
           and expense inflation use the same rates as the pro forma. Resale value capitalizes the final hold
@@ -4056,17 +4056,17 @@
         <div>
           <span style="color:var(--muted);display:block;margin-bottom:0.25rem;">Debt Coverage Ratio (DCR)</span>
           <span id="dc-assump-dcr" style="font-weight:700;">1.15</span>
-          <span style="color:var(--muted);"> (edit in Debt Sizing Inputs)</span>
+          <span style="color:var(--muted);"> (edit in Debt sizing inputs)</span>
         </div>
         <div>
           <span style="color:var(--muted);display:block;margin-bottom:0.25rem;">Interest Rate</span>
           <span id="dc-assump-rate" style="font-weight:700;">6.5%</span>
-          <span style="color:var(--muted);"> (edit in Debt Sizing Inputs)</span>
+          <span style="color:var(--muted);"> (edit in Debt sizing inputs)</span>
         </div>
         <div>
           <span style="color:var(--muted);display:block;margin-bottom:0.25rem;">Loan Term</span>
           <span id="dc-assump-term" style="font-weight:700;">35 years</span>
-          <span style="color:var(--muted);"> (edit in Debt Sizing Inputs)</span>
+          <span style="color:var(--muted);"> (edit in Debt sizing inputs)</span>
         </div>
       </div>
       <div id="dc-assump-qct" style="margin-top:var(--sp2);padding:0.5rem 0.75rem;border-radius:var(--radius);background:var(--bg2);font-size:var(--tiny);color:var(--muted);">
@@ -5233,8 +5233,8 @@
     // from the utility allowance set in Market Analysis, which already sets rent.
     var ua = _utilityAllowance || {};
     setText('dc-op-utilities-note', ua.applied
-      ? 'Utilities in rent: the utility allowance follows ' + ((ua.basis && ua.basis.reference) || 'your Market Analysis setting') + '. Budget the utilities the owner pays on the Utilities line.'
-      : 'Utilities in rent: not set. Set who pays which utilities in Market Analysis → Subject project, then budget the owner-paid ones on the Utilities line.');
+      ? 'Utilities in rent: the utility allowance follows ' + ((ua.basis && ua.basis.reference) || 'your Full market study setting') + '. Budget the utilities the owner pays on the Utilities line.'
+      : 'Utilities in rent: not set. Set who pays which utilities in the Full market study → Subject project, then budget the owner-paid ones on the Utilities line.');
   }
 
   /** #2161: the added credit's gross and net new equity, and the gap with it counted in the sources. */
@@ -7120,9 +7120,9 @@
     });
     recCard.innerHTML =
       '<h3 style="margin:0 0 0.5rem;font-size:0.95rem;">' +
-      (rec.confidenceBadge || '') + ' Concept Recommendation: <strong>' +
+      (rec.confidenceBadge || '') + ' Concept recommendation: <strong>' +
       rec.recommendedExecution + ' ' + (rec.conceptType || '').charAt(0).toUpperCase() +
-      (rec.conceptType || '').slice(1) + ' Housing</strong>' +
+      (rec.conceptType || '').slice(1) + ' housing</strong>' +
       ' <span style="font-size:0.75em;color:var(--muted);">' + rec.confidence + ' confidence</span></h3>' +
       '<ul style="margin:0;padding-left:1.25rem;font-size:var(--small);">' +
       (rec.keyRationale || []).map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') +
@@ -7181,7 +7181,7 @@
     var other = document.getElementById('dc-mode-other');
     if (other) {
       other.innerHTML = lock === 'ownership'
-        ? 'Building rental homes? Open the <a href="deal-calculator.html">Deal Calculator</a> for rentals.'
+        ? 'Building rental homes? Open the <a href="deal-calculator.html">Deal calculator</a> for rentals.'
         : 'Building homes for sale? Open the <a href="for-sale-calculator.html">For-sale deal calculator</a>.';
       other.hidden = false;
     }

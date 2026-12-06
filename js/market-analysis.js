@@ -5426,7 +5426,7 @@
     html += '<div>The PMA describes resident demand. Nearby transit does not establish THIZ eligibility.</div>';
     if (loading) html += '<div>Transit evidence: checking available sources…</div>';
     if (window.TransitZone.fundingPath(r)) {
-      html += '<div>Possible funding source: the Transit Zone state credit — see the deal calculator’s Soft Funding Stack.</div>';
+      html += '<div>Possible funding source: the Transit Zone state credit — see the deal calculator’s Soft funding stack.</div>';
     }
     return show(loading ? 'loading' : r.status, html, r);
   }

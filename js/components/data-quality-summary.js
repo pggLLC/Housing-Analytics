@@ -112,7 +112,7 @@
       '<details class="dqs-panel">' +
         '<summary class="dqs-summary ' + overallCls + '">' +
           '<span class="dqs-status-dot ' + overallCls + '"></span> ' +
-          'Data Quality: ' + overallLabel +
+          'Data quality: ' + overallLabel +
           ' <span class="dqs-source-count">(' + sources.length + ' source' + (sources.length === 1 ? '' : 's') + ')</span>' +
           updatedHtml +
         '</summary>' +

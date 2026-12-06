@@ -36,7 +36,7 @@
     c.innerHTML =
       '<section class="chart-card" style="margin-top:2rem;" aria-labelledby="pfTitle">' +
         '<h2 id="pfTitle" style="font-size:1rem;font-weight:700;margin-bottom:0.25rem;">' +
-          'Operating Pro Forma Projection' +
+          'Operating pro forma projection' +
         '</h2>' +
         '<p style="font-size:var(--small);color:var(--muted);margin-bottom:var(--sp3);">' +
           'Projects the deal-calculator\u2019s year-1 income and expense figures over a multi-year horizon ' +
@@ -57,7 +57,7 @@
         // Assumptions inputs
         '<fieldset id="pf-assumptions" style="border:1px solid var(--border);border-radius:var(--radius);' +
           'padding:var(--sp3);margin-bottom:var(--sp3);">' +
-          '<legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Projection Assumptions</legend>' +
+          '<legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Projection assumptions</legend>' +
           '<div style="display:flex;flex-wrap:wrap;gap:var(--sp3);align-items:flex-end;">' +
             '<label style="display:block;min-width:160px;">' +
               '<span style="font-size:var(--small);color:var(--muted);">Annual Rent Growth (%)</span>' +
@@ -168,9 +168,9 @@
     if (!wrap) return;
 
     var cols = [
-      'Year', 'Gross Rents', 'Other Income', 'Vacancy Loss', 'EGI',
-      'Operating Exp', 'Rep Reserve', 'Prop Tax', 'NOI',
-      'All Must-pay Service', 'Bridge & Asset Fee', 'Cash Flow', 'All Must-pay DSCR', 'Cumulative CF'
+      'Year', 'Gross rents', 'Other income', 'Vacancy loss', 'EGI',
+      'Operating exp', 'Rep reserve', 'Prop tax', 'NOI',
+      'All must-pay service', 'Bridge & asset fee', 'Cash flow', 'All must-pay DSCR', 'Cumulative CF'
     ];
 
     // Annual schedules carry each year into the next, so they stay in year order.

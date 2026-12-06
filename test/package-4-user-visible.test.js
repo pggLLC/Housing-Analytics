@@ -179,7 +179,7 @@ function testAnnualNoiLabels() {
   ];
   const stressTable = document.getElementById(stressIds[0]).closest('table');
   const headers = Array.from(stressTable.querySelectorAll('th')).map((header) => header.textContent.trim());
-  assert(headers.includes('Annual Stressed NOI'), 'the shared header gives all four stress NOI values an annual basis');
+  assert(headers.some((h) => /^annual stressed NOI$/i.test(h)), 'the shared header gives all four stress NOI values an annual basis');
   stressIds.forEach((id) => assert(stressTable.contains(document.getElementById(id)), `${id} remains in the annual stress column`));
 
   assert(mount.textContent.includes('Total Development Cost (TDC)'), 'one-time TDC label remains present');

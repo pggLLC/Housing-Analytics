@@ -145,10 +145,12 @@ function enterAdded(p, over) {
     assert.equal(p.w.__DealCalc.getResult().creditStack.counted, false);
     assert.equal(p.d.getElementById('dc-su-added-row').hidden, true);
     assert.match(suText(p, 'dc-su-credit-note'), /not counted in the sources: Transit Zone credit eligibility unknown/);
-    // The reason sends the user to Market Analysis to choose the site. That page links here with the site
-    // (js/components/ma-calc-link.js), and this page checks the zone itself (js/components/calc-site-context.js).
-    assert.match(p.d.getElementById('dc-add-reason').textContent, /Market Analysis page/);
+    // The reason sends the user to the market study page, by its own name (its title), to choose the site. That page
+    // links here with the site (js/components/ma-calc-link.js), and this page checks the zone itself
+    // (js/components/calc-site-context.js).
     const read = f => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8');
+    const study = (/<title>([^|<]+?)\s*\|/.exec(read('market-analysis.html')) || [])[1];
+    assert.ok(study && p.d.getElementById('dc-add-reason').textContent.includes('site in the ' + study), 'the reason names the market study page: ' + study);
     assert(/src="js\/components\/ma-calc-link\.js"/.test(read('market-analysis.html')), 'Market Analysis links here with the site');
     assert(/src="js\/transit-zone\.js"/.test(read('deal-calculator.html')) && /src="js\/components\/calc-site-context\.js"/.test(read('deal-calculator.html')), 'this page checks the zone for a linked site');
     setField(p, 'dc-add-evidence', 'Invented: OEDIT map printout');

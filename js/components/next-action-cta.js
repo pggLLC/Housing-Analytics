@@ -32,10 +32,10 @@
   'use strict';
 
   var PAGES = {
-    'of':   { label: '🎯 Opportunity Finder',   href: 'lihtc-opportunity-finder.html',  geoSupport: 'place' },
-    'hna':  { label: '📋 Housing Needs Asmt.',  href: 'housing-needs-assessment.html',  geoSupport: 'both' },
-    'pma':  { label: '🗺️ Market Analysis (PMA)', href: 'deal-market-analysis.html',          geoSupport: 'place-or-county' },
-    'deal': { label: '💵 Deal Calculator',       href: 'deal-calculator.html',           geoSupport: 'county' }
+    'of':   { label: '🎯 Opportunity finder',   href: 'lihtc-opportunity-finder.html',  geoSupport: 'place' },
+    'hna':  { label: '📋 Housing needs',        href: 'housing-needs-assessment.html',  geoSupport: 'both' },
+    'pma':  { label: '🗺️ Full market study',    href: 'deal-market-analysis.html',          geoSupport: 'place-or-county' },
+    'deal': { label: '💵 Deal calculator',       href: 'deal-calculator.html',           geoSupport: 'county' }
   };
 
   function _getActiveJurisdiction() {

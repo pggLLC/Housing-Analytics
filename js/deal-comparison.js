@@ -87,7 +87,7 @@
 
     mount.innerHTML =
       '<div class="dc-comp-bar">' +
-        '<h3 class="dc-comp-bar__title">Deal Scenario Comparison</h3>' +
+        '<h3 class="dc-comp-bar__title">Deal scenario comparison</h3>' +
         '<div class="dc-comp-bar__slots">' +
           '<div class="dc-comp-slot" id="dcSlotA">' + slotA + '</div>' +
           '<span class="dc-comp-vs">vs</span>' +
@@ -169,7 +169,7 @@
     '</div>';
 
     // Input assumptions
-    html += '<div class="dc-cp-section-title">Deal Assumptions</div>';
+    html += '<div class="dc-cp-section-title">Deal assumptions</div>';
     html += '<div class="dc-cp-metrics">';
     DEAL_METRICS.forEach(function (m) {
       var vA = _dealA[m.key];
