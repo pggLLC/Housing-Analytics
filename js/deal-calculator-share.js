@@ -799,18 +799,37 @@
     });
   }
 
-  // The place as a reader says it: the county's name without the HUD area suffix.
+  // The project's town, when the deal has one: the town the share link names (_serialize keeps a place only when it
+  // lies in the county the inputs use), by name. '' for a county deal. The report names the town as the place and
+  // the county as the rent and income limits' area, as the page's step bar and banner do (QA F1, Codex on HA #3272).
+  function _reportTown() {
+    try {
+      var g = String(_serialize().get('geoid') || '');
+      if (!/^08\d{5}$/.test(g)) return '';
+      var name = '';
+      var w = window.LabStep && window.LabStep.working && window.LabStep.working();
+      if (w && w.geoid === g && w.label && w.label !== g) name = w.label;
+      var U = window.JurisdictionUrlContext, c = !name && U && U.resolveSync ? U.resolveSync() : null;
+      if (c && (c.placeGeoid === g || c.geoid === g) && c.displayName) name = c.displayName;
+      if (!name && window.LabStep && window.LabStep.nameFor) name = window.LabStep.nameFor(g);
+      return String(name || '').replace(/\s*\((city|town|CDP|city and county)\)\s*$/i, '').trim();
+    } catch (_) { return ''; }
+  }
+  // The place as a reader says it: the town and its county, or the county alone, without the HUD area suffix.
   function _reportPlace() {
     var sel = document.getElementById('dc-county-select');
     var t = sel && sel.selectedIndex > 0 && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
-    return t ? t.split(/\s+[-–—]\s+/)[0] : 'the selected county';
+    var county = t ? t.split(/\s+[-–—]\s+/)[0] : '';
+    var town = county ? _reportTown() : '';
+    return county ? (town ? town + ', ' + county : county) : 'the selected county';
   }
   // The report's second line: place, deal type and when it was made.
   function _reportSubtitle() {
     var parts = [];
     var sel = document.getElementById('dc-county-select');
     var county = sel && sel.selectedIndex > 0 && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
-    parts.push(county ? county : 'No county picked');
+    var town = county ? _reportTown() : '';
+    parts.push(county ? (town ? town + ' (rent and income limits: ' + county + ')' : county) : 'No county picked');
     parts.push(_dealMode() === 'ownership' ? 'For-sale ownership deal' : 'Rental (LIHTC) deal');
     parts.push('Made ' + new Date().toLocaleString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }));
     return parts.join('  |  ');
