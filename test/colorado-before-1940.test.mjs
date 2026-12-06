@@ -33,6 +33,17 @@ test('each figure in a line is in the line and in one of its quotes', () => {
   assert.ok(n >= 15);
 });
 
+test('every number in a line is in its quotes (or spelled out there, as old treaty texts write dates)', () => {
+  for (const e of d.timeline) {
+    const q = e.sources.map((s) => s.quote).join(' ');
+    for (const raw of e.text.match(/\d[\d,]*/g) || []) {
+      const n = raw.replace(/,$/, '');
+      const ok = q.includes(n) || (e.spelled && e.spelled[n] && q.includes(e.spelled[n]));
+      assert.ok(ok, `${e.id}: ${n} is not in its quotes`);
+    }
+  }
+});
+
 test('covers Native nations, Hispano settlers and working people', () => {
   const all = d.timeline.map((e) => e.text).join(' ');
   for (const w of ['Ute', 'Cheyenne', 'Arapaho', 'Ancestral Pueblo', 'Hispano', 'company hous', 'Japanese Americans']) {
