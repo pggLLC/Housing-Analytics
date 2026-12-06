@@ -142,7 +142,7 @@ for (const [fig, id] of [['77 percent', 'denver-sib-housing'], ['40 percent fewe
 
 // 5. CRA and ROAD pages carry a Colorado read-through.
 assert.ok(cra.includes('What this means for a Colorado deal') && /data-co-median/.test(cra), 'CRA Colorado box bound to data');
-assert.ok(road.includes('What It Means in Colorado') && road.includes('doh.colorado.gov/home-program'), 'ROAD Colorado section');
+assert.ok(/<h2[^>]*>\s*What it means in Colorado\s*<\/h2>/i.test(road) && road.includes('doh.colorado.gov/home-program'), 'ROAD Colorado section');
 
 // 6. Codex round 4: DOH fallback loan, ELI band wording, CCRD hearing step, CRA broader area.
 assert.ok(/must-pay loan at 2\.5% over 40 years/.test(guide), 'DOH fallback loan for non-Prop 123 projects');

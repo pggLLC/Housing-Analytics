@@ -8,7 +8,7 @@
    "ai:unlock": 1
   },
   "apa-white-paper.html": {
-   "ai:comprehensive": 4
+   "ai:comprehensive": 2
   },
   "article-co-housing-costs.html": {
    "ai:deep dive": 1
@@ -98,10 +98,6 @@
   },
   "state-allocation-map.html": {
    "ai:deep dive": 1
-  },
-  "working-paper.html": {
-   "ai:unlock": 1,
-   "ai:actionable": 1
   },
   "js/components/agenda-search-links.js": {
    "ai:comprehensive": 2
