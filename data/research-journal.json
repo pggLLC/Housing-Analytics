@@ -2,7 +2,7 @@
  "schema": "research-journal/1",
  "meta": {
   "title": "Research journal",
-  "updated": "2026-11-29",
+  "updated": "2026-12-05",
   "method": "One record per research brief (its id in data/policy_briefs_curated.json) or research article (its id in data/insights/catalog.json). Each journal entry is dated and says what changed; a new or changed fact carries the source's own words (quote), a link and the date it was read. A recheck that found nothing new is logged too, so last_verified is the date of the newest recheck. Players are organizations only: named people stay on member pages. Figures follow the site's figure-change rule: a journal entry records what a source says; it does not change a figure elsewhere on the site.",
   "cadence": {
    "every 2 weeks": "rules being written, programs being set up, bills in session",
@@ -1050,6 +1050,350 @@
    ],
    "open_questions": [
     "Whether the state publishes county tables or corrects the summary-page owner gap figure."
+   ]
+  },
+  {
+   "id": "tariffs-construction-costs-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=tariffs-construction-costs-2026",
+   "title": "Tariffs and the cost of building homes",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-01-05",
+   "cadence": "monthly",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-01-09/html/2026-00327.htm",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Re-read the January 2026 proclamation on wood products: the cabinet and vanity tariff still rises on January 1, 2027, and the Federal Register shows no later proclamation that moves it. FRED's steel mill products index (October 2026) matches the brief; November producer prices are not out yet.",
+     "source": "Federal Register, Proclamation 11000 (91 FR 1039); FRED",
+     "link": "https://www.govinfo.gov/content/pkg/FR-2026-01-09/html/2026-00327.htm",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "The White House and U.S. Department of Commerce",
+     "role": "Set the Section 232 product tariffs on metals, lumber and cabinets.",
+     "link": "https://www.federalregister.gov/documents/2026/01/09/2026-00327/amendments-to-adjusting-imports-of-timber-lumber-and-their-derivative-products-into-the-united"
+    },
+    {
+     "name": "U.S. Customs and Border Protection",
+     "role": "Collects the tariffs and publishes the rules for importers.",
+     "link": "https://www.cbp.gov/"
+    },
+    {
+     "name": "U.S. Bureau of Labor Statistics",
+     "role": "Publishes the producer price indexes the brief uses.",
+     "link": "https://www.bls.gov/ppi/"
+    },
+    {
+     "name": "Global Affairs Canada",
+     "role": "Tracks the U.S. duties on Canadian softwood lumber.",
+     "link": "https://www.international.gc.ca/controls-controles/softwood-bois_oeuvre/recent.aspx?lang=eng"
+    }
+   ],
+   "watch": [
+    {
+     "what": "Cabinet and vanity tariff rises to 50% on January 1, 2027",
+     "status": "Still scheduled; no later proclamation found.",
+     "link": "https://www.govinfo.gov/content/pkg/FR-2026-01-09/html/2026-00327.htm",
+     "link_text": "Proclamation 11000"
+    },
+    {
+     "what": "November 2026 producer prices",
+     "status": "Not yet released.",
+     "link": "https://fred.stlouisfed.org/series/WPU1017",
+     "link_text": "FRED steel mill products"
+    }
+   ],
+   "open_questions": [
+    "Whether the January 1, 2027 cabinet increase is delayed again.",
+    "How much of the rise in metal prices is tariffs rather than fuel and freight."
+   ]
+  },
+  {
+   "id": "co-growth-housing-balance-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=co-growth-housing-balance-2026",
+   "title": "Growth and homes for local workers",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-03-05",
+   "cadence": "quarterly",
+   "source_url": "https://leg.colorado.gov/laws/session-laws/HB26-1313/154/download",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Re-read HB26-1313 as signed: Proposition 123 targets for the three-year cycle beginning January 1, 2027 are still tied to recent home permits and to county job growth. This check covers the state law only, not each town's taxes, fees and programs in the brief.",
+     "source": "Colorado General Assembly, HB26-1313 (session law)",
+     "link": "https://leg.colorado.gov/laws/session-laws/HB26-1313/154/download",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado cities, towns and counties",
+     "role": "Choose and run the local tools: inclusionary rules, fees, taxes, deed-restriction buy-downs."
+    },
+    {
+     "name": "Colorado Division of Local Government (DOLA)",
+     "role": "Takes each town's Proposition 123 commitment filing.",
+     "link": "https://cdola.colorado.gov/commitment-filings"
+    },
+    {
+     "name": "Colorado voters",
+     "role": "Approve the local lodging and short-term rental taxes."
+    },
+    {
+     "name": "Colorado General Assembly",
+     "role": "Sets what towns may require and tax.",
+     "link": "https://leg.colorado.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "Proposition 123 commitment filings for 2027 to 2029",
+     "status": "Not yet compiled by COHO.",
+     "link": "https://cdola.colorado.gov/commitment-filings",
+     "link_text": "DOLA commitment filings"
+    }
+   ],
+   "open_questions": [
+    "Which towns change their worker-housing fees or taxes for 2027."
+   ]
+  },
+  {
+   "id": "chfa-2026-round-two-awards",
+   "type": "brief",
+   "page": "research-brief.html?id=chfa-2026-round-two-awards",
+   "title": "CHFA 2026 Round Two tax credit awards",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-01-05",
+   "cadence": "monthly",
+   "source_url": "https://www.chfainfo.com/chfa-news/11162026-2026-round-two-htc-awards",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Re-read CHFA's November 16 award release (nine developments, 845 rental homes) and checked CHFA's newsroom: no later tax credit announcement.",
+     "source": "CHFA",
+     "link": "https://www.chfainfo.com/chfa-news/11162026-2026-round-two-htc-awards",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Reserves the federal 4% and state housing tax credits.",
+     "link": "https://www.chfainfo.com/"
+    },
+    {
+     "name": "Colorado Division of Housing",
+     "role": "Funds gap loans and grants that many applications rely on.",
+     "link": "https://cdola.colorado.gov/housing"
+    },
+    {
+     "name": "Developers and their local partners",
+     "role": "Applied; 17 of 26 applications did not win this round."
+    }
+   ],
+   "watch": [
+    {
+     "what": "2027 tax credit rounds",
+     "status": "No dates announced in CHFA's newsroom as of this check.",
+     "link": "https://www.chfainfo.com/chfa-news",
+     "link_text": "CHFA newsroom"
+    }
+   ],
+   "open_questions": [
+    "Whether the state credit cap rises for 2027.",
+    "Whether any of the 17 projects that missed reapply in 2027."
+   ]
+  },
+  {
+   "id": "forest-service-admin-site-leases-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=forest-service-admin-site-leases-2026",
+   "title": "Forest Service land leases for housing",
+   "last_verified": "2026-12-05",
+   "review_by": "2026-12-19",
+   "cadence": "every 2 weeks",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-02/html/2026-22296.htm",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "The Federal Register shows no correction or delay of the rule. Summit County's Dillon Work Center page still says the county is working on a lease modification, site layout, financing and other pre-work.",
+     "source": "Federal Register; Summit County",
+     "link": "https://www.summitcountyco.gov/services/housing/housing_projects/usfs_dillon_work_center.php",
+     "read": "2026-12-05"
+    },
+    {
+     "date": "2026-12-02",
+     "kind": "change",
+     "text": "The Administrative Site Leases rule took effect: leases of Forest Service administrative sites are now out of the special-use permit rules that kept lenders away.",
+     "quote": "The final rule is effective December 2, 2026.",
+     "source": "Federal Register, 91 FR 68887",
+     "link": "https://www.govinfo.gov/content/pkg/FR-2026-11-02/html/2026-22296.htm",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "U.S. Forest Service",
+     "role": "Picks the sites and signs the leases.",
+     "link": "https://www.fs.usda.gov/"
+    },
+    {
+     "name": "Colorado counties and towns",
+     "role": "Get the first offer on a listed site near them."
+    },
+    {
+     "name": "Summit County",
+     "role": "Holds Colorado's first lease, the Dillon Work Center, signed September 27, 2023.",
+     "link": "https://www.summitcountyco.gov/services/housing/housing_projects/usfs_dillon_work_center.php"
+    },
+    {
+     "name": "Lenders and tax credit investors",
+     "role": "Can now take the lease as loan collateral, subject to each lease's terms."
+    }
+   ],
+   "watch": [
+    {
+     "what": "New leases must be signed before October 1, 2028",
+     "status": "About 22 months left.",
+     "link": "https://www.govinfo.gov/content/pkg/PLAW-115publ334/html/PLAW-115publ334.htm",
+     "link_text": "2018 Farm Bill"
+    },
+    {
+     "what": "Dillon Work Center construction",
+     "status": "Not started; lease modification and financing still in progress.",
+     "link": "https://www.summitcountyco.gov/services/housing/housing_projects/usfs_dillon_work_center.php",
+     "link_text": "Summit County page"
+    }
+   ],
+   "open_questions": [
+    "Which Colorado sites are on the regional forester's list.",
+    "Whether rental assistance counts as a federal cash payment under the statute."
+   ]
+  },
+  {
+   "id": "co-vacancy-tax-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=co-vacancy-tax-2026",
+   "title": "Vacancy taxes in Colorado",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-01-05",
+   "cadence": "monthly",
+   "source_url": "https://assets.bouldercounty.gov/wp-content/uploads/2026/11/2026G-Boulder-County-Official-Summary-of-Votes.pdf",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Re-read Boulder County's official summary of votes (2J passed, 27,126 to 18,386) and the city's ballot page ($4,000 a year, never above $7,000, for general city services). Both match the brief. Crested Butte's final count on 2B was not found in a source COHO could open.",
+     "source": "Boulder County; City of Boulder",
+     "link": "https://assets.bouldercounty.gov/wp-content/uploads/2026/11/2026G-Boulder-County-Official-Summary-of-Votes.pdf",
+     "read": "2026-12-05"
+    },
+    {
+     "date": "2026-12-01",
+     "kind": "recheck",
+     "text": "Recheck when the brief was last verified; nothing changed in the state law (HB26-1036 is still dead).",
+     "source": "Colorado General Assembly",
+     "link": "https://leg.colorado.gov/bill_files/116817/download",
+     "read": "2026-12-01"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado home-rule cities and towns",
+     "role": "Can ask their voters for a vacancy tax under TABOR."
+    },
+    {
+     "name": "City of Boulder",
+     "role": "Collects 2J starting January 1, 2028.",
+     "link": "https://bouldercolorado.gov/2026-city-boulder-ballot-measures"
+    },
+    {
+     "name": "Colorado General Assembly",
+     "role": "Could give every town the power; HB26-1036 died February 9, 2026.",
+     "link": "https://leg.colorado.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "Crested Butte 2B final result",
+     "status": "Not yet confirmed by COHO.",
+     "link": "https://townofcrestedbutte.colorado.gov/government/tax-information",
+     "link_text": "Crested Butte tax information"
+    },
+    {
+     "what": "A new state vacancy tax bill in the 2027 session",
+     "status": "Not yet compiled by COHO; the session opens January 13, 2027."
+    }
+   ],
+   "open_questions": [
+    "Whether Boulder writes exemptions for heirs, renovations and owners in care.",
+    "Whether another home-rule town puts a vacancy tax on a 2027 ballot."
+   ]
+  },
+  {
+   "id": "federal-midterms-2026-housing",
+   "type": "brief",
+   "page": "research-brief.html?id=federal-midterms-2026-housing",
+   "title": "2026 midterms and affordable housing in Colorado",
+   "last_verified": "2026-12-05",
+   "review_by": "2026-12-19",
+   "cadence": "every 2 weeks",
+   "source_url": "https://www.kunc.org/news/2026-11-30/colorado-certifies-november-election-results-nearly-2-74-million-ballots-cast",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "The brief still reports unofficial results. Colorado's results are now certified (entry below); the brief's numbers have not been compared with the certified count, which the state's own results site would not load for an automated check.",
+     "source": "KUNC",
+     "link": "https://www.kunc.org/news/2026-11-30/colorado-certifies-november-election-results-nearly-2-74-million-ballots-cast",
+     "read": "2026-12-05"
+    },
+    {
+     "date": "2026-11-27",
+     "kind": "change",
+     "text": "The Colorado Secretary of State certified the November 3 results, so the Colorado races in the brief are now final. 2,738,648 ballots were cast, a 66.68% turnout.",
+     "quote": "certified the results of the Nov. 3 general election on Friday, Nov. 27, making the statewide election results official and final.",
+     "source": "KUNC (Estes Valley Voice)",
+     "link": "https://www.kunc.org/news/2026-11-30/colorado-certifies-november-election-results-nearly-2-74-million-ballots-cast",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado Secretary of State",
+     "role": "Certifies the state's results.",
+     "link": "https://www.sos.state.co.us/"
+    },
+    {
+     "name": "U.S. Congress (120th, from January 2027)",
+     "role": "Writes housing tax credit, HUD and USDA law and funding.",
+     "link": "https://www.congress.gov/"
+    },
+    {
+     "name": "Colorado's congressional delegation",
+     "role": "Sponsors housing bills; positions on record are in the brief."
+    }
+   ],
+   "watch": [
+    {
+     "what": "Brief figures against the certified count",
+     "status": "Not yet compared by COHO."
+    },
+    {
+     "what": "First housing bills of the 120th Congress",
+     "status": "The 120th Congress begins January 3, 2027."
+    }
+   ],
+   "open_questions": [
+    "Which housing bills from the 119th Congress are reintroduced in 2027."
    ]
   }
  ]
