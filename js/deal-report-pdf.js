@@ -25,6 +25,12 @@
   var FOOTER = 24;
   var BODY_PT = 9;
   var LINE = 1.32;
+  // Space between blocks, scaled down only when that keeps the last page from holding a line or two (see build).
+  var SP = 1;
+  // A last page filled less than this (of its writing height) is an orphan worth pulling back (Codex V4, 6 Dec 2026).
+  var ORPHAN_FILL = 0.25;
+  // Line height and block spacing to try, in order; the first is the normal look.
+  var FITS = [[1.32, 1], [1.27, 0.8], [1.23, 0.6]];
 
   var GLYPHS = [
     [/[‐-―−]/g, '-'], [/[‘’‛′]/g, "'"], [/[“”″]/g, '"'],
@@ -50,8 +56,9 @@
     this.width = this.W - PAGE_MARGIN * 2;
     this.y = PAGE_MARGIN;
     this.bottom = this.H - PAGE_MARGIN - FOOTER;
+    this.pages = 1;
   }
-  Writer.prototype.newPage = function () { this.pdf.addPage(); this.y = PAGE_MARGIN; };
+  Writer.prototype.newPage = function () { this.pdf.addPage(); this.pages++; this.y = PAGE_MARGIN; };
   Writer.prototype.room = function (h) { if (this.y + h > this.bottom) { this.newPage(); return true; } return false; };
   Writer.prototype.font = function (size, style, color) {
     this.pdf.setFont('helvetica', style || 'normal');
@@ -69,13 +76,13 @@
       self.pdf.text(line, self.x + indent, self.y + size);
       self.y += size * LINE;
     });
-    this.y += gap == null ? 3 : gap;
+    this.y += (gap == null ? 3 : gap) * SP;
   };
   Writer.prototype.heading = function (t, level) {
     var size = { 1: 16, 2: 13, 3: 11.5, 4: 10 }[level] || 10;
     // Keep a heading with at least three lines of what follows.
     this.room(size * LINE + BODY_PT * LINE * 3 + 6);
-    this.y += level <= 2 ? 8 : 4;
+    this.y += (level <= 2 ? 8 : 4) * SP;
     this.para(t, size, 'bold', level <= 2 ? [12, 60, 45] : [20, 20, 20], 0, 2);
     if (level <= 2) {
       this.pdf.setDrawColor(180, 200, 190); this.pdf.setLineWidth(0.6);
@@ -680,20 +687,37 @@
     var snapshot = opts.snapshot || {};
     var mode = snapshot.dealMode || 'rental';
     var outputs = snapshot.outputs || (calc && calc.getOutputRecords ? calc.getOutputRecords(result, mode) : {});
-    var pdf = new JsPDF({ orientation: 'p', unit: 'pt', format: 'letter', compress: true });
-    var w = new Writer(pdf);
-    w.para(clean(opts.title || 'Deal Calculator report'), 18, 'bold', [12, 60, 45], 0, 2);
-    if (opts.subtitle) w.para(clean(opts.subtitle), 9.5, 'normal', [70, 70, 70], 0, 2);
-    if (opts.link) {
-      w.font(8.5, 'normal', [20, 80, 160]);
-      pdf.textWithLink('Open this deal in the Deal Calculator', w.x, w.y + 8.5, { url: opts.link });
-      w.y += 14;
-    }
-    w.para('A screening estimate from public data and the inputs listed at the end. It is not underwriting, an appraisal or a market study.', 8, 'italic', [90, 90, 90], 0, 6);
-    w.rule();
     var s = { result: result, outputs: outputs, snapshot: snapshot, place: clean(opts.place || 'the selected county') };
-    if (mode === 'ownership') ownershipBody(w, s); else rentalBody(w, s);
-    appendix(w, opts.sections, snapshot.reportMeta);
+    // Write the report; if its last page would hold only a line or two (the closing limitation, say), write it
+    // again with a little less space between lines and blocks so that ending stays with the page before it
+    // (Codex whole-site review V4, 6 Dec 2026). Nothing is dropped or reordered, and the same figures are written.
+    function write(fit) {
+      LINE = fit[0]; SP = fit[1];
+      var pdf = new JsPDF({ orientation: 'p', unit: 'pt', format: 'letter', compress: true });
+      var w = new Writer(pdf);
+      w.para(clean(opts.title || 'Deal Calculator report'), 18, 'bold', [12, 60, 45], 0, 2);
+      if (opts.subtitle) w.para(clean(opts.subtitle), 9.5, 'normal', [70, 70, 70], 0, 2);
+      if (opts.link) {
+        w.font(8.5, 'normal', [20, 80, 160]);
+        pdf.textWithLink('Open this deal in the Deal Calculator', w.x, w.y + 8.5, { url: opts.link });
+        w.y += 14;
+      }
+      w.para('A screening estimate from public data and the inputs listed at the end. It is not underwriting, an appraisal or a market study.', 8, 'italic', [90, 90, 90], 0, 6);
+      w.rule();
+      if (mode === 'ownership') ownershipBody(w, s); else rentalBody(w, s);
+      appendix(w, opts.sections, snapshot.reportMeta);
+      return { pdf: pdf, w: w, pages: w.pages, fill: (w.y - PAGE_MARGIN) / (w.bottom - PAGE_MARGIN) };
+    }
+    var out = null;
+    try {
+      for (var f = 0; f < FITS.length; f++) {
+        var tryOut = write(FITS[f]);
+        if (!out) { out = tryOut; if (out.pages === 1 || out.fill >= ORPHAN_FILL) break; continue; }
+        // A tighter pass that saves the page wins; one that does not is not used, and the next is tried.
+        if (tryOut.pages < out.pages) { out = tryOut; break; }
+      }
+    } finally { LINE = FITS[0][0]; SP = FITS[0][1]; }
+    var pdf = out.pdf, w = out.w;
     pdf.__dealReport = { mode: mode, writer: w };
     // Wrapped: a promise that resolves with the jsPDF object itself would ask it for .then.
     return { pdf: pdf };
