@@ -197,7 +197,7 @@
   // *.workers.dev one and the new one. Either is the member site; the bare cohoanalytics.com never is.
   var ON_MEMBER_SITE = /\.workers\.dev$|^members\.cohoanalytics\.com$/.test(String((global.location && global.location.hostname) || ''));
   var SIGNED_IN = ON_MEMBER_SITE || global.LAB_SIGNED_IN === true;
-  var MEMBER_SITE = 'https://coho-backend.communityplanner.workers.dev/';
+  var MEMBER_SITE = 'https://members.cohoanalytics.com/';
   function memberHref(file) { return (ON_MEMBER_SITE ? '/' : MEMBER_SITE) + file; }
   function href(it) { return it.mem ? memberHref(it.mem) : it.out ? it.out : it.lab ? (PORT ? PORT.href(it.lab) : it.lab) : LIVE + it.path; }
   function isLive(it) { return !PORT && !it.lab && !it.out && !it.mem; }

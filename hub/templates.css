@@ -2476,3 +2476,24 @@ nav.step-path ol > li.sp-done > .sp-box::before { background: var(--good); }
 /* Headroom (6 Dec 2026): with a wider font a phone switch wrapped onto two rows. It stays one row; a long label wraps
    inside its own segment instead. */
 @media (max-width: 480px) { .seg-switch { flex-wrap: nowrap; } .seg-switch > a, .seg-switch > button { white-space: normal; flex: 0 1 auto; } .seg-switch .access-tag { white-space: nowrap; } }
+
+/* One baseline for the step bar (paul, 6 Dec 2026: "places 1 highlights in green when you select every other step",
+   on a bar whose segments sat at different heights). Every segment starts at the same top edge; this step's thicker
+   segment grows downward and takes back the space under it, so every step name sits on one baseline. A done step's
+   check sits on that baseline, inside the line's height, so it never pushes its name down. */
+nav.step-path ol > li > .sp-box::before { margin: 0 0 10px; height: 4px; }
+nav.step-path ol > li.sp-current > .sp-box::before { margin: 0 0 8px; height: 6px; }
+@media (min-width: 768px) {
+  nav.step-path .sp-done .sp-n { width: 15px; height: 15px; font-size: 10px; line-height: 1; vertical-align: baseline; margin-right: 5px; }
+  /* The done step's name is in the box's own line (beside its check), so the box's line is the name's line. */
+  nav.step-path .sp-box { font-size: 14px; line-height: 1.3; }
+}
+@media (max-width: 767px) {
+  nav.step-path:not(.sp-open) ol > li > .sp-box::before { margin: 0 0 2px; }
+  nav.step-path:not(.sp-open) ol > li.sp-current > .sp-box::before { margin: 0; }
+}
+/* The lab's "opens the live site" arrow beside a step name stays inside the name's line (the port draws no arrow). */
+:root:not(#_) nav.step-path .sp-title .live-tag { display: inline; line-height: 1; padding-block: 0; vertical-align: baseline; }
+/* Visited, not done (paul's card, 6 Dec 2026): a step opened for this place has a plain line in the done colour and
+   no check; the green check is only for a step with a saved result. */
+nav.step-path ol > li.sp-visited > .sp-box::before { background: var(--good); }

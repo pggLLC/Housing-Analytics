@@ -82,7 +82,8 @@
     var two = '<h2>2. Who can afford what</h2>' +
       tiles([
         tile('Most an 80% AMI household can pay for a home', r.at80 != null ? '$' + num(r.at80) : null, 'Source: COHO ownership engine'),
-        tile('Typical home value', r.home != null ? '$' + num(r.home) : null, 'Source: ' + (srcOf(s, 'median_home_value') || '')),
+        // The median recorded sale where the assessor file has one, as the needs assessment reads it (paul, 6 Dec 2026).
+        tile(r.recorded ? 'Typical home value, the median recorded sale' : 'Typical home value', r.home != null ? '$' + num(r.home) : null, 'Source: ' + (r.recorded ? r.homeSrc[0] : (srcOf(s, 'median_home_value') || ''))),
         tile('Owners paying over 30% of income', pct(v('pct_owner_burdened_30plus')), 'Source: ' + (srcOf(s, 'pct_owner_burdened_30plus') || ''))
       ]) + (r.fig || '<p class="note">No home value or income limit is published for this place.</p>');
 
