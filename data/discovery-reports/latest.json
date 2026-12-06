@@ -1,20 +1,20 @@
 {
-  "scanTimestamp": "2026-12-05T16:19:09.933Z",
-  "totalScanned": 2029,
-  "newSourceCount": 1997,
+  "scanTimestamp": "2026-12-06T16:20:48.436Z",
+  "totalScanned": 2031,
+  "newSourceCount": 1999,
   "existingCount": 31,
   "staleCount": 0,
   "agingCount": 3,
   "newSources": [
     {
       "path": "data/_manifest.json",
-      "sizeBytes": 1022902,
+      "sizeBytes": 1023820,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/_qa-status.json",
-      "sizeBytes": 7518,
+      "sizeBytes": 7517,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -128,7 +128,7 @@
     },
     {
       "path": "data/alerts/alerts_archive.json",
-      "sizeBytes": 3758864,
+      "sizeBytes": 3798468,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -146,7 +146,7 @@
     },
     {
       "path": "data/alerts/outlet-review.json",
-      "sizeBytes": 27644,
+      "sizeBytes": 29121,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -170,7 +170,7 @@
     },
     {
       "path": "data/amenities/transit_stops_statewide_co.geojson",
-      "sizeBytes": 3970313,
+      "sizeBytes": 3963794,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -182,7 +182,7 @@
     },
     {
       "path": "data/audit/funding-watch.json",
-      "sizeBytes": 730527,
+      "sizeBytes": 727711,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -608,7 +608,7 @@
     },
     {
       "path": "data/deals/diagonal-plaza-boulder.json",
-      "sizeBytes": 17743,
+      "sizeBytes": 17829,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -1286,7 +1286,7 @@
     },
     {
       "path": "data/derived/market-analysis/neighborhood_access.json",
-      "sizeBytes": 4055714,
+      "sizeBytes": 4051771,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -1304,7 +1304,7 @@
     },
     {
       "path": "data/discovery-reports/latest.json",
-      "sizeBytes": 309603,
+      "sizeBytes": 310243,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -1357,8 +1357,14 @@
       "inFilesManifest": true
     },
     {
+      "path": "data/history/colorado-before-1940.json",
+      "sizeBytes": 16039,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
       "path": "data/history/colorado-decades.json",
-      "sizeBytes": 86264,
+      "sizeBytes": 91308,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -1395,6 +1401,12 @@
     {
       "path": "data/hna/acs-reliability.json",
       "sizeBytes": 665001,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/assessor-sales-tracts.json",
+      "sizeBytes": 157040,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -1868,7 +1880,7 @@
     },
     {
       "path": "data/hna/hna-views.json",
-      "sizeBytes": 14311,
+      "sizeBytes": 14295,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -6416,7 +6428,7 @@
     },
     {
       "path": "data/hna/ranking-index.json",
-      "sizeBytes": 3443827,
+      "sizeBytes": 3443804,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10256,13 +10268,13 @@
     },
     {
       "path": "data/hna/transit-zone-by-geography.json",
-      "sizeBytes": 399340,
+      "sizeBytes": 399317,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/transit-zone-map.json",
-      "sizeBytes": 450434,
+      "sizeBytes": 449250,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10334,7 +10346,7 @@
     },
     {
       "path": "data/kalshi/prediction-market.json",
-      "sizeBytes": 11162,
+      "sizeBytes": 11592,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10688,7 +10700,7 @@
     },
     {
       "path": "data/market/landuse_zoning_proxy_co.geojson",
-      "sizeBytes": 5230265,
+      "sizeBytes": 5230873,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10724,13 +10736,13 @@
     },
     {
       "path": "data/market/market-direction.json",
-      "sizeBytes": 788359,
+      "sizeBytes": 788363,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/market/market-types.json",
-      "sizeBytes": 437562,
+      "sizeBytes": 437566,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10892,13 +10904,13 @@
     },
     {
       "path": "data/market/transit_routes_co.geojson",
-      "sizeBytes": 4708281,
+      "sizeBytes": 4708146,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/market/transit_stops_coverage_co.json",
-      "sizeBytes": 236456,
+      "sizeBytes": 236346,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11552,19 +11564,19 @@
     },
     {
       "path": "data/policy/funding-watch-sources.json",
-      "sizeBytes": 12123,
+      "sizeBytes": 13263,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/policy/green-building.json",
-      "sizeBytes": 59692,
+      "sizeBytes": 59861,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/policy/homeownership-programs.json",
-      "sizeBytes": 33332,
+      "sizeBytes": 34017,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11612,7 +11624,7 @@
     },
     {
       "path": "data/policy/incentive-peer-profiles.json",
-      "sizeBytes": 41047,
+      "sizeBytes": 41051,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11654,7 +11666,7 @@
     },
     {
       "path": "data/policy/lihtc-underwriting-rules.json",
-      "sizeBytes": 29461,
+      "sizeBytes": 33124,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11756,7 +11768,7 @@
     },
     {
       "path": "data/policy/soft-funding-status.json",
-      "sizeBytes": 47949,
+      "sizeBytes": 48263,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11786,7 +11798,7 @@
     },
     {
       "path": "data/policy/tax-credit-legislation.json",
-      "sizeBytes": 41934,
+      "sizeBytes": 42268,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11810,7 +11822,7 @@
     },
     {
       "path": "data/policy/tool-watch.json",
-      "sizeBytes": 5504,
+      "sizeBytes": 5522,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11834,13 +11846,13 @@
     },
     {
       "path": "data/policy_briefs.json",
-      "sizeBytes": 962600,
+      "sizeBytes": 955818,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/policy_briefs_curated.json",
-      "sizeBytes": 468412,
+      "sizeBytes": 468422,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11852,13 +11864,13 @@
     },
     {
       "path": "data/polymarket-data.json",
-      "sizeBytes": 20554,
+      "sizeBytes": 20495,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/polymarket-history.json",
-      "sizeBytes": 270177,
+      "sizeBytes": 272414,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11924,7 +11936,7 @@
     },
     {
       "path": "data/research-journal.json",
-      "sizeBytes": 46955,
+      "sizeBytes": 85445,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11994,17 +12006,17 @@
     {
       "path": "data/car-market.json",
       "name": "Colorado Association of Realtors (CAR) — Statewide Market Summary",
-      "daysSince": 307
+      "daysSince": 308
     },
     {
       "path": "data/car-market-report-2026-02.json",
       "name": "Colorado Association of Realtors (CAR) — Monthly Market Report (Feb 2026)",
-      "daysSince": 281
+      "daysSince": 282
     },
     {
       "path": "data/states-10m.json",
       "name": "Natural Earth / US Atlas — US State Boundaries (10m)",
-      "daysSince": 285
+      "daysSince": 286
     }
   ]
 }
