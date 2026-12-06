@@ -142,7 +142,11 @@ for (const [fig, id] of [['77 percent', 'denver-sib-housing'], ['40 percent fewe
 
 // 5. CRA and ROAD pages carry a Colorado read-through.
 assert.ok(cra.includes('What this means for a Colorado deal') && /data-co-median/.test(cra), 'CRA Colorado box bound to data');
-assert.ok(road.includes('What It Means in Colorado') && road.includes('doh.colorado.gov/home-program'), 'ROAD Colorado section');
+// The Colorado read-through is the section that carries the state's own programs and their sources: some h2 section
+// names Colorado's HOME and CDBG administrators and links DOH's HOME program (content, not the heading's wording).
+const roadSections = road.split(/<h2\b/i).slice(1);
+assert.ok(roadSections.some((sec) => sec.includes('doh.colorado.gov/home-program') && /\bDOH\b/.test(sec) && /\bHOME\b/.test(sec) &&
+  /\bCDBG\b/.test(sec) && /Colorado/.test(sec)), 'ROAD Colorado section');
 
 // 6. Codex round 4: DOH fallback loan, ELI band wording, CCRD hearing step, CRA broader area.
 assert.ok(/must-pay loan at 2\.5% over 40 years/.test(guide), 'DOH fallback loan for non-Prop 123 projects');

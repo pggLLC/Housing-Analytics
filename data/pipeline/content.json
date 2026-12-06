@@ -379,7 +379,7 @@
     "body": "This methodology is educational. It is written for housing authorities, jurisdictions, funders, advocates and the public, and corrections are welcome. Data vintages and source documentation for every dataset referenced here are listed on the Data Health page. If a number on this site looks wrong, the fastest path to a correction is to check the relevant dataset's vintage there and email info@cohoanalytics.com with what you find.",
     "links": [
       {"label": "Data Health & vintages", "href": "data-status.html"},
-      {"label": "LIHTC Basics guide", "href": "lihtc-guide-for-stakeholders.html"},
+      {"label": "LIHTC basics guide", "href": "lihtc-guide-for-stakeholders.html"},
       {"label": "Opportunity Finder (rank Colorado jurisdictions)", "href": "lihtc-opportunity-finder.html"},
       {"label": "Methodology documentation", "href": "docs/methodology/LIHTC-LOCATOR-METHODOLOGY.md"}
     ]

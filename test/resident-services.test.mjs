@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Services in Affordable Housing (resident-services.html).
+ * Services in affordable housing (resident-services.html).
  *
  * The page's promise: every figure and rule it states is quoted from a named
  * source and dated. These checks recompute that from the committed files:

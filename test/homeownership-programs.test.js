@@ -119,7 +119,9 @@ console.log('='.repeat(38));
   const dom = await renderPage();
   const doc = dom.window.document;
   const text = doc.body.textContent.replace(/\s+/g, ' ');
-  assert.strictEqual(doc.querySelector('h1').textContent.trim(), 'Help for Homebuyers', 'page heading is present');
+  // The heading agrees with the classic menu's name for the page (AGENTS.md: agreement, not wording).
+  const navName = (fs.readFileSync(path.join(__dirname, '..', 'js/navigation.js'), 'utf8').match(/label: "([^"]+)",\s*href: "help-for-homebuyers\.html"/) || [])[1];
+  assert.ok(navName && doc.querySelector('h1').textContent.trim() === navName, 'page heading is present and matches the menu (' + navName + ')');
   assert(doc.querySelector('[data-homeownership-programs]'), 'page has program mount');
   assert(!text.includes('Owner copy review requested'), 'internal owner-review flag must not ship in public page copy');
   assert(text.includes('DPA means down-payment assistance'), 'page defines DPA');
@@ -156,7 +158,7 @@ console.log('='.repeat(38));
 
   const insightsHtml = fs.readFileSync(path.join(root, 'insights.html'), 'utf8');
   assert(insightsHtml.includes('help-for-homebuyers.html'), 'insights links the homebuyer page');
-  assert(insightsHtml.includes('Help for Homebuyers'), 'insights card uses the page title');
+  assert(insightsHtml.includes('>' + navName + '</a>'), 'insights card uses the menu name');
 
   console.log('All Homeownership Programs tests passed.');
 })().catch((err) => {

@@ -23,9 +23,9 @@
  *   Data Health, Data Quality, Data Review, Census Explorer
  *
  * INSIGHTS, in three groups (2026-09-28):
- *   Current: Housing News, Policy & Legislation, Colorado Elections
+ *   Current: Housing News, Policy & legislation, Colorado Elections
  *   Research: Research & Analysis, Tax Credit Equity Markets, the papers
- *   Guides: If You Need Housing Now, Help for Homebuyers
+ *   Guides: If you need housing now, Help for homebuyers
  *   It was 11 ungrouped items that overflowed a 1280x720 screen. About and
  *   Sitemap are in the footer. Each label matches the <h1> of the page it
  *   opens (test/insights-nav-labels.test.mjs).
@@ -113,20 +113,20 @@
         { label: "— Current —", isHeader: true },
         { label: "Housing News",           href: "policy-briefs.html",             desc: "Headlines; check the linked source" },
         { label: "Sunday Digest",          href: "sunday-digest.html",             desc: "The week in Colorado housing, every Sunday", isNew: true },
-        { label: "Policy & Legislation",   href: "housing-legislation-2026.html",  desc: "Laws and rules we track" },
+        { label: "Policy & legislation",   href: "housing-legislation-2026.html",  desc: "Laws and rules we track" },
         { label: "Colorado Elections",     href: "colorado-elections.html",        desc: "2026 ballot and officials" },
         { label: "— Research —", isHeader: true },
         { label: "Research & Analysis",    href: "insights.html",                  desc: "Dated analysis and briefs" },
         { label: "Local Housing Incentives", href: "local-incentives.html",       desc: "What each town and county offers" },
-        { label: "Services in Affordable Housing", href: "resident-services.html", desc: "How services help residents stay housed" },
+        { label: "Services in affordable housing", href: "resident-services.html", desc: "How services help residents stay housed" },
         { label: "Tax Credit Equity Markets", href: "article-pricing.html",        desc: "Equity pricing benchmarks" },
         { label: "— How the numbers are made —", isHeader: true },
         { label: "White Paper for Planners", href: "apa-white-paper.html",        desc: "To explain a finding in plain language" },
         { label: "Working Paper",         href: "working-paper.html",             desc: "Why the system works the way it does" },
         { label: "Methods",               href: "methods.html",                   desc: "Every formula, to check a number" },
         { label: "— Guides —", isHeader: true },
-        { label: "If You Need Housing Now", href: "housing-help.html",              desc: "Rent help, eviction help, vouchers. English y español", isNew: true },
-        { label: "Help for Homebuyers",     href: "help-for-homebuyers.html",       desc: "Down-payment help, credits" },
+        { label: "If you need housing now", href: "housing-help.html",              desc: "Rent help, eviction help, vouchers. English y español", isNew: true },
+        { label: "Help for homebuyers",     href: "help-for-homebuyers.html",       desc: "Down-payment help, credits" },
         { label: "Who Does What in a Colorado Affordable Deal", href: "affordable-deal-team.html", desc: "Bankers, syndicators, lawyers, community work, CRA" },
         { label: "Green Building in a Colorado Deal", href: "green-building-guide.html", desc: "CHFA rules, utility allowances, programs" },
       ]
@@ -601,7 +601,7 @@
           <a href="${normalizeHref('policy-hub.html#/news')}">Housing News</a>
           <a href="${normalizeHref('policy-hub.html#/research')}">Research &amp; Analysis</a>
           <a href="${normalizeHref('methods.html')}">Methods</a>
-          <a href="${normalizeHref('housing-help.html')}">If You Need Housing Now</a>
+          <a href="${normalizeHref('housing-help.html')}">If you need housing now</a>
         </div>
         <!-- On phones, js/dark-mode-toggle.js and js/components/watchlist.js
              move their corner buttons into this row so they never sit over

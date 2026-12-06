@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The Policy & Legislation page (housing-legislation-2026.html) has drifted from
+// The Policy & legislation page (housing-legislation-2026.html) has drifted from
 // its own data more than once: typed "Updated" and "reviewed on" dates months
 // behind the record they describe, "not yet loaded" notes about ballot measures
 // and candidates long after both were loaded, and an HB26-1313 effective date
