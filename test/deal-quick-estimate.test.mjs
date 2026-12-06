@@ -210,10 +210,12 @@ try {
     'the opened link fills the panel\'s fields');
   await back.ctx.close();
 
-  // For-sale deals: the panel is for tax credit rentals, so it steps aside.
-  await tab.check('#dc-mode-ownership');
-  await tab.waitForTimeout(500);
-  ok(await tab.$eval('#dcQuick', (s) => !!s.closest('[hidden]') || s.hidden || getComputedStyle(s).display === 'none'), 'in for-sale mode the panel is hidden');
+  // For-sale deals: the panel is for tax credit rentals, so it steps aside. Homes for sale have their own page
+  // (for-sale-calculator.html, rent or own, 4 Dec 2026), which opens the same calculator in ownership mode.
+  await tab.goto(`${ORIGIN}/for-sale-calculator.html`, { waitUntil: 'load', timeout: 90000 });
+  await tab.waitForFunction(() => document.getElementById('dc-mode-ownership') && document.getElementById('dc-mode-ownership').checked && document.getElementById('dcQuick'), null, { timeout: 60000 });
+  await tab.waitForTimeout(800);
+  ok(await tab.$eval('#dcQuick', (s) => !!s.closest('[hidden]') || s.hidden || getComputedStyle(s).display === 'none'), 'on the for-sale page the panel is hidden');
   await ctx.close();
 
   // A Market Analysis rent schedule sets the homes: the panel shows the schedule's counts, read only.

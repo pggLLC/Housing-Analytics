@@ -700,7 +700,8 @@
     if (!snap || typeof snap !== 'object' || !snap.inputs || typeof snap.inputs !== 'object' || typeof snap.url !== 'string') return null;
     var u;
     try { u = new URL(snap.url, window.location.href); } catch (_) { return null; }
-    if (!/(^|\/)deal-calculator(\.html)?$/.test(u.pathname)) return null;
+    // Saved on either calculator page: the rental one or the for-sale one (rent or own, 4 Dec 2026).
+    if (!/(^|\/)(deal|for-sale)-calculator(\.html)?$/.test(u.pathname)) return null;
     var hash = u.hash.replace(/^#/, '');
     var query = hash.indexOf(SHARE_HASH_PREFIX) === 0 ? hash.slice(SHARE_HASH_PREFIX.length) : u.search.replace(/^\?/, '');
     return query ? query : null;
