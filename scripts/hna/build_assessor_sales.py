@@ -52,6 +52,8 @@ import urllib.request
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 OUT = os.path.join(ROOT, 'data', 'hna', 'assessor-sales.json')
 PLACES = os.path.join(ROOT, 'data', 'co-place-boundaries.geojson')
+TRACTS = os.path.join(ROOT, 'data', 'market', 'tract_boundaries_co.geojson')
+TRACT_OUT = os.path.join(ROOT, 'data', 'hna', 'assessor-sales-tracts.json')
 HOME_COUNTY = os.path.join(ROOT, 'data', 'hna', 'derived', 'place_county_lookup.json')
 CROSS_COUNTY = os.path.join(ROOT, 'data', 'hna', 'cross-county-places.json')
 
@@ -75,6 +77,9 @@ STATE_LAYER = 'https://gis.colorado.gov/Public/rest/services/Address_and_Parcel/
 STATE_PAGE = 'https://gis.colorado.gov/public/rest/services/Address_and_Parcel'
 MIN_PRICE = 25000
 MIN_N = 20
+# Price steps for each tract's sales (the buyer market area counts the sales at or under a price a household can pay):
+# every $25,000 to $1,000,000, then wider steps. A tract's steps are written only with MIN_N or more sales, like a median.
+PRICE_EDGES = list(range(50000, 1000001, 25000)) + [1250000, 1500000, 2000000, 3000000]
 WINDOW_MONTHS = 24
 UA = {'User-Agent': 'COHO Analytics assessor-sales build (cohoanalytics.com)'}
 
@@ -158,6 +163,37 @@ def place_of(x, y, places):
                 if _in_ring(x, y, poly[0]) and not any(_in_ring(x, y, h) for h in poly[1:]):
                     return geoid
     return None
+
+
+def load_tracts():
+    out = []
+    for f in load_json(TRACTS)['features']:
+        g = f['geometry']
+        polys = g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]
+        xs = [p[0] for poly in polys for p in poly[0]]
+        ys = [p[1] for poly in polys for p in poly[0]]
+        out.append((f['properties']['GEOID'], polys, (min(xs), min(ys), max(xs), max(ys))))
+    return out
+
+
+def tract_of(x, y, tracts):
+    for geoid, polys, (a, b, c, d) in tracts:
+        if a <= x <= c and b <= y <= d:
+            for poly in polys:
+                if _in_ring(x, y, poly[0]) and not any(_in_ring(x, y, h) for h in poly[1:]):
+                    return geoid
+    return None
+
+
+def price_steps(prices):
+    """Sales at or under each PRICE_EDGES price, then the total (the last step has no upper limit)."""
+    ps = sorted(prices)
+    out, i = [], 0
+    for e in PRICE_EDGES:
+        while i < len(ps) and ps[i] <= e:
+            i += 1
+        out.append(i)
+    return out + [len(ps)]
 
 
 def ring_centre(geom):
@@ -429,7 +465,7 @@ def summarise(sales, deed_flag):
     return out
 
 
-def build_county(slug, places, names, home, shares):
+def build_county(slug, places, names, home, shares, tracts):
     c = COUNTIES[slug]
     today = dt.date.today().isoformat()
 
@@ -469,9 +505,11 @@ def build_county(slug, places, names, home, shares):
         why = ('%s County\'s records hold %d sales from %s to %s and %d from %s to %s, so they are not complete for the '
                'whole window.' % (c['name'], halves[0], mon(start), mon(mid), halves[1], mon(mid), mon(latest)))
         print('%s: not built. %s' % (c['name'], why), file=sys.stderr)
-        return None, why
+        return None, why, None
     by_place = {}
+    by_tract = {}
     unplaced = 0
+    outside_tracts = 0
     for s in rows:
         # A sale with no location counts in the county's totals only: it may lie inside a town, so it joins
         # neither a town nor the unincorporated group (Codex, PR #3150).
@@ -480,6 +518,13 @@ def build_county(slug, places, names, home, shares):
             continue
         g = place_of(s['x'], s['y'], places)
         by_place.setdefault(g or 'unincorporated', []).append(s)
+        # The tract, for the buyer market area. A centre that falls in no tract of this county (a boundary or a
+        # simplified tract edge) counts in the county's totals only.
+        t = tract_of(s['x'], s['y'], tracts)
+        if t and t[:5] == c['fips']:
+            by_tract.setdefault(t, []).append(s)
+        else:
+            outside_tracts += 1
     county = dict(name=c['name'] + ' County', source=c['source'], source_url=c['url'], note=c['note'],
                   window=dict(start=start, end=latest), sales=len(rows), sales_each_year=halves, bulk_sales_dropped=dropped_bulk, future_dated_dropped=future,
                   sales_without_location=unplaced, summary=summarise(rows, c['deed_flag']),
@@ -499,9 +544,19 @@ def build_county(slug, places, names, home, shares):
         if g in shares:
             places_out[g]['county_part'] = dict(fips=c['fips'], share_of_people=round(shares[g].get(c['fips'], 0), 3))
     county['sales_in_other_county_towns'] = other
+    tract_counts = dict(sales=len(rows), in_tracts=sum(len(v) for v in by_tract.values()), without_location=unplaced,
+                        outside_tracts=outside_tracts)
+    tracts_out = {}
+    for t, ss in sorted(by_tract.items()):
+        prices = [x['price'] for x in ss]
+        row = dict(county_fips=c['fips'], all=stats(prices))
+        if len(prices) >= MIN_N:
+            row['at_or_under'] = price_steps(prices)
+        tracts_out[t] = row
+    tracts_out = dict(counts=tract_counts, tracts=tracts_out)
     print('%s: %d sales %s..%s, %d bulk dropped, %d without location, %d places' % (
         c['name'], len(rows), start, latest, dropped_bulk, unplaced, len(places_out)), file=sys.stderr)
-    return county, places_out
+    return county, places_out, tracts_out
 
 
 def main():
@@ -512,6 +567,16 @@ def main():
     places = load_places()
     home, shares = town_counties()
     names = {g: n for g, n, _, _ in places}
+    tracts = load_tracts()
+    old_tracts = {}
+    if os.path.exists(TRACT_OUT):
+        with open(TRACT_OUT) as f:
+            old_tracts = json.load(f).get('tracts') or {}
+    out_tracts = dict(old_tracts)
+    tract_counts = {}
+    if os.path.exists(TRACT_OUT):
+        with open(TRACT_OUT) as f:
+            tract_counts = (json.load(f).get('meta') or {}).get('county_counts') or {}
     old = {}
     if os.path.exists(OUT):
         with open(OUT) as f:
@@ -524,9 +589,11 @@ def main():
     not_yet.update(NOT_YET)
     for slug in slugs:
         fips = COUNTIES[slug]['fips']
-        county, ps = build_county(slug, places, names, home, shares)
+        county, ps, ts = build_county(slug, places, names, home, shares, tracts)
         for g in [g for g, p in out_places.items() if p.get('county_fips') == fips]:
             del out_places[g]
+        for t in [t for t in out_tracts if t[:5] == fips]:
+            del out_tracts[t]
         if county is None:
             counties.pop(fips, None)
             not_yet[COUNTIES[slug]['name']] = ps
@@ -534,12 +601,18 @@ def main():
         counties[fips] = county
         not_yet.pop(COUNTIES[slug]['name'], None)
         out_places.update(ps)
+        out_tracts.update(ts['tracts'])
+        tract_counts[fips] = ts['counts']
     # Drop a county no longer in the builder (Boulder, 2 Dec 2026).
     known = {c['fips'] for c in COUNTIES.values()}
     for fips in [f for f in counties if f not in known]:
         del counties[fips]
         for g in [g for g, p in out_places.items() if p.get('county_fips') == fips]:
             del out_places[g]
+        for t in [t for t in out_tracts if t[:5] == fips]:
+            del out_tracts[t]
+    out_tracts = {t: r for t, r in out_tracts.items() if t[:5] in counties}
+    tract_counts = {f: n for f, n in tract_counts.items() if f in counties}
     doc = dict(
         meta=dict(
             built=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
@@ -558,6 +631,30 @@ def main():
         json.dump(doc, f, indent=1)
         f.write('\n')
     print('wrote', os.path.relpath(OUT, ROOT), len(counties), 'counties', len(out_places), 'places', file=sys.stderr)
+    # The same sales by Census tract, for the buyer market area: kept apart from assessor-sales.json so the
+    # town and county pages that read it do not load every tract.
+    tdoc = dict(
+        meta=dict(
+            built=doc['meta']['built'],
+            what='The recorded home sales in data/hna/assessor-sales.json, counted by Census tract (the parcel centre '
+                 'inside the tract boundary in data/market/tract_boundaries_co.geojson). Counts, medians and counts at '
+                 'or under set prices only.',
+            builder='scripts/hna/build_assessor_sales.py',
+            same_as='data/hna/assessor-sales.json',
+            min_sales_for_median=MIN_N,
+            price_edges=PRICE_EDGES,
+            at_or_under='Sales at or under each price_edges price, then all sales. Written only for a tract with %d or '
+                        'more sales.' % MIN_N,
+            windows={f: c['window'] for f, c in sorted(counties.items())},
+            # Each county's sales: in a tract, with no location, or with a centre in no tract of the county. The three
+            # add up to the county's sales in assessor-sales.json (test/assessor-sales-tracts.test.js).
+            county_counts=dict(sorted(tract_counts.items())),
+            not_yet=doc['meta']['not_yet']),
+        tracts=dict(sorted(out_tracts.items())))
+    with open(TRACT_OUT, 'w') as f:
+        json.dump(tdoc, f, separators=(',', ':'))
+        f.write('\n')
+    print('wrote', os.path.relpath(TRACT_OUT, ROOT), len(out_tracts), 'tracts', file=sys.stderr)
 
 
 if __name__ == '__main__':
