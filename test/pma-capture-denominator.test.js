@@ -107,6 +107,18 @@ test('a cleared 60% field with units elsewhere stays 0; all-blank defaults to 60
   assert.strictEqual(workforceOnly.penetrationRate, 80, 'a 90%-only project adds no tax-credit units to the check');
 });
 
+test('a 70% AMI band (income averaging) is read, checked and counted as a tax-credit tier', () => {
+  const fs = require('fs'), path = require('path');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'market-analysis.html'), 'utf8');
+  assert(/id="pmaAmi70"/.test(html), 'the page has no 70% AMI box');
+  assert(/ami70:\s+parseInt\(el\('pmaAmi70'\)/.test(src), 'the simulator does not read the 70% box into the mix');
+  const lists = src.match(/\[(?:'pmaProposedUnits',)?'pmaAmi30'[^\]]*\]/g) || [];
+  assert(lists.length >= 2 && lists.every((l) => l.includes("'pmaAmi70'")), 'a unit-mix list leaves out the 70% box: ' + lists.join(' | '));
+  const r = simulateCapture(1000, 20, { ami60: 10, ami70: 10 }, 0, 1000);
+  assert.strictEqual(r.proposedUnits, 20, 'the 70% units are not in the project');
+  assert.strictEqual(r.penetrationRate, 2, '70% AMI units should count as tax-credit units in the 85% check');
+});
+
 test('a zero 20-80% pool withholds the 85% check instead of borrowing a workforce pool', () => {
   const s = simulateCapture(40, 10, { ami60: 0, ami90: 10 }, 0, 0);
   assert.strictEqual(s.captureRate, 25, 'the workforce capture rate still shows');
