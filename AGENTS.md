@@ -217,8 +217,10 @@ planning, development or local government and knows the field, but has never
 used this site (owner decision, 2026-10-15; the site's audience is practitioners,
 not every resident):
 
-1. Open each changed page at phone width (390px) and attach one phone screenshot to the PR
-   (or, where your tools cannot upload images, to the conversation that hands the PR over).
+1. Open each changed page at phone width (390px) and at desktop width (1280px), and attach both
+   screenshots to the PR (or, where your tools cannot upload images, to the conversation that hands
+   the PR over). The same two widths go with every live check. A phone shot alone does not count
+   (owner decision, 2026-12-06).
 2. In the PR body, answer in one line each: what a housing practitioner new to COHO
    understands in ten seconds, and what they would tap next.
 3. If the change adds anything above a page's first useful answer, or puts an
