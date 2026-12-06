@@ -619,24 +619,37 @@
     var a = ev.target.closest('a[data-route-path]');
     if (a) remember({ label: a.textContent, href: a.getAttribute('href') });
   });
-  // Light or dark: follows the device until the reader picks one; the pick is kept (same key as the live site).
   (function () {
-    var btn = document.querySelector('.theme-toggle'), html = document.documentElement;
-    if (!btn) return;
-    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-    function isDark() { return html.classList.contains('dark-mode') || (!html.classList.contains('light-mode') && !!(mq && mq.matches)); }
-    function label() { var d = isDark(); btn.textContent = d ? 'Light mode' : 'Dark mode'; btn.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); btn.setAttribute('aria-pressed', String(d)); }
-    btn.addEventListener('click', function () {
-      var next = isDark() ? 'light' : 'dark';
-      html.classList.remove('dark-mode', 'light-mode'); html.classList.add(next + '-mode');
-      try { localStorage.setItem('coho-analytics-scheme', next); } catch (e) {}
+    var html = document.documentElement;
+    // Light or dark: follows the device until the reader picks one; the pick is kept (the site's own key).
+    // paul, 5 Dec 2026: the switch had moved to the footer and could not be found, so it is back in the header as a
+    // small sun/moon button next to Menu; the footer keeps a worded copy. Both buttons drive the same choice.
+    var btn = document.querySelector('.theme-toggle');
+    if (btn) {
+      var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      var isDark = function () { return html.classList.contains('dark-mode') || (!html.classList.contains('light-mode') && !!(mq && mq.matches)); };
+      var SUN = '<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+      var MOON = '<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
+      var foot = document.querySelector('.site-footer'), footBtn = null;
+      if (foot && foot.contains(btn)) { footBtn = btn; btn = null; }
+      else if (foot && !foot.querySelector('.theme-toggle')) { footBtn = document.createElement('button'); footBtn.type = 'button'; footBtn.className = 'theme-toggle in-footer'; var holder = document.createElement('p'); holder.className = 'footer-theme'; holder.appendChild(footBtn); foot.appendChild(holder); }
+      if (btn) btn.classList.add('in-header');
+      var label = function () {
+        var d = isDark(), word = d ? 'Light mode' : 'Dark mode', aria = d ? 'Switch to light mode' : 'Switch to dark mode';
+        if (btn) { btn.innerHTML = d ? SUN : MOON; btn.setAttribute('aria-label', aria); btn.setAttribute('title', word); btn.setAttribute('aria-pressed', String(d)); }
+        if (footBtn) { footBtn.textContent = word; footBtn.setAttribute('aria-label', aria); footBtn.setAttribute('aria-pressed', String(d)); }
+      };
+      var flip = function () {
+        var next = isDark() ? 'light' : 'dark';
+        html.classList.remove('dark-mode', 'light-mode'); html.classList.add(next + '-mode');
+        try { localStorage.setItem('coho-analytics-scheme', next); } catch (e) {}
+        label();
+      };
+      if (btn) btn.addEventListener('click', flip);
+      if (footBtn) footBtn.addEventListener('click', flip);
+      if (mq && mq.addEventListener) mq.addEventListener('change', label);
       label();
-    });
-    if (mq && mq.addEventListener) mq.addEventListener('change', label);
-    label();
-    // Light or dark sits in the footer, out of the header row (design review, 4 Dec 2026, benchmarked on Census and GOV.UK).
-    var foot = document.querySelector('.site-footer');
-    if (foot && !foot.contains(btn)) { var holder = document.createElement('p'); holder.className = 'footer-theme'; holder.appendChild(btn); foot.appendChild(holder); btn.classList.add('in-footer'); }
+    }
   })();
   document.querySelector('.menu-toggle').addEventListener('click', function () {
     var nav = document.getElementById('site-nav');

@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "085fafe2b27cfc1b546635aa277ff2775b0237ab",
+  "commit": "8f282058d49477f0b7538c2cab09a6a7f89a5901",
   "dirty": false
  },
  "files": {
@@ -101,7 +101,7 @@
   "hub/need-scorecard.js": "a8c89af9acc59264b61eb5ccb5d8f553bc49ac1dfbff5d15a4fa95914ddf16a0",
   "hub/opportunities.css": "f4d29f9760b0139c6dbf5d6e0de5e2f0e525a7553ed8c4a03eb6c12f3745cac0",
   "hub/opportunities.js": "e2f602e5c664db1d88abe29ec3d90a31ebcca6c4865a3b4fed3ba8247791db8c",
-  "hub/page-chrome.js": "804afe6d614c440eaac3fcf72a807cade282b5813b11b087f9f9d89cee444dd0",
+  "hub/page-chrome.js": "016bdbb4502ef683fd0ce327ae372d28d01eb060f186249588f61f938be6ffc5",
   "hub/palette.css": "3e659033c387ae162813820e0d3f026c52bf51181464185ac94b6a6c1560a308",
   "hub/pick-site.js": "3dc4df31ec539ae4c8da5ee5e01cfbc2ca1b06cdea8032228a52e412b7b09189",
   "hub/pipeline.js": "8abda1cdc90fa7a69fe7992c99eec2521c6a1ac1d18613d32aa931b56145a523",
@@ -122,13 +122,13 @@
   "hub/route-catalog.json": "1923d1f32b1bf4247b2dcacafaecf6ec4a2f77bf4273450c05a47b3872f1d552",
   "hub/sale-deal.js": "0295382a26c6054e48116fe01bec7cbfdba9252ee76f37bc4315baacb2d3ae82",
   "hub/shell.css": "acf771dd030aa8c9b73b34ca56fa3bdc97bf58c08df9f77b42f901a07fe5f672",
-  "hub/shell.js": "18ff111f0bf76f51df1498aa6eae95c5a51a44c7fe13089a16922d18ea187568",
+  "hub/shell.js": "5ed4295431820ee7f85084f8c7d49b6a38bf24d4a6f01133d867258d0a1ee331",
   "hub/slider.js": "8af257af0c99e0dd98be109775e5e0c8abc6c61b77e2ad2eae90351001d3c76e",
   "hub/small-pages.css": "01c03c267e836964d60cf723e0fb1ba0c1e6bc13a3ef7b1b3cb10bd179d5c9d8",
   "hub/start-numbers.js": "25ff4c93d940453dfbff5fbef207db487718d8dcb37c11cab1a447abeb9b67a3",
   "hub/step-bar.js": "91d30a1584fdcde0329f1c787de7b50f4717b93431570e7d626f43e6355c5ac8",
   "hub/strength.js": "a3785e656a3cdbcdc0ec83ab77252a76657be6f1e686e7002f852d921590e6a9",
-  "hub/templates.css": "d50a80645b22e76ec74f43f87b3c1cb65a38d6a803bc7f03d0e8775bf2ccbb1f",
+  "hub/templates.css": "161be196d9fdc7d1c8a4af99263ba9ffbcc5ee1e30a8a22038f9c783d7076073",
   "hub/templates.js": "97c63233a927f92bab4b9af3ed978caf4f3a8dec2580c33d0ffba0badcd1619e",
   "hub/terms.js": "382446088e246d4aec607fd9e8e4978c6e888f81811cab9b12a0d964ee04e74c",
   "hub/text-fit.css": "2f9a594ab90789848a6c65c024c9490b05d731b17cf57a31bc57a2a02a67455a",
