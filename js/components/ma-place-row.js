@@ -108,8 +108,8 @@
     range.selectNodeContents(line);
     var rects = range.getClientRects(), last = rects.length ? rects[rects.length - 1] : line.getBoundingClientRect();
     var where = line.closest('.sp-where') || line, edge = where.getBoundingClientRect().right;
-    // The bar's own right-hand link ("All 5 steps") on the same line keeps its place.
-    Array.prototype.forEach.call(where.querySelectorAll('a'), function (a) {
+    // The bar's own right-hand control ("All 5 steps", a button) on the same line keeps its place.
+    Array.prototype.forEach.call(where.querySelectorAll('a, button'), function (a) {
       if (line.contains(a)) return;
       var r = a.getBoundingClientRect();
       if (r.width && r.bottom > last.top && r.top < last.bottom) edge = Math.min(edge, r.left - 16);
@@ -173,6 +173,15 @@
   document.addEventListener('workflow:project-loaded', redraw);
   // A town in the address is named once the place list has loaded; the county changing changes the place too.
   ['jurisdiction-url-context:resolved', 'sitestate:county-changed', 'jurisdiction-changed'].forEach(function (n) { document.addEventListener(n, redraw); });
+
+  // The page head's "How to use this page" opens the page's own help (js/help-modal.js), whose "?" button on the title
+  // is hidden there (css/pages/market-analysis-hub.css).
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-ma-help]') : null;
+    if (!t) return;
+    var help = document.getElementById('helpTriggerBtn');
+    if (help) help.click();
+  });
 
   draw();
 }());
