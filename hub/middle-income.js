@@ -156,7 +156,7 @@
       ]
     }) +
       T.onThisPage([{ id: 'mi-who', title: 'Who each serves' }, { id: 'mi-credit', title: 'MIHTC' }, { id: 'mi-p123', title: 'Prop 123' }, { id: 'mi-local', title: 'Deed restrictions' }, { id: 'mi-stack', title: 'Together' }, { id: 'mi-calc', title: 'In the calculator' }], true) +
-      sec('mi-who', 'Who each program serves', '<p>The chart at the top of the page shows each program\u2019s income band. The rules behind it:</p>' + bandNotes()) +
+      sec('mi-who', 'Who each program serves', '<p>The chart at the top of the page shows each program\u2019s income band.</p><details class="kit-fold"><summary>The rule behind each band</summary>' + bandNotes() + '</details>') +
       mihtcSection(awards, s.data.chfa && s.data.chfa.fetchedAt) + p123Section(pets) + localSection() + stackSection() + calcSection() +
       T.next('Next', [{ href: '#/deal-calculator', label: 'Test a LIHTC deal →' }, { href: '#/tax-credit-history', label: 'How tax credit deals have changed', secondary: true }]);
   }

@@ -1050,7 +1050,10 @@
       help('county', 'Where the homes will be. The county sets the income limits and the highest rent each home can charge.',
         '<a href="' + esc(data.chfa.meta && data.chfa.meta.source_url || '') + '">' + esc(data.chfa.meta && data.chfa.meta.source || 'CHFA 2026 limits') + '</a>, effective ' + esc(data.chfa.meta && data.chfa.meta.effective_date || '') + '.') + '</div>' +
       (global.LabDealTown ? global.LabDealTown.field({ esc: esc, county: q.county, countyName: countyName(q.county), place: q.place, help: help, render: function () { Shell.render(); } }) : '') +
-      '<div class="field-wrap"><label class="field">Total development cost ($)<input name="quick:tdc" type="number" min="0" step="100000" inputmode="numeric" value="' + esc(String(q.tdc)) + '"></label>' +
+      '<div class="field-wrap"><label class="field">Total development cost ($)<input name="quick:tdc" type="number" min="0" step="100000" inputmode="numeric" value="' + esc(String(q.tdc)) + '">' +
+        // A starting value says it is one, with its reason (tool page pattern rule 4, Release 3, 6 Dec 2026).
+        (q.tdc === START.tdc ? '<span class="hint">Starting value, not yours: replace it with your budget.</span>' : '') + '</label>' +
+        (q.tdc === START.tdc ? '<details class="quick-help" data-quick-fold="tdc-why"' + (folds['tdc-why'] ? ' open' : '') + '><summary>Why $20,000,000?</summary><p>It is the full Deal Calculator’s own starting figure, about $333,000 a home for the 60 starting homes, so the two calculators open on the same deal. It is a round example, not a published Colorado cost. Compare with a similar project in Deal summaries.</p></details>' : '') +
         help('tdc', 'Everything it takes to build the homes and open the doors: land, construction, design and permits, financing, the developer fee and reserves. Compare with a similar project in Deal summaries. CHFA caps the developer fee inside this total; the cap is quoted below.',
           (rule('developer_fee_limit') ? rule('developer_fee_limit').html : '')) + '</div>' +
       '<fieldset class="field quick-credit"><legend>Credit</legend><label class="radio"><input type="radio" name="quick:credit" value="9"' + (q.credit === '9' ? ' checked' : '') + '> 9% competitive</label>' +
@@ -1061,7 +1064,8 @@
           [rule('credit_cap_federal_9pct'), rule('bond_aggregate_basis_test')].filter(Boolean).map(function (x) { return x.html; }).join('; ')) + '</fieldset></div>' +
       '<fieldset class="quick-tiers"><legend>Homes by income limit (% of area median income)</legend><div class="tier-grid">' + TIERS.map(function (t) {
         return '<label class="field">' + t + '%<input name="quick:tier:' + t + '" type="number" min="0" step="1" inputmode="numeric" value="' + esc(String(q.tiers[t] || 0)) + '"></label>';
-      }).join('') + '</div><p class="note">' + units + ' homes in all.</p>' +
+      }).join('') + '</div><p class="note">' + units + ' homes in all.' + (TIERS.every(function (t) { return (q.tiers[t] || 0) === START.tiers[t]; }) ? ' Starting mix, not yours: 15 homes at each of 30, 40, 50 and 60%.' : '') + '</p>' +
+      (TIERS.every(function (t) { return (q.tiers[t] || 0) === START.tiers[t]; }) ? '<details class="quick-help" data-quick-fold="tiers-why"' + (folds['tiers-why'] ? ' open' : '') + '><summary>Why this mix?</summary><p>An even example that meets the federal test every tax credit rental must pass: here every home is at 60% of area median income or less, more than the 40% the usual election requires. The 60 homes match the full Deal Calculator’s starting count. Replace the mix with your plan.</p><p class="quick-help-src">Source: <a href="' + IRC + '">26 U.S.C. 42(g)(1)</a>.</p></details>' : '') +
       help('tiers', 'How many homes rent at each income limit, as a percent of the area’s median income. A home at 60% can only go to a household earning 60% or less, and its rent, with utilities, is capped at 30% of that income. Under the usual election at least 40% of the homes must be at 60% or less.',
         '<a href="' + IRC + '">26 U.S.C. 42(g)(1) and 42(g)(2)(A)</a>.') + '</fieldset>' +
       (q.county ? basicFields(units) + foldedExtras(units) + termsField() : '') + '</form>' +

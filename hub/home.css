@@ -243,7 +243,7 @@
 .hh-facts.hh-five .hh-n { font-family: inherit; font-size: inherit; color: inherit; font-weight: 700; line-height: inherit; }
 .hh-five .hh-tag { display: inline-block; }
 .hf-whyd { margin-top: .45rem; padding-top: .35rem; border-top: 1px solid var(--line); font-size: 13px; }
-.hf-whyd > summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; color: var(--ink-soft); font-weight: 600; }
+.hf-whyd > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--ink-soft); font-weight: 600; }
 .hf-whyd > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .hf-why { display: block; font-size: 13px; color: var(--ink-soft); margin-top: .2rem; }
 .hh-five .hh-s { display: block; margin-top: .3rem; font-size: 12px; }
@@ -348,18 +348,13 @@
 .hh-paths .hl-k { display: inline-block; font-size: 11px; font-weight: 700; color: var(--slate-text); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 .3rem; margin-right: .2rem; }
 .hh-paths .hl-s { display: block; font-size: 12px; color: var(--slate-text); }
 .home-hero > .hh-paths .hh-path-live { grid-column: 2; }
-/* 3. A shorter phone Home: the figures, the three reasons and the two rent cards each sit in one row that swipes
-   sideways, with the next card peeking so the row reads as more. Nothing is hidden; on wider screens nothing changes. */
+/* 3. Phone Home: the figures, the reasons, the rent cards and what's coming up stack and scroll down with the page
+   (paul 6 Dec 2026: "scroll right isn't clear and the information could be missed"). They were sideways swipe rows. */
 @media (max-width: 767px) {
-  .hh-find .home-chips { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: .4rem; }
-  .hh-find .home-chips li { flex: none; scroll-snap-align: start; }
-  .hh-five ol, .hw-list, .home-rent .hr-row, .home-due ol { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: .5rem; -webkit-overflow-scrolling: touch; }
-  .hh-five ol > li, .hw-list > li, .home-due ol > li { flex: 0 0 82%; scroll-snap-align: start; min-width: 0; }
-  .home-rent .hr-row > * { flex: 0 0 90%; scroll-snap-align: start; min-width: 0; margin: 0; }
+  .hh-find .home-chips { flex-wrap: wrap; }
+  .hh-five ol, .hw-list, .home-rent .hr-row, .home-due ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; overflow: visible; }
+  .hh-five ol > li, .hw-list > li, .home-due ol > li, .home-rent .hr-row > * { min-width: 0; margin: 0; }
   .hh-facts.hh-five li:last-child:nth-child(odd) { grid-column: auto; }
-  .hh-five ol:focus-visible, .hw-list:focus-visible, .home-rent .hr-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .swipe-hint { display: block; margin: .35rem 0 0; font-size: 13px; color: var(--muted); }
-  .hh-five .swipe-hint { color: var(--hero-text); }
 }
 .swipe-hint { display: none; }
 .hh-preview .metric-source, .hh-paths .metric-source { display: inline; border: 0; padding: 0; margin: 0; font-size: 12px; }

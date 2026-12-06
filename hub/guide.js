@@ -76,7 +76,22 @@
     },
     // Article pages copied word for word by scripts/build-guide-pages.js (mode 'h2'). No facts strip: a fact
     // would have to quote the page, and these pages lead with their own short answer.
-    'deal-team': { menu: 'deal', inserts: { 'dt-cra': function (html, params) { return global.LabCra ? global.LabCra.insert(html, params) : html; } }, diagram: cardsFrom({ from: 'dt-team', rows: true, title: 'Who works for whom on a deal', max: 9 }), introTitle: 'In short', next: [{ href: '#/guide/lihtc-basics', label: 'LIHTC basics \u2192' }, { href: '#/deal-calculator', label: 'Test a LIHTC deal', secondary: true }] },
+    'deal-team': { menu: 'deal',
+      // Picture kit (paul 4 Dec 2026, "more graphic"): the team drawn in the order it joins a deal, each station a
+      // restatement of the intro's own sourced line; the intro in words folds under the who-works-for-whom drawing.
+      introFold: 'Each role in words, with the rule that creates it',
+      flow: function () {
+        var T = global.LabTpl, QAP = 'https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US';
+        if (!T || !T.flow) return '';
+        return T.flow({ id: 'dt-flow', title: 'The team, in the order it joins a deal', steps: [
+          { title: 'Community development', text: 'Before applying: meetings and hearings win the town’s yes. Every application must describe its outreach.', href: '#/guide/deal-team?at=dt-community', jump: 'dt-community', src: ['CHFA 2027–28 QAP, Thresholds 13 and 15', QAP] },
+          { title: 'Lawyers', text: 'Before applying: form the ownership entity and draft the partnership with the syndicator.', href: '#/guide/deal-team?at=dt-legal', jump: 'dt-legal', src: ['CHFA 2027–28 QAP, section 3.D.2', QAP] },
+          { title: 'Investment bankers', text: 'On bond deals: sell the tax-exempt bonds behind most larger (4%) deals. They sell bonds, not tax credits.', href: '#/guide/deal-team?at=dt-bankers', jump: 'dt-bankers', src: ['26 U.S.C. 103', 'https://www.law.cornell.edu/uscode/text/26/103'] },
+          { title: 'Syndicator and banks', text: 'Turn the federal credit into cash from investors, mostly banks, then watch the property through year 15.', href: '#/guide/deal-team?at=dt-syndicators', jump: 'dt-syndicators', src: ['26 U.S.C. 42', 'https://www.law.cornell.edu/uscode/text/26/42'] },
+          { title: 'Rents stay low', text: 'For at least 40 years on 9% deals and 30 on 4% deals, under CHFA’s recorded restriction.', src: ['CHFA 2027–28 QAP, Threshold 14', QAP] }
+        ] });
+      },
+      inserts: { 'dt-cra': function (html, params) { return global.LabCra ? global.LabCra.insert(html, params) : html; } }, diagram: cardsFrom({ from: 'dt-team', rows: true, title: 'Who works for whom on a deal', max: 9 }), introTitle: 'In short', next: [{ href: '#/guide/lihtc-basics', label: 'LIHTC basics \u2192' }, { href: '#/deal-calculator', label: 'Test a LIHTC deal', secondary: true }] },
     // Part of the live Deal Calculator page: its reading sections, below the calculator there.
     'deal-reading': { menu: 'deal', diagram: cardsFrom({ from: 'what-makes-lihtc-deals-actually-hard', title: 'What makes LIHTC deals hard' }), introTitle: 'In short', next: [{ href: '#/deal-calculator', label: 'Back to the Deal Calculator \u2192' }, { href: '#/guide/lihtc-basics', label: 'LIHTC basics', secondary: true }] },
     'green-building': { answer: 'What CHFA asks of every tax credit building on energy and green design, what it costs, and what still earns points.', menu: 'deal', diagram: cardsFrom({ from: 'gb-requirements', title: 'What CHFA requires of every project' }), introTitle: 'In short', next: [{ href: '#/deal-calculator', label: 'Test a LIHTC deal \u2192' }, { href: '#/guide/lihtc-basics', label: 'LIHTC basics', secondary: true }] },
@@ -92,7 +107,31 @@
     'ahcia': { menu: 'policy', diagram: cardsFrom({ from: 'key-provisions-impacting-lihtc-productio', title: 'The key provisions for tax credit production' }), introTitle: 'In short', next: [{ href: '#/equity-pricing', label: 'What credits sell for now \u2192' }, { href: '#/guide/lihtc-basics', label: 'LIHTC basics', secondary: true }] },
     'fair-housing': { answer: 'What the 2025 to 2026 federal changes did to fair housing enforcement, and what still protects renters and buyers.', menu: 'policy', diagram: cardsFrom({ from: 'what-is-changing-and-what-is-not', title: 'What survives, and what has gone' }), introTitle: 'In short', next: [{ href: '#/places', label: 'See a place\u2019s needs \u2192' }, { href: '#/guide/housing-authority', label: 'Starting a housing authority', secondary: true }] },
     // Read from the live page at a newer commit than the pin (latest: true in the build); it has no intro before its first heading.
-    'federal-rules': { menu: 'policy', introTitle: 'In short', next: [{ href: '#/legislation', label: 'Laws COHO tracks \u2192' }, { href: '#/guide/fair-housing', label: 'Fair housing', secondary: true }] },
+    'federal-rules': { menu: 'policy', introTitle: 'In short',
+      // Picture kit (paul 4 Dec 2026): the ranked changes drawn as five aims, each station opening its part of the
+      // guide; the law-by-law table of what already changed folds behind one line. Words unchanged.
+      flow: function () {
+        var T = global.LabTpl, R = '#/guide/federal-rules?at=g-';
+        if (!T || !T.flow) return '';
+        function st(id, title, text) { return { title: title, text: text, href: R + id, jump: 'g-' + id }; }
+        return T.flow({ id: 'fr-flow', title: 'The changes, ranked, in five aims', steps: [
+          st('1-targeting-help-at-those-in-most-need', 'Aim at those in most need', 'Point federal money at the households with the least.'),
+          st('2-cutting-cost-with-rate-programs-like-w', 'Cut the cost of borrowing', 'Rate programs like Wyoming\u2019s.'),
+          st('3-overhead-and-operating-fixes-that-stre', 'Cut overhead', 'Fixes that strengthen gap financing: small federal dollars, USDA Section 538, energy programs.'),
+          st('4-other-states-programs-including-the-mo', 'Learn from other states', 'Including the move to all-electric housing.'),
+          st('5-a-national-mobile-home-park-stabilizat', 'Keep homes people own', 'Mobile home parks and shared equity for renters and owners.')
+        ] });
+      },
+      inserts: (function () {
+        function wrap(label) { return function (html) {
+          var mins = Math.max(1, Math.round(html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 220));
+          return '<details class="kit-fold"><summary>' + label + ' <span class="note">(about ' + mins + ' min)</span></summary>' + html + '</details>'; }; }
+        var o = { '0-what-already-changed': wrap('What Congress and HUD already changed, law by law'), 'what-we-could-not-confirm': wrap('What we could not confirm') };
+        ['1-targeting-help-at-those-in-most-need', '2-cutting-cost-with-rate-programs-like-w', '3-overhead-and-operating-fixes-that-stre', '3a-small-federal-dollars-that-federalize',
+          '3b-making-usda-section-538-easier-to-use', '3c-bringing-back-the-federal-energy-prog', '4-other-states-programs-including-the-mo', '5-a-national-mobile-home-park-stabilizat',
+          '5b-a-federal-shared-equity-program-for-r'].forEach(function (id) { o[id] = wrap('The detail, with sources'); });
+        return o;
+      })(), next: [{ href: '#/legislation', label: 'Laws COHO tracks \u2192' }, { href: '#/guide/fair-housing', label: 'Fair housing', secondary: true }] },
     'housing-authority': { facts: [{ value: '3', label: 'Ways to form one: city or town, county, or joint', source: 'C.R.S. 29-4 and 29-1-204.5', href: 'https://leg.colorado.gov/colorado-revised-statutes' }, { value: 'Up to 11', label: 'Commissioners on a county authority (up to 9 for a city or town)', source: 'C.R.S. 29-4-204, 29-4-504', href: 'https://leg.colorado.gov/colorado-revised-statutes' }, { value: 'Up to 1%', label: 'Sales or use tax a joint authority can levy with voter approval, or up to 5 mills', source: 'C.R.S. 29-1-204.5', href: 'https://leg.colorado.gov/colorado-revised-statutes' }], menu: 'policy', diagram: cardsFrom({ from: 'ha-routes', rows: true, title: 'Three ways to form a housing authority' }), introTitle: 'In short', next: [{ href: '#/places', label: 'Check your place\u2019s needs \u2192' }, { href: '#/guide/deal-team', label: 'Who does what in a deal', secondary: true }] },
     'white-paper': { menu: 'policy', download: true, diagram: cardsFrom({ from: 'five-questions-and-why-they-are-different', kind: 'flow', title: 'Five questions, in the order the site asks them', max: 5 }), introTitle: 'In short', next: [{ href: '#/guide/working-paper', label: 'The working paper \u2192' }, { href: '#/places', label: 'Find a place', secondary: true }] },
     'working-paper': { menu: 'policy', download: true, diagram: cardsFrom({ from: '01-what-the-data-taught-us', title: 'Three lessons from the data' }), introTitle: 'In short', next: [{ href: '#/guide/white-paper', label: 'The white paper \u2192' }, { href: '#/places', label: 'Find a place', secondary: true }] },

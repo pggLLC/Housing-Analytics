@@ -121,6 +121,7 @@ html:not(.coho-team) .mega-group[data-team-only] { display: none; }
 /* Not the top bar's current-link underline and bold (shell.css, visual-pass.css .site-nav a[aria-current="page"]). */
 .site-nav .mega-group a[aria-current="page"] { border-bottom: 0; font-weight: inherit; color: var(--ink); }
 .mega-here { font-size: 12px; font-weight: 700; color: var(--pine); }
+.mega-pick { margin-left: .4rem; font-size: 12px; font-weight: 600; color: var(--muted); }
 .live-tag { font-size: 11px; font-weight: 600; letter-spacing: .02em; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0 .45rem; background: var(--card); }
 
 @media (max-width: 1280px) {
@@ -1154,6 +1155,7 @@ th[aria-sort="descending"] > button.th-sort::after { content: "\2193"; color: va
 .research-meta { font-size: 13px; color: var(--ink-soft); }
 
 /* Places and need: Scenario builder */
+.sc-pick .hint { display: block; margin-top: .3rem; font-size: .85rem; color: var(--muted); max-width: 34rem; }
 .sc-pick select { display: block; width: 100%; max-width: 28rem; min-height: 44px; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: var(--card); color: var(--ink); }
 .sc-form .sc-slider { display: grid; gap: .35rem; margin-top: .75rem; }
 .sc-form .sc-slider span { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; }
@@ -1993,7 +1995,6 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 .pb-side { display: grid; gap: .6rem; align-content: start; }
 .pb-tag { margin: 0; font-size: .875rem; letter-spacing: .06em; text-transform: uppercase; }
 .pb-tag-rent { color: var(--pine); }
-.pb-tag-own { color: var(--rust); }
 .pb-tile { border: 1px solid var(--line); border-radius: 10px; padding: .75rem .9rem; background: var(--card); }
 .pb-tile b { display: block; font-size: 1.6rem; line-height: 1.2; }
 .pb-tile span { display: block; font-size: 1rem; }
@@ -2186,11 +2187,11 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 .kit-flow-b > b a { color: inherit; }
 .money-years > summary { font-weight: 600; }
 .agency-card .kit-fold { margin: .25rem 0 0; }
-.agency-card .kit-fold > summary { min-height: 32px; font-size: .9rem; }
+.agency-card .kit-fold > summary { font-size: .9rem; }
 .kit-fold > summary { list-style: none; gap: .45rem; }
+.kit-fold > summary::after { margin-left: 0; }
 .kit-fold > summary::-webkit-details-marker { display: none; }
-.kit-fold > summary::before { content: ""; flex: none; width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 150ms ease; margin-right: .15rem; }
-.kit-fold[open] > summary::before { transform: rotate(45deg); }
+
 
 /* The step bar, USWDS-style (design review, 4 Dec 2026, paul: "utterly ux professional"). One line says where you
    are, a thin bar of five segments shows it, and each segment is a step you can open. On a phone the segments carry no
@@ -2309,3 +2310,43 @@ nav.step-path .sp-where { gap: 0 16px; margin: 0 0 8px; }
 .due-rows .hd-who { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
 .due-rows .hd-src { grid-column: 1 / -1; font-size: 14px; }
 .due-rows .hd-all { margin: .5rem 0 0; }
+
+/* Finder view switch (Release 3, 6 Dec 2026): Compare on the facts (this page) and Ranked view (the live Finder). */
+.finder-views { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; margin: .5rem 0 .25rem; }
+.finder-views a { display: inline-flex; flex-direction: column; justify-content: center; min-height: 44px; padding: .35rem .9rem; color: var(--pine); text-decoration: none; font-weight: 600; }
+.finder-views a + a { border-left: 1px solid var(--line-strong); }
+.finder-views a[aria-current] { background: var(--pine); color: var(--card); }
+.finder-views .fv-sub { font-size: 12px; font-weight: 400; }
+.finder-views-note { margin-top: .25rem; max-width: 68ch; }
+.finder-views .access-tag { align-self: flex-start; margin: .15rem 0; }
+/* One fold style across the site (UX review, paul 6 Dec 2026, "quick wins now"): every fold in a page shows the same
+   down-pointing chevron after its words, turns it up when open, and is at least 44px tall to tap. Folds that draw
+   their own chevron (.fold, .fold-src, .fold-sec, Deep dive chapters, Show the numbers) keep theirs, which is the
+   same shape; :where() keeps this rule weaker than any of them. */
+main :where(details) > summary { list-style: none; min-height: 44px; box-sizing: border-box; cursor: pointer; }
+main :where(details) > summary::-webkit-details-marker { display: none; }
+main :where(details) > summary::after { content: ""; display: inline-block; flex: none; width: .45rem; height: .45rem; margin: 0 .2rem 0 .55rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform 150ms ease; vertical-align: middle; }
+main :where(details[open]) > summary::after { transform: translateY(1px) rotate(-135deg); }
+main :where(details) > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+/* Folds whose own summary is a grid or an icon button draw no extra chevron. */
+.pl-step summary::after, .quick .quick-help > summary::after, .page-tabs .pt-more summary::after { content: none; }
+/* Small folds that read as plain text get a real tap area. */
+.terms-fold > summary, .counted > summary, .flow-text > summary, .review-rules > summary { display: flex; align-items: center; color: var(--slate-text, var(--green)); font-weight: 600; }
+@media print { main :where(details) > summary::after { display: none; } }
+
+/* ---- One tag style (Release 3, UX review 6 Dec 2026). Every small label pill (Members, Free, Tier, a scope, live
+   site, Draft, a screening result, renters/owners) has one shape and size; its colour says one thing:
+   sky = members and actions, grey = information, slate = renters, teal = owners and buyers, rust = short.
+   docs/palette.md lists the meanings. :root:not(#_) outranks the older per-tag rules. ---- */
+:root:not(#_) :is(.scope-tag, .live-tag, .access-tag, .member-tag, .hh-tag, .tag-info, .tag-short, .tag-action, .tag-renter, .tag-owner) {
+  display: inline-flex; align-items: center; gap: .25rem; padding: .05rem .55rem; border: 1px solid; border-radius: 999px;
+  font-size: var(--fs-note); font-weight: 600; line-height: 1.45; letter-spacing: .01em; text-transform: none; white-space: nowrap; vertical-align: middle; }
+:root:not(#_) :is(.scope-tag, .live-tag, .tag-info, .hh-tag-allhomes) { background: var(--tint-grey); color: var(--slate-text); border-color: var(--grey-line); }
+:root:not(#_) :is(.access-tag, .member-tag, .tag-action) { background: var(--member-bg); color: var(--gold-text); border-color: var(--member-line); }
+:root:not(#_) :is(.hh-tag, .hh-tag-renters, .tag-renter) { background: var(--tint); color: var(--pine); border-color: var(--tint-line); }
+:root:not(#_) :is(.hh-tag-owners, .tag-owner) { background: var(--tint-own); color: var(--own); border-color: color-mix(in srgb, var(--own) 35%, transparent); }
+:root:not(#_) .tag-short { background: var(--tint-rust); color: var(--text-rust); border-color: color-mix(in srgb, var(--rust) 35%, transparent); }
+:root:not(#_) .hh-tag-allhomes { background: var(--tint-grey); color: var(--slate-text); border-color: var(--grey-line); }
+.pb-tag-own { color: var(--own); }
+/* A long scope line ("Required by state law in subject jurisdictions") wraps inside its pill on phones. */
+:root:not(#_) .scope-tag { white-space: normal; max-width: 100%; border-radius: .8rem; }
