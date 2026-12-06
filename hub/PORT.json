@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "8f52b860ad4b34cf6e7c7d7a729f76624c910725",
+  "commit": "0422ee151602160bb2dec2bac64c540d131e3fb8",
   "dirty": false
  },
  "files": {
@@ -122,7 +122,7 @@
   "hub/route-catalog.json": "5411846db86508a81e4749615b7d4ea105c30584b846da1f1703b8092786434b",
   "hub/sale-deal.js": "d4a710844574e44e506a14b037d953a18a44f3cf459c195b1a91d8ffed898d45",
   "hub/shell.css": "660cdb7cc16d8c5b865dc96ae5273de89f62077459df21268df0397efab4c0c7",
-  "hub/shell.js": "f536cf1eba4af6ee9067c022b01e4785e9cb9949069252b30ca344dac31b4536",
+  "hub/shell.js": "b7d7e5bed0c9dd17c32b401f10e84f1272866dd8024fbb26609951d280481322",
   "hub/slider.js": "8af257af0c99e0dd98be109775e5e0c8abc6c61b77e2ad2eae90351001d3c76e",
   "hub/small-pages.css": "01c03c267e836964d60cf723e0fb1ba0c1e6bc13a3ef7b1b3cb10bd179d5c9d8",
   "hub/start-numbers.js": "25ff4c93d940453dfbff5fbef207db487718d8dcb37c11cab1a447abeb9b67a3",

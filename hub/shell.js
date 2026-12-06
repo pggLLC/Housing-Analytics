@@ -158,7 +158,8 @@
   function matches(q) {
     var words = q.toLowerCase().split(/\s+/).filter(Boolean);
     return function (e) {
-      var hay = (e.label + ' ' + e.path + ' ' + (e.geoid || '')).toLowerCase();
+      // The list shows the menu's name (shownName); search finds a tool by that name or its catalog label.
+      var hay = (e.label + ' ' + shownName(e) + ' ' + e.path + ' ' + (e.geoid || '')).toLowerCase();
       return words.every(function (w) { return hay.indexOf(w) > -1; });
     };
   }
