@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T15:36:47.232Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T16:24:35.013Z. Do not edit by hand.
 
 ---
 
@@ -37,7 +37,7 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.3 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.3 KB |
-| `deal-calculator.html` | Deal Calculator | COHO Analytics | 102.3 KB |
+| `deal-calculator.html` | Deal calculator | COHO Analytics | 102.3 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 13.8 KB |
 | `deal-market-analysis.html` | Full market study · COHO Analytics | 164.1 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.1 KB |
@@ -326,7 +326,7 @@
 | `data/derived/market-analysis/neighborhood_access.json` | 3.86 MB | ✅ | — |
 | `data/derived/market-analysis/site_opportunities.json` | 9.3 KB | ✅ | — |
 | `data/derived/market-analysis/subsidy_layers.json` | 1.8 KB | ✅ | — |
-| `data/discovery-reports/latest.json` | 303.0 KB | ✅ | — |
+| `data/discovery-reports/latest.json` | 303.3 KB | ✅ | — |
 | `data/entitled-land/findings.json` | 2.1 KB | ✅ | — |
 | `data/environmental/epa-superfund-co.json` | 333.4 KB | ✅ | — |
 | `data/fixtures/example-for-sale-broad-income.scenario.json` | 7.0 KB | ✅ | — |
@@ -2085,7 +2085,7 @@
 
 ## Test Files
 
-872 test files found.
+873 test files found.
 
 | File | Size |
 |------|------|
@@ -2137,6 +2137,7 @@
 | `test/bridge-token-guidance.test.js` | 3.9 KB |
 | `test/buyer-assistance-programs.test.js` | 2.6 KB |
 | `test/caching.test.js` | 7.3 KB |
+| `test/calc-page-names.test.js` | 8.9 KB |
 | `test/calc-pdf-exports-drawn.test.js` | 23.9 KB |
 | `test/canonical-geography-contract.test.js` | 6.9 KB |
 | `test/capitol-money-ledger.test.mjs` | 6.0 KB |
@@ -2218,17 +2219,17 @@
 | `test/deal-calc-correctness.test.js` | 4.7 KB |
 | `test/deal-calc-cost-basis-page.test.js` | 26.4 KB |
 | `test/deal-calc-cost-limit-plan.test.js` | 3.7 KB |
-| `test/deal-calc-credit-stack-page.test.js` | 14.0 KB |
+| `test/deal-calc-credit-stack-page.test.js` | 14.2 KB |
 | `test/deal-calc-doh-schedules-page.test.js` | 12.3 KB |
 | `test/deal-calc-equity-pricing.test.js` | 8.4 KB |
-| `test/deal-calc-for-sale-feasibility.test.js` | 20.8 KB |
+| `test/deal-calc-for-sale-feasibility.test.js` | 21.1 KB |
 | `test/deal-calc-lender-schedules-page.test.js` | 4.5 KB |
 | `test/deal-calc-manual-market-rent.test.js` | 17.6 KB |
 | `test/deal-calc-mihtc-page.test.js` | 3.7 KB |
 | `test/deal-calc-minimum-set-aside.test.js` | 7.4 KB |
 | `test/deal-calc-mortgage-math.test.js` | 1.4 KB |
 | `test/deal-calc-net-rent.test.js` | 26.4 KB |
-| `test/deal-calc-operating-page.test.js` | 8.6 KB |
+| `test/deal-calc-operating-page.test.js` | 8.9 KB |
 | `test/deal-calc-ownership-actor-labels.test.js` | 6.2 KB |
 | `test/deal-calc-partnership-terms.test.js` | 12.2 KB |
 | `test/deal-calc-perm-rate-hint.test.js` | 6.7 KB |
@@ -2240,7 +2241,7 @@
 | `test/deal-calc-reopen-slow-area-data.test.js` | 5.1 KB |
 | `test/deal-calc-report-meta.test.js` | 20.4 KB |
 | `test/deal-calc-sale-sizing.test.js` | 9.1 KB |
-| `test/deal-calc-schedule.test.js` | 25.2 KB |
+| `test/deal-calc-schedule.test.js` | 25.6 KB |
 | `test/deal-calc-screening-apply.test.js` | 7.3 KB |
 | `test/deal-calc-share-roundtrip.test.js` | 25.6 KB |
 | `test/deal-calc-soft-funding-links-wrap.test.js` | 2.8 KB |
@@ -2816,7 +2817,7 @@
 | `test/tract-point-placement.test.js` | 2.2 KB |
 | `test/transit-stops-consumers.test.js` | 10.5 KB |
 | `test/transit-zone-absence.test.mjs` | 37.6 KB |
-| `test/transit-zone-funding-line.test.js` | 27.1 KB |
+| `test/transit-zone-funding-line.test.js` | 27.9 KB |
 | `test/transit-zone-map.test.js` | 7.2 KB |
 | `test/transit-zone.test.js` | 40.2 KB |
 | `test/travel-time-matrix.test.js` | 7.2 KB |
