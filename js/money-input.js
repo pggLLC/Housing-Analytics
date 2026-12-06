@@ -57,20 +57,38 @@
       }
     });
     proto.set.call(el, shown(raw));
+    // Leaving the box: commas back on. Text that is not a number is cleared, so the box never shows a figure the
+    // math reads as blank (a number box reads it as blank too); the page hears the change.
     el.addEventListener('blur', function () {
-      var now = proto.get.call(el), next = shown(now);
+      var now = proto.get.call(el);
+      if (now.trim() !== '' && plain(now) === '') {
+        proto.set.call(el, '');
+        fire(el, 'input'); fire(el, 'change');
+        return;
+      }
+      var next = shown(now);
       if (next !== now) proto.set.call(el, next);
     });
+    // Arrow keys move to the next value on the box's step grid, as a number box's stepUp/stepDown do: the grid
+    // starts at min, else at the value the markup gave, else 0, and a value off the grid moves to the nearest grid
+    // value that way (25,550,000 with step 100,000 goes up to 25,600,000). The result stays within min and max.
     el.addEventListener('keydown', function (e) {
       if ((e.key !== 'ArrowUp' && e.key !== 'ArrowDown') || el.readOnly || el.disabled) return;
       var step = Number(el.getAttribute('step')); if (!(step > 0)) step = 1;
-      var n = Number(el.value) || 0;
-      n = e.key === 'ArrowUp' ? n + step : n - step;
-      var min = el.getAttribute('min'), max = el.getAttribute('max');
-      if (min !== null && min !== '' && n < Number(min)) n = Number(min);
-      if (max !== null && max !== '' && n > Number(max)) n = Number(max);
+      var minA = el.getAttribute('min'), maxA = el.getAttribute('max'), valA = el.getAttribute('value');
+      var min = minA !== null && minA !== '' && isFinite(Number(minA)) ? Number(minA) : null;
+      var max = maxA !== null && maxA !== '' && isFinite(Number(maxA)) ? Number(maxA) : null;
+      var base = min !== null ? min : (valA !== null && plain(valA) !== '' ? Number(plain(valA)) : 0);
+      var blank = el.value === '', n = Number(el.value) || 0, EPS = 1e-9, up = e.key === 'ArrowUp';
       e.preventDefault();
-      el.value = String(Math.round(n * 1e6) / 1e6);
+      var k = (n - base) / step, onGrid = Math.abs(k - Math.round(k)) < EPS;
+      // A value on the grid already past the end it would move toward is left as it is, as a number box leaves it.
+      if (!blank && onGrid && ((up && max !== null && n > max) || (!up && min !== null && n < min))) return;
+      k = up ? Math.floor(k + EPS) + 1 : Math.ceil(k - EPS) - 1;
+      var next = base + k * step;
+      if (min !== null && next < min) next = base + Math.ceil((min - base) / step - EPS) * step;
+      if (max !== null && next > max) next = base + Math.floor((max - base) / step + EPS) * step;
+      el.value = String(Math.round(next * 1e6) / 1e6);
       fire(el, 'input'); fire(el, 'change');
     });
   }

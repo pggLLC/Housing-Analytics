@@ -88,6 +88,35 @@ check('arrow keys still step by the box step, within min and max, and tell the p
   for (let i = 0; i < 6; i++) key('ArrowDown');
   assert.strictEqual($('cap').value, '0', 'held at min');
 });
+check('arrow keys follow the step grid as a number box does (Codex on #3245)', () => {
+  const tdc = $('tdc');
+  const key = (k) => tdc.dispatchEvent(new w.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
+  tdc.value = '25550000'; key('ArrowUp');
+  assert.strictEqual(tdc.value, '25600000', 'off the grid goes up to the next grid value');
+  tdc.value = '25550000'; key('ArrowDown');
+  assert.strictEqual(tdc.value, '25500000', 'off the grid goes down to the grid value below');
+  key('ArrowDown');
+  assert.strictEqual(tdc.value, '25400000', 'on the grid moves one step');
+  // With no min, the grid starts at the markup's value (-25000, step 1000).
+  const gain = $('gain');
+  gain.value = '-24500';
+  gain.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true }));
+  assert.strictEqual(gain.value, '-24000');
+  tdc.value = '20000000';
+});
+check('leaving a box with text that is not a number clears it, so it never shows what the math reads as blank', () => {
+  const tdc = $('tdc'); let changes = 0;
+  const h = () => changes++; tdc.addEventListener('change', h);
+  tdc.focus();
+  w.HTMLInputElement.prototype.__lookupSetter__('value').call(tdc, '1,500.00.00');
+  assert.strictEqual(tdc.value, '');
+  tdc.blur();
+  assert.strictEqual(shown(tdc), '');
+  assert.strictEqual(changes, 1, 'the page hears the change');
+  tdc.focus(); w.HTMLInputElement.prototype.__lookupSetter__('value').call(tdc, '1,500,000'); tdc.blur();
+  assert.strictEqual(shown(tdc), '1,500,000'); assert.strictEqual(changes, 1, 'a good number is left alone');
+  tdc.removeEventListener('change', h); tdc.value = '20000000';
+});
 check('a read-only box shows commas and arrow keys leave it alone', () => {
   assert.strictEqual(shown($('ro')), '1,857');
   $('ro').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true }));
@@ -143,6 +172,27 @@ check('a read-only box shows commas and arrow keys leave it alone', () => {
       assert.strictEqual(got.rate, '6.5');
       assert.deepStrictEqual(got.cost, ['1000', '2500000']);
       passed++; console.log('  ok in a browser, a form read with FormData gets the plain number');
+
+      // Arrow keys land where the browser's own number box would (stepUp/stepDown), in range and out of it.
+      const grids = ['min="0" step="100000"', 'min="0" step="1000"', 'step="1000" value="-25000"', 'min="1" step="1"',
+        'min="0" max="5000" step="1000"', 'min="0" step="25" value="350"', 'step="10000" value="500000"'];
+      const values = ['0', '1', '25550000', '24999', '-24500', '350', '362', '4999', '5000', '7000', '', '123456.5', '-1'];
+      const differ = [];
+      for (const attrs of grids) {
+        await page.setContent('<input id="n" type="number" ' + attrs + '><input id="m" type="number" data-money ' + attrs + '>');
+        await page.addScriptTag({ content: src });
+        for (const v of values) for (const k of ['ArrowUp', 'ArrowDown']) {
+          const r = await page.evaluate(([v, k]) => {
+            const n = document.getElementById('n'), m = document.getElementById('m'); n.value = v; m.value = v;
+            try { if (k === 'ArrowUp') n.stepUp(); else n.stepDown(); } catch (e) { /* the box keeps its value */ }
+            m.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
+            return [n.value, m.value];
+          }, [v, k]);
+          if (r[0] !== r[1]) differ.push(attrs + ' ' + JSON.stringify(v) + ' ' + k + ': number box ' + r[0] + ', dollar box ' + r[1]);
+        }
+      }
+      assert.deepStrictEqual(differ, [], 'arrow keys step as a number box does');
+      passed++; console.log('  ok arrow keys land where a number box would, in ' + grids.length * values.length * 2 + ' cases');
     } finally { await browser.close(); }
   } else console.log('  (skipped the browser FormData check: Playwright is not installed)');
   console.log(`money-input: ${passed} checks passed`);
