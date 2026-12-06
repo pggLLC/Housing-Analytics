@@ -88,7 +88,7 @@ async function main() {
   console.log('='.repeat(52));
 
   assertIncludes(dcSrc, 'var DEAL_AMI_BANDS = [20, 30, 40, 50, 60, 70, 80, 100, 110, 120]', 'central AMI band list guard');
-  assertIncludes(dcSrc, '110% and 120% AMI are middle-income planning bands', 'middle-income methodology disclosure');
+  assertIncludes(dcSrc, '110% and 120% AMI are middle-income bands', 'middle-income methodology disclosure');
   assertIncludes(dcSrc, 'not LIHTC-credit-eligible', 'credit-ineligibility label disclosure');
   const bandKeys = sharedKeysFor(['dc-units-110', 'dc-chk-120', 'dc-br-120']);
   ['dc-units-110', 'dc-chk-120', 'dc-br-120'].forEach((id) =>

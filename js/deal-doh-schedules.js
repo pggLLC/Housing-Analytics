@@ -110,6 +110,9 @@
       tc.nine === 0 ? null : { id: 'lihtc9', name: '9% LIHTC proceeds', amount: tc.nine },
       tc.four === 0 ? null : { id: 'lihtc4', name: '4% LIHTC proceeds', amount: tc.four },
       tc.state === 0 ? null : { id: 'state_credit', name: 'Colorado state credit proceeds', amount: tc.state },
+      // Middle-income credit equity (MIHTC) pays for the whole project too (Codex P2, #3237); none counted is left out.
+      !tc.mihtc ? (tc.mihtc === null ? { id: 'mihtc_credit', name: 'Middle-income credit (MIHTC) proceeds', amount: null } : null)
+        : { id: 'mihtc_credit', name: 'Middle-income credit (MIHTC) proceeds', amount: tc.mihtc },
       !tc.added ? null : { id: 'added_credit', name: (tc.addedLabel || 'Added credit') + ' proceeds', amount: tc.added }
     ].concat(
       // Historic credit equity is tax credit equity too: it pays for the whole

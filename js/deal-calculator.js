@@ -5142,6 +5142,7 @@
       + row('four', '4% LIHTC proceeds', tc.four, { indent: true })
       + row('historic', 'Federal historic credit', tc.historic, { indent: true })
       + (tc.state === 0 ? '' : row('state', 'Colorado state credit (not a DOH row)', tc.state, { indent: true }))
+      + (tc.mihtc === 0 || tc.mihtc === undefined ? '' : row('mihtc', 'Middle-income credit, MIHTC (not a DOH row)', tc.mihtc, { indent: true }))
       + (!tc.added ? '' : row('added', (tc.addedLabel || 'Added credit') + ' (not a DOH row)', tc.added, { indent: true }))
       + row('government', 'Government grants and soft debt', t.government)
       + row('other_grants', 'Other grants (non-governmental)', t.otherGrants)

@@ -419,7 +419,7 @@
     if (pf) {
       var tc = pf.taxCredit || {};
       add('Federal credit equity, 9%', tc.nine); add('Federal credit equity, 4%', tc.four);
-      add('State credit equity', tc.state); add(tc.addedLabel || 'Other credit equity', tc.added); add('Historic credit equity', tc.historic);
+      add('State credit equity', tc.state); add('Middle-income credit (MIHTC) equity', tc.mihtc); add(tc.addedLabel || 'Other credit equity', tc.added); add('Historic credit equity', tc.historic);
       (pf.hardMortgages || []).forEach(function (m) { add(m.label || 'Mortgage', m.principal); });
       // Historic credit sources are already in taxCredit.historic above (Codex P2, #3072).
       ['government', 'other', 'owner', 'unclassified'].forEach(function (k) {
