@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T23:22:27.117Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T23:46:38.414Z. Do not edit by hand.
 
 ---
 
@@ -2398,7 +2398,7 @@
 | `test/helpers/deal-engine-p-expected.cjs` | 2.6 KB |
 | `test/helpers/deal-engine-page.cjs` | 1.9 KB |
 | `test/helpers/jspdf-mock.cjs` | 3.1 KB |
-| `test/helpers/render-home.js` | 11.4 KB |
+| `test/helpers/render-home.js` | 11.7 KB |
 | `test/helpers/share-link.cjs` | 655 B |
 | `test/historical-trends-real-data.test.js` | 16.6 KB |
 | `test/hmda-lookup.test.js` | 6.9 KB |
