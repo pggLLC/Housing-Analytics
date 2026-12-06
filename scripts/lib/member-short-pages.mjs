@@ -42,7 +42,7 @@ const STEP_SCRIPTS = `<script src="js/components/jurisdiction-url-context.js"></
 
 const TOOLS = {
   'deal-market-analysis.html': {
-    title: 'Market Analysis',
+    title: 'Full market study',
     description: 'The full site market study is a member tool. The free market check shows renters, rents, new supply and a capture rate for any Colorado place.',
     lede: 'The full market study for one site is a member tool. For any Colorado town or county, the free market check shows renters, rents, homes being built and a capture rate.',
     members: ['Draw the market area around your site', 'Capture rate, rents and comparable properties for that area', 'Environmental, flood and parcel layers on the map', 'A PDF to share with a lender or attach to an application'],
@@ -66,7 +66,7 @@ const TOOLS = {
     free: { href: 'opportunities-hub.html#/finder', label: 'Open the free Opportunity Finder' }
   }
 };
-// The old-format Market Analysis page, still linked from older pages and bookmarks.
+// The old-format market study page, still linked from older pages and bookmarks.
 TOOLS['market-analysis.html'] = TOOLS['deal-market-analysis.html'];
 
 // Batch B (paul, 25 Nov 2026, "do it": HNA option B). The needs assessment's chapters, scenarios and comparisons are
