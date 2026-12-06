@@ -76,9 +76,10 @@
       if ((e.key !== 'ArrowUp' && e.key !== 'ArrowDown') || el.readOnly || el.disabled) return;
       var step = Number(el.getAttribute('step')); if (!(step > 0)) step = 1;
       var minA = el.getAttribute('min'), maxA = el.getAttribute('max'), valA = el.getAttribute('value');
-      var min = minA !== null && minA !== '' && isFinite(Number(minA)) ? Number(minA) : null;
-      var max = maxA !== null && maxA !== '' && isFinite(Number(maxA)) ? Number(maxA) : null;
-      var base = min !== null ? min : (valA !== null && plain(valA) !== '' ? Number(plain(valA)) : 0);
+      // A missing or blank attribute is no limit (plain() gives "" for it), never a zero.
+      var attr = function (a) { var p = plain(a); return p === '' ? null : Number(p); };
+      var min = attr(minA), max = attr(maxA), given = attr(valA);
+      var base = min !== null ? min : (given !== null ? given : 0);
       var blank = el.value === '', n = Number(el.value) || 0, EPS = 1e-9, up = e.key === 'ArrowUp';
       e.preventDefault();
       var k = (n - base) / step, onGrid = Math.abs(k - Math.round(k)) < EPS;
