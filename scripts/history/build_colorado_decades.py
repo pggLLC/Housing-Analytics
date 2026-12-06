@@ -165,10 +165,16 @@ def acs_tables(cache, year):
     return out, est, yr, label
 
 
+ACS_TODAY = {}
+
+
 def series(sid, label, unit, tenure, points, note=None):
     s = {"id": sid, "label": label, "unit": unit, "tenure": tenure, "points": points}
     if note:
         s["note"] = note
+    if sid in ACS_TODAY:
+        # The latest figure, beside the line rather than on it: its definition or universe differs.
+        s["acs_today"] = ACS_TODAY[sid]
     return s
 
 
@@ -249,19 +255,32 @@ def main():
     # Past 2000: the ACS 5-year point for every Census history line that has one (same measure).
     acs, est, ayr, alabel = acs_tables(c, co["year"])
     for lst, key in ((livealone, "living_alone"), (apt_share, "apartments_share"), (mobile_share, "mobile_share"),
-                     (seasonal_pct, "seasonal_share"), (crowded, "crowded"), (plumbing, "no_plumbing")):
+                     (seasonal_pct, "seasonal_share"), (crowded, "crowded")):
         lst.append(acs[key])
+    # Plumbing, values and rents changed definition or universe in the ACS (Codex on HA #3242), so their ACS
+    # figure is NOT added to the Census line: it rides beside it as acs_today, with the break stated.
+    acs_side = {"no_plumbing": dict(acs["no_plumbing"], measure_note="ACS 5-year estimate; a different definition from the Census line",
+        definition_break="The Census history counted a home as lacking complete plumbing if it lacked hot and cold piped water, a bathtub or shower, or a flush toilet. The ACS dropped the flush toilet from its definition in 2016, and the Census Bureau warns the two are not directly comparable.",
+        break_source="https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2016.html")}
     # Values and rents in 2000 dollars: COHO moves the ACS dollars (already in ACS-year dollars) back to 2000 with the
     # CPI-U yearly average (BLS, via FRED). The Census history used CPI-U-RS, which BLS does not let this build download;
     # the two indexes move almost together since 2000, and the point says which index it used.
     cpi = {p["year"]: p["value"] for p in fred("CPIAUCNS", c, annual="mean", years={2000, ayr})}
     k = cpi[2000] / cpi[ayr]
-    for lst, code, tables, what in ((values_real, "B25077001", "B25077", "median home value"), (rents_real, "B25064001", "B25064", "median gross rent")):
-        lst.append({"year": ayr, "value": round(est[code] * k, -2 if code == "B25077001" else 0), "vintage": alabel,
+    breaks = {
+        "B25077001": ("value_real", "The Census history counts owner-occupied single-family homes on less than ten acres with no business or medical office on the property; the ACS median counts every owner-occupied home, condos and mobile homes included."),
+        "B25064001": ("rent_real", "The Census history leaves out one-family houses on ten or more acres; the ACS median does not, and the Census Bureau marks the two rent figures as not to be compared."),
+    }
+    for code, tables, what in (("B25077001", "B25077", "median home value"), ("B25064001", "B25064", "median gross rent")):
+        acs_side[breaks[code][0]] = ({"year": ayr, "value": round(est[code] * k, -2 if code == "B25077001" else 0), "vintage": alabel,
                     "source_url": cr_table(tables),
                     "calc": f"ACS {what} {est[code]:,} ({ayr} dollars) x CPI-U 2000 {cpi[2000]} / CPI-U {ayr} {cpi[ayr]}",
-                    "measure_note": "ACS 5-year estimate moved to 2000 dollars by COHO with CPI-U (the Census table used CPI-U-RS)",
-                    "cpi_source": "https://fred.stlouisfed.org/series/CPIAUCNS"})
+                    "measure_note": "ACS 5-year estimate moved to 2000 dollars by COHO with CPI-U (the Census table used CPI-U-RS); a different set of homes from the Census line",
+                    "cpi_source": "https://fred.stlouisfed.org/series/CPIAUCNS",
+                    "definition_break": breaks[code][1],
+                    "break_source": "https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2016.html"})
+
+    ACS_TODAY.update(acs_side)
 
     chapters = [
         {"id": "population", "hna_chapter": "Population", "question": "How fast has Colorado grown?",
@@ -331,7 +350,7 @@ def main():
             "frame": "Chapters follow the Colorado statewide housing needs assessment (DOLA, Nov 2026).",
             "rule": "A chapter is shown only with at least 4 dated statewide points.",
             "dollars": "Census inflation-adjusted values and rents are in 2000 dollars (CPI-U-RS), as published. The ACS point after 2000 is moved to 2000 dollars by COHO with CPI-U.",
-            "past_2000": "Census history tables end in 2000 (plumbing in 1990). Each line's last point is the ACS 5-year estimate of the same measure (Census Reporter API); the yearly lines (FRED) run to their latest year.",
+            "past_2000": "Census history tables end in 2000 (plumbing in 1990). Where the ACS 5-year estimate measures the same thing, it is the line's last point; where its definition or universe differs (plumbing, home value, gross rent) it is acs_today beside the line, with the break stated. Yearly lines (FRED) run to their latest year.",
             "not_yet": [
                 {"chapter": "Homelessness", "why": "HUD point-in-time counts (from 2007) block automated download."},
             ],

@@ -76,7 +76,7 @@ test('state study figures are labelled as a different measure where they differ'
 test('Census history lines run past 2000 to the ACS point of the same measure (paul, 6 Dec 2026)', () => {
   const all = Object.fromEntries(d.chapters.flatMap((c) => c.series).map((s) => [s.id, s]));
   const acsYear = Math.max(...all.households.points.map((p) => p.year));
-  for (const id of ['living_alone', 'apartments_share', 'mobile_share', 'seasonal_share', 'crowded', 'no_plumbing', 'value_real', 'rent_real', 'households', 'homes']) {
+  for (const id of ['living_alone', 'apartments_share', 'mobile_share', 'seasonal_share', 'crowded', 'households', 'homes']) {
     const last = all[id].points.at(-1);
     assert.equal(last.year, acsYear, `${id} stops at ${last.year}`);
     assert.match(last.vintage || '', /^ACS 5-year \d{4} to \d{4}$/, `${id} ${last.year} has no ACS vintage`);
@@ -85,5 +85,13 @@ test('Census history lines run past 2000 to the ACS point of the same measure (p
   // A line that still ends before the ACS year has a yearly line beside it that runs on.
   assert.ok(all.ownership_survey.points.at(-1).year >= acsYear && all.ownership_acs.points.at(-1).year === acsYear, 'ownership has no line past 2000');
   assert.ok(all.income_real_survey.points.at(-1).year >= acsYear, 'income has no line past 1999');
-  for (const id of ['value_real', 'rent_real']) assert.match(all[id].points.at(-1).calc, /CPI-U 2000 [\d.]+ \/ CPI-U \d{4} [\d.]+/, `${id} does not say how it was moved to 2000 dollars`);
+  // Where the ACS definition or universe differs (Codex on HA #3242), the ACS figure sits beside the line, never on it,
+  // and says what changed, with the Census Bureau's own guidance linked.
+  for (const id of ['value_real', 'rent_real', 'no_plumbing']) {
+    const t = all[id].acs_today;
+    assert.ok(t && t.year === acsYear, `${id} has no ACS figure beside the line`);
+    assert.ok(all[id].points.every((p) => p.year <= 2000), `${id}: the ACS figure is on the Census line`);
+    assert.ok(t.definition_break && /census\.gov/.test(t.break_source), `${id}: the definition break is not stated with its source`);
+  }
+  for (const id of ['value_real', 'rent_real']) assert.match(all[id].acs_today.calc, /CPI-U 2000 [\d.]+ \/ CPI-U \d{4} [\d.]+/, `${id} does not say how it was moved to 2000 dollars`);
 });
