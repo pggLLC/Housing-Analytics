@@ -88,7 +88,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .lof-sidebar h3#lofFilterHeading {
       margin: 0;
       padding: 14px 18px 12px;
-      font-size: .82rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 700;
       letter-spacing: .04em;
       text-transform: uppercase;
@@ -108,7 +108,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       border-radius: 3px;
     }
     .lof-filter-tagline {
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 500;
       color: var(--muted);
       text-transform: none;
@@ -122,7 +122,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     }
     .lof-filter-section:last-of-type { border-bottom: none; }
     .lof-filter-section-title {
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: .08em;
@@ -154,7 +154,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       flex-wrap: wrap;
     }
     .lof-filter-footer .lof-filter-foot-note {
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       color: var(--muted);
       line-height: 1.5;
       flex: 1;
@@ -164,7 +164,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .lof-filter { margin-bottom: 0; }
     .lof-filter label {
       display: block;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 600;
       margin-bottom: 5px;
       color: var(--text);
@@ -178,7 +178,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       background: var(--card);
       color: var(--text);
       font: inherit;
-      font-size: .88rem;
+      font-size: var(--fs-small, 14px);
       transition: border-color .15s, box-shadow .15s;
     }
     .lof-filter select:focus,
@@ -195,7 +195,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     }
     .lof-range-val {
       display: inline-block;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 700;
       color: var(--accent);
       margin-left: 6px;
@@ -212,21 +212,21 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .lof-scenario-builder > summary {
       cursor: pointer; list-style: none;
       padding: 6px 10px;
-      font-size: .8125rem; font-weight: 600;
+      font-size: var(--fs-note, 13px); font-weight: 600;
       color: var(--accent);
       user-select: none;
     }
     .lof-scenario-builder > summary::-webkit-details-marker { display: none; }
-    .lof-scenario-builder > summary::before { content: '▸ '; font-size: .8125rem; transition: transform .15s; }
+    .lof-scenario-builder > summary::before { content: '▸ '; font-size: var(--fs-note, 13px); transition: transform .15s; }
     .lof-scenario-builder[open] > summary::before { content: '▾ '; }
     .lof-scenario-builder[data-active="true"] > summary { color: var(--warn, #d97706); }
     .lof-scenario-builder[data-active="true"] > summary::after {
-      content: ' · CUSTOM ACTIVE'; font-size: .8125rem; letter-spacing: .04em;
+      content: ' · CUSTOM ACTIVE'; font-size: var(--fs-note, 13px); letter-spacing: .04em;
       background: var(--warn, #d97706); color: var(--on-warn, #fff);
       padding: 1px 6px; border-radius: 3px; margin-left: 6px;
     }
     .lof-sb-body { padding: 6px 10px 10px; border-top: 1px solid var(--border); }
-    .lof-sb-help { font-size: .8125rem; color: var(--muted); margin: 4px 0 8px; line-height: 1.45; }
+    .lof-sb-help { font-size: var(--fs-note, 13px); color: var(--muted); margin: 4px 0 8px; line-height: 1.45; }
     .lof-sb-weights {
       display: grid; grid-template-columns: 1fr; gap: 5px;
       margin-bottom: 10px;
@@ -235,33 +235,33 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       display: grid;
       grid-template-columns: 4.5rem 1fr 2.8rem;
       align-items: center; gap: 6px;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
     }
     .lof-sb-weight label { margin: 0; font-weight: 600; color: var(--text); }
     .lof-sb-weight input[type="range"] { width: 100%; margin: 0; }
     .lof-sb-weight .lof-sb-val {
       text-align: right; font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
     }
     .lof-sb-weight .lof-sb-delta {
-      display: block; font-size: .8125rem; color: var(--muted); font-weight: 400;
+      display: block; font-size: var(--fs-note, 13px); color: var(--muted); font-weight: 400;
     }
     .lof-sb-weight .lof-sb-delta--up { color: var(--good, #047857); font-weight: 600; }
     .lof-sb-weight .lof-sb-delta--down { color: var(--bad, #b45309); font-weight: 600; }
     .lof-sb-recency { margin: 6px 0 10px; }
-    .lof-sb-recency label { font-size: .8125rem; font-weight: 600; color: var(--text); display: block; margin-bottom: 3px; }
-    .lof-sb-recency select { width: 100%; padding: 4px 6px; font-size: .8125rem; border-radius: 4px; border: 1px solid var(--border); background: var(--card); color: var(--text); }
+    .lof-sb-recency label { font-size: var(--fs-note, 13px); font-weight: 600; color: var(--text); display: block; margin-bottom: 3px; }
+    .lof-sb-recency select { width: 100%; padding: 4px 6px; font-size: var(--fs-note, 13px); border-radius: 4px; border: 1px solid var(--border); background: var(--card); color: var(--text); }
     .lof-sb-diff {
       padding: 6px 8px; border-radius: 4px;
       background: color-mix(in oklab, var(--warn, #d97706) 10%, var(--card) 90%);
       border-left: 3px solid var(--warn, #d97706);
-      font-size: .8125rem; color: var(--text); line-height: 1.45;
+      font-size: var(--fs-note, 13px); color: var(--text); line-height: 1.45;
       margin-bottom: 8px;
     }
     .lof-sb-diff strong { color: var(--warn, #d97706); }
     .lof-sb-actions { display: flex; gap: 6px; }
     .lof-sb-btn {
-      padding: 5px 10px; font-size: .8125rem; font-weight: 600;
+      padding: 5px 10px; font-size: var(--fs-note, 13px); font-weight: 600;
       border: 1px solid var(--border); background: var(--card); color: var(--text);
       border-radius: 4px; cursor: pointer;
     }
@@ -274,17 +274,17 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .lof-sb-explainer-summary {
       cursor: pointer; list-style: none;
       padding: 5px 8px;
-      font-size: .8125rem; font-weight: 600; color: var(--accent);
+      font-size: var(--fs-note, 13px); font-weight: 600; color: var(--accent);
     }
     .lof-sb-explainer-summary::-webkit-details-marker { display: none; }
     .lof-sb-explainer-body {
       padding: 6px 10px 10px;
       border-top: 1px dashed var(--border);
-      font-size: .8125rem; line-height: 1.5; color: var(--text);
+      font-size: var(--fs-note, 13px); line-height: 1.5; color: var(--text);
     }
     .lof-sb-dim-list {
       margin: 4px 0 0; padding-left: 18px;
-      font-size: .8125rem; line-height: 1.5;
+      font-size: var(--fs-note, 13px); line-height: 1.5;
     }
     .lof-sb-dim-list li { margin-bottom: 3px; }
     .lof-sb-dim-list li strong { color: var(--accent); }
@@ -297,7 +297,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       background: transparent;
       color: var(--accent);
       border-radius: 6px;
-      font-size: .82rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 600;
       cursor: pointer;
       transition: background .15s, color .15s;
@@ -325,7 +325,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       gap: 8px;
       padding: 4px 4px;
       cursor: pointer;
-      font-size: .82rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 500;
       color: var(--text);
       margin-bottom: 0;
@@ -365,7 +365,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       border: 1px solid color-mix(in oklab, var(--good) 30%, var(--border) 70%);
       border-radius: 8px;
       background: color-mix(in oklab, var(--good) 6%, var(--card) 94%);
-      font-size: .84rem;
+      font-size: var(--fs-note, 13px);
       line-height: 1.55;
     }
     .lof-vintage-banner strong { color: color-mix(in oklab, var(--good) 70%, var(--text) 30%); }
@@ -385,7 +385,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     /* Helper text under filter groups */
     .lof-filter-help {
       margin: 6px 0 0;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       color: var(--muted);
       line-height: 1.45;
     }
@@ -412,7 +412,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 10px;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       line-height: 1.5;
       color: var(--text);
       box-shadow: 0 2px 8px rgba(0,0,0,0.12);
@@ -420,7 +420,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     }
     .lof-legend-title {
       font-weight: 700;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       margin-bottom: 4px;
       color: var(--accent);
       border-bottom: 1px solid var(--border);
@@ -434,14 +434,14 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     }
     /* F27: collapsible legend. Collapsed shows only the title row (tap to
        open) so it doesn't bury the map on mobile. Caret rotates. */
-    .lof-legend-caret { transition: transform .15s ease; font-size: .8125rem; }
+    .lof-legend-caret { transition: transform .15s ease; font-size: var(--fs-note, 13px); }
     .lof-map-legend.is-collapsed .lof-legend-caret { transform: rotate(-90deg); }
     .lof-map-legend.is-collapsed .lof-legend-title { margin-bottom: 0; border-bottom: 0; padding-bottom: 0; }
     .lof-map-legend.is-collapsed .lof-legend-group-label,
     .lof-map-legend.is-collapsed .lof-legend-row { display: none; }
     /* When expanded on a small map, cap height + scroll rather than overflow. */
     @media (max-width: 600px) {
-      .lof-map-legend { max-width: 200px; max-height: 60vh; overflow-y: auto; font-size: .8125rem; }
+      .lof-map-legend { max-width: 200px; max-height: 60vh; overflow-y: auto; font-size: var(--fs-note, 13px); }
     }
     .lof-legend-row {
       display: flex;
@@ -472,7 +472,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     /* F17: legend group labels + sub-text explaining each marker color */
     .lof-legend-group-label {
       margin: 6px 0 2px;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: .04em;
@@ -484,11 +484,11 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .lof-legend-sub {
       color: var(--muted);
       font-weight: 400;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
     }
     .lof-legend-foot {
       margin-top: 4px;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       color: var(--muted);
       font-style: italic;
       padding-top: 3px;
@@ -514,12 +514,12 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     }
     .lof-layer-control-header strong {
       display: block;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       color: var(--accent);
     }
     .lof-layer-control-sub {
       display: block;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       color: var(--muted);
       font-weight: 400;
       letter-spacing: .02em;
@@ -529,7 +529,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .leaflet-control-layers-expanded {
       padding: 0 0 6px !important;
       max-width: 240px;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
     }
     .leaflet-control-layers-list { padding: 0 10px; }
     .leaflet-control-layers-overlays label,
@@ -549,7 +549,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       /* On mobile, the expanded panel can crowd the map. Cap its width. */
       .leaflet-control-layers-expanded {
         max-width: 180px;
-        font-size: .8125rem;
+        font-size: var(--fs-note, 13px);
       }
     }
 
@@ -566,7 +566,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       border-radius: 12px;
     }
     .lof-table {
-      width: 100%; border-collapse: collapse; font-size: .88rem;
+      width: 100%; border-collapse: collapse; font-size: var(--fs-small, 14px);
     }
     .lof-table th, .lof-table td {
       padding: 8px 12px; text-align: left;
@@ -575,7 +575,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .lof-table thead th {
       background: color-mix(in oklab, var(--card) 88%, var(--bg2) 12%);
       font-weight: 700;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       letter-spacing: .02em;
       text-transform: uppercase;
       color: var(--muted);
@@ -613,11 +613,11 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
        tokens so it reads in both themes without its own contrast pair. */
     .lof-best-fit {
       display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 4px;
-      font-size: .8125rem; font-weight: 700; vertical-align: middle;
+      font-size: var(--fs-note, 13px); font-weight: 700; vertical-align: middle;
       background: var(--bg2); color: var(--text); border: 1px solid var(--border);
     }
     .lof-badge {
-      display: inline-block; padding: 1px 7px; border-radius: 9999px; font-size: .8125rem;
+      display: inline-block; padding: 1px 7px; border-radius: 9999px; font-size: var(--fs-note, 13px);
       font-weight: 700; margin-right: 4px;
       background: var(--bg2); color: var(--text); border: 1px solid var(--border);
     }
@@ -640,7 +640,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       display: inline-block;
       padding: 1px 7px;
       border-radius: 9999px;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 800;
       letter-spacing: .03em;
       background: color-mix(in oklab, var(--accent) 10%, var(--card) 90%);
@@ -659,7 +659,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       display: inline-block;
       padding: 1px 7px;
       border-radius: 9999px;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 800;
       letter-spacing: .03em;
       background: color-mix(in oklab, var(--warn) 10%, var(--card) 90%);
@@ -693,7 +693,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       border-radius: 9999px;
       background: color-mix(in oklab, var(--accent) 8%, var(--card) 92%);
       border: 1px solid color-mix(in oklab, var(--accent) 25%, var(--border) 75%);
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       cursor: help;
       white-space: nowrap;
     }
@@ -703,7 +703,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       margin-top: 8px;
       padding-top: 6px;
       border-top: 1px dashed var(--border);
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       line-height: 1.45;
       color: var(--muted);
     }
@@ -715,7 +715,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       border-radius: 8px;
       background: color-mix(in oklab, var(--accent) 6%, var(--card) 94%);
       border-left: 3px solid var(--accent);
-      font-size: .86rem;
+      font-size: var(--fs-small, 14px);
       line-height: 1.55;
       color: var(--text);
     }
@@ -744,18 +744,18 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       }
     }
     .lof-top-spotlight .lof-spotlight-label {
-      font-size: .8125rem; text-transform: uppercase; letter-spacing: .04em;
+      font-size: var(--fs-note, 13px); text-transform: uppercase; letter-spacing: .04em;
       color: var(--accent); font-weight: 800;
       display: block; margin-bottom: 2px;
     }
     .lof-top-spotlight .lof-spotlight-name {
-      font-size: 1.15rem; font-weight: 800; color: var(--text-strong);
+      font-size: var(--fs-h3, 18px); font-weight: 800; color: var(--text-strong);
     }
     .lof-top-spotlight .lof-spotlight-name .lof-spotlight-meta {
-      font-weight: 500; color: var(--muted); font-size: .82rem; margin-left: 6px;
+      font-weight: 500; color: var(--muted); font-size: var(--fs-note, 13px); margin-left: 6px;
     }
     .lof-top-spotlight .lof-spotlight-reasons {
-      font-size: .85rem; color: var(--text); line-height: 1.45;
+      font-size: var(--fs-small, 14px); color: var(--text); line-height: 1.45;
     }
     .lof-top-spotlight .lof-spotlight-score {
       font-size: 2rem; font-weight: 800; color: var(--accent);
@@ -766,13 +766,13 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       min-width: 64px;
     }
     .lof-top-spotlight .lof-spotlight-score-suffix {
-      font-size: .8125rem; color: var(--muted); display: block; margin-top: -2px;
+      font-size: var(--fs-note, 13px); color: var(--muted); display: block; margin-top: -2px;
       font-weight: 400;
     }
     .lof-top-spotlight .lof-spotlight-cta {
       padding: 8px 14px;
       background: var(--accent); color: var(--on-accent, #fff);
-      border-radius: 6px; font-weight: 700; font-size: .85rem;
+      border-radius: 6px; font-weight: 700; font-size: var(--fs-small, 14px);
       text-decoration: none; white-space: nowrap;
     }
     .lof-top-spotlight .lof-spotlight-cta:hover {
@@ -782,7 +782,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     /* F14: report-stale-link inline button + url-health verified badge */
     .rsl-link {
       display: inline-block;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 600;
       color: var(--muted);
       text-decoration: none;
@@ -799,7 +799,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     }
     .rsl-verified {
       display: inline-block;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       color: var(--good);
       margin-left: 6px;
       padding: 1px 6px;
@@ -819,7 +819,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     }
     .lof-detail-action h4 {
       margin: 0 0 6px;
-      font-size: .82rem;
+      font-size: var(--fs-note, 13px);
       text-transform: uppercase;
       letter-spacing: .03em;
       color: var(--accent);
@@ -827,7 +827,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .lof-detail-action ul {
       margin: 0 0 10px;
       padding-left: 20px;
-      font-size: .88rem;
+      font-size: var(--fs-small, 14px);
       line-height: 1.5;
     }
     .lof-detail-action ul li { margin: 3px 0; }
@@ -840,7 +840,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       display: inline-flex; align-items: center; gap: 4px;
       padding: 6px 12px; border-radius: 6px;
       background: var(--accent); color: var(--on-accent, #fff);
-      font-size: .82rem; font-weight: 600;
+      font-size: var(--fs-note, 13px); font-weight: 600;
       text-decoration: none;
       white-space: nowrap;
     }
@@ -855,7 +855,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       background: color-mix(in oklab, var(--accent) 10%, var(--card) 90%);
     }
     .lof-detail-action .lof-action-warn {
-      font-size: .8125rem; color: var(--warn);
+      font-size: var(--fs-note, 13px); color: var(--warn);
       margin: 4px 0 0; font-weight: 600;
     }
 
@@ -866,9 +866,9 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       border-radius: 12px;
       background: color-mix(in oklab, var(--card) 92%, var(--bg2) 8%);
     }
-    .lof-detail h3 { margin: 0 0 8px; font-size: 1rem; }
-    .lof-detail dt { font-weight: 600; color: var(--muted); font-size: .8125rem; margin-top: 8px; }
-    .lof-detail dd { margin: 2px 0 0; font-size: .9rem; }
+    .lof-detail h3 { margin: 0 0 8px; font-size: var(--fs-body, 16px); }
+    .lof-detail dt { font-weight: 600; color: var(--muted); font-size: var(--fs-note, 13px); margin-top: 8px; }
+    .lof-detail dd { margin: 2px 0 0; font-size: var(--fs-small, 14px); }
     .lof-detail-projects {
       max-height: 240px; overflow-y: auto; margin-top: 8px;
       border: 1px solid var(--border); border-radius: 8px;
@@ -876,11 +876,11 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     }
     .lof-detail-project {
       padding: 8px 12px; border-bottom: 1px solid var(--border);
-      font-size: .85rem;
+      font-size: var(--fs-small, 14px);
     }
     .lof-detail-project:last-child { border-bottom: none; }
     .lof-detail-project-name { font-weight: 700; }
-    .lof-detail-project-meta { color: var(--muted); font-size: .8125rem; margin-top: 2px; }
+    .lof-detail-project-meta { color: var(--muted); font-size: var(--fs-note, 13px); margin-top: 2px; }
 
     .lof-summary-cards {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
@@ -890,16 +890,16 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       border: 1px solid var(--border); border-radius: 10px;
       padding: 10px; background: color-mix(in oklab, var(--card) 88%, var(--bg2) 12%);
     }
-    .lof-summary-card .v { font-size: 1.25rem; font-weight: 900; }
-    .lof-summary-card .k { font-size: .8125rem; color: var(--muted); font-weight: 700; }
-    .lof-summary-card .s { font-size: .8125rem; color: var(--muted); margin-top: 2px; }
+    .lof-summary-card .v { font-size: var(--fs-h2, 22px); font-weight: 900; }
+    .lof-summary-card .k { font-size: var(--fs-note, 13px); color: var(--muted); font-weight: 700; }
+    .lof-summary-card .s { font-size: var(--fs-note, 13px); color: var(--muted); margin-top: 2px; }
 
     /* HNA deep-link in table jurisdiction cell — discreet but discoverable */
     .lof-hna-link {
       display: inline-block;
       margin-left: 6px;
       padding: 1px 8px;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 700;
       letter-spacing: .02em;
       border-radius: 9999px;
@@ -931,7 +931,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       padding: 8px 14px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: .85rem;
+      font-size: var(--fs-small, 14px);
       text-decoration: none;
       border: 1px solid var(--border);
       transition: transform .1s, box-shadow .15s, background .15s;
@@ -960,7 +960,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       color: var(--accent);
     }
 
-    .lof-loading { color: var(--muted); font-size: .9rem; padding: 16px 0; text-align: center; }
+    .lof-loading { color: var(--muted); font-size: var(--fs-small, 14px); padding: 16px 0; text-align: center; }
 
     /* Civic-capacity inline cell (table) */
     .lof-civic-cell {
@@ -980,13 +980,13 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .lof-prop123-pill {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 2px 8px; border-radius: 9999px;
-      font-size: .8125rem; font-weight: 700;
+      font-size: var(--fs-note, 13px); font-weight: 700;
       white-space: nowrap;
     }
     /* F181 — token-based dual-mode AA-verified */
     .lof-prop123-yes { background: var(--good-dim); color: var(--good); }
     .lof-prop123-no  { background: var(--bg2);      color: var(--muted); }
-    .lof-prop123-na  { background: var(--bg2); color: var(--muted); border: 1px dashed var(--border); font-size: .8125rem; }
+    .lof-prop123-na  { background: var(--bg2); color: var(--muted); border: 1px dashed var(--border); font-size: var(--fs-note, 13px); }
     .lof-prop123-unk { background: var(--bg2); color: var(--muted); border: 1px dashed var(--border); }
 
     /* F11: Mobile-responsive table. Columns ranked by data-priority:
@@ -1009,13 +1009,13 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
          detail panel per row. Now: keep secondary visible (6 columns total),
          compact the padding, and let .lof-table-wrap (overflow-x: auto)
          do horizontal scroll. Tertiary columns still hidden below 900px. */
-      .lof-table th, .lof-table td { padding: 6px 6px; font-size: .82rem; }
-      .lof-table thead th { font-size: .8125rem; letter-spacing: .01em; }
+      .lof-table th, .lof-table td { padding: 6px 6px; font-size: var(--fs-note, 13px); }
+      .lof-table thead th { font-size: var(--fs-note, 13px); letter-spacing: .01em; }
       /* HNA link stacks below the jurisdiction name to keep that column narrow. */
       .lof-table .lof-hna-link {
         display: block;
         margin: 2px 0 0;
-        font-size: .8125rem; padding: 1px 5px;
+        font-size: var(--fs-note, 13px); padding: 1px 5px;
         width: max-content;
       }
       /* Hint that horizontal scroll is available — a soft fade on the right edge. */
@@ -1032,18 +1032,18 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
         background: linear-gradient(to right, transparent, var(--card, #fff) 80%);
         opacity: 0.85;
       }
-      .lof-juris-sub { font-size: .8125rem; line-height: 1.25; }
-      .lof-capture-pill { padding: 1px 5px; font-size: .8125rem; }
-      .lof-score-cell { padding: 2px 6px; font-size: .9rem; min-width: 28px; }
+      .lof-juris-sub { font-size: var(--fs-note, 13px); line-height: 1.25; }
+      .lof-capture-pill { padding: 1px 5px; font-size: var(--fs-note, 13px); }
+      .lof-score-cell { padding: 2px 6px; font-size: var(--fs-small, 14px); min-width: 28px; }
     }
     .lof-juris-sub {
-      font-size: .8125rem; color: var(--muted);
+      font-size: var(--fs-note, 13px); color: var(--muted);
       margin-top: 2px; line-height: 1.3;
     }
     .lof-juris-type { text-transform: capitalize; }
     .lof-juris-badge-mini {
       display: inline-block; padding: 0 5px;
-      font-size: .8125rem; font-weight: 700;
+      font-size: var(--fs-note, 13px); font-weight: 700;
       border-radius: 4px; background: var(--bg2);
       color: var(--accent);
       vertical-align: 1px;
@@ -1087,7 +1087,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .lof-capture-pill {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 2px 8px; border-radius: 9999px;
-      font-size: .8125rem; font-weight: 700;
+      font-size: var(--fs-note, 13px); font-weight: 700;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
@@ -1095,7 +1095,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .lof-capture-strong { background: var(--good-dim); color: var(--good); }
     .lof-capture-mod    { background: var(--good-dim); color: var(--good); opacity: .85; }
     .lof-capture-neg    { background: var(--warn-dim); color: var(--warn); }
-    .lof-capture-na     { background: var(--bg2); color: var(--muted); border: 1px dashed var(--border); font-size: .8125rem; }
+    .lof-capture-na     { background: var(--bg2); color: var(--muted); border: 1px dashed var(--border); font-size: var(--fs-note, 13px); }
 
     /* F92 — Housing-policy progress pills (HNA / Land / Fund / Fee).
        Compact 4-pill cluster per jurisdiction. Click a pill to open the
@@ -1108,7 +1108,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .lof-progress-pill {
       display: inline-flex; align-items: center; gap: 3px;
       padding: 1px 6px; border-radius: 9999px;
-      font-size: .8125rem; font-weight: 700;
+      font-size: var(--fs-note, 13px); font-weight: 700;
       letter-spacing: .02em;
       text-decoration: none; cursor: help;
       border: 1px solid transparent;
@@ -1116,8 +1116,8 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     }
     .lof-progress-pill[href] { cursor: pointer; }
     .lof-progress-pill[href]:hover { filter: brightness(0.92); text-decoration: none; }
-    .lof-progress-mark { font-size: .8125rem; line-height: 1; }
-    .lof-progress-short { font-size: .8125rem; opacity: .95; }
+    .lof-progress-mark { font-size: var(--fs-note, 13px); line-height: 1; }
+    .lof-progress-short { font-size: var(--fs-note, 13px); opacity: .95; }
     /* #2038 — the 18-24% tints put --warn and --accent text under 4.5:1;
        10% keeps each label >= 4.5:1 in both modes (same for R1 / W badges). */
     .lof-progress-active      { background: color-mix(in oklab, var(--good) 10%, var(--card) 90%); color: var(--good); }
@@ -1126,7 +1126,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .lof-progress-stale       { background: var(--bg2); color: var(--muted); border-color: var(--border); }
     .lof-progress-unknown     { background: var(--bg2); color: var(--muted); border-color: var(--border); }
     .lof-progress-none        { background: transparent; color: var(--muted); border-color: var(--border); }
-    .lof-progress-na          { color: var(--muted); font-size: .9rem; }
+    .lof-progress-na          { color: var(--muted); font-size: var(--fs-small, 14px); }
     /* On mid widths, collapse the 4-letter short tag and keep only the
        symbol so the column doesn't blow up table width. */
     @media (max-width: 1200px) {
@@ -1137,7 +1137,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     /* Nearest-LIHTC list */
     .lof-nearest-list {
       margin: 4px 0 0; padding-left: 18px;
-      font-size: .85rem; line-height: 1.5;
+      font-size: var(--fs-small, 14px); line-height: 1.5;
     }
     .lof-nearest-list li { margin: 4px 0; }
 
@@ -1147,7 +1147,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       padding: 6px 10px;
       border-left: 3px solid var(--warn);
       background: color-mix(in oklab, var(--warn) 6%, var(--card) 94%);
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       color: var(--text);
       border-radius: 0 6px 6px 0;
     }
@@ -1156,12 +1156,12 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     /* Civic-capacity panel (detail) */
     .lof-section-h {
       display: flex; align-items: center; justify-content: space-between;
-      margin: 18px 0 8px; font-size: .95rem;
+      margin: 18px 0 8px; font-size: var(--fs-body, 16px);
       padding-bottom: 4px; border-bottom: 1px solid var(--border);
     }
     .lof-detail-civic {
       margin-top: 6px;
-      font-size: .88rem;
+      font-size: var(--fs-small, 14px);
     }
     .lof-civic-row {
       display: grid;
@@ -1173,24 +1173,24 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       grid-template-columns: 1fr;
       gap: 4px;
     }
-    .lof-civic-label { color: var(--muted); font-weight: 600; font-size: .82rem; }
+    .lof-civic-label { color: var(--muted); font-weight: 600; font-size: var(--fs-note, 13px); }
     .lof-civic-check { text-align: center; font-weight: 800; }
     .lof-civic-yes   { color: var(--good); }
     .lof-civic-no    { color: var(--muted); }
-    .lof-civic-extra { color: var(--text); font-size: .85rem; }
-    .lof-civic-sub   { color: var(--muted); font-size: .8125rem; }
+    .lof-civic-extra { color: var(--text); font-size: var(--fs-small, 14px); }
+    .lof-civic-sub   { color: var(--muted); font-size: var(--fs-note, 13px); }
     .lof-civic-list {
       margin: 4px 0 0; padding-left: 18px;
-      font-size: .85rem;
+      font-size: var(--fs-small, 14px);
     }
     .lof-civic-list li { margin: 4px 0; }
     .lof-civic-score-badge {
       display: inline-block; padding: 2px 10px; border-radius: 9999px;
-      font-size: .8125rem; font-weight: 800;
+      font-size: var(--fs-note, 13px); font-weight: 800;
     }
     .lof-pill {
       display: inline-block; padding: 0 6px; border-radius: 9999px;
-      font-size: .8125rem; font-weight: 700;
+      font-size: var(--fs-note, 13px); font-weight: 700;
       background: var(--bg2); color: var(--text); border: 1px solid var(--border);
     }
     .lof-pill--accent {
@@ -1217,7 +1217,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       background: color-mix(in oklab, var(--card) 92%, var(--bg2) 8%);
       color: var(--text);
       text-decoration: none;
-      font-size: .82rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 700;
       transition: transform .1s, box-shadow .15s, background .15s;
     }
@@ -1229,7 +1229,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     }
     .lof-news-btn span {
       display: block;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 500;
       color: var(--muted);
       margin-top: 2px;
@@ -1246,12 +1246,12 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     }
     .lof-meth-header h2 {
       margin: 0 0 6px;
-      font-size: 1.4rem;
+      font-size: var(--fs-h2, 22px);
       letter-spacing: -0.01em;
     }
     .lof-meth-lede {
       margin: 0 0 6px;
-      font-size: .95rem;
+      font-size: var(--fs-body, 16px);
       color: var(--muted);
       line-height: 1.5;
     }
@@ -1268,13 +1268,13 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     }
     .lof-meth-block p {
       margin: 6px 0;
-      font-size: .9rem;
+      font-size: var(--fs-small, 14px);
       line-height: 1.55;
     }
     .lof-meth-list, .lof-meth-decision, .lof-meth-caveats, .lof-meth-sources {
       margin: 8px 0;
       padding-left: 22px;
-      font-size: .9rem;
+      font-size: var(--fs-small, 14px);
       line-height: 1.55;
     }
     .lof-meth-list li, .lof-meth-decision li, .lof-meth-caveats li, .lof-meth-sources li {
@@ -1283,17 +1283,17 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .lof-meth-dimensions {
       margin: 10px 0;
       padding-left: 22px;
-      font-size: .9rem;
+      font-size: var(--fs-small, 14px);
       line-height: 1.6;
     }
     .lof-meth-dimensions li { margin: 10px 0; }
-    .lof-meth-dimensions li em { color: var(--muted); font-style: normal; font-size: .82rem; }
+    .lof-meth-dimensions li em { color: var(--muted); font-style: normal; font-size: var(--fs-note, 13px); }
 
     .lof-meth-table {
       width: 100%;
       margin: 10px 0;
       border-collapse: collapse;
-      font-size: .85rem;
+      font-size: var(--fs-small, 14px);
     }
     /* F23/F31: methodology tables (esp. the 7-column weight table) overflow
        on narrow viewports. display:block + overflow-x:auto lets the table
@@ -1320,7 +1320,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       border: 1px solid var(--border);
       text-align: left;
     }
-    .lof-meth-table th { font-weight: 700; font-size: .8125rem; color: var(--muted); }
+    .lof-meth-table th { font-weight: 700; font-size: var(--fs-note, 13px); color: var(--muted); }
     .lof-meth-table tr:nth-child(even) td {
       background: color-mix(in oklab, var(--card) 97%, var(--bg2) 3%);
     }
@@ -1331,7 +1331,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       border: 1px solid color-mix(in oklab, var(--accent) 30%, var(--border) 70%);
       border-radius: 8px;
       background: color-mix(in oklab, var(--accent) 4%, var(--card) 96%);
-      font-size: .87rem;
+      font-size: var(--fs-small, 14px);
       line-height: 1.55;
     }
     .lof-meth-howto h4 { color: var(--accent); }
@@ -1345,7 +1345,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     }
     .lof-meth-glossary summary:hover { color: var(--accent); }
 
-    .lof-meth-weight-table { font-size: .8125rem; }
+    .lof-meth-weight-table { font-size: var(--fs-note, 13px); }
     .lof-meth-weight-table th, .lof-meth-weight-table td {
       padding: 5px 7px;
       white-space: nowrap;
@@ -1372,7 +1372,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       padding: 8px 12px;
       border-left: 3px solid color-mix(in oklab, var(--accent) 60%, var(--border) 40%);
       background: color-mix(in oklab, var(--accent) 5%, var(--card) 95%);
-      font-size: .84rem;
+      font-size: var(--fs-note, 13px);
       line-height: 1.5;
       border-radius: 0 6px 6px 0;
     }
@@ -1380,7 +1380,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       margin: 22px 0 0;
       padding-top: 16px;
       border-top: 1px solid color-mix(in oklab, var(--border) 60%, transparent 40%);
-      font-size: .82rem;
+      font-size: var(--fs-note, 13px);
       color: var(--muted);
     }
     .lof-meth-footer a { font-weight: 700; }
@@ -1458,13 +1458,13 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     <div id="ofActiveJurisdictionBanner" hidden
          style="background:var(--accent-dim);border:1px solid var(--accent);border-radius:var(--radius);
                 padding:.6rem 1rem;margin:.5rem 18px;max-width:1400px;display:flex;align-items:center;
-                justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.88rem;">
+                justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:var(--fs-small, 14px);">
       <span style="flex:1;min-width:240px;color:var(--accent);line-height:1.5;">
         📍 <strong>Active jurisdiction:</strong> <span id="ofActiveJurisdictionName">—</span>
         <span style="color:var(--muted);font-weight:400;">(from your current workflow)</span>
       </span>
       <button id="ofActiveJurisdictionShow" type="button"
-              style="padding:5px 12px;background:var(--accent);color:var(--on-accent,#fff);border:none;border-radius:var(--radius-sm);font-weight:600;font-size:.82rem;cursor:pointer;">
+              style="padding:5px 12px;background:var(--accent);color:var(--on-accent,#fff);border:none;border-radius:var(--radius-sm);font-weight:600;font-size:var(--fs-note, 13px);cursor:pointer;">
         Show in table →
       </button>
     </div>
@@ -1531,11 +1531,11 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     <!-- F152 — Developer Pipeline teaser strip.
          One-line discoverability link to the public methodology page so
          OF readers see how this ranking fits into the larger pipeline. -->
-    <aside class="developer-pipeline-teaser" style="background:color-mix(in oklab, var(--accent) 6%, var(--card) 94%);border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:.7rem 1.1rem;margin:.5rem 18px;max-width:1400px;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.88rem;">
+    <aside class="developer-pipeline-teaser" style="background:color-mix(in oklab, var(--accent) 6%, var(--card) 94%);border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:.7rem 1.1rem;margin:.5rem 18px;max-width:1400px;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:var(--fs-small, 14px);">
       <span style="flex:1;min-width:240px;color:var(--text);line-height:1.5;">
         New: <strong style="color:var(--accent);">The Affordable Housing Pipeline</strong> — see how Opportunity Finder fits into the eight-stage public methodology for affordable housing development.
       </span>
-      <a href="pipeline.html" style="display:inline-block;padding:.4rem .85rem;background:var(--accent);color:var(--on-accent,#fff);border-radius:var(--radius);text-decoration:none;font-weight:700;font-size:.82rem;white-space:nowrap;">Read the methodology →</a>
+      <a href="pipeline.html" style="display:inline-block;padding:.4rem .85rem;background:var(--accent);color:var(--on-accent,#fff);border-radius:var(--radius);text-decoration:none;font-weight:700;font-size:var(--fs-note, 13px);white-space:nowrap;">Read the methodology →</a>
     </aside>
 
     <!-- F147 — QAP "next deadline" callout above the fold so every
@@ -1571,7 +1571,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
         financing, which favors larger places. You can sort the list by score, by the year a
         place last won a credit award, by need or by population.
       </p>
-      <p style="font-size:.82rem;color:var(--muted);margin-top:.25rem;margin-bottom:var(--sp2);" role="note">
+      <p style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.25rem;margin-bottom:var(--sp2);" role="note">
         <strong>Screening tool only.</strong> A score is a starting point for finding a site, not a
         decision. Choosing a real site still takes the market study CHFA requires, which defines
         the project's market area (PMA), and the developer's own financial review. Everything here
@@ -1599,7 +1599,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       </div>
     </section>
 
-    <div id="lofStatusBanner" style="font-size:.86rem; color:var(--muted); padding:.4rem 0;">
+    <div id="lofStatusBanner" style="font-size:var(--fs-small, 14px); color:var(--muted); padding:.4rem 0;">
       Loading data…
     </div>
 
@@ -1748,7 +1748,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
                   autocomplete="off" spellcheck="false"
                   style="width:100%;padding:.4rem .55rem;border-radius:5px;
                   border:1px solid var(--border);background:var(--bg2);
-                  color:var(--text);font-size:.85rem;">
+                  color:var(--text);font-size:var(--fs-small, 14px);">
                 <p class="lof-filter-help">
                   Type 2+ characters to narrow the table. Clear to see all jurisdictions.
                 </p>
@@ -1930,9 +1930,9 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
              explicit. Updates every recompute pass with current counts and
              active filter labels. -->
         <div id="lofResultsStatus" class="lof-results-status" aria-live="polite"
-             style="margin:0.5rem 0 0.75rem;padding:0.55rem 0.85rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:0.88rem;color:var(--text);display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;">
+             style="margin:0.5rem 0 0.75rem;padding:0.55rem 0.85rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:var(--fs-small, 14px);color:var(--text);display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;">
           <span><strong id="lofResultsCount">—</strong> of <span id="lofResultsTotal">—</span> jurisdictions</span>
-          <span id="lofResultsFilters" style="color:var(--muted);font-size:.83rem;"></span>
+          <span id="lofResultsFilters" style="color:var(--muted);font-size:var(--fs-note, 13px);"></span>
         </div>
 
         <!-- F121 — CHFA repeat-submittal watchlist callout. Renders 9 HIGH-signal
@@ -1945,15 +1945,15 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
              chfa-watchlist.json fetch that drives the W badge in the main
              table; hides itself if the data file is unavailable. -->
         <div id="lofWatchlistCallout" hidden
-             style="margin:0.5rem 0 0.75rem;padding:0.7rem 0.95rem;background:color-mix(in oklab, var(--warn) 6%, var(--card) 94%);border:1px solid color-mix(in oklab, var(--warn) 25%, var(--border) 75%);border-radius:8px;font-size:0.85rem;color:var(--text);line-height:1.5;">
+             style="margin:0.5rem 0 0.75rem;padding:0.7rem 0.95rem;background:color-mix(in oklab, var(--warn) 6%, var(--card) 94%);border:1px solid color-mix(in oklab, var(--warn) 25%, var(--border) 75%);border-radius:8px;font-size:var(--fs-small, 14px);color:var(--text);line-height:1.5;">
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.4rem;">
-            <strong style="color:var(--warn);font-size:.92rem;">
+            <strong style="color:var(--warn);font-size:var(--fs-small, 14px);">
               <span class="lof-watchlist-badge" style="cursor:default;margin-left:0;">W</span>
               Communities likely returning to CHFA in a near-term round <span style="font-weight:400;color:var(--muted);">— a public-records planning signal</span>
             </strong>
-            <a href="data/policy/chfa-watchlist.json" target="_blank" rel="noopener" style="font-size:.8125rem;color:var(--muted);">raw data →</a>
+            <a href="data/policy/chfa-watchlist.json" target="_blank" rel="noopener" style="font-size:var(--fs-note, 13px);color:var(--muted);">raw data →</a>
           </div>
-          <p style="margin:0 0 .4rem;color:var(--muted);font-size:.83rem;">
+          <p style="margin:0 0 .4rem;color:var(--muted);font-size:var(--fs-note, 13px);">
             Most of these communities are not on the main list above because they do not carry QCT+DDA basis-boost designations. Four publicly observable signals — years since the community's last CHFA-supported award, documented housing need, Prop 123 commitment, and multi-phase project sequencing visible in CHFA's portfolio — suggest near-term housing-credit activity may be plausible. This is a public-records planning signal, not a prediction of how CHFA will score any application.
           </p>
           <ul id="lofWatchlistList" style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.4rem .55rem;"></ul>
@@ -2153,7 +2153,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
 
             </ol>
 
-            <p class="lof-meth-note" id="lofMethLocalSupport" style="margin-top:14px; padding:10px 12px; background:var(--bg2); border-radius:8px; font-size:.85rem; line-height:1.55;">
+            <p class="lof-meth-note" id="lofMethLocalSupport" style="margin-top:14px; padding:10px 12px; background:var(--bg2); border-radius:8px; font-size:var(--fs-small, 14px); line-height:1.55;">
               <strong>Local support bonus — up to +6 points on top of the composite.</strong>
               A place earns +2 for each kind of dated, sourced evidence that its government backs
               affordable housing: an adopted housing plan or needs assessment with affordable-housing
@@ -2169,7 +2169,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
               jurisdiction's own minutes, resolutions or plans).
             </p>
 
-            <p class="lof-meth-note" style="margin-top:14px; padding:10px 12px; background:var(--bg2); border-radius:8px; font-size:.85rem; line-height:1.55;">
+            <p class="lof-meth-note" style="margin-top:14px; padding:10px 12px; background:var(--bg2); border-radius:8px; font-size:var(--fs-small, 14px); line-height:1.55;">
               <strong>Two more signals show up as columns but not in the composite score</strong> —
               <em>Market Capture</em> (the gap between FMR market rent and LIHTC 60% AMI max rent —
               tells you whether the deal can pencil at 60% AMI or needs a deeper mix) and
@@ -2178,7 +2178,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
               decision-critical thresholds rather than smooth gradients.
             </p>
 
-            <div class="lof-meth-note" style="margin-top:14px; padding:12px 14px; background:var(--bg2); border-left:3px solid var(--accent); border-radius:0 8px 8px 0; font-size:.85rem; line-height:1.55;">
+            <div class="lof-meth-note" style="margin-top:14px; padding:12px 14px; background:var(--bg2); border-left:3px solid var(--accent); border-radius:0 8px 8px 0; font-size:var(--fs-small, 14px); line-height:1.55;">
               <strong>Does HUD FMR match CHFA's rent requirement?</strong>
               <p style="margin:.4rem 0;">
                 <strong>No — they're related but different numbers.</strong>
@@ -2328,8 +2328,8 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
             </div>
 
             <details class="lof-meth-glossary" style="margin:10px 0 6px;">
-              <summary style="cursor:pointer; font-weight:700; font-size:.86rem;">What each column / row means →</summary>
-              <div style="margin-top:8px; font-size:.85rem; line-height:1.55;">
+              <summary style="cursor:pointer; font-weight:700; font-size:var(--fs-small, 14px);">What each column / row means →</summary>
+              <div style="margin-top:8px; font-size:var(--fs-small, 14px); line-height:1.55;">
                 <p style="margin:6px 0;"><strong>Columns — deal types:</strong></p>
                 <ul style="margin:4px 0 8px; padding-left:22px;">
                   <li><strong>9% Competitive</strong> — annual capped-allocation tax credits awarded by CHFA through a competitive scoring round. CHFA funds about 12–14 developments a year, roughly half of the 23–32 applications it received in 2024–2026 (<a href="https://www.chfainfo.com/rental-housing/housing-credit/awards" target="_blank" rel="noopener">CHFA applicant and award reports</a>). Geographic distribution is heavily scored in the QAP.</li>
@@ -2356,8 +2356,8 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
                  results table. Folded into a <details> so it doesn't compete
                  with the scoring methodology above. -->
             <details class="lof-meth-glossary" style="margin:10px 0 6px;">
-              <summary style="cursor:pointer; font-weight:700; font-size:.86rem;">Row badges — what "R1" and "W" mean →</summary>
-              <div style="margin-top:8px; font-size:.85rem; line-height:1.55;">
+              <summary style="cursor:pointer; font-weight:700; font-size:var(--fs-small, 14px);">Row badges — what "R1" and "W" mean →</summary>
+              <div style="margin-top:8px; font-size:var(--fs-small, 14px); line-height:1.55;">
                 <p style="margin:6px 0;">
                   <span class="lof-r1-badge" style="cursor:default;">R1</span>
                   &nbsp;<strong>CHFA 2026 Round One award.</strong> Bridge-file
@@ -2463,7 +2463,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
           <!-- Score bands -->
           <div class="lof-meth-block">
             <h3>Output bands</h3>
-            <p style="font-size:.85rem;color:var(--muted);margin-bottom:.4rem;">These bands describe where each community sits in a public-data readiness lens — not a public ranking of communities. Every community can move between bands as plans, partnerships, and funding postures evolve.</p>
+            <p style="font-size:var(--fs-small, 14px);color:var(--muted);margin-bottom:.4rem;">These bands describe where each community sits in a public-data readiness lens — not a public ranking of communities. Every community can move between bands as plans, partnerships, and funding postures evolve.</p>
             <table class="lof-meth-table">
               <thead><tr><th>Score</th><th>Band</th><th>Letter</th><th>Interpretation</th></tr></thead>
               <tbody>

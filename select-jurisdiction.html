@@ -25,7 +25,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .sj-product legend { padding: 0 6px; font-weight: 700; }
     .sj-product__opt { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 6px 0; cursor: pointer; }
     .sj-product__opt input { margin-top: 4px; flex-shrink: 0; width: 18px; height: 18px; }
-    .sj-product__desc { display: block; color: var(--muted); font-size: .86rem; line-height: 1.45; }
+    .sj-product__desc { display: block; color: var(--muted); font-size: var(--fs-small, 14px); line-height: 1.45; }
   </style>
   <script src="js/path-resolver.js"></script>
   <script src="js/config.js"></script>
@@ -288,8 +288,8 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     <section class="hna-continue-panel" id="sjContinuePanel" style="max-width:1200px;margin:28px auto 0;padding:0 18px 40px;">
       <div class="hna-continue-panel__inner" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:var(--card);border:1px solid var(--border);border-radius:10px;flex-wrap:wrap;">
         <div class="hna-continue-panel__text" style="flex:1;min-width:200px;">
-          <strong style="display:block;margin-bottom:4px;font-size:1rem;">Ready to continue?</strong>
-          <span id="sjContinuePanelDesc" style="font-size:.88rem;color:var(--muted);">Select a county above to begin your Housing Needs Assessment.</span>
+          <strong style="display:block;margin-bottom:4px;font-size:var(--fs-body, 16px);">Ready to continue?</strong>
+          <span id="sjContinuePanelDesc" style="font-size:var(--fs-small, 14px);color:var(--muted);">Select a county above to begin your Housing Needs Assessment.</span>
         </div>
         <div class="hna-continue-panel__actions" style="display:flex;gap:10px;flex-wrap:wrap;">
           <button class="btn btn-primary" id="sjContinuePanelBtn" type="button" disabled

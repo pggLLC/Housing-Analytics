@@ -69,7 +69,7 @@ html { overflow-x: clip; }
 html:root { color-scheme: normal; }
 body:is(.member-page, .chrome-page) { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
 body:is(.member-page, .chrome-page) main:focus { outline: none; }
-body:is(.member-page, .chrome-page) main h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; color: var(--ink); }
+body:is(.member-page, .chrome-page) main h1 { font-family: var(--font-display); font-size: var(--fs-title, 36px); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; color: var(--ink); }
 body:is(.member-page, .chrome-page) main h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
 body:is(.member-page, .chrome-page) main :is(button, a, input, select, textarea, summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 body:is(.member-page, .chrome-page) main a:not([class]) { color: var(--pine); }
@@ -83,7 +83,7 @@ body:is(.member-page, .chrome-page) :is(#devNav, #devSubNav) a { color: var(--in
 body:is(.member-page, .chrome-page) :is(#devNav, #devSubNav) a:hover { color: var(--ink); border-bottom-color: var(--line-strong); }
 body:is(.member-page, .chrome-page) #devNav a[aria-current],
 body:is(.member-page, .chrome-page) #devSubNav a[aria-current] { color: var(--green); background: none; box-shadow: none; border-bottom-color: var(--green); font-weight: 600; }
-body:is(.member-page, .chrome-page) #devSubNav { font-size: 15px; }
+body:is(.member-page, .chrome-page) #devSubNav { font-size: var(--fs-body, 16px); }
 body:is(.member-page, .chrome-page) #devNav .dev-nav-badge { background: var(--tint-rust); color: var(--text-rust); }
 
 /* 5. The member home page. */
@@ -91,15 +91,15 @@ body:is(.member-page, .chrome-page) #devNav .dev-nav-badge { background: var(--t
 body:is(.member-page, .chrome-page) .ib-hero { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
 @media (max-width: 640px) { body:is(.member-page, .chrome-page) .ib-hero { padding: 1rem; } }
 body:is(.member-page, .chrome-page) .ib-hero h1 { margin: 0 0 .5rem; }
-body:is(.member-page, .chrome-page) .ib-hero p, body:is(.member-page, .chrome-page) .ib-start { color: var(--ink); font-size: 17px; }
+body:is(.member-page, .chrome-page) .ib-hero p, body:is(.member-page, .chrome-page) .ib-start { color: var(--ink); font-size: var(--fs-h3, 18px); }
 body:is(.member-page, .chrome-page) :is(.ib-stat, .ib-section-card) { background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: none; }
-body:is(.member-page, .chrome-page) .ib-stat-label { color: var(--ink-soft); text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; }
+body:is(.member-page, .chrome-page) .ib-stat-label { color: var(--ink-soft); text-transform: none; letter-spacing: 0; font-size: var(--fs-small, 14px); font-weight: 600; }
 body:is(.member-page, .chrome-page) .ib-stat-value { font-family: var(--font-display); font-weight: 600; color: var(--ink); }
-body:is(.member-page, .chrome-page) .ib-section-card h2 { font-size: 20px !important; }
-body:is(.member-page, .chrome-page) .ib-section-card h2 .meta { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 14px; color: var(--ink-soft); }
+body:is(.member-page, .chrome-page) .ib-section-card h2 { font-size: var(--fs-h2, 22px) !important; }
+body:is(.member-page, .chrome-page) .ib-section-card h2 .meta { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: var(--fs-small, 14px); color: var(--ink-soft); }
 body:is(.member-page, .chrome-page) .ib-priority-rank { background: var(--green); color: var(--on-fill); }
 body:is(.member-page, .chrome-page) .ib-quick-link { background: var(--card); border: 1px solid var(--line); border-radius: 10px; color: var(--ink); }
 body:is(.member-page, .chrome-page) .ib-quick-link:hover { border-color: var(--green); background: var(--tint); transform: none; }
 body:is(.member-page, .chrome-page) .ib-quick-link strong { color: var(--pine); }
-body:is(.member-page, .chrome-page) .ib-quick-link > span { display: block; color: var(--ink-soft); font-size: 15px; margin-top: .2rem; }
-body:is(.member-page, .chrome-page) .ib-quick-link .ib-new { display: inline; margin: 0 0 0 .4rem; font-size: 12px; font-weight: 600; color: var(--green); }
+body:is(.member-page, .chrome-page) .ib-quick-link > span { display: block; color: var(--ink-soft); font-size: var(--fs-body, 16px); margin-top: .2rem; }
+body:is(.member-page, .chrome-page) .ib-quick-link .ib-new { display: inline; margin: 0 0 0 .4rem; font-size: var(--fs-note, 13px); font-weight: 600; color: var(--green); }

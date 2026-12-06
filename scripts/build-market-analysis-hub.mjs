@@ -108,7 +108,8 @@ export function build(src, hubPage, palette) {
   // 2. Header and footer.
   swap(/<header class="site-header">[\s\S]*?<\/header>/, chrome.header, 'the header navigation.js fills');
   swap(/<footer id="site-footer"><\/footer>/, chrome.footer, 'the footer navigation.js fills');
-  swap(/<body([^>]*)>/, '<body$1 data-menu="deal" class="tool-page">', 'a body');
+  // The source page is already marked tool-page (shared title size, Release 3); keep one class attribute.
+  swap(/<body([^>]*?)(?: class="tool-page")?>/, '<body$1 data-menu="deal" class="tool-page">', 'a body');
 
   // 3. Scripts the new header replaces.
   DROPPED_SCRIPTS.forEach(f => {

@@ -7,7 +7,7 @@
    Hero controls
    ---------------------------------------------------------------- */
 .hna-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.hna-hero h1 { margin: 0; font-size: 1.35rem; }
+.hna-hero h1 { margin: 0; }
 .hna-hero p { margin: .35rem 0 0; color: var(--muted); }
 .hna-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .hna-controls select,
@@ -32,7 +32,7 @@
    Cards
    ---------------------------------------------------------------- */
 .chart-card { border: 1px solid var(--border); background: var(--card); border-radius: 16px; padding: 14px; }
-.chart-card h2 { margin: 0 0 8px; font-size: 1.05rem; }
+.chart-card h2 { margin: 0 0 8px; font-size: var(--fs-body, 16px); }
 .chart-card p { margin: .35rem 0; color: var(--muted); }
 
 /* ----------------------------------------------------------------
@@ -43,18 +43,18 @@
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .stat { border: 1px solid var(--border); border-radius: 14px; padding: 10px; background: color-mix(in oklab, var(--card) 82%, var(--bg2) 18%); text-align: center; }
-.stat .k { font-size: .86rem; color: var(--muted); font-weight: 700; }
-.stat .v { margin-top: 4px; font-size: 1.1rem; font-weight: 900; color: var(--text); }
-.stat .s { margin-top: 2px; font-size: .82rem; color: var(--muted); }
+.stat .k { font-size: var(--fs-small, 14px); color: var(--muted); font-weight: 700; }
+.stat .v { margin-top: 4px; font-size: var(--fs-h3, 18px); font-weight: 900; color: var(--text); }
+.stat .s { margin-top: 2px; font-size: var(--fs-note, 13px); color: var(--muted); }
 
 /* Affordability Gap row — 7 AMI bands (30/40/50/60/70/80/100) need a
    tighter grid than the default 4-column .stats. At wide widths show
    all 7 in a single row; collapse progressively below. */
 .stats--ami { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .stats--ami .stat { padding: 8px 6px; }
-.stats--ami .stat .k { font-size: .8125rem; }
-.stats--ami .stat .v { font-size: 1rem; }
-.stats--ami .stat .s { font-size: .8125rem; line-height: 1.25; }
+.stats--ami .stat .k { font-size: var(--fs-note, 13px); }
+.stats--ami .stat .v { font-size: var(--fs-body, 16px); }
+.stats--ami .stat .s { font-size: var(--fs-note, 13px); line-height: 1.25; }
 @media (max-width: 1280px) {
   .stats--ami { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
@@ -68,7 +68,7 @@
   background: color-mix(in oklab, var(--card) 92%, var(--bg2) 8%);
   border-style: dashed;
 }
-.stats--ami-tier .stat .v { font-size: .95rem; font-weight: 800; }
+.stats--ami-tier .stat .v { font-size: var(--fs-body, 16px); font-weight: 800; }
 
 /* ----------------------------------------------------------------
    Map and chart containers
@@ -160,7 +160,7 @@ details summary { cursor: pointer; font-weight: 900; color: var(--text); }
   padding: 6px 0;
 }
 .hna-overlay-label {
-  font-size: .82rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 700;
   color: var(--muted);
   margin-right: 2px;
@@ -185,7 +185,7 @@ details summary { cursor: pointer; font-weight: 900; color: var(--text); }
   border: 1.5px solid var(--border);
   background: var(--card);
   cursor: pointer;
-  font-size: .84rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 600;
   user-select: none;
   transition: background .15s, border-color .15s, opacity .15s, color .15s;
@@ -232,14 +232,14 @@ details summary { cursor: pointer; font-weight: 900; color: var(--text); }
 }
 .hna-layer-status {
   color: var(--muted);
-  font-size: .82rem;
+  font-size: var(--fs-note, 13px);
   font-style: italic;
   margin-left: 4px;
 }
 /* ----------------------------------------------------------------
    Pill badge
    ---------------------------------------------------------------- */
-.pill { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: color-mix(in oklab, var(--card) 80%, var(--accent) 20%); font-weight: 900; font-size: .82rem; }
+.pill { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: color-mix(in oklab, var(--card) 80%, var(--accent) 20%); font-weight: 900; font-size: var(--fs-note, 13px); }
 
 /* ----------------------------------------------------------------
    Headship segmented control (native radio inputs styled as buttons)
@@ -281,7 +281,7 @@ details summary { cursor: pointer; font-weight: 900; color: var(--text); }
   min-width: 44px;
   cursor: pointer;
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: var(--fs-small, 14px);
   transition: background 0.2s ease, color 0.2s ease;
   color: var(--text);
 }
@@ -315,7 +315,7 @@ details summary { cursor: pointer; font-weight: 900; color: var(--text); }
 .headship-unavailable-note {
   margin: 8px 0 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--fs-small, 14px);
   line-height: 1.4;
 }
 
@@ -323,7 +323,7 @@ details summary { cursor: pointer; font-weight: 900; color: var(--text); }
    Labor Market section
    ---------------------------------------------------------------- */
 .labor-market-section { margin-top: 14px; }
-.labor-market-section h2 { margin: 0 0 10px; font-size: 1.05rem; }
+.labor-market-section h2 { margin: 0 0 10px; font-size: var(--fs-body, 16px); }
 
 .metric-cards {
   display: grid;
@@ -349,10 +349,10 @@ details summary { cursor: pointer; font-weight: 900; color: var(--text); }
   background: color-mix(in oklab, var(--card) 82%, var(--bg2) 18%);
   text-align: center;
 }
-.metric-card .mc-label { font-size: .84rem; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
-.metric-card .mc-value { font-size: 1.3rem; font-weight: 900; color: var(--text); }
-.metric-card .mc-value--text { font-size: 1rem; line-height: 1.25; }
-.metric-card .mc-sub { font-size: .8125rem; color: var(--muted); margin-top: 2px; }
+.metric-card .mc-label { font-size: var(--fs-note, 13px); color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+.metric-card .mc-value { font-size: var(--fs-h2, 22px); font-weight: 900; color: var(--text); }
+.metric-card .mc-value--text { font-size: var(--fs-body, 16px); line-height: 1.25; }
+.metric-card .mc-sub { font-size: var(--fs-note, 13px); color: var(--muted); margin-top: 2px; }
 /* F132 — var(--accent2) in light mode is #c86f0d → 3.2:1 on white. Use a
    darker bronze in light mode; dark-mode keeps the brighter accent2. */
 .metric-card .mc-sub a.hna-source-link { color: #7c3d00; text-decoration: none; border-bottom: 1px dotted currentColor; }
@@ -362,7 +362,7 @@ html.dark-mode .metric-card .mc-sub a.hna-source-link { color: var(--accent2); }
 html.dark-mode .metric-card .mc-sub a.hna-source-link:hover,
 html.dark-mode .metric-card .mc-sub a.hna-source-link:focus { color: var(--accent); }
 /* Spans the full grid width — used for no-data fallback messages inside .metric-cards */
-.metric-cards-note { grid-column: 1 / -1; font-size: .9rem; color: var(--muted); }
+.metric-cards-note { grid-column: 1 / -1; font-size: var(--fs-small, 14px); color: var(--muted); }
 
 .chart-container { margin-bottom: 14px; }
 
@@ -370,8 +370,8 @@ html.dark-mode .metric-card .mc-sub a.hna-source-link:focus { color: var(--accen
    Prop 123 (C.R.S. 29-32) compliance section
    ---------------------------------------------------------------- */
 .prop123-section { margin-top: 0; }
-.prop123-section h2 { margin: 0 0 10px; font-size: 1.05rem; }
-.prop123-section h3 { margin: 0 0 6px; font-size: .95rem; font-weight: 700; color: var(--text); }
+.prop123-section h2 { margin: 0 0 10px; font-size: var(--fs-body, 16px); }
+.prop123-section h3 { margin: 0 0 6px; font-size: var(--fs-body, 16px); font-weight: 700; color: var(--text); }
 
 .prop123-cards-row {
   display: grid;
@@ -403,7 +403,7 @@ html.dark-mode .metric-card .mc-sub a.hna-source-link:focus { color: var(--accen
   gap: 5px;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: .82rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 700;
   margin-top: 6px;
 }
@@ -421,7 +421,7 @@ html.dark-mode .metric-card .mc-sub a.hna-source-link:focus { color: var(--accen
   background: var(--warn-dim, #fef3c7);
   color: var(--warn, #92400e);
   border-radius: 6px;
-  font-size: .9rem;
+  font-size: var(--fs-small, 14px);
 }
 
 .compliance-checklist { margin: 0; padding: 0; list-style: none; width: 100%; box-sizing: border-box; overflow-y: auto; max-height: 600px; }
@@ -436,7 +436,7 @@ html.dark-mode .metric-card .mc-sub a.hna-source-link:focus { color: var(--accen
   border-bottom: none;
   border-radius: 8px;
   border: 1px solid transparent;
-  font-size: .9rem;
+  font-size: var(--fs-small, 14px);
   color: var(--text);
   width: 100%;
   box-sizing: border-box;
@@ -450,7 +450,7 @@ html.dark-mode .metric-card .mc-sub a.hna-source-link:focus { color: var(--accen
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: .85rem;
+  font-size: var(--fs-small, 14px);
   padding-top: 2px;
 }
 .checklist-item > input[type="checkbox"]  { grid-column: 2; margin-top: 2px; }
@@ -477,10 +477,10 @@ html.dark-mode .metric-card .mc-sub a.hna-source-link:focus { color: var(--accen
 details.lr-section--collapsible { margin: var(--sp3) 0; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); }
 details.lr-section--collapsible > .lr-section__summary { cursor: pointer; padding: 12px 16px; display: flex; align-items: center; gap: 10px; list-style: none; user-select: none; }
 details.lr-section--collapsible > .lr-section__summary::-webkit-details-marker { display: none; }
-details.lr-section--collapsible > .lr-section__summary::before { content: "▸"; color: var(--muted); font-size: .9rem; transition: transform .15s ease; flex-shrink: 0; }
+details.lr-section--collapsible > .lr-section__summary::before { content: "▸"; color: var(--muted); font-size: var(--fs-small, 14px); transition: transform .15s ease; flex-shrink: 0; }
 details.lr-section--collapsible[open] > .lr-section__summary::before { transform: rotate(90deg); }
-details.lr-section--collapsible > .lr-section__summary h4 { margin: 0; font-size: 1rem; font-weight: 700; display: inline; }
-details.lr-section--collapsible .lr-section__hint { margin-left: auto; font-size: .8125rem; color: var(--muted); font-weight: 400; }
+details.lr-section--collapsible > .lr-section__summary h4 { margin: 0; font-size: var(--fs-body, 16px); font-weight: 700; display: inline; }
+details.lr-section--collapsible .lr-section__hint { margin-left: auto; font-size: var(--fs-note, 13px); color: var(--muted); font-weight: 400; }
 details.lr-section--collapsible > div { padding: 0 16px 16px; }
 details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1px solid var(--border); margin-bottom: 12px; }
 .checklist-item.done {
@@ -492,7 +492,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
 /* Status icon (✓, ⏳, ⚠️) */
 .checklist-status-icon {
   flex-shrink: 0;
-  font-size: .85rem;
+  font-size: var(--fs-small, 14px);
   margin-top: 3px;
   min-width: 18px;
   text-align: center;
@@ -508,7 +508,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
 
 /* Completed-on timestamp */
 .checklist-date-completed {
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   color: var(--muted);
   font-style: italic;
   margin-top: 2px;
@@ -544,7 +544,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   .checklist-item {
     gap: 10px;
     padding: 8px 10px;
-    font-size: .88rem;
+    font-size: var(--fs-small, 14px);
     line-height: 1.45;
   }
   /* superseded by the 24px floor above — 20px is below WCAG 2.5.8 */
@@ -557,17 +557,17 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
 }
 
 @media (max-width: 400px) {
-  .checklist-item { font-size: .84rem; }
-  .chfa-checklist-item { font-size: .84rem; }
+  .checklist-item { font-size: var(--fs-note, 13px); }
+  .chfa-checklist-item { font-size: var(--fs-note, 13px); }
 }
 
 .resources-section { margin-top: 0; }
 .resources-section ul { margin: 6px 0 0; padding: 0 0 0 1.2rem; }
-.resources-section li { margin: .35rem 0; color: var(--muted); font-size: .9rem; }
+.resources-section li { margin: .35rem 0; color: var(--muted); font-size: var(--fs-small, 14px); }
 .resources-section a { color: var(--text); text-decoration: underline; }
 
 .prop123-stat-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
-.prop123-stat { font-size: .9rem; color: var(--muted); }
+.prop123-stat { font-size: var(--fs-small, 14px); color: var(--muted); }
 .prop123-stat strong { color: var(--text); }
 
 /* ----------------------------------------------------------------
@@ -594,7 +594,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   justify-content: center;
   gap: 5px;
   cursor: pointer;
-  font-size: .88rem;
+  font-size: var(--fs-small, 14px);
   font-weight: 500;
   min-height: 44px;
   min-width: 44px;
@@ -641,7 +641,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   gap: 6px;
   padding: 6px 14px;
   border-radius: 6px;
-  font-size: .9rem;
+  font-size: var(--fs-small, 14px);
   font-weight: 500;
   border: 1px solid currentColor;
   margin-bottom: 4px;
@@ -658,19 +658,19 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
 /* ----------------------------------------------------------------
    Commuting flows table
    ---------------------------------------------------------------- */
-.commuting-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: .88rem; }
+.commuting-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: var(--fs-small, 14px); }
 .commuting-table th { text-align: left; color: var(--muted); font-weight: 700; padding: 4px 8px; border-bottom: 1px solid var(--border); }
 .commuting-table td { padding: 5px 8px; color: var(--text); border-bottom: 1px solid var(--border); }
 .commuting-table tr:last-child td { border-bottom: none; }
 
 /* === HNA waiting/loading state === */
 .hna-waiting{padding:20px;text-align:center;background:var(--card);border-radius:8px;margin-bottom:16px;border:1px dashed var(--border)}
-.hna-waiting-text{color:var(--muted);font-size:.95rem;margin-bottom:8px}
+.hna-waiting-text{color:var(--muted);font-size:var(--fs-body, 16px);margin-bottom:8px}
 /* Decorative waiting dashes — use --muted (AA-compliant on bg) rather
    than --border (sub-threshold). aria-hidden already marks them as
    decorative for screen readers; sighted-low-vision users still need
    the 4.5:1 contrast floor. Opacity animation preserved. */
-.hna-waiting-dashes{font-size:1.4rem;color:var(--muted);letter-spacing:.2em;animation:hna-pulse 2s ease-in-out infinite}
+.hna-waiting-dashes{font-size:var(--fs-h2, 22px);color:var(--muted);letter-spacing:.2em;animation:hna-pulse 2s ease-in-out infinite}
 /* Pulse must not drop below AA contrast at its minimum opacity — the
    previous 0.4–0.55 range blended --muted to ~3.5:1 on white. 0.75
    floor keeps the effective ratio safely >4.5:1. Visual pulse is
@@ -692,7 +692,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   background: color-mix(in oklab, var(--card) 85%, var(--bg2) 15%);
   border: 1px solid var(--border);
   border-radius: 8px;
-  font-size: .88rem;
+  font-size: var(--fs-small, 14px);
 }
 .pma-coverage-label { color: var(--muted); font-weight: 700; }
 .pma-coverage-pill {
@@ -709,7 +709,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   border-radius: 6px;
   padding: 4px 10px;
   font-weight: 600;
-  font-size: .85rem;
+  font-size: var(--fs-small, 14px);
 }
 
 /* ── Coverage warning on market-analysis page ─────────────── */
@@ -720,7 +720,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   background: var(--warn-dim);
   border: 1px solid var(--warn);
   color: var(--warn);
-  font-size: .85rem;
+  font-size: var(--fs-small, 14px);
   font-weight: 600;
 }
 
@@ -732,18 +732,18 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   padding: 14px 16px;
   margin-bottom: 14px;
 }
-.chfa-requirements-panel h3 { margin: 0 0 8px; font-size: 1rem; }
+.chfa-requirements-panel h3 { margin: 0 0 8px; font-size: var(--fs-body, 16px); }
 .chfa-req-list { margin: 0 0 8px; padding: 0 0 0 1.4rem; }
-.chfa-req-list > li { margin: .45rem 0; color: var(--text); font-size: .92rem; }
+.chfa-req-list > li { margin: .45rem 0; color: var(--text); font-size: var(--fs-small, 14px); }
 .chfa-req-list ul { margin: .25rem 0; padding: 0 0 0 1.2rem; }
-.chfa-req-list ul li { margin: .2rem 0; color: var(--muted); font-size: .88rem; }
+.chfa-req-list ul li { margin: .2rem 0; color: var(--muted); font-size: var(--fs-small, 14px); }
 .chfa-req-disclaimer {
   margin: 8px 0 0;
   padding: 7px 12px;
   border-left: 3px solid var(--accent);
   background: color-mix(in oklab, var(--accent) 8%, var(--card) 92%);
   border-radius: 0 6px 6px 0;
-  font-size: .88rem;
+  font-size: var(--fs-small, 14px);
   color: var(--muted);
 }
 
@@ -751,7 +751,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
 .pma-workflow {
   margin-bottom: 14px;
 }
-.pma-workflow h3 { font-size: 1rem; margin-bottom: 10px; }
+.pma-workflow h3 { font-size: var(--fs-body, 16px); margin-bottom: 10px; }
 .pma-workflow-steps {
   display: flex;
   flex-wrap: wrap;
@@ -768,8 +768,8 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   padding: 10px 12px;
   text-align: center;
 }
-.pma-workflow-step strong { display: block; font-size: .9rem; margin-bottom: 4px; }
-.pma-workflow-step p { margin: 0; font-size: .8125rem; color: var(--muted); }
+.pma-workflow-step strong { display: block; font-size: var(--fs-small, 14px); margin-bottom: 4px; }
+.pma-workflow-step p { margin: 0; font-size: var(--fs-note, 13px); color: var(--muted); }
 .pma-step-num {
   display: inline-flex;
   align-items: center;
@@ -780,19 +780,19 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   background: var(--accent);
   color: var(--on-accent, #fff);
   font-weight: 900;
-  font-size: .85rem;
+  font-size: var(--fs-small, 14px);
   margin: 0 auto 6px;
 }
 .pma-workflow-arrow {
   align-self: center;
   padding: 0 6px;
   color: var(--muted);
-  font-size: 1.2rem;
+  font-size: var(--fs-h3, 18px);
   font-weight: 700;
 }
 .pma-workflow-note {
   margin: 6px 0 0;
-  font-size: .84rem;
+  font-size: var(--fs-note, 13px);
   color: var(--muted);
   padding: 6px 10px;
   background: color-mix(in oklab, var(--card) 75%, var(--bg2) 25%);
@@ -812,7 +812,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   padding: 14px 16px;
   margin-bottom: 14px;
 }
-.chfa-checklist-panel h3 { margin: 0 0 6px; font-size: 1rem; }
+.chfa-checklist-panel h3 { margin: 0 0 6px; font-size: var(--fs-body, 16px); }
 .chfa-checklist {
   list-style: none;
   padding: 0;
@@ -829,7 +829,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   border: 1px solid transparent;
   border-bottom: none;
   border-radius: 8px;
-  font-size: .9rem;
+  font-size: var(--fs-small, 14px);
   color: var(--text);
   width: 100%;
   box-sizing: border-box;
@@ -866,17 +866,17 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
 .chfa-checklist-content label {
   display: block;
   font-weight: 600;
-  font-size: .92rem;
+  font-size: var(--fs-small, 14px);
   cursor: pointer;
   color: var(--text);
   overflow-wrap: break-word;
   word-break: break-word;
 }
-.chfa-checklist-note { display: block; font-size: .8125rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+.chfa-checklist-note { display: block; font-size: var(--fs-note, 13px); color: var(--muted); margin-top: 3px; line-height: 1.4; }
 .chfa-checklist-item--done .chfa-checklist-content label { text-decoration: line-through; color: var(--muted); }
 .chfa-checklist-item--done .chfa-checklist-note { display: none; }
 .chfa-capture-rate-badge {
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 900;
   padding: 1px 8px;
   border-radius: 10px;
@@ -905,13 +905,13 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   border-radius: 4px;
   transition: width .3s ease;
 }
-.chfa-progress-label { font-size: .82rem; color: var(--muted); white-space: nowrap; }
+.chfa-progress-label { font-size: var(--fs-note, 13px); color: var(--muted); white-space: nowrap; }
 
 /* ── Resources ───────────────────────────────────────────── */
 .chfa-resources { margin-top: 0; }
-.chfa-resources h3 { font-size: 1rem; margin: 0 0 6px; }
+.chfa-resources h3 { font-size: var(--fs-body, 16px); margin: 0 0 6px; }
 .chfa-resources ul { margin: 4px 0 0; padding: 0 0 0 1.2rem; }
-.chfa-resources li { margin: .35rem 0; font-size: .9rem; color: var(--muted); }
+.chfa-resources li { margin: .35rem 0; font-size: var(--fs-small, 14px); color: var(--muted); }
 .chfa-resources a { color: var(--text); text-decoration: underline; }
 
 /* ── PMA methodology section heading ────────────────────── */
@@ -920,7 +920,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
 /* ── Scenario comparison enhancements ───────────────────── */
 .scenario-freshness-badge {
   display: inline-block;
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 600;
   padding: 1px 7px;
   border-radius: 10px;
@@ -936,7 +936,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   background: color-mix(in oklab, var(--accent) 8%, var(--card) 92%);
   border-radius: 8px;
   border-left: 3px solid var(--accent);
-  font-size: .88rem;
+  font-size: var(--fs-small, 14px);
   color: var(--text);
 }
 .scenario-need-summary .scenario-summary-grid {
@@ -954,19 +954,19 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   background: rgba(255,255,255,.04);
 }
 .scenario-summary-col .sc-label {
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   color: var(--muted);
   margin: 0 0 2px;
 }
 .scenario-summary-col .sc-value {
-  font-size: 1.05rem;
+  font-size: var(--fs-body, 16px);
   font-weight: 700;
   color: var(--text);
   margin: 0;
 }
 .scenario-data-quality {
   margin: 6px 0 0;
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   color: var(--muted);
   font-style: italic;
 }
@@ -977,7 +977,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
 /* ── Scenario export button ──────────────────────────────── */
 .scenario-export-btn {
   padding: 6px 12px;
-  font-size: .82rem;
+  font-size: var(--fs-note, 13px);
   cursor: pointer;
   min-height: 44px;
   white-space: nowrap;
@@ -1023,7 +1023,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   padding: .1rem .4rem;
   border-radius: 4px;
   border: 1px solid;
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: .01em;
@@ -1085,7 +1085,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   border: 1px solid var(--border, rgba(13, 31, 53, .11));
   border-radius: 10px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 10px 30px -18px rgba(0, 0, 0, .35);
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
 }
 
 .hna-rail__toggle {
@@ -1103,7 +1103,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   font-weight: 700;
   letter-spacing: .04em;
   text-transform: uppercase;
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   cursor: pointer;
 }
 .hna-rail__count {
@@ -1241,7 +1241,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   border-radius: 6px;
   background: color-mix(in srgb, var(--warn, #a84608) 10%, var(--card, #fff));
   color: var(--warn, #a84608);
-  font-size: .82rem;
+  font-size: var(--fs-note, 13px);
   line-height: 1.5;
 }
 
@@ -1250,16 +1250,16 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
    a left rule and the word itself as well as colour, so the reading does not
    depend on colour perception — and "worse" is never the only signal, since
    the signed difference is always shown. */
-.cc-intro { font-size: .85rem; color: var(--muted); margin: 0 0 .9rem; }
+.cc-intro { font-size: var(--fs-small, 14px); color: var(--muted); margin: 0 0 .9rem; }
 .cc-scroll { overflow-x: auto; }
-.cc-table { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: .88rem; }
+.cc-table { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: var(--fs-small, 14px); }
 .cc-caption {
-  caption-side: bottom; text-align: left; font-size: .8125rem; color: var(--muted);
+  caption-side: bottom; text-align: left; font-size: var(--fs-note, 13px); color: var(--muted);
   padding-top: .6rem; line-height: 1.5;
 }
 .cc-table th, .cc-table td { padding: .5rem .6rem; border-bottom: 1px solid var(--border); }
 .cc-table thead th {
-  font-size: .8125rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  font-size: var(--fs-note, 13px); font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
   color: var(--muted); border-bottom: 1px solid var(--border);
 }
 .cc-table th[scope="row"] { text-align: left; font-weight: 600; color: var(--text); }
@@ -1267,7 +1267,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
 .cc-table td.cc-county { color: var(--muted); }
 .cc-delta { font-weight: 700; white-space: nowrap; }
 .cc-reading {
-  display: block; font-size: .8125rem; font-weight: 600; letter-spacing: .03em;
+  display: block; font-size: var(--fs-note, 13px); font-weight: 600; letter-spacing: .03em;
   text-transform: uppercase; margin-top: .1rem;
 }
 .cc-table tr[data-tone="worse"] th[scope="row"] { border-left: 3px solid var(--bad, #991b1b); padding-left: .45rem; }
@@ -1276,7 +1276,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
 .cc-table tr[data-tone="better"] .cc-delta { color: var(--good, #047857); }
 .cc-table tr[data-tone="neutral"] .cc-delta,
 .cc-table tr[data-tone="same"] .cc-delta { color: var(--muted); }
-.cc-skipped, .cc-empty { font-size: .8125rem; color: var(--muted); margin: .7rem 0 0; line-height: 1.5; }
+.cc-skipped, .cc-empty { font-size: var(--fs-note, 13px); color: var(--muted); margin: .7rem 0 0; line-height: 1.5; }
 
 /* ── Mobile usability ─────────────────────────────────────────────────────
    Two measured defects on a 390px viewport. */
@@ -1341,7 +1341,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   background: color-mix(in srgb, var(--accent, #096e65) 6%, var(--card, #fff));
 }
 .hna-rail__path-head {
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -1349,7 +1349,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
 }
 .hna-rail__path-sub {
   margin: .15rem 0 .45rem;
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   line-height: 1.4;
   color: var(--muted, #374151);
 }
@@ -1369,12 +1369,12 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   border-radius: 4px;
   color: var(--text, #0d1f35);
   text-decoration: none;
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   line-height: 1.35;
 }
 .hna-rail__path-link::before {
   content: counter(rp);
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 700;
   color: var(--accent, #096e65);
   font-variant-numeric: tabular-nums;
@@ -1455,7 +1455,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
    !important. --h2 is fluid -- clamp(1.05rem, 1.6vw, 1.25rem) -- so the
    override stays fluid and only lifts the ceiling. */
 #main-content {
-  --h2: clamp(1.15rem, 1.9vw, 1.4rem);
+  --h2: var(--fs-h2, 22px);
 }
 
 #main-content h2 {
@@ -1466,7 +1466,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
 
 @media (max-width: 720px) {
   /* Stops the heading scale crowding a phone column. */
-  #main-content { --h2: clamp(1.1rem, 4vw, 1.27rem); }
+  #main-content { --h2: var(--fs-h2, 20px); }
   #main-content h2 { margin-block: 1.5rem .5rem; }
 }
 
@@ -1483,7 +1483,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
 .hna-view-step {
   max-width: none;
   margin: 0 0 .15rem;
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 700;
   letter-spacing: .09em;
   text-transform: uppercase;
@@ -1509,7 +1509,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   padding: .32rem .7rem;
   border: 1px solid var(--border);
   border-radius: 999px;
-  font-size: .92rem;
+  font-size: var(--fs-small, 14px);
   line-height: 1.25;
   text-decoration: none;
   color: var(--muted);
@@ -1544,7 +1544,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
   background: var(--card);
 }
 .hna-handoff__title {
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -1580,7 +1580,7 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
 }
 .hna-handoff__next strong { color: var(--text); }
 .hna-handoff__actions { margin: 0 0 .6rem; }
-.hna-handoff__jump { margin: 0; font-size: .9rem; color: var(--muted); }
+.hna-handoff__jump { margin: 0; font-size: var(--fs-small, 14px); color: var(--muted); }
 /* The alternatives are present but quieter than the suggested next part: this
    is a path with a default, not a menu. */
 .hna-handoff__jump a { color: var(--accent); margin-right: .7rem; white-space: nowrap; }
@@ -1593,16 +1593,16 @@ details.lr-section--collapsible[open] > .lr-section__summary { border-bottom: 1p
 /* How the need figures fit together (js/hna/hna-controller.js
    renderNeedReconciliation, audit F4). */
 .hna-recon { margin-top: 12px; }
-.hna-recon-title { margin: 0 0 6px; font-size: 1rem; }
+.hna-recon-title { margin: 0 0 6px; font-size: var(--fs-body, 16px); }
 .hna-recon-list { list-style: none; margin: 0; padding: 0; }
 .hna-recon-item { padding: 8px 0 8px 10px; border-top: 1px solid var(--border); border-left: 3px solid transparent; }
 .hna-recon-item[data-in-figure="true"] { border-left-color: var(--accent); }
 .hna-recon-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .hna-recon-label { font-weight: 600; color: var(--text); }
 .hna-recon-value { font-weight: 700; color: var(--text); white-space: nowrap; }
-.hna-recon-badge { display: inline-block; margin-top: 2px; font-size: .8125rem; font-weight: 700; color: var(--accent); }
-.hna-recon-counts { margin: 2px 0 0; color: var(--muted); font-size: .85rem; }
+.hna-recon-badge { display: inline-block; margin-top: 2px; font-size: var(--fs-note, 13px); font-weight: 700; color: var(--accent); }
+.hna-recon-counts { margin: 2px 0 0; color: var(--muted); font-size: var(--fs-small, 14px); }
 .hna-recon-used, .hna-recon-permits, .hna-recon-households {
-  margin: 8px 0 0; color: var(--muted); font-size: .9rem;
+  margin: 8px 0 0; color: var(--muted); font-size: var(--fs-small, 14px);
 }
 .hna-recon-used strong { color: var(--text); }

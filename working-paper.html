@@ -46,8 +46,7 @@
       font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
       color: var(--text-muted); margin: 0 0 1.1rem; font-weight: 600;
     }
-    .wp h1 {
-      font-size: clamp(2rem, 5.5vw, 3.2rem); line-height: 1.06; letter-spacing: -.018em;
+    .wp h1 { line-height: 1.06; letter-spacing: -.018em;
       margin: 0 0 1.1rem; text-wrap: balance; max-width: 20ch;
     }
     .wp-standfirst {
@@ -63,7 +62,7 @@
       display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1.2rem;
     }
     .wp-action {
-      font-family: inherit; font-size: .82rem; font-weight: 700; cursor: pointer;
+      font-family: inherit; font-size: var(--fs-note, 13px); font-weight: 700; cursor: pointer;
       padding: .5rem .9rem; border-radius: 6px; min-height: 40px;
       border: 1px solid var(--accent); background: transparent; color: var(--accent);
     }
@@ -97,14 +96,14 @@
       font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
       color: var(--accent); margin-bottom: .35rem; font-weight: 700;
     }
-    .wp-exec dd { margin: 0 0 1.1rem; font-size: .95rem; color: var(--text-secondary); line-height: 1.6; }
+    .wp-exec dd { margin: 0 0 1.1rem; font-size: var(--fs-body, 16px); color: var(--text-secondary); line-height: 1.6; }
     .wp-exec dd:last-child { margin-bottom: 0; }
     .wp-exec dd b { color: var(--text); font-weight: 700; }
 
     /* tables */
     .wp-scroll { overflow-x: auto; margin: 1.7rem 0; }
     .wp table {
-      border-collapse: collapse; width: 100%; font-size: .88rem;
+      border-collapse: collapse; width: 100%; font-size: var(--fs-small, 14px);
       font-variant-numeric: tabular-nums; min-width: 540px;
     }
     .wp caption {
@@ -113,7 +112,7 @@
     }
     .wp th, .wp td { padding: .5rem .7rem; text-align: right; }
     .wp th[scope="row"], .wp td.lbl, .wp thead th:first-child { text-align: left; }
-    .wp thead th { border-bottom: 1.5px solid var(--text); font-weight: 700; font-size: .78rem; vertical-align: bottom; }
+    .wp thead th { border-bottom: 1.5px solid var(--text); font-weight: 700; font-size: var(--fs-note, 13px); vertical-align: bottom; }
     .wp tbody tr { border-bottom: 1px solid var(--border-soft); }
     .wp tfoot td, .wp tfoot th { border-top: 1.5px solid var(--text); font-weight: 700; padding-top: .6rem; }
 
@@ -162,7 +161,7 @@
 
     .wp blockquote {
       margin: 1.7rem 0; padding-left: 1.4rem; border-left: 2px solid var(--border-strong);
-      font-size: 1.05rem; color: var(--text-secondary); font-style: italic;
+      font-size: var(--fs-body, 16px); color: var(--text-secondary); font-style: italic;
     }
     .wp blockquote p:last-child { margin-bottom: 0; }
     .wp blockquote cite {
@@ -178,27 +177,27 @@
       padding: 1.1rem; display: flex; flex-direction: column; gap: .5rem;
     }
     .wp-track .seq { font-size: .68rem; letter-spacing: .1em; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
-    .wp-track h4 { font-size: .98rem; font-weight: 700; margin: 0; line-height: 1.3; }
-    .wp-track .hh { font-size: 1.6rem; color: var(--accent); line-height: 1; font-weight: 700; }
+    .wp-track h4 { font-size: var(--fs-body, 16px); font-weight: 700; margin: 0; line-height: 1.3; }
+    .wp-track .hh { font-size: var(--fs-figure, 26px); color: var(--accent); line-height: 1; font-weight: 700; }
     .wp-track .hh small { font-size: .68rem; color: var(--text-muted); display: block; margin-top: .4em; font-weight: 400; line-height: 1.4; }
-    .wp-track p { font-size: .87rem; margin: 0; color: var(--text-secondary); }
+    .wp-track p { font-size: var(--fs-small, 14px); margin: 0; color: var(--text-secondary); }
     .wp-track .horizon {
       margin-top: auto; padding-top: .6rem; border-top: 1px solid var(--border-soft);
       font-size: .74rem; color: var(--text-muted); font-weight: 600;
     }
 
     .wp details { border-top: 1px solid var(--border); padding: .9rem 0; }
-    .wp summary { cursor: pointer; font-weight: 700; font-size: .95rem; }
-    .wp details p, .wp details ul { margin-top: .6rem; font-size: .92rem; }
+    .wp summary { cursor: pointer; font-weight: 700; font-size: var(--fs-body, 16px); }
+    .wp details p, .wp details ul { margin-top: .6rem; font-size: var(--fs-small, 14px); }
     .wp ul, .wp ol { margin: 0 0 1.1rem; padding-left: 1.3em; }
     .wp li { margin-bottom: .5rem; line-height: 1.6; }
-    .wp-sources { font-size: .84rem; color: var(--text-muted); }
+    .wp-sources { font-size: var(--fs-note, 13px); color: var(--text-muted); }
 
     /* A figure the generator could not read renders as its stated reason, never
        as a number. This is the paper obeying its own argument. */
     .wp-unknown { font-style: italic; color: var(--text-muted); }
     /* Plain-language revision, Dec 2026 */
-    .wp-lead { font-size: 1.05rem; line-height: 1.6; color: var(--text); max-width: var(--wp-measure); }
+    .wp-lead { font-size: var(--fs-body, 16px); line-height: 1.6; color: var(--text); max-width: var(--wp-measure); }
     @media (min-width: 820px) { .wp-exec-grid--3 { grid-template-columns: repeat(3, 1fr); } }
     .wp ol.wp-tracks { list-style: none; padding-left: 0; }
     .wp ol.wp-tracks > li { margin-bottom: 0; }

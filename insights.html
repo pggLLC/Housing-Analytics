@@ -38,12 +38,12 @@
     .rc-section__note { margin: 0 0 var(--sp3); color: var(--muted); max-width: 72ch; }
     .rc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--sp3); }
     .rc-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp3); display: flex; flex-direction: column; gap: .4rem; }
-    .rc-card__type { font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-    .rc-card__title { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+    .rc-card__type { font-size: var(--fs-note, 13px); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    .rc-card__title { margin: 0; font-size: var(--fs-body, 16px); line-height: 1.35; }
     .rc-card__title a { color: var(--text); text-decoration: none; }
     .rc-card__title a:hover { color: var(--link); text-decoration: underline; }
-    .rc-card__summary { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.55; }
-    .rc-card__meta { margin-top: auto; display: flex; flex-direction: column; gap: .15rem; font-size: .8125rem; color: var(--muted); }
+    .rc-card__summary { margin: 0; color: var(--muted); font-size: var(--fs-small, 14px); line-height: 1.55; }
+    .rc-card__meta { margin-top: auto; display: flex; flex-direction: column; gap: .15rem; font-size: var(--fs-note, 13px); color: var(--muted); }
     .rc-card__date { font-weight: 600; color: var(--text); }
     .rc-archive > summary { font-weight: 700; }
   </style>
@@ -224,7 +224,7 @@
               </table>
             </div>
             <h4 style="margin:var(--sp3) 0 var(--sp1);">Next CHFA deadlines</h4>
-            <ul id="insightsDeadlines" style="margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.4rem;font-size:.9rem;">
+            <ul id="insightsDeadlines" style="margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.4rem;font-size:var(--fs-small, 14px);">
               <li>Dates are read from <a href="data/chfa-qap-calendar.json">the CHFA calendar file</a>.</li>
             </ul>
             <div style="font-size:var(--tiny);color:var(--faint);font-style:italic;margin-top:var(--sp3);">Rates: <a href="https://fred.stlouisfed.org" target="_blank" rel="noopener">FRED</a> (Treasury, NY Fed, Freddie Mac). Deadlines: <a href="https://www.chfainfo.com/rental-housing/housing-credit/dates-and-deadlines-7a0d2c0727864a506470f2f4352cf192" target="_blank" rel="noopener">CHFA Dates and Deadlines</a>; the full calendar is in the <a href="lihtc-opportunity-finder.html">Opportunity Finder</a>.</div>

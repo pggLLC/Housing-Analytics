@@ -16,7 +16,7 @@
   background: var(--accent);
   color: var(--on-accent, #fff);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: var(--fs-small, 14px);
   border-radius: 0 0 var(--radius-sm) 0;
   text-decoration: none !important;
   transition: top 0.1s;

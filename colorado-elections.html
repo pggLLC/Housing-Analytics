@@ -44,14 +44,14 @@
       border-radius: var(--radius);
       padding: var(--sp4);
     }
-    .topic-card h3 { margin-top: 0; color: var(--accent); font-size: 1rem; }
-    .topic-card p { color: var(--muted); font-size: .9rem; line-height: 1.55; margin: 0; }
+    .topic-card h3 { margin-top: 0; color: var(--accent); font-size: var(--fs-body, 16px); }
+    .topic-card p { color: var(--muted); font-size: var(--fs-small, 14px); line-height: 1.55; margin: 0; }
     .disclaimer {
       background: color-mix(in srgb, var(--chart-4) 10%, transparent);
       border: 1px solid color-mix(in srgb, var(--chart-4) 30%, transparent);
       border-radius: var(--radius);
       padding: var(--sp3) var(--sp4);
-      font-size: .85rem;
+      font-size: var(--fs-small, 14px);
       color: var(--muted);
       margin-bottom: var(--sp5);
     }
@@ -61,15 +61,15 @@
       margin-bottom: var(--sp3);
     }
     .timeline-item .year {
-      font-size: .8125rem; font-weight: 700; text-transform: uppercase;
+      font-size: var(--fs-note, 13px); font-weight: 700; text-transform: uppercase;
       letter-spacing: .07em; color: var(--accent); margin-bottom: .25rem;
     }
-    .timeline-item h4 { margin: 0 0 .3rem; font-size: .95rem; }
-    .timeline-item p { margin: 0; font-size: .875rem; color: var(--muted); line-height: 1.5; }
+    .timeline-item h4 { margin: 0 0 .3rem; font-size: var(--fs-body, 16px); }
+    .timeline-item p { margin: 0; font-size: var(--fs-small, 14px); color: var(--muted); line-height: 1.5; }
     .election-section { margin-block: var(--sp5); }
     .election-card { border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp4); margin-block: var(--sp3); overflow-wrap: anywhere; }
     .election-card h3, .election-card h4 { margin-top: 0; }
-    .election-check { color: var(--muted); font-size: .9rem; }
+    .election-check { color: var(--muted); font-size: var(--fs-small, 14px); }
     .election-section details { margin-block: var(--sp3); }
     .election-section summary { cursor: pointer; min-height: 44px; padding-block: .65rem; }
     .election-section blockquote { margin-inline: var(--sp3); white-space: pre-wrap; }
@@ -157,7 +157,7 @@
 
   <!-- Recent legislative and ballot milestones -->
   <h2>Recent Milestones (2020–2026)</h2>
-  <p style="color:var(--muted);font-size:.9rem;margin-bottom:var(--sp3);">Sources: Colorado General Assembly bill pages (leg.colorado.gov), Colorado Secretary of State election results, Congress.gov.</p>
+  <p style="color:var(--muted);font-size:var(--fs-small, 14px);margin-bottom:var(--sp3);">Sources: Colorado General Assembly bill pages (leg.colorado.gov), Colorado Secretary of State election results, Congress.gov.</p>
 
   <div role="list" aria-label="Housing policy timeline">
 

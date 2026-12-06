@@ -1,18 +1,18 @@
 /* deal-summary.css: deal-summary.html (js/deal-summary.js). */
 .ds-head h1 { margin: var(--sp2) 0 var(--sp2); }
 .ds-kicker { font-size: var(--small); color: var(--muted); margin: var(--sp3) 0 0; }
-.ds-headline { max-width: 760px; font-size: 1.05rem; line-height: 1.55; margin: 0 0 var(--sp3); }
+.ds-headline { max-width: 760px; font-size: var(--fs-body, 16px); line-height: 1.55; margin: 0 0 var(--sp3); }
 .ds-status { max-width: 760px; background: var(--warn-dim); border-left: 4px solid var(--warn); border-radius: var(--radius-sm); padding: var(--sp2) var(--sp3); line-height: 1.5; }
 .ds-keys { list-style: none; padding: 0; margin: var(--sp3) 0; display: grid; gap: var(--sp2); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 .ds-key { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); padding: var(--sp3); display: flex; flex-direction: column; gap: 6px; }
-.ds-key-value { font-size: 1.15rem; font-weight: 700; color: var(--text-strong); line-height: 1.25; }
+.ds-key-value { font-size: var(--fs-h3, 18px); font-weight: 700; color: var(--text-strong); line-height: 1.25; }
 .ds-key-meaning { font-size: var(--small); line-height: 1.45; color: var(--text); }
 .ds-why, .ds-next { max-width: 760px; line-height: 1.55; margin: var(--sp2) 0; }
 .ds-actions { margin: var(--sp3) 0; display: flex; flex-wrap: wrap; gap: var(--sp3); align-items: center; }
 .ds-print { min-height: 44px; padding: 8px 16px; border: 1px solid var(--accent); border-radius: var(--radius-sm); background: var(--accent); color: var(--on-accent); font: inherit; cursor: pointer; }
 .ds-fold { border-top: 1px solid var(--border); padding: var(--sp2) 0; }
 .ds-fold > summary { cursor: pointer; list-style: revert; min-height: 44px; display: list-item; }
-.ds-fold > summary h2 { display: inline; font-size: 1.15rem; margin: 0; }
+.ds-fold > summary h2 { display: inline; font-size: var(--fs-h3, 18px); margin: 0; }
 .ds-fold-body { padding: var(--sp2) 0; }
 .ds-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .ds-table { border-collapse: collapse; width: 100%; font-size: var(--small); }

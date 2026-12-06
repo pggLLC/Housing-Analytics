@@ -60,7 +60,7 @@
         color: var(--text);
       }
       .mf-stat__label {
-        font-size: .8125rem;
+        font-size: var(--fs-note, 13px);
         color: var(--faint);
         text-transform: uppercase;
         letter-spacing: 0.04em;
@@ -72,7 +72,7 @@
         color: var(--text-strong);
       }
       .mf-stat__sub {
-        font-size: 0.82rem;
+        font-size: var(--fs-note, 13px);
         color: var(--muted);
         margin-top: 2px;
       }
@@ -89,7 +89,7 @@
       .mf-table-compact {
         width: 100%;
         border-collapse: collapse;
-        font-size: 0.92rem;
+        font-size: var(--fs-small, 14px);
       }
       .mf-table-compact th,
       .mf-table-compact td {
@@ -150,7 +150,7 @@
            and the new Data Map (geographic browser). Kept reachable for
            backward compat; will be removed once external links are
            audited. -->
-      <div role="status" aria-live="polite" class="deprecated-notice" style="margin:.4rem 0 .9rem;padding:.7rem .9rem;border-radius:8px;font-size:.9rem">
+      <div role="status" aria-live="polite" class="deprecated-notice" style="margin:.4rem 0 .9rem;padding:.7rem .9rem;border-radius:8px;font-size:var(--fs-small, 14px)">
         <strong>This page is being deprecated.</strong> The multifamily housing data here is also surfaced in context on the
         <a href="housing-needs-assessment.html" style="text-decoration:underline">Housing Needs Assessment</a> (per-jurisdiction)
         and <a href="compare.html" style="text-decoration:underline">Compare Jurisdictions</a> (side-by-side) pages.
@@ -175,7 +175,7 @@
           style="display: flex; flex-wrap: wrap; gap: 10px; align-items: end"
         >
           <label>
-            <div style="font-size: 0.9rem; opacity: 0.8">Level</div>
+            <div style="font-size: var(--fs-small, 14px); opacity: 0.8">Level</div>
             <select id="geo-level">
               <option value="state">State</option>
               <option value="county">County</option>
@@ -183,11 +183,11 @@
             </select>
           </label>
           <label>
-            <div style="font-size: 0.9rem; opacity: 0.8">State</div>
+            <div style="font-size: var(--fs-small, 14px); opacity: 0.8">State</div>
             <select disabled="" id="state-select"></select>
           </label>
           <label>
-            <div style="font-size: 0.9rem; opacity: 0.8">County / Place</div>
+            <div style="font-size: var(--fs-small, 14px); opacity: 0.8">County / Place</div>
             <select disabled="" id="local-select"></select>
           </label>
           <button class="btn" id="refresh">Refresh</button>
@@ -289,7 +289,7 @@
             ></canvas>
             <p
               id="burden-note"
-              style="font-size: 0.85rem; opacity: 0.75; margin-top: 6px"
+              style="font-size: var(--fs-small, 14px); opacity: 0.75; margin-top: 6px"
             ></p>
           </div>
         </div>

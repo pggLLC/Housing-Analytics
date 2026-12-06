@@ -44,7 +44,7 @@
     }
     @keyframes map-spin { to { transform: rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) { .map-iframe-spinner { animation: none; } }
-    .map-iframe-overlay-text { font-size: 0.85rem; color: var(--muted, #476080); }
+    .map-iframe-overlay-text { font-size: var(--fs-small, 14px); color: var(--muted, #476080); }
     /* ── pipeline status banner ── */    .pipeline-status-banner {
       background: var(--bg2, #f5f7fa);
       border-left: 3px solid var(--warn, #d97706);
@@ -102,10 +102,10 @@
         <div class="callout callout-info" style="margin-bottom:var(--sp4);">
           <h3>2026 Snapshot: Prices Flat, Rents Still Out of Reach</h3>
           <p>FHFA's quarterly state house price index for Colorado (COSTHPI) was <strong>+0.4% year over year</strong> in Q3 2026 (851.79 against 848.48 in Q3 2025) and +0.3% in Q2 2026, so statewide prices have been roughly flat for a year. Rents have not followed: NLIHC's <em>Out of Reach 2026</em> puts the Colorado two-bedroom Fair Market Rent at <strong>$1,895/month</strong>, with a two-bedroom housing wage of <strong>$36.44/hr</strong>, far above what minimum-wage and many service-sector earners can pay without cost burden.</p>
-          <p style="margin-bottom:0;font-size:.85rem;color:var(--muted);">Sources: FHFA quarterly HPI for Colorado (FRED series COSTHPI, observations 2025-04-01 and 2026-04-01, data/fred-data.json); <a href="https://nlihc.org/oor/state/co" target="_blank" rel="noopener">NLIHC <em>Out of Reach 2026</em>, Colorado</a> ("2-Bedroom Fair Market Rent $1,895/mo"; "2-Bedroom Housing Wage $36.44"), checked 2026-10-17.</p>
+          <p style="margin-bottom:0;font-size:var(--fs-small, 14px);color:var(--muted);">Sources: FHFA quarterly HPI for Colorado (FRED series COSTHPI, observations 2025-04-01 and 2026-04-01, data/fred-data.json); <a href="https://nlihc.org/oor/state/co" target="_blank" rel="noopener">NLIHC <em>Out of Reach 2026</em>, Colorado</a> ("2-Bedroom Fair Market Rent $1,895/mo"; "2-Bedroom Housing Wage $36.44"), checked 2026-10-17.</p>
         </div>
 
-        <p style="font-size:1.15rem;font-weight:500;color:var(--text-strong);line-height:1.7;">
+        <p style="font-size:var(--fs-h3, 18px);font-weight:500;color:var(--text-strong);line-height:1.7;">
           Across all <span class="highlight">64 Colorado counties</span>, housing costs have risen faster than household incomes over the past decade. This analysis integrates ACS 5-year estimates, FHFA House Price Index data, BLS Producer Price Index construction inputs, QCEW construction wages, and Census Building Permit data to show which factors track rising costs in each county.
         </p>
 
@@ -118,13 +118,13 @@
             <li><strong>Construction Wages (QCEW NAICS 23, 2015 to 2025):</strong> Average annual pay in private construction statewide rose 54.0%, from $55,347 to $85,235 (BLS QCEW annual averages, Colorado, checked 2026-10-19)</li>
             <li><strong>Top Driver of HPI Change:</strong> In the 2026-10-02 ElasticNetCV run, vacancy rate and rent-burden share carried the largest coefficients, followed by permits per capita (negative), income growth and construction wages (ranking table below)</li>
           </ul>
-          <p style="font-size:.8125rem;color:var(--muted);margin-top:.5rem;margin-bottom:0;">
+          <p style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.5rem;margin-bottom:0;">
             Sources: U.S. Census Bureau ACS 5-year estimates (table IDs shown above) · FHFA House Price Index ·
             BLS QCEW construction wages. Verify specific figures against the underlying tables before citing.
           </p>
         </div>
 
-        <p style="font-size:0.85rem;color:var(--muted);padding:var(--sp2) var(--sp3);border-left:3px solid var(--border);margin:var(--sp3) 0;">
+        <p style="font-size:var(--fs-small, 14px);color:var(--muted);padding:var(--sp2) var(--sp3);border-left:3px solid var(--border);margin:var(--sp3) 0;">
           <strong>Margin of Error (MOE) Caution:</strong> ACS 5-year estimates carry margins of error that can be substantial for small-population counties (fewer than 5,000 residents). County-level comparisons should be interpreted with caution. All point estimates are the ACS published median; confidence intervals are ±1 MOE. These maps do not show margins of error, so treat small-county figures with caution.
         </p>
 
@@ -323,11 +323,11 @@
 
         <!-- ── Drivers of Change ── -->
         <h2 style="margin-top:var(--sp5);">What Best Predicts Home-Price Growth?
-          <span style="font-size:.8125rem;font-weight:400;color:var(--muted);display:block;margin-top:.15rem;">A driver-ranking model across all 64 Colorado counties</span>
+          <span style="font-size:var(--fs-note, 13px);font-weight:400;color:var(--muted);display:block;margin-top:.15rem;">A driver-ranking model across all 64 Colorado counties</span>
           <span class="enet-help-icon" tabindex="0" role="button"
                 aria-label="What is an ElasticNetCV model? Click for plain-English explanation."
                 title="ElasticNetCV is a regression model that ranks which county-level housing inputs (income growth, permits, wages, vacancy, rent burden) explain the largest share of variation in 10-year home price growth. The 'CV' = cross-validation: the model is re-fit on rotating subsets of counties so the ranking generalizes rather than memorizing the data. ElasticNet's penalty term shrinks weak predictors toward zero and handles correlated features (income growth + construction wages move together) without picking arbitrary winners. The output is a ranked list of standardized coefficients: bigger absolute number = stronger driver, sign tells you direction."
-                style="display:inline-flex;align-items:center;justify-content:center;width:1.4rem;height:1.4rem;border:1px solid var(--accent);border-radius:50%;background:var(--bg2);color:var(--accent);font-size:.8125rem;font-weight:700;margin-left:.5rem;cursor:help;vertical-align:middle;"
+                style="display:inline-flex;align-items:center;justify-content:center;width:1.4rem;height:1.4rem;border:1px solid var(--accent);border-radius:50%;background:var(--bg2);color:var(--accent);font-size:var(--fs-note, 13px);font-weight:700;margin-left:.5rem;cursor:help;vertical-align:middle;"
                 onclick="document.getElementById('enet-plain-english')?.toggleAttribute('open')">?</span>
         </h2>
 
@@ -346,7 +346,7 @@
           instead of arbitrarily picking one; and it re-checks itself on rotating subsets of counties so
           the ranking generalizes rather than memorizing patterns in any one set.
         </p>
-        <p style="font-size:.85rem;color:var(--muted);margin-top:-.4rem;">
+        <p style="font-size:var(--fs-small, 14px);color:var(--muted);margin-top:-.4rem;">
           Want the technical detail or wondering what "ElasticNetCV" actually means?
           <a href="#enet-plain-english" onclick="document.getElementById('enet-plain-english').open=true;">Expand the plain-English explainer below ↓</a>
           or hover the <strong>?</strong> icon next to the heading.
@@ -358,9 +358,9 @@
              developers who don't speak statistics. -->
         <details id="enet-plain-english" class="callout" style="margin:var(--sp3) 0;border:1px solid var(--accent);background:color-mix(in oklab,var(--accent) 6%,var(--bg) 94%);">
           <summary style="cursor:pointer;font-weight:700;color:var(--accent);padding:0;list-style:none;">
-            🧠 What is an ElasticNetCV model? <span style="font-weight:400;font-size:.85rem;color:var(--muted);">(plain English)</span>
+            🧠 What is an ElasticNetCV model? <span style="font-weight:400;font-size:var(--fs-small, 14px);color:var(--muted);">(plain English)</span>
           </summary>
-          <div style="margin-top:.75rem;font-size:.92rem;line-height:1.55;">
+          <div style="margin-top:.75rem;font-size:var(--fs-small, 14px);line-height:1.55;">
             <p style="margin:.25rem 0;"><strong>The question we're asking:</strong> <em>across Colorado's 64 counties, which housing inputs best predict how much home prices have grown over the past decade?</em></p>
             <p style="margin:.5rem 0;">We feed the model five candidate drivers per county — income growth, permit issuance, construction wages, vacancy rate, and rent burden — and the model estimates each one's relative weight in predicting the 10-year FHFA House Price Index change. The model produces a ranked list of <strong>standardized coefficients</strong>: a number for each driver where bigger means stronger predictive weight, and the sign tells you direction (positive = HPI grew faster when that driver was higher).</p>
             <ul style="margin:.5rem 0 .5rem;padding-left:1.4rem;">
@@ -369,12 +369,12 @@
               <li><strong>"α via LOOCV MSE" =</strong> the strength of the shrinkage penalty is tuned by leaving one county out at a time, re-fitting, and picking the penalty value that minimizes total prediction error. Sounds fancy; in practice it just means "let the data pick the dial."</li>
             </ul>
             <p style="margin:.5rem 0;"><strong>How to read the ranking table below:</strong> the top row is the strongest predictor, the magnitude is on a unit-free scale (so you can compare apples to apples), and the sign matters — <em>positive coefficient = "more of this driver, more HPI growth," negative = "more of this driver, less HPI growth."</em> For example, a negative coefficient on permits per capita means counties that permitted more homes saw less price growth, holding the other drivers constant.</p>
-            <p style="margin:.5rem 0;color:var(--muted);font-size:.82rem;"><strong>What this is NOT:</strong> a forecast. The model describes <em>relationships across counties</em> in a specific 10-year window — it doesn't predict next quarter's HPI. Use the ranking to understand which structural factors associate with appreciation pressure, not as a market-timing tool.</p>
+            <p style="margin:.5rem 0;color:var(--muted);font-size:var(--fs-note, 13px);"><strong>What this is NOT:</strong> a forecast. The model describes <em>relationships across counties</em> in a specific 10-year window — it doesn't predict next quarter's HPI. Use the ranking to understand which structural factors associate with appreciation pressure, not as a market-timing tool.</p>
           </div>
         </details>
 
         <div class="callout callout-info">
-          <h3>Model Specification <span style="font-size:.8125rem;font-weight:400;color:var(--muted);">(plain English)</span></h3>
+          <h3>Model Specification <span style="font-size:var(--fs-note, 13px);font-weight:400;color:var(--muted);">(plain English)</span></h3>
           <dl style="margin:.25rem 0;">
             <dt style="font-weight:700;margin-top:.5rem;">What we're predicting</dt>
             <dd style="margin:.15rem 0 .25rem 0;">How much home prices grew (or shrank) in each Colorado county over the past 10 years, measured by the FHFA House Price Index. <em>Higher number = faster appreciation.</em></dd>
@@ -396,7 +396,7 @@
             <dt style="font-weight:700;margin-top:.5rem;">Which counties are included</dt>
             <dd style="margin:.15rem 0 .25rem 0;">All counties with non-missing values for every input. In practice this is <strong>52–58 of Colorado's 64 counties</strong> — the smallest rural counties are dropped when FHFA HPI or BLS QCEW suppresses their figures due to disclosure rules. Those counties are left out of the ranking.</dd>
           </dl>
-          <p style="margin:.75rem 0 0;font-size:.8125rem;color:var(--muted);">
+          <p style="margin:.75rem 0 0;font-size:var(--fs-note, 13px);color:var(--muted);">
             <strong>Technical spec for reproducibility:</strong> Target = FHFA HPI 10-year % change. Features = ACS B19013 (income growth), ACS B25002 (vacancy), ACS B25070 (rent burden), Census BPS (permits/capita), BLS QCEW NAICS 23 (wages). Method = elastic-net linear regression (scikit-learn ElasticNetCV), with the penalty strength α chosen by 5-fold cross-validation as the value with the lowest mean squared error. Inputs are z-score standardized before fitting.
           </p>
         </div>

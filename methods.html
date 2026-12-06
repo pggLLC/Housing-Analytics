@@ -37,14 +37,14 @@
 
     .mx-masthead { border-bottom: 2px solid var(--text); padding-bottom: 1.7rem; margin-bottom: 2.4rem; }
     .mx-kicker { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 1rem; font-weight: 600; }
-    .mx h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.07; letter-spacing: -.018em; margin: 0 0 1rem; text-wrap: balance; max-width: 22ch; }
+    .mx h1 { line-height: 1.07; letter-spacing: -.018em; margin: 0 0 1rem; text-wrap: balance; max-width: 22ch; }
     .mx-standfirst { font-size: clamp(1.02rem, 2.1vw, 1.2rem); line-height: 1.5; color: var(--text-secondary); margin: 0; max-width: 60ch; }
     .mx-byline { font-size: .76rem; color: var(--text-muted); margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; }
 
     .mx section { margin-top: 3.2rem; scroll-margin-top: 6rem; }
     .mx h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.22; margin: 0 0 1rem; text-wrap: balance; display: flex; gap: 1rem; align-items: baseline; }
     .mx h2 .num { font-size: .72rem; font-weight: 600; color: var(--accent); letter-spacing: .08em; flex: none; padding-top: .35em; }
-    .mx h3 { font-size: 1rem; font-weight: 700; margin: 2rem 0 .6rem; }
+    .mx h3 { font-size: var(--fs-body, 16px); font-weight: 700; margin: 2rem 0 .6rem; }
 
     /* equations */
     .mx-eq {
@@ -53,7 +53,7 @@
     }
     .mx-eq code, .mx-eq pre {
       font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      font-size: .86rem; line-height: 1.7; background: none; padding: 0; white-space: pre;
+      font-size: var(--fs-small, 14px); line-height: 1.7; background: none; padding: 0; white-space: pre;
       color: var(--text); display: block;
     }
     .mx-eq .lbl {
@@ -65,11 +65,11 @@
        needing a sideways swipe. */
     @media (max-width: 600px) {
       .mx-eq { padding: .85rem .9rem; }
-      .mx-eq code, .mx-eq pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }
+      .mx-eq code, .mx-eq pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--fs-note, 13px); }
     }
-    .mx-where { font-size: .86rem; color: var(--text-secondary); margin: .6rem 0 0; }
+    .mx-where { font-size: var(--fs-small, 14px); color: var(--text-secondary); margin: .6rem 0 0; }
     .mx-where dl { margin: .4rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .25rem .9rem; }
-    .mx-where dt { font-family: ui-monospace, Menlo, monospace; font-size: .82rem; color: var(--accent); font-weight: 600; }
+    .mx-where dt { font-family: ui-monospace, Menlo, monospace; font-size: var(--fs-note, 13px); color: var(--accent); font-weight: 600; }
     .mx-where dd { margin: 0; }
     @media (max-width: 600px) { .mx-where dl { grid-template-columns: 1fr; row-gap: .1rem; } .mx-where dd { margin-bottom: .45rem; } }
     .mx-where dd code { display: inline; white-space: normal; overflow-wrap: anywhere; line-height: inherit; }
@@ -81,7 +81,7 @@
 
     /* tables */
     .mx-scroll { overflow-x: auto; margin: 1.5rem 0; }
-    .mx table { border-collapse: collapse; width: 100%; font-size: .85rem; font-variant-numeric: tabular-nums; min-width: 560px; }
+    .mx table { border-collapse: collapse; width: 100%; font-size: var(--fs-small, 14px); font-variant-numeric: tabular-nums; min-width: 560px; }
     .mx caption { caption-side: top; text-align: left; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); padding-bottom: .6rem; font-weight: 600; }
     .mx th, .mx td { padding: .45rem .65rem; text-align: right; }
     .mx th[scope="row"], .mx td.lbl, .mx thead th:first-child { text-align: left; }
@@ -108,7 +108,7 @@
     .mx-toc { background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 1.2rem 1.4rem; margin: 2rem 0; }
     .mx-toc ol { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 2rem; }
     @media (max-width: 700px) { .mx-toc ol { columns: 1; } }
-    .mx-toc li { margin-bottom: .35rem; font-size: .9rem; }
+    .mx-toc li { margin-bottom: .35rem; font-size: var(--fs-small, 14px); }
     /* Build-size chart and table, moved from the working paper (Dec 2026) */
     .mx-bars { display: grid; gap: .35rem; margin: 1rem 0; }
     .mx-bars .wp-bar-row { display: grid; grid-template-columns: 4.4rem 1fr 3.4rem; align-items: center; gap: .7rem; font-size: .76rem; }

@@ -33,11 +33,12 @@ body {
    ---------------------------------------------------------------- */
 @media (max-width: 639px) {          /* < 640px — small mobile */
   :root {
-    --h1:    clamp(1.4rem, 6vw, 1.8rem);
-    --h2:    clamp(1.05rem, 4vw, 1.25rem);
-    --h3:    0.95rem;
-    --body:  1rem;
-    --small: 0.8125rem;
+    /* Release 3: phone steps come from the shared tokens (site-theme.css). */
+    --h1:    var(--fs-title);
+    --h2:    var(--fs-h2);
+    --h3:    var(--fs-h3);
+    --body:  var(--fs-body);
+    --small: var(--fs-note); /* phones keep small print at 13px, as before; tall tool pages stay within their PDF capture */
     --sp4:   1rem;
     --sp5:   1.5rem;
     --sp6:   2rem;
@@ -232,7 +233,7 @@ p a, li a, td a, .note a, .sub a, .footer-wrap a {
 
   select, input, textarea {
     padding: 10px 14px;
-    font-size: 1rem;           /* Prevent iOS zoom on focus */
+    font-size: var(--fs-body, 16px);           /* Prevent iOS zoom on focus */
   }
 
   label { margin-bottom: 8px; }
