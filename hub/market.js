@@ -495,13 +495,19 @@
     var share = function (n, d) { return d > 0 ? ' (' + Math.round(n / d * 100) + '% of ' + num(d) + ')' : ''; };
     var opt = function (v, label, ok) { return ok ? '<label class="rent-own-opt"><input type="radio" name="a" value="' + v + '"' + (a === v ? ' checked' : '') + '><span>' + esc(label) + '</span></label>' : ''; };
     var topNote = bands.some(function (b) { return b.top && b.reach; });
-    // The counties whose sales are not built yet, named with the file's own reason.
-    var notBuilt = [];
-    if (!sold.tracts) {
-      var cn = String(s.countyName || '').replace(/ County$/, '');
-      var why = (sm.not_yet || {})[cn];
-      notBuilt.push(why ? cn + ': ' + why : 'No recorded sales are built for ' + s.countyName + ' yet.');
-    }
+    // Every county the area reaches whose sales are not built yet, named with the file's own reason. Picked tracts can
+    // span two counties, one built and one not, so each county is checked, not only the page's own (Codex P2 on HA #3267).
+    var byCounty = {}; area.list.forEach(function (g) { var c = String(g).slice(0, 5); byCounty[c] = (byCounty[c] || 0) + 1; });
+    var gapCounties = Object.keys(byCounty).filter(function (c) { return !(sm.windows || {})[c]; });
+    var gapTracts = gapCounties.reduce(function (t, c) { return t + byCounty[c]; }, 0);
+    var countyLabel = function (c) { if (c === String(s.fips || '')) return s.countyName; var e = Pl.entryFor(c), l = e && (e.label || e.name); return l ? (/ County$/.test(l) ? l : l + ' County') : 'county ' + c; };
+    var notBuilt = gapCounties.map(function (c) {
+      var full = countyLabel(c), cn = String(full).replace(/ County$/, ''), why = (sm.not_yet || {})[cn];
+      return why ? cn + ': ' + why : 'No recorded sales are built for ' + full + ' yet.';
+    });
+    if (!sold.tracts && !notBuilt.length) notBuilt.push('No recorded sales fall in this area’s tracts.');
+    var partial = sold.tracts > 0 && gapTracts > 0;
+    var partText = partial ? ' These sales cover only part of this area: its ' + gapTracts + ' tract' + (gapTracts === 1 ? '' : 's') + ' in ' + gapCounties.map(countyLabel).join(' and ') + ' have no sales built (below).' : '';
     var win = Object.keys(sold.counties).map(function (c) { var w = (sm.windows || {})[c]; return w ? monthOf(w.start) + ' to ' + monthOf(w.end) : null; }).filter(Boolean);
     var winText = win.length ? (win.every(function (w) { return w === win[0]; }) ? win[0] : 'the 24 months to each county’s latest recorded sale') : '';
     return headH +
@@ -515,13 +521,13 @@
       '<div class="fs-area-figs">' +
         '<p class="metric-value">' + esc(num(reachR)) + '</p><p><strong>Renter households</strong> in this area could pay $' + esc(num(price)) + ' or more' + share(reachR, hh.renterAll) + ': likely first-time buyers.</p>' +
         '<p class="metric-value">' + esc(num(reachO)) + '</p><p><strong>Owner households</strong> could pay it from income alone' + share(reachO, hh.ownerAll) + ': possible move-up buyers. Counted separately, never added to renters; an owner who sells also brings equity, so can often pay more.</p>' +
-        (sold.tracts ? '<p class="metric-value">' + esc(num(sold.n)) + '</p><p><strong>Homes sold</strong> in this area' + (winText ? ', ' + esc(winText) : '') + (sold.mid ? '. The middle sale was between $' + esc(num(sold.mid[0])) + ' and ' + (sold.mid[1] ? '$' + esc(num(sold.mid[1])) : 'more') : '') + '.</p>' +
+        (sold.tracts ? '<p class="metric-value">' + esc(num(sold.n)) + '</p><p><strong>Homes sold</strong> in this area' + (winText ? ', ' + esc(winText) : '') + (sold.mid ? '. The middle sale was between $' + esc(num(sold.mid[0])) + ' and ' + (sold.mid[1] ? '$' + esc(num(sold.mid[1])) : 'more') : '') + '.' + esc(partText) + '</p>' +
           (sold.edge != null ? '<p class="metric-value">' + esc(num(perYear)) + '</p><p><strong>Homes sold a year</strong> at or under $' + esc(num(sold.edge)) + (sold.edge !== price ? ' (the nearest price step at or below your test price)' : '') + '.' + (sold.small ? ' Leaves out ' + esc(num(sold.small)) + ' sales in ' + sold.smallTracts + ' tract' + (sold.smallTracts === 1 ? '' : 's') + ' with fewer than 20 sales, which the file does not split by price.' : '') + '</p>' : '<p class="note">Your test price is under the lowest price step ($' + esc(num((sm.price_edges || [])[0])) + '), so no sales count is shown at it.</p>') : '') +
       '</div>' +
-      (notBuilt.length ? '<p class="note">' + esc(notBuilt.join(' ')) + ' So this area shows households but no sales.</p>' : '') +
+      (notBuilt.length ? '<p class="note">' + esc(notBuilt.join(' ')) + (partial ? ' So the sales, the sales a year and the pace count only the rest of this area, while the households count all of it.' : ' So this area shows households but no sales.') + '</p>' : '') +
       (planned ? '<h3>Against ' + esc(num(planned)) + ' homes planned</h3><ul>' +
         '<li>Buyer capture: ' + (reachR > 0 ? esc(String(Math.round(planned / reachR * 1000) / 10)) + '% of the renter households who could buy would have to buy here.' : 'no renter household here can pay the test price.') + '</li>' +
-        (perYear ? '<li>Pace: the homes planned equal ' + esc(paceText(planned / perYear)) + ' of the area’s sales at or under $' + esc(num(sold.edge)) + '.</li>' : '') +
+        (perYear ? '<li>Pace: the homes planned equal ' + esc(paceText(planned / perYear)) + ' of the area’s sales at or under $' + esc(num(sold.edge)) + (partial ? ', counting only the tracts with sales built' : '') + '.</li>' : '') +
         '</ul><p class="note">No pass or fail line: no CHFA or state standard for for-sale capture exists. The full for-sale market study (members) adds absorption and resale.</p>' : '') +
       '<div class="table-scroll" tabindex="0" role="region" aria-label="Households in this area by income band"><table class="data-table fs-buy-table"><caption>Households by income band (% of area median), and the least each band can pay</caption><thead><tr><th scope="col">Band</th><th scope="col" class="num">Renters</th><th scope="col" class="num">Owners</th><th scope="col" class="num">Can pay</th></tr></thead><tbody>' +
         bands.map(function (b) { return '<tr><td>' + esc(b.label) + '</td><td class="num">' + esc(num(hh.renter[b.key])) + '</td><td class="num">' + esc(num(hh.owner[b.key])) + '</td><td class="num">' + (b.pay == null ? '—' : '$' + esc(num(b.pay)) + (b.top ? '+' : '')) + '<br><span class="note">' + (b.reach ? 'reaches it' : 'short') + '</span></td></tr>'; }).join('') + '</tbody></table></div>' +
