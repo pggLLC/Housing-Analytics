@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T11:45:12.977907Z",
+  "generated": "2026-12-06T12:06:10.925977Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9244,7 +9244,7 @@
     "data/paper/figures.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 16274
+      "bytes": 16272
     },
     "data/paper/model-parameters.json": {
       "featureCount": 0,
@@ -9924,7 +9924,7 @@
     "data/policy/tool-watch.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5504
+      "bytes": 5522
     },
     "data/policy/unit-size-standards.json": {
       "featureCount": 0,
@@ -9949,7 +9949,7 @@
     "data/policy_briefs_curated.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 468412
+      "bytes": 468422
     },
     "data/polymarket-curated.json": {
       "featureCount": 0,

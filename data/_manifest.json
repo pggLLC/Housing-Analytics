@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-06T11:16:43.443Z",
+    "generated_at": "2026-12-06T12:06:06.462Z",
     "root": "data/",
     "file_count": 2026,
-    "total_size_bytes": 250705187,
+    "total_size_bytes": 250705643,
     "kinds": {
       "json": 1977,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-06T11:16:38.834Z",
+      "mtime": "2026-12-06T12:06:01.624Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -37370,8 +37370,8 @@
     {
       "path": "kalshi/prediction-market.json",
       "kind": "json",
-      "size_bytes": 11162,
-      "mtime": "2026-11-29T11:57:44.412Z",
+      "size_bytes": 11592,
+      "mtime": "2026-12-06T12:03:49.370Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -37414,7 +37414,7 @@
       "path": "manifest.json",
       "kind": "json",
       "size_bytes": 257428,
-      "mtime": "2026-12-06T07:57:13.383Z",
+      "mtime": "2026-12-06T12:05:16.098Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39646,8 +39646,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16274,
-      "mtime": "2026-12-06T11:16:40.865Z",
+      "size_bytes": 16272,
+      "mtime": "2026-12-06T12:06:04.024Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39671,7 +39671,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-06T11:16:40.408Z",
+      "mtime": "2026-12-06T12:06:03.443Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -43080,8 +43080,8 @@
     {
       "path": "policy/tool-watch.json",
       "kind": "json",
-      "size_bytes": 5504,
-      "mtime": "2026-10-14T03:45:10.236Z",
+      "size_bytes": 5522,
+      "mtime": "2026-12-06T12:03:49.681Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -43213,8 +43213,8 @@
     {
       "path": "policy_briefs_curated.json",
       "kind": "json",
-      "size_bytes": 468412,
-      "mtime": "2026-12-05T06:07:25.786Z",
+      "size_bytes": 468422,
+      "mtime": "2026-12-06T12:03:49.687Z",
       "shape": "object",
       "keys": [
         "meta",
