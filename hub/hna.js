@@ -2705,12 +2705,15 @@
       var cs = rec.acs_cohorts.slice().sort(function (x, y) { return x.year - y.year; }), a = cs[0], z = cs[cs.length - 1];
       var ch = function (x, y) { var c = Math.round((y - x) / x * 100); return (c > 0 ? '+' : c < 0 ? '−' : '') + Math.abs(c) + '%'; };
       var vint = function (c) { return 'ACS ' + (c.year - 4) + '–' + c.year; };
+      // The changes and the rent-to-income share are worked out from the surveys' figures, not published by them
+      // (Codex whole-site review W3, 6 Dec 2026): their badge says Calculated, not measured directly.
+      var calc = { level: 'calculated', where: 'this place', from: 'Census median rent and income in two published survey periods' };
       return '<h2>How affordable has housing become since ' + a.year + '?</h2><p>Rent and income in ' + esc(placeShort) + ' across three Census surveys: whether rents kept pace with incomes, or outran them.</p><div class="metrics">' +
-        Pl.card('Median rent change', ch(a.median_gross_rent, z.median_gross_rent), money(a.median_gross_rent) + ' → ' + money(z.median_gross_rent) + ' a month (' + a.year + '–' + z.year + ')', vint(a) + ' to ' + vint(z) + ', DP04', acsUrl('DP04'), here) +
-        Pl.card('Median income change', ch(a.median_hh_income, z.median_hh_income), money(a.median_hh_income) + ' → ' + money(z.median_hh_income), vint(a) + ' to ' + vint(z) + ', DP03', acsUrl('DP03'), here) +
+        Pl.card('Median rent change', ch(a.median_gross_rent, z.median_gross_rent), money(a.median_gross_rent) + ' → ' + money(z.median_gross_rent) + ' a month (' + a.year + '–' + z.year + ')', vint(a) + ' to ' + vint(z) + ', DP04', acsUrl('DP04'), calc) +
+        Pl.card('Median income change', ch(a.median_hh_income, z.median_hh_income), money(a.median_hh_income) + ' → ' + money(z.median_hh_income), vint(a) + ' to ' + vint(z) + ', DP03', acsUrl('DP03'), calc) +
         (a.rent_burden_30_plus != null && z.rent_burden_30_plus != null ? Pl.card('Renters paying 30% or more', Math.round(a.rent_burden_30_plus * 100) + '% → ' + Math.round(z.rent_burden_30_plus * 100) + '%', 'Change ' + ch(a.rent_burden_30_plus, z.rent_burden_30_plus), vint(a) + ' to ' + vint(z) + ', DP04', acsUrl('DP04'), here) : '') + '</div>' +
         (!Viz ? '' : Viz.timeLines({
-          title: 'Rent against income, ' + a.year + ' to ' + z.year, scope: Pl.scope(here), zero: true, fmt: function (x) { return Math.round(x) + '%'; },
+          title: 'Rent against income, ' + a.year + ' to ' + z.year, scope: Pl.scope(calc), zero: true, fmt: function (x) { return Math.round(x) + '%'; },
           answer: 'A year of median rent took ' + (a.median_gross_rent * 12 / a.median_hh_income * 100).toFixed(1) + '% of the median household income in ' + a.year + ' and ' + (z.median_gross_rent * 12 / z.median_hh_income * 100).toFixed(1) + '% in ' + z.year + '.',
           series: [{ label: 'Rent as a share of median income', color: Viz.COLORS.households, points: cs.map(function (c) { return [c.year, c.median_gross_rent * 12 / c.median_hh_income * 100]; }) }]
             .concat(cs.every(function (c) { return c.rent_burden_30_plus != null; }) ? [{ label: 'Renters paying 30% or more', color: Viz.COLORS.blue, dash: true, points: cs.map(function (c) { return [c.year, c.rent_burden_30_plus * 100]; }) }] : []),
@@ -2928,6 +2931,8 @@
     function hudBeside() {
       var h = hudRecord(), x = h && h.tiers['30'];
       if (!x || typeof x.homes_short !== 'number' || !isFinite(x.homes_short) || x.homes_short < 0) return '';
+      // HUD's count of 0 renters is not "not short" either (W2): say what it counted.
+      if (x.renter_households === 0) return ' HUD\u2019s count also finds no renter households at or below 30% AMI (CHAS ' + h.vintage + '), from the same kind of small sample.';
       return ' That counts every rental priced for each income, whoever rents it. HUD\u2019s count of homes affordable and available to renters at or below 30% AMI, which leaves out homes rented by higher-income households, is ' +
         (x.homes_short > 0 ? num(x.homes_short) + ' short' : 'not short') + ' (CHAS ' + h.vintage + ').';
     }
@@ -2950,6 +2955,11 @@
         if (!bs.length) return null;
         var short = bs.filter(function (x) { return x.shortfall > 0; });
         var cb0 = v('pct_cost_burdened');
+        // A zero estimate is not a finding (Codex whole-site review W2, 6 Dec 2026: Hartsel's survey counts 0 renters and
+        // 0 homes in every band, and the page opened "has as many homes priced for renters as renters"). In a place this
+        // small 0 is a sample estimate, so the opening says what was counted and that it cannot settle the question.
+        if (!bs.some(function (x) { return x.households > 0; })) return 'The Census survey counted no renter households in ' + name + ' at any income up to ' + bs[bs.length - 1].band +
+          '% AMI. In a place this small that is an estimate from a few sampled homes, not proof that no one rents here, so these figures cannot show whether homes are short.' + hudBeside();
         if (!short.length) return name + ' has as many homes priced for renters as renters at every income up to ' + bs[bs.length - 1].band + '% AMI.' + hudBeside() +
           (cb0 != null ? ' ' + pct(cb0) + ' of renters pay more than 30% of income for housing.' : '');
         // shortfall never falls as income rises (Pl.shortNested), so how far the shortage reaches reads each band's own
@@ -3258,8 +3268,10 @@
       // The Summary answers first (fresh-eyes review, 23 Nov 2026: five controls sat above the first fact on a phone);
       // its data strength, ranges and labels fold together under the facts. The chapters keep them up top.
       aside: tab === 'summary' ? '' : tools,
-      // The summary is a prose page: no step bar (reorg rule), the chapters one tab away.
-      step: tab === 'summary' ? undefined : { away: false, at: null, geoid: geoid }
+      // Every tab carries the step bar (Codex whole-site review W4, 6 Dec 2026). A county opens on its Summary where a town
+      // opens on its Overview: both are where step 2, Housing needs, starts, so by the one-strip rule (6 Dec 2026) both
+      // show the step bar and not the breadcrumb. The Summary was left off when it was a prose page outside the journey.
+      step: { away: false, at: null, geoid: geoid }
     }) +
       lifted.strip + nav + (FREE_TABS[tab] || locked(tab) || !Shell.memberTag ? '' : '<p class="member-tag-row">' + Shell.memberTag() + '</p>') + '<h2 class="tab-title">' + esc(current.title) + '</h2>' + focusTables(lifted.body) +
         (tab === 'summary' ? '<details class="place-about"><summary>About these figures: data strength, ranges and labels</summary>' + tools + '</details>' : '') + downloads(geoid, entry) + (tab === 'overview' ? shareCard(entry, place, county, locator(geoid, entry.label, fips, county, shared.data.counties), shareHud(geoid)) : '') + nextStep(geoid, tab, entry) +

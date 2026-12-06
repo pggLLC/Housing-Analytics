@@ -154,7 +154,17 @@
     }).join('');
     return '<section class="el-glance" aria-labelledby="el-glance-h"><h2 id="el-glance-h">At a glance</h2>' +
       '<p><strong>' + b.on.length + ' housing measures</strong> in ' + b.places + ' places ' + (over ? 'were' : 'are') + ' on the November 3 ballot' + (b.state ? ', ' + b.state + ' of them statewide.' : '. None ' + (over ? 'was' : 'is') + ' statewide.') + '</p>' +
-      (asOf ? '<p class="note">Results are unofficial county counts, as of ' + esc(longDate(asOf) || asOf) + '. They can change until each county certifies its count.</p>' : '') +
+      // The status line reads the results' own stage (Codex whole-site review W7, 6 Dec 2026: it said "unofficial" over
+      // rows marked certified): all certified, all unofficial, or how many of each.
+      (function () {
+        var rs = b.on.map(function (e) { return e.result; }).filter(function (r) { return r && (r.stage === 'certified' || r.stage === 'unofficial'); });
+        if (!rs.length) return '';
+        var cert = rs.filter(function (r) { return r.stage === 'certified'; }).length, unof = rs.length - cert;
+        var when = asOf ? ', the latest as of ' + esc(longDate(asOf) || asOf) : '';
+        return '<p class="note">' + (unof === 0 ? 'Every result shown is certified by its county' + when + '.'
+          : cert === 0 ? 'Results are unofficial county counts' + (asOf ? ', as of ' + esc(longDate(asOf) || asOf) : '') + '. They can change until each county certifies its count.'
+          : cert + ' of ' + rs.length + ' results shown are certified by their county; ' + unof + (unof === 1 ? ' is an unofficial count' : ' are unofficial counts') + ' that can change until certified' + when + '.') + '</p>';
+      })() +
       '<div class="el-groups">' + tiles + '</div>' +
       '<h3>How far the ballot research reached</h3><p class="note">' + b.total + ' counties, cities and towns, each checked against its clerk’s official ballot or notice.</p>' + bar +
       '<p class="metric-source">Source: county and city clerk sample ballots and notices, each linked on its card below; read September and October 2026.' + (asOf ? ' Results: each county’s election results page, linked on each result above.' : '') + '</p></section>';

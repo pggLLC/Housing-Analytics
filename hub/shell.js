@@ -92,9 +92,34 @@
   // A page whose own description is missing or cut short (UX review, 6 Dec 2026: "IC Summary" with none,
   // "Commuting and Jobs: Where Colorado") gets the menu's line for it.
   var NOTE_FIX = { 'ic-summary.html': 'One place on one page, for lenders and investors.', 'commuting.html': 'Where workers live, where jobs are, and what a daily drive costs.' };
+  // A page the menus name goes by the menu's name in every list (Codex whole-site review V2, 6 Dec 2026: the picker
+  // listed "Projection Scenario Builder", "Select Jurisdiction" and "Construction Commodities Forecast" for the menus'
+  // Scenarios, Pick a place and Construction costs). The page title stays the catalog's record; only the shown name changes.
+  var menuNames = null;
+  function menuName(href) {
+    var N = global.LabNav;
+    if (!href || !N || !N.MENUS) return null;
+    if (!menuNames) {
+      menuNames = {};
+      var add = function (it) { if (it && it.lab && it.label && !it.placePage && !menuNames[it.lab]) menuNames[it.lab] = it.label; };
+      N.MENUS.forEach(function (m) { (m.groups || []).forEach(function (g) { (g.items || []).forEach(function (it) { add(it); (it.also || []).forEach(add); }); }); });
+    }
+    return menuNames[href] || null;
+  }
+  // By the catalog page's own address: the page forwards to a view (LabNav.MOVED), and the view's menu name is shown.
+  // Read by path, never by a link's retargeted address, which can fall back to a hub route that names something else.
+  // A view several old pages forward to (the Housing Needs Assessment chapters all open the picker until a place is
+  // picked) names none of them, except the old picker page itself, which is Pick a place.
+  function shownName(e) {
+    var N = global.LabNav, moved = N && N.MOVED, to = moved && e.path ? moved[e.path] : null;
+    if (!to) return e.label;
+    var shared = Object.keys(moved).filter(function (p) { return moved[p] === to; }).length > 1;
+    return (!shared || e.path === 'select-jurisdiction.html' ? menuName(to) : null) || e.label;
+  }
   function item(e) {
+    var shown = shownName(e);
     var link = e.href
-      ? '<a href="' + esc(e.href) + '" data-route-path="' + esc(e.path || '') + '">' + esc(e.path === '404.html' ? 'The site\u2019s \u201cPage not found\u201d screen' : e.label) + '</a>'
+      ? '<a href="' + esc(e.href) + '" data-route-path="' + esc(e.path || '') + '">' + esc(e.path === '404.html' ? 'The site\u2019s \u201cPage not found\u201d screen' : shown) + '</a>'
       : '<span class="unlinked">' + esc(e.label) + '</span>';
     var note = e.status === 'alias' ? 'Forwards to ' + e.target + '.' : (e.note && e.note.split(' ').length > 3 ? e.note : NOTE_FIX[e.path] || e.note);
     var use = e.role === 'generated-place'
@@ -133,7 +158,8 @@
   function matches(q) {
     var words = q.toLowerCase().split(/\s+/).filter(Boolean);
     return function (e) {
-      var hay = (e.label + ' ' + e.path + ' ' + (e.geoid || '')).toLowerCase();
+      // The list shows the menu's name (shownName); search finds a tool by that name or its catalog label.
+      var hay = (e.label + ' ' + shownName(e) + ' ' + e.path + ' ' + (e.geoid || '')).toLowerCase();
       return words.every(function (w) { return hay.indexOf(w) > -1; });
     };
   }
@@ -689,7 +715,8 @@
   // One gold "Member" tag on every member part (paul, 28 Nov 2026, "is there a tag that should show a member page?",
   // "before the walkthrough"). It shows on the public site's member cards and stays when a member opens the part, so
   // a member can tell what their sign-in unlocked. The colours match the member site's Member \u2713 (member-mark.js).
-  function memberTag() { return '<span class="member-tag">Member</span>'; }
+  // One word with the menus' Members tag (site/nav.js MEMBERS_TAG; Codex whole-site review, 6 Dec 2026: tabs read "Member").
+  function memberTag() { return '<span class="member-tag">Members</span>'; }
   // An unlocked member view: the tag on its own line above the view's first heading.
   function memberMark(html) {
     var s = String(html == null ? '' : html), i = s.search(/<h[12][\s>]/);

@@ -2019,6 +2019,18 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 .pb-fold { margin: .5rem 0 1rem; }
 .pb-fold summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
 .pb-table th, .pb-table td { vertical-align: top; }
+/* The income bands stack on a phone, one band per block with every field labelled (Codex whole-site review W5,
+   6 Dec 2026: the table was 512px wide at 390, its last column cut off). The header row stays for screen readers. */
+@media (max-width: 599px) {
+  .pb-stack, .pb-stack tbody, .pb-stack tr, .pb-stack th, .pb-stack td { display: block; width: auto; }
+  .pb-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pb-stack tr { border-top: 1px solid var(--line); padding: .6rem .75rem; }
+  .pb-stack tr:first-child { border-top: 0; }
+  .pb-stack th[scope="row"] { font-size: 1rem; padding: 0 0 .25rem; border: 0; white-space: normal; }
+  .pb-stack td { padding: .15rem 0; border: 0; white-space: normal; }
+  .pb-stack td.num { text-align: left; }
+  .pb-stack td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; }
+}
 .pb-tools { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .6rem; }
 .pb-tools a { display: block; border: 1px solid var(--line); border-radius: 10px; padding: .75rem .9rem; text-decoration: none; min-height: 44px; background: var(--card); }
 .pb-tools a strong { display: block; text-decoration: underline; }
