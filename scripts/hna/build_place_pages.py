@@ -659,10 +659,10 @@ def build_index(places: list[tuple[str, str, str]], template_dir: str) -> str:
   </header>
   <main id="main-content" class="profile place-index">
     <header class="page-head">
-      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../places-hub.html#/places">Places and need</a></li><li><span aria-current="page">Place profiles</span></li></ol></nav>
-      <h1>Colorado Places ({len(places)})</h1>
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../places-hub.html#/places">Town or county</a></li><li><span aria-current="page">Place profiles</span></li></ol></nav>
+      <h1>Colorado places ({len(places)})</h1>
       <p class="place-sub">Per-place housing data profiles. Each page surfaces CHAS cost-burden,
-      cross-county jurisdiction status, and links into the Deal Calculator + PMA workflow.</p>
+      cross-county jurisdiction status, and links into the Deal calculator and the Market check.</p>
     </header>
     <ul>
 {rows}

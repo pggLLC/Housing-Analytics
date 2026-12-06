@@ -33,7 +33,7 @@
       "category": "qct_dda",
       "status": "active",
       "capability_summary": "Paid report ($500 per HUD-defined area, ordered by email) estimating whether a census tract is likely to gain or lose Qualified Census Tract status before HUD publishes the official list, to help plan around the 30% basis boost. It does not cover Difficult Development Areas.",
-      "relevance_to_coho": "Benchmark peer for COHO Opportunity Finder and PMA QCT/DDA disclosure patterns.",
+      "relevance_to_coho": "Benchmark peer for the COHO Opportunity finder and how the market check discloses QCT/DDA status.",
       "source_url": "https://www.novoco.com/products/novogradac-qualified-census-tract-estimator",
       "source_note": "Official Novogradac product page; re-checked 2026-10-13 in a headless browser (plain requests get Cloudflare's HTTP 403). The earlier summary described it as a QCT/DDA screener; the page describes a paid QCT-change forecast and says nothing about DDAs, so the summary was corrected.",
       "last_verified": "2026-10-13",
