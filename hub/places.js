@@ -470,7 +470,7 @@
     // short in plain words; it no longer says "enough low-rent homes on paper" (in 102 of the 106 towns that read it,
     // homes and households were closer than HUD's margin), "low-rent" (80% of a resort county's median is not low)
     // or "can't get" (most of these renters rent pricier homes). The story gives the counts, the burden line and a
-    // likely range from HUD's margins; where the range reaches 0 the headline says the sample is small.
+    // likely range COHO works out from HUD's CHAS margins; where the range reaches 0 the headline says the sample is small.
     var upto = function (band) { return 'earning up to ' + (band === '50' ? 'half' : band + '%') + ' of the area\u2019s median income'; };
     var who = (st.band === '80' ? 'lower' : 'lowest') + '-income renters';
     var r10 = function (v) { return Math.round(v / 10) * 10; };
@@ -492,8 +492,9 @@
       (st.short > 0 ? (st.above >= st.short / 2 ? ' Renters without one still live here, mostly in homes priced above what they can afford.'
         : ' Renters without one still live here, in homes priced above what they can afford or in homes HUD does not price (no full kitchen or plumbing).') : '') +
       burden;
-    var range = st.short > 0 && st.moe != null ? '<p class="lw-moe">' + esc(small ? 'HUD\u2019s sample is small here: likely anywhere from ' + num(lo) + ' to ' + num(hi) + ' homes short.'
-      : 'HUD\u2019s estimate has a margin of error: likely ' + num(lo) + ' to ' + num(hi) + ' homes short.') + '</p>' : '';
+    // COHO works the range out; HUD publishes no margin for the shortfall (QA 6 Dec 2026, F3), so it is labelled COHO's.
+    var range = st.short > 0 && st.moe != null ? '<p class="lw-moe">' + esc((small ? 'HUD\u2019s sample is small here. ' : '') +
+      'COHO estimate from HUD CHAS data: likely ' + (small ? 'anywhere from ' : '') + num(lo) + ' to ' + num(hi) + ' homes short (approximate 90% range).') + '</p>' : '';
     // paul, 4 Dec 2026 ("show it, don't write it"; visual redesign, Home and place page first): the two bars share one
     // scale and both start with the homes left for this band, so the green parts line up and the rest of the renter bar
     // is what is left over: the shortfall where the story band's count holds on its face (renters = left + short).
@@ -517,7 +518,7 @@
     // paul, 28 Nov ("how do we know this? please make it clear"): where every number comes from, in one line.
     var how = '<details class="lw-howf"><summary>How we know</summary><p class="lw-how"><strong>How we know:</strong> HUD\u2019s CHAS counts for ' + esc(String(hud.vintage || '2018-2022').replace('-', '\u2013')) + ', built from the Census Bureau\u2019s American Community Survey. ' +
       'They count renter households by income, rentals by rent, and the income of the household living in each rental. A home is priced for a band when its rent is no more than 30% of the band\u2019s income limit. ' +
-      'HUD rounds most counts to the nearest 5, and small towns carry wide margins.' + (range ? ' The likely range combines HUD\u2019s published margin for each count it rests on.' : '') + '</p></details>';
+      'HUD rounds most counts to the nearest 5, and small towns carry wide margins.' + (range ? ' The likely range is COHO\u2019s estimate, not HUD\u2019s: HUD publishes no margin for the shortfall itself. COHO combines HUD\u2019s margin for each CHAS count the shortfall rests on by the Census Bureau\u2019s rule for sums (the square root of the sum of the squared margins). Homes HUD does not split by rent are counted in full, so the range errs wide.' : '') + '</p></details>';
     // paul, 1 Dec ("WHY NOT BOTH AND WHY THEY DIFFER?", then "build both"): the two counts sit side by side in the
     // table above, and this says why they differ. It replaces the Census shortfall that the Overview finding, the two
     // "Homes short" glance cards and the share card each repeated lower on the page.
