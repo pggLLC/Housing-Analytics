@@ -40,7 +40,10 @@ function start(files, pageFile) {
   // file drives the page and needs a browser.
   const shellSrc = fs.readFileSync(at('hub/shell.js'), 'utf8');
   const lift = (name) => { const m = new RegExp('\\n  function ' + name + '\\([^)]*\\) \\{[\\s\\S]*?\\n  \\}\\n').exec(shellSrc); if (!m) throw new Error('hub/shell.js no longer defines ' + name + ' the way this helper reads it'); return m[0]; };
-  const lifted = vm.runInNewContext('(function (esc) {' + lift('matches') + lift('searchBox') + '; return { matches: matches, searchBox: searchBox }; })')(esc);
+  // matches() also searches the name a list shows (shownName, read from the menus); with no menus loaded here
+  // (no window.LabNav) that name is the catalog label, as on a page whose menus have not loaded.
+  const lifted = vm.runInNewContext('(function (esc, global) { var menuNames = null;' + lift('menuName') + lift('shownName') + lift('matches') + lift('searchBox') +
+    '; return { matches: matches, searchBox: searchBox }; })')(esc, {});
   Shell.matches = lifted.matches; Shell.searchBox = lifted.searchBox;
   const fetchFile = (f) => {
     const rel = String(f).replace(/^\.\//, '').replace(/[?#].*$/, '');
