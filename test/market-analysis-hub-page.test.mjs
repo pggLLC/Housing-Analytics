@@ -341,6 +341,7 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
   ok(base && !/flex-end|space-between|margin-left:\s*auto/.test(base[0]), 'the saved-projects row must start from the left, not push its fold to the far right on its own');
   ok(/\.ma-place-row\.is-seated:not\(#_\) \{[^}]*height: 0;/.test(css), 'a seated saved-projects row must take no height');
   ok(/\.ma-place-row\.is-seated \.ma-place-row__projects:not\(#_\) \{[^}]*position: absolute;/.test(css) && /fold\.style\.top = /.test(rowJs), 'a seated fold must sit on the step bar line, where the row script puts it');
+  ok(/\.ma-place-row:not\(\.is-seated\) \.ma-place-row__menu \{ left: 0; right: auto; \}/.test(css) && /\.ma-place-row\.is-seated \.ma-place-row__menu:not\(#_\) \{ left: auto; right: 0; width: 17rem;/.test(css), 'a row that is not seated must open its list from the left, inside the screen');
   ok(/function seat\(\)/.test(rowJs) && rowJs.includes("'.sp-where .sp-place'") && rowJs.includes("'is-seated'"), 'the row script must seat the fold on the step bar\'s "Working on" line');
   ok(/MutationObserver\(seatSoon\)/.test(rowJs) && /addEventListener\('resize', seatSoon\)/.test(rowJs), 'the fold must move with the step bar when it redraws or the window changes width');
 }

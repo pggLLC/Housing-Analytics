@@ -161,6 +161,10 @@ body.tool-page .ma-place-row { display: flex; align-items: center; justify-conte
 body.tool-page .ma-place-row.is-seated:not(#_) { position: relative; z-index: 8501; height: 0; min-height: 0; margin-top: 0; }
 body.tool-page .ma-place-row.is-seated .ma-place-row__projects:not(#_) { position: absolute; } /* top and right: set by the row script */
 @media (min-width: 1100px) { body.tool-page .ma-place-row { max-width: 1200px; } }
+/* Not seated, the row starts from the left, so its list hangs from the fold's left edge too (seated, from its right). */
+@media (min-width: 641px) { body.tool-page .ma-place-row:not(.is-seated) .ma-place-row__menu { left: 0; right: auto; } }
+/* Seated on a narrow screen, the list hangs from the fold's right edge at its full width, inside the screen. */
+@media (max-width: 640px) { body.tool-page .ma-place-row.is-seated .ma-place-row__menu:not(#_) { left: auto; right: 0; width: 17rem; max-width: calc(100vw - 32px); } }
 body.tool-page .ma-place-row p { margin: 0; font-size: 14px; color: var(--ink); }
 body.tool-page .ma-place-row__place strong { font-weight: 600; }
 body.tool-page .ma-place-row__projects { position: relative; border: 0; border-radius: 0; margin: 0; padding: 0; overflow: visible; background: none; }
