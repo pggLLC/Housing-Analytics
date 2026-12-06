@@ -392,7 +392,7 @@
       if (window.PageContext) PageContext.render('pageContext', {
         what: 'Concept-stage LIHTC pro forma: eligible basis estimation, 4% vs 9% credit sizing, equity pricing, supportable first mortgage, developer fee, and gap analysis. Choose published CHFA limits, a non-CHFA AMI formula, or unrestricted market rents for your county.',
         why: 'Financial feasibility is the ultimate test. This calculator helps you determine early whether a concept can close its funding gap before investing $50K+ in predevelopment costs (ESA, survey, architect, legal).',
-        not: 'This does not model construction loan interest, actual eligible basis (uses % proxy), or investor-specific underwriting requirements. It models the applicable fraction as the lower of the LIHTC unit share and the floor-space share; on a mixed-income deal it needs both floor areas. Equity pricing is a point-in-time snapshot. Operating expenses use a statewide default. This is not a substitute for lender underwriting, syndicator pre-screening, or legal advice.',
+        not: 'Eligible basis depends on how you use it. The quick estimate scales the invented example budget to your total, so its share of costs in basis stands in for yours (a proxy). Once you enter your own cost lines in the full calculator, eligible basis is the sum of the lines you mark as in basis. This does not model construction loan interest or investor-specific underwriting requirements. It models the applicable fraction as the lower of the LIHTC unit share and the floor-space share; on a mixed-income deal it needs both floor areas. Equity pricing is a point-in-time snapshot. Operating expenses use a statewide default. This is not a substitute for lender underwriting, syndicator pre-screening, or legal advice.',
         nextSteps: [
           { label: 'LIHTC Guide', href: 'lihtc-guide-for-stakeholders.html', desc: 'Understanding tax credit fundamentals' },
           { label: 'Housing Needs Assessment', href: 'housing-needs-assessment.html', desc: 'Revisit the community need evidence' }
@@ -412,7 +412,7 @@
             { name: 'AMI Gap by County', status: 'primary', vintage: '2024', coverage: '64 counties' },
             { name: 'LIHTC Assumptions', status: 'primary', vintage: 'Q2 2026', coverage: 'Colorado', note: 'Equity pricing is Novogradac Q2 2026. Hard costs and soft funding are COHO screening assumptions. All are point-in-time estimates.' }
           ],
-          limitations: 'Concept-stage estimates only. Does not model construction financing or actual eligible basis. Equity pricing is a point-in-time snapshot that changes quarterly. Operating expenses use a single statewide default.'
+          limitations: 'Concept-stage estimates only. Does not model construction financing. Eligible basis is a proxy from the example budget until you enter your own cost lines. Equity pricing is a point-in-time snapshot that changes quarterly. Operating expenses use a single statewide default.'
         });
       }
     });

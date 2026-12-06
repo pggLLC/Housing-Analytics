@@ -714,17 +714,19 @@ async function exportAll(c) {
       assert(!r.pdf.some((x) => typeof x === 'string' && x.startsWith('HUD households minus')), 'the PDF prints a raw HUD row');
       const pdfLab = 'Homes short, <=' + t + '% AMI (HUD CHAS';
       const pi = r.pdf.findIndex((x) => typeof x === 'string' && x.startsWith(pdfLab));
-      // With the likely range the place page shows beside it: HUD's 90% margin, each end to the nearest 10, low end at least 0.
+      // With the likely range the place page shows beside it: COHO's 90% margin from HUD's CHAS cell margins, each end to the nearest 10, low end at least 0.
       const moe = tiers[t].homes_short_nested_moe_90, r10 = (x) => Math.round(x / 10) * 10;
       const rangeTxt = typeof moe === 'number' && want > 0 ? ' (likely ' + Math.max(0, r10(want - moe)).toLocaleString('en-US') + '-' + r10(want + moe).toLocaleString('en-US') + ')' : '';
-      assert(pi !== -1 && r.pdf[pi + 1] === Number(want).toLocaleString('en-US') + rangeTxt, `HUD ${t}%: page ${want}, PDF ${pi === -1 ? 'no row' : JSON.stringify(r.pdf[pi + 1])}`);
+      // The range is COHO's, combined from HUD's CHAS cell margins (QA 6 Dec 2026, F3): its ends agree with the file, and it says whose it is.
+      const pdfVal = pi === -1 ? null : r.pdf[pi + 1], wantNum = Number(want).toLocaleString('en-US');
+      assert(pdfVal !== null && (rangeTxt ? pdfVal.startsWith(wantNum + rangeTxt.slice(0, -1)) && /COHO estimate/.test(pdfVal) && !/HUD/.test(pdfVal.slice(wantNum.length)) : pdfVal === wantNum), `HUD ${t}%: page ${want}, PDF ${JSON.stringify(pdfVal)}`);
       const row = sheets.Summary.rows.find((x) => typeof x.k === 'string' && x.k.startsWith('Homes short, ≤' + t + '% AMI (HUD CHAS'));
       assert(row, `the workbook has no HUD homes-short row at ${t}%`);
       assert.strictEqual(row.v, want, `HUD ${t}%: CHAS ${want}, Excel ${JSON.stringify(row.v)}`);
       const csvRow = r.csvRows.find((x) => typeof x[0] === 'string' && x[0].startsWith('Homes short, ≤' + t + '% AMI (HUD CHAS'));
       // HUD's rows carry HUD's definition in the workbook, never the Census method note.
       assert(!/Census|priced-affordable|band households/i.test(String(row.n || '')), `HUD ${t}%: the workbook note carries Census method: ${row.n}`);
-      if (rangeTxt) assert(String(row.n || '').startsWith('Likely ' + rangeTxt.slice(9, -1).replace('-', '\u2013')), `HUD ${t}%: the workbook note lacks the likely range: ${row.n}`);
+      if (rangeTxt) assert(String(row.n || '').startsWith('Likely ' + rangeTxt.slice(9, -1).replace('-', '\u2013')) && /COHO estimate from HUD CHAS data/.test(String(row.n)) && !/HUD\u2019s margin/.test(String(row.n)), `HUD ${t}%: the workbook note lacks COHO's likely range: ${row.n}`);
       assert(csvRow && csvRow[1] === Number(want).toLocaleString('en-US'), `HUD ${t}%: CSV ${csvRow ? csvRow[1] : 'no row'}`);
     }
     const first = r.csvRows.findIndex((x) => typeof x[0] === 'string' && x[0].startsWith('Homes short, ≤30% AMI (HUD CHAS'));

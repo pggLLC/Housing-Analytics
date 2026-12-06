@@ -748,7 +748,7 @@
     var hudMoe = g.hudShortMoe || {};
     var hudRows = ['30', '50', '80'].map(function (t) {
       var v = _numOrNull(hud[t]), range = _hudLikelyRange(v, _numOrNull(hudMoe[t]));
-      var likely = range ? 'likely ' + _unitsDisplay(range.lo) + '\u2013' + _unitsDisplay(range.hi) + ' (HUD\u2019s margin of error)' : null;
+      var likely = range ? 'likely ' + _unitsDisplay(range.lo) + '\u2013' + _unitsDisplay(range.hi) + ' (COHO estimate from HUD CHAS data, approximate 90% range)' : null;
       return { key: 'hudShort' + t, label: 'Homes short, ≤' + t + '% AMI (HUD CHAS' + hudVintage + ', affordable and available; never lower than the count at a lower income)',
         value: v, display: _unitsDisplay(v), range: range, likely: likely, reason: v === null ? hudReason : null };
     });
@@ -803,7 +803,7 @@
     });
     return out;
   }
-  /** HUD's 90% margin on each band's shown count (the card's data-moe); null where the card has none. */
+  /** The 90% margin COHO works out for each band's shown count from HUD's CHAS cell margins (the card's data-moe); null where the card has none. HUD publishes no margin for the shortfall itself. */
   function _hudShortMoeFromPage() {
     var box = document.getElementById('hnaChasShortfall');
     var out = { '30': null, '50': null, '80': null };
@@ -815,7 +815,7 @@
     });
     return out;
   }
-  /** The likely range the place page shows beside HUD's count: the count plus or minus HUD's margin, each end
+  /** The likely range the place page shows beside HUD's count: the count plus or minus COHO's margin from HUD's CHAS cell margins, each end
    *  rounded to the nearest 10, the low end never below 0. Null without a margin or a shortfall. */
   function _hudLikelyRange(v, moe) {
     if (v === null || moe === null || !(v > 0)) return null;
@@ -2663,7 +2663,7 @@
       // A real 0 prints as 0; an absent gap prints Unavailable, never blank.
       const gapRows = _amiGapRows(data, { noRaw: true });
       drawTableSimple(gapRows.map(function (r) {
-        return { label: _pdfPlain(r.label), value: _pdfPlain(r.display + (r.range ? ' (likely ' + _unitsDisplay(r.range.lo) + '\u2013' + _unitsDisplay(r.range.hi) + ')' : '')) };
+        return { label: _pdfPlain(r.label), value: _pdfPlain(r.display + (r.range ? ' (likely ' + _unitsDisplay(r.range.lo) + '\u2013' + _unitsDisplay(r.range.hi) + ', COHO estimate, approx. 90% range)' : '')) };
       }).concat([
       ]));
       // A sentence, not a table cell: with HUD's rows it names both sources, too long for the value column.
