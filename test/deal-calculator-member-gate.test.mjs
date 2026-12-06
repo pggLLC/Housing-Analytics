@@ -95,7 +95,7 @@ async function open(origin, width) {
     f.value = String((Number(f.value) || 40) + 7);
     f.dispatchEvent(new Event('input', { bubbles: true })); f.dispatchEvent(new Event('change', { bubbles: true }));
     a.focus();
-    return { before, after: a.href, want: 'https://coho-backend.communityplanner.workers.dev/deal-calculator.html#v=1&' + window.__DealCalcShare.serialize() };
+    return { before, after: a.href, want: 'https://members.cohoanalytics.com/deal-calculator.html#v=1&' + window.__DealCalcShare.serialize() };
   });
   await ctx.close();
   return { m, errors };
@@ -111,7 +111,7 @@ try {
     const w = `at ${width}px`;
     // Compare income mixes joined them on 29 Nov 2026 (paul, "Members only").
     ok(pub.m.cards.slice().sort().join() === 'lender-schedules,mix-options,scenario-compare', `public ${w}: cards shown ${pub.m.cards.join()}`);
-    ok(pub.m.links.every((h) => h.startsWith('https://coho-backend.communityplanner.workers.dev/deal-calculator.html')), `public ${w}: member links ${pub.m.links.join(' ')}`);
+    ok(pub.m.links.every((h) => h.startsWith('https://members.cohoanalytics.com/deal-calculator.html')), `public ${w}: member links ${pub.m.links.join(' ')}`);
     ok(new Set(pub.m.heads).size === pub.m.heads.length, `public ${w}: two cards share a heading id`);
     ok(!pub.m.lsLegend && !pub.m.saveA, `public ${w}: the lender schedules or the Save as Scenario buttons still show`);
     ok(pub.m.lsInputs > 5 && pub.m.saveAExists, `public ${w}: the gated controls were removed instead of hidden (${pub.m.lsInputs} inputs)`);

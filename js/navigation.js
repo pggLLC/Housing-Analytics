@@ -183,7 +183,7 @@
   // on the developer pages themselves (they carry their own Sign out). A public
   // page opened on the member site (the Deal Calculator from the member home)
   // links back there instead.
-  const MEMBER_SITE_URL = 'https://coho-backend.communityplanner.workers.dev/';
+  const MEMBER_SITE_URL = 'https://members.cohoanalytics.com/';
   // Assembled at run time so address-harvesting bots reading this file don't find the address (paul, 5 Dec 2026).
   const SITE_EMAIL = ['info', 'cohoanalytics.com'].join('@');
   // The member site answers at the old *.workers.dev address and at members.cohoanalytics.com (paul, 6 Dec 2026).

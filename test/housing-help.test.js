@@ -68,7 +68,7 @@ for (const a of d.querySelectorAll('a[data-lang-link]')) {
   assert.equal(a.getAttribute('target'), null);
 }
 // The member site is never sent to Google.
-d = nav('https://coho-backend.communityplanner.workers.dev/deal-calculator.html');
+d = nav('https://members.cohoanalytics.com/deal-calculator.html');
 assert.equal(d.querySelectorAll('a[data-lang-link]').length, 0);
 // The menu names the page by its own h1: pin the agreement, not the wording
 // (AGENTS.md), so rewording both together stays green.

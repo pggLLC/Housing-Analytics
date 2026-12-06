@@ -1,7 +1,7 @@
 {
   "about": "Public summary of the members-only entitled land list (land for sale approved, or zoned, for a 30 to 50 home townhome-style tax credit deal). Sites, sources and contacts are on the members page; this file carries only counts by region and one-line findings with no site named.",
   "checked": "2026-10-29",
-  "member_page": "https://coho-backend.communityplanner.workers.dev/developer-entitled-land.html",
+  "member_page": "https://members.cohoanalytics.com/developer-entitled-land.html",
   "regions": [
     {
       "region": "Front Range",
