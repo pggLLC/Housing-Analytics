@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T15:00:37.490Z",
+  "generated": "2026-12-06T15:14:06.474Z",
   "values": {
     "renter_cost_burden_pct": 52.9,
     "lihtc_property_count": 926,
@@ -35,7 +35,7 @@
   },
   "source_vintages": {
     "data/hna/ranking-index.json": {
-      "updated": "2026-12-06T14:57:21Z",
+      "updated": "2026-12-06T15:10:54Z",
       "source": "metadata.generatedAt"
     },
     "data/market/acs_tract_metrics_co.json": {
@@ -43,7 +43,7 @@
       "source": "meta.generated"
     },
     "data/chfa-lihtc.json": {
-      "updated": "2026-12-02T02:57:34.932Z",
+      "updated": "2026-12-06T15:04:23.814Z",
       "source": "fetchedAt"
     },
     "data/hna/projections/08.json": {
