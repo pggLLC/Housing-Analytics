@@ -968,7 +968,20 @@
    * equity is a source of its own, apart from federal and state housing credit equity.
    * args: units, mihtcUnits, eligibleBasis, gap (uses minus every source but MIHTC equity), rate (0.3 by default),
    * price (required: no public Colorado MIHTC price, so no default), fees, newConstruction, rules. */
+  // What every view of the MIHTC result must carry with it (Codex audit #3273, 6 Dec 2026: the PDF and JSON showed
+  // MIHTC equity without the screen's limits): CHFA's cost-limit test not run, each flag on the amount (minimum,
+  // maximum, rate), and that the equity's pay-in timing is not modeled. conditional: the amount could not be
+  // requested as it stands (under CHFA's minimum, or a raised rate CHFA must agree to).
   function mihtcCredit(args) {
+    var out = mihtcCore(args);
+    out.conditional = !!(out.belowMinimum || out.rateRaised);
+    out.limits = !out.entered ? [] : [out.methodThree.reason ? 'CHFA’s third test, its cost limits, is ' + out.methodThree.reason.replace(/^Not run: /, 'not run: ') : null]
+      .concat(out.notes)
+      .concat(['When the MIHTC equity is paid in is not modeled: it counts in full as a source, but the equity pay-in and draw schedules do not time it.'])
+      .filter(Boolean);
+    return out;
+  }
+  function mihtcCore(args) {
     var mu = num(args.mihtcUnits), units = num(args.units), price = num(args.price), fees = num(args.fees);
     var out = { entered: mu !== null && mu > 0, mihtcUnits: mu, units: units, applicableFraction: null, rate: null, rateRaised: false,
       years: null, methodOne: null, methodTwo: null, methodThree: { run: false, reason: null }, annual: null, setBy: null,

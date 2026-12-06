@@ -740,6 +740,12 @@
       rows.push([key, output.value, output.display, output.unavailableReason]);
     });
     if (snapshot.dealMode === 'rental') rows = rows.concat(lenderRows(snapshot.lenderSchedules));
+    // The middle-income credit's limits, beside its equity row (Codex audit #3273).
+    var mi = snapshot.reportMeta && snapshot.reportMeta.mihtc;
+    if (snapshot.dealMode === 'rental' && mi) {
+      rows.push(['mihtc_conditional', mi.conditional ? 'yes' : 'no', mi.conditional ? 'Could not be requested as it stands' : 'Screening estimate', '']);
+      mi.limits.forEach(function (line, i) { rows.push(['mihtc_limit_' + (i + 1), '', line, '']); });
+    }
     return rows.map(function (row) { return row.map(cell).join(','); }).join('\r\n') + '\r\n';
   }
   function exportCsv() {
