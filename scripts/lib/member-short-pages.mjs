@@ -52,18 +52,18 @@ const TOOLS = {
     step: true
   },
   'for-sale-market-study.html': {
-    title: 'For-sale market study',
-    description: 'The full for-sale project study is a member tool. The free For-sale and ownership page shows what each income can pay for a home in any Colorado place.',
-    lede: 'The full for-sale study is a member tool. The free For-sale and ownership page shows what each income can pay for a home in any Colorado town, and how resale formulas work.',
+    title: 'Full for-sale market study',
+    description: 'The full for-sale project study is a member tool. The free Buyer market check shows what each income can pay for a home in any Colorado place.',
+    lede: 'The full for-sale study is a member tool. The free Buyer market check shows what each income can pay for a home in any Colorado town, and how resale formulas work.',
     members: ['Test project scenarios and land structures', 'Shared equity and resale over the years', 'Effective demand and capture for a for-sale project'],
-    free: { href: 'deal-hub.html#/for-sale', label: 'Open For-sale and ownership' }
+    free: { href: 'deal-hub.html#/for-sale', label: 'Open the free Buyer market check' }
   },
   'lihtc-opportunity-finder.html': {
-    title: 'Opportunity Finder scores',
-    description: 'The scored Opportunity Finder is a member tool. The free Opportunity Finder lists every Colorado town on the facts that matter for 4% and 9% tax credit deals.',
-    lede: 'The scored Opportunity Finder is a member tool. The free Opportunity Finder lists every Colorado town on the facts that matter for 4% and 9% tax credit deals, without a score.',
+    title: 'Opportunity finder: ranked view',
+    description: 'The ranked view of the opportunity finder is a member tool. The free opportunity finder lists every Colorado town on the facts that matter for 4% and 9% tax credit deals.',
+    lede: 'The ranked view of the opportunity finder is a member tool. The free opportunity finder lists every Colorado town on the facts that matter for 4% and 9% tax credit deals, without a score.',
     members: ['A weighted score for every town', 'Weights tuned to the deal type you pick', 'Local support points and flags where survey data is thin'],
-    free: { href: 'opportunities-hub.html#/finder', label: 'Open the free Opportunity Finder' }
+    free: { href: 'opportunities-hub.html#/finder', label: 'Open the free opportunity finder' }
   }
 };
 // The old-format market study page, still linked from older pages and bookmarks.
@@ -75,6 +75,9 @@ TOOLS['market-analysis.html'] = TOOLS['deal-market-analysis.html'];
 // housing-needs-assessment.html itself stays whole: the place page's free PDF and Excel report are built from it in a
 // hidden frame (hub/hna.js oldHnaUrl), and the place page's Local partners links into it (Codex P1 on HA #3015). Its
 // chapters are gated where visitors read them, on the place page (lab port).
+// The menu each short page sits in, for its breadcrumb (hub/nav.js): Build a deal, unless the entry names another.
+const DEAL_MENU = { label: 'Build a deal', href: 'deal-hub.html#/projects' };
+const TOWN_MENU = { label: 'Town or county', href: 'places-hub.html#/places' };
 const HNA_FREE = { href: 'places-hub.html#/places', label: 'Open the free place summary', place: true };
 const HNA_MEMBERS = ['All six chapters for any Colorado town or county', 'Scenarios for growth and policy', 'Side-by-side comparisons and rankings of places'];
 const chapter = (title, what) => ({
@@ -82,7 +85,8 @@ const chapter = (title, what) => ({
   description: `${title} is a chapter of the needs assessment, for members. Every Colorado town and county has a free summary and report on its place page.`,
   lede: `${what} is a chapter of the full needs assessment, which is for members. Every Colorado town and county has a free summary and a free report on its place page.`,
   members: HNA_MEMBERS,
-  free: HNA_FREE
+  free: HNA_FREE,
+  menu: TOWN_MENU
 });
 Object.assign(TOOLS, {
   'hna-who-lives-here.html': chapter('Who lives here', 'Who lives here, the people and households of a place,'),
@@ -95,14 +99,16 @@ Object.assign(TOOLS, {
     description: 'The needs assessment scenario builder is for members. Every Colorado town and county has a free summary and report on its place page.',
     lede: 'The scenario builder, which tests growth and policy choices for a place, is for members. Every Colorado town and county has a free summary and a free report on its place page.',
     members: HNA_MEMBERS,
-    free: HNA_FREE
+    free: HNA_FREE,
+    menu: TOWN_MENU
   },
   'hna-comparative-analysis.html': {
     title: 'Compare places',
     description: 'Comparing places side by side is for members. Every Colorado town and county has a free summary and report on its place page.',
     lede: 'Comparing places side by side is for members. Every Colorado town and county has a free summary and a free report on its place page.',
     members: HNA_MEMBERS,
-    free: HNA_FREE
+    free: HNA_FREE,
+    menu: TOWN_MENU
   }
 });
 
@@ -155,28 +161,39 @@ function toolPage(file, t) {
   <script defer src="js/dark-mode-toggle.js"></script>
   <script defer src="js/mobile-menu.js"></script>
   <style>
-    .member-short { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-    .member-short .kicker { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin: 0 0 .5rem; }
-    .member-short h1 { margin: 0 0 .8rem; }
-    .member-short .lede { font-size: 1.1rem; line-height: 1.55; }
-    .member-short ul { padding-left: 1.2em; line-height: 1.6; }
+    /* The page top is the hub pages' shared top (hub/templates.css .page-head, layer hub), as every step and tool page
+       draws it (paul's project rules, 6 Dec 2026: shared parts only). Only the body under it is laid out here. */
+    main.member-short:not(#_) { max-width: 1040px; margin: 0 auto; padding: 1.5rem 16px 3rem; border: 0; border-radius: 0; background: none; box-shadow: none; box-sizing: border-box; }
+    @media (min-width: 1100px) { main.member-short:not(#_) { max-width: 1200px; } }
+    @media (max-width: 767px) { main.member-short:not(#_) { padding-top: 1rem; } }
+    /* Under the step bar the title sits as it does on the hub pages (hub/templates.css .step-path ~ .page-head). */
+    main.member-short.has-step:not(#_) { padding-top: 0; }
+    @layer hub { main.member-short .page-head.page-step { margin-top: 0; } }
+    /* Running text in the hub pages' body type (hub/type-scale.css); the buttons are the hub's (css/member-chrome.css). */
+    body.chrome-page:not(#_) { line-height: 1.5; }
+    /* The old theme greys every p and li with !important (css/site-theme.css); running text here is the hub's ink. */
+    main.member-short :is(p, li):not(#_) { color: var(--ink) !important; line-height: 1.5; }
+    .member-short-body { max-width: 44rem; }
+    .member-short-body ul { padding-left: 1.2em; }
     .member-short-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0; }
-    .member-short .button-link { display: inline-flex; align-items: center; min-height: 44px; padding: .55rem 1.1rem; border-radius: 8px; font-weight: 700; text-decoration: none; background: var(--accent); color: var(--bg, #fff); border: 2px solid var(--accent); }
-    .member-short .button-link.secondary { background: transparent; color: var(--accent); }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header id="site-header"></header>
-${t.step ? '  <div id="maStepBar" class="ma-step-bar"></div>\n' : ''}  <main id="main-content" class="member-short">
-    <p class="kicker">Member tool</p>
-    <h1>${esc(t.title)}</h1>
-    <p class="lede">${esc(t.lede)}</p>
+${t.step ? '  <div id="maStepBar" class="ma-step-bar"></div>\n' : ''}  <main id="main-content" class="member-short${t.step ? ' has-step' : ''}">
+    <header class="page-head page-tool${t.step ? ' page-step' : ''}" data-template="tool">
+${t.step ? '' : `      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="${(t.menu || DEAL_MENU).href}">${esc((t.menu || DEAL_MENU).label)}</a></li><li><span aria-current="page">${esc(t.title)}</span></li></ol></nav>\n`}      <p class="page-kind">Tool</p>
+      <h1>${esc(t.title)} <span class="access-tag">Members</span></h1>
+      <p class="page-answer">${esc(t.lede)}</p>
+    </header>
+    <div class="member-short-body">
     <p class="member-short-actions"><a class="button-link" data-carry-place${t.free.place ? ' data-place-route' : ''} href="${t.free.href}">${esc(t.free.label)}</a></p>
     <h2>What members get</h2>
     <ul>${t.members.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
     ${memberButtons(file)}
     <p class="note">Members open this same address on the member site and get the full tool.</p>
+    </div>
   </main>
   <script src="js/contrast-guard.js"></script>
   <footer id="site-footer"></footer>

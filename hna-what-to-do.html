@@ -415,12 +415,12 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
-<style>@import url("hub/shell.css") layer(hub); @import url("hub/visual-pass.css") layer(hub); @import url("hub/templates.css") layer(hub); @import url("hub/look.css") layer(hub);</style>
+<style>@import url("hub/shell.css") layer(hub); @import url("hub/visual-pass.css") layer(hub); @import url("hub/templates.css") layer(hub); @import url("hub/look.css") layer(hub); @import url("hub/type-scale.css") layer(hub);</style>
 <link rel="stylesheet" href="css/member-chrome.css">
 <style>/* The header and footer keep the new pages' small-print colour (hub/palette.css, read at build). */
-:is(.skip-link, .site-header, .site-footer) { --muted: #64748B; }
-@media screen and (prefers-color-scheme: dark) { :root:not(.light-mode) :is(.skip-link, .site-header, .site-footer) { --muted: #A3AFBD; } }
-@media screen { :root.dark-mode :is(.skip-link, .site-header, .site-footer) { --muted: #A3AFBD; } }</style>
+:is(.skip-link, .site-header, .site-footer, .ma-step-bar) { --muted: #64748B; }
+@media screen and (prefers-color-scheme: dark) { :root:not(.light-mode) :is(.skip-link, .site-header, .site-footer, .ma-step-bar) { --muted: #A3AFBD; } }
+@media screen { :root.dark-mode :is(.skip-link, .site-header, .site-footer, .ma-step-bar) { --muted: #A3AFBD; } }</style>
 <!-- /member-chrome:head -->
 <!-- [hna-view] not loaded here: js/components/affordable-housing-layer.js, js/components/map-home-btn.js, js/components/second-homes-panel.js -->
 <script>window.HNA_VIEW={"id": "act", "nav": "What to do about it", "question": "How much of what, for whom, and what is already available?", "slug": "hna-what-to-do.html"};window.HNA_VIEW_ANCHORS={};</script>

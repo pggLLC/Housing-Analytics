@@ -40,7 +40,7 @@ const hubHeader = /<header class="site-header">[\s\S]*?<\/header>/.exec(read('de
 const hubFooter = /<footer class="site-footer">[\s\S]*?<\/footer>/.exec(read('deal-hub.html'))[0];
 for (const f of TOOLS) {
   const html = shortPage(f, read(f));
-  ok(html.includes(hubHeader) && html.split('<header').length === 2, `${f}: the new pages' header, once`);
+  ok(html.includes(hubHeader) && html.split('<header class="site-header"').length === 2, `${f}: the new pages' header, once`);
   ok(html.includes(hubFooter) && /Member sign in<\/a>/.test(hubFooter), `${f}: the new pages' footer, with Member sign in`);
   ok(!/src="\/?js\/(navigation|dark-mode-toggle|mobile-menu)\.js"/.test(html) && /<script src="hub\/nav\.js"><\/script>/.test(html), `${f}: the new menu (hub/nav.js), not the old header's scripts`);
   const free = /<a class="button-link" data-carry-place(?: data-place-route)? href="([a-z-]+\.html)#(\/[a-z-]+)"/.exec(html);

@@ -2,7 +2,8 @@
    footer and look. scripts/build-member-chrome.mjs puts the header, footer and sheets on each page; this sheet,
    loaded last in the head, decides how the two sets of sheets meet. It follows css/pages/market-analysis-hub.css,
    which does the same for the full Market Analysis (see that file for the reasoning behind each section):
-     1. the new pages' sheets (loaded in the cascade layer "hub") decide nothing inside the page's own content;
+     1. the new pages' sheets (loaded in the cascade layer "hub") decide nothing inside the page's own content, apart
+        from a short page's shared page top and buttons (main.member-short, scripts/lib/member-short-pages.mjs);
      2. the old theme decides nothing in the header, menu, footer and skip link;
      3. the old theme's colour names answer from the new palette (hub/palette.css), so every card, table and control
         a member page draws takes the new colours, light and dark, with no change to the page;
@@ -15,10 +16,10 @@
   body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar),
   body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar)::before,
   body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar)::after,
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *,
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *::before,
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *::after,
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *::marker { all: revert-layer; }
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(.member-short .page-head, .member-short .page-head *, .member-short .button-link),
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(.member-short .page-head, .member-short .page-head *, .member-short .button-link)::before,
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(.member-short .page-head, .member-short .page-head *, .member-short .button-link)::after,
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(.member-short .page-head, .member-short .page-head *, .member-short .button-link)::marker { all: revert-layer; }
 }
 
 /* 2. */
@@ -34,6 +35,14 @@ body.chrome-page .ma-step-bar:not(#_) { display: block !important; max-width: 10
 @media (min-width: 1100px) { body.chrome-page .ma-step-bar:not(#_) { max-width: 1200px !important; } }
 @media (max-width: 767px) { body.chrome-page .ma-step-bar:not(#_) { padding-top: 1rem !important; } }
 body.chrome-page .ma-step-bar .sp-sticky:not(#_) { z-index: 8500 !important; }
+/* A short page's top (kicker, title, first line, breadcrumb) is the hub pages' shared page top (hub/templates.css
+   .page-head), kept out of the old theme like the bar, so it matches every other step and tool page (paul's project
+   rules, 6 Dec 2026: shared parts only). */
+body.chrome-page main.member-short .page-head:not(#_),
+body.chrome-page main.member-short .page-head *:not(#_),
+body.chrome-page main.member-short .button-link:not(#_) { all: revert-layer !important; }
+/* The Members tag beside the title is in the body type, as everywhere else it appears (hub/templates.css .access-tag). */
+body.chrome-page main.member-short .page-head h1 .access-tag:not(#_) { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important; vertical-align: middle !important; }
 
 /* 3. */
 :root:root:root {
