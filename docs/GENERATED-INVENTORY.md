@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T04:42:42.245Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T05:33:16.213Z. Do not edit by hand.
 
 ---
 
@@ -83,7 +83,7 @@
 | `privacy-policy.html` | Privacy Policy | COHO Analytics | 14.2 KB |
 | `recommendation.html` | Recommendation | COHO Analytics | 14.8 KB |
 | `regional.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
-| `research-brief.html` | Research Brief | COHO Analytics | 34.9 KB |
+| `research-brief.html` | Research Brief | COHO Analytics | 35.1 KB |
 | `resident-services.html` | Services in Affordable Housing | COHO Analytics | 27.9 KB |
 | `search.html` | Search · COHO Analytics | 8.4 KB |
 | `select-jurisdiction.html` | Select Jurisdiction | COHO Analytics | 24.5 KB |
@@ -98,7 +98,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1976 JSON files found.
+1977 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -342,6 +342,7 @@
 | `data/hmda/co-county-aggregates.json` | 274.3 KB | ✅ | — |
 | `data/hmda/co-state-trends.json` | 4.1 KB | ✅ | — |
 | `data/hna/acs-reliability.json` | 649.4 KB | ✅ | — |
+| `data/hna/assessor-sales-tracts.json` | 153.4 KB | ✅ | — |
 | `data/hna/assessor-sales.json` | 99.1 KB | ✅ | — |
 | `data/hna/benchmarks.json` | 9.1 KB | ✅ | — |
 | `data/hna/chas_affordability_gap.json` | 162.7 KB | ✅ | — |
@@ -2027,7 +2028,7 @@
 | `data/policy/land-disposition-models.json` | 20.5 KB | ✅ | — |
 | `data/policy/leading-signals.json` | 215.2 KB | ✅ | — |
 | `data/policy/lihtc-assumptions.json` | 4.9 KB | ✅ | — |
-| `data/policy/lihtc-underwriting-rules.json` | 28.8 KB | ✅ | — |
+| `data/policy/lihtc-underwriting-rules.json` | 32.3 KB | ✅ | — |
 | `data/policy/local-commitment.json` | 67.1 KB | ✅ | — |
 | `data/policy/local-housing-funds.json` | 152.3 KB | ✅ | — |
 | `data/policy/local-support.json` | 154.9 KB | ✅ | — |
@@ -2083,7 +2084,7 @@
 
 ## Test Files
 
-863 test files found.
+867 test files found.
 
 | File | Size |
 |------|------|
@@ -2111,6 +2112,7 @@
 | `test/answer-first-screen.test.js` | 1.9 KB |
 | `test/api-config-wrapper-url-sanitization.test.js` | 3.0 KB |
 | `test/aria-list-ownership.test.js` | 2.1 KB |
+| `test/assessor-sales-tracts.test.mjs` | 4.3 KB |
 | `test/assessor-sales.test.mjs` | 5.0 KB |
 | `test/attribute-escaping.test.js` | 4.9 KB |
 | `test/audit-budgets.test.mjs` | 9.1 KB |
@@ -2210,7 +2212,7 @@
 | `test/dc-peer-deals.test.js` | 9.3 KB |
 | `test/dc-rent-achievability.test.js` | 6.0 KB |
 | `test/deal-calc-absence-semantics.test.js` | 13.6 KB |
-| `test/deal-calc-ami-bands.test.js` | 7.0 KB |
+| `test/deal-calc-ami-bands.test.js` | 10.3 KB |
 | `test/deal-calc-correctness.test.js` | 4.7 KB |
 | `test/deal-calc-cost-basis-page.test.js` | 26.4 KB |
 | `test/deal-calc-cost-limit-plan.test.js` | 3.7 KB |
@@ -2220,6 +2222,7 @@
 | `test/deal-calc-for-sale-feasibility.test.js` | 20.8 KB |
 | `test/deal-calc-lender-schedules-page.test.js` | 4.5 KB |
 | `test/deal-calc-manual-market-rent.test.js` | 17.6 KB |
+| `test/deal-calc-mihtc-page.test.js` | 3.7 KB |
 | `test/deal-calc-minimum-set-aside.test.js` | 7.4 KB |
 | `test/deal-calc-mortgage-math.test.js` | 1.4 KB |
 | `test/deal-calc-net-rent.test.js` | 26.4 KB |
@@ -2255,8 +2258,8 @@
 | `test/deal-cost-basis.test.js` | 60.5 KB |
 | `test/deal-credit-stack.test.js` | 8.5 KB |
 | `test/deal-deferred-fee-order.test.js` | 6.8 KB |
-| `test/deal-doh-schedules.test.js` | 27.5 KB |
-| `test/deal-engine-golden.test.js` | 10.3 KB |
+| `test/deal-doh-schedules.test.js` | 28.5 KB |
+| `test/deal-engine-golden.test.js` | 10.5 KB |
 | `test/deal-engine-rent-cut-floor.test.js` | 3.2 KB |
 | `test/deal-engine-signed-rent-growth.test.js` | 3.5 KB |
 | `test/deal-engine-surfaces.test.js` | 14.1 KB |
@@ -2268,6 +2271,7 @@
 | `test/deal-ha-partner.test.js` | 5.8 KB |
 | `test/deal-lender-schedules.test.js` | 21.9 KB |
 | `test/deal-math-truth.test.js` | 8.8 KB |
+| `test/deal-mihtc.test.js` | 6.9 KB |
 | `test/deal-operating-budget.test.js` | 11.0 KB |
 | `test/deal-perm-tax-exempt.test.js` | 2.5 KB |
 | `test/deal-permanent-financing.test.js` | 14.0 KB |
@@ -2384,6 +2388,7 @@
 | `test/helpers/deal-engine-gc-expected.cjs` | 2.3 KB |
 | `test/helpers/deal-engine-inputs.cjs` | 1.4 KB |
 | `test/helpers/deal-engine-l1-expected.cjs` | 1.2 KB |
+| `test/helpers/deal-engine-mihtc-expected.cjs` | 932 B |
 | `test/helpers/deal-engine-p-expected.cjs` | 2.6 KB |
 | `test/helpers/deal-engine-page.cjs` | 1.9 KB |
 | `test/helpers/jspdf-mock.cjs` | 3.1 KB |
