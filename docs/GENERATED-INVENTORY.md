@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T13:43:12.825Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T14:28:10.393Z. Do not edit by hand.
 
 ---
 
@@ -37,13 +37,13 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.3 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.3 KB |
-| `deal-calculator.html` | Deal Calculator | COHO Analytics | 102.0 KB |
+| `deal-calculator.html` | Deal Calculator | COHO Analytics | 102.3 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 13.8 KB |
-| `deal-market-analysis.html` | Full market study · COHO Analytics | 164.5 KB |
+| `deal-market-analysis.html` | Full market study · COHO Analytics | 164.1 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.1 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
 | `economic-dashboard.html` | Economic Dashboard | COHO Analytics | 96.1 KB |
-| `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 101.9 KB |
+| `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 102.1 KB |
 | `for-sale-market-study.html` | Full for-sale market study (screening) | COHO Analytics | 26.2 KB |
 | `green-building-guide.html` | Green Building in a Colorado Deal | COHO Analytics | 16.9 KB |
 | `help-for-homebuyers.html` | Help for Homebuyers | COHO Analytics | 6.0 KB |
@@ -2110,7 +2110,7 @@
 | `test/ami-gap-evidence-language.test.js` | 4.8 KB |
 | `test/ami-gap-sign-convention.test.js` | 4.9 KB |
 | `test/ami-mix-income-average.test.js` | 2.5 KB |
-| `test/answer-first-screen.test.js` | 1.9 KB |
+| `test/answer-first-screen.test.js` | 2.0 KB |
 | `test/api-config-wrapper-url-sanitization.test.js` | 3.0 KB |
 | `test/aria-list-ownership.test.js` | 2.1 KB |
 | `test/assessor-sales-tracts.test.mjs` | 4.3 KB |
@@ -2256,7 +2256,7 @@
 | `test/deal-calculator-page-forward.test.mjs` | 4.9 KB |
 | `test/deal-calculator-phone-quick.test.mjs` | 14.4 KB |
 | `test/deal-calculator-rent-link.test.js` | 5.8 KB |
-| `test/deal-calculator-shell.test.mjs` | 13.0 KB |
+| `test/deal-calculator-shell.test.mjs` | 13.4 KB |
 | `test/deal-cost-basis.test.js` | 60.5 KB |
 | `test/deal-credit-stack.test.js` | 8.5 KB |
 | `test/deal-deferred-fee-order.test.js` | 6.8 KB |
@@ -2543,7 +2543,7 @@
 | `test/lof-lazy-oz.test.js` | 1.4 KB |
 | `test/map-container-resize.test.js` | 3.1 KB |
 | `test/map-pane-order.test.js` | 3.6 KB |
-| `test/market-analysis-hub-page.test.mjs` | 73.5 KB |
+| `test/market-analysis-hub-page.test.mjs` | 73.8 KB |
 | `test/market-construction.test.js` | 6.5 KB |
 | `test/market-direction-tab.test.mjs` | 25.6 KB |
 | `test/market-geography-binding.test.mjs` | 17.9 KB |
@@ -2748,7 +2748,7 @@
 | `test/shared-equity-brief.test.mjs` | 5.8 KB |
 | `test/shared-equity-lifecycle.test.js` | 20.3 KB |
 | `test/shared-money-format.test.js` | 6.8 KB |
-| `test/shared-parts.test.js` | 15.9 KB |
+| `test/shared-parts.test.js` | 17.3 KB |
 | `test/signals-that-cry-wolf.test.mjs` | 8.1 KB |
 | `test/site-analytics-and-crawlers.test.js` | 7.9 KB |
 | `test/site-comparison-null-score.test.js` | 7.2 KB |
