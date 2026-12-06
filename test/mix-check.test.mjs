@@ -91,6 +91,7 @@ ok(/70% limit is inside the range and the 80% limit is above every one/.test(stN
 const both = M.needNotes({ burden, gap50: 22, lim70: 1500, lim80: 1650, rentRange: M.rentRange([{ rent: 1200 }, { rent: 1700 }]) });
 ok(both.notes.some((n) => /inside the range of current rent measures here \(\$1,200–\$1,700\)/.test(n)), 'both limits inside the range still read as inside');
 ok(nn.workforce && nn.workforce.ruralResort && nn.notes.some((n) => /up to 140%/.test(n)), 'rural resort counties get the middle-income lane');
+ok(nn.notes.some((n) => /full Deal calculator sizes it/.test(n)) && !nn.notes.some((n) => /does not size/.test(n)), 'the middle-income note says the full Deal calculator sizes MIHTC (Codex audit W6)');
 ok(nn.notes.some((n) => /20-year need \(594 homes\) is one total/.test(n)), 'the 20-year need must be named as unsplit');
 const quiet = M.needNotes({ burden: M.burdenByBand([{ key: '51to80', label: 'x', households: 50, burdenedPct: 10 }]), gap50: 0 });
 ok(quiet.notes.length === 0 && quiet.workforce === null, 'no burdened band and no resort county: no notes');
