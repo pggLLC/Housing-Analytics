@@ -38,7 +38,7 @@ body {
     --h2:    var(--fs-h2);
     --h3:    var(--fs-h3);
     --body:  var(--fs-body);
-    --small: var(--fs-small);
+    --small: var(--fs-note); /* phones keep small print at 13px, as before; tall tool pages stay within their PDF capture */
     --sp4:   1rem;
     --sp5:   1.5rem;
     --sp6:   2rem;
