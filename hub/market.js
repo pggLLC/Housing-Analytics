@@ -80,7 +80,7 @@
     var mine = w ? '<div class="sp-mine"><p>You are working on <strong>' + esc(w.label) + '</strong>.</p>' +
       '<a class="button-link" href="#/' + route + '?g=' + encodeURIComponent(w.geoid) + '">' + esc(title) + ' for ' + esc(w.label) + ' \u2192</a></div>' : '';
     return T.head({ kind: 'tool', crumbs: T.trail(menu || 'deal', title), title: title, answer: answer }) + (bar || '') + (before || '') + mine +
-      '<form class="search" role="search" data-pick="' + route + '"><label for="' + route + '-q">' + (before ? 'Or a whole town, city or county' : w ? 'Or pick another town, city or county' : 'Pick a town, city or county') + '</label>' +
+      '<form class="search" role="search" data-pick="' + route + '"><label for="' + route + '-q">' + (before ? 'Or a whole jurisdiction: town, city or county' : w ? 'Or pick another jurisdiction' : 'Pick a jurisdiction: town, city or county') + '</label>' +
       '<input id="' + route + '-q" name="q" type="search" autocomplete="off" data-place-picker="Pick a place" value="' + esc(q || '') + '" placeholder="For example Fruita or Mesa County"></form>' +
       (q ? (hits.length ? '<ul class="route-list">' + hits.map(function (e) { return '<li><a href="#/' + route + '?g=' + esc(e.geoid) + '">' + esc(e.label) + '</a></li>'; }).join('') + '</ul>'
         : '<p class="note">No Colorado place matches that name.</p>')
@@ -710,13 +710,13 @@
         if (!(hit.lat >= 36.9 && hit.lat <= 41.1 && hit.lon >= -109.1 && hit.lon <= -102)) { say('That address is outside Colorado.'); return; }
         // The page's place follows the address, as it does for a site picked on the map, so "Use in project" never
         // saves a site under another town's or county's name, and the whole-county area is the site's own county.
-        if (!global.LabPickSite) { say('The address could not be placed in a Colorado town or county on this page.'); return; }
+        if (!global.LabPickSite) { say('The address could not be placed in a Colorado jurisdiction on this page.'); return; }
         global.LabPickSite.describe(hit.lat, hit.lon, 0, hit.source || 'address').then(function (d) {
           // Just over the state line (inside the rough box above): the page and its place stay as they were.
           if (!d || d.outside || !(d.placeGeoid || d.countyFips)) { say('That address is outside Colorado. COHO covers Colorado only.'); return; }
           var q = mp();
           setParams({ q: null, g: d.placeGeoid || d.countyFips, site: hit.lat.toFixed(5) + ',' + hit.lon.toFixed(5), sl: hit.label || text, ss: hit.source || null, sc: d.countyFips || null, r: q.get('r') && q.get('r') !== '0' ? q.get('r') : '5', added: null });
-        }, function () { say('That address could not be placed in a Colorado town or county. Check the street name and town.'); });
+        }, function () { say('That address could not be placed in a Colorado jurisdiction. Check the street name and town.'); });
       }, function () { say('The address lookup did not answer. Try again in a moment.'); });
       return;
     }

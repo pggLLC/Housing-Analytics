@@ -202,6 +202,21 @@ html:not(.coho-team) .mega-group[data-team-only] { display: none; }
 /* Light or dark sits in the footer (design review, 4 Dec 2026), out of the header row. */
 .footer-theme { margin: 16px 0 0; }
 .site-footer .theme-toggle, .theme-toggle.in-footer { min-height: 44px; padding: 0 12px; font-size: 14px; }
+/* The header switch is a 44px sun/moon button (paul, 5 Dec 2026: back in the header). On narrow screens it sits
+   just left of Menu; from 1180px it ends the menu row. */
+.theme-toggle.in-header { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; }
+.theme-toggle.in-header svg { display: block; }
+@media (max-width: 1179px) {
+  .site-header { column-gap: .5rem; }
+  .site-header .theme-toggle.in-header { order: 1; margin-left: auto; }
+  .site-header .menu-toggle { order: 2; margin-left: 0; }
+  .site-header .site-nav { order: 3; }
+}
+/* Under 400px the brand, the switch and Menu share one row only if the brand steps down a size. */
+@media (max-width: 399px) {
+  .site-header a.brand { font-size: 18px; gap: 6px; }
+  .site-header a.brand::before { width: 30px; height: 28px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
