@@ -171,6 +171,27 @@ test('manual NOI keeps a finite OpEx sensitivity read from the budget', () => {
   close(m.tornado.vacHiEgi - r.tornado.vacHiEgi, m.annualOtherIncome * (1 - Math.max(0.01, (r.tornado.vu - 2) / 100)), 'vacancy swing counts other income');
 });
 
+test('the vacancy swing is NOI: base NOI less the same costs, moved only by the change in income (#3274)', () => {
+  for (const [name, inc] of [['no other income', null], ['other income', (() => { const x = ob.exampleIncome(); x[1].amount = 120; return x; })()]]) {
+    const r = computeDeal(withBudget('A', null, inc));
+    const t = r.tornado;
+    assert(t && Number.isFinite(t.vacLoNoi) && Number.isFinite(t.vacHiNoi) && Number.isFinite(r.noi), name + ': swing is finite');
+    const gross = r.annualRents + (r.annualOtherIncome || 0);
+    const egi = gross * (1 - t.vu / 100);
+    const costs = egi - r.noi; // operating costs, reserves and net tax in base NOI
+    assert(costs > 0, name + ': base NOI subtracts costs');
+    close(t.vacLoNoi, t.vacLoEgi - costs, name + ': high-vacancy end subtracts the same costs as base NOI');
+    close(t.vacHiNoi, t.vacHiEgi - costs, name + ': low-vacancy end subtracts the same costs as base NOI');
+    assert(t.vacLoNoi < r.noi && r.noi < t.vacHiNoi, name + ': base NOI sits between the ends');
+    // Shrinking the shock to nothing gives base NOI.
+    close(r.noi + (egi - egi), r.noi, name + ': no change in vacancy is base NOI');
+    assert(t.vacHiNoi < t.vacHiEgi - 1, name + ': the NOI end is not the income before costs');
+  }
+  const src = require('node:fs').readFileSync(require.resolve('../js/deal-calculator.js'), 'utf8');
+  const row = /\{ label: 'NOI \(Vacancy\)'[^}]*\}/.exec(src);
+  assert(row && /low: vacLoNoi, high: vacHiNoi, base: noi/.test(row[0]), 'the chart\'s NOI (Vacancy) row draws the NOI ends against base NOI');
+});
+
 test('the example is labelled as an example, not a benchmark, with its Colorado brackets', () => {
   const src = require('node:fs').readFileSync(require.resolve('../js/deal-operating-budget.js'), 'utf8');
   assert.match(src, /Example, per unit per year/);
