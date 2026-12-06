@@ -2,9 +2,23 @@
   "meta": {
     "description": "Sunday digest of Colorado affordable housing news. One edition per week, Monday to Sunday, written from official releases and checked newsrooms. Each edition is a Markdown file in this folder.",
     "schedule": "Sundays, about 6:40 am Mountain Time; published on the site when the weekly pull request merges",
-    "updated": "2026-11-29"
+    "updated": "2026-12-06"
   },
   "editions": [
+    {
+      "date": "2026-12-06",
+      "window_start": "2026-11-30",
+      "window_end": "2026-12-06",
+      "title": "Colorado Housing Week: Nov 30 – Dec 6, 2026",
+      "file": "data/news-digest/2026-12-06.md",
+      "summary": [
+        "FEMA approved public repairs for the first southwest Colorado flood and denied the second request, so no individual assistance for families yet; La Plata County will appeal.",
+        "CHFA is taking Prop 123 equity applications for bulk factory-built home orders until Dec 16 at 5 p.m.",
+        "The Forest Service lease rule took effect Dec 2, removing the cancel-at-any-time clause that stalled county housing on old agency sites.",
+        "Renters in RealPage-priced buildings from Oct 2018 to Nov 2025 can claim from a $359.9 million settlement until Jan 29, 2027.",
+        "A court hears the mixed-status rule challenge Dec 7, before the rule takes effect Dec 14; federal funding runs out Dec 11."
+      ]
+    },
     {
       "date": "2026-11-29",
       "window_start": "2026-11-23",
