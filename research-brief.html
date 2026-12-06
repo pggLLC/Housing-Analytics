@@ -29,6 +29,8 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .brief-reader article li + li { margin-top: var(--sp2); }
     .brief-reader p + p { margin-top: var(--sp3); }
     .brief-reader a { overflow-wrap: anywhere; }
+    /* A bare address in a brief's text (the THIZ map link) wraps instead of pushing the page sideways at 390px (site standard, 6 Dec 2026). */
+    .brief-reader p, .brief-reader li { overflow-wrap: break-word; }
     .brief-reader .brief-meta { color: var(--muted); font-size: var(--small); }
     .brief-reader .brief-takeaway { border-left: 4px solid var(--accent); background: var(--bg2); padding: var(--sp3); margin-top: var(--sp4); }
     .brief-reader .brief-takeaway h2 { margin-top: 0; }
