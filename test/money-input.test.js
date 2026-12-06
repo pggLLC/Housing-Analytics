@@ -155,7 +155,13 @@ check('a read-only box shows commas and arrow keys leave it alone', () => {
   let chromium = null;
   try { ({ chromium } = require('playwright')); } catch (e) { /* no browser here */ }
   if (chromium) {
-    const browser = await chromium.launch(fs.existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {});
+    // The same browser the other page tests use: Playwright's own, else Puppeteer's (CI), else the preinstalled one.
+    const bundled = chromium.executablePath();
+    let fromPuppeteer = null;
+    if (!fs.existsSync(bundled)) { try { fromPuppeteer = await (await import('puppeteer')).default.executablePath(); } catch (e) { /* not installed */ } }
+    const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (fs.existsSync(bundled) ? bundled
+      : fromPuppeteer && fs.existsSync(fromPuppeteer) ? fromPuppeteer : '/opt/pw-browsers/chromium');
+    const browser = await chromium.launch({ headless: true, executablePath, args: ['--no-sandbox'] });
     try {
       const page = await browser.newPage();
       await page.setContent('<form><input name="tdc" type="number" data-money value="20000000">' +
