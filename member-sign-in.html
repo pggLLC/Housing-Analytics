@@ -107,13 +107,14 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     // never reaches a server. Only addresses on the member site are followed; anything else falls
     // back to the member home.
     (function () {
-      var MEMBER_ORIGIN = 'https://coho-backend.communityplanner.workers.dev';
+      // The member site answers at the old workers.dev address and at members.cohoanalytics.com (paul, 6 Dec 2026).
+      var MEMBER_ORIGIN = 'https://coho-backend.communityplanner.workers.dev', MEMBER_NEW = 'https://members.cohoanalytics.com';
       var go = document.getElementById('msi-go');
       var m = /(?:^#|&)to=([^&]*)/.exec(location.hash || '');
       if (go && m) {
         try {
           var u = new URL(decodeURIComponent(m[1]));
-          if (u.origin === MEMBER_ORIGIN) go.href = u.href;
+          if (u.origin === MEMBER_ORIGIN || u.origin === MEMBER_NEW) go.href = u.href;
         } catch (e) { /* keep the member home */ }
       }
       // A member who signs in from here goes straight to sign-in next time (js/config.js reads this).

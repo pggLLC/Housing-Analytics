@@ -52,7 +52,7 @@
   // site's. The public site keeps no such site, so nothing changes there.
   var KEPT = 'coho-member-site';
   function kept() {
-    if (!/\.workers\.dev$/.test(location.hostname)) return null;
+    if (!/\.workers\.dev$|^members\.cohoanalytics\.com$/.test(location.hostname)) return null;
     var p = new URLSearchParams(location.search);
     if (p.has('lat') || p.has('lon') || p.has('auto')) return null;
     var k;

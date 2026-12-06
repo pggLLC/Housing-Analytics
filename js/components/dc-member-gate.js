@@ -17,7 +17,7 @@
   // hub/lab-config.js) shows the card; ?view=public asks for the public view anywhere.
   function memberOnly() {
     var host = String(location.hostname || '');
-    if (/\.workers\.dev$/.test(host)) return false;
+    if (/\.workers\.dev$|^members\.cohoanalytics\.com$/.test(host)) return false;
     if (/[?&]view=public(&|$)/.test(String(location.search || ''))) return true;
     return !!window.LAB_PORT;
   }
