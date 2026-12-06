@@ -106,7 +106,8 @@ ok(/\n  <div id="maStepBar" class="ma-step-bar"><\/div>\n/.test(newPage) && newP
   const oldNames = [...oldBar.matchAll(/wf-step__label">([^<]+)</g)].map(m => m[1].trim());
   ok(PATH && PATH.map(s => s[0]).join() === oldNames.join(), 'the new bar\'s steps (' + (PATH || []).map(s => s[0]).join(', ') + ') are not the old bar\'s (' + oldNames.join(', ') + ')');
   const mine = PATH && PATH.findIndex(s => s[3] === 'deal-market-analysis.html');
-  ok(mine === oldNames.indexOf('Market study'), 'the new bar does not send its Market study step to this page');
+  // The step that opens this page has the same name and place on both bars (agreement, not a pinned name).
+  ok(mine > -1 && mine === oldNames.indexOf(PATH[mine][0]), 'the new bar does not send its ' + (mine > -1 ? PATH[mine][0] : 'market') + ' step to this page');
   ok(/Step\.mount\(el, AT\b/.test(read('js/components/ma-step-bar.js')) && /var AT = 'deal-market-analysis\.html'/.test(read('js/components/ma-step-bar.js')),
     'js/components/ma-step-bar.js does not draw the bar with this page as the step it is on');
   ok(PATH && PATH.every(s => s[2] || s[3]), 'a step of the new bar links nowhere');
@@ -148,17 +149,20 @@ ok(/\n  <div id="maStepBar" class="ma-step-bar"><\/div>\n/.test(newPage) && newP
     if (!s.routed || i === 2) return;
     ok(t[i] === s.label, 'for-sale step ' + (i + 1) + ' reads "' + t[i] + '"; the old bar read "' + s.label + '"');
     const want = s.href.replace(/(#.*)?$/, m => (s.href.split('#')[0].includes('?') ? '&' : '?') + 'geoid=08045' + m);
-    // The deal step's for-sale tool is the for-sale deal calculator, its own screen in the new format (#/sale-deal,
-    // paul's rent-or-own paths, 4 Dec 2026); the old bar opens the same calculator's ownership mode.
-    if (s.key === 'deal') { ok(l[i] === '#/sale-deal', 'for-sale step ' + (i + 1) + ' links ' + l[i] + ', not the for-sale deal calculator'); return; }
+    // The deal step's for-sale tool is the For-sale deal calculator, for-sale-calculator.html, on both bars (one name
+    // per tool, 6 Dec 2026; #/sale-deal is the Quick for-sale estimate), so it is checked like any other step.
     ok(l[i] === want, 'for-sale step ' + (i + 1) + ' links ' + l[i] + '; the old bar linked ' + want);
   });
   ok(oldRoute.filter(s => s.routed).length === 2, 'the old bar\'s for-sale route no longer replaces two steps (five steps, 4 Dec 2026); update hub/step-bar.js OWN to match');
-  ok(t[2] === 'Market study' && l[2] === null, 'with a for-sale product this page is no longer its own step');
+  ok(t[2] === w.LabStep.PATH[2][0] && l[2] === null, 'with a for-sale product this page is no longer its own step');
   w.localStorage.setItem('coho:guided-product', 'mixed');
   w.document.dispatchEvent(new w.CustomEvent('workflow:product-changed', { detail: { product: 'mixed' } }));
   const also = w.document.querySelector('#maStepBar .sp-also');
-  ok(also && [...also.querySelectorAll('a')].map(a => a.textContent).join() === 'For-Sale Market Study,For-sale deal calculator,Ownership Need,Land Value' && titles()[3] === 'Deal Calculator',
+  // The "also" line names the bar's own for-sale steps (hub/step-bar.js OWN) and the two ownership tools; the rental
+  // deal step keeps the bar's own name (agreement with LabStep, not pinned wording).
+  const alsoNames = also ? [...also.querySelectorAll('a')].map(a => a.textContent) : [];
+  ok(also && alsoNames.length === 4 && alsoNames[1] === w.LabStep.OWN[3][0] && /for-sale market study/i.test(alsoNames[0]) &&
+    titles()[3] === w.LabStep.PATH[3][0],
     'a mixed project does not keep the rental steps and list the ownership tools under the bar');
   w.close(); wp.window.close();
 }
