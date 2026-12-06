@@ -15,7 +15,7 @@ const MARK = '// ── Member sign in';
 assert.ok(resolver.includes(MARK), 'js/path-resolver.js carries the member sign-in router');
 const src = resolver.slice(resolver.indexOf(MARK));
 const page = fs.readFileSync(path.join(ROOT, 'member-sign-in.html'), 'utf8');
-const MEMBER = 'https://coho-backend.communityplanner.workers.dev/';
+const MEMBER = 'https://members.cohoanalytics.com/';
 
 function run({ host = 'cohoanalytics.com', pathname = '/places/0840377.html', stored = null } = {}) {
   let handler = null;
@@ -133,6 +133,8 @@ ok('the chooser follows a member-site address and nothing else', () => {
   assert.equal(chooser('#to=' + encodeURIComponent(deal)), deal);
   assert.equal(chooser('#to=' + encodeURIComponent(['https:', '', 'other.example.org', 'x'].join('/'))), MEMBER);
   assert.equal(chooser('#to=' + encodeURIComponent(['https:', '', 'coho-backend.communityplanner.workers.dev.other.example.org', ''].join('/'))), MEMBER);
+  const OLD = ['https:', '', 'coho-backend.communityplanner.workers.dev', 'deal-calculator.html#v=1&units=48'].join('/');
+  assert.equal(chooser('#to=' + encodeURIComponent(OLD)), OLD, 'an old-address link (bookmarks, old emails) still comes through');
   const NEW = 'https://members.cohoanalytics.com/deal-calculator.html#v=1&units=48';
   assert.equal(chooser('#to=' + encodeURIComponent(NEW)), NEW, 'a new-address page and its deal come through the chooser whole');
   assert.equal(chooser('#to=' + encodeURIComponent('https://members.cohoanalytics.com.other.example.org/')), MEMBER, 'a look-alike host is refused');

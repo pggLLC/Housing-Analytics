@@ -47,7 +47,7 @@ for (const f of PUBLIC_PAGES) {
   ok(html === build(html, b, f), `${f}: matches a fresh build (node scripts/build-member-chrome.mjs --public)`);
   ok(html.split('<header class="site-header">').length === 2 && html.split('<footer class="site-footer">').length === 2, `${f}: one header, one footer`);
   ok(rootFor(f) ? html.includes('<a class="brand" href="/index.html">') : html.includes(hubHeader), `${f}: deal-hub.html's header`);
-  ok(/<a class="footer-link" href="\/?privacy-policy\.html">Privacy<\/a>/.test(html) && /href="https:\/\/coho-backend\.communityplanner\.workers\.dev\/">Member sign in<\/a>/.test(html), `${f}: the free footer, with Member sign in`);
+  ok(/<a class="footer-link" href="\/?privacy-policy\.html">Privacy<\/a>/.test(html) && /href="https:\/\/(?:members\.cohoanalytics\.com|coho-backend\.communityplanner\.workers\.dev)\/">Member sign in<\/a>/.test(html), `${f}: the free footer, with Member sign in`);
   ok(/<body[^>]*class="[^"]*\bchrome-page\b/.test(html) && !/\bmember-page\b/.test(html), `${f}: a chrome page, not a member page`);
 }
 // 3. The full member tools the member site serves from here wear the member chrome, with one theme button: the new

@@ -54,7 +54,7 @@ run('an old member address (developer-*.html) points to the members site; other 
     dom.window.eval(inline);
     const el = dom.window.document.getElementById('nf-members');
     assert.ok(el, 'the members line is gone from 404.html');
-    assert.match(el.innerHTML, /href="https:\/\/coho-backend\.communityplanner\.workers\.dev\/"/, 'it links the members site');
+    assert.match(el.innerHTML, /href="https:\/\/(?:members\.cohoanalytics\.com|coho-backend\.communityplanner\.workers\.dev)\/"/, 'it links the members site');
     return !el.hidden;
   };
   assert.equal(shown('/developer-where.html'), true, 'developer-where.html');
