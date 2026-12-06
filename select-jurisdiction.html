@@ -118,7 +118,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       if (window.PageContext) PageContext.render('pageContext', {
         what: (function () {
           // The tool that sent the reader here (?next=) is named first (launch audit, 25 Nov).
-          var tools = [['deal-market-analysis.html', 'Market Analysis (rents, vacancy and nearby tax credit projects)'],
+          var tools = [['deal-market-analysis.html', 'Full market study (rents, vacancy and nearby tax credit projects)'],
             ['deal-calculator.html', 'the Deal Calculator (whether a tax credit deal pencils)']];
           var back = null;
           try { back = window.JurisdictionSelector && window.JurisdictionSelector.returnTarget(); } catch (e) { back = null; }
@@ -222,7 +222,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
           <label class="sj-product__opt">
             <input type="radio" name="sjProduct" value="for-sale">
             <span><strong>For-sale ownership</strong>
-              <span class="sj-product__desc">Deed-restricted or shared-equity homes for sale. Steps 2, 4 and 5 become Ownership Need, the For-Sale Market Study and Land Value, and the Deal step opens the calculator in ownership mode.</span></span>
+              <span class="sj-product__desc">Deed-restricted or shared-equity homes for sale. Steps 2, 4 and 5 become Ownership Need, the Full for-sale market study and Land value, and the Deal step opens the calculator in ownership mode.</span></span>
           </label>
           <label class="sj-product__opt">
             <input type="radio" name="sjProduct" value="mixed">
