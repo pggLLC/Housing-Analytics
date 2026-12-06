@@ -433,7 +433,7 @@
       // page with the words, as the link did without them.
       [['#/search', 'search', 'Search', 'nav-search']].map(function (u) {
         var to = PORT ? PORT.href(u[0]) : u[0];
-        return to == null ? '' : '<form class="nav-search-form" role="search" action="' + esc(to) + '" data-search-to="' + esc(to) + '"><label class="sr-only" for="nav-q">Search the site</label>' +
+        return to == null ? '' : '<form class="nav-search-form" role="search" action="' + esc(to) + '"><label class="sr-only" for="nav-q">Search the site</label>' +
           '<input id="nav-q" type="search" name="q" placeholder="Search" autocomplete="off">' +
           '<button type="submit" aria-label="Search"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>' +
           '<a class="nav-search" href="' + esc(to) + '" data-hub="' + u[1] + '" hidden>' + u[2] + '</a></form>';
@@ -544,7 +544,9 @@
       var form = ev.target.closest && ev.target.closest('form.nav-search-form');
       if (!form) return;
       ev.preventDefault();
-      var q = (form.querySelector('input[name="q"]') || {}).value || '', to = form.getAttribute('data-search-to');
+      // The target comes from code, never from the page (CodeQL: DOM text reinterpreted as a URL).
+      var q = (form.querySelector('input[name="q"]') || {}).value || '', to = PORT ? PORT.href('#/search') : '#/search';
+      if (to == null) return;
       location.href = to + (q.trim() ? (to.indexOf('?') > -1 ? '&' : '?') + 'q=' + encodeURIComponent(q.trim()) : '');
     });
     nav.addEventListener('click', function (ev) {

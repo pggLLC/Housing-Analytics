@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "5ec482f886e5625d6248ec1a99b93c2b294fec0e",
+  "commit": "d3755d897732289c2b8b5a9e263fa451e50e59c1",
   "dirty": false
  },
  "files": {
@@ -97,7 +97,7 @@
   "hub/market.js": "b7732db1115abbfd2014f52154ee660e65ee884406d6144612841055efe5f23b",
   "hub/middle-income.css": "d6ee8edc88955d68fc798e4ed247954c3d0900fd11bf62fba990ad09855ed22e",
   "hub/middle-income.js": "b8e568608e2c0dc7cd36bef63d81b2b7efdea5d42e5cb78dac6caf6a10db84a3",
-  "hub/nav.js": "2d7c97f5afb11cb1d04c7b3359197507d7043f3480f5f2fa691398be1f6f4a6d",
+  "hub/nav.js": "4414087ee15a62dfad7ada02181e6a1c91a2813a7e42d710ef2aaccf64bd70b8",
   "hub/need-scorecard.js": "a8c89af9acc59264b61eb5ccb5d8f553bc49ac1dfbff5d15a4fa95914ddf16a0",
   "hub/opportunities.css": "f4d29f9760b0139c6dbf5d6e0de5e2f0e525a7553ed8c4a03eb6c12f3745cac0",
   "hub/opportunities.js": "0bb43e68734664631ae98e7fa94705d9239098ec26043bd4a0b1176d5a274d2f",
