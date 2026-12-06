@@ -1157,3 +1157,15 @@ body[data-pma-result-state="pending"] [data-pma-result] {
 
 /* Walkthrough 2026-10-21 (R2): the pre-run instruction, a 44px link on its own line. */
 #maMarketArea .ma-start { display: flex; width: fit-content; align-items: center; min-height: 44px; font-weight: 700; }
+
+/* The heading block (paul, 6 Dec 2026: the lines and headers did not match the other steps): the Deal Calculator's
+   pattern of title, one start line, then what the tool is in a fold. The Members word is the same quiet tag the
+   For-sale market study uses beside its title. */
+.ma-hero { padding: 28px 0 16px; }
+.ma-hero h1 { margin: 0 0 .5rem; }
+.ma-hero h1 .ma-members-tag { display: inline-block; font-family: var(--font-sans, Inter, system-ui, sans-serif); font-size: 12px; font-weight: 500; line-height: 1.5; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 4px; padding: 0 .35rem; vertical-align: middle; letter-spacing: .01em; }
+.ma-hero .ma-start-line { margin: 0 0 .5rem; font-size: 1.05rem; line-height: 1.55; }
+.ma-hero .ma-start-line a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.ma-hero .ma-about-fold { margin: .5rem 0 .75rem; font-size: .9rem; }
+.ma-hero .ma-about-fold summary { cursor: pointer; min-height: 44px; }
+.ma-hero .ma-about-fold p { margin: .5rem 0; }

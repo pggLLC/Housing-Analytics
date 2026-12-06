@@ -125,7 +125,7 @@
     opportunity:  'Find a jurisdiction with strong LIHTC opportunity to focus your analysis.',
     jurisdiction: 'Lock in the jurisdiction you\'re analyzing for the rest of the workflow.',
     hsa:          'Review affordability gaps and housing need indicators.',
-    market:       'Run a PMA scoring analysis for your target site.',
+    market:       'Score the market around your site.',
     scenario:     'Build demographic projection scenarios.',
     deal:         'Model your capital stack and pro forma.',
     recommendation: 'Read the synthesis of everything the earlier steps computed.'
@@ -199,7 +199,7 @@
     if (existing) return existing;
 
     // Auto-create after hero (or jurisdiction banner, or first h1 in main)
-    var heroSelectors = ['.hero', '.sb-hero', '.dc-hero', '.sj-header', '.hna-jurisdiction-banner'];
+    var heroSelectors = ['.hero', '.sb-hero', '.dc-hero', '.ma-hero', '.sj-header', '.hna-jurisdiction-banner'];
     var anchor = null;
     for (var i = 0; i < heroSelectors.length; i++) {
       anchor = document.querySelector('main ' + heroSelectors[i]);

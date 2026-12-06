@@ -49,7 +49,7 @@
         { label: "What households can afford", href: "hna-what-households-can-afford.html", isSub: true, desc: "What can households here actually afford, and where is the gap?" },
         { label: "Where it's heading", href: "hna-where-its-heading.html", isSub: true, desc: "What does demand look like in 5, 10 and 20 years?" },
         { label: "What to do about it", href: "hna-what-to-do.html", isSub: true, desc: "How much of what, for whom, and what is already available?" },
-        { label: "Market Analysis",         href: "deal-market-analysis.html",           desc: "Step 3, market study: score a site and its market area" },
+        { label: "Full market study",       href: "deal-market-analysis.html",           desc: "Step 3, market check: score a site and its market area (members)" },
         { label: "Scenario Builder",        href: "hna-scenario-builder.html",      desc: "Step 2 (optional): 20-year demographic projections" },
         { label: "Funding Sources",         href: "places-hub.html#/places/deep-dive?tab=funding", desc: "Colorado programs that fit your project" },
         { label: "Deal Calculator",         href: "deal-calculator.html",           desc: "Step 4: LIHTC pro forma & capital stack" },
@@ -578,7 +578,7 @@
           <a href="${normalizeHref('select-jurisdiction.html')}">Select Jurisdiction</a>
           <a href="${normalizeHref('lihtc-opportunity-finder.html')}">Opportunity Finder</a>
           <a href="${normalizeHref('housing-needs-assessment.html')}">Housing Needs Assessment</a>
-          <a href="${normalizeHref('deal-market-analysis.html')}">Market Analysis</a>
+          <a href="${normalizeHref('deal-market-analysis.html')}">Full market study</a>
           <a href="${normalizeHref('deal-calculator.html')}">Deal Calculator</a>
           <a href="${normalizeHref('lihtc-guide-for-stakeholders.html')}">LIHTC Guide</a>
         </div>

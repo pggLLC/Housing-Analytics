@@ -81,7 +81,7 @@ export function build(src, hubPage, palette) {
   const swap = (re, to, what) => { must(re.test(out), 'no longer has ' + what); out = out.replace(re, to); };
 
   // 1. Head.
-  swap(/<title>[^<]*<\/title>/, '<title>Market Analysis · COHO Analytics</title>', 'a title');
+  swap(/<title>[^<]*<\/title>/, '<title>Full market study · COHO Analytics</title>', 'a title');
   must(!/rel="canonical"/.test(out), 'now names a canonical address; decide which page owns it');
   swap(/(<meta name="description"[^>]*>)/, '$1\n  <link rel="canonical" href="https://cohoanalytics.com/' + TARGET + '">\n  <link rel="icon" href="favicon.svg" type="image/svg+xml">', 'a description');
   must(!/<link rel="icon"/.test(src), 'now declares its own favicon; drop the one this adds');
@@ -136,7 +136,7 @@ export function build(src, hubPage, palette) {
   swap(/<\/body>/, '<script src="js/components/ma-section-nav.js"></script>\n</body>', 'a closing body tag');
 
   // 4. Where the page sits in the new site (the new pages' trail).
-  const trail = '<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="deal-hub.html#/projects">Build a deal</a></li><li><a href="deal-hub.html#/market">Market check</a></li><li><span aria-current="page">Market Analysis</span></li></ol></nav>\n';
+  const trail = '<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="deal-hub.html#/projects">Build a deal</a></li><li><a href="deal-hub.html#/market">Market check</a></li><li><span aria-current="page">Full market study</span></li></ol></nav>\n';
   swap(/(<main id="main-content">\n)/, '$1    ' + trail, 'a main');
 
   return out;

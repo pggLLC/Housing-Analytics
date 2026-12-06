@@ -77,7 +77,7 @@ const banner = workflowDom.window.document.querySelector('#workflowNextAction');
 assert(banner, 'workflow next-action banner is created on market-analysis.html');
 const bannerText = normalize(banner.textContent);
 assert(!bannerText.includes('Earlier Step Incomplete'), 'market analysis should not show a false prior-step-incomplete banner when HNA is incomplete');
-assert.match(bannerText, /Run a PMA scoring analysis/i, 'market analysis should prefer current-step guidance');
+assert.match(bannerText, /Score the market around your site/i, 'market analysis should prefer current-step guidance');
 assert.match(banner.className, /wf-next-action--current/, 'market analysis banner should render as current-step guidance');
 
 console.log('pma-methodology-language: PASS');
