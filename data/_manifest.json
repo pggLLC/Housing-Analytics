@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-06T21:30:49.830Z",
+    "generated_at": "2026-12-06T22:19:09.715Z",
     "root": "data/",
-    "file_count": 2026,
-    "total_size_bytes": 250728274,
+    "file_count": 2027,
+    "total_size_bytes": 250752844,
     "kinds": {
-      "json": 1977,
+      "json": 1978,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-06T21:30:43.724Z",
+      "mtime": "2026-12-06T22:19:04.739Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -39647,7 +39647,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16274,
-      "mtime": "2026-12-06T21:30:46.376Z",
+      "mtime": "2026-12-06T22:19:07.277Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39671,7 +39671,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-06T21:30:45.682Z",
+      "mtime": "2026-12-06T22:19:06.835Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -42239,6 +42239,22 @@
         "prior_year"
       ],
       "key_count": 5,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
+    },
+    {
+      "path": "policy/hud_cpd_allocations_co.json",
+      "kind": "json",
+      "size_bytes": 24570,
+      "mtime": "2026-12-06T22:18:09.245Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "totals",
+        "years"
+      ],
+      "key_count": 3,
       "primary_array_key": null,
       "primary_array_length": null,
       "primary_array_first_keys": null
