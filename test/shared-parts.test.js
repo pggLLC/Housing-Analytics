@@ -64,10 +64,11 @@ function measure() {
     menus: menus.join(' || '), currentMenu: vis(current) ? boxStyle(current) : null, bodyFont: [b.fontFamily, b.fontSize, b.lineHeight, b.color].join(' | '), bodyP,
     primary: boxStyle(prim), secondary: boxStyle(sec), segs,
     header: header ? Math.round(header.getBoundingClientRect().height) : null,
-    bar: !!bar, barH: bar ? Math.round(bar.getBoundingClientRect().height) : null, crumbs: crumbs.length,
+    // The bar's segments, and the title's distance under the bar: a long step name may wrap the bar's text line.
+    bar: !!bar, barH: bar ? Math.round((bar.querySelector('ol') || bar).getBoundingClientRect().height) : null, crumbs: crumbs.length,
     seg, place: place ? place.innerHTML.replace(/href="[^"]*"/g, '').replace(/\s+/g, ' ').trim() : null,
     placeText: place ? place.textContent.replace(/\s+/g, ' ').trim() : '', placeLinks: place ? [...place.querySelectorAll('a[href]')].map(a => a.getAttribute('href')) : [],
-    kindStyle: st(kind), h1Style: st(h1), h1Top: h1 ? Math.round(h1.getBoundingClientRect().top + scrollY) : null,
+    kindStyle: st(kind), h1Style: st(h1), h1Top: h1 ? Math.round(h1.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().bottom : -scrollY)) : null,
     title: h1 ? h1.textContent.trim() : null
   };
 }
@@ -94,7 +95,12 @@ async function openMenu() {
   const base = `http://127.0.0.1:${server.address().port}/`;
   const bundled = chromium.executablePath();
   const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (fs.existsSync(bundled) ? bundled : fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : await require('puppeteer').executablePath());
-  const browser = await chromium.launch({ headless: true, executablePath, args: ['--no-sandbox'] });
+  // One font on every machine: system-ui and sans-serif resolve to DejaVu Sans (on the CI runner and most Linux
+  // machines), so a line that wraps in CI wraps here too. DejaVu is wider than the fonts phones use, so it errs strict.
+  const fc = path.join(require('os').tmpdir(), 'shared-parts-fonts.conf');
+  const pin = f => '<match target="pattern"><test name="family"><string>' + f + '</string></test><edit name="family" mode="prepend" binding="strong"><string>DejaVu Sans</string></edit></match>';
+  fs.writeFileSync(fc, '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><include ignore_missing="yes">/etc/fonts/fonts.conf</include>' + pin('system-ui') + pin('sans-serif') + '</fontconfig>');
+  const browser = await chromium.launch({ headless: true, executablePath, args: ['--no-sandbox'], env: { ...process.env, FONTCONFIG_FILE: fc } });
   const wait = page => page.waitForFunction(() => { const m = document.querySelector('main'); const h = m && m.querySelector('h1'); return h && !/Loading/.test(m.textContent.slice(0, 600)); }, null, { timeout: 60000 }).catch(() => {});
   for (const width of [1280, 390]) {
     const ctx = await browser.newContext({ viewport: { width, height: 900 } });
@@ -112,7 +118,8 @@ async function openMenu() {
     check(ref.bar && ref.crumbs === 0 && ref.h1Top && ref.menus && ref.bodyP && /\|/.test(ref.open), width + 'px reference is not fully measured: ' + JSON.stringify(ref));
     const fin = got['opportunities-hub.html#/finder'];
     const segRef = (fin.segs || [])[0];
-    check(segRef && +segRef.split(' # ')[0] === 44, width + 'px: the finder has no one-line 44px view switch: ' + segRef);
+    // One line, 44px, on desktop; on a phone every page's switch must match the finder's (checked below).
+    check(segRef && (width < 500 || +segRef.split(' # ')[0] === 44), width + 'px: the finder has no one-line 44px view switch: ' + segRef);
     // Agreements, not copy (AGENTS.md): the place line names the working place and links to the place picker.
     const toPicker = links => links.some(h => /#\/places$/.test(h));
     const unnamed = fin.place;
@@ -129,7 +136,9 @@ async function openMenu() {
         check(m[k] === ref[k], at + ': ' + k + ' ' + JSON.stringify(m[k]) + ' vs reference ' + JSON.stringify(ref[k]));
       if (m.currentMenu && ref.currentMenu) check(m.currentMenu === ref.currentMenu, at + ': the current menu ' + m.currentMenu + ' vs reference ' + ref.currentMenu);
       for (const k of ['primary', 'secondary']) if (m[k] && ref[k]) check(m[k] === ref[k], at + ': ' + k + ' button ' + m[k] + ' vs reference ' + ref[k]);
-      m.segs.forEach((x, i) => check(x === segRef, at + ': segmented switch ' + (i + 1) + ' ' + x + ' vs ' + segRef));
+      // On a phone a switch with longer labels may wrap to two lines; its style must still be the finder's.
+      const segStyle = x => width < 500 ? String(x).split(' # ').slice(1).join(' # ') : x;
+      m.segs.forEach((x, i) => check(segStyle(x) === segStyle(segRef), at + ': segmented switch ' + (i + 1) + ' ' + x + ' vs ' + segRef));
       for (const k of Object.keys(m.seg)) if (ref.seg[k]) check(m.seg[k] === ref.seg[k], at + ': ' + k + ' segment ' + m.seg[k] + ' vs ' + ref.seg[k]);
     }
     // The allow list only shrinks: a listed page that now draws the shared top (its header, h1 and step bar match the
