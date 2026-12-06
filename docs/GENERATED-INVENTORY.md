@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T06:14:32.628Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T06:29:24.402Z. Do not edit by hand.
 
 ---
 
@@ -37,7 +37,7 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.0 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.1 KB |
-| `deal-calculator.html` | Deal Calculator | COHO Analytics | 101.8 KB |
+| `deal-calculator.html` | Deal Calculator | COHO Analytics | 102.0 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 14.8 KB |
 | `deal-market-analysis.html` | Full market study · COHO Analytics | 162.8 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.0 KB |
@@ -2084,7 +2084,7 @@
 
 ## Test Files
 
-867 test files found.
+868 test files found.
 
 | File | Size |
 |------|------|
@@ -2531,7 +2531,7 @@
 | `test/lihtc-practice-claims.test.js` | 5.9 KB |
 | `test/lihtc-project-size.test.js` | 6.8 KB |
 | `test/livability-brief.test.mjs` | 10.9 KB |
-| `test/loan-obligations-page.test.js` | 6.2 KB |
+| `test/loan-obligations-page.test.js` | 6.3 KB |
 | `test/loan-obligations.test.js` | 8.1 KB |
 | `test/local-incentives.test.mjs` | 18.1 KB |
 | `test/local-players.test.mjs` | 7.2 KB |
@@ -2565,6 +2565,7 @@
 | `test/mix-check-recommenders.test.mjs` | 16.1 KB |
 | `test/mix-check.test.mjs` | 7.8 KB |
 | `test/mobile-overflow-css-rules-present.test.js` | 5.6 KB |
+| `test/money-input.test.js` | 11.7 KB |
 | `test/mortgage-rate-one-source.test.js` | 12.7 KB |
 | `test/navigation-paths.test.js` | 555 B |
 | `test/navigation-pill-label.test.js` | 2.7 KB |

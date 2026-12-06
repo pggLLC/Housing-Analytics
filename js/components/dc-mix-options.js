@@ -347,7 +347,7 @@
     box.id = 'dc-mix-options';
     box.style.cssText = 'margin:.4rem 0 .6rem;padding:.5rem .6rem;border:1px solid var(--border);border-radius:6px;background:var(--bg2);font-size:.8125rem;line-height:1.45;';
     box.innerHTML = '<div data-mix-body><p style="margin:0 0 .35rem;"><strong>Compare income mixes.</strong> The same deal with its homes set three ways (most need, the most need that still pencils, and the best pro forma): capture, income, mortgage, gap and the vacancy stress for each, and where serving the need stops paying its way. Nothing changes until you pick one.</p>' +
-      '<p style="margin:0 0 .4rem;"><label for="dc-mix-gap-per-home">Gap money you can expect, per home</label> <input id="dc-mix-gap-per-home" type="number" min="0" step="1000" value="' + GAP_AWARD.perHome + '" style="width:8rem;"> ' +
+      '<p style="margin:0 0 .4rem;"><label for="dc-mix-gap-per-home">Gap money you can expect, per home</label> <input id="dc-mix-gap-per-home" type="number" data-money min="0" step="1000" value="' + GAP_AWARD.perHome + '" style="width:8rem;"> ' +
       '<small style="display:block;color:var(--muted);">Used to test "pencils". Default: the <a href="' + GAP_AWARD.url + '" target="_blank" rel="noopener">' + esc(GAP_AWARD.source) + '</a>, ' + money(GAP_AWARD.perHome) + ' a home up to ' + money(GAP_AWARD.perApplication) + ' per application. Change it to the gap money you expect.</small></p>' +
       '<button type="button" data-mix-run class="dc-mix-btn">Compare mixes</button> <span data-mix-status role="status"></span><div data-mix-out></div></div>';
     anchor.parentNode.insertBefore(box, anchor.nextSibling);

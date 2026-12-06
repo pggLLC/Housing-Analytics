@@ -64,7 +64,7 @@
   function costInputs() {
     var host = $('dc-cost-lines');
     if (!host) return [];
-    return Array.prototype.filter.call(host.querySelectorAll('input[type="number"][id^="dc-cost-"]'), function (el) {
+    return Array.prototype.filter.call(host.querySelectorAll('input[type="number"][id^="dc-cost-"], input[data-money][id^="dc-cost-"]'), function (el) {
       var base = el.id.replace(/-(eligible|used)$/, '');
       return COST_SUFFIXES.indexOf(el.id.slice(base.length)) !== -1;
     });
@@ -361,7 +361,7 @@
       '<p style="margin:0 0 .75rem;font-size:.88rem;color:var(--muted);">Each answer here writes the pro forma\u2019s own line below, and the results are read back from it, so the two never differ. Then change any line: costs, rents, loans and the 15-year cash flow.</p>' +
       '<div class="dq-grid">' +
         '<label class="dq-f">County<select id="dq-county" style="' + field + '"></select></label>' +
-        '<label class="dq-f">Total development cost ($)<input id="dq-tdc" type="number" min="0" step="100000" inputmode="numeric" style="' + field + '"></label>' +
+        '<label class="dq-f">Total development cost ($)<input id="dq-tdc" type="number" data-money min="0" step="100000" inputmode="numeric" style="' + field + '"></label>' +
         '<fieldset class="dq-f" style="border:0;margin:0;padding:0;min-width:0;"><legend style="padding:0;font-weight:600;font-size:.9rem;">Credit</legend>' +
           '<div class="dq-rates"><label class="dq-radio"><input type="radio" name="dq-rate" id="dq-rate-9"> 9% competitive</label>' +
           '<label class="dq-radio"><input type="radio" name="dq-rate" id="dq-rate-4"> 4% with bonds</label></div></fieldset>' +

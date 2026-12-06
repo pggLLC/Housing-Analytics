@@ -2324,7 +2324,7 @@ span.kicker{display:block;font-size:var(--fs-note, 13px);font-weight:700;text-tr
 .deal-calc-disclaimer{font-size:var(--fs-note, 13px);color:var(--muted);margin-bottom:16px}
 .deal-calc-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px, 100%),1fr));gap:16px;margin-bottom:16px}
 .deal-calc-field label{display:block;font-size:var(--fs-note, 13px);font-weight:600;margin-bottom:4px;color:var(--muted)}
-.deal-calc-field input[type=number],.deal-calc-field input[type=range]{width:100%}
+.deal-calc-field input[type=number],.deal-calc-field input[data-money],.deal-calc-field input[type=range]{width:100%}
 .deal-calc-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px, 100%),1fr));gap:12px;background:var(--bg2);border-radius:6px;padding:16px}
 .deal-calc-result-item .label{font-size:var(--fs-note, 13px);color:var(--muted);font-weight:600}
 .deal-calc-result-item .value{font-size:var(--fs-h3, 18px);font-weight:800;color:var(--text)}
