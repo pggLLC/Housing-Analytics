@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T07:21:24.395Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T07:35:52.082Z. Do not edit by hand.
 
 ---
 
@@ -98,7 +98,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1977 JSON files found.
+1978 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -335,6 +335,7 @@
 | `data/fixtures/example-for-sale.scenario.json` | 6.5 KB | ✅ | — |
 | `data/fred-data.json` | 1.26 MB | ✅ | — |
 | `data/glossary.json` | 84.1 KB | ✅ | — |
+| `data/history/colorado-before-1940.json` | 15.7 KB | ✅ | — |
 | `data/history/colorado-decades.json` | 89.2 KB | ✅ | — |
 | `data/history/hud-subsidized-co.json` | 336.1 KB | ✅ | — |
 | `data/history/nhgis-co-regions.json` | 12.6 KB | ✅ | — |
@@ -2084,7 +2085,7 @@
 
 ## Test Files
 
-868 test files found.
+869 test files found.
 
 | File | Size |
 |------|------|
@@ -2168,6 +2169,7 @@
 | `test/co-lihtc-map.test.js` | 8.8 KB |
 | `test/coho-brand-wait.test.mjs` | 2.5 KB |
 | `test/coho-reminders.test.mjs` | 15.7 KB |
+| `test/colorado-before-1940.test.mjs` | 3.3 KB |
 | `test/colorado-decades.test.mjs` | 5.2 KB |
 | `test/colorado-elections.test.mjs` | 40.2 KB |
 | `test/colorado-equity-pricing-factors.test.js` | 7.5 KB |

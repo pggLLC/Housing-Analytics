@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-06T07:22:00.722Z",
+    "generated_at": "2026-12-06T07:36:44.870Z",
     "root": "data/",
-    "file_count": 2025,
-    "total_size_bytes": 250689032,
+    "file_count": 2026,
+    "total_size_bytes": 250705069,
     "kinds": {
-      "json": 1976,
+      "json": 1977,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-06T07:21:57.295Z",
+      "mtime": "2026-12-06T07:36:39.725Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6909,6 +6909,31 @@
         "short",
         "source",
         "checked"
+      ]
+    },
+    {
+      "path": "history/colorado-before-1940.json",
+      "kind": "json",
+      "size_bytes": 16039,
+      "mtime": "2026-12-06T07:35:32.391Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "timeline",
+        "tribal_today"
+      ],
+      "key_count": 3,
+      "primary_array_key": "timeline",
+      "primary_array_length": 11,
+      "primary_array_first_keys": [
+        "id",
+        "year",
+        "sort_year",
+        "where",
+        "text",
+        "figures",
+        "spelled",
+        "sources"
       ]
     },
     {
@@ -39621,8 +39646,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16273,
-      "mtime": "2026-12-06T07:21:58.869Z",
+      "size_bytes": 16271,
+      "mtime": "2026-12-06T07:36:42.130Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39646,7 +39671,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-06T07:21:58.506Z",
+      "mtime": "2026-12-06T07:36:41.582Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
