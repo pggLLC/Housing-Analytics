@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T06:29:24.402Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T06:58:33.935Z. Do not edit by hand.
 
 ---
 
@@ -71,7 +71,7 @@
 | `local-incentives.html` | Local Housing Incentives | COHO Analytics | 9.6 KB |
 | `market-analysis.html` | Market Analysis | COHO Analytics | 160.0 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
-| `member-sign-in.html` | Member sign in | COHO Analytics | 9.6 KB |
+| `member-sign-in.html` | Member sign in | COHO Analytics | 9.8 KB |
 | `methods.html` | Computational Methods | COHO Analytics | 115.4 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 12.5 KB |
@@ -2303,7 +2303,7 @@
 | `test/election-figures.test.mjs` | 3.1 KB |
 | `test/energy-retrofit-funding.test.js` | 5.7 KB |
 | `test/entitled-land-findings.test.mjs` | 2.0 KB |
-| `test/entry-path-starts-at-jurisdiction.test.mjs` | 18.9 KB |
+| `test/entry-path-starts-at-jurisdiction.test.mjs` | 19.3 KB |
 | `test/epa-sld-local-lookup.test.js` | 13.2 KB |
 | `test/epa-walkability-d4a-distance.test.js` | 14.4 KB |
 | `test/epa-walkability-site-lookup.test.js` | 11.1 KB |
@@ -2375,7 +2375,7 @@
 | `test/growth-balance-brief.test.mjs` | 6.6 KB |
 | `test/growth-figure-agrees.test.js` | 15.7 KB |
 | `test/guided-path-a11y.test.js` | 3.4 KB |
-| `test/guided-path-enters-the-chapters.test.mjs` | 10.6 KB |
+| `test/guided-path-enters-the-chapters.test.mjs` | 10.9 KB |
 | `test/guided-path-forward-and-doc.test.mjs` | 5.1 KB |
 | `test/guided-path-product-routes.test.js` | 17.7 KB |
 | `test/guides-open-in-hub.test.mjs` | 22.1 KB |
@@ -2475,7 +2475,7 @@
 | `test/home-value-integrity.test.mjs` | 19.1 KB |
 | `test/homeownership-programs.test.js` | 8.7 KB |
 | `test/homepage-claims.test.js` | 24.4 KB |
-| `test/homepage-job-routing.test.js` | 14.8 KB |
+| `test/homepage-job-routing.test.js` | 15.0 KB |
 | `test/homepage-snapshot.test.js` | 16.8 KB |
 | `test/homes-short-agreement.test.js` | 4.4 KB |
 | `test/housekeeping-neutral-defaults.test.js` | 6.2 KB |
@@ -2553,7 +2553,7 @@
 | `test/mcm-palette.test.js` | 1.2 KB |
 | `test/member-chrome-popups.test.mjs` | 4.9 KB |
 | `test/member-short-pages.test.mjs` | 9.8 KB |
-| `test/member-sign-in.test.mjs` | 7.7 KB |
+| `test/member-sign-in.test.mjs` | 8.6 KB |
 | `test/messaging-need-not-erased.test.js` | 10.4 KB |
 | `test/methodology-registry.test.js` | 2.7 KB |
 | `test/methods-spec-sources.test.mjs` | 6.3 KB |
