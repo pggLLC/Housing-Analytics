@@ -22,13 +22,13 @@
       pages. The row the tool adds to the footer on a phone (.footer-tools: js/components/watchlist.js moves the
       Watchlist there) is the tool's too. */
 @layer hub {
-  body.tool-page > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar),
-  body.tool-page > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar)::before,
-  body.tool-page > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar)::after,
-  body.tool-page > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(.crumbs, .crumbs *),
-  body.tool-page > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(.crumbs, .crumbs *)::before,
-  body.tool-page > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(.crumbs, .crumbs *)::after,
-  body.tool-page > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(.crumbs, .crumbs *)::marker,
+  body.tool-page > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar, .ma-page-head),
+  body.tool-page > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar, .ma-page-head)::before,
+  body.tool-page > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar, .ma-page-head)::after,
+  body.tool-page > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar, .ma-page-head) *:not(.crumbs, .crumbs *),
+  body.tool-page > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar, .ma-page-head) *:not(.crumbs, .crumbs *)::before,
+  body.tool-page > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar, .ma-page-head) *:not(.crumbs, .crumbs *)::after,
+  body.tool-page > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar, .ma-page-head) *:not(.crumbs, .crumbs *)::marker,
   body.tool-page .site-footer :is(.footer-tools, .footer-tools *),
   body.tool-page .site-footer :is(.footer-tools, .footer-tools *)::before,
   body.tool-page .site-footer :is(.footer-tools, .footer-tools *)::after { all: revert-layer; }
@@ -38,8 +38,12 @@
       sheets say about links, lists, buttons or .site-header (the old header used that class too, and the old
       theme forces some of its link colours). The :not(#_) matches every element and lifts these selectors above
       any rule in the tool's sheets. Their small-print colour is set in the page's head (see the build script). */
-body.tool-page :is(.skip-link, .site-header, .site-footer, .crumbs, .ma-step-bar):not(#_),
-body.tool-page :is(.site-header, .site-footer, .crumbs, .ma-step-bar) *:not(#_, .footer-tools, .footer-tools *) { all: revert-layer !important; }
+body.tool-page :is(.skip-link, .site-header, .site-footer, .crumbs, .ma-step-bar, .ma-page-head):not(#_),
+body.tool-page :is(.site-header, .site-footer, .crumbs, .ma-step-bar, .ma-page-head) *:not(#_, .footer-tools, .footer-tools *) { all: revert-layer !important; }
+/* Their drawn parts too: the step bar's segments are each box's ::before, which the old theme's reset would otherwise
+   strip of their spacing (labels then sat on the segments), and the trail's "/" marks. */
+body.tool-page :is(.ma-step-bar, .ma-page-head) *:not(#_)::before,
+body.tool-page :is(.ma-step-bar, .ma-page-head) *:not(#_)::after { all: revert-layer !important; }
 /* One thing the old header did for the tool is kept: its place in the stack. The tool's sheets stack the page around a
    header at 9000 (css/site-theme.css): the seven-step bar sticks under it at 8500, the map and the section row lower
    still. The new header's own level (60, hub/templates.css) is below that bar, which would then paint over the top of
@@ -85,7 +89,9 @@ body.tool-page .ma-step-bar .sp-sticky:not(#_) { z-index: 8500 !important; }
 html { overflow-x: clip; }
 html:root { color-scheme: normal; }
 body.tool-page { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
-body.tool-page main#main-content { max-width: 1240px; margin: 0 auto; padding: 1.5rem 16px 3rem; }
+/* The page under the head is the new pages' plain column, as on the Rental market check: no card around it (the old
+   theme drew <main> as a bordered, rounded card; paul, 6 Dec 2026: the top did not match the other steps). */
+body.tool-page main#main-content:not(#_) { max-width: 1200px; margin: 0 auto; padding: 1rem 16px 3rem; border: 0; border-radius: 0; box-shadow: none; background: none; }
 body.tool-page main#main-content:focus { outline: none; }
 body.tool-page main h1 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; color: var(--ink); margin: 0 0 .75rem; }
 body.tool-page main h2 { font-family: var(--font-display); font-size: var(--fs-h2, 22px); font-weight: 600; line-height: 1.25; letter-spacing: -.01em; color: var(--ink); }
@@ -94,8 +100,7 @@ body.tool-page main .kicker { display: none; }
 body.tool-page .pma-intro-text { font-size: var(--fs-h3, 18px); line-height: 1.5; color: var(--ink); max-width: 68ch; text-align: left; hyphens: manual; }
 body.tool-page .pma-intro-note { text-align: left; hyphens: manual; }
 
-/* The trail. */
-body.tool-page .crumbs ol:not(#_) { margin: 0 0 .5rem !important; }
+/* The trail (in the page head, laid out as on every new page). */
 @media (max-width: 480px) {
   /* On a phone the trail stays on one line: the last step is this page, and the heading below says so. */
   body.tool-page .crumbs li:last-child:not(#_) { display: none !important; }
@@ -150,12 +155,21 @@ body.tool-page #main-content :is(p.pma-workflow-note, p.chfa-req-disclaimer, p.d
 
 /* The place and saved-projects row (move piece 4; js/components/ma-place-row.js fills it). On market-analysis.html
    the header carries the place the visitor is working on as a pill, and a click on it lists the saved projects. The
-   new header has no pill, so both sit here, in a slim row between the seven-step bar and the page. The list opens
+   new header has no pill, so the list sits here: at the right end of the step bar's "Working on" line when it has room, else in a slim row under the bar. The list opens
    over the page, above the map (whose own layers go up to 1000) and below the seven-step bar (8500). The tool's
    theme draws every <details> as a bordered, clipped box with a full-width heading: rolled back for this one. */
 body.tool-page .ma-place-row { font-size: var(--fs-small, 14px); line-height: 1.4; color: var(--ink); }
 body.tool-page .ma-place-row[hidden] { display: none; }
-body.tool-page .ma-place-row { display: flex; align-items: center; justify-content: flex-end; gap: 0 1rem; flex-wrap: wrap; max-width: 1240px; margin: 0 auto; padding: .25rem 16px 0; box-sizing: border-box; }
+body.tool-page .ma-place-row { display: flex; align-items: center; justify-content: flex-start; gap: 0 1rem; flex-wrap: wrap; max-width: 1040px; margin: -.5rem auto 0; padding: 0 16px; box-sizing: border-box; }
+/* When the step bar's line has room, js/components/ma-place-row.js seats the fold at its right end: the row then takes
+   no height, so the page starts right under the bar (paul, 6 Dec 2026: no gap, no "Saved projects" floating alone). */
+body.tool-page .ma-place-row.is-seated:not(#_) { position: relative; z-index: 8501; height: 0; min-height: 0; margin-top: 0; }
+body.tool-page .ma-place-row.is-seated .ma-place-row__projects:not(#_) { position: absolute; } /* top and right: set by the row script */
+@media (min-width: 1100px) { body.tool-page .ma-place-row { max-width: 1200px; } }
+/* Not seated, the row starts from the left, so its list hangs from the fold's left edge too (seated, from its right). */
+@media (min-width: 641px) { body.tool-page .ma-place-row:not(.is-seated) .ma-place-row__menu { left: 0; right: auto; } }
+/* Seated on a narrow screen, the list hangs from the fold's right edge at its full width, inside the screen. */
+@media (max-width: 640px) { body.tool-page .ma-place-row.is-seated .ma-place-row__menu:not(#_) { left: auto; right: 0; width: 17rem; max-width: calc(100vw - 32px); } }
 body.tool-page .ma-place-row p { margin: 0; font-size: var(--fs-small, 14px); color: var(--ink); }
 body.tool-page .ma-place-row__place strong { font-weight: 600; }
 body.tool-page .ma-place-row__projects { position: relative; border: 0; border-radius: 0; margin: 0; padding: 0; overflow: visible; background: none; }
@@ -195,18 +209,18 @@ body.tool-page .ma-place-row__menu a { display: flex; align-items: center; justi
   body.tool-page .pma-score-wrap { transform: none; flex-direction: column; align-items: flex-start; gap: .6rem; }
   body.tool-page .pma-score-meta { width: 100%; }
 }
+/* The "assumption / yours / data" chip under each field (js/components/input-provenance.js; 255 on this page) is a
+   button, and every button on these pages is drawn 44px tall and as wide as its box, so each chip was a grey bar the
+   size of the field it describes, at every width (paul, 6 Dec 2026: they read as buttons). It is a small chip again;
+   the area that takes a tap stays 44px tall, reaching down and to the sides, not up over the field. */
+body.tool-page main .input-prov { position: relative; display: inline-flex; align-self: flex-start; width: auto; min-height: 24px; padding: 0 .45rem; }
+body.tool-page main .input-prov::before { content: ""; position: absolute; inset: 0 -8px -20px -8px; }
+/* A field's label was drawn as a row, which put "(workforce / above-LIHTC)" in a column of its own beside
+   "Units @ 90% AMI". One block of words, from the left, at every width. */
+body.tool-page main .pma-ami-field { justify-content: flex-end; }
+body.tool-page main .pma-ami-field label { display: block; min-height: 0; text-align: left; }
 /* Move piece 3: supply, demand and your project, on a phone. */
 @media (max-width: 640px) {
-  /* The "assumption / yours / data" chip under each field (js/components/input-provenance.js; 255 on this page) is a
-     button, and on a phone every button is drawn 44px tall and as wide as its box, so each chip was a grey bar the size
-     of the field it describes. Here it is a small chip again; the area that takes a tap stays 44px tall, reaching down
-     and to the sides, not up over the field. */
-  body.tool-page main .input-prov { position: relative; display: inline-flex; align-self: flex-start; width: auto; min-height: 24px; padding: 0 .45rem; }
-  body.tool-page main .input-prov::before { content: ""; position: absolute; inset: 0 -8px -20px -8px; }
-  /* A field's label is drawn as a row, which put "(workforce / above-LIHTC)" in a column of its own beside
-     "Units @ 90% AMI". One block of words, from the left. */
-  body.tool-page main .pma-ami-field { justify-content: flex-end; }
-  body.tool-page main .pma-ami-field label { display: block; min-height: 0; text-align: left; }
   /* "Use HERA Special limits" stood one word a line beside its note. The note goes under the tick box and its words. */
   body.tool-page main label:has(> #sp-use_hera_special) { flex-wrap: wrap; }
   body.tool-page main label:has(> #sp-use_hera_special) > span:last-child { flex: 1 1 100%; }
@@ -251,5 +265,17 @@ body.tool-page #main-content #lihtcConceptSection p.lihtc-cc-constraint-narrativ
 body.tool-page .ma-step-bar:empty:not(#_) { display: block !important; min-height: 190px !important; }
 @media (min-width: 700px) { body.tool-page .ma-step-bar:empty:not(#_) { min-height: 243px !important; } }
 @media (min-width: 900px) { body.tool-page .ma-step-bar:empty:not(#_) { min-height: 220px !important; } }
-/* Market Analysis: the place row is shown by js/components/ma-place-row.js once it runs; it holds its 48px meanwhile. */
-body.tool-page #maPlaceRow[hidden]:not(#_) { display: block !important; visibility: hidden !important; min-height: 48px !important; }
+/* Market Analysis: the saved-projects row is shown by js/components/ma-place-row.js once it runs. On a phone it holds
+   its 44px meanwhile; from 768px its fold sits on the step bar's line, so it holds nothing. */
+body.tool-page #maPlaceRow[hidden]:not(#_) { display: block !important; visibility: hidden !important; min-height: 44px !important; }
+@media (min-width: 768px) { body.tool-page #maPlaceRow[hidden]:not(#_) { min-height: 0 !important; } }
+
+/* The page head (scripts/build-market-analysis-hub.mjs writes it from the old page's title and start line): the new
+   pages' .page-head, laid out by their sheets alone (section 2 above), so it is the Rental market check's head. Under
+   the step bar it starts where that page's does. The Members word is the same quiet tag as before. The page's help
+   opens from a text button on the start line; the "?" circle js/help-modal.js puts on the title stays hidden. */
+body.tool-page .ma-page-head:not(#_) { margin-top: 0 !important; margin-inline: 0 !important; padding-inline: max(16px, calc((100% - 1168px) / 2)) !important; }
+body.tool-page main#main-content > .ma-hero:not(#_) { padding-top: 0; }
+body.tool-page .ma-page-head .ma-members-tag:not(#_) { display: inline-block !important; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important; font-size: var(--fs-note, 13px) !important; font-weight: 500 !important; line-height: 1.5 !important; color: var(--ink-soft) !important; border: 1px solid var(--line-strong) !important; border-radius: 4px !important; padding: 0 .35rem !important; vertical-align: middle !important; letter-spacing: .01em !important; }
+body.tool-page .ma-page-head .help-trigger:not(#_) { display: none !important; }
+body.tool-page .ma-page-head .ma-help-link:not(#_) { display: inline-flex !important; align-items: center !important; min-height: 44px !important; padding: 0 !important; border: 0 !important; background: none !important; font: inherit !important; color: var(--green) !important; text-decoration: underline !important; cursor: pointer !important; }

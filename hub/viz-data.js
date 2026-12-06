@@ -19,6 +19,9 @@
     var r = Math.round(v * 100) / 100;
     return r.toLocaleString('en-US', { maximumFractionDigits: 2 });
   }
+  // A row's own name (a year, an age, a place) is never a quantity, so a number there keeps no thousands comma:
+  // 2000, not 2,000 (paul, 6 Dec 2026: "years shouldn't have a coma").
+  function label(v) { return isNum(v) ? String(v) : show(v); }
   function iso(d) { return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); }
   function raw(v) { return v == null ? '' : v instanceof Date ? iso(v) : isNum(v) ? String(Math.round(v * 10000) / 10000) : String(v); }
   function csvText(cols, rows) {
@@ -53,7 +56,7 @@
     return '<details class="viz-data"><summary>Show the numbers</summary>' +
       '<div class="viz-data-scroll table-scroll"><table class="viz-data-table"><caption class="sr-only">' + esc(plain(title)) + '</caption>' +
       '<thead><tr>' + cols.map(function (c, i) { return '<th scope="col"' + (i ? ' class="num"' : '') + '>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      rows.map(function (r) { return '<tr>' + r.map(function (v, i) { return i ? (gone(v) ? '<td class="num viz-na" title="' + esc(why.charAt(0).toUpperCase() + why.slice(1)) + '">' + NO_VALUE + '</td>' : '<td class="num">' + esc(o.fmt && o.fmt[i] && isNum(v) ? o.fmt[i](v) : show(v)) + '</td>') : '<th scope="row">' + esc(show(v)) + '</th>'; }).join('') + '</tr>'; }).join('') +
+      rows.map(function (r) { return '<tr>' + r.map(function (v, i) { return i ? (gone(v) ? '<td class="num viz-na" title="' + esc(why.charAt(0).toUpperCase() + why.slice(1)) + '">' + NO_VALUE + '</td>' : '<td class="num">' + esc(o.fmt && o.fmt[i] && isNum(v) ? o.fmt[i](v) : show(v)) + '</td>') : '<th scope="row">' + esc(label(v)) + '</th>'; }).join('') + '</tr>'; }).join('') +
       '</tbody></table></div>' +
       (o.note ? '<p class="note">' + esc(o.note) + '</p>' : '') +
       // o.noCsv: the source's terms do not allow handing out its data as a file (IPUMS NHGIS), so the table shows without one.

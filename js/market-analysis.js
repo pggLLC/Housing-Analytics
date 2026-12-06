@@ -1645,7 +1645,7 @@
 
   /* ── Capture-rate simulator ─────────────────────────────────────── */
   function simulateCapture(qualRenters, proposedUnits, amiMix, existingUnits, penetrationPool) {
-    // amiMix: { ami30: n, ami40: n, ami50: n, ami60: n, ami80: n }
+    // amiMix: { ami30: n, ami40: n, ami50: n, ami60: n, ami70: n, ami80: n, ami90: n, ami110: n, ami120: n }
     var totalProposed = Object.values(amiMix).reduce(function (s, v) { return s + (v || 0); }, 0);
     if (totalProposed > 0) proposedUnits = totalProposed;
     var capture = qualRenters > 0 ? proposedUnits / qualRenters : 0;
@@ -2690,6 +2690,7 @@
       ami40:  parseInt(el('pmaAmi40')  && el('pmaAmi40').value,  10) || 0,
       ami50:  parseInt(el('pmaAmi50')  && el('pmaAmi50').value,  10) || 0,
       ami60:  parseInt(el('pmaAmi60')  && el('pmaAmi60').value,  10) || 0,
+      ami70:  parseInt(el('pmaAmi70')  && el('pmaAmi70').value,  10) || 0,
       ami80:  parseInt(el('pmaAmi80')  && el('pmaAmi80').value,  10) || 0,
       ami90:  parseInt(el('pmaAmi90')  && el('pmaAmi90').value,  10) || 0,
       ami110: parseInt(el('pmaAmi110') && el('pmaAmi110').value, 10) || 0,
@@ -6115,7 +6116,7 @@
   // Returns { valid: bool, total: int, amiSum: int, unrestricted: int }.
   function validateUnitMix() {
     var total = parseInt((el('pmaProposedUnits') || {}).value, 10) || 0;
-    var amiSum = ['pmaAmi30','pmaAmi40','pmaAmi50','pmaAmi60','pmaAmi80','pmaAmi90','pmaAmi110','pmaAmi120']
+    var amiSum = ['pmaAmi30','pmaAmi40','pmaAmi50','pmaAmi60','pmaAmi70','pmaAmi80','pmaAmi90','pmaAmi110','pmaAmi120']
       .reduce(function (acc, id) {
         return acc + (parseInt((el(id) || {}).value, 10) || 0);
       }, 0);
@@ -6124,10 +6125,10 @@
     if (warnEl) {
       if (total > 0 && amiSum > total) {
         // HARD ERROR — AMI tiers exceed total
-        warnEl.style.background = '#fee2e2';
-        warnEl.style.borderColor = '#fca5a5';
-        warnEl.style.border = '1px solid #fca5a5';
-        warnEl.style.color = '#991b1b';
+        // Theme colours, so the note reads in dark mode too (paul, 6 Dec 2026).
+        warnEl.style.background = 'var(--bad-dim, #fee2e2)';
+        warnEl.style.border = '1px solid color-mix(in oklab, var(--card, #fff) 55%, var(--bad, #b91c1c) 45%)';
+        warnEl.style.color = 'var(--text, #1f2937)';
         warnEl.innerHTML =
           '❌ <strong>AMI-tier units (' + amiSum + ') exceed Total Units (' + total +
           ').</strong> Each AMI tier is a subset of the total — they cannot sum to more ' +
@@ -6137,10 +6138,9 @@
       } else if (total > 0 && amiSum > 0 && amiSum < total) {
         // INFORMATIONAL — diff is unrestricted market-rate units
         var unrestricted = total - amiSum;
-        warnEl.style.background = '#eff6ff';
-        warnEl.style.borderColor = '#93c5fd';
-        warnEl.style.border = '1px solid #93c5fd';
-        warnEl.style.color = '#1e3a8a';
+        warnEl.style.background = 'var(--info-dim, #eff6ff)';
+        warnEl.style.border = '1px solid color-mix(in oklab, var(--card, #fff) 55%, var(--info, #2563eb) 45%)';
+        warnEl.style.color = 'var(--text, #1f2937)';
         warnEl.innerHTML =
           'ℹ <strong>' + unrestricted + ' unrestricted market-rate unit' +
           (unrestricted === 1 ? '' : 's') + '</strong> ' +
@@ -6161,7 +6161,7 @@
   }
 
   function bindAmiInputs() {
-    ['pmaProposedUnits','pmaAmi30','pmaAmi40','pmaAmi50','pmaAmi60','pmaAmi80','pmaAmi90','pmaAmi110','pmaAmi120'].forEach(function (id) {
+    ['pmaProposedUnits','pmaAmi30','pmaAmi40','pmaAmi50','pmaAmi60','pmaAmi70','pmaAmi80','pmaAmi90','pmaAmi110','pmaAmi120'].forEach(function (id) {
       var inp = el(id);
       if (!inp) return;
       inp.addEventListener('input', function () {

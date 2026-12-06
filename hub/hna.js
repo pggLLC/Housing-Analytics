@@ -3208,7 +3208,7 @@
     var tabs = tabsFor(briefs);
     var tab = tabs.some(function (x) { return x.id === parts[2]; }) ? parts[2] : first;
     var entry = Pl.entryFor(geoid);
-    var back = '<a class="back-link" href="#/places">← Places and need</a>';
+    var back = '<a class="back-link" href="#/places">← Town or county</a>';
     if (!entry && (String(geoid).length === 5 || String(geoid).length === 7) && !Pl.data().data && !Pl.data().error) return back + '<h1>Loading…</h1><p role="status" class="note">Loading the Housing Needs Assessment…</p>';
     // A retired place ID opens the place it now is, on the same chapter.
     var now = !entry && Pl.retiredTo && Pl.retiredTo(geoid);

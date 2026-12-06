@@ -53,12 +53,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
-  <style>@import url("hub/shell.css") layer(hub); @import url("hub/visual-pass.css") layer(hub); @import url("hub/templates.css") layer(hub); @import url("hub/look.css") layer(hub);</style>
+  <style>@import url("hub/shell.css") layer(hub); @import url("hub/visual-pass.css") layer(hub); @import url("hub/templates.css") layer(hub); @import url("hub/look.css") layer(hub); @import url("hub/type-scale.css") layer(hub);</style>
   <link rel="stylesheet" href="css/pages/market-analysis-hub.css">
-  <style>/* The header, footer and trail keep the new pages' small-print colour (hub/palette.css, read at build). */
-  :is(.skip-link, .site-header, .site-footer, .crumbs) { --muted: #64748B; }
-  @media screen and (prefers-color-scheme: dark) { :root:not(.light-mode) :is(.skip-link, .site-header, .site-footer, .crumbs) { --muted: #A3AFBD; } }
-  @media screen { :root.dark-mode :is(.skip-link, .site-header, .site-footer, .crumbs) { --muted: #A3AFBD; } }</style>
+  <style>/* The header, footer, trail, step bar and page head keep the new pages' small-print colour (hub/palette.css, read at build). */
+  :is(.skip-link, .site-header, .site-footer, .crumbs, .ma-step-bar, .ma-page-head) { --muted: #64748B; }
+  @media screen and (prefers-color-scheme: dark) { :root:not(.light-mode) :is(.skip-link, .site-header, .site-footer, .crumbs, .ma-step-bar, .ma-page-head) { --muted: #A3AFBD; } }
+  @media screen { :root.dark-mode :is(.skip-link, .site-header, .site-footer, .crumbs, .ma-step-bar, .ma-page-head) { --muted: #A3AFBD; } }</style>
   <script src="js/site-state.js"></script>
   <!-- F63: place-level LEHD blob + block-classified OD flows for the
        jurisdiction-context labor card. Loaded but optional — the renderer
@@ -105,15 +105,17 @@
   <div id="maStepBar" class="ma-step-bar"></div>
 
   <div id="maPlaceRow" class="ma-place-row" role="region" aria-label="Place and saved projects" hidden></div>
-  <main id="main-content">
+  <header class="page-head page-tool ma-page-head" data-template="tool">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="deal-hub.html#/projects">Build a deal</a></li><li><a href="deal-hub.html#/market">Market check</a></li><li><span aria-current="page">Full market study</span></li></ol></nav>
+    <p class="page-kind">Tool</p>
+    <h1>Full market study <span class="ma-members-tag">Members</span></h1>
+    <p class="page-answer"><a href="#maPmaTool">Place your site on the map.</a> The score, market area and report fill in from it. <button type="button" class="ma-help-link" data-ma-help>How to use this page</button></p>
+  </header>
+  <main id="main-content">
     <div id="maLiveRegion" aria-live="polite" aria-atomic="true" class="sr-only"></div>
     <!-- The heading block, as on the Deal Calculator (paul, 6 Dec 2026: the lines and headers did not match the other
          steps): the step's name, one line on where to start, and what the tool is in a fold. -->
     <div class="ma-hero">
-      <span class="kicker">Analysis</span>
-      <h1>Full market study <span class="ma-members-tag">Members</span></h1>
-      <p class="ma-start-line"><a href="#maPmaTool">Place your site on the map.</a> The score, market area and report fill in from it.</p>
       <details class="dc-about-fold ma-about-fold">
         <summary><span><strong>Screening tool only.</strong> What this study scores</span></summary>
       <p class="pma-intro-text">Pick a spot on the map and this scores how well affordable housing would work there. It looks at how tight the rental market is, how many nearby households would qualify, what already exists, and how easily people could get to work, transit and schools. The area it scores is called the Primary Market Area, or PMA &mdash; the neighbourhood a project would actually draw its renters from.</p>
@@ -859,6 +861,11 @@
               <label for="pmaAmi60">Units @ 60% AMI</label>
               <input type="number" id="pmaAmi60" min="0" max="500" value="100" aria-label="Units at 60 percent AMI" aria-describedby="pmaAmi60-error">
               <span id="pmaAmi60-error" class="field-error" role="alert" hidden></span>
+            </div>
+            <div class="pma-ami-field">
+              <label for="pmaAmi70">Units @ 70% AMI <small style="color:var(--muted);font-weight:normal">(income averaging)</small></label>
+              <input type="number" id="pmaAmi70" min="0" max="500" value="0" aria-label="Units at 70 percent AMI" aria-describedby="pmaAmi70-error">
+              <span id="pmaAmi70-error" class="field-error" role="alert" hidden></span>
             </div>
             <div class="pma-ami-field">
               <label for="pmaAmi80">Units @ 80% AMI</label>

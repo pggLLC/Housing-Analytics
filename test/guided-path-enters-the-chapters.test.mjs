@@ -104,8 +104,10 @@ test('the homepage entry opens the chapters, not the full report', () => {
   // into the full report (housing-needs-assessment.html).
   const step3 = HOME_STEP_3;
   assert.ok(step3 && step3.raw, 'the homepage has a step 2 link');
-  assert.ok(/^#\/place\/\d{5,7}$/.test(step3.raw), `step 2 opens ${step3.raw}, not a place's assessment`);
-  assert.ok(step3.href.startsWith('places-hub.html#/place/'), `step 2 opens ${step3.href}, not the chaptered assessment on the Places hub`);
+  // A visitor with no place picked opens the place picker first (lab #511, 6 Dec 2026: Home no longer opens a
+  // sample town's assessment); with a place picked it opens that place's chaptered assessment.
+  assert.ok(/^#\/place\/\d{5,7}$/.test(step3.raw) || step3.raw === '#/places', `step 2 opens ${step3.raw}, not a place's assessment or the place picker`);
+  assert.ok(/^places-hub\.html#\/place(s$|\/)/.test(step3.href), `step 2 opens ${step3.href}, not the Places hub`);
   assert.ok(!step3.href.includes('housing-needs-assessment.html'),
     'the homepage sends a first-time visitor into the full report');
   const tabs = /var TABS = \[([\s\S]*?)\];/.exec(read('hub/hna.js'));

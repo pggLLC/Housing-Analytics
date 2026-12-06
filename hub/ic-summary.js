@@ -88,7 +88,7 @@
     var items = list.filter(function (r) { return r.type === 'county' || r.type === 'place' || r.type === 'cdp'; })
       .map(function (r) { return { value: r.geoid, name: r.name, kind: r.type }; });
     return '<form class="search sc-pick" onsubmit="return false"><label for="ic-g">Pick a place</label><select id="ic-g" data-ic-pick="1" data-place-picker="Pick a place"><option value="">Choose a county, city or town</option>' +
-      global.LabPlaceList.options(items, g) + '</select></form>';
+      global.LabPlaceList.options(items, g) + '</select><span class="hint">Any Colorado county, city, town or census-designated place. The summary fills from public data for it; nothing to type.</span></form>';
   }
 
 

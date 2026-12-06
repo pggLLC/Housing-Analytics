@@ -322,10 +322,11 @@
 // deploy writes js/config.js afresh. The hub pages (built in the lab) carry the
 // same rule in hub/nav.js; whichever loads first installs it, once.
 (function () {
-  var MEMBER_HOST = 'coho-backend.communityplanner.workers.dev';
+  // The member site answers at the old workers.dev address and at members.cohoanalytics.com (paul, 6 Dec 2026).
+  var MEMBER_HOSTS = /^(coho-backend\.communityplanner\.workers\.dev|members\.cohoanalytics\.com)$/;
   var DIRECT_KEY = 'coho_member_signin_direct';
   var DAYS30 = 30 * 24 * 60 * 60 * 1000;
-  if (typeof document === 'undefined' || !document.addEventListener || window.__cohoMemberRoute || /\.workers\.dev$/.test(window.location.hostname)) return;
+  if (typeof document === 'undefined' || !document.addEventListener || window.__cohoMemberRoute || /\.workers\.dev$/.test(window.location.hostname) || MEMBER_HOSTS.test(window.location.hostname)) return;
   window.__cohoMemberRoute = true;
   var self = document.currentScript && document.currentScript.src;
   var chooser = self ? self.replace(/js\/path-resolver\.js(?:[?#].*)?$/, 'member-sign-in.html') : '/member-sign-in.html';
@@ -341,7 +342,7 @@
     if (!a || /member-sign-in\.html$/.test(window.location.pathname)) return;
     var u;
     try { u = new URL(a.href, window.location.href); } catch (err) { return; }
-    if (u.hostname !== MEMBER_HOST || goesDirect()) return;
+    if (!MEMBER_HOSTS.test(u.hostname) || goesDirect()) return;
     e.preventDefault();
     window.location.href = chooser + '#to=' + encodeURIComponent(u.href);
   });

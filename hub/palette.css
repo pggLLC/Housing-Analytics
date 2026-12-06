@@ -64,7 +64,8 @@
   --line-strong: var(--grey-line);
   --ink-soft: var(--slate-text);     /* 10.4:1 on white */
   --good: var(--text-green); --good-bg: var(--tint-green);      /* 5.7:1 */
-  --fair: var(--text-amber); --fair-bg: #F1EEFA;      /* 6.4:1 on its tint, 7.3:1 on white */
+  --fair: var(--slate-text); --fair-bg: var(--tint-grey); /* the middle status is grey: "in between" is information, not an alarm (Release 3, 6 Dec 2026); 9.6:1 on its tint */
+  --own: #0F766E; --tint-own: #E3F3F1; /* owners and buyers: teal, so rust only ever means "short"; 5.5:1 on white, 5.0:1 on its tint */
   --caution: var(--text-rust); --caution-bg: var(--tint-rust); /* 6.0:1 */
   --diagram-fill: #F4F6F9;
   --green-dark: var(--pine-deep);   /* button hover; white on it is 12.9:1 */
@@ -148,7 +149,7 @@
     --ink: #E6EBF0; --muted: #A3AFBD; --slate-text: #C9D2DC; --slate: #8A97A6; --grey: #6B7785;
     --pine: #9DBBE0; --pine-deep: #0E1C2C; --rust: #F08A5D;
     --tint: #1C2636; --tint-grey: #1E242D; --tint-green: #163428; --tint-rust: #3A2016; --tint-blue: #1A2640; --tint-amber: #2A2550;
-    --fair-bg: #2A2550; --diagram-fill: #18202A; --tint-line: #2E3E52;
+    --fair-bg: #1E242D; --own: #5EC9BC; --tint-own: #123B38; --diagram-fill: #18202A; --tint-line: #2E3E52;
     --text-green: #6FD3A6; --text-rust: #F2A27E; --text-blue: #9DB8F5; --text-amber: #B1A6F5; --text-red: #F59A9A;
     --c-green: #3DBB8C; --c-blue: #6EA6E0; --c-purple: #A88BD6; --c-amber: #D98BB8; --c-band: #2B4466;
     --on-fill: #0B141E; --halo: #161D27; --tip-bg: #E6EBF0; --map-edge: #475569;
@@ -163,7 +164,7 @@
     --ink: #E6EBF0; --muted: #A3AFBD; --slate-text: #C9D2DC; --slate: #8A97A6; --grey: #6B7785;
     --pine: #9DBBE0; --pine-deep: #0E1C2C; --rust: #F08A5D;
     --tint: #1C2636; --tint-grey: #1E242D; --tint-green: #163428; --tint-rust: #3A2016; --tint-blue: #1A2640; --tint-amber: #2A2550;
-    --fair-bg: #2A2550; --diagram-fill: #18202A; --tint-line: #2E3E52;
+    --fair-bg: #1E242D; --own: #5EC9BC; --tint-own: #123B38; --diagram-fill: #18202A; --tint-line: #2E3E52;
     --text-green: #6FD3A6; --text-rust: #F2A27E; --text-blue: #9DB8F5; --text-amber: #B1A6F5; --text-red: #F59A9A;
     --c-green: #3DBB8C; --c-blue: #6EA6E0; --c-purple: #A88BD6; --c-amber: #D98BB8; --c-band: #2B4466;
     --on-fill: #0B141E; --halo: #161D27; --tip-bg: #E6EBF0; --map-edge: #475569;

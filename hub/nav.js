@@ -47,12 +47,14 @@
         { placed: true, members: true, label: 'Market study', path: 'deal-market-analysis.html', desc: 'The full rental market study for one site.' },
         { placed: true, label: 'Deal Calculator', lab: '#/deal-calculator', desc: 'Sources, uses, credits, debt and the gap.' }] },
       { title: 'Homes for sale', about: 'Deed-restricted, land trust and shared-equity homes.', items: [
-        { placed: true, label: 'Buyer market check', lab: '#/for-sale', desc: 'Who can buy here, recent sales and resale rules.', also: [
-          { members: true, label: 'For-Sale Market Study', path: 'for-sale-market-study.html', desc: 'Buyer demand, capture and resale for one project.' }] },
+        { placed: true, label: 'Buyer market check', lab: '#/for-sale', desc: 'Free: who can buy here, recent sales and resale rules.', also: [
+          { members: true, label: 'For-sale market study', path: 'for-sale-market-study.html', desc: 'The full study for one project: buyer demand, capture and resale.' }] },
         { label: 'For-sale deal calculator', lab: '#/sale-deal', desc: 'What buyers can pay, cost per home, and the gap.' }] },
       { title: 'Find a site', about: 'Where to build: towns, land and workers.', items: [
-        { label: 'Opportunity Finder', path: 'lihtc-opportunity-finder.html', desc: 'Every town scored for 4% and 9% deals.', also: [
-          { label: 'Opportunity Finder, quick view', lab: '#/finder', desc: 'Every town on the facts for 4% and 9% deals, one filter.' }] },
+        { label: 'Find a site', lab: '#/opportunities', desc: 'Every site-finding tool and record set on one page.' },
+        // The free finder first; the members' scored finder is its Ranked view (UX review, paul 6 Dec 2026).
+        { label: 'Opportunity Finder', lab: '#/finder', desc: 'Every town on the facts for 4% and 9% deals. Free.', also: [
+          { members: true, label: 'Ranked view', path: 'lihtc-opportunity-finder.html', desc: 'One weighted score per town, with weights you set.' }] },
         { label: 'Land value', lab: '#/opportunity/land-value', desc: 'Estimate a site’s land value and a negotiation range.' },
         { label: 'Commuting and jobs', lab: '#/opportunity/commuting', desc: 'Where workers live, where jobs are, and top employers.' }] },
       { title: 'Results and how-to', about: 'The answer, who got funded, credit prices and short guides.', items: [
@@ -61,9 +63,9 @@
           { label: '2026 Round Two awards', lab: '#/deals?round=2026-2', desc: 'CHFA’s latest tax credit awards: 4% and state credits, November 2026.' },
           { label: '2026 Round One awards', lab: '#/deals?round=2026-1', desc: 'CHFA’s 9% and state credit awards, May 2026.' },
           { label: 'CHFA portfolio', lab: '#/opportunity/portfolio', desc: 'Every tax credit property and its homes.' },
-          { label: 'Where the money goes', lab: '#/money', desc: 'Housing awards from CHFA, OEDIT and others, traced.' },
           { label: 'Prop 123 land banking', lab: '#/opportunity/land-banking', desc: 'State awards to buy land for future homes.' },
           { label: 'How tax credit deals have changed', lab: '#/tax-credit-history', desc: 'Colorado’s housing tax credit since 1987: deal size, bonds, who it serves.' }] },
+        { label: 'Where the money goes', lab: '#/money', desc: 'Housing awards from CHFA, OEDIT and others, traced.' },
         { label: 'Tax credit prices', lab: '#/equity-pricing', desc: 'What investors pay for credits now.', also: [
           { label: 'CRA and pricing', lab: '#/guide/cra-pricing', desc: 'How bank rule changes could move credit prices.' }] },
         { label: 'How deals work', lab: '#/guide/lihtc-basics', desc: 'Short guides: tax credit basics, the team, building and design.', also: [
@@ -72,8 +74,8 @@
           { label: 'Green building', lab: '#/guide/green-building', desc: 'CHFA green rules, costs and Colorado programs.' },
           { label: 'Design, health and community', lab: '#/design', desc: 'Small homes that work, porches, access rules and what CHFA scores.' },
           { label: 'Resident services', lab: '#/guide/resident-services', desc: 'Services that help residents stay housed.' },
-          { label: 'Investor summary', lab: '#/ic-summary', desc: 'One place on one page, for lenders and investors.' },
-          { label: 'Your projects', lab: '#/projects', desc: 'Projects saved in this browser, rental or for sale.' }] }] }
+          { label: 'Investor summary', lab: '#/ic-summary', desc: 'One place on one page, for lenders and investors.' }] },
+        { label: 'Your projects', lab: '#/projects', desc: 'Projects saved in this browser, rental or for sale.' }] }
     ] },
     { id: 'policy', title: 'Learn', question: 'What is changing, and where does each number come from?', summary: 'News, laws, research and the data behind every figure.', hub: '#/guides', views: ['guides', 'guide', 'news', 'digest', 'housing-posts', 'legislation', 'calendar', 'elections', 'research', 'tax-credit-history', 'middle-income', 'data'], groups: [
       { title: 'News and law', about: 'Dated news, deadlines, laws and elections.', items: [
@@ -87,6 +89,7 @@
           { label: 'Who holds housing posts', lab: '#/housing-posts', desc: 'State housing appointments at DOLA, CHFA, OEDIT and the State Housing Board.' }] },
         { label: 'Elections', lab: '#/elections', desc: 'Ballot measures and results that shape housing policy.' }] },
       { title: 'Research and data', about: 'Briefs and papers, methods, and every data file.', items: [
+        { label: 'Data and methods', lab: '#/data', desc: 'Every data file, method and check, on one page.' },
         { label: 'Research library', lab: '#/research', desc: 'Every paper, brief and guide in one list: search, sort and filter.', also: [
           { draft: true, label: 'Commuters and capture rates', lab: '#/guide/commuters-capture', desc: 'How workers who drive in can widen a rental’s market, and the proof CHFA asks for.' },
           { label: 'Middle-income rental', lab: '#/middle-income', desc: 'The middle-income credit, Prop 123 Equity and town deed restrictions: who each serves.' },
@@ -113,7 +116,7 @@
   // in the same order and under the same names as the step bar (site/step-bar.js PATH). sub: an optional part.
   // Step 3's link is the free check, with the members' full study under it.
   var PATH = [
-    { step: 0, label: 'Pick a place', lab: '#/places', desc: 'A town or county.', sub: { label: 'Opportunity Finder', path: 'lihtc-opportunity-finder.html' } },
+    { step: 0, label: 'Pick a place', lab: '#/places', desc: 'A town or county.', sub: { label: 'Opportunity Finder', lab: '#/finder' } },
     { step: 1, placed: true, placePage: true, label: 'Housing needs', lab: '#/place/0828745', desc: 'Need by income level. Summary free; chapters for members.', sub: { label: 'Growth scenarios', lab: '#/places/scenario', placed: true } },
     { step: 2, placed: true, label: 'Rental market check', lab: '#/market', desc: 'Renters, rents and the share a project needs.', sub: { label: 'Market study', path: 'deal-market-analysis.html', members: true, placed: true } },
     { step: 3, placed: true, label: 'Deal Calculator', lab: '#/deal-calculator', desc: 'Sources, uses and the gap.' },
@@ -251,10 +254,13 @@
 
   // An entry or step that opens on the working place (placed). The working place is the step bar's (site/step-bar.js,
   // which loads after this file), read when a menu opens, so a place picked on any page carries. Without one it opens
-  // as listed: the town's housing needs on Fruita, the sample.
+  // as listed, except the town's housing needs, which opens the picker (Pick a place): a new visitor must never land
+  // on a sample town that then becomes their working place (walkthrough, 6 Dec 2026).
+  var PICK = '#/places';
   function working() { var S = global.LabStep; return S && S.working ? S.working() : null; }
   function stepHref(it, w) {
     var S = global.LabStep;
+    if (it.placePage && !w) return PORT ? PORT.href(PICK) : PICK;
     if (!it.placed || !w || !S || !S.placed) return href(it);
     if (it.path) return LIVE + S.withPlace(it.path, encodeURIComponent(w.geoid));
     var route = it.placePage ? '#/place/' + encodeURIComponent(w.geoid) : S.placed(it.lab, w);
@@ -303,6 +309,12 @@
       var it = FLAT[+a.getAttribute('data-item')];
       if (!it) return;
       if (it.placed) a.setAttribute('href', stepHref(it, w));
+      // With no working place the town's housing needs says it opens the picker.
+      if (it.placePage) {
+        var pick = a.querySelector('.mega-pick');
+        if (!w && !pick) { pick = document.createElement('span'); pick.className = 'mega-pick'; pick.textContent = 'Pick a place'; a.querySelector('.mega-label').appendChild(pick); }
+        else if (w && pick) pick.parentNode.removeChild(pick);
+      }
       var tag = a.querySelector('.mega-here');
       if (here && (it === here || target(it) === target(here) || (it.also || []).some(function (x) { return target(x) === target(here); }))) {
         a.classList.add('is-here');
@@ -319,9 +331,10 @@
   // One link in a menu or the path strip: its name, the Members tag on a member tool, and where it goes.
   function link(it, extra) {
     var out = !!it.out;
-    return '<a href="' + esc(href(it)) + '" data-item="' + FLAT.indexOf(it) + '"' + (isLive(it) || extra && extra.cls ? ' class="' + [extra && extra.cls, isLive(it) ? 'is-live' : ''].filter(Boolean).join(' ') + '"' : '') +
+    var w = it.placePage ? working() : null;
+    return '<a href="' + esc(it.placePage ? stepHref(it, w) : href(it)) + '" data-item="' + FLAT.indexOf(it) + '"' + (isLive(it) || extra && extra.cls ? ' class="' + [extra && extra.cls, isLive(it) ? 'is-live' : ''].filter(Boolean).join(' ') + '"' : '') +
       (out ? ' rel="noopener"' : '') + '><span class="mega-label">' + (extra && extra.num || '') + esc(it.label) + (it.members ? MEMBERS_TAG : '') +
-      (isLive(it) ? '<span class="live-tag" aria-label="opens the live site">live site ↗</span>' : '') + (out ? '<span class="out-tag" aria-label="opens another site"> ↗</span>' : '') + '</span>' +
+      (it.placePage && !w ? '<span class="mega-pick">Pick a place</span>' : '') + (isLive(it) ? '<span class="live-tag" aria-label="opens the live site">live site ↗</span>' : '') + (out ? '<span class="out-tag" aria-label="opens another site"> ↗</span>' : '') + '</span>' +
       (it.desc ? '<span class="mega-desc">' + esc(it.desc) + '</span>' : '') + '</a>';
   }
 
@@ -376,7 +389,9 @@
       (m.summary ? '<p class="mega-summary">' + esc(m.summary) + '</p>' : '') +
       // The member home link carries data-hub="members", so the member site marks it "Member ✓" with Sign out beside it.
       (m.id === 'members' ? '<a class="mega-hub" href="' + esc(memberHref(memberHome())) + '" data-hub="members">Member home →</a>' :
-        !PORT || PORT.href(m.hub) === m.hub ? '<a class="mega-hub" href="' + esc(m.hub) + '" data-hub="' + esc(m.views[0]) + '">All of ' + esc(m.title) + ' →</a>' : '') + '</div>' +
+        // Every menu ends its intro with "All of …" (UX review, 6 Dec 2026: only two did; on the public site the
+        // port hid the others, whose hubs are other pages).
+        (PORT ? PORT.href(m.hub) : m.hub) != null ? '<a class="mega-hub" href="' + esc(PORT ? PORT.href(m.hub) : m.hub) + '" data-hub="' + esc(m.views[0]) + '">All of ' + esc(m.title) + ' →</a>' : '') + '</div>' +
       cols.join('') + '</div></div>';
   }
 

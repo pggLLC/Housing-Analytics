@@ -9,8 +9,8 @@
  * This holds that together:
  *  1. the page on disk is what the script writes today from market-analysis.html (an edit to the old page
  *     that was not carried over fails here, and so does a hand edit of the new page);
- *  2. everything between <main> and </main> is the old page's, character for character, plus one added line
- *     (the trail back to Build a deal);
+ *  2. everything between <main> and </main> is the old page's, character for character, less the heading block
+ *     (kicker, title, start line), which moves into the new pages' page head above <main> with the trail;
  *  3. every id on the old page is on the new one, except the old step bar's, which the new pages' bar replaces;
  *  4. the same scripts load in the same order, less the three the new header replaces, plus the new header's
  *     three, the step bar's two, the place row's, and the calculator hand-off's two (section 10); the glossary,
@@ -49,10 +49,20 @@ ok(build(oldPage, hubPage, read("hub/palette.css")) === newPage,
 
 // 2. The body of the page is the old page's.
 const mainOf = html => { const m = /<main id="main-content">\n([\s\S]*?)\n  <\/main>/.exec(html); assert.ok(m, 'a page has no <main id="main-content">'); return m[1]; };
-const added = [/^ *<nav class="crumbs" aria-label="Breadcrumb">.*<\/nav>\n/m];
+// The old page's heading block (kicker, title, start line) moves out of <main> into the new pages' page head, as on
+// the Rental market check (paul, 6 Dec 2026: the top did not match the other steps); nothing else in <main> changes.
+const heroLines = /\n {6}<span class="kicker">[^<]*<\/span>\n {6}<h1>([\s\S]*?)<\/h1>\n {6}<p class="ma-start-line">([\s\S]*?)<\/p>(?=\n)/;
+const oldHero = heroLines.exec(mainOf(oldPage));
+ok(oldHero, 'market-analysis.html no longer opens .ma-hero with the kicker, the title and the start line');
 let newMain = mainOf(newPage);
-added.forEach(re => { ok(re.test(newMain), 'the new page lacks an added line: ' + re); newMain = newMain.replace(re, ''); });
-ok(newMain === mainOf(oldPage), 'between <main> and </main> the new page differs from market-analysis.html by more than the one added line (the trail)');
+ok(!/<h1\b/.test(newMain) && !/class="crumbs"/.test(newMain), 'the title and the trail must sit in the page head, not in <main>');
+ok(newMain === mainOf(oldPage).replace(heroLines, ''), 'between <main> and </main> the new page differs from market-analysis.html by more than the heading block that moved to the page head');
+{
+  const head = /\n {2}<header class="page-head page-tool ma-page-head" data-template="tool">\n([\s\S]*?)\n {2}<\/header>\n {2}<main id="main-content">\n/.exec(newPage);
+  ok(head, 'the page head is not just above <main>, with the new pages\' tool-page classes');
+  ok(head && /^ {4}<nav class="crumbs" aria-label="Breadcrumb">.*<\/nav>\n {4}<p class="page-kind">Tool<\/p>\n {4}<h1>/.test(head[1]), 'the page head must open with the trail, then "Tool", then the title, as on the Rental market check');
+  ok(head && head[1].includes('<h1>' + oldHero[1] + '</h1>') && head[1].includes('<p class="page-answer">' + oldHero[2] + ' <button type="button" class="ma-help-link" data-ma-help>How to use this page</button></p>'), 'the page head must carry the old page\'s title and start line word for word, and the help as a text button');
+}
 
 // 3. Every id.
 const ids = html => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
@@ -204,9 +214,10 @@ ok(!/<meta name="robots"[^>]*noindex/.test(newPage), 'the page every link now op
   const slimZ = /\.ma-step-bar \.sp-sticky:not\(#_\)\s*\{\s*z-index:\s*(\d+)\s*!important/.exec(bridge);
   ok(slimZ && headerZ && Number(headerZ[1]) > Number(slimZ[1]) && rowZ && Number(slimZ[1]) > Number(rowZ[1]), 'the step bar\'s slim line must sit above the section row and below an open header menu');
 }
-// The header, footer and trail keep the palette's small-print colour, light and dark.
+// The header, footer, trail, step bar and page head keep the palette's small-print colour, light and dark (the step
+// bar's steps still to do are drawn in it: in the tool's darker value every segment looked done).
 const mutedLight = /--muted:\s*([^;]+);/.exec(read('hub/palette.css'))[1].trim();
-ok(newPage.includes(':is(.skip-link, .site-header, .site-footer, .crumbs) { --muted: ' + mutedLight + '; }'), 'the header and footer do not carry the palette\'s small-print colour');
+ok(newPage.includes(':is(.skip-link, .site-header, .site-footer, .crumbs, .ma-step-bar, .ma-page-head) { --muted: ' + mutedLight + '; }'), 'the header, footer, step bar and page head do not carry the palette\'s small-print colour');
 // The tool's own sheets stay: its scripts draw with their classes.
 [...oldPage.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].forEach(m => ok(newPage.includes('href="' + m[1] + '"'), 'the new page dropped the sheet ' + m[1]));
 // The old page itself is not touched by any of this.
@@ -214,7 +225,7 @@ ok(!/hub\/|class="crumbs"|deal-market-analysis/.test(oldPage), 'market-analysis.
 
 // 7. The place and saved-projects row. The old header's pill (js/navigation.js) names the place and, on a click,
 //    lists up to three saved projects and "New Project". The new header has no pill; the row does both jobs.
-ok(/\n {2}<div id="maPlaceRow" class="ma-place-row" role="region" aria-label="[^"<>]+" hidden><\/div>\n {2}<main id="main-content">\n/.test(newPage), 'the place row is not just above <main>, a named region, empty and hidden until its script fills it');
+ok(/\n {2}<div id="maPlaceRow" class="ma-place-row" role="region" aria-label="[^"<>]+" hidden><\/div>\n {2}<header class="page-head /.test(newPage), 'the place row is not just above the page head, a named region, empty and hidden until its script fills it');
 ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7, 'the place row\'s script must load after the tool\'s own scripts and before the new header\'s');
 {
   const nav = read('js/navigation.js');
@@ -329,6 +340,21 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
   ok(navName && h1 && h1.trim() === navName, 'the title (' + h1 + ') does not use the menu\'s name for this page (' + navName + ')');
   ok(navName && (/<title>([^<]+)<\/title>/.exec(newPage) || [])[1].startsWith(navName) && newPage.includes('<span aria-current="page">' + navName + '</span>'), 'the tab title or the trail does not use the menu\'s name for this page');
   ok(newPage.indexOf('<h1>') < newPage.indexOf('id="maJurisdictionBanner"'), 'the title should sit above the banner, as the calculator\'s title sits above its tool');
+}
+
+// 7c. No lone "Saved projects" (paul, 6 Dec 2026: it floated alone on the right, over an empty gap under the step bar).
+//     Where the step bar's line has room the fold sits at its right end and the row takes no height; else the row is a
+//     slim line from the left, like the bar's own lines.
+{
+  const css = read('css/pages/market-analysis-hub.css');
+  const rowJs = read('js/components/ma-place-row.js').replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, '');
+  const base = /body\.tool-page \.ma-place-row \{ display: flex;[^}]*\}/.exec(css);
+  ok(base && !/flex-end|space-between|margin-left:\s*auto/.test(base[0]), 'the saved-projects row must start from the left, not push its fold to the far right on its own');
+  ok(/\.ma-place-row\.is-seated:not\(#_\) \{[^}]*height: 0;/.test(css), 'a seated saved-projects row must take no height');
+  ok(/\.ma-place-row\.is-seated \.ma-place-row__projects:not\(#_\) \{[^}]*position: absolute;/.test(css) && /fold\.style\.top = /.test(rowJs), 'a seated fold must sit on the step bar line, where the row script puts it');
+  ok(/\.ma-place-row:not\(\.is-seated\) \.ma-place-row__menu \{ left: 0; right: auto; \}/.test(css) && /\.ma-place-row\.is-seated \.ma-place-row__menu:not\(#_\) \{ left: auto; right: 0; width: 17rem;/.test(css), 'a row that is not seated must open its list from the left, inside the screen');
+  ok(/function seat\(\)/.test(rowJs) && rowJs.includes("'.sp-where .sp-place'") && rowJs.includes("'is-seated'"), 'the row script must seat the fold on the step bar\'s "Working on" line');
+  ok(/MutationObserver\(seatSoon\)/.test(rowJs) && /addEventListener\('resize', seatSoon\)/.test(rowJs), 'the fold must move with the step bar when it redraws or the window changes width');
 }
 
 // 8. The bridging sheet only lays out what the tool draws. A rule naming an id the tool no longer draws, or written

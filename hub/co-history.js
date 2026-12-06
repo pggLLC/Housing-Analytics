@@ -63,6 +63,18 @@
     }).join('');
   }
 
+  // After 2000 the Census history tables stop; each line's last point is the ACS 5-year estimate of the same measure.
+  // Dollar lines say how that point was moved to 2000 dollars, with the index linked.
+  function acsDollars(s) {
+    var p = last(s);
+    if (!p || !p.cpi_source) return '';
+    return '<p class="note">The ' + p.year + ' point is the Census survey (' + esc(p.vintage) + '), moved to 2000 dollars by COHO with the consumer price index (' + link('CPI-U, BLS via FRED', p.cpi_source) + '). The Census table before it used a research version of that index, so read the last step as close, not exact.</p>';
+  }
+  function pastNote(ss) {
+    var acs = ss.map(last).filter(function (p) { return p && p.vintage && p.year > 2000; })[0];
+    return acs ? '<p class="note">The census tables end in 2000; the ' + acs.year + ' point is the Census survey (' + esc(acs.vintage) + '), the same measure.</p>' : '';
+  }
+
   function chart(o) {
     return Viz.timeLines({ title: o.title, answer: o.answer, zero: o.zero, fmt: o.fmt, unit: o.unit, whenOf: function (y) { return String(y); },
       series: o.lines.map(function (l) { return { label: l.label, color: l.color, dash: l.dash, points: pts(l.s) }; }),
@@ -74,12 +86,12 @@
     var own = series(chapter(d, 'tenure'), 'ownership_census'), val = series(chapter(d, 'owner_market'), 'value_real'),
       rent = series(chapter(d, 'renter_market'), 'rent_real'), crowd = series(chapter(d, 'quality'), 'crowded'),
       p2i = series(chapter(d, 'affordability'), 'price_to_income'), r2i = series(chapter(d, 'affordability'), 'rent_to_income'),
-      pop = series(chapter(d, 'population'), 'population');
+      pop = series(chapter(d, 'population'), 'population'), ownA = series(chapter(d, 'tenure'), 'ownership_acs');
     var li = [
       'Colorado grew from ' + num(first(pop).value * 1000) + ' people in ' + first(pop).year + ' to ' + num(last(pop).value * 1000) + ' in ' + last(pop).year + '.',
-      '<strong>Owners:</strong> ' + pct(first(own).value) + ' of households owned their home in ' + first(own).year + ', rising to ' + pct(at(own, 2000)) + ' by 2000.',
-      '<strong>Owners:</strong> after inflation, the median home value rose about ' + (Math.round(at(val, 2000) / first(val).value * 10) / 10) + ' times from 1940 to 2000. <strong>Renters:</strong> the median rent rose about ' + (Math.round(at(rent, 2000) / first(rent).value * 10) / 10) + ' times.',
-      'By 1980 crowding had fallen from ' + pct(first(crowd).value) + ' of homes to ' + pct(at(crowd, 1980)) + '. Since then the problem has been cost.',
+      '<strong>Owners:</strong> ' + pct(first(own).value) + ' of households owned their home in ' + first(own).year + ', ' + pct(at(own, 2000)) + ' in 2000' + (ownA ? ' and ' + pct(last(ownA).value) + ' in ' + last(ownA).year : '') + '.',
+      '<strong>Owners:</strong> after inflation, the median home value rose about ' + (Math.round(last(val).value / first(val).value * 10) / 10) + ' times from ' + first(val).year + ' to ' + last(val).year + '. <strong>Renters:</strong> the median rent rose about ' + (Math.round(last(rent).value / first(rent).value * 10) / 10) + ' times.',
+      'By 1980 crowding had fallen from ' + pct(first(crowd).value) + ' of homes to ' + pct(at(crowd, 1980)) + ' (' + pct(last(crowd).value) + ' in ' + last(crowd).year + '). Since then the problem has been cost.',
       '<strong>Owners:</strong> the median home was worth ' + yrs(first(p2i).value) + ' years of median household income in ' + first(p2i).year + ' and ' + yrs(last(p2i).value) + ' in ' + last(p2i).year + '. <strong>Renters:</strong> a year of median rent took ' + pct(first(r2i).value) + ' of median income in ' + first(r2i).year + ' and ' + pct(last(r2i).value) + ' in ' + last(r2i).year + '.'
     ];
     return '<ol class="th-story">' + li.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>';
@@ -98,6 +110,7 @@
       lines: [{ label: 'Households (all)', color: C.households, s: hh }] }) +
       chart({ title: 'Homes with one person living alone', answer: pct(first(la).value) + ' in ' + first(la).year + ', ' + pct(last(la).value) + ' in ' + last(la).year + '. Smaller households need more homes for the same number of people.',
         lines: [{ label: 'Living alone (all households)', color: C.purple, s: la }], fmt: pct }) +
+      pastNote([la]) +
       stateStudy(ch);
   }
 
@@ -126,6 +139,7 @@
       lines: [{ label: 'Homes (renter, owner and vacant)', color: C.homes, s: h }] }) +
       chart({ title: 'What kind of homes', answer: 'Homes in buildings of five or more units went from ' + pct(first(apt).value) + ' in ' + first(apt).year + ' to ' + pct(last(apt).value) + ' in ' + last(apt).year + '. Vacation homes stayed near ' + pct(last(sea).value) + ' statewide.',
         lines: [{ label: 'In buildings of 5+ units', color: C.blue, s: apt }, { label: 'Held for seasonal use', color: C.households, s: sea }, { label: 'Mobile homes (from 1980)', color: C.purple, dash: true, s: mob }], fmt: pct }) +
+      pastNote([apt, sea, mob]) +
       chart({ title: 'Homes permitted each year, ' + first(pm).year + ' to ' + last(pm).year, answer: 'The most in one year was ' + num(peak.value) + ' in ' + peak.year + '; ' + num(last(pm).value) + ' in ' + last(pm).year + '.',
         lines: [{ label: 'Homes permitted (all types)', color: C.pine, s: pm }] }) +
       '<p class="note">Vacation homes are a small share statewide but much larger in the mountains: see <a href="#th-regions">Across Colorado</a> below.</p>' +
@@ -138,7 +152,7 @@
       lines: [{ label: 'Owner homes, 2000 dollars', color: C.pine, s: v }], fmt: money }) +
       chart({ title: 'Owners: home price index (first quarter of 1980 = 100)', answer: 'About ' + num(at(ix, 1980)) + ' on average in 1980 and ' + num(last(ix).value) + ' in ' + last(ix).year + ', before inflation.',
         lines: [{ label: 'Owner homes, price index', color: C.blue, s: ix }] }) +
-      stateStudy(ch);
+      acsDollars(v) + stateStudy(ch);
   }
 
   function renterSec(ch) {
@@ -147,14 +161,14 @@
       lines: [{ label: 'Renter homes, 2000 dollars', color: C.households, s: r }], fmt: money }) +
       chart({ title: 'Renters: share of rental homes empty and for rent', answer: pct(first(vac).value) + ' in ' + first(vac).year + ' and ' + pct(last(vac).value) + ' in ' + last(vac).year + '. Lower means fewer choices for renters.',
         lines: [{ label: 'Rental vacancy rate', color: C.blue, s: vac }], fmt: pct }) +
-      stateStudy(ch);
+      acsDollars(r) + stateStudy(ch);
   }
 
   function qualitySec(ch) {
     var cr = series(ch, 'crowded'), pl = series(ch, 'no_plumbing');
-    return chart({ title: 'Crowded homes and homes without full plumbing', answer: 'Homes lacking complete plumbing fell from ' + pct(first(pl).value) + ' in ' + first(pl).year + ' to ' + pct(last(pl).value) + ' in ' + last(pl).year + '. Crowding fell to ' + pct(at(cr, 1980)) + ' in 1980, then rose to ' + pct(last(cr).value) + ' by ' + last(cr).year + '.',
+    return chart({ title: 'Crowded homes and homes without full plumbing', answer: 'Homes lacking complete plumbing fell from ' + pct(first(pl).value) + ' in ' + first(pl).year + ' to ' + pct(last(pl).value) + ' in ' + last(pl).year + '. Crowding fell to ' + pct(at(cr, 1980)) + ' in 1980, rose to ' + pct(at(cr, 2000)) + ' in 2000 and was ' + pct(last(cr).value) + ' in ' + last(cr).year + '.',
       lines: [{ label: 'Lacking complete plumbing', color: C.purple, s: pl }, { label: 'More than one person per room', color: C.households, s: cr }], fmt: pct }) +
-      '<p class="note">These count all occupied homes, renter and owner. The state study does not have this chapter; it shows what Colorado fixed before cost became the problem.</p>';
+      pastNote([cr, pl]) + '<p class="note">Crowding counts occupied homes and plumbing counts all homes, renter and owner. The state study does not have this chapter; it shows what Colorado fixed before cost became the problem.</p>';
   }
 
   function affordSec(ch) {

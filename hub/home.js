@@ -545,10 +545,14 @@
   ];
   // A dated public source after a card's figures: [link text with its date, url].
   function srcLink(src) { return src ? ' (<a href="' + esc(src[1]) + '" rel="noopener">' + esc(src[0]) + '</a>)' : ''; }
+  function workingPlace() { var S = global.LabStep; return S && S.working ? S.working() : null; }
   function steps() {
     return '<section class="home-steps" aria-labelledby="h-steps"><h2 id="h-steps">From public data to a housing decision</h2>' +
       '<p>Tax credit rental, deed-restricted or shared-equity ownership, or keeping homes that are already affordable: the questions come in the same order. Where, who needs what, does the market support it, does the deal pencil, and what do you recommend. Pick a place once and the tools open on it. Visiting a step does not mark it done.</p>' +
       '<ol class="hs-list">' + STEPS.map(function (s, i) {
+        // Housing needs opens the working place, or the picker when none is set: a new visitor never lands on a
+        // sample town (walkthrough, 6 Dec 2026).
+        if (/^#\/place\/\d/.test(s[2])) { var w = workingPlace(); s = s.slice(); s[2] = w ? '#/place/' + encodeURIComponent(w.geoid) : '#/places'; s[3] = w ? 'Open ' + w.label + '’s assessment' : 'Pick a place first'; }
         return '<li><span class="hs-n" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><div><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p><p class="hs-go"><a href="' + esc(s[2]) + '">' + esc(s[3]) + ' →</a>' + (s[5] ? ' · <a class="hs-also" href="' + esc(s[5][1]) + '">' + esc(s[5][0]) + '</a>' : '') + '</p>' +
           // The source goes after the step's own link, which stays the card's first link (the step it opens).
           (s[4] ? '<p class="hs-src"><small>Source: <a href="' + esc(s[4][1]) + '" rel="noopener">' + esc(s[4][0]) + '</a></small></p>' : '') + '</div></li>';
@@ -677,7 +681,7 @@
     ].filter(Boolean);
     // .hh-facts li .hh-n stays the page's ready marker (Housing-Analytics scripts/audit/ux-budget.json), and the
     // explicit region role is how Housing-Analytics' accessibility gate finds Home's figure strip (tests/test_stage3_accessibility.py).
-    return '<section class="hh-facts hh-five" role="region" aria-labelledby="h-five"><h2 id="h-five">Five things to know about Colorado</h2><ol tabindex="0" aria-label="Five things to know about Colorado, a row you can scroll sideways">' + items.map(function (x) {
+    return '<section class="hh-facts hh-five" role="region" aria-labelledby="h-five"><h2 id="h-five">Five things to know about Colorado</h2><ol aria-label="Five things to know about Colorado">' + items.map(function (x) {
       // Each thing is a tile led by its figure, large (paul, 23 Nov: the sentence list read "a little more clunky").
       // The large figure is for the eye; the sentence carries it for screen readers.
       var big = (/<strong class="hh-n">([^<]+)<\/strong>/.exec(x[1]) || [])[1] || '';
@@ -685,7 +689,7 @@
         (big ? '<span class="hh-fig" aria-hidden="true">' + big + '</span>' : ' ') + x[1] +
         // Why it matters folds under its figure (paul, 4 Dec 2026, visual redesign: fold, not delete).
         ' <details class="hf-whyd"><summary>Why it matters</summary><span class="hf-why">' + esc(x[2]) + '</span></details> <a class="hh-s" href="' + esc(x[4]) + '">' + esc(x[3]) + '</a></li>';
-    }).join('') + '</ol><p class="swipe-hint" aria-hidden="true">Swipe for all five →</p></section>';
+    }).join('') + '</ol></section>';
   }
 
   // Why affordable housing matters, in plain words (paul, 15 Nov: the site's message on Home).
@@ -696,9 +700,9 @@
       // The third card says why homes matter; "many hands" moved to lead into the roles (paul, 27 Nov).
       ['Homes keep a town’s future in town', 'Young families starting out, workers taking a new job and older residents who want to stay all need a home they can afford. When there isn’t one, they leave, and so do the schools, shops and volunteers they kept going.']
     ];
-    return '<section class="home-why" aria-labelledby="h-why"><h2 id="h-why">Why affordable housing matters</h2><ul class="hw-list" tabindex="0" aria-label="Why affordable housing matters, a row you can scroll sideways">' + W.map(function (w) {
+    return '<section class="home-why" aria-labelledby="h-why"><h2 id="h-why">Why affordable housing matters</h2><ul class="hw-list" aria-label="Why affordable housing matters">' + W.map(function (w) {
       return '<li><strong>' + esc(w[0]) + '</strong> ' + esc(w[1]) + '</li>';
-    }).join('') + '</ul><p class="swipe-hint" aria-hidden="true">Swipe for all three →</p></section>';
+    }).join('') + '</ul></section>';
   }
 
   // Owners beside renters (paul, 15 Nov). Colorado only, like the rent card above it. The bar box that repeated the
@@ -778,7 +782,8 @@
             var parts = []; g.items.forEach(function (it) { parts.push(it); (it.also || []).forEach(function (x) { parts.push(x); }); });
             var links = part[1].map(function (h) { return parts.filter(function (it) { return (it.lab || it.path || it.out) === h; })[0]; }).filter(Boolean).map(function (it) {
               var text = it.lab === '#/places/ranking' && placeCount() ? 'Rank ' + allPlaces() : it.label;
-              return '<a href="' + esc(it.lab || N.href(it)) + '" title="' + esc(it.desc || '') + '">' + esc(text) + (it.members ? ' <span class="access-tag">Members</span>' : '') + '</a>';
+              var to = it.placePage ? (workingPlace() ? '#/place/' + encodeURIComponent(workingPlace().geoid) : '#/places') : it.lab || N.href(it);
+              return '<a href="' + esc(to) + '" title="' + esc(it.desc || '') + '">' + esc(text) + (it.members ? ' <span class="access-tag">Members</span>' : '') + '</a>';
             });
             // The parts describe what is on each page ("4% or 9% deals" names a kind of deal, not a figure to source).
             return '<div class="hall-part"><h4>' + esc(g.title) + '</h4>' + (part[0] ? '<p data-no-source="definition">' + esc(part[0]) + '</p>' : '') +
@@ -822,7 +827,7 @@
       // The chart shows open again (paul, 23 Nov: "the graphic nature and ux are important too").
       '<section class="home-rent" aria-labelledby="h-rent"><h2 id="h-rent">Rent and home prices against income</h2>' +
       '<p class="ha-lede">Statewide, for renters and for owners. For your own town, use the search at the top.</p>' +
-      '<div class="hr-row" tabindex="0" aria-label="Renters and owners, a row you can scroll sideways">' + (global.LabRentIncome ? global.LabRentIncome.card('08') : '') + ownCard(f) + '</div><p class="swipe-hint" aria-hidden="true">Swipe for owners →</p></section>' +
+      '<div class="hr-row" aria-label="Renters and owners">' + (global.LabRentIncome ? global.LabRentIncome.card('08') : '') + ownCard(f) + '</div></section>' +
       '<details class="home-about home-all-fold" data-fold="all"><summary>The four areas of the site, and what is in each</summary><div class="hf-body">' + areas() + '</div></details>' +
       comingUp() +
       '<p class="callout home-member"><strong>For developers and housing teams.</strong> The rental market check and the buyer market check are free here. Members get the full versions, site dossiers and deal workbooks. <a href="#/members">Member tools</a></p>' +
@@ -1026,7 +1031,7 @@
     // Every menu entry and every page it folds in, so a page that left the menu is still found by its name.
     var N = global.LabNav, titles = {};
     ((N && N.MENUS) || []).forEach(function (m) { titles[m.id] = m.title; });
-    ((N && N.pages && N.pages()) || []).forEach(function (p) { var it = p.item; if (it.lab) add({ t: it.label, u: it.lab, d: it.desc || '', k: titles[p.menu] + ' ' + p.group }); });
+    ((N && N.pages && N.pages()) || []).forEach(function (p) { var it = p.item; if (it.lab) add({ t: it.label, u: it.placePage ? '#/places' : it.lab, d: it.desc || '', k: titles[p.menu] + ' ' + p.group }); });
     countyRecords().forEach(add);
     Shell.catalog().entries.filter(function (e) { return e.role === 'generated-place' && e.geoid; }).forEach(function (e) {
       add({ t: e.label, u: '#/place/' + e.geoid, d: '', kind: 'Place profile' });

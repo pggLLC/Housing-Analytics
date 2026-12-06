@@ -494,7 +494,10 @@
       var g = '';
       for (var v = lo; v <= hi + step / 1e6; v += step) g += L(yw, Y(v), W - 10, Y(v), LINE) + T(yw - 6, Y(v) + 4, fmt(v), { fill: MUT, a: 'end' });
       var every = phone ? Math.max(1, Math.ceil((y1 - y0) / 3)) : Math.max(1, Math.ceil((y1 - y0) / 7));
-      for (var y = y0; y <= y1; y += every) {
+      // Over decades of yearly points, label round years (1940, 1970, 2000), not 1968 and 1996.
+      var isDate = ss[0].points[0][0] instanceof Date, ys0 = y0;
+      if (!isDate && y1 - y0 >= 20) { every = Math.ceil(every / 10) * 10; ys0 = Math.ceil(y0 / 10) * 10; }
+      for (var y = ys0; y <= y1; y += every) {
         var at = ss[0].points[0][0] instanceof Date ? new Date(y, 0, 1).getTime() : y;
         if (at >= x0 && at <= x1) g += L(X(at), bot, X(at), bot + 4, MUT) + T(X(at), bot + 18, String(y), { fill: MUT, a: 'middle' });
       }

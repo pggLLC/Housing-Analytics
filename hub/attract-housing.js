@@ -201,10 +201,12 @@
       var i = NO_LEAD.indexOf(a.id), j = NO_LEAD.indexOf(b.id);
       return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || all.indexOf(a) - all.indexOf(b);
     });
-    var five = list.slice(0, 5);
-    return '<ol class="ah-top">' + five.map(function (x, i) {
-      return '<li><span class="ah-top-n">' + (i + 1) + '</span><a href="' + esc(link({ lane: lane, use: use, at: 'ah-' + x.id })) + '" data-jump="ah-' + esc(x.id) + '"><strong>' + esc(x.title) + '</strong></a><span class="ah-top-why">' + esc(x.kind === 'rule' ? x.why.split('. ')[0].replace(/\.$/, '') + '.' : x.what) + '</span></li>';
-    }).join('') + '</ol>';
+    var five = list.slice(0, 5), T = global.LabTpl;
+    // Drawn as one line of stations (picture kit, paul 4 Dec): each station names the move and links to its card.
+    return T.flow({ id: 'ah-top-flow', title: 'Do these in this order', source: 'Source: the order follows ' + cite(['qap', 'Section 5, p. 41']) + ' and ' + cite('dola') + '; each move\u2019s card below cites its own rule.', steps: five.map(function (x) {
+      var t = TIERS[x.tier - 1];
+      return { title: x.title, href: link({ lane: lane, use: use, at: 'ah-' + x.id }), jump: 'ah-' + x.id, html: '<span class="ah-flow-tier ah-flow-tier-' + t.n + '">Tier ' + t.n + ': ' + esc(t.name.toLowerCase()) + '</span>' };
+    }) }).replace('class="kit-flow-steps"', 'class="kit-flow-steps ah-top"');
   }
 
   function lanesText(l) { return l.rental && l.sale ? 'Rental and for-sale' : l.rental ? 'Rental' : 'For-sale'; }
@@ -213,14 +215,14 @@
     var tags = '<p class="ah-tags"><span class="scope-tag">Tier ' + x.tier + '</span><span class="scope-tag">' + esc(lanesText(x.lanes)) + '</span></p>';
     if (x.kind === 'rule') {
       return '<article class="ah-card ah-tier-' + x.tier + (off ? ' ah-off' : '') + '" id="ah-' + esc(x.id) + '" tabindex="-1"><h3>' + esc(x.title) + '</h3>' + tags +
-        '<p>' + esc(x.what) + '</p><p><strong>Why it ranks here.</strong> ' + esc(x.why) + '</p><p class="ah-speed"><strong>How fast.</strong> ' + esc(x.speed) + '</p>' + src(x.src) + '</article>';
+        '<p>' + esc(x.what) + '</p><details class="kit-fold ah-more"><summary>Why it ranks here and how fast</summary><p><strong>Why it ranks here.</strong> ' + esc(x.why) + '</p><p class="ah-speed"><strong>How fast.</strong> ' + esc(x.speed) + '</p></details>' + src(x.src) + '</article>';
     }
     var basis = x.basis.map(function (b) { var u = (b.source || {}).url; return /^https:/.test(u || '') ? '<a href="' + esc(u) + '">' + esc(b.citation) + '</a>' : esc(b.citation); });
     return '<article class="ah-card ah-tier-' + x.tier + (off ? ' ah-off' : '') + '" id="ah-' + esc(x.id) + '" tabindex="-1"><h3>' + esc(x.title) + '</h3>' + tags +
       '<p>' + esc(x.what) + '</p>' + (x.note ? '<p>' + esc(x.note) + '</p>' + src(x.src) : '') +
-      '<p class="ah-speed"><strong>Colorado law.</strong> ' + esc(LAW[x.law] || x.law) + '.</p>' +
       '<p class="ah-record"><strong>' + (x.law === 'required_for_subject_jurisdictions' ? 'Required where state law applies' : x.places + ' Colorado ' + (x.places === 1 ? 'place has' : 'places have') + ' it on record') + '.</strong> <a href="#/places/incentives">See who →</a></p>' +
-      (basis.length ? '<p class="metric-source">Colorado legal basis: ' + basis.join('; ') + '.</p>' : '') + '</article>';
+      '<details class="kit-fold ah-more"><summary>What Colorado law allows</summary><p class="ah-speed"><strong>Colorado law.</strong> ' + esc(LAW[x.law] || x.law) + '.</p>' +
+      (basis.length ? '<p class="metric-source">Colorado legal basis: ' + basis.join('; ') + '.</p>' : '') + '</details></article>';
   }
 
   // ---- Check a town: the three gates DOLA lists for every county and municipality ----------------

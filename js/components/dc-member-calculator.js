@@ -7,7 +7,7 @@
  */
 (function () {
   'use strict';
-  if (!/\.workers\.dev$/.test(String(location.hostname || ''))) return;
+  if (!/\.workers\.dev$|^members\.cohoanalytics\.com$/.test(String(location.hostname || ''))) return;
   try { if (window.top !== window) return; } catch (e) { return; } // the workbook's hidden calculator frame
   if (document.querySelector('script[data-member-calculator]')) return;
   ['js/whitepaper/submittal-review.js', 'js/whitepaper/member-calculator.js'].forEach(function (src) {

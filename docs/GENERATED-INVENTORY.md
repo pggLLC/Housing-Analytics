@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T06:29:24.402Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T08:17:04.591Z. Do not edit by hand.
 
 ---
 
@@ -39,7 +39,7 @@
 | `data-status.html` | Data Status | COHO Analytics | 25.1 KB |
 | `deal-calculator.html` | Deal Calculator | COHO Analytics | 102.0 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 14.8 KB |
-| `deal-market-analysis.html` | Full market study · COHO Analytics | 162.8 KB |
+| `deal-market-analysis.html` | Full market study · COHO Analytics | 163.5 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.0 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
 | `economic-dashboard.html` | Economic Dashboard | COHO Analytics | 95.7 KB |
@@ -69,9 +69,9 @@
 | `lihtc-guide-for-stakeholders.html` | LIHTC Basics | COHO Analytics | 78.7 KB |
 | `lihtc-opportunity-finder.html` | LIHTC Opportunity Finder | COHO Analytics | 141.1 KB |
 | `local-incentives.html` | Local Housing Incentives | COHO Analytics | 9.6 KB |
-| `market-analysis.html` | Market Analysis | COHO Analytics | 160.0 KB |
+| `market-analysis.html` | Market Analysis | COHO Analytics | 160.4 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
-| `member-sign-in.html` | Member sign in | COHO Analytics | 9.6 KB |
+| `member-sign-in.html` | Member sign in | COHO Analytics | 9.8 KB |
 | `methods.html` | Computational Methods | COHO Analytics | 115.4 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 12.5 KB |
@@ -98,11 +98,11 @@
 
 ## Data Files (`data/**/*.json`)
 
-1977 JSON files found.
+1978 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 999.3 KB | ✅ | — |
+| `data/_manifest.json` | 999.8 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -335,6 +335,7 @@
 | `data/fixtures/example-for-sale.scenario.json` | 6.5 KB | ✅ | — |
 | `data/fred-data.json` | 1.26 MB | ✅ | — |
 | `data/glossary.json` | 84.1 KB | ✅ | — |
+| `data/history/colorado-before-1940.json` | 15.7 KB | ✅ | — |
 | `data/history/colorado-decades.json` | 89.2 KB | ✅ | — |
 | `data/history/hud-subsidized-co.json` | 336.1 KB | ✅ | — |
 | `data/history/nhgis-co-regions.json` | 12.6 KB | ✅ | — |
@@ -1825,7 +1826,7 @@
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 437.2 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 10.9 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
-| `data/manifest.json` | 251.3 KB | ✅ | — |
+| `data/manifest.json` | 251.4 KB | ✅ | — |
 | `data/market/aamd-denver-vacancy.json` | 2.2 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_older_rentals_co.json` | 836.4 KB | ✅ | — |
@@ -2084,7 +2085,7 @@
 
 ## Test Files
 
-868 test files found.
+869 test files found.
 
 | File | Size |
 |------|------|
@@ -2168,6 +2169,7 @@
 | `test/co-lihtc-map.test.js` | 8.8 KB |
 | `test/coho-brand-wait.test.mjs` | 2.5 KB |
 | `test/coho-reminders.test.mjs` | 15.7 KB |
+| `test/colorado-before-1940.test.mjs` | 3.3 KB |
 | `test/colorado-decades.test.mjs` | 5.2 KB |
 | `test/colorado-elections.test.mjs` | 40.2 KB |
 | `test/colorado-equity-pricing-factors.test.js` | 7.5 KB |
@@ -2303,7 +2305,7 @@
 | `test/election-figures.test.mjs` | 3.1 KB |
 | `test/energy-retrofit-funding.test.js` | 5.7 KB |
 | `test/entitled-land-findings.test.mjs` | 2.0 KB |
-| `test/entry-path-starts-at-jurisdiction.test.mjs` | 18.9 KB |
+| `test/entry-path-starts-at-jurisdiction.test.mjs` | 19.3 KB |
 | `test/epa-sld-local-lookup.test.js` | 13.2 KB |
 | `test/epa-walkability-d4a-distance.test.js` | 14.4 KB |
 | `test/epa-walkability-site-lookup.test.js` | 11.1 KB |
@@ -2375,7 +2377,7 @@
 | `test/growth-balance-brief.test.mjs` | 6.6 KB |
 | `test/growth-figure-agrees.test.js` | 15.7 KB |
 | `test/guided-path-a11y.test.js` | 3.4 KB |
-| `test/guided-path-enters-the-chapters.test.mjs` | 10.6 KB |
+| `test/guided-path-enters-the-chapters.test.mjs` | 10.9 KB |
 | `test/guided-path-forward-and-doc.test.mjs` | 5.1 KB |
 | `test/guided-path-product-routes.test.js` | 17.7 KB |
 | `test/guides-open-in-hub.test.mjs` | 22.1 KB |
@@ -2475,7 +2477,7 @@
 | `test/home-value-integrity.test.mjs` | 19.1 KB |
 | `test/homeownership-programs.test.js` | 8.7 KB |
 | `test/homepage-claims.test.js` | 24.4 KB |
-| `test/homepage-job-routing.test.js` | 14.8 KB |
+| `test/homepage-job-routing.test.js` | 15.0 KB |
 | `test/homepage-snapshot.test.js` | 16.8 KB |
 | `test/homes-short-agreement.test.js` | 4.4 KB |
 | `test/housekeeping-neutral-defaults.test.js` | 6.2 KB |
@@ -2541,7 +2543,7 @@
 | `test/lof-lazy-oz.test.js` | 1.4 KB |
 | `test/map-container-resize.test.js` | 3.1 KB |
 | `test/map-pane-order.test.js` | 3.6 KB |
-| `test/market-analysis-hub-page.test.mjs` | 70.0 KB |
+| `test/market-analysis-hub-page.test.mjs` | 73.2 KB |
 | `test/market-construction.test.js` | 6.5 KB |
 | `test/market-direction-tab.test.mjs` | 25.6 KB |
 | `test/market-geography-binding.test.mjs` | 17.9 KB |
@@ -2553,7 +2555,7 @@
 | `test/mcm-palette.test.js` | 1.2 KB |
 | `test/member-chrome-popups.test.mjs` | 4.9 KB |
 | `test/member-short-pages.test.mjs` | 9.8 KB |
-| `test/member-sign-in.test.mjs` | 7.7 KB |
+| `test/member-sign-in.test.mjs` | 8.6 KB |
 | `test/messaging-need-not-erased.test.js` | 10.4 KB |
 | `test/methodology-registry.test.js` | 2.7 KB |
 | `test/methods-spec-sources.test.mjs` | 6.3 KB |
@@ -2634,7 +2636,7 @@
 | `test/pma-barrier-aware.test.js` | 8.0 KB |
 | `test/pma-barrier-data.test.js` | 6.5 KB |
 | `test/pma-boundary-clear-race.test.js` | 3.1 KB |
-| `test/pma-capture-denominator.test.js` | 15.4 KB |
+| `test/pma-capture-denominator.test.js` | 16.3 KB |
 | `test/pma-capture-naming.test.js` | 12.1 KB |
 | `test/pma-chfa-qualified-renters.test.js` | 22.1 KB |
 | `test/pma-commute-context.test.js` | 8.0 KB |

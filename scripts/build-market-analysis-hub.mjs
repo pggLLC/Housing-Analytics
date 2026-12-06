@@ -38,7 +38,7 @@ const SOURCE = 'market-analysis.html';
 const TARGET = 'deal-market-analysis.html';
 
 // The new pages' sheets a page outside the hubs needs for the header, menu, footer and base type (as the place profiles load them).
-const HUB_SHEETS = ['shell.css', 'visual-pass.css', 'templates.css', 'look.css'];
+const HUB_SHEETS = ['shell.css', 'visual-pass.css', 'templates.css', 'look.css', 'type-scale.css'];
 const DROPPED_SCRIPTS = ['js/navigation.js', 'js/dark-mode-toggle.js', 'js/mobile-menu.js'];
 
 // js/navigation.js did three things for this page besides drawing the header: it added js/glossary.js to the end
@@ -68,8 +68,8 @@ function chromeMuted(palette) {
   const light = /--muted:\s*([^;]+);/.exec(palette.slice(0, cut));
   const dark = [...palette.slice(cut).matchAll(/--muted:\s*([^;]+);/g)].map(m => m[1].trim());
   if (cut < 0 || !light || dark.length !== 2 || dark[0] !== dark[1]) throw new Error('build-market-analysis-hub: hub/palette.css no longer sets --muted once for light and twice, alike, for dark');
-  const where = ':is(.skip-link, .site-header, .site-footer, .crumbs)';
-  return '  <style>/* The header, footer and trail keep the new pages\' small-print colour (hub/palette.css, read at build). */\n' +
+  const where = ':is(.skip-link, .site-header, .site-footer, .crumbs, .ma-step-bar, .ma-page-head)';
+  return '  <style>/* The header, footer, trail, step bar and page head keep the new pages\' small-print colour (hub/palette.css, read at build). */\n' +
     '  ' + where + ' { --muted: ' + light[1].trim() + '; }\n' +
     '  @media screen and (prefers-color-scheme: dark) { :root:not(.light-mode) ' + where + ' { --muted: ' + dark[0] + '; } }\n' +
     '  @media screen { :root.dark-mode ' + where + ' { --muted: ' + dark[0] + '; } }</style>\n';
@@ -136,9 +136,23 @@ export function build(src, hubPage, palette) {
   // 9. The section row's extra stops and address-keeping jumps, after the step bar has measured the header.
   swap(/<\/body>/, '<script src="js/components/ma-section-nav.js"></script>\n</body>', 'a closing body tag');
 
-  // 4. Where the page sits in the new site (the new pages' trail).
+  // 4. The page head, as on the Rental market check and every other tool page (paul, 6 Dec 2026: the top of this page
+  //    did not match the other steps). The trail, the kind of page, the title and the start line move out of <main>
+  //    into the new pages' head (hub/templates.css .page-head: the tinted band under the step bar). What stays in
+  //    <main> is the old page's body, control for control, less those three lines. The page's help ("How to use this
+  //    page", js/help-modal.js) is a text button on the start line, not a "?" circle on the title.
   const trail = '<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="deal-hub.html#/projects">Build a deal</a></li><li><a href="deal-hub.html#/market">Market check</a></li><li><span aria-current="page">Full market study</span></li></ol></nav>\n';
-  swap(/(<main id="main-content">\n)/, '$1    ' + trail, 'a main');
+  const hero = /\n {6}<span class="kicker">[^<]*<\/span>\n {6}<h1>([\s\S]*?)<\/h1>\n {6}<p class="ma-start-line">([\s\S]*?)<\/p>(?=\n)/;
+  const parts = hero.exec(out);
+  must(parts, 'no longer has the heading block (kicker, title, start line) at the top of .ma-hero');
+  out = out.replace(hero, '');
+  const head = '  <header class="page-head page-tool ma-page-head" data-template="tool">\n' +
+    '    ' + trail.trimEnd() + '\n' +
+    '    <p class="page-kind">Tool</p>\n' +
+    '    <h1>' + parts[1] + '</h1>\n' +
+    '    <p class="page-answer">' + parts[2] + ' <button type="button" class="ma-help-link" data-ma-help>How to use this page</button></p>\n' +
+    '  </header>\n';
+  swap(/([ \t]*)<main id="main-content">\n/, head + '$1<main id="main-content">\n', 'a main');
 
   return out;
 }

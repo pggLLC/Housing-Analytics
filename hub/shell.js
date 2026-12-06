@@ -45,7 +45,7 @@
   };
 
   var HUBS = {
-    places: { title: 'Places and need', lede: 'Look up a Colorado town or county, see its housing need, and compare it with others.' },
+    places: { title: 'Town or county', lede: 'Look up a Colorado town or county, see its housing need, and compare it with others.' },
     opportunities: { title: 'Opportunities', lede: 'Find locations, existing affordable housing at risk, public land and awards.' },
     projects: { title: 'Build a deal', lede: 'Test a site, set the homes and rents, and run the numbers. You can explore without starting a project.' },
     guides: { title: 'Policy and research', lede: 'Plain guides to how affordable housing gets built and paid for in Colorado, plus policy and news.' },
@@ -89,11 +89,14 @@
     try { return JSON.parse(localStorage.getItem('coho-lab-recent') || '[]').filter(function (x) { return !NOT_RECENT.test(x.href || ''); }); } catch (_) { return []; }
   }
 
+  // A page whose own description is missing or cut short (UX review, 6 Dec 2026: "IC Summary" with none,
+  // "Commuting and Jobs: Where Colorado") gets the menu's line for it.
+  var NOTE_FIX = { 'ic-summary.html': 'One place on one page, for lenders and investors.', 'commuting.html': 'Where workers live, where jobs are, and what a daily drive costs.' };
   function item(e) {
     var link = e.href
       ? '<a href="' + esc(e.href) + '" data-route-path="' + esc(e.path || '') + '">' + esc(e.path === '404.html' ? 'The site\u2019s \u201cPage not found\u201d screen' : e.label) + '</a>'
       : '<span class="unlinked">' + esc(e.label) + '</span>';
-    var note = e.status === 'alias' ? 'Forwards to ' + e.target + '.' : e.note;
+    var note = e.status === 'alias' ? 'Forwards to ' + e.target + '.' : (e.note && e.note.split(' ').length > 3 ? e.note : NOTE_FIX[e.path] || e.note);
     var use = e.role === 'generated-place'
       ? '<a class="use-link" href="#/use?' + esc(String(new URLSearchParams({ kind: 'place-reference', geoid: e.geoid, label: e.label, href: e.href, from: location.hash || '#/' }))) + '">Save to a project</a>'
       : '';
@@ -108,7 +111,7 @@
   }
 
   // The full list in groups: one card per group with its count, each opening its folded list.
-  var GROUPS = [['places', 'Places and need'], ['opportunities', 'Opportunities'], ['guides', 'Policy and research'], ['data', 'Data and methods'],
+  var GROUPS = [['places', 'Town or county'], ['opportunities', 'Opportunities'], ['guides', 'Policy and research'], ['data', 'Data and methods'],
     ['members', 'Member tools'], ['projects', 'Projects'], ['assistance', 'Housing help'], ['home', 'Home'], ['utilities', 'Site pages'], ['aliases', 'Old addresses']];
   function groups(entries) {
     var named = GROUPS.map(function (g) { return g[0]; });
@@ -160,7 +163,7 @@
         '<p class="lede">Start with a place, an opportunity or a project. Every tool on the site is still here.</p>' +
         searchBox('home-place', 'Find a town or county', '', 'For example Fruita or Mesa County') +
         '<ul class="choices">' +
-        choice('#/places', 'Places and need', 'Housing need, incomes and rents for any Colorado place.') +
+        choice('#/places', 'Town or county', 'Housing need, incomes and rents for any Colorado place.') +
         choice('#/opportunities', 'Find an opportunity', 'Locations, preservation risks, public land and awards.') +
         choice('#/projects', 'Scope a project', 'Market, homes and rents, then the financials.') +
         choice('#/assistance', 'Get housing help', 'For people looking to buy or rent a home.') +

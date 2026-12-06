@@ -64,3 +64,50 @@ main .home-hero h1 { font-size: clamp(28px, 1.6vw + 16px, 34px); line-height: 1.
 .home-hero .hh-kicker, .home-hero .hh-tag, .home-hero .hh-s, .home-hero summary { font-size: 13px; }
 .home-hero .hh-path-go { font-size: 16px; }
 .home-hero .hl-s, .home-hero .metric-source { font-size: 13px; }
+
+/* ---- One type scale (Release 3, UX review 6 Dec 2026: "Home 19 sizes, a place page 28"). Every size below is a
+   token from look.css. The measured strays (11, 12, 12.5, 12.8, 13.6, 14.1, 14.4, 14.9, 15, 16.8, 17, 17.6, 19,
+   19.2, 20, 21.6, 22.4, 23.2, 32, 36.8 px) snap to the step for the job the text does. Each rule starts with
+   :root:not(#_) so it outranks the older per-component sizes without !important; a new component that wants its
+   own size should use one of these tokens instead. ---- */
+:root:not(#_) main h1, :root:not(#_) .page-head h1 { font-size: var(--fs-title); }
+:root:not(#_) .page-head.page-tool h1, :root:not(#_) .page-head.page-financials h1 { font-size: var(--fs-title-tool); }
+:root:not(#_) main h2, :root:not(#_) main .home-due h2 { font-size: var(--fs-h2); }
+/* Headings inside a section, card titles, fold titles, chart and flow titles, a chapter's lead finding. */
+:root:not(#_) main h3, :root:not(#_) main .fold-title, :root:not(#_) main summary h2.fold-title, :root:not(#_) main .kit-flow-t,
+:root:not(#_) main .g-cards-title, :root:not(#_) main .kit-choice-t, :root:not(#_) main .chapter-finding,
+:root:not(#_) main .home-hero h2, :root:not(#_) main .hh-path-t, :root:not(#_) main .hh-steps b,
+:root:not(#_) main .ladder figcaption strong, :root:not(#_) main .rl-title, :root:not(#_) main .cc-v b { font-size: var(--fs-h3); }
+/* Headline figures: the big number on a card. */
+:root:not(#_) main .hh-fig, :root:not(#_) main .mi-val, :root:not(#_) main .hg-value, :root:not(#_) main .ri-big,
+:root:not(#_) main .sum-v, :root:not(#_) main .hs-n, :root:not(#_) main .help-call-n, :root:not(#_) main .help-phone,
+:root:not(#_) main .hd-date b, :root:not(#_) main .ri-cmp b, :root:not(#_) main .fact-value, :root:not(#_) main .metric-value { font-size: var(--fs-figure); }
+:root:not(#_) main .hs-n, :root:not(#_) main .help-phone, :root:not(#_) main .hd-date b, :root:not(#_) main .ri-cmp b { font-size: var(--fs-h3); }
+/* Body: running text, answers, callouts, buttons, fold headings, chart titles. */
+:root:not(#_) .page-answer, :root:not(#_) .lede, :root:not(#_) main .callout, :root:not(#_) main .callout p,
+:root:not(#_) main .kit-fold > summary, :root:not(#_) main .viz-data > summary, :root:not(#_) main .role-card p,
+:root:not(#_) main .hs-go, :root:not(#_) main .hs-go a, :root:not(#_) main .home-hero .hh-steps li, :root:not(#_) main .hh-try,
+:root:not(#_) main .hw-go, :root:not(#_) main .hh-path-go, :root:not(#_) main .kit-flow-b > b, :root:not(#_) main figcaption > strong,
+:root:not(#_) main .dq-what, :root:not(#_) main form.search > label, :root:not(#_) main .hw-list strong, :root:not(#_) main .rl-toggle, :root:not(#_) main > p > a { font-size: var(--fs-body); }
+/* Small: card descriptions, legends, keys, captions, station text, the one-line take under a fold title. */
+:root:not(#_) main .fold-take, :root:not(#_) main .rl-desc, :root:not(#_) main .hall-what, :root:not(#_) main .hg-plain,
+:root:not(#_) main .hp-card p, :root:not(#_) main .hp-know, :root:not(#_) main .kit-choice-d, :root:not(#_) main .kit-flow-b > span,
+:root:not(#_) main .ah-flow-tier, :root:not(#_) main .ah-cap, :root:not(#_) main .ah-dot, :root:not(#_) main .ah-dot a,
+:root:not(#_) main .flow-key li, :root:not(#_) main .mk-legend li, :root:not(#_) main .need-key li, :root:not(#_) main .cn-what,
+:root:not(#_) main .page-terms, :root:not(#_) main .sum-more, :root:not(#_) main .sum-l, :root:not(#_) main figcaption,
+:root:not(#_) main .hall-part h4, :root:not(#_) main .hh-free, :root:not(#_) main .hw-what, :root:not(#_) main .hf-why,
+:root:not(#_) main .kit-flow-n, :root:not(#_) main .dg-node strong, :root:not(#_) main .ladder-l, :root:not(#_) main .ladder-v,
+:root:not(#_) main .ps-eq b, :root:not(#_) main .ps-loan b, :root:not(#_) main .on-this-page a, :root:not(#_) main .hs-list li p, :root:not(#_) main nav.tabs a, :root:not(#_) main .fb-t { font-size: var(--fs-small); }
+/* Notes: kinds, sources, credits and the Source folds. Never smaller than 13px. */
+:root:not(#_) main .page-kind, :root:not(#_) main .source-line, :root:not(#_) main .source-line span, :root:not(#_) main .fact-source,
+:root:not(#_) main .fact-source a, :root:not(#_) main .fold-src > summary, :root:not(#_) main .kit-flow-src, :root:not(#_) main .metric-source,
+:root:not(#_) main small, :root:not(#_) main .mb-credit, :root:not(#_) main .mb-credit a, :root:not(#_) main .mb-scale-label,
+:root:not(#_) main .otp-title, :root:not(#_) main .sum-from, :root:not(#_) main .sum-from a, :root:not(#_) main .sum-src,
+:root:not(#_) main .sum-src a, :root:not(#_) main .cn-ten, :root:not(#_) main .ri-kick, :root:not(#_) main .hs-src,
+:root:not(#_) main .hh-kicker, :root:not(#_) main .hh-s, :root:not(#_) main .home-hero summary, :root:not(#_) main .hl-s { font-size: var(--fs-note); }
+/* Last strays found on the place page and the quick calculator (6 Dec). The share card (.pc-*) is drawn to its own
+   picture size and footnote marks stay superscript, so both are left alone. */
+:root:not(#_) main .lw-howf > summary, :root:not(#_) main .lw-bands > summary, :root:not(#_) main .sp-empty-t, :root:not(#_) main .step-n { font-size: var(--fs-body); }
+:root:not(#_) main .lw-rl, :root:not(#_) main .lw-how, :root:not(#_) main .lw-how strong, :root:not(#_) main .gap-what, :root:not(#_) main .gap-who,
+:root:not(#_) main .gap-who strong, :root:not(#_) main .quick-help > summary, :root:not(#_) main .quick-help p { font-size: var(--fs-small); }
+:root:not(#_) main .lc-cap, :root:not(#_) main th, :root:not(#_) main .tier, :root:not(#_) main .quick-help-src, :root:not(#_) main .quick-help-src a { font-size: var(--fs-note); }
