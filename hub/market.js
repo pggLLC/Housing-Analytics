@@ -72,14 +72,14 @@
   // The place picker both pages open on: no figures until a place is chosen (as the HNA starts, paul 26 Oct).
   // before: a block above the place search (the Market check's site box); the search then reads as the other way in.
   // bar: drawn under the title and above everything else (the step bar on a step page opened with no place).
-  function picker(route, title, answer, q, menu, before, bar) {
+  function picker(route, title, answer, q, menu, before, step) {
     var hits = q ? Shell.catalog().entries.filter(function (e) { return e.geoid; }).filter(Shell.matches(q)).slice(0, 12) : [];
     // The place this browser is already working on (paul, 26 Nov 2026: the step bar said "Working on: Salida" above an
     // empty picker). One tap opens it; it never opens on its own, so the examples and another place stay one tap away.
     var S = global.LabStep, w = S && S.working ? S.working() : null;
     var mine = w ? '<div class="sp-mine"><p>You are working on <strong>' + esc(w.label) + '</strong>.</p>' +
       '<a class="button-link" href="#/' + route + '?g=' + encodeURIComponent(w.geoid) + '">' + esc(title) + ' for ' + esc(w.label) + ' \u2192</a></div>' : '';
-    return T.head({ kind: 'tool', crumbs: T.trail(menu || 'deal', title), title: title, answer: answer }) + (bar || '') + (before || '') + mine +
+    return T.head({ kind: 'tool', crumbs: T.trail(menu || 'deal', title), title: title, answer: answer, step: step }) + (before || '') + mine +
       '<form class="search" role="search" data-pick="' + route + '"><label for="' + route + '-q">' + (before ? 'Or a whole jurisdiction: town, city or county' : w ? 'Or pick another jurisdiction' : 'Pick a jurisdiction: town, city or county') + '</label>' +
       '<input id="' + route + '-q" name="q" type="search" autocomplete="off" data-place-picker="Pick a place" value="' + esc(q || '') + '" placeholder="For example Fruita or Mesa County"></form>' +
       (q ? (hits.length ? '<ul class="route-list">' + hits.map(function (e) { return '<li><a href="#/' + route + '?g=' + esc(e.geoid) + '">' + esc(e.label) + '</a></li>'; }).join('') + '</ul>'
@@ -228,7 +228,7 @@
       history.replaceState(null, '', '#/market?g=' + encodeURIComponent(w.geoid));
       params = mp(); g = w.geoid;
     }
-    if (!g) return T.head({ kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Market check', href: '#/market?pick=1' }]), title: 'Rental market check',
+    if (!g) return T.head({ kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Market check', href: '#/market?pick=1' }]), title: 'Rental market check', step: freeStep('#/market'),
       answer: 'Renters, rents, tax credit supply and a capture rate for a site or any Colorado place, from public data.' }) +
       siteFormHtml('', null, true) +
       '<p class="note">Or start with an example: <a href="#/market?g=0828745">Fruita</a>, <a href="#/market?g=08077">Mesa County</a>, <a href="#/market?g=0812045">Carbondale</a>.</p>';
@@ -253,7 +253,7 @@
     ];
     var county = siteCounty(params, s);
     var head = lead ? T.head({
-      kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Market check', href: '#/market' }]), title: 'Rental market check: ' + siteTitle(site),
+      kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Market check', href: '#/market' }]), title: 'Rental market check: ' + siteTitle(site), step: freeStep('#/market', g),
       // One plain line says what is checked and where (paul, 6 Dec 2026: "the market analysis can be related to a place or a town, its confusing").
       answer: 'This checks the market around the site you picked, ' + esc(siteTitle(site)) + '. <a href="#/market?pick=1">Change area</a>' + '<br>' + esc(siteWhere(site, s, county)) + siteTag(params, site),
       meta: '<span class="scope-tag">Free screen, not a market study</span> <span data-mk-area-scope>' + esc(areaScope(null)) + '</span> Town and county figures follow for comparison.',
@@ -262,12 +262,12 @@
         '<a class="button-link secondary" href="' + esc(useHere(params)) + '">Use this site in a project</a></div>' +
         (popOf(params) === 'older' ? '<p class="note">The full market study counts family renters for now; the older-adult count is on this page.</p>' : '')
     }) + tractSection(params, s, g) : T.head({
-      kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Market check', href: '#/market' }]), title: 'Rental market check: ' + s.entry.label,
+      kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Market check', href: '#/market' }]), title: 'Rental market check: ' + s.entry.label, step: freeStep('#/market', g),
       answer: 'This checks the market around ' + esc(s.entry.label) + ', the place you are working on (no site picked). <a href="#/market?pick=1">Change area</a><br>Who rents here, what they can pay, how rents compare with what a tax credit home can charge, how much tax credit housing the county has, and the capture rate a project would need.',
       meta: '<span class="scope-tag">Free screen, not a market study</span> Town figures are for ' + esc(s.entry.label) + '. Supply and the tax credit rent limit are county-wide, the closest public stand-in for a market area.',
       facts: facts
     });
-    return head + freeStepBar('#/market', g) +
+    return head +
       '<h2>Renters and the homes priced for them</h2>' + (s.place ? Pl.gapChart(s.place, null, s.d) : '<p class="note">The income gap file has no row for this place.</p>') +
       '<h2>Rents</h2>' + rent.fig +
       '<h2>Tax credit supply in ' + esc(s.countyName) + '</h2>' + supply.html +
@@ -312,11 +312,11 @@
 
   // On the public site the free Market check is step 4 and, for for-sale homes, the free For-sale page is too, so they
   // draw the step bar (3 Dec 2026). On the member site the full tools are those steps, so these pages draw none.
-  function freeStepBar(route, g) {
-    var S = global.LabStep;
-    if (!S || !S.path || !(Shell.memberOnly && Shell.memberOnly())) return '';
-    if (route === '#/for-sale' && S.product() !== 'for-sale') return '';
-    return S.path(true, route, /^08\d{3}(\d{2})?$/.test(String(g)) ? String(g) : undefined);
+  // The step these pages are, for the shared page top (T.head draws the bar). The Buyer market check is step 3 on
+  // the for-sale path whatever product was picked (paul, 6 Dec 2026: every step page has the same bar).
+  function freeStep(route, g) {
+    if (!(Shell.memberOnly && Shell.memberOnly())) return undefined;
+    return { at: route, geoid: /^08\d{3}(\d{2})?$/.test(String(g)) ? String(g) : undefined };
   }
   // How many local renter households could buy at a price (paul, 3 Dec 2026: a simple free version of each step). A
   // floor, not a forecast: each household is counted at the bottom of its income band, so it can pay at least what
@@ -409,7 +409,7 @@
 
   function forSale(params) {
     var g = params.get('g');
-    if (!g) return picker('for-sale', 'Buyer market check', 'What households at each income can pay for a home, against what homes cost, and how shared-equity resale formulas play out. Free.', params.get('q'));
+    if (!g) return picker('for-sale', 'Buyer market check', 'What households at each income can pay for a home, against what homes cost, and how shared-equity resale formulas play out. Free.', params.get('q'), 'deal', '', freeStep('#/for-sale'));
     var s = gather(g, 'Buyer market check');
     if (s.html) return s.html;
     var V = global.LabViz, OF = global.OwnershipFinance, OR = global.OwnershipResale;
@@ -456,11 +456,11 @@
     ];
     var rec = val(s.c, 'ownership_need_recommendation');
     return T.head({
-      kind: 'tool', crumbs: T.trail('deal', 'Buyer market check', [{ label: 'Market check', href: '#/for-sale' }]), title: 'Buyer market check: ' + s.entry.label,
+      kind: 'tool', crumbs: T.trail('deal', 'Buyer market check', [{ label: 'Market check', href: '#/for-sale' }]), title: 'Buyer market check: ' + s.entry.label, step: freeStep('#/for-sale', g),
       answer: 'Who can buy here, how far each income falls short of the typical home, and how deed-restricted resale formulas keep homes affordable.',
       meta: '<span class="scope-tag">Free screen, not a for-sale study</span>' + (rec ? ' The HNA reads this place as: ' + esc(rec) + '.' : ''),
       facts: facts.filter(Boolean)
-    }) + freeStepBar('#/for-sale', g) +
+    }) +
       '<h2>Who the homes are priced for</h2>' + (reach || '<p class="note">No home value or income limit is published for this place.</p>') +
       buyerPart(s, r, (function () { var v = +params.get('p'); return v >= 50000 && v <= 2000000 ? Math.round(v) : (sold ? sold.median : home || at80 || 300000); })(), sold) +
       limitsPart(s, r) +

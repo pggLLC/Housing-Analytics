@@ -553,7 +553,7 @@ html.dark-mode .mb-tiles[data-base="street"] .mb-tile { filter: invert(1) hue-ro
 .need-key li { display: inline-flex; align-items: center; gap: .4rem; }
 .need-swatch { width: 20px; height: 16px; border-radius: 3px; display: inline-block; }
 .need-map svg { display: block; width: 100%; height: auto; }
-.need-map path { stroke: var(--map-edge); stroke-width: 1; }
+.need-map path { stroke: var(--map-outline); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .need-map a:hover path, .need-map a:focus path { stroke: var(--ink); stroke-width: 2.5; }
 .need-map a:focus { outline: none; }
 .need-map .pm-frame { max-width: 760px; }
@@ -1322,9 +1322,6 @@ html { scroll-padding-top: calc(var(--hdr-h, 0px) + var(--sp-top, 0px) + var(--t
 .quick .stack-key { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: 0; margin: -.5rem 0 1rem; font-size: .85rem; color: var(--muted); }
 .quick .stack-key li { display: inline-flex; gap: .35rem; align-items: center; }
 .quick .seg-gap { background: var(--line); background-image: repeating-linear-gradient(135deg, transparent 0 4px, var(--muted) 4px 5px); }
-.quick .quick-kind { display: inline-flex; flex-wrap: wrap; gap: 0; margin: .25rem 0 .75rem; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.quick .quick-kind button { min-height: 44px; padding: .4rem 1rem; border: 0; border-radius: 0; background: var(--card); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
-.quick .quick-kind button[aria-pressed="true"] { background: var(--green); color: var(--card); }
 .quick .quick-programs { padding-left: 1.1rem; display: grid; gap: .5rem; }
 .quick .linklike { background: none; border: 0; padding: 0; color: var(--green); text-decoration: underline; font: inherit; cursor: pointer; min-height: 0; }
 
@@ -2314,13 +2311,6 @@ nav.step-path .sp-where { gap: 0 16px; margin: 0 0 8px; }
 .due-rows .hd-all { margin: .5rem 0 0; }
 
 /* Finder view switch (Release 3, 6 Dec 2026): Compare on the facts (this page) and Ranked view (the live Finder). */
-.finder-views { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; margin: .5rem 0 .25rem; }
-.finder-views a { display: inline-flex; flex-direction: column; justify-content: center; min-height: 44px; padding: .35rem .9rem; color: var(--pine); text-decoration: none; font-weight: 600; }
-.finder-views a + a { border-left: 1px solid var(--line-strong); }
-.finder-views a[aria-current] { background: var(--pine); color: var(--card); }
-.finder-views .fv-sub { font-size: 12px; font-weight: 400; }
-.finder-views-note { margin-top: .25rem; max-width: 68ch; }
-.finder-views .access-tag { align-self: flex-start; margin: .15rem 0; }
 /* One fold style across the site (UX review, paul 6 Dec 2026, "quick wins now"): every fold in a page shows the same
    down-pointing chevron after its words, turns it up when open, and is at least 44px tall to tap. Folds that draw
    their own chevron (.fold, .fold-src, .fold-sec, Deep dive chapters, Show the numbers) keep theirs, which is the
@@ -2413,31 +2403,43 @@ nav.step-path ol > li.sp-done > .sp-box::before { background: var(--good); }
 /* A long scope line ("Required by state law in subject jurisdictions") wraps inside its pill on phones. */
 :root:not(#_) .scope-tag { white-space: normal; max-width: 100%; border-radius: .8rem; }
 
-/* One look for done steps (paul, 6 Dec 2026): on every width a done step shows the same green check beside its name,
-   and step 1, once a place is picked, says which place under its name ("Fruita · Change"). The whole step links to
-   the place picker, so "Change" is styled as the link it opens. */
+/* One look for done steps (paul, 6 Dec 2026): on every width a done step shows the same green check beside its name.
+   The check sits in the line, so a done step is exactly as tall as any other and the bar keeps one height on every
+   step page (one page top, 6 Dec 2026). The place is named once, on the Working-on line. */
 @media (min-width: 768px) {
-  nav.step-path .sp-done .sp-box { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 6px; align-items: center; }
-  nav.step-path ol > li.sp-done > .sp-box::before { grid-column: 1 / -1; }
-  nav.step-path .sp-done .sp-n { display: inline-flex; grid-column: 1; width: 18px; height: 18px; font-size: 11px; border-width: 1px; }
-  nav.step-path .sp-done .sp-title { grid-column: 2; }
-  nav.step-path .sp-done .sp-picked { grid-column: 2; }
-}
-nav.step-path .sp-picked { display: block; font-size: 13px; line-height: 1.3; color: var(--ink-soft); margin-top: 2px; }
-nav.step-path .sp-picked .sp-change { color: var(--pine); text-decoration: underline; }
-@media (max-width: 767px) {
-  nav.step-path:not(.sp-open) .sp-picked { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  nav.step-path.sp-open .sp-picked { grid-column: 2; font-size: 14px; }
+  nav.step-path .sp-done .sp-n { display: inline-flex; width: 18px; height: 18px; font-size: 11px; border-width: 1px; vertical-align: -3px; margin-right: 6px; }
+  nav.step-path .sp-done .sp-title { display: inline; }
 }
 
 /* Compact phone bar (new-visitor test, 6 Dec 2026: the page title started 38% down a 390x844 screen). Closed, the bar
-   is one line, "Step 3 of 5 · Market check" and "All 5 steps"; the place, the five steps and the next step open with
-   it. A page that is no step keeps its place line, since that is all the bar says there. Desktop is unchanged. */
+   is "Step 3 of 5 · Market check" and "All 5 steps", with the place line small under it; the five steps and the next
+   step open with it. A page that is no step keeps its place line, since that is all the bar says there. Desktop is unchanged. */
 @media (max-width: 767px) {
   nav.step-path.sp-has-here:not(.sp-open) ol,
   nav.step-path.sp-has-here:not(.sp-open) .sp-next,
-  nav.step-path.sp-has-here:not(.sp-open) .sp-also,
-  nav.step-path.sp-has-here:not(.sp-open) .sp-where .sp-place { display: none; }
+  nav.step-path.sp-has-here:not(.sp-open) .sp-also { display: none; }
+  /* The place line stays, small, under the step (paul, 6 Dec 2026): "Change place" when the title names the place,
+     "Working on: X · Change" when it doesn't. Either way one short line, so the bar is the same height on every step. */
+  nav.step-path.sp-has-here:not(.sp-open) .sp-where .sp-place { font-size: 15px; line-height: 1.4; }
+  nav.step-path.sp-has-here:not(.sp-open) .sp-where .sp-place a:not(.sp-need) { display: inline-flex; align-items: center; min-height: 44px; }
+  nav.step-path.sp-has-here:not(.sp-open) .sp-where .sp-place a.sp-change { margin-left: 0; }
   nav.step-path.sp-has-here:not(.sp-open) .sp-where { margin: 0; }
   nav.step-path.sp-has-here:not(.sp-open) { padding-top: 6px; padding-bottom: 6px; }
 }
+
+
+/* Clear on the place picker (one page top, 6 Dec 2026): forgets the picked place; a plain link look, 44px tall. */
+.pick-clear button { font: inherit; color: var(--pine); background: none; border: 0; padding: 0 .25rem; min-height: 44px; text-decoration: underline; cursor: pointer; }
+
+/* The one segmented switch (T.seg, paul 6 Dec 2026): one line, 44px, the same on every page. No page styles its own.
+   One line from 360px up; on a narrower screen it wraps rather than cut a label off. */
+.seg-switch { display: inline-flex; flex-wrap: wrap; width: max-content; justify-self: start; align-self: flex-start; max-width: calc(100% - 2px); margin: .3rem 1px .8rem; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px var(--line-strong); } /* an outline, not a border, so the switch is 44px tall */
+.seg-switch > a, .seg-switch > button { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: .4rem .9rem; border: 0; border-radius: 0; background: var(--card); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.seg-switch > * + * { border-left: 1px solid var(--line-strong); }
+/* Selected: a quiet tint with a 3px pine bar under it, not a solid block (paul: "kinda prominent due to solid color").
+   Solid pine stays for primary buttons. Ink on --tint is over 12:1; the pine bar is over 3:1 on the card in both modes. */
+.seg-switch > [aria-current], .seg-switch > [aria-pressed="true"] { background: var(--tint); color: var(--ink); box-shadow: inset 0 -3px 0 var(--pine); }
+.seg-switch > a:hover, .seg-switch > button:hover { text-decoration: underline; }
+.seg-switch .access-tag { margin: 0; }
+.seg-switch + .seg-note { margin: -.5rem 0 .75rem; max-width: 68ch; }
+@media (max-width: 420px) { .seg-switch > a, .seg-switch > button { padding: .4rem .6rem; font-size: 14px; } }

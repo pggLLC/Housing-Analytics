@@ -3257,10 +3257,11 @@
       answer: 'Housing Needs Assessment' + (county && county !== entry.label ? ' \u00b7 ' + esc(county) : ''),
       // The Summary answers first (fresh-eyes review, 23 Nov 2026: five controls sat above the first fact on a phone);
       // its data strength, ranges and labels fold together under the facts. The chapters keep them up top.
-      aside: tab === 'summary' ? '' : tools
-    }) +
+      aside: tab === 'summary' ? '' : tools,
       // The summary is a prose page: no step bar (reorg rule), the chapters one tab away.
-      lifted.strip + (tab === 'summary' ? '' : stepPath(false, null, geoid)) + nav + (FREE_TABS[tab] || locked(tab) || !Shell.memberTag ? '' : '<p class="member-tag-row">' + Shell.memberTag() + '</p>') + '<h2 class="tab-title">' + esc(current.title) + '</h2>' + focusTables(lifted.body) +
+      step: tab === 'summary' ? undefined : { away: false, at: null, geoid: geoid }
+    }) +
+      lifted.strip + nav + (FREE_TABS[tab] || locked(tab) || !Shell.memberTag ? '' : '<p class="member-tag-row">' + Shell.memberTag() + '</p>') + '<h2 class="tab-title">' + esc(current.title) + '</h2>' + focusTables(lifted.body) +
         (tab === 'summary' ? '<details class="place-about"><summary>About these figures: data strength, ranges and labels</summary>' + tools + '</details>' : '') + downloads(geoid, entry) + (tab === 'overview' ? shareCard(entry, place, county, locator(geoid, entry.label, fips, county, shared.data.counties), shareHud(geoid)) : '') + nextStep(geoid, tab, entry) +
       (global.LabStrength ? global.LabStrength.footnote() : '') +
       '<p class="note">Census figures are survey estimates with margins of error, which are wide for small places. Each figure names its agency, dataset and year. ' +

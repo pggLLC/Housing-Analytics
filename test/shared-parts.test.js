@@ -1,0 +1,146 @@
+'use strict';
+// Shared parts only (paul's project rules, 6 Dec 2026: "isn't this just one style that has to be modified?"). Every
+// page in the five steps draws its top through one function (hub/templates.js head with a step): the step bar with one
+// place line and no breadcrumb, then kicker, title and first line. This renders each step page as cohoanalytics.com
+// serves it, at 1280 and 390, and measures its shared parts against one reference page, the Rental market check: the
+// page top, the header and its menus (closed and open), the title and body fonts, the primary and secondary buttons,
+// and the one segmented switch (reference: the finder's view switch). Page bodies may differ; any difference in a
+// shared part fails. The reference changes only on purpose, with before and after shots in its PR.
+//
+// The classic pages that still draw their own top are listed in ALLOWED below. The list may only shrink: a page on it
+// that now matches fails too, so it must come off the list in the PR that converts it.
+// Usage: node test/shared-parts.test.js   (the lab runs the same check, qa/shared-parts.test.js)
+const fs = require('fs'), path = require('path'), http = require('http');
+const { chromium } = require('playwright');
+const ROOT = path.join(__dirname, '..');
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png' };
+const server = http.createServer((req, res) => {
+  const file = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'content-type': mime[path.extname(file)] || 'application/octet-stream' }); fs.createReadStream(file).pipe(res);
+}).listen(0, '127.0.0.1');
+const G = '0828745';
+const REF = 'deal-hub.html#/market?g=' + G;
+// Every step page: step 1 (picker, finder), step 2 (a place's chapters, scenarios), step 3 (rental and buyer market
+// checks), step 4 (deal calculator, quick for-sale estimate), step 5 (recommendation).
+const PAGES = ['places-hub.html#/places', 'opportunities-hub.html#/finder', 'places-hub.html#/place/' + G + '/overview',
+  'places-hub.html#/places/scenario?g=' + G, REF, 'deal-hub.html#/for-sale?g=' + G, 'deal-hub.html#/deal-calculator?g=' + G,
+  'deal-hub.html#/sale-deal?g=' + G, 'deal-hub.html#/recommendation?g=' + G];
+// Classic step and tool pages that still draw their own top. Each comes off in the PR that moves it onto the shared
+// top: the calculator pages in their own PR (Codex and paul), the Full market study after HA #3253 (merged).
+const ALLOWED = ['deal-calculator.html', 'for-sale-calculator.html', 'deal-market-analysis.html', 'for-sale-market-study.html', 'lihtc-opportunity-finder.html'];
+const fails = []; let n = 0;
+const check = (ok, msg) => { n++; if (!ok) fails.push(msg); };
+
+function measure() {
+  const bar = document.querySelector('nav.step-path');
+  const crumbs = [...document.querySelectorAll('nav.crumbs')].filter(c => c.getClientRects().length);
+  const h1 = document.querySelector('main .page-head h1') || document.querySelector('main h1');
+  const kind = document.querySelector('main .page-head .page-kind');
+  const st = el => { if (!el) return null; const c = getComputedStyle(el); return [c.fontFamily, c.fontSize, c.fontWeight, c.color, c.lineHeight].join(' | '); };
+  const seg = {};
+  if (bar) bar.querySelectorAll('ol > li').forEach(li => {
+    const key = li.classList.contains('sp-current') ? 'current' : li.classList.contains('sp-done') ? 'done' : 'todo';
+    const box = li.querySelector('.sp-box');
+    seg[key] = box ? getComputedStyle(box, '::before').backgroundColor + ' ' + getComputedStyle(box, '::before').height : null;
+  });
+  const place = bar && bar.querySelector('.sp-where .sp-place');
+  const header = document.querySelector('header.site-header');
+  const vis = el => el && el.getClientRects().length > 0;
+  const boxStyle = el => { if (!el) return null; const c = getComputedStyle(el); return [c.backgroundColor, c.color, c.borderTopWidth, c.borderTopColor, c.borderRadius, c.fontFamily, c.fontSize, c.fontWeight, c.paddingTop, c.paddingLeft, c.minHeight].join(' | '); };
+  const menus = [...document.querySelectorAll('header.site-header .menu-button:not([aria-current]), header.site-header .menu-toggle')].filter(vis).map(boxStyle);
+  const current = document.querySelector('header.site-header .menu-button[aria-current]');
+  const probe = document.createElement('p'); probe.textContent = 'Probe'; (document.querySelector('main') || document.body).appendChild(probe);
+  const b = getComputedStyle(document.body);
+  const prim = [...document.querySelectorAll('main .button-link:not(.secondary)')].find(vis);
+  const sec = [...document.querySelectorAll('main .button-link.secondary')].find(vis);
+  const bodyP = st(probe); probe.remove();
+  const segs = [...document.querySelectorAll('main .seg-switch')].filter(vis).map(sw => {
+    const on = sw.querySelector(':scope > [aria-current], :scope > [aria-pressed="true"]');
+    const off = sw.querySelector(':scope > :not([aria-current]):not([aria-pressed="true"])');
+    return [Math.round(sw.getBoundingClientRect().height), boxStyle(on) + ' | ' + (on ? getComputedStyle(on).boxShadow : ''), boxStyle(off)].join(' # ');
+  });
+  return {
+    menus: menus.join(' || '), currentMenu: vis(current) ? boxStyle(current) : null, bodyFont: [b.fontFamily, b.fontSize, b.lineHeight, b.color].join(' | '), bodyP,
+    primary: boxStyle(prim), secondary: boxStyle(sec), segs,
+    header: header ? Math.round(header.getBoundingClientRect().height) : null,
+    bar: !!bar, barH: bar ? Math.round(bar.getBoundingClientRect().height) : null, crumbs: crumbs.length,
+    seg, place: place ? place.innerHTML.replace(/href="[^"]*"/g, '').replace(/\s+/g, ' ').trim() : null,
+    kindStyle: st(kind), h1Style: st(h1), h1Top: h1 ? Math.round(h1.getBoundingClientRect().top + scrollY) : null,
+    title: h1 ? h1.textContent.trim() : null
+  };
+}
+
+async function openMenu() {
+  const vis = el => el && el.getClientRects().length > 0;
+  const box = el => { if (!el) return null; const c = getComputedStyle(el); const r = el.getBoundingClientRect(); return [c.backgroundColor, c.borderTopWidth, c.boxShadow, c.paddingTop, c.fontFamily, Math.round(r.left), Math.round(r.width)].join(' | '); };
+  const font = el => { if (!el) return null; const c = getComputedStyle(el); return [c.fontFamily, c.fontSize, c.fontWeight, c.color].join(' | '); };
+  const toggle = document.querySelector('header.site-header .menu-toggle');
+  const btn = document.querySelector('header.site-header .menu-button');
+  if (vis(toggle)) toggle.click(); else if (btn) btn.click();
+  await new Promise(r => setTimeout(r, 250));
+  if (vis(toggle) && btn && btn.getAttribute('aria-expanded') !== 'true') { btn.click(); await new Promise(r => setTimeout(r, 250)); }
+  const panel = [...document.querySelectorAll('header.site-header .mega')].find(vis);
+  const out = [box(document.querySelector('#site-nav')), box(panel), font(panel && panel.querySelector('.mega-label')), font(panel && panel.querySelector('.mega-desc')), font(panel && panel.querySelector('.mega-title'))].join(' || ');
+  document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  if (btn && btn.getAttribute('aria-expanded') === 'true') btn.click();
+  if (vis(toggle) && toggle.getAttribute('aria-expanded') === 'true') toggle.click();
+  return out;
+}
+
+(async () => {
+  await new Promise(r => server.once('listening', r));
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const bundled = chromium.executablePath();
+  const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (fs.existsSync(bundled) ? bundled : fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : await require('puppeteer').executablePath());
+  const browser = await chromium.launch({ headless: true, executablePath, args: ['--no-sandbox'] });
+  const wait = page => page.waitForFunction(() => { const m = document.querySelector('main'); const h = m && m.querySelector('h1'); return h && !/Loading/.test(m.textContent.slice(0, 600)); }, null, { timeout: 60000 }).catch(() => {});
+  for (const width of [1280, 390]) {
+    const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+    // Shared assets the test server cannot serve (fonts, maps, the member site) are left out; they draw no top.
+    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
+    await ctx.addInitScript(g => { try { localStorage.setItem('coho-lab-working', JSON.stringify({ geoid: g, label: 'Fruita', at: 1 })); } catch (e) { /* none */ } }, G);
+    const page = await ctx.newPage();
+    const got = {};
+    for (const r of PAGES) {
+      await page.goto(base + r); await wait(page); await page.waitForTimeout(800);
+      got[r] = await page.evaluate(measure);
+      got[r].open = await page.evaluate(openMenu);
+    }
+    const ref = got[REF];
+    check(ref.bar && ref.crumbs === 0 && ref.h1Top && ref.menus && ref.bodyP && /\|/.test(ref.open), width + 'px reference is not fully measured: ' + JSON.stringify(ref));
+    const fin = got['opportunities-hub.html#/finder'];
+    const segRef = (fin.segs || [])[0];
+    check(segRef && +segRef.split(' # ')[0] === 44, width + 'px: the finder has no one-line 44px view switch: ' + segRef);
+    const unnamed = fin.place;
+    check(/^Working on: <strong>Fruita<\/strong> · <a >Change<\/a>$/.test(unnamed || ''), width + 'px: the finder has no Working-on line: ' + unnamed);
+    for (const r of PAGES) {
+      if (r === REF) continue;
+      const m = got[r], at = width + 'px ' + r;
+      check(m.bar, at + ': no step bar');
+      check(m.crumbs === 0, at + ': shows a breadcrumb under the step bar');
+      if (m.title && m.title.indexOf('Fruita') > -1) check(!/Working on/.test(m.place || '') && /Change place/.test(m.place || ''), at + ': the title names Fruita and the bar names it again: ' + m.place);
+      else check(m.place === unnamed, at + ': place ' + JSON.stringify(m.place) + ' vs ' + JSON.stringify(unnamed));
+      for (const k of ['header', 'barH', 'kindStyle', 'h1Style', 'h1Top', 'menus', 'open', 'bodyFont', 'bodyP'])
+        check(m[k] === ref[k], at + ': ' + k + ' ' + JSON.stringify(m[k]) + ' vs reference ' + JSON.stringify(ref[k]));
+      if (m.currentMenu && ref.currentMenu) check(m.currentMenu === ref.currentMenu, at + ': the current menu ' + m.currentMenu + ' vs reference ' + ref.currentMenu);
+      for (const k of ['primary', 'secondary']) if (m[k] && ref[k]) check(m[k] === ref[k], at + ': ' + k + ' button ' + m[k] + ' vs reference ' + ref[k]);
+      m.segs.forEach((x, i) => check(x === segRef, at + ': segmented switch ' + (i + 1) + ' ' + x + ' vs ' + segRef));
+      for (const k of Object.keys(m.seg)) if (ref.seg[k]) check(m.seg[k] === ref.seg[k], at + ': ' + k + ' segment ' + m.seg[k] + ' vs ' + ref.seg[k]);
+    }
+    // The allow list only shrinks: a listed page that now draws the shared top (its header, h1 and step bar match the
+    // reference) must come off the list.
+    for (const f of ALLOWED) {
+      check(fs.existsSync(path.join(ROOT, f)), 'allow list names a page that is gone: ' + f);
+      await page.goto(base + f + '?geoid=' + G); await page.waitForTimeout(2500);
+      const m = await page.evaluate(measure);
+      const same = m.bar && m.crumbs === 0 && m.header === ref.header && m.h1Style === ref.h1Style && m.h1Top === ref.h1Top && m.barH === ref.barH;
+      check(!same, width + 'px ' + f + ' now matches the shared top: take it off the allow list in test/shared-parts.test.js');
+    }
+    await ctx.close();
+  }
+  await browser.close(); server.close();
+  console.log('shared parts: ' + (fails.length ? 'FAIL (' + fails.length + ' of ' + n + ')' : 'PASS (' + n + ' checks)'));
+  fails.forEach(f => console.log('  ' + f));
+  process.exit(fails.length ? 1 : 0);
+})();

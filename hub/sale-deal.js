@@ -292,12 +292,11 @@
   }
 
   function view(params) {
-    var head = T.head({ kind: 'tool', crumbs: T.trail('deal', 'Quick for-sale estimate', [{ label: 'Deal calculator', href: '#/deal-calculator' }]), title: 'Quick for-sale estimate',
-      answer: 'Does a for-sale project close? What each home costs against the price a buyer at the target income can pay, what may fill the gap, and what the public keeps when the home resells.' }) +
+    var head = T.head({ kind: 'tool', crumbs: T.trail('deal', 'Quick for-sale estimate', [{ label: 'Deal calculator', href: '#/deal-calculator' }]), title: 'Quick for-sale estimate', step: { at: '#/sale-deal', geoid: inAddress() || undefined },
       // The for-sale path's step 4 (Codex P2 on HA #3205): the shared step bar, so the path and its next step stay in view.
       // A place in the address becomes the working place, so the bar, its onward links and the County box name one place
-      // (Codex P2 on HA #3205, as deal-tool.js does for the rental calculator).
-      (global.LabHna && global.LabHna.stepPath ? global.LabHna.stepPath(true, '#/sale-deal', inAddress() || undefined) : '');
+      // (Codex P2 on HA #3205, as deal-tool.js does for the rental calculator). T.head draws it (one page top).
+      answer: 'Does a for-sale project close? What each home costs against the price a buyer at the target income can pay, what may fill the gap, and what the public keeps when the home resells.' });
     if (!Q()) return head;
     Q().load(); load();
     if (failed || Q().failed()) return head + '<p class="callout" role="status">The data did not load (' + esc(failed || Q().failed()) + ').</p>';

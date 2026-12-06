@@ -64,9 +64,19 @@
     return '<span class="currency-stamp">' + esc(word) + ' <time datetime="' + esc(iso) + '">' + MON[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] + '</time></span>';
   }
 
+  // The one page top (paul, 6 Dec 2026: "isn't this just one style?"). Every page draws its top here, in one order:
+  // the step bar (a step page) or the breadcrumb (any other page), never both; then kicker, title and first line.
+  // o.step: { at: the route this page is in the five steps, geoid: the place it is for, if the address names one }.
+  // A step page's head carries page-step, so every step page's title sits at the same place and size
+  // (qa/page-top.test.js measures them against one reference page).
+  function stepBar(step, title) {
+    var S = global.LabStep;
+    return step && S && S.path ? S.path(step.away !== false, step.at, step.geoid, title) : '';
+  }
   function head(o) {
+    var bar = stepBar(o.step, o.title);
     // o.visual: a small picture beside the title (a locator map on place pages; big visual pass, paul 11-06).
-    return '<header class="page-head page-' + esc(o.kind) + (o.visual ? ' has-visual' : '') + '" data-template="' + esc(TEMPLATES[o.kind] || 'prose') + '">' + crumbs(o.crumbs) +
+    return bar + '<header class="page-head page-' + esc(o.kind) + (bar ? ' page-step' : '') + (o.visual ? ' has-visual' : '') + '" data-template="' + esc(TEMPLATES[o.kind] || 'prose') + '">' + (bar ? '' : crumbs(o.crumbs)) +
       (o.visual ? '<div class="ph-visual">' + o.visual + '</div>' : '') +
       // o.kindLabel: the menu a hub sits in, named over its title, so the menu word and the page agree (launch audit,
       // 25 Nov: the menu said "Money and deals", the page only "Build a deal").
@@ -77,6 +87,17 @@
       (o.strip ? '<div class="first-strip">' + o.strip + '</div>' : '') +
       (o.meta || o.dated ? '<p class="page-meta">' + (o.meta || '') + (o.dated && newest(o.dated) ? (o.meta ? ' ' : '') + stamp(o.datedWord || 'Data updated', newest(o.dated)) : '') + '</p>' : '') +
       (o.aside || '') + factStrip(o.facts) + '</header>';
+  }
+
+  // The one segmented switch (paul, 6 Dec 2026: the finder's two-line switch was "kinda big"). One line, 44px tall,
+  // the same on every page that offers two views or two kinds. items: [{ label, href, current, members, attrs }]:
+  // a link when it has href, else a button that carries attrs and aria-pressed. note: one plain line under it.
+  function seg(label, items, note, cls) {
+    return '<div class="seg-switch' + (cls ? ' ' + esc(cls) : '') + '" role="group" aria-label="' + esc(label) + '">' + items.map(function (it) {
+      var inner = esc(it.label) + (it.members ? ' <span class="access-tag">Members</span>' : '');
+      if (it.href != null) return '<a href="' + esc(it.href) + '"' + (it.current ? ' aria-current="page"' : '') + '>' + inner + '</a>';
+      return '<button type="button"' + (it.attrs || '') + ' aria-pressed="' + (it.current ? 'true' : 'false') + '">' + inner + '</button>';
+    }).join('') + '</div>' + (note ? '<p class="note seg-note">' + note + '</p>' : '');
   }
 
   // sections: [{ id, title }]
@@ -807,5 +828,5 @@
     }).join('') + '</ul>';
   }
 
-  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, loadBrand: loadBrand, brandCsv: brandCsv, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices };
+  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, seg: seg, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, loadBrand: loadBrand, brandCsv: brandCsv, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices };
 })(window);

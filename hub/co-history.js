@@ -65,10 +65,14 @@
 
   // After 2000 the Census history tables stop; each line's last point is the ACS 5-year estimate of the same measure.
   // Dollar lines say how that point was moved to 2000 dollars, with the index linked.
-  function acsDollars(s) {
-    var p = last(s);
-    if (!p || !p.cpi_source) return '';
-    return '<p class="note">The ' + p.year + ' point is the Census survey (' + esc(p.vintage) + '), moved to 2000 dollars by COHO with the consumer price index (' + link('CPI-U, BLS via FRED', p.cpi_source) + '). The Census table before it used a research version of that index, so read the last step as close, not exact.</p>';
+  // Where the Census survey (ACS) counts a different set of homes or uses a different definition, its latest figure
+  // is shown beside the line, never joined to it, with what changed (Codex on HA #3242).
+  function acsBeside(s, fmt, what) {
+    var t = s && s.acs_today;
+    if (!t) return '';
+    return '<p class="note"><strong>' + esc(t.year) + ' (Census survey, ' + esc(t.vintage) + '):</strong> ' + esc(what) + ' ' + fmt(t.value) +
+      (t.cpi_source ? ' in 2000 dollars, moved by COHO with the consumer price index (' + link('CPI-U, BLS via FRED', t.cpi_source) + ')' : '') +
+      '. Not on the line: ' + esc(t.definition_break) + ' ' + link('Census Bureau guidance', t.break_source) + '.</p>';
   }
   function pastNote(ss) {
     var acs = ss.map(last).filter(function (p) { return p && p.vintage && p.year > 2000; })[0];
@@ -152,7 +156,7 @@
       lines: [{ label: 'Owner homes, 2000 dollars', color: C.pine, s: v }], fmt: money }) +
       chart({ title: 'Owners: home price index (first quarter of 1980 = 100)', answer: 'About ' + num(at(ix, 1980)) + ' on average in 1980 and ' + num(last(ix).value) + ' in ' + last(ix).year + ', before inflation.',
         lines: [{ label: 'Owner homes, price index', color: C.blue, s: ix }] }) +
-      acsDollars(v) + stateStudy(ch);
+      acsBeside(v, money, 'Median home value (owners)') + stateStudy(ch);
   }
 
   function renterSec(ch) {
@@ -161,14 +165,14 @@
       lines: [{ label: 'Renter homes, 2000 dollars', color: C.households, s: r }], fmt: money }) +
       chart({ title: 'Renters: share of rental homes empty and for rent', answer: pct(first(vac).value) + ' in ' + first(vac).year + ' and ' + pct(last(vac).value) + ' in ' + last(vac).year + '. Lower means fewer choices for renters.',
         lines: [{ label: 'Rental vacancy rate', color: C.blue, s: vac }], fmt: pct }) +
-      acsDollars(r) + stateStudy(ch);
+      acsBeside(r, money, 'Median gross rent (renters)') + stateStudy(ch);
   }
 
   function qualitySec(ch) {
     var cr = series(ch, 'crowded'), pl = series(ch, 'no_plumbing');
     return chart({ title: 'Crowded homes and homes without full plumbing', answer: 'Homes lacking complete plumbing fell from ' + pct(first(pl).value) + ' in ' + first(pl).year + ' to ' + pct(last(pl).value) + ' in ' + last(pl).year + '. Crowding fell to ' + pct(at(cr, 1980)) + ' in 1980, rose to ' + pct(at(cr, 2000)) + ' in 2000 and was ' + pct(last(cr).value) + ' in ' + last(cr).year + '.',
       lines: [{ label: 'Lacking complete plumbing', color: C.purple, s: pl }, { label: 'More than one person per room', color: C.households, s: cr }], fmt: pct }) +
-      pastNote([cr, pl]) + '<p class="note">Crowding counts occupied homes and plumbing counts all homes, renter and owner. The state study does not have this chapter; it shows what Colorado fixed before cost became the problem.</p>';
+      pastNote([cr, pl]) + acsBeside(pl, pct, 'Homes lacking complete plumbing') + '<p class="note">Crowding counts occupied homes and plumbing counts all homes, renter and owner. The state study does not have this chapter; it shows what Colorado fixed before cost became the problem.</p>';
   }
 
   function affordSec(ch) {

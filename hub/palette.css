@@ -73,6 +73,7 @@
   /* Text and marks drawn on a coloured fill (buttons, bar labels, numbered circles) */
   --on-fill: #FFFFFF;
   --halo: #FFFFFF;        /* edge between map shapes and dots, and the outline behind map labels */
+  --map-outline: #6B7685; /* county outlines: 4.0:1 on --map-empty, 4.6:1 on white (WCAG 1.4.11, paul 6 Dec 2026 "hard to see county outlines") */
   --map-edge: var(--halo); /* edge between county and town shapes; slate in dark mode so pale shapes don't glow (Gemini round 15, pick 2) */
   --tip-bg: #1F2933;      /* map tooltips; text on it uses --on-fill */
   --shade: rgba(30, 41, 59, .3);
@@ -152,7 +153,7 @@
     --fair-bg: #1E242D; --own: #5EC9BC; --tint-own: #123B38; --diagram-fill: #18202A; --tint-line: #2E3E52;
     --text-green: #6FD3A6; --text-rust: #F2A27E; --text-blue: #9DB8F5; --text-amber: #B1A6F5; --text-red: #F59A9A;
     --c-green: #3DBB8C; --c-blue: #6EA6E0; --c-purple: #A88BD6; --c-amber: #D98BB8; --c-band: #2B4466;
-    --on-fill: #0B141E; --halo: #161D27; --tip-bg: #E6EBF0; --map-edge: #475569;
+    --on-fill: #0B141E; --halo: #161D27; --tip-bg: #E6EBF0; --map-edge: #475569; --map-outline: #7C8796;
     --shade: rgba(0, 0, 0, .6); --shade-soft: rgba(0, 0, 0, .35);
     --hero-bg: #1A2F47; --gold-text: #A9D6F7; --member-bg: #16324A; --member-line: #5DB4F0;
   }
@@ -167,7 +168,7 @@
     --fair-bg: #1E242D; --own: #5EC9BC; --tint-own: #123B38; --diagram-fill: #18202A; --tint-line: #2E3E52;
     --text-green: #6FD3A6; --text-rust: #F2A27E; --text-blue: #9DB8F5; --text-amber: #B1A6F5; --text-red: #F59A9A;
     --c-green: #3DBB8C; --c-blue: #6EA6E0; --c-purple: #A88BD6; --c-amber: #D98BB8; --c-band: #2B4466;
-    --on-fill: #0B141E; --halo: #161D27; --tip-bg: #E6EBF0; --map-edge: #475569;
+    --on-fill: #0B141E; --halo: #161D27; --tip-bg: #E6EBF0; --map-edge: #475569; --map-outline: #7C8796;
     --shade: rgba(0, 0, 0, .6); --shade-soft: rgba(0, 0, 0, .35);
     --hero-bg: #1A2F47; --gold-text: #A9D6F7; --member-bg: #16324A; --member-line: #5DB4F0;
   }

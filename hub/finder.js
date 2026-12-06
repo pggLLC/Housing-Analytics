@@ -1,5 +1,5 @@
 // Two free pages that finish the steps from a town to a deal (paul, 30 Oct "build finder and recommendation").
-//   #/finder           Opportunity Finder lite: every Colorado town and CDP on the facts that matter for 4% and 9%
+//   #/finder           Opportunity finder lite: every Colorado town and CDP on the facts that matter for 4% and 9%
 //                      tax credit deals, sortable and filterable. It sets no score: the live Finder's weighted
 //                      opportunity score (js/lihtc-opportunity-finder.js SCORE_WEIGHTS) stays on the live page,
 //                      and places with thin survey data always sort after the rest, never among the first.
@@ -133,7 +133,7 @@
     }).join('') + '</svg><span>' + keyVals.map(num).join(', ') + ' renters short</span></li>';
     return '<figure class="pres-map finder-map"><figcaption><span class="cc-kicker">Where the places are</span><strong>' + esc(finding) + '</strong><span class="note">' + num(shown.length) + ' places as filtered. Bigger dots have more renters short at or below 60% AMI. That count never falls below the gap at 30% AMI, so where it matches the 30% count, the whole gap is at the lowest incomes. Numbers mark the first eight in the list below, sorted by ' + esc(sortedBy.toLowerCase()) + '.</span></figcaption>' +
       '<div class="pm-frame"><svg viewBox="0 0 ' + MAP_W + ' ' + MAP_H + '"' + zoomAttr + ' role="group" aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(finding, 'Census ACS, HUD')) + '">' +
-      '<g fill="var(--map-empty)" stroke="var(--card)" stroke-width="1.5">' + outline + '</g>' + dots + nums + (metro ? K.metroBox() : '') + K.cities() + '</svg></div>' +
+      '<g fill="var(--map-empty)" stroke="var(--map-outline)" stroke-width="1" vector-effect="non-scaling-stroke">' + outline + '</g>' + dots + nums + (metro ? K.metroBox() : '') + K.cities() + '</svg></div>' +
       '<ul class="mk-legend"><li><i style="background:var(--c-blue)"></i>Basis boost (QCT or DDA)</li><li><i style="background:var(--c-green)"></i>No boost</li><li><i style="background:none;border:2px solid var(--muted)"></i>Thin survey data</li>' + sizeKey + '</ul>' +
       // Map kit part 3: the Denver metro close-up, the same dots at the same sizes, so the Front Range separates.
       (!metro ? '' : K.inset({ features: feats, dots: shown.slice().sort(function (a, b) { return (b.short60 || 0) - (a.short60 || 0); }).map(function (r) {
@@ -153,13 +153,14 @@
   var RANK_LINE = 'Ranked view, for members: one score from need, years since the last CHFA award, basis boost, population and local policy readiness, with weights you can change.';
   function viewSwitch(g) {
     var full = LIVE + 'lihtc-opportunity-finder.html' + (/^\d{5,7}$/.test(g || '') ? '?geoid=' + g : '');
-    return '<nav class="finder-views" aria-label="Finder view"><a aria-current="page">Compare on the facts <span class="fv-sub">no score</span></a>' +
-      '<a href="' + esc(full) + '">Ranked view <span class="access-tag">Members</span><span class="fv-sub">weighted score ↗</span></a></nav><p class="note finder-views-note">' + esc(RANK_LINE) + '</p>';
+    // The shared one-line switch (T.seg); what each view does goes in the line under it.
+    return T.seg('Finder view', [{ label: 'Compare on the facts', href: '#/finder' + (/^\d{5,7}$/.test(g || '') ? '?g=' + g : ''), current: true },
+      { label: 'Ranked view', href: full, members: true }], 'Compare on the facts sets no score. ' + esc(RANK_LINE), 'finder-views');
   }
   function finder(params) {
     var t = params.get('t') === '4' ? '4' : '9';
     var headFor = function (dated) { return T.head({
-      kind: 'tool', crumbs: T.trail('opportunities', 'Opportunity Finder'), title: 'Opportunity Finder',
+      kind: 'tool', crumbs: T.trail('opportunities', 'Opportunity finder'), title: 'Opportunity finder', step: { at: '#/finder' },
       answer: 'Every Colorado town and CDP on the facts that matter for a ' + t + '% tax credit deal. Free. It sets no score: sort by what matters to you.',
       dated: dated
     }) + viewSwitch(params.get('g')); };
@@ -194,9 +195,9 @@
 
     var sortedBy = COLS.filter(function (c) { return c[0] === sort; })[0][1];
     var toggles = '<div class="finder-controls">' +
-      '<nav class="region-nav" aria-label="Deal type">' + [['9', '9% competitive'], ['4', '4% with bonds']].map(function (o) {
-        return '<a href="' + esc(finderHref(params, { t: o[0], sort: '' })) + '"' + (o[0] === t ? ' aria-current="true"' : '') + '>' + o[1] + '</a>';
-      }).join('') + '</nav>' +
+      T.seg('Deal type', [['9', '9% competitive'], ['4', '4% with bonds']].map(function (o) {
+        return { label: o[1], href: finderHref(params, { t: o[0], sort: '' }), current: o[0] === t };
+      }), '', 'finder-type') +
       '<nav class="region-nav" aria-label="Filters">' +
       '<a href="' + esc(finderHref(params, { boost: boost ? '' : '1' })) + '"' + (boost ? ' aria-current="true"' : '') + '>Basis boost (QCT or DDA)</a>' +
       '<a href="' + esc(finderHref(params, { nm: nm ? '' : '1' })) + '"' + (nm ? ' aria-current="true"' : '') + '>Non-metro counties</a>' +
@@ -218,11 +219,11 @@
         '<td class="num"><span class="tier tier-' + (r.strength === 'strong' ? 'good' : r.strength === 'mixed' ? 'fair' : 'use_with_caution') + '">' + STRENGTH[r.strength] + '</span></td></tr>';
     }).join('') + '</tbody></table></div>';
 
-    return headFor(Object.assign({}, x.data, shared.data)) + global.LabHna.stepPath(true, '#/finder') + toggles + '<p class="chapter-finding">' + esc(why) + '</p>' +
+    return headFor(Object.assign({}, x.data, shared.data)) + toggles + '<p class="chapter-finding">' + esc(why) + '</p>' +
       '<p class="count" role="status">' + (rows.length > 150 ? 'Showing 150 of ' + rows.length : rows.length) + ' places, sorted by ' + esc(sortedBy.toLowerCase()) + '.' + (hide ? ' ' + thinCount + ' places with thin survey data are hidden.' : ' Places with thin survey data come after the rest.') + ' Thin data means we know less about a place, not that its need is lower.</p>' + townMap(rows, x.data, sortedBy) + table +
       '<p class="metric-source">' + Pl.srcLine([['HUD QCT and DDA designations, ' + esc(String(x.data.dda.designationYear || '')), 'https://www.huduser.gov/portal/datasets/qct.html'], ['CHFA Housing Tax Credit property list, ' + String(shared.data.lihtc.fetchedAt).slice(0, 10), shared.data.lihtc.source], ['Census ACS 2020–2024', Pl.SRC.acsGap], ['Census TIGER 2024 place and tract boundaries', 'https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html']]) + '</p>' +
-      '<div class="callout">These are facts, not a ranking or a prediction of CHFA points. A Small Area DDA counts only for a site inside the ZIP. Awards match by city name, so a project listed under a neighboring city is not counted here. The full Opportunity Finder adds COHO’s weighted screen, maps and local support.</div>' +
-      T.next('Next', [{ href: '#/market', label: 'Rental market check for a place' }, { href: LIVE + 'lihtc-opportunity-finder.html' + (/^\d{5,7}$/.test(params.get('g') || '') ? '?geoid=' + params.get('g') : ''), label: 'Full Opportunity Finder ↗', secondary: true }]);
+      '<div class="callout">These are facts, not a ranking or a prediction of CHFA points. A Small Area DDA counts only for a site inside the ZIP. Awards match by city name, so a project listed under a neighboring city is not counted here. The full Opportunity finder adds COHO’s weighted screen, maps and local support.</div>' +
+      T.next('Next', [{ href: '#/market', label: 'Rental market check for a place' }, { href: LIVE + 'lihtc-opportunity-finder.html' + (/^\d{5,7}$/.test(params.get('g') || '') ? '?geoid=' + params.get('g') : ''), label: 'Full Opportunity finder ↗', secondary: true }]);
   }
   document.addEventListener('input', function (ev) {
     var form = ev.target.form;
@@ -475,9 +476,9 @@
     // Opened with no place (recommendation.html, or the menu): the step bar still shows, saying no place is
     // picked yet, so the page is the same seventh step as when a place is open (launch audit, 25 Nov).
     if (!g) return M.picker('recommendation', 'Recommendation', 'What the public data says a Colorado town or county needs, one conclusion at a time, and how sure it is. Free.', params.get('q'), 'deal', '',
-      global.LabHna && global.LabHna.stepPath ? global.LabHna.stepPath(true, '#/recommendation') : '');
+      { at: '#/recommendation' });
     var entry = Pl.entryFor(g), title = 'Recommendation';
-    var headOnly = function (body) { return T.head({ kind: 'tool', crumbs: T.trail('deal', title), title: title }) + body; };
+    var headOnly = function (body) { return T.head({ kind: 'tool', crumbs: T.trail('deal', title), title: title, step: { at: '#/recommendation', geoid: g } }) + body; };
     if (!entry && Pl.entryPending && Pl.entryPending(g)) return headOnly('<p role="status" class="note">Loading the public data…</p>');
     if (!entry) return headOnly('<p class="callout">No Colorado place has the ID ' + esc(g) + '.</p>');
     var RC = global.RecommendationContract, TZ = global.TransitZone;
@@ -503,12 +504,12 @@
         }).join('') + '</tbody></table></div></details></article>';
     }).join('');
     return T.head({
-      kind: 'tool', crumbs: T.trail('deal', title, [{ label: 'Pick a place', href: '#/recommendation' }]), title: 'Recommendation: ' + entry.label,
+      kind: 'tool', crumbs: T.trail('deal', title, [{ label: 'Pick a place', href: '#/recommendation' }]), title: 'Recommendation: ' + entry.label, step: { at: '#/recommendation', geoid: g },
       answer: 'What the public data says ' + esc(shortName(entry.label)) + ' needs, one question at a time. Each answer says how much weight it can bear.',
       // Gemini round 16, page 06 (paul 11-06 "fix the gaps"): the first phone screen shows the gap the place's
       // homes leave at each income, the same ladder as its county overview, read from the same gap files.
       strip: ladderFor(g)
-    }) + T.printBar() + global.LabHna.stepPath(true, '#/recommendation', g) +
+    }) + T.printBar() +
       '<section class="rec-headline rec-card-' + esc(h.state) + '"><p class="rec-q">The direction</p><h2>' + esc(h.verdict) + ' ' + chip(h.state) + '</h2><p>' + esc(h.plain) + '</p></section>' +
       '<div class="rec-cards">' + cards + '</div>' +
       recorded(r, g, sel, saved) + figureSources(r, g) +

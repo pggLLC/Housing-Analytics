@@ -15,8 +15,8 @@
   var LIVE = global.LAB_LIVE != null ? global.LAB_LIVE : 'https://cohoanalytics.com/';
   var C = Viz.COLORS;
 
-  function waiting(title, s) {
-    return T.head({ kind: 'data', crumbs: T.trail('places', title), title: title }) +
+  function waiting(title, s, step) {
+    return T.head({ kind: step ? 'tool' : 'data', crumbs: T.trail('places', title), title: title, step: step }) +
       (s.error ? '<p class="callout">' + esc(s.error) + '</p>' : '<p role="status" class="note">Loading the data…</p>');
   }
   function pct1(v) { return v == null ? null : (Math.round(v * 10) / 10).toFixed(1) + '%'; }
@@ -108,16 +108,16 @@
     // Scenarios (step 5 of the old seven; since 4 Dec 2026 a part of step 2, Housing needs): the bar shows from the first draw, so nothing moves when the forecast loads. With
     // no place in the address the builder opens on the working place, as every other step does.
     var St = global.LabStep, asked = params.get('g'), work = St && St.working ? St.working() : null;
-    var bar = St ? St.path(true, '#/places/scenario', asked && /^08\d{3}(\d{2})?$/.test(asked) ? asked : undefined) : '';
-    if (!s.data) return waiting(title, s) + bar;
+    var step = { at: '#/places/scenario', geoid: asked && /^08\d{3}(\d{2})?$/.test(asked) ? asked : undefined };
+    if (!s.data) return waiting(title, s, step);
     var SB = global.ScenarioBuilder, CCM = global.CohortComponentModel;
     var head = T.head({
-      kind: 'tool', crumbs: T.trail('places', title), title: title,
+      kind: 'tool', crumbs: T.trail('places', title), title: title, step: step,
       answer: free ? 'How many homes a Colorado county, town or CDP would need on the state forecast, with half its migration, or with one and a half times its migration.'
         : 'Change the State Demography Office forecast for any Colorado county, town or CDP and see how many homes it would need.',
       meta: free ? 'Three fixed cases from the State Demography Office’s cohort model. The state forecast case matches the needs assessment.'
         : 'The State Demography Office’s cohort model. At 100% on every setting the figures match the needs assessment.'
-    }) + bar;
+    });
     if (!SB || !CCM) return head + '<p class="callout">The forecast model did not load.</p>';
     var g = asked || (work && work.geoid) || '08077';
     var r = rankList(s.data.ranking).filter(function (x) { return x.geoid === g; })[0];

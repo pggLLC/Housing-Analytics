@@ -1027,9 +1027,9 @@
     unkeep();
     follow();
     var sale = kind === 'sale' && global.LabDealQuickSale;
-    var tabs = global.LabDealQuickSale ? '<div class="seg quick-kind" role="group" aria-label="Kind of deal">' + [['rental', 'Rental tax credit'], ['sale', 'Homes for sale']].map(function (k) {
-      return '<button type="button" data-quick-kind="' + k[0] + '" aria-pressed="' + ((sale ? 'sale' : 'rental') === k[0]) + '">' + k[1] + '</button>';
-    }).join('') + '</div>' : '';
+    var tabs = global.LabDealQuickSale ? global.LabTpl.seg('Kind of deal', [['rental', 'Rental tax credit'], ['sale', 'Homes for sale']].map(function (k) {
+      return { label: k[1], attrs: ' data-quick-kind="' + k[0] + '"', current: (sale ? 'sale' : 'rental') === k[0] };
+    }), '', 'quick-kind') : '';
     if (sale) return '<section class="tool-section quick" aria-labelledby="quick-title"><h2 id="quick-title">Quick estimate: homes for sale</h2>' + tabs +
       '<p>Can buyers afford what the homes cost to build? Pick a county, a cost, the homes and the buyers’ income. No project needed.</p>' + global.LabDealQuickSale.view() + '</section>';
     var head = '<section class="tool-section quick" aria-labelledby="quick-title"><h2 id="quick-title">Quick estimate: rental tax credit deal</h2>' + tabs +

@@ -221,7 +221,7 @@
   var NO_LIHTC_CREDITS = 'No LIHTC credits — CHFA allocates all Colorado housing tax credits; this rent setting is not a CHFA LIHTC deal';
   var OUTPUT_PATHS = {
     eligibleBasis: ['eligibleBasis'], annualCredits: ['annualCredits'], creditEquity: ['equity'],
-    stateCreditEquity: ['stateEquity'],
+    stateCreditEquity: ['stateEquity'], mihtcEquity: ['creditStack.mihtc'],
     annualRents: ['annualRents'], developerFee: ['devFeeTotal'], deferredDeveloperFee: ['deferredDevFee'],
     stabilizedNoi: ['noi'], mortgageConstant: ['mc', 'percent4'], firstMortgage: ['mortgage'],
     annualDebtService: ['annualDebtService'], dscr: ['baseDSCR', 'ratio'],

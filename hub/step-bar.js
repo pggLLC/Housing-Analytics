@@ -162,26 +162,35 @@
   // js/components/workflow-progress.js getDoneSteps reads it: a step saved for another place does not count). Visiting
   // a page is not evidence, so with no project nothing is done (UX review, 6 Dec 2026: done, current and to-do states).
   var DONE_KEYS = ['jurisdiction', 'hsa', 'market', 'deal', 'recommendation'];
-  function doneSteps() {
+  // shown: the place the bar names. A project for another place marks nothing here (Codex P2 on HA #3255: a Mesa
+  // County project's done steps showed as done on a Boulder County study opened by address).
+  function doneSteps(shown) {
     var WS = global.WorkflowState, proj = null;
     try { proj = WS && typeof WS.getActiveProject === 'function' ? WS.getActiveProject() : null; } catch (e) { proj = null; }
     if (!proj) return [];
     var here = proj.jurisdiction && proj.jurisdiction.geoid;
+    if (shown && here && String(shown) !== String(here)) return [];
     return DONE_KEYS.map(function (k, i) {
       var d = proj[k] || (proj.steps && proj.steps[k]);
       var elsewhere = d && d.savedForGeoid && here && String(d.savedForGeoid) !== String(here);
       return d && d.completedAt && !elsewhere ? i : -1;
     }).filter(function (i) { return i > -1; });
   }
-  function stepPath(away, at, geoid) {
+  // title: the page's own title. When it names the working place, the bar doesn't name it again (paul, 6 Dec 2026:
+  // "do we really need fruita twice?"); it keeps the step and a Change place link. The slim bar that shows once the
+  // title has scrolled away still names the place.
+  function stepPath(away, at, geoid, title) {
     var w = geoid ? setWorking(geoid) || { geoid: geoid, label: geoid } : working();
     var g = w ? encodeURIComponent(w.geoid) : '';
-    var prod = product();
+    // The Buyer market check and the Quick for-sale estimate are for-sale steps whatever product was picked, so their
+    // bar walks the for-sale path (one page top, 6 Dec 2026). A mixed project keeps its rental path and "also" line.
+    var chosen = product(), prod = chosen;
+    if ((at === '#/for-sale' || at === '#/sale-deal') && prod !== 'mixed') prod = 'for-sale';
     // On the public site a step whose tool is for members opens its free version (paul, 3 Dec 2026, "now me 3, 4
     // and 5"): Market Analysis opens the free Market check, and for for-sale homes Ownership Need and the For-Sale
     // Market Study open the free For-sale and ownership page. Members keep the full tools.
     var free = !!(global.LabShell && global.LabShell.memberOnly && global.LabShell.memberOnly());
-    var hereAt = -1, hereName = '', done = doneSteps(), hrefs = [], names = [];
+    var hereAt = -1, hereName = '', done = doneSteps(w && w.geoid), hrefs = [], names = [];
     var items = PATH.map(function (s, i) {
       // Named for the tool it opens (nav review, 4 Dec 2026), under the menu's names (one menu, 4 Dec 2026): the free
       // Rental market check, or the members' Market study. On the public site the bar never says "live site": it is one.
@@ -207,12 +216,13 @@
       var here = s[2] === 'here', live = !s[2];
       if (here) { hereAt = i; hereName = s[0]; }
       // Step 1 is done once a place is picked (paul, 6 Dec 2026: "the pick a place doesn't feel like it matches the
-      // others once the place is picked"): the same check as any done step, with the place under its name.
+      // others once the place is picked"): the same check as any done step. The place itself is named once, on the
+      // Working-on line (one page top, 6 Dec 2026); Clear lives on the place picker (#/places).
       var picked = i === 0 && !!w;
-      var isDone = done.indexOf(i) > -1 || picked;
+      // The step this page is shows as current, even once done, so "you are here" looks the same on every step.
+      var isDone = (done.indexOf(i) > -1 || picked) && !here;
       names[i] = s[0]; hrefs[i] = here ? null : live ? LIVE() + withPlace(s[3], g) : go(s[2]);
-      var label = '<span class="sp-n" aria-hidden="true">' + (isDone ? '✓' : i + 1) + '</span><span class="sp-title">' + esc(s[0]) + (isDone ? '<span class="sp-sr"> (done)</span>' : '') + (live && !global.LAB_PORT ? ' <span class="live-tag">live site ↗</span>' : '') + '</span>' +
-        (picked ? '<span class="sp-picked">' + esc(w.label) + ' · <span class="sp-change">Change</span></span>' : '') +
+      var label = '<span class="sp-n" aria-hidden="true">' + (isDone ? '✓' : i + 1) + '</span><span class="sp-title">' + esc(s[0]) + (isDone ? '<span class="sp-sr"> (done)</span>' : '') + (live && !global.LAB_PORT ? ' <span class="live-tag" aria-hidden="true">↗</span><span class="sp-sr"> (opens the live site)</span>' : '') + '</span>' +
         '<span class="sp-text">' + esc(s[1]) + '</span>' + (here ? '<span class="sp-here">You are here</span>' : '');
       return '<li class="' + [here ? 'sp-current' : '', isDone ? 'sp-done' : ''].filter(Boolean).join(' ') + '"' + (here ? ' aria-current="step"' : '') + '>' +
         (here ? '<span class="sp-box">' + label + '</span>' : '<a class="sp-box" href="' + esc(live ? LIVE() + withPlace(s[3], g) : go(s[2])) + '">' + label + '</a>') + '</li>';
@@ -222,20 +232,22 @@
     var ownAlso = OWN_ALSO.map(function (x) { return '<a href="' + esc(LIVE() + withPlace(x[1], g)) + '">' + esc(x[0]) + '</a>'; });
     var also = prod === 'mixed' ? '<p class="sp-also">For the for-sale homes, also: ' + Object.keys(OWN).map(function (i) {
       return '<a href="' + esc(OWN[i][3] ? go(placed(OWN[i][3], w)) : LIVE() + withPlace(OWN[i][2], g)) + '">' + esc(+i === 2 ? 'Full for-sale market study' : OWN[i][0]) + '</a> (step ' + (+i + 1) + ')';
-    }).concat(ownAlso).join(' · ') + '</p>' : prod === 'for-sale' ? '<p class="sp-also">Also for homes for sale: ' + ownAlso.join(' · ') + '</p>' : '';
+    }).concat(ownAlso).join(' · ') + '</p>' : chosen === 'for-sale' ? '<p class="sp-also">Also for homes for sale: ' + ownAlso.join(' · ') + '</p>' : '';
     // One line says where you are: the step, and the place, with a way to change or clear it. The same line rides
     // at the top of the screen once the bar scrolls away (bindStepBar).
     var step = hereAt > -1 ? '<span class="sp-of">Step ' + (hereAt + 1) + ' of ' + PATH.length + ' · <strong>' + esc(hereName || PATH[hereAt][0]) + '</strong></span>' : '';
-    var place = '<span class="sp-place">' + (w ? 'Working on: <strong>' + esc(w.label) + '</strong> <a href="' + esc(go('#/places')) + '">Change</a>' + (geoid ? '' : ' <button type="button" class="sp-clear" data-sp-clear="1">Clear</button>')
+    var place = '<span class="sp-place">' + (w ? 'Working on: <strong>' + esc(w.label) + '</strong> · <a href="' + esc(go('#/places')) + '">Change</a>'
       : '<span class="sp-none">No place picked yet.</span> <a class="sp-need" data-sp-need="1" href="' + esc(go('#/places')) + '">' + NEED + '</a>') + '</span>';
     var where = step + place;
+    var named = w && title && String(title).indexOf(w.label) > -1;
+    var top = named ? step + '<span class="sp-place"><a class="sp-change" href="' + esc(go('#/places')) + '">Change place</a></span>' : where;
     // The next step as a button on a phone (UX review, 6 Dec 2026): the step after this one, or the first step not
     // done when no step is marked here.
     var ni = hereAt > -1 ? hereAt + 1 : PATH.map(function (x, i) { return i; }).filter(function (i) { return done.indexOf(i) < 0; })[0];
     var nextBtn = ni != null && ni < PATH.length && hrefs[ni] ? '<p class="sp-next"><a class="sp-next-link" href="' + esc(hrefs[ni]) + '">Next: ' + esc(names[ni]) + ' →</a></p>' :
       // On the last step the same row goes back one step, so the bar keeps its height from step to step.
       hereAt > 0 && hrefs[hereAt - 1] ? '<p class="sp-next"><a class="sp-next-link sp-back" href="' + esc(hrefs[hereAt - 1]) + '">← Back: ' + esc(names[hereAt - 1]) + '</a></p>' : '';
-    return '<nav class="step-path' + (hereAt > -1 ? ' sp-has-here' : '') + '" aria-label="From a town to a deal, ' + PATH.length + ' steps"><p class="sp-where">' + where +
+    return '<nav class="step-path' + (hereAt > -1 ? ' sp-has-here' : '') + '" aria-label="From a town to a deal, ' + PATH.length + ' steps"><p class="sp-where">' + top +
       '<button type="button" class="sp-all" data-sp-all="1" aria-expanded="false">All ' + PATH.length + ' steps</button></p><ol>' + items.join('') + '</ol>' + nextBtn + also + '</nav>' +
       '<div class="sp-sticky" data-sp-sticky="1" hidden><p class="sp-where">' + where + '<a class="sp-up" href="#" data-sp-up="1">Steps</a>' +
       '<button type="button" class="sp-toggle" data-sp-fold="1" aria-expanded="' + (spFolded() ? 'false' : 'true') + '">' + (spFolded() ? 'Show steps' : 'Hide') + '</button></p></div>';
