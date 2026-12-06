@@ -61,8 +61,11 @@ const indexHtml = readRel('places/index.html');
 const liCount = (indexHtml.match(/<li>/g) || []).length;
 assert(liCount >= 400,
   'index has ≥400 list items (found ' + liCount + ')');
-assert(/<h1>Colorado places/.test(indexHtml),
-  'index has the Colorado places heading');
+// Agreement, not copy: the heading's count must equal the generated pages.
+const h1 = (indexHtml.match(/<h1[^>]*>([^<]*)<\/h1>/) || [])[1] || '';
+const h1Count = Number((h1.match(/\((\d+)\)/) || [])[1]);
+assert(h1Count === pageFiles.length,
+  'index heading count (' + h1 + ') equals the ' + pageFiles.length + ' generated place pages');
 
 console.log('\n[test] Erie (cross-county) page surfaces disclosure');
 // Erie's geoid is 0824950
