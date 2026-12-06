@@ -1,20 +1,17 @@
 {
  "meta": {
   "title": "Colorado housing then and now (statewide)",
-  "generated": "2026-12-05T06:11:50Z",
-  "read": "2026-12-05",
+  "generated": "2026-12-06T03:29:26Z",
+  "read": "2026-12-06",
   "builder": "scripts/history/build_colorado_decades.py",
   "frame": "Chapters follow the Colorado statewide housing needs assessment (DOLA, Nov 2026).",
   "rule": "A chapter is shown only with at least 4 dated statewide points.",
-  "dollars": "Census inflation-adjusted values and rents are in 2000 dollars (CPI-U-RS), as published.",
+  "dollars": "Census inflation-adjusted values and rents are in 2000 dollars (CPI-U-RS), as published. The ACS point after 2000 is moved to 2000 dollars by COHO with CPI-U.",
+  "past_2000": "Census history tables end in 2000 (plumbing in 1990). Where the ACS 5-year estimate measures the same thing, it is the line's last point; where its definition or universe differs (plumbing, home value, gross rent) it is acs_today beside the line, with the break stated. Yearly lines (FRED) run to their latest year.",
   "not_yet": [
    {
     "chapter": "Homelessness",
     "why": "HUD point-in-time counts (from 2007) block automated download."
-   },
-   {
-    "chapter": "Regions and counties",
-    "why": "County tables 1940-1990 need NHGIS (IPUMS API key)."
    }
   ],
   "sources": [
@@ -33,6 +30,10 @@
    {
     "name": "Census Bureau ACS 5-year, via data/census-acs-state.json",
     "url": "https://www.census.gov/programs-surveys/acs"
+   },
+   {
+    "name": "Census Bureau ACS 5-year detailed tables, via Census Reporter",
+    "url": "https://censusreporter.org/profiles/04000US08-colorado/"
    }
   ]
  },
@@ -241,6 +242,14 @@
        "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-livealone/livealone-rates.txt",
        "quote": "Colorado 26.3% 26.6% 23.5% 18.0% 15.5% 12.5% 11.5%",
        "column": "2000"
+      },
+      {
+       "year": 2024,
+       "value": 28.6,
+       "vintage": "ACS 5-year 2020 to 2024",
+       "calc": "one-person households / households: B11001008 679,604 / B11001001 2,374,218",
+       "source_url": "https://censusreporter.org/data/table/?table=B11001&geo_ids=04000US08",
+       "measure_note": "ACS 5-year estimate, same measure as the Census history table"
       }
      ]
     }
@@ -1107,6 +1116,14 @@
        "value": 19.9,
        "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-units/units2000.txt",
        "quote": "Colorado 1,122,331 62.1% 114,410 6.3% 105,516 5.8% 359,992 19.9% 102,582 5.7% 3,206 0.2%"
+      },
+      {
+       "year": 2024,
+       "value": 22.6,
+       "vintage": "ACS 5-year 2020 to 2024",
+       "calc": "homes in buildings of 5+ units / all homes: B25024006 113,556 + B25024007 148,339 + B25024008 135,437 + B25024009 188,669 / B25024001 2,589,053",
+       "source_url": "https://censusreporter.org/data/table/?table=B25024&geo_ids=04000US08",
+       "measure_note": "ACS 5-year estimate, same measure as the Census history table"
       }
      ]
     },
@@ -1133,6 +1150,14 @@
        "value": 5.7,
        "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-units/units2000.txt",
        "quote": "Colorado 1,122,331 62.1% 114,410 6.3% 105,516 5.8% 359,992 19.9% 102,582 5.7% 3,206 0.2%"
+      },
+      {
+       "year": 2024,
+       "value": 3.5,
+       "vintage": "ACS 5-year 2020 to 2024",
+       "calc": "mobile homes / all homes: B25024010 90,394 / B25024001 2,589,053",
+       "source_url": "https://censusreporter.org/data/table/?table=B25024&geo_ids=04000US08",
+       "measure_note": "ACS 5-year estimate, same measure as the Census history table"
       }
      ]
     },
@@ -1183,6 +1208,14 @@
        "value": 4.0,
        "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-vacation/vacation2000.txt",
        "quote": "Colorado 1,808,037 72,712 4.0% 449"
+      },
+      {
+       "year": 2024,
+       "value": 3.8,
+       "vintage": "ACS 5-year 2020 to 2024",
+       "calc": "vacant for seasonal use / all homes: B25004006 97,810 / B25001001 2,589,053",
+       "source_url": "https://censusreporter.org/data/table/?table=B25004,B25001&geo_ids=04000US08",
+       "measure_note": "ACS 5-year estimate, same measure as the Census history table"
       }
      ]
     },
@@ -1540,7 +1573,18 @@
        "quote": "Colorado $166,600 $105,700 $126,900 $66,400 $60,600 $43,300 $21,800",
        "column": "2000"
       }
-     ]
+     ],
+     "acs_today": {
+      "year": 2024,
+      "value": 296100.0,
+      "vintage": "ACS 5-year 2020 to 2024",
+      "source_url": "https://censusreporter.org/data/table/?table=B25077&geo_ids=04000US08",
+      "calc": "ACS median home value 539,400 (2024 dollars) x CPI-U 2000 172.2 / CPI-U 2024 313.69",
+      "measure_note": "ACS 5-year estimate moved to 2000 dollars by COHO with CPI-U (the Census table used CPI-U-RS); a different set of homes from the Census line",
+      "cpi_source": "https://fred.stlouisfed.org/series/CPIAUCNS",
+      "definition_break": "The Census history counts owner-occupied single-family homes on less than ten acres with no business or medical office on the property; the ACS median counts every owner-occupied home, condos and mobile homes included.",
+      "break_source": "https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2016.html"
+     }
     },
     {
      "id": "price_index",
@@ -2275,7 +2319,18 @@
        "quote": "Colorado $671 $534 $499 $422 $355 $238 $230",
        "column": "2000"
       }
-     ]
+     ],
+     "acs_today": {
+      "year": 2024,
+      "value": 967.0,
+      "vintage": "ACS 5-year 2020 to 2024",
+      "source_url": "https://censusreporter.org/data/table/?table=B25064&geo_ids=04000US08",
+      "calc": "ACS median gross rent 1,761 (2024 dollars) x CPI-U 2000 172.2 / CPI-U 2024 313.69",
+      "measure_note": "ACS 5-year estimate moved to 2000 dollars by COHO with CPI-U (the Census table used CPI-U-RS); a different set of homes from the Census line",
+      "cpi_source": "https://fred.stlouisfed.org/series/CPIAUCNS",
+      "definition_break": "The Census history leaves out one-family houses on ten or more acres; the ACS median does not, and the Census Bureau marks the two rent figures as not to be compared.",
+      "break_source": "https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2016.html"
+     }
     },
     {
      "id": "rental_vacancy",
@@ -2630,6 +2685,14 @@
        "value": 4.6,
        "source_url": "https://www2.census.gov/programs-surveys/decennial/tables/time-series/coh-crowding/crowding2000.txt",
        "quote": "Colorado 1,658,238 75,587 4.6% 35,278 2.1%"
+      },
+      {
+       "year": 2024,
+       "value": 2.4,
+       "vintage": "ACS 5-year 2020 to 2024",
+       "calc": "more than 1.00 person per room / occupied homes: B25014005 15,555 + B25014006 4,400 + B25014007 1,080 + B25014011 21,375 + B25014012 11,888 + B25014013 2,489 / B25014001 2,374,218",
+       "source_url": "https://censusreporter.org/data/table/?table=B25014&geo_ids=04000US08",
+       "measure_note": "ACS 5-year estimate, same measure as the Census history table"
       }
      ]
     },
@@ -2681,10 +2744,20 @@
        "quote": "CO 1,465,571 11,778 0.8% 1,147,652 21,029 1.8%",
        "column": "1990"
       }
-     ]
+     ],
+     "acs_today": {
+      "year": 2024,
+      "value": 0.8,
+      "vintage": "ACS 5-year 2020 to 2024",
+      "calc": "lacking complete plumbing / all homes: B25047003 20,085 / B25047001 2,589,053",
+      "source_url": "https://censusreporter.org/data/table/?table=B25047&geo_ids=04000US08",
+      "measure_note": "ACS 5-year estimate; a different definition from the Census line",
+      "definition_break": "The Census history counted a home as lacking complete plumbing if it lacked hot and cold piped water, a bathtub or shower, or a flush toilet. The ACS dropped the flush toilet from its definition in 2016, and the Census Bureau warns the two are not directly comparable.",
+      "break_source": "https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data/2016.html"
+     }
     }
    ],
-   "dated_points": 7,
+   "dated_points": 8,
    "meets_rule": true
   },
   {
