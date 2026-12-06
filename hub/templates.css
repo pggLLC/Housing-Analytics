@@ -121,7 +121,8 @@ html:not(.coho-team) .mega-group[data-team-only] { display: none; }
 /* Not the top bar's current-link underline and bold (shell.css, visual-pass.css .site-nav a[aria-current="page"]). */
 .site-nav .mega-group a[aria-current="page"] { border-bottom: 0; font-weight: inherit; color: var(--ink); }
 .mega-here { font-size: 12px; font-weight: 700; color: var(--pine); }
-.mega-pick { margin-left: .4rem; font-size: 12px; font-weight: 600; color: var(--muted); }
+/* Slate, not --muted, for the same reason as the Members tag: --muted is 4.2:1 on the tinted hover and "You are here" row (HA #3243 contrast audit). */
+.mega-pick { margin-left: .4rem; font-size: 12px; font-weight: 600; color: var(--ink-soft); }
 .live-tag { font-size: 11px; font-weight: 600; letter-spacing: .02em; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0 .45rem; background: var(--card); }
 
 @media (max-width: 1280px) {

@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "850913c972417f249769cd2553386d341a86caf3",
+  "commit": "bff0618815a1e25beb44a2ca145752ccaac5d7b5",
   "dirty": false
  },
  "files": {
@@ -113,7 +113,7 @@
   "hub/places.js": "2a9d1a83a90b1ede7c16b9313023ccea0fed83961a5cb81ca692adb6e0fcae30",
   "hub/policy-more.js": "fec9e4285efde42475a165e1f8ead545c0072d3b5cada402ef2c3d17a14ab9d4",
   "hub/policy.js": "3c744f290ee3e3257be13b8d363375821c6270adb6620d183afa1838efa720ee",
-  "hub/profile.css": "d18e7355133687b3c43099751dc234a12da6cbfe743fb65d932e414e171015a2",
+  "hub/profile.css": "9e85e344dcec384c243ec26a9ccea6ae128893c8f30c102434676ddea9f2a883",
   "hub/project-store.js": "f05e2135eb76a37550cc142ccbd552e35712bc83836e0a7125389ea69de5ff91",
   "hub/redraw.js": "0aa306638ac0e4dd3ca9a88c54459bdf16d7f486ae4c3ed3472c23e532622c16",
   "hub/rent-income.css": "18df821d5b2db2727c1bd868e7193e4c01c70d3464555236d2152b659639112f",
@@ -128,7 +128,7 @@
   "hub/start-numbers.js": "25ff4c93d940453dfbff5fbef207db487718d8dcb37c11cab1a447abeb9b67a3",
   "hub/step-bar.js": "91d30a1584fdcde0329f1c787de7b50f4717b93431570e7d626f43e6355c5ac8",
   "hub/strength.js": "a3785e656a3cdbcdc0ec83ab77252a76657be6f1e686e7002f852d921590e6a9",
-  "hub/templates.css": "c3e0458d17cee34999503bead07fa6e6c343466c130d4e5e39eb672d8b6933a6",
+  "hub/templates.css": "5152c1812aa7d0da5687655292d1b951c6c7567bbbd6ae9b81d2a9610da7ff54",
   "hub/templates.js": "d978fb5ddd3727bdc9b22152744c96333caa50e30c0750acb5d9968e4285993a",
   "hub/terms.js": "382446088e246d4aec607fd9e8e4978c6e888f81811cab9b12a0d964ee04e74c",
   "hub/text-fit.css": "2f9a594ab90789848a6c65c024c9490b05d731b17cf57a31bc57a2a02a67455a",
