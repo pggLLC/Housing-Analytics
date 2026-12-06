@@ -89,7 +89,11 @@ const headingBad = [];
 let headingCount = 0;
 for (const file of GUIDES) {
   for (const m of read(file).matchAll(/<h([123])\b[^>]*>([\s\S]*?)<\/h\1>/g)) {
-    const text = m[2].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&middot;/g, '·').replace(/&#39;|&rsquo;/g, "'").replace(/\s+/g, ' ').trim();
+    // Text only, never markup: tags are dropped until none is left, then entities are decoded in one pass.
+    let raw = m[2], prev;
+    do { prev = raw; raw = raw.replace(/<[^>]*>/g, ''); } while (raw !== prev);
+    const ENT = { '&amp;': '&', '&middot;': '·', '&#39;': "'", '&rsquo;': "'" };
+    const text = raw.replace(/&(amp|middot|#39|rsquo);/g, (e) => ENT[e]).replace(/\s+/g, ' ').trim();
     if (!text) continue;
     headingCount++;
     if (!headingCase(text)) headingBad.push(file + ': ' + text);
