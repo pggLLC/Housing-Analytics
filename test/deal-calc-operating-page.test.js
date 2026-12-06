@@ -52,7 +52,9 @@ async function test(name, fn) {
     assert.ok(noteText.includes("CHFA's minimum of " + money(floor) + ' a unit excluding reserves'), 'floor matches rules.pupa_minimum');
     assert.deepEqual([...noteEl.querySelectorAll('a')].map((a) => a.getAttribute('href')), ex.sources.map((x) => x.url), 'links are the recorded sources');
     assert.match(ex.sources[1].label, /\$5,500/); assert.ok(noteText.includes('about $5,500 a unit'), 'the Round Two figure matches its source label');
-    assert.match(text(p, 'dc-op-utilities-note'), /Market Analysis/);
+    // The note sends the user to the market study page by that page's own name (its title).
+    const study = (/<title>([^|<]+?)\s*\|/.exec(require('fs').readFileSync(require('path').join(__dirname, '..', 'market-analysis.html'), 'utf8')) || [])[1];
+    assert.ok(study && text(p, 'dc-op-utilities-note').includes(study), 'the utilities note names the market study page: ' + study);
     assert.deepEqual(p.errors, []);
   });
 

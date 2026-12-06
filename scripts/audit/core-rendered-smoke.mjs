@@ -142,7 +142,8 @@ const FLOWS = [
   {
     name: 'Deal Calculator',
     path: '/deal-calculator.html',
-    mustContain: ['Deal Calculator', 'Project Inputs'],
+    // Case-free, so a sentence-case heading still passes (part 3b, 6 Dec 2026): the page's h1 and its first input group.
+    mustContain: [{ anyCase: 'Deal calculator', agreesWith: 'deal-calculator.html h1' }, { anyCase: 'Project inputs', agreesWith: 'js/deal-calculator.js inputs legend' }],
     requiredSelectors: ['#dealCalcMount', '#dc-calc-grid', '#dc-inputs-col'],
   },
   {

@@ -40,7 +40,9 @@ assert(hnaIdx >= 0, 'deal-calculator.html loads HNA ownership need module');
 assert(dcIdx >= 0, 'deal-calculator.html loads deal-calculator.js');
 assert(hnaIdx < dcIdx, 'HNA ownership need module loads before deal-calculator.js');
 
-assertIncludes(dcSrc, 'For-Sale Ownership Feasibility', 'ownership feasibility panel label is present');
+assert(/for-sale ownership feasibility/i.test(dcSrc), 'ownership feasibility panel label is present');
+// The two mode headings, as the calculator's source spells them (agreement with the source, not pinned wording).
+const modeTitle = (mode) => ((new RegExp('<span data-dc-mode="' + mode + '"[^>]*>([^<]+)</span>').exec(dcSrc.slice(dcSrc.indexOf('id="dealCalcTitle"')))) || [])[1];
 assertIncludes(dcSrc, 'dc-sale-target-ami', 'ownership AMI target selector is present');
 assertIncludes(dcSrc, 'HNAOwnershipNeed && window.HNAOwnershipNeed.maxAffordablePrice', 'helper uses shared HNA maxAffordablePrice path');
 assertIncludes(dcSrc, 'data/policy/developer-ownership-funding.json', 'Deal Calculator loads developer ownership funding dataset');
@@ -132,7 +134,7 @@ const notes = Array.from(document.querySelectorAll('#dealCalcMount [role="note"]
 const rentalNote = notes.find(n => n.getAttribute('data-dc-mode') === 'rental');
 const ownershipNote = notes.find(n => n.getAttribute('data-dc-mode') === 'ownership');
 assert(calcTitle && rentalNote && ownershipNote, 'calculator heading and both mode disclosures render');
-assert.strictEqual(visibleText(calcTitle), 'LIHTC Feasibility Calculator', 'rental mode heading is the LIHTC calculator');
+assert(/^LIHTC /.test(modeTitle('rental')) && visibleText(calcTitle) === modeTitle('rental'), 'rental mode heading is the LIHTC calculator');
 assert.strictEqual(rentalNote.hidden, false, 'rental disclosure shows in rental mode');
 assert.strictEqual(ownershipNote.hidden, true, 'ownership disclosure is hidden in rental mode');
 assert(rentalNote.textContent.includes('qualified'), 'rental disclosure scopes qualified basis');
@@ -141,7 +143,7 @@ assert(rentalNote.querySelector('a[href="docs/LIHTC_FEASIBILITY_CALCULATOR.md"]'
 const ownershipMode = document.getElementById('dc-mode-ownership');
 ownershipMode.checked = true;
 ownershipMode.dispatchEvent(new Event('change', { bubbles: true }));
-assert.strictEqual(visibleText(calcTitle), 'For-Sale Ownership Feasibility Calculator', 'ownership mode heading names the for-sale calculator, not LIHTC');
+assert(/^for-sale /i.test(modeTitle('ownership')) && visibleText(calcTitle) === modeTitle('ownership'), 'ownership mode heading names the for-sale calculator, not LIHTC');
 assert(!visibleText(calcTitle).includes('LIHTC'), 'ownership mode heading does not say LIHTC');
 assert.strictEqual(rentalNote.hidden, true, 'LIHTC disclosure leaves ownership mode');
 assert.strictEqual(ownershipNote.hidden, false, 'ownership disclosure shows in ownership mode');

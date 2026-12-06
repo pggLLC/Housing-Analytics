@@ -60,7 +60,7 @@ const FORBIDDEN = [
   [/Outside every/, 'an official "outside" designation'],
   [/\bpass(es)? the \d+-mile screen/i, 'a screen result'],
   [/No part of|No site (here )?passes/, 'a proven "none"'],
-  [/Soft Funding Stack|may be eligible|Possible (funding )?source/, 'a credit pointer'],
+  [/Soft funding stack|may be eligible|Possible (funding )?source/i, 'a credit pointer'],
   [/official_(in|out)/, 'an official designation'],
 ];
 // A bare "No" or "Outside" (any case) next to "Unavailable" reads as a
@@ -213,7 +213,7 @@ for (const [condition, o, lat, lon] of [
     if (condition === 'OEDIT zone file failed to load') {
       // The stop screen still answers; the official map must not.
       assert.equal(box.querySelector('[data-tz-designation]').getAttribute('data-tz-designation'), 'provisional');
-      assert.doesNotMatch(box.textContent, /Soft Funding Stack|Outside every|official_/);
+      assert.doesNotMatch(box.textContent, /Soft funding stack|Outside every|official_/i);
       return;
     }
     assert.equal(state, 'unavailable', `gate state ${state}`);
@@ -464,7 +464,7 @@ await check(STUDY, 'render: map-status fetch failed (area data fresh)', async ()
     assert.equal(des.getAttribute('data-tz-designation'), 'provisional');
     assert.match(des.textContent, /could not be read/);
     unavailableClean(des.textContent, `${STUDY} designation note`);
-    assert.doesNotMatch(mount.textContent, /Outside every|Inside a Transit|official_|Soft Funding Stack|may be eligible/);
+    assert.doesNotMatch(mount.textContent, /Outside every|Inside a Transit|official_|Soft funding stack|may be eligible/);
   }
 });
 

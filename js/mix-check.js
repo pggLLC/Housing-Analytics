@@ -98,7 +98,7 @@
       workforce = { burdened: b81 ? b81.burdened : null, pct: b81 ? b81.pct : null, ruralResort: !!o.ruralResort, program: m };
       notes.push((material(b81) ? int(b81.burdened) + ' renter households at 81–100% AMI (' + pct(b81.pct) + ') pay more than 30% of income. ' : 'This is a rural resort county, where workforce need runs above 80% AMI. ') +
         'Federal tax credits stop at 80% AMI. ' + (m ? 'The state ' + m.name + ' covers 80–120% AMI' + (o.ruralResort ? ' (up to 140% in rural resort counties such as this one)' : '') + ' as a separate deal; ' : 'A middle-income deal needs its own funding; ') +
-        'the Deal Calculator does not size it yet.');
+        'the Deal calculator does not size it yet.');
     }
     var n20 = num(o.need20yr);
     if (n20 !== null) {

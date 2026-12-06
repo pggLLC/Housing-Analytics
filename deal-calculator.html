@@ -28,9 +28,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#096e65" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0fd4cf" media="(prefers-color-scheme: dark)">
-  <title>Deal Calculator | COHO Analytics</title>
+  <title>Deal calculator | COHO Analytics</title>
   <meta name="description" content="LIHTC pro forma and capital stack calculator for Colorado affordable housing development. Model eligible basis, tax credit equity, gap financing, and debt service." />
-  <meta property="og:title" content="Deal Calculator | COHO Analytics">
+  <meta property="og:title" content="Deal calculator | COHO Analytics">
   <meta property="og:description" content="LIHTC pro forma and capital stack tool for Colorado affordable housing development.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/og-image.png">
@@ -431,7 +431,7 @@
     <div data-dc-mode="rental" style="max-width:1400px;margin:24px auto 0;padding:0 18px;">
       <section id="rvbCalculator" class="hos-panel" aria-labelledby="rvbHeading" data-no-source="input: editable assumptions and their result"
         style="border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;">
-        <h2 id="rvbHeading" data-methodology-key="rent-vs-buy" style="margin:0 0 4px;">Rent vs Buy Breakeven (Market Context)</h2>
+        <h2 id="rvbHeading" data-methodology-key="rent-vs-buy" style="margin:0 0 4px;">Rent vs buy breakeven (market context)</h2>
         <p style="font-size:.82rem;color:var(--muted);margin:0 0 .75rem;">
           For the surrounding market, at what year does buying become cheaper than renting?
           Editable assumptions; LIHTC implication is shown below the result.
@@ -499,7 +499,7 @@
     <!-- ── F193 — Stress Test Panel (Tier 1: 5 stress sliders) ────────────────────────── -->
     <div data-dc-mode="rental" style="max-width:1400px;margin:24px auto 0;padding:0 18px;">
       <section class="hos-panel" aria-labelledby="dcStressHeading" data-no-source="input: stress controls and the calculator's results">
-        <h2 id="dcStressHeading" style="margin:0 0 4px;">Stress Test Scenarios</h2>
+        <h2 id="dcStressHeading" style="margin:0 0 4px;">Stress test scenarios</h2>
         <p style="font-size:.82rem;color:var(--muted);margin:0 0 .75rem;">
           Adjust the five stress variables below to see how the deal performs under deteriorating conditions. Mirrors the input layer of a typical professional LIHTC pro forma: LIHTC pricing decline, construction cost overrun, per-AMI-tier rent stress, slow lease-up, and stricter lender DSCR. Each control is independent; combine them to model worst-case.
         </p>
@@ -646,7 +646,7 @@
     <!-- ── Scenario Sensitivity (Tornado Chart) ────────────────────────── -->
     <div data-dc-mode="rental" style="max-width:1400px;margin:24px auto 0;padding:0 18px;">
       <section class="hos-panel" aria-labelledby="tornadoHeading">
-        <h2 id="tornadoHeading" style="margin:0 0 4px;">Scenario Sensitivity</h2>
+        <h2 id="tornadoHeading" style="margin:0 0 4px;">Scenario sensitivity</h2>
         <p style="font-size:.82rem;color:var(--muted);margin:0 0 .75rem;">
           How key assumptions shift your deal outcome. Bars show the range of variation for equity proceeds, demand signal, and market saturation.
         </p>
@@ -693,7 +693,7 @@
 
         <!-- ── Soft Funding Program Reference ───────────────────────────── -->
     <section data-dc-mode="rental" class="dc-edu-section" aria-labelledby="dcSoftFundingHeading">
-      <h2 id="dcSoftFundingHeading">Soft-Funding Program Reference (Colorado)</h2>
+      <h2 id="dcSoftFundingHeading">Soft-funding program reference (Colorado)</h2>
       <p class="dc-edu-intro">Gap sources sit alongside LIHTC equity and the first mortgage: CHFA's gap and preservation loans, Proposition 123 funds, Division of Housing grants and loans (including HOME, the National Housing Trust Fund and CDBG), city housing funds, historic and new markets tax credits, and seller notes. The <a href="colorado-deep-dive.html#tab-funding">Colorado funding sources list</a> names every Colorado program with its award size, rate, term, AMI restriction and next round quoted from the official source, and its finder narrows them to your deal type and county. The breakdown below the Sources &amp; Uses table above lists only programs whose current terms were confirmed on the program's own page. To apply for tax credits with state or Denver gap money, the agencies share one workbook, CHFA's <a href="https://www.chfainfo.com/rental-housing/housing-credit/application" target="_blank" rel="noopener">2027 Common Application</a>, and one calendar on <a href="https://housinghubcolorado.com/" target="_blank" rel="noopener">Housing Hub Colorado</a>.</p>
     </section>
 
@@ -1512,7 +1512,7 @@
 
     var notes = [];
     if (shown('dc-boost-sizing')) notes.push(txt('dc-boost-sizing'));
-    if (/^Upper bound/i.test(txt('dc-rent-allowance-status'))) notes.push('Rents here are an upper bound: no utility allowance is taken off yet, so the real gap is likely larger. Set the allowance in the full market study or in the full calculator.');
+    if (/^Upper bound/i.test(txt('dc-rent-allowance-status'))) notes.push('Rents here are an upper bound: no utility allowance is taken off yet, so the real gap is likely larger. Set the allowance in the Full market study or in the full calculator.');
     behind.querySelector('#dcq-notes').innerHTML = notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('');
     behind.querySelector('#dcq-notes-wrap').hidden = !notes.length;
   }
