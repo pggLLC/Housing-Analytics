@@ -91,7 +91,27 @@ ok(/70% limit is inside the range and the 80% limit is above every one/.test(stN
 const both = M.needNotes({ burden, gap50: 22, lim70: 1500, lim80: 1650, rentRange: M.rentRange([{ rent: 1200 }, { rent: 1700 }]) });
 ok(both.notes.some((n) => /inside the range of current rent measures here \(\$1,200–\$1,700\)/.test(n)), 'both limits inside the range still read as inside');
 ok(nn.workforce && nn.workforce.ruralResort && nn.notes.some((n) => /up to 140%/.test(n)), 'rural resort counties get the middle-income lane');
-ok(nn.notes.some((n) => /full Deal calculator sizes it/.test(n)) && !nn.notes.some((n) => /does not size/.test(n)), 'the middle-income note says the full Deal calculator sizes MIHTC (Codex audit W6)');
+// The middle-income note's claim about the calculator must match what the calculator does (Codex audit W6, and its
+// review of #3291): the engine sizes MIHTC as the smaller of Method One (basis) and Method Two (gap), with Method Three
+// not run, and the full calculator has the section the note names.
+{
+  const cb = require(join(ROOT, 'js/deal-cost-basis.js'));
+  const calcSrc = readFileSync(join(ROOT, 'js/deal-calculator.js'), 'utf8');
+  const note = nn.notes.find((n) => /Federal tax credits stop at 80% AMI/.test(n)) || '';
+  // Invented cases, one where each method is the smaller.
+  const byBasis = cb.mihtcCredit({ units: 100, mihtcUnits: 60, eligibleBasis: 5e7, gap: 3e7, price: 0.8, rules });
+  const byGap = cb.mihtcCredit({ units: 100, mihtcUnits: 60, eligibleBasis: 5e7, gap: 6e6, price: 0.8, rules });
+  const smaller = [byBasis, byGap].every((m) => m.entered && Math.abs(m.annual - Math.min(m.methodOne, m.methodTwo)) < 0.01);
+  const sizes = smaller && [byBasis, byGap].every((m) => m.equity > 0);
+  const threeRun = byBasis.methodThree.run || byGap.methodThree.run;
+  const section = /Middle-income credit \(MIHTC\)/.test(calcSrc);
+  ok(!/does not size/.test(note), 'the middle-income note never says the calculator does not size MIHTC');
+  ok(sizes === /calculator (sizes|estimates|calculates) (it|this credit|the credit|MIHTC)/.test(note), 'the note says the calculator sizes MIHTC exactly when the engine does');
+  ok(!smaller || (/(smaller|lower|lesser) of/.test(note) && !/(larger|higher|greater) of/.test(note)), 'the note names the smaller of the two tests, as the engine takes');
+  ok(/basis test/.test(note) && /funding gap/.test(note), 'the note names both tests the engine runs: basis (Method One) and gap (Method Two)');
+  ok(threeRun || /cost-limit test not run/.test(note), 'while the engine does not run Method Three, the note says the cost-limit test is not run');
+  ok(!/under “Middle-income credit \(MIHTC\)”/.test(note) || section, 'the section the note names exists in the full calculator');
+}
 ok(nn.notes.some((n) => /20-year need \(594 homes\) is one total/.test(n)), 'the 20-year need must be named as unsplit');
 const quiet = M.needNotes({ burden: M.burdenByBand([{ key: '51to80', label: 'x', households: 50, burdenedPct: 10 }]), gap50: 0 });
 ok(quiet.notes.length === 0 && quiet.workforce === null, 'no burdened band and no resort county: no notes');
