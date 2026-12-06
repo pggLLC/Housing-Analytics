@@ -3,6 +3,18 @@
 // So the public build writes a short, real page for each at explore/<old file name>: what the tool answers, what
 // is in it, and one button into the view. No figures, so nothing here can go stale or disagree with the tool.
 // The old addresses keep forwarding as before (js/path-resolver.js), including ?classic=1 and carried places.
+// Each page wears the site's header, menu and footer (scripts/build-member-chrome.mjs, as the other free pages do),
+// so a visitor who lands here from search can reach the rest of the site (visual consistency check, 6 Dec 2026:
+// these 12 pages had a bare "COHO Analytics" link and no menu). Served at /explore/, so addresses start at the root.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { blocks, build } from '../build-member-chrome.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+let chrome;
+const inChrome = (html, file) => build(html, chrome || (chrome = blocks(fs.readFileSync(path.join(ROOT, 'deal-hub.html'), 'utf8'), fs.readFileSync(path.join(ROOT, 'hub/palette.css'), 'utf8'), { public: true, root: '/' })), 'explore/' + file);
 
 export const LANDING_PAGES = new Map(Object.entries({
   'economic-dashboard.html': {
@@ -73,7 +85,7 @@ export function landingPage(file, domain) {
   const p = LANDING_PAGES.get(file);
   if (!p) throw new Error('no landing page for ' + file);
   const url = `https://${domain}/explore/${file}`;
-  return `<!DOCTYPE html>
+  return inChrome(`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -85,32 +97,21 @@ export function landingPage(file, domain) {
 <meta property="og:description" content="${esc(p.lede)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${esc(url)}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/hub/palette.css">
 <style>
-  body { margin: 0; background: var(--paper, #F9F9F6); color: var(--ink, #1E293B); font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  header, main, footer { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
-  header { padding-top: 1.25rem; }
-  header a { color: var(--pine, #1B4D3E); font-weight: 700; text-decoration: none; font-size: 1.2rem; }
-  main { padding-top: 2rem; padding-bottom: 2.5rem; }
-  .kicker { color: var(--muted, #64748B); font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 .4rem; }
-  h1 { color: var(--pine, #1B4D3E); font-size: 2rem; line-height: 1.2; margin: 0 0 .75rem; }
-  .lede { font-size: 1.15rem; margin: 0 0 1.5rem; }
-  .open { display: inline-block; background: var(--pine, #1B4D3E); color: var(--on-fill, #FFFFFF); padding: .8rem 1.3rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
-  .open:focus-visible, a:focus-visible { outline: 3px solid var(--gold, #4AA8E8); outline-offset: 2px; }
-  h2 { font-size: 1.05rem; margin: 2rem 0 .5rem; }
-  ul { padding-left: 1.2rem; margin: 0; }
-  li { margin: .25rem 0; }
-  footer { border-top: 1px solid var(--line, #E2E8F0); padding-top: 1rem; padding-bottom: 2rem; font-size: .95rem; }
-  footer a { color: var(--pine, #1B4D3E); margin-right: 1rem; }
-  .skip-link { position: absolute; left: -9999px; top: .5rem; background: var(--paper, #F9F9F6); color: var(--pine, #1B4D3E); padding: .5rem .8rem; border-radius: 6px; font-weight: 700; }
-  .skip-link:focus { left: .5rem; }
+  main.landing { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 2.5rem; }
+  main.landing .kicker { color: var(--muted, #64748B); font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 .4rem; }
+  main.landing h1 { margin: 0 0 .75rem; }
+  main.landing .lede { font-size: 1.15rem; margin: 0 0 1.5rem; }
+  main.landing .open { display: inline-block; background: var(--pine, #1B4D3E); color: var(--on-fill, #FFFFFF); padding: .8rem 1.3rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
+  main.landing h2 { font-size: 1.05rem; margin: 2rem 0 .5rem; }
+  main.landing ul { padding-left: 1.2rem; margin: 0; }
+  main.landing li { margin: .25rem 0; }
+  main.landing .more a { color: var(--pine, #1B4D3E); margin-right: 1rem; }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header><a href="/">COHO Analytics</a></header>
-<main id="main-content">
+<main id="main-content" class="landing">
 <p class="kicker">Colorado housing</p>
 <h1>${esc(p.title)}</h1>
 <p class="lede">${esc(p.lede)}</p>
@@ -120,9 +121,9 @@ export function landingPage(file, domain) {
 ${p.parts.map((x) => `<li>${esc(x)}</li>`).join('\n')}
 </ul>
 <p>Free, no sign-in. Every figure links to its public source.</p>
+<p class="more"><a href="/">Home</a><a href="/policy-hub.html#/guide/methods">Methods</a><a href="/policy-hub.html#/guide/about">About COHO</a></p>
 </main>
-<footer><a href="/">Home</a><a href="/policy-hub.html#/guide/methods">Methods</a><a href="/policy-hub.html#/guide/about">About COHO</a></footer>
 </body>
 </html>
-`;
+`, file);
 }
