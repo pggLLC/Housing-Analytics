@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en" data-dc-lock="ownership">
+<head>
+  <meta charset="UTF-8">
+  <!-- The place this browser is working on comes before the old pages' saved project (js/components/jurisdiction-url-context.js). -->
+  <meta name="coho-place-order" content="kept-first">
+  <script>/* Light or dark, before the page paints (the site's own key and classes). */
+  try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' || s === 'light') document.documentElement.classList.add(s + '-mode'); } catch (e) {}</script>
+  <script>/* Rent or own (paul, 4 Dec 2026): rentals and homes for sale are two calculator pages running one script.
+  A for-sale address, share link or deal file opened on the rental page goes to the for-sale page, and a rental one
+  opened on the for-sale page comes back, with the whole address (every value) kept. */
+  (function () {
+    try {
+      var lock = document.documentElement.getAttribute('data-dc-lock') || 'rental';
+      var q = new URLSearchParams(location.search), h = String(location.hash || '').replace(/^#/, '');
+      // The settings the calculator reads (its linkParams): a share link's fragment, else the
+      // query (older share links carried the deal there).
+      var p = h.indexOf('v=1&') === 0 ? new URLSearchParams(h.slice(4)) : q;
+      var shared = p.get('mode-rental');
+      var want = shared === 'ownership' || shared === 'rental' ? shared : q.get('mode') === 'ownership' ? 'ownership' : lock;
+      if (want === lock) return;
+      var search = location.search;
+      if (want === 'rental') { q.delete('mode'); search = q.toString() ? '?' + q.toString() : ''; }
+      location.replace(location.pathname.replace(/[^\/]*$/, want === 'ownership' ? 'for-sale-calculator.html' : 'deal-calculator.html') + search + location.hash);
+    } catch (e) { /* the page still works in the mode it opened in */ }
+  })();</script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#096e65" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0fd4cf" media="(prefers-color-scheme: dark)">
+  <title>For-sale deal calculator | COHO Analytics</title>
+  <meta name="description" content="For-sale deal calculator for Colorado homes for sale: what a buyer can pay, the cost per home, the subsidy gap, and how resale formulas keep homes affordable." />
+  <meta property="og:title" content="For-sale deal calculator | COHO Analytics">
+  <meta property="og:description" content="What a Colorado buyer can pay, the cost per home and the subsidy gap for homes for sale.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og-image.png">
+  <link rel="stylesheet" href="css/site-theme.css">
+  <link rel="stylesheet" href="css/f119-f148-mobile.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="hub/palette.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+  <!-- The site's header, menu, footer and look, as on Market Analysis: the new pages' sheets in a cascade layer, so the
+       calculator's own sheets keep deciding its layout, and css/pages/market-analysis-hub.css (the shared tool-page
+       bridge) hands the header, menu, footer and step bar back to that layer. -->
+  <style>@import url("hub/shell.css") layer(hub); @import url("hub/visual-pass.css") layer(hub); @import url("hub/templates.css") layer(hub); @import url("hub/look.css") layer(hub);</style>
+  <link rel="stylesheet" href="css/pages/market-analysis-hub.css">
+  <style>/* The header, footer and trail keep the new pages' small-print colour (hub/palette.css, read at build). */
+  :is(.skip-link, .site-header, .site-footer, .crumbs) { --muted: #64748B; }
+  @media screen and (prefers-color-scheme: dark) { :root:not(.light-mode) :is(.skip-link, .site-header, .site-footer, .crumbs) { --muted: #A3B3AD; } }
+  @media screen { :root.dark-mode :is(.skip-link, .site-header, .site-footer, .crumbs) { --muted: #A3B3AD; } }</style>
+  <!-- L3 — print stylesheet for IC packet export -->
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <!-- Counts data requests still in flight, so the developer Deal workbook waits for the CHFA and policy
+       files before it reads the results. Runs first so every later fetch goes through it. A request counts
+       until its body has fully arrived (read from a clone), not just its headers. Only a framed calculator
+       (the workbook's hidden one) counts, so a normal visit never reads every body twice. -->
+  <script>
+  (function () {
+    var f = window.fetch, n = 0;
+    if (!f || window.parent === window) return;
+    window.fetch = function () {
+      n++;
+      var done = function () { n--; };
+      var p = f.apply(this, arguments);
+      p.then(function (r) {
+        var c;
+        try { c = r.clone(); } catch (e) { return done(); }
+        c.arrayBuffer().then(done, done);
+      }, done);
+      return p;
+    };
+    window.__dealCalcPendingFetches = function () { return n; };
+  })();
+  </script>
+  <!-- Sync: required before deferred modules -->
+  <script src="js/path-resolver.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/workflow-state-core.js"></script>
+  <script src="js/workflow-state-api.js"></script>
+  <script defer src="js/deal-calculator-input-registry.js"></script>
+  <script defer src="js/components/input-provenance.js"></script>
+  <script defer src="js/components/watchlist.js"></script>
+  <script src="js/components/workflow-progress.js" defer></script>
+  <script src="js/components/lihtc-tips.js" defer></script>
+  <script src="js/components/export-panel.js" defer></script>
+  <script src="js/components/analytics.js" data-step="4" data-step-label="deal_calculator"></script>
+  <script defer src="js/components/page-context.js"></script>
+  <script src="js/fetch-helper.js"></script>
+  <script src="js/data-freshness.js"></script>
+  <script src="js/site-state.js"></script>
+  <!-- Deferred: navigation and UI -->
+  <script type="module">/* The glossary and the header announcement, as js/navigation.js did them. */
+  if (!document.getElementById('glossary-script')) { const gs = document.createElement('script'); gs.id = 'glossary-script'; gs.src = 'js/glossary.js'; document.body.appendChild(gs); }
+  document.dispatchEvent(new CustomEvent('nav:rendered'));</script>
+  <script defer src="js/components/inline-glossary.js"></script>
+  <script src="js/components/rent-triangulation.js"></script>
+  <!-- Toast notifications (must load before component scripts) -->
+  <script defer src="js/components/toast.js"></script>
+  <script defer src="js/components/jurisdiction-url-context.js"></script>
+  <script defer src="js/components/census-link-geo.js"></script>
+  <script defer src="js/components/next-action-cta.js" data-next-action-auto="true" data-from-page="deal"></script>
+  <script defer src="js/components/zori-rent-utils.js"></script>
+  <script defer src="js/utils/format-money.js"></script>
+  <!-- Centralized financial constants (must load before deal-calculator.js) -->
+  <script defer src="js/config/financial-constants.js"></script>
+  <!-- Live market rates from FRED (updates deal calc inputs with current rates) -->
+  <script defer src="js/config/live-market-rates.js"></script>
+  <script defer src="js/deal-calculator-math.js"></script>
+  <script defer src="js/deal-calculator-unit-size.js"></script>
+  <!-- Deferred: HUD FMR data connector (provides window.HudFmr for AMI rent limits) -->
+  <script defer src="js/data-connectors/hud-fmr.js"></script>
+  <!-- Deferred: CHFA LIHTC data connector (926 CO projects through 2025; powers Peer Deals panel. Filename kept as hud-lihtc.js for backwards compat; primary source switched to CHFA live in F6.) -->
+  <script defer src="js/data-connectors/hud-lihtc.js"></script>
+  <!-- Deferred: LIHTC deal predictor + enhanced predictor -->
+  <script defer src="js/mix-check.js"></script>
+  <script defer src="js/lihtc-deal-predictor.js"></script>
+  <script defer src="js/lihtc-concept-card-renderer.js"></script>
+  <script defer src="js/lihtc-deal-predictor-enhanced.js"></script>
+  <!-- Cross-county disclosure helper (loads BEFORE deal-calculator so it's
+       ready when the county selector first renders the disclosure note) -->
+  <script defer src="js/cross-county-disclosure.js"></script>
+  <!-- HMDA mortgage-credit-access lookup (per-county denial rate, mean loan
+       amount, multifamily originations) — loaded BEFORE deal-calculator so
+       _renderHmdaContext() can find window.HmdaLookup. Data shipped in PR #786. -->
+  <script defer src="js/hmda-lookup.js"></script>
+  <!-- Parcel→county auto-detect (PR #795): lat/lon → TIGER point-in-polygon
+       → county FIPS. Lets users in cross-county jurisdictions (Erie, Aurora,
+       Longmont) auto-fill the county selector from the parcel's actual
+       location rather than guessing the place's "primary" county. -->
+  <script defer src="js/county-from-coords.js"></script>
+  <!-- Rent vs Buy Breakeven mini-calculator (Phase 3 / C2) — frames the
+       LIHTC market context: at what year does buying beat renting? -->
+  <script defer src="js/rent-vs-buy-breakeven.js"></script>
+  <!-- Methodology explainer (Phase 3 / C3) — auto-attaches plain-language
+       What/How/Caveats popovers to any element with [data-methodology-key]. -->
+  <script defer src="js/methodology-explainer.js"></script>
+  <!-- Shared HNA ownership affordability math for for-sale feasibility mode. -->
+  <script defer src="js/hna/ownership-finance.js"></script>
+  <script defer src="js/hna/hna-ownership-need.js"></script>
+  <script defer src="js/provenance-label.js"></script>
+  <script defer src="js/hna/ownership-resale.js"></script>
+  <script defer src="js/chfa-rent-limits.js"></script>
+  <script defer src="js/components/subject-project.js"></script>
+  <script>
+    window.__DealCalcChfaTablePromise = fetch('data/chfa-income-rent-limits-2026.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  </script>
+  <!-- Deferred: deal calculator (renders into #dealCalcMount) -->
+  <script defer src="js/deal-cost-basis.js"></script>
+  <script defer src="js/deal-operating-budget.js"></script>
+  <script defer src="js/deal-lender-schedules.js"></script>
+  <script defer src="js/deal-permanent-financing.js"></script>
+  <script defer src="js/deal-doh-schedules.js"></script>
+  <script defer src="js/deal-engine.js"></script>
+  <script defer src="js/components/deal-diagrams.js"></script>
+  <script defer src="js/deal-lender-schedules-view.js"></script>
+  <script defer src="js/deal-calculator.js"></script>
+  <!-- F202 — Share / PDF / JSON export. html2canvas-pro is vendored (it reads the oklab colors in site-theme.css); jsPDF loads from CDN
+       (same versions HNA uses). Both load on the first PDF press, through js/components/lazy-libs.js (phone speed, 5 Dec 2026).
+       The share module hydrates the form from URL params on load + writes them back when the user clicks "Copy link". -->
+  <script defer src="js/components/lazy-libs.js"></script>
+  <script defer src="js/deal-calculator-report-meta.js"></script>
+  <script defer src="js/deal-report-pdf.js"></script>
+  <script defer src="js/deal-calculator-share.js"></script>
+  <!-- "Continue in Financials": after the share script, whose link settings it carries. -->
+  <script defer src="js/components/calc-financials-link.js"></script>
+  <script defer src="js/deal-calculator-quick.js"></script>
+  <!-- Site notes for a linked site point (?site-lat=&site-lon=), worked out as the Market Analysis page does:
+       HUD QCT/DDA (hud-egis.js) and the HB26-1065 transit zone (transit-zone.js). -->
+  <script defer src="js/data-connectors/hud-egis.js"></script>
+  <script defer src="js/transit-zone.js"></script>
+  <script defer src="js/components/calc-site-context.js"></script>
+  <script defer src="js/deal-comparison.js"></script>
+  <script defer src="js/housing-outcome-score.js"></script>
+  <script defer src="js/components/hos-renderer.js"></script>
+  <script defer src="js/components/tornado-sensitivity.js"></script>
+  <script defer src="js/soft-funding-tracker.js"></script>
+  <script defer src="js/components/funding-context-card.js"></script>
+  <script defer src="js/components/soft-funding-breakdown.js"></script>
+  <script defer src="js/forecasting.js"></script>
+  <script defer src="js/components/equity-forecast-panel.js"></script>
+  <script defer src="js/components/workflow-next-action.js"></script>
+  <script defer src="js/components/source-badge.js"></script>
+  <script src="js/components/data-scope.js"></script>
+  <script src="js/components/fetch-error-surface.js"></script>
+  <script defer src="js/components/data-quality-summary.js"></script>
+  <script defer src="js/components/api-health.js"></script>
+  <!-- Chart.js and the F19 chart theme (js/components/chart-theme.js) load when the pro forma chart nears the screen,
+       or for a PDF, through js/components/lazy-libs.js (phone speed, 5 Dec 2026). -->
+  <script defer src="js/pro-forma.js"></script>
+  <script src="js/components/method-footer.js"></script>
+  <script src="js/components/capital-partners.js"></script>
+  <script src="js/components/tax-abatement.js"></script>
+  <script src="js/components/chfa-award-history.js"></script>
+  <script src="js/components/qap-calendar.js"></script>
+  <script src="js/components/resort-wfh.js"></script>
+  <!-- F162 — gated CRM CRUD. Hydrated for visitors with a live developer
+       session; mount stays empty for the public underwriter. -->
+</head>
+<body data-menu="deal" class="tool-page" data-page-update-key="manifest"
+      data-page-source="HUD FMR · CHFA · IRC §42">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+  <a class="brand" href="index.html">COHO Analytics</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav id="site-nav" class="site-nav" aria-label="Main"></nav>
+  <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark</button>
+</header>
+
+  <!-- The step bar, as on every other step: js/components/dc-step-bar.js draws it (hub/step-bar.js). -->
+  <div id="dcStepBar" class="ma-step-bar"></div>
+
+  <main id="main-content">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="deal-hub.html#/projects">Build a deal</a></li><li><span aria-current="page">For-sale deal calculator</span></li></ol></nav>
+
+    <!-- ── Jurisdiction context banner ───────────────────────────────── -->
+    <div id="dcJurisdictionBanner" class="hna-jurisdiction-banner" hidden>
+      <div class="hna-jurisdiction-banner__inner">
+        <div class="hna-jurisdiction-banner__info">
+          <span class="hna-jurisdiction-banner__label">Analyzing</span>
+          <strong id="dcJurisdictionName">—</strong>
+          <span id="dcJurisdictionSub" class="hna-jurisdiction-banner__sub"></span>
+        </div>
+        <div class="hna-jurisdiction-banner__actions">
+          <a href="select-jurisdiction.html" class="hna-jurisdiction-banner__change">Change</a>
+        </div>
+      </div>
+      <!-- F162 — gated CRM add mount. Hydrated by the
+           script block at the bottom of this page, gated on the
+           developer session cookie. Empty for public visitors. -->
+      <div id="dcDealTrackerMount" style="margin:.4rem 16px 0;"></div>
+    </div>
+
+    <!-- ── Editorial header ───────────────────────────────────────────── -->
+    <div class="dc-hero">
+      <h1><span data-dc-mode="rental">Deal Calculator</span><span data-dc-mode="ownership" hidden>For-sale deal calculator</span></h1>
+      <p class="dc-start" data-dc-mode="rental"><a href="#dc-inputs-col">Enter the county, total development cost and homes.</a> Credits, equity and the funding gap update as you type.</p>
+      <p class="dc-start" data-dc-mode="ownership" hidden><a href="#dc-inputs-col">Start here: enter total development cost, homes and target income</a> The price gap per home updates as you type.</p>
+      <details class="dc-about-fold">
+        <summary><span><strong>Screening tool only.</strong> What this calculator models</span></summary>
+        <p class="dc-lead" data-dc-mode="rental">Model your tax credit deal: eligible basis, credit amount, equity, gap financing, and debt service. Choose published CHFA limits, a non-CHFA AMI formula, or unrestricted market rents for your county. Results are illustrative &mdash; not a substitute for professional underwriting.</p>
+        <p class="dc-lead" data-dc-mode="ownership" hidden>Test whether a for-sale project closes: development cost per home against the price a household at the target income can afford, the subsidy gap between them, and what the public keeps at resale. Uses HUD income limits for your selected county. Results are illustrative &mdash; not a substitute for professional underwriting.</p>
+        <p role="note">Outputs are planning-level estimates based on simplified assumptions. They are not a substitute for lender underwriting, investor pricing, legal advice, or a CHFA-required market analysis.</p>
+        <p data-dc-mode="rental"><a href="#dcAboutAndContext">What this calculator does not model, rent context and data sources &darr;</a></p>
+      </details>
+    </div>
+
+    <!-- ── Calculator mount (deal-calculator.js renders into this div) ── -->
+    <div style="max-width:1400px;margin:0 auto;padding:0 18px;">
+      <!-- Quick estimate (js/deal-calculator-quick.js): five inputs that drive the
+           full calculator below and read its results back. Rental deals only.
+           Kept on this page (paul, 24 Nov 2026: "keep bedroom sizes on quick estimate"). -->
+      <section id="dcQuick" data-dc-mode="rental" aria-labelledby="dq-title" data-no-source="input: quick estimate fields and the calculator's results, sourced below"></section>
+      <!-- F202 — Save / share / export bar. Mirrors the HNA pattern.
+           "Copy link" updates the URL bar with the current scenario state +
+           writes it to clipboard. "Download PDF" screenshots <main>. "Download
+           deal file" downloads the inputs as JSON; "Open deal file" reloads one. -->
+      <div id="dcShareBar" role="toolbar" aria-label="Save and share this scenario"
+           style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end;
+                  margin:0 0 12px;padding:8px 10px;background:var(--bg2);
+                  border:1px solid var(--border);border-radius:var(--radius);">
+        <span style="font-size:.8125rem;color:var(--muted);align-self:center;margin-right:auto;">
+          <strong>Keep this deal:</strong> changes aren't saved on this page, so a reload clears them. A deal file holds every input. Open it later here, or on the member site. Copy link shares it.
+        </span>
+        <button id="dc-share-copy" type="button"
+                style="padding:6px 12px;background:var(--accent);color:var(--on-accent,#fff);border:none;border-radius:var(--radius-sm);font-weight:600;font-size:.84rem;cursor:pointer;min-height:36px;">
+          📋 Copy link
+        </button>
+        <button id="dc-share-pdf" type="button"
+                style="padding:6px 12px;background:var(--card);color:var(--accent);border:1px solid var(--accent);border-radius:var(--radius-sm);font-weight:600;font-size:.84rem;cursor:pointer;min-height:36px;">
+          📄 Download PDF
+        </button>
+        <button id="dc-share-json" type="button"
+                style="padding:6px 12px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:600;font-size:.84rem;cursor:pointer;min-height:36px;">
+          ⬇ Download deal file
+        </button>
+        <button id="dc-share-open" type="button" title="Opens a deal file you downloaded. It replaces the deal on screen."
+                style="padding:6px 12px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:600;font-size:.84rem;cursor:pointer;min-height:36px;">
+          Open deal file
+        </button>
+        <input type="file" id="dc-open-file" accept=".json,application/json" hidden aria-hidden="true" tabindex="-1">
+        <button id="dc-share-csv" type="button"
+                style="padding:6px 12px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:600;font-size:.84rem;cursor:pointer;min-height:44px;">
+          Export CSV
+        </button>
+        <!-- F214 — Open IC Summary with the active jurisdiction's geoid
+             (from WorkflowState) + a deep-link param pointing back to
+             this Deal Calc scenario URL so the reader can drill back in. -->
+        <button id="dc-share-ic" type="button"
+                style="padding:6px 12px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:600;font-size:.84rem;cursor:pointer;min-height:36px;">
+          📑 Open IC Summary →
+        </button>
+      </div>
+      <p data-dc-mode="ownership" hidden><a href="for-sale-market-study.html">For-Sale Market Study (screening)</a> &middot; <a id="dc-shared-equity-brief" href="research-brief.html?id=shared-equity-for-sale-rental-2026">Shared equity brief</a></p>
+      <div id="dealCalcMount"></div>
+      <!-- The market test (workbook piece 7): capture by tier and bedroom from the saved market check for this place.
+           Drawn by the workbook pieces' own script, loaded after js/components/dc-step-bar.js at the end of the page. -->
+      <div id="dc-market-test-mount" data-dc-mode="rental"></div>
+    </div>
+
+    <!-- About the calculator, rent context and data sources. Moved below the
+         calculator on 2026-10-15 so the first input is near the top of a
+         phone screen; the short screening note stays in the header above.
+         Nothing removed. -->
+    <section id="dcAboutAndContext" aria-label="About this calculator, rent context and data sources" style="max-width:1400px;margin:0 auto;padding:0 18px;">
+    <div data-dc-mode="rental" id="pageContext"></div>
+
+    <!-- Rent context compares voucher, existing and asking rents. Published
+         CHFA limits are resolved separately by js/chfa-rent-limits.js. -->
+    <div data-dc-mode="rental" id="dcRentTriangulationCard" class="chart-card" style="margin:0 0 var(--sp3);">
+      <h2 style="margin:0 0 .35rem;">Rent context — voucher vs. existing vs. asking</h2>
+      <p style="font-size:.82rem;color:var(--muted);margin:0 0 .4rem">
+        Three rent measurements for the active county. HUD FMR is a voucher benchmark, not a LIHTC rent limit.
+        LIHTC gross rent limits come from HUD multifamily income limits (MTSP), as published by CHFA,
+        using 1.5 persons per bedroom (one person for an efficiency). Contract rent deducts the utility allowance
+        and required fees. Compare that net limit with supported market rents to assess achievable rent.
+      </p>
+      <div id="dcRentTriangulationMount" aria-live="polite"></div>
+    </div>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      function _hydrateDcRent() {
+        if (!window.RentTriangulation) return;
+        var mount = document.getElementById('dcRentTriangulationMount');
+        if (!mount) return;
+        var placeGeoid = null, placeName = null, countyFips = null, countyName = null;
+        // A shared link (?geoid=) names the place being analysed without
+        // writing it into the visitor's project, so it outranks the saved
+        // project: mixing a saved place's rents with the linked county's FMR
+        // would be a silent mixed-geography card. A linked place takes its
+        // name and county from its own ACS record inside the component.
+        var linked = new URLSearchParams(window.location.search).get('geoid') || '';
+        var linkedPlace = /^08\d{5}$/.test(linked);
+        var linkedCounty = /^08\d{3}$/.test(linked);
+        if (linkedPlace) placeGeoid = linked;
+        else if (linkedCounty) countyFips = linked.slice(-3);
+        if (!linkedPlace && !linkedCounty) {
+          try {
+            var proj = window.WorkflowState && window.WorkflowState.getActiveProject &&
+                       window.WorkflowState.getActiveProject();
+            var jx = proj && (proj.jurisdiction || (proj.steps && proj.steps.jurisdiction));
+            if (jx) {
+              if (jx.type === 'city' && jx.placeGeoid) {
+                placeGeoid = jx.placeGeoid;
+                placeName  = (jx.displayName || jx.name || '').replace(/\s*\(?(town|city|CDP)\)?\s*$/i, '').trim();
+              }
+              if (jx.fips || jx.containingCounty) countyFips = String(jx.fips || jx.containingCounty).slice(-3);
+              if (jx.countyName || jx.name) countyName = jx.countyName || jx.name;
+            }
+          } catch (_) {}
+        }
+        // Without a link or a project, the calculator's own county selector
+        // holds the county it is pricing; it outranks the site-wide county.
+        var sel = document.getElementById('dc-county-select');
+        if (!countyFips && !linkedPlace && sel && /^08\d{3}$/.test(sel.value)) {
+          countyFips = sel.value.slice(-3);
+          var opt = sel.options[sel.selectedIndex];
+          if (opt && !countyName) countyName = opt.textContent.split(' — ')[0].trim();
+        }
+        if (!countyFips && !linkedPlace) {
+          try {
+            var sc = window.SiteState && window.SiteState.getCounty && window.SiteState.getCounty();
+            if (sc && sc.fips) countyFips = String(sc.fips).slice(-3);
+            if (sc && sc.name && !countyName) countyName = sc.name;
+          } catch (_) {}
+        }
+        window.RentTriangulation.attach(mount, { placeGeoid: placeGeoid, placeName: placeName, countyFips: countyFips, countyName: countyName });
+      }
+      _hydrateDcRent();
+      document.addEventListener('change', function (e) {
+        if (e.target && e.target.id === 'dc-county-select') _hydrateDcRent();
+      });
+      document.addEventListener('workflow:step-updated', _hydrateDcRent);
+      document.addEventListener('sitestate:county-changed', _hydrateDcRent);
+      document.addEventListener('jurisdiction-changed', _hydrateDcRent);
+    });
+    </script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.PageContext) PageContext.render('pageContext', {
+        what: 'Concept-stage LIHTC pro forma: eligible basis estimation, 4% vs 9% credit sizing, equity pricing, supportable first mortgage, developer fee, and gap analysis. Choose published CHFA limits, a non-CHFA AMI formula, or unrestricted market rents for your county.',
+        why: 'Financial feasibility is the ultimate test. This calculator helps you determine early whether a concept can close its funding gap before investing $50K+ in predevelopment costs (ESA, survey, architect, legal).',
+        not: 'This does not model construction loan interest, actual eligible basis (uses % proxy), or investor-specific underwriting requirements. It models the applicable fraction as the lower of the LIHTC unit share and the floor-space share; on a mixed-income deal it needs both floor areas. Equity pricing is a point-in-time snapshot. Operating expenses use a statewide default. This is not a substitute for lender underwriting, syndicator pre-screening, or legal advice.',
+        nextSteps: [
+          { label: 'LIHTC Guide', href: 'lihtc-guide-for-stakeholders.html', desc: 'Understanding tax credit fundamentals' },
+          { label: 'Housing Needs Assessment', href: 'housing-needs-assessment.html', desc: 'Revisit the community need evidence' }
+        ]
+      });
+    });
+    </script>
+
+    <div id="dealDataQuality" data-dc-mode="rental"></div>
+    <div id="dealApiHealth" data-api-health="auto"></div>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.DataQualitySummary) {
+        window.DataQualitySummary.render('dealDataQuality', {
+          sources: [
+            { name: 'HUD FMR / Income Limits', status: 'primary', vintage: 'FMR FY2027 · IL FY2026', coverage: 'All CO counties' },
+            { name: 'AMI Gap by County', status: 'primary', vintage: '2024', coverage: '64 counties' },
+            { name: 'LIHTC Assumptions', status: 'primary', vintage: 'Q2 2026', coverage: 'Colorado', note: 'Equity pricing is Novogradac Q2 2026. Hard costs and soft funding are COHO screening assumptions. All are point-in-time estimates.' }
+          ],
+          limitations: 'Concept-stage estimates only. Does not model construction financing or actual eligible basis. Equity pricing is a point-in-time snapshot that changes quarterly. Operating expenses use a single statewide default.'
+        });
+      }
+    });
+    </script>
+
+    </section><!-- /#dcAboutAndContext -->
+
+    <!-- ── Rent vs Buy Breakeven (Phase 3 / C2) ────────────────────────
+         Mini-calculator that complements the LIHTC pro forma by
+         framing the alternative housing-cost trajectory: at what year
+         does the cost of buying drop below the cost of renting?
+         Useful context for LIHTC market positioning (faster breakeven
+         = LIHTC demand depends more on credit access; longer breakeven
+         = LIHTC competes with rental market).
+         ──────────────────────────────────────────────────────────────── -->
+    <div data-dc-mode="rental" style="max-width:1400px;margin:24px auto 0;padding:0 18px;">
+      <section id="rvbCalculator" class="hos-panel" aria-labelledby="rvbHeading" data-no-source="input: editable assumptions and their result"
+        style="border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;">
+        <h2 id="rvbHeading" data-methodology-key="rent-vs-buy" style="margin:0 0 4px;">Rent vs Buy Breakeven (Market Context)</h2>
+        <p style="font-size:.82rem;color:var(--muted);margin:0 0 .75rem;">
+          For the surrounding market, at what year does buying become cheaper than renting?
+          Editable assumptions; LIHTC implication is shown below the result.
+        </p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px, 100%),1fr));gap:.5rem;">
+          <label style="font-size:var(--tiny);">
+            <span style="color:var(--muted);">Home price ($)</span>
+            <input id="rvbHomePrice" type="number" step="10000" value="500000"
+              style="display:block;width:100%;margin-top:.2rem;padding:.3rem .4rem;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text);font-size:var(--small);">
+          </label>
+          <label style="font-size:var(--tiny);">
+            <span style="color:var(--muted);">Monthly rent ($)</span>
+            <input id="rvbMonthlyRent" type="number" step="50" value="1750"
+              style="display:block;width:100%;margin-top:.2rem;padding:.3rem .4rem;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text);font-size:var(--small);">
+          </label>
+          <label style="font-size:var(--tiny);">
+            <span style="color:var(--muted);">Mortgage rate (%)</span>
+            <input id="rvbMortgageRate" type="number" step="0.1" value="7.0"
+              style="display:block;width:100%;margin-top:.2rem;padding:.3rem .4rem;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text);font-size:var(--small);">
+          </label>
+          <label style="font-size:var(--tiny);">
+            <span style="color:var(--muted);">Down payment (%)</span>
+            <input id="rvbDownPayment" type="number" step="1" value="20"
+              style="display:block;width:100%;margin-top:.2rem;padding:.3rem .4rem;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text);font-size:var(--small);">
+          </label>
+          <label style="font-size:var(--tiny);">
+            <span style="color:var(--muted);">Property tax (%)</span>
+            <input id="rvbPropTax" type="number" step="0.05" value="0.55"
+              style="display:block;width:100%;margin-top:.2rem;padding:.3rem .4rem;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text);font-size:var(--small);">
+          </label>
+          <label style="font-size:var(--tiny);">
+            <span style="color:var(--muted);">Maintenance (%)</span>
+            <input id="rvbMaint" type="number" step="0.1" value="1.0"
+              style="display:block;width:100%;margin-top:.2rem;padding:.3rem .4rem;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text);font-size:var(--small);">
+          </label>
+          <label style="font-size:var(--tiny);">
+            <span style="color:var(--muted);">Rent escalation (%/yr)</span>
+            <input id="rvbRentEsc" type="number" step="0.1" value="3.0"
+              style="display:block;width:100%;margin-top:.2rem;padding:.3rem .4rem;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text);font-size:var(--small);">
+          </label>
+          <label style="font-size:var(--tiny);">
+            <span style="color:var(--muted);">Home appr. (%/yr)</span>
+            <input id="rvbHomeApp" type="number" step="0.1" value="3.5"
+              style="display:block;width:100%;margin-top:.2rem;padding:.3rem .4rem;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text);font-size:var(--small);">
+          </label>
+        </div>
+        <button id="rvbCalculate" type="button"
+          style="margin-top:.6rem;padding:.4rem .8rem;border:1px solid var(--accent,#096e65);background:var(--accent,#096e65);color:var(--on-accent,#fff);border-radius:4px;font-size:var(--tiny);font-weight:600;cursor:pointer;">
+          Recalculate
+        </button>
+        <div id="rvbResult"></div>
+      </section>
+    </div>
+
+    <!-- ── Scenario Save / Comparison ─────────────────────────────────── -->
+    <div data-dc-mode="rental" style="max-width:1400px;margin:16px auto 0;padding:0 18px;">
+      <div class="dc-scenario-actions">
+        <button type="button" class="dc-scenario-btn dc-scenario-btn--a" id="dcSaveAsA">Save current as Scenario A</button>
+        <button type="button" class="dc-scenario-btn dc-scenario-btn--b" id="dcSaveAsB">Save current as Scenario B</button>
+      </div>
+      <div id="dcComparisonBar"></div>
+      <div id="dcComparisonPanel" style="display:none;"></div>
+    </div>
+
+    <!-- ── F193 — Stress Test Panel (Tier 1: 5 stress sliders) ────────────────────────── -->
+    <div data-dc-mode="rental" style="max-width:1400px;margin:24px auto 0;padding:0 18px;">
+      <section class="hos-panel" aria-labelledby="dcStressHeading" data-no-source="input: stress controls and the calculator's results">
+        <h2 id="dcStressHeading" style="margin:0 0 4px;">Stress Test Scenarios</h2>
+        <p style="font-size:.82rem;color:var(--muted);margin:0 0 .75rem;">
+          Adjust the five stress variables below to see how the deal performs under deteriorating conditions. Mirrors the input layer of a typical professional LIHTC pro forma: LIHTC pricing decline, construction cost overrun, per-AMI-tier rent stress, slow lease-up, and stricter lender DSCR. Each control is independent; combine them to model worst-case.
+        </p>
+        <details>
+          <summary style="cursor:pointer;font-weight:600;font-size:.88rem;padding:.4rem 0;color:var(--text)">
+            ▸ Open stress controls
+          </summary>
+          <div id="dcStressControls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px, 100%),1fr));gap:12px 18px;margin-top:.6rem;padding:.6rem .8rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:.84rem;">
+            <!-- 1. Equity price stress -->
+            <div>
+              <label for="dc-stress-equity-price" style="display:block;font-weight:600;margin-bottom:2px;">
+                LIHTC equity price stress:
+                <strong id="dc-stress-equity-price-label" style="color:var(--accent);">$0.82</strong>/credit
+              </label>
+              <input id="dc-stress-equity-price" type="range" min="0.70" max="1.10" step="0.01" value="0.82" style="width:100%;">
+              <div id="dc-stress-equity-impact" style="font-size:.8125rem;color:var(--muted);margin-top:2px;">—</div>
+            </div>
+            <!-- 2. TDC construction cost overrun -->
+            <div>
+              <label for="dc-stress-tdc-overrun" style="display:block;font-weight:600;margin-bottom:2px;">
+                Construction cost overrun:
+                <strong id="dc-stress-tdc-overrun-label" style="color:var(--accent);">+0%</strong> of TDC
+              </label>
+              <input id="dc-stress-tdc-overrun" type="range" min="0" max="25" step="1" value="0" style="width:100%;">
+              <div id="dc-stress-tdc-impact" style="font-size:.8125rem;color:var(--muted);margin-top:2px;">—</div>
+            </div>
+            <!-- 3. Per-AMI-tier rent stress -->
+            <div>
+              <label for="dc-stress-rent-low" style="display:block;font-weight:600;margin-bottom:2px;">
+                Rent stress — 30–50% AMI tiers:
+                <strong id="dc-stress-rent-low-label" style="color:var(--accent);">0%</strong>
+              </label>
+              <input id="dc-stress-rent-low" type="range" min="0" max="20" step="1" value="0" style="width:100%;">
+              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">% haircut on rents at deep-income tiers (most subject to subsidy cliffs).</div>
+              <div id="dc-stress-rent-low-impact" style="font-size:.8125rem;color:var(--muted);margin-top:2px;">—</div>
+            </div>
+            <!-- 4. Lease-up ramp -->
+            <div>
+              <label for="dc-stress-leaseup" style="display:block;font-weight:600;margin-bottom:2px;">
+                Lease-up to stabilization:
+                <strong id="dc-stress-leaseup-label" style="color:var(--accent);">12 months</strong>
+              </label>
+              <input id="dc-stress-leaseup" type="range" min="6" max="36" step="3" value="12" style="width:100%;">
+              <div id="dc-stress-leaseup-impact" style="font-size:.8125rem;color:var(--muted);margin-top:2px;">—</div>
+            </div>
+            <!-- 5. DSCR floor -->
+            <div>
+              <label for="dc-stress-dscr-floor" style="display:block;font-weight:600;margin-bottom:2px;">
+                Required DSCR floor:
+                <strong id="dc-stress-dscr-floor-label" style="color:var(--accent);">1.15x</strong>
+              </label>
+              <input id="dc-stress-dscr-floor" type="range" min="1.15" max="1.40" step="0.05" value="1.15" style="width:100%;">
+              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Lender's minimum debt service coverage. CHFA = 1.15; conventional 4% bond = 1.20–1.25.</div>
+              <div id="dc-stress-dscr-impact" style="font-size:.8125rem;color:var(--muted);margin-top:2px;">—</div>
+            </div>
+          </div>
+          <div id="dcStressSummary" style="margin-top:.8rem;padding:.65rem .8rem;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:.84rem;color:var(--text);"></div>
+        </details>
+      </section>
+    </div>
+
+    <!-- ── F195 — Capital Event Waterfall (GP/LP split at exit) ─────────── -->
+    <div data-dc-mode="rental" style="max-width:1400px;margin:24px auto 0;padding:0 18px;">
+      <section class="hos-panel" aria-labelledby="dcWaterfallHeading" data-no-source="input: the partnership terms and the calculator's split">
+        <details id="dcWaterfallDetails" open>
+          <summary style="cursor:pointer;font-weight:700;font-size:1.1rem;list-style:none;display:flex;align-items:center;gap:.5rem;">
+            <span id="dcWaterfallCaret" style="display:inline-block;font-size:.85rem;width:1rem;">▾</span>
+            <span id="dcWaterfallHeading">Partnership structure, deal terms and exit split</span>
+          </summary>
+          <p style="font-size:.82rem;color:var(--muted);margin:.5rem 0 .75rem;">
+            Who puts money into the partnership, who owns it, and who gets paid each year and at the end of the hold.
+            Every term below is an input: change it and the split, the sponsor's return and the exit panel follow.
+            The defaults are a starting point, not your partnership agreement.
+          </p>
+          <figure id="dcPartnershipStructure" class="diagram dg-partnership" aria-describedby="dcPartnershipStructureCaption"></figure>
+          <div id="dcDealTerms" class="dg-terms"></div>
+          <div id="dcWaterfallControls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px, 100%),1fr));gap:12px 18px;margin-top:.6rem;padding:.6rem .8rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:.84rem;">
+            <div>
+              <label for="dc-wf-lp-equity" style="display:block;font-weight:600;margin-bottom:2px;">
+                LP equity contribution
+                <span title="Total dollars invested by the LP (tax credit investor). Defaults to the LIHTC equity raise computed above; override to model a different cap structure.">ⓘ</span>
+              </label>
+              <input id="dc-wf-lp-equity" type="number" min="0" step="50000" placeholder="auto from LIHTC equity"
+                     style="width:100%;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);">
+              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Auto-fills from <strong id="dc-wf-lp-equity-auto">—</strong>; override to model a different LP buy-in.</div>
+            </div>
+            <div>
+              <label for="dc-wf-pref" style="display:block;font-weight:600;margin-bottom:2px;">
+                LP preferred return:
+                <strong id="dc-wf-pref-label" style="color:var(--accent);">8.0</strong>%
+              </label>
+              <input id="dc-wf-pref" type="range" min="0" max="15" step="0.25" value="8.0" style="width:100%;">
+              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Annual pref accrues until paid. Typical LIHTC: 0% (yield is the credits) to 8% (workforce/mixed-income).</div>
+            </div>
+            <div>
+              <label for="dc-wf-gp-residual" style="display:block;font-weight:600;margin-bottom:2px;">
+                GP residual split:
+                <strong id="dc-wf-gp-residual-label" style="color:var(--accent);">30</strong>%
+              </label>
+              <input id="dc-wf-gp-residual" type="range" min="0" max="100" step="5" value="30" style="width:100%;">
+              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">GP share of residual after all priority tiers paid. LP gets the complement. Typical LIHTC: 20–50% to GP.</div>
+            </div>
+            <div>
+              <label for="dc-wf-catchup" style="display:block;font-weight:600;margin-bottom:2px;">
+                GP catch-up
+                <span title="If on: after LP pref paid, GP receives 100% of next distributions until GP cumulative = (gp-residual-%) of (LP-pref-paid + GP-catch-up). Standard PE convention.">ⓘ</span>
+              </label>
+              <select id="dc-wf-catchup" style="width:100%;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);">
+                <option value="none" selected>No catch-up (LP keeps gross pref)</option>
+                <option value="full">Full GP catch-up (100% until balanced)</option>
+              </select>
+              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Most LIHTC deals skip catch-up because the LP's return is the tax credits, not cash.</div>
+            </div>
+            <div>
+              <label for="dc-wf-lp-ops-share" style="display:block;font-weight:600;margin-bottom:2px;">Investor share of yearly cash (%)</label>
+              <input id="dc-wf-lp-ops-share" type="number" min="0" max="100" step="0.01" value="99.99"
+                     style="width:100%;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);">
+              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Cash left after loan payments and the deferred fee, split by ownership. Typical LIHTC: investor 99.99%, sponsor 0.01%.</div>
+            </div>
+            <div>
+              <label for="dc-wf-exit" style="display:block;font-weight:600;margin-bottom:2px;">How the investor exits</label>
+              <select id="dc-wf-exit" style="width:100%;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);">
+                <option value="sale" selected>Sale, split by the waterfall</option>
+                <option value="buyout">Sponsor buys the investor out</option>
+              </select>
+              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Many agreements let the sponsor or a nonprofit buy the investor's interest after year 15 instead of selling.</div>
+            </div>
+            <div>
+              <label for="dc-wf-buyout" style="display:block;font-weight:600;margin-bottom:2px;">Buyout price paid to the investor ($)</label>
+              <input id="dc-wf-buyout" type="number" min="0" step="1000" placeholder="needed for a buyout"
+                     style="width:100%;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);">
+              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">For the investor's interest, after the loans and the deferred fee. Under a <a href="https://www.law.cornell.edu/uscode/text/26/42" target="_blank" rel="noopener">§42(i)(7)</a> right of first refusal the property price can be as low as the debt plus the investor's exit taxes. Use the price your agreement sets.</div>
+            </div>
+          </div>
+          <div id="dcWaterfallTable" style="margin-top:.8rem;padding:.65rem .8rem;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:.84rem;color:var(--text);"></div>
+          <details style="margin-top:.6rem;">
+            <summary style="cursor:pointer;font-size:.85rem;font-weight:600;color:var(--accent);">▸ 30-year annual distribution table</summary>
+            <div id="dcWaterfallAnnualTable" style="margin-top:.5rem;max-height:400px;overflow:auto;border:1px solid var(--border);border-radius:6px;"></div>
+          </details>
+        </details>
+      </section>
+    </div>
+
+    <!-- ── Scenario Sensitivity (Tornado Chart) ────────────────────────── -->
+    <div data-dc-mode="rental" style="max-width:1400px;margin:24px auto 0;padding:0 18px;">
+      <section class="hos-panel" aria-labelledby="tornadoHeading">
+        <h2 id="tornadoHeading" style="margin:0 0 4px;">Scenario Sensitivity</h2>
+        <p style="font-size:.82rem;color:var(--muted);margin:0 0 .75rem;">
+          How key assumptions shift your deal outcome. Bars show the range of variation for equity proceeds, demand signal, and market saturation.
+        </p>
+        <div id="tornadoChartMount"></div>
+      </section>
+    </div>
+
+    <!-- ── Housing Outcome Score ─────────────────────────────────────── -->
+    <!-- Rental-only (PC-2): a LIHTC score — QCT/DDA, deal confidence, capital-stack
+         gap. Hidden by the Deal Mode toggle (updateDealModeUi) in ownership mode. -->
+    <div data-dc-mode="rental" style="max-width:1400px;margin:24px auto 0;padding:0 18px;">
+      <section class="hos-panel" id="hosPanel" aria-labelledby="hosHeading" data-no-source="estimate: the site's own composite score">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <h2 id="hosHeading" style="margin:0;">Housing Outcome Score</h2>
+          <span id="hosConfidenceBadge" class="data-reliability-badge">—</span>
+        </div>
+        <p style="font-size:.82rem;color:var(--muted);margin:.25rem 0 .75rem;">
+          Composite metric integrating need coverage, policy alignment, financial feasibility, and site quality across your full workflow.
+        </p>
+        <div id="hosScoreDisplay" style="text-align:center;padding:1rem 0;">
+          <div style="font-size:2.5rem;font-weight:800;line-height:1;" id="hosScoreValue">—</div>
+          <div style="font-size:.85rem;font-weight:700;margin-top:4px;" id="hosGrade">—</div>
+          <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;" id="hosDataComplete">—</div>
+        </div>
+        <div id="hosDimensions" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px, 100%),1fr));gap:12px;"></div>
+        <p id="hosSummary" style="font-size:.82rem;color:var(--muted);margin-top:.75rem;line-height:1.5;"></p>
+      </section>
+    </div>
+
+    <!-- LIHTC contextual tips (Deal Calculator step) -->
+    <div data-dc-mode="rental" id="lihtcTipsMount-dc"></div>
+
+<!-- Deal reference: the long reading that sat below the tool is on its own page, word for word (paul, 25 Nov 2026,
+         build plan item 10; fresh-eyes fix 1). -->
+    <section data-dc-mode="rental" class="dc-ref-card" aria-labelledby="dcRefHeading">
+      <h2 id="dcRefHeading">Deal reference</h2>
+      <p>On their own page, so the calculator comes first:</p>
+      <ul>
+        <li><a href="deal-reference.html#hard">What makes tax credit deals hard</a>: credit pricing, basis, the gap, compliance, services</li>
+        <li><a href="deal-reference.html#cra">Finding CRA lenders</a>: Colorado lenders and CDFIs active in tax credit deals</li>
+        <li><a href="deal-reference.html#checklists">Development realism checklists</a>: partnerships, Colorado factors, project types</li>
+      </ul>
+    </section>
+
+        <!-- ── Soft Funding Program Reference ───────────────────────────── -->
+    <section data-dc-mode="rental" class="dc-edu-section" aria-labelledby="dcSoftFundingHeading">
+      <h2 id="dcSoftFundingHeading">Soft-Funding Program Reference (Colorado)</h2>
+      <p class="dc-edu-intro">Gap sources sit alongside LIHTC equity and the first mortgage: CHFA's gap and preservation loans, Proposition 123 funds, Division of Housing grants and loans (including HOME, the National Housing Trust Fund and CDBG), city housing funds, historic and new markets tax credits, and seller notes. The <a href="colorado-deep-dive.html#tab-funding">Colorado funding sources list</a> names every Colorado program with its award size, rate, term, AMI restriction and next round quoted from the official source, and its finder narrows them to your deal type and county. The breakdown below the Sources &amp; Uses table above lists only programs whose current terms were confirmed on the program's own page. To apply for tax credits with state or Denver gap money, the agencies share one workbook, CHFA's <a href="https://www.chfainfo.com/rental-housing/housing-credit/application" target="_blank" rel="noopener">2027 Common Application</a>, and one calendar on <a href="https://housinghubcolorado.com/" target="_blank" rel="noopener">Housing Hub Colorado</a>.</p>
+    </section>
+
+    <!-- ── Save & Export panel ────────────────────────────────────────── -->
+    <section class="hna-continue-panel" id="dcSavePanel">
+      <div class="hna-continue-panel__inner">
+        <div class="hna-continue-panel__text">
+          <strong>Save your deal model?</strong>
+          <span>Save key assumptions and results to your project for reference and export.</span>
+        </div>
+        <div class="hna-continue-panel__actions">
+          <button class="btn hna-save-btn" id="dcSaveBtn" type="button">Save to Project</button>
+          <button class="btn hna-save-btn" id="dcExportBtn" type="button">Export PDF</button>
+        </div>
+      </div>
+      <div id="dcSaveConfirm" class="hna-save-confirmation" hidden>&#10003; Deal model saved to project</div>
+    </section>
+
+    <div style="max-width:1400px;margin:2rem auto;padding:0 18px;">
+      <!-- Land value: one home (duplicate cleanup, 24 Nov 2026). The tool lives on Opportunities
+           (opportunities-hub.html#/opportunity/land-value, the same js/components/land-value-tool.js arithmetic).
+           It never fed this calculator's land cost, so nothing here changes a figure. -->
+      <p id="dcLandValueLink" style="margin:0;font-size:.9rem;"><strong>What should the land cost?</strong> <a href="opportunities-hub.html#/opportunity/land-value">Open the land value tool</a> to work back from rents to a land price, then enter it here as land cost.</p>
+    </div>
+
+    <!-- Rental-only: 15-year operating pro forma reads the LIHTC rental calc.
+         Hidden by the Deal Mode toggle (updateDealModeUi) in ownership mode. -->
+    <div data-dc-mode="rental" style="max-width:1400px;margin:2rem auto;padding:0 18px;">
+      <div id="proFormaMount"></div>
+      <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        if (window.ProForma) ProForma.render('proFormaMount');
+      });
+      </script>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+  <p class="footer-terms">COHO Analytics is free to use and offered as-is, with no warranty. It isn’t legal, tax or financial advice, and pggLLC isn’t liable for what you do with it. Using the site means you accept the terms.</p>
+  <p class="footer-links"><a class="footer-link" href="terms-of-use.html">Terms of use</a> <a class="footer-link" href="privacy-policy.html">Privacy</a> <a class="footer-link" href="sitemap.html">Site map</a> <a class="footer-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfC1m7Y1_b3VL_U9rOg8f0nIE14RVg8qm4gvhQaG2Qw8vVOdw/viewform">Questions or feedback</a> <a class="footer-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfC1m7Y1_b3VL_U9rOg8f0nIE14RVg8qm4gvhQaG2Qw8vVOdw/viewform" data-h="bW9jLnNjaXR5bGFuYW9ob2NAb2ZuaTpvdGxpYW0=" data-l="bW9jLnNjaXR5bGFuYW9ob2NAb2ZuaQ==">Email us</a> <a class="footer-link" href="#" lang="es" title="Español: traducción automática de Google">Español</a> <a class="footer-link" href="https://coho-backend.communityplanner.workers.dev/">Member sign in</a></p>
+  <p>Developed and maintained by <a class="footer-link" href="https://pggllc.org">pggLLC</a>.</p>
+</footer>
+
+  <!-- ── Inline styles ─────────────────────────────────────────────────── -->
+  <style>
+    /* Hero / editorial header */
+    .dc-hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 18px 20px;
+    }
+    /* F255 — intro lead width standardized to 70ch (matches .ib-hero p)
+       so it doesn't wrap at the old 680px column inside the 1200px hero. */
+    .dc-lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-top: .5rem;
+      margin-bottom: .25rem;
+      line-height: 1.55;
+    }
+
+    /* ── Scenario comparison styles ──────────────────────────────── */
+    .dc-scenario-actions {
+      display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .dc-scenario-btn {
+      padding: 8px 18px; font-size: .85rem; font-weight: 600;
+      border-radius: 6px; cursor: pointer; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); transition: all .15s;
+    }
+    .dc-scenario-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .dc-scenario-btn--a { border-left: 3px solid var(--accent); }
+    .dc-scenario-btn--b { border-left: 3px solid var(--info, #2563eb); }
+
+    .dc-comp-bar {
+      padding: 12px 16px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; margin-bottom: 12px; display: flex; align-items: center;
+      gap: 16px; flex-wrap: wrap;
+    }
+    .dc-comp-bar__title {
+      font-size: .9rem; font-weight: 700; color: var(--text-strong, var(--text));
+      margin: 0; flex-shrink: 0;
+    }
+    .dc-comp-bar__slots { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+    .dc-comp-vs { font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .dc-comp-slot {
+      flex: 1; min-width: 0; padding: 8px 12px; background: var(--bg);
+      border: 1px dashed var(--border); border-radius: 6px; font-size: .85rem;
+      display: flex; align-items: center; gap: 6px; overflow: hidden;
+    }
+    .dc-comp-slot__empty { color: var(--muted); font-style: italic; font-size: .82rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dc-comp-slot__label { font-weight: 700; color: var(--accent); flex-shrink: 0; }
+    .dc-comp-slot__name { color: var(--text-strong, var(--text)); white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis; }
+    .dc-comp-slot__clear { background: none; border: none; font-size: .9rem;
+      cursor: pointer; color: var(--muted); padding: 2px 4px; margin-left: auto;
+      flex-shrink: 0; line-height: 1; }
+    .dc-comp-slot__clear:hover { color: var(--bad, #dc2626); }
+    .dc-comp-bar__actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .dc-comp-action {
+      padding: 6px 14px; font-size: .82rem; font-weight: 600;
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 6px;
+      cursor: pointer; color: var(--text); transition: all .15s;
+    }
+    .dc-comp-action:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .dc-comp-action:disabled { opacity: .4; cursor: default; }
+    .dc-comp-action--reset:hover:not(:disabled) { border-color: var(--bad, #dc2626); color: var(--bad, #dc2626); }
+
+    /* Comparison panel */
+    #dcComparisonPanel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 20px 24px; margin-bottom: 16px;
+    }
+    .dc-cp-header { display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px; }
+    .dc-cp-title { font-size: 1rem; font-weight: 700; margin: 0; }
+    .dc-cp-close { background: none; border: none; font-size: 1.1rem; cursor: pointer;
+      color: var(--muted); padding: 4px 6px; line-height: 1; }
+    .dc-cp-close:hover { color: var(--text); }
+    .dc-cp-names {
+      display: grid; grid-template-columns: 180px 1fr 60px 1fr; gap: 8px;
+      align-items: center; margin-bottom: 14px; padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+    .dc-cp-names__label { font-size: .8125rem; font-weight: 600; color: var(--muted); }
+    .dc-cp-names__a { font-weight: 700; font-size: .95rem; color: var(--accent); }
+    .dc-cp-names__b { font-weight: 700; font-size: .95rem; color: var(--info, #2563eb); }
+    .dc-cp-names__vs { text-align: center; font-weight: 700; font-size: .82rem; color: var(--muted); }
+    .dc-cp-section-title {
+      font-size: .82rem; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px;
+      padding-bottom: 4px; border-bottom: 1px solid var(--border);
+    }
+    .dc-cp-metrics { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+    .dc-cp-row {
+      display: grid; grid-template-columns: 180px 1fr 80px 1fr; gap: 8px;
+      align-items: center; padding: 5px 0;
+      border-bottom: 1px solid color-mix(in oklab, var(--border) 40%, transparent);
+    }
+    .dc-cp-row:last-child { border-bottom: none; }
+    .dc-cp-row__label { font-size: .82rem; font-weight: 600; color: var(--muted); }
+    .dc-cp-row__val { display: flex; flex-direction: column; gap: 3px; }
+    .dc-cp-row__num { font-size: .88rem; font-weight: 700; font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono); color: var(--text-strong, var(--text)); }
+    .dc-cp-row__bar-wrap { height: 5px; background: var(--bg2); border-radius: 3px; overflow: hidden; }
+    .dc-cp-row__bar { height: 100%; border-radius: 3px; transition: width .4s ease; }
+    .dc-cp-row__bar--a { background: var(--accent); }
+    .dc-cp-row__bar--b { background: var(--info, #2563eb); }
+    .dc-cp-row__delta { text-align: center; font-size: .8125rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .dc-cp-row__delta--better { color: var(--good, #16a34a); }
+    .dc-cp-row__delta--worse { color: var(--bad, #dc2626); }
+
+    .dc-cp-need-align { margin-top: 16px; padding-top: 16px; border-top: 2px solid var(--border); }
+    .dc-cp-need-desc { font-size: .82rem; color: var(--muted); margin: 0 0 12px; }
+
+    /* The start line is the first-screen action: keep its 44px touch target
+       (responsive.css resets inline `p a` links). */
+    .dc-start a { display: flex; width: fit-content; align-items: center; min-height: 44px; }
+    @media (max-width: 640px) {
+      .dc-cp-names, .dc-cp-row { grid-template-columns: 1fr; gap: 4px; }
+      .dc-cp-names__vs, .dc-cp-row__delta { display: none; }
+      .dc-comp-bar { flex-direction: column; align-items: stretch; }
+      .dc-comp-bar__slots { flex-direction: column; }
+      .dc-scenario-actions { flex-direction: column; }
+    }
+    @media (max-width: 400px) {
+      #dealCalcMount, #dc-calc-grid, #dc-inputs-col { min-width: 0 !important; max-width: 100% !important; }
+      #dc-calc-grid { grid-template-columns: minmax(0, 1fr) !important; }
+      #dc-ami-rows { grid-template-columns: minmax(0, 1fr) 64px 88px !important; }
+      #dc-ami-rows label { min-width: 0 !important; white-space: normal !important; }
+      #dc-ami-rows label span { min-width: 0 !important; overflow-wrap: anywhere !important; }
+    }
+  
+    /* Two columns on a wide screen (paul's pick, 25 Nov 2026): the inputs on the left, the pro forma and the capital
+       stack stacked on the right, so the right side no longer sits empty beside the long input column. The grid's own
+       columns are set inline by js/deal-calculator.js; these rules only place the three blocks. */
+    @media (min-width: 1100px) {
+      #dc-calc-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important; align-items: start; }
+      #dc-calc-grid > #dc-inputs-col { grid-column: 1; grid-row: 1 / span 2; }
+      #dc-calc-grid > #dc-pro-forma-col { grid-column: 2; grid-row: 1; }
+      #dc-calc-grid > #dc-capital-stack-col { grid-column: 2; grid-row: 2; }
+    }
+
+    /* The reading that sat below the tool is on deal-reference.html; this card points to it. */
+    .dc-ref-card { max-width: 1200px; margin: 40px auto 0; padding: 0 18px; }
+    .dc-ref-card ul { margin: .25rem 0 0; padding-left: 1.2rem; line-height: 1.8; }
+    .dc-ref-card a { font-weight: 600; }
+    .dc-about-fold { margin: .5rem 0 0; font-size: .9rem; }
+    .dc-about-fold summary { cursor: pointer; min-height: 44px; }
+    .dc-about-fold p { margin: .4rem 0; }
+  </style>
+
+  <!-- ── Inline JavaScript ─────────────────────────────────────────────── -->
+  <script>
+  (function () {
+    'use strict';
+
+    /* ── Inject workflow progress bar styles ─────────────────────────── */
+    var s = document.createElement('style');
+    s.textContent = [
+      /* Sticky below the site header — see housing-needs-assessment.html. */
+      /* F180 — standardized to 1200px to match HNA/PMA/Scenario/OF */
+      '.hna-jurisdiction-banner{max-width:1400px;margin:12px auto 0;padding:0 18px;}',
+      '.hna-jurisdiction-banner__inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:color-mix(in oklab,var(--card) 88%,var(--accent) 12%);border:1px solid color-mix(in oklab,var(--border) 40%,var(--accent) 60%);border-radius:8px;flex-wrap:wrap;}',
+      '.hna-jurisdiction-banner__info{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;}',
+      '.hna-jurisdiction-banner__label{font-size:.8125rem;color:var(--muted);font-weight:600;margin-right:6px;}',
+      '.hna-jurisdiction-banner__sub{font-size:.8125rem;color:var(--muted);margin-left:8px;}',
+      '.hna-jurisdiction-banner__change{font-size:.8125rem;color:var(--accent);text-decoration:none;font-weight:700;white-space:nowrap;}',
+      '.hna-jurisdiction-banner__change:hover{text-decoration:underline;}',
+      '.hna-continue-panel{max-width:1400px;margin:32px auto 0;padding:0 18px 48px;}',
+      '.hna-continue-panel__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:var(--card);border:1px solid var(--border);border-radius:10px;flex-wrap:wrap;}',
+      '.hna-continue-panel__text{flex:1;min-width:200px;}',
+      '.hna-continue-panel__text strong{display:block;margin-bottom:4px;font-size:1rem;}',
+      '.hna-continue-panel__text span{font-size:.88rem;color:var(--muted);}',
+      '.hna-continue-panel__actions{display:flex;gap:10px;flex-wrap:wrap;}',
+      '/* !important needed to override .btn\'s accent-bg + white-text — we want the secondary-surface styling here for AA contrast on small bold text. */',
+      '.hna-save-btn{padding:10px 18px;background:var(--bg2) !important;border:1px solid var(--border);border-radius:6px;font-weight:700;cursor:pointer;color:var(--text) !important;}',
+      '.hna-save-btn:hover{border-color:var(--accent);color:var(--accent) !important;}',
+      '.hna-save-confirmation{padding:8px 16px;font-size:.85rem;font-weight:700;color:var(--good,#047857);margin-top:8px;}',
+      '@media(max-width:640px){',
+      '  .hna-continue-panel__inner{flex-direction:column;align-items:flex-start;}',
+      '}'
+    ].join('');
+    document.head.appendChild(s);
+
+    /* ── Jurisdiction banner ─────────────────────────────────────────── */
+    function updateJurisdictionBanner() {
+      var banner = document.getElementById('dcJurisdictionBanner');
+      var nameEl = document.getElementById('dcJurisdictionName');
+      var subEl  = document.getElementById('dcJurisdictionSub');
+      if (!banner || !nameEl) return;
+
+      var countyName = null;
+      var cityName   = null;
+
+      try {
+        var ctx = window.JurisdictionUrlContext &&
+          window.JurisdictionUrlContext.resolveSync &&
+          window.JurisdictionUrlContext.resolveSync();
+        if (ctx) {
+          countyName = ctx.countyName || null;
+          cityName = ctx.geoType === 'county' ? null : (ctx.displayName || null);
+        }
+      } catch (_) {}
+
+      // A place named in the address (?geoid= or ?fips=) is the place this page
+      // analyses: the county inputs are set from it, so the banner names it too.
+      // The browser's saved project only names the place when the address does
+      // not (Codex content QA C01, 22 Nov 2026: a saved Mesa County project
+      // headed a Hinsdale County calculation).
+      var urlNamesPlace = false;
+      try {
+        urlNamesPlace = !!(window.JurisdictionUrlContext &&
+          window.JurisdictionUrlContext.isUrlContextPresent &&
+          window.JurisdictionUrlContext.isUrlContextPresent());
+      } catch (_) {}
+      var countyFipsShown = null;
+      try {
+        var ctx0 = window.JurisdictionUrlContext && window.JurisdictionUrlContext.resolveSync &&
+          window.JurisdictionUrlContext.resolveSync();
+        if (ctx0 && ctx0.countyFips) countyFipsShown = String(ctx0.countyFips);
+      } catch (_) {}
+
+      if (!urlNamesPlace) try {
+        var proj = window.WorkflowState && window.WorkflowState.getActiveProject();
+        var jx = proj && (proj.jurisdiction || (proj.steps && proj.steps.jurisdiction));
+        if (jx) {
+          countyFipsShown = jx.countyFips || (jx.geoType === 'county' ? jx.geoid : null) || jx.fips || countyFipsShown;
+          // jx.name is the SELECTED geography's own name, which for a
+          // place/CDP is a city name (e.g. "Fruita (city)") — assigning it
+          // to countyName unconditionally mislabeled it as a county
+          // ("Fruita (city) County"). Only a county selection's own name
+          // belongs in countyName; otherwise use jx.countyName (the true
+          // containing county) and put the place name in cityName.
+          if (jx.geoType === 'county') {
+            countyName = jx.name || jx.countyName || null;
+            cityName   = null;
+          } else {
+            countyName = jx.countyName || countyName;
+            cityName   = jx.displayName || jx.name || jx.cityName || cityName;
+          }
+        }
+      } catch (_) {}
+
+      if (!countyName) {
+        try {
+          var sc = window.SiteState && window.SiteState.getCounty();
+          if (sc && sc.name) countyName = sc.name;
+        } catch (_) {}
+      }
+
+      // The county picked in the calculator wins over both: the banner names the
+      // county whose limits the inputs use, also after the reader changes it here.
+      var changedHere = false;
+      try {
+        var cSel = document.getElementById('dc-county-select');
+        var picked = cSel && /^\d{5}$/.test(cSel.value || '') ? cSel.value : null;
+        var shownFips = countyFipsShown ? ('08' + String(countyFipsShown).replace(/^08/, '').padStart(3, '0')).slice(-5) : null;
+        if (picked && picked !== shownFips) {
+          var opt = cSel.options[cSel.selectedIndex];
+          var pickedName = opt ? String(opt.textContent).split(' \u2014 ')[0].trim() : null;
+          if (pickedName) { countyName = pickedName; cityName = null; changedHere = !!shownFips; }
+        } else if (picked && !countyName) {
+          // Same county, but its name is not loaded yet: name it from the picker.
+          var opt2 = cSel.options[cSel.selectedIndex];
+          var name2 = opt2 ? String(opt2.textContent).split(' \u2014 ')[0].trim() : null;
+          if (name2) countyName = name2;
+        }
+      } catch (_) {}
+
+      if (countyName) {
+        var countyLabel = /county$/i.test(countyName) ? countyName : countyName + ' County';
+        nameEl.textContent = countyLabel;
+        // Walkthrough 2026-10-20 (R4): a town opened here headed with its
+        // county and no reason, so a reader couldn't tell whose figures these
+        // are. HUD publishes rent and income limits by county, not by town.
+        if (subEl) subEl.textContent = cityName
+          ? '\u00b7 ' + cityName + '. HUD sets rent and income limits by county, not by town, so the limits used here are ' + countyLabel + '\u2019s.'
+          : changedHere ? '\u00b7 County changed on this page.' : '';
+        banner.removeAttribute('hidden');
+      }
+    }
+
+    /* ── Read current deal calculator state from DOM ─────────────────── */
+    function readDealState() {
+      function safeVal(id) {
+        var el = document.getElementById(id);
+        return el ? el.value : null;
+      }
+      function safeChecked(id) {
+        var el = document.getElementById(id);
+        return el ? el.checked : null;
+      }
+      function outText(id) {
+        var el = document.getElementById(id);
+        var t = el ? String(el.textContent || '').trim() : '';
+        // '—' is the panel's placeholder for "not computed", not a value.
+        return t && t !== '\u2014' && t !== '-' ? t : null;
+      }
+      var modeEl = document.querySelector('input[name="dc-deal-mode"]:checked');
+      var dealMode = modeEl && modeEl.value === 'ownership' ? 'ownership' : 'rental';
+
+      // PC-2: an ownership save carries no tax-credit, basis, NOI or LIHTC-debt
+      // field at all. The rental panel is still computed (and still sits in
+      // the DOM, hidden) in ownership mode, so reading it here is what put
+      // "Annual credits $1,440,000" on an ownership project's Recommendation.
+      if (dealMode === 'ownership') {
+        return {
+          completedAt: new Date().toISOString(),
+          dealMode:    'ownership',
+          tdc:         safeVal('dc-tdc'),
+          units:       safeVal('dc-units'),
+          countyFips:  safeVal('dc-county-select'),
+          saleTargetAmiPct: safeVal('dc-sale-target-ami'),
+          outputs: {
+            costPerUnit:        outText('dc-own-cost-per-unit'),
+            maxAffordablePrice: outText('dc-own-max-price'),
+            subsidyGapPerUnit:  outText('dc-own-gap-per-unit'),
+            totalOwnershipGap:  outText('dc-own-total-gap')
+          },
+          // setStep merges into the saved step, so an earlier rental save's results are cleared, not left
+          // for the Housing Outcome Score to read as this for-sale deal's gap.
+          results: null
+        };
+      }
+      return {
+        completedAt:  new Date().toISOString(),
+        dealMode:     'rental',
+        creditType:   safeChecked('dc-rate-9') ? '9%' : '4%',
+        tdc:          safeVal('dc-tdc'),
+        units:        safeVal('dc-units'),
+        minimumSetAsideElection: safeVal('dc-minimum-set-aside'),
+        rentLimits: window.__DealCalc ? window.__DealCalc.getRentLimitsMetadata() : null,
+        boostDesignation: (document.getElementById('dc-boost-designation') || {}).value || null,
+        equityPrice:  safeVal('dc-equity-price'),
+        noi:          safeVal('dc-noi'),
+        dcr:          safeVal('dc-dcr'),
+        interestRate: safeVal('dc-rate'),
+        loanTerm:     safeVal('dc-term'),
+        countyFips:   safeVal('dc-county-select'),
+        unitMix: [20, 30, 40, 50, 60, 70, 80, 100, 110, 120].reduce(function (acc, pct) {
+          acc[pct] = {
+            units: safeVal('dc-units-' + pct),
+            enabled: safeChecked('dc-chk-' + pct),
+            bedrooms: (document.getElementById('dc-br-' + pct) || {}).value || null
+          };
+          return acc;
+        }, {}),
+        outputs: {
+          eligibleBasis:   (document.getElementById('dc-r-basis')    || {}).textContent || null,
+          annualCredits:   (document.getElementById('dc-r-credits')  || {}).textContent || null,
+          creditEquity:    (document.getElementById('dc-r-equity')   || {}).textContent || null,
+          // State credit equity is its own source in Sources & Uses (#2160).
+          stateCreditEquity: outText('dc-su-state'),
+          annualRents:     (document.getElementById('dc-r-rents')    || {}).textContent || null,
+          mortgageConst:   (document.getElementById('dc-r-mc')       || {}).textContent || null,
+          firstMortgage:   (document.getElementById('dc-r-mortgage') || {}).textContent || null,
+          gap:             (document.getElementById('dc-su-gap')     || {}).textContent || null
+        },
+        results: dealResults()
+      };
+    }
+
+    // The numbers a later step scores from (js/housing-outcome-score.js reads results.gapPct). `outputs` above
+    // is the displayed text; these come from the engine's own records. A gap the engine cannot work out stays
+    // null with its reason, never 0.
+    function dealResults() {
+      var dc = window.__DealCalc;
+      if (!dc || !dc.getOutputRecords || !dc.getResult) return null;
+      var r = dc.getResult(), o = dc.getOutputRecords(r, 'rental');
+      var num = function (rec) { return rec && typeof rec.value === 'number' && isFinite(rec.value) ? rec.value : null; };
+      var gap = num(o.fundingGap), tdc = num(o.totalDevelopmentCost);
+      return {
+        fundingGap: gap,
+        fundingGapReason: gap == null ? (o.fundingGap && o.fundingGap.unavailableReason) || 'The Deal Calculator did not work out a funding gap.' : null,
+        totalDevelopmentCost: tdc,
+        // The engine's gap share of total cost (js/deal-engine.js gapPct, a fraction), in percent: the scorer's unit.
+        gapPct: gap != null && tdc > 0 && r && typeof r.gapPct === 'number' && isFinite(r.gapPct) ? r.gapPct * 100 : null
+      };
+    }
+
+    // Expose for deal-comparison.js to capture snapshots
+    window._dcReadDealState = readDealState;
+
+    /* ── Save to project ─────────────────────────────────────────────── */
+    // The calculator analyzes the county in its picker, which can differ from
+    // the workflow's place, e.g. after a Scenario Builder link for another
+    // county. The picker is the truth: the URL only seeds it, and a county
+    // picked afterwards wins. The deal counts as this place's when the picked
+    // county is the place or its county; otherwise it is recorded as saved for
+    // the URL's place (when the picker still holds the URL's county context)
+    // or for the picked county. With no county picked, the URL decides.
+    function dealSaveGeography(j, urlGeoid, county, countyName) {
+      if (!j || !j.geoid) return null;
+      var here = [String(j.geoid)];
+      if (j.countyFips) here.push(String(j.countyFips));
+      var mine = { savedForGeoid: j.geoid, savedForName: j.displayName || j.name || null };
+      var countyKnown = county && String(j.geoid).length !== 2 && (j.countyFips || String(j.geoid).length === 5);
+      if (countyKnown) {
+        if (here.indexOf(String(county)) !== -1) return mine;
+        var urlPlace = urlGeoid && String(urlGeoid).length > 5 && here.indexOf(String(urlGeoid)) === -1;
+        return urlPlace ? { savedForGeoid: String(urlGeoid), savedForName: null }
+                        : { savedForGeoid: String(county), savedForName: countyName || null };
+      }
+      if (!urlGeoid || here.indexOf(String(urlGeoid)) !== -1) return mine;
+      return { savedForGeoid: String(urlGeoid), savedForName: String(urlGeoid) === String(county) ? countyName || null : null };
+    }
+
+    function saveDealToProject() {
+      if (!window.WorkflowState) return false;
+      try {
+        var snapshot = readDealState();
+        var urlGeoid = null;
+        try { urlGeoid = new URLSearchParams(window.location.search).get('geoid'); } catch (_) {}
+        var countySel = document.getElementById('dc-county-select');
+        var countyName = countySel && countySel.selectedIndex >= 0 && countySel.options[countySel.selectedIndex] ? countySel.options[countySel.selectedIndex].text : null;
+        var where = dealSaveGeography(WorkflowState.getJurisdiction ? WorkflowState.getJurisdiction() : null,
+          urlGeoid, countySel ? countySel.value || null : null, countyName);
+        if (where) { snapshot.savedForGeoid = where.savedForGeoid; snapshot.savedForName = where.savedForName; }
+        WorkflowState.setStep('deal', snapshot);
+        // The Housing Outcome Score reads the saved deal step, so it is drawn again with this save's gap.
+        if (window.HOSRenderer && typeof window.HOSRenderer.render === 'function') window.HOSRenderer.render();
+        return true;
+      } catch (e) {
+        console.warn('[DealCalc] Failed to save to WorkflowState:', e);
+        return false;
+      }
+    }
+
+    /* ── Wire save + export buttons ──────────────────────────────────── */
+    function wireSaveExport() {
+      var saveBtn    = document.getElementById('dcSaveBtn');
+      var exportBtn  = document.getElementById('dcExportBtn');
+      var confirm    = document.getElementById('dcSaveConfirm');
+
+      if (saveBtn) {
+        saveBtn.addEventListener('click', function () {
+          var ok = saveDealToProject();
+          if (confirm) {
+            confirm.hidden = false;
+            if (!ok) confirm.textContent = 'Save failed — WorkflowState not available.';
+            setTimeout(function () { confirm.hidden = true; }, 3500);
+          }
+        });
+      }
+
+      if (exportBtn) {
+        exportBtn.addEventListener('click', function () {
+          // L3 — IC packet PDF export. Toggle .dc-print-mode + stamp the
+          // current date on <main> so the print CSS can render an IC-style
+          // cover header and hide chrome (educational copy, sliders, the
+          // "Add tranche" button, methodology accordions, etc.).
+          var body = document.body;
+          var mainEl = document.querySelector('main');
+          var now = new Date();
+          var dateStr = now.toLocaleString('en-US', {
+            year: 'numeric', month: 'long', day: 'numeric',
+            hour: 'numeric', minute: '2-digit'
+          });
+          body.classList.add('dc-print-mode');
+          if (mainEl) mainEl.setAttribute('data-print-date', dateStr);
+          // Use ExportPanel if available, fallback to native print dialog.
+          // Either way, clean up the print-mode class after the dialog closes.
+          var cleanup = function () {
+            body.classList.remove('dc-print-mode');
+            if (mainEl) mainEl.removeAttribute('data-print-date');
+            window.removeEventListener('afterprint', cleanup);
+          };
+          window.addEventListener('afterprint', cleanup);
+          var share = window.__DealCalcShare;
+          if (share && typeof share.exportPdf === 'function' && window.DealReportPdf) {
+            // The same deal report as "Download PDF" (text and real tables).
+            var stamp = new Date().toISOString().slice(0, 10);
+            share.exportPdf('coho-pro-forma-' + stamp + '.pdf').then(cleanup, cleanup);
+          } else if (window.ExportPanel) {
+            // A PDF download fires no afterprint, so take the page out of
+            // print layout once the file is made (or the print fallback runs).
+            var made = ExportPanel.exportDeal({});
+            if (made && typeof made.then === 'function') made.then(cleanup, cleanup);
+            else cleanup();
+          } else {
+            // Small delay lets the CSS class take effect before the print
+            // dialog snapshots the page.
+            setTimeout(function () { window.print(); }, 50);
+          }
+        });
+      }
+    }
+
+    /* ── Init ────────────────────────────────────────────────────────── */
+    function init() {
+      updateJurisdictionBanner();
+      document.addEventListener('jurisdiction-url-context:resolved', updateJurisdictionBanner);
+      document.addEventListener('change', function (e) {
+        if (e.target && e.target.id === 'dc-county-select') updateJurisdictionBanner();
+      });
+      wireSaveExport();
+      // Fix #2: update progress bar step completion from WorkflowState
+      if (window.WorkflowProgress) WorkflowProgress.refreshSteps('dcWorkflowProgress', 4);
+      // LIHTC contextual tips for this step
+      if (window.LihtcTips) {
+        LihtcTips.render('lihtcTipsMount-dc',
+          ['eligible_basis', 'equity_price', 'dscr', 'capital_stack'],
+          { heading: 'Deal Structure Concepts' });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+  }());
+  </script>
+
+<!-- F162 — gated CRM add button. Mounts only
+     when the visitor has a live developer session. Reads the active
+     jurisdiction from WorkflowState → URL → SiteState so it updates
+     whenever the underwriter swaps geography. -->
+<script>
+(function () {
+  'use strict';
+  function _isIBAuthed() {
+    try {
+      if (window.DeveloperGate && typeof window.DeveloperGate.isAuthed === 'function') {
+        return !!window.DeveloperGate.isAuthed();
+      }
+      var raw = sessionStorage.getItem('ib-auth-v1');
+      if (!raw) return false;
+      var v = JSON.parse(raw);
+      return v && v.ts && (Date.now() - v.ts < 12 * 60 * 60 * 1000);
+    } catch (_) { return false; }
+  }
+
+  function _resolveJurisdiction() {
+    var name = null, geoid = null;
+    // The place named in the address first (Codex content QA C01, 22 Nov 2026).
+    try {
+      var U = window.JurisdictionUrlContext;
+      var u = U && U.isUrlContextPresent && U.isUrlContextPresent() && U.resolveSync ? U.resolveSync() : null;
+      if (u && u.source === 'url' && u.geoid && (u.displayName || u.countyName)) {
+        return { geoid: String(u.geoid), name: String(u.displayName || u.countyName).replace(/\s*\(?(town|city|CDP)\)?\s*$/i, '').trim() };
+      }
+    } catch (_) {}
+    try {
+      var proj = window.WorkflowState && window.WorkflowState.getActiveProject &&
+                 window.WorkflowState.getActiveProject();
+      var jx = proj && (proj.jurisdiction || (proj.steps && proj.steps.jurisdiction));
+      if (jx) {
+        if (jx.type === 'city' && jx.placeGeoid) {
+          geoid = jx.placeGeoid;
+          name  = (jx.displayName || jx.name || '').replace(/\s*\(?(town|city|CDP)\)?\s*$/i, '').trim() || jx.name;
+        } else if (jx.fips) {
+          geoid = String(jx.fips);
+          name  = jx.countyName || jx.displayName || jx.name || null;
+        } else if (jx.containingCounty) {
+          geoid = String(jx.containingCounty);
+          name  = jx.countyName || jx.name || null;
+        }
+      }
+    } catch (_) {}
+    if (!geoid || !name) {
+      try {
+        var ctx = window.JurisdictionUrlContext &&
+                  window.JurisdictionUrlContext.resolveSync &&
+                  window.JurisdictionUrlContext.resolveSync();
+        if (ctx) {
+          if (!geoid) geoid = ctx.placeGeoid || ctx.geoid || ctx.fips || null;
+          if (!name)  name  = ctx.displayName || ctx.countyName || null;
+        }
+      } catch (_) {}
+    }
+    if (!geoid || !name) {
+      try {
+        var sc = window.SiteState && window.SiteState.getCounty && window.SiteState.getCounty();
+        if (sc) {
+          if (!geoid) geoid = sc.fips || null;
+          if (!name)  name  = sc.name || null;
+        }
+      } catch (_) {}
+    }
+    return (geoid && name) ? { name: String(name), geoid: String(geoid) } : null;
+  }
+
+  function _hydrate() {
+    var mount = document.getElementById('dcDealTrackerMount');
+    if (!mount) return;
+    if (!_isIBAuthed() || !window.PipelineAddButton || !window.PipelineStore) {
+      mount.innerHTML = '';
+      return;
+    }
+    var jx = _resolveJurisdiction();
+    if (!jx) {
+      mount.innerHTML = '';
+      return;
+    }
+    try {
+      window.PipelineAddButton.attach(mount, {
+        jurisdiction: jx.name,
+        geoid:        jx.geoid,
+        defaults: { stage: 'Signal', notes: 'From Deal Calculator · ' + jx.name }
+      });
+    } catch (_) { /* never break Deal Calc */ }
+  }
+
+  document.addEventListener('DOMContentLoaded', _hydrate);
+  document.addEventListener('workflow:step-updated',           _hydrate);
+  document.addEventListener('sitestate:county-changed',        _hydrate);
+  document.addEventListener('jurisdiction-changed',            _hydrate);
+  document.addEventListener('jurisdiction-url-context:resolved', _hydrate);
+}());
+</script>
+
+<!-- Sortable headers and header definitions on every table (paul, 2026-10-18). -->
+<script defer src="js/components/table-header-tips.js"></script>
+<script defer src="js/components/table-sort.js"></script>
+<script src="hub/lab-config.js"></script>
+<script src="hub/page-chrome.js"></script>
+<script src="hub/nav.js"></script>
+<script src="hub/step-bar.js"></script>
+<script src="js/components/dc-step-bar.js"></script>
+<script src="js/components/dc-member-gate.js"></script>
+<script src="js/components/dc-member-calculator.js"></script>
+<!-- The market test (workbook piece 7): the site's own renter count, then the panel in #dc-market-test-mount. -->
+<script src="js/market-analysis-scoring.js"></script>
+<script src="js/components/dc-market-test.js"></script>
+<script src="js/components/dc-mix-options.js"></script>
+<!-- Phone quick mode (paul, 29 Nov 2026: "the phone should allow them to just fill in standards for quick
+     calculations, note assumptions", and "the user should be able to select to do the full calculator if they want").
+     At 600px and below a rental deal opens as the quick estimate: the five answers above, their results, and the
+     standard assumptions behind them, read live from the full calculator's own inputs. Above them, what sits behind
+     the gap, read from the full calculator's own results: the sources and the gap's share of the cost, every deal
+     check that does not pass, and the calculator's own notes on the credit limit and the utility allowance (paul,
+     29 Nov 2026: "make sure this isn't just a quick fix but a true help"). One button opens the full
+     calculator, and the choice is kept for the visit. The full calculator is the page as it was, every block open, so
+     every input, result, export, save and share is one tap away (checked 29 Nov 2026). Nothing is removed and no
+     figure, formula, input default or export changes: the full calculator is still on the page and still calculates; quick mode only hides it. Exports,
+     printing, for-sale mode and links into the full calculator open it first.
+     Desktop too (paul, 2026-12-01, "build the place page and calculator fixes", from the simplicity check
+     https://claude.ai/artifact/Wxj4TrrvRShBbNo8jDnqd6): every width now opens the same way, so a first visit sees the
+     five answers and their result instead of 21,000px of open sections. The full calculator is one button away, as on
+     a phone, and the choice is kept for the visit. -->
+<style>
+  .dcq-box { display: none; }
+  @media screen {
+    .dcq-quick .dcq-full { display: none !important; }
+    .dcq-box { display: block; max-width: 1400px; box-sizing: border-box; margin: 0 auto 12px; padding: 12px 14px; background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); }
+    .dcq-box h2, .dcq-box h3 { font-size: 1rem; margin: 0 0 .4rem; }
+    .dcq-box h3 { margin-top: .9rem; }
+    .dcq-box p.dcq-sum { font-size: .9rem; color: var(--text); font-weight: 600; margin: .5rem 0 .25rem; }
+    .dcq-box .dcq-st { font-weight: 700; }
+    .dcq-box .dcq-st-fail { color: var(--bad, #b91c1c); }
+    .dcq-box .dcq-st-look { color: var(--warn, #b45309); }
+    .dcq-box .dcq-st-na { color: var(--muted); }
+    .dcq-box .dcq-detail { display: block; color: var(--muted); font-size: .85rem; }
+    .dcq-link { display: block; width: 100%; min-height: 44px; padding: .5rem 0; font: inherit; font-size: .9rem; font-weight: 600;
+      text-align: left; color: var(--link, var(--accent)); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+    .dcq-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .dcq-box ul { margin: 0 0 .6rem; padding-left: 1.1rem; font-size: .9rem; }
+    .dcq-box li { margin: .15rem 0; }
+    .dcq-box p { font-size: .85rem; color: var(--muted); margin: 0 0 .6rem; }
+    .dcq-btn { display: block; width: 100%; min-height: 44px; padding: .6rem .9rem; font: inherit; font-weight: 600;
+      text-align: left; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+    .dcq-btn { border-color: var(--accent); color: var(--accent); }
+    .dcq-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  }
+  @media print {
+    .dcq-quick .dcq-full { display: revert !important; }
+    .dcq-box { display: none !important; }
+  }
+  .dc-print-mode .dcq-box { display: none !important; }
+</style>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'dc-phone-full';
+  // The standard assumptions a quick estimate rests on: each read from the full calculator's own input, never a copy.
+  var ASSUMPTIONS = [
+    ['dc-equity-price', 'Credit price', function (v) { return '$' + Number(v).toFixed(2) + ' per $1 of credit'; }],
+    ['dc-vacancy', 'Vacancy', function (v) { return v + '%'; }],
+    ['dc-rate', 'First mortgage rate', function (v) { return Number(v).toFixed(2) + '%'; }],
+    ['dc-term', 'Mortgage paid off over', function (v) { return v + ' years'; }],
+    ['dc-dcr', 'Debt coverage the lender wants', function (v) { return Number(v).toFixed(2) + 'x'; }],
+    ['dc-deferred-pct', 'Developer fee deferred, at most', function (v) { return v + '%'; }],
+    ['dc-prop-tax', 'Property tax', function (v) { return '$' + Number(v).toLocaleString('en-US') + ' per home a year'; }],
+    ['dc-rep-reserve', 'Replacement reserve', function (v) { return '$' + Number(v).toLocaleString('en-US') + ' per home a year'; }],
+    ['dc-tax-exempt', 'Property tax exemption', null],
+    ['dc-boost-designation', '30% basis boost (QCT or DDA)', null],
+    ['dc-rent-limit-regime', 'Rent limits', null]
+  ];
+  // A select's chosen option, as the full calculator shows it.
+  function chosen(el) { var o = el.options && el.options[el.selectedIndex]; return o ? o.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function txt(id) { var e = document.getElementById(id); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function shown(id) { var e = document.getElementById(id); return !!(e && !e.hidden && e.textContent.trim()); }
+  var box, btn, list, behind;
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  // Opening the full calculator redraws it, which moves what is above the target. Scroll to it, then keep it in place
+  // while the layout settles (up to 2 seconds), unless the reader touches or scrolls the page first.
+  function scrollToSettled(el) {
+    var stop = false, tries = 0, last = null;
+    function quit() { stop = true; }
+    ['touchstart', 'wheel', 'keydown'].forEach(function (t) { window.addEventListener(t, quit, { once: true, passive: true }); });
+    (function go() {
+      if (stop) return;
+      // Where the target sits on the page (not in the window, which moves while a smooth scroll runs).
+      var at = el.getBoundingClientRect().top + window.scrollY;
+      if (last === null || Math.abs(at - last) > 2) el.scrollIntoView({ block: 'start' });
+      last = at;
+      if (++tries < 14) setTimeout(go, 150);
+    }());
+  }
+  function isFull() { return !document.body.classList.contains('dcq-quick'); }
+  function setFull(full, remember) {
+    document.body.classList.toggle('dcq-quick', !full);
+    if (btn) {
+      btn.setAttribute('aria-expanded', full ? 'true' : 'false');
+      btn.textContent = full ? 'Back to the quick estimate' : 'Open the full calculator: every cost, rent and loan line, and for-sale deals';
+    }
+    if (remember) { try { sessionStorage.setItem(KEY, full ? '1' : '0'); } catch (e) {} }
+    if (full) {
+      // Charts drawn while hidden get their real width now.
+      window.dispatchEvent(new Event('resize'));
+      try { if (window.__DealCalc && window.__DealCalc.recalculate) window.__DealCalc.recalculate(); } catch (e) {}
+    }
+  }
+  function openAll() { setFull(true, false); }
+  function ownership() { var r = document.getElementById('dc-mode-ownership'); return !!(r && r.checked); }
+  function drawAssumptions() {
+    if (!list) return;
+    var items = ASSUMPTIONS.map(function (a) {
+      var el = document.getElementById(a[0]);
+      if (!el) return '';
+      var v = a[2] ? (el.value === '' || isNaN(Number(el.value)) ? '' : a[2](el.value)) : chosen(el);
+      return v ? '<li>' + esc(a[1]) + ': <strong>' + esc(v) + '</strong></li>' : '';
+    });
+    // Operating cost per home, as the full calculator's own CHFA check reports it.
+    Array.prototype.some.call(document.querySelectorAll('#dc-checks-list li[data-check]'), function (li) {
+      var m = /Operating cost per home/i.test(li.textContent) && /This deal: (\$[\d,]+)/.exec(li.textContent);
+      if (m) items.splice(6, 0, '<li>Operating cost before reserves: <strong>' + esc(m[1]) + ' per home a year</strong></li>');
+      return !!m;
+    });
+    list.innerHTML = items.join('');
+  }
+  // What sits behind the gap: the full calculator's own sources, deal checks and notes. No figure is worked out here.
+  function drawBehind() {
+    if (!behind) return;
+    var gap = txt('dc-su-gap');
+    var src = [['Credit equity', 'dc-su-equity'], ['State credit equity', 'dc-su-state'], [txt('dc-su-added-label') || 'Added credit equity', 'dc-su-added'],
+      ['First mortgage', 'dc-su-mortgage'], ['Developer fee paid later from cash flow', 'dc-su-deferred']];
+    var lines = src.map(function (s) {
+      var v = txt(s[1]);
+      return v && v !== '$0' && v !== '—' ? '<li>' + esc(s[0]) + ': <strong>' + esc(v) + '</strong></li>' : '';
+    });
+    var soft = txt('dc-su-impact-label'), softAmt = txt('dc-su-impact-ds');
+    lines.push(/\(0 /.test(soft) || !softAmt || softAmt === '$0' ? '<li>Soft loans and grants: <strong>none entered</strong> (add them in the full calculator)</li>'
+      : '<li>Soft loans and grants: <strong>' + esc(softAmt) + '</strong></li>');
+    var pct = txt('dc-su-gap-pct');
+    if (/\$/.test(gap)) lines.push('<li>Gap left to fill: <strong>' + esc(gap) + '</strong>' + (/%/.test(pct) ? ' (' + esc(pct) + ' of the cost)' : '') + '</li>');
+    behind.querySelector('#dcq-sources').innerHTML = lines.join('');
+
+    var sum = txt('dc-checks-summary'), rows = [];
+    Array.prototype.forEach.call(document.querySelectorAll('#dc-checks-list li[data-status]'), function (li) {
+      var st = li.getAttribute('data-status');
+      if (st === 'pass') return;
+      var label = li.querySelector('strong'), parts = li.querySelectorAll(':scope > span:last-child > span');
+      var word = parts[0] ? parts[0].textContent : '', detail = parts[1] && parts[1].style.display === 'block' ? parts[1].textContent : '';
+      rows.push('<li><strong>' + esc(label ? label.textContent : '') + '</strong> <span class="dcq-st dcq-st-' + esc(st) + '">' + esc(word) + '</span>' +
+        (detail ? '<span class="dcq-detail">' + esc(detail) + '</span>' : '') + '</li>');
+    });
+    behind.querySelector('#dcq-checks-sum').textContent = sum;
+    behind.querySelector('#dcq-checks').innerHTML = rows.join('');
+
+    var notes = [];
+    if (shown('dc-boost-sizing')) notes.push(txt('dc-boost-sizing'));
+    if (/^Upper bound/i.test(txt('dc-rent-allowance-status'))) notes.push('Rents here are an upper bound: no utility allowance is taken off yet, so the real gap is likely larger. Set the allowance in Market Analysis or in the full calculator.');
+    behind.querySelector('#dcq-notes').innerHTML = notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('');
+    behind.querySelector('#dcq-notes-wrap').hidden = !notes.length;
+  }
+  function init() {
+    var quick = document.getElementById('dcQuick');
+    var mount = document.getElementById('dealCalcMount');
+    var main = document.querySelector('main');
+    if (!quick || !mount || !main) return;
+    // Everything the quick estimate does not need: the full calculator and what follows it, except Save.
+    var wrap = mount.parentNode, mark = [mount, document.getElementById('dc-market-test-mount')];
+    var n = wrap; while (n.parentNode !== main) n = n.parentNode;
+    for (var s = n.nextElementSibling; s; s = s.nextElementSibling) if (s.id !== 'dcSavePanel' && s.tagName !== 'SCRIPT') mark.push(s);
+    mark.forEach(function (el) { if (el) el.classList.add('dcq-full'); });
+
+    box = document.createElement('section');
+    box.setAttribute('data-html2canvas-ignore', '');
+    box.setAttribute('data-dc-mode', 'rental');
+    box.setAttribute('aria-labelledby', 'dcq-title');
+    box.setAttribute('data-no-source', 'input: the standard assumptions and deal checks behind the quick estimate, each sourced in the full calculator');
+    box.className = 'dcq-box no-glossary';
+    box.innerHTML = '<h2 id="dcq-title">What sits behind this gap</h2>' +
+      '<div id="dcq-behind"><ul id="dcq-sources"></ul>' +
+      '<p id="dcq-checks-sum" class="dcq-sum"></p><ul id="dcq-checks"></ul>' +
+      '<button type="button" class="dcq-link" id="dcq-see-checks" aria-controls="dc-checks-panel">See every deal check, with CHFA’s rule for each</button>' +
+      '<div id="dcq-notes-wrap" hidden><p class="dcq-sum">Worth knowing</p><ul id="dcq-notes"></ul></div></div>' +
+      '<h3>Standard assumptions in this quick estimate</h3>' +
+      '<ul id="dcq-list"></ul>' +
+      '<p>Costs follow the example budget’s split, operating costs use the calculator’s standard lines, and each income limit is priced as 2-bedroom homes unless you change it. Change any of these in the full calculator.</p>' +
+      '<button type="button" class="dcq-btn" aria-controls="dealCalcMount"></button>';
+    quick.parentNode.insertBefore(box, quick.nextSibling);
+    list = box.querySelector('#dcq-list');
+    behind = box.querySelector('#dcq-behind');
+    box.querySelector('#dcq-see-checks').addEventListener('click', function () {
+      setFull(true, true);
+      var panel = document.getElementById('dc-checks-panel');
+      if (panel) { panel.open = true; scrollToSettled(panel); }
+    });
+    btn = box.querySelector('.dcq-btn');
+    btn.addEventListener('click', function () { setFull(!isFull(), true); if (isFull()) scrollToSettled(mount); });
+
+
+    var kept = null; try { kept = sessionStorage.getItem(KEY); } catch (e) {}
+    // A link from another page to a control in the full calculator (e.g. article-pricing.html#dc-equity-price) opens it
+    // (Codex P2, HA #3066). Share-link fragments (#v=1&...) name no element and leave the choice as it was.
+    function hashTarget() {
+      var id = (location.hash || '').slice(1);
+      try { id = decodeURIComponent(id); } catch (e) {}
+      var t = id && /^[A-Za-z][\w-]*$/.test(id) && document.getElementById(id);
+      return !!(t && t.closest('.dcq-full'));
+    }
+    setFull(kept === '1' || ownership() || hashTarget(), false);
+    window.addEventListener('hashchange', function () { if (!isFull() && hashTarget()) setFull(true, false); });
+    drawAssumptions(); drawBehind();
+    document.addEventListener('deal-calc:updated', function () { drawAssumptions(); drawBehind(); if (ownership() && !isFull()) setFull(true, false); });
+    document.addEventListener('change', function (e) { if (e.target && e.target.name === 'dc-deal-mode' && ownership()) setFull(true, false); });
+    // Links into the full calculator open it; the "start here" link goes to the quick answers instead.
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || isFull()) return;
+      var id = a.getAttribute('href').slice(1);
+      if (id === 'dc-inputs-col') { e.preventDefault(); quick.scrollIntoView({ block: 'start' }); return; }
+      var t = id && document.getElementById(id);
+      if (t && t.closest('.dcq-full')) setFull(true, false);
+    });
+  }
+  // Every width uses quick mode (since 2026-12-01), so a resized window keeps the reader's choice. The share-bar PDF skips
+  // the quick-mode controls via data-html2canvas-ignore.
+  // Exports and printing see the whole page, exactly as before.
+  window.addEventListener('beforeprint', openAll);
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('#dcExportBtn, #dc-share-pdf');
+    if (b) openAll();
+  }, true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+}());
+</script>
+</body>
+</html>

@@ -108,15 +108,16 @@ for (const [id, range, ok, bad] of [['pf-rent-growth', '-3% to 5%', '5', '100'],
 // Grep the whole module (stricter than just computeDeal's body).
 const source = fs.readFileSync(path.join(root, 'js/deal-engine.js'), 'utf8');
 assert(!/\b(?:document|window)\b/.test(source), 'engine is independent of browser state');
-let mounts = 0;
+const mounts = [];
 for (const file of fs.readdirSync(root).filter(name => name.endsWith('.html'))) {
   const html = fs.readFileSync(path.join(root, file), 'utf8');
   const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1]);
   if (!scripts.includes('js/deal-calculator.js')) continue;
-  mounts++;
+  mounts.push(file);
   assert(scripts.indexOf('js/deal-engine.js') >= 0 && scripts.indexOf('js/deal-engine.js') < scripts.indexOf('js/deal-calculator.js'), `${file}: engine loads before calculator`);
 }
-// One: deal-calculator.html. The Market Analysis pages link to it rather than drawing a copy (duplicate cleanup,
-// 24 Nov 2026; test/market-analysis-hub-page.test.mjs checks the link).
-assert.equal(mounts, 1, 'the Deal Calculator has one home');
+// One script, two pages: deal-calculator.html (rentals) and for-sale-calculator.html (homes for sale; paul, 4 Dec
+// 2026, rent or own). The Market Analysis pages link to it rather than drawing a copy (duplicate cleanup, 24 Nov
+// 2026; test/market-analysis-hub-page.test.mjs checks the link).
+assert.deepEqual(mounts.sort(), ['deal-calculator.html', 'for-sale-calculator.html'], 'the Deal Calculator has one home for rentals and one for homes for sale');
 console.log('deal-engine: PASS (invented A/B/C, 52 A/B monetary/stress comparisons with explicit L1 accrual corrections and explicit C absence, absence, purity and the one mount)');

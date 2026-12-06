@@ -2173,7 +2173,11 @@
   <!-- Deal Mode Toggle. It comes before the heading (paul, 3 Dec 2026): the
        title below follows this choice, so a reader picks rental or for-sale
        first and never sees homes for sale offered under a LIHTC title. -->
-  <fieldset style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp2) var(--sp3);margin-bottom:var(--sp3);">
+  <!-- Rent or own (paul, 4 Dec 2026: the for-sale calculator gets its own page): on deal-calculator.html and
+       for-sale-calculator.html the page itself says which (html data-dc-lock), so this choice is hidden there and one
+       line links to the other page. The radios stay, hidden, because share links and deal files carry the mode. -->
+  <p id="dc-mode-other" hidden style="font-size:var(--small);margin:0 0 var(--sp3);"></p>
+  <fieldset id="dc-mode-choice" style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp2) var(--sp3);margin-bottom:var(--sp3);">
     <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">What are you working on?</legend>
     <div style="display:flex;flex-wrap:wrap;gap:var(--sp3);align-items:center;">
       <label style="display:flex;align-items:center;gap:0.5rem;min-height:44px;cursor:pointer;font-size:var(--small);">
@@ -7117,11 +7121,37 @@
     radio.dispatchEvent(new view.Event('change', { bubbles: true }));
   }
 
+  /* Rent or own (paul, 4 Dec 2026): the rental calculator (deal-calculator.html) and the for-sale calculator
+   * (for-sale-calculator.html) are two pages running this one script, so every input, result, save, export and share
+   * link is the same code. The page's <html data-dc-lock> names its mode: the for-sale page opens in ownership mode,
+   * the choice is hidden on both, and one line links to the other. A for-sale address, share link or deal file opened
+   * on the rental page (or a rental one on the for-sale page) is forwarded by the page's head script before this runs. */
+  function applyPageLock() {
+    var lock = document.documentElement.getAttribute('data-dc-lock');
+    if (lock !== 'rental' && lock !== 'ownership') return;
+    var radio = document.getElementById(lock === 'ownership' ? 'dc-mode-ownership' : 'dc-mode-rental');
+    if (radio && !radio.checked && lock === 'ownership') {
+      radio.checked = true;
+      var view = radio.ownerDocument.defaultView || window;
+      radio.dispatchEvent(new view.Event('change', { bubbles: true }));
+    }
+    var choice = document.getElementById('dc-mode-choice');
+    if (choice) choice.hidden = true;
+    var other = document.getElementById('dc-mode-other');
+    if (other) {
+      other.innerHTML = lock === 'ownership'
+        ? 'Building rental homes? Open the <a href="deal-calculator.html">Deal Calculator</a> for rentals.'
+        : 'Building homes for sale? Open the <a href="for-sale-calculator.html">For-sale deal calculator</a>.';
+      other.hidden = false;
+    }
+  }
+
   function init() {
     var mount = document.getElementById('dealCalcMount');
     if (!mount) return;
     render(mount);
     applyModeFromUrl();
+    applyPageLock();
     _renderSoftFundingReference();
     var chfaLoad = window.__DealCalcChfaTablePromise || fetch('data/chfa-income-rent-limits-2026.json').then(function (r) {
       return r.ok ? r.json() : null;

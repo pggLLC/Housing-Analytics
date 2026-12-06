@@ -920,12 +920,12 @@
     document.head.appendChild(s);
   }
 
-  // On the member site, the Deal Calculator gets the member bar: who is signed
+  // On the member site, the Deal Calculator (rental and for-sale pages) gets the member bar: who is signed
   // in, back to the member home, Save to workbook, Sign out. Its scripts are in
   // js/whitepaper/, which only the member site serves.
   function loadMemberCalculator() {
     if (!onMemberHost()) return;
-    if (!/^deal-calculator(\.html)?$/.test(location.pathname.split('/').pop() || '')) return;
+    if (!/^(deal|for-sale)-calculator(\.html)?$/.test(location.pathname.split('/').pop() || '')) return;
     try { if (window.top !== window) return; } catch (_) { return; } // the workbook's hidden calculator frame
     ['js/whitepaper/submittal-review.js', 'js/whitepaper/member-calculator.js'].forEach(function (src) {
       var s = document.createElement('script');
