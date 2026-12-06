@@ -1,0 +1,73 @@
+name: Fetch HUD CPD formula allocations
+
+# Monthly check for a new fiscal year of HUD's Community Planning and Development
+# formula allocations (CDBG, RHP, HOME, ESG, HOPWA, HTF) for Colorado grantees.
+# HUD posts each year as FY{year}-Formula-Allocations-All-Grantees.xlsx (FY2022 on).
+# scripts/fetch_hud_cpd_allocations.py writes data/policy/hud_cpd_allocations_co.json
+# only when the rows change; this then opens a PR. Nothing is pushed to main.
+# The Colorado history page reads this file (history thread), so a new year is a
+# figure change paul reviews.
+
+on:
+  schedule:
+    - cron: '41 15 3 * *'   # the 3rd of each month, 15:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write         # dispatch ci-checks.yml on the PR branch
+
+concurrency:
+  group: hud-cpd-allocations
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PR_BRANCH: chore/hud-cpd-allocations
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Read HUD's allocation workbooks
+        run: |
+          pip install -q openpyxl
+          python3 scripts/fetch_hud_cpd_allocations.py
+          if git diff --quiet -- data/policy/hud_cpd_allocations_co.json; then
+            echo "No change."
+          else
+            echo "HAS_CHANGES=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: Open PR
+        if: env.HAS_CHANGES == '1'
+        id: cpr
+        uses: peter-evans/create-pull-request@v8
+        with:
+          commit-message: "data(policy): HUD CPD formula allocations for Colorado"
+          title: "data(policy): HUD CPD formula allocations for Colorado (new or changed year)"
+          branch: ${{ env.PR_BRANCH }}
+          add-paths: data/policy/hud_cpd_allocations_co.json
+          body: |
+            HUD's CPD formula allocation workbook changed or a new fiscal year was
+            posted (https://www.hud.gov/hud-partners/community-budget-26), read by
+            scripts/fetch_hud_cpd_allocations.py. Colorado grantees only.
+
+            Figure change: check the State of Colorado row and one city against
+            HUD's workbook (links in meta.files) before merging.
+          delete-branch: true
+
+      - name: Dispatch ci-checks on the PR branch
+        if: steps.cpr.outputs.pull-request-operation == 'created' || steps.cpr.outputs.pull-request-operation == 'updated'
+        uses: ./.github/actions/dispatch-ci-checks
+        with:
+          ref: ${{ env.PR_BRANCH }}
+          sha: ${{ steps.cpr.outputs.pull-request-head-sha }}
