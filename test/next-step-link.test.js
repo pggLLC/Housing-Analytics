@@ -132,9 +132,9 @@ for (const ev of ['workflow:product-changed', 'workflow:project-loaded']) {
   const hudCounty = hud.counties.find((c) => c.fips === countyFips);
   assert(hudCounty && hudCounty.income_limits, 'HUD publishes limits for that county');
 
-  const dc = read('deal-calculator.html');
-  const bannerFn = /function updateJurisdictionBanner\(\)[\s\S]*?\n    \}\n/.exec(dc);
-  assert(bannerFn, 'deal-calculator.html has the jurisdiction banner');
+  const dc = read('js/components/dc-page-setup.js');
+  const bannerFn = /function updateJurisdictionBanner\(\)[\s\S]*?\n  \}\n/.exec(dc);
+  assert(bannerFn, 'the calculator pages have the jurisdiction banner');
   const bWin = new JSDOM('<div id="dcJurisdictionBanner" hidden><b id="dcJurisdictionName"></b><span id="dcJurisdictionSub"></span></div>',
     { runScripts: 'outside-only' }).window;
   Object.assign(bWin, stubs);
