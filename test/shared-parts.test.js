@@ -66,6 +66,7 @@ function measure() {
     header: header ? Math.round(header.getBoundingClientRect().height) : null,
     bar: !!bar, barH: bar ? Math.round(bar.getBoundingClientRect().height) : null, crumbs: crumbs.length,
     seg, place: place ? place.innerHTML.replace(/href="[^"]*"/g, '').replace(/\s+/g, ' ').trim() : null,
+    placeText: place ? place.textContent.replace(/\s+/g, ' ').trim() : '', placeLinks: place ? [...place.querySelectorAll('a[href]')].map(a => a.getAttribute('href')) : [],
     kindStyle: st(kind), h1Style: st(h1), h1Top: h1 ? Math.round(h1.getBoundingClientRect().top + scrollY) : null,
     title: h1 ? h1.textContent.trim() : null
   };
@@ -112,14 +113,17 @@ async function openMenu() {
     const fin = got['opportunities-hub.html#/finder'];
     const segRef = (fin.segs || [])[0];
     check(segRef && +segRef.split(' # ')[0] === 44, width + 'px: the finder has no one-line 44px view switch: ' + segRef);
+    // Agreements, not copy (AGENTS.md): the place line names the working place and links to the place picker.
+    const toPicker = links => links.some(h => /#\/places$/.test(h));
     const unnamed = fin.place;
-    check(/^Working on: <strong>Fruita<\/strong> · <a >Change<\/a>$/.test(unnamed || ''), width + 'px: the finder has no Working-on line: ' + unnamed);
+    check(/Fruita/.test(fin.placeText) && toPicker(fin.placeLinks), width + 'px: the finder\'s place line does not name Fruita with a link to the picker: ' + fin.placeText);
     for (const r of PAGES) {
       if (r === REF) continue;
       const m = got[r], at = width + 'px ' + r;
       check(m.bar, at + ': no step bar');
       check(m.crumbs === 0, at + ': shows a breadcrumb under the step bar');
-      if (m.title && m.title.indexOf('Fruita') > -1) check(!/Working on/.test(m.place || '') && /Change place/.test(m.place || ''), at + ': the title names Fruita and the bar names it again: ' + m.place);
+      // A title that names the place: the bar doesn't name it again, and still links to the picker.
+      if (m.title && m.title.indexOf('Fruita') > -1) check(!/Fruita/.test(m.placeText) && toPicker(m.placeLinks), at + ': the title names Fruita and the bar names it again or has no way to change it: ' + m.placeText);
       else check(m.place === unnamed, at + ': place ' + JSON.stringify(m.place) + ' vs ' + JSON.stringify(unnamed));
       for (const k of ['header', 'barH', 'kindStyle', 'h1Style', 'h1Top', 'menus', 'open', 'bodyFont', 'bodyP'])
         check(m[k] === ref[k], at + ': ' + k + ' ' + JSON.stringify(m[k]) + ' vs reference ' + JSON.stringify(ref[k]));
