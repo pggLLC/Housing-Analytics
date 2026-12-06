@@ -57,7 +57,7 @@
         { label: "— For-Sale / Ownership —", isHeader: true },
         { label: "Ownership Need",           href: "housing-needs-assessment.html#affordable-ownership-need-section", desc: "Who can afford to buy, and what is missing" },
         { label: "For-Sale Market Study",    href: "for-sale-market-study.html",     desc: "Demand, capture, absorption, land disposition" },
-        { label: "For-sale deal calculator", href: "deal-calculator.html?mode=ownership",           desc: "Per-unit subsidy gap for deed-restricted homes" },
+        { label: "For-sale deal calculator", href: "for-sale-calculator.html",                        desc: "Per-unit subsidy gap for deed-restricted homes" },
         { label: "Land Value & Negotiation", href: "land-value.html",                desc: "Comps and a land bid, for rental or for-sale" },
       ]
     },

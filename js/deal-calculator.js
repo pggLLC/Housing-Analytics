@@ -981,10 +981,10 @@
     document.querySelectorAll('[data-dc-mode="ownership"]').forEach(function (el) {
       el.hidden = !isOwnership;
     });
-    // Tell the guided path which page this is: the ownership-mode calculator
-    // is a different step page from the rental one, however the mode was set
-    // (the toggle, ?mode=ownership, or a restored share link).
-    var page = isOwnership ? 'deal-calculator.html?mode=ownership' : 'deal-calculator.html';
+    // Tell the guided path which page this is: the for-sale calculator is a
+    // different step page from the rental one, however the mode was set
+    // (the page, ?mode=ownership, or a restored share link).
+    var page = isOwnership ? 'for-sale-calculator.html' : 'deal-calculator.html';
     if (document.documentElement.getAttribute('data-wf-page') !== page) {
       document.documentElement.setAttribute('data-wf-page', page);
       // The document's own window builds the event: test harnesses pair a

@@ -63,8 +63,8 @@
   var FOR_SALE_SLOTS = {
     3: { label: 'For-Sale Market Study', href: 'for-sale-market-study.html',
          action: 'Screen buyer demand, capture, absorption and resale for your project.' },
-    // The same calculator, opened in its ownership mode.
-    4: { label: 'For-sale deal calculator', href: 'deal-calculator.html?mode=ownership',
+    // The calculator's for-sale page.
+    4: { label: 'For-sale deal calculator', href: 'for-sale-calculator.html',
          action: 'Size the subsidy gap per home and what the public keeps at resale.' }
   };
   // Ownership tools with no slot of their own, listed under the rail for for-sale and mixed projects, each beside the
