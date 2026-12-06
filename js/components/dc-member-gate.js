@@ -76,7 +76,8 @@
   // (js/deal-calculator-share.js: #v=1&...), so the member tools open on the deal the visitor entered. It is built
   // again when the link is used, since the inputs change after the card is drawn (Codex, HA #3019).
   function memberHref() {
-    var base = MEMBER_SITE + 'deal-calculator.html';
+    // The same calculator page on the member site: rentals or homes for sale (rent or own, 4 Dec 2026).
+    var base = MEMBER_SITE + (/(^|\/)for-sale-calculator(\.html)?$/.test(location.pathname) ? 'for-sale-calculator.html' : 'deal-calculator.html');
     var share = window.__DealCalcShare;
     var q = null;
     try { q = share && share.serialize ? share.serialize() : null; } catch (e) { q = null; }

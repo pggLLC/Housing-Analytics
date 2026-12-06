@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// The full Deal Calculator asks "rental or for sale" before its heading (paul, 3 Dec 2026: the card read "LIHTC
-// Feasibility Calculator" and then offered homes for sale). The heading and disclosure follow the choice, so homes
-// for sale never sit under a LIHTC title. Renders the real page at 1280 and 390.
+// Homes for sale never sit under a LIHTC title (paul, 3 Dec 2026: the card read "LIHTC Feasibility Calculator" and
+// then offered homes for sale). Since 4 Dec 2026 (rent or own) the rental calculator and the for-sale calculator are
+// two pages: each shows only its own heading and disclosure, with one line above the heading to the other page.
+// Renders both real pages at 1280 and 390.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,56 +36,46 @@ try {
       if (!f.startsWith(ROOT + path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) return route.fulfill({ status: 404, body: '' });
       return route.fulfill({ body: fs.readFileSync(f), contentType: mime[path.extname(f)] || 'application/octet-stream' });
     });
-    await tab.goto(ORIGIN + '/deal-calculator.html?classic=1', { waitUntil: 'load', timeout: 90000 });
-    await tab.waitForFunction(() => document.getElementById('dealCalcTitle') && document.getElementById('dc-mode-ownership'), null, { timeout: 60000 });
-    // The quick estimate leads; the full calculator opens below it.
-    const openFull = tab.locator('button', { hasText: 'Open the full calculator' });
-    if (await openFull.count() && await openFull.first().isVisible()) await openFull.first().click();
-    await tab.waitForFunction(() => document.getElementById('dealCalcTitle').getClientRects().length, null, { timeout: 30000 });
-    await tab.waitForTimeout(500);
-    const read = () => tab.evaluate(() => {
-      const title = document.getElementById('dealCalcTitle');
-      const mode = document.getElementById('dc-mode-rental').closest('fieldset');
-      const card = title.closest('section');
-      const seen = (sel) => [...card.querySelectorAll(sel)].filter((e) => e.getClientRects().length).map((e) => e.textContent.trim().replace(/\s+/g, ' '));
-      return {
-        before: !!(mode.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING),
-        firstInCard: card.firstElementChild === mode,
-        modeTop: mode.getBoundingClientRect().top, titleTop: title.getBoundingClientRect().top,
-        legend: mode.querySelector('legend').textContent.trim(),
-        // Each option's words and the heading it switches on (the text without the glossary popover's own words).
-        rentalLabel: (document.getElementById('dc-mode-rental').closest('label').querySelector('strong') || {}).innerText || '',
-        saleLabel: (document.getElementById('dc-mode-ownership').closest('label').querySelector('strong') || {}).innerText || '',
-        rentalHeading: (title.querySelector('[data-dc-mode="rental"]') || {}).textContent || '',
-        saleHeading: (title.querySelector('[data-dc-mode="ownership"]') || {}).textContent || '',
-        shownMode: [...title.querySelectorAll('span[data-dc-mode]')].filter((e) => e.getClientRects().length).map((e) => e.getAttribute('data-dc-mode')).join(','),
-        title: seen('#dealCalcTitle span').join(' | '),
-        lihtcAboveSale: (() => {
-          const t = title.getBoundingClientRect().top, sale = document.getElementById('dc-mode-ownership').getBoundingClientRect().top;
-          return /LIHTC/.test(seen('#dealCalcTitle span').join(' ')) && t < sale;
-        })()
-      };
-    });
-    const r = await read();
-    ok(r.before && r.firstInCard && r.modeTop < r.titleTop, width + 'px: the rental / for-sale choice comes first in the card, above the heading: ' + JSON.stringify(r));
-    ok(r.legend.length > 0 && r.rentalLabel.trim() && r.saleLabel.trim(), width + 'px: the choice has a question and two worded options');
-    // The words agree with the heading each option switches on (AGENTS.md: guards check agreement, not wording):
-    // the program the rental heading names is named in the rental option, the for-sale option says sale as its
-    // heading does, and the for-sale option never names the rental tax credit program.
-    const program = (/\b(LIHTC|tax credits?)\b/i.exec(r.rentalHeading) || [])[1];
-    ok(program && new RegExp('\\b' + program + '\\b', 'i').test(r.rentalLabel), width + 'px: the rental option names the program its heading names (' + program + '): ' + r.rentalLabel + ' / ' + r.rentalHeading);
-    ok(/\b(sale|sell)/i.test(r.saleHeading) && /\b(sale|sell)/i.test(r.saleLabel) && !/LIHTC|tax credit/i.test(r.saleLabel), width + 'px: the for-sale option and its heading both say sale, and the option names no tax credit: ' + r.saleLabel + ' / ' + r.saleHeading);
-    ok(r.shownMode === 'rental', width + 'px: with rental picked, only the rental heading shows: ' + r.title);
-    ok(!r.lihtcAboveSale, width + 'px: no LIHTC heading sits above the homes-for-sale choice');
-    await tab.check('#dc-mode-ownership');
-    await tab.waitForTimeout(300);
-    const o = await read();
-    ok(o.shownMode === 'ownership', width + 'px: picking homes for sale shows only the for-sale heading: ' + o.title);
-    const lihtcNote = await tab.evaluate(() => [...document.querySelectorAll('#dealCalcTitle ~ [role="note"]')].filter((e) => e.getClientRects().length).map((e) => e.textContent).join(' '));
-    ok(!/qualified basis|CHFA's credit limits/.test(lihtcNote) && /max affordable sale price/.test(lihtcNote), width + 'px: in for-sale mode the disclosure is the ownership one');
-    await tab.check('#dc-mode-rental');
-    await tab.waitForTimeout(300);
-    ok((await read()).shownMode === 'rental', width + 'px: back to rental restores the rental heading');
+    // Rent or own (paul, 4 Dec 2026: the for-sale calculator gets its own page). Each page says which it is, so the
+    // choice is hidden and one line above the heading links to the other page.
+    for (const [file, mode, other] of [['deal-calculator.html', 'rental', 'for-sale-calculator.html'], ['for-sale-calculator.html', 'ownership', 'deal-calculator.html']]) {
+      await tab.goto(ORIGIN + '/' + file + '?classic=1', { waitUntil: 'load', timeout: 90000 });
+      await tab.waitForFunction(() => document.getElementById('dealCalcTitle') && document.getElementById('dc-mode-ownership'), null, { timeout: 60000 });
+      // The quick estimate leads; the full calculator opens below it.
+      const openFull = tab.locator('button', { hasText: 'Open the full calculator' });
+      if (await openFull.count() && await openFull.first().isVisible()) await openFull.first().click();
+      await tab.waitForFunction(() => document.getElementById('dealCalcTitle').getClientRects().length, null, { timeout: 30000 });
+      await tab.waitForTimeout(500);
+      const r = await tab.evaluate(() => {
+        const title = document.getElementById('dealCalcTitle');
+        const line = document.getElementById('dc-mode-other');
+        const link = line && line.querySelector('a');
+        return {
+          landed: location.pathname.split('/').pop(),
+          choiceShown: document.getElementById('dc-mode-choice').getClientRects().length > 0,
+          lineShown: !!(line && line.getClientRects().length),
+          lineText: line ? line.textContent.trim() : '',
+          lineHref: link ? link.getAttribute('href') : '',
+          lineFirst: !!(line && (line.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING)),
+          checked: (document.querySelector('input[name="dc-deal-mode"]:checked') || {}).value,
+          shownMode: [...title.querySelectorAll('span[data-dc-mode]')].filter((e) => e.getClientRects().length).map((e) => e.getAttribute('data-dc-mode')).join(','),
+          title: [...title.querySelectorAll('span')].filter((e) => e.getClientRects().length).map((e) => e.textContent.trim()).join(' | '),
+          note: [...document.querySelectorAll('#dealCalcTitle ~ [role="note"]')].filter((e) => e.getClientRects().length).map((e) => e.textContent).join(' ')
+        };
+      });
+      ok(r.landed === file, width + 'px ' + file + ': opens without forwarding: ' + r.landed);
+      ok(!r.choiceShown, width + 'px ' + file + ': the rental / for-sale choice is hidden, the page says which');
+      ok(r.lineShown && r.lineFirst && r.lineHref === other, width + 'px ' + file + ': one line above the heading links to ' + other + ': ' + JSON.stringify(r));
+      ok(r.checked === mode && r.shownMode === mode, width + 'px ' + file + ': only the ' + mode + ' heading shows: ' + r.title);
+      if (mode === 'ownership') {
+        ok(!/LIHTC|tax credit/i.test(r.title) && /sale/i.test(r.title), width + 'px: the for-sale heading says sale and names no tax credit: ' + r.title);
+        ok(!/qualified basis|CHFA's credit limits/.test(r.note) && /max affordable sale price/.test(r.note), width + 'px: on the for-sale page the disclosure is the ownership one');
+        ok(/rental/i.test(r.lineText), width + 'px: the for-sale page points rental builders to the rental page: ' + r.lineText);
+      } else {
+        ok(/LIHTC|tax credit/i.test(r.title), width + 'px: the rental heading names the program: ' + r.title);
+        ok(/sale/i.test(r.lineText), width + 'px: the rental page points for-sale builders to the for-sale page: ' + r.lineText);
+      }
+    }
     ok(errors.length === 0, width + 'px: no page errors: ' + errors.slice(0, 3).join(' | '));
     await ctx.close();
   }
