@@ -149,6 +149,13 @@ check('a read-only box shows commas and arrow keys leave it alone', () => {
   assert.ok(tagged(mix, 'dc-mix-gap-per-home'));
   assert.ok(/<script defer src="js\/money-input\.js"><\/script>\s*<script defer src="js\/deal-calculator\.js">/.test(page),
     'money-input.js loads before the calculator');
+  // The for-sale page runs the same script, so it loads the same files (Codex audit V1, 6 Dec 2026: it had no
+  // money-input.js, so its dollar boxes showed no commas).
+  const forSale = fs.readFileSync(path.join(root, 'for-sale-calculator.html'), 'utf8');
+  assert.ok(/<script defer src="js\/money-input\.js"><\/script>\s*<script defer src="js\/deal-calculator\.js">/.test(forSale),
+    'money-input.js loads before the calculator on the for-sale page');
+  const scripts = (t) => [...new Set(t.match(/src="js\/[^"]+"/g))].sort();
+  assert.deepStrictEqual(scripts(forSale), scripts(page), 'the rental and for-sale calculator pages load the same js/ files');
   passed++; console.log('  ok the calculator\'s dollar boxes are marked, and only those');
 
   // In a real browser, new FormData(form) (how the deal hub reads its forms) gets the plain number too.
