@@ -29,11 +29,11 @@ and any word you did not know.
 
 <what you expected, what you did, where you hesitated>
 
-### 3. Market study — `deal-market-analysis.html`
+### 3. Market check — `deal-market-analysis.html`
 
 <what you expected, what you did, where you hesitated>
 
-### 4. Deal Calculator — `deal-calculator.html`
+### 4. Deal calculator — `deal-calculator.html`
 
 <what you expected, what you did, where you hesitated>
 
