@@ -413,9 +413,11 @@ const SKIP_PATTERNS = [
   /^https?:\/\/(www\.)?huduser\.gov\/hudapi\//i,
   // The member site's new address (paul, 6 Dec 2026). It sits behind the
   // member sign-in, has no DNS record until the member release that turns it
-  // on, and is never a source citation. Also skips the look-alike host used
-  // in member-sign-in tests (members.cohoanalytics.com.other.example.org).
-  /^https?:\/\/members\.cohoanalytics\.com(\/|\.|:|$)/i,
+  // on, and is never a source citation. Exact host only (then `/` or end),
+  // so no look-alike or userinfo trick can hide another host. The one
+  // look-alike URL in member-sign-in tests is listed exactly.
+  /^https?:\/\/members\.cohoanalytics\.com(\/|$)/i,
+  /^https:\/\/members\.cohoanalytics\.com\.other\.example\.org\/$/,
 ];
 
 function parseArgs() {
