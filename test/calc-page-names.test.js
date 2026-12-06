@@ -48,7 +48,10 @@ function sentenceCase(text) {
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  // The same browser lookup as test/shared-parts.test.js: the CI runner has puppeteer's Chrome, not Playwright's own.
+  const bundled = chromium.executablePath();
+  const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (fs.existsSync(bundled) ? bundled : fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : await require('puppeteer').executablePath());
+  const browser = await chromium.launch({ headless: true, executablePath, args: ['--no-sandbox'] });
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   for (const url of PAGES) {
     const file = url.split('?')[0];
