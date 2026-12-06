@@ -457,11 +457,12 @@
       out.cum = out.cum || t.at_or_under.map(function () { return 0; });
       t.at_or_under.forEach(function (x, i) { out.cum[i] += x; });
     });
-    // The middle sale lies between the two steps where the running count passes half (no exact median from tract counts).
+    // The middle sale, bounded from tract counts (no exact median from them). With an even count the median is the
+    // average of two middle sales, so the range runs from the lower one's step to the upper one's (Codex P2 on HA #3267).
     if (out.cum && out.stepTotal >= (m.min_sales_for_median || 20)) {
-      var half = out.stepTotal / 2, k = out.cum.findIndex(function (x) { return x >= half; });
-      if (k > -1 && k < edges.length) out.mid = [k > 0 ? edges[k - 1] : 0, edges[k]];
-      else if (k === edges.length) out.mid = [edges[edges.length - 1], null];
+      var T = out.stepTotal, at = function (r) { return out.cum.findIndex(function (x) { return x >= r; }); };
+      var kLo = at(Math.floor((T + 1) / 2)), kHi = at(Math.floor(T / 2) + 1);
+      if (kLo > -1 && kHi > -1) out.mid = [kLo > 0 ? edges[Math.min(kLo, edges.length) - 1] : 0, kHi < edges.length ? edges[kHi] : null];
     }
     return out;
   }
