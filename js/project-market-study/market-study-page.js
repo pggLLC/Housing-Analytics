@@ -299,7 +299,7 @@
         : 'The prices households can pay could not be worked out for this place, so the gap cannot be either.';
     }
     return '<section id="ms-steps" class="chart-card ms-section ms-steps" data-no-source="definition: the page\'s inputs">'
-      + '<h2>Your project in three steps</h2>'
+      + '<h2>Set up your project</h2>'
       + '<p class="ms-plain">What you get: the most buyers at each income could pay, the subsidy a home needs at your cost, and whether enough local buyers exist.</p>'
       + '<ol class="ms-step-list">'
       + '<li><span class="ms-step-n">1</span><div><strong>The place</strong><p>' + place + '.</p><small class="ms-help">Sets the local incomes, home values and buyer pool.</small></div></li>'
