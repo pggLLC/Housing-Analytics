@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T16:24:35.013Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T18:04:37.352Z. Do not edit by hand.
 
 ---
 
@@ -60,7 +60,7 @@
 | `housing-legislation-2026.html` | Policy &amp; Legislation | COHO Analytics | 25.8 KB |
 | `housing-needs-assessment.html` | Housing Needs Assessment | COHO Analytics | 271.0 KB |
 | `ic-summary.html` | IC Summary — COHO Analytics | 18.5 KB |
-| `index.html` | COHO Analytics · Colorado affordable housing data | 12.8 KB |
+| `index.html` | COHO Analytics · Colorado affordable housing data | 12.9 KB |
 | `insights.html` | Research &amp; Analysis | COHO Analytics | 20.3 KB |
 | `land-banking-awards.html` | Prop 123 Land Banking Awards | COHO Analytics | 13.3 KB |
 | `land-value.html` | Land Value &amp; Negotiation | COHO Analytics | 20.4 KB |
@@ -78,7 +78,7 @@
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
 | `places-hub.html` | Places and need · COHO Analytics | 14.8 KB |
 | `policy-briefs.html` | Housing News | COHO Analytics | 54.1 KB |
-| `policy-hub.html` | Policy and research · COHO Analytics | 19.0 KB |
+| `policy-hub.html` | Policy and research · COHO Analytics | 19.1 KB |
 | `preservation.html` | Preservation Inventory | COHO Analytics | 16.8 KB |
 | `privacy-policy.html` | Privacy Policy | COHO Analytics | 14.3 KB |
 | `recommendation.html` | Recommendation | COHO Analytics | 15.0 KB |
