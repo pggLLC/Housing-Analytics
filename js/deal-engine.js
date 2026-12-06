@@ -1837,13 +1837,18 @@
         var noiLo = _egi - ((ou + 50) * 12 * u) - _repRes - (netPropTax || 0);
         var noiHi = _egi - (Math.max(200, ou - 50) * 12 * u) - _repRes - (netPropTax || 0);
 
-        // Vacancy: ±2%
+        // Vacancy: ±2%. The income after vacancy (EGI) at each end, and the NOI it leaves: base NOI moved by the
+        // change in EGI, so the same operating costs, reserves and tax as base NOI come off (Codex audit #3274,
+        // 6 Dec 2026: the chart showed EGI as "NOI", about $332,500 a year too high on the audit's invented deal).
+        // With no change in vacancy the NOI equals base NOI.
         var vacLoEgi = ((annualRents || 0) + otherIncomeForMath) * (1 - Math.min(0.15, (vu + 2) / 100));
         var vacHiEgi = ((annualRents || 0) + otherIncomeForMath) * (1 - Math.max(0.01, (vu - 2) / 100));
+        var vacLoNoi = noi + (vacLoEgi - _egi);
+        var vacHiNoi = noi + (vacHiEgi - _egi);
 
         return { eqP: eqP, ir: ir, vu: vu, ou: ou, eqLo: eqLo, eqHi: eqHi,
           mortLo: mortLo, mortHi: mortHi, noiLo: noiLo, noiHi: noiHi,
-          vacLoEgi: vacLoEgi, vacHiEgi: vacHiEgi };
+          vacLoEgi: vacLoEgi, vacHiEgi: vacHiEgi, vacLoNoi: vacLoNoi, vacHiNoi: vacHiNoi };
     })();
     var budget = { groups: costSummary.reason ? null : costSummary.groups, itemized: costSummary.reason ? null : costSummary.itemized,
       notItemized: costSummary.notItemized, contract: costSummary.reason ? null : costSummary.contract, reason: costSummary.reason };

@@ -6387,8 +6387,9 @@
         var mortHi = numeric(tornado.mortHi);
         var noiLo = numeric(tornado.noiLo);
         var noiHi = numeric(tornado.noiHi);
-        var vacLoEgi = numeric(tornado.vacLoEgi);
-        var vacHiEgi = numeric(tornado.vacHiEgi);
+        // NOI at each vacancy end, not the income before costs (Codex audit #3274).
+        var vacLoNoi = numeric(tornado.vacLoNoi);
+        var vacHiNoi = numeric(tornado.vacHiNoi);
 
         window.TornadoSensitivity.render({
           factors: [
@@ -6404,8 +6405,8 @@
               lowLabel: fmt(noiLo), highLabel: fmt(noiHi),
               note: 'OpEx $' + Math.max(200, ou - 50) + ' to $' + (ou + 50) + '/unit/mo',
               color: 'var(--warn)' },
-            { label: 'NOI (Vacancy)', low: vacLoEgi, high: vacHiEgi, base: noi,
-              lowLabel: fmt(vacLoEgi), highLabel: fmt(vacHiEgi),
+            { label: 'NOI (Vacancy)', low: vacLoNoi, high: vacHiNoi, base: noi,
+              lowLabel: fmt(vacLoNoi), highLabel: fmt(vacHiNoi),
               // vacFrac() * 100 is binary floating point: 7% arrives as
               // 7.000000000000001 and was printed that way. Round to the
               // tenth the input is entered in.
