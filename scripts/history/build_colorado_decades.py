@@ -120,6 +120,44 @@ def acs_today():
     return co, mk, label
 
 
+# ACS 5-year detailed tables for Colorado, through Census Reporter's API (the Census API now needs a key here).
+# Each gives the same measure as a Census history table, so it extends that line past 2000 (paul, 6 Dec 2026:
+# "histories shouldn't stop at 2000").
+CR_TABLES = ["B11001", "B25001", "B25004", "B25014", "B25024", "B25047", "B25064", "B25077"]
+
+
+def acs_tables(cache, year):
+    # The same 5-year release as data/census-acs-state.json ("latest" would pick the 1-year release for a state).
+    url = f"https://api.censusreporter.org/1.0/data/show/acs{year}_5yr?table_ids=" + ",".join(CR_TABLES) + "&geo_ids=04000US08"
+    d = json.loads(fetch(url, cache))
+    rel = d["release"]
+    est = {}
+    for t in d["data"]["04000US08"].values():
+        est.update({k: int(v) for k, v in t["estimate"].items()})
+    yr = int(rel["years"].split("-")[1])
+    label = f"ACS 5-year {yr - 4} to {yr}"
+
+    def pt(value, tables, calc):
+        return {"year": yr, "value": value, "vintage": label, "calc": calc,
+                "source_url": "https://censusreporter.org/data/table/?table=" + tables + "&geo_ids=04000US08",
+                "measure_note": "ACS 5-year estimate, same measure as the Census history table"}
+
+    def share(num_keys, den_key, tables, what):
+        n = sum(est[k] for k in num_keys)
+        return pt(round(100 * n / est[den_key], 1), tables,
+                  f"{what}: {' + '.join(f'{k} {est[k]:,}' for k in num_keys)} / {den_key} {est[den_key]:,}")
+
+    out = {
+        "living_alone": share(["B11001008"], "B11001001", "B11001", "one-person households / households"),
+        "apartments_share": share(["B25024006", "B25024007", "B25024008", "B25024009"], "B25024001", "B25024", "homes in buildings of 5+ units / all homes"),
+        "mobile_share": share(["B25024010"], "B25024001", "B25024", "mobile homes / all homes"),
+        "seasonal_share": share(["B25004006"], "B25001001", "B25004,B25001", "vacant for seasonal use / all homes"),
+        "crowded": share(["B25014005", "B25014006", "B25014007", "B25014011", "B25014012", "B25014013"], "B25014001", "B25014", "more than 1.00 person per room / occupied homes"),
+        "no_plumbing": share(["B25047003"], "B25047001", "B25047", "lacking complete plumbing / all homes"),
+    }
+    return out, est, yr, label
+
+
 def series(sid, label, unit, tenure, points, note=None):
     s = {"id": sid, "label": label, "unit": unit, "tenure": tenure, "points": points}
     if note:
@@ -201,6 +239,23 @@ def main():
 
     own_today = round(100 * co["owner_occupied"] / co["occupied_housing_units"], 1)
 
+    # Past 2000: the ACS 5-year point for every Census history line that has one (same measure).
+    acs, est, ayr, alabel = acs_tables(c, co["year"])
+    for lst, key in ((livealone, "living_alone"), (apt_share, "apartments_share"), (mobile_share, "mobile_share"),
+                     (seasonal_pct, "seasonal_share"), (crowded, "crowded"), (plumbing, "no_plumbing")):
+        lst.append(acs[key])
+    # Values and rents in 2000 dollars: COHO moves the ACS dollars (already in ACS-year dollars) back to 2000 with the
+    # CPI-U yearly average (BLS, via FRED). The Census history used CPI-U-RS, which BLS does not let this build download;
+    # the two indexes move almost together since 2000, and the point says which index it used.
+    cpi = {p["year"]: p["value"] for p in fred("CPIAUCNS", c, annual="mean", years={2000, ayr})}
+    k = cpi[2000] / cpi[ayr]
+    for lst, code, tables, what in ((values_real, "B25077001", "B25077", "median home value"), (rents_real, "B25064001", "B25064", "median gross rent")):
+        lst.append({"year": ayr, "value": round(est[code] * k, -2 if code == "B25077001" else 0), "vintage": alabel,
+                    "source_url": "https://censusreporter.org/data/table/?table=" + tables + "&geo_ids=04000US08",
+                    "calc": f"ACS {what} {est[code]:,} ({ayr} dollars) x CPI-U 2000 {cpi[2000]} / CPI-U {ayr} {cpi[ayr]}",
+                    "measure_note": "ACS 5-year estimate moved to 2000 dollars by COHO with CPI-U (the Census table used CPI-U-RS)",
+                    "cpi_source": "https://fred.stlouisfed.org/series/CPIAUCNS"})
+
     chapters = [
         {"id": "population", "hna_chapter": "Population", "question": "How fast has Colorado grown?",
          "series": [series("population", "People living in Colorado (thousands)", "thousand people", "all",
@@ -268,16 +323,17 @@ def main():
             "builder": "scripts/history/build_colorado_decades.py",
             "frame": "Chapters follow the Colorado statewide housing needs assessment (DOLA, Nov 2026).",
             "rule": "A chapter is shown only with at least 4 dated statewide points.",
-            "dollars": "Census inflation-adjusted values and rents are in 2000 dollars (CPI-U-RS), as published.",
+            "dollars": "Census inflation-adjusted values and rents are in 2000 dollars (CPI-U-RS), as published. The ACS point after 2000 is moved to 2000 dollars by COHO with CPI-U.",
+            "past_2000": "Census history tables end in 2000 (plumbing in 1990). Each line's last point is the ACS 5-year estimate of the same measure (Census Reporter API); the yearly lines (FRED) run to their latest year.",
             "not_yet": [
                 {"chapter": "Homelessness", "why": "HUD point-in-time counts (from 2007) block automated download."},
-                {"chapter": "Regions and counties", "why": "County tables 1940-1990 need NHGIS (IPUMS API key)."},
             ],
             "sources": [
                 {"name": "Census Bureau, historical census of housing tables", "url": COH},
                 {"name": "Census Bureau, historical income tables (states)", "url": COH + "historical-income-states/"},
                 {"name": "FRED, Federal Reserve Bank of St. Louis", "url": "https://fred.stlouisfed.org/"},
                 {"name": "Census Bureau ACS 5-year, via data/census-acs-state.json", "url": "https://www.census.gov/programs-surveys/acs"},
+                {"name": "Census Bureau ACS 5-year detailed tables, via Census Reporter", "url": "https://censusreporter.org/profiles/04000US08-colorado/"},
             ],
         },
         "chapters": chapters,
