@@ -1,12 +1,12 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T03:51:00.742Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T04:42:42.245Z. Do not edit by hand.
 
 ---
 
 ## Root HTML Pages
 
-82 pages found.
+83 pages found.
 
 | File | Title | Size |
 |------|-------|------|
@@ -37,12 +37,13 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.0 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.1 KB |
-| `deal-calculator.html` | Deal Calculator | COHO Analytics | 100.5 KB |
+| `deal-calculator.html` | Deal Calculator | COHO Analytics | 101.8 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 14.8 KB |
 | `deal-market-analysis.html` | Market Analysis · COHO Analytics | 162.4 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.0 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
 | `economic-dashboard.html` | Economic Dashboard | COHO Analytics | 95.7 KB |
+| `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 101.9 KB |
 | `for-sale-market-study.html` | For-Sale Market Study Screening | COHO Analytics | 25.9 KB |
 | `green-building-guide.html` | Green Building in a Colorado Deal | COHO Analytics | 16.8 KB |
 | `help-for-homebuyers.html` | Help for Homebuyers | COHO Analytics | 6.0 KB |
@@ -86,7 +87,7 @@
 | `resident-services.html` | Services in Affordable Housing | COHO Analytics | 27.9 KB |
 | `search.html` | Search · COHO Analytics | 8.4 KB |
 | `select-jurisdiction.html` | Select Jurisdiction | COHO Analytics | 24.5 KB |
-| `sitemap.html` | Sitemap | COHO Analytics | 23.3 KB |
+| `sitemap.html` | Sitemap | COHO Analytics | 23.5 KB |
 | `state-allocation-map.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `sunday-digest.html` | Sunday Digest | COHO Analytics | 4.2 KB |
 | `terms-of-use.html` | Terms of Use | COHO Analytics | 9.8 KB |
@@ -2082,7 +2083,7 @@
 
 ## Test Files
 
-862 test files found.
+863 test files found.
 
 | File | Size |
 |------|------|
@@ -2246,7 +2247,8 @@
 | `test/deal-calculator-glossary.test.js` | 3.3 KB |
 | `test/deal-calculator-member-gate.test.mjs` | 10.0 KB |
 | `test/deal-calculator-member-place.test.mjs` | 8.9 KB |
-| `test/deal-calculator-mode-first.test.mjs` | 7.0 KB |
+| `test/deal-calculator-mode-first.test.mjs` | 6.0 KB |
+| `test/deal-calculator-page-forward.test.mjs` | 4.9 KB |
 | `test/deal-calculator-phone-quick.test.mjs` | 14.4 KB |
 | `test/deal-calculator-rent-link.test.js` | 5.8 KB |
 | `test/deal-calculator-shell.test.mjs` | 13.0 KB |
@@ -2258,7 +2260,7 @@
 | `test/deal-engine-rent-cut-floor.test.js` | 3.2 KB |
 | `test/deal-engine-signed-rent-growth.test.js` | 3.5 KB |
 | `test/deal-engine-surfaces.test.js` | 14.1 KB |
-| `test/deal-engine.test.js` | 8.2 KB |
+| `test/deal-engine.test.js` | 8.4 KB |
 | `test/deal-file-lender-parity.test.js` | 16.5 KB |
 | `test/deal-file.test.mjs` | 16.4 KB |
 | `test/deal-gap-committed.test.js` | 3.9 KB |
@@ -2269,7 +2271,7 @@
 | `test/deal-operating-budget.test.js` | 11.0 KB |
 | `test/deal-perm-tax-exempt.test.js` | 2.5 KB |
 | `test/deal-permanent-financing.test.js` | 14.0 KB |
-| `test/deal-quick-estimate.test.mjs` | 30.9 KB |
+| `test/deal-quick-estimate.test.mjs` | 31.3 KB |
 | `test/deal-recommenders-mix-check.test.mjs` | 14.1 KB |
 | `test/deal-review-checks.test.js` | 7.7 KB |
 | `test/deal-slider-extremes.test.js` | 6.0 KB |
@@ -2692,7 +2694,7 @@
 | `test/qct-dda-embedded-agreement.test.js` | 8.3 KB |
 | `test/qct-dda-same-origin.test.js` | 3.1 KB |
 | `test/quality-gate.test.js` | 8.7 KB |
-| `test/quality/baseline.json` | 3.9 KB |
+| `test/quality/baseline.json` | 3.8 KB |
 | `test/quality/words.json` | 2.6 KB |
 | `test/ranking-index-augmentation-present.test.js` | 9.6 KB |
 | `test/ranking-index-county-lihtc.test.js` | 4.7 KB |
