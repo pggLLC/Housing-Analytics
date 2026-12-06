@@ -23,7 +23,8 @@
   }
   // One gold Member tag on both parts (paul, 28 Nov 2026, "is there a tag that should show a member page?"): on the
   // public card, and kept on the open part a member sees, as hub/shell.js memberTag (styles: hub/shell.css .member-tag).
-  var TAG = '<span class="member-tag">Member</span>';
+  // One word with the menus and the hub's tag: Members (Codex whole-site review, 6 Dec 2026).
+  var TAG = '<span class="member-tag">Members</span>';
   function lenderBox() { return document.getElementById('dc-ls-panel'); }
   function compareBox() { var a = document.getElementById('dcSaveAsA'), s = a && a.closest('.dc-scenario-actions'); return s && s.parentElement; }
   function mixBox() { return document.getElementById('dc-mix-options'); }

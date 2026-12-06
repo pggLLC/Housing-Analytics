@@ -400,6 +400,9 @@
       '<figcaption><strong>' + esc(who.head) + '</strong></figcaption>' + who.body + '<p class="metric-source">HUD CHAS counts of renter households, of rentals by rent and who rents them, and of homes vacant for rent. ' +
       'Each band includes every lower income, and its shortfall never falls as the band widens. The price-only column is Census. Small places carry wide margins. ' +
       srcLine(srcs) + '</p></figure>';
+    // Homes short never falls as the band widens (paul, 25 Nov 2026: one rule on every page; Codex whole-site review W1,
+    // 6 Dec 2026): each row shows the band's nested shortfall (placeFacts' shortNested, the HNA's own figure), not the
+    // band's raw count, so this strip on Recommendation and the county overview agrees with the HNA. The per-100 ratio stays raw.
     var w = function (v) { return Math.min(100, v / 1.5).toFixed(1); };
     return '<figure class="ladder' + (hudRows.length ? ' has-hud' : '') + '" aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(finding, hudRows.length ? 'Census ACS, HUD CHAS' : 'Census ACS, HUD')) + '">' +
       '<figcaption><strong>' + esc(finding) + '</strong></figcaption>' +
@@ -408,15 +411,15 @@
       '<div class="ladder-dots" aria-hidden="true"><span class="ld-grid">' + (function () { var k = Math.min(100, per(first)), o = ''; for (var i = 0; i < 100; i++) o += '<i' + (i < k ? ' class="on"' : '') + '></i>'; return o; })() + '</span>' +
       '<span class="ld-key"><span><i class="on"></i>a home priced for them</span><span><i></i>no home priced for them</span><span>per 100 renter households, ≤30% AMI</span></span></div>' +
       '<ul class="ladder-rows" aria-hidden="true">' + steps.map(function (b) {
-        var v = per(b), gap = b.households - b.homes, x = H(b.band), hs = x ? hShort(x) : null;
+        var v = per(b), own = b.ownShortfall, gap = b.shortfall != null ? b.shortfall : Math.max(0, b.households - b.homes), x = H(b.band), hs = x ? hShort(x) : null;
         var hp = x ? Math.round(x.affordable_available_homes / x.renter_households * 100) : null;
         return '<li><span class="ladder-l">≤' + esc(String(b.band)) + '% AMI</span><span class="ladder-t"><span class="ladder-b' + (v < 100 ? ' is-short' : ' is-priced') + '" style="width:' + w(v) + '%"></span><span class="ladder-100" title="100 homes per 100 renters"></span></span>' +
-          '<span class="ladder-v"><b>' + v + '</b> per 100 priced' + (gap > 0 ? ' · ' + esc(num(gap)) + ' short' : '') + '</span>' +
+          '<span class="ladder-v"><b>' + v + '</b> per 100 priced' + (gap > 0 ? ' · ' + esc(num(gap)) + ' short' + (own != null && gap > own ? ', counting the gap at lower incomes' : '') : '') + '</span>' +
           (x ? '<span class="ladder-t ladder-t-hud"><span class="ladder-b ladder-b-hud' + (hp < 100 ? ' is-short' : '') + '" style="width:' + w(hp) + '%"></span><span class="ladder-100"></span></span>' +
             '<span class="ladder-v ladder-v-hud"><b>' + hp + '</b> per 100 they can get' + (hs > 0 ? ' · ' + esc(num(hs)) + ' short' + (ok(x.homes_short) && hs > x.homes_short ? ', counting the gap at lower incomes' : '') : '') + ' (HUD)</span>' : '') + '</li>';
       }).join('') + '</ul>' + (hudRows.length ? '<p class="note ladder-note">Over 100 on price means homes at that price exist, not that these renters can get them: higher-income households rent many. The thinner bar counts only homes vacant or rented by renters at that income.</p>' : '') + '<p class="metric-source">' + (hudRows.length
-        ? 'Thick bar: homes priced for renters per 100 renter households at or below each income, whoever rents them (Census). Thin bar: homes affordable and available to those renters, vacant or rented by them (HUD CHAS, at 30, 50 and 80% AMI; its shortfall never falls as the income band widens). Small places carry wide margins. The black tick is 100. '
-        : 'Homes priced for renters per 100 renter households, at or below each income, whoever rents them; over 100 means homes at that price exist, not that these renters can get them. The black tick is 100. HUD’s count of homes affordable and available to these renters is under What households can afford. ') +
+        ? 'Thick bar: homes priced for renters per 100 renter households at or below each income, whoever rents them (Census). Thin bar: homes affordable and available to those renters, vacant or rented by them (HUD CHAS, at 30, 50 and 80% AMI; both shortfalls never fall as the income band widens). Small places carry wide margins. The black tick is 100. '
+        : 'Homes priced for renters per 100 renter households, at or below each income, whoever rents them; over 100 means homes at that price exist, not that these renters can get them. Homes short never falls as the income band widens. The black tick is 100. HUD’s count of homes affordable and available to these renters is under What households can afford. ') +
       srcLine(srcs) + '</p></figure>';
   }
 

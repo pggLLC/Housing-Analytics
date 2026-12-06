@@ -168,8 +168,8 @@
         [80, '50% to 80%', 'Many working households; the band most tax credit homes serve (up to 60%) sits here.'],
         [100, '80% to 100%', 'Often called the missing middle: too much for most programs, short of the typical home.']];
       out += '<h2>Area median income in dollars</h2><p>HUD sets area median income (AMI) for ' + esc(short) + ' at ' + money(ami) + ' for a family of four (' + S.hud + '). Each band, in dollars and rent:</p>' +
-        '<div class="table-scroll"><table class="pb-table" data-nosort data-no-sort><thead><tr><th scope="col">Band</th><th scope="col" class="num">Family of four earns up to</th><th scope="col" class="num">Rent it can pay</th><th scope="col">Who is often here</th></tr></thead><tbody>' +
-        rows.map(function (r) { return '<tr><th scope="row">' + r[1] + '</th><td class="num">about ' + money(ami * r[0] / 100) + '</td><td class="num">' + money((gp.affordable_rent_monthly || {})[String(r[0])]) + ' a month</td><td>' + esc(r[2]) + '</td></tr>'; }).join('') +
+        '<div class="table-scroll"><table class="pb-table pb-stack" data-nosort data-no-sort><thead><tr><th scope="col">Band</th><th scope="col" class="num">Family of four earns up to</th><th scope="col" class="num">Rent it can pay</th><th scope="col">Who is often here</th></tr></thead><tbody>' +
+        rows.map(function (r) { return '<tr><th scope="row">' + r[1] + '</th><td class="num" data-label="Family of four earns up to">about ' + money(ami * r[0] / 100) + '</td><td class="num" data-label="Rent it can pay">' + money((gp.affordable_rent_monthly || {})[String(r[0])]) + ' a month</td><td data-label="Who is often here">' + esc(r[2]) + '</td></tr>'; }).join('') +
         '</tbody></table></div><p class="note">Dollar limits are the percent of the four-person median; HUD’s own limit for a band can differ slightly. Rent is 30% of that income, utilities included.</p>';
     }
 
