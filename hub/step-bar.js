@@ -185,7 +185,8 @@
     // The Buyer market check and the Quick for-sale estimate are for-sale steps whatever product was picked, so their
     // bar walks the for-sale path (one page top, 6 Dec 2026). A mixed project keeps its rental path and "also" line.
     var chosen = product(), prod = chosen;
-    if ((at === '#/for-sale' || at === '#/sale-deal') && prod !== 'mixed') prod = 'for-sale';
+    // So is the For-sale deal calculator's own page (for-sale-calculator.html), which mounts the bar with its file.
+    if ((at === '#/for-sale' || at === '#/sale-deal' || at === OWN[3][2]) && prod !== 'mixed') prod = 'for-sale';
     // On the public site a step whose tool is for members opens its free version (paul, 3 Dec 2026, "now me 3, 4
     // and 5"): Market Analysis opens the free Market check, and for for-sale homes Ownership Need and the For-Sale
     // Market Study open the free For-sale and ownership page. Members keep the full tools.
@@ -201,7 +202,7 @@
       // Needs Assessment step is pointed elsewhere, so a page is never two steps at once. The free For-sale page is
       // the for-sale study's step (4), not Ownership Need's, which also links to it.
       // The quick for-sale estimate (#/sale-deal) is step 4 on the for-sale path, under the calculator's name.
-      var ownAt = !!at && !!OWN[i] && (OWN[i][3] === at || OWN[i][4] === at);
+      var ownAt = !!at && !!OWN[i] && (OWN[i][3] === at || OWN[i][4] === at || (i === 3 && OWN[i][2] === at));
       var isAt = !!at && (s[2] === at || (!s[2] && s[3] === at) || also.indexOf(at) > -1 || (i === 2 && !!ownFree && ownFree[2] === at) || ownAt);
       // #/sale-deal is the Quick for-sale estimate, one name per tool (new-visitor test, 6 Dec 2026): the full
       // For-sale deal calculator is for-sale-calculator.html only.
