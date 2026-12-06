@@ -359,7 +359,7 @@
       });
       return `<article class="ms-subcard" data-convention="${result.conventionId}"><h3>${result.conventionLabel}</h3><p>${provenance(result)}</p><p>${result.scenarioLabel}</p>${table(['Years owned', 'Seller walks away with (net proceeds)', 'Capped resale price', 'Most the next buyer could pay', 'Still affordable to the next buyer?'], rows, `${result.conventionLabel} outcomes`)}</article>`;
     }).join('');
-    return `<section id="ms-s3" class="chart-card ms-section">${heading('3. What happens when an owner sells', 'shared-equity resale formulas')}${plain('price-restricted homes come with a resale formula that caps what an owner can sell for. The goal is to keep the home affordable for the next buyer, but a cap does not guarantee it — the last column checks whether it does. Each card below is one common formula. Compare two things: what the seller walks away with, and whether the capped price is still within reach of the next buyer. The market path menu sets one yearly rate that home values, incomes and inflation all follow, so it moves the resale price and what the next buyer can pay together.')}<label>Market path <select id="ms-path-select">${pathOptions}</select></label><span class="ms-control-note">Each market path is a scenario, not a prediction.</span>${exampleInputs(model, data)}<div class="ms-card-grid">${cards}</div></section>`;
+    return `<section id="ms-s3" class="chart-card ms-section">${heading('3. What happens when an owner sells', 'shared-equity resale formulas')}${plain('price-restricted homes come with a resale formula that caps what an owner can sell for. The goal is to keep the home affordable for the next buyer, but a cap does not guarantee it — the last column checks whether it does. Each card below is one common formula. Compare two things: what the seller walks away with, and whether the capped price is still within reach of the next buyer. The market path menu sets one yearly rate that home values, incomes and inflation all follow, so it moves the resale price and what the next buyer can pay together.')}<details class="ms-settings" data-settings="s3"><summary>Settings (1)</summary><label>Market path <select id="ms-path-select">${pathOptions}</select></label><span class="ms-control-note">Each market path is a scenario, not a prediction.</span></details>${exampleInputs(model, data)}<div class="ms-card-grid">${cards}</div></section>`;
   }
 
   function renderSettlement(model, data) {
@@ -375,7 +375,7 @@
     });
     var warning = model.settlement.ownerNetTransparencyWarning
       ? `<div class="ms-warning" role="alert" data-transparency-warning="visible"><strong>Owner-net transparency warning:</strong> ${model.settlement.ownerNetTransparencyNote}</div>` : '';
-    return `<section id="ms-s4" class="chart-card ms-section" data-no-source="estimate: resale steps for the example project; each row names its evidence">${heading('4. Where the money goes at resale', 'resale settlement')}${plain('pick a resale formula and a year to follow one sale line by line: selling costs are paid first, then the mortgage, then the owner gets their down payment back, then any public help is repaid. The owner\'s net proceeds are their down payment back, any improvement credit, and whatever is left after that. A shortfall means there was not enough money to pay that line in full.')}${exampleInputs(model, data)}<div class="ms-controls"><label>Resale formula <select id="ms-convention-select">${conventionOptions}</select></label><label>Year <select id="ms-year-select">${yearOptions}</select></label></div><p>${model.settlement.scenarioLabel} ${pill(model.settlement)}</p>${table(['Step', 'Owed', 'Paid', 'Shortfall', 'Evidence'], rows, 'Resale settlement steps', true)}<div class="ms-grid"><p>Public subsidy retained in home: <strong>${display(model.settlement.publicSubsidyRetainedInHome, 'money')}</strong></p><p>Public subsidy recaptured at sale: <strong>${display(model.settlement.publicSubsidyRecapturedAtSale, 'money')}</strong></p><p>Owner net proceeds: <strong>${display(model.settlement.ownerNetProceeds, 'money')}</strong></p></div>${warning}</section>`;
+    return `<section id="ms-s4" class="chart-card ms-section" data-no-source="estimate: resale steps for the example project; each row names its evidence">${heading('4. Where the money goes at resale', 'resale settlement')}${plain('pick a resale formula and a year to follow one sale line by line: selling costs are paid first, then the mortgage, then the owner gets their down payment back, then any public help is repaid. The owner\'s net proceeds are their down payment back, any improvement credit, and whatever is left after that. A shortfall means there was not enough money to pay that line in full.')}${exampleInputs(model, data)}<div class="ms-controls"><details class="ms-settings" data-settings="s4"><summary>Settings (2)</summary><label>Resale formula <select id="ms-convention-select">${conventionOptions}</select></label><label>Year <select id="ms-year-select">${yearOptions}</select></label></details></div><p>${model.settlement.scenarioLabel} ${pill(model.settlement)}</p>${table(['Step', 'Owed', 'Paid', 'Shortfall', 'Evidence'], rows, 'Resale settlement steps', true)}<div class="ms-grid"><p>Public subsidy retained in home: <strong>${display(model.settlement.publicSubsidyRetainedInHome, 'money')}</strong></p><p>Public subsidy recaptured at sale: <strong>${display(model.settlement.publicSubsidyRecapturedAtSale, 'money')}</strong></p><p>Owner net proceeds: <strong>${display(model.settlement.ownerNetProceeds, 'money')}</strong></p></div>${warning}</section>`;
   }
 
   function renderFunnel(model) {
@@ -621,6 +621,19 @@
     function paint() {
       var model = buildModel(data, options);
       render(mount, model, data);
+      // Folded settings say how many they hold and how many differ from the first view, and stay open once used.
+      var firstView = options.firstView || (options.firstView = {});
+      var opened = options.settingsOpen || (options.settingsOpen = {});
+      Array.prototype.forEach.call(mount.querySelectorAll('details.ms-settings'), function (d) {
+        var key = d.getAttribute('data-settings'), sel = d.querySelectorAll('select');
+        var changed = Array.prototype.filter.call(sel, function (el) {
+          if (!(el.id in firstView)) firstView[el.id] = el.value;
+          return el.value !== firstView[el.id];
+        }).length;
+        d.querySelector('summary').textContent = 'Settings (' + sel.length + ')' + (changed ? ' \u00b7 ' + changed + ' changed' : ' \u00b7 none changed');
+        if (opened[key] || changed) d.open = true;
+        d.addEventListener('toggle', function () { opened[key] = d.open; });
+      });
       // The floating copy hides while the card's own result line is on screen.
       var own = mount.querySelector('#ms-steps .ms-result-bar'), float = mount.querySelector('.ms-result-float');
       var win = mount.ownerDocument.defaultView;

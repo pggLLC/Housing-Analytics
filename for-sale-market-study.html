@@ -47,7 +47,8 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       .then(function (dataset) { window.LandDispositionModels = dataset; });
   </script>
   <style>
-    .ms-shell { max-width: var(--page-max, 1920px); margin: 0 auto; padding: 28px 18px 56px; }
+    /* The same 1200px column as the other member and tool pages (paul, 6 Dec 2026: this page ran edge to edge). */
+    .ms-shell { max-width: 1200px; margin: 0 auto; padding: 28px 24px 56px; box-sizing: border-box; }
     .ms-hero { margin-bottom: 22px; }
     .ms-hero p { color: var(--muted); line-height: 1.55; }
     .ms-section { margin-top: 18px; min-width: 0; overflow: hidden; }
@@ -107,6 +108,11 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .ms-steps #ms-tdc-per-home { display: block; width: 100%; max-width: 260px; min-height: 44px; margin-top: 6px; padding: 8px 10px; font: inherit; border: 1px solid var(--border-strong, #8a96a3); border-radius: 8px; background: var(--bg, #fff); color: var(--text, inherit); }
     .ms-help { display: block; margin-top: 4px; font-size: .85rem; color: var(--muted, #555); line-height: 1.4; }
     .ms-result-bar { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft, #e8f1f8); border: 1px solid var(--border, #d0d7de); }
+    /* The site's tag style (hub/templates.css .access-tag), not a bold pill beside a serif title. */
+    .ms-hero h1 .ms-tag { display: inline-block; min-height: 0; font-family: var(--font-sans, Inter, system-ui, sans-serif); font-size: 12px; font-weight: 500; line-height: 1.5; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 4px; padding: 0 .35rem; vertical-align: middle; letter-spacing: .01em; }
+    .ms-settings { margin: 8px 0; border: 1px solid var(--border, #d0d7de); border-radius: 8px; padding: 0 12px; }
+    .ms-settings > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }
+    .ms-settings[open] { padding-bottom: 10px; }
     .ms-result-float { display: none; }
     @media (max-width: 640px) { .ms-result-float { display: block; position: sticky; bottom: 8px; z-index: 5; box-shadow: 0 2px 8px rgba(0,0,0,.12); } }
     .ms-build-gap-summary { margin: 10px 0; }
@@ -156,7 +162,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
   <main id="main-content" class="ms-shell">
     <header class="ms-hero">
       <p><a href="housing-needs-assessment.html">Housing Needs Assessment</a> / <a href="deal-calculator.html">Deal Calculator</a></p>
-      <h1>For-Sale Market Study <span class="ms-pill">screening</span></h1>
+      <h1>For-sale market study <span class="ms-pill ms-tag">screening</span></h1>
       <p>Use this page to screen how a proposed for-sale project might serve local buyers, perform under different land and resale structures, and sell over time. It cannot confirm market demand or project feasibility. Supply the project-specific assumptions and evidence you have; anything you do not supply is marked as unavailable instead of being guessed.</p>
     </header>
     <p>Find assistance programs to discuss with prospective buyers in <a data-workflow-link="study-homebuyers" href="help-for-homebuyers.html">Help for Homebuyers</a>. Confirm the program terms before counting them in a project.</p>

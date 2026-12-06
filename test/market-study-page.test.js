@@ -223,6 +223,18 @@ assert.strictEqual(interactive.window.document.activeElement, typed);
 assert.strictEqual(typed.value, '0.8');
 typed.dispatchEvent(new interactive.window.Event('change', { bubbles: true }));
 assert.strictEqual(interactive.mount.querySelector('[data-stage-id="household_size_compatibility"]').value, '0.8');
+// The scenario settings in sections 3 and 4 fold, and say how many they hold and how many differ from the first view.
+{
+  const sum = (k) => interactive.mount.querySelector('details[data-settings="' + k + '"] > summary').textContent;
+  assert.strictEqual(sum('s3'), 'Settings (1) \u00b7 none changed');
+  assert.strictEqual(sum('s4'), 'Settings (2) \u00b7 none changed');
+  const yearSel = interactive.mount.querySelector('#ms-year-select');
+  const other = Array.from(yearSel.options).find((o) => o.value !== yearSel.value);
+  assert(other, 'non-vacuous: the year menu has a second choice');
+  yearSel.value = other.value; yearSel.dispatchEvent(new interactive.window.Event('change', { bubbles: true }));
+  assert.strictEqual(sum('s4'), 'Settings (2) \u00b7 1 changed');
+  assert.strictEqual(interactive.mount.querySelector('details[data-settings="s4"]').open, true, 'changed settings stay open');
+}
 assert.strictEqual(interactive.mount.querySelector('[data-stage-id="household_size_compatibility"]').placeholder, '0–1');
 assert(text(interactive.mount.querySelector('#ms-s5')).includes('(decimal share, e.g. 0.8 = 80%)'));
 const shares = {};
