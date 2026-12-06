@@ -127,7 +127,7 @@
 
 .btn-lg {
   padding: 0.875rem 1.75rem;
-  font-size: 1rem;
+  font-size: var(--fs-body, 16px);
   min-height: 52px;
   border-radius: var(--radius-lg, 16px);
 }

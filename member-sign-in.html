@@ -22,12 +22,12 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
   <style>
     .msi-choices { display: grid; gap: var(--sp4); grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); margin: var(--sp4) 0; }
     .msi-choice { display: flex; flex-direction: column; gap: var(--sp2); }
-    .msi-choice h2 { margin: 0; font-size: 1.2rem; }
+    .msi-choice h2 { margin: 0; font-size: var(--fs-h3, 18px); }
     .msi-choice p { margin: 0; color: var(--muted); }
     .msi-benefits { margin: 0 0 var(--sp4); }
-    .msi-benefits h2 { margin: 0 0 var(--sp2); font-size: 1.2rem; }
+    .msi-benefits h2 { margin: 0 0 var(--sp2); font-size: var(--fs-h3, 18px); }
     .msi-benefits ul { margin: var(--sp2) 0 0; padding-left: 1.2rem; display: grid; gap: var(--sp2); }
-    .msi-choice .btn { align-self: flex-start; margin-top: auto; font-size: 1.05rem; padding: .7rem 1.3rem; }
+    .msi-choice .btn { align-self: flex-start; margin-top: auto; font-size: var(--fs-body, 16px); padding: .7rem 1.3rem; }
   </style>
 <!-- member-chrome:head (scripts/build-member-chrome.mjs; do not edit by hand) -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -89,7 +89,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
         </ul>
       </section>
 
-      <p style="font-size:.9rem;color:var(--muted);">Want member access? <a href="index.html#/request-access">Request member access</a>: tell us your sites and timeline and we reply with a quote.</p>
+      <p style="font-size:var(--fs-small, 14px);color:var(--muted);">Want member access? <a href="index.html#/request-access">Request member access</a>: tell us your sites and timeline and we reply with a quote.</p>
 
     </div>
   </main>

@@ -55,21 +55,21 @@
         gap: 0.4rem;
       }
       .status-card__icon {
-        font-size: 1.4rem;
+        font-size: var(--fs-h2, 22px);
         line-height: 1;
       }
       .status-card__label {
         font-weight: 700;
-        font-size: 0.95rem;
+        font-size: var(--fs-body, 16px);
         color: var(--text);
       }
       .status-card__detail {
-        font-size: 0.82rem;
+        font-size: var(--fs-note, 13px);
         color: var(--muted);
         line-height: 1.4;
       }
       .status-card__age {
-        font-size: .8125rem;
+        font-size: var(--fs-note, 13px);
         color: var(--faint);
         margin-top: 0.2rem;
       }
@@ -92,7 +92,7 @@
       #statusSummary {
         padding: 0.75rem 1rem;
         border-radius: var(--radius);
-        font-size: 0.9rem;
+        font-size: var(--fs-small, 14px);
         font-weight: 600;
         margin-bottom: 1rem;
       }
@@ -115,7 +115,7 @@
         width: 100%;
         border-collapse: collapse;
         margin-top: 1.5rem;
-        font-size: 0.88rem;
+        font-size: var(--fs-small, 14px);
       }
       .source-table th {
         text-align: left;
@@ -123,7 +123,7 @@
         border-bottom: 2px solid var(--border);
         color: var(--muted);
         font-weight: 600;
-        font-size: .8125rem;
+        font-size: var(--fs-note, 13px);
         text-transform: uppercase;
         letter-spacing: 0.05em;
       }
@@ -141,7 +141,7 @@
         border-radius: 1rem;
         background: var(--good-dim);
         color: var(--good);
-        font-size: .8125rem;
+        font-size: var(--fs-note, 13px);
         font-weight: 700;
       }
       .badge-warn {
@@ -150,7 +150,7 @@
         border-radius: 1rem;
         background: var(--warn-dim);
         color: var(--warn);
-        font-size: .8125rem;
+        font-size: var(--fs-note, 13px);
         font-weight: 700;
       }
       .badge-error {
@@ -159,7 +159,7 @@
         border-radius: 1rem;
         background: var(--bad-dim);
         color: var(--bad);
-        font-size: .8125rem;
+        font-size: var(--fs-note, 13px);
         font-weight: 700;
       }
       .badge-loading {
@@ -168,7 +168,7 @@
         border-radius: 1rem;
         background: var(--bg2);
         color: var(--muted);
-        font-size: .8125rem;
+        font-size: var(--fs-note, 13px);
         font-weight: 700;
       }
       @media (max-width: 600px) {
@@ -227,14 +227,14 @@
           <span
             id="lastCheckedLabel"
             class="data-timestamp"
-            style="font-size: 0.82rem; color: var(--muted)"
+            style="font-size: var(--fs-note, 13px); color: var(--muted)"
             >Checking…</span
           >
           <button
             id="refreshBtn"
             class="btn secondary"
             type="button"
-            style="font-size: .8125rem; padding: 0.3rem 0.8rem"
+            style="font-size: var(--fs-note, 13px); padding: 0.3rem 0.8rem"
           >
             Re-check now
           </button>
@@ -244,7 +244,7 @@
              AND freshness fresh/aging/stale, both axes. -->
         <div
           id="dataStatusRollup"
-          style="margin-top:.6rem;display:flex;gap:.4rem;flex-wrap:wrap;font-size:.8125rem"
+          style="margin-top:.6rem;display:flex;gap:.4rem;flex-wrap:wrap;font-size:var(--fs-note, 13px)"
         ></div>
       </section>
 
@@ -298,7 +298,7 @@
 
       <section class="card" style="margin-top: 1.5rem">
         <h2 style="margin-bottom: 0.25rem;">All Data Sources</h2>
-        <p style="font-size:.85rem;color:var(--muted);margin-bottom:.75rem">What is fresh, and what is estimated or aging? Every dataset the site's tools rely on, one row each.</p>
+        <p style="font-size:var(--fs-small, 14px);color:var(--muted);margin-bottom:.75rem">What is fresh, and what is estimated or aging? Every dataset the site's tools rely on, one row each.</p>
         <table class="source-table" aria-label="Data sources detail">
           <thead>
             <tr>
@@ -392,7 +392,7 @@
               stale: "var(--bad, #dc2626)",
             }[freshness] || "var(--muted)";
             freshBadge =
-              '<div style="font-size:.8125rem;font-weight:600;color:' +
+              '<div style="font-size:var(--fs-note, 13px);font-weight:600;color:' +
               freshColor + ';margin-top:.25rem;">' + freshLabel + "</div>";
           }
 
@@ -409,7 +409,7 @@
             var sourceText = report.sourceLabel || "Source";
             sourceLine =
               '<br><a href="' + _esc(report.sourceUrl) +
-              '" target="_blank" rel="noopener" style="font-size:.8125rem;color:var(--link,#054a42);">' +
+              '" target="_blank" rel="noopener" style="font-size:var(--fs-note, 13px);color:var(--link,#054a42);">' +
               _esc(sourceText) + " ↗</a>";
           }
 

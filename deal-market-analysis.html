@@ -125,7 +125,7 @@
     </div>
 
 
-    <div id="siteStateContextBanner" hidden aria-live="polite" style="font-size:.82rem;color:var(--muted);padding:.3rem 0 .1rem;"><span data-state-label></span></div>
+    <div id="siteStateContextBanner" hidden aria-live="polite" style="font-size:var(--fs-note, 13px);color:var(--muted);padding:.3rem 0 .1rem;"><span data-state-label></span></div>
     <div id="maLiveRegion" aria-live="polite" aria-atomic="true" class="sr-only"></div>
     <div style="padding:1rem 0 0.5rem">
       <span class="kicker">Analysis</span>
@@ -141,7 +141,7 @@
            be justified by municipal/county/tract boundaries,
            natural barriers, school districts, and socioeconomic
            characteristics. -->
-      <p class="pma-chfa-rule" style="max-width:none;margin:.4rem auto .8rem;padding:.55rem .75rem;border:1px solid var(--border);border-radius:8px;background:var(--bg2);font-size:.8125rem;line-height:1.5;color:var(--text)">
+      <p class="pma-chfa-rule" style="max-width:none;margin:.4rem auto .8rem;padding:.55rem .75rem;border:1px solid var(--border);border-radius:8px;background:var(--bg2);font-size:var(--fs-note, 13px);line-height:1.5;color:var(--text)">
         <strong>CHFA Market Study Guide — Appendix A, 2027-28 QAP, p. 74:</strong> <em>"Radius boundaries are not allowed. The market boundary must include entire census tracts."</em>
         This tool uses a radius as a first-pass screening proxy. For an actual CHFA submittal, the Primary Market Area must be justified by municipal/county/tract boundaries, natural barriers, physical features such as interstate highways, socioeconomic characteristics, and school district boundaries.
         <a href="https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US" target="_blank" rel="noopener">Read the QAP →</a>
@@ -164,10 +164,10 @@
          single <details> group so the page opens to scoring + map first, not
          to a wall of provenance plumbing. The user can expand to audit. -->
     <details class="pma-data-meta-group" style="margin:0 0 var(--sp3);border:1px solid var(--border);border-radius:var(--radius,6px);background:var(--card2,#1a1a1a)">
-      <summary style="cursor:pointer;padding:.55rem .75rem;font-size:.82rem;font-weight:600;color:var(--text);user-select:none;display:flex;align-items:center;gap:.5rem">
+      <summary style="cursor:pointer;padding:.55rem .75rem;font-size:var(--fs-note, 13px);font-weight:600;color:var(--text);user-select:none;display:flex;align-items:center;gap:.5rem">
         <span aria-hidden="true" style="display:inline-block;width:.5rem;height:.5rem;background:var(--accent,#3a8);border-radius:50%"></span>
         Data quality, sources &amp; integrations
-        <span style="font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:.35rem">— click to expand provenance for this analysis</span>
+        <span style="font-weight:400;color:var(--muted);font-size:var(--fs-note, 13px);margin-left:.35rem">— click to expand provenance for this analysis</span>
       </summary>
       <div style="padding:.5rem .75rem .75rem">
 
@@ -322,40 +322,40 @@
             <strong>Whole-tract PMA picker.</strong> Click the map to set a site, then click individual census tracts to add or remove them from the Primary Market Area. Tracts within ~4 miles of the site are pre-selected as a starting set — <strong>curate this set</strong> using natural barriers, school districts, jurisdictional lines, or commute sheds before submitting. ACS population and household totals are aggregated from the selected tract GEOIDs.
           </p>
           <div id="pmaTractPickerSummary" hidden
-               style="margin:.4rem 0 .2rem;padding:.5rem .7rem;border:1px solid var(--border);border-radius:6px;background:var(--bg2);font-size:.82rem;line-height:1.5;color:var(--text)">
+               style="margin:.4rem 0 .2rem;padding:.5rem .7rem;border:1px solid var(--border);border-radius:6px;background:var(--bg2);font-size:var(--fs-note, 13px);line-height:1.5;color:var(--text)">
             <strong>Selected tracts: <span id="pmaSelectedTractCount">0</span></strong>
             <button type="button" id="pmaTractClearBtn"
-                    style="margin-left:.6rem;padding:.15rem .5rem;font-size:.8125rem;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:3px;cursor:pointer">
+                    style="margin-left:.6rem;padding:.15rem .5rem;font-size:var(--fs-note, 13px);border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:3px;cursor:pointer">
               Clear all
             </button>
-            <div id="pmaTractGeoidList" style="margin-top:.35rem;font-size:.8125rem;color:var(--muted);word-break:break-all"></div>
+            <div id="pmaTractGeoidList" style="margin-top:.35rem;font-size:var(--fs-note, 13px);color:var(--muted);word-break:break-all"></div>
             <div id="pmaTractUncuratedBanner" role="note" hidden
-                 style="margin-top:.5rem;padding:.4rem .6rem;border-left:3px solid #d97706;background:rgba(217,119,6,.10);color:var(--text);font-size:.8125rem;line-height:1.45">
+                 style="margin-top:.5rem;padding:.4rem .6rem;border-left:3px solid #d97706;background:rgba(217,119,6,.10);color:var(--text);font-size:var(--fs-note, 13px);line-height:1.45">
               <strong>Auto-selection ring (4 mi).</strong> No tracts added or removed yet. CHFA review expects a boundary justified by natural barriers, school districts, jurisdictional lines, or commute sheds — not a radius snapped to tract edges. Adjust the selection, write a rationale below, or both.
             </div>
             <div id="pmaNaturalFeatures" style="margin-top:.55rem;padding-top:.5rem;border-top:1px solid var(--border)">
-              <label for="pmaNfToggle" style="display:flex;gap:.45rem;align-items:center;min-height:44px;font-size:.8125rem;font-weight:600;color:var(--text);cursor:pointer">
+              <label for="pmaNfToggle" style="display:flex;gap:.45rem;align-items:center;min-height:44px;font-size:var(--fs-note, 13px);font-weight:600;color:var(--text);cursor:pointer">
                 <input type="checkbox" id="pmaNfToggle" style="width:20px;height:20px;margin:0;flex:none">
                 <span>Use natural features to limit the market area</span>
               </label>
-              <p id="pmaNfSupported" style="margin:.2rem 0 0 1.4rem;font-size:.8125rem;line-height:1.45;color:var(--muted)">
+              <p id="pmaNfSupported" style="margin:.2rem 0 0 1.4rem;font-size:var(--fs-note, 13px);line-height:1.45;color:var(--muted)">
                 Checks <span id="pmaNfSupportedList">interstates, rivers, and named lakes and reservoirs</span>. Not ridges or mountains: COHO has no data for them. A tract is proposed when the straight line from the site to the tract's centre crosses one of these.
               </p>
               <div id="pmaNfStatus" role="status" aria-live="polite" hidden
-                   style="margin:.4rem 0 0 1.4rem;font-size:.8125rem;line-height:1.45;color:var(--text)"></div>
-              <ul id="pmaNfList" hidden style="list-style:none;margin:.35rem 0 0 1.4rem;padding:0;font-size:.8125rem;line-height:1.4"></ul>
+                   style="margin:.4rem 0 0 1.4rem;font-size:var(--fs-note, 13px);line-height:1.45;color:var(--text)"></div>
+              <ul id="pmaNfList" hidden style="list-style:none;margin:.35rem 0 0 1.4rem;padding:0;font-size:var(--fs-note, 13px);line-height:1.4"></ul>
               <button type="button" id="pmaNfApply" hidden
-                      style="margin:.4rem 0 0 1.4rem;padding:.3rem 1rem;min-height:44px;min-width:44px;font-size:.8125rem;border:1px solid var(--accent);background:var(--card);color:var(--accent);font-weight:600;border-radius:4px;cursor:pointer">
+                      style="margin:.4rem 0 0 1.4rem;padding:.3rem 1rem;min-height:44px;min-width:44px;font-size:var(--fs-note, 13px);border:1px solid var(--accent);background:var(--card);color:var(--accent);font-weight:600;border-radius:4px;cursor:pointer">
                 Apply
               </button>
             </div>
             <label for="pmaTractRationale"
-                   style="display:block;margin:.55rem 0 .2rem;font-size:.8125rem;font-weight:600;color:var(--text)">
+                   style="display:block;margin:.55rem 0 .2rem;font-size:var(--fs-note, 13px);font-weight:600;color:var(--text)">
               PMA boundary rationale <span style="font-weight:400;color:var(--muted)">(included verbatim in the CHFA justification narrative)</span>
             </label>
             <textarea id="pmaTractRationale" rows="3" maxlength="2000"
                       placeholder="e.g., excluded tracts north of I-70 (highway barrier); included Carbondale RE-1 school district; followed Garfield County jurisdictional line on the west; PMA captures ~80% of LODES commute shed."
-                      style="width:100%;padding:.4rem .55rem;font-size:.8125rem;line-height:1.4;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);resize:vertical;font-family:inherit"></textarea>
+                      style="width:100%;padding:.4rem .55rem;font-size:var(--fs-note, 13px);line-height:1.4;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);resize:vertical;font-family:inherit"></textarea>
           </div>
         </div>
       </div>
@@ -374,7 +374,7 @@
             <option value="15">15 mi · remote rural</option>
           </select>
           <label for="pmaIsochroneToggle" class="pma-iso-toggle"
-                 style="display:inline-flex;align-items:center;gap:.4rem;margin-left:.9rem;font-size:.8125rem;color:var(--muted);cursor:pointer"
+                 style="display:inline-flex;align-items:center;gap:.4rem;margin-left:.9rem;font-size:var(--fs-note, 13px);color:var(--muted);cursor:pointer"
                  title="Show concentric rings around the placed site at walking and biking radii">
             <input type="checkbox" id="pmaIsochroneToggle" aria-label="Show walking and biking isochrone rings">
             <span>Walking + biking rings</span>
@@ -385,26 +385,26 @@
              Uses free Census Geocoder (no API key) + restricts to Colorado. -->
         <div class="pma-address-search" role="search"
              style="display:flex;align-items:center;gap:.5rem;margin:.6rem 0 .4rem;padding:.5rem .6rem;border:1px solid var(--border);border-radius:6px;background:var(--bg2);flex-wrap:wrap">
-          <label for="pmaAddressInput" style="font-size:.8125rem;font-weight:600;color:var(--muted);white-space:nowrap">
+          <label for="pmaAddressInput" style="font-size:var(--fs-note, 13px);font-weight:600;color:var(--muted);white-space:nowrap">
             Find a Colorado address or pin:
           </label>
           <input id="pmaAddressInput" type="search"
                  placeholder="e.g. 1437 Bannock St, Denver CO  —  or  39.5739, -107.5384"
                  aria-label="Colorado street address, place name, or lat,lon coordinates"
                  autocomplete="off" data-geo-suggest
-                 style="flex:1 1 240px;min-width:220px;padding:.35rem .5rem;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);font-size:.85rem">
+                 style="flex:1 1 240px;min-width:220px;padding:.35rem .5rem;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);font-size:var(--fs-small, 14px)">
           <button id="pmaAddressSearchBtn" type="button"
-                  style="padding:.35rem .85rem;font-size:.8125rem;font-weight:700;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent,#fff);border-radius:4px;cursor:pointer"
+                  style="padding:.35rem .85rem;font-size:var(--fs-note, 13px);font-weight:700;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent,#fff);border-radius:4px;cursor:pointer"
                   aria-label="Find &amp; drop pin: geocode the address and mark the site">
             Find &amp; drop pin
           </button>
           <button id="pmaLocateBtn" type="button"
-                  style="padding:.35rem .85rem;font-size:.8125rem;font-weight:700;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:4px;cursor:pointer"
+                  style="padding:.35rem .85rem;font-size:var(--fs-note, 13px);font-weight:700;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:4px;cursor:pointer"
                   aria-label="Use my location: drop the pin where this device is">
             Use my location
           </button>
           <span id="pmaAddressStatus" role="status" aria-live="polite"
-                style="font-size:.8125rem;color:var(--muted);flex-basis:100%"></span>
+                style="font-size:var(--fs-note, 13px);color:var(--muted);flex-basis:100%"></span>
         </div>
         <div id="pmaMap" role="application" aria-label="Colorado map — click to place a site marker"></div>
         <div class="pma-map-hint">Click anywhere on the map to place a site — or type an address above. Drag the pin to move it to the right spot. Uses the free US Census Geocoder (no API key required).</div>
@@ -539,12 +539,12 @@
             <div class="pma-score-circle" id="pmaScoreCircle" data-score-role="primary" aria-label="PMA score, the primary result">—</div>
             <div class="pma-score-meta">
               <div class="pma-score-label">PMA score (0–100) — the primary result</div>
-              <div class="pma-score-scale" id="pmaScoreScale" style="font-size:.8125rem;color:var(--muted);margin-top:2px;"></div>
-              <div class="pma-score-note" style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Relative indicator only — not a CHFA threshold</div>
-              <div class="pma-score-boundary" id="pmaScoreBoundary" data-boundary="none" style="font-size:.8125rem;margin-top:2px;" hidden></div>
+              <div class="pma-score-scale" id="pmaScoreScale" style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:2px;"></div>
+              <div class="pma-score-note" style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:2px;">Relative indicator only — not a CHFA threshold</div>
+              <div class="pma-score-boundary" id="pmaScoreBoundary" data-boundary="none" style="font-size:var(--fs-note, 13px);margin-top:2px;" hidden></div>
               <div class="pma-score-tier" id="pmaScoreTier">Select a site to begin</div>
               <!-- #1937: HB26-1065 zone gate. Beside the score, not part of it. -->
-              <div class="pma-tz-gate" id="pmaTransitZoneGate" data-tz-state="none" aria-live="polite" style="font-size:.8125rem;margin-top:6px;line-height:1.4;" hidden></div>
+              <div class="pma-tz-gate" id="pmaTransitZoneGate" data-tz-state="none" aria-live="polite" style="font-size:var(--fs-note, 13px);margin-top:6px;line-height:1.4;" hidden></div>
               <div style="font-size:var(--tiny);color:var(--faint);margin-top:0.3rem"><span id="pmaTractCount">—</span> ACS tracts in buffer</div>
             </div>
           </div>
@@ -556,9 +556,9 @@
             <button class="pma-btn" id="pmaExportCsvBtn" type="button" title="Download analytics-grade CSV: site coords, dimension scores, ACS aggregates, amenity distances, data-coverage flags">Download CSV</button>
             <button class="pma-btn" id="pmaExportJsonBtn" type="button" title="Download full result snapshot as JSON for downstream analysis">Download JSON</button>
           </div>
-          <p id="pmaPdfStatus" role="status" aria-live="polite" hidden style="margin:.4rem 0 0;font-size:.8125rem;"></p>
+          <p id="pmaPdfStatus" role="status" aria-live="polite" hidden style="margin:.4rem 0 0;font-size:var(--fs-note, 13px);"></p>
           <!-- Beside the results: the one Deal Calculator (js/components/ma-calc-link.js). -->
-          <p class="ma-calc-link-side" style="margin:.6rem 0 0;font-size:.875rem;"><a data-ma-calc-link href="deal-calculator.html">Test this site in the Deal Calculator &rarr;</a> <span style="color:var(--muted);">County, site point and Subject Project carry over.</span></p>
+          <p class="ma-calc-link-side" style="margin:.6rem 0 0;font-size:var(--fs-small, 14px);"><a data-ma-calc-link href="deal-calculator.html">Test this site in the Deal Calculator &rarr;</a> <span style="color:var(--muted);">County, site point and Subject Project carry over.</span></p>
 
           <!-- F162 — gated CRM add mount. Hydrated by the
                script block at the bottom of this page, gated on the
@@ -596,10 +596,10 @@
         -->
         <div class="pma-card" id="pmaSiteSummary" style="display:none" data-source="ACS DP04 tract metrics · TIGER place boundaries · OpenStreetMap amenities · RTD/CDOT GTFS transit" data-source-id="acs-tract-metrics">
           <h2 style="margin-bottom:6px">PMA Site Summary</h2>
-          <p style="font-size:.8125rem;color:var(--muted);margin:0 0 .6rem">
+          <p style="font-size:var(--fs-note, 13px);color:var(--muted);margin:0 0 .6rem">
             Snapshot of what the PMA boundary contains. Use this card to sanity-check the analysis before reading scores.
           </p>
-          <dl class="pma-summary-dl" style="display:grid;grid-template-columns:minmax(0,max-content) minmax(55%,1fr);column-gap:.75rem;row-gap:.35rem;font-size:.85rem;margin:0;overflow-wrap:anywhere">
+          <dl class="pma-summary-dl" style="display:grid;grid-template-columns:minmax(0,max-content) minmax(55%,1fr);column-gap:.75rem;row-gap:.35rem;font-size:var(--fs-small, 14px);margin:0;overflow-wrap:anywhere">
             <dt style="font-weight:600;color:var(--muted)">Boundary method</dt>
             <dd id="pmaSumBoundary" style="margin:0">—</dd>
             <dt style="font-weight:600;color:var(--muted)">Commute context</dt>
@@ -639,7 +639,7 @@
           <!-- K — Tract-level breakdown table. Surfaces the polygon-clip
                shares that drive demand apportionment (now real after C). -->
           <div id="pmaTractBreakdown" style="margin-top:14px;"></div>
-          <details style="margin-top:.6rem;font-size:.8125rem;color:var(--muted);line-height:1.5;">
+          <details style="margin-top:.6rem;font-size:var(--fs-note, 13px);color:var(--muted);line-height:1.5;">
             <summary style="cursor:pointer;font-weight:600;color:var(--text)">Methodology &amp; rural-area fallback</summary>
             <div style="margin-top:.4rem">
               <p style="margin:0 0 .35rem"><strong>Boundary:</strong> A circular buffer around the placed site marker. Industry-standard PMA studies use commuting-shed + barrier analysis; the circular buffer is a screening simplification, not a substitute for a NH&amp;RA/Novogradac delineation.</p>
@@ -662,12 +662,12 @@
             Transit-Oriented Development
             <small style="font-size:.65em;font-weight:400;color:var(--muted);background:var(--surface);padding:2px 8px;border-radius:4px">CHFA 5 pts</small>
           </h2>
-          <p style="font-size:.8125rem;color:var(--muted);margin-bottom:8px">
+          <p style="font-size:var(--fs-note, 13px);color:var(--muted);margin-bottom:8px">
             CHFA awards 5 QAP points (adopted 2027–28 QAP, §5.B.2.b) to sites at an existing or planned TOC or TOD site, within a ½-mile walk of transit; the 2025–26 QAP gave 3.
             The blue dashed circle on the map shows a straight-line ½ mile, so confirm the walking route.
           </p>
           <div id="pmaTodContent">
-            <p style="color:var(--muted);font-size:.9rem">Place a site marker to check TOD eligibility.</p>
+            <p style="color:var(--muted);font-size:var(--fs-small, 14px)">Place a site marker to check TOD eligibility.</p>
           </div>
         </div>
 
@@ -727,13 +727,13 @@
             <div class="pma-stat">
               <div class="pma-stat-value" id="pmaAffordableCount">—</div>
               <div class="pma-stat-label">Existing affordable projects</div>
-              <div class="pma-stat-label" id="pmaAffordableBreakdown" style="font-size:.8125rem"></div>
+              <div class="pma-stat-label" id="pmaAffordableBreakdown" style="font-size:var(--fs-note, 13px)"></div>
               <div class="kpi-source"><a href="https://www.huduser.gov/portal/datasets/lihtc.html" target="_blank" rel="noopener">CHFA / HUD LIHTC</a> · HUD Multifamily Assisted · USDA RD · CHFA preservation</div>
             </div>
             <div class="pma-stat">
               <div class="pma-stat-value" id="pmaLihtcUnits">—</div>
               <div class="pma-stat-label">Existing affordable units (LIHTC + HUD MF, USDA RD, PBV)</div>
-              <div class="pma-stat-label" id="pmaAffordableUnitsBreakdown" style="font-size:.8125rem"></div>
+              <div class="pma-stat-label" id="pmaAffordableUnitsBreakdown" style="font-size:var(--fs-note, 13px)"></div>
               <div class="kpi-source"><a href="https://www.huduser.gov/portal/datasets/lihtc.html" target="_blank" rel="noopener">CHFA / HUD LIHTC</a> · HUD Multifamily Assisted · USDA RD · local PBV · CHFA preservation</div>
             </div>
             <div class="pma-stat">
@@ -753,12 +753,12 @@
               <div class="kpi-source"><a href="https://cdola.colorado.gov/commitment-filings" target="_blank" rel="noopener">DOLA Prop 123 commitment filings</a></div>
             </div>
             <div class="pma-stat">
-              <div class="pma-stat-value" id="pmaLihtcLastFunded" style="font-size:.85rem;line-height:1.25;">—</div>
+              <div class="pma-stat-value" id="pmaLihtcLastFunded" style="font-size:var(--fs-small, 14px);line-height:1.25;">—</div>
               <div class="pma-stat-label">Most recent LIHTC allocation</div>
               <div class="kpi-source">CHFA award year (YR_ALLOC)</div>
             </div>
           </div>
-          <p class="pma-stat-note" id="pmaAffordableUnitsNote" role="note" style="font-size:.8125rem;color:var(--warn);margin:.4rem 0 0" hidden></p>
+          <p class="pma-stat-note" id="pmaAffordableUnitsNote" role="note" style="font-size:var(--fs-note, 13px);color:var(--warn);margin:.4rem 0 0" hidden></p>
         </div>
 
         <div class="pma-card" id="pmaFundingContextCard" data-funding-context-surface="pma" hidden></div>
@@ -778,7 +778,7 @@
              Card stays hidden until Run Analysis populates a county FIPS. -->
         <div class="pma-card" id="pmaChfaAwardHistoryCard" hidden>
           <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px">
-            <h2 style="display:inline-block;margin:0;">Recent CHFA LIHTC awards <span id="pmaChfaAwardHistoryScope" style="font-weight:400;font-size:.8125rem;color:var(--muted)"></span></h2>
+            <h2 style="display:inline-block;margin:0;">Recent CHFA LIHTC awards <span id="pmaChfaAwardHistoryScope" style="font-weight:400;font-size:var(--fs-note, 13px);color:var(--muted)"></span></h2>
           </div>
           <p style="font-size:var(--tiny);margin:6px 0 8px;color:var(--muted)">
             Per-jurisdiction award timeline pulled from the deduped CHFA HousingTaxCreditProperties feed. Each property links to a chfainfo.com lookup.
@@ -794,9 +794,9 @@
         <div class="pma-card">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
             <h2 style="display:inline-block;margin:0;">Nearby LIHTC outside the PMA</h2>
-            <div style="display:flex;align-items:center;gap:6px;font-size:.8125rem;color:var(--muted)">
+            <div style="display:flex;align-items:center;gap:6px;font-size:var(--fs-note, 13px);color:var(--muted)">
               within
-              <select id="pmaNearbyRadius" aria-label="Outer search radius" style="padding:2px 6px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);font-size:.82rem">
+              <select id="pmaNearbyRadius" aria-label="Outer search radius" style="padding:2px 6px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);font-size:var(--fs-note, 13px)">
                 <option value="15">15 mi</option>
                 <option value="25" selected>25 mi</option>
                 <option value="50">50 mi</option>
@@ -810,8 +810,8 @@
             competitive-supply scoring.
           </p>
           <div id="pmaNearbyLihtcWrap" tabindex="0" role="region" aria-label="Nearby LIHTC properties — scroll horizontally to see all columns" style="overflow-x:auto;border:1px solid var(--border);border-radius:6px">
-            <table id="pmaNearbyLihtc" style="width:100%;border-collapse:collapse;font-size:.85rem">
-              <thead style="background:var(--card2);font-size:.8125rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)">
+            <table id="pmaNearbyLihtc" style="width:100%;border-collapse:collapse;font-size:var(--fs-small, 14px)">
+              <thead style="background:var(--card2);font-size:var(--fs-note, 13px);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)">
                 <tr>
                   <th style="text-align:left;padding:6px 8px">Project</th>
                   <th style="text-align:left;padding:6px 8px">City</th>
@@ -926,7 +926,7 @@
                 <dt>State benchmark</dt><dd>delta vs CO statewide (pp for rates, % for amounts)</dd>
                 <dt>Cross-county disclosure</dt><dd>when the buffer spans multiple counties, both counties' rates are summarized so you can see which side the parcel sits on matters for HUD AMI tier rents</dd>
               </dl>
-              <p style="margin-top:0.5rem;font-size:.8125rem;color:var(--muted)">Source: <a href="https://ffiec.cfpb.gov/data-browser/" target="_blank" rel="noopener">CFPB HMDA Data Browser</a>. Vintages <span data-hmda-vintage>as listed in the data file</span>.</p>
+              <p style="margin-top:0.5rem;font-size:var(--fs-note, 13px);color:var(--muted)">Source: <a href="https://ffiec.cfpb.gov/data-browser/" target="_blank" rel="noopener">CFPB HMDA Data Browser</a>. Vintages <span data-hmda-vintage>as listed in the data file</span>.</p>
             </div>
           </details>
           <div id="pmaHmdaResult" style="margin-top:0.5rem;">
@@ -950,7 +950,7 @@
                 <dt>No score</dt><dd>a site without a market score shows this card as unavailable; it is never ranked as 0</dd>
                 <dt>What this is <em>not</em></dt><dd>it's not a predictor of allocation — CHFA scores applications under its own <a href="https://www.chfainfo.com/rental-housing/housing-credit/qualified-allocation-plan" target="_blank" rel="noopener">Qualified Allocation Plan</a>. This is a market-positioning benchmark, not a policy-scoring estimate.</dd>
               </dl>
-              <p style="margin-top:0.5rem;font-size:.8125rem;color:var(--muted)">Full methodology: <a href="docs/PMA_DATA_ENHANCEMENTS.md" target="_blank" rel="noopener">docs/PMA_DATA_ENHANCEMENTS.md</a></p>
+              <p style="margin-top:0.5rem;font-size:var(--fs-note, 13px);color:var(--muted)">Full methodology: <a href="docs/PMA_DATA_ENHANCEMENTS.md" target="_blank" rel="noopener">docs/PMA_DATA_ENHANCEMENTS.md</a></p>
             </div>
           </details>
           <p style="font-size:var(--tiny);margin-bottom:0.5rem;margin-top:0.5rem">Compare this site to CHFA reference properties (Colorado tax-credit properties awarded 2015–2025), scored the same way today.</p>
@@ -1019,10 +1019,10 @@
             When to commission a professional market study
             <small style="font-size:.65em;font-weight:400;color:var(--muted);background:var(--surface);padding:2px 8px;border-radius:4px">Beyond screening</small>
           </h2>
-          <p style="font-size:.85rem;color:var(--text);margin:0 0 .6rem;line-height:1.5;">
+          <p style="font-size:var(--fs-small, 14px);color:var(--text);margin:0 0 .6rem;line-height:1.5;">
             This page is a <strong>screening tool</strong>. The public data it reads (ACS, HUD CHAS, LIHTC database, LEHD, FRED) is broad-coverage but lags 1-5 years and isn't structured for deal-level underwriting. At certain deal sizes, AMI depths, or competitive contexts, the screening reaches diminishing returns. The thresholds below are guidance, not policy.
           </p>
-          <details style="font-size:.82rem;color:var(--text);line-height:1.55;">
+          <details style="font-size:var(--fs-note, 13px);color:var(--text);line-height:1.55;">
             <summary style="cursor:pointer;font-weight:600;color:var(--text);padding:.25rem 0;">Suggested escalation triggers →</summary>
             <ul style="margin:.5rem 0 0 1.25rem;padding:0;">
               <li><strong>Any tax-credit application:</strong> CHFA requires a third-party market study with every Housing Tax Credit application, and it must match the application's income targeting, unit mix, unit sizes, parking and rents (QAP). Don't wait until the application deadline to commission it.</li>
@@ -1062,7 +1062,7 @@
          county. Shown only on the member host, and written as the member site's full address,
          so the public build's link check (scripts/build-public-site.mjs) never sees a local link
          to a page the public site lacks. -->
-    <p id="maCommutersLink" hidden style="margin:8px 0 0;font-size:.875rem;"></p>
+    <p id="maCommutersLink" hidden style="margin:8px 0 0;font-size:var(--fs-small, 14px);"></p>
     <script>
     (function () {
       if (!/\.workers\.dev$/.test(location.hostname)) return;
@@ -1077,7 +1077,7 @@
          change. Same shared component used on HNA. -->
     <div id="pmaRentTriangulationCard" data-pma-result class="chart-card" style="margin:0 0 var(--sp3);">
       <h2 style="margin:0 0 .35rem;">Rent triangulation — existing vs. asking</h2>
-      <p style="font-size:.82rem;color:var(--muted);margin:0 0 .4rem">
+      <p style="font-size:var(--fs-note, 13px);color:var(--muted);margin:0 0 .4rem">
         Three rent measurements for the active jurisdiction so you can see which figure applies to which question
         (underwriting, cost-burden math, or what a new tenant pays).
       </p>
@@ -1125,7 +1125,7 @@
     <!-- ── CHFA PMA Requirements & Checklist ── -->
     <section class="ma-report-section" id="maChfaRequirements">
       <h2>CHFA PMA Requirements &amp; Checklist</h2>
-      <p style="color:var(--muted);font-size:.9rem;margin-bottom:1rem">
+      <p style="color:var(--muted);font-size:var(--fs-small, 14px);margin-bottom:1rem">
         A Primary Market Area (PMA) is the census-tract-based geography from which a proposed
         development is expected to draw most of its tenants. For a Housing Tax Credit application in Colorado, the
         market analyst must contact CHFA before the study starts and be ready to discuss the market area.
@@ -1134,7 +1134,7 @@
       <!-- CHFA Requirements Summary -->
       <div class="chfa-requirements-panel">
         <h3>CHFA PMA Requirements Summary</h3>
-        <p style="color:var(--muted);font-size:.9rem;margin-bottom:.75rem">
+        <p style="color:var(--muted);font-size:var(--fs-small, 14px);margin-bottom:.75rem">
           Per CHFA's <a href="https://www.chfainfo.com/rental-housing/housing-credit/application" target="_blank" rel="noopener">Qualified Allocation Plan</a>
           and <a href="https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US" target="_blank" rel="noopener">Market Study Guide</a> (Appendix A, adopted 2027-28 QAP):
         </p>
@@ -1208,7 +1208,7 @@
       <!-- CHFA PMA Checklist -->
       <div class="chfa-checklist-panel">
         <h3>CHFA PMA Checklist</h3>
-        <p style="color:var(--muted);font-size:.9rem">Track your LIHTC application PMA progress. Check items as you complete them.</p>
+        <p style="color:var(--muted);font-size:var(--fs-small, 14px)">Track your LIHTC application PMA progress. Check items as you complete them.</p>
         <div aria-live="polite" aria-atomic="true" id="chfaChecklistAnnouncer" class="sr-only"></div>
         <ul class="chfa-checklist" id="chfaChecklist">
           <li class="chfa-checklist-item" id="chfaChkTracts">
@@ -1270,7 +1270,7 @@
             </div>
           </li>
         </ul>
-        <div id="chfaChecklistCompletionStatus" style="display:none;color:var(--good);font-weight:700;margin-bottom:8px;font-size:.95rem" role="status" aria-live="polite"></div>
+        <div id="chfaChecklistCompletionStatus" style="display:none;color:var(--good);font-weight:700;margin-bottom:8px;font-size:var(--fs-body, 16px)" role="status" aria-live="polite"></div>
         <div class="chfa-checklist-progress">
           <div class="chfa-progress-bar-wrap">
             <div id="chfaProgressFill" class="chfa-progress-fill" style="width:0%" role="progressbar"
@@ -1378,7 +1378,7 @@
       <h2 id="maCalcLinkHeading">Test the deal</h2>
       <p>Run the numbers for <span data-ma-calc-site>this place</span> in the Deal Calculator: credits, equity, debt and the funding gap, or a for-sale project.</p>
       <p><a class="pma-btn pma-btn-primary" data-ma-calc-link href="deal-calculator.html">Open the Deal Calculator &rarr;</a></p>
-      <p class="ma-calc-link-note" style="font-size:.82rem;color:var(--muted);margin:0;">Carries over the county, the site point and your Subject Project (homes, sizes, income targets). HUD QCT/DDA and transit-zone notes for the site show there. Back returns to this study.</p>
+      <p class="ma-calc-link-note" style="font-size:var(--fs-note, 13px);color:var(--muted);margin:0;">Carries over the county, the site point and your Subject Project (homes, sizes, income targets). HUD QCT/DDA and transit-zone notes for the site show there. Back returns to this study.</p>
     </section>
 
     <!-- LIHTC Concept Recommendation Card -->
@@ -1397,7 +1397,7 @@
       <summary style="cursor:pointer;padding:.85rem 1.25rem;font-weight:600;user-select:none;display:flex;align-items:center;gap:.5rem;color:var(--text)">
         <span aria-hidden="true" style="display:inline-block;width:.5rem;height:.5rem;background:var(--accent,#3a8);border-radius:50%"></span>
         Methodology &amp; Data Sources
-        <span style="font-weight:400;color:var(--muted);font-size:.8125rem;margin-left:.35rem">— click to expand source list</span>
+        <span style="font-weight:400;color:var(--muted);font-size:var(--fs-note, 13px);margin-left:.35rem">— click to expand source list</span>
       </summary>
       <div style="padding:.4rem 1.25rem 1rem">
       <p style="font-size:var(--tiny);margin-bottom:.8rem">
@@ -1406,7 +1406,7 @@
         <a href="docs/PMA_SCORING.md">PMA_SCORING.md</a>, and
         <a href="docs/PMA_DATA_ENHANCEMENTS.md">PMA_DATA_ENHANCEMENTS.md</a> for full methodology.
       </p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px, 100%),1fr));gap:6px 16px;font-size:.82rem">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px, 100%),1fr));gap:6px 16px;font-size:var(--fs-note, 13px)">
         <div><strong>ACS 5-Year Estimates</strong> — <a href="https://www.census.gov/programs-surveys/acs" target="_blank" rel="noopener">Census Bureau</a> (B01003, B25003, B25004, B25070, B25064)</div>
         <div><strong>HUD LIHTC Database</strong> — <a href="https://lihtc.huduser.gov/" target="_blank" rel="noopener">Tax Credit Projects</a></div>
         <div><strong>CHFA ArcGIS</strong> — <a href="https://www.chfainfo.com/" target="_blank" rel="noopener">Colorado LIHTC Portfolio</a></div>
@@ -1418,7 +1418,7 @@
         <div><strong>FEMA Flood Zones</strong> — <a href="https://www.fema.gov/flood-maps" target="_blank" rel="noopener">National Flood Hazard Layer</a></div>
         <div><strong>Opportunity Zones</strong> — <a href="https://www.cdfifund.gov/opportunity-zones" target="_blank" rel="noopener">CDFI Fund</a></div>
       </div>
-      <p style="margin-top:.8rem;font-size:.8125rem;color:var(--muted)">
+      <p style="margin-top:.8rem;font-size:var(--fs-note, 13px);color:var(--muted)">
         Figures update automatically when the source agencies publish new data.
         <a href="dashboard-data-sources-ui.html">Full data sources inventory</a> ·
         <a href="data-status.html">Data freshness status</a>
@@ -1432,13 +1432,13 @@
     <!-- ── Site Comparison ─────────────────────────────────────────────── -->
     <section class="ma-report-section" id="maSiteComparison" aria-labelledby="maSiteCompHeading">
       <h2 id="maSiteCompHeading">Site Comparison</h2>
-      <p style="font-size:.82rem;color:var(--muted);margin-bottom:.75rem;">
+      <p style="font-size:var(--fs-note, 13px);color:var(--muted);margin-bottom:.75rem;">
         Save scored sites and compare them side by side. Each site captures its full 6-dimension score, location, QCT/DDA status, and gap coverage. To compare deals by location, open a saved site in the Deal Calculator, run the deal, and keep it as Scenario A or B there.
       </p>
       <div id="siteCompSetupBar">
         <div class="sc-save-btns" id="scSaveButtons" style="display:none;">
           <button type="button" class="btn btn-sm" id="scSaveSiteBtn" title="Save the current site analysis to the comparison table">Save Current Site</button>
-          <span id="scSaveConfirm" style="font-size:.82rem;color:var(--good);display:none;">Saved</span>
+          <span id="scSaveConfirm" style="font-size:var(--fs-note, 13px);color:var(--good);display:none;">Saved</span>
         </div>
       </div>
       <div id="siteCompTable" style="margin-top:.75rem;">
@@ -1468,7 +1468,7 @@
     </section>
     <div style="max-width:1200px;margin:2rem auto;padding:0 var(--sp4);">
       <h2 style="margin:0 0 .5rem;">Development Realism Checklists</h2>
-      <p style="font-size:.82rem;color:var(--faint);margin:0 0 1rem;">These factors are not captured by the PMA scoring model but affect whether a site is truly feasible. Screen early.</p>
+      <p style="font-size:var(--fs-note, 13px);color:var(--faint);margin:0 0 1rem;">These factors are not captured by the PMA scoring model but affect whether a site is truly feasible. Screen early.</p>
       <div id="pmaFatalFlaws"></div>
       <div id="pmaCommunity"></div>
     </div>
@@ -1949,10 +1949,10 @@
         var maxPct = industries[0] && industries[0].pct ? industries[0].pct : 1;
         industryHtml =
           '<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border)">' +
-            '<div style="font-size:.8125rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:4px">Industry mix (top employers)</div>' +
+            '<div style="font-size:var(--fs-note, 13px);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:4px">Industry mix (top employers)</div>' +
             industries.map(function (ind) {
               var pctW = Math.max(2, Math.round((ind.pct / maxPct) * 100));
-              return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;font-size:.8125rem">' +
+              return '<div style="display:flex;align-items:center;gap:8px;margin:3px 0;font-size:var(--fs-note, 13px)">' +
                        '<div style="flex:0 0 38%;color:var(--text)">' + (ind.label || ind.naics) + '</div>' +
                        '<div style="flex:1;height:10px;background:rgba(0,0,0,.06);border-radius:4px;overflow:hidden">' +
                          '<div style="height:100%;width:' + pctW + '%;background:#0b6e6d"></div>' +
@@ -1971,22 +1971,22 @@
         wageHtml =
           '<div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border)">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;flex-wrap:wrap;gap:6px">' +
-              '<div style="font-size:.8125rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700">' +
+              '<div style="font-size:var(--fs-note, 13px);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700">' +
                 'Worker wage tiers (LODES CE01–CE03)</div>' +
               (lihtcWageShare != null
-                ? '<div style="font-size:.8125rem;color:var(--muted)">LIHTC wage-aligned: <strong style="color:var(--text)">' +
+                ? '<div style="font-size:var(--fs-note, 13px);color:var(--muted)">LIHTC wage-aligned: <strong style="color:var(--text)">' +
                     lihtcWageShare + '%</strong> (CE01+CE02)</div>'
                 : '') +
             '</div>' +
             '<div style="display:flex;min-height:1.5rem;border-radius:4px;overflow:hidden;border:1px solid var(--border)">' +
-              '<div style="width:' + w1 + '%;background:#c1442f;display:flex;align-items:center;justify-content:center;font-size:.8125rem;color:#fff;font-weight:600">' +
+              '<div style="width:' + w1 + '%;background:#c1442f;display:flex;align-items:center;justify-content:center;font-size:var(--fs-note, 13px);color:#fff;font-weight:600">' +
                 (w1 >= 8 ? w1 + '%' : '') + '</div>' +
-              '<div style="width:' + w2 + '%;background:#e9a800;display:flex;align-items:center;justify-content:center;font-size:.8125rem;color:#0d1f35;font-weight:600">' +
+              '<div style="width:' + w2 + '%;background:#e9a800;display:flex;align-items:center;justify-content:center;font-size:var(--fs-note, 13px);color:#0d1f35;font-weight:600">' +
                 (w2 >= 8 ? w2 + '%' : '') + '</div>' +
-              '<div style="width:' + w3 + '%;background:#0b6e6d;display:flex;align-items:center;justify-content:center;font-size:.8125rem;color:#fff;font-weight:600">' +
+              '<div style="width:' + w3 + '%;background:#0b6e6d;display:flex;align-items:center;justify-content:center;font-size:var(--fs-note, 13px);color:#fff;font-weight:600">' +
                 (w3 >= 8 ? w3 + '%' : '') + '</div>' +
             '</div>' +
-            '<div style="display:flex;justify-content:space-between;margin-top:3px;font-size:.8125rem;color:var(--muted);flex-wrap:wrap;gap:4px">' +
+            '<div style="display:flex;justify-content:space-between;margin-top:3px;font-size:var(--fs-note, 13px);color:var(--muted);flex-wrap:wrap;gap:4px">' +
               '<span><span style="display:inline-block;width:8px;height:8px;background:#c1442f;margin-right:4px;vertical-align:middle"></span>' +
                 '≤$1,250/mo · ' + fmt(ce1) + '</span>' +
               '<span><span style="display:inline-block;width:8px;height:8px;background:#e9a800;margin-right:4px;vertical-align:middle"></span>' +
@@ -1999,28 +1999,28 @@
       host.innerHTML =
         '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px">' +
           '<div>' +
-            '<div style="font-size:.8125rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:2px">Jurisdiction labor market</div>' +
-            '<div style="font-size:.86rem;font-weight:600">' + (lehd.flows_source === 'block-od' ? 'Block-OD flows' : 'LEHD flows') + ' for the selected jurisdiction</div>' +
+            '<div style="font-size:var(--fs-note, 13px);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:2px">Jurisdiction labor market</div>' +
+            '<div style="font-size:var(--fs-small, 14px);font-weight:600">' + (lehd.flows_source === 'block-od' ? 'Block-OD flows' : 'LEHD flows') + ' for the selected jurisdiction</div>' +
           '</div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
             '<div style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--card)">' +
-              '<div style="font-size:.8125rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em">Live & work here</div>' +
-              '<div style="font-size:.95rem;font-weight:700">' + fmt(within) + '</div></div>' +
+              '<div style="font-size:var(--fs-note, 13px);color:var(--muted);text-transform:uppercase;letter-spacing:.04em">Live & work here</div>' +
+              '<div style="font-size:var(--fs-body, 16px);font-weight:700">' + fmt(within) + '</div></div>' +
             '<div style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--card)">' +
-              '<div style="font-size:.8125rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em">Commute in</div>' +
-              '<div style="font-size:.95rem;font-weight:700">' + fmt(inflow) + '</div></div>' +
+              '<div style="font-size:var(--fs-note, 13px);color:var(--muted);text-transform:uppercase;letter-spacing:.04em">Commute in</div>' +
+              '<div style="font-size:var(--fs-body, 16px);font-weight:700">' + fmt(inflow) + '</div></div>' +
             '<div style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--card)">' +
-              '<div style="font-size:.8125rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em">Commute out</div>' +
-              '<div style="font-size:.95rem;font-weight:700">' + fmt(outflow) + '</div></div>' +
+              '<div style="font-size:var(--fs-note, 13px);color:var(--muted);text-transform:uppercase;letter-spacing:.04em">Commute out</div>' +
+              '<div style="font-size:var(--fs-body, 16px);font-weight:700">' + fmt(outflow) + '</div></div>' +
             '<div style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--card)">' +
-              '<div style="font-size:.8125rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em">Local jobs</div>' +
-              '<div style="font-size:.95rem;font-weight:700">' + fmt(jobsAt) + '</div></div>' +
+              '<div style="font-size:var(--fs-note, 13px);color:var(--muted);text-transform:uppercase;letter-spacing:.04em">Local jobs</div>' +
+              '<div style="font-size:var(--fs-body, 16px);font-weight:700">' + fmt(jobsAt) + '</div></div>' +
           '</div>' +
         '</div>' +
-        (character ? '<div style="margin-top:6px;font-size:.83rem;line-height:1.4">' + character + '</div>' : '') +
+        (character ? '<div style="margin-top:6px;font-size:var(--fs-note, 13px);line-height:1.4">' + character + '</div>' : '') +
         industryHtml +
         wageHtml +
-        '<div style="margin-top:6px;font-size:.8125rem;color:var(--muted);line-height:1.4">' + sourceNote + ' Supplements the PMA buffer score with jurisdiction-level commute character, industry mix, and wage distribution.</div>';
+        '<div style="margin-top:6px;font-size:var(--fs-note, 13px);color:var(--muted);line-height:1.4">' + sourceNote + ' Supplements the PMA buffer score with jurisdiction-level commute character, industry mix, and wage distribution.</div>';
       host.hidden = false;
     }
     if (window.PlaceLehd && window.PlaceLehd.init) {

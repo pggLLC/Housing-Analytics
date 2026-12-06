@@ -34,7 +34,7 @@
 .status { padding: 0.75rem 1rem 1rem; }
 
 .controls { display:flex; gap: .75rem; align-items:center; flex-wrap: wrap; }
-.control { display:flex; flex-direction:column; gap:.35rem; font-size:.9rem; }
+.control { display:flex; flex-direction:column; gap:.35rem; font-size:var(--fs-small, 14px); }
 .control input, .control select { padding: .5rem .6rem; border-radius: 10px; border: 1px solid var(--border, rgba(255,255,255,0.12)); background: var(--input, rgba(0,0,0,0.15)); color: var(--text, #fff); }
 
 .btn { padding: .55rem .75rem; border-radius: 10px; border: 1px solid var(--border, rgba(255,255,255,0.12)); background: var(--button, rgba(0,0,0,0.18)); color: var(--text,#fff); cursor:pointer; }
@@ -49,7 +49,7 @@
 
 .chart-wrap { padding: .75rem 1rem 0; }
 .breakdown { padding: .5rem 1rem 0; }
-.kv { display:grid; grid-template-columns: 1fr auto; gap:.35rem .75rem; font-size:.95rem; }
+.kv { display:grid; grid-template-columns: 1fr auto; gap:.35rem .75rem; font-size:var(--fs-body, 16px); }
 .kv .k { color: var(--muted, rgba(255,255,255,0.75)); }
 .kv .v { font-variant-numeric: tabular-nums; }
 
@@ -62,4 +62,4 @@
 .sources-card { margin-top: 1.25rem; }
 .sources { padding: 0 1.25rem 1rem; margin: 0; }
 .muted { color: var(--muted, rgba(255,255,255,0.75)); }
-.small { font-size: .85rem; }
+.small { font-size: var(--fs-small, 14px); }

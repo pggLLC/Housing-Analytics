@@ -60,7 +60,7 @@
       padding: 14px; border: 1px solid var(--border); border-radius: 10px;
       background: color-mix(in oklab, var(--card) 92%, var(--bg2) 8%);
     }
-    .cmp-controls label { font-weight: 600; font-size: .85rem; }
+    .cmp-controls label { font-weight: 600; font-size: var(--fs-small, 14px); }
     .cmp-controls select { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px;
       background: var(--card); color: var(--text); font: inherit; min-width: 220px; }
     .cmp-controls button { padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px;
@@ -71,20 +71,20 @@
     /* Compare table */
     .cmp-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
     .cmp-table {
-      width: 100%; border-collapse: collapse; font-size: .86rem; min-width: 700px;
+      width: 100%; border-collapse: collapse; font-size: var(--fs-small, 14px); min-width: 700px;
     }
     .cmp-table th, .cmp-table td {
       padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border);
     }
     .cmp-table thead th {
       background: color-mix(in oklab, var(--card) 88%, var(--bg2) 12%);
-      font-weight: 700; font-size: .82rem;
+      font-weight: 700; font-size: var(--fs-note, 13px);
       vertical-align: top; position: sticky; top: 0; z-index: 1;
     }
     .cmp-table thead th .cmp-name { display: block; font-size: 1.02rem; color: var(--accent); margin-bottom: 2px; }
-    .cmp-table thead th .cmp-county { display: block; font-size: .8125rem; color: var(--muted); }
+    .cmp-table thead th .cmp-county { display: block; font-size: var(--fs-note, 13px); color: var(--muted); }
     .cmp-table thead th .cmp-rmBtn {
-      float: right; cursor: pointer; color: var(--muted); font-size: 1.1rem;
+      float: right; cursor: pointer; color: var(--muted); font-size: var(--fs-h3, 18px);
       background: none; border: none; padding: 0 4px;
     }
     .cmp-table thead th .cmp-rmBtn:hover { color: var(--warn); }
@@ -113,17 +113,17 @@
       border-left: 4px solid var(--accent);
     }
     .cmp-verdict-label {
-      font-size: .8125rem; text-transform: uppercase; letter-spacing: .04em;
+      font-size: var(--fs-note, 13px); text-transform: uppercase; letter-spacing: .04em;
       color: var(--accent); font-weight: 800; margin-bottom: 4px;
     }
     .cmp-verdict-name {
-      font-size: 1.15rem; font-weight: 800; color: var(--text);
+      font-size: var(--fs-h3, 18px); font-weight: 800; color: var(--text);
     }
     .cmp-verdict-meta {
-      font-weight: 500; color: var(--muted); font-size: .82rem; margin-left: 6px;
+      font-weight: 500; color: var(--muted); font-size: var(--fs-note, 13px); margin-left: 6px;
     }
     .cmp-verdict-detail {
-      font-size: .82rem; color: var(--muted); margin-top: 6px; line-height: 1.45;
+      font-size: var(--fs-note, 13px); color: var(--muted); margin-top: 6px; line-height: 1.45;
     }
     .cmp-verdict-detail strong { color: var(--text); }
     /* Worst-cell muting — light mode reads as a dimmed value. In dark mode,
@@ -158,7 +158,7 @@
     .cmp-dim-label--clickable:hover .cmp-info-icon { color: var(--accent); }
     .cmp-info-row td.cmp-info-cell {
       padding: 12px 16px;
-      font-size: .82rem;
+      font-size: var(--fs-note, 13px);
       line-height: 1.55;
       background: color-mix(in oklab, var(--accent) 6%, var(--card) 94%);
       border-left: 3px solid var(--accent);
@@ -166,11 +166,11 @@
     }
 
     .cmp-row-header { background: color-mix(in oklab, var(--accent) 6%, var(--card) 94%); }
-    .cmp-row-header td { font-weight: 800; text-transform: uppercase; font-size: .8125rem;
+    .cmp-row-header td { font-weight: 800; text-transform: uppercase; font-size: var(--fs-note, 13px);
       letter-spacing: .04em; color: var(--accent); padding-top: 14px; }
 
     .cmp-pill {
-      display: inline-block; padding: 1px 8px; font-size: .8125rem; font-weight: 700;
+      display: inline-block; padding: 1px 8px; font-size: var(--fs-note, 13px); font-weight: 700;
       border-radius: 9999px; border: 1px solid var(--border); background: var(--bg2);
     }
     .cmp-pill--high { background: color-mix(in oklab, var(--good) 25%, var(--card) 75%);
@@ -183,7 +183,7 @@
     .cmp-action-row { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
     .cmp-action-row a {
       padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px;
-      background: var(--card); color: var(--text); text-decoration: none; font-size: .82rem; font-weight: 600;
+      background: var(--card); color: var(--text); text-decoration: none; font-size: var(--fs-note, 13px); font-weight: 600;
     }
     .cmp-action-row a:hover { background: var(--accent); color: var(--on-accent, #fff); border-color: var(--accent); }
   </style>
@@ -202,7 +202,7 @@
           4% bond, Preservation, Workforce/Resort, Prop 123/Local, or Balanced)
           to re-rank the comparison for that round's priorities.
         </p>
-        <details style="margin: 0.65rem 0 0.5rem; font-size: 0.92rem;">
+        <details style="margin: 0.65rem 0 0.5rem; font-size: var(--fs-small, 14px);">
           <summary style="cursor: pointer; font-weight: 700; color: var(--accent);">How to read this comparison</summary>
           <ul style="margin: 0.5rem 0 0; padding-left: 1.2rem; line-height: 1.6; color: var(--text);">
             <li><strong>What's compared:</strong> Six dimensions per jurisdiction — population, recent CHFA award count, AMI gap, basis-boost coverage (QCT + DDA), civic capacity, and market-capture advantage (LIHTC vs FMR).</li>
@@ -254,7 +254,7 @@
         </table>
       </div>
 
-      <div id="cmpStatus" style="margin-top:14px; color:var(--muted); font-size:.85rem;"></div>
+      <div id="cmpStatus" style="margin-top:14px; color:var(--muted); font-size:var(--fs-small, 14px);"></div>
     </div>
   </main>
 

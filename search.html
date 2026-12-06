@@ -32,9 +32,9 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .search-box svg { flex: 0 0 auto; opacity: .7; }
     #siteSearchInput {
       flex: 1 1 auto; border: 0; outline: 0; background: transparent;
-      font-size: 1.1rem; padding: .55rem .25rem; color: inherit; min-width: 0;
+      font-size: var(--fs-h3, 18px); padding: .55rem .25rem; color: inherit; min-width: 0;
     }
-    #siteSearchStatus { color: var(--muted, #667); font-size: .85rem; margin: 0 0 var(--sp3, 1rem); }
+    #siteSearchStatus { color: var(--muted, #667); font-size: var(--fs-small, 14px); margin: 0 0 var(--sp3, 1rem); }
     #siteSearchResults { display: flex; flex-direction: column; gap: .5rem; }
     .search-result {
       display: block; text-decoration: none; color: inherit;
@@ -46,8 +46,8 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       transform: translateY(-1px); outline: none;
     }
     .search-result-title { display: block; font-weight: 650; color: var(--accent); margin-bottom: .15rem; }
-    .search-result-kind { font-size: .75rem; font-weight: 600; color: var(--muted, #556); margin-left: .35rem; }
-    .search-result-desc { display: block; font-size: .9rem; color: var(--muted, #556); line-height: 1.4; }
+    .search-result-kind { font-size: var(--fs-note, 13px); font-weight: 600; color: var(--muted, #556); margin-left: .35rem; }
+    .search-result-desc { display: block; font-size: var(--fs-small, 14px); color: var(--muted, #556); line-height: 1.4; }
     .search-empty { color: var(--muted, #556); padding: 1rem 0; line-height: 1.6; }
   </style>
 <!-- member-chrome:head (scripts/build-member-chrome.mjs; do not edit by hand) -->

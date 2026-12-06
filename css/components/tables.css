@@ -99,7 +99,7 @@
 .table td.col-num {
   text-align: right;
   font-family: var(--font-mono, monospace);
-  font-size: 0.85rem;
+  font-size: var(--fs-small, 14px);
 }
 
 /* ----------------------------------------------------------------
@@ -149,7 +149,7 @@
   display: inline-block;
   padding: 0.2em 0.6em;
   border-radius: var(--radius-sm, 6px);
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 600;
 }
 .table .badge-good    { background: var(--good-dim,  rgba(5,150,105,.10)); color: var(--good,  #059669); }

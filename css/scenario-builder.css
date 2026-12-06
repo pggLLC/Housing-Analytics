@@ -25,7 +25,7 @@
 
 .sb-hero-sub {
   color: var(--muted);
-  font-size: 1rem;
+  font-size: var(--fs-body, 16px);
   line-height: 1.6;
 }
 
@@ -61,7 +61,7 @@
 }
 
 .sb-section-title {
-  font-size: 0.85rem;
+  font-size: var(--fs-small, 14px);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -109,7 +109,7 @@
 
 .sb-scenario-btn small {
   display: block;
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 400;
   color: var(--muted);
   margin-top: 2px;
@@ -130,7 +130,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 0.87rem;
+  font-size: var(--fs-small, 14px);
   font-weight: 600;
   color: var(--text);
   margin-bottom: 4px;
@@ -152,7 +152,7 @@
 }
 
 .sb-slider-help {
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   color: var(--muted);
   margin-top: 3px;
 }
@@ -165,7 +165,7 @@
   display: flex;
   flex-wrap: wrap;
   column-gap: var(--sp3);
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
 }
 .sb-mig-from legend {
   padding: 0;
@@ -186,7 +186,7 @@
    its group's label. */
 .sb-headship legend {
   color: var(--text);
-  font-size: 0.87rem;
+  font-size: var(--fs-small, 14px);
 }
 
 /* ---------------------------------------------------------------------------
@@ -229,7 +229,7 @@
 .sb-no-scenarios {
   padding: var(--sp3);
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-small, 14px);
   text-align: center;
 }
 
@@ -244,12 +244,12 @@
 
 .sb-saved-name {
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: var(--fs-small, 14px);
   color: var(--text);
 }
 
 .sb-saved-meta {
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   color: var(--muted);
   margin-top: 2px;
 }
@@ -272,7 +272,7 @@
 }
 
 .sb-chart-title {
-  font-size: 1.1rem;
+  font-size: var(--fs-h3, 18px);
   font-weight: 700;
   color: var(--text-strong);
   margin-bottom: var(--sp3);
@@ -303,7 +303,7 @@
 .sb-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.88rem;
+  font-size: var(--fs-small, 14px);
 }
 
 .sb-table th {
@@ -311,7 +311,7 @@
   padding: 10px 12px;
   background: var(--bg2);
   font-weight: 700;
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   text-transform: uppercase;
   letter-spacing: 0.3px;
   color: var(--muted);
@@ -343,7 +343,7 @@
   background: var(--bg2);
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   color: var(--muted);
   line-height: 1.6;
 }
@@ -365,7 +365,7 @@
   background: var(--accent-dim);
   border-left: 3px solid var(--accent);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-size: 0.82rem;
+  font-size: var(--fs-note, 13px);
   color: var(--text);
   margin-bottom: var(--sp3);
   font-family: var(--font-mono, 'DM Mono', monospace);
@@ -387,7 +387,7 @@
 
 .btn-sm {
   padding: 4px 10px;
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   min-height: 32px;
 }
 
@@ -404,7 +404,7 @@
 }
 
 .sb-keys__heading {
-  font-size: 1.05rem;
+  font-size: var(--fs-body, 16px);
   margin: 0 0 var(--sp2);
 }
 
@@ -433,7 +433,7 @@
 .sb-key__val {
   display: block;
   font-family: var(--font-mono);
-  font-size: 1.5rem;
+  font-size: var(--fs-figure, 26px);
   font-weight: 500;
   color: var(--text);
   margin-bottom: 2px;

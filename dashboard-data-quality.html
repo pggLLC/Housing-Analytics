@@ -31,7 +31,7 @@
       margin: 1.5rem 0;
     }
     .dq-section h2 {
-      font-size: 1.1rem;
+      font-size: var(--fs-h3, 18px);
       font-weight: 600;
       margin-bottom: 0.75rem;
       color: var(--text, #1a1a2e);
@@ -48,7 +48,7 @@
       padding: 1rem 1.25rem;
     }
     .dq-card-title {
-      font-size: 0.85rem;
+      font-size: var(--fs-small, 14px);
       font-weight: 600;
       color: var(--muted, #476080);
       text-transform: uppercase;
@@ -59,7 +59,7 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 1rem;
+      font-size: var(--fs-body, 16px);
       font-weight: 600;
     }
     .dq-dot {
@@ -73,7 +73,7 @@
     .dq-dot--missing { background: #c62828; }
     .dq-dot--pending { background: #546e7a; }
     .dq-detail {
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       color: var(--muted, #476080);
       margin-top: 0.3rem;
     }
@@ -81,7 +81,7 @@
       display: inline-block;
       padding: 0.15rem 0.5rem;
       border-radius: 4px;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 600;
     }
     /* F132 — darken borderline-AA text on light tint backgrounds; add
@@ -99,7 +99,7 @@
       border-left: 4px solid var(--accent, #096e65);
       border-radius: 4px;
       padding: 0.75rem 1rem;
-      font-size: 0.85rem;
+      font-size: var(--fs-small, 14px);
       color: var(--muted, #476080);
       margin-bottom: 1.5rem;
     }
@@ -115,7 +115,7 @@
       gap: .35rem;
     }
     .dq-key-row label {
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 600;
       color: var(--muted, #476080);
       text-transform: uppercase;
@@ -132,7 +132,7 @@
       border-radius: 6px;
       background: var(--card, #fff);
       color: var(--text, #1a1a2e);
-      font-size: .85rem;
+      font-size: var(--fs-small, 14px);
       font-family: monospace;
       min-width: 0;
     }
@@ -143,21 +143,21 @@
       color: var(--on-accent, #fff);
       border: none;
       border-radius: 6px;
-      font-size: .82rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
     }
     .dq-key-save:hover { opacity: .88; }
-    .dq-key-note { font-size: .8125rem; color: var(--muted, #476080); }
-    .dq-key-status { font-size: .8125rem; font-weight: 600; margin-top: .15rem; }
+    .dq-key-note { font-size: var(--fs-note, 13px); color: var(--muted, #476080); }
+    .dq-key-status { font-size: var(--fs-note, 13px); font-weight: 600; margin-top: .15rem; }
     /* F132 — light-mode greens/greys swapped for theme-aware tokens. */
     .dq-key-status--ok  { color: var(--good); }
     .dq-key-status--off { color: var(--muted); }
     .dq-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: var(--fs-small, 14px);
     }
     .dq-table th,
     .dq-table td {
@@ -208,7 +208,7 @@
         — see the "QA/QC layers" section of the <a href="docs/CONTRIBUTING.md">contributor notes</a>
       </span>
     </h2>
-    <p style="font-size:.85rem;color:var(--muted,#476080);margin-bottom:.75rem">
+    <p style="font-size:var(--fs-small, 14px);color:var(--muted,#476080);margin-bottom:.75rem">
       What data is missing or estimated? Each automated check below (schema, sentinel,
       bounds, freshness, plausibility) runs daily and reports pass/fail — a failing
       layer means a dataset needs a maintainer's attention, not that the whole site is broken.
@@ -216,7 +216,7 @@
     <div class="dq-grid" id="qaLayerGrid" style="grid-template-columns:repeat(auto-fit,minmax(min(180px, 100%),1fr));gap:.6rem;">
       <!-- Five layer cards injected by JS -->
     </div>
-    <p id="qaStatusMeta" style="font-size:.8125rem;color:var(--muted,#476080);margin-top:.5rem">
+    <p id="qaStatusMeta" style="font-size:var(--fs-note, 13px);color:var(--muted,#476080);margin-top:.5rem">
       Status: loading&hellip;
     </p>
   </div>
@@ -232,14 +232,14 @@
         — HUD CHAS place figures
       </span>
     </h2>
-    <p style="font-size:.85rem;color:var(--muted,#476080);margin-bottom:.75rem">
+    <p style="font-size:var(--fs-small, 14px);color:var(--muted,#476080);margin-bottom:.75rem">
       Town cost-burden figures come from <strong>HUD’s own CHAS place file</strong> wherever HUD
       publishes the place. Where HUD publishes no place row, the place is <strong>split from census
       tracts</strong> by population. This panel shows the buckets
       explicitly so the methodological provenance is auditable.
     </p>
     <div id="placeChasCoverage">Loading coverage data&hellip;</div>
-    <p id="placeChasCoverageStatus" style="font-size:.8125rem;color:var(--muted,#476080);margin-top:.5rem"></p>
+    <p id="placeChasCoverageStatus" style="font-size:var(--fs-note, 13px);color:var(--muted,#476080);margin-top:.5rem"></p>
   </div>
 
   <!-- API Configuration Status -->
@@ -257,7 +257,7 @@
     <h2>API Key Setup
       <span style="font-size:.7em;font-weight:normal;color:var(--muted,#476080);margin-left:.5rem">— maintainer setup, not needed to use the site</span>
     </h2>
-    <p style="font-size:.85rem;color:var(--muted,#476080);margin-bottom:.75rem">
+    <p style="font-size:var(--fs-small, 14px);color:var(--muted,#476080);margin-bottom:.75rem">
       Keys entered here are saved to your browser's localStorage and loaded automatically on each visit.
       They are <strong>never sent to any server</strong>. The site's scheduled data builds keep their own keys privately.
     </p>
@@ -269,7 +269,7 @@
   <!-- Data Source Health -->
   <div class="dq-section">
     <h2>Data Source Health</h2>
-    <p style="font-size:.85rem;color:var(--muted,#476080);margin-bottom:.75rem">
+    <p style="font-size:var(--fs-small, 14px);color:var(--muted,#476080);margin-bottom:.75rem">
       Where our data comes from, and how fresh it is right now — every row below is a
       dataset that feeds into the site's tools.
     </p>
@@ -312,7 +312,7 @@
       border-radius: 6px;
       padding: 0.85rem 1rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
-      font-size: 0.86rem;
+      font-size: var(--fs-small, 14px);
       line-height: 1.55;
       max-height: 320px;
       overflow-y: auto;
@@ -740,8 +740,8 @@
             '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.2rem;">' +
               '<strong style="color:' + color + ';font-size:.95em;">' + icon + ' ' + layerLabels[key] + '</strong>' +
             '</div>' +
-            '<div style="font-size:.8125rem;color:var(--muted,#476080);margin-bottom:.2rem;">' + layerHelp[key] + '</div>' +
-            '<div style="font-size:.8125rem;font-weight:500;">' + summary + '</div>' +
+            '<div style="font-size:var(--fs-note, 13px);color:var(--muted,#476080);margin-bottom:.2rem;">' + layerHelp[key] + '</div>' +
+            '<div style="font-size:var(--fs-note, 13px);font-weight:500;">' + summary + '</div>' +
           '</div>';
       });
       grid.innerHTML = html;

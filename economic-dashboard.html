@@ -58,12 +58,12 @@
 <!-- Reference page — outside the screening→PMA→Deal workflow. Provide a back-link
      instead of the workflow strip (was misleading 5-step legacy ordering). -->
 <div class="workflow-breadcrumb" role="navigation" aria-label="Workflow context"
-     style="margin:.5rem 0 1rem;font-size:.9rem;color:var(--text);">
+     style="margin:.5rem 0 1rem;font-size:var(--fs-small, 14px);color:var(--text);">
   <a href="lihtc-opportunity-finder.html" style="text-decoration:underline;color:var(--accent);">← Back to deal workflow</a>
   <span style="margin:0 .5rem;color:var(--muted);">·</span>
   <span>Economic Dashboard <span style="color:var(--muted);font-size:.85em;">(reference page)</span></span>
 </div>
-<div id="siteStateContextBanner" hidden aria-live="polite" style="font-size:.82rem;color:var(--muted);padding:.3rem 0 .1rem;"><span data-state-label></span></div>
+<div id="siteStateContextBanner" hidden aria-live="polite" style="font-size:var(--fs-note, 13px);color:var(--muted);padding:.3rem 0 .1rem;"><span data-state-label></span></div>
 <div id="pipeline-status-banner" class="pipeline-status-banner" hidden role="status" aria-live="polite"></div>
 
 <section class="page-hero econ-hero" style="padding-left:0;padding-right:0;padding-bottom:0;">
@@ -72,7 +72,7 @@
 <h1>Economic Dashboard</h1>
 <small id="economicDataTimestamp" class="data-timestamp"></small>
 <span class="data-reliability-badge" aria-live="polite" aria-label="Data status loading" style="margin-left:.5rem;">Checking data…</span>
-<a href="data-status.html" style="font-size:.8125rem;color:var(--link);margin-left:.5rem;">View diagnostics</a>
+<a href="data-status.html" style="font-size:var(--fs-note, 13px);color:var(--link);margin-left:.5rem;">View diagnostics</a>
 
 <div class="page-disclosure">
   <p><strong>What this page does.</strong>
@@ -101,7 +101,7 @@
 <p class="page-sub">
         Interest rates set permanent debt terms and move tax credit equity, construction cost indexes drive per-unit budgets, labor market tightness shows up in contractor bids, and housing supply and vacancy make the market case for new units. The charts come from FRED, the St. Louis Federal Reserve’s public economic database, and update on each series’ schedule.
       </p>
-<p style="font-size:.82rem;color:var(--muted);margin-bottom:var(--sp3);" role="note"><strong>Screening tool only.</strong> Macro indicators shown here are for early-stage deal context and market orientation. They are not investment advice, underwriting inputs, or a substitute for current lender quotes, appraisals, or professional financial analysis.</p>
+<p style="font-size:var(--fs-note, 13px);color:var(--muted);margin-bottom:var(--sp3);" role="note"><strong>Screening tool only.</strong> Macro indicators shown here are for early-stage deal context and market orientation. They are not investment advice, underwriting inputs, or a substitute for current lender quotes, appraisals, or professional financial analysis.</p>
 <div id="econDataQuality"></div>
 <div id="econApiHealth" data-api-health="auto"></div>
 <script>
@@ -302,7 +302,7 @@ document.addEventListener('DOMContentLoaded', function () {
           directly LIHTC-adjacent — competitive lending environment for
           LIHTC capital stacks.
         </p>
-        <div id="hmdaTrendsLoading" style="color:var(--muted);font-size:.88rem;padding:.5rem 0;">
+        <div id="hmdaTrendsLoading" style="color:var(--muted);font-size:var(--fs-small, 14px);padding:.5rem 0;">
           Loading HMDA trends&hellip;
         </div>
         <div id="hmdaTrendsContent" style="display:none;">
@@ -411,14 +411,14 @@ document.addEventListener('DOMContentLoaded', function () {
 <h3 class="hp-section-heading">Employment &amp; Labor Market</h3>
 <div class="hp-binary-grid" data-pm-section="labor" style="margin-bottom:1.25rem;"></div>
 
-<div style="font-size:.82rem;color:var(--muted);margin-top:var(--sp3);line-height:1.6;">
+<div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:var(--sp3);line-height:1.6;">
   <strong>Data:</strong> <a href="https://polymarket.com" target="_blank" rel="noopener">Polymarket</a> public market data. Prices are real-money prediction market contracts — not polls or models.
   Saved once a day; click Refresh Polymarket to reload the panel. A market with missing or stale prices shows as unavailable.<br>
   <strong>Colorado context:</strong> Rates affect construction financing and mortgage affordability; inflation affects building costs, and employment affects housing demand.
 </div>
 <div style="margin-top:var(--sp2);">
   <button class="btn primary" id="pm-refresh" type="button">Refresh Polymarket</button>
-  <span style="font-size:.8125rem;color:var(--muted);margin-left:.75rem;" id="pm-updated">—</span>
+  <span style="font-size:var(--fs-note, 13px);color:var(--muted);margin-left:.75rem;" id="pm-updated">—</span>
 </div>
 </div>
 </details>
@@ -433,7 +433,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   .pm-empty {
     color: var(--muted);
-    font-size: .85rem;
+    font-size: var(--fs-small, 14px);
     margin: 0;
   }
 </style>
@@ -467,7 +467,7 @@ document.addEventListener('DOMContentLoaded', function () {
      existing scripts/kalshi/fetch_kalshi_prediction_markets.js fetcher). -->
 <section id="kalshi-macro-section" aria-label="Market-priced macro expectations" class="card" style="margin-top: 2rem; padding: var(--sp4);">
   <h2 style="margin-top:0;">Market-priced macro expectations <small style="font-size:.65em;font-weight:400;color:var(--muted);">— Kalshi prediction markets</small></h2>
-  <p style="font-size:.9rem;color:var(--muted);margin-bottom:var(--sp3);">
+  <p style="font-size:var(--fs-small, 14px);color:var(--muted);margin-bottom:var(--sp3);">
     What Kalshi traders are paying on upcoming housing figures: Colorado home
     prices and building permits, the year&rsquo;s highest 30-year mortgage rate, and
     the monthly US housing starts, building permits, median existing-home price
@@ -476,8 +476,8 @@ document.addEventListener('DOMContentLoaded', function () {
     line. Prices are saved weekly.
   </p>
   <div id="kalshiMarketsGrid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr));gap:var(--sp3);"></div>
-  <p id="kalshiQuiet" hidden style="font-size:.85rem;color:var(--muted);margin-top:var(--sp3);"></p>
-  <p id="kalshiUpdatedAt" style="font-size:.8125rem;color:var(--muted);margin-top:var(--sp3);">Loading…</p>
+  <p id="kalshiQuiet" hidden style="font-size:var(--fs-small, 14px);color:var(--muted);margin-top:var(--sp3);"></p>
+  <p id="kalshiUpdatedAt" style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:var(--sp3);">Loading…</p>
 </section>
 
 <!-- The Yardi Matrix panel was removed on 2026-11-01: its figures were
@@ -1363,14 +1363,14 @@ function getKey(){ return CONFIG_KEY || ""; }
         var detail = document.getElementById('pm-' + e.key + '-detail');
         if (detail) {
           detail.innerHTML = resolved
-            ? '<div class="pm-settled">Settled</div><div style="font-size:.8125rem;color:var(--muted);margin-top:.35rem;">Vol: ' + fmtVol(vol) + '</div>'
+            ? '<div class="pm-settled">Settled</div><div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.35rem;">Vol: ' + fmtVol(vol) + '</div>'
             : '<div class="hp-odds-row">' +
                 '<div class="hp-odds-yes"><span class="hp-odds-pct">' + pct(rYes) + '</span><span class="hp-odds-lbl">Yes</span></div>' +
                 '<div class="hp-odds-sep">|</div>' +
                 '<div class="hp-odds-no"><span class="hp-odds-pct">' + pct(1 - rYes) + '</span><span class="hp-odds-lbl">No</span></div>' +
               '</div>' +
               '<div class="hp-binary-bar"><div class="hp-binary-bar-fill" style="width:' + (rYes * 100) + '%;background:var(--bad,#c62828);"></div></div>' +
-              '<div style="font-size:.8125rem;color:var(--muted);margin-top:.35rem;">Vol: ' + fmtVol(vol) + '</div>';
+              '<div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.35rem;">Vol: ' + fmtVol(vol) + '</div>';
         }
       }
     },
@@ -1515,7 +1515,7 @@ function getKey(){ return CONFIG_KEY || ""; }
         if (settledCount) notes.push((settledCount === 1 ? '1 line has' : settledCount + ' lines have') + ' already settled.');
         if (el && !shown.length) el.innerHTML = '';
         if (el && notes.length) {
-          el.insertAdjacentHTML('beforeend', '<div style="font-size:.8125rem;color:var(--muted);margin-top:.35rem;">' + esc(notes.join(' ')) + '</div>');
+          el.insertAdjacentHTML('beforeend', '<div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.35rem;">' + esc(notes.join(' ')) + '</div>');
         }
       }
     },
@@ -1525,7 +1525,7 @@ function getKey(){ return CONFIG_KEY || ""; }
           '<div class="hp-odds-yes"><span class="hp-odds-pct" style="color:var(--bad,#c62828);" id="pm-' + e.key + '">—</span><span class="hp-odds-lbl">Up</span></div>' +
           '</div>' +
           '<div class="hp-binary-bar"><div class="hp-binary-bar-fill" id="pm-' + e.key + '-bar" style="width:0%;background:var(--bad,#c62828);"></div></div>' +
-          '<div style="font-size:.8125rem;color:var(--muted);margin-top:.35rem;">Vol: <span id="pm-' + e.key + '-vol">—</span></div>';
+          '<div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.35rem;">Vol: <span id="pm-' + e.key + '-vol">—</span></div>';
       },
       render: function(e, event) {
         var brackets = parseMarkets(event);
@@ -1703,7 +1703,7 @@ function getKey(){ return CONFIG_KEY || ""; }
     if (!grid || !meta) return;
     var items = (payload && Array.isArray(payload.items)) ? payload.items : [];
     if (!items.length) {
-      grid.innerHTML = '<div style="grid-column:1/-1;color:var(--muted);font-size:.9rem;text-align:center;padding:var(--sp3);">Kalshi odds are not available right now. They are saved weekly and will appear after the next update.</div>';
+      grid.innerHTML = '<div style="grid-column:1/-1;color:var(--muted);font-size:var(--fs-small, 14px);text-align:center;padding:var(--sp3);">Kalshi odds are not available right now. They are saved weekly and will appear after the next update.</div>';
       meta.textContent = 'Source: Kalshi prediction markets';
       return;
     }
@@ -1731,8 +1731,8 @@ function getKey(){ return CONFIG_KEY || ""; }
       var unpriced = outcomes.length - priced.length;
       var outcomeRows = priced.map(function (o) {
         var pct = Math.round(o.prob * 100);
-        return '<tr><td style="padding:.2rem .4rem;font-size:.8125rem;">' + escHtml(o.name) + '</td>' +
-          '<td style="padding:.2rem .4rem;font-size:.8125rem;text-align:right;font-variant-numeric:tabular-nums;">' + pct + '%</td>' +
+        return '<tr><td style="padding:.2rem .4rem;font-size:var(--fs-note, 13px);">' + escHtml(o.name) + '</td>' +
+          '<td style="padding:.2rem .4rem;font-size:var(--fs-note, 13px);text-align:right;font-variant-numeric:tabular-nums;">' + pct + '%</td>' +
           '<td style="padding:.15rem 0;width:60px;"><div style="height:6px;background:var(--bg2);border-radius:3px;overflow:hidden;"><div style="height:100%;width:' + pct + '%;background:var(--accent);"></div></div></td>' +
         '</tr>';
       }).join('');
@@ -1746,13 +1746,13 @@ function getKey(){ return CONFIG_KEY || ""; }
         return '';
       }
       return '<div class="card" style="padding:var(--sp3);">' +
-        '<div style="font-size:.8125rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:600;">' + escHtml(item.label || item.metric) + '</div>' +
-        (item.note ? '<div style="font-size:.8125rem;color:var(--muted);margin-top:.2rem;">' + escHtml(item.note) + '</div>' : '') +
-        '<div style="font-size:1.1rem;font-weight:700;margin:.3rem 0;">' + escHtml(top.name) + ' <span style="font-size:.85rem;color:var(--accent);">(' + fmtPct(top.prob) + ')</span></div>' +
+        '<div style="font-size:var(--fs-note, 13px);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:600;">' + escHtml(item.label || item.metric) + '</div>' +
+        (item.note ? '<div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.2rem;">' + escHtml(item.note) + '</div>' : '') +
+        '<div style="font-size:var(--fs-h3, 18px);font-weight:700;margin:.3rem 0;">' + escHtml(top.name) + ' <span style="font-size:var(--fs-small, 14px);color:var(--accent);">(' + fmtPct(top.prob) + ')</span></div>' +
         (outcomeRows ? '<table style="width:100%;border-collapse:collapse;margin:.3rem 0;">' + outcomeRows + '</table>' : '') +
-        (thinNote ? '<div style="font-size:.8125rem;color:var(--muted);margin:.2rem 0 .4rem;">' + thinNote + '</div>' : '') +
-        (market.url ? '<a href="' + escHtml(market.url) + '" target="_blank" rel="noopener" style="font-size:.8125rem;color:var(--accent);text-decoration:underline;">View market on Kalshi ↗</a>' : '') +
-        '<div style="font-size:.8125rem;color:var(--muted);margin-top:.4rem;">' + escHtml(closes + (market.title || '')) + '</div>' +
+        (thinNote ? '<div style="font-size:var(--fs-note, 13px);color:var(--muted);margin:.2rem 0 .4rem;">' + thinNote + '</div>' : '') +
+        (market.url ? '<a href="' + escHtml(market.url) + '" target="_blank" rel="noopener" style="font-size:var(--fs-note, 13px);color:var(--accent);text-decoration:underline;">View market on Kalshi ↗</a>' : '') +
+        '<div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.4rem;">' + escHtml(closes + (market.title || '')) + '</div>' +
       '</div>';
     }).join('');
     var quietEl = document.getElementById('kalshiQuiet');
@@ -1762,7 +1762,7 @@ function getKey(){ return CONFIG_KEY || ""; }
         : '';
       quietEl.hidden = !quiet.length;
     }
-    if (!grid.innerHTML) grid.innerHTML = '<div style="grid-column:1/-1;color:var(--muted);font-size:.9rem;text-align:center;padding:var(--sp3);">No Kalshi market has enough trading for a reading this week.</div>';
+    if (!grid.innerHTML) grid.innerHTML = '<div style="grid-column:1/-1;color:var(--muted);font-size:var(--fs-small, 14px);text-align:center;padding:var(--sp3);">No Kalshi market has enough trading for a reading this week.</div>';
     var noteStr = payload.note ? ' · ' + payload.note : '';
     meta.textContent = 'Updated: ' + fmtDate(payload.updated) + ' · Source: Kalshi prediction markets' + noteStr;
   }

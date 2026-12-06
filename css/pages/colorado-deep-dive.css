@@ -22,7 +22,7 @@
   border-radius: var(--radius-sm) var(--radius-sm) 0 0;
   padding: 10px 18px;
   font-family: var(--font-sans);
-  font-size: 0.86rem;
+  font-size: var(--fs-small, 14px);
   font-weight: 700;
   color: var(--muted) !important;
   cursor: pointer;
@@ -123,14 +123,14 @@
 }
 
 .chart-title {
-  font-size: 1.05rem;
+  font-size: var(--fs-body, 16px);
   font-weight: 700;
   margin-bottom: 0.2rem;
   color: var(--text) !important;
 }
 
 .chart-subtitle {
-  font-size: 0.82rem;
+  font-size: var(--fs-note, 13px);
   color: var(--muted) !important;
   margin: 0;
 }
@@ -183,17 +183,17 @@
 }
 
 .methodology-details summary {
-  font-size: 0.9rem;
+  font-size: var(--fs-small, 14px);
 }
 
 .methodology-body {
   padding: var(--sp3) var(--sp4);
-  font-size: 0.88rem;
+  font-size: var(--fs-small, 14px);
   line-height: 1.7;
 }
 
 .methodology-body p {
-  font-size: 0.88rem;
+  font-size: var(--fs-small, 14px);
   margin-bottom: var(--sp2);
 }
 
@@ -231,7 +231,7 @@
 .slider-value {
   font-weight: 700;
   color: var(--accent) !important;
-  font-size: 0.9rem;
+  font-size: var(--fs-small, 14px);
 }
 
 .simulator-results {
@@ -249,7 +249,7 @@
 
 .before-after-row .arrow {
   color: var(--accent);
-  font-size: 1.5rem;
+  font-size: var(--fs-figure, 26px);
   text-align: center;
 }
 
@@ -288,7 +288,7 @@
 
   .tab-btn {
     padding: 8px 12px;
-    font-size: .8125rem;
+    font-size: var(--fs-note, 13px);
   }
 }
 
@@ -301,7 +301,7 @@
   border: 1px solid var(--border, rgba(13, 31, 53, .12));
   border-radius: var(--radius-lg, 16px);
   margin-bottom: var(--sp4, 1.25rem);
-  font-size: 0.9rem;
+  font-size: var(--fs-small, 14px);
   line-height: 1.65;
   color: var(--text, #0d1f35);
 }
@@ -320,7 +320,7 @@
 /* F76: opacity:.75 was stacked on inherited muted text and dropped to
    below 4:1 in dark mode. Set the color explicitly. */
 .data-sources-small {
-  font-size: 13px;
+  font-size: var(--fs-note, 13px);
   color: var(--faint);
   line-height: 1.5;
 }
@@ -364,7 +364,7 @@
 }
 
 .page-hero .hero-subtitle {
-  font-size: 1rem;
+  font-size: var(--fs-body, 16px);
   color: var(--muted, #476080);
   line-height: 1.6;
   margin-bottom: 0;
@@ -377,7 +377,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   color: var(--muted, #476080);
   background: var(--bg2, #e4ecf4);
   border: 1px solid var(--border, rgba(13, 31, 53, .12));
@@ -388,7 +388,7 @@
 
 .freshness-badge::before {
   content: '🕐';
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
 }
 
 /* ----------------------------------------------------------------
@@ -446,7 +446,7 @@
 }
 
 .ui-loading-msg {
-  font-size: 0.85rem;
+  font-size: var(--fs-small, 14px);
   color: var(--muted, #476080);
 }
 
@@ -471,21 +471,21 @@
 }
 
 .tab-guide-icon {
-  font-size: 1.4rem;
+  font-size: var(--fs-h2, 22px);
   line-height: 1;
   flex-shrink: 0;
   margin-top: 0.1rem;
 }
 
 .tab-guide-title {
-  font-size: 0.88rem;
+  font-size: var(--fs-small, 14px);
   font-weight: 700;
   margin-bottom: 0.2rem;
   color: var(--text, #0d1f35);
 }
 
 .tab-guide-desc {
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   color: var(--muted, #476080);
   line-height: 1.5;
   margin: 0;
@@ -518,7 +518,7 @@
   border-bottom: 1px solid var(--border);
   color: var(--text);
   vertical-align: top;
-  font-size: .9rem;
+  font-size: var(--fs-small, 14px);
   line-height: 1.25;
 }
 .data-table th{
@@ -531,7 +531,7 @@
 
 /* Small, readable attribution text */
 .data-sources-small{
-  font-size: 13px;
+  font-size: var(--fs-note, 13px);
   color: var(--muted);
   opacity: .82;
 }

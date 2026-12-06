@@ -247,35 +247,35 @@
            style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end;
                   margin:0 0 12px;padding:8px 10px;background:var(--bg2);
                   border:1px solid var(--border);border-radius:var(--radius);">
-        <span style="font-size:.8125rem;color:var(--muted);align-self:center;margin-right:auto;">
+        <span style="font-size:var(--fs-note, 13px);color:var(--muted);align-self:center;margin-right:auto;">
           <strong>Keep this deal:</strong> changes aren't saved on this page, so a reload clears them. A deal file holds every input. Open it later here, or on the member site. Copy link shares it.
         </span>
         <button id="dc-share-copy" type="button"
-                style="padding:6px 12px;background:var(--accent);color:var(--on-accent,#fff);border:none;border-radius:var(--radius-sm);font-weight:600;font-size:.84rem;cursor:pointer;min-height:36px;">
+                style="padding:6px 12px;background:var(--accent);color:var(--on-accent,#fff);border:none;border-radius:var(--radius-sm);font-weight:600;font-size:var(--fs-note, 13px);cursor:pointer;min-height:36px;">
           📋 Copy link
         </button>
         <button id="dc-share-pdf" type="button"
-                style="padding:6px 12px;background:var(--card);color:var(--accent);border:1px solid var(--accent);border-radius:var(--radius-sm);font-weight:600;font-size:.84rem;cursor:pointer;min-height:36px;">
+                style="padding:6px 12px;background:var(--card);color:var(--accent);border:1px solid var(--accent);border-radius:var(--radius-sm);font-weight:600;font-size:var(--fs-note, 13px);cursor:pointer;min-height:36px;">
           📄 Download PDF
         </button>
         <button id="dc-share-json" type="button"
-                style="padding:6px 12px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:600;font-size:.84rem;cursor:pointer;min-height:36px;">
+                style="padding:6px 12px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:600;font-size:var(--fs-note, 13px);cursor:pointer;min-height:36px;">
           ⬇ Download deal file
         </button>
         <button id="dc-share-open" type="button" title="Opens a deal file you downloaded. It replaces the deal on screen."
-                style="padding:6px 12px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:600;font-size:.84rem;cursor:pointer;min-height:36px;">
+                style="padding:6px 12px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:600;font-size:var(--fs-note, 13px);cursor:pointer;min-height:36px;">
           Open deal file
         </button>
         <input type="file" id="dc-open-file" accept=".json,application/json" hidden aria-hidden="true" tabindex="-1">
         <button id="dc-share-csv" type="button"
-                style="padding:6px 12px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:600;font-size:.84rem;cursor:pointer;min-height:44px;">
+                style="padding:6px 12px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:600;font-size:var(--fs-note, 13px);cursor:pointer;min-height:44px;">
           Export CSV
         </button>
         <!-- F214 — Open IC Summary with the active jurisdiction's geoid
              (from WorkflowState) + a deep-link param pointing back to
              this Deal Calc scenario URL so the reader can drill back in. -->
         <button id="dc-share-ic" type="button"
-                style="padding:6px 12px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:600;font-size:.84rem;cursor:pointer;min-height:36px;">
+                style="padding:6px 12px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:600;font-size:var(--fs-note, 13px);cursor:pointer;min-height:36px;">
           📑 Open IC Summary →
         </button>
       </div>
@@ -297,7 +297,7 @@
          CHFA limits are resolved separately by js/chfa-rent-limits.js. -->
     <div data-dc-mode="rental" id="dcRentTriangulationCard" class="chart-card" style="margin:0 0 var(--sp3);">
       <h2 style="margin:0 0 .35rem;">Rent context — voucher vs. existing vs. asking</h2>
-      <p style="font-size:.82rem;color:var(--muted);margin:0 0 .4rem">
+      <p style="font-size:var(--fs-note, 13px);color:var(--muted);margin:0 0 .4rem">
         Three rent measurements for the active county. HUD FMR is a voucher benchmark, not a LIHTC rent limit.
         LIHTC gross rent limits come from HUD multifamily income limits (MTSP), as published by CHFA,
         using 1.5 persons per bedroom (one person for an efficiency). Contract rent deducts the utility allowance
@@ -409,7 +409,7 @@
       <section id="rvbCalculator" class="hos-panel" aria-labelledby="rvbHeading" data-no-source="input: editable assumptions and their result"
         style="border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;">
         <h2 id="rvbHeading" data-methodology-key="rent-vs-buy" style="margin:0 0 4px;">Rent vs Buy Breakeven (Market Context)</h2>
-        <p style="font-size:.82rem;color:var(--muted);margin:0 0 .75rem;">
+        <p style="font-size:var(--fs-note, 13px);color:var(--muted);margin:0 0 .75rem;">
           For the surrounding market, at what year does buying become cheaper than renting?
           Editable assumptions; LIHTC implication is shown below the result.
         </p>
@@ -477,14 +477,14 @@
     <div data-dc-mode="rental" style="max-width:1400px;margin:24px auto 0;padding:0 18px;">
       <section class="hos-panel" aria-labelledby="dcStressHeading" data-no-source="input: stress controls and the calculator's results">
         <h2 id="dcStressHeading" style="margin:0 0 4px;">Stress Test Scenarios</h2>
-        <p style="font-size:.82rem;color:var(--muted);margin:0 0 .75rem;">
+        <p style="font-size:var(--fs-note, 13px);color:var(--muted);margin:0 0 .75rem;">
           Adjust the five stress variables below to see how the deal performs under deteriorating conditions. Mirrors the input layer of a typical professional LIHTC pro forma: LIHTC pricing decline, construction cost overrun, per-AMI-tier rent stress, slow lease-up, and stricter lender DSCR. Each control is independent; combine them to model worst-case.
         </p>
         <details>
-          <summary style="cursor:pointer;font-weight:600;font-size:.88rem;padding:.4rem 0;color:var(--text)">
+          <summary style="cursor:pointer;font-weight:600;font-size:var(--fs-small, 14px);padding:.4rem 0;color:var(--text)">
             ▸ Open stress controls
           </summary>
-          <div id="dcStressControls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px, 100%),1fr));gap:12px 18px;margin-top:.6rem;padding:.6rem .8rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:.84rem;">
+          <div id="dcStressControls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px, 100%),1fr));gap:12px 18px;margin-top:.6rem;padding:.6rem .8rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:var(--fs-note, 13px);">
             <!-- 1. Equity price stress -->
             <div>
               <label for="dc-stress-equity-price" style="display:block;font-weight:600;margin-bottom:2px;">
@@ -492,7 +492,7 @@
                 <strong id="dc-stress-equity-price-label" style="color:var(--accent);">$0.82</strong>/credit
               </label>
               <input id="dc-stress-equity-price" type="range" min="0.70" max="1.10" step="0.01" value="0.82" style="width:100%;">
-              <div id="dc-stress-equity-impact" style="font-size:.8125rem;color:var(--muted);margin-top:2px;">—</div>
+              <div id="dc-stress-equity-impact" style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:2px;">—</div>
             </div>
             <!-- 2. TDC construction cost overrun -->
             <div>
@@ -501,7 +501,7 @@
                 <strong id="dc-stress-tdc-overrun-label" style="color:var(--accent);">+0%</strong> of TDC
               </label>
               <input id="dc-stress-tdc-overrun" type="range" min="0" max="25" step="1" value="0" style="width:100%;">
-              <div id="dc-stress-tdc-impact" style="font-size:.8125rem;color:var(--muted);margin-top:2px;">—</div>
+              <div id="dc-stress-tdc-impact" style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:2px;">—</div>
             </div>
             <!-- 3. Per-AMI-tier rent stress -->
             <div>
@@ -510,8 +510,8 @@
                 <strong id="dc-stress-rent-low-label" style="color:var(--accent);">0%</strong>
               </label>
               <input id="dc-stress-rent-low" type="range" min="0" max="20" step="1" value="0" style="width:100%;">
-              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">% haircut on rents at deep-income tiers (most subject to subsidy cliffs).</div>
-              <div id="dc-stress-rent-low-impact" style="font-size:.8125rem;color:var(--muted);margin-top:2px;">—</div>
+              <div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:2px;">% haircut on rents at deep-income tiers (most subject to subsidy cliffs).</div>
+              <div id="dc-stress-rent-low-impact" style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:2px;">—</div>
             </div>
             <!-- 4. Lease-up ramp -->
             <div>
@@ -520,7 +520,7 @@
                 <strong id="dc-stress-leaseup-label" style="color:var(--accent);">12 months</strong>
               </label>
               <input id="dc-stress-leaseup" type="range" min="6" max="36" step="3" value="12" style="width:100%;">
-              <div id="dc-stress-leaseup-impact" style="font-size:.8125rem;color:var(--muted);margin-top:2px;">—</div>
+              <div id="dc-stress-leaseup-impact" style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:2px;">—</div>
             </div>
             <!-- 5. DSCR floor -->
             <div>
@@ -529,11 +529,11 @@
                 <strong id="dc-stress-dscr-floor-label" style="color:var(--accent);">1.15x</strong>
               </label>
               <input id="dc-stress-dscr-floor" type="range" min="1.15" max="1.40" step="0.05" value="1.15" style="width:100%;">
-              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Lender's minimum debt service coverage. CHFA = 1.15; conventional 4% bond = 1.20–1.25.</div>
-              <div id="dc-stress-dscr-impact" style="font-size:.8125rem;color:var(--muted);margin-top:2px;">—</div>
+              <div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:2px;">Lender's minimum debt service coverage. CHFA = 1.15; conventional 4% bond = 1.20–1.25.</div>
+              <div id="dc-stress-dscr-impact" style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:2px;">—</div>
             </div>
           </div>
-          <div id="dcStressSummary" style="margin-top:.8rem;padding:.65rem .8rem;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:.84rem;color:var(--text);"></div>
+          <div id="dcStressSummary" style="margin-top:.8rem;padding:.65rem .8rem;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:var(--fs-note, 13px);color:var(--text);"></div>
         </details>
       </section>
     </div>
@@ -542,18 +542,18 @@
     <div data-dc-mode="rental" style="max-width:1400px;margin:24px auto 0;padding:0 18px;">
       <section class="hos-panel" aria-labelledby="dcWaterfallHeading" data-no-source="input: the partnership terms and the calculator's split">
         <details id="dcWaterfallDetails" open>
-          <summary style="cursor:pointer;font-weight:700;font-size:1.1rem;list-style:none;display:flex;align-items:center;gap:.5rem;">
-            <span id="dcWaterfallCaret" style="display:inline-block;font-size:.85rem;width:1rem;">▾</span>
+          <summary style="cursor:pointer;font-weight:700;font-size:var(--fs-h3, 18px);list-style:none;display:flex;align-items:center;gap:.5rem;">
+            <span id="dcWaterfallCaret" style="display:inline-block;font-size:var(--fs-small, 14px);width:1rem;">▾</span>
             <span id="dcWaterfallHeading">Partnership structure, deal terms and exit split</span>
           </summary>
-          <p style="font-size:.82rem;color:var(--muted);margin:.5rem 0 .75rem;">
+          <p style="font-size:var(--fs-note, 13px);color:var(--muted);margin:.5rem 0 .75rem;">
             Who puts money into the partnership, who owns it, and who gets paid each year and at the end of the hold.
             Every term below is an input: change it and the split, the sponsor's return and the exit panel follow.
             The defaults are a starting point, not your partnership agreement.
           </p>
           <figure id="dcPartnershipStructure" class="diagram dg-partnership" aria-describedby="dcPartnershipStructureCaption"></figure>
           <div id="dcDealTerms" class="dg-terms"></div>
-          <div id="dcWaterfallControls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px, 100%),1fr));gap:12px 18px;margin-top:.6rem;padding:.6rem .8rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:.84rem;">
+          <div id="dcWaterfallControls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px, 100%),1fr));gap:12px 18px;margin-top:.6rem;padding:.6rem .8rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:var(--fs-note, 13px);">
             <div>
               <label for="dc-wf-lp-equity" style="display:block;font-weight:600;margin-bottom:2px;">
                 LP equity contribution
@@ -561,7 +561,7 @@
               </label>
               <input id="dc-wf-lp-equity" type="number" min="0" step="50000" placeholder="auto from LIHTC equity"
                      style="width:100%;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);">
-              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Auto-fills from <strong id="dc-wf-lp-equity-auto">—</strong>; override to model a different LP buy-in.</div>
+              <div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:2px;">Auto-fills from <strong id="dc-wf-lp-equity-auto">—</strong>; override to model a different LP buy-in.</div>
             </div>
             <div>
               <label for="dc-wf-pref" style="display:block;font-weight:600;margin-bottom:2px;">
@@ -569,7 +569,7 @@
                 <strong id="dc-wf-pref-label" style="color:var(--accent);">8.0</strong>%
               </label>
               <input id="dc-wf-pref" type="range" min="0" max="15" step="0.25" value="8.0" style="width:100%;">
-              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Annual pref accrues until paid. Typical LIHTC: 0% (yield is the credits) to 8% (workforce/mixed-income).</div>
+              <div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:2px;">Annual pref accrues until paid. Typical LIHTC: 0% (yield is the credits) to 8% (workforce/mixed-income).</div>
             </div>
             <div>
               <label for="dc-wf-gp-residual" style="display:block;font-weight:600;margin-bottom:2px;">
@@ -577,7 +577,7 @@
                 <strong id="dc-wf-gp-residual-label" style="color:var(--accent);">30</strong>%
               </label>
               <input id="dc-wf-gp-residual" type="range" min="0" max="100" step="5" value="30" style="width:100%;">
-              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">GP share of residual after all priority tiers paid. LP gets the complement. Typical LIHTC: 20–50% to GP.</div>
+              <div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:2px;">GP share of residual after all priority tiers paid. LP gets the complement. Typical LIHTC: 20–50% to GP.</div>
             </div>
             <div>
               <label for="dc-wf-catchup" style="display:block;font-weight:600;margin-bottom:2px;">
@@ -588,13 +588,13 @@
                 <option value="none" selected>No catch-up (LP keeps gross pref)</option>
                 <option value="full">Full GP catch-up (100% until balanced)</option>
               </select>
-              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Most LIHTC deals skip catch-up because the LP's return is the tax credits, not cash.</div>
+              <div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:2px;">Most LIHTC deals skip catch-up because the LP's return is the tax credits, not cash.</div>
             </div>
             <div>
               <label for="dc-wf-lp-ops-share" style="display:block;font-weight:600;margin-bottom:2px;">Investor share of yearly cash (%)</label>
               <input id="dc-wf-lp-ops-share" type="number" min="0" max="100" step="0.01" value="99.99"
                      style="width:100%;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);">
-              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Cash left after loan payments and the deferred fee, split by ownership. Typical LIHTC: investor 99.99%, sponsor 0.01%.</div>
+              <div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:2px;">Cash left after loan payments and the deferred fee, split by ownership. Typical LIHTC: investor 99.99%, sponsor 0.01%.</div>
             </div>
             <div>
               <label for="dc-wf-exit" style="display:block;font-weight:600;margin-bottom:2px;">How the investor exits</label>
@@ -602,18 +602,18 @@
                 <option value="sale" selected>Sale, split by the waterfall</option>
                 <option value="buyout">Sponsor buys the investor out</option>
               </select>
-              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Many agreements let the sponsor or a nonprofit buy the investor's interest after year 15 instead of selling.</div>
+              <div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:2px;">Many agreements let the sponsor or a nonprofit buy the investor's interest after year 15 instead of selling.</div>
             </div>
             <div>
               <label for="dc-wf-buyout" style="display:block;font-weight:600;margin-bottom:2px;">Buyout price paid to the investor ($)</label>
               <input id="dc-wf-buyout" type="number" min="0" step="1000" placeholder="needed for a buyout"
                      style="width:100%;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);">
-              <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">For the investor's interest, after the loans and the deferred fee. Under a <a href="https://www.law.cornell.edu/uscode/text/26/42" target="_blank" rel="noopener">§42(i)(7)</a> right of first refusal the property price can be as low as the debt plus the investor's exit taxes. Use the price your agreement sets.</div>
+              <div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:2px;">For the investor's interest, after the loans and the deferred fee. Under a <a href="https://www.law.cornell.edu/uscode/text/26/42" target="_blank" rel="noopener">§42(i)(7)</a> right of first refusal the property price can be as low as the debt plus the investor's exit taxes. Use the price your agreement sets.</div>
             </div>
           </div>
-          <div id="dcWaterfallTable" style="margin-top:.8rem;padding:.65rem .8rem;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:.84rem;color:var(--text);"></div>
+          <div id="dcWaterfallTable" style="margin-top:.8rem;padding:.65rem .8rem;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:var(--fs-note, 13px);color:var(--text);"></div>
           <details style="margin-top:.6rem;">
-            <summary style="cursor:pointer;font-size:.85rem;font-weight:600;color:var(--accent);">▸ 30-year annual distribution table</summary>
+            <summary style="cursor:pointer;font-size:var(--fs-small, 14px);font-weight:600;color:var(--accent);">▸ 30-year annual distribution table</summary>
             <div id="dcWaterfallAnnualTable" style="margin-top:.5rem;max-height:400px;overflow:auto;border:1px solid var(--border);border-radius:6px;"></div>
           </details>
         </details>
@@ -624,7 +624,7 @@
     <div data-dc-mode="rental" style="max-width:1400px;margin:24px auto 0;padding:0 18px;">
       <section class="hos-panel" aria-labelledby="tornadoHeading">
         <h2 id="tornadoHeading" style="margin:0 0 4px;">Scenario Sensitivity</h2>
-        <p style="font-size:.82rem;color:var(--muted);margin:0 0 .75rem;">
+        <p style="font-size:var(--fs-note, 13px);color:var(--muted);margin:0 0 .75rem;">
           How key assumptions shift your deal outcome. Bars show the range of variation for equity proceeds, demand signal, and market saturation.
         </p>
         <div id="tornadoChartMount"></div>
@@ -640,16 +640,16 @@
           <h2 id="hosHeading" style="margin:0;">Housing Outcome Score</h2>
           <span id="hosConfidenceBadge" class="data-reliability-badge">—</span>
         </div>
-        <p style="font-size:.82rem;color:var(--muted);margin:.25rem 0 .75rem;">
+        <p style="font-size:var(--fs-note, 13px);color:var(--muted);margin:.25rem 0 .75rem;">
           Composite metric integrating need coverage, policy alignment, financial feasibility, and site quality across your full workflow.
         </p>
         <div id="hosScoreDisplay" style="text-align:center;padding:1rem 0;">
           <div style="font-size:2.5rem;font-weight:800;line-height:1;" id="hosScoreValue">—</div>
-          <div style="font-size:.85rem;font-weight:700;margin-top:4px;" id="hosGrade">—</div>
-          <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;" id="hosDataComplete">—</div>
+          <div style="font-size:var(--fs-small, 14px);font-weight:700;margin-top:4px;" id="hosGrade">—</div>
+          <div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:2px;" id="hosDataComplete">—</div>
         </div>
         <div id="hosDimensions" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px, 100%),1fr));gap:12px;"></div>
-        <p id="hosSummary" style="font-size:.82rem;color:var(--muted);margin-top:.75rem;line-height:1.5;"></p>
+        <p id="hosSummary" style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.75rem;line-height:1.5;"></p>
       </section>
     </div>
 
@@ -693,7 +693,7 @@
       <!-- Land value: one home (duplicate cleanup, 24 Nov 2026). The tool lives on Opportunities
            (opportunities-hub.html#/opportunity/land-value, the same js/components/land-value-tool.js arithmetic).
            It never fed this calculator's land cost, so nothing here changes a figure. -->
-      <p id="dcLandValueLink" style="margin:0;font-size:.9rem;"><strong>What should the land cost?</strong> <a href="opportunities-hub.html#/opportunity/land-value">Open the land value tool</a> to work back from rents to a land price, then enter it here as land cost.</p>
+      <p id="dcLandValueLink" style="margin:0;font-size:var(--fs-small, 14px);"><strong>What should the land cost?</strong> <a href="opportunities-hub.html#/opportunity/land-value">Open the land value tool</a> to work back from rents to a land price, then enter it here as land cost.</p>
     </div>
 
     <!-- Rental-only: 15-year operating pro forma reads the LIHTC rental calc.
@@ -726,7 +726,7 @@
     /* F255 — intro lead width standardized to 70ch (matches .ib-hero p)
        so it doesn't wrap at the old 680px column inside the 1200px hero. */
     .dc-lead {
-      font-size: 1.05rem;
+      font-size: var(--fs-body, 16px);
       color: var(--muted);
       margin-top: .5rem;
       margin-bottom: .25rem;
@@ -738,7 +738,7 @@
       display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
     }
     .dc-scenario-btn {
-      padding: 8px 18px; font-size: .85rem; font-weight: 600;
+      padding: 8px 18px; font-size: var(--fs-small, 14px); font-weight: 600;
       border-radius: 6px; cursor: pointer; border: 1px solid var(--border);
       background: var(--card); color: var(--text); transition: all .15s;
     }
@@ -752,28 +752,28 @@
       gap: 16px; flex-wrap: wrap;
     }
     .dc-comp-bar__title {
-      font-size: .9rem; font-weight: 700; color: var(--text-strong, var(--text));
+      font-size: var(--fs-small, 14px); font-weight: 700; color: var(--text-strong, var(--text));
       margin: 0; flex-shrink: 0;
     }
     .dc-comp-bar__slots { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
-    .dc-comp-vs { font-size: .82rem; font-weight: 700; color: var(--muted); }
+    .dc-comp-vs { font-size: var(--fs-note, 13px); font-weight: 700; color: var(--muted); }
     .dc-comp-slot {
       flex: 1; min-width: 0; padding: 8px 12px; background: var(--bg);
-      border: 1px dashed var(--border); border-radius: 6px; font-size: .85rem;
+      border: 1px dashed var(--border); border-radius: 6px; font-size: var(--fs-small, 14px);
       display: flex; align-items: center; gap: 6px; overflow: hidden;
     }
-    .dc-comp-slot__empty { color: var(--muted); font-style: italic; font-size: .82rem;
+    .dc-comp-slot__empty { color: var(--muted); font-style: italic; font-size: var(--fs-note, 13px);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dc-comp-slot__label { font-weight: 700; color: var(--accent); flex-shrink: 0; }
     .dc-comp-slot__name { color: var(--text-strong, var(--text)); white-space: nowrap;
       overflow: hidden; text-overflow: ellipsis; }
-    .dc-comp-slot__clear { background: none; border: none; font-size: .9rem;
+    .dc-comp-slot__clear { background: none; border: none; font-size: var(--fs-small, 14px);
       cursor: pointer; color: var(--muted); padding: 2px 4px; margin-left: auto;
       flex-shrink: 0; line-height: 1; }
     .dc-comp-slot__clear:hover { color: var(--bad, #dc2626); }
     .dc-comp-bar__actions { display: flex; gap: 6px; flex-shrink: 0; }
     .dc-comp-action {
-      padding: 6px 14px; font-size: .82rem; font-weight: 600;
+      padding: 6px 14px; font-size: var(--fs-note, 13px); font-weight: 600;
       background: var(--bg2); border: 1px solid var(--border); border-radius: 6px;
       cursor: pointer; color: var(--text); transition: all .15s;
     }
@@ -788,8 +788,8 @@
     }
     .dc-cp-header { display: flex; align-items: center; justify-content: space-between;
       margin-bottom: 16px; }
-    .dc-cp-title { font-size: 1rem; font-weight: 700; margin: 0; }
-    .dc-cp-close { background: none; border: none; font-size: 1.1rem; cursor: pointer;
+    .dc-cp-title { font-size: var(--fs-body, 16px); font-weight: 700; margin: 0; }
+    .dc-cp-close { background: none; border: none; font-size: var(--fs-h3, 18px); cursor: pointer;
       color: var(--muted); padding: 4px 6px; line-height: 1; }
     .dc-cp-close:hover { color: var(--text); }
     .dc-cp-names {
@@ -797,12 +797,12 @@
       align-items: center; margin-bottom: 14px; padding-bottom: 12px;
       border-bottom: 2px solid var(--border);
     }
-    .dc-cp-names__label { font-size: .8125rem; font-weight: 600; color: var(--muted); }
-    .dc-cp-names__a { font-weight: 700; font-size: .95rem; color: var(--accent); }
-    .dc-cp-names__b { font-weight: 700; font-size: .95rem; color: var(--info, #2563eb); }
-    .dc-cp-names__vs { text-align: center; font-weight: 700; font-size: .82rem; color: var(--muted); }
+    .dc-cp-names__label { font-size: var(--fs-note, 13px); font-weight: 600; color: var(--muted); }
+    .dc-cp-names__a { font-weight: 700; font-size: var(--fs-body, 16px); color: var(--accent); }
+    .dc-cp-names__b { font-weight: 700; font-size: var(--fs-body, 16px); color: var(--info, #2563eb); }
+    .dc-cp-names__vs { text-align: center; font-weight: 700; font-size: var(--fs-note, 13px); color: var(--muted); }
     .dc-cp-section-title {
-      font-size: .82rem; font-weight: 700; color: var(--muted);
+      font-size: var(--fs-note, 13px); font-weight: 700; color: var(--muted);
       text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px;
       padding-bottom: 4px; border-bottom: 1px solid var(--border);
     }
@@ -813,20 +813,20 @@
       border-bottom: 1px solid color-mix(in oklab, var(--border) 40%, transparent);
     }
     .dc-cp-row:last-child { border-bottom: none; }
-    .dc-cp-row__label { font-size: .82rem; font-weight: 600; color: var(--muted); }
+    .dc-cp-row__label { font-size: var(--fs-note, 13px); font-weight: 600; color: var(--muted); }
     .dc-cp-row__val { display: flex; flex-direction: column; gap: 3px; }
-    .dc-cp-row__num { font-size: .88rem; font-weight: 700; font-variant-numeric: tabular-nums;
+    .dc-cp-row__num { font-size: var(--fs-small, 14px); font-weight: 700; font-variant-numeric: tabular-nums;
       font-family: var(--font-mono); color: var(--text-strong, var(--text)); }
     .dc-cp-row__bar-wrap { height: 5px; background: var(--bg2); border-radius: 3px; overflow: hidden; }
     .dc-cp-row__bar { height: 100%; border-radius: 3px; transition: width .4s ease; }
     .dc-cp-row__bar--a { background: var(--accent); }
     .dc-cp-row__bar--b { background: var(--info, #2563eb); }
-    .dc-cp-row__delta { text-align: center; font-size: .8125rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .dc-cp-row__delta { text-align: center; font-size: var(--fs-note, 13px); font-weight: 700; color: var(--muted); white-space: nowrap; }
     .dc-cp-row__delta--better { color: var(--good, #16a34a); }
     .dc-cp-row__delta--worse { color: var(--bad, #dc2626); }
 
     .dc-cp-need-align { margin-top: 16px; padding-top: 16px; border-top: 2px solid var(--border); }
-    .dc-cp-need-desc { font-size: .82rem; color: var(--muted); margin: 0 0 12px; }
+    .dc-cp-need-desc { font-size: var(--fs-note, 13px); color: var(--muted); margin: 0 0 12px; }
 
     /* The start line is the first-screen action: keep its 44px touch target
        (responsive.css resets inline `p a` links). */
@@ -860,7 +860,7 @@
     .dc-ref-card { max-width: 1200px; margin: 40px auto 0; padding: 0 18px; }
     .dc-ref-card ul { margin: .25rem 0 0; padding-left: 1.2rem; line-height: 1.8; }
     .dc-ref-card a { font-weight: 600; }
-    .dc-about-fold { margin: .5rem 0 0; font-size: .9rem; }
+    .dc-about-fold { margin: .5rem 0 0; font-size: var(--fs-small, 14px); }
     .dc-about-fold summary { cursor: pointer; min-height: 44px; }
     .dc-about-fold p { margin: .4rem 0; }
   </style>
@@ -1362,20 +1362,20 @@
     .dcq-quick .dcq-full { display: none !important; }
     .dcq-box { display: block; max-width: 1400px; box-sizing: border-box; margin: 0 auto 12px; padding: 12px 14px; background: var(--bg2); border: 1px solid var(--border);
       border-radius: var(--radius); }
-    .dcq-box h2, .dcq-box h3 { font-size: 1rem; margin: 0 0 .4rem; }
+    .dcq-box h2, .dcq-box h3 { font-size: var(--fs-body, 16px); margin: 0 0 .4rem; }
     .dcq-box h3 { margin-top: .9rem; }
-    .dcq-box p.dcq-sum { font-size: .9rem; color: var(--text); font-weight: 600; margin: .5rem 0 .25rem; }
+    .dcq-box p.dcq-sum { font-size: var(--fs-small, 14px); color: var(--text); font-weight: 600; margin: .5rem 0 .25rem; }
     .dcq-box .dcq-st { font-weight: 700; }
     .dcq-box .dcq-st-fail { color: var(--bad, #b91c1c); }
     .dcq-box .dcq-st-look { color: var(--warn, #b45309); }
     .dcq-box .dcq-st-na { color: var(--muted); }
-    .dcq-box .dcq-detail { display: block; color: var(--muted); font-size: .85rem; }
-    .dcq-link { display: block; width: 100%; min-height: 44px; padding: .5rem 0; font: inherit; font-size: .9rem; font-weight: 600;
+    .dcq-box .dcq-detail { display: block; color: var(--muted); font-size: var(--fs-small, 14px); }
+    .dcq-link { display: block; width: 100%; min-height: 44px; padding: .5rem 0; font: inherit; font-size: var(--fs-small, 14px); font-weight: 600;
       text-align: left; color: var(--link, var(--accent)); background: none; border: 0; text-decoration: underline; cursor: pointer; }
     .dcq-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .dcq-box ul { margin: 0 0 .6rem; padding-left: 1.1rem; font-size: .9rem; }
+    .dcq-box ul { margin: 0 0 .6rem; padding-left: 1.1rem; font-size: var(--fs-small, 14px); }
     .dcq-box li { margin: .15rem 0; }
-    .dcq-box p { font-size: .85rem; color: var(--muted); margin: 0 0 .6rem; }
+    .dcq-box p { font-size: var(--fs-small, 14px); color: var(--muted); margin: 0 0 .6rem; }
     .dcq-btn { display: block; width: 100%; min-height: 44px; padding: .6rem .9rem; font: inherit; font-weight: 600;
       text-align: left; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
     .dcq-btn { border-color: var(--accent); color: var(--accent); }

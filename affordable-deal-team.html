@@ -16,17 +16,17 @@
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="js/vendor/leaflet.css">
   <style>
-    .dt-lead { font-size: 1.05rem; line-height: 1.65; max-width: 760px; }
+    .dt-lead { font-size: var(--fs-body, 16px); line-height: 1.65; max-width: 760px; }
     .dt-section { margin: var(--sp6) 0 var(--sp5); }
     .dt-section > h2 { margin-bottom: var(--sp2); }
     .dt-section p, .dt-section li { max-width: 820px; line-height: 1.65; }
-    .dt-section h3 { margin: var(--sp4) 0 var(--sp2); font-size: 1.05rem; }
+    .dt-section h3 { margin: var(--sp4) 0 var(--sp2); font-size: var(--fs-body, 16px); }
     .dt-source { color: var(--muted); font-size: var(--small); overflow-wrap: anywhere; margin-top: var(--sp1); }
     .dt-table-wrap { overflow-x: auto; margin-top: var(--sp3); }
     .data-table td, .data-table th[scope="row"] { vertical-align: top; }
     .dt-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--sp3); margin-top: var(--sp3); }
     .dt-card { border: 1px solid var(--border); border-radius: var(--radius, 8px); padding: var(--sp3); background: var(--card, var(--bg2)); }
-    .dt-card h3 { margin: 0 0 var(--sp2); font-size: 1rem; }
+    .dt-card h3 { margin: 0 0 var(--sp2); font-size: var(--fs-body, 16px); }
     .dt-card p { margin: var(--sp1) 0; line-height: 1.55; }
     .dt-quote { margin: var(--sp2) 0; padding-left: var(--sp3); border-left: 3px solid var(--border); font-size: var(--small); }
     .cra-map__modes { display: flex; flex-wrap: wrap; gap: var(--sp2); margin: var(--sp3) 0 var(--sp2); }
@@ -52,7 +52,7 @@
     /* Phones: the site turns pointer events off on maps so the page scrolls; the popup still needs its button. */
     .cra-map__canvas .leaflet-popup { pointer-events: auto; }
     /* 44px close target; the content keeps clear of it. */
-    .cra-map__canvas.leaflet-container a.leaflet-popup-close-button { width: 44px; height: 44px; font-size: 20px; line-height: 44px; }
+    .cra-map__canvas.leaflet-container a.leaflet-popup-close-button { width: 44px; height: 44px; font-size: var(--fs-h2, 22px); line-height: 44px; }
     .cra-map__canvas .leaflet-popup-content { margin-right: 44px; }
     /* Phones: stack each table row so every cell stays readable. */
     @media (max-width: 640px) {

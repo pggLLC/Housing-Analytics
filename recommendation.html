@@ -32,8 +32,8 @@
 
     /* The verdict is the page. Everything else is underneath it. */
     .rec-headline { border: 2px solid var(--accent); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 22px; background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
-    .rec-headline__eyebrow { margin: 0 0 4px; font-size: .8125rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-    .rec-headline__verdict { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.25; }
+    .rec-headline__eyebrow { margin: 0 0 4px; font-size: var(--fs-note, 13px); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+    .rec-headline__verdict { margin: 0 0 8px; font-size: var(--fs-figure, 26px); line-height: 1.25; }
     .rec-headline__plain { margin: 0; line-height: 1.55; }
     /* An insufficient verdict is drawn as a different kind of thing, not as a
        warning-coloured version of an answer. */
@@ -43,44 +43,44 @@
     .rec-conclusion { border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px; background: var(--card); }
     .rec-conclusion[data-state="insufficient"] { border-style: dashed; }
     .rec-conclusion h3 { margin: 0 0 8px; font-size: 1.02rem; }
-    .rec-answer { margin: 0 0 4px; font-size: 1.1rem; }
+    .rec-answer { margin: 0 0 4px; font-size: var(--fs-h3, 18px); }
     .rec-none { color: var(--muted); font-weight: 700; }
     .rec-plain { margin: 0 0 8px; max-width: 66ch; line-height: 1.55; color: var(--text); }
     .rec-blocking { margin: 0 0 8px; padding-left: 1.1rem; color: var(--muted); line-height: 1.5; }
 
-    .rec-chip { display: inline-flex; min-height: 22px; align-items: center; border: 1px solid var(--border); border-radius: 999px; padding: 1px 9px; font-size: .8125rem; font-weight: 700; vertical-align: middle; }
+    .rec-chip { display: inline-flex; min-height: 22px; align-items: center; border: 1px solid var(--border); border-radius: 999px; padding: 1px 9px; font-size: var(--fs-note, 13px); font-weight: 700; vertical-align: middle; }
     .rec-chip[data-state="established"] { border-color: var(--good, #047857); color: var(--good, #047857); }
     .rec-chip[data-state="provisional"] { border-color: var(--accent); color: var(--accent); }
     .rec-chip[data-state="insufficient"] { border-style: dashed; color: var(--muted); }
 
-    .rec-evidence summary { cursor: pointer; font-size: .86rem; font-weight: 600; color: var(--muted); min-height: 32px; display: flex; align-items: center; }
+    .rec-evidence summary { cursor: pointer; font-size: var(--fs-small, 14px); font-weight: 600; color: var(--muted); min-height: 32px; display: flex; align-items: center; }
     .rec-table-wrap { width: 100%; overflow-x: auto; margin: 8px 0 0; }
-    .rec-table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: .86rem; }
+    .rec-table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: var(--fs-small, 14px); }
     .rec-table th, .rec-table td { padding: 7px 8px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
     .rec-table thead th { background: var(--bg2); }
-    .rec-borrowed { color: var(--muted); font-size: .8125rem; }
-    .rec-asof { display: block; color: var(--muted); font-size: .8125rem; }
+    .rec-borrowed { color: var(--muted); font-size: var(--fs-note, 13px); }
+    .rec-asof { display: block; color: var(--muted); font-size: var(--fs-note, 13px); }
 
     .rec-steps { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
     .rec-step { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; background: var(--card); }
     .rec-step[data-status="not_run"] { border-style: dashed; background: var(--bg2); }
     .rec-step__label { font-weight: 700; }
-    .rec-step__state { color: var(--muted); font-size: .84rem; }
-    .rec-step__fields { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0 0; font-size: .9rem; }
+    .rec-step__state { color: var(--muted); font-size: var(--fs-note, 13px); }
+    .rec-step__fields { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0 0; font-size: var(--fs-small, 14px); }
     .rec-step__fields dt { color: var(--muted); }
     .rec-step__fields dd { margin: 0; font-variant-numeric: tabular-nums; }
-    .rec-step__empty { margin: 6px 0 0; color: var(--muted); font-size: .88rem; }
+    .rec-step__empty { margin: 6px 0 0; color: var(--muted); font-size: var(--fs-small, 14px); }
 
-    .rec-source-link { margin: 0 0 8px; font-size: .9rem; }
+    .rec-source-link { margin: 0 0 8px; font-size: var(--fs-small, 14px); }
     .rec-source-link a { color: var(--accent); font-weight: 600; }
-    .rec-step__link { margin: 8px 0 0; font-size: .88rem; }
-    .rec-sources { margin: 10px 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+    .rec-step__link { margin: 8px 0 0; font-size: var(--fs-small, 14px); }
+    .rec-sources { margin: 10px 0 0; padding-left: 1.1rem; color: var(--muted); font-size: var(--fs-small, 14px); line-height: 1.6; }
     .rec-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; }
     .rec-actions button { min-height: 44px; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent, #fff); font-weight: 700; cursor: pointer; }
     .rec-actions button[disabled] { opacity: .55; cursor: not-allowed; }
     .rec-footer-note { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 16px; color: var(--muted); line-height: 1.55; }
     .rec-funding-next { margin: 20px 0 0; line-height: 1.55; max-width: 80ch; }
-    @media (max-width: 700px) { .rec-shell { padding-inline: 12px; } .rec-headline__verdict { font-size: 1.3rem; } }
+    @media (max-width: 700px) { .rec-shell { padding-inline: 12px; } .rec-headline__verdict { font-size: var(--fs-h2, 22px); } }
   </style>
 </head>
 <body data-page-update-key="hna" data-page-source="Jurisdiction metrics digest · WorkflowState">

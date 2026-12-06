@@ -109,20 +109,20 @@
     }
     .kpi-value{
       font-weight: 750;
-      font-size: 1.15rem;
+      font-size: var(--fs-h3, 18px);
       line-height: 1.1;
       color: var(--text, var(--text));
       margin-bottom: .25rem;
       letter-spacing: .2px;
     }
     .kpi-label{
-      font-size: .85rem;
+      font-size: var(--fs-small, 14px);
       color: var(--muted, var(--text2));
       line-height: 1.25;
       margin-bottom: .35rem;
     }
     .kpi-source a{
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       color: var(--link, var(--link));
       text-decoration: none;
     }
@@ -143,8 +143,8 @@
   border-radius: var(--radius-lg);
 }
 .chart-header { padding: 1rem 1.25rem 0.5rem; }
-.chart-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.2rem; }
-.chart-subtitle { font-size: 0.82rem; color: var(--muted); }
+.chart-title { font-size: var(--fs-body, 16px); font-weight: 700; margin-bottom: 0.2rem; }
+.chart-subtitle { font-size: var(--fs-note, 13px); color: var(--muted); }
 
 /* ── Map section ── */
 #coMap {
@@ -160,7 +160,7 @@
   box-shadow: var(--shadow) !important;
   backdrop-filter: blur(8px);
   padding: 10px 12px; border-radius: 10px;
-  font-size: 12px; line-height: 1.3;
+  font-size: var(--fs-note, 13px); line-height: 1.3;
 }
 .map-legend .row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
 .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink:0; }
@@ -175,7 +175,7 @@
   background: var(--card) !important; color: var(--text) !important;
   border: 1px solid var(--border) !important;
   box-shadow: var(--shadow) !important;
-  border-radius: 6px; font-size: 12px;
+  border-radius: 6px; font-size: var(--fs-note, 13px);
 }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip {
   background: var(--card) !important; color: var(--text) !important;
@@ -191,16 +191,16 @@
   background: var(--card); border: 1px solid var(--border);
   border-radius: 14px; padding: .85rem .9rem;
 }
-.kpi-value { font-size: 1.15rem; font-weight: 750; line-height: 1.1; margin-bottom: .25rem; }
-.kpi-label { font-size: .8125rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
-.kpi-unit { font-size: .8125rem; color: var(--faint); margin-top: .15rem; }
-.kpi-source { font-size: .8125rem; color: var(--faint); margin-top: .3rem; }
+.kpi-value { font-size: var(--fs-h3, 18px); font-weight: 750; line-height: 1.1; margin-bottom: .25rem; }
+.kpi-label { font-size: var(--fs-note, 13px); color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.kpi-unit { font-size: var(--fs-note, 13px); color: var(--faint); margin-top: .15rem; }
+.kpi-source { font-size: var(--fs-note, 13px); color: var(--faint); margin-top: .3rem; }
 .kpi-source a { color: var(--faint); }
 
 /* ── Legend swatch in info panel ── */
 .legend-item { display: flex; gap: 10px; align-items: center; }
-h2 { font-size: 1.35rem; font-weight: 700; margin: 1.5rem 0 0.75rem; }
-h3 { font-size: 1.05rem; font-weight: 700; }
+h2 { font-size: var(--fs-h2, 22px); font-weight: 700; margin: 1.5rem 0 0.75rem; }
+h3 { font-size: var(--fs-body, 16px); font-weight: 700; }
 </style>
 
 <style>
@@ -228,7 +228,7 @@ h3 { font-size: 1.05rem; font-weight: 700; }
 }
 .map-controls label {
   display: flex; gap: 0.4rem; align-items: center;
-  color: var(--muted); font-size: 0.83rem; font-weight: 600;
+  color: var(--muted); font-size: var(--fs-note, 13px); font-weight: 600;
   cursor: pointer; margin: 0;
   padding: 4px 10px;
   border-radius: 999px;
@@ -255,7 +255,7 @@ h3 { font-size: 1.05rem; font-weight: 700; }
   backdrop-filter: blur(8px);
   padding: 10px 12px;
   border-radius: 10px;
-  font-size: 12px;
+  font-size: var(--fs-note, 13px);
   line-height: 1.3;
 }
 .map-legend .row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
@@ -299,7 +299,7 @@ h3 { font-size: 1.05rem; font-weight: 700; }
   border: 1px solid var(--border);
   background: var(--card);
   color: var(--muted);
-  font-size: .9rem;
+  font-size: var(--fs-small, 14px);
   font-weight: 600;
   cursor: pointer;
   min-height: 44px;
@@ -316,9 +316,9 @@ h3 { font-size: 1.05rem; font-weight: 700; }
   border-color: color-mix(in srgb, var(--accent, #096e65) 30%, transparent);
   color: var(--text);
 }
-.page-tab-summary { max-width:90ch; color:var(--muted); font-size:.9rem; margin:.35rem 0 0; padding-left:1.2rem; }
+.page-tab-summary { max-width:90ch; color:var(--muted); font-size:var(--fs-small, 14px); margin:.35rem 0 0; padding-left:1.2rem; }
 .page-tab-summary li { margin:.15rem 0; }
-.tab-intro { max-width:90ch; color:var(--muted); font-size:.92rem; line-height:1.55; margin:.75rem 0 1.25rem; }
+.tab-intro { max-width:90ch; color:var(--muted); font-size:var(--fs-small, 14px); line-height:1.55; margin:.75rem 0 1.25rem; }
 .page-tab-btn:focus-visible {
   outline: 2px solid var(--accent, #096e65);
   outline-offset: 2px;
@@ -338,14 +338,14 @@ h3 { font-size: 1.05rem; font-weight: 700; }
   padding: .9rem 1rem;
 }
 .stat-value {
-  font-size: 1.6rem;
+  font-size: var(--fs-figure, 26px);
   font-weight: 750;
   line-height: 1;
   color: var(--accent, #096e65);
   margin-bottom: .25rem;
 }
 .stat-label {
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   color: var(--muted);
   font-weight: 600;
   text-transform: uppercase;
@@ -359,9 +359,9 @@ h3 { font-size: 1.05rem; font-weight: 700; }
   padding: 1rem 1.25rem;
   margin-top: 1.5rem;
 }
-.sources-box h3 { margin: 0 0 .6rem; font-size: .95rem; }
+.sources-box h3 { margin: 0 0 .6rem; font-size: var(--fs-body, 16px); }
 .sources-box ul { margin: 0; padding-left: 1.2rem; }
-.sources-box li { font-size: .85rem; margin-bottom: .35rem; }
+.sources-box li { font-size: var(--fs-small, 14px); margin-bottom: .35rem; }
 </style>
   <script defer src="js/components/inline-glossary.js"></script>
   <script defer src="js/components/table-header-tips.js"></script>
@@ -383,13 +383,13 @@ h3 { font-size: 1.05rem; font-weight: 700; }
       border-radius: var(--radius-lg);
     }
     .mi-section h2 {
-      font-size: 1.15rem;
+      font-size: var(--fs-h3, 18px);
       font-weight: 700;
       margin-bottom: 0.75rem;
       color: var(--text-strong);
     }
     .mi-section h3 {
-      font-size: 0.95rem;
+      font-size: var(--fs-body, 16px);
       font-weight: 600;
       color: var(--muted);
       margin-bottom: 0.5rem;
@@ -407,14 +407,14 @@ h3 { font-size: 1.05rem; font-weight: 700; }
       padding: 0.85rem 1rem;
     }
     .mi-kpi-value {
-      font-size: 1.2rem;
+      font-size: var(--fs-h3, 18px);
       font-weight: 750;
       line-height: 1.1;
       margin-bottom: 0.2rem;
       color: var(--text-strong);
     }
     .mi-kpi-label {
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       color: var(--muted);
       font-weight: 600;
       text-transform: uppercase;
@@ -437,7 +437,7 @@ h3 { font-size: 1.05rem; font-weight: 700; }
       border-radius: var(--radius);
     }
     .mi-toolbar label {
-      font-size: 0.88rem;
+      font-size: var(--fs-small, 14px);
       font-weight: 600;
       color: var(--muted);
     }
@@ -447,11 +447,11 @@ h3 { font-size: 1.05rem; font-weight: 700; }
       border: 1px solid var(--border-strong);
       background: var(--card);
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: var(--fs-small, 14px);
       cursor: pointer;
     }
     .mi-status {
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       color: var(--muted);
       padding: 0.5rem 0;
     }
@@ -465,7 +465,7 @@ h3 { font-size: 1.05rem; font-weight: 700; }
       background: color-mix(in srgb, var(--accent) 8%, var(--card));
       color: var(--accent);
       border: 1px solid var(--accent);
-      font-size: 0.83rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
@@ -482,13 +482,13 @@ h3 { font-size: 1.05rem; font-weight: 700; }
       border: 1px solid var(--border);
       background: var(--card2);
     }
-    .risk-label { font-size: .8125rem; color: var(--muted); font-weight: 600; text-transform: uppercase; margin-bottom: 0.3rem; }
-    .risk-value { font-size: 1rem; font-weight: 700; }
+    .risk-label { font-size: var(--fs-note, 13px); color: var(--muted); font-weight: 600; text-transform: uppercase; margin-bottom: 0.3rem; }
+    .risk-value { font-size: var(--fs-body, 16px); font-weight: 700; }
     .risk-low { color: var(--good); }
     .risk-med { color: var(--warn); }
     .risk-high { color: var(--bad); }
     .data-note {
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       color: var(--faint);
       margin-top: 0.75rem;
       border-top: 1px solid var(--border);
@@ -505,7 +505,7 @@ h3 { font-size: 1.05rem; font-weight: 700; }
       margin-top: 1rem;
     }
     .site-entry-cta:hover { background: var(--accent); color:var(--on-accent,#fff); }
-    .site-entry-cta strong { display: block; font-size: 1rem; margin-bottom: 0.25rem; }
+    .site-entry-cta strong { display: block; font-size: var(--fs-body, 16px); margin-bottom: 0.25rem; }
     .econ-kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
@@ -519,14 +519,14 @@ h3 { font-size: 1.05rem; font-weight: 700; }
       padding: 0.85rem 1rem;
     }
     .econ-kpi-value {
-      font-size: 1.2rem;
+      font-size: var(--fs-h3, 18px);
       font-weight: 750;
       line-height: 1.1;
       margin-bottom: 0.25rem;
       color: var(--text-strong);
     }
     .econ-kpi-label {
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       color: var(--muted);
       font-weight: 600;
       text-transform: uppercase;
@@ -535,7 +535,7 @@ h3 { font-size: 1.05rem; font-weight: 700; }
     }
     .econ-kpi-badge {
       display: inline-block;
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 700;
       padding: 0.1rem 0.45rem;
       border-radius: 999px;
@@ -561,42 +561,42 @@ h3 { font-size: 1.05rem; font-weight: 700; }
     }
 /* Historical Trends tab: moved from historical-trends.html (merged into this page). */
 .ht-panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
-.ht-panel h2 { margin-top: 0; font-size: 1.15rem; color: var(--text); }
-.ht-panel .ht-intro { font-size: .88rem; color: var(--muted); line-height: 1.55; margin-bottom: .75rem; }
+.ht-panel h2 { margin-top: 0; font-size: var(--fs-h3, 18px); color: var(--text); }
+.ht-panel .ht-intro { font-size: var(--fs-small, 14px); color: var(--muted); line-height: 1.55; margin-bottom: .75rem; }
 .ht-chart-wrap { position: relative; height: 340px; margin: 0.25rem 0 0.75rem; }
 @media (max-width: 600px) { .ht-chart-wrap { height: 280px; } }
 .ht-chart-head { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; }
-.ht-chart-title { font-size: .95rem; font-weight: 700; color: var(--text); margin: .5rem 0 0; }
+.ht-chart-title { font-size: var(--fs-body, 16px); font-weight: 700; color: var(--text); margin: .5rem 0 0; }
 .ht-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-.ht-seg button { font: inherit; font-size: .8125rem; padding: .3rem .8rem; border: 0; background: var(--card); color: var(--muted); cursor: pointer; }
+.ht-seg button { font: inherit; font-size: var(--fs-note, 13px); padding: .3rem .8rem; border: 0; background: var(--card); color: var(--muted); cursor: pointer; }
 .ht-seg button + button { border-left: 1px solid var(--border); }
 .ht-seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent, #fff); font-weight: 700; }
 .ht-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.ht-stat-caption { font-size: .8125rem; font-weight: 700; color: var(--muted); margin: 1rem 0 .4rem; }
-.ht-table-toggle { margin: 0 0 .5rem; font-size: .82rem; }
+.ht-stat-caption { font-size: var(--fs-note, 13px); font-weight: 700; color: var(--muted); margin: 1rem 0 .4rem; }
+.ht-table-toggle { margin: 0 0 .5rem; font-size: var(--fs-note, 13px); }
 .ht-table-toggle summary { cursor: pointer; color: var(--accent); }
-.ht-data-table { margin-top: .5rem; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.ht-data-table { margin-top: .5rem; font-size: var(--fs-note, 13px); font-variant-numeric: tabular-nums; }
 .ht-data-table th[scope="row"] { font-weight: 600; color: var(--text); background: none; border-bottom: 1px solid var(--border); }
 .ht-stat-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: .5rem; margin: 0; padding: 0; }
 .ht-stat-list > div { padding: .5rem .65rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg2); }
-.ht-stat-list dt { font-size: .8125rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 700; }
-.ht-stat-list dd { font-size: 1.05rem; font-weight: 700; color: var(--text); margin: 2px 0 0; }
+.ht-stat-list dt { font-size: var(--fs-note, 13px); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 700; }
+.ht-stat-list dd { font-size: var(--fs-body, 16px); font-weight: 700; color: var(--text); margin: 2px 0 0; }
 .ht-bench-controls { display: flex; gap: .75rem; margin-bottom: .75rem; flex-wrap: wrap; align-items: flex-end; }
-.ht-bench-controls label { display: flex; flex-direction: column; font-size: .8125rem; color: var(--muted); }
+.ht-bench-controls label { display: flex; flex-direction: column; font-size: var(--fs-note, 13px); color: var(--muted); }
 .ht-bench-controls select,
-.ht-bench-controls input { padding: .4rem .55rem; border: 1px solid var(--border); border-radius: 4px; background: var(--card); color: var(--text); font-size: .88rem; min-width: 180px; }
-.ht-bench-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.ht-bench-controls input { padding: .4rem .55rem; border: 1px solid var(--border); border-radius: 4px; background: var(--card); color: var(--text); font-size: var(--fs-small, 14px); min-width: 180px; }
+.ht-bench-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small, 14px); }
 .ht-bench-table th { background: var(--bg2); padding: .5rem .65rem; text-align: left; font-weight: 700; color: var(--muted); border-bottom: 2px solid var(--border); }
 .ht-bench-table td { padding: .5rem .65rem; border-bottom: 1px solid var(--border); }
 .ht-empty { text-align: center; color: var(--muted); padding: 1rem; font-style: italic; }
 .ht-error-banner { padding: 0.8rem 1rem; background: var(--bad-dim,#fee2e2); color: var(--bad,#991b1b); border: 1px solid var(--bad,#ef4444); border-radius: 6px; margin-bottom: 1rem; }
 
 /* Construction Labor & Costs tab */
-.cc-summary { font-size: 1rem; line-height: 1.6; color: var(--text); margin: 0; max-width: 80ch; }
+.cc-summary { font-size: var(--fs-body, 16px); line-height: 1.6; color: var(--text); margin: 0; max-width: 80ch; }
 .mi-chart-container.cc-chart { height: 280px; }
-.mi-kpi-sub { font-size: .8125rem; color: var(--muted); margin-top: .2rem; }
+.mi-kpi-sub { font-size: var(--fs-note, 13px); color: var(--muted); margin-top: .2rem; }
 .cc-table-wrap { overflow-x: auto; max-width: 100%; }
-.cc-table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+.cc-table { border-collapse: collapse; width: 100%; font-size: var(--fs-small, 14px); }
 .cc-table th, .cc-table td { padding: .4rem .6rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
 .cc-table th:first-child, .cc-table td:first-child { text-align: left; white-space: normal; }
 #ccTradeTable th[scope="row"] { min-width: 14rem; text-transform: none; font-weight: 600; }
@@ -612,43 +612,43 @@ h3 { font-size: 1.05rem; font-weight: 700; }
 /* Market Direction tab */
 .md-map-wrap { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
 .md-map { flex: 1 1 320px; height: 340px; background: transparent; }
-.md-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .4rem; font-size: .85rem; }
+.md-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .4rem; font-size: var(--fs-small, 14px); }
 .md-swatch { display: inline-block; width: .9rem; height: .9rem; border-radius: 2px; margin-right: .4rem; vertical-align: -1px; border: 1px solid var(--border); }
 .md-filters { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; margin-bottom: .75rem; }
 .md-filters select { min-height: 44px; margin-left: .35rem; }
 .md-check { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; }
 .md-check input { width: 1.1rem; height: 1.1rem; }
 .cc-table.md-projects td:last-child { text-align: left; white-space: normal; }
-.md-none-why { display: block; max-width: 16rem; margin-left: auto; white-space: normal; font-size: .8125rem; color: var(--muted); text-align: right; }
+.md-none-why { display: block; max-width: 16rem; margin-left: auto; white-space: normal; font-size: var(--fs-note, 13px); color: var(--muted); text-align: right; }
 @media (max-width: 640px) { .md-map { height: 260px; } .md-legend { flex-direction: row; flex-wrap: wrap; } }
 /* Market Types tab */
 .mt-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: .6rem; }
 .mt-tile { text-align: left; display: flex; flex-direction: column; gap: .2rem; padding: .7rem .8rem; min-height: 44px; border: 1px solid var(--border); border-left: 6px solid var(--mt); border-radius: var(--radius); background: var(--bg2); color: var(--text); cursor: pointer; font: inherit; }
 .mt-tile[aria-pressed="true"] { outline: 2px solid var(--mt); outline-offset: 1px; }
-.mt-tile-top { font-size: .8rem; color: var(--muted); }
-.mt-tile-n { font-size: 1.5rem; font-weight: 750; line-height: 1; color: var(--text-strong); }
-.mt-tile-l { font-weight: 700; font-size: .9rem; }
-.mt-tile-p { font-size: .8rem; color: var(--muted); line-height: 1.35; }
-.mt-tile-c { font-size: .75rem; color: var(--muted); }
-.mt-pill { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .78rem; font-weight: 700; color: #fff; background: var(--mt); white-space: nowrap; }
+.mt-tile-top { font-size: var(--fs-note, 13px); color: var(--muted); }
+.mt-tile-n { font-size: var(--fs-figure, 26px); font-weight: 750; line-height: 1; color: var(--text-strong); }
+.mt-tile-l { font-weight: 700; font-size: var(--fs-small, 14px); }
+.mt-tile-p { font-size: var(--fs-note, 13px); color: var(--muted); line-height: 1.35; }
+.mt-tile-c { font-size: var(--fs-note, 13px); color: var(--muted); }
+.mt-pill { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: var(--fs-note, 13px); font-weight: 700; color: #fff; background: var(--mt); white-space: nowrap; }
 .mt-pill[style*="#d1d5db"] { color: #111827; }
 .mt-pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: .75rem; font-weight: 600; }
 .mt-pick select { min-height: 44px; max-width: 100%; }
 .mt-card { border: 1px solid var(--border); border-top: 6px solid var(--mt); border-radius: var(--radius); padding: .9rem 1rem; background: var(--bg2); }
-.mt-name { margin: 0 0 .35rem; font-size: 1.15rem; }
-.mt-county { font-size: .85rem; font-weight: 500; color: var(--muted); }
+.mt-name { margin: 0 0 .35rem; font-size: var(--fs-h3, 18px); }
+.mt-county { font-size: var(--fs-small, 14px); font-weight: 500; color: var(--muted); }
 .mt-plain { margin: .25rem 0 .5rem; }
-.mt-caution { margin: .25rem 0; font-size: .85rem; color: var(--warn, #92400e); font-weight: 600; }
+.mt-caution { margin: .25rem 0; font-size: var(--fs-small, 14px); color: var(--warn, #92400e); font-weight: 600; }
 .mt-chips { display: flex; flex-wrap: wrap; gap: .35rem; margin: .25rem 0 .5rem; }
-.mt-chip { border: 1px solid var(--border); border-radius: 999px; padding: .1rem .55rem; font-size: .8rem; }
+.mt-chip { border: 1px solid var(--border); border-radius: 999px; padding: .1rem .55rem; font-size: var(--fs-note, 13px); }
 .mt-cols { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; }
-.mt-cols h4 { margin: .5rem 0 .35rem; font-size: .95rem; }
+.mt-cols h4 { margin: .5rem 0 .35rem; font-size: var(--fs-body, 16px); }
 .mt-menu, .mt-here { list-style: none; margin: 0; padding: 0; }
-.mt-menu > li, .mt-here > li { padding: .35rem 0; border-bottom: 1px solid var(--border); font-size: .9rem; }
-.mt-menu > li.mt-sub { border-bottom: 0; padding-top: .7rem; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
-.mt-why { display: block; color: var(--muted); font-size: .85rem; }
+.mt-menu > li, .mt-here > li { padding: .35rem 0; border-bottom: 1px solid var(--border); font-size: var(--fs-small, 14px); }
+.mt-menu > li.mt-sub { border-bottom: 0; padding-top: .7rem; font-size: var(--fs-note, 13px); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+.mt-why { display: block; color: var(--muted); font-size: var(--fs-small, 14px); }
 .mt-flag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 0 .35rem; border-radius: 3px; background: var(--bg3, #fef3c7); color: var(--text); border: 1px solid var(--border); }
-.mt-kind { font-size: .75rem; color: var(--muted); }
+.mt-kind { font-size: var(--fs-note, 13px); color: var(--muted); }
 .mt-link { background: none; border: 0; padding: .3rem 0; min-height: 44px; font: inherit; font-weight: 600; color: var(--link, var(--accent)); text-decoration: underline; cursor: pointer; text-align: left; }
 .mt-table td { white-space: normal; text-align: left; }
 .mt-table th, .mt-table td { vertical-align: top; }
@@ -661,57 +661,57 @@ h3 { font-size: 1.05rem; font-weight: 700; }
   #ccTradeTable th[scope="row"] { min-width: 10rem; }
 }
 /* Funding Sources tab (was Developer Funding) */
-.df-lede { font-size: 1rem; line-height: 1.6; color: var(--text); margin: 0; max-width: 80ch; }
+.df-lede { font-size: var(--fs-body, 16px); line-height: 1.6; color: var(--text); margin: 0; max-width: 80ch; }
 .df-stack { margin: 0; padding-left: 1.25rem; line-height: 1.6; max-width: 90ch; }
 .df-stack li { margin: .4rem 0; }
 .df-consider-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
 .df-consider { min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; background: var(--bg2); }
-.df-consider h3 { font-size: 1rem; margin: 0 0 .4rem; }
-.df-consider p { margin: 0 0 .5rem; font-size: .9rem; line-height: 1.55; }
-.df-src { font-size: .8125rem; color: var(--muted); margin: .5rem 0 0; overflow-wrap: anywhere; }
+.df-consider h3 { font-size: var(--fs-body, 16px); margin: 0 0 .4rem; }
+.df-consider p { margin: 0 0 .5rem; font-size: var(--fs-small, 14px); line-height: 1.55; }
+.df-src { font-size: var(--fs-note, 13px); color: var(--muted); margin: .5rem 0 0; overflow-wrap: anywhere; }
 .df-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 1rem; }
-.df-chip { min-height: 44px; padding: .35rem .9rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); font: inherit; font-size: .85rem; cursor: pointer; }
+.df-chip { min-height: 44px; padding: .35rem .9rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); font: inherit; font-size: var(--fs-small, 14px); cursor: pointer; }
 .df-chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .df-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .df-cat { margin-top: 1.25rem; }
-.df-cat h3 { font-size: 1.05rem; margin: 0 0 .25rem; }
-.df-cat-summary { color: var(--muted); font-size: .9rem; margin: 0 0 .75rem; max-width: 90ch; }
+.df-cat h3 { font-size: var(--fs-body, 16px); margin: 0 0 .25rem; }
+.df-cat-summary { color: var(--muted); font-size: var(--fs-small, 14px); margin: 0 0 .75rem; max-width: 90ch; }
 .df-card { border: 1px solid var(--border); border-radius: var(--radius); margin: .5rem 0; background: var(--card); }
 .df-card > summary { padding: .75rem 1rem; min-height: 44px; text-align: left; font-weight: 400; border-radius: var(--radius); }
 .df-card-head { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
 .df-card > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .df-card-name { font-weight: 600; color: var(--text); }
-.df-card-meta { font-size: .82rem; color: var(--muted); }
+.df-card-meta { font-size: var(--fs-note, 13px); color: var(--muted); }
 .df-status { font-weight: 600; }
 .df-status-open, .df-status-rolling { color: var(--good); }
 .df-status-closed, .df-status-ending, .df-status-ended { color: var(--bad); }
 .df-card-body { padding: .75rem 1rem 1rem; overflow-wrap: anywhere; min-width: 0; }
-.df-official { margin: 0 0 .75rem; font-size: .9rem; overflow-wrap: anywhere; }
-.df-fields { display: grid; grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr); gap: .35rem 1rem; margin: 0; font-size: .9rem; }
+.df-official { margin: 0 0 .75rem; font-size: var(--fs-small, 14px); overflow-wrap: anywhere; }
+.df-fields { display: grid; grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr); gap: .35rem 1rem; margin: 0; font-size: var(--fs-small, 14px); }
 .df-fields dt { font-weight: 600; color: var(--muted); }
 .df-fields dd { margin: 0; line-height: 1.5; }
 .df-na { color: var(--muted); font-style: italic; }
-.df-card-body h4 { font-size: .9rem; margin: 1rem 0 .3rem; }
-.df-list { margin: 0; padding-left: 1.2rem; font-size: .88rem; line-height: 1.5; overflow-wrap: anywhere; }
-.df-evidence { margin-top: .75rem; font-size: .85rem; }
+.df-card-body h4 { font-size: var(--fs-small, 14px); margin: 1rem 0 .3rem; }
+.df-list { margin: 0; padding-left: 1.2rem; font-size: var(--fs-small, 14px); line-height: 1.5; overflow-wrap: anywhere; }
+.df-evidence { margin-top: .75rem; font-size: var(--fs-small, 14px); }
 .df-evidence > summary { cursor: pointer; color: var(--link); min-height: 32px; }
 .df-ev-field { font-weight: 600; text-transform: capitalize; }
-.df-label { display: block; font-weight: 600; font-size: .9rem; margin: .5rem 0 .25rem; }
+.df-label { display: block; font-weight: 600; font-size: var(--fs-small, 14px); margin: .5rem 0 .25rem; }
 .df-select { min-height: 44px; padding: .35rem .6rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); color: var(--text); font: inherit; margin-bottom: .75rem; max-width: 100%; }
 #dfAmiTable th[scope="row"] { text-transform: none; font-weight: 600; }
 .df-finder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1rem; align-items: end; }
 .df-finder-grid .df-select { width: 100%; }
-.df-finder-check { grid-column: 1 / -1; font-size: .9rem; }
+.df-finder-check { grid-column: 1 / -1; font-size: var(--fs-small, 14px); }
 .df-finder-check label { display: flex; gap: .5rem; align-items: center; min-height: 44px; cursor: pointer; }
 .df-finder-check input { width: 1.1rem; height: 1.1rem; flex: none; }
 .df-find-summary { font-weight: 600; margin: .5rem 0 0; }
-.df-fit { margin: 0 0 .75rem; padding: .5rem .75rem; border-left: 3px solid var(--accent); background: var(--bg2); font-size: .88rem; line-height: 1.5; }
+.df-fit { margin: 0 0 .75rem; padding: .5rem .75rem; border-left: 3px solid var(--accent); background: var(--bg2); font-size: var(--fs-small, 14px); line-height: 1.5; }
 .df-fit p { margin: 0; }
-.df-compare-btn { min-height: 44px; padding: .35rem .9rem; border-radius: var(--radius-sm); border: 1px solid var(--accent); background: var(--card); color: var(--text); font: inherit; font-size: .85rem; cursor: pointer; margin: 0 0 .75rem; }
+.df-compare-btn { min-height: 44px; padding: .35rem .9rem; border-radius: var(--radius-sm); border: 1px solid var(--accent); background: var(--card); color: var(--text); font: inherit; font-size: var(--fs-small, 14px); cursor: pointer; margin: 0 0 .75rem; }
 .df-compare-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .df-compare-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .df-compare { margin-top: 1rem; }
-.df-compare h3 { font-size: 1rem; margin: 0 0 .5rem; }
+.df-compare h3 { font-size: var(--fs-body, 16px); margin: 0 0 .5rem; }
 .df-compare-table th, .df-compare-table td { white-space: normal; vertical-align: top; text-align: left; min-width: 12rem; line-height: 1.45; }
 .df-compare-table thead th { color: var(--text); text-transform: none; }
 .df-compare-table tbody th[scope="row"] { text-transform: none; font-weight: 600; min-width: 9rem; }
@@ -744,7 +744,7 @@ h3 { font-size: 1.05rem; font-weight: 700; }
 <p class="hero-subtitle">
             Statewide figures in tabs: QCTs and DDAs, tax credit projects and awards by year, rent concessions and foreclosures, monthly construction labor and material costs, and a guide to developer funding programs.
         </p>
-<p style="max-width:90ch;color:var(--muted);font-size:.9rem;margin:.5rem 0 0;">This page focuses exclusively on Colorado. It is organised in tabs:</p>
+<p style="max-width:90ch;color:var(--muted);font-size:var(--fs-small, 14px);margin:.5rem 0 0;">This page focuses exclusively on Colorado. It is organised in tabs:</p>
 <ul class="page-tab-summary">
   <li><strong>Deep Dive</strong>: the interactive map of LIHTC projects with HUD Qualified Census Tracts and Difficult Development Areas, plus county AMI gaps, concessions, foreclosures and Colorado-vs-national comparisons.</li>
   <li><strong>Market Signals</strong>: statewide and county demand, supply, affordable inventory and risk indicators.</li>
@@ -754,7 +754,7 @@ h3 { font-size: 1.05rem; font-weight: 700; }
   <li><strong>Market Overview</strong>: the 2026 allocation, credit pricing, metro breakdown and CHFA priorities at a glance.</li>
 </ul>
 <span class="freshness-badge data-reliability-badge" data-freshness="now" aria-label="Data freshness indicator" aria-live="polite"><span class="sr-only">Data is current</span></span>
-<a href="data-status.html" style="font-size:.8125rem;color:var(--link);margin-left:.25rem;">View diagnostics</a>
+<a href="data-status.html" style="font-size:var(--fs-note, 13px);color:var(--link);margin-left:.25rem;">View diagnostics</a>
 <small id="deepDiveDataTimestamp" class="data-timestamp"></small>
 <p>Screen candidate markets in the <a data-workflow-link="deep-dive-opportunities" href="lihtc-opportunity-finder.html">Opportunity Finder</a>, then <a data-workflow-link="deep-dive-jurisdiction" href="select-jurisdiction.html">Select Jurisdiction</a> to start a local housing needs assessment.</p>
 </div>
@@ -792,7 +792,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <div class="callout callout-info" style="margin: 1rem 0 1.5rem;">
   <h3 style="margin-top:0;">Colorado Home Prices, Third Quarter 2026: Flat</h3>
   <p>The Federal Housing Finance Agency's Colorado House Price Index (FHFA series <a href="https://fred.stlouisfed.org/series/COSTHPI" target="_blank" rel="noopener">COSTHPI</a>) rose <strong>0.4% from the third quarter of 2025 to the third quarter of 2026</strong> (848.48 to 851.79), after a 0.3% rise over the year to the second quarter. Colorado home prices have held close to flat since early 2025. Prices are not falling enough to make homes affordable for lower-income households, so the need figures elsewhere on this page still apply. For site-level work, re-run any financial model against current construction costs rather than older estimates.</p>
-  <p style="margin-bottom:0;font-size:.85rem;color:var(--muted);">Source: <a href="https://fred.stlouisfed.org/series/COSTHPI" target="_blank" rel="noopener">FHFA Colorado All-Transactions House Price Index (FRED · COSTHPI)</a>, quarterly, not seasonally adjusted.</p>
+  <p style="margin-bottom:0;font-size:var(--fs-small, 14px);color:var(--muted);">Source: <a href="https://fred.stlouisfed.org/series/COSTHPI" target="_blank" rel="noopener">FHFA Colorado All-Transactions House Price Index (FRED · COSTHPI)</a>, quarterly, not seasonally adjusted.</p>
 </div>
 
 <!-- F118-1 — Intro KPI row was hardcoded snapshot numbers. Now: LIHTC allocation
@@ -923,7 +923,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="map-controls" role="group" aria-label="Map navigation controls">
       <label for="countyGeoSelect" style="gap:.5rem;">
         County:
-        <select id="countyGeoSelect" style="margin-left:.25rem; padding:.2rem .5rem; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:.82rem; min-width:130px;" aria-label="Filter overlays by county"
+        <select id="countyGeoSelect" style="margin-left:.25rem; padding:.2rem .5rem; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:var(--fs-note, 13px); min-width:130px;" aria-label="Filter overlays by county"
                 data-jurisdiction-search data-jurisdiction-search-type="County"
                 data-jurisdiction-search-label="Search map counties"
                 data-jurisdiction-search-placeholder="Type a county name…">
@@ -932,7 +932,7 @@ document.addEventListener('DOMContentLoaded', function () {
       </label>
       <label style="gap:.5rem;">
         Theme:
-        <select id="basemapSelect" style="margin-left:.25rem; padding:.2rem .5rem; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:.82rem;">
+        <select id="basemapSelect" style="margin-left:.25rem; padding:.2rem .5rem; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:var(--fs-note, 13px);">
           <option value="osm" selected="">Streets (OpenStreetMap)</option>
           <option value="satellite">Satellite (Esri)</option>
           <option value="light">Light</option>
@@ -940,20 +940,20 @@ document.addEventListener('DOMContentLoaded', function () {
           <option value="esri-gray">Gray Canvas (Esri)</option>
         </select>
       </label>
-      <span id="map-status" style="font-size:.8125rem; color: var(--muted);"></span>
-      <span id="map-source-date" style="font-size:.8125rem; color: var(--muted); margin-left:0.5rem;" aria-live="polite"></span>
+      <span id="map-status" style="font-size:var(--fs-note, 13px); color: var(--muted);"></span>
+      <span id="map-source-date" style="font-size:var(--fs-note, 13px); color: var(--muted); margin-left:0.5rem;" aria-live="polite"></span>
       <form id="geoSearchForm" role="search" style="display:flex;gap:4px;align-items:center;margin-left:auto;" aria-label="Geocoding search">
-        <label for="geoSearchInput" style="color:var(--muted);font-size:.83rem;font-weight:600;white-space:nowrap;">Search:</label>
+        <label for="geoSearchInput" style="color:var(--muted);font-size:var(--fs-note, 13px);font-weight:600;white-space:nowrap;">Search:</label>
         <input type="search" id="geoSearchInput" placeholder="Address, city, or county…"
-          style="padding:.2rem .55rem;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.82rem;min-width:180px;"
+          style="padding:.2rem .55rem;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:var(--fs-note, 13px);min-width:180px;"
           aria-label="Search for address, city, or county in Colorado">
         <button type="submit"
-          style="padding:.2rem .6rem;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.82rem;cursor:pointer;font-weight:700;"
+          style="padding:.2rem .6rem;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:var(--fs-note, 13px);cursor:pointer;font-weight:700;"
           title="Search (Enter)">Go</button>
       </form>
     </div>
     <div id="coMap"></div>
-    <div id="mapLoadingIndicator" style="display:flex;align-items:center;justify-content:center;gap:10px;padding:.6rem 1rem;font-size:.82rem;color:var(--muted);border-top:1px solid var(--border);background:var(--bg2);" aria-live="polite" aria-label="Map loading status">
+    <div id="mapLoadingIndicator" style="display:flex;align-items:center;justify-content:center;gap:10px;padding:.6rem 1rem;font-size:var(--fs-note, 13px);color:var(--muted);border-top:1px solid var(--border);background:var(--bg2);" aria-live="polite" aria-label="Map loading status">
       <span id="mapLoadingSpinner" style="display:inline-block;width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:mapSpin .7s linear infinite;" aria-hidden="true"></span>
       <span id="mapLoadingText">Loading map data…</span>
     </div>
@@ -968,7 +968,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <button type="button" id="layerToggleAll" class="map-layer-master"
               aria-label="Hide all map layers"
               title="Toggle every map layer off — useful when you want to focus on a single jurisdiction without the LIHTC/QCT/DDA overlay clutter"
-              style="padding:.18rem .6rem;border-radius:14px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent,#fff);font-size:.8125rem;font-weight:700;cursor:pointer;margin-right:.5rem;">
+              style="padding:.18rem .6rem;border-radius:14px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent,#fff);font-size:var(--fs-note, 13px);font-weight:700;cursor:pointer;margin-right:.5rem;">
         Hide all
       </button>
       <label><input type="checkbox" id="layerCounties" checked=""> Counties</label>
@@ -978,7 +978,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <label><input type="checkbox" id="layerDDA" checked=""> DDA 2026</label>
       <label><input type="checkbox" id="filterQCT"> Only QCT projects</label>
       <label><input type="checkbox" id="filterDDA"> Only DDA projects</label>
-      <label><input type="checkbox" id="layerProp123"> Prop 123 jurisdictions <span id="prop123Status" style="margin-left:.35rem;font-size:.8125rem;color: var(--text);"></span></label>
+      <label><input type="checkbox" id="layerProp123"> Prop 123 jurisdictions <span id="prop123Status" style="margin-left:.35rem;font-size:var(--fs-note, 13px);color: var(--text);"></span></label>
     </div>
     <div style="margin-top: 1rem; padding: 1rem; background: var(--color-background-alt, rgba(17,26,36,.65)); border-radius: 8px; border: 1px solid var(--border);">
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: .75rem;">
@@ -999,7 +999,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <span><strong>Places</strong> — Colorado incorporated places</span>
         </div>
       </div>
-      <div style="margin-top:.75rem; font-size: 12px; color: var(--muted); line-height:1.5;">
+      <div style="margin-top:.75rem; font-size: var(--fs-note, 13px); color: var(--muted); line-height:1.5;">
         <strong>Data sources:</strong>
         <a href="https://services3.arcgis.com/gSW3qyxbcpEXSMfe/arcgis/rest/services/HousingTaxCreditProperties_view/FeatureServer/0" target="_blank" rel="noopener">CHFA HousingTaxCreditProperties (live)</a> •
         <a href="https://www.huduser.gov/lihtc/" target="_blank" rel="noopener">HUD LIHTC Database</a> (fallback only) •
@@ -1048,7 +1048,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 <p class="chart-source" id="denverIncomeLimitsSource">Source: <a href="https://www.huduser.gov/portal/datasets/il.html" target="_blank" rel="noopener">HUD <span data-denver-il-year>FY—</span> Income Limits</a>, Denver County (<code>data/hud-fmr-income-limits.json</code>). Area median income, 4-person household: <span data-denver-ami>—</span>. HUD publishes the median for a 4-person household only, so no per-size median is shown.</p>
 <div style="margin-top: 1rem; padding: 1rem; background: rgba(243, 156, 18, 0.1); border-radius: 4px; border-left: 3px solid var(--color-warning);">
-<p style="font-size: 0.875rem; margin: 0; line-height: 1.6;" data-denver-context>
+<p style="font-size: var(--fs-small, 14px); margin: 0; line-height: 1.6;" data-denver-context>
 <strong>Context:</strong> In Denver, one person earning up to the 80% AMI limit is considered "low income" under HUD's definition. The figures load from HUD's current income limits.
                     </p>
 </div>
@@ -1120,36 +1120,36 @@ document.addEventListener('DOMContentLoaded', function () {
   <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:1rem;">
     <div>
       <h2 style="margin:0 0 .2rem;">Colorado AMI Households vs Priced-Affordable Units</h2>
-      <p style="margin:0; color:var(--muted); font-size:.88rem;">
+      <p style="margin:0; color:var(--muted); font-size:var(--fs-small, 14px);">
         Affordability gap by AMI level — households at or below income threshold vs. priced-affordable rental units
       </p>
     </div>
     <div style="display:flex; align-items:center; gap:.6rem; flex-wrap:wrap;">
-      <label for="amiGapCountySelect" style="font-size:.83rem; font-weight:600; color:var(--muted);">County / Region:</label>
-      <select id="amiGapCountySelect" style="padding:.35rem .75rem; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:.85rem; min-width:200px; cursor:pointer;"
+      <label for="amiGapCountySelect" style="font-size:var(--fs-note, 13px); font-weight:600; color:var(--muted);">County / Region:</label>
+      <select id="amiGapCountySelect" style="padding:.35rem .75rem; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:var(--fs-small, 14px); min-width:200px; cursor:pointer;"
               data-jurisdiction-search data-jurisdiction-search-type="County"
               data-jurisdiction-search-label="Search affordability-gap counties"
               data-jurisdiction-search-placeholder="Type a county name…">
         <option value="STATE">Colorado (statewide)</option>
       </select>
-      <button id="amiGapExportBtn" style="padding:.35rem .75rem;font-size:.83rem;border-radius:8px;border:1px solid var(--border);background:var(--bg2);color:var(--text);cursor:pointer;">
+      <button id="amiGapExportBtn" style="padding:.35rem .75rem;font-size:var(--fs-note, 13px);border-radius:8px;border:1px solid var(--border);background:var(--bg2);color:var(--text);cursor:pointer;">
         ⬇ CSV
       </button>
     </div>
   </div>
 
-  <p id="amiGapAvailabilityCaveat" style="margin:0 0 1rem; padding:.75rem 1rem; border-left:3px solid var(--warn); background:var(--bg2); color:var(--muted); font-size:.85rem; line-height:1.55;"></p>
+  <p id="amiGapAvailabilityCaveat" style="margin:0 0 1rem; padding:.75rem 1rem; border-left:3px solid var(--warn); background:var(--bg2); color:var(--muted); font-size:var(--fs-small, 14px); line-height:1.55;"></p>
 
   <!-- Error banner -->
-  <div id="amiGapError" role="alert" style="display:none; padding:.75rem 1rem; margin-bottom:1rem; background:rgba(224,82,82,.1); border:1px solid rgba(224,82,82,.35); border-radius:8px; color:var(--bad,#e05252); font-size:.87rem;"></div>
+  <div id="amiGapError" role="alert" style="display:none; padding:.75rem 1rem; margin-bottom:1rem; background:rgba(224,82,82,.1); border:1px solid rgba(224,82,82,.35); border-radius:8px; color:var(--bad,#e05252); font-size:var(--fs-small, 14px);"></div>
 
   <!-- Metadata bar -->
-  <div id="amiGapMeta" style="font-size:.8125rem; color:var(--faint); margin-bottom:1rem;"></div>
+  <div id="amiGapMeta" style="font-size:var(--fs-note, 13px); color:var(--faint); margin-bottom:1rem;"></div>
 
   <!-- KPI Summary Cards -->
   <div class="kpi-grid" style="margin-bottom:1.25rem;">
     <div class="kpi-card">
-      <div id="amiGapGeoTitle" class="kpi-value" style="font-size:1rem;">Colorado (statewide)</div>
+      <div id="amiGapGeoTitle" class="kpi-value" style="font-size:var(--fs-body, 16px);">Colorado (statewide)</div>
       <div class="kpi-label">Selected Geography</div>
     </div>
     <div class="kpi-card">
@@ -1199,12 +1199,12 @@ document.addEventListener('DOMContentLoaded', function () {
       </div>
       <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:260px; gap:.5rem; padding:1rem;">
         <div id="amiGapCoverage100" style="font-size:2.8rem; font-weight:800; line-height:1; letter-spacing:-.02em;">—</div>
-        <div style="font-size:.85rem; color:var(--muted); text-align:center;">rental units priced at or below 100% AMI affordable threshold per household at that income level</div>
+        <div style="font-size:var(--fs-small, 14px); color:var(--muted); text-align:center;">rental units priced at or below 100% AMI affordable threshold per household at that income level</div>
         <div style="width:100%; max-width:260px; margin-top:.5rem;">
           <div style="height:8px; border-radius:999px; background:var(--border); overflow:hidden;">
             <div id="amiGapCovBar" style="height:100%; border-radius:999px; background:var(--accent); transition:width .4s ease; width:0%"></div>
           </div>
-          <div style="display:flex; justify-content:space-between; font-size:.8125rem; color:var(--faint); margin-top:.3rem;">
+          <div style="display:flex; justify-content:space-between; font-size:var(--fs-note, 13px); color:var(--faint); margin-top:.3rem;">
             <span>0%</span><span>50%</span><span>100%</span>
           </div>
         </div>
@@ -1237,15 +1237,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
   <!-- Methodology -->
   <details style="margin-bottom:.5rem;">
-    <summary style="cursor:pointer; font-size:.85rem; font-weight:600; color:var(--muted); padding:.5rem 0; user-select:none;">
+    <summary style="cursor:pointer; font-size:var(--fs-small, 14px); font-weight:600; color:var(--muted); padding:.5rem 0; user-select:none;">
       📋 Methodology &amp; Data Sources
     </summary>
-    <div id="amiGapMethodology" style="margin-top:.6rem; padding:.9rem 1.1rem; background:var(--bg2); border:1px solid var(--border); border-radius:10px; font-size:.83rem; line-height:1.7; color:var(--muted);">
+    <div id="amiGapMethodology" style="margin-top:.6rem; padding:.9rem 1.1rem; background:var(--bg2); border:1px solid var(--border); border-radius:10px; font-size:var(--fs-note, 13px); line-height:1.7; color:var(--muted);">
     </div>
   </details>
 
-  <div style="font-size:.8125rem; color:var(--faint); margin-top:.5rem;" id="amiGapEndpointRow" hidden="">
-    Data endpoint: <code id="amiGapEndpoint" style="font-size:.8125rem; background:var(--bg2); padding:1px 4px; border-radius:4px;"></code>
+  <div style="font-size:var(--fs-note, 13px); color:var(--faint); margin-top:.5rem;" id="amiGapEndpointRow" hidden="">
+    Data endpoint: <code id="amiGapEndpoint" style="font-size:var(--fs-note, 13px); background:var(--bg2); padding:1px 4px; border-radius:4px;"></code>
   </div>
 
 </section>
@@ -1260,7 +1260,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <!-- F118-1 — STATIC numbers from AAMD/Apartment Insights Q4 2025 (no free API).
      Badge + source link makes it explicit. -->
 <div style="background: rgba(169, 50, 38, 0.05); padding: 2rem; border-left: 4px solid var(--color-error); border-radius: 4px; margin: 2rem 0;">
-<div style="font-size:.8125rem; color: var(--color-text-muted); margin-bottom: .6rem;"><span style="color:var(--good);font-weight:700;">DATA</span> · <a data-aamd-source href="https://www.aamdhq.org/" target="_blank" rel="noopener">AAMD Vacancy &amp; Rent Report</a> · captured quarterly from the published summary</div>
+<div style="font-size:var(--fs-note, 13px); color: var(--color-text-muted); margin-bottom: .6rem;"><span style="color:var(--good);font-weight:700;">DATA</span> · <a data-aamd-source href="https://www.aamdhq.org/" target="_blank" rel="noopener">AAMD Vacancy &amp; Rent Report</a> · captured quarterly from the published summary</div>
 <h3 style="margin-bottom: 1rem;">Vacancy and Concessions, <span data-aamd-vintage></span></h3>
 <p style="line-height: 1.7; margin-bottom: 1rem;" id="cddAamdNarrative">Vacancy and concession figures are read from <a href="data/market/aamd-denver-vacancy.json">the AAMD data file</a>.</p>
 <p style="line-height: 1.7; margin: 0;">
@@ -1297,7 +1297,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <div style="background: var(--bg2); border-radius: 4px; height: 8px;">
 <div style="background: var(--bad); width: 95%; height: 100%; border-radius: 4px;"></div>
 </div>
-<div style="font-size: 0.875rem; color: var(--muted); margin-top: 0.25rem;">Up to 3 months free rent</div>
+<div style="font-size: var(--fs-small, 14px); color: var(--muted); margin-top: 0.25rem;">Up to 3 months free rent</div>
 </div>
 <div style="margin-bottom: 2rem;">
 <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
@@ -1307,7 +1307,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <div style="background: var(--bg2); border-radius: 4px; height: 8px;">
 <div style="background: var(--warn); width: 50%; height: 100%; border-radius: 4px;"></div>
 </div>
-<div style="font-size: 0.875rem; color: var(--muted); margin-top: 0.25rem;">1-2 months free + gift cards</div>
+<div style="font-size: var(--fs-small, 14px); color: var(--muted); margin-top: 0.25rem;">1-2 months free + gift cards</div>
 </div>
 <div style="margin-bottom: 2rem;">
 <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
@@ -1317,14 +1317,14 @@ document.addEventListener('DOMContentLoaded', function () {
 <div style="background: var(--bg2); border-radius: 4px; height: 8px;">
 <div style="background: var(--info); width: 32%; height: 100%; border-radius: 4px;"></div>
 </div>
-<div style="font-size: 0.875rem; color: var(--muted); margin-top: 0.25rem;">Selective incentives + waived fees</div>
+<div style="font-size: var(--fs-small, 14px); color: var(--muted); margin-top: 0.25rem;">Selective incentives + waived fees</div>
 </div>
 </div>
 </div>
 </div>
 <div class="chart-card" style="margin: 2rem 0;">
 <h3 style="margin-bottom: .25rem;">Statewide Concession Comparison</h3>
-<p style="font-size:.8125rem; color: var(--color-text-muted); margin: 0 0 1.5rem;"><span style="color:var(--warn);font-weight:700;">STATIC</span> · <a href="https://www.aamdhq.org/" target="_blank" rel="noopener">AAMD / Apartment Insights Q4 2025</a> · refreshes when AAMD publishes</p>
+<p style="font-size:var(--fs-note, 13px); color: var(--color-text-muted); margin: 0 0 1.5rem;"><span style="color:var(--warn);font-weight:700;">STATIC</span> · <a href="https://www.aamdhq.org/" target="_blank" rel="noopener">AAMD / Apartment Insights Q4 2025</a> · refreshes when AAMD publishes</p>
 <div class="data-table">
 <table>
 <thead>
@@ -1397,25 +1397,25 @@ document.addEventListener('DOMContentLoaded', function () {
 <div style="margin-bottom: 2rem;">
 <div style="font-weight: 600; margin-bottom: 0.5rem;">Overall Risk Level</div>
 <div id="foreclosureRiskLevel" style="font-size: 2rem; color: var(--color-success); font-weight: 700; margin-bottom: 0.5rem;">LOW</div>
-<div id="foreclosureRiskSummary" style="font-size: 0.875rem; color: var(--color-text-light);">FHFA NMDB shows a low statewide foreclosure-process share.</div>
+<div id="foreclosureRiskSummary" style="font-size: var(--fs-small, 14px); color: var(--color-text-light);">FHFA NMDB shows a low statewide foreclosure-process share.</div>
 </div>
 <div style="margin-bottom: 1.5rem;">
 <div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--color-success);">✓ Foreclosure Process</div>
-<div id="foreclosureProcessMetric" style="font-size: 0.875rem; color: var(--color-text-light);">Loading FHFA NMDB foreclosure-process measure…</div>
+<div id="foreclosureProcessMetric" style="font-size: var(--fs-small, 14px); color: var(--color-text-light);">Loading FHFA NMDB foreclosure-process measure…</div>
 </div>
 <div style="margin-bottom: 1.5rem;">
 <div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--color-success);">✓ Employment</div>
-<div style="font-size: 0.875rem; color: var(--color-text-light);">Unemployment at <span id="cddUnemploymentInline">3.7%</span> (BLS LAUS, simple average of county rates)</div>
+<div style="font-size: var(--fs-small, 14px); color: var(--color-text-light);">Unemployment at <span id="cddUnemploymentInline">3.7%</span> (BLS LAUS, simple average of county rates)</div>
 </div>
 <div>
 <div style="font-weight: 600; margin-bottom: 0.5rem; color: var(--color-warning);">⚠ Lead Indicator</div>
-<div id="foreclosureLeadMetric" style="font-size: 0.875rem; color: var(--color-text-light);">Loading serious-delinquency context…</div>
+<div id="foreclosureLeadMetric" style="font-size: var(--fs-small, 14px); color: var(--color-text-light);">Loading serious-delinquency context…</div>
 </div>
 </div>
 </div>
 </div>
 <div style="background: rgba(39, 174, 96, 0.05); padding: 2rem; border-left: 4px solid var(--color-success); border-radius: 4px; margin: 2rem 0;">
-<div style="font-size:.8125rem; color: var(--color-text-muted); margin-bottom: .6rem;"><span style="color:var(--good);font-weight:700;">RAW</span> · data-derived summary from <a href="https://www.fhfa.gov/data/nmdb" target="_blank" rel="noopener">FHFA NMDB</a> statewide mortgage performance · last verified 2026-10-09 · review by 2027-01-07</div>
+<div style="font-size:var(--fs-note, 13px); color: var(--color-text-muted); margin-bottom: .6rem;"><span style="color:var(--good);font-weight:700;">RAW</span> · data-derived summary from <a href="https://www.fhfa.gov/data/nmdb" target="_blank" rel="noopener">FHFA NMDB</a> statewide mortgage performance · last verified 2026-10-09 · review by 2027-01-07</div>
 <h3 style="margin-bottom: 1rem;">Statewide Signal: Low Foreclosure-Process Share</h3>
 <p id="foreclosureNarrative" style="line-height: 1.7; margin-bottom: 1rem;">
                 FHFA NMDB statewide mortgage-performance data show a low foreclosure-process share in Colorado. This fallback source is not county public-trustee filing data.
@@ -1442,7 +1442,7 @@ The <strong>NAHB / Wells Fargo Housing Market Index</strong> is the standard bar
 <p style="line-height:1.7;margin:0 0 1rem;">
 At time of last review, the national HMI sat in the low-to-mid 40s — consistent with elevated mortgage rates, soft buyer traffic, and the concession environment described above. Builders in mountain-west markets (including Colorado) typically track 2–4 points below the national index in periods of high construction wage pressure.
 </p>
-<p style="font-size:.85rem;color:var(--color-text-muted);margin:0;">
+<p style="font-size:var(--fs-small, 14px);color:var(--color-text-muted);margin:0;">
 Read the latest release: <a href="https://www.nahb.org/news-and-economics/housing-economics/indices/housing-market-index" target="_blank" rel="noopener">NAHB Housing Market Index →</a>
 </p>
 </div>
@@ -1455,7 +1455,7 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
 <div style="padding: 2rem 0;">
 <div style="margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--color-border);">
 <div style="font-weight: 600; margin-bottom: 0.75rem; color: var(--color-primary);">Prices and time on market, by metro</div>
-<p style="font-size:.85rem;color:var(--color-text-muted);margin:0 0 .6rem;">Columns marked <strong>2024 (dated)</strong> are kept for comparison and do not change; the <strong>latest</strong> columns update when each source releases new data.</p>
+<p style="font-size:var(--fs-small, 14px);color:var(--color-text-muted);margin:0 0 .6rem;">Columns marked <strong>2024 (dated)</strong> are kept for comparison and do not change; the <strong>latest</strong> columns update when each source releases new data.</p>
 <div class="table-wrap" role="region" tabindex="0" aria-label="Market signals by metro table">
 <table id="cddMetroSignals" aria-describedby="cddMetroSignalsSource">
 <thead><tr>
@@ -1468,15 +1468,15 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
 <tbody id="cddMetroSignalsBody"><tr><td colspan="5">Loading…</td></tr></tbody>
 </table>
 </div>
-<p id="cddDenverRent" style="font-size:.9rem;margin:.6rem 0 0;"></p>
-<p class="data-source" id="cddMetroSignalsSource" style="font-size:.8rem;color:var(--color-text-muted);margin:.5rem 0 0;">Sources: <a href="https://fred.stlouisfed.org/series/ATNHPIUS19740Q" target="_blank" rel="noopener">FHFA all-transactions house price index</a> (quarterly), <a href="https://fred.stlouisfed.org/series/MEDDAYONMAR19740" target="_blank" rel="noopener">Realtor.com median days on market</a> (monthly) and <a href="https://fred.stlouisfed.org/series/CUUSA433SEHA" target="_blank" rel="noopener">BLS CPI rent of primary residence, Denver</a> (annual average, all renters), via FRED; <span id="cddMetroSignalsAsOf">dates shown in each column</span>.</p>
+<p id="cddDenverRent" style="font-size:var(--fs-small, 14px);margin:.6rem 0 0;"></p>
+<p class="data-source" id="cddMetroSignalsSource" style="font-size:var(--fs-note, 13px);color:var(--color-text-muted);margin:.5rem 0 0;">Sources: <a href="https://fred.stlouisfed.org/series/ATNHPIUS19740Q" target="_blank" rel="noopener">FHFA all-transactions house price index</a> (quarterly), <a href="https://fred.stlouisfed.org/series/MEDDAYONMAR19740" target="_blank" rel="noopener">Realtor.com median days on market</a> (monthly) and <a href="https://fred.stlouisfed.org/series/CUUSA433SEHA" target="_blank" rel="noopener">BLS CPI rent of primary residence, Denver</a> (annual average, all renters), via FRED; <span id="cddMetroSignalsAsOf">dates shown in each column</span>.</p>
 </div>
 <div>
 <div style="font-weight: 600; margin-bottom: 0.75rem; color: var(--color-success);">Latest statewide readings</div>
 <ul id="cddOutlookList" style="font-size: 0.9375rem; line-height: 1.7; margin: 0; padding-left: 1.5rem;">
 <li>Colorado market figures are loading.</li>
 </ul>
-<p class="data-source" id="cddOutlookSource" style="font-size:.8rem;color:var(--color-text-muted);margin:.5rem 0 0;">Sources: <a href="https://fred.stlouisfed.org/series/COSTHPI" target="_blank" rel="noopener">FHFA all-transactions house price index, Colorado</a> (quarterly), <a href="https://fred.stlouisfed.org/series/COBPPRIV" target="_blank" rel="noopener">Census Building Permits Survey, Colorado</a> (monthly), <a href="https://fred.stlouisfed.org/series/ACTLISCOUCO" target="_blank" rel="noopener">Realtor.com active listings</a> and <a href="https://fred.stlouisfed.org/series/PRIREDCOUCO" target="_blank" rel="noopener">price-cut counts, Colorado</a> (monthly), via FRED; each line names its own period.</p>
+<p class="data-source" id="cddOutlookSource" style="font-size:var(--fs-note, 13px);color:var(--color-text-muted);margin:.5rem 0 0;">Sources: <a href="https://fred.stlouisfed.org/series/COSTHPI" target="_blank" rel="noopener">FHFA all-transactions house price index, Colorado</a> (quarterly), <a href="https://fred.stlouisfed.org/series/COBPPRIV" target="_blank" rel="noopener">Census Building Permits Survey, Colorado</a> (monthly), <a href="https://fred.stlouisfed.org/series/ACTLISCOUCO" target="_blank" rel="noopener">Realtor.com active listings</a> and <a href="https://fred.stlouisfed.org/series/PRIREDCOUCO" target="_blank" rel="noopener">price-cut counts, Colorado</a> (monthly), via FRED; each line names its own period.</p>
 </div>
 </div>
 </div>
@@ -1498,7 +1498,7 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
         <canvas id="chartLihtcTimeline" role="img" aria-label="Bar chart: LIHTC units in Colorado by CHFA award year" data-source="CHFA LIHTC feed (LI_UNITS by AwardYear)" data-source-url="data/chfa-lihtc.json" data-source-id="chfa-lihtc" data-source-type="raw"></canvas>
         <p class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Annual LIHTC allocation counts are shown in the bar chart above.</p>
       </div>
-      <p id="lihtcTimelineSourceNote" style="display:none;font-size:.8125rem;color:var(--muted);margin-top:.25rem;font-style:italic;"></p>
+      <p id="lihtcTimelineSourceNote" style="display:none;font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.25rem;font-style:italic;"></p>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════
@@ -1534,7 +1534,7 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
   <!-- Tab 2: State Comparison -->
   <div class="tab-panel" id="tab-state-comparison" role="tabpanel" aria-labelledby="tab-btn-state-comparison">
 <h2 style="margin-bottom:.5rem;">Colorado Snapshot</h2>
-<p style="color:var(--muted);font-size:.95rem;margin:0 0 1.5rem;max-width:80ch;">
+<p style="color:var(--muted);font-size:var(--fs-body, 16px);margin:0 0 1.5rem;max-width:80ch;">
   Colorado's credit ceiling, credit per resident, vacancy, credit pricing, employment and
   foreclosure risk. Each card links its source.
 </p>
@@ -1551,39 +1551,39 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
 <div class="comparison-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: .65rem;">
 <!-- Colorado's 2026 federal 9% credit ceiling, from data/allocations.json -->
 <div style="padding: .8rem .7rem; background: var(--color-background-alt); border-radius: 8px; text-align: center;">
-<div style="font-size: .8125rem; color: var(--color-text-muted); margin-bottom: 0.3rem; line-height: 1.2;">Colorado 9% Credit Ceiling (2026)</div>
-<div style="font-size: 1.4rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.15rem;" id="cddCoCeiling">—</div>
-<div style="font-size: .8125rem; color: var(--color-text-muted); line-height: 1.25;">Yearly credit, before carryforward and returns · <a href="https://www.irs.gov/irb/2026-15_IRB" target="_blank" rel="noopener">IRS Notice 2026-22</a></div>
+<div style="font-size: var(--fs-note, 13px); color: var(--color-text-muted); margin-bottom: 0.3rem; line-height: 1.2;">Colorado 9% Credit Ceiling (2026)</div>
+<div style="font-size: var(--fs-h2, 22px); font-weight: 700; color: var(--color-primary); margin-bottom: 0.15rem;" id="cddCoCeiling">—</div>
+<div style="font-size: var(--fs-note, 13px); color: var(--color-text-muted); line-height: 1.25;">Yearly credit, before carryforward and returns · <a href="https://www.irs.gov/irb/2026-15_IRB" target="_blank" rel="noopener">IRS Notice 2026-22</a></div>
 </div>
 <!-- LIHTC Allocation Per Capita — computed live from CHFA + BLS pop -->
 <div style="padding: .8rem .7rem; background: var(--color-background-alt); border-radius: 8px; text-align: center;">
-<div style="font-size: .8125rem; color: var(--color-text-muted); margin-bottom: 0.3rem; line-height: 1.2;">Federal Credit per Resident (2026)</div>
-<div style="font-size: 1.4rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.15rem;" id="cddLihtcPerCap">—</div>
-<div style="font-size: .8125rem; color: var(--color-text-muted); line-height: 1.25;"><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2025-32</a></div>
+<div style="font-size: var(--fs-note, 13px); color: var(--color-text-muted); margin-bottom: 0.3rem; line-height: 1.2;">Federal Credit per Resident (2026)</div>
+<div style="font-size: var(--fs-h2, 22px); font-weight: 700; color: var(--color-primary); margin-bottom: 0.15rem;" id="cddLihtcPerCap">—</div>
+<div style="font-size: var(--fs-note, 13px); color: var(--color-text-muted); line-height: 1.25;"><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2025-32</a></div>
 </div>
 <!-- Multifamily vacancy: metro stabilized rate from data/market/aamd-denver-vacancy.json. -->
 <div style="padding: .8rem .7rem; background: var(--color-background-alt); border-radius: 8px; text-align: center;">
-<div style="font-size: .8125rem; color: var(--color-text-muted); margin-bottom: 0.3rem; line-height: 1.2;">Multifamily Vacancy Rate</div>
-<div style="font-size: 1.4rem; font-weight: 700; color: var(--color-error); margin-bottom: 0.15rem;" id="cddAamdVacancyStrip">—</div>
-<div style="font-size: .8125rem; color: var(--color-text-muted); line-height: 1.25;"><span style="color:var(--good);font-weight:700;">DATA</span> · <a data-aamd-source href="https://www.aamdhq.org/" target="_blank" rel="noopener">AAMD <span data-aamd-vintage></span></a> · Metro Denver</div>
+<div style="font-size: var(--fs-note, 13px); color: var(--color-text-muted); margin-bottom: 0.3rem; line-height: 1.2;">Multifamily Vacancy Rate</div>
+<div style="font-size: var(--fs-h2, 22px); font-weight: 700; color: var(--color-error); margin-bottom: 0.15rem;" id="cddAamdVacancyStrip">—</div>
+<div style="font-size: var(--fs-note, 13px); color: var(--color-text-muted); line-height: 1.25;"><span style="color:var(--good);font-weight:700;">DATA</span> · <a data-aamd-source href="https://www.aamdhq.org/" target="_blank" rel="noopener">AAMD <span data-aamd-vintage></span></a> · Metro Denver</div>
 </div>
 <!-- Credit pricing: Novogradac's Colorado median, with the national 9% average as a market reference -->
 <div style="padding: .8rem .7rem; background: var(--color-background-alt); border-radius: 8px; text-align: center;">
-<div style="font-size: .8125rem; color: var(--color-text-muted); margin-bottom: 0.3rem; line-height: 1.2;">Credit Pricing (Colorado)</div>
-<div style="font-size: 1.4rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.15rem;" data-equity-price="co">—</div>
-<div style="font-size: .8125rem; color: var(--color-text-muted); line-height: 1.25;">Median, all credit types · 9% market reference <span data-equity-price="nine">—</span> · <a href="https://www.novoco.com/resource-centers/affordable-housing-tax-credits/lihtc-equity-pricing-trends" target="_blank" rel="noopener">Novogradac <span data-equity-vintage></span></a></div>
+<div style="font-size: var(--fs-note, 13px); color: var(--color-text-muted); margin-bottom: 0.3rem; line-height: 1.2;">Credit Pricing (Colorado)</div>
+<div style="font-size: var(--fs-h2, 22px); font-weight: 700; color: var(--color-primary); margin-bottom: 0.15rem;" data-equity-price="co">—</div>
+<div style="font-size: var(--fs-note, 13px); color: var(--color-text-muted); line-height: 1.25;">Median, all credit types · 9% market reference <span data-equity-price="nine">—</span> · <a href="https://www.novoco.com/resource-centers/affordable-housing-tax-credits/lihtc-equity-pricing-trends" target="_blank" rel="noopener">Novogradac <span data-equity-vintage></span></a></div>
 </div>
 <!-- Unemployment — LIVE via BLS LAUS (existing wiring) -->
 <div style="padding: .8rem .7rem; background: var(--color-background-alt); border-radius: 8px; text-align: center;">
-<div style="font-size: .8125rem; color: var(--color-text-muted); margin-bottom: 0.3rem; line-height: 1.2;">Unemployment Rate</div>
-<div style="font-size: 1.4rem; font-weight: 700; color: var(--color-success); margin-bottom: 0.15rem;" id="cddUnemploymentStat">—</div>
-<div style="font-size: .8125rem; color: var(--color-text-muted); line-height: 1.25;"><span style="color:var(--good);font-weight:700;">LIVE</span> · <a href="https://www.bls.gov/lau/" target="_blank" rel="noopener">BLS LAUS</a> · simple average of county rates</div>
+<div style="font-size: var(--fs-note, 13px); color: var(--color-text-muted); margin-bottom: 0.3rem; line-height: 1.2;">Unemployment Rate</div>
+<div style="font-size: var(--fs-h2, 22px); font-weight: 700; color: var(--color-success); margin-bottom: 0.15rem;" id="cddUnemploymentStat">—</div>
+<div style="font-size: var(--fs-note, 13px); color: var(--color-text-muted); line-height: 1.25;"><span style="color:var(--good);font-weight:700;">LIVE</span> · <a href="https://www.bls.gov/lau/" target="_blank" rel="noopener">BLS LAUS</a> · simple average of county rates</div>
 </div>
 <!-- Foreclosure Risk — FHFA NMDB statewide mortgage-performance file carries the numeric trend -->
 <div style="padding: .8rem .7rem; background: var(--color-background-alt); border-radius: 8px; text-align: center;">
-<div style="font-size: .8125rem; color: var(--color-text-muted); margin-bottom: 0.3rem; line-height: 1.2;">Foreclosure Risk</div>
-<div id="foreclosureRiskTile" style="font-size: 1.4rem; font-weight: 700; color: var(--color-success); margin-bottom: 0.15rem;">LOW</div>
-<div style="font-size: .8125rem; color: var(--color-text-muted); line-height: 1.25;"><span style="color:var(--good);font-weight:700;">RAW</span> · <a href="https://www.fhfa.gov/data/nmdb" target="_blank" rel="noopener">FHFA NMDB</a> · chart below</div>
+<div style="font-size: var(--fs-note, 13px); color: var(--color-text-muted); margin-bottom: 0.3rem; line-height: 1.2;">Foreclosure Risk</div>
+<div id="foreclosureRiskTile" style="font-size: var(--fs-h2, 22px); font-weight: 700; color: var(--color-success); margin-bottom: 0.15rem;">LOW</div>
+<div style="font-size: var(--fs-note, 13px); color: var(--color-text-muted); line-height: 1.25;"><span style="color:var(--good);font-weight:700;">RAW</span> · <a href="https://www.fhfa.gov/data/nmdb" target="_blank" rel="noopener">FHFA NMDB</a> · chart below</div>
 </div>
 </div>
 
@@ -1637,7 +1637,7 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
   <li><a href="https://coloradorealtors.com/market-trends/" target="_blank" rel="noopener">Colorado Association of REALTORS (CAR)</a> — 2025 Market Trends Report, concessions data, foreclosure data</li>
 </ul>
 <div style="padding: 1.5rem; background: rgba(243, 156, 18, 0.1); border-left: 3px solid var(--color-warning); border-radius: 4px; margin-top: 1.5rem;">
-<p style="font-size: 0.875rem; line-height: 1.7; margin: 0;">
+<p style="font-size: var(--fs-small, 14px); line-height: 1.7; margin: 0;">
 <strong>Disclaimer:</strong> This analysis aggregates data from multiple authoritative sources for informational purposes. Market conditions change rapidly. Developers and investors should conduct independent due diligence, verify current pricing and incentives, and consult qualified professionals for project-specific guidance. DDA/QCT designations shown are based on 2026 HUD designations effective January 1, 2026.
                 </p>
 </div>
@@ -1663,11 +1663,11 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
         </p>
       </div>
       <div style="padding: 0 1.25rem 1.25rem;">
-        <p style="margin:0 0 .5rem;color:var(--muted);font-size:.92rem;">
+        <p style="margin:0 0 .5rem;color:var(--muted);font-size:var(--fs-small, 14px);">
           Data source: Colorado Department of Local Affairs (DOLA) / Division of Housing. Learn more:
           <a href="https://cdola.colorado.gov/prop123" target="_blank" rel="noopener">cdola.colorado.gov/prop123</a>
         </p>
-        <div id="prop123Summary" style="font-size:.9rem;color:var(--text);margin:.25rem 0 1rem;"></div>
+        <div id="prop123Summary" style="font-size:var(--fs-small, 14px);color:var(--text);margin:.25rem 0 1rem;"></div>
         <div class="data-table">
           <table aria-label="Prop 123 jurisdictions list" data-export="dd-prop123">
             <thead>
@@ -1697,12 +1697,12 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
        ═══════════════════════════════════════════════════════════════ -->
   <section id="carMarketSection" aria-label="CAR Market Data" style="margin:2.5rem 0;">
     <h2>Colorado Market Conditions <small style="font-size:.7em;font-weight:400;color:var(--muted);">— CAR</small></h2>
-    <p style="color:var(--muted);font-size:.88rem;margin-bottom:1rem;">
+    <p style="color:var(--muted);font-size:var(--fs-small, 14px);margin-bottom:1rem;">
       Statewide metrics from the Colorado Association of REALTORS monthly market report.
-      <span id="carFreshness" style="font-size:.8125rem;color: var(--text);"></span>
+      <span id="carFreshness" style="font-size:var(--fs-note, 13px);color: var(--text);"></span>
     </p>
-    <div id="carMarketLoading" style="color:var(--muted);font-size:.88rem;padding:.5rem 0;">Loading CAR market data…</div>
-    <div id="carMarketError" role="alert" style="display:none;padding:.75rem 1rem;background:rgba(224,82,82,.08);border:1px solid rgba(224,82,82,.3);border-radius:8px;color:var(--bad,#e05252);font-size:.87rem;margin-bottom:1rem;"></div>
+    <div id="carMarketLoading" style="color:var(--muted);font-size:var(--fs-small, 14px);padding:.5rem 0;">Loading CAR market data…</div>
+    <div id="carMarketError" role="alert" style="display:none;padding:.75rem 1rem;background:rgba(224,82,82,.08);border:1px solid rgba(224,82,82,.3);border-radius:8px;color:var(--bad,#e05252);font-size:var(--fs-small, 14px);margin-bottom:1rem;"></div>
     <div id="carMarketContent" style="display:none;">
       <div class="kpi-grid" style="margin-bottom:1rem;">
         <div class="kpi-card">
@@ -1737,15 +1737,15 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
       Mortgage Credit Access (HMDA)
       <small style="font-size:.7em;font-weight:400;color:var(--muted);">— CFPB</small>
     </h2>
-    <p style="color:var(--muted);font-size:.88rem;margin-bottom:1rem;">
+    <p style="color:var(--muted);font-size:var(--fs-small, 14px);margin-bottom:1rem;">
       Origination volume, denial rates, and multifamily mortgage activity from the federal Home Mortgage
       Disclosure Act database — the gold-standard public source for credit access at county level.
       A rising denial rate or falling origination count signals tightening credit, which precedes a
       slowdown in multifamily starts and reduced demand for LIHTC bond execution.
-      <span id="hmdaFreshness" style="font-size:.8125rem;color: var(--text);"></span>
+      <span id="hmdaFreshness" style="font-size:var(--fs-note, 13px);color: var(--text);"></span>
     </p>
-    <div id="hmdaLoading" style="color:var(--muted);font-size:.88rem;padding:.5rem 0;">Loading HMDA data…</div>
-    <div id="hmdaError" role="alert" style="display:none;padding:.75rem 1rem;background:rgba(224,82,82,.08);border:1px solid rgba(224,82,82,.3);border-radius:8px;color:var(--bad,#e05252);font-size:.87rem;margin-bottom:1rem;"></div>
+    <div id="hmdaLoading" style="color:var(--muted);font-size:var(--fs-small, 14px);padding:.5rem 0;">Loading HMDA data…</div>
+    <div id="hmdaError" role="alert" style="display:none;padding:.75rem 1rem;background:rgba(224,82,82,.08);border:1px solid rgba(224,82,82,.3);border-radius:8px;color:var(--bad,#e05252);font-size:var(--fs-small, 14px);margin-bottom:1rem;"></div>
     <div id="hmdaContent" style="display:none;">
       <!-- 4 KPI cards: state-level latest year -->
       <div class="kpi-grid" style="margin-bottom:1rem;">
@@ -1753,31 +1753,31 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
           <div id="hmdaOriginations" class="kpi-value">—</div>
           <div class="kpi-label">Originations (CO, latest year)</div>
           <div class="kpi-source"><a href="https://ffiec.cfpb.gov/data-browser/" target="_blank" rel="noopener">CFPB HMDA</a></div>
-          <div id="hmdaOriginationsDelta" style="font-size:.8125rem;color:var(--muted);margin-top:.25rem;">—</div>
+          <div id="hmdaOriginationsDelta" style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.25rem;">—</div>
         </div>
         <div class="kpi-card">
           <div id="hmdaDenialRate" class="kpi-value">—</div>
           <div class="kpi-label">Denial Rate</div>
           <div class="kpi-source"><a href="https://ffiec.cfpb.gov/data-browser/" target="_blank" rel="noopener">CFPB HMDA</a></div>
-          <div id="hmdaDenialRateDelta" style="font-size:.8125rem;color:var(--muted);margin-top:.25rem;">—</div>
+          <div id="hmdaDenialRateDelta" style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.25rem;">—</div>
         </div>
         <div class="kpi-card">
           <div id="hmdaMeanLoan" class="kpi-value">—</div>
           <div class="kpi-label">Mean Loan Amount</div>
           <div class="kpi-source"><a href="https://ffiec.cfpb.gov/data-browser/" target="_blank" rel="noopener">CFPB HMDA</a></div>
-          <div id="hmdaMeanLoanDelta" style="font-size:.8125rem;color:var(--muted);margin-top:.25rem;">—</div>
+          <div id="hmdaMeanLoanDelta" style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.25rem;">—</div>
         </div>
         <div class="kpi-card">
           <div id="hmdaMultifamily" class="kpi-value">—</div>
           <div class="kpi-label">Multifamily Originations <small style="font-size:.7em;color:var(--muted);">(LIHTC-adjacent)</small></div>
           <div class="kpi-source"><a href="https://ffiec.cfpb.gov/data-browser/" target="_blank" rel="noopener">CFPB HMDA</a></div>
-          <div id="hmdaMultifamilyDelta" style="font-size:.8125rem;color:var(--muted);margin-top:.25rem;">—</div>
+          <div id="hmdaMultifamilyDelta" style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.25rem;">—</div>
         </div>
       </div>
       <!-- Top 10 counties by origination volume -->
       <h3 style="margin:1rem 0 .5rem;">Top 10 Counties by Origination Volume (latest year)</h3>
       <div class="data-table" id="hmdaCountyTableWrap" style="overflow-x:auto;"></div>
-      <p style="font-size:.8125rem;color:var(--muted);margin-top:.75rem;">
+      <p style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.75rem;">
         Source: <a href="https://ffiec.cfpb.gov/data-browser/" target="_blank" rel="noopener">CFPB HMDA Data Browser</a>.
         Denial rate = denials / (originations + approved-not-accepted + denials). Mean loan amount is
         sum / count (true median requires record-level data). Multifamily = HMDA dwelling-category
@@ -1815,9 +1815,9 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
       </div>
       <div id="affRatioMapWrap" style="position:relative;">
         <div id="affRatioMap" role="img" aria-label="Dot map showing median gross rent as percent of household income by census tract" style="height:400px;border-radius:6px;overflow:hidden;background:var(--card);"></div>
-        <div id="affRatioMapStatus" style="padding:.5rem 0;font-size:.85rem;color:var(--muted);"></div>
+        <div id="affRatioMapStatus" style="padding:.5rem 0;font-size:var(--fs-small, 14px);color:var(--muted);"></div>
         <!-- Legend -->
-        <div id="affRatioLegend" style="display:flex;gap:1rem;flex-wrap:wrap;padding:.5rem 0;font-size:.82rem;color:var(--text);">
+        <div id="affRatioLegend" style="display:flex;gap:1rem;flex-wrap:wrap;padding:.5rem 0;font-size:var(--fs-note, 13px);color:var(--text);">
           <span><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#2ca25f;margin-right:4px;vertical-align:middle;"></span>Under 25%</span>
           <span><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#f0ab00;margin-right:4px;vertical-align:middle;"></span>25–29% — Near the 30% line</span>
           <span><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#e07b00;margin-right:4px;vertical-align:middle;"></span>30–49% — Cost-burdened</span>
@@ -1836,9 +1836,9 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
         </p>
       </div>
       <div id="affBurdenMap" role="img" aria-label="Choropleth county map: share of renter households paying more than 30 percent of income on housing" style="height:400px;border-radius:6px;overflow:hidden;background:var(--card);"></div>
-      <div id="affBurdenMapStatus" style="padding:.5rem 0;font-size:.85rem;color:var(--muted);"></div>
+      <div id="affBurdenMapStatus" style="padding:.5rem 0;font-size:var(--fs-small, 14px);color:var(--muted);"></div>
       <!-- Legend -->
-      <div id="affBurdenLegend" style="display:flex;gap:1rem;flex-wrap:wrap;padding:.5rem 0;font-size:.82rem;color:var(--text);">
+      <div id="affBurdenLegend" style="display:flex;gap:1rem;flex-wrap:wrap;padding:.5rem 0;font-size:var(--fs-note, 13px);color:var(--text);">
         <span><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#c6dbef;margin-right:4px;vertical-align:middle;"></span>&lt;40%</span>
         <span><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#6baed6;margin-right:4px;vertical-align:middle;"></span>40–50%</span>
         <span><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#2171b5;margin-right:4px;vertical-align:middle;"></span>50–60%</span>
@@ -1878,8 +1878,8 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
     <!-- Section D: Methodology Note -->
     <section style="margin-bottom:2rem;">
       <details style="border:1px solid var(--border);border-radius:6px;padding:.75rem 1.25rem;">
-        <summary style="cursor:pointer;font-weight:600;color:var(--text);font-size:.95rem;">Data Sources &amp; Methodology</summary>
-        <div style="padding:.75rem 0 .25rem;font-size:.88rem;color:var(--muted);line-height:1.7;">
+        <summary style="cursor:pointer;font-weight:600;color:var(--text);font-size:var(--fs-body, 16px);">Data Sources &amp; Methodology</summary>
+        <div style="padding:.75rem 0 .25rem;font-size:var(--fs-small, 14px);color:var(--muted);line-height:1.7;">
           <ul style="margin:.5rem 0;padding-left:1.4rem;">
             <li><strong>ACS 5-year tract-level estimates</strong> — American Community Survey (U.S. Census Bureau), ACS 2020–2024 5-year estimates. Fields used: median gross rent, median household income, cost burden rate. 1,447 Colorado census tracts.</li>
             <li><strong>CHAS data (HUD)</strong> — HUD Comprehensive Housing Affordability Strategy, 2018–2022 5-year estimates (most recent release, Dec 2025). County-level counts of renter households by AMI tier and cost-burden status.</li>
@@ -2009,22 +2009,22 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
       <div class="risk-card">
         <div class="risk-label">Vacancy Proxy</div>
         <div class="risk-value" id="riskVacancy">—</div>
-        <div style="font-size:.8125rem;color:var(--faint);margin-top:.25rem;">ACS B25004 vacancy rate</div>
+        <div style="font-size:var(--fs-note, 13px);color:var(--faint);margin-top:.25rem;">ACS B25004 vacancy rate</div>
       </div>
       <div class="risk-card">
         <div class="risk-label">Rent Trend (Proxy)</div>
         <div class="risk-value" id="riskRentTrend">—</div>
-        <div style="font-size:.8125rem;color:var(--faint);margin-top:.25rem;">Median gross rent YoY (ACS)</div>
+        <div style="font-size:var(--fs-note, 13px);color:var(--faint);margin-top:.25rem;">Median gross rent YoY (ACS)</div>
       </div>
       <div class="risk-card">
         <div class="risk-label">Pipeline Pressure</div>
         <div class="risk-value" id="riskPipeline">—</div>
-        <div style="font-size:.8125rem;color:var(--faint);margin-top:.25rem;">Tax credit projects per 1,000 households</div>
+        <div style="font-size:var(--fs-note, 13px);color:var(--faint);margin-top:.25rem;">Tax credit projects per 1,000 households</div>
       </div>
       <div class="risk-card">
         <div class="risk-label">Affordability Gap</div>
         <div class="risk-value" id="riskAffordGap">—</div>
-        <div style="font-size:.8125rem;color:var(--faint);margin-top:.25rem;">60% AMI rent vs market rent</div>
+        <div style="font-size:var(--fs-note, 13px);color:var(--faint);margin-top:.25rem;">60% AMI rent vs market rent</div>
       </div>
     </div>
     <p class="data-note">Risk indicators are proxies derived from public Census and FRED data. Not a substitute for a full market study.</p>
@@ -2048,7 +2048,7 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
       </div>
     </div>
     <h3 style="margin-top:1rem;">Key Policy Resources</h3>
-    <ul style="font-size:.9rem;line-height:2;padding-left:1.25rem;color:var(--text);">
+    <ul style="font-size:var(--fs-small, 14px);line-height:2;padding-left:1.25rem;color:var(--text);">
       <li><a href="https://cdola.colorado.gov/prop123" target="_blank" rel="noopener">DOLA Prop 123 — Commitment Filings</a></li>
       <li><a href="https://www.huduser.gov/portal/datasets/lihtc.html" target="_blank" rel="noopener">HUD LIHTC Database</a></li>
       <li><a href="https://www.chfainfo.com" target="_blank" rel="noopener">CHFA — Colorado Housing &amp; Finance Authority</a></li>
@@ -2109,21 +2109,21 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
   <!-- 8. Site Selection Tool Entry Point -->
   <section class="mi-section" aria-labelledby="sitesel-heading">
     <h2 id="sitesel-heading">📍 Site Selection Tool</h2>
-    <p style="font-size:.9rem;color:var(--text);line-height:1.7;">
+    <p style="font-size:var(--fs-small, 14px);color:var(--text);line-height:1.7;">
       Ready to evaluate a specific site? The Market Analysis step draws a primary market area around it
       and computes the PMA and site-selection scores. Members see the full method on the member site.
       For statewide LIHTC, Prop 123 and DDA / QCT map layers, see the Deep Dive tab of this page.
     </p>
     <a data-workflow-link="intelligence-market" href="deal-market-analysis.html" class="site-entry-cta" aria-label="Go to Market Analysis to score a site">
       <strong data-page-name>Market Analysis</strong>
-      <span style="font-size:.85rem;opacity:.8;">Primary market area · PMA score · capture rate · QCT / DDA check</span>
+      <span style="font-size:var(--fs-small, 14px);opacity:.8;">Primary market area · PMA score · capture rate · QCT / DDA check</span>
     </a>
   </section>
 
   <!-- Consolidated Data Sources -->
   <section class="mi-section" aria-labelledby="sources-heading" style="border-top:1px solid var(--border);padding-top:1.5rem;">
     <h2 id="sources-heading">Data Sources</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px, 100%),1fr));gap:6px 16px;font-size:.85rem">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px, 100%),1fr));gap:6px 16px;font-size:var(--fs-small, 14px)">
       <div><strong>ACS 5-Year</strong> — <a href="https://www.census.gov/programs-surveys/acs" target="_blank" rel="noopener">Census Bureau</a> (B25070, B25014, B11001)</div>
       <div><strong>HUD LIHTC</strong> — <a href="https://lihtc.huduser.gov/" target="_blank" rel="noopener">Tax Credit Database</a></div>
       <div><strong>CHFA</strong> — <a href="https://www.chfainfo.com/" target="_blank" rel="noopener">Colorado Housing Finance Authority</a></div>
@@ -2132,7 +2132,7 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
       <div><strong>Prop 123</strong> — <a href="https://cdola.colorado.gov/commitment-filings" target="_blank" rel="noopener">DOLA Commitment Filings</a></div>
       <div><strong>LEHD/LODES</strong> — <a href="https://lehd.ces.census.gov/data/" target="_blank" rel="noopener">Commuting Flows</a></div>
     </div>
-    <p style="margin-top:.8rem;font-size:.82rem;color:var(--muted)">
+    <p style="margin-top:.8rem;font-size:var(--fs-note, 13px);color:var(--muted)">
       <a href="dashboard-data-sources-ui.html">Full data sources inventory</a> ·
       <a href="data-status.html">Data freshness status</a>
     </p>
@@ -2341,7 +2341,7 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
     <div id="chfaTable"></div>
     <div id="dealStats"></div>
     <div id="chfaStats"></div>
-    <p style="font-size:.8125rem;color:var(--faint);margin:.75rem 0 0;">
+    <p style="font-size:var(--fs-note, 13px);color:var(--faint);margin:.75rem 0 0;">
       Chart and typical-deal figures: <a href="data/chfa-lihtc.json">chfa-lihtc.json</a> (CHFA live feed).
       2026 round figures: <a href="data/affordable-housing/chfa-awards/2026-round-two.json">2026-round-two.json</a> and
       <a href="data/affordable-housing/chfa-awards/2026-round-one.json">2026-round-one.json</a>,
@@ -2369,7 +2369,7 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
     </div>
     <div id="stockTable"></div>
     <div id="stockStats"></div>
-    <p style="font-size:.8125rem;color:var(--faint);margin:.75rem 0 0;">
+    <p style="font-size:var(--fs-note, 13px);color:var(--faint);margin:.75rem 0 0;">
       Source: <a href="data/chfa-lihtc.json">chfa-lihtc.json</a>
       (CHFA HousingTaxCreditProperties live feed, <span data-chfa-series-source>coverage unavailable until loaded</span>) &middot; cross-reference
       <a href="https://www.huduser.gov/portal/datasets/lihtc.html" target="_blank" rel="noopener">HUD LIHTC database</a>
@@ -2396,7 +2396,7 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
     <div id="sizePeriodTable"></div>
     <div id="sizeBandTable"></div>
     <div id="sizeCountyTable"></div>
-    <p style="font-size:.8125rem;color:var(--faint);margin:.75rem 0 0;">
+    <p style="font-size:var(--fs-note, 13px);color:var(--faint);margin:.75rem 0 0;">
       Source: <a href="data/chfa-lihtc.json">chfa-lihtc.json</a> (CHFA HousingTaxCreditProperties live feed).
       Years are award years, not opening years. Units are total units (N_UNITS), including any market-rate units.
     </p>
@@ -2424,7 +2424,7 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
         <input id="benchUnits" type="number" min="0" step="5" placeholder="e.g. 60" aria-label="Target unit count for peer comparison">
       </label>
     </div>
-    <p id="benchSummary" style="font-size:.85rem;color:var(--muted);margin:0 0 .5rem;"></p>
+    <p id="benchSummary" style="font-size:var(--fs-small, 14px);color:var(--muted);margin:0 0 .5rem;"></p>
     <div style="overflow-x:auto;">
       <table class="ht-bench-table" data-export="dd-peer-benchmark">
         <thead>
@@ -2441,7 +2441,7 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
         </tbody>
       </table>
     </div>
-    <p style="font-size:.8125rem;color:var(--faint);margin:.75rem 0 0;">
+    <p style="font-size:var(--fs-note, 13px);color:var(--faint);margin:.75rem 0 0;">
       Top 20 closest-size peers shown. For full county project detail, see the
       <a href="chfa-portfolio.html">CHFA Portfolio</a> page.
     </p>
@@ -2459,27 +2459,27 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
     <div class="stat-card">
       <div class="stat-value" id="moAllocation">—</div>
       <div class="stat-label">2026 Round 1 Credit Awards</div>
-      <div style="font-size:.8125rem; color: var(--color-text-muted); margin-top:.25rem;"><span style="color:var(--good);font-weight:700;">LIVE</span> · federal + state credits, <a href="https://www.chfainfo.com/rental-housing/housing-credit" target="_blank" rel="noopener">CHFA 2026 Round 1</a></div>
+      <div style="font-size:var(--fs-note, 13px); color: var(--color-text-muted); margin-top:.25rem;"><span style="color:var(--good);font-weight:700;">LIVE</span> · federal + state credits, <a href="https://www.chfainfo.com/rental-housing/housing-credit" target="_blank" rel="noopener">CHFA 2026 Round 1</a></div>
     </div>
     <div class="stat-card">
       <div class="stat-value" id="moAllocation2">—</div>
       <div class="stat-label">2026 Round 2 Credit Awards</div>
-      <div style="font-size:.8125rem; color: var(--color-text-muted); margin-top:.25rem;"><span style="color:var(--good);font-weight:700;">LIVE</span> · federal 4% + state credits, <a href="https://www.chfainfo.com/rental-housing/housing-credit/2026-round-two-award-descriptions" target="_blank" rel="noopener">CHFA 2026 Round 2</a></div>
+      <div style="font-size:var(--fs-note, 13px); color: var(--color-text-muted); margin-top:.25rem;"><span style="color:var(--good);font-weight:700;">LIVE</span> · federal 4% + state credits, <a href="https://www.chfainfo.com/rental-housing/housing-credit/2026-round-two-award-descriptions" target="_blank" rel="noopener">CHFA 2026 Round 2</a></div>
     </div>
     <div class="stat-card">
       <div class="stat-value" id="moActiveProjects">—</div>
       <div class="stat-label">CHFA Tax-Credit Properties</div>
-      <div style="font-size:.8125rem; color: var(--color-text-muted); margin-top:.25rem;"><span style="color:var(--good);font-weight:700;">LIVE</span> · <a href="https://www.chfainfo.com/rental-housing/housing-credit" target="_blank" rel="noopener">CHFA</a></div>
+      <div style="font-size:var(--fs-note, 13px); color: var(--color-text-muted); margin-top:.25rem;"><span style="color:var(--good);font-weight:700;">LIVE</span> · <a href="https://www.chfainfo.com/rental-housing/housing-credit" target="_blank" rel="noopener">CHFA</a></div>
     </div>
     <div class="stat-card">
       <div class="stat-value" id="moTotalLiUnits">—</div>
       <div class="stat-label">Total Low-Income Units</div>
-      <div style="font-size:.8125rem; color: var(--color-text-muted); margin-top:.25rem;"><span style="color:var(--good);font-weight:700;">LIVE</span> · CHFA portfolio sum</div>
+      <div style="font-size:var(--fs-note, 13px); color: var(--color-text-muted); margin-top:.25rem;"><span style="color:var(--good);font-weight:700;">LIVE</span> · CHFA portfolio sum</div>
     </div>
     <div class="stat-card">
       <div class="stat-value" id="moPerCapita">—</div>
       <div class="stat-label">2026 Federal Ceiling</div>
-      <div style="font-size:.8125rem; color: var(--color-text-muted); margin-top:.25rem;">$3.416 per resident · <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2025-32</a></div>
+      <div style="font-size:var(--fs-note, 13px); color: var(--color-text-muted); margin-top:.25rem;">$3.416 per resident · <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener">IRS Rev. Proc. 2025-32</a></div>
     </div>
   </div>
 
@@ -2506,7 +2506,7 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
     </div>
 
     <h2>Key Findings</h2>
-    <p style="font-size:.85rem;color:var(--color-text-muted);margin:.25rem 0 .75rem;"><span style="color:var(--warn);font-weight:700;">QUAL</span> · editorial synthesis of CHFA QAP + Novogradac pricing trend + CHFA portfolio data</p>
+    <p style="font-size:var(--fs-small, 14px);color:var(--color-text-muted);margin:.25rem 0 .75rem;"><span style="color:var(--warn);font-weight:700;">QUAL</span> · editorial synthesis of CHFA QAP + Novogradac pricing trend + CHFA portfolio data</p>
     <ul>
       <li>Credit pricing slid from about $0.90 in 2022 to the low $0.80s by mid-2026 (chart above) — see <a href="https://www.novoco.com/notes-from-novogradac/lihtc-pricing-update" target="_blank" rel="noopener">Novogradac pricing notes</a> for current quarterly read</li>
       <li>Housing starts continue to track Front Range population growth — see <a href="https://www.census.gov/construction/bps/" target="_blank" rel="noopener">Census BPS permits</a></li>
@@ -2516,7 +2516,7 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
     </ul>
 
     <h2>Metro Area Breakdown</h2>
-    <p style="font-size:.85rem;color:var(--color-text-muted);margin:.25rem 0 .75rem;"><span style="color:var(--good);font-weight:700;">LIVE</span> · aggregated from <a href="https://www.chfainfo.com/rental-housing/housing-credit" target="_blank" rel="noopener">CHFA HousingTaxCreditProperties</a> by county / metro grouping. Updates when CHFA refreshes the ArcGIS service.</p>
+    <p style="font-size:var(--fs-small, 14px);color:var(--color-text-muted);margin:.25rem 0 .75rem;"><span style="color:var(--good);font-weight:700;">LIVE</span> · aggregated from <a href="https://www.chfainfo.com/rental-housing/housing-credit" target="_blank" rel="noopener">CHFA HousingTaxCreditProperties</a> by county / metro grouping. Updates when CHFA refreshes the ArcGIS service.</p>
     <div class="data-table">
       <table data-export="dd-metro-breakdown">
         <thead>
@@ -2529,7 +2529,7 @@ Read the latest release: <a href="https://www.nahb.org/news-and-economics/housin
     </div>
 
     <h2>CHFA 2026 Priorities</h2>
-    <p style="font-size:.85rem;color:var(--color-text-muted);margin:.25rem 0 .75rem;"><span style="color:var(--warn);font-weight:700;">STATIC</span> · summary of the <a href="https://www.chfainfo.com/getattachment/7535845e-c0fa-4061-9bcb-60d7158ea294/2025-2026-QAP-Second-Amendment.pdf" target="_blank" rel="noopener">CHFA 2025-26 QAP</a>, the plan in force for 2026; refer to the PDF for exact scoring each cycle</p>
+    <p style="font-size:var(--fs-small, 14px);color:var(--color-text-muted);margin:.25rem 0 .75rem;"><span style="color:var(--warn);font-weight:700;">STATIC</span> · summary of the <a href="https://www.chfainfo.com/getattachment/7535845e-c0fa-4061-9bcb-60d7158ea294/2025-2026-QAP-Second-Amendment.pdf" target="_blank" rel="noopener">CHFA 2025-26 QAP</a>, the plan in force for 2026; refer to the PDF for exact scoring each cycle</p>
     <p>The 2025-26 QAP (&sect;2.A) names three priorities, and one threshold every project must meet:</p>
     <ol>
       <li><strong>Homelessness:</strong> housing for people experiencing homelessness</li>

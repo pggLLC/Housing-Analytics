@@ -64,7 +64,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     }
     .hna-decision-label {
       color: var(--muted);
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 800;
       line-height: 1.2;
       text-transform: uppercase;
@@ -77,7 +77,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     }
     .hna-decision-tile span:last-child {
       color: var(--muted);
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       line-height: 1.25;
       overflow-wrap: anywhere;
     }
@@ -584,8 +584,8 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
             Combine jurisdictions
           </label>
           <div id="combinedGeosPanel" hidden style="grid-column:1 / -1;border:1px solid var(--border);border-radius:6px;padding:.55rem;background:var(--card);">
-            <div id="combinedGeosHint" style="font-size:.8125rem;color:var(--muted);margin-bottom:.45rem;">Select 2–6 jurisdictions. Use the selected geography dropdown, then add each member.</div>
-            <div role="radiogroup" aria-label="Combined jurisdiction mode" style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:.5rem;font-size:.82rem;color:var(--muted);">
+            <div id="combinedGeosHint" style="font-size:var(--fs-note, 13px);color:var(--muted);margin-bottom:.45rem;">Select 2–6 jurisdictions. Use the selected geography dropdown, then add each member.</div>
+            <div role="radiogroup" aria-label="Combined jurisdiction mode" style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:.5rem;font-size:var(--fs-note, 13px);color:var(--muted);">
               <label style="display:inline-flex;align-items:center;gap:.3rem;font-weight:700;">
                 <input type="radio" name="combinedGeoMode" value="blended" checked>
                 Blended total
@@ -778,7 +778,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
 
           <div class="stat"><div class="k">Renter-occupied (tenure)</div><div class="v" id="statTenure">—</div><div class="s" id="statTenureSrc">ACS DP04 0047 (renter share; owner share is 0046) · <a href="https://data.census.gov/table/ACSDP5Y2024.DP04" target="_blank" rel="noopener">data.census.gov</a></div></div>
           <div class="stat"><div class="k">Rent burdened (30% or more)</div><div class="v" id="statRentBurden">—</div><div class="s" id="statRentBurdenSrc">ACS DP04 GRAPI bins · <a href="https://data.census.gov/table/ACSDP5Y2024.DP04" target="_blank" rel="noopener">data.census.gov</a></div></div>
-          <div class="stat"><div class="k">Income needed to buy (est.)</div><div class="v" id="statIncomeNeed">—</div><div class="s" id="statIncomeNeedNote">30% of income rule</div><div class="s" id="statIncomeNeedSrc" style="font-size:.8125rem;opacity:.85">—</div></div>
+          <div class="stat"><div class="k">Income needed to buy (est.)</div><div class="v" id="statIncomeNeed">—</div><div class="s" id="statIncomeNeedNote">30% of income rule</div><div class="s" id="statIncomeNeedSrc" style="font-size:var(--fs-note, 13px);opacity:.85">—</div></div>
           <div class="stat"><div class="k">Mean commute time</div><div class="v" id="statCommute">—</div><div class="s" id="statCommuteSrc">ACS S0801 mean travel time (min) · <a href="https://data.census.gov/table/ACSST5Y2024.S0801" target="_blank" rel="noopener">data.census.gov</a></div></div>
         </div>
         <!-- Affordability Gap Coverage — 7 AMI bands sourced from ACS-derived
@@ -790,24 +790,24 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
             <span id="hnaGapConfidence" class="data-reliability-badge" title="Gap data confidence">—</span>
           </div>
           <p style="font-size:1.133rem;color:var(--muted);margin:.25rem 0 .6rem;"><strong>Renter households who need an affordable home</strong> at each income level. Both rows below count households, not buildings. The first row adds up everyone at or below each level; the second counts only the households inside that one band, so the bands do not overlap. Neither row subtracts the affordable homes that already exist. <em>HUD&rsquo;s count</em> just below does that, and is the figure to quote for how many homes are short. Owners are not counted here; this is about competition for rentals.</p>
-          <p data-methodology-key="ami-chas-acs-difference" style="font-size:1rem;color:var(--muted);margin:.2rem 0 .6rem;">ACS 2020–2024 households under the unadjusted county 30% AMI cutoff; the CHAS tier table below uses HUD's size-adjusted limits and an older window, so its counts run lower. See methodology.</p>
+          <p data-methodology-key="ami-chas-acs-difference" style="font-size:var(--fs-body, 16px);color:var(--muted);margin:.2rem 0 .6rem;">ACS 2020–2024 households under the unadjusted county 30% AMI cutoff; the CHAS tier table below uses HUD's size-adjusted limits and an older window, so its counts run lower. See methodology.</p>
 
           <!-- HUD's own shortfall: affordable AND available homes (CHAS 2018–2022,
                data/hna/chas_affordable_available.json). The measure CHFA, DOLA's
                HNA guide and the Division of Housing recognise, so it is the one
                the chapter summary quotes. Filled by renderChasAvailableShortfall. -->
           <div id="hnaChasShortfall" class="hna-chas-shortfall" hidden>
-            <h4 style="margin:.75rem 0 .35rem;">Homes short: HUD&rsquo;s count <span style="font-weight:400;color:var(--muted);font-size:.8125rem;">(affordable and available rentals)</span></h4>
-            <p style="font-size:1rem;color:var(--muted);margin:.2rem 0 .5rem;">Renter households at or below each income level, minus the rentals they can afford that are empty or rented by someone at that level. A cheap home rented by a higher-income household does not count. HUD sizes the income limits by household.</p>
+            <h4 style="margin:.75rem 0 .35rem;">Homes short: HUD&rsquo;s count <span style="font-weight:400;color:var(--muted);font-size:var(--fs-note, 13px);">(affordable and available rentals)</span></h4>
+            <p style="font-size:var(--fs-body, 16px);color:var(--muted);margin:.2rem 0 .5rem;">Renter households at or below each income level, minus the rentals they can afford that are empty or rented by someone at that level. A cheap home rented by a higher-income household does not count. HUD sizes the income limits by household.</p>
             <div class="stats stats--ami" aria-label="Homes short for renter households, HUD CHAS affordable and available">
               <div class="stat stat--hud"><div class="k">≤30% AMI</div><div class="v" id="statChasShort30">—</div><div class="s" id="statChasShort30Note">homes short</div><div class="s stat-src" id="statChasShort30Src"></div></div>
               <div class="stat stat--hud"><div class="k">≤50% AMI</div><div class="v" id="statChasShort50">—</div><div class="s" id="statChasShort50Note">homes short</div><div class="s stat-src" id="statChasShort50Src"></div></div>
               <div class="stat stat--hud"><div class="k">≤80% AMI</div><div class="v" id="statChasShort80">—</div><div class="s" id="statChasShort80Note">homes short</div><div class="s stat-src" id="statChasShort80Src"></div></div>
             </div>
-            <p id="hnaChasShortfallScope" style="font-size:1rem;color:var(--muted);margin:.4rem 0 .6rem;">Counts renters living here today. People who commute in are counted separately in <a href="hna-what-to-do.html">What to do about it</a>. The Census rows below are newer (2020&ndash;2024) but cruder: they count every cheap rental as available.</p>
+            <p id="hnaChasShortfallScope" style="font-size:var(--fs-body, 16px);color:var(--muted);margin:.4rem 0 .6rem;">Counts renters living here today. People who commute in are counted separately in <a href="hna-what-to-do.html">What to do about it</a>. The Census rows below are newer (2020&ndash;2024) but cruder: they count every cheap rental as available.</p>
           </div>
 
-          <h4 style="margin:.75rem 0 .35rem;">Renter households who need affordable rental units — cumulative <span style="font-weight:400;color:var(--muted);font-size:.8125rem;">(≤ this AMI; includes everyone below)</span></h4>
+          <h4 style="margin:.75rem 0 .35rem;">Renter households who need affordable rental units — cumulative <span style="font-weight:400;color:var(--muted);font-size:var(--fs-note, 13px);">(≤ this AMI; includes everyone below)</span></h4>
           <div class="stats stats--ami" aria-label="Cumulative affordability gap by AMI band">
             <div class="stat"><div class="k">≤30% AMI</div><div class="v" id="statGap30">—</div><div class="s">Extremely low</div></div>
             <div class="stat"><div class="k">≤40% AMI</div><div class="v" id="statGap40">—</div><div class="s">Deeply affordable</div></div>
@@ -818,7 +818,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
             <div class="stat"><div class="k">≤100% AMI</div><div class="v" id="statGap100">—</div><div class="s">All ≤100% AMI</div></div>
           </div>
 
-          <h4 style="margin:.85rem 0 .35rem;">Households who need affordable rental units — within this tier <span style="font-weight:400;color:var(--muted);font-size:.8125rem;">(non-overlapping; 7 cells sum to ≤100%)</span></h4>
+          <h4 style="margin:.85rem 0 .35rem;">Households who need affordable rental units — within this tier <span style="font-weight:400;color:var(--muted);font-size:var(--fs-note, 13px);">(non-overlapping; 7 cells sum to ≤100%)</span></h4>
           <div class="stats stats--ami" aria-label="Per-tier (non-cumulative) cohort sizes">
             <div class="stat"><div class="k">30% only</div><div class="v" id="statTierGap30">—</div><div class="s">≤30% AMI cohort</div></div>
             <div class="stat"><div class="k">31–40%</div><div class="v" id="statTierGap40">—</div><div class="s">just above ELI</div></div>
@@ -829,11 +829,11 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
             <div class="stat"><div class="k">81–100%</div><div class="v" id="statTierGap100">—</div><div class="s">near AMI</div></div>
           </div>
 
-          <div id="hnaGapNetLine" style="margin-top:.6rem;padding:.5rem .7rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:.8125rem;color:var(--text);"></div>
-          <div id="hnaGapBurdenContext" style="margin-top:.35rem;padding:.5rem .7rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:.8125rem;color:var(--text);"></div>
-          <div id="hnaProjectedDeficit" style="margin-top:.35rem;padding:.5rem .7rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:.8125rem;color:var(--text);"></div>
+          <div id="hnaGapNetLine" style="margin-top:.6rem;padding:.5rem .7rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:var(--fs-note, 13px);color:var(--text);"></div>
+          <div id="hnaGapBurdenContext" style="margin-top:.35rem;padding:.5rem .7rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:var(--fs-note, 13px);color:var(--text);"></div>
+          <div id="hnaProjectedDeficit" style="margin-top:.35rem;padding:.5rem .7rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:var(--fs-note, 13px);color:var(--text);"></div>
 
-          <h4 style="margin:1rem 0 .35rem;">Need distribution across AMI bands <span style="font-weight:400;color:var(--muted);font-size:.8125rem;">— each band's share of the ≤100% total</span></h4>
+          <h4 style="margin:1rem 0 .35rem;">Need distribution across AMI bands <span style="font-weight:400;color:var(--muted);font-size:var(--fs-note, 13px);">— each band's share of the ≤100% total</span></h4>
           <div id="hnaGapCoverageBar" style="margin-top:.35rem;"></div>
         </div>
       </div>
@@ -906,26 +906,26 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
             <!-- Housing authority lookup -->
             <div style="margin-top:12px;padding:10px 12px;background:var(--bg2);border-radius:8px;border:1px solid var(--border)">
               <p style="font-size:1.133rem;font-weight:600;margin:0 0 6px;color:var(--text)">Housing Authorities &amp; Contacts</p>
-              <p style="font-size:1rem;color:var(--muted);margin:0 0 8px">
+              <p style="font-size:var(--fs-body, 16px);color:var(--muted);margin:0 0 8px">
                 Colorado public housing authorities, CHFA partners, and local housing contacts for the selected geography.
               </p>
               <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
                 <button id="btnSearchHousingAuthorities" type="button"
-                        style="padding:.35rem .85rem;background:var(--accent);color:var(--on-accent,#fff);border:none;border-radius:6px;font-size:.82rem;font-weight:600;cursor:pointer">
+                        style="padding:.35rem .85rem;background:var(--accent);color:var(--on-accent,#fff);border:none;border-radius:6px;font-size:var(--fs-note, 13px);font-weight:600;cursor:pointer">
                   Search housing authorities
                 </button>
                 <a id="linkHudPhaFinder" href="https://www.hud.gov/program_offices/public_indian_housing/pha/contacts"
                    target="_blank" rel="noopener"
-                   style="display:inline-flex;align-items:center;padding:.35rem .85rem;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:.82rem;color:var(--text);text-decoration:none">
+                   style="display:inline-flex;align-items:center;padding:.35rem .85rem;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:var(--fs-note, 13px);color:var(--text);text-decoration:none">
                   HUD PHA Finder ↗
                 </a>
                 <a id="linkChfaContact" href="https://www.chfainfo.com/contact-chfa"
                    target="_blank" rel="noopener"
-                   style="display:inline-flex;align-items:center;padding:.35rem .85rem;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:.82rem;color:var(--text);text-decoration:none">
+                   style="display:inline-flex;align-items:center;padding:.35rem .85rem;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:var(--fs-note, 13px);color:var(--text);text-decoration:none">
                   CHFA Contact ↗
                 </a>
               </div>
-              <div id="housingAuthorityResults" style="font-size:.82rem;color:var(--muted)"></div>
+              <div id="housingAuthorityResults" style="font-size:var(--fs-note, 13px);color:var(--muted)"></div>
             </div>
           </details>
         </div>
@@ -957,14 +957,14 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
              jurisdiction (a self-contained PMA proxy on the HNA, which has no
              delineated PMA). Radius is refinable; link out to delineate a
              precise PMA on Market Analysis. -->
-        <div id="lihtcPmaPanel" hidden style="margin-top:10px;padding:.55rem .7rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:.82rem;color:var(--text)">
+        <div id="lihtcPmaPanel" hidden style="margin-top:10px;padding:.55rem .7rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:var(--fs-note, 13px);color:var(--text)">
           <span id="lihtcPmaText">—</span>
           <span style="margin-left:6px;color:var(--muted)">·
             <a href="#" data-r="10" class="lihtc-pma-r">10&#8202;mi</a> ·
             <a href="#" data-r="15" class="lihtc-pma-r">15&#8202;mi</a> ·
             <a href="#" data-r="25" class="lihtc-pma-r">25&#8202;mi</a>
           </span>
-          <div style="margin-top:3px;font-size:.8125rem;color:var(--muted)">Market-area competition — LIHTC projects within the chosen radius of the jurisdiction. <a href="deal-market-analysis.html">Refine with a delineated PMA →</a></div>
+          <div style="margin-top:3px;font-size:var(--fs-note, 13px);color:var(--muted)">Market-area competition — LIHTC projects within the chosen radius of the jurisdiction. <a href="deal-market-analysis.html">Refine with a delineated PMA →</a></div>
         </div>
       </div>
 
@@ -988,14 +988,14 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
             <div id="hudIncomeLimitsTable">—</div>
           </div>
         </div>
-        <p style="font-size:1rem;color:var(--muted);margin-top:8px">FMR = HUD's estimate of the 40th-percentile gross rent (rent plus utilities) for a standard unit; voucher payment standards are set from it. Income limits set affordability thresholds for LIHTC, HOME, and other programs.</p>
+        <p style="font-size:var(--fs-body, 16px);color:var(--muted);margin-top:8px">FMR = HUD's estimate of the 40th-percentile gross rent (rent plus utilities) for a standard unit; voucher payment standards are set from it. Income limits set affordability thresholds for LIHTC, HOME, and other programs.</p>
         <!-- F228 / F254 — HUD vs CHFA income-limits methodology explainer.
              Reframed to third-person public-data reference. -->
         <details style="margin-top:.6rem;font-size:var(--small);">
           <summary style="cursor:pointer;font-weight:600;color:var(--accent);">▸ Why use HUD MTSP income limits?</summary>
           <div style="margin-top:.4rem;line-height:1.55;color:var(--text);">
             <p style="margin:0 0 .4rem;">CHFA does publish annual <a href="https://www.chfainfo.com/rental-housing/asset-management/rent-income-limits" target="_blank" rel="noopener" style="color:var(--accent);">Multifamily Rent &amp; Income Limits tables</a> — the ones LIHTC compliance monitors use. They are <strong>derived</strong> from HUD's published Multifamily Tax Subsidy Project (MTSP) area median income (AMI) for each county using the same IRC §42 formula shown here:</p>
-            <code style="display:block;background:var(--bg2);padding:.4rem .6rem;border-radius:4px;font-size:.8125rem;margin:.3rem 0;">
+            <code style="display:block;background:var(--bg2);padding:.4rem .6rem;border-radius:4px;font-size:var(--fs-note, 13px);margin:.3rem 0;">
               LIHTC monthly rent ceiling = AMI<sub>4-person</sub> × tier% × 30% ÷ 12
             </code>
             <ul style="margin:.4rem 0 .4rem 1.2rem;padding:0;">
@@ -1004,7 +1004,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
               <li>Computing from MTSP makes the rent-ceiling formula visible while preserving CHFA's published tables as the binding application reference.</li>
             </ul>
             <p style="margin:.4rem 0;"><strong>For CHFA application submissions:</strong> calculated limits should be checked against CHFA's published tables. If a discrepancy appears, CHFA's published tables are the binding reference — <a href="https://www.chfainfo.com/rental-housing/asset-management/rent-income-limits" target="_blank" rel="noopener" style="color:var(--accent);">cross-check here</a> before submitting.</p>
-            <p style="margin:.4rem 0 0;font-size:1rem;color:var(--muted);">Sources: HUD MTSP FY2026 county Income Limits (huduser.gov/datasets/il.html); CHFA Multifamily Rent &amp; Income Limits (chfainfo.com/rental-housing/asset-management/rent-income-limits); IRC §42(g)(2)(A) rent ceiling formula.</p>
+            <p style="margin:.4rem 0 0;font-size:var(--fs-body, 16px);color:var(--muted);">Sources: HUD MTSP FY2026 county Income Limits (huduser.gov/datasets/il.html); CHFA Multifamily Rent &amp; Income Limits (chfainfo.com/rental-housing/asset-management/rent-income-limits); IRC §42(g)(2)(A) rent ceiling formula.</p>
           </div>
         </details>
       </div>
@@ -1033,14 +1033,14 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
         <h2 id="hnaH2Stock">Housing stock by structure type</h2>
         <p>Existing housing stock by structure type (ACS).</p>
         <div class="chart-box" data-source="ACS 5-Year DP04" data-vintage="ACS 2020–2024" data-source-type="transformed"><canvas id="chartStock" role="img" aria-label="Housing stock by structure type chart"></canvas></div>
-        <p class="chart-source" data-acs-src="DP04" style="margin:.5rem 0 0;font-size:1rem;color:var(--muted)"></p>
+        <p class="chart-source" data-acs-src="DP04" style="margin:.5rem 0 0;font-size:var(--fs-body, 16px);color:var(--muted)"></p>
       </div>
 
       <div class="chart-card span-6">
         <h2 id="hnaH2Tenure">Owner/renter shares</h2>
         <p>Owner and renter occupied housing shares (ACS).</p>
         <div class="chart-box" data-source="ACS 5-Year DP04" data-vintage="ACS 2020–2024" data-source-type="transformed"><canvas id="chartTenure" role="img" aria-label="Owner and renter tenure share chart"></canvas></div>
-        <p class="chart-source" data-acs-src="DP04" style="margin:.5rem 0 0;font-size:1rem;color:var(--muted)"></p>
+        <p class="chart-source" data-acs-src="DP04" style="margin:.5rem 0 0;font-size:var(--fs-body, 16px);color:var(--muted)"></p>
       </div>
 
       <section class="chart-card span-12" id="hnaSecondHomesSection" aria-labelledby="hnaH2SecondHomes">
@@ -1057,7 +1057,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       <div class="chart-card span-12">
         <h2 id="hnaH2HomeValue">Home value distribution</h2>
         <p>Owner-occupied housing units by reported value bracket (Census ACS DP04). The median alone hides the underlying skew — this distribution shows whether the market is thin at lower price points or top-heavy with $1M+ inventory.</p>
-        <p style="font-size:1rem;color:var(--muted);margin:.2rem 0 .6rem;">The headline median home value is Zillow ZHVI (current typical value, all homes); the distribution below is the ACS 2020–2024 owner-reported value — a different measure and vintage, so the bars center below the headline.</p>
+        <p style="font-size:var(--fs-body, 16px);color:var(--muted);margin:.2rem 0 .6rem;">The headline median home value is Zillow ZHVI (current typical value, all homes); the distribution below is the ACS 2020–2024 owner-reported value — a different measure and vintage, so the bars center below the headline.</p>
         <div class="chart-box" data-source="ACS 5-Year DP04_0081–0088" data-source-url="https://data.census.gov/table/ACSDP5Y2024.DP04" data-vintage="ACS 2020–2024" data-source-type="transformed" style="height:340px"><canvas id="chartHomeValue" role="img" aria-label="Owner-occupied home value distribution by price bracket"></canvas></div>
       </div>
 
@@ -1091,7 +1091,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
                See PR-C3 / PR-C4 / PR-this for the methodology arc. -->
           <span id="chasProvenanceBadge" hidden
             style="display:inline-block;margin-left:.5rem;padding:.1rem .5rem;
-                   font-size:.8125rem;font-weight:600;border-radius:9999px;
+                   font-size:var(--fs-note, 13px);font-weight:600;border-radius:9999px;
                    line-height:1.4;vertical-align:middle;"></span>
           <!-- Legacy hint kept for backward-compat with comparative-analysis
                panel; new provenance badge above is the preferred surface. -->
@@ -1182,7 +1182,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
               <div class="stat"><div class="k">Not in labor force — 65+ (retiree proxy)</div><div class="v" id="statRetireeProxy">—</div><div class="s" data-acs-src="DP05">DP05_0024E × not-LF share</div></div>
               <div class="stat"><div class="k">Not in labor force — under 65</div><div class="v" id="statNotInLfUnder65">—</div><div class="s" data-acs-src="DP03">DP03_0007E − retiree proxy</div></div>
             </div>
-            <div id="laborForceRetireeNote" style="margin-top:.6rem;padding:.5rem .7rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:.82rem;color:var(--text);">—</div>
+            <div id="laborForceRetireeNote" style="margin-top:.6rem;padding:.5rem .7rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:var(--fs-note, 13px);color:var(--text);">—</div>
           </div>
         </div>
       </div>
@@ -1213,7 +1213,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
         <div class="chart-box" data-source="ACS DP05 RACE + HISPANIC OR LATINO" data-source-url="https://data.census.gov/table/ACSDP5Y2024.DP05" data-vintage="ACS 2020–2024" data-source-type="raw" style="height:320px;margin-top:var(--sp3)">
           <canvas id="chartRaceEthnicity" role="img" aria-label="Race and ethnicity bar chart"></canvas>
         </div>
-        <div id="raceEthnicityNote" style="margin-top:.6rem;padding:.5rem .7rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:.82rem;color:var(--text);">—</div>
+        <div id="raceEthnicityNote" style="margin-top:.6rem;padding:.5rem .7rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px;font-size:var(--fs-note, 13px);color:var(--text);">—</div>
       </div>
 
       <!-- F170 — Educational attainment panel.
@@ -1279,7 +1279,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
           </div>
           <div class="chart-card span-4" style="margin:0">
             <h2>Housing need summary</h2>
-            <p id="projectionScopeBadge" style="margin:4px 0 0;font-size:1rem;color:var(--muted)" hidden></p>
+            <p id="projectionScopeBadge" style="margin:4px 0 0;font-size:var(--fs-body, 16px);color:var(--muted)" hidden></p>
             <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px">
               <div class="stat"><div class="k">Current housing units</div><div class="v" id="statBaseUnits">—</div><div class="s" id="statBaseUnitsSrc">—</div></div>
               <div class="stat"><div class="k">Target vacancy</div><div class="v" id="statTargetVac">—</div><div class="s">Assumption</div></div>
@@ -1293,7 +1293,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
               <h3 style="margin:0 0 8px;">Projection assumptions</h3>
               <div class="hna-grid" style="grid-template-columns:repeat(12,1fr);gap:10px;margin-top:0">
                 <div class="span-4">
-                  <label for="assumpHorizon" style="display:block;color:var(--muted);font-size:.85rem;margin-bottom:4px">Horizon</label>
+                  <label for="assumpHorizon" style="display:block;color:var(--muted);font-size:var(--fs-small, 14px);margin-bottom:4px">Horizon</label>
                   <select id="assumpHorizon" class="control" style="width:100%">
                     <option value="5">5 years</option>
                     <option value="10">10 years</option>
@@ -1304,7 +1304,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
                   </select>
                 </div>
                 <div class="span-4">
-                  <label for="assumpVacancy" style="display:block;color:var(--muted);font-size:.85rem;margin-bottom:4px">Target vacancy</label>
+                  <label for="assumpVacancy" style="display:block;color:var(--muted);font-size:var(--fs-small, 14px);margin-bottom:4px">Target vacancy</label>
                   <div style="display:flex;gap:8px;align-items:center">
                     <!-- Range tightened from 2-12% to 3-8% (2026-05). The
                          previous max of 12% allowed pinning to absurd
@@ -1316,7 +1316,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
                   </div>
                 </div>
                 <div class="span-4">
-                  <div style="color:var(--muted);font-size:.85rem;margin-bottom:4px">Headship</div>
+                  <div style="color:var(--muted);font-size:var(--fs-small, 14px);margin-bottom:4px">Headship</div>
                   <div class="headship-buttons" role="radiogroup" aria-label="Headship assumption">
                     <label class="headship-label">
                       <input type="radio" name="assumpHeadship" value="forecast" checked>
@@ -1342,7 +1342,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
                 <summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">Show projection calculation trace</summary>
                 <p id="projectionCalculationMethod" style="margin:10px 0 0;color:var(--muted);font-size:1.133rem">County housing units needed over the 20-year horizon: under Forecast, the stored SDO county household series (the SDO household forecast where it is published, otherwise the components-of-change population forecast × constant base-year headship rate), divided by (1 − target vacancy); Hold recomputes households as population × the base-year headship rate, and Trend as population × a trended rate where an ACS headship trend is on file. Covered place and CDP selections use the county projection downscaled by a 50/50 blend of ACS household share and 2020-2024 Census BPS permit share.</p>
                 <p id="projectionCalculationSources" style="margin:6px 0 0;color:var(--muted);font-size:1.133rem">County source series: SDO components-change-county.csv (population) and, where published, household-county.csv (households). Place source series: data/hna/projections/places.json, built from county projections, ACS DP02 household counts, and data/hna/permits.json. Cross-county municipalities use combined-county denominators before applying the blended share. Checked 2026-11-12: the stored county series match the SDO county file the build reads, exactly at 2030 in all 64 counties. That shows the copy is faithful, not that the forecast will come true: SDO's Vintage 2018 county forecast (November 2019) missed its 2024 figure by 5.5% on average, against SDO's Vintage 2024 estimates.</p>
-                <div id="projectionCalculationTraceBody" style="margin-top:10px;color:var(--muted);font-size:.9rem" aria-live="polite" aria-atomic="true">
+                <div id="projectionCalculationTraceBody" style="margin-top:10px;color:var(--muted);font-size:var(--fs-small, 14px)" aria-live="polite" aria-atomic="true">
                   Select a geography to inspect the calculation.
                 </div>
               </details>
@@ -1443,14 +1443,14 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
         <h2>Special Needs Housing Analysis</h2>
         <p>Population segments with specific housing needs: seniors, persons with disabilities, families with children, and single-parent households. These groups are disproportionately represented among cost-burdened households. Source: ACS DP02/DP05.</p>
         <div id="specialNeedsPanel"><p style="color:var(--muted)">Select a geography to view special needs analysis.</p></div>
-        <p class="chart-source" data-acs-src="DP02" style="margin:.5rem 0 0;font-size:1rem;color:var(--muted)"></p>
+        <p class="chart-source" data-acs-src="DP02" style="margin:.5rem 0 0;font-size:var(--fs-body, 16px);color:var(--muted)"></p>
       </div>
 
       <!-- Scenario-based demographic projections -->
       <div class="chart-card span-12" id="scenario-projections-section">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;">
           <h2 style="margin:0;">Scenario-based demographic projections</h2>
-          <div id="horizonToggle" style="display:inline-flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;font-size:.8125rem;">
+          <div id="horizonToggle" style="display:inline-flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;font-size:var(--fs-note, 13px);">
             <button type="button" class="horizon-btn horizon-btn--active" data-horizon="10" style="padding:4px 12px;background:var(--accent);color:var(--on-accent,#fff);border:none;cursor:pointer;font-weight:600;">10-Year</button>
             <button type="button" class="horizon-btn" data-horizon="20" style="padding:4px 12px;background:var(--bg2);color:var(--muted);border:none;cursor:pointer;">20-Year</button>
           </div>
@@ -1467,7 +1467,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
         <!-- Scenario selector row -->
         <div class="hna-grid" style="grid-template-columns:repeat(12,1fr);gap:10px;margin-top:10px">
           <div class="span-4">
-            <label for="projScenario" style="display:block;color:var(--muted);font-size:.85rem;margin-bottom:4px">Scenario</label>
+            <label for="projScenario" style="display:block;color:var(--muted);font-size:var(--fs-small, 14px);margin-bottom:4px">Scenario</label>
             <select id="projScenario" class="control" style="width:100%;min-height:44px">
               <option value="baseline" selected>SDO forecast</option>
               <option value="low_growth">Growth −15%</option>
@@ -1544,7 +1544,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
             <h3 style="margin:0 0 4px;">Projected housing demand by affordability tier (all households)</h3>
             <p id="demandTierDesc" style="font-size:1.133rem;color:var(--muted);margin:0 0 8px">Projected households by AMI tier over the 10-year horizon, at today's income mix of renters and owners together (HUD CHAS). Used to identify missing AMI tiers for LIHTC applications.</p>
             <div class="chart-box tall" data-source="DOLA Households + HUD CHAS AMI Tier Shares" data-source-url="https://www.huduser.gov/portal/datasets/cp.html" data-vintage="DOLA 2024 · CHAS 2018–2022" data-source-type="modeled"><canvas id="chartHouseholdDemand" role="img" aria-label="Housing demand by AMI affordability tier chart showing projected households at each income tier"></canvas></div>
-            <p id="householdDemandScopeCaption" style="font-size:1rem;color:var(--muted);margin:6px 0 0" aria-live="polite">—</p>
+            <p id="householdDemandScopeCaption" style="font-size:var(--fs-body, 16px);color:var(--muted);margin:6px 0 0" aria-live="polite">—</p>
           </div>
         </div>
 
@@ -1563,7 +1563,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
           Workplace-area employment estimates from LEHD LODES. Job totals, wage distribution, and top industries
           display when the LEHD WAC cache is populated; commuting flows are available now from the OD summary.
         </p>
-        <div id="laborScopeNote" style="font-size:.8125rem;color:var(--muted);margin:-2px 0 10px"></div>
+        <div id="laborScopeNote" style="font-size:var(--fs-note, 13px);color:var(--muted);margin:-2px 0 10px"></div>
         <div id="jobMetrics" class="metric-cards">
           <!-- populated by JS -->
         </div>
@@ -1736,17 +1736,17 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
             <a href="https://cdola.colorado.gov/prop123fasttrack" target="_blank" rel="noopener">DOLA fast-track guidance</a>
           </p>
           <div class="fast-track-inputs" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
-            <label style="display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);">
+            <label style="display:flex;flex-direction:column;font-size:var(--fs-small, 14px);color:var(--muted);">
               Total homes
               <input id="ftUnits" type="number" min="1" value="20"
                 style="width:80px;margin-top:4px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text);">
             </label>
-            <label style="display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);">
+            <label style="display:flex;flex-direction:column;font-size:var(--fs-small, 14px);color:var(--muted);">
               Affordable homes
               <input id="ftAffordable" type="number" min="0" value="10"
                 style="width:80px;margin-top:4px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text);">
             </label>
-            <label style="display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);">
+            <label style="display:flex;flex-direction:column;font-size:var(--fs-small, 14px);color:var(--muted);">
               Jurisdiction Type
               <select id="ftGeoType"
                 style="margin-top:4px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text);">
@@ -1756,7 +1756,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
               </select>
             </label>
             <button onclick="(function(){var m=document.getElementById('fastTrackCalculator');if(m&&window.__HNA_renderFastTrack)window.__HNA_renderFastTrack();})()"
-              style="align-self:flex-end;padding:6px 14px;background:var(--accent);color:var(--on-accent,#fff);border:none;border-radius:4px;cursor:pointer;font-size:.9rem;">
+              style="align-self:flex-end;padding:6px 14px;background:var(--accent);color:var(--on-accent,#fff);border:none;border-radius:4px;cursor:pointer;font-size:var(--fs-small, 14px);">
               Calculate
             </button>
           </div>
@@ -1771,7 +1771,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
             Data from Prop 123 filings, housing authority registries, inclusionary zoning ordinances, and local housing plans.
           </p>
           <div id="hnaScorecardContent"></div>
-          <p style="font-size:1rem;color:var(--muted);margin-top:8px;">
+          <p style="font-size:var(--fs-body, 16px);color:var(--muted);margin-top:8px;">
             <a href="hna-comparative-analysis.html">Compare all jurisdictions →</a>
           </p>
         </div>
@@ -1784,7 +1784,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
             <a href="https://cdola.colorado.gov/prop123" target="_blank" rel="noopener" style="color:var(--accent)">DOLA guidance ↗</a>
           </p>
           <div aria-live="polite" aria-atomic="true" id="checklistAnnouncer" class="sr-only"></div>
-          <div id="checklistCompletionStatus" style="display:none;color:var(--good);font-weight:700;margin-bottom:8px;font-size:.95rem" role="status" aria-live="polite"></div>
+          <div id="checklistCompletionStatus" style="display:none;color:var(--good);font-weight:700;margin-bottom:8px;font-size:var(--fs-body, 16px)" role="status" aria-live="polite"></div>
           <ul class="compliance-checklist" id="prop123Checklist">
             <li class="checklist-item pending" id="checkItemBaseline" data-storage-key="baseline">
               <span class="checklist-status-icon" aria-hidden="true">⏳</span>
@@ -1894,7 +1894,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
           </p>
           <!-- color: #fff !important is required to beat site-theme.css { a { color: var(--link) !important } }. -->
           <a href="deal-market-analysis.html#maChfaRequirements"
-             style="display:inline-flex;align-items:center;gap:.4rem;background:var(--accent);color:var(--on-accent,#fff) !important;padding:.5rem 1rem;border-radius:6px;font-weight:600;font-size:.9rem;text-decoration:none">
+             style="display:inline-flex;align-items:center;gap:.4rem;background:var(--accent);color:var(--on-accent,#fff) !important;padding:.5rem 1rem;border-radius:6px;font-weight:600;font-size:var(--fs-small, 14px);text-decoration:none">
             Go to PMA Delineation &amp; CHFA Checklist →
           </a>
         </div>
@@ -1941,7 +1941,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
         <div class="chart-box" data-source="ACS 5-Year B25009 — Tenure by Household Size" data-source-url="https://data.census.gov/table/ACSDT5Y.B25009" data-vintage="ACS 2024 5-year" data-source-type="transformed">
           <canvas id="chartBedroomNeed" role="img" aria-label="Renter households by needed bedroom count"></canvas>
         </div>
-        <p id="bedroomNeedNote" style="font-size:1rem;color:var(--muted);margin-top:6px;font-style:italic"></p>
+        <p id="bedroomNeedNote" style="font-size:var(--fs-body, 16px);color:var(--muted);margin-top:6px;font-style:italic"></p>
       </section>
 
       <!-- ── Need by Housing Type — data-driven 6-category ranking ── -->
@@ -1961,7 +1961,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       <section id="affordable-ownership-need-section" class="chart-card span-12" aria-label="Affordable Ownership Need">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px">
           <h2 id="hnaH2AffordableOwnershipNeed" data-methodology-key="affordable-ownership-need" style="margin:0">Affordable Ownership Need</h2>
-          <span style="display:inline-flex;align-items:center;min-height:22px;padding:2px 8px;border-radius:4px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:.8125rem;font-weight:800;">Screening estimate</span>
+          <span style="display:inline-flex;align-items:center;min-height:22px;padding:2px 8px;border-radius:4px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:var(--fs-note, 13px);font-weight:800;">Screening estimate</span>
         </div>
         <!-- The answer, before the framing. Filled by hna-renderers.js. -->
         <div id="hnaOwnershipAnswer"></div>
@@ -1984,7 +1984,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
              whether ownership is worth considering at all. The answer to that now
              sits above; this is the workup behind it. -->
         <details class="chart-card" style="margin-top:1rem;min-width:0;">
-          <summary style="cursor:pointer;font-weight:700;color:var(--accent);font-size:1rem;padding:.25rem 0;">Full ownership strategy workup &mdash; AMI ladder, programs, stewardship, public land, resale options</summary>
+          <summary style="cursor:pointer;font-weight:700;color:var(--accent);font-size:var(--fs-body, 16px);padding:.25rem 0;">Full ownership strategy workup &mdash; AMI ladder, programs, stewardship, public land, resale options</summary>
           <div id="hnaOwnershipStrategy" style="min-width:0;overflow:hidden;">
           <p style="color:var(--muted);font-size:1.133rem;font-style:italic">Select a jurisdiction to load the ownership strategy screen.</p>
         </div>
@@ -1994,11 +1994,11 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       <!-- ── Neighborhood & Architectural Context ── -->
       <section id="neighborhood-context-section" class="chart-card span-12" aria-label="Neighborhood context">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px">
-          <h2 style="margin:0">Neighborhood &amp; Architectural Context <span id="ncContextScope" style="font-weight:400;font-size:.8125rem;color:var(--muted)"></span></h2>
+          <h2 style="margin:0">Neighborhood &amp; Architectural Context <span id="ncContextScope" style="font-weight:400;font-size:var(--fs-note, 13px);color:var(--muted)"></span></h2>
         </div>
         <p style="color:var(--muted);font-size:1.133rem;margin:0 0 1rem">
           Understanding the built environment helps a LIHTC project serve both residents <em>and</em> the surrounding community. Design that fits the neighborhood's character and history builds trust and reduces opposition.
-          <span style="display:block;margin-top:.4rem;font-size:.8125rem;color:var(--faint,#888)"><strong>Scope note:</strong> the character / form / era profile below is computed at the <strong>county</strong> level — sub-county variation (e.g. downtown vs. unincorporated valley) is not reflected. Use it as a regional baseline, then refine for the specific site.</span>
+          <span style="display:block;margin-top:.4rem;font-size:var(--fs-note, 13px);color:var(--faint,#888)"><strong>Scope note:</strong> the character / form / era profile below is computed at the <strong>county</strong> level — sub-county variation (e.g. downtown vs. unincorporated valley) is not reflected. Use it as a regional baseline, then refine for the specific site.</span>
         </p>
         <!-- Neighborhood context card — rendered by NeighborhoodContext -->
         <div id="ncContextContainer">
@@ -2117,21 +2117,21 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
         <!-- Two-column: Rural Markets + Statewide Context -->
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
           <div id="bridgeRuralHighlight" style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem">
-            <strong style="font-size:.9rem;display:block;margin-bottom:.5rem">Rural Markets</strong>
-            <p style="color:var(--muted);font-size:1rem;margin:0">Loading rural market data…</p>
+            <strong style="font-size:var(--fs-small, 14px);display:block;margin-bottom:.5rem">Rural Markets</strong>
+            <p style="color:var(--muted);font-size:var(--fs-body, 16px);margin:0">Loading rural market data…</p>
           </div>
           <div id="bridgeStatewideCard" style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem">
-            <strong style="font-size:.9rem;display:block;margin-bottom:.5rem">Statewide Context</strong>
-            <p style="color:var(--muted);font-size:1rem;margin:0">Loading statewide data…</p>
+            <strong style="font-size:var(--fs-small, 14px);display:block;margin-bottom:.5rem">Statewide Context</strong>
+            <p style="color:var(--muted);font-size:var(--fs-body, 16px);margin:0">Loading statewide data…</p>
           </div>
         </div>
 
-        <p class="dq-detail" style="color:var(--muted);font-size:1rem;margin:.5rem 0 0">
+        <p class="dq-detail" style="color:var(--muted);font-size:var(--fs-body, 16px);margin:.5rem 0 0">
           Data: Bridge Data Output public assessments &amp; transactions · Not currently updated · <a href="dashboard-data-quality.html">Data Quality Dashboard</a>
         </p>
 
         <!-- Data pending banner (hidden until needed) -->
-        <div id="bridgeDataStatus" style="display:none;margin-top:.75rem;padding:.6rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:.85rem;color:var(--muted)">
+        <div id="bridgeDataStatus" style="display:none;margin-top:.75rem;padding:.6rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:6px;font-size:var(--fs-small, 14px);color:var(--muted)">
           Market data is not available yet.
         </div>
 
@@ -2167,14 +2167,14 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     if (tl === 'low') { bg = 'var(--good)'; }
     else if (tl === 'moderate') { bg = 'var(--warn)'; }
     else if (tl === 'high') { bg = 'var(--bad)'; }
-    return '<span style="display:inline-block;background:' + bg + ';color:#fff;font-size:.8125rem;padding:.15rem .45rem;border-radius:4px;margin-left:.35rem;vertical-align:middle">' + label + '</span>';
+    return '<span style="display:inline-block;background:' + bg + ';color:#fff;font-size:var(--fs-note, 13px);padding:.15rem .45rem;border-radius:4px;margin-left:.35rem;vertical-align:middle">' + label + '</span>';
   }
 
   function dataBadge(available) {
     if (available) {
-      return '<span style="display:inline-block;background:var(--good);color:var(--on-good,#fff);font-size:.8125rem;padding:.15rem .45rem;border-radius:4px;vertical-align:middle">data</span>';
+      return '<span style="display:inline-block;background:var(--good);color:var(--on-good,#fff);font-size:var(--fs-note, 13px);padding:.15rem .45rem;border-radius:4px;vertical-align:middle">data</span>';
     }
-    return '<span style="display:inline-block;background:var(--muted);color:#fff;font-size:.8125rem;padding:.15rem .45rem;border-radius:4px;vertical-align:middle">pending</span>';
+    return '<span style="display:inline-block;background:var(--muted);color:#fff;font-size:var(--fs-note, 13px);padding:.15rem .45rem;border-radius:4px;vertical-align:middle">pending</span>';
   }
 
   function renderBridgeMarketSection(summary) {
@@ -2189,17 +2189,17 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
         var r = regions[i];
         var avail = !!r.data_available;
         html += '<div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem">';
-        html += '<div style="margin-bottom:.4rem"><strong style="font-size:.9rem">' + (r.region_name || 'Region') + '</strong> ' + dataBadge(avail) + '</div>';
+        html += '<div style="margin-bottom:.4rem"><strong style="font-size:var(--fs-small, 14px)">' + (r.region_name || 'Region') + '</strong> ' + dataBadge(avail) + '</div>';
         if (avail) {
-          html += '<div style="font-size:.8125rem;color:var(--muted)">';
+          html += '<div style="font-size:var(--fs-note, 13px);color:var(--muted)">';
           html += '<div>Median assessed: <strong style="color:var(--text)">' + fmtK(r.median_assessed_value) + '</strong>' + tierBadge(r.land_cost_tier) + '</div>';
           html += '<div>Transactions (12mo): ' + (r.transaction_count_12mo != null ? r.transaction_count_12mo.toLocaleString() : 'N/A') + '</div>';
           if (r.is_rural) {
-            html += '<div><span style="display:inline-block;background:var(--accent);color:var(--on-accent,#fff);font-size:.8125rem;padding:.15rem .4rem;border-radius:4px;margin-top:.25rem">rural</span></div>';
+            html += '<div><span style="display:inline-block;background:var(--accent);color:var(--on-accent,#fff);font-size:var(--fs-note, 13px);padding:.15rem .4rem;border-radius:4px;margin-top:.25rem">rural</span></div>';
           }
           html += '</div>';
         } else {
-          html += '<div style="font-size:.8125rem;color:var(--muted)">Awaiting first data run.</div>';
+          html += '<div style="font-size:var(--fs-note, 13px);color:var(--muted)">Awaiting first data run.</div>';
         }
         html += '</div>';
       }
@@ -2211,19 +2211,19 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     var ruralEl = document.getElementById('bridgeRuralHighlight');
     if (ruralEl) {
       var ruralRegions = regions.filter(function (r) { return r.is_rural && r.data_available; });
-      var rHtml = '<strong style="font-size:.9rem;display:block;margin-bottom:.5rem">Rural Markets</strong>';
-      rHtml += '<p style="font-size:1rem;color:var(--muted);margin:0 0 .5rem">Rural Colorado typically has <strong>lower land costs</strong> and <strong>stronger LIHTC need</strong> relative to urban markets, making it a priority for affordable housing investment.</p>';
+      var rHtml = '<strong style="font-size:var(--fs-small, 14px);display:block;margin-bottom:.5rem">Rural Markets</strong>';
+      rHtml += '<p style="font-size:var(--fs-body, 16px);color:var(--muted);margin:0 0 .5rem">Rural Colorado typically has <strong>lower land costs</strong> and <strong>stronger LIHTC need</strong> relative to urban markets, making it a priority for affordable housing investment.</p>';
       if (ruralRegions.length) {
-        rHtml += '<ul style="margin:.4rem 0;padding-left:1.1rem;font-size:.8125rem;color:var(--muted)">';
+        rHtml += '<ul style="margin:.4rem 0;padding-left:1.1rem;font-size:var(--fs-note, 13px);color:var(--muted)">';
         for (var j = 0; j < ruralRegions.length; j++) {
           var rr = ruralRegions[j];
           rHtml += '<li><strong style="color:var(--text)">' + rr.region_name + '</strong> — ' + fmtK(rr.median_assessed_value) + tierBadge(rr.land_cost_tier) + '</li>';
         }
         rHtml += '</ul>';
       } else {
-        rHtml += '<p style="font-size:1rem;color:var(--muted);margin:.25rem 0">Rural region data is not available yet.</p>';
+        rHtml += '<p style="font-size:var(--fs-body, 16px);color:var(--muted);margin:.25rem 0">Rural region data is not available yet.</p>';
       }
-      rHtml += '<p style="font-size:1rem;color:var(--muted);margin:.5rem 0 0;border-top:1px solid var(--border);padding-top:.4rem">Note: The <strong>Eastern Plains</strong> and <strong>San Luis Valley</strong> show particularly strong LIHTC eligibility indicators — low land costs combined with persistent housing cost burden.</p>';
+      rHtml += '<p style="font-size:var(--fs-body, 16px);color:var(--muted);margin:.5rem 0 0;border-top:1px solid var(--border);padding-top:.4rem">Note: The <strong>Eastern Plains</strong> and <strong>San Luis Valley</strong> show particularly strong LIHTC eligibility indicators — low land costs combined with persistent housing cost burden.</p>';
       ruralEl.innerHTML = rHtml;
     }
 
@@ -2232,12 +2232,12 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     if (swEl) {
       if (summary.statewide) {
         var sw = summary.statewide;
-        var swHtml = '<strong style="font-size:.9rem;display:block;margin-bottom:.5rem">Statewide Context</strong>';
-        swHtml += '<div style="font-size:.82rem;color:var(--muted)">';
+        var swHtml = '<strong style="font-size:var(--fs-small, 14px);display:block;margin-bottom:.5rem">Statewide Context</strong>';
+        swHtml += '<div style="font-size:var(--fs-note, 13px);color:var(--muted)">';
         swHtml += '<div style="margin-bottom:.3rem">Statewide median assessed value: <strong style="color:var(--text)">' + fmtK(sw.median_assessed_value) + '</strong>' + tierBadge(sw.land_cost_tier) + '</div>';
         swHtml += '<div style="margin-bottom:.3rem">Total transactions (12mo): <strong style="color:var(--text)">' + (sw.transaction_count_12mo != null ? sw.transaction_count_12mo.toLocaleString() : 'N/A') + '</strong></div>';
         if (sw.data_generated) {
-          swHtml += '<div style="margin-top:.4rem;border-top:1px solid var(--border);padding-top:.4rem;font-size:.8125rem">Data generated: ' + sw.data_generated + '</div>';
+          swHtml += '<div style="margin-top:.4rem;border-top:1px solid var(--border);padding-top:.4rem;font-size:var(--fs-note, 13px)">Data generated: ' + sw.data_generated + '</div>';
         }
         swHtml += '</div>';
         swEl.innerHTML = swHtml;
@@ -2245,8 +2245,8 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
         // Bridge returned rural/region data but no statewide rollup — finalize the
         // card so it doesn't sit on "Loading…" forever.
         swEl.innerHTML =
-          '<strong style="font-size:.9rem;display:block;margin-bottom:.5rem">Statewide Context</strong>' +
-          '<p style="font-size:1rem;color:var(--muted);margin:0">Statewide rollup pending — region-level data is shown above.</p>';
+          '<strong style="font-size:var(--fs-small, 14px);display:block;margin-bottom:.5rem">Statewide Context</strong>' +
+          '<p style="font-size:var(--fs-body, 16px);color:var(--muted);margin:0">Statewide rollup pending — region-level data is shown above.</p>';
       }
     }
   }
@@ -2263,11 +2263,11 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     }
     var ruralEl = document.getElementById('bridgeRuralHighlight');
     if (ruralEl) {
-      ruralEl.innerHTML = '<strong style="font-size:.9rem;display:block;margin-bottom:.4rem">Rural Markets</strong><p style="font-size:1rem;color:var(--muted);margin:0">Pending first data run.</p>';
+      ruralEl.innerHTML = '<strong style="font-size:var(--fs-small, 14px);display:block;margin-bottom:.4rem">Rural Markets</strong><p style="font-size:var(--fs-body, 16px);color:var(--muted);margin:0">Pending first data run.</p>';
     }
     var swEl = document.getElementById('bridgeStatewideCard');
     if (swEl) {
-      swEl.innerHTML = '<strong style="font-size:.9rem;display:block;margin-bottom:.4rem">Statewide Context</strong><p style="font-size:1rem;color:var(--muted);margin:0">Pending first data run.</p>';
+      swEl.innerHTML = '<strong style="font-size:var(--fs-small, 14px);display:block;margin-bottom:.4rem">Statewide Context</strong><p style="font-size:var(--fs-body, 16px);color:var(--muted);margin:0">Pending first data run.</p>';
     }
   }
 
@@ -2314,9 +2314,9 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       var html = '';
       if (countyRow && countySf) {
         html += '<div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem">';
-        html += '<div style="margin-bottom:.4rem"><strong style="font-size:.9rem">' + escHtml(countyRow.name || 'Selected county') + '</strong> ';
-        html += '<span style="display:inline-block;background:var(--good);color:var(--on-good,#fff);font-size:.8125rem;padding:.15rem .45rem;border-radius:4px;vertical-align:middle">CAR county</span></div>';
-        html += '<div style="font-size:.8125rem;color:var(--muted)">';
+        html += '<div style="margin-bottom:.4rem"><strong style="font-size:var(--fs-small, 14px)">' + escHtml(countyRow.name || 'Selected county') + '</strong> ';
+        html += '<span style="display:inline-block;background:var(--good);color:var(--on-good,#fff);font-size:var(--fs-note, 13px);padding:.15rem .45rem;border-radius:4px;vertical-align:middle">CAR county</span></div>';
+        html += '<div style="font-size:var(--fs-note, 13px);color:var(--muted)">';
         html += '<div>Single-family median sale price: <strong style="color:var(--text)">' + priceMarkup(countySf, carScopes.counties, true) + '</strong></div>';
         html += '<div>Closed sales: ' + fmtWhole(countySf.closed_sales) + '</div>';
         html += '<div>New listings: ' + fmtWhole(countySf.new_listings) + '</div>';
@@ -2326,9 +2326,9 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       for (var i = 0; i < metroKeys.length; i++) {
         var m = metros[metroKeys[i]];
         html += '<div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem">';
-        html += '<div style="margin-bottom:.4rem"><strong style="font-size:.9rem">' + (m.name || metroKeys[i]) + '</strong> ';
-        html += '<span style="display:inline-block;background:var(--good);color:var(--on-good,#fff);font-size:.8125rem;padding:.15rem .45rem;border-radius:4px;vertical-align:middle">CAR</span></div>';
-        html += '<div style="font-size:.8125rem;color:var(--muted)">';
+        html += '<div style="margin-bottom:.4rem"><strong style="font-size:var(--fs-small, 14px)">' + (m.name || metroKeys[i]) + '</strong> ';
+        html += '<span style="display:inline-block;background:var(--good);color:var(--on-good,#fff);font-size:var(--fs-note, 13px);padding:.15rem .45rem;border-radius:4px;vertical-align:middle">CAR</span></div>';
+        html += '<div style="font-size:var(--fs-note, 13px);color:var(--muted)">';
         html += '<div>Median sale price: <strong style="color:var(--text)">' + priceMarkup(m, carScopes.metro, false) + '</strong></div>';
         html += '<div>Days on market: ' + (m.median_days_on_market != null ? m.median_days_on_market : 'N/A') + '</div>';
         html += '<div>Months of supply: ' + (m.months_of_supply != null ? m.months_of_supply : 'N/A') + '</div>';
@@ -2341,23 +2341,23 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     // Rural highlight — CAR data does not break out rural specifically
     var ruralEl = document.getElementById('bridgeRuralHighlight');
     if (ruralEl) {
-      var rHtml = '<strong style="font-size:.9rem;display:block;margin-bottom:.5rem">Rural Markets</strong>';
-      rHtml += '<p style="font-size:1rem;color:var(--muted);margin:0 0 .5rem">Rural Colorado typically has <strong>lower land costs</strong> and <strong>stronger LIHTC need</strong> relative to urban markets.</p>';
-      rHtml += '<p style="font-size:1rem;color:var(--muted);margin:.25rem 0">CAR county rows are now available where ShowingTime reports publish sufficient samples; rural subregions are still not separately reported. Visit <a href="https://www.coloradorealtors.com/market-trends/" target="_blank" rel="noopener">CAR Market Trends</a> for source context.</p>';
+      var rHtml = '<strong style="font-size:var(--fs-small, 14px);display:block;margin-bottom:.5rem">Rural Markets</strong>';
+      rHtml += '<p style="font-size:var(--fs-body, 16px);color:var(--muted);margin:0 0 .5rem">Rural Colorado typically has <strong>lower land costs</strong> and <strong>stronger LIHTC need</strong> relative to urban markets.</p>';
+      rHtml += '<p style="font-size:var(--fs-body, 16px);color:var(--muted);margin:.25rem 0">CAR county rows are now available where ShowingTime reports publish sufficient samples; rural subregions are still not separately reported. Visit <a href="https://www.coloradorealtors.com/market-trends/" target="_blank" rel="noopener">CAR Market Trends</a> for source context.</p>';
       ruralEl.innerHTML = rHtml;
     }
 
     // Statewide card from CAR data
     var swEl = document.getElementById('bridgeStatewideCard');
     if (swEl) {
-      var swHtml = '<strong style="font-size:.9rem;display:block;margin-bottom:.5rem">Statewide Context</strong>';
-      swHtml += '<div style="font-size:.82rem;color:var(--muted)">';
+      var swHtml = '<strong style="font-size:var(--fs-small, 14px);display:block;margin-bottom:.5rem">Statewide Context</strong>';
+      swHtml += '<div style="font-size:var(--fs-note, 13px);color:var(--muted)">';
       swHtml += '<div style="margin-bottom:.3rem">Median sale price: <strong style="color:var(--text)">' + priceMarkup(sw, carScopes.statewide, false) + '</strong></div>';
       swHtml += '<div style="margin-bottom:.3rem">Days on market: <strong style="color:var(--text)">' + (sw.median_days_on_market != null ? sw.median_days_on_market : 'N/A') + '</strong></div>';
       swHtml += '<div style="margin-bottom:.3rem">Months of supply: <strong style="color:var(--text)">' + (sw.months_of_supply != null ? sw.months_of_supply : 'N/A') + '</strong></div>';
       swHtml += '<div style="margin-bottom:.3rem">Active listings: <strong style="color:var(--text)">' + (sw.active_listings != null ? sw.active_listings.toLocaleString() : 'N/A') + '</strong></div>';
       if (car.month) {
-        swHtml += '<div style="margin-top:.4rem;border-top:1px solid var(--border);padding-top:.4rem;font-size:.8125rem">Report period: ' + car.month + '</div>';
+        swHtml += '<div style="margin-top:.4rem;border-top:1px solid var(--border);padding-top:.4rem;font-size:var(--fs-note, 13px)">Report period: ' + car.month + '</div>';
       }
       swHtml += '</div>';
       swEl.innerHTML = swHtml;
@@ -2405,7 +2405,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
   function showNoDataMessage() {
     var grid = document.getElementById('bridgeRegionGrid');
     if (grid) {
-      grid.innerHTML = '<div style="grid-column:1/-1;padding:1rem;background:var(--card);border:1px solid var(--border);border-radius:8px;font-size:.88rem;color:var(--muted)">' +
+      grid.innerHTML = '<div style="grid-column:1/-1;padding:1rem;background:var(--card);border:1px solid var(--border);border-radius:8px;font-size:var(--fs-small, 14px);color:var(--muted)">' +
         'Colorado market conditions require CAR or MLS data. Visit the ' +
         '<a href="https://www.coloradorealtors.com/market-trends/" target="_blank" rel="noopener">Colorado Association of Realtors</a> for current market reports.' +
         '</div>';
@@ -2661,11 +2661,11 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
          One-line discoverability link to the public methodology page so HNA
          readers know how this assessment fits into the larger pipeline.
          Defined inline (no extra CSS file) to keep the integration minimal. -->
-    <aside class="developer-pipeline-teaser" style="background:color-mix(in oklab, var(--accent) 6%, var(--card) 94%);border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:.7rem 1.1rem;margin:0 var(--sp4) var(--sp3);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.88rem;">
+    <aside class="developer-pipeline-teaser" style="background:color-mix(in oklab, var(--accent) 6%, var(--card) 94%);border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:.7rem 1.1rem;margin:0 var(--sp4) var(--sp3);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:var(--fs-small, 14px);">
       <span style="flex:1;min-width:240px;color:var(--text);line-height:1.5;">
         New: <strong style="color:var(--accent);">The Affordable Housing Pipeline</strong> — see how this assessment fits into our eight-stage public methodology for turning housing data into housing built.
       </span>
-      <a href="pipeline.html" style="display:inline-block;padding:.4rem .85rem;background:var(--accent);color:var(--on-accent,#fff);border-radius:var(--radius);text-decoration:none;font-weight:700;font-size:.82rem;white-space:nowrap;">Read the methodology →</a>
+      <a href="pipeline.html" style="display:inline-block;padding:.4rem .85rem;background:var(--accent);color:var(--on-accent,#fff);border-radius:var(--radius);text-decoration:none;font-weight:700;font-size:var(--fs-note, 13px);white-space:nowrap;">Read the methodology →</a>
     </aside>
       </div>
 
@@ -2687,7 +2687,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
 
         <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border)">
           <h3 style="margin:0 0 .6rem;">Primary Data Sources</h3>
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px, 100%),1fr));gap:8px 16px;font-size:.85rem">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px, 100%),1fr));gap:8px 16px;font-size:var(--fs-small, 14px)">
             <div><strong>ACS 5-Year Estimates</strong> — <a href="https://www.census.gov/programs-surveys/acs" target="_blank" rel="noopener">Census Bureau</a></div>
             <div><strong>HUD CHAS</strong> — <a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noopener">Cost Burden by AMI</a></div>
             <div><strong>LEHD LODES</strong> — <a href="https://lehd.ces.census.gov/data/" target="_blank" rel="noopener">Commuting Flows</a></div>
@@ -3295,9 +3295,9 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     var localCount = matches.length;
     var stateCount = CO_HOUSING_AUTHORITIES.statewide.length;
     var header = localCount > 0
-      ? '<p style="margin:0 0 6px;font-size:1rem;color:var(--muted)"><strong>' + localCount +
+      ? '<p style="margin:0 0 6px;font-size:var(--fs-body, 16px);color:var(--muted)"><strong>' + localCount +
         '</strong> local + <strong>' + stateCount + '</strong> statewide contacts for this geography.</p>'
-      : '<p style="margin:0 0 6px;font-size:1rem;color:var(--warn,#d97706)">No dedicated local PHA listed — this area is typically served by statewide programs + regional nonprofits listed below. For the authoritative federal directory, use the HUD PHA Finder link.</p>';
+      : '<p style="margin:0 0 6px;font-size:var(--fs-body, 16px);color:var(--warn,#d97706)">No dedicated local PHA listed — this area is typically served by statewide programs + regional nonprofits listed below. For the authoritative federal directory, use the HUD PHA Finder link.</p>';
 
     // Verify banner — phone numbers + URLs in this directory were not
     // programmatically refreshed against HUD PIH at page-render time.
@@ -3305,7 +3305,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     // executives / websites change. Force the user to verify before
     // cold-calling.
     var verifyBanner =
-      '<div role="note" style="margin-bottom:8px;padding:6px 10px;background:var(--warn-dim,rgba(168,70,8,.1));border-left:3px solid var(--warn,#a84608);border-radius:0 4px 4px 0;font-size:.8125rem;color:var(--text);line-height:1.4">' +
+      '<div role="note" style="margin-bottom:8px;padding:6px 10px;background:var(--warn-dim,rgba(168,70,8,.1));border-left:3px solid var(--warn,#a84608);border-radius:0 4px 4px 0;font-size:var(--fs-note, 13px);color:var(--text);line-height:1.4">' +
         '\u26a0 <strong>Verify before contacting:</strong> phone numbers, URLs, and roles below are curated from HUD PIH\u2019s Contact List but are NOT live-refreshed. Confirm each entry via the current <a href="https://www.hud.gov/program_offices/public_indian_housing/pha/contacts" target="_blank" rel="noopener">HUD PHA Finder</a> before calling.' +
       '</div>';
 
@@ -3313,20 +3313,20 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       '<ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px">' +
       all.map(function (a) {
         var nameCell = a.url
-          ? '<a href="' + a.url + '" target="_blank" rel="noopener" style="font-weight:600;color:var(--accent);font-size:.85rem">' + a.name + ' ↗</a>'
-          : '<span style="font-weight:600;color:var(--text);font-size:.85rem">' + a.name + '</span>';
+          ? '<a href="' + a.url + '" target="_blank" rel="noopener" style="font-weight:600;color:var(--accent);font-size:var(--fs-small, 14px)">' + a.name + ' ↗</a>'
+          : '<span style="font-weight:600;color:var(--text);font-size:var(--fs-small, 14px)">' + a.name + '</span>';
         return '<li style="padding:8px 10px;background:var(--card);border:1px solid var(--border);border-radius:6px">' +
           '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
             '<div>' +
               nameCell +
-              '<div style="font-size:.8125rem;color:var(--muted);margin-top:2px">' + a.role + '</div>' +
+              '<div style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:2px">' + a.role + '</div>' +
             '</div>' +
-            (a.phone ? '<a href="tel:' + a.phone.replace(/[^0-9+]/g, '') + '" style="font-size:.8125rem;color:var(--text);white-space:nowrap;text-decoration:none">' + a.phone + '</a>' : '') +
+            (a.phone ? '<a href="tel:' + a.phone.replace(/[^0-9+]/g, '') + '" style="font-size:var(--fs-note, 13px);color:var(--text);white-space:nowrap;text-decoration:none">' + a.phone + '</a>' : '') +
           '</div>' +
         '</li>';
       }).join('') +
     '</ul>' +
-    '<p style="margin-top:8px;font-size:1rem;color:var(--faint)">Directory curated from HUD PIH Contact List + CHFA partners. Last curated 2026-04. <a href="https://www.hud.gov/program_offices/public_indian_housing/pha/contacts" target="_blank" rel="noopener" style="color:var(--accent)">Full HUD PHA Finder ↗</a></p>';
+    '<p style="margin-top:8px;font-size:var(--fs-body, 16px);color:var(--faint)">Directory curated from HUD PIH Contact List + CHFA partners. Last curated 2026-04. <a href="https://www.hud.gov/program_offices/public_indian_housing/pha/contacts" target="_blank" rel="noopener" style="color:var(--accent)">Full HUD PHA Finder ↗</a></p>';
   }
 
   function getSelectedFips() {

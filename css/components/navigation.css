@@ -50,7 +50,7 @@
   gap: var(--sp2, 0.6rem);
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: var(--fs-body, 16px);
   color: var(--text, #0d1f35);
   text-decoration: none;
   white-space: nowrap;

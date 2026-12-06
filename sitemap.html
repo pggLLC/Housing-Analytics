@@ -26,7 +26,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
   <style>
     .sitemap-section { margin-bottom: var(--sp6); }
     .sitemap-section-heading {
-      font-size: .8125rem;
+      font-size: var(--fs-note, 13px);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -57,7 +57,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       outline: none;
     }
     .site-card-name {
-      font-size: 0.95rem;
+      font-size: var(--fs-body, 16px);
       font-weight: 700;
       color: var(--text-strong, var(--text));
       margin-bottom: 0.35rem;

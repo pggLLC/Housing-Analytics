@@ -16,7 +16,7 @@
   border: 2px solid var(--accent);
   background: transparent;
   color: var(--accent);
-  font-size: 1rem;
+  font-size: var(--fs-body, 16px);
   font-weight: 700;
   cursor: pointer;
   vertical-align: middle;
@@ -77,7 +77,7 @@
   gap: 0.75rem;
 }
 .help-modal-title {
-  font-size: 1.05rem;
+  font-size: var(--fs-body, 16px);
   font-weight: 700;
   color: var(--text);
   margin: 0;
@@ -92,7 +92,7 @@
   background: none;
   cursor: pointer;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: var(--fs-body, 16px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -114,7 +114,7 @@
 
 /* Description */
 .help-modal-desc {
-  font-size: 0.92rem;
+  font-size: var(--fs-small, 14px);
   color: var(--muted);
   line-height: 1.65;
   margin: 0 0 1rem;
@@ -145,7 +145,7 @@
   border-radius: 50%;
   background: var(--accent);
   color: var(--on-accent, #fff);
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -157,12 +157,12 @@
 }
 .help-step-label {
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: var(--fs-small, 14px);
   color: var(--text);
   margin: 0 0 0.2rem;
 }
 .help-step-desc {
-  font-size: 0.83rem;
+  font-size: var(--fs-note, 13px);
   color: var(--muted);
   line-height: 1.55;
   margin: 0;
@@ -170,7 +170,7 @@
 
 /* Tips section */
 .help-tips-heading {
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -186,7 +186,7 @@
   gap: 0.4rem;
 }
 .help-tips li {
-  font-size: 0.83rem;
+  font-size: var(--fs-note, 13px);
   color: var(--muted);
   line-height: 1.5;
   padding-left: 1.1rem;

@@ -36,7 +36,7 @@
   padding: 14px 16px;
   text-decoration:none;
   color: var(--text, #111);
-  font-size: 16px;
+  font-size: var(--fs-body, 16px);
   line-height: 1.2;
 }
 .mobile-nav-links a:focus{ outline: 2px solid var(--accent, #0b5fff); outline-offset: 2px; }

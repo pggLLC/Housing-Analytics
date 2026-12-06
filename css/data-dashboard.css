@@ -51,7 +51,7 @@
 }
 
 .dd-stat-label {
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   text-transform: uppercase;
   letter-spacing: .04em;
   color: var(--muted, #476080);
@@ -59,14 +59,14 @@
 }
 
 .dd-stat-value {
-  font-size: 1.4rem;
+  font-size: var(--fs-h2, 22px);
   font-weight: 700;
   color: var(--text, #1a1a2e);
   line-height: 1.2;
 }
 
 .dd-stat-sub {
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   color: var(--muted, #476080);
   margin-top: .15rem;
 }
@@ -82,7 +82,7 @@
 
 .dd-tab {
   padding: .45rem .9rem;
-  font-size: .85rem;
+  font-size: var(--fs-small, 14px);
   font-weight: 600;
   border: none;
   background: none;
@@ -125,7 +125,7 @@
   padding: .4rem .75rem;
   border: 1px solid var(--border, #dde3ec);
   border-radius: 6px;
-  font-size: .875rem;
+  font-size: var(--fs-small, 14px);
   background: var(--bg2, #e4ecf4);
   color: var(--text, #1a1a2e);
 }
@@ -139,7 +139,7 @@
   padding: .4rem .75rem;
   border: 1px solid var(--border, #dde3ec);
   border-radius: 6px;
-  font-size: .875rem;
+  font-size: var(--fs-small, 14px);
   background: var(--bg2, #e4ecf4);
   color: var(--text, #1a1a2e);
 }
@@ -148,7 +148,7 @@
   padding: .4rem .85rem;
   border: 1px solid var(--border, #dde3ec);
   border-radius: 6px;
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 600;
   background: var(--card, #fff);
   color: var(--text, #1a1a2e);
@@ -179,7 +179,7 @@
   gap: .3rem;
   padding: .2rem .55rem;
   border-radius: 999px;
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -199,13 +199,13 @@
 .dd-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: .83rem;
+  font-size: var(--fs-note, 13px);
 }
 
 .dd-table th {
   background: var(--bg2);
   color: var(--muted, #476080);
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .04em;
@@ -250,7 +250,7 @@
 
 .dd-expand-content {
   padding: .75rem 1rem;
-  font-size: .82rem;
+  font-size: var(--fs-note, 13px);
   color: var(--muted, #476080);
   border-bottom: 1px solid var(--border, #dde3ec);
 }
@@ -263,7 +263,7 @@
 }
 
 .dd-expand-label {
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .04em;
@@ -280,7 +280,7 @@
 }
 
 .dd-sidebar-title {
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .05em;
@@ -296,7 +296,7 @@
   border: none;
   border-radius: 5px;
   background: none;
-  font-size: .82rem;
+  font-size: var(--fs-note, 13px);
   color: var(--text, #1a1a2e);
   cursor: pointer;
   transition: background .12s;
@@ -327,19 +327,19 @@
 .dd-timeline-card.status-stale    { border-left-color: var(--bad); }
 
 .dd-timeline-name {
-  font-size: .83rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 600;
   color: var(--text, #1a1a2e);
   margin-bottom: .2rem;
 }
 
 .dd-timeline-meta {
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   color: var(--muted, #476080);
 }
 
 .dd-countdown {
-  font-size: .82rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 700;
   color: var(--accent, #096e65);
   margin-top: .25rem;
@@ -372,7 +372,7 @@
 .dd-gauge-fill.stale  { background: var(--bad); }
 
 .dd-gauge-pct {
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   font-weight: 700;
   min-width: 34px;
   text-align: right;
@@ -384,7 +384,7 @@
 }
 
 .dd-matrix-table {
-  font-size: .8125rem;
+  font-size: var(--fs-note, 13px);
   border-collapse: collapse;
 }
 
@@ -419,7 +419,7 @@
   gap: .6rem;
   padding: .55rem 0;
   border-bottom: 1px solid var(--border);
-  font-size: .82rem;
+  font-size: var(--fs-note, 13px);
 }
 
 .dd-feed-item:last-child { border-bottom: none; }
@@ -437,7 +437,7 @@
 .dd-feed-dot--error  { background: var(--bad); }
 
 .dd-feed-text { color: var(--text, #1a1a2e); }
-.dd-feed-time { font-size: .8125rem; color: var(--muted, #476080); margin-top: .1rem; }
+.dd-feed-time { font-size: var(--fs-note, 13px); color: var(--muted, #476080); margin-top: .1rem; }
 
 /* ── Audit Panel ─────────────────────────────────────────────────── */
 .dd-audit-section {
@@ -445,7 +445,7 @@
 }
 
 .dd-audit-title {
-  font-size: .9rem;
+  font-size: var(--fs-small, 14px);
   font-weight: 700;
   margin-bottom: .65rem;
   color: var(--text, #1a1a2e);
@@ -458,7 +458,7 @@
   padding: .55rem .75rem;
   border-radius: 6px;
   margin-bottom: .4rem;
-  font-size: .82rem;
+  font-size: var(--fs-note, 13px);
 }
 
 .dd-alert-item--warn  { background: var(--warn-dim); border-left: 3px solid var(--warn); }
@@ -477,7 +477,7 @@
 @media (max-width: 600px) {
   .dd-stats-bar { gap: .5rem; }
   .dd-stat-card { flex: 1 1 100px; min-width: 90px; }
-  .dd-stat-value { font-size: 1.1rem; }
+  .dd-stat-value { font-size: var(--fs-h3, 18px); }
   .dd-toolbar { flex-direction: column; align-items: stretch; }
   .dd-search { flex: 1 1 auto; }
 }
