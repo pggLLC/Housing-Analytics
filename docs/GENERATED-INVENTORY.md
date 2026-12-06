@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T21:29:55.117Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T22:21:28.880Z. Do not edit by hand.
 
 ---
 
@@ -98,11 +98,11 @@
 
 ## Data Files (`data/**/*.json`)
 
-1978 JSON files found.
+1979 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 999.8 KB | ✅ | — |
+| `data/_manifest.json` | 1000.2 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -1826,7 +1826,7 @@
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 437.2 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 11.3 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
-| `data/manifest.json` | 251.4 KB | ✅ | — |
+| `data/manifest.json` | 251.5 KB | ✅ | — |
 | `data/market/aamd-denver-vacancy.json` | 2.2 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_older_rentals_co.json` | 836.4 KB | ✅ | — |
@@ -2020,6 +2020,7 @@
 | `data/policy/housing-policy-scorecard.json` | 178.8 KB | ✅ | — |
 | `data/policy/housing-roll-calls.json` | 5.7 KB | ✅ | — |
 | `data/policy/hud-state-median-family-income.json` | 1.0 KB | ✅ | — |
+| `data/policy/hud_cpd_allocations_co.json` | 24.0 KB | ✅ | — |
 | `data/policy/incentive-alternatives.json` | 60.9 KB | ✅ | — |
 | `data/policy/incentive-coverage.json` | 40.7 KB | ✅ | — |
 | `data/policy/incentive-peer-profiles.json` | 40.1 KB | ✅ | — |
@@ -2969,7 +2970,7 @@
 
 ## GitHub Actions Workflows
 
-85 workflow files found.
+87 workflow files found.
 
 | File | Size |
 |------|------|
@@ -3014,6 +3015,7 @@
 | `.github/workflows/fetch-cdphe-boundaries.yml` | 3.9 KB |
 | `.github/workflows/fetch-census-acs.yml` | 7.0 KB |
 | `.github/workflows/fetch-chas-data.yml` | 4.6 KB |
+| `.github/workflows/fetch-chfa-apartment-survey.yml` | 3.2 KB |
 | `.github/workflows/fetch-chfa-lihtc.yml` | 5.1 KB |
 | `.github/workflows/fetch-co-construction-labor-cost.yml` | 5.5 KB |
 | `.github/workflows/fetch-county-data.yml` | 5.5 KB |
@@ -3021,6 +3023,7 @@
 | `.github/workflows/fetch-fmr-data.yml` | 8.5 KB |
 | `.github/workflows/fetch-fred-data.yml` | 6.3 KB |
 | `.github/workflows/fetch-hmda-data.yml` | 4.3 KB |
+| `.github/workflows/fetch-hud-cpd-allocations.yml` | 2.6 KB |
 | `.github/workflows/fetch-kalshi.yml` | 5.5 KB |
 | `.github/workflows/fetch-market-rents.yml` | 8.6 KB |
 | `.github/workflows/fetch-parcel-zoning-data.yml` | 22.4 KB |
@@ -3056,7 +3059,7 @@
 | `.github/workflows/ux-pass.yml` | 2.2 KB |
 | `.github/workflows/weekly_housing_brief.yml` | 15.5 KB |
 | `.github/workflows/workflow-comment-trigger.yml` | 3.4 KB |
-| `.github/workflows/workflow-outcome-monitor.yml` | 7.2 KB |
+| `.github/workflows/workflow-outcome-monitor.yml` | 7.3 KB |
 | `.github/workflows/zillow-data-sync.yml` | 20.8 KB |
 
 ---

@@ -56,10 +56,12 @@ on:
       - "Data Quality Check"
       - "Data Refresh Pipeline"
       - "Fetch CHFA LIHTC Data"
+      - "Fetch CHFA statewide apartment survey"
       - "Fetch Census ACS Data"
       - "Fetch County Demographics and Economic Data"
       - "Fetch FRED Data"
       - "Fetch HUD CHAS Affordability Data" # Manual dispatch outcomes still need monitoring.
+      - "Fetch HUD CPD formula allocations"
       - "Fetch HUD FMR + Income Limits"
       - "Fetch Kalshi Prediction Market Data"
       - "Run All Data Workflows"

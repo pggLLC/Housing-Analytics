@@ -108,5 +108,33 @@ t('Method Two counts an added credit, sized after it', () => {
   assert.strictEqual(lots.creditStack.mihtc, 0, 'so MIHTC adds no equity');
 });
 
+t('every view carries the limits: below the $1M minimum, the amount is conditional (#3273)', () => {
+  const m = cb.mihtcCredit({ units: 100, mihtcUnits: 40, eligibleBasis: 3e7, gap: 2e7, price: 0.8, rules });
+  assert.strictEqual(m.belowMinimum, true); assert.strictEqual(m.conditional, true);
+  assert.ok(m.limits.some(l => /third test, its cost limits, is not run/.test(l)), 'Test 3 not run: ' + m.limits.join(' | '));
+  assert.ok(m.limits.some(l => /minimum annual request/.test(l)), 'minimum warning');
+  assert.ok(m.limits.some(l => /paid in is not modeled/.test(l)), 'pay-in timing');
+});
+
+t('in the request range the amount is not conditional but keeps Test 3 and pay-in limits (#3273)', () => {
+  const m = cb.mihtcCredit({ units: 100, mihtcUnits: 60, eligibleBasis: 5e7, gap: 3e7, price: 0.8, rules });
+  assert.strictEqual(m.belowMinimum, false); assert.strictEqual(m.conditional, false);
+  assert.ok(!m.limits.some(l => /minimum annual request/.test(l)), 'no minimum line');
+  assert.ok(m.limits.some(l => /not run/.test(l)) && m.limits.some(l => /paid in is not modeled/.test(l)));
+});
+
+t('no MIHTC homes: no limits listed', () => {
+  assert.deepStrictEqual(cb.mihtcCredit({ units: 100, mihtcUnits: '', eligibleBasis: 3e7, gap: 1e7, price: 0.8, rules }).limits, []);
+});
+
+t('the report meta line names the limits (#3273)', () => {
+  const win = {}; new Function('window', require('fs').readFileSync(path.join(ROOT, 'js', 'deal-calculator-report-meta.js'), 'utf8'))(win);
+  const meta = win.DealCalculatorReportMeta;
+  const m = cb.mihtcCredit({ units: 100, mihtcUnits: 40, eligibleBasis: 3e7, gap: 2e7, price: 0.8, rules });
+  const line = meta.mihtcLine(m);
+  assert.ok(/conditional/i.test(line) && /not run/.test(line) && /not modeled/.test(line), line);
+  assert.strictEqual(meta.mihtcLine(cb.mihtcCredit({ units: 100, mihtcUnits: '', rules })), '');
+});
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exitCode = fail ? 1 : 0;

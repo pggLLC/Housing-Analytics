@@ -111,3 +111,41 @@ test('the file has the COHO cover and footer, the title, every source address as
   assert.deepEqual(calls.links, ['https://example.org/a', 'https://cohoanalytics.com/data/policy_briefs_curated.json']);
   assert.equal(root.querySelector('details').open, false, 'a closed fold is put back closed');
 });
+
+// Codex whole-site review V4 (6 Dec 2026): a file whose last page would hold only its closing lines (a short
+// note and How to cite) is written again a little tighter, so the ending stays with the text before it.
+// Nothing is dropped; a file that cannot be saved a page is left at the normal spacing.
+function fitRun(paras) {
+  const body = Array.from({ length: paras }, (_, i) => `<p>Paragraph ${i + 1} ${'word '.repeat(60)}</p>`).join('');
+  const dom = new JSDOM(`<!doctype html><html><body><main><article id="a"><h2>Body</h2>${body}<h2>Closing</h2><p>Last note.</p></article></main></body></html>`,
+    { runScripts: 'outside-only', url: 'https://cohoanalytics.com/research-brief.html?id=x' });
+  const w = dom.window, made = [];
+  w.jspdf = { jsPDF: function () {
+    const doc = { pages: 1, lines: [],
+      internal: { pageSize: { getWidth: () => 612, getHeight: () => 792 } },
+      setFont() {}, setFontSize() {}, setTextColor() {}, setDrawColor() {}, setLineWidth() {}, setFillColor() {}, line() {}, rect() {}, addImage() {}, setProperties() {},
+      getTextWidth: (t) => String(t).length * 5,
+      splitTextToSize: (t, wd) => { const out = []; let line = ''; String(t).split(' ').forEach((x) => { if ((line + ' ' + x).length * 5 > wd && line) { out.push(line); line = x; } else line = line ? line + ' ' + x : x; }); if (line) out.push(line); return out; },
+      text(t) { doc.lines.push([].concat(t).join(' ')); }, textWithLink(t) { doc.lines.push(t); },
+      addPage() { doc.pages++; }, save() {} };
+    made.push(doc); return doc;
+  } };
+  w.CohoBrand = { ready: () => Promise.resolve(), pdfCover: () => 100, pdfFinish: () => {} };
+  w.eval(SRC);
+  return w.CohoPagePdf.build({ root: w.document.getElementById('a'), title: 'T' }).then((pdf) => ({ pdf, made }));
+}
+
+test('a last page holding only the closing lines is pulled back onto the page before; nothing is dropped', async () => {
+  let saved = null, normal = 0;
+  for (let n = 4; n <= 60; n++) {
+    const { pdf, made } = await fitRun(n);
+    if (made.length === 1) normal++;
+    else if (!saved && pdf.pages < made[0].pages) saved = { n, pdf, first: made[0] };
+  }
+  assert.ok(normal > 5, 'most files are written once, at the normal spacing');
+  assert.ok(saved, 'some length leaves an orphaned ending that a tighter pass saves');
+  const all = saved.pdf.lines.join('\n');
+  for (let i = 1; i <= saved.n; i++) assert.ok(all.includes('Paragraph ' + i + ' '), 'paragraph ' + i + ' kept');
+  assert.ok(all.includes('Last note.') && /How to cite/.test(all), 'the closing note and How to cite are kept');
+  assert.equal(saved.pdf.pages, saved.first.pages - 1, 'one page saved');
+});

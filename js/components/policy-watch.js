@@ -46,11 +46,11 @@
   // Where each section is shown in full. The legislation page renders the
   // sections listed here as its own; people are rendered by the elections page.
   var DESTINATIONS = {
-    law: { href: 'housing-legislation-2026.html#policy-watch', page: 'Policy & Legislation' },
-    qap: { href: 'housing-legislation-2026.html#policy-watch', page: 'Policy & Legislation' },
-    ballot: { href: 'housing-legislation-2026.html#policy-watch', page: 'Policy & Legislation' },
+    law: { href: 'housing-legislation-2026.html#policy-watch', page: 'Policy & legislation' },
+    qap: { href: 'housing-legislation-2026.html#policy-watch', page: 'Policy & legislation' },
+    ballot: { href: 'housing-legislation-2026.html#policy-watch', page: 'Policy & legislation' },
     people: { href: 'colorado-elections.html#people-and-roles', page: 'Colorado Elections' },
-    gaps: { href: 'housing-legislation-2026.html#policy-watch-gaps', page: 'Policy & Legislation' }
+    gaps: { href: 'housing-legislation-2026.html#policy-watch-gaps', page: 'Policy & legislation' }
   };
 
   function esc(value) {

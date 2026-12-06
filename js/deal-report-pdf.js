@@ -438,6 +438,13 @@
     var st = T(['Sources', 'Amount', 'Share'], src);
     st.rows[st.rows.length - 1].forEach(function (c) { c.strong = true; });
     w.table(st);
+    // MIHTC equity is printed with its limits, as on the screen (Codex audit #3273): a conditional or under-minimum
+    // amount must not read as usable funding on its own.
+    var miRec = r.costBasis && r.costBasis.mihtc;
+    if (miRec && miRec.entered && miRec.equity !== null && miRec.limits && miRec.limits.length) {
+      w.para(clean('Middle-income credit (MIHTC) equity of ' + money(miRec.equity) + (miRec.conditional ? ' is a conditional estimate: this deal could not request it as it stands. ' : ' is a screening estimate. ') +
+        miRec.limits.join(' ')), 9, miRec.conditional ? 'bold' : 'normal', miRec.conditional ? [150, 60, 20] : [70, 70, 70], 0, 4);
+    }
     if (Math.abs(srcOff) >= 1) {
       w.para(clean(srcOff > 0
         ? 'The sources entered come to ' + money(srcSum) + ', ' + money(srcOff) + ' more than the development cost of ' + money(tdc) + '. A lender or investor will expect the sources to be cut back to the cost.'
