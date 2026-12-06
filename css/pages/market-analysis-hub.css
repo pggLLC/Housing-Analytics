@@ -195,18 +195,18 @@ body.tool-page .ma-place-row__menu a { display: flex; align-items: center; justi
   body.tool-page .pma-score-wrap { transform: none; flex-direction: column; align-items: flex-start; gap: .6rem; }
   body.tool-page .pma-score-meta { width: 100%; }
 }
+/* The "assumption / yours / data" chip under each field (js/components/input-provenance.js; 255 on this page) is a
+   button, and every button on these pages is drawn 44px tall and as wide as its box, so each chip was a grey bar the
+   size of the field it describes, at every width (paul, 6 Dec 2026: they read as buttons). It is a small chip again;
+   the area that takes a tap stays 44px tall, reaching down and to the sides, not up over the field. */
+body.tool-page main .input-prov { position: relative; display: inline-flex; align-self: flex-start; width: auto; min-height: 24px; padding: 0 .45rem; }
+body.tool-page main .input-prov::before { content: ""; position: absolute; inset: 0 -8px -20px -8px; }
+/* A field's label was drawn as a row, which put "(workforce / above-LIHTC)" in a column of its own beside
+   "Units @ 90% AMI". One block of words, from the left, at every width. */
+body.tool-page main .pma-ami-field { justify-content: flex-end; }
+body.tool-page main .pma-ami-field label { display: block; min-height: 0; text-align: left; }
 /* Move piece 3: supply, demand and your project, on a phone. */
 @media (max-width: 640px) {
-  /* The "assumption / yours / data" chip under each field (js/components/input-provenance.js; 255 on this page) is a
-     button, and on a phone every button is drawn 44px tall and as wide as its box, so each chip was a grey bar the size
-     of the field it describes. Here it is a small chip again; the area that takes a tap stays 44px tall, reaching down
-     and to the sides, not up over the field. */
-  body.tool-page main .input-prov { position: relative; display: inline-flex; align-self: flex-start; width: auto; min-height: 24px; padding: 0 .45rem; }
-  body.tool-page main .input-prov::before { content: ""; position: absolute; inset: 0 -8px -20px -8px; }
-  /* A field's label is drawn as a row, which put "(workforce / above-LIHTC)" in a column of its own beside
-     "Units @ 90% AMI". One block of words, from the left. */
-  body.tool-page main .pma-ami-field { justify-content: flex-end; }
-  body.tool-page main .pma-ami-field label { display: block; min-height: 0; text-align: left; }
   /* "Use HERA Special limits" stood one word a line beside its note. The note goes under the tick box and its words. */
   body.tool-page main label:has(> #sp-use_hera_special) { flex-wrap: wrap; }
   body.tool-page main label:has(> #sp-use_hera_special) > span:last-child { flex: 1 1 100%; }
