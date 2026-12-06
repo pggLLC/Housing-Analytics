@@ -37,6 +37,11 @@
 
   // Letter, 0.75 in margins: a reading measure of about 90 characters at 10 pt.
   var M = 54, BODY = 10, LH = 1.42;
+  // Space between blocks, scaled down only when that keeps a last page from holding a line or two (see build).
+  var SP = 1;
+  // A last page filled less than this (of its writing height) is an orphan worth pulling back (Codex V4, 6 Dec 2026).
+  var ORPHAN_FILL = 0.25;
+  var FITS = [[1.42, 1], [1.36, 0.8], [1.32, 0.6]];
   // A figure is drawn at the page's full measure (612 - 2 x 54 = 504 pt = 672 CSS px), whatever the width
   // it had on screen: a phone's narrow figure is not carried into the file (Codex P2, #3203).
   var FIG_PX = (612 - 2 * M) / 0.75;
@@ -99,9 +104,9 @@
     this.pdf = pdf; this.o = o;
     this.W = pdf.internal.pageSize.getWidth(); this.H = pdf.internal.pageSize.getHeight();
     this.width = this.W - 2 * M; this.y = M; this.bottom = this.H - M;
-    this.figures = 0;
+    this.figures = 0; this.pages = 1;
   }
-  Writer.prototype.newPage = function () { this.pdf.addPage(); this.y = M + 6; };
+  Writer.prototype.newPage = function () { this.pdf.addPage(); this.pages++; this.y = M + 6; };
   Writer.prototype.room = function (h) { if (this.y + h > this.bottom) { this.newPage(); return true; } return false; };
   Writer.prototype.font = function (size, style, color) {
     this.pdf.setFont('helvetica', style || 'normal'); this.pdf.setFontSize(size);
@@ -120,14 +125,14 @@
       self.pdf.text(line, M + indent, self.y + size);
       self.y += size * LH;
     });
-    this.y += after == null ? 5 : after;
+    this.y += (after == null ? 5 : after) * SP;
   };
   Writer.prototype.heading = function (t, level) {
     t = clean(t); if (!t) return;
     var size = { 2: 14, 3: 11.5, 4: 10.5 }[level] || 10.5;
     // A heading stays with at least three lines of what follows.
     this.room(size * LH + BODY * LH * 3 + 12);
-    this.y += level <= 2 ? 10 : 6;
+    this.y += (level <= 2 ? 10 : 6) * SP;
     this.para(t, size, 'bold', level <= 2 ? SLATE : INK, 0, level <= 2 ? 3 : 2);
     if (level <= 2) {
       this.pdf.setDrawColor(140, 196, 224); this.pdf.setLineWidth(1.2);
@@ -492,37 +497,55 @@
     try { steps = collect(root); } finally { opened.forEach(function (d) { d.open = false; }); }
     return ensure().then(function () {
       return Promise.all(steps.map(function (s) { return s.pic || null; })).then(function (pics) {
-        var pdf = new global.jspdf.jsPDF({ orientation: 'p', unit: 'pt', format: 'letter' });
         var B = global.CohoBrand;
-        pdf.setProperties({ title: clean(opts.title || ''), author: 'COHO Analytics', creator: 'COHO Analytics (cohoanalytics.com)' });
-        var w = new Writer(pdf, opts);
-        w.y = B ? B.pdfCover(pdf, { margin: M, kind: opts.kind || 'Research' }) - 4 : M;
-        // Title block: title, publisher and dates.
-        w.para(opts.title || global.document.title, 21, 'bold', INK, 0, 6);
-        (opts.meta || []).forEach(function (m) { w.para(m, 9, 'normal', MUTE, 0, 1); });
-        w.y += 4;
-        steps.forEach(function (s, i) {
-          if (s.kind === 'heading') w.heading(s.text, s.level);
-          else if (s.kind === 'link') w.link(s.url, 0);
-          else if (s.kind === 'para') w.para(s.text, s.size, s.style, s.color, s.indent, s.after);
-          else if (s.kind === 'bullet') {
-            if (s.url) w.room(BODY * LH * 2 + 14); // a source stays with its address
-            w.bullet(s.text, s.depth, s.marker);
-            // A source written out in full, under its title, when the title is not the address itself.
-            if (s.url && s.text.indexOf(s.url) < 0) w.link(s.url, 14 + s.depth * 14);
-          } else if (s.kind === 'table') w.table(s.rows, s.headRows, s.caption);
-          else if (s.kind === 'picture') {
-            if (!pics[i]) return; // a picture that would not draw is left out, never a blank box
-            w.image(pics[i]);
-            w.caption(s.caption);
+        // Write the file; if its last page would hold only a line or two (a closing note, the citation),
+        // write it again with a little less space between blocks and lines so that ending stays with
+        // the text before it. Nothing is dropped or reordered, and the tightest setting is still roomy.
+        function write(fit) {
+          LH = fit[0]; SP = fit[1];
+          var pdf = new global.jspdf.jsPDF({ orientation: 'p', unit: 'pt', format: 'letter' });
+          pdf.setProperties({ title: clean(opts.title || ''), author: 'COHO Analytics', creator: 'COHO Analytics (cohoanalytics.com)' });
+          var w = new Writer(pdf, opts);
+          w.y = B ? B.pdfCover(pdf, { margin: M, kind: opts.kind || 'Research' }) - 4 : M;
+          // Title block: title, publisher and dates.
+          w.para(opts.title || global.document.title, 21, 'bold', INK, 0, 6);
+          (opts.meta || []).forEach(function (m) { w.para(m, 9, 'normal', MUTE, 0, 1); });
+          w.y += 4;
+          steps.forEach(function (s, i) {
+            if (s.kind === 'heading') w.heading(s.text, s.level);
+            else if (s.kind === 'link') w.link(s.url, 0);
+            else if (s.kind === 'para') w.para(s.text, s.size, s.style, s.color, s.indent, s.after);
+            else if (s.kind === 'bullet') {
+              if (s.url) w.room(BODY * LH * 2 + 14); // a source stays with its address
+              w.bullet(s.text, s.depth, s.marker);
+              // A source written out in full, under its title, when the title is not the address itself.
+              if (s.url && s.text.indexOf(s.url) < 0) w.link(s.url, 14 + s.depth * 14);
+            } else if (s.kind === 'table') w.table(s.rows, s.headRows, s.caption);
+            else if (s.kind === 'picture') {
+              if (!pics[i]) return; // a picture that would not draw is left out, never a blank box
+              w.image(pics[i]);
+              w.caption(s.caption);
+            }
+          });
+          // How to cite, after a rule.
+          w.room(60);
+          w.y += 8;
+          pdf.setDrawColor(RULE[0], RULE[1], RULE[2]); pdf.setLineWidth(0.5); pdf.line(M, w.y, M + w.width, w.y); w.y += 10;
+          var cite = opts.cite || ('COHO Analytics, "' + clean(opts.title || global.document.title) + '," ' + (opts.url || 'cohoanalytics.com') + ', downloaded ' + today() + '.');
+          w.para('How to cite: ' + cite, 8.5, 'normal', MUTE, 0, 2);
+          return { pdf: pdf, pages: w.pages, fill: (w.y - M) / (w.bottom - M) };
+        }
+        var out;
+        try {
+          for (var f = 0; f < FITS.length; f++) {
+            var tryOut = write(FITS[f]);
+            if (!out) out = tryOut;
+            if (tryOut.pages === 1 || tryOut.fill >= ORPHAN_FILL) { out = tryOut; break; }
+            // A tighter pass that saves the page wins; one that does not is not used.
+            if (tryOut.pages < out.pages) { out = tryOut; break; }
           }
-        });
-        // How to cite, after a rule.
-        w.room(60);
-        w.y += 8;
-        pdf.setDrawColor(RULE[0], RULE[1], RULE[2]); pdf.setLineWidth(0.5); pdf.line(M, w.y, M + w.width, w.y); w.y += 10;
-        var cite = opts.cite || ('COHO Analytics, "' + clean(opts.title || global.document.title) + '," ' + (opts.url || 'cohoanalytics.com') + ', downloaded ' + today() + '.');
-        w.para('How to cite: ' + cite, 8.5, 'normal', MUTE, 0, 2);
+        } finally { LH = FITS[0][0]; SP = FITS[0][1]; }
+        var pdf = out.pdf;
         if (B) B.pdfFinish(pdf, { margin: M, title: opts.title || global.document.title });
         return pdf;
       });
