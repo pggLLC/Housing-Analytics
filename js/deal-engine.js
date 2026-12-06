@@ -1620,20 +1620,7 @@
         stateEquity = stateNeed;
       }
     }
-    // Colorado's middle-income credit (MIHTC; CHFA 2027 MIHTC Allocation Plan 4.C, rent or own, paul 4-6 Dec 2026): the
-    // smaller of Method One (eligible basis x MIHTC units' share x rate / 5) and Method Two (the gap left after every
-    // source but MIHTC equity, the same other sources the state credit test above counts, / price / 5). Its equity is
-    // its own source line. A deal with no MIHTC units is unchanged.
-    var mihtcFederalEquity = chfaRegime ? equity : 0;
-    var mihtc = cbm.mihtcCredit({ units: units, mihtcUnits: fields['dc-mihtc-units'], lihtcUnits: chfaRegime ? lihtcUnits : 0,
-      eligibleBasis: basis.afterGrant, basisReason: basis.reasons.afterGrant || basis.reasons.eligibleBasis || null,
-      gap: Number.isFinite(mihtcFederalEquity) && Number.isFinite(stateEquity) && Number.isFinite(otherSources) ? tdc - otherSources - mihtcFederalEquity - stateEquity : null,
-      gapReason: !Number.isFinite(otherSources) ? 'MIHTC Method Two needs every other source, and the first mortgage is not available yet.' : basisUnknownReason || null,
-      rate: fields['dc-mihtc-rate'] === undefined || String(fields['dc-mihtc-rate']).trim() === '' ? null : parseFloat(fields['dc-mihtc-rate']) / 100,
-      price: fields['dc-mihtc-price'], fees: fields['dc-mihtc-fees'], newConstruction: !(costSummary.acquisitionEligible > 0), rules: costRules });
-    var mihtcEquity = !mihtc.entered ? 0 : mihtc.equity === null ? NaN : mihtc.equity;
-    if (mihtc.entered && mihtc.equity === null && !basisUnknownReason) basisUnknownReason = mihtc.reason;
-    var gapBeforeDeferred = tdc - equity - stateEquity - mihtcEquity - mortgage - impactGrant - totalLoanPrincipal;
+    var gapBeforeDeferred = tdc - equity - stateEquity - mortgage - impactGrant - totalLoanPrincipal;
     // Equity sized to the gap closes it to within floating-point error; show $0, not $-0.
     if (Math.abs(gapBeforeDeferred) < 0.005) gapBeforeDeferred = 0;
     // #2161: a credit added on top of the federal and state credits, with the net new
@@ -1642,7 +1629,7 @@
     // a source, and the equity of any credit it replaces or cuts comes off that
     // credit's line. Federal and state equity above stay the amounts awarded.
     var addedCredit = null;
-    var creditStack = { federal: equity, state: stateEquity, mihtc: mihtcEquity, added: 0, label: null, counted: false, reason: null };
+    var creditStack = { federal: equity, state: stateEquity, mihtc: 0, added: 0, label: null, counted: false, reason: null };
     if (chfaRegime && fields['dc-add-kind']) {
       var displacedChoice = fields['dc-add-displaces'] || null, displaced = null;
       if (displacedChoice === 'state') {
@@ -1670,12 +1657,33 @@
         creditStack.state = stateEquity - replacedState;
         creditStack.added = addedCredit.gross - addedCredit.fees;
         creditStack.counted = true;
-        gapBeforeDeferred = tdc - creditStack.federal - creditStack.state - creditStack.mihtc - creditStack.added - mortgage - impactGrant - totalLoanPrincipal;
+        gapBeforeDeferred = tdc - creditStack.federal - creditStack.state - creditStack.added - mortgage - impactGrant - totalLoanPrincipal;
         if (Math.abs(gapBeforeDeferred) < 0.005) gapBeforeDeferred = 0;
       } else {
         creditStack.reason = addedCredit.label + ' is not counted in the sources: ' + addedCredit.reason;
       }
       addedCredit.gapAfter = creditStack.counted && Number.isFinite(gapBeforeDeferred) ? gapBeforeDeferred : null;
+    }
+    // Colorado's middle-income credit (MIHTC; CHFA 2027 MIHTC Allocation Plan 4.C, rent or own, paul 4-6 Dec 2026): the
+    // smaller of Method One (eligible basis x MIHTC units' share x rate / 5) and Method Two (the gap left after every
+    // source but MIHTC equity, the same other sources the state credit test above counts, / price / 5). Its equity is
+    // its own source line. A deal with no MIHTC units is unchanged. It is sized last, after any added credit and the
+    // federal or state equity that credit replaces, so Method Two counts every other source at its final amount (Codex
+    // P2, #3237).
+    var mihtcFederalEquity = chfaRegime ? creditStack.federal : 0;
+    var mihtcOtherCredits = creditStack.state + (creditStack.counted ? creditStack.added : 0);
+    var mihtc = cbm.mihtcCredit({ units: units, mihtcUnits: fields['dc-mihtc-units'], lihtcUnits: chfaRegime ? lihtcUnits : 0,
+      eligibleBasis: basis.afterGrant, basisReason: basis.reasons.afterGrant || basis.reasons.eligibleBasis || null,
+      gap: Number.isFinite(mihtcFederalEquity) && Number.isFinite(mihtcOtherCredits) && Number.isFinite(otherSources) ? tdc - otherSources - mihtcFederalEquity - mihtcOtherCredits : null,
+      gapReason: !Number.isFinite(otherSources) ? 'MIHTC Method Two needs every other source, and the first mortgage is not available yet.' : basisUnknownReason || null,
+      rate: fields['dc-mihtc-rate'] === undefined || String(fields['dc-mihtc-rate']).trim() === '' ? null : parseFloat(fields['dc-mihtc-rate']) / 100,
+      price: fields['dc-mihtc-price'], fees: fields['dc-mihtc-fees'], newConstruction: !(costSummary.acquisitionEligible > 0), rules: costRules });
+    var mihtcEquity = !mihtc.entered ? 0 : mihtc.equity === null ? NaN : mihtc.equity;
+    if (mihtc.entered && mihtc.equity === null && !basisUnknownReason) basisUnknownReason = mihtc.reason;
+    creditStack.mihtc = mihtcEquity;
+    if (mihtc.entered) {
+      gapBeforeDeferred = gapBeforeDeferred - mihtcEquity;
+      if (Math.abs(gapBeforeDeferred) < 0.005) gapBeforeDeferred = 0;
     }
     // Investors pay in the gross equity; their fees come out before the project gets it.
     // The state credit's fees follow the share of its annual credit still in the sources.

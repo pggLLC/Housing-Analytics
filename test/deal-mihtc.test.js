@@ -87,5 +87,26 @@ t('without the rules file nothing is applied', () => {
   assert.strictEqual(m.equity, null); assert.ok(/rule/.test(m.reason));
 });
 
+// Codex P2 on #3237: MIHTC is sized after any added credit, so Method Two counts that credit's equity (and anything it
+// replaces) at its final amount, and MIHTC never fills a gap the added credit already closed. Invented scenario A
+// figures: 40 federal credit homes and 20 MIHTC homes of 60.
+t('Method Two counts an added credit, sized after it', () => {
+  const { computeDeal } = require('../js/deal-engine.js');
+  const { inputsFor } = require('./helpers/deal-engine-inputs.cjs');
+  const run = (extra) => {
+    const i = inputsFor('A');
+    Object.assign(i.fields, { 'dc-units-30': '10', 'dc-units-40': '10', 'dc-units-50': '10', 'dc-units-60': '10', 'dc-units-120': '20',
+      'dc-mihtc-units': '20', 'dc-mihtc-price': '0.8', 'dc-res-sf': '54000', 'dc-restricted-sf': '36000' }, extra || {});
+    return computeDeal(i);
+  };
+  const added = (annual) => ({ 'dc-add-kind': 'other', 'dc-add-annual': String(annual), 'dc-add-years': '10', 'dc-add-price': '0.85',
+    'dc-add-fees': '0', 'dc-add-mode': 'supplement', 'dc-add-evidence': 'yes' });
+  const base = run(), some = run(added(300000)), lots = run(added(2000000));
+  assert.ok(some.creditStack.counted && some.creditStack.added > 0, 'the added credit is counted');
+  near(base.costBasis.mihtc.methodTwo - some.costBasis.mihtc.methodTwo, some.creditStack.added / 0.8 / 5, 'Method Two falls by the added equity');
+  assert.ok(lots.creditStack.counted && lots.costBasis.mihtc.methodTwo === 0, 'an added credit that closes the gap leaves Method Two at 0');
+  assert.strictEqual(lots.creditStack.mihtc, 0, 'so MIHTC adds no equity');
+});
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exitCode = fail ? 1 : 0;
