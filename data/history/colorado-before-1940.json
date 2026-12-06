@@ -113,9 +113,11 @@
    "year": "1880 and 1881",
    "sort_year": 1880,
    "where": "Western Colorado",
-   "text": "An act of Congress of June 15, 1880 ratified the sale of the Ute reservation in Colorado. The White River Utes agreed to move to the Uintah Reservation in Utah. In 1881 the government forced them out of Colorado. The Uncompahgre band was moved to Utah too, onto the Ouray Reservation, set aside beside the Uintah Reservation the next year.",
+   "text": "An act of Congress of June 15, 1880 ratified the sale of the Ute reservation in Colorado. The White River Utes agreed to move to the Uintah Reservation in Utah. On August 28, 1881, 1,458 White River Ute men, women and children, escorted by cavalry, set out for a new reservation in Utah 350 miles away. The Uncompahgre band was moved to the adjoining Ouray Reservation in Utah.",
    "figures": [
-    "1881"
+    "1881",
+    "1,458",
+    "350 miles"
    ],
    "sources": [
     {
@@ -125,9 +127,9 @@
      "opened": "2026-12-06"
     },
     {
-     "name": "Utah Division of Indian Affairs, Ute Indian Tribe of the Uintah and Ouray Reservation",
-     "url": "https://indian.utah.gov/?p=608",
-     "quote": "In 1881, the U.S. government forced the White River Utes from Colorado to the Uintah Reservation ... the following year they created the Ouray Reservation next to it",
+     "name": "Denver Public Library, Ute Removal and the Hunt Treaty (Western History blog, Nov 9, 2021)",
+     "url": "https://denverlibrary.org/blog/cultural-inclusivity-equity-research/dodie/ute-removal-and-hunt-treaty-agreement-buffalo-makes",
+     "quote": "August 28, 1881: 1,458 Ute men, women and children of the White River Ute bands, escorted by cavalry, set out for a new reservation in Utah 350 miles away (the present day Uintah and Ouray Reservation).",
      "opened": "2026-12-06"
     },
     {
