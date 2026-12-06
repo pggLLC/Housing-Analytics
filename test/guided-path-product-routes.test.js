@@ -223,14 +223,16 @@ const pending = new Promise((resolve) => {
   }, 0);
 });
 
-test('the ownership link opens the calculator in ownership mode', () => {
+test('the ownership link opens the for-sale calculator page', () => {
   const WP = WP0();
   const deal = WP.stepsFor('for-sale').find((s) => s.key === 'deal');
   // The nav item that opens it is the one whose label the rail uses.
   const nav = [...read('js/navigation.js').matchAll(/label:\s*"([^"]+)",\s*href:\s*"([^"]+)"/g)]
     .filter((m) => m[1] === deal.label).map((m) => m[2]);
   assert.deepStrictEqual(nav, [deal.href], 'the nav item and the route open the same link');
-  const url = new URL(deal.href, 'https://cohoanalytics.com/');
+  // The link opens the calculator's for-sale page, which is locked to ownership mode.
+  assert.strictEqual(deal.href, 'for-sale-calculator.html', 'the route opens the for-sale calculator page');
+  assert(/<html[^>]*data-dc-lock="ownership"/.test(read('for-sale-calculator.html')), 'the for-sale page is locked to ownership mode');
   const src = read('js/deal-calculator.js');
   const fn = src.match(/function applyModeFromUrl\(\) \{[\s\S]*?\n  \}\n/);
   assert(fn, 'calculator reads its mode from the URL');
@@ -243,7 +245,8 @@ test('the ownership link opens the calculator in ownership mode', () => {
     dom.window.eval(fn[0] + '; applyModeFromUrl();');
     return [dom.window.document.querySelector('input[name="dc-deal-mode"]:checked').value, changed];
   };
-  assert.deepStrictEqual(mode(url.search), ['ownership', 1], 'the link opens ownership mode and the calculator hears it');
+  // Older links still say ?mode=ownership; the calculator still hears it.
+  assert.deepStrictEqual(mode('?mode=ownership'), ['ownership', 1], 'an old ?mode=ownership link opens ownership mode and the calculator hears it');
   assert.deepStrictEqual(mode(''), ['rental', 0], 'no parameter keeps rental');
   assert.deepStrictEqual(mode('?mode=condo'), ['rental', 0], 'an unknown mode keeps rental');
 });
@@ -262,7 +265,7 @@ test('choosing a jurisdiction returns to a routed step, and only to one', () => 
     if (s.routed) targets.push(s.href);
     if (s.companion) targets.push(s.companion.href);
   }));
-  assert(targets.includes('deal-calculator.html?mode=ownership'), 'scan found the ownership-mode step');
+  assert(targets.includes('for-sale-calculator.html'), 'scan found the for-sale calculator step');
   targets.forEach((href) => assert.strictEqual(back(href), href, href + ' is a step the route sends readers to'));
   assert.strictEqual(back('deal-calculator.html?mode=anything'), null, 'a query the route never uses is refused');
   assert.strictEqual(back('https://example.com/'), null);

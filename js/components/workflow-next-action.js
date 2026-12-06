@@ -147,7 +147,7 @@
     if (STEP_URL_ALIASES[loc] && canon().keys.indexOf(STEP_URL_ALIASES[loc]) !== -1) {
       return STEP_URL_ALIASES[loc];
     }
-    // A route can open a page with a query (deal-calculator.html?mode=ownership)
+    // A route can open a page with a query (a calculator page with ?mode=...)
     // or an anchor; the page is the file name.
     function file(href) { return String(href).split(/[?#]/)[0]; }
     for (var key in urls) {
@@ -174,7 +174,7 @@
     var c = canon().companions[key];
     if (!c) return false;
     // A page that has more than one mode says which it is showing in
-    // data-wf-page (the Deal Calculator: deal-calculator.html?mode=ownership).
+    // data-wf-page (the Deal Calculator: deal-calculator.html or for-sale-calculator.html).
     // Otherwise the file name and the query are the page.
     var declared = document.documentElement.getAttribute('data-wf-page');
     var here = declared
