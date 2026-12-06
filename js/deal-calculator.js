@@ -1963,7 +1963,7 @@
   }
   function scheduleSource(mix) {
     var meta = mix.sourceMeta;
-    return countySource({ source: 'Full market study, Subject project', sourceUrl: 'deal-market-analysis.html#subjectProjectMount',
+    return countySource({ source: 'Market Analysis Subject project', sourceUrl: 'deal-market-analysis.html#subjectProjectMount',
       vintage: 'CHFA ' + meta.tableYear + ' · effective ' + meta.effectiveDate,
       why: 'Copied from the saved project schedule. Units and vacancy are project entries; rents use the cited CHFA table and allowance basis.',
       binding: 'schedule', fromShared: !!_sharedRentSchedule });
@@ -3194,7 +3194,7 @@
          to the right at desktop widths. -->
     <div id="dc-pro-forma-col" style="min-width:0;">
       <h3 style="font-size:.8125rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--sp2);padding:0 .15rem .35rem;border-bottom:1px solid var(--border);">
-        <span data-dc-mode="rental">LIHTC Pro Forma</span><span data-dc-mode="ownership" hidden>Ownership Feasibility</span>
+        <span data-dc-mode="rental">LIHTC pro forma</span><span data-dc-mode="ownership" hidden>Ownership feasibility</span>
       </h3>
 
       <!-- Methodology & Formulas — collapsed by default. Shows every formula
@@ -3376,7 +3376,7 @@
       </details>
 
       <fieldset style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-bottom:var(--sp3);">
-        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;"><span data-dc-mode="rental">LIHTC Credit Estimates</span><span data-dc-mode="ownership" hidden>For-Sale Ownership Feasibility</span> <span style="font-weight:400;font-size:var(--tiny);color:var(--muted);">(screening-level)</span></legend>
+        <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;"><span data-dc-mode="rental">LIHTC credit estimates</span><span data-dc-mode="ownership" hidden>For-sale ownership feasibility</span> <span style="font-weight:400;font-size:var(--tiny);color:var(--muted);">(screening-level)</span></legend>
 
         <div data-dc-mode="rental">
         <!-- Adjacent-to-headline disclaimer (per methodology-gaps deep-dive):
@@ -7122,7 +7122,7 @@
       '<h3 style="margin:0 0 0.5rem;font-size:0.95rem;">' +
       (rec.confidenceBadge || '') + ' Concept recommendation: <strong>' +
       rec.recommendedExecution + ' ' + (rec.conceptType || '').charAt(0).toUpperCase() +
-      (rec.conceptType || '').slice(1) + ' Housing</strong>' +
+      (rec.conceptType || '').slice(1) + ' housing</strong>' +
       ' <span style="font-size:0.75em;color:var(--muted);">' + rec.confidence + ' confidence</span></h3>' +
       '<ul style="margin:0;padding-left:1.25rem;font-size:var(--small);">' +
       (rec.keyRationale || []).map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') +

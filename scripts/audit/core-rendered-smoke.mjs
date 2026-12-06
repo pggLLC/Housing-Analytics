@@ -38,6 +38,11 @@ const VIEWPORTS = [
 const GLOSSARY_PMA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'glossary.json'), 'utf8'))
   .terms?.find?.((t) => t.term === 'PMA');
 if (!GLOSSARY_PMA || !GLOSSARY_PMA.full) throw new Error('data/glossary.json has no PMA term with a "full" spelling');
+// The calculator's own title and first input group, read from their sources, so the smoke check follows a rename.
+const DC_READ = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const DC_TITLE = (/<h1><span data-dc-mode="rental">([^<]+)<\/span>/.exec(DC_READ('deal-calculator.html')) || [])[1];
+const DC_FIRST_GROUP = (/id="dc-inputs-col"[\s\S]*?<legend[^>]*>([^<]+)<\/legend>/.exec(DC_READ('js/deal-calculator.js')) || [])[1];
+if (!DC_TITLE || !DC_FIRST_GROUP) throw new Error('core-rendered-smoke: the Deal calculator title or first input group was not found in its source');
 const PMA_SPELLED_OUT = { anyCase: `${GLOSSARY_PMA.full} (PMA)`, agreesWith: 'data/glossary.json term PMA' };
 
 const FLOWS = [
@@ -142,8 +147,8 @@ const FLOWS = [
   {
     name: 'Deal Calculator',
     path: '/deal-calculator.html',
-    // Case-free, so a sentence-case heading still passes (part 3b, 6 Dec 2026): the page's h1 and its first input group.
-    mustContain: [{ anyCase: 'Deal calculator', agreesWith: 'deal-calculator.html h1' }, { anyCase: 'Project inputs', agreesWith: 'js/deal-calculator.js inputs legend' }],
+    // The page's h1 and its first input group, as their sources spell them (part 3b, 6 Dec 2026).
+    mustContain: [{ anyCase: DC_TITLE.trim(), agreesWith: 'deal-calculator.html h1' }, { anyCase: DC_FIRST_GROUP.trim(), agreesWith: 'js/deal-calculator.js first inputs legend' }],
     requiredSelectors: ['#dealCalcMount', '#dc-calc-grid', '#dc-inputs-col'],
   },
   {

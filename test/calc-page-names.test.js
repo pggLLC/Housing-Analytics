@@ -43,7 +43,7 @@ const ok = (cond, msg) => { n++; console.log((cond ? '  ✓ ' : '  ✗ ') + msg)
 function sentenceCase(text) {
   let t = text;
   NAMES.forEach((name) => { t = t.split(name).join('name'); });
-  return t.split(/[:·—–▸|]/).flatMap((phrase) => phrase.replace(/[()“”"'’,/]+/g, ' ').split(/\s+/).filter((w) => /[A-Za-z]/.test(w)).slice(1))
+  return t.split(/[:·—–▸|]|[.?!]\s/).flatMap((phrase) => phrase.replace(/[()“”"'’,/]+/g, ' ').split(/\s+/).filter((w) => /[A-Za-z]/.test(w)).slice(1))
     .filter((w) => /^[A-Z][a-z]/.test(w) && !PROPER.has(w.split('-')[0]));
 }
 
@@ -59,16 +59,38 @@ function sentenceCase(text) {
       const body = document.body.cloneNode(true);
       body.querySelectorAll('script,style,noscript,template,header.site-header,' + exceptions).forEach((e) => e.remove());
       const text = body.textContent.replace(/\s+/g, ' ');
-      // A heading's own words: its text nodes, not the help and source notes nested inside it.
-      const own = (el) => [...el.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent).join(' ').replace(/\s+/g, ' ').trim();
-      const heads = [...body.querySelectorAll('main h1, main h2, main h3, main h4, main h5, main legend, main summary, main th, main caption')]
-        .map(own).filter((t) => /[A-Za-z]/.test(t));
+      // A heading's words as a reader meets them: its text and inline elements, without what is hidden, what is set
+      // smaller than the heading (help and source notes), or block content a fold carries under its first line.
+      const own = (el) => {
+        const size = parseFloat(getComputedStyle(el).fontSize);
+        const out = [];
+        let stop = false;
+        // A line break ends the heading's first line; what follows is a note under it.
+        const walk = (node) => node.childNodes.forEach((c) => {
+          if (stop) return;
+          if (c.nodeType === 3) { out.push(c.textContent); return; }
+          if (c.nodeName === 'BR') { stop = true; return; }
+          if (c.nodeType !== 1 || c.matches('[role="tooltip"], button, sup, small, .provenance, .sr-only, .visually-hidden')) return;
+          const st = getComputedStyle(c);
+          if (c.hidden || st.display === 'none' || /^(block|flex|grid|list-item|table)$/.test(st.display) || parseFloat(st.fontSize) < size - 0.5) return;
+          walk(c);
+        });
+        walk(el);
+        return out.join('').replace(/\s+/g, ' ').trim();
+      };
+      const skip = (el) => el.closest('header.site-header, ' + exceptions);
+      const heads = [...document.querySelectorAll('main h1, main h2, main h3, main h4, main h5, main legend, main summary, main th, main caption')]
+        .filter((el) => !skip(el)).map(own).filter((t) => /[A-Za-z]/.test(t));
+      // The check reads the page's own structures: a title made of mode spans, and a word wrapped in a span.
+      const probe = (html) => { const d = document.createElement('div'); d.innerHTML = html; document.querySelector('main').appendChild(d); const t = own(d.firstElementChild); d.remove(); return t; };
+      const probes = [probe('<h2><span data-dc-mode="rental">LIHTC Feasibility Calculator</span></h2>'), probe('<legend>Debt <span>Sizing</span></legend>')];
       const cur = document.querySelector('nav.step-path ol > li.sp-current .sp-name') || document.querySelector('nav.step-path ol > li.sp-current');
-      return { text, heads, step: cur ? cur.textContent.replace(/\s+/g, ' ').trim() : '' };
+      return { text, heads, probes, step: cur ? cur.textContent.replace(/\s+/g, ' ').trim() : '' };
     }, EXCEPTIONS);
     const names = [...new Set(got.text.match(NAME) || [])];
     ok(names.length === 0, 'no retired tool name' + (names.length ? ': ' + names.join(', ') : ''));
     ok(!/\bPMA\b/.test(got.text) || /primary market area \(PMA\)/i.test(got.text), 'PMA only where "primary market area (PMA)" is written out');
+    ok(got.probes.every((t) => sentenceCase(t).length > 0), 'Title Case inside a heading\'s spans is caught: ' + got.probes.join(' | '));
     const off = got.heads.map((h) => [h, sentenceCase(h)]).filter(([, w]) => w.length);
     ok(got.heads.length > 20 && off.length === 0, got.heads.length + ' headings, all in sentence case' + (off.length ? ': ' + off.map(([h, w]) => '"' + h + '" (' + w.join(' ') + ')').join('; ') : ''));
     if (file === 'for-sale-calculator.html') ok(!!OWN4 && got.step.indexOf(OWN4) > -1, 'step 4 in the bar is "' + OWN4 + '" (got "' + got.step + '")');
