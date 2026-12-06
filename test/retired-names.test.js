@@ -23,11 +23,12 @@ const forwards = (html) => /http-equiv="refresh"|location\.replace\(/i.test(html
 function pageText(html) {
   const body = html.split(/<body[^>]*>/i)[1] || '';
   return body
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script\b[\s\S]*?<\/script[^>]*>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style[^>]*>/gi, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&rsquo;/g, '’')
+    // Unescape &amp; last, so "&amp;nbsp;" stays the literal text "&nbsp;".
+    .replace(/&nbsp;/g, ' ').replace(/&rsquo;/g, '’').replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ');
 }
 
