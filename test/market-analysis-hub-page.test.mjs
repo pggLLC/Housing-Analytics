@@ -251,14 +251,15 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
   // Nothing saved, nothing chosen; and the page's scripts missing altogether.
   for (const state of [{ projects: [], active: null }, null]) {
     const t = open(state);
-    ok(!t.row.hidden && t.q('.ma-place-row__place').textContent.trim() && t.place() === '', 'with no place the row should show, say something, and name no place');
+    ok(!t.row.hidden && t.place() === '' && !/Working on/.test(t.row.textContent), 'with no place the row should show and name no place');
     ok(!t.q('[data-proj-id]') && !t.q('.ma-place-row__menu ul') && t.q('.ma-place-row__menu').textContent.trim(), 'with no project the list should offer none, and not be blank');
     ok(t.q('.ma-place-row__change').getAttribute('href') === 'select-jurisdiction.html', 'the row should offer the place picker, where the pill links');
     ok(t.q('.ma-place-row__new').getAttribute('href') === 'select-jurisdiction.html?new=1', '"New project" should go where the pill\'s goes');
   }
   ok(open({ projects: [], active: null }, false).row === null, 'without the row on the page the script should do nothing');
-  // A county chosen but no project: the pill falls back to SiteState, and so does the row.
-  ok(open({ projects: [], active: null, county: { fips: '08015', name: 'Chaffee County' } }).place() === 'Chaffee County', 'the row should fall back to the chosen county, as the pill does');
+  // The row names no place (paul, 6 Dec 2026: the step bar said Fruita and this row said Clifton). The step bar keeps
+  // the page's one "Working on" line and the tool's banner says "This checks the market around", both from one source.
+  ok(open({ projects: [], active: null, county: { fips: '08015', name: 'Chaffee County' } }).place() === '', 'the row should name no place, even with a county chosen');
   // Four projects (invented), the second open.
   const state = { active: 'p2', projects: [
     proj('p1', 'Alamosa family homes', { type: 'city', name: 'Alamosa', displayName: 'Alamosa (city)', countyName: 'Alamosa County' }),
@@ -267,7 +268,7 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
     proj('p4', 'Lamar duplexes', { type: 'city', name: 'Lamar', countyName: 'Prowers County' }),
   ] };
   const t = open(state);
-  ok(t.place() === 'Salida' + joiner + 'Chaffee County', 'the place should read town, then county, joined as on the pill');
+  ok(t.place() === '' && !/Working on/.test(t.row.textContent), 'with a project open the row should still name no place: the step bar names it');
   const btns = () => [...t.row.querySelectorAll('[data-proj-id]')];
   ok(btns().length === 3 && btns().map(b => b.getAttribute('data-proj-id')).join() === 'p1,p2,p3', 'the list should hold the first three saved projects, as the pill\'s does');
   ok(btns()[1].firstChild.textContent.trim() === 'Salida <b>senior</b> flats w' && !t.q('.ma-place-row__menu b'), 'a project name should be cut at 28 characters and written as text');
@@ -278,7 +279,7 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
   // Opening another project: the pill calls WorkflowState.loadProject(id) and shows the new place.
   t.q('details').open = true;
   t.click(btns()[2]);
-  ok(t.calls.join() === 'load p3' && t.place() === 'Morgan County', 'a click on a project should open it and show its place');
+  ok(t.calls.join() === 'load p3', 'a click on a project should open it');
   ok(!t.q('details').open && marked().length === 1 && marked()[0] === btns()[2], 'after a project is opened the list should close with that project marked');
   // Escape and a click elsewhere close the list; a click inside it does not.
   t.q('details').open = true;
@@ -290,13 +291,13 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
   t.click(t.w.document.getElementById('elsewhere'));
   ok(!t.q('details').open, 'a click elsewhere should close the list');
   // The place follows the project while the list is closed; an open list is not redrawn under the visitor's hand.
-  state.projects[2].jurisdiction = { type: 'city', name: 'Brush', countyName: 'Morgan County' };
   t.q('details').open = true;
+  const before = t.q('details');
   t.w.document.dispatchEvent(new t.w.CustomEvent('workflow:step-updated'));
-  ok(t.place() === 'Morgan County', 'an open list should not be redrawn');
+  ok(t.q('details') === before, 'an open list should not be redrawn');
   t.q('details').open = false;
   t.w.document.dispatchEvent(new t.w.CustomEvent('workflow:step-updated'));
-  ok(t.place() === 'Brush' + joiner + 'Morgan County', 'the place should follow a saved step, as the pill does');
+  ok(t.q('details') !== before, 'a closed list should be redrawn after a saved step');
   // "New project" clears the county first, as the pill does, and lets the link go.
   t.calls.length = 0;
   const ev = new t.w.MouseEvent('click', { bubbles: true, cancelable: true });
@@ -307,6 +308,27 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
   const menuZ = /\.ma-place-row__menu\s*\{[^}]*z-index:\s*(\d+)/.exec(bridge);
   const barZ = [...read('css/site-theme.css').matchAll(/\.(?:wf-progress-wrap|workflow-progress)\b[^{}]*\{([^}]*)\}/g)].map(m => /z-index:\s*(\d+)/.exec(m[1])).filter(Boolean).map(m => Number(m[1]));
   ok(menuZ && Number(menuZ[1]) > 1000 && barZ.every(z => Number(menuZ[1]) < z), 'the open list should sit above the map and below the step bar');
+}
+
+// 7b. One place, said once (paul, 6 Dec 2026: "Working on: Fruita" in the step bar over "Working on: Clifton · Mesa
+//     County" in the row). The step bar keeps the only "Working on" line; the tool's banner names the same place in
+//     its own words; the county line that named SiteState's county above the title is gone; the row reads the place
+//     where the step bar reads it.
+{
+  const row = read('js/components/ma-place-row.js');
+  ok(!/Working on/.test(row.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, '')), 'the place row writes a "Working on" line again; the step bar already has the only one');
+  ok(/JurisdictionUrlContext/.test(row) && /resolveSync/.test(row), 'the place row should read the place through jurisdiction-url-context, as the step bar does');
+  ok(/JurisdictionUrlContext\.resolveSync|C\.resolveSync/.test(read('js/components/ma-step-bar.js')), 'the step bar no longer reads the place through jurisdiction-url-context');
+  ok(!newPage.includes('siteStateContextBanner'), 'the county line above the title is back; it named SiteState\'s county, not the page\'s place');
+  // The banner names the place in its own words, not as a second "Working on" line (the words are not pinned).
+  ok(/<span class="hna-jurisdiction-banner__label">[^<]+<\/span>\s*<strong id="maJurisdictionName">/.test(newPage), 'the tool\'s banner no longer names its place beside a label');
+  ok((newPage.match(/Working on/g) || []).length === 0, 'the page itself writes "Working on"; only the step bar should');
+  // The title, the tab title and the trail use the menu's name for this page (js/navigation.js), whatever it is.
+  const navName = (/\{ label: "([^"]+)",\s*href: "deal-market-analysis\.html"/.exec(read('js/navigation.js')) || [])[1];
+  const h1 = (/<h1>([^<]+)/.exec(newPage) || [])[1];
+  ok(navName && h1 && h1.trim() === navName, 'the title (' + h1 + ') does not use the menu\'s name for this page (' + navName + ')');
+  ok(navName && (/<title>([^<]+)<\/title>/.exec(newPage) || [])[1].startsWith(navName) && newPage.includes('<span aria-current="page">' + navName + '</span>'), 'the tab title or the trail does not use the menu\'s name for this page');
+  ok(newPage.indexOf('<h1>') < newPage.indexOf('id="maJurisdictionBanner"'), 'the title should sit above the banner, as the calculator\'s title sits above its tool');
 }
 
 // 8. The bridging sheet only lays out what the tool draws. A rule naming an id the tool no longer draws, or written

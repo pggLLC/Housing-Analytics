@@ -139,7 +139,7 @@
     var main = document.querySelector('main, #main-content');
     if (!main) return;
 
-    var hero = main.querySelector('.hero, .page-hero, section.hero');
+    var hero = main.querySelector('.hero, .page-hero, section.hero, .ma-hero');
     if (hero && hero.parentNode) {
       hero.parentNode.insertBefore(bar, hero.nextSibling);
       return;
