@@ -133,6 +133,10 @@ ok('the chooser follows a member-site address and nothing else', () => {
   assert.equal(chooser('#to=' + encodeURIComponent(deal)), deal);
   assert.equal(chooser('#to=' + encodeURIComponent(['https:', '', 'other.example.org', 'x'].join('/'))), MEMBER);
   assert.equal(chooser('#to=' + encodeURIComponent(['https:', '', 'coho-backend.communityplanner.workers.dev.other.example.org', ''].join('/'))), MEMBER);
+  const NEW = 'https://members.cohoanalytics.com/deal-calculator.html#v=1&units=48';
+  assert.equal(chooser('#to=' + encodeURIComponent(NEW)), NEW, 'a new-address page and its deal come through the chooser whole');
+  assert.equal(chooser('#to=' + encodeURIComponent('https://members.cohoanalytics.com.other.example.org/')), MEMBER, 'a look-alike host is refused');
+  assert.equal(chooser('#to=' + encodeURIComponent('http://members.cohoanalytics.com/')), MEMBER, 'plain http is refused');
   assert.equal(chooser('#to=%E0%A4%A'), MEMBER);
   assert.equal(chooser(''), MEMBER);
 });
