@@ -550,7 +550,8 @@
       m.groups.map(function (g) { return '<h2>' + esc(g.title) + '</h2><div class="hub-cards">' + g.items.map(card).join('') + '</div>'; }).join('') +
       // The research list, which was its own Research overview page (duplicates batch 3).
       (global.LabPolicyMore && global.LabPolicyMore.researchSection ? global.LabPolicyMore.researchSection() : '') +
-      '<details class="counted"><summary>Every page under this menu</summary>' + rest + '</details>';
+      (function () { var n = {}; rest.replace(/href="([^"#][^"]*)"/g, function (_, u) { n[u] = 1; }); var k = Object.keys(n).length;
+        return '<details class="counted"><summary>' + (k > 1 ? 'Show all ' + k + ' pages under this menu' : 'Every page under this menu') + '</summary>' + rest + '</details>'; })();
   }
 
   Shell.views.news = news;

@@ -281,8 +281,10 @@ test('no page keeps its own copy of the rail CSS', () => {
 
 test('the homepage cards open on the jurisdiction', () => {
   assert.ok(HOME_STEPS.length >= 5, `only ${HOME_STEPS.length} homepage step cards parsed`);
+  // Step 2 opens the place picker until a place is picked (lab #511, 6 Dec 2026: Home no longer opens a sample town's
+  // assessment), then that place's assessment. Either way the finder is not the first step.
   assert.deepStrictEqual(
-    HOME_STEPS.slice(0, 2).map((c) => [c.num, rebuilds(c.raw)]),
+    HOME_STEPS.slice(0, 2).map((c) => [c.num, c.num === '02' && c.raw === '#/places' ? 'housing-needs-assessment.html' : rebuilds(c.raw)]),
     [['01', JURIS], ['02', 'housing-needs-assessment.html']],
     'the homepage still presents the finder as the first step');
   for (const c of HOME_STEPS) {
@@ -304,7 +306,8 @@ test('the numeral and the link never disagree with the rail', () => {
     const r = rail.find((x) => x.num === Number(c.num));
     if (!r) { offenders.push(`card ${c.num} has no rail step`); continue; }
     // The needs assessment step: the rail names its first chapter page, the card opens a place's assessment.
-    const same = r.key === 'hsa' ? /^#\/place\/\d{5,7}$/.test(c.raw) : rebuilds(c.raw) === r.href;
+    // With no place picked it opens the place picker first (lab #511).
+    const same = r.key === 'hsa' ? /^#\/place\/\d{5,7}$/.test(c.raw) || c.raw === '#/places' : rebuilds(c.raw) === r.href;
     if (!same) offenders.push(`card ${c.num} opens ${c.raw} (${rebuilds(c.raw)}), the rail's step ${r.num} is ${r.href}`);
   }
   assert.deepStrictEqual([...offenders], [], offenders.join('; '));

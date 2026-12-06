@@ -146,7 +146,7 @@
         meta: '<span class="scope-tag">Scope: Colorado</span> CHFA Housing Tax Credit properties; HUD Multifamily Assisted properties; USDA Rural Development multifamily rentals.'
       });
     }
-    var rest = Shell.list(Shell.catalog().entries.filter(function (e) { return e.hub === 'opportunities' && ['chfa-portfolio.html', 'preservation.html', 'land-banking-awards.html', 'land-value.html'].indexOf(e.path) < 0; }));
+    var rest = Shell.list(Shell.catalog().entries.filter(function (e) { return e.hub === 'opportunities' && ['chfa-portfolio.html', 'preservation.html', 'land-banking-awards.html', 'land-value.html', 'commuting.html', 'opportunities-hub.html'].indexOf(e.path) < 0; }));
     if (s.error) return head + '<p class="callout">' + esc(s.error) + '</p>' + rest;
     if (!s.data) return head + '<p role="status" class="note">Loading the public records…</p>';
     var d = s.data, f = facts(d), lb = d.landBank.meta, r1 = d.roundOne.metadata, r2 = d.roundTwo && d.roundTwo.metadata;

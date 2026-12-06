@@ -13,19 +13,19 @@
   var COMPS = 4, MAX_COMPS = 20;
 
   var FIELDS = [
-    { id: 'acres', label: 'Site size (acres)', step: '0.1', ex: '3.5' },
-    { id: 'units', label: 'Proposed homes', step: '1', ex: '60' },
-    { id: 'tdc', label: 'Development cost, without land', step: '100000', ex: '18000000', money: true },
-    { id: 'eq', label: 'Equity and first mortgage', step: '100000', ex: '16000000', money: true },
-    { id: 'soft', label: 'Soft sources (state, HOME, local)', step: '50000', ex: '1500000', money: true },
-    { id: 'def', label: 'Deferred developer fee', step: '50000', ex: '500000', money: true },
-    { id: 'off', label: 'Off-site costs (roads, utilities)', step: '50000', ex: '250000', money: true },
-    { id: 'rem', label: 'Cleanup costs', step: '50000', ex: '0', money: true },
-    { id: 'disc', label: 'Public land discount (%)', step: '5', ex: '50' }
+    { id: 'acres', help: 'From the listing or the county assessor. Prices the site per acre and picks sales of a similar size.', label: 'Site size (acres)', step: '0.1', ex: '3.5' },
+    { id: 'units', help: 'Homes the plan proposes. Gives the land cost per home.', label: 'Proposed homes', step: '1', ex: '60' },
+    { id: 'tdc', help: 'Everything but the land: construction, soft costs, fees and reserves. The Deal Calculator’s total cost less land.', label: 'Development cost, without land', step: '100000', ex: '18000000', money: true },
+    { id: 'eq', help: 'Tax credit equity plus the permanent first mortgage, from the Deal Calculator’s sources.', label: 'Equity and first mortgage', step: '100000', ex: '16000000', money: true },
+    { id: 'soft', help: 'Gap loans and grants: state money (DOH, CHFA), HOME and local funds.', label: 'Soft sources (state, HOME, local)', step: '50000', ex: '1500000', money: true },
+    { id: 'def', help: 'The part of the developer fee paid later from cash flow. It counts as a source.', label: 'Deferred developer fee', step: '50000', ex: '500000', money: true },
+    { id: 'off', help: 'Roads, utility lines or other work beyond the site that the project pays for. Leave blank if none.', label: 'Off-site costs (roads, utilities)', step: '50000', ex: '250000', money: true },
+    { id: 'rem', help: 'Environmental cleanup the project pays for. Leave blank if the site’s Phase I found nothing.', label: 'Cleanup costs', step: '50000', ex: '0', money: true },
+    { id: 'disc', help: 'Public land only: how far below market the owner sells. Leave blank for private land.', label: 'Public land discount (%)', step: '5', ex: '50' }
   ];
   // The live tool's "Asking price or land value" input (land-value.html, id lvtAsk), kept out of FIELDS so the
   // fieldset slices above stay as they are.
-  var ASK = { id: 'ask', label: 'Asking price or land value', step: '50000', ex: '1200000', money: true };
+  var ASK = { id: 'ask', help: 'The seller’s asking price, or an appraised value if you have one. Compared with nearby sales and with what the project can pay.', label: 'Asking price or land value', step: '50000', ex: '1200000', money: true };
   var ZONING = [['', 'Not set'], ['mf-right', 'Multifamily by right'], ['mf-cup', 'Multifamily with a conditional use permit'], ['rezone', 'Needs rezoning'], ['mixed', 'Mixed use'], ['commercial', 'Commercial, to convert'], ['other', 'Other']];
   var CONF = { moderate: 'Moderate', low: 'Low', 'very-low': 'Very low' };
 
@@ -295,11 +295,12 @@
       '<p class="note">This page keeps your figures in its link, so you can copy the address to share it. Nothing is saved anywhere else.</p>';
   }
 
+  function hasComps(p) { var any = false; p.forEach(function (v, k) { if (/^c\d+[ap]$/.test(k) && v !== '') any = true; }); return any; }
   function view(params) {
     if (!global.LandValueTool) return '<h1>Land value</h1><p class="callout">The Land value tool’s module did not load.</p>';
     var p = params;
     var input = function (f) {
-      return '<label class="lv-field"><span>' + esc(f.label) + '</span><input type="number" inputmode="decimal" min="0" step="' + f.step + '" data-lv="' + f.id + '" value="' + esc(p.get(f.id) || '') + '" placeholder="For example ' + esc(f.money ? money(Number(f.ex)) : f.ex) + '"></label>';
+      return '<label class="lv-field"><span>' + esc(f.label) + '</span><input type="number" inputmode="decimal" min="0" step="' + f.step + '" data-lv="' + f.id + '" value="' + esc(p.get(f.id) || '') + '" placeholder="For example ' + esc(f.money ? money(Number(f.ex)) : f.ex) + '">' + (f.help ? '<span class="hint">' + esc(f.help) + '</span>' : '') + '</label>';
     };
     var compRows = '', rows = rowCount(p);
     if (global.LandComps && global.CohoGeocode && (p.get('addr') || '').trim() && val(p, 'acres') > 0 && auto.key !== autoKey(p)) setTimeout(function () { findSales(p); }, 0);
@@ -312,11 +313,12 @@
     }) +
       '<div class="lv-layout"><form class="lv-form" data-lv-form="1" data-lv-rows="' + rows + '" onsubmit="return false">' +
       '<fieldset><legend>The site</legend>' +
-      (global.LandComps && global.CohoGeocode ? '<label class="lv-field"><span>Site address</span><input type="text" autocomplete="off" data-geo-suggest="fill" data-lv="addr" value="' + esc(p.get('addr') || '') + '" placeholder="For example 1200 Main St, Durango"></label>' : '') +
+      (global.LandComps && global.CohoGeocode ? '<label class="lv-field"><span>Site address</span><input type="text" autocomplete="off" data-geo-suggest="fill" data-lv="addr" value="' + esc(p.get('addr') || '') + '" placeholder="For example 1200 Main St, Durango"><span class="hint">Finds recorded land sales near the site, in the 22 counties that send sale prices to the state.</span></label>' : '') +
       FIELDS.slice(0, 2).map(input).join('') + input(ASK) +
+      '<label class="lv-field"><span>Zoning</span><select data-lv="zoning">' + ZONING.map(function (z) { return '<option value="' + z[0] + '"' + (p.get('zoning') === z[0] ? ' selected' : '') + '>' + esc(z[1]) + '</option>'; }).join('') + '</select><span class="hint">What the zoning allows today. Rezoning or a use permit adds time and risk; it shapes the questions below, not a dollar figure.</span></label>' +
       (global.LandComps && global.CohoGeocode ? '<p class="lv-add"><button type="button" class="button-link" data-lv-find="1">Find sales near this site</button></p>' : '') +
-      '<label class="lv-field"><span>Zoning</span><select data-lv="zoning">' + ZONING.map(function (z) { return '<option value="' + z[0] + '"' + (p.get('zoning') === z[0] ? ' selected' : '') + '>' + esc(z[1]) + '</option>'; }).join('') + '</select></label></fieldset>' +
-      '<fieldset><legend>Recent land sales nearby</legend><p class="note">Three or more sales of similar zoning within about five miles. County assessor records and local brokers are the usual sources.</p>' +
+      '</fieldset>' +
+      '<fieldset><legend>Recent land sales nearby</legend><p class="note">Three or more sales of similar zoning within about five miles. County assessor records and local brokers are the usual sources.' + (hasComps(p) ? '' : ' No sales entered yet: use Find sales near this site, or type them from the assessor’s records.') + '</p>' +
       '<div class="table-scroll"><table class="lv-comps" data-no-source="input: sales the visitor enters"><thead><tr><th scope="col">#</th><th scope="col">Address or note</th><th scope="col">Acres</th><th scope="col">Price</th><th scope="col">Year</th></tr></thead><tbody>' + compRows + '</tbody></table></div><p class="lv-add">' + addSale(rows) + '</p></fieldset>' +
       '<fieldset><legend>What the project can pay</legend><p class="note">Take these from the Deal Calculator if you have run the deal.</p>' + FIELDS.slice(2, 8).map(input).join('') + '</fieldset>' +
       '<fieldset><legend>Public land</legend>' + input(FIELDS[8]) + '<p class="note">100% means donated land, 50% half the market price.</p></fieldset>' +

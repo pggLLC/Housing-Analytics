@@ -147,13 +147,22 @@
         shown.map(function (r) { return [r.name, r.county, r.short60, r.boost ? 'Yes' : 'No', r.strength || '']; })) : '') + '</figure>';
   }
 
+  // Two views of one finder (Release 3, 6 Dec 2026: the twins stay two pages, joined by a switch). This page sets no
+  // score; the live Finder ranks on weights the reader can change. Its five weights are its own page's list
+  // (lihtc-opportunity-finder.html, "What each weight means").
+  var RANK_LINE = 'Ranked view, for members: one score from need, years since the last CHFA award, basis boost, population and local policy readiness, with weights you can change.';
+  function viewSwitch(g) {
+    var full = LIVE + 'lihtc-opportunity-finder.html' + (/^\d{5,7}$/.test(g || '') ? '?geoid=' + g : '');
+    return '<nav class="finder-views" aria-label="Finder view"><a aria-current="page">Compare on the facts <span class="fv-sub">no score</span></a>' +
+      '<a href="' + esc(full) + '">Ranked view <span class="access-tag">Members</span><span class="fv-sub">weighted score ↗</span></a></nav><p class="note finder-views-note">' + esc(RANK_LINE) + '</p>';
+  }
   function finder(params) {
     var t = params.get('t') === '4' ? '4' : '9';
     var headFor = function (dated) { return T.head({
-      kind: 'tool', crumbs: T.trail('opportunities', 'Opportunity Finder lite'), title: 'Opportunity Finder lite',
+      kind: 'tool', crumbs: T.trail('opportunities', 'Opportunity Finder'), title: 'Opportunity Finder',
       answer: 'Every Colorado town and CDP on the facts that matter for a ' + t + '% tax credit deal. Free. It sets no score: sort by what matters to you.',
       dated: dated
-    }); };
+    }) + viewSwitch(params.get('g')); };
     var head = headFor();
     var shared = Pl.data(), x = UI.load(FILES), st = global.LabStrength.load();
     var err = shared.error || x.error || st.error;

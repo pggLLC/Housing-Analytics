@@ -618,7 +618,7 @@
     return '<h2>Don\u2019t know your jurisdiction yet?</h2>' +
       '<p class="note">Start from the statewide picture, find the places with the widest gaps, then come back here to open one.</p>' +
       '<ul class="route-list">' +
-      '<li><a href="#/places/ranking">Compare all jurisdictions \u2192</a><p class="note">Every county, town and CDP ranked on need and opportunity (55% need, 45% opportunity).</p></li>' +
+      '<li><a href="#/places/ranking">Compare all jurisdictions \u2192</a> <span class="access-tag">Members</span><p class="note">Every county, town and CDP ranked on need and opportunity (55% need, 45% opportunity).</p></li>' +
       '<li><a href="#/places/deep-dive">Colorado market overview \u2192</a><p class="note">Regional housing conditions, construction costs and how fast markets move.</p></li>' +
       '<li><a href="#/guide/lihtc-basics">What is a housing tax credit? \u2192</a><p class="note">A plain guide to the Low-Income Housing Tax Credit.</p></li>' +
       '</ul>';
@@ -671,7 +671,7 @@
     var coBuy = coAcs ? T.ownerGap(coAcs.median_home_value).buy : null;
     var buyShort = coBuy && coTen ? T.short(coBuy, coTen.renter) || null : null;
     var head = T.head({
-      kind: 'hub', crumbs: [{ label: 'Home', href: '#/' }, { label: 'Places and need' }], title: 'Places and need',
+      kind: 'hub', crumbs: [{ label: 'Home', href: '#/' }, { label: 'Town or county' }], title: 'Town or county',
       answer: 'Find your town or county for its renters, homes and housing need: ' + num(profiles.length) + ' Colorado places, or pick a county on the map.',
       meta: '<span class="scope-tag">Scope: Colorado, by county and place</span> Census ACS 2020\u20132024 with HUD FY2026 income limits.',
       aside: T.terms(TERMS)
@@ -758,14 +758,14 @@
       (!q ? '<p class="count">' + profiles.length + ' place profiles. Type a name above to find one.</p>' : '') +
       // The first link opens the place being worked on (member rehearsal, 13 Nov 2026: it read Fruita whatever
       // place was picked); with none picked it keeps the Fruita example.
-      T.next('What to do next', [working ? { href: '#/place/' + encodeURIComponent(working.geoid), label: 'Open a needs assessment: ' + working.label + ' \u2192' } : { href: '#/place/0828745', label: 'Open a needs assessment: Fruita \u2192' }, { href: '#/places/ranking', label: 'See every place ranked', secondary: true }, { href: '#/market', label: 'Check a rental market', secondary: true }]);
+      T.next('What to do next', [working ? { href: '#/place/' + encodeURIComponent(working.geoid), label: 'Open a needs assessment: ' + working.label + ' \u2192' } : null, { href: '#/places/ranking', label: 'See every place ranked', secondary: true }, { href: '#/market', label: 'Check a rental market', secondary: true }]);
   }
 
   function placeView(params, parts) {
     var catalog = Shell.catalog();
     var geoid = parts[1];
     var entry = catalog.entries.filter(function (e) { return e.geoid === geoid; })[0];
-    var back = '<a class="back-link" href="#/places">← Places and need</a>';
+    var back = '<a class="back-link" href="#/places">← Town or county</a>';
     if (!entry) return back + '<h1>Place not found</h1><p class="lede">No Colorado place profile has the ID ' + esc(geoid) + '.</p>';
     load();
     if (error) return back + '<h1>' + esc(entry.label) + '</h1><p class="callout">' + esc(error) + '</p>';

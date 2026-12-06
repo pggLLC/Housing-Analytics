@@ -89,6 +89,7 @@
 
   // links: [{ href, label, secondary }]
   function next(title, links) {
+    links = links.filter(Boolean);
     return '<aside class="next-box" aria-label="Next"><p class="next-title">' + esc(title || 'Next') + '</p><div class="actions">' + links.map(function (l) {
       return '<a class="button-link' + (l.secondary ? ' secondary' : '') + '" href="' + esc(l.href) + '">' + esc(l.label) + '</a>';
     }).join('') + '</div></aside>';

@@ -66,7 +66,9 @@ for (const [job, pages] of Object.entries(JOBS)) {
 for (const href of [
   'select-jurisdiction.html',
   'places/index.html',
-  'housing-needs-assessment.html',
+  // housing-needs-assessment.html: since lab #511 (6 Dec 2026) a visitor with no place picked opens the place picker
+  // (select-jurisdiction.html, checked above and here) instead of Fruita's assessment; the assessment opens from the
+  // picker, and Home links it directly once a place is picked.
   'lihtc-opportunity-finder.html',
   'deal-market-analysis.html',
   'data-review-hub.html',

@@ -2,6 +2,15 @@
    that holds one row, place pages with a locator map, a step rail drawn as a line, and a bolder ladder.
    Loads after the hub sheets and before text-fit.css. Colours come from palette.css only. */
 
+/* The type scale, as tokens (Release 3, UX review 6 Dec 2026). Two title sizes (answer, guide and hub pages; tool
+   pages), one headline-figure size, then a fixed ladder for headings, body, small text and notes. type-scale.css
+   applies them; nothing else should set a font size in px. Phones step the top four down. */
+:root {
+  --fs-title: 36px; --fs-title-tool: 30px; --fs-figure: 26px;
+  --fs-h2: 22px; --fs-h3: 18px; --fs-body: 16px; --fs-small: 14px; --fs-note: 13px;
+}
+@media (max-width: 600px) { :root { --fs-title: 28px; --fs-title-tool: 26px; --fs-figure: 24px; --fs-h2: 20px; --fs-h3: 17px; } }
+
 /* Type: titles and headline figures in the display face. */
 main h1, main h2, .page-head h1 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.01em; }
 main h2 { font-size: 26px; line-height: 1.2; }
