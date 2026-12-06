@@ -1,0 +1,85 @@
+name: Fetch CHFA statewide apartment survey
+
+# Weekly check for a new quarter of CHFA's Colorado Statewide Apartment Survey
+# (researched by 1876 Analytics; CHFA posts each quarter about six weeks after it
+# ends). When a newer quarter is linked than the one in
+# data/market/chfa_apartment_survey_co.json, scripts/market/check_chfa_apartment_survey.py
+# downloads it and runs scripts/market/build_chfa_apartment_survey.py, and this opens
+# a PR. The survey's vacancy and rents are shown figures, so paul reviews each new
+# quarter before it goes live. Nothing is pushed to main from here.
+
+on:
+  schedule:
+    - cron: '17 14 * * 2'   # Tuesdays 14:17 UTC (07:17 MST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write         # dispatch ci-checks.yml on the PR branch
+
+concurrency:
+  group: chfa-apartment-survey
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PR_BRANCH: chore/chfa-apartment-survey
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Install poppler (pdftotext, pdfinfo)
+        run: sudo apt-get install -y -q poppler-utils >/dev/null
+
+      - name: Check for a newer quarter
+        id: fetch
+        run: |
+          python3 scripts/market/check_chfa_apartment_survey.py
+          if git diff --quiet -- data/market/chfa_apartment_survey_co.json; then
+            echo "No new quarter."
+          else
+            echo "HAS_CHANGES=1" >> "$GITHUB_ENV"
+            echo "quarter=$(python3 -c "import json;print(json.load(open('data/market/chfa_apartment_survey_co.json'))['meta']['quarter'])")" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check the built file
+        if: env.HAS_CHANGES == '1'
+        run: |
+          python3 -m pip install -q pytest
+          python3 -m pytest -q tests/test_build_chfa_apartment_survey.py
+
+      - name: Open PR
+        if: env.HAS_CHANGES == '1'
+        id: cpr
+        uses: peter-evans/create-pull-request@v8
+        with:
+          commit-message: "data(market): CHFA statewide apartment survey ${{ steps.fetch.outputs.quarter }}"
+          title: "data(market): CHFA statewide apartment survey ${{ steps.fetch.outputs.quarter }}"
+          branch: ${{ env.PR_BRANCH }}
+          add-paths: data/market/chfa_apartment_survey_co.json
+          body: |
+            New quarter of CHFA's Colorado Statewide Apartment Survey
+            (${{ steps.fetch.outputs.quarter }}), from
+            https://www.chfainfo.com/rental-housing/colorado-statewide-apartment-survey,
+            built by scripts/market/build_chfa_apartment_survey.py.
+
+            Figure change: the market area tool shows these vacancy and rent
+            figures. Check two or three areas against the PDF's "Survey Summary"
+            table before merging.
+          delete-branch: true
+
+      - name: Dispatch ci-checks on the PR branch
+        if: steps.cpr.outputs.pull-request-operation == 'created' || steps.cpr.outputs.pull-request-operation == 'updated'
+        uses: ./.github/actions/dispatch-ci-checks
+        with:
+          ref: ${{ env.PR_BRANCH }}
+          sha: ${{ steps.cpr.outputs.pull-request-head-sha }}
