@@ -126,7 +126,7 @@
 
   // Every Opportunities screen opens with the Data template's head under the menu's breadcrumb.
   function frame(title, back) {
-    var extra = back === '#/opportunity/preservation' ? [{ label: 'Preservation inventory', href: back }] : [];
+    var extra = back === '#/opportunity/preservation' ? [{ label: 'Homes at risk', href: back }] : [];
     return global.LabTpl.head({ kind: 'data', crumbs: global.LabTpl.trail('opportunities', title, extra), title: title });
   }
   function loading(title) {
@@ -621,7 +621,7 @@
 
   function preservation() {
     UI.load(OLDER_FILES); // starts with the page's own files, not after them
-    var L = presLoading('Preservation inventory');
+    var L = presLoading('Homes at risk');
     if (L.html) return L.html;
     var f = facts(L.d), x = presData(L.d);
     var byCity = UI.tally(f.pres, function (p) { return (p.PROJ_CTY || '').trim(); }, function (p) { return p.N_UNITS; });
@@ -660,7 +660,7 @@
     var matched = rows.filter(function (r) { return r.also; }).length;
     var listedHomes = rows.reduce(function (t, r) { return t + (r.homes || 0); }, 0);
     return T.head({
-      kind: 'data', crumbs: T.trail('opportunities', 'Preservation inventory'), title: 'Preservation inventory',
+      kind: 'data', crumbs: T.trail('opportunities', 'Homes at risk'), title: 'Homes at risk',
       strip: colStrip(num(sum(y15)) + ' tax credit homes reach year 15 by ' + (THIS_YEAR + 9) + ', when the federal compliance period ends (estimate). Most stay restricted: Colorado\u2019s extended use runs 30 to 40 years, and only awards made before 2019 can use the qualified contract exit (CHFA 2027\u201328 QAP)', y15, 'Year placed in service plus 15, from ' + LIHTC_SRC + '. The extended-use agreement runs on after it. Fetched ' + f.fetched + '.', 'CHFA tax credit properties, fetched ' + f.fetched),
       answer: 'Which existing affordable homes have restrictions that end, when, and how Colorado keeps them. CHFA lists ' + num(f.pres.length) + ' properties with ' + num(f.presHomes) + ' homes in ' + num(nCounties) + ' counties; ' + esc(byCounty[0][0]) + ' County has the most, ' + num(byCounty[0][1]) + '.',
       meta: '<span class="scope-tag">Scope: Colorado, by property</span> CHFA’s preservation map, with HUD, USDA and tax credit records matched by address, and HUD’s rent subsidy contracts.',

@@ -42,8 +42,8 @@ Five steps, in the order the rail (`js/components/workflow-progress.js` STEPS) s
 |---|------|------|
 | 1 | Pick a place | `select-jurisdiction.html` |
 | 2 | Housing needs | `hna-what-housing-exists.html` |
-| 3 | Market study | `deal-market-analysis.html` |
-| 4 | Deal Calculator | `deal-calculator.html` |
+| 3 | Market check | `deal-market-analysis.html` |
+| 4 | Deal calculator | `deal-calculator.html` |
 | 5 | Recommendation | `recommendation.html` |
 
 Five since 4 Dec 2026 (the site restructure, Release 1); there were seven

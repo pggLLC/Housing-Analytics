@@ -79,9 +79,9 @@
     'Moffat', 'Montezuma', 'Montrose', 'Morgan', 'Otero', 'Ouray', 'Park', 'Phillips', 'Pitkin', 'Prowers', 'Pueblo', 'Rio Blanco', 'Rio Grande',
     'Routt', 'Saguache', 'San Juan', 'San Miguel', 'Sedgwick', 'Summit', 'Teller', 'Washington', 'Weld', 'Yuma'];
   // Where a source is used, when the registry does not say: the live Trust center's own guess from its tags.
-  var USED = { lihtc: ['LIHTC Dashboard', 'Compliance Dashboard', 'Market Analysis'], chfa: ['LIHTC Dashboard', 'CHFA Portfolio'], fred: ['Economic Dashboard', 'Colorado Market'],
+  var USED = { lihtc: ['LIHTC Dashboard', 'Compliance Dashboard', 'Full market study'], chfa: ['LIHTC Dashboard', 'CHFA Portfolio'], fred: ['Economic Dashboard', 'Colorado Market'],
     census: ['Housing Needs Assessment', 'Colorado Deep Dive'], hud: ['LIHTC Dashboard', 'Housing Needs Assessment'], ami: ['Housing Needs Assessment', 'Compliance Dashboard'],
-    car: ['Colorado Market', 'Economic Dashboard'], boundaries: ['All Maps'], amenity: ['Market Analysis'], nhpd: ['Preservation Dashboard'] };
+    car: ['Colorado Market', 'Economic Dashboard'], boundaries: ['All Maps'], amenity: ['Full market study'], nhpd: ['Preservation Dashboard'] };
   function whereUsed(s) {
     if (s.whereUsed && s.whereUsed.length) return s.whereUsed;
     var tags = (s.tags || []).join(' ').toLowerCase() + ' ' + String(s.id || '').toLowerCase(), out = [];

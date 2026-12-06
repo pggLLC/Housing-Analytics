@@ -1202,7 +1202,7 @@
     return '<details class="dd-chapter" id="dd-ch-' + t[0] + '" data-dd-chapter="' + t[0] + '"' + (open ? ' open' : '') + '><summary><span class="dd-ch-title">' + esc(t[1]) + '</span><span class="dd-ch-take">' + esc(t[2]) + '</span></summary><div class="dd-ch-body">' + body + '</div></details>';
   }
   function view(params) {
-    var title = 'Colorado deep dive';
+    var title = 'Colorado at a glance';
     var idx = UI.load({ car: 'data/car-market-reports.json' });
     var s = idx.data ? UI.load(Object.assign({ car: 'data/car-market-report-' + idx.data.car.latest + '.json' }, F)) : idx;
     // The page story (paul 11-06): lead with what the statewide figures show, not the list of chapters.
@@ -1242,7 +1242,7 @@
           : { text: 'The four groups count CHFA\u2019s round award reports only. Most 4% bond deals are approved outside the rounds and are not in those reports, so counties that rely on bond deals look less funded than they are.' }
       ]) +
       T.next('What to do next', [{ href: '#/places', label: 'Open a county or town’s full needs assessment →' }, { href: '#/places/attract-housing', label: 'What a town can do first', secondary: true }]) +
-      '<nav class="dd-tabs" aria-label="Chapters"><div role="tablist" aria-label="Colorado deep dive chapters">' + TABS.map(function (t) {
+      '<nav class="dd-tabs" aria-label="Chapters"><div role="tablist" aria-label="Colorado at a glance chapters">' + TABS.map(function (t) {
         return '<button type="button" role="tab" id="dd-tab-' + t[0] + '" aria-controls="dd-ch-' + t[0] + '" aria-selected="' + (t[0] === on) + '" tabindex="' + (t[0] === on ? 0 : -1) + '" data-dd-tab="' + t[0] + '">' + esc(t[1]) + '</button>';
       }).join('') + '</div></nav>' +
       '<div class="dd-chapters">' + TABS.map(function (t) { return chapter(t, d, params, t[0] === on); }).join('') + '</div>' +

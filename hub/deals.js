@@ -32,7 +32,7 @@
   function round(key) {
     var R = ROUNDS[key], title = R.label + ' tax credit awards';
     var s = UI.load({ round: R.file });
-    var head = function (answer, meta) { return T.head({ kind: 'data', crumbs: crumbs(R.label, [{ label: 'Deal summaries', href: '#/deals' }]), title: title, answer: answer, meta: meta }); };
+    var head = function (answer, meta) { return T.head({ kind: 'data', crumbs: crumbs(R.label, [{ label: 'Who got funded', href: '#/deals' }]), title: title, answer: answer, meta: meta }); };
     if (!s.data) return head('CHFA’s ' + R.label + ' housing tax credit awards.') + (s.error ? '<p class="callout">' + esc(s.error) + '</p>' : '<p role="status" class="note">Loading…</p>');
     var m = s.data.round.metadata, awards = s.data.round.awards || [];
     var year = Number(key.split('-')[0]);
@@ -60,7 +60,7 @@
 
   function list(params) {
     var s = UI.load({ index: 'data/deals/index.json' });
-    if (!s.data) return '<h1>Deal summaries</h1>' + (s.error ? '<p class="callout">' + esc(s.error) + '</p>' : '<p role="status" class="note">Loading…</p>');
+    if (!s.data) return '<h1>Who got funded</h1>' + (s.error ? '<p class="callout">' + esc(s.error) + '</p>' : '<p role="status" class="note">Loading…</p>');
     var all = s.data.index.deals.slice().sort(function (a, b) { return (b.year || 0) - (a.year || 0) || String(a.name).localeCompare(String(b.name)); });
     var homes = all.reduce(function (t, r) { return t + (Number(r.units) || 0); }, 0);
     var latest = all.reduce(function (m, r) { return r.researched_on && r.researched_on > m ? r.researched_on : m; }, '');
@@ -82,7 +82,7 @@
     // A county's list (?county=) is the page the reader asked for: its own title, its rows, and a way back to every summary.
     if (mine) {
       return T.head({
-        kind: 'data', crumbs: crumbs(want + ' County', [{ label: 'Deal summaries', href: '#/deals' }]), title: 'Deal summaries for ' + want + ' County',
+        kind: 'data', crumbs: crumbs(want + ' County', [{ label: 'Who got funded', href: '#/deals' }]), title: 'Who got funded in ' + want + ' County',
         answer: (mine.length ? UI.num(mine.length) + ' of the ' + UI.num(all.length) + ' sourced summaries of Colorado housing tax credit awards are in ' + esc(want) + ' County.'
           : 'No summary for ' + esc(want) + ' County yet. Summaries are added in batches.') + ' <a href="#/deals">Show every summary</a>',
         meta: '<span class="scope-tag">Scope: CHFA awards</span> Researched through ' + esc(latest) + ' from public records. Each summary lists its own dated sources. Written by pggLLC with AI assistance.'
@@ -91,7 +91,7 @@
         T.next('Next', [{ href: '#/deals', label: 'Every deal summary →' }, { href: '#/deal-calculator', label: 'Test a LIHTC deal', secondary: true }]);
     }
     return T.head({
-      kind: 'data', crumbs: crumbs('Deal summaries'), title: 'Deal summaries',
+      kind: 'data', crumbs: crumbs('Who got funded'), title: 'Who got funded',
       answer: 'One sourced summary per Colorado housing tax credit award: the homes, who they serve, the public money and what is still open.',
       meta: '<span class="scope-tag">Scope: CHFA awards</span> Researched through ' + esc(latest) + ' from public records. Each summary lists its own dated sources. Written by pggLLC with AI assistance. A few deals have both 9% and 4% credits or neither, so those two counts do not add to the total.',
       facts: [
@@ -122,7 +122,7 @@
     var idx = UI.load({ index: 'data/deals/index.json' });
     if (!idx.data) return '<h1>Deal summary</h1><p role="status" class="note">Loading…</p>';
     if (!idx.data.index.deals.some(function (r) { return r.slug === slug; })) {
-      return T.head({ kind: 'data', crumbs: crumbs('Not found', [{ label: 'Deal summaries', href: '#/deals' }]), title: 'Not found', answer: 'There is no deal summary at this address.' }) + T.next('Next', [{ href: '#/deals', label: 'Every deal summary' }]);
+      return T.head({ kind: 'data', crumbs: crumbs('Not found', [{ label: 'Who got funded', href: '#/deals' }]), title: 'Not found', answer: 'There is no deal summary at this address.' }) + T.next('Next', [{ href: '#/deals', label: 'Every deal summary' }]);
     }
     var c = load(slug);
     if (!c.d) return '<h1>Deal summary</h1>' + (c.error ? '<p class="callout">' + esc(c.error) + '</p>' : '<p role="status" class="note">Loading…</p>');
@@ -158,7 +158,7 @@
 
     var keys = (d.key_numbers || []).slice(0, 4);
     return T.head({
-      kind: 'data', crumbs: crumbs(d.name, [{ label: 'Deal summaries', href: '#/deals' }]), title: d.name,
+      kind: 'data', crumbs: crumbs(d.name, [{ label: 'Who got funded', href: '#/deals' }]), title: d.name,
       answer: esc(d.headline || ''),
       meta: esc([d.city, d.county ? d.county + ' County' : null].filter(Boolean).join(', ') + ' · ' + d.award) +
         (d.status ? '<br><strong>Status:</strong> ' + esc(d.status.label) + '. ' + esc(d.status.detail || '') + ' ' + cite(d.status.src) : '')

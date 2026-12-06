@@ -411,7 +411,7 @@
   var KIND = { json: 'JSON', geojson: 'Map (GeoJSON)', csv: 'Table (CSV)' };
   function explorer(params) {
     var s = UI.load({ files: 'data/_manifest.json' });
-    if (!s.data) return loading('Data explorer', s);
+    if (!s.data) return loading('Browse the data', s);
     var m = s.data.files, all = m.files.filter(function (f) { return !MEMBER.test(f.path); });
     var newest = all.reduce(function (a, f) { return f.mtime > a ? f.mtime : a; }, '');
     var folders = UI.tally(all, function (f) { return f.path.indexOf('/') > -1 ? f.path.split('/')[0] : 'top level'; });
@@ -427,7 +427,7 @@
       return { path: x.path, folder: x.path.indexOf('/') > -1 ? x.path.split('/')[0] : 'top level', kind: KIND[x.kind] || x.kind, size: x.size_bytes, records: x.primary_array_length, updated: day(x.mtime) };
     });
     return T.head({
-      kind: 'data', crumbs: T.trail('data', 'Data explorer'), title: 'Data explorer',
+      kind: 'data', crumbs: T.trail('data', 'Browse the data'), title: 'Browse the data',
       answer: 'Every data file behind the site’s pages: what it holds, how big it is and when it last changed. Pick a file to see its fields.',
       // The old explorer listed every file; these are left out on purpose and counted (content check gap 15).
       meta: '<span class="scope-tag">List made ' + esc(day(m.meta.generated_at)) + '</span> ' + (m.files.length - all.length ? num(m.files.length - all.length) + ' files that feed member tools are not listed.' : 'Every file is listed.'),

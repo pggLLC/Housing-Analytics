@@ -393,6 +393,9 @@
     var srcs = [['Census ACS 2020–2024', SRC.acsGap], ['HUD FY2026 income limits', SRC.hudIl]].concat(hudRows.length ? [['HUD CHAS ' + hv, SRC.chas]] : []);
     var who = hudRows.length ? ladderWho(steps, hud, hudRows, ok, per, name, f.bands) : null;
     if (want === 'story') return who ? who.st : null;
+    // want 'head': the place page's own headline line and its HUD vintage, for the Home town card (new-visitor test,
+    // 6 Dec 2026: the card showed rent and income but not how many homes the place is short).
+    if (want === 'head') return who ? { text: who.head, st: who.st, vintage: hv } : null;
     if (who) return '<figure class="ladder has-hud ladder-who" aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(who.head + ' ' + who.story, 'HUD CHAS, Census ACS')) + '">' +
       '<figcaption><strong>' + esc(who.head) + '</strong></figcaption>' + who.body + '<p class="metric-source">HUD CHAS counts of renter households, of rentals by rent and who rents them, and of homes vacant for rent. ' +
       'Each band includes every lower income, and its shortfall never falls as the band widens. The price-only column is Census. Small places carry wide margins. ' +

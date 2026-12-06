@@ -520,7 +520,7 @@
   }
 
   function view() {
-    var title = 'Economic dashboard', s = {};
+    var title = 'Economy and building costs', s = {};
     Object.keys(FILES).forEach(function (k) { var o = {}; o[k] = FILES[k]; s[k] = UI.load(o); });
     var got = function (k) { return s[k].data ? s[k].data[k] : null; };
     var fred = got('fred');

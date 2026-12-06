@@ -213,7 +213,7 @@
     { id: 'dc-state-payin-stabilization', group: 'state-payin', label: 'At stabilization', value: '', step: '1', min: '0', max: '100', placeholder: '\u2014' },
     { id: 'dc-add-kind', group: 'added', label: 'Added credit', value: '', options: [['', 'None'], ['tz', 'Colorado Transit Zone credit (HB26-1065)'],
       ['designation', 'Another location- or designation-based credit'], ['other', 'Another credit, not tied to location']],
-      note: 'The Transit Zone credit counts only when Market Analysis places the site inside a zone on OEDIT\u2019s map, as on the full Deal Calculator; this page has no map test, so it stays uncounted here.' },
+      note: 'The Transit Zone credit counts only when the full market study places the site inside a zone on OEDIT\u2019s map, as on the full Deal Calculator; this page has no map test, so it stays uncounted here.' },
     { id: 'dc-add-evidence', group: 'added', type: 'text', label: 'Eligibility evidence (the designation, map or letter showing the site qualifies)', value: '', placeholder: 'not entered' },
     { id: 'dc-add-annual', group: 'added', label: 'Annual credit ($)', value: '', step: '1000', min: '1', placeholder: 'none' },
     { id: 'dc-add-years', group: 'added', label: 'Years claimed', value: '', step: '1', min: '1', placeholder: 'not entered' },

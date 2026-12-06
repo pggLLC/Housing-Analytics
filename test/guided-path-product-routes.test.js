@@ -86,7 +86,9 @@ test('every routed slot opens a page and anchor that exist, named as the nav nam
     const navItem = navItems.find((n) => n.href === s.href)
       || navItems.find((n) => (anchor && n.href.endsWith('#' + anchor)) || (!anchor && n.href === file));
     assert(navItem, s.href + ': the nav links this page');
-    assert(navItem.label.startsWith(s.label), 'rail "' + s.label + '" vs nav "' + navItem.label + '"');
+    // Step 3 carries the step's name, "Market check", on both routes (paul, 6 Dec 2026); the nav names the tool.
+    if (s.key === 'market') assert.strictEqual(s.label, 'Market check', 'step 3 is named for the step');
+    else assert(navItem.label.startsWith(s.label), 'rail "' + s.label + '" vs nav "' + navItem.label + '"');
   });
 });
 
@@ -96,15 +98,17 @@ test('hard-coded rails follow the choice, except the page the reader is on', () 
   const doc = win.document;
   const label = (n) => doc.querySelector('#hnaWorkflowProgress .wf-step[data-step="' + n + '"] .wf-step__label').textContent.trim();
   const href = (n) => doc.querySelector('#hnaWorkflowProgress .wf-step[data-step="' + n + '"]').getAttribute('href');
-  assert.strictEqual(label(3), 'Market study', 'fixture: rental rail before any choice');
+  assert.strictEqual(label(3), 'Market check', 'fixture: rental rail before any choice');
+  assert.strictEqual(href(3), 'deal-market-analysis.html', 'fixture: step 3 opens the rental study');
   WP.setProduct('for-sale');
-  assert.strictEqual(label(3), 'For-Sale Market Study');
+  // Step 3 is "Market check" on both routes (paul, 6 Dec 2026); the address tells them apart.
+  assert.strictEqual(label(3), 'Market check');
   assert.strictEqual(href(3), 'for-sale-market-study.html');
   assert.strictEqual(label(4), 'For-sale deal calculator');
   // The canonical name is the rail's own STEPS (Codex P1 on HA #3211: agree with it, do not pin the wording).
   assert.strictEqual(label(2), WP.STEPS.find((s) => s.num === 2).label, 'the active slot is left alone');
   WP.setProduct('lihtc-rental');
-  assert.strictEqual(label(3), 'Market study', 'switching back restores the rental route');
+  assert.strictEqual(label(3), 'Market check', 'switching back restores the rental route');
   assert.strictEqual(href(3), 'deal-market-analysis.html');
 });
 
@@ -119,7 +123,7 @@ test('the next-step banner reads the same route as the rail', () => {
   const cta = win.document.querySelector('#workflowNextAction .wf-next-action__cta');
   assert(cta, 'banner renders a forward link');
   assert.strictEqual(cta.getAttribute('href'), 'for-sale-market-study.html');
-  assert.match(cta.textContent, /For-Sale Market Study/);
+  assert.match(cta.textContent, /Market check/);
 });
 
 test('the chooser offers exactly the products the rail knows', () => {
@@ -160,7 +164,8 @@ test('the rail lists the companions and the ownership pages only while a product
   assert(read('hna-what-to-do.html').includes('id="affordable-ownership-need-section"'), 'the ownership need anchor exists');
   assert.deepStrictEqual(hrefs, Array.from(WP.routeSteps().filter((s) => s.companion), (s) => s.companion.href).concat(also));
   assert.strictEqual(win.document.querySelector('#hnaWorkflowProgress .wf-step[data-step="3"] .wf-step__label').textContent.trim(),
-    'Market study', 'step 3 still opens the rental page');
+    'Market check', 'step 3 keeps its name');
+  assert.strictEqual(win.document.querySelector('#hnaWorkflowProgress .wf-step[data-step="3"]').getAttribute('href'), 'deal-market-analysis.html', 'step 3 still opens the rental page');
   WP.setProduct('mixed');
   assert.strictEqual(win.document.querySelectorAll('#hnaWorkflowProgress .wf-companions').length, 1, 'not duplicated');
   WP.setProduct('lihtc-rental');
@@ -193,17 +198,17 @@ test('loading a saved project applies that project\'s route', () => {
   win.eval(railSrc);
   const WS = win.WorkflowState;
   const WP = win.WorkflowProgress;
-  const label3 = () => win.document.querySelector('#hnaWorkflowProgress .wf-step[data-step="3"] .wf-step__label').textContent.trim();
+  const label3 = () => win.document.querySelector('#hnaWorkflowProgress .wf-step[data-step="3"]').getAttribute('href');
   const rental = WS.newProject('Rental');
   WP.setProduct('lihtc-rental');
   const forSale = WS.newProject('For-sale');
   WP.setProduct('for-sale');
-  assert.strictEqual(label3(), 'For-Sale Market Study', 'fixture: the for-sale project is active');
+  assert.strictEqual(label3(), 'for-sale-market-study.html', 'fixture: the for-sale project is active');
   WS.loadProject(rental);
   assert.strictEqual(WP.getProduct(), 'lihtc-rental', 'fixture: the loaded project carries its product');
-  assert.strictEqual(label3(), 'Market study', 'the rail follows the loaded project');
+  assert.strictEqual(label3(), 'deal-market-analysis.html', 'the rail follows the loaded project');
   WS.loadProject(forSale);
-  assert.strictEqual(label3(), 'For-Sale Market Study');
+  assert.strictEqual(label3(), 'for-sale-market-study.html');
   bannerCheck = { win, WS, rental, forSale };
 });
 

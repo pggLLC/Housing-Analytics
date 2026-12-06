@@ -39,8 +39,8 @@
       { label: 'My partners', href: 'https://coho-backend.communityplanner.workers.dev/developer-my-partners.html', status: 'members', note: 'The firms you work with, shown in the Local players section of every dossier. Only you see them.' },
       // Member tools whose public address now shows a short page with the free alternative (paul, 26 Oct, 30 Oct and
       // 25 Nov). Members open the full tool at the same address on the member site.
-      { label: 'Market Analysis (full, site market area)', href: 'https://coho-backend.communityplanner.workers.dev/deal-market-analysis.html', status: 'members', note: 'The full study for one site: market area, demand, rents and capture. The free Market check is on this site.' },
-      { label: 'For-sale market study (full)', href: 'https://coho-backend.communityplanner.workers.dev/for-sale-market-study.html', status: 'members', note: 'The full for-sale study for one place. The free For-sale and ownership screen is on this site.' }
+      { label: 'Full market study (site market area)', href: 'https://coho-backend.communityplanner.workers.dev/deal-market-analysis.html', status: 'members', note: 'The full study for one site: market area, demand, rents and capture. The free Market check is on this site.' },
+      { label: 'Full for-sale market study', href: 'https://coho-backend.communityplanner.workers.dev/for-sale-market-study.html', status: 'members', note: 'The full for-sale study for one place. The free For-sale and ownership screen is on this site.' }
     ]
   };
 
@@ -196,7 +196,7 @@
         }).join('') + '</ul>' : '<p>No projects yet.</p>') +
         newProjectForm('', '') +
         '<p class="note"><a href="#/open-deal">Open a shared deal</a> from a share link or deal file.</p>' +
-        (legacy.subject || legacy.projects.length ? '<div class="callout">This browser also has records from Market Analysis or the older workflow pages. They are not used here unless you import them from a project page.</div>' : '') +
+        (legacy.subject || legacy.projects.length ? '<div class="callout">This browser also has records from the full market study or the older workflow pages. They are not used here unless you import them from a project page.</div>' : '') +
         '<h2>Current project tools</h2>' + list(inHub('projects', function (e) { return PROJECT_TOOLS_SKIP.indexOf(e.path) < 0; })) +
         // CHFA's deadlines, moved here from Home's old "Due next" (paul, 5 Dec 2026; site/home.js dueSection).
         (global.LabDue ? global.LabDue.section('developers') : '');
@@ -401,7 +401,7 @@
   var RENT_OWN = [
     ['lihtc-rental', 'Rental homes', 'Tax credit rentals for households earning up to 80% of the area’s middle income.', [['#/market', 'Rental market check'], ['#/deal-calculator', 'Deal Calculator']]],
     ['middle-income-rental', 'Middle-income rental', 'Rentals for households earning 80% to 120% of the area’s middle income.', [['#/middle-income', 'Middle-income rental'], ['#/market', 'Rental market check']]],
-    ['for-sale', 'Homes for sale', 'Deed-restricted, land trust or shared-equity homes.', [['#/for-sale', 'Buyer market check'], ['#/sale-deal', 'For-sale deal calculator']]],
+    ['for-sale', 'Homes for sale', 'Deed-restricted, land trust or shared-equity homes.', [['#/for-sale', 'Buyer market check'], ['for-sale-calculator.html', 'For-sale deal calculator']]],
     ['mixed', 'Some of each', 'Rental steps first, with the for-sale tools listed under the step bar.', [['#/market', 'Rental market check'], ['#/for-sale', 'Buyer market check']]]];
   var RENT_OWN_KEY = 'coho:guided-product';
   function rentOwnNow() {
@@ -419,7 +419,11 @@
       '<p class="note" aria-live="polite">' + (pick ? 'Start with ' + pick[3].map(function (l) { return '<a href="' + esc(PORT_HREF(l[0])) + '">' + esc(l[1]) + '</a>'; }).join(' or ') + '. The step bar follows this choice.'
         : 'Pick one and the step bar opens the tools that fit: rental tools for rentals, buyer and for-sale tools for homes for sale. Kept in this browser only.') + '</p></fieldset>';
   }
-  function PORT_HREF(route) { var P = global.LAB_PORT; return P && P.href ? (P.href(route) || route) : route; }
+  // A lab route opens its ported page; a live-site file (no #) opens on the live site, or on the site a port is part of.
+  function PORT_HREF(route) {
+    if (route.charAt(0) !== '#') return (global.LAB_LIVE != null ? global.LAB_LIVE : 'https://cohoanalytics.com/') + route;
+    var P = global.LAB_PORT; return P && P.href ? (P.href(route) || route) : route;
+  }
   function hubHead(key) {
     var T = global.LabTpl;
     if (!T) return '<a class="back-link" href="#/">← Home</a><h1>' + esc(HUBS[key].title) + '</h1><p class="lede">' + esc(HUBS[key].lede) + '</p>';
@@ -671,12 +675,12 @@
 
   // Member-only views (paul, 25 Nov 2026, "approve the member moves" and "do it": the needs assessment's chapters,
   // scenarios, ranking and compare are for members). On the public site a view asks memberOnly() and, when it says
-  // yes, shows memberCard() in its place; the member site (coho-backend, *.workers.dev) serves this same page and
+  // yes, shows memberCard() in its place; the member site (coho-backend, members.cohoanalytics.com or the old *.workers.dev) serves this same page and
   // shows the full view. The lab shows everything unless the address asks for the public view (?view=public).
   var MEMBER_SITE = 'https://coho-backend.communityplanner.workers.dev/';
   function memberOnly() {
     var host = String((global.location && global.location.hostname) || '');
-    if (/\.workers\.dev$/.test(host)) return false;
+    if (/\.workers\.dev$|^members\.cohoanalytics\.com$/.test(host)) return false;
     if (/[?&]view=public(&|$)/.test(String((global.location && global.location.search) || ''))) return true;
     return !!global.LAB_PORT;
   }

@@ -435,7 +435,7 @@
       : hub ? '<p class="note" id="rec-saved-from">Read from the project <a href="' + esc(projHref) + '">' + esc(hub.name) + '</a>' + (sel.scn ? ', ' + esc(sel.scn.name) : '') +
         ', built on these pages and ' + (temp ? 'kept for this visit only, because this browser is not storing data' : 'saved in this browser' + (hub.savedAt ? ' ' + esc(when(hub.savedAt)) : '')) +
         '. ' + (sel.hub.record.deal ? 'The Deal test is quoted as Financials saved it. Nothing is worked out again. ' : '') +
-        'This page reads only what was saved. These pages save a project’s place and its Financials run, and nothing yet for the housing needs assessment, the market analysis or scenarios, so those three read as not run.</p>'
+        'This page reads only what was saved. These pages save a project’s place and its Financials run, and nothing yet for the housing needs assessment, the market check or scenarios, so those three read as not run.</p>'
       : '';
     var other = saved && saved.elsewhere, there = other && other.geoid ? Pl.entryFor(other.geoid) : null;
     var otherName = there ? shortName(there.label) : other && other.name;

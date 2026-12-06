@@ -39,7 +39,8 @@ html:not(.coho-team) .mega-group[data-team-only] { display: none; }
 .nav-utilities a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 /* Member sign in is a quiet text link, as news sites show "Sign in" (paul picked the quiet cue, 4 Dec 2026): the
    boxed "Members" button read as a section, not a sign-in. Slightly heavier than its neighbours so it can be found. */
-.nav-members { color: var(--ink) !important; font-weight: 600; }
+.nav-members { color: var(--ink) !important; font-weight: 500; }
+/* Same look as the other menus (paul, 6 Dec 2026: the boxed Members "is different than the other submenus"). */
 /* The quiet member cue after a tool's name: a small grey word in a thin outline. No colour, so it reads in any palette.
    Slate, not --muted: --muted is 4.5:1 on paper only and fell to 4.2:1 on the tinted "You are here" row (HA #3205
    contrast audit, 4 Dec 2026); slate is 6.7:1 there. */
@@ -2335,6 +2336,66 @@ main :where(details) > summary:focus-visible { outline: 2px solid var(--focus); 
 .terms-fold > summary, .counted > summary, .flow-text > summary, .review-rules > summary { display: flex; align-items: center; color: var(--slate-text, var(--green)); font-weight: 600; }
 @media print { main :where(details) > summary::after { display: none; } }
 
+/* Step bar states and next step (UX review, 6 Dec 2026). Done comes only from a recorded completion in the open
+   project (step-bar.js doneSteps), never from a visit. Done: a green segment and a check; this step: pine, filled;
+   to do: grey, outlined. On a phone the closed bar shows each step's number (or check) under its segment, as the
+   USWDS step indicator's counters do, and a "Next: …" button under the bar. */
+.sp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+nav.step-path ol > li.sp-done > .sp-box::before { background: var(--good); }
+.step-path .sp-done .sp-n { background: var(--good); border-color: var(--good); color: var(--card); }
+.sp-next { display: none; margin: 0 0 12px; }
+.sp-next-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; background: var(--pine); color: var(--on-fill, #fff); font-weight: 600; text-decoration: none; }
+.sp-next-link.sp-back { background: transparent; color: var(--pine); border: 1.5px solid var(--pine); }
+.sp-next-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 767px) {
+  .sp-next { display: block; }
+  nav.step-path:not(.sp-open) ol { margin-bottom: 34px; }
+  nav.step-path:not(.sp-open) .sp-n { display: inline-flex; align-self: center; margin-top: 6px; width: 22px; height: 22px; font-size: 12px; border: 1.5px solid var(--muted); border-radius: 50%; background: var(--card); color: var(--ink-soft); }
+  nav.step-path:not(.sp-open) .sp-current .sp-n { background: var(--pine); border-color: var(--pine); color: var(--on-fill, #fff); }
+  nav.step-path:not(.sp-open) .sp-done .sp-n { background: var(--good); border-color: var(--good); color: var(--card); }
+  nav.step-path:not(.sp-open) .sp-box { margin: -14px 0 -30px; }
+}
+
+/* Header (UX review, 6 Dec 2026): a real search field with an icon, Member sign in as a button, and Get help first
+   in the phone menu (it stays at the right end of the desktop row, paul 5 Dec). */
+.nav-search-form { display: inline-flex; align-items: stretch; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card); overflow: hidden; }
+.nav-search-form input { width: 9rem; min-height: 40px; padding: 0 .6rem; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 15px; }
+.nav-search-form input:focus { outline: none; }
+.nav-search-form:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.nav-search-form button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 40px; border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--pine); cursor: pointer; }
+@media (max-width: 1179px) {
+  .menus > li.menu-help { order: -1; }
+  .nav-search-form { margin: .5rem 0; width: 100%; }
+  .nav-search-form input { flex: 1; width: auto; min-height: 44px; font-size: 16px; }
+}
+.nav-search-form a.nav-search[hidden] { display: none !important; }
+.nav-search-form button svg { width: 18px; height: 18px; flex: none; }
+.nav-search-form .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Menu QA, 6 Dec 2026 (paul: "fix small links"): on phones every menu link is at least 44px tall. The "Also:" links
+   become full lines under their entry, indented, instead of one wrapped line of 27px links. */
+@media (max-width: 1179px) {
+  .mega-also { display: flex; flex-direction: column; margin: 0 0 .25rem; padding-left: .75rem; border-left: 2px solid var(--line); font-size: 15px; line-height: 1.3; }
+  .mega-also > span[aria-hidden="true"] { display: none; }
+  .mega-also-k { font-size: 13px; color: var(--muted); padding: .25rem .5rem 0; }
+  .mega-group .mega-also a { display: flex; align-items: center; min-height: 44px; padding: 0 .5rem; text-decoration: none; }
+  .mega-group .mega-also a:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
+  .path-or a { display: inline-flex; align-items: center; min-height: 44px; }
+  .mega-signout a { display: flex; align-items: center; min-height: 44px; padding: 0 .5rem; }
+}
+.mega-signout { grid-column: 1 / -1; margin: 0; padding-top: 8px; border-top: 1px solid var(--line); }
+.mega-signout a { color: var(--ink); font-weight: 500; }
+/* "Member sign in" is drawn exactly as the menu buttons beside it: same height, size and weight (paul, 6 Dec 2026). */
+.site-nav .menus > li > a.menu-button { display: inline-flex; min-height: 48px; font-size: 15px; font-weight: 500; }
+@media (max-width: 1280px) { .site-nav .menus > li > a.menu-button { font-size: 14px; } }
+@media (max-width: 1179px) { .site-nav .menus > li > a.menu-button { display: flex; width: 100%; font-size: 16px; } }
+
+/* The section's name beside the logo, only where the menus are folded and there is room (not on a 375-414px phone,
+   where the breadcrumb under the header says it). */
+.brand-section { display: none; }
+@media (min-width: 560px) and (max-width: 1179px) {
+  .brand-section { display: inline-flex; align-items: center; padding-left: .75rem; margin-left: .75rem; border-left: 1px solid var(--line-strong); font-size: 15px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+}
 /* ---- One tag style (Release 3, UX review 6 Dec 2026). Every small label pill (Members, Free, Tier, a scope, live
    site, Draft, a screening result, renters/owners) has one shape and size; its colour says one thing:
    sky = members and actions, grey = information, slate = renters, teal = owners and buyers, rust = short.
@@ -2351,3 +2412,32 @@ main :where(details) > summary:focus-visible { outline: 2px solid var(--focus); 
 .pb-tag-own { color: var(--own); }
 /* A long scope line ("Required by state law in subject jurisdictions") wraps inside its pill on phones. */
 :root:not(#_) .scope-tag { white-space: normal; max-width: 100%; border-radius: .8rem; }
+
+/* One look for done steps (paul, 6 Dec 2026): on every width a done step shows the same green check beside its name,
+   and step 1, once a place is picked, says which place under its name ("Fruita · Change"). The whole step links to
+   the place picker, so "Change" is styled as the link it opens. */
+@media (min-width: 768px) {
+  nav.step-path .sp-done .sp-box { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 6px; align-items: center; }
+  nav.step-path ol > li.sp-done > .sp-box::before { grid-column: 1 / -1; }
+  nav.step-path .sp-done .sp-n { display: inline-flex; grid-column: 1; width: 18px; height: 18px; font-size: 11px; border-width: 1px; }
+  nav.step-path .sp-done .sp-title { grid-column: 2; }
+  nav.step-path .sp-done .sp-picked { grid-column: 2; }
+}
+nav.step-path .sp-picked { display: block; font-size: 13px; line-height: 1.3; color: var(--ink-soft); margin-top: 2px; }
+nav.step-path .sp-picked .sp-change { color: var(--pine); text-decoration: underline; }
+@media (max-width: 767px) {
+  nav.step-path:not(.sp-open) .sp-picked { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  nav.step-path.sp-open .sp-picked { grid-column: 2; font-size: 14px; }
+}
+
+/* Compact phone bar (new-visitor test, 6 Dec 2026: the page title started 38% down a 390x844 screen). Closed, the bar
+   is one line, "Step 3 of 5 · Market check" and "All 5 steps"; the place, the five steps and the next step open with
+   it. A page that is no step keeps its place line, since that is all the bar says there. Desktop is unchanged. */
+@media (max-width: 767px) {
+  nav.step-path.sp-has-here:not(.sp-open) ol,
+  nav.step-path.sp-has-here:not(.sp-open) .sp-next,
+  nav.step-path.sp-has-here:not(.sp-open) .sp-also,
+  nav.step-path.sp-has-here:not(.sp-open) .sp-where .sp-place { display: none; }
+  nav.step-path.sp-has-here:not(.sp-open) .sp-where { margin: 0; }
+  nav.step-path.sp-has-here:not(.sp-open) { padding-top: 6px; padding-bottom: 6px; }
+}

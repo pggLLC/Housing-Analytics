@@ -1012,7 +1012,7 @@
     var rows = d.geo.places.map(function (g) { return { geoid: g.geoid, name: cleanName(g.label), kind: 'Town or city' }; })
       .concat(d.geo.counties.map(function (g) { return { geoid: g.geoid, name: g.label, kind: 'County' }; }))
       .sort(function (a, b) { return a.name < b.name ? -1 : 1; });
-    return T.head({ kind: 'guide', crumbs: crumbs('Town housing plan'), title: 'Town housing plan',
+    return T.head({ kind: 'guide', crumbs: crumbs('Prop 123 and housing plan'), title: 'Prop 123 and housing plan',
       answer: 'From a needs assessment to a housing plan, one town or county at a time: the need, what the state asks and by when, what is already on record, and the next moves.' }) +
       '<ol class="plan-steps-intro"><li><strong>The need</strong>: homes short, by income.</li><li><strong>What the state asks</strong>: SB24-174 plans and Prop 123 commitments.</li><li><strong>What is on record</strong>: land, money, votes and homes that could be lost.</li><li><strong>Next moves</strong>: the tools for each.</li></ol>' +
       UI().table('plan-pick', 'Pick a town or county', [{ key: 'name', label: 'Town or county', href: function (r) { return '#/places/plan/' + r.geoid; } }, { key: 'kind', label: 'Type' }], rows, { noun: 'places', placeholder: 'Town or county name' });
@@ -1020,7 +1020,7 @@
   function UI() { return global.LabUI; }
   function townPlan(params, parts) {
     var s = load(PLAN_FILES);
-    if (!s.data) return waiting('Town housing plan', s);
+    if (!s.data) return waiting('Prop 123 and housing plan', s);
     var d = s.data, geoid = parts[2];
     if (!geoid) return planPick(d);
     var isCounty = geoid.length === 5;
@@ -1091,7 +1091,7 @@
       ['Keep the homes you have', 'Tax credit, HUD and USDA homes, and mobile home parks.', '#/opportunity/preservation'],
       ['Attract builders', 'The moves towns use, from fees to land.', '#/places/attract-housing']
     ];
-    return T.head({ kind: 'guide', crumbs: crumbs('Town housing plan'), title: 'Housing plan: ' + name,
+    return T.head({ kind: 'guide', crumbs: crumbs('Prop 123 and housing plan'), title: 'Housing plan: ' + name,
       answer: 'The need in ' + short + ', what the state asks and by when, what is already on record, and the next moves. Facts only, each with its source; nothing here is scored.' }) +
       '<p>' + link('#/places/plan', 'Pick another town or county') + '</p>' +
       '<section class="plan-step" id="plan-need"><h2><span class="plan-n">1</span> The need</h2>' + need + '</section>' +

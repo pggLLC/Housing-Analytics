@@ -147,7 +147,7 @@
     var has = function (k) { return q.has(k); };
     var take = function (k) { used[k] = true; return q.get(k); };
     var json = function (k) { if (!has(k)) return null; try { return JSON.parse(take(k)); } catch (_) { return undefined; } };
-    if (has('mode-rental') && take('mode-rental') === 'ownership') throw new Error('This link is a for-sale deal. Financials works rental deals: open it on the Deal Calculator’s for-sale mode.');
+    if (has('mode-rental') && take('mode-rental') === 'ownership') throw new Error('This link is a for-sale deal. Financials works rental deals: open it in the For-sale deal calculator.');
     // Cost and operating lines saved before today's layouts load into the lines that hold them, as on the old page.
     var moved = {};
     [['cost', CB && CB.legacyCostFields], ['op', OB && OB.legacyOperatingFields]].forEach(function (x) {
@@ -223,7 +223,7 @@
       });
       if (rows.length) d.tranches = rows;
     }
-    // The homes: the unit grid, or the Market Analysis rent schedule priced from the subject the link carries.
+    // The homes: the unit grid, or the full market study rent schedule priced from the subject the link carries.
     var fips = has('county-select') ? String(q.get('county-select')) : '';
     var schedule = json('rentSchedule'), subject = json('subject'), allowance = json('utilityAllowance');
     if (subject === undefined || (subject != null && (typeof subject !== 'object' || !Array.isArray(subject.unit_mix)))) { notes.push('The link’s Subject Project could not be read, so its homes and rents are not carried.'); subject = null; }
@@ -241,7 +241,7 @@
       manualMix = { fromScenarioId: null, convertedAt: new Date().toISOString(), cells: [], countyFips: g['dc-county-select'] || fips };
       if (!subject && allowance && allowance.applied) notes.push('The sender’s utility allowance is not in the link, so restricted homes are priced at the full limit until you save the homes with their allowance in Homes and affordability.');
     } else if (!subject) {
-      notes.push('Its homes come from a Market Analysis rent schedule the link does not carry, so no homes are set. Enter them in Homes and affordability.');
+      notes.push('Its homes come from a full market study rent schedule the link does not carry, so no homes are set. Enter them in Homes and affordability.');
     }
     used['county-select'] = true;
     var unread = [];
@@ -279,10 +279,10 @@
   function calcView(params) {
     var back = '<a class="back-link" href="#/projects">← Projects</a>';
     var head = back + '<h1>Open a deal from the Deal Calculator</h1><p class="lede">See what the calculator’s link holds before anything is saved.</p>';
-    if (!params.toString() || params.get('v') !== '1') return head + '<p class="callout" role="alert">This address holds no Deal Calculator deal. Use the calculator’s “Copy link”, or “Continue in Financials” on Market Analysis.</p>' + picker();
+    if (!params.toString() || params.get('v') !== '1') return head + '<p class="callout" role="alert">This address holds no Deal Calculator deal. Use the calculator’s “Copy link”, or “Continue in Financials” on the full market study.</p>' + picker();
     // A for-sale deal goes to the for-sale screen with the same link, which fills the boxes it has and names the rest.
-    if (params.get('mode-rental') === 'ownership') return head + '<p class="callout" role="alert">This link is a for-sale deal. Financials works rental deals, so it opens on Homes for sale, with the same inputs.</p>' +
-      '<div class="actions"><a class="button-link" href="#/sale-deal?' + esc(params.toString()) + '">Open it on Homes for sale</a></div>';
+    if (params.get('mode-rental') === 'ownership') return head + '<p class="callout" role="alert">This link is a for-sale deal. Financials works rental deals, so it opens in the Quick for-sale estimate, with the same inputs.</p>' +
+      '<div class="actions"><a class="button-link" href="#/sale-deal?' + esc(params.toString()) + '">Open it in the Quick for-sale estimate</a></div>';
     loadChfa();
     if (chfaError) return head + '<p class="callout">' + esc(chfaError) + '</p>';
     if (!global.LabFinancials || !global.DealCostBasis || !global.DealOperatingBudget || !global.LabCalcGrid) return head + '<p role="status">Loading the calculator…</p>';
@@ -309,7 +309,7 @@
     var w = waiting[key];
     if (w.problem) return head + '<p class="callout" role="alert">' + esc(w.problem) + '</p>';
     var c = w.calc;
-    var homes = c.homes === 'grid' ? 'Homes: the unit grid from the link.' : c.homes === 'schedule' ? 'Homes: the Market Analysis rent schedule, rerun on the site’s CHFA rent code when you open it.' : 'Homes: none set.';
+    var homes = c.homes === 'grid' ? 'Homes: the unit grid from the link.' : c.homes === 'schedule' ? 'Homes: the full market study rent schedule, rerun on the site’s CHFA rent code when you open it.' : 'Homes: none set.';
     var extra = '<p>' + esc(homes) + '</p>' + c.notes.map(function (n) { return '<p class="callout">' + esc(n) + '</p>'; }).join('') +
       (c.unread.length ? '<details class="calc-unread"><summary>' + esc(String(c.unread.length)) + ' boxes in the link that Financials does not use</summary><p class="note">They stay on the Deal Calculator. ' + esc(c.unread.join(', ')) + '.</p></details>' : '');
     return head + preview(w, key).replace('<div class="actions">', extra + '<div class="actions">');

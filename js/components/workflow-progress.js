@@ -28,8 +28,8 @@
     { num: 1, key: 'jurisdiction', label: 'Pick a place',              href: 'select-jurisdiction.html' },
     // Part 1 of 5, not the full report: the chapters carry the 53-section assessment in 11-15 section parts.
     { num: 2, key: 'hsa',          label: 'Housing needs', href: 'hna-what-housing-exists.html' },
-    { num: 3, key: 'market',       label: 'Market study',              href: 'deal-market-analysis.html' },
-    { num: 4, key: 'deal',         label: 'Deal Calculator',           href: 'deal-calculator.html' },
+    { num: 3, key: 'market',       label: 'Market check',              href: 'deal-market-analysis.html' },
+    { num: 4, key: 'deal',         label: 'Deal calculator',           href: 'deal-calculator.html' },
     // The synthesis: every conclusion the earlier steps compute, on one page.
     { num: 5, key: 'recommendation', label: 'Recommendation',          href: 'recommendation.html' }
   ];
@@ -61,7 +61,7 @@
   var DEFAULT_PRODUCT = 'lihtc-rental';
   // The ownership tool for each slot that has a rental-only tool.
   var FOR_SALE_SLOTS = {
-    3: { label: 'For-Sale Market Study', href: 'for-sale-market-study.html',
+    3: { label: 'Market check', href: 'for-sale-market-study.html',
          action: 'Screen buyer demand, capture, absorption and resale for your project.' },
     // The calculator's for-sale page.
     4: { label: 'For-sale deal calculator', href: 'for-sale-calculator.html',

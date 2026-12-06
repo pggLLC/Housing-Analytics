@@ -299,7 +299,7 @@
           📑 Open IC Summary →
         </button>
       </div>
-      <p data-dc-mode="ownership" hidden><a href="for-sale-market-study.html">For-Sale Market Study (screening)</a> &middot; <a id="dc-shared-equity-brief" href="research-brief.html?id=shared-equity-for-sale-rental-2026">Shared equity brief</a></p>
+      <p data-dc-mode="ownership" hidden><a href="for-sale-market-study.html">Full for-sale market study (members)</a> &middot; <a id="dc-shared-equity-brief" href="research-brief.html?id=shared-equity-for-sale-rental-2026">Shared equity brief</a></p>
       <div id="dealCalcMount"></div>
       <!-- The market test (workbook piece 7): capture by tier and bedroom from the saved market check for this place.
            Drawn by the workbook pieces' own script, loaded after js/components/dc-step-bar.js at the end of the page. -->
@@ -1509,7 +1509,7 @@
 
     var notes = [];
     if (shown('dc-boost-sizing')) notes.push(txt('dc-boost-sizing'));
-    if (/^Upper bound/i.test(txt('dc-rent-allowance-status'))) notes.push('Rents here are an upper bound: no utility allowance is taken off yet, so the real gap is likely larger. Set the allowance in Market Analysis or in the full calculator.');
+    if (/^Upper bound/i.test(txt('dc-rent-allowance-status'))) notes.push('Rents here are an upper bound: no utility allowance is taken off yet, so the real gap is likely larger. Set the allowance in the full market study or in the full calculator.');
     behind.querySelector('#dcq-notes').innerHTML = notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('');
     behind.querySelector('#dcq-notes-wrap').hidden = !notes.length;
   }

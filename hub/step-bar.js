@@ -25,8 +25,8 @@
   var PATH = [
     ['Pick a place', 'A town or county, or find one with the Opportunity Finder', '#/places', null, ['#/finder']],
     ['Housing needs', 'Need by income level, and growth scenarios', 'here', null, ['#/places/scenario']],
-    ['Market study', 'The full rental market study for a site', null, 'deal-market-analysis.html'],
-    ['Deal Calculator', 'Sources, uses and the gap', '#/deal-calculator'],
+    ['Market check', 'The full market study for a site (members)', null, 'deal-market-analysis.html'],
+    ['Deal calculator', 'Sources, uses and the gap', '#/deal-calculator'],
     ['Recommendation', 'What the data says, and how sure', '#/recommendation']];
   // The product a developer chose on the live site (js/components/workflow-progress.js getProduct: the open
   // project's choice, else this browser's). For-sale homes walk the same slots, but two of them are rental
@@ -38,11 +38,12 @@
   // Five steps (4 Dec 2026): the market and deal steps swap to the ownership tools; who can afford to buy is in the
   // needs assessment's What to do chapter, and land value is listed under the bar.
   var OWN = {
-    2: ['For-Sale Market Study', 'Buyer demand, capture and resale', 'for-sale-market-study.html'],
-    // The for-sale deal calculator is its own lab page (paul, 4 Dec 2026, rent-or-own paths): a fourth entry is a lab route.
-    3: ['For-sale deal calculator', 'The subsidy gap per home', 'deal-calculator.html?mode=ownership', '#/sale-deal']
+    2: ['Market check', 'Full for-sale market study (members): buyer demand, capture and resale', 'for-sale-market-study.html'],
+    // The for-sale deal calculator has its own live page (paul, 4 Dec 2026, rent-or-own paths; HA #3239). A fourth entry
+    // would make the step a lab route; a fifth is a lab page that is also this step (the quick for-sale estimate).
+    3: ['For-sale deal calculator', 'The subsidy gap per home', 'for-sale-calculator.html', null, '#/sale-deal']
   };
-  var OWN_ALSO = [['Ownership Need', 'hna-what-to-do.html#affordable-ownership-need-section'], ['Land Value', 'land-value.html']];
+  var OWN_ALSO = [['Ownership need', 'hna-what-to-do.html#affordable-ownership-need-section'], ['Land value', 'land-value.html']];
   function product() {
     try {
       var WS = global.WorkflowState, p = WS && typeof WS.get === 'function' ? WS.get('product') : null;
@@ -157,6 +158,21 @@
   // away: drawn off the HNA, so the HNA step links to its picker; at: the lab route that is "you are here" instead;
   // geoid: the place this page is on (it becomes the working place). Without one, the bar uses the working place,
   // and offers Clear; a page that is about one place offers only Change.
+  // Steps with a recorded completion in the open project (the live site's WorkflowState, read as
+  // js/components/workflow-progress.js getDoneSteps reads it: a step saved for another place does not count). Visiting
+  // a page is not evidence, so with no project nothing is done (UX review, 6 Dec 2026: done, current and to-do states).
+  var DONE_KEYS = ['jurisdiction', 'hsa', 'market', 'deal', 'recommendation'];
+  function doneSteps() {
+    var WS = global.WorkflowState, proj = null;
+    try { proj = WS && typeof WS.getActiveProject === 'function' ? WS.getActiveProject() : null; } catch (e) { proj = null; }
+    if (!proj) return [];
+    var here = proj.jurisdiction && proj.jurisdiction.geoid;
+    return DONE_KEYS.map(function (k, i) {
+      var d = proj[k] || (proj.steps && proj.steps[k]);
+      var elsewhere = d && d.savedForGeoid && here && String(d.savedForGeoid) !== String(here);
+      return d && d.completedAt && !elsewhere ? i : -1;
+    }).filter(function (i) { return i > -1; });
+  }
   function stepPath(away, at, geoid) {
     var w = geoid ? setWorking(geoid) || { geoid: geoid, label: geoid } : working();
     var g = w ? encodeURIComponent(w.geoid) : '';
@@ -165,20 +181,22 @@
     // and 5"): Market Analysis opens the free Market check, and for for-sale homes Ownership Need and the For-Sale
     // Market Study open the free For-sale and ownership page. Members keep the full tools.
     var free = !!(global.LabShell && global.LabShell.memberOnly && global.LabShell.memberOnly());
-    var hereAt = -1, hereName = '';
+    var hereAt = -1, hereName = '', done = doneSteps(), hrefs = [], names = [];
     var items = PATH.map(function (s, i) {
       // Named for the tool it opens (nav review, 4 Dec 2026), under the menu's names (one menu, 4 Dec 2026): the free
       // Rental market check, or the members' Market study. On the public site the bar never says "live site": it is one.
-      if (free && !s[2] && s[3] === 'deal-market-analysis.html') s = ['Rental market check', 'Renters, rents, capture. Full study: members', '#/market'];
+      if (free && !s[2] && s[3] === 'deal-market-analysis.html') s = ['Market check', 'Free rental market check: renters, rents, capture', '#/market'];
       var also = s[4] || [];
-      var ownFree = free && prod === 'for-sale' && i === 2 ? [OWN[i][0], 'Free: buyers, prices and resale', '#/for-sale'] : null;
+      var ownFree = free && prod === 'for-sale' && i === 2 ? [OWN[i][0], 'Free buyer market check: buyers, prices and resale', '#/for-sale'] : null;
       // The step this page is: matched on the step's own route (or, for a live-site step, its file) before the
       // Needs Assessment step is pointed elsewhere, so a page is never two steps at once. The free For-sale page is
       // the for-sale study's step (4), not Ownership Need's, which also links to it.
-      // The for-sale deal calculator (#/sale-deal) is step 4 on the for-sale path, under its own name.
-      var ownAt = !!at && !!OWN[i] && OWN[i][3] === at;
+      // The quick for-sale estimate (#/sale-deal) is step 4 on the for-sale path, under the calculator's name.
+      var ownAt = !!at && !!OWN[i] && (OWN[i][3] === at || OWN[i][4] === at);
       var isAt = !!at && (s[2] === at || (!s[2] && s[3] === at) || also.indexOf(at) > -1 || (i === 2 && !!ownFree && ownFree[2] === at) || ownAt);
-      if (ownAt) s = [OWN[i][0], OWN[i][1], at];
+      // #/sale-deal is the Quick for-sale estimate, one name per tool (new-visitor test, 6 Dec 2026): the full
+      // For-sale deal calculator is for-sale-calculator.html only.
+      if (ownAt) s = [at === '#/sale-deal' ? 'Quick for-sale estimate' : OWN[i][0], OWN[i][1], at];
       // For-sale homes: the ownership tool, on the live site (or its free page), unless this page is that step.
       if (prod === 'for-sale' && OWN[i] && !isAt) s = ownFree || (OWN[i][3] ? [OWN[i][0], OWN[i][1], OWN[i][3]] : [OWN[i][0], OWN[i][1], null, OWN[i][2]]);
       else if (ownFree && isAt) s = ownFree;
@@ -188,16 +206,22 @@
       s = placedStep(s, w);
       var here = s[2] === 'here', live = !s[2];
       if (here) { hereAt = i; hereName = s[0]; }
-      var label = '<span class="sp-n" aria-hidden="true">' + (i + 1) + '</span><span class="sp-title">' + esc(s[0]) + (live && !global.LAB_PORT ? ' <span class="live-tag">live site ↗</span>' : '') + '</span>' +
+      // Step 1 is done once a place is picked (paul, 6 Dec 2026: "the pick a place doesn't feel like it matches the
+      // others once the place is picked"): the same check as any done step, with the place under its name.
+      var picked = i === 0 && !!w;
+      var isDone = done.indexOf(i) > -1 || picked;
+      names[i] = s[0]; hrefs[i] = here ? null : live ? LIVE() + withPlace(s[3], g) : go(s[2]);
+      var label = '<span class="sp-n" aria-hidden="true">' + (isDone ? '✓' : i + 1) + '</span><span class="sp-title">' + esc(s[0]) + (isDone ? '<span class="sp-sr"> (done)</span>' : '') + (live && !global.LAB_PORT ? ' <span class="live-tag">live site ↗</span>' : '') + '</span>' +
+        (picked ? '<span class="sp-picked">' + esc(w.label) + ' · <span class="sp-change">Change</span></span>' : '') +
         '<span class="sp-text">' + esc(s[1]) + '</span>' + (here ? '<span class="sp-here">You are here</span>' : '');
-      return '<li class="' + (here ? 'sp-current' : '') + '"' + (here ? ' aria-current="step"' : '') + '>' +
+      return '<li class="' + [here ? 'sp-current' : '', isDone ? 'sp-done' : ''].filter(Boolean).join(' ') + '"' + (here ? ' aria-current="step"' : '') + '>' +
         (here ? '<span class="sp-box">' + label + '</span>' : '<a class="sp-box" href="' + esc(live ? LIVE() + withPlace(s[3], g) : go(s[2])) + '">' + label + '</a>') + '</li>';
     });
     // Rental and for-sale homes: the ownership tools, listed under the bar.
     // For-sale homes alone: who can buy and the land value, which have no step of their own since the bar has five.
     var ownAlso = OWN_ALSO.map(function (x) { return '<a href="' + esc(LIVE() + withPlace(x[1], g)) + '">' + esc(x[0]) + '</a>'; });
     var also = prod === 'mixed' ? '<p class="sp-also">For the for-sale homes, also: ' + Object.keys(OWN).map(function (i) {
-      return '<a href="' + esc(OWN[i][3] ? go(placed(OWN[i][3], w)) : LIVE() + withPlace(OWN[i][2], g)) + '">' + esc(OWN[i][0]) + '</a> (step ' + (+i + 1) + ')';
+      return '<a href="' + esc(OWN[i][3] ? go(placed(OWN[i][3], w)) : LIVE() + withPlace(OWN[i][2], g)) + '">' + esc(+i === 2 ? 'Full for-sale market study' : OWN[i][0]) + '</a> (step ' + (+i + 1) + ')';
     }).concat(ownAlso).join(' · ') + '</p>' : prod === 'for-sale' ? '<p class="sp-also">Also for homes for sale: ' + ownAlso.join(' · ') + '</p>' : '';
     // One line says where you are: the step, and the place, with a way to change or clear it. The same line rides
     // at the top of the screen once the bar scrolls away (bindStepBar).
@@ -205,8 +229,14 @@
     var place = '<span class="sp-place">' + (w ? 'Working on: <strong>' + esc(w.label) + '</strong> <a href="' + esc(go('#/places')) + '">Change</a>' + (geoid ? '' : ' <button type="button" class="sp-clear" data-sp-clear="1">Clear</button>')
       : '<span class="sp-none">No place picked yet.</span> <a class="sp-need" data-sp-need="1" href="' + esc(go('#/places')) + '">' + NEED + '</a>') + '</span>';
     var where = step + place;
-    return '<nav class="step-path" aria-label="From a town to a deal, ' + PATH.length + ' steps"><p class="sp-where">' + where +
-      '<button type="button" class="sp-all" data-sp-all="1" aria-expanded="false">All ' + PATH.length + ' steps</button></p><ol>' + items.join('') + '</ol>' + also + '</nav>' +
+    // The next step as a button on a phone (UX review, 6 Dec 2026): the step after this one, or the first step not
+    // done when no step is marked here.
+    var ni = hereAt > -1 ? hereAt + 1 : PATH.map(function (x, i) { return i; }).filter(function (i) { return done.indexOf(i) < 0; })[0];
+    var nextBtn = ni != null && ni < PATH.length && hrefs[ni] ? '<p class="sp-next"><a class="sp-next-link" href="' + esc(hrefs[ni]) + '">Next: ' + esc(names[ni]) + ' →</a></p>' :
+      // On the last step the same row goes back one step, so the bar keeps its height from step to step.
+      hereAt > 0 && hrefs[hereAt - 1] ? '<p class="sp-next"><a class="sp-next-link sp-back" href="' + esc(hrefs[hereAt - 1]) + '">← Back: ' + esc(names[hereAt - 1]) + '</a></p>' : '';
+    return '<nav class="step-path' + (hereAt > -1 ? ' sp-has-here' : '') + '" aria-label="From a town to a deal, ' + PATH.length + ' steps"><p class="sp-where">' + where +
+      '<button type="button" class="sp-all" data-sp-all="1" aria-expanded="false">All ' + PATH.length + ' steps</button></p><ol>' + items.join('') + '</ol>' + nextBtn + also + '</nav>' +
       '<div class="sp-sticky" data-sp-sticky="1" hidden><p class="sp-where">' + where + '<a class="sp-up" href="#" data-sp-up="1">Steps</a>' +
       '<button type="button" class="sp-toggle" data-sp-fold="1" aria-expanded="' + (spFolded() ? 'false' : 'true') + '">' + (spFolded() ? 'Show steps' : 'Hide') + '</button></p></div>';
   }

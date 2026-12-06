@@ -167,7 +167,7 @@
         { value: '26.3% \u2192 21.0%', label: 'A Line Flats capture rate before and after a 25% in-migration adjustment', source: 'CHFA 2025 Round Two narratives, p. 12', href: 'https://www.chfainfo.com/getattachment/7441af58-7dec-46d2-abab-1b5ac8f19575/2025-HTC-Round-Two-Application-Narratives.pdf' }
       ],
       diagram: commuterCharts,
-      next: [{ href: '#/opportunity/commuting', label: 'Commuting and jobs by town \u2192' }, { href: '#/market', label: 'Run a market study', secondary: true }]
+      next: [{ href: '#/opportunity/commuting', label: 'Commuting and jobs by town \u2192' }, { href: '#/market', label: 'Run a market check', secondary: true }]
     }
   };
 
