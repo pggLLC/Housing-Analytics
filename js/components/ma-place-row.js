@@ -5,8 +5,9 @@
  * A click on it opens a short list: up to three saved projects, the open one marked, and "New Project". The new
  * pages' header has no such pill, so the new page keeps both jobs here, in a row of its own above the page.
  *
- * Nothing new is stored or computed. The place is read the way the pill reads it (the open project in
- * WorkflowState, else the county in SiteState). The projects are WorkflowState.listProjects(), the first three, as
+ * Nothing new is stored or computed. The place is read the way the step bar and the tool read it (the address,
+ * else the open project, else the county), for the list's "Change place" link. The row names no place: the step bar
+ * keeps the page's only "Working on" line, and the tool's banner says "This checks the market around <place>". The projects are WorkflowState.listProjects(), the first three, as
  * in the pill. Opening one calls WorkflowState.loadProject(id), as the pill does. "New project" goes to the same
  * address (select-jurisdiction.html?new=1) and clears the county first, as the pill does.
  *
@@ -25,28 +26,21 @@
     });
   }
 
-  // The place, as js/navigation.js builds the pill's label: "Town · County", or the county alone.
+  // The place, read where the step bar above it reads it (js/components/ma-step-bar.js): the address, else the open
+  // project, else the chosen county, through js/components/jurisdiction-url-context.js. The tool's own banner reads
+  // the same order, so the step bar, this line and the tool always name one place (paul, 6 Dec 2026: the bar said
+  // Fruita, from the address, while this row said Clifton, from the saved project). "Town · County", or the county.
+  function clean(s) { return String(s || '').replace(/\s*\((?:city|town|CDP)\)/i, '').trim(); }
   function placeLabel() {
-    var county = null, city = null;
-    try {
-      var proj = window.WorkflowState && window.WorkflowState.getActiveProject();
-      var jx = proj && (proj.jurisdiction || (proj.steps && proj.steps.jurisdiction));
-      if (jx && (jx.name || jx.countyName)) {
-        var isPlace = /^(city|town|cdp|place)$/i.test(jx.type || '');
-        county = jx.countyName || (!isPlace ? jx.name : null) || jx.name;
-        if (isPlace) {
-          var label = jx.displayName || jx.name || '';
-          if (label && label !== county) city = label.replace(/\s*\((?:city|town|CDP)\)/i, '');
-        }
-      }
-    } catch (_) {}
-    if (!county) {
-      try {
-        var sc = window.SiteState && window.SiteState.getCounty();
-        if (sc && sc.name) county = sc.name;
-      } catch (_) {}
-    }
-    return county ? (city ? city + ' · ' + county : county) : '';
+    var c = null;
+    try { var C = window.JurisdictionUrlContext; c = C && C.resolveSync ? C.resolveSync() : null; } catch (_) {}
+    if (!c) return '';
+    var county = clean(c.countyName);
+    if (county && !/county$/i.test(county)) county += ' County';
+    if (c.geoType === 'county' || /^\d{5}$/.test(String(c.geoid || c.fips || ''))) return county || clean(c.displayName);
+    var town = clean(c.displayName);
+    if (!town || /^\d+$/.test(town)) return county;
+    return county && county !== town ? town + ' · ' + county : town;
   }
 
   function projects() {
@@ -66,8 +60,9 @@
     var place = placeLabel();
     var list = projects().slice(0, 3);
     var cur = activeId();
-    var html = '<p class="ma-place-row__place">' +
-      (place ? 'Working on: <strong>' + esc(place) + '</strong>' : 'No saved project is open.') + '</p>' +
+    // The place is named once by the step bar ("Working on") and once by the tool's own line ("This checks the market
+    // around"), both from the same source; this row keeps only the saved projects (paul, 6 Dec 2026).
+    var html = '' +
       '<details class="ma-place-row__projects"><summary>Saved projects</summary><div class="ma-place-row__menu">';
     if (list.length) {
       html += '<p class="ma-place-row__label" id="maPlaceRowLabel">Recent projects</p><ul aria-labelledby="maPlaceRowLabel">';
@@ -125,6 +120,8 @@
   function redraw() { var d = menu(); if (!d || !d.open) draw(); }
   document.addEventListener('workflow:step-updated', redraw);
   document.addEventListener('workflow:project-loaded', redraw);
+  // A town in the address is named once the place list has loaded; the county changing changes the place too.
+  ['jurisdiction-url-context:resolved', 'sitestate:county-changed', 'jurisdiction-changed'].forEach(function (n) { document.addEventListener(n, redraw); });
 
   draw();
 }());

@@ -1,12 +1,12 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T03:46:48.471Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T06:14:32.628Z. Do not edit by hand.
 
 ---
 
 ## Root HTML Pages
 
-82 pages found.
+83 pages found.
 
 | File | Title | Size |
 |------|-------|------|
@@ -37,12 +37,13 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.0 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.1 KB |
-| `deal-calculator.html` | Deal Calculator | COHO Analytics | 100.5 KB |
+| `deal-calculator.html` | Deal Calculator | COHO Analytics | 101.8 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 14.8 KB |
-| `deal-market-analysis.html` | Market Analysis · COHO Analytics | 162.4 KB |
+| `deal-market-analysis.html` | Full market study · COHO Analytics | 162.8 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.0 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
 | `economic-dashboard.html` | Economic Dashboard | COHO Analytics | 95.7 KB |
+| `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 101.9 KB |
 | `for-sale-market-study.html` | For-Sale Market Study Screening | COHO Analytics | 25.9 KB |
 | `green-building-guide.html` | Green Building in a Colorado Deal | COHO Analytics | 16.8 KB |
 | `help-for-homebuyers.html` | Help for Homebuyers | COHO Analytics | 6.0 KB |
@@ -68,7 +69,7 @@
 | `lihtc-guide-for-stakeholders.html` | LIHTC Basics | COHO Analytics | 78.7 KB |
 | `lihtc-opportunity-finder.html` | LIHTC Opportunity Finder | COHO Analytics | 141.1 KB |
 | `local-incentives.html` | Local Housing Incentives | COHO Analytics | 9.6 KB |
-| `market-analysis.html` | Market Analysis | COHO Analytics | 159.7 KB |
+| `market-analysis.html` | Market Analysis | COHO Analytics | 160.0 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.6 KB |
 | `methods.html` | Computational Methods | COHO Analytics | 115.4 KB |
@@ -82,11 +83,11 @@
 | `privacy-policy.html` | Privacy Policy | COHO Analytics | 14.2 KB |
 | `recommendation.html` | Recommendation | COHO Analytics | 14.8 KB |
 | `regional.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
-| `research-brief.html` | Research Brief | COHO Analytics | 34.9 KB |
+| `research-brief.html` | Research Brief | COHO Analytics | 35.1 KB |
 | `resident-services.html` | Services in Affordable Housing | COHO Analytics | 27.9 KB |
 | `search.html` | Search · COHO Analytics | 8.4 KB |
 | `select-jurisdiction.html` | Select Jurisdiction | COHO Analytics | 24.5 KB |
-| `sitemap.html` | Sitemap | COHO Analytics | 23.3 KB |
+| `sitemap.html` | Sitemap | COHO Analytics | 23.5 KB |
 | `state-allocation-map.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `sunday-digest.html` | Sunday Digest | COHO Analytics | 4.2 KB |
 | `terms-of-use.html` | Terms of Use | COHO Analytics | 9.8 KB |
@@ -97,11 +98,11 @@
 
 ## Data Files (`data/**/*.json`)
 
-1976 JSON files found.
+1977 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 998.9 KB | ✅ | — |
+| `data/_manifest.json` | 999.3 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -334,13 +335,14 @@
 | `data/fixtures/example-for-sale.scenario.json` | 6.5 KB | ✅ | — |
 | `data/fred-data.json` | 1.26 MB | ✅ | — |
 | `data/glossary.json` | 84.1 KB | ✅ | — |
-| `data/history/colorado-decades.json` | 84.2 KB | ✅ | — |
+| `data/history/colorado-decades.json` | 89.2 KB | ✅ | — |
 | `data/history/hud-subsidized-co.json` | 336.1 KB | ✅ | — |
 | `data/history/nhgis-co-regions.json` | 12.6 KB | ✅ | — |
 | `data/history/then-and-now.json` | 9.3 KB | ✅ | — |
 | `data/hmda/co-county-aggregates.json` | 274.3 KB | ✅ | — |
 | `data/hmda/co-state-trends.json` | 4.1 KB | ✅ | — |
 | `data/hna/acs-reliability.json` | 649.4 KB | ✅ | — |
+| `data/hna/assessor-sales-tracts.json` | 153.4 KB | ✅ | — |
 | `data/hna/assessor-sales.json` | 99.1 KB | ✅ | — |
 | `data/hna/benchmarks.json` | 9.1 KB | ✅ | — |
 | `data/hna/chas_affordability_gap.json` | 162.7 KB | ✅ | — |
@@ -1823,7 +1825,7 @@
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 437.2 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 10.9 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
-| `data/manifest.json` | 251.1 KB | ✅ | — |
+| `data/manifest.json` | 251.3 KB | ✅ | — |
 | `data/market/aamd-denver-vacancy.json` | 2.2 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_older_rentals_co.json` | 836.4 KB | ✅ | — |
@@ -2026,7 +2028,7 @@
 | `data/policy/land-disposition-models.json` | 20.5 KB | ✅ | — |
 | `data/policy/leading-signals.json` | 215.2 KB | ✅ | — |
 | `data/policy/lihtc-assumptions.json` | 4.9 KB | ✅ | — |
-| `data/policy/lihtc-underwriting-rules.json` | 28.8 KB | ✅ | — |
+| `data/policy/lihtc-underwriting-rules.json` | 32.3 KB | ✅ | — |
 | `data/policy/local-commitment.json` | 67.1 KB | ✅ | — |
 | `data/policy/local-housing-funds.json` | 152.3 KB | ✅ | — |
 | `data/policy/local-support.json` | 154.9 KB | ✅ | — |
@@ -2082,7 +2084,7 @@
 
 ## Test Files
 
-862 test files found.
+867 test files found.
 
 | File | Size |
 |------|------|
@@ -2110,6 +2112,7 @@
 | `test/answer-first-screen.test.js` | 1.9 KB |
 | `test/api-config-wrapper-url-sanitization.test.js` | 3.0 KB |
 | `test/aria-list-ownership.test.js` | 2.1 KB |
+| `test/assessor-sales-tracts.test.mjs` | 4.3 KB |
 | `test/assessor-sales.test.mjs` | 5.0 KB |
 | `test/attribute-escaping.test.js` | 4.9 KB |
 | `test/audit-budgets.test.mjs` | 9.1 KB |
@@ -2165,7 +2168,7 @@
 | `test/co-lihtc-map.test.js` | 8.8 KB |
 | `test/coho-brand-wait.test.mjs` | 2.5 KB |
 | `test/coho-reminders.test.mjs` | 15.7 KB |
-| `test/colorado-decades.test.mjs` | 3.4 KB |
+| `test/colorado-decades.test.mjs` | 5.2 KB |
 | `test/colorado-elections.test.mjs` | 40.2 KB |
 | `test/colorado-equity-pricing-factors.test.js` | 7.5 KB |
 | `test/colorado-guide-detail.test.js` | 13.3 KB |
@@ -2209,7 +2212,7 @@
 | `test/dc-peer-deals.test.js` | 9.3 KB |
 | `test/dc-rent-achievability.test.js` | 6.0 KB |
 | `test/deal-calc-absence-semantics.test.js` | 13.6 KB |
-| `test/deal-calc-ami-bands.test.js` | 7.0 KB |
+| `test/deal-calc-ami-bands.test.js` | 10.3 KB |
 | `test/deal-calc-correctness.test.js` | 4.7 KB |
 | `test/deal-calc-cost-basis-page.test.js` | 26.4 KB |
 | `test/deal-calc-cost-limit-plan.test.js` | 3.7 KB |
@@ -2219,6 +2222,7 @@
 | `test/deal-calc-for-sale-feasibility.test.js` | 20.8 KB |
 | `test/deal-calc-lender-schedules-page.test.js` | 4.5 KB |
 | `test/deal-calc-manual-market-rent.test.js` | 17.6 KB |
+| `test/deal-calc-mihtc-page.test.js` | 3.7 KB |
 | `test/deal-calc-minimum-set-aside.test.js` | 7.4 KB |
 | `test/deal-calc-mortgage-math.test.js` | 1.4 KB |
 | `test/deal-calc-net-rent.test.js` | 26.4 KB |
@@ -2246,19 +2250,20 @@
 | `test/deal-calculator-glossary.test.js` | 3.3 KB |
 | `test/deal-calculator-member-gate.test.mjs` | 10.0 KB |
 | `test/deal-calculator-member-place.test.mjs` | 8.9 KB |
-| `test/deal-calculator-mode-first.test.mjs` | 7.0 KB |
+| `test/deal-calculator-mode-first.test.mjs` | 6.0 KB |
+| `test/deal-calculator-page-forward.test.mjs` | 4.9 KB |
 | `test/deal-calculator-phone-quick.test.mjs` | 14.4 KB |
 | `test/deal-calculator-rent-link.test.js` | 5.8 KB |
 | `test/deal-calculator-shell.test.mjs` | 13.0 KB |
 | `test/deal-cost-basis.test.js` | 60.5 KB |
 | `test/deal-credit-stack.test.js` | 8.5 KB |
 | `test/deal-deferred-fee-order.test.js` | 6.8 KB |
-| `test/deal-doh-schedules.test.js` | 27.5 KB |
-| `test/deal-engine-golden.test.js` | 10.3 KB |
+| `test/deal-doh-schedules.test.js` | 28.5 KB |
+| `test/deal-engine-golden.test.js` | 10.5 KB |
 | `test/deal-engine-rent-cut-floor.test.js` | 3.2 KB |
 | `test/deal-engine-signed-rent-growth.test.js` | 3.5 KB |
 | `test/deal-engine-surfaces.test.js` | 14.1 KB |
-| `test/deal-engine.test.js` | 8.2 KB |
+| `test/deal-engine.test.js` | 8.4 KB |
 | `test/deal-file-lender-parity.test.js` | 16.5 KB |
 | `test/deal-file.test.mjs` | 16.4 KB |
 | `test/deal-gap-committed.test.js` | 3.9 KB |
@@ -2266,10 +2271,11 @@
 | `test/deal-ha-partner.test.js` | 5.8 KB |
 | `test/deal-lender-schedules.test.js` | 21.9 KB |
 | `test/deal-math-truth.test.js` | 8.8 KB |
+| `test/deal-mihtc.test.js` | 6.9 KB |
 | `test/deal-operating-budget.test.js` | 11.0 KB |
 | `test/deal-perm-tax-exempt.test.js` | 2.5 KB |
 | `test/deal-permanent-financing.test.js` | 14.0 KB |
-| `test/deal-quick-estimate.test.mjs` | 30.9 KB |
+| `test/deal-quick-estimate.test.mjs` | 31.3 KB |
 | `test/deal-recommenders-mix-check.test.mjs` | 14.1 KB |
 | `test/deal-review-checks.test.js` | 7.7 KB |
 | `test/deal-slider-extremes.test.js` | 6.0 KB |
@@ -2371,7 +2377,7 @@
 | `test/guided-path-a11y.test.js` | 3.4 KB |
 | `test/guided-path-enters-the-chapters.test.mjs` | 10.6 KB |
 | `test/guided-path-forward-and-doc.test.mjs` | 5.1 KB |
-| `test/guided-path-product-routes.test.js` | 17.3 KB |
+| `test/guided-path-product-routes.test.js` | 17.7 KB |
 | `test/guides-open-in-hub.test.mjs` | 22.1 KB |
 | `test/hamilton-perry-option.test.js` | 17.7 KB |
 | `test/headship-held-option.test.js` | 13.5 KB |
@@ -2382,6 +2388,7 @@
 | `test/helpers/deal-engine-gc-expected.cjs` | 2.3 KB |
 | `test/helpers/deal-engine-inputs.cjs` | 1.4 KB |
 | `test/helpers/deal-engine-l1-expected.cjs` | 1.2 KB |
+| `test/helpers/deal-engine-mihtc-expected.cjs` | 932 B |
 | `test/helpers/deal-engine-p-expected.cjs` | 2.6 KB |
 | `test/helpers/deal-engine-page.cjs` | 1.9 KB |
 | `test/helpers/jspdf-mock.cjs` | 3.1 KB |
@@ -2534,13 +2541,13 @@
 | `test/lof-lazy-oz.test.js` | 1.4 KB |
 | `test/map-container-resize.test.js` | 3.1 KB |
 | `test/map-pane-order.test.js` | 3.6 KB |
-| `test/market-analysis-hub-page.test.mjs` | 67.7 KB |
+| `test/market-analysis-hub-page.test.mjs` | 70.0 KB |
 | `test/market-construction.test.js` | 6.5 KB |
 | `test/market-direction-tab.test.mjs` | 25.6 KB |
 | `test/market-geography-binding.test.mjs` | 17.9 KB |
 | `test/market-jurisdiction-clears.test.js` | 22.2 KB |
 | `test/market-site-point-persisted.test.js` | 11.7 KB |
-| `test/market-study-page.test.js` | 29.0 KB |
+| `test/market-study-page.test.js` | 28.9 KB |
 | `test/market-study-report.test.js` | 30.6 KB |
 | `test/market-types.test.mjs` | 10.9 KB |
 | `test/mcm-palette.test.js` | 1.2 KB |
@@ -2692,7 +2699,7 @@
 | `test/qct-dda-embedded-agreement.test.js` | 8.3 KB |
 | `test/qct-dda-same-origin.test.js` | 3.1 KB |
 | `test/quality-gate.test.js` | 8.7 KB |
-| `test/quality/baseline.json` | 3.9 KB |
+| `test/quality/baseline.json` | 3.8 KB |
 | `test/quality/words.json` | 2.6 KB |
 | `test/ranking-index-augmentation-present.test.js` | 9.6 KB |
 | `test/ranking-index-county-lihtc.test.js` | 4.7 KB |

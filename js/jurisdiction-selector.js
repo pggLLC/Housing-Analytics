@@ -969,7 +969,7 @@
     var steps = (WP && Object.prototype.toString.call(WP.STEPS) === '[object Array]')
       ? WP.STEPS.slice() : [];
     // A product route sends readers to pages STEPS does not list (the
-    // for-sale route's deal-calculator.html?mode=ownership). Those are the
+    // for-sale route's for-sale-calculator.html). Those are the
     // rail's own hrefs too, so they join the allowlist; nothing else does.
     if (WP && typeof WP.stepsFor === 'function' && WP.PRODUCTS) {
       for (var p = 0; p < WP.PRODUCTS.length; p++) {

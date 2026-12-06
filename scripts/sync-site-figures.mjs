@@ -35,6 +35,7 @@ const dayMonYear = (iso) => {
 const CONTENT = 'data/core/educational-content.json';
 const GUIDE = 'lihtc-guide-for-stakeholders.html';
 const DC = 'deal-calculator.html';
+const FS = 'for-sale-calculator.html'; // the for-sale twin of the calculator page: same markup
 // The reading that sat below the calculator moved to its own page on 25 Nov 2026 (the calculator in the site shell).
 const DREF = 'deal-reference.html';
 const DEEP = 'colorado-deep-dive.html';
@@ -86,8 +87,8 @@ export const RULES = [
   { fig: 'eq9', files: ['data/policy/lihtc-assumptions.json'], pattern: /"default9Pct": (\d\.\d\d)/g },
   { fig: 'eqCo', files: ['data/policy/lihtc-assumptions.json'], pattern: /"default4Pct": (\d\.\d\d)/g },
   // The stress slider starts at today's price, so its first reading is no change.
-  { fig: 'eq9', files: [DC], pattern: /id="dc-stress-equity-price-label"[^>]*>\$(\d\.\d\d)</g },
-  { fig: 'eq9', files: [DC], pattern: /id="dc-stress-equity-price" [^>]*value="(\d\.\d\d)"/g },
+  { fig: 'eq9', files: [DC, FS], pattern: /id="dc-stress-equity-price-label"[^>]*>\$(\d\.\d\d)</g },
+  { fig: 'eq9', files: [DC, FS], pattern: /id="dc-stress-equity-price" [^>]*value="(\d\.\d\d)"/g },
   { fig: 'eq9', files: ['js/deal-engine.js'], pattern: /'dc-stress-equity-price', (\d\.\d\d)\)/g },
   { fig: 'eq9', files: ['js/cra-expansion-forecast.js'], pattern: /currentPricing = (\d\.\d\d)[,)]/g },
 

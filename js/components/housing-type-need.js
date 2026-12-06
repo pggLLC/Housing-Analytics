@@ -543,7 +543,7 @@
         'the whole band.',
       lihtcRelevance: 'Above federal LIHTC income limits. Fits the Colorado Middle Income ' +
         'Housing Tax Credit (MIHTC, HB24-1316: 80–120% AMI, up to 140% in rural resort ' +
-        'counties). The Deal Calculator does not size MIHTC credits.',
+        'counties). The Deal Calculator sizes MIHTC with CHFA\u2019s 2027 plan tests.',
       plainEnglish: function (level) {
         if (level === 'VeryHigh' || level === 'High') {
           return 'A sizeable 80–100% AMI renter cohort that cannot easily buy here — a fit for ' +

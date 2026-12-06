@@ -404,11 +404,10 @@ assert.strictEqual(pkg.scripts['test:market-study-page'], 'node test/market-stud
   assert(s1().includes(money(priced.derived.tdcDependent.projectGap)), 'project gap shown');
   assert(s1().includes(money(priced.derived.tdcDependent.bandGapTotal)), 'band-by-band total shown');
   assert.strictEqual(gapDom.mount.querySelector('#ms-tdc-per-home').value, '400000', 'cost survives the repaint');
-  // The link must open the calculator the way js/deal-calculator.js reads ownership mode.
-  const calcLink = gapDom.mount.querySelector('#ms-s1 a[href^="deal-calculator.html"]');
-  assert(calcLink, 'gap links to the Deal Calculator');
-  assert.strictEqual(new URLSearchParams(calcLink.getAttribute('href').split('?')[1] || '').get('mode'), 'ownership');
-  assert(fs.readFileSync(path.join(__dirname, '..', 'js', 'deal-calculator.js'), 'utf8').includes('?mode=ownership'), 'calculator still reads mode=ownership');
+  // The link must open the calculator's for-sale page, which is locked to ownership mode.
+  const calcLink = gapDom.mount.querySelector('#ms-s1 a[href="for-sale-calculator.html"]');
+  assert(calcLink, 'gap links to the for-sale calculator');
+  assert(/data-dc-lock="ownership"/.test(fs.readFileSync(path.join(__dirname, '..', 'for-sale-calculator.html'), 'utf8')), 'the for-sale page opens in ownership mode');
   assert(!bannedProvenanceTokens.test(text(gapDom.mount)), 'gap uses novice labels');
   field.value = '';
   gapDom.mount.querySelector('#ms-tdc-per-home').value = '';

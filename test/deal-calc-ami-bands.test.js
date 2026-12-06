@@ -33,6 +33,55 @@ function sharedKeysFor(ids) {
   return keys;
 }
 
+// MIHTC income band: every band the calculator states next to the credit must
+// agree with mihtc_income_range in the underwriting rules (CHFA 2027 plan,
+// Section 2), whatever the wording. Ranges are read as "80% to 120%",
+// "80%&ndash;120%", "80–120%" or "80-120%"; "up to N%" beside "rural resort"
+// must be the rural resort ceiling. Middle-income bands named in the
+// disclosure ("110% and 120%") must sit inside the range.
+const rules = JSON.parse(fs.readFileSync(path.join(root, 'data', 'policy', 'lihtc-underwriting-rules.json'), 'utf8'));
+function findRule(node, key) {
+  if (!node || typeof node !== 'object') return null;
+  if (Object.prototype.hasOwnProperty.call(node, key)) return node[key];
+  for (const v of Object.values(node)) { const hit = findRule(v, key); if (hit) return hit; }
+  return null;
+}
+const mihtcRange = findRule(rules, 'mihtc_income_range');
+assert(mihtcRange && Number.isFinite(mihtcRange.min_ami_pct) && Number.isFinite(mihtcRange.max_ami_pct),
+  'mihtc_income_range rule with min_ami_pct and max_ami_pct');
+
+const MIHTC_LINE = /MIHTC|Middle[- ]Income Housing Tax Credit|middle-income credit/i;
+const RANGE = /(\d{2,3})\s*%?\s*(?:&ndash;|\u2013|-|to)\s*(\d{2,3})\s*%/g;
+function checkMihtcDisclosure(src, rule) {
+  let found = 0;
+  src.split('\n').filter((line) => MIHTC_LINE.test(line)).forEach((line) => {
+    const text = line.replace(/<[^>]+>/g, ' ');
+    let m;
+    RANGE.lastIndex = 0;
+    while ((m = RANGE.exec(text))) {
+      const lo = Number(m[1]); const hi = Number(m[2]);
+      if (lo < 50) continue; // e.g. "30% to 40%" credit percentages, not AMI bands
+      found += 1;
+      assert(lo === rule.min_ami_pct && hi === rule.max_ami_pct,
+        'MIHTC disclosure states ' + lo + '-' + hi + '% but mihtc_income_range is ' +
+        rule.min_ami_pct + '-' + rule.max_ami_pct + '%: ' + text.trim().slice(0, 160));
+    }
+    const resort = text.match(/up to (\d{2,3})%[^.]{0,40}rural resort/i);
+    if (resort) {
+      assert.strictEqual(Number(resort[1]), rule.max_ami_pct_rural_resort,
+        'MIHTC rural resort ceiling ' + resort[1] + '% but mihtc_income_range is ' + rule.max_ami_pct_rural_resort + '%');
+    }
+    const named = text.match(/(\d{2,3})% and (\d{2,3})%[^.]{0,40}(?:middle-income|MIHTC)/i);
+    if (named) {
+      [named[1], named[2]].map(Number).forEach((band) => assert(
+        band >= rule.min_ami_pct && band <= rule.max_ami_pct,
+        'middle-income band ' + band + '% is outside mihtc_income_range'));
+    }
+  });
+  assert(found > 0, 'no MIHTC income band stated next to the credit');
+  return found;
+}
+
 function makeDom() {
   const dom = new JSDOM('<!DOCTYPE html><body><div id="dealCalcMount"></div></body>', {
     url: 'http://127.0.0.1/deal-calculator.html'
@@ -88,7 +137,17 @@ async function main() {
   console.log('='.repeat(52));
 
   assertIncludes(dcSrc, 'var DEAL_AMI_BANDS = [20, 30, 40, 50, 60, 70, 80, 100, 110, 120]', 'central AMI band list guard');
-  assertIncludes(dcSrc, '110% and 120% AMI are middle-income planning bands', 'middle-income methodology disclosure');
+  checkMihtcDisclosure(dcSrc, mihtcRange);
+  // The guard must accept a reworded disclosure and refuse one that states a
+  // band the rule does not hold.
+  checkMihtcDisclosure('<p>Middle Income Housing Tax Credit (MIHTC) homes serve 80 to 120% AMI, ' +
+    'up to 140% in rural resort counties.</p>\n<p>110% and 120% homes may carry MIHTC.</p>', mihtcRange);
+  assert.throws(() => checkMihtcDisclosure('<p>Homes with the MIHTC serve 60%&ndash;100% AMI.</p>', mihtcRange),
+    /MIHTC disclosure states 60-100%/, 'a contradictory MIHTC band must fail the guard');
+  assert.throws(() => checkMihtcDisclosure('<p>MIHTC homes serve 80% to 120% AMI, up to 150% in rural resort counties.</p>', mihtcRange),
+    /rural resort ceiling 150%/, 'a contradictory rural resort ceiling must fail the guard');
+  assert.throws(() => checkMihtcDisclosure('<p>Nothing about the credit here.</p>', mihtcRange),
+    /no MIHTC income band/, 'a missing MIHTC band must fail the guard');
   assertIncludes(dcSrc, 'not LIHTC-credit-eligible', 'credit-ineligibility label disclosure');
   const bandKeys = sharedKeysFor(['dc-units-110', 'dc-chk-120', 'dc-br-120']);
   ['dc-units-110', 'dc-chk-120', 'dc-br-120'].forEach((id) =>

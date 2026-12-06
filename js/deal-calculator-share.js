@@ -700,7 +700,8 @@
     if (!snap || typeof snap !== 'object' || !snap.inputs || typeof snap.inputs !== 'object' || typeof snap.url !== 'string') return null;
     var u;
     try { u = new URL(snap.url, window.location.href); } catch (_) { return null; }
-    if (!/(^|\/)deal-calculator(\.html)?$/.test(u.pathname)) return null;
+    // Saved on either calculator page: the rental one or the for-sale one (rent or own, 4 Dec 2026).
+    if (!/(^|\/)(deal|for-sale)-calculator(\.html)?$/.test(u.pathname)) return null;
     var hash = u.hash.replace(/^#/, '');
     var query = hash.indexOf(SHARE_HASH_PREFIX) === 0 ? hash.slice(SHARE_HASH_PREFIX.length) : u.search.replace(/^\?/, '');
     return query ? query : null;
@@ -939,7 +940,7 @@
       // Both the deal link and its ride on the summary page sit in fragments,
       // so neither request carries the deal (see SHARE_HASH_PREFIX).
       var dcUrl = _shareUrl(ser);
-      var icUrl = window.location.origin + window.location.pathname.replace(/deal-calculator\.html$/, 'ic-summary.html') +
+      var icUrl = window.location.origin + window.location.pathname.replace(/(deal|for-sale)-calculator(\.html)?$/, 'ic-summary.html') +
         '?geoid=' + encodeURIComponent(geoid) + '#dc=' + encodeURIComponent(dcUrl);
       // 3. Open in a new tab so the user keeps the Deal Calc state alive.
       window.open(icUrl, '_blank', 'noopener');

@@ -961,6 +961,72 @@
 
   // Credits whose eligibility turns on where the site is or a designation it holds:
   // unknown until the evidence is entered, never shown as eligible by default.
+  /** Colorado's middle-income credit (MIHTC), sized the way CHFA's adopted 2027 MIHTC Allocation Plan does (4.C):
+   * the smaller of Method One (eligible basis x applicable fraction x rate / 5) and Method Two (the gap left
+   * after every source but MIHTC equity / the equity price / 5). Method Three's cost limits are printed only in
+   * CHFA's application, so it is not run, and the result says so. The credit is claimed over five years and its
+   * equity is a source of its own, apart from federal and state housing credit equity.
+   * args: units, mihtcUnits, eligibleBasis, gap (uses minus every source but MIHTC equity), rate (0.3 by default),
+   * price (required: no public Colorado MIHTC price, so no default), fees, newConstruction, rules. */
+  function mihtcCredit(args) {
+    var mu = num(args.mihtcUnits), units = num(args.units), price = num(args.price), fees = num(args.fees);
+    var out = { entered: mu !== null && mu > 0, mihtcUnits: mu, units: units, applicableFraction: null, rate: null, rateRaised: false,
+      years: null, methodOne: null, methodTwo: null, methodThree: { run: false, reason: null }, annual: null, setBy: null,
+      requestedAnnual: null, cappedAnnual: false, belowMinimum: false, minAnnual: null, maxAnnual: null,
+      price: price, grossEquity: null, fees: null, equity: null, citations: {}, notes: [], reason: null };
+    if (!out.entered) { out.reason = 'No MIHTC units entered.'; return out; }
+    var frac = ruleStatus(args.rules, 'mihtc_applicable_fraction'), rate = ruleStatus(args.rules, 'mihtc_credit_rate');
+    var methods = ruleStatus(args.rules, 'mihtc_three_methods'), limits = ruleStatus(args.rules, 'mihtc_request_limits');
+    var missing = [frac, rate, methods, limits].filter(function (r) { return !r.applied; })[0];
+    if (missing) { out.reason = 'MIHTC rule ' + missing.key + ': ' + missing.reason + '.'; return out; }
+    out.citations = { fraction: frac.citation, rate: rate.citation, methods: methods.citation, limits: limits.citation };
+    // Who the units serve, shown with the result: CHFA sets no MIHTC rent cap, only this income range.
+    var range = ruleStatus(args.rules, 'mihtc_income_range');
+    out.incomeRange = range.applied ? { min: range.rule.min_ami_pct, max: range.rule.max_ami_pct, maxRuralResort: range.rule.max_ami_pct_rural_resort, citation: range.citation } : null;
+    out.methodThree.reason = 'Not run: CHFA lists Method Three’s cost limits only in its application (' + methods.citation + ').';
+    if (mu !== Math.round(mu) || mu < 0) { out.reason = 'Enter a whole number of MIHTC units.'; return out; }
+    if (units === null || !Number.isFinite(units) || units <= 0) { out.reason = 'Enter the number of units; the MIHTC share is set from it.'; return out; }
+    var lihtc = num(args.lihtcUnits) || 0;
+    if (mu + lihtc > units) {
+      out.reason = 'MIHTC units (' + mu + ') plus federal housing credit units (' + lihtc + ') are more than the ' + units +
+        ' units in the project. A unit carries one program.'; return out;
+    }
+    out.applicableFraction = mu / units;
+    out.years = rate.rule.years;
+    var r = num(args.rate);
+    if (r === null) r = rate.rule.rate;
+    if (!Number.isFinite(r) || r <= 0 || r > rate.rule.max_rate + 1e-9) {
+      out.reason = 'Enter an MIHTC rate from 1% to ' + Math.round(rate.rule.max_rate * 100) + '% of qualified basis (' + rate.citation + ').'; return out;
+    }
+    out.rate = r; out.rateRaised = r > rate.rule.rate + 1e-9;
+    if (out.rateRaised) out.notes.push('A rate above ' + Math.round(rate.rule.rate * 100) + '% needs CHFA’s agreement, and only to reach the $1,000,000 minimum request (' + rate.citation + ').');
+    if (args.newConstruction === false) out.notes.push('The plan gives the rate for new construction only (' + rate.citation + '); confirm the rate for this project with CHFA.');
+    var eb = num(args.eligibleBasis);
+    if (eb === null || !Number.isFinite(eb) || eb < 0) { out.reason = args.basisReason || 'MIHTC Method One needs the eligible basis: itemize development costs.'; return out; }
+    out.methodOne = eb * out.applicableFraction * r / out.years;
+    if (price === null || !Number.isFinite(price) || price <= 0 || price > 1.5) {
+      out.reason = 'Enter the price an investor pays per $1 of MIHTC. No public, dated Colorado price exists, so there is no starting value.'; return out;
+    }
+    var gap = num(args.gap);
+    if (gap === null || !Number.isFinite(gap)) { out.reason = args.gapReason || 'MIHTC Method Two needs every other source: the gap is not known.'; return out; }
+    out.methodTwo = Math.max(0, gap) / price / out.years;
+    var annual = Math.min(out.methodOne, out.methodTwo);
+    out.setBy = out.methodOne <= out.methodTwo ? 'basis' : 'gap';
+    out.minAnnual = limits.rule.min_annual; out.maxAnnual = limits.rule.max_annual;
+    out.requestedAnnual = annual;
+    if (annual > out.maxAnnual) { annual = out.maxAnnual; out.cappedAnnual = true; out.setBy = 'cap';
+      out.notes.push('Held to $' + out.maxAnnual.toLocaleString('en-US') + ' a year, CHFA’s maximum per project or applicant (' + limits.citation + ').'); }
+    if (annual > 0 && annual < out.minAnnual) { out.belowMinimum = true;
+      out.notes.push('Under CHFA’s $' + out.minAnnual.toLocaleString('en-US') + ' minimum annual request (' + limits.citation + '): this deal could not apply for this amount.'); }
+    out.annual = annual;
+    if (fees !== null && (!Number.isFinite(fees) || fees < 0)) { out.reason = 'Enter MIHTC investor fees of $0 or more.'; return out; }
+    out.grossEquity = annual * out.years * price;
+    if (fees !== null && fees > out.grossEquity) { out.reason = 'MIHTC investor fees are more than its equity.'; return out; }
+    out.fees = fees === null ? 0 : fees;
+    out.equity = out.grossEquity - out.fees;
+    return out;
+  }
+
   var ADDED_CREDIT_KINDS = Object.freeze({
     tz: { label: 'Transit Zone credit', needsEvidence: true },
     designation: { label: 'Location- or designation-based credit', needsEvidence: true },
@@ -1276,7 +1342,7 @@
     summarizeCosts: summarizeCosts, grantBasisReduction: grantBasisReduction,
     contractorFeeTest: contractorFeeTest, developerFeeBase: developerFeeBase, developerFeeTest: developerFeeTest,
     feeExcessInBasis: feeExcessInBasis, gapCredit: gapCredit, STATE_CREDIT_PATHS: STATE_CREDIT_PATHS,
-    basisAndCredit: basisAndCredit, costBasisLimitCheck: costBasisLimitCheck, underwritingCheck: underwritingCheck, chfaMinimumsCheck: chfaMinimumsCheck, stateCredit: stateCredit, addedCredit: addedCredit, ADDED_CREDIT_KINDS: ADDED_CREDIT_KINDS,
+    basisAndCredit: basisAndCredit, costBasisLimitCheck: costBasisLimitCheck, underwritingCheck: underwritingCheck, chfaMinimumsCheck: chfaMinimumsCheck, stateCredit: stateCredit, mihtcCredit: mihtcCredit, addedCredit: addedCredit, ADDED_CREDIT_KINDS: ADDED_CREDIT_KINDS,
     payIn: payIn, costPerSf: costPerSf, bondTest: bondTest, constructionInterestCheck: constructionInterestCheck,
     operatingReserveCheck: operatingReserveCheck, deferredFeeRepayment: deferredFeeRepayment, AGGREGATE_BASIS_NOTE: AGGREGATE_BASIS_NOTE, dohDeveloperFeeShare: dohDeveloperFeeShare, legacyCostFields: legacyCostFields,
     LEGACY_LINES: LEGACY_LINES, CONTRACTOR_FEE_IDS: CONTRACTOR_FEE_IDS, CONTRACTOR_BASE_IDS: CONTRACTOR_BASE_IDS,

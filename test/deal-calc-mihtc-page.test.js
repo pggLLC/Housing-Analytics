@@ -1,0 +1,72 @@
+#!/usr/bin/env node
+'use strict';
+// The middle-income credit (MIHTC) on the real Deal Calculator page (jsdom, page scripts in order; rent or own, paul
+// 4-6 Dec 2026): entering MIHTC homes sizes it with CHFA's 2027 plan tests, its equity is its own source line, the gap
+// falls by exactly that equity, the export carries it, and a deal with no MIHTC homes is unchanged.
+const assert = require('node:assert/strict');
+const { openPage, setField, close } = require('./helpers/deal-calculator-page.cjs');
+let passed = 0, failed = 0;
+async function test(name, fn) {
+  try { await fn(); passed++; console.log('  PASS ' + name); }
+  catch (err) { failed++; console.error('  FAIL ' + name + '\n' + (err && err.stack || err)); }
+}
+async function deal() {
+  const p = await openPage('');
+  setField(p, 'dc-county-select', '08001');
+  await new Promise((r) => setTimeout(r, 600));
+  // 100 homes, 60 federal tax credit homes, floor space at the same share; a federal request under capacity leaves a gap.
+  setField(p, 'dc-units', 100); setField(p, 'dc-res-sf', 90000); setField(p, 'dc-restricted-sf', 54000);
+  setField(p, 'dc-credit-requested', 300000);
+  p.w.__DealCalc.recalculate();
+  return p;
+}
+const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
+
+(async () => {
+  console.log('Deal Calculator middle-income credit (MIHTC)');
+  await test('no MIHTC homes: no MIHTC line and no MIHTC equity', async () => {
+    const p = await deal();
+    const r = p.w.__DealCalc.getResult();
+    assert.equal(r.costBasis.mihtc.entered, false);
+    assert.equal(r.creditStack.mihtc, 0);
+    assert.equal(p.d.getElementById('dc-su-mihtc-row').hidden, true);
+    assert.deepEqual(p.errors, []);
+    close(p);
+  });
+
+  await test('20 MIHTC homes: sized by the smaller test, its own source, the gap falls by its equity', async () => {
+    const p = await deal();
+    const before = p.w.__DealCalc.getResult();
+    assert(Number.isFinite(before.gap) && before.gap > 1e6, 'non-vacuous: a gap is left for MIHTC');
+    setField(p, 'dc-mihtc-units', 20); setField(p, 'dc-mihtc-price', 0.8);
+    const r = p.w.__DealCalc.getResult(), m = r.costBasis.mihtc;
+    assert.equal(m.applicableFraction, 0.2, '20 of 100 homes');
+    assert.equal(m.methodOne, r.costBasis.basis.afterGrant * 0.2 * 0.3 / 5, 'Method One from the eligible basis');
+    assert(Math.abs(m.methodTwo - before.gap / 0.8 / 5) < 1, 'Method Two from the gap the other sources leave: ' + m.methodTwo + ' vs ' + before.gap / 0.8 / 5);
+    assert.equal(m.annual, Math.min(m.methodOne, m.methodTwo));
+    assert.equal(m.equity, m.annual * 5 * 0.8);
+    assert.equal(r.creditStack.mihtc, m.equity);
+    assert(Math.abs(r.gap - (before.gap - m.equity)) < 1, 'the gap falls by MIHTC equity');
+    assert.equal(p.d.getElementById('dc-su-mihtc-row').hidden, false);
+    assert.equal(p.d.getElementById('dc-su-mihtc').textContent.trim(), money(m.equity));
+    const detail = p.d.getElementById('dc-cb-detail').textContent;
+    ['Test 1, basis', 'Test 2, gap', 'Test 3, CHFA cost limits', 'Annual MIHTC'].forEach((t) => assert(detail.includes(t), 'shows ' + t));
+    const snap = p.w.__DealCalcShare.buildSnapshot();
+    assert.equal(snap.outputs.mihtcEquity.value, m.equity, 'the export carries MIHTC equity');
+    assert.deepEqual(p.errors, []);
+    close(p);
+  });
+
+  await test('no price: the tests show, no equity, and the gap is unknown with the reason', async () => {
+    const p = await deal();
+    setField(p, 'dc-mihtc-units', 20);
+    const r = p.w.__DealCalc.getResult(), m = r.costBasis.mihtc;
+    assert(m.methodOne > 0); assert.equal(m.equity, null);
+    assert.match(m.reason, /No public, dated Colorado price/);
+    assert.equal(r.gap, null);
+    close(p);
+  });
+
+  console.log(passed + ' passed, ' + failed + ' failed');
+  process.exitCode = failed ? 1 : 0;
+})();

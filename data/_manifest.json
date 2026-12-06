@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-06T03:47:23.610Z",
+    "generated_at": "2026-12-06T06:15:24.641Z",
     "root": "data/",
-    "file_count": 2024,
-    "total_size_bytes": 250523159,
+    "file_count": 2025,
+    "total_size_bytes": 250689032,
     "kinds": {
-      "json": 1975,
+      "json": 1976,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-06T03:47:19.721Z",
+      "mtime": "2026-12-06T06:15:19.269Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6914,8 +6914,8 @@
     {
       "path": "history/colorado-decades.json",
       "kind": "json",
-      "size_bytes": 86264,
-      "mtime": "2026-12-05T06:57:02.121Z",
+      "size_bytes": 91308,
+      "mtime": "2026-12-06T06:02:41.317Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -7018,6 +7018,21 @@
       "keys": [
         "geos",
         "meta"
+      ],
+      "key_count": 2,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
+    },
+    {
+      "path": "hna/assessor-sales-tracts.json",
+      "kind": "json",
+      "size_bytes": 157040,
+      "mtime": "2026-12-06T05:32:55.920Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "tracts"
       ],
       "key_count": 2,
       "primary_array_key": null,
@@ -37373,8 +37388,8 @@
     {
       "path": "manifest.json",
       "kind": "json",
-      "size_bytes": 257172,
-      "mtime": "2026-12-05T17:06:44.511Z",
+      "size_bytes": 257299,
+      "mtime": "2026-12-06T05:36:27.064Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39606,8 +39621,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16274,
-      "mtime": "2026-12-06T03:47:21.396Z",
+      "size_bytes": 16273,
+      "mtime": "2026-12-06T06:15:21.698Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39631,7 +39646,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-06T03:47:21.013Z",
+      "mtime": "2026-12-06T06:15:21.160Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -42383,8 +42398,8 @@
     {
       "path": "policy/lihtc-underwriting-rules.json",
       "kind": "json",
-      "size_bytes": 29461,
-      "mtime": "2026-12-01T06:17:02.445Z",
+      "size_bytes": 33124,
+      "mtime": "2026-12-06T05:32:56.543Z",
       "shape": "object",
       "keys": [
         "schema",
