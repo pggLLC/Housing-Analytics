@@ -86,7 +86,6 @@
   <script defer src="js/market-data-quality.js"></script>
   <script defer src="js/market-analysis-enhancements.js"></script>
   <script defer src="js/vendor/html2canvas-pro.min.js"></script>
-  <script defer src="js/components/workflow-next-action.js"></script>
   <script defer src="js/components/development-realism.js"></script>
   <!-- F162 — gated CRM CRUD. Only hydrated for visitors with a live
        developer session; mount stays empty for the public visitor. -->
@@ -105,8 +104,7 @@
   <div id="maStepBar" class="ma-step-bar"></div>
 
   <div id="maPlaceRow" class="ma-place-row" role="region" aria-label="Place and saved projects" hidden></div>
-  <header class="page-head page-tool ma-page-head" data-template="tool">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="deal-hub.html#/projects">Build a deal</a></li><li><a href="deal-hub.html#/market">Market check</a></li><li><span aria-current="page">Full market study</span></li></ol></nav>
+  <header class="page-head page-tool page-step ma-page-head" data-template="tool">
     <p class="page-kind">Tool</p>
     <h1>Full market study <span class="ma-members-tag">Members</span></h1>
     <p class="page-answer"><a href="#maPmaTool">Place your site on the map.</a> The score, market area and report fill in from it. <button type="button" class="ma-help-link" data-ma-help>How to use this page</button></p>

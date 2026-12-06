@@ -34,7 +34,8 @@ const PAGES = ['places-hub.html#/places', 'opportunities-hub.html#/finder', 'pla
   // The Full market study's short public page, a step 3 page like the Rental market check.
   'short-deal-market-analysis.html?geoid=' + G,
   // The two calculator pages (step 4), on the shared top since this PR: the page head sits between the bar and <main>.
-  'deal-calculator.html?geoid=' + G, 'for-sale-calculator.html?geoid=' + G];
+  'deal-calculator.html?geoid=' + G, 'for-sale-calculator.html?geoid=' + G,
+];
 // The other short member pages are not steps: a breadcrumb instead of the step bar, the same top and parts otherwise.
 const SHORT_PAGES = ['for-sale-market-study.html', 'lihtc-opportunity-finder.html', 'hna-who-lives-here.html', 'hna-comparative-analysis.html'];
 // They are measured against a hub page that is not a step either: the research library, under Learn.
@@ -42,7 +43,7 @@ const NONSTEP_REF = 'policy-hub.html#/research';
 // Classic step and tool pages that still draw their own top. Each comes off in the PR that moves it onto the shared
 // top: the calculator pages in their own PR (Codex and paul), the Full market study after HA #3253 (merged).
 const ALLOWED = ['deal-market-analysis.html', 'for-sale-market-study.html', 'lihtc-opportunity-finder.html'];
-const fails = []; let n = 0;
+const fails = []; let n = 0; const allowedSame = {};
 const check = (ok, msg) => { n++; if (!ok) fails.push(msg); };
 
 // Every step indicator on the page: the step bar, and any other visible "Step N of M" line outside it.
@@ -186,10 +187,13 @@ async function openMenu() {
       await page.goto(base + f + '?geoid=' + G); await page.waitForTimeout(2500);
       const m = await page.evaluate(measure);
       const same = m.bar && m.crumbs === 0 && m.header === ref.header && m.h1Style === ref.h1Style && m.h1Top === ref.h1Top && m.barH === ref.barH;
-      check(!same, width + 'px ' + f + ' now matches the shared top: take it off the allow list in test/shared-parts.test.js');
+      // A page matches when it matches at every width (the Full market study matches at 1280; on a phone its saved-projects
+      // row still sits between the bar and the title).
+      allowedSame[f] = (allowedSame[f] === undefined ? true : allowedSame[f]) && !!same;
     }
     await ctx.close();
   }
+  for (const f of ALLOWED) check(!allowedSame[f], f + ' now matches the shared top at both widths: take it off the allow list in test/shared-parts.test.js');
   await browser.close(); server.close();
   console.log('shared parts: ' + (fails.length ? 'FAIL (' + fails.length + ' of ' + n + ')' : 'PASS (' + n + ' checks)'));
   fails.forEach(f => console.log('  ' + f));

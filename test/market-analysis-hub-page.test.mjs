@@ -58,9 +58,10 @@ let newMain = mainOf(newPage);
 ok(!/<h1\b/.test(newMain) && !/class="crumbs"/.test(newMain), 'the title and the trail must sit in the page head, not in <main>');
 ok(newMain === mainOf(oldPage).replace(heroLines, ''), 'between <main> and </main> the new page differs from market-analysis.html by more than the heading block that moved to the page head');
 {
-  const head = /\n {2}<header class="page-head page-tool ma-page-head" data-template="tool">\n([\s\S]*?)\n {2}<\/header>\n {2}<main id="main-content">\n/.exec(newPage);
+  const head = /\n {2}<header class="page-head page-tool page-step ma-page-head" data-template="tool">\n([\s\S]*?)\n {2}<\/header>\n {2}<main id="main-content">\n/.exec(newPage);
   ok(head, 'the page head is not just above <main>, with the new pages\' tool-page classes');
-  ok(head && /^ {4}<nav class="crumbs" aria-label="Breadcrumb">.*<\/nav>\n {4}<p class="page-kind">Tool<\/p>\n {4}<h1>/.test(head[1]), 'the page head must open with the trail, then "Tool", then the title, as on the Rental market check');
+  ok(head && /^ {4}<p class="page-kind">Tool<\/p>\n {4}<h1>/.test(head[1]) && !/class="crumbs"/.test(newPage), 'the page head must open with "Tool", then the title, as on the Rental market check, with no breadcrumb under the step bar');
+  ok(!newPage.includes('js/components/workflow-next-action.js'), 'the second step box is back: the step bar is the one step indicator');
   ok(head && head[1].includes('<h1>' + oldHero[1] + '</h1>') && head[1].includes('<p class="page-answer">' + oldHero[2] + ' <button type="button" class="ma-help-link" data-ma-help>How to use this page</button></p>'), 'the page head must carry the old page\'s title and start line word for word, and the help as a text button');
 }
 
@@ -75,7 +76,8 @@ ok(oldIds.size > 200, 'market-analysis.html has far fewer ids than expected (' +
 
 // 4. The same scripts, in order.
 const scripts = html => [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map(m => m[1]);
-const DROPPED = ['js/navigation.js', 'js/dark-mode-toggle.js', 'js/mobile-menu.js'];
+// The step box (workflow-next-action.js) is dropped too: the step bar is the page's one step indicator (6 Dec 2026).
+const DROPPED = ['js/navigation.js', 'js/dark-mode-toggle.js', 'js/mobile-menu.js', 'js/components/workflow-next-action.js'];
 const ADDED = ['js/components/ma-site-link.js', 'js/components/ma-place-row.js', 'hub/lab-config.js', 'hub/page-chrome.js', 'hub/nav.js', 'hub/step-bar.js', 'js/components/ma-step-bar.js', 'js/components/ma-section-nav.js'];
 const oldScripts = scripts(oldPage), newScripts = scripts(newPage);
 DROPPED.forEach(f => { ok(oldScripts.includes(f), 'market-analysis.html no longer loads ' + f + '; update the build script'); ok(!newScripts.includes(f), 'the new page still loads ' + f); });
@@ -342,7 +344,7 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
   const navName = (/\{ label: "([^"]+)",\s*href: "deal-market-analysis\.html"/.exec(read('js/navigation.js')) || [])[1];
   const h1 = (/<h1>([^<]+)/.exec(newPage) || [])[1];
   ok(navName && h1 && h1.trim() === navName, 'the title (' + h1 + ') does not use the menu\'s name for this page (' + navName + ')');
-  ok(navName && (/<title>([^<]+)<\/title>/.exec(newPage) || [])[1].startsWith(navName) && newPage.includes('<span aria-current="page">' + navName + '</span>'), 'the tab title or the trail does not use the menu\'s name for this page');
+  ok(navName && (/<title>([^<]+)<\/title>/.exec(newPage) || [])[1].startsWith(navName) && (/<h1>([^<]+)/.exec(newPage) || [])[1].trim() === navName, 'the tab title or the title does not use the menu\'s name for this page');
   ok(newPage.indexOf('<h1>') < newPage.indexOf('id="maJurisdictionBanner"'), 'the title should sit above the banner, as the calculator\'s title sits above its tool');
 }
 
