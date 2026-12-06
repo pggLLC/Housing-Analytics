@@ -3,7 +3,8 @@
    loaded last in the head, decides how the two sets of sheets meet. It follows css/pages/market-analysis-hub.css,
    which does the same for the full Market Analysis (see that file for the reasoning behind each section):
      1. the new pages' sheets (loaded in the cascade layer "hub") decide nothing inside the page's own content, apart
-        from a short page's shared page top and buttons (main.member-short, scripts/lib/member-short-pages.mjs);
+        from the shared page top (main .page-head) and switch (main .seg-switch) on every member and short page, and a
+        short page's buttons (main.member-short, scripts/lib/member-short-pages.mjs);
      2. the old theme decides nothing in the header, menu, footer and skip link;
      3. the old theme's colour names answer from the new palette (hub/palette.css), so every card, table and control
         a member page draws takes the new colours, light and dark, with no change to the page;
@@ -16,10 +17,10 @@
   body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar),
   body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar)::before,
   body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar)::after,
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(.member-short .page-head, .member-short .page-head *, .member-short .button-link),
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(.member-short .page-head, .member-short .page-head *, .member-short .button-link)::before,
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(.member-short .page-head, .member-short .page-head *, .member-short .button-link)::after,
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(.member-short .page-head, .member-short .page-head *, .member-short .button-link)::marker { all: revert-layer; }
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head *, main .seg-switch, main .seg-switch *, .member-short .button-link),
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head *, main .seg-switch, main .seg-switch *, .member-short .button-link)::before,
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head *, main .seg-switch, main .seg-switch *, .member-short .button-link)::after,
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head *, main .seg-switch, main .seg-switch *, .member-short .button-link)::marker { all: revert-layer; }
 }
 
 /* 2. */
@@ -35,12 +36,15 @@ body.chrome-page .ma-step-bar:not(#_) { display: block !important; max-width: 10
 @media (min-width: 1100px) { body.chrome-page .ma-step-bar:not(#_) { max-width: 1200px !important; } }
 @media (max-width: 767px) { body.chrome-page .ma-step-bar:not(#_) { padding-top: 1rem !important; } }
 body.chrome-page .ma-step-bar .sp-sticky:not(#_) { z-index: 8500 !important; }
-/* A short page's top (kicker, title, first line, breadcrumb) is the hub pages' shared page top (hub/templates.css
-   .page-head), kept out of the old theme like the bar, so it matches every other step and tool page (paul's project
-   rules, 6 Dec 2026: shared parts only). */
-body.chrome-page main.member-short .page-head:not(#_),
-body.chrome-page main.member-short .page-head *:not(#_),
+/* The page top (kicker, title, first line, breadcrumb) on a short page and on every member page is the hub pages'
+   shared page top (hub/templates.css .page-head), and the one segmented switch is theirs too (.seg-switch, quiet: a
+   light tint and an underline, never solid), kept out of the old theme like the bar, so they match every other step and
+   tool page (paul's project rules, 6 Dec 2026: shared parts only). */
+body:is(.member-page, .chrome-page) main :is(.page-head, .page-head *, .seg-switch, .seg-switch *):not(#_),
 body.chrome-page main.member-short .button-link:not(#_) { all: revert-layer !important; }
+/* A member page's column is boxed, so its page top keeps the hub's spacing and bottom rule inside the column; the
+   public tint that runs edge to edge stops at the column's edge. */
+body.member-page main .page-head:not(#_) { margin-top: 0 !important; margin-inline: 0 !important; padding-inline: 0 !important; background: none !important; }
 /* The Members tag beside the title is in the body type, as everywhere else it appears (hub/templates.css .access-tag). */
 body.chrome-page main.member-short .page-head h1 .access-tag:not(#_) { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important; vertical-align: middle !important; }
 
@@ -73,6 +77,8 @@ body:is(.member-page, .chrome-page) main h1 { font-family: var(--font-display); 
 body:is(.member-page, .chrome-page) main h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
 body:is(.member-page, .chrome-page) main :is(button, a, input, select, textarea, summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 body:is(.member-page, .chrome-page) main a:not([class]) { color: var(--pine); }
+/* Running text in the ink, as on the hub pages; a page's own quieter note (a class with !important) still wins. */
+:where(body.member-page main) :is(p, li) { color: var(--ink) !important; }
 
 /* The member menu (js/whitepaper/developer-nav.js draws it) as the new pages' row of tabs: the groups, then the pages
    of the group you are in. */
