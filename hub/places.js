@@ -675,7 +675,8 @@
     var buyShort = coBuy && coTen ? T.short(coBuy, coTen.renter) || null : null;
     var head = T.head({
       kind: 'hub', crumbs: [{ label: 'Home', href: '#/' }, { label: 'Town or county' }], title: 'Town or county',
-      answer: 'Find your town or county for its renters, homes and housing need: ' + num(profiles.length) + ' Colorado places, or pick a county on the map.',
+      // Step 1's picker (UX re-test, 6 Dec 2026): the first line says what to do here.
+      answer: 'Pick your town or county to start: type its name below, or pick a county on the map. Each of the ' + num(profiles.length) + ' Colorado places shows its renters, homes and housing need.',
       meta: '<span class="scope-tag">Scope: Colorado, by county and place</span> Census ACS 2020\u20132024 with HUD FY2026 income limits.',
       aside: T.terms(TERMS), step: { at: '#/places' }
     });

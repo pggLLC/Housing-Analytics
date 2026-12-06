@@ -966,8 +966,21 @@ th[aria-sort="descending"] > button.th-sort::after { content: "\2193"; color: va
 .region-nav a[aria-current="true"] { background: var(--green); border-color: var(--green); color: var(--on-fill); }
 
 /* ---------- Opportunity Finder lite and Recommendation ---------- */
-.finder-controls { display: grid; gap: .25rem; margin: 1rem 0 .5rem; }
-.finder-controls .search { max-width: 28rem; }
+/* One controls row (UX re-test, 6 Dec 2026): deal type, a Filters fold, the place filter. */
+.finder-controls { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem 1rem; margin: .5rem 0 .75rem; }
+.finder-controls .seg-switch { margin: 0 1px; }
+.finder-controls .search { flex: 1 1 14rem; max-width: 22rem; margin: 0; padding: 0; border: 0; background: none; }
+.finder-filters > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 2.2rem 0 .9rem;
+  position: relative; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card); color: var(--ink); font-weight: 600; }
+.finder-filters > summary::-webkit-details-marker { display: none; }
+.finder-filters > summary::after { content: ""; position: absolute; right: .9rem; top: 50%; width: .45rem; height: .45rem; border-right: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: translateY(-70%) rotate(45deg); }
+.finder-filters[open] > summary::after { transform: translateY(-30%) rotate(-135deg); }
+.finder-filters > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.finder-filters .finder-on { font-size: 14px; font-weight: 600; color: var(--green); }
+.finder-filters .region-nav { margin: .5rem 0 0; }
+.finder-filters[open] { flex-basis: 100%; order: 3; }
+.finder-controls .search label.sr-only:not(#_) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.finder-controls + .count { margin-top: 0; margin-bottom: .75rem; }
 .finder-table th a { color: inherit; text-decoration: none; }
 .finder-table thead th a:hover { text-decoration: underline; }
 .finder-sub { display: block; font-size: 13px; font-weight: 400; color: var(--ink-soft); }
@@ -1411,12 +1424,11 @@ main details > summary { min-height: 44px; box-sizing: border-box; padding-top: 
 .sp-where a { color: var(--pine); display: inline-flex; align-items: center; min-height: 44px; }
 .sp-where .sp-place a, .sp-where .sp-clear { margin-left: .4rem; }
 .step-path .sp-all { display: none; }
-/* No place picked yet (paul, 26 Nov 2026): the line is an amber button that goes to the page's own picker, so it is
-   plain from anywhere on the page that a place is still needed. The words "No place picked yet" stay for screen readers. */
+/* No place picked yet (paul, 26 Nov 2026): the line links to the page's own picker. It is the bar's own link style,
+   bolder, not a rust pill (UX re-test, 6 Dec 2026: the bar keeps its own states only). The words "No place picked yet"
+   stay for screen readers. */
 .sp-where .sp-none { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.sp-where .sp-place a.sp-need { margin-left: 0; min-height: 40px; padding: .3rem .9rem; border: 2px solid var(--sp-need-line); border-radius: 999px;
-  background: var(--sp-need-bg); color: var(--sp-need-ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
-.sp-where .sp-place a.sp-need:hover { text-decoration: underline; }
+.sp-where .sp-place a.sp-need { margin-left: 0; font-weight: 600; white-space: nowrap; }
 .sp-where .sp-place a.sp-need:focus-visible { outline: 3px solid var(--pine); outline-offset: 2px; }
 :root { --sp-need-bg: var(--tint-amber); --sp-need-ink: var(--text-amber); --sp-need-line: var(--rust); }
 .sp-mine { margin: 1rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--tint-green, var(--card)); }
@@ -2443,3 +2455,6 @@ nav.step-path ol > li.sp-done > .sp-box::before { background: var(--good); }
 .seg-switch .access-tag { margin: 0; }
 .seg-switch + .seg-note { margin: -.5rem 0 .75rem; max-width: 68ch; }
 @media (max-width: 420px) { .seg-switch > a, .seg-switch > button { padding: .4rem .6rem; font-size: 14px; } }
+/* Headroom (6 Dec 2026): with a wider font a phone switch wrapped onto two rows. It stays one row; a long label wraps
+   inside its own segment instead. */
+@media (max-width: 480px) { .seg-switch { flex-wrap: nowrap; } .seg-switch > a, .seg-switch > button { white-space: normal; flex: 0 1 auto; } .seg-switch .access-tag { white-space: nowrap; } }

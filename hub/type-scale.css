@@ -91,7 +91,9 @@ main .home-hero h1 { font-size: clamp(28px, 1.6vw + 16px, 34px); line-height: 1.
 :root:not(#_) main .kit-fold > summary, :root:not(#_) main .viz-data > summary, :root:not(#_) main .role-card p,
 :root:not(#_) main .hs-go, :root:not(#_) main .hs-go a, :root:not(#_) main .home-hero .hh-steps li, :root:not(#_) main .hh-try,
 :root:not(#_) main .hw-go, :root:not(#_) main .hh-path-go, :root:not(#_) main .kit-flow-b > b, :root:not(#_) main figcaption > strong,
-:root:not(#_) main .dq-what, :root:not(#_) main form.search > label, :root:not(#_) main .hw-list strong, :root:not(#_) main .rl-toggle, :root:not(#_) main > p > a { font-size: var(--fs-body); }
+:root:not(#_) main .dq-what, :root:not(#_) main form.search > label, :root:not(#_) main .hw-list strong, :root:not(#_) main .rl-toggle { font-size: var(--fs-body); }
+/* A link in a plain paragraph takes its paragraph's size (6 Dec 2026): a 14px source or note line kept 16px links. */
+:root:not(#_) main > p > a { font-size: inherit; }
 /* Small: card descriptions, legends, keys, captions, station text, the one-line take under a fold title. */
 :root:not(#_) main .fold-take, :root:not(#_) main .rl-desc, :root:not(#_) main .hall-what, :root:not(#_) main .hg-plain,
 :root:not(#_) main .hp-card p, :root:not(#_) main .hp-know, :root:not(#_) main .kit-choice-d, :root:not(#_) main .kit-flow-b > span,

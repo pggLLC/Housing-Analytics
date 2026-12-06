@@ -3254,7 +3254,7 @@
     return global.LabTpl.head({
       kind: 'place', crumbs: global.LabTpl.trail('places', entry.label, [{ label: 'Find a place', href: '#/places' }]), title: entry.label,
       visual: locator(geoid, entry.label, fips, county, shared.data.counties),
-      answer: 'Housing Needs Assessment' + (county && county !== entry.label ? ' \u00b7 ' + esc(county) : ''),
+      answer: 'Housing needs assessment' + (county && county !== entry.label ? ' \u00b7 ' + esc(county) : ''),
       // The Summary answers first (fresh-eyes review, 23 Nov 2026: five controls sat above the first fact on a phone);
       // its data strength, ranges and labels fold together under the facts. The chapters keep them up top.
       aside: tab === 'summary' ? '' : tools,
@@ -3419,7 +3419,7 @@
     f.setAttribute('data-src', src);
     f.setAttribute('aria-hidden', 'true');
     f.setAttribute('tabindex', '-1');
-    f.title = 'Housing Needs Assessment report builder';
+    f.title = 'Housing needs assessment report builder';
     // Laid out at a desktop width so the charts draw at the size the report expects, but out of sight.
     f.style.cssText = 'position:fixed;left:-20000px;top:0;width:1280px;height:900px;border:0;visibility:hidden';
     f.src = src;
