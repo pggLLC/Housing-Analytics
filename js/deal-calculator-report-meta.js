@@ -16,10 +16,22 @@
     // Retain that record instead of scraping their formatted markup.
     return present(record.origin.value) ? record.origin.value : null;
   }
+  function mihtcLine(m) {
+    if (!m || !m.limits || !m.limits.length) return '';
+    return 'Middle-income credit (MIHTC): ' + (m.conditional ? 'a conditional estimate that could not be requested as it stands. ' : '') + m.limits.join(' ');
+  }
   function buildReportMeta(result) {
     result = result || (root.__DealCalc && root.__DealCalc.getResult ? root.__DealCalc.getResult() : null);
     var doc = root.document, scope = doc.getElementById('dealCalcMount') || doc;
     var report = { sources: [], assumptions: [], needsSource: [], methodology: [], limitations: LIMITATIONS, sharedUnverified: [] };
+    // The middle-income credit's limits travel with its equity in every export (Codex audit #3273).
+    var mi = result && result.costBasis && result.costBasis.mihtc;
+    if (mi && mi.entered) {
+      report.mihtc = { annual: mi.annual, equity: mi.equity, conditional: !!mi.conditional, belowMinimum: !!mi.belowMinimum,
+        cappedAnnual: !!mi.cappedAnnual, rateRaised: !!mi.rateRaised, methodThreeRun: false, payInTimingModeled: false,
+        reason: mi.reason || null, limits: (mi.limits || []).slice() };
+      report.limitations = LIMITATIONS + ' ' + mihtcLine(report.mihtc);
+    }
     report.outputs = root.__DealCalc && root.__DealCalc.getOutputRecords
       ? root.__DealCalc.getOutputRecords(result) : {};
     var sourceIndex = new Map();
@@ -96,5 +108,5 @@
       { key: 'limitations', heading: 'Limitations', entries: [item(report.limitations)] }
     ];
   }
-  root.DealCalculatorReportMeta = { buildReportMeta: buildReportMeta, sections: sections };
+  root.DealCalculatorReportMeta = { buildReportMeta: buildReportMeta, sections: sections, mihtcLine: mihtcLine };
 }(window));
