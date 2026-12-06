@@ -9,6 +9,7 @@
  * same digits. Text that is not a number reads as "", as a number box does. Writing .value shows the
  * commas, except while the person is typing in the box; commas come back when they leave it.
  * Arrow keys still step the number by the box's step, within its min and max, as a number box does.
+ * A form read with new FormData(form) gets the plain number as well (see the 'formdata' listener).
  */
 (function (root) {
   'use strict';
@@ -73,6 +74,21 @@
       fire(el, 'input'); fire(el, 'change');
     });
   }
+
+  // A form read with new FormData(form) (the deal hub reads its forms that way) gets the plain number too:
+  // building the entry list fires 'formdata', and each name whose controls are all dollar boxes is rewritten.
+  doc.addEventListener('formdata', function (e) {
+    var form = e.target, fd = e.formData;
+    if (!form || !fd || !form.elements) return;
+    var names = {};
+    Array.prototype.forEach.call(form.elements, function (el) { if (el.__cohoMoney && el.name) names[el.name] = true; });
+    Object.keys(names).forEach(function (name) {
+      var all = Array.prototype.filter.call(form.elements, function (el) { return el.name === name && !el.disabled; });
+      if (!all.length || !all.every(function (el) { return el.__cohoMoney; })) return;
+      fd.delete(name);
+      all.forEach(function (el) { fd.append(name, el.value); });
+    });
+  }, true);
 
   function sweep(node) {
     if (!node || node.nodeType !== 1) return;

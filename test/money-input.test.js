@@ -121,5 +121,29 @@ check('a read-only box shows commas and arrow keys leave it alone', () => {
   assert.ok(/<script defer src="js\/money-input\.js"><\/script>\s*<script defer src="js\/deal-calculator\.js">/.test(page),
     'money-input.js loads before the calculator');
   passed++; console.log('  ok the calculator\'s dollar boxes are marked, and only those');
+
+  // In a real browser, new FormData(form) (how the deal hub reads its forms) gets the plain number too.
+  let chromium = null;
+  try { ({ chromium } = require('playwright')); } catch (e) { /* no browser here */ }
+  if (chromium) {
+    const browser = await chromium.launch(fs.existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {});
+    try {
+      const page = await browser.newPage();
+      await page.setContent('<form><input name="tdc" type="number" data-money value="20000000">' +
+        '<input name="rate" type="number" value="6.5"><input name="cost" type="number" data-money value="1000">' +
+        '<input name="cost" type="number" data-money value="2500000"></form>');
+      await page.addScriptTag({ content: src });
+      const got = await page.evaluate(() => {
+        const f = document.forms[0], fd = new FormData(f);
+        return { shown: f.elements.tdc.matches(':placeholder-shown') ? '' : HTMLInputElement.prototype.__lookupGetter__('value').call(f.elements.tdc),
+          tdc: fd.get('tdc'), rate: fd.get('rate'), cost: fd.getAll('cost') };
+      });
+      assert.strictEqual(got.shown, '20,000,000');
+      assert.strictEqual(got.tdc, '20000000');
+      assert.strictEqual(got.rate, '6.5');
+      assert.deepStrictEqual(got.cost, ['1000', '2500000']);
+      passed++; console.log('  ok in a browser, a form read with FormData gets the plain number');
+    } finally { await browser.close(); }
+  } else console.log('  (skipped the browser FormData check: Playwright is not installed)');
   console.log(`money-input: ${passed} checks passed`);
 })().catch((e) => { console.error(e); process.exit(1); });
