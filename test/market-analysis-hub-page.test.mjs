@@ -331,6 +331,20 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
   ok(newPage.indexOf('<h1>') < newPage.indexOf('id="maJurisdictionBanner"'), 'the title should sit above the banner, as the calculator\'s title sits above its tool');
 }
 
+// 7c. No lone "Saved projects" (paul, 6 Dec 2026: it floated alone on the right, over an empty gap under the step bar).
+//     Where the step bar's line has room the fold sits at its right end and the row takes no height; else the row is a
+//     slim line from the left, like the bar's own lines.
+{
+  const css = read('css/pages/market-analysis-hub.css');
+  const rowJs = read('js/components/ma-place-row.js').replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, '');
+  const base = /body\.tool-page \.ma-place-row \{ display: flex;[^}]*\}/.exec(css);
+  ok(base && !/flex-end|space-between|margin-left:\s*auto/.test(base[0]), 'the saved-projects row must start from the left, not push its fold to the far right on its own');
+  ok(/\.ma-place-row\.is-seated:not\(#_\) \{[^}]*height: 0;/.test(css), 'a seated saved-projects row must take no height');
+  ok(/\.ma-place-row\.is-seated \.ma-place-row__projects:not\(#_\) \{[^}]*position: absolute;/.test(css) && /fold\.style\.top = /.test(rowJs), 'a seated fold must sit on the step bar line, where the row script puts it');
+  ok(/function seat\(\)/.test(rowJs) && rowJs.includes("'.sp-where .sp-place'") && rowJs.includes("'is-seated'"), 'the row script must seat the fold on the step bar\'s "Working on" line');
+  ok(/MutationObserver\(seatSoon\)/.test(rowJs) && /addEventListener\('resize', seatSoon\)/.test(rowJs), 'the fold must move with the step bar when it redraws or the window changes width');
+}
+
 // 8. The bridging sheet only lays out what the tool draws. A rule naming an id the tool no longer draws, or written
 //    against an inline layout the tool no longer uses, would do nothing without failing anywhere else.
 {

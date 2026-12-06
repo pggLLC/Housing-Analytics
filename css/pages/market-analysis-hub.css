@@ -150,12 +150,17 @@ body.tool-page #main-content :is(p.pma-workflow-note, p.chfa-req-disclaimer, p.d
 
 /* The place and saved-projects row (move piece 4; js/components/ma-place-row.js fills it). On market-analysis.html
    the header carries the place the visitor is working on as a pill, and a click on it lists the saved projects. The
-   new header has no pill, so both sit here, in a slim row between the seven-step bar and the page. The list opens
+   new header has no pill, so the list sits here: at the right end of the step bar's "Working on" line when it has room, else in a slim row under the bar. The list opens
    over the page, above the map (whose own layers go up to 1000) and below the seven-step bar (8500). The tool's
    theme draws every <details> as a bordered, clipped box with a full-width heading: rolled back for this one. */
 body.tool-page .ma-place-row { font-size: 14px; line-height: 1.4; color: var(--ink); }
 body.tool-page .ma-place-row[hidden] { display: none; }
-body.tool-page .ma-place-row { display: flex; align-items: center; justify-content: flex-end; gap: 0 1rem; flex-wrap: wrap; max-width: 1240px; margin: 0 auto; padding: .25rem 16px 0; box-sizing: border-box; }
+body.tool-page .ma-place-row { display: flex; align-items: center; justify-content: flex-start; gap: 0 1rem; flex-wrap: wrap; max-width: 1040px; margin: -.5rem auto 0; padding: 0 16px; box-sizing: border-box; }
+/* When the step bar's line has room, js/components/ma-place-row.js seats the fold at its right end: the row then takes
+   no height, so the page starts right under the bar (paul, 6 Dec 2026: no gap, no "Saved projects" floating alone). */
+body.tool-page .ma-place-row.is-seated:not(#_) { position: relative; z-index: 8501; height: 0; min-height: 0; margin-top: 0; }
+body.tool-page .ma-place-row.is-seated .ma-place-row__projects:not(#_) { position: absolute; } /* top and right: set by the row script */
+@media (min-width: 1100px) { body.tool-page .ma-place-row { max-width: 1200px; } }
 body.tool-page .ma-place-row p { margin: 0; font-size: 14px; color: var(--ink); }
 body.tool-page .ma-place-row__place strong { font-weight: 600; }
 body.tool-page .ma-place-row__projects { position: relative; border: 0; border-radius: 0; margin: 0; padding: 0; overflow: visible; background: none; }
@@ -251,5 +256,7 @@ body.tool-page #main-content #lihtcConceptSection p.lihtc-cc-constraint-narrativ
 body.tool-page .ma-step-bar:empty:not(#_) { display: block !important; min-height: 190px !important; }
 @media (min-width: 700px) { body.tool-page .ma-step-bar:empty:not(#_) { min-height: 243px !important; } }
 @media (min-width: 900px) { body.tool-page .ma-step-bar:empty:not(#_) { min-height: 220px !important; } }
-/* Market Analysis: the place row is shown by js/components/ma-place-row.js once it runs; it holds its 48px meanwhile. */
-body.tool-page #maPlaceRow[hidden]:not(#_) { display: block !important; visibility: hidden !important; min-height: 48px !important; }
+/* Market Analysis: the saved-projects row is shown by js/components/ma-place-row.js once it runs. On a phone it holds
+   its 44px meanwhile; from 768px its fold sits on the step bar's line, so it holds nothing. */
+body.tool-page #maPlaceRow[hidden]:not(#_) { display: block !important; visibility: hidden !important; min-height: 44px !important; }
+@media (min-width: 768px) { body.tool-page #maPlaceRow[hidden]:not(#_) { min-height: 0 !important; } }

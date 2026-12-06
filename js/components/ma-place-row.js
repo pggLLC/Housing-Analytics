@@ -3,7 +3,8 @@
  *
  * On market-analysis.html the header (js/navigation.js) carries a pill with the place the visitor is working on.
  * A click on it opens a short list: up to three saved projects, the open one marked, and "New Project". The new
- * pages' header has no such pill, so the new page keeps both jobs here, in a row of its own above the page.
+ * pages' header has no such pill, so the new page keeps the list here: at the right end of the step bar's "Working on"
+ * line when there is room, else in a slim row of its own under the bar.
  *
  * Nothing new is stored or computed. The place is read the way the step bar and the tool read it (the address,
  * else the open project, else the county), for the list's "Change place" link. The row names no place: the step bar
@@ -81,7 +82,57 @@
       '</div></details>';
     row.innerHTML = html;
     row.hidden = false;
+    seat();
   }
+
+  // Where the fold sits (paul, 6 Dec 2026: "Saved projects" floated alone on the right, over an empty gap). When the
+  // step bar's "Working on" line (or, with no place, its "Step 3 of 5" line) leaves room at its right end, the fold
+  // sits there and the row takes no height. When it does not (a phone), the row stays a slim line of its own under
+  // the bar, from the left like the bar's own lines.
+  function lineOf(bar) {
+    var pick = function (sel) {
+      var all = bar.querySelectorAll(sel);
+      for (var i = 0; i < all.length; i++) { var r = all[i].getBoundingClientRect(); if (r.width && r.height) return all[i]; }
+      return null;
+    };
+    return pick('.sp-where .sp-place') || pick('.sp-where .sp-of');
+  }
+  function seat() {
+    row.classList.remove('is-seated');
+    var fold0 = row.querySelector('details');
+    if (fold0) { fold0.style.top = ''; fold0.style.right = ''; }
+    var bar = document.getElementById('maStepBar'), sum = row.querySelector('summary');
+    var line = bar && sum && lineOf(bar);
+    if (!line || !document.createRange) return;
+    var range = document.createRange();
+    range.selectNodeContents(line);
+    var rects = range.getClientRects(), last = rects.length ? rects[rects.length - 1] : line.getBoundingClientRect();
+    var where = line.closest('.sp-where') || line, edge = where.getBoundingClientRect().right;
+    // The bar's own right-hand link ("All 5 steps") on the same line keeps its place.
+    Array.prototype.forEach.call(where.querySelectorAll('a'), function (a) {
+      if (line.contains(a)) return;
+      var r = a.getBoundingClientRect();
+      if (r.width && r.bottom > last.top && r.top < last.bottom) edge = Math.min(edge, r.left - 16);
+    });
+    if (last.right + 24 > edge - sum.offsetWidth) return;
+    row.classList.add('is-seated');
+    var box = row.getBoundingClientRect(), fold = sum.parentNode;
+    fold.style.top = Math.round(last.top + last.height / 2 - box.top - sum.offsetHeight / 2) + 'px';
+    fold.style.right = Math.max(0, Math.round(box.right - edge)) + 'px';
+  }
+  var seatQueued = false;
+  function seatSoon() {
+    if (seatQueued) return;
+    seatQueued = true;
+    (window.requestAnimationFrame || window.setTimeout)(function () { seatQueued = false; if (!row.hidden) seat(); });
+  }
+  window.addEventListener('resize', seatSoon);
+  // The step bar draws again when the place changes (hub/step-bar.js mount), which moves its line.
+  if (window.MutationObserver) {
+    var barEl = document.getElementById('maStepBar');
+    if (barEl) new MutationObserver(seatSoon).observe(barEl, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(seatSoon);
 
   function menu() { return row.querySelector('details'); }
 
