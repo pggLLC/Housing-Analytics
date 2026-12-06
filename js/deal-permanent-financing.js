@@ -183,6 +183,7 @@
       four: creditType === '4' ? federal : 0,
       historic: amounts(out.historic),
       state: known(cs.state) ? cs.state : null,
+      mihtc: cs.mihtc === undefined ? 0 : known(cs.mihtc) ? cs.mihtc : null,
       added: known(cs.added) ? cs.added : null,
       addedLabel: cs.label || null
     };
@@ -190,7 +191,7 @@
     out.deferredDevFee = deferred;
     var t = {
       conventional: principals('C'), taxExempt: principals('T'), federalFinancing: principals('F'),
-      taxCredits: sum([out.taxCredit.nine, out.taxCredit.four, out.taxCredit.historic, out.taxCredit.state, out.taxCredit.added]),
+      taxCredits: sum([out.taxCredit.nine, out.taxCredit.four, out.taxCredit.historic, out.taxCredit.state, out.taxCredit.mihtc, out.taxCredit.added]),
       government: amounts(out.government), otherGrants: amounts(out.other),
       ownerEquity: sum([deferred].concat(out.owner.map(function (i) { return i.amount; }))),
       unclassified: amounts(out.unclassified)

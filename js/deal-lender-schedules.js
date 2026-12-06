@@ -89,6 +89,8 @@
     var payIn = cb.payIn || {};
     // An added credit the sources do not count supplies nothing, so its pay-in is not needed.
     var addedCounted = !!(result.creditStack && result.creditStack.counted);
+    // MIHTC equity's pay-in timing is not modeled yet, so draws are not timed for a deal that counts it.
+    if (result.creditStack && result.creditStack.mihtc) reasons.push('Middle-income credit (MIHTC) equity has no pay-in schedule here yet, so the draws cannot be timed.');
     var equityParts = [['Federal credit equity', payIn.federal], ['State credit equity', payIn.state], ['Added credit equity', addedCounted ? payIn.added : null]]
       .filter(function (p) { return p[1]; });
     equityParts.forEach(function (p) {

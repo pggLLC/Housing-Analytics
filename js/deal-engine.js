@@ -840,10 +840,11 @@
       loan: known(result.mortgage) ? result.mortgage : null, supportedLoan: supportedLoan,
       loanRoom: known(supportedLoan) && known(result.mortgage) ? supportedLoan - result.mortgage : null };
   }
-  // Federal, state and any counted added credit equity, as the sources count them.
+  // Federal, state, MIHTC and any counted added credit equity, as the sources count them.
   function creditStackTotal(result) {
     var cs = result.creditStack || { federal: result.equity, state: result.stateEquity, added: 0 };
-    return known(cs.federal) && known(cs.state) && known(cs.added) ? cs.federal + cs.state + cs.added : null;
+    var mi = cs.mihtc === undefined ? 0 : cs.mihtc;
+    return known(cs.federal) && known(cs.state) && known(cs.added) && known(mi) ? cs.federal + cs.state + mi + cs.added : null;
   }
   // What the investor pays in for those credits: their equity plus the investor fees taken from it.
   function investorCapital(result) {
@@ -1619,7 +1620,20 @@
         stateEquity = stateNeed;
       }
     }
-    var gapBeforeDeferred = tdc - equity - stateEquity - mortgage - impactGrant - totalLoanPrincipal;
+    // Colorado's middle-income credit (MIHTC; CHFA 2027 MIHTC Allocation Plan 4.C, rent or own, paul 4-6 Dec 2026): the
+    // smaller of Method One (eligible basis x MIHTC units' share x rate / 5) and Method Two (the gap left after every
+    // source but MIHTC equity, the same other sources the state credit test above counts, / price / 5). Its equity is
+    // its own source line. A deal with no MIHTC units is unchanged.
+    var mihtcFederalEquity = chfaRegime ? equity : 0;
+    var mihtc = cbm.mihtcCredit({ units: units, mihtcUnits: fields['dc-mihtc-units'], lihtcUnits: chfaRegime ? lihtcUnits : 0,
+      eligibleBasis: basis.afterGrant, basisReason: basis.reasons.afterGrant || basis.reasons.eligibleBasis || null,
+      gap: Number.isFinite(mihtcFederalEquity) && Number.isFinite(stateEquity) && Number.isFinite(otherSources) ? tdc - otherSources - mihtcFederalEquity - stateEquity : null,
+      gapReason: !Number.isFinite(otherSources) ? 'MIHTC Method Two needs every other source, and the first mortgage is not available yet.' : basisUnknownReason || null,
+      rate: fields['dc-mihtc-rate'] === undefined || String(fields['dc-mihtc-rate']).trim() === '' ? null : parseFloat(fields['dc-mihtc-rate']) / 100,
+      price: fields['dc-mihtc-price'], fees: fields['dc-mihtc-fees'], newConstruction: !(costSummary.acquisitionEligible > 0), rules: costRules });
+    var mihtcEquity = !mihtc.entered ? 0 : mihtc.equity === null ? NaN : mihtc.equity;
+    if (mihtc.entered && mihtc.equity === null && !basisUnknownReason) basisUnknownReason = mihtc.reason;
+    var gapBeforeDeferred = tdc - equity - stateEquity - mihtcEquity - mortgage - impactGrant - totalLoanPrincipal;
     // Equity sized to the gap closes it to within floating-point error; show $0, not $-0.
     if (Math.abs(gapBeforeDeferred) < 0.005) gapBeforeDeferred = 0;
     // #2161: a credit added on top of the federal and state credits, with the net new
@@ -1628,7 +1642,7 @@
     // a source, and the equity of any credit it replaces or cuts comes off that
     // credit's line. Federal and state equity above stay the amounts awarded.
     var addedCredit = null;
-    var creditStack = { federal: equity, state: stateEquity, added: 0, label: null, counted: false, reason: null };
+    var creditStack = { federal: equity, state: stateEquity, mihtc: mihtcEquity, added: 0, label: null, counted: false, reason: null };
     if (chfaRegime && fields['dc-add-kind']) {
       var displacedChoice = fields['dc-add-displaces'] || null, displaced = null;
       if (displacedChoice === 'state') {
@@ -1656,7 +1670,7 @@
         creditStack.state = stateEquity - replacedState;
         creditStack.added = addedCredit.gross - addedCredit.fees;
         creditStack.counted = true;
-        gapBeforeDeferred = tdc - creditStack.federal - creditStack.state - creditStack.added - mortgage - impactGrant - totalLoanPrincipal;
+        gapBeforeDeferred = tdc - creditStack.federal - creditStack.state - creditStack.mihtc - creditStack.added - mortgage - impactGrant - totalLoanPrincipal;
         if (Math.abs(gapBeforeDeferred) < 0.005) gapBeforeDeferred = 0;
       } else {
         creditStack.reason = addedCredit.label + ' is not counted in the sources: ' + addedCredit.reason;
@@ -1668,7 +1682,7 @@
     var stateFees = stateCreditApplies && stateCredit.equity !== null ? stateCredit.fees || 0 : 0;
     var stateShare = creditStack.counted && displacedChoice === 'state' && addedCredit.mode === 'substitute' && stateCredit.allowedAnnual > 0
       ? 1 - parseFloat(fields['dc-add-displaced-annual']) / stateCredit.allowedAnnual : 1;
-    creditStack.investorFees = stateFees * stateShare + (creditStack.counted ? addedCredit.fees : 0);
+    creditStack.investorFees = stateFees * stateShare + (creditStack.counted ? addedCredit.fees : 0) + (mihtc.entered && mihtc.equity !== null ? mihtc.fees : 0);
     if (autoBalance) {
       // Defer the smaller of (gap, cap) — never more than needed, never above cap.
       deferredDevFee = Math.max(0, Math.min(deferredCap, gapBeforeDeferred));
@@ -1985,11 +1999,12 @@
       'credit_cap_federal_9pct', 'credit_cap_state_with_9pct', 'credit_cap_state_round_two_accelerated', 'credit_cap_state_round_two_standard',
         'credit_cap_state_with_4pct', 'acquisition_credit_rate', 'credit_reservation_methods', 'min_debt_coverage', 'high_coverage_credit_reduction',
         'bond_aggregate_basis_test', 'operating_reserve_minimum', 'deferred_fee_repayment_review',
-        'pro_forma_vacancy', 'pupa_minimum', 'replacement_reserve_minimum', 'pro_forma_rent_growth', 'pro_forma_expense_growth'];
+        'pro_forma_vacancy', 'pupa_minimum', 'replacement_reserve_minimum', 'pro_forma_rent_growth', 'pro_forma_expense_growth',
+        'mihtc_applicable_fraction', 'mihtc_income_range', 'mihtc_credit_rate', 'mihtc_three_methods', 'mihtc_request_limits'];
     var federalEquity = basis.creditForEquity === null ? null : creditStack.federal;
     result.costBasis = {
       summary: costSummary, grants: grantTreatment, basis: basis, contractorFee: contractorFee,
-      feeBase: feeBase, developerFee: developerFee, feeExcess: feeExcess, stateCredit: stateCredit, addedCredit: addedCredit,
+      feeBase: feeBase, developerFee: developerFee, feeExcess: feeExcess, stateCredit: stateCredit, mihtc: mihtc, addedCredit: addedCredit,
       underwriting: cbm.underwritingCheck({ years: result.coverage ? result.coverage.years : [], rules: costRules }),
       // CHFA's minimum pro forma assumptions (QAP 4.B, 4.C), checked against what this deal uses.
       chfaMinimums: cbm.chfaMinimumsCheck({ vacancyRate: result.vacancyRate, annualOpex: autoNoi ? result.annualOpex : null,
