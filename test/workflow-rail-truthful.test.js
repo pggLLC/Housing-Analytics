@@ -20,7 +20,7 @@ for (const f of pages) {
   const claimed = [...doc.querySelectorAll('.wf-step[data-step]')].filter((el) => el.classList.contains('wf-step--done'));
   assert.equal(claimed.length, 0, `${f}: the rail's HTML marks no step done`);
   const deal = doc.querySelector('.wf-step[data-step="4"] .wf-step__label');
-  if (deal) assert.equal(deal.textContent, 'Deal Calculator', `${f}: step 4 has one name`);
+  if (deal) assert.equal(deal.textContent, 'Deal calculator', `${f}: step 4 has one name`); // sentence case, as the hub step bar (6 Dec 2026)
 }
 
 // 2. With nothing recorded, the script ticks nothing; with a recorded step, it
