@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-06T05:37:23.332Z",
+    "generated_at": "2026-12-06T06:03:54.896Z",
     "root": "data/",
     "file_count": 2025,
-    "total_size_bytes": 250683988,
+    "total_size_bytes": 250689032,
     "kinds": {
       "json": 1976,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-06T05:37:19.070Z",
+      "mtime": "2026-12-06T06:03:49.869Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6914,8 +6914,8 @@
     {
       "path": "history/colorado-decades.json",
       "kind": "json",
-      "size_bytes": 86264,
-      "mtime": "2026-12-05T06:57:02.121Z",
+      "size_bytes": 91308,
+      "mtime": "2026-12-06T06:02:41.317Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -39622,7 +39622,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16273,
-      "mtime": "2026-12-06T05:37:21.031Z",
+      "mtime": "2026-12-06T06:03:52.255Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39646,7 +39646,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-06T05:37:20.530Z",
+      "mtime": "2026-12-06T06:03:51.708Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
