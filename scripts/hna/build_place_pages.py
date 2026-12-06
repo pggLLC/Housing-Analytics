@@ -198,9 +198,9 @@ DEFAULT_TEMPLATE = '''<!DOCTYPE html>
 
     <div class="place-tools">
       <h2>Continue your analysis</h2>
-      <a href="../deal-market-analysis.html?fips={{PLACE_GEOID}}&geoType=place&auto=1">Run PMA analysis →</a>
-      <a href="../deal-calculator.html?geoid={{PLACE_GEOID}}">Open Deal Calculator →</a>
-      <a href="../housing-needs-assessment.html?type={{PLACE_TYPE}}&geoid={{PLACE_GEOID}}">View full HNA dashboard →</a>
+      <a href="../deal-market-analysis.html?fips={{PLACE_GEOID}}&geoType=place&auto=1">Full market study (members) →</a>
+      <a href="../deal-calculator.html?geoid={{PLACE_GEOID}}">Open the deal calculator →</a>
+      <a href="../housing-needs-assessment.html?type={{PLACE_TYPE}}&geoid={{PLACE_GEOID}}">View the housing needs assessment →</a>
     </div>
 
     <div class="place-source">

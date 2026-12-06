@@ -37,7 +37,7 @@ export const PUBLIC_PAGES = ['member-sign-in.html', 'privacy-policy.html', 'term
   'select-jurisdiction.html', 'housing-needs-assessment.html'];
 // 404.html is served at whatever address was asked for, so its own links and sheets start at the site's root.
 export const rootFor = (name) => (name === '404.html' ? '/' : '');
-const HUB_SHEETS = ['shell.css', 'visual-pass.css', 'templates.css', 'look.css'];
+const HUB_SHEETS = ['shell.css', 'visual-pass.css', 'templates.css', 'look.css', 'type-scale.css'];
 
 function chromeFrom(hubPage, opts) {
   const header = /<header class="site-header">[\s\S]*?<\/header>/.exec(hubPage);
@@ -55,7 +55,8 @@ function chromeMuted(palette) {
   const light = /--muted:\s*([^;]+);/.exec(palette.slice(0, cut));
   const dark = [...palette.slice(cut).matchAll(/--muted:\s*([^;]+);/g)].map(m => m[1].trim());
   if (cut < 0 || !light || dark.length !== 2 || dark[0] !== dark[1]) throw new Error('build-member-chrome: hub/palette.css no longer sets --muted once for light and twice, alike, for dark');
-  const where = ':is(.skip-link, .site-header, .site-footer)';
+  // The step bar too (a short page's, scripts/lib/member-short-pages.mjs): its todo segments are --muted.
+  const where = ':is(.skip-link, .site-header, .site-footer, .ma-step-bar)';
   return '<style>/* The header and footer keep the new pages\' small-print colour (hub/palette.css, read at build). */\n' +
     where + ' { --muted: ' + light[1].trim() + '; }\n' +
     '@media screen and (prefers-color-scheme: dark) { :root:not(.light-mode) ' + where + ' { --muted: ' + dark[0] + '; } }\n' +
