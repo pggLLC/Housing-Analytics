@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T18:11:17.245Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T20:15:06.583Z. Do not edit by hand.
 
 ---
 
@@ -37,13 +37,13 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.3 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.3 KB |
-| `deal-calculator.html` | Deal calculator | COHO Analytics | 102.3 KB |
+| `deal-calculator.html` | Deal calculator | COHO Analytics | 102.6 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 13.8 KB |
 | `deal-market-analysis.html` | Full market study · COHO Analytics | 164.1 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.1 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
 | `economic-dashboard.html` | Economic Dashboard | COHO Analytics | 96.1 KB |
-| `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 102.1 KB |
+| `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 102.5 KB |
 | `for-sale-market-study.html` | Full for-sale market study (screening) | COHO Analytics | 26.2 KB |
 | `green-building-guide.html` | Green Building in a Colorado Deal | COHO Analytics | 16.9 KB |
 | `help-for-homebuyers.html` | Help for Homebuyers | COHO Analytics | 6.0 KB |
@@ -2085,7 +2085,7 @@
 
 ## Test Files
 
-873 test files found.
+874 test files found.
 
 | File | Size |
 |------|------|
@@ -2150,6 +2150,7 @@
 | `test/census-dashboard-scope.test.js` | 2.3 KB |
 | `test/chart-id-coherence.test.js` | 4.5 KB |
 | `test/chas-affordable-available.test.js` | 9.0 KB |
+| `test/chas-range-label.test.js` | 1.8 KB |
 | `test/chas-tier-shares.test.js` | 6.9 KB |
 | `test/chfa-award-coverage.test.mjs` | 5.0 KB |
 | `test/chfa-cost-basis-limits.test.js` | 5.7 KB |
@@ -2419,7 +2420,7 @@
 | `test/hna-dev-context-collision.test.js` | 4.6 KB |
 | `test/hna-dp04-codes.test.js` | 6.9 KB |
 | `test/hna-export-binding-browser.test.js` | 12.7 KB |
-| `test/hna-export-matches-screen.test.js` | 71.4 KB |
+| `test/hna-export-matches-screen.test.js` | 71.8 KB |
 | `test/hna-extended-fetch-tenure.test.js` | 2.5 KB |
 | `test/hna-functionality-check.js` | 64.6 KB |
 | `test/hna-gap-summary-sources.test.js` | 5.1 KB |
