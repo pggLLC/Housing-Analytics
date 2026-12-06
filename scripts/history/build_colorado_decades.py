@@ -123,6 +123,13 @@ def acs_today():
 # ACS 5-year detailed tables for Colorado, through Census Reporter's API (the Census API now needs a key here).
 # Each gives the same measure as a Census history table, so it extends that line past 2000 (paul, 6 Dec 2026:
 # "histories shouldn't stop at 2000").
+CR_HOST = "censusreporter.org"
+
+
+def cr_table(tables):
+    return f"https://{CR_HOST}/data/table/?table={tables}&geo_ids=04000US08"
+
+
 CR_TABLES = ["B11001", "B25001", "B25004", "B25014", "B25024", "B25047", "B25064", "B25077"]
 
 
@@ -139,7 +146,7 @@ def acs_tables(cache, year):
 
     def pt(value, tables, calc):
         return {"year": yr, "value": value, "vintage": label, "calc": calc,
-                "source_url": "https://censusreporter.org/data/table/?table=" + tables + "&geo_ids=04000US08",
+                "source_url": cr_table(tables),
                 "measure_note": "ACS 5-year estimate, same measure as the Census history table"}
 
     def share(num_keys, den_key, tables, what):
@@ -251,7 +258,7 @@ def main():
     k = cpi[2000] / cpi[ayr]
     for lst, code, tables, what in ((values_real, "B25077001", "B25077", "median home value"), (rents_real, "B25064001", "B25064", "median gross rent")):
         lst.append({"year": ayr, "value": round(est[code] * k, -2 if code == "B25077001" else 0), "vintage": alabel,
-                    "source_url": "https://censusreporter.org/data/table/?table=" + tables + "&geo_ids=04000US08",
+                    "source_url": cr_table(tables),
                     "calc": f"ACS {what} {est[code]:,} ({ayr} dollars) x CPI-U 2000 {cpi[2000]} / CPI-U {ayr} {cpi[ayr]}",
                     "measure_note": "ACS 5-year estimate moved to 2000 dollars by COHO with CPI-U (the Census table used CPI-U-RS)",
                     "cpi_source": "https://fred.stlouisfed.org/series/CPIAUCNS"})

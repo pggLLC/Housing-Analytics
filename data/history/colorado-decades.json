@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Colorado housing then and now (statewide)",
-  "generated": "2026-12-06T03:21:11Z",
+  "generated": "2026-12-06T03:22:02Z",
   "read": "2026-12-06",
   "builder": "scripts/history/build_colorado_decades.py",
   "frame": "Chapters follow the Colorado statewide housing needs assessment (DOLA, Nov 2026).",
