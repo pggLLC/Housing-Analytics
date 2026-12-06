@@ -32,22 +32,32 @@ const PAGES = ['places-hub.html#/places', 'opportunities-hub.html#/finder', 'pla
   'places-hub.html#/places/scenario?g=' + G, REF, 'deal-hub.html#/for-sale?g=' + G, 'deal-hub.html#/deal-calculator?g=' + G,
   'deal-hub.html#/sale-deal?g=' + G, 'deal-hub.html#/recommendation?g=' + G,
   // The Full market study's short public page, a step 3 page like the Rental market check.
-  'short-deal-market-analysis.html?geoid=' + G];
+  'short-deal-market-analysis.html?geoid=' + G,
+  // The two calculator pages (step 4), on the shared top since this PR: the page head sits between the bar and <main>.
+  'deal-calculator.html?geoid=' + G, 'for-sale-calculator.html?geoid=' + G,
+];
 // The other short member pages are not steps: a breadcrumb instead of the step bar, the same top and parts otherwise.
 const SHORT_PAGES = ['for-sale-market-study.html', 'lihtc-opportunity-finder.html', 'hna-who-lives-here.html', 'hna-comparative-analysis.html'];
 // They are measured against a hub page that is not a step either: the research library, under Learn.
 const NONSTEP_REF = 'policy-hub.html#/research';
 // Classic step and tool pages that still draw their own top. Each comes off in the PR that moves it onto the shared
 // top: the calculator pages in their own PR (Codex and paul), the Full market study after HA #3253 (merged).
-const ALLOWED = ['deal-calculator.html', 'for-sale-calculator.html', 'deal-market-analysis.html', 'for-sale-market-study.html', 'lihtc-opportunity-finder.html'];
-const fails = []; let n = 0;
+const ALLOWED = ['deal-market-analysis.html', 'for-sale-market-study.html', 'lihtc-opportunity-finder.html'];
+const fails = []; let n = 0; const allowedSame = {};
 const check = (ok, msg) => { n++; if (!ok) fails.push(msg); };
+
+// Every step indicator on the page: the step bar, and any other visible "Step N of M" line outside it.
+function steps() {
+  const bars = document.querySelectorAll('nav.step-path').length;
+  const extra = [...document.querySelectorAll('body *')].filter(e => !e.closest('nav.step-path') && e.children.length === 0 && e.getClientRects().length && /\bStep \d+ of \d+/.test(e.textContent)).map(e => e.textContent.trim().slice(0, 60));
+  return { bars, extra };
+}
 
 function measure() {
   const bar = document.querySelector('nav.step-path');
   const crumbs = [...document.querySelectorAll('nav.crumbs')].filter(c => c.getClientRects().length);
-  const h1 = document.querySelector('main .page-head h1') || document.querySelector('main h1');
-  const kind = document.querySelector('main .page-head .page-kind');
+  const h1 = document.querySelector('main .page-head h1') || document.querySelector('.page-head h1') || document.querySelector('main h1');
+  const kind = document.querySelector('main .page-head .page-kind') || document.querySelector('.page-head .page-kind');
   const st = el => { if (!el) return null; const c = getComputedStyle(el); return [c.fontFamily, c.fontSize, c.fontWeight, c.color, c.lineHeight].join(' | '); };
   const seg = {};
   if (bar) bar.querySelectorAll('ol > li').forEach(li => {
@@ -115,7 +125,7 @@ async function openMenu() {
   const pin = f => '<match target="pattern"><test name="family"><string>' + f + '</string></test><edit name="family" mode="prepend" binding="strong"><string>DejaVu Sans</string></edit></match>';
   fs.writeFileSync(fc, '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><include ignore_missing="yes">/etc/fonts/fonts.conf</include>' + pin('system-ui') + pin('sans-serif') + '</fontconfig>');
   const browser = await chromium.launch({ headless: true, executablePath, args: ['--no-sandbox'], env: { ...process.env, FONTCONFIG_FILE: fc } });
-  const wait = page => page.waitForFunction(() => { const m = document.querySelector('main'); const h = m && m.querySelector('h1'); return h && !/Loading/.test(m.textContent.slice(0, 600)); }, null, { timeout: 60000 }).catch(() => {});
+  const wait = page => page.waitForFunction(() => { const m = document.querySelector('main'); const h = m && (m.querySelector('h1') || document.querySelector('.page-head h1')); return h && !/Loading/.test(m.textContent.slice(0, 600)); }, null, { timeout: 60000 }).catch(() => {});
   for (const width of [1280, 390]) {
     const ctx = await browser.newContext({ viewport: { width, height: 900 } });
     // Shared assets the test server cannot serve (fonts, maps, the member site) are left out; they draw no top.
@@ -127,6 +137,7 @@ async function openMenu() {
       await page.goto(base + r); await wait(page); await page.waitForTimeout(800);
       got[r] = await page.evaluate(measure);
       got[r].open = await page.evaluate(openMenu);
+      got[r].steps = await page.evaluate(steps);
     }
     const ref = got[REF];
     check(ref.bar && ref.crumbs === 0 && ref.h1Top && ref.menus && ref.bodyP && /\|/.test(ref.open), width + 'px reference is not fully measured: ' + JSON.stringify(ref));
@@ -142,6 +153,8 @@ async function openMenu() {
       if (r === REF) continue;
       const m = got[r], at = width + 'px ' + r;
       check(m.bar, at + ': no step bar');
+      // One step indicator per page (UX re-test, 6 Dec 2026): the bar, and no second "Step N of 5" box below it.
+      check(m.steps.bars === 1 && m.steps.extra.length === 0, at + ': ' + m.steps.bars + ' step bars and other step lines: ' + m.steps.extra.join(' | '));
       check(m.crumbs === 0, at + ': shows a breadcrumb under the step bar');
       // A title that names the place: the bar doesn't name it again, and still links to the picker.
       if (m.title && m.title.indexOf('Fruita') > -1) check(!/Fruita/.test(m.placeText) && toPicker(m.placeLinks), at + ': the title names Fruita and the bar names it again or has no way to change it: ' + m.placeText);
@@ -174,10 +187,13 @@ async function openMenu() {
       await page.goto(base + f + '?geoid=' + G); await page.waitForTimeout(2500);
       const m = await page.evaluate(measure);
       const same = m.bar && m.crumbs === 0 && m.header === ref.header && m.h1Style === ref.h1Style && m.h1Top === ref.h1Top && m.barH === ref.barH;
-      check(!same, width + 'px ' + f + ' now matches the shared top: take it off the allow list in test/shared-parts.test.js');
+      // A page matches when it matches at every width (the Full market study matches at 1280; on a phone its saved-projects
+      // row still sits between the bar and the title).
+      allowedSame[f] = (allowedSame[f] === undefined ? true : allowedSame[f]) && !!same;
     }
     await ctx.close();
   }
+  for (const f of ALLOWED) check(!allowedSame[f], f + ' now matches the shared top at both widths: take it off the allow list in test/shared-parts.test.js');
   await browser.close(); server.close();
   console.log('shared parts: ' + (fails.length ? 'FAIL (' + fails.length + ' of ' + n + ')' : 'PASS (' + n + ' checks)'));
   fails.forEach(f => console.log('  ' + f));

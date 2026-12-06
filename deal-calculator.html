@@ -46,12 +46,12 @@
   <!-- The site's header, menu, footer and look, as on Market Analysis: the new pages' sheets in a cascade layer, so the
        calculator's own sheets keep deciding its layout, and css/pages/market-analysis-hub.css (the shared tool-page
        bridge) hands the header, menu, footer and step bar back to that layer. -->
-  <style>@import url("hub/shell.css") layer(hub); @import url("hub/visual-pass.css") layer(hub); @import url("hub/templates.css") layer(hub); @import url("hub/look.css") layer(hub);</style>
+  <style>@import url("hub/shell.css") layer(hub); @import url("hub/visual-pass.css") layer(hub); @import url("hub/templates.css") layer(hub); @import url("hub/look.css") layer(hub); @import url("hub/type-scale.css") layer(hub);</style>
   <link rel="stylesheet" href="css/pages/market-analysis-hub.css">
   <style>/* The header, footer and trail keep the new pages' small-print colour (hub/palette.css, read at build). */
-  :is(.skip-link, .site-header, .site-footer, .crumbs) { --muted: #64748B; }
-  @media screen and (prefers-color-scheme: dark) { :root:not(.light-mode) :is(.skip-link, .site-header, .site-footer, .crumbs) { --muted: #A3B3AD; } }
-  @media screen { :root.dark-mode :is(.skip-link, .site-header, .site-footer, .crumbs) { --muted: #A3B3AD; } }</style>
+  :is(.skip-link, .site-header, .site-footer, .crumbs, .ma-step-bar, .ma-page-head) { --muted: #64748B; }
+  @media screen and (prefers-color-scheme: dark) { :root:not(.light-mode) :is(.skip-link, .site-header, .site-footer, .crumbs, .ma-step-bar, .ma-page-head) { --muted: #A3B3AD; } }
+  @media screen { :root.dark-mode :is(.skip-link, .site-header, .site-footer, .crumbs, .ma-step-bar, .ma-page-head) { --muted: #A3B3AD; } }</style>
   <!-- L3 — print stylesheet for IC packet export -->
   <link rel="stylesheet" href="css/print.css" media="print">
   <!-- Counts data requests still in flight, so the developer Deal workbook waits for the CHFA and policy
@@ -186,7 +186,6 @@
   <script defer src="js/components/soft-funding-breakdown.js"></script>
   <script defer src="js/forecasting.js"></script>
   <script defer src="js/components/equity-forecast-panel.js"></script>
-  <script defer src="js/components/workflow-next-action.js"></script>
   <script defer src="js/components/source-badge.js"></script>
   <script src="js/components/data-scope.js"></script>
   <script src="js/components/fetch-error-surface.js"></script>
@@ -218,8 +217,15 @@
   <!-- The step bar, as on every other step: js/components/dc-step-bar.js draws it (hub/step-bar.js). -->
   <div id="dcStepBar" class="ma-step-bar"></div>
 
+  <!-- The shared page top (one page top, 6 Dec 2026): the kicker, the title and one line on where to start, drawn as on
+       every other step page (deal-market-analysis.html). The step bar above is the page's one strip, so no breadcrumb. -->
+  <header class="page-head page-tool page-step ma-page-head" data-template="tool">
+    <p class="page-kind">Tool</p>
+    <h1><span data-dc-mode="rental">Deal calculator</span><span data-dc-mode="ownership" hidden>For-sale ownership feasibility</span></h1>
+    <p class="page-answer" data-dc-mode="rental"><a href="#dc-inputs-col">Enter the county, total development cost and homes.</a> Credits, equity and the funding gap update as you type.</p>
+    <p class="page-answer" data-dc-mode="ownership" hidden><a href="#dc-inputs-col">Start here: enter total development cost, homes and target income.</a> The price gap per home updates as you type.</p>
+  </header>
   <main id="main-content">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="deal-hub.html#/projects">Build a deal</a></li><li><span aria-current="page">Deal Calculator</span></li></ol></nav>
 
     <!-- ── Jurisdiction context banner ───────────────────────────────── -->
     <div id="dcJurisdictionBanner" class="hna-jurisdiction-banner" hidden>
@@ -241,9 +247,6 @@
 
     <!-- ── Editorial header ───────────────────────────────────────────── -->
     <div class="dc-hero">
-      <h1><span data-dc-mode="rental">Deal Calculator</span><span data-dc-mode="ownership" hidden>For-Sale Ownership Feasibility</span></h1>
-      <p class="dc-start" data-dc-mode="rental"><a href="#dc-inputs-col">Enter the county, total development cost and homes.</a> Credits, equity and the funding gap update as you type.</p>
-      <p class="dc-start" data-dc-mode="ownership" hidden><a href="#dc-inputs-col">Start here: enter total development cost, homes and target income</a> The price gap per home updates as you type.</p>
       <details class="dc-about-fold">
         <summary><span><strong>Screening tool only.</strong> What this calculator models</span></summary>
         <p class="dc-lead" data-dc-mode="rental">Model your tax credit deal: eligible basis, credit amount, equity, gap financing, and debt service. Choose published CHFA limits, a non-CHFA AMI formula, or unrestricted market rents for your county. Results are illustrative &mdash; not a substitute for professional underwriting.</p>
@@ -741,7 +744,7 @@
     .dc-hero {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 32px 18px 20px;
+      padding: 16px 18px 12px; /* the title and first line are in the shared page head above */
     }
     /* F255 — intro lead width standardized to 70ch (matches .ib-hero p)
        so it doesn't wrap at the old 680px column inside the 1200px hero. */
