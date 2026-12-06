@@ -50,8 +50,8 @@ run('deal calculator after the HNA, market and scenario skipped: guidance plus a
   assert.ok(!/wf-next-action--skipped/.test(r.cls), 'no amber warning: ' + r.text);
   assert.match(r.cls, /wf-next-action--current/);
   assert.match(r.text, /Model your capital stack/);
-  // Five steps since 4 Dec 2026: the Scenario Builder is part of step 2, so only the market study is skipped context.
-  assert.match(r.text, /Optional context not yet run: Market study\./);
+  // Five steps since 4 Dec 2026: the Scenario Builder is part of step 2, so only the market check is skipped context.
+  assert.match(r.text, /Optional context not yet run: Market check\./);
   assert.match(r.html, /href="deal-market-analysis\.html"/, 'the first skipped analysis is one click away');
   assert.match(r.text, /Results here do not depend on it/);
 });

@@ -393,6 +393,9 @@
     var srcs = [['Census ACS 2020–2024', SRC.acsGap], ['HUD FY2026 income limits', SRC.hudIl]].concat(hudRows.length ? [['HUD CHAS ' + hv, SRC.chas]] : []);
     var who = hudRows.length ? ladderWho(steps, hud, hudRows, ok, per, name, f.bands) : null;
     if (want === 'story') return who ? who.st : null;
+    // want 'head': the place page's own headline line and its HUD vintage, for the Home town card (new-visitor test,
+    // 6 Dec 2026: the card showed rent and income but not how many homes the place is short).
+    if (want === 'head') return who ? { text: who.head, st: who.st, vintage: hv } : null;
     if (who) return '<figure class="ladder has-hud ladder-who" aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(who.head + ' ' + who.story, 'HUD CHAS, Census ACS')) + '">' +
       '<figcaption><strong>' + esc(who.head) + '</strong></figcaption>' + who.body + '<p class="metric-source">HUD CHAS counts of renter households, of rentals by rent and who rents them, and of homes vacant for rent. ' +
       'Each band includes every lower income, and its shortfall never falls as the band widens. The price-only column is Census. Small places carry wide margins. ' +
@@ -674,8 +677,8 @@
       kind: 'hub', crumbs: [{ label: 'Home', href: '#/' }, { label: 'Town or county' }], title: 'Town or county',
       answer: 'Find your town or county for its renters, homes and housing need: ' + num(profiles.length) + ' Colorado places, or pick a county on the map.',
       meta: '<span class="scope-tag">Scope: Colorado, by county and place</span> Census ACS 2020\u20132024 with HUD FY2026 income limits.',
-      aside: T.terms(TERMS)
-    }) + (global.LabHna ? global.LabHna.stepPath(true, '#/places') : '');
+      aside: T.terms(TERMS), step: { at: '#/places' }
+    });
     var search = Shell.searchBox('place-q', 'Find a town or county', q, 'For example Fruita or 0828745', 'Pick your town or county');
     var working = global.LabHna && global.LabHna.working ? global.LabHna.working() : null;
     var means = T.means([
@@ -751,6 +754,9 @@
     var recent = !q ? recentProjects() : null;
     var side = !q ? (recent.has ? recent.html : notSure()) : '';
     var start = side ? '<div class="start-row">' + search + '<div class="start-side">' + side + '</div></div>' : search;
+    // Clear sits with the picker, not on the step bar (one page top, 6 Dec 2026: the bar's Working-on line is the same
+    // on every step page). It forgets the place this browser is working on.
+    if (working) start += '<p class="note pick-clear">Picked: ' + esc(working.label) + '. <button type="button" class="link-button" data-sp-clear="1">Clear it</button></p>';
     // Deadlines for towns and counties, moved here from Home's old "Due next" (paul, 5 Dec 2026; site/home.js dueSection).
     var due = !q && global.LabDue ? global.LabDue.section('towns') : '';
     return head + start + results + glance + groups + (rest.length ? '<h2>More tools</h2>' + Shell.list(rest) : '') + due +

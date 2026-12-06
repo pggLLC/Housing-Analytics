@@ -169,13 +169,13 @@
 
   var DESIGNATION = { qct: 'Qualified Census Tract (QCT)', dda: 'Difficult Development Area (DDA)', sadda: 'Small Area DDA (SADDA)', chfa: 'CHFA basis boost' };
   function sitePart(p, fields) {
-    var meaning = 'What is known about the site itself. The site’s access, feasibility and market scores come from the Market Analysis.';
+    var meaning = 'What is known about the site itself. The site’s access, feasibility and market scores come from the full market study.';
     var key = fields && fields['dc-boost-designation'], ev = fields && String(fields['dc-boost-evidence'] || '').trim();
     var g = p.jurisdiction && p.jurisdiction.geoid ? '?g=' + encodeURIComponent(p.jurisdiction.geoid) : '';
     var desig = DESIGNATION[key] ? '<li>Basis boost designation entered: ' + esc(DESIGNATION[key]) + (ev ? ' (evidence: ' + esc(ev) + ')' : ', with no evidence entered yet') + '.</li>'
       : '<li>No basis boost designation entered. Check HUD’s maps and lists under the basis boost above.</li>';
-    return part('Site', 'Market Analysis not saved here yet', 'none', '<ul>' + desig +
-      '<li>The Market Analysis scores a site\u2019s access, feasibility and market, but it does not yet save them to a project here, so they are not measured in this part. <a href="#/market' + esc(g) + '">Market check for this place</a>.</li></ul>',
+    return part('Site', 'Full market study not saved here yet', 'none', '<ul>' + desig +
+      '<li>The full market study scores a site\u2019s access, feasibility and market, but it does not yet save them to a project here, so they are not measured in this part. <a href="#/market' + esc(g) + '">Market check for this place</a>.</li></ul>',
       'The designation is as entered on this page; the boost counts only with evidence, as the note under it says.', meaning);
   }
 

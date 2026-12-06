@@ -46,7 +46,7 @@
     ['dossier', 'Site dossiers for specific sites'],
     ['workbook', 'A deal workbook and pro forma built for a project'],
     ['review', 'A review of a pro forma or application we already have'],
-    ['market', 'Market study support for a CHFA application'],
+    ['market', 'Full market study support for a CHFA application'],
     ['hna', 'A housing needs assessment or Prop 123 plan for a town or county'],
     ['other', 'Something else (describe below)']
   ];

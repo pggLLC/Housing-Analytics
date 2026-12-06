@@ -611,9 +611,9 @@
         '<p class="note">Milestones on the timeline tab: ' + esc(events.join(' · ')) + '.</p>' +
         // The layer the file is fetched from, as the old page linked it (content check gap 10).
         src('Source: CHFA housing tax credit properties, ArcGIS FeatureServer (public)', /^https:\/\/services\d*\.arcgis\.com\//.test(d.lihtc.source || '') ? String(d.lihtc.source).replace(/\/layers$/, '/0') : 'https://www.chfainfo.com/rental-housing/housing-credit', 'fetched ' + day(d.lihtc.fetchedAt))) +
-      // Where to build has one home, the Opportunity Finder, with the Market check to test one site (one-home
+      // Where to build has one home, the Opportunity finder, with the Market check to test one site (one-home
       // proposal item 6, paul "go remaining duplicates", 18 Nov 2026).
-      sec('site-sel', 'Where to build', '<div class="dd-cards">' + card({ from: 'Opportunity Finder', href: '#/finder', title: 'Every Colorado town on the facts for 4% and 9% deals',
+      sec('site-sel', 'Where to build', '<div class="dd-cards">' + card({ from: 'Opportunity finder', href: '#/finder', title: 'Every Colorado town on the facts for 4% and 9% deals',
         more: 'Sort towns by renters short at 60% AMI, basis boost (QCT and DDA) and years since the last award; it sets no score. To test one site, the Market check draws its market area and reads the capture rate.',
         also: [{ href: '#/market', label: 'Rental market check' }, { href: '#/data/map?layer=qct', label: 'Data map' }] }) + '</div>') +
       sec('sig-sources', 'Data sources', list([ext('https://data.census.gov/', 'ACS 5-year, Census Bureau (B25070, B25014, B11001)'), ext('https://www.huduser.gov/portal/datasets/lihtc.html', 'HUD LIHTC tax credit database'), ext('https://www.chfainfo.com/', 'CHFA, Colorado Housing and Finance Authority'),
@@ -1202,7 +1202,7 @@
     return '<details class="dd-chapter" id="dd-ch-' + t[0] + '" data-dd-chapter="' + t[0] + '"' + (open ? ' open' : '') + '><summary><span class="dd-ch-title">' + esc(t[1]) + '</span><span class="dd-ch-take">' + esc(t[2]) + '</span></summary><div class="dd-ch-body">' + body + '</div></details>';
   }
   function view(params) {
-    var title = 'Colorado deep dive';
+    var title = 'Colorado at a glance';
     var idx = UI.load({ car: 'data/car-market-reports.json' });
     var s = idx.data ? UI.load(Object.assign({ car: 'data/car-market-report-' + idx.data.car.latest + '.json' }, F)) : idx;
     // The page story (paul 11-06): lead with what the statewide figures show, not the list of chapters.
@@ -1242,7 +1242,7 @@
           : { text: 'The four groups count CHFA\u2019s round award reports only. Most 4% bond deals are approved outside the rounds and are not in those reports, so counties that rely on bond deals look less funded than they are.' }
       ]) +
       T.next('What to do next', [{ href: '#/places', label: 'Open a county or town’s full needs assessment →' }, { href: '#/places/attract-housing', label: 'What a town can do first', secondary: true }]) +
-      '<nav class="dd-tabs" aria-label="Chapters"><div role="tablist" aria-label="Colorado deep dive chapters">' + TABS.map(function (t) {
+      '<nav class="dd-tabs" aria-label="Chapters"><div role="tablist" aria-label="Colorado at a glance chapters">' + TABS.map(function (t) {
         return '<button type="button" role="tab" id="dd-tab-' + t[0] + '" aria-controls="dd-ch-' + t[0] + '" aria-selected="' + (t[0] === on) + '" tabindex="' + (t[0] === on ? 0 : -1) + '" data-dd-tab="' + t[0] + '">' + esc(t[1]) + '</button>';
       }).join('') + '</div></nav>' +
       '<div class="dd-chapters">' + TABS.map(function (t) { return chapter(t, d, params, t[0] === on); }).join('') + '</div>' +

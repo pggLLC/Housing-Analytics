@@ -48,7 +48,7 @@ main h2.fold-title, main .fold-title { font-family: inherit; letter-spacing: 0; 
 .page-head.has-visual { display: flow-root; }
 .ph-visual { float: right; width: 260px; margin: .25rem 0 .5rem 1.5rem; }
 .locator { display: block; width: 100%; height: auto; }
-.locator .lc-co { fill: var(--card); stroke: var(--grey-line); stroke-width: 1.4; stroke-linejoin: round; }
+.locator .lc-co { fill: var(--card); stroke: var(--map-outline); stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .locator .lc-home { fill: var(--map-3); stroke: var(--map-5); stroke-width: 2.4; stroke-linejoin: round; }
 .locator .lc-ring { fill: none; stroke: var(--rust); stroke-width: 4; opacity: .45; }
 .locator .lc-dot { fill: var(--rust); stroke: var(--halo); stroke-width: 4; }

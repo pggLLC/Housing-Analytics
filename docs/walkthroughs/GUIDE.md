@@ -107,12 +107,12 @@ you can.
   What does it say will happen to the population by 2050? Did you try changing anything? Could you tell
   what your change did?
 
-### 3. Market study
+### 3. Market check
 
 - Pick a spot on the map. What score did it get, and do you believe it?
 - Did you know what to do with the result?
 
-### 4. Deal Calculator
+### 4. Deal calculator
 
 - Did you know what to enter, or did you leave the defaults in place?
 - Could you tell whether the project works financially? If the page said it

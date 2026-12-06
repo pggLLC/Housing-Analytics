@@ -496,7 +496,7 @@
 
   function legislation() {
     var s = UI.load(LAW);
-    if (!s.data) return wait('Legislation', s);
+    if (!s.data) return wait('Laws and who decides', s);
     var m = s.data.law.meta, e = s.data.law.entries, w = s.data.watch;
     var count = function (k) { return e.filter(function (x) { return x.status === k; }).length; };
     var byStatus = Object.keys(STATUS).map(function (k) { return [STATUS[k], count(k)]; }).filter(function (r) { return r[1]; });
@@ -512,7 +512,7 @@
       }).join('') + '</ul>';
     }).join('');
     return T.head({
-      kind: 'data', crumbs: T.trail('policy', 'Legislation'), title: 'Legislation',
+      kind: 'data', crumbs: T.trail('policy', 'Laws and who decides'), title: 'Laws and who decides',
       answer: 'Colorado housing bills at the Capitol, where Proposition 123 money went, and the federal and Colorado tax credit laws COHO tracks: ' + count('enacted') + ' enacted, ' + count('proposed') + ' proposed.',
       meta: '<span class="scope-tag">Checked ' + esc(m.last_verified) + '</span> Next review by ' + esc(m.review_by) + '. Status links go to official federal or Colorado sources.',
       facts: byStatus.map(function (r) { return { value: num(r[1]), label: r[0], source: 'Official legislative sources', href: LIVE + 'housing-legislation-2026.html' }; })

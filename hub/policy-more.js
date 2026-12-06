@@ -957,7 +957,7 @@
     ['#/digest', 'Sunday digest', 'This week in Colorado housing news, every item linked to its source.'],
     ['#/places/deep-dive', 'Colorado deep dive', 'Tax credit projects, QCTs and DDAs by county.'],
     ['#/places', 'Housing needs assessment', 'Housing need for any Colorado place.'],
-    ['#/market', 'Rental market check', 'Renters, rents, supply and a capture rate for a place. The full market analysis is for members.']
+    ['#/market', 'Rental market check', 'Renters, rents, supply and a capture rate for a place. The full market study is for members.']
   ];
   var newsBase = Shell.views.news;
   if (newsBase) Shell.views.news = function () {

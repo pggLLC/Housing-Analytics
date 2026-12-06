@@ -476,12 +476,12 @@
 
   function view() {
     var s = UI.load(FILES);
-    var crumbs = T.trail('deal', 'Tax credit equity markets');
-    if (!s.data) return T.head({ kind: 'data', crumbs: crumbs, title: 'Tax credit equity markets' }) + (s.error ? '<p class="callout">' + esc(s.error) + '</p>' : '<p role="status" class="note">Loading…</p>');
+    var crumbs = T.trail('deal', 'Tax credit prices');
+    if (!s.data) return T.head({ kind: 'data', crumbs: crumbs, title: 'Tax credit prices' }) + (s.error ? '<p class="callout">' + esc(s.error) + '</p>' : '<p role="status" class="note">Loading…</p>');
     var h = s.data.hist, b = s.data.bench, p = b.pricing, q = h.quarterly, now = q[q.length - 1], first = q[0];
     var co = p.by_state.CO, nc = p.by_region.north_central, qap = b.state_qap_pricing, a = analysisFor(s.data);
     return T.head({
-      kind: 'data', crumbs: crumbs, title: 'Tax credit equity markets',
+      kind: 'data', crumbs: crumbs, title: 'Tax credit prices',
       answer: 'Investors paid about ' + cents(now.nine) + ' for each dollar of 9% credit and ' + cents(now.four) + ' for 4% in ' + esc(now.quarter) + ', down from ' + cents(first.nine) + ' and ' + cents(first.four) + ' in ' + esc(first.quarter) + '.',
       meta: '<span class="scope-tag">Market context, not a quote</span> Novogradac splits 9% and 4% only nationally; for Colorado it gives one median for both. For a real deal, get a letter of intent from a syndicator.',
       facts: [

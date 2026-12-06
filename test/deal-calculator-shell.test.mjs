@@ -129,7 +129,7 @@ try {
       cols: (() => { const g = (id) => { const e = document.getElementById(id); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top + scrollY), w: Math.round(r.width) }; }; return { i: g('dc-inputs-col'), p: g('dc-pro-forma-col'), c: g('dc-capital-stack-col'), kids: document.getElementById('dc-calc-grid') ? document.getElementById('dc-calc-grid').children.length : 0 }; })(),
     }));
     const where = `deal-calculator.html at ${width}px`;
-    ok(/You are here/.test(m.here) && /Deal Calculator/.test(m.hereStep), `${where}: step 6 is not marked "You are here" (${m.hereStep})`);
+    ok(/You are here/.test(m.here) && /Deal calculator/i.test(m.hereStep), `${where}: step 6 is not marked "You are here" (${m.hereStep})`);
     ok(/Mesa County/.test(m.bar), `${where}: the bar does not name the county picked in the quick start`);
     ok(m.notice === 0, `${where}: "Choose a jurisdiction first" still shows with a county picked`);
     ok(m.banner === 0, `${where}: the "Analyzing" banner repeats the bar`);

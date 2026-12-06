@@ -289,7 +289,7 @@
   // (PMAMarketScoring.chfaQualifiedRenters, js/market-analysis-scoring.js; whole county, 1 to 3 bedrooms, the guide's
   // default sizes), run once for each size on its own, as a market study counts demand by unit type: each size is
   // weighted by the renters who fit it, qualify at the limit and can pay its rent. A household that fits two sizes counts
-  // for both. Only the resulting home counts are shown; the counts behind them belong to the member Market Analysis.
+  // for both. Only the resulting home counts are shown; the counts behind them belong to the members’ full market study.
   var mixCache = {};
   function marketMix(q, src, E) {
     var tiers = TIERS.filter(function (t) { return q.tiers[t] > 0; });
@@ -862,7 +862,7 @@
         '<span class="hint">' + esc(sizeNote) + (q.mix === 'market' && !mix && units > 0 ? ' The market mix is not available here, so every home is priced as a 2-bedroom.' : '') + '</span></label>' +
         help('mix', 'How many bedrooms the homes have. Rent limits rise with bedrooms, so this moves the rent more than anything else here. ' +
           '“Suggested for this market” sizes the homes to the renters in this county, or in the town you picked when its figures are reliable enough, who qualify at your income limits and can pay each size’s rent, the way CHFA’s market study rules count them. Change it if a market study for the site says otherwise.',
-          'Census ACS 2020-2024 and HUD CHAS 2018-2022 renter households; <a href="' + esc(data.rules && data.rules.sources && data.rules.sources.S5 ? data.rules.sources.S5.url : '') + '">CHFA 2027-2028 Qualified Allocation Plan</a>, Appendix A, Market Study Guide; rents assume 1.5 people a bedroom, <a href="' + IRC + '">26 U.S.C. 42(g)(2)(C)</a>. The full market analysis is a member tool.') + '</div>' +
+          'Census ACS 2020-2024 and HUD CHAS 2018-2022 renter households; <a href="' + esc(data.rules && data.rules.sources && data.rules.sources.S5 ? data.rules.sources.S5.url : '') + '">CHFA 2027-2028 Qualified Allocation Plan</a>, Appendix A, Market Study Guide; rents assume 1.5 people a bedroom, <a href="' + IRC + '">26 U.S.C. 42(g)(2)(C)</a>. The full market study is a member tool.') + '</div>' +
       '<div class="field-wrap"><label class="field">Land cost ($)<input name="quick:land" type="number" min="0" step="50000" inputmode="numeric" placeholder="example: 5% of cost" value="' + (q.land != null && isFinite(q.land) ? esc(String(q.land)) : '') + '"' + (landProblem(q.land, q.tdc) ? ' aria-invalid="true" aria-describedby="quick-land-why"' : '') + '>' +
         (landProblem(q.land, q.tdc) ? '<span class="hint warn" id="quick-land-why">' + esc(landProblem(q.land, q.tdc)) + '</span>' : tdcPer) + '</label>' +
         help('land', 'What the land costs, inside the total development cost. Enter 0 if it is donated. Land never earns tax credits, so the more of the cost that is land, the smaller the credit. Leave it blank to use the example budget’s 5%.',
@@ -1027,9 +1027,9 @@
     unkeep();
     follow();
     var sale = kind === 'sale' && global.LabDealQuickSale;
-    var tabs = global.LabDealQuickSale ? '<div class="seg quick-kind" role="group" aria-label="Kind of deal">' + [['rental', 'Rental tax credit'], ['sale', 'Homes for sale']].map(function (k) {
-      return '<button type="button" data-quick-kind="' + k[0] + '" aria-pressed="' + ((sale ? 'sale' : 'rental') === k[0]) + '">' + k[1] + '</button>';
-    }).join('') + '</div>' : '';
+    var tabs = global.LabDealQuickSale ? global.LabTpl.seg('Kind of deal', [['rental', 'Rental tax credit'], ['sale', 'Homes for sale']].map(function (k) {
+      return { label: k[1], attrs: ' data-quick-kind="' + k[0] + '"', current: (sale ? 'sale' : 'rental') === k[0] };
+    }), '', 'quick-kind') : '';
     if (sale) return '<section class="tool-section quick" aria-labelledby="quick-title"><h2 id="quick-title">Quick estimate: homes for sale</h2>' + tabs +
       '<p>Can buyers afford what the homes cost to build? Pick a county, a cost, the homes and the buyers’ income. No project needed.</p>' + global.LabDealQuickSale.view() + '</section>';
     var head = '<section class="tool-section quick" aria-labelledby="quick-title"><h2 id="quick-title">Quick estimate: rental tax credit deal</h2>' + tabs +

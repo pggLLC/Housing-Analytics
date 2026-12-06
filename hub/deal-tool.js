@@ -93,9 +93,9 @@
 
   function view() {
     return T.head({
-      kind: 'tool', crumbs: T.trail('deal', 'Deal Calculator'), title: 'LIHTC Deal Calculator',
+      kind: 'tool', crumbs: T.trail('deal', 'Deal calculator'), title: 'Deal calculator', step: { at: '#/deal-calculator', geoid: inAddress() || undefined },
       answer: 'Does a Colorado Low-Income Housing Tax Credit (LIHTC) deal pencil? Start with a quick estimate for a 9% or 4% rental deal, or homes for sale, then enter every line to see the sources and uses, tax credits, debt and the funding gap.'
-    }) + (global.LabHna ? global.LabHna.stepPath(true, '#/deal-calculator', inAddress() || undefined) : '') +
+    }) +
       (global.LabDealQuick ? global.LabDealQuick.view() : '') +
       // One quick estimate, here; the full page is the full pro forma (one-home proposal item 5, paul 18 Nov).
       next() +

@@ -52,11 +52,11 @@
         { label: "Full market study",       href: "deal-market-analysis.html",           desc: "Step 3, market check: score a site and its market area (members)" },
         { label: "Scenario Builder",        href: "hna-scenario-builder.html",      desc: "Step 2 (optional): 20-year demographic projections" },
         { label: "Funding Sources",         href: "places-hub.html#/places/deep-dive?tab=funding", desc: "Colorado programs that fit your project" },
-        { label: "Deal Calculator",         href: "deal-calculator.html",           desc: "Step 4: LIHTC pro forma & capital stack" },
+        { label: "Deal calculator",         href: "deal-calculator.html",           desc: "Step 4: LIHTC pro forma & capital stack" },
         { label: "Recommendation",          href: "recommendation.html",            desc: "Step 5: What the steps add up to" },
         { label: "— For-Sale / Ownership —", isHeader: true },
         { label: "Ownership Need",           href: "housing-needs-assessment.html#affordable-ownership-need-section", desc: "Who can afford to buy, and what is missing" },
-        { label: "For-Sale Market Study",    href: "for-sale-market-study.html",     desc: "Demand, capture, absorption, land disposition" },
+        { label: "Full for-sale market study", href: "for-sale-market-study.html",     desc: "Demand, capture, absorption, land disposition" },
         { label: "For-sale deal calculator", href: "for-sale-calculator.html",                        desc: "Per-unit subsidy gap for deed-restricted homes" },
         { label: "Land Value & Negotiation", href: "land-value.html",                desc: "Comps and a land bid, for rental or for-sale" },
       ]

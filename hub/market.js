@@ -72,14 +72,14 @@
   // The place picker both pages open on: no figures until a place is chosen (as the HNA starts, paul 26 Oct).
   // before: a block above the place search (the Market check's site box); the search then reads as the other way in.
   // bar: drawn under the title and above everything else (the step bar on a step page opened with no place).
-  function picker(route, title, answer, q, menu, before, bar) {
+  function picker(route, title, answer, q, menu, before, step) {
     var hits = q ? Shell.catalog().entries.filter(function (e) { return e.geoid; }).filter(Shell.matches(q)).slice(0, 12) : [];
     // The place this browser is already working on (paul, 26 Nov 2026: the step bar said "Working on: Salida" above an
     // empty picker). One tap opens it; it never opens on its own, so the examples and another place stay one tap away.
     var S = global.LabStep, w = S && S.working ? S.working() : null;
     var mine = w ? '<div class="sp-mine"><p>You are working on <strong>' + esc(w.label) + '</strong>.</p>' +
       '<a class="button-link" href="#/' + route + '?g=' + encodeURIComponent(w.geoid) + '">' + esc(title) + ' for ' + esc(w.label) + ' \u2192</a></div>' : '';
-    return T.head({ kind: 'tool', crumbs: T.trail(menu || 'deal', title), title: title, answer: answer }) + (bar || '') + (before || '') + mine +
+    return T.head({ kind: 'tool', crumbs: T.trail(menu || 'deal', title), title: title, answer: answer, step: step }) + (before || '') + mine +
       '<form class="search" role="search" data-pick="' + route + '"><label for="' + route + '-q">' + (before ? 'Or a whole jurisdiction: town, city or county' : w ? 'Or pick another jurisdiction' : 'Pick a jurisdiction: town, city or county') + '</label>' +
       '<input id="' + route + '-q" name="q" type="search" autocomplete="off" data-place-picker="Pick a place" value="' + esc(q || '') + '" placeholder="For example Fruita or Mesa County"></form>' +
       (q ? (hits.length ? '<ul class="route-list">' + hits.map(function (e) { return '<li><a href="#/' + route + '?g=' + esc(e.geoid) + '">' + esc(e.label) + '</a></li>'; }).join('') + '</ul>'
@@ -221,7 +221,17 @@
   function market(params) {
     var g = params.get('g');
     // A site first (paul, 15 Nov 2026: "Market check should allow a site (address)"), then a whole town or county.
-    if (!g) return picker('market', 'Rental market check', 'Renters, rents, tax credit supply and a capture rate for a site or any Colorado place, from public data.', params.get('q'), null, siteFormHtml('', null, true));
+    // One way to start (new-visitor test, 6 Dec 2026): with a place already picked the check opens on it, and "Change
+    // area" (pick=1) comes back here; with none, one box takes a town, county or address, with one button.
+    var S = global.LabStep, w = S && S.working ? S.working() : null;
+    if (!g && w && !params.get('pick')) {
+      history.replaceState(null, '', '#/market?g=' + encodeURIComponent(w.geoid));
+      params = mp(); g = w.geoid;
+    }
+    if (!g) return T.head({ kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Market check', href: '#/market?pick=1' }]), title: 'Rental market check', step: freeStep('#/market'),
+      answer: 'Renters, rents, tax credit supply and a capture rate for a site or any Colorado place, from public data.' }) +
+      siteFormHtml('', null, true) +
+      '<p class="note">Or start with an example: <a href="#/market?g=0828745">Fruita</a>, <a href="#/market?g=08077">Mesa County</a>, <a href="#/market?g=0812045">Carbondale</a>.</p>';
     var s = gather(g, 'Rental market check');
     if (s.html) return s.html;
     if (global.LabHna && global.LabHna.setWorking) global.LabHna.setWorking(g); // the market check's place becomes the working place
@@ -243,32 +253,33 @@
     ];
     var county = siteCounty(params, s);
     var head = lead ? T.head({
-      kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Pick a place', href: '#/market' }]), title: 'Rental market check: ' + siteTitle(site),
-      answer: esc(siteWhere(site, s, county)) + siteTag(params, site) + ' <a href="#/market">Change site</a>',
+      kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Market check', href: '#/market' }]), title: 'Rental market check: ' + siteTitle(site), step: freeStep('#/market', g),
+      // One plain line says what is checked and where (paul, 6 Dec 2026: "the market analysis can be related to a place or a town, its confusing").
+      answer: 'This checks the market around the site you picked, ' + esc(siteTitle(site)) + '. <a href="#/market?pick=1">Change area</a>' + '<br>' + esc(siteWhere(site, s, county)) + siteTag(params, site),
       meta: '<span class="scope-tag">Free screen, not a market study</span> <span data-mk-area-scope>' + esc(areaScope(null)) + '</span> Town and county figures follow for comparison.',
       aside: siteFacts(site, units, tier, cap, county, popOf(params) === 'older') +
-        '<div class="actions mk-lead-actions"><a class="button-link" href="' + esc(maHref) + '" rel="noopener">Full Market Analysis for this site ↗</a>' +
+        '<div class="actions mk-lead-actions"><a class="button-link" href="' + esc(maHref) + '" rel="noopener">Full market study for this site ↗</a>' +
         '<a class="button-link secondary" href="' + esc(useHere(params)) + '">Use this site in a project</a></div>' +
-        (popOf(params) === 'older' ? '<p class="note">The full Market Analysis counts family renters for now; the older-adult count is on this page.</p>' : '')
+        (popOf(params) === 'older' ? '<p class="note">The full market study counts family renters for now; the older-adult count is on this page.</p>' : '')
     }) + tractSection(params, s, g) : T.head({
-      kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Pick a place', href: '#/market' }]), title: 'Rental market check: ' + s.entry.label,
-      answer: 'Who rents here, what they can pay, how rents compare with what a tax credit home can charge, how much tax credit housing the county has, and the capture rate a project would need.',
+      kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Market check', href: '#/market' }]), title: 'Rental market check: ' + s.entry.label, step: freeStep('#/market', g),
+      answer: 'This checks the market around ' + esc(s.entry.label) + ', the place you are working on (no site picked). <a href="#/market?pick=1">Change area</a><br>Who rents here, what they can pay, how rents compare with what a tax credit home can charge, how much tax credit housing the county has, and the capture rate a project would need.',
       meta: '<span class="scope-tag">Free screen, not a market study</span> Town figures are for ' + esc(s.entry.label) + '. Supply and the tax credit rent limit are county-wide, the closest public stand-in for a market area.',
       facts: facts
     });
-    return head + freeStepBar('#/market', g) +
+    return head +
       '<h2>Renters and the homes priced for them</h2>' + (s.place ? Pl.gapChart(s.place, null, s.d) : '<p class="note">The income gap file has no row for this place.</p>') +
       '<h2>Rents</h2>' + rent.fig +
       '<h2>Tax credit supply in ' + esc(s.countyName) + '</h2>' + supply.html +
       '<h2>Capture rate</h2>' + cap.html +
       '<h2 id="mk-pma">Draw the market area</h2>' +
-      '<p>' + (lead ? 'The figures at the top use the census tracts COHO suggests round the site; the capture rate above uses the whole county. ' : 'This screen uses the whole county. ') + 'A CHFA market study needs a primary market area drawn round the site from whole census tracts; CHFA does not accept a radius. The full Market Analysis draws it: place the site, add or drop tracts, and note the natural barriers, school districts, town lines or commute patterns that justify the edge. Demand by income and bedroom size, capture and nearby comparables then count only what is inside it.</p>' +
-      '<p><a href="' + esc(maHref) + '" rel="noopener">Open the full Market Analysis and draw the market area ↗</a></p>' +
+      '<p>' + (lead ? 'The figures at the top use the census tracts COHO suggests round the site; the capture rate above uses the whole county. ' : 'This screen uses the whole county. ') + 'A CHFA market study needs a primary market area drawn round the site from whole census tracts; CHFA does not accept a radius. The full market study draws it: place the site, add or drop tracts, and note the natural barriers, school districts, town lines or commute patterns that justify the edge. Demand by income and bedroom size, capture and nearby comparables then count only what is inside it.</p>' +
+      '<p><a href="' + esc(maHref) + '" rel="noopener">Open the full market study and draw the market area ↗</a></p>' +
       '<p>Members can then start a <a href="' + CHFA_DRAFT + '" rel="noopener">CHFA-format market study ↗</a>: CHFA\u2019s nine sections in order, the tables public data can fill, six maps, and a Word file for a CHFA-approved analyst to finish. It supports the study; it is not the study CHFA accepts.</p>' +
       '<p class="metric-source">' + Pl.srcLine('CHFA Market Study Guide, Appendix A to the 2027–28 QAP (adopted 25 September 2026, approved 23 October 2026)', 'https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US') + '</p>' +
       (lead ? '' : tractSection(params, s, g)) +
       useSection(params, s, g) +
-      T.next('Next', [{ href: '#/report?g=' + encodeURIComponent(g), label: 'Free report for ' + s.name }, { href: maHref, label: 'Full Market Analysis ↗', secondary: true }, { href: '#/for-sale?g=' + encodeURIComponent(g), label: 'For-sale and ownership here', secondary: true }]);
+      T.next('Next', [{ href: '#/report?g=' + encodeURIComponent(g), label: 'Free report for ' + s.name }, { href: maHref, label: 'Full market study ↗', secondary: true }, { href: '#/for-sale?g=' + encodeURIComponent(g), label: 'For-sale and ownership here', secondary: true }]);
   }
 
   // ---- For-sale and ownership ----------------------------------------------------------------
@@ -301,11 +312,11 @@
 
   // On the public site the free Market check is step 4 and, for for-sale homes, the free For-sale page is too, so they
   // draw the step bar (3 Dec 2026). On the member site the full tools are those steps, so these pages draw none.
-  function freeStepBar(route, g) {
-    var S = global.LabStep;
-    if (!S || !S.path || !(Shell.memberOnly && Shell.memberOnly())) return '';
-    if (route === '#/for-sale' && S.product() !== 'for-sale') return '';
-    return S.path(true, route, /^08\d{3}(\d{2})?$/.test(String(g)) ? String(g) : undefined);
+  // The step these pages are, for the shared page top (T.head draws the bar). The Buyer market check is step 3 on
+  // the for-sale path whatever product was picked (paul, 6 Dec 2026: every step page has the same bar).
+  function freeStep(route, g) {
+    if (!(Shell.memberOnly && Shell.memberOnly())) return undefined;
+    return { at: route, geoid: /^08\d{3}(\d{2})?$/.test(String(g)) ? String(g) : undefined };
   }
   // How many local renter households could buy at a price (paul, 3 Dec 2026: a simple free version of each step). A
   // floor, not a forecast: each household is counted at the bottom of its income band, so it can pay at least what
@@ -398,7 +409,7 @@
 
   function forSale(params) {
     var g = params.get('g');
-    if (!g) return picker('for-sale', 'Buyer market check', 'What households at each income can pay for a home, against what homes cost, and how shared-equity resale formulas play out. Free.', params.get('q'));
+    if (!g) return picker('for-sale', 'Buyer market check', 'What households at each income can pay for a home, against what homes cost, and how shared-equity resale formulas play out. Free.', params.get('q'), 'deal', '', freeStep('#/for-sale'));
     var s = gather(g, 'Buyer market check');
     if (s.html) return s.html;
     var V = global.LabViz, OF = global.OwnershipFinance, OR = global.OwnershipResale;
@@ -445,19 +456,19 @@
     ];
     var rec = val(s.c, 'ownership_need_recommendation');
     return T.head({
-      kind: 'tool', crumbs: T.trail('deal', 'Buyer market check', [{ label: 'Pick a place', href: '#/for-sale' }]), title: 'Buyer market check: ' + s.entry.label,
+      kind: 'tool', crumbs: T.trail('deal', 'Buyer market check', [{ label: 'Market check', href: '#/for-sale' }]), title: 'Buyer market check: ' + s.entry.label, step: freeStep('#/for-sale', g),
       answer: 'Who can buy here, how far each income falls short of the typical home, and how deed-restricted resale formulas keep homes affordable.',
       meta: '<span class="scope-tag">Free screen, not a for-sale study</span>' + (rec ? ' The HNA reads this place as: ' + esc(rec) + '.' : ''),
       facts: facts.filter(Boolean)
-    }) + freeStepBar('#/for-sale', g) +
+    }) +
       '<h2>Who the homes are priced for</h2>' + (reach || '<p class="note">No home value or income limit is published for this place.</p>') +
       buyerPart(s, r, (function () { var v = +params.get('p'); return v >= 50000 && v <= 2000000 ? Math.round(v) : (sold ? sold.median : home || at80 || 300000); })(), sold) +
       limitsPart(s, r) +
       '<h2>What happens when an owner sells</h2>' + lines +
       '<h2>The resale formulas, side by side</h2>' + cards +
       '<p class="note">' + esc(OR.SCREENING_CAVEAT) + '</p>' +
-      '<div class="callout">This is the free Buyer market check. The For-sale market study (members) goes further for one project: land structures, resale settlements, effective demand and capture.</div>' +
-      T.next('Next', [{ href: '#/report?g=' + encodeURIComponent(g), label: 'Free report for ' + s.name }, { href: LIVE + 'for-sale-market-study.html' + (/^\d{5,7}$/.test(String(g)) ? '?geoid=' + encodeURIComponent(g) : ''), label: 'For-sale market study (members) ↗', secondary: true }, { href: '#/market?g=' + encodeURIComponent(g), label: 'Market check here', secondary: true }, { href: '#/assistance', label: 'Help for homebuyers', secondary: true }]);
+      '<div class="callout">This is the free Buyer market check. The full for-sale market study (members) goes further for one project: land structures, resale settlements, effective demand and capture.</div>' +
+      T.next('Next', [{ href: '#/report?g=' + encodeURIComponent(g), label: 'Free report for ' + s.name }, { href: LIVE + 'for-sale-market-study.html' + (/^\d{5,7}$/.test(String(g)) ? '?geoid=' + encodeURIComponent(g) : ''), label: 'Full for-sale market study (members) ↗', secondary: true }, { href: '#/market?g=' + encodeURIComponent(g), label: 'Market check here', secondary: true }, { href: '#/assistance', label: 'Help for homebuyers', secondary: true }]);
   }
 
   // ---- Site and market area, for a project (walkthrough, 14 Nov 2026) ---------------------------
@@ -629,12 +640,14 @@
   // Market check's first screen, where it is the first way in rather than an option under a place.
   function siteFormHtml(g, site, start) {
     return '<form class="stack' + (start ? ' search mk-start' : '') + '" data-mk-site="' + esc(g) + '" autocomplete="off">' +
-      '<label for="mk-site-q">' + (start ? 'A site: its address' : 'Site address') + '</label>' +
-      '<div class="dm-search-row"><input id="mk-site-q" name="mkq" type="search" data-geo-suggest value="' + esc(site ? site.label : '') + '" placeholder="e.g. 250 N 5th St, Grand Junction" aria-describedby="mk-site-help"><button type="submit">Find</button></div>' +
+      '<label for="mk-site-q">' + (start ? 'A town, county or site address' : 'Site address') + '</label>' +
+      '<div class="dm-search-row"><input id="mk-site-q" name="mkq" type="search"' + (start ? ' data-place-picker="Pick a place"' : ' data-geo-suggest') + ' value="' + esc(site ? site.label : '') + '" placeholder="' + (start ? 'e.g. Fruita, Mesa County or 250 N 5th St, Grand Junction' : 'e.g. 250 N 5th St, Grand Junction') + '" aria-describedby="mk-site-help"><button type="submit">' + (start ? 'Check' : 'Find') + '</button></div>' +
       // Or where you are, or a tap on a map (LabPickSite): the county and town are worked out in the browser.
-      (global.LabPickSite ? '<div class="actions mk-pick"><button type="button" class="button-link secondary" data-mk-pick="locate">Use my location</button>' +
+      // The start screen keeps to one box and one button; where you are and a tap on the map wait on the result page's
+      // site box, a step later.
+      (global.LabPickSite && !start ? '<div class="actions mk-pick"><button type="button" class="button-link secondary" data-mk-pick="locate">Use my location</button>' +
         '<button type="button" class="button-link secondary" data-mk-pick="map">Pick on the map</button></div>' : '') +
-      '<p class="note" id="mk-site-help">' + (start ? '' : 'Optional. ') + 'Addresses go to the free <a href="https://geocoding.geo.census.gov/geocoder/" rel="noopener">US Census Geocoder</a> when you press Find, and to <a href="https://nominatim.openstreetmap.org/" rel="noopener">OpenStreetMap</a> if Census has no match.' + (start ? ' The town and county are worked out in your browser.' : '') + '</p>' +
+      '<p class="note" id="mk-site-help">' + (start ? '' : 'Optional. ') + 'Addresses go to the free <a href="https://geocoding.geo.census.gov/geocoder/" rel="noopener">US Census Geocoder</a> when you press ' + (start ? 'Check' : 'Find') + ', and to <a href="https://nominatim.openstreetmap.org/" rel="noopener">OpenStreetMap</a> if Census has no match.' + (start ? ' The town and county are worked out in your browser.' : '') + '</p>' +
       '<p class="mk-site-status note" aria-live="polite">' + (site ? 'Site: ' + esc(bareLabel(site.label)) + ' (' + site.lat.toFixed(5) + ', ' + site.lon.toFixed(5) + ').' + siteTag(mp(), site) : '') + '</p></form>';
   }
   function useSection(params, s, g) {
@@ -703,6 +716,18 @@
       ev.preventDefault();
       var text = form.mkq.value.trim(), say = function (t) { var el = form.querySelector('.mk-site-status'); if (el) el.textContent = t; };
       if (!text) { setParams({ site: null, sl: null, ss: null, sc: null, r: null }); return; }
+      // The start box takes a place name too: a name with no digits that matches Colorado places opens the place (one
+      // match, or an exact name), or lists the matches; anything else is looked up as an address.
+      if (form.dataset.mkSite === '' && !/\d/.test(text)) {
+        var hits = Shell.catalog().entries.filter(function (e) { return e.geoid; }).filter(Shell.matches(text)).slice(0, 12);
+        var exact = hits.filter(function (e) { return String(e.label).toLowerCase() === text.toLowerCase(); })[0];
+        if (exact || hits.length === 1) { location.hash = '#/market?g=' + encodeURIComponent((exact || hits[0]).geoid); return; }
+        if (hits.length) {
+          var st = form.querySelector('.mk-site-status');
+          if (st) st.innerHTML = 'Which one? <ul class="route-list">' + hits.map(function (e) { return '<li><a href="#/market?g=' + esc(e.geoid) + '">' + esc(e.label) + '</a></li>'; }).join('') + '</ul>';
+          return;
+        }
+      }
       if (!global.CohoGeocode) { say('The address lookup is not available on this page.'); return; }
       say('Looking up the address…');
       global.CohoGeocode.find(text).then(function (hit) {

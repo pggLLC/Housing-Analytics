@@ -49,7 +49,7 @@
   var FALLBACK_STEPS = [
     { key: 'jurisdiction',   label: 'Pick a place',                     href: 'select-jurisdiction.html' },
     { key: 'hsa',            label: 'Housing needs',     href: 'hna-what-housing-exists.html' },
-    { key: 'market',         label: 'Market study',                     href: 'deal-market-analysis.html' },
+    { key: 'market',         label: 'Market check',                     href: 'deal-market-analysis.html' },
     { key: 'deal',           label: 'Deal Calculator',                  href: 'deal-calculator.html' },
     { key: 'recommendation', label: 'Recommendation',                   href: 'recommendation.html' }
   ];

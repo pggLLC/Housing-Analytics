@@ -16,7 +16,7 @@
 
   // ---- Home --------------------------------------------------------------------------------------
   var TOOLS = [
-    ['1', 'Housing Needs Assessment', 'Who lives here, what they earn, what homes exist and how many more are needed.', '#/places', '#/place/0828745'],
+    ['1', 'Housing needs assessment', 'Who lives here, what they earn, what homes exist and how many more are needed.', '#/places', '#/place/0828745'],
     ['2', 'Rental market check', 'Renters, rents against the tax credit limit, supply and a capture rate.', '#/market', '#/market?g=0828745'],
     ['3', 'Buyer market check', 'What each income can pay for a home, and how resale formulas work.', '#/for-sale', '#/for-sale?g=0828745'],
     ['4', 'Free report', 'A printable needs and market summary for any place.', '#/report', '#/report?g=0828745']
@@ -174,7 +174,7 @@
   // the lab pages its next steps point to.
   var DOORS = [
     ['council', 'I work for a town or county', [['Pick your town: full needs assessment', '#/places'], ['Compare with other Colorado places', '#/places/ranking'], ['What other Colorado towns offer builders', '#/places/incentives'], ['How to get affordable homes built here', '#/places/attract-housing']]],
-    ['build', 'I develop housing', [['Where tax credit housing fits: Opportunity Finder', '#/finder'], ['Test a project: Deal Calculator', '#/deal-calculator'], ['Funding programs that fit', '#/places/deep-dive?tab=funding'], ['Pick your town: full needs assessment', '#/places']]],
+    ['build', 'I develop housing', [['Where tax credit housing fits: Opportunity finder', '#/finder'], ['Test a project: Deal calculator', '#/deal-calculator'], ['Funding programs that fit', '#/places/deep-dive?tab=funding'], ['Pick your town: full needs assessment', '#/places']]],
     ['operate', 'I run a housing authority or nonprofit', [['What a housing authority can do', '#/guide/housing-authority'], ['Homes at risk of losing affordability', '#/opportunity/preservation'], ['Resident services', '#/guide/resident-services'], ['Pick your town: full needs assessment', '#/places']]],
     ['fund', 'I fund, lend or invest', [['Where housing money goes', '#/money'], ['Colorado tax credit awards by year', '#/tax-credit-history'], ['Funded deals, one page each', '#/deals'], ['Pick your town: full needs assessment', '#/places']]],
     ['analyze', 'I research or report on housing', [['Pick your town: full needs assessment', '#/places'], ['Compare with other Colorado places', '#/places/ranking'], ['Sources and how we check them', '#/data/trust'], ['Every data source', '#/data/sources']]],
@@ -338,7 +338,7 @@
     if (!w) return cleared ? '<p class="hh-resume" id="hh-cleared" tabindex="-1">Place cleared. Pick a town or county to start again.</p>' : '';
     var g = w.geoid;
     return '<p class="hh-resume"><span>Continue where you left off:</span> <a href="#/place/' + esc(g) + '"><strong>' + esc(w.label) + '</strong>’s needs assessment</a> · ' +
-      '<a href="' + esc(onPlace('#/market', g)) + '">Rental market check</a> · <a href="' + esc(onPlace('#/deal-calculator', g)) + '">Deal Calculator</a> · ' +
+      '<a href="' + esc(onPlace('#/market', g)) + '">Rental market check</a> · <a href="' + esc(onPlace('#/deal-calculator', g)) + '">Deal calculator</a> · ' +
       '<a href="' + esc(homeHref(params, { town: g })) + '">Its headline figures</a> · ' + clearButton(params, w.label) + '</p>';
   }
   function firstMatch(q) {
@@ -391,6 +391,18 @@
     out.push(fact);
     return out;
   }
+  // The one number a resident or planner came for (new-visitor test, 6 Dec 2026): the place page's own headline, "X is
+  // short about N rental homes its lowest-income renters can afford and get", with the same HUD CHAS source. Towns
+  // only, as on the place page; a county card, or a town HUD does not count, shows none.
+  function shortLine(g) {
+    if (!Pl || !Pl.data || !Pl.placeFacts || !Pl.ladder || String(g).length === 5) return '';
+    var d = Pl.data().data, aa = d && d.aa, rec = aa && aa.places && aa.places[g];
+    if (!d || !rec || !rec.tiers) return '';
+    var f = Pl.placeFacts(g, d), vintage = (aa.meta && aa.meta.vintage) || '';
+    var h = f ? Pl.ladder(f, { tiers: rec.tiers, byRent: rec.homes_by_rent || null, vintage: vintage, burden: null }, 'head') : null;
+    if (!h || !h.text) return '';
+    return '<p class="ha-short"><strong>' + esc(h.text) + '</strong> <span class="metric-source"><a href="' + esc(Pl.SRC && Pl.SRC.chas || 'https://www.huduser.gov/portal/datasets/cp.html') + '">HUD CHAS ' + esc(vintage) + '</a></span></p>';
+  }
   function answer(params) {
     var g = params.get('town');
     if (!validPlace(g)) return '';
@@ -405,7 +417,7 @@
       : sq + '<dl class="ha-facts">' + afterSquare(facts, sq).map(function (f) {
           return '<div><dt>' + esc(f.label) + '</dt><dd><b>' + esc(f.value) + '</b> ' + esc(f.note) + ' <span class="metric-source">' + esc(f.source) + '</span></dd></div>';
         }).join('') + '</dl>';
-    return '<section class="home-answer" aria-labelledby="ha-h"><h2 id="ha-h">' + esc(label) + '</h2>' + body + duesFor(e, label) +
+    return '<section class="home-answer" aria-labelledby="ha-h"><h2 id="ha-h">' + esc(label) + '</h2>' + shortLine(g) + body + duesFor(e, label) +
       '<p class="actions"><a class="button-link" href="#/place/' + esc(g) + '">Open ' + esc(label) + '’s full needs assessment →</a></p>' +
       (d ? '<p class="hd-title">Next steps for you</p>' + doorLinks(d, g) : '') +
       // The old home page's own two extras for a picked place: its short profile page and its data file.
@@ -523,24 +535,24 @@
   }
 
   // The tools the old home page listed as quick links, each at its rebuilt page.
-  var QUICK = [['Needs Assessment', '#/places'], ['Compare', '#/places/ranking'], ['Opportunity Finder', '#/finder'], ['Preservation', '#/opportunity/preservation'],
-    ['Ownership Need', '#/for-sale'], ['For-Sale Market Study', '#/for-sale'], ['Rental market check', '#/market'], ['Deal Calculator', '#/deal-calculator'],
-    ['Scenario Builder', '#/places/scenario'], ['Recommendation', '#/recommendation'], ['Land Value', '#/opportunity/land-value'], ['Data Map', '#/data/map'], ['Data Trust Center', '#/data/trust']];
+  var QUICK = [['Needs assessment', '#/places'], ['Compare', '#/places/ranking'], ['Opportunity finder', '#/finder'], ['Preservation', '#/opportunity/preservation'],
+    ['Ownership need', '#/for-sale'], ['Buyer market check', '#/for-sale'], ['Rental market check', '#/market'], ['Deal calculator', '#/deal-calculator'],
+    ['Scenario builder', '#/places/scenario'], ['Recommendation', '#/recommendation'], ['Land value', '#/opportunity/land-value'], ['Data map', '#/data/map'], ['Data trust center', '#/data/trust']];
   function quick(g) {
     var seen = {};
-    return '<nav class="home-quick" aria-label="Jump to a tool"><p class="hd-ask">Jump to a tool</p><ul class="home-chips">' + QUICK.filter(function (x) { if (x[0] === 'Ownership Need') return false; if (seen[x[1]]) return false; seen[x[1]] = 1; return true; }).map(function (x) {
+    return '<nav class="home-quick" aria-label="Jump to a tool"><p class="hd-ask">Jump to a tool</p><ul class="home-chips">' + QUICK.filter(function (x) { if (x[0] === 'Ownership need') return false; if (seen[x[1]]) return false; seen[x[1]] = 1; return true; }).map(function (x) {
       return '<li><a href="' + esc(onPlace(x[1], g)) + '">' + esc(x[0]) + '</a></li>';
     }).join('') + '</ul></nav>';
   }
 
   // The five steps from a town to a deal (paul picked "5 steps", nav review 4 Dec 2026), each with what it does and the
-  // lab page that does it. The Opportunity Finder chooses a place and the scenario builder refines the need, so each
+  // lab page that does it. The Opportunity finder chooses a place and the scenario builder refines the need, so each
   // is a second link on its step's card ([label, route] at s[5]).
   var STEPS = [
-    ['Pick a place', 'Set the place for the analysis. It decides the income limits, HUD Fair Market Rents, QCT and DDA areas, Census figures and CHFA history used everywhere else. No place in mind yet? The Opportunity Finder compares Colorado places on need, recent CHFA investment, basis boost, size and local capacity, for a 4% bond or a 9% competitive deal.', '#/places', 'Pick a place', null, ['Find one with the Opportunity Finder', '#/finder']],
+    ['Pick a place', 'Set the place for the analysis. It decides the income limits, HUD Fair Market Rents, QCT and DDA areas, Census figures and CHFA history used everywhere else. No place in mind yet? The Opportunity finder compares Colorado places on need, recent CHFA investment, basis boost, size and local capacity, for a 4% bond or a 9% competitive deal.', '#/places', 'Pick a place', null, ['Find one with the opportunity finder', '#/finder']],
     ['Housing needs', 'Who needs housing: incomes, cost burden, renters and owners, the gap between what exists and what is needed, 10-year demand, and a recommended income mix. Growth scenarios compare 20-year forecasts under baseline, low and high growth; in Colorado, tax credit homes stay affordable for at least 30 years, 40 for 9% deals, so lenders and CHFA look for demand that lasts.', '#/place/0828745', 'Open Fruita’s assessment', ['CHFA 2027–28 QAP', 'https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US'], ['Change the forecast', '#/places/scenario']],
-    ['Rental market check', 'Renters and the homes priced for them, rents against the tax credit limit, tax credit supply and a capture rate, with a market area you can draw. CHFA requires a market study with every application. The full Market Analysis, which scores a site, is a member tool.', '#/market', 'Run a market check'],
-    ['Deal Calculator', 'Size the capital stack: credit equity, the permanent loan from net operating income, and the gap soft funding must fill. Compare 9% and 4% side by side, or size an ownership subsidy.', '#/deal-calculator', 'Open the Deal Calculator'],
+    ['Rental market check', 'Renters and the homes priced for them, rents against the tax credit limit, tax credit supply and a capture rate, with a market area you can draw. CHFA requires a market study with every application. The full market study, which scores a site, is a member tool.', '#/market', 'Run a market check'],
+    ['Deal calculator', 'Size the capital stack: credit equity, the permanent loan from net operating income, and the gap soft funding must fill. Compare 9% and 4% side by side, or size an ownership subsidy.', '#/deal-calculator', 'Open the deal calculator'],
     ['Recommendation', 'The earlier steps on one page: what the public data says the place needs, what you recorded, and what the data cannot answer. Prints for a council or a board.', '#/recommendation', 'See the recommendation']
   ];
   // A dated public source after a card's figures: [link text with its date, url].
@@ -1154,8 +1166,8 @@
   // sitemap.html's four groups and their pages, each opened in the lab where the lab has it.
   var SITEMAP = [
     ['Analysis tools', [['Housing needs assessment', 'County and town needs assessment', '#/places'], ['Select a jurisdiction', 'Choose a county, town or CDP', '#/places'], ['Place profiles', 'One page for every Colorado city, town and CDP', '#/places'],
-      ['Opportunity Finder', 'Rank places for tax credit opportunity (free version; full Finder for members)', '#/finder'], ['Compare places', 'Side-by-side comparison', '#/places/compare'], ['Rental market check', 'Market area and feasibility, free (the full Market Analysis is step 4 of Build a deal)', '#/market'],
-      ['Scenario builder', '20-year population and housing forecasts', '#/places/scenario'], ['Deal Calculator', 'Tax credit pro forma and capital stack', '#/deal-calculator'], ['Land value and negotiation', 'Market comps and residual land bid', '#/opportunity/land-value'],
+      ['Opportunity finder', 'Rank places for tax credit opportunity (free version; full Finder for members)', '#/finder'], ['Compare places', 'Side-by-side comparison', '#/places/compare'], ['Rental market check', 'Market area and feasibility, free (the full market study is for members)', '#/market'],
+      ['Scenario builder', '20-year population and housing forecasts', '#/places/scenario'], ['Deal calculator', 'Tax credit pro forma and capital stack', '#/deal-calculator'], ['Land value and negotiation', 'Market comps and residual land bid', '#/opportunity/land-value'],
       ['Colorado deep dive', 'Market signals, construction labor and costs, tax credit history, counties', '#/places/deep-dive']]],
     ['Dashboards', [['Economic dashboard', 'FRED economic indicators', '#/places/economy'], ['CHFA portfolio', 'CHFA tax credit projects', '#/opportunity/portfolio'], ['Where Colorado’s housing money goes', 'State housing awards by place and developer', '#/money'],
       ['Prop 123 land banking awards', 'Where Prop 123 has paid for land', '#/opportunity/land-banking'], ['Commuting and jobs', 'Who drives in to work, and the largest employers', '#/opportunity/commuting'], ['Preservation tracking', 'Federal subsidy contracts ending', '#/opportunity/preservation']]],

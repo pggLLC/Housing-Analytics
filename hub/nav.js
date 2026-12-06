@@ -44,16 +44,17 @@
     { id: 'deal', title: 'Build a deal', question: 'Where can homes be built, and does the deal pencil?', summary: 'For developers, lenders and investors, rent or own.', hub: '#/projects', views: ['opportunities', 'opportunity', 'finder', 'money', 'projects', 'project', 'homes', 'handoff', 'convert', 'financials', 'open-deal', 'open-calc', 'deal-calculator', 'sale-deal', 'use', 'deals', 'equity-pricing', 'pipeline', 'market', 'for-sale', 'recommendation', 'ic-summary', 'design'], groups: [
       { title: 'Rentals', about: 'Tax credit and other rental homes: market and deal.', items: [
         { placed: true, label: 'Rental market check', lab: '#/market', desc: 'Renters, rents and the share a project needs.' },
-        { placed: true, members: true, label: 'Market study', path: 'deal-market-analysis.html', desc: 'The full rental market study for one site.' },
-        { placed: true, label: 'Deal Calculator', lab: '#/deal-calculator', desc: 'Sources, uses, credits, debt and the gap.' }] },
+        { placed: true, members: true, label: 'Full market study', path: 'deal-market-analysis.html', desc: 'The full rental market study for one site.' },
+        { placed: true, label: 'Deal calculator', lab: '#/deal-calculator', desc: 'Sources, uses, credits, debt and the gap.' }] },
       { title: 'Homes for sale', about: 'Deed-restricted, land trust and shared-equity homes.', items: [
         { placed: true, label: 'Buyer market check', lab: '#/for-sale', desc: 'Free: who can buy here, recent sales and resale rules.', also: [
-          { members: true, label: 'For-sale market study', path: 'for-sale-market-study.html', desc: 'The full study for one project: buyer demand, capture and resale.' }] },
-        { label: 'For-sale deal calculator', lab: '#/sale-deal', desc: 'What buyers can pay, cost per home, and the gap.' }] },
+          { members: true, label: 'Full for-sale market study', path: 'for-sale-market-study.html', desc: 'The full study for one project: buyer demand, capture and resale.' }] },
+        { label: 'For-sale deal calculator', path: 'for-sale-calculator.html', desc: 'What buyers can pay, cost per home, and the gap.', also: [
+          { label: 'Quick for-sale estimate', lab: '#/sale-deal', desc: 'A first look at the gap per home, with a link to the full calculator.' }] }] },
       { title: 'Find a site', about: 'Where to build: towns, land and workers.', items: [
         { label: 'Find a site', lab: '#/opportunities', desc: 'Every site-finding tool and record set on one page.' },
         // The free finder first; the members' scored finder is its Ranked view (UX review, paul 6 Dec 2026).
-        { label: 'Opportunity Finder', lab: '#/finder', desc: 'Every town on the facts for 4% and 9% deals. Free.', also: [
+        { label: 'Opportunity finder', lab: '#/finder', desc: 'Every town on the facts for 4% and 9% deals. Free.', also: [
           { members: true, label: 'Ranked view', path: 'lihtc-opportunity-finder.html', desc: 'One weighted score per town, with weights you set.' }] },
         { label: 'Land value', lab: '#/opportunity/land-value', desc: 'Estimate a site’s land value and a negotiation range.' },
         { label: 'Commuting and jobs', lab: '#/opportunity/commuting', desc: 'Where workers live, where jobs are, and top employers.' }] },
@@ -116,10 +117,10 @@
   // in the same order and under the same names as the step bar (site/step-bar.js PATH). sub: an optional part.
   // Step 3's link is the free check, with the members' full study under it.
   var PATH = [
-    { step: 0, label: 'Pick a place', lab: '#/places', desc: 'A town or county.', sub: { label: 'Opportunity Finder', lab: '#/finder' } },
+    { step: 0, label: 'Pick a place', lab: '#/places', desc: 'A town or county.', sub: { label: 'Opportunity finder', lab: '#/finder' } },
     { step: 1, placed: true, placePage: true, label: 'Housing needs', lab: '#/place/0828745', desc: 'Need by income level. Summary free; chapters for members.', sub: { label: 'Growth scenarios', lab: '#/places/scenario', placed: true } },
-    { step: 2, placed: true, label: 'Rental market check', lab: '#/market', desc: 'Renters, rents and the share a project needs.', sub: { label: 'Market study', path: 'deal-market-analysis.html', members: true, placed: true } },
-    { step: 3, placed: true, label: 'Deal Calculator', lab: '#/deal-calculator', desc: 'Sources, uses and the gap.' },
+    { step: 2, placed: true, label: 'Market check', lab: '#/market', desc: 'Renters, rents and the share a project needs.', sub: { label: 'Full market study', path: 'deal-market-analysis.html', members: true, placed: true } },
+    { step: 3, placed: true, label: 'Deal calculator', lab: '#/deal-calculator', desc: 'Sources, uses and the gap.' },
     { step: 4, placed: true, label: 'Recommendation', lab: '#/recommendation', desc: 'What the steps add up to, and how sure.' }];
   // Members, the fifth menu (paul picked option A, 4 Dec 2026: "Members becomes the fifth top menu"). Signed out it is one
   // link, "Member sign in". Signed in, it opens the member tools in the member menu's five groups, under the member
@@ -149,9 +150,9 @@
       { label: 'Compare market areas', mem: 'developer-pma-compare.html', desc: 'The analyst’s or CHFA’s tracts beside COHO’s best fit' },
       { label: 'Environmental screen', mem: 'developer-env-screen.html', desc: 'Public hazard records on and around a site' },
       { label: 'Commuters', mem: 'developer-commuters.html', desc: 'Who drives in, out and through a town or county' },
-      { label: 'Market study', mem: 'deal-market-analysis.html', desc: 'Market area, capture, rents and comparables for one site' },
+      { label: 'Full market study', mem: 'deal-market-analysis.html', desc: 'Market area, capture, rents and comparables for one site' },
       { label: 'For-sale study', mem: 'for-sale-market-study.html', desc: 'Buyer demand, capture and resale for one project' },
-      { run: 'Deal', label: 'Deal Calculator', mem: 'deal-calculator.html', desc: 'Build a deal and save it to your workbook' },
+      { run: 'Deal', label: 'Deal calculator', mem: 'deal-calculator.html', desc: 'Build a deal and save it to your workbook' },
       { label: 'Investor returns', mem: 'developer-investor-returns.html', desc: 'Credits, depreciation, exit taxes and the investor’s yield' },
       { label: 'State credit price', mem: 'developer-state-credit-price.html', desc: 'What Colorado deals expect per dollar of state credit' },
       { label: 'My partners', mem: 'developer-my-partners.html', desc: 'Your own list of lenders, investors and consultants' }] },
@@ -192,7 +193,9 @@
   // Signed in as a member: the page is served by the member site, which serves every page, public ones included, only
   // behind its sign-in. That is the same signal the member site's "Member ✓" (coho-backend js/member/member-mark.js)
   // stands on. LAB_SIGNED_IN lets the lab's checks and screenshots draw the signed-in menu.
-  var ON_MEMBER_SITE = /\.workers\.dev$/.test(String((global.location && global.location.hostname) || ''));
+  // The member site answers at two addresses while it moves to members.cohoanalytics.com (paul, 6 Dec 2026): the old
+  // *.workers.dev one and the new one. Either is the member site; the bare cohoanalytics.com never is.
+  var ON_MEMBER_SITE = /\.workers\.dev$|^members\.cohoanalytics\.com$/.test(String((global.location && global.location.hostname) || ''));
   var SIGNED_IN = ON_MEMBER_SITE || global.LAB_SIGNED_IN === true;
   var MEMBER_SITE = 'https://coho-backend.communityplanner.workers.dev/';
   function memberHref(file) { return (ON_MEMBER_SITE ? '/' : MEMBER_SITE) + file; }
@@ -391,8 +394,13 @@
       (m.id === 'members' ? '<a class="mega-hub" href="' + esc(memberHref(memberHome())) + '" data-hub="members">Member home →</a>' :
         // Every menu ends its intro with "All of …" (UX review, 6 Dec 2026: only two did; on the public site the
         // port hid the others, whose hubs are other pages).
-        (PORT ? PORT.href(m.hub) : m.hub) != null ? '<a class="mega-hub" href="' + esc(PORT ? PORT.href(m.hub) : m.hub) + '" data-hub="' + esc(m.views[0]) + '">All of ' + esc(m.title) + ' →</a>' : '') + '</div>' +
-      cols.join('') + '</div></div>';
+        // Get help's hub is its first line, Housing help, so it has no "All of" line above it (menu QA, 6 Dec 2026:
+        // rent help is the top line).
+        (PORT ? PORT.href(m.hub) : m.hub) != null && m.groups[0].items[0].lab !== m.hub ? '<a class="mega-hub" href="' + esc(PORT ? PORT.href(m.hub) : m.hub) + '" data-hub="' + esc(m.views[0]) + '">All of ' + esc(m.title) + ' →</a>' : '') + '</div>' +
+      cols.join('') +
+      // Signed in, Sign out is the Members menu's last line (paul, 6 Dec 2026: it sat loose and bold in the bar).
+      (m.id === 'members' ? '<p class="mega-signout"><a href="' + esc(memberHref('logout')) + '" data-signout="1">Sign out</a></p>' : '') +
+      '</div></div>';
   }
 
   // The fifth menu. Signed out: one link that says what it does (nav review, 4 Dec 2026: "Members" did not read as a
@@ -414,13 +422,21 @@
       return '<li class="menu' + (m.id === 'help' ? ' menu-help' : '') + '"><button type="button" class="menu-button" aria-expanded="false" aria-controls="mega-' + m.id + '" data-menu="' + m.id + '">' +
         esc(m.title) + '<span class="chev" aria-hidden="true"></span></button>' + panel(m) + '</li>';
     };
+    // Signed out, "Member sign in" is a plain item at the end, after Get help (paul, 6 Dec 2026: the boxed Members
+    // looked different from the other menus); signed in, Members is the fifth menu, before Get help.
+    var help = MENUS.filter(function (m) { return m.id === 'help'; }).map(li).join('');
     nav.innerHTML = '<ul class="menus">' +
-      MENUS.filter(function (m) { return m.id !== 'help'; }).map(li).join('') + membersMenu() +
-      MENUS.filter(function (m) { return m.id === 'help'; }).map(li).join('') + '</ul>' +
+      MENUS.filter(function (m) { return m.id !== 'help'; }).map(li).join('') +
+      (SIGNED_IN ? membersMenu() + help : help + membersMenu()) + '</ul>' +
       '<span class="nav-utilities">' +
+      // A real search field with an icon (UX review, 6 Dec 2026: "Search" was grey text). It opens the site's Search
+      // page with the words, as the link did without them.
       [['#/search', 'search', 'Search', 'nav-search']].map(function (u) {
         var to = PORT ? PORT.href(u[0]) : u[0];
-        return to == null ? '' : '<a href="' + esc(to) + '" data-hub="' + u[1] + '"' + (u[3] ? ' class="' + u[3] + '"' : '') + '>' + u[2] + '</a>';
+        return to == null ? '' : '<form class="nav-search-form" role="search" action="' + esc(to) + '"><label class="sr-only" for="nav-q">Search the site</label>' +
+          '<input id="nav-q" type="search" name="q" placeholder="Search" autocomplete="off">' +
+          '<button type="submit" aria-label="Search"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>' +
+          '<a class="nav-search" href="' + esc(to) + '" data-hub="' + u[1] + '" hidden>' + u[2] + '</a></form>';
       }).join('') + '</span>';
   }
 
@@ -491,6 +507,17 @@
     document.querySelectorAll('.menu-button').forEach(function (b) {
       if (m && b.dataset.menu === m.id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
+    // The section's name beside the logo where the menus are folded and there is room (paul, 6 Dec 2026: "you're not
+    // sure what page you are on"); the breadcrumb says the same to screen readers, so this is hidden from them.
+    var brand = document.querySelector('.site-header .brand');
+    if (brand) {
+      var sec = brand.parentNode.querySelector('.brand-section');
+      var onHome = /^(index\.html)?$/.test(file) && (!at || at === '#/' || at === '#');
+      if (m && !onHome) {
+        if (!sec) { sec = document.createElement('span'); sec.className = 'brand-section'; sec.setAttribute('aria-hidden', 'true'); brand.parentNode.insertBefore(sec, brand.nextSibling); }
+        sec.textContent = m.title;
+      } else if (sec) sec.parentNode.removeChild(sec);
+    }
     closeAll();
     refresh();
   }
@@ -513,7 +540,18 @@
     };
     if (global.MutationObserver) new MutationObserver(sheet).observe(nav, { attributes: true, attributeFilter: ['class'] });
     global.addEventListener('resize', sheet);
+    nav.addEventListener('submit', function (ev) {
+      var form = ev.target.closest && ev.target.closest('form.nav-search-form');
+      if (!form) return;
+      ev.preventDefault();
+      // The target comes from code, never from the page (CodeQL: DOM text reinterpreted as a URL).
+      var q = (form.querySelector('input[name="q"]') || {}).value || '', to = PORT ? PORT.href('#/search') : '#/search';
+      if (to == null) return;
+      location.href = to + (q.trim() ? (to.indexOf('?') > -1 ? '&' : '?') + 'q=' + encodeURIComponent(q.trim()) : '');
+    });
     nav.addEventListener('click', function (ev) {
+      // Sign out also forgets this tab's member key, as the member site's own Sign out does (member-mark.js).
+      if (ev.target.closest('a[data-signout]')) { try { global.sessionStorage.removeItem('ib-auth-v1'); } catch (e) { /* storage blocked */ } }
       var btn = ev.target.closest('button.menu-button');
       // The member site's menu may load after this file: take its groups the first time Members opens.
       // The redraw detaches the clicked button, so the page-level listener below would read this click as outside the
@@ -656,9 +694,10 @@
 // installs it, once. In the lab, and on the member site, nothing changes.
 (function () {
   if (typeof document === 'undefined' || !document.addEventListener || window.__cohoMemberRoute) return;
-  if (!/(^|\.)cohoanalytics\.com$/.test(location.hostname)) return;
+  // The member site itself (members.cohoanalytics.com, or the old workers.dev address) never routes through the chooser.
+  var MEMBER_HOSTS = /^(coho-backend\.communityplanner\.workers\.dev|members\.cohoanalytics\.com)$/;
+  if (!/(^|\.)cohoanalytics\.com$/.test(location.hostname) || MEMBER_HOSTS.test(location.hostname)) return;
   window.__cohoMemberRoute = true;
-  var MEMBER_HOST = 'coho-backend.communityplanner.workers.dev';
   var DAYS30 = 30 * 24 * 60 * 60 * 1000;
   function goesDirect() {
     try {
@@ -671,7 +710,7 @@
   window.__cohoMemberHref = function (to) {
     var u;
     try { u = new URL(to, location.href); } catch (err) { return to; }
-    if (u.hostname !== MEMBER_HOST || goesDirect() || /member-sign-in\.html$/.test(location.pathname)) return to;
+    if (!MEMBER_HOSTS.test(u.hostname) || goesDirect() || /member-sign-in\.html$/.test(location.pathname)) return to;
     return location.origin + '/member-sign-in.html#to=' + encodeURIComponent(u.href);
   };
   document.addEventListener('click', function (e) {
@@ -680,7 +719,7 @@
     if (!a || /member-sign-in\.html$/.test(location.pathname)) return;
     var u;
     try { u = new URL(a.href, location.href); } catch (err) { return; }
-    if (u.hostname !== MEMBER_HOST || goesDirect()) return;
+    if (!MEMBER_HOSTS.test(u.hostname) || goesDirect()) return;
     e.preventDefault();
     location.href = location.origin + '/member-sign-in.html#to=' + encodeURIComponent(u.href);
   });

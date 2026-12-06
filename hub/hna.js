@@ -1504,9 +1504,9 @@
 
     // The live page's market area tools moved to its Market Analysis page; the lab's is the Market check.
     function pmaLink() {
-      return '<h2>Primary market area and CHFA requirements</h2><p>Drawing the market area, CHFA’s market study requirements and the PMA checklist sit with the market check, where a site is tested.</p>' +
+      return '<h2>Primary market area and CHFA requirements</h2><p>Drawing the market area, CHFA’s market study requirements and the market area checklist sit with the market check, where a site is tested.</p>' +
         '<div class="actions"><a class="button-link" href="#/market?g=' + esc(geoid) + '">Rental market check for ' + esc(placeShort) + '</a>' +
-        '<a class="button-link secondary" href="' + esc(Pl.LIVE) + 'deal-market-analysis.html#maChfaRequirements">CHFA checklist in Market Analysis ↗</a></div>';
+        '<a class="button-link secondary" href="' + esc(Pl.LIVE) + 'deal-market-analysis.html#maChfaRequirements">CHFA checklist in the full market study ↗</a></div>';
     }
 
     // The live chapter's projection table, AMI mix and rent test (js/housing-need-projector.js, js/mix-check.js and
@@ -3257,10 +3257,11 @@
       answer: 'Housing Needs Assessment' + (county && county !== entry.label ? ' \u00b7 ' + esc(county) : ''),
       // The Summary answers first (fresh-eyes review, 23 Nov 2026: five controls sat above the first fact on a phone);
       // its data strength, ranges and labels fold together under the facts. The chapters keep them up top.
-      aside: tab === 'summary' ? '' : tools
-    }) +
+      aside: tab === 'summary' ? '' : tools,
       // The summary is a prose page: no step bar (reorg rule), the chapters one tab away.
-      lifted.strip + (tab === 'summary' ? '' : stepPath(false, null, geoid)) + nav + (FREE_TABS[tab] || locked(tab) || !Shell.memberTag ? '' : '<p class="member-tag-row">' + Shell.memberTag() + '</p>') + '<h2 class="tab-title">' + esc(current.title) + '</h2>' + focusTables(lifted.body) +
+      step: tab === 'summary' ? undefined : { away: false, at: null, geoid: geoid }
+    }) +
+      lifted.strip + nav + (FREE_TABS[tab] || locked(tab) || !Shell.memberTag ? '' : '<p class="member-tag-row">' + Shell.memberTag() + '</p>') + '<h2 class="tab-title">' + esc(current.title) + '</h2>' + focusTables(lifted.body) +
         (tab === 'summary' ? '<details class="place-about"><summary>About these figures: data strength, ranges and labels</summary>' + tools + '</details>' : '') + downloads(geoid, entry) + (tab === 'overview' ? shareCard(entry, place, county, locator(geoid, entry.label, fips, county, shared.data.counties), shareHud(geoid)) : '') + nextStep(geoid, tab, entry) +
       (global.LabStrength ? global.LabStrength.footnote() : '') +
       '<p class="note">Census figures are survey estimates with margins of error, which are wide for small places. Each figure names its agency, dataset and year. ' +
@@ -3380,7 +3381,7 @@
   // The workbook does give a chart in those sections its sheet; their tables and text are what neither file holds
   // (release check, 2 Dec 2026: the note said the workbook had no housing type, Prop 123 or bedroom sheets).
   var REPORT_HOLDS = 'Both carry the summary figures and charts: the workbook gives each chart on the page a sheet with its picture, and the PDF adds a map of where the place is and leaves out the age pyramid, senior growth, scenario, job trend and Proposition 123 charts. ' +
-    'Neither holds the tables and text of the maps (the interactive maps on this page), HUD and CHFA rent and income limit tables, rent triangulation, second homes and short-term rentals, special needs housing, Proposition 123 compliance, PMA delineation, renter need by bedroom count, affordable ownership need, housing type feasibility, Colorado market conditions or the housing action plan checklist: read those on this page.';
+    'Neither holds the tables and text of the maps (the interactive maps on this page), HUD and CHFA rent and income limit tables, rent triangulation, second homes and short-term rentals, special needs housing, Proposition 123 compliance, market area drawing, renter need by bedroom count, affordable ownership need, housing type feasibility, Colorado market conditions or the housing action plan checklist: read those on this page.';
   // On the public site the chapters are for members (paul, 2 Dec 2026, "Trim the free files"), so the two files are
   // the free summary: the builder is told so (__HNA_summaryEdition) and carries only what the Overview shows.
   var REPORT_HOLDS_FREE = 'Both are the free summary: the basics SB24-174 asks for, as figures and tables, with a map of where the place is and the income band chart. That is households, the existing stock, need by income, DOLA\u2019s Tables 1 to 4, jobs by pay, commuting and the law\u2019s check, with their sources. ' +

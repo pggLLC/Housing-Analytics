@@ -11,7 +11,8 @@
   var Shell = global.LabShell, T = global.LabTpl;
   var esc = Shell.esc;
   var VENDOR = global.LAB_VENDOR;
-  var LIVE_TOOL = 'https://cohoanalytics.com/deal-calculator.html?mode=ownership';
+  // The calculator's for-sale page (HA #3239), on this site when ported (LAB_LIVE is '' there).
+  var LIVE_TOOL = (global.LAB_LIVE != null ? global.LAB_LIVE : 'https://cohoanalytics.com/') + 'for-sale-calculator.html';
   var FILES = { hud: 'data/hud-fmr-income-limits.json', chfa: 'data/chfa-income-rent-limits-2026.json', programs: 'data/policy/developer-ownership-funding.json', resale: 'data/policy/resale-conventions.json' };
 
   // The live mode's own resale inputs, labels and defaults (deal-calculator.js, "Resident over time"), each with a
@@ -291,12 +292,11 @@
   }
 
   function view(params) {
-    var head = T.head({ kind: 'tool', crumbs: T.trail('deal', 'Homes for sale', [{ label: 'Deal Calculator', href: '#/deal-calculator' }]), title: 'Homes for sale',
-      answer: 'Does a for-sale project close? What each home costs against the price a buyer at the target income can pay, what may fill the gap, and what the public keeps when the home resells.' }) +
+    var head = T.head({ kind: 'tool', crumbs: T.trail('deal', 'Quick for-sale estimate', [{ label: 'Deal calculator', href: '#/deal-calculator' }]), title: 'Quick for-sale estimate', step: { at: '#/sale-deal', geoid: inAddress() || undefined },
       // The for-sale path's step 4 (Codex P2 on HA #3205): the shared step bar, so the path and its next step stay in view.
       // A place in the address becomes the working place, so the bar, its onward links and the County box name one place
-      // (Codex P2 on HA #3205, as deal-tool.js does for the rental calculator).
-      (global.LabHna && global.LabHna.stepPath ? global.LabHna.stepPath(true, '#/sale-deal', inAddress() || undefined) : '');
+      // (Codex P2 on HA #3205, as deal-tool.js does for the rental calculator). T.head draws it (one page top).
+      answer: 'Does a for-sale project close? What each home costs against the price a buyer at the target income can pay, what may fill the gap, and what the public keeps when the home resells.' });
     if (!Q()) return head;
     Q().load(); load();
     if (failed || Q().failed()) return head + '<p class="callout" role="status">The data did not load (' + esc(failed || Q().failed()) + ').</p>';
@@ -337,7 +337,7 @@
       '<section class="tool-section" aria-labelledby="sale-resale-h"><h2 id="sale-resale-h">When the home resells</h2><p>How each resale rule keeps the home affordable for the next buyer, after ' + esc(x['dc-own-resale-years'] || '5') + ' years, in a falling, steady and rising market.</p>' + resaleTable(r) + '</section>' +
       '<p class="note">Calculated by the COHO Deal Engine for homes for sale. Funding programs checked ' + esc(data.programs.meta && data.programs.meta.last_verified || '') + '. Screening only, not underwriting.</p>' +
       // Step 5 is next on the for-sale path, as on the rental one (Codex P2 on HA #3205).
-      T.next('Next', [{ href: '#/recommendation', label: 'Recommendation →' }, { href: '#/for-sale', label: 'For-sale market study', secondary: true }, { href: LIVE_TOOL, label: 'Every for-sale input on the full Deal Calculator ↗', secondary: true }, { href: '#/deal-calculator', label: 'Back to the Deal Calculator', secondary: true }]);
+      T.next('Next', [{ href: '#/recommendation', label: 'Recommendation →' }, { href: '#/for-sale', label: 'Buyer market check', secondary: true }, { href: LIVE_TOOL, label: 'Every for-sale input in the For-sale deal calculator ↗', secondary: true }, { href: '#/deal-calculator', label: 'Back to the Deal Calculator', secondary: true }]);
   }
 
   document.addEventListener('change', function (ev) {

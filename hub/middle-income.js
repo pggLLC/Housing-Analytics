@@ -134,7 +134,7 @@
     return sec('mi-calc', 'What the Deal Calculator does today',
       '<ul class="mi-list">' +
       '<li>Homes at 110% and 120% AMI are planning bands: their rents come from CHFA’s published tiers, and they earn no credit.</li>' +
-      '<li>MIHTC is not sized yet. A deal of only middle-income homes shows no credit equity. Sizing under CHFA’s adopted 2027 plan is being built; until then, size MIHTC by hand from the plan.</li>' +
+      '<li>The full Deal Calculator sizes MIHTC under CHFA’s adopted 2027 plan. Open “Middle-income credit (MIHTC)” and enter the MIHTC homes. It takes the least of the basis limit (30% of qualified basis, up to 40%, claimed over five years), the funding gap and the plan’s cost limit. The credit price is left blank for you to enter. Financials here does not size MIHTC yet, so use the full Deal Calculator for a MIHTC deal.' + src(['draft27']) + '</li>' +
       '<li>For Prop 123, choose the Prop 123 rent setting on the full Deal Calculator, with the program and any approved petition. Saved rent schedules use CHFA limits only.</li>' +
       '</ul>');
   }
