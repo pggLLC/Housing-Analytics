@@ -292,7 +292,10 @@
     if (!unavailable(t.projectGap)) {
       result = t.subsidyPerUnit < 0
         ? 'Sales at these prices cover your cost, with ' + display(-t.subsidyPerUnit, 'money') + ' a home to spare.'
-        : 'Gap to build: <strong>' + display(t.projectGap, 'money') + '</strong> for the project, if higher-priced homes help pay for lower-priced ones.';
+        : 'Gap to build: <strong>' + display(t.projectGap, 'money') + '</strong> for the example project at your cost, if higher-priced homes help pay for lower-priced ones.';
+      // How we know (skeptic read): which example project, and the method, beside the figure.
+      var homes = model.derived.totalUnits;
+      result += ' <small class="ms-basis">Basis: the example project "' + esc(scenarioKey(model.scenario)) + '" (' + display(homes) + ' homes, its income groups and loan terms) and your cost per home. The gap is the total cost less what the homes sell for at the most each income group could pay, as worked out in section 1.</small>';
     } else {
       result = unavailable(t.tdcPerUnit)
         ? 'Enter your cost per home in step 2 to see the gap to build.'
@@ -565,7 +568,7 @@
       model.capture ? renderCapture(model) : notScreened('ms-s6', '6. How fast the homes might sell'),
       // On a phone the result line also stays at the foot of the screen while the sections scroll by (a copy for
       // the eye only; the card's own line is the one read out).
-      (function () { var bar = renderSteps(model, data).match(/<p class="ms-result-bar"[\s\S]*?<\/p>/); return bar ? bar[0].replace('class="ms-result-bar" role="status" aria-live="polite"', 'class="ms-result-bar ms-result-float" aria-hidden="true"').replace('<a href="#ms-s1">', '<a href="#ms-s1" tabindex="-1">') : ''; })()
+      (function () { var bar = renderSteps(model, data).match(/<p class="ms-result-bar"[\s\S]*?<\/p>/); return bar ? bar[0].replace(/ <small class="ms-basis">[\s\S]*?<\/small>/, '').replace('class="ms-result-bar" role="status" aria-live="polite"', 'class="ms-result-bar ms-result-float" aria-hidden="true"').replace('<a href="#ms-s1">', '<a href="#ms-s1" tabindex="-1">') : ''; })()
     ].join('');
     var preview = mount.ownerDocument.getElementById('marketStudyReportPreview');
     var download = mount.ownerDocument.getElementById('marketStudyReportDownload');

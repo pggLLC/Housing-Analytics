@@ -394,6 +394,9 @@ assert.strictEqual(pkg.scripts['test:market-study-page'], 'node test/market-stud
   field.dispatchEvent(new gapDom.window.Event('change', { bubbles: true }));
   assert(gapDom.mount.querySelector('[data-build-gap="ready"]'), 'cost entered -> gap shown');
   assert.strictEqual(gapDom.mount.querySelector('.ms-result-bar').getAttribute('data-build-gap-bar'), 'ready', 'cost entered -> the result line shows the gap');
+  // Codex P1 (skeptic read): the headline gap names the example project and the method beside it; the phone copy says "example project".
+  assert(/Basis: the example project ".+" \(\d[\d,]* homes/.test(gapDom.mount.querySelector('#ms-steps .ms-basis').textContent), 'the gap names its example project and home count');
+  assert(/example project/.test(gapDom.mount.querySelector('.ms-result-float').textContent), 'the phone copy says it is the example project');
   const priced = Page.buildModel(data, { tdcPerUnit: 400000 });
   priced.derived.bands.forEach((row) => {
     if (row.buildGapPerHome > 0) assert(s1().includes(money(row.buildGapPerHome)), 'band gap shown');
