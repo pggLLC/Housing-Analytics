@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T12:58:44.637Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T13:43:12.825Z. Do not edit by hand.
 
 ---
 
@@ -19,7 +19,7 @@
 | `article-fair-housing-rollback.html` | Fair Housing Without the Rulebook | COHO Analytics | 23.5 KB |
 | `article-federal-rule-changes.html` | Federal Rule Changes That Would Help Affordable Housing | COHO Analytics | 87.0 KB |
 | `article-pricing.html` | Tax Credit Equity Markets | COHO Analytics | 13.7 KB |
-| `census-dashboard.html` | Multifamily Lens | COHO Analytics | 17.4 KB |
+| `census-dashboard.html` | Multifamily Lens | COHO Analytics | 17.5 KB |
 | `chfa-portfolio.html` | CHFA Multifamily Portfolio | COHO Analytics | 43.1 KB |
 | `colorado-deep-dive.html` | Colorado Deep Dive | COHO Analytics | 229.8 KB |
 | `colorado-elections.html` | Colorado Elections &amp; Housing Policy | COHO Analytics | 21.1 KB |
@@ -51,7 +51,7 @@
 | `hna-comparative-analysis.html` | HNA Comparative Ranking | COHO Analytics | 37.6 KB |
 | `hna-scenario-builder.html` | Projection Scenario Builder | COHO Analytics | 43.3 KB |
 | `hna-what-households-can-afford.html` | What households can afford — Housing Needs Assessment | COHO Analytics | 153.4 KB |
-| `hna-what-housing-exists.html` | What housing exists — Housing Needs Assessment | COHO Analytics | 154.0 KB |
+| `hna-what-housing-exists.html` | What housing exists — Housing Needs Assessment | COHO Analytics | 154.1 KB |
 | `hna-what-to-do.html` | What to do about it — Housing Needs Assessment | COHO Analytics | 191.8 KB |
 | `hna-where-its-heading.html` | Where it&#x27;s heading — Housing Needs Assessment | COHO Analytics | 184.8 KB |
 | `hna-who-lives-here.html` | Who lives here — Housing Needs Assessment | COHO Analytics | 152.4 KB |
@@ -66,7 +66,7 @@
 | `land-value.html` | Land Value &amp; Negotiation | COHO Analytics | 20.4 KB |
 | `lihtc-allocations.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `lihtc-enhancement-ahcia.html` | AHCIA LIHTC Enhancement — Status Update | COHO Analytics | 17.3 KB |
-| `lihtc-guide-for-stakeholders.html` | LIHTC Basics | COHO Analytics | 78.9 KB |
+| `lihtc-guide-for-stakeholders.html` | LIHTC Basics | COHO Analytics | 79.0 KB |
 | `lihtc-opportunity-finder.html` | LIHTC Opportunity Finder | COHO Analytics | 142.9 KB |
 | `local-incentives.html` | Local Housing Incentives | COHO Analytics | 9.6 KB |
 | `market-analysis.html` | Full market study | COHO Analytics | 161.4 KB |
@@ -2085,7 +2085,7 @@
 
 ## Test Files
 
-870 test files found.
+872 test files found.
 
 | File | Size |
 |------|------|
@@ -2734,6 +2734,7 @@
 | `test/research-journal.test.mjs` | 9.7 KB |
 | `test/resident-services.test.mjs` | 12.1 KB |
 | `test/resort-programs.test.mjs` | 7.8 KB |
+| `test/retired-names.test.js` | 3.4 KB |
 | `test/runtime-contrast-scanner-errors.test.mjs` | 7.7 KB |
 | `test/runtime-contrast-scanner-fixtures.test.mjs` | 8.1 KB |
 | `test/sale-price-evidence-is-named.test.mjs` | 16.3 KB |
@@ -2743,6 +2744,7 @@
 | `test/second-homes-str.test.mjs` | 9.5 KB |
 | `test/semantic-label-guard.test.js` | 5.1 KB |
 | `test/send-test-email.js` | 6.2 KB |
+| `test/sentence-case.test.js` | 4.2 KB |
 | `test/shared-equity-brief.test.mjs` | 5.8 KB |
 | `test/shared-equity-lifecycle.test.js` | 20.3 KB |
 | `test/shared-money-format.test.js` | 6.8 KB |

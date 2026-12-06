@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T12:59:22.204457Z",
+  "generated": "2026-12-06T13:44:12.574315Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -1659,7 +1659,7 @@
     "data/hna/hna-views.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 14297
+      "bytes": 14295
     },
     "data/hna/home-value-cascade.json": {
       "featureCount": 64,
