@@ -214,11 +214,12 @@
      Previously --h1 went up to 2.6rem which made article + landing
      headings tower over other pages. Calmer scale = less "AI-busy". */
   /* Release 3 (6 Dec 2026): one type scale shared with the hub pages (hub/look.css holds the same tokens).
-     Classic pages are tool pages, so their title is --fs-title-tool. Earlier: h1 clamp(1.4rem, 3vw, 1.9rem),
+     A classic page title is --fs-title (answer, guide and article pages); tool pages (body.tool-page, body.member-page,
+     and the calculator and market pages through their own sheets) take --fs-title-tool. Earlier: h1 clamp(1.4rem, 3vw, 1.9rem),
      h2 clamp(1.05rem, 1.6vw, 1.25rem), h3 1rem, h4 0.92rem. */
   --fs-title: 36px; --fs-title-tool: 30px; --fs-figure: 26px;
   --fs-h2: 22px; --fs-h3: 18px; --fs-body: 16px; --fs-small: 14px; --fs-note: 13px;
-  --h1:  var(--fs-title-tool);
+  --h1:  var(--fs-title);
   --h2:  var(--fs-h2);
   --h3:  var(--fs-h3);
   --h4:  var(--fs-body);
@@ -434,8 +435,8 @@ html, body {
 body { font-size: var(--body); }
 /* Phones: the same steps as the hub pages (hub/look.css). */
 @media (max-width: 600px) { :root { --fs-title: 28px; --fs-title-tool: 26px; --fs-figure: 24px; --fs-h2: 20px; --fs-h3: 17px; } }
-/* Answer and landing pages that wear the shared chrome take the larger title. */
-body.chrome-page { --h1: var(--fs-title); }
+/* Tool pages take the smaller title (docs/palette.md in the lab: two h1 sizes). */
+body:is(.tool-page, .member-page) { --h1: var(--fs-title-tool); }
 
 /* ================================================================
    4. TYPOGRAPHY

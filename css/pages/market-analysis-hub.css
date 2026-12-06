@@ -1,3 +1,6 @@
+/* Release 3: a tool page, so the smaller title (css/site-theme.css). */
+:root { --h1: var(--fs-title-tool); }
+body:is(.tool-page, .member-page) { --h1: var(--fs-title-tool); }
 /* The full Market Analysis in the new pages' look (deal-market-analysis.html, written by
    scripts/build-market-analysis-hub.mjs from market-analysis.html).
 

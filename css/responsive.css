@@ -34,7 +34,7 @@ body {
 @media (max-width: 639px) {          /* < 640px — small mobile */
   :root {
     /* Release 3: phone steps come from the shared tokens (site-theme.css). */
-    --h1:    var(--fs-title-tool);
+    --h1:    var(--fs-title);
     --h2:    var(--fs-h2);
     --h3:    var(--fs-h3);
     --body:  var(--fs-body);

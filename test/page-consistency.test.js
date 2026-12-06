@@ -54,7 +54,7 @@ const drawsHeader = (html) => /<header class="site-header">|src="\/?js\/navigati
   ok(stale.length === 0, `the allow list only names pages that still lack the header (take out: ${stale.join(', ') || 'none'})`);
 
   // 3. One type scale (Release 3, 6 Dec 2026): classic pages take their heading sizes from the same tokens as the hub
-  //    pages, so a classic tool page title is 30px (26px on phones), never the old 30.4px clamp. Where hub/look.css
+  //    pages: an answer or guide title is 36px (28px on phones), a tool page title 30px (26px), never the old clamps. Where hub/look.css
   //    carries the tokens, both copies must agree.
   const theme = fs.readFileSync(path.join(ROOT, 'css/site-theme.css'), 'utf8');
   const tok = (css) => { const o = {}; const root = (/:root\s*\{([\s\S]*?)\n\}/.exec(css) || ['', css])[1];
@@ -62,9 +62,11 @@ const drawsHeader = (html) => /<header class="site-header">|src="\/?js\/navigati
   const want = { 'fs-title': '36px', 'fs-title-tool': '30px', 'fs-figure': '26px', 'fs-h2': '22px', 'fs-h3': '18px', 'fs-body': '16px', 'fs-small': '14px', 'fs-note': '13px' };
   const got = tok(theme);
   ok(Object.keys(want).every((k) => got[k] === want[k]), `site-theme.css type tokens match the scale (${JSON.stringify(got)})`);
-  ok(/--h1:\s*var\(--fs-title-tool\)/.test(theme) && /--h2:\s*var\(--fs-h2\)/.test(theme) && /--h3:\s*var\(--fs-h3\)/.test(theme),
-    'classic h1, h2 and h3 read the shared tokens (tool title 30px, h2 22px, h3 18px)');
+  ok(/--h1:\s*var\(--fs-title\)/.test(theme) && /body:is\(\.tool-page, \.member-page\) \{ --h1: var\(--fs-title-tool\); \}/.test(theme) && /--h2:\s*var\(--fs-h2\)/.test(theme) && /--h3:\s*var\(--fs-h3\)/.test(theme),
+    'classic h1, h2 and h3 read the shared tokens (title 36px, tool title 30px, h2 22px, h3 18px)');
   ok(/@media \(max-width: 600px\) \{ :root \{ --fs-title: 28px; --fs-title-tool: 26px;/.test(theme), 'phone titles step down to 28px and 26px');
+  for (const f of ['css/pages/market-analysis.css', 'css/pages/market-analysis-hub.css'])
+    ok(/:root \{ --h1: var\(--fs-title-tool\); \}/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), `${f}: the calculator and market pages take the tool title`);
   const resp = fs.readFileSync(path.join(ROOT, 'css/responsive.css'), 'utf8');
   ok(!/--h1:\s*clamp/.test(resp + theme), 'no page title size is set by a clamp outside the scale');
   const look = path.join(ROOT, 'hub/look.css');
