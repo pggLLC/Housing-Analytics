@@ -63,6 +63,12 @@ ok('other links are left alone', () => {
   assert.equal(p.click('https://cohoanalytics.com/index.html').prevented, false);
   assert.equal(p.click(['https:', '', 'other.example.org', 'coho-backend.communityplanner.workers.dev', ''].join('/')).prevented, false);
 });
+ok('a link to the new member address (members.cohoanalytics.com) goes through the chooser too', () => {
+  const NEW = 'https://members.cohoanalytics.com/developer-finder.html';
+  const r = run().click(NEW);
+  assert.equal(r.prevented, true);
+  assert.ok(r.to.endsWith('member-sign-in.html#to=' + encodeURIComponent(NEW)), r.to);
+});
 ok('new-tab and modified clicks keep the browser default', () => {
   const p = run();
   assert.equal(p.click(MEMBER, { metaKey: true }).prevented, false);
@@ -75,6 +81,7 @@ ok('a visitor who chose "Sign in as a member" in the last 30 days goes straight 
 });
 ok('on the member site itself nothing is routed', () => {
   assert.equal(run({ host: 'coho-backend.communityplanner.workers.dev' }).hasHandler(), false);
+  assert.equal(run({ host: 'members.cohoanalytics.com' }).hasHandler(), false, 'the new member address');
 });
 ok('the chooser page does not route its own sign-in button', () => {
   assert.equal(run({ pathname: '/member-sign-in.html' }).click(MEMBER).prevented, false);

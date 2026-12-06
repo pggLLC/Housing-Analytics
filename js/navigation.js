@@ -186,7 +186,8 @@
   const MEMBER_SITE_URL = 'https://coho-backend.communityplanner.workers.dev/';
   // Assembled at run time so address-harvesting bots reading this file don't find the address (paul, 5 Dec 2026).
   const SITE_EMAIL = ['info', 'cohoanalytics.com'].join('@');
-  function onMemberHost() { return /\.workers\.dev$/.test(location.hostname); }
+  // The member site answers at the old *.workers.dev address and at members.cohoanalytics.com (paul, 6 Dec 2026).
+  function onMemberHost() { return /\.workers\.dev$|^members\.cohoanalytics\.com$/.test(location.hostname); }
   function memberLink(cls) {
     const page = (location.pathname.split('/').pop() || '');
     if (/^developer/.test(page)) return '';
