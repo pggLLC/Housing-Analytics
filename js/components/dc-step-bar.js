@@ -17,7 +17,9 @@
   var Step = window.LabStep;
   if (!el || !Step || !Step.mount) return;
   // The bar's own address for this step (hub/step-bar.js PATH): a page is "here" when it mounts with that address.
-  var AT = '#/deal-calculator';
+  // The For-sale deal calculator's page (html data-dc-lock="ownership") mounts with its own file, so the bar walks the
+  // for-sale path and names step 4 "For-sale deal calculator" (hub/step-bar.js OWN[3]; part 3b, 6 Dec 2026).
+  var AT = document.documentElement.getAttribute('data-dc-lock') === 'ownership' ? 'for-sale-calculator.html' : '#/deal-calculator';
   var COUNTY = /^08\d{3}$/;
 
   function picked() {
