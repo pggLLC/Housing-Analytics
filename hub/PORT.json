@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "78a85d9e3e8c48e71675f58836a0990c103c70c1",
+  "commit": "926a07ce33d769e1f79184fe2bed350ca5e75565",
   "dirty": false
  },
  "files": {
@@ -32,7 +32,7 @@
   "hub/attract-housing.js": "f6617a17909d458f8da7069a2f803cbad09b39a0be6c2ee6d3d8b4fb63622246",
   "hub/calc-checks.js": "7471cf1ac99bc129b721696ba1d8e6372e87d9e4029e9adb337b4eab51c722db",
   "hub/calc-comps.js": "da91271ff932b59041b54665f474520facce9bfcde455caf5c12b54b56e64a04",
-  "hub/calc-doh.js": "da578178c95ea9698e280365d5c1dca1eca819b5cf10baee3b044dbed2dc8c55",
+  "hub/calc-doh.js": "4950c0d7b9e71e2ce7e982a4a581ecb770171905a10c4cbdaa7ecb1a32b2e921",
   "hub/calc-grid.js": "876cf13fd40ff4dcea6d68497beb689517940d78f85e746f79fbf31774a95e36",
   "hub/calc-help.js": "ed1e25dbd325116b765f9ba809055dd8daa69777c2512409ca0bb8fb6e502747",
   "hub/calc-outcome.js": "4fc0511140b8b3fdc53fba3a2d6c2f89b2935b9c65b78ce8625f3f91b7d9461b",
@@ -171,7 +171,7 @@
   "js/local-incentives-data.js": "f1ad486017680b9af8781485def973e6f3294634c0ae96542c7e0a27cebc55a5",
   "js/components/land-value-tool.js": "7b09e07196dee1ca12ac289b071d3d45e8e527d7f3df93223868bbec865c926f",
   "js/land-comps.js": "f44d06e4a206699667d7ae316db1a65dbffe75a8364b2316c5a91bab55afad4f",
-  "js/data-source-inventory.js": "27770a2803db6ef494c956a578875c863bc009d4780e205b1d56bddef31f4f67",
+  "js/data-source-inventory.js": "0b851bb0b6c86dc643c8640f9df0cf730d19320df67678f1c7f809c2d6da003a",
   "js/provenance-label.js": "3ff209e63e783bef704042871c665727bcd9f49bec3e5c84a5f1a3118e589b05",
   "js/hna/hna-ownership-need.js": "f59d3f693b84da1d6f6ab82deb26082570bceeaddfd9e51aabe5a8f089c8feec",
   "js/hna/ownership-resale.js": "cc92b329b502d004c28449772649f21d39aa673efdfb4378ca8e9c0b7e5b2f93",
