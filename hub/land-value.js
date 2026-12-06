@@ -159,7 +159,7 @@
     return '<tr><th scope="row">' + i + '</th>' +
       '<td><input type="text" data-lv="c' + i + 'd" value="' + v('d') + '" aria-label="Sale ' + i + ' address or note"></td>' +
       '<td><input type="number" min="0" step="0.1" data-lv="c' + i + 'a" value="' + v('a') + '" aria-label="Sale ' + i + ' acres"></td>' +
-      '<td><input type="number" min="0" step="10000" data-lv="c' + i + 'p" value="' + v('p') + '" aria-label="Sale ' + i + ' price"></td>' +
+      '<td><input type="number" data-money min="0" step="10000" data-lv="c' + i + 'p" value="' + v('p') + '" aria-label="Sale ' + i + ' price"></td>' +
       '<td><input type="text" data-lv="c' + i + 'y" value="' + v('y') + '" aria-label="Sale ' + i + ' year" placeholder="2025"></td></tr>';
   }
   function addSale(rows) {
@@ -300,7 +300,7 @@
     if (!global.LandValueTool) return '<h1>Land value</h1><p class="callout">The Land value tool’s module did not load.</p>';
     var p = params;
     var input = function (f) {
-      return '<label class="lv-field"><span>' + esc(f.label) + '</span><input type="number" inputmode="decimal" min="0" step="' + f.step + '" data-lv="' + f.id + '" value="' + esc(p.get(f.id) || '') + '" placeholder="For example ' + esc(f.money ? money(Number(f.ex)) : f.ex) + '">' + (f.help ? '<span class="hint">' + esc(f.help) + '</span>' : '') + '</label>';
+      return '<label class="lv-field"><span>' + esc(f.label) + '</span><input type="number"' + (f.money ? ' data-money' : '') + ' inputmode="decimal" min="0" step="' + f.step + '" data-lv="' + f.id + '" value="' + esc(p.get(f.id) || '') + '" placeholder="For example ' + esc(f.money ? money(Number(f.ex)) : f.ex) + '">' + (f.help ? '<span class="hint">' + esc(f.help) + '</span>' : '') + '</label>';
     };
     var compRows = '', rows = rowCount(p);
     if (global.LandComps && global.CohoGeocode && (p.get('addr') || '').trim() && val(p, 'acres') > 0 && auto.key !== autoKey(p)) setTimeout(function () { findSales(p); }, 0);

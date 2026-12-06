@@ -339,7 +339,7 @@
         '<small class="note">' + esc(zori ? meta.source + (meta.review_flag ? '. ' + meta.review_flag.note : '') : 'No Zillow estimate by size for this county; enter market rents with a source note.') + '</small></label>' +
         BR.map(function (b) {
           var shown = override ? g['dc-market-rent-' + b] : (inp.manualMarket.rents[b] || '');
-          return '<label class="field"><span>' + BR_SHORT[b] + ' rent a month ($)</span><input ' + (override ? 'name="dc-market-rent-' + b + '"' : 'readonly data-zori="' + b + '"') + ' type="number" min="1" step="1" inputmode="numeric" value="' + esc(shown) + '" placeholder="' + (override ? 'not entered' : 'no estimate') + '"></label>';
+          return '<label class="field"><span>' + BR_SHORT[b] + ' rent a month ($)</span><input ' + (override ? 'name="dc-market-rent-' + b + '"' : 'readonly data-zori="' + b + '"') + ' type="number" data-money min="1" step="1" inputmode="numeric" value="' + esc(shown) + '" placeholder="' + (override ? 'not entered' : 'no estimate') + '"></label>';
         }).join('') +
         (override ? '<label class="field"><span>Source for your market rents (required)</span><input name="dc-market-rent-source" type="text" maxlength="200" value="' + esc(g['dc-market-rent-source']) + '" placeholder="Survey or comparable properties, date and county"></label>' : '') +
         '</div><p class="note" role="status" data-role="market-status">' + esc(mm.message ? 'Unavailable — ' + mm.message : (mm.rows || []).map(function (row) { return row.units + ' ' + (BEDROOM_LABEL[row.bedrooms] || row.bedrooms) + ' homes × ' + money(row.rent) + ' a month'; }).join('; ')) + '</p></fieldset>';

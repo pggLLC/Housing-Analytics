@@ -94,7 +94,7 @@
     return '<section class="fin-section" aria-labelledby="fin-rvb"><h2 id="fin-rvb">Rent or buy: when does buying win?</h2>' +
       '<p>For the market around the site: the year the net cost of buying a home drops below the rent paid. Change the assumptions to fit the place.</p>' +
       '<form class="homes" data-action="rvb" novalidate><div class="field-grid">' + RVB.map(function (f) {
-        return '<label class="field">' + esc(f[1]) + '<input name="rvb:' + f[0] + '" type="number" step="' + f[2] + '" inputmode="decimal" value="' + esc(String(rvbIn[f[0]])) + '"></label>';
+        return '<label class="field">' + esc(f[1]) + '<input name="rvb:' + f[0] + '" type="number"' + (/\(\$\)/.test(f[1]) ? ' data-money' : '') + ' step="' + f[2] + '" inputmode="decimal" value="' + esc(String(rvbIn[f[0]])) + '"></label>';
       }).join('') + '</div></form>' +
       '<div class="metrics"><div class="metric"><p class="metric-title">Breakeven</p><p class="metric-value">' + esc(y ? 'Year ' + y : 'Over 30 years') + '</p></div>' +
       '<div class="metric"><p class="metric-title">Down payment</p><p class="metric-value">' + esc(money(res.summary.downPayment)) + '</p></div>' +
