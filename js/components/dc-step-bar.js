@@ -119,10 +119,11 @@
   }
 
   // A county the person picked by hand: a change they made in one of the page's county lists (a trusted event), or
-  // the county the "Find my county" buttons look up after they press one. Every other change (the page's own fill on
+  // the county the Find county / Use my location buttons look up after they press one (that change carries
+  // detail.asked: js/deal-calculator.js runLookup). Every other change (the page's own fill on
   // opening, a shared link, a deal file, the place kept from other steps) is the calculator filling its input, which
   // never moves the working place (QA F1: "tell an automatic county prefill apart from a deliberate change").
-  var chosenValue = '', lookupAt = 0;
+  var chosenValue = '';
   function selfFilled(value) {
     var c = resolved;
     return !!(c && (c.source === 'workflow' || c.source === 'sitestate') && c.countyFips === value);
@@ -191,16 +192,11 @@
   document.addEventListener('change', function (ev) {
     var t = ev.target;
     if (t && (t.id === 'dc-county-select' || t.id === 'dq-county')) {
-      if (ev.isTrusted || (lookupAt && Date.now() - lookupAt < 20000 && t.id === 'dc-county-select')) {
+      if (ev.isTrusted || (ev.detail && ev.detail.lookup && ev.detail.asked)) {
         if (COUNTY.test(t.value || '')) chosenValue = t.value;
-        lookupAt = 0;
       }
       setTimeout(draw, 0);
     }
-  }, true);
-  document.addEventListener('click', function (ev) {
-    var b = ev.isTrusted && ev.target.closest && ev.target.closest('#dc-coords-detect, #dc-coords-geo');
-    if (b) lookupAt = Date.now();
   }, true);
   // The county arrives late when it comes from a shared link, a deal file or the place kept from other steps; the
   // notice is drawn late too. Check again once things have loaded, and when the notice appears.

@@ -18,8 +18,11 @@ const fails = [];
 const ok = (cond, msg) => { checks++; if (!cond) fails.push(msg); };
 const mime = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.json': 'application/json', '.geojson': 'application/json' };
 
+// As test/deal-calculator-shell.test.mjs: Playwright's own browser, else Puppeteer's (CI), else this machine's.
 const bundled = chromium.executablePath();
-const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (fs.existsSync(bundled) ? bundled : '/opt/pw-browsers/chromium');
+const fromPuppeteer = fs.existsSync(bundled) ? null : await (await import('puppeteer')).default.executablePath();
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (fs.existsSync(bundled) ? bundled
+  : fromPuppeteer && fs.existsSync(fromPuppeteer) ? fromPuppeteer : '/opt/pw-browsers/chromium');
 const browser = await chromium.launch({ headless: true, executablePath, args: ['--no-sandbox'] });
 
 const FRUITA = '0828745', MESA = '08077', BAYFIELD = '0805265', LA_PLATA = '08067', BOULDER = '08013';
@@ -102,6 +105,19 @@ try {
       // The link it would share names the town and its county.
       const share = await tab.evaluate(() => { try { return String(window.__DealCalcShare && window.__DealCalcShare.serialize ? window.__DealCalcShare.serialize() : ''); } catch (e) { return ''; } });
       if (share) ok(share.includes('geoid=' + town) && share.includes('county-select=' + county), `${where}: share link ${share.slice(0, 80)} lost the town or county`);
+      // The PDF report names the town as the place and the county as the limits' area (Codex on HA #3272).
+      const pdf = await tab.evaluate(async () => {
+        let got = null;
+        window.jspdf = window.jspdf || { jsPDF: function () {} };
+        window.html2canvas = window.html2canvas || function () {};
+        window.DealReportPdf = Object.assign({}, window.DealReportPdf, {
+          build: async (_j, opts) => { got = { place: opts.place, subtitle: opts.subtitle }; return { pdf: { save() {}, setProperties() {} } }; },
+          finish() {},
+        });
+        try { await window.__DealCalcShare.exportPdf('x.pdf'); } catch (e) { /* captured above */ }
+        return got;
+      });
+      ok(pdf && pdf.place.startsWith(name + ', ') && /County/.test(pdf.place) && pdf.subtitle.startsWith(name + ' (rent and income limits: '), `${where}: PDF place "${pdf && pdf.place}" / subtitle "${pdf && pdf.subtitle && pdf.subtitle.slice(0, 80)}"`);
       await ctx.close();
     }
   }
@@ -171,6 +187,17 @@ try {
     await scripted(BOULDER);
     await tab.waitForTimeout(800);
     expectPlace(await state(tab), 'county set by script', FRUITA, 'Fruita');
+    // A county lookup a linked site starts by itself is a fill; one the person pressed a button for is a pick.
+    const lookup = async (v, asked) => tab.evaluate(([val, a]) => { const s = document.getElementById('dc-county-select'); s.value = val; s.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { lookup: true, asked: a } })); }, [v, asked]);
+    await lookup(BOULDER, false);
+    await tab.waitForTimeout(800);
+    expectPlace(await state(tab), 'county lookup nobody asked for', FRUITA, 'Fruita');
+    await lookup(BOULDER, true);
+    await tab.waitForTimeout(800);
+    expectPlace(await state(tab), 'county lookup the person asked for', BOULDER, 'Boulder County', BOULDER);
+    await lookup(MESA, true);
+    await tab.waitForTimeout(800);
+    expectPlace(await state(tab), 'asked lookup back to Mesa County', FRUITA, 'Fruita', MESA);
     await scripted(MESA);
     await tab.waitForTimeout(500);
     // A person's pick (a trusted change, from the keyboard) of Mesa County keeps Fruita.

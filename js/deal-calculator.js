@@ -7721,7 +7721,10 @@
       resultEl.style.color = color || 'var(--muted)';
     }
 
-    function runLookup(lat, lon) {
+    // asked: the person pressed a button for this lookup (Find county, Use my location). Its county change then
+    // says so (event detail asked), so the step bar (js/components/dc-step-bar.js) counts it as their pick; a lookup a
+    // linked site starts by itself does not (QA F1, Codex on HA #3272).
+    function runLookup(lat, lon, asked) {
       if (!isFinite(lat) || !isFinite(lon)) {
         setResult('Enter valid lat/lon coordinates.', 'var(--bad,#dc2626)');
         return;
@@ -7747,7 +7750,7 @@
         for (var i = 0; i < countySel.options.length; i++) {
           if (countySel.options[i].value === county.fips) {
             countySel.value = county.fips;
-            countySel.dispatchEvent(new Event('change', { bubbles: true }));
+            countySel.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { lookup: true, asked: !!asked } }));
             matched = true;
             break;
           }
@@ -7774,7 +7777,7 @@
     detectBtn.addEventListener('click', function () {
       var lat = parseFloat(latEl.value);
       var lon = parseFloat(lonEl.value);
-      runLookup(lat, lon);
+      runLookup(lat, lon, true);
     });
 
     // A saved site opened from Market Analysis's Compare Sites ("Open in Deal Calculator", paul 16 Nov 2026)
@@ -7806,7 +7809,7 @@
           function (pos) {
             latEl.value = pos.coords.latitude.toFixed(6);
             lonEl.value = pos.coords.longitude.toFixed(6);
-            runLookup(pos.coords.latitude, pos.coords.longitude);
+            runLookup(pos.coords.latitude, pos.coords.longitude, true);
           },
           function (err) {
             setResult('Geolocation denied or unavailable: ' + err.message,
