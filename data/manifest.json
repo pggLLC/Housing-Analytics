@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T14:21:37.415110Z",
+  "generated": "2026-12-06T14:48:23.089293Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -162,9 +162,9 @@
       "bytes": 2398663
     },
     "data/amenities/transit_stops_statewide_co.geojson": {
-      "featureCount": 14280,
+      "featureCount": 14257,
       "placeholder": false,
-      "bytes": 3970313
+      "bytes": 3963794
     },
     "data/audit/chfa-qap-watch.json": {
       "featureCount": 0,
@@ -174,7 +174,7 @@
     "data/audit/funding-watch.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 730527
+      "bytes": 727711
     },
     "data/audit/quarantine-candidates.json": {
       "featureCount": 0,
@@ -1154,7 +1154,7 @@
     "data/derived/market-analysis/neighborhood_access.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 4055714
+      "bytes": 4051771
     },
     "data/derived/market-analysis/site_opportunities.json": {
       "featureCount": 0,
@@ -5449,7 +5449,7 @@
     "data/hna/ranking-index.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 3443827
+      "bytes": 3443804
     },
     "data/hna/ranking-scenarios/balanced.json": {
       "featureCount": 0,
@@ -8594,12 +8594,12 @@
     "data/hna/transit-zone-by-geography.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 399340
+      "bytes": 399317
     },
     "data/hna/transit-zone-map.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 450434
+      "bytes": 449250
     },
     "data/hna/vacancy-status.json": {
       "featureCount": 0,
@@ -8974,7 +8974,7 @@
     "data/market/landuse_zoning_proxy_co.geojson": {
       "featureCount": 28503,
       "placeholder": false,
-      "bytes": 5230265
+      "bytes": 5230873
     },
     "data/market/lihtc-equity-pricing-history.json": {
       "featureCount": 0,
@@ -9159,12 +9159,12 @@
     "data/market/transit_routes_co.geojson": {
       "featureCount": 1659,
       "placeholder": false,
-      "bytes": 4708281
+      "bytes": 4708146
     },
     "data/market/transit_stops_coverage_co.json": {
       "featureCount": 64,
       "placeholder": false,
-      "bytes": 236456
+      "bytes": 236346
     },
     "data/market/travel_time_matrix_co.json": {
       "featureCount": 0,
@@ -9959,12 +9959,12 @@
     "data/polymarket-data.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 20554
+      "bytes": 20495
     },
     "data/polymarket-history.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 270177
+      "bytes": 272414
     },
     "data/processed/co_county_housing_indicators.geojson": {
       "featureCount": 64,
