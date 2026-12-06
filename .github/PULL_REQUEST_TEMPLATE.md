@@ -27,6 +27,7 @@ One line each. "Not visitor-facing" is a fine answer for code or data only. Accu
 
 ## Persona pass and skeptic read (if visitors see the change; see AGENTS.md)
 - Phone screenshot (390px):
+- Desktop screenshot (1280px): both widths, for every changed page; a phone shot alone does not count
 - New to COHO, ten seconds: they understand … ; they tap next …
 - How do we know? (source and method beside each new or changed claim):
 - How many, out of what? (count, denominator, band or year):
