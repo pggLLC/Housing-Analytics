@@ -43,11 +43,14 @@ ok(!doc.getElementById('dcWorkflowProgress') && !doc.querySelector('.wf-progress
 ok(doc.getElementById('dcStepBar'), 'no block for the new step bar');
 ok(calc.includes('<script src="hub/step-bar.js"></script>\n<script src="js/components/dc-step-bar.js"></script>'), 'the step bar scripts are missing or out of order');
 const h1 = doc.querySelectorAll('h1');
-ok(h1.length === 1 && h1[0].textContent.includes('Deal Calculator'), 'one heading, "Deal Calculator"');
+ok(h1.length === 1 && h1[0].textContent.includes('Deal calculator') && h1[0].closest('header.page-head'), 'one heading, "Deal calculator", in the shared page head');
 ok(!/Step 6 of 7/.test(doc.querySelector('.dc-hero').textContent), 'the hero still says "Step 6 of 7"; the bar says it');
 ok(doc.querySelector('.dc-hero details.dc-about-fold [role="note"]').textContent.includes('not a substitute for lender underwriting'), 'the screening note is gone');
 ok(doc.querySelector('.dc-hero a[href="#dcAboutAndContext"]') && doc.getElementById('dcAboutAndContext'), 'the link to what the calculator does not model is gone');
-ok(doc.querySelector('nav.crumbs a[href="deal-hub.html#/projects"]'), 'no trail back to Build a deal');
+// A step page: the step bar is its one strip, so no breadcrumb (one page top, 6 Dec 2026). Build a deal is in the menu.
+ok(!doc.querySelector('nav.crumbs'), 'a breadcrumb is back under the step bar');
+// One step indicator: the bar. The old "Step 4 of 5 · Go on to …" box (js/components/workflow-next-action.js) is gone.
+ok(!calc.includes('js/components/workflow-next-action.js'), 'the second step box is back');
 
 // 3. Reference reading: moved, linked, whole.
 const rdoc = new JSDOM(ref).window.document;

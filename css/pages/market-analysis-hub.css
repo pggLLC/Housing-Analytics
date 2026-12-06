@@ -279,3 +279,9 @@ body.tool-page main#main-content > .ma-hero:not(#_) { padding-top: 0; }
 body.tool-page .ma-page-head .ma-members-tag:not(#_) { display: inline-block !important; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important; font-size: 12px !important; font-weight: 500 !important; line-height: 1.5 !important; color: var(--ink-soft) !important; border: 1px solid var(--line-strong) !important; border-radius: 4px !important; padding: 0 .35rem !important; vertical-align: middle !important; letter-spacing: .01em !important; }
 body.tool-page .ma-page-head .help-trigger:not(#_) { display: none !important; }
 body.tool-page .ma-page-head .ma-help-link:not(#_) { display: inline-flex !important; align-items: center !important; min-height: 44px !important; padding: 0 !important; border: 0 !important; background: none !important; font: inherit !important; color: var(--green) !important; text-decoration: underline !important; cursor: pointer !important; }
+/* The body text every page shares (one page top, 6 Dec 2026; test/shared-parts.test.js): 16px at 1.5, plain paragraphs
+   in the ink colour, as on the hub pages. The tool's own smaller notes keep their sizes (rules above). */
+body.tool-page:not(#_) { line-height: 1.5; }
+body.tool-page main p:not(#_, [class]) { color: var(--ink) !important; line-height: 1.5; } /* the old theme greys every p with !important */
+/* The kicker's size, as hub/type-scale.css sets it inside <main>: this page head sits just above <main>. */
+body.tool-page .ma-page-head .page-kind:not(#_) { font-size: 13px !important; line-height: 1.5 !important; }
