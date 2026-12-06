@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T20:15:06.583Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T21:29:55.117Z. Do not edit by hand.
 
 ---
 
@@ -37,7 +37,7 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.3 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.3 KB |
-| `deal-calculator.html` | Deal calculator | COHO Analytics | 102.6 KB |
+| `deal-calculator.html` | Deal calculator | COHO Analytics | 103.3 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 13.8 KB |
 | `deal-market-analysis.html` | Full market study · COHO Analytics | 164.1 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.1 KB |
@@ -2085,7 +2085,7 @@
 
 ## Test Files
 
-874 test files found.
+875 test files found.
 
 | File | Size |
 |------|------|
@@ -2259,6 +2259,7 @@
 | `test/deal-calculator-phone-quick.test.mjs` | 14.4 KB |
 | `test/deal-calculator-rent-link.test.js` | 5.8 KB |
 | `test/deal-calculator-shell.test.mjs` | 13.4 KB |
+| `test/deal-calculator-working-place.test.mjs` | 15.1 KB |
 | `test/deal-cost-basis.test.js` | 60.5 KB |
 | `test/deal-credit-stack.test.js` | 8.5 KB |
 | `test/deal-deferred-fee-order.test.js` | 6.8 KB |
