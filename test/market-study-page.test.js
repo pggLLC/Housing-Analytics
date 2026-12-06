@@ -60,11 +60,19 @@ const bannedProvenanceTokens = /\b(?:observed|modeled|user_entered|not_available
 const liveText = text(defaultDom.mount); const liveMatch = liveText.match(bannedProvenanceTokens);
 assert(!liveMatch, 'live DOM must use novice-facing evidence labels; context ' + liveText.slice(Math.max(0, liveMatch && liveMatch.index - 50), (liveMatch && liveMatch.index || 0) + 80));
 
-// Six house-card sections render from the real baseline fixture.
+// The steps card, then six house-card sections, render from the real baseline fixture.
 assert.deepStrictEqual(
   Array.from(defaultDom.mount.querySelectorAll(':scope > section')).map((node) => node.id),
-  ['ms-s1', 'ms-s2', 'ms-s3', 'ms-s4', 'ms-s5', 'ms-s6']
+  ['ms-steps', 'ms-s1', 'ms-s2', 'ms-s3', 'ms-s4', 'ms-s5', 'ms-s6']
 );
+// The cost per home the build gap reads is step 2 of that card, above every section (paul, 6 Dec 2026: "not sure
+// where to enter a cost per home"), with its unit and why it has no default; section 1 points back to it.
+assert(defaultDom.mount.querySelector('#ms-steps #ms-tdc-per-home'), 'the cost box sits in the steps card');
+assert.strictEqual(defaultDom.mount.querySelectorAll('#ms-tdc-per-home').length, 1, 'one cost box on the page');
+assert(/\(\$\)/.test(defaultDom.mount.querySelector('label[for="ms-tdc-per-home"]').textContent), 'the cost label names its unit');
+assert(/No default/.test(defaultDom.mount.querySelector('#ms-tdc-help').textContent), 'the help line says why there is no default');
+assert(defaultDom.mount.querySelector('#ms-s1 a[href="#ms-tdc-per-home"]'), 'section 1 links back to the cost box');
+assert.strictEqual(defaultDom.mount.querySelector('.ms-result-bar').getAttribute('data-build-gap-bar'), 'pending', 'no cost: the result line asks for one');
 
 // S1: direct ProjectScenario output, explicit TDC degradation, pending inputs,
 // and candidate-only partner language are all visible.
@@ -373,6 +381,7 @@ assert.strictEqual(pkg.scripts['test:market-study-page'], 'node test/market-stud
   field.value = '400000';
   field.dispatchEvent(new gapDom.window.Event('change', { bubbles: true }));
   assert(gapDom.mount.querySelector('[data-build-gap="ready"]'), 'cost entered -> gap shown');
+  assert.strictEqual(gapDom.mount.querySelector('.ms-result-bar').getAttribute('data-build-gap-bar'), 'ready', 'cost entered -> the result line shows the gap');
   const priced = Page.buildModel(data, { tdcPerUnit: 400000 });
   priced.derived.bands.forEach((row) => {
     if (row.buildGapPerHome > 0) assert(s1().includes(money(row.buildGapPerHome)), 'band gap shown');

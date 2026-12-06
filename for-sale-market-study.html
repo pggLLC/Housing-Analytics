@@ -96,6 +96,19 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     .ms-plain { margin: 4px 0 12px; line-height: 1.55; }
     .ms-cost-input { display: block; margin: 8px 0; font-weight: 600; }
     .ms-cost-input input { display: block; width: 100%; max-width: 260px; min-height: 44px; margin-top: 4px; padding: 8px 10px; font: inherit; border: 1px solid var(--border-strong, #ccc); border-radius: 8px; }
+    .ms-steps .ms-step-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+    .ms-steps .ms-step-list li { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--border, #d0d7de); border-radius: 10px; padding: 12px; }
+    .ms-steps .ms-step-list li > div { min-width: 0; flex: 1; }
+    .ms-steps .ms-step-list p { margin: 4px 0; }
+    .ms-step-n { flex: 0 0 auto; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent, #155A8C); color: #fff; font-weight: 700; }
+    .ms-steps .ms-cost-input { margin: 0; font-size: 1rem; font-weight: 700; }
+    .ms-start > details > summary h2 { display: inline; margin: 0; font-size: 1.15rem; }
+    .ms-start > details > summary { cursor: pointer; min-height: 44px; }
+    .ms-steps #ms-tdc-per-home { display: block; width: 100%; max-width: 260px; min-height: 44px; margin-top: 6px; padding: 8px 10px; font: inherit; border: 1px solid var(--border-strong, #8a96a3); border-radius: 8px; background: var(--bg, #fff); color: var(--text, inherit); }
+    .ms-help { display: block; margin-top: 4px; font-size: .85rem; color: var(--muted, #555); line-height: 1.4; }
+    .ms-result-bar { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft, #e8f1f8); border: 1px solid var(--border, #d0d7de); }
+    .ms-result-float { display: none; }
+    @media (max-width: 640px) { .ms-result-float { display: block; position: sticky; bottom: 8px; z-index: 5; box-shadow: 0 2px 8px rgba(0,0,0,.12); } }
     .ms-build-gap-summary { margin: 10px 0; }
     .ms-build-gap-summary dt { margin-top: 8px; color: var(--muted); font-size: .875rem; }
     .ms-build-gap-summary dd { margin: 2px 0 0; font-size: 1.05rem; }
@@ -148,7 +161,8 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     </header>
     <p>Find assistance programs to discuss with prospective buyers in <a data-workflow-link="study-homebuyers" href="help-for-homebuyers.html">Help for Homebuyers</a>. Confirm the program terms before counting them in a project.</p>
     <section class="ms-start" id="ms-start" aria-labelledby="ms-start-heading" data-no-source="definition: how to read the page">
-      <h2 id="ms-start-heading">New to this? Start here</h2>
+      <details>
+      <summary><h2 id="ms-start-heading">New to this? How to read the page</h2></summary>
       <p><strong>The question this page answers:</strong> if your community built a small group of homes for sale at below-market prices, could local working households afford them, would enough of them actually buy, and what happens to the price when an owner later sells?</p>
       <p>You do not need to fill anything in to learn from it. Read the sections in order:</p>
       <ul>
@@ -181,6 +195,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
           <dt>Scenario, not a prediction</dt><dd>A "what if" run — for example, "if home values and incomes both rise 3% a year". It shows how the math behaves, not what will happen.</dd>
           <dt>Calculated estimate</dt><dd>A number this page worked out from stated assumptions, not one taken from a published source.</dd>
         </dl>
+      </details>
       </details>
       <p id="msSharedEquityBrief">How these models work, what Colorado law and money support them, and what the studies show: <a href="research-brief.html?id=shared-equity-for-sale-rental-2026">read the shared equity brief</a>.</p>
     </section>

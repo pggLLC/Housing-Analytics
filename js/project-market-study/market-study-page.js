@@ -261,7 +261,8 @@
   function renderBuildGap(model) {
     var t = model.derived.tdcDependent;
     var entered = model.options && typeof model.options.tdcPerUnit === 'number' ? model.options.tdcPerUnit : '';
-    var input = `<label class="ms-cost-input">Cost to build one home (total development cost, $) <input id="ms-tdc-per-home" type="number" inputmode="numeric" min="0" step="1000" placeholder="e.g. your estimate" value="${entered}"></label>`;
+    // The cost box itself is step 2 of the steps card at the top (renderSteps), so it is found first.
+    var input = '<p class="ms-caveat">Your cost per home is step 2 at the top of the page. <a href="#ms-tdc-per-home">Change it</a>.</p>';
     var intro = '<h3>Gap to build</h3><p class="ms-plain"><strong>In plain terms:</strong> what it costs to build a home, less what a household in each income group can pay. That difference is the subsidy needed to build and sell it at an affordable price. Include land, construction, fees, financing and sales costs.</p>';
     if (unavailable(t.projectGap)) {
       var why = unavailable(t.tdcPerUnit)
@@ -276,6 +277,40 @@
       + `<dt>Project gap, if higher-priced homes help pay for lower-priced ones</dt><dd><strong>${display(t.projectGap, 'money')}</strong> ${pill('derived')}</dd>`
       + `<dt>Project gap, if each income group must cover its own homes</dt><dd>${display(t.bandGapTotal, 'money')} ${pill('derived')}</dd></dl>${spare}`
       + '<p class="ms-caveat">Prices are the most a household in the middle of each band could pay (the table above). For the funding programs that could cover this gap, use the <a href="deal-calculator.html?mode=ownership">Deal Calculator</a> in For-sale mode.</p>';
+  }
+
+  // The steps card (Release 3 input pattern, 6 Dec 2026): what the page tells you, then the three things it needs,
+  // with the cost per home first and plain, and a result line that stays in view on a phone. Layout only: the
+  // cost box is the same #ms-tdc-per-home the gap reads, moved up from section 1.
+  function renderSteps(model, data) {
+    var t = model.derived.tdcDependent;
+    var entered = model.options && typeof model.options.tdcPerUnit === 'number' ? model.options.tdcPerUnit : '';
+    var place = data.geography && data.geography.mode === 'jurisdiction'
+      ? '<strong>' + esc(data.geography.context.name || data.geography.context.geoid) + '</strong>. <a href="select-jurisdiction.html">Change</a>'
+      : 'None picked yet, so the page uses an example town. <a href="select-jurisdiction.html">Choose your jurisdiction</a>';
+    var result;
+    if (!unavailable(t.projectGap)) {
+      result = t.subsidyPerUnit < 0
+        ? 'Sales at these prices cover your cost, with ' + display(-t.subsidyPerUnit, 'money') + ' a home to spare.'
+        : 'Gap to build: <strong>' + display(t.projectGap, 'money') + '</strong> for the project, if higher-priced homes help pay for lower-priced ones.';
+    } else {
+      result = unavailable(t.tdcPerUnit)
+        ? 'Enter your cost per home in step 2 to see the gap to build.'
+        : 'The prices households can pay could not be worked out for this place, so the gap cannot be either.';
+    }
+    return '<section id="ms-steps" class="chart-card ms-section ms-steps" data-no-source="definition: the page\'s inputs">'
+      + '<h2>Your project in three steps</h2>'
+      + '<p class="ms-plain">What you get: the most buyers at each income could pay, the subsidy a home needs at your cost, and whether enough local buyers exist.</p>'
+      + '<ol class="ms-step-list">'
+      + '<li><span class="ms-step-n">1</span><div><strong>The place</strong><p>' + place + '.</p><small class="ms-help">Sets the local incomes, home values and buyer pool.</small></div></li>'
+      + '<li><span class="ms-step-n">2</span><div><label class="ms-cost-input" for="ms-tdc-per-home">Your cost per home ($)</label>'
+      + '<input id="ms-tdc-per-home" type="number" inputmode="numeric" min="0" step="1000" placeholder="For example 400000" value="' + entered + '" aria-describedby="ms-tdc-help">'
+      + '<small class="ms-help" id="ms-tdc-help">Dollars per home, all-in: land, construction, fees, financing and sales costs. No default: the example projects carry no cost, so the gap stays blank until you enter yours.</small></div></li>'
+      + '<li><span class="ms-step-n">3</span><div><strong>The homes and buyers</strong><p>Pick an example project in <a href="#ms-s1">section 1</a> (homes, sizes and income groups), then add local buyer evidence in <a href="#ms-s5">section 5</a>.</p>'
+      + '<small class="ms-help">Each example names where its numbers come from. Section 5 needs shares you supply; it leaves them blank rather than guess.</small></div></li>'
+      + '</ol>'
+      + '<p class="ms-result-bar" role="status" aria-live="polite" data-build-gap-bar="' + (unavailable(t.projectGap) ? 'pending' : 'ready') + '">' + result + ' <a href="#ms-s1">Details</a></p>'
+      + '</section>';
   }
 
   function renderScenario(model, data) {
@@ -520,13 +555,17 @@
       || 'The buyer pool for this jurisdiction could not be screened.';
     var notScreened = noPlace ? renderChoosePlace : function (id, heading) { return renderUnmeasured(id, heading, reason); };
     mount.innerHTML = [
+      renderSteps(model, data),
       renderGeographyBanner(data),
       '<aside class="ms-screening-notice" role="note">' + caveat() + '</aside>',
       renderSalePrice(data),
       renderScenario(model, data), renderLand(model, data), renderConventions(model, data),
       renderSettlement(model, data),
       model.funnel ? renderFunnel(model) : notScreened('ms-s5', '5. How many local households could buy'),
-      model.capture ? renderCapture(model) : notScreened('ms-s6', '6. How fast the homes might sell')
+      model.capture ? renderCapture(model) : notScreened('ms-s6', '6. How fast the homes might sell'),
+      // On a phone the result line also stays at the foot of the screen while the sections scroll by (a copy for
+      // the eye only; the card's own line is the one read out).
+      (function () { var bar = renderSteps(model, data).match(/<p class="ms-result-bar"[\s\S]*?<\/p>/); return bar ? bar[0].replace('class="ms-result-bar" role="status" aria-live="polite"', 'class="ms-result-bar ms-result-float" aria-hidden="true"').replace('<a href="#ms-s1">', '<a href="#ms-s1" tabindex="-1">') : ''; })()
     ].join('');
     var preview = mount.ownerDocument.getElementById('marketStudyReportPreview');
     var download = mount.ownerDocument.getElementById('marketStudyReportDownload');
@@ -582,6 +621,12 @@
     function paint() {
       var model = buildModel(data, options);
       render(mount, model, data);
+      // The floating copy hides while the card's own result line is on screen.
+      var own = mount.querySelector('#ms-steps .ms-result-bar'), float = mount.querySelector('.ms-result-float');
+      var win = mount.ownerDocument.defaultView;
+      if (own && float && win && win.IntersectionObserver) {
+        new win.IntersectionObserver(function (seen) { float.style.visibility = seen[0].isIntersecting ? 'hidden' : ''; }).observe(own);
+      }
       mount.querySelector('#ms-scenario-select').addEventListener('change', function (event) {
         options.scenarioKey = event.target.value; paint();
       });
