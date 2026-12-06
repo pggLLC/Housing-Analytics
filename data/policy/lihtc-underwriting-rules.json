@@ -45,6 +45,12 @@
       "url": "https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US",
       "version": "Adopted by the CHFA Board 2026-09-25; approved by the Governor 2026-10-23; text re-read 2026-11-03",
       "kind": "state allocation plan"
+    },
+    "S6": {
+      "title": "CHFA 2027 Middle Income Housing Tax Credit Allocation Plan",
+      "url": "https://www.chfainfo.com/getContentAsset/c6cee66f-3aee-4757-9da2-be778f946f76/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-MIHTC-AllocationPlan.pdf?language=en-US",
+      "version": "Adopted by the CHFA Board 2026-11-19; text read 2026-12-06",
+      "kind": "state allocation plan"
     }
   },
   "rules": {
@@ -548,6 +554,53 @@
       "quote": "Throughout the 15-year pro forma period, CHFA will also consider such items as debt coverage ratios, the ability to pay deferred developer fees from cash flows, operating reserve amounts, and annual operating expenses.",
       "forecast_years": 15,
       "kind": "review item, not a numeric limit"
+    },
+    "mihtc_applicable_fraction": {
+      "status": "adopted",
+      "source": "S6",
+      "location": "Section 2, Definitions, Applicable Fraction, PDF page 4",
+      "quote": "The numerator is the number of middle-income units, and the denominator is the total number of residential rental units in the building.",
+      "applies": "MIHTC applicable fraction = MIHTC units divided by all residential rental units."
+    },
+    "mihtc_income_range": {
+      "status": "adopted",
+      "source": "S6",
+      "location": "Section 2, Definitions, Middle-income Units, PDF page 6",
+      "quote": "A residential unit that is restricted and reserved for occupancy only for individuals and families with incomes between 80 percent and 120 percent of the Area Median Income (AMI), and up to 140 percent AMI in rural resort counties",
+      "min_ami_pct": 80,
+      "max_ami_pct": 120,
+      "max_ami_pct_rural_resort": 140,
+      "applies": "MIHTC units serve 80% to 120% of AMI, up to 140% in a county DOLA's Division of Housing classifies as rural resort."
+    },
+    "mihtc_credit_rate": {
+      "status": "adopted",
+      "source": "S6",
+      "location": "Section 4.E.4, PDF page 26",
+      "quote": "The applicable percentage rate (APR) for new construction with the total five-year allocation of MIHTC is 30 percent of Qualified Basis.",
+      "increase_quote": "With justification, an increase may be requested up to 40 percent APR for consideration to allow application to meet minimum credit request under 4.A.",
+      "years": 5,
+      "rate": 0.3,
+      "max_rate": 0.4,
+      "applies": "Method One uses 30% of qualified basis over five years for new construction; up to 40% only to reach the 4.A minimum request, and only if CHFA agrees."
+    },
+    "mihtc_three_methods": {
+      "status": "adopted",
+      "source": "S6",
+      "location": "Section 4.C, PDF page 24",
+      "quote": "The amount of MIHTC reserved will be based on the smallest of the amounts resulting from these calculation methods.",
+      "method_one_quote": "Eligible basis multiplied by the applicable fraction multiplied by the applicable percentage rate divided by five years equals the annual MIHTC amount.",
+      "method_two_quote": "Total uses of funds minus total sources (excluding equity from the sale of MIHTC) of funds equals the gap (equity needed from MIHTC). Gap divided by MIHTC equity factor divided by five years equals the annual MIHTC amount",
+      "method_three_quote": "The current year’s limits will be listed in the Application.",
+      "applies": "Annual MIHTC is the smaller of Method One (basis) and Method Two (gap). Method Three's limits are printed only in CHFA's application, so it is not run."
+    },
+    "mihtc_request_limits": {
+      "status": "adopted",
+      "source": "S6",
+      "location": "Section 4.A, PDF page 23",
+      "quote": "CHFA will accept Applications for no less than $1,000,000 of MIHTC and up to $5,000,000 maximum of annual MIHTC for any one new construction, adaptive reuse, or acquisition and rehabilitation project or any one Applicant",
+      "min_annual": 1000000,
+      "max_annual": 5000000,
+      "applies": "Annual MIHTC below $1,000,000 cannot be requested; annual MIHTC is held to $5,000,000 per project or applicant."
     }
   },
   "drafts": {},

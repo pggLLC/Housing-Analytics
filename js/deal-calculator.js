@@ -2460,9 +2460,9 @@
           <div style="font-size:var(--tiny);color:var(--muted);margin:.4rem 0;line-height:1.45;">
             Credit-eligible tiers depend on the elected minimum set-aside; 100%, 110%, and 120%
             AMI never generate federal LIHTC equity in this screening model.
-            110% and 120% AMI are middle-income planning bands for Colorado's
-            Middle Income Housing Tax Credit (MIHTC) and Prop 123 context only;
-            this calculator does not size MIHTC credits. Mixed-income deals use IRC §42(c)(1)(B)
+            110% and 120% AMI are middle-income bands: count those homes, and any other
+            80%&ndash;120% homes that carry Colorado's Middle Income Housing Tax Credit (MIHTC), under
+            "Middle-income credit (MIHTC)" below, which sizes it. Mixed-income deals use IRC §42(c)(1)(B)
             applicable fraction: the lower of the LIHTC unit share and the floor-space share.
             See live calculation below.
           </div>
@@ -2765,6 +2765,21 @@
             <input id="dc-credit-awarded" type="number" min="0" step="1000" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
         </div>
         <p style="font-size:var(--tiny);color:var(--muted);margin:.35rem 0 0;line-height:1.45;">Equity uses the award when you enter one, otherwise the request (up to capacity), otherwise the capacity.</p>
+        <details id="dc-mihtc-wrap" style="margin-top:var(--sp2);">
+          <summary style="cursor:pointer;min-height:44px;font-weight:600;font-size:var(--small);">Middle-income credit (MIHTC): rentals for 80% to 120% of area income</summary>
+          <p style="font-size:var(--tiny);color:var(--muted);margin:.35rem 0;line-height:1.45;">Colorado's Middle Income Housing Tax Credit pays for rental homes for households earning 80% to 120% of the area's middle income (up to 140% in rural resort counties). Enter how many homes carry it, and the calculator sizes it the way CHFA's adopted 2027 plan does: the smaller of 30% of the eligible costs for those homes, spread over five years, and the gap left after every other source. For example, 40 of 100 homes on $30,000,000 of eligible costs gives up to $720,000 a year. A home carries one credit, so MIHTC homes are not also federal tax credit homes.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--sp2);">
+            <label style="display:block;font-size:var(--small);color:var(--muted);">Homes with the middle-income credit
+              <input id="dc-mihtc-units" type="number" min="0" step="1" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
+            <label style="display:block;font-size:var(--small);color:var(--muted);">Credit rate, % of eligible costs (CHFA: 30)
+              <input id="dc-mihtc-rate" type="number" min="1" max="40" step="0.5" placeholder="30" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
+            <label style="display:block;font-size:var(--small);color:var(--muted);">Price an investor pays per $1 of credit
+              <input id="dc-mihtc-price" type="number" min="0" max="1.5" step="0.01" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
+            <label style="display:block;font-size:var(--small);color:var(--muted);">Investor fees on this credit, total ($)
+              <input id="dc-mihtc-fees" type="number" min="0" step="1000" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
+          </div>
+          <p style="font-size:var(--tiny);color:var(--muted);margin:.35rem 0 0;line-height:1.45;">The price has no starting value: no public, dated Colorado price for this credit exists yet. A rate above 30% (up to 40%) is only for reaching CHFA's $1,000,000 minimum request, and only if CHFA agrees. CHFA's third test, its cost limits, is printed only in its application, so it is not run here. Source: <a href="https://www.chfainfo.com/getContentAsset/c6cee66f-3aee-4757-9da2-be778f946f76/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-MIHTC-AllocationPlan.pdf?language=en-US" target="_blank" rel="noopener">CHFA 2027 MIHTC Allocation Plan</a>, adopted 19 Nov 2026, sections 4.A, 4.C and 4.E.4.</p>
+        </details>
         <details id="dc-state-credit-wrap" style="margin-top:var(--sp2);">
           <summary style="cursor:pointer;min-height:44px;font-weight:600;font-size:var(--small);">State credits and equity pay-in</summary>
           <label style="display:block;font-size:var(--small);color:var(--muted);margin-top:.35rem;">CHFA state credit application (each has its own limit)
@@ -3221,11 +3236,10 @@
               The pro forma below uses gross rent as a conservative ceiling;
               real underwriting subtracts UA.
               <br>
-              <strong>Middle-income bands:</strong> 110% and 120% AMI are shown
-              as planning bands for Colorado's Middle Income Housing Tax Credit
-              (MIHTC, 80–120% AMI) and Prop 123 context; this calculator does
-              not size MIHTC credits. They are not federal LIHTC-credit-eligible and are excluded from
-              qualified basis and annual credit calculations.
+              <strong>Middle-income bands:</strong> 110% and 120% AMI serve Colorado's Middle Income
+              Housing Tax Credit (MIHTC, 80–120% AMI) and Prop 123. They are not federal LIHTC-credit-eligible
+              and are excluded from the federal qualified basis and annual credit; the MIHTC is sized separately
+              under "Middle-income credit (MIHTC)".
             </p>
           </div>
 
@@ -3847,6 +3861,11 @@
               <td id="dc-su-state" style="text-align:right;font-weight:700;padding:0.3rem 0.25rem;">—</td>
               <td id="dc-su-state-pct" style="text-align:right;color:var(--muted);padding:0.3rem 0.25rem;">—</td>
             </tr>
+            <tr id="dc-su-mihtc-row" hidden>
+              <td style="padding:0.3rem 0.25rem;">Middle-income credit (MIHTC) equity, after its investor fees</td>
+              <td id="dc-su-mihtc" style="text-align:right;font-weight:700;padding:0.3rem 0.25rem;">—</td>
+              <td id="dc-su-mihtc-pct" style="text-align:right;color:var(--muted);padding:0.3rem 0.25rem;">—</td>
+            </tr>
             <tr id="dc-su-added-row" hidden>
               <td id="dc-su-added-label" style="padding:0.3rem 0.25rem;">Added credit equity</td>
               <td id="dc-su-added" style="text-align:right;font-weight:700;padding:0.3rem 0.25rem;">—</td>
@@ -4115,6 +4134,7 @@
     ['dc-credit-requested', 'dc-credit-awarded', 'dc-state-annual', 'dc-state-standard-annual', 'dc-state-price', 'dc-ioi', 'dc-special-pop', 'dc-acq-42d2', 'dc-grant-acq', 'dc-grant-outside', 'dc-state-awarded', 'dc-state-path', 'dc-state-fees',
       'dc-add-kind', 'dc-add-evidence', 'dc-add-annual', 'dc-add-years', 'dc-add-price', 'dc-add-fees', 'dc-add-program-year',
       'dc-add-mode', 'dc-add-displaces', 'dc-add-displaced-annual', 'dc-add-fed-cut',
+      'dc-mihtc-units', 'dc-mihtc-rate', 'dc-mihtc-price', 'dc-mihtc-fees',
       'dc-bond-amount', 'dc-constr-loan', 'dc-constr-rate', 'dc-constr-months', 'dc-constr-draw', 'dc-opex-target']
       .concat(['fed', 'state', 'add'].reduce(function (acc, src) {
         return acc.concat(['closing', 'completion', 'stabilization'].map(function (st) { return 'dc-' + src + '-payin-' + st; }));
@@ -4769,7 +4789,7 @@
       totalOwnershipGap: ['forSale.totalSubsidyGap']
     } : {
       eligibleBasis: ['eligibleBasis'], annualCredits: ['annualCredits'], creditEquity: ['equity'],
-      stateCreditEquity: ['stateEquity'],
+      stateCreditEquity: ['stateEquity'], mihtcEquity: ['creditStack.mihtc'],
       annualRents: ['annualRents'], developerFee: ['devFeeTotal'], deferredDeveloperFee: ['deferredDevFee'],
       stabilizedNoi: ['noi'], mortgageConstant: ['mc', 'percent4'], firstMortgage: ['mortgage'],
       annualDebtService: ['annualDebtService'], dscr: ['baseDSCR', 'ratio'],
@@ -5126,6 +5146,7 @@
       + row('four', '4% LIHTC proceeds', tc.four, { indent: true })
       + row('historic', 'Federal historic credit', tc.historic, { indent: true })
       + (tc.state === 0 ? '' : row('state', 'Colorado state credit (not a DOH row)', tc.state, { indent: true }))
+      + (tc.mihtc === 0 || tc.mihtc === undefined ? '' : row('mihtc', 'Middle-income credit, MIHTC (not a DOH row)', tc.mihtc, { indent: true }))
       + (!tc.added ? '' : row('added', (tc.addedLabel || 'Added credit') + ' (not a DOH row)', tc.added, { indent: true }))
       + row('government', 'Government grants and soft debt', t.government)
       + row('other_grants', 'Other grants (non-governmental)', t.otherGrants)
@@ -5438,6 +5459,23 @@
       var sgt = cbr.stateCredit.gapTrim;
       if (sgt && sgt.applied) row('State credit trimmed to the need', fmt(sgt.annualBefore - cbr.stateCredit.allowedAnnual) + ' a year',
         'The federal credit and the other sources leave ' + fmt(sgt.after) + ' of cost for state credit equity, so the state credit is held to that rather than adding ' + fmt(sgt.before - sgt.after) + ' of surplus. CHFA runs the same gap test on the state credit (' + sgt.citation + '); which credit it trims first is its call.');
+    }
+
+    // Middle-income credit (MIHTC; CHFA 2027 MIHTC Allocation Plan 4.C): each test, the one that set it, and its flags.
+    var mi = cbr.mihtc;
+    if (mi && mi.entered) {
+      heading('Middle-income credit (MIHTC)');
+      if (mi.applicableFraction !== null) row('MIHTC homes’ share of all homes', pct(mi.applicableFraction), mi.mihtcUnits + ' of ' + mi.units + ' homes (' + mi.citations.fraction + ').');
+      if (mi.incomeRange) row('Who the homes serve', mi.incomeRange.min + '% to ' + mi.incomeRange.max + '% of area income (' + mi.incomeRange.maxRuralResort + '% in rural resort counties)',
+        'CHFA sets no MIHTC rent cap; the market study assumes a tenant pays up to 40% of income (' + mi.incomeRange.citation + ').');
+      row('Test 1, basis: eligible costs × share × rate ÷ 5', mi.methodOne === null ? (mi.reason || 'Not available') : fmt(mi.methodOne) + ' a year',
+        mi.rate !== null ? 'Rate ' + (mi.rate * 100).toFixed(1).replace(/\.0$/, '') + '% of eligible costs over ' + mi.years + ' years (' + mi.citations.rate + ').' : null);
+      row('Test 2, gap: what is left after other sources ÷ price ÷ 5', mi.methodTwo === null ? (mi.reason || 'Not available') : fmt(mi.methodTwo) + ' a year',
+        mi.citations.methods ? 'Every source but MIHTC equity counts (' + mi.citations.methods + ').' : null);
+      row('Test 3, CHFA cost limits', 'Not run', mi.methodThree.reason);
+      row('Annual MIHTC', mi.annual === null ? (mi.reason || 'Not available') : fmt(mi.annual) + ' a year',
+        mi.annual === null ? null : (mi.setBy === 'cap' ? 'Set by CHFA’s maximum. ' : 'Set by test ' + (mi.setBy === 'basis' ? '1 (basis)' : '2 (gap)') + '. ') + mi.notes.join(' '));
+      if (mi.equity !== null) row('MIHTC equity', fmt(mi.equity), fmt(mi.annual * mi.years) + ' of credit over ' + mi.years + ' years at ' + mi.price + ' per $1' + (mi.fees ? ', less ' + fmt(mi.fees) + ' investor fees.' : '.'));
     }
 
     heading('Rules');
@@ -6121,6 +6159,7 @@
     var su = {
       equity:   { amt: numeric(cs.federal), id: 'dc-su-equity' },
       state:    { amt: numeric(cs.state),   id: 'dc-su-state' },
+      mihtc:    { amt: numeric(cs.mihtc === undefined ? 0 : cs.mihtc), id: 'dc-su-mihtc' },
       added:    { amt: numeric(cs.added),   id: 'dc-su-added' },
       mortgage: { amt: mortgage,           id: 'dc-su-mortgage' },
       deferred: { amt: deferredDevFee,     id: 'dc-su-deferred' },
@@ -6130,6 +6169,8 @@
     };
     var stateRow = document.getElementById('dc-su-state-row');
     if (stateRow) stateRow.hidden = !(result.costBasis && result.costBasis.stateCredit && result.costBasis.stateCredit.entered);
+    var mihtcRow = document.getElementById('dc-su-mihtc-row');
+    if (mihtcRow) mihtcRow.hidden = !(result.costBasis && result.costBasis.mihtc && result.costBasis.mihtc.entered);
     var addedRow = document.getElementById('dc-su-added-row');
     if (addedRow) addedRow.hidden = !cs.counted;
     var addedLabel = document.getElementById('dc-su-added-label');
@@ -6142,7 +6183,7 @@
     } else if (cs.reason) noteParts.push(cs.reason);
     if (creditNote) creditNote.textContent = noteParts.join(' ');
     if (creditNoteRow) creditNoteRow.hidden = !noteParts.length;
-    ['equity', 'state', 'added', 'mortgage', 'deferred', 'impactds', 'gap', 'tdc'].forEach(function (key) {
+    ['equity', 'state', 'mihtc', 'added', 'mortgage', 'deferred', 'impactds', 'gap', 'tdc'].forEach(function (key) {
       var row = su[key];
       var amtEl = document.getElementById(row.id);
       var pctEl = document.getElementById(row.id + '-pct');

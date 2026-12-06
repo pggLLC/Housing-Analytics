@@ -98,6 +98,20 @@ test('unknown credit equity stays unknown in the whole-project row and the total
   assert.equal(blankHistoric.totals.sources, null, 'and makes the total unknown');
 });
 
+test('middle-income credit (MIHTC) equity is a whole-project source, so the table still adds back (Codex P2, #3237)', () => {
+  // Invented: 40 federal credit homes and 20 MIHTC homes of 60.
+  const { r, s, su } = views(withTranches([], { 'dc-units-30': '10', 'dc-units-40': '10', 'dc-units-50': '10', 'dc-units-60': '10',
+    'dc-units-120': '20', 'dc-mihtc-units': '20', 'dc-mihtc-price': '0.8', 'dc-res-sf': '54000', 'dc-restricted-sf': '36000' }));
+  assert(s.taxCredit.mihtc > 0, 'the scenario counts MIHTC equity');
+  const row = su.general.sources.find(e => e.id === 'mihtc_credit');
+  assert(row, 'MIHTC equity is listed');
+  close(row.amount, s.taxCredit.mihtc, 'at the engine\'s amount');
+  close(su.totals.sources, s.totals.totalSources, 'every source is counted once');
+  close(su.totals.sources + su.totals.gap, r.tdc, 'sources plus gap is TDC');
+  const none = views(withTranches([]));
+  assert(!none.su.general.sources.some(e => e.id === 'mihtc_credit'), 'a deal with no MIHTC homes lists none');
+});
+
 test('years after an unpaid maturity keep their reason, and the notice names it while known years still show', () => {
   const r = computeDeal(withTranches([], { 'dc-senior-maturity': '10' }));
   const f = ds.fifteenYear(r);
