@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-06T06:29:59.530Z",
+    "generated_at": "2026-12-06T08:17:50.119Z",
     "root": "data/",
-    "file_count": 2025,
-    "total_size_bytes": 250689032,
+    "file_count": 2026,
+    "total_size_bytes": 250705201,
     "kinds": {
-      "json": 1976,
+      "json": 1977,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-06T06:29:55.990Z",
+      "mtime": "2026-12-06T08:17:45.648Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6909,6 +6909,31 @@
         "short",
         "source",
         "checked"
+      ]
+    },
+    {
+      "path": "history/colorado-before-1940.json",
+      "kind": "json",
+      "size_bytes": 16039,
+      "mtime": "2026-12-06T07:35:32.391Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "timeline",
+        "tribal_today"
+      ],
+      "key_count": 3,
+      "primary_array_key": "timeline",
+      "primary_array_length": 11,
+      "primary_array_first_keys": [
+        "id",
+        "year",
+        "sort_year",
+        "where",
+        "text",
+        "figures",
+        "spelled",
+        "sources"
       ]
     },
     {
@@ -37388,8 +37413,8 @@
     {
       "path": "manifest.json",
       "kind": "json",
-      "size_bytes": 257299,
-      "mtime": "2026-12-06T05:36:27.064Z",
+      "size_bytes": 257428,
+      "mtime": "2026-12-06T07:57:13.383Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39621,8 +39646,8 @@
     {
       "path": "paper/figures.json",
       "kind": "json",
-      "size_bytes": 16273,
-      "mtime": "2026-12-06T06:29:57.703Z",
+      "size_bytes": 16274,
+      "mtime": "2026-12-06T08:17:47.647Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39646,7 +39671,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-06T06:29:57.307Z",
+      "mtime": "2026-12-06T08:17:47.184Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
