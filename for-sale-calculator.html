@@ -13,7 +13,7 @@
     try {
       var lock = document.documentElement.getAttribute('data-dc-lock') || 'rental';
       var q = new URLSearchParams(location.search), h = String(location.hash || '').replace(/^#/, '');
-      // The settings the calculator reads (js/deal-calculator.js linkParams): a share link's fragment, else the
+      // The settings the calculator reads (its linkParams): a share link's fragment, else the
       // query (older share links carried the deal there).
       var p = h.indexOf('v=1&') === 0 ? new URLSearchParams(h.slice(4)) : q;
       var shared = p.get('mode-rental');

@@ -88,7 +88,7 @@
   if (dcDeepLink) {
     try {
       var dcUrl = new URL(dcDeepLink, window.location.origin);
-      if (dcUrl.origin === window.location.origin && /deal-calculator\.html?$/.test(dcUrl.pathname)) {
+      if (dcUrl.origin === window.location.origin && /(deal|for-sale)-calculator(\.html)?$/.test(dcUrl.pathname)) {
         var dcPill = document.createElement('div');
         dcPill.id = 'ic-dc-back-link';
         dcPill.style.cssText = 'margin:0 18px 12px;max-width:1400px;padding:8px 14px;' +

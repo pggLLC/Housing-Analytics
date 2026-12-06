@@ -12,8 +12,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const mime = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.json': 'application/json', '.geojson': 'application/json' };
 // Stand-in host, kept out of URL form so the source URL sweep skips it.
 const ORIGIN = 'http:/' + '/example.org';
+// The browser the other calculator page tests launch (deal-calculator-mode-first.test.mjs).
 const bundled = chromium.executablePath();
-const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (fs.existsSync(bundled) ? bundled : '/opt/pw-browsers/chromium');
+const fromPuppeteer = fs.existsSync(bundled) ? null : await (await import('puppeteer')).default.executablePath();
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (fs.existsSync(bundled) ? bundled
+  : fromPuppeteer && fs.existsSync(fromPuppeteer) ? fromPuppeteer : '/opt/pw-browsers/chromium');
 const browser = await chromium.launch({ headless: true, executablePath, args: ['--no-sandbox'] });
 const CASES = [
   // [address opened, page it should land on, address it should keep, mode the calculator should show]
@@ -48,6 +51,20 @@ try {
     assert.equal(r.rest, keep, open + ': keeps the address');
     assert.equal(r.mode, mode, open + ': the calculator shows ' + mode);
     checks += 3;
+  }
+  // Both pages open the IC Summary, not another calculator (Codex P2 on #3239), with the deal riding back to the page
+  // it came from.
+  for (const file of ['deal-calculator.html', 'for-sale-calculator.html']) {
+    await tab.goto(ORIGIN + '/' + file + '?geoid=08077', { waitUntil: 'load', timeout: 90000 });
+    await tab.waitForFunction(() => window.__DealCalcShare && window.__DealCalcShare.openIcSummary, null, { timeout: 60000 });
+    await tab.waitForTimeout(1500);
+    const opened = await tab.evaluate(() => { let u = null; const o = window.open; window.open = (x) => { u = x; return null; };
+      try { window.__DealCalcShare.openIcSummary(); } finally { window.open = o; } return u; });
+    const u = new URL(opened);
+    assert.equal(u.pathname, '/ic-summary.html', file + ': IC Summary opens ic-summary.html: ' + opened);
+    const back = new URL(new URLSearchParams(u.hash.slice(1)).get('dc'));
+    assert.equal(back.pathname, '/' + file, file + ': the deal rides back to ' + file);
+    checks += 2;
   }
   await ctx.close();
 } finally {

@@ -940,7 +940,7 @@
       // Both the deal link and its ride on the summary page sit in fragments,
       // so neither request carries the deal (see SHARE_HASH_PREFIX).
       var dcUrl = _shareUrl(ser);
-      var icUrl = window.location.origin + window.location.pathname.replace(/deal-calculator\.html$/, 'ic-summary.html') +
+      var icUrl = window.location.origin + window.location.pathname.replace(/(deal|for-sale)-calculator(\.html)?$/, 'ic-summary.html') +
         '?geoid=' + encodeURIComponent(geoid) + '#dc=' + encodeURIComponent(dcUrl);
       // 3. Open in a new tab so the user keeps the Deal Calc state alive.
       window.open(icUrl, '_blank', 'noopener');
