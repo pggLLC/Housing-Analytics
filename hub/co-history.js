@@ -13,7 +13,7 @@
   var Shell = global.LabShell, T = global.LabTpl, UI = global.LabUI, Viz = global.LabViz;
   var esc = Shell.esc;
   var ROUTE = '#/places/then-and-now';
-  var FILES = { d: 'data/history/colorado-decades.json', r: 'data/history/nhgis-co-regions.json', h: 'data/history/hud-subsidized-co.json' };
+  var FILES = { d: 'data/history/colorado-decades.json', r: 'data/history/nhgis-co-regions.json', h: 'data/history/hud-subsidized-co.json', b: 'data/history/colorado-before-1940.json' };
   var C = Viz.COLORS;
   var COH = 'https://www2.census.gov/programs-surveys/decennial/tables/time-series/';
 
@@ -243,6 +243,30 @@
     return out + '<details class="th-cite"><summary>How to cite the census county tables</summary><p class="note">' + esc(r.meta.citation) + '</p><p class="note">' + esc(r.meta.license) + '</p></details>';
   }
 
+  // Before 1940 (paul, 6 Dec 2026: the histories left out Native Americans and the people who built the towns). A
+  // hand-entered, sourced timeline from HA data/history/colorado-before-1940.json: every line keeps its source's own
+  // words, and HA's test checks each figure against them. Tribal history is quoted from the tribes' own pages.
+  function srcList(list) {
+    return src(list.map(function (x) { return link(x.name, x.url); }).join('; ') + '. Read ' + esc(day(list[0].opened)) + '.');
+  }
+  function beforeSec(b) {
+    return '<p class="note">' + esc(b.meta.why) + '</p><ol class="th-timeline">' + b.timeline.map(function (e) {
+      return '<li><p class="th-when"><strong>' + esc(e.year) + '</strong> · ' + esc(e.where) + '</p><p>' + esc(e.text) + '</p>' + srcList(e.sources) + '</li>';
+    }).join('') + '</ol><p class="note">The Census began counting homes in 1940. From here on, the page follows those counts.</p>';
+  }
+  function tribalSec(b) {
+    var t = b.tribal_today, g = t.grants;
+    var rows = g.rows.map(function (r) { return '<tr><th scope="row">' + esc(r.tribe) + ' (' + esc(r.city) + ')</th><td>' + money(r.fy2025) + '</td><td>' + money(r.fy2026) + '</td></tr>'; }).join('');
+    return '<p>' + esc(t.intro) + ' HUD sends each a yearly housing grant set by formula. Two recent tax credit projects in Montezuma County serve tribal families.</p>' +
+      '<div class="table-wrap"><table class="data-table"><caption>' + esc(g.name) + '</caption><thead><tr><th scope="col">Tribe</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      srcList(g.sources) +
+      '<h3>Renters: tax credit homes for tribal families</h3><ul>' + t.homes.map(function (h) {
+        return '<li>' + esc(h.text) + ' ' + link('Deal file →', '#/deals/' + h.deal) + '</li>';
+      }).join('') + '</ul>' +
+      '<p class="note">' + esc(t.census_not_shown.text) + '</p><details class="th-cite"><summary>Why the reservation figures are left out</summary><ul class="note">' +
+      t.census_not_shown.detail.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' + srcList(t.census_not_shown.sources) + '</details>';
+  }
+
   var BUILDERS = { population: popSec, households: hhSec, tenure: tenureSec, economy: econSec, stock: stockSec, owner_market: ownerSec, renter_market: renterSec, quality: qualitySec, affordability: affordSec };
 
   function view() {
@@ -250,6 +274,7 @@
     var crumbs = T.trail('places', 'Colorado then and now');
     var title = 'Colorado then and now';
     if (!s.data) return T.head({ kind: 'brief', crumbs: crumbs, title: title }) + (s.error ? '<p class="callout">' + esc(s.error) + '</p>' : '<p role="status" class="note">Loading…</p>');
+    var b = s.data.b && s.data.b.timeline ? s.data.b : null;
     var d = s.data.d, reg = s.data.r && s.data.r.series ? regionSec(s.data.r, s.data.h) : '';
     ssRead = day(d.meta.read);
     var shown = d.chapters.filter(function (c) { return c.meets_rule && BUILDERS[c.id]; });
@@ -265,10 +290,12 @@
         { value: pct(first(crowd).value), label: 'Homes with more than one person per room, ' + first(crowd).year + ' (' + pct(at(crowd, 1980)) + ' in 1980)', source: 'Census', href: COH }
       ]
     }) +
-      T.onThisPage([{ id: 'th-story', title: 'The short story' }].concat(shown.map(function (c) { return { id: 'th-' + c.id, title: c.hna_chapter.replace(/ \(.*\)$/, '') }; }), reg ? [{ id: 'th-regions', title: 'Across Colorado' }] : [], [{ id: 'th-next', title: 'Coming next' }]), true) +
+      T.onThisPage([{ id: 'th-story', title: 'The short story' }].concat(b ? [{ id: 'th-before', title: 'Before 1940' }] : [], shown.map(function (c) { return { id: 'th-' + c.id, title: c.hna_chapter.replace(/ \(.*\)$/, '') }; }), reg ? [{ id: 'th-regions', title: 'Across Colorado' }] : [], b ? [{ id: 'th-tribal', title: 'Tribal homes today' }] : [], [{ id: 'th-next', title: 'Coming next' }]), true) +
       sec('th-story', 'The short story', story(d) + '<p class="note">Each chapter below follows the state study’s order and asks its question of every decade we have data for. A chapter appears only if it has at least four dated points.</p>') +
+      (b ? sec('th-before', 'Who lived here, and who built the towns, before 1940?', beforeSec(b)) : '') +
       shown.map(function (c) { return sec('th-' + c.id, c.question, '<p class="th-chapter">State study chapter: ' + esc(c.hna_chapter) + '</p>' + BUILDERS[c.id](c)); }).join('') +
       (reg ? sec('th-regions', 'How has each part of Colorado changed?', reg) : '') +
+      (b ? sec('th-tribal', 'What housing help reaches Colorado’s tribes today?', tribalSec(b)) : '') +
       sec('th-next', 'Coming next', '<ul>' + (d.meta.not_yet || []).filter(function (n) { return !(reg && /^Regions/.test(n.chapter)); }).map(function (n) { return '<li><strong>' + esc(n.chapter) + '.</strong> ' + esc(n.why.replace(/\(IPUMS API key\)/, '(a free data account COHO is setting up)').replace(/block automated download/, 'cannot yet be downloaded automatically')) + '</li>'; }).join('') +
         '<li><strong>Laws on the timeline.</strong> Dated state housing laws, from the Division of Housing in 1970 to Proposition 123 in 2022, marked on these charts.</li></ul>') +
       T.next('Next', [{ href: '#/places/deep-dive?tab=history', label: 'Tax credit homes each year since 1987 →' }, { href: '#/research/brief/co-state-housing-study-2026', label: 'What Colorado’s first statewide housing study found', secondary: true }, { href: '#/places', label: 'Your town’s needs today', secondary: true }]);

@@ -191,7 +191,7 @@
     return '<section class="sale-step"><header><span class="sale-n' + (done ? ' is-done' : '') + '" aria-hidden="true">' + (done ? '✓' : n) + '</span><div><h2>' + esc(title) + '</h2><p>' + sub + '</p></div></header>' + body + '</section>';
   }
   function field(name, label, value, opts, note) {
-    return '<label class="field">' + esc(label) + '<input name="' + name + '" type="number" inputmode="numeric"' + (opts || '') + ' value="' + esc(value == null || (typeof value === 'number' && !isFinite(value)) ? '' : String(value)) + '" placeholder="not entered">' + (note ? '<span class="hint">' + esc(note) + '</span>' : '') + '</label>';
+    return '<label class="field">' + esc(label) + '<input name="' + name + '" type="number" inputmode="numeric"' + (/\(\$\)/.test(label) ? (/appreciation/.test(name) ? ' data-money="signed"' : ' data-money') : '') + (opts || '') + ' value="' + esc(value == null || (typeof value === 'number' && !isFinite(value)) ? '' : String(value)) + '" placeholder="not entered">' + (note ? '<span class="hint">' + esc(note) + '</span>' : '') + '</label>';
   }
 
   // The Deal Calculator's for-sale mode hands its deal here: "Continue in Homes for sale" under the calculator

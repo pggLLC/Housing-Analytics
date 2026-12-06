@@ -337,7 +337,7 @@
     var all = +rec.renter_households_total;
     return '<h2 id="fs-buyers">How many local households could buy</h2>' +
       '<form class="lv-form fs-buy-form" data-fs-buy="' + esc(s.entry.geoid || '') + '" onsubmit="return false"><label for="fs-price">Home price to test</label>' +
-      '<input id="fs-price" name="p" type="number" inputmode="numeric" min="50000" max="2000000" step="5000" value="' + esc(Math.round(price)) + '"></form>' +
+      '<input id="fs-price" name="p" type="number" data-money inputmode="numeric" min="50000" max="2000000" step="5000" value="' + esc(Math.round(price)) + '"></form>' +
       '<p class="note">' + (sold ? 'It starts at the recorded sales median, what ' + esc(num(sold.n)) + ' ' + esc(sold.what) + 's here actually sold for, ' + esc(sold.window) + (sold.part ? ': sales in ' + esc(sold.part) + ', so not a town-wide figure' : '') + '.' : 'It starts at the typical home value above.') + ' Change it to test any price.</p>' +
       '<p class="metric-value fs-buy-n">' + esc(num(total)) + (all > 0 ? ' <span class="fs-buy-of">of ' + esc(num(all)) + '</span>' : '') + '</p><p>renter households in ' + esc(s.name) + ' could pay $' + esc(num(price)) + ' or more' +
         (all > 0 ? ' (' + esc(Math.round(total / all * 100)) + '% of all renter households here)' : '') +
@@ -396,6 +396,159 @@
       (local.length ? '<p>Local help for ' + esc(s.countyName) + ': ' + local.map(function (h) { return '<a href="' + esc(h.url) + '">' + esc(h.name) + '</a>' + (h.phone ? ' (' + esc(h.phone) + ')' : ''); }).join('; ') + '.</p>' : '') +
       '<p class="note">Every program, with who it is for and how to start: <a href="#/assistance">Housing help</a>. From COHO’s homebuyer program watchlist, checked ' + esc(w.meta && w.meta.last_verified || '') + '.</p>';
   }
+  // ---- Buyer market area (paul, 4 Dec 2026: "build a buyer market area"; spec https://claude.ai/artifact/5Dc1EzaUjLfz9iyEtUj6mL,
+  // picks 6 Dec 2026: on the free page, owners as a separate move-up line). Whole census tracts, as the rental market
+  // area uses: the town's tracts, the county, or the tracts picked on the Rental market check (tr= in the address).
+  // Inside them it counts households who could buy at the test price (HUD CHAS 2018-2022 tract table, each income band
+  // priced at its lower edge with the ownership engine, the same floor rule as the town count above) and the homes that
+  // sold (county assessor records by tract, HA scripts/hna/build_assessor_sales.py). Renters are likely first-time
+  // buyers; owners are possible move-up buyers; the two are never added. No pass or fail line: no CHFA or state
+  // standard for for-sale capture exists.
+  var AREA_FILES = { chas: 'data/market/chas_tract_co.json', sales: 'data/hna/assessor-sales-tracts.json', ptm: 'data/hna/place-tract-membership.json' };
+  // CHAS bands by share of HUD area median family income, each priced at its lower edge. The lowest band's floor is
+  // no income, so it is never counted.
+  var CHAS_BANDS = [['lte30', 'Up to 30%', null], ['31to50', '31–50%', 0.3], ['51to80', '51–80%', 0.5], ['81to100', '81–100%', 0.8], ['100plus', 'Over 100%', 1.0]];
+  // A tract counts as part of a town when at least 5% of the town lies in it, or at least half the tract lies in the
+  // town, so slivers along a town line drop out. Whole tracts, so the area reaches past the town line.
+  var TOWN_SHARE = 0.05, TRACT_SHARE = 0.5;
+  function areaTracts(s, a, tr, f) {
+    var g = String(s.entry.geoid || '');
+    if (a === 'market' && tr.length) return { list: tr, what: 'the ' + tr.length + ' tracts picked on the Rental market check' };
+    if (a === 'town' && !s.isCounty) {
+      var p = f.ptm && f.ptm.places && f.ptm.places[g];
+      var list = p ? (p.tracts || []).filter(function (t) { return t.share_of_place_area >= TOWN_SHARE || t.share_of_tract_area >= TRACT_SHARE; }).map(function (t) { return String(t.tract_geoid); }) : [];
+      if (list.length) return { list: list, what: 'the ' + list.length + ' census tract' + (list.length === 1 ? '' : 's') + ' that cover ' + s.name };
+    }
+    var cty = String(s.fips || '');
+    var all = (f.chas.records || []).filter(function (r) { return String(r.county_fips) === cty; }).map(function (r) { return String(r.tract_geoid); });
+    return { list: all, what: 'all ' + all.length + ' census tracts in ' + s.countyName, county: true };
+  }
+  // Households in the tracts by band, for renters and owners separately.
+  function areaHouseholds(list, chas) {
+    var by = {}; (chas.records || []).forEach(function (r) { by[String(r.tract_geoid)] = r; });
+    var out = { renter: {}, owner: {}, renterAll: 0, ownerAll: 0, found: 0 };
+    CHAS_BANDS.forEach(function (b) { out.renter[b[0]] = 0; out.owner[b[0]] = 0; });
+    list.forEach(function (g) {
+      var r = by[g]; if (!r) return;
+      out.found += 1;
+      CHAS_BANDS.forEach(function (b) {
+        out.renter[b[0]] += +((r.renter_hh_by_ami || {})[b[0]] || {}).total || 0;
+        out.owner[b[0]] += +((r.owner_hh_by_ami || {})[b[0]] || {}).total || 0;
+      });
+      out.renterAll += +(r.summary || {}).total_renter_hh || 0;
+      out.ownerAll += +(r.summary || {}).total_owner_hh || 0;
+    });
+    return out;
+  }
+  // Recorded sales in the tracts: all sales, and sales at or under the nearest price step at or below the test price.
+  // Only tracts with 20 or more sales carry the steps (the file's own rule), so sales in smaller tracts are counted in
+  // the total but not at the price, and the page says how many.
+  function areaSales(list, sales, price) {
+    var m = sales.meta || {}, edges = m.price_edges || [];
+    var step = -1; edges.forEach(function (e, i) { if (e <= price) step = i; });
+    var out = { n: 0, stepN: 0, stepTotal: 0, small: 0, smallTracts: 0, tracts: 0, edge: step > -1 ? edges[step] : null, cum: null, counties: {} };
+    list.forEach(function (g) {
+      var t = (sales.tracts || {})[g]; if (!t) return;
+      out.tracts += 1; out.counties[t.county_fips] = true;
+      var n = +(t.all || {}).n || 0; out.n += n;
+      if (!t.at_or_under) { out.small += n; out.smallTracts += 1; return; }
+      out.stepN += step > -1 ? t.at_or_under[step] : 0;
+      out.stepTotal += t.at_or_under[t.at_or_under.length - 1];
+      out.cum = out.cum || t.at_or_under.map(function () { return 0; });
+      t.at_or_under.forEach(function (x, i) { out.cum[i] += x; });
+    });
+    // The middle sale, bounded from tract counts (no exact median from them). With an even count the median is the
+    // average of two middle sales, so the range runs from the lower one's step to the upper one's (Codex P2 on HA #3267).
+    if (out.cum && out.stepTotal >= (m.min_sales_for_median || 20)) {
+      var T = out.stepTotal, at = function (r) { return out.cum.findIndex(function (x) { return x >= r; }); };
+      var kLo = at(Math.floor((T + 1) / 2)), kHi = at(Math.floor(T / 2) + 1);
+      if (kLo > -1 && kHi > -1) out.mid = [kLo > 0 ? edges[Math.min(kLo, edges.length) - 1] : 0, kHi < edges.length ? edges[kHi] : null];
+    }
+    return out;
+  }
+  // Years of sales, in months when under two years, so a small project does not read as "0 years".
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function monthOf(d) { var m = /^(\d{4})-(\d{2})/.exec(String(d || '')); return m ? MONTHS[+m[2] - 1] + ' ' + m[1] : String(d || ''); }
+  function paceText(y) {
+    var m = Math.round(y * 12);
+    return y >= 2 ? String(Math.round(y * 10) / 10) + ' years' : m < 1 ? 'less than a month' : m + ' month' + (m === 1 ? '' : 's');
+  }
+  function areaPart(s, r, price, params) {
+    var OF = global.OwnershipFinance;
+    if (!OF || !r.ami) return '';
+    var f = UI.load(AREA_FILES);
+    var headH = '<h2 id="fs-area" data-fs-ami="' + esc(Math.round(r.ami)) + '">Buyers in a market area</h2>';
+    if (f.error) return headH + '<p class="callout">' + esc(f.error) + '</p>';
+    if (!f.data) return headH + '<p role="status" class="note">Loading the tract counts…</p>';
+    var tr = String(params.get('tr') || '').split('.').filter(function (x) { return /^\d{9}$/.test(x); }).map(function (x) { return '08' + x; });
+    var a = params.get('a');
+    if (a !== 'market' && a !== 'county' && a !== 'town') a = tr.length ? 'market' : s.isCounty ? 'county' : 'town';
+    if (a === 'market' && !tr.length) a = s.isCounty ? 'county' : 'town';
+    var area = areaTracts(s, a, tr, f.data);
+    if (area.county && a === 'town') a = 'county';
+    var hh = areaHouseholds(area.list, f.data.chas);
+    var bands = CHAS_BANDS.map(function (b) { var pay = b[2] == null ? null : OF.maxAffordablePrice(r.ami, b[2]); return { key: b[0], label: b[1], pay: pay, reach: pay != null && pay >= price, top: b[2] === 1.0 }; });
+    var reachR = 0, reachO = 0;
+    bands.forEach(function (b) { if (b.reach) { reachR += hh.renter[b.key]; reachO += hh.owner[b.key]; } });
+    var sold = areaSales(area.list, f.data.sales, price), sm = f.data.sales.meta || {};
+    var planned = Math.max(0, Math.min(5000, Math.round(+params.get('h') || 0)));
+    var perYear = sold.edge != null ? sold.stepN / 2 : null;
+    var share = function (n, d) { return d > 0 ? ' (' + Math.round(n / d * 100) + '% of ' + num(d) + ')' : ''; };
+    var opt = function (v, label, ok) { return ok ? '<label class="rent-own-opt"><input type="radio" name="a" value="' + v + '"' + (a === v ? ' checked' : '') + '><span>' + esc(label) + '</span></label>' : ''; };
+    var topNote = bands.some(function (b) { return b.top && b.reach; });
+    // Every county the area reaches whose sales are not built yet, named with the file's own reason. Picked tracts can
+    // span two counties, one built and one not, so each county is checked, not only the page's own (Codex P2 on HA #3267).
+    var byCounty = {}; area.list.forEach(function (g) { var c = String(g).slice(0, 5); byCounty[c] = (byCounty[c] || 0) + 1; });
+    var gapCounties = Object.keys(byCounty).filter(function (c) { return !(sm.windows || {})[c]; });
+    var gapTracts = gapCounties.reduce(function (t, c) { return t + byCounty[c]; }, 0);
+    var countyLabel = function (c) { if (c === String(s.fips || '')) return s.countyName; var e = Pl.entryFor(c), l = e && (e.label || e.name); return l ? (/ County$/.test(l) ? l : l + ' County') : 'county ' + c; };
+    var notBuilt = gapCounties.map(function (c) {
+      var full = countyLabel(c), cn = String(full).replace(/ County$/, ''), why = (sm.not_yet || {})[cn];
+      return why ? cn + ': ' + why : 'No recorded sales are built for ' + full + ' yet.';
+    });
+    if (!sold.tracts && !notBuilt.length) notBuilt.push('No recorded sales fall in this area’s tracts.');
+    var partial = sold.tracts > 0 && gapTracts > 0;
+    var partText = partial ? ' These sales cover only part of this area: its ' + gapTracts + ' tract' + (gapTracts === 1 ? '' : 's') + ' in ' + gapCounties.map(countyLabel).join(' and ') + ' have no sales built (below).' : '';
+    var win = Object.keys(sold.counties).map(function (c) { var w = (sm.windows || {})[c]; return w ? monthOf(w.start) + ' to ' + monthOf(w.end) : null; }).filter(Boolean);
+    var winText = win.length ? (win.every(function (w) { return w === win[0]; }) ? win[0] : 'the 24 months to each county’s latest recorded sale') : '';
+    return headH +
+      '<p>The count above is for the town alone. A buyer market area counts whole census tracts, the way the Rental market check draws its area, and it adds homeowners who could move up and the homes that actually sold there.</p>' +
+      '<form class="lv-form fs-area-form" data-fs-area="1" onsubmit="return false"><fieldset class="rent-own"><legend>Area</legend><div class="rent-own-opts">' +
+        opt('town', 'Tracts that cover ' + s.name, !s.isCounty) + opt('county', 'All of ' + s.countyName, true) + opt('market', 'Tracts picked on the Rental market check', tr.length > 0) +
+      '</div></fieldset>' +
+      '<div class="fs-area-planned"><label for="fs-planned">Homes for sale planned (optional)</label><input id="fs-planned" name="h" type="number" inputmode="numeric" min="0" max="5000" step="1" value="' + (planned || '') + '" placeholder="for example 24"></div></form>' +
+      '<p class="note">This area: ' + esc(area.what) + (hh.found < area.list.length ? ' (' + (area.list.length - hh.found) + ' with no household counts)' : '') + '. ' +
+        (tr.length ? '' : 'To use the tracts you picked for a site, open the <a href="#/market?g=' + encodeURIComponent(s.entry.geoid) + '">Rental market check</a>, place the site, and follow its link back here. ') + '</p>' +
+      '<div class="fs-area-figs">' +
+        '<p class="metric-value">' + esc(num(reachR)) + '</p><p><strong>Renter households</strong> in this area could pay $' + esc(num(price)) + ' or more' + share(reachR, hh.renterAll) + ': likely first-time buyers.</p>' +
+        '<p class="metric-value">' + esc(num(reachO)) + '</p><p><strong>Owner households</strong> could pay it from income alone' + share(reachO, hh.ownerAll) + ': possible move-up buyers. Counted separately, never added to renters; an owner who sells also brings equity, so can often pay more.</p>' +
+        (sold.tracts ? '<p class="metric-value">' + esc(num(sold.n)) + '</p><p><strong>Homes sold</strong> in this area' + (winText ? ', ' + esc(winText) : '') + (sold.mid ? '. The middle sale was between $' + esc(num(sold.mid[0])) + ' and ' + (sold.mid[1] ? '$' + esc(num(sold.mid[1])) : 'more') : '') + '.' + esc(partText) + '</p>' +
+          (sold.edge != null ? '<p class="metric-value">' + esc(num(perYear)) + '</p><p><strong>Homes sold a year</strong> at or under $' + esc(num(sold.edge)) + (sold.edge !== price ? ' (the nearest price step at or below your test price)' : '') + '.' + (sold.small ? ' Leaves out ' + esc(num(sold.small)) + ' sales in ' + sold.smallTracts + ' tract' + (sold.smallTracts === 1 ? '' : 's') + ' with fewer than 20 sales, which the file does not split by price.' : '') + '</p>' : '<p class="note">Your test price is under the lowest price step ($' + esc(num((sm.price_edges || [])[0])) + '), so no sales count is shown at it.</p>') : '') +
+      '</div>' +
+      (notBuilt.length ? '<p class="note">' + esc(notBuilt.join(' ')) + (partial ? ' So the sales, the sales a year and the pace count only the rest of this area, while the households count all of it.' : ' So this area shows households but no sales.') + '</p>' : '') +
+      (planned ? '<h3>Against ' + esc(num(planned)) + ' homes planned</h3><ul>' +
+        '<li>Buyer capture: ' + (reachR > 0 ? esc(String(Math.round(planned / reachR * 1000) / 10)) + '% of the renter households who could buy would have to buy here.' : 'no renter household here can pay the test price.') + '</li>' +
+        (perYear ? '<li>Pace: the homes planned equal ' + esc(paceText(planned / perYear)) + ' of the area’s sales at or under $' + esc(num(sold.edge)) + (partial ? ', counting only the tracts with sales built' : '') + '.</li>' : '') +
+        '</ul><p class="note">No pass or fail line: no CHFA or state standard for for-sale capture exists. The full for-sale market study (members) adds absorption and resale.</p>' : '') +
+      '<div class="table-scroll" tabindex="0" role="region" aria-label="Households in this area by income band"><table class="data-table fs-buy-table"><caption>Households by income band (% of area median), and the least each band can pay</caption><thead><tr><th scope="col">Band</th><th scope="col" class="num">Renters</th><th scope="col" class="num">Owners</th><th scope="col" class="num">Can pay</th></tr></thead><tbody>' +
+        bands.map(function (b) { return '<tr><td>' + esc(b.label) + '</td><td class="num">' + esc(num(hh.renter[b.key])) + '</td><td class="num">' + esc(num(hh.owner[b.key])) + '</td><td class="num">' + (b.pay == null ? '—' : '$' + esc(num(b.pay)) + (b.top ? '+' : '')) + '<br><span class="note">' + (b.reach ? 'reaches it' : 'short') + '</span></td></tr>'; }).join('') + '</tbody></table></div>' +
+      '<p class="note"><strong>Assumed.</strong> Each band is counted at its lower edge with the same ownership engine and terms as the town count above, for a four-person household at HUD’s area median income' + (topNote ? '. The over-100% band is priced at 100% (shown with a +), so it is a floor: in resort counties most buyers sit there' : '') + '. CHAS is HUD’s 2018–2022 tract table, older than the Census 2020–2024 figures above, so the two counts differ in area, years and bands. Most county records do not mark deed-restricted sales, so the sales mix restricted and market homes; each home counts only its last sale.</p>' +
+      '<p class="metric-source">' + Pl.srcLine([['HUD CHAS 2018–2022, tract table', 'https://www.huduser.gov/portal/datasets/cp.html'], ['County assessor records, built ' + String(sm.built || '').slice(0, 10), LIVE + 'methods.html'], ['HUD FY2026 income limits', LINKS.il]]) + '</p>';
+  }
+  // The area pick and the homes planned go in the address, so a shared link opens the same area.
+  document.addEventListener('change', function (ev) {
+    var form = ev.target.form;
+    if (!form || !form.dataset || !form.dataset.fsArea) return;
+    var keep = new URLSearchParams((location.hash.split('?')[1]) || '');
+    var a = form.querySelector('input[name="a"]:checked'), h = Math.max(0, Math.min(5000, Math.round(+form.h.value) || 0));
+    if (a) keep.set('a', a.value);
+    if (h) keep.set('h', h); else keep.delete('h');
+    history.replaceState(null, '', '#/for-sale?' + keep.toString());
+    var id = ev.target.id || null;
+    Shell.render();
+    var again = id ? document.getElementById(id) : document.querySelector('.fs-area-form input[name="a"]:checked');
+    if (again) again.focus();
+  });
   document.addEventListener('change', function (ev) {
     var form = ev.target.form;
     if (!form || !form.dataset || !form.dataset.fsBuy) return;
@@ -462,7 +615,8 @@
       facts: facts.filter(Boolean)
     }) +
       '<h2>Who the homes are priced for</h2>' + (reach || '<p class="note">No home value or income limit is published for this place.</p>') +
-      buyerPart(s, r, (function () { var v = +params.get('p'); return v >= 50000 && v <= 2000000 ? Math.round(v) : (sold ? sold.median : home || at80 || 300000); })(), sold) +
+      (function () { var price = (function () { var v = +params.get('p'); return v >= 50000 && v <= 2000000 ? Math.round(v) : (sold ? sold.median : home || at80 || 300000); })();
+        return buyerPart(s, r, price, sold) + areaPart(s, r, price, params); })() +
       limitsPart(s, r) +
       '<h2>What happens when an owner sells</h2>' + lines +
       '<h2>The resale formulas, side by side</h2>' + cards +
@@ -829,10 +983,24 @@
     q.set('tl', pa.label);
     a.setAttribute('href', href.slice(0, i + 1) + q.toString());
   }
+  // The Rental market check's "For-sale and ownership here" link carries the same tracts (tr=), so the Buyer market
+  // check's market area opens on them.
+  function saleWithArea(a) {
+    var TC = global.LabTractCapture, href = a.getAttribute('href') || '', site = siteOf(mp());
+    if (!TC || !TC.pickedArea || !site || !/^#\/for-sale\?/.test(href)) return;
+    var pa = TC.pickedArea(site);
+    if (!pa || !pa.list || !pa.list.length) return;
+    var q = new URLSearchParams(href.split('?')[1]);
+    q.set('tr', pa.list.map(function (g) { return String(g).replace(/^08/, ''); }).join('.'));
+    q.set('a', 'market');
+    a.setAttribute('href', '#/for-sale?' + q.toString());
+  }
   ['pointerdown', 'focusin', 'click'].forEach(function (type) {
     document.addEventListener(type, function (ev) {
       var a = ev.target && ev.target.closest && ev.target.closest('a[href*="deal-market-analysis.html"]');
       if (a) maWithArea(a);
+      var f = ev.target && ev.target.closest && /^#\/market/.test(location.hash) && ev.target.closest('a[href^="#/for-sale?"]');
+      if (f) saleWithArea(f);
     }, true);
   });
   document.addEventListener('click', function (ev) {

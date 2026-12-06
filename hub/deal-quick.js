@@ -863,11 +863,11 @@
         help('mix', 'How many bedrooms the homes have. Rent limits rise with bedrooms, so this moves the rent more than anything else here. ' +
           '“Suggested for this market” sizes the homes to the renters in this county, or in the town you picked when its figures are reliable enough, who qualify at your income limits and can pay each size’s rent, the way CHFA’s market study rules count them. Change it if a market study for the site says otherwise.',
           'Census ACS 2020-2024 and HUD CHAS 2018-2022 renter households; <a href="' + esc(data.rules && data.rules.sources && data.rules.sources.S5 ? data.rules.sources.S5.url : '') + '">CHFA 2027-2028 Qualified Allocation Plan</a>, Appendix A, Market Study Guide; rents assume 1.5 people a bedroom, <a href="' + IRC + '">26 U.S.C. 42(g)(2)(C)</a>. The full market study is a member tool.') + '</div>' +
-      '<div class="field-wrap"><label class="field">Land cost ($)<input name="quick:land" type="number" min="0" step="50000" inputmode="numeric" placeholder="example: 5% of cost" value="' + (q.land != null && isFinite(q.land) ? esc(String(q.land)) : '') + '"' + (landProblem(q.land, q.tdc) ? ' aria-invalid="true" aria-describedby="quick-land-why"' : '') + '>' +
+      '<div class="field-wrap"><label class="field">Land cost ($)<input name="quick:land" type="number" data-money min="0" step="50000" inputmode="numeric" placeholder="example: 5% of cost" value="' + (q.land != null && isFinite(q.land) ? esc(String(q.land)) : '') + '"' + (landProblem(q.land, q.tdc) ? ' aria-invalid="true" aria-describedby="quick-land-why"' : '') + '>' +
         (landProblem(q.land, q.tdc) ? '<span class="hint warn" id="quick-land-why">' + esc(landProblem(q.land, q.tdc)) + '</span>' : tdcPer) + '</label>' +
         help('land', 'What the land costs, inside the total development cost. Enter 0 if it is donated. Land never earns tax credits, so the more of the cost that is land, the smaller the credit. Leave it blank to use the example budget’s 5%.',
           '<a href="' + IRC + '">26 U.S.C. 42(d)(1)</a>: eligible basis is the building’s adjusted basis, not the land.') + '</div>' +
-      '<div class="field-wrap"><label class="field">Running costs, $ a home a month<input name="quick:opex" type="number" min="0" step="10" inputmode="numeric" value="' + esc(String(opex)) + '">' +
+      '<div class="field-wrap"><label class="field">Running costs, $ a home a month<input name="quick:opex" type="number" data-money min="0" step="10" inputmode="numeric" value="' + esc(String(opex)) + '">' +
         '<span class="hint">' + (q.opexMonth > 0 ? 'Your figure.' : 'An example, not a benchmark. Change it.') + '</span></label>' +
         help('opex', 'Management, staff, utilities the owner pays, upkeep and insurance, for each home each month. Property tax and repair savings are counted separately (under Lender and investor terms).' +
           (pupa ? ' CHFA underwrites at least ' + esc(money(pupa.r.per_unit_annual)) + ' a home a year, including tax but not repair savings.' : ''), pupa ? pupa.html : '') + '</div>' +
@@ -875,7 +875,7 @@
         '<label class="radio"><input type="radio" name="quick:util" value="owner"' + (q.util !== 'renter' ? ' checked' : '') + '> Owner pays all</label>' +
         '<label class="radio"><input type="radio" name="quick:util" value="renter"' + (q.util === 'renter' ? ' checked' : '') + '> Renters pay their own</label>' +
         (q.util === 'renter' ? '<div class="ua-grid">' + used.map(function (b) {
-          return '<label class="field">' + esc(SIZE_LABEL[b]) + ' allowance, $ a month<input name="quick:ua:' + b + '" type="number" min="0" step="1" inputmode="numeric" value="' + (q.ua[b] != null ? esc(String(q.ua[b])) : '') + '"></label>';
+          return '<label class="field">' + esc(SIZE_LABEL[b]) + ' allowance, $ a month<input name="quick:ua:' + b + '" type="number" data-money min="0" step="1" inputmode="numeric" value="' + (q.ua[b] != null ? esc(String(q.ua[b])) : '') + '"></label>';
         }).join('') + '</div>' + (allowanceFor(q, sizes).applied ? '' : '<p class="hint warn">Enter an allowance for each size. Until then rents assume the owner pays.</p>') : '') +
         help('util', 'If renters pay their own heat or electric, CHFA’s rent limit has to cover those bills too, so the rent the owner collects is the limit less a utility allowance. Get the allowance for each size from the local housing authority’s schedule. If renters pay, lower the running costs by what the owner no longer pays.',
           '<a href="' + IRC + '">26 U.S.C. 42(g)(2)(B)(ii)</a>: gross rent includes the utility allowance; <a href="https://www.law.cornell.edu/cfr/text/26/1.42-10">26 CFR 1.42-10</a> sets how allowances are figured.') +
@@ -890,7 +890,7 @@
     var LIM = { rate: [3, 12], dcr: [1.15, 2], term: [1, 50], vacancy: [0, 100], reserve: [0, 5000], propTax: [0, 20000] };
     var f = function (key, label, val, step, src) {
       var lim = LIM[key] || [0, ''];
-      return '<div class="field-wrap"><label class="field">' + esc(label) + '<input name="quick:term:' + key + '" type="number" min="' + lim[0] + '"' + (lim[1] !== '' ? ' max="' + lim[1] + '"' : '') + ' step="' + step + '" inputmode="decimal" value="' + esc(String(T[key] != null && T[key] !== '' ? T[key] : val)) + '"></label>' +
+      return '<div class="field-wrap"><label class="field">' + esc(label) + '<input name="quick:term:' + key + '" type="number"' + (key === 'reserve' || key === 'propTax' ? ' data-money' : '') + ' min="' + lim[0] + '"' + (lim[1] !== '' ? ' max="' + lim[1] + '"' : '') + ' step="' + step + '" inputmode="decimal" value="' + esc(String(T[key] != null && T[key] !== '' ? T[key] : val)) + '"></label>' +
         '<p class="quick-help-src">' + src + '</p></div>';
     };
     var vac = rule('pro_forma_vacancy'), cov = rule('min_debt_coverage'), hi = rule('high_coverage_credit_reduction'), res = rule('replacement_reserve_minimum');
@@ -1050,7 +1050,7 @@
       help('county', 'Where the homes will be. The county sets the income limits and the highest rent each home can charge.',
         '<a href="' + esc(data.chfa.meta && data.chfa.meta.source_url || '') + '">' + esc(data.chfa.meta && data.chfa.meta.source || 'CHFA 2026 limits') + '</a>, effective ' + esc(data.chfa.meta && data.chfa.meta.effective_date || '') + '.') + '</div>' +
       (global.LabDealTown ? global.LabDealTown.field({ esc: esc, county: q.county, countyName: countyName(q.county), place: q.place, help: help, render: function () { Shell.render(); } }) : '') +
-      '<div class="field-wrap"><label class="field">Total development cost ($)<input name="quick:tdc" type="number" min="0" step="100000" inputmode="numeric" value="' + esc(String(q.tdc)) + '">' +
+      '<div class="field-wrap"><label class="field">Total development cost ($)<input name="quick:tdc" type="number" data-money min="0" step="100000" inputmode="numeric" value="' + esc(String(q.tdc)) + '">' +
         // A starting value says it is one, with its reason (tool page pattern rule 4, Release 3, 6 Dec 2026).
         (q.tdc === START.tdc ? '<span class="hint">Starting value, not yours: replace it with your budget.</span>' : '') + '</label>' +
         (q.tdc === START.tdc ? '<details class="quick-help" data-quick-fold="tdc-why"' + (folds['tdc-why'] ? ' open' : '') + '><summary>Why $20,000,000?</summary><p>It is the full Deal Calculator’s own starting figure, about $333,000 a home for the 60 starting homes, so the two calculators open on the same deal. It is a round example, not a published Colorado cost. Compare with a similar project in Deal summaries.</p></details>' : '') +

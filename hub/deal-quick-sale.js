@@ -123,7 +123,7 @@
       '<label class="field">County<select name="sale:county" data-place-picker="Pick a county"><option value="">Pick a county</option>' + counties.map(function (c) {
         return '<option value="' + esc(c.fips) + '"' + (c.fips === s.county ? ' selected' : '') + '>' + esc(c.county_name) + '</option>';
       }).join('') + '</select></label>' +
-      '<label class="field">Total development cost ($)<input name="sale:tdc" type="number" min="0" step="100000" inputmode="numeric" value="' + esc(shown(s.tdc)) + '"' + (isFinite(s.tdc) && s.tdc > 0 ? '' : ' aria-invalid="true"') + '></label>' +
+      '<label class="field">Total development cost ($)<input name="sale:tdc" type="number" data-money min="0" step="100000" inputmode="numeric" value="' + esc(shown(s.tdc)) + '"' + (isFinite(s.tdc) && s.tdc > 0 ? '' : ' aria-invalid="true"') + '></label>' +
       '<label class="field">Homes<input name="sale:units" type="number" min="1" step="1" inputmode="numeric" value="' + esc(shown(s.units)) + '"' + (isFinite(s.units) && s.units >= 1 && Math.round(s.units) === s.units ? '' : ' aria-invalid="true"') + '></label>' +
       '<label class="field">Sold to buyers earning<select name="sale:target">' + TARGETS.map(function (t) {
         return '<option value="' + t + '"' + (t === s.target ? ' selected' : '') + '>' + t + '% of median income</option>';
