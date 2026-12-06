@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T05:37:26.574461Z",
+  "generated": "2026-12-06T06:30:02.758784Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -1219,7 +1219,7 @@
     "data/history/colorado-decades.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 86264
+      "bytes": 91308
     },
     "data/history/hud-subsidized-co.json": {
       "featureCount": 0,

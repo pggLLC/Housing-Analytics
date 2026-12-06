@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T05:36:43.300Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T06:29:24.402Z. Do not edit by hand.
 
 ---
 
@@ -37,9 +37,9 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.0 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.1 KB |
-| `deal-calculator.html` | Deal Calculator | COHO Analytics | 101.8 KB |
+| `deal-calculator.html` | Deal Calculator | COHO Analytics | 102.0 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 14.8 KB |
-| `deal-market-analysis.html` | Market Analysis · COHO Analytics | 162.4 KB |
+| `deal-market-analysis.html` | Full market study · COHO Analytics | 162.8 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.0 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
 | `economic-dashboard.html` | Economic Dashboard | COHO Analytics | 95.7 KB |
@@ -69,7 +69,7 @@
 | `lihtc-guide-for-stakeholders.html` | LIHTC Basics | COHO Analytics | 78.7 KB |
 | `lihtc-opportunity-finder.html` | LIHTC Opportunity Finder | COHO Analytics | 141.1 KB |
 | `local-incentives.html` | Local Housing Incentives | COHO Analytics | 9.6 KB |
-| `market-analysis.html` | Market Analysis | COHO Analytics | 159.7 KB |
+| `market-analysis.html` | Market Analysis | COHO Analytics | 160.0 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.6 KB |
 | `methods.html` | Computational Methods | COHO Analytics | 115.4 KB |
@@ -335,7 +335,7 @@
 | `data/fixtures/example-for-sale.scenario.json` | 6.5 KB | ✅ | — |
 | `data/fred-data.json` | 1.26 MB | ✅ | — |
 | `data/glossary.json` | 84.1 KB | ✅ | — |
-| `data/history/colorado-decades.json` | 84.2 KB | ✅ | — |
+| `data/history/colorado-decades.json` | 89.2 KB | ✅ | — |
 | `data/history/hud-subsidized-co.json` | 336.1 KB | ✅ | — |
 | `data/history/nhgis-co-regions.json` | 12.6 KB | ✅ | — |
 | `data/history/then-and-now.json` | 9.3 KB | ✅ | — |
@@ -2084,7 +2084,7 @@
 
 ## Test Files
 
-867 test files found.
+868 test files found.
 
 | File | Size |
 |------|------|
@@ -2168,7 +2168,7 @@
 | `test/co-lihtc-map.test.js` | 8.8 KB |
 | `test/coho-brand-wait.test.mjs` | 2.5 KB |
 | `test/coho-reminders.test.mjs` | 15.7 KB |
-| `test/colorado-decades.test.mjs` | 3.4 KB |
+| `test/colorado-decades.test.mjs` | 5.2 KB |
 | `test/colorado-elections.test.mjs` | 40.2 KB |
 | `test/colorado-equity-pricing-factors.test.js` | 7.5 KB |
 | `test/colorado-guide-detail.test.js` | 13.3 KB |
@@ -2377,7 +2377,7 @@
 | `test/guided-path-a11y.test.js` | 3.4 KB |
 | `test/guided-path-enters-the-chapters.test.mjs` | 10.6 KB |
 | `test/guided-path-forward-and-doc.test.mjs` | 5.1 KB |
-| `test/guided-path-product-routes.test.js` | 17.3 KB |
+| `test/guided-path-product-routes.test.js` | 17.7 KB |
 | `test/guides-open-in-hub.test.mjs` | 22.1 KB |
 | `test/hamilton-perry-option.test.js` | 17.7 KB |
 | `test/headship-held-option.test.js` | 13.5 KB |
@@ -2531,7 +2531,7 @@
 | `test/lihtc-practice-claims.test.js` | 5.9 KB |
 | `test/lihtc-project-size.test.js` | 6.8 KB |
 | `test/livability-brief.test.mjs` | 10.9 KB |
-| `test/loan-obligations-page.test.js` | 6.2 KB |
+| `test/loan-obligations-page.test.js` | 6.3 KB |
 | `test/loan-obligations.test.js` | 8.1 KB |
 | `test/local-incentives.test.mjs` | 18.1 KB |
 | `test/local-players.test.mjs` | 7.2 KB |
@@ -2541,13 +2541,13 @@
 | `test/lof-lazy-oz.test.js` | 1.4 KB |
 | `test/map-container-resize.test.js` | 3.1 KB |
 | `test/map-pane-order.test.js` | 3.6 KB |
-| `test/market-analysis-hub-page.test.mjs` | 67.7 KB |
+| `test/market-analysis-hub-page.test.mjs` | 70.0 KB |
 | `test/market-construction.test.js` | 6.5 KB |
 | `test/market-direction-tab.test.mjs` | 25.6 KB |
 | `test/market-geography-binding.test.mjs` | 17.9 KB |
 | `test/market-jurisdiction-clears.test.js` | 22.2 KB |
 | `test/market-site-point-persisted.test.js` | 11.7 KB |
-| `test/market-study-page.test.js` | 29.0 KB |
+| `test/market-study-page.test.js` | 28.9 KB |
 | `test/market-study-report.test.js` | 30.6 KB |
 | `test/market-types.test.mjs` | 10.9 KB |
 | `test/mcm-palette.test.js` | 1.2 KB |
@@ -2565,6 +2565,7 @@
 | `test/mix-check-recommenders.test.mjs` | 16.1 KB |
 | `test/mix-check.test.mjs` | 7.8 KB |
 | `test/mobile-overflow-css-rules-present.test.js` | 5.6 KB |
+| `test/money-input.test.js` | 11.7 KB |
 | `test/mortgage-rate-one-source.test.js` | 12.7 KB |
 | `test/navigation-paths.test.js` | 555 B |
 | `test/navigation-pill-label.test.js` | 2.7 KB |
