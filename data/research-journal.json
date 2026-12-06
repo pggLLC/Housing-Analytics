@@ -2,7 +2,7 @@
  "schema": "research-journal/1",
  "meta": {
   "title": "Research journal",
-  "updated": "2026-11-29",
+  "updated": "2026-12-05",
   "method": "One record per research brief (its id in data/policy_briefs_curated.json) or research article (its id in data/insights/catalog.json). Each journal entry is dated and says what changed; a new or changed fact carries the source's own words (quote), a link and the date it was read. A recheck that found nothing new is logged too, so last_verified is the date of the newest recheck. Players are organizations only: named people stay on member pages. Figures follow the site's figure-change rule: a journal entry records what a source says; it does not change a figure elsewhere on the site.",
   "cadence": {
    "every 2 weeks": "rules being written, programs being set up, bills in session",
@@ -1050,6 +1050,1048 @@
    ],
    "open_questions": [
     "Whether the state publishes county tables or corrects the summary-page owner gap figure."
+   ]
+  },
+  {
+   "id": "tariffs-construction-costs-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=tariffs-construction-costs-2026",
+   "title": "Tariffs and the cost of building homes",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-01-05",
+   "cadence": "monthly",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-01-09/html/2026-00327.htm",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Re-read the January 2026 proclamation on wood products: the cabinet and vanity tariff still rises on January 1, 2027, and the Federal Register shows no later proclamation that moves it. FRED's steel mill products index (October 2026) matches the brief; November producer prices are not out yet.",
+     "source": "Federal Register, Proclamation 11000 (91 FR 1039); FRED",
+     "link": "https://www.govinfo.gov/content/pkg/FR-2026-01-09/html/2026-00327.htm",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "The White House and U.S. Department of Commerce",
+     "role": "Set the Section 232 product tariffs on metals, lumber and cabinets.",
+     "link": "https://www.federalregister.gov/documents/2026/01/09/2026-00327/amendments-to-adjusting-imports-of-timber-lumber-and-their-derivative-products-into-the-united"
+    },
+    {
+     "name": "U.S. Customs and Border Protection",
+     "role": "Collects the tariffs and publishes the rules for importers.",
+     "link": "https://www.cbp.gov/"
+    },
+    {
+     "name": "U.S. Bureau of Labor Statistics",
+     "role": "Publishes the producer price indexes the brief uses.",
+     "link": "https://www.bls.gov/ppi/"
+    },
+    {
+     "name": "Global Affairs Canada",
+     "role": "Tracks the U.S. duties on Canadian softwood lumber.",
+     "link": "https://www.international.gc.ca/controls-controles/softwood-bois_oeuvre/recent.aspx?lang=eng"
+    }
+   ],
+   "watch": [
+    {
+     "what": "Cabinet and vanity tariff rises to 50% on January 1, 2027",
+     "status": "Still scheduled; no later proclamation found.",
+     "link": "https://www.govinfo.gov/content/pkg/FR-2026-01-09/html/2026-00327.htm",
+     "link_text": "Proclamation 11000"
+    },
+    {
+     "what": "November 2026 producer prices",
+     "status": "Not yet released.",
+     "link": "https://fred.stlouisfed.org/series/WPU1017",
+     "link_text": "FRED steel mill products"
+    }
+   ],
+   "open_questions": [
+    "Whether the January 1, 2027 cabinet increase is delayed again.",
+    "How much of the rise in metal prices is tariffs rather than fuel and freight."
+   ]
+  },
+  {
+   "id": "co-growth-housing-balance-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=co-growth-housing-balance-2026",
+   "title": "Growth and homes for local workers",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-03-05",
+   "cadence": "quarterly",
+   "source_url": "https://leg.colorado.gov/laws/session-laws/HB26-1313/154/download",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Re-read HB26-1313 as signed: Proposition 123 targets for the three-year cycle beginning January 1, 2027 are still tied to recent home permits and to county job growth. This check covers the state law only, not each town's taxes, fees and programs in the brief.",
+     "source": "Colorado General Assembly, HB26-1313 (session law)",
+     "link": "https://leg.colorado.gov/laws/session-laws/HB26-1313/154/download",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado cities, towns and counties",
+     "role": "Choose and run the local tools: inclusionary rules, fees, taxes, deed-restriction buy-downs."
+    },
+    {
+     "name": "Colorado Division of Local Government (DOLA)",
+     "role": "Takes each town's Proposition 123 commitment filing.",
+     "link": "https://cdola.colorado.gov/commitment-filings"
+    },
+    {
+     "name": "Colorado voters",
+     "role": "Approve the local lodging and short-term rental taxes."
+    },
+    {
+     "name": "Colorado General Assembly",
+     "role": "Sets what towns may require and tax.",
+     "link": "https://leg.colorado.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "Proposition 123 commitment filings for 2027 to 2029",
+     "status": "Not yet compiled by COHO.",
+     "link": "https://cdola.colorado.gov/commitment-filings",
+     "link_text": "DOLA commitment filings"
+    }
+   ],
+   "open_questions": [
+    "Which towns change their worker-housing fees or taxes for 2027."
+   ]
+  },
+  {
+   "id": "chfa-2026-round-two-awards",
+   "type": "brief",
+   "page": "research-brief.html?id=chfa-2026-round-two-awards",
+   "title": "CHFA 2026 Round Two tax credit awards",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-01-05",
+   "cadence": "monthly",
+   "source_url": "https://www.chfainfo.com/chfa-news/11162026-2026-round-two-htc-awards",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Re-read CHFA's November 16 award release (nine developments, 845 rental homes) and checked CHFA's newsroom: no later tax credit announcement.",
+     "source": "CHFA",
+     "link": "https://www.chfainfo.com/chfa-news/11162026-2026-round-two-htc-awards",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Reserves the federal 4% and state housing tax credits.",
+     "link": "https://www.chfainfo.com/"
+    },
+    {
+     "name": "Colorado Division of Housing",
+     "role": "Funds gap loans and grants that many applications rely on.",
+     "link": "https://cdola.colorado.gov/housing"
+    },
+    {
+     "name": "Developers and their local partners",
+     "role": "Applied; 17 of 26 applications did not win this round."
+    }
+   ],
+   "watch": [
+    {
+     "what": "2027 tax credit rounds",
+     "status": "No dates announced in CHFA's newsroom as of this check.",
+     "link": "https://www.chfainfo.com/chfa-news",
+     "link_text": "CHFA newsroom"
+    }
+   ],
+   "open_questions": [
+    "Whether the state credit cap rises for 2027.",
+    "Whether any of the 17 projects that missed reapply in 2027."
+   ]
+  },
+  {
+   "id": "forest-service-admin-site-leases-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=forest-service-admin-site-leases-2026",
+   "title": "Forest Service land leases for housing",
+   "last_verified": "2026-12-05",
+   "review_by": "2026-12-19",
+   "cadence": "every 2 weeks",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-02/html/2026-22296.htm",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "The Federal Register shows no correction or delay of the rule. Summit County's Dillon Work Center page still says the county is working on a lease modification, site layout, financing and other pre-work.",
+     "source": "Federal Register; Summit County",
+     "link": "https://www.summitcountyco.gov/services/housing/housing_projects/usfs_dillon_work_center.php",
+     "read": "2026-12-05"
+    },
+    {
+     "date": "2026-12-02",
+     "kind": "change",
+     "text": "The Administrative Site Leases rule took effect: leases of Forest Service administrative sites are now out of the special-use permit rules that kept lenders away.",
+     "quote": "The final rule is effective December 2, 2026.",
+     "source": "Federal Register, 91 FR 68887",
+     "link": "https://www.govinfo.gov/content/pkg/FR-2026-11-02/html/2026-22296.htm",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "U.S. Forest Service",
+     "role": "Picks the sites and signs the leases.",
+     "link": "https://www.fs.usda.gov/"
+    },
+    {
+     "name": "Colorado counties and towns",
+     "role": "Get the first offer on a listed site near them."
+    },
+    {
+     "name": "Summit County",
+     "role": "Holds Colorado's first lease, the Dillon Work Center, signed September 27, 2023.",
+     "link": "https://www.summitcountyco.gov/services/housing/housing_projects/usfs_dillon_work_center.php"
+    },
+    {
+     "name": "Lenders and tax credit investors",
+     "role": "Can now take the lease as loan collateral, subject to each lease's terms."
+    }
+   ],
+   "watch": [
+    {
+     "what": "New leases must be signed before October 1, 2028",
+     "status": "About 22 months left.",
+     "link": "https://www.govinfo.gov/content/pkg/PLAW-115publ334/html/PLAW-115publ334.htm",
+     "link_text": "2018 Farm Bill"
+    },
+    {
+     "what": "Dillon Work Center construction",
+     "status": "Not started; lease modification and financing still in progress.",
+     "link": "https://www.summitcountyco.gov/services/housing/housing_projects/usfs_dillon_work_center.php",
+     "link_text": "Summit County page"
+    }
+   ],
+   "open_questions": [
+    "Which Colorado sites are on the regional forester's list.",
+    "Whether rental assistance counts as a federal cash payment under the statute."
+   ]
+  },
+  {
+   "id": "co-vacancy-tax-2026",
+   "type": "brief",
+   "page": "research-brief.html?id=co-vacancy-tax-2026",
+   "title": "Vacancy taxes in Colorado",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-01-05",
+   "cadence": "monthly",
+   "source_url": "https://assets.bouldercounty.gov/wp-content/uploads/2026/11/2026G-Boulder-County-Official-Summary-of-Votes.pdf",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Re-read Boulder County's official summary of votes (2J passed, 27,126 to 18,386) and the city's ballot page ($4,000 a year, never above $7,000, for general city services). Both match the brief. Crested Butte's final count on 2B was not found in a source COHO could open.",
+     "source": "Boulder County; City of Boulder",
+     "link": "https://assets.bouldercounty.gov/wp-content/uploads/2026/11/2026G-Boulder-County-Official-Summary-of-Votes.pdf",
+     "read": "2026-12-05"
+    },
+    {
+     "date": "2026-12-01",
+     "kind": "recheck",
+     "text": "Recheck when the brief was last verified; nothing changed in the state law (HB26-1036 is still dead).",
+     "source": "Colorado General Assembly",
+     "link": "https://leg.colorado.gov/bill_files/116817/download",
+     "read": "2026-12-01"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado home-rule cities and towns",
+     "role": "Can ask their voters for a vacancy tax under TABOR."
+    },
+    {
+     "name": "City of Boulder",
+     "role": "Collects 2J starting January 1, 2028.",
+     "link": "https://bouldercolorado.gov/2026-city-boulder-ballot-measures"
+    },
+    {
+     "name": "Colorado General Assembly",
+     "role": "Could give every town the power; HB26-1036 died February 9, 2026.",
+     "link": "https://leg.colorado.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "Crested Butte 2B final result",
+     "status": "Not yet confirmed by COHO.",
+     "link": "https://townofcrestedbutte.colorado.gov/government/tax-information",
+     "link_text": "Crested Butte tax information"
+    },
+    {
+     "what": "A new state vacancy tax bill in the 2027 session",
+     "status": "Not yet compiled by COHO; the session opens January 13, 2027."
+    }
+   ],
+   "open_questions": [
+    "Whether Boulder writes exemptions for heirs, renovations and owners in care.",
+    "Whether another home-rule town puts a vacancy tax on a 2027 ballot."
+   ]
+  },
+  {
+   "id": "federal-midterms-2026-housing",
+   "type": "brief",
+   "page": "research-brief.html?id=federal-midterms-2026-housing",
+   "title": "2026 midterms and affordable housing in Colorado",
+   "last_verified": "2026-12-05",
+   "review_by": "2026-12-19",
+   "cadence": "every 2 weeks",
+   "source_url": "https://www.kunc.org/news/2026-11-30/colorado-certifies-november-election-results-nearly-2-74-million-ballots-cast",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "The brief still reports unofficial results. Colorado's results are now certified (entry below); the brief's numbers have not been compared with the certified count, which the state's own results site would not load for an automated check.",
+     "source": "KUNC",
+     "link": "https://www.kunc.org/news/2026-11-30/colorado-certifies-november-election-results-nearly-2-74-million-ballots-cast",
+     "read": "2026-12-05"
+    },
+    {
+     "date": "2026-11-27",
+     "kind": "change",
+     "text": "The Colorado Secretary of State certified the November 3 results, so the Colorado races in the brief are now final. 2,738,648 ballots were cast, a 66.68% turnout.",
+     "quote": "certified the results of the Nov. 3 general election on Friday, Nov. 27, making the statewide election results official and final.",
+     "source": "KUNC (Estes Valley Voice)",
+     "link": "https://www.kunc.org/news/2026-11-30/colorado-certifies-november-election-results-nearly-2-74-million-ballots-cast",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado Secretary of State",
+     "role": "Certifies the state's results.",
+     "link": "https://www.sos.state.co.us/"
+    },
+    {
+     "name": "U.S. Congress (120th, from January 2027)",
+     "role": "Writes housing tax credit, HUD and USDA law and funding.",
+     "link": "https://www.congress.gov/"
+    },
+    {
+     "name": "Colorado's congressional delegation",
+     "role": "Sponsors housing bills; positions on record are in the brief."
+    }
+   ],
+   "watch": [
+    {
+     "what": "Brief figures against the certified count",
+     "status": "Not yet compared by COHO."
+    },
+    {
+     "what": "First housing bills of the 120th Congress",
+     "status": "The 120th Congress begins January 3, 2027."
+    }
+   ],
+   "open_questions": [
+    "Which housing bills from the 119th Congress are reintroduced in 2027."
+   ]
+  },
+  {
+   "id": "policy-and-legislation",
+   "type": "article",
+   "page": "housing-legislation-2026.html",
+   "title": "Policy & Legislation",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-01-05",
+   "cadence": "monthly",
+   "source_url": "https://www.govinfo.gov/content/pkg/PLAW-119publ101/html/PLAW-119publ101.htm",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Re-read the 21st Century ROAD to Housing Act on govinfo (Public Law 119-101, signed July 11, 2026): text and title unchanged. IRS Bulletin 2026-15 still carries the monthly section 42 credit percentage table the page links.",
+     "source": "U.S. Government Publishing Office; IRS",
+     "link": "https://www.govinfo.gov/content/pkg/PLAW-119publ101/html/PLAW-119publ101.htm",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "U.S. Congress",
+     "role": "Writes federal housing and tax credit law; the 120th Congress begins January 3, 2027.",
+     "link": "https://www.congress.gov/"
+    },
+    {
+     "name": "Internal Revenue Service (IRS)",
+     "role": "Publishes tax credit guidance and the monthly credit percentages.",
+     "link": "https://www.irs.gov/irb/2026-15_IRB"
+    },
+    {
+     "name": "HUD (U.S. Department of Housing and Urban Development)",
+     "role": "Runs HOME, CDBG and the federal LIHTC database.",
+     "link": "https://www.hud.gov/"
+    },
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Allocates Colorado's housing tax credits under its Qualified Allocation Plan.",
+     "link": "https://www.chfainfo.com/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "Housing bills reintroduced in the 120th Congress",
+     "status": "Not yet compiled by COHO."
+    }
+   ],
+   "open_questions": [
+    "Which ROAD to Housing Act provisions get rules or guidance first."
+   ]
+  },
+  {
+   "id": "co-housing-costs",
+   "type": "article",
+   "page": "article-co-housing-costs.html",
+   "title": "Colorado Housing Costs: County-Level Analysis",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-01-05",
+   "cadence": "monthly",
+   "source_url": "https://nlihc.org/oor/state/co",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "NLIHC's 2026 Out of Reach page for Colorado still shows a 2-bedroom housing wage of $36.44 an hour and a 2-bedroom Fair Market Rent of $1,895, matching the article.",
+     "source": "National Low Income Housing Coalition (NLIHC)",
+     "link": "https://nlihc.org/oor/state/co",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "National Low Income Housing Coalition (NLIHC)",
+     "role": "Publishes the yearly housing wage in Out of Reach.",
+     "link": "https://nlihc.org/oor/state/co"
+    },
+    {
+     "name": "U.S. Census Bureau",
+     "role": "Publishes the American Community Survey and building permits.",
+     "link": "https://www.census.gov/"
+    },
+    {
+     "name": "Federal Housing Finance Agency (FHFA)",
+     "role": "Publishes the house price index.",
+     "link": "https://www.fhfa.gov/data/hpi"
+    }
+   ],
+   "watch": [
+    {
+     "what": "ACS 5-year estimates for 2021 to 2025",
+     "status": "Not yet used by COHO; the article uses the current 5-year release."
+    }
+   ],
+   "open_questions": [
+    "How much renters' wages kept up with rents in 2026."
+   ]
+  },
+  {
+   "id": "cra-scenarios",
+   "type": "article",
+   "page": "cra-expansion-analysis.html",
+   "title": "CRA Expansion Impact on LIHTC Pricing",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-01-05",
+   "cadence": "monthly",
+   "source_url": "https://www.federalregister.gov/documents/2026/08/12/2026-16454/community-reinvestment-act-regulations",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Searched the Federal Register for Community Reinvestment Act rules and proposed rules published after the August 12, 2026 rule the article cites: none found. The scenarios stand as written.",
+     "source": "Federal Register",
+     "link": "https://www.federalregister.gov/documents/2026/08/12/2026-16454/community-reinvestment-act-regulations",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "Federal bank regulators (OCC, FDIC, Federal Reserve)",
+     "role": "Write the Community Reinvestment Act rules that drive bank demand for tax credits.",
+     "link": "https://www.federalregister.gov/documents/2026/08/12/2026-16454/community-reinvestment-act-regulations"
+    },
+    {
+     "name": "Banks and tax credit investors",
+     "role": "Buy most housing tax credits, partly for CRA credit."
+    },
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Allocates Colorado's housing tax credits under its Qualified Allocation Plan.",
+     "link": "https://www.chfainfo.com/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "A new CRA rule or proposal",
+     "status": "None after August 12, 2026.",
+     "link": "https://www.federalregister.gov/",
+     "link_text": "Federal Register"
+    }
+   ],
+   "open_questions": [
+    "Whether bank CRA demand for Colorado credits changes pricing in 2027."
+   ]
+  },
+  {
+   "id": "working-paper",
+   "type": "article",
+   "page": "working-paper.html",
+   "title": "Instrumenting Housing Need",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-03-05",
+   "cadence": "quarterly",
+   "source_url": "https://www.huduser.gov/portal/datasets/cp.html",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "The working paper is COHO's own analysis and its method has not changed. Its main source, HUD's CHAS data page, would not load for an automated check, so the data year was not rechecked.",
+     "source": "HUD User, CHAS",
+     "link": "https://www.huduser.gov/portal/datasets/cp.html",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "HUD Office of Policy Development and Research",
+     "role": "Publishes the CHAS tables of housing need by income.",
+     "link": "https://www.huduser.gov/portal/datasets/cp.html"
+    },
+    {
+     "name": "U.S. Census Bureau",
+     "role": "Runs the American Community Survey that CHAS is built from.",
+     "link": "https://www.census.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "A newer CHAS release",
+     "status": "Not yet checked by COHO; the page refuses automated reads.",
+     "link": "https://www.huduser.gov/portal/datasets/cp.html",
+     "link_text": "HUD CHAS"
+    }
+   ],
+   "open_questions": [
+    "Whether a newer CHAS release changes the paper's results."
+   ]
+  },
+  {
+   "id": "white-paper",
+   "type": "article",
+   "page": "apa-white-paper.html",
+   "title": "Deciding About Housing With Public Data",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-03-05",
+   "cadence": "quarterly",
+   "source_url": "https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Re-read the cover of CHFA's 2027-2028 Qualified Allocation Plan, which the paper cites: adopted by CHFA's board on September 25, 2026 and approved by the Governor on October 23, 2026. The paper's other sources were checked on December 4, 2026.",
+     "source": "CHFA, 2027-2028 QAP",
+     "link": "https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Allocates Colorado's housing tax credits under its Qualified Allocation Plan.",
+     "link": "https://www.chfainfo.com/"
+    },
+    {
+     "name": "Colorado Division of Local Government (DOLA)",
+     "role": "Takes each town's Proposition 123 commitment filing.",
+     "link": "https://cdola.colorado.gov/commitment-filings"
+    },
+    {
+     "name": "HUD Office of Policy Development and Research",
+     "role": "Publishes income limits and CHAS.",
+     "link": "https://www.huduser.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "Local housing needs assessments due December 31, 2026",
+     "status": "Not yet compiled by COHO."
+    }
+   ],
+   "open_questions": [
+    "How many towns finish their housing needs assessments by the deadline."
+   ]
+  },
+  {
+   "id": "methods",
+   "type": "article",
+   "page": "methods.html",
+   "title": "What the Numbers Actually Do",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-03-05",
+   "cadence": "quarterly",
+   "source_url": "https://www.census.gov/programs-surveys/acs",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Read the methods page against the site's rules: ACS 5-year estimates, sources linked and dated, renters and owners kept apart. No method changed. Nothing external to recheck here; each figure's own page carries its source and date.",
+     "source": "U.S. Census Bureau, American Community Survey",
+     "link": "https://www.census.gov/programs-surveys/acs",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "U.S. Census Bureau",
+     "role": "Publishes the American Community Survey used across the site.",
+     "link": "https://www.census.gov/programs-surveys/acs"
+    },
+    {
+     "name": "Colorado State Demography Office",
+     "role": "Publishes Colorado population and household forecasts.",
+     "link": "https://demography.dola.colorado.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "Switching the site to the 2021 to 2025 ACS 5-year release",
+     "status": "Not yet scheduled by COHO."
+    }
+   ],
+   "open_questions": [
+    "When the site moves to the next ACS 5-year release."
+   ]
+  },
+  {
+   "id": "tax-credit-equity-markets",
+   "type": "article",
+   "page": "article-pricing.html",
+   "title": "Tax Credit Equity Markets",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-01-05",
+   "cadence": "monthly",
+   "source_url": "https://www.novoco.com/resource-centers/affordable-housing-tax-credits/lihtc-equity-pricing-trends",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "The pricing file still holds Novogradac's Q2 2026 figures (as of June 30, 2026). Novogradac's page would not load for an automated check; its Q3 figures are expected around January 8, 2027.",
+     "source": "Novogradac & Company LLP",
+     "link": "https://www.novoco.com/resource-centers/affordable-housing-tax-credits/lihtc-equity-pricing-trends",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "Novogradac & Company LLP",
+     "role": "Publishes the national and regional equity price benchmarks.",
+     "link": "https://www.novoco.com/resource-centers/affordable-housing-tax-credits/lihtc-equity-pricing-trends"
+    },
+    {
+     "name": "Syndicators and investors",
+     "role": "Set the price paid for each dollar of credit."
+    },
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Allocates Colorado's housing tax credits under its Qualified Allocation Plan.",
+     "link": "https://www.chfainfo.com/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "Novogradac Q3 2026 pricing",
+     "status": "Expected around January 8, 2027.",
+     "link": "https://www.novoco.com/resource-centers/affordable-housing-tax-credits/lihtc-equity-pricing-trends",
+     "link_text": "Novogradac pricing"
+    }
+   ],
+   "open_questions": [
+    "Whether Colorado pricing follows the national trend in Q3 2026."
+   ]
+  },
+  {
+   "id": "lihtc-basics",
+   "type": "article",
+   "page": "lihtc-guide-for-stakeholders.html",
+   "title": "LIHTC Basics",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-03-05",
+   "cadence": "quarterly",
+   "source_url": "https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Re-read the cover of CHFA's 2027-2028 Qualified Allocation Plan: adopted September 25, 2026 and approved by the Governor October 23, 2026, the plan this guide was checked against. The Division of Housing's bond allocation page would not load for an automated check.",
+     "source": "CHFA, 2027-2028 QAP",
+     "link": "https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Allocates Colorado's housing tax credits under its Qualified Allocation Plan.",
+     "link": "https://www.chfainfo.com/"
+    },
+    {
+     "name": "Colorado Division of Housing",
+     "role": "Runs state housing grants, loans and private activity bond allocations.",
+     "link": "https://doh.colorado.gov/"
+    },
+    {
+     "name": "Colorado cities, towns and counties",
+     "role": "Run local housing programs and decide local incentives."
+    },
+    {
+     "name": "Internal Revenue Service (IRS)",
+     "role": "Writes the federal credit rules in section 42.",
+     "link": "https://www.irs.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "2027 private activity bond allocations",
+     "status": "Not yet compiled by COHO.",
+     "link": "https://doh.colorado.gov/private-activity-bonds",
+     "link_text": "Division of Housing"
+    }
+   ],
+   "open_questions": [
+    "Whether CHFA amends the 2027-2028 plan before the first 2027 round."
+   ]
+  },
+  {
+   "id": "local-incentives",
+   "type": "article",
+   "page": "local-incentives.html",
+   "title": "Local Housing Incentives",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-03-05",
+   "cadence": "quarterly",
+   "source_url": "https://colorado.public.law/statutes/crs_29-20-104.5",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Re-read C.R.S. 29-20-104.5: a local government may still waive impact fees for affordable housing but is not required to. This check covers the state law only; each local record keeps its own verified date.",
+     "source": "C.R.S. 29-20-104.5 (colorado.public.law reproduction)",
+     "link": "https://colorado.public.law/statutes/crs_29-20-104.5",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado cities, towns and counties",
+     "role": "Run local housing programs and decide local incentives."
+    },
+    {
+     "name": "Special districts (water, sanitation, fire)",
+     "role": "Charge their own tap and impact fees."
+    },
+    {
+     "name": "Colorado General Assembly",
+     "role": "Writes the state housing statutes.",
+     "link": "https://leg.colorado.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "Jurisdictions not yet checked",
+     "status": "Shown on the page as not yet checked."
+    }
+   ],
+   "open_questions": [
+    "Which towns add fee or land-use incentives in their 2027 budgets."
+   ]
+  },
+  {
+   "id": "resident-services",
+   "type": "article",
+   "page": "resident-services.html",
+   "title": "Services in Affordable Housing",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-03-05",
+   "cadence": "quarterly",
+   "source_url": "https://www.chfainfo.com/rental-housing/housing-credit/2026-round-two-award-descriptions",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Read CHFA's 2026 Round Two award descriptions: winners still describe on-site resident services, for example case management, health care, benefits help, budgeting and transportation. The research the page cites is unchanged.",
+     "source": "CHFA",
+     "link": "https://www.chfainfo.com/rental-housing/housing-credit/2026-round-two-award-descriptions",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Allocates Colorado's housing tax credits under its Qualified Allocation Plan.",
+     "link": "https://www.chfainfo.com/"
+    },
+    {
+     "name": "Colorado Department of Health Care Policy and Financing (HCPF)",
+     "role": "Pays for some supportive housing services through Medicaid.",
+     "link": "https://hcpf.colorado.gov/supportivehousingservices"
+    },
+    {
+     "name": "Colorado Division of Housing",
+     "role": "Runs state housing grants, loans and private activity bond allocations.",
+     "link": "https://doh.colorado.gov/"
+    },
+    {
+     "name": "Urban Institute",
+     "role": "Evaluated Denver's supportive housing social impact bond.",
+     "link": "https://www.urban.org/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "Medicaid supportive housing services in the 2027 state budget",
+     "status": "Not yet compiled by COHO."
+    }
+   ],
+   "open_questions": [
+    "Whether CHFA's 2027 rounds change what services score."
+   ]
+  },
+  {
+   "id": "affordable-deal-team",
+   "type": "article",
+   "page": "affordable-deal-team.html",
+   "title": "Who Does What in a Colorado Affordable Deal",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-03-05",
+   "cadence": "quarterly",
+   "source_url": "https://colorado.public.law/statutes/crs_29-4-227",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Re-read C.R.S. 29-4-227 (housing authority tax exemptions), one of the statutes the guide cites: still in force as the guide describes. Colorado's Department of Revenue page would not load for an automated check.",
+     "source": "C.R.S. 29-4-227 (colorado.public.law reproduction)",
+     "link": "https://colorado.public.law/statutes/crs_29-4-227",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Allocates Colorado's housing tax credits under its Qualified Allocation Plan.",
+     "link": "https://www.chfainfo.com/"
+    },
+    {
+     "name": "Colorado Division of Housing",
+     "role": "Runs state housing grants, loans and private activity bond allocations.",
+     "link": "https://doh.colorado.gov/"
+    },
+    {
+     "name": "Housing authorities",
+     "role": "Often partner in deals for their property tax exemption."
+    },
+    {
+     "name": "Banks, syndicators and lenders",
+     "role": "Buy the credits and lend on the deal."
+    }
+   ],
+   "watch": [
+    {
+     "what": "Changes to sales tax relief on affordable housing materials",
+     "status": "Not rechecked; the Department of Revenue page refuses automated reads.",
+     "link": "https://tax.colorado.gov/sales-use-tax-topics-affordable-housing-projects",
+     "link_text": "Department of Revenue"
+    }
+   ],
+   "open_questions": [
+    "Which deal-team roles change under the 2027-2028 plan."
+   ]
+  },
+  {
+   "id": "green-building-guide",
+   "type": "article",
+   "page": "green-building-guide.html",
+   "title": "Green Building in a Colorado Deal",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-03-05",
+   "cadence": "quarterly",
+   "source_url": "https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Re-read CHFA's 2027-2028 plan: Threshold #12 still requires a green building certification, and Section 8 still lists Enterprise Green Communities, LEED and the National Green Building Standard.",
+     "source": "CHFA, 2027-2028 QAP",
+     "link": "https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Allocates Colorado's housing tax credits under its Qualified Allocation Plan.",
+     "link": "https://www.chfainfo.com/"
+    },
+    {
+     "name": "Enterprise Community Partners",
+     "role": "Runs the Enterprise Green Communities certification.",
+     "link": "https://www.enterprisecommunity.org/"
+    },
+    {
+     "name": "Utilities (Xcel Energy and rural co-ops)",
+     "role": "Run the rebate and efficiency programs."
+    }
+   ],
+   "watch": [
+    {
+     "what": "Federal 48E solar credit ends for systems placed in service after 2027, unless construction started early",
+     "status": "As the guide describes; not rechecked here."
+    }
+   ],
+   "open_questions": [
+    "Whether CHFA adds points for all-electric buildings in a later plan."
+   ]
+  },
+  {
+   "id": "help-for-homebuyers",
+   "type": "article",
+   "page": "help-for-homebuyers.html",
+   "title": "Help for Homebuyers",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-03-05",
+   "cadence": "quarterly",
+   "source_url": "https://www.chfainfo.com/homeownership/homebuyer-education",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Re-read CHFA's homebuyer education page: classes are still given through CHFA-approved providers, and the online option is listed at $75.",
+     "source": "CHFA",
+     "link": "https://www.chfainfo.com/homeownership/homebuyer-education",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Runs first-mortgage and down payment programs and approves education providers.",
+     "link": "https://www.chfainfo.com/"
+    },
+    {
+     "name": "HUD-approved housing counseling agencies",
+     "role": "Counsel buyers before they sign."
+    },
+    {
+     "name": "Colorado cities, towns and counties",
+     "role": "Run local housing programs and decide local incentives."
+    }
+   ],
+   "watch": [
+    {
+     "what": "2027 program changes",
+     "status": "Not yet compiled by COHO."
+    }
+   ],
+   "open_questions": [
+    "Whether any local down payment program pauses for lack of funds in 2027."
+   ]
+  },
+  {
+   "id": "housing-authority-guide",
+   "type": "article",
+   "page": "housing-authority-guide.html",
+   "title": "Starting a Housing Authority",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-03-05",
+   "cadence": "quarterly",
+   "source_url": "https://colorado.public.law/statutes/crs_29-4-204",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "Re-read C.R.S. 29-4-204: a city can still create a housing authority after a petition of 25 residents and a public hearing, as the guide says.",
+     "source": "C.R.S. 29-4-204 (colorado.public.law reproduction)",
+     "link": "https://colorado.public.law/statutes/crs_29-4-204",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "Colorado cities, towns and counties",
+     "role": "Run local housing programs and decide local incentives."
+    },
+    {
+     "name": "Existing Colorado housing authorities",
+     "role": "Run vouchers and own housing; models for new ones."
+    },
+    {
+     "name": "Colorado General Assembly",
+     "role": "Writes the state housing statutes.",
+     "link": "https://leg.colorado.gov/"
+    }
+   ],
+   "watch": [
+    {
+     "what": "New housing authorities formed in 2026 and 2027",
+     "status": "Not yet compiled by COHO."
+    }
+   ],
+   "open_questions": [
+    "Which towns form a multi-jurisdiction authority in 2027."
+   ]
+  },
+  {
+   "id": "colorado-deep-dive",
+   "type": "article",
+   "page": "colorado-deep-dive.html",
+   "title": "Colorado Deep Dive",
+   "last_verified": "2026-12-05",
+   "review_by": "2027-01-05",
+   "cadence": "monthly",
+   "source_url": "https://fred.stlouisfed.org/series/COBPPRIV",
+   "journal": [
+    {
+     "date": "2026-12-05",
+     "kind": "recheck",
+     "text": "FRED's Colorado private housing permits series (COBPPRIV) runs through October 2026 (1,808 units), and the site's data file has the same latest month.",
+     "source": "FRED, Federal Reserve Bank of St. Louis",
+     "link": "https://fred.stlouisfed.org/series/COBPPRIV",
+     "read": "2026-12-05"
+    }
+   ],
+   "players": [
+    {
+     "name": "U.S. Census Bureau",
+     "role": "Publishes building permits and the American Community Survey.",
+     "link": "https://www.census.gov/"
+    },
+    {
+     "name": "Colorado Housing and Finance Authority (CHFA)",
+     "role": "Allocates Colorado's housing tax credits under its Qualified Allocation Plan.",
+     "link": "https://www.chfainfo.com/"
+    },
+    {
+     "name": "Colorado Division of Local Government (DOLA)",
+     "role": "Runs Proposition 123 filings.",
+     "link": "https://cdola.colorado.gov/prop123"
+    }
+   ],
+   "watch": [
+    {
+     "what": "November 2026 building permits",
+     "status": "Not yet released."
+    }
+   ],
+   "open_questions": [
+    "Whether permits keep falling into 2027."
    ]
   }
  ]
