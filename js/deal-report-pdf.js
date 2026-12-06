@@ -644,11 +644,13 @@
         });
         if (order.length) {
           w.heading('Development budget lines', 4);
-          w.table({ headRows: 1, rows: [['Budget line', 'Amount', 'In eligible basis', 'Part in basis', 'Contingency used'].map(function (h) { return { text: h, span: 1, head: true }; })].concat(order.map(function (id) {
-            var l = lines[id];
-            return [names[id], figure(l.amount || '-'), l.basis || '-', figure(l.eligible || '-'), figure(l.used || '-')].map(function (c) { return { text: c, span: 1 }; });
-          })) });
           var legend = { amount: 'Amount', basis: 'In eligible basis', eligible: 'Part in basis', used: 'Contingency used' };
+          // Only the columns the record holds: a for-sale deal's record has no basis columns (Codex audit #3275).
+          var cols = ['amount', 'basis', 'eligible', 'used'].filter(function (k) { return k === 'amount' || defs[k]; });
+          w.table({ headRows: 1, rows: [['Budget line'].concat(cols.map(function (k) { return legend[k]; })).map(function (h) { return { text: h, span: 1, head: true }; })].concat(order.map(function (id) {
+            var l = lines[id];
+            return [names[id]].concat(cols.map(function (k) { return k === 'basis' ? (l.basis || '-') : figure(l[k] || '-'); })).map(function (c) { return { text: c, span: 1 }; });
+          })) });
           w.para(lite(Object.keys(legend).filter(function (k) { return defs[k]; }).map(function (k) { return legend[k] + ': ' + defs[k]; }).join(' ')), 7.5, 'normal', [70, 70, 70], 0, 4);
         }
         if (ops.length) {

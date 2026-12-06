@@ -23,6 +23,8 @@ function agreement(p, snapshot) {
   const seen = {data:0, assumption:0, illustrative:0, yours:0, 'needs-source':0};
   for (const [id, [status]] of Object.entries(snapshot.inputProvenance.fields)) {
     const el = p.d.getElementById(id), record = p.w.InputProvenance.get(el);
+    // A for-sale deal's report leaves out the page's rental-only inputs (#3275); the deal file still keeps them.
+    if (p.w.DealCalculatorReportMeta.rentalOnly(el)) { assert(!JSON.stringify(report).includes('"id":"'+id+'"'),'rental-only input left out: '+id); continue; }
     const meta = record.origin.meta, def = p.w.DealCalculatorInputRegistry.get(id).definition;
     seen[status]++;
     if (status === 'data' && !record.sharedUnverified) {
