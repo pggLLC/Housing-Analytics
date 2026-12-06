@@ -411,6 +411,11 @@ const SKIP_PATTERNS = [
   // that mentions an HUD API URL in a docstring or script. The /portal/
   // landing pages stay in scope (public docs).
   /^https?:\/\/(www\.)?huduser\.gov\/hudapi\//i,
+  // The member site's new address (paul, 6 Dec 2026). It sits behind the
+  // member sign-in, has no DNS record until the member release that turns it
+  // on, and is never a source citation. Also skips the look-alike host used
+  // in member-sign-in tests (members.cohoanalytics.com.other.example.org).
+  /^https?:\/\/members\.cohoanalytics\.com(\/|\.|:|$)/i,
 ];
 
 function parseArgs() {
