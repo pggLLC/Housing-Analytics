@@ -161,17 +161,17 @@
           return '<option value="' + c[0] + '"' + (c[0] === l.basis ? ' selected' : '') + '>' + c[1] + '</option>';
         }).join('');
         var extra = '<label data-cost-partial="' + l.id + '"' + (l.basis === 'partial' ? '' : ' hidden') + ' style="grid-column:1/-1;font-size:var(--tiny);color:var(--muted);' + (l.basis === 'partial' ? '' : 'display:none;') + '">Part in basis ($)'
-          + '<input id="' + id + '-eligible" type="number" min="0" step="10000" value="' + (l.eligibleAmount == null ? '' : l.eligibleAmount) + '" placeholder="not entered" style="' + field + '"></label>';
+          + '<input id="' + id + '-eligible" type="number" data-money min="0" step="10000" value="' + (l.eligibleAmount == null ? '' : l.eligibleAmount) + '" placeholder="not entered" style="' + field + '"></label>';
         if (cb.CONTINGENCY_KINDS[l.id]) {
           extra += '<label style="grid-column:1/-1;font-size:var(--tiny);color:var(--muted);">Proposed use so far ($)'
-            + '<input id="' + id + '-used" type="number" min="0" step="10000" value="' + (l.used == null ? '' : l.used) + '" placeholder="not entered" style="' + field + '">'
+            + '<input id="' + id + '-used" type="number" data-money min="0" step="10000" value="' + (l.used == null ? '' : l.used) + '" placeholder="not entered" style="' + field + '">'
             + '<span data-cost-remaining="' + l.id + '" style="display:block;margin-top:.15rem;"></span></label>';
         }
         // Label on its own row so it never shrinks to a sliver at phone width;
         // each control gets its own cell for the provenance badge beside it.
         return '<div class="dc-cost-line" data-cost-line="' + l.id + '" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .5rem;align-items:start;padding:.4rem 0;border-top:1px solid var(--border);">'
           + '<label for="' + id + '" style="grid-column:1/-1;display:block;justify-self:start;font-size:var(--small);font-weight:600;text-align:left;">' + _escHtml(l.label) + '</label>'
-          + '<div style="min-width:0;"><input id="' + id + '" type="number" min="0" step="10000" value="' + (l.amount == null ? '' : l.amount) + '" placeholder="none" aria-label="' + _escHtml(l.label) + ' ($)" style="' + field + '"></div>'
+          + '<div style="min-width:0;"><input id="' + id + '" type="number" min="0" step="10000" data-money value="' + (l.amount == null ? '' : l.amount) + '" placeholder="none" aria-label="' + _escHtml(l.label) + ' ($)" style="' + field + '"></div>'
           + '<div style="min-width:0;"><select id="' + id + '-basis" aria-label="' + _escHtml(l.label) + ': in eligible basis?"' + (fixed ? ' disabled title="' + _escHtml(fixed) + '"' : '') + ' style="' + field + '">' + opts + '</select></div>'
           + '<span data-cost-per="' + l.id + '" style="grid-column:1/-1;font-size:var(--tiny);color:var(--muted);"></span>'
           + extra + '</div>';
@@ -223,7 +223,7 @@
     function lineHtml(id, label, amount, perAttr) {
       return '<div class="dc-op-line" style="padding:.4rem 0;border-top:1px solid var(--border);">'
         + '<label for="' + id + '" style="display:block;font-size:var(--small);font-weight:600;">' + _escHtml(label) + ' ($ per unit per year)</label>'
-        + '<input id="' + id + '" type="number" min="0" step="25" value="' + (amount == null ? '' : amount) + '" placeholder="none" style="' + field + '">'
+        + '<input id="' + id + '" type="number" min="0" step="25" data-money value="' + (amount == null ? '' : amount) + '" placeholder="none" style="' + field + '">'
         + '<span ' + perAttr + ' style="display:block;font-size:var(--tiny);color:var(--muted);"></span></div>';
     }
     var lines = ob.exampleLines();
@@ -2275,7 +2275,7 @@
 
         <label style="display:block;margin-bottom:var(--sp2);">
           <span style="font-size:var(--small);color:var(--muted);">Total Development Cost ($)</span>
-          <input id="dc-tdc" type="number" min="0" step="100000" value="20000000"
+          <input id="dc-tdc" type="number" data-money min="0" step="100000" value="20000000"
             style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);">
           <span id="dc-tdc-permit-context" role="note" hidden style="display:block;margin-top:.3rem;font-size:var(--tiny);color:var(--muted);line-height:1.45;"></span>
         </label>
@@ -2481,7 +2481,7 @@
             <p id="dc-market-rent-vintage" style="font-size:var(--tiny);"></p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.5rem;">
               ${SPLIT_BR_TYPES.map(function (br) { return '<label>' + br.toUpperCase() + ' monthly rent' +
-                '<input id="dc-market-rent-' + br + '" type="number" min="1" step="1" readonly style="width:100%;min-height:44px;" aria-label="Unrestricted ' + br + ' monthly market rent"></label>'; }).join('')}
+                '<input id="dc-market-rent-' + br + '" type="number" data-money min="1" step="1" readonly style="width:100%;min-height:44px;" aria-label="Unrestricted ' + br + ' monthly market rent"></label>'; }).join('')}
             </div>
             <div id="dc-market-source-wrap" hidden><label>Source for your entered market rents (required)
               <input id="dc-market-rent-source" type="text" style="width:100%;min-height:44px;" placeholder="Survey or comparable properties, date, and county">
@@ -2527,11 +2527,11 @@
               When a market study finds a tier's limit is above what the market pays, the deal underwrites at the lower rent.
               Enter the most the market pays a month for each size, after utilities. Blank means no cap.</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.5rem;">
-              <label style="display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;">Studio ($ a month)<input id="dc-rent-cap-studio" type="number" min="0" step="1" placeholder="none" style="display:block;width:100%;min-height:44px;"></label>
-              <label style="display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;">1BR ($ a month)<input id="dc-rent-cap-1br" type="number" min="0" step="1" placeholder="none" style="display:block;width:100%;min-height:44px;"></label>
-              <label style="display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;">2BR ($ a month)<input id="dc-rent-cap-2br" type="number" min="0" step="1" placeholder="none" style="display:block;width:100%;min-height:44px;"></label>
-              <label style="display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;">3BR ($ a month)<input id="dc-rent-cap-3br" type="number" min="0" step="1" placeholder="none" style="display:block;width:100%;min-height:44px;"></label>
-              <label style="display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;">4BR ($ a month)<input id="dc-rent-cap-4br" type="number" min="0" step="1" placeholder="none" style="display:block;width:100%;min-height:44px;"></label>
+              <label style="display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;">Studio ($ a month)<input id="dc-rent-cap-studio" type="number" data-money min="0" step="1" placeholder="none" style="display:block;width:100%;min-height:44px;"></label>
+              <label style="display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;">1BR ($ a month)<input id="dc-rent-cap-1br" type="number" data-money min="0" step="1" placeholder="none" style="display:block;width:100%;min-height:44px;"></label>
+              <label style="display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;">2BR ($ a month)<input id="dc-rent-cap-2br" type="number" data-money min="0" step="1" placeholder="none" style="display:block;width:100%;min-height:44px;"></label>
+              <label style="display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;">3BR ($ a month)<input id="dc-rent-cap-3br" type="number" data-money min="0" step="1" placeholder="none" style="display:block;width:100%;min-height:44px;"></label>
+              <label style="display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;">4BR ($ a month)<input id="dc-rent-cap-4br" type="number" data-money min="0" step="1" placeholder="none" style="display:block;width:100%;min-height:44px;"></label>
             </div>
             <label style="display:block;margin-top:.5rem;">Source of the cap (market study, date)
               <input id="dc-rent-cap-source" type="text" placeholder="not entered" style="display:block;width:100%;min-height:44px;"></label>
@@ -2724,7 +2724,7 @@
           <p style="margin:.3rem 0;font-size:var(--tiny);color:var(--muted);line-height:1.45;">A starting budget from public data, every figure an assumption until you type over it. The cost per home starts at the county's Census permit value per apartment, the building only (no site, fees or soft costs), so expect a real bid to be higher. Escalation brings it to the latest month of the federal price index for apartment construction inputs. Pressing the button builds the builder's contract (general requirements 6%, overhead 2%, profit 6%), on-site work (12% of base), a 5% owner contingency, the developer fee at CHFA's limit and the operating reserve at CHFA's minimum. Lines you typed are kept. Soft costs need a source and are not filled.</p>
           <p id="dc-cb-build-source" role="note" style="margin:.3rem 0;font-size:var(--tiny);line-height:1.45;"></p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.5rem;">
-            <label style="display:block;font-size:var(--small);"><span style="display:block;">Construction cost per home ($)</span><input id="dc-cb-build-per-home" type="number" min="0" step="5000" placeholder="loading permit data" style="display:block;width:100%;min-height:44px;margin-top:.2rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);"></label>
+            <label style="display:block;font-size:var(--small);"><span style="display:block;">Construction cost per home ($)</span><input id="dc-cb-build-per-home" type="number" data-money min="0" step="5000" placeholder="loading permit data" style="display:block;width:100%;min-height:44px;margin-top:.2rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);"></label>
             <label style="display:block;font-size:var(--small);"><span style="display:block;">Escalation to the build year (1 = none)</span><input id="dc-cb-build-escalation" type="number" min="0" step="0.01" value="1" style="display:block;width:100%;min-height:44px;margin-top:.2rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);"></label>
             <label style="display:block;font-size:var(--small);"><span style="display:block;">Local bidder premium (1 = none)</span><input id="dc-cb-build-premium" type="number" min="0" step="0.01" value="1" style="display:block;width:100%;min-height:44px;margin-top:.2rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);"></label>
           </div>
@@ -2756,9 +2756,9 @@
         <p style="font-size:var(--tiny);color:var(--muted);margin:0 0 .35rem;line-height:1.45;">2027-2028 plan, 3.L: federal 9% up to $1,700,000 a year in 2027 and $1,750,000 in 2028 ($1,800,000 under 3.L.1). The 2026 choice keeps the 2025-2026 plan's limits.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--sp2);">
           <label style="display:block;font-size:var(--small);color:var(--muted);">Annual federal credit requested ($)
-            <input id="dc-credit-requested" type="number" min="0" step="1000" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
+            <input id="dc-credit-requested" type="number" data-money min="0" step="1000" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
           <label style="display:block;font-size:var(--small);color:var(--muted);">Annual federal credit awarded ($)
-            <input id="dc-credit-awarded" type="number" min="0" step="1000" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
+            <input id="dc-credit-awarded" type="number" data-money min="0" step="1000" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
         </div>
         <p style="font-size:var(--tiny);color:var(--muted);margin:.35rem 0 0;line-height:1.45;">Equity uses the award when you enter one, otherwise the request (up to capacity), otherwise the capacity.</p>
         <details id="dc-state-credit-wrap" style="margin-top:var(--sp2);">
@@ -2772,13 +2772,13 @@
             </select></label>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--sp2);margin-top:.35rem;">
             <label style="display:block;font-size:var(--small);color:var(--muted);">Annual state credit ($)
-              <input id="dc-state-annual" type="number" min="0" step="1000" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
+              <input id="dc-state-annual" type="number" data-money min="0" step="1000" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
             <label style="display:block;font-size:var(--small);color:var(--muted);">Round Two only: paired standard state credit, annual ($)
-              <input id="dc-state-standard-annual" type="number" min="0" step="1000" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
+              <input id="dc-state-standard-annual" type="number" data-money min="0" step="1000" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
             <label style="display:block;font-size:var(--small);color:var(--muted);">Price per $1 of state credit
               <input id="dc-state-price" type="number" min="0" max="1.5" step="0.01" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
             <label style="display:block;font-size:var(--small);color:var(--muted);">State credit investor fees, total ($)
-              <input id="dc-state-fees" type="number" min="0" step="1000" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
+              <input id="dc-state-fees" type="number" data-money min="0" step="1000" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
           </div>
           <label style="display:flex;align-items:flex-start;gap:0.55rem;margin-top:.35rem;font-size:var(--small);cursor:pointer;min-height:44px;">
             <input id="dc-state-awarded" type="checkbox" style="width:1rem;height:1rem;margin-top:0.18rem;flex:0 0 auto;">
@@ -2793,9 +2793,9 @@
             <p id="dc-bond-h" style="margin:0;font-size:var(--small);font-weight:600;">Tax-exempt bonds and construction loan (4% deals)</p>
             <p style="font-size:var(--tiny);color:var(--muted);margin:.2rem 0 .35rem;line-height:1.45;">A 4% deal gets its credits only if tax-exempt bonds pay for enough of the building and land. Enter the bonds and the construction loan to check that test and the construction interest budget.</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:.4rem;">
-              <label style="display:block;font-size:var(--tiny);color:var(--muted);"><span style="display:block;">Tax-exempt bonds ($)</span><input id="dc-bond-amount" type="number" min="0" step="1000" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
+              <label style="display:block;font-size:var(--tiny);color:var(--muted);"><span style="display:block;">Tax-exempt bonds ($)</span><input id="dc-bond-amount" type="number" data-money min="0" step="1000" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
               <label style="display:block;font-size:var(--tiny);color:var(--muted);"><span style="display:block;">Bonds from an issue dated after 2025?</span><select id="dc-bond-post2025" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"><option value="">Not known</option><option value="yes">Yes</option><option value="no">No</option></select></label>
-              <label style="display:block;font-size:var(--tiny);color:var(--muted);"><span style="display:block;">Construction loan ($)</span><input id="dc-constr-loan" type="number" min="0" step="1000" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
+              <label style="display:block;font-size:var(--tiny);color:var(--muted);"><span style="display:block;">Construction loan ($)</span><input id="dc-constr-loan" type="number" data-money min="0" step="1000" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
               <label style="display:block;font-size:var(--tiny);color:var(--muted);"><span style="display:block;">Construction loan rate (%)</span><input id="dc-constr-rate" type="number" min="0" max="20" step="0.05" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
               <label style="display:block;font-size:var(--tiny);color:var(--muted);"><span style="display:block;">Loan months, closing to payoff</span><input id="dc-constr-months" type="number" min="1" max="60" step="1" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
               <label style="display:block;font-size:var(--tiny);color:var(--muted);"><span style="display:block;">Average share drawn (%)</span><input id="dc-constr-draw" type="number" min="1" max="100" step="1" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
@@ -2832,13 +2832,13 @@
             <p id="dc-add-tz-note" hidden style="font-size:var(--tiny);color:var(--muted);margin:.35rem 0 0;line-height:1.45;">The Transit Zone credit counts only when Market Analysis places the site inside a zone on OEDIT's map and you enter the evidence, so choose the site on the Market Analysis page and open this calculator from its link (the site is checked here). CHFA's adopted 2027-28 QAP takes it in place of standard state credit, as one allowance: if that applies, choose that it replaces the Colorado state credit.</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--sp2);margin-top:.35rem;">
               <label style="display:block;font-size:var(--small);color:var(--muted);">Annual credit ($)
-                <input id="dc-add-annual" type="number" min="1" step="1000" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
+                <input id="dc-add-annual" type="number" data-money min="1" step="1000" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
               <label style="display:block;font-size:var(--small);color:var(--muted);">Years claimed
                 <input id="dc-add-years" type="number" min="1" step="1" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
               <label style="display:block;font-size:var(--small);color:var(--muted);">Investor price per $1 of credit
                 <input id="dc-add-price" type="number" min="0.01" max="1.5" step="0.01" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
               <label style="display:block;font-size:var(--small);color:var(--muted);">New investor fees, total ($)
-                <input id="dc-add-fees" type="number" min="0" step="1000" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
+                <input id="dc-add-fees" type="number" data-money min="0" step="1000" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
               <label style="display:block;font-size:var(--small);color:var(--muted);">Program year
                 <input id="dc-add-program-year" type="number" min="2000" max="2100" step="1" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
             </div>
@@ -2856,9 +2856,9 @@
                   <option value="federal">Federal credit</option>
                 </select></label>
               <label style="display:block;font-size:var(--small);color:var(--muted);">Annual amount it replaces ($)
-                <input id="dc-add-displaced-annual" type="number" min="1" step="1000" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
+                <input id="dc-add-displaced-annual" type="number" data-money min="1" step="1000" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
               <label style="display:block;font-size:var(--small);color:var(--muted);">Cut to the annual federal credit, if the allocator makes one ($)
-                <input id="dc-add-fed-cut" type="number" min="0" step="1000" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
+                <input id="dc-add-fed-cut" type="number" data-money min="0" step="1000" placeholder="none" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;"></label>
             </div>
             <div role="group" aria-labelledby="dc-add-payin-h" style="margin-top:var(--sp2);">
               <p id="dc-add-payin-h" style="margin:0;font-size:var(--small);font-weight:600;">Added credit equity pay-in (% of its gross equity)</p>
@@ -2915,7 +2915,7 @@
         <div id="dc-noi-manual-wrap" style="margin-bottom:var(--sp2);display:none;">
           <label style="display:block;">
             <span style="font-size:var(--small);color:var(--muted);">Net Operating Income (NOI) ($/year)</span>
-            <input id="dc-noi" type="number" min="0" step="1000" value="0"
+            <input id="dc-noi" type="number" data-money min="0" step="1000" value="0"
               style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);">
           </label>
         </div>
@@ -2938,14 +2938,14 @@
           <p id="dc-op-reason" role="status" hidden style="margin:0 0 var(--sp1);font-size:var(--small);color:var(--warn,#b45309);"></p>
           <label style="display:block;margin:0 0 var(--sp1);">
             <span style="font-size:var(--small);color:var(--muted);">Expense target someone gave you ($ per unit per year, optional; checked against the line items, never used in place of them)</span>
-            <input id="dc-opex-target" type="number" min="0" step="50" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;">
+            <input id="dc-opex-target" type="number" data-money min="0" step="50" placeholder="not entered" style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;">
           </label>
           <p id="dc-op-target-check" role="status" style="margin:0 0 var(--sp1);font-size:var(--small);line-height:1.45;"></p>
           <p id="dc-op-utilities-note" style="margin:0 0 var(--sp1);font-size:var(--tiny);color:var(--muted);line-height:1.45;"></p>
           <div id="dc-op-fill" style="margin:0 0 var(--sp1);padding:.5rem .6rem;border:1px solid var(--border);border-radius:var(--radius);">
             <label for="dc-op-fill-total" style="display:block;font-size:var(--small);font-weight:600;">Fill from a per-home total ($ per unit per year, before the replacement reserve, taxes included)</label>
             <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.25rem;">
-              <input id="dc-op-fill-total" type="number" min="0" step="50" placeholder="e.g. 5000" style="flex:1 1 9rem;min-height:44px;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);">
+              <input id="dc-op-fill-total" type="number" data-money min="0" step="50" placeholder="e.g. 5000" style="flex:1 1 9rem;min-height:44px;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);">
               <button type="button" id="dc-op-fill-apply" style="min-height:44px;padding:0 .9rem;border:1px solid var(--accent);border-radius:var(--radius);background:var(--card);color:var(--accent);font-weight:600;cursor:pointer;">Fill the lines</button>
             </div>
             <p style="margin:.3rem 0 0;font-size:var(--tiny);color:var(--muted);line-height:1.45;">Splits the total by typical shares of a rural Colorado family property's budget. Lines you typed are kept and come off the total first. Replace the filled lines with the manager's budget when you have it.</p>
@@ -2954,7 +2954,7 @@
           <div id="dc-op-lines">${operatingBudgetHtml({ real_estate_taxes: `
           <label style="display:block;margin-bottom:var(--sp2);">
             <span style="font-size:var(--small);color:var(--muted);">Real estate taxes ($ per unit per year)</span>
-            <input id="dc-prop-tax" type="number" min="0" step="50" value="900"
+            <input id="dc-prop-tax" type="number" data-money min="0" step="50" value="900"
               style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);">
             <span style="font-size:var(--tiny);color:var(--muted);">Initial default $900 is a Front-Range ballpark. <strong>Mill levies vary 3–5× across CO</strong> — check your county assessor before committing to a pro forma.</span>
           </label>
@@ -2971,7 +2971,7 @@
           `, replacement_reserve: `
           <label style="display:block;margin-bottom:var(--sp2);">
             <span style="font-size:var(--small);color:var(--muted);">Replacement reserve ($ per unit per year)</span>
-            <input id="dc-rep-reserve" type="number" min="0" step="25" value="350"
+            <input id="dc-rep-reserve" type="number" data-money min="0" step="25" value="350"
               style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);">
             <span style="font-size:var(--tiny);color:var(--muted);">CHFA minimum: $250–$400/unit/year</span>
           </label>
@@ -3003,12 +3003,12 @@
         </label>
         <label data-dc-mode="rental" style="display:block;margin-bottom:var(--sp2);">
           <span style="font-size:var(--small);color:var(--muted);">Federal grant money that paid for the building purchase ($; needed when a grant covers both a purchase and other basis on a 9% deal, where the purchase earns 4% and the rest 9%, or under a basis boost, which skips the purchase)</span>
-          <input id="dc-grant-acq" type="number" min="0" step="1000" placeholder="not entered"
+          <input id="dc-grant-acq" type="number" data-money min="0" step="1000" placeholder="not entered"
             style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;">
         </label>
         <label data-dc-mode="rental" style="display:block;margin-bottom:var(--sp2);">
           <span style="font-size:var(--small);color:var(--muted);">Federal grant money that paid for costs outside eligible basis, such as land, reserves or fees above CHFA's limits ($; enter 0 if none; a federal grant reduces basis only by what it paid for in basis)</span>
-          <input id="dc-grant-outside" type="number" min="0" step="1000" placeholder="not entered"
+          <input id="dc-grant-outside" type="number" data-money min="0" step="1000" placeholder="not entered"
             style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;">
         </label>
         <label style="display:block;margin-bottom:var(--sp2);">
@@ -3071,7 +3071,7 @@
           <select id="dc-senior-lender-type" style="width:100%;min-height:44px;">${lenderTypeOptions('C')}</select>
         </label>
         <label style="display:block;">Entered senior amount ($)
-          <input id="dc-senior-amount" type="number" min="0" step="1000" value="" style="width:100%;min-height:44px;">
+          <input id="dc-senior-amount" type="number" data-money min="0" step="1000" value="" style="width:100%;min-height:44px;">
         </label>
         <label style="display:block;">Senior repayment type
           <select id="dc-senior-type" style="width:100%;min-height:44px;">${loanTypeOptions('amortizing')}</select>
@@ -3450,13 +3450,13 @@
               <input id="dc-own-resale-years" type="number" min="0" step="1" value="5" style="width:100%;margin-top:.15rem;">
             </label>
             <label>Est. remaining principal
-              <input id="dc-own-resale-principal" type="number" min="0" step="1000" placeholder="Enter 0 if none" style="width:100%;margin-top:.15rem;">
+              <input id="dc-own-resale-principal" type="number" data-money min="0" step="1000" placeholder="Enter 0 if none" style="width:100%;margin-top:.15rem;">
             </label>
             <label>Selling costs
-              <input id="dc-own-resale-costs" type="number" min="0" step="1000" placeholder="Enter 0 if none" style="width:100%;margin-top:.15rem;">
+              <input id="dc-own-resale-costs" type="number" data-money min="0" step="1000" placeholder="Enter 0 if none" style="width:100%;margin-top:.15rem;">
             </label>
             <label>Shared-appreciation assumption
-              <input id="dc-own-resale-appreciation" type="number" step="1000" placeholder="0" style="width:100%;margin-top:.15rem;">
+              <input id="dc-own-resale-appreciation" type="number" data-money="signed" step="1000" placeholder="0" style="width:100%;margin-top:.15rem;">
             </label>
           </div>
           <div id="dc-own-resale-screen" data-actor="public" style="margin-top:.45rem;border-top:1px solid var(--border);padding-top:.45rem;">
@@ -3479,9 +3479,9 @@
           </div>
           <p style="margin:.6rem 0 .1rem;font-weight:700;color:var(--text);">Your costs</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5rem,1fr));gap:.35rem;align-items:start;">
-              <label style="display:flex;flex-direction:column;gap:.1rem;min-width:0;"><span>Build $ per sq ft</span><input id="dc-size-cost-sf" type="number" min="0" step="5" inputmode="numeric" placeholder="Enter" style="display:block;width:100%;min-height:44px;box-sizing:border-box;padding:.3rem .4rem;font-size:var(--small);"></label>
+              <label style="display:flex;flex-direction:column;gap:.1rem;min-width:0;"><span>Build $ per sq ft</span><input id="dc-size-cost-sf" type="number" data-money min="0" step="5" inputmode="numeric" placeholder="Enter" style="display:block;width:100%;min-height:44px;box-sizing:border-box;padding:.3rem .4rem;font-size:var(--small);"></label>
               <label style="display:flex;flex-direction:column;gap:.1rem;min-width:0;"><span>Soft costs %</span><input id="dc-size-soft-pct" type="number" min="0" step="1" inputmode="numeric" placeholder="Enter" style="display:block;width:100%;min-height:44px;box-sizing:border-box;padding:.3rem .4rem;font-size:var(--small);"></label>
-              <label style="display:flex;flex-direction:column;gap:.1rem;min-width:0;"><span>Land per home $</span><input id="dc-size-land" type="number" min="0" step="1000" inputmode="numeric" placeholder="Enter" style="display:block;width:100%;min-height:44px;box-sizing:border-box;padding:.3rem .4rem;font-size:var(--small);"></label>
+              <label style="display:flex;flex-direction:column;gap:.1rem;min-width:0;"><span>Land per home $</span><input id="dc-size-land" type="number" data-money min="0" step="1000" inputmode="numeric" placeholder="Enter" style="display:block;width:100%;min-height:44px;box-sizing:border-box;padding:.3rem .4rem;font-size:var(--small);"></label>
           </div>
           <p id="dc-size-cost-ref" style="margin:.35rem 0 0;color:var(--muted);"></p>
           <details id="dc-size-assumptions" style="margin-top:.5rem;border-top:1px solid var(--border);padding-top:.25rem;">
@@ -3512,8 +3512,8 @@
                   <label style="display:flex;flex-direction:column;gap:.1rem;min-width:0;"><span>Income</span><select id="dc-size-ami-4" style="display:block;width:100%;min-height:44px;box-sizing:border-box;padding:.3rem .4rem;font-size:var(--small);"><option value="" selected>Target</option><option value="60">60%</option><option value="70">70%</option><option value="80">80%</option><option value="90">90%</option><option value="100">100%</option><option value="110">110%</option><option value="120">120%</option><option value="130">130%</option><option value="140">140%</option><option value="150">150%</option><option value="160">160%</option></select></label>
                 </div>
             <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;align-items:start;margin-top:.55rem;">
-              <label style="display:flex;flex-direction:column;gap:.1rem;min-width:0;"><span>Land write-down per home $</span><input id="dc-size-land-writedown" type="number" min="0" step="1000" inputmode="numeric" placeholder="0" style="display:block;width:100%;min-height:44px;box-sizing:border-box;padding:.3rem .4rem;font-size:var(--small);"></label>
-              <label style="display:flex;flex-direction:column;gap:.1rem;min-width:0;"><span>HOA or ground lease $/month</span><input id="dc-size-hoa" type="number" min="0" step="10" inputmode="numeric" placeholder="0" style="display:block;width:100%;min-height:44px;box-sizing:border-box;padding:.3rem .4rem;font-size:var(--small);"></label>
+              <label style="display:flex;flex-direction:column;gap:.1rem;min-width:0;"><span>Land write-down per home $</span><input id="dc-size-land-writedown" type="number" data-money min="0" step="1000" inputmode="numeric" placeholder="0" style="display:block;width:100%;min-height:44px;box-sizing:border-box;padding:.3rem .4rem;font-size:var(--small);"></label>
+              <label style="display:flex;flex-direction:column;gap:.1rem;min-width:0;"><span>HOA or ground lease $/month</span><input id="dc-size-hoa" type="number" data-money min="0" step="10" inputmode="numeric" placeholder="0" style="display:block;width:100%;min-height:44px;box-sizing:border-box;padding:.3rem .4rem;font-size:var(--small);"></label>
             </div>
             <p id="dc-size-terms" style="margin:.45rem 0 0;color:var(--muted);"></p>
           </details>
@@ -3922,7 +3922,7 @@
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:var(--sp2);">
             <label style="font-size:var(--small);color:var(--muted);">Cap rate (%)<input id="dc-pf-cap-rate" type="number" min="0" max="20" step="0.05" value="" style="display:block;width:100%;min-height:44px;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);"></label>
             <label style="font-size:var(--small);color:var(--muted);">Loan-to-value on cap-rate value (%)<input id="dc-pf-cap-lvr" type="number" min="0" max="100" step="1" value="" style="display:block;width:100%;min-height:44px;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);"></label>
-            <label style="font-size:var(--small);color:var(--muted);">Appraised value ($)<input id="dc-pf-appraised" type="number" min="0" step="10000" value="" style="display:block;width:100%;min-height:44px;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);"></label>
+            <label style="font-size:var(--small);color:var(--muted);">Appraised value ($)<input id="dc-pf-appraised" type="number" data-money min="0" step="10000" value="" style="display:block;width:100%;min-height:44px;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);"></label>
             <label style="font-size:var(--small);color:var(--muted);">Loan-to-value on appraised value (%)<input id="dc-pf-appraised-lvr" type="number" min="0" max="100" step="1" value="" style="display:block;width:100%;min-height:44px;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);"></label>
           </div>
           <dl id="dc-pf-maxloan" style="display:grid;grid-template-columns:1fr auto;gap:0.2rem var(--sp2);margin:var(--sp2) 0 0;font-size:var(--small);"></dl>
@@ -3953,9 +3953,9 @@
         <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">15-year operating pro forma (DOH layout)</legend>
         <p style="font-size:var(--tiny);color:var(--muted);margin:0 0 var(--sp2);">Cash left after the mortgages and any bridge loan pays the asset management fee first, then the deferred developer fee, then cash-flow loans share what is left (the DOH Proforma order in CHFA's 2027 Common Application). Rent and expense growth are the Operating Pro Forma Projection's.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:var(--sp2);margin-bottom:var(--sp2);">
-          <label style="font-size:var(--small);color:var(--muted);">Asset management fee, year 1 ($/yr)<input id="dc-asset-mgmt-fee" type="number" min="0" step="500" value="0" style="display:block;width:100%;min-height:44px;box-sizing:border-box;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);"></label>
+          <label style="font-size:var(--small);color:var(--muted);">Asset management fee, year 1 ($/yr)<input id="dc-asset-mgmt-fee" type="number" data-money min="0" step="500" value="0" style="display:block;width:100%;min-height:44px;box-sizing:border-box;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);"></label>
           <label style="font-size:var(--small);color:var(--muted);">Asset management fee increase (%/yr)<input id="dc-asset-mgmt-growth" type="number" min="0" max="10" step="0.5" value="3" style="display:block;width:100%;min-height:44px;box-sizing:border-box;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);"></label>
-          <label style="font-size:var(--small);color:var(--muted);">Bridge-loan debt service ($/yr)<input id="dc-bridge-ds" type="number" min="0" step="1000" value="0" style="display:block;width:100%;min-height:44px;box-sizing:border-box;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);"></label>
+          <label style="font-size:var(--small);color:var(--muted);">Bridge-loan debt service ($/yr)<input id="dc-bridge-ds" type="number" data-money min="0" step="1000" value="0" style="display:block;width:100%;min-height:44px;box-sizing:border-box;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);"></label>
           <label style="font-size:var(--small);color:var(--muted);">Years of bridge-loan payments<input id="dc-bridge-years" type="number" min="0" max="50" step="1" value="0" style="display:block;width:100%;min-height:44px;box-sizing:border-box;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);color:var(--text);"></label>
         </div>
         <p id="dc-doh15-reason" role="status" hidden style="margin:0 0 var(--sp2);font-size:var(--small);color:var(--warn,#b45309);"></p>
@@ -4276,7 +4276,7 @@
         + '  </div>'
         + '  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:var(--sp2);align-items:end;">'
         + '    <label style="display:block;"><span style="' + labelCss + '">Amount ($)</span>'
-        + '      <input class="dc-tr-amount" type="number" min="0" step="10000" value="' + (t.amount == null ? '' : t.amount) + '" style="' + inputCss + '">'
+        + '      <input class="dc-tr-amount" type="number" data-money min="0" step="10000" value="' + (t.amount == null ? '' : t.amount) + '" style="' + inputCss + '">'
         + '    </label>'
         + '    <label style="display:block;"><span style="' + labelCss + '">Rate (%)</span>'
         + '      <input class="dc-tr-rate" type="number" min="0" max="20" step="0.1" value="' + (t.rate == null ? '' : t.rate) + '" style="' + inputCss + '">'

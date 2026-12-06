@@ -141,6 +141,8 @@
   <script defer src="js/deal-engine.js"></script>
   <script defer src="js/components/deal-diagrams.js"></script>
   <script defer src="js/deal-lender-schedules-view.js"></script>
+  <!-- Dollar boxes (data-money) show commas; every read still gets the plain number (paul, 6 Dec 2026). -->
+  <script defer src="js/money-input.js"></script>
   <script defer src="js/deal-calculator.js"></script>
   <!-- F202 — Share / PDF / JSON export. html2canvas-pro is vendored (it reads the oklab colors in site-theme.css); jsPDF loads from CDN
        (same versions HNA uses). Both load on the first PDF press, through js/components/lazy-libs.js (phone speed, 5 Dec 2026).
@@ -416,12 +418,12 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px, 100%),1fr));gap:.5rem;">
           <label style="font-size:var(--tiny);">
             <span style="color:var(--muted);">Home price ($)</span>
-            <input id="rvbHomePrice" type="number" step="10000" value="500000"
+            <input id="rvbHomePrice" type="number" data-money step="10000" value="500000"
               style="display:block;width:100%;margin-top:.2rem;padding:.3rem .4rem;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text);font-size:var(--small);">
           </label>
           <label style="font-size:var(--tiny);">
             <span style="color:var(--muted);">Monthly rent ($)</span>
-            <input id="rvbMonthlyRent" type="number" step="50" value="1750"
+            <input id="rvbMonthlyRent" type="number" data-money step="50" value="1750"
               style="display:block;width:100%;margin-top:.2rem;padding:.3rem .4rem;border:1px solid var(--border);border-radius:4px;background:var(--bg2);color:var(--text);font-size:var(--small);">
           </label>
           <label style="font-size:var(--tiny);">
@@ -559,7 +561,7 @@
                 LP equity contribution
                 <span title="Total dollars invested by the LP (tax credit investor). Defaults to the LIHTC equity raise computed above; override to model a different cap structure.">ⓘ</span>
               </label>
-              <input id="dc-wf-lp-equity" type="number" min="0" step="50000" placeholder="auto from LIHTC equity"
+              <input id="dc-wf-lp-equity" type="number" data-money min="0" step="50000" placeholder="auto from LIHTC equity"
                      style="width:100%;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);">
               <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">Auto-fills from <strong id="dc-wf-lp-equity-auto">—</strong>; override to model a different LP buy-in.</div>
             </div>
@@ -606,7 +608,7 @@
             </div>
             <div>
               <label for="dc-wf-buyout" style="display:block;font-weight:600;margin-bottom:2px;">Buyout price paid to the investor ($)</label>
-              <input id="dc-wf-buyout" type="number" min="0" step="1000" placeholder="needed for a buyout"
+              <input id="dc-wf-buyout" type="number" data-money min="0" step="1000" placeholder="needed for a buyout"
                      style="width:100%;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);">
               <div style="font-size:.8125rem;color:var(--muted);margin-top:2px;">For the investor's interest, after the loans and the deferred fee. Under a <a href="https://www.law.cornell.edu/uscode/text/26/42" target="_blank" rel="noopener">§42(i)(7)</a> right of first refusal the property price can be as low as the debt plus the investor's exit taxes. Use the price your agreement sets.</div>
             </div>
