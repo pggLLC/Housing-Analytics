@@ -61,8 +61,8 @@ const indexHtml = readRel('places/index.html');
 const liCount = (indexHtml.match(/<li>/g) || []).length;
 assert(liCount >= 400,
   'index has ≥400 list items (found ' + liCount + ')');
-assert(/<h1>Colorado Places/.test(indexHtml),
-  'index has Colorado Places heading');
+assert(/<h1>Colorado places/.test(indexHtml),
+  'index has the Colorado places heading');
 
 console.log('\n[test] Erie (cross-county) page surfaces disclosure');
 // Erie's geoid is 0824950

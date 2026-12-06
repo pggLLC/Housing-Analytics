@@ -235,7 +235,7 @@ for (const id of ['no-such-brief', null]) {
   test(`${id === null ? 'missing' : 'unknown'} id shows Brief not found and a path back`, async (t) => {
     const { doc } = await runPage(t, { id });
     assert.equal(doc.querySelector('h1').textContent, 'Brief not found');
-    assert.ok(doc.querySelector('.brief-actions a[href="policy-briefs.html"]'));
+    assert.ok(doc.querySelector('.brief-actions a[href="policy-hub.html#/research"]'));
     assert.equal(doc.getElementById('brief-print').hidden, true);
     assert.equal(doc.getElementById('brief-pdf').hidden, true, 'no Download PDF for a brief that is not there');
     assert.equal(doc.querySelector('[data-count]'), null);
@@ -253,7 +253,7 @@ for (const fail of ['policy_briefs_curated.json', 'fee-reductions.json']) {
       assert.equal(doc.querySelector('[data-count]'), null);
       assert.equal(doc.getElementById('brief-print').hidden, true);
       assert.equal(doc.getElementById('brief-pdf').hidden, true);
-      assert.ok(doc.querySelector('.brief-actions a[href="policy-briefs.html"]'));
+      assert.ok(doc.querySelector('.brief-actions a[href="policy-hub.html#/research"]'));
     });
   }
 }

@@ -113,7 +113,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
     <header>
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="index.html">Home</a><span aria-hidden="true"> / </span>
-        <a href="policy-briefs.html">Housing News</a><span aria-hidden="true"> / </span>
+        <a href="policy-hub.html#/research">Research library</a><span aria-hidden="true"> / </span>
         <span aria-current="page">Research brief</span>
       </nav>
       <p class="kicker">COHO Analytics · Research brief</p>
@@ -125,7 +125,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       <button id="brief-pdf" class="brief-download" type="button" hidden data-page-pdf="#brief-content" data-kind="Research brief">Download PDF</button>
       <button id="brief-print" type="button" hidden>Print</button>
       <span class="page-pdf-status brief-meta" role="status" aria-live="polite"></span>
-      <a href="policy-briefs.html">← Housing News</a>
+      <a href="policy-hub.html#/research">← Research library</a>
     </footer>
   </main>
 <!-- member-chrome:footer (scripts/build-member-chrome.mjs; do not edit by hand) -->
@@ -510,7 +510,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
       (async function () {
         try {
           var id = new URLSearchParams(window.location.search).get('id');
-          if (!id) { showError('Brief not found', 'Choose a research brief from Housing News.'); return; }
+          if (!id) { showError('Brief not found', 'Choose a research brief from the Research library.'); return; }
           var feed = await readJson('data/policy_briefs_curated.json');
           var briefs = Array.isArray(feed) ? feed : feed && feed.briefs;
           if (!Array.isArray(briefs)) throw new Error('Curated feed does not contain a briefs list.');
