@@ -320,9 +320,15 @@ ok(newScripts.indexOf('js/components/ma-place-row.js') === newScripts.length - 7
   ok(/JurisdictionUrlContext/.test(row) && /resolveSync/.test(row), 'the place row should read the place through jurisdiction-url-context, as the step bar does');
   ok(/JurisdictionUrlContext\.resolveSync|C\.resolveSync/.test(read('js/components/ma-step-bar.js')), 'the step bar no longer reads the place through jurisdiction-url-context');
   ok(!newPage.includes('siteStateContextBanner'), 'the county line above the title is back; it named SiteState\'s county, not the page\'s place');
-  ok(/hna-jurisdiction-banner__label">This checks the market around</.test(newPage), 'the tool\'s banner should say "This checks the market around" the place');
+  // The banner names the place in its own words, not as a second "Working on" line (the words are not pinned).
+  ok(/<span class="hna-jurisdiction-banner__label">[^<]+<\/span>\s*<strong id="maJurisdictionName">/.test(newPage), 'the tool\'s banner no longer names its place beside a label');
   ok((newPage.match(/Working on/g) || []).length === 0, 'the page itself writes "Working on"; only the step bar should');
-  ok(/<h1>Full market study\b/.test(newPage) && newPage.indexOf('<h1>') < newPage.indexOf('id="maJurisdictionBanner"'), 'the title should be "Full market study", above the banner, as the calculator\'s title sits above its tool');
+  // The title, the tab title and the trail use the menu's name for this page (js/navigation.js), whatever it is.
+  const navName = (/\{ label: "([^"]+)",\s*href: "deal-market-analysis\.html"/.exec(read('js/navigation.js')) || [])[1];
+  const h1 = (/<h1>([^<]+)/.exec(newPage) || [])[1];
+  ok(navName && h1 && h1.trim() === navName, 'the title (' + h1 + ') does not use the menu\'s name for this page (' + navName + ')');
+  ok(navName && (/<title>([^<]+)<\/title>/.exec(newPage) || [])[1].startsWith(navName) && newPage.includes('<span aria-current="page">' + navName + '</span>'), 'the tab title or the trail does not use the menu\'s name for this page');
+  ok(newPage.indexOf('<h1>') < newPage.indexOf('id="maJurisdictionBanner"'), 'the title should sit above the banner, as the calculator\'s title sits above its tool');
 }
 
 // 8. The bridging sheet only lays out what the tool draws. A rule naming an id the tool no longer draws, or written
