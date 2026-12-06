@@ -17,10 +17,10 @@
   body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar),
   body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar)::before,
   body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar)::after,
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head *, main .seg-switch, main .seg-switch *, .member-short .button-link),
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head *, main .seg-switch, main .seg-switch *, .member-short .button-link)::before,
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head *, main .seg-switch, main .seg-switch *, .member-short .button-link)::after,
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head *, main .seg-switch, main .seg-switch *, .member-short .button-link)::marker { all: revert-layer; }
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head > :is(.page-kind, h1, .page-answer, .crumbs), main .page-head > .crumbs *, .member-short .page-head *, main .seg-switch, main .seg-switch > *, main .seg-switch .access-tag, .member-short .button-link),
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head > :is(.page-kind, h1, .page-answer, .crumbs), main .page-head > .crumbs *, .member-short .page-head *, main .seg-switch, main .seg-switch > *, main .seg-switch .access-tag, .member-short .button-link)::before,
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head > :is(.page-kind, h1, .page-answer, .crumbs), main .page-head > .crumbs *, .member-short .page-head *, main .seg-switch, main .seg-switch > *, main .seg-switch .access-tag, .member-short .button-link)::after,
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head > :is(.page-kind, h1, .page-answer, .crumbs), main .page-head > .crumbs *, .member-short .page-head *, main .seg-switch, main .seg-switch > *, main .seg-switch .access-tag, .member-short .button-link)::marker { all: revert-layer; }
 }
 
 /* 2. */
@@ -39,12 +39,17 @@ body.chrome-page .ma-step-bar .sp-sticky:not(#_) { z-index: 8500 !important; }
 /* The page top (kicker, title, first line, breadcrumb) on a short page and on every member page is the hub pages'
    shared page top (hub/templates.css .page-head), and the one segmented switch is theirs too (.seg-switch, quiet: a
    light tint and an underline, never solid), kept out of the old theme like the bar, so they match every other step and
-   tool page (paul's project rules, 6 Dec 2026: shared parts only). */
-body:is(.member-page, .chrome-page) main :is(.page-head, .page-head *, .seg-switch, .seg-switch *):not(#_),
+   tool page (paul's project rules, 6 Dec 2026: shared parts only). Only the top's own parts: what a page writes inside
+   its first line (a link, a glossary term and its pop-up) stays the page's, so a pop-up stays hidden until asked for. */
+body:is(.member-page, .chrome-page) main :is(.page-head, .page-head > :is(.page-kind, h1, .page-answer, .crumbs), .page-head > .crumbs *, .seg-switch, .seg-switch > *, .seg-switch .access-tag):not(#_),
+body.chrome-page main.member-short .page-head *:not(#_),
 body.chrome-page main.member-short .button-link:not(#_) { all: revert-layer !important; }
-/* A member page's column is boxed, so its page top keeps the hub's spacing and bottom rule inside the column; the
-   public tint that runs edge to edge stops at the column's edge. */
-body.member-page main .page-head:not(#_) { margin-top: 0 !important; margin-inline: 0 !important; padding-inline: 0 !important; background: none !important; }
+/* A member page's views of one tool (js/whitepaper/developer-nav.js, up to six) are one switch too; on a phone the
+   switch keeps one line and scrolls sideways rather than squeezing six choices into six narrow columns. */
+@media (max-width: 480px) {
+  body.member-page main .seg-switch.dev-views:not(#_):not(#_) { flex-wrap: nowrap !important; overflow-x: auto !important; max-width: calc(100% - 2px) !important; }
+  body.member-page main .seg-switch.dev-views > *:not(#_):not(#_) { flex: 0 0 auto !important; white-space: nowrap !important; }
+}
 /* The Members tag beside the title is in the body type, as everywhere else it appears (hub/templates.css .access-tag). */
 body.chrome-page main.member-short .page-head h1 .access-tag:not(#_) { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important; vertical-align: middle !important; }
 
