@@ -43,7 +43,6 @@
   margin-bottom: 0.45rem;
 }
 .ipp-hero h1 {
-  font-size: 2rem;
   line-height: 1.15;
   margin: 0 0 0.65rem;
   color: var(--text);
@@ -675,7 +674,7 @@
   .ipp-hero {
     padding: 1.25rem 1.15rem;
   }
-  .ipp-hero h1 { font-size: 1.45rem; }
+  .ipp-hero h1 { }
   .ipp-hero__lede { font-size: var(--fs-body, 16px); }
   .ipp-section, .ipp-step {
     padding: 1.1rem 1.1rem;

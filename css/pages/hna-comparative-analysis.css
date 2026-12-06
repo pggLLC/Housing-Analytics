@@ -20,7 +20,6 @@
   margin-bottom: 1.5rem;
 }
 .hca-hero h1 {
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
   font-weight: 800;
   margin: 0 0 0.35rem;
   color: var(--text-strong, var(--text));

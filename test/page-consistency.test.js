@@ -65,8 +65,16 @@ const drawsHeader = (html) => /<header class="site-header">|src="\/?js\/navigati
   ok(/--h1:\s*var\(--fs-title\)/.test(theme) && /body:is\(\.tool-page, \.member-page\) \{ --h1: var\(--fs-title-tool\); \}/.test(theme) && /--h2:\s*var\(--fs-h2\)/.test(theme) && /--h3:\s*var\(--fs-h3\)/.test(theme),
     'classic h1, h2 and h3 read the shared tokens (title 36px, tool title 30px, h2 22px, h3 18px)');
   ok(/@media \(max-width: 600px\) \{ :root \{ --fs-title: 28px; --fs-title-tool: 26px;/.test(theme), 'phone titles step down to 28px and 26px');
-  for (const f of ['css/pages/market-analysis.css', 'css/pages/market-analysis-hub.css'])
-    ok(/:root \{ --h1: var\(--fs-title-tool\); \}/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), `${f}: the calculator and market pages take the tool title`);
+  // Shared parts only (paul, 6 Dec 2026): no page sheet or page <style> sets the title size; tool pages say so with
+  // body class="tool-page" (or member-page) and the shared rule in site-theme.css does the rest.
+  const pageSheets = fs.readdirSync(path.join(ROOT, 'css/pages')).filter((f) => f.endsWith('.css'));
+  const ownTitle = pageSheets.filter((f) => /--h1\s*:|(^|[\s,}])h1\s*\{[^}]*font-size/.test(fs.readFileSync(path.join(ROOT, 'css/pages', f), 'utf8')));
+  ok(ownTitle.length === 0, `no page sheet sets its own title size (${ownTitle.join(', ') || 'none'})`);
+  const ownTitleHtml = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && !ALLOWED[f] && !f.endsWith('-hub.html') && !f.startsWith('developer'))
+    .filter((f) => ((fs.readFileSync(path.join(ROOT, f), 'utf8').match(/<style[^>]*>[\s\S]*?<\/style>/g) || []).join('')).match(/[^{}]*\bh1\s*\{[^}]*font-size/));
+  ok(ownTitleHtml.length === 0, `no page <style> sets its own title size (${ownTitleHtml.join(', ') || 'none'})`);
+  for (const f of ['market-analysis.html', 'deal-calculator.html', 'deal-market-analysis.html', 'for-sale-calculator.html'])
+    if (fs.existsSync(path.join(ROOT, f))) ok(/<body[^>]*class="[^"]*\btool-page\b/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), `${f} is marked as a tool page, so it takes the tool title`);
   const resp = fs.readFileSync(path.join(ROOT, 'css/responsive.css'), 'utf8');
   ok(!/--h1:\s*clamp/.test(resp + theme), 'no page title size is set by a clamp outside the scale');
   const look = path.join(ROOT, 'hub/look.css');

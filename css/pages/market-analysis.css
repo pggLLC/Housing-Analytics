@@ -1,6 +1,3 @@
-/* Release 3: a tool page, so the smaller title (css/site-theme.css). */
-:root { --h1: var(--fs-title-tool); }
-body:is(.tool-page, .member-page) { --h1: var(--fs-title-tool); }
 /* css/pages/market-analysis.css
    Public Market Analysis (PMA) page — responsive two-column layout.
    Depends on: site-theme.css, layout.css

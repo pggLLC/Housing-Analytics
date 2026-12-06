@@ -7,7 +7,7 @@
    Hero controls
    ---------------------------------------------------------------- */
 .hna-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.hna-hero h1 { margin: 0; font-size: var(--fs-h2, 22px); }
+.hna-hero h1 { margin: 0; }
 .hna-hero p { margin: .35rem 0 0; color: var(--muted); }
 .hna-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .hna-controls select,
