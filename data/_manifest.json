@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-06T22:22:20.888Z",
+    "generated_at": "2026-12-06T23:14:59.388Z",
     "root": "data/",
     "file_count": 2027,
     "total_size_bytes": 250752974,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-06T22:22:15.326Z",
+      "mtime": "2026-12-06T23:14:55.445Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -37298,7 +37298,7 @@
       "path": "insights/catalog.json",
       "kind": "json",
       "size_bytes": 13582,
-      "mtime": "2026-11-24T18:20:33.278Z",
+      "mtime": "2026-12-06T23:12:59.804Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -39647,7 +39647,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16274,
-      "mtime": "2026-12-06T22:22:17.764Z",
+      "mtime": "2026-12-06T23:14:57.420Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39671,7 +39671,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-06T22:22:17.195Z",
+      "mtime": "2026-12-06T23:14:56.978Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -39689,7 +39689,7 @@
       "path": "pipeline/content.json",
       "kind": "json",
       "size_bytes": 42427,
-      "mtime": "2026-12-01T16:04:04.882Z",
+      "mtime": "2026-12-06T23:13:00.045Z",
       "shape": "object",
       "keys": [
         "_meta",
@@ -43230,7 +43230,7 @@
       "path": "policy_briefs_curated.json",
       "kind": "json",
       "size_bytes": 468422,
-      "mtime": "2026-12-06T12:03:49.687Z",
+      "mtime": "2026-12-06T23:13:00.068Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43573,7 +43573,7 @@
       "path": "research-journal.json",
       "kind": "json",
       "size_bytes": 85445,
-      "mtime": "2026-12-06T02:33:01.700Z",
+      "mtime": "2026-12-06T23:13:00.075Z",
       "shape": "object",
       "keys": [
         "schema",

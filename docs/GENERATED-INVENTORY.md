@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T22:21:28.880Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T23:14:15.193Z. Do not edit by hand.
 
 ---
 
@@ -16,8 +16,8 @@
 | `affordable-deal-team.html` | Who Does What in a Colorado Affordable Deal | COHO Analytics | 57.7 KB |
 | `apa-white-paper.html` | Deciding About Housing With Public Data: A White Paper for Planners | COHO Analytics | 29.4 KB |
 | `article-co-housing-costs.html` | Colorado Housing Costs: County-Level Analysis | COHO Analytics | 44.7 KB |
-| `article-fair-housing-rollback.html` | Fair Housing Without the Rulebook | COHO Analytics | 23.5 KB |
-| `article-federal-rule-changes.html` | Federal Rule Changes That Would Help Affordable Housing | COHO Analytics | 87.0 KB |
+| `article-fair-housing-rollback.html` | Fair housing without the rulebook | COHO Analytics | 23.5 KB |
+| `article-federal-rule-changes.html` | Federal rule changes that would help affordable housing | COHO Analytics | 87.0 KB |
 | `article-pricing.html` | Tax Credit Equity Markets | COHO Analytics | 13.7 KB |
 | `census-dashboard.html` | Multifamily Lens | COHO Analytics | 17.5 KB |
 | `chfa-portfolio.html` | CHFA Multifamily Portfolio | COHO Analytics | 43.1 KB |
@@ -46,7 +46,7 @@
 | `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 102.5 KB |
 | `for-sale-market-study.html` | Full for-sale market study (screening) | COHO Analytics | 26.2 KB |
 | `green-building-guide.html` | Green Building in a Colorado Deal | COHO Analytics | 16.9 KB |
-| `help-for-homebuyers.html` | Help for Homebuyers | COHO Analytics | 6.0 KB |
+| `help-for-homebuyers.html` | Help for homebuyers | COHO Analytics | 6.0 KB |
 | `historical-trends.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `hna-comparative-analysis.html` | HNA Comparative Ranking | COHO Analytics | 37.6 KB |
 | `hna-scenario-builder.html` | Projection Scenario Builder | COHO Analytics | 43.3 KB |
@@ -56,8 +56,8 @@
 | `hna-where-its-heading.html` | Where it&#x27;s heading — Housing Needs Assessment | COHO Analytics | 184.8 KB |
 | `hna-who-lives-here.html` | Who lives here — Housing Needs Assessment | COHO Analytics | 152.4 KB |
 | `housing-authority-guide.html` | Starting a Housing Authority | COHO Analytics | 53.4 KB |
-| `housing-help.html` | If You Need Housing Now | COHO Analytics | 17.2 KB |
-| `housing-legislation-2026.html` | Policy &amp; Legislation | COHO Analytics | 25.8 KB |
+| `housing-help.html` | If you need housing now | COHO Analytics | 17.2 KB |
+| `housing-legislation-2026.html` | Policy &amp; legislation | COHO Analytics | 25.8 KB |
 | `housing-needs-assessment.html` | Housing Needs Assessment | COHO Analytics | 271.0 KB |
 | `ic-summary.html` | IC Summary — COHO Analytics | 18.5 KB |
 | `index.html` | COHO Analytics · Colorado affordable housing data | 12.9 KB |
@@ -66,7 +66,7 @@
 | `land-value.html` | Land Value &amp; Negotiation | COHO Analytics | 20.4 KB |
 | `lihtc-allocations.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `lihtc-enhancement-ahcia.html` | AHCIA LIHTC Enhancement — Status Update | COHO Analytics | 17.3 KB |
-| `lihtc-guide-for-stakeholders.html` | LIHTC Basics | COHO Analytics | 79.0 KB |
+| `lihtc-guide-for-stakeholders.html` | LIHTC basics | COHO Analytics | 79.0 KB |
 | `lihtc-opportunity-finder.html` | LIHTC Opportunity Finder | COHO Analytics | 142.9 KB |
 | `local-incentives.html` | Local Housing Incentives | COHO Analytics | 9.6 KB |
 | `market-analysis.html` | Full market study | COHO Analytics | 161.4 KB |
@@ -84,7 +84,7 @@
 | `recommendation.html` | Recommendation | COHO Analytics | 15.0 KB |
 | `regional.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `research-brief.html` | Research Brief | COHO Analytics | 35.3 KB |
-| `resident-services.html` | Services in Affordable Housing | COHO Analytics | 27.9 KB |
+| `resident-services.html` | Services in affordable housing | COHO Analytics | 27.9 KB |
 | `search.html` | Search · COHO Analytics | 8.6 KB |
 | `select-jurisdiction.html` | Select Jurisdiction | COHO Analytics | 24.6 KB |
 | `sitemap.html` | Sitemap | COHO Analytics | 23.6 KB |
@@ -2176,7 +2176,7 @@
 | `test/colorado-decades.test.mjs` | 5.2 KB |
 | `test/colorado-elections.test.mjs` | 40.2 KB |
 | `test/colorado-equity-pricing-factors.test.js` | 7.5 KB |
-| `test/colorado-guide-detail.test.js` | 13.3 KB |
+| `test/colorado-guide-detail.test.js` | 13.6 KB |
 | `test/combined-geo.test.js` | 51.0 KB |
 | `test/commute-time-cost.test.mjs` | 6.1 KB |
 | `test/commuting.test.mjs` | 6.2 KB |
@@ -2277,8 +2277,8 @@
 | `test/deal-ha-partner.test.js` | 5.8 KB |
 | `test/deal-lender-schedules.test.js` | 21.9 KB |
 | `test/deal-math-truth.test.js` | 8.8 KB |
-| `test/deal-mihtc.test.js` | 6.9 KB |
-| `test/deal-operating-budget.test.js` | 11.0 KB |
+| `test/deal-mihtc.test.js` | 8.8 KB |
+| `test/deal-operating-budget.test.js` | 12.5 KB |
 | `test/deal-perm-tax-exempt.test.js` | 2.5 KB |
 | `test/deal-permanent-financing.test.js` | 14.0 KB |
 | `test/deal-quick-estimate.test.mjs` | 31.3 KB |
@@ -2479,7 +2479,7 @@
 | `test/home-need-map-legend-colors.test.js` | 4.1 KB |
 | `test/home-step-cards-match-destinations.test.js` | 5.7 KB |
 | `test/home-value-integrity.test.mjs` | 19.1 KB |
-| `test/homeownership-programs.test.js` | 8.7 KB |
+| `test/homeownership-programs.test.js` | 9.0 KB |
 | `test/homepage-claims.test.js` | 24.4 KB |
 | `test/homepage-job-routing.test.js` | 15.0 KB |
 | `test/homepage-snapshot.test.js` | 16.8 KB |
@@ -2604,7 +2604,7 @@
 | `test/package-4-user-visible.test.js` | 7.8 KB |
 | `test/page-consistency.test.js` | 6.5 KB |
 | `test/page-dates.test.mjs` | 11.3 KB |
-| `test/page-pdf.test.mjs` | 8.3 KB |
+| `test/page-pdf.test.mjs` | 10.9 KB |
 | `test/pages-availability-check.js` | 19.5 KB |
 | `test/pages-deploy-watchdog.test.js` | 10.7 KB |
 | `test/paper-figures-fresh.test.js` | 21.0 KB |
@@ -2706,7 +2706,7 @@
 | `test/qct-dda-embedded-agreement.test.js` | 8.3 KB |
 | `test/qct-dda-same-origin.test.js` | 3.1 KB |
 | `test/quality-gate.test.js` | 8.7 KB |
-| `test/quality/baseline.json` | 3.8 KB |
+| `test/quality/baseline.json` | 3.7 KB |
 | `test/quality/words.json` | 2.6 KB |
 | `test/ranking-index-augmentation-present.test.js` | 9.6 KB |
 | `test/ranking-index-county-lihtc.test.js` | 4.7 KB |
@@ -2748,7 +2748,7 @@
 | `test/second-homes-str.test.mjs` | 9.5 KB |
 | `test/semantic-label-guard.test.js` | 5.1 KB |
 | `test/send-test-email.js` | 6.2 KB |
-| `test/sentence-case.test.js` | 4.2 KB |
+| `test/sentence-case.test.js` | 6.9 KB |
 | `test/shared-equity-brief.test.mjs` | 5.8 KB |
 | `test/shared-equity-lifecycle.test.js` | 20.3 KB |
 | `test/shared-money-format.test.js` | 6.8 KB |
