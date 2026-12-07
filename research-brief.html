@@ -429,6 +429,12 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
         var header = el('header', undefined, host);
         el('h1', brief.title, header);
         document.title = brief.title + ' | COHO Analytics';
+        // One file serves every brief by ?id=, so the build writes it no canonical; each brief names its own
+        // address here, so search engines keep one URL per brief (scripts/lib/canonical.mjs, 7 Dec 2026).
+        var canonical = document.createElement('link');
+        canonical.rel = 'canonical';
+        canonical.href = 'https://cohoanalytics.com/research-brief.html?id=' + encodeURIComponent(brief.id);
+        document.head.appendChild(canonical);
         var meta = el('p', 'Published ', header, 'brief-meta');
         date(meta, brief.generated);
         // A brief with no recorded check date says nothing about one.
@@ -505,6 +511,11 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
         status.textContent = title + ': ' + reason;
         status.className = 'sr-only';
         document.title = title + ' | COHO Analytics';
+        // A missing or unknown id is a not-found state, not a page to list.
+        var robots = document.createElement('meta');
+        robots.name = 'robots';
+        robots.content = 'noindex';
+        document.head.appendChild(robots);
       }
       printButton.addEventListener('click', function () { window.print(); });
       (async function () {

@@ -152,4 +152,57 @@ assert(hasSchemaType(siltJsonLd, 'Place'), 'place pages must include Place JSON-
 assert(hasSchemaType(siltJsonLd, 'Dataset'), 'place pages must include Dataset JSON-LD');
 assert(JSON.stringify(siltJsonLd).includes('"identifier":"0870195"'), 'place JSON-LD must include its GEOID');
 
+// One canonical address per page (Search Console, 7 Dec 2026: "Duplicate without user-selected canonical").
+// GitHub Pages serves /about and /about.html as one file, so every indexable page must name its own address, and
+// a forward or a copy must name a page that names itself (no chains). Derived from what dist serves, not a list.
+{
+  const base = 'https://cohoanalytics.com/';
+  const canonTags = (html) => html.match(/<link\b[^>]*\brel=["']?canonical["']?[^>]*>/gi) || [];
+  const hrefOf = (tag) => (/\bhref=["']([^"']*)["']/i.exec(tag) || [])[1];
+  const noindex = (html) => /<meta[^>]+name=["']?robots["']?[^>]+content=["'][^"']*noindex/i.test(html);
+  const pages = new Map();
+  async function walkHtml(rel = '') {
+    for (const entry of await readdir(path.join('dist', rel || '.'), { withFileTypes: true })) {
+      const childRel = rel ? `${rel}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) { if (!(rel === '' && ['data', 'js', 'css', 'vendor'].includes(entry.name))) await walkHtml(childRel); continue; }
+      if (entry.name.endsWith('.html')) pages.set(childRel, await readFile(path.join('dist', childRel), 'utf8'));
+    }
+  }
+  await walkHtml();
+  const urlOf = (rel) => base + rel.replace(/(^|\/)index\.html$/, '$1');
+  const byUrl = new Map([...pages.keys()].map((rel) => [urlOf(rel), rel]));
+  const selfCanonical = new Set();
+  let checked = 0;
+  for (const [rel, html] of pages) {
+    const tags = canonTags(html);
+    if (noindex(html) || rel === '404.html' || rel === 'research-brief.html') {
+      assert.equal(tags.length, 0, `${rel}: a page that is not indexed, or names its address at run time, carries no static canonical`);
+      continue;
+    }
+    assert.equal(tags.length, 1, `${rel}: an indexable page needs exactly one canonical, found ${tags.length}`);
+    const href = hrefOf(tags[0]);
+    assert(href && href.startsWith(base), `${rel}: canonical must be an absolute ${base} address, got ${href}`);
+    const target = byUrl.get(href);
+    assert(target, `${rel}: canonical ${href} is not a page the build serves`);
+    assert.equal(hrefOf(canonTags(pages.get(target))[0] || ''), href, `${rel}: canonical ${href} names a page that names another (a chain)`);
+    if (href === urlOf(rel)) selfCanonical.add(href);
+    checked++;
+  }
+  // A forwarded address (js/path-resolver.js MOVED_PAGES) and a short-page copy stand in for another page,
+  // so their canonical must name that page, never themselves.
+  const resolverJs = await readFile('dist/js/path-resolver.js', 'utf8');
+  const movedFiles = [...(/var MOVED_PAGES = (\{[^;]*\});/.exec(resolverJs) || [, ''])[1].matchAll(/^\s*'([^']+\.html)'\s*:/gm)].map((m) => m[1]);
+  assert(movedFiles.length >= 10, `expected the forwarded pages from MOVED_PAGES, read ${movedFiles.length}`);
+  for (const rel of [...movedFiles, 'market-analysis.html'].filter((f) => pages.has(f))) {
+    assert.notEqual(hrefOf(canonTags(pages.get(rel))[0] || ''), urlOf(rel), `${rel} forwards or copies another page, so it must not be its own canonical`);
+  }
+  assert(checked >= 500, `expected the canonical check to cover the public pages, covered ${checked}`);
+  assert(pages.has('assets/co-housing-costs/maps/co_county_vacancy_latest.html') ? noindex(pages.get('assets/co-housing-costs/maps/co_county_vacancy_latest.html')) : true,
+    'embedded map fragments are marked noindex');
+  const listed = sitemapUrls.map((loc) => loc.replace(/<\/?loc>/g, '')).filter((loc) => !loc.includes('/research-brief.html?'));
+  assert.deepEqual(listed.filter((loc) => !selfCanonical.has(loc)), [], 'the sitemap lists only pages that are their own canonical');
+  assert(/canonical\.href = 'https:\/\/cohoanalytics\.com\/research-brief\.html\?id=' \+ encodeURIComponent\(brief\.id\)/.test(reader),
+    'the brief reader names each brief\'s own address as its canonical');
+}
+
 console.log(`Public build metadata: PASS (${sitemapUrls.length} URLs, ${placeUrls.length} place URLs, ${searchIndex.length} search records)`);

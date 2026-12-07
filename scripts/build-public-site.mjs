@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { contentChangedDate, isArticle, isScriptDrawn, isStampable, parseHistory, stampPage, visibleText } from './lib/page-dates.mjs';
 import { isSensitive } from './lib/public-sensitive-patterns.mjs';
 import { minifyDistScripts } from './lib/minify-scripts.mjs';
-import { SHORT_PAGES, shortPage } from './lib/member-short-pages.mjs';
+import { SHORT_ALIASES, SHORT_PAGES, shortPage } from './lib/member-short-pages.mjs';
+import { canonicalHref, canonicalizeSite } from './lib/canonical.mjs';
 import { LANDING_PAGES, landingPage } from './lib/tool-landing-pages.mjs';
 import { briefRecords, countyRecords, fundingProgramRecords, glossaryRecords, markdownRecord, pageRecords, redirectAlias, SEARCH_HIDDEN } from './lib/search-index.mjs';
 
@@ -227,6 +228,8 @@ async function main() {
   await mkdir(path.join(DIST, 'explore'), { recursive: true });
   const domain = await publicDomain();
   for (const name of LANDING_PAGES.keys()) await writeFile(path.join(DIST, 'explore', name), landingPage(name, domain));
+  // Every page written: one canonical address each (scripts/lib/canonical.mjs), before the sitemap reads them.
+  await canonicalize(domain);
   // After the date stamp, so the index holds the words the served page shows.
   await generateSearchIndex();
   await generateSitemap();
@@ -468,17 +471,33 @@ async function stampPageDates() {
   }
 }
 
+// The forwards in js/path-resolver.js MOVED_PAGES, old file -> hub view, read from the served script.
+async function movedPages() {
+  const resolver = await readFile(path.join(DIST, 'js/path-resolver.js'), 'utf8');
+  const movedBlock = /var MOVED_PAGES = (\{[^;]*\});/.exec(resolver);
+  if (!movedBlock) throw new Error('sitemap: MOVED_PAGES not found in js/path-resolver.js');
+  const moved = new Map([...movedBlock[1].matchAll(/^\s*'([^']+\.html)'\s*:\s*'([^']+)'/gm)].map((m) => [m[1], m[2]]));
+  if (moved.size < 10) throw new Error(`sitemap: only ${moved.size} forwarded pages read from MOVED_PAGES`);
+  return moved;
+}
+
+async function canonicalize(domain) {
+  const counts = await canonicalizeSite(DIST, {
+    base: `https://${domain}/`,
+    moved: await movedPages(),
+    aliases: SHORT_ALIASES,
+    landing: new Set(LANDING_PAGES.keys())
+  });
+  console.log(`Canonical addresses: ${counts.self} own, ${counts.pointed} pointed at another page, ${counts.noindex} fragments noindexed, ${counts.skipped} skipped.`);
+}
+
 async function generateSitemap() {
   const domain = await publicDomain();
   const base = `https://${domain}/`;
   const skip = new Set(['404.html', 'places/_template.html']);
   // An old address that forwards to a hub view (js/path-resolver.js MOVED_PAGES) is not a page of its own:
   // search engines follow it to the hub, so listing it only adds "page with redirect" noise (paul, 29 Nov).
-  const resolver = await readFile(path.join(DIST, 'js/path-resolver.js'), 'utf8');
-  const movedBlock = /var MOVED_PAGES = (\{[^;]*\});/.exec(resolver);
-  if (!movedBlock) throw new Error('sitemap: MOVED_PAGES not found in js/path-resolver.js');
-  const moved = new Set([...movedBlock[1].matchAll(/^\s*'([^']+\.html)'\s*:/gm)].map((m) => m[1]));
-  if (moved.size < 10) throw new Error(`sitemap: only ${moved.size} forwarded pages read from MOVED_PAGES`);
+  const moved = await movedPages();
   const urls = [];
   const lastChanged = await loadPageDates();
   // Unknown (shallow clone, untracked file) omits <lastmod>, which the sitemap
@@ -512,7 +531,11 @@ async function generateSitemap() {
         }
         continue;
       }
-      const urlPath = childRel === 'index.html' ? '' : toPosix(childRel);
+      // A folder's index.html is served, and named, as the folder (places/), as its canonical says.
+      const urlPath = toPosix(childRel).replace(/(^|\/)index\.html$/, '$1');
+      // Only a page that is its own canonical: a copy or a forward names another page, which is listed instead.
+      const canonical = canonicalHref(html);
+      if (canonical !== `${base}${urlPath}`) continue;
       urls.push({
         loc: `${base}${urlPath}`,
         // A hub shell's file date is not the date of what a reader sees (page-dates.mjs isScriptDrawn).
