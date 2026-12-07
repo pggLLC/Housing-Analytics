@@ -130,6 +130,16 @@ const LONG = {
 };
 
 export const SHORT_PAGES = new Set([...Object.keys(TOOLS), ...Object.keys(LONG)]);
+// A short page that is the same entry as an earlier one (market-analysis.html is deal-market-analysis.html) is a copy:
+// its canonical names the first address (scripts/lib/canonical.mjs), so search engines keep one of the two.
+export const SHORT_ALIASES = new Map();
+{
+  const firstOf = new Map();
+  for (const [file, entry] of Object.entries(TOOLS)) {
+    if (firstOf.has(entry)) SHORT_ALIASES.set(file, firstOf.get(entry));
+    else firstOf.set(entry, file);
+  }
+}
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
