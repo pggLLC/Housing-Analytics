@@ -178,6 +178,30 @@ try {
     await ctx.close();
   }
 
+  // 6. A page that runs the calculator in a hidden frame to read its figures (the member Deal workbook's sample deal,
+  //    county-select=08085) never moves the place kept in the browser (member live check, 7 Dec 2026: the sample
+  //    replaced a member's kept Fruita site with Montrose County). A frame that is not hidden still follows its deal.
+  for (const hidden of [true, false]) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await ctx.addInitScript(() => { if (window === window.top && !sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('coho-lab-working', JSON.stringify({ geoid: '0828745', label: 'Fruita', at: Date.now() })); } });
+    const tab = await open(ctx);
+    await tab.goto(`${ORIGIN}/about.html`, { waitUntil: 'load' });
+    await tab.evaluate((h) => {
+      const f = document.createElement('iframe');
+      if (h) f.setAttribute('aria-hidden', 'true');
+      f.id = 'bg'; f.style.cssText = 'width:1200px;height:900px';
+      f.src = 'deal-calculator.html#v=1&county-select=08085';
+      document.body.appendChild(f);
+    }, hidden);
+    const frame = await (await tab.waitForSelector('#bg')).contentFrame();
+    await frame.waitForFunction(() => { const s = document.getElementById('dc-county-select'); return s && s.value === '08085'; }, null, { timeout: 60000 });
+    await tab.waitForTimeout(3000);
+    const kept = await tab.evaluate(() => { try { return JSON.parse(localStorage.getItem('coho-lab-working') || 'null'); } catch (e) { return null; } });
+    if (hidden) ok(kept && kept.geoid === FRUITA, `hidden calculator frame on Montrose County moved the kept place to ${kept && kept.geoid}`);
+    else ok(kept && kept.geoid === '08085', `visible calculator frame on a shared Montrose County deal kept ${kept && kept.geoid}, not the deal's county`);
+    await ctx.close();
+  }
+
   // 7. Picking by hand: the town's own county keeps the town; another county becomes the place. A county the page
   //    sets by script (not a person) never moves the place.
   {
