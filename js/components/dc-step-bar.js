@@ -154,7 +154,7 @@
   // A page that runs this calculator out of sight, in a hidden frame, to read its figures (the member Deal workbook
   // and Submittal review, and the workbook's invented sample deal) is not the person picking a place. Mounting with a
   // name keeps that place for every other page, and the member site then saved it as the member's site: opening "See
-  // a sample deal first" replaced a member's kept Fruita site with Montrose County (member live check, 7 Dec 2026).
+  // a sample deal first" replaced the site a member had kept with Montrose County (member live check, 7 Dec 2026).
   // Drawing the bar at all keeps its place (hub/step-bar.js stepPath) and marks the step visited, so a hidden frame,
   // which no one sees, never draws it.
   var BACKGROUND = (function () {
