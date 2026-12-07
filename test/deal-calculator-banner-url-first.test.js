@@ -13,9 +13,14 @@ const { JSDOM } = require('jsdom');
 const ROOT = path.resolve(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const html = read('deal-calculator.html');
-const script = [...new JSDOM(html).window.document.querySelectorAll('script:not([src])')]
-  .map((el) => el.textContent).find((s) => s.includes('function updateJurisdictionBanner'));
-assert.ok(script, 'deal-calculator.html carries the jurisdiction banner script');
+// Both calculator pages load the one shared copy (js/components/dc-page-setup.js), never an inline copy.
+const script = read('js/components/dc-page-setup.js');
+assert.ok(script.includes('function updateJurisdictionBanner'), 'dc-page-setup.js carries the jurisdiction banner script');
+for (const pg of ['deal-calculator.html', 'for-sale-calculator.html']) {
+  const h = read(pg);
+  assert.ok(h.includes('<script src="js/components/dc-page-setup.js"></script>'), pg + ' loads the shared page setup');
+  assert.ok(!/function updateJurisdictionBanner/.test(h), pg + ' has no inline copy of the banner');
+}
 
 const SAVED_MESA = { jurisdiction: { geoid: '08077', geoType: 'county', name: 'Mesa County', countyFips: '08077', countyName: 'Mesa County' } };
 

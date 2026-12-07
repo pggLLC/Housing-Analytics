@@ -152,7 +152,10 @@ async function main() {
   const bandKeys = sharedKeysFor(['dc-units-110', 'dc-chk-120', 'dc-br-120']);
   ['dc-units-110', 'dc-chk-120', 'dc-br-120'].forEach((id) =>
     assert(bandKeys.includes(id), id + ' is not a share key'));
-  assertIncludes(html, '[20, 30, 40, 50, 60, 70, 80, 100, 110, 120].reduce', 'JSON export band-list guard');
+  // The JSON save lives in the setup script both calculator pages load.
+  assertIncludes(html, 'src="js/components/dc-page-setup.js"', 'calculator page loads the shared setup script');
+  assertIncludes(fs.readFileSync(path.join(root, 'js/components/dc-page-setup.js'), 'utf8'),
+    '[20, 30, 40, 50, 60, 70, 80, 100, 110, 120].reduce', 'JSON export band-list guard');
 
   let dom = makeDom();
   window.safeFetchJSON = function (assetPath) {
