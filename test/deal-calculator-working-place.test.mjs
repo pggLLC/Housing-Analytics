@@ -4,7 +4,8 @@
 // county someone picks by hand that the place is not in becomes the working place.
 //
 // Cases (QA F1 acceptance): direct town address, the hub's "Open the full pro forma" link (Fruita and Bayfield),
-// slow place list, an old saved county, a shared county deal, reload and back, and a deliberate county change.
+// slow place list, an old saved county, a shared county deal, reload and back, and a deliberate county change, plus
+// the bottom Next link after a keyboard county change (Codex re-check, 7 Dec 2026).
 // Run: node test/deal-calculator-working-place.test.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,6 +53,8 @@ const state = (tab) => tab.evaluate(() => {
   return {
     bar: (bar.textContent || '').replace(/\s+/g, ' '),
     hna: g(/places-hub\.html#\/place\//), market: g(/deal-market-analysis|#\/market/), rec: g(/#\/recommendation/),
+    // The bottom "Next: Step 5" link (js/components/next-action-cta.js) follows the bar too (Codex re-check, 7 Dec 2026).
+    cta: (() => { const a = document.querySelector('.naca-next'); const m = a && (a.getAttribute('href') || '').match(/(?:geoid=|g=|fips=)(\d{5,7})/); return m ? m[1] : ''; })(),
     county: (document.getElementById('dc-county-select') || {}).value || '',
     kept: kept && kept.geoid, keptLabel: kept && kept.label,
   };
@@ -64,6 +67,7 @@ function expectPlace(s, where, geoid, name, county) {
   ok(new RegExp('Working on:?\\s*' + name).test(s.bar) && !/Working on:?\s*\w+ County/.test(s.bar.replace(new RegExp('Working on:?\\s*' + name, 'g'), '')), `${where}: bar says "${s.bar.slice(0, 120)}", not ${name}`);
   ok(s.hna === geoid && s.market === geoid && s.rec === geoid, `${where}: step links carry HNA ${s.hna}, Market ${s.market}, Recommendation ${s.rec}, not ${geoid}`);
   ok(s.kept === geoid, `${where}: kept place is ${s.kept}, not ${geoid}`);
+  ok(s.cta === geoid, `${where}: the bottom Next link carries ${s.cta}, not ${geoid}`);
   if (county) ok(s.county === county, `${where}: rent county is ${s.county}, not ${county}`);
 }
 
@@ -218,6 +222,36 @@ try {
     // Back to Mesa County by hand: the address's town is in it again, so the bar names the town again.
     await pick(MESA);
     expectPlace(await state(tab), 'hand pick back to Mesa County', FRUITA, 'Fruita', MESA);
+    await ctx.close();
+  }
+
+  // 8. Codex re-check (7 Dec 2026): from Bayfield's hub card, open the full pro forma and change the county by keyboard
+  //    (Home, H, Tab) to Hinsdale County. The bar moves to Hinsdale; the separate bottom "Next: Step 5, Recommendation"
+  //    link must too, and following it must open Recommendation on Hinsdale County, at phone and desktop widths.
+  for (const width of [390, 1280]) {
+    const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+    const tab = await open(ctx);
+    await tab.goto(`${ORIGIN}/deal-hub.html#/deal-calculator?g=${BAYFIELD}`, { waitUntil: 'load' });
+    const full = tab.locator('a', { hasText: 'full pro forma' }).first();
+    await full.waitFor({ timeout: 60000 });
+    await full.click();
+    await tab.waitForURL(/deal-calculator\.html/, { timeout: 60000 });
+    await settle(tab);
+    await tab.evaluate(() => { const b = document.querySelector('.dcq-btn'); if (b && document.body.classList.contains('dcq-quick')) b.click(); });
+    await tab.waitForTimeout(800);
+    expectPlace(await state(tab), `${width}px hub card to full pro forma`, BAYFIELD, 'Bayfield', LA_PLATA);
+    await tab.focus('#dc-county-select');
+    await tab.keyboard.press('Home');
+    await tab.keyboard.press('h');
+    await tab.keyboard.press('Tab');
+    await tab.waitForTimeout(1500);
+    expectPlace(await state(tab), `${width}px keyboard pick of Hinsdale County`, '08053', 'Hinsdale County', '08053');
+    await tab.click('.naca-next');
+    await tab.waitForURL(/recommendation/, { timeout: 60000 });
+    await tab.waitForFunction(() => /Recommendation/.test((document.querySelector('h1') || {}).textContent || ''), null, { timeout: 60000 });
+    await tab.waitForTimeout(1500);
+    const h1 = await tab.$eval('h1', (e) => e.textContent.replace(/\s+/g, ' ').trim());
+    ok(/Hinsdale County/.test(h1) && !/Bayfield/.test(h1), `${width}px bottom link opened "${h1}", not Recommendation: Hinsdale County`);
     await ctx.close();
   }
 } finally {

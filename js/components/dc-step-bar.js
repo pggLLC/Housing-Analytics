@@ -156,6 +156,9 @@
     if (shown === key) return;
     shown = key;
     Step.mount(el, AT, geoid || null, geoid ? label : null);
+    // The page's other links to the next steps (js/components/next-action-cta.js) follow the place the bar names, so
+    // a county picked here is the one the next step opens on (Codex re-check, 7 Dec 2026).
+    try { document.dispatchEvent(new CustomEvent('workflow:working-place-changed', { detail: { geoid: geoid || null, label: geoid ? label : null } })); } catch (_) {}
   }
   function draw() {
     var p = picked();
