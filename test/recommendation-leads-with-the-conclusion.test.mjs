@@ -597,9 +597,11 @@ test('no jurisdiction gives a usable page rather than an empty one', () => {
 });
 
 test('a deal saved for another county is stamped with the county the calculator analyzed', () => {
-  const html = read('deal-calculator.html');
-  const m = html.match(/function dealSaveGeography\([\s\S]*?\n    \}\n/);
-  assert.ok(m, 'deal-calculator.html has no dealSaveGeography');
+  // The save lives in the setup script both calculator pages load.
+  assert.ok(read('deal-calculator.html').includes('src="js/components/dc-page-setup.js"'), 'deal-calculator.html no longer loads js/components/dc-page-setup.js');
+  const html = read('js/components/dc-page-setup.js');
+  const m = html.match(/function dealSaveGeography\([\s\S]*?\n  \}\n/);
+  assert.ok(m, 'js/components/dc-page-setup.js has no dealSaveGeography');
   assert.ok(/dealSaveGeography\(WorkflowState\.getJurisdiction/.test(html), 'saveDealToProject does not stamp its geography');
   const geo = new Function(m[0] + '; return dealSaveGeography;')();
   const denver = { geoid: '08031', countyFips: '08031', displayName: 'Denver County' };

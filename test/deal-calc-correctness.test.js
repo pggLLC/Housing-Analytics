@@ -56,7 +56,9 @@ assert(engineSrc.includes('return (Number.isFinite(v) ? v : 7) / 100;'), 'vacanc
   assert(dcSrc.includes(`id="dc-equity-price" type="number" min="0.50" max="1.20" step="0.01" value="${nine.toFixed(2)}"`), 'rendered equity pricing input defaults to the benchmark 9% price');
 }
 assert(!dcSrc.includes('id="dc-equity-price" type="number" min="0.50" max="1.20" step="0.01" value="0.90"'), 'stale 0.90 equity pricing default removed from calculator template');
-assert(html.includes("safeVal('dc-equity-price')"), 'deal-calculator.html still exports the live equity pricing input');
+// The save lives in the setup script both calculator pages load.
+assert(html.includes('src="js/components/dc-page-setup.js"'), 'deal-calculator.html loads the shared setup script');
+assert(fs.readFileSync(path.join(root, 'js/components/dc-page-setup.js'), 'utf8').includes("safeVal('dc-equity-price')"), 'the calculator save still exports the live equity pricing input');
 
 assert(dcSrc.includes('Senior <abbr data-glossary="DSCR">DSCR</abbr> (1st mortgage, stabilized)'), 'DSCR label clarifies senior mortgage coverage');
 assert(dcSrc.includes('id="dc-all-must-pay-dscr"') && dcSrc.includes("_setDscr('dc-all-must-pay-dscr', result.allMustPayDSCR)"), 'separate all-must-pay figure reads its engine ratio');

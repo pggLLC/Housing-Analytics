@@ -224,14 +224,14 @@
     var dc = window.__DealCalc;
     if (!dc || !dc.getOutputRecords || !dc.getResult) return null;
     var r = dc.getResult(), o = dc.getOutputRecords(r, 'rental');
-    var num = function (rec) { return rec && typeof rec.value === 'number' && isFinite(rec.value) ? rec.value : null; };
+    var num = function (rec) { return rec && typeof rec.value === 'number' && Number.isFinite(rec.value) ? rec.value : null; };
     var gap = num(o.fundingGap), tdc = num(o.totalDevelopmentCost);
     return {
       fundingGap: gap,
       fundingGapReason: gap == null ? (o.fundingGap && o.fundingGap.unavailableReason) || 'The Deal Calculator did not work out a funding gap.' : null,
       totalDevelopmentCost: tdc,
       // The engine's gap share of total cost (js/deal-engine.js gapPct, a fraction), in percent: the scorer's unit.
-      gapPct: gap != null && tdc > 0 && r && typeof r.gapPct === 'number' && isFinite(r.gapPct) ? r.gapPct * 100 : null
+      gapPct: gap != null && tdc > 0 && r && typeof r.gapPct === 'number' && Number.isFinite(r.gapPct) ? r.gapPct * 100 : null
     };
   }
 

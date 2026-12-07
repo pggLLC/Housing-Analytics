@@ -74,10 +74,13 @@ assert(!document.getElementById('dealColorado'), 'the realism checklists are bac
 
 // The page's own save function, taken from the page rather than retyped, so
 // this cannot pass against a copy that has drifted from what ships.
-const start = pageSrc.indexOf('function readDealState()');
-const end = pageSrc.indexOf('// Expose for deal-comparison.js', start);
-assert(start > 0 && end > start, 'readDealState() could not be located in deal-calculator.html');
-window.eval(pageSrc.slice(start, end) + '\nwindow.__readDealState = readDealState;');
+// It lives in the setup script both calculator pages load (js/components/dc-page-setup.js).
+const setupSrc = read('js/components/dc-page-setup.js');
+assert(pageSrc.includes('src="js/components/dc-page-setup.js"'), 'deal-calculator.html no longer loads js/components/dc-page-setup.js');
+const start = setupSrc.indexOf('function readDealState()');
+const end = setupSrc.indexOf('// Expose for deal-comparison.js', start);
+assert(start > 0 && end > start, 'readDealState() could not be located in js/components/dc-page-setup.js');
+window.eval(setupSrc.slice(start, end) + '\nwindow.__readDealState = readDealState;');
 const readDealState = window.__readDealState;
 
 function setMode(mode) {
@@ -125,7 +128,7 @@ test('every control only the rental save reads is hidden in ownership mode', () 
   // is taken from the save itself — whatever the rental snapshot reads and
   // the ownership snapshot does not is rental-only by definition, and must
   // not be on screen in ownership mode.
-  const fn = pageSrc.slice(start, end);
+  const fn = setupSrc.slice(start, end);
   const split = fn.indexOf("if (dealMode === 'ownership')");
   const rentalReturn = fn.indexOf('return {', fn.indexOf('return {', split) + 1);
   assert(split > 0 && rentalReturn > split, 'readDealState() no longer has an ownership branch and a rental return');
