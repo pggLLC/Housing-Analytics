@@ -38,6 +38,11 @@
     'deal': { label: '💵 Deal calculator',       href: 'deal-calculator.html',           geoSupport: 'county' }
   };
 
+  // The place a page's step bar names (js/components/dc-step-bar.js sends it). On the calculator a county picked by
+  // hand moves the working place away from the town in the address; the next-step links follow the bar, not the
+  // address (Codex re-check, 7 Dec 2026: the bar said Hinsdale County while Step 5 still opened Bayfield).
+  var _working = null;
+
   function _getActiveJurisdiction() {
     try {
       var shared = window.JurisdictionUrlContext &&
@@ -137,7 +142,7 @@
   function render(opts) {
     opts = opts || {};
     var fromPage = opts.fromPage || 'unknown';
-    var jurisdiction = opts.jurisdiction || _getActiveJurisdiction();
+    var jurisdiction = opts.jurisdiction || _working || _getActiveJurisdiction();
     var next = _nextStep(fromPage);
     var nextPage = next ? KEY_TO_PAGE[next.key] : null;
 
@@ -225,6 +230,14 @@
   document.addEventListener('jurisdiction-url-context:resolved', _autoMount);
   document.addEventListener('workflow:product-changed', _autoMount);
   document.addEventListener('workflow:project-loaded', _autoMount);
+  document.addEventListener('workflow:working-place-changed', function (ev) {
+    var g = ev && ev.detail && ev.detail.geoid;
+    var next = /^\d{7}$/.test(g || '') ? { fips: g, geoType: 'place' }
+      : /^\d{5}$/.test(g || '') ? { fips: g, geoType: 'county' } : null;
+    if ((next && next.fips) === (_working && _working.fips)) return;
+    _working = next;
+    _autoMount();
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', _autoMount);
