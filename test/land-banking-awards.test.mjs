@@ -300,6 +300,20 @@ ledgerAgreement(DATA);
   gated.window.eval(read('js/land-banking-map.js'));
   await gated.window.LandBankingMap.start();
   ok(asked.includes(CPATH), 'sabotage: a page naming a contacts file does request it');
+  // The member copy of the gated page: a report link but no contacts file. It stays gated (report links), asks only
+  // for the awards and status files, and shows contacts as missing.
+  const member = new JSDOM(PAGE.replace('data-land-banking-map ', 'data-land-banking-map data-lbm-report="developer-brief.html?geoid=" '), { runScripts: 'outside-only' });
+  const memberAsked = [];
+  member.window.fetch = (u) => { memberAsked.push(String(u)); return Promise.resolve({ ok: true, json: () => Promise.resolve(clone(DATA)) }); };
+  member.window.LandBankingMapNoAutoStart = true;
+  member.window.eval(read('js/land-banking-map.js'));
+  const mcfg = member.window.LandBankingMap.pageConfig(member.window.document);
+  ok(mcfg.mode === 'gated' && mcfg.contactsPath === null && mcfg.reportBase === 'developer-brief.html?geoid=', 'a report link alone keeps the gated mode, with no contacts file');
+  await member.window.LandBankingMap.start();
+  ok(memberAsked.length === 2 && !memberAsked.some((u) => /contacts/.test(u)), `the member copy asks for no contacts file (${memberAsked.join(', ')})`);
+  const mtown = towns.find((t) => t.geoid);
+  const mpop = LBM.popupHtml(mtown, DATA, null, true, { mode: 'gated', reportBase: 'developer-brief.html?geoid=' });
+  ok(mpop.includes('developer-brief.html?geoid=' + mtown.geoid) && mpop.includes('Contacts are not in this copy'), 'its popups link the member report and say contacts are missing');
 
   // Every tappable control on the public page is at least 44px tall, including the "Row as printed" toggles.
   const quoteRule = (PAGE.match(/details\.lb-quote > summary \{([^}]*)\}/) || [])[1] || '';
