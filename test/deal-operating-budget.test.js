@@ -183,8 +183,6 @@ test('the vacancy swing is NOI: base NOI less the same costs, moved only by the 
     close(t.vacLoNoi, t.vacLoEgi - costs, name + ': high-vacancy end subtracts the same costs as base NOI');
     close(t.vacHiNoi, t.vacHiEgi - costs, name + ': low-vacancy end subtracts the same costs as base NOI');
     assert(t.vacLoNoi < r.noi && r.noi < t.vacHiNoi, name + ': base NOI sits between the ends');
-    // Shrinking the shock to nothing gives base NOI.
-    close(r.noi + (egi - egi), r.noi, name + ': no change in vacancy is base NOI');
     assert(t.vacHiNoi < t.vacHiEgi - 1, name + ': the NOI end is not the income before costs');
   }
   const src = require('node:fs').readFileSync(require.resolve('../js/deal-calculator.js'), 'utf8');
