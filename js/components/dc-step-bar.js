@@ -151,10 +151,20 @@
   if (window.MutationObserver) new MutationObserver(needWords).observe(el, { childList: true, subtree: true, characterData: true });
 
   var shown = '';
+  // A page that runs this calculator out of sight, in a hidden frame, to read its figures (the member Deal workbook
+  // and Submittal review, and the workbook's invented sample deal) is not the person picking a place. Mounting with a
+  // name keeps that place for every other page, and the member site then saved it as the member's site: opening "See
+  // a sample deal first" replaced the site a member had kept with Montrose County (member live check, 7 Dec 2026).
+  // Drawing the bar at all keeps its place (hub/step-bar.js stepPath) and marks the step visited, so a hidden frame,
+  // which no one sees, never draws it.
+  var BACKGROUND = (function () {
+    try { var f = window.frameElement; return !!f && f.getAttribute('aria-hidden') === 'true'; } catch (e) { return false; }
+  }());
   function show(geoid, label) {
     var key = geoid || '-';
     if (shown === key) return;
     shown = key;
+    if (BACKGROUND) return;
     Step.mount(el, AT, geoid || null, geoid ? label : null);
     // The page's other links to the next steps (js/components/next-action-cta.js) follow the place the bar names, so
     // a county picked here is the one the next step opens on (Codex re-check, 7 Dec 2026).
