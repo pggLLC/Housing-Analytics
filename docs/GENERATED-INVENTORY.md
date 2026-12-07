@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-07T07:23:08.212Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-07T08:02:44.555Z. Do not edit by hand.
 
 ---
 
@@ -83,7 +83,7 @@
 | `privacy-policy.html` | Privacy Policy | COHO Analytics | 14.3 KB |
 | `recommendation.html` | Recommendation | COHO Analytics | 15.0 KB |
 | `regional.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
-| `research-brief.html` | Research Brief | COHO Analytics | 35.2 KB |
+| `research-brief.html` | Research Brief | COHO Analytics | 35.9 KB |
 | `resident-services.html` | Services in affordable housing | COHO Analytics | 27.9 KB |
 | `search.html` | Search · COHO Analytics | 8.6 KB |
 | `select-jurisdiction.html` | Select Jurisdiction | COHO Analytics | 24.6 KB |
@@ -2260,7 +2260,7 @@
 | `test/deal-calculator-phone-quick.test.mjs` | 14.4 KB |
 | `test/deal-calculator-rent-link.test.js` | 5.8 KB |
 | `test/deal-calculator-shell.test.mjs` | 13.4 KB |
-| `test/deal-calculator-working-place.test.mjs` | 15.1 KB |
+| `test/deal-calculator-working-place.test.mjs` | 17.5 KB |
 | `test/deal-cost-basis.test.js` | 60.5 KB |
 | `test/deal-credit-stack.test.js` | 8.5 KB |
 | `test/deal-deferred-fee-order.test.js` | 6.8 KB |
@@ -2695,7 +2695,7 @@
 | `test/prop123.test.js` | 12.9 KB |
 | `test/property-websites.test.js` | 5.6 KB |
 | `test/provenance-label.test.js` | 2.2 KB |
-| `test/public-build-metadata.test.mjs` | 9.7 KB |
+| `test/public-build-metadata.test.mjs` | 13.5 KB |
 | `test/public-chrome.test.mjs` | 5.0 KB |
 | `test/public-config-no-secrets.test.js` | 4.8 KB |
 | `test/public-employers.test.mjs` | 3.2 KB |
