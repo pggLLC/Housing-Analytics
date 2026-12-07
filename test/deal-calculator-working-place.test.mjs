@@ -180,7 +180,7 @@ try {
 
   // 6. A page that runs the calculator in a hidden frame to read its figures (the member Deal workbook's sample deal,
   //    county-select=08085) never moves the place kept in the browser (member live check, 7 Dec 2026: the sample
-  //    replaced a member's kept Fruita site with Montrose County). A frame that is not hidden still follows its deal.
+  //    replaced the site a member had kept with Montrose County). A frame that is not hidden still follows its deal.
   for (const hidden of [true, false]) {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     await ctx.addInitScript(() => { if (window === window.top && !sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('coho-lab-working', JSON.stringify({ geoid: '0828745', label: 'Fruita', at: Date.now() })); } });
