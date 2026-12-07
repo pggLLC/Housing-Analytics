@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-07T00:47:39.606Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-07T01:07:06.312Z. Do not edit by hand.
 
 ---
 
@@ -37,13 +37,13 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.3 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.3 KB |
-| `deal-calculator.html` | Deal calculator | COHO Analytics | 103.3 KB |
+| `deal-calculator.html` | Deal calculator | COHO Analytics | 83.3 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 13.8 KB |
 | `deal-market-analysis.html` | Full market study · COHO Analytics | 164.1 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.1 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
 | `economic-dashboard.html` | Economic Dashboard | COHO Analytics | 96.1 KB |
-| `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 102.4 KB |
+| `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 83.3 KB |
 | `for-sale-market-study.html` | Full for-sale market study (screening) | COHO Analytics | 26.2 KB |
 | `green-building-guide.html` | Green Building in a Colorado Deal | COHO Analytics | 16.9 KB |
 | `help-for-homebuyers.html` | Help for homebuyers | COHO Analytics | 6.0 KB |
@@ -2086,7 +2086,7 @@
 
 ## Test Files
 
-876 test files found.
+877 test files found.
 
 | File | Size |
 |------|------|
@@ -2217,8 +2217,8 @@
 | `test/dc-peer-deals.test.js` | 9.3 KB |
 | `test/dc-rent-achievability.test.js` | 6.0 KB |
 | `test/deal-calc-absence-semantics.test.js` | 13.6 KB |
-| `test/deal-calc-ami-bands.test.js` | 10.3 KB |
-| `test/deal-calc-correctness.test.js` | 4.7 KB |
+| `test/deal-calc-ami-bands.test.js` | 10.6 KB |
+| `test/deal-calc-correctness.test.js` | 4.9 KB |
 | `test/deal-calc-cost-basis-page.test.js` | 26.4 KB |
 | `test/deal-calc-cost-limit-plan.test.js` | 3.7 KB |
 | `test/deal-calc-credit-stack-page.test.js` | 14.2 KB |
@@ -2241,7 +2241,7 @@
 | `test/deal-calc-provenance.test.js` | 16.9 KB |
 | `test/deal-calc-rent-programs.test.js` | 11.1 KB |
 | `test/deal-calc-reopen-slow-area-data.test.js` | 5.1 KB |
-| `test/deal-calc-report-meta.test.js` | 20.4 KB |
+| `test/deal-calc-report-meta.test.js` | 20.7 KB |
 | `test/deal-calc-sale-sizing.test.js` | 9.1 KB |
 | `test/deal-calc-schedule.test.js` | 25.6 KB |
 | `test/deal-calc-screening-apply.test.js` | 7.3 KB |
@@ -2250,7 +2250,7 @@
 | `test/deal-calc-studio-units.test.js` | 3.2 KB |
 | `test/deal-calc-unit-size-derivation.test.js` | 10.2 KB |
 | `test/deal-calc-workflow-prefill.test.js` | 6.8 KB |
-| `test/deal-calculator-banner-url-first.test.js` | 5.1 KB |
+| `test/deal-calculator-banner-url-first.test.js` | 5.4 KB |
 | `test/deal-calculator-chfa-comps.test.mjs` | 8.4 KB |
 | `test/deal-calculator-glossary.test.js` | 3.3 KB |
 | `test/deal-calculator-member-gate.test.mjs` | 10.0 KB |
@@ -2353,6 +2353,7 @@
 | `test/flood-zones-coverage.test.js` | 7.2 KB |
 | `test/fmr-benchmark-wording.test.mjs` | 3.5 KB |
 | `test/for-sale-example-label.test.js` | 2.1 KB |
+| `test/for-sale-rental-only.test.mjs` | 9.2 KB |
 | `test/for-sale-study-follows-jurisdiction.test.mjs` | 34.8 KB |
 | `test/forecast-error-band.test.js` | 9.8 KB |
 | `test/foreclosure-performance.test.js` | 6.8 KB |
@@ -2570,9 +2571,9 @@
 | `test/mi-supply-co-vs-national.test.js` | 3.9 KB |
 | `test/minify-scripts.test.mjs` | 3.0 KB |
 | `test/mix-check-recommenders.test.mjs` | 16.1 KB |
-| `test/mix-check.test.mjs` | 7.8 KB |
+| `test/mix-check.test.mjs` | 9.8 KB |
 | `test/mobile-overflow-css-rules-present.test.js` | 5.6 KB |
-| `test/money-input.test.js` | 11.7 KB |
+| `test/money-input.test.js` | 12.4 KB |
 | `test/mortgage-rate-one-source.test.js` | 12.7 KB |
 | `test/navigation-paths.test.js` | 555 B |
 | `test/navigation-pill-label.test.js` | 2.7 KB |
@@ -2600,7 +2601,7 @@
 | `test/ownership-decision-chain.test.js` | 8.2 KB |
 | `test/ownership-finance.test.js` | 23.3 KB |
 | `test/ownership-funding-schema.test.js` | 6.1 KB |
-| `test/ownership-rental-separation.test.js` | 16.3 KB |
+| `test/ownership-rental-separation.test.js` | 16.6 KB |
 | `test/ownership-resale.test.js` | 20.3 KB |
 | `test/package-4-user-visible.test.js` | 7.8 KB |
 | `test/page-consistency.test.js` | 6.5 KB |
@@ -2715,7 +2716,7 @@
 | `test/ranking-scenarios.test.js` | 3.1 KB |
 | `test/rebuild-derived-chain.test.mjs` | 8.9 KB |
 | `test/recommendation-burden-vintages.test.js` | 2.0 KB |
-| `test/recommendation-leads-with-the-conclusion.test.mjs` | 35.7 KB |
+| `test/recommendation-leads-with-the-conclusion.test.mjs` | 36.0 KB |
 | `test/recommendation-transit-zone.test.mjs` | 13.6 KB |
 | `test/redfin-place-market-tracker.test.js` | 4.8 KB |
 | `test/region-membership.test.js` | 4.0 KB |
