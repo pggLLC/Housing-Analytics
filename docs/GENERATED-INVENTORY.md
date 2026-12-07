@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-07T01:10:56.273Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-07T03:48:33.530Z. Do not edit by hand.
 
 ---
 
@@ -2278,7 +2278,7 @@
 | `test/deal-lender-schedules.test.js` | 21.9 KB |
 | `test/deal-math-truth.test.js` | 8.8 KB |
 | `test/deal-mihtc.test.js` | 8.8 KB |
-| `test/deal-operating-budget.test.js` | 12.5 KB |
+| `test/deal-operating-budget.test.js` | 12.4 KB |
 | `test/deal-perm-tax-exempt.test.js` | 2.5 KB |
 | `test/deal-permanent-financing.test.js` | 14.0 KB |
 | `test/deal-quick-estimate.test.mjs` | 31.3 KB |
