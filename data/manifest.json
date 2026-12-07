@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T23:58:54.346675Z",
+  "generated": "2026-12-07T00:48:16.003100Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -1174,7 +1174,7 @@
     "data/entitled-land/findings.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 2178
+      "bytes": 2162
     },
     "data/environmental/epa-superfund-co.json": {
       "featureCount": 0,
@@ -9244,7 +9244,7 @@
     "data/paper/figures.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 16272
+      "bytes": 16274
     },
     "data/paper/model-parameters.json": {
       "featureCount": 0,

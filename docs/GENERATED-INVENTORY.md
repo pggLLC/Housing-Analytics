@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-06T23:58:05.118Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-07T00:47:39.606Z. Do not edit by hand.
 
 ---
 
@@ -10,7 +10,7 @@
 
 | File | Title | Size |
 |------|-------|------|
-| `404.html` | Page not found | COHO Analytics | 8.6 KB |
+| `404.html` | Page not found | COHO Analytics | 8.5 KB |
 | `LIHTC-dashboard.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `about.html` | About | COHO Analytics | 15.3 KB |
 | `affordable-deal-team.html` | Who Does What in a Colorado Affordable Deal | COHO Analytics | 57.7 KB |
@@ -43,7 +43,7 @@
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.1 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
 | `economic-dashboard.html` | Economic Dashboard | COHO Analytics | 96.1 KB |
-| `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 102.5 KB |
+| `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 102.4 KB |
 | `for-sale-market-study.html` | Full for-sale market study (screening) | COHO Analytics | 26.2 KB |
 | `green-building-guide.html` | Green Building in a Colorado Deal | COHO Analytics | 16.9 KB |
 | `help-for-homebuyers.html` | Help for homebuyers | COHO Analytics | 6.0 KB |
@@ -51,16 +51,16 @@
 | `hna-comparative-analysis.html` | HNA Comparative Ranking | COHO Analytics | 37.6 KB |
 | `hna-scenario-builder.html` | Projection Scenario Builder | COHO Analytics | 43.3 KB |
 | `hna-what-households-can-afford.html` | What households can afford — Housing Needs Assessment | COHO Analytics | 153.4 KB |
-| `hna-what-housing-exists.html` | What housing exists — Housing Needs Assessment | COHO Analytics | 154.1 KB |
+| `hna-what-housing-exists.html` | What housing exists — Housing Needs Assessment | COHO Analytics | 154.0 KB |
 | `hna-what-to-do.html` | What to do about it — Housing Needs Assessment | COHO Analytics | 191.8 KB |
-| `hna-where-its-heading.html` | Where it&#x27;s heading — Housing Needs Assessment | COHO Analytics | 184.8 KB |
+| `hna-where-its-heading.html` | Where it&#x27;s heading — Housing Needs Assessment | COHO Analytics | 184.7 KB |
 | `hna-who-lives-here.html` | Who lives here — Housing Needs Assessment | COHO Analytics | 152.4 KB |
 | `housing-authority-guide.html` | Starting a Housing Authority | COHO Analytics | 53.4 KB |
 | `housing-help.html` | If you need housing now | COHO Analytics | 17.2 KB |
 | `housing-legislation-2026.html` | Policy &amp; legislation | COHO Analytics | 25.8 KB |
 | `housing-needs-assessment.html` | Housing Needs Assessment | COHO Analytics | 271.0 KB |
 | `ic-summary.html` | IC Summary — COHO Analytics | 18.5 KB |
-| `index.html` | COHO Analytics · Colorado affordable housing data | 12.9 KB |
+| `index.html` | COHO Analytics · Colorado affordable housing data | 12.8 KB |
 | `insights.html` | Research &amp; Analysis | COHO Analytics | 20.3 KB |
 | `land-banking-awards.html` | Prop 123 Land Banking Awards | COHO Analytics | 13.3 KB |
 | `land-value.html` | Land Value &amp; Negotiation | COHO Analytics | 20.4 KB |
@@ -71,7 +71,7 @@
 | `local-incentives.html` | Local Housing Incentives | COHO Analytics | 9.6 KB |
 | `market-analysis.html` | Full market study | COHO Analytics | 161.4 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
-| `member-sign-in.html` | Member sign in | COHO Analytics | 10.0 KB |
+| `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
 | `methods.html` | Computational Methods | COHO Analytics | 115.5 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 12.2 KB |
@@ -83,7 +83,7 @@
 | `privacy-policy.html` | Privacy Policy | COHO Analytics | 14.3 KB |
 | `recommendation.html` | Recommendation | COHO Analytics | 15.0 KB |
 | `regional.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
-| `research-brief.html` | Research Brief | COHO Analytics | 35.3 KB |
+| `research-brief.html` | Research Brief | COHO Analytics | 35.2 KB |
 | `resident-services.html` | Services in affordable housing | COHO Analytics | 27.9 KB |
 | `search.html` | Search · COHO Analytics | 8.6 KB |
 | `select-jurisdiction.html` | Select Jurisdiction | COHO Analytics | 24.6 KB |
@@ -2560,7 +2560,7 @@
 | `test/mcm-palette.test.js` | 1.2 KB |
 | `test/member-chrome-popups.test.mjs` | 4.9 KB |
 | `test/member-short-pages.test.mjs` | 9.8 KB |
-| `test/member-sign-in.test.mjs` | 8.6 KB |
+| `test/member-sign-in.test.mjs` | 8.9 KB |
 | `test/messaging-need-not-erased.test.js` | 10.4 KB |
 | `test/methodology-registry.test.js` | 2.7 KB |
 | `test/methods-spec-sources.test.mjs` | 6.3 KB |
