@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-07T17:30:15.173Z",
+    "generated_at": "2026-12-07T19:07:10.351Z",
     "root": "data/",
     "file_count": 2027,
     "total_size_bytes": 250817339,
@@ -39647,7 +39647,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16274,
-      "mtime": "2026-12-07T09:05:09.770Z",
+      "mtime": "2026-12-07T19:07:07.929Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39671,7 +39671,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-07T09:05:09.240Z",
+      "mtime": "2026-12-07T19:07:07.532Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
