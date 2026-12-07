@@ -24,11 +24,12 @@
   var IRS_RATE = 0.76;
   var WORKDAYS = 240;
 
-  // Share of a town's jobs held by people who live 20-60 straight-line miles away. Okabe-Ito order, light to strong.
+  // Share of a town's jobs held by people who live 20-60 straight-line miles away. Okabe-Ito order, light to strong (the third
+  // step a light red, not Okabe-Ito's orange: no gold, paul 3 Dec 2026).
   var BINS = [
     { max: 0.05, color: '#cfe8f3', label: 'Under 5%' },
     { max: 0.15, color: '#56b4e9', label: '5 to 15%' },
-    { max: 0.25, color: '#e69f00', label: '15 to 25%' },
+    { max: 0.25, color: '#f4a582', label: '15 to 25%' },
     { max: Infinity, color: '#d55e00', label: '25% or more' }
   ];
 

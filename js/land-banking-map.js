@@ -63,8 +63,9 @@
   var HOLDER_KEYS = ['government', 'nonprofit'];
   var HOLDER_SHORT = { government: 'Town, county or housing authority', nonprofit: 'Nonprofit or other' };
   var STATUS_KEYS = ['financed', 'applied', 'partner', 'seeking', 'not_funded', 'none_found', 'none'];
-  // Colour-blind-safe set (Okabe-Ito order), readable on the light and dark basemaps.
-  var COLOURS = ['#0072B2', '#E69F00', '#009E73', '#CC79A7', '#D55E00', '#56B4E9', '#8C8C8C'];
+  // Colour-blind-safe set (Okabe-Ito order, its orange swapped for Tol's wine: no gold, paul 3 Dec 2026), readable on
+  // the light and dark basemaps.
+  var COLOURS = ['#0072B2', '#882255', '#009E73', '#CC79A7', '#D55E00', '#56B4E9', '#8C8C8C'];
   var MIXED = 'mixed';
 
   function holderOf(a) { return a && a.status && a.status.holder ? a.status.holder.type : null; }
