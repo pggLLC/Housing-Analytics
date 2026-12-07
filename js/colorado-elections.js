@@ -249,7 +249,10 @@
       } else {
         add(card, 'p', 'Campaign material checked; positions are withheld until all candidates have been checked.');
       }
-      if (campaign.campaign_source.url) link(card, 'Campaign source', campaign.campaign_source.url);
+      // Campaign sites go dark after the election: an archived record links its saved copy.
+      var src = campaign.campaign_source;
+      if (campaign.archived === true && src.archive_url) link(card, 'Campaign source (saved copy)', src.archive_url);
+      else if (src.url) link(card, 'Campaign source', src.url);
       check(card, campaign.verification);
       if (!incomplete) campaign.proposed_appointments.forEach(function (claim) {
         var item = add(card, 'div', null, 'campaign-claim');
