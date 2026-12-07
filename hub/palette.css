@@ -97,10 +97,12 @@
   --hero-state: #2F5278; --hero-state-line: #93ABC8;
   --hero-mtn: #46668C; --hero-snow: #F4F1EA; --hero-plain: #8FA6BE;
 
-  /* Categories with no order: colour-blind safe set (Okabe-Ito). Use in this order. */
-  --cat-1: #0072B2; --cat-2: #E69F00; --cat-3: #009E73; --cat-4: #CC79A7;
+  /* Categories with no order: colour-blind safe set (Okabe-Ito, its orange swapped for a mid purple that reads on light and dark maps: no gold, paul
+     3 Dec 2026). Use in this order. */
+  --cat-1: #0072B2; --cat-2: #9467BD; --cat-3: #009E73; --cat-4: #CC79A7;
   --cat-5: #D55E00; --cat-6: #56B4E9; --cat-7: #8C8C8C;
-  --share-0: #CFE8F3;     /* lowest band of the commuting share map; the next bands are --cat-6, --cat-2, --cat-5 */
+  --share-0: #CFE8F3;     /* commuting share map, light to strong: --share-0, --cat-6, --share-2, --cat-5 */
+  --share-2: #F4A582;     /* its third band: a light red between the blues and vermillion (was gold) */
 
   /* Data map layers, one colour each */
   --layer-lihtc: #0F766E; --layer-qct: #2563EB; --layer-oz: #7C3AED; --layer-jobs: #B45309; --layer-schools: #6D28D9;
