@@ -4,9 +4,9 @@
  *   - land-banking-awards.html (public): grantee organisations and CHFA's program
  *     contact only, and each town links to its public needs assessment.
  *   - the developer-gated Where to build page, whose section names its own contacts
- *     file (data-lbm-contacts) and report link (data-lbm-report). This file names no
- *     gated path, so the public build can ship it; only a page that names a contacts
- *     file ever requests one.
+ *     file (data-lbm-contacts, for the team only) and report link (data-lbm-report). This
+ *     file names no gated path, so the public build can ship it; only a page that names
+ *     a contacts file ever requests one.
  *
  * Reads data/policy/prop123-land-banking-awards.json (built by
  * scripts/funding/build_land_banking_awards.py from CHFA's award lists). One pin
@@ -477,12 +477,15 @@
     }
   }
 
-  // A section that names a contacts file is the gated version; anything else is public.
+  // A section that names a contacts file or a report link is the gated version; anything else is public. The
+  // gated page names the contacts file only for a team sign-in, so a member's copy keeps its report links and
+  // never asks for a file the member site refuses it (member review, 7 Dec 2026); it then reads as contacts missing.
   function pageConfig(doc) {
     var el = doc.querySelector('[data-land-banking-map]');
     var contacts = el && el.getAttribute('data-lbm-contacts');
-    return contacts
-      ? { mode: 'gated', contactsPath: contacts, reportBase: el.getAttribute('data-lbm-report') || null }
+    var report = el && el.getAttribute('data-lbm-report');
+    return contacts || report
+      ? { mode: 'gated', contactsPath: contacts || null, reportBase: report || null }
       : { mode: 'public', contactsPath: null, reportBase: null };
   }
 
