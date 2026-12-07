@@ -1,16 +1,16 @@
 # Data Source Discovery Report
 
-**Scan timestamp:** 2026-12-06T16:20:48.436Z
+**Scan timestamp:** 2026-12-07T20:43:29.630Z
 
 ## Summary
 
 | Metric | Count |
 |---|---|
-| Files scanned | 2031 |
-| New (unregistered) | 1999 |
+| Files scanned | 2032 |
+| New (unregistered) | 2000 |
 | Registered | 31 |
 | Stale (overdue) | 0 |
-| Aging (due soon) | 3 |
+| Aging (due soon) | 4 |
 
 ## 🆕 New Unregistered Sources
 
@@ -34,7 +34,7 @@
 - `data/affordable-housing/property-aliases.json` (1 KB)
 - `data/affordable-housing/property-websites.json` (31 KB)
 - `data/affordable-housing/regrid-parcels-by-place.json` (1 KB)
-- `data/alerts/alerts_archive.json` (3709 KB)
+- `data/alerts/alerts_archive.json` (3763 KB)
 - `data/alerts/outlet-decisions.json` (6 KB)
 - `data/alerts/outlet-register.json` (31 KB)
 - `data/alerts/outlet-review.json` (28 KB)
@@ -43,7 +43,7 @@
 - `data/amenities/transit_stops_co.geojson` (2342 KB)
 - `data/amenities/transit_stops_statewide_co.geojson` (3871 KB)
 - `data/audit/chfa-qap-watch.json` (3487 KB)
-- `data/audit/funding-watch.json` (711 KB)
+- `data/audit/funding-watch.json` (722 KB)
 - `data/audit/quarantine-candidates.json` (0 KB)
 - `data/audit/upstream-vintage-watch.json` (1 KB)
 - `data/benchmarks/str-license-counts.json` (6 KB)
@@ -1948,6 +1948,7 @@
 - `data/policy/housing-policy-scorecard.json` (179 KB)
 - `data/policy/housing-roll-calls.json` (6 KB)
 - `data/policy/hud-state-median-family-income.json` (1 KB)
+- `data/policy/hud_cpd_allocations_co.json` (24 KB)
 - `data/policy/incentive-alternatives.json` (61 KB)
 - `data/policy/incentive-coverage.json` (41 KB)
 - `data/policy/incentive-peer-profiles.json` (40 KB)
@@ -1987,11 +1988,11 @@
 - `data/policy/unit-size-standards.json` (5 KB)
 - `data/policy/vacancy-tax.json` (46 KB)
 - `data/policy/where-to-build-context.json` (34 KB)
-- `data/policy_briefs.json` (933 KB)
+- `data/policy_briefs.json` (929 KB)
 - `data/policy_briefs_curated.json` (457 KB)
 - `data/polymarket-curated.json` (6 KB)
 - `data/polymarket-data.json` (20 KB)
-- `data/polymarket-history.json` (266 KB)
+- `data/polymarket-history.json` (268 KB)
 - `data/processed/co_county_housing_indicators.geojson` (447 KB)
 - `data/processed/rent_burden_crosscheck.json` (647 KB)
 - `data/provenance/deal-calculator.json` (3 KB)
@@ -2016,6 +2017,7 @@
 
 ## ⏳ Aging Sources
 
-- undefined — 308 days since last update
-- undefined — 282 days since last update
-- undefined — 286 days since last update
+- undefined — 309 days since last update
+- undefined — 283 days since last update
+- undefined — 281 days since last update
+- undefined — 287 days since last update
