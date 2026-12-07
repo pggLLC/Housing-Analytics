@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-07T09:05:17.491508Z",
+  "generated": "2026-12-07T13:57:15.592975Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1024207
+      "bytes": 1024200
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -104,7 +104,7 @@
     "data/alerts/alerts_archive.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 3798468
+      "bytes": 3853527
     },
     "data/alerts/outlet-decisions.json": {
       "featureCount": 0,
@@ -9949,7 +9949,7 @@
     "data/policy_briefs.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 955818
+      "bytes": 951021
     },
     "data/policy_briefs_curated.json": {
       "featureCount": 0,
