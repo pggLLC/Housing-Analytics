@@ -16,6 +16,17 @@
     // Retain that record instead of scraping their formatted markup.
     return present(record.origin.value) ? record.origin.value : null;
   }
+  // A for-sale deal reports only what bears on it (Codex audit #3275, 6 Dec 2026): inputs in the page's rental-only
+  // parts (LIHTC set-aside and mix, rents, vacancy, operating budget, debt, basis) are left out, while the budget's
+  // amounts (and contingency used) stay, since they set the development cost; their basis columns go.
+  function rentalOnly(el) {
+    var doc = el.ownerDocument || root.document;
+    var modeEl = doc.querySelector('input[name="dc-deal-mode"]:checked');
+    if (!(modeEl && modeEl.value === 'ownership')) return false;
+    if (/^dc-cost-[a-z0-9_]+(-used)?$/.test(el.id)) return false;
+    if (/^dc-cost-[a-z0-9_]+-(basis|eligible)$/.test(el.id)) return true;
+    return !!(el.closest && el.closest('[data-dc-mode="rental"]'));
+  }
   function mihtcLine(m) {
     if (!m || !m.limits || !m.limits.length) return '';
     return 'Middle-income credit (MIHTC): ' + (m.conditional ? 'a conditional estimate that could not be requested as it stands. ' : '') + m.limits.join(' ');
@@ -37,7 +48,7 @@
     var sourceIndex = new Map();
     scope.querySelectorAll('[data-provenance]').forEach(function (el) {
       var record = root.InputProvenance && root.InputProvenance.get(el);
-      if (!record) return;
+      if (!record || rentalOnly(el)) return;
       var meta = record.origin.meta;
       var entry = root.DealCalculatorInputRegistry && root.DealCalculatorInputRegistry.get(el.id) || {};
       var field = { id: el.id, value: fieldValue(el, record), definition: entry.definition || meta.definition || el.id, status: record.status };
@@ -108,5 +119,5 @@
       { key: 'limitations', heading: 'Limitations', entries: [item(report.limitations)] }
     ];
   }
-  root.DealCalculatorReportMeta = { buildReportMeta: buildReportMeta, sections: sections, mihtcLine: mihtcLine };
+  root.DealCalculatorReportMeta = { buildReportMeta: buildReportMeta, sections: sections, mihtcLine: mihtcLine, rentalOnly: rentalOnly };
 }(window));

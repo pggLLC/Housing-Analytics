@@ -3005,7 +3005,7 @@
       <fieldset style="border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp3);margin-bottom:var(--sp3);">
         <legend style="font-size:var(--small);font-weight:700;padding:0 0.4rem;">Developer fee</legend>
         <p style="font-size:var(--small);color:var(--muted);margin:0 0 var(--sp2);line-height:1.45;">
-          The developer fee is the Developer fee line in Development Costs. CHFA tests the developer fee plus any consultant fee, before deferral, against its limit.
+          The developer fee is the Developer fee line in Development Costs.<span data-dc-mode="rental"> CHFA tests the developer fee plus any consultant fee, before deferral, against its limit.</span>
         </p>
         <div id="dc-cb-fee-tests" data-dc-mode="rental" role="status" style="font-size:var(--small);line-height:1.45;margin-bottom:var(--sp2);"></div>
         <label data-dc-mode="rental" style="display:flex;align-items:flex-start;gap:0.55rem;margin-bottom:var(--sp2);font-size:var(--small);cursor:pointer;min-height:44px;">
@@ -3030,6 +3030,8 @@
           <input id="dc-grant-outside" type="number" data-money min="0" step="1000" placeholder="not entered"
             style="display:block;width:100%;margin-top:0.25rem;padding:0.4rem 0.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);min-height:44px;">
         </label>
+        <!-- Deferring the fee is repaid from rental cash flow: rental only (Codex audit #3275). -->
+        <div data-dc-mode="rental">
         <label style="display:block;margin-bottom:var(--sp2);">
           <span style="font-size:var(--small);color:var(--muted);">
             Deferred Developer Fee cap: <strong id="dc-deferred-pct-label">40</strong>% of dev fee
@@ -3071,13 +3073,14 @@
         </label>
         <p id="dc-deferred-auto-note" hidden
           style="font-size:var(--tiny);color:var(--accent);margin:0 0 var(--sp2);padding:0.35rem 0.5rem;background:color-mix(in oklab, var(--accent) 6%, transparent 94%);border-radius:var(--radius);"></p>
+        </div>
         <div id="dc-devfee-summary" style="display:grid;grid-template-columns:1fr auto;gap:0.3rem 0.75rem;font-size:var(--small);margin-top:var(--sp2);">
           <span style="color:var(--muted);">Total Developer Fee</span>
           <span id="dc-r-devfee" style="font-weight:700;text-align:right;">—</span>
-          <span style="color:var(--muted);">Deferred (gap fill)</span>
-          <span id="dc-r-deferred" style="font-weight:700;text-align:right;color:var(--accent);">—</span>
-          <span style="color:var(--muted);">Paid at closing</span>
-          <span id="dc-r-devfee-closing" style="font-weight:700;text-align:right;">—</span>
+          <span data-dc-mode="rental" style="color:var(--muted);">Deferred (gap fill)</span>
+          <span data-dc-mode="rental" id="dc-r-deferred" style="font-weight:700;text-align:right;color:var(--accent);">—</span>
+          <span data-dc-mode="rental" style="color:var(--muted);">Paid at closing</span>
+          <span data-dc-mode="rental" id="dc-r-devfee-closing" style="font-weight:700;text-align:right;">—</span>
         </div>
       </fieldset>
 
@@ -5617,7 +5620,8 @@
     // Surface the applicable-fraction math when mixed-income or unrestricted units are present.
     var afNoteEl = document.getElementById('dc-applicable-fraction-note');
     if (afNoteEl) {
-      if (lihtcUnits < units && lihtcUnits > 0) {
+      // Rental credits only: a for-sale deal has no LIHTC units, applicable fraction or qualified basis (Codex audit #3275).
+      if (lihtcUnits < units && lihtcUnits > 0 && currentDealMode() !== 'ownership') {
         var floorFraction = result.costBasis && result.costBasis.basis ? result.costBasis.basis.floorFraction : null;
         afNoteEl.innerHTML =
           '<strong style="color:var(--accent,#096e65);">Mixed-income deal:</strong> ' +
@@ -5653,7 +5657,10 @@
     // that exceeded total without realizing it was logically impossible.
     var syncWarn = document.getElementById('dc-units-sync-warn');
     if (syncWarn) {
-      if (units > 0 && amiUnitSum > units) {
+      // The AMI tiers are the rental mix, hidden on a for-sale deal: say nothing about them there (Codex audit #3275).
+      if (currentDealMode() === 'ownership') {
+        syncWarn.hidden = true;
+      } else if (units > 0 && amiUnitSum > units) {
         // HARD ERROR — AMI tiers exceed total
         syncWarn.style.background = '#fee2e2';
         syncWarn.style.borderColor = '#fca5a5';
