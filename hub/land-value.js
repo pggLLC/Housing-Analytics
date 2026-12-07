@@ -170,7 +170,7 @@
   // The free site shows the summary only: how many sales, the rules that picked them, the spread, the middle and
   // where the asking price ranks. Each sale is listed on the member site brief; the state forbids resale of rows.
   var auto = { key: '', state: 'idle', summary: null, county: null, error: '', accessed: '' };
-  var MEMBER_BRIEF = 'https://coho-backend.communityplanner.workers.dev/developer-site-brief.html';
+  var MEMBER_BRIEF = 'https://members.cohoanalytics.com/developer-site-brief.html';
   function autoKey(p) { return (p.get('addr') || '').trim().toLowerCase() + '|' + val(p, 'acres'); }
   function perAcre(n) { return Number.isFinite(n) ? money(n) + ' an acre' : '—'; }
   function yr(d) { return d ? d.slice(0, 4) : ''; }

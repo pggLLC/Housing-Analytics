@@ -697,7 +697,7 @@
   // comparable's vacancies and wait list (page 79). Three pieces, none of which changes the rate: rental vacancy in the
   // tracts (ACS, as published, never scaled to 2026), occupancy and wait time at HUD-assisted homes in them (HUD), and
   // the comparables' own vacancies and wait lists, which only calls can give (the member CHFA market study draft).
-  var MEMBER_STUDY = 'https://coho-backend.communityplanner.workers.dev/developer-chfa-market-study.html';
+  var MEMBER_STUDY = 'https://members.cohoanalytics.com/developer-chfa-market-study.html';
   function hudIndex(file) {
     if (!file || !Array.isArray(file.properties)) return null;
     var by = {};

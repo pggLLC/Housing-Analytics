@@ -160,7 +160,7 @@
   // tax credit homes by renters who qualify for any tier up to 80% AMI. 85% is the line in CHFA's 2027-28
   // QAP; the 2025-26 QAP sets none (PMAMarketScoring.CHFA_CAPTURE_LIMIT).
   // Member CHFA-format market study draft (coho-backend gated/developer-chfa-market-study.html). Linked, never copied.
-  var CHFA_DRAFT = 'https://coho-backend.communityplanner.workers.dev/developer-chfa-market-study.html';
+  var CHFA_DRAFT = 'https://members.cohoanalytics.com/developer-chfa-market-study.html';
   var PEN_TIERS = [20, 30, 40, 45, 50, 55, 60, 70, 80], CAP_TIERS = [30, 40, 50, 60, 70, 80];
   function capturePart(s, units, tier, noForm) {
     var E = global.PMAMarketScoring, V = global.LabViz;
@@ -288,7 +288,14 @@
   function reachPart(s) {
     var V = global.LabViz, OF = global.OwnershipFinance;
     var ami = s.place ? s.place.rec.ami_4person : null;
-    var homeM = metric(s.c, 'median_home_value'), home = homeM ? homeM.value : null;
+    // The typical home is the median recorded sale where the assessor file has one, as the needs assessment and the
+    // home page read it (paul, 6 Dec 2026: the assessor's figure, not Zillow, "when we have the data"); else the digest's
+    // figure (Zillow, then the Census). homeM stays the digest's figure, shown beside it as another reading.
+    var homeM = metric(s.c, 'median_home_value'), sold = salesOf(s);
+    var home = sold ? sold.median : homeM ? homeM.value : null;
+    var zil = homeM && /zillow/.test(homeM.source_id || '');
+    var homeSrc = sold ? [sold.source + ', median of ' + num(sold.n) + ' recorded ' + sold.what + ' sales' + (sold.window ? ', ' + sold.window : '') + (sold.part ? ' (' + sold.part + ')' : ''), sold.url || LINKS.acsValue]
+      : [zil ? 'Zillow Home Value Index, ' + homeM.as_of : 'Census ACS 2020–2024', zil ? LINKS.zillow : LINKS.acsValue];
     var rate = OF.MORTGAGE_RATE || null;
     var bands = BANDS.map(function (b) { return [b[1], ami ? OF.maxAffordablePrice(ami, b[0]) : null]; });
     var at80 = bands[1][1];
@@ -299,15 +306,15 @@
       // What each income can pay is worked out by the ownership engine from HUD's income limits, not measured, so
       // the badge is the calculated one (Codex on live 07c1541). It still says where the typical home comes from.
       title: 'What each income can pay, against the typical home', scope: Pl.scope({ level: 'calculated', metric: 'What each income can pay', where: s.name,
-        from: 'HUD FY2026 income limits through the site’s ownership engine' + (homeM ? '; the typical home is ' + (homeM.geography_level === 'county' ? s.countyName + '’s figure, standing in for ' + s.name : s.name + '’s own figure') : '') }),
+        from: 'HUD FY2026 income limits through the site’s ownership engine' + (sold ? '; the typical home is the median recorded sale' + (sold.part ? ', ' + sold.part : '') : homeM ? '; the typical home is ' + (homeM.geography_level === 'county' ? s.countyName + '’s figure, standing in for ' + s.name : s.name + '’s own figure') : '') }),
       rows: bands, target: home, targetLabel: 'Typical home',
       answer: home == null ? null : short.length === bands.length ? 'Even a household at 120% AMI falls $' + num(home - bands[3][1]) + ' short of the typical home.'
         : short.length ? 'Households up to ' + short[short.length - 1][0] + ' fall short of the typical home; at 80% AMI the gap is $' + num(home - at80) + '.'
         : 'A household at 60% AMI can afford the typical home.',
       note: 'What a four-person household can pay, from HUD’s area median income and the site’s ownership engine: 30-year loan, 10% down, 30% of income for the payment, taxes, insurance and mortgage insurance' + (rate ? ', at ' + (rate.rateAnnual * 100).toFixed(2) + '% (' + rate.source + ')' : '') + '.',
-      source: Pl.srcLine([[homeM && /zillow/.test(homeM.source_id) ? 'Zillow Home Value Index, ' + homeM.as_of : 'Census ACS 2020–2024', homeM && /zillow/.test(homeM.source_id) ? LINKS.zillow : LINKS.acsValue], ['HUD FY2026 income limits', LINKS.il]])
+      source: Pl.srcLine([homeSrc, ['HUD FY2026 income limits', LINKS.il]])
     });
-    return { fig: reach, ami: ami, home: home, homeM: homeM, at80: at80, bands: bands, short: short };
+    return { fig: reach, ami: ami, home: home, homeM: homeM, homeSrc: homeSrc, recorded: !!sold, at80: at80, bands: bands, short: short };
   }
 
   // On the public site the free Market check is step 4 and, for for-sale homes, the free For-sale page is too, so they
@@ -357,7 +364,7 @@
   function limitsPart(s, r) {
     var m = r.homeM, z = m && /zillow/.test(m.source_id || ''), county = m && m.geography_level === 'county';
     var sold = salesOf(s);
-    var here = sold ? 'The buyer count’s test price starts at the recorded sales median for ' + s.name + (sold.part ? ', ' + sold.part : '') + ' (' + '$' + num(sold.median) + ', ' + sold.window + '); the typical home value beside it is ' + (m && /zillow/.test(m.source_id || '') ? 'Zillow’s' : 'the Census figure') + '.' : !m ? 'No typical home value is published for ' + s.name + ', so the test price starts at what a household at 80% AMI can pay.'
+    var here = sold ? 'The typical home value and the buyer count’s test price are the recorded sales median for ' + s.name + (sold.part ? ', ' + sold.part : '') + ' (' + '$' + num(sold.median) + ', ' + sold.window + '); ' + (m && /zillow/.test(m.source_id || '') ? 'Zillow’s' : 'the Census') + ' figure is shown beside it as another reading.' : !m ? 'No typical home value is published for ' + s.name + ', so the test price starts at what a household at 80% AMI can pay.'
       : (county ? s.countyName + '’s figure stands in for ' + s.name + ', which has none of its own. ' : '') +
         (z && /county-adjusted/.test(m.source_id) ? 'The typical home value here is the Census figure for ' + s.name + ', moved to today by ' + s.countyName + '’s Zillow trend, so it carries both sources’ limits.'
           : z ? 'The typical home value here is Zillow’s, for ' + (m.as_of || 'its latest month') + '.'
@@ -365,9 +372,9 @@
     var li = function (t, b) { return '<li><strong>' + t + '</strong> ' + b + '</li>'; };
     return '<details class="review-rules fs-limits"><summary>What these figures can’t show, and how that moves the count</summary>' +
       '<p>' + esc(here) + ' A starting value that is too low makes more households look able to buy, and one too high makes fewer.</p><ul>' +
-      li('Census home value (ACS 2020–2024).', 'Owners’ own estimate of what their home would sell for, averaged over five years of surveys, so it trails today’s prices. Its tables stop at “$2,000,000 or more”: in the priciest towns the middle value and the count of homes above any price over $2,000,000 cannot be read. In small towns the margin of error is wide. Used here only where Zillow has no figure. Effect: in a rising market the value is low, so the count at that price is high.') +
-      li('Zillow Home Value Index.', 'A modelled value for a typical home (the middle third of homes by value), smoothed and seasonally adjusted, for the latest month. It is not a sale price and covers about 290 Colorado towns. Effect: closer to today’s market than the Census figure, but it can run ahead of what homes actually sell for.') +
-      li('Recorded sales (county assessors).', 'Actual sale prices from county records, the 24 months to each county’s latest recorded sale, homes only, with bulk sales left out; a median needs 20 sales. 16 counties so far. Most counties do not mark deed-restricted sales, each home counts only its last sale, and the homes that sold may not match the town’s homes as a whole. ' + (salesOf(s) ? 'Used here for the starting test price. Effect: it is what buyers paid, so it is the most direct test, but it trails the market by up to its window’s age.' : 'Not built for ' + esc(s.countyName) + ' yet, so the test price starts at the typical home value.')) +
+      li('Census home value (ACS 2020–2024).', 'Owners’ own estimate of what their home would sell for, averaged over five years of surveys, so it trails today’s prices. Its tables stop at “$2,000,000 or more”: in the priciest towns the middle value and the count of homes above any price over $2,000,000 cannot be read. In small towns the margin of error is wide. Used here only where there are no recorded sales and Zillow has no figure. Effect: in a rising market the value is low, so the count at that price is high.') +
+      li('Zillow Home Value Index.', 'A modelled value for a typical home (the middle third of homes by value), smoothed and seasonally adjusted, for the latest month. It is not a sale price and covers about 290 Colorado towns. Used here only where there are no recorded sales. Effect: closer to today’s market than the Census figure, but it can run ahead of what homes actually sell for.') +
+      li('Recorded sales (county assessors).', 'Actual sale prices from county records, the 24 months to each county’s latest recorded sale, homes only, with bulk sales left out; a median needs 20 sales. 16 counties so far. Most counties do not mark deed-restricted sales, each home counts only its last sale, and the homes that sold may not match the town’s homes as a whole. ' + (salesOf(s) ? 'Used here for the typical home value and the starting test price. Effect: it is what buyers paid, so it is the most direct test, but it trails the market by up to its window’s age.' : 'Not built for ' + esc(s.countyName) + ' yet, so the test price starts at the typical home value.')) +
       li('Owner homes within reach.', 'Counts owner-occupied homes by the Census value ranges, not homes for sale, with the same “$2,000,000 or more” top range.') +
       li('Renter households by income.', 'Census ACS 2020–2024 counts by band, set against HUD’s income for a household of four whatever its size, so a small household’s reach is overstated and a large one’s understated. Households above 100% AMI and current owners are left out.') +
       li('What a band can pay.', 'The ownership engine’s terms: a 30-year loan at the stated rate, 10% down, 30% of income for the payment, taxes, insurance and mortgage insurance. No other debts, HOA dues or credit score, all of which lower what a lender will approve.') +
@@ -601,8 +608,11 @@
     }).join('') + '</div>' : '';
 
     var facts = [
-      { value: home != null ? '$' + num(home) : '—', label: 'Typical home value' + (s.isCounty ? '' : ', ' + s.name), source: homeM && /zillow/.test(homeM.source_id) ? 'Zillow ZHVI' : 'Census ACS', href: homeM && /zillow/.test(homeM.source_id) ? LINKS.zillow : LINKS.acsValue },
-      sold ? { value: '$' + num(sold.median), label: 'Recorded sales median' + (s.isCounty ? '' : ', ' + s.name + (sold.part ? ' (' + sold.part + ')' : '')) + ', ' + num(sold.n) + ' ' + sold.what + ' sales, ' + sold.window, source: sold.source, href: sold.url || LINKS.acsValue } : null,
+      // The typical home value is the median recorded sale where there is one (r.recorded); the digest's Zillow or Census
+      // figure then follows as a second reading, so neither figure is lost.
+      sold ? { value: '$' + num(sold.median), label: 'Typical home value, the median recorded sale' + (s.isCounty ? '' : ', ' + s.name + (sold.part ? ' (' + sold.part + ')' : '')) + ', ' + num(sold.n) + ' ' + sold.what + ' sales, ' + sold.window, source: sold.source, href: sold.url || LINKS.acsValue }
+        : { value: home != null ? '$' + num(home) : '—', label: 'Typical home value' + (s.isCounty ? '' : ', ' + s.name), source: homeM && /zillow/.test(homeM.source_id) ? 'Zillow ZHVI' : 'Census ACS', href: homeM && /zillow/.test(homeM.source_id) ? LINKS.zillow : LINKS.acsValue },
+      sold && homeM ? { value: '$' + num(homeM.value), label: (/zillow/.test(homeM.source_id) ? 'Zillow’s typical value' : 'Census median value') + (s.isCounty ? '' : ', ' + s.name) + ', another reading', source: /zillow/.test(homeM.source_id) ? 'Zillow ZHVI' : 'Census ACS', href: /zillow/.test(homeM.source_id) ? LINKS.zillow : LINKS.acsValue } : null,
       { value: at80 != null ? '$' + num(at80) : '—', label: 'Most a household at 80% AMI can pay', source: 'COHO ownership engine', href: LIVE + 'methods.html' },
       { value: pct(val(s.c, 'pct_owner_stock_affordable_100ami')) || '—', label: 'Owner homes valued within reach at 100% AMI', source: 'Census ACS B25075', href: LINKS.acsValue },
       { value: pct(val(s.c, 'pct_owner_burdened_30plus')) || '—', label: 'Owners paying over 30% of income', source: 'HUD CHAS', href: 'https://www.huduser.gov/portal/datasets/cp.html' }

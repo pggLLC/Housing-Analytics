@@ -52,7 +52,7 @@
     sdo: 'https://demography.dola.colorado.gov/',
     b25004: 'https://data.census.gov/table/ACSDT5Y2024.B25004'
   };
-  var MEMBER = 'https://coho-backend.communityplanner.workers.dev/';
+  var MEMBER = 'https://members.cohoanalytics.com/';
 
   // Approved regional HNAs on DOLA's list (read 2026-11-06) and who they can cover. A government inside one is
   // exempt from its own HNA only if it took part: its governing body reviewed the regional HNA at a public meeting

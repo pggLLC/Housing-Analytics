@@ -43,8 +43,11 @@ function chromeFrom(hubPage, opts) {
   const header = /<header class="site-header">[\s\S]*?<\/header>/.exec(hubPage);
   const footer = /<footer class="site-footer">[\s\S]*?<\/footer>/.exec(hubPage);
   if (!header || !footer) throw new Error('build-member-chrome: deal-hub.html no longer carries the header and footer the way this reads them');
-  const signIn = '<a class="footer-link" href="https://coho-backend.communityplanner.workers.dev/">Member sign in</a>';
-  if (footer[0].indexOf(signIn) < 0) throw new Error('build-member-chrome: the footer no longer has the Member sign in link this replaces');
+  // The hub footer names the member site's new address (members.cohoanalytics.com, 6 Dec 2026) or, until the lab port
+  // carries it, the old workers.dev one; either is the link this replaces.
+  const signIn = ['https://members.cohoanalytics.com/', 'https://coho-backend.communityplanner.workers.dev/']
+    .map((u) => '<a class="footer-link" href="' + u + '">Member sign in</a>').find((l) => footer[0].indexOf(l) >= 0);
+  if (!signIn) throw new Error('build-member-chrome: the footer no longer has the Member sign in link this replaces');
   return { header: header[0], footer: opts.public ? footer[0] : footer[0].replace(signIn, '<a class="footer-link" href="developer.html">Member home</a>') };
 }
 

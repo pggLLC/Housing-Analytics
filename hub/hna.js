@@ -431,6 +431,7 @@
     if (!m) return null;
     ctx = ctx || {};
     var id = String(m.source_id || ''), asOf = String(m.as_of || ''), g = ctx.geoid;
+    if (id === 'assessor-recorded-sales') return m.source_url || null;
     var table = /^acs-profile-(dp0\d)/.exec(id);
     if (table) return acsTable(table[1].toUpperCase(), asOf, g);
     if (id === 'acs-profile') return 'https://data.census.gov/profile?g=' + census(g);
@@ -1031,7 +1032,7 @@
 
     // What it takes to rent or buy here, in yearly income and hourly pay, beside HUD's 60% AMI limit.
     function wagesVsHousing() {
-      var rent = v('gross_rent_median'), hm = m('median_home_value'), inc = v('median_hh_income');
+      var rent = v('gross_rent_median'), hm = homeM(), inc = v('median_hh_income');
       var hud = shared && shared.hud ? shared.hud.counties.filter(function (r) { return r.fips === (isCounty ? geoid : fips); })[0] : null;
       var il60 = hud && hud.income_limits ? hud.income_limits.il60_4person : null, buy = hm ? buyIncome(hm.value) : null;
       var rows = [];
@@ -2011,6 +2012,20 @@
         srcName: rec && cty ? cty.source : rec ? rec.source : null, srcUrl: cty ? cty.source_url : null,
         condoNote: 'Most condo units are not separate parcels in this county\u2019s records, so condo sales are left out of this figure.' };
     }
+    // The typical home value the page leads with (paul, 6 Dec 2026: "shouldn't this be something from the mesa county
+    // assessor when we have the data, not zillow?"): the median recorded sale where the assessor file has one (the
+    // same pick as salesPick and the home page), else the digest's figure (Zillow, then the Census), with its own source.
+    function homeM() {
+      var sp = salesPick(), mk = sp.mk, rec = sp.rec;
+      if (!mk || mk.median == null) return m('median_home_value');
+      var mon = function (x) { var t = Date.parse(x); return isNaN(t) ? x : new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }); };
+      var win = rec && rec.window ? mon(rec.window.start) + ' to ' + mon(rec.window.end) : '';
+      var cp = !isCounty && rec && rec.county_part, cpName = cp && sp.sf && (sp.sf.counties || {})[cp.fips] ? sp.sf.counties[cp.fips].name : null;
+      var what = sp.sfOnly ? ' single-family' : sp.hasMk ? ' market-home' : '';
+      return { value: mk.median, recorded: true, n: mk.n, window: win, source_id: 'assessor-recorded-sales', source_url: sp.srcUrl,
+        as_of: (sp.srcName || 'County assessor records') + ', median of ' + num(mk.n) + what + ' recorded sales' + (win ? ', ' + win : '') +
+          (cpName ? ', the ' + cpName + ' part only, home to ' + Math.round((cp.share_of_people || 0) * 100) + '% of its people' : '') };
+    }
 
     function homeValueNote() {
       var pick = salesPick(), sf = pick.sf, meta = (sf && sf.meta) || {};
@@ -2199,7 +2214,7 @@
     }
     t.overview = function () {
       // The live Executive Snapshot's eight figures: the four above, renter share, income to buy, rent burden and commute.
-      var hm = m('median_home_value'), inc = v('median_hh_income'), need = hm ? buyIncome(hm.value) : null, OF = global.OwnershipFinance;
+      var hm = homeM(), inc = v('median_hh_income'), need = hm ? buyIncome(hm.value) : null, OF = global.OwnershipFinance;
       var s8 = c.summary.acsS0801 || {}, commute = s8.S0801_C01_046E == null || s8.S0801_C01_046E === '' ? null : Number(s8.S0801_C01_046E);
       var gapNote = need != null && inc != null ? (need > inc ? 'The median household earns ' + money(need - inc) + ' less.' : 'The median household earns enough.') : null;
       // Gemini round 10, picks A and B (paul 11-05): the ladder strip leads; the band-by-band chart folds under it.
@@ -2212,7 +2227,7 @@
         Pl.card('Population', num(pv('DP05_0001E')), null, acs, acsUrl('DP05'), here) +
         mc('Median household income', 'median_hh_income', money) +
         mc('Median gross rent', 'gross_rent_median', money) +
-        mc('Typical home value', 'median_home_value', money) +
+        (hm && hm.recorded ? Pl.card('Typical home value', money(hm.value), 'The median recorded sale. Zillow and Census readings are under \u201cHome values: three readings\u201d.', sourceOf(hm, ctx), sourceUrl(hm, ctx), here) : mc('Typical home value', 'median_home_value', money)) +
         mc('Renter-occupied homes', 'pct_renters', function (x) { return pct(x); }) +
         (need == null ? '' : Pl.card('Income needed to buy', money(need), gapNote, sourceOf(hm, ctx) + '; ' + (OF.MORTGAGE_RATE.rateAnnual * 100).toFixed(2) + '% rate, ' + OF.MORTGAGE_RATE.source, sourceUrl(hm, ctx), buyScope())) +
         Pl.card('Mean commute', commute == null ? null : Math.round(commute) + ' min', 'One way, for workers who live here', acs + ', S0801', acsUrl('S0801'), here) +
@@ -2283,11 +2298,12 @@
     function homeValues() {
       var rows = HOME_VALUE.map(function (b) { return [b[0], pv(b[1])]; });
       if (rows.every(function (r) { return r[1] == null; })) return '';
-      var mv = m('median_home_value');
+      var mv = homeM(), mz = mv && /zillow|zhvi/i.test(String(mv.source_id || ''));
       return '<h2>Home value distribution</h2><p>Owner-occupied homes by the value their owners report. The median alone hides whether the market is thin at lower prices or heavy at the top.</p>' +
         draw('orderedBars', { title: 'Owner homes by value', unit: 'owner homes', scope: Pl.scope(here), color: Viz && Viz.COLORS.homes, rows: rows, total: pv('DP04_0080E'),
           answer: pv('DP04_0089E') != null ? 'The survey median is ' + money(pv('DP04_0089E')) + '.' : null,
-          note: mv ? 'The headline typical value on the Overview (' + money(mv.value) + ') is Zillow\u2019s current index for all homes; these bars are the 2020\u20132024 survey of owners, a different measure and period, so they sit lower.' : null,
+          note: mv && mv.recorded ? 'The headline typical value on the Overview (' + money(mv.value) + ') is the median recorded sale, ' + mv.window + '; these bars are the 2020\u20132024 survey of owners\u2019 own estimates, a different measure and period.'
+            : mz ? 'The headline typical value on the Overview (' + money(mv.value) + ') is Zillow\u2019s current index for all homes; these bars are the 2020\u20132024 survey of owners, a different measure and period, so they sit lower.' : null,
           source: Pl.srcLine(acs + ', DP04', acsUrl('DP04')) });
     }
     // New homes permitted each year, single-family and apartments, against what the forecast needs a year.
@@ -2573,12 +2589,12 @@
     // "Income needed to buy" is calculated, not measured: it is the ownership engine run on the typical home value.
     // Its badge says so, rather than borrowing the home value's own "measured directly" badge (Codex round 2, finding A).
     function buyScope() {
-      var hs = scopeOf(d.median_home_value, 'median_home_value', sctx);
-      var where = hs && hs.level === 'county-proxy' ? 'the county\u2019s typical home value' : 'the typical home value';
+      var hs = scopeOf(d.median_home_value, 'median_home_value', sctx), hr = homeM();
+      var where = hr && hr.recorded ? 'the median recorded home sale' : hs && hs.level === 'county-proxy' ? 'the county\u2019s typical home value' : 'the typical home value';
       return { level: 'estimate', metric: 'Income needed to buy', from: where + ' and a 30-year loan at the dated mortgage rate, with the site\u2019s ownership engine' };
     }
     function buyReach() {
-      var OF = global.OwnershipFinance, hm = m('median_home_value'), inc = v('median_hh_income');
+      var OF = global.OwnershipFinance, hm = homeM(), inc = v('median_hh_income');
       if (!Viz || !OF || !OF.incomeRequiredForPrice || !hm || inc == null) return '';
       var rate = OF.MORTGAGE_RATE, need = buyIncome(hm.value);
       if (need == null) return '';
@@ -3166,11 +3182,11 @@
 
     // The live chapters close on three figures to carry forward; each is the one the chapter itself shows.
     function recap(tab) {
-      var hm = m('median_home_value'), need = hm ? buyIncome(hm.value) : null, D = [acs + ', DP02', acsUrl('DP02')];
+      var hm = homeM(), need = hm ? buyIncome(hm.value) : null, D = [acs + ', DP02', acsUrl('DP02')];
       var items = {
         people: [[num(pv('DP02_0001E')), 'households', D], [num(pv('DP02_0015E')), 'households with someone 65 or older', D],
           [pct(v('pct_cost_burdened')), 'of renters spend 30% or more of their income on rent', [sourceOf(m('pct_cost_burdened'), ctx), sourceUrl(m('pct_cost_burdened'), ctx)]]],
-        housing: [kept.lihtc, kept.qct, hm ? [money(hm.value), 'typical home value', [sourceOf(hm, ctx), sourceUrl(hm, ctx)]] : null],
+        housing: [kept.lihtc, kept.qct, hm ? [money(hm.value), hm.recorded ? 'typical home value, the median recorded sale' : 'typical home value', [sourceOf(hm, ctx), sourceUrl(hm, ctx)]] : null],
         afford: (function () {
           // HUD's count where HUD has one; otherwise the Census difference under its own name, never as "homes short".
           var h = hudRecord(), hs = function (k) { return hudNested(h && h.tiers[k]); };

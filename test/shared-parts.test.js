@@ -61,7 +61,7 @@ function measure() {
   const st = el => { if (!el) return null; const c = getComputedStyle(el); return [c.fontFamily, c.fontSize, c.fontWeight, c.color, c.lineHeight].join(' | '); };
   const seg = {};
   if (bar) bar.querySelectorAll('ol > li').forEach(li => {
-    const key = li.classList.contains('sp-current') ? 'current' : li.classList.contains('sp-done') ? 'done' : 'todo';
+    const key = li.classList.contains('sp-current') ? 'current' : li.classList.contains('sp-done') ? 'done' : li.classList.contains('sp-visited') ? 'visited' : 'todo';
     const box = li.querySelector('.sp-box');
     seg[key] = box ? getComputedStyle(box, '::before').backgroundColor + ' ' + getComputedStyle(box, '::before').height : null;
   });

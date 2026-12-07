@@ -11,7 +11,7 @@
  */
 (function () {
   'use strict';
-  var MEMBER_SITE = 'https://coho-backend.communityplanner.workers.dev/';
+  var MEMBER_SITE = 'https://members.cohoanalytics.com/';
 
   // As hub/shell.js memberOnly: the member site shows everything; the public site (the ported pages, which load
   // hub/lab-config.js) shows the card; ?view=public asks for the public view anywhere.

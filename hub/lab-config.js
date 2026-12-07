@@ -83,7 +83,7 @@ window.resolveAssetUrl = function (p) { return window.LAB_ROOT + p; };
     '#/terms': 'terms-of-use.html',
     '#/privacy': 'privacy-policy.html',
     '#/sitemap': 'sitemap.html',
-    '#/members': 'https://coho-backend.communityplanner.workers.dev/'
+    '#/members': 'https://members.cohoanalytics.com/'
   };
   // Filled by the build from each guide's own public page (site/guides/<slug>.json "live").
   var GUIDES = {"about":"about.html","ahcia":"lihtc-enhancement-ahcia.html","cra-pricing":"cra-expansion-analysis.html","deal-reading":"deal-calculator.html","deal-team":"affordable-deal-team.html","fair-housing":"article-fair-housing-rollback.html","federal-rules":"article-federal-rule-changes.html","green-building":"green-building-guide.html","homebuyer-help":"help-for-homebuyers.html","housing-authority":"housing-authority-guide.html","legislation-road":"housing-legislation-2026.html","lihtc-basics":"lihtc-guide-for-stakeholders.html","methods":"methods.html","renter-help":"housing-help.html","resident-services":"resident-services.html","white-paper":"apa-white-paper.html","working-paper":"working-paper.html"};
