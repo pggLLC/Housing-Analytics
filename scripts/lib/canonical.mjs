@@ -48,7 +48,7 @@ export function resolveTarget(relPath, written, { moved, aliases, landing }) {
   const seen = new Set();
   let target = relPath;
   if (written) {
-    const url = new URL(written, 'https://x.invalid/' + relPath);
+    const url = new URL(written, 'file:///' + relPath);
     target = decodeURIComponent(url.pathname.slice(1)) || 'index.html';
     if (target.endsWith('/')) target += 'index.html';
   }
