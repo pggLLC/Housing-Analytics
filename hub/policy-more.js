@@ -741,6 +741,9 @@
     if (checked && longDate(checked)) meta.push('Data verified ' + longDate(checked));
     var arts = Array.isArray(b.articles) ? b.articles : [];
     return T.head({ kind: 'brief', crumbs: crumbs, title: b.title, meta: esc([b.policy_topic].concat(meta).filter(Boolean).join(' · ')) }) +
+      // The public site's own Download PDF (js/components/page-pdf.js, the exporter the standalone brief uses), at the top
+      // so a reader need not scroll the whole brief for it (Codex re-check of HA #3297).
+      T.printBar({ pdf: 'Research brief' }) +
       '<article class="guide-body brief">' +
       '<section id="brief-takeaway" class="brief-takeaway"><h2>Takeaway</h2><p>' + esc(b.takeaway || firstSentences(b.summary, 2)) + '</p></section>' +
       '<section id="brief-summary"><h2>Summary</h2>' + paras(b.summary) + '</section>' +
