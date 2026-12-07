@@ -17,10 +17,10 @@
   body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar),
   body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar)::before,
   body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar)::after,
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head > :is(.page-kind, h1, .page-answer, .crumbs), main .page-head > .crumbs *, .member-short .page-head *, main .seg-switch, main .seg-switch > *, main .seg-switch .access-tag, .member-short .button-link),
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head > :is(.page-kind, h1, .page-answer, .crumbs), main .page-head > .crumbs *, .member-short .page-head *, main .seg-switch, main .seg-switch > *, main .seg-switch .access-tag, .member-short .button-link)::before,
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head > :is(.page-kind, h1, .page-answer, .crumbs), main .page-head > .crumbs *, .member-short .page-head *, main .seg-switch, main .seg-switch > *, main .seg-switch .access-tag, .member-short .button-link)::after,
-  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head > :is(.page-kind, h1, .page-answer, .crumbs), main .page-head > .crumbs *, .member-short .page-head *, main .seg-switch, main .seg-switch > *, main .seg-switch .access-tag, .member-short .button-link)::marker { all: revert-layer; }
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head > :is(.page-kind, h1, .page-answer, .crumbs), main .page-head > .crumbs *, .member-short .page-head *, main .seg-switch, main .seg-switch > *, main .seg-switch .access-tag, .member-short .button-link, main table.table-stack[data-ts], main table.table-stack[data-ts] :is(thead, tbody, tr, th, td)),
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head > :is(.page-kind, h1, .page-answer, .crumbs), main .page-head > .crumbs *, .member-short .page-head *, main .seg-switch, main .seg-switch > *, main .seg-switch .access-tag, .member-short .button-link, main table.table-stack[data-ts], main table.table-stack[data-ts] :is(thead, tbody, tr, th, td))::before,
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head > :is(.page-kind, h1, .page-answer, .crumbs), main .page-head > .crumbs *, .member-short .page-head *, main .seg-switch, main .seg-switch > *, main .seg-switch .access-tag, .member-short .button-link, main table.table-stack[data-ts], main table.table-stack[data-ts] :is(thead, tbody, tr, th, td))::after,
+  body:is(.member-page, .chrome-page) > *:not(.skip-link, .site-header, .site-footer, .ma-step-bar) *:not(main .page-head, main .page-head > :is(.page-kind, h1, .page-answer, .crumbs), main .page-head > .crumbs *, .member-short .page-head *, main .seg-switch, main .seg-switch > *, main .seg-switch .access-tag, .member-short .button-link, main table.table-stack[data-ts], main table.table-stack[data-ts] :is(thead, tbody, tr, th, td))::marker { all: revert-layer; }
 }
 
 /* 2. */
@@ -49,6 +49,14 @@ body.chrome-page main.member-short .button-link:not(#_) { all: revert-layer !imp
 @media (max-width: 480px) {
   body.member-page main .seg-switch.dev-views:not(#_):not(#_) { flex-wrap: nowrap !important; overflow-x: auto !important; max-width: calc(100% - 2px) !important; }
   body.member-page main .seg-switch.dev-views > *:not(#_):not(#_) { flex: 0 0 auto !important; white-space: nowrap !important; }
+}
+/* A member table wider than a phone screen stacks in the public site's one phone table style (hub/templates.css
+   .table-stack; member review, 7 Dec 2026: 29 member pages held a table wider than 390px). coho-backend's
+   js/whitepaper/member-tables.js marks only such tables (data-ts), and only below 600px, and writes each cell's label;
+   there the table's own structure is handed back to that style. What a cell holds (a link, a button) keeps the page's look. */
+@media (max-width: 599px) {
+  body.member-page main :is(table.table-stack[data-ts], table.table-stack[data-ts] :is(thead, tbody, tr, th, td)):not(#_),
+  body.member-page main table.table-stack[data-ts] td[data-label]:not(#_)::before { all: revert-layer !important; }
 }
 /* The Members tag beside the title is in the body type, as everywhere else it appears (hub/templates.css .access-tag). */
 body.chrome-page main.member-short .page-head h1 .access-tag:not(#_) { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important; vertical-align: middle !important; }
