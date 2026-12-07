@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-07T08:05:12.586Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-07T08:23:10.497Z. Do not edit by hand.
 
 ---
 
@@ -2525,7 +2525,7 @@
 | `test/jurisdiction-select-search.test.js` | 8.9 KB |
 | `test/kalshi-signing-and-write.test.js` | 11.7 KB |
 | `test/keyless-census-is-not-attempted.test.mjs` | 5.5 KB |
-| `test/land-banking-awards.test.mjs` | 36.5 KB |
+| `test/land-banking-awards.test.mjs` | 37.9 KB |
 | `test/land-comps.test.js` | 8.4 KB |
 | `test/land-disposition.test.js` | 8.0 KB |
 | `test/land-value-ask.test.js` | 2.2 KB |
