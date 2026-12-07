@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "fd885d99cf002e53d058c0b2875b07dc7e046968",
+  "commit": "9cfd20d4f7ca657a88573bb5f31faf386b5352c7",
   "dirty": false
  },
  "files": {
@@ -42,7 +42,7 @@
   "hub/calendar.js": "adcc87511aca34439a92555bd58b5edca09868b05bb464a474d4830d1c9c3efa",
   "hub/change-arrows.js": "3bfb7835e88183749dd64cacc43d91af9ae80d65038bb60ed70190d7755d4f3d",
   "hub/co-history.js": "b519bc3fb7417c586cc28844ffddfad31f3248e433a4308a95e3dd9205bfe522",
-  "hub/commuting.js": "b500615cc92f519732369479fe773a0973d4de12e756d3d6f5ad172d19100050",
+  "hub/commuting.js": "e199d0028367056da75f22f83df445446f3c664f3c14a8ea5752f92326c65b77",
   "hub/compare-records.js": "99a84a3a4f76b73819016dc6c338859cfc3ee31b9226289e0cb11074244fd4d3",
   "hub/components.js": "6fa3d86cb7d79ceea247e711730327c9ba3f5c918ecbcd801e6ea059036506cf",
   "hub/county-costs.css": "27d26b7dee75f7fe60d9521925a49b17dfc037bf2c18b3d4aef837ec33e8e575",
@@ -102,7 +102,7 @@
   "hub/opportunities.css": "f4d29f9760b0139c6dbf5d6e0de5e2f0e525a7553ed8c4a03eb6c12f3745cac0",
   "hub/opportunities.js": "0bb43e68734664631ae98e7fa94705d9239098ec26043bd4a0b1176d5a274d2f",
   "hub/page-chrome.js": "016bdbb4502ef683fd0ce327ae372d28d01eb060f186249588f61f938be6ffc5",
-  "hub/palette.css": "4ce20a251fdae01613a0e85bd6e327b2b3cb1704d0c19b51e317e51d034c4c12",
+  "hub/palette.css": "cb9ab09ca0d22125688f8ab55e63c04e594ad535adad76880cf0998bbe6924b7",
   "hub/pick-site.js": "3dc4df31ec539ae4c8da5ee5e01cfbc2ca1b06cdea8032228a52e412b7b09189",
   "hub/pipeline.js": "8abda1cdc90fa7a69fe7992c99eec2521c6a1ac1d18613d32aa931b56145a523",
   "hub/place-brief.js": "aa8c72312f7500af90f90c4a731f70c59cd6aa130d0411b74fe1d888462ae20b",

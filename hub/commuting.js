@@ -20,7 +20,7 @@
   var BINS = [
     { max: 0.05, color: 'var(--share-0)', label: 'Under 5%' },
     { max: 0.15, color: 'var(--cat-6)', label: '5 to 15%' },
-    { max: 0.25, color: 'var(--cat-2)', label: '15 to 25%' },
+    { max: 0.25, color: 'var(--share-2)', label: '15 to 25%' },
     { max: Infinity, color: 'var(--cat-5)', label: '25% or more' }
   ];
   var IRS_URL = 'https://www.journalofaccountancy.com/news/2026/jul/irs-raises-standard-mileage-rates-for-remainder-of-2026/';
