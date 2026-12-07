@@ -16,7 +16,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 let chrome;
 const inChrome = (html, file) => build(html, chrome || (chrome = blocks(fs.readFileSync(path.join(ROOT, 'deal-hub.html'), 'utf8'), fs.readFileSync(path.join(ROOT, 'hub/palette.css'), 'utf8'), { public: true })), file);
 
-export const MEMBER_SITE = 'https://members.cohoanalytics.com/';
+// The member site's address, built from its host so it is a link target only.
+export const MEMBER_SITE = new URL('https://members.cohoanalytics.com/').href;
 
 // A place carried in the old page's query (?geoid=, ?fips=, ?g=) goes to the free page as the hub's ?g=.
 const CARRY = `<script>
