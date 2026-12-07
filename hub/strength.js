@@ -78,12 +78,12 @@
       return v;
     }
     var table = c ? '<details class="strength-detail"><summary>See the margins</summary>' +
-      '<div class="table-scroll" role="region" aria-label="Survey margins for ' + esc(o.name) + '" tabindex="0"><table><thead><tr><th scope="col">Figure</th><th scope="col" class="num">Estimate</th><th scope="col" class="num">Margin (90%)</th><th scope="col" class="num">CV</th><th scope="col">Rating</th></tr></thead><tbody>' +
+      '<div class="table-scroll" role="region" aria-label="Survey margins for ' + esc(o.name) + '" tabindex="0"><table class="table-stack"><thead><tr><th scope="col">Figure</th><th scope="col" class="num">Estimate</th><th scope="col" class="num">Margin (90%)</th><th scope="col" class="num">CV</th><th scope="col">Rating</th></tr></thead><tbody>' +
       c.rows.map(function (r) {
-        return '<tr><th scope="row">' + esc(r.name) + '</th><td class="num">' + esc(r.e == null ? '—' : unitOf(r.name, Number(r.e).toLocaleString('en-US'))) + '</td>' +
-          '<td class="num">' + esc(r.m == null ? '—' : '±' + unitOf(r.name, Number(r.m).toLocaleString('en-US'))) + '</td>' +
-          '<td class="num">' + esc(r.cv == null ? '—' : (r.cv * 100).toFixed(1) + '%') + '</td>' +
-          '<td><span class="tier tier-' + esc(r.t || 'none') + '">' + esc(TIER[r.t] || (r.why ? 'No margin: ' + r.why : 'No margin')) + '</span></td></tr>';
+        return '<tr><th scope="row">' + esc(r.name) + '</th><td class="num" data-label="Estimate">' + esc(r.e == null ? '—' : unitOf(r.name, Number(r.e).toLocaleString('en-US'))) + '</td>' +
+          '<td class="num" data-label="Margin (90%)">' + esc(r.m == null ? '—' : '±' + unitOf(r.name, Number(r.m).toLocaleString('en-US'))) + '</td>' +
+          '<td class="num" data-label="CV">' + esc(r.cv == null ? '—' : (r.cv * 100).toFixed(1) + '%') + '</td>' +
+          '<td data-label="Rating"><span class="tier tier-' + esc(r.t || 'none') + '">' + esc(TIER[r.t] || (r.why ? 'No margin: ' + r.why : 'No margin')) + '</span></td></tr>';
       }).join('') + '</tbody></table></div>' +
       '<p class="note">CV is the margin of error divided by 1.645, then by the estimate. Good is up to 15%, fair 15 to 30%, use with caution over 30%.</p>' +
       '<p class="source-line"><span>Source</span> U.S. Census Bureau, ACS ' + esc(String(state.file.meta.acs_year)) + ' 5-year estimates, checked ' + esc(String(state.file.meta.generated).slice(0, 10)) + '.</p></details>' : '';
