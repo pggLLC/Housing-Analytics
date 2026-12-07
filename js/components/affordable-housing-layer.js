@@ -48,7 +48,7 @@
     // program_type. Dropped automatically when the live CHFA ArcGIS feed
     // catches up (typically Q4 after announcement) — the regular 9pct or
     // 9pct_state category then claims the property.
-    { key: '2026r1_bridge', label: '2026 R1 (pending CHFA feed)', color: '#fbbf24',
+    { key: '2026r1_bridge', label: '2026 R1 (pending CHFA feed)', color: '#4d7c0f',
       desc: 'CHFA 2026 Round One award announced 2026-05-21. Coordinates from the CHFA Award Report PDF — 11 geocoded to street precision, 3 with intersection-only locations fall back to city centroid (geo_precision="city_centroid"). When CHFA\'s live HousingTaxCreditProperties_view ArcGIS feed picks these up (typically Q4 after announcement), the bridge marker is superseded by site-precision data.',
       match: function (p) {
         var pt = p.program_type || [];
@@ -68,8 +68,8 @@
     // they're the freshest pipeline news and likely what a developer scoping
     // a PMA cares about most. Placed AFTER the bridge category but BEFORE
     // the program-type categories so YR_ALLOC >= 2025 wins over generic
-    // 9pct / 4pct / state-paired matching. Color #f59e0b (saturated amber)
-    // is intentionally distinct from the lighter #fbbf24 of the bridge.
+    // 9pct / 4pct / state-paired matching. Its color is distinct from the
+    // bridge's olive (#4d7c0f; was gold, swapped 7 Dec 2026 for paul's no-gold rule).
     // Cross-checked against chfa-properties.json (31 deals 2025) and the
     // bridge file (14 deals 2026 R1) — zero duplicate project names verified
     // 2026-06-06.
@@ -123,7 +123,7 @@
         var pt = p.program_type || [];
         return pt.includes('hud-multifamily');
     }},
-    { key: 'restriction_timing', label: 'Restriction timing known', color: '#a16207',
+    { key: 'restriction_timing', label: 'Restriction timing known', color: '#57534e',
       desc: 'Property has a documented restrictive-clause expiration timeline. Use risk_status / years_to_expiration for urgency; this is narrower than preservation-source inventory.',
       match: function (p) {
         return !!p.risk_status;
