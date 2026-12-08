@@ -170,8 +170,48 @@
   // The free site shows the summary only: how many sales, the rules that picked them, the spread, the middle and
   // where the asking price ranks. Each sale is listed on the member site brief; the state forbids resale of rows.
   var auto = { key: '', state: 'idle', summary: null, county: null, error: '', accessed: '' };
+  // The counties whose records in the state parcel layer carry sale prices (a count of priced parcels by county,
+  // read 8 Dec 2026). Shown so a reader knows before typing; each look-up asks the layer again for the site's county.
+  var PRICED = ['Adams', 'Arapahoe', 'Archuleta', 'Boulder', 'Broomfield', 'Denver', 'Eagle', 'Elbert', 'Garfield', 'Gilpin', 'Hinsdale', 'Jefferson', 'La Plata', 'Lake', 'Mesa', 'Montezuma', 'Pitkin', 'Rio Blanco', 'Rio Grande', 'Routt', 'San Juan', 'Weld'];
+  var PRICED_READ = 'December 8, 2026';
   var MEMBER_BRIEF = 'https://members.cohoanalytics.com/developer-site-brief.html';
   function autoKey(p) { return (p.get('addr') || '').trim().toLowerCase() + '|' + val(p, 'acres'); }
+
+  // The county the site sits in, from the public site's county outlines (data/co-county-boundaries.json), and
+  // whether that county sends sale prices to the state parcel layer, asked live each time (a count, no rows).
+  // Half of Colorado's counties have no parcels in the layer at all, so the parcel under the point can't say.
+  var bounds = null;
+  function inRing(pt, ring) {
+    var inside = false;
+    for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      var xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+      if ((yi > pt.lat) !== (yj > pt.lat) && pt.lon < (xj - xi) * (pt.lat - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  }
+  function countyOf(pt, geo) {
+    var hit = null;
+    ((geo && geo.features) || []).some(function (f) {
+      var g = f.geometry || {}, polys = g.type === 'MultiPolygon' ? g.coordinates : g.type === 'Polygon' ? [g.coordinates] : [];
+      var on = polys.some(function (poly) { return inRing(pt, poly[0]) && !poly.slice(1).some(function (h) { return inRing(pt, h); }); });
+      if (on) hit = (f.properties && f.properties.NAME) || null;
+      return on;
+    });
+    return hit;
+  }
+  function siteCounty(pt) {
+    var L = global.LandComps;
+    bounds = bounds || fetch((global.LAB_VENDOR) + 'data/co-county-boundaries.json')
+      .then(function (r) { if (!r.ok) throw new Error('county outlines ' + r.status); return r.json(); })
+      .catch(function (e) { bounds = null; throw e; });
+    return bounds.then(function (geo) {
+      var name = countyOf(pt, geo);
+      if (!name) return null;
+      var body = new URLSearchParams({ where: "countyName = '" + name.replace(/'/g, "''") + "' AND salePrice IS NOT NULL AND salePrice <> '0'", returnCountOnly: 'true', f: 'json' });
+      return fetch(L.LAYER, { method: 'POST', body: body }).then(function (r) { return r.json(); })
+        .then(function (j) { return { name: name, prices: j && Number.isFinite(j.count) ? j.count > 0 : null }; });
+    });
+  }
   function perAcre(n) { return Number.isFinite(n) ? money(n) + ' an acre' : '—'; }
   function yr(d) { return d ? d.slice(0, 4) : ''; }
 
@@ -204,7 +244,10 @@
     var s = auto.summary, r = s.rule, ask = val(p, 'ask');
     var finding = s.count >= L.MIN_FOR_MIDDLE ? 'Vacant land like this sold for a middle of ' + perAcre(s.median)
       : s.count ? 'Only ' + s.count + (s.count === 1 ? ' sale' : ' sales') + ' found: too few for a middle value' : 'No recorded vacant-land sales found nearby';
+    var site = auto.site, noPrices = site && site.prices === false;
+    if (!s.count && noPrices) finding = site.name + ' County doesn’t send sale prices to the state';
     var rows = [];
+    if (auto.found) rows.push(['Site found', auto.found + (site ? ' (' + site.name + ' County)' : '') + '.']);
     if (s.count) rows.push(['Sales found', s.count + ' vacant-land ' + (s.count === 1 ? 'sale' : 'sales') + ' within ' + s.milesMax.toFixed(1) + ' miles, ' + (Math.round(s.acresMin * 10) / 10) + ' to ' + (Math.round(s.acresMax * 10) / 10) + ' acres, sold ' + (yr(s.dateMin) === yr(s.dateMax) ? yr(s.dateMin) : yr(s.dateMin) + ' to ' + yr(s.dateMax)) + '.']);
     rows.push(['How they were picked', 'Within ' + r.miles + ' miles, ' + r.lo + ' to ' + r.hi + ' times the site’s acres, sold since ' + yr(r.since) + ', vacant land only.' + (s.widened ? ' Widened from 5 miles and 2023 because fewer than ' + L.ENOUGH + ' sales were found.' : '')]);
     if (s.count >= L.MIN_FOR_MIDDLE) {
@@ -214,6 +257,10 @@
     if (s.ask) rows.push(['Your asking price', perAcre(s.ask.ppa) + ', above ' + s.ask.above + ' of ' + s.ask.of + ' sales.']);
     else if (s.count && !(ask > 0)) rows.push(['Your asking price', 'Enter it above to see where it ranks.']);
     var warn = [];
+    if (noPrices && s.count) warn.push(site.name + ' County doesn’t send sale prices to the state. These sales are all from neighbouring counties, so check them against local sales.');
+    if (!s.count) warn.push(noPrices
+      ? 'Only ' + PRICED.length + ' of Colorado’s 64 counties send sale prices to the state, and ' + site.name + ' is not one of them. Ask the ' + site.name + ' County assessor or a local land broker for recent vacant-land sales, and type them under Recent land sales nearby.'
+      : 'Ask the county assessor or a local land broker for recent vacant-land sales, and type them under Recent land sales nearby.');
     if (auto.county && L.NO_VACANT_LABEL.indexOf(auto.county) >= 0) warn.push(auto.county + ' County’s records don’t say which land is vacant, so none of its sales are used. These come from neighbouring counties.');
     if (auto.truncated) warn.push('There were more sales than one look-up returns, so some may be missing.');
     var files = s.counties.map(function (c) { return c.county + ' (file received ' + c.fileDate + ')'; }).join(', ');
@@ -245,15 +292,23 @@
   function findSales(p) {
     var L = global.LandComps, G = global.CohoGeocode;
     var key = autoKey(p), acres = val(p, 'acres');
+    // Pressed before the address or the acres are in: say so by the button and put the cursor in the box.
+    if (!(p.get('addr') || '').trim() || !(acres > 0)) {
+      auto = { key: key, state: 'needs', summary: null, county: null, error: '', accessed: '' };
+      paintAuto(p);
+      var box = document.querySelector('[data-lv="' + ((p.get('addr') || '').trim() ? 'acres' : 'addr') + '"]');
+      if (box && box.focus) box.focus();
+      return;
+    }
     auto = { key: key, state: 'busy', summary: null, county: null, error: '', accessed: '' };
     paintAuto(p);
     G.find(p.get('addr')).then(function (hit) {
       if (!hit) throw new Error('That address wasn’t found in Colorado. Try adding the town, or a nearby street address.');
       var subject = { lat: hit.lat, lon: hit.lon, acres: acres };
-      return Promise.all([L.fetchNear(subject), L.countyAt(subject).catch(function () { return null; })]).then(function (x) {
+      return Promise.all([L.fetchNear(subject), L.countyAt(subject).catch(function () { return null; }), siteCounty(subject).catch(function () { return null; })]).then(function (x) {
         if (auto.key !== key) return;
         var picked = L.pick(subject, x[0].sales);
-        auto = { key: key, state: 'done', summary: L.summarize(picked, subject, val(p, 'ask')), county: x[1], truncated: x[0].truncated, error: '', accessed: x[0].accessed };
+        auto = { key: key, state: 'done', summary: L.summarize(picked, subject, val(p, 'ask')), county: (x[2] && x[2].name) || x[1], site: x[2], found: hit.label || '', truncated: x[0].truncated, error: '', accessed: x[0].accessed };
       });
     }).catch(function (e) {
       if (auto.key !== key) return;
@@ -275,6 +330,22 @@
     if (out && global.LandValueTool) out.innerHTML = results(p);
     var box = document.querySelector('.lv-auto');
     if (box) box.innerHTML = autoPanel(p);
+    var st = document.querySelector('[data-lv-status]');
+    if (st) st.innerHTML = findStatus(p);
+  }
+
+  // One line under "Find sales near this site", where the reader's eyes are after pressing it: on a wide screen
+  // the sales summary sits beside the form, often scrolled out of view, so the press must never look like nothing.
+  function findStatus(p) {
+    if (auto.key !== autoKey(p)) return '';
+    var see = ' <button type="button" class="button-link secondary" data-lv-see="1">See the summary</button>';
+    if (auto.state === 'needs') return !(p.get('addr') || '').trim() ? 'Enter the site’s address first.' : 'Enter the site’s size in acres too. CoHO compares land of a similar size. Then press Find again.';
+    if (auto.state === 'busy') return 'Looking up sales near the site…';
+    if (auto.state === 'error') return esc(auto.error);
+    if (auto.state !== 'done' || !auto.summary) return '';
+    var n = auto.summary.count, noPrices = auto.site && auto.site.prices === false;
+    if (!n) return esc(noPrices ? auto.site.name + ' County doesn’t send sale prices to the state, so no sales could be found. Type sales from the county assessor in the table below.' : 'No recorded vacant-land sales were found within ' + global.LandComps.MAX_MILES + ' miles. Type sales from the county assessor in the table below.') + see;
+    return esc('Found ' + n + ' vacant-land ' + (n === 1 ? 'sale' : 'sales') + ' nearby.') + see;
   }
 
   // The results panel, for the inputs in p. Drawn with the page, and again on its own after each change.
@@ -313,10 +384,11 @@
     }) +
       '<div class="lv-layout"><form class="lv-form" data-lv-form="1" data-lv-rows="' + rows + '" onsubmit="return false">' +
       '<fieldset><legend>The site</legend>' +
-      (global.LandComps && global.CohoGeocode ? '<label class="lv-field"><span>Site address</span><input type="text" autocomplete="off" data-geo-suggest="fill" data-lv="addr" value="' + esc(p.get('addr') || '') + '" placeholder="For example 1200 Main St, Durango"><span class="hint">Finds recorded land sales near the site, in the 22 counties that send sale prices to the state.</span></label>' : '') +
+      (global.LandComps && global.CohoGeocode ? '<label class="lv-field"><span>Site address</span><input type="text" autocomplete="off" data-geo-suggest="fill" data-lv="addr" value="' + esc(p.get('addr') || '') + '" placeholder="For example 1200 Main St, Durango"><span class="hint">Finds recorded land sales near the site, in the ' + PRICED.length + ' counties that send sale prices to the state. Needs the site’s acres too.</span></label>' : '') +
       FIELDS.slice(0, 2).map(input).join('') + input(ASK) +
       '<label class="lv-field"><span>Zoning</span><select data-lv="zoning">' + ZONING.map(function (z) { return '<option value="' + z[0] + '"' + (p.get('zoning') === z[0] ? ' selected' : '') + '>' + esc(z[1]) + '</option>'; }).join('') + '</select><span class="hint">What the zoning allows today. Rezoning or a use permit adds time and risk; it shapes the questions below, not a dollar figure.</span></label>' +
-      (global.LandComps && global.CohoGeocode ? '<p class="lv-add"><button type="button" class="button-link" data-lv-find="1">Find sales near this site</button></p>' : '') +
+      (global.LandComps && global.CohoGeocode ? '<p class="lv-add"><button type="button" class="button-link" data-lv-find="1">Find sales near this site</button></p><p class="note lv-find-status" role="status" data-lv-status="1">' + findStatus(p) + '</p>' +
+        '<details class="counted"><summary>Which counties send sale prices</summary><p class="note">' + esc(PRICED.join(', ')) + '. Read from the <a href="' + global.LandComps.SOURCE_PAGE + '" rel="noopener">State of Colorado public parcels</a> layer on ' + PRICED_READ + '. Each look-up checks the site’s county again.</p></details>' : '') +
       '</fieldset>' +
       '<fieldset><legend>Recent land sales nearby</legend><p class="note">Three or more sales of similar zoning within about five miles. County assessor records and local brokers are the usual sources.' + (hasComps(p) ? '' : ' No sales entered yet: use Find sales near this site, or type them from the assessor’s records.') + '</p>' +
       '<div class="table-scroll"><table class="lv-comps" data-no-source="input: sales the visitor enters"><thead><tr><th scope="col">#</th><th scope="col">Address or note</th><th scope="col">Acres</th><th scope="col">Price</th><th scope="col">Year</th></tr></thead><tbody>' + compRows + '</tbody></table></div><p class="lv-add">' + addSale(rows) + '</p></fieldset>' +
@@ -324,7 +396,7 @@
       '<fieldset><legend>Public land</legend>' + input(FIELDS[8]) + '<p class="note">100% means donated land, 50% half the market price.</p></fieldset>' +
       '</form><div class="lv-side"><section class="lv-auto" aria-live="polite">' + autoPanel(p) + '</section><section class="lv-out" aria-live="polite">' + results(p) + '</section></div></div>' +
       guide() +
-      '<details class="counted"><summary>What this does not cover</summary><p>The sales look-up uses each parcel’s last recorded sale in the counties that send prices to the state (22 of 64 counties). It does not cover entitlement risk or a ground lease. Off-site and cleanup costs count only if you enter them. The arithmetic is the same as the <a href="' + LIVE + '">full Land value tool</a>.</p></details>' +
+      '<details class="counted"><summary>What this does not cover</summary><p>The sales look-up uses each parcel’s last recorded sale in the counties that send prices to the state (' + PRICED.length + ' of 64 counties). It does not cover entitlement risk or a ground lease. Off-site and cleanup costs count only if you enter them. The arithmetic is the same as the <a href="' + LIVE + '">full Land value tool</a>.</p></details>' +
       T.next('Next', [{ href: '#/deal-calculator', label: 'Test the deal with this land cost →' }, { href: '#/opportunity/preservation', label: 'Homes whose restrictions end', secondary: true }]);
   }
 
@@ -346,6 +418,8 @@
     if (out && global.LandValueTool) out.innerHTML = results(p);
     var box = document.querySelector('.lv-auto');
     if (box) box.innerHTML = autoPanel(p);
+    var st = document.querySelector('[data-lv-status]');
+    if (st) st.innerHTML = findStatus(p);
   }
   document.addEventListener('change', function (ev) {
     var el = ev.target;
@@ -360,6 +434,11 @@
     var p = formParams(form);
     history.replaceState(null, '', '#/opportunity/land-value' + (String(p) ? '?' + p : ''));
     findSales(p);
+  });
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-lv-see]');
+    var box = b && document.querySelector('.lv-auto');
+    if (box && box.scrollIntoView) box.scrollIntoView({ block: 'start', behavior: 'smooth' });
   });
   // "Add a sale": one more row at the foot of the table, with the cursor in it. Nothing typed so far is touched.
   document.addEventListener('click', function (ev) {
@@ -376,5 +455,5 @@
     if (first) first.focus();
   });
 
-  global.LabLandValue = { view: view, stateFrom: stateFrom, result: result, rowCount: rowCount, autoPanel: autoPanel, findSales: findSales, _auto: function () { return auto; } };
+  global.LabLandValue = { view: view, stateFrom: stateFrom, result: result, rowCount: rowCount, autoPanel: autoPanel, findSales: findSales, findStatus: findStatus, countyOf: countyOf, PRICED: PRICED, _auto: function () { return auto; } };
 })(window);
