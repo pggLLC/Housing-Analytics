@@ -66,12 +66,15 @@
   }
 
   // The negotiation band as one horizontal scale: each party's number is a marked point.
-  function bandChart(b, ask) {
-    var pts = [ask ? ['Asking price you entered', ask.ask, 'lv-seller'] : ['Seller’s likely ask', b.seller, 'lv-seller'], ['Market value', b.market, 'lv-market'], ['Most the deal can pay', b.developer, 'lv-dev'], ['Price with the public discount', b.publicPartner, 'lv-public']].filter(function (x) { return x[1] > 0; });
+  // found: the sales came from the look-up. The module's "seller's likely ask" is its highest sale, which among
+  // a dozen or more found sales is an outlier, not a likely ask, so that mark is left off (an entered price stays).
+  // The public-discount mark shows only when a discount is entered; without one it repeats the market value.
+  function bandChart(b, ask, found) {
+    var pts = [ask ? ['Asking price you entered', ask.ask, 'lv-seller'] : found ? ['', 0, ''] : ['Seller’s likely ask', b.seller, 'lv-seller'], ['Market value', b.market, 'lv-market'], ['Most the deal can pay', b.developer, 'lv-dev'], ['Price with the public discount', b.publicPartner < b.market ? b.publicPartner : 0, 'lv-public']].filter(function (x) { return x[1] > 0; });
     if (pts.length < 2) return '';
     var max = Math.max.apply(null, pts.map(function (x) { return x[1]; })) * 1.05;
     // With a price entered the title uses it after any public discount, the same figure as the asking price card.
-    var top = ask ? ask.net : b.seller, who = ask ? 'asking price you entered' + (ask.discountPct ? ', after the ' + ask.discountPct + '% discount,' : '') : 'seller\u2019s likely ask';
+    var top = ask ? ask.net : found ? 0 : b.seller, who = ask ? 'asking price you entered' + (ask.discountPct ? ', after the ' + ask.discountPct + '% discount,' : '') : 'seller\u2019s likely ask';
     var gap = top > 0 && b.developer > 0 ? top - b.developer : null;
     // Gemini round 16, pick 1 (paul 11-05): the finding is the title; "Where the numbers land" was the old title.
     var finding = gap == null ? 'Where the numbers land' : gap > 0 ? 'The ' + who + ' is ' + money(gap) + ' above the most the deal can pay' : 'The deal can pay ' + money(-gap) + ' more than the ' + who;
@@ -174,6 +177,43 @@
   // read 8 Dec 2026). Shown so a reader knows before typing; each look-up asks the layer again for the site's county.
   var PRICED = ['Adams', 'Arapahoe', 'Archuleta', 'Boulder', 'Broomfield', 'Denver', 'Eagle', 'Elbert', 'Garfield', 'Gilpin', 'Hinsdale', 'Jefferson', 'La Plata', 'Lake', 'Mesa', 'Montezuma', 'Pitkin', 'Rio Blanco', 'Rio Grande', 'Routt', 'San Juan', 'Weld'];
   var PRICED_READ = 'December 8, 2026';
+  // Each county assessor's own website, for the counties whose sale prices are not in the state layer. Taken from
+  // the State's 2024 County Assessors List (osa.colorado.gov) and opened one by one on 8 Dec 2026; moved
+  // addresses are the ones the old address now leads to.
+  var ASSESSOR = {
+    Alamosa: 'https://alamosacounty.colorado.gov/departments/assessor', Baca: 'https://www.bacacountyco.gov/government/county-assessor/',
+    Bent: 'https://www.bentcounty.net/government/assessor.php', Chaffee: 'https://www.chaffeecounty.org/departments/assessor/index.php',
+    Cheyenne: 'https://www.co.cheyenne.co.us/departments/assessor.html', 'Clear Creek': 'https://www.clearcreekcounty.us/188/Assessor',
+    Conejos: 'https://conejoscounty.colorado.gov/elected-officials/assessor', Costilla: 'https://costillacounty.colorado.gov/departments/assessor',
+    Crowley: 'https://crowleycounty.colorado.gov/government-offices/assessor', Custer: 'https://custercounty-co.gov/government/elected-officials/assessor/',
+    Delta: 'https://www.deltacountyco.gov/5/Assessor', Dolores: 'https://dolocnty.colorado.gov/assessors-office',
+    Douglas: 'https://www.douglasco.gov/assessor/', 'El Paso': 'https://assessor.elpasoco.com/',
+    Fremont: 'https://fremontcountyco.gov/assessor/assessor', Grand: 'https://www.co.grand.co.us/1080/County-Assessor',
+    Gunnison: 'https://www.gunnisoncounty.org/132/Assessors-Office', Huerfano: 'https://huerfano.us/departments/assessor/',
+    Jackson: 'https://jacksoncounty.colorado.gov/assessor', Kiowa: 'https://www.kiowacounty-colorado.com/Kiowa_county_assessor.htm',
+    'Kit Carson': 'https://kitcarsoncounty.colorado.gov/departments/assessor', Larimer: 'https://www.larimer.gov/assessor',
+    'Las Animas': 'https://lasanimascounty.colorado.gov/assessor', Lincoln: 'https://lincolncounty.colorado.gov/assessor',
+    Logan: 'https://logancounty.colorado.gov/elected-officials/logan-county-assessor', Mineral: 'https://mineralcounty.colorado.gov/mineral-county-assessor',
+    Moffat: 'https://moffatcounty.colorado.gov/government/elected-officials/county-assessor', Montrose: 'https://www.montrosecounty.net/68/Assessor',
+    Morgan: 'https://morgancounty.colorado.gov/assessor', Otero: 'https://oterocounty.colorado.gov/elected-officials/assessor',
+    Ouray: 'https://www.ouraycountyco.gov/139/Assessor', Park: 'https://www.parkcountyco.gov/73/Assessor',
+    Phillips: 'https://phillipscounty.colorado.gov/departments/assessor', Prowers: 'https://www.prowersco.gov/departments/assessor',
+    Pueblo: 'https://county.pueblo.org/assessor/assessor-home', Saguache: 'https://saguachecounty.colorado.gov/assessor',
+    'San Miguel': 'https://www.sanmiguelcountyco.gov/148/Assessor', Sedgwick: 'https://sedgwickcounty.colorado.gov/elected-officials/assessor',
+    Summit: 'https://www.summitcountyco.gov/services/assessor/index.php', Teller: 'https://www.tellercounty.gov/Assessors-Office',
+    Washington: 'https://washingtoncounty.colorado.gov/departments/assessors-office', Yuma: 'https://yumacounty.net/assessor/'
+  };
+  var ASSESSOR_CHECKED = 'December 8, 2026';
+  function assessorLink(county) {
+    var u = ASSESSOR[county];
+    return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(county) + ' County assessor ↗</a>' : esc(county) + ' County assessor';
+  }
+  function countyFold() {
+    var others = Object.keys(ASSESSOR).sort();
+    return '<details class="counted"><summary>Which counties send sale prices</summary><p class="note">' + esc(PRICED.join(', ')) + '. Read from the <a href="' + global.LandComps.SOURCE_PAGE + '" rel="noopener">State of Colorado public parcels</a> layer on ' + PRICED_READ + '. Each look-up checks the site’s county again.</p>' +
+      '<p class="note">In the other ' + others.length + ' counties, sales are public record at the county assessor. Websites opened ' + ASSESSOR_CHECKED + ':</p><ul class="lv-assessors">' +
+      others.map(function (c) { return '<li>' + assessorLink(c) + '</li>'; }).join('') + '</ul></details>';
+  }
   var MEMBER_BRIEF = 'https://members.cohoanalytics.com/developer-site-brief.html';
   function autoKey(p) { return (p.get('addr') || '').trim().toLowerCase() + '|' + val(p, 'acres'); }
 
@@ -259,14 +299,14 @@
     var warn = [];
     if (noPrices && s.count) warn.push(site.name + ' County doesn’t send sale prices to the state. These sales are all from neighbouring counties, so check them against local sales.');
     if (!s.count) warn.push(noPrices
-      ? 'Only ' + PRICED.length + ' of Colorado’s 64 counties send sale prices to the state, and ' + site.name + ' is not one of them. Ask the ' + site.name + ' County assessor or a local land broker for recent vacant-land sales, and type them under Recent land sales nearby.'
+      ? { html: esc('Only ' + PRICED.length + ' of Colorado’s 64 counties send sale prices to the state, and ' + site.name + ' is not one of them. Look up recent vacant-land sales at the ') + assessorLink(site.name) + esc(', or ask a local land broker, and type them under Recent land sales nearby.') }
       : 'Ask the county assessor or a local land broker for recent vacant-land sales, and type them under Recent land sales nearby.');
     if (auto.county && L.NO_VACANT_LABEL.indexOf(auto.county) >= 0) warn.push(auto.county + ' County’s records don’t say which land is vacant, so none of its sales are used. These come from neighbouring counties.');
     if (auto.truncated) warn.push('There were more sales than one look-up returns, so some may be missing.');
     var files = s.counties.map(function (c) { return c.county + ' (file received ' + c.fileDate + ')'; }).join(', ');
     return head + '<figure class="lv-band lvs"><figcaption><strong>' + esc(finding) + '</strong></figcaption>' + spreadStrip(s) +
       '<dl class="lvs-facts">' + rows.map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' +
-      warn.map(function (w) { return '<p class="callout">' + esc(w) + '</p>'; }).join('') +
+      warn.map(function (w) { return '<p class="callout">' + (w && w.html ? w.html : esc(w)) + '</p>'; }).join('') +
       '<p class="note">Source: <a href="' + L.SOURCE_PAGE + '" rel="noopener">State of Colorado public parcels</a>, accessed ' + esc(auto.accessed) + (files ? '. Counties: ' + esc(files) : '') +
       '. Each parcel shows only its last sale, so land later built on drops out. Prices are as recorded, with no adjustment for time. Sales between relatives can’t be screened out. From records, arithmetic only: not an appraisal.</p>' +
       '<p class="note">Members see each sale on a map with its county record: <a href="' + MEMBER_BRIEF + '">site brief</a>.</p>' +
@@ -308,7 +348,7 @@
       return Promise.all([L.fetchNear(subject), L.countyAt(subject).catch(function () { return null; }), siteCounty(subject).catch(function () { return null; })]).then(function (x) {
         if (auto.key !== key) return;
         var picked = L.pick(subject, x[0].sales);
-        auto = { key: key, state: 'done', summary: L.summarize(picked, subject, val(p, 'ask')), county: (x[2] && x[2].name) || x[1], site: x[2], found: hit.label || '', truncated: x[0].truncated, error: '', accessed: x[0].accessed };
+        auto = { key: key, state: 'done', sales: picked.sales.map(function (x) { return { acres: x.acres, price: x.price, date: x.date }; }), summary: L.summarize(picked, subject, val(p, 'ask')), county: (x[2] && x[2].name) || x[1], site: x[2], found: hit.label || '', truncated: x[0].truncated, error: '', accessed: x[0].accessed };
       });
     }).catch(function (e) {
       if (auto.key !== key) return;
@@ -344,24 +384,33 @@
     if (auto.state === 'error') return esc(auto.error);
     if (auto.state !== 'done' || !auto.summary) return '';
     var n = auto.summary.count, noPrices = auto.site && auto.site.prices === false;
-    if (!n) return esc(noPrices ? auto.site.name + ' County doesn’t send sale prices to the state, so no sales could be found. Type sales from the county assessor in the table below.' : 'No recorded vacant-land sales were found within ' + global.LandComps.MAX_MILES + ' miles. Type sales from the county assessor in the table below.') + see;
+    if (!n) return (noPrices ? esc(auto.site.name + ' County doesn’t send sale prices to the state, so no sales could be found. Look them up at the ') + assessorLink(auto.site.name) + esc(' and type them in the table below.') : esc('No recorded vacant-land sales were found within ' + global.LandComps.MAX_MILES + ' miles. Type sales from the county assessor in the table below.')) + see;
     return esc('Found ' + n + ' vacant-land ' + (n === 1 ? 'sale' : 'sales') + ' nearby.') + see;
   }
 
   // The results panel, for the inputs in p. Drawn with the page, and again on its own after each change.
+  // The sales found near the site, when the reader typed none: the module's own comps arithmetic runs on them,
+  // so the market value card, the band and the completeness check all read the same sales as the summary.
+  // Typed sales always win. The rows stay in memory only (the state forbids resale of them).
+  function foundComps(p) {
+    if (auto.state !== 'done' || auto.key !== autoKey(p) || !auto.sales || !auto.sales.length) return null;
+    return auto.sales.map(function (x) { return { description: '', acres: x.acres, price: x.price, pricePerAcre: x.price / x.acres, date: x.date }; });
+  }
   function results(p) {
-    var st = stateFrom(p), r = result(st);
+    var st = stateFrom(p), found = st.comps.length ? null : foundComps(p);
+    if (found) st.comps = found;
+    var r = result(st);
     // The asking price can change after a look-up: rank it again from the sales already found.
     if (auto.state === 'done' && auto.key === autoKey(p) && auto.summary && auto.summary.count && global.LandComps) {
       var s0 = auto.summary, a = val(p, 'ask');
       s0.ask = a > 0 && st.siteAcres > 0 && s0.ppaSorted ? { ppa: a / st.siteAcres, above: s0.ppaSorted.filter(function (v) { return v < a / st.siteAcres; }).length, of: s0.count } : null;
     }
     return '<h2>Land value negotiation support</h2>' + '<div class="metrics">' +
-      '<div class="metric"><p class="metric-title">Market value from your sales</p><p class="metric-value">' + esc(r.comps ? money(r.comps.estimatedValue) : '—') + '</p><p class="metric-detail">' + esc(r.comps ? 'Median ' + money(r.comps.medianPerAcre) + ' an acre from ' + r.comps.count + (r.comps.count === 1 ? ' sale' : ' sales') + '. Range ' + money(r.comps.rangeValue.low) + ' to ' + money(r.comps.rangeValue.high) + '.' : 'Enter at least one sale with acres and price.') + '</p></div>' +
+      '<div class="metric"><p class="metric-title">' + (found ? 'Market value from sales found nearby' : 'Market value from your sales') + '</p><p class="metric-value">' + esc(r.comps ? money(r.comps.estimatedValue) : '—') + '</p><p class="metric-detail">' + esc(r.comps ? 'Median ' + money(r.comps.medianPerAcre) + ' an acre from ' + r.comps.count + (r.comps.count === 1 ? ' sale' : ' sales') + (found ? ' of vacant land near the site' : '') + ', times ' + st.siteAcres + ' acres. At the lowest and highest price an acre: ' + money(r.comps.rangeValue.low) + ' to ' + money(r.comps.rangeValue.high) + '.' + (found ? ' Type sales below to use your own instead.' : '') : 'Enter at least one sale with acres and price, or use Find sales near this site.') + '</p></div>' +
       '<div class="metric"><p class="metric-title">Most the deal can pay for land</p><p class="metric-value">' + esc(r.res ? money(r.res.adjustedResidual) : '—') + '</p><p class="metric-detail">' + esc(r.res ? (st.totalUnits > 0 ? money(r.res.perUnit) + ' a home. ' : '') + (st.siteAcres > 0 ? money(r.res.perAcre) + ' an acre. ' : '') + (r.res.adjustedResidual > 0 ? 'Sources minus cost, less off-site and cleanup costs.' : 'As entered, the sources ' + (r.res.grossResidual > 0 ? 'leave ' + money(r.res.grossResidual) + ', which off-site and cleanup costs use up' : 'do not cover the cost before land') + ', so nothing is left for land.') : 'Enter development cost and equity and first mortgage.') + '</p></div>' +
       askCard(r.ask, st.totalUnits) +
-      '<div class="metric"><p class="metric-title">How complete the inputs are</p><p class="metric-value">' + esc(CONF[r.conf.level] + ', ' + r.conf.score + ' of 100') + '</p><p class="metric-detail">The tool’s own completeness check: sales, project figures and site details. It is not a measure of accuracy.</p></div>' +
-      '</div>' + bandChart(r.band, r.ask) +
+      (r.conf.pts ? '<div class="metric"><p class="metric-title">How complete the inputs are</p><p class="metric-value">' + esc(CONF[r.conf.level] + ', ' + r.conf.score + ' of 100') + '</p><p class="metric-detail">The tool’s own completeness check: sales, project figures and site details. It is not a measure of accuracy.</p></div>' : '') +
+      '</div>' + bandChart(r.band, r.ask, !!found) +
       bestUsePanel(st, r, autoKey(p)) +
       '<p class="note">This page keeps your figures in its link, so you can copy the address to share it. Nothing is saved anywhere else.</p>';
   }
@@ -383,21 +432,60 @@
       meta: '<span class="scope-tag">Not an appraisal</span> For an offer letter or financing, use an MAI or state-certified appraiser.'
     }) +
       '<div class="lv-layout"><form class="lv-form" data-lv-form="1" data-lv-rows="' + rows + '" onsubmit="return false">' +
-      '<fieldset><legend>The site</legend>' +
-      (global.LandComps && global.CohoGeocode ? '<label class="lv-field"><span>Site address</span><input type="text" autocomplete="off" data-geo-suggest="fill" data-lv="addr" value="' + esc(p.get('addr') || '') + '" placeholder="For example 1200 Main St, Durango"><span class="hint">Finds recorded land sales near the site, in the ' + PRICED.length + ' counties that send sale prices to the state. Needs the site’s acres too.</span></label>' : '') +
-      FIELDS.slice(0, 2).map(input).join('') + input(ASK) +
+      (global.LandComps && global.CohoGeocode ? '<fieldset><legend>Find land sales near the site</legend>' +
+      '<label class="lv-field"><span>Site address</span><input type="text" autocomplete="off" data-geo-suggest="fill" data-lv="addr" value="' + esc(p.get('addr') || '') + '" placeholder="For example 1200 Main St, Durango"><span class="hint">Finds recorded land sales near the site, in the ' + PRICED.length + ' counties that send sale prices to the state. Needs the site’s acres too.</span></label>' + input(FIELDS[0]) +
+      '<p class="lv-add"><button type="button" class="button-link" data-lv-find="1">Find sales near this site</button></p><p class="note lv-find-status" role="status" data-lv-status="1">' + findStatus(p) + '</p>' +
+        countyFold() + '</fieldset>' : '') +
+      '<fieldset><legend>The site</legend>' + (global.LandComps && global.CohoGeocode ? '' : input(FIELDS[0])) + input(FIELDS[1]) + input(ASK) +
       '<label class="lv-field"><span>Zoning</span><select data-lv="zoning">' + ZONING.map(function (z) { return '<option value="' + z[0] + '"' + (p.get('zoning') === z[0] ? ' selected' : '') + '>' + esc(z[1]) + '</option>'; }).join('') + '</select><span class="hint">What the zoning allows today. Rezoning or a use permit adds time and risk; it shapes the questions below, not a dollar figure.</span></label>' +
-      (global.LandComps && global.CohoGeocode ? '<p class="lv-add"><button type="button" class="button-link" data-lv-find="1">Find sales near this site</button></p><p class="note lv-find-status" role="status" data-lv-status="1">' + findStatus(p) + '</p>' +
-        '<details class="counted"><summary>Which counties send sale prices</summary><p class="note">' + esc(PRICED.join(', ')) + '. Read from the <a href="' + global.LandComps.SOURCE_PAGE + '" rel="noopener">State of Colorado public parcels</a> layer on ' + PRICED_READ + '. Each look-up checks the site’s county again.</p></details>' : '') +
       '</fieldset>' +
       '<fieldset><legend>Recent land sales nearby</legend><p class="note">Three or more sales of similar zoning within about five miles. County assessor records and local brokers are the usual sources.' + (hasComps(p) ? '' : ' No sales entered yet: use Find sales near this site, or type them from the assessor’s records.') + '</p>' +
       '<div class="table-scroll"><table class="lv-comps" data-no-source="input: sales the visitor enters"><thead><tr><th scope="col">#</th><th scope="col">Address or note</th><th scope="col">Acres</th><th scope="col">Price</th><th scope="col">Year</th></tr></thead><tbody>' + compRows + '</tbody></table></div><p class="lv-add">' + addSale(rows) + '</p></fieldset>' +
-      '<fieldset><legend>What the project can pay</legend><p class="note">Take these from the Deal Calculator if you have run the deal.</p>' + FIELDS.slice(2, 8).map(input).join('') + '</fieldset>' +
+      '<fieldset><legend>What the project can pay</legend>' + dealPicker() + FIELDS.slice(2, 8).map(input).join('') + '</fieldset>' +
       '<fieldset><legend>Public land</legend>' + input(FIELDS[8]) + '<p class="note">100% means donated land, 50% half the market price.</p></fieldset>' +
       '</form><div class="lv-side"><section class="lv-auto" aria-live="polite">' + autoPanel(p) + '</section><section class="lv-out" aria-live="polite">' + results(p) + '</section></div></div>' +
       guide() +
       '<details class="counted"><summary>What this does not cover</summary><p>The sales look-up uses each parcel’s last recorded sale in the counties that send prices to the state (' + PRICED.length + ' of 64 counties). It does not cover entitlement risk or a ground lease. Off-site and cleanup costs count only if you enter them. The arithmetic is the same as the <a href="' + LIVE + '">full Land value tool</a>.</p></details>' +
       T.next('Next', [{ href: '#/deal-calculator', label: 'Test the deal with this land cost →' }, { href: '#/opportunity/preservation', label: 'Homes whose restrictions end', secondary: true }]);
+  }
+
+  // ---- Bring in a saved deal (site/project-store.js, the Financials run each scenario keeps) ---------------------
+  // The figures are the Deal Engine's own result for that run, read, never recomputed. The land tool wants cost
+  // WITHOUT land, so an itemized land line is taken out of the calculator's total; with no land line the note says
+  // to check. Soft sources are the run's grants plus soft loans.
+  function savedDeals() {
+    var P = global.LabProjects, out = [];
+    if (!P || !P.list) return out;
+    try {
+      P.list().forEach(function (it) {
+        var pr = P.get(it.projectId);
+        (pr && pr.scenarios || []).forEach(function (sc) {
+          var a = (pr.attachments || []).filter(function (x) { return x && x.scenarioId === sc.scenarioId && x.kind === 'financials' && x.state !== 'replaced'; })[0];
+          var f = a && dealFigures(a.snapshot);
+          if (f) out.push({ id: pr.projectId + '|' + sc.scenarioId, label: pr.name + ' · ' + sc.name + ' · ' + a.label, stale: a.state === 'stale', when: a.attachedAt, f: f });
+        });
+      });
+    } catch (e) { return []; }
+    return out;
+  }
+  function fin(n) { n = Number(n); return isFinite(n) ? n : null; }
+  function dealFigures(snap) {
+    var r = snap && snap.result, fields = (snap && snap.inputs && snap.inputs.fields) || {};
+    if (!r) return null;
+    var tdc = fin(fields['dc-tdc']), byId = r.costBasis && r.costBasis.summary && r.costBasis.summary.byId;
+    var land = byId && Object.prototype.hasOwnProperty.call(byId, 'land') ? fin(byId.land) : null;
+    var eq = fin(r.equity) != null && fin(r.mortgage) != null ? r.equity + r.mortgage : null;
+    if (!(tdc > 0) || eq == null) return null;
+    var soft = (fin(r.totalGrant) || 0) + (fin(r.totalLoanPrincipal) || 0);
+    return { units: fin(r.units), tdc: Math.round(tdc - (land > 0 ? land : 0)), land: land, eq: Math.round(eq), soft: Math.round(soft), def: fin(r.deferredDevFee) != null ? Math.round(r.deferredDevFee) : null };
+  }
+  function dealPicker() {
+    var list = savedDeals();
+    if (!list.length) return '<p class="note">Take these from the deal calculator if you have run the deal. A deal saved to a project can be brought in here.</p>';
+    return '<label class="lv-field"><span>Bring in a saved deal</span><select data-lv-deal="1"><option value="">Pick a project and scenario</option>' +
+      list.map(function (d) { return '<option value="' + esc(d.id) + '">' + esc(d.label + (d.stale ? ' (out of date)' : '')) + '</option>'; }).join('') +
+      '</select><span class="hint">Fills homes, cost without land, equity and first mortgage, soft sources and deferred fee from that run. You can still change any box.</span></label>' +
+      '<p class="note" data-lv-deal-note="1"></p>';
   }
 
   // The form's fields as the address carries them. Rows added with "Add a sale" stay, filled in or not.
@@ -422,6 +510,17 @@
     if (st) st.innerHTML = findStatus(p);
   }
   document.addEventListener('change', function (ev) {
+    var pick = ev.target && ev.target.dataset && ev.target.dataset.lvDeal ? ev.target : null;
+    if (pick) {
+      var d = savedDeals().filter(function (x) { return x.id === pick.value; })[0], form = pick.closest('[data-lv-form]');
+      if (!d || !form) return;
+      var set = function (k, v) { var box = form.querySelector('[data-lv="' + k + '"]'); if (box && v != null) box.value = String(v); };
+      set('units', d.f.units); set('tdc', d.f.tdc); set('eq', d.f.eq); set('soft', d.f.soft); set('def', d.f.def);
+      var note = form.querySelector('[data-lv-deal-note]');
+      if (note) note.textContent = 'From ' + d.label + ', saved ' + String(d.when || '').slice(0, 10) + '. ' + (d.f.land > 0 ? 'The ' + money(d.f.land) + ' land line is taken out of the cost.' : 'That run has no land line, so check its total cost leaves land out.') + (d.stale ? ' The run is out of date: rerun it in Financials.' : '');
+      update(form);
+      return;
+    }
     var el = ev.target;
     if (!el.dataset || !el.dataset.lv) return;
     var form = el.closest('[data-lv-form]');
@@ -455,5 +554,5 @@
     if (first) first.focus();
   });
 
-  global.LabLandValue = { view: view, stateFrom: stateFrom, result: result, rowCount: rowCount, autoPanel: autoPanel, findSales: findSales, findStatus: findStatus, countyOf: countyOf, PRICED: PRICED, _auto: function () { return auto; } };
+  global.LabLandValue = { view: view, stateFrom: stateFrom, result: result, dealFigures: dealFigures, savedDeals: savedDeals, foundComps: foundComps, results: results, ASSESSOR: ASSESSOR, rowCount: rowCount, autoPanel: autoPanel, findSales: findSales, findStatus: findStatus, countyOf: countyOf, PRICED: PRICED, _auto: function () { return auto; } };
 })(window);

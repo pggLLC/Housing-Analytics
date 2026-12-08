@@ -224,8 +224,9 @@
         '<p class="note"><a href="#/open-deal">Open a shared deal</a> from a share link or deal file.</p>' +
         (legacy.subject || legacy.projects.length ? '<div class="callout">This browser also has records from the full market study or the older workflow pages. They are not used here unless you import them from a project page.</div>' : '') +
         '<h2>Current project tools</h2>' + list(inHub('projects', function (e) { return PROJECT_TOOLS_SKIP.indexOf(e.path) < 0; })) +
-        // CHFA's deadlines, moved here from Home's old "Due next" (paul, 5 Dec 2026; site/home.js dueSection).
-        (global.LabDue ? global.LabDue.section('developers') : '');
+        // CHFA's deadlines, moved here from Home's old "Due next" (paul, 5 Dec 2026; site/home.js dueSection), for the type
+        // picked in "What are you building?" (paul, 8 Dec 2026).
+        (global.LabDue ? global.LabDue.section('developers', rentOwnNow()) : '');
     },
     guides: function () {
       return hubHead('guides') +
