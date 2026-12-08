@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-08T12:54:10.500Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-08T13:31:52.938Z. Do not edit by hand.
 
 ---
 
@@ -2086,7 +2086,7 @@
 
 ## Test Files
 
-877 test files found.
+878 test files found.
 
 | File | Size |
 |------|------|
@@ -2149,6 +2149,7 @@
 | `test/cbp-workplace-size.test.mjs` | 4.1 KB |
 | `test/census-acs-state-tenure-field.test.js` | 1.2 KB |
 | `test/census-dashboard-scope.test.js` | 2.3 KB |
+| `test/chart-axes-legend-shapes.test.js` | 4.6 KB |
 | `test/chart-id-coherence.test.js` | 4.5 KB |
 | `test/chas-affordable-available.test.js` | 9.0 KB |
 | `test/chas-range-label.test.js` | 1.8 KB |
