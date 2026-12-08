@@ -671,3 +671,19 @@ test('the archived 2026 records show under Past elections with their certified r
     }
   }
 });
+
+test('archived candidates link the saved copy of their campaign site, not the dead live site', async (t) => {
+  const { doc } = await page(t, { ballots: LIVE_BALLOTS, candidates: LIVE_CANDIDATES, now: '2026-12-07T12:00:00Z' });
+  const hrefs = [...doc.querySelectorAll('#candidate-records a, #past-election-records a')].map((a) => a.href);
+  const archived = LIVE_CANDIDATES.candidates.filter((c) => c.archived && c.campaign_source && c.campaign_source.archive_url
+    && (!c.verification || c.verification.level !== 'reported'));
+  assert.ok(archived.length >= 10, 'the archived campaign records must be checked');
+  for (const c of archived) {
+    assert.ok(hrefs.includes(c.campaign_source.archive_url), `${c.candidate}: saved copy must be linked`);
+  }
+  assert.ok(!hrefs.some((h) => h.startsWith('https://www.victor2026.com/')), 'the closed campaign site must not be linked');
+  const fixtures = electionFixtures();
+  const { doc: before } = await page(t, { ...fixtures, now: '2026-09-27T12:00:00Z' });
+  assert.ok([...before.querySelectorAll('a')].some((a) => a.href === fixtures.candidates.candidates[0].campaign_source.url),
+    'before the election the live campaign site is linked');
+});
