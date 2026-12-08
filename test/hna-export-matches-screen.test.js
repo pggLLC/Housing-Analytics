@@ -1044,6 +1044,62 @@ async function exportAll(c) {
     }
   });
 
+  await test('a town where LEHD counts no jobs: its free summary names the data\'s year and gives no share of no jobs (Haswell, 8 Dec 2026)', async () => {
+    // Haswell's real place record: 0 jobs located there, the data's year, and no yearly series (a series of a town
+    // with no jobs is empty). The summary said "year unavailable: no LEHD data loaded" beside its 2024 job counts,
+    // and "Local jobs held by in-commuters: 0%". Fruita's page stands in for the rest; only the LEHD record differs.
+    const haswell = placeLehd['0834740'] && placeLehd['0834740'].lehd;
+    assert(haswell && haswell.C000 === 0 && Number.isFinite(haswell.year) && !Object.keys(haswell.annualEmployment || {}).length,
+      'fixture changed: Haswell is no longer a place with no LEHD jobs and no yearly series');
+    window.__HNA_summaryEdition = true;
+    window.__HNA_summaryBasics = { status: '', years: '2024\u20132034', catchUp: null, keepUp: null, tooSmall: true, accessible: null,
+      pay: { year: haswell.year, town: true, rows: [{ label: '$15,000 a year or less', jobs: 0 }, { label: '$15,000 to $40,000', jobs: 0 }, { label: 'over $40,000', jobs: 0 }] },
+      checklist: [], prop123: '', sources: 'SB24-174.' };
+    try {
+      const r = await exportAll(Object.assign({}, CASES[1], { lehd: () => haswell }));
+      const pdfText = r.pdf.join(' ');
+      assert(!/year unavailable/.test(pdfText), 'the summary PDF says the LEHD year is unavailable');
+      assert(pdfText.includes('LEHD LODES WAC ' + haswell.year), 'the summary PDF does not name LEHD LODES WAC ' + haswell.year);
+      assert(pdfText.includes('LEHD LODES8 workplace jobs, ' + haswell.year), 'the jobs section lost its year');
+      const share = sheets['SB24-174 basics'].rows.find((x) => x.k === 'Local jobs held by in-commuters');
+      assert(share && share.v === 'No share: LEHD counts no jobs here', 'a town with no jobs gets a share: ' + JSON.stringify(share));
+      assert(pdfText.includes('No share: LEHD counts no jobs here'), 'the summary PDF differs from the workbook on the share');
+    } finally {
+      delete window.__HNA_summaryEdition;
+      delete window.__HNA_summaryBasics;
+    }
+    // A real share is still printed, and a band that did not load is not read as no jobs.
+    window.__HNA_summaryEdition = true;
+    window.__HNA_summaryBasics = { status: '', years: '2024\u20132034', catchUp: null, keepUp: null, tooSmall: true, accessible: null,
+      pay: { year: 2024, town: true, rows: [{ label: '$15,000 a year or less', jobs: 0 }, { label: '$15,000 to $40,000', jobs: null }] },
+      checklist: [], prop123: '', sources: 'SB24-174.' };
+    try {
+      const r = await exportAll(CASES[1]);
+      const share = sheets['SB24-174 basics'].rows.find((x) => x.k === 'Local jobs held by in-commuters');
+      assert(share && share.v === r.data.employment.commuteRatioPct + '%', 'a missing band was read as no jobs: ' + JSON.stringify(share));
+    } finally {
+      delete window.__HNA_summaryEdition;
+      delete window.__HNA_summaryBasics;
+    }
+  });
+
+  await test('a card\'s margin line and its 5-year twin stay apart from its source in the files (Haswell\'s home value, 8 Dec 2026)', async () => {
+    // The page draws the margin and the twin as lines of their own (js/hna/hna-renderers.js applySnapshotReliability).
+    await exportAll(CASES[0]);
+    const el = document.getElementById('statHomeValueSrc');
+    const was = el.innerHTML;
+    try {
+      el.innerHTML = '<span class="acs-moe" style="display:block">\u00b1$78,885 \u00b7 use with caution (Census range $54,415 to $212,185)</span>'
+        + '<a href="#"><span style="white-space:nowrap">ACS 2024</span> <span style="white-space:nowrap">5-year DP04</span></a> \u00b7 raw floor'
+        + '<span class="acs-five" style="display:block">5-year: $120,000</span>';
+      sheets = {};
+      await window.__HNA_exportExcel(window.__HNA_buildReportData(), 't.xlsx');
+      const row = sheets.Summary.rows.find((x) => typeof x.k === 'string' && /home value/i.test(x.k));
+      const text = JSON.stringify(row);
+      assert(text.includes('$212,185) \u00b7 ACS 2024 5-year DP04 \u00b7 raw floor \u00b7 5-year: $120,000'), 'the margin, source and twin run together: ' + text.slice(0, 300));
+    } finally { el.innerHTML = was; }
+  });
+
   await test('a 0 AMI gap is exercised: Mesa\'s 60% AMI gap is 0 in the data', async () => {
     assert.strictEqual(rankOf('08077').metrics.ami_gap_60pct, 0, 'fixture changed: pick another zero-gap jurisdiction');
   });

@@ -257,6 +257,13 @@
     if (!el) return '';
     var clone = el.cloneNode(true);
     Array.prototype.forEach.call(clone.querySelectorAll('.gl-tooltip-popup'), function (n) { n.remove(); });
+    // A card's margin and its 5-year twin are lines of their own on the page (display:block), so textContent ran them
+    // into the source: "(Census range $54,415 to $212,185)ACS 2024 5-year DP04" (Haswell's free summary, 8 Dec 2026).
+    Array.prototype.forEach.call(clone.querySelectorAll('.acs-moe, .acs-five'), function (n) {
+      var doc = n.ownerDocument;
+      if (n.nextSibling) n.parentNode.insertBefore(doc.createTextNode(' \u00b7 '), n.nextSibling);
+      if (n.previousSibling) n.parentNode.insertBefore(doc.createTextNode(' \u00b7 '), n);
+    });
     return String(clone.textContent || '').replace(/\s+/g, ' ').trim();
   }
 
@@ -560,8 +567,11 @@
 
   /**
    * The LEHD LODES workplace-area (WAC) year of the data the page loaded.
-   * County files carry `wacYear`; the place blobs apportioned from them carry
-   * the same annualEmployment years, so the latest of those is the WAC year.
+   * County files carry `wacYear`; place blobs (data/hna/place-lehd.json) carry
+   * `year`, as hub/hna.js reads them. The latest annualEmployment year is the
+   * last resort: a town with no jobs located in it has none (Haswell, whose
+   * free summary said "year unavailable: no LEHD data loaded" beside its 2024
+   * job counts, 8 Dec 2026).
    * Read from the data, never a literal: the literal said 2021 while the data
    * and the page said 2023.
    */
@@ -572,7 +582,7 @@
     var i, blob;
     for (i = 0; i < keys.length; i++) {
       blob = cache[keys[i]];
-      var wy = blob ? _numOrNull(blob.wacYear) : null;
+      var wy = blob ? _numOrNull(blob.wacYear != null ? blob.wacYear : blob.year) : null;
       if (wy !== null) return wy;
     }
     for (i = 0; i < keys.length; i++) {
@@ -2120,10 +2130,12 @@
       rows: [{ label: 'Accessible and visitable (share of the 10-year need)', value: ac ? (ku && ku.parts && ku.parts.decline ? 'None needed for growth' : 'About ' + _fmtN(ac.units) + ' (' + (ac.share * 100).toFixed(1) + '% of ' + ac.base + ' have a disability)') : UNAVAILABLE },
         { label: 'Supportive', value: 'Government input needed' }] });
     var pay = b.pay;
+    // A town where LEHD counts no jobs has no share of local jobs to give: 0 of 0 is not 0% (Haswell, 8 Dec 2026).
+    var noJobs = !!(pay && pay.rows.length && pay.rows.every(function (r) { return r.jobs != null && Number(r.jobs) === 0; }));
     out.push({ title: 'Jobs and commuting', note: 'SB24-174 items: jobs by annual pay, and a share of regional need from jobs. ' + (pay ? 'LEHD LODES8 workplace jobs, ' + pay.year + (pay.town ? '; the town\u2019s pay mix comes from its census tracts.' : '.') : 'Jobs by pay did not load.') + ' LEHD source for commuting: ' + (emp.sourceLabel || emp.source || UNAVAILABLE) + '.',
       rows: (pay ? pay.rows.map(function (r) { return { label: 'Jobs paying ' + r.label, value: _fmtN(r.jobs) }; }) : []).concat([
         { label: 'Workers commuting in', value: _fmtN(emp.inCommuters) },
-        { label: 'Local jobs held by in-commuters', value: emp.commuteRatioPct != null ? emp.commuteRatioPct + '%' : UNAVAILABLE }]) });
+        { label: 'Local jobs held by in-commuters', value: noJobs ? 'No share: LEHD counts no jobs here' : emp.commuteRatioPct != null ? emp.commuteRatioPct + '%' : UNAVAILABLE }]) });
     out.push({ title: 'SB24-174 check', note: 'What the law and DOLA\u2019s guide ask an assessment to cover, and what this assessment has. Not a DOLA-approved assessment.' + (b.prop123 ? ' Prop 123: ' + b.prop123 : ''),
       rows: (b.checklist || []).map(function (r) { return { label: r.ref + ' ' + r.item, value: r.state }; }) });
     out.push({ title: 'Sources for these tables', note: b.sources, rows: [] });
