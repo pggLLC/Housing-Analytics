@@ -3,6 +3,17 @@ name: Archive, Audit, & Docs Automation
 on:
   push:
     branches: [ main ]
+  # Once a day, commit what the push runs left for it: the commit count and
+  # hash, line counts, file sizes in the generated docs, timestamps. A push run
+  # commits only what the two-hourly ci-checks on main verify as committed
+  # (scripts/audit/generated-change-can-wait.mjs decides). Committing all of it
+  # after every merge made a third of main's history this workflow's commits,
+  # each with its own Pages deploy.
+  # 05:44 UTC starts about three hours late (AGENTS.md), so it lands about
+  # 01:44 MST / 02:44 MDT, inside the 00:00-05:00 Mountain window for
+  # committing workflows. Minute :44 is used by no other workflow.
+  schedule:
+    - cron: '44 5 * * *'
   workflow_dispatch:
 
 permissions:
@@ -68,8 +79,8 @@ jobs:
             # `volatile`: not gated per-PR, because they move on nearly every
             # PR and gating them made any two open PRs conflict on
             # data/paper/figures.json, methods.html and working-paper.html.
-            # They are refreshed here, after every merge, and weekly by
-            # refresh-working-paper.yml.
+            # They are refreshed here, daily (or with any merge that also
+            # changes a checked file), and weekly by refresh-working-paper.yml.
             #
             # After compute-inventory: the paper quotes the AGENTS.md line.
             # Manifests last, in order: rebuild_manifest.py records byte
@@ -103,6 +114,16 @@ jobs:
             if git diff --cached --quiet; then
               echo "changed=false" >> "$GITHUB_OUTPUT"
               echo "Nothing to commit"
+              exit 0
+            fi
+            # After a merge, commit only if something must land now. Figures
+            # that move on every commit, timestamps and the generated docs no
+            # check reads wait for the daily run. The script answers 0 only
+            # when every staged change can wait; an error counts as "commit".
+            if [ "${{ github.event_name }}" = "push" ] \
+               && node scripts/audit/generated-change-can-wait.mjs; then
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              echo "Only changes that can wait for the daily run; not committing."
               exit 0
             fi
             git commit -m "Automated quarantine, audit, and documentation after merge"
