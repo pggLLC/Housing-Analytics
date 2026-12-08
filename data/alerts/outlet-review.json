@@ -1,15 +1,69 @@
 {
   "meta": {
-    "generated": "2026-12-07T13:57:06Z",
+    "generated": "2026-12-08T14:47:34Z",
     "method": "Housing News publishers not in data/alerts/outlet-register.json. Their stories show with an \"Unverified outlet\" tag until the outlet is ticked in the \"Outlets to review\" issue.",
     "week": {
-      "since": "2026-12-01",
-      "checked": 36,
-      "unverified": 7,
-      "weak": 1
+      "since": "2026-12-02",
+      "checked": 34,
+      "unverified": 8,
+      "weak": 2
     }
   },
   "outlets": [
+    {
+      "id": "bc0c578c32",
+      "name": "Credit Union Daily",
+      "domains": [
+        "thecudaily.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "headlines": [
+        {
+          "title": "Colorado Expands Mortgage Assistance for First Responders With Help on Down Payments, Closing Costs",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPTVJPQ0RGd2tZOFFEZGhuRHdzdHcyWUVNN0d6V2tlZlJxRXdfcnV2Q0VmNzV5UTdOdC1fTzdEb0hvWGVjcVNaVmFEN0x0ak5BV0l6M3hiWnZUeWFERjhLaTZvUmY3ZFY4YWRiRnRlYlZjVEowYkVoSlNVdjlBSE5NRGx2NGx2UXQ0RVllNU1oRXlCSHVpN2E0dlFiWnpvc3lDVXFEdS1aS3lxN0lUblFEeDNGTDVsVkh1dDQ2aTZZOA?oc=5",
+          "date": "2026-12-08"
+        }
+      ],
+      "first_listed": "2026-12-08"
+    },
+    {
+      "id": "15f72dd235",
+      "name": "WCAX",
+      "domains": [
+        "wcax.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "headlines": [
+        {
+          "title": "Vt. projects to share $7.9M in federal grants for water, housing and more",
+          "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNjFZTVRtTUV1bWU0LWVCaGN4MDN5RDFYZWpnMUlWZHRmSll2QnhVLTkzaDdWYWpmNmpiU2tUa2h6ZHo2OHFjb3FIdDNPbWQwQUh3TWdYSHpmcFZtN1AzX1ZFNnlCZkxvMEhEc00zRGJWWm9qZElNb2ZyeklOaEtYS3NnNGZGeTdicVdfSmc1VHlEZw?oc=5",
+          "date": "2026-12-07"
+        }
+      ],
+      "first_listed": "2026-12-08"
+    },
+    {
+      "id": "e682d277fd",
+      "name": "MultiState",
+      "domains": [
+        "multistate.us"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "headlines": [
+        {
+          "title": "Colorado Proposition 123 (2022): Dedicate Revenue for Affordable Housing Programs",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOQ282QUVqWHFGWWFVNUMwZmJOaXRkaENWd2RwM0N3bEgwYkN5OC1lRk5Ud2dJaEE5R01WaGxTMWRHMk1WcDlzbHVnUlpiWUlDM2VfdHByVERvTnAzYzB1Z0NkTGZoMW80ektVSFp4bVZZM2Vfd3VPNlFSbTJYbFlCQlRZb21XekhxVDQzM2oyNG9aMFd6?oc=5",
+          "date": "2026-12-07"
+        }
+      ],
+      "first_listed": "2026-12-08"
+    },
     {
       "id": "057166980f",
       "name": "New York Post",

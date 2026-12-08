@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated": "2026-12-07T13:57:06Z",
-    "as_of": "2026-12-07",
+    "generated": "2026-12-08T14:47:34Z",
+    "as_of": "2026-12-08",
     "horizon_days": 120,
     "past_days": 365,
     "categories": {
@@ -47,8 +47,8 @@
       "name": "Proposition 123 public calendar (DOLA)",
       "url": "https://cdola.colorado.gov/calendar",
       "status": "ok",
-      "listed": 46,
-      "upcoming": 2
+      "listed": 47,
+      "upcoming": 3
     },
     {
       "id": "apa_colorado",
@@ -151,6 +151,18 @@
       "url": "https://cdola.colorado.gov/calendar",
       "source": "doh",
       "category": "board"
+    },
+    {
+      "title": "Proposition 123 Unit Goal and Commitment Office Hours",
+      "start": "2026-12-16",
+      "end": null,
+      "time": "13:00",
+      "location": null,
+      "online": false,
+      "organizer": "DOLA Proposition 123",
+      "url": "https://cdola.colorado.gov/calendar",
+      "source": "prop123",
+      "category": "developer"
     },
     {
       "title": "2026 Annual Holiday Member Luncheon",
