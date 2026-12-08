@@ -1,5 +1,5 @@
 {
-  "scanTimestamp": "2026-12-07T20:43:29.630Z",
+  "scanTimestamp": "2026-12-08T19:28:48.869Z",
   "totalScanned": 2032,
   "newSourceCount": 2000,
   "existingCount": 31,
@@ -14,7 +14,7 @@
     },
     {
       "path": "data/_qa-status.json",
-      "sizeBytes": 7517,
+      "sizeBytes": 7515,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -128,7 +128,7 @@
     },
     {
       "path": "data/alerts/alerts_archive.json",
-      "sizeBytes": 3853527,
+      "sizeBytes": 3940963,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -146,7 +146,7 @@
     },
     {
       "path": "data/alerts/outlet-review.json",
-      "sizeBytes": 29121,
+      "sizeBytes": 31267,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -182,7 +182,7 @@
     },
     {
       "path": "data/audit/funding-watch.json",
-      "sizeBytes": 739541,
+      "sizeBytes": 732473,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -1304,7 +1304,7 @@
     },
     {
       "path": "data/discovery-reports/latest.json",
-      "sizeBytes": 310553,
+      "sizeBytes": 310892,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10988,7 +10988,7 @@
     },
     {
       "path": "data/news-digest/index.json",
-      "sizeBytes": 3791,
+      "sizeBytes": 4757,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11588,7 +11588,7 @@
     },
     {
       "path": "data/policy/housing-events.json",
-      "sizeBytes": 154386,
+      "sizeBytes": 154741,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11852,7 +11852,7 @@
     },
     {
       "path": "data/policy_briefs.json",
-      "sizeBytes": 951021,
+      "sizeBytes": 960975,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11870,13 +11870,13 @@
     },
     {
       "path": "data/polymarket-data.json",
-      "sizeBytes": 20508,
+      "sizeBytes": 20504,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/polymarket-history.json",
-      "sizeBytes": 274653,
+      "sizeBytes": 276896,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -12012,22 +12012,22 @@
     {
       "path": "data/car-market.json",
       "name": "Colorado Association of Realtors (CAR) — Statewide Market Summary",
-      "daysSince": 309
+      "daysSince": 310
     },
     {
       "path": "data/car-market-report-2026-02.json",
       "name": "Colorado Association of Realtors (CAR) — Monthly Market Report (Feb 2026)",
-      "daysSince": 283
+      "daysSince": 284
     },
     {
       "path": "data/car-market-report-2026-03.json",
       "name": "Colorado Association of Realtors (CAR) — Monthly Market Report (Mar 2026)",
-      "daysSince": 281
+      "daysSince": 282
     },
     {
       "path": "data/states-10m.json",
       "name": "Natural Earth / US Atlas — US State Boundaries (10m)",
-      "daysSince": 287
+      "daysSince": 288
     }
   ]
 }
