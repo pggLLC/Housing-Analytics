@@ -11,8 +11,8 @@
 // found" sentence (site/geocode.js miss(): why, and what to try next), because the Census and OpenStreetMap services are
 // outside the site; a blank result or a bare "no match" still fails.
 //
-// KNOWN lists cases that fail today and have an owner, so the check can join the quality gate now. It may only shrink:
-// when a known case starts to pass, the run says so and the line should be removed.
+// KNOWN lists cases that fail today and have an owner, so the check can join the quality gate. Empty now; it may only
+// hold a case with a named owner thread, and a known case that starts to pass says so.
 //
 // Usage: node test/tool-real-inputs.test.js            (the repository, served on localhost: the CI quality gate)
 //        BASE=https://cohoanalytics.com/ node test/tool-real-inputs.test.js   (the live site: the weekly stale sweep)
@@ -53,7 +53,7 @@ const CASES = [
   ['for-sale', 'deal-hub.html#/for-sale', [['pick', '#for-sale-q', 'Salida']], /Buyer market check: Salida/],
   ['for-sale', 'deal-hub.html#/for-sale', [['pick', '#for-sale-q', 'San Juan County']], /Buyer market check: San Juan County/],
   ['sale-deal', 'deal-hub.html#/sale-deal', [['select', 'main select', 'Mineral County']], /Price a buyer at 80% can pay\s*\$[\d,]+/],
-  ['land-value', 'opportunities-hub.html#/opportunity/land-value', [['fill', 'main input[type=text]', '325 E Aspen Ave, Fruita, CO'], ['click', 'Find sales near this site']], 'landSales', true],
+  ['land-value', 'opportunities-hub.html#/opportunity/land-value', [['fill', 'main input[type=text]', '325 E Aspen Ave, Fruita, CO'], ['fill', 'main input[type=number]', '3'], ['click', 'Find sales near this site']], /vacant-land sales within [\d.]+ miles|sold for a middle of \$[\d,]+ an acre/, true],
   ['commuting', 'opportunities-hub.html#/opportunity/commuting', [['select', 'main select', 'Fruita']], /Fruita \(city\): [\d,]+ of its [\d,]+ jobs/],
   ['ic-summary', 'deal-hub.html#/ic-summary', [['select', '#ic-g', 'Hinsdale County']], /one-page view of Hinsdale County/],
   ['data-map', 'data-hub.html#/data/map', [['fill', '#dm-q', 'Salida'], ['click', 'Find']], /around Salida/],
@@ -66,12 +66,6 @@ const CASES = [
 ];
 // Fails today, with an owner. Shrink only.
 const KNOWN = {
-  'land-value 325 E Aspen Ave, Fruita, CO': 'Land value address search finds no sales (thread "Fix land value address search", 8 Dec 2026)',
-};
-// Answers that live in form fields, not text: a name here runs in the page and returns true for a useful answer.
-const PAGE_CHECKS = {
-  // Land value fills the recent-sales table from county records: a found sale puts a price in Sale 1.
-  landSales: () => [...document.querySelectorAll('main input')].some((i) => /^Sale 1 price/i.test(i.getAttribute('aria-label') || (i.labels && i.labels[0] && i.labels[0].textContent) || '') && /\d/.test(i.value)),
 };
 const BAD = /\bNaN\b|\bundefined\b|\[object Object\]|\bInfinity\b/;
 
@@ -126,14 +120,12 @@ async function run(browser, c) {
     await page.goto(BASE + route, { waitUntil: 'load', timeout: 45000 });
     for (const s of steps) await step(page, s);
     // Wait for the answer (or the address-miss sentence), up to 40 s: slow data and the geocoders included.
-    const fn = typeof want === 'string' ? PAGE_CHECKS[want] : null;
-    const wantRe = fn ? /$^/ : want;
-    await page.waitForFunction(([w, m, a, f]) => {
+    await page.waitForFunction(([w, m, a]) => {
       const t = (document.querySelector('main') || document.body).innerText;
-      return (f ? (0, eval)('(' + f + ')')() : new RegExp(w[0], w[1]).test(t)) || (a && new RegExp(m[0], m[1]).test(t));
-    }, [[wantRe.source, wantRe.flags], [MISS.source, MISS.flags], !!address, fn ? fn.toString() : null], { timeout: 40000 }).catch(() => {});
+      return new RegExp(w[0], w[1]).test(t) || (a && new RegExp(m[0], m[1]).test(t));
+    }, [[want.source, want.flags], [MISS.source, MISS.flags], !!address], { timeout: 40000 }).catch(() => {});
     text = await page.evaluate(() => (document.querySelector('main') || document.body).innerText);
-    const good = fn ? await page.evaluate(fn) : want.test(text);
+    const good = want.test(text);
     if (good) why = '';
     else if (address && MISS.test(text)) why = '';
     else if (/Loading/.test(text)) why = 'still loading after 40 s';
@@ -143,7 +135,7 @@ async function run(browser, c) {
     if (bad) why = 'shows "' + bad + '"';
   } catch (e) { why = 'error: ' + e.message.split('\n')[0]; }
   await page.close();
-  return { name, why, missed: address && MISS.test(text) && !why && !(typeof want !== 'string' && want.test(text)), errors };
+  return { name, why, missed: address && MISS.test(text) && !why && !want.test(text), errors };
 }
 
 (async () => {
