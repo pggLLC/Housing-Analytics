@@ -441,7 +441,7 @@
       '<h2>Profile</h2><div class="metrics">' +
       metric('People', num(m.population)) + metric('Median household income', money(m.median_hh_income)) + metric('Median rent', money(m.gross_rent_median), 'Rent plus utilities, a month') +
       metric('Renters paying 30%+', pct1(m.pct_cost_burdened)) + metric('Households renting', pct1(m.pct_renters)) +
-      metric('Homes needed in 20 years', num(m.future_units_needed_20yr), m.incommuter_need_units != null ? num(m.future_units_growth_20yr) + ' for growth, ' + num(m.incommuter_need_units) + ' for in-commuters' : '') + '</div>' +
+      (function (n) { return metric(n.decline ? n.label : 'Homes needed in 20 years', num(m.future_units_needed_20yr), n.decline ? n.note : m.incommuter_need_units != null ? num(m.future_units_growth_20yr) + ' for growth, ' + num(m.incommuter_need_units) + ' for in-commuters' : ''); })(global.LabHna.needTwenty(m.future_units_needed_20yr)) + '</div>' +
       T.source('HNA ranking: Census ACS, State Demography Office, HUD CHAS, LEHD', '#/place/' + g, String(d.ranking.metadata.generatedAt).slice(0, 10)) +
       '<h2>Demand by income</h2>' + (amiRows.length ? UI.table('ic-ami', 'Renters and homes in each income band, and the shortage up to it', [
         { key: 'band', label: 'Income band' },

@@ -199,12 +199,22 @@
   }
 
   // What the land can carry: the land value tool, opened with this scenario's homes, cost and sources.
+  // The land tool wants cost WITHOUT land, so an itemized land line comes out of the total (as the land tool's
+  // own "Bring in a saved deal" does), and soft sources are the run's grants plus soft loans.
   function landLink(r, d) {
-    var tdc = Number(d.fields['dc-tdc']);
-    if (!known(r.equity) || !known(r.mortgage) || !(tdc > 0)) return '';
-    var q = 'units=' + r.units + '&tdc=' + Math.round(tdc) + '&eq=' + Math.round(r.equity + r.mortgage) + (known(r.deferredDevFee) ? '&def=' + Math.round(r.deferredDevFee) : '');
+    var tdc = Number(d.fields['dc-tdc']), byId = r.costBasis && r.costBasis.summary && r.costBasis.summary.byId;
+    var land = byId && known(byId.land) && byId.land > 0 ? byId.land : 0;
+    var grants = known(r.impactGrant) ? r.impactGrant : r.totalGrant;
+    // Every figure must be known, or the land tool would show an incomplete stack as an answer.
+    if (!(tdc > 0) || !known(r.gap) || !known(grants) || !known(r.totalLoanPrincipal) || !known(r.deferredDevFee)) return '';
+    var soft = grants + r.totalLoanPrincipal;
+    // All credit equity plus the mortgage, read off the engine's own gap (cost less every source), as the land
+    // tool's "Bring in a saved deal" reads it.
+    var eq = tdc - r.gap - soft - r.deferredDevFee;
+    tdc -= land;
+    var q = 'units=' + r.units + '&tdc=' + Math.round(tdc) + '&eq=' + Math.round(eq) + (soft > 0 ? '&soft=' + Math.round(soft) : '') + '&def=' + Math.round(r.deferredDevFee);
     return '<section class="fin-section" aria-labelledby="fin-land"><h2 id="fin-land">What the land can carry</h2>' +
-      '<p>Before negotiating a land price: the most this deal can pay for the site and still close, set against what nearby land sales say it is worth. The land value tool opens with this scenario’s ' + esc(String(r.units)) + ' homes, ' + esc(money(tdc)) + ' cost and ' + esc(money(r.equity + r.mortgage)) + ' in equity and first mortgage; add the acres and any sales you know.</p>' +
+      '<p>Before negotiating a land price: the most this deal can pay for the site and still close, set against what nearby land sales say it is worth. The land value tool opens with this scenario’s ' + esc(String(r.units)) + ' homes, ' + esc(money(tdc)) + ' cost' + (land ? ' without its ' + esc(money(land)) + ' land line' : '') + ', ' + (soft > 0 ? esc(money(soft)) + ' in soft sources' : 'no soft sources') + ' and ' + esc(money(eq)) + ' in credit equity and first mortgage; add the acres and any sales you know.</p>' +
       '<div class="actions"><a class="button-link secondary" href="#/opportunity/land-value?' + esc(q) + '">Open the land value tool</a></div></section>';
   }
 

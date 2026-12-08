@@ -436,17 +436,46 @@
     { date: '2026-12-31', title: 'Local housing needs assessments due', who: 'Towns and counties (SB24-174)', aud: 'towns', url: SB174, src: 'C.R.S. 24-32-3703(1)(a)' },
     { date: '2028-01-01', title: 'Housing action plans due', who: 'Towns and counties (SB24-174)', aud: 'towns', url: SB174, src: 'C.R.S. 24-32-3705(1)(a)' }
   ];
+  // Deal deadlines by what is being built (paul, 8 Dec 2026: "when selecting a different type, the deadlines stay focused on
+  // LIHTC"). CHFA's tax credit rounds come from its QAP calendar file and serve tax credit rentals; these come from each
+  // program's own dated page, read 8 Dec 2026, quoted in each row's note. types: the "What are you building?" choices
+  // (site/shell.js RENT_OWN) a row is for. A row whose page does not say which homes it funds is marked unconfirmed.
+  var MIHTC27 = 'https://www.chfainfo.com/getContentAsset/c6cee66f-3aee-4757-9da2-be778f946f76/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-MIHTC-AllocationPlan.pdf?language=en-US';
+  var DEAL_DUE = [
+    // "The round will close on Wednesday, December 16th, at 5:00pm MT" (Strategic Investment Round; "This equity cannot be
+    // paired with federal or state Housing Tax Credit equity"). Middle-income multifamily rental is eligible.
+    { date: '2026-12-16', title: 'Prop 123 Equity: Strategic Investment Round closes, 5pm MT', who: 'Middle-income rentals, without tax credits', types: ['middle-income-rental', 'mixed'],
+      url: 'https://coloradoaffordablehousingfinancingfund.com/equity/', src: 'Prop 123 Equity page, updated 24 Nov 2026' },
+    // Prop 123 Land Banking's rural round is left out: CHFA closed it early on 30 Nov 2026 ("Due to demand and funding
+    // availability"), and the all-projects round has no dated opening yet (paul, 8 Dec 2026).
+    // "Letters of Intent for the January 2027 funding round are due on December 1, 2026 ... applications are due January
+    // 15, 2027". The bulletin does not say which kinds of homes the round funds.
+    { date: '2027-01-15', title: 'Division of Housing January 2027 round: applications due', who: 'Unconfirmed for homes for sale: the notice does not say which homes the round funds', types: ['for-sale', 'mixed'],
+      url: 'https://content.govdelivery.com/bulletins/gd/CODOLA-431839f?wgt_ref=CODOLA_WIDGET_2', src: 'Division of Housing update, 3 Nov 2026' },
+    // "Letter of Intent Deadline March 15, 2027, by 5:00pm MT"; "Application Deadline May 17, 2027, by 5:00pm MT".
+    { date: '2027-03-15', title: 'Middle-income credit (MIHTC): letters of intent due, 5pm MT', who: 'Middle-income rentals, 80% to 120% AMI', types: ['middle-income-rental', 'mixed'], url: MIHTC27, src: 'CHFA 2027 MIHTC Allocation Plan, adopted 19 Nov 2026' },
+    { date: '2027-05-17', title: 'Middle-income credit (MIHTC): applications due, 5pm MT', who: 'Middle-income rentals, 80% to 120% AMI', types: ['middle-income-rental', 'mixed'], url: MIHTC27, src: 'CHFA 2027 MIHTC Allocation Plan, adopted 19 Nov 2026' }
+  ];
+  // What each choice is called in the heading, and what is known not to be on record.
+  var TYPE_NAME = { 'lihtc-rental': 'tax credit rentals', 'middle-income-rental': 'middle-income rentals', 'for-sale': 'homes for sale', mixed: 'rentals and homes for sale' };
+  var TYPE_GAP = { 'for-sale': 'No dated 2027 round was found for the Prop 123 Affordable Homeownership Program, land trust grants or down payment help. <a href="https://cdola.colorado.gov/prop123-funding-opportunities">DOLA’s Prop 123 funding page</a> lists the programs.' };
   var CAL_FILES = { qap: 'data/chfa-qap-calendar.json', events: 'data/policy/housing-events.json', law: 'data/policy/tax-credit-legislation.json', watch: 'data/policy/policy-watch.json' };
   function isoDay(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function daysTo(day, today) { return Math.round((Date.parse(day + 'T12:00:00') - Date.parse(today + 'T12:00:00')) / 86400000); }
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  function dueAll(cal, today) {
+  // deal: also the program rows Build a deal sorts by type (DEAL_DUE); Home's Coming up keeps to the calendar files.
+  function dueAll(cal, today, deal) {
     var picked = (global.LabCalendar ? global.LabCalendar.entries(cal) : []).filter(function (x) {
       if (!x.date || x.date < today || !x.url) return false;
       if (x.agency === 'CHFA') return x.kind === 'round' && /Letter of Intent due|application deadline/i.test(x.title);
       return /Proposition 123/.test(x.agency) && x.kind === 'deadline';
-    }).map(function (x) { var dev = x.agency === 'CHFA'; return { date: x.date, title: plainDue(x), who: dev ? 'Tax credit developers' : 'Towns and counties with a Prop 123 commitment', aud: dev ? 'developers' : 'towns', url: x.url, src: dev ? 'CHFA 2027–28 QAP calendar' : 'DOLA Proposition 123' }; });
-    var all = LAW_DUE.filter(function (x) { return x.date >= today; }).concat(picked).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    }).map(function (x) {
+      var dev = x.agency === 'CHFA', mi = dev && /MIHTC/.test(x.title);
+      return { date: x.date, title: plainDue(x), who: dev ? (mi ? 'Middle-income rentals, 80% to 120% AMI' : 'Tax credit developers') : 'Towns and counties with a Prop 123 commitment', aud: dev ? 'developers' : 'towns',
+        types: dev ? (mi ? ['middle-income-rental', 'mixed'] : ['lihtc-rental', 'mixed']) : null, url: x.url, src: dev ? 'CHFA 2027–28 QAP calendar' : 'DOLA Proposition 123' };
+    });
+    deal = (deal ? DEAL_DUE : []).filter(function (x) { return x.date >= today; }).map(function (x) { return Object.assign({ aud: 'developers' }, x); });
+    var all = LAW_DUE.filter(function (x) { return x.date >= today; }).concat(picked, deal).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
     var seen = {};
     return all.filter(function (x) { var k = x.date + x.title; if (seen[k]) return false; seen[k] = 1; return true; });
   }
@@ -496,12 +525,15 @@
   }
   // Every coming deadline for one group (aud: towns or developers), each with its date, days left and source, and a line
   // to the other group's deadlines. id="deadlines", so "?at=deadlines" opens on it.
-  function dueSection(aud) {
+  // type: Build a deal's "What are you building?" choice. With one, only its deadlines show; with none, every row shows.
+  function dueSection(aud, type) {
     var c = UI.load(CAL_FILES);
     if (!c.data || !AUD[aud]) return '';
-    var today = isoDay(new Date()), list = dueAll(c.data, today).filter(function (x) { return x.aud === aud; });
+    if (!TYPE_NAME[type] || aud !== 'developers') type = null;
+    var today = isoDay(new Date()), list = dueAll(c.data, today, true).filter(function (x) { return x.aud === aud && (!type || (x.types || []).indexOf(type) > -1); });
     var other = AUD_PAGE[aud === 'towns' ? 'developers' : 'towns'];
-    return '<section class="due-rows" id="deadlines" aria-labelledby="h-deadlines"><h2 id="h-deadlines">Deadlines ' + esc(AUD[aud].toLowerCase()) + '</h2>' +
+    return '<section class="due-rows" id="deadlines" aria-labelledby="h-deadlines"' + (type ? ' data-due-type="' + esc(type) + '"' : '') + '><h2 id="h-deadlines">Deadlines ' + esc(type ? 'for ' + TYPE_NAME[type] : AUD[aud].toLowerCase()) + '</h2>' +
+      (aud === 'developers' ? '<p class="note">' + (type ? 'For what you picked above. Pick another type to see its deadlines.' : 'Pick what you are building above to see only its deadlines.') + '</p>' : '') +
       (list.length ? '<ol>' + list.map(function (x) {
         var n = daysTo(x.date, today), p = x.date.split('-');
         return '<li><span class="hd-date"><b>' + Number(p[2]) + ' ' + MON[Number(p[1]) - 1] + '</b> ' + p[0] + '</span>' +
@@ -509,6 +541,7 @@
           '<span class="hd-left">' + dayCount(n) + '</span>' +
           '<a class="hd-src" href="' + esc(x.url) + '">' + esc(x.src) + '</a></li>';
       }).join('') + '</ol>' : '<p class="note">No dates on record ahead of today.</p>') +
+      (type && TYPE_GAP[type] ? '<p class="note">' + TYPE_GAP[type] + '</p>' : '') +
       '<p class="hd-all"><a href="' + esc(other.href) + '">Deadlines ' + esc(AUD[aud === 'towns' ? 'developers' : 'towns'].toLowerCase()) + ' are on ' + esc(other.label) + ' →</a> · <a href="#/calendar">Every date on the calendar →</a></p></section>';
   }
   // On a picked town's card: where it stands on Prop 123, from DOLA's own lists (data/policy/prop123_jurisdictions.json,
@@ -1208,5 +1241,5 @@
   Shell.views.home = home;
   Shell.views.assistance = assistance;
   global.LabDue = { section: dueSection, FILES: CAL_FILES };
-  global.LabHome = { placeSquare: placeSquare, longDate: longDate, afterSquare: afterSquare, dueList: dueList, dueAll: dueAll, comingList: comingList, mergeTitles: mergeTitles, plainDue: plainDue, duesFor: duesFor, LAW_DUE: LAW_DUE, home: home, firstMatch: firstMatch, homeHref: homeHref, QUICK: QUICK, DOORS: DOORS, assistance: assistance, notFound: notFound, privacy: privacy, search: search, searchRecords: searchRecords, rankSearch: rankSearch, COUNTY_FIPS: COUNTY_FIPS, sitemap: sitemap, shareCard: shareCard, TOOLS: TOOLS, RENT: RENT, STEPS: STEPS, SITEMAP: SITEMAP, homeFigures: homeFigures, HOME_FILES: HOME_FILES, stateSummary: stateSummary };
+  global.LabHome = { placeSquare: placeSquare, longDate: longDate, afterSquare: afterSquare, dueList: dueList, dueAll: dueAll, DEAL_DUE: DEAL_DUE, comingList: comingList, mergeTitles: mergeTitles, plainDue: plainDue, duesFor: duesFor, LAW_DUE: LAW_DUE, home: home, firstMatch: firstMatch, homeHref: homeHref, QUICK: QUICK, DOORS: DOORS, assistance: assistance, notFound: notFound, privacy: privacy, search: search, searchRecords: searchRecords, rankSearch: rankSearch, COUNTY_FIPS: COUNTY_FIPS, sitemap: sitemap, shareCard: shareCard, TOOLS: TOOLS, RENT: RENT, STEPS: STEPS, SITEMAP: SITEMAP, homeFigures: homeFigures, HOME_FILES: HOME_FILES, stateSummary: stateSummary };
 })(window);

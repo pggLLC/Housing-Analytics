@@ -276,7 +276,7 @@
     }) + tractSection(params, s, g) : T.head({
       kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Market check', href: '#/market' }]), title: 'Rental market check: ' + s.entry.label, step: freeStep('#/market', g),
       answer: 'This checks the market around ' + esc(s.entry.label) + ', the place you are working on (no site picked). <a href="#/market?pick=1">Change area</a><br>Who rents here, what they can pay, how rents compare with what a tax credit home can charge, how much tax credit housing the county has, and the capture rate a project would need.',
-      meta: '<span class="scope-tag">Free screen, not a market study</span> Town figures are for ' + esc(s.entry.label) + '. Supply and the tax credit rent limit are county-wide, the closest public stand-in for a market area.',
+      meta: '<span class="scope-tag">Free screen, not a market study</span> ' + (s.isCounty ? 'Figures are for ' + esc(s.entry.label) + ', the closest public stand-in for a market area.' : 'Town figures are for ' + esc(s.entry.label) + '. Supply and the tax credit rent limit are county-wide, the closest public stand-in for a market area.'),
       facts: facts
     });
     return head +

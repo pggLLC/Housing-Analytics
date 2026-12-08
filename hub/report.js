@@ -59,7 +59,7 @@
       '<p class="rpt-date">Public data as of ' + esc(dated) + '</p><p class="rpt-edition">Free edition</p>' +
       tiles([
         tile('Renter households', s.place ? num(s.place.rec.renter_households_total) : null, 'Source: Census ACS 2020–2024'),
-        tile('Homes needed, 20 years', v('future_units_needed_20yr') != null ? num(v('future_units_needed_20yr')) : null, 'Source: ' + (srcOf(s, 'future_units_needed_20yr') || 'COHO HNA')),
+        (function (x, n) { return tile(n.label, x != null ? num(x) : null, (n.note ? n.note + ' ' : '') + 'Source: ' + (srcOf(s, 'future_units_needed_20yr') || 'COHO HNA')); })(v('future_units_needed_20yr'), global.LabHna.needTwenty(v('future_units_needed_20yr'))),
         tile('Data strength', grade ? STRENGTH[grade] : null, 'Basis: Census survey margins', 'The margins file did not load.')
       ]) +
       '<h3>What is inside</h3><ol class="rpt-contents"><li>Households and homes</li><li>Who can afford what</li><li>Twenty-year need</li><li>Rental market</li><li>Notes on missing figures and sources</li></ol>';
