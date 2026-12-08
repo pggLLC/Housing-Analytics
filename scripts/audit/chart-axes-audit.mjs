@@ -22,8 +22,10 @@
  *   Blank labels — any SVG <text> with text content but no rendered box
  *     (an HTML element inside SVG text renders nothing).
  *   Legends — two entries with different labels whose swatches are the same
- *     color and dash, in a Chart.js legend or in any HTML legend (a class
- *     naming "legend", one small colored swatch per entry), fail. So does a
+ *     color, dash and shape, in a Chart.js legend or in any HTML legend (a
+ *     class naming "legend", one small colored swatch per entry), fail. A
+ *     swatch's shape is a box, a dot or a line; a box and a dot of one color
+ *     are two symbols (a map's shaded area and its points, #3322). So does a
  *     Chart.js legend entry whose color the canvas cannot draw. On
  *     2026-10-11 every policy event under the economic-dashboard.html charts
  *     shared one indigo, and three map-marker categories shared one amber.
@@ -109,7 +111,8 @@ function listPages() {
 }
 
 // Runs in the page. Returns { checked: [...ids], failures: [{chart, problem}] }.
-function inspectPage() {
+// Exported so test/chart-axes-legend-shapes.test.js can run it on fixtures.
+export function inspectPage() {
   const checked = [];
   const failures = [];
   const visible = (el) => {
@@ -172,8 +175,8 @@ function inspectPage() {
   });
 
   // Legends: entries a reader cannot tell apart. Two entries with different
-  // labels whose swatches are the same color (and the same dash) carry no
-  // information, which is how ten policy events on economic-dashboard.html
+  // labels whose swatches are the same color (and the same dash and shape)
+  // carry no information, which is how ten policy events on economic-dashboard.html
   // all drew in one indigo (2026-10-11). Colors are compared in CIE Lab;
   // a distance under LEGEND_MIN_DELTA_E reads as the same color.
   const LEGEND_MIN_DELTA_E = 20;
@@ -216,6 +219,11 @@ function inspectPage() {
     for (let i = 0; i < items.length; i++) {
       for (let j = i + 1; j < items.length; j++) {
         if (items[i].text === items[j].text || (items[i].dash || '') !== (items[j].dash || '')) continue;
+        // A box and a dot (or a line) are different symbols even in one color:
+        // the transit map keys its shaded area with an outlined square and its
+        // stops with a small dot (#3322). Compared only when both shapes are
+        // known, so an unknown shape can never excuse a same-color pair.
+        if (items[i].shape && items[j].shape && items[i].shape !== items[j].shape) continue;
         if (deltaE(items[i].lab, items[j].lab) < LEGEND_MIN_DELTA_E) group[find(j)] = find(i);
       }
     }
@@ -258,6 +266,13 @@ function inspectPage() {
   // HTML legends: a container whose class names a legend. Each small colored
   // swatch in it (a box, or a shape in a small inline SVG) marks one entry,
   // and the entry is the swatch's nearest ancestor that carries text.
+  // A swatch's shape from its drawn box: a line (one side 3px or less), a dot
+  // (corners rounded to half its short side) or a box.
+  const shapeOf = (w, h, radius) => {
+    const short = Math.min(w, h);
+    if (short <= 3) return 'line';
+    return radius >= short / 2 - 0.5 ? 'dot' : 'box';
+  };
   const swatchOf = (el) => {
     if (el.closest('button')) return null; // toggle chevrons, not keys
     const cs = getComputedStyle(el);
@@ -270,16 +285,23 @@ function inspectPage() {
       const fill = cs.fill === 'none' ? null : toRgba(cs.fill);
       const stroke = cs.stroke === 'none' ? null : toRgba(cs.stroke);
       const f = fill && fill[3] * parseFloat(cs.fillOpacity || 1) >= 0.5 ? fill : (stroke || fill);
-      return f && f[3] > 0.05 && !same(f) ? { at: svg, rgb: onWhite(f) } : null;
+      const t = el.tagName.toLowerCase();
+      let shape = '';
+      if (t === 'circle' || t === 'ellipse') shape = 'dot';
+      else if (t === 'line' || t === 'polyline') shape = 'line';
+      else if (t === 'rect') { const b = el.getBBox(); shape = shapeOf(b.width, b.height, parseFloat(el.getAttribute('rx')) || 0); }
+      return f && f[3] > 0.05 && !same(f) ? { at: svg, rgb: onWhite(f), shape } : null;
     }
     const r = el.getBoundingClientRect();
     if (!r.width || r.width > 24 || r.height > 24) return null;
     const bg = toRgba(cs.backgroundColor);
     const bc = parseFloat(cs.borderTopWidth) >= 1 && cs.borderTopStyle !== 'none' ? toRgba(cs.borderTopColor) : null;
     const dash = cs.borderTopStyle === 'dashed' || cs.borderTopStyle === 'dotted' ? cs.borderTopStyle : '';
+    const rad = cs.borderTopLeftRadius || '0';
+    const shape = shapeOf(r.width, r.height, /%$/.test(rad) ? parseFloat(rad) / 100 * Math.min(r.width, r.height) : parseFloat(rad) || 0);
     // A faint wash inside a solid outline reads as the outline, as on a map.
-    if (bc && bc[3] >= 0.5 && !same(bc) && (!bg || bg[3] < 0.5)) return { at: el, rgb: onWhite(bc), dash };
-    if (bg && bg[3] > 0.05) return { at: el, rgb: onWhite(bg), dash };
+    if (bc && bc[3] >= 0.5 && !same(bc) && (!bg || bg[3] < 0.5)) return { at: el, rgb: onWhite(bc), dash, shape };
+    if (bg && bg[3] > 0.05) return { at: el, rgb: onWhite(bg), dash, shape };
     return null;
   };
   document.querySelectorAll('[class*="legend"]').forEach((box) => {
@@ -299,7 +321,7 @@ function inspectPage() {
     const chart = box.parentElement && box.parentElement.querySelector('canvas[id], svg[id]');
     const host = box.closest('[id]');
     const id = 'legend' + (box.id ? '#' + box.id : chart ? '[' + chart.id + ']' : host ? '#' + host.id : '') + '.' + String(box.getAttribute('class')).trim().split(/\s+/)[0];
-    checkLegend(id, [...entries].map(([el, sw]) => ({ text: el.innerText.trim().replace(/\s+/g, ' ').slice(0, 60), rgb: sw.rgb, dash: sw.dash })));
+    checkLegend(id, [...entries].map(([el, sw]) => ({ text: el.innerText.trim().replace(/\s+/g, ' ').slice(0, 60), rgb: sw.rgb, dash: sw.dash, shape: sw.shape })));
   });
 
   return { checked, failures, legends };
@@ -393,4 +415,7 @@ async function main() {
   process.exit(failed ? 1 : 0);
 }
 
-main().catch((err) => { console.error(err); process.exit(2); });
+// Run the audit only when this file is the command, not when a test imports inspectPage.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => { console.error(err); process.exit(2); });
+}
