@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-08T16:19:57.818Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-08T16:27:09.153Z. Do not edit by hand.
 
 ---
 
@@ -2086,7 +2086,7 @@
 
 ## Test Files
 
-880 test files found.
+881 test files found.
 
 | File | Size |
 |------|------|
@@ -2166,7 +2166,7 @@
 | `test/chfa-round-two-brief.test.mjs` | 7.4 KB |
 | `test/chrome-working-place.test.mjs` | 5.3 KB |
 | `test/ci-tools-are-declared.test.mjs` | 9.3 KB |
-| `test/ci-verifies-bot-commits.test.js` | 5.4 KB |
+| `test/ci-verifies-bot-commits.test.js` | 5.8 KB |
 | `test/co-construction-labor-cost.test.js` | 15.8 KB |
 | `test/co-developer-funding-guide.test.js` | 12.3 KB |
 | `test/co-historical-allocations.test.js` | 12.9 KB |
@@ -2370,6 +2370,7 @@
 | `test/funding-links-land-on-funding.test.js` | 2.0 KB |
 | `test/funding-rounds-clock.test.js` | 4.6 KB |
 | `test/funding-vs-need.test.mjs` | 20.6 KB |
+| `test/generated-change-can-wait.test.mjs` | 9.4 KB |
 | `test/geo-config-county-consistency.test.js` | 2.7 KB |
 | `test/geography-naming.test.js` | 22.7 KB |
 | `test/geography-registry-phantoms.test.js` | 6.4 KB |
@@ -2981,7 +2982,7 @@
 |------|------|
 | `.github/workflows/a11y-audit.yml` | 4.1 KB |
 | `.github/workflows/accessibility.yml` | 5.3 KB |
-| `.github/workflows/archive-audit-post-merge.yml` | 7.7 KB |
+| `.github/workflows/archive-audit-post-merge.yml` | 9.0 KB |
 | `.github/workflows/audit-endpoints.yml` | 14.6 KB |
 | `.github/workflows/backfill-hna-extended-acs-cache.yml` | 5.2 KB |
 | `.github/workflows/backfill-hna-household-occupation.yml` | 4.6 KB |
