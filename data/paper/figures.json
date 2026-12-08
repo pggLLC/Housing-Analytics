@@ -1,10 +1,10 @@
 {
-  "generated_from_commit": "f7b9bd0591",
+  "generated_from_commit": "acd3b70402",
   "repo": {
     "ref": "origin/main",
     "first_commit": "2026-02-20",
     "last_commit": "2026-12-08",
-    "total_commits": 10918,
+    "total_commits": 10920,
     "partial_month": "2026-12",
     "commits_by_month": [
       {
@@ -59,8 +59,8 @@
       },
       {
         "month": "2026-12",
-        "commits": 513,
-        "pct_of_peak": 32.8
+        "commits": 515,
+        "pct_of_peak": 32.9
       }
     ]
   },
@@ -325,7 +325,7 @@
     }
   },
   "methods": {
-    "extracted_at_commit": "f7b9bd0591",
+    "extracted_at_commit": "acd3b70402",
     "ranking": {
       "source_file": "scripts/hna/build_ranking_index.py",
       "axis_weights": {
