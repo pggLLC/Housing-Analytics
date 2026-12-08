@@ -71,6 +71,9 @@ if (flag('--list')) {
 }
 
 const inActions = process.env.GITHUB_ACTIONS === 'true';
+// Workflow-command escaping, as @actions/core does it: script names carry ':'.
+const escapeData = (v) => String(v).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+const escapeProperty = (v) => escapeData(v).replace(/:/g, '%3A').replace(/,/g, '%2C');
 const seconds = (ms) => `${(ms / 1000).toFixed(1)}s`;
 const bail = flag('--bail');
 const results = [];
@@ -92,7 +95,7 @@ for (const part of selected) {
     results.push({ part, step, ok, code, ms });
     if (!ok) {
       const msg = `npm run ${step} failed (${typeof code === 'number' ? `exit ${code}` : code}) after ${seconds(ms)}`;
-      if (inActions) console.log(`::error title=${part}: ${step}::${msg}`);
+      if (inActions) console.log(`::error title=${escapeProperty(`${part}: ${step}`)}::${escapeData(msg)}`);
       else console.error(`  ✗ ${msg}`);
       if (bail) break outer;
     }

@@ -69,6 +69,7 @@ test:hna-transit-zone
 test:transit-zone-map
 test:assessor-sales-tracts
 test:generated-change-can-wait
+test:run-ci-suite
 
 [part-2]
 test:hna-ownership-strategy

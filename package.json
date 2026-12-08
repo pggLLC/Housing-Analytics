@@ -40,6 +40,7 @@
     "ci:part-6": "node scripts/run-ci-suite.mjs --part 6",
     "ci:part-7": "node scripts/run-ci-suite.mjs --part 7",
     "ci:part-8": "node scripts/run-ci-suite.mjs --part 8",
+    "test:run-ci-suite": "node test/run-ci-suite.test.mjs",
     "test:quality-gate": "node test/quality-gate.test.js",
     "test:tool-real-inputs": "node test/tool-real-inputs.test.js",
     "test:page-consistency": "node test/page-consistency.test.js",
