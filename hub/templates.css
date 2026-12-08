@@ -2497,6 +2497,5 @@ nav.step-path ol > li.sp-current > .sp-box::before { margin: 0 0 8px; height: 6p
 }
 /* The lab's "opens the live site" arrow beside a step name stays inside the name's line (the port draws no arrow). */
 :root:not(#_) nav.step-path .sp-title .live-tag { display: inline; line-height: 1; padding-block: 0; vertical-align: baseline; }
-/* Visited, not done (paul's card, 6 Dec 2026): a step opened for this place has a plain line in the done colour and
-   no check; the green check is only for a step with a saved result. */
-nav.step-path ol > li.sp-visited > .sp-box::before { background: var(--good); }
+/* Three states only (paul, 8 Dec 2026, the USWDS step indicator): done = green line + check, this step = thick line +
+   bold name, not done = grey. No "visited" fill. */

@@ -3280,7 +3280,7 @@
     return global.LabTpl.head({
       kind: 'place', crumbs: global.LabTpl.trail('places', entry.label, [{ label: 'Find a place', href: '#/places' }]), title: entry.label,
       visual: locator(geoid, entry.label, fips, county, shared.data.counties),
-      answer: 'Housing needs assessment' + (county && county !== entry.label ? ' \u00b7 ' + esc(county) : ''),
+      answer: esc(coverLine(geoid, entry.label, county)),
       // The Summary answers first (fresh-eyes review, 23 Nov 2026: five controls sat above the first fact on a phone);
       // its data strength, ranges and labels fold together under the facts. The chapters keep them up top.
       aside: tab === 'summary' ? '' : tools,
@@ -3348,6 +3348,22 @@
   // Where the place is: Colorado's counties, its county filled, a town marked by a dot at its Census Gazetteer
   // centroid (data/co-place-centroids.json, the file the Finder map uses). Big visual pass (paul 11-06).
   var CENTROIDS = { cen: 'data/co-place-centroids.json' };
+  // What the assessment covers, said once under the title (paul, 8 Dec 2026: "is the attached HNA fruita or mesa
+  // county ... the message is unclear"). A town's line names its kind from the Census Gazetteer name it carries
+  // (data/co-place-centroids.json: "Fruita city", "Palisade town", "Clifton CDP") and the county it sits in; a
+  // county's line says it is the whole county. Before the file loads, the line names the place and its county.
+  function placeKind(geoid) {
+    var c = global.LabUI.load(CENTROIDS), p = c.data && c.data.cen && c.data.cen.byGeoid && c.data.cen.byGeoid[geoid];
+    var m = p && /\s(city and county|city|town|CDP)$/.exec(String(p.name || ''));
+    return m ? m[1] : '';
+  }
+  function coverLine(geoid, name, county) {
+    if (String(geoid).length === 5) return 'Housing needs assessment for all of ' + name;
+    var short = String(name || '').replace(/ \((city|town|CDP|city and county)\)$/i, ''), kind = placeKind(geoid);
+    var who = kind === 'city and county' ? 'the City and County of ' + short : kind === 'city' ? 'the City of ' + short
+      : kind === 'town' ? 'the Town of ' + short : kind === 'CDP' ? short + ', a community with no town government,' : short;
+    return 'Housing needs assessment for ' + who + (county && county !== short && county !== short + ' County' && kind !== 'city and county' ? ' in ' + county : '');
+  }
   function locator(geoid, name, fips, county, shapes) {
     var M = global.LabMap, feats = (shapes && shapes.features) || [];
     if (!M || !feats.length) return '';
@@ -3363,7 +3379,9 @@
     var where = isCounty ? name + ' in Colorado' : name + (county ? ' in ' + county : '') + ', Colorado';
     return '<svg class="locator" viewBox="-6 -6 ' + (M.W + 12) + ' ' + (M.H + 12) + '" role="img" aria-label="' + esc('Map: ' + where) + '">' +
       feats.map(function (f) { return '<path class="' + (f.properties.GEOID === cfips ? 'lc-home' : 'lc-co') + '" d="' + M.path(f.geometry) + '"/>'; }).join('') +
-      dot + '</svg>' + (county || isCounty ? '<p class="lc-cap">' + esc(isCounty ? name : county) + '</p>' : '');
+      dot + '</svg>' + (isCounty ? '<p class="lc-cap">' + esc(name) + '</p>'
+      // A town's map says what each mark is: the dot is the town, the filled shape its county.
+      : county ? '<p class="lc-cap">' + (dot ? '<span class="lc-key" aria-hidden="true"></span>' : '') + esc(String(name || '').replace(/ \((city|town|CDP|city and county)\)$/i, '')) + ', in ' + esc(county) + ' (shaded)</p>' : '');
   }
 
   // The live chapters' download buttons (js/hna/hna-export.js). The lab's CSV and JSON carry the place's own HNA

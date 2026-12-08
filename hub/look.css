@@ -53,6 +53,8 @@ main h2.fold-title, main .fold-title { font-family: inherit; letter-spacing: 0; 
 .locator .lc-ring { fill: none; stroke: var(--rust); stroke-width: 4; opacity: .45; }
 .locator .lc-dot { fill: var(--rust); stroke: var(--halo); stroke-width: 4; }
 .lc-cap { margin: .3rem 0 0; font-size: 13px; font-weight: 600; color: var(--ink-soft); text-align: center; }
+/* The town's dot, repeated in the caption as its key (paul, 8 Dec 2026). */
+.lc-cap .lc-key { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: var(--rust); vertical-align: 0; }
 @media (max-width: 640px) {
   .ph-visual { width: 118px; margin: 0 0 .25rem .75rem; }
   .lc-cap { font-size: 12px; }
