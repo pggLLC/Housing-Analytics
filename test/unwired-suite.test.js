@@ -20,6 +20,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const { stepsOf, readSuite } = require('../scripts/lib/ci-suite.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const TEST_DIR = path.join(ROOT, 'test');
@@ -154,8 +155,9 @@ function reachableScripts(scripts) {
     const name = queue.shift();
     if (seen.has(name) || !scripts[name]) continue;
     seen.add(name);
-    for (const m of String(scripts[name]).matchAll(/npm run ([a-zA-Z0-9:_-]+)/g)) {
-      if (!seen.has(m[1])) queue.push(m[1]);
+    // `npm run X` references, and the test/ci-suite.txt part a ci:part-N runs.
+    for (const step of stepsOf(scripts[name])) {
+      if (!seen.has(step)) queue.push(step);
     }
   }
   return seen;
@@ -187,11 +189,11 @@ function partition() {
   const reachable = reachableScripts(scripts);
   const allScripts = Object.keys(scripts);
 
-  const directlyWired = [];     // named by a script test:ci runs in its own chain
+  const directlyWired = [];     // named by a script listed in test/ci-suite.txt
   const transitivelyWired = []; // reached through a nested npm run, or another CI root
   const run = [];               // no script route: this runner executes them
   const quarantined = [];
-  const ciBody = ' ' + (scripts['test:ci'] || '') + ' ';
+  const suiteSteps = new Set([...readSuite().parts.values()].flat());
 
   for (const rel of discoverAll()) {
     if (rel === SELF) continue;
@@ -205,7 +207,7 @@ function partition() {
       if (orphanOwners.length) run[run.length - 1] = rel; // still run it; gate reports the orphan
       continue;
     }
-    if (owners.some((k) => ciBody.includes(`npm run ${k} `))) directlyWired.push(rel);
+    if (owners.some((k) => suiteSteps.has(k))) directlyWired.push(rel);
     else transitivelyWired.push(rel);
   }
   return { directlyWired, transitivelyWired, run, quarantined, scripts, reachable };

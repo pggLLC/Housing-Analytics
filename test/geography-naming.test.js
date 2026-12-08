@@ -337,7 +337,7 @@ async function test(name, fn) {
   await test('the new agreement guard is reached by CI', () => {
     const scripts = json('package.json').scripts;
     assert.equal(scripts['test:geography-naming'], 'node test/geography-naming.test.js');
-    assert(Object.entries(scripts).some(([k, v]) => /^ci:part-/.test(k) && v.split(' && ').includes('npm run test:geography-naming')));
+    assert(require('./helpers/ci-wiring').runsInCi(scripts, 'test:geography-naming'), 'test:geography-naming runs in test:ci');
   });
   console.log('Geography naming: ' + passed + ' passed, ' + failed + ' failed');
   if (failed) process.exitCode = 1;

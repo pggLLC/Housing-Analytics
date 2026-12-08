@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { JSDOM } from 'jsdom';
+import { runsInCi } from './helpers/ci-wiring.js';
 
 const read = (p) => fs.readFileSync(p, 'utf8');
 const comps = JSON.parse(read('data/market/relocation-comparables.json'));
@@ -146,7 +147,7 @@ check('Denver card lists A Line Flats for context only', () => {
 check('suite runs in CI', () => {
   const pkg = JSON.parse(read('package.json'));
   assert.equal(pkg.scripts['test:capture-relocation'], 'node test/capture-relocation.test.mjs');
-  assert.match(pkg.scripts['ci:part-8'], /test:capture-relocation/);
+  assert.ok(runsInCi(pkg.scripts, 'test:capture-relocation'), 'test:capture-relocation runs in test:ci');
 });
 
 console.log('Capture relocation: ' + passed + ' passed');

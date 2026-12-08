@@ -274,7 +274,7 @@ async function test(name, fn) {
     w.close();
     const p = require('../package.json').scripts;
     assert.equal(p['test:rent-ceiling-regime'], 'node test/rent-ceiling-regime.test.js');
-    assert(Object.entries(p).some(([k, v]) => /^ci:part-/.test(k) && v.split(' && ').includes('npm run test:rent-ceiling-regime')));
+    assert(require('./helpers/ci-wiring').runsInCi(p, 'test:rent-ceiling-regime'), 'test:rent-ceiling-regime runs in test:ci');
   });
   console.log(`Rent ceiling regime: ${passed} passed, ${failed} failed`);
   if (failed) process.exitCode = 1;

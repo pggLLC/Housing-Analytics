@@ -217,15 +217,8 @@ test('production code never reads window.PMAState and this test is reachable fro
   const reads = /window\s*(?:\.\s*PMAState\b|\[\s*['"]PMAState['"]\s*\])/;
   assert.deepEqual(files.filter((f) => reads.test(read(f))), [], 'no production reader of the undefined state');
   const scripts = JSON.parse(read('package.json')).scripts;
-  const reachable = new Set();
-  function visit(name) {
-    if (reachable.has(name)) return;
-    reachable.add(name);
-    for (const match of (scripts[name] || '').matchAll(/\bnpm run ([\w:-]+)/g)) visit(match[1]);
-  }
-  visit('test');
-  assert.ok([...reachable].some((name) => /^ci:part-/.test(name) &&
-    scripts[name].includes('npm run test:market-site-point-persisted')));
+  assert.ok(require('./helpers/ci-wiring').runsInCi(scripts, 'test:market-site-point-persisted', 'test'),
+    'test:market-site-point-persisted runs from npm test');
   assert.equal(scripts['test:market-site-point-persisted'], 'node test/market-site-point-persisted.test.js');
 });
 

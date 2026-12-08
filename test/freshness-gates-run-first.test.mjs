@@ -36,6 +36,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { readSuite, suitePartOf, validateSuite } from '../scripts/lib/ci-suite.cjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
@@ -49,13 +50,17 @@ const scripts = pkg.scripts || {};
 // CI until it was caught by hand.
 //
 // Flattening keeps this guard measuring the order a run actually executes,
-// whether the steps live in one line or twenty.
+// whether the steps live in one line or twenty. Each group now names no steps
+// itself: it runs its [part-N] of test/ci-suite.txt, one step per line.
+const suite = readSuite();
 function flattenCi(name, depth) {
   if (depth > 5) return [];
-  return String(scripts[name] || '').split('&&')
-    .map((s) => s.trim().replace(/^npm run /, ''))
-    .filter(Boolean)
-    .flatMap((step) => (/^ci:part-\d+$/.test(step) ? flattenCi(step, depth + 1) : [step]));
+  const body = String(scripts[name] || '');
+  const part = suitePartOf(body);
+  const steps = part
+    ? suite.parts.get(part) || []
+    : body.split('&&').map((s) => s.trim().replace(/^npm run /, '')).filter(Boolean);
+  return steps.flatMap((step) => (/^ci:part-\d+$/.test(step) ? flattenCi(step, depth + 1) : [step]));
 }
 const ciSteps = flattenCi('test:ci', 0);
 const freshnessSteps = String(scripts['test:freshness'] || '').split('&&')
@@ -77,17 +82,21 @@ test('test:ci stays split, so two PRs can add guards without colliding', () => {
   // by taking one side dropped the other side's guard from CI — a new guard
   // silently not running, which is the worst way for a guard to fail.
   //
-  // The cap is generous: it is here to stop the groups being folded back into
-  // one line, not to police how they are organised.
+  // The groups then grew back to within a few characters of a 4,000-character
+  // cap. Now each group is one short call to scripts/run-ci-suite.mjs and its
+  // steps are one per line in test/ci-suite.txt, so two PRs that add a guard
+  // add two lines instead of editing one.
   const groups = Object.keys(scripts).filter((k) => /^ci:part-\d+$/.test(k));
   assert.ok(groups.length >= 4,
     `test:ci is split into only ${groups.length} group(s); it collapses back to a `
     + 'single line that every guard-adding PR has to edit');
-
-  const longest = Math.max(...groups.map((g) => String(scripts[g]).length));
-  assert.ok(longest < 4000,
-    `the longest test:ci group is ${longest} characters; split it further before it `
-    + 'becomes the single line again');
+  for (const g of groups) {
+    assert.equal(scripts[g], `node scripts/run-ci-suite.mjs --part ${g.slice('ci:part-'.length)}`,
+      `${g} names steps itself again instead of running its part of test/ci-suite.txt`);
+  }
+  assert.equal(suite.parts.size, groups.length,
+    `test/ci-suite.txt has ${suite.parts.size} parts for ${groups.length} ci:part-N scripts`);
+  assert.deepEqual(validateSuite(suite, scripts), [], 'test/ci-suite.txt does not validate');
 
   // test:ci itself must only chain groups, not carry steps of its own — a step
   // added directly to it would reintroduce the shared line.

@@ -14,7 +14,12 @@
  */
 'use strict';
 
-/** Every script reachable from `root` by following `npm run` references. */
+// Since the suite moved to test/ci-suite.txt, a ci:part-N script runs its
+// steps through scripts/run-ci-suite.mjs instead of naming them with
+// `npm run`. stepsOf() knows both edges.
+const { stepsOf, suitePartOf, readSuite } = require('../../scripts/lib/ci-suite.cjs');
+
+/** Every script reachable from `root` by following `npm run` references and suite parts. */
 function reachableFrom(scripts, root, depth) {
   const seen = new Set();
   const queue = [root];
@@ -24,9 +29,7 @@ function reachableFrom(scripts, root, depth) {
     const name = queue.shift();
     if (seen.has(name) || !scripts[name]) continue;
     seen.add(name);
-    for (const m of String(scripts[name]).matchAll(/npm run ([\w:.-]+)/g)) {
-      queue.push(m[1]);
-    }
+    for (const step of stepsOf(scripts[name])) queue.push(step);
   }
   seen.delete(root);
   return seen;
@@ -41,14 +44,23 @@ function runsInCi(scripts, name, root) {
 function ciOrder(scripts, root, depth) {
   const d = depth || 0;
   if (d > 6) return [];
-  return String(scripts[root || 'test:ci'] || '').split('&&')
-    .map((s) => s.trim().replace(/^npm run /, ''))
-    .filter(Boolean)
-    .reduce((out, step) => out.concat(
-      scripts[step] && /npm run /.test(String(scripts[step]))
-        ? ciOrder(scripts, step, d + 1)
-        : [step],
-    ), []);
+  const body = String(scripts[root || 'test:ci'] || '');
+  const steps = suitePartOf(body)
+    ? readSuite().parts.get(suitePartOf(body)) || []
+    : body.split('&&').map((s) => s.trim().replace(/^npm run /, '')).filter(Boolean);
+  return steps.reduce((out, step) => out.concat(
+    scripts[step] && (/npm run /.test(String(scripts[step])) || suitePartOf(scripts[step]))
+      ? ciOrder(scripts, step, d + 1)
+      : [step],
+  ), []);
 }
 
-module.exports = { runsInCi, reachableFrom, ciOrder };
+/** The ci:part-N script whose suite part lists `name` directly, or null. */
+function ciPartOf(name) {
+  for (const [part, steps] of readSuite().parts) {
+    if (steps.includes(name)) return `ci:${part}`;
+  }
+  return null;
+}
+
+module.exports = { runsInCi, reachableFrom, ciOrder, ciPartOf };

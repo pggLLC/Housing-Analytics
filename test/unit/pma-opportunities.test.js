@@ -303,9 +303,7 @@ test('no application code reads or sets the removed incentive flags; test is in 
   for (const file of sources) assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /\b(?:lihtcBasisStepDown|newMarketsTaxCredit)\b/, path.relative(ROOT, file));
   const scripts = JSON.parse(read('package.json')).scripts;
   assert.equal(scripts['test:pma-opportunities'], 'node test/unit/pma-opportunities.test.js');
-  const parts = Object.entries(scripts).filter(([name]) => /^ci:part-/.test(name));
-  assert.ok(parts.some(([name, cmd]) => scripts['test:ci'].split(' && ').includes('npm run ' + name) &&
-    cmd.split(' && ').includes('npm run test:pma-opportunities')));
+  assert.ok(require('../helpers/ci-wiring').runsInCi(scripts, 'test:pma-opportunities'), 'test:pma-opportunities runs in test:ci');
 });
 
 (async () => {

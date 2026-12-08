@@ -22,9 +22,12 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+// A ci:part-N script runs its steps from test/ci-suite.txt, not by `npm run`.
+const { stepsOf } = createRequire(import.meta.url)('../lib/ci-suite.cjs');
 const read = (p) => { try { return fs.readFileSync(path.join(ROOT, p), 'utf8'); } catch { return null; } };
 const exists = (p) => fs.existsSync(path.join(ROOT, p));
 
@@ -219,7 +222,8 @@ export function measure({ runTests = false } = {}) {
   // when the freshness gates were folded into `test:freshness` this reported
   // test:derived-chain and test:freshness-guard as unwired while they were
   // still running. Resolve the script graph instead: expand each `npm run X`
-  // and collect what actually executes.
+  // (and each ci:part-N's lines in test/ci-suite.txt) and collect what
+  // actually executes.
   const reachableFromCi = (() => {
     let scripts;
     try { scripts = JSON.parse(read('package.json') || '{}').scripts || {}; }
@@ -231,7 +235,7 @@ export function measure({ runTests = false } = {}) {
       seen.add(name);
       const body = scripts[name];
       if (!body) return;
-      for (const m of body.matchAll(/npm run ([\w:.-]+)/g)) walk(m[1], depth + 1);
+      for (const step of stepsOf(body)) walk(step, depth + 1);
     };
     walk('test:ci', 0);
     seen.delete('test:ci');

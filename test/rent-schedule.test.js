@@ -400,7 +400,7 @@ function change(w, selector, value) {
   await test('the schedule suite is reachable from CI and components no longer keep independent rent sums', () => {
     const pkg = require('../package.json');
     assert.equal(pkg.scripts['test:rent-schedule'], 'node test/rent-schedule.test.js');
-    assert(Object.entries(pkg.scripts).some(([k, v]) => /^ci:part-/.test(k) && v.split(' && ').includes('npm run test:rent-schedule')));
+    assert(require('./helpers/ci-wiring').runsInCi(pkg.scripts, 'test:rent-schedule'), 'test:rent-schedule runs in test:ci');
     const comparison = read('js/components/subject-rent-comparison.js');
     assert(!/sumProposed|sumLihtcCap|sumFmr/.test(comparison));
     for (const p of ['js/components/subject-project.js', 'js/components/subject-rent-comparison.js']) {

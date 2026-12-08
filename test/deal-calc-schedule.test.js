@@ -365,7 +365,7 @@ async function test(name, fn) {
   await test('the new suite is reachable from a CI part', () => {
     const scripts = require('../package.json').scripts;
     assert.equal(scripts['test:deal-calc-schedule'], 'node test/deal-calc-schedule.test.js');
-    assert(Object.entries(scripts).some(([k, v]) => /^ci:part-/.test(k) && v.split(' && ').includes('npm run test:deal-calc-schedule')));
+    assert(require('./helpers/ci-wiring').runsInCi(scripts, 'test:deal-calc-schedule'), 'test:deal-calc-schedule runs in test:ci');
   });
   console.log(`Deal calculator schedule: ${passed} passed, ${failed} failed`);
   if (failed) process.exitCode = 1;

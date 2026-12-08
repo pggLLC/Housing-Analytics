@@ -219,6 +219,6 @@ assert(dealRenderWindow.includes('function _renderFundingContextCard'), 'Deal fu
 
 const packageJson = fs.readFileSync(path.join(root, 'package.json'), 'utf8');
 assert(packageJson.includes('test:funding-context-card'), 'npm script exists');
-assert(packageJson.includes('npm run test:funding-context-card'), 'test:ci includes funding context guard');
+assert(require('./helpers/ci-wiring').runsInCi(JSON.parse(packageJson).scripts, 'test:funding-context-card'), 'test:ci includes funding context guard');
 
 console.log('All Funding Context Card tests passed.');

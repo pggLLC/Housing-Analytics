@@ -122,6 +122,6 @@ WATCHLIST_IDS.forEach((id) => {
 
 const packageJson = fs.readFileSync(path.join(root, 'package.json'), 'utf8');
 assert(packageJson.includes('test:energy-retrofit-funding'), 'npm script exists');
-assert(packageJson.includes('npm run test:energy-retrofit-funding'), 'test:ci includes energy-retrofit guard');
+assert(require('./helpers/ci-wiring').runsInCi(JSON.parse(packageJson).scripts, 'test:energy-retrofit-funding'), 'test:ci includes energy-retrofit guard');
 
 console.log('All Energy Retrofit Funding tests passed.');
