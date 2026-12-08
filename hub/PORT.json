@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "732d3185bc58bf6b7bed1c4e5508ea022a7a9234",
+  "commit": "edee44c21cfc350035182cfe90c77d79005afe8e",
   "dirty": false
  },
  "files": {
@@ -111,7 +111,7 @@
   "hub/places-more.js": "35d810097071bd48608e906042f41c4714348d435188008c81a7d37b9b381192",
   "hub/places-state.js": "9ae7f8953251190bc37437d28d525005c36d55398c1b9b51245d527fe5eda049",
   "hub/places.js": "af10a35d6d2592ac628ba5c172623f1b5bdeb9e3a68768ccf0432814fd933bee",
-  "hub/policy-more.js": "67c84e59f8f7bb8bc111586baf46d252175829c67c86f6a3c2efefdc7b8c72f8",
+  "hub/policy-more.js": "fc9cc0e901f7d7aa21a2c5f301c74462ff042a1addaa0a6bfb0a9f8c30e6010a",
   "hub/policy.js": "d41705318ad6815e0db20eff30aeaef868c2bde5ba6eeab9b61ffcb099ff1b78",
   "hub/profile.css": "9e85e344dcec384c243ec26a9ccea6ae128893c8f30c102434676ddea9f2a883",
   "hub/project-store.js": "f05e2135eb76a37550cc142ccbd552e35712bc83836e0a7125389ea69de5ff91",
