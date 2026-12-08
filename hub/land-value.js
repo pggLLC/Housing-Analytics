@@ -193,7 +193,7 @@
     Jackson: 'https://jacksoncounty.colorado.gov/assessor', Kiowa: 'https://www.kiowacounty-colorado.com/Kiowa_county_assessor.htm',
     'Kit Carson': 'https://kitcarsoncounty.colorado.gov/departments/assessor', Larimer: 'https://www.larimer.gov/assessor',
     'Las Animas': 'https://lasanimascounty.colorado.gov/assessor', Lincoln: 'https://lincolncounty.colorado.gov/assessor',
-    Logan: 'https://logancounty.colorado.gov/logan-county-assessor', Mineral: 'https://www.mineralcountycolorado.com/assessor',
+    Logan: 'https://www.logancountyco.gov/182/Logan-County-Assessor', Mineral: 'https://www.mineralcountycolorado.com/assessor',
     Moffat: 'https://moffatcounty.colorado.gov/government/elected-officials/county-assessor', Montrose: 'https://www.montrosecounty.net/68/Assessor',
     Morgan: 'https://morgancounty.colorado.gov/assessor', Otero: 'https://oterocounty.colorado.gov/elected-officials/assessor',
     Ouray: 'https://www.ouraycountyco.gov/139/Assessor', Park: 'https://www.parkcountyco.gov/73/Assessor',
