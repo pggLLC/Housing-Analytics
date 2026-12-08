@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-08T14:47:40.549Z",
+    "generated_at": "2026-12-08T14:59:44.638Z",
     "root": "data/",
     "file_count": 2027,
-    "total_size_bytes": 250917567,
+    "total_size_bytes": 250918533,
     "kinds": {
       "json": 1978,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-08T14:33:54.429Z",
+      "mtime": "2026-12-08T14:59:40.756Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -39605,8 +39605,8 @@
     {
       "path": "news-digest/index.json",
       "kind": "json",
-      "size_bytes": 3791,
-      "mtime": "2026-12-03T00:18:31.568Z",
+      "size_bytes": 4757,
+      "mtime": "2026-12-08T14:59:00.961Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -39614,7 +39614,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "editions",
-      "primary_array_length": 4,
+      "primary_array_length": 5,
       "primary_array_first_keys": [
         "date",
         "window_start",
@@ -39647,7 +39647,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16274,
-      "mtime": "2026-12-08T14:33:56.963Z",
+      "mtime": "2026-12-08T14:59:42.712Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39671,7 +39671,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-08T14:33:56.331Z",
+      "mtime": "2026-12-08T14:59:42.276Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
