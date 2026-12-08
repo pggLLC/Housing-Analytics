@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-08T15:49:05.023Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-08T16:19:57.818Z. Do not edit by hand.
 
 ---
 
@@ -2086,7 +2086,7 @@
 
 ## Test Files
 
-879 test files found.
+880 test files found.
 
 | File | Size |
 |------|------|
@@ -2317,7 +2317,7 @@
 | `test/epa-walkability-site-lookup.test.js` | 11.1 KB |
 | `test/epa-walkability-waits-for-geometry.test.js` | 9.6 KB |
 | `test/equity-pricing-drivers.test.js` | 11.5 KB |
-| `test/equity-pricing-single-source.test.mjs` | 10.4 KB |
+| `test/equity-pricing-single-source.test.mjs` | 10.6 KB |
 | `test/equity-pricing-watch.test.mjs` | 6.5 KB |
 | `test/every-gated-artifact-is-rebuildable.test.mjs` | 5.3 KB |
 | `test/every-guard-runs-or-says-why.test.mjs` | 8.5 KB |
@@ -2400,6 +2400,7 @@
 | `test/helpers/deal-engine-mihtc-expected.cjs` | 932 B |
 | `test/helpers/deal-engine-p-expected.cjs` | 2.6 KB |
 | `test/helpers/deal-engine-page.cjs` | 1.9 KB |
+| `test/helpers/jsdom-page.cjs` | 2.0 KB |
 | `test/helpers/jspdf-mock.cjs` | 3.1 KB |
 | `test/helpers/render-home.js` | 11.7 KB |
 | `test/helpers/share-link.cjs` | 655 B |
@@ -2461,7 +2462,7 @@
 | `test/hna-reading-path.test.js` | 5.3 KB |
 | `test/hna-rent-burden-bins.test.js` | 3.6 KB |
 | `test/hna-rent-burden-counts.test.js` | 7.9 KB |
-| `test/hna-saved-scenario-matches-builder.test.js` | 16.6 KB |
+| `test/hna-saved-scenario-matches-builder.test.js` | 16.7 KB |
 | `test/hna-scenario-builder-saved.test.js` | 8.1 KB |
 | `test/hna-scope-badges.test.js` | 5.5 KB |
 | `test/hna-scorecard-missing-band.test.js` | 2.1 KB |
@@ -2470,7 +2471,7 @@
 | `test/hna-snapshot-margins.test.js` | 27.2 KB |
 | `test/hna-strip-digest-evidence.test.js` | 5.3 KB |
 | `test/hna-sub-county-and-sync.test.js` | 5.0 KB |
-| `test/hna-surplus-semantics.test.js` | 13.1 KB |
+| `test/hna-surplus-semantics.test.js` | 13.2 KB |
 | `test/hna-takeaways-chas-disclosure.test.js` | 1.4 KB |
 | `test/hna-transit-zone.test.js` | 40.3 KB |
 | `test/hna-unknown-geoid.test.js` | 2.8 KB |
@@ -2875,9 +2876,9 @@
 | `test/workforce-housing-brief.test.mjs` | 7.9 KB |
 | `test/working-paper-download.test.js` | 4.9 KB |
 | `test/xss-comparison-surfaces.test.js` | 14.8 KB |
-| `test/xss-data-quality.test.js` | 5.1 KB |
+| `test/xss-data-quality.test.js` | 5.2 KB |
 | `test/xss-hmda-lookup.test.js` | 1.6 KB |
-| `test/xss-navigation.test.js` | 3.5 KB |
+| `test/xss-navigation.test.js` | 3.7 KB |
 | `test/xss-projection-surfaces.test.js` | 6.7 KB |
 | `tests/build_counties_co_test.py` | 11.4 KB |
 | `tests/conftest.py` | 4.2 KB |
