@@ -21,7 +21,6 @@ import {
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(path.join(ROOT, p), 'utf8');
-const json = (p) => JSON.parse(read(p));
 const text = (obj) => `${JSON.stringify(obj, null, 2)}\n`;
 
 let failures = 0;
