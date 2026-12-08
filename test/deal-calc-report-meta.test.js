@@ -262,7 +262,7 @@ async function test(name,fn){try{await fn();console.log('  PASS '+name);}catch(e
     for(const section of empty)assert(printed.includes(section.empty));
   });
   for(const [section,count] of Object.entries(totals))assert(count>0,section+' checked non-zero records');
-  const pkg=JSON.parse(fs.readFileSync('package.json','utf8'));assert(pkg['scripts']['ci:part-3'].includes('npm run test:deal-calc-report-meta'));
+  const pkg=JSON.parse(fs.readFileSync('package.json','utf8'));assert(require('./helpers/ci-wiring').runsInCi(pkg.scripts,'test:deal-calc-report-meta'),'test:deal-calc-report-meta runs in test:ci');
   console.log('Report agreement coverage: '+JSON.stringify(totals));
   if(failed)process.exitCode=1;
 })().catch(e=>{console.error(e.stack);close();process.exitCode=1;});

@@ -346,7 +346,7 @@ async function test(name, fn) { try { await fn(); passed++; console.log('  PASS 
   await test('new leakage guard is reached by CI', () => {
     const scripts = json('package.json').scripts;
     assert.equal(scripts['test:market-jurisdiction-clears'], 'node test/market-jurisdiction-clears.test.js');
-    assert(Object.entries(scripts).some(([k, v]) => /^ci:part-/.test(k) && v.split(' && ').includes('npm run test:market-jurisdiction-clears')));
+    assert(require('./helpers/ci-wiring').runsInCi(scripts, 'test:market-jurisdiction-clears'), 'test:market-jurisdiction-clears runs in test:ci');
   });
   console.log(`Market jurisdiction clears: ${passed} passed, ${failures} failed`);
   if (failures) process.exitCode = 1;

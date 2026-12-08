@@ -24,6 +24,26 @@ import {
   measure, GUIDED_PATH, evaluateGuidedPath, evaluateDealPackages, DEAL_PACKAGES,
 } from '../scripts/audit/finish-line.mjs';
 
+/**
+ * The scripts a script body runs: its `npm run X` references and, for a
+ * ci:part-N (`node scripts/run-ci-suite.mjs --part N`), the lines under
+ * [part-N] in test/ci-suite.txt. Read here on its own, not through
+ * scripts/lib/ci-suite.cjs, so the audit and this test are two walks.
+ */
+function childrenOf(body) {
+  const out = [...String(body || '').matchAll(/npm run ([\w:.-]+)/g)].map((m) => m[1]);
+  const part = (String(body || '').match(/run-ci-suite\.mjs --part (\d+)/) || [])[1];
+  if (part) {
+    let inPart = false;
+    for (const raw of fs.readFileSync(path.join(ROOT, 'test', 'ci-suite.txt'), 'utf8').split('\n')) {
+      const line = raw.replace(/#.*$/, '').trim();
+      if (/^\[part-\d+\]$/.test(line)) inPart = line === `[part-${part}]`;
+      else if (inPart && line) out.push(line);
+    }
+  }
+  return out;
+}
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 let failures = 0;
@@ -201,7 +221,7 @@ test('no finish-line item regresses from PASS by a wiring change', () => {
     const n = q.shift();
     if (reach.has(n) || !scripts[n]) continue;
     reach.add(n);
-    for (const m of String(scripts[n]).matchAll(/npm run ([\w:.-]+)/g)) q.push(m[1]);
+    for (const step of childrenOf(scripts[n])) q.push(step);
   }
   const falselyUnwired = items
     .filter((i) => i.state !== 'PASS' && /not in test:ci: (.+)/.test(i.detail || ''))
@@ -228,7 +248,7 @@ test('every correctness-floor guard is still wired into test:ci', () => {
     const name = queue.shift();
     if (reachable.has(name)) continue;
     reachable.add(name);
-    for (const m of String(scripts[name] || '').matchAll(/npm run ([\w:.-]+)/g)) queue.push(m[1]);
+    for (const step of childrenOf(scripts[name])) queue.push(step);
   }
   const ci = { includes: (name) => reachable.has(name) };
   const floor = items.filter((i) => i.group === 'Correctness floor');

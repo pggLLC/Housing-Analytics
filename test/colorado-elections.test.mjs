@@ -5,6 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
+import { ciPartOf } from './helpers/ci-wiring.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (name) => JSON.parse(fs.readFileSync(path.join(ROOT, name), 'utf8'));
@@ -572,10 +573,9 @@ test('Housing News has one elections link in Policy watch which resolves to this
 
 test('both R5 and deferred H1 tests are reachable from ci:part-7', () => {
   const scripts = read('package.json').scripts;
-  const commands = scripts['ci:part-7'].split('&&').map((s) => s.trim());
   assert.ok(scripts['test:ci'].split('&&').map((s) => s.trim()).includes('npm run ci:part-7'));
   for (const [name, file] of [['colorado-elections', 'colorado-elections.test.mjs'], ['research-brief', 'research-brief.test.mjs']]) {
-    assert.ok(commands.includes(`npm run test:${name}`));
+    assert.equal(ciPartOf(`test:${name}`), 'ci:part-7', `test:${name} is listed under [part-7] in test/ci-suite.txt`);
     assert.equal(scripts[`test:${name}`], `node --test test/${file}`);
   }
 });

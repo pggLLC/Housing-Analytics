@@ -151,5 +151,5 @@ for (const file of files(path.join(root, 'js'))) {
 assert.equal(used.size, allowlist.length, 'remove stale allowlist entries');
 assert.equal(violations.length, 0, `Found ${violations.length} rent-formula violation(s):\n${violations.join('\n')}`);
 const scripts = require('../package.json').scripts;
-assert(Object.entries(scripts).some(([k, v]) => /^ci:part-/.test(k) && v.split(' && ').includes('npm run test:rent-formula-single-source')));
+assert(require('./helpers/ci-wiring').runsInCi(scripts, 'test:rent-formula-single-source'), 'test:rent-formula-single-source runs in test:ci');
 console.log(`Rent formula single source: ${count} files scanned; ${moduleHits.length} module formula(s) found; ${positives.length} positive fixtures; 0 violations.`);

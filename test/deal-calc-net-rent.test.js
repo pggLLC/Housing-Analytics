@@ -374,7 +374,7 @@ async function test(name, fn) {
     w.close();
     const scriptsConfig = require('../package.json').scripts;
     assert.equal(scriptsConfig['test:deal-calc-net-rent'], 'node test/deal-calc-net-rent.test.js');
-    assert(Object.entries(scriptsConfig).some(([key, value]) => /^ci:part-/.test(key) && value.split(' && ').includes('npm run test:deal-calc-net-rent')));
+    assert(require('./helpers/ci-wiring').runsInCi(scriptsConfig, 'test:deal-calc-net-rent'), 'test:deal-calc-net-rent runs in test:ci');
   });
   console.log(`Deal calculator net rent: ${passed} passed, ${failed} failed`);
   if (failed) process.exitCode = 1;

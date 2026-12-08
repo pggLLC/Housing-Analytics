@@ -107,12 +107,19 @@ gh pr create
 
 ### The test suite
 
-`npm run test:ci` chains **151** individual test scripts. It is thorough and it is
-slow — plan on it running for a long while rather than watching it. In practice:
+`npm run test:ci` runs every npm script listed in `test/ci-suite.txt`, one name
+per line, in eight `[part-N]` sections (about 590 steps). CI runs each part on its
+own runner; `npm run ci:part-3` runs one part locally. A failing step does not
+stop its part: the runner (`scripts/run-ci-suite.mjs`) runs every step and ends
+with a summary naming each failure. It is thorough and it is slow — plan on it
+running for a long while rather than watching it. In practice:
 
 - Run the **targeted** scripts for what you touched while iterating
-  (`npm run test:hna`, `npm run test:deal-calc-correctness`, and so on; over 200 are defined in `package.json`).
+  (`npm run test:hna`, `npm run test:deal-calc-correctness`, and so on).
 - Run the **full** `test:ci` once before opening the PR.
+- To add a guard to CI, define its npm script in `package.json` and add its name
+  on its own line under the part with the fewest steps in `test/ci-suite.txt`.
+  `node scripts/run-ci-suite.mjs --check` validates the file.
 
 Two caveats that have each shipped a broken `main`:
 

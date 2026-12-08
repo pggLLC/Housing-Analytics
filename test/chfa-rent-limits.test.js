@@ -183,7 +183,7 @@ test('UMD browser export works without a DOM and loads immediately before Subjec
   assert.equal(scripts[scripts.indexOf('js/components/subject-project.js') - 1], 'js/chfa-rent-limits.js');
   const pkg = require('../package.json');
   assert.equal(pkg.scripts['test:chfa-rent-limits'], 'node test/chfa-rent-limits.test.js');
-  assert(Object.entries(pkg.scripts).some(([name, command]) => /^ci:part-/.test(name) && command.split(' && ').includes('npm run test:chfa-rent-limits')));
+  assert(require('./helpers/ci-wiring').runsInCi(pkg.scripts, 'test:chfa-rent-limits'), 'test:chfa-rent-limits runs in test:ci');
 });
 console.log(`CHFA rent limits: ${passed} passed, ${failed} failed`);
 if (failed) process.exitCode = 1;

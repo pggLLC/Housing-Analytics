@@ -283,7 +283,7 @@ async function test(name, fn) {
   await test('new suite is reachable from the CI chain', () => {
     const scripts = require('../package.json').scripts;
     assert.equal(scripts['test:utility-allowance-basis'], 'node test/utility-allowance-basis.test.js');
-    assert(Object.entries(scripts).some(([key, command]) => /^ci:part-/.test(key) && command.split(' && ').includes('npm run test:utility-allowance-basis')));
+    assert(require('./helpers/ci-wiring').runsInCi(scripts, 'test:utility-allowance-basis'), 'test:utility-allowance-basis runs in test:ci');
   });
   console.log(`Utility allowance basis: ${passed} passed, ${failed} failed`);
   if (failed) process.exitCode = 1;
