@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-08T16:27:09.153Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-08T16:50:59.283Z. Do not edit by hand.
 
 ---
 
@@ -2086,7 +2086,7 @@
 
 ## Test Files
 
-881 test files found.
+883 test files found.
 
 | File | Size |
 |------|------|
@@ -2142,7 +2142,7 @@
 | `test/calc-pdf-exports-drawn.test.js` | 23.9 KB |
 | `test/canonical-geography-contract.test.js` | 6.9 KB |
 | `test/capitol-money-ledger.test.mjs` | 6.0 KB |
-| `test/capture-relocation.test.mjs` | 7.1 KB |
+| `test/capture-relocation.test.mjs` | 7.2 KB |
 | `test/car-estimate-disclosure.test.js` | 5.3 KB |
 | `test/car-report-index.test.js` | 5.2 KB |
 | `test/car-showingtime-fetcher.test.mjs` | 8.4 KB |
@@ -2165,6 +2165,7 @@
 | `test/chfa-rent-limits.test.js` | 11.3 KB |
 | `test/chfa-round-two-brief.test.mjs` | 7.4 KB |
 | `test/chrome-working-place.test.mjs` | 5.3 KB |
+| `test/ci-suite.txt` | 15.5 KB |
 | `test/ci-tools-are-declared.test.mjs` | 9.3 KB |
 | `test/ci-verifies-bot-commits.test.js` | 5.8 KB |
 | `test/co-construction-labor-cost.test.js` | 15.8 KB |
@@ -2175,7 +2176,7 @@
 | `test/coho-reminders.test.mjs` | 15.7 KB |
 | `test/colorado-before-1940.test.mjs` | 3.3 KB |
 | `test/colorado-decades.test.mjs` | 5.2 KB |
-| `test/colorado-elections.test.mjs` | 41.3 KB |
+| `test/colorado-elections.test.mjs` | 41.4 KB |
 | `test/colorado-equity-pricing-factors.test.js` | 7.5 KB |
 | `test/colorado-guide-detail.test.js` | 13.6 KB |
 | `test/combined-geo.test.js` | 51.0 KB |
@@ -2242,7 +2243,7 @@
 | `test/deal-calc-provenance.test.js` | 16.9 KB |
 | `test/deal-calc-rent-programs.test.js` | 11.1 KB |
 | `test/deal-calc-reopen-slow-area-data.test.js` | 5.1 KB |
-| `test/deal-calc-report-meta.test.js` | 20.7 KB |
+| `test/deal-calc-report-meta.test.js` | 20.8 KB |
 | `test/deal-calc-sale-sizing.test.js` | 9.1 KB |
 | `test/deal-calc-schedule.test.js` | 25.6 KB |
 | `test/deal-calc-screening-apply.test.js` | 7.3 KB |
@@ -2336,7 +2337,7 @@
 | `test/finder-and-narrative-agree.test.js` | 10.3 KB |
 | `test/finder-chfa-location-points.test.js` | 2.8 KB |
 | `test/finder-thin-data-and-demand.test.js` | 5.7 KB |
-| `test/finish-line-holds.test.mjs` | 15.8 KB |
+| `test/finish-line-holds.test.mjs` | 16.5 KB |
 | `test/fixtures/car-showingtime/202605-0SF.htm` | 1.3 KB |
 | `test/fixtures/car-showingtime/202605-0TC.htm` | 1.1 KB |
 | `test/fixtures/credit-stack/invented.json` | 939 B |
@@ -2362,9 +2363,9 @@
 | `test/forsale-capture.test.js` | 11.8 KB |
 | `test/fred-commodities-config.test.js` | 4.8 KB |
 | `test/fred-series-label-agreement.test.js` | 5.2 KB |
-| `test/freshness-gates-run-first.test.mjs` | 7.3 KB |
+| `test/freshness-gates-run-first.test.mjs` | 7.9 KB |
 | `test/freshness-guard-dirty-tree.test.js` | 12.5 KB |
-| `test/funding-context-card.test.js` | 14.1 KB |
+| `test/funding-context-card.test.js` | 14.2 KB |
 | `test/funding-eligibility-claims.test.js` | 13.6 KB |
 | `test/funding-fit.test.js` | 12.5 KB |
 | `test/funding-links-land-on-funding.test.js` | 2.0 KB |
@@ -2391,7 +2392,7 @@
 | `test/guides-open-in-hub.test.mjs` | 22.1 KB |
 | `test/hamilton-perry-option.test.js` | 17.7 KB |
 | `test/headship-held-option.test.js` | 13.5 KB |
-| `test/helpers/ci-wiring.js` | 1.9 KB |
+| `test/helpers/ci-wiring.js` | 2.5 KB |
 | `test/helpers/deal-calculator-page.cjs` | 5.1 KB |
 | `test/helpers/deal-engine-b1-expected.cjs` | 3.7 KB |
 | `test/helpers/deal-engine-g-expected.cjs` | 1.7 KB |
@@ -2557,7 +2558,7 @@
 | `test/market-direction-tab.test.mjs` | 25.6 KB |
 | `test/market-geography-binding.test.mjs` | 17.9 KB |
 | `test/market-jurisdiction-clears.test.js` | 22.2 KB |
-| `test/market-site-point-persisted.test.js` | 11.7 KB |
+| `test/market-site-point-persisted.test.js` | 11.5 KB |
 | `test/market-study-page.test.js` | 28.9 KB |
 | `test/market-study-report.test.js` | 30.6 KB |
 | `test/market-types.test.mjs` | 10.9 KB |
@@ -2744,6 +2745,7 @@
 | `test/resident-services.test.mjs` | 12.1 KB |
 | `test/resort-programs.test.mjs` | 7.8 KB |
 | `test/retired-names.test.js` | 3.4 KB |
+| `test/run-ci-suite.test.mjs` | 6.2 KB |
 | `test/runtime-contrast-scanner-errors.test.mjs` | 7.7 KB |
 | `test/runtime-contrast-scanner-fixtures.test.mjs` | 8.1 KB |
 | `test/sale-price-evidence-is-named.test.mjs` | 16.3 KB |
@@ -2842,12 +2844,12 @@
 | `test/unit/pma-employment-centers.test.js` | 15.9 KB |
 | `test/unit/pma-infrastructure.test.js` | 5.8 KB |
 | `test/unit/pma-justification.test.js` | 8.6 KB |
-| `test/unit/pma-opportunities.test.js` | 17.4 KB |
+| `test/unit/pma-opportunities.test.js` | 17.3 KB |
 | `test/unit/pma-schools.test.js` | 5.0 KB |
 | `test/unit/pma-transit.test.js` | 5.0 KB |
 | `test/unit/scenario-storage.test.js` | 13.7 KB |
 | `test/unit/site-selection-score.test.js` | 30.2 KB |
-| `test/unwired-suite.test.js` | 10.6 KB |
+| `test/unwired-suite.test.js` | 10.7 KB |
 | `test/upstream-vintage-watch.test.mjs` | 14.2 KB |
 | `test/url-health-policy.test.mjs` | 13.9 KB |
 | `test/utility-allowance-absence.test.mjs` | 10.9 KB |
