@@ -181,10 +181,10 @@
   // the State's 2024 County Assessors List (osa.colorado.gov) and opened one by one on 8 Dec 2026; moved
   // addresses are the ones the old address now leads to.
   var ASSESSOR = {
-    Alamosa: 'https://alamosacounty.colorado.gov/departments/assessor', Baca: 'https://www.bacacountyco.gov/government/county-assessor/',
+    Alamosa: 'https://www.alamosacounty.org/163/Assessor', Baca: 'https://www.bacacountyco.gov/government/county-assessor/',
     Bent: 'https://www.bentcounty.net/government/assessor.php', Chaffee: 'https://www.chaffeecounty.org/departments/assessor/index.php',
     Cheyenne: 'https://www.co.cheyenne.co.us/departments/assessor.html', 'Clear Creek': 'https://www.clearcreekcounty.us/188/Assessor',
-    Conejos: 'https://conejoscounty.colorado.gov/elected-officials/assessor', Costilla: 'https://costillacounty.colorado.gov/departments/assessor',
+    Conejos: 'https://conejoscounty.colorado.gov/elected-officials/assessor', Costilla: 'https://www.costillacounty.gov/assessor',
     Crowley: 'https://crowleycounty.colorado.gov/government-offices/assessor', Custer: 'https://custercounty-co.gov/government/elected-officials/assessor/',
     Delta: 'https://www.deltacountyco.gov/5/Assessor', Dolores: 'https://dolocnty.colorado.gov/assessors-office',
     Douglas: 'https://www.douglasco.gov/assessor/', 'El Paso': 'https://assessor.elpasoco.com/',
@@ -193,7 +193,7 @@
     Jackson: 'https://jacksoncounty.colorado.gov/assessor', Kiowa: 'https://www.kiowacounty-colorado.com/Kiowa_county_assessor.htm',
     'Kit Carson': 'https://kitcarsoncounty.colorado.gov/departments/assessor', Larimer: 'https://www.larimer.gov/assessor',
     'Las Animas': 'https://lasanimascounty.colorado.gov/assessor', Lincoln: 'https://lincolncounty.colorado.gov/assessor',
-    Logan: 'https://logancounty.colorado.gov/elected-officials/logan-county-assessor', Mineral: 'https://mineralcounty.colorado.gov/mineral-county-assessor',
+    Logan: 'https://logancounty.colorado.gov/logan-county-assessor', Mineral: 'https://www.mineralcountycolorado.com/assessor',
     Moffat: 'https://moffatcounty.colorado.gov/government/elected-officials/county-assessor', Montrose: 'https://www.montrosecounty.net/68/Assessor',
     Morgan: 'https://morgancounty.colorado.gov/assessor', Otero: 'https://oterocounty.colorado.gov/elected-officials/assessor',
     Ouray: 'https://www.ouraycountyco.gov/139/Assessor', Park: 'https://www.parkcountyco.gov/73/Assessor',
@@ -393,7 +393,8 @@
   // so the market value card, the band and the completeness check all read the same sales as the summary.
   // Typed sales always win. The rows stay in memory only (the state forbids resale of them).
   function foundComps(p) {
-    if (auto.state !== 'done' || auto.key !== autoKey(p) || !auto.sales || !auto.sales.length) return null;
+    // Below LandComps' own minimum for a middle value (3 sales) the summary shows no median, so neither does the card.
+    if (auto.state !== 'done' || auto.key !== autoKey(p) || !auto.sales || !(auto.sales.length >= ((global.LandComps && global.LandComps.MIN_FOR_MIDDLE) || 3))) return null;
     return auto.sales.map(function (x) { return { description: '', acres: x.acres, price: x.price, pricePerAcre: x.price / x.acres, date: x.date }; });
   }
   function results(p) {
@@ -468,23 +469,29 @@
     } catch (e) { return []; }
     return out;
   }
-  function fin(n) { n = Number(n); return isFinite(n) ? n : null; }
+  // A saved figure as a number, or null when the run saved it as unavailable (null, blank or not a number).
+  function fin(n) { if (n == null || n === '') return null; n = Number(n); return isFinite(n) ? n : null; }
+  // All the credit equity (federal, state, MIHTC, any counted added credit) plus the first mortgage is read off the
+  // engine's own gap, so the land tool sees the run's whole funding stack: the engine defines
+  // gap = cost - credit equity - mortgage - grants - soft loans - deferred fee (js/deal-engine.js computeDeal).
+  // A run with any of these unavailable is not offered: an incomplete stack would look like a finished answer.
   function dealFigures(snap) {
     var r = snap && snap.result, fields = (snap && snap.inputs && snap.inputs.fields) || {};
     if (!r) return null;
-    var tdc = fin(fields['dc-tdc']), byId = r.costBasis && r.costBasis.summary && r.costBasis.summary.byId;
+    var tdc = fin(fields['dc-tdc']), gap = fin(r.gap), grants = fin(r.impactGrant != null ? r.impactGrant : r.totalGrant);
+    var loans = fin(r.totalLoanPrincipal), def = fin(r.deferredDevFee), units = fin(r.units);
+    if (!(tdc > 0) || gap == null || grants == null || loans == null || def == null) return null;
+    var byId = r.costBasis && r.costBasis.summary && r.costBasis.summary.byId;
     var land = byId && Object.prototype.hasOwnProperty.call(byId, 'land') ? fin(byId.land) : null;
-    var eq = fin(r.equity) != null && fin(r.mortgage) != null ? r.equity + r.mortgage : null;
-    if (!(tdc > 0) || eq == null) return null;
-    var soft = (fin(r.totalGrant) || 0) + (fin(r.totalLoanPrincipal) || 0);
-    return { units: fin(r.units), tdc: Math.round(tdc - (land > 0 ? land : 0)), land: land, eq: Math.round(eq), soft: Math.round(soft), def: fin(r.deferredDevFee) != null ? Math.round(r.deferredDevFee) : null };
+    var soft = grants + loans;
+    return { units: units, tdc: Math.round(tdc - (land > 0 ? land : 0)), land: land, eq: Math.round(tdc - gap - soft - def), soft: Math.round(soft), def: Math.round(def) };
   }
   function dealPicker() {
     var list = savedDeals();
     if (!list.length) return '<p class="note">Take these from the deal calculator if you have run the deal. A deal saved to a project can be brought in here.</p>';
     return '<label class="lv-field"><span>Bring in a saved deal</span><select data-lv-deal="1"><option value="">Pick a project and scenario</option>' +
       list.map(function (d) { return '<option value="' + esc(d.id) + '">' + esc(d.label + (d.stale ? ' (out of date)' : '')) + '</option>'; }).join('') +
-      '</select><span class="hint">Fills homes, cost without land, equity and first mortgage, soft sources and deferred fee from that run. You can still change any box.</span></label>' +
+      '</select><span class="hint">Fills homes, cost without land, all credit equity plus the first mortgage, soft sources and deferred fee from that run. You can still change any box.</span></label>' +
       '<p class="note" data-lv-deal-note="1"></p>';
   }
 

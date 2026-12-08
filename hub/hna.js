@@ -543,7 +543,7 @@
     // nearest ten, as on the live page (js/hna/hna-controller.js formatIncrementalUnitsDisplay).
     // A negative 20-year figure is a forecast with fewer households, not homes to build. The signed value stays;
     // the words say what it is (round-three review: Hinsdale County shows -9).
-    var DECLINE = 'A net decrease: the forecast has fewer households here in 20 years. It does not show that no homes need replacing, preserving or making affordable.';
+    var DECLINE = NEED_DECLINE;
     var needWhy = function (usual) { var x = v('future_units_needed_20yr'); return x != null && x < 0 ? DECLINE : usual; };
     var needNum = function (x) { return x == null || isCounty ? num(x) : num(Math.round(x / 10) * 10); };
     // paul, 3 Dec 2026 (suppressed-demand audit, "3, 4 and 5"): the 20-year card never shows a need below zero.
@@ -3605,5 +3605,13 @@
     return COHORTS.map(function (c) { return [c[1] >= 200 ? '85+' : c[0] + '\u2013' + c[1], sum(sya.male, c[0], c[1]), sum(sya.female, c[0], c[1])]; });
   }
 
-  global.LabHna = { csvOf: csvOf, shownShortfall: shownShortfall, cellOf: cellOf, peopleFigures: peopleFigures, ageGroups: ageGroups, TABS: TABS, chapter: function (c, geoid, tab, entry, place) { return focusTables(view(c, geoid, tab, entry, place)); }, stepPath: stepPath, PATH: PATH, working: working, setWorking: setWorking, clearWorking: clearWorking, WORK_KEY: WORK_KEY, MEMBER_KEY: MEMBER_KEY, loadPlace: loadPlace, sourceOf: sourceOf, sourceUrl: sourceUrl, scopeOf: scopeOf, INCOME: INCOME, STRUCTURE: STRUCTURE, BEDROOMS: BEDROOMS, RENT_BURDEN: RENT_BURDEN, BURDEN_TIERS: BURDEN_TIERS };
+  // The 20-year need's label and note, shared by every page that shows the figure as a tile (Free report, Investment
+  // case): below zero it is a forecast with fewer households, so the label says "net change" and the note says what
+  // the figure is and is not. The signed figure itself is unchanged (tool check with real inputs, 8 Dec 2026: the
+  // report said "Homes needed, 20 years: -58" for Hinsdale County).
+  var NEED_DECLINE = 'A net decrease: the forecast has fewer households here in 20 years, so it adds no homes. It does not show that no homes need replacing, preserving or making affordable.';
+  function needTwenty(x) {
+    return x != null && x < 0 ? { label: 'Net change in homes needed, 20 years', note: NEED_DECLINE, decline: true } : { label: 'Homes needed, 20 years', note: '', decline: false };
+  }
+  global.LabHna = { needTwenty: needTwenty, csvOf: csvOf, shownShortfall: shownShortfall, cellOf: cellOf, peopleFigures: peopleFigures, ageGroups: ageGroups, TABS: TABS, chapter: function (c, geoid, tab, entry, place) { return focusTables(view(c, geoid, tab, entry, place)); }, stepPath: stepPath, PATH: PATH, working: working, setWorking: setWorking, clearWorking: clearWorking, WORK_KEY: WORK_KEY, MEMBER_KEY: MEMBER_KEY, loadPlace: loadPlace, sourceOf: sourceOf, sourceUrl: sourceUrl, scopeOf: scopeOf, INCOME: INCOME, STRUCTURE: STRUCTURE, BEDROOMS: BEDROOMS, RENT_BURDEN: RENT_BURDEN, BURDEN_TIERS: BURDEN_TIERS };
 })(window);

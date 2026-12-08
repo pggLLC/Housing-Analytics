@@ -413,8 +413,11 @@
       Array.prototype.forEach.call(main.querySelectorAll('h2'), function (h) {
         if (h.closest('details, aside, figure, nav, .page-tabs, .next-box, [hidden]') || !h.textContent.trim() || h.classList.contains('visually-hidden')) return;
         var sec = h.parentNode && h.parentNode.tagName === 'SECTION' && h.parentNode.firstElementChild === h ? h.parentNode : h;
-        if (!sec.id) sec.id = slugId(h.textContent, used);
-        items.push({ id: sec.id, el: sec, label: tabLabel(h.textContent) });
+        // A line break in a heading is a space in its tab (the Free report's cover read "needsand market").
+        var c = h.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('br'), function (b) { b.replaceWith(' '); });
+        var words = c.textContent.replace(/\s+/g, ' ').trim();
+        if (!sec.id) sec.id = slugId(words, used);
+        items.push({ id: sec.id, el: sec, label: tabLabel(words) });
       });
     }
     if (items.length < TAB_MIN) { if (old) old.remove(); return; }
