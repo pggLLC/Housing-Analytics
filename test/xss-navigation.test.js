@@ -78,8 +78,12 @@ assert.strictEqual(
 );
 assert.strictEqual(projectButton.attributes.length, 2, 'project ID cannot inject another attribute');
 assert.strictEqual(projectButton.querySelector('tag'), null, 'project ID cannot inject markup');
+// The quote and the ampersand must be escaped. Serializers differ on < and >
+// inside an attribute: the 2025 HTML spec (and jsdom 31) writes &lt; &gt;,
+// older ones left them raw. Both are safe inside a quoted attribute.
 assert(
-  projectButton.outerHTML.includes('data-proj-id="<tag data-note=&quot;quoted&quot;>A &amp; B</tag>"'),
+  /data-proj-id="(?:<|&lt;)tag data-note=&quot;quoted&quot;(?:>|&gt;)A &amp; B(?:<|&lt;)\/tag(?:>|&gt;)"/
+    .test(projectButton.outerHTML),
   'project ID is escaped in attribute context: ' + projectButton.outerHTML
 );
 

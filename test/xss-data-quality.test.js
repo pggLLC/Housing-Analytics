@@ -94,7 +94,8 @@ async function flushPromises() {
 
   const formHtml = dashboardDom.window.document.getElementById('apiKeyForm').innerHTML;
   const censusInput = dashboardDom.window.document.getElementById('keyInput_CENSUS_API_KEY');
-  assert(formHtml.includes('a<&amp;&quot;zz••••••••'), 'stored-key preview must escape ampersand and quote in markup');
+  // The 2025 HTML spec (and jsdom 31) also writes < as &lt; inside an attribute.
+  assert(/a(?:<|&lt;)&amp;&quot;zz••••••••/.test(formHtml), 'stored-key preview must escape ampersand and quote in markup');
   assert.strictEqual(censusInput.placeholder, 'a<&"zz••••••••', 'escaped preview must retain its normal displayed text');
   assert(!censusInput.hasAttribute('zz••••••••'), 'stored-key preview must not break out of its attribute');
 
