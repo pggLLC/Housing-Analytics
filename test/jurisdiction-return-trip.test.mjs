@@ -25,7 +25,7 @@ import assert from 'node:assert';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { JSDOM, VirtualConsole } from 'jsdom';
+import { JSDOM, VirtualConsole } from './helpers/jsdom-page.cjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SELECTOR = fs.readFileSync(path.join(ROOT, 'js/jurisdiction-selector.js'), 'utf8');

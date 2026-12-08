@@ -4,7 +4,7 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { JSDOM } = require('jsdom');
+const { JSDOM } = require('./helpers/jsdom-page.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 

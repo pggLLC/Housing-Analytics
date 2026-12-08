@@ -3,7 +3,7 @@ const { createJsPdfMock } = require('./helpers/jspdf-mock.cjs');
 
 const assert = require('assert');
 const path = require('path');
-const { JSDOM } = require('jsdom');
+const { JSDOM } = require('./helpers/jsdom-page.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 // The tile's surplus wording, read from the page once it renders; every other

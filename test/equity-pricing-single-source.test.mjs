@@ -143,7 +143,9 @@ test('CRA scenario figures are the benchmark price moved by the assumptions the 
 
 test('Deep Dive draws the recorded quarters, not a typed forecast', async () => {
   const { doc, charts } = render('colorado-deep-dive.html');
-  await until(() => doc.getElementById('btn-market'));
+  // The tab buttons get their handlers when the page finishes loading; a click
+  // before then is a click on a button that does nothing yet.
+  await until(() => doc.readyState === 'complete' && doc.getElementById('btn-market'));
   doc.getElementById('btn-market').dispatchEvent(new doc.defaultView.MouseEvent('click', { bubbles: true }));
   await until(() => charts.some((c) => c.id === 'mo-pricing-history'));
   const chart = charts.find((c) => c.id === 'mo-pricing-history');

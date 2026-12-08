@@ -26,7 +26,7 @@ const { createJsPdfMock } = require('./helpers/jspdf-mock.cjs');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const { JSDOM } = require('jsdom');
+const { JSDOM } = require('./helpers/jsdom-page.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const CENSUS_GAP_NOTE = 'renter households minus rentals priced for them (Census; counts every cheap rental as available; 0 = none short)';
