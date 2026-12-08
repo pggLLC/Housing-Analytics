@@ -10,6 +10,8 @@
 // Each case says what a useful answer looks like (want). An address case may instead end in the shared "address not
 // found" sentence (site/geocode.js miss(): why, and what to try next), because the Census and OpenStreetMap services are
 // outside the site; a blank result or a bare "no match" still fails.
+// A case may instead give an agreement check (agree): what the page shows must match the data file it reads, so a
+// rewording passes and a wrong figure fails (AGENTS.md: pin the agreement, not the copy).
 //
 // KNOWN lists cases that fail today and have an owner, so the check can join the quality gate. Empty now; it may only
 // hold a case with a named owner thread, and a known case that starts to pass says so.
@@ -33,8 +35,12 @@ const CASES = [
   ['report', 'places-hub.html#/report', [['pick', '#report-q', 'Fruita']], /Free report: Fruita[\s\S]*Renter households/],
   ['report', 'places-hub.html#/report', [['pick', '#report-q', 'Hinsdale County']], /Free report: Hinsdale County/],
   ['report', 'places-hub.html#/report', [['fill', '#report-q', 'Xyzzyq']], /No Colorado town or county matches[\s\S]*Check the spelling/],
-  ['scenario', 'places-hub.html#/places/scenario', [['select', '#sc-g', 'Bayfield']], /Bayfield takes [\d.]+% of the forecast growth/],
-  ['scenario', 'places-hub.html#/places/scenario', [['select', '#sc-g', 'Mineral County']], /forecast for Mineral County/],
+  // Scenarios: the year-by-year table must agree with the forecast file the page reads for that place (a town's row in
+  // the HNA place ledger, a county's own forecast), not with any sentence on the page.
+  ['scenario', 'places-hub.html#/places/scenario', [['select', '#sc-g', 'Bayfield']], null, false, null,
+    scenarioAgrees('data/hna/projections/places.json', (d) => d.places['0805265'], 'incremental_units_needed')],
+  ['scenario', 'places-hub.html#/places/scenario', [['select', '#sc-g', 'Mineral County']], null, false, null,
+    scenarioAgrees('data/hna/projections/08079.json', (d) => ({ years: d.years, v: d.housing_need.incremental_units_needed_dola }), 'v')],
   ['walk-bike', 'places-hub.html#/places/walk-bike', [['fill', '#wb-q', 'Lake City'], ['click', 'Show']], /In Lake City, \d+% of homes/],
   ['walk-bike', 'places-hub.html#/places/walk-bike', [['fill', '#wb-q', '448 E 1st St, Salida, CO'], ['click', 'Show']], /Around this address, \d+% of homes/, true],
   ['plan', 'places-hub.html#/places/plan', [['pick', '#plan-pick-q', 'Salida']], /Housing plan: Salida/],
@@ -64,6 +70,27 @@ const CASES = [
   ['full-calc', 'deal-calculator.html', [['select', '#dq-county', 'Mesa County']], /Credit equity: \$[\d,]+/],
   ['forsale-calc', 'for-sale-calculator.html', [['select', '#dc-county-select', 'Chaffee County']], /Chaffee County/],
 ];
+// A check that the scenario table (its data-v cells, not its words) matches the forecast file. Fetched through the page,
+// so it reads the same file in the repository and on the live site. Returns why it fails, or ''.
+function scenarioAgrees(file, rowOf, key) {
+  return async (page) => {
+    await page.waitForSelector('[data-table="sc-years"] tbody tr', { timeout: 40000 }).catch(() => {});
+    return page.evaluate(async ([file, rowOf, key]) => {
+      const rows = [...document.querySelectorAll('[data-table="sc-years"] tbody tr')]
+        .map((tr) => [...tr.querySelectorAll('td')].map((td) => td.getAttribute('data-v')));
+      if (rows.length < 2) return 'no year-by-year table';
+      const rec = new Function('d', 'return (' + rowOf + ')(d)')(await (await fetch(file)).json());
+      if (!rec) return 'no forecast row in ' + file;
+      for (const r of rows) {
+        const i = rec.years.indexOf(Number(r[0]));
+        if (i < 0) return 'year ' + r[0] + ' is not in ' + file;
+        const shown = Math.round(Number(r[3])), want = Math.round(rec[key][i]);
+        if (shown !== want) return r[0] + ': table shows ' + shown + ' homes, ' + file + ' has ' + want;
+      }
+      return '';
+    }, [file, String(rowOf), key]);
+  };
+}
 // Fails today, with an owner. Shrink only.
 const KNOWN = {
 };
@@ -110,7 +137,7 @@ async function step(page, s) {
 }
 
 async function run(browser, c) {
-  const [tool, route, steps, want, address, never] = c;
+  const [tool, route, steps, want, address, never, agree] = c;
   const name = tool + ' ' + steps.map((s) => s[2] || '').filter(Boolean)[0];
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = [];
@@ -119,6 +146,13 @@ async function run(browser, c) {
   try {
     await page.goto(BASE + route, { waitUntil: 'load', timeout: 45000 });
     for (const s of steps) await step(page, s);
+    if (agree) {
+      why = await agree(page);
+      text = await page.evaluate(() => (document.querySelector('main') || document.body).innerText);
+      if (!why && (text.match(BAD) || [])[0]) why = 'shows "' + text.match(BAD)[0] + '"';
+      await page.close();
+      return { name, why, missed: false, errors };
+    }
     // Wait for the answer (or the address-miss sentence), up to 40 s: slow data and the geocoders included.
     await page.waitForFunction(([w, m, a]) => {
       const t = (document.querySelector('main') || document.body).innerText;
@@ -144,7 +178,12 @@ async function run(browser, c) {
   const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
   const cases = CASES.filter((c) => !only || only.includes(c[0]));
   // PW_CHROMIUM: a local Chromium when the installed Playwright's own browser is not downloaded.
-  const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
+  // The browser: PW_CHROMIUM, else Playwright's own Chromium, else Puppeteer's (installed by npm ci), as
+  // test/calc-pdf-exports-drawn.test.js does, so the check runs on a CI runner that never downloads Playwright's.
+  const bundled = chromium.executablePath();
+  const executablePath = process.env.PW_CHROMIUM || process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
+    (fs.existsSync(bundled) ? bundled : await require('puppeteer').executablePath());
+  const browser = await chromium.launch({ headless: true, executablePath, args: ['--no-sandbox'] });
   const results = [];
   for (let i = 0; i < cases.length; i += 4) {
     results.push(...await Promise.all(cases.slice(i, i + 4).map((c) => run(browser, c))));
