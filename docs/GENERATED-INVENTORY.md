@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-08T14:59:01.003Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-08T15:15:39.357Z. Do not edit by hand.
 
 ---
 
@@ -2086,7 +2086,7 @@
 
 ## Test Files
 
-878 test files found.
+879 test files found.
 
 | File | Size |
 |------|------|
@@ -2816,6 +2816,7 @@
 | `test/test_soft_funding_tracker.js` | 13.5 KB |
 | `test/through-commuters.test.mjs` | 6.2 KB |
 | `test/tigerweb-timeout.test.js` | 6.2 KB |
+| `test/tool-real-inputs.test.js` | 16.4 KB |
 | `test/tool-watch.test.js` | 4.6 KB |
 | `test/tract-drive-times.test.js` | 3.5 KB |
 | `test/tract-geometry-integrity.test.js` | 18.0 KB |

@@ -671,7 +671,7 @@
   function findAddress(form, q) {
     status(form, 'Looking up the address…');
     global.CohoGeocode.find(q).then(function (hit) {
-      if (!hit) { status(form, 'No Colorado match from the US Census Geocoder or OpenStreetMap. Check the street name and town, or tap the map.'); return; }
+      if (!hit) { status(form, global.CohoGeocode.miss('tap the map where the site is')); return; }
       if (!inColorado([hit.lon, hit.lat])) { status(form, 'That address is outside Colorado.'); return; }
       go('pt:' + hit.lon.toFixed(5) + ',' + hit.lat.toFixed(5), hit.label, hit.source);
       status(form, global.CohoGeocode.note(hit));

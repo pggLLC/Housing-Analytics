@@ -68,6 +68,8 @@
   var NUM = /^\d/;
   function close(a, b) {
     if (a === b) return true;
+    // A half road is its own street: Mesa County's K 1/2 Road is not I 1/2 Road, a letter apart (tool check, 8 Dec 2026).
+    if (/half$/.test(a) || /half$/.test(b)) return false;
     if (Math.abs(a.length - b.length) > 1 || a.length < 5 || /\d/.test(a + b)) return false;
     var i = 0, j = 0, edits = 0;
     while (i < a.length && j < b.length) {
@@ -191,6 +193,13 @@
       if (hit) return hit;
       return osm(q).catch(function (err) { if (censusDown) throw err; return null; });
     });
+  }
+
+  // What every address box says when neither service has the address: why, and what to do next. orElse is the
+  // page's own other way in ("tap the map where the site is"). One sentence for every map, so they never disagree.
+  function miss(orElse) {
+    return 'Neither the US Census Geocoder nor OpenStreetMap has this address. Rural and county roads are often missing from both. ' +
+      'Check the street name and town, put the house number first (for example 1234 County Road 501, Bayfield)' + (orElse ? ', or ' + orElse : '') + '.';
   }
 
   // What to say beside the pin, so a street-only answer is never read as the door.
@@ -398,7 +407,7 @@
     });
   }
 
-  var api = { find: find, note: note, precision: precision, precisionTag: precisionTag, precisionText: precisionText, bare: bare, suggest: suggest, use: use, street: street, sameStreet: sameStreet, samePlace: samePlace, fromPhoton: fromPhoton, photonUrl: photonUrl };
+  var api = { find: find, miss: miss, note: note, precision: precision, precisionTag: precisionTag, precisionText: precisionText, bare: bare, suggest: suggest, use: use, street: street, sameStreet: sameStreet, samePlace: samePlace, fromPhoton: fromPhoton, photonUrl: photonUrl };
   if (typeof module === 'object' && module.exports) module.exports = api;
   global.CohoGeocode = api;
 })(typeof window !== 'undefined' ? window : globalThis);
