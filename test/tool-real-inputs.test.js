@@ -60,6 +60,13 @@ const CASES = [
   ['for-sale', 'deal-hub.html#/for-sale', [['pick', '#for-sale-q', 'San Juan County']], /Buyer market check: San Juan County/],
   ['sale-deal', 'deal-hub.html#/sale-deal', [['select', 'main select', 'Mineral County']], /Price a buyer at 80% can pay\s*\$[\d,]+/],
   ['land-value', 'opportunities-hub.html#/opportunity/land-value', [['fill', 'main input[type=text]', '325 E Aspen Ave, Fruita, CO'], ['fill', 'main input[type=number]', '3'], ['click', 'Find sales near this site']], /vacant-land sales within [\d.]+ miles|sold for a middle of \$[\d,]+ an acre/, true],
+  // Find pressed before the acres: the status under the button must say the acres are missing, not stay blank.
+  ['land-value', 'opportunities-hub.html#/opportunity/land-value', [['fill', 'main input[type=text]', '250 N 5th St, Grand Junction, CO'], ['click', 'Find sales near this site']], null, false, null,
+    async (page) => {
+      await page.waitForFunction(() => { const e = document.querySelector('[data-lv-status]'); return e && e.textContent.trim(); }, null, { timeout: 15000 }).catch(() => {});
+      const t = await page.evaluate(() => { const e = document.querySelector('[data-lv-status]'); return e ? e.textContent.trim() : null; });
+      return t == null ? 'no status line under Find' : !t ? 'Find without acres leaves the status blank' : /acre/i.test(t) ? '' : 'status does not ask for the acres: ' + t;
+    }],
   ['commuting', 'opportunities-hub.html#/opportunity/commuting', [['select', 'main select', 'Fruita']], /Fruita \(city\): [\d,]+ of its [\d,]+ jobs/],
   ['ic-summary', 'deal-hub.html#/ic-summary', [['select', '#ic-g', 'Hinsdale County']], /one-page view of Hinsdale County/],
   ['data-map', 'data-hub.html#/data/map', [['fill', '#dm-q', 'Salida'], ['click', 'Find']], /around Salida/],
