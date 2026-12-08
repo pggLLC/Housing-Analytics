@@ -13,8 +13,8 @@
  *   - a null figure was rendered as a number
  *
  * Figures about the repository's own git history change on every commit and are
- * listed in `volatile` by the generator; they are refreshed after every merge to
- * main (archive-audit-post-merge.yml) and weekly, and skipped here. Every figure
+ * listed in `volatile` by the generator; they are refreshed daily on main
+ * (archive-audit-post-merge.yml) and weekly, and skipped here. Every figure
  * about Colorado is checked strictly.
  */
 

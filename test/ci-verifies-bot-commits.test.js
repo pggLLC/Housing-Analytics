@@ -95,6 +95,12 @@ const watched = (() => {
       // trigger the full suite for a result CI does not use.
       'URL Health — Weekly Sweep',
       'a developer URL Health Monitor',
+      // The post-merge regeneration (daily since 2026-12-08). It runs
+      // test:paper-fresh, test:file-manifest and the inventory drift test on
+      // its own output before it commits, and keeps the committed figures and
+      // manifests when they fail. Watching it would add a full ci-checks run
+      // after every merge.
+      'Archive, Audit, & Docs Automation',
     ]);
     const missing = frequentPushers.filter((n) => !watched.includes(n) && !EXEMPT.has(n));
     if (missing.length) {
