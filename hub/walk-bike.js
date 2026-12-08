@@ -560,7 +560,7 @@
     if (!/\d/.test(text)) { st.textContent = 'No Colorado town or county by that name. Pick one from the list, or type a street address.'; return; }
     st.textContent = 'Looking up the address…';
     global.CohoGeocode.find(text).then(function (hit) {
-      if (!hit) { st.textContent = 'No Colorado match from the US Census Geocoder or OpenStreetMap. Check the street name and town.'; return; }
+      if (!hit) { st.textContent = global.CohoGeocode.miss('type the town or county name instead'); return; }
       location.hash = href({ pt: hit.lon.toFixed(5) + ',' + hit.lat.toFixed(5), label: hit.label, ps: hit.source || '' });
     }, function () { st.textContent = 'The address lookup did not answer. Try a town or county name, or try again.'; });
   });

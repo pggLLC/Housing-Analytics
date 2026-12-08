@@ -72,8 +72,20 @@
   // The place picker both pages open on: no figures until a place is chosen (as the HNA starts, paul 26 Oct).
   // before: a block above the place search (the Market check's site box); the search then reads as the other way in.
   // bar: drawn under the title and above everything else (the step bar on a step page opened with no place).
+  // Towns and counties that match a typed name, counties first (the picker's label says "town, city or county"; the
+  // catalog lists towns only, so "Hinsdale County" found nothing on the Free report, Recommendation and Buyer market
+  // check: tool check with real inputs, 8 Dec 2026). The county list loads with the places data; the page redraws then.
+  function placeHits(q) {
+    var P = global.LabPlaces, counties = P ? (P.data(), P.countyEntries()) : [];
+    return counties.concat(Shell.catalog().entries.filter(function (e) { return e.geoid; })).filter(Shell.matches(q)).slice(0, 12);
+  }
+  // What a search that found nothing says: why, and what to try next.
+  function noPlace(q) {
+    return '<p class="note" role="status">No Colorado town or county matches \u201c' + esc(q) + '\u201d. Check the spelling, or type the county ' +
+      '(for example Hinsdale County). Every town, city, CDP and county in Colorado is listed.</p>';
+  }
   function picker(route, title, answer, q, menu, before, step) {
-    var hits = q ? Shell.catalog().entries.filter(function (e) { return e.geoid; }).filter(Shell.matches(q)).slice(0, 12) : [];
+    var hits = q ? placeHits(q) : [];
     // The place this browser is already working on (paul, 26 Nov 2026: the step bar said "Working on: Salida" above an
     // empty picker). One tap opens it; it never opens on its own, so the examples and another place stay one tap away.
     var S = global.LabStep, w = S && S.working ? S.working() : null;
@@ -83,7 +95,7 @@
       '<form class="search" role="search" data-pick="' + route + '"><label for="' + route + '-q">' + (before ? 'Or a whole jurisdiction: town, city or county' : w ? 'Or pick another jurisdiction' : 'Pick a jurisdiction: town, city or county') + '</label>' +
       '<input id="' + route + '-q" name="q" type="search" autocomplete="off" data-place-picker="Pick a place" value="' + esc(q || '') + '" placeholder="For example Fruita or Mesa County"></form>' +
       (q ? (hits.length ? '<ul class="route-list">' + hits.map(function (e) { return '<li><a href="#/' + route + '?g=' + esc(e.geoid) + '">' + esc(e.label) + '</a></li>'; }).join('') + '</ul>'
-        : '<p class="note">No Colorado place matches that name.</p>')
+        : noPlace(q))
         : '<p class="note">Or start with an example: <a href="#/' + route + '?g=0828745">Fruita</a>, <a href="#/' + route + '?g=08077">Mesa County</a>, <a href="#/' + route + '?g=0812045">Carbondale</a>.</p>');
   }
   document.addEventListener('input', function (ev) {
@@ -878,12 +890,25 @@
     var form = ev.target;
     if (form.dataset && form.dataset.mkSite != null) {
       ev.preventDefault();
-      var text = form.mkq.value.trim(), say = function (t) { var el = form.querySelector('.mk-site-status'); if (el) el.textContent = t; };
+      var text = form.mkq.value.trim(), key = form.dataset.mkSite;
+      // The status line of the box on screen now: the page redraws when the places data arrives.
+      var live = function () { return document.body.contains(form) ? form : document.querySelector('form[data-mk-site="' + key + '"]') || form; };
+      var say = function (t) { var el = live().querySelector('.mk-site-status'); if (el) el.textContent = t; };
       if (!text) { setParams({ site: null, sl: null, ss: null, sc: null, r: null }); return; }
+      // A name is matched against the town and county lists, and the county list comes with the places data: wait for
+      // it (a few seconds at most) so "Hinsdale County" is never sent to the address services (tool check, 8 Dec 2026).
+      var P = global.LabPlaces, ps = P && key === '' && !/\d/.test(text) ? P.data() : null;
+      if (ps && !ps.data && !ps.error && (form._waited || 0) < 60) {
+        form._waited = (form._waited || 0) + 1; say('Finding ' + text + '\u2026');
+        setTimeout(function () { var f = live(); f._waited = form._waited; if (f.mkq) f.mkq.value = text; f.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); }, 100);
+        return;
+      }
+      form._waited = 0;
+      form = live();
       // The start box takes a place name too: a name with no digits that matches Colorado places opens the place (one
       // match, or an exact name), or lists the matches; anything else is looked up as an address.
       if (form.dataset.mkSite === '' && !/\d/.test(text)) {
-        var hits = Shell.catalog().entries.filter(function (e) { return e.geoid; }).filter(Shell.matches(text)).slice(0, 12);
+        var hits = placeHits(text);
         var exact = hits.filter(function (e) { return String(e.label).toLowerCase() === text.toLowerCase(); })[0];
         if (exact || hits.length === 1) { location.hash = '#/market?g=' + encodeURIComponent((exact || hits[0]).geoid); return; }
         if (hits.length) {
@@ -895,7 +920,7 @@
       if (!global.CohoGeocode) { say('The address lookup is not available on this page.'); return; }
       say('Looking up the address…');
       global.CohoGeocode.find(text).then(function (hit) {
-        if (!hit) { say('No match from the US Census Geocoder or OpenStreetMap. Check the street name and town.'); return; }
+        if (!hit) { say(global.CohoGeocode.miss('type just the town or county name instead')); return; }
         if (!(hit.lat >= 36.9 && hit.lat <= 41.1 && hit.lon >= -109.1 && hit.lon <= -102)) { say('That address is outside Colorado.'); return; }
         // The page's place follows the address, as it does for a site picked on the map, so "Use in project" never
         // saves a site under another town's or county's name, and the whole-county area is the site's own county.

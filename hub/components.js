@@ -136,8 +136,27 @@
         var text = textOf(r);
         return '<tr data-text="' + esc(text) + '"' + (i >= clipAt ? ' data-extra="1"' : '') + (filter && text.indexOf(filter.toLowerCase()) < 0 ? ' hidden' : '') + '>' + cols.map(function (c) { return cell(c, r); }).join('') + '</tr>';
       }).join('') + '</tbody></table></div>' +
+      empty(id, filter, opts.noun || 'rows', filter && !shownCount) +
       (clipped ? '<button type="button" class="quiet show-all" data-unclip="' + esc(id) + '">Show all ' + num(rows.length) + ' ' + esc(opts.noun || 'rows') + '</button>' : '') + '</div>';
   }
+  // A filter that hides every row says so, and how to get the rows back (tool check with real inputs, 8 Dec 2026:
+  // "0 of 150 deals" alone read as a broken table).
+  function emptyText(q, noun) {
+    return 'No ' + noun + ' here match \u201c' + q + '\u201d. Check the spelling, or try a shorter word or the county name.';
+  }
+  function empty(id, q, noun, on) {
+    return '<p class="note table-empty" data-empty="' + esc(id) + '"' + (on ? '' : ' hidden') + '><span>' + esc(emptyText(q, noun)) + '</span>' +
+      ' <button type="button" class="quiet" data-clear-filter="' + esc(id) + '">Clear the filter</button></p>';
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-clear-filter]');
+    if (!b) return;
+    var box = document.querySelector('[data-filter="' + b.dataset.clearFilter + '"]');
+    if (!box) return;
+    box.value = '';
+    box.dispatchEvent(new Event('input', { bubbles: true }));
+    box.focus();
+  });
 
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('.data-table th button[data-sort]');
@@ -176,7 +195,10 @@
     });
     var total = wrap.querySelectorAll('tbody tr').length;
     keep('filter.' + id, ev.target.value.trim());
-    wrap.querySelector('[data-count]').textContent = (q ? num(shown) + ' of ' : '') + num(total) + ' ' + (wrap.querySelector('label').textContent.replace(/^Filter /, ''));
+    var noun = wrap.querySelector('label').textContent.replace(/^Filter /, '');
+    wrap.querySelector('[data-count]').textContent = (q ? num(shown) + ' of ' : '') + num(total) + ' ' + noun;
+    var none = wrap.querySelector('[data-empty]');
+    if (none) { none.hidden = !(q && !shown); none.firstChild.textContent = emptyText(ev.target.value.trim(), noun); }
   });
 
   // Find the lab place page for a town name, so a property can lead to its place's HNA.

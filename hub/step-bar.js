@@ -176,22 +176,10 @@
       return d && d.completedAt && !elsewhere ? i : -1;
     }).filter(function (i) { return i > -1; });
   }
-  // Steps opened for this place on this device (paul, 6 Dec 2026, "places 1 highlights in green when you select every
-  // other step?"): a visited step gets a plain line in the done colour and no check. The check means a saved result
-  // only (doneSteps), since progress is evidence, not page views. Kept per place, so another place starts clean.
-  var VISIT_KEY = 'coho-lab-steps-visited';
-  function visitedSteps(geoid) {
-    if (!geoid) return [];
-    try { var all = JSON.parse(global.localStorage.getItem(VISIT_KEY) || '{}'); return Array.isArray(all[geoid]) ? all[geoid] : []; } catch (e) { return []; }
-  }
-  function markVisited(geoid, i) {
-    if (!geoid || i < 0) return;
-    try {
-      var all = JSON.parse(global.localStorage.getItem(VISIT_KEY) || '{}') || {};
-      var list = Array.isArray(all[geoid]) ? all[geoid] : [];
-      if (list.indexOf(i) < 0) { list.push(i); all[geoid] = list; global.localStorage.setItem(VISIT_KEY, JSON.stringify(all)); }
-    } catch (e) { /* nothing kept */ }
-  }
+  // Three states, as the USWDS step indicator has them (paul, 8 Dec 2026: "what does green bar vs thick blue mean?
+  // ... which ever is ux design standard and easiest to understand"): done (a green line and a check), this step (the
+  // thick line and a bold name) and not done (grey). Opening a page is not done, so a step opened without a saved
+  // result stays grey; it replaces the 6 Dec "visited" fill, which looked like done without the check.
   // title: the page's own title. When it names the working place, the bar doesn't name it again (paul, 6 Dec 2026:
   // "do we really need fruita twice?"); it keeps the step and a Change place link. The slim bar that shows once the
   // title has scrolled away still names the place.
@@ -207,7 +195,7 @@
     // and 5"): Market Analysis opens the free Market check, and for for-sale homes Ownership Need and the For-Sale
     // Market Study open the free For-sale and ownership page. Members keep the full tools.
     var free = !!(global.LabShell && global.LabShell.memberOnly && global.LabShell.memberOnly());
-    var hereAt = -1, hereName = '', done = doneSteps(w && w.geoid), seen = visitedSteps(w && w.geoid), hrefs = [], names = [];
+    var hereAt = -1, hereName = '', done = doneSteps(w && w.geoid), hrefs = [], names = [];
     var items = PATH.map(function (s, i) {
       // Named for the tool it opens (nav review, 4 Dec 2026), under the menu's names (one menu, 4 Dec 2026): the free
       // Rental market check, or the members' Market study. On the public site the bar never says "live site": it is one.
@@ -232,17 +220,15 @@
       s = placedStep(s, w);
       var here = s[2] === 'here', live = !s[2];
       if (here) { hereAt = i; hereName = s[0]; }
-      // Step 1 counts as visited once a place is picked, as the others do once opened for this place; only a saved
-      // result (doneSteps) earns the check. The place itself is named once, on the Working-on line (one page top,
-      // 6 Dec 2026); Clear lives on the place picker (#/places).
+      // Step 1 is done once a place is picked: picking it is the whole step. Every other step is done only with a
+      // saved result (doneSteps). The place itself is named once, on the Working-on line (one page top, 6 Dec 2026).
       var picked = i === 0 && !!w;
       // The step this page is shows as current, even once done, so "you are here" looks the same on every step.
-      var isDone = done.indexOf(i) > -1 && !here;
-      var isSeen = !isDone && !here && (picked || seen.indexOf(i) > -1);
+      var isDone = (picked || done.indexOf(i) > -1) && !here;
       names[i] = s[0]; hrefs[i] = here ? null : live ? LIVE() + withPlace(s[3], g) : go(s[2]);
-      var label = '<span class="sp-n" aria-hidden="true">' + (isDone ? '✓' : i + 1) + '</span><span class="sp-title">' + esc(s[0]) + (isDone ? '<span class="sp-sr"> (done)</span>' : isSeen ? '<span class="sp-sr"> (visited)</span>' : '') + (live && !global.LAB_PORT ? ' <span class="live-tag" aria-hidden="true">↗</span><span class="sp-sr"> (opens the live site)</span>' : '') + '</span>' +
+      var label = '<span class="sp-n" aria-hidden="true">' + (isDone ? '✓' : i + 1) + '</span><span class="sp-title">' + esc(s[0]) + (isDone ? '<span class="sp-sr"> (done)</span>' : here ? '' : '<span class="sp-sr"> (not done)</span>') + (live && !global.LAB_PORT ? ' <span class="live-tag" aria-hidden="true">↗</span><span class="sp-sr"> (opens the live site)</span>' : '') + '</span>' +
         '<span class="sp-text">' + esc(s[1]) + '</span>' + (here ? '<span class="sp-here">You are here</span>' : '');
-      return '<li class="' + [here ? 'sp-current' : '', isDone ? 'sp-done' : '', isSeen ? 'sp-visited' : ''].filter(Boolean).join(' ') + '"' + (here ? ' aria-current="step"' : '') + '>' +
+      return '<li class="' + [here ? 'sp-current' : '', isDone ? 'sp-done' : ''].filter(Boolean).join(' ') + '"' + (here ? ' aria-current="step"' : '') + '>' +
         (here ? '<span class="sp-box">' + label + '</span>' : '<a class="sp-box" href="' + esc(live ? LIVE() + withPlace(s[3], g) : go(s[2])) + '">' + label + '</a>') + '</li>';
     });
     // Rental and for-sale homes: the ownership tools, listed under the bar.
@@ -261,7 +247,6 @@
     var top = named ? step + '<span class="sp-place"><a class="sp-change" href="' + esc(go('#/places')) + '">Change place</a></span>' : where;
     // The next step as a button on a phone (UX review, 6 Dec 2026): the step after this one, or the first step not
     // done when no step is marked here.
-    markVisited(w && w.geoid, hereAt);
     var ni = hereAt > -1 ? hereAt + 1 : PATH.map(function (x, i) { return i; }).filter(function (i) { return done.indexOf(i) < 0; })[0];
     var nextBtn = ni != null && ni < PATH.length && hrefs[ni] ? '<p class="sp-next"><a class="sp-next-link" href="' + esc(hrefs[ni]) + '">Next: ' + esc(names[ni]) + ' →</a></p>' :
       // On the last step the same row goes back one step, so the bar keeps its height from step to step.
