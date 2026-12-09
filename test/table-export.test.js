@@ -112,7 +112,10 @@ const REPORT_WRITERS = { 'hna-report': 'js/hna/hna-export.js', 'pma-site-analysi
 assert.deepEqual(Object.keys(reports).sort(), Object.keys(REPORT_WRITERS).sort(), 'every report entry has a known writer, and every writer an entry');
 for (const [id, writer] of Object.entries(REPORT_WRITERS)) {
   const e = reports[id];
-  check(sources[writer].includes(`'${id}'`), `${writer} does not read its report entry ${id}`);
+  // js/market-analysis.js is member code since 8 Dec 2026: its half of this
+  // check runs in the member build; the entry's sources are still checked here.
+  if (sources[writer] === undefined) console.log(`  ~ ${id} — ${writer} is member code, runs in the member build`);
+  else check(sources[writer].includes(`'${id}'`), `${writer} does not read its report entry ${id}`);
   check(Array.isArray(e.sources) && e.sources.length > 0, `${id}: needs at least one source`);
   for (const sid of e.sources || []) check(inventoryIds.has(sid), `${id}: source "${sid}" is not in js/data-source-inventory.js`);
   for (const page of htmlFiles) if (sources[page].includes(`src="${writer}"`)) pagesUsing.add(page);

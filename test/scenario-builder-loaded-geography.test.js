@@ -182,9 +182,13 @@ if (html) assert(!/statewide defaults/i.test(html), 'the failed-load path does n
   assert.equal(canvas.hidden, true, 'a failed load hides the chart again');
   assert.equal(charts, 0, 'and removes the earlier place\'s chart');
   const urlOf = (file) => (read(file).match(/'\/?(hna-scenario-builder\.html\?[^']+)'/) || [])[1];
-  assert(urlOf('scripts/audit/chart-population-audit.mjs'), 'the population audit loads a place on this page');
-  assert.equal(urlOf('scripts/audit/chart-axes-audit.mjs'), urlOf('scripts/audit/chart-population-audit.mjs'),
-    'the axes audit loads the same place as the population audit');
+  // The chart audits open the full page, so they cover it where the page is
+  // full; the short public page has no chart to audit (member build runs it).
+  if (fullHere('hna-scenario-builder.html')) {
+    assert(urlOf('scripts/audit/chart-population-audit.mjs'), 'the population audit loads a place on this page');
+    assert.equal(urlOf('scripts/audit/chart-axes-audit.mjs'), urlOf('scripts/audit/chart-population-audit.mjs'),
+      'the axes audit loads the same place as the population audit');
+  }
 
   console.log(`scenario-builder-loaded-geography: PASS (Mesa base ${expectedBase.toLocaleString()})`);
 })().catch((e) => { console.error(e); process.exit(1); });
