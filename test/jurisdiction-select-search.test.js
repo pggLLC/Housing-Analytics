@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { JSDOM } = require('jsdom');
 const component = require('../js/components/jurisdiction-select-search.js');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 function tick(window) {
   return new Promise((resolve) => window.setTimeout(resolve, 0));
@@ -144,8 +145,11 @@ function testEightPageWiring() {
     'hna-scenario-builder.html': ['sbGeoSelect']
   };
   let enhancedCount = 0;
+  // The finder's ranked view and the scenario builder are member code since 8 Dec 2026: checked where they are.
+  let expected = 0;
+  Object.entries(targets).forEach(([file, ids]) => { if (fullHere(file) != null) expected += ids.length; });
 
-  Object.entries(targets).forEach(([file, ids]) => {
+  Object.entries(targets).filter(([file]) => fullHere(file) != null).forEach(([file, ids]) => {
     const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
     const homePos = html.indexOf('js/home-jurisdiction-search.js');
     const componentPos = html.indexOf('js/components/jurisdiction-select-search.js');
@@ -157,18 +161,19 @@ function testEightPageWiring() {
       enhancedCount += 1;
     });
   });
-  assert.equal(enhancedCount, 9, 'all nine selectors across the eight pages are covered');
+  assert.equal(enhancedCount, expected, 'every selector on the pages here is covered');
+  assert(expected >= 6, 'the check still covers the public pages');
 
-  const finder = fs.readFileSync(path.join(__dirname, '..', 'lihtc-opportunity-finder.html'), 'utf8');
-  assert(finder.includes('id="lofSearch"'),
+  const finder = fullHere('lihtc-opportunity-finder.html');
+  if (finder) assert(finder.includes('id="lofSearch"'),
     'Opportunity Finder retains its existing jurisdiction-name table search');
 
-  const scenario = fs.readFileSync(path.join(__dirname, '..', 'hna-scenario-builder.html'), 'utf8');
-  assert(!scenario.includes('function mountCombobox('),
+  const scenario = fullHere('hna-scenario-builder.html');
+  if (scenario) assert(!scenario.includes('function mountCombobox('),
     'scenario builder no longer carries a second combobox implementation');
-  assert(!scenario.includes('id="sbGeoSearch"'),
+  if (scenario) assert(!scenario.includes('id="sbGeoSearch"'),
     'scenario builder delegates search markup to the shared component');
-  assert(!/<select[^>]*id="sbGeoSelect"[^>]*(?:left:-9999|aria-hidden="true"|tabindex="-1")/s.test(scenario),
+  if (scenario) assert(!/<select[^>]*id="sbGeoSelect"[^>]*(?:left:-9999|aria-hidden="true"|tabindex="-1")/s.test(scenario),
     'scenario native select is a usable fallback before enhancement');
 
   const preservation = fs.readFileSync(path.join(__dirname, '..', 'js', 'preservation.js'), 'utf8');

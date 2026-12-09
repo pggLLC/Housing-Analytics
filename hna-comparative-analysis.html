@@ -1,709 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- member-chrome:theme (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<script>/* Light or dark, before the page paints (the site's own key and classes). */
+try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' || s === 'light') document.documentElement.classList.add(s + '-mode'); } catch (e) {}</script>
+<!-- /member-chrome:theme -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#096e65" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0fd4cf" media="(prefers-color-scheme: dark)">
-  <title>HNA Comparative Ranking | COHO Analytics</title>
-  <meta name="description" content="Statewide comparative ranking of Housing Needs Assessments for all Colorado counties, incorporated places, and CDPs — sorted by housing gap, affordability, and growth metrics." />
-  <meta property="og:title" content="HNA Comparative Ranking | COHO Analytics">
-  <meta property="og:description" content="Rank all Colorado counties, incorporated places, and CDPs by housing need metrics.">
+  <title>Compare places | COHO Analytics</title>
+  <meta name="description" content="Comparing places side by side is for members. Every Colorado town and county has a free summary and report on its place page.">
+  <meta property="og:title" content="Compare places | COHO Analytics">
+  <meta property="og:description" content="Comparing places side by side is for members. Every Colorado town and county has a free summary and report on its place page.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/og-image.png">
   <link rel="stylesheet" href="css/site-theme.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/pages.css">
-  <link rel="stylesheet" href="css/pages/hna-comparative-analysis.css">
   <script src="js/path-resolver.js"></script>
   <script src="js/config.js"></script>
-  <script src="js/workflow-state-core.js"></script>
-  <script src="js/workflow-state-api.js"></script>
-  <script src="js/fetch-helper.js"></script>
-  <script src="js/scroll-fix.js"></script>
   <script src="js/site-state.js"></script>
-  <script defer src="js/navigation.js"></script>
-  <!-- Carries the rail's own styles as well as its renderer; without it the
-       markup above renders unstyled. -->
-  <script defer src="js/components/workflow-progress.js"></script>
-  <script defer src="js/dark-mode-toggle.js"></script>
-  <script defer src="js/mobile-menu.js"></script>
-  <script defer src="js/utils/data-quality.js"></script>
-  <script defer src="js/config/financial-constants.js"></script>
-  <script defer src="js/hna/hna-ranking-index.js"></script>
-  <!-- TIGER place-CHAS lookup — lets the comparison panel pull
-       per-place renter cost-burden tiers instead of inheriting the
-       parent county's rates verbatim (two places in the same county
-       used to show identical 70.4/76.9/44.9 numbers). -->
-  <script defer src="js/place-chas-lookup.js"></script>
-  <script defer src="js/mix-check.js"></script>
-  <script defer src="js/mix-check-inputs.js"></script>
-  <!-- ownership-finance.js first: hna-comparison.js reads its MORTGAGE_RATE at load -->
-  <script defer src="js/hna/ownership-finance.js"></script>
-  <script defer src="js/hna/hna-comparison.js"></script>
-  <script defer src="js/components/source-badge.js"></script>
-  <script src="js/components/data-scope.js"></script>
-  <script src="js/components/fetch-error-surface.js"></script>
-  <script defer src="js/components/page-context.js"></script>
-  <script defer src="js/components/inline-glossary.js"></script>
-  <script defer src="js/components/table-header-tips.js"></script>
-  <script defer src="js/components/table-sort.js"></script>
+  <style>
+    /* The page top is the hub pages' shared top (hub/templates.css .page-head, layer hub), as every step and tool page
+       draws it (paul's project rules, 6 Dec 2026: shared parts only). Only the body under it is laid out here. */
+    main.member-short:not(#_) { max-width: 1040px; margin: 0 auto; padding: 1.5rem 16px 3rem; border: 0; border-radius: 0; background: none; box-shadow: none; box-sizing: border-box; }
+    @media (min-width: 1100px) { main.member-short:not(#_) { max-width: 1200px; } }
+    @media (max-width: 767px) { main.member-short:not(#_) { padding-top: 1rem; } }
+    /* Under the step bar the title sits as it does on the hub pages (hub/templates.css .step-path ~ .page-head). */
+    main.member-short.has-step:not(#_) { padding-top: 0; }
+    @layer hub { main.member-short .page-head.page-step { margin-top: 0; } }
+    /* Running text in the hub pages' body type (hub/type-scale.css); the buttons are the hub's (css/member-chrome.css). */
+    body.chrome-page:not(#_) { line-height: 1.5; }
+    /* The old theme greys every p and li with !important (css/site-theme.css); running text here is the hub's ink. */
+    main.member-short :is(p, li):not(#_) { color: var(--ink) !important; line-height: 1.5; }
+    .member-short-body { max-width: 44rem; }
+    .member-short-body ul { padding-left: 1.2em; }
+    .member-short-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0; }
+  </style>
+<!-- member-chrome:head (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="hub/palette.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+<style>@import url("hub/shell.css") layer(hub); @import url("hub/visual-pass.css") layer(hub); @import url("hub/templates.css") layer(hub); @import url("hub/look.css") layer(hub); @import url("hub/type-scale.css") layer(hub);</style>
+<link rel="stylesheet" href="css/member-chrome.css">
+<style>/* The header and footer keep the new pages' small-print colour (hub/palette.css, read at build). */
+:is(.skip-link, .site-header, .site-footer, .ma-step-bar) { --muted: #64748B; }
+@media screen and (prefers-color-scheme: dark) { :root:not(.light-mode) :is(.skip-link, .site-header, .site-footer, .ma-step-bar) { --muted: #A3AFBD; } }
+@media screen { :root.dark-mode :is(.skip-link, .site-header, .site-footer, .ma-step-bar) { --muted: #A3AFBD; } }</style>
+<!-- /member-chrome:head -->
 </head>
-<body>
+<body class="chrome-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div id="hcaLiveRegion" aria-live="polite" aria-atomic="true" class="sr-only"></div>
-
-  <!-- Workflow rail.
-       This page is an EXCURSION from step 3, not step 3 itself: a reader gets
-       here from "Compare all jurisdictions →" inside the assessment. Without
-       the rail they lost their place in the step path entirely — the back
-       button was the only way home, and every other HNA-family page carries
-       it.
-
-       Step 3 is therefore a LINK, not the active step. Marking it active would
-       claim the reader is on the needs assessment, which is false, and would
-       render it unlinked — leaving no way back to the thing they stepped away
-       from. It points at part 1 of the assessment, like every other entry. -->
-  <div class="wf-progress-wrap" id="hcaWorkflowProgress">
-    <div class="wf-progress-steps" role="navigation" aria-label="Workflow steps">
-      <a class="wf-step" href="select-jurisdiction.html" data-step="1">
-        <span class="wf-step__num">1</span>
-        <span class="wf-step__label">Pick a place</span>
-      </a>
-      <div class="wf-step-connector"></div>
-      <a class="wf-step" href="hna-what-housing-exists.html" data-step="2">
-        <span class="wf-step__num">2</span>
-        <span class="wf-step__label">Housing needs</span>
-      </a>
-      <div class="wf-step-connector"></div>
-      <a class="wf-step" href="deal-market-analysis.html" data-step="3">
-        <span class="wf-step__num">3</span>
-        <span class="wf-step__label">Market check</span>
-      </a>
-      <div class="wf-step-connector"></div>
-      <a class="wf-step" href="deal-calculator.html" data-step="4">
-        <span class="wf-step__num">4</span>
-        <span class="wf-step__label">Deal calculator</span>
-      </a>
-      <div class="wf-step-connector"></div>
-      <a class="wf-step" href="recommendation.html" data-step="5">
-        <span class="wf-step__num">5</span>
-        <span class="wf-step__label">Recommendation</span>
-      </a>
+<!-- member-chrome:header (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<header class="site-header">
+  <a class="brand" href="index.html">COHO Analytics</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav id="site-nav" class="site-nav" aria-label="Main"></nav>
+  <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark</button>
+</header>
+<!-- /member-chrome:header -->
+  <main id="main-content" class="member-short">
+    <header class="page-head page-tool" data-template="tool">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="places-hub.html#/places">Town or county</a></li><li><span aria-current="page">Compare places</span></li></ol></nav>
+      <p class="page-kind">Tool</p>
+      <h1>Compare places <span class="access-tag">Members</span></h1>
+      <p class="page-answer">Comparing places side by side is for members. Every Colorado town and county has a free summary and a free report on its place page.</p>
+    </header>
+    <div class="member-short-body">
+    <p class="member-short-actions"><a class="button-link" data-carry-place data-place-route href="places-hub.html#/places">Open the free place summary</a></p>
+    <h2>What members get</h2>
+    <ul><li>All six chapters for any Colorado town or county</li><li>Scenarios for growth and policy</li><li>Side-by-side comparisons and rankings of places</li></ul>
+    <p class="member-short-actions"><a class="button-link" data-member-link href="https://members.cohoanalytics.com/hna-comparative-analysis.html">Member sign in</a> <a class="button-link secondary" href="index.html#/request-access">Request member access</a></p>
+    <p class="note">Members open this same address on the member site and get the full tool.</p>
     </div>
-  </div>
-
-  <main id="main-content" class="hca-main js-glossary-auto">
-
-    <!-- Explore-first entry banner -->
-    <div class="hca-explore-banner" id="hcaExploreBanner">
-      <div class="hca-explore-banner__inner">
-        <div class="hca-explore-banner__text">
-          <strong>Exploring jurisdictions?</strong>
-          Browse the rankings below to find where housing need is greatest. Click any county row to see a detailed profile — then select it as your working jurisdiction to begin your analysis.
-        </div>
-        <div class="hca-explore-banner__actions">
-          <a href="select-jurisdiction.html" class="hca-explore-banner__link">I already know my jurisdiction →</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Hero -->
-    <div class="hca-hero">
-      <div class="kicker">Colorado • Statewide Context</div>
-      <h1>Compare Jurisdictions</h1>
-      <p class="hca-hero-sub">
-        Rank all 64 Colorado counties, incorporated places, and Census-Designated Places by housing need.
-        Click any row to see its statewide position, strengths and challenges, and a direct link to
-        begin your <a href="hna-what-housing-exists.html">Housing Needs Assessment</a>.
-        Rankings refresh automatically each Monday.
-      </p>
-      <small id="hcaDataTimestamp" class="data-timestamp"></small>
-    </div>
-
-<div id="pageContext"></div>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  if (window.PageContext) PageContext.render('pageContext', {
-    what: 'Ranks all 546 Colorado geographies (64 counties, 272 places, 210 CDPs) by a composite housing need score: 55% community need + 45% opportunity. Community need blends the unit gap at or below 30% of area median income, cost burden, affordability intensity, future pressure, and overcrowding; in-commuter pressure is an augment-only multiplier, not a standalone weight. Includes a policy scorecard showing which jurisdictions have supportive housing environments.',
-    why: 'Developers choosing between potential sites need a comparative framework. Policymakers allocating resources need to prioritize. This ranking helps both audiences identify where need is greatest and where local conditions support development.',
-    not: 'Rankings use percentile scoring across all 546 geographies, mixing large cities with small CDPs. A high percentile rank for a 500-person CDP may reflect noise, not signal. The 55% community-need / 45% opportunity weighting is defensible but not the only valid weighting. A place with its own published ACS and CHAS data is scored on that data; a place without it uses its county\'s figure, scaled by population share.',
-    nextSteps: [
-      { label: 'Select Jurisdiction', href: 'select-jurisdiction.html', desc: 'Choose a geography to analyze in depth' },
-      { label: 'Housing Needs Assessment', href: 'housing-needs-assessment.html', desc: 'Full HNA for a selected geography' }
-    ]
-  });
-});
-</script>
-
-    <!-- How-to guide (Phase IV) -->
-    <details class="hca-how-to" id="hcaHowTo">
-      <summary class="hca-how-to__toggle">How to use this page</summary>
-      <div class="hca-how-to__content">
-        <div class="hca-how-to__steps">
-          <div class="hca-how-to__step">
-            <strong>1. Filter by county</strong>
-            <span>Use the county selector to narrow the table to jurisdictions within a specific county.</span>
-          </div>
-          <div class="hca-how-to__step">
-            <strong>2. Sort &amp; explore</strong>
-            <span>Click column headers to sort by any metric. Higher need scores indicate greater housing need.</span>
-          </div>
-          <div class="hca-how-to__step">
-            <strong>3. Compare two jurisdictions</strong>
-            <span>Click the <kbd>A</kbd> and <kbd>B</kbd> buttons on any two rows to open a side-by-side comparison with demographics, housing gaps, homeownership affordability, and recommended AMI unit mix.</span>
-          </div>
-          <div class="hca-how-to__step">
-            <strong>4. Start your project</strong>
-            <span>Click a jurisdiction name to open its full Housing Needs Assessment, or use it as your working jurisdiction for the five-step guided path.</span>
-          </div>
-        </div>
-        <div class="hca-how-to__metrics">
-          <strong>Key metrics explained:</strong>
-          <dl>
-            <dt>Need Score</dt><dd>Composite index (0-100): 55% community need + 45% opportunity. Community need blends the unit gap at or below 30% of area median income, cost burden, affordability intensity, future pressure, and overcrowding; in-commuter pressure is an augment-only multiplier, not a standalone weight.</dd>
-            <dt>Unit Gap</dt><dd>Estimated deficit of affordable rental units at a given AMI threshold (from HUD CHAS data)</dd>
-            <dt>% Rent Burdened</dt><dd>Share of renter households paying 30%+ of income on housing costs</dd>
-            <dt>In-Commuters</dt><dd>Workers employed in the jurisdiction but living elsewhere (demand signal for local housing)</dd>
-          </dl>
-        </div>
-      </div>
-    </details>
-
-    <!-- KPI strip -->
-    <div class="hca-kpi-strip" aria-label="Coverage statistics">
-      <div class="hca-kpi-card">
-        <span class="hca-kpi-value" id="hcaKpiTotal">—</span>
-        <span class="hca-kpi-label">Total Geographies</span>
-        <span class="hca-kpi-source">Census TIGERweb</span>
-      </div>
-      <div class="hca-kpi-card">
-        <span class="hca-kpi-value" id="hcaKpiCounties">—</span>
-        <span class="hca-kpi-label">Counties</span>
-        <span class="hca-kpi-source">ACS 2020–2024</span>
-      </div>
-      <div class="hca-kpi-card">
-        <span class="hca-kpi-value" id="hcaKpiPlaces">—</span>
-        <span class="hca-kpi-label">Incorporated Places</span>
-        <span class="hca-kpi-source">ACS 2020–2024</span>
-      </div>
-      <div class="hca-kpi-card">
-        <span class="hca-kpi-value" id="hcaKpiCDPs">—</span>
-        <span class="hca-kpi-label">CDPs</span>
-        <span class="hca-kpi-source">ACS 2020–2024</span>
-      </div>
-    </div>
-
-    <!-- Comparison setup bar (populated by hna-comparison.js) -->
-    <div id="hcaComparisonBar"></div>
-
-    <!-- Side-by-side comparison panel (populated by hna-comparison.js when A+B set) -->
-    <div id="hcaComparisonPanel" class="hca-comparison-panel" style="display:none;" role="region" aria-label="Side-by-side jurisdiction comparison"></div>
-
-    <!-- Quick-access preset buttons -->
-    <div class="hca-quick-bar" role="toolbar" aria-label="Quick filters">
-      <button class="hca-quick-btn active" data-preset="all"         type="button">All Geographies</button>
-      <button class="hca-quick-btn"        data-preset="top10"       type="button">Top Need</button>
-      <button class="hca-quick-btn"        data-preset="counties"    type="button">Counties Only</button>
-      <button class="hca-quick-btn"        data-preset="places"      type="button">Incorporated Places Only</button>
-      <button class="hca-quick-btn"        data-preset="cdps"        type="button">CDPs Only</button>
-      <button class="hca-quick-btn"        data-preset="frontRange"  type="button">Front Range</button>
-      <button class="hca-quick-btn"        data-preset="mountains"   type="button">Mountains</button>
-      <button class="hca-quick-btn"        data-preset="westernSlope" type="button">Western Slope</button>
-    </div>
-
-    <!-- Exploratory ranking-scenario controls -->
-    <section class="hca-scenario-panel" aria-labelledby="hcaScenarioHeading">
-      <div class="hca-scenario-panel__header">
-        <div>
-          <h2 id="hcaScenarioHeading">Ranking scenario lens</h2>
-          <p id="hcaScenarioDescription">Official CHFA-style ranking is shown by default.</p>
-        </div>
-        <label class="hca-filter-label">
-          Scenario
-          <select id="hcaScenarioPreset" class="hca-select" aria-label="Choose exploratory ranking scenario">
-            <option value="official">Official ranking</option>
-            <option value="balanced">Balanced</option>
-            <option value="rate-sensitive">Rate-sensitive</option>
-            <option value="large-gap">Large-gap / production-focused</option>
-            <option value="commuter-pressure">Commuter-pressure sensitive</option>
-            <option value="rural-lens">Rural/small-community lens</option>
-          </select>
-        </label>
-        <button id="hcaScenarioReset" class="hca-export-btn" type="button">Reset to official</button>
-      </div>
-      <div id="hcaScenarioBanner" class="hca-scenario-banner" hidden>
-        Exploratory scenario — NOT the official CHFA-style ranking. Official rank and score remain visible for comparison.
-      </div>
-      <details class="hca-advanced-methodology">
-        <summary>Advanced methodology</summary>
-        <p>Custom sliders are coming soon. This version uses owner-reviewed generated preset indexes so scenario results remain deterministic and auditable.</p>
-      </details>
-    </section>
-
-    <!-- Search & filter controls -->
-    <div class="hca-controls" role="search" aria-label="Search and filter controls">
-      <input
-        id="hcaSearch"
-        class="hca-search"
-        type="search"
-        placeholder="Search geography name or GEOID…"
-        aria-label="Search geography"
-        autocomplete="off"
-      >
-
-      <label class="hca-filter-label">
-        Geography type
-        <select id="hcaFilterType" class="hca-select" aria-label="Filter by geography type">
-          <option value="">All types</option>
-          <option value="county">County</option>
-          <option value="place">Incorporated Place</option>
-          <option value="cdp">CDP</option>
-        </select>
-      </label>
-
-      <label class="hca-filter-label">
-        Region
-        <select id="hcaFilterRegion" class="hca-select" aria-label="Filter by region">
-          <option value="">All regions</option>
-          <option value="Front Range">Front Range</option>
-          <option value="Mountains">Mountains</option>
-          <option value="Western Slope">Western Slope</option>
-          <option value="Eastern Plains">Eastern Plains</option>
-          <option value="San Luis Valley">San Luis Valley</option>
-          <option value="Southwest">Southwest</option>
-        </select>
-      </label>
-
-      <label class="hca-filter-label">
-        Sort by
-        <select id="hcaSortMetric" class="hca-select" aria-label="Sort by metric">
-          <option value="overall_need_score">Overall Housing Need</option>
-          <option value="commitment_score">Housing Commitment Score</option>
-          <option value="housing_gap_units">Units Needed (30% AMI)</option>
-          <option value="pct_cost_burdened">% Rent Burdened</option>
-          <option value="in_commuters">In-Commuters</option>
-          <option value="population">Population</option>
-          <option value="median_hh_income">Median HH Income</option>
-          <option value="population_projection_20yr">Population Projection (20 yr)</option>
-          <option value="pct_renters">% Renters</option>
-        </select>
-      </label>
-
-      <button id="hcaExportBtn" class="hca-export-btn" type="button" aria-label="Export CSV of the filtered results">
-        ⬇ Export CSV
-      </button>
-    </div>
-
-    <!-- Detail context panel -->
-    <div id="hcaDetailPanel" class="hca-detail-panel" role="region" aria-label="Selected geography detail" aria-live="polite"></div>
-
-    <!-- Results count -->
-    <p class="hca-results-count" id="hcaResultsCount" aria-live="polite"></p>
-
-    <!-- Ranking table -->
-    <div class="hca-table-wrap" id="hcaTableWrap" role="region" aria-label="HNA Comparative Ranking Table">
-      <table class="hca-table" id="hcaTable" aria-label="Housing Needs Assessment comparative ranking for Colorado geographies">
-        <thead id="hcaTableHead">
-          <tr>
-            <th class="hca-th" scope="col" data-tip="Position by overall need score among all Colorado counties, places and CDPs; 1 is the highest need.">Rank</th>
-            <th class="hca-th" scope="col" data-tip="County, incorporated city or town, or census-designated place (CDP).">Geography</th>
-            <th class="hca-th" scope="col" data-tip="County, incorporated place (city or town), or census-designated place (CDP), an unincorporated community the Census Bureau defines for statistics.">Type</th>
-            <th class="hca-th" scope="col" data-tip="The Colorado region the geography sits in.">Region</th>
-            <th class="hca-th sortable" scope="col" data-metric="overall_need_score" tabindex="0" role="columnheader" aria-sort="descending">
-              Overall Need Score<span class="sort-icon" aria-hidden="true"></span>
-            </th>
-            <th class="hca-th sortable" scope="col" data-metric="housing_gap_units" tabindex="0" role="columnheader" aria-sort="none">
-              Units Needed (30% AMI)<span class="sort-icon" aria-hidden="true"></span>
-            </th>
-            <th class="hca-th sortable" scope="col" data-metric="pct_cost_burdened" tabindex="0" role="columnheader" aria-sort="none">
-              % Rent Burdened<span class="sort-icon" aria-hidden="true"></span>
-            </th>
-            <th class="hca-th sortable" scope="col" data-metric="in_commuters" tabindex="0" role="columnheader" aria-sort="none">
-              In-Commuters<span class="sort-icon" aria-hidden="true"></span>
-            </th>
-            <th class="hca-th sortable" scope="col" data-metric="population" tabindex="0" role="columnheader" aria-sort="none">
-              Population<span class="sort-icon" aria-hidden="true"></span>
-            </th>
-            <th class="hca-th sortable" scope="col" data-metric="median_hh_income" tabindex="0" role="columnheader" aria-sort="none">
-              Median HH Income<span class="sort-icon" aria-hidden="true"></span>
-            </th>
-            <th class="hca-th sortable" scope="col" data-metric="pct_renters" tabindex="0" role="columnheader" aria-sort="none">
-              % Renters<span class="sort-icon" aria-hidden="true"></span>
-            </th>
-            <th class="hca-th sortable" scope="col" data-metric="unemployment_rate" tabindex="0" role="columnheader" aria-sort="none" title="Unemployment rate from BLS LAUS (counties only)">
-              Unemp. Rate<span class="sort-icon" aria-hidden="true"></span>
-            </th>
-            <th class="hca-th" scope="col" data-tip="Open the full Housing Needs Assessment for this geography.">Full HNA</th>
-          </tr>
-        </thead>
-        <tbody id="hcaTableBody" role="rowgroup">
-          <tr><td colspan="14" class="hca-loading" aria-live="polite">Loading ranking data…</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="hca-source" data-source-ids="hna-ranking-index,acs-tract-metrics,hud-chas-co,dola-sya,lodes-co,bls-laus,prop123-jurisdictions"></div>
-
-    <p class="hca-footnote">
-      Rankings derived from ACS estimates (5-year for most geographies; 1-year for counties and cities of 65,000 or more), DOLA county population projections,
-      HUD CHAS cost-burden data, LEHD commuting flows, and AMI gap modeling.
-      <strong>Overall Need Score</strong> is a composite index (0–100): 55% community need + 45% opportunity. Community need blends the unit gap at or below 30% of area median income, cost burden, affordability intensity, future pressure, and overcrowding; in-commuter pressure raises the need score but is not a separate weight.
-      Underserved AMI tiers are those where the market covers under 75% of households and the deficit is more than 100 homes.
-      A place with its own published ACS and CHAS data is scored on that data; a place without it uses its county's figure, scaled by population share.
-      <strong>Housing Commitment</strong> scores are derived from DOLA Proposition 123 filings, local housing authority
-      registries, inclusionary zoning ordinance data, local housing trust fund programs, and jurisdiction-level
-      housing plans and advocacy organizations.
-      <strong>Unemp. Rate</strong> — BLS LAUS annual average; county-level only (places/CDPs show —).
-      Figures are refreshed every Saturday from the sources above.
-      · <a href="hna-what-housing-exists.html">Run individual HNA →</a>
-      · <a href="data-status.html">Data freshness →</a>
-    </p>
-
-    <!-- Scorecard Coverage Dashboard -->
-    <div id="hcaScorecardCoverage" class="hca-coverage-dashboard" style="display:none;">
-      <h3 style="margin:0 0 .6rem;">Housing Commitment Data Coverage</h3>
-      <div id="hcaCoverageBars" style="display:grid;grid-template-columns:1fr;gap:4px;font-size:var(--fs-note, 13px);"></div>
-      <p style="margin-top:.8rem;font-size:var(--fs-note, 13px);color:var(--muted)">
-        Coverage reflects the percentage of jurisdictions with confirmed data for each dimension.
-        Help expand this dataset by submitting housing authority, comprehensive plan, or IZ ordinance
-        information for your jurisdiction by email to
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfC1m7Y1_b3VL_U9rOg8f0nIE14RVg8qm4gvhQaG2Qw8vVOdw/viewform" data-h="bm9pc3NpbWJ1czAyJWF0YWQwMiV5Y2lsb3AwMiVnbmlzdW9IPXRjZWpidXM/bW9jLnNjaXR5bGFuYW9ob2NAb2ZuaTpvdGxpYW0=" data-l="bW9jLnNjaXR5bGFuYW9ob2NAb2ZuaQ==">Email us</a>.
-      </p>
-    </div>
-
   </main>
-
+<!-- member-chrome:footer (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<footer class="site-footer">
+  <p class="footer-terms">COHO Analytics is free to use and offered as-is, with no warranty. It isn’t legal, tax or financial advice, and pggLLC isn’t liable for what you do with it. Using the site means you accept the terms.</p>
+  <p class="footer-links"><a class="footer-link" href="terms-of-use.html">Terms of use</a> <a class="footer-link" href="privacy-policy.html">Privacy</a> <a class="footer-link" href="sitemap.html">Site map</a> <a class="footer-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfC1m7Y1_b3VL_U9rOg8f0nIE14RVg8qm4gvhQaG2Qw8vVOdw/viewform">Questions or feedback</a> <a class="footer-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfC1m7Y1_b3VL_U9rOg8f0nIE14RVg8qm4gvhQaG2Qw8vVOdw/viewform" data-h="bW9jLnNjaXR5bGFuYW9ob2NAb2ZuaTpvdGxpYW0=" data-l="bW9jLnNjaXR5bGFuYW9ob2NAb2ZuaQ==">Email us</a> <a class="footer-link" href="#" lang="es" title="Español: traducción automática de Google">Español</a> <a class="footer-link" href="https://members.cohoanalytics.com/">Member sign in</a></p>
+  <p>Developed and maintained by <a class="footer-link" href="https://pggllc.org">pggLLC</a>.</p>
+</footer>
+<!-- /member-chrome:footer -->
+  <script src="js/contrast-guard.js"></script>
 <script>
 (function () {
-  'use strict';
-
-  function escHtml(s) {
-    return String(s)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  /* ── Styles ───────────────────────────────────────────────────────── */
-  var s = document.createElement('style');
-  s.textContent = [
-    /* Explore-first banner */
-    '.hca-explore-banner{margin-bottom:0;background:color-mix(in oklab,var(--bg2) 70%,var(--accent) 30%);border-bottom:1px solid color-mix(in oklab,var(--border) 50%,var(--accent) 50%);}',
-    '.hca-explore-banner__inner{max-width:1200px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between;}',
-    '.hca-explore-banner__text{font-size:.88rem;color:var(--text);flex:1;}',
-    '.hca-explore-banner__text strong{margin-right:6px;}',
-    '/* F133/FM4 — use the high-contrast body text token on the accent-tinted banner.',
-    '   Link styling still comes from underline/weight, but foreground stays AA in light mode. */',
-    '.hca-explore-banner__link{font-size:.82rem;font-weight:700;color:var(--text-strong) !important;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;}',
-    '.hca-explore-banner__link:hover{text-decoration:underline;text-decoration-thickness:2px;}',
-    /* Jurisdiction selection card (injected into #hcaDetailPanel) */
-    '.hca-select-jurisdiction{margin-top:16px;padding:16px 20px;background:color-mix(in oklab,var(--card) 88%,var(--accent) 12%);border:1px solid color-mix(in oklab,var(--border) 40%,var(--accent) 60%);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}',
-    '.hca-select-jurisdiction__text{font-size:.9rem;}',
-    '.hca-select-jurisdiction__text strong{display:block;margin-bottom:4px;}',
-    '.hca-select-jurisdiction__text span{font-size:.82rem;color:var(--muted);}',
-    '.hca-select-jurisdiction__btn{padding:10px 20px;background:var(--accent);color:var(--on-accent,#fff);border:none;border-radius:6px;font-weight:700;cursor:pointer;font-size:.9rem;white-space:nowrap;}',
-    '.hca-select-jurisdiction__btn:hover{opacity:.9;}',
-    '.hca-select-jurisdiction__btn.done{background:var(--good,#047857);}',
-    '.hca-select-jurisdiction__confirm{font-size:.82rem;font-weight:700;color:var(--good,#047857);margin-top:8px;width:100%;}',
-    /* Strength/weakness panel */
-    '.hca-sw-panel{margin-top:16px;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:8px;}',
-    '.hca-sw-panel h4{margin:0 0 12px;font-size:.9rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;}',
-    '.hca-sw-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}',
-    '.hca-sw-item{display:flex;align-items:flex-start;gap:8px;font-size:.82rem;padding:8px 10px;border-radius:6px;}',
-    '.hca-sw-item--strength{background:color-mix(in oklab,var(--card) 70%,var(--good,#047857) 30%);border:1px solid color-mix(in oklab,var(--border) 50%,var(--good,#047857) 50%);}',
-    '.hca-sw-item--challenge{background:color-mix(in oklab,var(--card) 70%,var(--bad,#991b1b) 30%);border:1px solid color-mix(in oklab,var(--border) 50%,var(--bad,#991b1b) 50%);}',
-    '.hca-sw-item__icon{font-size:1em;flex-shrink:0;}',
-    '.hca-sw-item__text{line-height:1.35;}',
-    '@media(max-width:640px){.hca-sw-grid{grid-template-columns:1fr;}.hca-explore-banner__inner{flex-direction:column;align-items:flex-start;}}'
-  ].join('');
-  document.head.appendChild(s);
-
-  /* ── Hide explore banner if user already has jurisdiction ─────────── */
-  function maybeHideExploreBanner() {
-    var hasJurisdiction = false;
-    try {
-      var proj = window.WorkflowState && window.WorkflowState.getActiveProject();
-      if (proj && proj.steps && proj.steps.jurisdiction && (proj.steps.jurisdiction.fips || proj.steps.jurisdiction.countyFips)) {
-        hasJurisdiction = true;
-      }
-    } catch (_) {}
-    if (!hasJurisdiction) {
-      try {
-        var sc = window.SiteState && window.SiteState.getCounty();
-        if (sc && sc.fips) hasJurisdiction = true;
-      } catch (_) {}
-    }
-    if (hasJurisdiction) {
-      var banner = document.getElementById('hcaExploreBanner');
-      if (banner) banner.style.display = 'none';
-    }
-  }
-
-  /* ── Strength/weakness builder ────────────────────────────────────── */
-  function buildStrengthWeakness(geo) {
-    if (!geo) return null;
-    var strengths   = [];
-    var challenges  = [];
-
-    // Cost burden
-    var cb = parseFloat(geo.pct_cost_burdened || geo.cost_burdened_pct || 0);
-    if (cb > 0) {
-      if (cb >= 50) challenges.push('Very high cost burden (' + cb.toFixed(0) + '% of renters)');
-      else if (cb >= 35) challenges.push('Elevated cost burden (' + cb.toFixed(0) + '%)');
-      else strengths.push('Relatively low cost burden (' + cb.toFixed(0) + '%)');
-    }
-
-    // Income
-    var mhi = parseFloat(geo.median_hh_income || 0);
-    if (mhi > 0) {
-      if (mhi >= 90000) strengths.push('Strong median household income ($' + Math.round(mhi / 1000) + 'k)');
-      else if (mhi < 55000) challenges.push('Low median income ($' + Math.round(mhi / 1000) + 'k) — LIHTC demand signal');
-    }
-
-    // Vacancy
-    var vac = parseFloat(geo.vacancy_rate || 0);
-    if (vac > 0) {
-      if (vac >= 6) strengths.push('Adequate vacancy rate (' + vac.toFixed(1) + '%) — some market slack');
-      else if (vac < 3) challenges.push('Very low vacancy (' + vac.toFixed(1) + '%) — acute supply shortage');
-    }
-
-    // Commuters / job access
-    var commuters = parseFloat(geo.in_commuters || 0);
-    if (commuters > 5000) strengths.push('High in-commuter volume (' + (commuters / 1000).toFixed(1) + 'k) — workforce housing demand');
-    else if (commuters < 500 && geo.type === 'county') challenges.push('Limited employment base — smaller capture pool');
-
-    // Need score
-    var score = parseFloat(geo.overall_need_score || 0);
-    if (score > 0) {
-      if (score >= 70) challenges.push('High overall housing need score (' + score.toFixed(0) + '/100)');
-      else if (score <= 30) strengths.push('Lower housing pressure (need score ' + score.toFixed(0) + ')');
-    }
-
-    // Renters
-    var renters = parseFloat(geo.pct_renters || 0);
-    if (renters >= 45) strengths.push('High renter share (' + renters.toFixed(0) + '%) — strong LIHTC market');
-    else if (renters < 25 && renters > 0) challenges.push('Low renter rate (' + renters.toFixed(0) + '%) — smaller rental market');
-
-    // Pad with defaults if too sparse
-    if (strengths.length === 0 && challenges.length === 0) return null;
-
-    return { strengths: strengths, challenges: challenges };
-  }
-
-  /* ── Inject jurisdiction selection card into detail panel ─────────── */
-  /* ── Extract geo data from the rendered detail panel ─────────────── */
-  function _extractGeoFromPanel(panel) {
-    // Name from .hca-detail-title (strips type badge text)
-    var geoName = '';
-    var titleEl = panel.querySelector('.hca-detail-title');
-    if (titleEl) {
-      var clone = titleEl.cloneNode(true);
-      var badge = clone.querySelector('.hca-type-badge');
-      if (badge) badge.remove();
-      geoName = clone.textContent.trim();
-    }
-
-    // FIPS from the highlighted table row data-geoid attribute
-    var geoFips = '';
-    var highlighted = document.querySelector('.hca-tr.highlighted');
-    if (highlighted) geoFips = highlighted.dataset.geoid || '';
-
-    // Type from the type badge class (hca-type-county / hca-type-place / hca-type-cdp)
-    var geoType = 'county';
-    var typeBadge = panel.querySelector('[class*="hca-type-"]');
-    if (typeBadge) {
-      var cls = typeBadge.className || '';
-      if (cls.indexOf('hca-type-place') !== -1) geoType = 'place';
-      else if (cls.indexOf('hca-type-cdp') !== -1) geoType = 'cdp';
-    }
-
-    // Parse numeric metrics from stat pairs
-    var geo = { name: geoName, fips: geoFips, type: geoType };
-    var statEls = panel.querySelectorAll('.hca-detail-stat');
-    statEls.forEach(function (stat) {
-      var val = stat.querySelector('.hca-detail-stat-val');
-      var lbl = stat.querySelector('.hca-detail-stat-label');
-      if (!val || !lbl) return;
-      var raw = val.textContent.trim().replace(/[,%$#]/g, '');
-      var num = parseFloat(raw);
-      var label = lbl.textContent.trim().toLowerCase();
-      if (label.indexOf('burdened') !== -1 && label.indexOf('%') !== -1) geo.pct_cost_burdened = num;
-      else if (label.indexOf('in-commut') !== -1 && label.indexOf('ratio') === -1) geo.in_commuters = num;
-      else if (label.indexOf('30% ami') !== -1) geo.housing_gap_units = num;
-      else if (label.indexOf('need score') !== -1) geo.overall_need_score = num;
-      else if (label.indexOf('population') !== -1) geo.population = num;
-      else if (label.indexOf('income') !== -1) geo.median_hh_income = num;
-      else if (label.indexOf('renter') !== -1) geo.pct_renters = num;
-      else if (label.indexOf('vacancy') !== -1) geo.vacancy_rate = num;
-    });
-
-    return geo;
-  }
-
-  var _hcaGeoConfigPromise = null;
-  function _loadHcaGeoConfig() {
-    if (_hcaGeoConfigPromise) return _hcaGeoConfigPromise;
-    _hcaGeoConfigPromise = fetch('data/hna/geo-config.json')
-      .then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      })
-      .catch(function () { return null; });
-    return _hcaGeoConfigPromise;
-  }
-
-  function _findConfigRow(cfg, type, geoid) {
-    var rows = type === 'county' ? (cfg && cfg.counties) :
-      (type === 'cdp' ? (cfg && cfg.cdps) : (cfg && cfg.places));
-    if (!Array.isArray(rows)) return null;
-    for (var i = 0; i < rows.length; i++) {
-      if (rows[i] && rows[i].geoid === geoid) return rows[i];
-    }
-    return null;
-  }
-
-  function _countyLabel(cfg, countyFips) {
-    var county = _findConfigRow(cfg, 'county', countyFips);
-    return county ? (county.label || county.name || null) : null;
-  }
-
-  function _canonicalSelectionFromGeo(geo, cfg) {
-    var geoType = geo.type === 'cdp' ? 'cdp' : (geo.type === 'place' ? 'place' : 'county');
-    var geoid = geo.fips || null;
-    var row = _findConfigRow(cfg, geoType, geoid);
-    var countyFips = geoType === 'county' ? geoid : (row && (row.containingCounty || row.county_fips)) || null;
-    var countyName = geoType === 'county' ? (geo.name || _countyLabel(cfg, geoid)) : _countyLabel(cfg, countyFips);
-    var name = (row && (row.label || row.name)) || geo.name || null;
-    return {
-      geoType: geoType,
-      geoid: geoid,
-      name: name,
-      countyFips: countyFips,
-      countyName: countyName,
-      fips: geoType === 'county' ? geoid : countyFips,
-      type: geoType === 'county' ? 'county' : 'city',
-      displayName: geoType === 'county' ? null : name,
-      placeGeoid: geoType === 'county' ? null : geoid
-    };
-  }
-
-  function injectSelectionCard(panel) {
-    if (!panel || !panel.innerHTML.trim()) return;
-    if (document.getElementById('hcaSelectJurisdictionCard')) return;
-
-    var geo = _extractGeoFromPanel(panel);
-    var geoName = geo.name;
-    var geoFips = geo.fips;
-    var geoType = geo.type;
-
-    // Jurisdiction selection card
-    var card = document.createElement('div');
-    card.className = 'hca-select-jurisdiction';
-    card.id = 'hcaSelectJurisdictionCard';
-    card.innerHTML =
-      '<div class="hca-select-jurisdiction__text">' +
-        '<strong>Use ' + escHtml(geoName || 'this jurisdiction') + ' as your working jurisdiction?</strong>' +
-        '<span>Selecting it will personalize your HNA, Market Analysis, and other tools for this area.</span>' +
-      '</div>' +
-      '<button class="hca-select-jurisdiction__btn" id="hcaSelectJurisdictionBtn" type="button">' +
-        'Select Jurisdiction →' +
-      '</button>';
-    panel.appendChild(card);
-
-    document.getElementById('hcaSelectJurisdictionBtn').addEventListener('click', function () {
-      var btn = this;
-      _loadHcaGeoConfig().then(function (cfg) {
-        var canonical = _canonicalSelectionFromGeo(geo, cfg);
-        try {
-          if (window.WorkflowState) WorkflowState.setJurisdiction(canonical);
-        } catch (_) {}
-        try {
-          if (window.SiteState && canonical.countyFips) {
-            SiteState.setCounty(canonical.countyFips, canonical.countyName || null);
-          }
-        } catch (_) {}
-
-        btn.textContent = '✓ Jurisdiction Set';
-        btn.classList.add('done');
-        btn.disabled = true;
-
-        var confirm = document.createElement('div');
-        confirm.className = 'hca-select-jurisdiction__confirm';
-        var targetUrl = 'housing-needs-assessment.html';
-        if (canonical.geoid) {
-          targetUrl += '?fips=' + encodeURIComponent(canonical.geoid) + '&auto=1';
-          targetUrl += '&geoType=' + encodeURIComponent(canonical.geoType) + '&geoid=' + encodeURIComponent(canonical.geoid);
-        }
-        confirm.innerHTML = '✓ Working jurisdiction set to ' + escHtml(canonical.name || geoName) + '. ' +
-          'Redirecting to Housing Needs Assessment&hellip;';
-        card.appendChild(confirm);
-        setTimeout(function () {
-          window.location.href = targetUrl;
-        }, 900);
-      });
-    });
-  }
-
-  /* ── Inject strength/weakness panel into detail panel ────────────── */
-  function _injectStrengthWeakness(panel) {
-    if (!panel || document.getElementById('hcaSwPanel')) return;
-    var geo = _extractGeoFromPanel(panel);
-    var sw = buildStrengthWeakness(geo);
-    if (!sw || (sw.strengths.length === 0 && sw.challenges.length === 0)) return;
-
-    var div = document.createElement('div');
-    div.className = 'hca-sw-panel';
-    div.id = 'hcaSwPanel';
-
-    var items = '';
-    sw.strengths.forEach(function (s) {
-      items += '<div class="hca-sw-item hca-sw-item--strength"><span class="hca-sw-item__icon">✓</span><span class="hca-sw-item__text">' + s + '</span></div>';
-    });
-    sw.challenges.forEach(function (c) {
-      items += '<div class="hca-sw-item hca-sw-item--challenge"><span class="hca-sw-item__icon">⚠</span><span class="hca-sw-item__text">' + c + '</span></div>';
-    });
-
-    div.innerHTML = '<h4>Strengths &amp; Challenges</h4><div class="hca-sw-grid">' + items + '</div>';
-
-    // Insert before the select jurisdiction card (or append to panel)
-    var card = document.getElementById('hcaSelectJurisdictionCard');
-    if (card) {
-      panel.insertBefore(div, card);
-    } else {
-      panel.appendChild(div);
-    }
-  }
-
-  /* ── Watch detail panel for content changes ───────────────────────── */
-  function watchDetailPanel() {
-    var panel = document.getElementById('hcaDetailPanel');
-    if (!panel) return;
-
-    var observer = new MutationObserver(function () {
-      // Remove old selection card and SW panel before re-injecting
-      var old = document.getElementById('hcaSelectJurisdictionCard');
-      if (old) old.remove();
-      var oldSw = document.getElementById('hcaSwPanel');
-      if (oldSw) oldSw.remove();
-
-      if (!panel.innerHTML.trim()) return;
-
-      // Give the ranking JS a tick to finish rendering
-      setTimeout(function () {
-        injectSelectionCard(panel);
-        _injectStrengthWeakness(panel);
-      }, 80);
-    });
-    observer.observe(panel, { childList: true, subtree: false });
-  }
-
-  /* ── Init ─────────────────────────────────────────────────────────── */
-  document.addEventListener('DOMContentLoaded', function () {
-    maybeHideExploreBanner();
-    watchDetailPanel();
+  var q = new URLSearchParams(location.search), g = [q.get('geoid'), q.get('fips'), q.get('g')].filter(function (x) { return /^\d{5}(\d{2})?$/.test(x || ''); })[0];
+  document.querySelectorAll('[data-carry-place]').forEach(function (a) {
+    if (!g) return;
+    // A place page carries its place in the route (#/place/<geoid>); the other hubs take ?g=.
+    if (a.hasAttribute('data-place-route')) a.href = a.getAttribute('href').split('#')[0] + '#/place/' + g;
+    else a.href = a.getAttribute('href') + (a.getAttribute('href').indexOf('?') === -1 ? '?g=' : '&g=') + g;
   });
-}());
+  document.querySelectorAll('[data-member-link]').forEach(function (a) { a.href = a.getAttribute('href') + location.search + location.hash; });
+})();
 </script>
+<!-- member-chrome:scripts (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<script type="module">/* The glossary and the header announcement, as js/navigation.js did them. */
+if (!document.getElementById('glossary-script')) { const gs = document.createElement('script'); gs.id = 'glossary-script'; gs.src = 'js/glossary.js'; document.body.appendChild(gs); }
+document.dispatchEvent(new CustomEvent('nav:rendered'));</script>
+<script src="hub/lab-config.js"></script>
+<script src="hub/page-chrome.js"></script>
+<script src="hub/step-bar.js"></script>
+<script>(function () { var S = window.LabStep, W = window.WorkflowState, G = /^08\d{3}(\d{2})?$/, a = ''; if (!S || !S.working || !S.setWorking) return;
+  try { a = new URLSearchParams(location.search).get('geoid') || ''; } catch (e) { /* no address */ }
+  if (G.test(a)) { var w = S.working(); if (!w || w.geoid !== a) S.setWorking(a, ''); return; }
+  if (S.working() || !W || !W.getJurisdiction) return;
+  try { var j = W.getJurisdiction() || {}, g = String(j.geoid || ''); if (/^08\d{3}(\d{2})?$/.test(g)) S.setWorking(g, String(j.name || j.displayName || '')); } catch (e) { /* no saved place */ } })();</script>
+<script src="hub/nav.js"></script>
+<!-- /member-chrome:scripts -->
 </body>
 </html>

@@ -14,6 +14,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 const ROOT = path.resolve(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -212,9 +213,13 @@ const mesaData = { baselines: { '08077': baselines['08077'] }, projections: proj
 }
 
 // The page.
-const html = read('hna-scenario-builder.html');
-assert(/<input type="radio" name="sbHeadship" value="sdo" checked>/.test(html), 'the page offers SDO\'s rates, chosen');
-assert(/<input type="radio" name="sbHeadship" value="held">/.test(html), 'and held rates');
-assert(/<p class="sb-slider-help" id="sbHeadshipHelp"><\/p>/.test(html), 'what each means is written by the page');
+// hna-scenario-builder.html is a member page since 8 Dec 2026; its wiring is checked in the member build.
+if (fullHere('hna-scenario-builder.html')) {
+  const html = read('hna-scenario-builder.html');
+  assert(/<input type="radio" name="sbHeadship" value="sdo" checked>/.test(html), 'the page offers SDO\'s rates, chosen');
+  assert(/<input type="radio" name="sbHeadship" value="held">/.test(html), 'and held rates');
+  assert(/<p class="sb-slider-help" id="sbHeadshipHelp"><\/p>/.test(html), 'what each means is written by the page');
+}
+
 
 console.log('headship-held-option: PASS (64 counties: held rates times SDO\'s people by age; the builder runs it, says it, saves it)');

@@ -18,7 +18,14 @@ const engine = require('../js/hna/ownership-finance.js');
 const RATE = engine.MORTGAGE_RATE;
 
 let passed = 0;
-function test(name, fn) { fn(); passed += 1; console.log('  ok ' + name); }
+// The place comparison (js/hna/hna-comparison.js) is member code since 8 Dec 2026; a case that reads it runs in the
+// member build (coho-backend member/test), where it is.
+const here = (rel) => fs.existsSync(path.join(ROOT, rel));
+function test(name, fn) {
+  const missing = (fn.toString().match(/js\/[\w./-]+\.js/g) || []).filter((f) => !here(f));
+  if (missing.length) { console.log('  - in the member build (' + missing.join(', ') + '): ' + name); return; }
+  fn(); passed += 1; console.log('  ok ' + name);
+}
 
 function loadKernel(withEngine) {
   const sandbox = { window: withEngine ? { OwnershipFinance: engine } : {} };
@@ -114,7 +121,7 @@ test('the jurisdiction digest builds at the shared rate', () => {
 });
 
 // Every script that reads MORTGAGE_RATE at load, with the fewest pages expected to load it.
-const RATE_READERS = [['js/hna/hna-utils.js', 6], ['js/hna/hna-comparison.js', 1]];
+const RATE_READERS = [['js/hna/hna-utils.js', 6], ['js/hna/hna-comparison.js', 1]].filter(([reader]) => here(reader));
 
 test('every page that loads a rate reader loads ownership-finance.js before it', () => {
   const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
@@ -139,7 +146,7 @@ test('the place comparison prices purchases at the shared rate, and withholds wi
 
 test('no 6.5% placeholder rate is left on an ownership affordability path', () => {
   for (const rel of ['js/hna/hna-utils.js', 'js/hna/hna-ownership-need.js', 'js/hna/hna-renderers.js',
-    'js/hna/hna-ownership-strategy.js', 'js/hna/hna-comparison.js', 'scripts/hna/build_jurisdiction_metrics_digest.mjs']) {
+    'js/hna/hna-ownership-strategy.js', 'js/hna/hna-comparison.js', 'scripts/hna/build_jurisdiction_metrics_digest.mjs'].filter(here)) {
     assert.ok(!/(rateAnnual|pmms30YearRate)\s*:\s*0\.065\b/.test(read(rel)), rel + ' still sets a 6.5% rate');
     assert.ok(!/\|\|\s*0\.07\d\b/.test(read(rel)), rel + ' falls back to a literal rate');
     assert.ok(!/(MORTGAGE_RATE|rateAnnual)[^\n;]*\|\|\s*0\.\d/.test(read(rel)), rel + ' gives the mortgage rate a literal fallback');

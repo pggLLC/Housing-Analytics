@@ -12,8 +12,11 @@ const doc = readJson('data/market/lodes_tract_od_co.json');
 const builder = fs.readFileSync(path.join(ROOT, 'scripts', 'hna', 'build_tract_od_matrix.py'), 'utf8');
 const freshnessSrc = fs.readFileSync(path.join(ROOT, 'scripts', 'audit', 'benchmark-freshness-check.mjs'), 'utf8');
 const scoringSource = fs.readFileSync(path.join(ROOT, 'js', 'market-analysis-scoring.js'), 'utf8');
-const pmaSource = fs.readFileSync(path.join(ROOT, 'js', 'market-analysis.js'), 'utf8');
-const commuteShapedSource = fs.readFileSync(path.join(ROOT, 'js', 'pma-commute-shaped.js'), 'utf8');
+// js/market-analysis.js and js/pma-commute-shaped.js left this repo for coho-backend on 8 Dec 2026 (member code): their
+// lines below are checked where they exist (the member build runs this test too). The artifact checks stay here.
+const readIf = (rel) => (fs.existsSync(path.join(ROOT, rel)) ? fs.readFileSync(path.join(ROOT, rel), 'utf8') : null);
+const pmaSource = readIf('js/market-analysis.js');
+const commuteShapedSource = readIf('js/pma-commute-shaped.js');
 
 assert(doc.meta, 'artifact exposes meta');
 assert.equal(doc.meta.source, 'LEHD LODES8 Origin-Destination (OD Main, All Jobs)');
@@ -78,8 +81,8 @@ assert(builder.includes('FALLBACK_COVERAGE_FLOOR = 0.90'), 'builder discloses th
 assert(freshnessSrc.includes('data/market/lodes_tract_od_co.json'), 'benchmark freshness audit includes tract OD artifact');
 
 assert(!scoringSource.includes('lodes_tract_od_co.json'), 'tract OD artifact is not wired into PMA scoring');
-assert(!pmaSource.includes('lodes_tract_od_co.json'), 'tract OD artifact is not fetched by default PMA runtime');
-assert(commuteShapedSource.includes('data/market/lodes_tract_od_co.json'), 'D-F2 commute-shaped module is the intentional OD artifact consumer');
-assert(commuteShapedSource.includes('Commute-shaped PMA (beta)'), 'OD consumer is labeled as the opt-in beta mode');
+if (pmaSource) assert(!pmaSource.includes('lodes_tract_od_co.json'), 'tract OD artifact is not fetched by default PMA runtime');
+if (commuteShapedSource) assert(commuteShapedSource.includes('data/market/lodes_tract_od_co.json'), 'D-F2 commute-shaped module is the intentional OD artifact consumer');
+if (commuteShapedSource) assert(commuteShapedSource.includes('Commute-shaped PMA (beta)'), 'OD consumer is labeled as the opt-in beta mode');
 
 console.log(`lodes-tract-od: PASS (${pairs.length} retained pairs, ${(retainedShare * 100).toFixed(2)}% coverage)`);

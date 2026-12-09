@@ -11,7 +11,15 @@ const read = p => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
 const snapshot = JSON.parse(read('data/market/nhpd_co.geojson'));
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const queue = [];
-const test = (name, fn) => queue.push([name, fn]);
+const { memberFilesNamed } = require('./helpers/member-code');
+// The NHPD connector and the market tools that read it are member code since 8 Dec 2026: a case that loads them runs
+// in the member build (coho-backend member/test). The preservation dashboard (public) is checked here.
+const MARKET_HERE = ['js/data-connectors/nhpd.js', 'js/pma-analysis-runner.js'].every((p) => fs.existsSync(path.join(__dirname, '..', p)));
+let skipped = 0;
+const test = (name, fn) => {
+  if (memberFilesNamed(fn).length || (!MARKET_HERE && /marketModules|\brun\(/.test(String(fn)))) { skipped++; return; }
+  queue.push([name, fn]);
+};
 
 function context(modules) {
   const win = { console, Date, setTimeout, clearTimeout };
@@ -256,6 +264,6 @@ test('loadInventory(null) marks NHPD unavailable without a console warning (#255
     try { await fn(); console.log('PASS ' + name); }
     catch (e) { failed++; console.error('FAIL ' + name + '\n' + e.stack); }
   }
-  console.log(`NHPD coverage: ${queue.length - failed} passed, ${failed} failed`);
+  console.log(`NHPD coverage: ${queue.length - failed} passed, ${failed} failed, ${skipped} in the member build`);
   process.exitCode = failed ? 1 : 0;
 })();

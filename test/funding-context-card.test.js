@@ -8,6 +8,7 @@ const { JSDOM } = require('jsdom');
 const root = path.join(__dirname, '..');
 const softFunding = require(path.join(root, 'data', 'policy', 'soft-funding-status.json'));
 const component = require(path.join(root, 'js', 'components', 'funding-context-card.js'));
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 function render(doc, opts) {
   const dom = new JSDOM('<section id="mount" hidden></section>', { url: 'http://127.0.0.1/' });
@@ -163,11 +164,11 @@ assert(!/\$[0-9]/.test(iraCard.textContent), 'IRA rebate watch card contains no 
   assert(!gone.mount.querySelector('[data-funding-context-program="CEO-BUILDING-ELECTRIFICATION-GRANTS"]'), 'sabotage: a retired row is hidden');
 }
 
-const marketHtml = fs.readFileSync(path.join(root, 'market-analysis.html'), 'utf8');
+const marketHtml = fullHere('market-analysis.html');  // the full Market Analysis is member code since 8 Dec 2026
 const dealHtml = fs.readFileSync(path.join(root, 'deal-calculator.html'), 'utf8');
-const marketJs = fs.readFileSync(path.join(root, 'js', 'market-analysis.js'), 'utf8');
+const marketJs = fullHere('js/market-analysis.js');
 const dealJs = fs.readFileSync(path.join(root, 'js', 'deal-calculator.js'), 'utf8');
-const marketRenderWindow = marketJs.slice(
+const marketRenderWindow = marketJs && marketJs.slice(
   marketJs.indexOf('function renderPmaFundingContext'),
   marketJs.indexOf('function placeSiteMarker')
 );
@@ -175,17 +176,17 @@ const dealRenderWindow = dealJs.slice(
   dealJs.indexOf('function _renderFundingContextCard'),
   dealJs.indexOf('// -------------------------------------------------------------------', dealJs.indexOf('function _renderFundingContextCard'))
 );
-assert(marketHtml.includes('js/components/funding-context-card.js'), 'PMA page loads funding context component');
+if (marketHtml) assert(marketHtml.includes('js/components/funding-context-card.js'), 'PMA page loads funding context component');
 assert(dealHtml.includes('js/components/funding-context-card.js'), 'Deal Calculator page loads funding context component');
-assert(marketHtml.includes('pmaFundingContextCard'), 'PMA page has funding context mount');
+if (marketHtml) assert(marketHtml.includes('pmaFundingContextCard'), 'PMA page has funding context mount');
 assert(dealJs.includes('dc-funding-context-card'), 'Deal Calculator has funding context mount');
-assert(marketRenderWindow.includes('function renderPmaFundingContext'), 'PMA funding render function is present');
+if (marketRenderWindow) assert(marketRenderWindow.includes('function renderPmaFundingContext'), 'PMA funding render function is present');
 assert(dealRenderWindow.includes('function _renderFundingContextCard'), 'Deal funding render function is present');
 
 // Behavioral non-scored contract: execute the PMA funding render path against
 // the live component. A render-path mutation such as
 // `window.PMAMarketScoring.WEIGHTS.demand = 0.99` must fail this assertion.
-{
+if (marketRenderWindow) {
   const scoringSrc = fs.readFileSync(path.join(root, 'js', 'market-analysis-scoring.js'), 'utf8');
   const behaviorDom = new JSDOM('<div id="pmaFundingContextCard"></div>', { url: 'http://127.0.0.1/market-analysis.html', runScripts: 'outside-only' });
   const w = behaviorDom.window;

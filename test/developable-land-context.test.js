@@ -17,7 +17,10 @@ const doc = readJson('data/market/developable_land_context_co.json');
 const tracts = Object.values(doc.tracts || {});
 const builder = fs.readFileSync(path.join(ROOT, 'scripts', 'market', 'build_developable_land_context.py'), 'utf8');
 const scoringSource = fs.readFileSync(path.join(ROOT, 'js', 'market-analysis-scoring.js'), 'utf8');
-const pmaSource = fs.readFileSync(path.join(ROOT, 'js', 'market-analysis.js'), 'utf8');
+// js/market-analysis.js and js/pma-commute-shaped.js left this repo for coho-backend on 8 Dec 2026 (member code): their
+// lines below are checked where they exist (the member build runs this test too). The artifact checks stay here.
+const readIf = (rel) => (fs.existsSync(path.join(ROOT, rel)) ? fs.readFileSync(path.join(ROOT, rel), 'utf8') : null);
+const pmaSource = readIf('js/market-analysis.js');
 
 assert(doc.meta, 'artifact exposes meta');
 assert.equal(doc.meta.source, 'Colorado tract developable-land context');
@@ -89,6 +92,6 @@ assert(builder.includes('returnCentroid'), 'builder uses PAD-US centroids rather
 assert(builder.includes('verified_excluded_restricted_redistribution'), 'builder records COMaP redistribution restriction');
 
 assert(!scoringSource.includes('developable_land_context_co.json'), 'developable-land context is not wired into scoring');
-assert(!pmaSource.includes('developable_land_context_co.json'), 'developable-land context is not wired into shipped PMA runtime');
+if (pmaSource) assert(!pmaSource.includes('developable_land_context_co.json'), 'developable-land context is not wired into shipped PMA runtime');
 
 console.log(`developable-land-context: PASS (${tracts.length} tracts, ${doc.meta.padus.assigned_feature_count} assigned PAD-US features)`);

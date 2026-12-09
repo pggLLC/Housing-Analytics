@@ -114,7 +114,7 @@
     'hna-where-its-heading.html':         'hsa',
     'hna-what-to-do.html':                'hsa',
     // The rail sends step 4 to Market Analysis in the new format (written from market-analysis.html by
-    // scripts/build-market-analysis-hub.mjs). The old page stays up at its address and is the same step.
+    // the member build since 8 Dec 2026). The old page stays up at its address and is the same step.
     'market-analysis.html':               'market',
     // Five steps since 4 Dec 2026: the Opportunity Finder chooses a place, so it is part of step 1; the Scenario
     // Builder refines the need, so it is part of step 2. Both keep their addresses.

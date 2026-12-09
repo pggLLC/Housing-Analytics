@@ -19,6 +19,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 const ROOT = path.resolve(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -279,9 +280,13 @@ function choose(value) {
   choose('hna');
 }
 
-const html = read('hna-scenario-builder.html');
-assert(/<input type="radio" name="sbTownShare" value="hna" checked>/.test(html), 'the page offers the HNA page\'s share, chosen');
-assert(/<input type="radio" name="sbTownShare" value="hamilton_perry" disabled>/.test(html), 'and shares by age, until a town has them');
-assert(/cachedJSON\('data\/hna\/place-hamilton-perry\.json'\)\.catch\(/.test(html), 'a town loads without them when the file fails');
+// hna-scenario-builder.html is a member page since 8 Dec 2026; its wiring is checked in the member build.
+if (fullHere('hna-scenario-builder.html')) {
+  const html = read('hna-scenario-builder.html');
+  assert(/<input type="radio" name="sbTownShare" value="hna" checked>/.test(html), 'the page offers the HNA page\'s share, chosen');
+  assert(/<input type="radio" name="sbTownShare" value="hamilton_perry" disabled>/.test(html), 'and shares by age, until a town has them');
+  assert(/cachedJSON\('data\/hna\/place-hamilton-perry\.json'\)\.catch\(/.test(html), 'a town loads without them when the file fails');
+}
+
 
 console.log(`hamilton-perry-option: PASS (${Object.keys(hp.places).length} towns and CDPs with shares by age from the 2010 and 2020 Census; the builder runs it, says it, saves it)`);

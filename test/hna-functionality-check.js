@@ -12,6 +12,7 @@
 
 const fs   = require('fs');
 const path = require('path');
+const { memberFilesNamed } = require('./helpers/member-code');  // member pages since 8 Dec 2026
 
 const ROOT   = path.resolve(__dirname, '..');
 const HTML   = path.join(ROOT, 'housing-needs-assessment.html');
@@ -31,6 +32,9 @@ function assert(condition, message) {
 }
 
 function test(name, fn) {
+    // A case that reads a member page or member code (moved 8 Dec 2026) runs in the member build.
+    const member = memberFilesNamed(fn);
+    if (member.length) { console.log(`\n[test] ${name}\n  - in the member build (${member.join(', ')})`); return; }
     console.log(`\n[test] ${name}`);
     try {
         fn();

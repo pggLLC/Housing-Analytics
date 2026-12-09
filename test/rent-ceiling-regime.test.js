@@ -207,7 +207,8 @@ async function test(name, fn) {
       assert.equal(gross(), limits.unavailableMessage('hera_pis_missing'));
     } finally { w.close(); }
   });
-  await test('both HERA subject panels pass the saved PIS date and block invalid HERA without stale totals', async () => {
+  // The two subject panels are member code since 8 Dec 2026 (the market tools'); this case runs in the member build.
+  if (fs.existsSync('js/components/subject-rent-comparison.js')) await test('both HERA subject panels pass the saved PIS date and block invalid HERA without stale totals', async () => {
     const county = chfa.counties.find((c) => c.hera_special && c.hera_tiers['60']);
     const w = new JSDOM('<div id="rent"></div><div id="income"></div>', { url: 'https://example.org/', runScripts: 'outside-only' }).window;
     w.fetch = (url) => Promise.resolve({ json: () => Promise.resolve(String(url).includes('chfa-') ? chfa : hud) });

@@ -58,7 +58,6 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | [`deal-summary.js`](./js__deal-summary.md) | deal-summary. | 0 |
 | [`discovery-ui-handler.js`](./js__discovery-ui-handler.md) | _no header_ | 3 |
 | [`economic-section-callouts.js`](./js__economic-section-callouts.md) | economic-section-callouts. | 0 |
-| [`environmental-screening.js`](./js__environmental-screening.md) | js/environmental-screening. | 9 |
 | [`fetch-helper.js`](./js__fetch-helper.md) | js/fetch-helper. | 8 |
 | [`fred-kpi-cards.js`](./js__fred-kpi-cards.md) | Live FRED KPI cards for economic-dashboard. | 0 |
 | [`funding-fit.js`](./js__funding-fit.md) | funding-fit. | 4 |
@@ -86,19 +85,13 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | [`lihtc-concept-card-renderer.js`](./js__lihtc-concept-card-renderer.md) | js/lihtc-concept-card-renderer. | 7 |
 | [`lihtc-deal-predictor-enhanced.js`](./js__lihtc-deal-predictor-enhanced.md) | js/lihtc-deal-predictor-enhanced. | 8 |
 | [`lihtc-deal-predictor.js`](./js__lihtc-deal-predictor.md) | js/lihtc-deal-predictor. | 11 |
-| [`lihtc-opportunity-finder.js`](./js__lihtc-opportunity-finder.md) | js/lihtc-opportunity-finder. | 3 |
 | [`lihtc-project-size.js`](./js__lihtc-project-size.md) | js/lihtc-project-size. | 0 |
 | [`local-incentives-data.js`](./js__local-incentives-data.md) | js/local-incentives-data. | 8 |
 | [`local-incentives.js`](./js__local-incentives.md) | js/local-incentives. | 0 |
-| [`local-support-data.js`](./js__local-support-data.md) | js/local-support-data. | 5 |
 | [`map-error-handler.js`](./js__map-error-handler.md) | map-error-handler. | 0 |
 | [`map-overlay.js`](./js__map-overlay.md) | map-overlay. | 0 |
-| [`market-analysis-cache-fix.js`](./js__market-analysis-cache-fix.md) | js/market-analysis-cache-fix. | 13 |
-| [`market-analysis-enhancements.js`](./js__market-analysis-enhancements.md) | js/market-analysis-enhancements. | 7 |
 | [`market-analysis-scoring.js`](./js__market-analysis-scoring.md) | _no header_ | 2 |
 | [`market-analysis-supply.js`](./js__market-analysis-supply.md) | Existing affordable supply inside a PMA (LIHTC + other assisted). | 2 |
-| [`market-analysis.js`](./js__market-analysis.md) | js/market-analysis. | 19 |
-| [`market-data-quality.js`](./js__market-data-quality.md) | js/market-data-quality. | 0 |
 | [`market-direction.js`](./js__market-direction.md) | market-direction. | 0 |
 | [`market-health-composite.js`](./js__market-health-composite.md) | market-health-composite. | 2 |
 | [`market-intelligence.js`](./js__market-intelligence.md) | js/market-intelligence. | 0 |
@@ -115,31 +108,20 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | [`place-chas-lookup.js`](./js__place-chas-lookup.md) | place-chas-lookup. | 6 |
 | [`place-lehd-lookup.js`](./js__place-lehd-lookup.md) | place-lehd-lookup. | 0 |
 | [`place-profile-help.js`](./js__place-profile-help.md) | js/place-profile-help. | 0 |
-| [`pma-analysis-runner.js`](./js__pma-analysis-runner.md) | js/pma-analysis-runner. | 1 |
-| [`pma-barrier-aware.js`](./js__pma-barrier-aware.md) | js/pma-barrier-aware. | 0 |
 | [`pma-barriers.js`](./js__pma-barriers.md) | js/pma-barriers. | 11 |
-| [`pma-commute-context.js`](./js__pma-commute-context.md) | js/pma-commute-context. | 0 |
-| [`pma-commute-shaped.js`](./js__pma-commute-shaped.md) | Commute-shaped PMA beta mode. | 0 |
 | [`pma-commuting.js`](./js__pma-commuting.md) | js/pma-commuting. | 7 |
 | [`pma-competitive-set.js`](./js__pma-competitive-set.md) | js/pma-competitive-set. | 6 |
-| [`pma-confidence.js`](./js__pma-confidence.md) | js/pma-confidence. | 7 |
-| [`pma-delineation.js`](./js__pma-delineation.md) | js/pma-delineation. | 5 |
 | [`pma-employment-centers.js`](./js__pma-employment-centers.md) | js/pma-employment-centers. | 5 |
 | [`pma-infrastructure.js`](./js__pma-infrastructure.md) | js/pma-infrastructure. | 8 |
 | [`pma-justification.js`](./js__pma-justification.md) | js/pma-justification. | 6 |
 | [`pma-opportunities.js`](./js__pma-opportunities.md) | js/pma-opportunities. | 9 |
-| [`pma-parcel-zoning.js`](./js__pma-parcel-zoning.md) | js/pma-parcel-zoning. | 5 |
 | [`pma-schools.js`](./js__pma-schools.md) | js/pma-schools. | 6 |
-| [`pma-tract-picker.js`](./js__pma-tract-picker.md) | js/pma-tract-picker. | 13 |
 | [`pma-transit.js`](./js__pma-transit.md) | js/pma-transit. | 11 |
-| [`pma-ui-controller.js`](./js__pma-ui-controller.md) | js/pma-ui-controller. | 11 |
-| [`pma-workplaces.js`](./js__pma-workplaces.md) | js/pma-workplaces. | 2 |
 | [`policy-simulator.js`](./js__policy-simulator.md) | policy-simulator. | 0 |
 | [`preservation.js`](./js__preservation.md) | js/preservation. | 30 |
 | [`pro-forma.js`](./js__pro-forma.md) | pro-forma. | 0 |
 | [`prop123-historical-tracker.js`](./js__prop123-historical-tracker.md) | _no header_ | 6 |
 | [`provenance-label.js`](./js__provenance-label.md) | Shared novice-facing provenance labels and markup. | 0 |
-| [`public-land-overlay.js`](./js__public-land-overlay.md) | js/public-land-overlay. | 4 |
 | [`rent-vs-buy-breakeven.js`](./js__rent-vs-buy-breakeven.md) | rent-vs-buy-breakeven. | 1 |
 | [`resident-services.js`](./js__resident-services.md) | js/resident-services. | 1 |
 | [`scroll-fix.js`](./js__scroll-fix.md) | js/scroll-fix. | 0 |
@@ -205,7 +187,6 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | [`lihtc-credits-to-cash.js`](./js__components__lihtc-credits-to-cash.md) | lihtc-credits-to-cash. | 0 |
 | [`lihtc-tips.js`](./js__components__lihtc-tips.md) | js/components/lihtc-tips. | 2 |
 | [`map-home-btn.js`](./js__components__map-home-btn.md) | map-home-btn. | 0 |
-| [`map-layer-status.js`](./js__components__map-layer-status.md) | js/components/map-layer-status. | 1 |
 | [`market-pulse.js`](./js__components__market-pulse.md) | js/components/market-pulse. | 5 |
 | [`method-footer.js`](./js__components__method-footer.md) | js/components/method-footer. | 0 |
 | [`methodology-popover.js`](./js__components__methodology-popover.md) | methodology-popover. | 0 |
@@ -214,12 +195,10 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | [`next-action-cta.js`](./js__components__next-action-cta.md) | js/components/next-action-cta. | 0 |
 | [`page-context.js`](./js__components__page-context.md) | js/components/page-context. | 1 |
 | [`place-deals-limits.js`](./js__components__place-deals-limits.md) | js/components/place-deals-limits. | 0 |
-| [`pma-vintage-strip.js`](./js__components__pma-vintage-strip.md) | js/components/pma-vintage-strip. | 0 |
 | [`policy-watch.js`](./js__components__policy-watch.md) | js/components/policy-watch. | 0 |
 | [`property-lookup-links.js`](./js__components__property-lookup-links.md) | js/components/property-lookup-links. | 0 |
 | [`qap-calendar.js`](./js__components__qap-calendar.md) | js/components/qap-calendar. | 0 |
 | [`rent-triangulation.js`](./js__components__rent-triangulation.md) | js/components/rent-triangulation. | 0 |
-| [`report-stale-link.js`](./js__components__report-stale-link.md) | report-stale-link. | 0 |
 | [`research-catalog.js`](./js__components__research-catalog.md) | js/components/research-catalog. | 0 |
 | [`resort-wfh.js`](./js__components__resort-wfh.md) | js/components/resort-wfh. | 0 |
 | [`review-status.js`](./js__components__review-status.md) | js/components/review-status. | 0 |
@@ -228,21 +207,16 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | [`soft-funding-breakdown.js`](./js__components__soft-funding-breakdown.md) | js/components/soft-funding-breakdown. | 0 |
 | [`source-badge.js`](./js__components__source-badge.md) | js/components/source-badge. | 5 |
 | [`state-housing-laws.js`](./js__components__state-housing-laws.md) | js/components/state-housing-laws. | 0 |
-| [`subject-capture-stack.js`](./js__components__subject-capture-stack.md) | js/components/subject-capture-stack. | 0 |
-| [`subject-income-eligibility.js`](./js__components__subject-income-eligibility.md) | js/components/subject-income-eligibility. | 0 |
 | [`subject-project.js`](./js__components__subject-project.md) | js/components/subject-project. | 0 |
-| [`subject-rent-comparison.js`](./js__components__subject-rent-comparison.md) | js/components/subject-rent-comparison. | 0 |
 | [`table-export.js`](./js__components__table-export.md) | table-export. | 5 |
 | [`table-header-tips.js`](./js__components__table-header-tips.md) | table-header-tips. | 0 |
 | [`table-sort.js`](./js__components__table-sort.md) | table-sort. | 0 |
 | [`tax-abatement.js`](./js__components__tax-abatement.md) | js/components/tax-abatement. | 0 |
 | [`tax-credit-equity-markets.js`](./js__components__tax-credit-equity-markets.md) | js/components/tax-credit-equity-markets. | 0 |
 | [`tornado-sensitivity.js`](./js__components__tornado-sensitivity.md) | js/components/tornado-sensitivity. | 0 |
-| [`vacancy-context.js`](./js__components__vacancy-context.md) | js/components/vacancy-context. | 0 |
 | [`watchlist.js`](./js__components__watchlist.md) | _no header_ | 3 |
 | [`workflow-next-action.js`](./js__components__workflow-next-action.md) | workflow-next-action. | 1 |
 | [`workflow-progress.js`](./js__components__workflow-progress.md) | workflow-progress. | 2 |
-| [`working-paper-download.js`](./js__components__working-paper-download.md) | working-paper-download. | 0 |
 
 ## `js/config/`
 
@@ -257,25 +231,10 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 
 | Module | Summary | Symbols |
 |---|---|---:|
-| [`bridge-listings.js`](./js__data-connectors__bridge-listings.md) | js/data-connectors/bridge-listings. | 7 |
 | [`bridge-market-summary.js`](./js__data-connectors__bridge-market-summary.md) | js/data-connectors/bridge-market-summary. | 16 |
-| [`bridge-parcels.js`](./js__data-connectors__bridge-parcels.md) | js/data-connectors/bridge-parcels. | 5 |
-| [`cde-schools.js`](./js__data-connectors__cde-schools.md) | NO DATA SOURCE — this connector is dormant. | 2 |
-| [`cdle-jobs.js`](./js__data-connectors__cdle-jobs.md) | NO DATA SOURCE — this connector is dormant. | 1 |
-| [`cdot-traffic.js`](./js__data-connectors__cdot-traffic.md) | NO DATA SOURCE — this connector is dormant. | 1 |
-| [`census-acs.js`](./js__data-connectors__census-acs.md) | js/data-connectors/census-acs. | 9 |
-| [`epa-cleanup.js`](./js__data-connectors__epa-cleanup.md) | js/data-connectors/epa-cleanup. | 11 |
-| [`epa-walkability.js`](./js__data-connectors__epa-walkability.md) | js/data-connectors/epa-walkability. | 17 |
-| [`fema-flood.js`](./js__data-connectors__fema-flood.md) | js/data-connectors/fema-flood. | 10 |
 | [`hud-egis.js`](./js__data-connectors__hud-egis.md) | js/data-connectors/hud-egis. | 16 |
 | [`hud-fmr.js`](./js__data-connectors__hud-fmr.md) | js/data-connectors/hud-fmr. | 20 |
 | [`hud-lihtc.js`](./js__data-connectors__hud-lihtc.md) | js/data-connectors/hud-lihtc. | 26 |
-| [`lodes-commute.js`](./js__data-connectors__lodes-commute.md) | js/data-connectors/lodes-commute. | 1 |
-| [`market-data-cache.js`](./js__data-connectors__market-data-cache.md) | js/data-connectors/market-data-cache. | 10 |
-| [`nhpd.js`](./js__data-connectors__nhpd.md) | js/data-connectors/nhpd. | 12 |
-| [`osm-amenities.js`](./js__data-connectors__osm-amenities.md) | js/data-connectors/osm-amenities. | 19 |
-| [`regrid-parcels.js`](./js__data-connectors__regrid-parcels.md) | js/data-connectors/regrid-parcels. | 8 |
-| [`regrid-zoning.js`](./js__data-connectors__regrid-zoning.md) | js/data-connectors/regrid-zoning. | 9 |
 
 ## `js/hna/`
 
@@ -286,15 +245,12 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | [`county-comparison.js`](./js__hna__county-comparison.md) | Place-vs-county comparison. | 5 |
 | [`geography-provenance.js`](./js__hna__geography-provenance.md) | Shared geography-provenance chips. | 3 |
 | [`hna-chapter-handoff.js`](./js__hna__hna-chapter-handoff.md) | hna-chapter-handoff. | 0 |
-| [`hna-comparison.js`](./js__hna__hna-comparison.md) | js/hna/hna-comparison. | 4 |
 | [`hna-controller.js`](./js__hna__hna-controller.md) | hna-controller. | 15 |
 | [`hna-export.js`](./js__hna__hna-export.md) | _no header_ | 26 |
-| [`hna-market-bridge.js`](./js__hna__hna-market-bridge.md) | js/hna/hna-market-bridge. | 2 |
 | [`hna-market-call.js`](./js__hna__hna-market-call.md) | js/hna/hna-market-call. | 0 |
 | [`hna-narratives.js`](./js__hna__hna-narratives.md) | hna-narratives. | 0 |
 | [`hna-ownership-need.js`](./js__hna__hna-ownership-need.md) | js/hna/hna-ownership-need. | 0 |
 | [`hna-ownership-strategy.js`](./js__hna__hna-ownership-strategy.md) | Tier-1 ownership strategy screening renderer. | 0 |
-| [`hna-ranking-index.js`](./js__hna__hna-ranking-index.md) | js/hna/hna-ranking-index. | 1 |
 | [`hna-renderers.js`](./js__hna__hna-renderers.md) | hna-renderers. | 53 |
 | [`hna-section-takeaways.js`](./js__hna__hna-section-takeaways.md) | hna-section-takeaways. | 0 |
 | [`hna-utils.js`](./js__hna__hna-utils.md) | hna-utils. | 20 |
@@ -308,35 +264,16 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 
 | Module | Summary | Symbols |
 |---|---|---:|
-| [`sale-price-evidence.js`](./js__market__sale-price-evidence.md) | Published Redfin city observations, or explicitly modeled ZIP allocations. | 2 |
 
 ## `js/market-analysis/`
 
 | Module | Summary | Symbols |
 |---|---|---:|
-| [`housing-needs-fit-analyzer.js`](./js__market-analysis__housing-needs-fit-analyzer.md) | js/market-analysis/housing-needs-fit-analyzer. | 1 |
-| [`market-analysis-controller.js`](./js__market-analysis__market-analysis-controller.md) | js/market-analysis/market-analysis-controller. | 39 |
-| [`market-analysis-state.js`](./js__market-analysis__market-analysis-state.md) | js/market-analysis/market-analysis-state. | 6 |
-| [`market-analysis-utils.js`](./js__market-analysis__market-analysis-utils.md) | js/market-analysis/market-analysis-utils. | 8 |
-| [`market-report-renderers.js`](./js__market-analysis__market-report-renderers.md) | js/market-analysis/market-report-renderers. | 27 |
-| [`site-comparison.js`](./js__market-analysis__site-comparison.md) | js/market-analysis/site-comparison. | 1 |
-| [`site-selection-score.js`](./js__market-analysis__site-selection-score.md) | js/market-analysis/site-selection-score. | 16 |
-| [`whats-near.js`](./js__market-analysis__whats-near.md) | whats-near. | 3 |
 
 ## `js/project-market-study/`
 
 | Module | Summary | Symbols |
 |---|---|---:|
-| [`effective-demand.js`](./js__project-market-study__effective-demand.md) | Pure screening-grade effective-demand funnel. | 0 |
-| [`forsale-capture.js`](./js__project-market-study__forsale-capture.md) | Pure for-sale capture, penetration, and phased-sales scenario arithmetic. | 0 |
-| [`land-disposition.js`](./js__project-market-study__land-disposition.md) | Structured land-control comparison for the Tier-2 project layer. | 0 |
-| [`market-study-page.js`](./js__project-market-study__market-study-page.md) | Display-only controller for the for-sale market-study comparison workflow. | 3 |
-| [`market-study-report.js`](./js__project-market-study__market-study-report.md) | Honest, self-contained screening-report assembly from a Phase-8 model. | 7 |
-| [`project-scenario.js`](./js__project-market-study__project-scenario.md) | Pure project-scenario/v1 loader, validator, derivation, and adapter. | 1 |
-| [`resale-waterfall.js`](./js__project-market-study__resale-waterfall.md) | Shared-equity closing snapshot and limited-pool resale distribution. | 1 |
-| [`shared-equity-lifecycle.js`](./js__project-market-study__shared-equity-lifecycle.md) | Shared-equity lifecycle scenario engine. | 0 |
-| [`study-geography.js`](./js__project-market-study__study-geography.md) | Which jurisdiction is this for-sale study about? | 6 |
-| [`study-transit-zone.js`](./js__project-market-study__study-transit-zone.md) | js/project-market-study/study-transit-zone. | 1 |
 
 ## `js/projections/`
 

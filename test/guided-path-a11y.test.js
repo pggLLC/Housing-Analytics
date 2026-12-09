@@ -65,6 +65,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'js/components')).filter((n) => n
     assert(/tabindex:\s*'0'/.test(decl[1]), `${f}: ${parent[1]} scrolls the table at phone width but is not focusable`);
   }
 }
-assert(wraps >= 2, `the scan found scrolling table wrappers to check (${wraps})`);
+// One of the two (js/components/map-layer-status.js) is member code since 8 Dec 2026; the member build scans it.
+assert(wraps >= 1, `the scan found scrolling table wrappers to check (${wraps})`);
 
 console.log(`guided-path-a11y: PASS (${expandable} expandable inputs, ${colours} badge colours, ${wraps} table wrappers)`);

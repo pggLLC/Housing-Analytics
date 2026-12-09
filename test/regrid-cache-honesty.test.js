@@ -8,6 +8,8 @@ const { pathToFileURL } = require('node:url');
 const ROOT = path.resolve(__dirname, '..');
 const CONNECTOR = path.join(ROOT, 'js/data-connectors/regrid-parcels.js');
 const WORKFLOW = path.join(ROOT, '.github/workflows/fetch-parcel-zoning-data.yml');
+// The connector is member code since 8 Dec 2026 (only the market map loaded it); its checks run in the member build.
+const CONNECTOR_HERE = fs.existsSync(CONNECTOR);
 const COMMITTED_CACHE = path.join(ROOT, 'data/affordable-housing/regrid-parcels-by-place.json');
 
 let failures = 0;
@@ -72,7 +74,7 @@ const deferred = JSON.parse(fs.readFileSync(COMMITTED_CACHE, 'utf8'));
 (async () => {
   console.log('regrid-cache-honesty');
 
-  await run('deferred cache is unavailable and carries its reason', async () => {
+  if (CONNECTOR_HERE) await run('deferred cache is unavailable and carries its reason', async () => {
     const api = loadConnector(deferred);
     assert.equal(await api.fetchPipelineCached('0867280'), null);
     const status = await api.getPipelineCacheStatus();
@@ -82,7 +84,7 @@ const deferred = JSON.parse(fs.readFileSync(COMMITTED_CACHE, 'utf8'));
     assert.match(status.unavailableReason, /#1612/);
   });
 
-  await run('current active cache remains usable after reactivation', async () => {
+  if (CONNECTOR_HERE) await run('current active cache remains usable after reactivation', async () => {
     const api = loadConnector(activeFixture(new Date().toISOString()));
     const cached = await api.fetchPipelineCached('0867280');
     assert.equal(cached.features.length, 2);
@@ -91,14 +93,14 @@ const deferred = JSON.parse(fs.readFileSync(COMMITTED_CACHE, 'utf8'));
     assert.equal(await api.isPipelineCacheAvailable(), true);
   });
 
-  await run('active cache older than fourteen days is rejected as stale', async () => {
+  if (CONNECTOR_HERE) await run('active cache older than fourteen days is rejected as stale', async () => {
     const generated = new Date(Date.now() - (30 * 24 * 60 * 60 * 1000)).toISOString();
     const api = loadConnector(activeFixture(generated));
     assert.equal(await api.fetchPipelineCached('0867280'), null);
     assert.equal((await api.getPipelineCacheStatus()).stale, true);
   });
 
-  await run('the data current-coverage flag wins over parcel presence', async () => {
+  if (CONNECTOR_HERE) await run('the data current-coverage flag wins over parcel presence', async () => {
     const fixture = activeFixture(new Date().toISOString());
     fixture.meta.is_current_coverage = false;
     fixture.meta.availability = 'failed';
@@ -107,7 +109,7 @@ const deferred = JSON.parse(fs.readFileSync(COMMITTED_CACHE, 'utf8'));
     assert.equal(await api.fetchPipelineCached('0867280'), null);
   });
 
-  await run('an error-bearing empty active record is not served', async () => {
+  if (CONNECTOR_HERE) await run('an error-bearing empty active record is not served', async () => {
     const fixture = activeFixture(new Date().toISOString());
     fixture.byGeoid['0867280'].parcel_count = null;
     fixture.byGeoid['0867280'].parcels = [];
@@ -116,7 +118,7 @@ const deferred = JSON.parse(fs.readFileSync(COMMITTED_CACHE, 'utf8'));
     assert.equal(await api.fetchPipelineCached('0867280'), null);
   });
 
-  await run('cache-load failure resolves to an explicit unavailable status', async () => {
+  if (CONNECTOR_HERE) await run('cache-load failure resolves to an explicit unavailable status', async () => {
     const api = loadConnector(null, new Error('fixture fetch failed'));
     assert.equal(await api.fetchPipelineCached('0867280'), null);
     const status = await api.getPipelineCacheStatus();
@@ -175,19 +177,20 @@ const deferred = JSON.parse(fs.readFileSync(COMMITTED_CACHE, 'utf8'));
       'js/components/map-layer-status.js',
       'dashboard-data-quality.html'  // developer-brief.html moved to coho-backend (18 Nov 2026)
     ];
-    paths.forEach((relative) => {
+    // js/components/map-layer-status.js is member code since 8 Dec 2026 (the market map's); checked in the member build.
+    paths.filter((relative) => fs.existsSync(path.join(ROOT, relative))).forEach((relative) => {
       const source = fs.readFileSync(path.join(ROOT, relative), 'utf8');
       assert.match(source, /not funded/i, relative + ' must state why access is unavailable');
       assert.match(source, /#1612/, relative + ' must link the owner decision');
       assert.doesNotMatch(source, /free tier|free-tier/i, relative + ' must not advertise a retired tier');
     });
-    const status = fs.readFileSync(path.join(ROOT, 'js/components/map-layer-status.js'), 'utf8');
-    assert.doesNotMatch(status, /comes from free county/i);
-    const market = fs.readFileSync(path.join(ROOT, 'market-analysis.html'), 'utf8');
+    const statusPath = path.join(ROOT, 'js/components/map-layer-status.js');
+    if (fs.existsSync(statusPath)) assert.doesNotMatch(fs.readFileSync(statusPath, 'utf8'), /comes from free county/i);
+    const market = fs.readFileSync(path.join(ROOT, 'market-analysis.html'), 'utf8');  // the short page here; the full one in the member build
     assert.doesNotMatch(market, /OSM \+ Regrid/i);
   });
 
-  await run('connector remains clean under the absence-as-value source guard', async () => {
+  if (CONNECTOR_HERE) await run('connector remains clean under the absence-as-value source guard', async () => {
     const guardUrl = pathToFileURL(path.join(ROOT, 'scripts/audit/absence-confident-value-guard.mjs')).href;
     const guard = await import(guardUrl);
     const source = fs.readFileSync(CONNECTOR, 'utf8');

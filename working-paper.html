@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0fd4cf" media="(prefers-color-scheme: dark)">
   <title>Instrumenting Housing Need | COHO Analytics</title>
   <meta name="author" content="Paul Glasgow — pggLLC">
-  <meta name="description" content="What building a public housing-data system for every Colorado town taught: why a blank is not a zero, and why the right program depends on who is struggling. Every figure is regenerated from the site's data.">
+  <meta name="description" content="This is the executive summary of the working paper. The full paper, with the case study, the method and its PDF, is for members.">
   <meta property="og:title" content="Instrumenting Housing Need | COHO Analytics">
   <meta property="og:description" content="A working paper on place-level housing need in Colorado, with a worked example: one town, three different fixes. Every figure is regenerated from the site's data.">
   <meta property="og:type" content="article">
@@ -25,7 +25,6 @@
   <script defer src="js/dark-mode-toggle.js"></script>
   <script defer src="js/mobile-menu.js"></script>
   <script defer src="js/components/inline-glossary.js"></script>
-  <script defer src="js/components/working-paper-download.js"></script>
   <script defer src="js/components/table-header-tips.js"></script>
   <script defer src="js/components/table-sort.js"></script>
   <style>
@@ -219,6 +218,7 @@
       <header class="wp-masthead col">
         <p class="wp-kicker">Working paper · Colorado housing data</p>
         <h1>Instrumenting housing need</h1>
+<p class="note member-short-banner"><strong>Short version.</strong> The full text is for members. The member box below lists what it adds.</p>
         <p class="wp-standfirst">
           What building a public housing-data system for every Colorado town taught us: why a blank
           is not a zero, and why the right program depends on who is struggling, not just how many.
@@ -227,16 +227,6 @@
           <span>Paul Glasgow &mdash; <a href="https://pggllc.org">pggLLC</a>, working with AI</span>
           <span>Revised December 2026. Every figure is filled in from the site&rsquo;s data on each build.</span>
         </p>
-        <!-- Download options (js/components/working-paper-download.js). PDF
-             goes through the browser's print dialog; Word is the article's own
-             HTML handed to Word as a .doc. Restored 2026-09-23 after #1804's
-             inline version was lost to a merge that treated this page as a
-             regenerated artifact. -->
-        <div class="wp-actions" role="group" aria-label="Download this paper">
-          <button type="button" id="wpDownloadPdf" class="wp-action">Download PDF</button>
-          <button type="button" id="wpDownloadWord" class="wp-action">Download Word (.doc)</button>
-          <span class="wp-actions__note">PDF opens your browser's print dialog — choose "Save as PDF".</span>
-        </div>
       </header>
 
       <section class="wp-exec" aria-labelledby="s-exec">
@@ -280,279 +270,24 @@
         </div>
       </section>
 
-      <section aria-labelledby="s-well">
-        <h2 id="s-well"><span class="num">01</span> What the data taught us</h2>
-
-        <h3 class="col">1.1 &middot; The town, not the county</h3>
-        <div class="col">
-          <p>
-            Towns make the housing decisions: zoning, fee waivers, land, deed restrictions. Most
-            published housing data is county-wide. Boulder County&rsquo;s renter burden is one number,
-            but Louisville and the city of Boulder sit far apart inside it.
-          </p>
-          <p>
-            CoHO uses HUD&rsquo;s own figures for
-            <span data-figure="inventory.places_with_chas">482</span> Colorado places. Where HUD
-            publishes no town figure, it estimates one from census tracts and labels it that way.
-          </p>
-        </div>
-
-        <h3 class="col">1.2 &middot; A blank is not a zero</h3>
-        <div class="col">
-          <p>
-            Once a page is drawn, a zero and an unknown look the same, so nobody downstream can catch
-            the difference. The site therefore never turns a missing number into 0. It learned this the
-            hard way: the same mistake showed up five times, including
-            <span style="white-space:nowrap">$0</span> home prices for <strong>53 of
-            <span data-figure="inventory.places_with_chas">482</span> places</strong> and a missing
-            Proposition&nbsp;123 filing shown as a town that had opted out.
-          </p>
-        </div>
-
-        <h3 class="col">1.3 &middot; Struggling is not the same as short</h3>
-        <div class="col">
-          <p>
-            Most housing studies give one &ldquo;homes needed&rdquo; number. CoHO reports two:
-            <strong>cost burden</strong> (households paying more than 30% of income) and the
-            <strong>unit gap</strong> (households at an income level minus the homes they can afford).
-            Burden points to keeping people housed and to rental aid. The gap points to building. The
-            Palisade result below only shows up because the two are kept apart.
-          </p>
-        </div>
+      <section class="member-short-card" aria-labelledby="member-short-h">
+        <h2 id="member-short-h">The full version is for members</h2>
+        <p>This is the executive summary of the working paper. The full paper, with the case study, the method and its PDF, is for members.</p>
+        <ul><li id="s-well">What the data taught us</li><li id="s-case"><span><span data-figure="case.name">Palisade</span>: one town, three different fixes</span></li><li id="s-scale">Which towns could close their gap</li><li id="s-policy">The choices behind the site</li><li id="s-limits">Limits, and what would help most</li><li id="s-use">How to use it</li><li id="s-prov">About this paper</li></ul>
+        <p class="member-short-actions"><a class="button-link" data-member-link href="https://members.cohoanalytics.com/working-paper.html">Member sign in</a> <a class="button-link secondary" href="index.html#/request-access">Request member access</a></p>
       </section>
 
-      <section aria-labelledby="s-case">
-        <h2 id="s-case"><span class="num">02</span> <span><span data-figure="case.name">Palisade</span>: one town, three different fixes</span></h2>
-        <div class="col">
-          <p class="wp-lead">
-            In <span data-figure="case.name">Palisade</span>, the households in the worst trouble are
-            mostly owners, not renters. Different income groups need different fixes, and the
-            fastest ones can start within months.
-          </p>
-          <p>
-            <strong><span data-figure="case.name">Palisade</span>, Mesa County</strong> has
-            <strong><span data-figure="case.total_hh" data-figure-format="comma">1,175</span></strong>
-            households: <span data-figure="case.total_renter_hh">315</span> rent and
-            <span data-figure="case.total_owner_hh">860</span> own. Among households earning under
-            80% of area median income, <strong><span data-figure="case.subtotal_lte80.owners_cb50">60</span>
-            owners</strong> and <strong><span data-figure="case.subtotal_lte80.renters_cb50">19</span>
-            renters</strong> pay more than half their income for housing
-            (<span data-figure="case.severe_ratio_owner_to_renter">3.2</span> to one). The town filed its
-            Proposition&nbsp;123 commitment on <strong>2025-10-29</strong>, so it can apply for that
-            money.
-          </p>
-        </div>
+      
 
-        <ol class="wp-tracks" aria-label="Three tracks, fastest first">
-          <li class="wp-track wp-track--first">
-            <span class="seq">Track 1 &middot; months</span>
-            <h4>Keep owners in their homes</h4>
-            <p class="hh"><span data-figure="case.subtotal_lte80.owners_cb50">60</span><small>owners under 80% of median paying over half their income</small></p>
-            <p>Home repair, weatherization and property tax relief. No land, no construction.</p>
-          </li>
-          <li class="wp-track">
-            <span class="seq">Track 2 &middot; 6 to 18 months</span>
-            <h4>Make existing rentals affordable</h4>
-            <p class="hh"><span data-figure="case.bands.1.renters_cb30">64</span><small>burdened renters earning 31&ndash;50% of median</small></p>
-            <p>Enough homes exist at this rent. Buying and deed-restricting a building, or adding rental aid, reaches these renters without building.</p>
-          </li>
-          <li class="wp-track">
-            <span class="seq">Track 3 &middot; 3 to 5 years</span>
-            <h4>Build for the lowest incomes</h4>
-            <p class="hh"><span data-figure="case.bands.0.renters_cb30">25</span><small>burdened renters at or under 30% of median</small></p>
-            <p>Too few rentals exist at this rent at any price. This needs the deepest subsidy: competitive tax credits, Proposition&nbsp;123 money and rental assistance together.</p>
-          </li>
-        </ol>
+      
 
-        <div class="col">
-          <p>
-            Starting with new construction helps the first household in three to five years. Starting
-            with what is fastest helps <span data-figure="case.subtotal_lte80.owners_cb50">60</span>
-            households within a year and <span data-figure="case.bands.1.renters_cb30">64</span> more
-            within eighteen months, and saves the slow, costly tool for the one group that needs it.
-            Track 1 counts owners paying over half their income:
-            <span data-figure="case.bands.0.owners_cb50">35</span> at or under 30% of median and
-            <span data-figure="case.bands.1.owners_cb50">25</span> at 31&ndash;50%. Other burdened
-            owners at the lowest incomes (<span data-figure="case.bands.0.owners_cb30">60</span> in all
-            at or under 30% of median, those 35 included) also qualify for repair and tax relief, so
-            60 is a floor for Track 1, not a ceiling.
-          </p>
-        </div>
+      
 
-        <div class="wp-caution">
-          <span class="tag">Read with care</span>
-          <p>
-            &ldquo;Enough homes exist&rdquo; is measured at the four-person rent. A one-person
-            household at 50% of median in Mesa County earns $35,200 and can afford about $880, below
-            the town&rsquo;s typical rent. Use the burden counts for who is struggling, and the gap
-            counts for how much to build.
-          </p>
-        </div>
+      
 
-        <details class="col">
-          <summary>See the numbers: <span data-figure="case.name">Palisade</span> households by tenure and income</summary>
-          <div class="wp-scroll">
-            <table>
-              <caption>Households by tenure and share of area median income (AMI), with cost burden</caption>
-              <thead>
-                <tr>
-                  <th scope="col">AMI band</th>
-                  <th scope="col">Renters</th><th scope="col">Burdened<br>&gt;30%</th><th scope="col">Severe<br>&gt;50%</th>
-                  <th scope="col">Owners</th><th scope="col">Burdened<br>&gt;30%</th><th scope="col">Severe<br>&gt;50%</th>
-                </tr>
-              </thead>
-              <tbody data-figure-block="case-bands">
-              <tr><th scope="row">≤30% AMI</th><td>45</td><td>25</td><td>15</td><td>105</td><td>60</td><td>35</td></tr>
-              <tr><th scope="row">31–50%</th><td>65</td><td>64</td><td>4</td><td>160</td><td>60</td><td>25</td></tr>
-              <tr><th scope="row">51–80%</th><td>85</td><td>60</td><td>0</td><td>80</td><td>14</td><td>0</td></tr>
-              <tr><th scope="row">81–100%</th><td>35</td><td>0</td><td>0</td><td>90</td><td>0</td><td>0</td></tr>
-              <tr><th scope="row">&gt;100%</th><td>85</td><td>0</td><td>0</td><td>425</td><td>4</td><td>0</td></tr>
-          </tbody>
-              <tfoot data-figure-block="case-subtotal">
-              <tr><th scope="row">&le;80% AMI subtotal</th><td>195</td><td>149</td><td>19</td><td>345</td><td>134</td><td>60</td></tr>
-          </tfoot>
-            </table>
-          </div>
-          <p class="wp-sources"><a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS 2018&ndash;2022</a> place file. Renters and owners are counted separately.</p>
-        </details>
-      </section>
+      
 
-      <section aria-labelledby="s-scale">
-        <h2 id="s-scale"><span class="num">03</span> Which towns could close their gap</h2>
-        <div class="col">
-          <p>
-            Of <span data-figure="inventory.places_with_chas">482</span> places,
-            <strong><span data-figure="tractable.eligible">221</span></strong> have at least
-            <span data-figure="tractable.screen.MIN_HOUSEHOLDS">400</span> households and reliable
-            data. <strong><span data-figure="tractable.tractable">63</span></strong> of those have a
-            high share of burdened households (at least
-            <span data-figure="tractable.screen.MIN_BURDEN_SHARE" data-figure-format="percent">20%</span>)
-            but a total small enough (<span data-figure="tractable.screen.MAX_TARGET">600</span>
-            households or fewer) that one local program could plausibly close it. These cut-offs are
-            the author&rsquo;s judgment, not a published standard.
-          </p>
-        </div>
-
-        <div class="wp-scroll">
-          <table>
-            <caption>The top of the list, ranked by share burdened</caption>
-            <thead>
-              <tr>
-                <th scope="col">Place</th><th scope="col">Households</th>
-                <th scope="col">Burdened &le;80% AMI</th><th scope="col">Share</th>
-                <th scope="col">Renter / owner</th><th scope="col">Who carries it</th>
-              </tr>
-            </thead>
-            <tbody data-figure-block="tractable-rows">
-              <tr><th scope="row">Dolores</th><td>529</td><td>316</td><td>59.7%</td><td>292 / 24</td><td class="lbl"><span class="wp-flag wp-flag-watch">renter-dominant</span></td></tr>
-              <tr><th scope="row">Cripple Creek</th><td>549</td><td>249</td><td>45.4%</td><td>170 / 79</td><td class="lbl"><span class="wp-flag wp-flag-watch">renter-dominant</span></td></tr>
-              <tr><th scope="row">Pagosa Springs</th><td>600</td><td>272</td><td>45.3%</td><td>182 / 90</td><td class="lbl"><span class="wp-flag wp-flag-watch">renter-dominant</span></td></tr>
-              <tr><th scope="row">Air Force Academy</th><td>660</td><td>268</td><td>40.6%</td><td>268 / 0</td><td class="lbl"><span class="wp-flag wp-flag-watch">renter only</span></td></tr>
-              <tr><th scope="row">El Jebel</th><td>1,495</td><td>585</td><td>39.1%</td><td>220 / 365</td><td class="lbl"><span class="wp-flag wp-flag-crit">both tenures</span></td></tr>
-              <tr><th scope="row">Georgetown</th><td>580</td><td>223</td><td>38.4%</td><td>120 / 103</td><td class="lbl"><span class="wp-flag wp-flag-crit">even split</span></td></tr>
-              <tr><th scope="row">Las Animas</th><td>1,035</td><td>370</td><td>35.7%</td><td>260 / 110</td><td class="lbl"><span class="wp-flag wp-flag-watch">renter-dominant</span></td></tr>
-              <tr><th scope="row">Olathe</th><td>510</td><td>182</td><td>35.7%</td><td>108 / 74</td><td class="lbl"><span class="wp-flag wp-flag-crit">both tenures</span></td></tr>
-              <tr><th scope="row">Silt</th><td>1,155</td><td>401</td><td>34.7%</td><td>204 / 197</td><td class="lbl"><span class="wp-flag wp-flag-crit">even split</span></td></tr>
-          </tbody>
-          </table>
-        </div>
-        <p class="wp-sources col"><a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS 2018&ndash;2022</a> place file; screen cut-offs are the author&rsquo;s.</p>
-
-        <div class="col">
-          <p>
-            Read the renter / owner column first. Two towns can have the same burden share and
-            opposite tenure, so they need different programs; county data can&rsquo;t tell them apart.
-            Some places on the list are unincorporated communities or a military base with no town
-            government of its own, so a &ldquo;local program&rdquo; there means the county or another
-            agency.
-          </p>
-        </div>
-      </section>
-
-      <section aria-labelledby="s-policy">
-        <h2 id="s-policy"><span class="num">04</span> The choices behind the site</h2>
-        <div class="col">
-          <ul class="wp-choices">
-            <li><strong>Free to start.</strong> The towns that most need help are the ones that can&rsquo;t pay for a study. Every place&rsquo;s summary and report are free; members get the deeper tools.</li>
-            <li><strong>The town is the unit.</strong> Figures for small places are less precise, but they match where decisions are made.</li>
-            <li><strong>Show the gap in the data.</strong> A missing number is shown as missing, with the reason, never hidden or filled in.</li>
-            <li><strong>Burden and gap stay separate.</strong> They call for different tools, so they are never merged into one &ldquo;homes needed&rdquo; figure.</li>
-            <li><strong>Keep people housed before building.</strong> It is faster. A town that values long-run supply over near-term relief could reasonably choose the other order.</li>
-          </ul>
-          <p>
-            The formulas, weights and tests behind every figure are on the
-            <a href="methods.html">Methods page</a>, along with how the site is built and what that
-            cost in electricity.
-          </p>
-        </div>
-      </section>
-
-      <section aria-labelledby="s-limits">
-        <h2 id="s-limits"><span class="num">05</span> Limits, and what would help most</h2>
-        <div class="col">
-          <ul>
-            <li><strong>Data lag.</strong> HUD&rsquo;s burden counts cover 2018&ndash;2022 and census figures 2020&ndash;2024. In towns where rents jumped after 2021, burden today is likely higher.</li>
-            <li><strong>Small places are noisy.</strong> Treat figures for towns of a few thousand people as ranges.</li>
-            <li><strong>Mixed dates.</strong> Each figure carries its own date. Comparing two figures can mean comparing two years.</li>
-            <li><strong>One state, one maintainer.</strong> The method would work elsewhere; the data wiring is Colorado only.</li>
-          </ul>
-          <p>Three things would help most:</p>
-          <ol>
-            <li><strong>Checked project cost figures</strong> by type and region (new building, buy and fix, home repair), from CHFA and DOLA award records, so each track above could carry a budget.</li>
-            <li><strong>A preservation list that refreshes,</strong> so homes whose affordability rules are about to expire show up in time.</li>
-            <li><strong>Parcel and zoning data,</strong> to go from &ldquo;this town needs homes at this rent&rdquo; to &ldquo;here are the lots where they could go.&rdquo;</li>
-          </ol>
-        </div>
-      </section>
-
-      <section aria-labelledby="s-use">
-        <h2 id="s-use"><span class="num">06</span> How to use it</h2>
-        <div class="col">
-          <ol>
-            <li><strong>Read the renter and owner split first.</strong> It decides which half of the toolkit applies.</li>
-            <li><strong>Separate short from struggling.</strong> Where the gap is zero and burden is high, the homes exist; buying and income-targeting them beats building on cost and time.</li>
-            <li><strong>Find the households paying over half their income.</strong> They are at risk this year.</li>
-            <li><strong>Check the funding gate first.</strong> Proposition&nbsp;123 money depends on a filed commitment; 217 jurisdictions&rsquo; filings are tracked on the site.</li>
-            <li><strong>Treat any &ldquo;0&rdquo; with suspicion.</strong> Where the site says &ldquo;not published,&rdquo; that is about the source, not the place.</li>
-          </ol>
-        </div>
-      </section>
-
-      <section aria-labelledby="s-prov">
-        <h2 id="s-prov"><span class="num">07</span> About this paper</h2>
-        <div class="col">
-          <p>
-            Every figure here is filled in by <code>scripts/paper/inject-paper-figures.mjs</code> from
-            the site&rsquo;s data, and a test fails if the page and the data disagree. A figure that
-            can&rsquo;t be read shows its reason, never 0.
-          </p>
-          <p>
-            <strong>Authorship.</strong> This paper and the site are the work of Paul Glasgow, through
-            <a href="https://pggllc.org">pggLLC</a>, built in collaboration with AI. It has no grant
-            and no staff.
-          </p>
-          <p>
-            <strong>What this is an experiment in.</strong> Whether one practitioner working with AI can
-            build something that targets housing need, evaluates the market, and holds the nuance of
-            affordable housing in Colorado, at a level of detail that used to take a team. AI wrote
-            code, built checks and found mistakes here; it also introduced some, and several of the
-            corrections on record fix its own work.
-          </p>
-        </div>
-
-        <ul class="wp-sources col">
-          <li><strong>Households and cost burden</strong> &mdash; HUD CHAS 2018&ndash;2022 place file (<code>data/hna/place-chas.json</code>), with tract estimates only where HUD publishes no place row.</li>
-          <li><strong>Income, rent and the unit gap</strong> &mdash; ACS 2020&ndash;2024 five-year estimates.</li>
-          <li><strong>Income limits</strong> &mdash; HUD FY2026. Mesa County four-person AMI $100,600; 30% $30,200; 50% $50,300; 60% $60,350; 80% $80,500.</li>
-          <li><strong>Proposition 123 commitments</strong> &mdash; 217 jurisdictions from DOLA commitment filings. Town of Palisade filed 2025-10-29; Mesa County 2023-08-31.</li>
-          <li><strong>Geography</strong> &mdash; <code>data/hna/geography-registry.json</code>.</li>
-        </ul>
-        <p class="wp-sources col">
-          Figures reflect the site&rsquo;s data at commit
-          <code data-figure="generated_from_commit">878a6935eb</code>. Check each figure&rsquo;s own date on
-          the site for the latest.
-        </p>
-      </section>
+      
 
       <!-- Shared across apa-white-paper.html, working-paper.html and methods.html;
            test/document-guide.test.mjs keeps the three copies and the Insights menu in agreement. -->
@@ -581,5 +316,17 @@
 
   <script src="js/contrast-guard.js"></script>
   <footer id="site-footer"></footer>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), g = [q.get('geoid'), q.get('fips'), q.get('g')].filter(function (x) { return /^\d{5}(\d{2})?$/.test(x || ''); })[0];
+  document.querySelectorAll('[data-carry-place]').forEach(function (a) {
+    if (!g) return;
+    // A place page carries its place in the route (#/place/<geoid>); the other hubs take ?g=.
+    if (a.hasAttribute('data-place-route')) a.href = a.getAttribute('href').split('#')[0] + '#/place/' + g;
+    else a.href = a.getAttribute('href') + (a.getAttribute('href').indexOf('?') === -1 ? '?g=' : '&g=') + g;
+  });
+  document.querySelectorAll('[data-member-link]').forEach(function (a) { a.href = a.getAttribute('href') + location.search + location.hash; });
+})();
+</script>
 </body>
 </html>

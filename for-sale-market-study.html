@@ -7,122 +7,36 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
 <!-- /member-chrome:theme -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#096e65">
-  <title>Full for-sale market study (screening) | COHO Analytics</title>
-  <meta name="description" content="Compare for-sale project scenarios, land structures, shared-equity conventions, resale settlements, effective demand, and capture scenarios.">
+  <meta name="theme-color" content="#096e65" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0fd4cf" media="(prefers-color-scheme: dark)">
+  <title>Full for-sale market study | COHO Analytics</title>
+  <meta name="description" content="The full for-sale project study is a member tool. The free Buyer market check shows what each income can pay for a home in any Colorado place.">
+  <meta property="og:title" content="Full for-sale market study | COHO Analytics">
+  <meta property="og:description" content="The full for-sale project study is a member tool. The free Buyer market check shows what each income can pay for a home in any Colorado place.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og-image.png">
   <link rel="stylesheet" href="css/site-theme.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/pages.css">
-  <link rel="stylesheet" href="css/responsive.css">
   <script src="js/path-resolver.js"></script>
   <script src="js/config.js"></script>
-  <!-- #1620 §7 slice 2 — the study follows the reader's jurisdiction. These
-       three are the site's jurisdiction stack; JurisdictionUrlContext reads
-       ?fips= then WorkflowState then SiteState, and is the only resolver this
-       page uses. -->
-  <script src="js/workflow-state-core.js"></script>
-  <script src="js/workflow-state-api.js"></script>
-  <!-- The guided path's for-sale route (js/components/workflow-progress.js,
-       "Product routes"): this page is step 4 when the reader chose for-sale. -->
-  <script src="js/components/workflow-progress.js"></script>
-  <script defer src="js/components/workflow-next-action.js"></script>
   <script src="js/site-state.js"></script>
-  <script defer src="js/hna/ownership-finance.js"></script>
-  <script defer src="js/components/jurisdiction-url-context.js"></script>
-  <script defer src="js/hna/hna-ownership-need.js"></script>
-  <script defer src="js/market/sale-price-evidence.js"></script>
-  <script defer src="js/project-market-study/study-geography.js"></script>
-  <script defer src="js/project-market-study/project-scenario.js"></script>
-  <script defer src="js/project-market-study/shared-equity-lifecycle.js"></script>
-  <script defer src="js/project-market-study/resale-waterfall.js"></script>
-  <script defer src="js/project-market-study/effective-demand.js"></script>
-  <script defer src="js/project-market-study/forsale-capture.js"></script>
-  <script defer src="js/provenance-label.js"></script>
-  <script defer src="js/project-market-study/market-study-report.js"></script>
-  <script defer src="js/transit-zone.js"></script>
-  <script defer src="js/project-market-study/study-transit-zone.js"></script>
-  <script>
-    window.marketStudyLandModelsReady = fetch('data/policy/land-disposition-models.json')
-      .then(function (response) { return response.json(); })
-      .then(function (dataset) { window.LandDispositionModels = dataset; });
-  </script>
   <style>
-    /* The same 1200px column as the other member and tool pages (paul, 6 Dec 2026: this page ran edge to edge). */
-    .ms-shell { max-width: 1200px; margin: 0 auto; padding: 28px 24px 56px; box-sizing: border-box; }
-    .ms-hero { margin-bottom: 22px; }
-    .ms-hero p { color: var(--muted); line-height: 1.55; }
-    .ms-section { margin-top: 18px; min-width: 0; overflow: hidden; }
-    .ms-section h2 { margin-top: 0; }
-    .ms-section select, .ms-section input { min-height: 44px; border: 1px solid var(--border); border-radius: 4px; background: var(--card); color: var(--text); padding: 7px 9px; }
-    .ms-grid, .ms-card-grid, .ms-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; }
-    .ms-subcard { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; background: var(--bg2); }
-    .ms-subcard h3 { margin-top: 0; }
-    .ms-table-wrap { width: 100%; overflow-x: auto; margin: 12px 0; }
-    .ms-table-wrap table { width: 100%; border-collapse: collapse; min-width: 720px; }
-    .ms-table-wrap th, .ms-table-wrap td { padding: 8px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
-    .ms-table-wrap th { background: var(--bg2); }
-    .ms-pill, .ms-verify { display: inline-flex; min-height: 24px; align-items: center; border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; background: var(--card); color: var(--text); font-size: var(--fs-note, 13px); font-weight: 700; }
-    .ms-verify { border-color: var(--accent); color: var(--accent); }
-    .ms-caveat { color: var(--muted); font-size: var(--fs-small, 14px); }
-    .ms-unavailable { color: var(--muted); font-weight: 700; }
-    .ms-finding { color: var(--accent); }
-    .ms-denominator { display: block; color: var(--muted); font-size: var(--fs-note, 13px); margin-top: 2px; }
-    .ms-warning { display: block; margin: 12px 0; border: 2px solid var(--accent); border-radius: var(--radius); padding: 12px; background: var(--bg2); color: var(--text); }
-    .ms-screening-notice { display: block; margin: 0 0 18px; border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 10px 12px; background: var(--bg2); }
-    .ms-geography { display: block; margin: 0 0 14px; border: 1px solid var(--accent); border-radius: var(--radius); padding: 12px 14px; background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
-    .ms-geography p { margin: 0 0 6px; line-height: 1.5; }
-    .ms-geography p:last-child { margin-bottom: 0; }
-    .ms-geography--example { border-style: dashed; }
-    .ms-section[data-unmeasured="true"] { border-style: dashed; }
-    .ms-section[data-sale-price="unavailable"] { border-style: dashed; }
-    .ms-sale-price { margin: 0 0 6px; font-size: var(--fs-h2, 22px); }
-    .ms-sale-price strong { font-variant-numeric: tabular-nums; }
-    .ms-reasons { margin: 8px 0 0; padding-left: 20px; color: var(--muted); line-height: 1.55; }
-    .ms-reasons strong { color: var(--text); }
-    .ms-screening-notice .ms-caveat { margin: 0; color: var(--text); font-weight: 700; }
-    .ms-affordability-gap { background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
-    .ms-affordability-gap strong { font-size: 1.08rem; }
-    .ms-assistance-residual { display: block; font-size: var(--fs-body, 16px); }
-    .ms-assistance-qualifier { display: block; margin-top: 2px; color: var(--muted); font-size: var(--fs-note, 13px); font-weight: 400; }
-    .ms-control-note { display: block; margin: 4px 0 12px; color: var(--muted); font-size: var(--fs-small, 14px); }
-    .ms-share-input { width: 100px; }
-    .ms-start { margin: 0 0 18px; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 14px 16px; background: var(--card); }
-    .ms-start h2 { margin: 0 0 8px; font-size: var(--fs-h3, 18px); }
-    .ms-start p, .ms-start li { line-height: 1.55; }
-    .ms-start ul { margin: 6px 0 10px; padding-left: 22px; }
-    .ms-start dl { display: grid; grid-template-columns: minmax(140px, max-content) 1fr; gap: 6px 14px; margin: 10px 0 0; }
-    .ms-start dt { font-weight: 700; }
-    .ms-start dd { margin: 0; color: var(--muted); line-height: 1.5; }
-    .ms-start summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
-    .ms-plain { margin: 4px 0 12px; line-height: 1.55; }
-    .ms-cost-input { display: block; margin: 8px 0; font-weight: 600; }
-    .ms-cost-input input { display: block; width: 100%; max-width: 260px; min-height: 44px; margin-top: 4px; padding: 8px 10px; font: inherit; border: 1px solid var(--border-strong, #ccc); border-radius: 8px; }
-    .ms-steps .ms-step-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
-    .ms-steps .ms-step-list li { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--border, #d0d7de); border-radius: 10px; padding: 12px; }
-    .ms-steps .ms-step-list li > div { min-width: 0; flex: 1; }
-    .ms-steps .ms-step-list p { margin: 4px 0; }
-    .ms-step-n { flex: 0 0 auto; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent, #155A8C); color: var(--on-accent, #fff); font-weight: 700; }
-    .ms-steps .ms-cost-input { margin: 0; font-size: var(--fs-body, 16px); font-weight: 700; }
-    .ms-start > details > summary h2 { display: inline; margin: 0; font-size: var(--fs-h3, 18px); }
-    .ms-start > details > summary { cursor: pointer; min-height: 44px; }
-    .ms-steps #ms-tdc-per-home { display: block; width: 100%; max-width: 260px; min-height: 44px; margin-top: 6px; padding: 8px 10px; font: inherit; border: 1px solid var(--border-strong, #8a96a3); border-radius: 8px; background: var(--bg, #fff); color: var(--text, inherit); }
-    .ms-help { display: block; margin-top: 4px; font-size: var(--fs-small, 14px); color: var(--muted, #555); line-height: 1.4; }
-    .ms-result-bar { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--accent-dim, #e8f1f8); border: 1px solid var(--border, #d0d7de); }
-    /* The site's tag style (hub/templates.css .access-tag), not a bold pill beside a serif title. */
-    .ms-hero h1 .ms-tag { display: inline-block; min-height: 0; font-family: var(--font-sans, Inter, system-ui, sans-serif); font-size: var(--fs-note, 13px); font-weight: 500; line-height: 1.5; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 4px; padding: 0 .35rem; vertical-align: middle; letter-spacing: .01em; }
-    .ms-settings { margin: 8px 0; border: 1px solid var(--border, #d0d7de); border-radius: 8px; padding: 0 12px; }
-    .ms-settings > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; }
-    .ms-settings[open] { padding-bottom: 10px; }
-    .ms-basis { display: block; margin-top: 4px; font-size: var(--fs-small, 14px); color: var(--muted, #555); }
-    .ms-result-float { display: none; }
-    @media (max-width: 640px) { .ms-result-float { display: block; position: sticky; bottom: 8px; z-index: 5; box-shadow: 0 2px 8px rgba(0,0,0,.12); } }
-    .ms-build-gap-summary { margin: 10px 0; }
-    .ms-build-gap-summary dt { margin-top: 8px; color: var(--muted); font-size: var(--fs-small, 14px); }
-    .ms-build-gap-summary dd { margin: 2px 0 0; font-size: var(--fs-body, 16px); }
-    .ms-term { color: var(--muted); font-size: var(--fs-note, 13px); font-weight: 400; }
-    @media (max-width: 700px) { .ms-start dl { grid-template-columns: 1fr; } .ms-start dd { margin-bottom: 6px; } }
-    .ms-footer-note { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 18px; color: var(--muted); line-height: 1.55; }
-    @media (max-width: 700px) { .ms-shell { padding-inline: 12px; } .ms-grid, .ms-card-grid, .ms-controls { grid-template-columns: 1fr; } }
+    /* The page top is the hub pages' shared top (hub/templates.css .page-head, layer hub), as every step and tool page
+       draws it (paul's project rules, 6 Dec 2026: shared parts only). Only the body under it is laid out here. */
+    main.member-short:not(#_) { max-width: 1040px; margin: 0 auto; padding: 1.5rem 16px 3rem; border: 0; border-radius: 0; background: none; box-shadow: none; box-sizing: border-box; }
+    @media (min-width: 1100px) { main.member-short:not(#_) { max-width: 1200px; } }
+    @media (max-width: 767px) { main.member-short:not(#_) { padding-top: 1rem; } }
+    /* Under the step bar the title sits as it does on the hub pages (hub/templates.css .step-path ~ .page-head). */
+    main.member-short.has-step:not(#_) { padding-top: 0; }
+    @layer hub { main.member-short .page-head.page-step { margin-top: 0; } }
+    /* Running text in the hub pages' body type (hub/type-scale.css); the buttons are the hub's (css/member-chrome.css). */
+    body.chrome-page:not(#_) { line-height: 1.5; }
+    /* The old theme greys every p and li with !important (css/site-theme.css); running text here is the hub's ink. */
+    main.member-short :is(p, li):not(#_) { color: var(--ink) !important; line-height: 1.5; }
+    .member-short-body { max-width: 44rem; }
+    .member-short-body ul { padding-left: 1.2em; }
+    .member-short-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0; }
   </style>
 <!-- member-chrome:head (scripts/build-member-chrome.mjs; do not edit by hand) -->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -138,7 +52,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
 @media screen { :root.dark-mode :is(.skip-link, .site-header, .site-footer, .ma-step-bar) { --muted: #A3AFBD; } }</style>
 <!-- /member-chrome:head -->
 </head>
-<body data-page-update-key="manifest" data-page-source="Project Scenario · policy datasets · HNA ownership screen" class="member-page">
+<body class="chrome-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 <!-- member-chrome:header (scripts/build-member-chrome.mjs; do not edit by hand) -->
 <header class="site-header">
@@ -148,149 +62,41 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
   <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark</button>
 </header>
 <!-- /member-chrome:header -->
-
-  <div id="forSaleRouteProgress" hidden></div>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var WP = window.WorkflowProgress;
-      var product = WP && WP.getProduct();
-      if (product !== 'for-sale' && product !== 'mixed') return;
-      document.getElementById('forSaleRouteProgress').hidden = false;
-      // In a rental and for-sale project this page sits beside step 3's rental page.
-      WP.render('forSaleRouteProgress', 3, { companion: product === 'mixed' });
-    });
-  </script>
-  <main id="main-content" class="ms-shell">
-    <header class="ms-hero">
-      <p><a href="housing-needs-assessment.html">Housing Needs Assessment</a> / <a href="deal-calculator.html">Deal Calculator</a></p>
-      <h1>For-sale market study <span class="ms-pill ms-tag">screening</span></h1>
-      <p>Use this page to screen how a proposed for-sale project might serve local buyers, perform under different land and resale structures, and sell over time. It cannot confirm market demand or project feasibility. Supply the project-specific assumptions and evidence you have; anything you do not supply is marked as unavailable instead of being guessed.</p>
+  <main id="main-content" class="member-short">
+    <header class="page-head page-tool" data-template="tool">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="deal-hub.html#/projects">Build a deal</a></li><li><span aria-current="page">Full for-sale market study</span></li></ol></nav>
+      <p class="page-kind">Tool</p>
+      <h1>Full for-sale market study <span class="access-tag">Members</span></h1>
+      <p class="page-answer">The full for-sale study is a member tool. The free Buyer market check shows what each income can pay for a home in any Colorado town, and how resale formulas work.</p>
     </header>
-    <p>Find assistance programs to discuss with prospective buyers in <a data-workflow-link="study-homebuyers" href="help-for-homebuyers.html">Help for homebuyers</a>. Confirm the program terms before counting them in a project.</p>
-    <section class="ms-start" id="ms-start" aria-labelledby="ms-start-heading" data-no-source="definition: how to read the page">
-      <details>
-      <summary><h2 id="ms-start-heading">New to this? How to read the page</h2></summary>
-      <p><strong>The question this page answers:</strong> if your community built a small group of homes for sale at below-market prices, could local working households afford them, would enough of them actually buy, and what happens to the price when an owner later sells?</p>
-      <p>You do not need to fill anything in to learn from it. Read the sections in order:</p>
-      <ul>
-        <li><strong>Local sale prices</strong> — what homes around you have recently sold for.</li>
-        <li><strong>1. The project</strong> — how many homes, and the most each income group could pay compared with typical local home values.</li>
-        <li><strong>2. The land</strong> — four ways to handle the land under the homes, and what each one trades off.</li>
-        <li><strong>3. Reselling</strong> — how a resale formula tries to keep the home affordable for the next buyer, whether it succeeds, and what the seller walks away with.</li>
-        <li><strong>4. Where the money goes</strong> — one sale, line by line.</li>
-        <li><strong>5. Who could buy</strong> — local households narrowed down to likely buyers. This step needs local evidence you supply.</li>
-        <li><strong>6. How fast they might sell</strong> — only works once section 5 is filled in.</li>
-        <li><strong>7. Report</strong> — the same screen as a formal draft you can download, once sections 5 and 6 can be screened for your area.</li>
-      </ul>
-      <p><strong>"Owner input required"</strong> is not an error. It marks a number that has to come from the project's sponsor, or from local evidence you enter in section 5; the page leaves it blank rather than guess.</p>
-      <details>
-        <summary>What the terms on this page mean</summary>
-        <dl>
-          <dt>AMI (Area Median Income)</dt><dd>The middle income for the area, set each year by HUD. "80% of AMI" means a household earning 80% of that middle income.</dd>
-          <dt>Income group (AMI band)</dt><dd>A range of incomes, such as 80–90% of AMI. Each home in the project is priced for one group.</dd>
-          <dt>Most they could pay</dt><dd>The highest home price a household in the middle of that group could afford, counting the mortgage payment, property taxes, homeowner's insurance and mortgage insurance.</dd>
-          <dt>Gap</dt><dd>How far the typical local home value is above what that group can pay. Down-payment help or public funds would have to cover it.</dd>
-          <dt>Resale formula (shared equity)</dt><dd>A rule written into the deed or lease that caps what an owner can sell for, aiming to keep the home affordable. Whether it does depends on how prices and incomes move. The owner still builds some wealth, but less than on the open market.</dd>
-          <dt>Ground lease / CLT</dt><dd>The buyer owns the house but leases the land, usually from a community land trust (CLT) or the town, for a small monthly fee. Leaving the land out of the price is what makes the home cheaper.</dd>
-          <dt>Deed restriction</dt><dd>The buyer owns house and land outright, but a legal restriction on the deed limits who can buy it next and for how much.</dd>
-          <dt>Fee simple / leasehold</dt><dd>Fee simple is ordinary ownership of the house and the land under it. Leasehold means owning the house while leasing the land, as in a ground lease.</dd>
-          <dt>Steward</dt><dd>The organization that checks buyers qualify and enforces the resale formula over time.</dd>
-          <dt>Net proceeds</dt><dd>What the seller walks away with after the mortgage, selling costs and any public help are repaid.</dd>
-          <dt>Recapture</dt><dd>Public money paid back to the town or agency when a home is sold.</dd>
-          <dt>Buyer funnel (effective demand)</dt><dd>Start from a rough count of local moderate-income renter households, then narrow it by shares you supply for who could and would buy. The result is an estimate that depends on those shares, not a count of committed buyers.</dd>
-          <dt>Capture</dt><dd>The share of that estimated buyer pool the project would need to sell all its homes. A very high share is a warning sign.</dd>
-          <dt>Scenario, not a prediction</dt><dd>A "what if" run — for example, "if home values and incomes both rise 3% a year". It shows how the math behaves, not what will happen.</dd>
-          <dt>Calculated estimate</dt><dd>A number this page worked out from stated assumptions, not one taken from a published source.</dd>
-        </dl>
-      </details>
-      </details>
-      <p id="msSharedEquityBrief">How these models work, what Colorado law and money support them, and what the studies show: <a href="research-brief.html?id=shared-equity-for-sale-rental-2026">read the shared equity brief</a>.</p>
-    </section>
-    <div id="marketStudyMount" aria-live="polite">
-      <div class="ms-warning">Loading real project fixtures and policy datasets…</div>
+    <div class="member-short-body">
+    <p class="member-short-actions"><a class="button-link" data-carry-place href="deal-hub.html#/for-sale">Open the free Buyer market check</a></p>
+    <h2>What members get</h2>
+    <ul><li>Test project scenarios and land structures</li><li>Shared equity and resale over the years</li><li>Effective demand and capture for a for-sale project</li></ul>
+    <p class="member-short-actions"><a class="button-link" data-member-link href="https://members.cohoanalytics.com/for-sale-market-study.html">Member sign in</a> <a class="button-link secondary" href="index.html#/request-access">Request member access</a></p>
+    <p class="note">Members open this same address on the member site and get the full tool.</p>
     </div>
-    <!-- #1937: HB26-1065 transit zone. Unnumbered: it screens the jurisdiction,
-         not the example project, and carries no credit amount (PC-2). -->
-    <section id="ms-transit-zone" class="chart-card ms-section" aria-labelledby="msTransitZoneH">
-      <h2 id="msTransitZoneH">Location: transit zone (HB26-1065)</h2>
-      <div id="msTransitZoneContent" aria-live="polite"><p class="ms-caveat">Checking the transit zone screen…</p></div>
-    </section>
-    <section id="ms-s7" class="chart-card ms-section">
-      <h2>7. Report (screening draft)</h2>
-      <p class="ms-plain"><strong>In plain terms:</strong> the same screen written up as a document you can save or share with the professionals who would check it — lenders, appraisers, attorneys and market analysts. Each section opens with a plain-language summary, and the report ends with a list of the terms it uses.</p>
-      <p><button id="marketStudyReportDownload" type="button">Download this report (a single file that opens in any web browser)</button></p>
-      <div id="marketStudyReportPreview" aria-live="polite"></div>
-    </section>
-    <footer class="ms-footer-note">
-      <strong>Standing disclosure:</strong> This is a screening estimate, not a completed market study. Verification parties include the project owner, broker, lender, appraiser, assessor, attorney, steward, administrator, and a professional market analyst. Methods are exposed through classification pills, evidence-basis text, engine denominators, policy-source links, and caveats; no displayed scenario is a prediction.
-    </footer>
   </main>
 <!-- member-chrome:footer (scripts/build-member-chrome.mjs; do not edit by hand) -->
 <footer class="site-footer">
   <p class="footer-terms">COHO Analytics is free to use and offered as-is, with no warranty. It isn’t legal, tax or financial advice, and pggLLC isn’t liable for what you do with it. Using the site means you accept the terms.</p>
-  <p class="footer-links"><a class="footer-link" href="terms-of-use.html">Terms of use</a> <a class="footer-link" href="privacy-policy.html">Privacy</a> <a class="footer-link" href="sitemap.html">Site map</a> <a class="footer-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfC1m7Y1_b3VL_U9rOg8f0nIE14RVg8qm4gvhQaG2Qw8vVOdw/viewform">Questions or feedback</a> <a class="footer-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfC1m7Y1_b3VL_U9rOg8f0nIE14RVg8qm4gvhQaG2Qw8vVOdw/viewform" data-h="bW9jLnNjaXR5bGFuYW9ob2NAb2ZuaTpvdGxpYW0=" data-l="bW9jLnNjaXR5bGFuYW9ob2NAb2ZuaQ==">Email us</a> <a class="footer-link" href="#" lang="es" title="Español: traducción automática de Google">Español</a> <a class="footer-link" href="developer.html">Member home</a></p>
+  <p class="footer-links"><a class="footer-link" href="terms-of-use.html">Terms of use</a> <a class="footer-link" href="privacy-policy.html">Privacy</a> <a class="footer-link" href="sitemap.html">Site map</a> <a class="footer-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfC1m7Y1_b3VL_U9rOg8f0nIE14RVg8qm4gvhQaG2Qw8vVOdw/viewform">Questions or feedback</a> <a class="footer-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfC1m7Y1_b3VL_U9rOg8f0nIE14RVg8qm4gvhQaG2Qw8vVOdw/viewform" data-h="bW9jLnNjaXR5bGFuYW9ob2NAb2ZuaTpvdGxpYW0=" data-l="bW9jLnNjaXR5bGFuYW9ob2NAb2ZuaQ==">Email us</a> <a class="footer-link" href="#" lang="es" title="Español: traducción automática de Google">Español</a> <a class="footer-link" href="https://members.cohoanalytics.com/">Member sign in</a></p>
   <p>Developed and maintained by <a class="footer-link" href="https://pggllc.org">pggLLC</a>.</p>
 </footer>
 <!-- /member-chrome:footer -->
-  <script>
-    window.MARKET_STUDY_SCENARIO_FILES = [
-      'example-for-sale.scenario.json',
-      'example-for-sale-compact.scenario.json',
-      'example-for-sale-family.scenario.json',
-      'example-for-sale-broad-income.scenario.json'
-    ];
-    document.addEventListener('DOMContentLoaded', function () {
-      // Resolve the jurisdiction FIRST. resolveSync() alone cannot name a
-      // place from a bare ?fips= — geo-config has to load before it knows the
-      // town's name or its containing county — and a study that cannot name
-      // its own market is the defect this slice exists to fix.
-      var jurisdictionReady = (window.JurisdictionUrlContext && window.JurisdictionUrlContext.resolve)
-        ? window.JurisdictionUrlContext.resolve().catch(function () { return null; })
-        : Promise.resolve(null);
-      // #1973: the transit section must never stay on "Checking…". If
-      // study-transit-zone.js did not load, or the screen throws, it says so.
-      // (A missing js/transit-zone.js is handled inside render().)
-      var tzMount = document.getElementById('msTransitZoneContent');
-      function tzUnavailable(reason) {
-        if (!tzMount) return;
-        tzMount.innerHTML = '<p class="ms-unavailable">Unavailable. ' + reason + '</p>';
-        tzMount.setAttribute('data-tz-state', 'unavailable');
-      }
-      // Nor may a jurisdiction lookup that never answers hold it there: after
-      // the screen's own time limit it goes ahead with what the URL names.
-      // The data fetches start now, beside the lookup, so both waits share
-      // one time limit rather than running one after the other.
-      var tzWaitMs = (window.StudyTransitZone && window.StudyTransitZone.timeoutMs) || 20000;
-      var tzLoaded = (window.StudyTransitZone && typeof window.StudyTransitZone.load === 'function')
-        ? window.StudyTransitZone.load() : null;
-      Promise.race([jurisdictionReady, new Promise(function (resolve) { setTimeout(resolve, tzWaitMs); })]).then(function () {
-        if (!window.StudyTransitZone || typeof window.StudyTransitZone.render !== 'function') {
-          tzUnavailable('The transit zone screen script did not load, so this jurisdiction was not screened.');
-          return null;
-        }
-        var ctx = window.StudyGeography && window.StudyGeography.resolve ? window.StudyGeography.resolve(window) : null;
-        return window.StudyTransitZone.render(tzMount, ctx && ctx.geoid, undefined, tzLoaded);
-      }).catch(function () {
-        tzUnavailable('The transit zone screen failed while loading, so this jurisdiction was not screened.');
-      });
-      Promise.all([window.marketStudyLandModelsReady, jurisdictionReady]).then(function () {
-        var landScript = document.createElement('script');
-        landScript.src = 'js/project-market-study/land-disposition.js';
-        landScript.onload = function () {
-          var pageScript = document.createElement('script');
-          pageScript.src = 'js/project-market-study/market-study-page.js';
-          pageScript.onload = function () { window.MarketStudyPage.init(); };
-          document.body.appendChild(pageScript);
-        };
-        document.body.appendChild(landScript);
-      }).catch(function (error) {
-        document.getElementById('marketStudyMount').innerHTML = '<div class="ms-warning" role="alert">not_available — policy dataset could not be loaded: ' + error.message + '</div>';
-      });
-    });
-  </script>
-<!-- Sortable headers and header definitions on every table (paul, 2026-10-18). -->
-<script defer src="js/components/table-header-tips.js"></script>
-<script defer src="js/components/table-sort.js"></script>
+  <script src="js/contrast-guard.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), g = [q.get('geoid'), q.get('fips'), q.get('g')].filter(function (x) { return /^\d{5}(\d{2})?$/.test(x || ''); })[0];
+  document.querySelectorAll('[data-carry-place]').forEach(function (a) {
+    if (!g) return;
+    // A place page carries its place in the route (#/place/<geoid>); the other hubs take ?g=.
+    if (a.hasAttribute('data-place-route')) a.href = a.getAttribute('href').split('#')[0] + '#/place/' + g;
+    else a.href = a.getAttribute('href') + (a.getAttribute('href').indexOf('?') === -1 ? '?g=' : '&g=') + g;
+  });
+  document.querySelectorAll('[data-member-link]').forEach(function (a) { a.href = a.getAttribute('href') + location.search + location.hash; });
+})();
+</script>
 <!-- member-chrome:scripts (scripts/build-member-chrome.mjs; do not edit by hand) -->
 <script type="module">/* The glossary and the header announcement, as js/navigation.js did them. */
 if (!document.getElementById('glossary-script')) { const gs = document.createElement('script'); gs.id = 'glossary-script'; gs.src = 'js/glossary.js'; document.body.appendChild(gs); }
@@ -298,9 +104,12 @@ document.dispatchEvent(new CustomEvent('nav:rendered'));</script>
 <script src="hub/lab-config.js"></script>
 <script src="hub/page-chrome.js"></script>
 <script src="hub/step-bar.js"></script>
+<script>(function () { var S = window.LabStep, W = window.WorkflowState, G = /^08\d{3}(\d{2})?$/, a = ''; if (!S || !S.working || !S.setWorking) return;
+  try { a = new URLSearchParams(location.search).get('geoid') || ''; } catch (e) { /* no address */ }
+  if (G.test(a)) { var w = S.working(); if (!w || w.geoid !== a) S.setWorking(a, ''); return; }
+  if (S.working() || !W || !W.getJurisdiction) return;
+  try { var j = W.getJurisdiction() || {}, g = String(j.geoid || ''); if (/^08\d{3}(\d{2})?$/.test(g)) S.setWorking(g, String(j.name || j.displayName || '')); } catch (e) { /* no saved place */ } })();</script>
 <script src="hub/nav.js"></script>
-<script>/* On a member page, the header's Members link is the current one. */
-document.querySelectorAll('.site-nav a[data-hub="members"]').forEach(function (a) { a.setAttribute('aria-current', 'page'); });</script>
 <!-- /member-chrome:scripts -->
 </body>
 </html>

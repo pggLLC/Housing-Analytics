@@ -22,6 +22,10 @@
 
 const fs   = require('fs');
 const path = require('path');
+const { fullHere } = require('./helpers/member-code');
+// The market page and its scripts are member code since 8 Dec 2026 (coho-backend): their sections run in the member
+// build. Data files, builders and workflows stay here and are checked here.
+const memberCode = (rel) => fullHere(rel) == null;
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -49,7 +53,9 @@ function parseJSON(rel) {
 // ─── 1. market-analysis.html ──────────────────────────────────────────────────
 console.log('\n── 1. market-analysis.html ──');
 
-if (fileExists('market-analysis.html')) {
+if (memberCode('market-analysis.html')) {
+  console.log('  - market-analysis.html: member code, checked in the member build');
+} else if (fileExists('market-analysis.html')) {
   pass('market-analysis.html exists');
   const html = readFile('market-analysis.html');
 
@@ -81,7 +87,9 @@ if (fileExists('market-analysis.html')) {
   // the page. #709 removed #pmaLihtcUnits from the HTML but left its
   // setText() in place, so the write silently hit nothing for five months
   // while this file pinned the id itself and was never run.
-  if (fileExists('js/market-analysis.js')) {
+  if (memberCode('js/market-analysis.js')) {
+    console.log('  - js/market-analysis.js: member code, checked in the member build');
+  } else if (fileExists('js/market-analysis.js')) {
     const writerSrc = readFile('js/market-analysis.js');
     const written = new Set();
     const re = /set(?:Text|Html)\(\s*'([A-Za-z][\w-]*)'/g;
@@ -104,7 +112,9 @@ if (fileExists('market-analysis.html')) {
 // ─── 2. js/market-analysis.js ────────────────────────────────────────────────
 console.log('\n── 2. js/market-analysis.js ──');
 
-if (fileExists('js/market-analysis.js')) {
+if (memberCode('js/market-analysis.js')) {
+  console.log('  - js/market-analysis.js: member code, checked in the member build');
+} else if (fileExists('js/market-analysis.js')) {
   pass('js/market-analysis.js exists');
   const src = readFile('js/market-analysis.js');
   const srcChecks = [
@@ -150,17 +160,19 @@ if (fileExists('js/market-analysis-scoring.js') && fileExists('docs/PMA_SCORING.
   const missing = Object.keys(WEIGHTS).filter(function (k) { return !seen.has(k); });
   if (missing.length) fail('PMA_SCORING.md weight table has no row for WEIGHTS: ' + missing.join(', '));
 
-  // The page's score breakdown weights each dimension it shows by exactly one
-  // WEIGHTS entry, and covers them all. (The explainer is held to these labels
-  // in test/transit-zone-funding-line.test.js.)
-  const maSrc = readFile('js/market-analysis.js');
-  const driver = (maSrc.match(/var DRIVER_DIMS = \[([\s\S]*?)\];/) || [])[1] || '';
-  const used = [...driver.matchAll(/weight:\s*WEIGHTS\.(\w+)/g)].map(function (m) { return m[1]; });
-  const keys = Object.keys(WEIGHTS);
-  if (used.length === keys.length && keys.every(function (k) { return used.filter(function (u) { return u === k; }).length === 1; })) {
-    pass('score breakdown weights each of the ' + keys.length + ' WEIGHTS entries exactly once');
-  } else {
-    fail('score breakdown weights [' + used.join(', ') + '] but WEIGHTS has [' + keys.join(', ') + ']');
+  if (!memberCode('js/market-analysis.js')) {
+    // The page's score breakdown weights each dimension it shows by exactly one
+    // WEIGHTS entry, and covers them all. (The explainer is held to these labels
+    // in test/transit-zone-funding-line.test.js.)
+    const maSrc = readFile('js/market-analysis.js');
+    const driver = (maSrc.match(/var DRIVER_DIMS = \[([\s\S]*?)\];/) || [])[1] || '';
+    const used = [...driver.matchAll(/weight:\s*WEIGHTS\.(\w+)/g)].map(function (m) { return m[1]; });
+    const keys = Object.keys(WEIGHTS);
+    if (used.length === keys.length && keys.every(function (k) { return used.filter(function (u) { return u === k; }).length === 1; })) {
+      pass('score breakdown weights each of the ' + keys.length + ' WEIGHTS entries exactly once');
+    } else {
+      fail('score breakdown weights [' + used.join(', ') + '] but WEIGHTS has [' + keys.join(', ') + ']');
+    }
   }
 } else {
   fail('js/market-analysis-scoring.js or docs/PMA_SCORING.md not found');
@@ -197,7 +209,9 @@ DATA_ARTIFACTS.forEach(function (a) {
 // ─── 4. Prop 123 fallback file ────────────────────────────────────────────────
 console.log('\n── 4. Prop 123 fallback file ──');
 
-if (fileExists('data/prop123_jurisdictions.json')) {
+if (memberCode('data/prop123_jurisdictions.json')) {
+  console.log('  - data/prop123_jurisdictions.json: member code, checked in the member build');
+} else if (fileExists('data/prop123_jurisdictions.json')) {
   try {
     const obj = parseJSON('data/prop123_jurisdictions.json');
     const list = obj.jurisdictions || obj;
@@ -250,7 +264,9 @@ if (fileExists('.github/workflows/market_data_build.yml')) {
 // ─── 7. CSS file exists ───────────────────────────────────────────────────────
 console.log('\n── 7. CSS file ──');
 
-if (fileExists('css/pages/market-analysis.css')) {
+if (memberCode('css/pages/market-analysis.css')) {
+  console.log('  - css/pages/market-analysis.css: member code, checked in the member build');
+} else if (fileExists('css/pages/market-analysis.css')) {
   pass('css/pages/market-analysis.css exists');
 } else {
   fail('css/pages/market-analysis.css not found');
@@ -347,7 +363,9 @@ if (fileExists('.github/workflows/market_data_build.yml')) {
 // generate-market-analysis-data.yml to cache-hud-gis-data.yml in the April
 // consolidation (6fb7f2c55); a later rename (992478a3f) pointed this check at
 // market_data_build.yml, which has never produced the file.
-if (fileExists('js/market-analysis.js')) {
+if (memberCode('js/market-analysis.js')) {
+  console.log('  - js/market-analysis.js: member code, checked in the member build');
+} else if (fileExists('js/market-analysis.js')) {
   const pageSrc = readFile('js/market-analysis.js');
   const wfDir = path.join(ROOT, '.github/workflows');
   const workflows = fs.readdirSync(wfDir).filter(function (f) { return /\.ya?ml$/.test(f); })
@@ -400,7 +418,9 @@ OVERLAY_FILES.forEach(function (a) {
 // ─── 13. Map overlay JS functions ────────────────────────────────────────────
 console.log('\n── 13. Map overlay JS functions ──');
 
-if (fileExists('js/market-analysis.js')) {
+if (memberCode('js/market-analysis.js')) {
+  console.log('  - js/market-analysis.js: member code, checked in the member build');
+} else if (fileExists('js/market-analysis.js')) {
   const src = readFile('js/market-analysis.js');
   const overlayChecks = [
     { pattern: /initOverlayLayers/,     label: 'initOverlayLayers function present' },
@@ -421,7 +441,9 @@ if (fileExists('js/market-analysis.js')) {
 // ─── 14. Legend CSS ───────────────────────────────────────────────────────────
 console.log('\n── 14. Legend CSS ──');
 
-if (fileExists('css/pages/market-analysis.css')) {
+if (memberCode('css/pages/market-analysis.css')) {
+  console.log('  - css/pages/market-analysis.css: member code, checked in the member build');
+} else if (fileExists('css/pages/market-analysis.css')) {
   const css = readFile('css/pages/market-analysis.css');
   if (/pma-legend/.test(css)) {
     pass('css/pages/market-analysis.css has .pma-legend styles');
@@ -438,7 +460,9 @@ if (fileExists('css/pages/market-analysis.css')) {
 // ─── 15. Data quality & enhancement modules ───────────────────────────────────
 console.log('\n── 15. Data quality & enhancement modules ──');
 
-if (fileExists('js/market-data-quality.js')) {
+if (memberCode('js/market-data-quality.js')) {
+  console.log('  - js/market-data-quality.js: member code, checked in the member build');
+} else if (fileExists('js/market-data-quality.js')) {
   const src = readFile('js/market-data-quality.js');
   const checks = [
     { pattern: /validateMarketData/,       label: 'validateMarketData function defined' },
@@ -455,7 +479,9 @@ if (fileExists('js/market-data-quality.js')) {
   fail('js/market-data-quality.js is missing');
 }
 
-if (fileExists('js/market-analysis-enhancements.js')) {
+if (memberCode('js/market-analysis-enhancements.js')) {
+  console.log('  - js/market-analysis-enhancements.js: member code, checked in the member build');
+} else if (fileExists('js/market-analysis-enhancements.js')) {
   const src = readFile('js/market-analysis-enhancements.js');
   const checks = [
     { pattern: /benchmarkVsReference/,       label: 'benchmarkVsReference function defined' },
@@ -500,7 +526,9 @@ if (fileExists(refPath)) {
 // ─── 17. Enhanced HTML elements ───────────────────────────────────────────────
 console.log('\n── 17. Enhanced HTML elements ──');
 
-if (fileExists('market-analysis.html')) {
+if (memberCode('market-analysis.html')) {
+  console.log('  - market-analysis.html: member code, checked in the member build');
+} else if (fileExists('market-analysis.html')) {
   const html = readFile('market-analysis.html');
   const checks = [
     { pattern: /pmaDataQualityBanner/,    label: 'Data quality banner element present' },
@@ -573,7 +601,8 @@ var newModules = [
 ];
 
 newModules.forEach(function(mod) {
-  if (fileExists(mod)) pass(mod + ' exists');
+  if (memberCode(mod)) console.log('  - ' + mod + ': member code, checked in the member build');
+  else if (fileExists(mod)) pass(mod + ' exists');
   else fail(mod + ' is missing');
 });
 
@@ -602,7 +631,9 @@ globalChecks.forEach(function(c) {
 });
 
 // Check new HTML sections
-if (fileExists('market-analysis.html')) {
+if (memberCode('market-analysis.html')) {
+  console.log('  - market-analysis.html: member code, checked in the member build');
+} else if (fileExists('market-analysis.html')) {
   var html = readFile('market-analysis.html');
   var sectionChecks = [
     { pattern: /id=["']maExecSummary["']/, label: '#maExecSummary section present' },
@@ -666,7 +697,9 @@ if (fileExists('js/data-connectors/hud-egis.js')) {
 }
 
 // market-analysis-controller.js — designation flags integration
-if (fileExists('js/market-analysis/market-analysis-controller.js')) {
+if (memberCode('js/market-analysis/market-analysis-controller.js')) {
+  console.log('  - js/market-analysis/market-analysis-controller.js: member code, checked in the member build');
+} else if (fileExists('js/market-analysis/market-analysis-controller.js')) {
   var ctrlSrc = readFile('js/market-analysis/market-analysis-controller.js');
   var ctrlChecks = [
     { pattern: /_getDesignationFlags/,               label: '_getDesignationFlags() helper in controller' },
@@ -680,7 +713,9 @@ if (fileExists('js/market-analysis/market-analysis-controller.js')) {
 }
 
 // site-selection-score.js — basis_boost_eligible scoring
-if (fileExists('js/market-analysis/site-selection-score.js')) {
+if (memberCode('js/market-analysis/site-selection-score.js')) {
+  console.log('  - js/market-analysis/site-selection-score.js: member code, checked in the member build');
+} else if (fileExists('js/market-analysis/site-selection-score.js')) {
   var scoreSrc = readFile('js/market-analysis/site-selection-score.js');
   var scoreChecks = [
     { pattern: /basis_boost_eligible/,       label: 'basis_boost_eligible parameter in scoreSubsidy()' },
@@ -712,7 +747,9 @@ if (fileExists('js/deal-calculator.js')) {
 console.log('\n── 21. Phase 2: ACS cache, concept card renderer, HNA fit analyzer ──');
 
 // ACS cache fix
-if (fileExists('js/market-analysis-cache-fix.js')) {
+if (memberCode('js/market-analysis-cache-fix.js')) {
+  console.log('  - js/market-analysis-cache-fix.js: member code, checked in the member build');
+} else if (fileExists('js/market-analysis-cache-fix.js')) {
   pass('js/market-analysis-cache-fix.js exists');
   var cacheSrc = readFile('js/market-analysis-cache-fix.js');
   [
@@ -753,7 +790,9 @@ if (fileExists('js/lihtc-concept-card-renderer.js')) {
 }
 
 // Housing needs fit analyzer
-if (fileExists('js/market-analysis/housing-needs-fit-analyzer.js')) {
+if (memberCode('js/market-analysis/housing-needs-fit-analyzer.js')) {
+  console.log('  - js/market-analysis/housing-needs-fit-analyzer.js: member code, checked in the member build');
+} else if (fileExists('js/market-analysis/housing-needs-fit-analyzer.js')) {
   pass('js/market-analysis/housing-needs-fit-analyzer.js exists');
   var hnsSrc = readFile('js/market-analysis/housing-needs-fit-analyzer.js');
   [
@@ -773,7 +812,7 @@ if (fileExists('js/market-analysis/housing-needs-fit-analyzer.js')) {
 }
 
 // HTML integration
-{
+if (!memberCode('market-analysis.html')) {
   var htmlSrc2 = readFile('market-analysis.html');
   [
     { pattern: /market-analysis-cache-fix\.js/,    label: 'HTML loads market-analysis-cache-fix.js' },
@@ -786,7 +825,9 @@ if (fileExists('js/market-analysis/housing-needs-fit-analyzer.js')) {
 }
 
 // market-analysis.js integration
-if (fileExists('js/market-analysis.js')) {
+if (memberCode('js/market-analysis.js')) {
+  console.log('  - js/market-analysis.js: member code, checked in the member build');
+} else if (fileExists('js/market-analysis.js')) {
   var maSrc2 = readFile('js/market-analysis.js');
   [
     { pattern: /PMADataCache/,                     label: 'market-analysis.js references PMADataCache' },

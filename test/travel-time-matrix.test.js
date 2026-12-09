@@ -13,8 +13,11 @@ const centroids = readJson('data/market/tract_centroids_co.json');
 const builder = fs.readFileSync(path.join(ROOT, 'scripts', 'market', 'build_travel_time_matrix.py'), 'utf8');
 const freshnessSrc = fs.readFileSync(path.join(ROOT, 'scripts', 'audit', 'benchmark-freshness-check.mjs'), 'utf8');
 const scoringSource = fs.readFileSync(path.join(ROOT, 'js', 'market-analysis-scoring.js'), 'utf8');
-const pmaSource = fs.readFileSync(path.join(ROOT, 'js', 'market-analysis.js'), 'utf8');
-const commuteShapedSource = fs.readFileSync(path.join(ROOT, 'js', 'pma-commute-shaped.js'), 'utf8');
+// js/market-analysis.js and js/pma-commute-shaped.js left this repo for coho-backend on 8 Dec 2026 (member code): their
+// lines below are checked where they exist (the member build runs this test too). The artifact checks stay here.
+const readIf = (rel) => (fs.existsSync(path.join(ROOT, rel)) ? fs.readFileSync(path.join(ROOT, rel), 'utf8') : null);
+const pmaSource = readIf('js/market-analysis.js');
+const commuteShapedSource = readIf('js/pma-commute-shaped.js');
 
 assert(doc.meta, 'artifact exposes meta');
 assert.equal(doc.meta.source, 'OpenStreetMap-derived Colorado tract-to-regional-hub travel-time matrix');
@@ -98,8 +101,8 @@ assert(!JSON.stringify(doc).toLowerCase().includes('google'), 'artifact does not
 assert(freshnessSrc.includes('data/market/travel_time_matrix_co.json'), 'benchmark freshness audit includes travel-time matrix');
 
 assert(!scoringSource.includes('travel_time_matrix_co.json'), 'travel-time matrix is not wired into scoring');
-assert(!pmaSource.includes('travel_time_matrix_co.json'), 'travel-time matrix is not fetched by default PMA runtime');
-assert(commuteShapedSource.includes('data/market/travel_time_matrix_co.json'), 'D-F2 commute-shaped module is the intentional travel-time consumer');
-assert(commuteShapedSource.includes('same') || commuteShapedSource.includes('nearestHub'), 'travel-time consumer uses hub/basin gating');
+if (pmaSource) assert(!pmaSource.includes('travel_time_matrix_co.json'), 'travel-time matrix is not fetched by default PMA runtime');
+if (commuteShapedSource) assert(commuteShapedSource.includes('data/market/travel_time_matrix_co.json'), 'D-F2 commute-shaped module is the intentional travel-time consumer');
+if (commuteShapedSource) assert(commuteShapedSource.includes('same') || commuteShapedSource.includes('nearestHub'), 'travel-time consumer uses hub/basin gating');
 
 console.log(`travel-time-matrix: PASS (${tracts.length} tracts x ${hubs.length} hubs, ${doc.meta.routed_pair_count} routed pairs)`);

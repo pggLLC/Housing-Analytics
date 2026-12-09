@@ -337,7 +337,8 @@ if (fs.existsSync(scorePath)) {
   if (/basisBoostEligible/.test(scoreSrc))     pass('basisBoostEligible passed from computeScore() to scoreSubsidy()');
   else                                          fail('basisBoostEligible not passed in computeScore()');
 } else {
-  fail('js/market-analysis/site-selection-score.js not found');
+  // Member code since 8 Dec 2026 (coho-backend): checked in the member build.
+  console.log('  - js/market-analysis/site-selection-score.js: member code, checked in the member build');
 }
 
 // ─── 7b. scoreSubsidy() behavioral tests ─────────────────────────────────────
@@ -453,7 +454,8 @@ if (fs.existsSync(ctrlPath)) {
     fail('Safe-default fallback for designation flags not found');
   }
 } else {
-  fail('js/market-analysis/market-analysis-controller.js not found');
+  // Member code since 8 Dec 2026 (coho-backend): checked in the member build.
+  console.log('  - js/market-analysis/market-analysis-controller.js: member code, checked in the member build');
 }
 
 // ─── 9. deal-calculator.js — QCT/DDA checkbox ────────────────────────────────

@@ -15,6 +15,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 const ROOT = path.resolve(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -306,9 +307,13 @@ const mesaData = { baselines: { '08077': baselines['08077'] }, projections: proj
 }
 
 // The page.
-const html = read('hna-scenario-builder.html');
-assert(/<input type="radio" name="sbMigrationFrom" value="sdo" checked>/.test(html), 'the page offers SDO\'s forecast, chosen');
-assert(/<input type="radio" name="sbMigrationFrom" value="past" disabled>/.test(html), 'and the past, off until a place loads');
-assert(/<span id="sbMigrationBasis">/.test(html), 'what 100% means is written by the page');
+// hna-scenario-builder.html is a member page since 8 Dec 2026; its wiring is checked in the member build.
+if (fullHere('hna-scenario-builder.html')) {
+  const html = read('hna-scenario-builder.html');
+  assert(/<input type="radio" name="sbMigrationFrom" value="sdo" checked>/.test(html), 'the page offers SDO\'s forecast, chosen');
+  assert(/<input type="radio" name="sbMigrationFrom" value="past" disabled>/.test(html), 'and the past, off until a place loads');
+  assert(/<span id="sbMigrationBasis">/.test(html), 'what 100% means is written by the page');
+}
+
 
 console.log('past-migration-option: PASS (64 counties carry SDO\'s 2015-2024 migration by age, matching its totals and a second implementation; the builder runs it, says it, saves it)');

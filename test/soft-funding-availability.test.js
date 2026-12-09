@@ -55,14 +55,19 @@ async function main() {
     handlers[event] = fn;
     return { on: function (event, fn) { handlers[event] = fn; return this; } };
   } }) };
-  for (const file of ['js/lihtc-concept-card-renderer.js', 'js/pma-ui-controller.js', 'js/components/soft-funding-breakdown.js']) w.eval(read(file));
+  // js/pma-ui-controller.js is member code since 8 Dec 2026: the PMA hand-off runs in the member build; the two panels
+  // (the concept card, and the Deal Calculator's soft-funding breakdown) are checked here.
+  const PMA = fs.existsSync(path.join(__dirname, '..', 'js/pma-ui-controller.js'));
+  for (const file of ['js/lihtc-concept-card-renderer.js', 'js/pma-ui-controller.js', 'js/components/soft-funding-breakdown.js']) if (PMA || !file.includes('pma-ui')) w.eval(read(file));
   try {
     for (const balance of [null, 0, 23100]) {
       await SFT.load(fixture(balance));
-      w.PMAUIController.runEnhanced(39.1, -105.1);
-      handlers.complete({ pma: { score: 61 } });
-      if (balance === null) assert(!Object.hasOwn(inputs, 'softFundingAvailable'), 'PMA must omit unknown predictor inputs');
-      else assert.equal(inputs.softFundingAvailable, balance, 'PMA passes the actual measured balance');
+      if (PMA) {
+        w.PMAUIController.runEnhanced(39.1, -105.1);
+        handlers.complete({ pma: { score: 61 } });
+        if (balance === null) assert(!Object.hasOwn(inputs, 'softFundingAvailable'), 'PMA must omit unknown predictor inputs');
+        else assert.equal(inputs.softFundingAvailable, balance, 'PMA passes the actual measured balance');
+      }
       // The market-analysis card uses this exact renderer and check() result.
       w.LIHTCConceptCardRenderer.render(w.document.getElementById('lihtcConceptCard'), {}, null, { softFunding: SFT.check('08999') });
       const fund = [...w.document.querySelectorAll('.lihtc-cc-constraint')].find(el => el.textContent.includes('Invented Rental Fund'));

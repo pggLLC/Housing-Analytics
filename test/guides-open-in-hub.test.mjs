@@ -56,6 +56,11 @@ const resolver = read('js/path-resolver.js');
 const GUIDE_PAGES = vm.runInNewContext('(' + /var GUIDE_PAGES = (\{[^;]*\});/.exec(resolver)[1] + ')');
 const pages = Object.keys(GUIDE_PAGES);
 const slugOf = (page) => GUIDE_PAGES[page];
+// Methods, the working paper and the white paper are member pages since 8 Dec 2026: this repo keeps their short free
+// pages, which the hub reads as they are (as the public site has served them since 25 Nov). The member build cuts
+// the full ones. A short page carries data-member-link, which no full page has.
+const isShort = (page) => /<a\b[^>]*\bdata-member-link\b/.test(read(page));
+const cutPages = pages.filter((page) => !isShort(page));
 // The hub page that draws a guide: the Policy hub, or the front page for the two resident guides (Housing help).
 const hubOf = (slug) => Object.keys(HUBS).find((page) => drawn(page, '#/guide/' + slug)) || null;
 const carriedSlugs = Object.keys(GUIDES).filter((slug) => hubOf(slug));
@@ -135,7 +140,7 @@ function cut(page, slug) {
 }
 
 test('each guide page cuts into a title and parts with words in them, with every table kept', () => {
-  pages.forEach((page) => {
+  cutPages.forEach((page) => {
     const slug = slugOf(page);
     const { g, tables } = cut(page, slug);
     assert.ok(g.title && g.title.length > 3, page + ': no title');
@@ -156,7 +161,7 @@ test('each guide page cuts into a title and parts with words in them, with every
 });
 
 test('every section anchor on a guide page lands on a part of the guide', () => {
-  pages.forEach((page) => {
+  cutPages.forEach((page) => {
     const slug = slugOf(page);
     const { g, ids } = cut(page, slug);
     const lands = (id) => g.sections.some((s) => s.id === id || (s.ids || []).includes(id));
@@ -171,7 +176,7 @@ test('an anchor on a figure, table or sub-heading inside a part is kept on that 
   // Every such anchor is either kept on its element or, where the guide leaves the element out (a control, a
   // picture), still lands on its part (the test above). The LIHTC guide's two diagrams are the known case.
   let carried = 0;
-  pages.forEach((page) => {
+  cutPages.forEach((page) => {
     const doc = new JSDOM(read(page)).window.document;
     const want = [...doc.querySelectorAll('main figure[id], main table[id], main h3[id], main h4[id]')].map((el) => el.id).filter((id) => /^[A-Za-z0-9_-]{1,80}$/.test(id));
     const { g } = cut(page, slugOf(page));
@@ -188,7 +193,7 @@ test('an anchor on a figure, table or sub-heading inside a part is kept on that 
 
 test('a link in a guide to another part of the same page stays a link, and lands on that part of the guide', () => {
   const found = {}, other = [];
-  pages.forEach((page) => {
+  cutPages.forEach((page) => {
     const slug = slugOf(page), { g } = cut(page, slug);
     const html = g.intro + g.sections.map((x) => x.html).join('');
     const links = [...html.matchAll(/href="#\/guide\/([a-z0-9-]+)\?at=([A-Za-z0-9_-]+)"/g)];
@@ -205,12 +210,13 @@ test('a link in a guide to another part of the same page stays a link, and lands
   other.forEach(([page, to, id]) => {
     const target = pages.find((x) => slugOf(x) === to);
     assert.ok(target, page + ': a part link names ' + to + ', which is not a guide');
+    if (isShort(target)) return;
     const { g } = cut(target, to), html = g.intro + g.sections.map((x) => x.html).join('');
     const lands = g.sections.some((x) => x.id === id || (x.ids || []).includes(id)) || html.includes('data-at="' + id + '"');
     assert.ok(lands, page + ': the link to ' + to + ' #' + id + ' has nowhere to land in that guide');
   });
   // Methods cross-refers between its numbered sections ("review §05 first"); those were plain text before.
-  ['m-apportion', 'm-anchor', 'm-burden', 'm-affordability', 'm-score', 'm-absence', 'm-loss'].forEach((id) => assert.ok(found.methods.includes(id), 'methods.html: the link to #' + id + ' was dropped'));
+  if (found.methods) ['m-apportion', 'm-anchor', 'm-burden', 'm-affordability', 'm-score', 'm-absence', 'm-loss'].forEach((id) => assert.ok(found.methods.includes(id), 'methods.html: the link to #' + id + ' was dropped'));
   assert.ok(found['resident-services'].includes('rs-costs'), 'resident-services.html: the link to "What services cost" was dropped');
   const view = read('hub/guide.js');
   assert.ok(/self: '#\/guide\/' \+ slug/.test(view), 'hub/guide.js does not tell the reader the guide\'s own address');
@@ -275,7 +281,7 @@ test('hover help on a guide page is kept in the guide: column heading tips, glos
 });
 
 test('the three long documents keep their "Which document do you need?" chooser, with links that stay in the hub', () => {
-  ['white-paper', 'working-paper', 'methods'].forEach((slug) => {
+  ['white-paper', 'working-paper', 'methods'].filter((slug) => !isShort(GUIDES[slug])).forEach((slug) => {
     const { g } = cut(GUIDES[slug], slug);
     assert.ok(g.docGuide && g.docGuide.items.length === 3, GUIDES[slug] + ': the chooser was not read');
     assert.equal(g.docGuide.items.filter((x) => x.here).length, 1, GUIDES[slug] + ': the chooser does not mark this page');

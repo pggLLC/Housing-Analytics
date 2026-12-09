@@ -12,6 +12,7 @@
 
 const fs   = require('fs');
 const path = require('path');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -200,8 +201,11 @@ if (fileExists(HNA_HTML)) {
 // ─── 4. market-analysis.html integration ─────────────────────────────────────
 console.log('\n── 4. market-analysis.html ──');
 
+// Sections 4 and 5 read member code (moved to coho-backend 8 Dec 2026): they run in the member build.
 const MA_HTML = 'market-analysis.html';
-if (fileExists(MA_HTML)) {
+if (!fullHere(MA_HTML)) {
+  console.log('  (member page; checked in the member build)');
+} else if (fileExists(MA_HTML)) {
   const html = readFile(MA_HTML);
   if (/hud-fmr\.js/.test(html)) {
     pass('market-analysis.html loads hud-fmr.js');
@@ -216,7 +220,9 @@ if (fileExists(MA_HTML)) {
 console.log('\n── 5. js/market-analysis/market-analysis-controller.js ──');
 
 const MA_CTRL = 'js/market-analysis/market-analysis-controller.js';
-if (fileExists(MA_CTRL)) {
+if (!fullHere(MA_CTRL)) {
+  console.log('  (member code; checked in the member build)');
+} else if (fileExists(MA_CTRL)) {
   const src = readFile(MA_CTRL);
   const checks = [
     { pattern: /_computeFmrRatio/,    label: '_computeFmrRatio helper present' },

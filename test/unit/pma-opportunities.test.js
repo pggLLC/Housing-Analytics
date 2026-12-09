@@ -16,13 +16,24 @@ const OUTSIDE = { lat: 39.7392, lon: -104.9903 }; // Denver Civic Center
 const fc = features => ({ type: 'FeatureCollection', features, meta: ZONES.meta });
 const plain = v => JSON.parse(JSON.stringify(v));
 const queue = [];
-function test(name, fn) { queue.push([name, fn]); }
+// The PMA runner and UI controller are member code since 8 Dec 2026: a case that runs them (directly, through
+// runRunner or assertRendered) runs in the member build (coho-backend member/test). js/pma-opportunities.js stays
+// here (the deep dive loads it) and is checked here.
+const MEMBER = ['js/pma-analysis-runner.js', 'js/pma-ui-controller.js'].filter(f => !fs.existsSync(path.join(ROOT, f)));
+let skipped = 0;
+function test(name, fn) {
+  if (MEMBER.length && /runRunner\(|assertRendered\(|renderers\(|PMAAnalysisRunner|context\(/.test(String(fn))) {
+    skipped++; console.log('- in the member build: ' + name); return;
+  }
+  queue.push([name, fn]);
+}
 
 function context(fetchImpl) {
   const win = { console: { log() {}, warn() {}, error() {} }, fetch: fetchImpl };
   win.window = win;
   vm.createContext(win);
   for (const file of ['js/pma-opportunities.js', 'js/pma-justification.js', 'js/pma-analysis-runner.js']) {
+    if (!fs.existsSync(path.join(ROOT, file))) continue;
     vm.runInContext(read(file), win, { filename: file });
   }
   return win;
@@ -312,6 +323,7 @@ test('no application code reads or sets the removed incentive flags; test is in 
     try { await fn(); console.log('PASS ' + name); }
     catch (err) { failed++; console.error('FAIL ' + name + '\n' + err.stack); }
   }
-  console.log(`${queue.length - failed} passed, ${failed} failed`);
+  console.log(`${queue.length - failed} passed, ${failed} failed, ${skipped} in the member build`);
+  if (queue.length < 4) { console.error('too few cases ran here'); process.exitCode = 1; }
   if (failed) process.exitCode = 1;
 })();

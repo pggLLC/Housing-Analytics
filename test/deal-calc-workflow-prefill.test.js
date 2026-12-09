@@ -16,6 +16,7 @@
 const fs   = require('fs');
 const path = require('path');
 const { JSDOM } = require('jsdom');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 let passed = 0, failed = 0;
 function assert(cond, msg) {
@@ -31,7 +32,7 @@ function execOnly(src) {
 
 const root = path.join(__dirname, '..');
 const dc   = fs.readFileSync(path.join(root, 'js/deal-calculator.js'),    'utf8');
-const pma  = fs.readFileSync(path.join(root, 'js/pma-ui-controller.js'),  'utf8');
+const pma  = fullHere('js/pma-ui-controller.js');
 const resolver = fs.readFileSync(path.join(root, 'js/components/jurisdiction-url-context.js'), 'utf8');
 const workflowCore = fs.readFileSync(path.join(root, 'js/workflow-state-core.js'), 'utf8');
 const workflowApi = fs.readFileSync(path.join(root, 'js/workflow-state-api.js'), 'utf8');
@@ -44,12 +45,14 @@ assert(/workflowCtx\.countyFips/.test(dcExec),
 assert(/_jx\s*&&\s*_jx\.fips\s*\)\s*fips\s*=\s*_jx\.fips/.test(dcExec),
   'pre-selection lookup still falls back to _jx.fips for legacy projects');
 
-console.log('\n[test] pma-ui-controller.js reads jx.fips (not jx.countyFips)');
-const pmaExec = execOnly(pma);
-assert(!/_jx\.countyFips|jx\.countyFips/.test(pmaExec),
-  'no executable references to the bogus jx.countyFips field');
-assert(/_jx\s*&&\s*_jx\.fips\s*\)\s*countyFips\s*=\s*_jx\.fips/.test(pmaExec),
-  'CHFA-awards / AMI-gap wiring uses _jx.fips correctly');
+if (pma) {
+  console.log('\n[test] pma-ui-controller.js reads jx.fips (not jx.countyFips)');
+  const pmaExec = execOnly(pma);
+  assert(!/_jx\.countyFips|jx\.countyFips/.test(pmaExec),
+    'no executable references to the bogus jx.countyFips field');
+  assert(/_jx\s*&&\s*_jx\.fips\s*\)\s*countyFips\s*=\s*_jx\.fips/.test(pmaExec),
+    'CHFA-awards / AMI-gap wiring uses _jx.fips correctly');
+}
 
 console.log('\n[test] deal calculator context line renders from JurisdictionUrlContext.resolve path');
 function extractFunction(src, name) {

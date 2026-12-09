@@ -3,8 +3,8 @@
 Site-level composite scoring for affordable-housing feasibility: you click a location, the tool draws a buffer, pulls data inside that buffer from half a dozen sources, and returns a 0–100 PMA score with per-factor breakdowns (vacancy, income qualification, commuting, transit, schools, competitive supply, development opportunity). Screening tool for early site selection; not a substitute for a CHFA-required formal PMA.
 
 **Primary entry**: [`market-analysis.html`](../../market-analysis.html)
-**Primary code**: [`js/market-analysis.js`](../../js/market-analysis.js) + the `js/pma-*.js` family
-**Tests**: [`test/pma-competitive-set.test.js`](../../test/pma-competitive-set.test.js), [`test/pma-transit.test.js`](../../test/pma-transit.test.js), [`test/pma-confidence.test.js`](../../test/pma-confidence.test.js)
+**Primary code**: `js/market-analysis.js` + the `js/pma-*.js` family. Since 8 Dec 2026 this code, its full page and its tests live in the member repository, not here; `market-analysis.html` in this repo is the short public page.
+**Tests**: `test/pma-competitive-set.test.js`, `test/pma-confidence.test.js` (member repository), [`test/pma-transit.test.js`](../../test/pma-transit.test.js)
 
 ---
 

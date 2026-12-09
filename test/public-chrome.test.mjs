@@ -9,6 +9,8 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { PUBLIC_PAGES, rootFor, blocks, build } from '../scripts/build-member-chrome.mjs';
 import { SHORT_PAGES, shortPage } from '../scripts/lib/member-short-pages.mjs';
+import { createRequire as __cr } from 'node:module';
+const { fullHere } = __cr(import.meta.url)('./helpers/member-code.js');  // member code since 8 Dec 2026: checked where it is
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -52,7 +54,8 @@ for (const f of PUBLIC_PAGES) {
 }
 // 3. The full member tools the member site serves from here wear the member chrome, with one theme button: the new
 // header's (Codex P2 on #3058).
-for (const f of ['for-sale-market-study.html', 'lihtc-opportunity-finder.html']) {
+// Both are member pages since 8 Dec 2026 (short free pages here): the member build checks the full ones.
+for (const f of ['for-sale-market-study.html', 'lihtc-opportunity-finder.html'].filter((f) => fullHere(f))) {
   const html = read(f), b = blocks(hub, palette);
   ok(html === build(html, b, f) && /\bmember-page\b/.test(html), `${f}: matches a fresh member-chrome build`);
   ok(!/src="\/?js\/(navigation|dark-mode-toggle|mobile-menu)\.js"/.test(html) && html.split('class="theme-toggle"').length === 2, `${f}: one theme button, the new header's`);

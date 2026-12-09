@@ -31,8 +31,8 @@ assert(steps.length >= 5, `read the canonical steps (${steps.length})`);
 //    HNA page, so they resolve to the same rail step as it does.
 const hnaViews = JSON.parse(read('data/hna/hna-views.json')).views.map((v) => v.slug);
 const isHnaFamily = (f) => f === 'housing-needs-assessment.html' || hnaViews.includes(f);
-// A page written from another page (deal-market-analysis.html is market-analysis.html in the new format, by
-// scripts/build-market-analysis-hub.mjs) is the same rail step as the page it is written from, whichever of the
+// A page written from another page (deal-market-analysis.html is market-analysis.html in the new format; both are
+// member pages since 8 Dec 2026, written in the member build) is the same rail step as the page it is written from, whichever of the
 // two the rail sends visitors to.
 const WRITTEN_FROM = { 'deal-market-analysis.html': 'market-analysis.html' };
 // Since the five steps (4 Dec 2026) the Scenario Builder is part of step 2 (the needs step) and the Opportunity

@@ -13,6 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const Scoring = require('../js/market-analysis-scoring.js');
+const { memberFilesNamed } = require('./helpers/member-code');  // member code since 8 Dec 2026
 
 let passed = 0;
 let failed = 0;
@@ -39,7 +40,11 @@ test('PROV-1 does not modify PMA scoring constants/helper', () => {
     'js/market-analysis-scoring.js remains byte-identical for provenance-only work');
 });
 
+// A case that reads member code (js/market-analysis.js, the market page; moved 8 Dec 2026) runs in the member build.
+let skippedMember = 0;
 function test(name, fn) {
+  const member = memberFilesNamed(fn);
+  if (member.length) { console.log(`\n[test] ${name}\n  - runs in the member build (${member.join(', ')})`); skippedMember++; return; }
   console.log(`\n[test] ${name}`);
   try {
     fn();

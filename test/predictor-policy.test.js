@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
 const Predictor = require('../js/lihtc-deal-predictor.js');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const base = { proposedUnits: 120, ami30UnitsNeeded: 150, competitiveSetSize: 0 };
@@ -39,8 +40,10 @@ assert.equal(zero.inputAvailability.pmaScore.unavailableReason, null);
 assert(zero.keyRisks.some(line => line.includes('PMA score (0)')));
 assert(zero.keyRisks.some(line => /Limited local soft funding/.test(line)));
 
-// The actual PMA consumers must not turn the new null stack entries into $0.
-for (const externalRenderer of [true, false]) {
+// The actual PMA consumers must not turn the new null stack entries into $0. js/pma-ui-controller.js is member code
+// since 8 Dec 2026: this part runs in the member build (coho-backend member/test), where it is.
+const PMA_HERE = !!fullHere('js/pma-ui-controller.js');
+for (const externalRenderer of PMA_HERE ? [true, false] : []) {
   const dom = new JSDOM('<div id="lihtcConceptCard"></div>', { url: 'https://example.org/market-analysis.html', runScripts: 'outside-only' });
   const w = dom.window;
   w.setTimeout = () => 0;
@@ -62,5 +65,5 @@ for (const externalRenderer of [true, false]) {
   assert(card.querySelector('[data-unavailable-reason="soft_funding_missing"]'));
   dom.window.close(); cases++;
 }
-assert.equal(cases, 9, 'all missing-value forms and both PMA consumers checked');
+assert.equal(cases, PMA_HERE ? 9 : 7, 'all missing-value forms and both PMA consumers checked');
 console.log('predictor-policy: PASS (invented absence, $750,000, measured zero and both real PMA consumers)');

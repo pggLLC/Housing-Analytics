@@ -3,6 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -87,46 +88,48 @@ async function main() {
   assert.equal(healthyCard.climateResilienceScore, 70);
   assert.equal(healthyCard.climateUnavailableReason, null);
 
-  const rendered = { innerHTML: '' };
-  global.document = { getElementById: (id) => id === 'maInfrastructureContent' ? rendered : null };
-  delete require.cache[require.resolve('../js/market-analysis/market-report-renderers.js')];
-  require('../js/market-analysis/market-report-renderers.js');
-  global.MARenderers.renderInfrastructure({
-    score: 62,
-    justification: {
-      floodRiskPercent: 0.1,
-      climateResilienceScore: null,
-      climateUnavailableReason: 'Unavailable <source> "quoted" & pending',
-      sewerCapacityAdequate: true,
-      foodAccessScore: 71
-    }
-  });
-  assert(rendered.innerHTML.includes('Unavailable &lt;source&gt; &quot;quoted&quot; &amp; pending'), 'HTML meta-characters in the carried reason are escaped');
-  assert(!rendered.innerHTML.includes('<source>'), 'carried reason cannot inject markup');
-  assert(rendered.innerHTML.includes('FEMA NFHL'), 'existing FEMA NFHL literal renders unchanged');
+if (fullHere('js/market-analysis/market-report-renderers.js') != null) {
+    const rendered = { innerHTML: '' };
+    global.document = { getElementById: (id) => id === 'maInfrastructureContent' ? rendered : null };
+    delete require.cache[require.resolve('../js/market-analysis/market-report-renderers.js')];
+    require('../js/market-analysis/market-report-renderers.js');
+    global.MARenderers.renderInfrastructure({
+      score: 62,
+      justification: {
+        floodRiskPercent: 0.1,
+        climateResilienceScore: null,
+        climateUnavailableReason: 'Unavailable <source> "quoted" & pending',
+        sewerCapacityAdequate: true,
+        foodAccessScore: 71
+      }
+    });
+    assert(rendered.innerHTML.includes('Unavailable &lt;source&gt; &quot;quoted&quot; &amp; pending'), 'HTML meta-characters in the carried reason are escaped');
+    assert(!rendered.innerHTML.includes('<source>'), 'carried reason cannot inject markup');
+    assert(rendered.innerHTML.includes('FEMA NFHL'), 'existing FEMA NFHL literal renders unchanged');
 
-  global.MARenderers.renderInfrastructure({
-    score: 62,
-    justification: {
-      floodRiskPercent: 0.1,
-      climateResilienceScore: null,
-      climateUnavailableReason: 'Climate score unavailable',
-      sewerCapacityAdequate: true,
-      foodAccessScore: 71
-    }
-  });
-  assert(rendered.innerHTML.includes('Climate score unavailable'), 'normal carried reason renders unchanged');
+    global.MARenderers.renderInfrastructure({
+      score: 62,
+      justification: {
+        floodRiskPercent: 0.1,
+        climateResilienceScore: null,
+        climateUnavailableReason: 'Climate score unavailable',
+        sewerCapacityAdequate: true,
+        foodAccessScore: 71
+      }
+    });
+    assert(rendered.innerHTML.includes('Climate score unavailable'), 'normal carried reason renders unchanged');
 
-  global.MARenderers.renderInfrastructure({
-    score: 62,
-    justification: {
-      floodRiskPercent: 0.1,
-      climateResilienceScore: 70,
-      sewerCapacityAdequate: true,
-      foodAccessScore: 71
-    }
-  });
-  assert(rendered.innerHTML.includes('(NOAA)'), 'existing NOAA literal renders unchanged');
+    global.MARenderers.renderInfrastructure({
+      score: 62,
+      justification: {
+        floodRiskPercent: 0.1,
+        climateResilienceScore: 70,
+        sewerCapacityAdequate: true,
+        foodAccessScore: 71
+      }
+    });
+    assert(rendered.innerHTML.includes('(NOAA)'), 'existing NOAA literal renders unchanged');
+}
 
   console.log('✅ housekeeping absence-semantics guards pass');
 }

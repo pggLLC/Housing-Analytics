@@ -9,7 +9,8 @@ function read(relPath) {
 }
 
 const siteTheme = read('css/site-theme.css');
-const scenarioBuilder = read('css/scenario-builder.css');
+const { fullHere } = require('./helpers/member-code');  // member code (8 Dec 2026): checked where it is
+const scenarioBuilder = fullHere('css/scenario-builder.css');
 const landValueTool = read('js/components/land-value-tool.js');
 const dataSourcesUi = read('dashboard-data-sources-ui.html');
 
@@ -23,11 +24,13 @@ assert(/color\.indexOf\('--accent'\)[\s\S]*var\(--on-accent\)/.test(landValueToo
 assert(/color\.indexOf\('--good'\)[\s\S]*var\(--on-good\)/.test(landValueTool), 'land-value good band uses --on-good');
 assert(/style="[^"]*background:[^"]*\+ color \+[^"]*color:[^"]*\+ onColor \+/.test(landValueTool), 'land-value band bar writes paired background and on-token color');
 
-const dangerHoverRule = scenarioBuilder.match(/\.btn-danger:hover\s*\{[^}]*\}/);
-assert(dangerHoverRule, 'scenario builder defines .btn-danger:hover');
-assert(/background\s*:\s*var\(--bad\)/.test(dangerHoverRule[0]), 'danger hover still uses --bad background');
-assert(!/color\s*:\s*#fff\b/i.test(dangerHoverRule[0]), 'danger hover no longer uses white on --bad');
-assert(/color\s*:\s*var\(--on-bad\)/.test(dangerHoverRule[0]), 'danger hover uses --on-bad');
+if (scenarioBuilder) {
+  const dangerHoverRule = scenarioBuilder.match(/\.btn-danger:hover\s*\{[^}]*\}/);
+  assert(dangerHoverRule, 'scenario builder defines .btn-danger:hover');
+  assert(/background\s*:\s*var\(--bad\)/.test(dangerHoverRule[0]), 'danger hover still uses --bad background');
+  assert(!/color\s*:\s*#fff\b/i.test(dangerHoverRule[0]), 'danger hover no longer uses white on --bad');
+  assert(/color\s*:\s*var\(--on-bad\)/.test(dangerHoverRule[0]), 'danger hover uses --on-bad');
+}
 
 const skippedHoverRule = siteTheme.match(/\.wf-next-action--skipped \.wf-next-action__cta:hover\s*\{[^}]*\}/);
 assert(skippedHoverRule, 'site theme defines skipped next-action hover');

@@ -10,7 +10,9 @@ import { countyHpiAdjustment, buildCountyAcsRows, countyReviewFlag } from '../sc
 import { buildPlaceholder } from '../scripts/generate-car-placeholder.mjs';
 import { parseCountyRows, applyCountyPriceFloor } from '../scripts/fetch-car-showingtime.mjs';
 const require = createRequire(import.meta.url);
-const StudyGeography = require('../js/project-market-study/study-geography.js');
+// The for-sale study's modules are member code since 8 Dec 2026: their checks run where they are.
+const STUDY_HERE = fs.existsSync(new URL('../js/project-market-study/study-geography.js', import.meta.url));
+const StudyGeography = STUDY_HERE ? require('../js/project-market-study/study-geography.js') : null;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const json = p => JSON.parse(read(p));
@@ -37,6 +39,7 @@ test('county values agree with actual annual FHFA change from the ACS dollar yea
       assert.equal(row.fhfa_hpi.acs_dollar_year, year);
       assert.equal(row.fhfa_hpi.hpi_base, base);
       assert.equal(row.fhfa_hpi.hpi_latest, latest);
+      if (!StudyGeography) continue;
       const baseline = StudyGeography.localBaseline({ geoid: fips, geoLevel: 'county' }, { homeValueCascade: { counties: built } }).home_value;
       assert.equal(baseline.classification, 'modeled');
       assert.equal(baseline.method, row.method);
@@ -108,7 +111,7 @@ function assertReviewNote(root, row, surface) {
   assert.ok(root.textContent.includes(row.value.toLocaleString('en-US')), `${surface}: estimate is retained`);
 }
 
-test('every flagged county renders its sourced value and review note on all three surfaces', async () => {
+if (STUDY_HERE) test('every flagged county renders its sourced value and review note on all three surfaces', async () => {
   const cases = Object.entries(cascade.counties).filter(([, row]) => row.review_flag);
   // Include a fixture so rendering is covered even in a future report with no flagged counties.
   const fixtureReport = { month: '2026-08', estimated_scopes: { counties: false },

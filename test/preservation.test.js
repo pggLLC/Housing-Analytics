@@ -30,7 +30,14 @@ function assert(condition, message) {
   }
 }
 
+// The NHPD connector (js/data-connectors/nhpd.js) and the market page are member code since 8 Dec 2026: their cases
+// run in the member build. The preservation dashboard and its data stay here.
+const NHPD_HERE = fs.existsSync(path.join(ROOT, 'js/data-connectors/nhpd.js'));
+const { fullHere } = require('./helpers/member-code');
 function test(name, fn) {
+  if ((!NHPD_HERE && /\bNhpd\./.test(String(fn))) || (/market-analysis\.html/.test(String(fn)) && !fullHere('market-analysis.html'))) {
+    console.log(`\n[test] ${name}\n  - in the member build`); return;
+  }
   console.log(`\n[test] ${name}`);
   try {
     fn();
@@ -54,7 +61,7 @@ global.CacheManager = class CacheManager {
 global.DataService = null;  // not needed for unit tests
 
 // ── Load nhpd.js connector ───────────────────────────────────────────────────
-eval(fs.readFileSync(path.join(ROOT, 'js/data-connectors/nhpd.js'), 'utf8'));  // eslint-disable-line no-eval
+if (NHPD_HERE) eval(fs.readFileSync(path.join(ROOT, 'js/data-connectors/nhpd.js'), 'utf8'));  // eslint-disable-line no-eval
 
 // ── Load preservation.js (suppress DOM calls in init) ────────────────────────
 //

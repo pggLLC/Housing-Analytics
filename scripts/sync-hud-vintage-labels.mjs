@@ -62,11 +62,9 @@ export const RULES = [
   { vintage: 'qct', files: ['js/hna/hna-utils.js', 'js/data-source-inventory.js'], pattern: /Qualified_Census_Tracts_(\d{4})/g },
   { vintage: 'qct', files: ['lihtc-opportunity-finder.html'], pattern: />HUD QCT (\d{4})</g },
   { vintage: 'qct', files: ['colorado-deep-dive.html'], pattern: / QCT (\d{4})<\/label>/g },
-  { vintage: 'qct', files: ['js/compare.js'], pattern: /Source: HUD QCT (\d{4}) \(/g },
   { vintage: 'dda', files: ['js/hna/hna-utils.js', 'js/data-source-inventory.js'], pattern: /Difficult_Development_Areas_(\d{4})/g },
   { vintage: 'dda', files: ['lihtc-opportunity-finder.html'], pattern: />HUD DDA (\d{4})</g },
   { vintage: 'dda', files: ['colorado-deep-dive.html'], pattern: / DDA (\d{4})<\/label>/g },
-  { vintage: 'dda', files: ['js/compare.js'], pattern: /\+ HUD DDA (\d{4}) \(/g },
   { vintage: 'fmr', files: ['market-analysis.html'], pattern: /data-vintage="CHFA \d{4} · HUD FMR FY(\d{4})"/g },
   { vintage: 'il', files: ['market-analysis.html'], pattern: / · HUD FY(\d{4}) limits"/g },
   // ACS 5-year on the HNA pages: data/hna/summary/08.json acsProfile._acsYear
@@ -165,7 +163,19 @@ export function readVintages(root = ROOT) {
  * Every label that disagrees with its vintage, and each file's corrected text.
  * Returns { matches, mismatches: [{file, rule, found, want}], rewrites: Map }.
  */
-export function plan(vintages, read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8')) {
+// The member tools' full pages and their own scripts left this repo for coho-backend on 8 Dec 2026 ("go code move").
+// This repo keeps a short free page at each page's address (its "Member sign in" link carries data-member-link) and
+// none of the scripts. A rule's file that is missing here, or is such a short page, is skipped: the member build
+// runs these same rules on the full copies (coho-backend scripts/moved-from-public.mjs refresh).
+export function memberCodeElsewhere(text) {
+  return text == null || /<a\b[^>]*\bdata-member-link\b/.test(text);
+}
+function readHere(rel) {
+  const p = path.join(ROOT, rel);
+  return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null;
+}
+
+export function plan(vintages, read = readHere) {
   const texts = new Map();
   const mismatches = [];
   let matches = 0;
@@ -175,6 +185,7 @@ export function plan(vintages, read = (rel) => fs.readFileSync(path.join(ROOT, r
     for (const file of rule.files) {
       if (!texts.has(file)) texts.set(file, read(file));
       const before = texts.get(file);
+      if (memberCodeElsewhere(before)) continue;
       // Rewrite by the captured groups' own offsets ('d' flag), never by
       // searching the match for equal digits: "CHFA 2026 · HUD FMR FY2026"
       // keeps its CHFA year, and "FMR FY2026 · IL FY2026" its IL year.

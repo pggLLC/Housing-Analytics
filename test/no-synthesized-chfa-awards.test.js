@@ -51,9 +51,12 @@ const tracked = execSync('git ls-files', { cwd: ROOT, encoding: 'utf8' })
 assert(tracked.length > 200, `scan found only ${tracked.length} client files`);
 [
   'colorado-deep-dive.html', 'js/historical-trends.js', 'deal-calculator.html',
-  'market-analysis.html', 'js/market-analysis.js', 'js/lihtc-concept-card-renderer.js',
-  'lihtc-opportunity-finder.html', 'js/lihtc-opportunity-finder.js',
+  'js/lihtc-concept-card-renderer.js',
   'housing-needs-assessment.html', 'hna-what-housing-exists.html',
+  // market-analysis.html and lihtc-opportunity-finder.html stay as short free pages; their full pages and scripts
+  // (js/market-analysis.js, js/lihtc-opportunity-finder.js) moved to the member build on 8 Dec 2026, which runs
+  // this test on them (coho-backend member/test).
+  'market-analysis.html', 'lihtc-opportunity-finder.html',
 ].forEach((f) => assert(tracked.includes(f), `scan must include ${f}`));
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');

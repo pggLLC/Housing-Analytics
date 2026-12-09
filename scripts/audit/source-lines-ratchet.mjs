@@ -51,8 +51,8 @@ const PLACE_SAMPLES = ['places/0820000.html', 'places/0800320.html'];
 
 // A page written from another page with the same body is held to that page's baseline, area by area, and gets
 // no entry of its own: its figures are the other page's figures, not new ones. deal-market-analysis.html is
-// market-analysis.html in the new format (scripts/build-market-analysis-hub.mjs); test/market-analysis-hub-page.test.mjs
-// fails if the two bodies differ. It can never show more unsourced or undated figures than the page it comes from.
+// market-analysis.html in the new format (both member pages since 8 Dec 2026; this repo keeps their short free
+// pages, and the member build writes the full one from the other). It can never show more unsourced or undated figures than the page it comes from.
 const SAME_BODY_AS = { 'deal-market-analysis.html': 'market-analysis.html' };
 
 function publicPages() {

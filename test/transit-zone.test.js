@@ -538,7 +538,8 @@ test('qapTodDistance reads the value and builds the disclosure from the method f
 const TRANSIT_CODE = ['js/transit-zone.js', 'js/market-analysis.js', 'js/hna/hna-renderers.js', 'js/hna/hna-export.js',
   'js/workflow/recommendation-contract.js', 'js/workflow/recommendation-page.js', 'js/project-market-study/study-transit-zone.js',
   'recommendation.html', 'scripts/market/build_transit_zone_by_geography.py',
-  'js/pma-transit.js'];
+  // Member code since 8 Dec 2026 (js/market-analysis.js, the market study engines) is scanned in the member build.
+  'js/pma-transit.js'].filter((file) => fs.existsSync(path.join(root, file)));
 const HALF_MILE_LITERALS = [
   [/\b804\.\d+/, 'half a mile in metres'],
   [/\b0?\.5\s*\*\s*1609|1609(?:\.\d+)?\s*\*\s*0?\.5\b|1609(?:\.\d+)?\s*\/\s*2\b/, 'half a mile computed from metres'],
@@ -637,6 +638,8 @@ const HALF_MILE_SURFACES = {
   'js/market-analysis.js': 'test/qap-tod-points.test.js',
   'js/pma-transit.js': 'test/pma-transit-stops.test.js',
 };
+// A surface that is member code since 8 Dec 2026 is registered and tested in the member build.
+for (const f of Object.keys(HALF_MILE_SURFACES)) if (!fs.existsSync(path.join(root, f))) delete HALF_MILE_SURFACES[f];
 test('every file that shows a half-mile result is a registered, tested surface', () => {
   const files = [];
   (function walk(dir) {

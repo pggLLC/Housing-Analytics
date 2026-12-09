@@ -10,7 +10,7 @@
  * The name is the one kept for the same code; with none kept, the tool's own name for it ("Fruita (city)" reads
  * "Fruita", as the place row writes it), which for a town in the address comes once the place list has loaded.
  *
- * The block is an empty <div id="maStepBar"> written by scripts/build-market-analysis-hub.mjs.
+ * The block is an empty <div id="maStepBar"> written by the market page's builder (member build since 8 Dec 2026).
  */
 (function () {
   'use strict';

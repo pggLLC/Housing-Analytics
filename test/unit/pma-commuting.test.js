@@ -6,6 +6,7 @@
 'use strict';
 
 const path = require('path');
+const fs = require('fs');
 
 // ── Minimal window shim ──
 global.window = global;
@@ -130,7 +131,8 @@ test('boundary consumer preserves an explicitly measured zero capture', function
   assert(unknown.captureRate === null, 'boundary consumer rejects a legacy zero with no positive denominator');
 });
 
-test('real runner propagates unmeasured capture through narrative and audit consumers', async function () {
+// js/pma-analysis-runner.js is member code since 8 Dec 2026: this case runs in the member build.
+if (fs.existsSync(path.join(__dirname, '../../js/pma-analysis-runner.js'))) test('real runner propagates unmeasured capture through narrative and audit consumers', async function () {
   require(path.join(__dirname, '../../js/pma-justification.js'));
   require(path.join(__dirname, '../../js/pma-analysis-runner.js'));
   global.DataService = { fetchLODES: () => Promise.resolve({ workplaces: [] }) };

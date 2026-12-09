@@ -114,7 +114,7 @@
   };
   // Pages that stay at their own address, but whose links on other pages open the newer copy of the same tool, with the
   // same query and hash. Duplicates batch 3 (16 Nov 2026): market-analysis.html is the page the full Market Analysis is
-  // kept on, and deal-market-analysis.html is built from it (scripts/build-market-analysis-hub.mjs) in the new pages'
+  // kept on, and deal-market-analysis.html is built from it (in the member build since 8 Dec 2026) in the new pages'
   // header and step bar; every menu already opens the new one.
   // Duplicate cleanup (paul, 24 Nov 2026, row 3): a visitor who opens the old page itself (a bookmark, an outside
   // link) is now forwarded to the new one too, with the same query and hash, so one Market Analysis is in use. The

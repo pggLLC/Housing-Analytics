@@ -19,6 +19,7 @@
 
 const fs   = require('fs');
 const path = require('path');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -47,6 +48,7 @@ function test(name, fn) {
 
 // ── Pages under test ─────────────────────────────────────────────────────────
 
+// market-analysis.html and js/market-analysis.js are member code since 8 Dec 2026: checked in the member build.
 const PAGES = [
   {
     html:       'market-analysis.html',
@@ -68,13 +70,12 @@ const PAGES = [
     jsScript:   null,
     tsId:       'economicDataTimestamp',
   },
-];
+].filter(({ html }) => fullHere(html));
 
 // ── Tests ───────────────────────────────────────────────────────────────────
 
 test('required JS files exist', () => {
   const jsFiles = [
-    'js/market-analysis.js',
     'js/housing-needs-assessment.js', // compatibility stub; page behavior loads js/hna/* modules
     'js/fetch-helper.js',
     'js/housing-data-integration.js',

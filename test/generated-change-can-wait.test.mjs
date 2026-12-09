@@ -139,13 +139,19 @@ test('data/manifest.json: its stamp and the job\'s own file sizes can wait; a da
 test('the working paper and methods page: new volatile figures can wait; prose or a filled placeholder must land', () => {
   const ctx = { figuresBefore: figuresText };
   const later = text(nextCommit(figures));
+  // Since 8 Dec 2026 both pages here are the short public versions (the full text is member code in coho-backend).
+  // The short working paper keeps no volatile figure, so a page the new figures leave alone is skipped; at least
+  // one page must still carry one, or the case is vacuous.
+  let checked = 0;
   for (const page of ['working-paper.html', 'methods.html']) {
     const before = read(page);
     const regenerated = reinject(before, later);
-    assert.notStrictEqual(regenerated, before, `${page}: the new commit count changed nothing, so the case is vacuous`);
+    if (regenerated === before) continue;
+    checked++;
     waits(page, before, regenerated, ctx);
     lands(page, before, regenerated.replace('</main>', '<p>An edited sentence.</p></main>'), ctx);
   }
+  assert(checked > 0, 'the new commit count changed neither page, so the case is vacuous');
   // A page whose committed copy disagrees with the committed figures is a
   // real change when regeneration fixes it.
   const before = read('working-paper.html');

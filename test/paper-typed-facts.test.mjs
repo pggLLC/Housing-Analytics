@@ -19,6 +19,10 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const json = (rel) => JSON.parse(read(rel));
+// The two papers are member pages since 8 Dec 2026 (this repo keeps short free pages); their checks run in the
+// member build (coho-backend member/test), where the full papers are.
+const fullHere = (rel) => { const p = path.join(ROOT, rel); return fs.existsSync(p) && !/<a\b[^>]*\bdata-member-link\b/.test(read(rel)); };
+const paper = (rel) => ({ skip: !fullHere(rel) && `${rel} is a member page now; checked in the member build` });
 
 const P123 = json('data/policy/prop123_jurisdictions.json');
 const p123Rows = P123.jurisdictions;
@@ -30,7 +34,7 @@ const filing = (name) => {
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
   'August', 'September', 'October', 'November', 'December'];
 
-test('white paper: Cañon City Prop 123 filing year agrees with the filing record', () => {
+test('white paper: Cañon City Prop 123 filing year agrees with the filing record', paper('apa-white-paper.html'), () => {
   const html = read('apa-white-paper.html');
   const m = html.match(/Cañon City filed its Proposition 123 commitment in (\d{4}),/);
   assert.ok(m, 'white paper states the filing year');
@@ -40,7 +44,7 @@ test('white paper: Cañon City Prop 123 filing year agrees with the filing recor
   assert.ok(html.includes('Fremont County does not appear in the state&rsquo;s filing list'), 'white paper states the county has no filing');
 });
 
-test('white paper: Cañon City census figures agree with the place summary', () => {
+test('white paper: Cañon City census figures agree with the place summary', paper('apa-white-paper.html'), () => {
   const html = read('apa-white-paper.html');
   const a = json('data/hna/summary/0811810.json').acsProfile;
   const usd = (n) => `$${Number(n).toLocaleString('en-US')}`;
@@ -54,7 +58,7 @@ test('white paper: Cañon City census figures agree with the place summary', () 
   ]) assert.ok(html.includes(shown), `white paper shows ${label}: ${shown}`);
 });
 
-test('working paper: Palisade and Mesa County filing dates agree with the filing record', () => {
+test('working paper: Palisade and Mesa County filing dates agree with the filing record', paper('working-paper.html'), () => {
   const html = read('working-paper.html');
   const pal = filing('Town of Palisade');
   const mesa = filing('Mesa County');
@@ -139,7 +143,7 @@ test('fair-housing article: the AFFH row dates and cites the rule its source lin
   assert.doesNotMatch(html, /22-1093/);
 });
 
-test('white paper: Cañon City cost-burden figures in 3.1 agree with HUD\'s place file', () => {
+test('white paper: Cañon City cost-burden figures in 3.1 agree with HUD\'s place file', paper('apa-white-paper.html'), () => {
   const html = read('apa-white-paper.html');
   const f = json('data/hna/place-chas.json').places['0811810'];
   assert.equal(f.source, 'hud-place-file', 'Cañon City comes from HUD\'s own place file');
@@ -160,7 +164,7 @@ test('white paper: Cañon City cost-burden figures in 3.1 agree with HUD\'s plac
   assert.ok(html.includes(`In Cañon City, ${n(s.renter_cb30_count)} burdened renters does not mean`), 'section 2 example');
 });
 
-test('white paper: Cañon City gap table agrees with the place AMI-gap file', () => {
+test('white paper: Cañon City gap table agrees with the place AMI-gap file', paper('apa-white-paper.html'), () => {
   const html = read('apa-white-paper.html');
   const g = json('data/co_ami_gap_by_place.json').places['0811810'];
   const n = (x) => Math.round(x).toLocaleString('en-US');

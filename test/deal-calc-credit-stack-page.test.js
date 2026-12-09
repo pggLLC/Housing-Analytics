@@ -7,6 +7,7 @@
 const assert = require('node:assert/strict');
 const { openPage, setField, close } = require('./helpers/deal-calculator-page.cjs');
 const fx = require('./fixtures/credit-stack/invented.json');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 const money = (n) => (n < 0 ? '-$' : '$') + Math.round(Math.abs(n)).toLocaleString('en-US');
 let passed = 0, failed = 0;
@@ -151,7 +152,8 @@ function enterAdded(p, over) {
     const read = f => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8');
     const study = (/<title>([^|<]+?)\s*\|/.exec(read('market-analysis.html')) || [])[1];
     assert.ok(study && p.d.getElementById('dc-add-reason').textContent.includes('site in the ' + study), 'the reason names the market study page: ' + study);
-    assert(/src="js\/components\/ma-calc-link\.js"/.test(read('market-analysis.html')), 'Market Analysis links here with the site');
+    const fullStudy = fullHere('market-analysis.html');  // the full page is member code since 8 Dec 2026
+    if (fullStudy) assert(/src="js\/components\/ma-calc-link\.js"/.test(fullStudy), 'Market Analysis links here with the site');
     assert(/src="js\/transit-zone\.js"/.test(read('deal-calculator.html')) && /src="js\/components\/calc-site-context\.js"/.test(read('deal-calculator.html')), 'this page checks the zone for a linked site');
     setField(p, 'dc-add-evidence', 'Invented: OEDIT map printout');
     assert.equal(ac().eligibility, 'unknown', 'evidence alone is not enough without the map answer');

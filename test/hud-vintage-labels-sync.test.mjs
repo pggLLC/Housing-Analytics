@@ -6,16 +6,19 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { RULES, plan, readVintages } from '../scripts/sync-hud-vintage-labels.mjs';
+import { RULES, plan, readVintages, memberCodeElsewhere } from '../scripts/sync-hud-vintage-labels.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// Member-only files moved to coho-backend (8 Dec 2026): a rule or case on files not here runs in the member build.
+const here = (rel) => { const p = path.join(ROOT, rel); return !memberCodeElsewhere(fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null); };
+const rulesHere = RULES.map((r, i) => [r, i]).filter(([r]) => r.files.some(here));
 
 test('every label names the vintage of the data it describes', () => {
   const vintages = readVintages();
   for (const [k, v] of Object.entries(vintages)) assert.ok(Number.isInteger(v), `${k} vintage readable from data`);
   const { matches, mismatches } = plan(vintages);
   // Non-vacuous: plan() throws if any rule matches nothing in any of its files.
-  assert.ok(matches >= RULES.reduce((n, r) => n + r.files.length, 0), `${matches} labels scanned`);
+  assert.ok(matches >= rulesHere.reduce((n, [r]) => n + r.files.filter(here).length, 0), `${matches} labels scanned`);
   assert.deepEqual(mismatches, [], 'run node scripts/sync-hud-vintage-labels.mjs');
 });
 
@@ -24,8 +27,9 @@ test('a new vintage rewrites every rule, and the result then agrees', () => {
   const next = Object.fromEntries(Object.entries(current).map(([k, v]) => [k, v + 1]));
   const { mismatches, rewrites } = plan(next);
   const rulesHit = new Set(mismatches.map((m) => m.rule));
-  RULES.forEach((rule, i) => assert.ok(rulesHit.has(i), `rule ${i} ${rule.pattern} rewritten`));
-  const reread = (rel) => rewrites.get(rel) ?? fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  assert.ok(rulesHere.length > 0);
+  rulesHere.forEach(([rule, i]) => assert.ok(rulesHit.has(i), `rule ${i} ${rule.pattern} rewritten`));
+  const reread = (rel) => rewrites.get(rel) ?? (fs.existsSync(path.join(ROOT, rel)) ? fs.readFileSync(path.join(ROOT, rel), 'utf8') : null);
   assert.deepEqual(plan(next, reread).mismatches, [], 'rewritten text agrees with the new vintage');
 });
 
@@ -41,7 +45,7 @@ test('a missing vintage refuses rather than guessing', () => {
   assert.throws(() => plan(v), /no fmr vintage/);
 });
 
-test('a rewrite changes only the captured year, not equal digits beside it', () => {
+test('a rewrite changes only the captured year, not equal digits beside it', { skip: !here('market-analysis.html') && 'market-analysis.html is a member page now; runs in the member build' }, () => {
   const current = readVintages();
   const v = { ...current, fmr: current.fmr + 1, acs5: current.acs5 + 1 };
   // The CHFA year equals the FMR year in the label as read, so a rewrite that
@@ -59,7 +63,12 @@ test('a rewrite changes only the captured year, not equal digits beside it', () 
   };
   const { rewrites } = plan(v, read);
   assert.ok(rewrites.get(rel).includes(`data-vintage="CHFA ${current.fmr} · HUD FMR FY${v.fmr}"`), 'CHFA year kept, FMR year moved');
-  const hna = rewrites.get('housing-needs-assessment.html');
+});
+
+test('an ACS range label moves both ends', () => {
+  const current = readVintages();
+  const v = { ...current, fmr: current.fmr + 1, acs5: current.acs5 + 1 };
+  const hna = plan(v).rewrites.get('housing-needs-assessment.html');
   assert.ok(hna.includes(`data-vintage="ACS ${v.acs5 - 4}–${v.acs5}"`), 'an ACS range moves both ends');
   assert.ok(!hna.includes(`data-vintage="ACS ${current.acs5 - 4}–${current.acs5}"`), 'no old ACS range left behind');
 });

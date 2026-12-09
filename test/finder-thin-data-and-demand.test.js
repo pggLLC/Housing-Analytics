@@ -21,6 +21,21 @@ const placeChas = readJson('data/hna/place-chas.json').places;
 const counties = readJson('data/hna/chas_affordability_gap.json');
 const places = readJson('data/co-place-centroids.json').byGeoid;
 
+// js/lihtc-opportunity-finder.js is member code since 8 Dec 2026 (coho-backend). The data file it reads stays here
+// (scripts/market/build_finder_demand.mjs): this repo checks the file, the member build checks the Finder on it.
+if (!fs.existsSync(path.join(ROOT, 'js/lihtc-opportunity-finder.js'))) {
+  assert.equal(Object.keys(demand.places).length, Object.keys(places).length, 'one demand row per place');
+  assert.equal(demand.meta.miles, 15);
+  assert.equal(demand.places['0854935'].existing, 10, 'Nucla: 10 tax-credit homes within 15 miles');
+  assert(demand.places['0854935'].qualified > 0 && 24 / demand.places['0854935'].qualified > 0.85, 'Nucla is still too thin for a 24-home 9% building');
+  assert(Object.values(demand.places).every((r) => r.qualified == null || r.qualified_any_tier >= r.qualified), 'any-tier renters >= 60% AMI renters');
+  assert(Object.values(demand.places).every((r) => r.qualified === null || r.qualified >= 0), 'qualified is a count or null');
+  assert.equal(reliability['0854935'].DP04_0047E.t, 'use_with_caution', 'Nucla renter households are use-with-caution in the ACS file');
+  assert(Object.keys(placeChas).length > 0 && counties.counties, 'CHAS files load');
+  console.log('finder thin data and demand: PASS (data files; the Finder is checked in the member build)');
+  process.exit(0);
+}
+
 global.window = global;
 global.document = {
   readyState: 'loading', addEventListener() {}, getElementById() { return null; }, querySelector() { return null; },
