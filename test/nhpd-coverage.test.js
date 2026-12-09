@@ -200,6 +200,17 @@ test('no nearby matches, unloaded source, empty source and legacy runs never est
     assert.equal(r.competitiveSet.nhpdAssisted, source ? 0 : null);
   }
   const w = context(marketModules);
+  w.Nhpd.loadFromGeoJSON(snapshot);
+  w.Nhpd.loadFromGeoJSON({});
+  assert.equal(w.Nhpd.getCoverage().recordCount, null, 'invalid retry must clear stale source state');
+});
+
+// pma-justification.js and pma-competitive-set.js stay public (the deep dive
+// loads them): their legacy-export and map-layer absence checks need neither
+// the NHPD connector nor the runner, so they run here.
+const publicModules = ['js/pma-competitive-set.js', 'js/pma-justification.js'];
+test('legacy exports and the map layer keep unknown risk unknown', () => {
+  const w = context(publicModules);
   assert.match(w.PMAJustification.generateNarrative({ competitiveSet: { subsidyExpiryRisk: [] } }), /risk are unknown/);
   const legacy = { competitiveSet: { subsidyExpiryRisk: [], nhpdAssisted: 0 }, absorptionRisk: {
     risk: 'low', captureRate: 0, totalCompetitiveUnits: 0
@@ -218,9 +229,6 @@ test('no nearby matches, unloaded source, empty source and legacy runs never est
   const layer = w.PMACompetitiveSet.getCompetitiveSetLayer([{ lat: 39.7, lon: -105, units: 10, atExpiryRisk: null }]);
   assert.equal(layer.features[0].properties.atExpiryRisk, null, 'map layer must not turn unknown expiry into false');
   assert.equal(layer.nhpdCoverage.complete, false);
-  w.Nhpd.loadFromGeoJSON(snapshot);
-  w.Nhpd.loadFromGeoJSON({});
-  assert.equal(w.Nhpd.getCoverage().recordCount, null, 'invalid retry must clear stale source state');
 });
 
 test('restored legacy UI exposes unknown coverage instead of hiding risk or claiming low absorption', async () => {

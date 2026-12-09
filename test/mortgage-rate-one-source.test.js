@@ -21,8 +21,9 @@ let passed = 0;
 // The place comparison (js/hna/hna-comparison.js) is member code since 8 Dec 2026; a case that reads it runs in the
 // member build (coho-backend member/test), where it is.
 const here = (rel) => fs.existsSync(path.join(ROOT, rel));
-function test(name, fn) {
-  const missing = (fn.toString().match(/js\/[\w./-]+\.js/g) || []).filter((f) => !here(f));
+function test(name, fn, { filtersItself = false } = {}) {
+  // filtersItself: the case checks only the listed files that are here (.filter(here)).
+  const missing = filtersItself ? [] : (fn.toString().match(/js\/[\w./-]+\.js/g) || []).filter((f) => !here(f));
   if (missing.length) { console.log('  - in the member build (' + missing.join(', ') + '): ' + name); return; }
   fn(); passed += 1; console.log('  ok ' + name);
 }
@@ -152,7 +153,7 @@ test('no 6.5% placeholder rate is left on an ownership affordability path', () =
     assert.ok(!/(MORTGAGE_RATE|rateAnnual)[^\n;]*\|\|\s*0\.\d/.test(read(rel)), rel + ' gives the mortgage rate a literal fallback');
     assert.ok(!/mortgageRate\s*\|\|/.test(read(rel)), rel + ' falls back to COHO_DEFAULTS.mortgageRate');
   }
-});
+}, { filtersItself: true });
 
 const DAY = 24 * 60 * 60 * 1000;
 
