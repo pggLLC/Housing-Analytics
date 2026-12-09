@@ -13,17 +13,19 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const Scoring = require('../js/market-analysis-scoring.js');
-const { memberFilesNamed } = require('./helpers/member-code');  // member code since 8 Dec 2026
+const { memberGone, memberFilesNamed } = require('./helpers/member-code');  // member code since 8 Dec 2026
 
 let passed = 0;
 let failed = 0;
 
+let caseLines = null;  // a case's output, held until the case is kept or set aside
+function say(line, err) { if (caseLines) caseLines.push([line, err]); else (err ? console.error : console.log)(line); }
 function assert(condition, message) {
   if (condition) {
-    console.log(`  ✅ PASS: ${message}`);
+    say(`  ✅ PASS: ${message}`);
     passed++;
   } else {
-    console.error(`  ❌ FAIL: ${message}`);
+    say(`  ❌ FAIL: ${message}`, true);
     failed++;
   }
 }
@@ -40,15 +42,30 @@ test('PROV-1 does not modify PMA scoring constants/helper', () => {
     'js/market-analysis-scoring.js remains byte-identical for provenance-only work');
 });
 
-// A case that reads member code (js/market-analysis.js, the market page; moved 8 Dec 2026) runs in the member build.
+// Member code (js/market-analysis.js, js/market-analysis/; moved 8 Dec 2026)
+// is not in this tree. Each case runs: its assertions on public helpers count
+// here, and the read of a member file stops the case there; the rest of that
+// case runs in the member build.
 let skippedMember = 0;
+// A case whose checks are about a member file itself (it exists, a member page
+// loads it) fails here without throwing: when a case that names member files
+// fails, its results are set aside and the case runs in the member build.
 function test(name, fn) {
-  const member = memberFilesNamed(fn);
-  if (member.length) { console.log(`\n[test] ${name}\n  - runs in the member build (${member.join(', ')})`); skippedMember++; return; }
   console.log(`\n[test] ${name}`);
+  const p0 = passed, f0 = failed;
+  caseLines = [];
+  const flush = () => { const l = caseLines; caseLines = null; l.forEach(([line, err]) => (err ? console.error : console.log)(line)); };
+  const setAside = (why) => { passed = p0; failed = f0; caseLines = null; skippedMember++; console.log(`  - ${why}: runs in the member build`); };
   try {
     fn();
+    const member = memberFilesNamed(fn);
+    if (failed > f0 && member.length) setAside(`about member code (${member.join(', ')})`);
+    else flush();
   } catch (err) {
+    const gone = memberGone(err);
+    if (gone && failed > f0) { setAside(`about member code (${gone})`); return; }
+    flush();
+    if (gone) { console.log(`  - the rest runs in the member build (${gone} is member code)`); skippedMember++; return; }
     console.error(`  ❌ FAIL: threw unexpected error — ${err.message}`);
     failed++;
   }
