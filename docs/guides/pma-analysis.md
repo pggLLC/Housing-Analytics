@@ -4,7 +4,7 @@ Site-level composite scoring for affordable-housing feasibility: you click a loc
 
 **Primary entry**: [`market-analysis.html`](../../market-analysis.html)
 **Primary code**: `js/market-analysis.js` + the `js/pma-*.js` family. Since 8 Dec 2026 this code, its full page and its tests live in the member repository, not here; `market-analysis.html` in this repo is the short public page.
-**Tests**: `test/pma-competitive-set.test.js`, `test/pma-confidence.test.js` (member repository), [`test/pma-transit.test.js`](../../test/pma-transit.test.js)
+**Tests**: [`test/pma-competitive-set.test.js`](../../test/pma-competitive-set.test.js), [`test/pma-transit.test.js`](../../test/pma-transit.test.js), `test/pma-confidence.test.js` (member repository)
 
 ---
 
@@ -78,7 +78,7 @@ Walking (0.25 / 0.75 / 1.0 mi) + biking (2 / 3 / 5 mi) straight-line buffers dra
 
 ### Confidence / absorption risk
 
-`pma-analysis-runner.js` emits a `confidence` score reflecting how many input sources succeeded. Missing sources add a fallback reason (e.g. _\"Competitive set module data unavailable\"_) rather than silently zeroing out the score. See [`test/pma-confidence.test.js`](../../test/pma-confidence.test.js).
+`pma-analysis-runner.js` emits a `confidence` score reflecting how many input sources succeeded. Missing sources add a fallback reason (e.g. _\"Competitive set module data unavailable\"_) rather than silently zeroing out the score. See `test/pma-confidence.test.js` (member repository since 8 Dec 2026).
 
 `calculateAbsorptionRisk(competitiveSet, proposedUnits)` returns `{ risk: 'low'|'medium'|'high', captureRate, totalCompetitiveUnits }`. Feeds the Deal Predictor's saturation signal.
 

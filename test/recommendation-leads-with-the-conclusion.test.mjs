@@ -38,6 +38,7 @@ import { JSDOM } from 'jsdom';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const memberCode = createRequire(import.meta.url)('./helpers/member-code.js');
 const json = (p) => JSON.parse(read(p));
 
 const Contract = require('../js/workflow/recommendation-contract.js');
@@ -246,6 +247,8 @@ test('a run market analysis is quoted with the score and tier it saved', () => {
   const contract = Contract.build({ digest: digest('0820000'), project, generatedAt: 'x' });
   const market = contract.project.find((s) => s.key === 'market');
   assert.deepStrictEqual(market.fields.map((f) => f.value), ['72', 'Moderate']);
+  // The full market page is member code since 8 Dec 2026; the member build checks what it saves.
+  if (!memberCode.fullHere('market-analysis.html')) return;
   const src = read('market-analysis.html');
   assert.ok(/pmaScore:\s*site\.pmaScore/.test(src) && /pmaTier:/.test(src),
     'Market Analysis no longer saves the fields this step quotes');
@@ -514,7 +517,10 @@ test('the recommendation is the last step on every rail, and the component agree
   assert.strictEqual(LAST.href, 'recommendation.html', 'the rail component\'s last step is not the recommendation');
   const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
   const railed = pages.filter((f) => read(f).includes('class="wf-step'));
-  assert.ok(railed.length >= 12, `only ${railed.length} rails found`);
+  // Four railed pages are short pages here since 8 Dec 2026 (member code); they count toward the floor, not the scan.
+  const shortRail = ['hna-comparative-analysis.html', 'hna-scenario-builder.html', 'lihtc-opportunity-finder.html', 'market-analysis.html']
+    .filter((f) => fs.existsSync(path.join(ROOT, f)) && memberCode.isShortPage(read(f))).length;
+  assert.ok(railed.length + shortRail >= 12, `only ${railed.length} rails found`);
   const missing = railed.filter((f) => !new RegExp('data-step="' + LAST.num + '"').test(read(f)));
   assert.deepStrictEqual(missing, [], `these rails stop before step ${LAST.num}: ${missing.join(', ')}`);
   const beyond = railed.filter((f) => new RegExp('data-step="' + (LAST.num + 1) + '"').test(read(f)));

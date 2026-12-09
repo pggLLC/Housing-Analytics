@@ -30,11 +30,15 @@ global.document = {
 };
 global.ChfaRentLimits = require('../js/chfa-rent-limits.js');
 require('../js/components/zori-rent-utils.js');
+// The Finder is member code (it runs in the member build); its checks skip
+// here when the file is not in this tree. Sections 3-5 guard public files.
+const LOF_HERE = fs.existsSync(path.join(ROOT, 'js/lihtc-opportunity-finder.js'));
+let withPop = 0;
+if (LOF_HERE) {
 require('../js/lihtc-opportunity-finder.js');
 const lof = global.__LOF && global.__LOF._test;
 assert(lof && lof.populationFromRanking && lof.basisMoveUp, 'finder exposes its population and basis helpers');
 
-let withPop = 0;
 for (const row of ranking) {
   const v = row.metrics && row.metrics.population;
   if (typeof v === 'number' && v > 0) {
@@ -52,6 +56,7 @@ assert(!/neither/.test(say(false, true)) && /QCT/.test(say(false, true)), 'a DDA
 assert(!/neither/.test(say(true, false)) && /DDA/.test(say(true, false)), 'a QCT place is not told it has neither');
 assert(/neither/.test(say(false, false)), 'a place with neither designation is told so');
 assert(!/is added/.test(say(true, true)), 'a place with both has nothing left to add');
+}
 
 // ── 3: the narrative's renter burden is the page's figure ──────────────────
 function narrativeBurden(geoid) {
@@ -118,7 +123,8 @@ for (const [n, type, want] of [[482, 'municipality', '482 municipalities availab
 // county side was not, so all 482 places outranked all 64 counties and every
 // place read "100p". Recompute each percentile here from the two source files
 // (independently of the finder's code) and require the finder to agree.
-{
+if (LOF_HERE) {
+  const lof = global.__LOF._test;
   const counties = readJson('data/hna/chas_affordability_gap.json').counties;
   const places = readJson('data/hna/place-chas.json').places;
   const composite = (renter, owner, rcb30, ocb30, rcb50) =>
@@ -166,4 +172,5 @@ for (const [n, type, want] of [[482, 'municipality', '482 municipalities availab
   assert(Number.isFinite(withoutNeed) && withoutNeed >= 0 && withoutNeed <= 100, `composite without need stays on the 0-100 scale (${withoutNeed})`);
 }
 
+if (!LOF_HERE) console.log('  ~ finder checks: js/lihtc-opportunity-finder.js is member code, runs in the member build');
 console.log(`finder-and-narrative-agree: PASS (${withPop} finder populations, Glenwood narrative burden, selector plurals, need percentiles)`);

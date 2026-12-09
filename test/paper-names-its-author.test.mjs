@@ -30,10 +30,14 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES = ['working-paper.html', 'methods.html'];
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+// Since 8 Dec 2026 the full text of both papers is member code (coho-backend gated/); here each is the short
+// version, which keeps the title, byline and summary. The body checks run on the full text in the member build.
+const isShort = (src) => src.includes('class="member-short-card"');
 
 test('both pages exist and are substantial', () => {
   for (const p of PAGES) {
     const src = read(p);
+    if (isShort(src)) { assert.ok(src.length > 5000, `${p}: the short version is only ${src.length} bytes`); continue; }
     assert.ok(src.length > 20000, `${p} is only ${src.length} bytes; did a build truncate it?`);
   }
 });
@@ -101,6 +105,7 @@ test('the use of AI is disclosed where the author is named', () => {
   }
   // And the body has to say it too, not just the standfirst.
   const paper = read('working-paper.html');
+  if (isShort(paper)) return;
   assert.ok(/collaboration with AI|with substantial AI assistance/.test(paper),
     'the paper body no longer discloses that it was built with AI');
 });
@@ -109,6 +114,7 @@ test('the paper says what it is an experiment in', () => {
   // The framing the owner asked for, and the reason the corrections in §01
   // belong in the paper rather than in a changelog.
   const src = read('working-paper.html');
+  if (isShort(src)) return;
   assert.ok(/experiment/i.test(src), 'the paper never says it is an experiment');
   for (const claim of ['targets housing need', 'evaluates the market', 'Colorado']) {
     assert.ok(src.includes(claim),

@@ -14,7 +14,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'http://example.org';
 // The old Market Analysis forwards since 24 Nov 2026; ?classic=1 keeps it as written.
 // The Deal Calculator draws the new pages' bar since 25 Nov 2026 (hub/step-bar.js), so it is no longer on this list.
-const PAGES = ['lihtc-opportunity-finder.html', 'market-analysis.html?classic=1'];
+// The Finder and Market Analysis full pages are member code since 8 Dec 2026 (their short pages draw no rail; the
+// member build measures them). The needs assessment and its chapters, as written, still draw the rail.
+const PAGES = ['housing-needs-assessment.html?classic=1', 'hna-who-lives-here.html?classic=1'];
 const WIDTHS = [390, 700, 1366];
 // The count comes from the rail itself (js/components/workflow-progress.js STEPS), never retyped.
 const STEPS = [...fs.readFileSync(path.join(ROOT, 'js/components/workflow-progress.js'), 'utf8').matchAll(/\{\s*num:\s*\d+,\s*key:\s*'\w+'/g)].length;

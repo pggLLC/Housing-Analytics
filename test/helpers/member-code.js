@@ -37,4 +37,20 @@ function memberFilesNamed(fn) {
   return [...named].filter((rel) => (rel.endsWith('.html') ? fullHere(rel) == null : readIfHere(rel) == null));
 }
 
-module.exports = { ROOT, readIfHere, isShortPage, fullHere, memberFilesNamed };
+// The member file a thrown error says is missing (a read or require of a file that left this checkout), or null.
+// Lets a case whose helpers read member code skip here and run in the member build, while any other error fails.
+function memberGone(err) {
+  if (!err || (err.code !== 'ENOENT' && err.code !== 'MODULE_NOT_FOUND')) return null;
+  const m = /(?:open|find module|stat|scandir) '([^']+)'/.exec(err.message || '');
+  if (!m) return null;
+  // A require names its path from the test (../js/x.js, ../../js/x.js); a read names it from the repo or absolutely.
+  for (const base of [ROOT, path.join(ROOT, 'test'), path.join(ROOT, 'test', 'unit')]) {
+    const abs = path.resolve(base, m[1]);
+    const rel = path.relative(ROOT, abs).split(path.sep).join('/');
+    if (rel.startsWith('..') || !/^(js|css|scripts)\//.test(rel)) continue;
+    return fs.existsSync(abs) || fs.existsSync(abs + '.js') ? null : rel;
+  }
+  return null;
+}
+
+module.exports = { ROOT, readIfHere, isShortPage, fullHere, memberFilesNamed, memberGone };

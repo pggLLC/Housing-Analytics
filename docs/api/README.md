@@ -406,7 +406,6 @@ Only modules with at least one JSDoc-commented symbol are indexed. To get a modu
 | [`url-health-policy.mjs`](./scripts__audit__url-health-policy.md) | _no header_ | 6 |
 | [`url-health-sweep.mjs`](./scripts__audit__url-health-sweep.md) | url-health-sweep. | 1 |
 | [`ux-pass.mjs`](./scripts__audit__ux-pass.md) | scripts/audit/ux-pass. | 0 |
-| [`verify-opportunity-finder.mjs`](./scripts__audit__verify-opportunity-finder.md) | verify-opportunity-finder. | 0 |
 | [`walkthrough-record.mjs`](./scripts__audit__walkthrough-record.md) | Reading a recorded guided-path walkthrough (G3). | 6 |
 
 ## `scripts/audit/lib/`

@@ -89,24 +89,30 @@ assert(footers >= 3, `the scan found step footers to check (${footers})`);
 // 2. the scenario question vs the scenario page's controls
 // The Scenario Builder is part of step 2 since the five steps (4 Dec 2026), not a step of its own; its question
 // stays in the route map for that page.
-const question = w.GuidedRouteMap.ANSWERS.scenario.toLowerCase();
-const page = new JSDOM(read('hna-scenario-builder.html')).window.document;
-const controls = [...page.querySelectorAll('.sb-slider-label span:first-child, input[type=range][aria-label]')]
-  .map((e) => (e.getAttribute('aria-label') || e.textContent).toLowerCase()).join(' | ');
-assert(controls.length > 0, 'the scan found the Scenario Builder controls');
-// Every word of the question that is not framing (what the page answers:
-// how ... change the homes needed) must name a control on the page, so any
-// added input such as "zoning" or "rents" fails unless the page offers it.
-const FRAMING = new Set(['how', 'could', 'would', 'might', 'does', 'do', 'will', 'can', 'change', 'changes',
-  'affect', 'the', 'a', 'an', 'and', 'or', 'of', 'in', 'to', 'people', 'homes', 'housing', 'needed', 'need']);
-// Whole words, singular: "births" matches "Birth rate"; "birthdays" does not.
-const stem = (word) => word.replace(/s$/, '');
-const controlStems = new Set(controls.split(/[^a-z]+/).filter(Boolean).map(stem));
-const named = question.split(/[^a-z]+/).filter((t) => t && !FRAMING.has(t));
-assert(named.length > 0, `the scenario question names at least one input ("${question}")`);
-for (const t of named) {
-  assert(controlStems.has(stem(t)),
-    `the scenario question names "${t}" but the Scenario Builder has no such control (${controls})`);
+// The full Scenario Builder is member code since 8 Dec 2026 (its controls are checked in the member build); here it
+// is a short page with no controls.
+const sbHtml = read('hna-scenario-builder.html');
+let named = ['(scenario page is member code)'];
+if (!/<a\b[^>]*\bdata-member-link\b/.test(sbHtml)) {
+  const question = w.GuidedRouteMap.ANSWERS.scenario.toLowerCase();
+  const page = new JSDOM(sbHtml).window.document;
+  const controls = [...page.querySelectorAll('.sb-slider-label span:first-child, input[type=range][aria-label]')]
+    .map((e) => (e.getAttribute('aria-label') || e.textContent).toLowerCase()).join(' | ');
+  assert(controls.length > 0, 'the scan found the Scenario Builder controls');
+  // Every word of the question that is not framing (what the page answers:
+  // how ... change the homes needed) must name a control on the page, so any
+  // added input such as "zoning" or "rents" fails unless the page offers it.
+  const FRAMING = new Set(['how', 'could', 'would', 'might', 'does', 'do', 'will', 'can', 'change', 'changes',
+    'affect', 'the', 'a', 'an', 'and', 'or', 'of', 'in', 'to', 'people', 'homes', 'housing', 'needed', 'need']);
+  // Whole words, singular: "births" matches "Birth rate"; "birthdays" does not.
+  const stem = (word) => word.replace(/s$/, '');
+  const controlStems = new Set(controls.split(/[^a-z]+/).filter(Boolean).map(stem));
+  named = question.split(/[^a-z]+/).filter((t) => t && !FRAMING.has(t));
+  assert(named.length > 0, `the scenario question names at least one input ("${question}")`);
+  for (const t of named) {
+    assert(controlStems.has(stem(t)),
+      `the scenario question names "${t}" but the Scenario Builder has no such control (${controls})`);
+  }
 }
 
 console.log(`step-labels-agree: PASS (${footers} footers, scenario question names ${named.join(', ')})`);
