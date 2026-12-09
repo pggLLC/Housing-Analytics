@@ -445,6 +445,7 @@
     "test:hna-live-region-and-load-order": "node test/hna-live-region-and-load-order.test.js",
     "test:branded-404": "node test/branded-404.test.js",
     "test:jurisdiction-picker-hidden-card": "node test/jurisdiction-picker-hidden-card.test.js",
+    "test:working-paper-download": "node test/working-paper-download.test.js",
     "test:member-short-pages": "node test/member-short-pages.test.mjs",
     "test:navigation-pill-label": "node test/navigation-pill-label.test.js",
     "test:next-step-link": "node test/next-step-link.test.js",

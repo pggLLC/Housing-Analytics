@@ -44,6 +44,7 @@ test:hna-unknown-geoid
 test:branded-404
 test:hna-live-region-and-load-order
 test:navigation-pill-label
+test:working-paper-download
 test:jurisdiction-picker-hidden-card
 test:workflow-next-action-prerequisites
 test:next-step-link

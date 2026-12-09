@@ -25,6 +25,7 @@
   <script defer src="js/dark-mode-toggle.js"></script>
   <script defer src="js/mobile-menu.js"></script>
   <script defer src="js/components/inline-glossary.js"></script>
+  <script defer src="js/components/working-paper-download.js"></script>
   <script defer src="js/components/table-header-tips.js"></script>
   <script defer src="js/components/table-sort.js"></script>
   <style>
@@ -227,6 +228,16 @@
           <span>Paul Glasgow &mdash; <a href="https://pggllc.org">pggLLC</a>, working with AI</span>
           <span>Revised December 2026. Every figure is filled in from the site&rsquo;s data on each build.</span>
         </p>
+        <!-- Download options (js/components/working-paper-download.js). PDF
+             goes through the browser's print dialog; Word is the article's own
+             HTML handed to Word as a .doc. Restored 2026-09-23 after #1804's
+             inline version was lost to a merge that treated this page as a
+             regenerated artifact. -->
+        <div class="wp-actions" role="group" aria-label="Download this paper">
+          <button type="button" id="wpDownloadPdf" class="wp-action">Download PDF</button>
+          <button type="button" id="wpDownloadWord" class="wp-action">Download Word (.doc)</button>
+          <span class="wp-actions__note">PDF opens your browser's print dialog — choose "Save as PDF".</span>
+        </div>
       </header>
 
       <section class="wp-exec" aria-labelledby="s-exec">
