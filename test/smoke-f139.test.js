@@ -37,6 +37,8 @@ function check(label, cond, hint) {
 function readJson(rel)  { return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf-8')); }
 function readText(rel)  { return fs.readFileSync(path.join(ROOT, rel), 'utf-8'); }
 function exists(rel)    { return fs.existsSync(path.join(ROOT, rel)); }
+// Member pages are short pages here since 8 Dec 2026; their full checks run in the member build.
+const { fullHere } = require('./helpers/member-code');
 
 // ─────────────────────────────────────────────────────────────────────
 // 1. Data files have expected shape + key records
@@ -137,7 +139,7 @@ const ANALYTIC_PAGES = [
   'ic-summary.html'
 ];
 ANALYTIC_PAGES.forEach(page => {
-  if (!exists(page)) return;
+  if (!fullHere(page)) return;
   const html = readText(page);
   check(page + ' loads method-footer.js (F134)',   /js\/components\/method-footer\.js/.test(html));
   check(page + ' loads capital-partners.js (F138)', /js\/components\/capital-partners\.js/.test(html));
@@ -146,7 +148,7 @@ ANALYTIC_PAGES.forEach(page => {
 
 // HNA + OF + IC summary also need property-lookup-links + affordable-housing-layer
 ['housing-needs-assessment.html','lihtc-opportunity-finder.html','ic-summary.html'].forEach(page => {
-  if (!exists(page)) return;
+  if (!fullHere(page)) return;
   const html = readText(page);
   check(page + ' loads affordable-housing-layer.js', /affordable-housing-layer\.js/.test(html));
   check(page + ' loads property-lookup-links.js (F124)', /property-lookup-links\.js/.test(html));
@@ -162,8 +164,12 @@ const hnaHtml = readText('housing-needs-assessment.html');
 check('HNA has #lihtcInfoPanel mount',   /id="lihtcInfoPanel"/.test(hnaHtml));
 
 // OF — comp set mount (F137)
-const ofHtml = readText('lihtc-opportunity-finder.html');
-check('OF detail has #lofDetailCompSet (F137)', /id="lofDetailCompSet"/.test(ofHtml));
+// The full Opportunity Finder moved to the member site (8 Dec 2026); its checks run in the member build.
+const OF_HERE = fullHere('lihtc-opportunity-finder.html');
+if (OF_HERE) {
+  const ofHtml = readText('lihtc-opportunity-finder.html');
+  check('OF detail has #lofDetailCompSet (F137)', /id="lofDetailCompSet"/.test(ofHtml));
+}
 
 // IC summary — new section mounts (F139)
 const icHtml = readText('ic-summary.html');
@@ -184,8 +190,10 @@ check('ic-summary.js calls renderAnchorInstitutions',  /renderAnchorInstitutions
 check('ic-summary.js calls renderCapitalPartners',     /renderCapitalPartners/.test(icJs));
 check('ic-summary.js calls renderMultiSourceComp',     /renderMultiSourceComp/.test(icJs));
 
-const ofJs = readText('js/lihtc-opportunity-finder.js');
-check('OF JS calls _renderCompSet (F137)',             /_renderCompSet/.test(ofJs));
+if (OF_HERE) {
+  const ofJs = readText('js/lihtc-opportunity-finder.js');
+  check('OF JS calls _renderCompSet (F137)',             /_renderCompSet/.test(ofJs));
+}
 
 const hnaRendererJs = readText('js/hna/hna-renderers.js');
 check('HNA renderers call _renderCommunityInstitutionsSection (F131)', /_renderCommunityInstitutionsSection/.test(hnaRendererJs));

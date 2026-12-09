@@ -248,6 +248,8 @@ def na_doc():
     return _json(NEIGHBORHOOD)
 
 
+# The connector moved to the member site with the market study (8 Dec 2026); the member build runs this check.
+@pytest.mark.skipif(not CONNECTOR.is_file(), reason="osm-amenities.js is member code; checked in the member build")
 def test_neighborhood_radius_is_where_the_connector_stops_giving_credit(neighborhood):
     src = CONNECTOR.read_text(encoding="utf-8")
     body = re.search(r"function distanceToScore\([^)]*\)\s*\{([\s\S]*?)\n  \}", src)

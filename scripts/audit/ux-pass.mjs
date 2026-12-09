@@ -46,15 +46,13 @@ const ROOT = path.resolve(__dirname, '..', '..');
 
 // The homepage, the seven guided steps in order, and the two pages the
 // site-flow review found hardest to read. Keep in step with
-// js/components/workflow-progress.js.
+// js/components/workflow-progress.js. Since 8 Dec 2026 the Finder, the market study pages and Scenarios are short
+// pages here (their full code is member code). Step 3's short page is still measured: its step bar is drawn by script.
 export const UX_PAGES = [
   'index.html',
   'select-jurisdiction.html',
-  'lihtc-opportunity-finder.html',
   'hna-what-housing-exists.html',
-  'market-analysis.html',
   'deal-market-analysis.html',
-  'hna-scenario-builder.html',
   'deal-calculator.html',
   'recommendation.html',
   'colorado-deep-dive.html',

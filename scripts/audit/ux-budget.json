@@ -19,28 +19,10 @@
         "min": 5
       }
     },
-    "lihtc-opportunity-finder.html": {
-      "ready": {
-        "selector": "#lofTableBody tr",
-        "min": 10
-      }
-    },
-    "market-analysis.html": {
-      "ready": {
-        "selector": "#pmaMap path",
-        "min": 64
-      }
-    },
     "deal-market-analysis.html": {
       "ready": {
-        "selector": "#pmaMap path",
-        "min": 64
-      }
-    },
-    "hna-scenario-builder.html": {
-      "ready": {
-        "selector": "#sbGeoSelect option",
-        "min": 500
+        "selector": "#maStepBar li",
+        "min": 5
       }
     },
     "deal-calculator.html": {
@@ -81,9 +63,6 @@
   "_readyCountsOn20261015": {
     "index.html": "[64 counties]",
     "select-jurisdiction.html": "[7 steps]",
-    "lihtc-opportunity-finder.html": "[71 rows]",
-    "market-analysis.html": "[3,066]",
-    "hna-scenario-builder.html": "[547 geographies]",
     "deal-calculator.html": "[65]",
     "recommendation.html": "[5]",
     "colorado-deep-dive.html": "[217 rows]",

@@ -33,10 +33,21 @@ def _read(path):
         return f.read()
 
 
+def _member_code_here(path):
+    """Full member code still in this checkout? The market study's files moved to the
+    member site on 8 Dec 2026 and its pages are short pages here (data-member-link);
+    the member build runs these checks."""
+    return os.path.isfile(path) and 'data-member-link' not in _read(path)
+
+
+MEMBER_SKIP = 'member code: checked in the member build'
+
+
 # ---------------------------------------------------------------------------
 # Tests: pma-confidence.js
 # ---------------------------------------------------------------------------
 
+@pytest.mark.skipif(not _member_code_here(PMA_CONFIDENCE_PATH), reason=MEMBER_SKIP)
 class TestPMAConfidenceModule:
     def test_module_exists(self):
         assert os.path.isfile(PMA_CONFIDENCE_PATH), (
@@ -137,6 +148,7 @@ class TestDataQualityModule:
 # Tests: PMA runner provenance transparency
 # ---------------------------------------------------------------------------
 
+@pytest.mark.skipif(not _member_code_here(PMA_RUNNER_PATH), reason=MEMBER_SKIP)
 class TestPMARunnerProvenance:
     def test_runner_exists(self):
         assert os.path.isfile(PMA_RUNNER_PATH), (
@@ -160,6 +172,7 @@ class TestPMARunnerProvenance:
 # Tests: market-analysis.html includes confidence badge
 # ---------------------------------------------------------------------------
 
+@pytest.mark.skipif(not _member_code_here(MARKET_ANALYSIS_HTML), reason=MEMBER_SKIP)
 class TestMarketAnalysisHtmlProvenance:
     def test_html_exists(self):
         assert os.path.isfile(MARKET_ANALYSIS_HTML), (

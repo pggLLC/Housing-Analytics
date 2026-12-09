@@ -71,9 +71,7 @@ const REPORT_DIR = path.join(ROOT, 'audit-report', 'chart-axes');
 // loaded before the HNA started on "pick a place" (2026-10-26).
 const PAGE_URLS = {
   'housing-needs-assessment.html': 'housing-needs-assessment.html?geoType=county&geoid=08001&auto=1&classic=1',
-  // No projection before a place loads (#2288); audit Mesa County, as
-  // chart-population-audit.mjs does.
-  'hna-scenario-builder.html': 'hna-scenario-builder.html?geoType=county&geoid=08077&auto=1&classic=1',
+  // hna-scenario-builder.html is a short page here since 8 Dec 2026 (the full page is member code); no chart to audit.
   // A redirect stub since the merge; its slot audits the tab it now opens.
   'market-intelligence.html': 'colorado-deep-dive.html?classic=1#tab-signals',
   'historical-trends.html': 'colorado-deep-dive.html?classic=1#tab-history',

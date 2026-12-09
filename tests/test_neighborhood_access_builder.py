@@ -67,6 +67,8 @@ def test_every_committed_type_is_a_builder_source(builder, committed):
     )
 
 
+# The connector moved to the member site with the market study (8 Dec 2026); the member build runs this check.
+@pytest.mark.skipif(not CONNECTOR.is_file(), reason="osm-amenities.js is member code; checked in the member build")
 def test_every_connector_type_is_a_builder_source(builder):
     """Every type OsmAmenities scores must be something the builder writes."""
     m = re.search(r"var SCORE_KEY_TO_TYPE\s*=\s*\{([^}]*)\}", CONNECTOR.read_text(encoding="utf-8"))
