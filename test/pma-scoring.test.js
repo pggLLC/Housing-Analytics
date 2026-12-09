@@ -13,19 +13,17 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const Scoring = require('../js/market-analysis-scoring.js');
-const { memberGone, memberFilesNamed } = require('./helpers/member-code');  // member code since 8 Dec 2026
+const { memberGone, fullHere, readIfHere } = require('./helpers/member-code');  // member code since 8 Dec 2026
 
 let passed = 0;
 let failed = 0;
 
-let caseLines = null;  // a case's output, held until the case is kept or set aside
-function say(line, err) { if (caseLines) caseLines.push([line, err]); else (err ? console.error : console.log)(line); }
 function assert(condition, message) {
   if (condition) {
-    say(`  ✅ PASS: ${message}`);
+    console.log(`  ✅ PASS: ${message}`);
     passed++;
   } else {
-    say(`  ❌ FAIL: ${message}`, true);
+    console.error(`  ❌ FAIL: ${message}`);
     failed++;
   }
 }
@@ -42,29 +40,20 @@ test('PROV-1 does not modify PMA scoring constants/helper', () => {
     'js/market-analysis-scoring.js remains byte-identical for provenance-only work');
 });
 
-// Member code (js/market-analysis.js, js/market-analysis/; moved 8 Dec 2026)
-// is not in this tree. Each case runs: its assertions on public helpers count
-// here, and the read of a member file stops the case there; the rest of that
-// case runs in the member build.
+// Member code (js/market-analysis.js, js/market-analysis/, the full market
+// page; moved 8 Dec 2026) is not in this tree. A case about a member file
+// itself names it in `needs` and runs in the member build. Every other case
+// runs here; a read of a member file stops it there (the rest runs in the
+// member build), and every check made before that read counts, failures too.
 let skippedMember = 0;
-// A case whose checks are about a member file itself (it exists, a member page
-// loads it) fails here without throwing: when a case that names member files
-// fails, its results are set aside and the case runs in the member build.
-function test(name, fn) {
+function test(name, fn, { needs = [] } = {}) {
+  const absent = needs.filter((rel) => (rel.endsWith('.html') ? fullHere(rel) == null : readIfHere(rel) == null));
+  if (absent.length) { console.log(`\n[test] ${name}\n  - about member code (${absent.join(', ')}): runs in the member build`); skippedMember++; return; }
   console.log(`\n[test] ${name}`);
-  const p0 = passed, f0 = failed;
-  caseLines = [];
-  const flush = () => { const l = caseLines; caseLines = null; l.forEach(([line, err]) => (err ? console.error : console.log)(line)); };
-  const setAside = (why) => { passed = p0; failed = f0; caseLines = null; skippedMember++; console.log(`  - ${why}: runs in the member build`); };
   try {
     fn();
-    const member = memberFilesNamed(fn);
-    if (failed > f0 && member.length) setAside(`about member code (${member.join(', ')})`);
-    else flush();
   } catch (err) {
     const gone = memberGone(err);
-    if (gone && failed > f0) { setAside(`about member code (${gone})`); return; }
-    flush();
     if (gone) { console.log(`  - the rest runs in the member build (${gone} is member code)`); skippedMember++; return; }
     console.error(`  ❌ FAIL: threw unexpected error — ${err.message}`);
     failed++;
@@ -130,7 +119,7 @@ test('market-analysis.js source file exists and delegates to shared scoring help
   assert(content.includes('PMAScoring.scoreMarketTightness'), 'scoreMarketTightness delegates to shared helper');
   assert(content.includes('lihtcLoadError'), 'source contains lihtcLoadError flag');
   assert(content.includes('LIHTC data is unavailable'), 'source contains guard-clause error message');
-});
+}, { needs: ['js/market-analysis.js'] });
 
 test('market-analysis.html loads shared scoring helper before market-analysis.js', () => {
   const html = fs.readFileSync(path.resolve(__dirname, '..', 'market-analysis.html'), 'utf8');
@@ -139,7 +128,7 @@ test('market-analysis.html loads shared scoring helper before market-analysis.js
   assert(helperIdx !== -1, 'market-analysis-scoring.js is loaded');
   assert(marketIdx !== -1, 'market-analysis.js is loaded');
   assert(helperIdx < marketIdx, 'shared scoring helper loads before market-analysis.js');
-});
+}, { needs: ['market-analysis.html'] });
 
 test('PMA weights sum to 1.0', () => {
   const total = Object.values(Scoring.WEIGHTS).reduce((s, w) => s + w, 0);
@@ -359,7 +348,7 @@ test('default PMA buffer radius agrees across HTML select, engine, and UI contro
     `engine default (${engineDefault[1]}) matches HTML selected option (${selectedOpt[1]})`);
   assert(uicDefault[1] === selectedOpt[1],
     `UI controller default (${uicDefault[1]}) matches HTML selected option (${selectedOpt[1]})`);
-});
+}, { needs: ['market-analysis.html'] });
 
 // #1163: when BOTH vacancy inputs are absent/suppressed, scoring routes
 // through the legacy fallback (total vacancy, 0.12 ceiling, 0.05 neutral
