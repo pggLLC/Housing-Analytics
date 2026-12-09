@@ -38,7 +38,21 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const REGISTRY = path.join(ROOT, 'scripts', 'paper', 'methods-spec-sources.json');
-export const PAGE = path.join(ROOT, 'methods.html');
+// methods.html and part of the code it specifies are member code since
+// 8 Dec 2026: the public tree keeps a short page. Point COHO_MEMBER_TREE at
+// the member build's gated tree to check (and --record) every section there;
+// without it, sources that live only in the member tree are listed as
+// member-only and checked in the member build, and every public source is
+// still checked here.
+export const MEMBER_TREE = process.env.COHO_MEMBER_TREE ? path.resolve(process.env.COHO_MEMBER_TREE) : null;
+export const PAGE = MEMBER_TREE && existsSync(path.join(MEMBER_TREE, 'methods.html'))
+  ? path.join(MEMBER_TREE, 'methods.html') : path.join(ROOT, 'methods.html');
+const pageIsShort = () => /data-member-link/.test(readFileSync(PAGE, 'utf8'));
+function sourcePath(file) {
+  const here = path.join(ROOT, file);
+  if (existsSync(here) || !MEMBER_TREE) return here;
+  return path.join(MEMBER_TREE, file);
+}
 
 const isPython = (file) => file.endsWith('.py');
 
@@ -102,8 +116,11 @@ export function evaluate(registry = loadRegistry()) {
   for (const section of registry.sections) {
     for (const s of section.sources) {
       const label = `${s.file} ${s.function ? `${s.function}()` : `[${s.region}]`}`;
-      const abs = path.join(ROOT, s.file);
-      if (!existsSync(abs)) { out.push({ section, source: s, label, error: `${s.file} does not exist` }); continue; }
+      const abs = sourcePath(s.file);
+      if (!existsSync(abs)) {
+        if (!MEMBER_TREE && pageIsShort()) { out.push({ section, source: s, label, member: true }); continue; }
+        out.push({ section, source: s, label, error: `${s.file} does not exist` }); continue;
+      }
       const got = extract(readFileSync(abs, 'utf8'), s.file, s);
       if (got.error) { out.push({ section, source: s, label, error: got.error }); continue; }
       out.push({ section, source: s, label, current: fingerprint(got.lines, s.file), lines: got.lines.length });
@@ -122,6 +139,10 @@ function main(argv) {
       console.error(`[methods-spec] no section "${id}". Known: ${registry.sections.map((s) => s.section).join(', ')}`);
       return 1;
     }
+    if (pageIsShort()) {
+      console.error('[methods-spec] methods.html here is the short member page: set COHO_MEMBER_TREE to the member build\'s gated tree to record a review');
+      return 1;
+    }
     for (const r of evaluate({ sections: [section] })) {
       if (r.error) { console.error(`[methods-spec] ${r.error}`); return 1; }
       r.source.sha = r.current;
@@ -134,7 +155,9 @@ function main(argv) {
     return 0;
   }
   let bad = 0;
+  let member = 0;
   for (const r of evaluate(registry)) {
+    if (r.member) { member += 1; console.log(`member  #${r.section.section}  ${r.label}: member code, checked in the member build (COHO_MEMBER_TREE)`); continue; }
     if (r.error) { bad += 1; console.log(`BROKEN  #${r.section.section}  ${r.label}: ${r.error}`); continue; }
     const ok = r.current === r.source.sha;
     if (!ok) bad += 1;
@@ -145,6 +168,7 @@ function main(argv) {
       + '\nRe-read each named section against its code, fix the page if it is now wrong, then:'
       + '\n  node scripts/paper/methods-spec.mjs --record <section-id>');
   }
+  if (member) console.log(`\n${member} source(s) are member code: run with COHO_MEMBER_TREE=<member gated tree> to check them.`);
   return bad ? 1 : 0;
 }
 

@@ -6,6 +6,11 @@ const { JSDOM } = require('jsdom');
 const limits = require('../js/chfa-rent-limits.js');
 const table = require('../data/chfa-income-rent-limits-2026.json');
 const read = (p) => fs.readFileSync(p, 'utf8');
+// subject-rent-comparison.js is member code since 8 Dec 2026: the fixture
+// loads it only where present, so the public subject-project.js assertions
+// still run here and the comparison table's run in the member build.
+const RC_HERE = fs.existsSync('js/components/subject-rent-comparison.js');
+const TABLES = RC_HERE ? ['sp', 'rc'] : ['sp'];
 const plain = (v) => JSON.parse(JSON.stringify(v));
 const county = table.counties.find((c) => c.regular_tiers['60'].max_rents['2br'] > 200).fips;
 const otherCounty = table.counties.find((c) => c.fips !== county).fips;
@@ -23,9 +28,9 @@ async function app(subject, siteCounty) {
   w.alert = () => {}; w.confirm = () => true;
   if (subject) w.localStorage.setItem(storageKey, JSON.stringify(subject));
   if (siteCounty) w.SiteState = { getCounty: () => ({ fips: siteCounty }) };
-  for (const p of ['js/chfa-rent-limits.js', 'js/components/subject-project.js', 'js/components/subject-rent-comparison.js']) w.eval(read(p));
+  for (const p of ['js/chfa-rent-limits.js', 'js/components/subject-project.js', 'js/components/subject-rent-comparison.js']) if (fs.existsSync(p)) w.eval(read(p));
   w.SubjectProject.mount(w.document.getElementById('sp'));
-  w.SubjectRentComparison.attach(w.document.getElementById('rc'));
+  if (w.SubjectRentComparison) w.SubjectRentComparison.attach(w.document.getElementById('rc'));
   await settle();
   return w;
 }
@@ -45,7 +50,7 @@ function netCells(w, id) {
   return cells;
 }
 function blockedTables(w, reason, basisComplete = false) {
-  for (const id of ['sp', 'rc']) {
+  for (const id of TABLES) {
     for (const cell of netCells(w, id)) {
       const missingAmount = reason === 'utility_allowance_missing';
       assert.equal(cell.getAttribute('data-net-rent-unavailable'), missingAmount && id === 'sp' ? 'utility-allowance' : reason, id);
@@ -140,7 +145,7 @@ async function test(name, fn) {
     try {
       const expected = limits.maxContractRent({ grossRent: gross, utilityAllowance: 150, fees: 25, basisStatus: limits.allowanceBasisStatus(completeBasis(), county) });
       assert.equal(expected.contractRent, gross - 175);
-      for (const id of ['sp', 'rc']) {
+      for (const id of TABLES) {
         assert.equal(netCells(w, id)[0].textContent.trim(), money(expected.contractRent));
         const caption = w.document.querySelector('#' + id + ' caption').textContent;
         assert(caption.includes(limits.ALLOWANCE_METHODS.find((m) => m.method === 'pha').label));
@@ -161,7 +166,7 @@ async function test(name, fn) {
       assert(stored.resident_paid.includes('trash'));
       assert.equal(stored.bound_county_fips, county);
       await settle();
-      for (const id of ['sp', 'rc']) assert(w.document.querySelector('#' + id + ' caption').textContent.includes(stored.effective_date));
+      for (const id of TABLES) assert(w.document.querySelector('#' + id + ' caption').textContent.includes(stored.effective_date));
     } finally { await settle(); w.close(); }
   });
   await test('PHA amounts are invalidated when the method changes, before either table can relabel them', async () => {
@@ -181,7 +186,7 @@ async function test(name, fn) {
         assert([...w.document.querySelectorAll('[data-key="utility_allowance"]')].every((c) => c.value === '' && !c.disabled));
         blockedTables(w, 'allowance_reference_missing');
         const methodLabel = limits.ALLOWANCE_METHODS.find((m) => m.method === 'energy_model').label;
-        for (const id of ['sp', 'rc']) assert(!w.document.querySelector('#' + id + ' caption').textContent.includes(methodLabel));
+        for (const id of TABLES) assert(!w.document.querySelector('#' + id + ' caption').textContent.includes(methodLabel));
         const notice = w.document.querySelector('[data-role="allowance-source-notice"]');
         assert(notice.textContent.trim(), 'source-change notice is visible');
         assert.equal(notice.previousElementSibling.dataset.role, 'utility-allowance-basis');
@@ -225,7 +230,7 @@ async function test(name, fn) {
       change(w, '#sp-project_name', 'Same allowance source');
       await settle();
       assert.equal(w.SubjectProject.get().unit_mix[0].utility_allowance, 150);
-      for (const id of ['sp', 'rc']) assert.equal(netCells(w, id)[0].textContent.trim(), money(gross - 175));
+      for (const id of TABLES) assert.equal(netCells(w, id)[0].textContent.trim(), money(gross - 175));
     } finally { await settle(); w.close(); }
   });
   await test('owner pays all sets zero, disables controls, includes fees and clears amounts when switched back', async () => {
@@ -239,7 +244,7 @@ async function test(name, fn) {
       const status = limits.allowanceBasisStatus(s.utility_allowance_basis, otherCounty);
       assert.equal(status.complete, true, 'owner pays all needs neither date/reference nor county binding');
       assert.equal(limits.maxContractRent({ grossRent: gross, utilityAllowance: s.unit_mix[0].utility_allowance, fees: 25, basisStatus: status }).contractRent, gross - 25);
-      for (const id of ['sp', 'rc']) assert.equal(netCells(w, id)[0].textContent.trim(), money(gross - 25));
+      for (const id of TABLES) assert.equal(netCells(w, id)[0].textContent.trim(), money(gross - 25));
       assert(w.document.querySelector('[data-key="utility_allowance"]').disabled);
       assert([...w.document.querySelectorAll('[data-utility]')].every((c) => c.disabled && !c.checked));
       assert(w.document.querySelector('[data-role="owner-paid-allowance"]').textContent.includes('$0'));
