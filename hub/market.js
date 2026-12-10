@@ -254,8 +254,8 @@
     var cap = capturePart(s, units, tier);
     // With a site, the page answers for the site's market area first: the census tracts suggested round it (or as
     // set on the map), counted by the same engine in site/tract-capture.js. Town and county figures follow.
-    var site = siteOf(params), lead = !!(site && global.LabTractCapture);
-    var maHref = LIVE + 'deal-market-analysis.html?geoid=' + encodeURIComponent(g) + (lead ? '&site=' + site.lat.toFixed(5) + ',' + site.lon.toFixed(5) + '&sl=' + encodeURIComponent(site.label) : '');
+    var site = shownSite(params), lead = !!(site && global.LabTractCapture), centre = !!(site && site.centre);
+    var maHref = LIVE + 'deal-market-analysis.html?geoid=' + encodeURIComponent(g) + (lead && !centre ? '&site=' + site.lat.toFixed(5) + ',' + site.lon.toFixed(5) + '&sl=' + encodeURIComponent(site.label) : '');
 
     var facts = [
       { value: b60 ? num(b60.households) : '—', label: 'Renter households at or below 60% AMI' + (s.isCounty ? '' : ', ' + s.name), source: 'Census ACS 2020–2024', href: Pl.SRC.acsGap },
@@ -265,13 +265,14 @@
     ];
     var county = siteCounty(params, s);
     var head = lead ? T.head({
-      kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Market check', href: '#/market' }]), title: 'Rental market check: ' + siteTitle(site), step: freeStep('#/market', g),
+      kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Market check', href: '#/market' }]), title: 'Rental market check: ' + (centre ? s.entry.label : siteTitle(site)), step: freeStep('#/market', g),
       // One plain line says what is checked and where (paul, 6 Dec 2026: "the market analysis can be related to a place or a town, its confusing").
-      answer: 'This checks the market around the site you picked, ' + esc(siteTitle(site)) + '. <a href="#/market?pick=1">Change area</a>' + '<br>' + esc(siteWhere(site, s, county)) + siteTag(params, site),
-      meta: '<span class="scope-tag">Free screen, not a market study</span> <span data-mk-area-scope>' + esc(areaScope(null)) + '</span> Town and county figures follow for comparison.',
+      answer: (centre ? 'This checks the market around the center of ' + esc(s.entry.label) + ' (no site picked). Place your site below for an area round it. <a href="#/market?pick=1">Change area</a>' + '<br>' + esc(siteWhere(site, s, county)) + centreTag()
+        : 'This checks the market around the site you picked, ' + esc(siteTitle(site)) + '. <a href="#/market?pick=1">Change area</a>' + '<br>' + esc(siteWhere(site, s, county)) + siteTag(params, site)),
+      meta: '<span class="scope-tag">Free screen, not a market study</span> <span data-mk-area-scope>' + esc(areaScope(null, centre)) + '</span> ' + (centre ? 'County figures follow for comparison.' : 'Town and county figures follow for comparison.'),
       aside: siteFacts(site, units, tier, cap, county, popOf(params) === 'older') +
-        '<div class="actions mk-lead-actions"><a class="button-link" href="' + esc(maHref) + '" rel="noopener">Full market study for this site ↗</a>' +
-        '<a class="button-link secondary" href="' + esc(useHere(params)) + '">Use this site in a project</a></div>' +
+        '<div class="actions mk-lead-actions"><a class="button-link" href="' + esc(maHref) + '" rel="noopener">' + (centre ? 'Full market study for ' + esc(s.entry.label) + ' ↗' : 'Full market study for this site ↗') + '</a>' +
+        (centre ? '<a class="button-link secondary" href="#mk-use">Place your site</a></div>' : '<a class="button-link secondary" href="' + esc(useHere(params)) + '">Use this site in a project</a></div>') +
         (popOf(params) === 'older' ? '<p class="note">The full market study counts family renters for now; the older-adult count is on this page.</p>' : '')
     }) + tractSection(params, s, g) : T.head({
       kind: 'tool', crumbs: T.trail('deal', 'Rental market check', [{ label: 'Market check', href: '#/market' }]), title: 'Rental market check: ' + s.entry.label, step: freeStep('#/market', g),
@@ -285,7 +286,7 @@
       '<h2>Tax credit supply in ' + esc(s.countyName) + '</h2>' + supply.html +
       '<h2>Capture rate</h2>' + cap.html +
       '<h2 id="mk-pma">Draw the market area</h2>' +
-      '<p>' + (lead ? 'The figures at the top use the census tracts COHO suggests round the site; the capture rate above uses the whole county. ' : 'This screen uses the whole county. ') + 'A CHFA market study needs a primary market area drawn round the site from whole census tracts; CHFA does not accept a radius. The full market study draws it: place the site, add or drop tracts, and note the natural barriers, school districts, town lines or commute patterns that justify the edge. Demand by income and bedroom size, capture and nearby comparables then count only what is inside it.</p>' +
+      '<p>' + (lead ? 'The figures at the top use the census tracts COHO suggests round ' + (centre ? 'the center of ' + esc(s.entry.label) : 'the site') + '; the capture rate above uses the whole county. ' : 'This screen uses the whole county. ') + 'A CHFA market study needs a primary market area drawn round the site from whole census tracts; CHFA does not accept a radius. The full market study draws it: place the site, add or drop tracts, and note the natural barriers, school districts, town lines or commute patterns that justify the edge. Demand by income and bedroom size, capture and nearby comparables then count only what is inside it.</p>' +
       '<p><a href="' + esc(maHref) + '" rel="noopener">Open the full market study and draw the market area ↗</a></p>' +
       '<p>Members can then start a <a href="' + CHFA_DRAFT + '" rel="noopener">CHFA-format market study ↗</a>: CHFA\u2019s nine sections in order, the tables public data can fill, six maps, and a Word file for a CHFA-approved analyst to finish. It supports the study; it is not the study CHFA accepts.</p>' +
       '<p class="metric-source">' + Pl.srcLine('CHFA Market Study Guide, Appendix A to the 2027–28 QAP (adopted 25 September 2026, approved 23 October 2026)', 'https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US') + '</p>' +
@@ -673,6 +674,21 @@
     if (!(lat >= 36.9 && lat <= 41.1 && lon >= -109.1 && lon <= -102)) return null;
     return { lat: lat, lon: lon, label: params.get('sl') || (lat.toFixed(5) + ', ' + lon.toFixed(5)), source: params.get('ss') === 'osm' ? 'openstreetmap' : params.get('ss') === 'census' ? 'census-geocoder' : params.get('ss') === 'device' ? 'device-location' : 'map' };
   }
+  // A town picked with no site (paul, 10 Dec 2026: "shouldn't the subcounty level show that jurisdiction's
+  // evaluation?"): the check runs the suggested market area from the town's center, the Census Gazetteer point in
+  // data/co-place-centroids.json, tagged "Town center", with the county's figures kept for comparison. For what the
+  // page shows only: siteOf() stays the picked site, so a project never saves the town center as its site.
+  var PLACE_CENTRES = { cen: 'data/co-place-centroids.json' };
+  function centreOf(g) {
+    if (!/^08\d{5}$/.test(String(g || '')) || !UI || !UI.load) return null;
+    var c = UI.load(PLACE_CENTRES), p = c.data && c.data.cen && c.data.cen.byGeoid && c.data.cen.byGeoid[g];
+    if (!p || p.lat == null || p.lng == null) return null;
+    var lat = +(+p.lat).toFixed(5), lon = +(+p.lng).toFixed(5);
+    if (!(lat >= 36.9 && lat <= 41.1 && lon >= -109.1 && lon <= -102)) return null;
+    var name = String(p.name || '').replace(/\s(city and county|city|town|CDP)$/, '');
+    return { lat: lat, lon: lon, label: name, source: 'centre', centre: true };
+  }
+  function shownSite(params) { return siteOf(params) || centreOf(params.get('g')); }
   // The site's own county ({ fips, name }), or the page's county when there is no site or the address names none.
   function siteCounty(params, s) {
     var sc = params.get('sc');
@@ -743,6 +759,10 @@
     var ss = params.get('ss');
     return G.precisionTag(G.precision(ss, site.label), ss);
   }
+  function centreTag() {
+    var G = global.CohoGeocode;
+    return G && G.precisionTag ? G.precisionTag('centre', 'centre') : '';
+  }
   function bareLabel(t) { return global.CohoGeocode && global.CohoGeocode.bare ? global.CohoGeocode.bare(t) : t; }
   function siteTitle(site) {
     var first = tidy(String(site.label || '').split(',')[0].trim());
@@ -752,11 +772,11 @@
     var town = String(s.entry.geoid).length === 7 ? s.entry.label : null;
     return 'In ' + (town ? town + ', ' : '') + county.name + '.';
   }
-  function areaScope(now) {
-    var n = now && now.tracts;
-    if (!n) return 'Figures at the top are for the census tracts COHO suggests round the site, as soon as they are worked out (map below).';
+  function areaScope(now, centre) {
+    var n = now && now.tracts, round = centre ? 'the town’s center' : 'the site';
+    if (!n) return 'Figures at the top are for the census tracts COHO suggests round ' + round + ', as soon as they are worked out (map below).';
     if (now.label) return 'Figures at the top are for ' + now.label + ': ' + n + (n === 1 ? ' whole census tract' : ' whole census tracts') + ' (compared below).';
-    return 'Figures at the top are for ' + (now.edited ? 'your market area: ' : 'the site’s suggested market area: ') + n + (n === 1 ? ' whole census tract' : ' whole census tracts') + ' round it (map below).';
+    return 'Figures at the top are for ' + (now.edited ? 'your market area: ' : centre ? 'the suggested market area round the town’s center: ' : 'the site’s suggested market area: ') + n + (n === 1 ? ' whole census tract' : ' whole census tracts') + ' round it (map below).';
   }
   // The project form further down, with everything in the address kept (the market area as set on the map too).
   function useHere(params) { var q = new URLSearchParams(params); q.set('at', 'mk-use'); return '#/market?' + q.toString(); }
@@ -775,7 +795,7 @@
   function fillSiteFacts() {
     var TC = global.LabTractCapture, ul = document.querySelector && document.querySelector('[data-mk-area-for]');
     if (!TC || !ul) return;
-    var site = siteOf(mp());
+    var site = shownSite(mp());
     if (!site || TC.keyOf(site) !== ul.getAttribute('data-mk-area-for')) return;
     var now = TC.now(site);
     if (!now) return;
@@ -792,7 +812,7 @@
     set('capture', m && m.capture != null ? shareBox(m.capture) : '—', 'Capture rate, ' + num(units) + ' homes at ' + tier + '% AMI' + (cc ? ' (' + ul.getAttribute('data-county') + ': ' + cc + ')' : ''));
     set('existing', m ? num(m.existing) : '—', 'Tax credit homes in the market area' + (m ? ', ' + num(m.projects) + (m.projects === 1 ? ' property' : ' properties') : ''));
     set('pen', m && m.pen != null ? shareBox(m.pen) : '—');
-    var sc = document.querySelector('[data-mk-area-scope]'); if (sc) sc.textContent = areaScope(now);
+    var sc = document.querySelector('[data-mk-area-scope]'); if (sc) sc.textContent = areaScope(now, !!site.centre);
   }
   document.addEventListener('tc:drawn', fillSiteFacts);
 
@@ -803,13 +823,13 @@
   function tractSection(params, s, g) {
     var TC = global.LabTractCapture;
     if (!TC) return '';
-    var site = siteOf(params);
+    var site = shownSite(params);
     var head = '<h2 id="mk-tracts">Suggested market area</h2>';
     if (!site) return head + '<p>Place a site and COHO suggests the census tracts for its market area, says why for each, and shows how the capture rate moves as you add or drop them.</p>' +
       (global.LabPickSite ? '<div class="actions mk-pick"><button type="button" class="button-link" data-mk-pick="locate">Use my location</button>' +
         '<button type="button" class="button-link secondary" data-mk-pick="map">Pick on the map</button></div>' : '<p><a href="#mk-use">Place the site below</a>.</p>');
     var units = Math.max(1, Math.min(1000, Math.round(+params.get('u')) || 60)), tier = CAP_TIERS.indexOf(+params.get('t')) > -1 ? +params.get('t') : 60;
-    return head + '<p>Whole census tracts round ' + esc(site.label) + ', each with the reason it is in or out. Tap a tract to see what it does to the capture rate; the project is ' + num(units) + ' homes at ' + tier + '% AMI, as set under Capture rate.</p>' +
+    return head + '<p>Whole census tracts round ' + (site.centre ? 'the center of ' + esc(s.entry.label) + ' (no site picked; distances are from the town’s center)' : esc(site.label)) + ', each with the reason it is in or out. Tap a tract to see what it does to the capture rate; the project is ' + num(units) + ' homes at ' + tier + '% AMI, as set under Capture rate.</p>' +
       TC.section({ s: s, site: site, units: units, tier: tier, edited: TC.parseList(params.get('tr')), ta: params.get('ta'), pop: popOf(params), mig: popOf(params) === 'older' ? Math.max(0, Math.min(50, Math.round(+params.get('im')) || 0)) : 0 });
   }
   // The site box: an address (US Census Geocoder, then OpenStreetMap), where you are, or a tap on a map. start: the
