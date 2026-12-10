@@ -154,12 +154,13 @@
     var alt = TIERS.map(function (t) {
       return 'Tier ' + t.n + ', ' + t.name + ': ' + all.filter(function (x) { return x.tier === t.n; }).map(function (x) { return x.short + ' (' + DOT[laneKey(x.lanes)].toLowerCase() + ')'; }).join(', ');
     }).join('. ') + '.';
-    return '<figure class="ah-ladder" role="img" aria-label="' + esc('The four tiers of moves a town can make. ' + alt) + '">' +
-      '<figcaption class="ah-cap">Tap a move to read why it sits in its tier.</figcaption><ol class="ah-rungs" aria-hidden="true">' + TIERS.map(function (t) {
+    // The rungs hold links, so they stay in the accessibility tree (no role="img" over them); the summary is a visually hidden line.
+    return '<figure class="ah-ladder" aria-describedby="ah-ladder-alt">' +
+      '<figcaption class="ah-cap">Tap a move to read why it sits in its tier.</figcaption><p class="visually-hidden" id="ah-ladder-alt">' + esc('The four tiers of moves a town can make. ' + alt) + '</p><ol class="ah-rungs">' + TIERS.map(function (t) {
         return '<li class="ah-rung ah-rung-' + t.n + '"><p class="ah-rung-name"><span class="ah-rung-n">' + t.n + '</span>' + esc(t.name) + '</p><ul class="ah-dots">' +
           all.filter(function (x) { return x.tier === t.n; }).map(function (x) {
             var k = laneKey(x.lanes), off = lane !== 'all' && !x.lanes[lane];
-            return '<li class="ah-dot ah-dot-' + k + (off ? ' ah-off' : '') + '"><a href="' + esc(link({ lane: lane, use: use, at: 'ah-' + x.id })) + '" data-jump="ah-' + esc(x.id) + '">' + esc(x.short) + '</a></li>';
+            return '<li class="ah-dot ah-dot-' + k + (off ? ' ah-off' : '') + '"><a href="' + esc(link({ lane: lane, use: use, at: 'ah-' + x.id })) + '" data-jump="ah-' + esc(x.id) + '">' + esc(x.short) + '<span class="visually-hidden"> (' + esc(DOT[k].toLowerCase()) + ')</span></a></li>';
           }).join('') + '</ul></li>';
       }).join('') + '</ol>' +
       '<p class="ah-key" aria-hidden="true">' + Object.keys(DOT).map(function (k) { return '<span class="ah-dot ah-dot-' + k + '">' + esc(DOT[k]) + '</span>'; }).join(' ') + '</p>' +

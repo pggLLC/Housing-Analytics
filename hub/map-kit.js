@@ -20,6 +20,8 @@
   function x(lon) { return (lon - BOX.w) / (BOX.e - BOX.w) * W; }
   function y(lat) { return (BOX.n - lat) / (BOX.n - BOX.s) * H; }
   function pt(c) { return [x(c[0]), y(c[1])]; }
+  // A plate under each town name, so the name keeps its contrast where it crosses a coloured mark (the halo alone is invisible to contrast checks).
+  function cityBg(name, west) { var w = Math.round(String(name).length * 6.6 + 4); return '<rect class="mk-city-bg" x="' + (west ? -8 - w : 4) + '" y="-7" width="' + w + '" height="14" rx="2"></rect>'; }
   function ring(r) { return 'M' + r.map(function (c) { return x(c[0]).toFixed(1) + ' ' + y(c[1]).toFixed(1); }).join('L') + 'Z'; }
   function polys(g) { return !g ? [] : g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []; }
   function path(g) { return polys(g).map(function (p) { return p.map(ring).join(''); }).join(''); }
@@ -39,7 +41,7 @@
     return '<g class="mk-cities" aria-hidden="true" pointer-events="none">' + keep.map(function (c) {
       var q = project([c[1], c[2]]);
       return '<g transform="translate(' + f(q[0]) + ' ' + f(q[1]) + ')"><g class="mk-city"><circle r="3" class="mk-city-dot"></circle>' +
-        '<text class="mk-city-name" x="6" y="4">' + c[0] + '</text></g></g>';
+        cityBg(c[0], false) + '<text class="mk-city-name" x="6" y="4">' + c[0] + '</text></g></g>';
     }).join('') + '</g>';
   }
 
@@ -169,7 +171,7 @@
     var labels = '<g class="mk-cities" aria-hidden="true" pointer-events="none">' + METRO_CITIES.map(function (c) {
       var q = mpt([c[1], c[2]]);
       // A city near the box's east edge ('w') is labelled to the west of its dot, so the label stays in the box.
-      return '<g transform="translate(' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ')"><g class="mk-city"><circle r="3" class="mk-city-dot"></circle><text class="mk-city-name" ' + (c[3] === 'w' ? 'x="-6" text-anchor="end"' : 'x="6"') + ' y="4">' + c[0] + '</text></g></g>';
+      return '<g transform="translate(' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ')"><g class="mk-city"><circle r="3" class="mk-city-dot"></circle>' + cityBg(c[0], c[3] === 'w') + '<text class="mk-city-name" ' + (c[3] === 'w' ? 'x="-6" text-anchor="end"' : 'x="6"') + ' y="4">' + c[0] + '</text></g></g>';
     }).join('') + '</g>';
     return '<div class="mk-inset"><p class="mk-inset-h"><strong>' + (o.title || 'Denver metro close-up') + '</strong> <span class="note">' + n.toLocaleString('en-US') + ' marks inside the box drawn on the state map' + (o.note ? '. ' + o.note : '') + '</span></p>' +
       // In a frame of its own with its corners named (data-geo), so site/map-base.js lays the street map under it.

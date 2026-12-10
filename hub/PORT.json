@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "1a72ce1ffbffe2c24b103b0f975743abea169b7f",
+  "commit": "9fbfe55a0e2bd52093f68d12bdee8c388378277f",
   "dirty": false
  },
  "files": {
@@ -29,7 +29,7 @@
   "deal-hub.html": "00becb4e4c9f02446aafdc6a0852ce2b2fa132c407c4784097afde2cdf62f490",
   "hub/access.js": "33ff7506988b8da9ab3c7750f0dfcd2a504204d7286e3865cd600bb2e879c66b",
   "hub/attract-housing.css": "6c4c961a938ac365dca3d2436187a581fafec4ca37a6c821d524677301b3e185",
-  "hub/attract-housing.js": "a529dbeefe11d15207d96f018685ac84cda2bc29d350358b03f8e24153d86583",
+  "hub/attract-housing.js": "37f958d93bc041d5f9cfe7064511f5069c6fe304af12cb07d88105be1028c25b",
   "hub/calc-checks.js": "7471cf1ac99bc129b721696ba1d8e6372e87d9e4029e9adb337b4eab51c722db",
   "hub/calc-comps.js": "da91271ff932b59041b54665f474520facce9bfcde455caf5c12b54b56e64a04",
   "hub/calc-doh.js": "69c6c7ba698e8f5fe24fb3c972985dc491bad5fb5df39b65fdff32c81525cd4b",
@@ -92,7 +92,7 @@
   "hub/lihtc-history.js": "047ff4dbe3918313d1a5428cf1bdeb165f54ed6924a725c9d92501d82d688ca5",
   "hub/look.css": "aed083e8380c6ebb5441ae2462a1482c576c87f1a5a57889294375184bf1016f",
   "hub/map-base.js": "efd78d9d9aed663020e5cb0f5338be2527763793d47e30bd952f57c73597e7de",
-  "hub/map-kit.js": "47a8f51eb8708a4c4c6571934daf99ebb1641db6d7ffbd475630e4eb142be007",
+  "hub/map-kit.js": "d3c7b037d62728b6445aba110c31ba81bfac47ab7ef51c80d11fa414086efd3c",
   "hub/map-zoom.js": "305777fd30b0de23942b0d6e8a65df09c34b80914538182777dfa1e012f47e26",
   "hub/market.js": "c9176c18d5102c3853ee2f6c4e075029663bea8e64d9a2983701418a703c3ad3",
   "hub/middle-income.css": "d6ee8edc88955d68fc798e4ed247954c3d0900fd11bf62fba990ad09855ed22e",
@@ -128,7 +128,7 @@
   "hub/start-numbers.js": "25ff4c93d940453dfbff5fbef207db487718d8dcb37c11cab1a447abeb9b67a3",
   "hub/step-bar.js": "2fb75c44640ac474610ef34345f6de6b698fc87fe54e7ace4b638ee64672cb17",
   "hub/strength.js": "7562c2118fb0ca732567a92e49c755b72159e46a549a1eafefb90b4f7b31a7e0",
-  "hub/templates.css": "c075a072ed4330adf2b02253f0ac4c29ae06ded1c585e09fbfcd30301724ddec",
+  "hub/templates.css": "d9f61eb8da06d1bb51747d75ea6a8b5dc2ce6db1c1757850ca0a6f9829e7926b",
   "hub/templates.js": "5b425d3522219f8b56d4d91a7af23502cd0cd3f1afa697268e0cf6b76c84f320",
   "hub/terms.js": "382446088e246d4aec607fd9e8e4978c6e888f81811cab9b12a0d964ee04e74c",
   "hub/text-fit.css": "2f9a594ab90789848a6c65c024c9490b05d731b17cf57a31bc57a2a02a67455a",

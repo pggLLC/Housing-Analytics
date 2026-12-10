@@ -489,6 +489,7 @@ html { overflow-x: clip; }
 /* Map kit (map-kit.js): anchor city labels, held at 12px on screen by --mk-k (map units per screen pixel). */
 .mk-city { transform: scale(var(--mk-k, 1.6)); }
 .mk-city-dot { fill: var(--ink); stroke: var(--halo); stroke-width: 1.5px; }
+.mk-city-bg { fill: var(--halo); opacity: .92; }
 .mk-city-name { font-size: 12px; font-weight: 600; fill: var(--ink); stroke: var(--halo); stroke-width: 3px; stroke-linejoin: round; paint-order: stroke; }
 /* Map legends (need-key, money-key, dd-legend, lb-key, pm-key) use 15px text and 16px swatches, set where each is defined. */
 /* The legend sits directly under its map. */
@@ -2137,6 +2138,8 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 .dola-disp .dola-num td.dola-up, .dola-disp .dola-num td.dola-up strong { font-weight: 700; background: color-mix(in srgb, var(--map-2) 45%, transparent); }
 .dola-disp .dola-num tbody th { font-weight: 600; }
 .dola-disp tr.dola-few { color: var(--muted); }
+/* a tinted cell keeps full ink so muted text never sits on the tint (axe color-contrast) */
+.dola-disp tr.dola-few td.dola-up { color: var(--ink); }
 .dola-disp .table-scroll { position: relative; } /* keeps the hidden "(above Colorado)" words inside the scroll box */
 .dola-disp-map { margin: 0; }
 .dola-disp-map svg { width: 100%; height: auto; max-height: 420px; display: block; }
