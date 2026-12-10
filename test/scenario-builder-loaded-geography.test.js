@@ -182,13 +182,13 @@ if (html) assert(!/statewide defaults/i.test(html), 'the failed-load path does n
   assert.equal(canvas.hidden, true, 'a failed load hides the chart again');
   assert.equal(charts, 0, 'and removes the earlier place\'s chart');
   const urlOf = (file) => (read(file).match(/'\/?(hna-scenario-builder\.html\?[^']+)'/) || [])[1];
-  // The chart audits open the full page, so they cover it where the page is
-  // full; the short public page has no chart to audit (member build runs it).
-  if (fullHere('hna-scenario-builder.html')) {
-    assert(urlOf('scripts/audit/chart-population-audit.mjs'), 'the population audit loads a place on this page');
-    assert.equal(urlOf('scripts/audit/chart-axes-audit.mjs'), urlOf('scripts/audit/chart-population-audit.mjs'),
-      'the axes audit loads the same place as the population audit');
-  }
+  // The two chart audits agree on this page: both load the same place, or
+  // (since 8 Dec 2026, when the public page became a short page with no chart)
+  // both leave it out. The public audits never open a short page.
+  const popUrl = urlOf('scripts/audit/chart-population-audit.mjs');
+  assert.equal(urlOf('scripts/audit/chart-axes-audit.mjs'), popUrl,
+    'the axes audit and the population audit must load the same place on this page, or both leave it out');
+  if (!fullHere('hna-scenario-builder.html')) assert.equal(popUrl, undefined, 'the chart audits must not open the short public page');
 
   console.log(`scenario-builder-loaded-geography: PASS (Mesa base ${expectedBase.toLocaleString()})`);
 })().catch((e) => { console.error(e); process.exit(1); });
