@@ -128,6 +128,8 @@ test:deal-calc-for-sale-feasibility
 test:deal-calc-sale-sizing
 test:deal-calc-banner-url-first
 test:deal-calc-rent-link
+test:calc-financials-link
+test:jurisdiction-boundaries
 test:fmr-benchmark-wording
 test:state-allocations-abbr
 test:deal-calc-screening-apply

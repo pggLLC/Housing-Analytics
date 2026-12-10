@@ -148,6 +148,8 @@
     "test:prop123-rental-rules": "node test/prop123-rental-rules.test.js",
     "test:rent-limit-programs": "node test/rent-limit-programs.test.js",
     "test:deal-calc-schedule": "node test/deal-calc-schedule.test.js",
+    "test:calc-financials-link": "node test/calc-financials-link.test.mjs",
+    "test:jurisdiction-boundaries": "node test/jurisdiction-boundaries.test.js",
     "test:rent-schedule": "node test/rent-schedule.test.js",
     "test:utility-allowance-basis": "node test/utility-allowance-basis.test.js",
     "test:utility-allowance-absence": "node test/utility-allowance-absence.test.mjs",
