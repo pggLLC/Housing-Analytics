@@ -1,6 +1,6 @@
 <!-- sync-banner:start -->
 > **⚠️ Superseded** — See [`FEATURE_COMPLETE.md`](FEATURE_COMPLETE.md) for the current feature status matrix.  
-> *Auto-synced 2026-12-08 by `scripts/sync-docs.mjs` · 83 pages · 1979 data files · 87 workflows*
+> *Auto-synced 2026-12-10 by `scripts/sync-docs.mjs` · 83 pages · 1979 data files · 87 workflows*
 <!-- sync-banner:end -->
 
 > **⚠️ Deprecated:** This document is superseded by [`FEATURE_COMPLETE.md`](FEATURE_COMPLETE.md), which contains the current feature status matrix.

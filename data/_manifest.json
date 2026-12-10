@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-08T18:39:53.960Z",
+    "generated_at": "2026-12-10T01:07:09.441Z",
     "root": "data/",
     "file_count": 2027,
-    "total_size_bytes": 250914178,
+    "total_size_bytes": 251034775,
     "kinds": {
       "json": 1978,
       "geojson": 35,
@@ -15,7 +15,7 @@
       "path": "_qa-status.json",
       "kind": "json",
       "size_bytes": 7515,
-      "mtime": "2026-12-08T12:53:52.590Z",
+      "mtime": "2026-12-10T01:05:53.081Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -400,8 +400,8 @@
     {
       "path": "alerts/alerts_archive.json",
       "kind": "json",
-      "size_bytes": 3940963,
-      "mtime": "2026-12-08T14:40:33.109Z",
+      "size_bytes": 4035079,
+      "mtime": "2026-12-09T17:00:24.369Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -409,7 +409,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "alerts",
-      "primary_array_length": 5898,
+      "primary_array_length": 6037,
       "primary_array_first_keys": [
         "title",
         "date",
@@ -425,7 +425,7 @@
       "path": "alerts/outlet-decisions.json",
       "kind": "json",
       "size_bytes": 5909,
-      "mtime": "2026-12-08T14:40:34.722Z",
+      "mtime": "2026-12-09T17:00:26.839Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -467,8 +467,8 @@
     {
       "path": "alerts/outlet-review.json",
       "kind": "json",
-      "size_bytes": 31267,
-      "mtime": "2026-12-08T14:47:34.613Z",
+      "size_bytes": 32021,
+      "mtime": "2026-12-09T17:07:56.672Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -476,7 +476,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "outlets",
-      "primary_array_length": 38,
+      "primary_array_length": 39,
       "primary_array_first_keys": [
         "id",
         "name",
@@ -492,7 +492,7 @@
       "path": "alerts/owner-news.json",
       "kind": "json",
       "size_bytes": 324,
-      "mtime": "2026-12-08T14:40:34.244Z",
+      "mtime": "2026-12-09T17:00:26.238Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -648,8 +648,8 @@
     {
       "path": "audit/chfa-qap-watch.json",
       "kind": "json",
-      "size_bytes": 3570693,
-      "mtime": "2026-11-25T15:38:47.060Z",
+      "size_bytes": 3570067,
+      "mtime": "2026-12-09T18:59:47.102Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -666,7 +666,7 @@
       ],
       "key_count": 11,
       "primary_array_key": "documents",
-      "primary_array_length": 118,
+      "primary_array_length": 119,
       "primary_array_first_keys": [
         "url",
         "title",
@@ -685,8 +685,8 @@
     {
       "path": "audit/funding-watch.json",
       "kind": "json",
-      "size_bytes": 732473,
-      "mtime": "2026-12-08T17:07:32.685Z",
+      "size_bytes": 738538,
+      "mtime": "2026-12-09T19:22:02.814Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -706,7 +706,7 @@
       ],
       "key_count": 16,
       "primary_array_key": "federal_notices",
-      "primary_array_length": 711,
+      "primary_array_length": 712,
       "primary_array_first_keys": [
         "key",
         "source",
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-08T16:51:42.758Z",
+      "mtime": "2026-12-10T01:07:04.316Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -1175,7 +1175,7 @@
       "path": "census-multifamily-co.json",
       "kind": "json",
       "size_bytes": 118702,
-      "mtime": "2026-12-08T18:39:50.844Z",
+      "mtime": "2026-12-09T21:13:01.191Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -1291,7 +1291,7 @@
       "path": "co-county-demographics.json",
       "kind": "json",
       "size_bytes": 49065,
-      "mtime": "2026-12-08T18:39:48.428Z",
+      "mtime": "2026-12-09T21:12:58.961Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -6662,7 +6662,7 @@
       "path": "discovery-reports/latest.json",
       "kind": "json",
       "size_bytes": 310892,
-      "mtime": "2026-12-08T12:53:52.699Z",
+      "mtime": "2026-12-10T01:05:53.201Z",
       "shape": "object",
       "keys": [
         "scanTimestamp",
@@ -6877,8 +6877,8 @@
     {
       "path": "fred-data.json",
       "kind": "json",
-      "size_bytes": 1316525,
-      "mtime": "2026-12-08T16:50:40.130Z",
+      "size_bytes": 1316856,
+      "mtime": "2026-12-09T18:59:13.653Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -37414,7 +37414,7 @@
       "path": "manifest.json",
       "kind": "json",
       "size_bytes": 257558,
-      "mtime": "2026-12-08T16:50:40.476Z",
+      "mtime": "2026-12-10T01:05:53.561Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39589,7 +39589,7 @@
       "path": "multifamily-inventory-co.json",
       "kind": "json",
       "size_bytes": 102932,
-      "mtime": "2026-12-08T18:39:50.934Z",
+      "mtime": "2026-12-09T21:13:01.273Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -39647,7 +39647,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16274,
-      "mtime": "2026-12-08T16:51:45.201Z",
+      "mtime": "2026-12-10T01:07:06.670Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39671,7 +39671,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-08T16:51:44.638Z",
+      "mtime": "2026-12-10T01:07:06.141Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
@@ -42160,8 +42160,8 @@
     {
       "path": "policy/housing-events.json",
       "kind": "json",
-      "size_bytes": 154741,
-      "mtime": "2026-12-08T14:47:34.540Z",
+      "size_bytes": 154316,
+      "mtime": "2026-12-09T17:07:56.592Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -42171,7 +42171,7 @@
       ],
       "key_count": 4,
       "primary_array_key": "past",
-      "primary_array_length": 337,
+      "primary_array_length": 336,
       "primary_array_first_keys": [
         "title",
         "start",
@@ -43197,8 +43197,8 @@
     {
       "path": "policy_briefs.json",
       "kind": "json",
-      "size_bytes": 960975,
-      "mtime": "2026-12-08T14:47:29.324Z",
+      "size_bytes": 979117,
+      "mtime": "2026-12-09T17:07:50.864Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43210,7 +43210,7 @@
       ],
       "key_count": 6,
       "primary_array_key": "stories",
-      "primary_array_length": 682,
+      "primary_array_length": 695,
       "primary_array_first_keys": [
         "title",
         "source",
@@ -43282,8 +43282,8 @@
     {
       "path": "polymarket-data.json",
       "kind": "json",
-      "size_bytes": 20504,
-      "mtime": "2026-12-08T17:05:10.820Z",
+      "size_bytes": 20513,
+      "mtime": "2026-12-09T19:18:52.863Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -43302,8 +43302,8 @@
     {
       "path": "polymarket-history.json",
       "kind": "json",
-      "size_bytes": 276896,
-      "mtime": "2026-12-08T17:05:10.860Z",
+      "size_bytes": 279127,
+      "mtime": "2026-12-09T19:18:52.910Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43311,7 +43311,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "rows",
-      "primary_array_length": 235,
+      "primary_array_length": 236,
       "primary_array_first_keys": [
         "date",
         "events"

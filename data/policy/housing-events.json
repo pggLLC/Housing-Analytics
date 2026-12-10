@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated": "2026-12-08T14:47:34Z",
-    "as_of": "2026-12-08",
+    "generated": "2026-12-09T17:07:56Z",
+    "as_of": "2026-12-09",
     "horizon_days": 120,
     "past_days": 365,
     "categories": {
@@ -4381,18 +4381,6 @@
       "url": "https://www.chfainfo.com/rental-housing/chfareach/chfareach-calendar/chfareach-meeting-chfa-s-annual-submission-requirements-using-nextgen-and-insight-webinar-12-09-2025",
       "source": "chfa",
       "category": "compliance"
-    },
-    {
-      "title": "In Person: Colorado Affordable Housing Preservation Summit 2025",
-      "start": "2025-12-08",
-      "end": null,
-      "time": "08:30",
-      "location": "University of Denver - Community Commons, Denver",
-      "online": false,
-      "organizer": "CHFA",
-      "url": "https://web.cvent.com/event/3ec957a1-7bcc-48f8-b920-003915b80b2a/summary",
-      "source": "chfa",
-      "category": "other"
     }
   ]
 }
