@@ -32,6 +32,8 @@
  * (data/polymarket-curated.json, #2063). Missing responses preserve only their
  * old entries, marked stale and unavailable. A settled market disappears from
  * the page on its own: no hand edit, and no red main while someone makes one.
+ * The cache is judged at its save time; a market that ends between fetch runs
+ * is hidden by the page itself, so the fetch schedule cannot turn main red.
  */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -80,7 +82,15 @@ assert(!isResolved(null), 'missing prices are not a settled market');
 
 assert(slugs.length > 0, 'the cached payload has no events at all');
 
-const now = new Date();
+// Judged at the cache's own save time, not the wall clock. The fetcher drops a
+// market once its end date passes, but it runs about daily and has gone up to
+// three days between runs, so a market can end after the last run. Checked
+// against the wall clock, that turned main red on the fetch schedule (the
+// October and December Fed decisions, 10 Dec 2026) although no visitor saw
+// an ended market: the page hides those itself, which the render cases below
+// check. What the fetcher owes is a cache that was clean when it was written.
+const savedAt = new Date(data.updated);
+assert(!Number.isNaN(savedAt.getTime()), `the cache records when it was saved: ${data.updated}`);
 const stale = [];
 for (const slug of slugs) {
   const e = events[slug];
@@ -90,11 +100,11 @@ for (const slug of slugs) {
   if (e.closed === true) { stale.push(`${slug} (closed)`); continue; }
   if (e.endDate) {
     const end = new Date(e.endDate);
-    if (!Number.isNaN(end.getTime()) && end < now) stale.push(`${slug} (ended ${e.endDate.slice(0, 10)})`);
+    if (!Number.isNaN(end.getTime()) && end < savedAt) stale.push(`${slug} (ended ${e.endDate.slice(0, 10)})`);
   }
 }
 assert.deepEqual(stale, [],
-  `the published cache contains settled or expired markets: ${stale.join(', ')}`);
+  `the cache saved ${data.updated} holds markets that had already settled or ended: ${stale.join(', ')}`);
 
 for (const slug of slugs) {
   assert('endDate' in events[slug],
@@ -382,6 +392,30 @@ async function render(cache, live, curatedOverride) {
       assert(settled.document.getElementById(id).textContent.includes(Math.round(prob * 100) + '%'), `${slug} still renders`);
     }
   } finally { settled.dom.window.close(); }
+
+  // A market ends after the last fetch: the cache still holds it, with its end
+  // date passed. The page drops it the way it drops a settled one, while a
+  // market ending later today still shows. Dates are fixed far in the past or
+  // set from the clock, so this holds whenever it runs.
+  const endedFixtures = Object.fromEntries(Object.entries(fixtures)
+    .map(([slug, entry]) => [slug, { ...entry, closed: false, endDate: '2099-12-31T23:59:00Z' }]));
+  endedFixtures[recessionSlug].endDate = '2000-01-01T00:00:00Z';
+  endedFixtures[fedSlug].endDate = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+  const ended = await render({ events: endedFixtures, dropped_settled: [] }, {});
+  try {
+    const panel = ended.document.getElementById('polymarket-section');
+    assert.equal(panel.querySelector(`[data-pm-slug="${recessionSlug}"]`), null, 'an ended market keeps no card');
+    assert.equal(ended.document.getElementById('pm-recession'), null, 'an ended market keeps no headline tile');
+    assert.equal(ended.document.getElementById('pm-co-recession').textContent, '35%',
+      'the 2027 recession market fills the Colorado tile once the 2026 one ends');
+    assert.deepEqual(ended.requests, [], 'an ended market is not fetched live');
+    assert.equal(panel.querySelectorAll('a.hp-binary-card').length, curated.length - 1);
+    assert.equal(ended.document.getElementById('pm-fed-oct').textContent, '72%',
+      'a market ending later today still shows');
+    for (const [slug, id, , prob] of cardCases.filter(([slug]) => slug !== recessionSlug)) {
+      assert(ended.document.getElementById(id).textContent.includes(Math.round(prob * 100) + '%'), `${slug} still renders`);
+    }
+  } finally { ended.dom.window.close(); }
 
   // A section whose only market settles shows its empty state, not a blank grid.
   const mortgageSlug = 'will-the-30-year-mortgage-rate-hit-in-2026';
