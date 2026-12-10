@@ -8,10 +8,13 @@
 // allowance. This mounts the real component on the real CHFA rent file and
 // checks the net-rent cell against computeLihtcMaxRent for each case.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 
 const read = (p) => readFileSync(p, 'utf8');
+// The market page's rent comparison (js/components/subject-rent-comparison.js) is member code since 8 Dec 2026: its
+// checks run in the member build; the subject project and CHFA limits run here.
+const RC_HERE = existsSync('js/components/subject-rent-comparison.js');
 const chfaJson = JSON.parse(read('data/chfa-income-rent-limits-2026.json'));
 let hudJson = null;
 try { hudJson = JSON.parse(read('data/hud-fmr-income-limits.json')); } catch (_) { /* optional */ }
@@ -107,12 +110,12 @@ const src = read('js/components/subject-project.js');
 const seeds = [...src.matchAll(/utility_allowance:\s*([^,}\s]+)/g)].map((m) => m[1]);
 assert(seeds.length >= 5, `expected the add-row button and presets to seed rows, found ${seeds.length}`);
 assert.deepEqual(seeds.filter((v) => v !== 'null'), [], 'every seeded row must start with utility_allowance: null');
-for (const f of ['js/components/subject-project.js', 'js/components/subject-rent-comparison.js']) {
+for (const f of ['js/components/subject-project.js', 'js/components/subject-rent-comparison.js'].filter(existsSync)) {
   assert(!/utility_allowance\s*\|\|\s*0/.test(read(f)), `${f} coerces a blank utility allowance to 0`);
 }
 
 // ── 4. Rent comparison shows an entered $0, and — for blank ────────────────
-{
+if (RC_HERE) {
   const w = mountWith({ county_fips: county, unit_mix: [
     { bedrooms: '2BR', ami_tier: 60, count: 4, proposed_gross_rent: 1200, utility_allowance: 0 },
     { bedrooms: '2BR', ami_tier: 60, count: 4, proposed_gross_rent: 1200, utility_allowance: null }
@@ -138,7 +141,7 @@ for (const f of ['js/components/subject-project.js', 'js/components/subject-rent
 }
 
 // ── 5. Both tables carry module provenance and fee-adjusted net rents ──────
-{
+if (RC_HERE) {
   const w = mountWith({ county_fips: county, unit_mix: [
     { bedrooms: '2BR', ami_tier: 60, count: 4, utility_allowance: 150, fees: 40 },
     { bedrooms: '2BR', ami_tier: 60, count: 4, utility_allowance: GROSS + 1 },

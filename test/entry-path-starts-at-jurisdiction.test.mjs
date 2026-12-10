@@ -57,13 +57,17 @@ const test = (name, fn) => {
 };
 
 console.log('entry-path-starts-at-jurisdiction');
+// The member tools left this repo for coho-backend on 8 Dec 2026; this repo keeps a short free page at each address
+// (marked by data-member-link), without the rail. The member build checks the full pages' rails.
+const isShort = (f) => /<a\b[^>]*\bdata-member-link\b/.test(read(f));
 
 const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
 const railed = pages.filter((f) => read(f).includes('class="wf-step'));
 
 test('the scan finds the hard-coded rails', () => {
   // Without this, every assertion below passes by finding nothing.
-  assert.ok(railed.length >= 10,
+  const shortRailPages = ['lihtc-opportunity-finder.html', 'hna-comparative-analysis.html'].filter(isShort).length;
+  assert.ok(railed.length >= 10 - shortRailPages,
     `only ${railed.length} pages carry a rail; the markup has changed shape and this guard is now blind`);
 });
 
@@ -114,7 +118,7 @@ test('the finder is still on the path, as part of step 1', () => {
   // (4 Dec 2026) it is part of step 1: its own rail marks step 1 as the step it
   // belongs to, and step 1's page links to it.
   assert.ok(fs.existsSync(path.join(ROOT, FINDER)), `${FINDER} is gone`);
-  assert.ok(/<div class="wf-step[^"]*wf-step--active"[^>]*data-step="1"/.test(read(FINDER)),
+  if (!isShort(FINDER)) assert.ok(/<div class="wf-step[^"]*wf-step--active"[^>]*data-step="1"/.test(read(FINDER)),
     'the finder\'s rail no longer marks step 1 as the step it is part of');
   assert.ok(read(JURIS).includes(`href="${FINDER}"`),
     `step 1 (${JURIS}) no longer links the finder; it has fallen off the path`);

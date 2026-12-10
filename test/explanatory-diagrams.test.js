@@ -196,6 +196,9 @@ test('with no jurisdiction there is no path strip to invent', () => {
 /* 4 ── score tree ──────────────────────────────────────────────────────── */
 const params = json('data/paper/model-parameters.json').ranking;
 const methods = new JSDOM(read('methods.html')).window.document;
+// methods.html is a short member page in the public tree (data-member-link);
+// its score tree and the injector run in the member build.
+const METHODS_FULL = !methods.querySelector('[data-member-link]');
 // methods.html is generated: a PR commits only the empty placeholder and CI
 // fills it. So the tree is built here, into a copy, by the same injector.
 function builtTree() {
@@ -210,12 +213,13 @@ function builtTree() {
 }
 const pct = (w) => `${Math.round(w * 100)}%`;
 
-test('methods.html keeps the score-tree placeholder the injector fills', () => {
+if (!METHODS_FULL) console.log('  ~ score tree — methods.html is member code, runs in the member build');
+if (METHODS_FULL) test('methods.html keeps the score-tree placeholder the injector fills', () => {
   assert.ok(methods.querySelector('figure.diagram[data-figure-block="ranking-tree"]'),
     'methods.html has no ranking-tree placeholder');
 });
 
-test('every Table 3 weight appears in the score tree on its own factor', () => {
+if (METHODS_FULL) test('every Table 3 weight appears in the score tree on its own factor', () => {
   const tree = builtTree();
   assert.ok(tree, 'the injector left no ranking-tree figure');
   const want = Object.assign({}, params.community_need_weights, params.opportunity_weights, params.axis_weights);
@@ -509,7 +513,7 @@ test('the Deal Calculator loads the diagrams before the calculator publishes a r
 test('no diagram is an svg[role=img] inside .chart-card', () => {
   const pages = {
     'lihtc-guide-for-stakeholders.html': guide,
-    'methods.html': methods,
+    ...(METHODS_FULL ? { 'methods.html': methods } : {}),
     'select-jurisdiction.html': new JSDOM(sjHtml).window.document,
     'land-value.html': landDoc,
     'hna-what-to-do.html': hnaDocs[1][1],

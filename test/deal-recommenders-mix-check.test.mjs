@@ -20,13 +20,15 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const { fullHere } = createRequire(import.meta.url)('./helpers/member-code.js');  // member code since 8 Dec 2026: checked where it is
 const require = createRequire(import.meta.url);
 const P = require(join(ROOT, 'js/lihtc-deal-predictor.js'));
 const E = require(join(ROOT, 'js/lihtc-deal-predictor-enhanced.js'));
 const M = require(join(ROOT, 'js/mix-check.js'));
 const R = require(join(ROOT, 'js/lihtc-concept-card-renderer.js'));
-const Bridge = require(join(ROOT, 'js/hna/hna-market-bridge.js'));
-const Fit = require(join(ROOT, 'js/market-analysis/housing-needs-fit-analyzer.js'));
+// The bridge and fit analyzer are member code since 8 Dec 2026: their checks run where they are.
+const Bridge = fullHere('js/hna/hna-market-bridge.js') != null ? require(join(ROOT, 'js/hna/hna-market-bridge.js')) : null;
+const Fit = fullHere('js/market-analysis/housing-needs-fit-analyzer.js') != null ? require(join(ROOT, 'js/market-analysis/housing-needs-fit-analyzer.js')) : null;
 const read = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 const src = (p) => readFileSync(join(ROOT, p), 'utf8');
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -59,7 +61,7 @@ ok(overlapped > 10, 'the scan must find counties where summing the cumulative fi
 ok(P.amiShortfallFromCounty({ gap_units_minus_households_le_ami_pct: {} }) === null && P.amiShortfallFromCounty(null) === null, 'no gap figures: null, not zeros');
 
 // Every caller uses the conversion, not the raw cumulative values.
-for (const f of ['js/deal-calculator.js', 'js/pma-ui-controller.js', 'test/lihtc-deal-predictor-backtest.test.js']) {
+for (const f of ['js/deal-calculator.js', 'js/pma-ui-controller.js', 'test/lihtc-deal-predictor-backtest.test.js'].filter((f) => fullHere(f) != null)) {
   ok(/amiShortfallFromCounty\(/.test(src(f)), `${f} must convert the cumulative gap with amiShortfallFromCounty`);
   ok(!/ami50UnitsNeeded\s*[=:][^;\n]*-\(\s*g(aps)?\['50'\]/.test(src(f)), `${f} must not pass the cumulative ≤50% figure as the 31–50% band`);
 }
@@ -131,38 +133,41 @@ ok(html.includes(escHtml(mc.sentence)) && html.includes('Renters the homes-short
 ok(html.includes("Mix tested (homes by AMI level, each at its bedroom size's rent limit): " + ['30', '40', '50', '60'].filter((t) => units[t] > 0).map((t) => units[t] + ' at ' + t + '%').join(', ')), 'the tested mix shown must be the recommended AMI mix');
 ok(/Not available: CHFA underwriting rule not on file: pupa/.test(R.mixCheckHtml(stop)), 'card shows why the pencil is missing');
 ok(!R.mixCheckHtml({ notes: ['<b>x</b>'], sentence: null }).includes('<b>x'), 'notes are escaped');
-ok(/mixCheckHtml\(rec\.mixCheck\)/.test(src('js/deal-calculator.js')) && /_mixCheckFallbackHtml\(rec\.mixCheck\)/.test(src('js/pma-ui-controller.js')), 'both concept cards render rec.mixCheck');
+ok(/mixCheckHtml\(rec\.mixCheck\)/.test(src('js/deal-calculator.js')), 'the Deal Calculator concept card renders rec.mixCheck');
+if (fullHere('js/pma-ui-controller.js') != null) ok(/_mixCheckFallbackHtml\(rec\.mixCheck\)/.test(src('js/pma-ui-controller.js')), 'the Market Analysis concept card renders rec.mixCheck');
 
 // 5. Enhanced wrapper carries the pencil and notes into its summary.
 const enh = E.predictEnhanced(gunInputs);
 ok(enh.summary.includes(mc.sentence) && enh.summary.includes(mc.notes[0]), 'enhanced summary must carry the pencil sentence and need notes');
 
 // 6. Bridge: cumulative input is banded, CHAS burden adds segments and notes.
-const prof = Bridge.buildNeedProfile({ ami30Cumulative: 357, ami50Cumulative: 0, ami60Cumulative: 0, future_units_needed_20yr: 594 }, null, { chas: files.countyChas.records.find((r) => r.fips === '08051'), ruralResort: true });
-ok(prof.affordabilityGap.totalUndersupply === 357 && prof.affordabilityGap.ami50UnitsNeeded === 0, 'bridge must not sum cumulative figures (total 357, not 357 + 0 + 0 counted per band)');
-const prof2 = Bridge.buildNeedProfile({ ami30Cumulative: 100, ami50Cumulative: 150, ami60Cumulative: 160 }, null);
-ok(prof2.affordabilityGap.totalUndersupply === 160 && prof2.affordabilityGap.ami50UnitsNeeded === 50, 'bridge total must be the ≤60% shortfall, not 410');
-ok(prof.prioritySegments.some((s) => s.band === '31to50' && s.burdenedHouseholds === burd3150), 'bridge must add the burdened 31–50% band from CHAS');
-ok(prof.needNotes.some((n) => /20-year need \(594 homes\)/.test(n)) && prof.workforce, 'bridge must carry the 20-year and workforce notes');
-{
-  const g1 = Bridge.buildNeedProfile({ ami30Cumulative: null, ami50Cumulative: 100, ami60Cumulative: 120 }, null).affordabilityGap;
-  ok(g1.ami50UnitsNeeded === null && g1.ami60UnitsNeeded === null && g1.totalUndersupply === 120, 'bridge: an unknown 30% threshold leaves the higher bands unknown; total is the largest known shortfall');
-  const g2 = Bridge.buildNeedProfile({ ami30Cumulative: 40, ami50Cumulative: null, ami60Cumulative: 90 }, null).affordabilityGap;
-  ok(g2.ami30UnitsNeeded === 40 && g2.ami50UnitsNeeded === null && g2.ami60UnitsNeeded === null && g2.totalUndersupply === 90, 'bridge: an unknown 50% threshold leaves the 51-60% band unknown');
-}
-ok(Bridge.toDealInputs(prof).amiGapCumulative['30'] === 357, 'bridge hands the cumulative figures to the predictor');
-ok(Bridge.buildNeedProfile({ ami30UnitsNeeded: 10 }, null).prioritySegments.every((s) => !s.band), 'no CHAS record: no burden segments');
+if (Bridge && Fit) {
+  const prof = Bridge.buildNeedProfile({ ami30Cumulative: 357, ami50Cumulative: 0, ami60Cumulative: 0, future_units_needed_20yr: 594 }, null, { chas: files.countyChas.records.find((r) => r.fips === '08051'), ruralResort: true });
+  ok(prof.affordabilityGap.totalUndersupply === 357 && prof.affordabilityGap.ami50UnitsNeeded === 0, 'bridge must not sum cumulative figures (total 357, not 357 + 0 + 0 counted per band)');
+  const prof2 = Bridge.buildNeedProfile({ ami30Cumulative: 100, ami50Cumulative: 150, ami60Cumulative: 160 }, null);
+  ok(prof2.affordabilityGap.totalUndersupply === 160 && prof2.affordabilityGap.ami50UnitsNeeded === 50, 'bridge total must be the ≤60% shortfall, not 410');
+  ok(prof.prioritySegments.some((s) => s.band === '31to50' && s.burdenedHouseholds === burd3150), 'bridge must add the burdened 31–50% band from CHAS');
+  ok(prof.needNotes.some((n) => /20-year need \(594 homes\)/.test(n)) && prof.workforce, 'bridge must carry the 20-year and workforce notes');
+  {
+    const g1 = Bridge.buildNeedProfile({ ami30Cumulative: null, ami50Cumulative: 100, ami60Cumulative: 120 }, null).affordabilityGap;
+    ok(g1.ami50UnitsNeeded === null && g1.ami60UnitsNeeded === null && g1.totalUndersupply === 120, 'bridge: an unknown 30% threshold leaves the higher bands unknown; total is the largest known shortfall');
+    const g2 = Bridge.buildNeedProfile({ ami30Cumulative: 40, ami50Cumulative: null, ami60Cumulative: 90 }, null).affordabilityGap;
+    ok(g2.ami30UnitsNeeded === 40 && g2.ami50UnitsNeeded === null && g2.ami60UnitsNeeded === null && g2.totalUndersupply === 90, 'bridge: an unknown 50% threshold leaves the 51-60% band unknown');
+  }
+  ok(Bridge.toDealInputs(prof).amiGapCumulative['30'] === 357, 'bridge hands the cumulative figures to the predictor');
+  ok(Bridge.buildNeedProfile({ ami30UnitsNeeded: 10 }, null).prioritySegments.every((s) => !s.band), 'no CHAS record: no burden segments');
 
-// 7. Fit analyzer: predictor counts are counts, and the burden and pencil reach its gaps.
-const fit = Fit.analyzeHousingNeedsFit(prof, rec, { proposedUnits: 44 });
-ok(fit.needCoverage && fit.paysItsWay === true && fit.needNotes === mc.notes, 'fit carries the pencil verdict and need notes');
-const fitCov = Fit.analyzeHousingNeedsFit({ geography: { name: 'x' }, affordabilityGap: { ami30UnitsNeeded: 357 } }, { suggestedAMIMix: { ami30: 26, ami40: 4, ami50: 7, ami60: 7 }, suggestedUnitMix: { twoBR: 44 } });
-ok(fitCov.alignmentPoints[0].startsWith('28 units at 30% AMI'), 'fit must read 26 + half of 4 units, not 26% of 44 (' + fitCov.alignmentPoints[0] + ')');
-const noDeep = Object.assign({}, rec, { suggestedAMIMix: { ami30: 22, ami40: 0, ami50: 0, ami60: 22 } });
-ok(Fit.analyzeHousingNeedsFit(prof, Object.assign(noDeep, { mixCheck: mc }), { proposedUnits: 44 }).gaps.some((g) => /31–50% AMI pay more than 30% of income, and this mix has no 40–50% AMI units/.test(g)), 'a mix with no 40–50% units must name the burdened 31–50% renters');
+  // 7. Fit analyzer: predictor counts are counts, and the burden and pencil reach its gaps.
+  const fit = Fit.analyzeHousingNeedsFit(prof, rec, { proposedUnits: 44 });
+  ok(fit.needCoverage && fit.paysItsWay === true && fit.needNotes === mc.notes, 'fit carries the pencil verdict and need notes');
+  const fitCov = Fit.analyzeHousingNeedsFit({ geography: { name: 'x' }, affordabilityGap: { ami30UnitsNeeded: 357 } }, { suggestedAMIMix: { ami30: 26, ami40: 4, ami50: 7, ami60: 7 }, suggestedUnitMix: { twoBR: 44 } });
+  ok(fitCov.alignmentPoints[0].startsWith('28 units at 30% AMI'), 'fit must read 26 + half of 4 units, not 26% of 44 (' + fitCov.alignmentPoints[0] + ')');
+  const noDeep = Object.assign({}, rec, { suggestedAMIMix: { ami30: 22, ami40: 0, ami50: 0, ami60: 22 } });
+  ok(Fit.analyzeHousingNeedsFit(prof, Object.assign(noDeep, { mixCheck: mc }), { proposedUnits: 44 }).gaps.some((g) => /31–50% AMI pay more than 30% of income, and this mix has no 40–50% AMI units/.test(g)), 'a mix with no 40–50% units must name the burdened 31–50% renters');
+}
 
 // 8. Pages load the shared module before its consumers.
-for (const page of ['deal-calculator.html', 'market-analysis.html']) {
+for (const page of ['deal-calculator.html', 'market-analysis.html'].filter((p) => fullHere(p) != null)) {
   const h = src(page);
   const i = h.indexOf('src="js/mix-check.js"'), j = h.indexOf('src="js/lihtc-deal-predictor.js"');
   ok(i > -1 && i < j, `${page} must load js/mix-check.js before the predictor`);

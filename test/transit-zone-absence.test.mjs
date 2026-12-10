@@ -35,7 +35,10 @@ const json = (p) => JSON.parse(read(p));
 const TZ = require('../js/transit-zone.js');
 const Contract = require('../js/workflow/recommendation-contract.js');
 const Page = require('../js/workflow/recommendation-page.js');
-const STZ = require('../js/project-market-study/study-transit-zone.js');
+// The PMA site gate (js/market-analysis.js) and the for-sale study are member code since 8 Dec 2026: their sweeps run
+// in the member build. The other surfaces are swept here.
+const here = (p) => fs.existsSync(path.join(ROOT, p));
+const STZ = here('js/project-market-study/study-transit-zone.js') ? require('../js/project-market-study/study-transit-zone.js') : null;
 
 const stops = json('data/amenities/transit_stops_statewide_co.geojson');
 const byGeo = json('data/hna/transit-zone-by-geography.json');
@@ -173,72 +176,74 @@ for (const [condition, args] of [
   });
 }
 
-// ── js/market-analysis.js — the PMA site gate ──────────────────────────────
-const GATE = 'js/market-analysis.js';
-const gateSrc = (read(GATE).match(/  var _tzMapStatus = null[\s\S]*?\n  function _renderTransitZoneGate[\s\S]*?\n  \}\n/) || [])[0];
-assert.ok(gateSrc, 'the PMA transit gate is gone — this sweep is checking nothing');
-function runGate(lat, lon, o = {}) {
-  const dom = new JSDOM('<!doctype html><div id="pmaTransitZoneGate" hidden></div>');
-  const dc = { calls: [] };
-  const ctx = {
-    window: { TransitZone: o.noHelper ? undefined
-                : { create: (x) => TZ.create(Object.assign({ now: o.now || FRESH }, x)), fundingPath: TZ.fundingPath },
-              __DealCalc: { setTransitZoneContext: (r) => dc.calls.push(r) } },
-    document: dom.window.document,
-    el: (id) => dom.window.document.getElementById(id),
-    _rawLayerData: { transitStops: o.noStops ? undefined : stops },
-    siteLatLng: null, _requestTodStops: () => {}, fetch: () => new Promise(() => {}),
-  };
-  vm.createContext(ctx);
-  vm.runInContext(gateSrc + `
-    _tzMapStatus = ${JSON.stringify(o.mapStatus === undefined ? mapStatus : o.mapStatus)};
-    _tzMapStatusState = ${JSON.stringify(o.state || 'ok')};
-    _tzStopsFailed = ${!!o.stopsFailed};
-    _tzZones = ${JSON.stringify(o.zones || null)};
-    _tzZonesState = ${JSON.stringify(o.zonesState || 'idle')};
-    var __r = _renderTransitZoneGate(${lat}, ${lon});`, ctx);
-  return { r: ctx.__r, box: dom.window.document.getElementById('pmaTransitZoneGate'), dc };
-}
-for (const [condition, o, lat, lon] of [
-  ['stop data failed to load', { noStops: true, stopsFailed: true }, ...UNION],
-  ['zone-map status failed to load', { state: 'failed' }, ...UNION],
-  ['zone helper missing', { noHelper: true }, ...UNION],
-  ['stop data stale', { now: STALE }, ...UNION],
-  ['site outside Colorado', {}, 38.58, -121.5],
-  ['OEDIT zone file failed to load', { mapStatus: published, zonesState: 'failed' }, 38.82, -102.35],
-]) {
-  await check(GATE, condition, () => {
-    const { box, dc } = runGate(lat, lon, o);
-    const state = box.getAttribute('data-tz-state');
-    if (condition === 'OEDIT zone file failed to load') {
-      // The stop screen still answers; the official map must not.
-      assert.equal(box.querySelector('[data-tz-designation]').getAttribute('data-tz-designation'), 'provisional');
-      assert.doesNotMatch(box.textContent, /Soft funding stack|Outside every|official_/i);
-      return;
-    }
-    assert.equal(state, 'unavailable', `gate state ${state}`);
-    const program = box.querySelector('[data-thiz-qualified]');
-    if (program) assert.equal(program.dataset.thizQualified, 'null');
-    else assert.match(box.textContent, /unknown|unavailable/i);
-    clean(box.textContent, GATE);
-    assert.ok(dc.calls.length && dc.calls.every((r) => TZ.fundingPath(r) === null), 'the deal calculator was offered the credit');
-  });
-}
+if (here('js/market-analysis.js')) {
+  // ── js/market-analysis.js — the PMA site gate ──────────────────────────────
+  const GATE = 'js/market-analysis.js';
+  const gateSrc = (read(GATE).match(/  var _tzMapStatus = null[\s\S]*?\n  function _renderTransitZoneGate[\s\S]*?\n  \}\n/) || [])[0];
+  assert.ok(gateSrc, 'the PMA transit gate is gone — this sweep is checking nothing');
+  function runGate(lat, lon, o = {}) {
+    const dom = new JSDOM('<!doctype html><div id="pmaTransitZoneGate" hidden></div>');
+    const dc = { calls: [] };
+    const ctx = {
+      window: { TransitZone: o.noHelper ? undefined
+                  : { create: (x) => TZ.create(Object.assign({ now: o.now || FRESH }, x)), fundingPath: TZ.fundingPath },
+                __DealCalc: { setTransitZoneContext: (r) => dc.calls.push(r) } },
+      document: dom.window.document,
+      el: (id) => dom.window.document.getElementById(id),
+      _rawLayerData: { transitStops: o.noStops ? undefined : stops },
+      siteLatLng: null, _requestTodStops: () => {}, fetch: () => new Promise(() => {}),
+    };
+    vm.createContext(ctx);
+    vm.runInContext(gateSrc + `
+      _tzMapStatus = ${JSON.stringify(o.mapStatus === undefined ? mapStatus : o.mapStatus)};
+      _tzMapStatusState = ${JSON.stringify(o.state || 'ok')};
+      _tzStopsFailed = ${!!o.stopsFailed};
+      _tzZones = ${JSON.stringify(o.zones || null)};
+      _tzZonesState = ${JSON.stringify(o.zonesState || 'idle')};
+      var __r = _renderTransitZoneGate(${lat}, ${lon});`, ctx);
+    return { r: ctx.__r, box: dom.window.document.getElementById('pmaTransitZoneGate'), dc };
+  }
+  for (const [condition, o, lat, lon] of [
+    ['stop data failed to load', { noStops: true, stopsFailed: true }, ...UNION],
+    ['zone-map status failed to load', { state: 'failed' }, ...UNION],
+    ['zone helper missing', { noHelper: true }, ...UNION],
+    ['stop data stale', { now: STALE }, ...UNION],
+    ['site outside Colorado', {}, 38.58, -121.5],
+    ['OEDIT zone file failed to load', { mapStatus: published, zonesState: 'failed' }, 38.82, -102.35],
+  ]) {
+    await check(GATE, condition, () => {
+      const { box, dc } = runGate(lat, lon, o);
+      const state = box.getAttribute('data-tz-state');
+      if (condition === 'OEDIT zone file failed to load') {
+        // The stop screen still answers; the official map must not.
+        assert.equal(box.querySelector('[data-tz-designation]').getAttribute('data-tz-designation'), 'provisional');
+        assert.doesNotMatch(box.textContent, /Soft funding stack|Outside every|official_/i);
+        return;
+      }
+      assert.equal(state, 'unavailable', `gate state ${state}`);
+      const program = box.querySelector('[data-thiz-qualified]');
+      if (program) assert.equal(program.dataset.thizQualified, 'null');
+      else assert.match(box.textContent, /unknown|unavailable/i);
+      clean(box.textContent, GATE);
+      assert.ok(dc.calls.length && dc.calls.every((r) => TZ.fundingPath(r) === null), 'the deal calculator was offered the credit');
+    });
+  }
 
-// Still loading: nothing is known yet, so the gate says it is checking and
-// offers the calculator nothing.
-for (const [condition, o, lat, lon] of [
-  ['loading: stop data not arrived yet', { noStops: true }, ...UNION],
-  ['loading: zone-map status in flight', { state: 'loading' }, ...UNION],
-  ['loading: OEDIT zone file in flight', { mapStatus: published, zonesState: 'loading' }, 38.82, -102.35],
-]) {
-  await check(GATE, condition, () => {
-    const { box, dc } = runGate(lat, lon, o);
-    assert.equal(box.getAttribute('data-tz-state'), 'loading');
-    assert.match(box.textContent, /checking/);
-    clean(box.textContent, GATE);
-    assert.ok(dc.calls.length && dc.calls.every((r) => r === null || r.program.qualified === null), 'a loading gate handed the deal calculator a result');
-  });
+  // Still loading: nothing is known yet, so the gate says it is checking and
+  // offers the calculator nothing.
+  for (const [condition, o, lat, lon] of [
+    ['loading: stop data not arrived yet', { noStops: true }, ...UNION],
+    ['loading: zone-map status in flight', { state: 'loading' }, ...UNION],
+    ['loading: OEDIT zone file in flight', { mapStatus: published, zonesState: 'loading' }, 38.82, -102.35],
+  ]) {
+    await check(GATE, condition, () => {
+      const { box, dc } = runGate(lat, lon, o);
+      assert.equal(box.getAttribute('data-tz-state'), 'loading');
+      assert.match(box.textContent, /checking/);
+      clean(box.textContent, GATE);
+      assert.ok(dc.calls.length && dc.calls.every((r) => r === null || r.program.qualified === null), 'a loading gate handed the deal calculator a result');
+    });
+  }
 }
 
 // ── js/deal-calculator.js — the funding line ───────────────────────────────
@@ -399,160 +404,162 @@ for (const [condition, fetchImpl, geoid, now, o] of [
   await pending;
 }
 
-// ── js/project-market-study/study-transit-zone.js ──────────────────────────
-const STUDY = 'js/project-market-study/study-transit-zone.js';
-for (const [condition, args] of [
-  ['example study, no jurisdiction', [null, byGeo, mapStatus, FRESH_AREA, TZ]],
-  ['area data not loaded', [PLACE, null, mapStatus, FRESH_AREA, TZ]],
-  ['area data stale', [PLACE, byGeo, mapStatus, STALE_AREA, TZ]],
-  ['geography not covered', ['08999', byGeo, mapStatus, FRESH_AREA, TZ]],
-  ['helper script missing', [PLACE, byGeo, mapStatus, FRESH_AREA, null]],
-]) {
-  await check(STUDY, condition, () => {
-    const out = STZ.summarize(...args);
-    assert.equal(out.state, 'unavailable');
-    const text = new JSDOM(out.html).window.document.body.textContent;
-    assert.match(text, /^Unavailable\./);
-    clean(text, STUDY);
-  });
-}
-
-// The page wrapper, render(): it fetches both files itself, so a failed or
-// 404 fetch — not a null this test passes in — is what gets checked.
-async function renderStudy(geoid, now, { fail = {}, noHelper } = {}) {
-  const dom = new JSDOM('<!doctype html><div id="m"></div>', { runScripts: 'outside-only' });
-  const w = dom.window;
-  w.fetch = (url) => {
-    if (fail[url] === 'hang') return new Promise(() => {});
-    if (fail[url] === 'reject') return Promise.reject(new Error('offline'));
-    if (fail[url] === 404) return Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve(null) });
-    return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(json(url)) });
-  };
-  if (!noHelper) w.eval(read('js/transit-zone.js'));
-  w.eval(read(STUDY));
-  w.StudyTransitZone.timeoutMs = 30;   // a hung fetch gives up in 30 ms, not 20 s
-  const mount = w.document.getElementById('m');
-  const out = await w.StudyTransitZone.render(mount, geoid, now);
-  return { out, mount };
-}
-const AREA = 'data/hna/transit-zone-by-geography.json';
-const STATUS = 'data/policy/thiz-map-status.json';
-for (const [condition, geoid, now, o] of [
-  ['render: area data fetch failed', PLACE, FRESH_AREA, { fail: { [AREA]: 'reject' } }],
-  ['render: area data 404', PLACE, FRESH_AREA, { fail: { [AREA]: 404 } }],
-  ['render: map-status fetch failed, area data stale', PLACE, STALE_AREA, { fail: { [STATUS]: 'reject' } }],
-  ['render: both fetches failed', PLACE, FRESH_AREA, { fail: { [AREA]: 'reject', [STATUS]: 'reject' } }],
-  ['render: area data fetch never answers', PLACE, FRESH_AREA, { fail: { [AREA]: 'hang' } }],
-  ['render: both fetches never answer', PLACE, FRESH_AREA, { fail: { [AREA]: 'hang', [STATUS]: 'hang' } }],
-  ['render: helper script missing', PLACE, FRESH_AREA, { noHelper: true }],
-  ['render: example study, no jurisdiction', null, FRESH_AREA, {}],
-]) {
-  await check(STUDY, condition, async () => {
-    const { mount } = await renderStudy(geoid, now, o);
-    assert.equal(mount.getAttribute('data-tz-state'), 'unavailable');
-    assert.match(mount.textContent, /^Unavailable\./);
-    clean(mount.textContent, STUDY);
-  });
-}
-await check(STUDY, 'render: map-status fetch failed (area data fresh)', async () => {
-  // The share is still known; the official designation is not, so the note
-  // must stay provisional and name nothing official.
-  for (const how of ['reject', 404]) {
-    const { mount } = await renderStudy(PLACE, FRESH_AREA, { fail: { [STATUS]: how } });
-    assert.equal(mount.getAttribute('data-tz-state'), 'ok', 'fixture: fresh area data did not render');
-    const des = mount.querySelector('[data-tz-designation]');
-    assert.equal(des.getAttribute('data-tz-designation'), 'provisional');
-    assert.match(des.textContent, /could not be read/);
-    unavailableClean(des.textContent, `${STUDY} designation note`);
-    assert.doesNotMatch(mount.textContent, /Outside every|Inside a Transit|official_|Soft funding stack|may be eligible/);
+if (STZ) {
+  // ── js/project-market-study/study-transit-zone.js ──────────────────────────
+  const STUDY = 'js/project-market-study/study-transit-zone.js';
+  for (const [condition, args] of [
+    ['example study, no jurisdiction', [null, byGeo, mapStatus, FRESH_AREA, TZ]],
+    ['area data not loaded', [PLACE, null, mapStatus, FRESH_AREA, TZ]],
+    ['area data stale', [PLACE, byGeo, mapStatus, STALE_AREA, TZ]],
+    ['geography not covered', ['08999', byGeo, mapStatus, FRESH_AREA, TZ]],
+    ['helper script missing', [PLACE, byGeo, mapStatus, FRESH_AREA, null]],
+  ]) {
+    await check(STUDY, condition, () => {
+      const out = STZ.summarize(...args);
+      assert.equal(out.state, 'unavailable');
+      const text = new JSDOM(out.html).window.document.body.textContent;
+      assert.match(text, /^Unavailable\./);
+      clean(text, STUDY);
+    });
   }
-});
 
-// The page's own mount (the inline loader in for-sale-market-study.html),
-// with either transit script missing or the screen throwing (#1973). The
-// section's initial text is the "Checking…" placeholder; the page must
-// replace it with "Unavailable." and a reason, never leave it waiting.
-const FSMS = 'for-sale-market-study.html';
-async function runStudyPage({ noHelper, noStudy, study, area, hangJurisdiction, hangData, timeoutMs = 30 } = {}) {
-  const dom = new JSDOM(read(FSMS), { runScripts: 'outside-only', url: 'http://127.0.0.1/for-sale-market-study.html' });
-  const w = dom.window;
-  w.fetch = (url) => {
-    const rel = String(url).replace(/^https?:\/\/[^/]+\//, '').split('?')[0];
-    if (hangData && (rel === AREA || rel === STATUS)) return new Promise(() => {});
-    if (rel === AREA && area) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(area) });
-    if (!fs.existsSync(path.join(ROOT, rel))) return Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve(null) });
-    return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(json(rel)) });
-  };
-  w.JurisdictionUrlContext = { resolve: () => (hangJurisdiction ? new Promise(() => {}) : Promise.resolve({ geoid: PLACE })) };
-  w.StudyGeography = { resolve: () => ({ geoid: PLACE }) };
-  w.marketStudyLandModelsReady = new Promise(() => {});   // the study body is not under test
-  if (!noHelper) w.eval(read('js/transit-zone.js'));
-  if (study) w.StudyTransitZone = study;
-  else if (!noStudy) w.eval(read(STUDY));
-  if (w.StudyTransitZone && !study) w.StudyTransitZone.timeoutMs = timeoutMs;   // hung calls give up fast in tests
-  const mount = w.document.getElementById('msTransitZoneContent');
-  assert.match(mount.textContent, /Checking/, 'fixture: the page lost its "Checking…" placeholder — update this sweep');
-  const loader = [...w.document.querySelectorAll('script:not([src])')]
-    .map((el) => el.textContent).filter((s) => s.includes('msTransitZoneContent'));
-  assert.equal(loader.length, 1, `${FSMS} no longer has one inline loader that mounts the transit section — update this sweep`);
-  // An error the loader lets escape is a failure of this case, not a crash
-  // of the whole sweep.
-  const escaped = [];
-  const onEscape = (e) => escaped.push(e);
-  process.on('unhandledRejection', onEscape);
-  try {
-    w.eval(loader[0]);
-    w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
-    const started = Date.now();
-    for (let i = 0; i < 600 && !mount.getAttribute('data-tz-state'); i += 1) {
-      await new Promise((r) => setTimeout(r, 5));
+  // The page wrapper, render(): it fetches both files itself, so a failed or
+  // 404 fetch — not a null this test passes in — is what gets checked.
+  async function renderStudy(geoid, now, { fail = {}, noHelper } = {}) {
+    const dom = new JSDOM('<!doctype html><div id="m"></div>', { runScripts: 'outside-only' });
+    const w = dom.window;
+    w.fetch = (url) => {
+      if (fail[url] === 'hang') return new Promise(() => {});
+      if (fail[url] === 'reject') return Promise.reject(new Error('offline'));
+      if (fail[url] === 404) return Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve(null) });
+      return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(json(url)) });
+    };
+    if (!noHelper) w.eval(read('js/transit-zone.js'));
+    w.eval(read(STUDY));
+    w.StudyTransitZone.timeoutMs = 30;   // a hung fetch gives up in 30 ms, not 20 s
+    const mount = w.document.getElementById('m');
+    const out = await w.StudyTransitZone.render(mount, geoid, now);
+    return { out, mount };
+  }
+  const AREA = 'data/hna/transit-zone-by-geography.json';
+  const STATUS = 'data/policy/thiz-map-status.json';
+  for (const [condition, geoid, now, o] of [
+    ['render: area data fetch failed', PLACE, FRESH_AREA, { fail: { [AREA]: 'reject' } }],
+    ['render: area data 404', PLACE, FRESH_AREA, { fail: { [AREA]: 404 } }],
+    ['render: map-status fetch failed, area data stale', PLACE, STALE_AREA, { fail: { [STATUS]: 'reject' } }],
+    ['render: both fetches failed', PLACE, FRESH_AREA, { fail: { [AREA]: 'reject', [STATUS]: 'reject' } }],
+    ['render: area data fetch never answers', PLACE, FRESH_AREA, { fail: { [AREA]: 'hang' } }],
+    ['render: both fetches never answer', PLACE, FRESH_AREA, { fail: { [AREA]: 'hang', [STATUS]: 'hang' } }],
+    ['render: helper script missing', PLACE, FRESH_AREA, { noHelper: true }],
+    ['render: example study, no jurisdiction', null, FRESH_AREA, {}],
+  ]) {
+    await check(STUDY, condition, async () => {
+      const { mount } = await renderStudy(geoid, now, o);
+      assert.equal(mount.getAttribute('data-tz-state'), 'unavailable');
+      assert.match(mount.textContent, /^Unavailable\./);
+      clean(mount.textContent, STUDY);
+    });
+  }
+  await check(STUDY, 'render: map-status fetch failed (area data fresh)', async () => {
+    // The share is still known; the official designation is not, so the note
+    // must stay provisional and name nothing official.
+    for (const how of ['reject', 404]) {
+      const { mount } = await renderStudy(PLACE, FRESH_AREA, { fail: { [STATUS]: how } });
+      assert.equal(mount.getAttribute('data-tz-state'), 'ok', 'fixture: fresh area data did not render');
+      const des = mount.querySelector('[data-tz-designation]');
+      assert.equal(des.getAttribute('data-tz-designation'), 'provisional');
+      assert.match(des.textContent, /could not be read/);
+      unavailableClean(des.textContent, `${STUDY} designation note`);
+      assert.doesNotMatch(mount.textContent, /Outside every|Inside a Transit|official_|Soft funding stack|may be eligible/);
     }
-    mount.elapsedMs = Date.now() - started;
-    await new Promise((r) => setTimeout(r, 5));
-  } finally {
-    process.off('unhandledRejection', onEscape);
+  });
+
+  // The page's own mount (the inline loader in for-sale-market-study.html),
+  // with either transit script missing or the screen throwing (#1973). The
+  // section's initial text is the "Checking…" placeholder; the page must
+  // replace it with "Unavailable." and a reason, never leave it waiting.
+  const FSMS = 'for-sale-market-study.html';
+  async function runStudyPage({ noHelper, noStudy, study, area, hangJurisdiction, hangData, timeoutMs = 30 } = {}) {
+    const dom = new JSDOM(read(FSMS), { runScripts: 'outside-only', url: 'http://127.0.0.1/for-sale-market-study.html' });
+    const w = dom.window;
+    w.fetch = (url) => {
+      const rel = String(url).replace(/^https?:\/\/[^/]+\//, '').split('?')[0];
+      if (hangData && (rel === AREA || rel === STATUS)) return new Promise(() => {});
+      if (rel === AREA && area) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(area) });
+      if (!fs.existsSync(path.join(ROOT, rel))) return Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve(null) });
+      return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(json(rel)) });
+    };
+    w.JurisdictionUrlContext = { resolve: () => (hangJurisdiction ? new Promise(() => {}) : Promise.resolve({ geoid: PLACE })) };
+    w.StudyGeography = { resolve: () => ({ geoid: PLACE }) };
+    w.marketStudyLandModelsReady = new Promise(() => {});   // the study body is not under test
+    if (!noHelper) w.eval(read('js/transit-zone.js'));
+    if (study) w.StudyTransitZone = study;
+    else if (!noStudy) w.eval(read(STUDY));
+    if (w.StudyTransitZone && !study) w.StudyTransitZone.timeoutMs = timeoutMs;   // hung calls give up fast in tests
+    const mount = w.document.getElementById('msTransitZoneContent');
+    assert.match(mount.textContent, /Checking/, 'fixture: the page lost its "Checking…" placeholder — update this sweep');
+    const loader = [...w.document.querySelectorAll('script:not([src])')]
+      .map((el) => el.textContent).filter((s) => s.includes('msTransitZoneContent'));
+    assert.equal(loader.length, 1, `${FSMS} no longer has one inline loader that mounts the transit section — update this sweep`);
+    // An error the loader lets escape is a failure of this case, not a crash
+    // of the whole sweep.
+    const escaped = [];
+    const onEscape = (e) => escaped.push(e);
+    process.on('unhandledRejection', onEscape);
+    try {
+      w.eval(loader[0]);
+      w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
+      const started = Date.now();
+      for (let i = 0; i < 600 && !mount.getAttribute('data-tz-state'); i += 1) {
+        await new Promise((r) => setTimeout(r, 5));
+      }
+      mount.elapsedMs = Date.now() - started;
+      await new Promise((r) => setTimeout(r, 5));
+    } finally {
+      process.off('unhandledRejection', onEscape);
+    }
+    assert.deepEqual(escaped.map((e) => String(e && e.message || e)), [], 'the page loader let an error escape');
+    return mount;
   }
-  assert.deepEqual(escaped.map((e) => String(e && e.message || e)), [], 'the page loader let an error escape');
-  return mount;
-}
-for (const [condition, opts] of [
-  ['page: study-transit-zone.js missing', { noStudy: true }],
-  ['page: both transit scripts missing', { noStudy: true, noHelper: true }],
-  ['page: js/transit-zone.js missing', { noHelper: true }],
-  ['page: the screen throws', { study: { render: () => { throw new Error('boom'); } } }],
-  ['page: the screen rejects', { study: { render: () => Promise.reject(new Error('boom')) } }],
-  ['page: the transit data never answers', { hangData: true }],
-  ['page: the jurisdiction lookup and the data never answer', { hangJurisdiction: true, hangData: true }],
-]) {
-  await check(STUDY, condition, async () => {
-    const mount = await runStudyPage(opts);
+  for (const [condition, opts] of [
+    ['page: study-transit-zone.js missing', { noStudy: true }],
+    ['page: both transit scripts missing', { noStudy: true, noHelper: true }],
+    ['page: js/transit-zone.js missing', { noHelper: true }],
+    ['page: the screen throws', { study: { render: () => { throw new Error('boom'); } } }],
+    ['page: the screen rejects', { study: { render: () => Promise.reject(new Error('boom')) } }],
+    ['page: the transit data never answers', { hangData: true }],
+    ['page: the jurisdiction lookup and the data never answer', { hangJurisdiction: true, hangData: true }],
+  ]) {
+    await check(STUDY, condition, async () => {
+      const mount = await runStudyPage(opts);
+      assert.equal(mount.getAttribute('data-tz-state'), 'unavailable', `still showing: ${mount.textContent}`);
+      assert.doesNotMatch(mount.textContent, /Checking/);
+      assert.match(mount.textContent, /^Unavailable\. .{10,}/);
+      clean(mount.textContent, `${FSMS} mount`);
+    });
+  }
+  await check(STUDY, 'page: fixture — both scripts and fresh data do answer', async () => {
+    // Without this the cases above would pass on a page that never answers.
+    const fresh = Object.assign({}, byGeo, { meta: Object.assign({}, byGeo.meta, { stops_generated: new Date(Date.now() - DAY).toISOString() }) });
+    const mount = await runStudyPage({ area: fresh });
+    assert.equal(mount.getAttribute('data-tz-state'), 'ok', `did not answer: ${mount.textContent}`);
+    assert.match(mount.querySelector('[data-tz="share"]').textContent, /\d+%/);
+  });
+  await check(STUDY, 'page: one time limit covers the lookup and the data together', async () => {
+    // With both stalled, the waits must overlap: about one limit, not two back
+    // to back (the #1987 review). 500 ms each way leaves room for a slow runner.
+    const mount = await runStudyPage({ hangJurisdiction: true, hangData: true, timeoutMs: 500 });
     assert.equal(mount.getAttribute('data-tz-state'), 'unavailable', `still showing: ${mount.textContent}`);
-    assert.doesNotMatch(mount.textContent, /Checking/);
-    assert.match(mount.textContent, /^Unavailable\. .{10,}/);
-    clean(mount.textContent, `${FSMS} mount`);
+    assert.ok(mount.elapsedMs < 900, `the section waited ${mount.elapsedMs} ms: the lookup and data limits ran one after the other`);
+  });
+  await check(STUDY, 'page: a jurisdiction lookup that never answers does not hold the section', async () => {
+    // The screen goes ahead with the geography the URL names once its time
+    // limit passes, and still answers from fresh data.
+    const fresh = Object.assign({}, byGeo, { meta: Object.assign({}, byGeo.meta, { stops_generated: new Date(Date.now() - DAY).toISOString() }) });
+    const mount = await runStudyPage({ area: fresh, hangJurisdiction: true });
+    assert.equal(mount.getAttribute('data-tz-state'), 'ok', `did not answer: ${mount.textContent}`);
   });
 }
-await check(STUDY, 'page: fixture — both scripts and fresh data do answer', async () => {
-  // Without this the cases above would pass on a page that never answers.
-  const fresh = Object.assign({}, byGeo, { meta: Object.assign({}, byGeo.meta, { stops_generated: new Date(Date.now() - DAY).toISOString() }) });
-  const mount = await runStudyPage({ area: fresh });
-  assert.equal(mount.getAttribute('data-tz-state'), 'ok', `did not answer: ${mount.textContent}`);
-  assert.match(mount.querySelector('[data-tz="share"]').textContent, /\d+%/);
-});
-await check(STUDY, 'page: one time limit covers the lookup and the data together', async () => {
-  // With both stalled, the waits must overlap: about one limit, not two back
-  // to back (the #1987 review). 500 ms each way leaves room for a slow runner.
-  const mount = await runStudyPage({ hangJurisdiction: true, hangData: true, timeoutMs: 500 });
-  assert.equal(mount.getAttribute('data-tz-state'), 'unavailable', `still showing: ${mount.textContent}`);
-  assert.ok(mount.elapsedMs < 900, `the section waited ${mount.elapsedMs} ms: the lookup and data limits ran one after the other`);
-});
-await check(STUDY, 'page: a jurisdiction lookup that never answers does not hold the section', async () => {
-  // The screen goes ahead with the geography the URL names once its time
-  // limit passes, and still answers from fresh data.
-  const fresh = Object.assign({}, byGeo, { meta: Object.assign({}, byGeo.meta, { stops_generated: new Date(Date.now() - DAY).toISOString() }) });
-  const mount = await runStudyPage({ area: fresh, hangJurisdiction: true });
-  assert.equal(mount.getAttribute('data-tz-state'), 'ok', `did not answer: ${mount.textContent}`);
-});
 
 // ── recommendation.html + js/workflow/recommendation-contract.js ───────────
 const REC = 'recommendation.html';
@@ -661,7 +668,7 @@ const SURFACES = [
   ['js/project-market-study/study-transit-zone.js', /tz\.areaSummary\(/, 'for-sale study'],
   ['js/market-analysis.js', /TransitZone\.create\(/, 'PMA site gate'],
   ['js/deal-calculator.js', /fundingPath\(/, 'deal calculator funding line'],
-];
+].filter(([file]) => here(file));
 try {
   const own = SURFACES.filter(([file, re]) => !re.test(read(file))).map(([file, , what]) => `${what} (${file})`);
   assert.deepEqual(own, [], 'these surfaces no longer take their answer from js/transit-zone.js');

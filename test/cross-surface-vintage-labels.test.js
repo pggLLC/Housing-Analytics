@@ -3,6 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 const ROOT = path.join(__dirname, '..');
 
@@ -60,7 +61,8 @@ assertIncludes(amiGap, 'fy(meta.statewide_ami_year)', 'AMI-gap names the statewi
 assertExcludes(amiGap, 'statewide benchmark remains FY', 'AMI-gap has no typed statewide benchmark year');
 
 ['housing-needs-assessment.html', 'deal-calculator.html', 'market-analysis.html'].forEach((relPath) => {
-  const src = read(relPath);
+  const src = fullHere(relPath);
+  if (src == null) return;
   assertIncludes(src, `FMR ${FMR_FY} · IL ${IL_FY}`, `${relPath} current FMR/IL data-quality vintage`);
   assertExcludes(
     src,
@@ -110,14 +112,17 @@ assertIncludes(hnaHtml, `HUD MTSP ${IL_FY} county Income Limits`, 'HNA MTSP inco
 assertIncludes(hnaHtml, `HUD MTSP ${IL_FY}`, 'HNA MTSP data-vintage uses the data Income Limits year');
 assertIncludes(hnaExport, `HUD MTSP ${IL_FY} county Income Limits`, 'HNA export MTSP label uses the data Income Limits year');
 
-const lof = read('lihtc-opportunity-finder.html');
-const lofJs = read('js/lihtc-opportunity-finder.js');
-assertIncludes(lof, `HUD QCT ${QCT_YEAR}`, 'LIHTC Opportunity Finder QCT vintage');
-assertIncludes(lof, `HUD DDA ${DDA_YEAR}`, 'LIHTC Opportunity Finder DDA vintage');
-assertExcludes(lof, 'HUD QCT 2025', 'LIHTC Opportunity Finder stale QCT vintage');
-assertExcludes(lof, 'HUD DDA 2025', 'LIHTC Opportunity Finder stale DDA vintage');
-assertIncludes(lof, 'datasets/qct.html', 'LIHTC Opportunity Finder consolidated QCT/DDA source link');
-assertExcludes(lof, 'datasets/dda.html', 'LIHTC Opportunity Finder retired DDA source link');
+const lof = fullHere('lihtc-opportunity-finder.html');
+const lofJs = fullHere('js/lihtc-opportunity-finder.js');
+if (lof) {
+  assertIncludes(lof, `HUD QCT ${QCT_YEAR}`, 'LIHTC Opportunity Finder QCT vintage');
+  assertIncludes(lof, `HUD DDA ${DDA_YEAR}`, 'LIHTC Opportunity Finder DDA vintage');
+  assertExcludes(lof, 'HUD QCT 2025', 'LIHTC Opportunity Finder stale QCT vintage');
+  assertExcludes(lof, 'HUD DDA 2025', 'LIHTC Opportunity Finder stale DDA vintage');
+  assertIncludes(lof, 'datasets/qct.html', 'LIHTC Opportunity Finder consolidated QCT/DDA source link');
+  assertExcludes(lof, 'datasets/dda.html', 'LIHTC Opportunity Finder retired DDA source link');
+}
+
 // Compare rendered amounts and source vintages with the files, without
 // pinning the retired HUD-income formula or the surrounding label wording.
 const { JSDOM } = require('jsdom');
@@ -125,6 +130,7 @@ const vm = require('node:vm');
 const chfa = JSON.parse(read('data/chfa-income-rent-limits-2026.json'));
 const hud = JSON.parse(read('data/hud-fmr-income-limits.json'));
 const limits = require('../js/chfa-rent-limits.js');
+if (lof && lofJs) {
 const doc = new JSDOM(lof).window;
 const captureHeading = doc.document.querySelector('th[data-sort="captureAdvantage"]').title;
 assert(captureHeading.includes('FMR (FY' + hud.meta.fiscal_year + ')'), 'capture heading agrees with the HUD file vintage');
@@ -161,20 +167,23 @@ for (const fips of ['08031', '08077']) {
   assert(!/HUD FMR FY\d/.test(rendered.querySelector('span').title), 'missing metadata never invents a fiscal year');
 }
 doc.close();
+}
 
-const market = read('market-analysis.html');
-const marketJs = read('js/market-analysis.js');
+const market = fullHere('market-analysis.html');
+const marketJs = fullHere('js/market-analysis.js');
 // The tract-metric labels must name the vintage in the data file.
-const tractVintage = JSON.parse(read('data/market/acs_tract_metrics_co.json')).meta.vintage;
-const staleTractYear = String(Number(tractVintage) - 1);
-assertExcludes(market, 'ACSDP5Y' + staleTractYear, `Market Analysis ACS tract-metric links use ${tractVintage} table URLs`);
-assertIncludes(
-  market,
-  `{ name: 'Census ACS Tract Metrics', status: 'primary', vintage: '${tractVintage}'`,
-  'Market Analysis ACS Tract Metrics inventory vintage'
-);
-assertIncludes(marketJs, `HUD FMR ${FMR_FY}`, 'Market Analysis export FMR vintage');
-assertExcludes(marketJs, staleHudFmrVintage, 'Market Analysis export stale FMR vintage');
+if (market && marketJs) {
+  const tractVintage = JSON.parse(read('data/market/acs_tract_metrics_co.json')).meta.vintage;
+  const staleTractYear = String(Number(tractVintage) - 1);
+  assertExcludes(market, 'ACSDP5Y' + staleTractYear, `Market Analysis ACS tract-metric links use ${tractVintage} table URLs`);
+  assertIncludes(
+    market,
+    `{ name: 'Census ACS Tract Metrics', status: 'primary', vintage: '${tractVintage}'`,
+    'Market Analysis ACS Tract Metrics inventory vintage'
+  );
+  assertIncludes(marketJs, `HUD FMR ${FMR_FY}`, 'Market Analysis export FMR vintage');
+  assertExcludes(marketJs, staleHudFmrVintage, 'Market Analysis export stale FMR vintage');
+}
 
 const inventory = read('js/data-source-inventory.js');
 assertIncludes(

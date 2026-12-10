@@ -42,12 +42,12 @@ assert.deepEqual(rulesFor([
 ].join('\n')), []);
 
 // The reasoned exception list is exact and cannot silently grow.
-assert.equal(ALLOWLIST.length, 9, 'exactly nine safe expressions remain allowlisted');
+assert.equal(ALLOWLIST.length, 4, 'exactly four safe expressions remain allowlisted (five left with the member code, 8 Dec 2026)');
 for (const entry of ALLOWLIST) {
   assert.match(entry.reason, /\S.{20,}/, `${entry.file} Rule ${entry.rule} has a durable reason`);
 }
 const report = scanTree(ROOT);
-assert.equal(report.candidates.length, 9, 'the current tree contains only the nine pinned safe expressions');
+assert.equal(report.candidates.length, 4, 'the current tree contains only the four pinned safe expressions');
 assert.deepEqual(report.unexpected, [], 'the current tree has no unreviewed absence/default pattern');
 assert.deepEqual(report.staleAllowlist, [], 'every allowlist entry still identifies live code');
 assert.deepEqual(report.duplicateAllowlistKeys, [], 'allowlist entries are unique');
@@ -165,16 +165,19 @@ async function renderIncomeEligibility(bedrooms) {
   return { dom, computeCalls };
 }
 
-const unknownBedroom = await renderIncomeEligibility('future-bedroom');
-const unknownCells = unknownBedroom.dom.window.document.querySelectorAll('tbody td');
-assert.equal(unknownBedroom.computeCalls, 0);
-assert.equal(unknownCells[3].textContent, '—');
-assert.match(unknownCells[8].textContent, /household size unavailable/i);
+// js/components/subject-income-eligibility.js is member code since 8 Dec 2026: checked where it is.
+if (fs.existsSync(path.join(ROOT, 'js/components/subject-income-eligibility.js'))) {
+  const unknownBedroom = await renderIncomeEligibility('future-bedroom');
+  const unknownCells = unknownBedroom.dom.window.document.querySelectorAll('tbody td');
+  assert.equal(unknownBedroom.computeCalls, 0);
+  assert.equal(unknownCells[3].textContent, '—');
+  assert.match(unknownCells[8].textContent, /household size unavailable/i);
 
-const knownBedroom = await renderIncomeEligibility('2BR');
-const knownCells = knownBedroom.dom.window.document.querySelectorAll('tbody td');
-assert.equal(knownBedroom.computeCalls, 1);
-assert.equal(knownCells[3].textContent, '3');
-assert.equal(knownCells[6].textContent, '$50,000');
+  const knownBedroom = await renderIncomeEligibility('2BR');
+  const knownCells = knownBedroom.dom.window.document.querySelectorAll('tbody td');
+  assert.equal(knownBedroom.computeCalls, 1);
+  assert.equal(knownCells[3].textContent, '3');
+  assert.equal(knownCells[6].textContent, '$50,000');
+}
 
 console.log('absence-confident-value static guard: PASS');

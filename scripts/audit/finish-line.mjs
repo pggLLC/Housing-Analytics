@@ -274,10 +274,10 @@ export function measure({ runTests = false } = {}) {
   const o2Artifacts = [
     ['recommendation.html', 'the step-7 recommendation page'],
     ['js/workflow/recommendation-contract.js', 'the recommendation contract'],
-    ['js/market/sale-price-evidence.js', 'named sale-price evidence'],
-    ['js/project-market-study/study-geography.js', 'the study geography'],
   ];
-  const o2Guards = ['test:entry-path', 'test:forsale-jurisdiction', 'test:recommendation', 'test:sale-price'];
+  // The for-sale market study (js/market/sale-price-evidence.js, js/project-market-study/study-geography.js) and its
+  // guard (test:sale-price) are member code since 8 Dec 2026 (coho-backend), checked in the member build.
+  const o2Guards = ['test:entry-path', 'test:forsale-jurisdiction', 'test:recommendation'];
   // Reachability, not substring — the same correction this file already
   // applies to the correctness floor above. test:ci is a chain of ci:part-N
   // groups since #1755, so `ciScript.includes('test:entry-path')` reported

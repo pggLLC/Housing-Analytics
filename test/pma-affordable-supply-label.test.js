@@ -6,8 +6,11 @@ const fs = require('fs');
 const path = require('path');
 const S = require('../js/market-analysis-supply.js');
 const ROOT = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(ROOT, 'market-analysis.html'), 'utf8');
-const js = fs.readFileSync(path.join(ROOT, 'js/market-analysis.js'), 'utf8');
+// The renderer and its page are member code since 8 Dec 2026: part 1 (js/market-analysis-supply.js) runs here,
+// parts 2 and 3 run in the member build.
+const { fullHere, readIfHere } = require('./helpers/member-code');
+const html = fullHere('market-analysis.html');
+const js = readIfHere('js/market-analysis.js');
 
 // 1. Behaviour: parts kept separate, unknown units disclosed, never 0.
 const lihtc = [{ properties: { N_UNITS: 40 } }, { properties: { TOTAL_UNITS: '20' } }];
@@ -24,6 +27,7 @@ const allUnknown = S.summarizeAffordableSupply([], [{ total_units: null }]);
 assert.strictEqual(allUnknown.affordableUnits, null, 'no reported counts → null, not 0');
 assert.strictEqual(S.summarizeAffordableSupply([], []).unitsUnavailableReason, null);
 
+if (html && js) {
 // 2. Agreement: each element the renderer fills with a combined figure must
 //    carry a label that names that figure, not "LIHTC".
 const combined = [
@@ -48,4 +52,5 @@ assert(/'Value unavailable'/.test(js) && /result\.affordableUnits == null \? nul
 assert(!/setText\('pmaLihtc[A-Za-z]*',\s*result\.affordable/.test(js));
 // 3. The disclosure element the renderer fills must exist.
 assert(js.includes("el('pmaAffordableUnitsNote')") && html.includes('id="pmaAffordableUnitsNote"'));
+}
 console.log('pma-affordable-supply-label: all assertions passed');

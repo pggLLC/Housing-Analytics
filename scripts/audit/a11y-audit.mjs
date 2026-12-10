@@ -85,7 +85,9 @@ const AUDIT_PAGES = [
 // matches nothing visible in the static HTML. `min` counts matches, and `notText`
 // skips a match still showing its placeholder ("Loading…"). Pages without an
 // entry must be listed in STATIC_PAGES: static prose, audited as served.
-const STATIC_PAGES = ['lihtc-guide-for-stakeholders.html'];
+// The two member pages are short pages here since 8 Dec 2026 (their full code is on the member site, which audits
+// it): static text and links, audited as served.
+const STATIC_PAGES = ['lihtc-guide-for-stakeholders.html', 'hna-comparative-analysis.html', 'market-analysis.html'];
 const READY = {
   'index.html':                          { selector: '.hh-facts li .hh-n', min: 4 },
   'housing-needs-assessment.html':       { selector: '.leaflet-marker-icon', min: 100 },
@@ -94,12 +96,10 @@ const READY = {
   'hna-what-households-can-afford.html': { selector: '#hnaGapCoveragePanel div' },
   'hna-where-its-heading.html':          { selector: '#hnaGapCoveragePanel div' },
   'hna-what-to-do.html':                 { selector: '#hnaHousingTypeNeed div' },
-  'hna-comparative-analysis.html':       { selector: '#hcaTableBody tr', min: 50 },
   'economic-dashboard.html':             { selector: '#sec-housing .value', min: 5, notText: 'Loading…' },
   'colorado-deep-dive.html':             { selector: '#coMap path', min: 64 },
   'colorado-deep-dive.html#tab-history': { selector: '#chfaTable td', min: 20 },
   'colorado-deep-dive.html#tab-state-comparison': { selector: '#cddCoCeiling, [data-equity-price="co"]', min: 2, notText: '—' },
-  'market-analysis.html':                { selector: '#pmaMap path', min: 64 },
   // The page opens as the quick estimate at every width (1 Dec 2026, HA #3116). `open` presses "Open the full
   // calculator" first, so the audit still covers every input, with the quick estimate box still on screen above it.
   'deal-calculator.html':                { selector: '#dc-county-select option', min: 64, open: 'body.dcq-quick .dcq-btn' },

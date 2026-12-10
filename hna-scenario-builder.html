@@ -1,763 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- member-chrome:theme (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<script>/* Light or dark, before the page paints (the site's own key and classes). */
+try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' || s === 'light') document.documentElement.classList.add(s + '-mode'); } catch (e) {}</script>
+<!-- /member-chrome:theme -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#096e65" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0fd4cf" media="(prefers-color-scheme: dark)">
-  <title>Projection Scenario Builder | COHO Analytics</title>
-  <meta name="description" content="Change the State Demography Office forecast of births, deaths and migration and see the homes a Colorado county, town or CDP would need over 20 years." />
-  <meta property="og:title" content="Projection Scenario Builder | COHO Analytics">
-  <meta property="og:description" content="Test the homes a Colorado place needs over 20 years against lower or higher migration than the State Demography Office forecasts.">
+  <title>Scenario builder | COHO Analytics</title>
+  <meta name="description" content="The needs assessment scenario builder is for members. Every Colorado town and county has a free summary and report on its place page.">
+  <meta property="og:title" content="Scenario builder | COHO Analytics">
+  <meta property="og:description" content="The needs assessment scenario builder is for members. Every Colorado town and county has a free summary and report on its place page.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/og-image.png">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="css/site-theme.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/pages.css">
-  <link rel="stylesheet" href="css/responsive.css">
-  <link rel="stylesheet" href="css/scenario-builder.css">
   <script src="js/path-resolver.js"></script>
   <script src="js/config.js"></script>
   <script src="js/site-state.js"></script>
-  <script src="js/workflow-state-core.js"></script>
-  <script src="js/workflow-state-api.js"></script>
-  <script src="js/components/workflow-progress.js" defer></script>
-  <script src="js/components/lihtc-tips.js" defer></script>
-  <script src="js/components/analytics.js" data-step="2" data-step-label="scenario_builder"></script>
-  <script defer src="js/components/page-context.js"></script>
-  <script src="js/fetch-helper.js"></script>
-  <script src="js/scroll-fix.js"></script>
-  <script defer src="js/vendor/chart.umd.min.js"></script>
-  <!-- F19: site-wide Chart.js theming so axis labels/grid render correctly in dark mode -->
-  <script defer src="js/components/chart-theme.js"></script>
-  <script defer src="js/vendor/chartjs-plugin-annotation.min.js"></script>
-  <script defer src="js/navigation.js"></script>
-  <script defer src="js/dark-mode-toggle.js"></script>
-  <script defer src="js/mobile-menu.js"></script>
-  <script defer src="js/home-jurisdiction-search.js"></script>
-  <script defer src="js/components/jurisdiction-select-search.js"></script>
-  <script src="js/projections/cohort-component-model.js"></script>
-  <script src="js/projections/scenario-presets.js"></script>
-  <script src="js/projections/scenario-storage.js"></script>
-  <script defer src="js/projections/scenario-builder.js"></script>
-  <script defer src="js/components/jurisdiction-url-context.js"></script>
-  <script defer src="js/components/workflow-next-action.js"></script>
-  <script src="js/components/method-footer.js"></script>
-  <script defer src="js/components/inline-glossary.js"></script>
-  <script defer src="js/components/table-header-tips.js"></script>
-  <script defer src="js/components/source-badge.js"></script>
-  <script defer src="js/components/table-sort.js"></script>
+  <style>
+    /* The page top is the hub pages' shared top (hub/templates.css .page-head, layer hub), as every step and tool page
+       draws it (paul's project rules, 6 Dec 2026: shared parts only). Only the body under it is laid out here. */
+    main.member-short:not(#_) { max-width: 1040px; margin: 0 auto; padding: 1.5rem 16px 3rem; border: 0; border-radius: 0; background: none; box-shadow: none; box-sizing: border-box; }
+    @media (min-width: 1100px) { main.member-short:not(#_) { max-width: 1200px; } }
+    @media (max-width: 767px) { main.member-short:not(#_) { padding-top: 1rem; } }
+    /* Under the step bar the title sits as it does on the hub pages (hub/templates.css .step-path ~ .page-head). */
+    main.member-short.has-step:not(#_) { padding-top: 0; }
+    @layer hub { main.member-short .page-head.page-step { margin-top: 0; } }
+    /* Running text in the hub pages' body type (hub/type-scale.css); the buttons are the hub's (css/member-chrome.css). */
+    body.chrome-page:not(#_) { line-height: 1.5; }
+    /* The old theme greys every p and li with !important (css/site-theme.css); running text here is the hub's ink. */
+    main.member-short :is(p, li):not(#_) { color: var(--ink) !important; line-height: 1.5; }
+    .member-short-body { max-width: 44rem; }
+    .member-short-body ul { padding-left: 1.2em; }
+    .member-short-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0; }
+  </style>
+<!-- member-chrome:head (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="hub/palette.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+<style>@import url("hub/shell.css") layer(hub); @import url("hub/visual-pass.css") layer(hub); @import url("hub/templates.css") layer(hub); @import url("hub/look.css") layer(hub); @import url("hub/type-scale.css") layer(hub);</style>
+<link rel="stylesheet" href="css/member-chrome.css">
+<style>/* The header and footer keep the new pages' small-print colour (hub/palette.css, read at build). */
+:is(.skip-link, .site-header, .site-footer, .ma-step-bar) { --muted: #64748B; }
+@media screen and (prefers-color-scheme: dark) { :root:not(.light-mode) :is(.skip-link, .site-header, .site-footer, .ma-step-bar) { --muted: #A3AFBD; } }
+@media screen { :root.dark-mode :is(.skip-link, .site-header, .site-footer, .ma-step-bar) { --muted: #A3AFBD; } }</style>
+<!-- /member-chrome:head -->
 </head>
-<body>
-  <!-- Accessibility -->
+<body class="chrome-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div id="sbLiveRegion" aria-live="polite" aria-atomic="true" class="sr-only"></div>
-
-  <!-- Workflow progress bar (Step 2 of 5) — outside <main class="js-glossary-auto"> so it sticks independently -->
-  <div class="wf-progress-wrap" id="sbWorkflowProgress">
-    <div class="wf-progress-steps" role="navigation" aria-label="Workflow steps">
-      <a class="wf-step" href="select-jurisdiction.html" data-step="1">
-        <span class="wf-step__num">1</span>
-        <span class="wf-step__label">Pick a place</span>
-      </a>
-      <div class="wf-step-connector"></div>
-      <div class="wf-step wf-step--active" data-step="2" aria-current="step">
-        <span class="wf-step__num">2</span>
-        <span class="wf-step__label">Housing needs</span>
-      </div>
-      <div class="wf-step-connector"></div>
-      <a class="wf-step" href="deal-market-analysis.html" data-step="3">
-        <span class="wf-step__num">3</span>
-        <span class="wf-step__label">Market check</span>
-      </a>
-      <div class="wf-step-connector"></div>
-      <a class="wf-step" href="deal-calculator.html" data-step="4">
-        <span class="wf-step__num">4</span>
-        <span class="wf-step__label">Deal calculator</span>
-      </a>
-      <div class="wf-step-connector"></div>
-      <a class="wf-step" href="recommendation.html" data-step="5">
-        <span class="wf-step__num">5</span>
-        <span class="wf-step__label">Recommendation</span>
-      </a>
+<!-- member-chrome:header (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<header class="site-header">
+  <a class="brand" href="index.html">COHO Analytics</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav id="site-nav" class="site-nav" aria-label="Main"></nav>
+  <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark</button>
+</header>
+<!-- /member-chrome:header -->
+  <main id="main-content" class="member-short">
+    <header class="page-head page-tool" data-template="tool">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="places-hub.html#/places">Town or county</a></li><li><span aria-current="page">Scenario builder</span></li></ol></nav>
+      <p class="page-kind">Tool</p>
+      <h1>Scenario builder <span class="access-tag">Members</span></h1>
+      <p class="page-answer">The scenario builder, which tests growth and policy choices for a place, is for members. Every Colorado town and county has a free summary and a free report on its place page.</p>
+    </header>
+    <div class="member-short-body">
+    <p class="member-short-actions"><a class="button-link" data-carry-place data-place-route href="places-hub.html#/places">Open the free place summary</a></p>
+    <h2>What members get</h2>
+    <ul><li>All six chapters for any Colorado town or county</li><li>Scenarios for growth and policy</li><li>Side-by-side comparisons and rankings of places</li></ul>
+    <p class="member-short-actions"><a class="button-link" data-member-link href="https://members.cohoanalytics.com/hna-scenario-builder.html">Member sign in</a> <a class="button-link secondary" href="index.html#/request-access">Request member access</a></p>
+    <p class="note">Members open this same address on the member site and get the full tool.</p>
     </div>
-  </div>
-
-  <main id="main-content" class="sb-main">
-
-    <!-- Jurisdiction context banner -->
-    <div id="sbJurisdictionBanner" class="hna-jurisdiction-banner" hidden>
-      <div class="hna-jurisdiction-banner__inner">
-        <div class="hna-jurisdiction-banner__info">
-          <span class="hna-jurisdiction-banner__label">Analyzing</span>
-          <strong id="sbJurisdictionName">—</strong>
-        </div>
-        <a href="select-jurisdiction.html" class="hna-jurisdiction-banner__change">Change</a>
-      </div>
-    </div>
-
-    <!-- Hero -->
-    <div class="sb-hero">
-      <div class="kicker">Colorado • Demographic Projections</div>
-      <h1>Projection Scenario Builder</h1>
-      <p class="sb-hero-sub">
-        See how many homes a place needs over 20 years if births, deaths or migration differ from the
-        State Demography Office's forecast. Every setting starts at that forecast, so with nothing
-        changed you get the HNA page's 20-year figure.
-      </p>
-      <p style="font-size:var(--fs-note, 13px);color:var(--muted);margin-top:.5rem;" role="note"><strong>Screening tool only.</strong> Projections are planning estimates from public data: the State Demography Office, the National Center for Health Statistics and the Census Bureau. They are not certified forecasts and do not substitute for a formal housing needs study or CHFA-required analysis.</p>
-    </div>
-
-    <div id="pageContext"></div>
-    <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      if (window.PageContext) PageContext.render('pageContext', {
-        what: 'Change the State Demography Office (SDO) forecast of births, deaths and migration, and see the homes a place would need over 20 years. Three presets: SDO’s forecast, half its migration, and one and a half times its migration. Migration can also follow the ten years before the forecast.',
-        why: 'LIHTC compliance periods are 15-30 years. Lenders, investors, and CHFA need confidence that housing demand will persist. Demographic projections help justify long-term viability and inform unit mix decisions.',
-        not: 'Projections are scenarios, not predictions. Each setting scales SDO’s own forecast, or for migration the ten years before it; the builder does not tie migration to jobs, wages or home prices. Towns and CDPs take a share of their county’s forecast, the share the HNA page uses.',
-        nextSteps: [
-          { label: 'Deal Calculator', href: 'deal-calculator.html', desc: 'Model the financial feasibility' }
-        ]
-      });
-    });
-    </script>
-
-    <!-- Geography selector -->
-    <section class="card" style="margin-bottom:var(--sp4);padding:var(--sp4);" aria-label="Geography selection">
-      <div class="sb-section-title">Select Geography</div>
-      <div style="display:flex;gap:var(--sp2);flex-wrap:wrap;align-items:flex-end;">
-        <div style="position:relative;min-width:min(320px, 100%);">
-          <label for="sbGeoSelect" style="display:block;font-size:var(--fs-note, 13px);font-weight:600;color:var(--muted);margin-bottom:4px;">County, municipality, or unincorporated community</label>
-          <!-- F151 — Unified picker includes counties, places, and CDPs.
-               Total: 546 entries. The shared search enhancement keeps this select as the
-               source of truth and only hides it after usable options exist. Its result
-               list waits for a query instead of dumping all 546 entries into the DOM. -->
-          <select id="sbGeoSelect" class="bm-select" aria-label="Select Colorado county, incorporated place, or unincorporated community"
-                  data-jurisdiction-search
-                  data-jurisdiction-search-label="Search counties, municipalities, and unincorporated communities"
-                  data-jurisdiction-search-placeholder="Type a name, such as Denver, Highlands, or Routt…">
-            <option value="">— Loading geographies… —</option>
-          </select>
-        </div>
-        <button id="sbLoadCounty" class="btn" type="button" style="min-height:44px;">Load Geography Data</button>
-      </div>
-      <p id="sbGeoStatus" class="data-timestamp" style="margin-top:var(--sp2);"></p>
-      <p style="margin:var(--sp1) 0 0;font-size:var(--fs-note, 13px);color:var(--muted);line-height:1.4;">
-        <strong>Counties</strong> use the State Demography Office's (SDO) forecast by single year of age and sex.
-        <strong>Towns, cities and unincorporated communities (CDPs)</strong> take the share of their county's
-        growth the HNA page gives them, so the two pages agree. Homes use each county's target vacancy, also as on the HNA page.
-      </p>
-    </section>
-
-    <!-- Key numbers: what the loaded scenario says, before any detail -->
-    <section id="sbKeyNumbers" class="sb-keys" aria-labelledby="sbKeysHeading" hidden>
-      <h2 id="sbKeysHeading" class="sb-keys__heading">Your scenario</h2>
-      <div class="sb-keys__grid" role="list">
-        <div class="sb-key" role="listitem">
-          <span class="sb-key__label" id="sbKeyHomesLabel">Homes needed in 20 years</span>
-          <span class="sb-key__val" id="sbKeyHomes">—</span>
-          <span class="sb-key__line" id="sbKeyHomesNote"></span>
-        </div>
-        <div class="sb-key" role="listitem">
-          <span class="sb-key__label" id="sbKeyPopLabel">Population in 20 years</span>
-          <span class="sb-key__val" id="sbKeyPop">—</span>
-          <span class="sb-key__line" id="sbKeyPopNote"></span>
-        </div>
-        <div class="sb-key" role="listitem">
-          <span class="sb-key__label">People moving in a year (net)</span>
-          <span class="sb-key__val" id="sbKeyMigration">—</span>
-          <span class="sb-key__line" id="sbKeyMigrationNote"></span>
-        </div>
-      </div>
-      <div class="sb-source" data-source="SDO county forecast (Vintage 2025) + this page's cohort-component scenarios" data-source-url="https://demography.dola.colorado.gov/assets/html/sdodata.html" data-vintage="SDO Vintage 2025" data-source-type="modeled"></div>
-      <div class="sb-decide">
-        <p><strong>Why this matters.</strong> The HNA page's 20-year figure assumes SDO's forecast holds. Lower and higher migration show how much of the need rests on people moving in.</p>
-        <p><strong>What to decide.</strong> Whether a project still makes sense if migration runs below SDO's forecast. Try Half the migration before you size one.</p>
-        <p class="sb-decide__next"><a href="deal-calculator.html">Next step: model the deal →</a></p>
-      </div>
-    </section>
-
-    <!-- LIHTC contextual tips (Scenario Builder step) -->
-    <div id="lihtcTipsMount-sb"></div>
-
-    <!-- Main layout -->
-    <div class="sb-layout">
-
-      <!-- Controls panel -->
-      <aside class="sb-controls" aria-label="Scenario controls" data-no-source="input: scenario controls">
-
-        <!-- Scenario presets -->
-        <div class="sb-section-title">Scenario</div>
-        <div id="sbScenarioButtons" class="sb-scenario-buttons">
-          <button class="sb-scenario-btn active" data-scenario="baseline" type="button">
-            <span>SDO forecast</span>
-            <small>All at 100%</small>
-          </button>
-          <button class="sb-scenario-btn" data-scenario="low_growth" type="button">
-            <span>Half the migration</span>
-            <small>Moving in at 50%</small>
-          </button>
-          <button class="sb-scenario-btn" data-scenario="high_growth" type="button">
-            <span>1.5× the migration</span>
-            <small>Moving in at 150%</small>
-          </button>
-        </div>
-
-        <!-- Custom sliders: each a percentage of SDO's forecast -->
-        <div class="sb-section-title" style="margin-top:var(--sp4);">Your settings, as a share of SDO's forecast</div>
-
-        <div class="sb-sliders">
-          <!-- Net migration -->
-          <div class="sb-slider-group">
-            <div class="sb-slider-label">
-              <span>People moving in (net)</span>
-              <span class="sb-slider-value" id="sbMigrationPctVal">100%</span>
-            </div>
-            <fieldset class="sb-mig-from">
-              <legend>As a share of</legend>
-              <label><input type="radio" name="sbMigrationFrom" value="sdo" checked> <span>SDO's forecast</span></label>
-              <label><input type="radio" name="sbMigrationFrom" value="past" disabled> <span id="sbMigrationFromPast">The ten years before it, as SDO estimated them</span></label>
-            </fieldset>
-            <input type="range" id="sbMigrationPct" class="sb-slider"
-              min="0" max="200" step="5" value="100"
-              aria-label="People moving in minus people moving out, as a percentage of SDO's forecast">
-            <p class="sb-slider-help">
-              <span id="sbMigrationBasis">100% = SDO's forecast of people moving in minus people moving out.</span> <span id="sbMigrationSdo"></span>
-            </p>
-          </div>
-
-          <!-- Births -->
-          <div class="sb-slider-group">
-            <div class="sb-slider-label">
-              <span>Births</span>
-              <span class="sb-slider-value" id="sbBirthsPctVal">100%</span>
-            </div>
-            <input type="range" id="sbBirthsPct" class="sb-slider"
-              min="50" max="150" step="1" value="100"
-              aria-label="Births, as a percentage of SDO's forecast">
-            <p class="sb-slider-help">
-              100% = SDO's forecast of births; 110% means one more baby for every ten SDO expects.
-            </p>
-          </div>
-
-          <!-- Deaths -->
-          <div class="sb-slider-group">
-            <div class="sb-slider-label">
-              <span>Deaths</span>
-              <span class="sb-slider-value" id="sbDeathsPctVal">100%</span>
-            </div>
-            <input type="range" id="sbDeathsPct" class="sb-slider"
-              min="80" max="120" step="1" value="100"
-              aria-label="Deaths, as a percentage of SDO's forecast">
-            <p class="sb-slider-help">
-              100% = SDO's forecast of deaths; below 100% means people live longer.
-            </p>
-          </div>
-
-          <!-- Households per person by age (headship rates) -->
-          <div class="sb-slider-group">
-            <fieldset class="sb-mig-from sb-headship">
-              <legend>Households per person, by age</legend>
-              <label><input type="radio" name="sbHeadship" value="sdo" checked> <span>SDO's forecast</span></label>
-              <label><input type="radio" name="sbHeadship" value="held"> <span id="sbHeadshipHeldLabel">Held at 2024's</span></label>
-            </fieldset>
-            <p class="sb-slider-help" id="sbHeadshipHelp"></p>
-          </div>
-
-          <!-- A town's share of its county: one share, or one for each age group -->
-          <div class="sb-slider-group" id="sbTownShareGroup" hidden>
-            <fieldset class="sb-mig-from sb-headship">
-              <legend>A town's share of its county</legend>
-              <label><input type="radio" name="sbTownShare" value="hna" checked> <span>The HNA page's, the same at every age</span></label>
-              <label><input type="radio" name="sbTownShare" value="hamilton_perry" disabled> <span>By age, from the 2010 and 2020 Census (Hamilton-Perry)</span></label>
-            </fieldset>
-            <p class="sb-slider-help" id="sbTownShareHelp"></p>
-          </div>
-        </div>
-
-        <!-- Save scenario -->
-        <div class="sb-section-title" style="margin-top:var(--sp4);">Saved Scenarios</div>
-        <div class="sb-save-row">
-          <input
-            type="text"
-            id="sbScenarioName"
-            class="sb-scenario-name-input"
-            placeholder="Scenario name…"
-            aria-label="Scenario name"
-            maxlength="80"
-          >
-          <button id="sbSaveScenario" class="btn" type="button" style="white-space:nowrap;">
-            Save
-          </button>
-        </div>
-
-        <!-- Saved list -->
-        <div id="sbSavedScenarios" class="sb-saved-list"></div>
-
-        <!-- Action buttons -->
-        <div style="display:flex;gap:var(--sp2);margin-top:var(--sp3);flex-wrap:wrap;">
-          <button id="sbExportScenarios" class="btn btn-outline" type="button">Export Scenarios</button>
-          <button id="sbClearResults"    class="btn btn-outline" type="button">Reset</button>
-        </div>
-      </aside>
-
-      <!-- Chart & results panel -->
-      <div>
-        <!-- Formula note -->
-        <div class="sb-formula-note" role="note">
-          <strong>How homes are counted:</strong>
-          homes needed = households added since 2024 ÷ (1 − the county's target vacancy), as on the HNA page.
-          Households = households per person in four age groups (SDO's forecast, or 2024's held) × the scenario's people in each group.
-          <a href="docs/PROJECTION-METHODOLOGY.md">Methodology →</a>
-        </div>
-        <!-- Model assumptions disclosure -->
-        <details style="margin-bottom:var(--sp3);padding:0.5rem 0.75rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);">
-          <summary style="font-size:var(--small);font-weight:600;cursor:pointer;list-style:none;display:flex;align-items:center;gap:0.4rem;">
-            <span aria-hidden="true">ℹ</span> Model assumptions &amp; provenance
-          </summary>
-          <dl style="display:grid;grid-template-columns:1fr 1fr;gap:0.35rem 1rem;font-size:var(--tiny);color:var(--text);margin:0.5rem 0 0;">
-            <dt style="color:var(--muted);font-weight:600;">Base population</dt>
-            <dd style="margin:0;"><a href="https://demography.dola.colorado.gov/assets/html/sdodata.html" target="_blank" rel="noopener">SDO county forecast, Vintage 2025</a> (October 2026): people by 5-year age group and sex in 2024, split into single years of age by SDO's Vintage 2024 file</dd>
-            <dt style="color:var(--muted);font-weight:600;">Births and deaths</dt>
-            <dd style="margin:0;">Colorado's rates by age (NCHS: <a href="https://www.cdc.gov/nchs/data/nvsr/nvsr73/nvsr73-07.pdf" target="_blank" rel="noopener">state life tables, 2021</a>; <a href="https://www.cdc.gov/nchs/data/nvsr/nvsr74/nvsr74-1.pdf" target="_blank" rel="noopener">births, 2023</a>), scaled each year so each county's totals equal SDO's forecast</dd>
-            <dt style="color:var(--muted);font-weight:600;">Migration by age</dt>
-            <dd style="margin:0;">SDO's forecast: the change in its population by age that births and deaths do not explain. Or the same residual from SDO's estimates for the ten years before the forecast, averaged and carried forward each year (Smith, Tayman and Swanson, 2013)</dd>
-            <dt style="color:var(--muted);font-weight:600;">Households</dt>
-            <dd style="margin:0;">SDO's household forecast by age of householder (18-24, 25-44, 45-64, 65 and over). Or its 2024 households per person in each group, held the same every year: the constant headship rate method (Smith, Tayman and Swanson, 2013)</dd>
-            <dt style="color:var(--muted);font-weight:600;">Vacancy target</dt>
-            <dd style="margin:0;">Each county's target vacancy, as on the HNA page</dd>
-            <dt style="color:var(--muted);font-weight:600;">Towns and CDPs</dt>
-            <dd style="margin:0;">The HNA page's share of county growth: from the place's share of county households and of 2020–2024 building permits (Census ACS and building permits); a few places without one use their share of county population. Or a share of each age group: the place's and the county's people by age and sex in the 2010 and 2020 Census (<a href="https://data.census.gov/table/DECENNIALDHC2020.P12" target="_blank" rel="noopener">table P12</a>), each age group's ten-year change carried forward (Hamilton and Perry, 1962; Smith, Tayman and Swanson, 2013)</dd>
-            <dt style="color:var(--muted);font-weight:600;">Shaded range</dt>
-            <dd style="margin:0;">How far past forecasts missed: trend forecasts of every Colorado county from SDO's population estimates, 1970–2024, launched each year from 1980 and checked against SDO's later estimate. The range holds 2 in 3 of them, for counties of the place's size and that many years out (Smith, Tayman and Swanson, <em>A Practitioner's Guide to State and Local Population Projections</em>, 2013)</dd>
-            <dt style="color:var(--muted);font-weight:600;">Model type</dt>
-            <dd style="margin:0;"><strong>Modeled</strong>: cohort-component projection by single year of age; outputs are scenarios, not certified forecasts</dd>
-          </dl>
-        </details>
-
-        <!-- Chart panel -->
-        <div class="sb-chart-panel">
-          <h2 class="sb-chart-title">Homes needed since 2024 for resident growth, by scenario</h2>
-          <div class="sb-chart-wrap" data-source="SDO county forecast (Vintage 2025) + cohort-component scenarios, county target vacancy" data-source-url="https://demography.dola.colorado.gov/assets/html/sdodata.html" data-vintage="SDO Vintage 2025" data-source-type="modeled">
-            <canvas id="sbProjectionChart"
-              role="img"
-              aria-label="Line chart of homes needed since 2024 under SDO's forecast, half its migration, one and a half times its migration, and your scenario, 2024 to 2050, with a shaded range around SDO's forecast where 2 in 3 past forecasts landed">
-            </canvas>
-            <p id="sbChartEmpty" class="sb-chart-empty" hidden>No projection yet. Choose a geography above and select Load Geography Data to chart that place's projected housing need.</p>
-          </div>
-          <p id="sbBandNote" class="sb-table-note" hidden></p>
-        </div>
-
-        <!-- Results table -->
-        <div class="sb-results" style="margin-top:var(--sp4);">
-          <h2 class="sb-chart-title">Year by year</h2>
-          <p class="sb-table-note">Homes for resident growth only. The 20-year figure above also adds homes for today's in-commuters.</p>
-          <div class="sb-table-wrap">
-            <table class="sb-table" aria-label="Annual projection data table">
-              <thead>
-                <tr>
-                  <th scope="col" data-tip="Year of the projection. 2024 is the base year.">Year</th>
-                  <th scope="col" data-tip="People in this place under your scenario.">Population</th>
-                  <th scope="col" data-tip="Households added since 2024 under your scenario. Below zero means fewer households than in 2024.">Households added</th>
-                  <th scope="col" data-tip="Homes needed since 2024 for the households added, at the county's target vacancy.">Homes needed (your scenario)</th>
-                  <th scope="col" data-tip="Homes needed with births, deaths and migration as SDO forecasts them: the HNA page's figure.">SDO forecast</th>
-                  <th scope="col" data-tip="Homes needed if half as many people move in, net, as SDO forecasts.">Half the migration</th>
-                  <th scope="col" data-tip="Homes needed if one and a half times as many people move in, net, as SDO forecasts.">1.5× the migration</th>
-                </tr>
-              </thead>
-              <tbody id="sbResultsBody">
-                <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:var(--sp3);">Loading projections…</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="sb-source" data-source="SDO county forecast (Vintage 2025) + this page's cohort-component scenarios" data-source-url="https://demography.dola.colorado.gov/assets/html/sdodata.html" data-vintage="SDO Vintage 2025" data-source-type="modeled"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Data attribution -->
-    <div class="sb-attribution" role="contentinfo" aria-label="Data attribution">
-      <strong>Data Sources:</strong>
-      <a href="https://demography.dola.colorado.gov/assets/html/sdodata.html" target="_blank" rel="noopener">State Demography Office: county forecast by age, components of change and households (Vintage 2025, October 2026)</a> |
-      NCHS: Colorado life tables (2021) and birth rates (2023) |
-      <a href="https://api.census.gov/" target="_blank" rel="noopener">US Census ACS</a> |
-      <a href="docs/PROJECTION-METHODOLOGY.md">Methodology Documentation</a>
-    </div>
-
-
-    <!-- Scenario Save & Continue panel -->
-    <section class="hna-continue-panel" id="sbContinuePanel">
-      <div class="hna-continue-panel__inner">
-        <div class="hna-continue-panel__text">
-          <strong>Step 2 complete?</strong>
-          <span>Save your scenario assumptions to this project, then move to the Deal Calculator to model the full capital stack.</span>
-        </div>
-        <div class="hna-continue-panel__actions">
-          <button class="btn hna-save-btn" id="sbSaveBtn" type="button" disabled title="Load a geography above to enable saving">Save Scenarios</button>
-          <a class="btn btn-primary hna-continue-btn" href="deal-calculator.html">Continue to Deal Calculator →</a>
-        </div>
-      </div>
-      <div id="sbSaveConfirm" class="hna-save-confirmation" hidden>✓ Scenarios saved to project</div>
-    </section>
-
   </main>
-
-  <script>
-    // Scenario Builder geography picker. Counties, incorporated places and
-    // CDPs all start from the State Demography Office forecast for their
-    // county (data/hna/scenario-baseline/<county>.json). A town or CDP takes
-    // the share of county growth the HNA page gives it: its blended share in
-    // the place ledger (data/hna/projections/places.json), across every county
-    // it sits in (data/hna/cross-county-places.json), or its share of the
-    // county's people when the ledger has no row for it.
-    // ScenarioBuilder.contextFor() makes that choice; this script only fetches.
-    document.addEventListener('DOMContentLoaded', function () {
-      var select   = document.getElementById('sbGeoSelect');
-      var loadBtn  = document.getElementById('sbLoadCounty');
-      var statusEl = document.getElementById('sbGeoStatus');
-      var root     = (window.__REPO_ROOT || '');
-      var urlParams = new URLSearchParams(window.location.search || '');
-
-      // GEOID → { geoid, name, type, containingCounty, population,
-      // inCommuters, inCommutersHigh } from the ranking index, the HNA page's
-      // own source for the 20-year figure's in-commuter part.
-      var geoIndex = {};
-
-      function fetchJSON(path) {
-        if (typeof window.safeFetchJSON === 'function') return window.safeFetchJSON(path);
-        return fetch(root + path)
-          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
-      }
-
-      // One request per file per visit; a failed request is retried next time.
-      var cache = {};
-      function cachedJSON(path) {
-        if (!cache[path]) {
-          cache[path] = fetchJSON(path).catch(function (err) { delete cache[path]; throw err; });
-        }
-        return cache[path];
-      }
-
-      // Populate the dropdown with one A to Z list of counties, towns and
-      // CDPs (paul, 14 Nov 2026: typing a letter must reach every place that
-      // starts with it). The names carry the type ("Mesa County",
-      // "Fruita (city)", "Fort Carson (CDP)"); the search box reads it from
-      // data-jurisdiction-type.
-      fetchJSON('data/hna/ranking-index.json')
-        .then(function (idx) {
-          var rankings = idx.rankings || {};
-          var list = Array.isArray(rankings) ? rankings : Object.values(rankings);
-          var counties = [];
-          var places = [];
-          var cdps = [];
-          list.forEach(function (r) {
-            var m = (r && r.metrics) || {};
-            var entry = {
-              geoid: r.geoid,
-              name: r.name,
-              type: r.type,
-              containingCounty: r.containingCounty,
-              population: m.population != null ? m.population : null,
-              inCommuters: m.incommuter_need_units != null ? m.incommuter_need_units : null,
-              inCommutersHigh: m.incommuter_need_units_high != null ? m.incommuter_need_units_high : null
-            };
-            geoIndex[r.geoid] = entry;
-            if (r.type === 'county') counties.push(entry);
-            else if (r.type === 'place') places.push(entry);
-            else if (r.type === 'cdp') cdps.push(entry);
-          });
-          var TYPE = { county: 'County', place: 'Incorporated place', cdp: 'CDP' };
-          var bare = function (n) { return String(n).replace(/\s*\([^()]*\)$/, '').replace(/\s+County$/, ''); };
-          var all = counties.concat(places, cdps).sort(function (a, b) {
-            return bare(a.name).localeCompare(bare(b.name), 'en', { sensitivity: 'base' }) || a.name.localeCompare(b.name);
-          });
-
-          var html = '<option value="">— Select a geography —</option>';
-          all.forEach(function (g) {
-            html += '<option value="' + g.geoid + '" data-jurisdiction-type="' + TYPE[g.type] + '">' + g.name + '</option>';
-          });
-          select.innerHTML = html;
-          // Never open on an empty chart: a linked place first, then the
-          // place this visitor last worked on, then a starting example.
-          if (!applyUrlGeographyParams() && !preselectFromWorkflowState()) loadArrivalExample();
-        })
-        .catch(function (err) {
-          select.innerHTML = '<option value="">— Failed to load geographies —</option>';
-          statusEl.textContent = 'Could not load geography list: ' + err.message;
-        });
-
-      // A linked place loads at once; auto=1, which older links carry, is
-      // no longer needed. Returns whether the link named a listed place.
-      // A link with ?geoid= and no geoType (the hub pages and the step rail
-      // send these) takes the type from the geography list, so a saved
-      // county elsewhere cannot win over the place in the link.
-      function applyUrlGeographyParams() {
-        var requestedGeoType = urlParams.get('geoType');
-        var requestedGeoid = urlParams.get('geoid') || urlParams.get('fips');
-        if (!requestedGeoid) return false;
-        if (!requestedGeoType) {
-          if (geoIndex[requestedGeoid]) requestedGeoType = geoIndex[requestedGeoid].type;
-          else if (/^08\d{3}$/.test(requestedGeoid)) requestedGeoType = 'county';
-          else return false;
-        }
-
-        var entry = geoIndex[requestedGeoid];
-        if (!entry && requestedGeoType !== 'county') return false;
-        if (entry && requestedGeoType !== 'county' && entry.type !== requestedGeoType) return false;
-
-        return selectAndLoad(requestedGeoid);
-      }
-
-      function selectAndLoad(geoid, note) {
-        select.value = geoid;
-        if (select.value !== geoid) return false;
-        select.dispatchEvent(new Event('change', { bubbles: true }));
-        arrivalNote = note || '';
-        loadBtn.click();
-        return true;
-      }
-
-      // Fix #9 / GEO-1: the canonical WorkflowState tuple first, including
-      // place/CDP GEOIDs; then legacy county FIPS; then the county last
-      // chosen elsewhere on the site.
-      function preselectFromWorkflowState() {
-        var targetGeoid = null;
-        try {
-          var _proj = window.WorkflowState && window.WorkflowState.getActiveProject();
-          var _jx   = _proj && (_proj.jurisdiction || (_proj.steps && _proj.steps.jurisdiction));
-          if (_jx && _jx.geoType && _jx.geoid) {
-            targetGeoid = _jx.geoid;
-          } else if (_jx && (_jx.placeGeoid || _jx.fips || _jx.countyFips)) {
-            targetGeoid = _jx.placeGeoid || _jx.fips || _jx.countyFips;
-          }
-        } catch (_) {}
-        if (!targetGeoid) {
-          try {
-            var _sc = window.SiteState && window.SiteState.getCounty();
-            if (_sc && _sc.fips) targetGeoid = _sc.fips;
-          } catch (_) {}
-        }
-        return !!targetGeoid && selectAndLoad(String(targetGeoid));
-      }
-
-      // Denver County, first of the HNA page's featured places.
-      function loadArrivalExample() {
-        selectAndLoad('08031', 'Showing Denver County as a starting example. Choose a geography above and select Load Geography Data to project another place.');
-      }
-
-      // Each load gets a sequence number; changing the selection or starting
-      // another load supersedes it, so a late reply (success or failure)
-      // cannot replace the projection for what is selected now.
-      var loadSeq = 0;
-      var loading = false;
-      // Said ahead of the forecast description for a load the visitor did
-      // not choose; a load they start themselves clears it.
-      var arrivalNote = '';
-      select.addEventListener('change', function () {
-        var loaded = window.ScenarioBuilder && window.ScenarioBuilder.loadedGeography();
-        if (!loading && (!loaded || loaded.geoid === select.value)) return;
-        loadSeq += 1;
-        loading = false;
-        var entry = geoIndex[select.value];
-        var reason = 'Selection changed to ' + (entry ? entry.name : 'a new geography') +
-          '. Press Load Geography Data to project it; the earlier projection was cleared.';
-        statusEl.textContent = reason;
-        if (window.ScenarioBuilder) window.ScenarioBuilder.init({ unavailableReason: reason });
-      });
-
-      loadBtn.addEventListener('click', function () {
-        var geoid = select.value;
-        if (!geoid) {
-          statusEl.textContent = 'Please select a county, incorporated place, or unincorporated community first.';
-          return;
-        }
-        var SB = window.ScenarioBuilder;
-        if (!SB) return;
-        var entry = geoIndex[geoid] || { geoid: geoid, name: geoid, type: 'county' };
-        var note = arrivalNote;
-        arrivalNote = '';
-        statusEl.textContent = 'Loading the State Demography Office forecast for ' + entry.name + '…';
-
-        var seq = ++loadSeq;
-        loading = true;
-        // A town's Hamilton-Perry shares are a choice, not the default, so a
-        // failed fetch leaves the town loaded without them.
-        var placeFiles = entry.type === 'county'
-          ? Promise.resolve({ ledger: {}, cross: {}, hamiltonPerry: null })
-          : Promise.all([
-              cachedJSON('data/hna/projections/places.json'),
-              cachedJSON('data/hna/cross-county-places.json'),
-              cachedJSON('data/hna/place-hamilton-perry.json').catch(function () { return null; })
-            ]).then(function (r) {
-              return { ledger: (r[0] && r[0].places) || {}, cross: (r[1] && r[1].places) || {}, hamiltonPerry: r[2] };
-            });
-        placeFiles
-          .then(function (pf) {
-            var fipsList = SB.countiesFor(entry, pf);
-            return Promise.all(fipsList.map(function (fips) {
-              return Promise.all([
-                cachedJSON('data/hna/scenario-baseline/' + fips + '.json'),
-                cachedJSON('data/hna/projections/' + fips + '.json')
-              ]);
-            })).then(function (pairs) {
-              var data = { baselines: {}, projections: {}, ledger: pf.ledger, cross: pf.cross, hamiltonPerry: pf.hamiltonPerry };
-              pairs.forEach(function (pair, i) {
-                data.baselines[fipsList[i]] = pair[0];
-                data.projections[fipsList[i]] = pair[1];
-              });
-              return SB.contextFor(entry, data);
-            });
-          })
-          .then(function (ctx) {
-            if (seq !== loadSeq) return;
-            loading = false;
-            statusEl.textContent = (note && !ctx.unavailableReason ? note + ' ' : '') +
-              (ctx.unavailableReason || SB.describeContext(ctx));
-            SB.init(ctx);
-          })
-          .catch(function () {
-            if (seq !== loadSeq) return;
-            loading = false;
-            var reason = 'The State Demography Office forecast could not be loaded for ' + entry.name + ', so no projection is shown. Try Load Geography Data again.';
-            statusEl.textContent = reason;
-            SB.init({ unavailableReason: reason });
-          });
-      });
-
-      // Initialize with defaults (no geography selected yet).
-      if (window.ScenarioBuilder) {
-        window.ScenarioBuilder.init({});
-        // The chart's shaded range. Fetched on its own so it never holds up a
-        // projection; without it the projection shows with no range.
-        cachedJSON('data/hna/forecast-error.json')
-          .then(function (fe) { window.ScenarioBuilder.setForecastError(fe); })
-          .catch(function () {});
-      }
-    });
-  </script>
-
+<!-- member-chrome:footer (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<footer class="site-footer">
+  <p class="footer-terms">COHO Analytics is free to use and offered as-is, with no warranty. It isn’t legal, tax or financial advice, and pggLLC isn’t liable for what you do with it. Using the site means you accept the terms.</p>
+  <p class="footer-links"><a class="footer-link" href="terms-of-use.html">Terms of use</a> <a class="footer-link" href="privacy-policy.html">Privacy</a> <a class="footer-link" href="sitemap.html">Site map</a> <a class="footer-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfC1m7Y1_b3VL_U9rOg8f0nIE14RVg8qm4gvhQaG2Qw8vVOdw/viewform">Questions or feedback</a> <a class="footer-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfC1m7Y1_b3VL_U9rOg8f0nIE14RVg8qm4gvhQaG2Qw8vVOdw/viewform" data-h="bW9jLnNjaXR5bGFuYW9ob2NAb2ZuaTpvdGxpYW0=" data-l="bW9jLnNjaXR5bGFuYW9ob2NAb2ZuaQ==">Email us</a> <a class="footer-link" href="#" lang="es" title="Español: traducción automática de Google">Español</a> <a class="footer-link" href="https://members.cohoanalytics.com/">Member sign in</a></p>
+  <p>Developed and maintained by <a class="footer-link" href="https://pggllc.org">pggLLC</a>.</p>
+</footer>
+<!-- /member-chrome:footer -->
+  <script src="js/contrast-guard.js"></script>
 <script>
-/* Workflow: progress bar styles + jurisdiction banner + save-to-project */
 (function () {
-  'use strict';
-  if (!document.getElementById('wf-progress-styles')) {
-    var s = document.createElement('style');
-    s.id = 'wf-progress-styles';
-    s.textContent = [
-      /* Sticky below the site header — see housing-needs-assessment.html. */
-      '.hna-jurisdiction-banner{max-width:1200px;margin:12px auto 0;padding:0 18px;}',
-      '.hna-jurisdiction-banner__inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:color-mix(in oklab,var(--card) 88%,var(--accent) 12%);border:1px solid color-mix(in oklab,var(--border) 40%,var(--accent) 60%);border-radius:8px;flex-wrap:wrap;}',
-      '.hna-jurisdiction-banner__label{font-size:.8125rem;color:var(--muted);font-weight:600;margin-right:6px;}',
-      '.hna-jurisdiction-banner__change{font-size:.8125rem;color:var(--accent);text-decoration:none;font-weight:700;}',
-      '.hna-continue-panel{max-width:1200px;margin:32px auto 0;padding:0 18px 40px;}',
-      '.hna-continue-panel__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:var(--card);border:1px solid var(--border);border-radius:10px;flex-wrap:wrap;}',
-      '.hna-continue-panel__text{flex:1;min-width:200px;}',
-      '.hna-continue-panel__text strong{display:block;margin-bottom:4px;}',
-      '.hna-continue-panel__text span{font-size:.88rem;color:var(--muted);}',
-      '.hna-continue-panel__actions{display:flex;gap:10px;flex-wrap:wrap;}',
-      '/* !important to override pages.css .btn {color:var(--on-accent,#fff) !important; background:var(--accent)} — we want secondary-surface styling for AA contrast. */',
-      '.hna-save-btn{padding:10px 18px;background:var(--bg2) !important;border:1px solid var(--border);border-radius:6px;font-weight:700;cursor:pointer;color:var(--text) !important;}',
-      '.hna-save-btn:hover{border-color:var(--accent);color:var(--accent) !important;}',
-      '.hna-continue-btn{padding:10px 20px;background:var(--accent);color:var(--on-accent,#fff);border:none;border-radius:6px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;}',
-      '.hna-save-confirmation{padding:8px 16px;font-size:.85rem;font-weight:700;color:var(--good,#047857);margin-top:8px;}'
-    ].join('');
-    document.head.appendChild(s);
-  }
-
-  function updateBanner() {
-    var banner = document.getElementById('sbJurisdictionBanner');
-    var nameEl = document.getElementById('sbJurisdictionName');
-    if (!banner || !nameEl) return;
-    var displayName = null;
-    try {
-      var proj = window.WorkflowState && window.WorkflowState.getActiveProject();
-      var jx = proj && (proj.jurisdiction || (proj.steps && proj.steps.jurisdiction));
-      if (jx) {
-        var countyName = jx.countyName || ((jx.geoType === 'county' || jx.type === 'county') ? jx.name : null);
-        if ((jx.geoType === 'place' || jx.geoType === 'cdp') && jx.name) {
-          displayName = jx.name + (countyName ? ', ' + countyName : '');
-        } else {
-          displayName = countyName || jx.name || null;
-        }
-      }
-    } catch (_) {}
-    if (!displayName) {
-      try { var sc = window.SiteState && window.SiteState.getCounty(); if (sc && sc.name) displayName = sc.name; } catch (_) {}
-    }
-    if (displayName) {
-      nameEl.textContent = displayName;
-      banner.removeAttribute('hidden');
-    }
-  }
-
-  document.addEventListener('DOMContentLoaded', function () {
-    updateBanner();
-    document.addEventListener('sitestate:county-changed', updateBanner);
-    document.addEventListener('workflow:step-updated', updateBanner);
-    // Fix #2: update progress bar step completion from WorkflowState
-    if (window.WorkflowProgress) WorkflowProgress.refreshSteps('sbWorkflowProgress', 2);
-    // LIHTC contextual tips for this step
-    if (window.LihtcTips) {
-      LihtcTips.render('lihtcTipsMount-sb',
-        ['lihtc', 'credit_rate_9pct', 'qct', 'chfa_qap'],
-        { heading: 'Scenario & Credit Concepts' });
-    }
-
-
-    // #14 Enable save only while a geography's own data is loaded. Until
-    // 2026-10-17 a timer enabled it 1.2 s after any click, loaded or not.
-    document.addEventListener('scenario-builder:state', function (e) {
-      var geo = e.detail && e.detail.geography;
-      // The "model the deal" links carry the projected place, as the place
-      // profiles' links do (#2553). They carry no unit count: this page projects
-      // a community's homes needed, which is not a project size.
-      document.querySelectorAll('.sb-decide__next a, .hna-continue-btn').forEach(function (a) {
-        a.setAttribute('href', 'deal-calculator.html'
-          + (geo && /^08\d{3}(\d{2})?$/.test(geo.geoid || '') ? '?geoid=' + geo.geoid : ''));
-      });
-      // The step rail follows the loaded place too, so no two links on the
-      // page model different places.
-      if (geo && window.WorkflowProgress && typeof window.WorkflowProgress.setPagePlace === 'function') {
-        window.WorkflowProgress.setPagePlace(geo.geoid, geo.type || geo.geoType);
-      }
-      var sb = document.getElementById('sbSaveBtn');
-      if (!sb) return;
-      sb.disabled = !geo;
-      if (geo) sb.removeAttribute('title');
-      else sb.setAttribute('title', 'Load a geography above to enable saving');
-    });
-
-    var saveBtn = document.getElementById('sbSaveBtn');
-    var confirm = document.getElementById('sbSaveConfirm');
-    if (saveBtn) {
-      saveBtn.addEventListener('click', function () {
-        if (!window.WorkflowState) return;
-        try {
-          // Record the geography whose data was projected, not whatever the
-          // selector shows now (it can change without a reload).
-          var geo = window.ScenarioBuilder && window.ScenarioBuilder.loadedGeography();
-          if (!geo) return;
-          // The projection is for the loaded geography, which can differ from
-          // the workflow's place. It counts as this place's scenario when it is
-          // the place itself or the county it sits in; otherwise it is recorded
-          // as saved for the geography that was projected.
-          var j = WorkflowState.getJurisdiction ? WorkflowState.getJurisdiction() : null;
-          var forHere = j && j.geoid && (String(geo.geoid) === String(j.geoid) || String(geo.geoid) === String(j.countyFips));
-          var snapshot = {
-            completedAt: new Date().toISOString(),
-            county: geo.displayName,
-            geoid: geo.geoid,
-            savedForGeoid: forHere ? j.geoid : geo.geoid,
-            savedForName: forHere ? (j.displayName || j.name || null) : (geo.displayName || null)
-          };
-          WorkflowState.setStep('scenario', snapshot);
-          if (confirm) { confirm.removeAttribute('hidden'); saveBtn.textContent = 'Saved ✓'; saveBtn.disabled = true; setTimeout(function(){ confirm.setAttribute('hidden',''); }, 3000); }
-        } catch(e) { console.warn('[SB] save failed', e); }
-      });
-    }
+  var q = new URLSearchParams(location.search), g = [q.get('geoid'), q.get('fips'), q.get('g')].filter(function (x) { return /^\d{5}(\d{2})?$/.test(x || ''); })[0];
+  document.querySelectorAll('[data-carry-place]').forEach(function (a) {
+    if (!g) return;
+    // A place page carries its place in the route (#/place/<geoid>); the other hubs take ?g=.
+    if (a.hasAttribute('data-place-route')) a.href = a.getAttribute('href').split('#')[0] + '#/place/' + g;
+    else a.href = a.getAttribute('href') + (a.getAttribute('href').indexOf('?') === -1 ? '?g=' : '&g=') + g;
   });
-}());
+  document.querySelectorAll('[data-member-link]').forEach(function (a) { a.href = a.getAttribute('href') + location.search + location.hash; });
+})();
 </script>
+<!-- member-chrome:scripts (scripts/build-member-chrome.mjs; do not edit by hand) -->
+<script type="module">/* The glossary and the header announcement, as js/navigation.js did them. */
+if (!document.getElementById('glossary-script')) { const gs = document.createElement('script'); gs.id = 'glossary-script'; gs.src = 'js/glossary.js'; document.body.appendChild(gs); }
+document.dispatchEvent(new CustomEvent('nav:rendered'));</script>
+<script src="hub/lab-config.js"></script>
+<script src="hub/page-chrome.js"></script>
+<script src="hub/step-bar.js"></script>
+<script>(function () { var S = window.LabStep, W = window.WorkflowState, G = /^08\d{3}(\d{2})?$/, a = ''; if (!S || !S.working || !S.setWorking) return;
+  try { a = new URLSearchParams(location.search).get('geoid') || ''; } catch (e) { /* no address */ }
+  if (G.test(a)) { var w = S.working(); if (!w || w.geoid !== a) S.setWorking(a, ''); return; }
+  if (S.working() || !W || !W.getJurisdiction) return;
+  try { var j = W.getJurisdiction() || {}, g = String(j.geoid || ''); if (/^08\d{3}(\d{2})?$/.test(g)) S.setWorking(g, String(j.name || j.displayName || '')); } catch (e) { /* no saved place */ } })();</script>
+<script src="hub/nav.js"></script>
+<!-- /member-chrome:scripts -->
 </body>
 </html>

@@ -12,7 +12,9 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
-const opportunityFinderSrc = read('js/lihtc-opportunity-finder.js');
+// The Finder's legend is member code since 8 Dec 2026 (checked in the member build); the metadata checks stay here.
+const opportunityFinderSrc = require('./helpers/member-code').readIfHere('js/lihtc-opportunity-finder.js');
+if (opportunityFinderSrc != null) {
 assert(
   opportunityFinderSrc.includes('Opportunity Zones (2018)') &&
     opportunityFinderSrc.includes('<strong>OZ tract</strong>'),
@@ -22,6 +24,7 @@ assert(
   /lof-legend-sw[^']*background:#5eead4/.test(opportunityFinderSrc),
   'OZ legend row uses the teal #5eead4 swatch in a lof-legend context'
 );
+}
 
 const properties = JSON.parse(read('data/affordable-housing/properties.json'));
 const notes = (properties.metadata && Array.isArray(properties.metadata.notes))

@@ -36,6 +36,10 @@ const fail = (m) => { failures += 1; console.log(`  ✗ ${m}`); };
 const test = (name, fn) => {
   try { fn(); pass(name); } catch (e) { fail(`${name} — ${e.message}`); }
 };
+// The member tools (the comparison page and its scripts among them) left this repo for coho-backend on 8 Dec 2026:
+// a case that reads one runs in the member build. A short free page carries data-member-link.
+const memberHere = (p) => fs.existsSync(path.join(ROOT, p)) && !/<a\b[^>]*\bdata-member-link\b/.test(read(p));
+const memberTest = (files, name, fn) => (files.every(memberHere) ? test(name, fn) : console.log(`  - in the member build: ${name}`));
 
 console.log('guided-path-enters-the-chapters');
 
@@ -63,7 +67,8 @@ test('at least one rail actually links to step 2', () => {
   // On the assessment pages themselves step 2 is the current step and renders
   // unlinked. If NO page links it, the assertion above is vacuous.
   const linking = railed.filter((f) => new RegExp(`<a class="wf-step[^"]*" href="${CHAPTER}"[^>]*data-step="2"`).test(read(f)));
-  assert.ok(linking.length >= 3,
+  // Two of the three pages that linked it are member pages since 8 Dec 2026; the member build has them.
+  assert.ok(linking.length >= (memberHere('hna-comparative-analysis.html') ? 3 : 1),
     `only ${linking.length} pages link step 2; expected the other steps' pages to link it`);
 });
 
@@ -127,7 +132,7 @@ test('resuming a saved project still opens the full report, on purpose', () => {
     + 'this assertion deliberately; a returning user is not a first-time reader');
 });
 
-test('the comparison table opens part 1, from every producer of that link', () => {
+memberTest(['js/hna/hna-ranking-index.js', 'js/hna/hna-comparison.js'], 'the comparison table opens part 1, from every producer of that link', () => {
   // 546 rows, each with an "Open HNA" link — the way a reader starts an
   // assessment from the ranking table. TWO files build those links:
   // hna-ranking-index.js (which normally wins) and hna-comparison.js (a
@@ -149,7 +154,7 @@ test('the comparison table opens part 1, from every producer of that link', () =
     + 'runs whenever a row has no link yet, so it must agree with the primary');
 });
 
-test('the comparison page keeps the reader in the guided path', () => {
+memberTest(['hna-comparative-analysis.html'], 'the comparison page keeps the reader in the guided path', () => {
   // An excursion FROM step 2, reached by "Compare all jurisdictions →". With
   // no rail a reader lost their place entirely — the back button was the only
   // way home.

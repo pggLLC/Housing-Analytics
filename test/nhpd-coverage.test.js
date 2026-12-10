@@ -11,7 +11,15 @@ const read = p => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
 const snapshot = JSON.parse(read('data/market/nhpd_co.geojson'));
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const queue = [];
-const test = (name, fn) => queue.push([name, fn]);
+const { memberFilesNamed } = require('./helpers/member-code');
+// The NHPD connector and the market tools that read it are member code since 8 Dec 2026: a case that loads them runs
+// in the member build (coho-backend member/test). The preservation dashboard (public) is checked here.
+const MARKET_HERE = ['js/data-connectors/nhpd.js', 'js/pma-analysis-runner.js'].every((p) => fs.existsSync(path.join(__dirname, '..', p)));
+let skipped = 0;
+const test = (name, fn) => {
+  if (memberFilesNamed(fn).length || (!MARKET_HERE && /marketModules|\brun\(/.test(String(fn)))) { skipped++; return; }
+  queue.push([name, fn]);
+};
 
 function context(modules) {
   const win = { console, Date, setTimeout, clearTimeout };
@@ -192,6 +200,17 @@ test('no nearby matches, unloaded source, empty source and legacy runs never est
     assert.equal(r.competitiveSet.nhpdAssisted, source ? 0 : null);
   }
   const w = context(marketModules);
+  w.Nhpd.loadFromGeoJSON(snapshot);
+  w.Nhpd.loadFromGeoJSON({});
+  assert.equal(w.Nhpd.getCoverage().recordCount, null, 'invalid retry must clear stale source state');
+});
+
+// pma-justification.js and pma-competitive-set.js stay public (the deep dive
+// loads them): their legacy-export and map-layer absence checks need neither
+// the NHPD connector nor the runner, so they run here.
+const publicModules = ['js/pma-competitive-set.js', 'js/pma-justification.js'];
+test('legacy exports and the map layer keep unknown risk unknown', () => {
+  const w = context(publicModules);
   assert.match(w.PMAJustification.generateNarrative({ competitiveSet: { subsidyExpiryRisk: [] } }), /risk are unknown/);
   const legacy = { competitiveSet: { subsidyExpiryRisk: [], nhpdAssisted: 0 }, absorptionRisk: {
     risk: 'low', captureRate: 0, totalCompetitiveUnits: 0
@@ -210,9 +229,6 @@ test('no nearby matches, unloaded source, empty source and legacy runs never est
   const layer = w.PMACompetitiveSet.getCompetitiveSetLayer([{ lat: 39.7, lon: -105, units: 10, atExpiryRisk: null }]);
   assert.equal(layer.features[0].properties.atExpiryRisk, null, 'map layer must not turn unknown expiry into false');
   assert.equal(layer.nhpdCoverage.complete, false);
-  w.Nhpd.loadFromGeoJSON(snapshot);
-  w.Nhpd.loadFromGeoJSON({});
-  assert.equal(w.Nhpd.getCoverage().recordCount, null, 'invalid retry must clear stale source state');
 });
 
 test('restored legacy UI exposes unknown coverage instead of hiding risk or claiming low absorption', async () => {
@@ -256,6 +272,6 @@ test('loadInventory(null) marks NHPD unavailable without a console warning (#255
     try { await fn(); console.log('PASS ' + name); }
     catch (e) { failed++; console.error('FAIL ' + name + '\n' + e.stack); }
   }
-  console.log(`NHPD coverage: ${queue.length - failed} passed, ${failed} failed`);
+  console.log(`NHPD coverage: ${queue.length - failed} passed, ${failed} failed, ${skipped} in the member build`);
   process.exitCode = failed ? 1 : 0;
 })();

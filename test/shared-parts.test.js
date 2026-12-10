@@ -42,7 +42,9 @@ const SHORT_PAGES = ['for-sale-market-study.html', 'lihtc-opportunity-finder.htm
 const NONSTEP_REF = 'policy-hub.html#/research';
 // Classic step and tool pages that still draw their own top. Each comes off in the PR that moves it onto the shared
 // top: the calculator pages in their own PR (Codex and paul), the Full market study after HA #3253 (merged).
-const ALLOWED = ['deal-market-analysis.html', 'for-sale-market-study.html', 'lihtc-opportunity-finder.html'];
+// Since 8 Dec 2026 the three pages that were listed here are member pages: this repo keeps only their short free
+// pages, measured above (PAGES, SHORT_PAGES), and the full pages are held to the standard in the member build.
+const ALLOWED = [];
 const fails = []; let n = 0; const allowedSame = {};
 const check = (ok, msg) => { n++; if (!ok) fails.push(msg); };
 

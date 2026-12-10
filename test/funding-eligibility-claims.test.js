@@ -102,7 +102,8 @@ ok('the shared finder lists only open or scheduled rounds when asked for open pr
 });
 
 ok('the Opportunity Finder and Compare read the verified guide, open rounds only', () => {
-  for (const file of ['js/lihtc-opportunity-finder.js', 'js/compare.js']) {
+  // The full Finder is member code since 8 Dec 2026 (checked in the member build); Compare stays here.
+  for (const file of ['js/lihtc-opportunity-finder.js', 'js/compare.js'].filter((f) => fs.existsSync(path.join(ROOT, f)))) {
     const src = read(file);
     assert.doesNotMatch(src, /loadSoft\('data\/policy\/soft-funding-status\.json'\)|soft\('data\/policy\/soft-funding-status\.json'\)/,
       `${file} no longer loads the older catalog`);

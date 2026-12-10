@@ -11,6 +11,8 @@ import { readFileSync } from 'node:fs';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const json = (p) => JSON.parse(read(p));
+// apa-white-paper.html is a member page since 8 Dec 2026 (a short free page here); the member build checks the paper.
+const whitePaperHere = !/<a\b[^>]*\bdata-member-link\b/.test(read('apa-white-paper.html'));
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
   'August', 'September', 'October', 'November', 'December'];
 const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
@@ -74,14 +76,16 @@ assert(road, 'the watchlist has no hr6644-road-act record for the ROAD Act secti
   const law = watch.entries.find((e) => e.id === 'law-hb26-1313-prop123-targets');
   assert(law && /^\d{4}-\d{2}-\d{2}$/.test(law.date), 'the policy watch has no dated HB26-1313 record');
   const mentions = [];
-  for (const file of ['data/policy/prop123_jurisdictions.json', 'apa-white-paper.html', 'housing-legislation-2026.html', 'data/policy/policy-watch.json']) {
+  const files = ['data/policy/prop123_jurisdictions.json', 'apa-white-paper.html', 'housing-legislation-2026.html', 'data/policy/policy-watch.json']
+    .filter((f) => f !== 'apa-white-paper.html' || whitePaperHere);
+  for (const file of files) {
     const src = read(file).replace(/<[^>]+>/g, ' ');
     for (const m of src.matchAll(/HB26-1313[^]{0,160}?effective[^]{0,22}/gi)) {
       const iso = toIso(m[0].slice(m[0].toLowerCase().lastIndexOf('effective')));
       if (iso) mentions.push({ file, iso, text: m[0] });
     }
   }
-  assert(mentions.length >= 2, `expected HB26-1313 effective dates in the Prop 123 note and the white paper; found ${mentions.length}`);
+  assert(mentions.length >= (whitePaperHere ? 2 : 1), `expected HB26-1313 effective dates in the Prop 123 note and the white paper; found ${mentions.length}`);
   for (const { file, iso, text } of mentions) {
     assert.equal(iso, law.date, `${file} gives HB26-1313 an effective date of ${iso} ("${text.trim().slice(0, 90)}…"); the bill record says ${law.date}`);
   }

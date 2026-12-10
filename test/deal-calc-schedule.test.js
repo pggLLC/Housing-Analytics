@@ -13,6 +13,7 @@ const bedroomMix = require('../data/market/acs_renter_bedrooms_co.json');
 const read = p => fs.readFileSync(p, 'utf8');
 // The market study page's own name, from its title, so these lines agree with it rather than pin a wording.
 const STUDY = (/<title>([^|<]+?)\s*\|/.exec(require('fs').readFileSync(require('path').join(__dirname, '..', 'market-analysis.html'), 'utf8')) || [])[1];
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 const plain = v => JSON.parse(JSON.stringify(v));
 const settle = () => new Promise(resolve => setImmediate(resolve));
 const fips = '08077';
@@ -323,7 +324,7 @@ async function test(name, fn) {
       await w.__DealCalcShare.exportPdf(); pdf.assertSupported(); assert.deepEqual(JSON.parse(pdf.properties.subject).rentSchedule, snapshot.rentSchedule);
     } finally { w.close(); }
   });
-  await test('Market Analysis JSON and CSV include full schedule rows, reasons, totals and sources', async () => {
+  if (fullHere('js/market-analysis.js')) await test('Market Analysis JSON and CSV include full schedule rows, reasons, totals and sources', async () => {
     const vc = new VirtualConsole();
     const w = new JSDOM('<button id="pmaExportJson"></button><button id="pmaExportCsv"></button>',
       { url: 'https://example.org/market-analysis.html', runScripts: 'outside-only', virtualConsole: vc }).window;

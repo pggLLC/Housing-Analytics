@@ -15,6 +15,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 const ROOT = path.join(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -156,7 +157,8 @@ const touchTap = (el) => {
   assert.deepEqual(col('ruled', 1), ['8', '40', '120'], 'ordinary rows with a border-top separator still sort');
   const html = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
   assert.ok(html('lihtc-guide-for-stakeholders.html').includes('<tr class="total" style="border-top: 2px solid var(--mcm-mustard);">\n<td><strong>Net Benefit</strong>'), 'the guide marks Net Benefit as its result row');
-  assert.ok(html('js/pma-ui-controller.js').includes(`'<tr class="total" style="border-top:2px solid var(--border,#444);">' +\n          td('Column total'`), 'the PMA unit mix marks its column total');
+  // js/pma-ui-controller.js is member code since 8 Dec 2026; the member build checks its total row.
+  if (fs.existsSync(path.join(ROOT, 'js/pma-ui-controller.js'))) assert.ok(html('js/pma-ui-controller.js').includes(`'<tr class="total" style="border-top:2px solid var(--border,#444);">' +\n          td('Column total'`), 'the PMA unit mix marks its column total');
   assert.match(fs.readFileSync(path.join(ROOT, 'js/data-explorer.js'), 'utf8'), /'data-sort-value': Number\.isFinite\(mtimeMs\)/, 'data explorer sorts Modified by timestamp');
   assert.deepEqual(key(cell('May fund rehab')), { s: 'may fund rehab' }, 'a label with a month name stays text');
   const dth = document.querySelector('#dates th');
@@ -252,8 +254,9 @@ const touchTap = (el) => {
   assert.deepEqual(missing, [], 'pages that load table-header-tips.js but not table-sort.js');
   assert.ok(read('js/components/table-export.js').includes('.th-sort'), 'downloads drop the sort arrow');
   // Statements whose row order is the meaning stay unsorted.
-  const ms = read('js/project-market-study/market-study-page.js');
-  for (const label of ['Resale settlement steps', 'Effective-demand funnel']) {
+  // The market study engines and the white paper are member code since 8 Dec 2026: checked in the member build.
+  const ms = fullHere('js/project-market-study/market-study-page.js');
+  if (ms) for (const label of ['Resale settlement steps', 'Effective-demand funnel']) {
     assert.ok(ms.includes(`'${label}', true)`), `${label} opts out of sorting`);
   }
   // Renderers' own indicators give way to the shared arrow.
@@ -267,10 +270,10 @@ const touchTap = (el) => {
   }
   assert.ok(/Tier order is the payout order[^\n]*\n\s*return '<table data-no-sort/.test(dc), 'the capital event waterfall opts out of sorting');
   assert.ok(/Year-by-year schedule[^\n]*\n\s*return '<table data-no-sort/.test(dc), 'the waterfall annual schedule opts out of sorting');
-  assert.ok(read('js/project-market-study/market-study-report.js').includes('funnelRows, true)'), 'the report buyer funnel opts out of sorting');
+  if (fullHere('js/project-market-study/market-study-report.js')) assert.ok(read('js/project-market-study/market-study-report.js').includes('funnelRows, true)'), 'the report buyer funnel opts out of sorting');
   assert.ok(!read('js/components/rent-triangulation.js').includes('Average (existing + asking)'), 'the rent card no longer averages rents measured on different bases');
-  const apa = read('apa-white-paper.html');
-  for (const label of ['Cañon City cost burden by tenure', 'Cañon City rental affordability gap by income level']) {
+  const apa = fullHere('apa-white-paper.html');
+  if (apa) for (const label of ['Cañon City cost burden by tenure', 'Cañon City rental affordability gap by income level']) {
     assert.ok(apa.includes(`aria-label="${label}"><table data-no-sort>`), `${label} keeps its cumulative rows in order`);
   }
 

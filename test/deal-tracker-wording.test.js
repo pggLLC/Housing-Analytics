@@ -10,6 +10,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 const ROOT = path.resolve(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -18,7 +19,7 @@ const PUBLIC_MOUNTS = [
   { page: 'compare.html', mountId: 'cmpDealTrackerMount' },
   { page: 'deal-calculator.html', mountId: 'dcDealTrackerMount' },
   { page: 'market-analysis.html', mountId: 'pmaDealTrackerMount' }
-];
+].filter(({ page }) => fullHere(page) != null);
 
 function scriptsFor(html) {
   const scripts = [];
@@ -108,7 +109,7 @@ const authed = (window) => {
 for (const { page, mountId, expectedNotes } of [
   { page: 'deal-calculator.html', mountId: 'dcDealTrackerMount', expectedNotes: 'From Deal Calculator · Aurora' },
   { page: 'market-analysis.html', mountId: 'pmaDealTrackerMount', expectedNotes: 'From Market Analysis · Aurora' }
-]) {
+].filter(({ page }) => fullHere(page) != null)) {
   const { calls } = runHydrator({
     page,
     mountId,
@@ -135,11 +136,11 @@ for (const { page, mountId, expectedNotes } of [
 // coho-backend gated/ on 18 Nov 2026, with their checks (coho-backend member/test/deal-tracker-wording.test.js).
 (async () => {
   const hna = read('housing-needs-assessment.html');
-  const opportunityFinder = read('lihtc-opportunity-finder.html');
+  const opportunityFinder = fullHere('lihtc-opportunity-finder.html');
   for (const [label, html] of [
     ['housing-needs-assessment.html', hna],
     ['lihtc-opportunity-finder.html', opportunityFinder]
-  ]) {
+  ].filter(([, html]) => html != null)) {
     assert(
       html.includes('The Affordable Housing Pipeline') && html.includes('pipeline.html'),
       `${label} keeps the public Affordable Housing Pipeline methodology teaser`

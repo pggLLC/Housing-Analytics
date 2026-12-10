@@ -135,7 +135,8 @@ for (const rel of files.filter((f) => /\.html$/.test(f) && !f.includes('/'))) {
 check(refreshes >= 5, 'the scan found only ' + refreshes + ' refreshSteps calls');
 
 // The scan must reach the text it guards: Home's strip, the menu and the step pages all count or name the steps.
-check(seen >= 3, 'the scan found only ' + seen + ' step counts; it is not reading the pages');
+// Home's strip and the stakeholder guide; the third, hna-comparative-analysis.html, moved to the member site on 8 Dec 2026.
+check(seen >= 2, 'the scan found only ' + seen + ' step counts; it is not reading the pages');
 check(named.length >= 5, 'the scan found only ' + named.length + ' named steps; it is not reading the pages');
 
 console.log(fails.length

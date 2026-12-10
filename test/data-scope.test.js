@@ -14,8 +14,9 @@ const moduleSrc = fs.readFileSync(
 );
 const hnaRenderersSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'hna', 'hna-renderers.js'), 'utf8');
 const hnaControllerSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'hna', 'hna-controller.js'), 'utf8');
-const pmaUiSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'pma-ui-controller.js'), 'utf8');
-const marketAnalysisSrc = fs.readFileSync(path.join(__dirname, '..', 'js', 'market-analysis.js'), 'utf8');
+const { fullHere } = require('./helpers/member-code');  // member code (8 Dec 2026): checked where it is
+const pmaUiSrc = fullHere('js/pma-ui-controller.js');
+const marketAnalysisSrc = fullHere('js/market-analysis.js');
 const hnaHtml = fs.readFileSync(path.join(__dirname, '..', 'housing-needs-assessment.html'), 'utf8');
 const win = { console: { warn: () => {} } };
 new Function('window', 'console', moduleSrc)(win, win.console);
@@ -119,7 +120,7 @@ run('HNA county-scaled projection charts visibly invoke DataScope.scopeBadge', (
   assert.ok(hnaControllerSrc.includes('DOLA county forecast scaled to selected place/CDP'), 'projection scope text discloses county scaling');
 });
 
-run('PMA deal handoff and capture-risk surfaces invoke DataScope.scopeBadge', () => {
+if (pmaUiSrc && marketAnalysisSrc) run('PMA deal handoff and capture-risk surfaces invoke DataScope.scopeBadge', () => {
   assert.ok(pmaUiSrc.includes('pma-deal-handoff-scope-note'), 'PMA deal handoff renders a scope note');
   assert.ok(pmaUiSrc.includes('county affordability gap') && pmaUiSrc.includes('CHFA award count'), 'PMA handoff names both county-level inputs');
   assert.ok(/DataScope\.scopeBadge\(scope/.test(pmaUiSrc), 'PMA handoff calls DataScope.scopeBadge');

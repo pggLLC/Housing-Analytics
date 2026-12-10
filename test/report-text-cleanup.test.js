@@ -41,7 +41,10 @@ const POPUP = '<abbr class="gl-tooltip-trigger" data-glossary-term="AMI">AMI<spa
   console.log('PASS the HNA PDF prints <= and >= instead of the missing glyphs');
 
   // Market report: the copied sections need the page's colours, and the pop-ups stay hidden.
-  const ren = fs.readFileSync(path.join(ROOT, 'js', 'market-analysis', 'market-report-renderers.js'), 'utf8');
+  // js/market-analysis/ is member code since 8 Dec 2026: this half runs in the member build.
+  const renFile = path.join(ROOT, 'js', 'market-analysis', 'market-report-renderers.js');
+  if (!fs.existsSync(renFile)) { console.log('  ~ Market report — js/market-analysis/market-report-renderers.js is member code, runs in the member build'); return; }
+  const ren = fs.readFileSync(renFile, 'utf8');
   const style = ren.slice(ren.indexOf("'<title>PMA Site Analysis Report</title>'"), ren.indexOf("'</style></head><body>'"));
   for (const v of ['--good', '--warn', '--bad', '--muted', '--border']) {
     assert.ok(new RegExp(v + ':\\s*#?[\\w(]').test(style), 'the report window defines ' + v);

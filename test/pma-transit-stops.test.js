@@ -46,7 +46,18 @@ const ZONE_MI = MAP_STATUS.zone_radius_miles;
 let passed = 0;
 let failed = 0;
 const queue = [];
-function test(name, fn) { queue.push([name, fn]); }
+// The market tools' code (the PMA runner, controller and site score) is member code since 8 Dec 2026: a case that
+// loads a file this checkout lacks runs in the member build (coho-backend member/test), where it is.
+let skipped = 0;
+function test(name, fn, { selfFiltering = false } = {}) {
+  if (selfFiltering) { queue.push([name, fn]); return; }
+  let src = fn.toString();
+  if (/\brunRunner\(/.test(src)) src += ' js/pma-analysis-runner.js';
+  if (/\bcontrollerPage\(/.test(src)) src += ' js/pma-analysis-runner.js js/market-analysis/market-analysis-controller.js js/market-analysis/site-selection-score.js';
+  const missing = [...new Set(src.match(/js\/[\w./-]+\.js/g) || [])].filter((f) => !fs.existsSync(path.join(ROOT, f)));
+  if (missing.length) { skipped += 1; console.log(`  - skipped here (member code: ${missing.join(', ')}): ${name}`); return; }
+  queue.push([name, fn]);
+}
 
 // A browser-like context holding the real modules the PMA page loads.
 function pageContext({ fetchJSON, modules = ['js/transit-zone.js', 'js/pma-transit.js'] } = {}) {
@@ -112,10 +123,12 @@ test('the PMA reads the stop file the market-analysis stop layer and the Python 
   const ds = read('js/data-service-portable.js');
   const dsPath = (ds.match(/var TRANSIT_STOPS_PATH = '([^']+)'/) || [])[1];
   const statusPath = (ds.match(/var TRANSIT_ZONE_STATUS_PATH = '([^']+)'/) || [])[1];
-  const layer = (read('js/market-analysis.js').match(/transitStops:\s*\{\s*src:\s*'([^']+)'/) || [])[1];
+  // The market map's stop layer is member code since 8 Dec 2026; where it is here, it is held to the same file.
+  const MA = ['js', 'market-analysis.js'].join('/');
+  const layer = fs.existsSync(path.join(ROOT, MA)) ? (read(MA).match(/transitStops:\s*\{\s*src:\s*'([^']+)'/) || [])[1] : undefined;
   const py = (read('scripts/lib/transit_stops.py').match(/STATEWIDE_STOPS_REL = "([^"]+)"/) || [])[1];
-  assert.ok(dsPath && statusPath && layer && py, 'a stop-file or status-file path was not found');
-  assert.equal(dsPath, win.DataService.baseData(layer), 'DataService and the stop layer read different files');
+  assert.ok(dsPath && statusPath && py && layer !== null, 'a stop-file or status-file path was not found');
+  if (fs.existsSync(path.join(ROOT, MA))) assert.equal(dsPath, win.DataService.baseData(layer), 'DataService and the stop layer read different files');
   assert.equal(dsPath, py, 'DataService and scripts/lib/transit_stops.py read different files');
   assert.equal(statusPath, STATUS_PATH, 'DataService reads a different zone-map status file');
 });
@@ -386,14 +399,18 @@ test('the PMA runner scores transit from the stop and status files and never req
 test('no file on the PMA transit scoring path names the route-line file', () => {
   const scoring = ['js/pma-transit.js', 'js/pma-analysis-runner.js', 'js/data-service-portable.js',
     'js/market-analysis/site-selection-score.js', 'js/pma-justification.js'];
-  for (const f of scoring) {
+  // The runner and site score are member code since 8 Dec 2026: the files
+  // here are scanned here, the member build scans the rest.
+  const here = scoring.filter((f) => fs.existsSync(path.join(ROOT, f)));
+  assert.ok(here.length >= 3, 'the public scoring files are here to scan');
+  for (const f of here) {
     const src = read(f);
     assert.ok(src.length > 1000, `${f} is empty — nothing was scanned`);
     assert.ok(!src.includes(ROUTES_FILE), `${f} references ${ROUTES_FILE}; PMA transit is scored from stops`);
   }
   // The runner's transit step is the one scanned: it calls the scorer.
-  assert.match(read('js/pma-analysis-runner.js'), /pmaTransit\.scoreSite\(lat, lon/);
-});
+  if (here.includes('js/pma-analysis-runner.js')) assert.match(read('js/pma-analysis-runner.js'), /pmaTransit\.scoreSite\(lat, lon/);
+}, { selfFiltering: true });
 
 // ── 6. The displayed site-selection score waits for the stop-based score ──
 // Codex review of #1996: the controller read PMATransit synchronously, before
@@ -500,6 +517,7 @@ test('a stop file that fails still reaches the displayed score as null with a re
     try { await fn(); console.log(`  ✅ ${name}`); passed++; }
     catch (err) { console.log(`  ❌ ${name}\n     ${err.message}`); failed++; }
   }
-  console.log(`\npma-transit-stops: ${passed} passed, ${failed} failed`);
+  console.log(`\npma-transit-stops: ${passed} passed, ${failed} failed, ${skipped} run in the member build`);
+  if (passed < 8) { console.log('too few cases ran here to check anything'); process.exit(1); }
   if (failed > 0) process.exit(1);
 })();

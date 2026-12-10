@@ -28,6 +28,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const GUIDE = JSON.parse(read('data/policy/co-developer-funding-guide.json'));
 const GEO = JSON.parse(read('data/hna/geo-config.json'));
 const F = require('../js/funding-fit.js');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 const EXEC = new Set(F.EXECUTIONS.map((e) => e[0]));
 const TYPES = new Set(F.PROJECT_TYPES.map((t) => t[0]));
@@ -156,7 +157,7 @@ ok('the page offers the matcher\'s own choices and loads it before the renderer'
     ['colorado-deep-dive.html', 'js/co-developer-funding.js'],
     ['lihtc-opportunity-finder.html', 'js/lihtc-opportunity-finder.js'],
     ['compare.html', 'js/compare.js']
-  ]) {
+  ].filter(([file]) => fullHere(file) != null)) {
     const html = read(file);
     const a = html.indexOf('src="js/funding-fit.js"');
     const b = html.indexOf(`src="${script}"`);

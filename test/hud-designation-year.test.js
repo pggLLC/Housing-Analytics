@@ -63,7 +63,8 @@ test('both fetch steps in the workflow use the guard', () => {
 
 test('the January rollover removes the 2027 note through the label sync', async () => {
   const { plan, readVintages } = await import('../scripts/sync-hud-vintage-labels.mjs');
-  const read = (rel) => fs.readFileSync(path.join(__dirname, '..', rel), 'utf8');
+  // Member-only files moved to the member build; a missing file is skipped, as the sync does.
+  const read = (rel) => { const f = path.join(__dirname, '..', rel); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null; };
   const now = readVintages(path.join(__dirname, '..'));
   if (now.dda >= 2027) return; // already rolled over; the test below checks the note is gone
   const { rewrites } = plan({ ...now, qct: 2027, dda: 2027 }, read);

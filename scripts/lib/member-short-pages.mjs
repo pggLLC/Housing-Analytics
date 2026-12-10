@@ -279,6 +279,9 @@ export function shortPage(file, html) {
     const steps = /src="\/?hub\/step-bar\.js"/.test(html) ? STEP_SCRIPTS.replace('<script src="hub/step-bar.js"></script>\n', '') : STEP_SCRIPTS;
     return TOOLS[file].step ? html.replace(/<\/body>(?![\s\S]*<\/body>)/, steps + '</body>') : html;
   }
+  // Since the full text left this repo (paul, 8 Dec 2026, "go code move": it lives in coho-backend gated/), the file
+  // here IS the short version, committed as longPage() wrote it. Cutting it again would cut the kept sections' card.
+  if (LONG[file] && html.includes('class="member-short-card"')) return html;
   if (LONG[file]) return longPage(file, html);
   throw new Error(`member-short-pages: no short page for ${file}`);
 }

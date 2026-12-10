@@ -40,6 +40,7 @@ assert.equal(
 // drawn. It is counted there from the hub's own place list (hub/route-catalog.json towns and CDPs, plus the
 // counties in data/co_ami_gap_by_county.json), so this also holds that list to the canonical universe.
 const homeHelper = require('./helpers/render-home');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 const homeHtml = homeHelper.renderHomeSync();
 const homeText = homeHelper.text(homeHtml);
 const jurisdictionTokens = [...homeText.matchAll(/\ball\s+(\d+)\s+(?:Colorado\s+)?(?:places|jurisdictions|geographies)\b/g)]
@@ -76,7 +77,9 @@ for (const [relPath, pattern] of [
   ['hna-comparative-analysis.html', /percentile scoring across all (\d+) geographies/],
   ['hna-scenario-builder.html', /Total: (\d+) entries/],
   ['hna-scenario-builder.html', /dumping all (\d+) entries into the DOM/],
-]) {
+  // The comparison, the scenario builder and the finder are member pages since 8 Dec 2026 (short free pages here):
+  // their counts and weights are checked in the member build (coho-backend member/test).
+].filter(([relPath]) => fullHere(relPath))) {
   const match = read(relPath).match(pattern);
   assert(match, `${relPath} exposes a geography count matching ${pattern}`);
   assert.equal(
@@ -93,12 +96,15 @@ assert.equal(
   'policy scorecard covers the canonical geography universe'
 );
 
-const lofHtml = read('lihtc-opportunity-finder.html');
-assert(
-  lofHtml.includes(`policy scorecard (${rankingCount} Colorado jurisdictions × 7`) &&
-    lofHtml.includes(`Housing policy scorecard — ${rankingCount} jurisdictions × 7`),
-  'Opportunity Finder policy scorecard count matches canonical ranking count'
-);
+if (fullHere('lihtc-opportunity-finder.html')) {
+  const lofHtml = read('lihtc-opportunity-finder.html');
+  assert(
+    lofHtml.includes(`policy scorecard (${rankingCount} Colorado jurisdictions × 7`) &&
+      lofHtml.includes(`Housing policy scorecard — ${rankingCount} jurisdictions × 7`),
+    'Opportunity Finder policy scorecard count matches canonical ranking count'
+  );
+}
+
 
 const lihtc = readJson('data/chfa-lihtc.json');
 const affordableProperties = readJson('data/affordable-housing/properties.json').properties;
@@ -124,12 +130,12 @@ assert.equal(Number(coverageMatch[1]), lihtc.features.length, 'LIHTC coverage la
 assert(!coverageMatch[0].includes('716'), 'LIHTC coverage label does not retain stale 716 count');
 assert(!/placed[- ]in[- ]service/i.test(coverageMatch[0]), 'LIHTC coverage label does not call award-year records placed in service');
 
-const methodologyHtml = read('hna-comparative-analysis.html');
-const rankingJs = read('js/hna/hna-ranking-index.js');
+const methodologyHtml = fullHere('hna-comparative-analysis.html');
+const rankingJs = fullHere('js/hna/hna-ranking-index.js');
 for (const [label, source] of [
   ['comparative page', methodologyHtml],
   ['ranking tooltip', rankingJs],
-]) {
+].filter(([, source]) => source)) {
   assert(source.includes('55%'), `${label} includes community-need weight`);
   assert(source.includes('45%'), `${label} includes opportunity weight`);
   assert(/augment(?:-only)?/.test(source), `${label} discloses commuter pressure as augment-only`);
@@ -141,7 +147,7 @@ for (const [label, source] of [
 // Hold each explained fact to the weights the ranking actually runs, so the
 // sentence and the code cannot drift apart. Reword freely; change the model
 // and the claim it no longer supports fails here.
-{
+if (fullHere('lihtc-opportunity-finder.html')) {
   const finderHtml = read('lihtc-opportunity-finder.html');
   const finderJs = read('js/lihtc-opportunity-finder.js');
   const weightsFor = (target) => {
@@ -177,9 +183,12 @@ for (const [label, source] of [
 // each county's own figures), and the vacancy the builder divides by must be
 // the one the HNA page's projection file carries.
 {
-  const builderHtml = read('hna-scenario-builder.html');
-  assert(!/households for every 100\s+residents/.test(builderHtml), 'the scenario builder states one household rate for every place');
-  assert(!/(\d+)% of homes standing\s+empty/.test(builderHtml), 'the scenario builder states one vacancy for every place');
+  // The page is a member page since 8 Dec 2026; js/projections/scenario-builder.js stays here.
+  const builderHtml = fullHere('hna-scenario-builder.html');
+  if (builderHtml) {
+    assert(!/households for every 100\s+residents/.test(builderHtml), 'the scenario builder states one household rate for every place');
+    assert(!/(\d+)% of homes standing\s+empty/.test(builderHtml), 'the scenario builder states one vacancy for every place');
+  }
   global.window = global;
   global.document = { getElementById: () => null, addEventListener() {}, dispatchEvent() {}, querySelector: () => null, documentElement: {} };
   global.CustomEvent = function CustomEvent() {};

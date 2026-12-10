@@ -95,8 +95,13 @@ for (const f of HNA) {
   for (const id of ['m-footprint', 'm-conventions', 'm-capture']) ok(new RegExp(`<section aria-labelledby="${id}"`).test(html), `methods: section ${id} stays public`);
   ok(/AI/.test(html.slice(html.indexOf('m-footprint'))), 'methods: the AI disclosure stays public (section 11)');
   // Every heading that left is listed in the member card under its own id, in the source's words.
+  // Since the full text left this repo (8 Dec 2026, it lives in coho-backend gated/), methods.html here is the short
+  // page as committed; the member build runs these checks against the full one. Here, check the card's own lines.
   const src = read('methods.html');
-  const left = [...src.matchAll(/<h2 id="(m-[a-z-]+)">([\s\S]*?)<\/h2>/g)].filter(([, id]) => !['m-footprint', 'm-conventions', 'm-capture'].includes(id));
+  const full = !src.includes('class="member-short-card"');
+  const left = full
+    ? [...src.matchAll(/<h2 id="(m-[a-z-]+)">([\s\S]*?)<\/h2>/g)].filter(([, id]) => !['m-footprint', 'm-conventions', 'm-capture'].includes(id))
+    : [...html.matchAll(/<li id="(m-[a-z-]+)">/g)].map(([, id]) => [null, id, '']);
   ok(left.length > 0, 'methods: some sections leave');
   for (const [, id, h] of left) {
     const words = h.replace(/<span class="num">[^<]*<\/span>/, '').trim();
@@ -106,7 +111,7 @@ for (const f of HNA) {
   for (const [, id] of src.matchAll(/\bid="(m-[a-z0-9-]+)"/g)) ok(html.includes(`id="${id}"`), `methods: #${id} still lands`);
   ok(!/<section aria-labelledby="m-affordability"/.test(html) && !/Reviewers are asked/.test(html), 'methods: section 05 and the line sending reviewers to it leave');
   ok(!/<li><a href="#m-notation">/.test(html) && /<li><a href="#m-capture">/.test(html), 'methods: contents list only what stayed');
-  ok(/<meta name="description" content="([^"]*)">/.exec(html)[1] !== /<meta name="description" content="([^"]*)">/.exec(src)[1], 'methods: the description is not the full page\'s');
+  if (full) ok(/<meta name="description" content="([^"]*)">/.exec(html)[1] !== /<meta name="description" content="([^"]*)">/.exec(src)[1], 'methods: the description is not the full page\'s');
   ok(/member-short-banner/.test(html), 'methods: a short-version line under the title');
 }
 {

@@ -77,6 +77,7 @@ const KNOWN = {
   'js/hna/hna-ownership-need.js:downPaymentRate': 0.10,
   'js/hna/hna-ownership-need.js:propertyTaxRate': 0.0065,
   'js/hna/hna-ownership-need.js:insuranceRate': 0.0035,
+  // The for-sale market study page is member code since 8 Dec 2026; its default is pinned only where the file is here.
   'js/project-market-study/market-study-page.js:insuranceRate': 0.0035,
   'js/rent-vs-buy-breakeven.js:downPaymentPct': 20,
 };
@@ -114,7 +115,7 @@ test('no affordability default appeared or changed without being declared here',
     }
   }
   for (const key of Object.keys(KNOWN)) {
-    if (!(key in found)) problems.push(`GONE: ${key} — remove it from KNOWN`);
+    if (!(key in found) && fs.existsSync(path.join(ROOT, key.split(':')[0]))) problems.push(`GONE: ${key} — remove it from KNOWN`);
   }
   if (!problems.length) return null;
   return `${problems.length} change(s) to the affordability defaults:\n      `

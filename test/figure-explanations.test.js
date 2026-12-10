@@ -9,6 +9,7 @@ const FRUITA = { geoType:'place',geoid:'0828745',countyFips:'08077',name:'Fruita
 const LONGMONT = { geoType:'place',geoid:'0845970',countyFips:'08013',name:'Longmont' };
 const chfa = json('data/chfa-income-rent-limits-2026.json');
 const limits = require('../js/chfa-rent-limits.js');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 const FIGURES = [
   ['deal-calculator.html','dc-su-gap','funding-gap'],
   ['deal-calculator.html','dc-own-gap-per-unit','ownership-subsidy-gap'],
@@ -17,7 +18,8 @@ const FIGURES = [
   ['market-analysis.html','pmaAbsorptionRiskBody','absorption-risk'],
   ['market-analysis.html','subject-scheduled-rent-1','scheduled-row-rent'],
   ['market-analysis.html','subject-scheduled-rent-2','scheduled-row-rent'],
-];
+].filter(([page]) => fullHere(page) != null);  // the full Market Analysis is member code since 8 Dec 2026
+const MARKET_HERE = fullHere('market-analysis.html') != null;
 const HNA_PAGES = ['housing-needs-assessment.html','hna-what-households-can-afford.html'];
 const HNA_BANDS = [30,40,50,60,70,80,100];
 const placeGap = json('data/co_ami_gap_by_place.json'), countyGap = json('data/co_ami_gap_by_county.json');
@@ -190,6 +192,7 @@ async function marketPage() {
     const absent=await openPage('');setField(absent,'dc-mode-ownership',true);
     explanation(absent.w,'deal-calculator.html','dc-own-gap-per-unit',null);
     close();
+    if (MARKET_HERE) {
     const w=await marketPage();
     try {
       const coords=json('data/co-place-centroids.json').byGeoid[FRUITA.geoid];
@@ -218,6 +221,7 @@ async function marketPage() {
       for(const id of ['subject-scheduled-rent-1','subject-scheduled-rent-2']) explanation(w,'market-analysis.html',id,number(w.document.getElementById(id).textContent));
       touchTargets(w, 'market-analysis.html');
     } finally {w.close();}
+    }
     for (const page of HNA_PAGES) {
       const h = new JSDOM(read(page),{url:'http://127.0.0.1/'+page+'?geoid='+FRUITA.geoid,runScripts:'outside-only',pretendToBeVisual:true}).window;
       try {
@@ -288,7 +292,7 @@ async function marketPage() {
       } finally {h.close();}
     }
     assert.equal(checked.size,FIGURES.length,'checked every listed figure');
-    assert.deepEqual([...controlsChecked.keys()], ['deal-calculator.html', 'market-analysis.html', ...HNA_PAGES], 'touch targets checked on all three surfaces and both HNA views');
+    assert.deepEqual([...controlsChecked.keys()], ['deal-calculator.html', ...(MARKET_HERE ? ['market-analysis.html'] : []), ...HNA_PAGES], 'touch targets checked on all three surfaces and both HNA views');
     console.log('Touch targets ≥44×44: ' + [...controlsChecked].map(([page, count]) => page + '=' + count).join(', '));
     console.log('After-placed dismissal: click toggle, Escape/focus, host leave and keyboard toggle PASS');
     console.log('figure-explanations: PASS ('+checked.size+'/'+FIGURES.length+' real-page figures, Fruita → Longmont, source identity and absence)');

@@ -58,8 +58,9 @@ assert.ok(progressRows >= 30, `only ${progressRows} progress rows scanned`);
 
 // Every status the progress rows use has its own opportunity-finder marker,
 // so none of them falls through to the "none" symbol.
-const lof = read('js/lihtc-opportunity-finder.js');
-new Set(Object.values(progress.by_geoid).map((r) => r.tap_fee_reduction && r.tap_fee_reduction.status).filter(Boolean))
+// The full Finder is member code since 8 Dec 2026; this check runs in the member build.
+const lof = fs.existsSync(path.join(root, 'js/lihtc-opportunity-finder.js')) ? read('js/lihtc-opportunity-finder.js') : null;
+if (lof) new Set(Object.values(progress.by_geoid).map((r) => r.tap_fee_reduction && r.tap_fee_reduction.status).filter(Boolean))
   .forEach((st) => assert.ok(lof.includes(`s === '${st}'`), `opportunity finder has no marker for status ${st}`));
 
 // ── 1b. tax-abatement-inventory.json fee-waiver programs ──────────────────

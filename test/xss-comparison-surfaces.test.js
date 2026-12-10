@@ -4,6 +4,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const { JSDOM } = require('jsdom');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 const ROOT = path.resolve(__dirname, '..');
 const HOSTILE = '<tag data-note="quoted">A & B</tag>';
@@ -322,7 +323,8 @@ function assertEscapeCallGuards() {
       '_esc(tier)'
     ]
   };
-  Object.entries(guards).forEach(([file, needles]) => {
+  // The comparison page and js/hna/hna-comparison.js are member code since 8 Dec 2026: checked in the member build.
+  Object.entries(guards).filter(([file]) => fullHere(file)).forEach(([file, needles]) => {
     const source = read(file);
     needles.forEach((guard) => {
       const needle = typeof guard === 'string' ? guard : guard.needle;
@@ -335,10 +337,10 @@ function assertEscapeCallGuards() {
 
 (async function run() {
   assertEscapeCallGuards();
-  await testComparativePage();
+  if (fullHere('hna-comparative-analysis.html')) await testComparativePage();
   testDealComparison();
   await testCompareController();
-  await testHnaComparison();
+  if (fullHere('js/hna/hna-comparison.js')) await testHnaComparison();
   console.log('xss-comparison-surfaces: PASS');
 })().catch((error) => {
   console.error(error);

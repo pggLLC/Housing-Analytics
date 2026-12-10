@@ -257,7 +257,7 @@ Once the five dimension scores are computed, they get composited into one 0–10
 | **Population / Feasibility** | 15% | 20% | 10% | 25% | 15% | 20% |
 | **Civic Readiness** | 18% | 18% | 20% | 20% | **30%** | 20% |
 
-Each column sums to exactly 1.0 (asserted by `scripts/audit/verify-opportunity-finder.mjs`). The bold cell flags the heaviest dimension(s) per deal type. Final scoring of any application is governed by CHFA's QAP; this framework is a planning lens that uses public indicators.
+Each column sums to exactly 1.0 (asserted by the Finder's verification harness, which runs in the member build since 8 Dec 2026). The bold cell flags the heaviest dimension(s) per deal type. Final scoring of any application is governed by CHFA's QAP; this framework is a planning lens that uses public indicators.
 
 **Why these weights:**
 
@@ -551,4 +551,4 @@ ic-summary.html extended with: Anchor institutions (school + hospital + top 5 em
 - [`internal/docs/audits/REPO-AUDIT-2026-05-25.md`](../../internal/docs/audits/REPO-AUDIT-2026-05-25.md) — full repo audit with P0/P1 roadmap
 - [`internal/docs/audits/PMA-METHODOLOGY-AUDIT.md`](../../internal/docs/audits/PMA-METHODOLOGY-AUDIT.md) — PMA methodology audit
 - [`internal/docs/audits/DEAL-CALCULATOR-AUDIT.md`](../../internal/docs/audits/DEAL-CALCULATOR-AUDIT.md) — Deal Calculator audit
-- [`scripts/audit/verify-opportunity-finder.mjs`](../../scripts/audit/verify-opportunity-finder.mjs) — verification harness (28 checks)
+- The Finder's verification harness (28 checks) runs in the member build since 8 Dec 2026, with the full Finder

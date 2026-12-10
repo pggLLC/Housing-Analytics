@@ -38,6 +38,13 @@ const require = createRequire(import.meta.url);
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const json = (p) => JSON.parse(read(p));
 
+// The for-sale market study and every module this file loads are member code since 8 Dec 2026 (coho-backend
+// gated/); the member build runs these checks. Here the page is a short page, so there is nothing to check.
+if (!require('./helpers/member-code').fullHere('for-sale-market-study.html')) {
+  console.log('for-sale study follows jurisdiction: skipped here, member code (runs in the member build)');
+  process.exit(0);
+}
+
 const StudyGeography = require('../js/project-market-study/study-geography.js');
 const ProjectScenario = require('../js/project-market-study/project-scenario.js');
 const OwnershipFinance = require('../js/hna/ownership-finance.js');

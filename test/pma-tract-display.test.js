@@ -118,15 +118,22 @@ async function main() {
     assert(typeof point.method === 'string' && point.method.length > 0, `point_on_surface method is labeled for ${geoidOf(feature)}`);
   }
 
+  const generatorText = fs.readFileSync(scriptPath, 'utf8');
+  assert(generatorText.includes('tract_boundaries_co.geojson'), 'generator reads canonical tract boundaries');
+  assert(generatorText.includes('pma_tract_display_geometry.geojson'), 'generator writes lightweight display geometry');
+
+  // js/pma-delineation.js is member code since 8 Dec 2026; the generator and its file stay here. The member build
+  // checks the module draws them.
+  if (!fs.existsSync(modulePath)) {
+    console.log('pma-tract-display: the display file and its generator pass (the module is checked in the member build)');
+    return;
+  }
+
   const sourceText = fs.readFileSync(modulePath, 'utf8');
   assert(!sourceText.includes('convex hull'), 'pma-delineation no longer describes a convex hull PMA display');
   assert(!sourceText.includes('_convexHull'), 'pma-delineation no longer carries a convex-hull helper');
   assert(sourceText.includes('pma_tract_display_geometry.geojson'), 'pma-delineation lazy-loads the lightweight tract display artifact');
   assert(sourceText.includes('_featureCollectionForTracts'), 'pma-delineation builds a tract FeatureCollection');
-
-  const generatorText = fs.readFileSync(scriptPath, 'utf8');
-  assert(generatorText.includes('tract_boundaries_co.geojson'), 'generator reads canonical tract boundaries');
-  assert(generatorText.includes('pma_tract_display_geometry.geojson'), 'generator writes lightweight display geometry');
 
   const included = [
     { geoid: '08059011601', _bufferShare: 1 },

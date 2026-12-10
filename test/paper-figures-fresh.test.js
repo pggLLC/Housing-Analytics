@@ -222,11 +222,23 @@ function blockInner(name, doc = pageFor(name)) {
 const BLOCK_PAGE = { 'commit-bars': () => methodsHtml };
 function pageFor(name) { return BLOCK_PAGE[name] ? BLOCK_PAGE[name]() : html; }
 
-const BLOCK_ROWS = [
+const ALL_BLOCK_ROWS = [
   ['commit-bars', 'repo.commits_by_month', /class="wp-bar-row"/g],
   ['case-bands', 'case.bands', /<tr>/g],
   ['tractable-rows', 'tractable.top', /<tr>/g],
 ];
+// The full working paper is member code since 8 Dec 2026: the public tree keeps
+// a short page (data-member-link) without the housing tables, so their row
+// checks run in the member build. A full page here is still checked in full.
+const isShort = (doc) => doc != null && /data-member-link/.test(doc);
+const BLOCK_ROWS = ALL_BLOCK_ROWS.filter(([name]) => {
+  const doc = pageFor(name);
+  if (isShort(doc) && !doc.includes(`data-figure-block="${name}"`)) {
+    console.log(`  ~ ${name} — the full page is member code, its rows are checked in the member build`);
+    return false;
+  }
+  return true;
+});
 
 for (const [name, dataPath, rowRe] of BLOCK_ROWS) {
   test(`${name} renders one row per datum, and no more`, () => {

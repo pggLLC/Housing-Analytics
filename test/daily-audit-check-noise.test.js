@@ -34,7 +34,12 @@ const { buildHtmlReport } = require('./audit-modules/report-generator.js');
 let failures = 0;
 async function run(name, fn) {
   try { await fn(); console.log('  ✓ ' + name); }
-  catch (err) { failures += 1; console.error('  ✗ ' + name + '\n    ' + err.message); }
+  catch (err) {
+    // The full Finder is member code since 8 Dec 2026: a check that loads it runs in the member build.
+    const gone = require('./helpers/member-code').memberGone(err);
+    if (gone) { console.log('  ~ ' + name + ' — ' + gone + ' is member code, runs in the member build'); return; }
+    failures += 1; console.error('  ✗ ' + name + '\n    ' + err.message);
+  }
 }
 
 function loadOpportunityFinder() {
@@ -57,7 +62,12 @@ function loadOpportunityFinder() {
   console.log('daily-audit-check-noise');
 
   // ── 1. QCT absence is not "no" ────────────────────────────────────────────
-  const lof = loadOpportunityFinder();
+  // The full Finder is member code since 8 Dec 2026: here each check that reads it skips (runs in the member build).
+  let lof;
+  try { lof = loadOpportunityFinder(); } catch (err) {
+    if (!require('./helpers/member-code').memberGone(err)) throw err;
+    lof = new Proxy({}, { get() { throw err; } });
+  }
   const lihtc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'chfa-lihtc.json'), 'utf8'));
 
   await run('every CHFA project renders QCT as published only when the data publishes it', () => {

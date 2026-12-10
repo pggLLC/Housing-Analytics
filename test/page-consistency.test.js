@@ -12,6 +12,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 const ROOT = path.resolve(__dirname, '..');
 let failed = 0;
@@ -74,7 +75,8 @@ const drawsHeader = (html) => /<header class="site-header">|src="\/?js\/navigati
     .filter((f) => ((fs.readFileSync(path.join(ROOT, f), 'utf8').match(/<style[^>]*>[\s\S]*?<\/style>/g) || []).join('')).match(/[^{}]*\bh1\s*\{[^}]*font-size/));
   ok(ownTitleHtml.length === 0, `no page <style> sets its own title size (${ownTitleHtml.join(', ') || 'none'})`);
   for (const f of ['market-analysis.html', 'deal-calculator.html', 'deal-market-analysis.html', 'for-sale-calculator.html'])
-    if (fs.existsSync(path.join(ROOT, f))) ok(/<body[^>]*class="[^"]*\btool-page\b/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), `${f} is marked as a tool page, so it takes the tool title`);
+    // A member tool's short free page (since 8 Dec 2026) is not a tool page; the member build checks the full one.
+    if (fullHere(f)) ok(/<body[^>]*class="[^"]*\btool-page\b/.test(fullHere(f)), `${f} is marked as a tool page, so it takes the tool title`);
   const resp = fs.readFileSync(path.join(ROOT, 'css/responsive.css'), 'utf8');
   ok(!/--h1:\s*clamp/.test(resp + theme), 'no page title size is set by a clamp outside the scale');
   const look = path.join(ROOT, 'hub/look.css');

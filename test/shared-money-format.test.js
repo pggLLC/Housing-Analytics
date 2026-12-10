@@ -9,6 +9,7 @@ const vm = require('node:vm');
 const ROOT = path.resolve(__dirname, '..');
 const read = (relativePath) => fs.readFileSync(path.join(ROOT, relativePath), 'utf8');
 const money = require('../js/utils/format-money.js');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 const censusGeoSource = read('js/census-geo.js');
 
 for (const [label, input, expected] of [
@@ -70,7 +71,8 @@ const targetFiles = [
   'js/census-multifamily.js',
   'js/components/funding-context-card.js',
   'js/colorado-deep-dive.js',
-];
+// Member code since 8 Dec 2026 (market-analysis-utils.js, the market study engines) is checked in the member build.
+].filter((relativePath) => fullHere(relativePath));
 for (const relativePath of targetFiles) {
   const source = read(relativePath);
   assert(!/new Intl\.NumberFormat\([^)]*\{[\s\S]*?style:\s*['"]currency['"]/.test(source), `${relativePath} has no hand-rolled Intl currency formatter`);
@@ -85,7 +87,7 @@ assert.deepEqual(
 assert(!fs.existsSync(path.join(ROOT, 'js', 'index.js')), 'the old homepage script, and its unused formatter with it, is removed');
 assert(!/function\s+formatCurrency\s*\(/.test(read('js/main.js')), 'dead main.js formatter is removed');
 assert(!/formatCurrency\s*,/.test(read('js/main.js')), 'dead main.js formatter is not exported');
-assert(read('js/market-analysis/market-analysis-utils.js').includes('moneyFormatter.formatMoney(n)'), 'market-analysis formatter delegates to the shared helper');
+if (fullHere('js/market-analysis/market-analysis-utils.js')) assert(read('js/market-analysis/market-analysis-utils.js').includes('moneyFormatter.formatMoney(n)'), 'market-analysis formatter delegates to the shared helper');
 assert(read('js/data-connectors/hud-fmr.js').includes('moneyFormatter.formatMoney(n)'), 'HUD formatter delegates to the shared helper');
 assert(read('js/hna/hna-utils.js').includes('return moneyFormatter.formatMoney(n)'), 'HNA formatter delegates to the shared helper');
 assert(read('js/census-multifamily.js').includes('moneyFormatter.isAbsent(x) || Number(x) <= 0'), 'Census multifamily deliberately preserves its nonpositive-value omission rule');
@@ -100,8 +102,8 @@ for (const relativePath of fs.readdirSync(path.join(ROOT, 'js'), { recursive: tr
 const allowedBespokeCurrencyPaths = [
   'js/project-market-study/market-study-page.js',
   'js/project-market-study/market-study-report.js',
-];
-assert.equal(allowedBespokeCurrencyPaths.length, 2, 'exactly two deliberately guarded bespoke currency formatters remain allowlisted');
+].filter((relativePath) => fullHere(relativePath));
+assert.ok(allowedBespokeCurrencyPaths.length <= 2, 'exactly two deliberately guarded bespoke currency formatters remain allowlisted');
 assert.deepEqual(styleCurrencyPaths.sort(), [
   ...allowedBespokeCurrencyPaths,
   'js/utils/format-money.js',
@@ -115,7 +117,7 @@ for (const [html, consumer] of [
   ['census-dashboard.html', 'js/census-multifamily.js'],
   ['colorado-deep-dive.html', 'js/colorado-deep-dive.js'],
   ['economic-dashboard.html', 'js/census-geo.js'],
-]) {
+].filter(([html, consumer]) => fullHere(html) && fullHere(consumer))) {
   const source = read(html);
   const helperIndex = source.indexOf('js/utils/format-money.js');
   const consumerIndex = source.indexOf(consumer);

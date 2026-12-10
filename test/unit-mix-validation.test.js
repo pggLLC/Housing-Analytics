@@ -25,6 +25,7 @@
 
 const fs   = require('fs');
 const path = require('path');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 let passed = 0;
 let failed = 0;
@@ -78,56 +79,60 @@ assert(
   'Deal Calculator no longer zeros annualRents — a $0 rent roll is a figure, not a blocked calculation'
 );
 
-console.log('\n[test] Market Analysis: three-state unit-mix indicator');
-const maSrc = readRel('js/market-analysis.js');
-assert(
-  /function\s+validateUnitMix\s*\(\s*\)/.test(maSrc),
-  'Market Analysis defines validateUnitMix() helper'
-);
-assert(
-  /amiSum\s*>\s*total/.test(maSrc),
-  'Market Analysis detects AMI sum > total (HARD ERROR branch)'
-);
-assert(
-  /amiSum\s*<\s*total/.test(maSrc),
-  'Market Analysis detects AMI sum < total (INFO branch)'
-);
-assert(
-  /unrestricted market-rate unit/i.test(maSrc),
-  'Market Analysis surfaces unrestricted market-rate unit count'
-);
-assert(
-  // The short-circuit withholds the simulator's rate; the measure's name
-  // comes from MEASURE_NAMES (test/pma-capture-naming.test.js).
-  /rate unavailable — fix the unit-mix error/i.test(maSrc),
-  'Market Analysis short-circuits simulator on hard error'
-);
-assert(
-  /addEventListener\(['"]input['"][\s\S]{0,120}validateUnitMix\s*\(\s*\)/.test(maSrc),
-  'Market Analysis runs validateUnitMix() on input event'
-);
+// The market page and its script are member code since 8 Dec 2026: these checks run in the member build.
+if (fullHere('js/market-analysis.js') && fullHere('market-analysis.html')) {
+  console.log('\n[test] Market Analysis: three-state unit-mix indicator');
+  const maSrc = readRel('js/market-analysis.js');
+  assert(
+    /function\s+validateUnitMix\s*\(\s*\)/.test(maSrc),
+    'Market Analysis defines validateUnitMix() helper'
+  );
+  assert(
+    /amiSum\s*>\s*total/.test(maSrc),
+    'Market Analysis detects AMI sum > total (HARD ERROR branch)'
+  );
+  assert(
+    /amiSum\s*<\s*total/.test(maSrc),
+    'Market Analysis detects AMI sum < total (INFO branch)'
+  );
+  assert(
+    /unrestricted market-rate unit/i.test(maSrc),
+    'Market Analysis surfaces unrestricted market-rate unit count'
+  );
+  assert(
+    // The short-circuit withholds the simulator's rate; the measure's name
+    // comes from MEASURE_NAMES (test/pma-capture-naming.test.js).
+    /rate unavailable — fix the unit-mix error/i.test(maSrc),
+    'Market Analysis short-circuits simulator on hard error'
+  );
+  assert(
+    /addEventListener\(['"]input['"][\s\S]{0,120}validateUnitMix\s*\(\s*\)/.test(maSrc),
+    'Market Analysis runs validateUnitMix() on input event'
+  );
 
-console.log('\n[test] Market Analysis HTML container present');
-const maHtml = readRel('market-analysis.html');
-assert(
-  /id="pma-units-sync-warn"/.test(maHtml),
-  'market-analysis.html contains #pma-units-sync-warn container'
-);
-assert(
-  /role="status"[^>]*aria-live="polite"/.test(maHtml) ||
-    /aria-live="polite"[^>]*role="status"/.test(maHtml),
-  'Sync indicator has accessible role+aria-live (live region)'
-);
+  console.log('\n[test] Market Analysis HTML container present');
+  const maHtml = readRel('market-analysis.html');
+  assert(
+    /id="pma-units-sync-warn"/.test(maHtml),
+    'market-analysis.html contains #pma-units-sync-warn container'
+  );
+  assert(
+    /role="status"[^>]*aria-live="polite"/.test(maHtml) ||
+      /aria-live="polite"[^>]*role="status"/.test(maHtml),
+    'Sync indicator has accessible role+aria-live (live region)'
+  );
 
-console.log('\n[test] Both sites use consistent visual styling');
-assert(
-  dcSrc.includes('#fee2e2') && maSrc.includes('#fee2e2'),
-  'Both sites use the same red-50 error background (#fee2e2)'
-);
-assert(
-  dcSrc.includes('#eff6ff') && maSrc.includes('#eff6ff'),
-  'Both sites use the same blue-50 info background (#eff6ff)'
-);
+  console.log('\n[test] Both sites use consistent visual styling');
+  assert(
+    dcSrc.includes('#fee2e2') && maSrc.includes('#fee2e2'),
+    'Both sites use the same red-50 error background (#fee2e2)'
+  );
+  assert(
+    dcSrc.includes('#eff6ff') && maSrc.includes('#eff6ff'),
+    'Both sites use the same blue-50 info background (#eff6ff)'
+  );
+}
+
 
 console.log('\n=========================================');
 console.log('Results: ' + passed + ' passed, ' + failed + ' failed');

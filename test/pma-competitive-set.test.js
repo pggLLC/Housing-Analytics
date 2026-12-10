@@ -109,7 +109,7 @@ function test(name, fn) {
     fn();
     console.log(`  ✅ ${name}`);
     passed++;
-  } catch (err) {
+  } catch (err) { const memberFile = require('./helpers/member-code').memberGone(err); if (memberFile) { console.log('  ~ ' + name + ' — ' + memberFile + ' is member code (8 Dec 2026), runs in the member build'); return; }
     console.log(`  ❌ ${name}`);
     console.log(`     ${err.message}`);
     failed++;

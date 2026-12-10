@@ -20,10 +20,28 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 
 const doc = JSON.parse(fs.readFileSync(FILE, 'utf8'));
 
+// The market page and its engine are member code since 8 Dec 2026 (coho-backend gated/). Run with COHO_MEMBER_TREE
+// set to a folder that holds them (coho-backend's gated/); every other file is served from this checkout.
+const MEMBER_TREE = process.env.COHO_MEMBER_TREE ? path.resolve(process.env.COHO_MEMBER_TREE) : null;
+function served(rel) {
+  for (const base of [MEMBER_TREE, ROOT].filter(Boolean)) {
+    const f = path.join(base, rel);
+    if (f.startsWith(base) && fs.existsSync(f) && !fs.statSync(f).isDirectory()) return f;
+  }
+  return null;
+}
+{
+  const page = served('/market-analysis.html');
+  if (!page || /\bdata-member-link\b/.test(fs.readFileSync(page, 'utf8'))) {
+    console.error(`${path.basename(new URL(import.meta.url).pathname)}: the market engine is member code; set COHO_MEMBER_TREE to coho-backend gated/.`);
+    process.exit(2);
+  }
+}
+
 const server = http.createServer((req, res) => {
   const rel = decodeURIComponent(new URL(req.url, `http://${req.headers.host}`).pathname);
-  const file = path.join(ROOT, rel);
-  if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+  const file = served(rel);
+  if (!file) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream' });
   fs.createReadStream(file).pipe(res);
 }).listen(0, '127.0.0.1');

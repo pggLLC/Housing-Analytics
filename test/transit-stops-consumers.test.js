@@ -13,6 +13,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { spawnSync } = require('node:child_process');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 const root = path.resolve(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
@@ -25,16 +26,17 @@ assert.equal(schoolTransport.status, 0, schoolTransport.stdout + schoolTransport
 process.stdout.write(schoolTransport.stdout);
 
 // ── The file the consumers point at ─────────────────────────────────────────
-const ma = read('js/market-analysis.js');
-const layerSrc = (ma.match(/transitStops:\s*\{\s*src:\s*'([^']+)'/) || [])[1];
-assert.ok(layerSrc, 'transitStops layer source not found in js/market-analysis.js');
+// js/market-analysis.js is member code since 8 Dec 2026: its parts of this check run in the member build.
+const ma = fullHere('js/market-analysis.js');
+const layerSrc = ma && (ma.match(/transitStops:\s*\{\s*src:\s*'([^']+)'/) || [])[1];
+if (ma) assert.ok(layerSrc, 'transitStops layer source not found in js/market-analysis.js');
 
 const dmb = read('data-map-browser.html');
 const dmbBlock = (dmb.match(/\{ key: 'transit', name: 'Transit stops'[\s\S]*?\} \},/) || [])[0];
 assert.ok(dmbBlock, 'transit-stops layer not found in data-map-browser.html');
 const dmbUrl = (dmbBlock.match(/url: '([^']+)'/) || [])[1];
 
-assert.equal('data/' + layerSrc, dmbUrl, 'the market-analysis page and the data-map browser read different stop files');
+if (ma) assert.equal('data/' + layerSrc, dmbUrl, 'the market-analysis page and the data-map browser read different stop files');
 const stops = JSON.parse(read(dmbUrl));
 assert.ok(Array.isArray(stops.features) && stops.features.length > 0, `${dmbUrl} holds no stops`);
 
@@ -58,19 +60,23 @@ const srcKeys = [...(dmbBlock.match(/var SRC = \{([^}]*)\}/) || ['', ''])[1].mat
 assert.deepEqual(srcKeys.sort(), [...values.sources].sort(), 'popup source labels disagree with the file\'s source values');
 
 // ── The TOD check ───────────────────────────────────────────────────────────
-const todFn = (ma.match(/function _highlightTodTransit[\s\S]*?\n  \}\n/) || [])[0];
-assert.ok(todFn, '_highlightTodTransit not found');
-const compared = [...todFn.matchAll(/f\.properties\.(\w+) === '([^']+)'/g)].map((m) => [m[1], m[2]]);
-assert.ok(compared.length > 0, 'the TOD check compares no stop property — the scan found nothing to check');
-for (const [k, v] of compared) {
-  assert.ok(values[k] && values[k].has(v), `the TOD check compares ${k} to '${v}', a value no stop in ${dmbUrl} has`);
+if (ma) {
+  const todFn = (ma.match(/function _highlightTodTransit[\s\S]*?\n  \}\n/) || [])[0];
+  assert.ok(todFn, '_highlightTodTransit not found');
+  const compared = [...todFn.matchAll(/f\.properties\.(\w+) === '([^']+)'/g)].map((m) => [m[1], m[2]]);
+  assert.ok(compared.length > 0, 'the TOD check compares no stop property — the scan found nothing to check');
+  for (const [k, v] of compared) {
+    assert.ok(values[k] && values[k].has(v), `the TOD check compares ${k} to '${v}', a value no stop in ${dmbUrl} has`);
+  }
 }
+
+
 // H1: comparison VALUES must be in the real file too, including inequality
 // checks in TransitZone and reliability in the popup. The HNA renderer now
 // reads areaSummary rather than comparing stop tokens; scan it as well so a
 // later reintroduced comparison cannot escape this check.
 const comparisonFiles = ['js/transit-zone.js', 'js/market-analysis.js',
-  'js/hna/hna-renderers.js', 'data-map-browser.html'];
+  'js/hna/hna-renderers.js', 'data-map-browser.html'].filter((file) => fs.existsSync(path.join(root, file)));
 let valueComparisons = 0;
 for (const file of comparisonFiles) {
   const source = read(file);
@@ -88,7 +94,7 @@ for (const file of comparisonFiles) {
     assert.ok(comparisons.some(m => m[1] === 'operator'), `${file}: no operator comparison scanned`);
   }
 }
-assert.ok(valueComparisons >= 6, `only ${valueComparisons} consumer value comparisons checked`);
+assert.ok(valueComparisons >= (ma ? 6 : 4), `only ${valueComparisons} consumer value comparisons checked`);
 
 // The committed cache alone cannot catch a producer rename before the next
 // refresh. Exercise Phase 1's pure merge with rows taken from that SAME file,
@@ -180,4 +186,4 @@ const iRebuild = commitStep.indexOf('scripts/rebuild_manifest.py');
 assert.ok(iAudit >= 0 && iRebuild > iAudit, 'weekly job must run audit:file-manifest before rebuild_manifest.py');
 assert.ok(/data\/_manifest\.json/.test(commitStep) && /data\/manifest\.json/.test(commitStep), 'weekly job must stage both manifests');
 
-console.log(`transit-stops-consumers: ${stops.features.length} stops; ${dmbProps.length} popup fields and ${compared.length} TOD comparison(s) agree with ${dmbUrl} — OK`);
+console.log(`transit-stops-consumers: ${stops.features.length} stops; ${dmbProps.length} popup fields and ${ma ? "TOD comparisons" : "no TOD (member build)"} agree with ${dmbUrl} — OK`);

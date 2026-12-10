@@ -27,6 +27,8 @@ const { JSDOM } = require('jsdom');
 const M = require(join(ROOT, 'js/mix-check.js'));
 const MI = require(join(ROOT, 'js/mix-check-inputs.js'));
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
+// The comparison and the finder are member code since 8 Dec 2026: their parts run in the member build.
+const { fullHere } = require('./helpers/member-code.js');
 const json = (p) => JSON.parse(read(p));
 const clone = (o) => JSON.parse(JSON.stringify(o));
 let checks = 0;
@@ -122,7 +124,7 @@ function dom(url) {
 }
 
 // ------------------------------------------------------------------ 3. comparison
-{
+if (fullHere('js/hna/hna-comparison.js')) {
   const d = dom('http://127.0.0.1/hna-comparative-analysis.html');
   d.window.eval(read('js/mix-check.js'));
   d.window.eval(read('js/mix-check-inputs.js'));
@@ -168,7 +170,7 @@ function dom(url) {
 }
 
 // ------------------------------------------------------------------ 5. opportunity finder
-{
+if (fullHere('js/lihtc-opportunity-finder.js')) {
   const d = dom('http://127.0.0.1/lihtc-opportunity-finder.html');
   d.window.eval(read('js/chfa-rent-limits.js'));
   d.window.eval(read('js/mix-check.js'));
@@ -211,7 +213,8 @@ for (const [page, consumer] of [
   ['housing-needs-assessment.html', 'js/components/housing-type-need.js'],
   ['hna-comparative-analysis.html', 'js/hna/hna-comparison.js'],
   ['lihtc-opportunity-finder.html', 'js/lihtc-opportunity-finder.js']]) {
-  const h = read(page);
+  const h = fullHere(page);
+  if (!h) continue;
   const a = h.indexOf('src="js/mix-check.js"'), b = h.indexOf('src="js/mix-check-inputs.js"'), c = h.indexOf('src="' + consumer + '"');
   ok(a > 0 && a < b && b < c, `${page} loads js/mix-check.js and js/mix-check-inputs.js before ${consumer}`);
 }

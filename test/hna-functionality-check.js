@@ -12,6 +12,7 @@
 
 const fs   = require('fs');
 const path = require('path');
+const { memberFilesNamed } = require('./helpers/member-code');  // member pages since 8 Dec 2026
 
 const ROOT   = path.resolve(__dirname, '..');
 const HTML   = path.join(ROOT, 'housing-needs-assessment.html');
@@ -30,7 +31,11 @@ function assert(condition, message) {
     }
 }
 
-function test(name, fn) {
+function test(name, fn, { linksOnly = false } = {}) {
+    // A case that reads a member page or member code (moved 8 Dec 2026) runs in the member build.
+    // linksOnly: the case only checks that public code links to a member page's address, so it runs here.
+    const member = linksOnly ? [] : memberFilesNamed(fn);
+    if (member.length) { console.log(`\n[test] ${name}\n  - in the member build (${member.join(', ')})`); return; }
     console.log(`\n[test] ${name}`);
     try {
         fn();
@@ -987,7 +992,7 @@ test('JS: scenario builder link carries selected geography', () => {
     assert(js.includes("params.set('auto', '1')"), 'scenario builder link includes auto=1');
     assert(js.includes("link.setAttribute('href', 'hna-scenario-builder.html?' + params.toString())"),
         'scenario builder link writes parameterized href');
-});
+}, { linksOnly: true });
 
 test('Scenario Builder: consumes HNA CTA geography URL params', () => {
     const builderHtml = fs.readFileSync(path.join(ROOT, 'hna-scenario-builder.html'), 'utf8');

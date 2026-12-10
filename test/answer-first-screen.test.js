@@ -5,6 +5,7 @@
 // explainer text. The rent-schedule suite guards Market Analysis's empty state.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 const read = (p) => fs.readFileSync(p, 'utf8');
 
 const hnaPages = ['housing-needs-assessment.html', 'hna-what-housing-exists.html', 'hna-who-lives-here.html',
@@ -28,9 +29,11 @@ for (const mode of ['rental', 'ownership']) {
 }
 assert(read('js/deal-calculator.js').includes('id="dc-inputs-col"'), 'the link target exists');
 
-const ma = read('market-analysis.html');
-assert.match(ma, /id="maMarketArea"[^>]*>[^<]*<a class="ma-start" href="#pmaMap">/, 'Market Analysis opens with a link to place a site');
-assert(ma.includes('id="pmaMap"'), 'the link target exists');
-assert(read('js/market-analysis.js').includes("start.href = '#pmaMap'"), 'the pre-run label keeps the link after a reset');
+const ma = fullHere('market-analysis.html');
+if (ma) {
+  assert.match(ma, /id="maMarketArea"[^>]*>[^<]*<a class="ma-start" href="#pmaMap">/, 'Market Analysis opens with a link to place a site');
+  assert(ma.includes('id="pmaMap"'), 'the link target exists');
+  assert(read('js/market-analysis.js').includes("start.href = '#pmaMap'"), 'the pre-run label keeps the link after a reset');
+}
 
 console.log('Answer-first screen: ' + (hnaPages.length + 2) + ' pages checked');

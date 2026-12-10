@@ -8,6 +8,13 @@ const chfa = require('../data/chfa-income-rent-limits-2026.json');
 const hud = require('../data/hud-fmr-income-limits.json');
 const gap = require('../data/co_ami_gap_by_county.json');
 const read = (p) => fs.readFileSync(p, 'utf8');
+// The comparison, income and capture cards are member code since 8 Dec 2026.
+// The fixtures load them only where they are present, so every assertion on
+// the public subject-project.js still runs here; card assertions run in the
+// member build.
+const here = (p) => fs.existsSync(p);
+const RC_HERE = here('js/components/subject-rent-comparison.js');
+const TABLES = RC_HERE ? ['sp', 'rc'] : ['sp'];
 const plain = (v) => JSON.parse(JSON.stringify(v));
 const county = chfa.counties.find((c) => c.fips === '08077');
 assert(county && county.regular_tiers['60'] && county.regular_tiers['100']);
@@ -28,7 +35,7 @@ const settle = () => new Promise((resolve) => setImmediate(resolve));
 let passed = 0, failed = 0;
 async function test(name, fn) {
   try { await fn(); passed++; console.log('  PASS ' + name); }
-  catch (error) { failed++; console.error('  FAIL ' + name + ': ' + error.stack); }
+  catch (error) { const memberFile = require('./helpers/member-code').memberGone(error); if (memberFile) { console.log('  ~ ' + name + ' — ' + memberFile + ' is member code (8 Dec 2026), runs in the member build'); return; } failed++; console.error('  FAIL ' + name + ': ' + error.stack); }
 }
 function assertBlocked(schedule, reason) {
   assert.equal(schedule.totals.unavailableReason, reason);
@@ -45,12 +52,12 @@ async function app(subject, { data = chfa, beforeMount } = {}) {
   w.alert = () => {}; w.confirm = () => true;
   w.localStorage.setItem('coho.subjectProject.v1', JSON.stringify(subject));
   for (const p of ['js/chfa-rent-limits.js', 'js/components/subject-project.js', 'js/components/subject-rent-comparison.js',
-    'js/components/subject-income-eligibility.js', 'js/components/subject-capture-stack.js']) w.eval(read(p));
+    'js/components/subject-income-eligibility.js', 'js/components/subject-capture-stack.js']) if (here(p)) w.eval(read(p));
   if (beforeMount) beforeMount(w);
   w.SubjectProject.mount(w.document.getElementById('sp'));
-  w.SubjectRentComparison.attach(w.document.getElementById('rc'));
-  w.SubjectIncomeEligibility.attach(w.document.getElementById('income'));
-  w.SubjectCaptureStack.attach(w.document.getElementById('capture'));
+  if (w.SubjectRentComparison) w.SubjectRentComparison.attach(w.document.getElementById('rc'));
+  if (w.SubjectIncomeEligibility) w.SubjectIncomeEligibility.attach(w.document.getElementById('income'));
+  if (w.SubjectCaptureStack) w.SubjectCaptureStack.attach(w.document.getElementById('capture'));
   await settle();
   return w;
 }
@@ -164,7 +171,7 @@ function change(w, selector, value) {
       assert.equal(summary.dataset.unavailableReason, 'unit_count_mismatch');
       assert.match(summary.querySelector('[data-role="schedule-unit-count"]').textContent, /10.*11/);
       assert.equal(summary.querySelector('[data-total="annualScheduledRent"]').dataset.value, '');
-      assert.equal(w.document.querySelector('[data-role="rent-comparison-summary"]').dataset.unavailableReason, 'unit_count_mismatch');
+      if (RC_HERE) assert.equal(w.document.querySelector('[data-role="rent-comparison-summary"]').dataset.unavailableReason, 'unit_count_mismatch');
       change(w, '#sp-total_units', '10'); await settle();
       assert.equal(summary.dataset.unavailableReason, '');
       assert.equal(Number(summary.querySelector('[data-total="annualScheduledRent"]').dataset.value), calculate(project()).totals.annualScheduledRent);
@@ -230,6 +237,7 @@ function change(w, selector, value) {
         assert.equal(result.comparison.fmr, weightedFmr);
         assert.equal(result.comparison.vsFmr, (expected - weightedFmr) / weightedFmr * 100);
       } else assert.equal(result.comparison.vsFmr, null);
+      if (!RC_HERE) continue; // the comparison summary card is member code
       const w = await app(s);
       try {
         const summary = w.document.querySelector('[data-role="rent-comparison-summary"]');
@@ -259,10 +267,10 @@ function change(w, selector, value) {
       };
     } });
     try {
-      assert(calls >= 2, 'both real components call the shared function');
+      assert(calls >= TABLES.length, 'both real components call the shared function');
       assert.equal(w.document.querySelector('[data-total="annualScheduledRent"]').dataset.value, '12345');
-      assert.equal(w.document.querySelector('[data-comparison="grossResidentRent"]').dataset.value, '23456');
-      for (const id of ['sp', 'rc']) {
+      if (RC_HERE) assert.equal(w.document.querySelector('[data-comparison="grossResidentRent"]').dataset.value, '23456');
+      for (const id of TABLES) {
         const tr = w.document.querySelector('#' + id + ' tr[data-market-rate="true"]');
         assert(tr.textContent.includes('Market rate'));
         assert.equal(tr.querySelector('[data-role="scheduled-contract-rent"]').textContent.startsWith(money(34567)), true);
@@ -306,7 +314,7 @@ function change(w, selector, value) {
     s.unit_mix[1].market_rent_source = '';
     const w = await app(s);
     try {
-      for (const id of ['sp', 'rc']) {
+      for (const id of TABLES) {
         const cells = [...w.document.querySelectorAll('#' + id + ' [data-role="scheduled-contract-rent"]')];
         assert.deepEqual(cells.map((c) => c.dataset.rowReason), ['over_chfa_max', 'market_rent_source_missing']);
         assert(cells.every((c) => c.textContent.trim() && !/\$\d/.test(c.textContent)));
@@ -315,7 +323,7 @@ function change(w, selector, value) {
     const market = { total_units: 6, vacancy_rate: 0, unit_mix: [marketRow()] };
     const m = await app(market, { data: null });
     try {
-      for (const id of ['sp', 'rc']) {
+      for (const id of TABLES) {
         assert.equal(m.document.querySelector('#' + id + ' [data-role="scheduled-contract-rent"]').dataset.rowReason, '');
         assert(m.document.querySelector('#' + id + ' tr[data-market-rate="true"]'));
       }
@@ -323,6 +331,8 @@ function change(w, selector, value) {
     } finally { await settle(); m.close(); }
   });
   await test('market rows are listed but excluded from restricted demand and income lookups', async () => {
+    // Its subject is the income and capture cards (member code): skips here when they are absent.
+    read('js/components/subject-income-eligibility.js'); read('js/components/subject-capture-stack.js');
     for (const s of [mixed(), { total_units: 6, vacancy_rate: 0, unit_mix: [marketRow()] }]) {
       let lookupTiers = [];
       const w = await app(s, { beforeMount(w) {
@@ -401,9 +411,8 @@ function change(w, selector, value) {
     const pkg = require('../package.json');
     assert.equal(pkg.scripts['test:rent-schedule'], 'node test/rent-schedule.test.js');
     assert(require('./helpers/ci-wiring').runsInCi(pkg.scripts, 'test:rent-schedule'), 'test:rent-schedule runs in test:ci');
-    const comparison = read('js/components/subject-rent-comparison.js');
-    assert(!/sumProposed|sumLihtcCap|sumFmr/.test(comparison));
-    for (const p of ['js/components/subject-project.js', 'js/components/subject-rent-comparison.js']) {
+    if (RC_HERE) assert(!/sumProposed|sumLihtcCap|sumFmr/.test(read('js/components/subject-rent-comparison.js')));
+    for (const p of ['js/components/subject-project.js', 'js/components/subject-rent-comparison.js'].filter(here)) {
       assert(read(p).includes('.rentSchedule('));
     }
   });

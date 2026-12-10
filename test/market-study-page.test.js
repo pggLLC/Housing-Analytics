@@ -8,6 +8,13 @@ const vm = require('vm');
 const crypto = require('crypto');
 const { JSDOM } = require('jsdom');
 const ROOT = path.join(__dirname, '..');
+// The for-sale market study (its page and js/project-market-study/) is member code since 8 Dec 2026: this whole test
+// runs in the member build. Here only the free For-sale calculator it links to is checked.
+if (!fs.existsSync(path.join(ROOT, 'js/project-market-study/market-study-page.js'))) {
+  assert(/data-dc-lock="ownership"/.test(fs.readFileSync(path.join(ROOT, 'for-sale-calculator.html'), 'utf8')), 'the for-sale page opens in ownership mode');
+  console.log('market-study-page: the For-sale calculator opens in ownership mode (the study is checked in the member build)');
+  process.exit(0);
+}
 const Page = require('../js/project-market-study/market-study-page.js');
 const ProjectScenario = require('../js/project-market-study/project-scenario.js');
 const OwnershipFinance = require('../js/hna/ownership-finance.js');

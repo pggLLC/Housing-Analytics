@@ -84,7 +84,7 @@ async function main() {
     ['js/jurisdiction-selector.js', 'jurisdiction selector'],
     ['js/hna/hna-controller.js', 'HNA controller'],
     ['hna-comparative-analysis.html', 'comparative analysis']
-  ];
+  ].filter(([file]) => require('./helpers/member-code').fullHere(file) != null);  // the comparative page is member code since 8 Dec 2026
   writerFiles.forEach(([file, label]) => {
     const src = read(file);
     assert(src.includes('setJurisdiction'), `${label} writes WorkflowState jurisdiction`);
@@ -118,6 +118,8 @@ async function main() {
   const siteState = read('js/site-state.js');
   assert(!/setGeography|getGeography/.test(execOnly(siteState)), 'SiteState geography API is removed');
 
+  // The scenario builder is member code since 8 Dec 2026; its preselect is checked in the member build.
+  if (require('./helpers/member-code').fullHere('hna-scenario-builder.html')) {
   const sbDom = new JSDOM(read('hna-scenario-builder.html'));
   const sbScripts = Array.from(sbDom.window.document.querySelectorAll('script:not([src])'))
     .map((script) => script.textContent)
@@ -125,6 +127,7 @@ async function main() {
   assert(sbScripts.includes('function preselectFromWorkflowState'), 'scenario builder has WorkflowState preselect helper');
   assert(sbScripts.includes('targetGeoid = _jx.geoid'), 'scenario builder prefers canonical geoid');
   assert(sbScripts.includes("_jx.geoType && _jx.geoid"), 'scenario builder prefers canonical geoType/geoid tuple');
+  }
 
   const dc = read('js/deal-calculator.js');
   assert(dc.includes('dc-jurisdiction-context'), 'deal calculator renders display-only jurisdiction context line');

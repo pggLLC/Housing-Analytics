@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
 const { contrastRatio, parseCssColor, blendOver } = require('../scripts/audit/contrast-utils.cjs');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 const ROOT = path.resolve(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -192,8 +193,9 @@ const fetchWarn = fetchErrorSurface.match(/warn:\s*\{\s*bg:\s*'([^']+)'\s*,\s*fg
 assert.ok(fetchWarn, 'fetch-error warn style declares a foreground/background pair');
 assertContrast('fetch-error warning surface', fetchWarn[2], fetchWarn[1]);
 
-const hca = read('hna-comparative-analysis.html');
-assertContrast('HCA explore banner link', cssProp(hca, '.hca-explore-banner__link', 'color', 'HCA explore banner link', 1), 'var(--bg2)');
+// hna-comparative-analysis.html is a member page since 8 Dec 2026; the member build checks its banner.
+const hca = fullHere('hna-comparative-analysis.html');
+if (hca) assertContrast('HCA explore banner link', cssProp(hca, '.hca-explore-banner__link', 'color', 'HCA explore banner link', 1), 'var(--bg2)');
 
 const contrastGuard = read('js/contrast-guard.js');
 assert.ok(contrastGuard.includes('.kicker, .tag, .chart-source, .chart-source *, .fes-error, .fes-error *'), 'contrast guard leaves explicitly theme-styled kicker/tag/source/error badges alone');

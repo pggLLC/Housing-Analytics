@@ -36,6 +36,44 @@ function test(name, fn) {
   catch (e) { failures += 1; console.log('  ✗ ' + name + ' — ' + e.message); }
 }
 
+// scripts/market/build_public_market_data.py stays in this repo; the page engine (js/market-analysis.js and its
+// renderers) is member code since 8 Dec 2026, so the screen and export cases run in the member build.
+function builderNullsSuppressed() {
+  // Drives build_acs_metrics() with a stubbed Census response: the builder's
+  // own code path, not a copy of it.
+  const py = `
+import json, importlib.util
+spec = importlib.util.spec_from_file_location("b", "scripts/market/build_public_market_data.py")
+b = importlib.util.module_from_spec(spec); spec.loader.exec_module(b)
+hdr = list(b.ACS_VARIABLES) + ["state", "county", "tract"]
+def row(rent, inc, tract):
+    r = ["100"] * len(b.ACS_VARIABLES) + ["08", "031", tract]
+    r[hdr.index("B25064_001E")] = rent
+    r[hdr.index("B19013_001E")] = inc
+    return r
+rows = [hdr, row("-666666666", "49549", "001000"), row(None, "-888888888", "001001"),
+        row("0", "", "001002"), row("1450", "61000", "001003")]
+b.fetch_url = lambda *a, **k: json.dumps(rows)
+# Take the Census API path (the keyless Census Reporter fallback would ignore the stub).
+b.CENSUS_API_KEY = "stub"
+out = b.build_acs_metrics({})
+print(json.dumps([[t["median_gross_rent"], t["median_hh_income"], t["renter_hh"]] for t in out["tracts"]]))
+`;
+  const got = JSON.parse(execFileSync('python3', ['-c', py], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').pop());
+  assert.deepStrictEqual(got.map(([rent, inc]) => [rent, inc]),
+    [[null, 49549], [null, null], [null, null], [1450, 61000]], 'builder medians: ' + JSON.stringify(got));
+  // A count that really is a count still comes through as a number.
+  assert(got.every(([, , renters]) => typeof renters === 'number'), 'renter_hh stopped being numeric');
+}
+if (!fs.existsSync(path.join(ROOT, 'js/market-analysis.js'))) {
+  try { builderNullsSuppressed(); console.log('  ✓ the builder writes null for a suppressed, sentinel or empty median and keeps a real one'); }
+  catch (e) { console.log('  ✗ builder — ' + e.message); process.exit(1); }
+  const tracts = JSON.parse(read('data/market/acs_tract_metrics_co.json')).tracts;
+  assert(tracts.length > 1000 && !tracts.some((t) => t.median_gross_rent === 0 || t.median_hh_income === 0), 'the committed tract file has no $0 median');
+  console.log('  ✓ the committed tract file has no $0 median (screen and export cases run in the member build)');
+  process.exit(0);
+}
+
 // ── Load the page's modules ──────────────────────────────────────────────
 const dom = new JSDOM(
   '<!doctype html><body>' +
@@ -284,33 +322,7 @@ test('with every median published, the note states no exclusion', () => {
 });
 
 // ── Builder ──────────────────────────────────────────────────────────────
-test('the builder writes null for a suppressed, sentinel or empty median and keeps a real one', () => {
-  // Drives build_acs_metrics() with a stubbed Census response: the builder's
-  // own code path, not a copy of it.
-  const py = `
-import json, importlib.util
-spec = importlib.util.spec_from_file_location("b", "scripts/market/build_public_market_data.py")
-b = importlib.util.module_from_spec(spec); spec.loader.exec_module(b)
-hdr = list(b.ACS_VARIABLES) + ["state", "county", "tract"]
-def row(rent, inc, tract):
-    r = ["100"] * len(b.ACS_VARIABLES) + ["08", "031", tract]
-    r[hdr.index("B25064_001E")] = rent
-    r[hdr.index("B19013_001E")] = inc
-    return r
-rows = [hdr, row("-666666666", "49549", "001000"), row(None, "-888888888", "001001"),
-        row("0", "", "001002"), row("1450", "61000", "001003")]
-b.fetch_url = lambda *a, **k: json.dumps(rows)
-# Take the Census API path (the keyless Census Reporter fallback would ignore the stub).
-b.CENSUS_API_KEY = "stub"
-out = b.build_acs_metrics({})
-print(json.dumps([[t["median_gross_rent"], t["median_hh_income"], t["renter_hh"]] for t in out["tracts"]]))
-`;
-  const got = JSON.parse(execFileSync('python3', ['-c', py], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').pop());
-  assert.deepStrictEqual(got.map(([rent, inc]) => [rent, inc]),
-    [[null, 49549], [null, null], [null, null], [1450, 61000]], 'builder medians: ' + JSON.stringify(got));
-  // A count that really is a count still comes through as a number.
-  assert(got.every(([, , renters]) => typeof renters === 'number'), 'renter_hh stopped being numeric');
-});
+test('the builder writes null for a suppressed, sentinel or empty median and keeps a real one', builderNullsSuppressed);
 
 console.log(failures ? `\n${failures} failure(s)` : '\nAll checks passed ✅');
 process.exit(failures ? 1 : 0);

@@ -33,7 +33,9 @@ function attribute(el, name) {
 }
 async function main() {
   let checked = 0;
-  for (const [file, name] of helpers) {
+  // Two of the helpers are member code since 8 Dec 2026 (the market page's); they are checked in the member build.
+  const here = helpers.filter(([file]) => fs.existsSync(path.join(root, file)));
+  for (const [file, name] of here) {
     const source = read(file);
     const node = functionNode(parseScript(source, { ranges: true }), name);
     assert(node, file + ' exposes a local helper to the source-level guard');
@@ -48,9 +50,11 @@ async function main() {
     } finally { dom.window.close(); }
     checked++;
   }
-  assert.equal(checked, 3, 'all three attribute-reaching helpers checked');
+  assert.equal(checked, here.length, 'every attribute-reaching helper in this checkout checked');
+  assert.ok(checked >= 1, 'at least the history helper is checked');
 
   // Render the real PMA fallback card, without the optional external renderer.
+  if (fs.existsSync(path.join(root, helpers[0][0]))) {
   const pma = new JSDOM('<div id="lihtcConceptCard"></div>', { url: 'https://example.com/', runScripts: 'outside-only' });
   try {
     const w = pma.window, handlers = {};
@@ -68,7 +72,9 @@ async function main() {
     handlers.complete({ pma: {} });
     attribute(w.document.querySelector('[data-unavailable-reason]'), 'data-unavailable-reason');
   } finally { pma.window.close(); }
+  }
 
+  if (fs.existsSync(path.join(root, helpers[1][0]))) {
   const comparison = new JSDOM('<div id="siteCompTable"></div>', { url: 'https://example.com/', runScripts: 'outside-only' });
   try {
     const w = comparison.window;
@@ -79,6 +85,7 @@ async function main() {
     attribute(w.document.querySelector('[data-remove]'), 'data-remove');
     attribute(w.document.querySelector('td.sc-dim--unavailable'), 'title');
   } finally { comparison.window.close(); }
+  }
 
   const history = new JSDOM('<select id="benchCounty"></select><div id="htErrorBanner" hidden></div>', { url: 'https://example.com/', runScripts: 'outside-only' });
   try {
@@ -91,6 +98,6 @@ async function main() {
     assert.equal(w.document.getElementById('htErrorBanner').textContent, '', 'history render completed');
     attribute(w.document.querySelectorAll('#benchCounty option')[1], 'value');
   } finally { history.window.close(); }
-  console.log('attribute-escaping: PASS (3 helpers, both quote delimiters, 5 real DOM attribute sinks; invented data only)');
+  console.log(`attribute-escaping: PASS (${checked} helper(s), both quote delimiters; invented data only)`);
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

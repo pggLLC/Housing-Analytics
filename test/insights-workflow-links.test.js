@@ -7,6 +7,7 @@ const path = require('node:path');
 const test = require('node:test');
 const { JSDOM, VirtualConsole } = require('jsdom');
 const { openPage, close } = require('./helpers/deal-calculator-page.cjs');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const norm = text => text.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -24,6 +25,9 @@ const ROUTES = [
   ['deep-dive-opportunities', 'colorado-deep-dive.html', 'lihtc-opportunity-finder.html', '.page-hero'],
   ['deep-dive-jurisdiction', 'colorado-deep-dive.html', 'select-jurisdiction.html', '.page-hero'],
 ];
+
+// A route that starts on a member page runs in the member build, where the full page is (moved 8 Dec 2026).
+const ROUTES_HERE = ROUTES.filter(r => fullHere(r[1]));
 
 async function render(file) {
   const dom = new JSDOM(read(file), { url: 'https://cohoanalytics.com/' + file,
@@ -48,7 +52,7 @@ test('all 12 contextual routes use existing canonical targets and shared page na
   let deal;
   try {
     deal = await openPage('#dc-equity-price');
-    for (const file of new Set(ROUTES.map(r => r[1]))) {
+    for (const file of new Set(ROUTES_HERE.map(r => r[1]))) {
       if (file !== 'deal-calculator.html') pages.set(file, await render(file));
     }
     // The shared page names come from js/navigation.js. The Deal Calculator wears the site's new header since
@@ -56,7 +60,7 @@ test('all 12 contextual routes use existing canonical targets and shared page na
     const names = pages.get('article-pricing.html').window.WorkflowPageNames;
     assert.ok(names && Object.keys(names).length > 20, 'shared nav-name source did not load');
     const checked = new Set();
-    for (const [id, from, expected, selector] of ROUTES) {
+    for (const [id, from, expected, selector] of ROUTES_HERE) {
       const doc = from === 'deal-calculator.html' ? deal.d : pages.get(from).window.document;
       const links = [...doc.querySelectorAll(`[data-workflow-link="${id}"]`)];
       assert.equal(links.length, 1, `${id}: expected one contextual link`);
@@ -95,10 +99,10 @@ test('all 12 contextual routes use existing canonical targets and shared page na
       assert.ok(host && host.contains(a), `${id}: link is outside its decision context`);
       checked.add(id);
     }
-    assert.equal(checked.size, ROUTES.length, 'every requested direction must be checked');
+    assert.equal(checked.size, ROUTES_HERE.length, 'every requested direction must be checked');
     const actualCount = [...pages.values()].reduce((n, p) => n + p.window.document.querySelectorAll('[data-workflow-link]').length, 0)
       + deal.d.querySelectorAll('[data-workflow-link]').length;
-    assert.equal(actualCount, ROUTES.length, 'an added contextual link escaped the target/name scan');
+    assert.equal(actualCount, ROUTES_HERE.length, 'an added contextual link escaped the target/name scan');
     assert.equal(deal.d.getElementById('dc-equity-price').closest('details').open, true,
       'incoming equity link must reveal the input inside Assumptions');
     console.log(`Checked ${checked.size} contextual links, their names, and all destination anchors.`);

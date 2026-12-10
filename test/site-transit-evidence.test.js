@@ -3,7 +3,13 @@
 // #1931 Task 3. Published-map cases are explicitly synthetic contract fixtures:
 // no official OEDIT polygons/facilities are tracked yet. The live data must stay unknown.
 const assert = require('node:assert/strict');
-const { test } = require('node:test');
+const { test: nodeTest } = require('node:test');
+// The market page's state, controller and renderers are member code since 8 Dec 2026: a case that loads one skips
+// here and runs in the member build. The transit-zone checks run here.
+const { memberGone } = require('./helpers/member-code');
+const test = (name, fn) => nodeTest(name, async (t) => {
+  try { return await fn(t); } catch (e) { const gone = memberGone(e); if (gone) { t.skip(gone + ' is member code, runs in the member build'); return; } throw e; }
+});
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');

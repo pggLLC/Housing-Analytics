@@ -90,6 +90,11 @@ const ALLOWLIST = new Set([
   'bmComparisonChart',       // injected by benchmark-ui.js
   'map-error-notification',  // dynamically created by error handler
 ]);
+// An id that only a member page draws (those pages moved to coho-backend on 8 Dec 2026; this repo keeps short free
+// pages) is checked in the member build: js/projections/scenario-builder.js draws sbProjectionChart on
+// hna-scenario-builder.html.
+const MEMBER_PAGE_IDS = new Set(['sbProjectionChart']);
+for (const id of MEMBER_PAGE_IDS) ALLOWLIST.add(id);
 
 console.log('\n[test] All JS-referenced chart/map IDs exist in some HTML page');
 console.log('  Discovered ' + jsIds.size + ' chart/map IDs in JS, ' + htmlIds.size + ' total IDs in HTML');

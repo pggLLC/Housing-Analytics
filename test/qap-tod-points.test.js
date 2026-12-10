@@ -39,7 +39,12 @@ assert.ok(sectionMatch, 'non-metro county priority not found in the QAP text');
 const qapRuralSection = '§' + sectionMatch[1];
 
 // ── 2. What the code says ─────────────────────────────────────────────────
-const maSrc = read('js/market-analysis.js');
+// The market page and engine (js/market-analysis.js, its QAP_TOD constant and TOD panel) are member code since
+// 8 Dec 2026: those checks run in the member build. The QAP reading, shared copy, js/ scan and transit zone run here.
+const { readIfHere, fullHere } = require('./helpers/member-code');
+const maSrc = readIfHere('js/market-analysis.js');
+let codeAdopted, codeDraft, codeRural;
+if (maSrc) {
 const constBlock = maSrc.match(/var QAP_TOD = \{([\s\S]*?)\};/);
 assert.ok(constBlock, 'QAP_TOD constant missing from js/market-analysis.js');
 const field = (name) => {
@@ -47,9 +52,9 @@ const field = (name) => {
   assert.ok(m, 'QAP_TOD.' + name + ' missing');
   return m[1].trim().replace(/^'|'$/g, '');
 };
-const codeAdopted = Number(field('adoptedPoints'));
-const codeDraft = Number(field('draftPoints'));
-const codeRural = field('ruralSection');
+codeAdopted = Number(field('adoptedPoints'));
+codeDraft = Number(field('draftPoints'));
+codeRural = field('ruralSection');
 
 assert.equal(codeAdopted, qapAdopted, `QAP_TOD.adoptedPoints (${codeAdopted}) disagrees with the QAP text (${qapAdopted})`);
 assert.equal(codeDraft, qapDraft, `QAP_TOD.draftPoints (${codeDraft}) disagrees with the QAP text (${qapDraft})`);
@@ -58,6 +63,7 @@ assert.equal(codeRural, qapRuralSection, `QAP_TOD.ruralSection (${codeRural}) di
 // The panel builds its copy from QAP_TOD; no literal points figure may bypass it.
 assert.doesNotMatch(maSrc, /['"][^'"\n]*\b\d+ CHFA (?:QAP )?(?:pts|points)\b/,
   'js/market-analysis.js hardcodes a CHFA points figure instead of reading QAP_TOD');
+}
 
 // Static copy that cannot read the constant must quote the same figures:
 // every "N pts" / "N QAP points" / "proposes N" in it must be the adopted or
@@ -74,10 +80,12 @@ function checkCopy(label, text) {
   assert.ok(nums.includes(qapAdopted), `${label} does not show the adopted figure (${qapAdopted})`);
   assert.ok(nums.includes(qapDraft), `${label} does not show the proposed figure (${qapDraft})`);
 }
-const html = read('market-analysis.html');
-const todCard = html.slice(html.indexOf('id="pmaTodPanel"'), html.indexOf('id="pmaTodContent"'));
-assert.ok(todCard.length > 0, 'TOD panel not found in market-analysis.html');
-checkCopy('market-analysis.html TOD panel', todCard);
+const html = fullHere('market-analysis.html');
+if (html) {
+  const todCard = html.slice(html.indexOf('id="pmaTodPanel"'), html.indexOf('id="pmaTodContent"'));
+  assert.ok(todCard.length > 0, 'TOD panel not found in market-analysis.html');
+  checkCopy('market-analysis.html TOD panel', todCard);
+}
 const glossarySrc = read('js/components/inline-glossary.js');
 const todGloss = (glossarySrc.match(/'TOD':\s*'([^']*)'/) || [])[1];
 assert.ok(todGloss, 'TOD entry missing from inline glossary');
@@ -100,26 +108,28 @@ for (const f of jsFiles) {
 }
 // The first source must be the unscoped statewide stop cache, not the map
 // layer, which _scopeToSite trims to the previous analysis site.
-const todFn = (maSrc.match(/function _highlightTodTransit[\s\S]*?\n  \}\n/) || [])[0];
-assert.ok(todFn, '_highlightTodTransit not found');
-assert.match(todFn, /_rawLayerData\['transitStops'\]/, 'TOD check does not read the statewide stop cache');
-assert.doesNotMatch(todFn, /_mapLayers\['transitStops'\]/, 'TOD check reads the site-scoped map layer');
+if (maSrc) {
+  const todFn = (maSrc.match(/function _highlightTodTransit[\s\S]*?\n  \}\n/) || [])[0];
+  assert.ok(todFn, '_highlightTodTransit not found');
+  assert.match(todFn, /_rawLayerData\['transitStops'\]/, 'TOD check does not read the statewide stop cache');
+  assert.doesNotMatch(todFn, /_mapLayers\['transitStops'\]/, 'TOD check reads the site-scoped map layer');
 
-const sandbox = { window: {}, console: { log() {}, warn() {} } };
-vm.createContext(sandbox);
-vm.runInContext(read('js/data-connectors/osm-amenities.js'), sandbox);
-const A = sandbox.window.OsmAmenities;
-assert.equal(A.getWithinRadius(39.74, -104.99, 'transit_stop', 0.5), null, 'unloaded data must return null, not an empty list');
-A.loadAmenities([
-  { type: 'transit_stop', name: 'Near', lat: 39.7400, lon: -104.9900 },
-  { type: 'transit_stop', name: 'Mid', lat: 39.7440, lon: -104.9900 },
-  { type: 'transit_stop', name: 'Far', lat: 39.8000, lon: -104.9900 },
-  { type: 'grocery', name: 'Shop', lat: 39.7401, lon: -104.9900 }
-]);
-const hits = A.getWithinRadius(39.7401, -104.9900, 'transit_stop', 0.5);
-assert.deepEqual(Array.from(hits, (h) => h.name), ['Near', 'Mid'], 'expected the two stops inside ½ mile, nearest first');
-assert.deepEqual(Array.from(A.getWithinRadius(40.5, -106.0, 'transit_stop', 0.5)), [], 'a real search with no hits returns an empty list');
-assert.equal(A.getNearestByType(39.7401, -104.99, 'transit_stop').name, 'Near');
+  const sandbox = { window: {}, console: { log() {}, warn() {} } };
+  vm.createContext(sandbox);
+  vm.runInContext(read('js/data-connectors/osm-amenities.js'), sandbox);
+  const A = sandbox.window.OsmAmenities;
+  assert.equal(A.getWithinRadius(39.74, -104.99, 'transit_stop', 0.5), null, 'unloaded data must return null, not an empty list');
+  A.loadAmenities([
+    { type: 'transit_stop', name: 'Near', lat: 39.7400, lon: -104.9900 },
+    { type: 'transit_stop', name: 'Mid', lat: 39.7440, lon: -104.9900 },
+    { type: 'transit_stop', name: 'Far', lat: 39.8000, lon: -104.9900 },
+    { type: 'grocery', name: 'Shop', lat: 39.7401, lon: -104.9900 }
+  ]);
+  const hits = A.getWithinRadius(39.7401, -104.9900, 'transit_stop', 0.5);
+  assert.deepEqual(Array.from(hits, (h) => h.name), ['Near', 'Mid'], 'expected the two stops inside ½ mile, nearest first');
+  assert.deepEqual(Array.from(A.getWithinRadius(40.5, -106.0, 'transit_stop', 0.5)), [], 'a real search with no hits returns an empty list');
+  assert.equal(A.getNearestByType(39.7401, -104.99, 'transit_stop').name, 'Near');
+}
 
 console.log(`qap-tod-points: QAP ${qapAdopted}→${qapDraft} pts, rural ${qapRuralSection}; ${jsFiles.length} js files scanned — OK`);
 
@@ -276,4 +286,4 @@ async function checkTodPanel() {
 function layerSrcForTest() {
   return (maSrc.match(/transitStops:\s*\{\s*src:\s*'([^']+)'/) || [])[1];
 }
-checkTodPanel().catch(err => { console.error(err); process.exitCode = 1; });
+if (maSrc) checkTodPanel().catch(err => { console.error(err); process.exitCode = 1; });

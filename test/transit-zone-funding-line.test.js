@@ -32,7 +32,14 @@ function fundingLegend() {
 const legendRe = () => new RegExp(fundingLegend().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
 
 let passed = 0;
-function test(name, fn) { fn(); passed++; console.log('  ✓ ' + name); }
+// The market page (its PMA gate, js/market-analysis.js) and the for-sale study are member code since 8 Dec 2026:
+// a case that reads them runs in the member build; the score, transit zone and Deal Calculator cases run here.
+const memberCode = require('./helpers/member-code');
+function test(name, fn) {
+  try { fn(); } catch (e) { const gone = memberCode.memberGone(e); if (gone) { console.log('  ~ ' + name + ' — ' + gone + ' is member code, runs in the member build'); return; } throw e; }
+  passed++; console.log('  ✓ ' + name);
+}
+const gateTest = (name, fn) => (gateSrc ? test(name, fn) : console.log('  ~ ' + name + ' — the PMA gate is member code, runs in the member build'));
 console.log('\ntransit-zone-funding-line');
 
 // ── The score stays the score ───────────────────────────────────────────────
@@ -80,11 +87,11 @@ test('the methodology explainer\'s source is the file the weights live in (#1973
 });
 
 // ── The PMA gate ────────────────────────────────────────────────────────────
-const ma = read('js/market-analysis.js');
-const gateSrc = (ma.match(/  var _tzMapStatus = null[\s\S]*?\n  function _renderTransitZoneGate[\s\S]*?\n  \}\n/) || [])[0];
-assert.ok(gateSrc, '_renderTransitZoneGate not found in js/market-analysis.js');
+const ma = memberCode.readIfHere('js/market-analysis.js');
+const gateSrc = ma && (ma.match(/  var _tzMapStatus = null[\s\S]*?\n  function _renderTransitZoneGate[\s\S]*?\n  \}\n/) || [])[0];
+if (ma) assert.ok(gateSrc, '_renderTransitZoneGate not found in js/market-analysis.js');
 
-test('the gate never writes the score', () => {
+gateTest('the gate never writes the score', () => {
   assert.doesNotMatch(gateSrc, /pmaScore(Circle|Tier|Scale)/);
   const html = read('market-analysis.html');
   const card = html.slice(html.indexOf('id="pmaScoreWrap"'), html.indexOf('id="pmaRunBtn"'));
@@ -128,7 +135,7 @@ function runGate(lat, lon, opts) {
 // Real stops are dated; judge them the day after their build.
 const zone = TZ.create({ stops, mapStatus, now: new Date(Date.parse(stops.meta.generated) + 86400e3) });
 
-test('a site near confirmed transit has access but unknown THIZ; the calculator gets the same evidence', () => {
+gateTest('a site near confirmed transit has access but unknown THIZ; the calculator gets the same evidence', () => {
   const { r, box, dcArg } = runGate(39.7527, -105.0003);   // Union Station
   const expect = zone.status(39.7527, -105.0003);
   assert.equal(r.status, expect.status);
@@ -141,7 +148,7 @@ test('a site near confirmed transit has access but unknown THIZ; the calculator 
   assert.equal(dcArg, r, 'the deal calculator did not receive the gate result');
 });
 
-test('a site far from transit is outside, with no funding pointer', () => {
+gateTest('a site far from transit is outside, with no funding pointer', () => {
   const { r, box } = runGate(38.82, -102.35);               // Cheyenne County plains
   assert.equal(r.status, 'outside');
   assert.equal(r.program.qualified, null);
@@ -154,7 +161,7 @@ for (const [label, opts, re] of [
   ['the zone-map status failed to load', { state: 'failed' }, /zone-map status file did not load/],
   ['the zone helper is missing', { noHelper: true }, /zone screen did not load/],
 ]) {
-  test(`${label} → Unavailable, and the deal calculator is cleared`, () => {
+  gateTest(`${label} → Unavailable, and the deal calculator is cleared`, () => {
     const { r, box, dcArg } = runGate(39.7527, -105.0003, opts);
     assert.equal(r && r.program.qualified, null);
     assert.equal(box.getAttribute('data-tz-state'), 'unavailable');
@@ -176,7 +183,7 @@ const published = Object.assign({}, mapStatus, { status: 'published', zones_file
 // Synthetic official-map contract fixture; no live OEDIT geography is available.
 const zonesAroundPlains = { type: 'FeatureCollection', meta: { sourceUrl: published.map_source_url, vintage: 'test-only', complete: true }, features: [box(PLAINS[0], PLAINS[1], 0.05)] };
 
-test('a published map that excludes the site suppresses the funding path, even beside a stop', () => {
+gateTest('a published map that excludes the site suppresses the funding path, even beside a stop', () => {
   const { r, box: b, dcArg } = runGate(UNION[0], UNION[1], { mapStatus: published, zones: zonesAroundPlains, zonesState: 'ok' });
   assert.equal(r.status, 'within_2mi', 'the stop screen still passes; only the official map excludes it');
   assert.equal(r.designation, 'official_out');
@@ -186,7 +193,7 @@ test('a published map that excludes the site suppresses the funding path, even b
   assert.equal(TZ.fundingPath(dcArg), null);
 });
 
-test('a published map that includes the site gives the funding path, even far from a stop', () => {
+gateTest('a published map that includes the site gives the funding path, even far from a stop', () => {
   const { r, box: b } = runGate(PLAINS[0], PLAINS[1], { mapStatus: published, zones: zonesAroundPlains, zonesState: 'ok' });
   assert.equal(r.status, 'outside');
   assert.equal(r.designation, 'official_in');
@@ -196,7 +203,7 @@ test('a published map that includes the site gives the funding path, even far fr
   assert.equal(TZ.fundingPath(r), 'official');
 });
 
-test('the gate waits for the published zones before answering, and fetches only a file under data/', () => {
+gateTest('the gate waits for the published zones before answering, and fetches only a file under data/', () => {
   const waiting = runGate(UNION[0], UNION[1], { mapStatus: published, zonesState: 'loading' });
   assert.equal(waiting.r.program.qualified, null);
   assert.equal(waiting.box.getAttribute('data-tz-state'), 'loading');
@@ -210,7 +217,7 @@ test('the gate waits for the published zones before answering, and fetches only 
   }
 });
 
-test('with the committed OEDIT zones, Union Station is in and the eastern plains are out', () => {
+gateTest('with the committed OEDIT zones, Union Station is in and the eastern plains are out', () => {
   const realZones = readJson('data/policy/thiz-zones.geojson');
   const inside = runGate(UNION[0], UNION[1], { mapStatus: realMapStatus, zones: realZones, zonesState: 'ok' });
   assert.equal(inside.r.designation, 'official_in');
@@ -385,59 +392,61 @@ test('unreadable pairing data shows no amount; a site that does not pass shows n
   assert.equal(note.textContent, '');
 });
 
-// ── The for-sale market study ───────────────────────────────────────────────
-const STZ = require('../js/project-market-study/study-transit-zone.js');
-const byGeo = readJson('data/hna/transit-zone-by-geography.json');
-const FRESH = new Date(Date.parse(byGeo.meta.stops_generated) + 86400e3);
+if (memberCode.readIfHere('js/project-market-study/study-transit-zone.js') != null) {
+  // ── The for-sale market study ───────────────────────────────────────────────
+  const STZ = require('../js/project-market-study/study-transit-zone.js');
+  const byGeo = readJson('data/hna/transit-zone-by-geography.json');
+  const FRESH = new Date(Date.parse(byGeo.meta.stops_generated) + 86400e3);
 
-// How a share must print is TZ.shareLabel (js/transit-zone.js) — the same
-// rule the needs assessment's panel follows. The study must agree with it;
-// this file does not restate the rule (#1973).
-const shareLabel = TZ.shareLabel;
+  // How a share must print is TZ.shareLabel (js/transit-zone.js) — the same
+  // rule the needs assessment's panel follows. The study must agree with it;
+  // this file does not restate the rule (#1973).
+  const shareLabel = TZ.shareLabel;
 
-test('for-sale study: a measured share never prints as 0% or 100%', () => {
-  const entries = Object.entries(byGeo.geographies);
-  // A measured share that plain rounding would print as an absolute.
-  const tiny = entries.find(([, x]) => x.share_within_radius_confirmed > 0 && Math.round(x.share_within_radius_confirmed * 100) === 0);
-  const nearAll = entries.find(([, x]) => x.share_within_radius_confirmed < 1 && Math.round(x.share_within_radius_confirmed * 100) === 100);
-  assert.ok(tiny && nearAll, 'the per-geography file no longer has a sub-1% and a near-100% share to check');
-  for (const [id, g, want] of [[...tiny, '<1%'], [...nearAll, '>99%']]) {
+  test('for-sale study: a measured share never prints as 0% or 100%', () => {
+    const entries = Object.entries(byGeo.geographies);
+    // A measured share that plain rounding would print as an absolute.
+    const tiny = entries.find(([, x]) => x.share_within_radius_confirmed > 0 && Math.round(x.share_within_radius_confirmed * 100) === 0);
+    const nearAll = entries.find(([, x]) => x.share_within_radius_confirmed < 1 && Math.round(x.share_within_radius_confirmed * 100) === 100);
+    assert.ok(tiny && nearAll, 'the per-geography file no longer has a sub-1% and a near-100% share to check');
+    for (const [id, g, want] of [[...tiny, '<1%'], [...nearAll, '>99%']]) {
+      const out = STZ.summarize(id, byGeo, mapStatus, FRESH, TZ);
+      const shown = new JSDOM(out.html).window.document.querySelector('[data-tz="share"] strong').textContent;
+      assert.equal(shown, want, `${id} ${g.share_within_radius_confirmed}: ${out.html.slice(0, 120)}`);
+      assert.doesNotMatch(out.html, /<strong>(0|100)%<\/strong>/);
+    }
+  });
+
+  test('the for-sale study reports the area figure, the note, and no credit amount (PC-2)', () => {
+    const [id, g] = Object.entries(byGeo.geographies).find(([, x]) => x.type === 'place' && x.share_within_radius_confirmed > 0.3);
     const out = STZ.summarize(id, byGeo, mapStatus, FRESH, TZ);
+    assert.equal(out.state, 'ok');
     const shown = new JSDOM(out.html).window.document.querySelector('[data-tz="share"] strong').textContent;
-    assert.equal(shown, want, `${id} ${g.share_within_radius_confirmed}: ${out.html.slice(0, 120)}`);
-    assert.doesNotMatch(out.html, /<strong>(0|100)%<\/strong>/);
+    assert.equal(shown, shareLabel(g.share_within_radius_confirmed), 'share differs from the per-geography file');
+    assert.ok(out.html.includes(TZ.designation(mapStatus, FRESH).note.replace(/'/g, '&#39;').replace(/"/g, '&quot;')), 'designation note missing');
+    assert.match(out.html, /<em>rental<\/em> housing/);
+    assert.doesNotMatch(out.html, /\$\s?\d|million|per-project/i, 'an ownership study shows a credit amount');
+  });
+
+  for (const [label, args, re] of [
+    ['an example study (no jurisdiction)', [null, byGeo], /example study/],
+    ['missing data', ['0828745', null], /did not load/],
+    ['stale stop data', ['0828745', byGeo, new Date(Date.parse(byGeo.meta.stops_generated) + 40 * 86400e3)], /days old/],
+  ]) {
+    test(`for-sale study: ${label} → Unavailable, no percentage`, () => {
+      const out = STZ.summarize(args[0], args[1], mapStatus, args[2] || FRESH, TZ);
+      assert.equal(out.state, 'unavailable');
+      assert.match(out.html, re);
+      assert.doesNotMatch(out.html, /\d+%/);
+    });
   }
-});
 
-test('the for-sale study reports the area figure, the note, and no credit amount (PC-2)', () => {
-  const [id, g] = Object.entries(byGeo.geographies).find(([, x]) => x.type === 'place' && x.share_within_radius_confirmed > 0.3);
-  const out = STZ.summarize(id, byGeo, mapStatus, FRESH, TZ);
-  assert.equal(out.state, 'ok');
-  const shown = new JSDOM(out.html).window.document.querySelector('[data-tz="share"] strong').textContent;
-  assert.equal(shown, shareLabel(g.share_within_radius_confirmed), 'share differs from the per-geography file');
-  assert.ok(out.html.includes(TZ.designation(mapStatus, FRESH).note.replace(/'/g, '&#39;').replace(/"/g, '&quot;')), 'designation note missing');
-  assert.match(out.html, /<em>rental<\/em> housing/);
-  assert.doesNotMatch(out.html, /\$\s?\d|million|per-project/i, 'an ownership study shows a credit amount');
-});
-
-for (const [label, args, re] of [
-  ['an example study (no jurisdiction)', [null, byGeo], /example study/],
-  ['missing data', ['0828745', null], /did not load/],
-  ['stale stop data', ['0828745', byGeo, new Date(Date.parse(byGeo.meta.stops_generated) + 40 * 86400e3)], /days old/],
-]) {
-  test(`for-sale study: ${label} → Unavailable, no percentage`, () => {
-    const out = STZ.summarize(args[0], args[1], mapStatus, args[2] || FRESH, TZ);
-    assert.equal(out.state, 'unavailable');
-    assert.match(out.html, re);
-    assert.doesNotMatch(out.html, /\d+%/);
+  test('the for-sale page mounts the section and loads its scripts', () => {
+    const html = read('for-sale-market-study.html');
+    assert.match(html, /id="ms-transit-zone"[\s\S]*id="msTransitZoneContent"/);
+    assert.ok(html.indexOf('js/transit-zone.js') > 0 && html.indexOf('js/project-market-study/study-transit-zone.js') > 0);
+    assert.ok(html.indexOf('id="ms-transit-zone"') < html.indexOf('id="ms-s7"'), 'transit section should sit before the report');
   });
 }
-
-test('the for-sale page mounts the section and loads its scripts', () => {
-  const html = read('for-sale-market-study.html');
-  assert.match(html, /id="ms-transit-zone"[\s\S]*id="msTransitZoneContent"/);
-  assert.ok(html.indexOf('js/transit-zone.js') > 0 && html.indexOf('js/project-market-study/study-transit-zone.js') > 0);
-  assert.ok(html.indexOf('id="ms-transit-zone"') < html.indexOf('id="ms-s7"'), 'transit section should sit before the report');
-});
 
 console.log(`transit-zone-funding-line: ${passed} passed`);

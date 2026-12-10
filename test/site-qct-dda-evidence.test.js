@@ -339,6 +339,11 @@ function checkSnapshot({ asSite, resolvedSite, pendingSite, centroidSite }) {
 
 (async () => {
   checkConnector();
+  // The controller, renderers and snapshot are the market page's, member code since 8 Dec 2026: member build.
+  if (!fs.existsSync(path.join(ROOT, 'js/market-analysis/site-selection-score.js'))) {
+    console.log('site-qct-dda-evidence: PASS (HUD connector; the market page checks run in the member build)');
+    return;
+  }
   const sites = await checkController();
   const asSite = sites.asSite;
   checkRenderer(asSite);

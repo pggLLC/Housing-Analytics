@@ -8,7 +8,9 @@ const props = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/affordable-housin
 const properties = props.properties || [];
 const layerSrc = fs.readFileSync(path.join(ROOT, 'js/components/affordable-housing-layer.js'), 'utf8');
 const compareSrc = fs.readFileSync(path.join(ROOT, 'js/compare.js'), 'utf8');
-const marketSrc = fs.readFileSync(path.join(ROOT, 'js/market-analysis/market-report-renderers.js'), 'utf8');
+// js/market-analysis/market-report-renderers.js is member code since 8 Dec 2026: its copy is checked in the member build.
+const MARKET = path.join(ROOT, 'js/market-analysis/market-report-renderers.js');
+const marketSrc = fs.existsSync(MARKET) ? fs.readFileSync(MARKET, 'utf8') : null;
 const builderSrc = fs.readFileSync(path.join(ROOT, 'scripts/build-affordable-housing-properties.js'), 'utf8');
 
 assert(properties.length > 0, 'properties.json should contain affordable-housing records');
@@ -83,7 +85,7 @@ assert(!layerSrc.includes('Property at risk of losing affordability restrictions
 assert(compareSrc.includes('Tracked subsidized/preservation-source inventory'), 'compare copy should describe preservation count as inventory');
 assert(compareSrc.includes('true near-term at-risk subset'), 'compare copy should reserve at-risk language for known expiration records');
 assert(!compareSrc.includes('CHFA-tracked at-risk subsidized rental properties'), 'old compare at-risk copy should not remain');
-assert(marketSrc.includes('preservation-source inventory'), 'market report copy should describe non-LIHTC preservation records as source inventory');
+if (marketSrc) assert(marketSrc.includes('preservation-source inventory'), 'market report copy should describe non-LIHTC preservation records as source inventory');
 
 // DOH mobile home parks (scripts/fetch-doh-mobile-home-parks.js): public counts only.
 const mhp = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/affordable-housing/preservation/doh-mobile-home-parks.json'), 'utf8'));

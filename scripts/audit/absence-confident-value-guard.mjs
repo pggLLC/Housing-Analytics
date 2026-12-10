@@ -26,30 +26,14 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
 
+// js/market-analysis.js, js/market-analysis/site-selection-score.js and js/hna/hna-market-bridge.js left with the
+// member tools on 8 Dec 2026 (coho-backend gated/), and their five entries with them.
 export const ALLOWLIST = Object.freeze([
   {
     rule: 'A',
     file: 'js/census-geo.js',
     expression: 'isFinite(o.value)',
     reason: 'The observation value is null-filtered and converted with Number() immediately before this numeric NaN filter.',
-  },
-  {
-    rule: 'A',
-    file: 'js/market-analysis.js',
-    expression: 'isFinite(t.score)',
-    reason: 'The same predicate explicitly rejects null and undefined before checking the already-computed score.',
-  },
-  {
-    rule: 'A',
-    file: 'js/market-analysis.js',
-    expression: 'isFinite(d.score)',
-    reason: 'The same predicate explicitly rejects null and undefined before checking the already-computed score.',
-  },
-  {
-    rule: 'A',
-    file: 'js/market-analysis/site-selection-score.js',
-    expression: 'isFinite(transitMetrics.transitAccessibilityScore)',
-    reason: 'The preceding conjunct requires typeof transitAccessibilityScore to be number, so null and empty strings cannot reach this call.',
   },
   {
     rule: 'B',
@@ -62,18 +46,6 @@ export const ALLOWLIST = Object.freeze([
     file: 'js/components/toast.js',
     expression: 'DEFAULTS[type] || 4000',
     reason: 'This selects a UI timeout policy by toast type; it is a configuration default, not a measured value.',
-  },
-  {
-    rule: 'C',
-    file: 'js/hna/hna-market-bridge.js',
-    expression: 'priorityOrder[a.priority] || 3',
-    reason: 'This puts an unknown category last in a presentation sort; the number is neither stored nor rendered as a measurement.',
-  },
-  {
-    rule: 'C',
-    file: 'js/hna/hna-market-bridge.js',
-    expression: 'priorityOrder[b.priority] || 3',
-    reason: 'This puts an unknown category last in a presentation sort; the number is neither stored nor rendered as a measurement.',
   },
   {
     rule: 'D',

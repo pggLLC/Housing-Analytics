@@ -20,9 +20,14 @@ const cfg = JSON.parse(read('data/hna/geo-config.json'));
 const PAGES = ['housing-needs-assessment.html', 'hna-who-lives-here.html', 'hna-what-housing-exists.html',
   'hna-what-households-can-afford.html', 'hna-where-its-heading.html', 'hna-what-to-do.html'];
 
-// The link that produces this URL shape uses the record's own type.
-assert(/hna-what-housing-exists\.html\?fips='[^;]*&geoType='\s*\+\s*encodeURIComponent\(geoType\)/.test(read('js/hna/hna-comparison.js')),
-  'the comparison table links to the HNA with the record\'s geoType');
+// The link that produces this URL shape uses the record's own type. The
+// comparison table (js/hna/hna-comparison.js) is member code since 8 Dec 2026:
+// this check runs in the member build; the HNA pages' handling of the link is
+// checked below either way.
+if (fs.existsSync(path.join(ROOT, 'js/hna/hna-comparison.js'))) {
+  assert(/hna-what-housing-exists\.html\?fips='[^;]*&geoType='\s*\+\s*encodeURIComponent\(geoType\)/.test(read('js/hna/hna-comparison.js')),
+    'the comparison table links to the HNA with the record\'s geoType');
+} else console.log('  ~ comparison table link — js/hna/hna-comparison.js is member code, runs in the member build');
 
 function extractFn(html, name) {
   const start = html.indexOf('function ' + name + '(');

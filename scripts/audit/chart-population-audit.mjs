@@ -74,16 +74,7 @@ const EXPECTED = [
   { fixture: 'hna-paonia', url: '/housing-needs-assessment.html?geoType=place&geoid=0857300&auto=1&classic=1', chart: 'chartEmploymentTrend', note: 'employment trend (apportioned)' },
   { fixture: 'hna-paonia', url: '/housing-needs-assessment.html?geoType=place&geoid=0857300&auto=1&classic=1', chart: 'chartBedroomNeed',  note: 'renter need by bedroom (place B25009)' },
 
-  // ── Scenario Builder (Step 5): projects only a loaded geography ──
-  // Until 2026-10-17 the page drew a 36,000-person placeholder before any
-  // geography loaded, and this entry audited that placeholder. It now loads
-  // Mesa County the way a deep link does.
-  { fixture: 'scenario-builder', url: '/hna-scenario-builder.html?geoType=county&geoid=08077&auto=1&classic=1', chart: 'sbProjectionChart',
-    note: 'Mesa County projection line' },
-  // Most links open the page bare. Until 2026-10-23 that showed "No
-  // projection yet"; with nothing remembered it now loads Denver County.
-  { fixture: 'scenario-builder-arrival', url: '/hna-scenario-builder.html?classic=1', chart: 'sbProjectionChart',
-    note: 'bare arrival: remembered place, else Denver County' },
+  // ── Scenario Builder: a short page here since 8 Dec 2026 (the full page is member code, on the member site). ──
 
   // ── Colorado Deep Dive: charts that paint on initial page load ──
   // (The remaining ~9 canvases on this page only render after the user

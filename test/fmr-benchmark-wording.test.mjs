@@ -13,6 +13,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+// The market page's rent card is member code since 8 Dec 2026; its check runs in the member build.
+const here = (f) => fs.existsSync(path.join(ROOT, f));
 let checks = 0;
 const ok = (c, m) => { assert.ok(c, m); checks++; };
 const strip = (s) => s.replace(/<[^>]+>/g, ' ').replace(/'\s*\+\s*'/g, '').replace(/\\'/g, "'").replace(/\s+/g, ' ');
@@ -49,10 +51,12 @@ const legend = (fieldset[0].match(/<legend[^>]*>([^<]*)</) || [])[1] || '';
 ok(isFmr(legend) && !/achievab/i.test(legend), 'the legend names FMR and does not promise achievability: ' + legend);
 
 // Market Analysis rent card note.
-const src = read('js/components/subject-rent-comparison.js');
-const note = strip((src.match(/'LIHTC max gross rent[\s\S]*?\$h\('strong'/) || [''])[0]);
-ok(isFmr(note), 'rent card note found and names FMR');
-ok(caveated(note), 'the rent card note says FMR is not a market study: ' + note.slice(0, 260));
-ok(!claimsAchievable(note) && !claimsAchievable(src), 'the rent card never calls a below-FMR rent achievable');
+if (here('js/components/subject-rent-comparison.js')) {
+  const src = read('js/components/subject-rent-comparison.js');
+  const note = strip((src.match(/'LIHTC max gross rent[\s\S]*?\$h\('strong'/) || [''])[0]);
+  ok(isFmr(note), 'rent card note found and names FMR');
+  ok(caveated(note), 'the rent card note says FMR is not a market study: ' + note.slice(0, 260));
+  ok(!claimsAchievable(note) && !claimsAchievable(src), 'the rent card never calls a below-FMR rent achievable');
+}
 
 console.log(`fmr-benchmark-wording: ${checks} checks passed`);

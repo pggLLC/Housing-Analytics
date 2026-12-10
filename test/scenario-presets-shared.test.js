@@ -4,6 +4,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -93,18 +94,22 @@ for (const file of jsFiles) {
   assert(!hyphenKeyPattern.test(read(rel)), `${rel} must not contain hyphenated scenario key literals`);
 }
 
-const scenarioBuilderHtml = read('hna-scenario-builder.html');
-assert(scenarioBuilderHtml.includes('data-scenario="low_growth"'), 'Scenario Builder low-growth button uses low_growth key');
-assert(scenarioBuilderHtml.includes('data-scenario="high_growth"'), 'Scenario Builder high-growth button uses high_growth key');
-assert(!scenarioBuilderHtml.includes('data-scenario="low-growth"'), 'Scenario Builder no longer has low-growth button key');
-assert(!scenarioBuilderHtml.includes('data-scenario="high-growth"'), 'Scenario Builder no longer has high-growth button key');
+// hna-scenario-builder.html is a member page since 8 Dec 2026; its checks run in the member build.
+const scenarioBuilderHtml = fullHere('hna-scenario-builder.html');
+if (scenarioBuilderHtml) {
+  assert(scenarioBuilderHtml.includes('data-scenario="low_growth"'), 'Scenario Builder low-growth button uses low_growth key');
+  assert(scenarioBuilderHtml.includes('data-scenario="high_growth"'), 'Scenario Builder high-growth button uses high_growth key');
+  assert(!scenarioBuilderHtml.includes('data-scenario="low-growth"'), 'Scenario Builder no longer has low-growth button key');
+  assert(!scenarioBuilderHtml.includes('data-scenario="high-growth"'), 'Scenario Builder no longer has high-growth button key');
+}
+
 
 const hnaHtml = read('housing-needs-assessment.html');
 assert(
   hnaHtml.indexOf('js/projections/scenario-presets.js') < hnaHtml.indexOf('js/hna/hna-utils.js'),
   'HNA loads shared presets before hna-utils.js',
 );
-assert(
+if (scenarioBuilderHtml) assert(
   scenarioBuilderHtml.indexOf('js/projections/scenario-presets.js') < scenarioBuilderHtml.indexOf('js/projections/scenario-builder.js'),
   'Scenario Builder loads shared presets before scenario-builder.js',
 );

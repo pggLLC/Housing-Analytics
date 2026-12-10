@@ -15,6 +15,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 let passed = 0;
 let failed = 0;
@@ -81,14 +82,19 @@ assert(/window\.HmdaLookup/.test(dcSrc),
 assert(/_renderHmdaContext\(fips\)/.test(dcSrc),
   'Deal Calculator calls _renderHmdaContext on county change');
 
+// The market page and js/market-analysis.js are member code since 8 Dec 2026: their checks run in the member build.
+const MA_HERE = !!(fullHere('market-analysis.html') && fullHere('js/market-analysis.js'));
 console.log('\n[test] PMA simulator wires HMDA + cross-county disclosure');
-const maSrc = readRel('js/market-analysis.js');
-assert(/renderHmdaContext\s*\(/.test(maSrc),
-  'PMA defines renderHmdaContext()');
-assert(/window\.HmdaLookup/.test(maSrc),
-  'PMA references window.HmdaLookup');
-assert(/PMA buffer spans/.test(maSrc),
-  'PMA shows multi-county buffer disclosure');
+if (MA_HERE) {
+  const maSrc = readRel('js/market-analysis.js');
+  assert(/renderHmdaContext\s*\(/.test(maSrc),
+    'PMA defines renderHmdaContext()');
+  assert(/window\.HmdaLookup/.test(maSrc),
+    'PMA references window.HmdaLookup');
+  assert(/PMA buffer spans/.test(maSrc),
+    'PMA shows multi-county buffer disclosure');
+}
+
 
 console.log('\n[test] HTML script tags load HMDA before consumers');
 const dcHtml = readRel('deal-calculator.html');
@@ -99,25 +105,28 @@ assert(dcHmdaIdx >= 0,
 assert(dcHmdaIdx < dcCalcIdx,
   'deal-calculator.html: hmda-lookup.js loads BEFORE deal-calculator.js');
 
-const maHtml = readRel('market-analysis.html');
-const maHmdaIdx = maHtml.indexOf('hmda-lookup.js');
-const maMaIdx = maHtml.indexOf('js/market-analysis.js');
-assert(maHmdaIdx >= 0,
-  'market-analysis.html includes hmda-lookup.js');
-assert(maHmdaIdx < maMaIdx,
-  'market-analysis.html: hmda-lookup.js loads BEFORE market-analysis.js');
+if (MA_HERE) {
+  const maHtml = readRel('market-analysis.html');
+  const maHmdaIdx = maHtml.indexOf('hmda-lookup.js');
+  const maMaIdx = maHtml.indexOf('js/market-analysis.js');
+  assert(maHmdaIdx >= 0,
+    'market-analysis.html includes hmda-lookup.js');
+  assert(maHmdaIdx < maMaIdx,
+    'market-analysis.html: hmda-lookup.js loads BEFORE market-analysis.js');
 
-const maCcIdx = maHtml.indexOf('cross-county-disclosure.js');
-assert(maCcIdx >= 0,
-  'market-analysis.html includes cross-county-disclosure.js');
-assert(maCcIdx < maMaIdx,
-  'market-analysis.html: cross-county-disclosure.js loads BEFORE market-analysis.js');
+  const maCcIdx = maHtml.indexOf('cross-county-disclosure.js');
+  assert(maCcIdx >= 0,
+    'market-analysis.html includes cross-county-disclosure.js');
+  assert(maCcIdx < maMaIdx,
+    'market-analysis.html: cross-county-disclosure.js loads BEFORE market-analysis.js');
 
-console.log('\n[test] PMA HTML has the new card');
-assert(/id="pmaHmdaResult"/.test(maHtml),
-  'market-analysis.html has #pmaHmdaResult container');
-assert(/Mortgage Credit Access/.test(maHtml),
-  'market-analysis.html has Mortgage Credit Access heading');
+  console.log('\n[test] PMA HTML has the new card');
+  assert(/id="pmaHmdaResult"/.test(maHtml),
+    'market-analysis.html has #pmaHmdaResult container');
+  assert(/Mortgage Credit Access/.test(maHtml),
+    'market-analysis.html has Mortgage Credit Access heading');
+}
+
 
 console.log('\n[test] Math sanity: state-vs-county delta is well-defined');
 // Stub global window for module-style logic check (we just simulate the
@@ -153,9 +162,9 @@ console.log('\n[test] the Market Analysis HMDA note names the years the data fil
   assert(ctx.window.HmdaLookup.vintageRange(stateFile) === expected,
     'vintageRange reads the file\'s year list (' + expected + ')');
   assert(ctx.window.HmdaLookup.vintageRange({ meta: {} }) === null, 'no year list gives no range, not a guess');
-  const ma = readRel('market-analysis.html');
-  assert(ma.includes('data-hmda-vintage'), 'market-analysis.html fills the HMDA vintage from data');
-  assert(!/Vintages 20\d\d-20\d\d/.test(ma), 'market-analysis.html types no HMDA year range');
+  const ma = MA_HERE ? readRel('market-analysis.html') : null;
+  if (ma) assert(ma.includes('data-hmda-vintage'), 'market-analysis.html fills the HMDA vintage from data');
+  if (ma) assert(!/Vintages 20\d\d-20\d\d/.test(ma), 'market-analysis.html types no HMDA year range');
 }
 
 console.log('\n=========================================');

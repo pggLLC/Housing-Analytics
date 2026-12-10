@@ -175,8 +175,11 @@ function checkRenderer() {
 
 (async () => {
   checkResolver();
-  checkScore();
-  checkController();
-  checkRenderer();
+  // The site score, controller and renderer are the market page's, member code since 8 Dec 2026: member build.
+  if (fs.existsSync(path.join(ROOT, 'js/market-analysis/site-selection-score.js'))) {
+    checkScore();
+    checkController();
+    checkRenderer();
+  }
   console.log('qct-dda-designation-unknown: PASS (unknown QCT/DDA stays null through resolver, score, deal-calc hand-off and renderer)');
 })().catch((e) => { console.error(e); process.exit(1); });

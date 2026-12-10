@@ -72,15 +72,15 @@ function section(title) { console.log(`\n── ${title} ──`); }
 // ---------------------------------------------------------------------------
 section('1. Required HNA pages & JS files');
 
+// The Comparative Analysis page, js/hna/hna-ranking-index.js and its sheet are member code since 8 Dec 2026
+// (coho-backend); this repo keeps a short free page at hna-comparative-analysis.html.
 const REQUIRED_FILES = [
   'housing-needs-assessment.html',
   'hna-comparative-analysis.html',
   'js/utils/data-quality.js',
   'js/hna/hna-utils.js',
   'js/hna/hna-controller.js',
-  'js/hna/hna-ranking-index.js',
   'js/hna/hna-renderers.js',
-  'css/pages/hna-comparative-analysis.css',
   'data/hna/ranking-index.json',
   'data/hna/geo-config.json',
 ];
@@ -138,7 +138,9 @@ if (exists('housing-needs-assessment.html')) {
 // ---------------------------------------------------------------------------
 section('3. hna-comparative-analysis.html — structure');
 
-if (exists('hna-comparative-analysis.html')) {
+if (exists('hna-comparative-analysis.html') && /<a\b[^>]*\bdata-member-link\b/.test(read('hna-comparative-analysis.html'))) {
+  pass('hna-comparative-analysis.html is the short free page (the full page is checked in the member build)');
+} else if (exists('hna-comparative-analysis.html')) {
   const html = read('hna-comparative-analysis.html');
 
   const checks = [

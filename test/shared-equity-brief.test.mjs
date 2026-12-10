@@ -15,6 +15,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
+import { createRequire as __cr } from 'node:module';
+const { fullHere } = __cr(import.meta.url)('./helpers/member-code.js');  // member code since 8 Dec 2026: checked where it is
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
@@ -79,7 +81,8 @@ test('the for-sale and route pages open this brief', () => {
     'deal-calculator.html': '#dc-shared-equity-brief',
     'select-jurisdiction.html': '#sjSharedEquityBrief a',
   };
-  for (const [page, selector] of Object.entries(pages)) {
+  // for-sale-market-study.html is a member page since 8 Dec 2026; the member build checks its link.
+  for (const [page, selector] of Object.entries(pages).filter(([page]) => fullHere(page))) {
     const links = new JSDOM(read(page)).window.document.querySelectorAll(selector);
     assert.equal(links.length, 1, `${page}: expected one brief link`);
     const id = new URLSearchParams(links[0].getAttribute('href').split('?')[1]).get('id');

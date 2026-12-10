@@ -2,45 +2,25 @@
  * js/compare.js — Compare Jurisdictions page controller.
  *
  * Loads the same data as the Opportunity Finder (CHFA LIHTC, QCT, DDA,
- * CHAS, policy scorecard, affordable-housing properties), computes the
- * SAME 5-dimension scoring math (need / recency / basis / pop / civic),
- * and renders a side-by-side comparison table for 2–6 user-picked
- * jurisdictions.
+ * CHAS, policy scorecard, affordable-housing properties) and renders a
+ * side-by-side comparison of the facts for 2–6 user-picked jurisdictions.
+ * The deal-type scores are a member tool (8 Dec 2026).
  *
  * URL params:
  *   ?jurisdictions=0851690,0874815,0818750   (comma-separated 7-digit place GEOIDs)
  *   ?target=9pct|4pct|preservation|workforce_resort|prop123_local|any
  *
- * Re-uses the public scoring helpers from lihtc-opportunity-finder.js
- * where possible; falls back to local copies of the formulas otherwise
- * (the OF module is an IIFE without a clean export surface — that's
- * audit P0-1 backlog).
  */
 
 (function () {
   'use strict';
 
-  /* ── Config (mirror of OF) ────────────────────────────────────────── */
-  // F9 (2026-05-26): civic re-weighted on 9pct/4pct/workforce_resort + new
-  // CDP_PENALTY. Must match SCORE_WEIGHTS in js/lihtc-opportunity-finder.js
-  // exactly — both consumers compute the same composite for the same
-  // jurisdiction (verified by the OF audit harness).
-  var SCORE_WEIGHTS = {
-    '9pct':             { need: 0.30, recency: 0.22, basis: 0.15, pop: 0.15, civic: 0.18 },
-    '4pct':             { need: 0.25, recency: 0.12, basis: 0.15, pop: 0.30, civic: 0.18 },
-    'preservation':     { need: 0.20, recency: 0.15, basis: 0.35, pop: 0.10, civic: 0.20 },
-    'workforce_resort': { need: 0.25, recency: 0.15, basis: 0.15, pop: 0.25, civic: 0.20 },
-    'prop123_local':    { need: 0.25, recency: 0.10, basis: 0.20, pop: 0.15, civic: 0.30 },
-    'any':              { need: 0.25, recency: 0.20, basis: 0.15, pop: 0.20, civic: 0.20 }
-  };
-  var CDP_PENALTY = -8;
-  var CDP_PENALTY_TARGETS = { '9pct': true, '4pct': true, 'workforce_resort': true, 'any': true };
+  /* ── Config ─────────────────────────────────────────────────────── */
+  // The deal-type scores (weights, composites, component scores) are a member tool: they left this repo with the
+  // ranked opportunity finder on 8 Dec 2026 (paul, "go code move"; coho-backend gated/). This file keeps the facts
+  // per place (loadAll, buildRecord, fundingQuery), which the lab's Compare check reads.
+  var TARGETS = { '9pct': true, '4pct': true, 'preservation': true, 'workforce_resort': true, 'prop123_local': true, 'any': true };
   var CURRENT_YEAR = new Date().getFullYear();
-  /* F146 — Mirror lihtc-opportunity-finder.js: recency window dropped
-     from 25 → 4 years per user direction ("anything over 4 years is not
-     recent"). Keep this value identical to the OF constant so the two
-     pages don't disagree on the same jurisdiction's score. */
-  var MAX_RECENCY_YEARS = 4;
   var MAX_COMPARE = 6;
 
   var state = {
@@ -57,7 +37,6 @@
     policyScores: {},
     preservationByCity: {},
     geoConfig: null,
-    needDist: [],
     pabByGeoid: {},    // F25: PAB direct allocation by place GEOID / county FIPS
     placeChasByGeoid: {}, // F45: place-level CHAS for need composite
     placeOdFlows: {},  // F69: block-classified LODES OD by place GEOID
@@ -76,82 +55,6 @@
     return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
   }); }
   function fmtInt(n) { return Number.isFinite(+n) ? Math.round(+n).toLocaleString('en-US') : '—'; }
-
-  /* ── Scoring math (mirror of OF) ──────────────────────────────────── */
-  function recencyScore(lastYear) {
-    if (lastYear == null) return 100;
-    var years = Math.max(0, CURRENT_YEAR - lastYear);
-    return Math.min(100, Math.round((years / MAX_RECENCY_YEARS) * 100));
-  }
-  function buildNeedDistribution(chasByFips) {
-    var dist = [];
-    Object.keys(chasByFips).forEach(function (fips) {
-      var s = chasByFips[fips].summary || {};
-      var rH = +s.total_renter_hh || 0, oH = +s.total_owner_hh || 0, total = rH + oH;
-      if (!total || s.pct_renter_cb30 == null || s.pct_owner_cb30 == null) return;
-      var blended = (s.pct_renter_cb30 * rH + s.pct_owner_cb30 * oH) / total;
-      var severe = +s.pct_renter_cb50 || 0;
-      dist.push(blended * 0.7 + severe * 0.3);
-    });
-    dist.sort(function (a, b) { return a - b; });
-    return dist;
-  }
-  // F45: needCompositeFor accepts an optional placeGeoid. When supplied AND a
-  // place-CHAS summary exists, we use the place's own (TIGER pop-apportioned)
-  // cost-burden rates rather than the containing county's — so small towns
-  // don't all collapse to their county composite. Place file stores
-  // *_cb30_share / *_cb50_share (fractions); county stores pct_*_cb30 (also
-  // fractions). Field names differ; values are on the same 0–1 scale.
-  function needCompositeFor(fips, placeGeoid) {
-    var s = placeGeoid ? placeChasSummary(placeGeoid) : null;
-    var fromPlace = !!s;
-    if (!s) {
-      var r = state.chasByFips[fips]; if (!r || !r.summary) return null;
-      s = r.summary;
-    }
-    var rH = +s.total_renter_hh || 0, oH = +s.total_owner_hh || 0, total = rH + oH;
-    if (!total) return null;
-    var rcb30 = (s.pct_renter_cb30 != null) ? +s.pct_renter_cb30 : +s.renter_cb30_share;
-    var ocb30 = (s.pct_owner_cb30  != null) ? +s.pct_owner_cb30  : +s.owner_cb30_share;
-    var rcb50 = (s.pct_renter_cb50 != null) ? +s.pct_renter_cb50 : +s.renter_cb50_share;
-    if (!Number.isFinite(rcb30) || !Number.isFinite(ocb30)) return null;
-    var blended = (rcb30 * rH + ocb30 * oH) / total;
-    var severe  = Number.isFinite(rcb50) ? rcb50 : 0;
-    // fromPlace flag is reserved for future disclosure in the Compare row; for
-    // now the data fix alone (place vs county composite) is the win.
-    void fromPlace;
-    return blended * 0.7 + severe * 0.3;
-  }
-  function needScoreFor(fips, placeGeoid) {
-    var c = needCompositeFor(fips, placeGeoid); if (c == null) return 30;
-    var below = 0;
-    for (var i = 0; i < state.needDist.length; i++) {
-      if (state.needDist[i] < c) below++;
-      else if (state.needDist[i] === c) below += 0.5;
-    }
-    return Math.round((below / state.needDist.length) * 100);
-  }
-  function basisScore(hasQct, hasDda) {
-    if (hasQct && hasDda) return 100;
-    if (hasQct || hasDda) return 60;
-    return 0;
-  }
-  function popScore(p) {
-    if (p == null || !Number.isFinite(+p)) return 0;
-    var n = +p;
-    if (n < 500) return 0;
-    if (n < 2000) return 30;
-    if (n < 5000) return 60;
-    if (n < 15000) return 85;
-    return 100;
-  }
-  function composite(rec, need, basis, pop, civic, target, jurisdictionType) {
-    var w = SCORE_WEIGHTS[target] || SCORE_WEIGHTS.any;
-    var c = Number.isFinite(civic) ? civic : 0;
-    var raw = rec * w.recency + need * w.need + basis * w.basis + pop * w.pop + c * w.civic;
-    if (jurisdictionType === 'cdp' && CDP_PENALTY_TARGETS[target]) raw += CDP_PENALTY;
-    return Math.max(0, Math.round(raw));
-  }
 
   /* ── Data loading ─────────────────────────────────────────────────── */
   function loadAll() {
@@ -238,7 +141,6 @@
           }
         });
       }
-      state.needDist = buildNeedDistribution(state.chasByFips);
       // F25: PAB direct allocations keyed by place GEOID / county FIPS.
       state.pabByGeoid = (parts[9] && parts[9].allocations) || {};
       state.pabMeta = (parts[9] && parts[9].metadata) || null;
@@ -396,11 +298,6 @@
     // Preservation
     var prec = state.preservationByCity[cityUpper] || { total: 0, urgent5y: 0 };
 
-    // Component scores
-    var rec = recencyScore(lastYear);
-    var need = needScoreFor(containingCounty, placeGeoid);
-    var bb = basisScore(hasQct, hasDda);
-    var p = popScore(pop);
     var jType = meta.type || 'place';
 
     // F25: PAB direct allocation — place's own if it's a designated issuer,
@@ -503,30 +400,8 @@
         var F = window.FundingFit;
         if (!F || !state.fundingGuide) return null;
         return F.select(state.fundingGuide, fundingQuery(containingCounty, placeGeoid)).length;
-      })(),
-      // Component scores (for the comparison rows)
-      needScore: need,
-      recencyScore: rec,
-      basisScore: bb,
-      popScore: p,
-      // All six target composites. F9: jType passed so CDPs get the
-      // -8 incorporation penalty on 9pct/4pct/workforce_resort/any.
-      score9:            composite(rec, need, bb, p, civicPct, '9pct', jType),
-      score4:            composite(rec, need, bb, p, civicPct, '4pct', jType),
-      scorePreservation: composite(rec, need, bb, p, civicPct, 'preservation', jType),
-      scoreWorkforce:    composite(rec, need, bb, p, civicPct, 'workforce_resort', jType),
-      scoreProp123:      composite(rec, need, bb, p, civicPct, 'prop123_local', jType),
-      scoreAny:          composite(rec, need, bb, p, civicPct, 'any', jType)
+      })()
     };
-  }
-
-  function activeScore(rec, target) {
-    if (target === '9pct')             return rec.score9;
-    if (target === '4pct')             return rec.score4;
-    if (target === 'preservation')     return rec.scorePreservation;
-    if (target === 'workforce_resort') return rec.scoreWorkforce;
-    if (target === 'prop123_local')    return rec.scoreProp123;
-    return rec.scoreAny;
   }
 
   /* ── Rendering ────────────────────────────────────────────────────── */
@@ -560,7 +435,7 @@
   }
 
   // table. Picks the jurisdiction with the most per-dimension wins;
-  // ties broken by active-target composite score.
+  // ties go to the first picked (the deal-type scores are a member tool).
   function _renderVerdict(records, winsByIdx, tiedRows) {
     var el = document.getElementById('cmpVerdict');
     if (!el || !records.length) return;
@@ -569,15 +444,8 @@
       el.innerHTML = '';
       return;
     }
-    // Find max wins (ties go to the higher composite score)
     var maxWins = Math.max.apply(null, winsByIdx);
-    var winnerIdx = -1;
-    var winnerScore = -1;
-    winsByIdx.forEach(function (w, i) {
-      if (w !== maxWins) return;
-      var s = activeScore(records[i], state.target);
-      if (s > winnerScore) { winnerScore = s; winnerIdx = i; }
-    });
+    var winnerIdx = winsByIdx.indexOf(maxWins);
     if (winnerIdx < 0) { el.hidden = true; return; }
     var winner = records[winnerIdx];
     var totalRows = 0;
@@ -591,7 +459,7 @@
     el.innerHTML =
       '<div class="cmp-verdict-label">↑ Overall winner for ' + escHtml(TARGET_LABELS[state.target] || 'Balanced') + '</div>' +
       '<div class="cmp-verdict-name">' + escHtml(winner.name) +
-        ' <span class="cmp-verdict-meta">· ' + escHtml(winner.countyName) + ' · score ' + winnerScore + '/100</span>' +
+        ' <span class="cmp-verdict-meta">· ' + escHtml(winner.countyName) + '</span>' +
       '</div>' +
       '<div class="cmp-verdict-detail">Wins <strong>' + maxWins + '</strong> of ' + totalRows +
         ' dimensions across this comparison set' +
@@ -635,31 +503,7 @@
   }
 
   var ROWS = [
-    { group: 'Composite scores' },
-    { label: 'Active target score',  info: 'The composite for the deal type currently selected in the Target dropdown above. Highest = strongest opportunity FOR THAT deal type.',
-      fn: function (r, t) { return activeScore(r, t); }, fmt: function (v) { return '<strong>' + v + '</strong>/100'; }, best: 'high' },
-    { label: '9% Competitive', info: 'Weights: 30% need · 22% recency · 15% basis · 15% pop · 18% civic. Rewards geographic-gap markets (CHFA QAP scoring) with civic-capacity floor.',
-      fn: function (r) { return r.score9; }, fmt: function (v) { return v + '/100'; }, best: 'high' },
-    { label: '4% Bond', info: 'Weights: 25% need · 12% recency · 15% basis · 30% pop · 18% civic. Rewards scale (bonds need ~150+ units to pencil) + local IZ/soft-debt match.',
-      fn: function (r) { return r.score4; }, fmt: function (v) { return v + '/100'; }, best: 'high' },
-    { label: 'Preservation', info: 'Weights: 20% need · 15% recency · 35% basis · 10% pop · 20% civic. Rewards subsidy-stack feasibility for 4% refi + Year-15 LIHTC exits.',
-      fn: function (r) { return r.scorePreservation; }, fmt: function (v) { return v + '/100'; }, best: 'high' },
-    { label: 'Workforce / Resort', info: 'Weights: 25% need · 15% recency · 15% basis · 25% pop · 20% civic. Mountain/resort markets with severe workforce-housing pressure — civic strategy is the differentiator.',
-      fn: function (r) { return r.scoreWorkforce; }, fmt: function (v) { return v + '/100'; }, best: 'high' },
-    { label: 'Prop 123 / Local', info: 'Weights: 25% need · 10% recency · 20% basis · 15% pop · 30% civic. Civic capacity is the GATE — must have filed Prop 123 commitment + comp plan.',
-      fn: function (r) { return r.scoreProp123; }, fmt: function (v) { return v + '/100'; }, best: 'high' },
-    { label: 'Balanced (any)', info: 'Weights: 25% need · 20% recency · 15% basis · 20% pop · 20% civic. Equal-ish across dimensions — exploratory mode.',
-      fn: function (r) { return r.scoreAny; }, fmt: function (v) { return v + '/100'; }, best: 'high' },
-
-    { group: 'Component scores (0–100)' },
-    { label: 'Housing Need', info: 'Tenure-blended cost burden + severe rent burden, percentile-normalized vs CO peers. Source: HUD CHAS 2018–2022 Table 7. Formula: blended_cb30 × 0.7 + cb50 × 0.3, then percentile-rank.',
-      fn: function (r) { return r.needScore; }, fmt: function (v) { return v + 'p'; }, best: 'high' },
-    { label: 'Recency / Competition', info: 'min(100, years_since_last_LIHTC × 4). 25-year cap. Never-funded = 100. Source: CHFA housing tax credit property list, award year.',
-      fn: function (r) { return r.recencyScore; }, fmt: function (v) { return v; }, best: 'high' },
-    { label: 'Basis-Boost', info: 'QCT-only: 60 · DDA-only: 60 · Both: 100 · Neither: 0. IRC §42(d)(5)(B) basis boost. Source: HUD QCT 2026 (224 CO tracts) + HUD DDA 2026 (10 nonmetro counties and 31 metro ZIP areas in Colorado). This score counts county-wide DDAs only; a metro ZIP-area DDA is not counted.',
-      fn: function (r) { return r.basisScore; }, fmt: function (v) { return v; }, best: 'high' },
-    { label: 'Population / Feasibility', info: 'Bucketed: under 500: 0 · 500 to 2,000: 30 · 2,000 to 5,000: 60 · 5,000 to 15,000: 85 · 15,000 or more: 100. Source: an estimate of population from CHAS households at or below 100% of area median income, multiplied by 2.5 people per household.',
-      fn: function (r) { return r.popScore; }, fmt: function (v) { return v; }, best: 'high' },
+    { group: 'Civic readiness' },
     { label: 'Civic Readiness', info: 'Count of 7 civic-capacity dimensions (Prop 123 ✓, HNA ✓, comp plan ✓, IZ ✓, local funding ✓, housing authority ✓, nonprofits ✓) ÷ known dims × 100. Source: housing-policy-scorecard.json. "county" tag = the place has no place-level scorecard so this is its containing county\'s readiness — interpret as a ceiling for the place.',
       fn: function (r) { return r.civicScore; },
       fmt: function (v, r) {
@@ -699,10 +543,9 @@
     { group: 'LIHTC pipeline' },
     { label: 'Last LIHTC award year', info: 'Most recent CHFA AwardYear for any project with PROJ_CTY matching this jurisdiction. AwardYear is when CHFA reserved the credits (typically 2–3y before placed-in-service). "Never on record" means the live CHFA ArcGIS feed has no matching project — usually accurate for small towns but verify against historical CHFA reports if surprising.',
       fn: function (r) { return r.lastYear || 'Never on record'; }, fmt: function (v) { return v; }, raw: true },
-    // F176 — Explicit drought count. Mirrors the recencyScore semantics
-    // but exposes the human-readable years-since-last-award the OF
+    // F176 — Explicit drought count. Exposes the human-readable years-since-last-award the OF
     // computes at runtime + the watchlist persists for featured places.
-    { label: 'Years since last LIHTC (drought)', info: 'CURRENT_YEAR − last_award_year. Captures "competition staleness" — long droughts often signal political will, sponsor capacity gap, or oversupply elsewhere. CHFA QAP scores reward longer droughts. "—" means no known prior LIHTC; the recency score treats this as 100 (maximum opportunity).',
+    { label: 'Years since last LIHTC (drought)', info: 'CURRENT_YEAR − last_award_year. Captures "competition staleness" — long droughts often signal political will, sponsor capacity gap, or oversupply elsewhere. CHFA QAP scores reward longer droughts. "—" means no known prior LIHTC.',
       fn: function (r) { return r.droughtYears; },
       fmt: function (v, r) {
         if (v == null) return '<span style="color:var(--muted)">—</span>';
@@ -967,8 +810,7 @@
     _populateCompareReliability();
 
     // F13: render Overall winner verdict above the table. Picks the
-    // jurisdiction with the most per-dimension wins. Ties broken by
-    // active-target composite score.
+    // jurisdiction with the most per-dimension wins. Ties go to the first picked.
     _renderVerdict(records, winsByIdx, tiedRows);
 
     // Wire remove buttons
@@ -1022,7 +864,7 @@
       state.selectedGeoids = j.split(',').map(function (s) { return s.trim(); }).filter(function (s) { return /^\d{7}$/.test(s); }).slice(0, MAX_COMPARE);
     }
     var t = u.searchParams.get('target');
-    if (t && SCORE_WEIGHTS[t]) state.target = t;
+    if (t && TARGETS[t]) state.target = t;
 
     // F203 — WorkflowState fallback. If the URL has NO jurisdictions param
     // and the user is mid-workflow (active project has a jurisdiction),

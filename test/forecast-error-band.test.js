@@ -17,6 +17,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { JSDOM } = require('jsdom');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 const ROOT = path.resolve(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -174,8 +175,12 @@ assert.equal(bandSets().length, 2, 'the range is drawn when the error file arriv
 assert.equal(note().hidden, false, 'and said in words');
 
 // The page fetches the file on its own, so it never holds up a projection.
-const html = read('hna-scenario-builder.html');
-assert(/cachedJSON\('data\/hna\/forecast-error\.json'\)\s*\.then\(function \(fe\) \{ window\.ScenarioBuilder\.setForecastError\(fe\); \}\)\s*\.catch\(function \(\) \{\}\);/.test(html),
-  'the page loads the error file apart from the projection and passes it to the builder');
+// hna-scenario-builder.html is a member page since 8 Dec 2026; its wiring is checked in the member build.
+if (fullHere('hna-scenario-builder.html')) {
+  const html = read('hna-scenario-builder.html');
+  assert(/cachedJSON\('data\/hna\/forecast-error\.json'\)\s*\.then\(function \(fe\) \{ window\.ScenarioBuilder\.setForecastError\(fe\); \}\)\s*\.catch\(function \(\) \{\}\);/.test(html),
+    'the page loads the error file apart from the projection and passes it to the builder');
+}
+
 
 console.log(`forecast-error-band: PASS (file matches script and a second implementation; 20-year error ${fe.errorPct.map((r) => r[19] + '%').join(', ')} by size; range centred on SDO's line in Mesa and Fruita)`);

@@ -17,6 +17,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { fullHere } = require('./helpers/member-code');  // member code since 8 Dec 2026: checked where it is
 
 const ROOT = path.resolve(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -134,8 +135,9 @@ for (const r of countyRows) {
 
 // 5. The page's preset buttons and sliders agree with the presets the model
 //    runs: same labels, and every preset value is a value its slider can show.
-const html = read('hna-scenario-builder.html');
-for (const preset of global.ScenarioPresets.list) {
+// hna-scenario-builder.html is a member page since 8 Dec 2026; its buttons are checked in the member build.
+const html = fullHere('hna-scenario-builder.html');
+for (const preset of html ? global.ScenarioPresets.list : []) {
   const btn = html.match(new RegExp(`data-scenario="${preset.key}"[^>]*>\\s*<span>([^<]+)</span>\\s*<small>([^<]+)</small>`));
   assert(btn, `the page has a ${preset.key} button`);
   assert.equal(btn[1].trim(), preset.label, `${preset.key} button label matches the preset`);

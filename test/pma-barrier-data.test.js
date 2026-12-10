@@ -100,25 +100,29 @@ professionalSet.forEach((geoid) => {
   assert(centroidGeoids.has(geoid), `professional tract ${geoid} exists in the tract-centroid authority`);
 });
 
-const pmaEngine = loadPmaEngine();
-assert(pmaEngine && typeof pmaEngine.tractInBuffer === 'function',
-  'PMAEngine exposes the current tractInBuffer selection helper');
-const site = fixture.site;
-assert.match(fixture.tool_buffer_current_main.method, /centroid-inclusion 3-mile buffer/,
-  'Fruita current-tool benchmark documents centroid-inclusion semantics');
-const computedToolBuffer = centroidRows
-  .map((row) => ({
-    geoid: row.geoid || row.GEOID || row.GEOID20 || row.tract_geoid,
-    lat: row.lat,
-    lon: row.lon,
-  }))
-  .filter((row) => pmaEngine.tractInBuffer(row, site.lat, site.lon, 3))
-  .map((row) => String(row.geoid || row.GEOID || row.GEOID20 || row.tract_geoid))
-  .sort();
-const recomputedToolOnly = computedToolBuffer.filter((geoid) => !professionalSet.has(geoid));
-assert(computedToolBuffer.length > 0, 'current PMA buffer selection recomputes a non-empty Fruita tract set');
-assert.equal(recomputedToolOnly.length, 0,
-  `current PMA buffer recomputes zero false inclusions versus professional set; got ${recomputedToolOnly.join(', ') || 'none'}`);
+// The tract selection below runs the full market engine (js/market-analysis.js), member code since 8 Dec 2026: it
+// runs in the member build. The barrier data and scoring checks above and below run here.
+if (fs.existsSync(path.join(ROOT, 'js/market-analysis.js'))) {
+  const pmaEngine = loadPmaEngine();
+  assert(pmaEngine && typeof pmaEngine.tractInBuffer === 'function',
+    'PMAEngine exposes the current tractInBuffer selection helper');
+  const site = fixture.site;
+  assert.match(fixture.tool_buffer_current_main.method, /centroid-inclusion 3-mile buffer/,
+    'Fruita current-tool benchmark documents centroid-inclusion semantics');
+  const computedToolBuffer = centroidRows
+    .map((row) => ({
+      geoid: row.geoid || row.GEOID || row.GEOID20 || row.tract_geoid,
+      lat: row.lat,
+      lon: row.lon,
+    }))
+    .filter((row) => pmaEngine.tractInBuffer(row, site.lat, site.lon, 3))
+    .map((row) => String(row.geoid || row.GEOID || row.GEOID20 || row.tract_geoid))
+    .sort();
+  const recomputedToolOnly = computedToolBuffer.filter((geoid) => !professionalSet.has(geoid));
+  assert(computedToolBuffer.length > 0, 'current PMA buffer selection recomputes a non-empty Fruita tract set');
+  assert.equal(recomputedToolOnly.length, 0,
+    `current PMA buffer recomputes zero false inclusions versus professional set; got ${recomputedToolOnly.join(', ') || 'none'}`);
+}
 
 const scoringSource = fs.readFileSync(path.join(ROOT, 'js/market-analysis-scoring.js'), 'utf8');
 assert(!scoringSource.includes('natural_barriers_co.geojson'), 'C1 does not wire barriers into PMA scoring');
