@@ -3,7 +3,7 @@
  * Three HNA statements compare like with like (site deep dive, 2026-10-19).
  *
  *  - Renter burden: the narrative compared the ranking index's ACS share
- *    (Mesa County 51.8%) with the CHAS state row (47.2%). The ACS state
+ *    (Mesa County 51.8%) with the CHAS state row (47.5% in 2019-2023). The ACS state
  *    figure is 52.9%. Each local share is now set against the state figure
  *    from its own source, and says which source.
  *  - Town vs county: 362 places carry the county's vacancy (renter base under
@@ -24,6 +24,17 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const json = (p) => JSON.parse(read(p));
 const RANKING = json('data/hna/ranking-index.json');
 const ROWS = RANKING.rankings;
+
+// The narrative's statewide CHAS anchors must be the current state summary (a vintage
+// refresh once relabelled 47.2% / 23.4% as 2019-2023 while the data said 47.5% / 23.6%).
+{
+  const st = json('data/hna/chas_affordability_gap.json').state.summary;
+  const src = read('js/hna/hna-narratives.js');
+  const cb30 = Number(/CO_RENTER_CB30_CHAS\s*=\s*([\d.]+)/.exec(src)[1]);
+  const cb50 = Number(/CO_RENTER_CB50\s*=\s*([\d.]+)/.exec(src)[1]);
+  assert.equal(cb30, Math.round(st.pct_renter_cb30 * 1000) / 10, 'narrative CHAS renter 30%+ anchor matches the state summary');
+  assert.equal(cb50, Math.round(st.pct_renter_cb50 * 1000) / 10, 'narrative CHAS renter 50%+ anchor matches the state summary');
+}
 const BY_ID = Object.fromEntries(ROWS.map((r) => [r.geoid, r]));
 const TEXT_DOC = new JSDOM('').window.document;
 const text = (html) => {

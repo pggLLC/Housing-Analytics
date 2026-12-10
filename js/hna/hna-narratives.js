@@ -35,8 +35,11 @@
     'acs5:2024': { co: 52.9, label: 'ACS 5-year 2020\u20132024' },
     'acs1:2025': { co: 51.7, label: 'ACS 1-year 2025' },
   };
-  var CO_RENTER_CB30_CHAS = 47.2;  // %
-  var CO_RENTER_CB50      = 23.4;  // % (CHAS; the severe share is CHAS only)
+  // Both CHAS anchors are the state summary in chas_affordability_gap.json
+  // (pct_renter_cb30 0.4753, pct_renter_cb50 0.2356), rounded; pinned by
+  // test/hna-like-for-like-comparisons.test.js so a refresh cannot leave them behind.
+  var CO_RENTER_CB30_CHAS = 47.5;  // %
+  var CO_RENTER_CB50      = 23.6;  // % (CHAS; the severe share is CHAS only)
   var CHAS_LABEL = 'HUD CHAS 2019\u20132023';
 
   // The state anchor and source label for whichever source supplied
