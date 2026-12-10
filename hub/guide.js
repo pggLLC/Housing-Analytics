@@ -147,7 +147,7 @@
       diagram: cardsFrom({ from: 'core-sources', title: 'Where the data comes from' }), introTitle: 'In short', next: [{ href: '#/guide/methods', label: 'How the numbers are made \u2192' }, { href: '#/data/sources', label: 'Data sources', secondary: true }] },
     // Its words are on the site's own page (preservation-guide.html), written from the primary sources each section links.
     'preservation': {
-      menu: 'opportunities', introTitle: 'Why it matters',
+      menu: 'policy', introTitle: 'Why it matters',
       facts: [
         { value: 'Nearly 21,000', label: 'Restricted rental homes whose restrictions end in the next 15 years (Dec 2024)', source: 'CHFA, Preservation', href: 'https://www.chfainfo.com/rental-housing/preservation' },
         { value: '40 years', label: 'Minimum affordability after a local government buys under HB24-1175', source: 'HB24-1175', href: 'https://content.leg.colorado.gov/sites/default/files/2024a_1175_signed.pdf' },
