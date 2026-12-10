@@ -76,7 +76,9 @@ async function loadHelper(chasDoc) {
 
   const pageCases = [
     ['0804000', 'hud-place-file', 'HUD place data', 'as HUD publishes them for this place'],
-    ['0812900', 'population-apportionment', 'Population-share', 'population-share apportionment'],
+    // Central (0812900) had no HUD place row in 2018-2022; HUD publishes it in 2019-2023, so all 482
+    // places now use HUD's place file. The apportionment labels stay covered in place-chas-lookup.test.js.
+    ['0812900', 'hud-place-file', 'HUD place data', 'as HUD publishes them for this place'],
   ];
   for (const [geoid, source, label, caveat] of pageCases) {
     const page = fs.readFileSync(path.join(ROOT, 'places', `${geoid}.html`), 'utf8');
