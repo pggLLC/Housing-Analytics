@@ -384,7 +384,7 @@
       '<div class="actions tc-actions"><button type="button" class="button-link secondary" data-tc-reset>Back to the suggestion</button>' +
       '<a class="button-link" href="#mk-use" data-tc-use>Use these tracts in a project</a></div>' +
       '<figure class="viz tc-curve"><figcaption><strong>Capture as tracts are added</strong></figcaption><div class="tc-curve-body"><p class="note">Working out the curve…</p></div>' +
-        '<p class="metric-source">Counted by the site’s capture engine from <a href="https://www.huduser.gov/portal/datasets/cp.html" rel="noopener">HUD CHAS 2018–2022</a>, <a href="https://www.census.gov/programs-surveys/acs" rel="noopener">Census ACS 2020–2024</a>, CHFA 2026 rent limits and the <a href="https://www.chfainfo.com/rental-housing/housing-credit" rel="noopener">CHFA Housing Tax Credit property list</a>.</p></figure>' +
+        '<p class="metric-source">Counted by the site’s capture engine from <a href="https://www.huduser.gov/portal/datasets/cp.html" rel="noopener">HUD CHAS 2019–2023</a>, <a href="https://www.census.gov/programs-surveys/acs" rel="noopener">Census ACS 2020–2024</a>, CHFA 2026 rent limits and the <a href="https://www.chfainfo.com/rental-housing/housing-credit" rel="noopener">CHFA Housing Tax Credit property list</a>.</p></figure>' +
       '<section class="tc-compare" aria-labelledby="tc-compare-h"><h3 id="tc-compare-h">Compare market areas, then pick one</h3><div class="tc-compare-body"><p class="note">Working out the comparison\u2026</p></div></section>' +
       '<details class="tc-table"><summary>Every tract and why</summary><div class="tc-table-body"></div></details>' +
       '<div class="tc-how"></div>';
