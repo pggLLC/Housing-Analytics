@@ -1583,11 +1583,24 @@ function getKey(){ return CONFIG_KEY || ""; }
       .catch(function() { return null; });
   }
 
-  // The markets to draw: curated, with a known role, and not confirmed settled.
+  // A cached market that has closed or passed its end date. The daily fetch
+  // drops these on its next run, but runs can be a day or more apart, so the
+  // page skips them itself as soon as they end rather than show them until then.
+  function hasEnded(event) {
+    if (!event) return false;
+    if (event.closed === true) return true;
+    var end = event.endDate ? Date.parse(event.endDate) : NaN;
+    return isFinite(end) && end < Date.now();
+  }
+
+  // The markets to draw: curated, with a known role, not confirmed settled,
+  // and not ended since the cache was saved.
   function liveEntries(curated) {
     var settled = (_pmCache && _pmCache.dropped_settled) || [];
+    var cached = (_pmCache && _pmCache.events) || {};
     return curated.filter(function(e) {
-      return e && e.slug && e.key && ROLES[e.role] && settled.indexOf(e.slug) === -1;
+      return e && e.slug && e.key && ROLES[e.role] && settled.indexOf(e.slug) === -1 &&
+        !hasEnded(Object.prototype.hasOwnProperty.call(cached, e.slug) ? cached[e.slug] : null);
     });
   }
 
