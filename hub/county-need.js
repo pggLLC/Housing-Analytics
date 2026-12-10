@@ -28,8 +28,8 @@
   var SRC = {
     acsGap: ['Census ACS 2020–2024 and HUD FY2026 income limits', 'https://data.census.gov/table/ACSDT5Y2024.B25118'],
     acs: ['Census ACS 2020–2024 five-year', 'https://data.census.gov/table/ACSDP5Y2024.DP04'],
-    chas: ['HUD CHAS 2018–2022', 'https://www.huduser.gov/portal/datasets/cp.html'],
-    chasOwn: ['HUD CHAS 2018–2022, as summed in the COHO needs ranking', 'https://www.huduser.gov/portal/datasets/cp.html'],
+    chas: ['HUD CHAS 2019–2023', 'https://www.huduser.gov/portal/datasets/cp.html'],
+    chasOwn: ['HUD CHAS 2019–2023, as summed in the COHO needs ranking', 'https://www.huduser.gov/portal/datasets/cp.html'],
     bps: ['Census Building Permits Survey, 2021–2025', 'https://www.census.gov/construction/bps/'],
     sdo: ['State Demography Office forecast', 'https://demography.dola.colorado.gov/'],
     rank: ['COHO needs ranking', LIVE + 'hna-comparative-analysis.html']

@@ -1391,10 +1391,10 @@
         (isOlder(b) ? 'In-commuters are left out for older adults. ' : 'In-commuters: ' + (V.wf ? 'a quarter of the people who work in ' + (V.wf.from === 'town' && V.town ? V.town.name : 'the county') + ' but live elsewhere, as households, by pay (LEHD LODES 2024; the needs assessment’s move-closer share)' : 'the workforce file did not load') +
         '; for the regional view, a quarter of those whose job is in its tracts and who live more than ' + VIEW.farMiles + ' miles from the site, at the same rate per worker. Out-of-state homes are not in the tract flows. ') +
         (b.ctx.s.x._est26 ? 'Renters who qualify are counted as of 2026: each tract’s ACS 2020–2024 renters grown with the State Demography Office’s household estimates (towns to July 2025, county forecast to 2026); the CHFA test gives the likely range. ' : 'Renters who qualify are counted from ACS 2020–2024; the 2026 estimate did not load. ') +
-        'Town residents: the needs assessment’s share of each tract in the town, scaled to the town’s ACS renter count (HUD CHAS 2018–2022, Census ACS 5-year). The local and regional areas are COHO screening views, not CHFA market areas.</p>' +
+        'Town residents: the needs assessment’s share of each tract in the town, scaled to the town’s ACS renter count (HUD CHAS 2019–2023, Census ACS 5-year). The local and regional areas are COHO screening views, not CHFA market areas.</p>' +
       '<p class="metric-source">' + [
         '<a href="https://lehd.ces.census.gov/data/" rel="noopener">LEHD LODES ' + esc((src.od && src.od.vintage) || '2024') + '</a>',
-        '<a href="https://www.huduser.gov/portal/datasets/cp.html" rel="noopener">HUD CHAS 2018–2022</a>',
+        '<a href="https://www.huduser.gov/portal/datasets/cp.html" rel="noopener">HUD CHAS 2019–2023</a>',
         '<a href="https://www.census.gov/programs-surveys/acs" rel="noopener">Census ACS 5-year</a>',
         '<a href="https://demography.dola.colorado.gov/assets/html/population.html" rel="noopener">State Demography Office households, V2025</a>',
         '<a href="https://www.chfainfo.com/rental-housing/housing-credit" rel="noopener">CHFA Housing Tax Credit property list</a>'
@@ -1526,8 +1526,8 @@
         line('CDOT highways and Census TIGERweb water', 'https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer'),
         line('Census TIGER 2020 tracts', 'https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html'),
         line('CHFA Housing Tax Credit property list', 'https://www.chfainfo.com/rental-housing/housing-credit'),
-        line('Renters who qualify: HUD CHAS 2018–2022 and Census ACS, counted the CHFA Market Study Guide way', 'https://www.huduser.gov/portal/datasets/cp.html'),
-        isOlder(b) && line('Older-adult renters: HUD CHAS 2018–2022 Table 7 (elderly family and elderly non-family renters) and Census ACS 2020–2024 PUMS (householder 62+, one or two people)', 'https://www.huduser.gov/portal/datasets/cp.html')
+        line('Renters who qualify: HUD CHAS 2019–2023 and Census ACS, counted the CHFA Market Study Guide way', 'https://www.huduser.gov/portal/datasets/cp.html'),
+        isOlder(b) && line('Older-adult renters: HUD CHAS 2019–2023 Table 7 (elderly family and elderly non-family renters) and Census ACS 2020–2024 PUMS (householder 62+, one or two people)', 'https://www.huduser.gov/portal/datasets/cp.html')
       ].filter(Boolean).join(' · ') + '</p>';
   }
 

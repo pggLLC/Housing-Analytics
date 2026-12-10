@@ -216,7 +216,7 @@
       meter('Capture rate, this project', capture, num(units) + ' homes \u00f7 ' + num(q.value) + ' renter households who qualify for a ' + tier + '% AMI home.') +
       (pen != null ? meter('Penetration, all tax credit homes', pen, '(' + num(existing) + ' existing + ' + num(units) + ' proposed) \u00f7 ' + num(pool.value) + ' renter households who qualify at 20 to 80% AMI.') : '') +
       '<p class="note">The marked line is 85%: CHFA\u2019s 2027\u201328 QAP (adopted October 2026) will not accept a rate above it without more demand data. The 2025\u201326 QAP sets no number. Qualified renters follow CHFA\u2019s Market Study Guide: income at or under the limit, rent no more than 40% of income, 1 to 3 bedroom household sizes.</p>' +
-      '<p class="metric-source">' + Pl.srcLine([[(src.chas ? src.chas.name : 'HUD CHAS 2018\u20132022'), src.chas && src.chas.url], [(src.pums ? src.pums.name : 'Census ACS PUMS'), src.pums && src.pums.url], ['CHFA 2026 rent limits', LINKS.chfa], ['CHFA Housing Tax Credit property list', s.d.lihtc.source]]) + '</p></figure>';
+      '<p class="metric-source">' + Pl.srcLine([[(src.chas ? src.chas.name : 'HUD CHAS 2019\u20132023'), src.chas && src.chas.url], [(src.pums ? src.pums.name : 'Census ACS PUMS'), src.pums && src.pums.url], ['CHFA 2026 rent limits', LINKS.chfa], ['CHFA Housing Tax Credit property list', s.d.lihtc.source]]) + '</p></figure>';
     return { html: html, capture: capture, penetration: pen, qualified: q.value, pool: pool.value, small: !!smallNote };
   }
   document.addEventListener('change', function (ev) {
@@ -418,7 +418,7 @@
   // ---- Buyer market area (paul, 4 Dec 2026: "build a buyer market area"; spec https://claude.ai/artifact/5Dc1EzaUjLfz9iyEtUj6mL,
   // picks 6 Dec 2026: on the free page, owners as a separate move-up line). Whole census tracts, as the rental market
   // area uses: the town's tracts, the county, or the tracts picked on the Rental market check (tr= in the address).
-  // Inside them it counts households who could buy at the test price (HUD CHAS 2018-2022 tract table, each income band
+  // Inside them it counts households who could buy at the test price (HUD CHAS 2019-2023 tract table, each income band
   // priced at its lower edge with the ownership engine, the same floor rule as the town count above) and the homes that
   // sold (county assessor records by tract, HA scripts/hna/build_assessor_sales.py). Renters are likely first-time
   // buyers; owners are possible move-up buyers; the two are never added. No pass or fail line: no CHFA or state
@@ -551,8 +551,8 @@
         '</ul><p class="note">No pass or fail line: no CHFA or state standard for for-sale capture exists. The full for-sale market study (members) adds absorption and resale.</p>' : '') +
       '<div class="table-scroll" tabindex="0" role="region" aria-label="Households in this area by income band"><table class="data-table fs-buy-table"><caption>Households by income band (% of area median), and the least each band can pay</caption><thead><tr><th scope="col">Band</th><th scope="col" class="num">Renters</th><th scope="col" class="num">Owners</th><th scope="col" class="num">Can pay</th></tr></thead><tbody>' +
         bands.map(function (b) { return '<tr><td>' + esc(b.label) + '</td><td class="num">' + esc(num(hh.renter[b.key])) + '</td><td class="num">' + esc(num(hh.owner[b.key])) + '</td><td class="num">' + (b.pay == null ? '—' : '$' + esc(num(b.pay)) + (b.top ? '+' : '')) + '<br><span class="note">' + (b.reach ? 'reaches it' : 'short') + '</span></td></tr>'; }).join('') + '</tbody></table></div>' +
-      '<p class="note"><strong>Assumed.</strong> Each band is counted at its lower edge with the same ownership engine and terms as the town count above, for a four-person household at HUD’s area median income' + (topNote ? '. The over-100% band is priced at 100% (shown with a +), so it is a floor: in resort counties most buyers sit there' : '') + '. CHAS is HUD’s 2018–2022 tract table, older than the Census 2020–2024 figures above, so the two counts differ in area, years and bands. Most county records do not mark deed-restricted sales, so the sales mix restricted and market homes; each home counts only its last sale.</p>' +
-      '<p class="metric-source">' + Pl.srcLine([['HUD CHAS 2018–2022, tract table', 'https://www.huduser.gov/portal/datasets/cp.html'], ['County assessor records, built ' + String(sm.built || '').slice(0, 10), LIVE + 'methods.html'], ['HUD FY2026 income limits', LINKS.il]]) + '</p>';
+      '<p class="note"><strong>Assumed.</strong> Each band is counted at its lower edge with the same ownership engine and terms as the town count above, for a four-person household at HUD’s area median income' + (topNote ? '. The over-100% band is priced at 100% (shown with a +), so it is a floor: in resort counties most buyers sit there' : '') + '. CHAS is HUD’s 2019–2023 tract table, older than the Census 2020–2024 figures above, so the two counts differ in area, years and bands. Most county records do not mark deed-restricted sales, so the sales mix restricted and market homes; each home counts only its last sale.</p>' +
+      '<p class="metric-source">' + Pl.srcLine([['HUD CHAS 2019–2023, tract table', 'https://www.huduser.gov/portal/datasets/cp.html'], ['County assessor records, built ' + String(sm.built || '').slice(0, 10), LIVE + 'methods.html'], ['HUD FY2026 income limits', LINKS.il]]) + '</p>';
   }
   // The area pick and the homes planned go in the address, so a shared link opens the same area.
   document.addEventListener('change', function (ev) {

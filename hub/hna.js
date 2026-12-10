@@ -1680,7 +1680,7 @@
         }).join('') + '</ol>' +
         '<details><summary>How each type is scored</summary><ul>' + res.map(function (r) { return '<li><strong>' + esc(r.label) + ':</strong> ' + esc(r.methodology || '') + '</li>'; }).join('') + '</ul>' +
         '<p class="note">Each signal is turned into a 0–100 score and weighted within its type; missing signals are skipped and the rest reweighted. Low under 30, Moderate 30–49, High 50–69, Very high 70 or more.</p></details>' +
-        '<p class="metric-source">' + Pl.srcLine(acs + ' profiles DP02–DP05; HUD CHAS ' + ((chas.meta || {}).vintage || (chas.meta || {}).vintage_chas || '2018-2022') + (isCounty ? '' : ', place estimate'), acsUrl('DP04')) + '</p>';
+        '<p class="metric-source">' + Pl.srcLine(acs + ' profiles DP02–DP05; HUD CHAS ' + ((chas.meta || {}).vintage || (chas.meta || {}).vintage_chas || '2019-2023') + (isCounty ? '' : ', place estimate'), acsUrl('DP04')) + '</p>';
     }
 
     // The live HNA's need scorecard (site/need-scorecard.js): four measures, each ranked against Colorado's places
@@ -1718,7 +1718,7 @@
         '</div>' +
         '<details><summary>How the score works</summary><p>Each measure is ranked against the same kind of geography: a town against towns with at least ' + S.MIN_RENTER_HH + ' renter households, a county against counties. The score is the average of the ranks that are published, and needs at least three. Home price to income is published for counties only, so a town uses its county’s. Bands: Highest need 70 or more, Elevated 50 to 69, Moderate 30 to 49, Lower under 30.</p>' +
         '<p class="note">A screening composite for early tax credit and needs assessment work. Check it against HUD CHAS and Census ACS before citing it in a formal needs assessment.</p></details>' +
-        '<p class="metric-source">' + Pl.srcLine('HUD CHAS ' + ((chas.meta || {}).vintage || '2018-2022') + (r.usePlace ? ', place estimates' : '') + '; ' + 'ACS 2020-2024 5-year median home price and household income, by county', 'https://www.huduser.gov/portal/datasets/cp.html') + '</p>',
+        '<p class="metric-source">' + Pl.srcLine('HUD CHAS ' + ((chas.meta || {}).vintage || '2019-2023') + (r.usePlace ? ', place estimates' : '') + '; ' + 'ACS 2020-2024 5-year median home price and household income, by county', 'https://www.huduser.gov/portal/datasets/cp.html') + '</p>',
         r.composite + ' of 100: ' + S.band(r.composite) + ', the average rank on ' + r.present + ' of 4 need measures against ' + peers + '.');
     }
 
@@ -1781,7 +1781,7 @@
         'Ownership-supportive strategy': 'Ownership tools look worth screening here.', 'Deep affordability priority': 'The need here concentrates at the deepest income levels.',
         'Verify locally': 'No clear signal either way. This one needs local judgement.' };
       var at = fallback ? { level: 'county-proxy', countyName: countyName } : here, t = r.affordabilityTest;
-      var ownSrc = Pl.srcLine('HUD CHAS ' + (((chas.meta || {}).vintage || (chas.meta || {}).vintage_chas) || '2018-2022') + (t ? '; home value: ' + ({ zhvi: 'Zillow Home Value Index', county_zhvi_adjusted: 'Zillow index adjusted to the county ACS', fhfa_county_hpi_anchor: 'ACS median carried forward by the FHFA county price index', acs_raw: 'ACS median' }[t.source] || t.source || 'ACS') + (home && home.as_of ? ', ' + home.as_of : '') : ''), 'https://www.huduser.gov/portal/datasets/cp.html');
+      var ownSrc = Pl.srcLine('HUD CHAS ' + (((chas.meta || {}).vintage || (chas.meta || {}).vintage_chas) || '2019-2023') + (t ? '; home value: ' + ({ zhvi: 'Zillow Home Value Index', county_zhvi_adjusted: 'Zillow index adjusted to the county ACS', fhfa_county_hpi_anchor: 'ACS median carried forward by the FHFA county price index', acs_raw: 'ACS median' }[t.source] || t.source || 'ACS') + (home && home.as_of ? ', ' + home.as_of : '') : ''), 'https://www.huduser.gov/portal/datasets/cp.html');
       var CLS = { 'market-attainable': 'within reach at 80% AMI', stretch: 'between what 80% and 100% AMI can buy', 'priced-out': 'above what 100% AMI can buy' };
       var tile = function (title, value, tier, detail) { return '<div class="score-part"><p class="score-part-t">' + esc(title) + '</p><p class="score-part-v">' + esc(value) + '</p><p><strong>' + esc(tier) + '</strong></p><p class="note">' + esc(detail) + '</p></div>'; };
       return fold('<h2>Affordable ownership need</h2>' +
@@ -2066,7 +2066,7 @@
     // margin, and how far apart the readings sit, so a reviewer who knows the place can see where a figure comes from
     // and how far off it can be. Readings only: nothing here replaces a figure above. Files: acs-reliability.json
     // (published 90% margins), estimate-2026.json (State households for 2026, the 2020 Census full count and HUD's
-    // 2018-2022 counts), forecast-error.json (past forecast misses).
+    // 2019-2023 counts), forecast-error.json (past forecast misses).
     function checkNumbers() {
       var rel = extraFile(EXTRA.acsRel), est = est26Rec() || (function () {
         var f = extraFile(EXTRA.est26), r = f && (isCounty ? f.counties : f.places); return r && r[geoid]; })();
@@ -2101,7 +2101,7 @@
         hhA && li(num(hhA.e) + moe(hhA, num), survey(hhA) + ', a sample', 'Census ACS, DP04', acsUrl('DP04')),
         t20 && t20.occupied && li(num(t20.occupied), '2020 Census, a full count (April 2020)', '2020 Census DHC, H4', H4),
         est && est.households && (function (h) { return li(num(est.households.est) + ' (likely ' + num(est.households.low) + '–' + num(est.households.high) + ')', h.what, h.src); })(est26Hh(est)),
-        hud && li(num(hud), 'HUD, 2018–2022 (Census survey, reworked by HUD)', 'HUD CHAS 2018–2022', LINKS.chas)
+        hud && li(num(hud), 'HUD, 2019–2023 (Census survey, reworked by HUD)', 'HUD CHAS 2019–2023', LINKS.chas)
       ], hhNote));
       // Renter share.
       var rs = est && est.renter_share, rp = ar && ar.DP04_0047PE, shares = [];
@@ -2111,13 +2111,13 @@
       out.push(row('Share of households who rent', [
         rp && rp.e != null && li(pct(rp.e) + (rp.m != null ? ' (±' + Number(rp.m).toFixed(1).replace(/\.0$/, '') + ' points)' : ''), survey(rp), 'Census ACS, DP04', acsUrl('DP04')),
         t20 && t20.share != null && li(pct(t20.share), '2020 Census, full count', '2020 Census DHC, H4', H4),
-        rs && rs.chas_2018_2022 != null && li(pct(rs.chas_2018_2022 * 100), 'HUD, 2018–2022', 'HUD CHAS 2018–2022', LINKS.chas)
+        rs && rs.chas_2018_2022 != null && li(pct(rs.chas_2018_2022 * 100), 'HUD, 2019–2023', 'HUD CHAS 2019–2023', LINKS.chas)
       ], shares.length > 1 ? 'The readings span ' + (Math.max.apply(null, shares) - Math.min.apply(null, shares)).toFixed(1).replace(/\.0$/, '') + ' points.' : null));
       // Renters paying over 30% of income.
       var rb = ar && ar.rent_burden_30plus, hb = est && est.renter && est.renter.burden_rate_chas_2018_2022;
       out.push(row('Renters paying over 30% of income', [
         rb && rb.e != null && li(pct(rb.e) + (rb.m != null ? ' (±' + Number(rb.m).toFixed(1).replace(/\.0$/, '') + ' points)' : ''), survey(rb) + ', renters who reported their income', 'Census ACS, DP04', acsUrl('DP04')),
-        hb != null && li(pct(hb * 100), 'HUD, 2018–2022, all renter households', 'HUD CHAS 2018–2022', LINKS.chas)
+        hb != null && li(pct(hb * 100), 'HUD, 2019–2023, all renter households', 'HUD CHAS 2019–2023', LINKS.chas)
       ], rb && rb.e != null && hb != null ? 'They are ' + Math.abs(rb.e - hb * 100).toFixed(1).replace(/\.0$/, '') + ' points apart: different years, and the survey leaves out renters with no income or no cash rent.' : null));
       // Single survey figures: the published margin, and what it means.
       var one = function (title, k, f) {
@@ -2126,11 +2126,11 @@
         return row(title, [li(f(x.e) + moe(x, f), survey(x), 'Census ACS, ' + k.split('_')[0], acsUrl(k.split('_')[0]))], x.t && TIER[x.t] ? TIER[x.t] : null);
       };
       // Owners paying over 30% of income: the Census survey (owners with a mortgage, the glance card's reading) and HUD
-      // (all owners, 2018-2022).
+      // (all owners, 2019-2023).
       var oA = pv('DP04_0114PE'), oB = pv('DP04_0115PE'), oH = m('pct_owner_burdened_30plus');
       out.push(row('Owners paying over 30% of income', [
         oA != null && oB != null && li(pct(oA + oB), (p._acsYear ? survey({ s: p._acsSeries, y: p._acsYear }) : 'Census survey') + ', owners with a mortgage', 'Census ACS, DP04', acsUrl('DP04')),
-        oH && li(pct(oH.value), 'HUD, 2018\u20132022, all owner households', 'HUD CHAS 2018\u20132022', LINKS.chas)
+        oH && li(pct(oH.value), 'HUD, 2019\u20132023, all owner households', 'HUD CHAS 2019\u20132023', LINKS.chas)
       ], oA != null && oB != null && oH ? 'They count different owners: the survey\u2019s figure leaves out owners without a mortgage, who usually pay less, and the years differ.' : null));
       out.push(one('Median household income', 'DP03_0062E', money));
       out.push(one('Median rent', 'DP04_0134E', money));
@@ -2616,7 +2616,7 @@
       var src = (pc.places || {})[geoid];
       // HUD publishes CHAS for each place; where the record is HUD's own place figures, no tract split is involved.
       var hudPlace = !!(src && src.source === 'hud-place-file');
-      return { src: src, hudPlace: hudPlace, label: 'HUD CHAS ' + ((pc.meta || {}).vintage || '2018–2022') + (hudPlace ? ', place table' : ', apportioned from ' + (src ? src.tract_count + ' tracts' : 'tracts')) };
+      return { src: src, hudPlace: hudPlace, label: 'HUD CHAS ' + ((pc.meta || {}).vintage || '2019–2023') + (hudPlace ? ', place table' : ', apportioned from ' + (src ? src.tract_count + ' tracts' : 'tracts')) };
     }
     var T5 = [['lte30', '30% AMI or less'], ['31to50', '31–50% AMI'], ['51to80', '51–80% AMI'], ['81to100', '81–100% AMI'], ['100plus', 'Above 100% AMI']];
     function chasTiers() {
@@ -2649,14 +2649,14 @@
     }
     // Owners paying over 30%, from the same Census survey and years as the renter card beside it (QA of the 2 Dec ships,
     // paul 3 Dec 2026 "Send all fixes": Salida read renters 58% from the Census survey beside owners 23.5% from HUD's
-    // 2018-2022 counts). The survey splits owner costs by mortgage, and the profile carries owners with a mortgage, as
+    // 2019-2023 counts). The survey splits owner costs by mortgage, and the profile carries owners with a mortgage, as
     // the Afford tab's owner chart shows them; HUD's count for all owners moves to Check these numbers and the note.
     function ownerGlance() {
       var a = pv('DP04_0114PE'), b = pv('DP04_0115PE'), h = m('pct_owner_burdened_30plus');
       if (a == null || b == null) return mc('Owners paying over 30% of income', 'pct_owner_burdened_30plus', function (x) { return pct(x); });
       return Pl.card('Owners with a mortgage paying over 30% of income', pct(a + b),
         'Census survey' + (p._acsYear ? ', ' + (p._acsSeries === 'acs1' ? p._acsYear : (p._acsYear - 4) + '\u2013' + p._acsYear) : '') + ', like the renter card. Owners without a mortgage, who usually pay less, are not in this count.' +
-        (h ? ' HUD\u2019s count for all owners, 2018\u20132022, is ' + pct(h.value) + '; both are under Check these numbers.' : ''), acs + ', DP04', acsUrl('DP04'),
+        (h ? ' HUD\u2019s count for all owners, 2019\u20132023, is ' + pct(h.value) + '; both are under Check these numbers.' : ''), acs + ', DP04', acsUrl('DP04'),
         Object.assign({}, here, { metric: 'Owners with a mortgage paying over 30% of income' }));
     }
     // Renters paying over 30%, as one card (paul 2 Dec 2026, decision card "One card, both lines"): the Census share
@@ -2669,7 +2669,7 @@
       var at = scopeOf(d.pct_cost_burdened, 'pct_cost_burdened', sctx);
       if (at) at.metric = title;
       var note = x.note ? String(x.note) + ' ' : '';
-      var hud = rate != null ? 'HUD’s rate for 2018–2022 is ' + pct(rate * 100) + ': at that rate, about ' : 'At HUD’s 2018–2022 rate, about ';
+      var hud = rate != null ? 'HUD’s rate for 2019–2023 is ' + pct(rate * 100) + ': at that rate, about ' : 'At HUD’s 2019–2023 rate, about ';
       var detail = note + 'Census survey, 2020–2024. ' + hud + num(cb.est) + ' of some ' + num(rh.est) + ' renter households pay over 30% in 2026 (likely ' +
         num(cb.low) + '–' + num(cb.high) + ').';
       // Why the two differ folds under the figures (paul 3 Dec 2026, "fold the place page"); both lines stay open.
@@ -2677,7 +2677,7 @@
         ((r.flags || []).indexOf('surveys_disagree_on_tenure') > -1 ? ' The census and the surveys also disagree on how many households here rent.' : '');
       var src = String(sourceOf(x, ctx) || '').replace(x.note ? ' \u00b7 ' + x.note : '', '');
       return Pl.card(title, pct(x.value), detail,
-        [[src, sourceUrl(x, ctx)], [est26Hh(r).label, 'https://demography.dola.colorado.gov/assets/html/population.html'], ['HUD CHAS 2018–2022 burden rates', LINKS.chas]], null, at)
+        [[src, sourceUrl(x, ctx)], [est26Hh(r).label, 'https://demography.dola.colorado.gov/assets/html/population.html'], ['HUD CHAS 2019–2023 burden rates', LINKS.chas]], null, at)
         .replace('<p class="metric-source">', '<details class="metric-why"><summary>Why the two rates differ</summary><p class="metric-detail">' + esc(why) + '</p></details><p class="metric-source">');
     }
     // Where a 2026 estimate's households come from, read off the record's own method field (Codex P1 on HA #3151):
@@ -2936,7 +2936,7 @@
           prop123: j ? pr.who + ': 2024\u20132026 commitment ' + j.status + (j.fast_track ? '; fast-track review adopted' : '; fast-track review not adopted yet') + (j.next_cycle ? '; 2027\u20132029 commitment filed ' + j.next_cycle.submitted : '; no 2027\u20132029 filing yet') + ' (DOLA commitment filings).'
             : pr && pr.failed ? 'DOLA\u2019s Prop 123 list did not load, so the status is unavailable here; see the place page\u2019s What to do chapter.'
             : pr ? pr.who + ': no 2024\u20132026 commitment on DOLA\u2019s list.' : null,
-          sources: 'SB24-174 (C.R.S. 24-32-3702(1)(d)-(e), 24-32-3703); DOLA, Housing Needs Assessment Guide for Colorado Communities, December 2024 (Tables 1-4, pp. 42-52); HUD CHAS 2018-2022 income tiers; ACS DP04 and B25004; State Demography Office forecast' + (x ? '; LEHD LODES8 workplace jobs, ' + x.year : '') + '.'
+          sources: 'SB24-174 (C.R.S. 24-32-3702(1)(d)-(e), 24-32-3703); DOLA, Housing Needs Assessment Guide for Colorado Communities, December 2024 (Tables 1-4, pp. 42-52); HUD CHAS 2019-2023 income tiers; ACS DP04 and B25004; State Demography Office forecast' + (x ? '; LEHD LODES8 workplace jobs, ' + x.year : '') + '.'
         }
       };
     };
@@ -3329,7 +3329,7 @@
     var F = [[String(per), 'homes for every 100 renter households at or below 30% AMI', 'Census ACS 2020\u20132024'],
       [short > 0 ? num(short) : '0', short > 0 ? 'more of those renter households than rentals priced for them' : 'as many rentals priced for those renters as households', 'Census ACS 2020\u20132024']];
     // paul, 1 Dec ("build both"): with HUD's story on the page, the card carries it, not the Census count.
-    var st = hud && Pl.ladder ? Pl.ladder(place, hud, 'story') : null, hv = 'HUD CHAS ' + String((hud && hud.vintage) || '2018-2022').replace('-', '\u2013');
+    var st = hud && Pl.ladder ? Pl.ladder(place, hud, 'story') : null, hv = 'HUD CHAS ' + String((hud && hud.vintage) || '2019-2023').replace('-', '\u2013');
     // The fairer line (paul 3 Dec 2026): a count of homes short, in the top block's words.
     if (st && st.short > 0) F = [[num(st.short), 'rental homes short that renters at or below ' + st.band + '% AMI can afford and get', hv],
       [num(st.others) + ' of ' + num(st.priced), 'rentals priced for them that higher earners rent', hv]];
