@@ -383,7 +383,8 @@
       '<div class="tc-panel" aria-live="polite"><p class="note">Tap a tract on the map, or pick one in the table below, to see what it adds.</p></div>' +
       '<div class="actions tc-actions"><button type="button" class="button-link secondary" data-tc-reset>Back to the suggestion</button>' +
       '<a class="button-link" href="#mk-use" data-tc-use>Use these tracts in a project</a></div>' +
-      '<figure class="viz tc-curve"><figcaption><strong>Capture as tracts are added</strong></figcaption><div class="tc-curve-body"><p class="note">Working out the curve…</p></div></figure>' +
+      '<figure class="viz tc-curve"><figcaption><strong>Capture as tracts are added</strong></figcaption><div class="tc-curve-body"><p class="note">Working out the curve…</p></div>' +
+        '<p class="metric-source">Counted by the site’s capture engine from <a href="https://www.huduser.gov/portal/datasets/cp.html" rel="noopener">HUD CHAS 2018–2022</a>, <a href="https://www.census.gov/programs-surveys/acs" rel="noopener">Census ACS 2020–2024</a>, CHFA 2026 rent limits and the <a href="https://www.chfainfo.com/rental-housing/housing-credit" rel="noopener">CHFA Housing Tax Credit property list</a>.</p></figure>' +
       '<section class="tc-compare" aria-labelledby="tc-compare-h"><h3 id="tc-compare-h">Compare market areas, then pick one</h3><div class="tc-compare-body"><p class="note">Working out the comparison\u2026</p></div></section>' +
       '<details class="tc-table"><summary>Every tract and why</summary><div class="tc-table-body"></div></details>' +
       '<div class="tc-how"></div>';
@@ -830,7 +831,7 @@
       '<p class="note">CHFA looks more favorably on a market area with low vacancy, and a rate over 85% needs more evidence of demand (2027–28 QAP, page 9). None of this changes the rate.</p><ul class="tc-vac-list">' + li.join('') + '</ul>' +
       (rows ? '<details class="tc-vac-props"><summary>The ' + h.props.length + ' HUD-assisted ' + (h.props.length === 1 ? 'property' : 'properties') + ' in these tracts</summary><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Property</th><th scope="col">Town</th><th scope="col">Serves</th><th scope="col" class="num">Homes</th><th scope="col" class="num">Occupied</th><th scope="col" class="num">Wait, months</th></tr></thead><tbody>' + rows + '</tbody></table></div></details>' : '') +
       reportsHtml(b, list) +
-      '<p class="note">Sources: <a href="https://www.census.gov/programs-surveys/acs" rel="noopener">Census ACS 5-year</a>, 2020–2024; <a href="https://www.huduser.gov/portal/datasets/assthsg.html" rel="noopener">HUD Picture of Subsidized Households</a>, as on HUD’s map layers' + (when ? ' (updated ' + esc(monthYear(when)) + ')' : '') + '.</p></section>';
+      '<p class="note metric-source">Sources: <a href="https://www.census.gov/programs-surveys/acs" rel="noopener">Census ACS 5-year</a>, 2020–2024; <a href="https://www.huduser.gov/portal/datasets/assthsg.html" rel="noopener">HUD Picture of Subsidized Households</a>, as on HUD’s map layers' + (when ? ' (updated ' + esc(monthYear(when)) + ')' : '') + '.</p></section>';
   }
 
   // ---- CHFA's capture rate (paul approved 18 Nov 2026) ----
