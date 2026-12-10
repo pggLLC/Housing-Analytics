@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-10T01:06:22.125Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-10T10:40:58.771Z. Do not edit by hand.
 
 ---
 
@@ -14,7 +14,7 @@
 | `LIHTC-dashboard.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `about.html` | About | COHO Analytics | 15.3 KB |
 | `affordable-deal-team.html` | Who Does What in a Colorado Affordable Deal | COHO Analytics | 57.7 KB |
-| `apa-white-paper.html` | Deciding About Housing With Public Data: A White Paper for Planners | COHO Analytics | 29.4 KB |
+| `apa-white-paper.html` | Deciding About Housing With Public Data: A White Paper for Planners | COHO Analytics | 12.8 KB |
 | `article-co-housing-costs.html` | Colorado Housing Costs: County-Level Analysis | COHO Analytics | 44.7 KB |
 | `article-fair-housing-rollback.html` | Fair housing without the rulebook | COHO Analytics | 23.5 KB |
 | `article-federal-rule-changes.html` | Federal rule changes that would help affordable housing | COHO Analytics | 87.0 KB |
@@ -39,17 +39,17 @@
 | `data-status.html` | Data Status | COHO Analytics | 25.3 KB |
 | `deal-calculator.html` | Deal calculator | COHO Analytics | 83.3 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 13.8 KB |
-| `deal-market-analysis.html` | Full market study · COHO Analytics | 164.1 KB |
+| `deal-market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.1 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
 | `economic-dashboard.html` | Economic Dashboard | COHO Analytics | 96.1 KB |
 | `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 83.3 KB |
-| `for-sale-market-study.html` | Full for-sale market study (screening) | COHO Analytics | 26.2 KB |
+| `for-sale-market-study.html` | Full for-sale market study | COHO Analytics | 9.4 KB |
 | `green-building-guide.html` | Green Building in a Colorado Deal | COHO Analytics | 16.9 KB |
 | `help-for-homebuyers.html` | Help for homebuyers | COHO Analytics | 6.0 KB |
 | `historical-trends.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
-| `hna-comparative-analysis.html` | HNA Comparative Ranking | COHO Analytics | 37.6 KB |
-| `hna-scenario-builder.html` | Projection Scenario Builder | COHO Analytics | 43.3 KB |
+| `hna-comparative-analysis.html` | Compare places | COHO Analytics | 9.3 KB |
+| `hna-scenario-builder.html` | Scenario builder | COHO Analytics | 9.3 KB |
 | `hna-what-households-can-afford.html` | What households can afford — Housing Needs Assessment | COHO Analytics | 153.4 KB |
 | `hna-what-housing-exists.html` | What housing exists — Housing Needs Assessment | COHO Analytics | 154.0 KB |
 | `hna-what-to-do.html` | What to do about it — Housing Needs Assessment | COHO Analytics | 191.8 KB |
@@ -67,12 +67,12 @@
 | `lihtc-allocations.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `lihtc-enhancement-ahcia.html` | AHCIA LIHTC Enhancement — Status Update | COHO Analytics | 17.3 KB |
 | `lihtc-guide-for-stakeholders.html` | LIHTC basics | COHO Analytics | 79.0 KB |
-| `lihtc-opportunity-finder.html` | LIHTC Opportunity Finder | COHO Analytics | 142.9 KB |
+| `lihtc-opportunity-finder.html` | Opportunity finder: ranked view | COHO Analytics | 9.5 KB |
 | `local-incentives.html` | Local Housing Incentives | COHO Analytics | 9.6 KB |
-| `market-analysis.html` | Full market study | COHO Analytics | 161.4 KB |
+| `market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `market-intelligence.html` | Colorado Deep Dive | COHO Analytics | 1.1 KB |
 | `member-sign-in.html` | Member sign in | COHO Analytics | 9.9 KB |
-| `methods.html` | Computational Methods | COHO Analytics | 115.5 KB |
+| `methods.html` | Computational Methods | COHO Analytics | 44.0 KB |
 | `og-card.html` | Share card — COHO Analytics | 2.1 KB |
 | `opportunities-hub.html` | Opportunities · COHO Analytics | 12.2 KB |
 | `pipeline.html` | How Affordable Housing Gets Built in Colorado | COHO Analytics | 2.2 KB |
@@ -92,7 +92,7 @@
 | `sunday-digest.html` | Sunday Digest | COHO Analytics | 4.2 KB |
 | `terms-of-use.html` | Terms of Use | COHO Analytics | 9.9 KB |
 | `where-housing-money-goes.html` | Where Colorado's Housing Money Goes | COHO Analytics | 3.4 KB |
-| `working-paper.html` | Instrumenting Housing Need | COHO Analytics | 34.4 KB |
+| `working-paper.html` | Instrumenting Housing Need | COHO Analytics | 18.4 KB |
 
 ---
 
@@ -2086,13 +2086,13 @@
 
 ## Test Files
 
-883 test files found.
+814 test files found.
 
 | File | Size |
 |------|------|
 | `test/a11y-audit-never-silently-skips.test.mjs` | 16.1 KB |
-| `test/a11y-contrast-labels.test.js` | 2.5 KB |
-| `test/absence-confident-value-static-guard.test.mjs` | 8.6 KB |
+| `test/a11y-contrast-labels.test.js` | 2.7 KB |
+| `test/absence-confident-value-static-guard.test.mjs` | 8.9 KB |
 | `test/acs-etl.test.js` | 26.4 KB |
 | `test/acs-fetch-retries.test.py` | 5.1 KB |
 | `test/acs-integration.test.js` | 14.8 KB |
@@ -2100,23 +2100,20 @@
 | `test/acs-sentinel-absence.test.js` | 4.1 KB |
 | `test/acs-tract-year-built.test.js` | 3.0 KB |
 | `test/acs-vintage-label-integrity.test.js` | 3.9 KB |
-| `test/address-geocode-precision.test.js` | 3.6 KB |
-| `test/address-geocode-suggest.test.js` | 9.5 KB |
-| `test/address-geocode.test.js` | 9.2 KB |
-| `test/affordability-defaults-inventory.test.js` | 6.7 KB |
-| `test/affordable-housing-preservation-risk.test.js` | 8.2 KB |
+| `test/affordability-defaults-inventory.test.js` | 6.9 KB |
+| `test/affordable-housing-preservation-risk.test.js` | 8.4 KB |
 | `test/agency-funding.test.mjs` | 19.1 KB |
 | `test/ahcia-status.test.mjs` | 7.0 KB |
 | `test/ami-gap-contract.test.js` | 14.7 KB |
 | `test/ami-gap-evidence-language.test.js` | 4.8 KB |
 | `test/ami-gap-sign-convention.test.js` | 4.9 KB |
 | `test/ami-mix-income-average.test.js` | 2.5 KB |
-| `test/answer-first-screen.test.js` | 2.0 KB |
+| `test/answer-first-screen.test.js` | 2.1 KB |
 | `test/api-config-wrapper-url-sanitization.test.js` | 3.0 KB |
 | `test/aria-list-ownership.test.js` | 2.1 KB |
 | `test/assessor-sales-tracts.test.mjs` | 4.3 KB |
 | `test/assessor-sales.test.mjs` | 5.0 KB |
-| `test/attribute-escaping.test.js` | 4.9 KB |
+| `test/attribute-escaping.test.js` | 5.3 KB |
 | `test/audit-budgets.test.mjs` | 9.1 KB |
 | `test/audit-modules/audit-history.js` | 5.5 KB |
 | `test/audit-modules/audit-status.js` | 4.1 KB |
@@ -2138,11 +2135,11 @@
 | `test/bridge-token-guidance.test.js` | 3.9 KB |
 | `test/buyer-assistance-programs.test.js` | 2.6 KB |
 | `test/caching.test.js` | 7.3 KB |
+| `test/calc-financials-link.test.mjs` | 7.9 KB |
 | `test/calc-page-names.test.js` | 8.9 KB |
 | `test/calc-pdf-exports-drawn.test.js` | 23.9 KB |
-| `test/canonical-geography-contract.test.js` | 6.9 KB |
+| `test/canonical-geography-contract.test.js` | 7.3 KB |
 | `test/capitol-money-ledger.test.mjs` | 6.0 KB |
-| `test/capture-relocation.test.mjs` | 7.2 KB |
 | `test/car-estimate-disclosure.test.js` | 5.3 KB |
 | `test/car-report-index.test.js` | 5.2 KB |
 | `test/car-showingtime-fetcher.test.mjs` | 8.4 KB |
@@ -2150,7 +2147,7 @@
 | `test/census-acs-state-tenure-field.test.js` | 1.2 KB |
 | `test/census-dashboard-scope.test.js` | 2.3 KB |
 | `test/chart-axes-legend-shapes.test.js` | 4.6 KB |
-| `test/chart-id-coherence.test.js` | 4.5 KB |
+| `test/chart-id-coherence.test.js` | 4.9 KB |
 | `test/chas-affordable-available.test.js` | 9.0 KB |
 | `test/chas-range-label.test.js` | 1.8 KB |
 | `test/chas-tier-shares.test.js` | 6.9 KB |
@@ -2162,10 +2159,10 @@
 | `test/chfa-portfolio-filters.test.js` | 6.3 KB |
 | `test/chfa-portfolio-location-link.test.js` | 6.1 KB |
 | `test/chfa-qap-calendar.test.js` | 12.9 KB |
-| `test/chfa-rent-limits.test.js` | 11.3 KB |
+| `test/chfa-rent-limits.test.js` | 11.4 KB |
 | `test/chfa-round-two-brief.test.mjs` | 7.4 KB |
 | `test/chrome-working-place.test.mjs` | 5.3 KB |
-| `test/ci-suite.txt` | 15.5 KB |
+| `test/ci-suite.txt` | 14.2 KB |
 | `test/ci-tools-are-declared.test.mjs` | 9.3 KB |
 | `test/ci-verifies-bot-commits.test.js` | 5.8 KB |
 | `test/co-construction-labor-cost.test.js` | 15.8 KB |
@@ -2193,9 +2190,8 @@
 | `test/county-housing-indicators-sourced.test.mjs` | 12.9 KB |
 | `test/county-trends-acs-agreement.test.js` | 4.5 KB |
 | `test/cross-county-disclosure.test.js` | 6.0 KB |
-| `test/cross-surface-vintage-labels.test.js` | 10.2 KB |
-| `test/custom-pma-conclusions-blocked.test.js` | 28.1 KB |
-| `test/daily-audit-check-noise.test.js` | 10.9 KB |
+| `test/cross-surface-vintage-labels.test.js` | 10.5 KB |
+| `test/daily-audit-check-noise.test.js` | 11.5 KB |
 | `test/daily-audit-operations.test.js` | 26.1 KB |
 | `test/daily-audit-pr-progress.test.js` | 15.0 KB |
 | `test/daily-audit-repo-health.test.js` | 37.7 KB |
@@ -2206,7 +2202,7 @@
 | `test/data-map-coverage.test.js` | 3.4 KB |
 | `test/data-quality-check.test.js` | 7.8 KB |
 | `test/data-refresh-gate.test.mjs` | 3.6 KB |
-| `test/data-scope.test.js` | 6.4 KB |
+| `test/data-scope.test.js` | 6.5 KB |
 | `test/data-source-inventory-drift.test.js` | 7.9 KB |
 | `test/data-source-inventory-paths.test.js` | 1.5 KB |
 | `test/data-status-footer-live-date.test.js` | 5.1 KB |
@@ -2223,7 +2219,7 @@
 | `test/deal-calc-correctness.test.js` | 4.9 KB |
 | `test/deal-calc-cost-basis-page.test.js` | 26.4 KB |
 | `test/deal-calc-cost-limit-plan.test.js` | 3.7 KB |
-| `test/deal-calc-credit-stack-page.test.js` | 14.2 KB |
+| `test/deal-calc-credit-stack-page.test.js` | 14.4 KB |
 | `test/deal-calc-doh-schedules-page.test.js` | 12.3 KB |
 | `test/deal-calc-equity-pricing.test.js` | 8.4 KB |
 | `test/deal-calc-for-sale-feasibility.test.js` | 21.1 KB |
@@ -2245,13 +2241,13 @@
 | `test/deal-calc-reopen-slow-area-data.test.js` | 5.1 KB |
 | `test/deal-calc-report-meta.test.js` | 20.8 KB |
 | `test/deal-calc-sale-sizing.test.js` | 9.1 KB |
-| `test/deal-calc-schedule.test.js` | 25.6 KB |
+| `test/deal-calc-schedule.test.js` | 25.7 KB |
 | `test/deal-calc-screening-apply.test.js` | 7.3 KB |
 | `test/deal-calc-share-roundtrip.test.js` | 25.6 KB |
 | `test/deal-calc-soft-funding-links-wrap.test.js` | 2.8 KB |
 | `test/deal-calc-studio-units.test.js` | 3.2 KB |
 | `test/deal-calc-unit-size-derivation.test.js` | 10.2 KB |
-| `test/deal-calc-workflow-prefill.test.js` | 6.8 KB |
+| `test/deal-calc-workflow-prefill.test.js` | 6.9 KB |
 | `test/deal-calculator-banner-url-first.test.js` | 5.4 KB |
 | `test/deal-calculator-chfa-comps.test.mjs` | 8.4 KB |
 | `test/deal-calculator-glossary.test.js` | 3.3 KB |
@@ -2284,12 +2280,12 @@
 | `test/deal-perm-tax-exempt.test.js` | 2.5 KB |
 | `test/deal-permanent-financing.test.js` | 14.0 KB |
 | `test/deal-quick-estimate.test.mjs` | 31.3 KB |
-| `test/deal-recommenders-mix-check.test.mjs` | 14.1 KB |
+| `test/deal-recommenders-mix-check.test.mjs` | 14.7 KB |
 | `test/deal-report-pdf-last-page.test.js` | 4.9 KB |
 | `test/deal-review-checks.test.js` | 7.7 KB |
 | `test/deal-slider-extremes.test.js` | 6.0 KB |
 | `test/deal-surface-dom-guard.test.mjs` | 4.5 KB |
-| `test/deal-tracker-wording.test.js` | 5.2 KB |
+| `test/deal-tracker-wording.test.js` | 5.4 KB |
 | `test/deal-workbook-checks.test.js` | 4.3 KB |
 | `test/deal-workbook-fill.test.js` | 5.1 KB |
 | `test/decision-tiles-never-rest-on-loading.test.mjs` | 8.2 KB |
@@ -2299,7 +2295,7 @@
 | `test/denver-income-limits.test.js` | 2.6 KB |
 | `test/dependency-overrides-hold.test.mjs` | 4.6 KB |
 | `test/derived-commit-rebase.test.mjs` | 9.8 KB |
-| `test/developable-land-context.test.js` | 6.5 KB |
+| `test/developable-land-context.test.js` | 6.8 KB |
 | `test/developer-geoids.test.js` | 6.6 KB |
 | `test/discover-local-resources-cdp.test.js` | 5.1 KB |
 | `test/document-guide.test.mjs` | 4.2 KB |
@@ -2307,36 +2303,30 @@
 | `test/econ-dash-co-unemployment.test.js` | 1021 B |
 | `test/econ-dash-series-labels.test.js` | 975 B |
 | `test/econ-dash-yoy-change.test.js` | 5.1 KB |
-| `test/effective-demand.test.js` | 6.9 KB |
-| `test/eji-site-tract.test.js` | 6.4 KB |
 | `test/election-figures.test.mjs` | 3.1 KB |
 | `test/energy-retrofit-funding.test.js` | 5.7 KB |
 | `test/entitled-land-findings.test.mjs` | 2.0 KB |
-| `test/entry-path-starts-at-jurisdiction.test.mjs` | 19.3 KB |
+| `test/entry-path-starts-at-jurisdiction.test.mjs` | 19.7 KB |
 | `test/epa-sld-local-lookup.test.js` | 13.2 KB |
-| `test/epa-walkability-d4a-distance.test.js` | 14.4 KB |
-| `test/epa-walkability-site-lookup.test.js` | 11.1 KB |
-| `test/epa-walkability-waits-for-geometry.test.js` | 9.6 KB |
 | `test/equity-pricing-drivers.test.js` | 11.5 KB |
 | `test/equity-pricing-single-source.test.mjs` | 10.6 KB |
 | `test/equity-pricing-watch.test.mjs` | 6.5 KB |
 | `test/every-gated-artifact-is-rebuildable.test.mjs` | 5.3 KB |
 | `test/every-guard-runs-or-says-why.test.mjs` | 8.5 KB |
-| `test/explanatory-diagrams.test.js` | 31.4 KB |
+| `test/explanatory-diagrams.test.js` | 31.7 KB |
 | `test/export-panel-pdf.test.mjs` | 4.4 KB |
 | `test/f116-r1-matching.test.js` | 7.2 KB |
-| `test/fee-reductions-surfaces.test.js` | 11.0 KB |
+| `test/fee-reductions-surfaces.test.js` | 11.2 KB |
 | `test/fetch-chfa-lihtc-fips.js` | 10.3 KB |
 | `test/fetch-error-surface.test.js` | 4.2 KB |
 | `test/fetch-helper-cache-size.test.js` | 2.9 KB |
 | `test/fetch-helper-resolve.js` | 7.4 KB |
 | `test/fhfa-hpi-subcounty.test.js` | 9.3 KB |
-| `test/figure-explanations.test.js` | 21.1 KB |
+| `test/figure-explanations.test.js` | 21.4 KB |
 | `test/file-manifest.test.js` | 10.0 KB |
 | `test/financial-copy-agreement.test.js` | 10.9 KB |
-| `test/finder-and-narrative-agree.test.js` | 10.3 KB |
-| `test/finder-chfa-location-points.test.js` | 2.8 KB |
-| `test/finder-thin-data-and-demand.test.js` | 5.7 KB |
+| `test/finder-and-narrative-agree.test.js` | 10.7 KB |
+| `test/finder-thin-data-and-demand.test.js` | 7.0 KB |
 | `test/finish-line-holds.test.mjs` | 16.5 KB |
 | `test/fixtures/car-showingtime/202605-0SF.htm` | 1.3 KB |
 | `test/fixtures/car-showingtime/202605-0TC.htm` | 1.1 KB |
@@ -2353,45 +2343,41 @@
 | `test/fixtures/predictor-policy.cjs` | 1.5 KB |
 | `test/fixtures/workflow-cancelled-runs.json` | 2.5 KB |
 | `test/flood-zones-coverage.test.js` | 7.2 KB |
-| `test/fmr-benchmark-wording.test.mjs` | 3.5 KB |
-| `test/for-sale-example-label.test.js` | 2.1 KB |
+| `test/fmr-benchmark-wording.test.mjs` | 3.8 KB |
 | `test/for-sale-rental-only.test.mjs` | 9.2 KB |
-| `test/for-sale-study-follows-jurisdiction.test.mjs` | 34.8 KB |
-| `test/forecast-error-band.test.js` | 9.8 KB |
+| `test/for-sale-study-follows-jurisdiction.test.mjs` | 35.2 KB |
+| `test/forecast-error-band.test.js` | 10.1 KB |
 | `test/foreclosure-performance.test.js` | 6.8 KB |
 | `test/forest-service-leases-brief.test.mjs` | 8.2 KB |
-| `test/forsale-capture.test.js` | 11.8 KB |
 | `test/fred-commodities-config.test.js` | 4.8 KB |
 | `test/fred-series-label-agreement.test.js` | 5.2 KB |
 | `test/freshness-gates-run-first.test.mjs` | 7.9 KB |
 | `test/freshness-guard-dirty-tree.test.js` | 12.5 KB |
-| `test/funding-context-card.test.js` | 14.2 KB |
-| `test/funding-eligibility-claims.test.js` | 13.6 KB |
-| `test/funding-fit.test.js` | 12.5 KB |
+| `test/funding-context-card.test.js` | 14.4 KB |
+| `test/funding-eligibility-claims.test.js` | 13.8 KB |
+| `test/funding-fit.test.js` | 12.6 KB |
 | `test/funding-links-land-on-funding.test.js` | 2.0 KB |
 | `test/funding-rounds-clock.test.js` | 4.6 KB |
 | `test/funding-vs-need.test.mjs` | 20.6 KB |
-| `test/generated-change-can-wait.test.mjs` | 9.4 KB |
+| `test/generated-change-can-wait.test.mjs` | 9.7 KB |
 | `test/geo-config-county-consistency.test.js` | 2.7 KB |
-| `test/geography-naming.test.js` | 22.7 KB |
 | `test/geography-registry-phantoms.test.js` | 6.4 KB |
 | `test/glossary-list.test.js` | 9.4 KB |
 | `test/glossary-reaches-rendered-content.test.js` | 7.2 KB |
 | `test/glossary-rerender.test.js` | 4.9 KB |
-| `test/glossary-skips-hidden-text.test.js` | 7.8 KB |
 | `test/glossary-skips-svg-text.test.js` | 4.2 KB |
 | `test/glossary-style.test.js` | 7.9 KB |
 | `test/glossary-sync.test.mjs` | 2.9 KB |
 | `test/green-building-guide.test.mjs` | 36.2 KB |
 | `test/growth-balance-brief.test.mjs` | 6.6 KB |
 | `test/growth-figure-agrees.test.js` | 15.7 KB |
-| `test/guided-path-a11y.test.js` | 3.4 KB |
-| `test/guided-path-enters-the-chapters.test.mjs` | 10.9 KB |
+| `test/guided-path-a11y.test.js` | 3.5 KB |
+| `test/guided-path-enters-the-chapters.test.mjs` | 11.6 KB |
 | `test/guided-path-forward-and-doc.test.mjs` | 5.1 KB |
 | `test/guided-path-product-routes.test.js` | 19.4 KB |
-| `test/guides-open-in-hub.test.mjs` | 22.1 KB |
-| `test/hamilton-perry-option.test.js` | 17.7 KB |
-| `test/headship-held-option.test.js` | 13.5 KB |
+| `test/guides-open-in-hub.test.mjs` | 22.6 KB |
+| `test/hamilton-perry-option.test.js` | 18.0 KB |
+| `test/headship-held-option.test.js` | 13.8 KB |
 | `test/helpers/ci-wiring.js` | 2.5 KB |
 | `test/helpers/deal-calculator-page.cjs` | 5.1 KB |
 | `test/helpers/deal-engine-b1-expected.cjs` | 3.7 KB |
@@ -2404,10 +2390,11 @@
 | `test/helpers/deal-engine-page.cjs` | 1.9 KB |
 | `test/helpers/jsdom-page.cjs` | 2.0 KB |
 | `test/helpers/jspdf-mock.cjs` | 3.1 KB |
+| `test/helpers/member-code.js` | 2.8 KB |
 | `test/helpers/render-home.js` | 11.7 KB |
 | `test/helpers/share-link.cjs` | 655 B |
 | `test/historical-trends-real-data.test.js` | 16.6 KB |
-| `test/hmda-lookup.test.js` | 6.9 KB |
+| `test/hmda-lookup.test.js` | 7.4 KB |
 | `test/hmda-trend-and-chas-badge.test.js` | 4.8 KB |
 | `test/hna-acs-var-coverage.test.js` | 4.1 KB |
 | `test/hna-age-and-growth-labels.test.js` | 9.2 KB |
@@ -2415,11 +2402,10 @@
 | `test/hna-assumption-defaults.test.js` | 10.7 KB |
 | `test/hna-build-rebase-recovery.test.js` | 8.3 KB |
 | `test/hna-car-loader.test.js` | 5.5 KB |
-| `test/hna-cdp-deep-link.test.js` | 8.2 KB |
+| `test/hna-cdp-deep-link.test.js` | 8.6 KB |
 | `test/hna-chapter-handoff.test.mjs` | 11.3 KB |
 | `test/hna-chas-rerender.test.js` | 2.3 KB |
 | `test/hna-chas-vintage-disclosure.test.js` | 5.4 KB |
-| `test/hna-comparison-place-cost-burden.test.js` | 3.9 KB |
 | `test/hna-county-comparison.test.js` | 9.4 KB |
 | `test/hna-county-scope-disclosures.test.js` | 4.2 KB |
 | `test/hna-decade-trend-source-copy.test.js` | 14.7 KB |
@@ -2430,7 +2416,7 @@
 | `test/hna-export-binding-browser.test.js` | 12.7 KB |
 | `test/hna-export-matches-screen.test.js` | 76.0 KB |
 | `test/hna-extended-fetch-tenure.test.js` | 2.5 KB |
-| `test/hna-functionality-check.js` | 64.6 KB |
+| `test/hna-functionality-check.js` | 65.1 KB |
 | `test/hna-gap-summary-sources.test.js` | 5.1 KB |
 | `test/hna-geography-provenance.test.js` | 6.2 KB |
 | `test/hna-home-value-absence.test.js` | 4.8 KB |
@@ -2459,14 +2445,11 @@
 | `test/hna-provenance-disclosure.test.js` | 4.0 KB |
 | `test/hna-qct-dda-unavailable.test.js` | 11.0 KB |
 | `test/hna-race-ethnicity-dp05.test.js` | 4.4 KB |
-| `test/hna-ranking-index.test.js` | 23.5 KB |
-| `test/hna-ranking-low-evidence-badge.test.js` | 6.4 KB |
 | `test/hna-reading-path.test.js` | 5.3 KB |
 | `test/hna-rent-burden-bins.test.js` | 3.6 KB |
 | `test/hna-rent-burden-counts.test.js` | 7.9 KB |
 | `test/hna-saved-scenario-matches-builder.test.js` | 16.7 KB |
 | `test/hna-scenario-builder-saved.test.js` | 8.1 KB |
-| `test/hna-scope-badges.test.js` | 5.5 KB |
 | `test/hna-scorecard-missing-band.test.js` | 2.1 KB |
 | `test/hna-scorecard-small-place.test.js` | 4.9 KB |
 | `test/hna-section-rail.test.js` | 8.8 KB |
@@ -2484,13 +2467,13 @@
 | `test/home-jurisdiction-search.test.js` | 10.5 KB |
 | `test/home-need-map-legend-colors.test.js` | 4.1 KB |
 | `test/home-step-cards-match-destinations.test.js` | 5.7 KB |
-| `test/home-value-integrity.test.mjs` | 19.1 KB |
+| `test/home-value-integrity.test.mjs` | 19.4 KB |
 | `test/homeownership-programs.test.js` | 9.0 KB |
 | `test/homepage-claims.test.js` | 24.4 KB |
 | `test/homepage-job-routing.test.js` | 15.0 KB |
 | `test/homepage-snapshot.test.js` | 16.8 KB |
 | `test/homes-short-agreement.test.js` | 4.4 KB |
-| `test/housekeeping-neutral-defaults.test.js` | 6.2 KB |
+| `test/housekeeping-neutral-defaults.test.js` | 6.4 KB |
 | `test/housing-events-and-brief-news.test.mjs` | 9.4 KB |
 | `test/housing-help.test.js` | 4.4 KB |
 | `test/housing-need-face-validity.test.mjs` | 27.3 KB |
@@ -2500,38 +2483,36 @@
 | `test/housing-type-need-family.test.js` | 4.0 KB |
 | `test/housing-type-need-middle-income.test.js` | 6.0 KB |
 | `test/hub-data-files-ship.test.mjs` | 5.1 KB |
-| `test/hud-designation-year.test.js` | 5.5 KB |
-| `test/hud-egis.test.js` | 23.9 KB |
+| `test/hud-designation-year.test.js` | 5.7 KB |
+| `test/hud-egis.test.js` | 24.1 KB |
 | `test/hud-fetch-hardening.test.py` | 2.8 KB |
 | `test/hud-home-rent-limits.test.js` | 3.2 KB |
 | `test/hud-lihtc-match.test.js` | 3.9 KB |
 | `test/hud-s8-contracts.test.js` | 5.0 KB |
 | `test/hud-subsidized-history.test.mjs` | 2.1 KB |
-| `test/hud-vintage-labels-sync.test.mjs` | 6.3 KB |
+| `test/hud-vintage-labels-sync.test.mjs` | 7.1 KB |
 | `test/hud-zip-tract-crosswalk.test.js` | 3.2 KB |
-| `test/input-provenance.test.js` | 6.4 KB |
+| `test/input-provenance.test.js` | 6.6 KB |
 | `test/insights-agreement.test.mjs` | 5.3 KB |
 | `test/insights-market-pulse.test.mjs` | 7.5 KB |
 | `test/insights-nav-labels.test.mjs` | 7.6 KB |
-| `test/insights-workflow-links.test.js` | 10.2 KB |
+| `test/insights-workflow-links.test.js` | 10.5 KB |
 | `test/integration/analytics.test.js` | 4.7 KB |
 | `test/integration/economic-indicators.test.js` | 12.2 KB |
-| `test/integration/hna-ranking.test.js` | 12.4 KB |
 | `test/integration/housing-needs-assessment.test.js` | 34.7 KB |
-| `test/integration/market-analysis.test.js` | 4.9 KB |
 | `test/integration/projections.test.js` | 15.7 KB |
 | `test/inventory-mtime-sync.test.js` | 26.5 KB |
 | `test/inventory-sync-push.test.js` | 15.7 KB |
+| `test/jurisdiction-boundaries.test.js` | 8.8 KB |
 | `test/jurisdiction-metrics-digest.test.js` | 44.6 KB |
 | `test/jurisdiction-picker-hidden-card.test.js` | 3.8 KB |
 | `test/jurisdiction-return-trip.test.mjs` | 10.6 KB |
 | `test/jurisdiction-saved-on-pick.test.mjs` | 6.1 KB |
-| `test/jurisdiction-select-search.test.js` | 8.9 KB |
+| `test/jurisdiction-select-search.test.js` | 9.3 KB |
 | `test/kalshi-signing-and-write.test.js` | 11.7 KB |
 | `test/keyless-census-is-not-attempted.test.mjs` | 5.5 KB |
 | `test/land-banking-awards.test.mjs` | 37.9 KB |
 | `test/land-comps.test.js` | 8.4 KB |
-| `test/land-disposition.test.js` | 8.0 KB |
 | `test/land-value-ask.test.js` | 2.2 KB |
 | `test/leading-signals.test.mjs` | 4.8 KB |
 | `test/lighthouse-audit.js` | 4.6 KB |
@@ -2539,7 +2520,6 @@
 | `test/lihtc-deal-predictor-backtest.test.js` | 6.0 KB |
 | `test/lihtc-deal-predictor.test.js` | 15.4 KB |
 | `test/lihtc-guide-accuracy.test.js` | 5.9 KB |
-| `test/lihtc-opportunity-finder-zori-capture.test.js` | 8.8 KB |
 | `test/lihtc-practice-claims.test.js` | 5.9 KB |
 | `test/lihtc-project-size.test.js` | 6.8 KB |
 | `test/livability-brief.test.mjs` | 10.9 KB |
@@ -2549,36 +2529,28 @@
 | `test/local-players.test.mjs` | 7.2 KB |
 | `test/local-resources-discovery.test.js` | 8.0 KB |
 | `test/local-resources-entry-completeness.test.js` | 3.3 KB |
-| `test/lodes-tract-od.test.js` | 5.6 KB |
-| `test/lof-lazy-oz.test.js` | 1.4 KB |
+| `test/lodes-tract-od.test.js` | 5.9 KB |
 | `test/map-container-resize.test.js` | 3.1 KB |
-| `test/map-pane-order.test.js` | 3.6 KB |
-| `test/market-analysis-hub-page.test.mjs` | 73.8 KB |
 | `test/market-construction.test.js` | 6.5 KB |
 | `test/market-direction-tab.test.mjs` | 25.6 KB |
-| `test/market-geography-binding.test.mjs` | 17.9 KB |
-| `test/market-jurisdiction-clears.test.js` | 22.2 KB |
-| `test/market-site-point-persisted.test.js` | 11.5 KB |
-| `test/market-study-page.test.js` | 28.9 KB |
-| `test/market-study-report.test.js` | 30.6 KB |
+| `test/market-study-page.test.js` | 29.5 KB |
 | `test/market-types.test.mjs` | 10.9 KB |
 | `test/mcm-palette.test.js` | 1.2 KB |
 | `test/member-chrome-popups.test.mjs` | 4.9 KB |
-| `test/member-short-pages.test.mjs` | 9.8 KB |
+| `test/member-short-pages.test.mjs` | 10.2 KB |
 | `test/member-sign-in.test.mjs` | 8.9 KB |
 | `test/messaging-need-not-erased.test.js` | 10.4 KB |
 | `test/methodology-registry.test.js` | 2.7 KB |
-| `test/methods-spec-sources.test.mjs` | 6.3 KB |
 | `test/metric-semantics-wording.test.js` | 5.4 KB |
-| `test/metric-trust-map-metadata.test.js` | 1.6 KB |
-| `test/metric-truth-crosssurface.test.js` | 8.2 KB |
+| `test/metric-trust-map-metadata.test.js` | 1.7 KB |
+| `test/metric-truth-crosssurface.test.js` | 8.5 KB |
 | `test/mi-supply-co-vs-national.test.js` | 3.9 KB |
 | `test/minify-scripts.test.mjs` | 3.0 KB |
-| `test/mix-check-recommenders.test.mjs` | 16.1 KB |
+| `test/mix-check-recommenders.test.mjs` | 16.4 KB |
 | `test/mix-check.test.mjs` | 9.8 KB |
 | `test/mobile-overflow-css-rules-present.test.js` | 5.6 KB |
 | `test/money-input.test.js` | 12.4 KB |
-| `test/mortgage-rate-one-source.test.js` | 12.7 KB |
+| `test/mortgage-rate-one-source.test.js` | 13.3 KB |
 | `test/navigation-paths.test.js` | 555 B |
 | `test/navigation-pill-label.test.js` | 2.7 KB |
 | `test/navigation-reaches-every-page.test.mjs` | 6.7 KB |
@@ -2588,19 +2560,15 @@
 | `test/news-local-line-matches-old-page.test.js` | 4.7 KB |
 | `test/next-step-link.test.js` | 9.0 KB |
 | `test/nhgis-regions-history.test.mjs` | 3.7 KB |
-| `test/nhpd-coverage.test.js` | 14.1 KB |
+| `test/nhpd-coverage.test.js` | 15.1 KB |
 | `test/nlihc-out-of-reach.test.mjs` | 4.7 KB |
-| `test/no-synthesized-chfa-awards.test.js` | 4.5 KB |
+| `test/no-synthesized-chfa-awards.test.js` | 4.7 KB |
 | `test/nodemailer-v9-smoke.test.js` | 1.0 KB |
 | `test/notify-cancelled-outcome.test.js` | 3.5 KB |
 | `test/old-pages-forward.test.mjs` | 25.0 KB |
 | `test/one-canonical-step-sequence.test.mjs` | 6.2 KB |
-| `test/opportunity-finder-verifier-source.test.mjs` | 2.3 KB |
-| `test/opportunity-zones-data.test.js` | 4.1 KB |
 | `test/orphan-nav-cleanup.test.js` | 3.7 KB |
-| `test/osm-amenities-count-by-type.test.js` | 1.9 KB |
-| `test/osm-amenities-transit-basis.test.js` | 7.8 KB |
-| `test/osm-buildings-not-zoning.test.js` | 2.4 KB |
+| `test/osm-buildings-not-zoning.test.js` | 2.7 KB |
 | `test/ownership-answer-leads.test.js` | 6.4 KB |
 | `test/ownership-decision-chain.test.js` | 8.2 KB |
 | `test/ownership-finance.test.js` | 23.3 KB |
@@ -2608,20 +2576,17 @@
 | `test/ownership-rental-separation.test.js` | 16.6 KB |
 | `test/ownership-resale.test.js` | 20.3 KB |
 | `test/package-4-user-visible.test.js` | 7.8 KB |
-| `test/page-consistency.test.js` | 6.5 KB |
+| `test/page-consistency.test.js` | 6.7 KB |
 | `test/page-dates.test.mjs` | 11.3 KB |
 | `test/page-pdf.test.mjs` | 10.9 KB |
 | `test/pages-availability-check.js` | 19.5 KB |
 | `test/pages-deploy-watchdog.test.js` | 10.7 KB |
-| `test/paper-figures-fresh.test.js` | 21.0 KB |
-| `test/paper-names-its-author.test.mjs` | 5.7 KB |
-| `test/paper-typed-facts.test.mjs` | 12.0 KB |
+| `test/paper-figures-fresh.test.js` | 21.6 KB |
+| `test/paper-names-its-author.test.mjs` | 6.2 KB |
+| `test/paper-typed-facts.test.mjs` | 12.6 KB |
 | `test/parcel-source-honesty.test.js` | 5.4 KB |
-| `test/past-migration-option.test.js` | 18.6 KB |
+| `test/past-migration-option.test.js` | 18.8 KB |
 | `test/pbv-by-pha.test.mjs` | 2.4 KB |
-| `test/peer-benchmark-missing-score.test.js` | 4.5 KB |
-| `test/peer-benchmark-not-funded.test.js` | 8.6 KB |
-| `test/percentile-agrees-with-rank.test.mjs` | 5.1 KB |
 | `test/perf-deep-dive-lazy-tract.test.js` | 1.1 KB |
 | `test/permit-declared-value.test.mjs` | 5.9 KB |
 | `test/phantom-alias-no-orphans.test.js` | 3.3 KB |
@@ -2640,56 +2605,36 @@
 | `test/place-profile-format.test.mjs` | 7.8 KB |
 | `test/places-hub-port.test.js` | 9.5 KB |
 | `test/planned-sources-are-not-unknown.test.js` | 8.1 KB |
-| `test/pma-affordable-supply-label.test.js` | 3.0 KB |
-| `test/pma-affordable-supply-units.test.js` | 9.1 KB |
-| `test/pma-area-towns.test.js` | 6.7 KB |
-| `test/pma-barrier-aware.test.js` | 8.0 KB |
-| `test/pma-barrier-data.test.js` | 6.5 KB |
-| `test/pma-boundary-clear-race.test.js` | 3.1 KB |
-| `test/pma-capture-denominator.test.js` | 16.3 KB |
-| `test/pma-capture-naming.test.js` | 12.1 KB |
+| `test/pma-affordable-supply-label.test.js` | 3.2 KB |
+| `test/pma-affordable-supply-units.test.js` | 9.5 KB |
+| `test/pma-barrier-data.test.js` | 6.8 KB |
 | `test/pma-chfa-qualified-renters.test.js` | 22.1 KB |
-| `test/pma-commute-context.test.js` | 8.0 KB |
-| `test/pma-commute-shaped.test.js` | 8.2 KB |
-| `test/pma-competitive-set.test.js` | 13.0 KB |
-| `test/pma-confidence.test.js` | 9.1 KB |
+| `test/pma-competitive-set.test.js` | 13.2 KB |
 | `test/pma-flood-absence.test.js` | 4.7 KB |
-| `test/pma-full-metadata-schedule.test.js` | 3.6 KB |
-| `test/pma-homes-aware-share.test.js` | 5.8 KB |
-| `test/pma-map-integrity.test.js` | 2.3 KB |
-| `test/pma-methodology-language.test.js` | 4.4 KB |
+| `test/pma-map-integrity.test.js` | 2.5 KB |
+| `test/pma-methodology-language.test.js` | 4.7 KB |
 | `test/pma-narrative-claims.test.js` | 7.7 KB |
-| `test/pma-natural-features.test.js` | 16.9 KB |
-| `test/pma-own-town.test.js` | 4.7 KB |
-| `test/pma-pipeline-stage.test.js` | 11.8 KB |
-| `test/pma-primary-score.test.js` | 4.4 KB |
 | `test/pma-real-schools.test.js` | 6.7 KB |
-| `test/pma-scoring.test.js` | 31.8 KB |
-| `test/pma-small-area-confidence.test.js` | 1.9 KB |
-| `test/pma-suppressed-acs-not-zero.test.js` | 17.7 KB |
-| `test/pma-tract-display.test.js` | 8.4 KB |
-| `test/pma-tract-picker-load-state.test.js` | 11.1 KB |
-| `test/pma-transit-stops.test.js` | 30.4 KB |
+| `test/pma-scoring.test.js` | 32.9 KB |
+| `test/pma-suppressed-acs-not-zero.test.js` | 18.6 KB |
+| `test/pma-tract-display.test.js` | 8.7 KB |
+| `test/pma-transit-stops.test.js` | 32.0 KB |
 | `test/pma-transit.test.js` | 15.9 KB |
-| `test/pma-utility-not-measured.test.js` | 2.3 KB |
-| `test/pma-vacancy-zero-overlap.test.js` | 2.2 KB |
-| `test/pma-workplaces.test.mjs` | 4.3 KB |
 | `test/pmi-gate-is-one-rule.test.mjs` | 11.2 KB |
 | `test/policy-briefs-curated.test.js` | 70.8 KB |
 | `test/policy-data-currency.test.js` | 3.2 KB |
-| `test/policy-page-currency.test.mjs` | 6.0 KB |
+| `test/policy-page-currency.test.mjs` | 6.3 KB |
 | `test/policy-review-status.test.mjs` | 11.5 KB |
 | `test/policy-timeline-series.test.js` | 23.9 KB |
 | `test/policy-watch-rail.test.mjs` | 13.7 KB |
 | `test/polymarket-resolved.test.js` | 25.3 KB |
 | `test/predictor-policy-browser.test.js` | 8.6 KB |
-| `test/predictor-policy.test.js` | 4.1 KB |
-| `test/preservation.test.js` | 16.8 KB |
+| `test/predictor-policy.test.js` | 4.5 KB |
+| `test/preservation.test.js` | 17.3 KB |
 | `test/pro-forma.test.js` | 2.9 KB |
 | `test/production-figure-names-its-reading.test.js` | 11.9 KB |
 | `test/production-need-counts-the-workforce.test.mjs` | 8.8 KB |
 | `test/production-read-names-both-parts.test.js` | 3.9 KB |
-| `test/project-scenario.test.js` | 10.4 KB |
 | `test/project-teams.test.mjs` | 5.6 KB |
 | `test/projection-snapshots/baseline.json` | 2.9 KB |
 | `test/prop123-administration.test.js` | 7.9 KB |
@@ -2700,15 +2645,15 @@
 | `test/property-websites.test.js` | 5.6 KB |
 | `test/provenance-label.test.js` | 2.2 KB |
 | `test/public-build-metadata.test.mjs` | 13.5 KB |
-| `test/public-chrome.test.mjs` | 5.0 KB |
+| `test/public-chrome.test.mjs` | 5.3 KB |
 | `test/public-config-no-secrets.test.js` | 4.8 KB |
 | `test/public-employers.test.mjs` | 3.2 KB |
-| `test/public-facing-numbers.test.js` | 11.9 KB |
+| `test/public-facing-numbers.test.js` | 12.5 KB |
 | `test/public-jobs.test.mjs` | 4.4 KB |
 | `test/public-land-contract.test.js` | 9.3 KB |
 | `test/qa-recent-changes.js` | 22.3 KB |
-| `test/qap-tod-points.test.js` | 16.6 KB |
-| `test/qct-dda-designation-unknown.test.js` | 10.0 KB |
+| `test/qap-tod-points.test.js` | 17.0 KB |
+| `test/qct-dda-designation-unknown.test.js` | 10.2 KB |
 | `test/qct-dda-embedded-agreement.test.js` | 8.3 KB |
 | `test/qct-dda-same-origin.test.js` | 3.1 KB |
 | `test/quality-gate.test.js` | 8.7 KB |
@@ -2720,25 +2665,24 @@
 | `test/ranking-scenarios.test.js` | 3.1 KB |
 | `test/rebuild-derived-chain.test.mjs` | 8.9 KB |
 | `test/recommendation-burden-vintages.test.js` | 2.0 KB |
-| `test/recommendation-leads-with-the-conclusion.test.mjs` | 36.0 KB |
+| `test/recommendation-leads-with-the-conclusion.test.mjs` | 36.6 KB |
 | `test/recommendation-transit-zone.test.mjs` | 13.6 KB |
 | `test/redfin-place-market-tracker.test.js` | 4.8 KB |
 | `test/region-membership.test.js` | 4.0 KB |
 | `test/registry-cross-county-consistency.test.js` | 1.8 KB |
-| `test/regrid-cache-honesty.test.js` | 8.5 KB |
+| `test/regrid-cache-honesty.test.js` | 9.0 KB |
 | `test/rendered-absence-not-zero.test.js` | 4.2 KB |
 | `test/rent-burden-proxy-movement.test.js` | 6.1 KB |
-| `test/rent-ceiling-regime.test.js` | 18.0 KB |
+| `test/rent-ceiling-regime.test.js` | 18.2 KB |
 | `test/rent-formula-single-source.test.js` | 7.8 KB |
 | `test/rent-income-history.test.js` | 5.4 KB |
 | `test/rent-limit-programs.test.js` | 11.1 KB |
-| `test/rent-schedule.test.js` | 25.5 KB |
+| `test/rent-schedule.test.js` | 26.5 KB |
 | `test/rent-vs-buy-breakeven.test.js` | 4.1 KB |
 | `test/renter-household-size.test.js` | 2.1 KB |
 | `test/repo-private-data.test.mjs` | 13.5 KB |
-| `test/report-text-cleanup.test.js` | 3.1 KB |
+| `test/report-text-cleanup.test.js` | 3.4 KB |
 | `test/required-fetch-preserves-data.test.js` | 5.3 KB |
-| `test/resale-waterfall.test.js` | 11.9 KB |
 | `test/research-brief.test.mjs` | 20.7 KB |
 | `test/research-catalog.test.mjs` | 8.9 KB |
 | `test/research-journal.test.mjs` | 9.7 KB |
@@ -2748,35 +2692,30 @@
 | `test/run-ci-suite.test.mjs` | 6.2 KB |
 | `test/runtime-contrast-scanner-errors.test.mjs` | 7.7 KB |
 | `test/runtime-contrast-scanner-fixtures.test.mjs` | 8.1 KB |
-| `test/sale-price-evidence-is-named.test.mjs` | 16.3 KB |
-| `test/scenario-baseline-reproduces-sdo.test.js` | 12.6 KB |
-| `test/scenario-builder-loaded-geography.test.js` | 11.1 KB |
-| `test/scenario-presets-shared.test.js` | 5.7 KB |
+| `test/scenario-baseline-reproduces-sdo.test.js` | 12.8 KB |
+| `test/scenario-builder-loaded-geography.test.js` | 11.8 KB |
+| `test/scenario-presets-shared.test.js` | 6.0 KB |
 | `test/second-homes-str.test.mjs` | 9.5 KB |
-| `test/semantic-label-guard.test.js` | 5.1 KB |
+| `test/semantic-label-guard.test.js` | 5.4 KB |
 | `test/send-test-email.js` | 6.2 KB |
 | `test/sentence-case.test.js` | 6.9 KB |
-| `test/shared-equity-brief.test.mjs` | 5.8 KB |
-| `test/shared-equity-lifecycle.test.js` | 20.3 KB |
-| `test/shared-money-format.test.js` | 6.8 KB |
-| `test/shared-parts.test.js` | 17.3 KB |
+| `test/shared-equity-brief.test.mjs` | 6.1 KB |
+| `test/shared-money-format.test.js` | 7.3 KB |
+| `test/shared-parts.test.js` | 17.4 KB |
 | `test/signals-that-cry-wolf.test.mjs` | 8.1 KB |
 | `test/site-analytics-and-crawlers.test.js` | 7.9 KB |
-| `test/site-comparison-null-score.test.js` | 7.2 KB |
-| `test/site-comparison-save.test.js` | 8.7 KB |
 | `test/site-figures-sync.test.mjs` | 5.8 KB |
 | `test/site-icons.test.mjs` | 2.0 KB |
 | `test/site-name-agreement.test.js` | 2.5 KB |
-| `test/site-qct-dda-evidence.test.js` | 19.1 KB |
-| `test/site-review-build-pause-regressions.test.js` | 10.3 KB |
-| `test/site-score-flood-input.test.js` | 9.3 KB |
+| `test/site-qct-dda-evidence.test.js` | 19.5 KB |
+| `test/site-review-build-pause-regressions.test.js` | 10.5 KB |
 | `test/site-search.test.mjs` | 6.9 KB |
-| `test/site-transit-evidence.test.js` | 14.9 KB |
-| `test/smoke-f139.test.js` | 14.8 KB |
-| `test/smoke-fmr.test.js` | 10.9 KB |
-| `test/smoke-market-analysis.test.js` | 40.1 KB |
-| `test/smoke.test.js` | 10.1 KB |
-| `test/soft-funding-availability.test.js` | 5.1 KB |
+| `test/site-transit-evidence.test.js` | 15.4 KB |
+| `test/smoke-f139.test.js` | 15.2 KB |
+| `test/smoke-fmr.test.js` | 11.3 KB |
+| `test/smoke-market-analysis.test.js` | 43.1 KB |
+| `test/smoke.test.js` | 10.3 KB |
+| `test/soft-funding-availability.test.js` | 5.5 KB |
 | `test/soft-funding-terms.test.js` | 7.9 KB |
 | `test/soft-funding-tracker.test.js` | 16.8 KB |
 | `test/source-badge-dated.test.js` | 3.0 KB |
@@ -2789,15 +2728,15 @@
 | `test/state-housing-laws.test.js` | 6.0 KB |
 | `test/state-housing-study-brief.test.mjs` | 5.4 KB |
 | `test/step-count-agreement.test.mjs` | 11.1 KB |
-| `test/step-count.test.js` | 8.0 KB |
-| `test/step-labels-agree.test.mjs` | 7.3 KB |
+| `test/step-count.test.js` | 8.1 KB |
+| `test/step-labels-agree.test.mjs` | 7.6 KB |
 | `test/stewardship-providers.test.js` | 3.8 KB |
 | `test/subject-project-linked-place.test.js` | 4.0 KB |
 | `test/sunday-digest.test.mjs` | 3.3 KB |
 | `test/table-export-rendered.test.js` | 16.2 KB |
-| `test/table-export.test.js` | 27.0 KB |
+| `test/table-export.test.js` | 27.3 KB |
 | `test/table-header-tips.test.js` | 9.2 KB |
-| `test/table-sort.test.js` | 19.8 KB |
+| `test/table-sort.test.js` | 20.3 KB |
 | `test/tariffs-brief.test.mjs` | 19.9 KB |
 | `test/tax-credit-equity-markets.test.js` | 13.5 KB |
 | `test/tax-credit-insights-data.test.js` | 4.4 KB |
@@ -2806,15 +2745,11 @@
 | `test/test-serverless-endpoints.js` | 2.2 KB |
 | `test/test-vendor-console-errors.js` | 1.5 KB |
 | `test/test_bps_and_status_freshness.py` | 10.8 KB |
-| `test/test_environmental_screening.js` | 19.7 KB |
 | `test/test_fetch_epa_environmental.py` | 10.3 KB |
 | `test/test_fetch_fred_data.py` | 4.2 KB |
 | `test/test_fmr_flatten_guard.py` | 11.2 KB |
-| `test/test_hna_market_bridge.js` | 14.6 KB |
-| `test/test_housing_needs_fit_analyzer.js` | 12.7 KB |
 | `test/test_legislative_tracker.js` | 10.7 KB |
 | `test/test_lihtc_deal_predictor.js` | 21.7 KB |
-| `test/test_public_land_overlay.js` | 12.0 KB |
 | `test/test_qcew_annual_slice.py` | 8.9 KB |
 | `test/test_realtor_inventory_co.py` | 6.3 KB |
 | `test/test_soft_funding_tracker.js` | 13.5 KB |
@@ -2826,34 +2761,32 @@
 | `test/tract-geometry-integrity.test.js` | 18.0 KB |
 | `test/tract-market-reasons.test.js` | 6.0 KB |
 | `test/tract-point-placement.test.js` | 2.2 KB |
-| `test/transit-stops-consumers.test.js` | 10.5 KB |
-| `test/transit-zone-absence.test.mjs` | 37.6 KB |
-| `test/transit-zone-funding-line.test.js` | 27.9 KB |
+| `test/transit-stops-consumers.test.js` | 10.8 KB |
+| `test/transit-zone-absence.test.mjs` | 38.4 KB |
+| `test/transit-zone-funding-line.test.js` | 28.7 KB |
 | `test/transit-zone-map.test.js` | 7.2 KB |
-| `test/transit-zone.test.js` | 40.2 KB |
-| `test/travel-time-matrix.test.js` | 7.2 KB |
+| `test/transit-zone.test.js` | 40.6 KB |
+| `test/travel-time-matrix.test.js` | 7.6 KB |
 | `test/ui-audit-clean.test.js` | 4.3 KB |
 | `test/undercount-fixes.test.mjs` | 7.6 KB |
-| `test/unit-mix-validation.test.js` | 4.7 KB |
+| `test/unit-mix-validation.test.js` | 5.1 KB |
 | `test/unit-suffix-convention.test.js` | 6.6 KB |
 | `test/unit/cohort-component-model.test.js` | 11.5 KB |
-| `test/unit/fema-flood.test.js` | 14.7 KB |
 | `test/unit/pma-barriers.test.js` | 4.0 KB |
-| `test/unit/pma-commuting.test.js` | 8.1 KB |
+| `test/unit/pma-commuting.test.js` | 8.3 KB |
 | `test/unit/pma-competitive-set.test.js` | 10.0 KB |
 | `test/unit/pma-employment-centers.test.js` | 15.9 KB |
 | `test/unit/pma-infrastructure.test.js` | 5.8 KB |
 | `test/unit/pma-justification.test.js` | 8.6 KB |
-| `test/unit/pma-opportunities.test.js` | 17.3 KB |
+| `test/unit/pma-opportunities.test.js` | 18.8 KB |
 | `test/unit/pma-schools.test.js` | 5.0 KB |
 | `test/unit/pma-transit.test.js` | 5.0 KB |
 | `test/unit/scenario-storage.test.js` | 13.7 KB |
-| `test/unit/site-selection-score.test.js` | 30.2 KB |
 | `test/unwired-suite.test.js` | 10.7 KB |
 | `test/upstream-vintage-watch.test.mjs` | 14.2 KB |
 | `test/url-health-policy.test.mjs` | 13.9 KB |
-| `test/utility-allowance-absence.test.mjs` | 10.9 KB |
-| `test/utility-allowance-basis.test.js` | 18.8 KB |
+| `test/utility-allowance-absence.test.mjs` | 11.2 KB |
+| `test/utility-allowance-basis.test.js` | 19.3 KB |
 | `test/vacancy-tax-brief.test.mjs` | 9.1 KB |
 | `test/validate-site.js` | 9.6 KB |
 | `test/verify-script-loads.js` | 2.0 KB |
@@ -2867,18 +2800,16 @@
 | `test/website-monitor-utils.js` | 3.6 KB |
 | `test/website-monitor.js` | 3.2 KB |
 | `test/website-monitor.test.js` | 7.4 KB |
-| `test/whats-near.test.js` | 5.9 KB |
 | `test/workflow-next-action-prerequisites.test.js` | 9.0 KB |
 | `test/workflow-outcome-monitor.test.js` | 57.9 KB |
 | `test/workflow-push-dispatches-deploy.test.js` | 7.0 KB |
-| `test/workflow-rail-circles.test.mjs` | 4.3 KB |
-| `test/workflow-rail-truthful.test.js` | 7.4 KB |
+| `test/workflow-rail-circles.test.mjs` | 4.5 KB |
 | `test/workflow-state-set-jurisdiction.test.js` | 8.9 KB |
 | `test/workflows-rebuild-derived-chain.test.mjs` | 11.6 KB |
 | `test/workforce-gap-is-job-based.test.mjs` | 16.5 KB |
 | `test/workforce-housing-brief.test.mjs` | 7.9 KB |
 | `test/working-paper-download.test.js` | 4.9 KB |
-| `test/xss-comparison-surfaces.test.js` | 14.8 KB |
+| `test/xss-comparison-surfaces.test.js` | 15.1 KB |
 | `test/xss-data-quality.test.js` | 5.2 KB |
 | `test/xss-hmda-lookup.test.js` | 1.6 KB |
 | `test/xss-navigation.test.js` | 3.7 KB |
@@ -2944,7 +2875,7 @@
 | `tests/test_market_construction.py` | 13.3 KB |
 | `tests/test_market_data_builder_redaction.py` | 1.8 KB |
 | `tests/test_market_direction.py` | 21.7 KB |
-| `tests/test_neighborhood_access_builder.py` | 6.0 KB |
+| `tests/test_neighborhood_access_builder.py` | 6.2 KB |
 | `tests/test_news_stories.py` | 27.5 KB |
 | `tests/test_osm_landuse_thinning.py` | 4.2 KB |
 | `tests/test_outlets.py` | 9.4 KB |
@@ -2953,7 +2884,7 @@
 | `tests/test_place_chas_coverage.py` | 5.3 KB |
 | `tests/test_place_phantom_aliases.py` | 6.3 KB |
 | `tests/test_place_projection_acs_period.py` | 3.2 KB |
-| `tests/test_pma_provenance.py` | 6.7 KB |
+| `tests/test_pma_provenance.py` | 7.3 KB |
 | `tests/test_policy_foundation.py` | 24.0 KB |
 | `tests/test_policy_timeline.py` | 2.4 KB |
 | `tests/test_policy_watch.py` | 5.7 KB |
@@ -2969,7 +2900,7 @@
 | `tests/test_story_summaries.py` | 16.9 KB |
 | `tests/test_tax_exemption_routes.py` | 4.5 KB |
 | `tests/test_transit_stop_gate.py` | 9.2 KB |
-| `tests/test_transit_stop_selection.py` | 15.9 KB |
+| `tests/test_transit_stop_selection.py` | 16.1 KB |
 | `tests/test_transit_stops_statewide.py` | 24.1 KB |
 | `tests/test_upstream_schema_check.py` | 7.7 KB |
 | `tests/test_workforce_need.py` | 8.7 KB |
