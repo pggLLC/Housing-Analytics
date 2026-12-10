@@ -144,6 +144,9 @@
   }
 
   function _renderInner(countyFips, executionType, gapAmount) {
+    // The page can be gone by the time the program data arrives (a closed tab, or a test that closes its window
+    // before the 600 ms start): then there is nothing to draw into.
+    if (!global.document) return;
     var SFT = global.SoftFundingTracker;
     if (!SFT || !SFT.isLoaded()) return;
 
@@ -311,6 +314,7 @@
   /* ── Init: load data and listen for deal calc changes ───────────── */
 
   function init() {
+    if (!global.document) return;
     _ensureLoaded().then(function () {
       // Initial render if county is already selected
       _tryRender();
@@ -324,6 +328,7 @@
   }
 
   function _tryRender() {
+    if (!global.document) return;
     // Read current state from deal calculator inputs
     var countySel = document.getElementById('dc-county-select');
     var fips = countySel ? countySel.value : null;
