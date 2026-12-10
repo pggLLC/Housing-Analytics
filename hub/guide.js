@@ -145,7 +145,7 @@
     // part becomes a card to it (Site Calculations stays: Methods does not hold those formulas), with About's own short text kept in a fold beneath, so nothing is lost.
     'about': { menu: 'data', inserts: { 'methodology': aboutToMethods('How COHO builds its figures', 'Town figures from HUD’s place file, cost burden, the seven ownership models, the scoring chain, how missing figures are handled, and why each method was chosen.') },
       diagram: cardsFrom({ from: 'core-sources', title: 'Where the data comes from' }), introTitle: 'In short', next: [{ href: '#/guide/methods', label: 'How the numbers are made \u2192' }, { href: '#/data/sources', label: 'Data sources', secondary: true }] },
-    // Written by the lab (no live page has this), from the primary sources each section links.
+    // Its words are on the site's own page (preservation-guide.html), written from the primary sources each section links.
     'preservation': {
       menu: 'opportunities', introTitle: 'Why it matters',
       facts: [
@@ -155,45 +155,8 @@
         { value: '243 homes', label: 'Preserved by CHFA\u2019s CAHP fund as of Sept 2024', source: 'CHFA, CAHP', href: 'https://www.chfainfo.com/rental-housing/multifamily-lending/affordable-housing-preservation-fund' }
       ],
       next: [{ href: '#/opportunity/preservation', label: 'Preservation inventory \u2192' }, { href: '#/deal-calculator', label: 'Test an acquisition and rehab deal', secondary: true }]
-    },
-    // Written by the lab from the primary sources each section links. The chart of towns is drawn from the
-    // public site's LODES commute file; the capture bars are A Line Flats' own figures in CHFA's narratives.
-    'commuters-capture': {
-      menu: 'policy', introTitle: 'In short',
-      facts: [
-        { value: '85%', label: 'Capture rate above which CHFA wants more data to support demand', source: 'CHFA 2027-28 QAP, p. 9', href: 'https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US' },
-        { value: '70%', label: 'Share of Durango\u2019s primary jobs held by people who live outside the city (2024)', source: 'LEHD LODES 2024', href: 'https://lehd.ces.census.gov/data/lodes/LODES8/co/od/' },
-        { value: '61%', label: 'Summit County in-commuters surveyed who would make a trade-off to live in the county', source: 'Summit County 2023 HNA, V-60', href: 'https://www.friscogov.com/wp-content/uploads/2026/04/Attachment-1_2023-Summit-County-Housing-Needs-Assessment.pdf' },
-        { value: '26.3% \u2192 21.0%', label: 'A Line Flats capture rate before and after a 25% in-migration adjustment', source: 'CHFA 2025 Round Two narratives, p. 12', href: 'https://www.chfainfo.com/getattachment/7441af58-7dec-46d2-abab-1b5ac8f19575/2025-HTC-Round-Two-Application-Narratives.pdf' }
-      ],
-      diagram: commuterCharts,
-      next: [{ href: '#/opportunity/commuting', label: 'Commuting and jobs by town \u2192' }, { href: '#/market', label: 'Run a market check', secondary: true }]
     }
   };
-
-  // Commuters and capture rates: a published capture rate with and without in-migration, then the share of
-  // jobs held by in-commuters in Colorado job centers, computed from the LODES file the commuting page reads.
-  var COMMUTE_TOWNS = ['Aspen (city)', 'Bayfield (town)', 'Breckenridge (town)', 'Buena Vista (town)', 'Durango (city)', 'Estes Park (town)', 'Glenwood Springs (city)',
-    'Gunnison (city)', 'Montrose (city)', 'Pagosa Springs (town)', 'Salida (city)', 'Steamboat Springs (city)', 'Telluride (town)'];
-  function commuterCharts() {
-    var Viz = global.LabViz, UI = global.LabUI;
-    if (!Viz || !Viz.orderedBars || !UI) return '';
-    var pct = function (v) { return v.toFixed(1) + '%'; };
-    var out = Viz.orderedBars({ title: 'A Line Flats, Denver: capture rate before and after in-migration', answer: 'Counting tenants expected from outside the market area lowered the rate by about a fifth.',
-      rows: [['Renters in the market area only', 26.3], ['With 25% in-migration', 21.0]], noShare: true, color: 'var(--c-blue)', fmt: pct,
-      source: 'CHFA 2025 Round Two Housing Tax Credit application narratives, p. 12' });
-    var s = UI.load({ commute: 'data/market/commute-strength.json' });
-    if (s.error) return out + '<p class="note">' + esc(s.error) + '</p>';
-    if (!s.data) return out + '<p role="status" class="note">Loading the commute counts\u2026</p>';
-    var places = s.data.commute.places, rows = [];
-    Object.keys(places).forEach(function (k) {
-      var p = places[k];
-      if (COMMUTE_TOWNS.indexOf(p.name) > -1 && p.jobs) rows.push([p.name.replace(/ \((city|town)\)$/, ''), Math.round(p.in_commuters / p.jobs * 1000) / 10]);
-    });
-    rows.sort(function (a, b) { return b[1] - a[1]; });
-    return out + Viz.orderedBars({ title: 'Share of a town\u2019s primary jobs held by people who live outside it, ' + s.data.commute.meta.lodes_year, answer: 'In most of these job centers, more than half the jobs go to people who drive in.',
-      rows: rows, noShare: true, color: 'var(--c-green)', fmt: pct, source: 'LEHD LODES 2024, primary jobs, homes in any state (' + esc(s.data.commute.meta.lodes_year) + ' file, COHO copy)' });
-  }
 
   // Who is involved in a typical 9% deal and what passes between them (paul, 25 Nov 2026: the old three-box picture
   // was presumptuous; name CHFA, show the syndicator, say a local housing authority is a different body, and note
