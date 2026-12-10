@@ -5,9 +5,9 @@ The Prop 123 land banking map, on two pages:
   - land-banking-awards.html (public): grantee organisations and CHFA's program
     contact only, and each town links to its public needs assessment.
   - the developer-gated Where to build page, whose section names its own contacts
-    file (data-lbm-contacts) and report link (data-lbm-report). This file names no
-    gated path, so the public build can ship it; only a page that names a contacts
-    file ever requests one.
+    file (data-lbm-contacts, for the team only) and report link (data-lbm-report). This
+    file names no gated path, so the public build can ship it; only a page that names
+    a contacts file ever requests one.
 
 Reads data/policy/prop123-land-banking-awards.json (built by
 scripts/funding/build_land_banking_awards.py from CHFA's award lists). One pin
