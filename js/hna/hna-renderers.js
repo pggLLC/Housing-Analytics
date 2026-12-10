@@ -5778,10 +5778,10 @@
   function _ownSourceWithVintage(text) {
     var source = String(text || 'source');
     if (/CHAS/i.test(source) && !/2018[–-]2022/.test(source)) {
-      if (/^CHAS$/i.test(source)) return 'HUD CHAS 2018–2022';
-      source = source.replace(/HUD CHAS/i, 'HUD CHAS 2018–2022');
+      if (/^CHAS$/i.test(source)) return 'HUD CHAS 2019–2023';
+      source = source.replace(/HUD CHAS/i, 'HUD CHAS 2019–2023');
       if (!/HUD CHAS 2018[–-]2022/i.test(source)) {
-        source = source.replace(/CHAS/i, 'CHAS 2018–2022');
+        source = source.replace(/CHAS/i, 'CHAS 2019–2023');
       }
     }
     if (/Census BPS/i.test(source) && !/2020[–-]2024/.test(source)) {
@@ -6128,9 +6128,9 @@
         '</table>' +
       '</div>' +
       '</details>' +
-      // County and place cost burden both come from the CHAS 2018–2022 release
+      // County and place cost burden both come from the CHAS 2019–2023 release
       // (place figures apportioned from tracts; see data/hna/place-chas.json).
-      '<p class="chart-source">Source: <a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noopener">HUD CHAS 2018–2022</a> (' + escHtml(source) + ')' +
+      '<p class="chart-source">Source: <a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noopener">HUD CHAS 2019–2023</a> (' + escHtml(source) + ')' +
         (home && home.source ? ' · home values: ' + escHtml(home.source) : '') +
         ' · <a href="docs/methodology/AFFORDABLE-OWNERSHIP-METHODOLOGY.md">method</a></p>' +
       '<details style="margin-top:1rem;border-top:1px solid var(--border);padding-top:.7rem;">' +
@@ -9292,7 +9292,7 @@
         '<div style="padding:.5rem .85rem .75rem;font-size:1rem;line-height:1.55;color:var(--text)">' +
           '<p style="margin:.25rem 0"><strong>Four components, each scored 0–25 by percentile rank within Colorado.</strong> Higher percentile = closer to CO\'s most-need-acute counties. Composite = sum of the four scores (0–100).</p>' +
           '<ul style="margin:.4rem 0 .5rem;padding-left:18px">' +
-            '<li><strong>A · Cost burden (blended).</strong> <code>(renter_cb30 × renter_HH + owner_cb30 × owner_HH) ÷ total_HH</code>. Single % reflecting ALL households\' cost burden, weighted by tenure mix. <em>Why blend?</em> Pure renter burden misses owner-heavy markets; this version doesn\'t. Source: <a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noopener" class="hna-source-link">HUD CHAS 2018-2022</a> Table 7.</li>' +
+            '<li><strong>A · Cost burden (blended).</strong> <code>(renter_cb30 × renter_HH + owner_cb30 × owner_HH) ÷ total_HH</code>. Single % reflecting ALL households\' cost burden, weighted by tenure mix. <em>Why blend?</em> Pure renter burden misses owner-heavy markets; this version doesn\'t. Source: <a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noopener" class="hna-source-link">HUD CHAS 2019-2023</a> Table 7.</li>' +
             '<li><strong>B · Deep-need share.</strong> renters at or below 30% AMI ÷ renters at or below 100% AMI. Drops the 100+ tier (high-income cohort) from the denominator so the signal isn\'t diluted by wealthy renters. Source: <a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noopener" class="hna-source-link">HUD CHAS</a> Table 9.</li>' +
             '<li><strong>C · Affordability pressure.</strong> <code>median_home_price ÷ median_household_income</code>. Resort and high-cost markets (Pitkin 11.1x, Summit 8.6x) score high — appropriately — because they ARE expensive relative to local incomes. This is the lever percentile-normalisation pulls so resort distress surfaces without dwarfing urban distress. Source: <a href="https://data.census.gov/" target="_blank" rel="noopener" class="hna-source-link">ACS B19013 + B25077</a>.</li>' +
             '<li><strong>D · Severely rent-burdened.</strong> Share of renters paying &gt;50% of income on housing. This is one part of <a href="https://www.huduser.gov/portal/publications/Worst-Case-Housing-Needs-2025-Report-to-Congress.html" target="_blank" rel="noopener" class="hna-source-link">HUD\'s Worst Case Housing Needs</a>, which also limits the count to very low-income renters without assistance and counts severely inadequate housing; this score uses the burden part only. Source: HUD CHAS Table 7 (renter_cb50 share).</li>' +
@@ -9340,7 +9340,7 @@
         '<div style="flex:0 0 auto">' + badge + '</div>' +
         '<div style="flex:1 1 240px;color:var(--text)">' +
           '<strong style="font-size:1rem">CHAS reliability check:</strong> ' +
-          escHtml(notes || 'CHAS 2018–2022 baseline, cross-checked against ACS B25070.') +
+          escHtml(notes || 'CHAS 2019–2023 baseline, cross-checked against ACS B25070.') +
         '</div>';
     }).catch(function () {
       strip.style.display = 'none';
@@ -9721,8 +9721,8 @@
     });
     if (statusEl) {
       statusEl.textContent = tigerSource
-        ? `Source: HUD CHAS 2018-2022 + TIGER 2024 spatial join — ${sourceLabel} (place-level).`
-        : `Source: HUD CHAS 2018–2022 — ${sourceLabel}.`;
+        ? `Source: HUD CHAS 2019-2023 + TIGER 2024 spatial join — ${sourceLabel} (place-level).`
+        : `Source: HUD CHAS 2019–2023 — ${sourceLabel}.`;
     }
   }
 
@@ -9959,7 +9959,7 @@
     });
     _setProvenanceBadge('none');
     _renderTiers(tiers, 'combined CHAS', false);
-    if (statusEl) statusEl.textContent = 'Source: combined HUD CHAS 2018-2022 member records · DERIVED.';
+    if (statusEl) statusEl.textContent = 'Source: combined HUD CHAS 2019-2023 member records · DERIVED.';
   }
 
   function clearCombinedUnavailable() {

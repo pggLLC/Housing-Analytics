@@ -684,7 +684,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
             { name: 'ACS Commuting (S0801)', status: 'primary', vintage: '2024', coverage: 'Counties + places' },
             { name: 'LEHD LODES (Origin-Destination)', status: 'primary', vintage: '2024', coverage: '64 counties', note: '1-year lag typical' },
             { name: 'DOLA Demographics (SYA)', status: 'primary', vintage: '2024', coverage: '64 counties' },
-            { name: 'HUD CHAS (Cost Burden by AMI)', status: 'primary', vintage: '2018-2022', coverage: '64 counties + 482 places (HUD\'s own place figures; tract split only where HUD publishes no place row)', note: 'HUD released a newer edition in Dec 2025; this page still uses 2018-2022.' },
+            { name: 'HUD CHAS (Cost Burden by AMI)', status: 'primary', vintage: '2019-2023', coverage: '64 counties + 482 places (HUD\'s own place figures; tract split only where HUD publishes no place row)', note: 'HUD released a newer edition in Dec 2025; this page still uses 2018-2022.' },
             { name: 'HUD FMR / Income Limits', status: 'primary', vintage: 'FMR FY2027 · IL FY2026', coverage: 'All CO counties' },
             { name: 'AMI Gap (ACS B25063 + B25118 renter HH)', status: 'primary', vintage: '2024', coverage: '64 counties + 482 places (direct ACS)' }
           ],
@@ -767,7 +767,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
           <p style="font-size:1.133rem;color:var(--muted);margin:.25rem 0 .6rem;"><strong>Renter households who need an affordable home</strong> at each income level. Both rows below count households, not buildings. The first row adds up everyone at or below each level; the second counts only the households inside that one band, so the bands do not overlap. Neither row subtracts the affordable homes that already exist. <em>HUD&rsquo;s count</em> just below does that, and is the figure to quote for how many homes are short. Owners are not counted here; this is about competition for rentals.</p>
           <p data-methodology-key="ami-chas-acs-difference" style="font-size:var(--fs-body, 16px);color:var(--muted);margin:.2rem 0 .6rem;">ACS 2020–2024 households under the unadjusted county 30% AMI cutoff; the CHAS tier table below uses HUD's size-adjusted limits and an older window, so its counts run lower. See methodology.</p>
 
-          <!-- HUD's own shortfall: affordable AND available homes (CHAS 2018–2022,
+          <!-- HUD's own shortfall: affordable AND available homes (CHAS 2019–2023,
                data/hna/chas_affordable_available.json). The measure CHFA, DOLA's
                HNA guide and the Division of Housing recognise, so it is the one
                the chapter summary quotes. Filled by renderChasAvailableShortfall. -->
@@ -1081,7 +1081,7 @@ try { var s = localStorage.getItem('coho-analytics-scheme'); if (s === 'dark' ||
           <div class="chart-card" style="margin:0">
             <h3 style="margin:0 0 4px;">Projected housing demand by affordability tier (all households)</h3>
             <p id="demandTierDesc" style="font-size:1.133rem;color:var(--muted);margin:0 0 8px">Projected households by AMI tier over the 10-year horizon, at today's income mix of renters and owners together (HUD CHAS). Used to identify missing AMI tiers for LIHTC applications.</p>
-            <div class="chart-box tall" data-source="DOLA Households + HUD CHAS AMI Tier Shares" data-source-url="https://www.huduser.gov/portal/datasets/cp.html" data-vintage="DOLA 2024 · CHAS 2018–2022" data-source-type="modeled"><canvas id="chartHouseholdDemand" role="img" aria-label="Housing demand by AMI affordability tier chart showing projected households at each income tier"></canvas></div>
+            <div class="chart-box tall" data-source="DOLA Households + HUD CHAS AMI Tier Shares" data-source-url="https://www.huduser.gov/portal/datasets/cp.html" data-vintage="DOLA 2024 · CHAS 2019–2023" data-source-type="modeled"><canvas id="chartHouseholdDemand" role="img" aria-label="Housing demand by AMI affordability tier chart showing projected households at each income tier"></canvas></div>
             <p id="householdDemandScopeCaption" style="font-size:var(--fs-body, 16px);color:var(--muted);margin:6px 0 0" aria-live="polite">—</p>
           </div>
         </div>

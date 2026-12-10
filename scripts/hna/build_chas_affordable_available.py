@@ -65,8 +65,8 @@ import sys
 from datetime import datetime, timezone
 
 REPO_ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
-VINTAGE = '2018thru2022'
-VINTAGE_LABEL = '2018-2022'
+VINTAGE = '2019thru2023'
+VINTAGE_LABEL = '2019-2023'
 SOURCE_DIR = os.path.join(REPO_ROOT, 'data', 'hna', 'source', 'chas', VINTAGE)
 OUT_FILE = os.path.join(REPO_ROOT, 'data', 'hna', 'chas_affordable_available.json')
 GEO_CONFIG = os.path.join(REPO_ROOT, 'data', 'hna', 'geo-config.json')

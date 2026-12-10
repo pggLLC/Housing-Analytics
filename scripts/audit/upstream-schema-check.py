@@ -72,7 +72,7 @@ _CENSUS_ACS5_PROFILE_PATH = "/data/2023/acs/acs5/profile"
 _FRED_HOST = "api.stlouisfed.org"
 _FRED_OBSERVATIONS_PATH = "/fred/series/observations"
 _HUD_HOST = "www.huduser.gov"
-_HUD_CHAS_PATH = "/portal/datasets/cp/2018thru2022-140-csv.zip"
+_HUD_CHAS_PATH = "/portal/datasets/cp/2019thru2023-140-csv.zip"
 _DOLA_HOST = "gis.dola.colorado.gov"
 _DOLA_PROFILE_PATH = "/lookups/profile"
 

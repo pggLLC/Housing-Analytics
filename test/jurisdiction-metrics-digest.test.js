@@ -395,7 +395,7 @@ test('regional comparison fixture values stay stable for Garfield County and Roa
       pct_bipoc_households: 28.3,
     },
     '0803620': {
-      // HUD CHAS place file 2018-2022 (1 Dec 2026; was 60.4 apportioned from tracts).
+      // HUD CHAS place file 2019-2023 (1 Dec 2026; was 60.4 apportioned from tracts).
       pct_ami_gt80: 58.2,
       pct_housing_built_pre1970: 18.2,
       pct_no_hs_degree_25plus: 1.2,
@@ -407,7 +407,7 @@ test('regional comparison fixture values stay stable for Garfield County and Roa
       pct_bipoc_households: 21.8,
     },
     '0812045': {
-      // HUD CHAS place file 2018-2022 (was 64.3 apportioned from tracts).
+      // HUD CHAS place file 2019-2023 (was 64.3 apportioned from tracts).
       pct_ami_gt80: 67.4,
       pct_housing_built_pre1970: 7.9,
       pct_no_hs_degree_25plus: 12.4,

@@ -25,14 +25,14 @@ async function loadHelper(chasDoc) {
 
 (async function main() {
   const helper = await loadHelper(REAL_CHAS);
-  assert.equal(helper.metadata().vintage_chas, '2018-2022', 'helper exposes the committed CHAS vintage');
+  assert.equal(helper.metadata().vintage_chas, '2019-2023', 'helper exposes the committed CHAS vintage');
 
   // HUD publishes CHAS for each place (summary level 160); that file is used directly wherever HUD carries the place
   // (1 Dec 2026 error-rate sample). Tract apportionment remains only for places HUD does not publish.
   const aurora = helper.disclosure('0804000');
   assert.equal(aurora.methodLabel, 'HUD place data', 'Aurora uses HUD\'s own place figures');
   assert.equal(aurora.fallback, false, 'HUD place data is not a fallback');
-  assert(aurora.text.includes('HUD CHAS 2018-2022'), 'disclosure includes CHAS vintage');
+  assert(aurora.text.includes('HUD CHAS 2019-2023'), 'disclosure includes CHAS vintage');
   assert(aurora.text.includes('no tract splitting'), 'disclosure says the figures are not split from tracts');
 
   // The apportionment labels still exist for places HUD does not publish; test them on synthetic records.
@@ -80,7 +80,7 @@ async function loadHelper(chasDoc) {
   ];
   for (const [geoid, source, label, caveat] of pageCases) {
     const page = fs.readFileSync(path.join(ROOT, 'places', `${geoid}.html`), 'utf8');
-    assert(page.includes('"vintage_chas": "2018-2022"'), `${geoid} generated page embeds the CHAS vintage`);
+    assert(page.includes('"vintage_chas": "2019-2023"'), `${geoid} generated page embeds the CHAS vintage`);
     assert(page.includes(`"source": "${source}"`), `${geoid} generated page embeds its exact apportionment source`);
     const dom = new JSDOM(page, { runScripts: 'dangerously', url: `https://example.test/places/${geoid}.html` });
     assert.equal(dom.window.document.getElementById('psChasMethod').textContent, label, `${geoid} renders the correct method label`);

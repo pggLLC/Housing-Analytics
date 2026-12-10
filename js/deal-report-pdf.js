@@ -782,7 +782,7 @@
         w.heading('Can the market fill it?', 3);
         var ct = T(['Band', 'Size', 'Homes', 'Renters who qualify', 'Share'], capRows);
         w.table(ct);
-        w.para(clean('Renters counted in ' + (c.area || 'the whole county') + ', the CHFA market-study way (HUD CHAS 2018-2022 scaled to Census ACS 2020-2024 renters; CHFA 2026 income limits; 1BR 1-2 people, 2BR 2-3, 3BR 3-5).'), 7.5, 'normal', [80, 80, 80], 0, 4);
+        w.para(clean('Renters counted in ' + (c.area || 'the whole county') + ', the CHFA market-study way (HUD CHAS 2019-2023 scaled to Census ACS 2020-2024 renters; CHFA 2026 income limits; 1BR 1-2 people, 2BR 2-3, 3BR 3-5).'), 7.5, 'normal', [80, 80, 80], 0, 4);
       }
       if (x.figures) w.room(60);
       if (x.figures) w.kv([

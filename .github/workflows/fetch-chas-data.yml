@@ -1,6 +1,6 @@
 name: Fetch HUD CHAS Affordability Data
 
-# Downloads HUD CHAS 2018-2022 cost-burden cross-tabulations for Colorado,
+# Downloads HUD CHAS 2019-2023 cost-burden cross-tabulations for Colorado,
 # aggregates to county AND tract level, and writes:
 #   data/market/chas_co.json              — county-level CHAS records (64 counties)
 #   data/hna/chas_affordability_gap.json  — county-level affordability gap for HNA dashboard

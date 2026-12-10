@@ -448,7 +448,7 @@
       if (!row || !mix || !floors) { missing += 1; return; }
       used += 1;
       pumasUsed[row[0]] = true;
-      // CHAS 2018-22 tier counts, scaled to the tract's ACS 2020-24 renters.
+      // CHAS 2019-2023 tier counts, scaled to the tract's ACS 2020-24 renters.
       var chasTotal = chasTotalOf(row);
       var cs = countScaleFor(gid, chasTotal);
       var countScale = cs == null ? 1 : cs;

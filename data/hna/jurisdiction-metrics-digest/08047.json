@@ -1,7 +1,7 @@
 {
   "schema": "jurisdiction-metrics-digest/v1",
   "generated_from": {
-    "ranking_index_generated_at": "2026-12-06T15:10:54Z",
+    "ranking_index_generated_at": "2026-12-10T13:47:57Z",
     "ranking_index_version": "1.0",
     "builder": "scripts/hna/build_jurisdiction_metrics_digest.mjs",
     "economic_bridge": "scripts/hna/economic_housing_bridge.py"
@@ -121,11 +121,11 @@
       "denominator_floor_applied": false
     },
     "pct_renter_severe_burdened": {
-      "value": 32.4,
+      "value": 29.8,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hud-chas-county",
-      "as_of": "HUD CHAS 2018-2022",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "renter_households",
       "denominator": 390,
@@ -133,11 +133,11 @@
       "denominator_floor_applied": false
     },
     "pct_deep_tier_burdened": {
-      "value": 85.6,
+      "value": 80.3,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hud-chas-county",
-      "as_of": "HUD CHAS 2018-2022",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
       "denominator": 73,
@@ -177,11 +177,11 @@
       "measure_type": "level"
     },
     "pct_burdened_lte30": {
-      "value": 91.1,
+      "value": 90.7,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hud-chas-county",
-      "as_of": "HUD CHAS 2018-2022",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
       "denominator": 73,
@@ -189,11 +189,11 @@
       "denominator_floor_applied": false
     },
     "pct_burdened_31to50": {
-      "value": 60,
+      "value": 44.6,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hud-chas-county",
-      "as_of": "HUD CHAS 2018-2022",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
       "denominator": 73,
@@ -201,11 +201,11 @@
       "denominator_floor_applied": false
     },
     "pct_burdened_51to80": {
-      "value": 43.7,
+      "value": 37.1,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hud-chas-county",
-      "as_of": "HUD CHAS 2018-2022",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
       "denominator": 73,
@@ -213,11 +213,11 @@
       "denominator_floor_applied": false
     },
     "pct_burdened_81to100": {
-      "value": 20,
+      "value": 30.8,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hud-chas-county",
-      "as_of": "HUD CHAS 2018-2022",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
       "denominator": 73,
@@ -229,7 +229,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hud-chas-county",
-      "as_of": "HUD CHAS 2018-2022",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "low_income_households_lte30",
       "denominator": 73,
@@ -237,11 +237,11 @@
       "denominator_floor_applied": false
     },
     "pct_owner_burdened_30plus": {
-      "value": 26.8,
+      "value": 29.9,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hud-chas-county",
-      "as_of": "HUD CHAS 2018-2022",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "owner_households",
       "denominator": 2732,
@@ -285,7 +285,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "level"
     },
     "future_units_reading": {
@@ -293,7 +293,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "level"
     },
     "future_units_growth_20yr": {
@@ -559,7 +559,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "resident_gap_pressure_score": {
@@ -567,7 +567,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "workforce_gap_pressure_score": {
@@ -575,15 +575,15 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "cost_burden_pressure_score": {
-      "value": 63.3,
+      "value": 58.4,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "acs-grapi-and-hud-chas-blend",
-      "as_of": "ACS 2020-2024 5-year GRAPI with HUD CHAS 2018-2022",
+      "as_of": "ACS 2020-2024 5-year GRAPI with HUD CHAS 2019-2023",
       "measure_type": "derived"
     },
     "affordability_intensity_score": {
@@ -591,7 +591,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "future_pressure_score": {
@@ -607,7 +607,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "commuter_pressure_score": {
@@ -627,15 +627,15 @@
       "measure_type": "derived"
     },
     "community_need_core_score": {
-      "value": 64.3,
+      "value": 63.1,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "community_need_augmented_raw": {
-      "value": 74.9,
+      "value": 73.5,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "acs-profile",
@@ -643,11 +643,11 @@
       "measure_type": "level"
     },
     "community_need_score": {
-      "value": 69.8,
+      "value": 68.3,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "opportunity_score": {
@@ -659,11 +659,11 @@
       "measure_type": "derived"
     },
     "overall_need_score_raw": {
-      "value": 48.7,
+      "value": 47.9,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "score_confidence_multiplier": {
@@ -671,15 +671,15 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "overall_need_score": {
-      "value": 42.9,
+      "value": 42.2,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "latest_lihtc_year": {
@@ -727,7 +727,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "recency_basis": {
@@ -807,7 +807,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "recency_score_4pct": {
@@ -815,7 +815,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "recency_score_state_credit": {
@@ -823,7 +823,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "recency_score_competitive": {
@@ -831,7 +831,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "regional_latest_lihtc_year": {
@@ -879,7 +879,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "regional_recency_score_9pct": {
@@ -887,7 +887,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "regional_recency_score_4pct": {
@@ -895,7 +895,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "regional_recency_score_state_credit": {
@@ -903,7 +903,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "regional_recency_score_competitive": {
@@ -911,7 +911,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "regional_recency_anchor": {
@@ -947,50 +947,50 @@
       "measure_type": "level"
     },
     "pct_ami_lte30": {
-      "value": 15.8,
+      "value": 15.7,
       "geography_level": "county",
       "confidence": "medium",
       "source_id": "hud-chas-county",
-      "as_of": "HUD CHAS 2018-2022",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "chas_households_with_ami",
-      "denominator": 2849,
+      "denominator": 3084,
       "min_denominator": 50,
       "denominator_floor_applied": false
     },
     "pct_ami_31to50": {
-      "value": 8.6,
+      "value": 12,
       "geography_level": "county",
       "confidence": "medium",
       "source_id": "hud-chas-county",
-      "as_of": "HUD CHAS 2018-2022",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "chas_households_with_ami",
-      "denominator": 2849,
+      "denominator": 3084,
       "min_denominator": 50,
       "denominator_floor_applied": false
     },
     "pct_ami_51to80": {
-      "value": 15.8,
+      "value": 15.6,
       "geography_level": "county",
       "confidence": "medium",
       "source_id": "hud-chas-county",
-      "as_of": "HUD CHAS 2018-2022",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "chas_households_with_ami",
-      "denominator": 2849,
+      "denominator": 3084,
       "min_denominator": 50,
       "denominator_floor_applied": false
     },
     "pct_ami_gt80": {
-      "value": 59.8,
+      "value": 56.7,
       "geography_level": "county",
       "confidence": "medium",
       "source_id": "hud-chas-county",
-      "as_of": "HUD CHAS 2018-2022",
+      "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "chas_households_with_ami",
-      "denominator": 2849,
+      "denominator": 3084,
       "min_denominator": 50,
       "denominator_floor_applied": false
     },
@@ -1107,7 +1107,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived",
       "formula_note": "Bounded 0-100 descriptive blend: place home-value pressure (30%), county service-sector share pressure (25%), place commute-ratio pressure (25%), county wage-gap pressure (20%). Not used for ranking."
     },
@@ -1116,7 +1116,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "workforce_housing_commute_pressure": {
@@ -1124,7 +1124,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "workforce_housing_service_sector_pressure": {
@@ -1148,7 +1148,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "level"
     },
     "wage_affordability_ownership_gap_dollars": {
@@ -1156,7 +1156,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "level"
     },
     "wage_affordability_rent_burden_pct": {
@@ -1164,7 +1164,7 @@
       "geography_level": "place",
       "confidence": "high",
       "source_id": "economic-housing-bridge",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "rate"
     },
     "county_service_sector_share_pct": {
@@ -1228,7 +1228,7 @@
       "geography_level": "county",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "ownership_need_data_quality": {
@@ -1236,7 +1236,7 @@
       "geography_level": "county",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "level"
     },
     "ownership_need_renter_cost_burdened": {
@@ -1244,39 +1244,39 @@
       "geography_level": "county",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "level"
     },
     "ownership_need_owner_cost_burdened": {
-      "value": 600,
+      "value": 732,
       "geography_level": "county",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "level"
     },
     "ownership_need_severe_renter_cost_burdened": {
-      "value": 199,
+      "value": 189,
       "geography_level": "county",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "level"
     },
     "ownership_need_moderate_income_renter_households": {
-      "value": 210,
+      "value": 240,
       "geography_level": "county",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "level"
     },
     "ownership_need_moderate_income_owner_cost_burdened": {
-      "value": 219,
+      "value": 194,
       "geography_level": "county",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "level"
     },
     "ownership_need_existing_rental_gap_lte80": {
@@ -1284,7 +1284,7 @@
       "geography_level": "county",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "level"
     },
     "ownership_need_rental_pressure_tier": {
@@ -1292,7 +1292,7 @@
       "geography_level": "county",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "ownership_need_ownership_pressure_tier": {
@@ -1300,15 +1300,15 @@
       "geography_level": "county",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "ownership_need_ownership_fit_tier": {
-      "value": "High",
+      "value": "Very High",
       "geography_level": "county",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "ownership_need_affordability_classification": {
@@ -1316,15 +1316,15 @@
       "geography_level": "county",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "level"
     },
     "rank": {
-      "value": 285,
+      "value": 290,
       "geography_level": "county",
       "confidence": "high",
       "source_id": "hna-ranking-index-derived",
-      "as_of": "2026-12-06T15:10:54Z",
+      "as_of": "2026-12-10T13:47:57Z",
       "measure_type": "derived"
     },
     "estimate_2026_renter_households": {
@@ -1332,7 +1332,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "coho-estimate-2026",
-      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates",
+      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2019-2023 rates",
       "measure_type": "estimate",
       "label": "2026 estimate",
       "range": null,
@@ -1344,7 +1344,7 @@
       "geography_level": "county",
       "confidence": "low",
       "source_id": "coho-estimate-2026",
-      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates",
+      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2019-2023 rates",
       "measure_type": "estimate",
       "label": "2026 estimate",
       "range": "90% range",
@@ -1352,11 +1352,11 @@
       "households_basis": "SDO households 2026 (V2025 forecast)"
     },
     "estimate_2026_renter_households_high": {
-      "value": 600,
+      "value": 580,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "coho-estimate-2026",
-      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates",
+      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2019-2023 rates",
       "measure_type": "estimate",
       "label": "2026 estimate",
       "range": "90% range",
@@ -1364,11 +1364,11 @@
       "households_basis": "SDO households 2026 (V2025 forecast)"
     },
     "estimate_2026_renter_cost_burdened": {
-      "value": 180,
+      "value": 170,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "coho-estimate-2026",
-      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates",
+      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2019-2023 rates",
       "measure_type": "estimate",
       "label": "2026 estimate",
       "range": null,
@@ -1376,11 +1376,11 @@
       "households_basis": "SDO households 2026 (V2025 forecast)"
     },
     "estimate_2026_renter_cost_burdened_low": {
-      "value": 12,
+      "value": 13,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "coho-estimate-2026",
-      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates",
+      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2019-2023 rates",
       "measure_type": "estimate",
       "label": "2026 estimate",
       "range": "90% range",
@@ -1388,11 +1388,11 @@
       "households_basis": "SDO households 2026 (V2025 forecast)"
     },
     "estimate_2026_renter_cost_burdened_high": {
-      "value": 340,
+      "value": 330,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "coho-estimate-2026",
-      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates",
+      "as_of": "2026 estimate: SDO Vintage 2025 households, HUD CHAS 2019-2023 rates",
       "measure_type": "estimate",
       "label": "2026 estimate",
       "range": "90% range",

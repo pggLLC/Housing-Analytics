@@ -111,9 +111,9 @@ function takeaways() {
     assert(/51\.8% of renters are cost-burdened \(ACS 2020.2024\)/.test(line), line);
     const oneYear = text(fn({ renterCb30: 56.7, renterCb30FromAcs: true, renterCb50: 22, profile: { _acsSeries: 'acs1', _acsYear: 2025 } }));
     assert(/56\.7% of renters are cost-burdened \(ACS 1-year 2025\)/.test(oneYear), oneYear);
-    assert(/22\.0% pay half their income or more \(HUD CHAS 2018.2022\)/.test(line), line);
+    assert(/22\.0% pay half their income or more \(HUD CHAS 2019.2023\)/.test(line), line);
     const chas = text(fn({ renterCb30: 39.4, renterCb50: 30.3 }));
-    assert(/39\.4% of renters are cost-burdened \(HUD CHAS 2018.2022\)/.test(chas), chas);
+    assert(/39\.4% of renters are cost-burdened \(HUD CHAS 2019.2023\)/.test(chas), chas);
   });
 
   await test('"built before 1960" leaves out the 1960s', () => {

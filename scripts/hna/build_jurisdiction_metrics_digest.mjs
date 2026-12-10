@@ -40,7 +40,7 @@ const MIN_RATE_DENOMINATOR = 50;
 /*
  * Every as_of below is read from the vintage field of the file the value came
  * from, never written as a literal. A single ACS_AS_OF constant used to label
- * every metric, so the HUD CHAS 2018-2022 cost-burden figures were published as
+ * every metric, so the HUD CHAS 2019-2023 cost-burden figures were published as
  * "ACS 2020-2024 5-year" -- and the Recommendation repeated that vintage beside
  * the severe-burden figure. test/growth-figure-agrees.test.js holds each
  * metric's label to its source's own vintage field.
@@ -54,7 +54,7 @@ export function acsVintageLabel(year, series = 'acs5') {
   return `ACS ${y - 4}-${y} 5-year`;
 }
 
-/** "HUD CHAS 2018-2022" from a CHAS file's vintage field. */
+/** "HUD CHAS 2019-2023" from a CHAS file's vintage field. */
 export function chasVintageLabel(vintage) {
   return vintage ? `HUD CHAS ${vintage}` : null;
 }
@@ -1014,11 +1014,11 @@ function ownershipDigestMetric(metric, value, entry, rankingMeta) {
 // The "2026 estimate" layer (data/hna/estimate-2026.json, built by
 // scripts/hna/build_estimate_2026.py): renter households and renters paying
 // over 30% of income, carried forward to 2026 from SDO households and HUD
-// CHAS 2018-2022 rates. Its own fields, beside and never instead of the HUD
+// CHAS 2019-2023 rates. Its own fields, beside and never instead of the HUD
 // CHAS and ACS metrics. Values of 100 or more are rounded to the nearest 10 so a small
 // rebuild does not move a figure a brief quotes. Feeds no model here.
 let ESTIMATE_2026 = null;
-const ESTIMATE_2026_AS_OF = '2026 estimate: SDO Vintage 2025 households, HUD CHAS 2018-2022 rates';
+const ESTIMATE_2026_AS_OF = '2026 estimate: SDO Vintage 2025 households, HUD CHAS 2019-2023 rates';
 function estimate2026Record(entry) {
   if (!ESTIMATE_2026) {
     try {

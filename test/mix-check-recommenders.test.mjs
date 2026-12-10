@@ -81,7 +81,7 @@ const COUNTY = '08051', PLACE = '0833640';
   const none = MI.build(files, { countyFips: '08999' }, M);
   ok(none.burden === null && Object.keys(none.limits).length === 0 && none.rentRange === null, 'unknown county gives nulls, not zeros');
   ok(/No CHFA rent limits/.test(MI.check(M, none, {}).reason), 'unknown county: the pencil says why');
-  ok(/HUD CHAS 2018-2022/.test(MI.sourceLine(cty)) && /CHFA 2026 income and rent limits/.test(MI.sourceLine(cty)), 'the source line names CHAS and the CHFA limits with their vintages');
+  ok(/HUD CHAS 2019-2023/.test(MI.sourceLine(cty)) && /CHFA 2026 income and rent limits/.test(MI.sourceLine(cty)), 'the source line names CHAS and the CHFA limits with their vintages');
   ok(!/data\/|\.json/.test(MI.sourceLine(pl)), 'visitor source line names datasets, not repo paths');
 }
 const inputs = MI.build(files, { countyFips: COUNTY }, M);

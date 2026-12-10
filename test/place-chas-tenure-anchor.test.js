@@ -6,7 +6,7 @@ const path = require('path');
 // HUD's own, with no tract split and no ACS tenure anchor. The anchor survives only for places HUD does not publish.
 const ROOT = path.join(__dirname, '..');
 const placeChas = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/place-chas.json'), 'utf8'));
-const csv = fs.readFileSync(path.join(ROOT, 'data/hna/source/chas/2018thru2022/place-160-Table7.csv'), 'latin1').split(/\r?\n/);
+const csv = fs.readFileSync(path.join(ROOT, 'data/hna/source/chas/2019thru2023/place-160-Table7.csv'), 'latin1').split(/\r?\n/);
 
 // HUD's place rows, parsed on their own (quoted names hold commas).
 function parseLine(line) {
