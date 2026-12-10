@@ -10,7 +10,7 @@
 //             (town), read here, not recomputed.
 //   Output 3  the local study area's total (a local HNA shows its own area; a regional HNA allocates by jobs).
 //   Output 4  supportive homes (separate from the total) and accessible or visitable homes (a share of Output 2).
-// Income tiers are HUD CHAS 2018-2022's. CHAS stops at "over 100% AMI", so DOLA's 81-120% and 120%+ rows are
+// Income tiers are HUD CHAS 2019-2023's. CHAS stops at "over 100% AMI", so DOLA's 81-120% and 120%+ rows are
 // shown as 81-100% and over 100%; the split needs ACS income against HUD limits, which the HNA does not hold yet.
 //
 // Assumptions, each shown on the page beside the table it changes:
@@ -251,7 +251,7 @@
         'plus rentals to bring vacancy to 5% (now ' + pctTxt(cu.parts.rentVacNow) + ', ' + fmt(cu.parts.forRent) + ' for rent' + moeTxt(cu.parts.moe && cu.parts.moe.for_rent) + ') and homes to bring owner vacancy to 2% (now ' + pctTxt(cu.parts.ownVacNow) + ', ' + fmt(cu.parts.forSale) + ' for sale' + moeTxt(cu.parts.moe && cu.parts.moe.for_sale_only) + '), seasonal homes left out ' +
         '(<a href="' + SRC.b25004 + '" rel="noopener">ACS B25004</a>; DOLA guide pp. 43–44). Crowding is split by tenure share of households, an assumption. ' +
         'Table 2: <a href="' + SRC.sdo + '" rel="noopener">State Demography Office</a> household forecast with a 5% rental and 2% owner allowance (guide p. 45)' +
-        (o.isCounty ? '' : ', ' + esc(short) + '’s share as the HNA sets it (households and permits, blended)') + '. Income tiers: <a href="' + SRC.chas + '" rel="noopener">HUD CHAS 2018–2022</a>; CHAS stops at “over 100% AMI”, so DOLA’s 81–120% and 120%+ rows are shown as 81–100% and over 100%.</p>';
+        (o.isCounty ? '' : ', ' + esc(short) + '’s share as the HNA sets it (households and permits, blended)') + '. Income tiers: <a href="' + SRC.chas + '" rel="noopener">HUD CHAS 2019–2023</a>; CHAS stops at “over 100% AMI”, so DOLA’s 81–120% and 120%+ rows are shown as 81–100% and over 100%.</p>';
       h += allocationTable(cu, ku, short, st);
       h += '<section class="dola-t4" aria-labelledby="dola-t4-h"><h2 id="dola-t4-h">Table 4 · Supportive, accessible and visitable homes</h2><div class="dola-two">' +
         '<div class="dola-card"><h3>Accessible and visitable</h3>' + (ac && ku.parts.decline ? '<p class="dola-big">None needed for growth</p><p>The forecast shows no growth here, so no new homes are counted. ' + (ac.share * 100).toFixed(1) + '% of ' + ac.base + ' have a disability (' + esc(o.acsLabel || 'ACS') + ', DP02); DOLA’s guide applies that share to new homes (p. 52).</p>'
@@ -489,7 +489,7 @@
       '<h3>Each tract</h3><div class="table-scroll" role="region" aria-label="Displacement indicators by tract" tabindex="0"><table class="dola-num"><thead><tr><th scope="col">Tract</th>' +
       DISP.map(function (x) { return '<th scope="col">' + x[2] + '</th>'; }).join('') + '<th scope="col">Above Colorado</th><th scope="col">' + (o.isCounty ? 'Homes' : 'Share of homes') + '</th></tr></thead><tbody>' + tractRows + '</tbody></table></div>' +
       '<p class="note">Shaded, bold figures sit above the Colorado rate. ' + (o.isCounty ? '' : 'Tracts lying mostly outside ' + esc(short) + ' and holding under 2% of its homes are listed but not counted. ') + (d.unmeasured ? (d.unmeasured === 1 ? 'One tract has' : d.unmeasured + ' tracts have') + ' too few published indicators to place and ' + (d.unmeasured === 1 ? 'is' : 'are') + ' listed but not counted; a missing figure is not read as below Colorado. ' : '') + 'Starting category, from DOLA’s Table 7: Concentrated when some tracts sit above Colorado on three or more of the four and others do not; Non-concentrated when every tract sits above on two or more; Potential otherwise.</p>' +
-      '<p class="metric-source">Method: <a href="' + SRC.displacement + '" rel="noopener">DOLA, Displacement Risk Assessment Guidance v2</a>, 31 July 2025, Tables 1 and 7. Low income and renters paying 30%+: <a href="' + SRC.chas + '" rel="noopener">HUD CHAS 2018–2022</a> by tract. Renters: ACS 2020–2024 B25003. Homes built before 1970: <a href="https://data.census.gov/table/ACSDT5Y2024.B25034" rel="noopener">ACS 2020–2024 B25034</a>. Tract homes: 2020 Census. Members also see the eight deeper-dive indicators, mobile home parks by tract and a draft chapter.</p></section>';
+      '<p class="metric-source">Method: <a href="' + SRC.displacement + '" rel="noopener">DOLA, Displacement Risk Assessment Guidance v2</a>, 31 July 2025, Tables 1 and 7. Low income and renters paying 30%+: <a href="' + SRC.chas + '" rel="noopener">HUD CHAS 2019–2023</a> by tract. Renters: ACS 2020–2024 B25003. Homes built before 1970: <a href="https://data.census.gov/table/ACSDT5Y2024.B25034" rel="noopener">ACS 2020–2024 B25034</a>. Tract homes: 2020 Census. Members also see the eight deeper-dive indicators, mobile home parks by tract and a draft chapter.</p></section>';
   }
 
   // The filing kit (paul, 2 Dec 2026: "build the filing kit"; the forms are free "but require the user to request

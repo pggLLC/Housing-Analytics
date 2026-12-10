@@ -15,7 +15,7 @@ const html = fs.readFileSync(path.join(ROOT, 'housing-needs-assessment.html'), '
 const explainer = fs.readFileSync(path.join(ROOT, 'js', 'methodology-explainer.js'), 'utf8');
 
 const SHARED_KEY = 'ami-chas-acs-difference';
-const CHAS_NOTE = 'Counts here use HUD CHAS 2018–2022 with size-adjusted income limits (HAMFI); they run below the ACS-based demand headline, especially in student-heavy markets. See methodology.';
+const CHAS_NOTE = 'Counts here use HUD CHAS 2019–2023 with size-adjusted income limits (HAMFI); they run below the ACS-based demand headline, especially in student-heavy markets. See methodology.';
 const ACS_NOTE = 'ACS 2020–2024 households under the unadjusted county 30% AMI cutoff; the CHAS tier table below uses HUD\'s size-adjusted limits and an older window, so its counts run lower. See methodology.';
 
 assert(html.includes(CHAS_NOTE), 'CHAS AMI-tier panel must disclose why CHAS counts can run below ACS demand headline');
@@ -27,7 +27,7 @@ assert.equal(keyUses.length, 2, 'both disclosure notes must wire to the same sha
 assert(explainer.includes(`'${SHARED_KEY}'`), 'methodology explainer must define the shared ACS-vs-CHAS methodology entry');
 for (const phrase of [
   'ACS 2020-2024 renter income brackets',
-  'HUD CHAS 2018-2022 household counts',
+  'HUD CHAS 2019-2023 household counts',
   'household-size-adjusted income standard',
   'vintage, income standard, and estimation path'
 ]) {

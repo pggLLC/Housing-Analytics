@@ -420,7 +420,7 @@ def load_place_chas() -> dict[str, dict]:
     """Return dict keyed by 7-digit place GEOID with TIGER-apportioned place CHAS.
 
     Produced by ``scripts/hna/build_place_chas.py`` via area-weighted tract
-    apportionment of HUD CHAS 2018-2022 against TIGER 2024 place boundaries.
+    apportionment of HUD CHAS 2019-2023 against TIGER 2024 place boundaries.
     Each record carries the same ``renter_hh_by_ami`` schema as the county
     file. When a place is absent (no TIGER coverage), callers fall back to
     the county aggregate so the ranking-index always emits a value.
@@ -1377,7 +1377,7 @@ def compute_metrics(
     # Resolution order:
     #   1. Place-specific CHAS from data/hna/place-chas.json (preferred for
     #      places/CDPs; built via TIGER 2024 spatial apportionment of tract-
-    #      level CHAS 2018-2022).
+    #      level CHAS 2019-2023).
     #   2. County aggregate from data/hna/chas_affordability_gap.json
     #      (counties + fallback for places not covered by place-chas).
     # Pre-fix: every place inherited its county's tier burden rates, so

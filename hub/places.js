@@ -519,7 +519,7 @@
         return src ? 'the gap ' + at(src.band) + ' carries up to \u2264' + r.band + '%' : 'a gap at a lower income carries up to \u2264' + r.band + '%';
       }).join('; ') + '.</p>' : '');
     // paul, 28 Nov ("how do we know this? please make it clear"): where every number comes from, in one line.
-    var how = '<details class="lw-howf"><summary>How we know</summary><p class="lw-how"><strong>How we know:</strong> HUD\u2019s CHAS counts for ' + esc(String(hud.vintage || '2018-2022').replace('-', '\u2013')) + ', built from the Census Bureau\u2019s American Community Survey. ' +
+    var how = '<details class="lw-howf"><summary>How we know</summary><p class="lw-how"><strong>How we know:</strong> HUD\u2019s CHAS counts for ' + esc(String(hud.vintage || '2019-2023').replace('-', '\u2013')) + ', built from the Census Bureau\u2019s American Community Survey. ' +
       'They count renter households by income, rentals by rent, and the income of the household living in each rental. A home is priced for a band when its rent is no more than 30% of the band\u2019s income limit. ' +
       'HUD rounds most counts to the nearest 5, and small towns carry wide margins.' + (range ? ' The likely range is COHO\u2019s estimate, not HUD\u2019s: HUD publishes no margin for the shortfall itself. COHO combines HUD\u2019s margin for each CHAS count the shortfall rests on by the Census Bureau\u2019s rule for sums (the square root of the sum of the squared margins). Homes HUD does not split by rent are counted in full, so the range errs wide.' : '') + '</p></details>';
     // paul, 1 Dec ("WHY NOT BOTH AND WHY THEY DIFFER?", then "build both"): the two counts sit side by side in the
@@ -529,7 +529,7 @@
       'The Census count asks only whether homes at that price exist.</p><ul>' +
       '<li><strong>Who rents the home.</strong> HUD counts a home only if it is vacant or rented by a household in the band. The Census count takes every home priced for the band, whoever rents it.</li>' +
       '<li><strong>Household size.</strong> HUD sets each household\u2019s income limit by its size. The Census count uses the four-person limit for every renter, so it puts more one- and two-person households in the lowest bands.</li>' +
-      '<li><strong>Years.</strong> HUD\u2019s counts cover ' + esc(String(hud.vintage || '2018-2022').replace('-', '\u2013')) + '; the Census count covers 2020\u20132024.</li>' +
+      '<li><strong>Years.</strong> HUD\u2019s counts cover ' + esc(String(hud.vintage || '2019-2023').replace('-', '\u2013')) + '; the Census count covers 2020\u20132024.</li>' +
       '</ul><p class="note">Census price-only shortfall: renter households minus homes priced for them, at or below each band, never falling as the band widens. Each band\u2019s detail is under Show the numbers.</p></div>' : '';
     // One answer, one next step (paul 2 Dec 2026, "build 1 to 3"): the story band, its bars and how we know stay open;
     // every band and the Census count beside HUD's fold under one summary, so the first screen holds one answer.

@@ -1313,7 +1313,7 @@
         acs:          acsPeriod.label,
         acsSeries:    acsPeriod.series,
         acsYear:      acsPeriod.year,
-        chas:         'HUD CHAS 2018-2022',
+        chas:         'HUD CHAS 2019-2023',
         lehd:         lehdYear !== null ? 'LEHD LODES WAC ' + lehdYear : 'LEHD LODES WAC (year unavailable: no LEHD data loaded for this geography)',
         lehdYear:     lehdYear,
         dola:         'DOLA SYA 2024',

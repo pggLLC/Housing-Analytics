@@ -384,7 +384,8 @@ test('regional owner-stock affordability source fields are cached for normal pro
 test('regional comparison fixture values stay stable for Garfield County and Roaring Fork places', () => {
   const expected = {
     '08045': {
-      pct_ami_lte30: 10.9,
+      // HUD CHAS 2019-2023 (10 Dec 2026; 10.9 on 2018-2022).
+      pct_ami_lte30: 11.3,
       pct_housing_built_pre1970: 14.1,
       pct_no_hs_degree_25plus: 10.6,
       pct_single_parent_households: 5.9,
@@ -395,8 +396,8 @@ test('regional comparison fixture values stay stable for Garfield County and Roa
       pct_bipoc_households: 28.3,
     },
     '0803620': {
-      // HUD CHAS place file 2018-2022 (1 Dec 2026; was 60.4 apportioned from tracts).
-      pct_ami_gt80: 58.2,
+      // HUD CHAS place file 2019-2023 (10 Dec 2026; 58.2 on the 2018-2022 place file, 60.4 apportioned from tracts before 1 Dec).
+      pct_ami_gt80: 54,
       pct_housing_built_pre1970: 18.2,
       pct_no_hs_degree_25plus: 1.2,
       pct_single_parent_households: 4.1,
@@ -407,8 +408,8 @@ test('regional comparison fixture values stay stable for Garfield County and Roa
       pct_bipoc_households: 21.8,
     },
     '0812045': {
-      // HUD CHAS place file 2018-2022 (was 64.3 apportioned from tracts).
-      pct_ami_gt80: 67.4,
+      // HUD CHAS place file 2019-2023 (10 Dec 2026; 67.4 on the 2018-2022 place file, 64.3 apportioned from tracts before).
+      pct_ami_gt80: 67.9,
       pct_housing_built_pre1970: 7.9,
       pct_no_hs_degree_25plus: 12.4,
       pct_single_parent_households: 3.7,

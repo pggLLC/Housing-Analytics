@@ -821,7 +821,7 @@
        and grey-out rules as the home page map (js/county-measures.js).
        Counties too uncertain to rank are drawn grey and left out of the
        quintile breaks. */
-    { key: 'gap-missing-lte30', name: 'Homes missing per 100 renters at or below 30% AMI (HUD CHAS 2018–2022)', group: 'Gap between incomes and housing costs',
+    { key: 'gap-missing-lte30', name: 'Homes missing per 100 renters at or below 30% AMI (HUD CHAS 2019–2023)', group: 'Gap between incomes and housing costs',
       sourceLabel: 'hna/chas_affordable_available.json',
       loader: function () { return _countyMeasureFeatures('missing_per_100_lte30'); },
       kind: 'choropleth', tintBy: 'missing_per_100_lte30', color: '#0b4f48',
@@ -832,7 +832,7 @@
           { k: 'Homes missing per 100', v: _measureText(p, 'missing_per_100_lte30') },
           { k: 'What it means', v: 'For every 100 renter households earning 30% of area median income or less, this many have no affordable home that is vacant or held by a household at that income.' },
           { k: 'Grey counties', v: 'Fewer than 100 such households, or more vacant-for-rent homes (often seasonal) than occupied ones.' },
-          { k: 'Source', v: 'HUD CHAS 2018–2022' },
+          { k: 'Source', v: 'HUD CHAS 2019–2023' },
         ];
       } },
     { key: 'gap-home-value', name: 'Median home value (ACS 2020–2024)', group: 'Gap between incomes and housing costs',
@@ -878,7 +878,7 @@
         ];
       } },
 
-    { key: 'gap-short-lte50', name: 'Renters at or below 50% AMI still without an affordable home, per 100 (HUD CHAS 2018–2022)', group: 'Gap between incomes and housing costs',
+    { key: 'gap-short-lte50', name: 'Renters at or below 50% AMI still without an affordable home, per 100 (HUD CHAS 2019–2023)', group: 'Gap between incomes and housing costs',
       sourceLabel: 'hna/chas_affordable_available.json · tier 50',
       loader: function () { return _countyMeasureFeatures('short_per_100_lte50'); },
       tintBy: 'short_per_100_lte50',
@@ -892,7 +892,7 @@
           { k: 'Affordable homes open to them', v: _num(p._affordable_lte50) },
           { k: 'What it means', v: 'HUD counts every rental by its actual rent, so subsidized and naturally affordable market homes are both already counted. What is left is the shortfall no existing home covers.' },
           { k: 'Grey counties', v: 'Fewer than 100 such households, or more vacant-for-rent homes (often seasonal) than occupied ones.' },
-          { k: 'Source', v: 'HUD CHAS 2018–2022' },
+          { k: 'Source', v: 'HUD CHAS 2019–2023' },
         ];
       } },
     { key: 'aff-subsidized', name: 'Subsidized homes per 100 renters at or below 80% AMI', group: 'Affordable homes and projections',
@@ -909,7 +909,7 @@
           { k: 'Renter households ≤80% AMI', v: _num(p._renters_lte80) },
           { k: 'What it means', v: 'Income-restricted homes on record with CHFA, HUD multifamily, HUD public housing, USDA Rural Development (including farm worker housing) and a local housing authority roster. Most serve households up to 60% or 80% of median income. A building listed by two programs counts once. Housing vouchers are not counted.' },
           { k: 'Grey counties', v: 'Too few such households to compare, or more homes on record than households counted.' },
-          { k: 'Source', v: 'CHFA, HUD, USDA and housing authority records; HUD CHAS 2018–2022' },
+          { k: 'Source', v: 'CHFA, HUD, USDA and housing authority records; HUD CHAS 2019–2023' },
         ];
       } },
     { key: 'aff-pace', name: 'Building pace against projected need (permits ÷ annual need)', group: 'Affordable homes and projections',

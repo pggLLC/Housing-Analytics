@@ -315,7 +315,7 @@
       return notes;
     }
     if (freshScore.tier === 'insufficient') {
-      notes.push('No newer ACS 1-year available for this geography. CHAS 2018–2022 is the only signal — directional only.');
+      notes.push('No newer ACS 1-year available for this geography. CHAS 2019–2023 is the only signal — directional only.');
     }
     if (freshScore.tier === 'high') {
       notes.push('Newer ACS 1-year ' + (rec.acs1 && rec.acs1.isProxy ? '(regional proxy)' : '(direct geography)') + ' confirms the direction of CHAS burden.');
@@ -337,7 +337,7 @@
     var head = 'No ACS 1-year for this geography itself. ';
     var base = freshScore.proxyBaseline;
     if (!base || freshScore.gap_pp == null) {
-      return head + 'The ' + where + ' 1-year rate has no earlier rate to compare with, so movement since CHAS 2018–2022 is unknown.';
+      return head + 'The ' + where + ' 1-year rate has no earlier rate to compare with, so movement since CHAS 2019–2023 is unknown.';
     }
     var moved = 'The ' + where + ' rate in the ACS 1-year ' + acs1.vintage + ' is ' +
       freshScore.gap_pp.toFixed(1) + 'pp ' + (acs1.rate >= base.rate ? 'above' : 'below') +
@@ -379,7 +379,7 @@
     if (reliability.notes && reliability.notes.length) {
       parts = parts.concat(reliability.notes);
     } else {
-      parts.push('Baseline: HUD CHAS 2018–2022. Cross-check pending.');
+      parts.push('Baseline: HUD CHAS 2019–2023. Cross-check pending.');
     }
     if (reliability.flags && reliability.flags.length) {
       parts.push('Flags: ' + reliability.flags.join(', ') + '.');

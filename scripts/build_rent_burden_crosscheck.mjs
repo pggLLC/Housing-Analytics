@@ -3,13 +3,13 @@
  * F207b — Build the CHAS rent-burden crosscheck JSON.
  *
  * Phase C of the CHAS reliability spec. Fetches ACS B25070 detailed
- * tables (5-year 2018–2022 + 1-year 2023) for every CO geography we
+ * tables (5-year 2019–2023 + 1-year 2024) for every CO geography we
  * have CHAS data for, computes rates + MOE per the Census proportion
  * formula, and cross-references against the existing CHAS county and
  * place data. The output drives js/rent-burden-reliability.js.
  *
  * Per the spec's QA review (Claude 2026-06-09):
- *   - ACS 5-year MUST match CHAS vintage (2018-2022) — definitional
+ *   - ACS 5-year MUST match CHAS vintage (2019-2023) — definitional
  *     check, NOT a freshness check
  *   - ACS 1-year is the only genuinely newer source. For sub-65k
  *     geographies, falls back to containing county → state with a
@@ -42,9 +42,9 @@ if (!CENSUS_API_KEY && !CHAS_ONLY) {
   throw new Error("CENSUS_API_KEY required. Set in environment before running.");
 }
 
-const ACS5_YEAR = 2022;     // 5-year vintage matching CHAS (must stay locked per QA-FIX 1)
-const ACS1_YEAR = 2023;     // Latest available 1-year release
-const CHAS_VINTAGE = "2018-2022";
+const ACS5_YEAR = 2023;     // 5-year vintage matching CHAS (must stay locked per QA-FIX 1)
+const ACS1_YEAR = 2024;     // Latest available 1-year release
+const CHAS_VINTAGE = "2019-2023";
 
 const CO_STATE_FIPS = "08";
 

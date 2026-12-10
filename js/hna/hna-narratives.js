@@ -26,7 +26,7 @@
   //     404,262 / 764,414 = 52.89%.
   //   ACS 1-year 2025: DP04_0141PE 9.8 + DP04_0142PE 41.9 = 51.7%
   //     (data/hna/summary/08.json, Census API acs/acs1/profile 2025).
-  //   CHAS: HUD CHAS 2018-2022 state row
+  //   CHAS: HUD CHAS 2019-2023 state row
   //     (data/hna/chas_affordability_gap.json.state.summary).
   // Mesa County's figure is the 2025 1-year (56.7%). Against the 2020-2024
   // state figure it read "in line"; against the 2025 1-year state figure it
@@ -35,9 +35,12 @@
     'acs5:2024': { co: 52.9, label: 'ACS 5-year 2020\u20132024' },
     'acs1:2025': { co: 51.7, label: 'ACS 1-year 2025' },
   };
-  var CO_RENTER_CB30_CHAS = 47.2;  // %
-  var CO_RENTER_CB50      = 23.4;  // % (CHAS; the severe share is CHAS only)
-  var CHAS_LABEL = 'HUD CHAS 2018\u20132022';
+  // Both CHAS anchors are the state summary in chas_affordability_gap.json
+  // (pct_renter_cb30 0.4753, pct_renter_cb50 0.2356), rounded; pinned by
+  // test/hna-like-for-like-comparisons.test.js so a refresh cannot leave them behind.
+  var CO_RENTER_CB30_CHAS = 47.5;  // %
+  var CO_RENTER_CB50      = 23.6;  // % (CHAS; the severe share is CHAS only)
+  var CHAS_LABEL = 'HUD CHAS 2019\u20132023';
 
   // The state anchor and source label for whichever source supplied
   // ctx.renterCb30. An ACS figure from a period with no matching state
@@ -235,7 +238,7 @@
         // The overall renter burden is the figure the page's score cards and
         // county table show (ranking index: ACS gross rent as a share of
         // income, the same source and vintage as the Colorado and U.S.
-        // comparators). Place CHAS is apportioned from 2018-2022 tracts and
+        // comparators). Place CHAS is apportioned from 2019-2023 tracts and
         // gave Glenwood Springs 42.1% here against 47.6% on the same page.
         // CHAS still supplies severe burden and the income tiers.
         var pcb = entry.metrics.pct_cost_burdened;

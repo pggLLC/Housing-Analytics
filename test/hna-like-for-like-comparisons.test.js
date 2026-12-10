@@ -3,7 +3,7 @@
  * Three HNA statements compare like with like (site deep dive, 2026-10-19).
  *
  *  - Renter burden: the narrative compared the ranking index's ACS share
- *    (Mesa County 51.8%) with the CHAS state row (47.2%). The ACS state
+ *    (Mesa County 51.8%) with the CHAS state row (47.5% in 2019-2023). The ACS state
  *    figure is 52.9%. Each local share is now set against the state figure
  *    from its own source, and says which source.
  *  - Town vs county: 362 places carry the county's vacancy (renter base under
@@ -24,6 +24,17 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const json = (p) => JSON.parse(read(p));
 const RANKING = json('data/hna/ranking-index.json');
 const ROWS = RANKING.rankings;
+
+// The narrative's statewide CHAS anchors must be the current state summary (a vintage
+// refresh once relabelled 47.2% / 23.4% as 2019-2023 while the data said 47.5% / 23.6%).
+{
+  const st = json('data/hna/chas_affordability_gap.json').state.summary;
+  const src = read('js/hna/hna-narratives.js');
+  const cb30 = Number(/CO_RENTER_CB30_CHAS\s*=\s*([\d.]+)/.exec(src)[1]);
+  const cb50 = Number(/CO_RENTER_CB50\s*=\s*([\d.]+)/.exec(src)[1]);
+  assert.equal(cb30, Math.round(st.pct_renter_cb30 * 1000) / 10, 'narrative CHAS renter 30%+ anchor matches the state summary');
+  assert.equal(cb50, Math.round(st.pct_renter_cb50 * 1000) / 10, 'narrative CHAS renter 50%+ anchor matches the state summary');
+}
 const BY_ID = Object.fromEntries(ROWS.map((r) => [r.geoid, r]));
 const TEXT_DOC = new JSDOM('').window.document;
 const text = (html) => {
@@ -111,9 +122,9 @@ function takeaways() {
     assert(/51\.8% of renters are cost-burdened \(ACS 2020.2024\)/.test(line), line);
     const oneYear = text(fn({ renterCb30: 56.7, renterCb30FromAcs: true, renterCb50: 22, profile: { _acsSeries: 'acs1', _acsYear: 2025 } }));
     assert(/56\.7% of renters are cost-burdened \(ACS 1-year 2025\)/.test(oneYear), oneYear);
-    assert(/22\.0% pay half their income or more \(HUD CHAS 2018.2022\)/.test(line), line);
+    assert(/22\.0% pay half their income or more \(HUD CHAS 2019.2023\)/.test(line), line);
     const chas = text(fn({ renterCb30: 39.4, renterCb50: 30.3 }));
-    assert(/39\.4% of renters are cost-burdened \(HUD CHAS 2018.2022\)/.test(chas), chas);
+    assert(/39\.4% of renters are cost-burdened \(HUD CHAS 2019.2023\)/.test(chas), chas);
   });
 
   await test('"built before 1960" leaves out the 1960s', () => {
@@ -157,7 +168,7 @@ function takeaways() {
     assert.equal(typeof U.acsBurdenRejected, 'function', 'HNAUtils.acsBurdenRejected missing');
     const rejected = ROWS.filter((r) => r.metrics && r.metrics.pct_cost_burdened === null);
     assert(rejected.length >= 1, 'no rejected share, so the check is empty');
-    assert.equal(await U.acsBurdenRejected('0862880'), true, 'Rangely not reported as rejected');
+    assert.equal(await U.acsBurdenRejected('0852570'), true, 'Mount Crested Butte not reported as rejected'); // was Rangely until CHAS 2019-2023 (10 Dec 2026)
     assert.equal(await U.acsBurdenRejected('08077'), false, 'Mesa County reported as rejected');
     for (const r of rejected) assert.equal(await U.acsBurdenRejected(r.geoid), true, r.geoid);
   });

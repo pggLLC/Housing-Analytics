@@ -43,10 +43,10 @@
           "hna_value": 963,
           "hna_page": "Section III, page 10",
           "hna_quote": "Collectively, there is an affordability shortage of 963 units for renters with incomes below 50% AMI.",
-          "coho_value": 1225,
-          "coho_text": "1,225",
-          "coho_source": "data/hna/chas_affordable_available.json counties.08067.tiers.50.homes_short (HUD CHAS 2018-2022)",
-          "why": "Method. The HNA (ACS 2022) counts every home renting at a price lower-income renters can afford. COHO (HUD CHAS 2018-2022) counts only affordable homes those renters actually live in or that are vacant, so affordable homes held by higher-income renters do not count. The HNA notes the same effect: renters \"renting up\" into higher-priced units.",
+          "coho_value": 1300,
+          "coho_text": "1,300",
+          "coho_source": "data/hna/chas_affordable_available.json counties.08067.tiers.50.homes_short (HUD CHAS 2019-2023)",
+          "why": "Method. The HNA (ACS 2022) counts every home renting at a price lower-income renters can afford. COHO (HUD CHAS 2019-2023) counts only affordable homes those renters actually live in or that are vacant, so affordable homes held by higher-income renters do not count. The HNA notes the same effect: renters \"renting up\" into higher-priced units.",
           "kind": "method"
         },
         {

@@ -1,7 +1,10 @@
 # HUD CHAS manual refresh
 
-HUD publishes CHAS annually. As checked on 2026-10-05, 2018–2022 is still the
-current release. Automated requests return an HTTP 202 bot challenge even for
+HUD publishes CHAS annually. 2019–2023 is the current release: HUD's CHAS page
+says "On November 30, 2026, HUD released updated CHAS data based on 2019-2023
+ACS 5-year estimates" (read 2026-12-10). The two most recent releases came out on
+23 December 2025 (2018–2022) and 30 November 2026 (2019–2023), so check by hand
+each December, not September. Automated requests return an HTTP 202 bot challenge even for
 nonexistent archive URLs. That response establishes neither publication nor
 absence. The weekly vintage watch first checks the known current archive; an
 unverifiable check emits a workflow warning and opens or updates the single
@@ -19,7 +22,9 @@ The normal blocked-source refresh is the local browser/cache procedure below.
    archive URL in the refresh PR. If the vintage is unchanged, record the manual
    check on the tracking issue; do not regenerate unchanged data just to advance
    timestamps.
-2. Download the **140-jurisdiction CSV ZIP** in the browser and place it at
+2. On the page's **Data** tab, pick the year and "Census Tracts" (summary level
+   140) and press Download (the file is named like `2019thru2023-140-csv.zip`,
+   about 216 MB). Download the **140-jurisdiction CSV ZIP** in the browser and place it at
    `.cache/chas_140_csv.zip` in the repository. Replace any older cached archive;
    the fetcher uses this file before any network request. Do not commit the ZIP.
 3. If the published vintage changed, update `VINTAGE` and `CHAS_STATE_URL` in
@@ -51,7 +56,16 @@ The normal blocked-source refresh is the local browser/cache procedure below.
    place pages and paper figures. The chain orders ranking/augmentations,
    scenarios, digests, briefs, snapshot and pages before inventory and manifests.
    Run `node scripts/build_rent_burden_crosscheck.mjs` as well if refreshing its
-   CHAS comparison output; it is a separate direct consumer.
+   CHAS comparison output; it is a separate direct consumer. Its ACS 5-year year
+   must match the CHAS end year, so after a vintage change bump `ACS5_YEAR` and
+   run it with a Census key (the "Build rent-burden crosscheck" workflow on the
+   PR branch does this). Not in the chain either, rebuild these from the new
+   tract file: `scripts/hna/build_estimate_2026.py`,
+   `scripts/hna/build_displacement_baseline.py`,
+   `scripts/market/build_chfa_older_renter_demand.py --pums psam_h08.csv`
+   (ACS PUMS 5-year housing file), and the `tracts` block of
+   `data/market/chfa_renter_demand_co.json` (CHAS tier counts per tract; its PUMS
+   matrix does not depend on CHAS).
 7. Before **each** rebuild, inspect and remove actual iCloud duplicates using
    AGENTS.md's prescribed cleanup (exclude `.git` and `node_modules`, including
    extensionless duplicate directories). Stage any new intended files before

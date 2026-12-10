@@ -53,7 +53,7 @@ check(words(oldPage.localLine(null, none)) === words(hub.newsLocalLine(null, non
 const town = { geoid: '0899998', name: 'Testville', type: 'place' };
 const lent = { geography: { name: 'Testville (town)' }, metrics: {
   gross_rent_median: { value: 1500, geography_level: 'county', confidence: 'high', source_id: 'acs-profile', as_of: 'ACS 2020-2024 5-year' },
-  housing_gap_units: { value: 40, geography_level: 'place', confidence: 'high', source_id: 'chas', as_of: 'CHAS 2018-2022' } } };
+  housing_gap_units: { value: 40, geography_level: 'place', confidence: 'high', source_id: 'chas', as_of: 'CHAS 2019-2023' } } };
 const lentOld = oldPage.localLine(lent, town), lentHub = hub.newsLocalLine(lent, town);
 check(words(lentOld) === words(lentHub), 'a borrowed county figure reads differently: old "' + lentOld + '" hub "' + lentHub + '"');
 check(!/\$1,500/.test(lentHub) && /40 units short/.test(lentHub), 'the hub line shows a county figure for a town, or drops the town\'s own figure: ' + lentHub);

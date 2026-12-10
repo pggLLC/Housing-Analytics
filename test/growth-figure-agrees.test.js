@@ -21,7 +21,7 @@
 //
 // ── 2. Each metric carries its own source's vintage ──
 //
-// The digest labelled the HUD CHAS 2018-2022 cost-burden metrics "ACS
+// The digest labelled the HUD CHAS 2019-2023 cost-burden metrics "ACS
 // 2020-2024 5-year", and the Recommendation repeated that beside the severe-
 // burden figure. Every digest metric is held to the vintage field of the file
 // its source_id names: place-chas.json meta.vintage_chas,

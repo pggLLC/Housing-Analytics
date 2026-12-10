@@ -6,7 +6,7 @@ const path = require('path');
 // HUD's own, with no tract split and no ACS tenure anchor. The anchor survives only for places HUD does not publish.
 const ROOT = path.join(__dirname, '..');
 const placeChas = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hna/place-chas.json'), 'utf8'));
-const csv = fs.readFileSync(path.join(ROOT, 'data/hna/source/chas/2018thru2022/place-160-Table7.csv'), 'latin1').split(/\r?\n/);
+const csv = fs.readFileSync(path.join(ROOT, 'data/hna/source/chas/2019thru2023/place-160-Table7.csv'), 'latin1').split(/\r?\n/);
 
 // HUD's place rows, parsed on their own (quoted names hold commas).
 function parseLine(line) {
@@ -71,11 +71,11 @@ for (const [geoid, entry] of Object.entries(placeChas.places || {})) {
 assert.ok(zeroDenoms > 0, 'expected some places where HUD counts no renters or no owners');
 assert.ok(hudCount > 450, `expected nearly every place on HUD's place file, got ${hudCount}`);
 
-// Spot checks against HUD's place file (error-rate sample, 1 Dec 2026).
+// Spot checks against HUD's place file (error-rate sample, 1 Dec 2026; restated for CHAS 2019-2023, 10 Dec 2026).
 const share = (g, k) => placeChas.places[g].summary[k];
-assert.ok(Math.abs(share('0803620', 'owner_cb30_share') - 0.33) < 0.001, 'Aspen owners paying 30%+: HUD 33.0%');
+assert.ok(Math.abs(share('0803620', 'owner_cb30_share') - 0.3963) < 0.001, 'Aspen owners paying 30%+: HUD 39.6% (2019-2023)');
 assert.equal(placeChas.places['0849490'].summary.total_renter_hh, 0, 'Maysville: HUD counts no renter households');
-assert.ok(Math.abs(share('0828745', 'renter_cb30_share') - 0.411) < 0.001, 'Fruita renters paying 30%+: HUD 41.1%');
+assert.ok(Math.abs(share('0828745', 'renter_cb30_share') - 0.3564) < 0.001, 'Fruita renters paying 30%+: HUD 35.6% (2019-2023)');
 
 // The reliability strip reads its CHAS rate from the crosscheck file; it must be the place file's own rate
 // (Codex P2 on #3110: Commerce City's strip still judged the old tract-split 0.5184).

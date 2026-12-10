@@ -1856,7 +1856,7 @@
     },
     {
       id: 'hud-chas-co',
-      name: 'HUD CHAS Cost Burden by County (2018–2022)',
+      name: 'HUD CHAS Cost Burden by County (2019–2023)',
       category: 'HNA Data',
       format: 'JSON',
       provider: 'HUD Comprehensive Housing Affordability Strategy (CHAS)',

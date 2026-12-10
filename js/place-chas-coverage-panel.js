@@ -170,7 +170,7 @@
       '<div style="font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums;">' + count + '</div>' +
       '<div style="font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;">' + pct + '</div>' +
       '<div class="pc-cov-source" style="font-size:.75rem;color:var(--muted);margin-top:.3rem;">Source: ' +
-      '<a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noopener">HUD CHAS 2018–2022</a>' +
+      '<a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noopener">HUD CHAS 2019–2023</a>' +
       ' matched to the place registry</div>' +
       '</div>'
     );
