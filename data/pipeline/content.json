@@ -80,7 +80,7 @@
         {"label": "ACS 5-year", "vintage": "2020–2024", "what": "Population, median income, tenure, rent, vacancy"},
         {"label": "HUD income limits & FMRs", "vintage": "FY2026 income limits / FY2027 FMRs", "what": "Affordability benchmark by county / metro"},
         {"label": "CHFA LIHTC inventory", "vintage": "Refreshed nightly", "what": "Existing affordable supply by place"},
-        {"label": "CHAS-derived place-level AMI gap", "vintage": "CHAS 2018–2022 downscaled", "what": "Demand vs. supply at each income band"}
+        {"label": "CHAS-derived place-level AMI gap", "vintage": "CHAS 2019–2023 downscaled", "what": "Demand vs. supply at each income band"}
       ],
       "confidence": "medium-public",
       "confidence_note": "Inputs are authoritative federal datasets, but each carries its own vintage and methodology assumptions. Verify local figures with the planning director or housing authority before treating any single number as decisive.",
