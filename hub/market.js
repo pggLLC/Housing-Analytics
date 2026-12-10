@@ -689,6 +689,11 @@
     return { lat: lat, lon: lon, label: name, source: 'centre', centre: true };
   }
   function shownSite(params) { return siteOf(params) || centreOf(params.get('g')); }
+  // The market area a project saves: the tracts round the shown site (the town center included, Codex on HA #3344:
+  // "Use these tracts" saved the whole county), a radius only round a real site. The saved site stays siteOf().
+  function areaRadius(params, site, areaSite) {
+    return params.get('r') === 't' && areaSite ? radiusOf(params, areaSite) : radiusOf(params, site);
+  }
   // The site's own county ({ fips, name }), or the page's county when there is no site or the address names none.
   function siteCounty(params, s) {
     var sc = params.get('sc');
@@ -712,7 +717,7 @@
       if (pa && pa.best && pa.id !== 'suggested' && !edited.length) return { tracts: pa.list.slice(), radiusMiles: null, method: 'best-fit:' + pa.method, areaLabel: 'Census tracts: best fit for CHFA (' + pa.label + ')', pending: false };
       if (pa && pa.id !== 'map' && pa.id !== 'suggested') return { tracts: pa.list.slice(), radiusMiles: null, method: 'compared-area:' + pa.method, areaLabel: 'Census tracts: ' + pa.label + ', picked from the comparison', pending: false };
       return { tracts: (picked || []).slice().sort(), radiusMiles: null, method: edited.length ? 'suggested-tracts-edited' : 'suggested-tracts',
-        areaLabel: edited.length ? 'Census tracts round the site, as set on the map' : 'Census tracts suggested round the site', pending: !picked };
+        areaLabel: (edited.length ? 'Census tracts round the ' : 'Census tracts suggested round the ') + (site && site.centre ? 'town’s center' : 'site') + (edited.length ? ', as set on the map' : ''), pending: !picked };
     }
     var cf = county ? county.fips : s.fips, cn = county ? county.name : s.countyName;
     var inCounty = Object.keys(s.x.demand.tracts || {}).filter(function (g) { return g.slice(0, 5) === cf; }).sort();
@@ -847,7 +852,7 @@
       '<p class="mk-site-status note" aria-live="polite">' + (site ? 'Site: ' + esc(bareLabel(site.label)) + ' (' + site.lat.toFixed(5) + ', ' + site.lon.toFixed(5) + ').' + siteTag(mp(), site) : '') + '</p></form>';
   }
   function useSection(params, s, g) {
-    var site = siteOf(params), r = radiusOf(params, site), county = siteCounty(params, s);
+    var site = siteOf(params), areaSite = shownSite(params), r = areaRadius(params, site, areaSite), county = siteCounty(params, s);
     var done = params.get('added');
     var head = '<h2 id="mk-use">Use a site and market area in a project</h2>';
     if (done) {
@@ -855,14 +860,14 @@
       return head + '<div class="callout" role="status"><p><strong>Added to ' + esc(dp ? dp.name : 'the project') + '.</strong> ' + esc(done) + '</p>' +
         '<div class="actions">' + (dp ? '<a class="button-link" href="#/project/' + esc(dp.projectId) + '">Open the project</a>' : '') + '</div></div>';
     }
-    var cent = site && r ? UI.load(CENTROIDS) : { data: { cent: {} } };
-    var area = cent.data ? areaFor(s, site, r, cent.data.cent, county) : null;
+    var cent = areaSite && r ? UI.load(CENTROIDS) : { data: { cent: {} } };
+    var area = cent.data ? areaFor(s, areaSite, r, cent.data.cent, county) : null;
     var siteForm = siteFormHtml(g, site, false);
     var radios = '<fieldset><legend>Market area</legend>' + RADII.map(function (m) {
       var dis = m && !site;
       return '<label><input type="radio" name="mk-r" value="' + m + '"' + (m === r ? ' checked' : '') + (dis ? ' disabled' : '') + '> ' +
         (m ? 'Census tracts whose centre is within ' + m + ' miles of the site' + (dis ? ' (find a site first)' : '') : 'All of ' + esc(county.name)) + '</label>';
-    }).join('') + (site && global.LabTractCapture ? '<label><input type="radio" name="mk-r" value="t"' + (r === 't' ? ' checked' : '') + '> The market area picked above (the suggested tracts unless you pick or draw another)' +
+    }).join('') + (areaSite && global.LabTractCapture ? '<label><input type="radio" name="mk-r" value="t"' + (r === 't' ? ' checked' : '') + '> The market area picked above (the suggested tracts' + (site ? '' : ' round the town’s center') + ' unless you pick or draw another)' +
       (area && area.tracts.length ? ' (<span data-tc-count>' + area.tracts.length + '</span>)' : ' (<span data-tc-count>working them out</span>)') + '</label>' : '') + '</fieldset>';
     var areaNote = !area ? (cent.error ? '<p class="callout">' + esc(cent.error) + '</p>' : '<p class="note" role="status">Loading the census tract centres…</p>')
       : '<p class="note">' + esc(area.areaLabel) + ': ' + num(area.tracts.length) + (area.tracts.length === 1 ? ' whole census tract.' : ' whole census tracts.') +
@@ -917,7 +922,9 @@
       if (!text) { setParams({ site: null, sl: null, ss: null, sc: null, r: null }); return; }
       // A name is matched against the town and county lists, and the county list comes with the places data: wait for
       // it (a few seconds at most) so "Hinsdale County" is never sent to the address services (tool check, 8 Dec 2026).
-      var P = global.LabPlaces, ps = P && key === '' && !/\d/.test(text) ? P.data() : null;
+      // Not P: a var P here would shadow the project store (LabProjects) for the whole handler, and "Add to project"
+      // below would fail (found 10 Dec 2026).
+      var PL = global.LabPlaces, ps = PL && key === '' && !/\d/.test(text) ? PL.data() : null;
       if (ps && !ps.data && !ps.error && (form._waited || 0) < 60) {
         form._waited = (form._waited || 0) + 1; say('Finding ' + text + '\u2026');
         setTimeout(function () { var f = live(); f._waited = form._waited; if (f.mkq) f.mkq.value = text; f.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); }, 100);
@@ -958,12 +965,12 @@
     ev.preventDefault();
     var params = mp(), g = form.dataset.mkUse, s = gather(g, 'Rental market check');
     if (s.html) return;
-    var site = siteOf(params), r = radiusOf(params, site), county = siteCounty(params, s);
-    var cent = site && r ? UI.load(CENTROIDS) : { data: { cent: {} } };
+    var site = siteOf(params), areaSite = shownSite(params), r = areaRadius(params, site, areaSite), county = siteCounty(params, s);
+    var cent = areaSite && r ? UI.load(CENTROIDS) : { data: { cent: {} } };
     if (!cent.data) return;
-    var area = areaFor(s, site, r, cent.data.cent, county);
+    var area = areaFor(s, areaSite, r, cent.data.cent, county);
     var target = String(new FormData(form).get('target') || '').split('|');
-    if (r === 't' && global.LabTractCapture.needsReason && global.LabTractCapture.needsReason(site)) {
+    if (r === 't' && global.LabTractCapture.needsReason && global.LabTractCapture.needsReason(areaSite)) {
       var why = form.querySelector('[data-mk-wait]') || form.appendChild(Object.assign(document.createElement('p'), { className: 'note' }));
       why.setAttribute('data-mk-wait', ''); why.setAttribute('role', 'status');
       why.textContent = 'You picked an area other than the local or regional one. Say why under Compare market areas, then add it.';
@@ -1006,9 +1013,11 @@
     }
     // The suggested tracts keep each tract's reason and the rules, so a later page reads them without new math.
     // A radius or the county is a screening stand-in and says so.
-    var rec = /^(suggested|compared|best-fit)/.test(area.method) && global.LabTractCapture ? global.LabTractCapture.record(site, global.LabTractCapture.parseList(params.get('tr'))) : null;
+    var rec = /^(suggested|compared|best-fit)/.test(area.method) && global.LabTractCapture ? global.LabTractCapture.record(areaSite, global.LabTractCapture.parseList(params.get('tr'))) : null;
     P.attach(pid, sid, { kind: 'market-snapshot', label: area.areaLabel + ' (' + area.tracts.length + (area.tracts.length === 1 ? ' tract)' : ' tracts)'),
       snapshot: { tracts: area.tracts, site: site ? { lat: site.lat, lon: site.lon, label: site.label } : null, countyFips: county.fips, areaLabel: area.areaLabel,
+        // No site picked: the tracts were suggested round the town's center, kept here so the area can be redrawn.
+        townCentre: !site && areaSite && areaSite.centre ? { lat: areaSite.lat, lon: areaSite.lon, placeGeoid: String(g) } : null,
         radiusMiles: area.radiusMiles, method: area.method,
         boundary: /^(suggested|compared|best-fit)/.test(area.method) ? 'tract-picker' : 'buffer', screeningOnly: !/^(suggested|compared|best-fit)/.test(area.method),
         screeningNote: /^(suggested|compared)/.test(area.method) ? 'Whole census tracts, each with a reason. COHO screening rules, not a CHFA market area until an analyst draws it.' : 'Screening only, not a CHFA market area',
