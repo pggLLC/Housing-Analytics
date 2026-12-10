@@ -157,7 +157,7 @@ function takeaways() {
     assert.equal(typeof U.acsBurdenRejected, 'function', 'HNAUtils.acsBurdenRejected missing');
     const rejected = ROWS.filter((r) => r.metrics && r.metrics.pct_cost_burdened === null);
     assert(rejected.length >= 1, 'no rejected share, so the check is empty');
-    assert.equal(await U.acsBurdenRejected('0862880'), true, 'Rangely not reported as rejected');
+    assert.equal(await U.acsBurdenRejected('0852570'), true, 'Mount Crested Butte not reported as rejected'); // was Rangely until CHAS 2019-2023 (10 Dec 2026)
     assert.equal(await U.acsBurdenRejected('08077'), false, 'Mesa County reported as rejected');
     for (const r of rejected) assert.equal(await U.acsBurdenRejected(r.geoid), true, r.geoid);
   });

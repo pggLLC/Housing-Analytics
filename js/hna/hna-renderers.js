@@ -5777,10 +5777,10 @@
 
   function _ownSourceWithVintage(text) {
     var source = String(text || 'source');
-    if (/CHAS/i.test(source) && !/2018[–-]2022/.test(source)) {
+    if (/CHAS/i.test(source) && !/2019[–-]2023/.test(source)) {
       if (/^CHAS$/i.test(source)) return 'HUD CHAS 2019–2023';
       source = source.replace(/HUD CHAS/i, 'HUD CHAS 2019–2023');
-      if (!/HUD CHAS 2018[–-]2022/i.test(source)) {
+      if (!/HUD CHAS 2019[–-]2023/i.test(source)) {
         source = source.replace(/CHAS/i, 'CHAS 2019–2023');
       }
     }

@@ -37,7 +37,7 @@
   };
   var CO_RENTER_CB30_CHAS = 47.2;  // %
   var CO_RENTER_CB50      = 23.4;  // % (CHAS; the severe share is CHAS only)
-  var CHAS_LABEL = 'HUD CHAS 2018\u20132022';
+  var CHAS_LABEL = 'HUD CHAS 2019\u20132023';
 
   // The state anchor and source label for whichever source supplied
   // ctx.renterCb30. An ACS figure from a period with no matching state
