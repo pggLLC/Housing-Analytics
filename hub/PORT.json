@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "cf6c8f39e31b1ba8228f8b169baa46a2b17c42d3",
+  "commit": "73f7617f727ba0fb6cf271f310c2d1b9a4ef146d",
   "dirty": false
  },
  "files": {
@@ -85,7 +85,7 @@
   "hub/icons.js": "cf322a685b5dc9a9f7bdcb79bc3a75306aff3a2c3931ff329b65307937532c62",
   "hub/lab-config.js": "bf637a6f451f88b5b7c6ce00e964278ad04e29ca649db4a78b25822bd3108ace",
   "hub/lab-wave2.css": "ab1303c77232cd775f5a19296fafd69aaa59cadc4c8da99d6ff869004fb28a76",
-  "hub/land-value.js": "b7dd253c29f1c8dbd5d7c872b8bf7de6f6c7c5ce57b938cd94102e259d989aab",
+  "hub/land-value.js": "10ff3dc5f7e6a7f10e5638bbfd76ab3591f933572f9498fbafd610fb1efeb7ce",
   "hub/lender-export.js": "d1e48681ef719397028af4e5bbea04baf62f6b1b24441a7d1f40b034e5eea7da",
   "hub/lender-schedules.js": "d540caedeb111c4440fa773e80a45f85c9ced6d4c0ffe7014e54abb2bbffb0b7",
   "hub/lihtc-history.css": "466ec422410ecd3d0f14cf00089648a29ce0e400774871dde69a775414078d56",
@@ -172,7 +172,7 @@
   "js/local-incentives-data.js": "f1ad486017680b9af8781485def973e6f3294634c0ae96542c7e0a27cebc55a5",
   "js/components/land-value-tool.js": "7b09e07196dee1ca12ac289b071d3d45e8e527d7f3df93223868bbec865c926f",
   "js/land-comps.js": "f44d06e4a206699667d7ae316db1a65dbffe75a8364b2316c5a91bab55afad4f",
-  "js/data-source-inventory.js": "bc145ccf24c50593734a7e23ea8d76a990116579b055274a0ae399abfc1502c0",
+  "js/data-source-inventory.js": "41383fea3cb265268a3a1af95b44eac610119f403b0e6595ec6211e8b8b2475c",
   "js/provenance-label.js": "3ff209e63e783bef704042871c665727bcd9f49bec3e5c84a5f1a3118e589b05",
   "js/hna/hna-ownership-need.js": "f59d3f693b84da1d6f6ab82deb26082570bceeaddfd9e51aabe5a8f089c8feec",
   "js/hna/ownership-resale.js": "cc92b329b502d004c28449772649f21d39aa673efdfb4378ca8e9c0b7e5b2f93",

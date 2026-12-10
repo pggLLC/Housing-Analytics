@@ -53,9 +53,10 @@
     };
   }
 
-  function result(st) {
+  function result(st, use) {
     var L = global.LandValueTool;
-    var comps = L.analyzeComps(st.comps, st.siteAcres);
+    // use: the sales the market value is drawn from, when results() picked them (3 or more, typed or found).
+    var comps = L.analyzeComps(use || st.comps, st.siteAcres);
     var hasResidual = st.tdc > 0 && st.equityAndDebt > 0;
     var res = hasResidual ? L.computeResidual(st) : null;
     var band = L.computeNegotiationBand(comps, res, st.publicLandDiscount);
@@ -398,16 +399,19 @@
     return auto.sales.map(function (x) { return { description: '', acres: x.acres, price: x.price, pricePerAcre: x.price / x.acres, date: x.date }; });
   }
   function results(p) {
-    var st = stateFrom(p), found = st.comps.length ? null : foundComps(p);
-    if (found) st.comps = found;
-    var r = result(st);
+    // A market value needs LandComps' own minimum of sales (3), typed or found, the same as the summary's middle.
+    // One or two typed sales don't replace the found ones; they still count toward how complete the inputs are.
+    var st = stateFrom(p), MIN = (global.LandComps && global.LandComps.MIN_FOR_MIDDLE) || 3, typed = st.comps.length;
+    var found = typed >= MIN ? null : foundComps(p);
+    var r = result(st, typed >= MIN ? st.comps : found || []);
+    var short = typed > 0 && typed < MIN ? ' You have typed ' + typed + (typed === 1 ? ' sale' : ' sales') + '; typed sales are used once there are ' + MIN + '.' : '';
     // The asking price can change after a look-up: rank it again from the sales already found.
     if (auto.state === 'done' && auto.key === autoKey(p) && auto.summary && auto.summary.count && global.LandComps) {
       var s0 = auto.summary, a = val(p, 'ask');
       s0.ask = a > 0 && st.siteAcres > 0 && s0.ppaSorted ? { ppa: a / st.siteAcres, above: s0.ppaSorted.filter(function (v) { return v < a / st.siteAcres; }).length, of: s0.count } : null;
     }
     return '<h2>Land value negotiation support</h2>' + '<div class="metrics">' +
-      '<div class="metric"><p class="metric-title">' + (found ? 'Market value from sales found nearby' : 'Market value from your sales') + '</p><p class="metric-value">' + esc(r.comps ? money(r.comps.estimatedValue) : '—') + '</p><p class="metric-detail">' + esc(r.comps ? 'Median ' + money(r.comps.medianPerAcre) + ' an acre from ' + r.comps.count + (r.comps.count === 1 ? ' sale' : ' sales') + (found ? ' of vacant land near the site' : '') + ', times ' + st.siteAcres + ' acres. At the lowest and highest price an acre, the site comes to ' + money(r.comps.rangeValue.low) + ' to ' + money(r.comps.rangeValue.high) + '.' + (found ? ' Type sales below to use your own instead.' : '') : 'Enter at least one sale with acres and price, or use Find sales near this site.') + '</p></div>' +
+      '<div class="metric"><p class="metric-title">' + (found ? 'Market value from sales found nearby' : 'Market value from your sales') + '</p><p class="metric-value">' + esc(r.comps ? money(r.comps.estimatedValue) : '—') + '</p><p class="metric-detail">' + esc(r.comps ? 'Median ' + money(r.comps.medianPerAcre) + ' an acre from ' + r.comps.count + (r.comps.count === 1 ? ' sale' : ' sales') + (found ? ' of vacant land near the site' : '') + ', times ' + st.siteAcres + ' acres. At the lowest and highest price an acre, the site comes to ' + money(r.comps.rangeValue.low) + ' to ' + money(r.comps.rangeValue.high) + '.' + (found ? (short || ' Type ' + MIN + ' or more sales below to use your own instead.') : '') : 'Enter at least ' + MIN + ' sales with acres and price, or use Find sales near this site.' + short) + '</p></div>' +
       '<div class="metric"><p class="metric-title">Most the deal can pay for land</p><p class="metric-value">' + esc(r.res ? money(r.res.adjustedResidual) : '—') + '</p><p class="metric-detail">' + esc(r.res ? (st.totalUnits > 0 ? money(r.res.perUnit) + ' a home. ' : '') + (st.siteAcres > 0 ? money(r.res.perAcre) + ' an acre. ' : '') + (r.res.adjustedResidual > 0 ? 'Sources minus cost, less off-site and cleanup costs.' : 'As entered, the sources ' + (r.res.grossResidual > 0 ? 'leave ' + money(r.res.grossResidual) + ', which off-site and cleanup costs use up' : 'do not cover the cost before land') + ', so nothing is left for land.') : 'Enter development cost and equity and first mortgage.') + '</p></div>' +
       askCard(r.ask, st.totalUnits) +
       (r.conf.pts ? '<div class="metric"><p class="metric-title">How complete the inputs are</p><p class="metric-value">' + esc(CONF[r.conf.level] + ', ' + r.conf.score + ' of 100') + '</p><p class="metric-detail">The tool’s own completeness check: sales, project figures and site details. It is not a measure of accuracy.</p></div>' : '') +
