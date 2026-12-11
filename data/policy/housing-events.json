@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated": "2026-12-09T17:07:56Z",
-    "as_of": "2026-12-09",
+    "generated": "2026-12-10T18:40:58Z",
+    "as_of": "2026-12-10",
     "horizon_days": 120,
     "past_days": 365,
     "categories": {
@@ -40,7 +40,7 @@
       "url": "https://cdola.colorado.gov/calendar",
       "status": "ok",
       "listed": 188,
-      "upcoming": 9
+      "upcoming": 8
     },
     {
       "id": "prop123",
@@ -64,7 +64,7 @@
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "status": "ok",
       "listed": 57,
-      "upcoming": 3
+      "upcoming": 2
     },
     {
       "id": "acs",
@@ -95,38 +95,14 @@
     {
       "title": "Colorado Emergency Rental Assistance Pre-Application Period (December)",
       "start": "2026-12-07",
-      "end": "2026-12-09",
-      "time": null,
+      "end": "2026-12-10",
+      "time": "10:00",
       "location": null,
       "online": false,
       "organizer": "Colorado Division of Housing",
       "url": "https://cdola.colorado.gov/calendar",
       "source": "doh",
       "category": "deadline"
-    },
-    {
-      "title": "Federal Reserve rate decision (FOMC meeting, with economic projections)",
-      "start": "2026-12-08",
-      "end": "2026-12-09",
-      "time": null,
-      "location": null,
-      "online": false,
-      "organizer": "Federal Reserve",
-      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "source": "fomc",
-      "category": "release"
-    },
-    {
-      "title": "OHFS Webinar Series",
-      "start": "2026-12-09",
-      "end": null,
-      "time": "10:00",
-      "location": null,
-      "online": true,
-      "organizer": "Colorado Division of Housing",
-      "url": "https://cdola.colorado.gov/calendar",
-      "source": "doh",
-      "category": "other"
     },
     {
       "title": "Consumer Price Index (inflation) released",
@@ -322,7 +298,7 @@
       "category": "deadline"
     },
     {
-      "title": "Federal Reserve rate decision (FOMC meeting)",
+      "title": "Federal Reserve rate decision (FOMC meeting, with economic projections)",
       "start": "2027-03-16",
       "end": "2027-03-17",
       "time": null,
@@ -347,6 +323,42 @@
     }
   ],
   "past": [
+    {
+      "title": "OHFS Webinar Series",
+      "start": "2026-12-09",
+      "end": null,
+      "time": "10:00",
+      "location": null,
+      "online": true,
+      "organizer": "Colorado Division of Housing",
+      "url": "https://cdola.colorado.gov/calendar",
+      "source": "doh",
+      "category": "other"
+    },
+    {
+      "title": "Federal Reserve rate decision (FOMC meeting, with economic projections)",
+      "start": "2026-12-08",
+      "end": "2026-12-09",
+      "time": null,
+      "location": null,
+      "online": false,
+      "organizer": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "source": "fomc",
+      "category": "release"
+    },
+    {
+      "title": "Colorado Emergency Rental Assistance Pre-Application Period (December)",
+      "start": "2026-12-07",
+      "end": "2026-12-09",
+      "time": null,
+      "location": null,
+      "online": false,
+      "organizer": "Colorado Division of Housing",
+      "url": "https://cdola.colorado.gov/calendar",
+      "source": "doh",
+      "category": "deadline"
+    },
     {
       "title": "Jobs report (Employment Situation) released",
       "start": "2026-12-04",
@@ -4333,54 +4345,6 @@
       "url": "https://doh.colorado.gov/emergency-rental-assistance",
       "source": "doh",
       "category": "deadline"
-    },
-    {
-      "title": "State Housing Board Meeting",
-      "start": "2025-12-09",
-      "end": null,
-      "time": "13:00",
-      "location": null,
-      "online": false,
-      "organizer": "Colorado Division of Housing",
-      "url": "https://cdola.colorado.gov/calendar",
-      "source": "doh",
-      "category": "board"
-    },
-    {
-      "title": "Training Webinar: Submission of Files and Suspense Conditions to CHFA",
-      "start": "2025-12-09",
-      "end": null,
-      "time": "10:00",
-      "location": "Online",
-      "online": true,
-      "organizer": "CHFA",
-      "url": "https://attendee.gotowebinar.com/register/2731931703356617051",
-      "source": "chfa",
-      "category": "homebuyer"
-    },
-    {
-      "title": "Training Webinar: CHFA HomeAccess Training Webinar",
-      "start": "2025-12-09",
-      "end": null,
-      "time": "10:00",
-      "location": "Online",
-      "online": true,
-      "organizer": "CHFA",
-      "url": "https://events.teams.microsoft.com/event/1b9320e0-e2bd-435d-bfb7-ffbae7c6e9a9@de029520-7a0e-4208-bc91-86b9369ad432",
-      "source": "chfa",
-      "category": "other"
-    },
-    {
-      "title": "chfareach: Meeting CHFA’s Annual Submission Requirements using NextGen and Insight, Webinar",
-      "start": "2025-12-09",
-      "end": null,
-      "time": "09:55",
-      "location": "Online",
-      "online": true,
-      "organizer": "CHFA",
-      "url": "https://www.chfainfo.com/rental-housing/chfareach/chfareach-calendar/chfareach-meeting-chfa-s-annual-submission-requirements-using-nextgen-and-insight-webinar-12-09-2025",
-      "source": "chfa",
-      "category": "compliance"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generatedAt": "2026-12-06T15:10:54Z",
+  "generatedAt": "2026-12-10T20:41:04Z",
   "generator": "scripts/funding/build_funding_vs_need.mjs",
   "window": {
    "first_year": 2016,
@@ -1291,8 +1291,8 @@
   "prop123_homeownership_share_pct": 4.1,
   "quadrants": {
    "aligned": 18,
-   "underserved": 14,
    "funded-above-need": 12,
+   "underserved": 14,
    "low-need-low-funding": 16,
    "not-computable": 4
   },
@@ -1426,8 +1426,8 @@
    "need": {
     "gap_units_30ami": 14732,
     "gap_units_50ami": 7058,
-    "overall_need_score": 85.4,
-    "pct_renter_severe_burdened": 31.2,
+    "overall_need_score": 86.2,
+    "pct_renter_severe_burdened": 31.6,
     "gap_per_1000_residents": 44.8,
     "share_of_state_gap": 9.41
    },
@@ -1473,156 +1473,6 @@
    "quadrant": "aligned"
   },
   {
-   "fips": "08005",
-   "name": "Arapahoe County",
-   "region": "Front Range",
-   "population": 659844,
-   "need": {
-    "gap_units_30ami": 20946,
-    "gap_units_50ami": 9404,
-    "overall_need_score": 80.1,
-    "pct_renter_severe_burdened": 24.5,
-    "gap_per_1000_residents": 31.7,
-    "share_of_state_gap": 13.38
-   },
-   "market": {
-    "active_market_vacancy_pct": 2.3,
-    "raw_rental_vacancy_pct": 5.5,
-    "seasonal_share_of_vacant_pct": 7.9,
-    "median_gross_rent_acs": 1891,
-    "permits_avg_annual_5yr": 4555.6,
-    "projected_need_annual_10yr": 2401.9,
-    "production_to_need_ratio": 1.9,
-    "chfa_60ami_max_rent_1br": 1620,
-    "chfa_60ami_max_rent_2br": 1944
-   },
-   "funding": {
-    "tax_credit_awards": 28,
-    "lihtc_units": 3694,
-    "round_report_lihtc_units": 2831,
-    "bond_deals_outside_rounds": 7,
-    "bond_units_outside_rounds": 863,
-    "lihtc_9pct_units": 582,
-    "federal_9pct_credit_annual": 15145260,
-    "federal_4pct_credit_annual": 37467723,
-    "state_credit_annual": 14049630,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 292000,
-    "prop123_awards": 8,
-    "prop123_dollars": 23759500,
-    "prop123_units": 955,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 17.6,
-    "federal_9pct_credit_per_unit_annual": 26023,
-    "share_of_state_lihtc_units": 9.14
-   },
-   "flags": [],
-   "quadrant": "aligned"
-  },
-  {
-   "fips": "08059",
-   "name": "Jefferson County",
-   "region": "Front Range",
-   "population": 579377,
-   "need": {
-    "gap_units_30ami": 14174,
-    "gap_units_50ami": 4650,
-    "overall_need_score": 80.1,
-    "pct_renter_severe_burdened": 24.4,
-    "gap_per_1000_residents": 24.5,
-    "share_of_state_gap": 9.05
-   },
-   "market": {
-    "active_market_vacancy_pct": 1.8,
-    "raw_rental_vacancy_pct": 4.9,
-    "seasonal_share_of_vacant_pct": 17.9,
-    "median_gross_rent_acs": 1861,
-    "permits_avg_annual_5yr": 1639.8,
-    "projected_need_annual_10yr": 1119.6,
-    "production_to_need_ratio": 1.46,
-    "chfa_60ami_max_rent_1br": 1620,
-    "chfa_60ami_max_rent_2br": 1944
-   },
-   "funding": {
-    "tax_credit_awards": 26,
-    "lihtc_units": 3165,
-    "round_report_lihtc_units": 2183,
-    "bond_deals_outside_rounds": 8,
-    "bond_units_outside_rounds": 982,
-    "lihtc_9pct_units": 578,
-    "federal_9pct_credit_annual": 14115214,
-    "federal_4pct_credit_annual": 24408623,
-    "state_credit_annual": 12434175,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 360400,
-    "prop123_awards": 13,
-    "prop123_dollars": 25431360,
-    "prop123_units": 823,
-    "prop123_mixed_income_dollars": 1881360,
-    "prop123_homeownership_dollars": 5450000,
-    "lihtc_units_per_100_gap": 22.3,
-    "federal_9pct_credit_per_unit_annual": 24421,
-    "share_of_state_lihtc_units": 7.83
-   },
-   "flags": [],
-   "quadrant": "aligned"
-  },
-  {
-   "fips": "08037",
-   "name": "Eagle County",
-   "region": "Mountains",
-   "population": 55135,
-   "need": {
-    "gap_units_30ami": 1700,
-    "gap_units_50ami": 1864,
-    "overall_need_score": 79.1,
-    "pct_renter_severe_burdened": 25.9,
-    "gap_per_1000_residents": 30.8,
-    "share_of_state_gap": 1.09
-   },
-   "market": {
-    "active_market_vacancy_pct": 4.6,
-    "raw_rental_vacancy_pct": 16.1,
-    "seasonal_share_of_vacant_pct": 80.6,
-    "median_gross_rent_acs": 2019,
-    "permits_avg_annual_5yr": 354.4,
-    "projected_need_annual_10yr": 309.6,
-    "production_to_need_ratio": 1.14,
-    "chfa_60ami_max_rent_1br": 1560,
-    "chfa_60ami_max_rent_2br": 1873
-   },
-   "funding": {
-    "tax_credit_awards": 1,
-    "lihtc_units": 270,
-    "round_report_lihtc_units": 120,
-    "bond_deals_outside_rounds": 1,
-    "bond_units_outside_rounds": 150,
-    "lihtc_9pct_units": 0,
-    "federal_9pct_credit_annual": 0,
-    "federal_4pct_credit_annual": 2771093,
-    "state_credit_annual": 0,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 0,
-    "prop123_awards": 0,
-    "prop123_dollars": 0,
-    "prop123_units": 0,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 15.9,
-    "federal_9pct_credit_per_unit_annual": null,
-    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
-    "share_of_state_lihtc_units": 0.67
-   },
-   "flags": [
-    {
-     "id": "high-vacancy",
-     "text": "Active-market vacancy 4.6%, in the loosest quarter of Colorado counties (≥ 2.4%)"
-    }
-   ],
-   "quadrant": "underserved"
-  },
-  {
    "fips": "08117",
    "name": "Summit County",
    "region": "Mountains",
@@ -1630,8 +1480,8 @@
    "need": {
     "gap_units_30ami": 461,
     "gap_units_50ami": 292,
-    "overall_need_score": 78.3,
-    "pct_renter_severe_burdened": 17.5,
+    "overall_need_score": 79.8,
+    "pct_renter_severe_burdened": 19.3,
     "gap_per_1000_residents": 14.9,
     "share_of_state_gap": 0.29
    },
@@ -1681,6 +1531,156 @@
    "quadrant": "funded-above-need"
   },
   {
+   "fips": "08005",
+   "name": "Arapahoe County",
+   "region": "Front Range",
+   "population": 659844,
+   "need": {
+    "gap_units_30ami": 20946,
+    "gap_units_50ami": 9404,
+    "overall_need_score": 79.3,
+    "pct_renter_severe_burdened": 24.7,
+    "gap_per_1000_residents": 31.7,
+    "share_of_state_gap": 13.38
+   },
+   "market": {
+    "active_market_vacancy_pct": 2.3,
+    "raw_rental_vacancy_pct": 5.5,
+    "seasonal_share_of_vacant_pct": 7.9,
+    "median_gross_rent_acs": 1891,
+    "permits_avg_annual_5yr": 4555.6,
+    "projected_need_annual_10yr": 2401.9,
+    "production_to_need_ratio": 1.9,
+    "chfa_60ami_max_rent_1br": 1620,
+    "chfa_60ami_max_rent_2br": 1944
+   },
+   "funding": {
+    "tax_credit_awards": 28,
+    "lihtc_units": 3694,
+    "round_report_lihtc_units": 2831,
+    "bond_deals_outside_rounds": 7,
+    "bond_units_outside_rounds": 863,
+    "lihtc_9pct_units": 582,
+    "federal_9pct_credit_annual": 15145260,
+    "federal_4pct_credit_annual": 37467723,
+    "state_credit_annual": 14049630,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 292000,
+    "prop123_awards": 8,
+    "prop123_dollars": 23759500,
+    "prop123_units": 955,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 0,
+    "lihtc_units_per_100_gap": 17.6,
+    "federal_9pct_credit_per_unit_annual": 26023,
+    "share_of_state_lihtc_units": 9.14
+   },
+   "flags": [],
+   "quadrant": "aligned"
+  },
+  {
+   "fips": "08037",
+   "name": "Eagle County",
+   "region": "Mountains",
+   "population": 55135,
+   "need": {
+    "gap_units_30ami": 1700,
+    "gap_units_50ami": 1864,
+    "overall_need_score": 79.1,
+    "pct_renter_severe_burdened": 29.1,
+    "gap_per_1000_residents": 30.8,
+    "share_of_state_gap": 1.09
+   },
+   "market": {
+    "active_market_vacancy_pct": 4.6,
+    "raw_rental_vacancy_pct": 16.1,
+    "seasonal_share_of_vacant_pct": 80.6,
+    "median_gross_rent_acs": 2019,
+    "permits_avg_annual_5yr": 354.4,
+    "projected_need_annual_10yr": 309.6,
+    "production_to_need_ratio": 1.14,
+    "chfa_60ami_max_rent_1br": 1560,
+    "chfa_60ami_max_rent_2br": 1873
+   },
+   "funding": {
+    "tax_credit_awards": 1,
+    "lihtc_units": 270,
+    "round_report_lihtc_units": 120,
+    "bond_deals_outside_rounds": 1,
+    "bond_units_outside_rounds": 150,
+    "lihtc_9pct_units": 0,
+    "federal_9pct_credit_annual": 0,
+    "federal_4pct_credit_annual": 2771093,
+    "state_credit_annual": 0,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 0,
+    "prop123_awards": 0,
+    "prop123_dollars": 0,
+    "prop123_units": 0,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 0,
+    "lihtc_units_per_100_gap": 15.9,
+    "federal_9pct_credit_per_unit_annual": null,
+    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
+    "share_of_state_lihtc_units": 0.67
+   },
+   "flags": [
+    {
+     "id": "high-vacancy",
+     "text": "Active-market vacancy 4.6%, in the loosest quarter of Colorado counties (≥ 2.4%)"
+    }
+   ],
+   "quadrant": "underserved"
+  },
+  {
+   "fips": "08059",
+   "name": "Jefferson County",
+   "region": "Front Range",
+   "population": 579377,
+   "need": {
+    "gap_units_30ami": 14174,
+    "gap_units_50ami": 4650,
+    "overall_need_score": 78.5,
+    "pct_renter_severe_burdened": 24.1,
+    "gap_per_1000_residents": 24.5,
+    "share_of_state_gap": 9.05
+   },
+   "market": {
+    "active_market_vacancy_pct": 1.8,
+    "raw_rental_vacancy_pct": 4.9,
+    "seasonal_share_of_vacant_pct": 17.9,
+    "median_gross_rent_acs": 1861,
+    "permits_avg_annual_5yr": 1639.8,
+    "projected_need_annual_10yr": 1119.6,
+    "production_to_need_ratio": 1.46,
+    "chfa_60ami_max_rent_1br": 1620,
+    "chfa_60ami_max_rent_2br": 1944
+   },
+   "funding": {
+    "tax_credit_awards": 26,
+    "lihtc_units": 3165,
+    "round_report_lihtc_units": 2183,
+    "bond_deals_outside_rounds": 8,
+    "bond_units_outside_rounds": 982,
+    "lihtc_9pct_units": 578,
+    "federal_9pct_credit_annual": 14115214,
+    "federal_4pct_credit_annual": 24408623,
+    "state_credit_annual": 12434175,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 360400,
+    "prop123_awards": 13,
+    "prop123_dollars": 25431360,
+    "prop123_units": 823,
+    "prop123_mixed_income_dollars": 1881360,
+    "prop123_homeownership_dollars": 5450000,
+    "lihtc_units_per_100_gap": 22.3,
+    "federal_9pct_credit_per_unit_annual": 24421,
+    "share_of_state_lihtc_units": 7.83
+   },
+   "flags": [],
+   "quadrant": "aligned"
+  },
+  {
    "fips": "08069",
    "name": "Larimer County",
    "region": "Front Range",
@@ -1689,7 +1689,7 @@
     "gap_units_30ami": 12466,
     "gap_units_50ami": 6087,
     "overall_need_score": 75.5,
-    "pct_renter_severe_burdened": 25.9,
+    "pct_renter_severe_burdened": 26.1,
     "gap_per_1000_residents": 33.9,
     "share_of_state_gap": 7.96
    },
@@ -1729,6 +1729,107 @@
    "quadrant": "aligned"
   },
   {
+   "fips": "08001",
+   "name": "Adams County",
+   "region": "Front Range",
+   "population": 530225,
+   "need": {
+    "gap_units_30ami": 13684,
+    "gap_units_50ami": 4696,
+    "overall_need_score": 75.1,
+    "pct_renter_severe_burdened": 24.8,
+    "gap_per_1000_residents": 25.8,
+    "share_of_state_gap": 8.74
+   },
+   "market": {
+    "active_market_vacancy_pct": 1.5,
+    "raw_rental_vacancy_pct": 3.5,
+    "seasonal_share_of_vacant_pct": 11,
+    "median_gross_rent_acs": 1781,
+    "permits_avg_annual_5yr": 3058.8,
+    "projected_need_annual_10yr": 3413.7,
+    "production_to_need_ratio": 0.9,
+    "chfa_60ami_max_rent_1br": 1620,
+    "chfa_60ami_max_rent_2br": 1944
+   },
+   "funding": {
+    "tax_credit_awards": 27,
+    "lihtc_units": 4935,
+    "round_report_lihtc_units": 2418,
+    "bond_deals_outside_rounds": 16,
+    "bond_units_outside_rounds": 2517,
+    "lihtc_9pct_units": 301,
+    "federal_9pct_credit_annual": 7043280,
+    "federal_4pct_credit_annual": 35035735,
+    "state_credit_annual": 13405150,
+    "mihtc_credit_annual": 1650000,
+    "toc_credit_annual": 135200,
+    "prop123_awards": 5,
+    "prop123_dollars": 15285000,
+    "prop123_units": 745,
+    "prop123_mixed_income_dollars": 3000000,
+    "prop123_homeownership_dollars": 0,
+    "lihtc_units_per_100_gap": 36.1,
+    "federal_9pct_credit_per_unit_annual": 23400,
+    "share_of_state_lihtc_units": 12.21
+   },
+   "flags": [],
+   "quadrant": "aligned"
+  },
+  {
+   "fips": "08031",
+   "name": "Denver County",
+   "region": "Front Range",
+   "population": 718877,
+   "need": {
+    "gap_units_30ami": 29051,
+    "gap_units_50ami": 4602,
+    "overall_need_score": 73.5,
+    "pct_renter_severe_burdened": 20.8,
+    "gap_per_1000_residents": 40.4,
+    "share_of_state_gap": 18.55
+   },
+   "market": {
+    "active_market_vacancy_pct": 3.3,
+    "raw_rental_vacancy_pct": 5.5,
+    "seasonal_share_of_vacant_pct": 11.4,
+    "median_gross_rent_acs": 1831,
+    "permits_avg_annual_5yr": 6548.4,
+    "projected_need_annual_10yr": 3774.5,
+    "production_to_need_ratio": 1.73,
+    "chfa_60ami_max_rent_1br": 1620,
+    "chfa_60ami_max_rent_2br": 1944
+   },
+   "funding": {
+    "tax_credit_awards": 81,
+    "lihtc_units": 10686,
+    "round_report_lihtc_units": 7678,
+    "bond_deals_outside_rounds": 29,
+    "bond_units_outside_rounds": 3008,
+    "lihtc_9pct_units": 1994,
+    "federal_9pct_credit_annual": 42664340,
+    "federal_4pct_credit_annual": 95750159,
+    "state_credit_annual": 49240613,
+    "mihtc_credit_annual": 1640026,
+    "toc_credit_annual": 1947900,
+    "prop123_awards": 29,
+    "prop123_dollars": 123740391,
+    "prop123_units": 3326,
+    "prop123_mixed_income_dollars": 32699545,
+    "prop123_homeownership_dollars": 1975000,
+    "lihtc_units_per_100_gap": 36.8,
+    "federal_9pct_credit_per_unit_annual": 21396,
+    "share_of_state_lihtc_units": 26.44
+   },
+   "flags": [
+    {
+     "id": "high-vacancy",
+     "text": "Active-market vacancy 3.3%, in the loosest quarter of Colorado counties (≥ 2.4%)"
+    }
+   ],
+   "quadrant": "aligned"
+  },
+  {
    "fips": "08107",
    "name": "Routt County",
    "region": "Mountains",
@@ -1736,8 +1837,8 @@
    "need": {
     "gap_units_30ami": 452,
     "gap_units_50ami": 363,
-    "overall_need_score": 75.4,
-    "pct_renter_severe_burdened": 27.6,
+    "overall_need_score": 73,
+    "pct_renter_severe_burdened": 24.5,
     "gap_per_1000_residents": 18,
     "share_of_state_gap": 0.29
    },
@@ -1787,107 +1888,6 @@
    "quadrant": "aligned"
   },
   {
-   "fips": "08001",
-   "name": "Adams County",
-   "region": "Front Range",
-   "population": 530225,
-   "need": {
-    "gap_units_30ami": 13684,
-    "gap_units_50ami": 4696,
-    "overall_need_score": 75.1,
-    "pct_renter_severe_burdened": 24.4,
-    "gap_per_1000_residents": 25.8,
-    "share_of_state_gap": 8.74
-   },
-   "market": {
-    "active_market_vacancy_pct": 1.5,
-    "raw_rental_vacancy_pct": 3.5,
-    "seasonal_share_of_vacant_pct": 11,
-    "median_gross_rent_acs": 1781,
-    "permits_avg_annual_5yr": 3058.8,
-    "projected_need_annual_10yr": 3413.7,
-    "production_to_need_ratio": 0.9,
-    "chfa_60ami_max_rent_1br": 1620,
-    "chfa_60ami_max_rent_2br": 1944
-   },
-   "funding": {
-    "tax_credit_awards": 27,
-    "lihtc_units": 4935,
-    "round_report_lihtc_units": 2418,
-    "bond_deals_outside_rounds": 16,
-    "bond_units_outside_rounds": 2517,
-    "lihtc_9pct_units": 301,
-    "federal_9pct_credit_annual": 7043280,
-    "federal_4pct_credit_annual": 35035735,
-    "state_credit_annual": 13405150,
-    "mihtc_credit_annual": 1650000,
-    "toc_credit_annual": 135200,
-    "prop123_awards": 5,
-    "prop123_dollars": 15285000,
-    "prop123_units": 745,
-    "prop123_mixed_income_dollars": 3000000,
-    "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 36.1,
-    "federal_9pct_credit_per_unit_annual": 23400,
-    "share_of_state_lihtc_units": 12.21
-   },
-   "flags": [],
-   "quadrant": "aligned"
-  },
-  {
-   "fips": "08031",
-   "name": "Denver County",
-   "region": "Front Range",
-   "population": 718877,
-   "need": {
-    "gap_units_30ami": 29051,
-    "gap_units_50ami": 4602,
-    "overall_need_score": 73.5,
-    "pct_renter_severe_burdened": 21.1,
-    "gap_per_1000_residents": 40.4,
-    "share_of_state_gap": 18.55
-   },
-   "market": {
-    "active_market_vacancy_pct": 3.3,
-    "raw_rental_vacancy_pct": 5.5,
-    "seasonal_share_of_vacant_pct": 11.4,
-    "median_gross_rent_acs": 1831,
-    "permits_avg_annual_5yr": 6548.4,
-    "projected_need_annual_10yr": 3774.5,
-    "production_to_need_ratio": 1.73,
-    "chfa_60ami_max_rent_1br": 1620,
-    "chfa_60ami_max_rent_2br": 1944
-   },
-   "funding": {
-    "tax_credit_awards": 81,
-    "lihtc_units": 10686,
-    "round_report_lihtc_units": 7678,
-    "bond_deals_outside_rounds": 29,
-    "bond_units_outside_rounds": 3008,
-    "lihtc_9pct_units": 1994,
-    "federal_9pct_credit_annual": 42664340,
-    "federal_4pct_credit_annual": 95750159,
-    "state_credit_annual": 49240613,
-    "mihtc_credit_annual": 1640026,
-    "toc_credit_annual": 1947900,
-    "prop123_awards": 29,
-    "prop123_dollars": 123740391,
-    "prop123_units": 3326,
-    "prop123_mixed_income_dollars": 32699545,
-    "prop123_homeownership_dollars": 1975000,
-    "lihtc_units_per_100_gap": 36.8,
-    "federal_9pct_credit_per_unit_annual": 21396,
-    "share_of_state_lihtc_units": 26.44
-   },
-   "flags": [
-    {
-     "id": "high-vacancy",
-     "text": "Active-market vacancy 3.3%, in the loosest quarter of Colorado counties (≥ 2.4%)"
-    }
-   ],
-   "quadrant": "aligned"
-  },
-  {
    "fips": "08035",
    "name": "Douglas County",
    "region": "Front Range",
@@ -1896,7 +1896,7 @@
     "gap_units_30ami": 5586,
     "gap_units_50ami": 4154,
     "overall_need_score": 71.8,
-    "pct_renter_severe_burdened": 20,
+    "pct_renter_severe_burdened": 21.2,
     "gap_per_1000_residents": 14.8,
     "share_of_state_gap": 3.57
    },
@@ -1984,6 +1984,102 @@
    "quadrant": "aligned"
   },
   {
+   "fips": "08067",
+   "name": "La Plata County",
+   "region": "Southwest",
+   "population": 56331,
+   "need": {
+    "gap_units_30ami": 1415,
+    "gap_units_50ami": 699,
+    "overall_need_score": 69.4,
+    "pct_renter_severe_burdened": 23,
+    "gap_per_1000_residents": 25.1,
+    "share_of_state_gap": 0.9
+   },
+   "market": {
+    "active_market_vacancy_pct": 2,
+    "raw_rental_vacancy_pct": 5.8,
+    "seasonal_share_of_vacant_pct": 58.9,
+    "median_gross_rent_acs": 1504,
+    "permits_avg_annual_5yr": 349,
+    "projected_need_annual_10yr": 215.1,
+    "production_to_need_ratio": 1.62,
+    "chfa_60ami_max_rent_1br": 1290,
+    "chfa_60ami_max_rent_2br": 1549
+   },
+   "funding": {
+    "tax_credit_awards": 4,
+    "lihtc_units": 317,
+    "round_report_lihtc_units": 249,
+    "bond_deals_outside_rounds": 1,
+    "bond_units_outside_rounds": 68,
+    "lihtc_9pct_units": 129,
+    "federal_9pct_credit_annual": 3134903,
+    "federal_4pct_credit_annual": 1322959,
+    "state_credit_annual": 0,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 0,
+    "prop123_awards": 1,
+    "prop123_dollars": 1550000,
+    "prop123_units": 27,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 1550000,
+    "lihtc_units_per_100_gap": 22.4,
+    "federal_9pct_credit_per_unit_annual": 24302,
+    "share_of_state_lihtc_units": 0.78
+   },
+   "flags": [],
+   "quadrant": "aligned"
+  },
+  {
+   "fips": "08014",
+   "name": "Broomfield County",
+   "region": "Front Range",
+   "population": 76304,
+   "need": {
+    "gap_units_30ami": 1888,
+    "gap_units_50ami": 933,
+    "overall_need_score": 69.2,
+    "pct_renter_severe_burdened": 18.7,
+    "gap_per_1000_residents": 24.7,
+    "share_of_state_gap": 1.21
+   },
+   "market": {
+    "active_market_vacancy_pct": 1.6,
+    "raw_rental_vacancy_pct": 3.3,
+    "seasonal_share_of_vacant_pct": 21.1,
+    "median_gross_rent_acs": 2126,
+    "permits_avg_annual_5yr": 738.2,
+    "projected_need_annual_10yr": 786.1,
+    "production_to_need_ratio": 0.94,
+    "chfa_60ami_max_rent_1br": 1620,
+    "chfa_60ami_max_rent_2br": 1944
+   },
+   "funding": {
+    "tax_credit_awards": 5,
+    "lihtc_units": 667,
+    "round_report_lihtc_units": 459,
+    "bond_deals_outside_rounds": 2,
+    "bond_units_outside_rounds": 208,
+    "lihtc_9pct_units": 138,
+    "federal_9pct_credit_annual": 3954996,
+    "federal_4pct_credit_annual": 5842828,
+    "state_credit_annual": 2800000,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 0,
+    "prop123_awards": 2,
+    "prop123_dollars": 6000000,
+    "prop123_units": 82,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 0,
+    "lihtc_units_per_100_gap": 35.3,
+    "federal_9pct_credit_per_unit_annual": 28659,
+    "share_of_state_lihtc_units": 1.65
+   },
+   "flags": [],
+   "quadrant": "aligned"
+  },
+  {
    "fips": "08119",
    "name": "Teller County",
    "region": "Mountains",
@@ -1991,8 +2087,8 @@
    "need": {
     "gap_units_30ami": 322,
     "gap_units_50ami": 316,
-    "overall_need_score": 69.8,
-    "pct_renter_severe_burdened": 24.5,
+    "overall_need_score": 69,
+    "pct_renter_severe_burdened": 25.4,
     "gap_per_1000_residents": 13,
     "share_of_state_gap": 0.21
    },
@@ -2038,102 +2134,6 @@
    "quadrant": "low-need-low-funding"
   },
   {
-   "fips": "08014",
-   "name": "Broomfield County",
-   "region": "Front Range",
-   "population": 76304,
-   "need": {
-    "gap_units_30ami": 1888,
-    "gap_units_50ami": 933,
-    "overall_need_score": 67.5,
-    "pct_renter_severe_burdened": 18.6,
-    "gap_per_1000_residents": 24.7,
-    "share_of_state_gap": 1.21
-   },
-   "market": {
-    "active_market_vacancy_pct": 1.6,
-    "raw_rental_vacancy_pct": 3.3,
-    "seasonal_share_of_vacant_pct": 21.1,
-    "median_gross_rent_acs": 2126,
-    "permits_avg_annual_5yr": 738.2,
-    "projected_need_annual_10yr": 786.1,
-    "production_to_need_ratio": 0.94,
-    "chfa_60ami_max_rent_1br": 1620,
-    "chfa_60ami_max_rent_2br": 1944
-   },
-   "funding": {
-    "tax_credit_awards": 5,
-    "lihtc_units": 667,
-    "round_report_lihtc_units": 459,
-    "bond_deals_outside_rounds": 2,
-    "bond_units_outside_rounds": 208,
-    "lihtc_9pct_units": 138,
-    "federal_9pct_credit_annual": 3954996,
-    "federal_4pct_credit_annual": 5842828,
-    "state_credit_annual": 2800000,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 0,
-    "prop123_awards": 2,
-    "prop123_dollars": 6000000,
-    "prop123_units": 82,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 35.3,
-    "federal_9pct_credit_per_unit_annual": 28659,
-    "share_of_state_lihtc_units": 1.65
-   },
-   "flags": [],
-   "quadrant": "aligned"
-  },
-  {
-   "fips": "08067",
-   "name": "La Plata County",
-   "region": "Southwest",
-   "population": 56331,
-   "need": {
-    "gap_units_30ami": 1415,
-    "gap_units_50ami": 699,
-    "overall_need_score": 67,
-    "pct_renter_severe_burdened": 21.4,
-    "gap_per_1000_residents": 25.1,
-    "share_of_state_gap": 0.9
-   },
-   "market": {
-    "active_market_vacancy_pct": 2,
-    "raw_rental_vacancy_pct": 5.8,
-    "seasonal_share_of_vacant_pct": 58.9,
-    "median_gross_rent_acs": 1504,
-    "permits_avg_annual_5yr": 349,
-    "projected_need_annual_10yr": 215.1,
-    "production_to_need_ratio": 1.62,
-    "chfa_60ami_max_rent_1br": 1290,
-    "chfa_60ami_max_rent_2br": 1549
-   },
-   "funding": {
-    "tax_credit_awards": 4,
-    "lihtc_units": 317,
-    "round_report_lihtc_units": 249,
-    "bond_deals_outside_rounds": 1,
-    "bond_units_outside_rounds": 68,
-    "lihtc_9pct_units": 129,
-    "federal_9pct_credit_annual": 3134903,
-    "federal_4pct_credit_annual": 1322959,
-    "state_credit_annual": 0,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 0,
-    "prop123_awards": 1,
-    "prop123_dollars": 1550000,
-    "prop123_units": 27,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 1550000,
-    "lihtc_units_per_100_gap": 22.4,
-    "federal_9pct_credit_per_unit_annual": 24302,
-    "share_of_state_lihtc_units": 0.78
-   },
-   "flags": [],
-   "quadrant": "aligned"
-  },
-  {
    "fips": "08123",
    "name": "Weld County",
    "region": "Front Range",
@@ -2141,8 +2141,8 @@
    "need": {
     "gap_units_30ami": 5959,
     "gap_units_50ami": 2120,
-    "overall_need_score": 66,
-    "pct_renter_severe_burdened": 23.6,
+    "overall_need_score": 68.4,
+    "pct_renter_severe_burdened": 25.4,
     "gap_per_1000_residents": 17,
     "share_of_state_gap": 3.81
    },
@@ -2182,55 +2182,6 @@
    "quadrant": "underserved"
   },
   {
-   "fips": "08113",
-   "name": "San Miguel County",
-   "region": "Western Slope",
-   "population": 7968,
-   "need": {
-    "gap_units_30ami": 284,
-    "gap_units_50ami": 0,
-    "overall_need_score": 64.7,
-    "pct_renter_severe_burdened": 24.5,
-    "gap_per_1000_residents": 35.6,
-    "share_of_state_gap": 0.18
-   },
-   "market": {
-    "active_market_vacancy_pct": 2.3,
-    "raw_rental_vacancy_pct": 8.3,
-    "seasonal_share_of_vacant_pct": 86.6,
-    "median_gross_rent_acs": 1149,
-    "permits_avg_annual_5yr": 66.4,
-    "projected_need_annual_10yr": 44.4,
-    "production_to_need_ratio": 1.5,
-    "chfa_60ami_max_rent_1br": 1475,
-    "chfa_60ami_max_rent_2br": 1770
-   },
-   "funding": {
-    "tax_credit_awards": 0,
-    "lihtc_units": 0,
-    "round_report_lihtc_units": 0,
-    "bond_deals_outside_rounds": 0,
-    "bond_units_outside_rounds": 0,
-    "lihtc_9pct_units": 0,
-    "federal_9pct_credit_annual": 0,
-    "federal_4pct_credit_annual": 0,
-    "state_credit_annual": 0,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 0,
-    "prop123_awards": 0,
-    "prop123_dollars": 0,
-    "prop123_units": 0,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 0,
-    "federal_9pct_credit_per_unit_annual": null,
-    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
-    "share_of_state_lihtc_units": 0
-   },
-   "flags": [],
-   "quadrant": "underserved"
-  },
-  {
    "fips": "08097",
    "name": "Pitkin County",
    "region": "Mountains",
@@ -2238,8 +2189,8 @@
    "need": {
     "gap_units_30ami": 466,
     "gap_units_50ami": 513,
-    "overall_need_score": 62.9,
-    "pct_renter_severe_burdened": 13.4,
+    "overall_need_score": 63.7,
+    "pct_renter_severe_burdened": 14.3,
     "gap_per_1000_residents": 27.4,
     "share_of_state_gap": 0.3
    },
@@ -2285,6 +2236,55 @@
    "quadrant": "aligned"
   },
   {
+   "fips": "08113",
+   "name": "San Miguel County",
+   "region": "Western Slope",
+   "population": 7968,
+   "need": {
+    "gap_units_30ami": 284,
+    "gap_units_50ami": 0,
+    "overall_need_score": 63,
+    "pct_renter_severe_burdened": 23.7,
+    "gap_per_1000_residents": 35.6,
+    "share_of_state_gap": 0.18
+   },
+   "market": {
+    "active_market_vacancy_pct": 2.3,
+    "raw_rental_vacancy_pct": 8.3,
+    "seasonal_share_of_vacant_pct": 86.6,
+    "median_gross_rent_acs": 1149,
+    "permits_avg_annual_5yr": 66.4,
+    "projected_need_annual_10yr": 44.4,
+    "production_to_need_ratio": 1.5,
+    "chfa_60ami_max_rent_1br": 1475,
+    "chfa_60ami_max_rent_2br": 1770
+   },
+   "funding": {
+    "tax_credit_awards": 0,
+    "lihtc_units": 0,
+    "round_report_lihtc_units": 0,
+    "bond_deals_outside_rounds": 0,
+    "bond_units_outside_rounds": 0,
+    "lihtc_9pct_units": 0,
+    "federal_9pct_credit_annual": 0,
+    "federal_4pct_credit_annual": 0,
+    "state_credit_annual": 0,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 0,
+    "prop123_awards": 0,
+    "prop123_dollars": 0,
+    "prop123_units": 0,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 0,
+    "lihtc_units_per_100_gap": 0,
+    "federal_9pct_credit_per_unit_annual": null,
+    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
+    "share_of_state_lihtc_units": 0
+   },
+   "flags": [],
+   "quadrant": "underserved"
+  },
+  {
    "fips": "08091",
    "name": "Ouray County",
    "region": "Western Slope",
@@ -2292,8 +2292,8 @@
    "need": {
     "gap_units_30ami": 59,
     "gap_units_50ami": 51,
-    "overall_need_score": 62.8,
-    "pct_renter_severe_burdened": 34.2,
+    "overall_need_score": 62.1,
+    "pct_renter_severe_burdened": 27.7,
     "gap_per_1000_residents": 11.6,
     "share_of_state_gap": 0.04
    },
@@ -2350,8 +2350,8 @@
    "need": {
     "gap_units_30ami": 3107,
     "gap_units_50ami": 285,
-    "overall_need_score": 59.1,
-    "pct_renter_severe_burdened": 22,
+    "overall_need_score": 59.9,
+    "pct_renter_severe_burdened": 22.1,
     "gap_per_1000_residents": 19.6,
     "share_of_state_gap": 1.98
    },
@@ -2391,54 +2391,6 @@
    "quadrant": "aligned"
   },
   {
-   "fips": "08015",
-   "name": "Chaffee County",
-   "region": "Mountains",
-   "population": 20178,
-   "need": {
-    "gap_units_30ami": 401,
-    "gap_units_50ami": 239,
-    "overall_need_score": 56,
-    "pct_renter_severe_burdened": 24.1,
-    "gap_per_1000_residents": 19.9,
-    "share_of_state_gap": 0.26
-   },
-   "market": {
-    "active_market_vacancy_pct": 0.6,
-    "raw_rental_vacancy_pct": 2.5,
-    "seasonal_share_of_vacant_pct": 86.5,
-    "median_gross_rent_acs": 1611,
-    "permits_avg_annual_5yr": 275,
-    "projected_need_annual_10yr": 150.8,
-    "production_to_need_ratio": 1.82,
-    "chfa_60ami_max_rent_1br": 1250,
-    "chfa_60ami_max_rent_2br": 1500
-   },
-   "funding": {
-    "tax_credit_awards": 3,
-    "lihtc_units": 131,
-    "round_report_lihtc_units": 131,
-    "bond_deals_outside_rounds": 0,
-    "bond_units_outside_rounds": 0,
-    "lihtc_9pct_units": 96,
-    "federal_9pct_credit_annual": 2172365,
-    "federal_4pct_credit_annual": 242430,
-    "state_credit_annual": 372969,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 0,
-    "prop123_awards": 4,
-    "prop123_dollars": 8349087,
-    "prop123_units": 170,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 32.7,
-    "federal_9pct_credit_per_unit_annual": 22629,
-    "share_of_state_lihtc_units": 0.32
-   },
-   "flags": [],
-   "quadrant": "aligned"
-  },
-  {
    "fips": "08045",
    "name": "Garfield County",
    "region": "Western Slope",
@@ -2446,8 +2398,8 @@
    "need": {
     "gap_units_30ami": 821,
     "gap_units_50ami": 15,
-    "overall_need_score": 55.6,
-    "pct_renter_severe_burdened": 16.6,
+    "overall_need_score": 58.9,
+    "pct_renter_severe_burdened": 19.5,
     "gap_per_1000_residents": 13.1,
     "share_of_state_gap": 0.52
    },
@@ -2487,6 +2439,54 @@
    "quadrant": "funded-above-need"
   },
   {
+   "fips": "08015",
+   "name": "Chaffee County",
+   "region": "Mountains",
+   "population": 20178,
+   "need": {
+    "gap_units_30ami": 401,
+    "gap_units_50ami": 239,
+    "overall_need_score": 55.2,
+    "pct_renter_severe_burdened": 21.1,
+    "gap_per_1000_residents": 19.9,
+    "share_of_state_gap": 0.26
+   },
+   "market": {
+    "active_market_vacancy_pct": 0.6,
+    "raw_rental_vacancy_pct": 2.5,
+    "seasonal_share_of_vacant_pct": 86.5,
+    "median_gross_rent_acs": 1611,
+    "permits_avg_annual_5yr": 275,
+    "projected_need_annual_10yr": 150.8,
+    "production_to_need_ratio": 1.82,
+    "chfa_60ami_max_rent_1br": 1250,
+    "chfa_60ami_max_rent_2br": 1500
+   },
+   "funding": {
+    "tax_credit_awards": 3,
+    "lihtc_units": 131,
+    "round_report_lihtc_units": 131,
+    "bond_deals_outside_rounds": 0,
+    "bond_units_outside_rounds": 0,
+    "lihtc_9pct_units": 96,
+    "federal_9pct_credit_annual": 2172365,
+    "federal_4pct_credit_annual": 242430,
+    "state_credit_annual": 372969,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 0,
+    "prop123_awards": 4,
+    "prop123_dollars": 8349087,
+    "prop123_units": 170,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 0,
+    "lihtc_units_per_100_gap": 32.7,
+    "federal_9pct_credit_per_unit_annual": 22629,
+    "share_of_state_lihtc_units": 0.32
+   },
+   "flags": [],
+   "quadrant": "aligned"
+  },
+  {
    "fips": "08029",
    "name": "Delta County",
    "region": "Western Slope",
@@ -2495,7 +2495,7 @@
     "gap_units_30ami": 426,
     "gap_units_50ami": 131,
     "overall_need_score": 54.4,
-    "pct_renter_severe_burdened": 24.3,
+    "pct_renter_severe_burdened": 23.3,
     "gap_per_1000_residents": 13.5,
     "share_of_state_gap": 0.27
    },
@@ -2535,54 +2535,6 @@
    "quadrant": "funded-above-need"
   },
   {
-   "fips": "08101",
-   "name": "Pueblo County",
-   "region": "Front Range",
-   "population": 169356,
-   "need": {
-    "gap_units_30ami": 4556,
-    "gap_units_50ami": 557,
-    "overall_need_score": 54,
-    "pct_renter_severe_burdened": 25.2,
-    "gap_per_1000_residents": 26.9,
-    "share_of_state_gap": 2.91
-   },
-   "market": {
-    "active_market_vacancy_pct": 1.3,
-    "raw_rental_vacancy_pct": 2.6,
-    "seasonal_share_of_vacant_pct": 25.2,
-    "median_gross_rent_acs": 1111,
-    "permits_avg_annual_5yr": 406.2,
-    "projected_need_annual_10yr": 540.8,
-    "production_to_need_ratio": 0.75,
-    "chfa_60ami_max_rent_1br": 1096,
-    "chfa_60ami_max_rent_2br": 1315
-   },
-   "funding": {
-    "tax_credit_awards": 5,
-    "lihtc_units": 553,
-    "round_report_lihtc_units": 399,
-    "bond_deals_outside_rounds": 1,
-    "bond_units_outside_rounds": 154,
-    "lihtc_9pct_units": 207,
-    "federal_9pct_credit_annual": 4778124,
-    "federal_4pct_credit_annual": 3618656,
-    "state_credit_annual": 1800000,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 0,
-    "prop123_awards": 2,
-    "prop123_dollars": 12536571,
-    "prop123_units": 139,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 12.1,
-    "federal_9pct_credit_per_unit_annual": 23083,
-    "share_of_state_lihtc_units": 1.37
-   },
-   "flags": [],
-   "quadrant": "underserved"
-  },
-  {
    "fips": "08079",
    "name": "Mineral County",
    "region": "San Luis Valley",
@@ -2590,8 +2542,8 @@
    "need": {
     "gap_units_30ami": 29,
     "gap_units_50ami": 0,
-    "overall_need_score": 52.3,
-    "pct_renter_severe_burdened": 26.9,
+    "overall_need_score": 54,
+    "pct_renter_severe_burdened": 32.2,
     "gap_per_1000_residents": 39.8,
     "share_of_state_gap": 0.02
    },
@@ -2632,6 +2584,54 @@
    "quadrant": "underserved"
   },
   {
+   "fips": "08101",
+   "name": "Pueblo County",
+   "region": "Front Range",
+   "population": 169356,
+   "need": {
+    "gap_units_30ami": 4556,
+    "gap_units_50ami": 557,
+    "overall_need_score": 54,
+    "pct_renter_severe_burdened": 25.8,
+    "gap_per_1000_residents": 26.9,
+    "share_of_state_gap": 2.91
+   },
+   "market": {
+    "active_market_vacancy_pct": 1.3,
+    "raw_rental_vacancy_pct": 2.6,
+    "seasonal_share_of_vacant_pct": 25.2,
+    "median_gross_rent_acs": 1111,
+    "permits_avg_annual_5yr": 406.2,
+    "projected_need_annual_10yr": 540.8,
+    "production_to_need_ratio": 0.75,
+    "chfa_60ami_max_rent_1br": 1096,
+    "chfa_60ami_max_rent_2br": 1315
+   },
+   "funding": {
+    "tax_credit_awards": 5,
+    "lihtc_units": 553,
+    "round_report_lihtc_units": 399,
+    "bond_deals_outside_rounds": 1,
+    "bond_units_outside_rounds": 154,
+    "lihtc_9pct_units": 207,
+    "federal_9pct_credit_annual": 4778124,
+    "federal_4pct_credit_annual": 3618656,
+    "state_credit_annual": 1800000,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 0,
+    "prop123_awards": 2,
+    "prop123_dollars": 12536571,
+    "prop123_units": 139,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 0,
+    "lihtc_units_per_100_gap": 12.1,
+    "federal_9pct_credit_per_unit_annual": 23083,
+    "share_of_state_lihtc_units": 1.37
+   },
+   "flags": [],
+   "quadrant": "underserved"
+  },
+  {
    "fips": "08051",
    "name": "Gunnison County",
    "region": "Western Slope",
@@ -2639,8 +2639,8 @@
    "need": {
     "gap_units_30ami": 463,
     "gap_units_50ami": 0,
-    "overall_need_score": 50.5,
-    "pct_renter_severe_burdened": 22.2,
+    "overall_need_score": 52.9,
+    "pct_renter_severe_burdened": 29.7,
     "gap_per_1000_residents": 26.9,
     "share_of_state_gap": 0.3
    },
@@ -2690,6 +2690,55 @@
    "quadrant": "underserved"
   },
   {
+   "fips": "08011",
+   "name": "Bent County",
+   "region": "Eastern Plains",
+   "population": 5549,
+   "need": {
+    "gap_units_30ami": 89,
+    "gap_units_50ami": 125,
+    "overall_need_score": 50.1,
+    "pct_renter_severe_burdened": 15.7,
+    "gap_per_1000_residents": 16,
+    "share_of_state_gap": 0.06
+   },
+   "market": {
+    "active_market_vacancy_pct": 1.1,
+    "raw_rental_vacancy_pct": 1.5,
+    "seasonal_share_of_vacant_pct": 8.4,
+    "median_gross_rent_acs": 1162,
+    "permits_avg_annual_5yr": 8.2,
+    "projected_need_annual_10yr": 13.2,
+    "production_to_need_ratio": 0.62,
+    "chfa_60ami_max_rent_1br": 1096,
+    "chfa_60ami_max_rent_2br": 1315
+   },
+   "funding": {
+    "tax_credit_awards": 0,
+    "lihtc_units": 0,
+    "round_report_lihtc_units": 0,
+    "bond_deals_outside_rounds": 0,
+    "bond_units_outside_rounds": 0,
+    "lihtc_9pct_units": 0,
+    "federal_9pct_credit_annual": 0,
+    "federal_4pct_credit_annual": 0,
+    "state_credit_annual": 0,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 0,
+    "prop123_awards": 0,
+    "prop123_dollars": 0,
+    "prop123_units": 0,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 0,
+    "lihtc_units_per_100_gap": 0,
+    "federal_9pct_credit_per_unit_annual": null,
+    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
+    "share_of_state_lihtc_units": 0
+   },
+   "flags": [],
+   "quadrant": "underserved"
+  },
+  {
    "fips": "08049",
    "name": "Grand County",
    "region": "Mountains",
@@ -2698,7 +2747,7 @@
     "gap_units_30ami": 339,
     "gap_units_50ami": 0,
     "overall_need_score": 49.7,
-    "pct_renter_severe_burdened": 18.1,
+    "pct_renter_severe_burdened": 23.7,
     "gap_per_1000_residents": 21.3,
     "share_of_state_gap": 0.22
    },
@@ -2748,55 +2797,6 @@
    "quadrant": "aligned"
   },
   {
-   "fips": "08011",
-   "name": "Bent County",
-   "region": "Eastern Plains",
-   "population": 5549,
-   "need": {
-    "gap_units_30ami": 89,
-    "gap_units_50ami": 125,
-    "overall_need_score": 48.6,
-    "pct_renter_severe_burdened": 12.2,
-    "gap_per_1000_residents": 16,
-    "share_of_state_gap": 0.06
-   },
-   "market": {
-    "active_market_vacancy_pct": 1.1,
-    "raw_rental_vacancy_pct": 1.5,
-    "seasonal_share_of_vacant_pct": 8.4,
-    "median_gross_rent_acs": 1162,
-    "permits_avg_annual_5yr": 8.2,
-    "projected_need_annual_10yr": 13.2,
-    "production_to_need_ratio": 0.62,
-    "chfa_60ami_max_rent_1br": 1096,
-    "chfa_60ami_max_rent_2br": 1315
-   },
-   "funding": {
-    "tax_credit_awards": 0,
-    "lihtc_units": 0,
-    "round_report_lihtc_units": 0,
-    "bond_deals_outside_rounds": 0,
-    "bond_units_outside_rounds": 0,
-    "lihtc_9pct_units": 0,
-    "federal_9pct_credit_annual": 0,
-    "federal_4pct_credit_annual": 0,
-    "state_credit_annual": 0,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 0,
-    "prop123_awards": 0,
-    "prop123_dollars": 0,
-    "prop123_units": 0,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 0,
-    "federal_9pct_credit_per_unit_annual": null,
-    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
-    "share_of_state_lihtc_units": 0
-   },
-   "flags": [],
-   "quadrant": "underserved"
-  },
-  {
    "fips": "08019",
    "name": "Clear Creek County",
    "region": "Front Range",
@@ -2804,8 +2804,8 @@
    "need": {
     "gap_units_30ami": 146,
     "gap_units_50ami": 0,
-    "overall_need_score": 48.5,
-    "pct_renter_severe_burdened": 18,
+    "overall_need_score": 47.7,
+    "pct_renter_severe_burdened": 18.9,
     "gap_per_1000_residents": 15.8,
     "share_of_state_gap": 0.09
    },
@@ -2859,7 +2859,7 @@
     "gap_units_30ami": 526,
     "gap_units_50ami": 5,
     "overall_need_score": 47,
-    "pct_renter_severe_burdened": 25.4,
+    "pct_renter_severe_burdened": 24.6,
     "gap_per_1000_residents": 12,
     "share_of_state_gap": 0.34
    },
@@ -2899,61 +2899,6 @@
    "quadrant": "funded-above-need"
   },
   {
-   "fips": "08093",
-   "name": "Park County",
-   "region": "Mountains",
-   "population": 17907,
-   "need": {
-    "gap_units_30ami": 310,
-    "gap_units_50ami": 327,
-    "overall_need_score": 46.8,
-    "pct_renter_severe_burdened": 26.3,
-    "gap_per_1000_residents": 17.3,
-    "share_of_state_gap": 0.2
-   },
-   "market": {
-    "active_market_vacancy_pct": 1.8,
-    "raw_rental_vacancy_pct": 8.3,
-    "seasonal_share_of_vacant_pct": 91.2,
-    "median_gross_rent_acs": 2161,
-    "permits_avg_annual_5yr": 173.8,
-    "projected_need_annual_10yr": 44,
-    "production_to_need_ratio": 3.95,
-    "chfa_60ami_max_rent_1br": 1620,
-    "chfa_60ami_max_rent_2br": 1944
-   },
-   "funding": {
-    "tax_credit_awards": 0,
-    "lihtc_units": 0,
-    "round_report_lihtc_units": 0,
-    "bond_deals_outside_rounds": 0,
-    "bond_units_outside_rounds": 0,
-    "lihtc_9pct_units": 0,
-    "federal_9pct_credit_annual": 0,
-    "federal_4pct_credit_annual": 0,
-    "state_credit_annual": 0,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 0,
-    "prop123_awards": 0,
-    "prop123_dollars": 0,
-    "prop123_units": 0,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 0,
-    "federal_9pct_credit_per_unit_annual": null,
-    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
-    "share_of_state_lihtc_units": 0
-   },
-   "flags": [
-    {
-     "id": "building-ahead",
-     "text": "Permits 2021-2025 ran 4× DOLA's projected household growth. None of it was tax credit homes, so it mainly softens the market above the 30% AMI gap; deed-restricted workforce homes built by towns and housing authorities are not counted here",
-     "tax_credit_share_of_permits_pct": 0
-    }
-   ],
-   "quadrant": "underserved"
-  },
-  {
    "fips": "08057",
    "name": "Jackson County",
    "region": "Mountains",
@@ -2961,8 +2906,8 @@
    "need": {
     "gap_units_30ami": 47,
     "gap_units_50ami": 90,
-    "overall_need_score": 46.1,
-    "pct_renter_severe_burdened": 22.8,
+    "overall_need_score": 44.4,
+    "pct_renter_severe_burdened": 14.2,
     "gap_per_1000_residents": 34.3,
     "share_of_state_gap": 0.03
    },
@@ -3008,6 +2953,54 @@
    "quadrant": "underserved"
   },
   {
+   "fips": "08075",
+   "name": "Logan County",
+   "region": "Eastern Plains",
+   "population": 20892,
+   "need": {
+    "gap_units_30ami": 429,
+    "gap_units_50ami": 48,
+    "overall_need_score": 43.7,
+    "pct_renter_severe_burdened": 8.8,
+    "gap_per_1000_residents": 20.5,
+    "share_of_state_gap": 0.27
+   },
+   "market": {
+    "active_market_vacancy_pct": 1.7,
+    "raw_rental_vacancy_pct": 1.9,
+    "seasonal_share_of_vacant_pct": 18.6,
+    "median_gross_rent_acs": 1013,
+    "permits_avg_annual_5yr": 12.4,
+    "projected_need_annual_10yr": 13.3,
+    "production_to_need_ratio": 0.93,
+    "chfa_60ami_max_rent_1br": 1096,
+    "chfa_60ami_max_rent_2br": 1315
+   },
+   "funding": {
+    "tax_credit_awards": 2,
+    "lihtc_units": 104,
+    "round_report_lihtc_units": 104,
+    "bond_deals_outside_rounds": 0,
+    "bond_units_outside_rounds": 0,
+    "lihtc_9pct_units": 50,
+    "federal_9pct_credit_annual": 1350000,
+    "federal_4pct_credit_annual": 1059696,
+    "state_credit_annual": 1324619,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 0,
+    "prop123_awards": 1,
+    "prop123_dollars": 2299500,
+    "prop123_units": 54,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 0,
+    "lihtc_units_per_100_gap": 24.2,
+    "federal_9pct_credit_per_unit_annual": 27000,
+    "share_of_state_lihtc_units": 0.26
+   },
+   "flags": [],
+   "quadrant": "aligned"
+  },
+  {
    "fips": "08007",
    "name": "Archuleta County",
    "region": "Southwest",
@@ -3015,8 +3008,8 @@
    "need": {
     "gap_units_30ami": 159,
     "gap_units_50ami": 92,
-    "overall_need_score": 45.2,
-    "pct_renter_severe_burdened": 14.6,
+    "overall_need_score": 43.6,
+    "pct_renter_severe_burdened": 13,
     "gap_per_1000_residents": 11.4,
     "share_of_state_gap": 0.1
    },
@@ -3073,8 +3066,8 @@
    "need": {
     "gap_units_30ami": 141,
     "gap_units_50ami": 176,
-    "overall_need_score": 43.9,
-    "pct_renter_severe_burdened": 27.1,
+    "overall_need_score": 43.1,
+    "pct_renter_severe_burdened": 29.4,
     "gap_per_1000_residents": 21.4,
     "share_of_state_gap": 0.09
    },
@@ -3120,52 +3113,107 @@
    "quadrant": "aligned"
   },
   {
-   "fips": "08075",
-   "name": "Logan County",
-   "region": "Eastern Plains",
-   "population": 20892,
+   "fips": "08083",
+   "name": "Montezuma County",
+   "region": "Southwest",
+   "population": 26412,
    "need": {
-    "gap_units_30ami": 429,
-    "gap_units_50ami": 48,
-    "overall_need_score": 43.7,
-    "pct_renter_severe_burdened": 9.1,
-    "gap_per_1000_residents": 20.5,
-    "share_of_state_gap": 0.27
+    "gap_units_30ami": 482,
+    "gap_units_50ami": 0,
+    "overall_need_score": 42.7,
+    "pct_renter_severe_burdened": 19,
+    "gap_per_1000_residents": 18.2,
+    "share_of_state_gap": 0.31
    },
    "market": {
-    "active_market_vacancy_pct": 1.7,
-    "raw_rental_vacancy_pct": 1.9,
-    "seasonal_share_of_vacant_pct": 18.6,
-    "median_gross_rent_acs": 1013,
-    "permits_avg_annual_5yr": 12.4,
-    "projected_need_annual_10yr": 13.3,
-    "production_to_need_ratio": 0.93,
+    "active_market_vacancy_pct": 0.7,
+    "raw_rental_vacancy_pct": 2.8,
+    "seasonal_share_of_vacant_pct": 38.8,
+    "median_gross_rent_acs": 942,
+    "permits_avg_annual_5yr": 23.4,
+    "projected_need_annual_10yr": 72.8,
+    "production_to_need_ratio": 0.32,
     "chfa_60ami_max_rent_1br": 1096,
     "chfa_60ami_max_rent_2br": 1315
    },
    "funding": {
-    "tax_credit_awards": 2,
-    "lihtc_units": 104,
-    "round_report_lihtc_units": 104,
+    "tax_credit_awards": 4,
+    "lihtc_units": 149,
+    "round_report_lihtc_units": 149,
     "bond_deals_outside_rounds": 0,
     "bond_units_outside_rounds": 0,
-    "lihtc_9pct_units": 50,
-    "federal_9pct_credit_annual": 1350000,
-    "federal_4pct_credit_annual": 1059696,
-    "state_credit_annual": 1324619,
+    "lihtc_9pct_units": 149,
+    "federal_9pct_credit_annual": 4270749,
+    "federal_4pct_credit_annual": 0,
+    "state_credit_annual": 0,
     "mihtc_credit_annual": 0,
     "toc_credit_annual": 0,
-    "prop123_awards": 1,
-    "prop123_dollars": 2299500,
-    "prop123_units": 54,
+    "prop123_awards": 0,
+    "prop123_dollars": 0,
+    "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 24.2,
-    "federal_9pct_credit_per_unit_annual": 27000,
-    "share_of_state_lihtc_units": 0.26
+    "lihtc_units_per_100_gap": 30.9,
+    "federal_9pct_credit_per_unit_annual": 28663,
+    "share_of_state_lihtc_units": 0.37
    },
    "flags": [],
    "quadrant": "aligned"
+  },
+  {
+   "fips": "08093",
+   "name": "Park County",
+   "region": "Mountains",
+   "population": 17907,
+   "need": {
+    "gap_units_30ami": 310,
+    "gap_units_50ami": 327,
+    "overall_need_score": 42.7,
+    "pct_renter_severe_burdened": 19.7,
+    "gap_per_1000_residents": 17.3,
+    "share_of_state_gap": 0.2
+   },
+   "market": {
+    "active_market_vacancy_pct": 1.8,
+    "raw_rental_vacancy_pct": 8.3,
+    "seasonal_share_of_vacant_pct": 91.2,
+    "median_gross_rent_acs": 2161,
+    "permits_avg_annual_5yr": 173.8,
+    "projected_need_annual_10yr": 44,
+    "production_to_need_ratio": 3.95,
+    "chfa_60ami_max_rent_1br": 1620,
+    "chfa_60ami_max_rent_2br": 1944
+   },
+   "funding": {
+    "tax_credit_awards": 0,
+    "lihtc_units": 0,
+    "round_report_lihtc_units": 0,
+    "bond_deals_outside_rounds": 0,
+    "bond_units_outside_rounds": 0,
+    "lihtc_9pct_units": 0,
+    "federal_9pct_credit_annual": 0,
+    "federal_4pct_credit_annual": 0,
+    "state_credit_annual": 0,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 0,
+    "prop123_awards": 0,
+    "prop123_dollars": 0,
+    "prop123_units": 0,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 0,
+    "lihtc_units_per_100_gap": 0,
+    "federal_9pct_credit_per_unit_annual": null,
+    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
+    "share_of_state_lihtc_units": 0
+   },
+   "flags": [
+    {
+     "id": "building-ahead",
+     "text": "Permits 2021-2025 ran 4× DOLA's projected household growth. None of it was tax credit homes, so it mainly softens the market above the 30% AMI gap; deed-restricted workforce homes built by towns and housing authorities are not counted here",
+     "tax_credit_share_of_permits_pct": 0
+    }
+   ],
+   "quadrant": "underserved"
   },
   {
    "fips": "08047",
@@ -3175,8 +3223,8 @@
    "need": {
     "gap_units_30ami": 22,
     "gap_units_50ami": 0,
-    "overall_need_score": 42.9,
-    "pct_renter_severe_burdened": 32.4,
+    "overall_need_score": 42.2,
+    "pct_renter_severe_burdened": 29.8,
     "gap_per_1000_residents": 3.7,
     "share_of_state_gap": 0.01
    },
@@ -3227,54 +3275,6 @@
    "quadrant": "low-need-low-funding"
   },
   {
-   "fips": "08083",
-   "name": "Montezuma County",
-   "region": "Southwest",
-   "population": 26412,
-   "need": {
-    "gap_units_30ami": 482,
-    "gap_units_50ami": 0,
-    "overall_need_score": 41,
-    "pct_renter_severe_burdened": 13.9,
-    "gap_per_1000_residents": 18.2,
-    "share_of_state_gap": 0.31
-   },
-   "market": {
-    "active_market_vacancy_pct": 0.7,
-    "raw_rental_vacancy_pct": 2.8,
-    "seasonal_share_of_vacant_pct": 38.8,
-    "median_gross_rent_acs": 942,
-    "permits_avg_annual_5yr": 23.4,
-    "projected_need_annual_10yr": 72.8,
-    "production_to_need_ratio": 0.32,
-    "chfa_60ami_max_rent_1br": 1096,
-    "chfa_60ami_max_rent_2br": 1315
-   },
-   "funding": {
-    "tax_credit_awards": 4,
-    "lihtc_units": 149,
-    "round_report_lihtc_units": 149,
-    "bond_deals_outside_rounds": 0,
-    "bond_units_outside_rounds": 0,
-    "lihtc_9pct_units": 149,
-    "federal_9pct_credit_annual": 4270749,
-    "federal_4pct_credit_annual": 0,
-    "state_credit_annual": 0,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 0,
-    "prop123_awards": 0,
-    "prop123_dollars": 0,
-    "prop123_units": 0,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 30.9,
-    "federal_9pct_credit_per_unit_annual": 28663,
-    "share_of_state_lihtc_units": 0.37
-   },
-   "flags": [],
-   "quadrant": "aligned"
-  },
-  {
    "fips": "08087",
    "name": "Morgan County",
    "region": "Eastern Plains",
@@ -3282,8 +3282,8 @@
    "need": {
     "gap_units_30ami": 473,
     "gap_units_50ami": 0,
-    "overall_need_score": 40.7,
-    "pct_renter_severe_burdened": 19.1,
+    "overall_need_score": 39.9,
+    "pct_renter_severe_burdened": 17.3,
     "gap_per_1000_residents": 16,
     "share_of_state_gap": 0.3
    },
@@ -3328,39 +3328,39 @@
    "quadrant": "aligned"
   },
   {
-   "fips": "08039",
-   "name": "Elbert County",
-   "region": "Eastern Plains",
-   "population": 27874,
+   "fips": "08043",
+   "name": "Fremont County",
+   "region": "Mountains",
+   "population": 49634,
    "need": {
-    "gap_units_30ami": 97,
-    "gap_units_50ami": 49,
-    "overall_need_score": 39.2,
-    "pct_renter_severe_burdened": 14.2,
-    "gap_per_1000_residents": 3.5,
-    "share_of_state_gap": 0.06
+    "gap_units_30ami": 567,
+    "gap_units_50ami": 0,
+    "overall_need_score": 37,
+    "pct_renter_severe_burdened": 19.2,
+    "gap_per_1000_residents": 11.4,
+    "share_of_state_gap": 0.36
    },
    "market": {
-    "active_market_vacancy_pct": 1.2,
-    "raw_rental_vacancy_pct": 3.1,
-    "seasonal_share_of_vacant_pct": 4.9,
-    "median_gross_rent_acs": 1311,
-    "permits_avg_annual_5yr": 367.4,
-    "projected_need_annual_10yr": 224.2,
-    "production_to_need_ratio": 1.64,
-    "chfa_60ami_max_rent_1br": 1620,
-    "chfa_60ami_max_rent_2br": 1944
+    "active_market_vacancy_pct": 1.5,
+    "raw_rental_vacancy_pct": 1.9,
+    "seasonal_share_of_vacant_pct": 69,
+    "median_gross_rent_acs": 1070,
+    "permits_avg_annual_5yr": 145.8,
+    "projected_need_annual_10yr": 85.8,
+    "production_to_need_ratio": 1.7,
+    "chfa_60ami_max_rent_1br": 1096,
+    "chfa_60ami_max_rent_2br": 1315
    },
    "funding": {
-    "tax_credit_awards": 0,
-    "lihtc_units": 0,
-    "round_report_lihtc_units": 0,
+    "tax_credit_awards": 2,
+    "lihtc_units": 72,
+    "round_report_lihtc_units": 72,
     "bond_deals_outside_rounds": 0,
     "bond_units_outside_rounds": 0,
-    "lihtc_9pct_units": 0,
-    "federal_9pct_credit_annual": 0,
+    "lihtc_9pct_units": 72,
+    "federal_9pct_credit_annual": 2503258,
     "federal_4pct_credit_annual": 0,
-    "state_credit_annual": 0,
+    "state_credit_annual": 500000,
     "mihtc_credit_annual": 0,
     "toc_credit_annual": 0,
     "prop123_awards": 0,
@@ -3368,10 +3368,9 @@
     "prop123_units": 0,
     "prop123_mixed_income_dollars": 0,
     "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 0,
-    "federal_9pct_credit_per_unit_annual": null,
-    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
-    "share_of_state_lihtc_units": 0
+    "lihtc_units_per_100_gap": 12.7,
+    "federal_9pct_credit_per_unit_annual": 34767,
+    "share_of_state_lihtc_units": 0.18
    },
    "flags": [],
    "quadrant": "low-need-low-funding"
@@ -3384,8 +3383,8 @@
    "need": {
     "gap_units_30ami": 0,
     "gap_units_50ami": 0,
-    "overall_need_score": 38.7,
-    "pct_renter_severe_burdened": 14.9,
+    "overall_need_score": 37,
+    "pct_renter_severe_burdened": 15.6,
     "gap_per_1000_residents": 0,
     "share_of_state_gap": 0
    },
@@ -3428,54 +3427,6 @@
    "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
   },
   {
-   "fips": "08043",
-   "name": "Fremont County",
-   "region": "Mountains",
-   "population": 49634,
-   "need": {
-    "gap_units_30ami": 567,
-    "gap_units_50ami": 0,
-    "overall_need_score": 37.8,
-    "pct_renter_severe_burdened": 22.7,
-    "gap_per_1000_residents": 11.4,
-    "share_of_state_gap": 0.36
-   },
-   "market": {
-    "active_market_vacancy_pct": 1.5,
-    "raw_rental_vacancy_pct": 1.9,
-    "seasonal_share_of_vacant_pct": 69,
-    "median_gross_rent_acs": 1070,
-    "permits_avg_annual_5yr": 145.8,
-    "projected_need_annual_10yr": 85.8,
-    "production_to_need_ratio": 1.7,
-    "chfa_60ami_max_rent_1br": 1096,
-    "chfa_60ami_max_rent_2br": 1315
-   },
-   "funding": {
-    "tax_credit_awards": 2,
-    "lihtc_units": 72,
-    "round_report_lihtc_units": 72,
-    "bond_deals_outside_rounds": 0,
-    "bond_units_outside_rounds": 0,
-    "lihtc_9pct_units": 72,
-    "federal_9pct_credit_annual": 2503258,
-    "federal_4pct_credit_annual": 0,
-    "state_credit_annual": 500000,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 0,
-    "prop123_awards": 0,
-    "prop123_dollars": 0,
-    "prop123_units": 0,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 12.7,
-    "federal_9pct_credit_per_unit_annual": 34767,
-    "share_of_state_lihtc_units": 0.18
-   },
-   "flags": [],
-   "quadrant": "low-need-low-funding"
-  },
-  {
    "fips": "08115",
    "name": "Sedgwick County",
    "region": "Eastern Plains",
@@ -3484,7 +3435,7 @@
     "gap_units_30ami": 47,
     "gap_units_50ami": 16,
     "overall_need_score": 36,
-    "pct_renter_severe_burdened": 25.2,
+    "pct_renter_severe_burdened": 20.4,
     "gap_per_1000_residents": 20.4,
     "share_of_state_gap": 0.03
    },
@@ -3530,6 +3481,55 @@
    "quadrant": "underserved"
   },
   {
+   "fips": "08039",
+   "name": "Elbert County",
+   "region": "Eastern Plains",
+   "population": 27874,
+   "need": {
+    "gap_units_30ami": 97,
+    "gap_units_50ami": 49,
+    "overall_need_score": 35.9,
+    "pct_renter_severe_burdened": 12.9,
+    "gap_per_1000_residents": 3.5,
+    "share_of_state_gap": 0.06
+   },
+   "market": {
+    "active_market_vacancy_pct": 1.2,
+    "raw_rental_vacancy_pct": 3.1,
+    "seasonal_share_of_vacant_pct": 4.9,
+    "median_gross_rent_acs": 1311,
+    "permits_avg_annual_5yr": 367.4,
+    "projected_need_annual_10yr": 224.2,
+    "production_to_need_ratio": 1.64,
+    "chfa_60ami_max_rent_1br": 1620,
+    "chfa_60ami_max_rent_2br": 1944
+   },
+   "funding": {
+    "tax_credit_awards": 0,
+    "lihtc_units": 0,
+    "round_report_lihtc_units": 0,
+    "bond_deals_outside_rounds": 0,
+    "bond_units_outside_rounds": 0,
+    "lihtc_9pct_units": 0,
+    "federal_9pct_credit_annual": 0,
+    "federal_4pct_credit_annual": 0,
+    "state_credit_annual": 0,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 0,
+    "prop123_awards": 0,
+    "prop123_dollars": 0,
+    "prop123_units": 0,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 0,
+    "lihtc_units_per_100_gap": 0,
+    "federal_9pct_credit_per_unit_annual": null,
+    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
+    "share_of_state_lihtc_units": 0
+   },
+   "flags": [],
+   "quadrant": "low-need-low-funding"
+  },
+  {
    "fips": "08125",
    "name": "Yuma County",
    "region": "Eastern Plains",
@@ -3537,8 +3537,8 @@
    "need": {
     "gap_units_30ami": 143,
     "gap_units_50ami": 0,
-    "overall_need_score": 35.6,
-    "pct_renter_severe_burdened": 21.9,
+    "overall_need_score": 34.8,
+    "pct_renter_severe_burdened": 17.9,
     "gap_per_1000_residents": 14.3,
     "share_of_state_gap": 0.09
    },
@@ -3585,61 +3585,6 @@
    "quadrant": "low-need-low-funding"
   },
   {
-   "fips": "08065",
-   "name": "Lake County",
-   "region": "Mountains",
-   "population": 7380,
-   "need": {
-    "gap_units_30ami": 90,
-    "gap_units_50ami": 0,
-    "overall_need_score": 35.3,
-    "pct_renter_severe_burdened": 23.5,
-    "gap_per_1000_residents": 12.2,
-    "share_of_state_gap": 0.06
-   },
-   "market": {
-    "active_market_vacancy_pct": 0.5,
-    "raw_rental_vacancy_pct": 0,
-    "seasonal_share_of_vacant_pct": 86.4,
-    "median_gross_rent_acs": 1397,
-    "permits_avg_annual_5yr": 56.2,
-    "projected_need_annual_10yr": 9.8,
-    "production_to_need_ratio": 5.73,
-    "chfa_60ami_max_rent_1br": 1292,
-    "chfa_60ami_max_rent_2br": 1551
-   },
-   "funding": {
-    "tax_credit_awards": 0,
-    "lihtc_units": 0,
-    "round_report_lihtc_units": 0,
-    "bond_deals_outside_rounds": 0,
-    "bond_units_outside_rounds": 0,
-    "lihtc_9pct_units": 0,
-    "federal_9pct_credit_annual": 0,
-    "federal_4pct_credit_annual": 0,
-    "state_credit_annual": 0,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 0,
-    "prop123_awards": 3,
-    "prop123_dollars": 3600000,
-    "prop123_units": 192,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 0,
-    "federal_9pct_credit_per_unit_annual": null,
-    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
-    "share_of_state_lihtc_units": 0
-   },
-   "flags": [
-    {
-     "id": "building-ahead",
-     "text": "Permits 2021-2025 ran 5.7× DOLA's projected household growth. None of it was tax credit homes, so it mainly softens the market above the 30% AMI gap; deed-restricted workforce homes built by towns and housing authorities are not counted here",
-     "tax_credit_share_of_permits_pct": 0
-    }
-   ],
-   "quadrant": "low-need-low-funding"
-  },
-  {
    "fips": "08021",
    "name": "Conejos County",
    "region": "San Luis Valley",
@@ -3648,7 +3593,7 @@
     "gap_units_30ami": 100,
     "gap_units_50ami": 53,
     "overall_need_score": 34.7,
-    "pct_renter_severe_burdened": 13.2,
+    "pct_renter_severe_burdened": 12.9,
     "gap_per_1000_residents": 13.3,
     "share_of_state_gap": 0.06
    },
@@ -3695,6 +3640,61 @@
    "quadrant": "funded-above-need"
   },
   {
+   "fips": "08065",
+   "name": "Lake County",
+   "region": "Mountains",
+   "population": 7380,
+   "need": {
+    "gap_units_30ami": 90,
+    "gap_units_50ami": 0,
+    "overall_need_score": 34.5,
+    "pct_renter_severe_burdened": 23.8,
+    "gap_per_1000_residents": 12.2,
+    "share_of_state_gap": 0.06
+   },
+   "market": {
+    "active_market_vacancy_pct": 0.5,
+    "raw_rental_vacancy_pct": 0,
+    "seasonal_share_of_vacant_pct": 86.4,
+    "median_gross_rent_acs": 1397,
+    "permits_avg_annual_5yr": 56.2,
+    "projected_need_annual_10yr": 9.8,
+    "production_to_need_ratio": 5.73,
+    "chfa_60ami_max_rent_1br": 1292,
+    "chfa_60ami_max_rent_2br": 1551
+   },
+   "funding": {
+    "tax_credit_awards": 0,
+    "lihtc_units": 0,
+    "round_report_lihtc_units": 0,
+    "bond_deals_outside_rounds": 0,
+    "bond_units_outside_rounds": 0,
+    "lihtc_9pct_units": 0,
+    "federal_9pct_credit_annual": 0,
+    "federal_4pct_credit_annual": 0,
+    "state_credit_annual": 0,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 0,
+    "prop123_awards": 3,
+    "prop123_dollars": 3600000,
+    "prop123_units": 192,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 0,
+    "lihtc_units_per_100_gap": 0,
+    "federal_9pct_credit_per_unit_annual": null,
+    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
+    "share_of_state_lihtc_units": 0
+   },
+   "flags": [
+    {
+     "id": "building-ahead",
+     "text": "Permits 2021-2025 ran 5.7× DOLA's projected household growth. None of it was tax credit homes, so it mainly softens the market above the 30% AMI gap; deed-restricted workforce homes built by towns and housing authorities are not counted here",
+     "tax_credit_share_of_permits_pct": 0
+    }
+   ],
+   "quadrant": "low-need-low-funding"
+  },
+  {
    "fips": "08003",
    "name": "Alamosa County",
    "region": "San Luis Valley",
@@ -3702,8 +3702,8 @@
    "need": {
     "gap_units_30ami": 123,
     "gap_units_50ami": 0,
-    "overall_need_score": 33.2,
-    "pct_renter_severe_burdened": 15.8,
+    "overall_need_score": 34.1,
+    "pct_renter_severe_burdened": 18.2,
     "gap_per_1000_residents": 7.4,
     "share_of_state_gap": 0.08
    },
@@ -3756,8 +3756,8 @@
    "need": {
     "gap_units_30ami": 0,
     "gap_units_50ami": 0,
-    "overall_need_score": 31.4,
-    "pct_renter_severe_burdened": 21,
+    "overall_need_score": 32.2,
+    "pct_renter_severe_burdened": 21.6,
     "gap_per_1000_residents": 0,
     "share_of_state_gap": 0
    },
@@ -3811,8 +3811,8 @@
    "need": {
     "gap_units_30ami": 142,
     "gap_units_50ami": 0,
-    "overall_need_score": 30.9,
-    "pct_renter_severe_burdened": 16.9,
+    "overall_need_score": 31.7,
+    "pct_renter_severe_burdened": 16.7,
     "gap_per_1000_residents": 10.8,
     "share_of_state_gap": 0.09
    },
@@ -3858,55 +3858,6 @@
    "quadrant": "low-need-low-funding"
   },
   {
-   "fips": "08023",
-   "name": "Costilla County",
-   "region": "San Luis Valley",
-   "population": 3607,
-   "need": {
-    "gap_units_30ami": 111,
-    "gap_units_50ami": 72,
-    "overall_need_score": 30.7,
-    "pct_renter_severe_burdened": 23.1,
-    "gap_per_1000_residents": 30.8,
-    "share_of_state_gap": 0.07
-   },
-   "market": {
-    "active_market_vacancy_pct": 1.8,
-    "raw_rental_vacancy_pct": 0,
-    "seasonal_share_of_vacant_pct": 65,
-    "median_gross_rent_acs": 927,
-    "permits_avg_annual_5yr": 51.8,
-    "projected_need_annual_10yr": -2.6,
-    "production_to_need_ratio": null,
-    "chfa_60ami_max_rent_1br": 1096,
-    "chfa_60ami_max_rent_2br": 1315
-   },
-   "funding": {
-    "tax_credit_awards": 0,
-    "lihtc_units": 0,
-    "round_report_lihtc_units": 0,
-    "bond_deals_outside_rounds": 0,
-    "bond_units_outside_rounds": 0,
-    "lihtc_9pct_units": 0,
-    "federal_9pct_credit_annual": 0,
-    "federal_4pct_credit_annual": 0,
-    "state_credit_annual": 0,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 0,
-    "prop123_awards": 0,
-    "prop123_dollars": 0,
-    "prop123_units": 0,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 0,
-    "federal_9pct_credit_per_unit_annual": null,
-    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
-    "share_of_state_lihtc_units": 0
-   },
-   "flags": [],
-   "quadrant": "underserved"
-  },
-  {
    "fips": "08071",
    "name": "Las Animas County",
    "region": "Eastern Plains",
@@ -3914,8 +3865,8 @@
    "need": {
     "gap_units_30ami": 195,
     "gap_units_50ami": 0,
-    "overall_need_score": 30.5,
-    "pct_renter_severe_burdened": 20.1,
+    "overall_need_score": 31.4,
+    "pct_renter_severe_burdened": 22,
     "gap_per_1000_residents": 13.5,
     "share_of_state_gap": 0.12
    },
@@ -3962,8 +3913,8 @@
    "need": {
     "gap_units_30ami": 128,
     "gap_units_50ami": 40,
-    "overall_need_score": 29.8,
-    "pct_renter_severe_burdened": 19.8,
+    "overall_need_score": 30.6,
+    "pct_renter_severe_burdened": 18.3,
     "gap_per_1000_residents": 22.7,
     "share_of_state_gap": 0.08
    },
@@ -4004,6 +3955,208 @@
    "quadrant": "underserved"
   },
   {
+   "fips": "08023",
+   "name": "Costilla County",
+   "region": "San Luis Valley",
+   "population": 3607,
+   "need": {
+    "gap_units_30ami": 111,
+    "gap_units_50ami": 72,
+    "overall_need_score": 30,
+    "pct_renter_severe_burdened": 27.9,
+    "gap_per_1000_residents": 30.8,
+    "share_of_state_gap": 0.07
+   },
+   "market": {
+    "active_market_vacancy_pct": 1.8,
+    "raw_rental_vacancy_pct": 0,
+    "seasonal_share_of_vacant_pct": 65,
+    "median_gross_rent_acs": 927,
+    "permits_avg_annual_5yr": 51.8,
+    "projected_need_annual_10yr": -2.6,
+    "production_to_need_ratio": null,
+    "chfa_60ami_max_rent_1br": 1096,
+    "chfa_60ami_max_rent_2br": 1315
+   },
+   "funding": {
+    "tax_credit_awards": 0,
+    "lihtc_units": 0,
+    "round_report_lihtc_units": 0,
+    "bond_deals_outside_rounds": 0,
+    "bond_units_outside_rounds": 0,
+    "lihtc_9pct_units": 0,
+    "federal_9pct_credit_annual": 0,
+    "federal_4pct_credit_annual": 0,
+    "state_credit_annual": 0,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 0,
+    "prop123_awards": 0,
+    "prop123_dollars": 0,
+    "prop123_units": 0,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 0,
+    "lihtc_units_per_100_gap": 0,
+    "federal_9pct_credit_per_unit_annual": null,
+    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
+    "share_of_state_lihtc_units": 0
+   },
+   "flags": [],
+   "quadrant": "underserved"
+  },
+  {
+   "fips": "08027",
+   "name": "Custer County",
+   "region": "Mountains",
+   "population": 5247,
+   "need": {
+    "gap_units_30ami": 114,
+    "gap_units_50ami": 55,
+    "overall_need_score": 27.5,
+    "pct_renter_severe_burdened": 23.8,
+    "gap_per_1000_residents": 21.7,
+    "share_of_state_gap": 0.07
+   },
+   "market": {
+    "active_market_vacancy_pct": 0.2,
+    "raw_rental_vacancy_pct": 2,
+    "seasonal_share_of_vacant_pct": 92.2,
+    "median_gross_rent_acs": 1069,
+    "permits_avg_annual_5yr": 115.4,
+    "projected_need_annual_10yr": 19.3,
+    "production_to_need_ratio": 5.98,
+    "chfa_60ami_max_rent_1br": 1096,
+    "chfa_60ami_max_rent_2br": 1315
+   },
+   "funding": {
+    "tax_credit_awards": 0,
+    "lihtc_units": 0,
+    "round_report_lihtc_units": 0,
+    "bond_deals_outside_rounds": 0,
+    "bond_units_outside_rounds": 0,
+    "lihtc_9pct_units": 0,
+    "federal_9pct_credit_annual": 0,
+    "federal_4pct_credit_annual": 0,
+    "state_credit_annual": 0,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 0,
+    "prop123_awards": 0,
+    "prop123_dollars": 0,
+    "prop123_units": 0,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 0,
+    "lihtc_units_per_100_gap": 0,
+    "federal_9pct_credit_per_unit_annual": null,
+    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
+    "share_of_state_lihtc_units": 0
+   },
+   "flags": [
+    {
+     "id": "building-ahead",
+     "text": "Permits 2021-2025 ran 6× DOLA's projected household growth. None of it was tax credit homes, so it mainly softens the market above the 30% AMI gap; deed-restricted workforce homes built by towns and housing authorities are not counted here",
+     "tax_credit_share_of_permits_pct": 0
+    }
+   ],
+   "quadrant": "underserved"
+  },
+  {
+   "fips": "08105",
+   "name": "Rio Grande County",
+   "region": "San Luis Valley",
+   "population": 11321,
+   "need": {
+    "gap_units_30ami": 111,
+    "gap_units_50ami": 0,
+    "overall_need_score": 26.1,
+    "pct_renter_severe_burdened": 19.3,
+    "gap_per_1000_residents": 9.8,
+    "share_of_state_gap": 0.07
+   },
+   "market": {
+    "active_market_vacancy_pct": 2.3,
+    "raw_rental_vacancy_pct": 6.7,
+    "seasonal_share_of_vacant_pct": 74,
+    "median_gross_rent_acs": 945,
+    "permits_avg_annual_5yr": 45.8,
+    "projected_need_annual_10yr": -21.9,
+    "production_to_need_ratio": null,
+    "chfa_60ami_max_rent_1br": 1096,
+    "chfa_60ami_max_rent_2br": 1315
+   },
+   "funding": {
+    "tax_credit_awards": 0,
+    "lihtc_units": 0,
+    "round_report_lihtc_units": 0,
+    "bond_deals_outside_rounds": 0,
+    "bond_units_outside_rounds": 0,
+    "lihtc_9pct_units": 0,
+    "federal_9pct_credit_annual": 0,
+    "federal_4pct_credit_annual": 0,
+    "state_credit_annual": 0,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 0,
+    "prop123_awards": 2,
+    "prop123_dollars": 3760000,
+    "prop123_units": 29,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 60000,
+    "lihtc_units_per_100_gap": 0,
+    "federal_9pct_credit_per_unit_annual": null,
+    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
+    "share_of_state_lihtc_units": 0
+   },
+   "flags": [],
+   "quadrant": "low-need-low-funding"
+  },
+  {
+   "fips": "08033",
+   "name": "Dolores County",
+   "region": "Southwest",
+   "population": 2432,
+   "need": {
+    "gap_units_30ami": 31,
+    "gap_units_50ami": 39,
+    "overall_need_score": 25.9,
+    "pct_renter_severe_burdened": 5,
+    "gap_per_1000_residents": 12.7,
+    "share_of_state_gap": 0.02
+   },
+   "market": {
+    "active_market_vacancy_pct": 0.6,
+    "raw_rental_vacancy_pct": 3.7,
+    "seasonal_share_of_vacant_pct": 67,
+    "median_gross_rent_acs": 986,
+    "permits_avg_annual_5yr": 6,
+    "projected_need_annual_10yr": -5.8,
+    "production_to_need_ratio": null,
+    "chfa_60ami_max_rent_1br": 1098,
+    "chfa_60ami_max_rent_2br": 1318
+   },
+   "funding": {
+    "tax_credit_awards": 0,
+    "lihtc_units": 0,
+    "round_report_lihtc_units": 0,
+    "bond_deals_outside_rounds": 0,
+    "bond_units_outside_rounds": 0,
+    "lihtc_9pct_units": 0,
+    "federal_9pct_credit_annual": 0,
+    "federal_4pct_credit_annual": 0,
+    "state_credit_annual": 0,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 0,
+    "prop123_awards": 0,
+    "prop123_dollars": 0,
+    "prop123_units": 0,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 0,
+    "lihtc_units_per_100_gap": 0,
+    "federal_9pct_credit_per_unit_annual": null,
+    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
+    "share_of_state_lihtc_units": 0
+   },
+   "flags": [],
+   "quadrant": "low-need-low-funding"
+  },
+  {
    "fips": "08111",
    "name": "San Juan County",
    "region": "Southwest",
@@ -4011,8 +4164,8 @@
    "need": {
     "gap_units_30ami": 13,
     "gap_units_50ami": 0,
-    "overall_need_score": 27.5,
-    "pct_renter_severe_burdened": 22.1,
+    "overall_need_score": 25.8,
+    "pct_renter_severe_burdened": 18.2,
     "gap_per_1000_residents": 18,
     "share_of_state_gap": 0.01
    },
@@ -4058,28 +4211,28 @@
    "quadrant": "underserved"
   },
   {
-   "fips": "08033",
-   "name": "Dolores County",
-   "region": "Southwest",
-   "population": 2432,
+   "fips": "08095",
+   "name": "Phillips County",
+   "region": "Eastern Plains",
+   "population": 4496,
    "need": {
-    "gap_units_30ami": 31,
-    "gap_units_50ami": 39,
-    "overall_need_score": 26.7,
-    "pct_renter_severe_burdened": 9.1,
-    "gap_per_1000_residents": 12.7,
-    "share_of_state_gap": 0.02
+    "gap_units_30ami": 17,
+    "gap_units_50ami": 0,
+    "overall_need_score": 24.7,
+    "pct_renter_severe_burdened": 12.5,
+    "gap_per_1000_residents": 3.8,
+    "share_of_state_gap": 0.01
    },
    "market": {
-    "active_market_vacancy_pct": 0.6,
-    "raw_rental_vacancy_pct": 3.7,
-    "seasonal_share_of_vacant_pct": 67,
-    "median_gross_rent_acs": 986,
-    "permits_avg_annual_5yr": 6,
-    "projected_need_annual_10yr": -5.8,
+    "active_market_vacancy_pct": 3.7,
+    "raw_rental_vacancy_pct": 0,
+    "seasonal_share_of_vacant_pct": 21.2,
+    "median_gross_rent_acs": 999,
+    "permits_avg_annual_5yr": 6.6,
+    "projected_need_annual_10yr": 0.2,
     "production_to_need_ratio": null,
-    "chfa_60ami_max_rent_1br": 1098,
-    "chfa_60ami_max_rent_2br": 1318
+    "chfa_60ami_max_rent_1br": 1160,
+    "chfa_60ami_max_rent_2br": 1392
    },
    "funding": {
     "tax_credit_awards": 0,
@@ -4103,7 +4256,66 @@
     "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
     "share_of_state_lihtc_units": 0
    },
-   "flags": [],
+   "flags": [
+    {
+     "id": "high-vacancy",
+     "text": "Active-market vacancy 3.7%, in the loosest quarter of Colorado counties (≥ 2.4%)"
+    }
+   ],
+   "quadrant": "low-need-low-funding"
+  },
+  {
+   "fips": "08063",
+   "name": "Kit Carson County",
+   "region": "Eastern Plains",
+   "population": 7023,
+   "need": {
+    "gap_units_30ami": 11,
+    "gap_units_50ami": 0,
+    "overall_need_score": 23.3,
+    "pct_renter_severe_burdened": 14.9,
+    "gap_per_1000_residents": 1.6,
+    "share_of_state_gap": 0.01
+   },
+   "market": {
+    "active_market_vacancy_pct": 2.4,
+    "raw_rental_vacancy_pct": 5.8,
+    "seasonal_share_of_vacant_pct": 6.4,
+    "median_gross_rent_acs": 973,
+    "permits_avg_annual_5yr": 4.8,
+    "projected_need_annual_10yr": 5.2,
+    "production_to_need_ratio": 0.92,
+    "chfa_60ami_max_rent_1br": 1096,
+    "chfa_60ami_max_rent_2br": 1315
+   },
+   "funding": {
+    "tax_credit_awards": 0,
+    "lihtc_units": 0,
+    "round_report_lihtc_units": 0,
+    "bond_deals_outside_rounds": 0,
+    "bond_units_outside_rounds": 0,
+    "lihtc_9pct_units": 0,
+    "federal_9pct_credit_annual": 0,
+    "federal_4pct_credit_annual": 0,
+    "state_credit_annual": 0,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 0,
+    "prop123_awards": 0,
+    "prop123_dollars": 0,
+    "prop123_units": 0,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 0,
+    "lihtc_units_per_100_gap": 0,
+    "federal_9pct_credit_per_unit_annual": null,
+    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
+    "share_of_state_lihtc_units": 0
+   },
+   "flags": [
+    {
+     "id": "high-vacancy",
+     "text": "Active-market vacancy 2.4%, in the loosest quarter of Colorado counties (≥ 2.4%)"
+    }
+   ],
    "quadrant": "low-need-low-funding"
   },
   {
@@ -4114,8 +4326,8 @@
    "need": {
     "gap_units_30ami": 0,
     "gap_units_50ami": 0,
-    "overall_need_score": 25.6,
-    "pct_renter_severe_burdened": 20.4,
+    "overall_need_score": 23.1,
+    "pct_renter_severe_burdened": 13.5,
     "gap_per_1000_residents": 0,
     "share_of_state_gap": 0
    },
@@ -4164,316 +4376,6 @@
    "quadrant_unavailable_reason": "the measured ≤30% AMI gap is zero"
   },
   {
-   "fips": "08095",
-   "name": "Phillips County",
-   "region": "Eastern Plains",
-   "population": 4496,
-   "need": {
-    "gap_units_30ami": 17,
-    "gap_units_50ami": 0,
-    "overall_need_score": 24.7,
-    "pct_renter_severe_burdened": 7.5,
-    "gap_per_1000_residents": 3.8,
-    "share_of_state_gap": 0.01
-   },
-   "market": {
-    "active_market_vacancy_pct": 3.7,
-    "raw_rental_vacancy_pct": 0,
-    "seasonal_share_of_vacant_pct": 21.2,
-    "median_gross_rent_acs": 999,
-    "permits_avg_annual_5yr": 6.6,
-    "projected_need_annual_10yr": 0.2,
-    "production_to_need_ratio": null,
-    "chfa_60ami_max_rent_1br": 1160,
-    "chfa_60ami_max_rent_2br": 1392
-   },
-   "funding": {
-    "tax_credit_awards": 0,
-    "lihtc_units": 0,
-    "round_report_lihtc_units": 0,
-    "bond_deals_outside_rounds": 0,
-    "bond_units_outside_rounds": 0,
-    "lihtc_9pct_units": 0,
-    "federal_9pct_credit_annual": 0,
-    "federal_4pct_credit_annual": 0,
-    "state_credit_annual": 0,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 0,
-    "prop123_awards": 0,
-    "prop123_dollars": 0,
-    "prop123_units": 0,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 0,
-    "federal_9pct_credit_per_unit_annual": null,
-    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
-    "share_of_state_lihtc_units": 0
-   },
-   "flags": [
-    {
-     "id": "high-vacancy",
-     "text": "Active-market vacancy 3.7%, in the loosest quarter of Colorado counties (≥ 2.4%)"
-    }
-   ],
-   "quadrant": "low-need-low-funding"
-  },
-  {
-   "fips": "08105",
-   "name": "Rio Grande County",
-   "region": "San Luis Valley",
-   "population": 11321,
-   "need": {
-    "gap_units_30ami": 111,
-    "gap_units_50ami": 0,
-    "overall_need_score": 23.6,
-    "pct_renter_severe_burdened": 4.5,
-    "gap_per_1000_residents": 9.8,
-    "share_of_state_gap": 0.07
-   },
-   "market": {
-    "active_market_vacancy_pct": 2.3,
-    "raw_rental_vacancy_pct": 6.7,
-    "seasonal_share_of_vacant_pct": 74,
-    "median_gross_rent_acs": 945,
-    "permits_avg_annual_5yr": 45.8,
-    "projected_need_annual_10yr": -21.9,
-    "production_to_need_ratio": null,
-    "chfa_60ami_max_rent_1br": 1096,
-    "chfa_60ami_max_rent_2br": 1315
-   },
-   "funding": {
-    "tax_credit_awards": 0,
-    "lihtc_units": 0,
-    "round_report_lihtc_units": 0,
-    "bond_deals_outside_rounds": 0,
-    "bond_units_outside_rounds": 0,
-    "lihtc_9pct_units": 0,
-    "federal_9pct_credit_annual": 0,
-    "federal_4pct_credit_annual": 0,
-    "state_credit_annual": 0,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 0,
-    "prop123_awards": 2,
-    "prop123_dollars": 3760000,
-    "prop123_units": 29,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 60000,
-    "lihtc_units_per_100_gap": 0,
-    "federal_9pct_credit_per_unit_annual": null,
-    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
-    "share_of_state_lihtc_units": 0
-   },
-   "flags": [],
-   "quadrant": "low-need-low-funding"
-  },
-  {
-   "fips": "08063",
-   "name": "Kit Carson County",
-   "region": "Eastern Plains",
-   "population": 7023,
-   "need": {
-    "gap_units_30ami": 11,
-    "gap_units_50ami": 0,
-    "overall_need_score": 23.3,
-    "pct_renter_severe_burdened": 14.3,
-    "gap_per_1000_residents": 1.6,
-    "share_of_state_gap": 0.01
-   },
-   "market": {
-    "active_market_vacancy_pct": 2.4,
-    "raw_rental_vacancy_pct": 5.8,
-    "seasonal_share_of_vacant_pct": 6.4,
-    "median_gross_rent_acs": 973,
-    "permits_avg_annual_5yr": 4.8,
-    "projected_need_annual_10yr": 5.2,
-    "production_to_need_ratio": 0.92,
-    "chfa_60ami_max_rent_1br": 1096,
-    "chfa_60ami_max_rent_2br": 1315
-   },
-   "funding": {
-    "tax_credit_awards": 0,
-    "lihtc_units": 0,
-    "round_report_lihtc_units": 0,
-    "bond_deals_outside_rounds": 0,
-    "bond_units_outside_rounds": 0,
-    "lihtc_9pct_units": 0,
-    "federal_9pct_credit_annual": 0,
-    "federal_4pct_credit_annual": 0,
-    "state_credit_annual": 0,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 0,
-    "prop123_awards": 0,
-    "prop123_dollars": 0,
-    "prop123_units": 0,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 0,
-    "federal_9pct_credit_per_unit_annual": null,
-    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
-    "share_of_state_lihtc_units": 0
-   },
-   "flags": [
-    {
-     "id": "high-vacancy",
-     "text": "Active-market vacancy 2.4%, in the loosest quarter of Colorado counties (≥ 2.4%)"
-    }
-   ],
-   "quadrant": "low-need-low-funding"
-  },
-  {
-   "fips": "08055",
-   "name": "Huerfano County",
-   "region": "Eastern Plains",
-   "population": 6972,
-   "need": {
-    "gap_units_30ami": 14,
-    "gap_units_50ami": 0,
-    "overall_need_score": 22.6,
-    "pct_renter_severe_burdened": 26.2,
-    "gap_per_1000_residents": 2,
-    "share_of_state_gap": 0.01
-   },
-   "market": {
-    "active_market_vacancy_pct": 0.6,
-    "raw_rental_vacancy_pct": 2.4,
-    "seasonal_share_of_vacant_pct": 82.2,
-    "median_gross_rent_acs": 838,
-    "permits_avg_annual_5yr": 55.2,
-    "projected_need_annual_10yr": -23.3,
-    "production_to_need_ratio": null,
-    "chfa_60ami_max_rent_1br": 1096,
-    "chfa_60ami_max_rent_2br": 1315
-   },
-   "funding": {
-    "tax_credit_awards": 0,
-    "lihtc_units": 0,
-    "round_report_lihtc_units": 0,
-    "bond_deals_outside_rounds": 0,
-    "bond_units_outside_rounds": 0,
-    "lihtc_9pct_units": 0,
-    "federal_9pct_credit_annual": 0,
-    "federal_4pct_credit_annual": 0,
-    "state_credit_annual": 0,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 0,
-    "prop123_awards": 1,
-    "prop123_dollars": 225000,
-    "prop123_units": 15,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 225000,
-    "lihtc_units_per_100_gap": 0,
-    "federal_9pct_credit_per_unit_annual": null,
-    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
-    "share_of_state_lihtc_units": 0
-   },
-   "flags": [],
-   "quadrant": "low-need-low-funding"
-  },
-  {
-   "fips": "08027",
-   "name": "Custer County",
-   "region": "Mountains",
-   "population": 5247,
-   "need": {
-    "gap_units_30ami": 114,
-    "gap_units_50ami": 55,
-    "overall_need_score": 22.2,
-    "pct_renter_severe_burdened": 13.4,
-    "gap_per_1000_residents": 21.7,
-    "share_of_state_gap": 0.07
-   },
-   "market": {
-    "active_market_vacancy_pct": 0.2,
-    "raw_rental_vacancy_pct": 2,
-    "seasonal_share_of_vacant_pct": 92.2,
-    "median_gross_rent_acs": 1069,
-    "permits_avg_annual_5yr": 115.4,
-    "projected_need_annual_10yr": 19.3,
-    "production_to_need_ratio": 5.98,
-    "chfa_60ami_max_rent_1br": 1096,
-    "chfa_60ami_max_rent_2br": 1315
-   },
-   "funding": {
-    "tax_credit_awards": 0,
-    "lihtc_units": 0,
-    "round_report_lihtc_units": 0,
-    "bond_deals_outside_rounds": 0,
-    "bond_units_outside_rounds": 0,
-    "lihtc_9pct_units": 0,
-    "federal_9pct_credit_annual": 0,
-    "federal_4pct_credit_annual": 0,
-    "state_credit_annual": 0,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 0,
-    "prop123_awards": 0,
-    "prop123_dollars": 0,
-    "prop123_units": 0,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 0,
-    "federal_9pct_credit_per_unit_annual": null,
-    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
-    "share_of_state_lihtc_units": 0
-   },
-   "flags": [
-    {
-     "id": "building-ahead",
-     "text": "Permits 2021-2025 ran 6× DOLA's projected household growth. None of it was tax credit homes, so it mainly softens the market above the 30% AMI gap; deed-restricted workforce homes built by towns and housing authorities are not counted here",
-     "tax_credit_share_of_permits_pct": 0
-    }
-   ],
-   "quadrant": "underserved"
-  },
-  {
-   "fips": "08009",
-   "name": "Baca County",
-   "region": "Eastern Plains",
-   "population": 3428,
-   "need": {
-    "gap_units_30ami": 18,
-    "gap_units_50ami": 0,
-    "overall_need_score": 22.1,
-    "pct_renter_severe_burdened": 19,
-    "gap_per_1000_residents": 5.3,
-    "share_of_state_gap": 0.01
-   },
-   "market": {
-    "active_market_vacancy_pct": 2,
-    "raw_rental_vacancy_pct": 5.7,
-    "seasonal_share_of_vacant_pct": 8.9,
-    "median_gross_rent_acs": 592,
-    "permits_avg_annual_5yr": 6.8,
-    "projected_need_annual_10yr": -4.3,
-    "production_to_need_ratio": null,
-    "chfa_60ami_max_rent_1br": 1096,
-    "chfa_60ami_max_rent_2br": 1315
-   },
-   "funding": {
-    "tax_credit_awards": 0,
-    "lihtc_units": 0,
-    "round_report_lihtc_units": 0,
-    "bond_deals_outside_rounds": 0,
-    "bond_units_outside_rounds": 0,
-    "lihtc_9pct_units": 0,
-    "federal_9pct_credit_annual": 0,
-    "federal_4pct_credit_annual": 0,
-    "state_credit_annual": 0,
-    "mihtc_credit_annual": 0,
-    "toc_credit_annual": 0,
-    "prop123_awards": 0,
-    "prop123_dollars": 0,
-    "prop123_units": 0,
-    "prop123_mixed_income_dollars": 0,
-    "prop123_homeownership_dollars": 0,
-    "lihtc_units_per_100_gap": 0,
-    "federal_9pct_credit_per_unit_annual": null,
-    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
-    "share_of_state_lihtc_units": 0
-   },
-   "flags": [],
-   "quadrant": "low-need-low-funding"
-  },
-  {
    "fips": "08017",
    "name": "Cheyenne County",
    "region": "Eastern Plains",
@@ -4481,8 +4383,8 @@
    "need": {
     "gap_units_30ami": 7,
     "gap_units_50ami": 0,
-    "overall_need_score": 20.6,
-    "pct_renter_severe_burdened": 12.9,
+    "overall_need_score": 23,
+    "pct_renter_severe_burdened": 17,
     "gap_per_1000_residents": 4,
     "share_of_state_gap": 0
    },
@@ -4533,6 +4435,104 @@
    "quadrant": "low-need-low-funding"
   },
   {
+   "fips": "08009",
+   "name": "Baca County",
+   "region": "Eastern Plains",
+   "population": 3428,
+   "need": {
+    "gap_units_30ami": 18,
+    "gap_units_50ami": 0,
+    "overall_need_score": 22.1,
+    "pct_renter_severe_burdened": 17.4,
+    "gap_per_1000_residents": 5.3,
+    "share_of_state_gap": 0.01
+   },
+   "market": {
+    "active_market_vacancy_pct": 2,
+    "raw_rental_vacancy_pct": 5.7,
+    "seasonal_share_of_vacant_pct": 8.9,
+    "median_gross_rent_acs": 592,
+    "permits_avg_annual_5yr": 6.8,
+    "projected_need_annual_10yr": -4.3,
+    "production_to_need_ratio": null,
+    "chfa_60ami_max_rent_1br": 1096,
+    "chfa_60ami_max_rent_2br": 1315
+   },
+   "funding": {
+    "tax_credit_awards": 0,
+    "lihtc_units": 0,
+    "round_report_lihtc_units": 0,
+    "bond_deals_outside_rounds": 0,
+    "bond_units_outside_rounds": 0,
+    "lihtc_9pct_units": 0,
+    "federal_9pct_credit_annual": 0,
+    "federal_4pct_credit_annual": 0,
+    "state_credit_annual": 0,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 0,
+    "prop123_awards": 0,
+    "prop123_dollars": 0,
+    "prop123_units": 0,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 0,
+    "lihtc_units_per_100_gap": 0,
+    "federal_9pct_credit_per_unit_annual": null,
+    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
+    "share_of_state_lihtc_units": 0
+   },
+   "flags": [],
+   "quadrant": "low-need-low-funding"
+  },
+  {
+   "fips": "08055",
+   "name": "Huerfano County",
+   "region": "Eastern Plains",
+   "population": 6972,
+   "need": {
+    "gap_units_30ami": 14,
+    "gap_units_50ami": 0,
+    "overall_need_score": 20.1,
+    "pct_renter_severe_burdened": 16.1,
+    "gap_per_1000_residents": 2,
+    "share_of_state_gap": 0.01
+   },
+   "market": {
+    "active_market_vacancy_pct": 0.6,
+    "raw_rental_vacancy_pct": 2.4,
+    "seasonal_share_of_vacant_pct": 82.2,
+    "median_gross_rent_acs": 838,
+    "permits_avg_annual_5yr": 55.2,
+    "projected_need_annual_10yr": -23.3,
+    "production_to_need_ratio": null,
+    "chfa_60ami_max_rent_1br": 1096,
+    "chfa_60ami_max_rent_2br": 1315
+   },
+   "funding": {
+    "tax_credit_awards": 0,
+    "lihtc_units": 0,
+    "round_report_lihtc_units": 0,
+    "bond_deals_outside_rounds": 0,
+    "bond_units_outside_rounds": 0,
+    "lihtc_9pct_units": 0,
+    "federal_9pct_credit_annual": 0,
+    "federal_4pct_credit_annual": 0,
+    "state_credit_annual": 0,
+    "mihtc_credit_annual": 0,
+    "toc_credit_annual": 0,
+    "prop123_awards": 1,
+    "prop123_dollars": 225000,
+    "prop123_units": 15,
+    "prop123_mixed_income_dollars": 0,
+    "prop123_homeownership_dollars": 225000,
+    "lihtc_units_per_100_gap": 0,
+    "federal_9pct_credit_per_unit_annual": null,
+    "federal_9pct_credit_per_unit_unavailable_reason": "no 9% awards in the window",
+    "share_of_state_lihtc_units": 0
+   },
+   "flags": [],
+   "quadrant": "low-need-low-funding"
+  },
+  {
    "fips": "08073",
    "name": "Lincoln County",
    "region": "Eastern Plains",
@@ -4541,7 +4541,7 @@
     "gap_units_30ami": 5,
     "gap_units_50ami": 0,
     "overall_need_score": 19.8,
-    "pct_renter_severe_burdened": 20.9,
+    "pct_renter_severe_burdened": 16.7,
     "gap_per_1000_residents": 0.9,
     "share_of_state_gap": 0
    },
@@ -4590,7 +4590,7 @@
     "gap_units_30ami": 0,
     "gap_units_50ami": 0,
     "overall_need_score": 19.7,
-    "pct_renter_severe_burdened": 15.2,
+    "pct_renter_severe_burdened": 12.9,
     "gap_per_1000_residents": 0,
     "share_of_state_gap": 0
    },
@@ -4641,7 +4641,7 @@
     "gap_units_30ami": 61,
     "gap_units_50ami": 0,
     "overall_need_score": 19.1,
-    "pct_renter_severe_burdened": 14.3,
+    "pct_renter_severe_burdened": 14.9,
     "gap_per_1000_residents": 12.6,
     "share_of_state_gap": 0.04
    },
@@ -4690,7 +4690,7 @@
     "gap_units_30ami": 8,
     "gap_units_50ami": 0,
     "overall_need_score": 8.1,
-    "pct_renter_severe_burdened": 3.8,
+    "pct_renter_severe_burdened": 4,
     "gap_per_1000_residents": 8,
     "share_of_state_gap": 0.01
    },

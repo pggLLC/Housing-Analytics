@@ -214,7 +214,7 @@
     if (h.noRule) notes.push(h.noRule + ' four-bedroom home' + (h.noRule === 1 ? ' is' : 's are') + ' in the band totals but not the size table: the CHFA count has no four-bedroom rule.');
     if (h.over.length) notes.push('Homes at ' + list(h.over.map(function (t) { return t + '%'; })) + ' of area median income are not counted: the CHFA count covers bands up to 80%.');
     notes.push('A household can qualify for more than one band, so the counts overlap. The 10% and 20% lines are COHO starting rules, not a published standard; CHFA’s only published line is 85% penetration, which Market Analysis shows with the existing tax credit homes.');
-    notes.push('Source: the site’s own count, the CHFA market-study way (HUD CHAS 2018–2022 scaled to Census ACS 2020–2024 renters; CHFA 2026 income limits). Nothing here changes a figure above.');
+    notes.push('Source: the site’s own count, the CHFA market-study way (HUD CHAS 2019–2023 scaled to Census ACS 2020–2024 renters; CHFA 2026 income limits). Nothing here changes a figure above.');
     return '<p style="margin:.2rem 0 .4rem;">' + esc(lead) + ' <a href="' + esc(hub) + '">' + (area.saved ? 'Change the market area' : 'Draw a market area round the site') + '</a></p>' + choice + bandTable + sizeTable + warn +
       notes.map(function (n) { return '<p style="font-size:var(--tiny);color:var(--muted);line-height:1.45;margin:.35rem 0 0;">' + esc(n) + '</p>'; }).join('');
   }

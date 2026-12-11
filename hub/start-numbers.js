@@ -475,7 +475,7 @@
     var dr = draftOf(p, s);
     var area = areaBlock(p, s, r, at);
     if (r.noPool) {
-      return head + area + '<p class="callout">No renters counted in ' + esc(r.area.label) + ' qualify for homes at 30% to 60% of area median income in the data the site’s capture engine reads (HUD CHAS 2018–2022, Census ACS 2020–2024), so there is no income mix to start from' +
+      return head + area + '<p class="callout">No renters counted in ' + esc(r.area.label) + ' qualify for homes at 30% to 60% of area median income in the data the site’s capture engine reads (HUD CHAS 2019–2023, Census ACS 2020–2024), so there is no income mix to start from' +
         (r.areas.length > 1 ? '. Count renters in a wider area above, or set the homes on the Homes form yourself.' : '. Set the homes on the Homes form yourself.') + '</p></details>';
     }
 
@@ -531,7 +531,7 @@
       '<p class="note">' + sizeWhy + '</p>' +
       '<div class="table-scroll"><table class="start-table" data-no-sort><caption>Who the homes are for (share = homes \u00f7 renters who qualify; needed = the renters a ' + pct(GOOD) + ' share takes)</caption><thead><tr><th scope="col">Band</th><th scope="col" class="num">Renters who qualify</th><th scope="col" class="num">Needed</th><th scope="col" class="num">Homes</th><th scope="col" class="num">Share</th></tr></thead><tbody>' + bandRows + '</tbody></table></div>' +
       '<p class="note">' + (r.custom ? 'You set the homes in each band. Change the total to spread them by renters again. ' : 'Homes are spread in proportion to the renters who qualify for each band, so each band takes about the same share of its renters. ') +
-      'A household can qualify for more than one band, so the counts overlap. Counted the CHFA market-study way by the site’s own engine (HUD CHAS 2018–2022, Census ACS 2020–2024).</p>' +
+      'A household can qualify for more than one band, so the counts overlap. Counted the CHFA market-study way by the site’s own engine (HUD CHAS 2019–2023, Census ACS 2020–2024).</p>' +
       captureWarning(chk, r.area.label, r.at) +
       (r.tooBig.length ? '<p class="callout">Too many homes for this market area: no lower band has room for the ' + r.tooBig.map(function (b) { return b + '%'; }).join(' and ') + ' band’s homes. About ' + num(r.fit) + ' homes would keep every band at 10% or less of its renters.</p>' : '') +
       '<h4>Rents</h4>' +

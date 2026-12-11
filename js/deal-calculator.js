@@ -6900,8 +6900,8 @@
       if (_countyFips !== fips || entries() !== stamp) return;
       if (!mix || mix.unavailable) { say('Bedroom sizes left as they were: ' + _esc(mix && mix.unavailable || 'the renter count is unavailable') + '.'); return; }
       var sizes = ['1br', '2br', '3br'], lines = [], skipped = [];
-      var origin = countySource({ source: 'COHO count of renters who qualify, the CHFA market-study way (HUD CHAS 2018-2022 scaled to Census ACS 2020-2024 renters; CHFA 2026 income limits)',
-        sourceUrl: 'data/market/chfa_renter_demand_co.json', vintage: 'CHAS 2018-2022 · ACS 2020-2024', geography: mix.area,
+      var origin = countySource({ source: 'COHO count of renters who qualify, the CHFA market-study way (HUD CHAS 2019-2023 scaled to Census ACS 2020-2024 renters; CHFA 2026 income limits)',
+        sourceUrl: 'data/market/chfa_renter_demand_co.json', vintage: 'CHAS 2019-2023 · ACS 2020-2024', geography: mix.area,
         why: 'Homes in this band split by bedroom size in proportion to the band\'s qualifying renters whom each size fits (CHFA: 1BR 1-2 people, 2BR 2-3, 3BR 3-5). A starting mix, not a market study.' });
       bands.forEach(function (b) {
         var split = _splitByShares(unitsByBand[b], mix.byBand[b] || {}, sizes);

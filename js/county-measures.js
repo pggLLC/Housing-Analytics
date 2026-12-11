@@ -15,7 +15,7 @@
  *   ACS 5-year figures: data/co-county-demographics.json (scripts/build_co_demographics.py)
  *   Permits: Census Building Permits Survey counts in data/hna/permits.json
  *   Ratios: the same ACS five-year medians (rent and value against income)
- *   Lowest-income shortfall: HUD CHAS 2018–2022 (data/hna/chas_affordable_available.json)
+ *   Lowest-income shortfall: HUD CHAS 2019–2023 (data/hna/chas_affordable_available.json)
  *   Projections: State Demography Office county forecast (data/hna/projections/<fips>.json)
  *   Margins: data/hna/acs-reliability.json
  */
@@ -66,7 +66,7 @@
     // Recent permits (BPS 2021–2025 average) ÷ DOLA's projected annual need
     // over the next 10 years, both from data/hna/permits.json.
     build_pace_vs_need: { fmt: 'ratio' },
-    // HUD CHAS 2018–2022, 50% AMI tier: renter households still without an
+    // HUD CHAS 2019–2023, 50% AMI tier: renter households still without an
     // affordable home per 100, after every affordable home is counted,
     // subsidized and market-rate alike.
     short_per_100_lte50: { fmt: 'num0' },

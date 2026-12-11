@@ -99,5 +99,5 @@ jobs:
         run: |
           echo "## Rent-burden crosscheck build" >> "$GITHUB_STEP_SUMMARY"
           echo "- Dry-run: ${{ github.event.inputs.dry_run }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- ACS 5-year vintage: 2018-2022 (matches CHAS — definitional check)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- ACS 5-year vintage: 2019-2023 (matches CHAS — definitional check)" >> "$GITHUB_STEP_SUMMARY"
           echo "- ACS 1-year vintage: 2023 (freshness check)" >> "$GITHUB_STEP_SUMMARY"

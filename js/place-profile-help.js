@@ -39,7 +39,7 @@
     '<li><strong>81-100% AMI</strong> — near the median</li>' +
     '<li><strong>&gt;100% AMI</strong> — above the median</li>' +
     '</ul>' +
-    '<p>Counts come from HUD’s CHAS place file (2018-2022), as HUD publishes them for this place; only ' +
+    '<p>Counts come from HUD’s CHAS place file (2019-2023), as HUD publishes them for this place; only ' +
     'where HUD publishes no place row are they split from census tracts (see Methodology). A <strong>0</strong> ' +
     'means HUD counts essentially no renter households in that band in this place — common for very small towns.</p>';
   card.appendChild(d);

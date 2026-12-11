@@ -1562,7 +1562,7 @@
     "dataset": "2024/acs/acs5",
     "geography": "county",
     "state": "Colorado (FIPS 08)",
-    "refreshed_utc": "2026-12-09T21:12:58.962Z",
+    "refreshed_utc": "2026-12-10T22:57:12.145Z",
     "census_api_key_used": true
   }
 }

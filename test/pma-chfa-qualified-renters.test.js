@@ -143,8 +143,8 @@ test('real data: a tract CHAS counts as zero renters is a measured zero, not mis
   const d = read('data/market/chfa_renter_demand_co.json');
   const lim = {};
   read('data/chfa-income-rent-limits-2026.json').counties.forEach((c) => { lim[c.fips] = c; });
-  assert.deepStrictEqual(d.tracts['08005007113'].slice(1), [0, 0, 0, 0, 0], 'all-zero CHAS tract kept in the file');
-  const r = S.chfaQualifiedRenters(d, lim, [{ geoid: '08005007113', _bufferShare: 1 }], [60]);
+  assert.deepStrictEqual(d.tracts['08005006704'].slice(1), [0, 0, 0, 0, 0], 'all-zero CHAS tract kept in the file');
+  const r = S.chfaQualifiedRenters(d, lim, [{ geoid: '08005006704', _bufferShare: 1 }], [60]);
   assert.strictEqual(r.source, 'chfa_qualified');
   assert.strictEqual(r.value, 0);
 });

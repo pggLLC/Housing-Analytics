@@ -519,7 +519,7 @@
     // signal (definitional + freshness) in one inline badge. Hidden
     // entirely when the precompute pipeline (F207b) hasn't shipped
     // yet so we don't dilute the table with empty "insufficient" cells.
-    { label: 'CHAS reliability check', info: 'Cross-checks the CHAS 2018–2022 rate against (1) the same-vintage ACS 5-year — a definitional consistency check — and (2) the newer ACS 1-year — a freshness/market-movement check. Green = both consistent; amber = some divergence; red = material divergence (investigate). Sources: HUD CHAS 2018–2022 and Census ACS 5-year and 1-year estimates.',
+    { label: 'CHAS reliability check', info: 'Cross-checks the CHAS 2019–2023 rate against (1) the same-vintage ACS 5-year — a definitional consistency check — and (2) the newer ACS 1-year — a freshness/market-movement check. Green = both consistent; amber = some divergence; red = material divergence (investigate). Sources: HUD CHAS 2019–2023 and Census ACS 5-year and 1-year estimates.',
       fn: function (r) { return r && r.placeGeoid ? r.placeGeoid : '—'; },
       fmt: function (v) {
         if (!v || v === '—') return '<span style="color:var(--muted)">—</span>';

@@ -69,7 +69,7 @@ assert(
 );
 
 assert(
-  renderers.includes('HUD CHAS 2018–2022 — ${sourceLabel}.'),
+  renderers.includes('HUD CHAS 2019–2023 — ${sourceLabel}.'),
   'B4: CHAS county fallback footer should include vintage'
 );
 assert(
@@ -77,7 +77,7 @@ assert(
   'B3: ownership source pills should add vintage to Census BPS'
 );
 assert(
-  renderers.includes('HUD CHAS 2018–2022'),
+  renderers.includes('HUD CHAS 2019–2023'),
   'B3/B4: ownership/CHAS sources should include vintage'
 );
 

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-06T15:04:23.814Z",
+  "generated_at": "2026-12-10T20:40:30Z",
   "generated_at_note": "the newest of the input files' own stamps, not the time this ran",
   "generator": "scripts/market/build_market_direction.py",
   "title": "Colorado county housing market direction and tax-credit rent edge",
@@ -1781,8 +1781,8 @@
    },
    "affordable_activity": {
     "since": 2023,
-    "projects": 92,
-    "homes": 9732,
+    "projects": 93,
+    "homes": 9763,
     "projects_without_homes": 0,
     "multi_county_projects": 0,
     "by_stage": {
@@ -1802,8 +1802,8 @@
       "projects_without_homes": 0
      },
      "applied": {
-      "projects": 1,
-      "homes": 238,
+      "projects": 3,
+      "homes": 597,
       "projects_without_homes": 0
      },
      "not_funded": {
@@ -1812,8 +1812,8 @@
       "projects_without_homes": 0
      },
      "letter_of_intent": {
-      "projects": 3,
-      "homes": 556,
+      "projects": 2,
+      "homes": 228,
       "projects_without_homes": 0
      }
     }
@@ -3604,14 +3604,19 @@
       "homes": 160,
       "projects_without_homes": 0
      },
+     "applied": {
+      "projects": 1,
+      "homes": 56,
+      "projects_without_homes": 0
+     },
      "not_funded": {
       "projects": 2,
       "homes": 160,
       "projects_without_homes": 0
      },
      "letter_of_intent": {
-      "projects": 2,
-      "homes": 171,
+      "projects": 1,
+      "homes": 115,
       "projects_without_homes": 0
      }
     }
@@ -6142,12 +6147,12 @@
      },
      "applied": {
       "projects": 1,
-      "homes": 64,
+      "homes": 142,
       "projects_without_homes": 0
      },
      "letter_of_intent": {
       "projects": 1,
-      "homes": 142,
+      "homes": 64,
       "projects_without_homes": 0
      }
     }
@@ -12249,8 +12254,8 @@
    },
    "affordable_activity": {
     "since": 2023,
-    "projects": 95,
-    "homes": 10027,
+    "projects": 96,
+    "homes": 10058,
     "projects_without_homes": 0
    }
   },

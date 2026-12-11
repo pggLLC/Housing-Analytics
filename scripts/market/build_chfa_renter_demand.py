@@ -11,7 +11,7 @@ households that could rent each proposed unit:
 
 No public table crosses renter income by household size at tract level, so
 this file carries two published pieces the page combines:
-  1. HUD CHAS 2018-2022 renter households by income tier for each tract
+  1. HUD CHAS 2019-2023 renter households by income tier for each tract
      (from data/market/chas_tract_co.json).
   2. For each 2020 PUMA, ACS 2020-2024 PUMS renter households by household
      size and income as a percent of the area's size-adjusted median (1-point
@@ -266,7 +266,7 @@ def build(pums: Path, tract_puma_path: Path, limits_path: Path) -> dict:
                        'income is between the 40%-of-income rent floor and the AMI limit). Rules from CHFA QAP Appendix A, Market Study Guide.'),
             'rules_source': 'CHFA Housing Tax Credit Qualified Allocation Plan 2027-2028 (adopted by the CHFA Board 25 September 2026, approved by the Governor 23 October 2026), Appendix A Market Study Guide, section 7 Demand Analysis',
             'sources': {
-                'chas': {'name': 'HUD CHAS 2018-2022, tract renter households by HAMFI tier', 'vintage': chas['meta'].get('vintage'), 'url': chas['meta'].get('url')},
+                'chas': {'name': 'HUD CHAS 2019-2023, tract renter households by HAMFI tier', 'vintage': chas['meta'].get('vintage'), 'url': chas['meta'].get('url')},
                 'pums': {'name': 'Census ACS 2020-2024 5-year PUMS, Colorado housing file', 'vintage': '2020-2024',
                          'url': 'https://www2.census.gov/programs-surveys/acs/data/pums/2024/5-Year/csv_hco.zip'},
                 'tract_puma': {'name': 'Census 2020 tract to 2020 PUMA relationship file',
@@ -281,7 +281,7 @@ def build(pums: Path, tract_puma_path: Path, limits_path: Path) -> dict:
             'tract_layout': 'tracts[geoid] = [puma, lte30, 31to50, 51to80, 81to100, 100plus]',
             'limits_layout': 'puma_lim50_2024[puma] and county_lim50_2024[fips] = 50% AMI income limit for 1..8 people, 2024 dollars',
             'limitations': ('PUMS shows the mix of household size and income only at PUMA level (45 areas), so every tract in a PUMA shares '
-                            'the within-tier mix; the tier counts themselves are the tract\'s own. CHAS is 2018-2022; PUMS is 2020-2024.'),
+                            'the within-tier mix; the tier counts themselves are the tract\'s own. CHAS is 2019-2023; PUMS is 2020-2024.'),
             'generated': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
             'generator': 'scripts/market/build_chfa_renter_demand.py',
         },

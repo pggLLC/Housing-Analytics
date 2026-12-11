@@ -173,7 +173,7 @@ def test_ami_gap_county_renter_demand_consistent_with_chas(ami_gap_county, chas)
     """CHAS county renter total ≈ AMI gap renter_households_total (±40%).
 
     Both count the same universe (renter households) from independent
-    pipelines — CHAS 2018-2022 vs ACS B25118 2020-2024 — so a loose band
+    pipelines — CHAS 2019-2023 vs ACS B25118 2020-2024 — so a loose band
     catches tenure-orientation swaps and column-mapping regressions
     without flapping on vintage drift. Checked only where CHAS renter
     HH > 5,000 (smaller counties are sampling-noisy).

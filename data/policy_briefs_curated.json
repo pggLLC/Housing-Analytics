@@ -2382,7 +2382,7 @@
                 "Silverthorne",
                 "80%",
                 "1,298",
-                "255",
+                "380",
                 "Yes",
                 "Signed 2023; not built"
               ],
@@ -2391,7 +2391,7 @@
                 "Steamboat Springs, Yampa",
                 "39%",
                 "539",
-                "205",
+                "260",
                 "Yes",
                 "Tried; stalled"
               ],
@@ -2400,7 +2400,7 @@
                 "Eagle, Minturn",
                 "56%",
                 "1,499",
-                "1,220",
+                "1,625",
                 "Yes",
                 "Explored 2024"
               ],
@@ -2409,7 +2409,7 @@
                 "Aspen",
                 "80%",
                 "1,061",
-                "260",
+                "450",
                 "Yes",
                 "Explored 2024"
               ],
@@ -2418,7 +2418,7 @@
                 "Bayfield, Durango, Ignacio",
                 "37%",
                 "743",
-                "1,225",
+                "1,300",
                 "Yes",
                 "None found"
               ],
@@ -2427,7 +2427,7 @@
                 "Carbondale, Glenwood Springs, Rifle",
                 "27%",
                 "647",
-                "780",
+                "970",
                 "Yes",
                 "None found"
               ],
@@ -2436,7 +2436,7 @@
                 "Salida",
                 "69%",
                 "280",
-                "460",
+                "471",
                 "No; added for 2027",
                 "None found"
               ],
@@ -2445,7 +2445,7 @@
                 "Gunnison",
                 "61%",
                 "302",
-                "440",
+                "510",
                 "No",
                 "None found"
               ],
@@ -2454,7 +2454,7 @@
                 "Fraser, Granby",
                 "48%",
                 "321",
-                "61",
+                "110",
                 "No",
                 "None found"
               ],
@@ -2463,7 +2463,7 @@
                 "Pagosa Springs",
                 "49%",
                 "123",
-                "215",
+                "190",
                 "No; added for 2027",
                 "None found"
               ],
@@ -2472,7 +2472,7 @@
                 "Idaho Springs",
                 "69%",
                 "190",
-                "97",
+                "31",
                 "No",
                 "None found"
               ],
@@ -2481,13 +2481,13 @@
                 "Leadville",
                 "67%",
                 "82",
-                "55",
+                "135",
                 "No",
                 "None found"
               ]
             ]
           },
-          "note": "Worker households to house now: commuting households at or below 120% of area median income, if one in four moved closer (this site's Housing Needs Assessment, LEHD and ACS 2020-2024). Renter shortfall: renter households with income at or below 50% of HUD area median family income, less the homes affordable and available to them (HUD CHAS 2018-2022), renters only. Boost area: HUD's nonmetro Difficult Development Areas, where a tax-credit project may raise its eligible basis up to 130 percent; the 2027 list applies to credits allocated after December 31, 2026. Offices and forest acres: Forest Service data read November 16, 2026."
+          "note": "Worker households to house now: commuting households at or below 120% of area median income, if one in four moved closer (this site's Housing Needs Assessment, LEHD and ACS 2020-2024). Renter shortfall: renter households with income at or below 50% of HUD area median family income, less the homes affordable and available to them (HUD CHAS 2019-2023, restated 10 December 2026), renters only. Boost area: HUD's nonmetro Difficult Development Areas, where a tax-credit project may raise its eligible basis up to 130 percent; the 2027 list applies to credits allocated after December 31, 2026. Offices and forest acres: Forest Service data read November 16, 2026."
         },
         {
           "id": "left-off",
@@ -6963,7 +6963,7 @@
           "id": "what-coho-adds",
           "heading": "What the state report does not say",
           "items": [
-            "Which incomes the homes must reach. The state counts homes needed at all incomes. HUD's data shows Colorado about 119,735 homes short for renters at the lowest incomes, at or below 30% of area median income (HUD CHAS 2018 to 2022). That is a different measure from the 106,000 shortfall; don't add the two.",
+            "Which incomes the homes must reach. The state counts homes needed at all incomes. HUD's data shows Colorado about 123,122 homes short for renters at the lowest incomes, at or below 30% of area median income (HUD CHAS 2019 to 2023). That is a different measure from the 106,000 shortfall; don't add the two.",
             "Towns and counties. The state reports four regions. COHO's town and county pages show need and cost burden place by place.",
             "Second homes. COHO reads the mountain region's need figure as counting some homes that will become second homes, because the state holds each region's share of empty homes steady. That is COHO's reading, not something the report says."
           ]
@@ -6990,7 +6990,7 @@
           "link": "https://drive.google.com/uc?export=download&id=1T9pIRab6usCUyPfg7C3n-D9YSDTD3IS4"
         },
         {
-          "title": "Comprehensive Housing Affordability Strategy (CHAS) data, 2018 to 2022",
+          "title": "Comprehensive Housing Affordability Strategy (CHAS) data, 2019 to 2023",
           "source": "U.S. Department of Housing and Urban Development",
           "link": "https://www.huduser.gov/portal/datasets/cp.html"
         },

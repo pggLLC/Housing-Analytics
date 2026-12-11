@@ -191,7 +191,7 @@
       (short.length ? UI.table('cov', 'Counties with a place that falls back to county figures', [
         { key: 'name', label: 'County' }, { key: 'total_places', label: 'Places', num: true }, { key: 'uncovered', label: 'Falling back', num: true }
       ], short, { noun: 'counties', placeholder: 'County' }) : '<p class="note">No county has a place that falls back.</p>') +
-      T.source(Number.isFinite(tot.hud_place_file) ? 'COHO place coverage, from HUD CHAS 2018–2022 place file (tracts only where HUD publishes no place row)' : 'COHO place coverage, from HUD CHAS 2018–2022 tracts and Census TIGER 2024 places', LIVE + 'dashboard-data-quality.html', day(cov.meta && cov.meta.generated_at)) +
+      T.source(Number.isFinite(tot.hud_place_file) ? 'COHO place coverage, from HUD CHAS 2019–2023 place file (tracts only where HUD publishes no place row)' : 'COHO place coverage, from HUD CHAS 2019–2023 tracts and Census TIGER 2024 places', LIVE + 'dashboard-data-quality.html', day(cov.meta && cov.meta.generated_at)) +
       sourceHealth() + pipelineLog(qa) + apiSetup()), { id: 'trust-checks' });
   }
 

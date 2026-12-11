@@ -509,7 +509,7 @@
     // it, and the methodology says so.
     var hvToMhi = (acs.medHomeVal != null && acs.mhi) ? acs.medHomeVal / acs.mhi : null;
     var indicators = [
-      // Colorado counties: median 11%, 90th percentile 15% (CHAS 2018-2022).
+      // Colorado counties: median 11%, 90th percentile 15% (CHAS 2019-2023).
       ind('81–100% AMI renter share', 0.30,
         chas.renterByAmi ? chas.renterByAmi.t81100Share : null,
         ramp(chas.renterByAmi ? chas.renterByAmi.t81100Share : null,

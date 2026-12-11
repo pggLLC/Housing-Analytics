@@ -72,7 +72,7 @@ const fact = (re, what) => { const f = facts.find((x) => re.test(x.label)); asse
 
 // Owner-selected framing: statewide cost burden across BOTH tenures, not the
 // supply-gap figure. Verified against data/hna/chas_affordability_gap.json
-// (HUD CHAS 2018-2022): 363,912 renter + 329,976 owner = 693,888 burdened
+// (HUD CHAS 2019-2023): 363,912 renter + 329,976 owner = 693,888 burdened
 // households, 30.5% of the 2,277,884-household CHAS universe. The percentage
 // must come from CHAS's own denominator -- dividing by the ACS DP02_0001E
 // household total (2,479,892) yields a wrong 28.0% and mixes vintages.
@@ -90,7 +90,7 @@ const fact = (re, what) => { const f = facts.find((x) => re.test(x.label)); asse
   const share = burdened / all;
   if (/nearly 1 in 3/i.test(leadText)) assert(share > 0.28 && share < 1 / 3 + 0.007, `the sentence says "nearly 1 in 3" but CHAS says ${(share * 100).toFixed(1)}%`);
   else assert(leadText.includes(Math.round(share * 100) + '% of'), 'cost-burden sentence must state the CHAS share when it is not "nearly 1 in 3"');
-  assert(/HUD CHAS 2018/.test(leadText), 'cost-burden claim must disclose the CHAS 2018-2022 vintage inline');
+  assert(/HUD CHAS 2019/.test(leadText), 'cost-burden claim must disclose the CHAS 2019-2023 vintage inline');
   assert(/ACS/.test(leadText) && /roughly half of renters/.test(leadText), 'renter cost-burden sentence must carry an ACS source reference');
   assert(/homeowners|owners/i.test(leadText), 'the sentence must say the count includes homeowners');
   // No ACS household total in the same breath: the share is CHAS's own.

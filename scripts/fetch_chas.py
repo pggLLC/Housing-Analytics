@@ -18,7 +18,9 @@ Manual refresh when HUD blocks automated downloads:
     Download the 140-jurisdiction CSV ZIP in a browser from
     https://www.huduser.gov/portal/datasets/cp.html and save it as
     .cache/chas_140_csv.zip. This cache is read before any network request.
-    Match VINTAGE and CHAS_STATE_URL to the archive before running the script.
+    The vintage written to the outputs is read from the archive itself (HUD's
+    readme and folder names carry it, e.g. "readme 2019-2023.docx"), so a stale
+    cache or the fallback URL can never publish old figures under a new label.
     See docs/runbooks/chas-manual-refresh.md for the downstream build order.
 
 Usage:
@@ -33,6 +35,7 @@ import csv
 import io
 import json
 import os
+import re
 import sys
 import urllib.request
 import zipfile
@@ -49,16 +52,16 @@ TRACT_OUT_FILE = os.path.join(REPO_ROOT, 'data', 'market', 'chas_tract_co.json')
 
 # HUD CHAS data — most recent available vintage (sub-county 140-jurisdiction download)
 # URL pattern: https://www.huduser.gov/portal/datasets/cp.html
-# 2018-2022 released December 23, 2025.  Prior vintage: 2017-2021 (September 2024).
+# 2019-2023 released November 30, 2026.  Prior vintage: 2018-2022 (December 23, 2025).
 # Try newest vintage first; fall back to prior vintage if the primary URL 404s.
 CHAS_STATE_URL = (
-    'https://www.huduser.gov/portal/datasets/cp/2018thru2022-140-csv.zip'
+    'https://www.huduser.gov/portal/datasets/cp/2019thru2023-140-csv.zip'
 )
 CHAS_STATE_URL_FALLBACK = (
-    'https://www.huduser.gov/portal/datasets/cp/2017thru2021-140-csv.zip'
+    'https://www.huduser.gov/portal/datasets/cp/2018thru2022-140-csv.zip'
 )
 COLORADO_FIPS = '08'
-VINTAGE = '2018-2022'
+VINTAGE = '2019-2023'
 TIMEOUT = 300  # 234 MB download needs more time
 
 # Local cache so re-runs don't re-download 234 MB
@@ -73,7 +76,7 @@ CACHE_PATH = os.path.join(REPO_ROOT, '.cache', 'chas_140_csv.zip')
 # 2026-04 audit caught this: prior parser produced ~0.6% lte30 across all
 # CO counties (real range 18-28%) because Table 9's "income positions"
 # weren't HAMFI bands at all. Switching to Table 7 (validated against
-# the HUD CHAS data dictionary 2018-2022) gives the correct cross-tab.
+# the HUD CHAS data dictionary 2019-2023) gives the correct cross-tab.
 #
 # Table 7 layout (213 columns):
 #   T7_est1   = Total occupied (renter + owner)
@@ -717,6 +720,21 @@ def load_existing_gap(path: str) -> dict:
         return {}
 
 
+def archive_vintage(names) -> str | None:
+    """The CHAS vintage an archive holds, read from its member names.
+
+    HUD names the readme "readme 2019-2023.docx" (and some releases use
+    "2019thru2023" folders). Returns "2019-2023", or None when the names
+    carry no single vintage.
+    """
+    found = set()
+    for name in names:
+        for a, b in re.findall(r'(20\d\d)\s*(?:-|–|thru)\s*(20\d\d)', name):
+            if int(b) - int(a) == 4:
+                found.add(f'{a}-{b}')
+    return found.pop() if len(found) == 1 else None
+
+
 def _download_or_cache() -> bytes:
     """Download the CHAS ZIP or return a cached copy."""
     # Check cache first
@@ -756,6 +774,15 @@ def main() -> int:
     try:
         with zipfile.ZipFile(io.BytesIO(raw)) as zf:
             print(f'  ZIP contents ({len(zf.namelist())} files): {zf.namelist()[:10]}')
+            found = archive_vintage(zf.namelist())
+            if not found:
+                print('✗ Could not read the CHAS vintage from the archive (no readme or folder '
+                      'naming one period). Refusing to label the outputs.', file=sys.stderr)
+                return 1
+            if found != VINTAGE:
+                print(f'  ⚠ Archive holds CHAS {found}, not the expected {VINTAGE} '
+                      f'(stale cache or fallback URL); labelling outputs {found}.', file=sys.stderr)
+            globals()['VINTAGE'] = found
             records = extract_table1_records(zf)
     except Exception as exc:
         print(f'⚠ Could not parse CHAS ZIP: {exc}', file=sys.stderr)

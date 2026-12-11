@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-02T10:46:42Z",
+    "generated_at": "2026-12-10T13:46:55Z",
     "source_files": [
       "data/hna/geography-registry.json",
       "data/hna/place-chas.json",
@@ -11,8 +11,8 @@
   "totals": {
     "registry_places": 482,
     "covered_direct": 471,
-    "hud_place_file": 470,
-    "tract_split": 1,
+    "hud_place_file": 471,
+    "tract_split": 0,
     "covered_via_alias": 0,
     "covered_with_zero_apportion": 11,
     "uncovered_county_fallback": 0,

@@ -139,10 +139,10 @@ for (const tier of Object.keys(TIERS)) {
   const want = Math.round(Math.sqrt(Object.values(data.counties).reduce((s, r) => s + r.tiers[tier].homes_short_moe_90 ** 2, 0)));
   assert.equal(data.statewide.tiers[tier].homes_short_moe_90, want, `statewide ≤${tier}% margin combines the counties'`);
 }
-// One worked case a reviewer can follow by hand (lab place page, paul 3 Dec 2026): Aspen at or below 80% is 305
-// homes short, with an approximate margin of 224.
-assert.equal(data.places['0803620'].tiers['80'].homes_short_nested, 305, 'Aspen ≤80% homes short');
-assert.equal(data.places['0803620'].tiers['80'].homes_short_moe_90, 224, 'Aspen ≤80% margin');
+// One worked case a reviewer can follow by hand (lab place page, paul 3 Dec 2026): Aspen at or below 80% is 380
+// homes short, with an approximate margin of 234 (HUD CHAS 2019-2023; was 305 and 224 on 2018-2022).
+assert.equal(data.places['0803620'].tiers['80'].homes_short_nested, 380, 'Aspen ≤80% homes short');
+assert.equal(data.places['0803620'].tiers['80'].homes_short_moe_90, 234, 'Aspen ≤80% margin');
 assert(/approximate 90% margin/.test(data.meta.margins || ''), 'meta.margins says the margin is approximate');
 
 // Every county, place and CDP the site offers has a record.

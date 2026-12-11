@@ -16,7 +16,7 @@ households".
 This file has the same shape as data/market/chfa_renter_demand_co.json, so
 the same engine (PMAMarketScoring.chfaQualifiedRenters) counts it:
   1. tracts[geoid] = [puma, lte30, 31to50, 51to80, 81to100, 100plus]: HUD
-     CHAS 2018-2022 Table 7 renter households of the "elderly family" type
+     CHAS 2019-2023 Table 7 renter households of the "elderly family" type
      (two persons, either or both 62 or over) plus the "elderly non-family"
      type (a householder 62 or over living alone or with non-relatives), by
      HAMFI tier. tracts_moe[geoid] carries each tier's margin of error (90%,
@@ -33,7 +33,7 @@ Usage:
     python3 scripts/market/build_chfa_older_renter_demand.py \
         --chas-zip .cache/chas_140_csv.zip --pums psam_h08.csv
 Sources:
-    https://www.huduser.gov/portal/datasets/cp/2018thru2022-140-csv.zip (Table 7)
+    https://www.huduser.gov/portal/datasets/cp/2019thru2023-140-csv.zip (Table 7)
     https://www2.census.gov/programs-surveys/acs/data/pums/2024/5-Year/csv_hco.zip
 """
 from __future__ import annotations
@@ -58,7 +58,7 @@ OLDER_AGE = 62
 CHAS_TIERS = ('lte30', '31to50', '51to80', '81to100', '100plus')
 # CHAS Table 7: renter blocks by HAMFI tier start at these columns; inside a
 # block, +0 is the tier total, +1 elderly family, +13 elderly non-family
-# (HUD CHAS 2018-2022 data dictionary, Table 7).
+# (HUD CHAS 2019-2023 data dictionary, Table 7).
 RENTER_TIER_COL = (109, 130, 151, 172, 193)
 ELDERLY_FAMILY, ELDERLY_NONFAMILY = 1, 13
 
@@ -135,8 +135,8 @@ def build(chas_zip: Path, pums: Path) -> dict:
             'reading': ('CHFA defines older-adult projects as "over the age of 55 or 62" (page 3) but names only a 62+ householder count '
                         'for demand; a 55+ project is counted the same way here. That is COHO\'s reading, not a quoted rule.'),
             'sources': {
-                'chas': {'name': 'HUD CHAS 2018-2022, Table 7, renter households of the elderly family and elderly non-family types by HAMFI tier',
-                         'vintage': '2018-2022', 'url': 'https://www.huduser.gov/portal/datasets/cp.html'},
+                'chas': {'name': 'HUD CHAS 2019-2023, Table 7, renter households of the elderly family and elderly non-family types by HAMFI tier',
+                         'vintage': '2019-2023', 'url': 'https://www.huduser.gov/portal/datasets/cp.html'},
                 'pums': {'name': 'Census ACS 2020-2024 5-year PUMS, Colorado housing file (HHLDRAGEP 62+, NP 1-2, TEN 3 or 4)',
                          'vintage': '2020-2024', 'url': 'https://www2.census.gov/programs-surveys/acs/data/pums/2024/5-Year/csv_hco.zip'},
                 'limits_for_pums': fam['meta']['sources']['limits_for_pums'],
@@ -147,7 +147,7 @@ def build(chas_zip: Path, pums: Path) -> dict:
             'pums_layout': 'pumas[puma][size 1..6+][bin]; only sizes 1 and 2 are filled; bin i = income i% to i+1% of the size-adjusted AMI; last bin above 120%',
             'pums_cases': cases,
             'limitations': ('PUMS gives the income mix of older renters only by PUMA, so tracts in a PUMA share it; CHAS tract counts '
-                            'carry wide margins (tracts_moe). CHAS is 2018-2022; PUMS is 2020-2024.'),
+                            'carry wide margins (tracts_moe). CHAS is 2019-2023; PUMS is 2020-2024.'),
             'as_of': now[:10],
             'generated': now,
             'review_by': '2027-12-31',

@@ -204,9 +204,9 @@ DEFAULT_TEMPLATE = '''<!DOCTYPE html>
     </div>
 
     <div class="place-source">
-      Source: HUD CHAS 2018-2022 + TIGER 2024 spatial join. Building permits: U.S. Census Building Permits Survey (annual place files). Housing-need projections: Colorado State Demography Office (DOLA). Data refreshed by automated workflows.
+      Source: HUD CHAS 2019-2023 + TIGER 2024 spatial join. Building permits: U.S. Census Building Permits Survey (annual place files). Housing-need projections: Colorado State Demography Office (DOLA). Data refreshed by automated workflows.
       <br>
-      Data vintage: HUD CHAS 2018-2022 + TIGER 2024 + Census BPS 2016-2025.
+      Data vintage: HUD CHAS 2019-2023 + TIGER 2024 + Census BPS 2016-2025.
     </div>
   </main>
 
@@ -396,7 +396,7 @@ def build_subtitle(place_chas: dict, cross_county: dict | None, place_name: str 
         bits.append(f"about {int(round(total)):,} households live here")
     if cb30 > 0 and renters >= MIN_HH_FOR_RATE:
         bits.append(f"{cb30*100:.1f}% of renters pay 30% or more of their income for housing "
-                    "(HUD\u2019s count of households by income and housing cost, 2018 to 2022)")
+                    "(HUD\u2019s count of households by income and housing cost, 2019 to 2023)")
     line = f"{name}: " + ', and '.join(bits) + '.' if bits else f"Housing need in {name}, Colorado."
     if cross_county and len(cross_county.get('all_counties', [])) > 1:
         line += ' This place spans more than one county.'
@@ -450,7 +450,7 @@ def build_place_json_ld(geoid: str, data_payload: dict, place_name: str, county_
             'url': url,
             'creator': {'@id': 'https://cohoanalytics.com/#organization'},
             'spatialCoverage': {'@id': place_id},
-            'temporalCoverage': '2018/2024',
+            'temporalCoverage': '2019/2024',
             'isBasedOn': [
                 'https://www.huduser.gov/portal/datasets/cp.html',
                 'https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html',

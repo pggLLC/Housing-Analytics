@@ -45,6 +45,8 @@ Usage
     python3 scripts/market/fetch_gtfs_transit.py --use-cache         # use cached catalog
 """
 
+from __future__ import annotations
+
 import argparse
 import csv
 import io

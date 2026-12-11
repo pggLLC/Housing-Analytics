@@ -3,10 +3,10 @@
 Colorado census tract, with the Colorado rate for each (DOLA Output VI, the State check chapter).
 
 DOLA, Displacement Risk Assessment Guidance v2 (31 July 2025), Table 1, baseline indicators:
-  low     low-income households, 80% AMI or less  HUD CHAS 2018-2022 (data/market/chas_tract_co.json):
+  low     low-income households, 80% AMI or less  HUD CHAS 2019-2023 (data/market/chas_tract_co.json):
           renter + owner households in the 30%-or-less, 31-50% and 51-80% tiers, of all renter + owner households
   rent    renter households                        ACS 2020-2024 B25003 (data/market/acs_tract_metrics_co.json)
-  rburd   renters paying 30%+ of income            HUD CHAS 2018-2022: renter_cb30_count of total_renter_hh
+  rburd   renters paying 30%+ of income            HUD CHAS 2019-2023: renter_cb30_count of total_renter_hh
           (cost burden as DOLA's Table 2 defines it)
   pre1970 homes built before 1970                  ACS 2020-2024 B25034 (data/market/acs_tract_year_built_co.json)
 
@@ -71,9 +71,9 @@ def build():
             'labels': {'low': 'Low-income households (80% AMI or less)', 'rent': 'Renter households',
                        'rburd': 'Renters paying 30%+ of income', 'pre1970': 'Homes built before 1970'},
             'sources': {
-                'low': 'HUD CHAS 2018-2022, tract (' + SRC['chas'] + ')',
+                'low': 'HUD CHAS 2019-2023, tract (' + SRC['chas'] + ')',
                 'rent': 'ACS 2020-2024 B25003, tract (' + SRC['acs'] + ')',
-                'rburd': 'HUD CHAS 2018-2022, tract (' + SRC['chas'] + ')',
+                'rburd': 'HUD CHAS 2019-2023, tract (' + SRC['chas'] + ')',
                 'pre1970': 'ACS 2020-2024 B25034, tract (' + SRC['built'] + ')',
             },
             'value': '[count, universe] as published; null where the source has none',

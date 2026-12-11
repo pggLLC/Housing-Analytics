@@ -138,7 +138,7 @@
         </p>
         <p class="mx-byline">
           <span>Paul Glasgow &mdash; <a href="https://pggllc.org">pggLLC</a>, working with AI</span>
-          <span>Constants extracted from source at commit <code data-figure="methods.extracted_at_commit">aec6956d72</code></span>
+          <span>Constants extracted from source at commit <code data-figure="methods.extracted_at_commit">6998bde2a2</code></span>
           <span>Companion to the <a href="working-paper.html">working paper</a></span>
           <span>COHO Analytics, by pggLLC; <a href="about.html#who-built-coho">who we are and any conflicts</a></span>
           <span>Every section last read against its code on <time data-spec-reviewed>2026-10-10</time></span>
@@ -311,8 +311,8 @@
           <h3 id="m-footprint-size">How big the build is</h3>
           <p>
             The first commit is dated <strong data-figure="repo.first_commit">2026-02-20</strong>. By
-            <strong data-figure="repo.last_commit">2026-12-10</strong> the repository held
-            <strong><span data-figure="repo.total_commits" data-figure-format="comma">10,948</span></strong>
+            <strong data-figure="repo.last_commit">2026-12-11</strong> the repository held
+            <strong><span data-figure="repo.total_commits" data-figure-format="comma">10,982</span></strong>
             commits. Commits per month:
           </p>
           <figure>
@@ -328,7 +328,7 @@
         <div class="wp-bar-row"><span>2026-09</span><span class="wp-bar-track"><span class="wp-bar-fill" style="width:91.4%"></span></span><span class="v">1,429</span></div>
         <div class="wp-bar-row"><span>2026-10</span><span class="wp-bar-track"><span class="wp-bar-fill" style="width:100%"></span></span><span class="v">1,563</span></div>
         <div class="wp-bar-row"><span>2026-11</span><span class="wp-bar-track"><span class="wp-bar-fill" style="width:82.4%"></span></span><span class="v">1,288</span></div>
-        <div class="wp-bar-row"><span>2026-12</span><span class="wp-bar-track"><span class="wp-bar-fill" style="width:34.7%"></span></span><span class="v">543</span></div>
+        <div class="wp-bar-row"><span>2026-12</span><span class="wp-bar-track"><span class="wp-bar-fill" style="width:36.9%"></span></span><span class="v">577</span></div>
           </div>
             <figcaption>Commits per month on <code>origin/main</code>. The last month
               (<span data-figure="repo.partial_month">2026-12</span>) is partial.</figcaption>
@@ -353,9 +353,9 @@
           </div>
           <p>
             <strong>What a team would bill to rebuild it.</strong> The scope is
-            <span data-figure="scope.hand_written_lines" data-figure-format="comma">482,491</span>
+            <span data-figure="scope.hand_written_lines" data-figure-format="comma">482,620</span>
             hand-written lines (not counting
-            <span data-figure="scope.generated_place_page_lines" data-figure-format="comma">285,391</span>
+            <span data-figure="scope.generated_place_page_lines" data-figure-format="comma">285,381</span>
             generated lines of place pages), <span data-figure="scope.top_level_pages">83</span> pages of
             which <span data-figure="scope.substantial_tools">19</span> are substantial tools, and
             <span data-figure="scope.declared_data_sources">93</span> declared data sources. Summed by
@@ -529,7 +529,7 @@
         </div>
         <div class="col">
           <p><strong>Why the counts differ for the same project.</strong> A bigger area holds more renters, so the county count reads lower than a market area drawn round a site. CHFA&rsquo;s rule leaves out renters whose income is too low for the rent or whose household does not fit the home, so it reads higher than the county share. The start panel counts 1 to 3 bedroom homes; Financials counts the sizes the deal&rsquo;s homes come in, so the two agree only for a deal of 1 to 3 bedroom homes.</p>
-          <p><strong>Where the count is made.</strong> CHFA&rsquo;s rule is one function, <code>chfaQualifiedRenters</code> in <code>js/market-analysis-scoring.js</code>, used by Market check, the tract map, the start panel, Financials and the Full market study simulator and panel. The county share is the one count made outside it, from <code>data/co_ami_gap_by_county.json</code>. Data: HUD CHAS 2018&ndash;2022, Census ACS 2020&ndash;2024 and PUMS, CHFA 2026 rent limits, CHFA&rsquo;s Housing Tax Credit property list.</p>
+          <p><strong>Where the count is made.</strong> CHFA&rsquo;s rule is one function, <code>chfaQualifiedRenters</code> in <code>js/market-analysis-scoring.js</code>, used by Market check, the tract map, the start panel, Financials and the Full market study simulator and panel. The county share is the one count made outside it, from <code>data/co_ami_gap_by_county.json</code>. Data: HUD CHAS 2019&ndash;2023, Census ACS 2020&ndash;2024 and PUMS, CHFA 2026 rent limits, CHFA&rsquo;s Housing Tax Credit property list.</p>
         </div>
       </section>
 

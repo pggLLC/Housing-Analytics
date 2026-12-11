@@ -3,7 +3,7 @@
 scripts/hna/build_estimate_2026.py — the "2026 estimate" layer: households,
 renters and cost-burdened households carried forward to 2026 from public data.
 
-It never replaces a sourced figure. HUD CHAS 2018-2022 and ACS 2020-2024 stay
+It never replaces a sourced figure. HUD CHAS 2019-2023 and ACS 2020-2024 stay
 as they are; this file sits beside them, labelled as a modeled estimate, with
 its inputs, dates and a range.
 
@@ -16,11 +16,11 @@ Method (one place or county):
                DP04_0047E, centered on 2022) x county SDO households 2026 / 2022.
   2. Renter share: 2020 Census full count (DHC H4) moved by the county's change
      to ACS 2020-2024, held inside the town's own measured shares (Census 2020,
-     ACS 2020-2024, CHAS 2018-2022). Counties: ACS 2020-2024 directly.
-  3. Income tiers: HUD CHAS 2018-2022 tier shares within each tenure, held.
+     ACS 2020-2024, CHAS 2019-2023). Counties: ACS 2020-2024 directly.
+  3. Income tiers: HUD CHAS 2019-2023 tier shares within each tenure, held.
      CHAS tiers are measured against each year's HUD area median income, so
      holding the share assumes incomes kept pace with the median.
-  4. Cost burden: HUD CHAS 2018-2022 burden rate in each tier, applied to the
+  4. Cost burden: HUD CHAS 2019-2023 burden rate in each tier, applied to the
      2026 tier counts. Rates stay HUD's; only the counts become 2026.
 
 Range (90%): the published 90% margins (ACS renter share, HUD CHAS burdened
@@ -32,8 +32,8 @@ Inputs:
   data/hna/source/sdo_muni_households.json  (scripts/hna/fetch_sdo_muni_households.py)
   data/hna/source/dola_household_county.csv (SDO V2025, prepared Oct 2026)
   data/hna/acs-reliability.json             (ACS 2020-2024 5-year, DP04)
-  data/hna/place-chas.json                  (HUD CHAS 2018-2022 place file)
-  data/hna/source/chas/2018thru2022/{place-160,county-050}-Table7.csv (margins)
+  data/hna/place-chas.json                  (HUD CHAS 2019-2023 place file)
+  data/hna/source/chas/2019thru2023/{place-160,county-050}-Table7.csv (margins)
   data/hna/forecast-error.json, data/hna/place-tract-membership.json
 
 Writes data/hna/estimate-2026.json (or --out PATH). Not yet in build-hna-data.yml (CI freeze):
@@ -63,8 +63,8 @@ PLACE_CHAS = os.path.join(HNA, 'place-chas.json')
 MEMBERSHIP = os.path.join(HNA, 'place-tract-membership.json')
 FORECAST_ERROR = os.path.join(HNA, 'forecast-error.json')
 CENSUS_TENURE = os.path.join(HNA, 'source', 'census2020_tenure.json')
-T7_PLACE = os.path.join(HNA, 'source', 'chas', '2018thru2022', 'place-160-Table7.csv')
-T7_COUNTY = os.path.join(HNA, 'source', 'chas', '2018thru2022', 'county-050-Table7.csv')
+T7_PLACE = os.path.join(HNA, 'source', 'chas', '2019thru2023', 'place-160-Table7.csv')
+T7_COUNTY = os.path.join(HNA, 'source', 'chas', '2019thru2023', 'county-050-Table7.csv')
 
 TARGET_YEAR = 2026
 ACS_CENTER_YEAR = 2022  # ACS 2020-2024 5-year
@@ -399,21 +399,21 @@ def main() -> int:
         'meta': {
             'label': f'{TARGET_YEAR} estimate',
             'what': f'Households, renters and cost-burdened households carried forward to {TARGET_YEAR}. '
-                    'A modeled estimate shown beside, never instead of, HUD CHAS 2018-2022 and ACS 2020-2024.',
+                    'A modeled estimate shown beside, never instead of, HUD CHAS 2019-2023 and ACS 2020-2024.',
             'target_year': TARGET_YEAR,
             'method': __doc__.split('Method (one place or county):')[1].split('Inputs:')[0].strip(),
             'inputs': {
                 'households_towns': f"{sdo['meta']['source']}, vintage {sdo['meta']['vintage']}, {sdo['meta']['source_page_url']}",
                 'households_counties': f'Colorado State Demography Office county households, {sdo_county_vintage()}',
                 'renter_share': 'U.S. Census Bureau ACS 2020-2024 5-year, DP04_0047PE, 90% margin',
-                'income_tiers_and_burden': 'HUD CHAS 2018-2022 Table 7 (place file summary level 160; county file 050), released 2025',
+                'income_tiers_and_burden': 'HUD CHAS 2019-2023 Table 7 (place file summary level 160; county file 050), released 30 Nov 2026',
                 'forecast_error': 'data/hna/forecast-error.json (SDO county estimates 1970-2025, back-tested trend forecasts)',
             },
             'range': 'Approximate 90% range from published margins and the one-year forecast miss. '
-                     'It does not cover holding income-tier shares or burden rates at 2018-2022.',
+                     'It does not cover holding income-tier shares or burden rates at 2019-2023.',
             'not_covered': [
                 'Incomes are not aged: CHAS tier shares are held, which assumes incomes kept pace with the area median.',
-                'Burden rates are 2018-2022 and do not capture the 2021-2023 rent run-up.',
+                'Burden rates are 2019-2023 and only partly capture the 2021-2023 rent run-up.',
                 'Moves of households between tracts inside a town are not modeled.',
             ],
             'sdo_towns_not_served': sdo['meta'].get('not_served', {}),

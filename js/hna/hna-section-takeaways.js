@@ -337,8 +337,8 @@
       // Each share names its source: the overall share is ACS when the
       // ranking index has it, the severe share is always CHAS.
       return '<strong>' + _fmtPct(c.renterCb30) + ' of renters are cost-burdened</strong> (' +
-        (c.renterCb30FromAcs ? _acsPeriodText(c.profile) : 'HUD CHAS 2018\u20132022') + ')' +
-        (c.renterCb50 != null ? '; ' + _fmtPct(c.renterCb50) + ' pay half their income or more (HUD CHAS 2018\u20132022)' : '') +
+        (c.renterCb30FromAcs ? _acsPeriodText(c.profile) : 'HUD CHAS 2019\u20132023') + ')' +
+        (c.renterCb50 != null ? '; ' + _fmtPct(c.renterCb50) + ' pay half their income or more (HUD CHAS 2019\u20132023)' : '') +
         ', with ' + leadFraming + '.' + _chasFallbackNote(c);
     },
 

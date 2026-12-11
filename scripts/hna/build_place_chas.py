@@ -71,7 +71,7 @@ Output schema
         "source_tract_chas": "data/market/chas_tract_co.json",
         "source_membership": "data/hna/place-tract-membership.json",
         "method": "min(1.0, max(share_of_tract_area, population_share)) apportionment, falling back to share_of_tract_area where population is unavailable",
-        "vintage_chas": "2018-2022",
+        "vintage_chas": "2019-2023",
         "vintage_tiger": 2024,
         "count_places": 464
       },
@@ -425,7 +425,7 @@ def _finalize_burden_tier(td: dict) -> dict:
 # file is the figure: no tract splitting, no ACS anchoring. The 1 Dec 2026 error-rate sample found the tract-split
 # figures more than 10 points off HUD's on renter cost burden for 45% of place pages. Tract apportionment stays
 # only for places HUD's file does not carry.
-HUD_PLACE_T7 = os.path.join(REPO_ROOT, 'data', 'hna', 'source', 'chas', '2018thru2022', 'place-160-Table7.csv')
+HUD_PLACE_T7 = os.path.join(REPO_ROOT, 'data', 'hna', 'source', 'chas', '2019thru2023', 'place-160-Table7.csv')
 
 
 def load_hud_place_records() -> dict:
@@ -517,7 +517,7 @@ def aggregate_place(
         if not tract_chas:
             # Tract present in TIGER but not in CHAS data — skip silently.
             # Rare; happens for new tracts in TIGER 2024 not yet in
-            # CHAS 2018-2022. Reduces coverage but not silently broken.
+            # CHAS 2019-2023. Reduces coverage but not silently broken.
             continue
         n_tracts_used += 1
         for tier in AMI_TIERS:
@@ -739,7 +739,7 @@ def main() -> int:
             'vintage_tiger': membership_doc['meta'].get('vintage', 0),
             'count_places': len(out_places),
             'count_hud_place_file': hud_used,
-            'source_hud_place': 'data/hna/source/chas/2018thru2022/place-160-Table7.csv (HUD CHAS 2018-2022, summary level 160)',
+            'source_hud_place': 'data/hna/source/chas/2019thru2023/place-160-Table7.csv (HUD CHAS 2019-2023, summary level 160)',
             'count_low_confidence': low_conf,
             'count_acs_anchored': anchored,
             'count_tenure_anchored': tenure_anchored,

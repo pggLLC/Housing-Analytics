@@ -1226,7 +1226,7 @@
       '<div class="table-scroll"><table class="start-table" data-no-sort><caption>Homes against the renters who qualify, by income band (share = homes ÷ renters; needed = the renters a ' + esc(pct(S.GOOD, 0)) + ' share takes)</caption><thead><tr><th scope="col">Band</th><th scope="col" class="num">Homes</th><th scope="col" class="num">Renters who qualify</th><th scope="col" class="num">Needed</th><th scope="col" class="num">Share</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       (S.captureWarning(m.check, areaLabel) || '<p class="note" data-role="capture-ok">Every band stays at ' + esc(pct(S.GOOD, 0)) + ' or less of the renters who qualify for it.</p>') +
       (cm.over.length ? '<p class="note">Homes at ' + cm.over.map(function (t) { return t + '%'; }).join(' and ') + ' of area median income are not counted: the CHFA count covers bands up to 80%.</p>' : '') +
-      '<p class="note">A household can qualify for more than one band, so the counts overlap. Counted the CHFA market-study way by the site’s own engine (HUD CHAS 2018–2022, Census ACS 2020–2024), as the starting numbers are; they count 1 to 3 bedroom homes. A real market area is drawn round the site: <a href="#/market">check a site</a>.</p></section>';
+      '<p class="note">A household can qualify for more than one band, so the counts overlap. Counted the CHFA market-study way by the site’s own engine (HUD CHAS 2019–2023, Census ACS 2020–2024), as the starting numbers are; they count 1 to 3 bedroom homes. A real market area is drawn round the site: <a href="#/market">check a site</a>.</p></section>';
   }
   function captureFlag(cm) {
     var w = cm && cm.m && cm.m.check ? cm.m.check.weak : [];
