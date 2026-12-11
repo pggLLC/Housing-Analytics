@@ -20,6 +20,7 @@
     'article-fair-housing-rollback.html': '#/guide/fair-housing',
     'article-federal-rule-changes.html': '#/guide/federal-rules',
     'housing-authority-guide.html': '#/guide/housing-authority',
+    'preservation-guide.html': '#/guide/preservation',
     'apa-white-paper.html': '#/guide/white-paper',
     'working-paper.html': '#/guide/working-paper',
     'methods.html': '#/guide/methods',

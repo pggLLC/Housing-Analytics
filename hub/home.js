@@ -82,7 +82,7 @@
     f.newPerYr = Number(v.average_lihtc_new_construction_units_per_year); f.presPerYr = measured(v.average_lihtc_preservation_units_per_year);
     f.renterGrowth = Number(v.annual_le60_renter_household_growth); f.coverage = Number(v.lihtc_new_construction_coverage_of_le60_renter_growth);
     // Owners and renters together who pay 30% or more (HUD CHAS), summed over the 64 counties: the live page's
-    // "nearly 1 in 3 Colorado households, about 694,000".
+    // "nearly 1 in 3 Colorado households, about 720,000" (CHAS 2019-2023).
     // Split by tenure (paul, 16 Nov: renters and owners side by side wherever the data allows).
     var burdened = 0, all = 0, by = { renter_hh_by_ami: [0, 0], owner_hh_by_ami: [0, 0] };
     var cs = d.burden && d.burden.counties; cs = cs ? (Array.isArray(cs) ? cs : Object.keys(cs).map(function (k) { return cs[k]; })) : [];

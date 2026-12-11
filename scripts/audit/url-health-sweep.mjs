@@ -77,6 +77,11 @@ const LIST_URLS = process.argv.includes('--list-urls');
 // Re-use the allow-list from source-url-sweep — these are known-good URLs
 // that block CI user-agents (DOL, BLS, CHFA QAP, etc.). Keep in sync.
 const ALLOW_LIST = new Set([
+  // Preservation in Colorado (preservation-guide.html): colorado.gov answers scripted clients with 403; all three
+  // read through a web reader 2026-12-10 (DOH Sell a Park; DOLA Prop 123 unit counting; CHFA Prop 123 slides on OEDIT).
+  'https://doh.colorado.gov/sell-a-park',
+  'https://cdola.colorado.gov/unit-counting',
+  'https://oedit.colorado.gov/sites/coedit/files/documents/chfa_prop_123_stakeholder_engagement_meeting_slides_1_1.pdf',
   // laplatahousing.colorado.gov (CloudFront) answers CI with 404 and other
   // scripted clients with 403, but serves these documents to a reader fetch;
   // both read 2026-11-12 (RHA DIDF release; RHA Resolution 2025-05). Cited by
