@@ -221,6 +221,27 @@ function isoOffset(days) {
     assert.ok(realCard.querySelector('.qc-next__source'), 'real next-deadline card must show its source');
   }
 
+  // The next deadline's LOI is the same round's LOI (the latest on or before the
+  // deadline), not the first LOI of that category in the file.
+  {
+    const fx = {
+      metadata: { generated: isoOffset(-30) },
+      events: [
+        { id: 'old-loi', name: 'Last year R1 LOI', date: isoOffset(-375), category: '9pct-r1-loi', status: 'past' },
+        { id: 'old-app', name: 'Last year R1 application', date: isoOffset(-310), category: '9pct-r1-deadline', status: 'past' },
+        { id: 'this-loi', name: 'This year R1 LOI', date: isoOffset(-10), category: '9pct-r1-loi', status: 'upcoming' },
+        { id: 'this-app', name: 'This year R1 application', date: isoOffset(52), category: '9pct-r1-deadline', status: 'upcoming' },
+        { id: 'next-loi', name: 'Next year R1 LOI', date: isoOffset(355), category: '9pct-r1-loi', status: 'upcoming' },
+      ],
+    };
+    const card = (await renderWith(fx, 'pill')).querySelector('.qc-next__loi');
+    assert.ok(card, 'next deadline with an LOI must show the LOI line');
+    const [y, m, d] = isoOffset(-10).split('-').map(Number);
+    const want = new Date(y, m - 1, d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    assert.ok(card.textContent.includes(want), `LOI line must name this round's LOI (${want}), got "${card.textContent.slice(0, 80)}"`);
+    assert.ok(card.classList.contains('qc-next__loi--past'), 'an LOI already passed shows as closed');
+  }
+
   console.log(`chfa-qap-calendar: ${draftEvents} draft / ${adoptedEvents} adopted events badged per qap_status in full, compact and next-deadline views`);
   console.log(`chfa-qap-calendar: ${events.length} events, status checked against ${asOf} ` +
     `(${checkedPast} past, ${checkedUpcoming} upcoming), ${categories.size} categories styled — OK`);

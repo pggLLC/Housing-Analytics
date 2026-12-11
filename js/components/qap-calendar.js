@@ -148,10 +148,20 @@
     if (!cat || !/deadline$/.test(cat)) return null;
     var stem = cat.replace(/-deadline$/, '');           // "4pct-r2"
     var loiCat = stem + '-loi';                          // "4pct-r2-loi"
+    // Every year has its own LOI in the same category (2026 R1 LOI 2025-12-01,
+    // 2027 R1 LOI 2026-12-01 ...). The one for this deadline is the latest LOI
+    // on or before the deadline, not the first in the file: taking the first
+    // showed "LOI gate closed, was due Dec 1, 2025" beside the 2027 round.
+    var due = _parseDate(deadlineEvent.date);
+    var best = null, bestDate = null;
     for (var i = 0; i < allEvents.length; i++) {
-      if (allEvents[i].category === loiCat) return allEvents[i];
+      var e = allEvents[i];
+      if (e.category !== loiCat) continue;
+      var d = _parseDate(e.date);
+      if (!d || (due && d.getTime() > due.getTime())) continue;
+      if (!bestDate || d.getTime() > bestDate.getTime()) { best = e; bestDate = d; }
     }
-    return null;
+    return best;
   }
 
   // Adoption status is its own field (qap_status), separate from
