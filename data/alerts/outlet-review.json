@@ -1,37 +1,68 @@
 {
   "meta": {
-    "generated": "2026-12-10T18:40:58Z",
+    "generated": "2026-12-11T19:58:29Z",
     "method": "Housing News publishers not in data/alerts/outlet-register.json. Their stories show with an \"Unverified outlet\" tag until the outlet is ticked in the \"Outlets to review\" issue.",
     "week": {
-      "since": "2026-12-04",
-      "checked": 33,
-      "unverified": 8,
+      "since": "2026-12-05",
+      "checked": 37,
+      "unverified": 9,
       "weak": 3
     }
   },
   "outlets": [
     {
-      "id": "f42343e885",
-      "name": "Yahoo",
+      "id": "5efa3bdbd9",
+      "name": "Shopping Center Business",
       "domains": [
-        "yahoo.com"
+        "shoppingcenterbusiness.com"
       ],
-      "stories": 2,
-      "first_seen": "2026-11-18",
+      "stories": 1,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "headlines": [
+        {
+          "title": "SRS Real Estate Partners Brokers $8.8 Million Sale of Single-Tenant Retail Property in Colorado Springs, Colorado",
+          "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOd3JNdGE1YTNoZTJ2bFBXZm1keV9ZWHA2ZXJkUEN0cjZrZndPVi1Jc0ljdzhFbEpJUUVfQ3l5bHJkUjlQcDhEb1d6N0toc0Z0bVcxWWFEQTVqT3djZzVSNnBGa1J2UEllOS05MnlaSTUwZW5UN29YMTBfM2liSGhOTENjNGlPWTdxZGM1Y2MtLVBGRmdBSlYwN3UzZnlZT1NkNVN6YUVFanR5czdPWlRnSzREYnZ4dVdaZlo0aGltc3hvNzdpRGVnc3AzbkJDUTgxWmUwUmRSdm4wR2tVM29BZQ?oc=5",
+          "date": "2026-12-11"
+        }
+      ],
+      "first_listed": "2026-12-11"
+    },
+    {
+      "id": "905702a0ce",
+      "name": "Cascadia Daily News",
+      "domains": [
+        "cascadiadaily.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "headlines": [
+        {
+          "title": "Affordable housing in WA is aging out of federal program. Bellingham units are safe — for now",
+          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOYzkzWFllcEl2akVLcElYdUtEaGs5b2JpcFhTcnJoVTlDMjBNOU5LY1g5T3pheXcwcU5KclN6U0lnNzdZYzhlN1NjMVo0bm8wTG1KbTduaVA3cThvYktxSVJBLTZCYmZJLXJaZXRBNnpxcXpDVmEwRkg0M1hqOHNEbDE5TmFRY055NGhGOEZITm9nRkVVNDJrSUJuTVdYX0tCUUx6ZU13aTNmaEFDTS1oRFoyVEtwVml3cGtCZmlsQXNlRHVQOWRGRGZPSGFqQQ?oc=5",
+          "date": "2026-12-11"
+        }
+      ],
+      "first_listed": "2026-12-11"
+    },
+    {
+      "id": "6895bb2643",
+      "name": "NewsBreak: Local News & Alerts",
+      "domains": [
+        "newsbreak.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-10",
       "last_seen": "2026-12-10",
       "headlines": [
         {
           "title": "Colorado Springs ranks in bottom 10 housing markets for 2027",
-          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOcG4zdVVldWI5V2Jqdlo4M2xmUEgwREJNdGo5cS11aEMtSUU5UDlVWnd4ZGxsd25kaEVmcThUWDhuOE5NNkJaRWJDaFhPX1djamVRenl1eElsMXpVTEhKa0dvTXUzUExZZUJ2dGZVZjNBbW5UNldZTGg0a2V6TEo4NG9GMGVJaHAt?oc=5",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNNjViY3RDeER6STN3MExESlZKOER6T05YUUVwalZXVi1oblgwSEJkQkYyejZsUjJKSTVFdjV6UDEwMndkN3Z1WEZOQng0V1hLb0o1VnFHR0hjZi1UdUdLRHctM3JKRFBHN0pDQlNpVWwyaGhnZHgyMlJYYmlvV29WYUJET0dJTkxoTVYtdEtuWFFiazlDVGd2di0ydEpPcWtfZmNVSjF0TDZJekVFbEU1VUFZdw?oc=5",
           "date": "2026-12-10"
-        },
-        {
-          "title": "Colorado project aims to fit 40 affordable teacher homes on 1 acre of school grounds",
-          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPWkxwaDlmNXNlb1dZZnVxYjdjWGtiNG1aX0NTSUdTbHVVU0N0UV9VWVdzT2ZjY0FveUcteHNRdGVXenJ2d0h2UXF1Q3FiR2dKY2FzUlNvZFNSUmlQQU5VeUxqOG5xSEhzczJvZmdaNVlZcXBiRFdTSkQ3VjBTeWRCRUp4THNHSmdseUE?oc=5",
-          "date": "2026-11-18"
         }
       ],
-      "first_listed": "2026-11-18"
+      "first_listed": "2026-12-11"
     },
     {
       "id": "1c1e342f6c",
@@ -424,6 +455,24 @@
       "first_listed": "2026-11-19"
     },
     {
+      "id": "f42343e885",
+      "name": "Yahoo",
+      "domains": [
+        "yahoo.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-11-18",
+      "last_seen": "2026-11-18",
+      "headlines": [
+        {
+          "title": "Colorado project aims to fit 40 affordable teacher homes on 1 acre of school grounds",
+          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPWkxwaDlmNXNlb1dZZnVxYjdjWGtiNG1aX0NTSUdTbHVVU0N0UV9VWVdzT2ZjY0FveUcteHNRdGVXenJ2d0h2UXF1Q3FiR2dKY2FzUlNvZFNSUmlQQU5VeUxqOG5xSEhzczJvZmdaNVlZcXBiRFdTSkQ3VjBTeWRCRUp4THNHSmdseUE?oc=5",
+          "date": "2026-11-18"
+        }
+      ],
+      "first_listed": "2026-11-18"
+    },
+    {
       "id": "428142109b",
       "name": "Connect CRE",
       "domains": [
@@ -638,6 +687,24 @@
         }
       ],
       "first_listed": "2026-11-10"
+    },
+    {
+      "id": "784eec053d",
+      "name": "Senior Living News",
+      "domains": [
+        "seniorlivingnews.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-10-22",
+      "last_seen": "2026-10-22",
+      "headlines": [
+        {
+          "title": "MGL Partners Opens Affordable Senior Housing Community in Denver",
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPaDZuMXlubVQycXE1eVVwMkpZNGQ4bktuUHFEN290Y0xwTUpvaW5jcDJXVU1oYVJITnNPdkc3WVZKV0Q0OXRDMVA3YXZLZHhUNFRGQTRMNE1oeWtLME1pVTdQc1dTelZVeWFBOWRmR0tpYkhiQ3QwbnJwV3V4QUNuXzZyTUQ0WEdvNmN5b0pON3pobktyczh6TVBZc2Zoa0E?oc=5",
+          "date": "2026-10-22"
+        }
+      ],
+      "first_listed": "2026-12-11"
     },
     {
       "id": "88fd837e59",
