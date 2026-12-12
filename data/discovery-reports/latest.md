@@ -1,6 +1,6 @@
 # Data Source Discovery Report
 
-**Scan timestamp:** 2026-12-12T00:31:13.139Z
+**Scan timestamp:** 2026-12-12T23:02:09.346Z
 
 ## Summary
 
@@ -10,7 +10,7 @@
 | New (unregistered) | 2000 |
 | Registered | 31 |
 | Stale (overdue) | 0 |
-| Aging (due soon) | 4 |
+| Aging (due soon) | 6 |
 
 ## 🆕 New Unregistered Sources
 
@@ -34,7 +34,7 @@
 - `data/affordable-housing/property-aliases.json` (1 KB)
 - `data/affordable-housing/property-websites.json` (31 KB)
 - `data/affordable-housing/regrid-parcels-by-place.json` (1 KB)
-- `data/alerts/alerts_archive.json` (4158 KB)
+- `data/alerts/alerts_archive.json` (4229 KB)
 - `data/alerts/outlet-decisions.json` (6 KB)
 - `data/alerts/outlet-register.json` (31 KB)
 - `data/alerts/outlet-review.json` (34 KB)
@@ -1988,11 +1988,11 @@
 - `data/policy/unit-size-standards.json` (5 KB)
 - `data/policy/vacancy-tax.json` (46 KB)
 - `data/policy/where-to-build-context.json` (34 KB)
-- `data/policy_briefs.json` (971 KB)
+- `data/policy_briefs.json` (975 KB)
 - `data/policy_briefs_curated.json` (457 KB)
 - `data/polymarket-curated.json` (6 KB)
 - `data/polymarket-data.json` (19 KB)
-- `data/polymarket-history.json` (277 KB)
+- `data/polymarket-history.json` (279 KB)
 - `data/processed/co_county_housing_indicators.geojson` (447 KB)
 - `data/processed/rent_burden_crosscheck.json` (648 KB)
 - `data/provenance/deal-calculator.json` (3 KB)
@@ -2017,7 +2017,9 @@
 
 ## ⏳ Aging Sources
 
+- undefined — 281 days since last update
+- undefined — 281 days since last update
 - undefined — 314 days since last update
 - undefined — 288 days since last update
 - undefined — 286 days since last update
-- undefined — 291 days since last update
+- undefined — 292 days since last update

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T22:43:05.650073Z",
+  "generated": "2026-12-12T23:02:13.750365Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -1169,7 +1169,7 @@
     "data/discovery-reports/latest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 310892
+      "bytes": 311229
     },
     "data/entitled-land/findings.json": {
       "featureCount": 0,
