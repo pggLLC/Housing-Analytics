@@ -1,6 +1,6 @@
 # Data Source Discovery Report
 
-**Scan timestamp:** 2026-12-11T00:01:53.369Z
+**Scan timestamp:** 2026-12-12T00:31:13.139Z
 
 ## Summary
 
@@ -34,16 +34,16 @@
 - `data/affordable-housing/property-aliases.json` (1 KB)
 - `data/affordable-housing/property-websites.json` (31 KB)
 - `data/affordable-housing/regrid-parcels-by-place.json` (1 KB)
-- `data/alerts/alerts_archive.json` (4059 KB)
+- `data/alerts/alerts_archive.json` (4158 KB)
 - `data/alerts/outlet-decisions.json` (6 KB)
 - `data/alerts/outlet-register.json` (31 KB)
-- `data/alerts/outlet-review.json` (31 KB)
+- `data/alerts/outlet-review.json` (34 KB)
 - `data/alerts/owner-news.json` (0 KB)
 - `data/amenities/parks_co.geojson` (1247 KB)
 - `data/amenities/transit_stops_co.geojson` (2342 KB)
 - `data/amenities/transit_stops_statewide_co.geojson` (3871 KB)
 - `data/audit/chfa-qap-watch.json` (3486 KB)
-- `data/audit/funding-watch.json` (725 KB)
+- `data/audit/funding-watch.json` (716 KB)
 - `data/audit/quarantine-candidates.json` (0 KB)
 - `data/audit/upstream-vintage-watch.json` (1 KB)
 - `data/benchmarks/str-license-counts.json` (6 KB)
@@ -1944,7 +1944,7 @@
 - `data/policy/green-building.json` (58 KB)
 - `data/policy/homeownership-programs.json` (33 KB)
 - `data/policy/housing-events-curated.json` (3 KB)
-- `data/policy/housing-events.json` (150 KB)
+- `data/policy/housing-events.json` (147 KB)
 - `data/policy/housing-policy-scorecard.json` (179 KB)
 - `data/policy/housing-roll-calls.json` (6 KB)
 - `data/policy/hud-state-median-family-income.json` (1 KB)
@@ -1988,11 +1988,11 @@
 - `data/policy/unit-size-standards.json` (5 KB)
 - `data/policy/vacancy-tax.json` (46 KB)
 - `data/policy/where-to-build-context.json` (34 KB)
-- `data/policy_briefs.json` (950 KB)
+- `data/policy_briefs.json` (971 KB)
 - `data/policy_briefs_curated.json` (457 KB)
 - `data/polymarket-curated.json` (6 KB)
 - `data/polymarket-data.json` (19 KB)
-- `data/polymarket-history.json` (275 KB)
+- `data/polymarket-history.json` (277 KB)
 - `data/processed/co_county_housing_indicators.geojson` (447 KB)
 - `data/processed/rent_burden_crosscheck.json` (648 KB)
 - `data/provenance/deal-calculator.json` (3 KB)
@@ -2001,7 +2001,7 @@
 - `data/provenance/market-analysis.json` (2 KB)
 - `data/reports/a11y-baseline.json` (15 KB)
 - `data/reports/data-source-health.json` (8 KB)
-- `data/reports/developer-url-health.json` (27 KB)
+- `data/reports/developer-url-health.json` (31 KB)
 - `data/reports/repo-link-audit.json` (1965 KB)
 - `data/research-journal.json` (83 KB)
 - `data/resort-workforce-housing-programs.json` (159 KB)
@@ -2009,7 +2009,7 @@
 - `data/source-registry.json` (6 KB)
 - `data/table-header-tips.json` (15 KB)
 - `data/tax-abatement-inventory.json` (24 KB)
-- `data/url-health.json` (1260 KB)
+- `data/url-health.json` (1265 KB)
 - `data/zillow/median_list_price_metro.csv` (863 KB)
 - `data/zillow/zhvi_metro.csv` (4369 KB)
 - `data/zillow/zori_metro.csv` (1066 KB)
@@ -2017,7 +2017,7 @@
 
 ## ⏳ Aging Sources
 
-- undefined — 313 days since last update
-- undefined — 287 days since last update
-- undefined — 285 days since last update
-- undefined — 290 days since last update
+- undefined — 314 days since last update
+- undefined — 288 days since last update
+- undefined — 286 days since last update
+- undefined — 291 days since last update
