@@ -19,9 +19,9 @@
 - Main/working commit: `2a5ff903258c56870aad47f18d2e62a82cfb9a97` on `copilot-audit-2026-12-12`.
 - Latest successful GitHub Pages deployment: `05f8d4c41a69cce9e424367a621a9d4019444a46` (deployment `8486689375` succeeded).
 - Subsequent deployments `39d591cff48e110466540e5841a93fa2708f6cbc` and `2a5ff903258c56870aad47f18d2e62a82cfb9a97` reported failure. Live `index.html` SHA-256 was `1888355d…cf49ad`; the repository file at current main and at the latest successful deployment was `313cb306…c86beb`. The opening HTML and title match, but the file hashes do not, so the exact live commit cannot be confirmed.
-- Batch status: batches 1-3 partial; batches 4-11 not done. Carry-forward findings still need live reconfirmation; J5 needs a fresh-session round trip; J6 and J7 have unchecked steps.
+- Batch status: batches 1-4 partial; batches 5-11 not done. Carry-forward findings still need live reconfirmation; J5 needs a fresh-session round trip; J6, J7, J10 and J11 have unchecked steps.
 - Commit `7a6c33b` contains batch 1. Draft PR #3374 is open, still draft, and must not be merged.
-- Batch 2 was saved in commit `f98f5b4`; the following update adds partial batch 3 results.
+- Batch 2 was saved in commit `f98f5b4`; batch 3 was saved locally in commit `a40de75`, but pushing that commit was denied by the runtime. The following update adds partial batch 4 results.
 
 ## Host tests
 
@@ -126,3 +126,19 @@ These are partial observations, not a complete journey. On 12 December at 16:40�
 |---|---|---|---|---|---|---|---|
 | CP-J01 | Calculator CSV omits the place and source information. | Full calculator, `deal-calculator.html?geoid=0867280`, Export CSV | 12 Dec 2026 16:41–16:42 UTC; isolated contexts, direct entry at 390 and 1280; clicked Export CSV and opened both downloads. Each has 45 metric rows with columns `metric`, `value`, `display`, `unavailable_reason`; neither contains Salida, Chaffee, county or source. Both show a $1,597,204 gap. Exact live commit unconfirmed. | implemented / repair | Blocker | high: reproduced twice | Extend the existing calculator CSV export to include selected geography, inputs and dated sources alongside the outputs. |
 | CP-J02 | The place summary PDF compares rent with median household income rather than a renter-income basis. | Salida place summary PDF, downloaded from `places-hub.html#/place/0867280` | 12 Dec 2026 16:43 UTC; isolated desktop context, direct entry, 1280px; clicked Download the summary report, opened the PDF in a 1920px browser viewer. First page says “A median-income household can afford the median rent but not the median home,” compares $1,292 monthly rent with $70,045 “local median household income.” Exact live commit unconfirmed. | implemented / repair | High | medium: observed once | Use renter-household income for a rent comparison, or remove that comparison, in the existing HNA summary export. |
+
+## Batch 4 — J10 and J11, partial
+
+Observed live on 12 December 2026 at 16:53–16:55 UTC. Each J10 run started on Home in a newly named isolated browser context. The viewport was resized after the first page loaded; visibility of each next action without scrolling was not verified. The exact live commit remains unconfirmed. No private member page was opened.
+
+| Journey | Step | Width | Session | Result | Place shown | What carried over, what was lost | Where a visitor would get lost | Finding ID |
+|---|---|---:|---|---|---|---|---|---|
+| J10 | Search Home for Salida and select its figures | 390 | Fresh isolated context | not checked | Salida | Typed Salida and clicked “See Salida’s figures”; Home said it is short about 260 affordable rental homes. | Initial viewport and next-action visibility not fully checked. | none |
+| J10 | Find Prop 123 status | 390 | Same context | not checked | Salida | Home said: “Salida filed its 2027–2029 commitment on September 18, 2026 (Contingent Approval), a goal of 42 homes.” | Whether status is visible without scrolling not checked. | none |
+| J10 | Find what towns can do | 390 | Same context | not checked | Salida in working-place banner | Clicked “Town and county staff, councils”, then “What other Colorado towns offer builders”; reached Local incentives. | Whether each next action was visible without scrolling not checked. | none |
+| J10 | Search Home for Salida and select its figures | 1280 | Fresh isolated context | not checked | Salida | Typed Salida and clicked “See Salida’s figures”; Home said it is short about 260 affordable rental homes. | Initial viewport and next-action visibility not fully checked. | none |
+| J10 | Find Prop 123 status | 1280 | Same context | not checked | Salida | Home showed the 2027–2029 contingent approval and 42-home goal. | Whether status is visible without scrolling not checked. | none |
+| J10 | Find what towns can do | 1280 | Same context | not checked | Salida in working-place banner | Clicked “Town and county staff, councils”, then “What other Colorado towns offer builders”; reached Local incentives. | Whether each next action was visible without scrolling not checked. | none |
+| J11 | Follow a member-labelled link and preserve task/place | 390 | Fresh isolated context | not checked | No place selected | Home described deeper tools as for members; the “Member tools” link pointed to the member-site root. It was not opened. | Brief excludes the member site and sign-in page, while J11 also asks to follow the link to sign-in; destination context not checked. | none |
+| J11 | Follow a member-labelled link and preserve task/place | 1280 | Fresh session required | not checked | not checked | A desktop member transition was not attempted. | Destination context not checked. | none |
+| J1, J2, J4, J8, J9 | Steps not fully seen in run 1 | 390 and 1280 | Fresh sessions required | not checked | various | Missing step-level observations were not reconstructed in this batch. | Run-1 carry-forward remains incomplete. | none |
