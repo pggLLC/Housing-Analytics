@@ -11,9 +11,9 @@
     "params": {
       "min_rate_denominator": 25
     },
-    "generated_at": "2026-12-10T20:42:16Z",
-    "source_commit": "8a0bfe8f5c",
-    "based_on": "2026-12-10T20:41:04Z"
+    "generated_at": "2026-12-12T23:36:56Z",
+    "source_commit": "170f666548",
+    "based_on": "2026-12-12T23:35:24Z"
   },
   "rankings": [
     {
@@ -1977,44 +1977,44 @@
       "overall_need_score": 32.4
     },
     {
-      "geoid": "0847235",
+      "geoid": "08023",
       "rank": 393,
       "overall_need_score": 32.4
     },
     {
-      "geoid": "08089",
+      "geoid": "0847235",
       "rank": 394,
+      "overall_need_score": 32.4
+    },
+    {
+      "geoid": "08089",
+      "rank": 395,
       "overall_need_score": 32.2
     },
     {
       "geoid": "0886475",
-      "rank": 395,
+      "rank": 396,
       "overall_need_score": 32.1
     },
     {
       "geoid": "0851635",
-      "rank": 396,
+      "rank": 397,
       "overall_need_score": 31.9
     },
     {
       "geoid": "0833310",
-      "rank": 397,
-      "overall_need_score": 31.7
-    },
-    {
-      "geoid": "0860655",
       "rank": 398,
       "overall_need_score": 31.7
     },
     {
-      "geoid": "0870580",
+      "geoid": "0860655",
       "rank": 399,
       "overall_need_score": 31.7
     },
     {
-      "geoid": "08023",
+      "geoid": "0870580",
       "rank": 400,
-      "overall_need_score": 31.6
+      "overall_need_score": 31.7
     },
     {
       "geoid": "0849325",
@@ -2167,29 +2167,29 @@
       "overall_need_score": 28.3
     },
     {
-      "geoid": "08027",
+      "geoid": "08111",
       "rank": 431,
       "overall_need_score": 28.3
     },
     {
-      "geoid": "08111",
+      "geoid": "0831550",
       "rank": 432,
       "overall_need_score": 28.3
     },
     {
-      "geoid": "0831550",
+      "geoid": "0859830",
       "rank": 433,
       "overall_need_score": 28.3
     },
     {
-      "geoid": "0859830",
+      "geoid": "0864090",
       "rank": 434,
-      "overall_need_score": 28.3
+      "overall_need_score": 27.8
     },
     {
-      "geoid": "0864090",
+      "geoid": "08027",
       "rank": 435,
-      "overall_need_score": 27.8
+      "overall_need_score": 27.5
     },
     {
       "geoid": "0848940",
