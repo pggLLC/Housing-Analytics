@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated": "2026-12-11T19:58:29Z",
-    "as_of": "2026-12-11",
+    "generated": "2026-12-12T18:39:46Z",
+    "as_of": "2026-12-12",
     "horizon_days": 120,
     "past_days": 365,
     "categories": {
@@ -4261,18 +4261,6 @@
       "url": "https://www.chfainfo.com/rental-housing/chfareach/chfareach-calendar/chfareach-core-level-leadership-a-reset-mindset-hpi-online-workshop-12-12-2025",
       "source": "chfa",
       "category": "compliance"
-    },
-    {
-      "title": "Training Webinar: Closers and Funders",
-      "start": "2025-12-11",
-      "end": null,
-      "time": "10:00",
-      "location": "Online",
-      "online": true,
-      "organizer": "CHFA",
-      "url": "https://attendee.gotowebinar.com/register/7016066610799828315",
-      "source": "chfa",
-      "category": "homebuyer"
     }
   ]
 }

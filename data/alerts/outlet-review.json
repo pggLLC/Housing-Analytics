@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated": "2026-12-11T19:58:29Z",
+    "generated": "2026-12-12T18:39:46Z",
     "method": "Housing News publishers not in data/alerts/outlet-register.json. Their stories show with an \"Unverified outlet\" tag until the outlet is ticked in the \"Outlets to review\" issue.",
     "week": {
-      "since": "2026-12-05",
-      "checked": 37,
-      "unverified": 9,
+      "since": "2026-12-06",
+      "checked": 41,
+      "unverified": 7,
       "weak": 3
     }
   },
@@ -389,6 +389,24 @@
         }
       ],
       "first_listed": "2026-11-23"
+    },
+    {
+      "id": "3553e44fc8",
+      "name": "The Longmont Leader",
+      "domains": [
+        "longmontleader.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-11-20",
+      "last_seen": "2026-11-20",
+      "headlines": [
+        {
+          "title": "Fort Collins Planners Warn Water Access and Land Shortages Could Restrict Future Housing",
+          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPeWM3ZFVUSm5rcjM5aVlIVkNSbDRaSFNwbG43Wm9YN1p1dUdEVFdpelBFSF9WZGlvVUlVbGUzd3ZYbm54S2Q3Q2dxZlk2Z2VmNXNVcS1fWVAwb0d5M2k4bk9hcmdUSl90dVVPTDdRMXhhbWhtRGYzOHFrZjY2NDZyYWs3bERhU3J5Zm5oWHFhSXJTT1lTeHlTUWFkalFOQ2F4dTY5cGhzUkN2Y1hUU1FsZzN2ajljM2tnbG1RTVJ4SDRpV1FXSjhBal9IWEdOd0h2THVv?oc=5",
+          "date": "2026-11-20"
+        }
+      ],
+      "first_listed": "2026-12-12"
     },
     {
       "id": "0abff70912",

@@ -1,11 +1,401 @@
 {
   "meta": {
-    "generated": "2026-12-11T19:51:05Z",
+    "generated": "2026-12-12T18:33:14Z",
     "feed_count": 33,
-    "alert_count": 6367,
+    "alert_count": 6476,
     "max_age_days": 90
   },
   "alerts": [
+    {
+      "title": "Plunging Bank Stocks Are a Dangerous Sign for Market and Economy - Bloomberg.com",
+      "date": "2026-12-12T18:14:21Z",
+      "source": "Bloomberg.com",
+      "source_domain": "bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNbmloZUx5QWJsbHN0LXBSOFpNRktDTVcwQ093UVVKSTB5WVRSaGtwaFJOR3QwbFl5bV9pMDhVSkJpdjVRZ0wtcnowdlFZWGJ0VEdqTnJFRFZjS1dVY0JOYm1LVWFleWo0OF9Pc215NkEwOHV4VWMya2g4UWtESmltSjRiOEhqSlhWcVV0SW5RMVowSzdMN1NwdkRMSWZYUGFLeGVXbkFCUWRTQldwbHJwS0hraE8xQQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Plunging Bank Stocks Are a Dangerous Sign for Market and Economy \u00a0\u00a0 Bloomberg.com"
+    },
+    {
+      "title": "A First Look at the $1 Billion Guggenheim Opening in Abu Dhabi - WSJ",
+      "date": "2026-12-12T17:59:09Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQUUJOeGxqRUxXWkM4bHR2WG5EYVpmWFI4MTVSSDh3R181cGRiLTZPemZKald2Z3JVTkE3Z2tnTXBvNGwtdV8zZ2RHVzNHaGhmSzZXMUlyNXhlekdDeGo5MUM5enVYbThkU0lBMWE5T0RxSGcyU3FsWlo3TU1LU2k3dTBYQXBBNnFfUk8zM3BhbDFHcG8?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "A First Look at the $1 Billion Guggenheim Opening in Abu Dhabi \u00a0\u00a0 WSJ"
+    },
+    {
+      "title": "Huge blast levels Serbian explosives factory, killing at least 11 and injuring more than 1,770 - AP News",
+      "date": "2026-12-12T17:46:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOT1NENlJnc0t2U2tLYVdERmcyMVBMblFMSWxkS2Z6cTZNT1RTaktBazNDVzFTUzJlS0JiaVd1aEstZUpfcXh6d1hGNDVNYU5zMEVXb0gwaEJQcENFM09QSW9tam5qNU1MdlI5U2pLRHRzb2VrR2s1SWxINkM4ejAtMTdoX2F1cmNRbG9ycnpCdy14YlBhUDhkSEJqRQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Huge blast levels Serbian explosives factory, killing at least 11 and injuring more than 1,770 \u00a0\u00a0 AP News"
+    },
+    {
+      "title": "At G20, Trump is expected to dine with Xi, meet with Erdogan and sign a trade deal with Vietnam - AP News",
+      "date": "2026-12-12T17:34:46Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQmtVYmdubzRUc0dudDM4bDNCRHZObmJQckxHeUV0SUhhWk1PUndmNWpYcDdlVzYxMkpTSW5rTC1MdGlEd2ZaM0kyQi1WQmE3bm5uN3k1MmloTTVaSHRQZWQydTRnQlI3NXRfdmxiZ1VvUzlwcnI3R2lmaEYwVVdkWFhaMnRxSEhVa1hjQXFMNUt3bl91MTctYU01cmR3RmRJTEh3?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "At G20, Trump is expected to dine with Xi, meet with Erdogan and sign a trade deal with Vietnam \u00a0\u00a0 AP News"
+    },
+    {
+      "title": "Nationwide rallies honor Chinese immigrant killed by youths in brutal NYC subway attack - AP News",
+      "date": "2026-12-12T17:29:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQSGs3R0g4X195Nll0VFJTelZZQldVeF9DbzBVU1RMQmF5Q1AwR05ONkpvYjRLWGwzOW5qX0dvNnJuXzlvNTZYUmZtME5wd0NydjR1clJfREkxWktRdmFCUDZtX2gxSVV6UFJKVEJBbzJfT0VjUjRkWDNvMlZFLTBhMkllckJQVTh5bzN6ZC1kQzJpdFdLYlA4a0pCM2VNUQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Nationwide rallies honor Chinese immigrant killed by youths in brutal NYC subway attack \u00a0\u00a0 AP News"
+    },
+    {
+      "title": "US House passes farm bill, giving Colorado more time before sharing SNAP costs - SteamboatToday.com",
+      "date": "2026-12-12T16:54:00Z",
+      "source": "SteamboatToday.com",
+      "source_domain": "steamboatpilot.com",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNWHpvRmxUaTJkZ0tja0NPVGJtR2Zzc2h1V2lmN01leDhCRE5VUGVXSzhGSlByQUdlcXRidy1CdDV5Y2pUSHVfSTMzZ0RoeVN5YmVYaDdTY0RURUt1VzVjMURSNXJXYjc0RDJoZVBMSTR6UUxmZGVkSVJLNjRMc1BEN0tuUFg5S2Q2U1E?oc=5",
+      "topic": "general",
+      "region": "Statewide",
+      "summary": "US House passes farm bill, giving Colorado more time before sharing SNAP costs \u00a0\u00a0 SteamboatToday.com"
+    },
+    {
+      "title": "Boston bomber\u2019s death sentence stands after judge finds no disqualifying juror bias - AP News",
+      "date": "2026-12-12T16:33:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPTVNvbU85QldnTEJGLTRRUVdJQ3ktc3lmenA0Z040ZDE0U1JfWW1VU21Eem54Y1V2QXZHdWFWV1dPZzVMMTNjdlh4UWk1YnJQY3NaNzZTcl9IVHFjN0loZDBqNjhzNm9xdmMwcnhib2xjc2o4WHRtNHdjY0NtZ2lsMU9yXzgtYzQzV3BnSXRqX2NRRDI5MFdYdGV4LVAtcWt2QmE0Rml0S205X2dq?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Boston bomber\u2019s death sentence stands after judge finds no disqualifying juror bias \u00a0\u00a0 AP News"
+    },
+    {
+      "title": "\"Reduced to zero\": Belgrade suburb in ruins after deadly explosives factory blast - Reuters",
+      "date": "2026-12-12T16:13:02Z",
+      "source": "Reuters",
+      "source_domain": "reuters.com",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPT3ozRXdlckJTYlRhbkFyZFNpTDJnX0hzamhCSmN5RnBIUjVOTW90V2lqRk1iaUZqdGtnQVBKSnJoRU9wQVVTdjE1UXQ1VnltanZLLWZPNk41X3ByaFNrNVVZbWR4T1k4YmdmajA2MDdpYV9uTUl1bjFqd2dsak11SmdSQ0VhU29OOS02d3hxSHlfSmpaeG9MQmVOR19MNFRieVJjVUstUlZKckZDWWpTZUhIbmNSaWNjXzBNQ2Fn?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "\"Reduced to zero\": Belgrade suburb in ruins after deadly explosives factory blast \u00a0\u00a0 Reuters"
+    },
+    {
+      "title": "Belgian government collapses amid months-long budget spat - Reuters",
+      "date": "2026-12-12T16:09:51Z",
+      "source": "Reuters",
+      "source_domain": "reuters.com",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOOU0zTVBhRFMyajNFSl9SbDRSNjNWMjlaR0JVVF9ES3F2b0h5b2ozbk9RaWFqbFU4eG9XU1lfRzVMeHFhUzFxWEdSSVpKRm1xR0sweVpyVy1odlpqbjVJcUdlWXZKNk9admpzcUdhSXNrbmZ2YUZ6dHhJeFliVkY1eFduek1Lby0zbmstT0xwSlRnUlhKNjFyVUVvaDkxRVZGdmQ2eQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Belgian government collapses amid months-long budget spat \u00a0\u00a0 Reuters"
+    },
+    {
+      "title": "Alexander Cooper Has Died. He Set the Template for Today\u2019s Manhattan. - The New York Times",
+      "date": "2026-12-12T15:14:00Z",
+      "source": "The New York Times",
+      "source_domain": "nytimes.com",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBLNW1wYk4wb2FtMnNXZlRDQXRIQ0lTWjJsWFEydXpZOEkxemc1NTRVbTVZNTMzSHBiVThWXzlnRklCQlppbGtjVWRZOWIwMnNrQjZrMVY0M1IwUHRBcm5QNUVfZnBock9MclJSb0hIdDdUSndZMTFN?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Alexander Cooper Has Died. He Set the Template for Today\u2019s Manhattan. \u00a0\u00a0 The New York Times"
+    },
+    {
+      "title": "Palestinian basketball player among 10 killed in Israeli strikes in Gaza - Reuters",
+      "date": "2026-12-12T14:53:43Z",
+      "source": "Reuters",
+      "source_domain": "reuters.com",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPejM5ZXEweEVCZTQtQXhlZ2o0ZmpjeUhSUlZWeGh6aGtjLVJKTldZeWdWZE9yTGE3T0lVOE54UC00WlkwbThzRFhyNENnb29kODFuT1NraXJUZzkyRGtxZGNTbHZlWmdhZ3djN1dmWkxKQ2pod0M0d0tuWUZoYVB1NndPck1nNlctQWpPcGtNU2hMLUZSNDE1NTE1Rmdnb0Mwb29lb0cxU1hwb2xjZWRwTXF0RkY0Y0J3LTVORw?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Palestinian basketball player among 10 killed in Israeli strikes in Gaza \u00a0\u00a0 Reuters"
+    },
+    {
+      "title": "Baby delivered alive but in critical condition after Israeli strike kills his parents in Gaza - AP News",
+      "date": "2026-12-12T14:37:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxObktnRkZ1RllheTVUdE1hVl9Ec0xDb2VzVkNESm1wQkhZYnFPX1J6d01SZEV1RFd6dmd3S0dIOTBxeDBwa3BHVjhPRnpFM0RxVlZwZWhzVmVMZ0x5bkFtRDlGaFI3RHFHd3UzVjNjR3I4SHNlWnliMC1tOS1MY20wakZwX1RKd2V5RHpXSVRRczZFSXUwc0lqMFBsTXI5bzlGNkgzdzNlTWJlWnFMUkV6dE1PYw?oc=5",
+      "topic": "rent",
+      "region": "Colorado",
+      "summary": "Baby delivered alive but in critical condition after Israeli strike kills his parents in Gaza \u00a0\u00a0 AP News"
+    },
+    {
+      "title": "Blast at explosives factory in Serbia kills at least 11, injures more than 1,600 - The Washington Post",
+      "date": "2026-12-12T14:34:46Z",
+      "source": "The Washington Post",
+      "source_domain": "washingtonpost.com",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPa0RBZHFmano1RGIyNHRlc2lXYjJmZG1IWUxhRnJkb1JmYng2bDhOVGRrZDNJRUIwaWUxLUdDR3A4U3hDNE9UUlkyTHBDOHVuQ3JwODlNTGN5YlMyLUwxLUYyLXZWaXBTVXhRRjZzSUVkdktXN0QybUJvVDIxbkQxNFhpVW5lMWZEZFA4aklLbmJJMzdKZ1lVUkVCUVdGRnZnYzJldw?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Blast at explosives factory in Serbia kills at least 11, injures more than 1,600 \u00a0\u00a0 The Washington Post"
+    },
+    {
+      "title": "Catalan separatist Puigdemont returns to Spain after 9 years in self-imposed exile - NPR",
+      "date": "2026-12-12T14:05:15Z",
+      "source": "NPR",
+      "source_domain": "npr.org",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQZnBZaFpnbkU5SWczT2RZOGhiaEhaeVJQODhiUEV1S2FZYXVKeUxuVE9pM1JkOFhCNG1rWnlNSjlYSkVfNlhmYzV3UnExSy1PRG5XZ1dITkN6NXZZRjZHcF9IM3BFQl9wM0lsbVdQSzZtVzhBclJtMG01RzVxeWJqTVY3aDNhbGxiMzlfWWVNWkQxZXo3UXc?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Catalan separatist Puigdemont returns to Spain after 9 years in self-imposed exile \u00a0\u00a0 NPR"
+    },
+    {
+      "title": "Russia's Putin agrees to a holiday ceasefire in Ukraine - Reuters",
+      "date": "2026-12-12T13:54:24Z",
+      "source": "Reuters",
+      "source_domain": "reuters.com",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQTlhTQXZtbFdmcWV3R3EzbzV6ZjBxWFNxbVpzd29aUTRBSU9wcGJ5ZmFjSzkwSEgxOGR0QWFlX2xXR01sektvVjEtVmJaVWl4SWtYcEpPXzNtdTRURS16Nng4akNHWEM1UXJ5YjV3bWJtRkZzRXR0dmhhRjZKcDNMdWdDMWotVGlkN2ZWQ25ES3lrWnNGemhqZVM0UURDOVNTQjZtSw?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Russia's Putin agrees to a holiday ceasefire in Ukraine \u00a0\u00a0 Reuters"
+    },
+    {
+      "title": "Airlines say data from over half a million customers has been compromised - AP News",
+      "date": "2026-12-12T12:07:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQbU1jTnFyV2thMXRxQVU3YmRuX1RpYS04OEhxc2FwZnkzRnpRVndxVEhXa3VJV242WExrUkYzYkdNN1N2UXdLVW5wOU5fUUJPNDZCeG5MYjdmWW1MTnF3UnRFU2hDdzFpVGoyWW4yUnZCcERCeDdIT2p6NjZmUWNTeU50djc1RmlENExKSlpNMnlHcXlMZjJ0dg?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Airlines say data from over half a million customers has been compromised \u00a0\u00a0 AP News"
+    },
+    {
+      "title": "Ethel Caterham, the world\u2019s oldest person, dies at 117; the title passes to an American - AP News",
+      "date": "2026-12-12T11:04:40Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOUGc2eFM1YVQ2ejVKVXRrWjNsSVVEMVEwQS1YelJtMG53cTFOT3JtdDd2amRlR0RYX09YN1dXR3M2dmNpSlJ2eVdGSmFrZnBjNGNpbTBsczRlTENneVRTOHZ2WHBqdlUzbzdxcXpKb3M0R1JqZVBITEp2R3lwY2tHUkNsRnp4eXl1WFM5am9yd09qd3A4RWJudg?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Ethel Caterham, the world\u2019s oldest person, dies at 117; the title passes to an American \u00a0\u00a0 AP News"
+    },
+    {
+      "title": "Jake Dickert, Lane Kiffin and the CFP calendar: Is this the new normal for college football? - The Athletic - The New York Times",
+      "date": "2026-12-12T11:00:47Z",
+      "source": "The New York Times",
+      "source_domain": "nytimes.com",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQaXBCTDRENFM0UGpSZVcxMmhSMS1XR1YzXzVBWElnMDU2M1pBbC1lSGVfbG9QOUhQUmJhRTJMRXFzc1lBcVFyRmR3RXF2Z2s1YlEwR011WXFGa3JQeGZtS3NIMnJfNWZubG9BbEFLdGVDbi0wRU9KUUdiZUVCa2NiVTduUnd1NWVDcy1GWlQ5WW5Zb1FTcUd6bUFzX0dabDBXUnpveHpCOGt0YTA?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Jake Dickert, Lane Kiffin and the CFP calendar: Is this the new normal for college football? - The Athletic \u00a0\u00a0 The New York Times"
+    },
+    {
+      "title": "U.S. Trade and Tech Pressure on Asia Could Be Mexico\u2019s Opening - The New York Times",
+      "date": "2026-12-12T10:01:37Z",
+      "source": "The New York Times",
+      "source_domain": "nytimes.com",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZHpMUDU4ZmhOSFVmZnpzSk1EbzhKb3diZmN2MWpUQkFEY2liemxtd1JkNThlaDF2cGxta1dkNFc0ZXlpTEF4UXdvNXdNR2o4aGQyaUE3TEI2TUFzeV9NbGFwTVc2MUtLXzYxd21sNXBacWpXdHpPVEgxcUZfUGFNVVh6UGhCeTVY?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "U.S. Trade and Tech Pressure on Asia Could Be Mexico\u2019s Opening \u00a0\u00a0 The New York Times"
+    },
+    {
+      "title": "49 Things That Stuck With Us in 2026 - The New York Times",
+      "date": "2026-12-12T10:00:42Z",
+      "source": "The New York Times",
+      "source_domain": "nytimes.com",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOeXlBZW8yMDZhb1AtVHJpQ09ZaDlCcTNONHNFU216OXlscFZOdkU2Sm5ZREpFVXpqQndHWmdJNjY3WU5aWFZnU1R0SEpuUG1pSWRMS3pnYnZvWVE2WTBnVXFrYnJWQmk0Y29SSTA0YkdndURJNHAtMk9tYmJKeE9jbGY3aw?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "49 Things That Stuck With Us in 2026 \u00a0\u00a0 The New York Times"
+    },
+    {
+      "title": "BlackRock, Pictet See European Stocks Trailing in AI Revival - Bloomberg.com",
+      "date": "2026-12-12T09:00:00Z",
+      "source": "Bloomberg.com",
+      "source_domain": "bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQd04tRXBsZDY1RG01Y1ZkV2N2UVZ0UktBN1NMbjMtU2g0T1JnSTBOUUZvcXFkS2RxcFhPLWRSVHd2MXZWbnlPWlZXUWdsOWdfdEJkRDdCdUxGM011OF9HQ2FyNWxTajNZWjlxLTlleExLSG11c2tPN01wLUVDc0xNYVlXcXlSRzhDM1R2NzFIR3ZOcTJ6QWhzMUgwMzg2N3IzX3ktR0lDcEoxbG5mZWZZ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "BlackRock, Pictet See European Stocks Trailing in AI Revival \u00a0\u00a0 Bloomberg.com"
+    },
+    {
+      "title": "Explosion at Serbia defence facility injures 700, official says - Reuters",
+      "date": "2026-12-12T08:47:43Z",
+      "source": "Reuters",
+      "source_domain": "reuters.com",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPMDgyYmtzcmZhOUoyd2FrWDRHRmRJX25iZzlCZzNib3Z4OWM3U0ROemtWOUM0SW1XSk0yMGJJVU9wVF9pLXhpZnhFLW9EVWdQbDBadVF4Y0JVM0hNMElwOTJGTDMwbjdrNnAwalI2dHFjUE1PLWdWWVZUWkE2ZThXUS1jeVBIRUNOMk52MWRkWjgxZVF1WldGaHRSeHQ2RzFvSmFhck11YzdPaTNw?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Explosion at Serbia defence facility injures 700, official says \u00a0\u00a0 Reuters"
+    },
+    {
+      "title": "Trump officials release plans for new promenade by the Lincoln Memorial - The Washington Post",
+      "date": "2026-12-12T07:15:55Z",
+      "source": "The Washington Post",
+      "source_domain": "washingtonpost.com",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQUVZPa3dsdGhqb3YxZFllSFJvVFl6UHFhVXItUzg0SVprREFaNDRUYzdnb3dDMF9pZzFmZU84eWpWY0xVT1kweExIaUhKMnNwVTREVXhGSFBaRnJ0MnFYVGRNc2ZuZG56cG5UOW9ZaW5GcThucmNsU3dQOUlHb1V2b20tSWoxNnBWUm54S0lHMWZIWXFVcWF3TElrTGlSaXBYWWttbWgxUWpvN05YY3BB?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Trump officials release plans for new promenade by the Lincoln Memorial \u00a0\u00a0 The Washington Post"
+    },
+    {
+      "title": "Offices are busy again \u2014 so why won\u2019t investors buy them? - Financial Times",
+      "date": "2026-12-12T05:00:27Z",
+      "source": "Financial Times",
+      "source_domain": "ft.com",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPVEJBQ3NIX0l6Qnh2bW04VGloRWJjdndxRV9BUDdiTVNpZXJxRUpxR3FNcmhiTEF6RTB1OF8xTEl6bHMxT1Uwb1pIV3pKMm9aRzNRRTNyMFRHYThGdTc1cDJMR1hNaFAwUUR0T3NnVmwxN1ljZUtHR0sxQWZNZlZ5M24xS3I?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Offices are busy again \u2014 so why won\u2019t investors buy them? \u00a0\u00a0 Financial Times"
+    },
+    {
+      "title": "UK borrowers coming off five-year mortgages face \u2018massive\u2019 payment shock - Financial Times",
+      "date": "2026-12-12T05:00:27Z",
+      "source": "Financial Times",
+      "source_domain": "ft.com",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQQXRXckExZTRVTDFFZ1JfeUF4NVlESVFVSV9JM2pBaTdQSTFZZl9TdDZNVFZBcEVnbzR5LTdfSThPT3JsYUFaV24yNXR3NXZmUnQ3UTFiUGVsVlRrTFp3bFZKUEpwRFZaU1BWcUE2VHlSXzl5eWhHakMyX2g5Y1ZETXZ0WVY?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "UK borrowers coming off five-year mortgages face \u2018massive\u2019 payment shock \u00a0\u00a0 Financial Times"
+    },
+    {
+      "title": "Police investigating after robberies at nearby homes in Denver metro area - CBS News",
+      "date": "2026-12-12T03:27:00Z",
+      "source": "CBS News",
+      "source_domain": "cbsnews.com",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSUZsRlBZeU53dkZIcDZYNDR2NEJ3VWptRjQxV1NQQkdNSjRpal93SjFTUXRJbi0yeHRoV1oyOS1NblBTQ3htblR0WXZJOWN6X096N0pIdldMbHBlT2NoQ01jRENvVGFpZ2RHMWJacm1JWE5wVGpuT0szc29ZVnJRMDdaeWZWaF9jSEdhdjNhT3pEdXZJZWFfWjlTemZxaldnOTkyQjBYank0aG13NnFJSFotZw?oc=5",
+      "topic": "general",
+      "region": "Denver",
+      "summary": "Police investigating after robberies at nearby homes in Denver metro area \u00a0\u00a0 CBS News"
+    },
+    {
+      "title": "U.S. gets revenge opportunity vs. Sweden in 2027 women\u2019s World Cup draw - The Washington Post",
+      "date": "2026-12-12T02:53:10Z",
+      "source": "The Washington Post",
+      "source_domain": "washingtonpost.com",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNWUFLaGVEUHNwLTZ0eVJIYVhJS0h2TzdhdE5qUFNsNzJPSWRxaF81d0pncnpTRG5GYWtJdC0wWDVXUFprRk5EZjVqNXRfZ3IyTHdQYzloTmFyU2pVYUVhemNhWkNuOHc5NjJjQnJjMTVCVXBHWUZ5Q1kxLVRlSG5mYTE5TmIyXzBRaXRvejFwS2Q4bFV4TmdrNXlYbzEtOXFQaTdEemZ2c2tGR0UzUUE?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "U.S. gets revenge opportunity vs. Sweden in 2027 women\u2019s World Cup draw \u00a0\u00a0 The Washington Post"
+    },
+    {
+      "title": "US judge blocks Trump rule ending housing aid for mixed immigration status families - Reuters",
+      "date": "2026-12-12T02:36:32Z",
+      "source": "Reuters",
+      "source_domain": "reuters.com",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOX1JLemhVanpSb1dnZ1pIdHVPbDV4QWVLS3JlcC1fVWV5N3J5VVdaSWV3Q0ZZX0JtTHVrbjk3eU8yZUstcnRtV0RmZFh6RVhuNWlHOF9oSDU1a2oyN0c5QmU1cnlWb1BWMUYwUnNjWG1nQXRhbjgzRFU0bTZxdlNvbWhMUHhvSXRYRzBzcjVvLUpybjFNaHJYemJueTRTRWJuRHA0SDZtbldKMnpRaGdrR0N4RmZWUEw2RVgzV3lR?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "US judge blocks Trump rule ending housing aid for mixed immigration status families \u00a0\u00a0 Reuters"
+    },
+    {
+      "title": "Federal judge halts HUD rule that would have stripped assistance from mixed-status families - AP News",
+      "date": "2026-12-12T02:06:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPSlNoNmhtcHI0WUp3djBrVkdZenRDOGVCM2FHWFhxSHdCWHkxUWZGaDdRS2MzNjNSR0lMUEtuWTQ4ZmlQVmNHYmpZanZPa1RMd0p5U2tnV0s4MlZfYVJhYV9HMFhJTWoydUNsRUtZYTAxWG41dkhxTWdKUzk1TTNYVmduVk9TTEUxMDRqWTJUNllvMUN4YjVLVHNBV0JONU9lQVZPbUFuNE8tQWZOTXc?oc=5",
+      "topic": "affordable_housing",
+      "region": "Colorado",
+      "summary": "Federal judge halts HUD rule that would have stripped assistance from mixed-status families \u00a0\u00a0 AP News"
+    },
+    {
+      "title": "Exclusive | Tech Outage Disrupts Affordable Care Act Sign-Ups in Nine States - WSJ",
+      "date": "2026-12-12T00:08:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQTk9OTm4zWU43eHJlbTFWYkJTUlNueUFIaS1iRF9vOFBXamltNkUxMW1QXzdycmVmd29rZGlmMXp5QS12UFJKX2J3VHItSFhLTjl1RnRMbVBHejhCczVOcVAyR29ld29FWm1BYkEwblZ2MHh4R3lLcDNIS3JyLVlxWDh2ZFFqUDJ6WllGRTYtOXRoUHlkWTB1Zk10VTlScHhRbmtRbXBOUGJqMGw3THJiSQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Exclusive | Tech Outage Disrupts Affordable Care Act Sign-Ups in Nine States \u00a0\u00a0 WSJ"
+    },
+    {
+      "title": "Housing leaders scramble to preserve affordable units as buildings age - Denver Gazette",
+      "date": "2026-12-11T23:07:56Z",
+      "source": "Denver Gazette",
+      "source_domain": "denvergazette.com",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMjViRzJZOTNYZ0d6aGlXdDFKNlhXSk0xNC1nMlNRd2RfLVJ6OVBORkl6MmI0ejlOWnFrS2o0TXJTUmVlNEYxWHpHVUU0S0FaSHRDRWtuXzFNdktwYTU1Z19qVTNxUnBiYTFKbFRjSThiUFlZZWo0Vngyel8yeVNGQkI0b2xyWF9qTHctUmN5LVdFMlVIYUNlWGE5MGxjendFOEdyaUFKRFI2UDRMT0dhcA?oc=5",
+      "topic": "general",
+      "region": "Denver",
+      "summary": "Housing leaders scramble to preserve affordable units as buildings age \u00a0\u00a0 Denver Gazette"
+    },
+    {
+      "title": "2027 Women's World Cup draw sets up major group clashes: US vs Sweden, Germany vs Norway - AP News",
+      "date": "2026-12-11T22:45:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNSVlWR3ZudENLY1g3ZkxvZkhwR3hnU25aN0pPS1hMOW1ZUkNsbDRaR1ZJb1MxSXdzUG5hNGFvRmdUeGR5T0ZJd0ZXd1NucGN6YndzU19kN01DeUtQdlZJN1FsQVBmbi15UlRmTHJmVDNZMmlOc1pJa291dFpwTS04cHIwcWJQWWlIRjFtT1lfZ1VLVk91WXg2a2FfSQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "2027 Women's World Cup draw sets up major group clashes: US vs Sweden, Germany vs Norway \u00a0\u00a0 AP News"
+    },
+    {
+      "title": "Colombia's Ecopetrol agrees to explore production at 10 Venezuelan oil fields - Reuters",
+      "date": "2026-12-11T21:22:33Z",
+      "source": "Reuters",
+      "source_domain": "reuters.com",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQYmpHSldON1NLMDlRSzlUNndpS0hXSnFXUlhjRWk4RW43c0F0enJBa0hkNVp4NzJvU1FXdU8zTzJ3c1dRbWFjbGpzTy0yNXMwRDRKcllwMTF5emdCcDFlN2JEY1EtTzl3YW5nQkFYZE1fWVVwZ1VGd3B2Y2pvNzhUcm9kZUlvWFBmaGhTWF9lckJPNnN2Z0psQ3ZzaDR1MFF2OUtFeU1hNkNsaXBoay0tekZkS1ljcmgyMnNlOFNnMA?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Colombia's Ecopetrol agrees to explore production at 10 Venezuelan oil fields \u00a0\u00a0 Reuters"
+    },
+    {
+      "title": "Eli Lilly\u2019s GLP-1 Pill Wins Approval for Type 2 Diabetes - WSJ",
+      "date": "2026-12-11T21:08:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOaU1iMFJYdTRDZC1iLWNwNlhuWVNGV0FuOEhtS2w5LVlOeW1WWEVRMVVtaWZmZUJ5a2ZsQjhOZGM2U1lsOUF4anJXNG16aUo1YTNIUlBfZzUxdngxVUdSUDVPOU15NlNJSlJHa0E2amNrWVpIU1ZIdTNpbVR3dHd5N1lLRVdkQUU1emRZbk5qRGJoR1E0aElVV295SzVoVm8?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Eli Lilly\u2019s GLP-1 Pill Wins Approval for Type 2 Diabetes \u00a0\u00a0 WSJ"
+    },
+    {
+      "title": "One dead, one injured in Milwaukee Islamic center shooting, gunman also believed dead, ABC News reports - Reuters",
+      "date": "2026-12-11T21:02:11Z",
+      "source": "Reuters",
+      "source_domain": "reuters.com",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQanBLWm13NHF3Z0NpQkJReHBSOEQ4QU1mTFJEM3hQQXpKYkNuaUt4NWstSnpTVTl1RGtjOTR0eXd2ZkN2WnlEMzBUQXVrR2puV2xsZWlMSU94bmZFc0dzNjZabDdRQ3c5ektGVGJ6MmNHczlaZU9xRTVkVWEySTBhOEp3eDVwcmZmRUdjalp4MjdhalJoMFV0MnBHY1I4MUpRdFFMX1RqN19CTGs3eFAzcklrYUV3QU1aMjFWWUhwSQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "One dead, one injured in Milwaukee Islamic center shooting, gunman also believed dead, ABC News reports \u00a0\u00a0 Reuters"
+    },
+    {
+      "title": "Natural Gas Finish Week Nearly 11% Higher - WSJ",
+      "date": "2026-12-11T20:28:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPS2dqaXl1NEhTTldaZy1pb1VWbWxUR3gzU0NkdjlKX3c2SGNIVDFZOXFuQjZNVU4yZGFITzdDYmhwTkRZd3U2UEVKQmtNYXVORFFtc0gxWTVQZjhPeDFPOUdhV00yM0JUc0dDbW5GZ0F4Mm11QTZOYkVkTmx1OXJ2eGlTRmhZYWxnOXg4UFlvaENld0llNGlZdmZDRzRkaHN6dzBKY3k1b1g?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Natural Gas Finish Week Nearly 11% Higher \u00a0\u00a0 WSJ"
+    },
+    {
+      "title": "Blocking ballroom a top priority for new Congress, key lawmaker says - The Washington Post",
+      "date": "2026-12-11T20:26:58Z",
+      "source": "The Washington Post",
+      "source_domain": "washingtonpost.com",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQdk84SUlTQk91cEFBTmJfN2NHMXVUM3p5QW5GUmMzUC1mRVhJQ3JpdTg3aUFRUEt3Q3Q4OUtXSWl4YkF0dlM4MXVfUzljLTVqMXJyc1lyNEFici0xb296c2FmOHVWT1NtanRIT1ZYSGp5dkFrckFDQW1fR0JtYlU2WF9uSTNaaFNaT2RmLXRJemxGYUdNY3F5dndNUElXUGFtNXdaYjNHdzl0WUJra2RGZnpKdm1fYjA?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Blocking ballroom a top priority for new Congress, key lawmaker says \u00a0\u00a0 The Washington Post"
+    },
+    {
+      "title": "A Stubborn Weed Is Lurking Beneath the Surface of Lake Austin - WSJ",
+      "date": "2026-12-11T20:25:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZXVvdjJJRlpNQkhrLXN3dUVha2xOeDR1SzhHdVVwMU5jYVJScUoxdF9SZlBKTWF5UFVkdkZsaVFPU3dDWW5aWm43ZE0wUUx0VVRvM2IteVlYbDlOWnF6YzZPcHNJa2hyWFZjTFFNSUxtVHpSMW4yQnQtZExoRkRydEdKMDI5XzdNc1dWOXlpbGhrU3dQcHB6ejJmVjAtY2xpajNrbDNZUGlwRmV4VnVveUJnc3lkUQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "A Stubborn Weed Is Lurking Beneath the Surface of Lake Austin \u00a0\u00a0 WSJ"
+    },
+    {
+      "title": "In Georgia, a Growing Mosque Faces a Wave of anti-Muslim Backlash - The New York Times",
+      "date": "2026-12-11T19:48:51Z",
+      "source": "The New York Times",
+      "source_domain": "nytimes.com",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQRlg2aFBfM1p0cUxDdVE1WW52UV95NXJLRWVGcndOVE5UcnZReTRXT3FUVG9tRmVZRmlmX3p3LS1OcmhZay1lemdOZkx6V2tyVi0wYVZLYS1XWFE1SjlsckhkX0JQNlVQVVkzTVlsWjNzbnc0SHg0NWxLNTVLOHBFTEFwZ3RmZnM?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "In Georgia, a Growing Mosque Faces a Wave of anti-Muslim Backlash \u00a0\u00a0 The New York Times"
+    },
     {
       "title": "Opinion | The fiscal cliff is so close. Congress has two options. - The Washington Post",
       "date": "2026-12-11T19:46:57Z",
@@ -25,6 +415,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "Cyberattacks are hitting state agencies. Many have lost grant funding for web security \u00a0\u00a0 AP News"
+    },
+    {
+      "title": "White House to proceed with hearing for Fed's Cook despite lawyer's objections - Reuters",
+      "date": "2026-12-11T18:55:41Z",
+      "source": "Reuters",
+      "source_domain": "reuters.com",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNOFV6ajJXdjZOV1ZrbFJ1WlZVOXlnVHdEcUdRSUp4QzFvaGNFbzAwMC1DeVpQNHlDVXBmUEhiZGpmWThsOGtad3FuWkVWMmJzM2RYOUV4Z0pTdVB5Rlcwb19MSFBqdm56OXNIdVUzaWM3REtJT01PXzE5UXk0RXpaNVRxRDhESlpmRVhtTlhkYjQ1NEc5YjZxOFNpSXN6QU5FT2RYejZNV0R1OUxOWl8xYmNZckJURWlLdGo2X3ZQNA?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "White House to proceed with hearing for Fed's Cook despite lawyer's objections \u00a0\u00a0 Reuters"
     },
     {
       "title": "Pakistan warns US of threat from 25 militant groups operating from Afghanistan - AP News",
@@ -137,6 +537,16 @@
       "summary": "Appeals court rules Pentagon can\u2019t punish Mark Kelly for urging troops to refuse illegal orders \u00a0\u00a0 AP News"
     },
     {
+      "title": "From 1776 to 2026 - WSJ",
+      "date": "2026-12-11T17:37:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5Gam5UTXFrR3RWS2RFbTlnblgtc3dIUUQ3Y1l5NHpzSlA3UmhYSXFITm9VQ1RYR3dPbE9HTVpBNFh1NWxUVGNqNnRPZXNPd3dYNzlseFZoNkFsaWhzbWVENTdzY2djNHh3TFNmbVFPUlVCUEk?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "From 1776 to 2026 \u00a0\u00a0 WSJ"
+    },
+    {
       "title": "Senators are on the clock as they try to avert a possible government shutdown - AP News",
       "date": "2026-12-11T17:35:00Z",
       "source": "AP News",
@@ -147,6 +557,16 @@
       "summary": "Senators are on the clock as they try to avert a possible government shutdown \u00a0\u00a0 AP News"
     },
     {
+      "title": "Health Care Roundup: Market Talk - WSJ",
+      "date": "2026-12-11T17:29:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9kVE5WekhialFqVFFrU1NvdU01a0JTcWJjX0RDOEZwY3BXNlF0VDRxZC1GczlxajRBc0dxQWFnTVNtbEZLRzQwZ296QXEwRlExWlVUb0llTFJSMHJsYjdRQVhfX20wT1FFb3BFbFhpZ2NXSGV0VnhNbQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Health Care Roundup: Market Talk \u00a0\u00a0 WSJ"
+    },
+    {
       "title": "Celebrities, politicians and tech leaders appear to have been caught up in a huge passport hack - AP News",
       "date": "2026-12-11T17:29:00Z",
       "source": "AP News",
@@ -155,6 +575,36 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "Celebrities, politicians and tech leaders appear to have been caught up in a huge passport hack \u00a0\u00a0 AP News"
+    },
+    {
+      "title": "Nvidia stock boost from the return of Jensen Huang is short-lived and just about gone - AP News",
+      "date": "2026-12-11T17:24:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPQmlYX28zMzhBd2NpdjYwa3hQRDBtWmxkNmswOWpUUTIzeW9ib19ESDhIdFQ5eXB1R09BbXJ0dy1kR0xoeGNCVkZxRmdHTmh1TXVQZ3IydXpJZHk1M2dmSUNPV1RCQURpdkZHY1ZMdUFTb045alpmM2FEU0lZYUIxQ3VZanJEZw?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Nvidia stock boost from the return of Jensen Huang is short-lived and just about gone \u00a0\u00a0 AP News"
+    },
+    {
+      "title": "Japan announces record defense spending to build up its military - AP News",
+      "date": "2026-12-11T17:20:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNcDE3NWgteGlzTGFSMjljUDNfRzZfRjgwTkRLdEU3QkMwLVd0aGI3UE1oam9qaWRRWG5IblE5elNDQWVyOENZX2tGeW1jMHFfV3ROQV80SEdCdDZWaUFSVG10UkRqenhzMTcyazV5TUoyNEtsdlRSa1FXY2FwemRkMi1vZmtOWDdDbjVNVlNTNzNBaDR4bWc?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Japan announces record defense spending to build up its military \u00a0\u00a0 AP News"
+    },
+    {
+      "title": "Disney Seeks to Renew Jimmy Kimmel Deal, but Wants to Slash Costs - WSJ",
+      "date": "2026-12-11T17:18:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPdkZjcEQydEdXeTZqUzVRdkk1RzZtazJJdFh5XzBvZjNmVTM1RGtYb3I2bTlnWFE5akhEYlNOQjYxbGdFZllzWUJGalZ6ZXREU0gyUVhFbndfaW96eDBlRThrZ1Z5R2ZiNnRYX2JFQ005OHVBdzRzWlFpN1JmYjJ5aTdGb1EzVEE3Q2xIcGtiQy1BV0lPalJ5TE9oQmd4eTZZRmlLZ2stbFlRRHJ2?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Disney Seeks to Renew Jimmy Kimmel Deal, but Wants to Slash Costs \u00a0\u00a0 WSJ"
     },
     {
       "title": "Fox says they lost U.S. TV rights to the men\u2019s World Cup in 2030, opening door for Netflix - The Athletic - The New York Times",
@@ -187,6 +637,26 @@
       "summary": "Fed may need to get more aggressive if inflation worsens, Goolsbee says \u00a0\u00a0 Reuters"
     },
     {
+      "title": "Lisa Cook\u2019s Lawyer Raises New Concerns Over White House Hearing - Bloomberg.com",
+      "date": "2026-12-11T16:44:15Z",
+      "source": "Bloomberg.com",
+      "source_domain": "bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZDNPTHBaRjRONlNWOHhrN3pCUkEtRWVZVDZlcnlYMXBURXluQjVHM2I3a1dJTkVHM3huMkpESWo1MWpUMlpMdjVNVTVzYjZoTExrWm1xM050VmZxZTZBS1JTYjF3WTk0eU9wbEM3Y2tzNDJFRUpRRWpmb09ZWUdwSHNNNTZyNVlxU29WaTdCREwxRE5ISV9EY2x0UFY4dUpnVzYzQ0VNdWxtaE95bDlZT1pqRGY?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Lisa Cook\u2019s Lawyer Raises New Concerns Over White House Hearing \u00a0\u00a0 Bloomberg.com"
+    },
+    {
+      "title": "Spy Novels: Smiley Returns - WSJ",
+      "date": "2026-12-11T16:33:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBVOUVLRFZnU1B4M05OcEhNdlV4N1BnUnljTFB4cklSeXBqNXR3MUpFMDFWVU5WMW9zV1VxU3V3VTBvampSbHk1a01ocVlSbTB0ZmRqdWp1UXRtME4yS1dsNmZTMTNzc1J1Qng1Z1Azd0YwV2VXUEhCaDBvSHB6UQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Spy Novels: Smiley Returns \u00a0\u00a0 WSJ"
+    },
+    {
       "title": "'Making a Murderer' subject Brendan Dassey asks to be released early from life prison sentence - AP News",
       "date": "2026-12-11T16:32:00Z",
       "source": "AP News",
@@ -195,6 +665,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "'Making a Murderer' subject Brendan Dassey asks to be released early from life prison sentence \u00a0\u00a0 AP News"
+    },
+    {
+      "title": "Latest US military strike on a boat accused of smuggling drugs in the eastern Pacific kills 2 people - AP News",
+      "date": "2026-12-11T16:31:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNM1B5Rl9YS2dBVkphOVY3MHJoRGpnWmhXenJPUUtXLTl4MnlsYXhqMzlIZWVsLW8xcVdFYUlDb1NPVFdNU1BzaVJqQlRQaUt6cl81MkVodlVCdHdpb2FjaGlfVTNRV0hVRUJIbl91a3VVeFBSdHhSV29ENEJ2eXh0aHpHYXU0RXlNZl9xSk9SMXUzbnZJSGx1OFlXbl94NDBLR1l0X3Jwai1COXptV2l5RGxzTjc?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Latest US military strike on a boat accused of smuggling drugs in the eastern Pacific kills 2 people \u00a0\u00a0 AP News"
     },
     {
       "title": "US Senate Democrats probe Trump's use of $300 million TikTok settlement for arch - Reuters",
@@ -225,6 +705,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "Donald Trump Jr\u2019s 1789 Capital receives $94mn loan for first real estate project \u00a0\u00a0 Financial Times"
+    },
+    {
+      "title": "Germany's lower house passes care reform, fuel price cap - Reuters",
+      "date": "2026-12-11T15:57:45Z",
+      "source": "Reuters",
+      "source_domain": "reuters.com",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPcjMyc3VQVTRVRzh2WXRqSWNrQ2dzc1dxZkUzZjhTR2VjNi1NQlVrLUxjU284a1hGVmlnWXVrcmhjYklfRmpabHRjQy1Ub1lHVnhJN183b0o4dFhBb0h4SjVBSWo3YzhGTVNEZUV6Q2hDaUZEdlZ2R2pEd1VNbVBiWWdGc2RGV2N6VEZiRzJTUll0bmNrc29LMDdrNDBSdmdYUGd5UUJaVUVhdw?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Germany's lower house passes care reform, fuel price cap \u00a0\u00a0 Reuters"
     },
     {
       "title": "The House passes a 5-year farm bill with rare buy-in from both parties. Senate action awaits - AP News",
@@ -287,6 +777,16 @@
       "summary": "Too Much of a Good Thing? Ireland\u2019s Rapid Growth Exposes Its Vulnerabilities \u00a0\u00a0 The New York Times"
     },
     {
+      "title": "Austin developer's first Colorado student housing project lands $40.25M site near CU Boulder - The Business Journals",
+      "date": "2026-12-11T15:25:00Z",
+      "source": "The Business Journals",
+      "source_domain": "bizjournals.com",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNOXNoV2JtYmtGeW1FTHh0dkx1WDVwOGVrcjVIZ2FTTzJfZndZTTd2OGxFaUJaU1o2RVNpQ0tpSmtmZko2NzBOMDFkS1JOektSLXZ2UERoUjk2dkhnLVE5THBOcUtmR01BV3lTbzl3RzJuYzBDOFMwR09mQklyb3E5UVNPZ0FWdUhDMENQYlRRcHQxSUgydUJma29wSFM3QzdqOGVrRWhzZw?oc=5",
+      "topic": "general",
+      "region": "Boulder",
+      "summary": "Austin developer's first Colorado student housing project lands $40.25M site near CU Boulder \u00a0\u00a0 The Business Journals"
+    },
+    {
       "title": "Community Associations Experienced a Decline in 2025 - Eye On Housing",
       "date": "2026-12-11T15:05:33Z",
       "source": "Eye On Housing",
@@ -315,6 +815,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "What do players have in mind for NBA Cup prize money? A truck \u2018to tow my other trucks\u2019 - The Athletic \u00a0\u00a0 The New York Times"
+    },
+    {
+      "title": "Week Ahead for FX, Bonds: Deluge of Rate Decisions, Key Data in Focus - WSJ",
+      "date": "2026-12-11T14:34:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNOHZETTRMOTVRNlVJSEtudVpFaDY2QXVxdjF1cGF3U1dyZEZNR3ZrRVZRVnowZzdRVlp3Q2JsUUYyMnhYTlFxNWxucEZwLWRnMlJvWXBOUHVFTWZmQXdxM3oxTEhFbjA0VzBFa3hCd3hqcy1ERWlYSFRqczFUTTFBZ1JOYVMxLThsQUlTQWx0MER5ZWN6YjhnRTRWMGxDbDhPWWpNc3pn?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Week Ahead for FX, Bonds: Deluge of Rate Decisions, Key Data in Focus \u00a0\u00a0 WSJ"
     },
     {
       "title": "SRS Real Estate Partners Brokers $8.8 Million Sale of Single-Tenant Retail Property in Colorado Springs, Colorado - Shopping Center Business",
@@ -355,6 +865,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "Donating to Charity Has an Added Bonus This Year: A Tax Deduction \u00a0\u00a0 The New York Times"
+    },
+    {
+      "title": "Novo Nordisk Chair Steps Down from Role Overseeing Foundation - WSJ",
+      "date": "2026-12-11T13:38:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNSGR3Q3NSQlFwcGEwbWt2NlBkaXM2UW5mMjY2S0RYVk1jUUVRZ0FiM0NyRUdYdUhIbnU5OUdIYnNMQnZIcHZkMmdmNzZVa3VBNXB3bTFIeUxzM3E5d1ZNUlhIZVA5WFNoZGFlZm4yRTc2VWZ1WlFnZG5yV2ZoWDRrQTBnbDNucWloT05Mb0pGdld2bFF1SFc0Yjd5RzM1Ylg3b1lWU1ZOQQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Novo Nordisk Chair Steps Down from Role Overseeing Foundation \u00a0\u00a0 WSJ"
     },
     {
       "title": "The Travel Stats Frequent Fliers Would Love to Forget - WSJ",
@@ -427,6 +947,16 @@
       "summary": "Iran threats loom over ex-Trump adviser John Bolton's impending prison term \u00a0\u00a0 Reuters"
     },
     {
+      "title": "Why the AI Age Is Sending Readers Back to the Unabomber - Bloomberg.com",
+      "date": "2026-12-11T12:18:56Z",
+      "source": "Bloomberg.com",
+      "source_domain": "bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOcDFIUUFpOGJlTlVKN29yUkdkRFp6YVdQUDdOb1ZQOEdSUm9NVDJXeHEyZWFCM0hqNWswRmk1VnlScTlqNkZkaWk3WFFpWkloeDd1M2tGRTB6WUhWREdMTTlMenFHMElscjF2c3kyQUtCVUNLbHR1eHBTb3lvR3dXQUVjNDRITmRRcjhvQWN2em5UWDU4bENpTzFqenl1OFZyUFJCN25UZE5qbkg0OHNYcVlFakg?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Why the AI Age Is Sending Readers Back to the Unabomber \u00a0\u00a0 Bloomberg.com"
+    },
+    {
       "title": "New York\u2019s Challenge to Amazon May Serve as a Model for Other Cities - WSJ",
       "date": "2026-12-11T12:05:00Z",
       "source": "WSJ",
@@ -435,6 +965,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "New York\u2019s Challenge to Amazon May Serve as a Model for Other Cities \u00a0\u00a0 WSJ"
+    },
+    {
+      "title": "Amazon\u2019s new climate target raises some odd questions - Financial Times",
+      "date": "2026-12-11T12:00:02Z",
+      "source": "Financial Times",
+      "source_domain": "ft.com",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQYjZYV2g0Q3pZWUprTUJVV25iTGlnMDc5QUEyMEg5MWhOM0VBTDIzUkJSU1dsZVlsYVdrNWVDRGNScV9HWnh2aUZpazF5UkpYdlV3anIzWWFGZ01XWEdvZFF2d1VhTURnemYtLVdfdEo2ekduTnVjdlBXTXA1Zm90Y1ZLMng?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Amazon\u2019s new climate target raises some odd questions \u00a0\u00a0 Financial Times"
     },
     {
       "title": "Daily Use of AI For Work Is Limited, OECD Survey Finds - WSJ",
@@ -455,6 +995,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "The CEO Is a Total Dork. That\u2019s Good. \u00a0\u00a0 WSJ"
+    },
+    {
+      "title": "Chinese Companies\u2019 Confidence in EU Declines, Business Group Says - WSJ",
+      "date": "2026-12-11T11:18:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWktfbE1Na0dyVTdxWlZCSTYxVngwbmNCYWtNSndUVE1EeFR6MUx4YnVhREdTR21pM2hYWkpfRFZ6UFhwOUZNZWxVNGdRekJmc19nOE14Q2RORWNXbFRNWUI1ZnV2OG1ZWjdsV2FYaVh3c0swbDVRS0t6MElHdVJTcmgwTWJrQ0RlNDBmU01ZLUxnZ1RkNTJtb0wyMzE2aVA5R1pwR05CcEU?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Chinese Companies\u2019 Confidence in EU Declines, Business Group Says \u00a0\u00a0 WSJ"
     },
     {
       "title": "Ca7riel & Paco Amoroso\u2019s fresh take on Latin music goes global - AP News",
@@ -495,6 +1045,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "The Newest Social-Media Side Hustle: Attacking Big Brands in Undisclosed Ads \u00a0\u00a0 WSJ"
+    },
+    {
+      "title": "Thai prime minister survives confidence vote after opponents accuse him of abusing power - AP News",
+      "date": "2026-12-11T09:16:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUHdMMlplTVd0enZHWkgzanZIN3d6ZmRrcGFCMWxLM0REMEhLdXUzaFFQUzhTTmFLNmJVVnoyU3ZwRnhnZVZveHpIVlBHMHFITWt6YUhkMVRGV3l6RTJEVlFiQVRRVmV6VGgwdVFic1pRQURPWTV5akVMR3ktaFByT1BPT2ZQYXUzS2FtWnhkTEI2emhDaUp1QTVhUEZCaXJzQkE?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Thai prime minister survives confidence vote after opponents accuse him of abusing power \u00a0\u00a0 AP News"
     },
     {
       "title": "Gold Headed for Weekly Loss on Hawkish Interest-Rate Outlook - WSJ",
@@ -577,6 +1137,16 @@
       "summary": "Man Utd are heading to Vietnam: Will the world\u2019s biggest football stadium be ready for them? \u00a0\u00a0 The New York Times"
     },
     {
+      "title": "U.K. Economy Stalls Despite AI Momentum - WSJ",
+      "date": "2026-12-11T07:52:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1HdkFLV2NSUFpNeV9USjNPYmRwSENyaTVzN1UzczF3akw3TlZzZ1dEWlhCam0ydXRRbk5tX3ZzUzQwMExOc3ZReHdyRXk2Zmk5cUpoaktlRjVaQmYzZ0RqenZSaWRqRHU2SWF6ZE5DNEpzbXo5dkE?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "U.K. Economy Stalls Despite AI Momentum \u00a0\u00a0 WSJ"
+    },
+    {
       "title": "The days of BOJ's 'magic' guidance for markets may be numbered - Reuters",
       "date": "2026-12-11T07:38:12Z",
       "source": "Reuters",
@@ -585,6 +1155,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "The days of BOJ's 'magic' guidance for markets may be numbered \u00a0\u00a0 Reuters"
+    },
+    {
+      "title": "El Ni\u00f1o remains dangerous, but meteorologists are split on whether it\u2019s strongest on record - AP News",
+      "date": "2026-12-11T07:28:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNa0w0VTVvVVFhdlRjbmp0SU8taDhuRTRqTjFXZnRsMndtQjNGZW1UVEltUDlkcHltSTkyczJKeHNYRC1UVmR4bGE3WmY0NFpmYWpVREFGN293bFZ6azZpUzFUeVVjd0FpOGt0WDBhbkx4ZEJwSUxHTDI3NDBIY2thbmFmVlJHZ0prQk1NQjYzeVROeW5CQmh1ZzVKYk44VGM0Snl6WTNSZw?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "El Ni\u00f1o remains dangerous, but meteorologists are split on whether it\u2019s strongest on record \u00a0\u00a0 AP News"
     },
     {
       "title": "Defense policy bill would block Trump\u2019s \u2018Department of War\u2019 rebranding and push for Iran war details - AP News",
@@ -617,6 +1197,16 @@
       "summary": "Malaysia says US-blacklisted MSFusion has no approval to operate data centres \u00a0\u00a0 Reuters"
     },
     {
+      "title": "The release of a lantern into the sky at a Thai festival among moments of joy captured in AP photos - AP News",
+      "date": "2026-12-11T05:23:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPY0RtYnZLLTlUYUJiUGo4REFGSFhsbTh2bmhocEhBNHJ4SW5uRXhNa01RZkw0MWVPTXBlLVFNMzcxZ3JjUEIxNTk0S2FVeE1YOEMwXzFKR3FFZ0lWd3N4bWVOYmlkQUcyOXlWN2xIeGNxc1g0SzRtM1pqNExaZkh6TkhuemNRSHN3S2dZTDJNM0NSQTlQZGxBd205a1JCWmJYVWxPd2Rrb0ZsWFhDdWNXZjBZMHB1c1lsRlRpQ0p6LWx2U1I4VWhoNDF4OTlDRWxVdGc?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "The release of a lantern into the sky at a Thai festival among moments of joy captured in AP photos \u00a0\u00a0 AP News"
+    },
+    {
       "title": "Trump Calls China\u2019s Xi Jinping as Friction Emerges Ahead of Meeting Next Week - WSJ",
       "date": "2026-12-11T05:17:00Z",
       "source": "WSJ",
@@ -635,6 +1225,16 @@
       "topic": "affordable_housing",
       "region": "Colorado",
       "summary": "Affordable housing in WA is aging out of federal program. Bellingham units are safe \u2014 for now \u00a0\u00a0 Cascadia Daily News"
+    },
+    {
+      "title": "Movie Review: \u2018Ink\u2019 is a crackling tabloid drama about the origins of Murdoch\u2019s media empire - AP News",
+      "date": "2026-12-11T05:01:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQbGtjaGhtN01xZ1FYZ19GX0hDMXdaM2ZUck9HVUlVb2xmR1FMUTJfanJTSkNkUVU4MFhuaWFJNGd3eTlURGVvOHdldno3bnF2U1Mxb1RPUjBJR1p4dDE2RzRhVXkyYUt6cWRVTWVqTG9heTgzZHB1LWtBUTRxb2ExYjdXQW1JcTlVZzNZNERGaldWQQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Movie Review: \u2018Ink\u2019 is a crackling tabloid drama about the origins of Murdoch\u2019s media empire \u00a0\u00a0 AP News"
     },
     {
       "title": "520 Irish Dr, Fort Collins, CO 80521 - Realtor.com",
@@ -677,6 +1277,26 @@
       "summary": "Teesworks scheme \u2018has driven investors away\u2019, government figures say \u00a0\u00a0 Financial Times"
     },
     {
+      "title": "He Couldn\u2019t See Her. She Took His Hand Anyway. - The New York Times",
+      "date": "2026-12-11T05:00:16Z",
+      "source": "The New York Times",
+      "source_domain": "nytimes.com",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQSlplRDRvNnhFWXRnQVA1aUNpR3NNOWZ1RWRTOFRXdkVLeGxScHJqSlFaTEFHd0drd1RZb3RMZ05WRDNXcFdSbHlhUExGeXlIdW9pUjVXVVhFdzdGTHp3NU1jMVhTTUV0YW94U1dKazlkUXkxVU56bzRrYlJ5aUNpVzdwcHdjazJG?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "He Couldn\u2019t See Her. She Took His Hand Anyway. \u00a0\u00a0 The New York Times"
+    },
+    {
+      "title": "BYU coach Kalani Sitake, CFP not worried about field conditions for playoff game against Indiana - AP News",
+      "date": "2026-12-11T04:33:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaWk0OXhqM3ZQRjdzRXFRMXlWdFZ4a2RVdXZ2S0d6Nk90M1JQUGFmazhfOHRfTm5rODhWdVB4QmU2UVhFdFRXT3VPbXZsbFc3dFFPS1RZZ2F5ZHUzUDAwRzMwMWVfU0NpRmZBMm1fSDZscVlvSUJTWmh4ODh6cGFiYXlxcmEwbXlJVnVhOGE1OXRYX3lyOUE?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "BYU coach Kalani Sitake, CFP not worried about field conditions for playoff game against Indiana \u00a0\u00a0 AP News"
+    },
+    {
       "title": "Wake Forest's Jake Dickert signs a 6-year contract to take over as coach at Michigan, AP source says - AP News",
       "date": "2026-12-11T03:41:00Z",
       "source": "AP News",
@@ -695,6 +1315,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "A $12 Billion Manufacturing Plant Faces Delay After Texas Audit \u00a0\u00a0 Bloomberg.com"
+    },
+    {
+      "title": "Israel\u2019s new government looks very different from Netanyahu\u2019s - The Washington Post",
+      "date": "2026-12-11T02:56:12Z",
+      "source": "The Washington Post",
+      "source_domain": "washingtonpost.com",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxONjdNczRYN1ZaS1pJR29LVDFLbWNoQUlFZXQ5a2h2VDB2a1RiRjlvbVB2YzJoLVdzWno1b1lmNU1Xc1pFU3ZiYkNnSjF3SmFCZllZT09oc2hlV0xjQVkyRlR1V3FlbXF5QVBpS1dQWDA4YTZ1UjJ0dEljcmpqdUh3YzIzM3hlWUprc21wU3docWhhSlFWQV81ZmNQS0s4VTltQ0FmM3pSTnFBUQ?oc=5",
+      "topic": "rent",
+      "region": "Colorado",
+      "summary": "Israel\u2019s new government looks very different from Netanyahu\u2019s \u00a0\u00a0 The Washington Post"
     },
     {
       "title": "\u2018Timberlake\u2019 Revisits Pop Star Drama as Music Documentaries Boom - WSJ",
@@ -777,6 +1407,16 @@
       "summary": "Korea\u2019s LS to Supply Rare Earths to US as Defense Demand Surges \u00a0\u00a0 Bloomberg"
     },
     {
+      "title": "BAE Systems to Service U.K. Typhoon Fleet Under New $5 Billion Contract - WSJ",
+      "date": "2026-12-11T00:09:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNajI1S0xieVQyZ1RicVlwcjNJS204NmJ2TDU4V0xSYkpFNFc4b2tsSW4xTks4Y0dxTDFqdnhWZk54VHctVi1vbVNTdWdzcWs5R0JsTnVMSUpPbm5KTFRKMC0wWDM3bDg5YVRPNXZiSU9OZkVKT19kSVFMd1UySEZVZUc1bTlkdkM0WXd6S0hYb2lGUFFxNEppaGFhV2Y0d1VSeTJ0b3JENUR2Zk0?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "BAE Systems to Service U.K. Typhoon Fleet Under New $5 Billion Contract \u00a0\u00a0 WSJ"
+    },
+    {
       "title": "The State Theatre one of three sites up for affordable housing development - Leader-Telegram",
       "date": "2026-12-11T00:04:00Z",
       "source": "Leader-Telegram",
@@ -807,6 +1447,26 @@
       "summary": "US regulators to scale back systemic risk designations for non-banks \u00a0\u00a0 Financial Times"
     },
     {
+      "title": "Legislation designating Tulsa\u2019s Black Wall Street national monument heads to Trump\u2019s desk - AP News",
+      "date": "2026-12-10T23:24:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPNmZrdzhGbFRwN1RoZDhHb3NaRVJ1Rl9mMm1LMXhYLUV4bUl4QVgwVVN6ZlNYTnl3a3VfWG5SQ2RTRDVOZTVXZlZzXzlXVVlpRGpVQk8yeHBBMl9QTHU5UkNhblJBTkI3V3FSQjkwVk0yZkJ6SEQtdGlKb0cwdjYyUFFOdG9OSHowakYwLUtCX2xUdEVHYklfc0NSNTJaZF9vV0xVTGRRX0pGTUY0LUNj?oc=5",
+      "topic": "policy",
+      "region": "Colorado",
+      "summary": "Legislation designating Tulsa\u2019s Black Wall Street national monument heads to Trump\u2019s desk \u00a0\u00a0 AP News"
+    },
+    {
+      "title": "Former California political aide sentenced to 2 years in prison for campaign fund theft scheme - AP News",
+      "date": "2026-12-10T23:20:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUEEwX3dIbll1LTRzU1RaS1NqeElMaHJfTHhxWk0xWkdab3E0dHk4VC10VGlnZ2dNLVFtMC1Vc1B1TnN2MFpBYU1mMjhDaXpvNU5IRC1RRDZWdW5HOUU2OURESUJaMXUyeG1NM1FqeVVUeDhwb0dzSVNkbk4zN1M1bDJweWlCYVlrZjdPS3FOWWlwRkRGQ0E2T0U5VDFCV2pKRHkyT2RocE1aNVZwa1EwVFZR?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Former California political aide sentenced to 2 years in prison for campaign fund theft scheme \u00a0\u00a0 AP News"
+    },
+    {
       "title": "Mamdani Tax Plan Renews Focus on $15.5 Billion Bond Dilemma - Bloomberg.com",
       "date": "2026-12-10T22:46:09Z",
       "source": "Bloomberg.com",
@@ -815,6 +1475,26 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "Mamdani Tax Plan Renews Focus on $15.5 Billion Bond Dilemma \u00a0\u00a0 Bloomberg.com"
+    },
+    {
+      "title": "Opinion | Hasan Akbar Awaits His Execution Date - WSJ",
+      "date": "2026-12-10T22:41:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBrQVI3U2hNeU1iZjdTRHA0emtuQVlOUjc5R2t4ZXcwLUlIa0wwTnpEU0pFZDVsT3E2NXZZSFdyTGFpU3VkRDhZSmxSZ2dYV3BNRFowdnQtQUprOVpsSVlzbUtkbW4yRHJza3VyTFY3Q2J5TEdOVGI0aFlTM1JsVDQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Opinion | Hasan Akbar Awaits His Execution Date \u00a0\u00a0 WSJ"
+    },
+    {
+      "title": "Opinion | An Old-Fashioned Christmas With the Kinks - WSJ",
+      "date": "2026-12-10T22:38:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQUXVBU0ItbTY5WWFLNlpZekV0cmxOMTFfQVQybTNoSi1LbFFCREhQemxCOTJlOERMd1YwSVM5MUtyWmVaZ3RxbHZNMkJDNUFyQ3ZWWWZZR0wxRkZRemdWQU5GS29XUGp4elZyanJFRC1oVllWZ3czZVJISDJhaGhtRjVObnM?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Opinion | An Old-Fashioned Christmas With the Kinks \u00a0\u00a0 WSJ"
     },
     {
       "title": "Imane Khelif tells AP she returns to the ring with restored mental health for professional debut - AP News",
@@ -827,6 +1507,16 @@
       "summary": "Imane Khelif tells AP she returns to the ring with restored mental health for professional debut \u00a0\u00a0 AP News"
     },
     {
+      "title": "Prosecutors Charge UFC Fighters With Rigging Contests for Gamblers - WSJ",
+      "date": "2026-12-10T22:14:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNTGh2VE13NlhmOE13elVYeWo2VVRyb2pmaXQ1dGI3UGRYM1dkMi1BeVFwZy1lYVM5czNTX2F0cVJZUkRlRjlpQ2t1MTdadEtFckh6Z2xZZkltajNzaGJBeUNQZlN6UkRIbm5YMXU5RFp4ZkUwaG56blhGbWpIbWNJMkFUdTlsa1g2Mm5XdUlpaHVuZkxTYW1YMzQxckxCckc4N3N4NWpB?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Prosecutors Charge UFC Fighters With Rigging Contests for Gamblers \u00a0\u00a0 WSJ"
+    },
+    {
       "title": "Venezuela Earmarks 41% More Spending in 2027 on Higher Oil Flow - Bloomberg.com",
       "date": "2026-12-10T21:55:20Z",
       "source": "Bloomberg.com",
@@ -835,6 +1525,26 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "Venezuela Earmarks 41% More Spending in 2027 on Higher Oil Flow \u00a0\u00a0 Bloomberg.com"
+    },
+    {
+      "title": "\u2018Jean-Michel Basquiat\u2019 Review: Netflix Tries to Pin Down the Painter - WSJ",
+      "date": "2026-12-10T21:45:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUk5WcW5fOU9KQ2RFWFppRHRLRTRXMC1QUzZnUzZCejBKLVZPOUc5ZUhIUUt6a3FYS25XSHkyLW1MN1RSRnI0RnVTZFIwckdlZF9IVVVpekVGdVZkV1Nwbjd6QXVxV3FYb1p1WE5DTHYwU1Q3X0IzRXdsZjRlVnhxYTNHMGlUdW9rLXhEdk9md2Q0NXZFNTZXSU9fRW5jRDRWVDJxbjZ2QW10YnktSjZuZWVNTTlFTXk0M0E?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "\u2018Jean-Michel Basquiat\u2019 Review: Netflix Tries to Pin Down the Painter \u00a0\u00a0 WSJ"
+    },
+    {
+      "title": "Orsted's Sunrise Wind project off US Northeast coast generates first electricity - Reuters",
+      "date": "2026-12-10T21:34:00Z",
+      "source": "Reuters",
+      "source_domain": "reuters.com",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSm1YcHF3bVNZRFJmRFBiMGN4eUNrMzk0YXk1UW1ac1lwZk9tVjBJOGVEbU5lMzlCSDZReEVHOE4yTzRQeGIzeWliNnIxekFscUFrSzNNR0szeGtISUpFSjNHcW1jV3dsYzlDN2tCbF9nYU9CMm1RaGdibmNmUm1JUW5VcTB2cU9nVDNwMDYwbjJHYVdNZjNDemhUSWZYRk96a3Q0bjJmaE11ci01Um1ycFFuZjJCYTlxUU9QWmoxVFdlOVFSbUw1cTdDcVA?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Orsted's Sunrise Wind project off US Northeast coast generates first electricity \u00a0\u00a0 Reuters"
     },
     {
       "title": "Nscale\u2019s Data-Center Pause Sparks AI Selloff - WSJ",
@@ -855,6 +1565,26 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "Caterpillar Shares Drop as Nscale Pause Raises AI Trade Fears \u00a0\u00a0 Bloomberg.com"
+    },
+    {
+      "title": "\u2018Rose\u2019 Review: Sandra H\u00fcller as a Soldier With a Secret - WSJ",
+      "date": "2026-12-10T21:23:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNmJCQm85NjlEQW1IMTJXa1l4enlWTUdoMEtKSF9oY2xrMkR6a3JJQklkNVo0NE96eEN6dHlmc004T3U4aDN0X0gwNFo3VTdVelZTd25Ic2RlMGkyaHVBeTY1RGloWWl3TFlyM0F3X3k0bTF2UG9tYTlPaF9kN2JicjkxOWxZX3B5MVJFazNqUVQwS2VvTzB6bUQ1VkplR2Zj?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "\u2018Rose\u2019 Review: Sandra H\u00fcller as a Soldier With a Secret \u00a0\u00a0 WSJ"
+    },
+    {
+      "title": "UN proposal confirms exit of Lebanon peacekeepers, puts off decision on future support - AP News",
+      "date": "2026-12-10T21:11:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNQWctRWpieU5fXzhDUC1NaWl1bFZUS1ZuOHhKcThqQkNZZVhQOUdkLWtqQmtuTl9TS0dpYjhCaW5iRjRxTy14WGtST18wYnp6YUJiTU1IaEJTVUdIbG9Va0c5dEk2M09GbUtjaWFZX2lQamdQSkRUd0NyUWtCZXlGN1BiOFpHMHVacVZtRlpuN091NVY5d0hxU0ZBOVlfSGtQMzl6bi1YVl9JNHBTclE?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "UN proposal confirms exit of Lebanon peacekeepers, puts off decision on future support \u00a0\u00a0 AP News"
     },
     {
       "title": "Alberta Paves Way for Data Centers, But Leaves Some in Limbo - Bloomberg.com",
@@ -917,6 +1647,26 @@
       "summary": "The average US 30-year mortgage rate rises to 7.23%, its first increase in three weeks \u00a0\u00a0 AP News"
     },
     {
+      "title": "Nscale board considers selling off flagship West Virginia site - Financial Times",
+      "date": "2026-12-10T19:29:53Z",
+      "source": "Financial Times",
+      "source_domain": "ft.com",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNlRCdkxaN19JMFlBSjU0bFFOajBRUU9RNlhlMVNLd2dDZ0lUSWNQOE05Rkg4VUhGVUdNcHVhckNyUGM4bkZSTVNiYURuNXNyMmpuMDVmZzJWVm5SUXdsMDZnZ0swakVJd0c0YWt2UnlXc05WVG80aFFmbWZEaEI5Y3U5Vjk?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Nscale board considers selling off flagship West Virginia site \u00a0\u00a0 Financial Times"
+    },
+    {
+      "title": "Hollywood Presses Lawmakers for Federal Film Tax Credit - WSJ",
+      "date": "2026-12-10T19:16:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVEZLTnpaTFdmSXVNanlBREZYYlgteFZxbFNyOEdjeE1mbWdXUFBXanVHNE81aklyU2JxWXZ4cUkwcHB2MXhqOEhVbnpLeFhMRkhzYkh6Y2VyRk9iNEwzaVdwdWpXY01ZYk1BaVBTMmVOTXQtUXNDRjUyQm9tSk9wZzJzSGFxWXlIZ1RSVkF4dm14VVAxd1Vvb2J1YlR0X2Z0Znc?oc=5",
+      "topic": "affordable_housing",
+      "region": "Colorado",
+      "summary": "Hollywood Presses Lawmakers for Federal Film Tax Credit \u00a0\u00a0 WSJ"
+    },
+    {
       "title": "Trump vows a crackdown on violent crime and says killers have \u2018scrambled\u2019 brains - AP News",
       "date": "2026-12-10T19:12:00Z",
       "source": "AP News",
@@ -927,6 +1677,16 @@
       "summary": "Trump vows a crackdown on violent crime and says killers have \u2018scrambled\u2019 brains \u00a0\u00a0 AP News"
     },
     {
+      "title": "\u2018Ink\u2019 Review: A Danny Boyle Drama of Murdoch\u2019s Media - WSJ",
+      "date": "2026-12-10T18:59:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOY2FVUUs2a1RONDVrQTVMRkpPSmhFUFhfaU9nZk04cF9qVGdSUzJpQU1IdmNIWVRoVXAtVkhSbEstSGlpeUl4bVNSWldTa2NoV1JnY0pwUE5LdEJqQjN3V3diLTVJS082dFc0bjRCbEhMWENORS1kNFliZmF1OUVSdzIxZ3FiMXJSVWtFbUVFaktJdURtV1A2OGpvWQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "\u2018Ink\u2019 Review: A Danny Boyle Drama of Murdoch\u2019s Media \u00a0\u00a0 WSJ"
+    },
+    {
       "title": "Toll Brothers Announces New Luxury Home Community Coming Soon to Wolf Ranch in Colorado Springs, Colorado - GlobeNewswire",
       "date": "2026-12-10T18:46:18Z",
       "source": "GlobeNewswire",
@@ -935,6 +1695,16 @@
       "topic": "general",
       "region": "Colorado Springs",
       "summary": "Toll Brothers Announces New Luxury Home Community Coming Soon to Wolf Ranch in Colorado Springs, Colorado \u00a0\u00a0 GlobeNewswire"
+    },
+    {
+      "title": "Toll Brothers Announces New Luxury Home Community Coming Soon to Wolf Ranch in Colorado Springs, Colorado - Yahoo Finance",
+      "date": "2026-12-10T18:46:00Z",
+      "source": "Yahoo Finance",
+      "source_domain": "finance.yahoo.com",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPY3l5M2U1b0VxdzlrbDktNkZDZ1Ntd0ZqMkE1QUJDS3lJX1p4UkdoSFYwRERkRUd4MWNMeEtEMTNFczliOVVORGkwQWpRdFlmVGZTTGhzaVlyM1lxcEdCWExqV19xM0hOcmJDbXhWV2tUSWdwUU9LdHgyM2lmQVM0VGRJeTJLQ0czOUNMUmF0VktvanRJUkIxbnJmZ3Z4Zw?oc=5",
+      "topic": "general",
+      "region": "Colorado Springs",
+      "summary": "Toll Brothers Announces New Luxury Home Community Coming Soon to Wolf Ranch in Colorado Springs, Colorado \u00a0\u00a0 Yahoo Finance"
     },
     {
       "title": "Wall Street banks secure contentious capital win as Fed finalizes overhaul - Reuters",
@@ -987,6 +1757,16 @@
       "summary": "US Labor Department says it's investigating AI-assisted attacks that hit state unemployment systems \u00a0\u00a0 AP News"
     },
     {
+      "title": "From 'love contracts' to legal risks, Nvidia\u2019s CEO saga puts a spotlight on workplace romances - AP News",
+      "date": "2026-12-10T18:14:00Z",
+      "source": "AP News",
+      "source_domain": "apnews.com",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOcFdKTV9FS01hb3RvV0xWTG1fVEh6NkJWTk1PdXlSRGFjd2hZTUNZN3EtMERrYjJjSlFqOWZwVC1udkFidUc0NFBsNmlvaXBEeFQ0VE5FS3ZfSGRva09NU0hyREpKSG5WUWszNV9oZ0F4VTdMSVRsUXh1eUs5RmNVbVFubGFidFdHTnZ6MGp4VEl4dEFoY04yTWhQTW5iUEVUMTh6RDB3?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "From 'love contracts' to legal risks, Nvidia\u2019s CEO saga puts a spotlight on workplace romances \u00a0\u00a0 AP News"
+    },
+    {
       "title": "The Latest: Israel\u2019s Knesset debates whether to form Eisenkot\u2019s new government, ousting Netanyahu - AP News",
       "date": "2026-12-10T18:03:00Z",
       "source": "AP News",
@@ -995,6 +1775,36 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "The Latest: Israel\u2019s Knesset debates whether to form Eisenkot\u2019s new government, ousting Netanyahu \u00a0\u00a0 AP News"
+    },
+    {
+      "title": "Waves Are Crashing Into California\u2019s Most Coveted Coastal Real Estate - WSJ",
+      "date": "2026-12-10T18:00:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTWE5eXNnWGZpVjNvamJMbnI1Y3Btd1hydWlUaGtPVWJ4NWFxakVRbllhQUpQTWZsN2w0NGI4czZuQ0dEV2F3SlZXeHk0d1RSejRjcmxkWFA0clQ5TVZMaWxIWVBTUjMtOXdXeUlZN2hTTWFGZ0pVbU0yX1kxMzJhZnVxZHNSRFo3X0UycGR0aUpFNFgtM3o0TjgwZkUxbkg0a2tqN0dNT1o1WnBBT045YW5JZV9reEZPTndPWDFydlZUVUE?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Waves Are Crashing Into California\u2019s Most Coveted Coastal Real Estate \u00a0\u00a0 WSJ"
+    },
+    {
+      "title": "Fire Injures Three in Beleaguered Manhattan Tower - WSJ",
+      "date": "2026-12-10T17:50:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNQXRCN3JzYXd4OTROR1lfYmI4Mk9Lc2JrMmpraXJZdTYwamJmVTZMX0gyNFdtbmNzTS02d1BqVlBoWUsyYXppSVQtMWxteTdkTXYtNzBJWEtxOThrZnFjdTFiY3hrWFRzOERIT2hJU1ZEQWkyOFNNWVZZcU9Fb1NWdlNiak9Hb0xmRjg4a2t2UQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Fire Injures Three in Beleaguered Manhattan Tower \u00a0\u00a0 WSJ"
+    },
+    {
+      "title": "Silicon Valley\u2019s Epicenter Misses Out on AI Real Estate Boom - Bloomberg.com",
+      "date": "2026-12-10T17:49:19Z",
+      "source": "Bloomberg.com",
+      "source_domain": "bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNU3JUVHh3elpWTFBVVzVBN182eklBblJRLTR1ZWFFYUZ2ZGdDZk5ZeWNROWFUSDJfNU5KZk9NSjZjSWxldWExTFFyZHFqY1IyS2xhU195Skx6TkxPSHhCb244REtfVmtjR0JheF9CdkFieTR5MlR5LWdJbFN1M1dadHprY0JwUEJ1WWh6UnBDeDNCaEoyZ1huSC1GZFpXby1hZGh0MmR1N3d3Mm4zWk8tLWwxTXY?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Silicon Valley\u2019s Epicenter Misses Out on AI Real Estate Boom \u00a0\u00a0 Bloomberg.com"
     },
     {
       "title": "Putin boasts about Russia's position in Ukraine and nuclear arsenal in his year-end news conference - AP News",
@@ -1085,6 +1895,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "CPI Report Live Updates: Inflation Edges Down \u00a0\u00a0 The New York Times"
+    },
+    {
+      "title": "European shares slides lower after hawkish Fed; tech, chemicals weigh - Reuters",
+      "date": "2026-12-10T17:25:34Z",
+      "source": "Reuters",
+      "source_domain": "reuters.com",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNM3RFa3BoOHR6VmZ1RVMybGFoYUFrcUh5bHlsdWgxQXR6Q0laeTRUbl9WczJLM3Q1V1VJU3RidFhTcWxCUG12Uy1OQi10MThTcG8zUWNKZnJRUTFuRUUtbXNHMWcyU0thdXJxdUdaS3hZZTBpMXVLTEdYNFl0eFdGcEFVV1VqYmJQTUJkUnhkN2ZNU0FLR3lPVGxwTGRCcUpOd2d1TktnZEhZQQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "European shares slides lower after hawkish Fed; tech, chemicals weigh \u00a0\u00a0 Reuters"
     },
     {
       "title": "Inflation Holds Steady in November - Eye On Housing",
@@ -1237,6 +2057,16 @@
       "summary": "SpaceX Clears Key Hurdle Toward $50 Billion Arizona Data Center \u00a0\u00a0 Bloomberg.com"
     },
     {
+      "title": "JPMorgan Leads $335 Million Loan for New Grand Cayman Resort - Bloomberg.com",
+      "date": "2026-12-10T16:38:02Z",
+      "source": "Bloomberg.com",
+      "source_domain": "bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNd0VsNkFMT1JNTC1KMUJfOHlLb1ZoYWFrVUh1angwYUNLUHlLUGlMREt1VDVRT2FGbG1iVGtpX09BbHFwVUJrN0JieWVMUFFGbE9mMGc4WDNNWVRQNS10bm1MR0wxaEs0by1RM1c1dlBXdWYtWXFfMzdmbG9tVVFMeFAzWWFQeEdnNkhqYVVjcXVaQTctMzhJbnQ2UmpKUXlCWEc2bFhYM1JxV0ptZnNZ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "JPMorgan Leads $335 Million Loan for New Grand Cayman Resort \u00a0\u00a0 Bloomberg.com"
+    },
+    {
       "title": "Deflated Thune Drops Megabill Plan, Easing Path to Avoiding Shutdown - WSJ",
       "date": "2026-12-10T16:34:00Z",
       "source": "WSJ",
@@ -1255,6 +2085,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "Police suspect dissident republicans behind letter bombs in England and Northern Ireland \u00a0\u00a0 AP News"
+    },
+    {
+      "title": "Treasury Yield Curve Flattens as Markets Brace for Fed Hikes - WSJ",
+      "date": "2026-12-10T16:25:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxONDlYMDI0d1JFaHBpU1FwZk1LZ2J5dHRuZS1JNjZIX1VIVkgzSjRXMExtcVdNZmxhSU9zTEtMamRuWm9aYU95SUNpc25aeWkzTnprU0tGUVdmYTN5NnprRnZsOTJlSmlLU0tyai1JSjFzc2NCNmowY2o1bzhJbUlCUw?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Treasury Yield Curve Flattens as Markets Brace for Fed Hikes \u00a0\u00a0 WSJ"
     },
     {
       "title": "Essence Festival of Culture moves to Atlanta in 2027 after 30 years in New Orleans - AP News",
@@ -1587,6 +2427,16 @@
       "summary": "UnitedHealth Bets on AI to Reshape Litigation \u00a0\u00a0 WSJ"
     },
     {
+      "title": "Mortgage Rates Today, December 10, 2026: 30-Year Rates Remain 7.33% - WSJ",
+      "date": "2026-12-10T14:23:07Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPOS1EOHBvaUJXU2xwS055RE1OZ0NFTzQ1UG0ybERBejVZbld4S0pYYlJKUWJEZkhLRGFHaEEwSHhLMVlwcGZKd1ZYTkQ2eUkwazVSUUVUdmxlQkVhY3dsdXRMVTl5V3h2YXByZ29XcE5wcWRSal9veDB2eFB0aTIzc2hXaUtMbEdlNlNzbl9R?oc=5",
+      "topic": "market",
+      "region": "Colorado",
+      "summary": "Mortgage Rates Today, December 10, 2026: 30-Year Rates Remain 7.33% \u00a0\u00a0 WSJ"
+    },
+    {
       "title": "Thomas Markle to be arraigned in Los Angeles on child sex abuse material charges - AP News",
       "date": "2026-12-10T14:09:50Z",
       "source": "AP News",
@@ -1707,6 +2557,16 @@
       "summary": "Kevin Warsh\u2019s New Challenge at the Fed \u00a0\u00a0 The New York Times"
     },
     {
+      "title": "Universities must embrace AI, not reject it - Financial Times",
+      "date": "2026-12-10T12:51:26Z",
+      "source": "Financial Times",
+      "source_domain": "ft.com",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOU3BURDAyamF1VEdzcWEwblQ2UURlX2gza0JQMXJERXJEU05pMUF0NmF1WWVOUkstRlhOanFjUlNnUm5UVndRM3YxRlBKaUpHTkowOXpUNGwxSW40czlDNkNYNTFaUS1DUzdCUE44cGdpakYyeXRTWUFHRDl6N1pDSzd4TXE?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Universities must embrace AI, not reject it \u00a0\u00a0 Financial Times"
+    },
+    {
       "title": "The Fed Hawks Take Flight in Unison and the Market Claps - Bloomberg",
       "date": "2026-12-10T12:35:22Z",
       "source": "Bloomberg",
@@ -1737,6 +2597,16 @@
       "summary": "Neon signs are disappearing. One Denver craftsman is working to ensure they endure \u00a0\u00a0 AP News"
     },
     {
+      "title": "Harley-Davidson Electric Motorcycle Spinoff LiveWire Files for Bankruptcy - WSJ",
+      "date": "2026-12-10T12:18:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOY1BCRmpJTFZWMzBKMktVUG1TRGxFTWFhY3Q5TnBCS2JrancyTm9PbkFtUEhHVWM1aW51WExUdUxlUkdpWVQyOXhzaEZEOWpNUmpmbHVaekgxLUYydEk3OTNwV3dHaHRJM0pfZ1NEQmhqb1B0cGpfaExIWDRnaWQwY1NESy1XdHRRZVBzSHVHT2Y0OXVFOS15VDhR?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Harley-Davidson Electric Motorcycle Spinoff LiveWire Files for Bankruptcy \u00a0\u00a0 WSJ"
+    },
+    {
       "title": "Construction Begins on Pasadena Affordable Housing Development Along East Colorado Boulevard - Pasadena Now",
       "date": "2026-12-10T12:13:31Z",
       "source": "Pasadena Now",
@@ -1755,6 +2625,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "New York Advances Bill to Regulate Amazon Deliveries \u00a0\u00a0 WSJ"
+    },
+    {
+      "title": "Good Idea at the Time? US Regrets Over China\u2019s WTO Entry 25 Years Ago - Bloomberg.com",
+      "date": "2026-12-10T12:09:58Z",
+      "source": "Bloomberg.com",
+      "source_domain": "bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPaDR6OXdvZGw4bGhRWDZ2V2xnWjFnTmtSLTVIVmRfWmp0eGNFTzdyekVlU2h1dTI0QmN4VHozbXhBTjZCT1k3eXJ5YUYwVVFUT3BfNlpGQ3hlMXBzSjMzRWQwLThzVXV3cHZ1RDB0U0U2SS14LXpOc25ZOUZKNXU2UVZjMU0zZkFUVHc?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Good Idea at the Time? US Regrets Over China\u2019s WTO Entry 25 Years Ago \u00a0\u00a0 Bloomberg.com"
     },
     {
       "title": "Homeowner Mobility Hits Record Low, Pulling Down the National Rate - Joint Center for Housing Studies",
@@ -1785,6 +2665,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "COMMENTARY: AI is forcing the Fed to break things \u00a0\u00a0 Reuters"
+    },
+    {
+      "title": "Britain says trade pact with India must fully cover whiskey exports - Reuters",
+      "date": "2026-12-10T11:43:11Z",
+      "source": "Reuters",
+      "source_domain": "reuters.com",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNendYeHNrWEVxOTJMbVB3SHB4SVllT2gxSUdudU1CUjNnalo2M2dNUFhlZkdpTjVMMVMwLUZwclZ4M0tnRnJUMUNQTlBmTTJ0OEg5dlJkamxicExNOEVUZ1h5cTlxc0J6b2lZM21xNVBWMjdRTjBKNGlIQks4VmRWSUNxTzNEelZHdmNWVzhJeUY3eE1lUHBiSWQxeFdoaUlUMUZESnRlSDRfc2lFX2tCenVKZ3JoUQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Britain says trade pact with India must fully cover whiskey exports \u00a0\u00a0 Reuters"
     },
     {
       "title": "In Limbo - The New York Times",
@@ -1827,6 +2717,16 @@
       "summary": "PODCAST: The Fed holds its ground \u00a0\u00a0 Reuters"
     },
     {
+      "title": "College football All-Portal team: Who have been the most impactful transfers? - The New York Times",
+      "date": "2026-12-10T11:08:51Z",
+      "source": "The New York Times",
+      "source_domain": "nytimes.com",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZENyQTdtcmhNUVNjaDRGZ2JuTVVvUjY3VjhCT2tpdXhib3RkeGlYNWlJcFdCZFBObUhHRFFrelJLejVqdU9fTWdUV09KNW16dDFja1FoUWgxRGl3a1E0dld0Uk9GcExfY2x6eVdKSmQ0ZG9TemJDck1BdlVnamF6X1FSTXhtd0oteFBLeDZqLVpSdE45Q21z?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "College football All-Portal team: Who have been the most impactful transfers? \u00a0\u00a0 The New York Times"
+    },
+    {
       "title": "Capping Credit Card Rates Is a Dumb Bipartisan Idea - Bloomberg",
       "date": "2026-12-10T11:00:15Z",
       "source": "Bloomberg",
@@ -1847,6 +2747,16 @@
       "summary": "A first drive of the ultra-rare Bizzarrini Aperta Lusso \u00a0\u00a0 Financial Times"
     },
     {
+      "title": "The Highlights the NBA Doesn\u2019t Want You to See: Blatant Traveling Violations - WSJ",
+      "date": "2026-12-10T11:00:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9RQkNCNWhyclM1ZmhPYWtxY1JTbVQwc1pXWi13Wl9KRktLZ1Y4RGtidDh0el9CZjhNNmJJTnloWFFGRHBxM1czLUJKekNVOTMyVW1hLWpRTk1uci1WUUl3ek81ZThVSW0wVm9NakNmcDUwejB0NjdZMlRxSQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "The Highlights the NBA Doesn\u2019t Want You to See: Blatant Traveling Violations \u00a0\u00a0 WSJ"
+    },
+    {
       "title": "Inflation Eased in November, but Price Increases Remain Widespread - The New York Times",
       "date": "2026-12-10T10:43:46Z",
       "source": "The New York Times",
@@ -1857,6 +2767,16 @@
       "summary": "Inflation Eased in November, but Price Increases Remain Widespread \u00a0\u00a0 The New York Times"
     },
     {
+      "title": "Do High Interest Rates Actually Bring Down Prices? - The New York Times",
+      "date": "2026-12-10T10:43:20Z",
+      "source": "The New York Times",
+      "source_domain": "nytimes.com",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOdVpoY3Z0X2Z1dzJMMGg2MHM2T1UtcVl0MlBWREhTdm40NW0xaXZIWk56d1NSNDA5T1NrUE5aMjNvUi01QVdWS25WRDVZUXBLeGdSUm13U1F0bE5VenN3SEdvRy1aaXdqVExhdnQxcEdmM083SUFZUVRYS0VUNG9IRnB0RVd6QnFmdFhEdlEzdmh5aTg?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Do High Interest Rates Actually Bring Down Prices? \u00a0\u00a0 The New York Times"
+    },
+    {
       "title": "Attacks by militants in northern Mozambique displace more than 54,000 people, UN says - AP News",
       "date": "2026-12-10T10:21:00Z",
       "source": "AP News",
@@ -1865,6 +2785,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "Attacks by militants in northern Mozambique displace more than 54,000 people, UN says \u00a0\u00a0 AP News"
+    },
+    {
+      "title": "November US container imports were second-highest on record, Descartes says - Reuters",
+      "date": "2026-12-10T10:05:44Z",
+      "source": "Reuters",
+      "source_domain": "reuters.com",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxORGhfLThmTUhobVQ2WFctdldwSUlnSEZ6UjVCSnZPb2dSYTk1U2IwbXk3LUJsdl80d2RvbE12MFVhUGRBWWctcEJqQ1hudll0MktFSUhtTk8tN20yWTdSQnZ1cnRKaVl2Vk1heUhpeElHVjdRUkt6S1dlSVB2bWhkdXF5UWlBMnRSVnNtdUV2V1FKbUJTTVk5NF9WTEc4clhJTkt6NnJOM3lKdThzV1l6ZUFHNXRuZVhVam9FZ052aG1CZ1NFWjVPWlJ0MDA?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "November US container imports were second-highest on record, Descartes says \u00a0\u00a0 Reuters"
     },
     {
       "title": "Malaysia targets 'phantom' data centre demand as AI boom strains power grid - Reuters",
@@ -1987,6 +2917,26 @@
       "summary": "Senate will take up House bill to fund government before shutdown deadline \u00a0\u00a0 The Washington Post"
     },
     {
+      "title": "Japanese same-sex couples vow to fight for marriage equality as Supreme Court sets March hearings - Reuters",
+      "date": "2026-12-10T09:11:00Z",
+      "source": "Reuters",
+      "source_domain": "reuters.com",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOV0htT3FzZFBwbzl2YTBGeUtfVVFPSU1FZFdIbGhhVHVmOV85OC1ZT2JJYUM2T3RaOW9PeEtOT1BZbnBIYlZvZ2d5NXFORDFsY2RFMUw5aHZnOUd4b0piUGQ0THNFWVY2RDhSWUY0d3BOYWtoZG5rVVR0SkZPVUlTbXUyZS1jOUF0bXBRVnM3NUtmRHV0T1lMdVZMOEg1ek8tQVlZTlpabEhka2R6WGhvRVdkSWlDb0dnbjVkdQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Japanese same-sex couples vow to fight for marriage equality as Supreme Court sets March hearings \u00a0\u00a0 Reuters"
+    },
+    {
+      "title": "European Indexes Fall as Tech, Bank Stocks Weaken - WSJ",
+      "date": "2026-12-10T08:37:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPVHhkQU5RMjFmY2VLWmM4Mzdib0tKNl9uaFdudFlEVzVXb3YtU2FpVi1UeEhhLTh1Q0thLVlBOHhldWVMSWR0TlBqbzRadHhvWFJ4a1hPbEhHRHVscFE2ZVczTEJ2aXR1c1F3U3lhMWxxR0tzc2VoczdVdWNrb0dkczE4YXJOdw?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "European Indexes Fall as Tech, Bank Stocks Weaken \u00a0\u00a0 WSJ"
+    },
+    {
       "title": "Vietnam defense expo showcases domestic weapons as Hanoi seeks to reduce reliance on Russia - AP News",
       "date": "2026-12-10T08:26:00Z",
       "source": "AP News",
@@ -2085,6 +3035,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "Welcome to Manchester, the city rebuilt by Abu Dhabi \u2013 and now under a cloud \u00a0\u00a0 The New York Times"
+    },
+    {
+      "title": "Munich Re Expects Net Profit to Fall Next Year - WSJ",
+      "date": "2026-12-10T07:01:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWHYtU3RGSnJKb3IxODB4UDZjYkdlZWRmdk1nXzh4RURURXhCZkh3QUpxVG0xMVVHeUl3TXlkNGxSQmhFQzNHUy1FZmtLVVBqbW9xbDg5VXgzVHY5eGx4aGdzNjluUUN6RG95N0pBTVNSX1JyOENiVy1sTGJnOHVXVEVpSW5qdEdrazMwRDU4MmVVUnBZM1NKbA?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Munich Re Expects Net Profit to Fall Next Year \u00a0\u00a0 WSJ"
     },
     {
       "title": "What to know as Israel's parliament is set to vote on a new government that would replace Netanyahu - AP News",
@@ -2297,6 +3257,26 @@
       "summary": "Stocks slide and dollar surges after Fed signals further rate rises \u00a0\u00a0 Financial Times"
     },
     {
+      "title": "The Fed Bets It Can Slow the Boom Without Breaking It - WSJ",
+      "date": "2026-12-10T02:16:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOYWM2MmJ2VzFla0xfVm1yR01zUzhBTElQaHF3cGJ4UjU2d3A5Qk9tcjNERHRwNVFGWV9QQmgzcnpjTHBITjVfREVVaHdpaTl2X3ZaSnhfcmNoUGdkaDdMU1kwVy1nUVFtRERHLUkySWttN2tmMWhSRlNoWlRRWmhsbEZndC12R1Q3MUk3bVktdWdhWTZxelh2UHp6Q0ZIMTJVakg5dFZRb1RCdw?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "The Fed Bets It Can Slow the Boom Without Breaking It \u00a0\u00a0 WSJ"
+    },
+    {
+      "title": "Exclusive | USDA Starts New Probe Into Two Brazilian Meatpackers, JBS and National Beef - WSJ",
+      "date": "2026-12-10T01:56:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOWEIxYnNuS2FZSWpOeUFOOEluSzM1MWIzT2p3bWdvTUlFRnItZzJESnhwYjN5S1pCX21NM3JEdGRsX0RHbmpibXc2MFI5Z1BqemJ6NGttbVN1MW5kVl91bDBRcTE5VkIzQnA2NngzNjI4NmxreURUSmRkTnl1aDJXNzBxam83eEZmemgxUGdSVVUtSHB1?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Exclusive | USDA Starts New Probe Into Two Brazilian Meatpackers, JBS and National Beef \u00a0\u00a0 WSJ"
+    },
+    {
       "title": "Colorado Springs ranks in bottom 10 housing markets for 2027 - NewsBreak: Local News & Alerts",
       "date": "2026-12-10T01:50:10Z",
       "source": "NewsBreak: Local News & Alerts",
@@ -2367,6 +3347,16 @@
       "summary": "Far from her shrine in Mexico, Filipino Catholics honor Our Lady of Guadalupe ahead of her feast day \u00a0\u00a0 AP News"
     },
     {
+      "title": "A 'Word of Thanks' from Next: Helping kids in Denver public housing have a wonderful holiday season - 9News",
+      "date": "2026-12-10T00:43:00Z",
+      "source": "9News",
+      "source_domain": "9news.com",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNdVVuY3VGcWxES2VQNWl6aGJyU09jaU82OVlJR3RIREhxV1gtOXd2S2VBTnA2ci03UnpCVWFFT1FBTVZ3LXp1NFdUUlRGX1dLUjBNWWxfYW1nV0pXTDlTYk5lV2ZCQXdXanRhRy04YTZWT0lKTVlvaHhyMW1ad0dUc040WC0yQU95MUsyaXRYcFFPSEF5aFl5eW1rTUt1c2YxVUp6WlFjVmdPclVOcjhxOEhydDRkaE50bjQ2bkpwRlJuMTJ5?oc=5",
+      "topic": "general",
+      "region": "Denver",
+      "summary": "A 'Word of Thanks' from Next: Helping kids in Denver public housing have a wonderful holiday season \u00a0\u00a0 9News"
+    },
+    {
       "title": "Falcons quarterback Penix is placed on IR and will miss at least 4 games with left shoulder sprain - AP News",
       "date": "2026-12-10T00:41:00Z",
       "source": "AP News",
@@ -2395,6 +3385,26 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "Fidelity Fund Hunts Bargains in China, Indonesia to Beat Peers \u00a0\u00a0 Bloomberg.com"
+    },
+    {
+      "title": "\u2018Lobster Salad-Gate\u2019 and the Etiquette of Asking Your Boss for an Expensive Lunch - WSJ",
+      "date": "2026-12-10T00:18:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOcWpzVXJjYnFXTlZXdUM0ZW9Edjd0R3FwRFYtX0g1VGJNcGl3Q0U2VGdJUl9WckktRDUxX1dvc1VTT2QxR0RlU1BYLUF6NkJfVXl3VWQwb0Y5TTR0aXlOSERwZVdNTG0wV2UtN2VXajlENU5VNWZ3bkRaTzVXbFJtOHh4Qlo?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "\u2018Lobster Salad-Gate\u2019 and the Etiquette of Asking Your Boss for an Expensive Lunch \u00a0\u00a0 WSJ"
+    },
+    {
+      "title": "Sen. Bill Cassidy Has No Regrets for Trying to Remove Trump - WSJ",
+      "date": "2026-12-10T00:12:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOcG1CMHNjTmllbUpNSHVYcWZ3TkNYX2dxVl9mb3pYY3lZZWoxYU1JYk1nV2NHRk1mc1hrbHg5OFk3MTBSTU1Oc3o4UjNtclM5N3R2MnZSNmRSdGdDQV9GRzBYdzZBeTlYZDI4eE52LWNkek9sNGJpTXdrNUUydDA3dFhkZXMyN0gzTjU4a2RqRFhqd3I3Qzc4OEtSWmJsVTdUZGdSVjdkc1B2R28?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Sen. Bill Cassidy Has No Regrets for Trying to Remove Trump \u00a0\u00a0 WSJ"
     },
     {
       "title": "Josh Allen refuses to let coach take blame for Bills' shortcomings, saying he hasn't been himself - AP News",
@@ -2577,6 +3587,16 @@
       "summary": "Opinion | The Working Man\u2019s Interest Rate Hike \u00a0\u00a0 WSJ"
     },
     {
+      "title": "Opinion | Spain\u2019s Tax Turnaround Opportunity - WSJ",
+      "date": "2026-12-09T22:36:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE13NzVhTEx2ZGNPcDBMYXZpQm1adlFHckhLN3UyNjNiaGlscHZkdERERDA3YXh6dTZldERCX2NISHJDMnh6VGMzaG9qSlRXNmRJSnFodGRES2ZMa2FqWHg4d3pZMUlpd0dQMlhaREQ1X0JWenQ2ME5yRWZB?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Opinion | Spain\u2019s Tax Turnaround Opportunity \u00a0\u00a0 WSJ"
+    },
+    {
       "title": "Man charged with killing small town Minnesota police chief as community mourns his loss - AP News",
       "date": "2026-12-09T22:23:00Z",
       "source": "AP News",
@@ -2617,6 +3637,16 @@
       "summary": "Princess Diana\u2019s iconic black \u2018revenge dress\u2019 sells at auction for $7.2 million \u00a0\u00a0 AP News"
     },
     {
+      "title": "Opinion | Iran\u2019s Regime Isn\u2019t Dead, but Neither Is It \u2018Resilient\u2019 - WSJ",
+      "date": "2026-12-09T22:05:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQcE9CaDhXLTgwNExhOUhtSTg0Z3pOYXVfeHh5ZVU5dHJRN3VOdVozSE1LZjNaZDdWdEdrRFEtTEJfLUFRS19UQTlkQ2VQWm4taWpYd0lIbWJlLTZoU25wSFNHRmlyN0gwQzcwZDFPeVVDUG1MS3FISkxIUENLUnMtaW5DYWdzZ3NPZWstYlJVMUk?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Opinion | Iran\u2019s Regime Isn\u2019t Dead, but Neither Is It \u2018Resilient\u2019 \u00a0\u00a0 WSJ"
+    },
+    {
       "title": "'Dune: Part Three' review: Villeneuve's spicy but scattered finale - AP News",
       "date": "2026-12-09T22:01:00Z",
       "source": "AP News",
@@ -2647,6 +3677,16 @@
       "summary": "New Orleans announces new event replacing Essence Music Festival of Culture after fallout \u00a0\u00a0 AP News"
     },
     {
+      "title": "AI has created an invisible governance crisis - Brookings",
+      "date": "2026-12-09T21:57:38Z",
+      "source": "Brookings",
+      "source_domain": "brookings.edu",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNS0lFdjVMdHFneEs0djd0OTRORjFyM2JKQ01na0c3OVdHci00Qml4Qm5xdzhRTDRCLU9NQVVSQU9hcmRMdE1YUHV6OURTWHdvZXFhdXBsRTFrRmVybkxKU0JNVHZ2NzU0c2VyZEtUeG5PX1UtWXhyTHhyVzYtMHp0a3hrS0lIaTkz?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "AI has created an invisible governance crisis \u00a0\u00a0 Brookings"
+    },
+    {
       "title": "Federal Reserve defies Trump with interest rate rise and \u2018hawkish\u2019 projections - Financial Times",
       "date": "2026-12-09T21:48:49Z",
       "source": "Financial Times",
@@ -2675,6 +3715,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "Study finds retraining the brain could help those with chronic pain \u00a0\u00a0 NPR"
+    },
+    {
+      "title": "What higher fed rates mean for your wallet - NPR",
+      "date": "2026-12-09T21:39:28Z",
+      "source": "NPR",
+      "source_domain": "npr.org",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOOTAwMHROT2lJdmNnLUhXQndEUWlzTjVaSGgweklRQklEZV9McWVGZWVHRldscGlUUEdSWG9zMDZnWUlKakJZdjk2SVdnVDYzZ2lneU9GdTdWd24xRTdqa21Fa3RkbDlHWnlQMGUtWm9JRVk3RmNPYTRMUkx3XzFqSW5JdFIwcU1nTmtYQzEtdDM?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "What higher fed rates mean for your wallet \u00a0\u00a0 NPR"
     },
     {
       "title": "LeBron James chose Philadelphia. The city is still getting used to it - The Athletic - The New York Times",
@@ -2917,6 +3967,16 @@
       "summary": "GOP Senator Hawley Presses for Moratorium on AI Data Centers \u00a0\u00a0 Bloomberg.com"
     },
     {
+      "title": "Opinion | In Funding the Military, Congress Needs to Choose the Future - WSJ",
+      "date": "2026-12-09T18:27:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPWThQZU5JT05VLVBibDQ5Sk5wOWxMbVhJbU9HVzFkREpFdElnRzBtcF9jVmdGVWJRNnBXX2xDZHdJT0ZmUUUzaHJLZXh3U3FIZFB0MVpnSnhSc3FlY1IxYzJkTjlGdHpYa2VSRmx4TlgxaURqbnp1YWkwcV80NzY5SGl5c0J3cEdXWnhaa2JBQUw5Vllqc0hXYVlFdE0?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Opinion | In Funding the Military, Congress Needs to Choose the Future \u00a0\u00a0 WSJ"
+    },
+    {
       "title": "Democrats are on the cusp of generational change as Schumer, Pelosi make way for new leaders - AP News",
       "date": "2026-12-09T18:16:00Z",
       "source": "AP News",
@@ -3115,6 +4175,16 @@
       "topic": "general",
       "region": "Colorado Springs",
       "summary": "SRS Real Estate Partners Brokers $8.8M Sale of KinderCare-Occupied Property in Colorado Springs, Colorado \u00a0\u00a0 REBusinessOnline"
+    },
+    {
+      "title": "UK Presses JCB on Report Diggers Shipped to Russia for War Use - Bloomberg",
+      "date": "2026-12-09T15:22:11Z",
+      "source": "Bloomberg",
+      "source_domain": "bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQenNSR1pQSlNDNUdQNGRUOVp6MzJoQWl4a2pXakJ3bHhhRmlGeGF4bHZUdTFSNk45dHlfRUN1OUxLS1g3aWFON3NRekdOd1Qtbll3OXBKZ09UbVVGcnhEMkNUd2JJaEZYeXF5N1k0cUNScGFYYTJ6b3Z1Tl9yT3JYZzM3cnhmWWpuS0FkS0hNdTUzeGE5a19PdGpyTFF0NHpiUHQ0a2pZaE81WmxwUV8yTDJxQQ?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "UK Presses JCB on Report Diggers Shipped to Russia for War Use \u00a0\u00a0 Bloomberg"
     },
     {
       "title": "US Existing Home Sales Plunge to Second Lowest on Record - Bloomberg.com",
@@ -3405,6 +4475,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "Bank of Canada widely expected to lift rates to 2.75% \u00a0\u00a0 Reuters"
+    },
+    {
+      "title": "Investors Are Fleeing the Hottest AI Stocks\u2014and the Selloff Is Getting Worse - WSJ",
+      "date": "2026-12-09T11:02:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPcWwwS0cyYXVfbjNUQ0VtdC1HS1hGVVdKcldZejZZZ3IxU2NRdXhrT0FwUEFNQ0pMTnRqM3AwOXdTRmRnY1lOYWZmeGQzQmx1bDk2Q013d3VzTm4xUjlYOEJtNmp6ajNjWGZxV0VkY01ROG81Q21pYVVSNGs3TGdCQWtpZTQxQmNNRG9kdnVmMVZLQTRwUkE3dDBWQzVSRlNSRGYxMmUtNFV6UVdTOTBtcGMzYw?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Investors Are Fleeing the Hottest AI Stocks\u2014and the Selloff Is Getting Worse \u00a0\u00a0 WSJ"
     },
     {
       "title": "College football All-America team: Jeremiah Smith, Colin Simmons and more - The Athletic - The New York Times",
@@ -3895,6 +4975,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "South Korean won remains undervalued despite rally to a two-year high, S&P economist says \u00a0\u00a0 Reuters"
+    },
+    {
+      "title": "Mamdani Seeks Tax Hikes on Wealthy New Yorkers and Businesses - WSJ",
+      "date": "2026-12-09T01:47:00Z",
+      "source": "WSJ",
+      "source_domain": "wsj.com",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVnp5Slhzd0pRb3cxZUFRZHdNUEdHa1RISDdad0cyOUt3TWhaTF9fdGg5aVVtV1EtaWFKb2pwNVpCNUljMHJhZWpzX1hnY1c4OTZ6V1VPRkdJMUxhUzFpSU1ObThZT1U1em5FM0tFc0dkXzlWU1YtbkVTeTlBYVZfWWtZaVoxNHE4LTc4RlQ4UkdnMmliSnAxVmV3SXFLSmc?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "Mamdani Seeks Tax Hikes on Wealthy New Yorkers and Businesses \u00a0\u00a0 WSJ"
     },
     {
       "title": "How ChatGPT helped Canadian school shooter plan an attack and avoid detection - NPR",
@@ -5335,6 +6425,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "Exclusive | Congressional Democrats Ramp Up Scrutiny of Elon Musk and Data Centers \u00a0\u00a0 WSJ"
+    },
+    {
+      "title": "States plan 2027 push to expand co-living, roll back roommate caps - HousingWire",
+      "date": "2026-12-07T19:17:33Z",
+      "source": "HousingWire",
+      "source_domain": "housingwire.com",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFA1UDVnZVdZVlg2SndobWtBY2pTcUJFVHctTkZuclFpOV9VYWp4Z2lqWEY4bkpFaEkwRi1MSFI5SkZuRUtMNF9ER1RiYW0wakdQanFYQzc3T2dGOUVFNDg3enhPNjhmYmNuaGZ1dFlrS1ZDbEFKRW5pYTFkR21Edw?oc=5",
+      "topic": "general",
+      "region": "Colorado",
+      "summary": "States plan 2027 push to expand co-living, roll back roommate caps \u00a0\u00a0 HousingWire"
     },
     {
       "title": "Focus: First Quantum takes steps to reopen Panama mine dogged by political, environmental concerns - Reuters",
@@ -22125,6 +23225,16 @@
       "topic": "general",
       "region": "Colorado",
       "summary": "White House replaces top cyber security official \u00a0\u00a0 Financial Times"
+    },
+    {
+      "title": "Fort Collins Planners Warn Water Access and Land Shortages Could Restrict Future Housing - The Longmont Leader",
+      "date": "2026-11-20T08:00:00Z",
+      "source": "The Longmont Leader",
+      "source_domain": "longmontleader.com",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPeWM3ZFVUSm5rcjM5aVlIVkNSbDRaSFNwbG43Wm9YN1p1dUdEVFdpelBFSF9WZGlvVUlVbGUzd3ZYbm54S2Q3Q2dxZlk2Z2VmNXNVcS1fWVAwb0d5M2k4bk9hcmdUSl90dVVPTDdRMXhhbWhtRGYzOHFrZjY2NDZyYWs3bERhU3J5Zm5oWHFhSXJTT1lTeHlTUWFkalFOQ2F4dTY5cGhzUkN2Y1hUU1FsZzN2ajljM2tnbG1RTVJ4SDRpV1FXSjhBal9IWEdOd0h2THVv?oc=5",
+      "topic": "general",
+      "region": "Fort Collins",
+      "summary": "Fort Collins Planners Warn Water Access and Land Shortages Could Restrict Future Housing \u00a0\u00a0 The Longmont Leader"
     },
     {
       "title": "Denver Activates Cold Weather Shelter - City and County of Denver - City and County of Denver",
@@ -62475,25 +63585,6 @@
       "region": "Colorado",
       "summary": "After Artspace Exits, Salida Seeks New Path For 1st and D Affordable Housing Project - by Mushfique Wadud \u00a0\u00a0 Ark Valley Voice",
       "source_domain": "arkvalleyvoice.com"
-    },
-    {
-      "title": "Jim Crow once had a presence in Colorado | Bob Loevy - Denver Gazette",
-      "date": "2026-09-13T07:00:00Z",
-      "source": "Denver Gazette",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOV3d3SFIyMVhvSTdMZEZkT1J5X3FyQUtuc0o3Y0RwMUJUcjVGWWt4NXAtQ3l0QzM0VXRhejBxRUw1TDRaenpTa3dOcjdMS1drTHVzdzk0SWpfWFhPMEFaa0dxSVJySlYyeFgtS1NnVGxCa1o2czVsbHVaS1BISlV3OXlKSk42MjgxdWYzY2RCaTdHaHJnbDNZ?oc=5",
-      "topic": "general",
-      "region": "Denver",
-      "summary": "Jim Crow once had a presence in Colorado | Bob Loevy \u00a0\u00a0 Denver Gazette"
-    },
-    {
-      "title": "Jim Crow once had a presence in Colorado | Bob Loevy - Colorado Springs Gazette",
-      "date": "2026-09-13T07:00:00Z",
-      "source": "Colorado Springs Gazette",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxONXRJWWlKb2pwZ1R3dWpmU2pIMFhSMzFLX2kwSk1KSDBmWVpMR2taQ0ZTSkpwRXdJRnBmSzdRU1VOdUNLbkhLWk5SV0JPVG8ydFFWMTRJeUpfcWJuWFU2QWh6SU5UbHpSRHFmcmtpTTVxSE5KeUhMNWhwZnd1eU1jQU1UVjZ5bUhaVmc?oc=5",
-      "topic": "general",
-      "region": "Colorado Springs",
-      "summary": "Jim Crow once had a presence in Colorado | Bob Loevy \u00a0\u00a0 Colorado Springs Gazette",
-      "source_domain": "gazette.com"
     }
   ]
 }

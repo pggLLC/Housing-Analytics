@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-11T23:39:26.633Z",
+    "generated_at": "2026-12-12T18:39:49.248Z",
     "root": "data/",
     "file_count": 2027,
-    "total_size_bytes": 251282305,
+    "total_size_bytes": 251363464,
     "kinds": {
       "json": 1978,
       "geojson": 35,
@@ -14,8 +14,8 @@
     {
       "path": "_qa-status.json",
       "kind": "json",
-      "size_bytes": 7511,
-      "mtime": "2026-12-11T06:34:25.624Z",
+      "size_bytes": 7512,
+      "mtime": "2026-12-12T18:32:54.064Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -400,8 +400,8 @@
     {
       "path": "alerts/alerts_archive.json",
       "kind": "json",
-      "size_bytes": 4257699,
-      "mtime": "2026-12-11T19:51:05.586Z",
+      "size_bytes": 4330278,
+      "mtime": "2026-12-12T18:33:14.481Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -409,7 +409,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "alerts",
-      "primary_array_length": 6367,
+      "primary_array_length": 6476,
       "primary_array_first_keys": [
         "title",
         "date",
@@ -425,7 +425,7 @@
       "path": "alerts/outlet-decisions.json",
       "kind": "json",
       "size_bytes": 5909,
-      "mtime": "2026-12-11T19:51:07.460Z",
+      "mtime": "2026-12-12T18:33:16.104Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -467,8 +467,8 @@
     {
       "path": "alerts/outlet-review.json",
       "kind": "json",
-      "size_bytes": 34337,
-      "mtime": "2026-12-11T19:58:29.576Z",
+      "size_bytes": 35136,
+      "mtime": "2026-12-12T18:39:46.219Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -476,7 +476,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "outlets",
-      "primary_array_length": 42,
+      "primary_array_length": 43,
       "primary_array_first_keys": [
         "id",
         "name",
@@ -492,7 +492,7 @@
       "path": "alerts/owner-news.json",
       "kind": "json",
       "size_bytes": 324,
-      "mtime": "2026-12-11T19:51:06.855Z",
+      "mtime": "2026-12-12T18:33:15.564Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -22575,8 +22575,8 @@
     {
       "path": "hna/local-resources-candidates.json",
       "kind": "json",
-      "size_bytes": 6696,
-      "mtime": "2026-12-04T15:56:06.688Z",
+      "size_bytes": 6703,
+      "mtime": "2026-12-12T18:32:54.217Z",
       "shape": "object",
       "keys": [
         "generatedAt",
@@ -42160,8 +42160,8 @@
     {
       "path": "policy/housing-events.json",
       "kind": "json",
-      "size_bytes": 150676,
-      "mtime": "2026-12-11T19:58:29.490Z",
+      "size_bytes": 150327,
+      "mtime": "2026-12-12T18:39:46.154Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -42171,7 +42171,7 @@
       ],
       "key_count": 4,
       "primary_array_key": "past",
-      "primary_array_length": 331,
+      "primary_array_length": 330,
       "primary_array_first_keys": [
         "title",
         "start",
@@ -43197,8 +43197,8 @@
     {
       "path": "policy_briefs.json",
       "kind": "json",
-      "size_bytes": 994674,
-      "mtime": "2026-12-11T19:58:23.865Z",
+      "size_bytes": 998591,
+      "mtime": "2026-12-12T18:39:36.312Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43210,12 +43210,11 @@
       ],
       "key_count": 6,
       "primary_array_key": "stories",
-      "primary_array_length": 709,
+      "primary_array_length": 716,
       "primary_array_first_keys": [
         "title",
         "source",
         "sourcing",
-        "sourcing_label",
         "source_domain",
         "link",
         "date",
@@ -43223,7 +43222,8 @@
         "programs",
         "places",
         "regions",
-        "also"
+        "also",
+        "summary"
       ]
     },
     {
@@ -43529,8 +43529,8 @@
     {
       "path": "reports/developer-url-health.json",
       "kind": "json",
-      "size_bytes": 27561,
-      "mtime": "2026-12-04T15:56:07.139Z",
+      "size_bytes": 31766,
+      "mtime": "2026-12-12T18:32:54.590Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43540,7 +43540,7 @@
       ],
       "key_count": 4,
       "primary_array_key": "warnings",
-      "primary_array_length": 64,
+      "primary_array_length": 81,
       "primary_array_first_keys": [
         "url",
         "status",
