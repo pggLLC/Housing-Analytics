@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T23:52:25.014931Z",
+  "generated": "2026-12-12T00:23:07.586212Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -5059,7 +5059,7 @@
     "data/hna/local-resources-candidates.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 6696
+      "bytes": 6703
     },
     "data/hna/local-resources.json": {
       "featureCount": 0,

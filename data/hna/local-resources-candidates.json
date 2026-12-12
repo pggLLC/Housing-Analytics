@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T15:48:12.035Z",
+  "generatedAt": "2026-12-12T00:22:15.289Z",
   "limit": 30,
   "placesChecked": 30,
   "placesWithCandidates": 9,
@@ -145,7 +145,7 @@
           "url": "https://www.cityofcripplecreek.com/",
           "type": "base",
           "status": 200,
-          "title": "Home Page | Cripple Creek, CO",
+          "title": "Cripple Creek, CO | Official Website",
           "hasHousingKeyword": false,
           "looksLikeColorado": true
         }
