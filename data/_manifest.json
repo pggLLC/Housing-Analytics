@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-12T21:06:35.381Z",
+    "generated_at": "2026-12-12T22:20:24.929Z",
     "root": "data/",
     "file_count": 2027,
     "total_size_bytes": 251364775,
@@ -1175,7 +1175,7 @@
       "path": "census-multifamily-co.json",
       "kind": "json",
       "size_bytes": 118702,
-      "mtime": "2026-12-11T23:39:23.913Z",
+      "mtime": "2026-12-12T22:20:21.995Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -1291,7 +1291,7 @@
       "path": "co-county-demographics.json",
       "kind": "json",
       "size_bytes": 49065,
-      "mtime": "2026-12-11T23:39:21.832Z",
+      "mtime": "2026-12-12T22:20:19.855Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -39487,12 +39487,12 @@
       "path": "market/zillow_co_metros.json",
       "kind": "json",
       "size_bytes": 109754,
-      "mtime": "2026-11-21T14:44:00.602Z",
+      "mtime": "2026-12-12T22:20:17.594Z",
       "shape": "object",
       "keys": [
         "zori_metro",
-        "median_list_price_metro",
-        "zhvi_metro"
+        "zhvi_metro",
+        "median_list_price_metro"
       ],
       "key_count": 3,
       "primary_array_key": "zori_metro",
@@ -39589,7 +39589,7 @@
       "path": "multifamily-inventory-co.json",
       "kind": "json",
       "size_bytes": 102932,
-      "mtime": "2026-12-11T23:39:24.002Z",
+      "mtime": "2026-12-12T22:20:22.064Z",
       "shape": "object",
       "keys": [
         "meta",
