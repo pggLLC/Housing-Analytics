@@ -21,7 +21,7 @@
 - Subsequent deployments `39d591cff48e110466540e5841a93fa2708f6cbc` and `2a5ff903258c56870aad47f18d2e62a82cfb9a97` reported failure. Live `index.html` SHA-256 was `1888355d…cf49ad`; the repository file at current main and at the latest successful deployment was `313cb306…c86beb`. The opening HTML and title match, but the file hashes do not, so the exact live commit cannot be confirmed.
 - Batch status: batches 1-5 partial; batches 6-11 not done. Most carry-forward findings still need live reconfirmation; J5 needs a fresh-session round trip; J6, J7, J10 and J11 have unchecked steps.
 - Commit `7a6c33b` contains batch 1. Draft PR #3374 is open, still draft, and must not be merged.
-- Batch 2 was saved in commit `f98f5b4`; batch 3 was saved locally in `a40de75`, and batch 4 in `021880f`. Pushing batch 3 was denied by the runtime, so the draft PR does not yet include batches 3–5.
+- Batch 2 was saved in commit `f98f5b4`; batch 3 was saved locally in `a40de75`, batch 4 in `021880f`, and the first Home check in `bd69c64`. Pushing batch 3 was denied by the runtime, so the draft PR does not yet include batches 3–5.
 
 ## Host tests
 
@@ -158,4 +158,104 @@ Live checks on 12 December 2026 at 16:56–16:58 UTC used separate named isolate
 | CP-03 | Home's owner-home-value card compares different household bases. | Home, `https://cohoanalytics.com/#/` | 12 Dec 2026 16:57 UTC, 1280 × 900, isolated context, direct entry. First screen labels the card “Owners” and says “the typical owner’s home is valued at $539,400, and the typical household earns $95,470 a year.” Exact live commit unconfirmed. | implemented / repair | High | medium: reproduced once in this run | Use a matching owner-household income or remove the ratio in the existing Home figure. |
 | CP-09 | Phone menu visual order differs from keyboard order. | Home shared header, `https://cohoanalytics.com/#/` | 12 Dec 2026 16:56 UTC, 390 × 844, isolated context, direct entry. Opened Menu: visually “Get help” came first. After focusing Close, successive Tab presses focused “Town or county”, “Build a deal”, “Learn”, then “Get help”. Exact live commit unconfirmed. | implemented / repair | Medium | medium: reproduced once in this run | Align the shared menu's DOM and keyboard order with its visual order, keeping Get help first on phones. |
 
-The inspected heading computed to Fraunces at 28px on phone and 36px on desktop; neither initial viewport had horizontal document overflow. These checks do not establish full standard compliance. The four phone menu groups were opened; their destination inventory and routes remain incomplete.
+The inspected heading computed to Fraunces at 28px on phone and 36px on desktop; neither initial viewport had horizontal document overflow. These checks do not establish full standard compliance. The four phone menu groups were opened; destination behavior remains unchecked.
+
+### Home header destination inventory
+
+Captured 12 Dec 2026 at 16:58 UTC by opening each desktop Home menu, then reading its rendered links. This inventories targets; it does not assert that destinations work. Paths are relative to `https://cohoanalytics.com/`. The public menu also has `https://members.cohoanalytics.com/` (out of scope), site search, and dark mode.
+
+**Town or county**
+
+| Label | Target |
+|---|---|
+| All of Town or county / Housing needs / Pick a place | `places-hub.html#/places` |
+| Free report | `places-hub.html#/report` |
+| Scenarios | `places-hub.html#/places/scenario` |
+| Walking and biking | `places-hub.html#/places/walk-bike` |
+| Prop 123 and housing plan | `places-hub.html#/places/plan` |
+| What towns can do | `places-hub.html#/places/attract-housing` |
+| Local incentives | `places-hub.html#/places/incentives` |
+| Starting a housing authority | `policy-hub.html#/guide/housing-authority` |
+| Homes at risk | `opportunities-hub.html#/opportunity/preservation` |
+| Compare places (Members) | `places-hub.html#/places/ranking` |
+| Compare 2–6 places | `places-hub.html#/places/compare` |
+| Colorado at a glance | `places-hub.html#/places/deep-dive` |
+| Housing costs by county | `places-hub.html#/places/county-costs` |
+| Multifamily lens | `places-hub.html#/places/multifamily` |
+| Historical trends | `places-hub.html#/places/deep-dive?tab=history` |
+| Colorado then and now | `places-hub.html#/places/then-and-now` |
+| Economy and building costs | `places-hub.html#/places/economy` |
+| Construction costs | `places-hub.html#/places/costs` |
+
+**Build a deal**
+
+| Label | Target |
+|---|---|
+| Step 1 Pick a place / Step 2 Housing needs | `places-hub.html#/places` |
+| Opportunity finder | `opportunities-hub.html#/finder` |
+| Growth scenarios | `places-hub.html#/places/scenario` |
+| Step 3 Market check | `deal-hub.html#/market` |
+| Full market study (Members) | `deal-market-analysis.html` |
+| Step 4 Deal calculator | `deal-hub.html#/deal-calculator` |
+| Step 5 Recommendation | `deal-hub.html#/recommendation` |
+| All of Build a deal / Your projects | `deal-hub.html#/projects` |
+| Buyer market check | `deal-hub.html#/for-sale` |
+| Full for-sale market study (Members) | `for-sale-market-study.html` |
+| For-sale deal calculator | `for-sale-calculator.html` |
+| Quick for-sale estimate | `deal-hub.html#/sale-deal` |
+| Find a site | `opportunities-hub.html#/opportunities` |
+| Land value | `opportunities-hub.html#/opportunity/land-value` |
+| Commuting and jobs | `opportunities-hub.html#/opportunity/commuting` |
+| Who got funded | `deal-hub.html#/deals` |
+| 2026 Round Two awards | `deal-hub.html#/deals?round=2026-2` |
+| 2026 Round One awards | `deal-hub.html#/deals?round=2026-1` |
+| CHFA portfolio | `opportunities-hub.html#/opportunity/portfolio` |
+| Prop 123 land banking | `opportunities-hub.html#/opportunity/land-banking` |
+| How tax credit deals have changed | `policy-hub.html#/tax-credit-history` |
+| Where the money goes | `policy-hub.html#/money` |
+| Tax credit prices | `deal-hub.html#/equity-pricing` |
+| CRA and pricing | `policy-hub.html#/guide/cra-pricing` |
+| How deals work | `policy-hub.html#/guide/lihtc-basics` |
+| Who does what | `policy-hub.html#/guide/deal-team` |
+| How it gets built | `deal-hub.html#/pipeline` |
+| Green building | `policy-hub.html#/guide/green-building` |
+| Design, health and community | `deal-hub.html#/design` |
+| Resident services | `policy-hub.html#/guide/resident-services` |
+| Investor summary | `deal-hub.html#/ic-summary` |
+
+**Learn**
+
+| Label | Target |
+|---|---|
+| All of Learn | `policy-hub.html#/guides` |
+| News | `policy-hub.html#/news` |
+| Sunday digest | `policy-hub.html#/digest` |
+| Deadlines and events | `policy-hub.html#/calendar` |
+| Laws and who decides | `policy-hub.html#/legislation` |
+| AHCIA status | `policy-hub.html#/guide/ahcia` |
+| Federal rule changes | `policy-hub.html#/guide/federal-rules` |
+| Fair housing | `policy-hub.html#/guide/fair-housing` |
+| Who holds housing posts | `policy-hub.html#/housing-posts` |
+| Elections | `policy-hub.html#/elections` |
+| Data and methods | `data-hub.html#/data` |
+| Research library | `policy-hub.html#/research` |
+| Middle-income rental | `policy-hub.html#/middle-income` |
+| White paper | `policy-hub.html#/guide/white-paper` |
+| Working paper | `policy-hub.html#/guide/working-paper` |
+| Methods | `policy-hub.html#/guide/methods` |
+| Trust center | `data-hub.html#/data/trust` |
+| Data sources | `data-hub.html#/data/sources` |
+| About | `policy-hub.html#/guide/about` |
+| Browse the data | `data-hub.html#/data/explorer` |
+| Data map | `data-hub.html#/data/map` |
+| Glossary | `data-hub.html#/data/glossary` |
+
+**Get help**
+
+| Label | Target |
+|---|---|
+| Housing help | `#/assistance` |
+| Help for renters | `#/guide/renter-help` |
+| Help for homebuyers | `#/guide/homebuyer-help` |
+| Find an affordable rental | `https://www.coloradohousingsearch.com/` |
+| Housing help line | `https://coloradohousingconnects.org/` |
