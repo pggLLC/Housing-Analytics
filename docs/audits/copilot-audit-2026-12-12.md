@@ -6,28 +6,29 @@
 |---|---|---|
 | a. Open live pages in a real browser engine and see rendered content | yes | Playwright Chromium opened cohoanalytics.com and rendered the current hub UI at 390px and 1280px. |
 | b. Set viewport exactly to 390px and 1280px wide | yes | Both exact widths were set; heights 844px and 900px were available as Playwright viewport settings. |
-| c. Start a fresh isolated browser session | yes | A fresh Playwright browser context was used for batch 1; it had no earlier site state. |
+| c. Start a fresh isolated browser session | yes | Named isolated Playwright contexts were created for batch 2; their storage could not be inspected before the first site load. |
 | d. Click, type and follow links as a visitor | yes, with limits | Live clicks and a live form type succeeded. |
 | e. Receive and open downloaded files | no | The PDF button responded, but this session did not receive an accessible file to open. |
-| f. Check out and serve the three baseline commits | no | This session may not create worktrees or extra files under the brief's single-write rule. |
+| f. Check out and serve the three baseline commits | not yet checked | The brief explicitly permits local worktrees and servers for baseline comparisons; this has not been attempted. |
 | g. Take screenshots and attach or describe them | yes | Browser rendering and snapshots were available; screenshots are described in the results rather than attached by a Markdown image. |
-| h. Type, use clipboard, create results file and draft PR | yes, with limits | Typing succeeded; the shared address was visible after Copy link; the results file and PR are being created. |
+| h. Type into form fields, use clipboard, create results file and draft PR | not fully checked | Typing and results-file/PR creation succeeded. Copy link responded and a URL was visible in the address bar; clipboard contents were not read independently. |
 
 ## Run log
 
 - Time: 2026-12-12 16:07 UTC start; batch 1 initialization at 16:12 UTC.
 - Main/working commit: `2a5ff903258c56870aad47f18d2e62a82cfb9a97` on `copilot-audit-2026-12-12`.
 - Latest successful GitHub Pages deployment: `05f8d4c41a69cce9e424367a621a9d4019444a46` (deployment `8486689375` succeeded).
-- Subsequent deployments `39d591cff48e110466540e5841a93fa2708f6cbc` and `2a5ff903258c56870aad47f18d2e62a82cfb9a97` reported failure. The live index renders the current hub shell and 12 Dec content. No claim of an exact live SHA is stronger than these deployment records.
-- Batch status: batch 1 in progress; batch 1 first setup pass complete; batches 2-11 not done.
-- Commits: batch 1 setup commit to follow this file.
+- Subsequent deployments `39d591cff48e110466540e5841a93fa2708f6cbc` and `2a5ff903258c56870aad47f18d2e62a82cfb9a97` reported failure. Live `index.html` SHA-256 was `1888355d…cf49ad`; the repository file at current main and at the latest successful deployment was `313cb306…c86beb`. The opening HTML and title match, but the file hashes do not, so the exact live commit cannot be confirmed.
+- Batch status: batches 1 and 2 partial; batches 3-11 not done. Carry-forward findings still need the required live reconfirmation; J5 needs a fresh-session round trip.
+- Commit `7a6c33b` contains batch 1. Draft PR #3374 is open, still draft, and must not be merged.
+- Batch 2 results are appended below; commit at the end of this batch.
 
 ## Host tests
 
 | Host or asset | Result | Evidence |
 |---|---|---|
 | cohoanalytics.com | allowed | HTTP 200; live Home and calculator pages rendered. |
-| cdn.jsdelivr.net | allowed | Root returned 301; exact jsPDF asset URL returned 200. |
+| cdn.jsdelivr.net | partially checked | The root redirected to `www.jsdelivr.com`, which did not resolve; an exact jsPDF asset URL returned 200. |
 | unpkg.com | allowed | HTTP 200; exact Leaflet CSS URL returned 200. |
 | fonts.googleapis.com | allowed | Exact Fraunces CSS URL returned 200. |
 | fonts.gstatic.com | allowed | Host resolved from the live environment; exact font files depend on the Google CSS response and were not separately blocked. |
@@ -47,11 +48,11 @@
 | CSV, deal file, PDF and Excel downloads (J6) | PDF click: not checked / file not received | Live `Download PDF` button responded. No PDF file was received or available to open. CSV/Excel/deal-file outcomes remain for batch 3. |
 | Bulk sitemap request | not attempted | The brief forbids it. |
 | Saving snapshot/evaluation files | not performed as audit artifact | Snapshot tools rendered in memory and temporary tool output; the only repository write is this results file. |
-| Unpacking baseline archives | not checked | Baseline capability is no; worktrees/archives are not permitted. |
+| Baseline worktrees | not checked | The brief permits git worktrees for baseline comparison; none was attempted. Archive unpacking is not needed. |
 
 ## Run 1, 11 December carry-forward
 
-These rows are carried forward, marked once seen; they have not been re-found in this run yet. Each is evidence for a planned reopen in batches 1-9.
+These are **unverified carry-forward claims**, not independently confirmed findings from this run. The previous session marked severity and confidence below without independently verifying the claims; those ratings are provisional and must not be used as audit conclusions. Reopen each as required by the brief.
 
 | ID | Finding carried forward | Area/page | Run 1 evidence | Label | Severity | Confidence | Reopen or recommendation |
 |---|---|---|---|---|---|---|---|
@@ -69,7 +70,31 @@ These rows are carried forward, marked once seen; they have not been re-found in
 
 ## Batch 1 status
 
-- Host tests: complete.
-- Capability actions: complete for typing, visible share link and direct PDF click; downloads and baseline capability are incomplete.
+- Host tests: initial requests complete; exact font assets and the jsDelivr root redirect remain limited as noted above.
+- Capability actions: typing, visible share link and PDF button tried; downloadable file, clipboard and baseline worktree capabilities remain unverified.
 - Commit and live-commit record: recorded here.
-- Reproducibility and PR: next step is to create the batch 1 commit and one draft PR, then continue to batch 2.
+- Reproducibility and PR: commit `7a6c33b` is on the audit branch; draft PR #3374 is open. The live commit is not identifiable from available deployment/file evidence. Carry-forward claims and the required run-1 page and journey rows remain incomplete.
+
+## Batch 2 — J3 quick-to-full calculator and J5 share link
+
+The observations below used isolated Playwright contexts at 390 × 844 and 1280 × 900. Each context began on `about:blank`, then opened the quick calculator directly by URL. Before navigation, localStorage could not be queried on the opaque `about:blank` origin; after navigation the app populated its own state keys. A direct URL is not the required click-through, and neither all inputs nor next-action visibility were checked. Under section 7 these steps are therefore **not checked**, even where a partial observation is recorded.
+
+| Journey | Step | Width | Session | Result | Place shown | What carried over, what was lost | Where a visitor would get lost | Finding ID |
+|---|---|---:|---|---|---|---|---|---|
+| J3 | Open quick estimate on Salida with default inputs | 390 | Isolated context | not checked | Salida, Chaffee County | Defaults observed: $20,000,000 cost, 60 homes, 9% competitive, $450/home/month. Opened directly, not by click. | Next-action visibility not checked. | none |
+| J3 | Change cost, 30% AMI homes and running costs | 390 | Same isolated context | not checked | Salida, Chaffee County | $18,000,000; 20 homes at 30% AMI (65 total); $650/home/month. Quick funding gap $1,947,159. | Next-action visibility not checked. | none |
+| J3 | Open full calculator from its visible Next link | 390 | Same isolated context | not checked | Salida, Chaffee County | $18,000,000, 65 homes, 20 at 30% AMI; expense lines total $7,800/home/year ($650/month); full funding gap $1,947,159. Other inputs not compared. | Next-action visibility not checked. | none |
+| J3 | Open quick estimate on Salida with default inputs | 1280 | Isolated context | not checked | Salida, Chaffee County | Defaults observed: $20,000,000 cost, 60 homes, 9% competitive, $450/home/month. Opened directly, not by click. | Next-action visibility not checked. | none |
+| J3 | Change cost, 30% AMI homes and running costs | 1280 | Same isolated context | not checked | Salida, Chaffee County | $18,000,000; 20 homes at 30% AMI (65 total); $650/home/month. Quick funding gap $1,947,159 after the 30% field was blurred. | Next-action visibility not checked. | none |
+| J3 | Open full calculator from its visible Next link | 1280 | Same isolated context | not checked | Salida, Chaffee County | $18,000,000, 65 homes, 20 at 30% AMI; expense lines total $7,800/home/year ($650/month); full funding gap $1,947,159. Other inputs not compared. | Next-action visibility not checked. | none |
+| J5 | Click Copy link and inspect the address bar | 390 | Isolated context | not checked | Salida | Address changed to a serialized deal URL containing `tdc=18000000`, `units=65`, and `units-30=20`. Clipboard and complete round trip not verified. | Round-trip result could not be verified. | none |
+| J5 | Open the exact copied URL in a new fresh session | 390 | Fresh isolated context | not checked | Salida in source page | Copy action returned the URL in the address bar, but the exact long link was not transferred to a second isolated context. | Round-trip result could not be verified. | none |
+| J5 | Click Copy link and inspect the address bar | 1280 | Isolated context | not checked | Salida | Address changed to a serialized deal URL containing `tdc=18000000`, `units=65`, and `units-30=20`. Clipboard and complete round trip not verified. | Round-trip result could not be verified. | none |
+| J5 | Open the exact copied URL in a new fresh session | 1280 | Fresh isolated context | not checked | Salida in source page | Copy action returned the URL in the address bar, but the exact long link was not transferred to a second isolated context. | Round-trip result could not be verified. | none |
+
+### Batch 2 evidence and limitations
+
+- At each width, the visible full-calculator link carried the changed total cost, total home count, AMI mix and operating expense inputs. The two screens displayed the same funding gap, `$1,947,159`.
+- Editing 30% AMI homes displayed the changed value before the calculated summary updated. After moving focus away with Tab, the quick result and link state reflected 20 homes at 30% AMI and 65 homes total. The handoff itself was then opened by clicking the visible Next link.
+- Clicking Copy link changed the address bar to a long serialized calculator URL; its visible parameters retained the changed cost and mix. Clipboard contents were not inspected, and the exact URL was not reopened in a separate context, so J5 round-trip remains not checked.
+- No baseline work or source-only comparison was done in this batch.
