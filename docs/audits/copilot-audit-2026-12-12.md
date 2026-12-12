@@ -19,9 +19,9 @@
 - Main/working commit: `2a5ff903258c56870aad47f18d2e62a82cfb9a97` on `copilot-audit-2026-12-12`.
 - Latest successful GitHub Pages deployment: `05f8d4c41a69cce9e424367a621a9d4019444a46` (deployment `8486689375` succeeded).
 - Subsequent deployments `39d591cff48e110466540e5841a93fa2708f6cbc` and `2a5ff903258c56870aad47f18d2e62a82cfb9a97` reported failure. Live `index.html` SHA-256 was `1888355d…cf49ad`; the repository file at current main and at the latest successful deployment was `313cb306…c86beb`. The opening HTML and title match, but the file hashes do not, so the exact live commit cannot be confirmed.
-- Batch status: batches 1-4 partial; batches 5-11 not done. Carry-forward findings still need live reconfirmation; J5 needs a fresh-session round trip; J6, J7, J10 and J11 have unchecked steps.
+- Batch status: batches 1-5 partial; batches 6-11 not done. Most carry-forward findings still need live reconfirmation; J5 needs a fresh-session round trip; J6, J7, J10 and J11 have unchecked steps.
 - Commit `7a6c33b` contains batch 1. Draft PR #3374 is open, still draft, and must not be merged.
-- Batch 2 was saved in commit `f98f5b4`; batch 3 was saved locally in commit `a40de75`, but pushing that commit was denied by the runtime. The following update adds partial batch 4 results.
+- Batch 2 was saved in commit `f98f5b4`; batch 3 was saved locally in `a40de75`, and batch 4 in `021880f`. Pushing batch 3 was denied by the runtime, so the draft PR does not yet include batches 3–5.
 
 ## Host tests
 
@@ -142,3 +142,20 @@ Observed live on 12 December 2026 at 16:53–16:55 UTC. Each J10 run started on 
 | J11 | Follow a member-labelled link and preserve task/place | 390 | Fresh isolated context | not checked | No place selected | Home described deeper tools as for members; the “Member tools” link pointed to the member-site root. It was not opened. | Brief excludes the member site and sign-in page, while J11 also asks to follow the link to sign-in; destination context not checked. | none |
 | J11 | Follow a member-labelled link and preserve task/place | 1280 | Fresh session required | not checked | not checked | A desktop member transition was not attempted. | Destination context not checked. | none |
 | J1, J2, J4, J8, J9 | Steps not fully seen in run 1 | 390 and 1280 | Fresh sessions required | not checked | various | Missing step-level observations were not reconstructed in this batch. | Run-1 carry-forward remains incomplete. | none |
+
+## Batch 5 — Home and header, partial
+
+Live checks on 12 December 2026 at 16:56–16:58 UTC used separate named isolated contexts. Each opened Home before the viewport was resized. The exact live commit remains unconfirmed. Phone and desktop first screens were viewed; the whole page, every fold, and all menu destinations were not audited.
+
+| ID | Page | Family | What it answers | Figures sourced and dated | Renter / owner basis | Clear to a newcomer | Standard 390 | Standard 1280 | Issues | How checked |
+|---|---|---|---|---|---|---|---|---|---|---|
+| CP-R001 | `https://cohoanalytics.com/#/` | Home | Where to start finding housing information for a Colorado town or county. | not checked: all visible figures and source links were not individually checked | fail: owner home-value card compares a typical owner's home with typical household income, not owner income (CP-03) | pass: phone first screen explains the site and shows “Find your town or county” | fail: phone menu's keyboard order does not start with the visually first “Get help” (CP-09) | not checked: not all applicable rules were checked | CP-03 (High); CP-09 (Medium) | viewed 390 + 1280 first screens; phone menu viewed and keyboard-tabbed; full page and all folds not checked |
+
+### Confirmed carry-forward findings
+
+| ID | Finding | Area / page | Evidence | Label | Severity | Confidence | Recommendation |
+|---|---|---|---|---|---|---|---|
+| CP-03 | Home's owner-home-value card compares different household bases. | Home, `https://cohoanalytics.com/#/` | 12 Dec 2026 16:57 UTC, 1280 × 900, isolated context, direct entry. First screen labels the card “Owners” and says “the typical owner’s home is valued at $539,400, and the typical household earns $95,470 a year.” Exact live commit unconfirmed. | implemented / repair | High | medium: reproduced once in this run | Use a matching owner-household income or remove the ratio in the existing Home figure. |
+| CP-09 | Phone menu visual order differs from keyboard order. | Home shared header, `https://cohoanalytics.com/#/` | 12 Dec 2026 16:56 UTC, 390 × 844, isolated context, direct entry. Opened Menu: visually “Get help” came first. After focusing Close, successive Tab presses focused “Town or county”, “Build a deal”, “Learn”, then “Get help”. Exact live commit unconfirmed. | implemented / repair | Medium | medium: reproduced once in this run | Align the shared menu's DOM and keyboard order with its visual order, keeping Get help first on phones. |
+
+The inspected heading computed to Fraunces at 28px on phone and 36px on desktop; neither initial viewport had horizontal document overflow. These checks do not establish full standard compliance. The four phone menu groups were opened; their destination inventory and routes remain incomplete.
