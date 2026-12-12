@@ -8,7 +8,7 @@
 | b. Set viewport exactly to 390px and 1280px wide | yes | Both exact widths were set; heights 844px and 900px were available as Playwright viewport settings. |
 | c. Start a fresh isolated browser session | yes | Named isolated Playwright contexts were created for batch 2; their storage could not be inspected before the first site load. |
 | d. Click, type and follow links as a visitor | yes, with limits | Live clicks and a live form type succeeded. |
-| e. Receive and open downloaded files | no | The PDF button responded, but this session did not receive an accessible file to open. |
+| e. Receive and open downloaded files | yes, with limits | CSV and deal JSON arrived and were read. PDFs arrived and opened in the browser viewer. Excel arrived, but an installed spreadsheet reader was not found. |
 | f. Check out and serve the three baseline commits | not yet checked | The brief explicitly permits local worktrees and servers for baseline comparisons; this has not been attempted. |
 | g. Take screenshots and attach or describe them | yes | Browser rendering and snapshots were available; screenshots are described in the results rather than attached by a Markdown image. |
 | h. Type into form fields, use clipboard, create results file and draft PR | not fully checked | Typing and results-file/PR creation succeeded. Copy link responded and a URL was visible in the address bar; clipboard contents were not read independently. |
@@ -19,9 +19,9 @@
 - Main/working commit: `2a5ff903258c56870aad47f18d2e62a82cfb9a97` on `copilot-audit-2026-12-12`.
 - Latest successful GitHub Pages deployment: `05f8d4c41a69cce9e424367a621a9d4019444a46` (deployment `8486689375` succeeded).
 - Subsequent deployments `39d591cff48e110466540e5841a93fa2708f6cbc` and `2a5ff903258c56870aad47f18d2e62a82cfb9a97` reported failure. Live `index.html` SHA-256 was `1888355d…cf49ad`; the repository file at current main and at the latest successful deployment was `313cb306…c86beb`. The opening HTML and title match, but the file hashes do not, so the exact live commit cannot be confirmed.
-- Batch status: batches 1 and 2 partial; batches 3-11 not done. Carry-forward findings still need the required live reconfirmation; J5 needs a fresh-session round trip.
+- Batch status: batches 1-3 partial; batches 4-11 not done. Carry-forward findings still need live reconfirmation; J5 needs a fresh-session round trip; J6 and J7 have unchecked steps.
 - Commit `7a6c33b` contains batch 1. Draft PR #3374 is open, still draft, and must not be merged.
-- Batch 2 results are appended below; commit at the end of this batch.
+- Batch 2 was saved in commit `f98f5b4`; the following update adds partial batch 3 results.
 
 ## Host tests
 
@@ -45,7 +45,7 @@
 |---|---|---|
 | Changing calculator inputs (J3) | allowed | Typed `18000000` into `[name="quick:tdc"]` on the live quick calculator after selecting Chaffee County and Salida. |
 | Copy share link (J5) | allowed with visible-link fallback | The live Copy link button responded and the address bar showed a whole deal URL with Salida and `tdc=18000000`. Clipboard contents were not read independently. |
-| CSV, deal file, PDF and Excel downloads (J6) | PDF click: not checked / file not received | Live `Download PDF` button responded. No PDF file was received or available to open. CSV/Excel/deal-file outcomes remain for batch 3. |
+| CSV, deal file, PDF and Excel downloads (J6) | allowed, with limits | CSV, deal JSON, PDFs and Excel arrived when clicked. CSV and JSON were read; PDFs opened in the browser; the Excel workbook could not be opened in an installed spreadsheet reader. |
 | Bulk sitemap request | not attempted | The brief forbids it. |
 | Saving snapshot/evaluation files | not performed as audit artifact | Snapshot tools rendered in memory and temporary tool output; the only repository write is this results file. |
 | Baseline worktrees | not checked | The brief permits git worktrees for baseline comparison; none was attempted. Archive unpacking is not needed. |
@@ -71,7 +71,7 @@ These are **unverified carry-forward claims**, not independently confirmed findi
 ## Batch 1 status
 
 - Host tests: initial requests complete; exact font assets and the jsDelivr root redirect remain limited as noted above.
-- Capability actions: typing, visible share link and PDF button tried; downloadable file, clipboard and baseline worktree capabilities remain unverified.
+- Capability actions: typing, visible share link and downloads tried; clipboard and baseline worktree capabilities remain unverified. PDF, CSV and deal JSON can be opened; an Excel reader is unavailable.
 - Commit and live-commit record: recorded here.
 - Reproducibility and PR: commit `7a6c33b` is on the audit branch; draft PR #3374 is open. The live commit is not identifiable from available deployment/file evidence. Carry-forward claims and the required run-1 page and journey rows remain incomplete.
 
@@ -98,3 +98,31 @@ The observations below used isolated Playwright contexts at 390 × 844 and 1280 
 - Editing 30% AMI homes displayed the changed value before the calculated summary updated. After moving focus away with Tab, the quick result and link state reflected 20 homes at 30% AMI and 65 homes total. The handoff itself was then opened by clicking the visible Next link.
 - Clicking Copy link changed the address bar to a long serialized calculator URL; its visible parameters retained the changed cost and mix. Clipboard contents were not inspected, and the exact URL was not reopened in a separate context, so J5 round-trip remains not checked.
 - No baseline work or source-only comparison was done in this batch.
+
+## Batch 3 — J6 exports and J7 returning visitor
+
+These are partial observations, not a complete journey. On 12 December at 16:40–16:43 UTC, isolated browser contexts were opened directly on Salida's calculator and place page; this was not the full click-through from J1. The exact live commit remains unconfirmed as described in the run log. Each calculator export button and each place summary download was clicked at 390 × 844 and 1280 × 900. Screenshots of the downloaded PDFs were viewed at 1920px in the browser's PDF viewer, not at either required site width.
+
+| Journey | Step | Width | Session | Result | Place shown | What carried over, what was lost | Where a visitor would get lost | Finding ID |
+|---|---|---:|---|---|---|---|---|---|
+| J6 | Full calculator: export CSV | 390 | Isolated context, direct entry | fail | Salida on screen | Downloaded CSV has $20,000,000 cost and $1,597,204 gap, matching the screen; it contains no place or source information. | File cannot identify the geography or its sources. | CP-J01 |
+| J6 | Full calculator: export CSV | 1280 | Isolated context, direct entry | fail | Salida on screen | A second download has the same cost and gap; its 45 rows and four columns contain no Salida, Chaffee, county or source. | File cannot identify the geography or its sources. | CP-J01 |
+| J6 | Full calculator: download deal file | 390 | Isolated context, direct entry | not checked | Salida on screen | JSON arrived and was read: 60 homes, $20,000,000 cost, $1,597,204 gap and three source records; all inputs and source details were not compared. | Full comparison not performed. | none |
+| J6 | Full calculator: download deal file | 1280 | Isolated context, direct entry | not checked | Salida on screen | JSON arrived; full input, place and source comparison not performed for this second download. | Full comparison not performed. | none |
+| J6 | Full calculator: Download PDF and Export PDF | 390 | Isolated context, direct entry | not checked | Salida on screen | Both PDFs arrived. First pages from the desktop downloads were opened; this width's full files were not checked. | Remaining pages and sources not checked. | none |
+| J6 | Full calculator: Download PDF and Export PDF | 1280 | Isolated context, direct entry | not checked | Salida on screen and first PDF pages | Both PDFs arrived and opened. First pages show Salida, 60 homes, $20,000,000 cost and $1,597,204 gap; remaining pages and all inputs not compared. | Remaining pages and sources not checked. | none |
+| J6 | Place page: summary PDF | 390 | Isolated context, direct entry | not checked | Salida on screen | PDF arrived; full file and headline comparison not checked. | Full comparison not performed. | none |
+| J6 | Place page: summary PDF | 1280 | Isolated context, direct entry | fail | Salida on screen and PDF | PDF arrived and opened. Its first page compares median rent with median household income, contrary to the same-basis rule. | The comparison does not describe renter income. | CP-J02 |
+| J6 | Place page: summary workbook | 390 | Isolated context, direct entry | not checked | Salida on screen | Excel file arrived; no spreadsheet reader was available to open it. | Workbook contents not checked. | none |
+| J6 | Place page: summary workbook | 1280 | Isolated context, direct entry | not checked | Salida on screen | Excel file arrived; no spreadsheet reader was available to open it. | Workbook contents not checked. | none |
+| J7 | Return Home after J1 in the same session | 390 | Returning session required | not checked | not checked | A qualifying J1 session was not retained from run 1. | Returning-state behavior not checked. | none |
+| J7 | Different-place links using `g=`, `geoid=`, and `town=` | 390 | Returning session required | not checked | not checked | Required J1 returning session not available. | Explicit-link priority not checked. | none |
+| J7 | Return Home after J1 in the same session | 1280 | Returning session required | not checked | not checked | A qualifying J1 session was not retained from run 1. | Returning-state behavior not checked. | none |
+| J7 | Different-place links using `g=`, `geoid=`, and `town=` | 1280 | Returning session required | not checked | not checked | Required J1 returning session not available. | Explicit-link priority not checked. | none |
+
+### Batch 3 findings
+
+| ID | Finding | Area / page | Evidence | Label | Severity | Confidence | Recommendation |
+|---|---|---|---|---|---|---|---|
+| CP-J01 | Calculator CSV omits the place and source information. | Full calculator, `deal-calculator.html?geoid=0867280`, Export CSV | 12 Dec 2026 16:41–16:42 UTC; isolated contexts, direct entry at 390 and 1280; clicked Export CSV and opened both downloads. Each has 45 metric rows with columns `metric`, `value`, `display`, `unavailable_reason`; neither contains Salida, Chaffee, county or source. Both show a $1,597,204 gap. Exact live commit unconfirmed. | implemented / repair | Blocker | high: reproduced twice | Extend the existing calculator CSV export to include selected geography, inputs and dated sources alongside the outputs. |
+| CP-J02 | The place summary PDF compares rent with median household income rather than a renter-income basis. | Salida place summary PDF, downloaded from `places-hub.html#/place/0867280` | 12 Dec 2026 16:43 UTC; isolated desktop context, direct entry, 1280px; clicked Download the summary report, opened the PDF in a 1920px browser viewer. First page says “A median-income household can afford the median rent but not the median home,” compares $1,292 monthly rent with $70,045 “local median household income.” Exact live commit unconfirmed. | implemented / repair | High | medium: observed once | Use renter-household income for a rent comparison, or remove that comparison, in the existing HNA summary export. |
