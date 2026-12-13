@@ -101,6 +101,7 @@
 - At 06:42 UTC the Hinsdale County Market check's proxy labels were traced to unconditional county-proxy descriptors in the source; the generic provenance contract passed but does not test the Market check's selected-geography behavior.
 - At 06:43 UTC the Home owner-value comparison was traced to owner-occupied home value divided by all-household income in the current source; no dedicated regression assertion for that pairing was found in the test search.
 - At 06:44 UTC the homebuyer guide's for-sale-study link and global “market study” definition were checked in source; the canonical-link test checks routing, not member labeling or glossary fit.
+- At 06:45 UTC the shared HUD/AMI definitions were traced to their rendered routes; the place-directory picker includes them, but the per-place `placeView` template does not insert that terms block.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -1117,6 +1118,10 @@ The CP-03 composition remains in `hub/home.js`: `homeFigures` sets the home valu
 ### Homebuyer guide for-sale link — source and guard trace
 
 The CP-08 link is present in `help-for-homebuyers.html:71` as “Full for-sale market study,” with no member label or explanatory qualifier. The global glossary attaches a definition of “market study” describing qualifying renters, reasonable rents and LIHTC (`data/glossary.json:969–972`), which matches the rental study rather than the for-sale study. The same target is marked `members: true` in the shared Build-a-deal navigation (`hub/nav.js:47–52`), confirming that the member qualifier exists elsewhere. `test/insights-workflow-links.test.js:14–18,70–103` guards the canonical destination and page name, but does not assert membership disclosure or glossary appropriateness. This corroborates the recorded live observation at source level only; the destination remains unopened and the live deployment commit is unconfirmed.
+
+### Place-profile glossary placement — source trace only
+
+The shared `TERMS` block in `hub/places.js:619–623` expands CDP, ACS, HUD and AMI. The Places directory includes it in the page head's aside (`:685`), and `hub/places-more.js:186` uses it on a separate route; the per-place `placeView` output (`hub/places.js:741–805`) does not insert that block. This is consistent with the previously observed unexpanded HUD/AMI on place-profile first screens, but does not establish exact rendering or whether another visible definition is available elsewhere on a particular page.
 
 ### Rental-pressure source trace — source and tests only
 
