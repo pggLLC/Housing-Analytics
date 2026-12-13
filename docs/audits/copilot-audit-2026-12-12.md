@@ -1113,6 +1113,14 @@ The following source references describe repository commit `2a5ff90`, not a conf
 
 No separate recommendation or share/export result for the mortgage sample was observed. This is not a complete trace of the site's calculations.
 
+### Mesa County capture rates — arithmetic and local engine reproduction
+
+CP-12 is a disclosure mismatch, not an arithmetic discrepancy. For the same 60 proposed homes, `60 ÷ 1,551 × 100 = 3.8685%` and `60 ÷ 1,650 × 100 = 3.6364%`, which round to the observed 3.9% and 3.6%.
+
+On 13 Dec, a read-only local run of `PMAMarketScoring.chfaQualifiedRenters` (`js/market-analysis-scoring.js:283`) used the same 33 Mesa County (`08077`) tracts, 60% of area median income tier, CHFA 2026 limits, renter demand and household-size data in both calculations. It reproduced **1,551** with the published ACS 2020–2024 renter totals and **1,650** when only those totals were scaled by each tract's central 2026 estimate factor from `data/hna/estimate-2026-tracts.json`. The county section passes unscaled ACS counts (`hub/market.js:33–38,180–185`); the area comparison passes the scaled counts when available (`hub/tract-capture.js:627–629,643–660,1353–1356`). Its existing 2026 disclosure (`:1394`) should be used to reconcile the two rates beside the comparison, or the two surfaces should use one renter-count vintage.
+
+The local run explains the difference using checked-in inputs that match both observed outputs. It does not independently validate the population model or establish the exact live build.
+
 ### Design and guard conflicts — source only
 
 | ID | Finding | Area / page | Evidence | Label | Severity | Confidence | Recommendation |
