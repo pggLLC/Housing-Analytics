@@ -109,6 +109,7 @@
 - At 13:52 UTC, public menu definitions were compared across the same snapshots. Explicit town, developer/lender, resident-help and member sections appear by Release 2 and persist in later source; successful journeys remain unverified.
 - At 13:53 UTC, the quick-to-full calculator handoff and quick-mode hydration rules were compared across the same snapshots. The parameter logic is unchanged in source; selected live fields matched, but a complete input and independent-result reconciliation remains open.
 - At 13:54 UTC, the calculator CSV builder was compared across the same snapshots. It gains rental lender and middle-income output rows over time but never adds place or source metadata to the CSV; the live export review was partial.
+- This continuation added a final readiness judgment, a provisional ranked ten repair clusters, and updated Batch 1 acceptance criteria. No new live/browser checks were performed; page-family and journey coverage remain incomplete.
 
 ## Host tests
 
@@ -1490,12 +1491,11 @@ This is a working synthesis of the evidence above, not the finished whole-site a
 
 ### 1. Executive assessment — provisional
 
-The site has a broad public toolkit and meaningful explanations of sources and thin-data limits.
-Some specific claims conflict with their own comparison basis or stated assumptions.
-The clearest reproduced stop is the Data and methods card that links back to itself.
-Town staff and residents have dedicated routes, but full task journeys were not verified.
-The current sample is not enough to rate overall readiness or improvement.
-No implementation, workflow, deployment or merge was performed as part of this audit.
+Recorded live observations and checks against the audited repository snapshot identify several high-impact mismatches: small-sample rental-pressure tiers conflict with the place profiles' own suppression rule; Salida's rent comparison uses all-household rather than renter-household income; the HNA workbook uses a separate LEHD denominator without stating it next to the share; and the Colorado news list assigns “Statewide” to records with no geography, including an independently located Washington story. The repository calendar also retains a December 15 awards date after the checked repository already recorded CHFA's November 16 announcement.
+
+The strongest completed evidence combines recorded live observations at both widths, local source traces, and deterministic checks against the audited data snapshot. It still does not establish that the current live site serves that snapshot: the deployed HTML hash differs from the latest successful deployment record. The inventory includes 544 sitemap URLs and 72 menu destinations, but inventory and 482 HTTP/title checks are not complete page reviews. Journey records contain three export failures and 77 not-checked results; additional steps remain unrecorded.
+
+**Readiness: audit incomplete; no whole-site readiness or improvement judgment is supported.** The priority list below is provisional triage of visitor-facing repairs, not an implementation authorization or an assertion that all conditions still hold on the live site. No product implementation, workflow, deployment or merge was performed.
 
 ### 2. Coverage — evidence reached so far
 
@@ -1576,11 +1576,30 @@ Effort labels are relative sizing only; no delivery estimate is implied.
 
 | Batch | Impact | Effort | Dependencies | Risks | Measurable acceptance criteria |
 |---|---|---|---|---|---|
-| 1. Repair misleading and broken first-screen claims | High | Small–medium | Confirm the intended Data and methods destination; confirm news geography and calendar date source | Rewording may hide uncertainty or make the destination less discoverable | Data card opens its promised content (not its current route); estimated status appears wherever the date is promoted; non-Colorado story is not labeled statewide Colorado; each claim's visible source/method and uncertainty agree with its detail. |
+| 1. Repair misleading and broken first-screen claims | High | Small–medium | Confirm Data landing index wording; confirm news geography and calendar date source | Rewording may hide uncertainty or make the destination less discoverable | Data landing has no self-card while its global menu route remains; estimated status appears wherever the date is promoted; non-Colorado story is not labeled statewide Colorado; each claim's visible source/method and uncertainty agree with its detail. |
 | 2. Reconcile household bases, AMI bands and thin-data results | High | Medium | Trace canonical source and calculation for each affected metric | Changing labels without changing mismatched data may preserve a wrong answer | Headlines and accompanying figures use the same named band and population; unavailable/open-ended counts are not presented as measured zero; thin-sample pressure cannot contradict suppressed measures without an explained, independently supported basis. |
 | 3. Reconcile quick/full calculation assumptions and exports | High | Medium–large | Complete J3, share, download and independent calculation checks; identify export owners | User changes, hidden costs or source dates may be lost in serialization | At both widths every edited input, bedroom count, cost, funding source and result is compared across quick, full, saved/share state and each export; exported files identify geography and dated sources; independently recomputed examples match within stated rounding. |
 | 4. Align shared navigation, public/member transitions and standards | Medium–high | Medium | Confirm current shared templates and written owner standard | Shared-shell changes can alter many pages at once | Required step names, breadcrumbs, heading sizes, keyboard order and member labels pass on a route matrix at both widths; hub-only changes trigger browser accessibility and phone-usability checks; member sign-in remains out of scope. |
 | 5. Close page-family coverage and guard gaps | Medium | Large | Fresh isolated browser sessions, live commit identification, all fixtures | Large breadth can dilute claim-by-claim verification | Every sitemap and header route has a completed row; all 482 profiles get the declared script checks and all required fixtures get full visual checks; every guard is demonstrated both to catch a defect and allow correct wording. |
+
+### 8a. Provisional ten highest-priority repair clusters
+
+Ranked by potential visitor harm, observed reach, and strength of evidence. “Confirmed” means confirmed in the recorded live observation or audited repository snapshot, not confirmed in the current production build.
+
+| Rank | Finding(s) | Why it ranks here | Evidence strength / remaining limit |
+|---:|---|---|---|
+| 1 | CP-01 / CP-02 — rental-pressure ratings conflict with suppressed or absent renter data | Pressure tiers can imply a measured housing condition despite a zero or sub-publication-floor denominator. The audited snapshot scan found tiers in 194 of 205 profiles below the 50-renter publication floor. | Reproduced against five fixtures and counted across the audited snapshot; current live serving commit and full profile rendering remain unverified. |
+| 2 | CP-J01 — calculator CSV omits place and source information | An exported result can be separated from its geography and provenance when shared or reviewed. | Two live downloads were opened at both widths; exact serving commit is unknown. |
+| 3 | CP-04 — Lake City headline and counts use different income bands | The named affordability group and nearby quantities answer different questions while appearing to support one conclusion. | Live example observed at both widths; source path persists across four snapshots. |
+| 4 | CP-13 — open-ended buyer-income band produces a displayed zero | A lower-bound calculation is presented as no households able to afford the tested home, a stronger claim than the data support. | Live Fruita example observed at both widths; the open upper tail cannot be resolved from the checked band. |
+| 5 | CP-J02 — rent comparison uses all-household income | For Salida the point estimate changes from 22.1% to 31.2% when renter-household income is used; its margin of error spans the 30% threshold. | PDF observed once and audited inputs independently recalculated; no fresh export or live-build confirmation. |
+| 6 | CP-P003 — Round Two awards shown as upcoming on an estimated date | The snapshot retains a December 15 upcoming date despite recording CHFA's November 16 announcement and award data. | Indexed CHFA release and local award record agree; direct source fetch and fresh live render were unavailable. |
+| 7 | CP-P001 / CP-P002 — Colorado news geography and relevance | The Washington article receives a “Statewide” fallback; the audited source counts stories that fail the lead relevance screen. | Washington geography verified against an indexed publisher excerpt; both-width live observation and audited-source trace; other sampled publishers remain unchecked. |
+| 8 | CP-P004 — Data landing card links to itself | The prominent card promises a consolidated resource but loops back to the same landing. | Reproduced live at both widths; local renderer confirms seven alternative destinations, but their browser paths were not retested. |
+| 9 | CP-P007 — quick-calculator assumptions contradict imported bedroom mix | Generic two-bedroom wording can misdescribe the active affordability limits and weaken trust in the estimate. | One live desktop session plus source trace; full input and exact live-revision checks remain incomplete. |
+| 10 | CP-08 — for-sale study link uses a renter-market glossary and lacks member-only disclosure | Visitors can misunderstand both the study's subject and its access boundary before following it. | Live observations recorded at both widths and link/menu source trace; destination was not opened. |
+
+This list prioritizes verification and any separately authorized repair work. It does not replace the findings register or the uncompleted journey and page checks.
 
 ### 9. First batch — review-ready scope
 
@@ -1588,9 +1607,9 @@ Effort labels are relative sizing only; no delivery estimate is implied.
 
 **CP-P004 destination check (local renderer only):** Executing `LabData.hub()` with the audited snapshot's real `LabNav` entries in Node, with the page heading and DOM stubbed, returned eight card targets. One was the current `#/data` route; the other seven were Methods, Trust center, Data sources, About, Browse the data, Data map and Glossary. The renderer builds the landing from the same menu that links to it (`hub/data-hub.js:300–330`; `hub/nav.js:92–104`). Among those targets, no different card combines the advertised files, methods and checks: the existing landing is the index to them. The minimal repair is to keep the global menu entry, remove only its self-card, and describe the landing as an index. Verify the seven distinct routes remain reachable in a browser at both widths; the Node run does not verify their content or browser navigation.
 
-**Review questions:** identify the actual combined Data and methods destination before changing that card; reconcile the stale Dec 15 estimate with CHFA's Nov 16 announcement across the calendar and deadlines records; distinguish Colorado-wide coverage from out-of-state or unverified geography, and apply the housing relevance threshold consistently to both the news count and lead list. The Washington story's geography was checked against the indexed publisher excerpt; the other sampled live news publishers remain unchecked.
+**Review questions:** remove the Data self-card while preserving the global menu route; reconcile the stale Dec 15 estimate with CHFA's Nov 16 announcement across the calendar and deadlines records; distinguish Colorado-wide coverage from out-of-state or unverified geography, and apply the housing relevance threshold consistently to both the news count and lead list. The Washington story's geography was checked against the indexed publisher excerpt; the other sampled live news publishers remain unchecked.
 
-**Acceptance:** at 390 × 844 and 1280 × 900 the Data card navigates to a distinct resource that contains the promised content, or is removed if no such resource exists; the 2026 Round Two announcement no longer appears as upcoming, and any estimate on the first calendar card agrees with the corresponding event detail; the Washington story is not presented as statewide Colorado housing news; each story promoted as Colorado housing has an explicit supported local connection or is labeled as not established. Re-run the existing route/content guards and test the changed pages in a browser. Do not mark unrelated pages as covered.
+**Acceptance:** at 390 × 844 and 1280 × 900 the Data landing has no card pointing back to `#/data`, while its seven distinct destination cards and the global menu entry remain reachable; the 2026 Round Two announcement no longer appears as upcoming, and any estimate on the first calendar card agrees with the corresponding event detail; the Washington story is not presented as statewide Colorado housing news; each story promoted as Colorado housing has an explicit supported local connection or is labeled as not established. Re-run the existing route/content guards and test the changed pages in a browser. Do not mark unrelated pages as covered.
 
 ### 10. Not checked — current major limits
 
@@ -1608,7 +1627,7 @@ Each row below reconciles one ordered batch against the original brief. An inven
 | 8. Explore, legal and other | Commuting and selected legal first screens; remaining known routes inventoried. | Inspect the full pages, maps, controls, linked sources and legal text at both widths. |
 | 9. Places | Fixture hub first-screen observations; all 482 town profile HTTP/title checks. | Full both-width fixture inspection, including Laird desktop in the new run, folds, figures and sources. Profile response checks do not cover rendering. |
 | 10. Calculations and baseline comparison | Selected arithmetic, ownership, rental and Finder traces; documented source-only changes across the four snapshots. | Trace independent expected figures through recommendation, share and exports; no rendered comparison or site-wide direction established. |
-| 11. Synthesis | Draft assessment, coverage, findings, reuse, comparisons, counts, roadmap, first-batch scope and contradictions. | Final readiness and progress judgments, a defensible best ten, and verification of each remaining unchecked page and journey row. |
+| 11. Synthesis | Executive readiness conclusion and ranked provisional ten repair clusters added; each item carries its live/snapshot evidence limit. | Page-family and journey evidence remains incomplete; the ranked list is not a completeness or production-readiness judgment. |
 
 - Exact live serving commit; the audit records an inability to confirm it from deployment and file evidence.
 - Historical rendered comparison of the three named baselines; local server was denied.
