@@ -35,6 +35,7 @@
 - At 04:27 UTC the Commuting and jobs Explore landing was viewed at both sizes; its desktop primary link was followed.
 - At 04:28–04:29 UTC the Lake City town-profile first screen was viewed in fresh phone and desktop contexts; the full profile was not assessed.
 - At 04:29–04:30 UTC the Alamosa place-hub first screen was viewed at both required sizes; the complete page and folds were not assessed.
+- At 04:30–04:31 UTC GitHub issue search supplied contextual merged-PR and closed-issue counts between the named source snapshots; no workflow was run.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -471,4 +472,14 @@ The server attempt was denied as recorded above; the following is **source only*
 | Opportunity Finder table cap | `hub/finder.js:198` slices rows to 150 | `hub/finder.js:202` slices to 150 | `hub/finder.js:216` slices to 150 | Same slice at line 216; live initially displayed 150 of 482 (CP-05). | Source only for all four revisions; live separately viewed at both widths. Other controls and historical rendered behavior not established. |
 | Spanish renter-guide link from Housing help | `hub/home.js:655` names the Spanish section | `hub/home.js:906` names the same section | `hub/home.js:956` names the same section | Same link at line 956; live link reached the section at phone width. | Source only for all revisions; live separately viewed. Translation quality and historical behavior not established. |
 
-Progress direction for accuracy, the owner's standard, phone use, audiences and tools remains **not checked**: these narrow source comparisons do not support an overall improvement, flatness or regression claim. Merged pull request and issue counts, and the same-page historical visual measurements, remain not checked.
+GitHub Search API counts, read 13 Dec 2026 04:30–04:31 UTC, are contextual activity counts, not evidence that changes improved the site. Searches used `repo:pggLLC/Housing-Analytics`, `is:pr is:merged merged:<range>` or `is:issue is:closed closed:<range>`, with inclusive UTC endpoints; all responses reported `incomplete_results: false`.
+
+| Source snapshot interval (UTC, inclusive) | Merged pull requests | Closed issues |
+|---|---:|---:|
+| 28 Nov 18:38:36 to 6 Dec 01:22:43 | 147 | 16 |
+| 6 Dec 01:22:43 to 10 Dec 10:41:59 | 73 | 24 |
+| 10 Dec 10:41:59 to 12 Dec 00:48:35 (`2a5ff90`) | 6 | 10 |
+
+Endpoints shared between intervals are inclusive and could count an event at the exact boundary twice. The last interval ends at the recorded repository snapshot, **not** a confirmed live serving commit. The count is of issues closed, not issues opened or all issues existing.
+
+Progress direction for accuracy, the owner's standard, phone use, audiences and tools remains **not checked**: these narrow source comparisons do not support an overall improvement, flatness or regression claim. The same-page historical visual measurements remain not checked.
