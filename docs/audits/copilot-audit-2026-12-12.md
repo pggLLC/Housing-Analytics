@@ -29,6 +29,7 @@
 - On 13 Dec at 04:09 UTC a separate `npm run finish-line` completed: 12 pass, 2 open and 1 unmeasured. This is a repository measurement, not a substitute for the live audit.
 - Through 13 Dec 04:17 UTC, the workbook XML, limited research/data checks, two place-hub first screens, local arithmetic examples and 30 individual profile response/title checks were added. Batches 1–7, 9 and 10 remain partial; batches 8 and 11 remain not done. Exact live commit remains unconfirmed.
 - Through 04:21 UTC, additional first-screen observations were saved for Fruita, Pueblo and Lamar; these do not constitute full-page checks.
+- At 04:21–04:23 UTC a fresh phone J3 session followed Home's Salida link to the quick calculator and opened the full calculator. Selected inputs and assumptions were compared; the whole journey remains partial.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -106,6 +107,10 @@ The observations below used isolated Playwright contexts at 390 × 844 and 1280 
 - Editing 30% AMI homes displayed the changed value before the calculated summary updated. After moving focus away with Tab, the quick result and link state reflected 20 homes at 30% AMI and 65 homes total. The handoff itself was then opened by clicking the visible Next link.
 - Clicking Copy link changed the address bar to a long serialized calculator URL; its visible parameters retained the changed cost and mix. Clipboard contents were not inspected, and the exact URL was not reopened in a separate context, so J5 round-trip remains not checked.
 - No baseline work or source-only comparison was done in this batch.
+
+On 13 Dec 04:21–04:23 UTC, fresh phone context `audit-j3-phone-0421` started at Home, searched Salida, clicked “See Salida’s figures,” then clicked “Deal calculator.” After entering $18,000,000 cost, 20 homes at 30% AMI and $650 per home per month, the quick result showed a $1,947,159 gap. Clicking its “Next: full pro forma, every line” link opened the full calculator with “Working on: Salida.”
+
+The full calculator's fields, read from the loaded page, matched these additional quick inputs: Chaffee County `08015`; 9% credit; 2027 credit year; 20/30/40/50/60/70/80%-AMI home counts of 0/20/15/15/15/0/0 (65 total); county DDA boost; $0.82 federal credit price; 6.58% rate, 1.15 coverage ratio, 35-year term, 7% vacancy, $350 annual reserve and $900 annual property tax per home, and 0% tax exemption. Its annual operating lines summed to $7,800 per home and its displayed gap was $1,947,159. The quick state-credit switch was off; the full state-credit amount was blank and its awarded checkbox off. The remaining utility, funding, cost-line and bedroom-mix assumptions were not fully reconciled, nor was a new desktop journey performed. The phone screenshot of the full calculator's initial viewport is `/tmp/playwright-mcp/page-2026-12-13T04-23-22-642Z.png`; the Recommendation action was not visible there without opening the steps menu. This limited comparison does not establish a J3 pass or an independently correct gap. Exact live commit unconfirmed.
 
 ## Batch 3 — J6 exports and J7 returning visitor
 
