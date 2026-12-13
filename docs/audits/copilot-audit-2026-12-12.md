@@ -100,6 +100,7 @@
 - At 06:41 UTC the Recommendation's project-step label and destination were traced from the contract through the renderer; the static retired-name guard passed but does not render this hub content. The focused contract test could not start because `jsdom` is absent.
 - At 06:42 UTC the Hinsdale County Market check's proxy labels were traced to unconditional county-proxy descriptors in the source; the generic provenance contract passed but does not test the Market check's selected-geography behavior.
 - At 06:43 UTC the Home owner-value comparison was traced to owner-occupied home value divided by all-household income in the current source; no dedicated regression assertion for that pairing was found in the test search.
+- At 06:44 UTC the homebuyer guide's for-sale-study link and global “market study” definition were checked in source; the canonical-link test checks routing, not member labeling or glossary fit.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -1112,6 +1113,10 @@ The CP-07 path is also present in local source. `hub/market.js` resolves whether
 ### Home owner-value comparison — current-source trace
 
 The CP-03 composition remains in `hub/home.js`: `homeFigures` sets the home value from `DP04_0089E` (owner-occupied homes) and income from `DP03_0062E` (all households), then computes `priceRatio` from those two values (`:68–77`). Both the “Five things” statement and `ownCard` explicitly pair the owner-home value with “a typical household” income (`:721–723,759–766`). A separate `ownGap` immediately compares the required buying income with B25119 owner and renter household incomes (`:769–778`), but does not change the mismatched ratio in the owner card. This supports the existing CP-03 report and prior live observation; it is source evidence, not a new visual check or live-build confirmation. A targeted test search found home-value source/cascade checks but no dedicated assertion that the owner-home comparison uses an owner-income denominator.
+
+### Homebuyer guide for-sale link — source and guard trace
+
+The CP-08 link is present in `help-for-homebuyers.html:71` as “Full for-sale market study,” with no member label or explanatory qualifier. The global glossary attaches a definition of “market study” describing qualifying renters, reasonable rents and LIHTC (`data/glossary.json:969–972`), which matches the rental study rather than the for-sale study. The same target is marked `members: true` in the shared Build-a-deal navigation (`hub/nav.js:47–52`), confirming that the member qualifier exists elsewhere. `test/insights-workflow-links.test.js:14–18,70–103` guards the canonical destination and page name, but does not assert membership disclosure or glossary appropriateness. This corroborates the recorded live observation at source level only; the destination remains unopened and the live deployment commit is unconfirmed.
 
 ### Rental-pressure source trace — source and tests only
 
