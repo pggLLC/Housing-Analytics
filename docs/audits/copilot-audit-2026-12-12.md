@@ -99,6 +99,7 @@
 - On 13 Dec a local execution of the Finder strength-grading functions counted the checked-in place records; this supports the CP-05 mechanism but does not establish the live count.
 - At 06:41 UTC the Recommendation's project-step label and destination were traced from the contract through the renderer; the static retired-name guard passed but does not render this hub content. The focused contract test could not start because `jsdom` is absent.
 - At 06:42 UTC the Hinsdale County Market check's proxy labels were traced to unconditional county-proxy descriptors in the source; the generic provenance contract passed but does not test the Market check's selected-geography behavior.
+- At 06:43 UTC the Home owner-value comparison was traced to owner-occupied home value divided by all-household income in the current source; no dedicated regression assertion for that pairing was found in the test search.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -1107,6 +1108,10 @@ The CP-06 display path remains reproducible from local source: `js/workflow/reco
 ### County-proxy label on the county's own Market check — source and test trace
 
 The CP-07 path is also present in local source. `hub/market.js` resolves whether the selected geography is a county (`:121`), but `supplyPart` applies a `county-proxy` chip unconditionally to the county's own tax-credit supply paragraph (`:153–167`), and `capturePart` does the same for the county-based capture-rate figure (`:214`). This aligns with the recorded live observation for Hinsdale County, while the exact live-serving commit remains unconfirmed. `node test/hna-geography-provenance.test.js` passed (13 checks), but it tests the shared chip contract and expected “County proxy” label, not whether Market check uses a county-level chip when the selected geography is already that county. Other county-proxy tests found in this read exercise HNA scorecard behavior, not these Market check renderers; no test of this specific branch was found.
+
+### Home owner-value comparison — current-source trace
+
+The CP-03 composition remains in `hub/home.js`: `homeFigures` sets the home value from `DP04_0089E` (owner-occupied homes) and income from `DP03_0062E` (all households), then computes `priceRatio` from those two values (`:68–77`). Both the “Five things” statement and `ownCard` explicitly pair the owner-home value with “a typical household” income (`:721–723,759–766`). A separate `ownGap` immediately compares the required buying income with B25119 owner and renter household incomes (`:769–778`), but does not change the mismatched ratio in the owner card. This supports the existing CP-03 report and prior live observation; it is source evidence, not a new visual check or live-build confirmation. A targeted test search found home-value source/cascade checks but no dedicated assertion that the owner-home comparison uses an owner-income denominator.
 
 ### Rental-pressure source trace — source and tests only
 
