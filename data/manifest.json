@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-13T19:53:01.343778Z",
+  "generated": "2026-12-13T20:19:26.560782Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1024200
+      "bytes": 1024166
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -162,9 +162,9 @@
       "bytes": 2398663
     },
     "data/amenities/transit_stops_statewide_co.geojson": {
-      "featureCount": 14257,
+      "featureCount": 14280,
       "placeholder": false,
-      "bytes": 3963794
+      "bytes": 3970313
     },
     "data/audit/chfa-qap-watch.json": {
       "featureCount": 0,
@@ -1154,7 +1154,7 @@
     "data/derived/market-analysis/neighborhood_access.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 4051771
+      "bytes": 4055714
     },
     "data/derived/market-analysis/site_opportunities.json": {
       "featureCount": 0,
@@ -5449,7 +5449,7 @@
     "data/hna/ranking-index.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 3442941
+      "bytes": 3442964
     },
     "data/hna/ranking-scenarios/balanced.json": {
       "featureCount": 0,
@@ -8594,12 +8594,12 @@
     "data/hna/transit-zone-by-geography.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 399317
+      "bytes": 399340
     },
     "data/hna/transit-zone-map.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 449250
+      "bytes": 450434
     },
     "data/hna/vacancy-status.json": {
       "featureCount": 0,
@@ -8972,9 +8972,9 @@
       "bytes": 6912
     },
     "data/market/landuse_zoning_proxy_co.geojson": {
-      "featureCount": 28503,
+      "featureCount": 28502,
       "placeholder": false,
-      "bytes": 5230873
+      "bytes": 5230519
     },
     "data/market/lihtc-equity-pricing-history.json": {
       "featureCount": 0,
@@ -9159,12 +9159,12 @@
     "data/market/transit_routes_co.geojson": {
       "featureCount": 1659,
       "placeholder": false,
-      "bytes": 4708146
+      "bytes": 4708281
     },
     "data/market/transit_stops_coverage_co.json": {
       "featureCount": 64,
       "placeholder": false,
-      "bytes": 236346
+      "bytes": 236456
     },
     "data/market/travel_time_matrix_co.json": {
       "featureCount": 0,
@@ -9244,7 +9244,7 @@
     "data/paper/figures.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 16275
+      "bytes": 16273
     },
     "data/paper/model-parameters.json": {
       "featureCount": 0,
