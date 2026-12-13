@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T20:29:42.313590Z",
+  "generated": "2026-12-13T20:41:14.982702Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -1254,7 +1254,7 @@
     "data/hna/acs-reliability.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 665001
+      "bytes": 665007
     },
     "data/hna/assessor-sales-tracts.json": {
       "featureCount": 0,
