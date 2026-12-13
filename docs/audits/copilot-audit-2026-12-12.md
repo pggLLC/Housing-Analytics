@@ -375,6 +375,20 @@ The live sitemap fetched on 13 Dec 2026 lists 544 unique URLs, including 482 tow
 
 ## Batch 10 — baseline comparison, partial
 
+### Calculation trace, partial
+
+The following source references describe repository commit `2a5ff90`, not a confirmed live serving commit. The live observations are recorded separately in batches 2 and 3.
+
+| Calculation / stage | Evidence and units | Status |
+|---|---|---|
+| Changed running costs | In the live J3 handoff, the quick input was $650 per home per month and the full calculator's expense lines totalled $7,800 per home per year. Independently, 650 × 12 = 7,800. Both widths showed the same handoff; the individual expense allocations and every other input were not compared. | run and passed: this unit conversion only |
+| Quick-to-engine construction | Source: `hub/deal-quick.js:433` scales entered monthly running costs by 12 into annual per-home operating lines; `js/deal-engine.js:1347–1388` summarizes operating lines and multiplies per-home monthly cost by 12 and home count for annual operating cost. Other assumptions include vacancy, replacement reserves and property tax; rent ceilings use CHFA tables and county FIPS (`hub/deal-quick.js:410–434`). | source only; full live input/source comparison not checked |
+| Funding gap | Source: `js/deal-engine.js:1647–1701` adjusts the cost less eligible funding sources for added credits, middle-income credit and deferred developer fee. Live J3 displayed $1,947,159 in both calculators; agreement alone does not establish accuracy. Recommendation, complete share round trip and changed-input exports were not independently reconciled against a separately computed gap. | not checked: independent end-to-end gap calculation |
+| Mortgage constant | `js/deal-calculator-math.js:12–17` computes the annual payment per dollar using a monthly rate and term. `node test/deal-calc-mortgage-math.test.js` passed on 13 Dec; its 6.5%, 35-year example uses 0.07249851814952209 per year. An independent monthly amortization of $1 over 420 payments of that annual amount divided by 12 ended at approximately $0 (unrounded balance within 0.000000000001). This checks that example, not the current live deal. | run and passed: local sample only |
+| Other calculator checks | `node test/deal-calc-correctness.test.js` passed on 13 Dec; the file mixes arithmetic checks and source-string assertions. Both tests are named in `test/ci-suite.txt`; no workflow was run or inferred to have passed. | run and passed locally; broader engine and live paths not checked |
+
+No separate recommendation or share/export result for the mortgage sample was observed. This is not a complete trace of the site's calculations.
+
 The server attempt was denied as recorded above; the following is **source only**, not a rendered comparison. The exact live serving commit remains unconfirmed, so the current repository snapshot is not identified as the live build. A single unchanged source detail does not establish a direction for an entire goal.
 
 | Detail | Launch `8cd9b2c` | Release 2 `4ce122a` | 10 Dec `85ede54` | Current repository `2a5ff90` / observed live | How measured |
