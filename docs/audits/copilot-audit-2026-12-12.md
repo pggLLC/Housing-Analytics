@@ -98,6 +98,7 @@
 - At 06:18 UTC the consolidated CP-11 row was reconciled with the already recorded visual evidence: unexplained HUD/AMI was observed on other place pages, but the original Pueblo phone claim remains unconfirmed.
 - On 13 Dec a local execution of the Finder strength-grading functions counted the checked-in place records; this supports the CP-05 mechanism but does not establish the live count.
 - At 06:41 UTC the Recommendation's project-step label and destination were traced from the contract through the renderer; the static retired-name guard passed but does not render this hub content. The focused contract test could not start because `jsdom` is absent.
+- At 06:42 UTC the Hinsdale County Market check's proxy labels were traced to unconditional county-proxy descriptors in the source; the generic provenance contract passed but does not test the Market check's selected-geography behavior.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -1102,6 +1103,10 @@ No separate recommendation or share/export result for the mortgage sample was ob
 ### Recommendation step label — source and guard check
 
 The CP-06 display path remains reproducible from local source: `js/workflow/recommendation-contract.js:521–525` assigns the market project step the label “Market analysis”; `hub/finder.js:425–430,450–455` prints that contract label and maps the same step to `#/market?g=...`. The public destination identifies itself as “Rental market check.” The existing `test/ownership-rental-separation.test.js:279–283` also expects the sentence-case label in its confidence text and `projectStepsNotRun` list, so it does not detect this navigation-name disagreement. The static guard `node test/retired-names.test.js` passed (554 served HTML pages scanned), but it reads static HTML rather than rendering the Recommendation hub. The focused contract test could not be run: `node test/ownership-rental-separation.test.js` stopped before execution because `jsdom` is not installed; dependencies were not installed. This source trace is consistent with the earlier two-width live observation, not a new live check or confirmation of the live-serving commit.
+
+### County-proxy label on the county's own Market check — source and test trace
+
+The CP-07 path is also present in local source. `hub/market.js` resolves whether the selected geography is a county (`:121`), but `supplyPart` applies a `county-proxy` chip unconditionally to the county's own tax-credit supply paragraph (`:153–167`), and `capturePart` does the same for the county-based capture-rate figure (`:214`). This aligns with the recorded live observation for Hinsdale County, while the exact live-serving commit remains unconfirmed. `node test/hna-geography-provenance.test.js` passed (13 checks), but it tests the shared chip contract and expected “County proxy” label, not whether Market check uses a county-level chip when the selected geography is already that county. Other county-proxy tests found in this read exercise HNA scorecard behavior, not these Market check renderers; no test of this specific branch was found.
 
 ### Rental-pressure source trace — source and tests only
 
