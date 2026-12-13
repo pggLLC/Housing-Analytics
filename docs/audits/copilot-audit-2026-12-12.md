@@ -61,6 +61,8 @@
 - At 05:00 UTC a staged synthesis was added: provisional audience/area coverage, reuse candidates, a source-limited progress table, remediation roadmap and first-batch acceptance criteria. The audit remains incomplete; the summary is not a completion claim.
 - At 05:01 UTC 25 of the 59 public header destinations without exact page rows were added as not checked; no destination page was opened.
 - At 05:02 UTC the next 25 of 59 public header destinations were added as not checked; no destination page was opened.
+- At 05:03 UTC the final nine of the 59 public header destinations were added as not checked; this completes route inventory, not page inspection.
+- At 05:04 UTC the provisional score table was recomputed against all 632 page rows; the sitemap and recorded internal menu targets were checked for unique exact rows.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -1151,7 +1153,7 @@ These are sitemap URLs without their own exact page row when compared on 13 Dec 
 
 ## Additional public header routes — not checked
 
-The Home header inventory above lists 72 unique internal destinations. Thirteen already have exact page rows; these are the first 25 remaining destinations, added in inventory batches no larger than the brief's approximate 25-page limit. The route was read from the recorded menu inventory; no destination page was opened. Family labels are provisional.
+The Home header inventory above lists 72 unique internal destinations. Thirteen already have exact page rows; These are the 59 destinations without exact page rows, added in inventory batches no larger than the brief's approximate 25-page limit. The route was read from the recorded menu inventory; no destination page was opened. Family labels are provisional.
 
 | ID | Page | Family | What it answers | Figures sourced and dated | Renter / owner basis | Clear to a newcomer | Standard 390 | Standard 1280 | Issues | How checked |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1205,25 +1207,34 @@ The Home header inventory above lists 72 unique internal destinations. Thirteen 
 | CP-R621 | `https://cohoanalytics.com/policy-hub.html#/guide/white-paper` | Guide | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
 | CP-R622 | `https://cohoanalytics.com/policy-hub.html#/guide/working-paper` | Guide | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
 | CP-R623 | `https://cohoanalytics.com/policy-hub.html#/guide/methods` | Guide | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R624 | `https://cohoanalytics.com/data-hub.html#/data/trust` | Data | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R625 | `https://cohoanalytics.com/data-hub.html#/data/sources` | Data | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R626 | `https://cohoanalytics.com/policy-hub.html#/guide/about` | Guide | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R627 | `https://cohoanalytics.com/data-hub.html#/data/explorer` | Data | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R628 | `https://cohoanalytics.com/data-hub.html#/data/map` | Data | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R629 | `https://cohoanalytics.com/data-hub.html#/data/glossary` | Data | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R630 | `https://cohoanalytics.com/#/assistance` | Housing help | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R631 | `https://cohoanalytics.com/#/guide/renter-help` | Guide | unclear: exact route row not assessed separately from page content observed under another task | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R632 | `https://cohoanalytics.com/#/guide/homebuyer-help` | Guide | unclear: exact route row not assessed separately from page content observed under another task | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
 
 ### Provisional page-row counts
 
-Counts are **pass / fail / n/a / not checked**, from the five scored columns of the 573 current page rows, including sitemap and additional hash routes. The 544 sitemap addresses have unique exact rows, but having a row does not mean a page was visited. Families on unchecked rows are provisional. These figures describe the present partial file, not the finished audit.
+Counts are **pass / fail / n/a / not checked**, from the five scored columns of the 632 current page rows, including sitemap and exact header destinations. The 544 sitemap addresses and 72 unique internal header destinations have unique exact rows, but having a row does not mean a page was visited. Families on unchecked rows are provisional. These figures describe the present partial file, not the finished audit.
 
 | Family | Rows | Sources | Basis | Newcomer clarity | Standard 390 | Standard 1280 |
 |---|---:|---|---|---|---|---|
-| Data | 4 | 0/0/1/3 | 0/0/1/3 | 0/1/0/3 | 0/0/0/4 | 0/0/0/4 |
-| Explore landing | 12 | 0/0/1/11 | 0/0/1/11 | 1/0/0/11 | 0/1/0/11 | 0/1/0/11 |
-| Guide | 5 | 0/0/0/5 | 0/0/0/5 | 0/0/0/5 | 0/0/0/5 | 0/0/0/5 |
+| Data | 9 | 0/0/1/8 | 0/0/1/8 | 0/1/0/8 | 0/0/0/9 | 0/0/0/9 |
+| Explore landing | 25 | 0/0/1/24 | 0/0/1/24 | 1/0/0/24 | 0/1/0/24 | 0/1/0/24 |
+| Guide | 21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 |
 | Home | 2 | 0/0/0/2 | 0/1/0/1 | 1/0/0/1 | 0/1/0/1 | 0/0/0/2 |
-| Housing help | 2 | 0/0/0/2 | 0/0/0/2 | 0/0/0/2 | 0/0/0/2 | 0/0/0/2 |
+| Housing help | 3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 |
 | Legal and other | 5 | 0/0/0/5 | 0/0/2/3 | 0/0/0/5 | 0/0/0/5 | 0/0/0/5 |
-| News and calendar | 5 | 0/0/0/5 | 0/0/0/5 | 0/1/0/4 | 0/0/0/5 | 0/0/0/5 |
-| Place | 501 | 0/0/0/501 | 0/0/0/501 | 0/11/0/490 | 0/1/0/500 | 0/1/0/500 |
+| News and calendar | 6 | 0/0/0/6 | 0/0/0/6 | 0/1/0/5 | 0/0/0/6 | 0/0/0/6 |
+| Place | 514 | 0/0/0/514 | 0/0/0/514 | 0/11/0/503 | 0/1/0/513 | 0/1/0/513 |
 | Research brief | 23 | 0/0/0/23 | 0/0/1/22 | 0/0/0/23 | 0/0/0/23 | 0/0/0/23 |
-| Step page | 3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 | 0/1/0/2 | 0/1/0/2 |
-| Tool | 11 | 0/0/0/11 | 0/0/0/11 | 1/2/0/8 | 0/0/0/11 | 0/0/0/11 |
-| **Total** | **573** | **0/0/2/571** | **0/1/5/567** | **3/15/0/555** | **0/4/0/569** | **0/3/0/570** |
+| Step page | 4 | 0/0/0/4 | 0/0/0/4 | 0/0/0/4 | 0/1/0/3 | 0/1/0/3 |
+| Tool | 20 | 0/0/0/20 | 0/0/0/20 | 1/2/0/17 | 0/0/0/20 | 0/0/0/20 |
+| **Total** | **632** | **0/0/2/630** | **0/1/5/626** | **3/15/0/614** | **0/4/0/628** | **0/3/0/629** |
 
 ### Provisional journey-row counts
 
@@ -1267,7 +1278,7 @@ No implementation, workflow, deployment or merge was performed as part of this a
 
 | Area | Pages checked | 390 | 1280 | Result | Why partial or not checked |
 |---|---|---|---|---|---|
-| Sitemap inventory | 544 exact URLs have unique rows | inventory only | inventory only | partial | Rows are not visits; 544-row inventory includes unchecked pages. |
+| Sitemap and header-route inventory | 544 exact sitemap URLs and 72 unique internal header destinations have unique rows | inventory only for most routes | inventory only for most routes | partial | Rows are not visits; all 544 sitemap URLs and all 72 recorded menu destinations have exact rows, including 59 header-only routes added as not checked. |
 | Place hubs, fixture set | 18 fixture hubs have first-screen rows | 18 first screens reported; one fixture only at phone in the new run | 17 first screens reported | partial | Full pages, folds, source links and all figure bases were not reviewed. |
 | Town profiles | 30 individual HTTP/title checks; 482 exact URL rows | page rendering not established by these checks | page rendering not established by these checks | partial | Script checked response/title only for 30; 452 remaining sitemap profiles not requested. Earlier run-1 views lack sufficient row evidence. |
 | Home and header | Home and menu routes sampled | limited first-screen/menu evidence | limited Home/menu evidence | partial | Repeated task journeys, keyboard order, page content and full menu behavior remain incomplete. |
