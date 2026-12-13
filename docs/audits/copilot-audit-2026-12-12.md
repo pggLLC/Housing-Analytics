@@ -55,6 +55,7 @@
 - At 04:52 UTC the page rows were counted by their recorded judgments. Four malformed inventory rows were corrected before counting; these are provisional counts, not a finished audit.
 - At 04:53 UTC the run-1 J1 carry-forward was expanded into explicitly unchecked step rows. The earlier summary did not retain enough evidence to score individual steps.
 - At 04:54 UTC J2 received the same explicit per-place, per-width placeholders; the run-1 report did not retain individual step evidence.
+- At 04:55 UTC the run-1 J4 and J8 observations were placed into step rows without upgrading them to passes.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -186,6 +187,21 @@ On 13 Dec 04:23–04:25 UTC, fresh `audit-j3-desktop-0423` at 1280 × 900 repeat
 | ID | Finding | Area / page | Evidence | Label | Severity | Confidence | Recommendation |
 |---|---|---|---|---|---|---|---|
 | CP-P007 | The calculator's standard-assumptions text describes two-bedroom pricing even when the imported mix contains other sizes. | `https://cohoanalytics.com/deal-calculator.html?geoid=0867280`, quick summary reached from Salida's quick estimate | 13 Dec 04:46 UTC, existing `audit-j3-desktop-0423`, 1280 × 900. After the Home-to-Salida handoff and the three changes above, without manually changing bedroom sizes, the visible 30%-income-band grid contained 10 one-bedroom, 6 two-bedroom and 4 three-bedroom homes; the visible assumptions text nevertheless said “each income limit is priced as 2-bedroom homes unless you change it.” The same page's underlying 30%-band grid contained those counts. Source only, unconfirmed live commit: repository `js/deal-engine.js:1187–1207` prices a nonempty split by each bedroom size. The exact live serving commit and actual unrounded rents were not independently established. | implemented / repair | High | medium: one live session plus repository source | Make the existing assumptions summary describe the active imported bedroom mix, including the two-bedroom default only when it actually applies. |
+
+## Run-1 J4 and J8 journey rows — not checked
+
+These are carry-forward observations, not new visits. The earlier account did not retain complete step-by-step session, input and next-action evidence.
+
+| Journey | Step | Width | Session | Result | Place shown | What carried over, what was lost | Where a visitor would get lost | Finding ID |
+|---|---|---:|---|---|---|---|---|---|
+| J4 | Run Salida rental market check | 390 | run 1, session details not recorded | not checked | Salida reported | market example details not retained | not checked | none established |
+| J4 | Go to deal calculator | 390 | run 1, session details not recorded | not checked | not recorded individually | calculator opened its default mix, not the market example | next-action visibility not retained | none established |
+| J4 | Run Salida rental market check | 1280 | run 1, session details not recorded | not checked | Salida reported | market example details not retained | not checked | none established |
+| J4 | Go to deal calculator | 1280 | run 1, session details not recorded | not checked | not recorded individually | calculator opened its default mix, not the market example | next-action visibility not retained | none established |
+| J8 | Run Salida buyer market check | 390 | run 1, session details not recorded | not checked | Salida reported | inputs and next-action visibility not retained | not checked | none established |
+| J8 | Go to for-sale deal calculator | 390 | run 1, session details not recorded | not checked | Salida and Chaffee County reported | full input comparison not retained | next step required “All 5 steps” | none established |
+| J8 | Run Salida buyer market check | 1280 | run 1, session details not recorded | not checked | Salida reported | inputs and next-action visibility not retained | not checked | none established |
+| J8 | Go to for-sale deal calculator | 1280 | run 1, session details not recorded | not checked | Salida and Chaffee County reported | full input comparison not retained | next-action visibility not retained | none established |
 
 ## Batch 3 — J6 exports and J7 returning visitor
 
