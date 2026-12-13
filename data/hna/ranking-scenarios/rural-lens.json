@@ -11,9 +11,9 @@
     "params": {
       "min_rate_denominator": 25
     },
-    "generated_at": "2026-12-13T20:35:52Z",
-    "source_commit": "1d5907d8bb",
-    "based_on": "2026-12-13T20:35:03Z"
+    "generated_at": "2026-12-13T20:53:21Z",
+    "source_commit": "3bbb5b0d13",
+    "based_on": "2026-12-13T20:52:14Z"
   },
   "rankings": [
     {

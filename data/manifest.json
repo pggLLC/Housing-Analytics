@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T20:41:14.982702Z",
+  "generated": "2026-12-13T21:02:00.286256Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -8849,7 +8849,7 @@
     "data/market/development-activity.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1379044
+      "bytes": 1379048
     },
     "data/market/displacement-baseline-tracts.json": {
       "featureCount": 0,
@@ -9004,12 +9004,12 @@
     "data/market/market-direction.json": {
       "featureCount": 64,
       "placeholder": false,
-      "bytes": 788459
+      "bytes": 788463
     },
     "data/market/market-types.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 437562
+      "bytes": 437566
     },
     "data/market/natural_barriers_co.geojson": {
       "featureCount": 43599,
@@ -9769,7 +9769,7 @@
     "data/policy/incentive-peer-profiles.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 41047
+      "bytes": 41051
     },
     "data/policy/jchs-state-of-nations-housing.json": {
       "featureCount": 0,
@@ -9849,7 +9849,7 @@
     "data/policy/prop123-land-banking-status.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 36902
+      "bytes": 36906
     },
     "data/policy/prop123-money-ledger.json": {
       "featureCount": 0,
