@@ -1309,7 +1309,7 @@ This is a working synthesis of the evidence above, not the finished whole-site a
 
 ### 0. Current handoff
 
-- At 13 Dec 2026 05:13 UTC, branch `copilot-audit-2026-12-12` was verified at `bf27757` after the latest saved increment; draft PR #3374 remained open and draft.
+- At 13 Dec 2026 05:49 UTC, branch `copilot-audit-2026-12-12` was verified at `d1374b3b0af0def485b7e187306588ba23ffbc5d` after the latest saved increment; draft PR #3374 remained open and draft.
 - Last new live-browser check remains Laird place hub, first screen and full-page screenshot at 390 × 844, 13 Dec 2026 04:50 UTC, context `audit-place-laird-0451`. All later additions in this segment are source, test, inventory or report synthesis; the previously known desktop Laird rendering was not rechecked.
 - Browser-tab listing was denied at 04:45 UTC because it could expose unrelated shared-session context. A later permitted resize output unexpectedly included the shared tab list; no further browser calls were made. This does not alter the earlier baseline-server and clipboard limitations.
 
