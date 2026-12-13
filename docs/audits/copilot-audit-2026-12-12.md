@@ -53,6 +53,7 @@
 - At 04:50 UTC a new Laird phone context reopened a fixture already checked earlier, and a full-page screenshot captured closed folds; no new scoring follows from the repeat. Tab creation and a snapshot unexpectedly returned tab listings along with their normal output, despite the separate list action having been denied. No further tab or snapshot calls were made; only the named audit context was examined.
 - At 04:51 UTC the existing design document and retired-name guard were read as source; a small standalone regular-expression example was run without serving a site or running a workflow.
 - At 04:52 UTC the page rows were counted by their recorded judgments. Four malformed inventory rows were corrected before counting; these are provisional counts, not a finished audit.
+- At 04:53 UTC the run-1 J1 carry-forward was expanded into explicitly unchecked step rows. The earlier summary did not retain enough evidence to score individual steps.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -106,6 +107,23 @@ These are **unverified carry-forward claims**, not independently confirmed findi
 - Capability actions: typing, visible share link and downloads tried; clipboard and baseline worktree capabilities remain unverified. PDF, CSV and deal JSON can be opened; an Excel reader is unavailable.
 - Commit and live-commit record: recorded here.
 - Reproducibility and PR: commit `7a6c33b` is on the audit branch; draft PR #3374 is open. The live commit is not identifiable from available deployment/file evidence. Carry-forward claims and the required run-1 page and journey rows remain incomplete.
+
+## Run-1 J1 journey rows — not checked
+
+Run 1 reported that Salida carried through these steps at both widths. The earlier record did not preserve each step's session details, input preservation or on-screen next-action visibility, so none is a pass. These are carry-forward placeholders, not new visits.
+
+| Journey | Step | Width | Session | Result | Place shown | What carried over, what was lost | Where a visitor would get lost | Finding ID |
+|---|---|---:|---|---|---|---|---|---|
+| J1 | Pick Salida | 390 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
+| J1 | Housing needs | 390 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
+| J1 | Market check | 390 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
+| J1 | Deal calculator | 390 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
+| J1 | Recommendation | 390 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
+| J1 | Pick Salida | 1280 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
+| J1 | Housing needs | 1280 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
+| J1 | Market check | 1280 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
+| J1 | Deal calculator | 1280 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
+| J1 | Recommendation | 1280 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
 
 ## Batch 2 — J3 quick-to-full calculator and J5 share link
 
