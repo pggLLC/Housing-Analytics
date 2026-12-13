@@ -259,16 +259,22 @@ These are partial observations, not a complete journey. On 12 December at 16:40�
 | J6 | Full calculator: export CSV | 1280 | Isolated context, direct entry | fail | Salida on screen | A second download has the same cost and gap; its 45 rows and four columns contain no Salida, Chaffee, county or source. | File cannot identify the geography or its sources. | CP-J01 |
 | J6 | Full calculator: download deal file | 390 | Isolated context, direct entry | not checked | Salida on screen | JSON arrived and was read: 60 homes, $20,000,000 cost, $1,597,204 gap and three source records; all inputs and source details were not compared. | Full comparison not performed. | none |
 | J6 | Full calculator: download deal file | 1280 | Isolated context, direct entry | not checked | Salida on screen | JSON arrived; full input, place and source comparison not performed for this second download. | Full comparison not performed. | none |
-| J6 | Full calculator: Download PDF and Export PDF | 390 | Isolated context, direct entry | not checked | Salida on screen | Both PDFs arrived. First pages from the desktop downloads were opened; this width's full files were not checked. | Remaining pages and sources not checked. | none |
-| J6 | Full calculator: Download PDF and Export PDF | 1280 | Isolated context, direct entry | not checked | Salida on screen and first PDF pages | Both PDFs arrived and opened. First pages show Salida, 60 homes, $20,000,000 cost and $1,597,204 gap; remaining pages and all inputs not compared. | Remaining pages and sources not checked. | none |
+| J6 | Full calculator: Download PDF | 390 | Isolated context, direct entry | not checked | Salida on screen | Download arrived; this width's file was not fully checked. | File content and sources not verified. | none |
+| J6 | Full calculator: Export PDF | 390 | Isolated context, direct entry | not checked | Salida on screen | Download arrived; this width's file was not fully checked. | File content and sources not verified. | none |
+| J6 | Full calculator: Download PDF | 1280 | Isolated context, direct entry | not checked | Salida on screen and first PDF page | First page shows Salida, 60 homes, $20,000,000 cost and $1,597,204 gap. | Remaining pages, inputs and sources not verified. | none |
+| J6 | Full calculator: Export PDF | 1280 | Isolated context, direct entry | not checked | Salida on screen and first PDF page | First page shows Salida, 60 homes, $20,000,000 cost and $1,597,204 gap. | Remaining pages, inputs and sources not verified. | none |
 | J6 | Place page: summary PDF | 390 | Isolated context, direct entry | not checked | Salida on screen | PDF arrived; full file and headline comparison not checked. | Full comparison not performed. | none |
 | J6 | Place page: summary PDF | 1280 | Isolated context, direct entry | fail | Salida on screen and PDF | PDF arrived and opened. Its first page compares median rent with median household income, contrary to the same-basis rule. | The comparison does not describe renter income. | CP-J02 |
 | J6 | Place page: summary workbook | 390 | Isolated context, direct entry | not checked | Salida on screen | Excel file arrived; no spreadsheet reader was available to open it. One saved copy's XML was partially inspected as described below, but cannot be attributed to either width. | Workbook application rendering and full comparison not checked. | none |
 | J6 | Place page: summary workbook | 1280 | Isolated context, direct entry | not checked | Salida on screen | Excel file arrived; no spreadsheet reader was available to open it. One saved copy's XML was partially inspected as described below, but cannot be attributed to either width. | Workbook application rendering and full comparison not checked. | none |
 | J7 | Return Home after J1 in the same session | 390 | Returning `audit-j7-phone-0402` | not checked | Salida | After the phone sequence below, closed Recommendation and opened Home in the same context. The header said “Working on: Salida” and Home offered “Continue where you left off: Salida’s needs assessment.” | Initial-screen visibility and all carried inputs not checked. | none |
-| J7 | Different-place links using `g=`, `geoid=`, and `town=` | 390 | Same returning context | not checked | Fruita, Lake City, Pueblo respectively | Opened three addresses in sequence, as described below; each displayed the place named in the address. | Addresses were entered directly rather than followed from visible links; all inputs and next-action visibility not checked. | none |
+| J7 | Follow a different place with `g=` | 390 | Same returning context | not checked | Fruita | Direct entry displayed Fruita. | Visible-link entry, inputs and next action not checked. | none |
+| J7 | Follow a different place with `geoid=` | 390 | Same returning context | not checked | Lake City | Direct entry redirected to Lake City after Fruita. | Visible-link entry, inputs and next action not checked. | none |
+| J7 | Follow a different place with `town=` | 390 | Same returning context | not checked | Pueblo | Direct entry displayed Pueblo after Lake City. | Visible-link entry, inputs and next action not checked. | none |
 | J7 | Return Home after J1 in the same session | 1280 | Returning `audit-j7-desktop-0405` | not checked | Salida | After the desktop sequence below, closed Recommendation and opened Home in the same context. The header said “Working on: Salida” and Home offered “Continue where you left off: Salida’s needs assessment.” | Initial-screen visibility and all carried inputs not checked. | none |
-| J7 | Different-place links using `g=`, `geoid=`, and `town=` | 1280 | Same returning context | not checked | Fruita, Lake City, Pueblo respectively | Opened the same three addresses in sequence, as described below; each displayed the place named in the address. | Addresses were entered directly rather than followed from visible links; all inputs and next-action visibility not checked. | none |
+| J7 | Follow a different place with `g=` | 1280 | Same returning context | not checked | Fruita | Direct entry displayed Fruita. | Visible-link entry, inputs and next action not checked. | none |
+| J7 | Follow a different place with `geoid=` | 1280 | Same returning context | not checked | Lake City | Direct entry redirected to Lake City after Fruita. | Visible-link entry, inputs and next action not checked. | none |
+| J7 | Follow a different place with `town=` | 1280 | Same returning context | not checked | Pueblo | Direct entry displayed Pueblo after Lake City. | Visible-link entry, inputs and next action not checked. | none |
 
 On 13 Dec 2026 04:02–04:08 UTC, fresh phone context `audit-j7-phone-0402` and fresh desktop context `audit-j7-desktop-0405` each began at Home. Searched for Salida, selected it, opened Needs assessment, then used the step bar (on phone, “All 5 steps”) to reach Market check, Deal calculator and Recommendation. Closed that page, then opened Home in a new tab of the same context. In each returning context, direct entry of `deal-hub.html#/market?g=0828745` displayed “Rental market check: Fruita”; `housing-needs-assessment.html?geoid=0842330` redirected to the Lake City place hub and displayed Lake City; and `#/?town=0862000` displayed Pueblo and “Working on: Pueblo.” The addresses were tested sequentially, so the latter two did not necessarily start with Salida as the stored place. These observations do not establish the full J7 pass criteria. Exact live commit unconfirmed.
 
@@ -1375,13 +1381,13 @@ Counts are **pass / fail / n/a / not checked** for individually labeled rows abo
 | J3 | 6 | 0 / 0 / 0 / 6 |
 | J4 | 4 | 0 / 0 / 0 / 4 |
 | J5 | 4 | 0 / 0 / 0 / 4 |
-| J6 | 10 | 0 / 3 / 0 / 7 |
-| J7 | 4 | 0 / 0 / 0 / 4 |
+| J6 | 12 | 0 / 3 / 0 / 9 |
+| J7 | 8 | 0 / 0 / 0 / 8 |
 | J8 | 4 | 0 / 0 / 0 / 4 |
 | J9 | 4 | 0 / 0 / 0 / 4 |
 | J10 | 6 | 0 / 0 / 0 / 6 |
 | J11 | 2 | 0 / 0 / 0 / 2 |
-| **Total** | **74** | **0 / 3 / 0 / 71** |
+| **Total** | **80** | **0 / 3 / 0 / 77** |
 
 ## Section 13 — staged synthesis (partial; not final)
 
@@ -1496,11 +1502,27 @@ Effort labels are relative sizing only; no delivery estimate is implied.
 
 ### 10. Not checked — current major limits
 
+Each row below reconciles one ordered batch against the original brief. An inventory or a populated report section is a deliverable, not a pass for the checks it describes.
+
+| Batch | Evidence delivered | Still not checked / required to close |
+|---|---|---|
+| 1. Setup and carry-forward | Hosts, capability and refusal log, baseline references, deployment comparison and run-1 records. | Confirm the exact live revision; reopen unresolved carry-forwards at their original fixtures. Clipboard and baseline-serving capabilities were denied; an Excel reader was unavailable. |
+| 2. J3 and J5 | Matched changed gap and selected fields at both widths; observed URL serialization. | Compare every remaining input and assumption, and open the exact copied link in a fresh session at both widths. |
+| 3. J6 and J7 | Download observations and three scored failures; both-width returning sessions and direct-entry precedence. | Open and reconcile every export in the required app, including changed inputs and sources. Follow actual different-place links from a recorded stale state for each address form; check all inputs and the next action. |
+| 4. Other journeys | Both-width partial J10, a public member link, and earlier accounts for the other paths. | Complete J1, J2, J4, J8, J9 and J10 with per-step evidence at both widths. Record the J11 public boundary at both widths; destination verification remains excluded under the conflicting sign-in instructions. |
+| 5. Header, Home and tools | Saved menu inventory; sampled Home, Finder, step and tool routes. | Complete both-width direct and visible-link arrivals, tool recovery/state, keyboard order, first-screen next actions, and full route review. |
+| 6. Housing help and guides | Sampled renter and homebuyer routes and links; traced the study's member label and glossary. | Review every reachable guide and help route at both widths, all folds, and underlying program sources. |
+| 7. News, calendar, Research and Data | Four priority defects observed at both widths; source traces and a small set of other route observations. | Verify article/geography and date claims with publishers; review remaining briefs, data routes, filters and folds. |
+| 8. Explore, legal and other | Commuting and selected legal first screens; remaining known routes inventoried. | Inspect the full pages, maps, controls, linked sources and legal text at both widths. |
+| 9. Places | Fixture hub first-screen observations; all 482 town profile HTTP/title checks. | Full both-width fixture inspection, including Laird desktop in the new run, folds, figures and sources. Profile response checks do not cover rendering. |
+| 10. Calculations and baseline comparison | Selected arithmetic, ownership, rental and Finder traces; documented source-only changes across the four snapshots. | Trace independent expected figures through recommendation, share and exports; no rendered comparison or site-wide direction established. |
+| 11. Synthesis | Draft assessment, coverage, findings, reuse, comparisons, counts, roadmap, first-batch scope and contradictions. | Final readiness and progress judgments, a defensible best ten, and verification of each remaining unchecked page and journey row. |
+
 - Exact live serving commit; the audit records an inability to confirm it from deployment and file evidence.
 - Historical rendered comparison of the three named baselines; local server was denied.
 - J5 exact copied-link round trip; clipboard read was denied and the copied URL was not independently opened in a fresh session.
 - Full J3 financing, utility, bedroom mix at all tiers, recommendation, sharing and exports; only selected inputs and summary arithmetic were checked.
-- J1–J11 complete journey coverage; 74 individually labeled rows currently contain 3 export failures and 71 not-checked results. Not all expected steps are yet represented.
+- J1–J11 complete journey coverage; 80 individually labeled rows currently contain 3 export failures and 77 not-checked results. The rows separate both calculator PDFs and each J7 address form; they do not establish that every intermediate interaction has been recorded.
 - Full-page visual/accessibility/source checks for the 544 sitemap URLs and header-only routes. The 482 response/title checks do not assess rendering; 14 profile rows retain run-1-only visual accounts and three retain partial current-run visual observations. Separate prose records additional profile observations.
 - External legal, program and news source accuracy where a host did not resolve or was not opened.
 - Claims from run 1 not independently reopened, including several carry-forward findings; the older gold/amber chart claim lacks an exact current chart/color observation.
