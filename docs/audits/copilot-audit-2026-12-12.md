@@ -25,6 +25,7 @@
 - The audit branch was subsequently pushed through `8da317c`. Later observations were committed locally in `0af6a85`, but a further push was denied on 12 Dec at 23:16 UTC.
 - On 13 Dec at 02:47 UTC the audit branch was successfully pushed through `3aed735`, including those later observations; subsequent work follows below.
 - A combined status/`npm run finish-line` command was denied because the script's effects were unknown, so the finish-line check was not run in this continuation.
+- During the continuation after 13 Dec 06:55 UTC, a further `npm run finish-line` attempt was denied because the script's effects were unknown and the audit is restricted to read-only work. The check did not run; it was not retried.
 - On 13 Dec at 03:54 UTC the three named baseline commits were fetched and baseline 1 was checked out in a detached session worktree. The runtime denied the local HTTP server attempt: “Broad-interface file serving lacks specific authorization for network exposure.” Historical rendered comparisons remain not checked; source-only observations are recorded separately.
 - On 13 Dec at 04:09 UTC a separate `npm run finish-line` completed: 12 pass, 2 open and 1 unmeasured. This is a repository measurement, not a substitute for the live audit.
 - Through 13 Dec 04:17 UTC, the workbook XML, limited research/data checks, two place-hub first screens, local arithmetic examples and 30 individual profile response/title checks were added. Batches 1–7, 9 and 10 remain partial; batches 8 and 11 remain not done. Exact live commit remains unconfirmed.
@@ -130,6 +131,7 @@
 | Bulk sitemap request | not attempted | The brief forbids it. |
 | Saving snapshot/evaluation files | not performed as audit artifact | Snapshot tools rendered in memory and temporary tool output; the only repository write is this results file. |
 | Baseline worktrees | allowed, with limits | The three commits were fetched and baseline 1 was checked out. A local HTTP server attempt was denied: “Broad-interface file serving lacks specific authorization for network exposure.” No historical rendered comparisons were performed. |
+| Further `npm run finish-line` check | denied; not run | The runtime did not grant the command because the script's effects were unknown and the audit is read-only. Do not retry without authorization. The earlier completed check at 04:09 UTC (12 pass, 2 open, 1 unmeasured) is recorded separately above. |
 
 ## Run 1, 11 December carry-forward
 
@@ -1097,6 +1099,26 @@ These URLs come from the live sitemap inventory. All 449 rows below were subsequ
 
 ## Batch 10 — baseline comparison, partial
 
+### Home selected-place answer — source order only
+
+The current Home renderer (`hub/home.js:841–879`) emits the introductory `.hh-copy` before `.hh-find`. The copy includes the headline, two explanatory steps, a lede and a note about free/member tools (`:850–856`). For a selected `?town=` place, the find section then renders the search box before `answer(params)` (`:858–861`); that answer may first display “Loading … figures” while the place digest is unavailable (`:406–423`). At phone widths, `hub/home.css:141` stacks the copy before the find section. Thus the source confirms that the selected-place answer follows the full introduction and search control in document order. It does **not** establish whether the answer falls below the first 390 × 844 viewport or delays action in practice; that remains not checked without a rendered measurement.
+
+### Public-to-member context — source trace only
+
+The transition is not uniform. Home’s “Member tools” link is the generic `#/members` route (`hub/home.js:878`), with no place or task in its URL. The public menu declares the for-sale study as a member-only item with a static public landing path (`hub/nav.js:47–52`). In contrast, the Buyer market check’s full-study CTA passes `?geoid=<selected place>` to that landing (`hub/market.js:648`). The landing reads `geoid`, `fips` or `g`, uses it on the free Buyer market check, and appends its full query and fragment to its “Member sign in” link (`for-sale-market-study.html:90–97`). The CHFA draft link is a fixed member URL without a query (`hub/tract-capture.js:701,826`).
+
+For outbound links to the member host, the public-site route handler encodes the complete target URL into `member-sign-in.html#to=...` (`js/path-resolver.js:316–343`; the hub has the parallel handler in `hub/nav.js:688–724`). The chooser decodes that URL and accepts only the configured member origins (`member-sign-in.html:106–118`), so an existing query or fragment is retained when the originating link supplied one. Source therefore shows a context-carrying path for the full for-sale study, but not a general rule: the generic Home route and CHFA draft link do not carry place/task in their URLs. URL inspection does not prove what the member area restores from state. No member destination was opened; J11’s destination, task retention and place retention remain not checked under the brief’s boundary.
+
+### Automated accessibility and phone-usability coverage — source and workflow wiring only
+
+The browser accessibility audit lists 19 route variants across 17 HTML files; its budget file has known serious/critical allowances on eight distinct pages (`scripts/audit/a11y-audit.mjs:48–78`; `scripts/audit/a11y-budget.json`). The phone UX pass measures eight pages at phone width for DOM size, long-task blocking, one `<h1>` and rendered-content readiness (`scripts/audit/ux-pass.mjs:51–60`; `scripts/audit/ux-budget.json`). Lighthouse mobile scores are report-only on the weekly/manual UX run, not the PR gate (`.github/workflows/ux-pass.yml:1–8,53–66`). These are useful targeted checks, not whole-site or desktop measurements.
+
+The budget-logic tests run in `test:ci` (`test/ci-suite.txt:502`), but the browser audits are separate scheduled/manual and path-filtered PR workflows. Both PR path lists include `css/**`, root `*.html`, `js/**`, `data/**` and audit code, but omit `hub/**` (`.github/workflows/a11y-audit.yml:22–37`; `.github/workflows/ux-pass.yml:15–30`). Since the audited page renderers and styles live under `hub/`, a PR changing only those files does not trigger either browser workflow. No workflow was run for this documentation-only audit update.
+
+| ID | Finding | Area | Evidence | Label | Severity | Confidence | Recommendation |
+|---|---|---|---|---|---|---|---|
+| CP-17 | Browser accessibility and phone-usability audits do not trigger for a PR that changes only `hub/**`. | UX/a11y workflow coverage | Both workflow `pull_request.paths` lists omit `hub/**`; the CI budget tests verify budget logic but not these path filters. The browser audits still run on their schedule or by manual dispatch. | implemented / repair | Medium | high: workflow source | Add `hub/**` to both PR path filters and guard the workflow coverage so renderer or stylesheet changes cannot skip browser checks. |
+
 ### Calculation trace, partial
 
 The following source references describe repository commit `2a5ff90`, not a confirmed live serving commit. The live observations are recorded separately in batches 2 and 3.
@@ -1403,9 +1425,10 @@ This is a working synthesis of the evidence above, not the finished whole-site a
 
 ### 0. Current handoff
 
-- At 13 Dec 2026 06:17 UTC, branch `copilot-audit-2026-12-12` was verified at `6dcc32eb020ce2102d9bbdd474d9bfd1f2306bda` after the latest saved increment; draft PR #3374 remained open and draft.
+- At 13 Dec 2026 13:05 UTC, the resumed review verified branch `copilot-audit-2026-12-12` at `af91fb1eda4aa51cfc36809b68ba49e151ec32a7`; draft PR #3374 remained open and draft.
 - Last new live-browser check remains Laird place hub, first screen and full-page screenshot at 390 × 844, 13 Dec 2026 04:50 UTC, context `audit-place-laird-0451`. All later additions in this segment are source, test, inventory or report synthesis; the previously known desktop Laird rendering was not rechecked.
 - Browser-tab listing was denied at 04:45 UTC because it could expose unrelated shared-session context. A later permitted resize output unexpectedly included the shared tab list; no further browser calls were made. This does not alter the earlier baseline-server and clipboard limitations.
+- The resumed source review added Home selected-place answer ordering, public-to-member URL-context traces and the browser-audit PR path-filter gap (CP-17). No browser, baseline-serving or workflow action was repeated. A further `npm run finish-line` request after 06:55 UTC was denied and is recorded above; it was not retried.
 
 ### 1. Executive assessment — provisional
 
@@ -1432,7 +1455,7 @@ No implementation, workflow, deployment or merge was performed as part of this a
 
 ### 3. Findings register
 
-The table consolidates the 25 recorded IDs; the batch rows above retain the full observations. CP-10 and the original Pueblo-phone instance of CP-11 remain unconfirmed carry-forwards; other CP-11 instances were observed in this run. Exact live commit remains unknown.
+The table consolidates the 26 recorded IDs; the batch rows above retain the full observations. CP-10 and the original Pueblo-phone instance of CP-11 remain unconfirmed carry-forwards; other CP-11 instances were observed in this run. Exact live commit remains unknown.
 
 | ID | Finding | Area / page | Evidence | Label | Severity | Confidence | Recommendation |
 |---|---|---|---|---|---|---|---|
@@ -1452,6 +1475,7 @@ The table consolidates the 25 recorded IDs; the batch rows above retain the full
 | CP-14 | English section jump leaves the Spanish deep-link parameter in the address. | Renter guide | Batch 6 finding row; behavior reproduced at both widths. | implemented / repair | Medium | high: both widths | Synchronize the `at` parameter with the displayed section. |
 | CP-15 | Older design-system documentation conflicts with the owner’s current standard. | `docs/DESIGN-SYSTEM.md` | Batch 10 source-only finding; width, accent and typography conflicts cited there. | implemented / repair | Medium | low: source only | Reconcile the existing document with the current standard and actual cascade. |
 | CP-16 | Retired-name tests miss the observed sentence-case wording. | `test/retired-names.test.js`; `test/calc-page-names.test.js` | Batch 10 source-only finding; case-sensitive patterns and standalone example cited there. | implemented / repair | Medium | low: source only | Extend the existing checks to cover rendered Recommendation wording and both allowed/retired cases. |
+| CP-17 | Browser accessibility and phone-usability audits do not trigger for a PR that changes only `hub/**`. | UX/a11y workflow coverage | Both workflow PR path lists omit `hub/**`; budget tests check audit logic but not the path filters. | implemented / repair | Medium | high: workflow source | Add `hub/**` to both PR filters and guard that renderer/style changes cannot skip browser checks. |
 | CP-J01 | Calculator CSV omits selected place and source information. | Full calculator export | Batch 3; CSV opened from the full calculator at both widths. | implemented / repair | Blocker | high: reproduced twice | Extend the existing CSV with geography, inputs and dated sources. |
 | CP-J02 | Place-summary PDF compares rent with median household income, not renter income. | Salida place-summary PDF | Batch 3; downloaded PDF opened once at desktop width. | implemented / repair | High | medium: observed once | Use renter-household income for the rent comparison or remove it. |
 | CP-P001 | Washington story is labelled “Statewide” in the Colorado housing feed. | News | Batch 7; exact story and label recorded at both widths. | implemented / repair | High | high: both widths | Distinguish non-Colorado or unknown geography using existing location labels. |
@@ -1497,7 +1521,7 @@ Effort labels are relative sizing only; no delivery estimate is implied.
 | 1. Repair misleading and broken first-screen claims | High | Small–medium | Confirm the intended Data and methods destination; confirm news geography and calendar date source | Rewording may hide uncertainty or make the destination less discoverable | Data card opens its promised content (not its current route); estimated status appears wherever the date is promoted; non-Colorado story is not labeled statewide Colorado; each claim's visible source/method and uncertainty agree with its detail. |
 | 2. Reconcile household bases, AMI bands and thin-data results | High | Medium | Trace canonical source and calculation for each affected metric | Changing labels without changing mismatched data may preserve a wrong answer | Headlines and accompanying figures use the same named band and population; unavailable/open-ended counts are not presented as measured zero; thin-sample pressure cannot contradict suppressed measures without an explained, independently supported basis. |
 | 3. Reconcile quick/full calculation assumptions and exports | High | Medium–large | Complete J3, share, download and independent calculation checks; identify export owners | User changes, hidden costs or source dates may be lost in serialization | At both widths every edited input, bedroom count, cost, funding source and result is compared across quick, full, saved/share state and each export; exported files identify geography and dated sources; independently recomputed examples match within stated rounding. |
-| 4. Align shared navigation, public/member transitions and standards | Medium–high | Medium | Confirm current shared templates and written owner standard | Shared-shell changes can alter many pages at once | Required step names, breadcrumbs, heading sizes, keyboard order and member labels pass on a route matrix at both widths; member sign-in remains out of scope. |
+| 4. Align shared navigation, public/member transitions and standards | Medium–high | Medium | Confirm current shared templates and written owner standard | Shared-shell changes can alter many pages at once | Required step names, breadcrumbs, heading sizes, keyboard order and member labels pass on a route matrix at both widths; hub-only changes trigger browser accessibility and phone-usability checks; member sign-in remains out of scope. |
 | 5. Close page-family coverage and guard gaps | Medium | Large | Fresh isolated browser sessions, live commit identification, all fixtures | Large breadth can dilute claim-by-claim verification | Every sitemap and header route has a completed row; all 482 profiles get the declared script checks and all required fixtures get full visual checks; every guard is demonstrated both to catch a defect and allow correct wording. |
 
 ### 9. First batch — review-ready scope
