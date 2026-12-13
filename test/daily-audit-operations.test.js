@@ -203,6 +203,7 @@ run('data/deadlines.json is valid, public, and agrees with the calendar it was c
             assert.ok(event, `${entry.from} names a calendar event`);
             assert.equal(entry.date, event.date, `${entry.title}: date drifted from the calendar`);
             assert.equal(entry.source, event.url, `${entry.title}: source drifted from the calendar`);
+            assert.equal(entry.status === 'estimated date', event.date_precision === 'estimated', `${entry.title}: say "estimated date" exactly when the calendar's date is estimated`);
         }
     }
     assert.ok(text.endsWith('\n'));

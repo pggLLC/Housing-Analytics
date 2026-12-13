@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "generated":   "2026-10-24",
-    "vintage":     "Confirmed from CHFA's official Dates and Deadlines page (chfainfo.com/rental-housing/housing-credit/dates-and-deadlines) on 2026-06-03; 2027 dates, QAP hearings and comment deadline re-verified 2026-09-24 against CHFA's QAP page (chfainfo.com/rental-housing/housing-credit/qualified-allocation-plan), its hearing notice (chfainfo.com/rental-housing/housing-credit/qap-hearing), the 2027-28 QAP Third Draft (section 3.B.2) and Third Draft Summary of Changes dated 2026-09-11, and the August 26, 2026 hearing presentation. On 2026-10-24 CHFA's QAP page still listed the Third Draft as the latest 2027-28 document (no adopted plan posted), and its hearing page (chfainfo.com/rental-housing/housing-credit/qap-hearing) announced the October 29 MIHTC and November 2 TOC and TZ Credit allocation plan hearings; that page no longer shows the July-August QAP hearings, which are kept here from the 2026-09-24 check. CHFA's published cycle: R1 = 9% + State Credit (Feb deadline); R2 = 4% + State Credit (Aug deadline). Pure 4% deals are rolling; R2 specifically targets 4%-with-State-Credit projects. MIHTC has its own annual deadline.",
+    "generated":   "2026-12-13",
+    "vintage":     "Confirmed from CHFA's official Dates and Deadlines page (chfainfo.com/rental-housing/housing-credit/dates-and-deadlines) on 2026-06-03; 2027 dates, QAP hearings and comment deadline re-verified 2026-09-24 against CHFA's QAP page (chfainfo.com/rental-housing/housing-credit/qualified-allocation-plan), its hearing notice (chfainfo.com/rental-housing/housing-credit/qap-hearing), the 2027-28 QAP Third Draft (section 3.B.2) and Third Draft Summary of Changes dated 2026-09-11, and the August 26, 2026 hearing presentation. On 2026-10-24 CHFA's QAP page still listed the Third Draft as the latest 2027-28 document (no adopted plan posted), and its hearing page (chfainfo.com/rental-housing/housing-credit/qap-hearing) announced the October 29 MIHTC and November 2 TOC and TZ Credit allocation plan hearings; that page no longer shows the July-August QAP hearings, which are kept here from the 2026-09-24 check. CHFA's published cycle: R1 = 9% + State Credit (Feb deadline); R2 = 4% + State Credit (Aug deadline). Pure 4% deals are rolling; R2 specifically targets 4%-with-State-Credit projects. MIHTC has its own annual deadline. On 2026-12-13 the 2026 Round Two awards date was set from CHFA's November 16, 2026 press release (chfainfo.com/chfa-news/11162026-2026-round-two-htc-awards), replacing the mid-December estimate, and the 2027 Round One dates (LOI December 1, 2026; application February 1, 2027, by 5:00pm MT) were re-checked against the adopted 2027-28 QAP PDF, section 3.B.2. Events dated before 2026-12-13 are marked past.",
     "source_url":  "https://www.chfainfo.com/rental-housing/housing-credit/dates-and-deadlines-7a0d2c0727864a506470f2f4352cf192",
     "qap_sources": {
       "2027-28-qap-adopted": {
@@ -107,12 +107,12 @@
     {
       "id":          "2026-r2-awards",
       "name":        "2026 R2 4% LIHTC + State Credit — awards announced",
-      "date":        "2026-12-15",
-      "date_precision": "estimated",
+      "date":        "2026-11-16",
+      "date_precision": "exact",
       "category":    "4pct-r2-awards",
-      "status":      "upcoming",
-      "details":     "R2 reservations typically announced mid-December. Bridge file pattern in data/affordable-housing/chfa-awards/ will be used until live ArcGIS catches up.",
-      "url":         "https://www.chfainfo.com/rental-housing/housing-credit/awards"
+      "status":      "past",
+      "details":     "CHFA announced the 2026 Round Two awards on November 16, 2026: nine developments, 845 rental homes. Award detail: data/affordable-housing/chfa-awards/2026-round-two.json.",
+      "url":         "https://www.chfainfo.com/chfa-news/11162026-2026-round-two-htc-awards"
     },
     {
       "id":         "2027-28-qap-hearing-1",
@@ -171,7 +171,7 @@
       "date":       "2026-10-29",
       "date_precision": "exact",
       "category":   "plan-hearing",
-      "status":     "upcoming",
+      "status":     "past",
       "details":    "CHFA public hearing on the draft 2027 Middle-income Housing Tax Credit (MIHTC) Allocation Plan, Thursday October 29, 2026, 10:00-11:00am via Zoom (registration link on CHFA's hearing page). CHFA accepts written comments up to the hearing date. The draft plan and its summary of changes are on CHFA's MIHTC page (chfainfo.com/rental-housing/housing-credit/middle-income-housing-tax-credit-mihtc). Checked 2026-10-24.",
       "url":        "https://www.chfainfo.com/rental-housing/housing-credit/qap-hearing"
     },
@@ -181,7 +181,7 @@
       "date":       "2026-11-02",
       "date_precision": "exact",
       "category":   "plan-hearing",
-      "status":     "upcoming",
+      "status":     "past",
       "details":    "CHFA public hearing on the draft 2027 Transit-oriented Communities (TOC) Credit Allocation Plan, Monday November 2, 2026, 2:00-3:00pm via Zoom (registration link on CHFA's hearing page). CHFA accepts written comments up to the hearing date. The draft plan and its summary of changes are on CHFA's state credit page (chfainfo.com/state-credit). Checked 2026-10-24.",
       "url":        "https://www.chfainfo.com/rental-housing/housing-credit/qap-hearing"
     },
@@ -191,7 +191,7 @@
       "date":       "2026-11-02",
       "date_precision": "exact",
       "category":   "plan-hearing",
-      "status":     "upcoming",
+      "status":     "past",
       "details":    "CHFA public hearing on the draft 2027 Transit Zone (TZ) Credit Allocation Plan, the first plan for the new TZ credit, Monday November 2, 2026, 3:00-4:00pm via Zoom (registration link on CHFA's hearing page). CHFA accepts written comments up to the hearing date. The draft plan is on CHFA's state credit page (chfainfo.com/state-credit). Checked 2026-10-24.",
       "url":        "https://www.chfainfo.com/rental-housing/housing-credit/qap-hearing"
     },
@@ -203,7 +203,7 @@
       "date":        "2026-12-01",
       "date_precision": "exact",
       "category":    "9pct-r1-loi",
-      "status":      "upcoming",
+      "status":      "past",
       "details":     "December 1, 2026 by 5pm MT, per section 3.B.2 of the adopted 2027-28 QAP. LOI is the operative gate — without it on file, you cannot submit the R1 application. CHFA's Dates and Deadlines page still lists 2026 dates only.",
       "url":         "https://www.chfainfo.com/rental-housing/housing-credit/qualified-allocation-plan"
     },
