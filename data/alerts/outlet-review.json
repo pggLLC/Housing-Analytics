@@ -1,12 +1,12 @@
 {
   "meta": {
-    "generated": "2026-12-12T18:39:46Z",
+    "generated": "2026-12-13T18:07:46Z",
     "method": "Housing News publishers not in data/alerts/outlet-register.json. Their stories show with an \"Unverified outlet\" tag until the outlet is ticked in the \"Outlets to review\" issue.",
     "week": {
-      "since": "2026-12-06",
-      "checked": 41,
+      "since": "2026-12-07",
+      "checked": 45,
       "unverified": 7,
-      "weak": 3
+      "weak": 2
     }
   },
   "outlets": [
