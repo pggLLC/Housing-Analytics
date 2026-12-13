@@ -1112,6 +1112,10 @@ For CP-05, the actual `tally` and `grade` functions in `hub/strength.js:35–50`
 
 The similarly named `test/finder-thin-data-and-demand.test.js` passed locally on 13 Dec, explicitly reporting its **data-files-only** branch because the separate member Finder code is absent. Its executed assertions cover demand data and Nucla's reliability tier, not the public `hub/finder.js` table cap or the ability to browse all matching rows. That pass is not coverage of CP-05; no member code was accessed.
 
+### Buyer-market count — source trace only
+
+The local source supports the calculation mechanism in CP-13: `hub/market.js:428–430,509–512` prices the over-100% income band at exactly 100% AMI and adds its entire household count only if that lower-edge price reaches the test price. When that edge is short, higher incomes within the open-ended band can still reach the price, but none are included in the count. The explicit top-band floor explanation is conditional on that edge reaching the price (`:518,555`); the more general lower-edge assumption remains visible regardless. If a positive number of planned homes is entered while the computed renter count is zero, the source additionally renders “no renter household here can pay the test price” (`:549–550`): this conditional message was **not** exercised live and must not be treated as an observed live result. The exact live-serving commit remains unconfirmed.
+
 ### J7 returning-visitor geography — source only
 
 The source path gives an explicit valid place in the quick estimate's hash (`g`) precedence over its saved working place (`hub/deal-quick.js:520–525`); the full calculator uses that same resolved place for its heading and links (`hub/deal-tool.js:13–20`). When a result is saved under a URL geography different from the active workflow place, `js/workflow-state-api.js:282–294` stamps the result with the URL geography so it is not misattributed to the saved project. The relevant test asserts the save is stamped to the URL place and that a deal saved under another place no longer counts as complete after a jurisdiction change (`test/recommendation-leads-with-the-conclusion.test.mjs:318–343`).
