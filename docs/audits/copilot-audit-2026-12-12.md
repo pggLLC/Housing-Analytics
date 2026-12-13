@@ -64,6 +64,7 @@
 - At 05:03 UTC the final nine of the 59 public header destinations were added as not checked; this completes route inventory, not page inspection.
 - At 05:04 UTC the provisional score table was recomputed against all 632 page rows; the sitemap and recorded internal menu targets were checked for unique exact rows.
 - At 05:05 UTC the operating-cost summary was cross-checked against the engine's per-home CHFA minimum formula; the previously noted $900 tax inclusion is defined in source, not a discrepancy.
+- At 05:06 UTC the town-profile rows were counted by their individual “How checked” values: 30 status/title scripts, 16 run-1 carry-forwards, and 436 not requested in this run.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -1281,7 +1282,7 @@ No implementation, workflow, deployment or merge was performed as part of this a
 |---|---|---|---|---|---|
 | Sitemap and header-route inventory | 544 exact sitemap URLs and 72 unique internal header destinations have unique rows | inventory only for most routes | inventory only for most routes | partial | Rows are not visits; all 544 sitemap URLs and all 72 recorded menu destinations have exact rows, including 59 header-only routes added as not checked. |
 | Place hubs, fixture set | 18 fixture hubs have first-screen rows | 18 first screens reported; one fixture only at phone in the new run | 17 first screens reported | partial | Full pages, folds, source links and all figure bases were not reviewed. |
-| Town profiles | 30 individual HTTP/title checks; 482 exact URL rows | page rendering not established by these checks | page rendering not established by these checks | partial | Script checked response/title only for 30; 452 remaining sitemap profiles not requested. Earlier run-1 views lack sufficient row evidence. |
+| Town profiles | 30 individual HTTP/title checks; 16 run-1 carry-forward rows; 482 exact URL rows | not established for every profile | not established for every profile | partial | Script checked status, URL and title only for 30. Sixteen other rows refer to run-1 views but lack retained page-level evidence and were not revalidated. The remaining 436 profiles were not requested in this run. |
 | Home and header | Home and menu routes sampled | limited first-screen/menu evidence | limited Home/menu evidence | partial | Repeated task journeys, keyboard order, page content and full menu behavior remain incomplete. |
 | Step pages and deal tools | Quick/full J3 selected fields; default exports; market/recommendation samples | sampled | sampled | partial | J3 whole-stack reconciliation and J4–J8, sharing, state and complete exports remain unchecked. |
 | Housing help and guides | Renter and homebuyer routes sampled | limited; selected links | limited; selected links | partial | Full-page guidance, program verification and Home-start J9 journey remain unchecked. |
@@ -1346,7 +1347,7 @@ Effort labels are relative sizing only; no delivery estimate is implied.
 - J5 exact copied-link round trip; clipboard read was denied and the copied URL was not independently opened in a fresh session.
 - Full J3 financing, utility, bedroom mix at all tiers, recommendation, sharing and exports; only selected inputs and summary arithmetic were checked.
 - J1–J11 complete journey coverage; 74 individually labeled rows currently contain 3 export failures and 71 not-checked results. Not all expected steps are yet represented.
-- Full-page visual/accessibility/source checks for the 544 sitemap URLs and header-only routes. The 30 profile checks were response/title only; 452 profile URLs remain unrequested.
+- Full-page visual/accessibility/source checks for the 544 sitemap URLs and header-only routes. The 30 profile checks were response/title only; 16 profile rows carry unverified run-1 observations; 436 profile URLs were not requested in this run.
 - External legal, program and news source accuracy where a host did not resolve or was not opened.
 - Claims from run 1 not independently reopened, including several carry-forward findings; the older gold/amber chart claim lacks an exact current chart/color observation.
 - Member-site content and sign-in; explicitly out of scope.
