@@ -92,9 +92,12 @@ for (const b of Object.values(baselines)) {
   });
 }
 // Douglas: SDO lowers every rate, so holding 2024's adds households; Fremont:
-// SDO raises three of its four, so holding them gives fewer. (In SDO's Vintage
+// SDO raises its two oldest rates, so holding them gives fewer. (In SDO's Vintage
 // 2023 forecast the gaps were larger: Douglas over 20,000, Larimer over 5,000
-// fewer. Vintage 2025 changes rates less, and lowers all of Larimer's.)
+// fewer. Vintage 2025 changes rates less, and lowers all of Larimer's. SDO's
+// December 2026 household revision moved Fremont's 25-44 rate just under its
+// 2024 level, so two of four rise, not three, and holding them gives about 127 fewer
+// households by 2044, not over 150.)
 {
   const added = (geoid, params) => {
     const rows = M.project(baselines[geoid], params);
@@ -102,8 +105,8 @@ for (const b of Object.values(baselines)) {
   };
   assert(baselines['08035'].households.ratesByYear[20].every((v, g) => v < baselines['08035'].households.ratesByYear[0][g]), 'Douglas: SDO lowers every rate');
   assert(added('08035', { headship: 'held' }) - added('08035', {}) > 3000, 'Douglas: held adds over 3,000 households by 2044');
-  assert(baselines['08043'].households.ratesByYear[20].filter((v, g) => v > baselines['08043'].households.ratesByYear[0][g]).length >= 3, 'Fremont: SDO raises three of four rates');
-  assert(added('08043', { headship: 'held' }) - added('08043', {}) < -150, 'Fremont: held gives over 150 fewer');
+  assert(baselines['08043'].households.ratesByYear[20].filter((v, g) => v > baselines['08043'].households.ratesByYear[0][g]).length >= 2, 'Fremont: SDO raises at least two of four rates');
+  assert(added('08043', { headship: 'held' }) - added('08043', {}) < -100, 'Fremont: held gives over 100 fewer');
 }
 
 // 2. The page.

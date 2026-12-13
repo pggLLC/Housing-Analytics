@@ -1385,7 +1385,7 @@
       "measure_type": "derived"
     },
     "estimate_2026_renter_households": {
-      "value": 1460,
+      "value": 1470,
       "geography_level": "place",
       "confidence": "low",
       "source_id": "coho-estimate-2026",
