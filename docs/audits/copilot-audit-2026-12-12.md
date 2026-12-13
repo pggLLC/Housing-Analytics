@@ -64,7 +64,7 @@
 - At 05:03 UTC the final nine of the 59 public header destinations were added as not checked; this completes route inventory, not page inspection.
 - At 05:04 UTC the provisional score table was recomputed against all 632 page rows; the sitemap and recorded internal menu targets were checked for unique exact rows.
 - At 05:05 UTC the operating-cost summary was cross-checked against the engine's per-home CHFA minimum formula; the previously noted $900 tax inclusion is defined in source, not a discrepancy.
-- At 05:06 UTC the town-profile rows were counted by their individual “How checked” values: 30 status/title scripts, 16 run-1 carry-forwards, and 436 not requested in this run.
+- At 05:06 UTC the town-profile rows were counted by their individual “How checked” values. That count overstated unrequested and unverified rows; the corrected row categories are recorded at 06:09 below.
 - At 05:08 UTC the run-log batch status was refreshed to reflect the partial work saved for Batch 8 and the remaining unfinished checks.
 - At 05:09 UTC a source trace tied the existing Sawpit and Lakeside pressure findings to the current ownership-need calculation, data records and focused tests. `node --test test/hna-ownership-need.test.js` passed all 34 assertions; this is source/test evidence, not a live-version confirmation.
 - At 05:10 UTC provisional newcomer rankings were added from the scored page rows. The worst ten are sample-specific; only three pages earned a clarity pass, so a best ten cannot yet be ranked.
@@ -74,6 +74,7 @@
 - At 05:48 UTC the share-link serializer, hash hydration and existing round-trip tests were traced. They provide repository-level test coverage, but neither a test run nor an independent live fresh-session reopen was performed.
 - At 06:06–06:07 UTC five previously unrequested profile URLs were requested individually. Each returned HTTP 200, the requested final URL and a place-specific housing-profile title; none was rendered or scored as a visual pass. The J7 source-trace description was also corrected to acknowledge the returning sessions already recorded in Batch 3.
 - At 06:08 UTC five further profile URLs were requested individually. Each returned HTTP 200, the requested final URL and a place-specific housing-profile title; the pages were not rendered.
+- At 06:09 UTC the 482 profile rows were recounted by their actual “How checked” text: 40 response/title checks, 14 run-1-only rows, three with current-run partial visual observations, and 425 sitemap-only rows. These are row categories, not a count of all requests or separate prose observations.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -596,7 +597,7 @@ On 13 Dec 04:17 UTC the same script individually requested another 20 non-fixtur
 
 ### Remaining town-profile inventory
 
-These URLs come from the live sitemap inventory. Ten rows below were subsequently checked one at a time for status, final URL and title only, as marked; all visual cells remain not checked. Run 1 reported seeing the named fixture profiles once, but no page-level evidence was available to score their individual cells. Other rows were not requested in this run. A sitemap URL alone is not evidence that a page loaded, that its claims are correct, or that it meets a visual standard.
+These URLs come from the live sitemap inventory. Ten rows below were subsequently checked one at a time for status, final URL and title only, as marked; all visual cells remain not checked. Run 1 reported seeing the named fixture profiles once, but no page-level evidence was available to score their individual cells. Other rows are recorded here as sitemap-only or run-1-only; separate profile observations appear above and are not represented by these row labels. A sitemap URL alone is not evidence that a page loaded, that its claims are correct, or that it meets a visual standard.
 
 | ID | Page | Family | What it answers | Figures sourced and dated | Renter / owner basis | Clear to a newcomer | Standard 390 | Standard 1280 | Issues | How checked |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1330,7 +1331,7 @@ No implementation, workflow, deployment or merge was performed as part of this a
 |---|---|---|---|---|---|
 | Sitemap and header-route inventory | 544 exact sitemap URLs and 72 unique internal header destinations have unique rows | inventory only for most routes | inventory only for most routes | partial | Rows are not visits; all 544 sitemap URLs and all 72 recorded menu destinations have exact rows, including 59 header-only routes added as not checked. |
 | Place hubs, fixture set | 18 fixture hubs have first-screen rows | 18 first screens reported; one fixture only at phone in the new run | 17 first screens reported | partial | Full pages, folds, source links and all figure bases were not reviewed. |
-| Town profiles | 40 individual HTTP/title checks; 16 run-1 carry-forward rows; 482 exact URL rows | not established for every profile | not established for every profile | partial | Script checked status, URL and title only for 40. Sixteen other rows refer to run-1 views but lack retained page-level evidence and were not revalidated. The remaining 426 profiles were not requested in this run. |
+| Town profiles | 482 exact URL rows: 40 script checks, 14 run-1-only, 3 current-run partial visual, 425 sitemap-only | not established for every profile | not established for every profile | partial | Categories are based on each row's “How checked”; 40 scripts checked status, URL and title only. Separate prose records additional partial observations that do not change these row categories. |
 | Home and header | Home and menu routes sampled | limited first-screen/menu evidence | limited Home/menu evidence | partial | Repeated task journeys, keyboard order, page content and full menu behavior remain incomplete. |
 | Step pages and deal tools | Quick/full J3 selected fields; default exports; market/recommendation samples | sampled | sampled | partial | J3 whole-stack reconciliation and J4–J8, sharing, state and complete exports remain unchecked. |
 | Housing help and guides | Renter and homebuyer routes sampled | limited; selected links | limited; selected links | partial | Full-page guidance, program verification and Home-start J9 journey remain unchecked. |
@@ -1423,7 +1424,7 @@ Effort labels are relative sizing only; no delivery estimate is implied.
 - J5 exact copied-link round trip; clipboard read was denied and the copied URL was not independently opened in a fresh session.
 - Full J3 financing, utility, bedroom mix at all tiers, recommendation, sharing and exports; only selected inputs and summary arithmetic were checked.
 - J1–J11 complete journey coverage; 74 individually labeled rows currently contain 3 export failures and 71 not-checked results. Not all expected steps are yet represented.
-- Full-page visual/accessibility/source checks for the 544 sitemap URLs and header-only routes. The 40 profile checks were response/title only; 16 profile rows carry unverified run-1 observations; 426 profile URLs were not requested in this run.
+- Full-page visual/accessibility/source checks for the 544 sitemap URLs and header-only routes. The 40 script-checked profile rows cover response/title only; 14 rows are run-1-only, three have partial current-run visual observations, and 425 are sitemap-only. Separate prose records additional profile observations.
 - External legal, program and news source accuracy where a host did not resolve or was not opened.
 - Claims from run 1 not independently reopened, including several carry-forward findings; the older gold/amber chart claim lacks an exact current chart/color observation.
 - Member-site content and sign-in; explicitly out of scope.
