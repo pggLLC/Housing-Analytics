@@ -19,10 +19,11 @@
 - Main/working commit: `2a5ff903258c56870aad47f18d2e62a82cfb9a97` on `copilot-audit-2026-12-12`.
 - Latest successful GitHub Pages deployment: `05f8d4c41a69cce9e424367a621a9d4019444a46` (deployment `8486689375` succeeded).
 - Subsequent deployments `39d591cff48e110466540e5841a93fa2708f6cbc` and `2a5ff903258c56870aad47f18d2e62a82cfb9a97` reported failure. Live `index.html` SHA-256 was `1888355d…cf49ad`; the repository file at current main and at the latest successful deployment was `313cb306…c86beb`. The opening HTML and title match, but the file hashes do not, so the exact live commit cannot be confirmed.
-- Batch status: batches 1-5 partial; batches 6-11 not done. Most carry-forward findings still need live reconfirmation; J5 needs a fresh-session round trip; J6, J7, J10 and J11 have unchecked steps.
+- Batch status: batches 1–6 partial; batches 7–11 not done. Most carry-forward findings still need live reconfirmation; J5 needs a fresh-session round trip; J6, J7, J10 and J11 have unchecked steps.
 - Commit `7a6c33b` contains batch 1. Draft PR #3374 is open, still draft, and must not be merged.
 - Batch 2 was saved in commit `f98f5b4`; batch 3 was saved locally in `a40de75`, batch 4 in `021880f`, the first Home check in `bd69c64`, and the menu inventory in `2aded71`. The runtime initially denied the push of batch 3 and a subsequent commit of batch 5 evidence.
-- The audit branch was subsequently pushed through `8da317c`. Later observations were committed locally in `0af6a85`, but a further push was denied on 12 Dec at 23:16 UTC; the draft PR therefore does not include that commit or later observations.
+- The audit branch was subsequently pushed through `8da317c`. Later observations were committed locally in `0af6a85`, but a further push was denied on 12 Dec at 23:16 UTC.
+- On 13 Dec at 02:47 UTC the audit branch was successfully pushed through `3aed735`, including those later observations; subsequent work follows below.
 - A combined status/`npm run finish-line` command was denied because the script's effects were unknown, so the finish-line check was not run in this continuation.
 
 ## Host tests
@@ -291,3 +292,11 @@ Captured 12 Dec 2026 at 16:58 UTC by opening each desktop Home menu, then readin
 | Help for homebuyers | `#/guide/homebuyer-help` |
 | Find an affordable rental | `https://www.coloradohousingsearch.com/` |
 | Housing help line | `https://coloradohousingconnects.org/` |
+
+## Batch 6 — Housing help and guides, partial
+
+On 13 December 2026 at 02:47–02:48 UTC, the public renter-help guide was opened directly in separate isolated browser contexts at 390 × 844 and 1280 × 900. The exact live commit remains unconfirmed. This is a partial check, not completion of batch 6; phone numbers, program availability, links and the full page were not independently verified.
+
+| Page | What it answers | Figures sourced and dated | Renter / owner basis | Clear to a newcomer | Standard 390 | Standard 1280 | How checked |
+|---|---|---|---|---|---|---|---|
+| `https://cohoanalytics.com/#/guide/renter-help` | Where renters can find housing, emergency assistance and legal help. | not checked: phone numbers and program sources not independently verified | n/a: renter-help guide | not checked: no first-time visitor tested | not checked: initial viewport and document width only | not checked: initial viewport only | direct entry; both first screens show 2-1-1, Colorado Housing Connects and the CARE Center, and link to their organizations. The phone document width was 390px. |
