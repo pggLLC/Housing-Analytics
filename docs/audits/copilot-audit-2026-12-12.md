@@ -6,7 +6,7 @@
 |---|---|---|
 | a. Open live pages in a real browser engine and see rendered content | yes | Playwright Chromium opened cohoanalytics.com and rendered the current hub UI at 390px and 1280px. |
 | b. Set viewport exactly to 390px and 1280px wide | yes | Both exact widths were set; heights 844px and 900px were available as Playwright viewport settings. |
-| c. Start a fresh isolated browser session | yes | Named isolated Playwright contexts were created for batch 2; their storage could not be inspected before the first site load. |
+| c. Start a fresh isolated browser session | earlier yes; now blocked | Named contexts were created earlier, although their storage could not be inspected before first load. A fresh isolated context was refused on resumption. |
 | d. Click, type and follow links as a visitor | yes, with limits | Live clicks and a live form type succeeded. |
 | e. Receive and open downloaded files | yes, with limits | CSV and deal JSON arrived and were read. PDFs arrived and opened in the browser viewer. Excel arrived, but an installed spreadsheet reader was not found. |
 | f. Check out and serve the three baseline commits | partially checked | All three commits were fetched and baseline 1 was checked out in a detached worktree. A local server attempt was denied by the runtime; no historical page was rendered. Source-only comparison is noted below. |
@@ -112,6 +112,7 @@
 - At 13:54 UTC, the calculator CSV builder was compared across the same snapshots. It gains rental lender and middle-income output rows over time but never adds place or source metadata to the CSV; the live export review was partial.
 - This continuation added a final readiness judgment, a provisional ranked ten repair clusters, and updated Batch 1 acceptance criteria. No new live/browser checks were performed; page-family and journey coverage remain incomplete.
 - On 13 Dec after the release check, the saved deal file, both calculator PDFs and the place PDF were checked for Salida, selected inputs, headline results and dated sources. No browser visit or journey pass was added.
+- The fixture inventory was reconciled: 16 of 18 hubs have first-screen evidence at both widths, Two Buttes only on phone, and Arapahoe's hub at neither width. A separate Arapahoe hub row now records the missing visit.
 
 ## Host tests
 
@@ -139,6 +140,7 @@
 | Bulk sitemap request | not attempted | The brief forbids it. |
 | Saving snapshot/evaluation files | not performed as audit artifact | Snapshot tools rendered in memory and temporary tool output; the only repository write is this results file. |
 | Baseline worktrees | allowed, with limits | The three commits were fetched and baseline 1 was checked out. A local HTTP server attempt was denied: “Broad-interface file serving lacks specific authorization for network exposure.” No historical rendered comparisons were performed. |
+| Fresh isolated browser context | denied on resumption | A new isolated context was refused after the shared-tab listing denial. No alternate browser context was created; remaining checks requiring a fresh live session are not checked. |
 | Installing a PDF reader for saved downloads | denied; not retried | “Installing an external package needs specific authority not established by the audit request.” The follow-up below examines embedded text in actual saved files using existing tools, not rendering or app validation. |
 | Further `npm run finish-line` check | denied; not run | The runtime did not grant the command because the script's effects were unknown and the audit is read-only. Do not retry without authorization. The earlier completed check at 04:09 UTC (12 pass, 2 open, 1 unmeasured) is recorded separately above. |
 
@@ -612,6 +614,7 @@ On 13 Dec 04:39 UTC fresh `audit-place-twobuttes-phone-0440` directly opened the
 | CP-R047 | `https://cohoanalytics.com/places-hub.html#/place/0828745` | Place | Housing needs in Fruita. | not checked: all figures and source folds not examined | not checked: all headline figures not examined | fail: HUD is unexplained on the phone first screen (CP-11) | not checked: initial viewport only | not checked: initial viewport only | CP-11 (Medium) | viewed initial screen 390 + 1280; direct entry in separate fresh contexts, then viewport resize; full page and folds not checked |
 | CP-R048 | `https://cohoanalytics.com/places-hub.html#/place/0862000` | Place | Housing needs in Pueblo. | not checked: all figures and source folds not examined | not checked: all headline figures not examined | not checked: full newcomer standard not assessed | not checked: initial viewport only | not checked: initial viewport only | not checked: full page not examined | viewed initial screen 390 + 1280; direct entry in separate fresh contexts, then viewport resize; full page and folds not checked |
 | CP-R049 | `https://cohoanalytics.com/places-hub.html#/place/0843110` | Place | Housing needs in Lamar. | not checked: all figures and source folds not examined | not checked: all headline figures not examined | not checked: full newcomer standard not assessed | not checked: initial viewport only | not checked: initial viewport only | not checked: full page not examined | viewed initial screen 390 + 1280; direct entry in separate fresh contexts, then viewport resize; full page and folds not checked |
+| CP-R633 | `https://cohoanalytics.com/places-hub.html#/place/0802850` | Place | unclear: Arapahoe hub not opened | not checked: hub not opened | not checked: hub not opened | not checked: hub not opened | not checked: fresh browser blocked | not checked: fresh browser blocked | not checked | fixture inventory only; CP-R065 is the separate town profile, not this hub |
 
 On 13 Dec 2026 at 03:56 UTC, in `audit-place-laird-phone-0355` (390 × 844) and `audit-place-laird-desktop-0357` (1280 × 900), the Laird headline said HUD counts no shortfall for renters earning “up to 80% of the area's median income.” Directly beneath it, both the homes and households bars read 4; the accompanying explanation said “4 rentals are priced for its 4 renter households earning up to half of the area's median income.” The Overview also stated the no-shortfall finding at 50% AMI. This is another instance of CP-04, not a separate finding. The current live commit and the underlying calculation were not independently verified. Screenshots: `/tmp/playwright-mcp/page-2026-12-13T03-56-39-862Z.png` and `/tmp/playwright-mcp/page-2026-12-13T03-56-55-148Z.png`.
 
@@ -1436,7 +1439,7 @@ The Home header inventory above lists 72 unique internal destinations. Thirteen 
 
 ### Provisional page-row counts
 
-Counts are **pass / fail / n/a / not checked**, from the five scored columns of the 632 current page rows, including sitemap and exact header destinations. The 544 sitemap addresses and 72 unique internal header destinations have unique exact rows, but having a row does not mean a page was visited. Families on unchecked rows are provisional. These figures describe the present partial file, not the finished audit.
+Counts are **pass / fail / n/a / not checked**, from the five scored columns of the 633 current page rows, including sitemap and exact header destinations. The 544 sitemap addresses and 72 unique internal header destinations have unique exact rows, but having a row does not mean a page was visited. Families on unchecked rows are provisional. These figures describe the present partial file, not the finished audit.
 
 | Family | Rows | Sources | Basis | Newcomer clarity | Standard 390 | Standard 1280 |
 |---|---:|---|---|---|---|---|
@@ -1447,11 +1450,11 @@ Counts are **pass / fail / n/a / not checked**, from the five scored columns of 
 | Housing help | 3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 |
 | Legal and other | 5 | 0/0/0/5 | 0/0/2/3 | 0/0/0/5 | 0/0/0/5 | 0/0/0/5 |
 | News and calendar | 6 | 0/0/0/6 | 0/0/0/6 | 0/1/0/5 | 0/0/0/6 | 0/0/0/6 |
-| Place | 514 | 0/0/0/514 | 0/0/0/514 | 0/11/0/503 | 0/1/0/513 | 0/1/0/513 |
+| Place | 515 | 0/0/0/515 | 0/0/0/515 | 0/11/0/504 | 0/1/0/514 | 0/1/0/514 |
 | Research brief | 23 | 0/0/0/23 | 0/0/1/22 | 0/0/0/23 | 0/0/0/23 | 0/0/0/23 |
 | Step page | 4 | 0/0/0/4 | 0/0/0/4 | 0/0/0/4 | 0/1/0/3 | 0/1/0/3 |
 | Tool | 20 | 0/0/0/20 | 0/0/0/20 | 1/2/0/17 | 0/0/0/20 | 0/0/0/20 |
-| **Total** | **632** | **0/0/2/630** | **0/1/5/626** | **3/15/0/614** | **0/4/0/628** | **0/3/0/629** |
+| **Total** | **633** | **0/0/2/631** | **0/1/5/627** | **3/15/0/615** | **0/4/0/629** | **0/3/0/630** |
 
 #### Worst and best for a newcomer — provisional, only among pages with clarity evidence
 
@@ -1470,7 +1473,7 @@ The worst list ranks the ten observed clarity failures by how directly they misl
 | 9 | Valdez place hub (`CP-R059`) | First screen uses unexplained AMI and HUD (`CP-11`). |
 | 10 | Bonanza place hub (`CP-R060`) | First screen uses unexplained AMI and HUD (`CP-11`). |
 
-Only three of 632 page rows currently have a clarity pass, so a defensible best-ten list is not available. The three observed positives are Home (`CP-R001`: purpose and “Find your town or county”), For-sale deal calculator (`CP-R006`: purpose and county prompt), and Commuting and jobs (`CP-R052`: subject and open button). Ranks 4–10: **not checked**; the remaining rows lack enough newcomer evidence to compare.
+Only three of 633 page rows currently have a clarity pass, so a defensible best-ten list is not available. The three observed positives are Home (`CP-R001`: purpose and “Find your town or county”), For-sale deal calculator (`CP-R006`: purpose and county prompt), and Commuting and jobs (`CP-R052`: subject and open button). Ranks 4–10: **not checked**; the remaining rows lack enough newcomer evidence to compare.
 
 ### Provisional journey-row counts
 
@@ -1515,7 +1518,7 @@ The strongest evidence combines recorded live observations at both widths, local
 | Area | Pages checked | 390 | 1280 | Result | Why partial or not checked |
 |---|---|---|---|---|---|
 | Sitemap and header-route inventory | 544 exact sitemap URLs and 72 unique internal header destinations have unique rows | inventory only for most routes | inventory only for most routes | partial | Rows are not visits; all 544 sitemap URLs and all 72 recorded menu destinations have exact rows, including 59 header-only routes added as not checked. |
-| Place hubs, fixture set | 18 fixture hubs have first-screen rows | 18 first screens reported; one fixture only at phone in the new run | 17 first screens reported | partial | Full pages, folds, source links and all figure bases were not reviewed. |
+| Place hubs, fixture set | 18 fixture hubs have rows; 17 were visited | 17 first screens | 16 first screens | partial | Two Buttes desktop and Arapahoe at both widths were not observed; full pages, folds, linked sources and figure bases remain unchecked. |
 | Town profiles | 482 exact URL rows; 482 response/title checks; 14 run-1-only visual accounts and 3 current-run partial visual rows | not established for every profile | not established for every profile | partial | Response/title checks do not assess rendering; separate prose records additional partial observations. |
 | Home and header | Home and menu routes sampled | limited first-screen/menu evidence | limited Home/menu evidence | partial | Repeated task journeys, keyboard order, page content and full menu behavior remain incomplete. |
 | Step pages and deal tools | Quick/full J3 selected fields; default exports; market/recommendation samples | sampled | sampled | partial | J3 whole-stack reconciliation and J4–J8, sharing, state and complete exports remain unchecked. |
@@ -1526,7 +1529,7 @@ The strongest evidence combines recorded live observations at both widths, local
 
 ### 3. Findings register
 
-The table consolidates the 26 recorded IDs; the batch rows above retain the full observations. CP-10 and the original Pueblo-phone instance of CP-11 remain unconfirmed carry-forwards; other CP-11 instances were observed in this run. Exact live commit remains unknown.
+The table consolidates the 26 recorded IDs; the batch rows above retain the full observations. CP-10 and the original Pueblo-phone instance of CP-11 remain unconfirmed carry-forwards; other CP-11 instances were observed in this run. The serving commit for the browser observations remains unknown.
 
 | ID | Finding | Area / page | Evidence | Label | Severity | Confidence | Recommendation |
 |---|---|---|---|---|---|---|---|
@@ -1626,21 +1629,21 @@ This list prioritizes verification and any separately authorized repair work. It
 
 ### 10. Not checked — current major limits
 
-Each row below reconciles one ordered batch against the original brief. An inventory or a populated report section is a deliverable, not a pass for the checks it describes.
+Each row below reconciles one ordered batch against the original brief. “Blocked” means the evidence needed to finish a batch cannot be gathered in this session; it does not rule out more source or saved-file work. A completed inventory or provisional synthesis is not a page or journey pass.
 
 | Batch | Evidence delivered | Still not checked / required to close |
 |---|---|---|
-| 1. Setup and carry-forward | Hosts, capability and refusal log, baseline references, run-1 records and verified current release `b929014`. | Earlier browser observations still lack a contemporaneous commit stamp. Reopen unresolved carry-forwards at their original fixtures. |
-| 2. J3 and J5 | Matched changed gap and selected fields at both widths; observed URL serialization. | Compare every remaining input and assumption, and open the exact copied link in a fresh session at both widths. |
-| 3. J6 and J7 | Download observations and three scored failures; both-width returning sessions and direct-entry precedence. | Open and reconcile every export in the required app, including changed inputs and sources. Follow actual different-place links from a recorded stale state for each address form; check all inputs and the next action. |
+| 1. Setup and carry-forward | Setup recorded; current release `b929014` verified. | Earlier browser observations lack a contemporaneous commit stamp. Unresolved carry-forward claims still need the exact original fixtures, including an identifiable chart/color for CP-10 and the Pueblo phone screen for CP-11. |
+| 2. J3 and J5 | Partial: matched changed gap and selected fields at both widths; observed URL serialization. | Blocked on fresh browser sessions: compare all remaining inputs and assumptions, and reopen the exact whole link from the visitor-visible address bar or share box at both widths. Clipboard access remains denied. |
+| 3. J6 and J7 | Partial and published: three scored export failures, new saved-file checks, both-width returning sessions and direct-entry evidence. | Blocked on fresh browser sessions and an available workbook reader: validate each actual export against its screen, retain copies by width, and follow visible different-place links from a recreated stale state for `g=`, `geoid=` and `town=`. |
 | 4. Other journeys | Both-width partial J10, a public member link, and earlier accounts for the other paths. | Complete J1, J2, J4, J8, J9 and J10 with per-step evidence at both widths. Record the J11 public boundary at both widths; destination verification remains excluded under the conflicting sign-in instructions. |
 | 5. Header, Home and tools | Saved menu inventory; sampled Home, Finder, step and tool routes. | Complete both-width direct and visible-link arrivals, tool recovery/state, keyboard order, first-screen next actions, and full route review. |
 | 6. Housing help and guides | Sampled renter and homebuyer routes and links; traced the study's member label and glossary. | Review every reachable guide and help route at both widths, all folds, and underlying program sources. |
 | 7. News, calendar, Research and Data | Four priority defects observed at both widths; source traces and a small set of other route observations. | Verify article/geography and date claims with publishers; review remaining briefs, data routes, filters and folds. |
 | 8. Explore, legal and other | Commuting and selected legal first screens; remaining known routes inventoried. | Inspect the full pages, maps, controls, linked sources and legal text at both widths. |
-| 9. Places | Fixture hub first-screen observations; all 482 town profile HTTP/title checks. | Full both-width fixture inspection, including Laird desktop in the new run, folds, figures and sources. Profile response checks do not cover rendering. |
-| 10. Calculations and baseline comparison | Selected arithmetic, ownership, rental and Finder traces; documented source-only changes across the four snapshots. | Trace independent expected figures through recommendation, share and exports; no rendered comparison or site-wide direction established. |
-| 11. Synthesis | Executive readiness conclusion and ranked provisional ten repair clusters added; each item carries its live/snapshot evidence limit. | Page-family and journey evidence remains incomplete; the ranked list is not a completeness or production-readiness judgment. |
+| 9. Places | Complete HTTP/title check for all 482 town profiles; 16 of 18 fixture hubs have first screens recorded at both widths. | Blocked on fresh browser sessions: Arapahoe hub both widths, Two Buttes hub desktop, and full fixture reviews including folds, figure bases and sources. |
+| 10. Calculations and baseline comparison | Selected calculation traces and source-only comparison across the three baselines and audited snapshot. | Trace independent expected figures through recommendation, share and exports. Historical serving was denied; the brief permits labeled source-only comparison, not a claim of visitor-visible improvement. |
+| 11. Synthesis | Provisional assessment, counts, repair ranking and acceptance criteria assembled. | Final sign-off blocked on missing evidence above. The newcomer best-ten is not supportable: only three clarity passes are recorded. |
 
 - Exact serving commit for the earlier browser observations; the later HTTP release check does not establish it retroactively.
 - Historical rendered comparison of the three named baselines; local server was denied.
