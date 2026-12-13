@@ -50,6 +50,8 @@
 - At 04:47 UTC comparison with the saved sitemap identified 50 non-profile URLs not named verbatim in the report. The first 25 have inventory-only rows below; no page was requested for that inventory.
 - At 04:49 UTC the remaining 25 exact URLs were added as inventory-only rows. This does not complete their page checks.
 - At 04:50 UTC an exact page-row comparison found eight additional sitemap addresses that appeared only in prose or as related hash routes, not as their own rows. They were added as not checked; no new page requests were made.
+- At 04:50 UTC a new Laird phone context reopened a fixture already checked earlier, and a full-page screenshot captured closed folds; no new scoring follows from the repeat. Tab creation and a snapshot unexpectedly returned tab listings along with their normal output, despite the separate list action having been denied. No further tab or snapshot calls were made; only the named audit context was examined.
+- At 04:51 UTC the existing design document and retired-name guard were read as source; a small standalone regular-expression example was run without serving a site or running a workflow.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -973,6 +975,13 @@ The following source references describe repository commit `2a5ff90`, not a conf
 | Other calculator checks | `node test/deal-calc-correctness.test.js` passed on 13 Dec; the file mixes arithmetic checks and source-string assertions. Both tests are named in `test/ci-suite.txt`; no workflow was run or inferred to have passed. | run and passed locally; broader engine and live paths not checked |
 
 No separate recommendation or share/export result for the mortgage sample was observed. This is not a complete trace of the site's calculations.
+
+### Design and guard conflicts — source only
+
+| ID | Finding | Area / page | Evidence | Label | Severity | Confidence | Recommendation |
+|---|---|---|---|---|---|---|---|
+| CP-12 | The older design-system document describes rules that conflict with the owner's current standard. | `docs/DESIGN-SYSTEM.md` | Repository `2a5ff90`, source read 13 Dec 04:51 UTC: line 31 lists 820px, 1100px and 1400px widths rather than the standard's shared 1200px column; line 72 describes a gold secondary accent although the standard forbids gold; lines 111–115 describe Jakarta and a `clamp(1.4rem, 3vw, 1.9rem)` h1 instead of the specified Fraunces sizes. Lines 40–42 claim the older token sheet is available on every page, while the entry-point cascade trace below does not load it on the two inspected hub pages. The document says it was consolidated in June; these facts do not prove any live page uses the older values. | implemented / repair | Medium | low: source only | Reconcile the existing design-system documentation with the owner's standard and the actual shared cascade, without creating a second design system or overriding the hub styles blindly. |
+| CP-13 | The existing retired-name checks do not cover the observed sentence-case wording on Recommendation. | `test/retired-names.test.js`, `test/calc-page-names.test.js` | Repository `2a5ff90`, source read 13 Dec 04:51 UTC: both use a case-sensitive `Market Analysis` pattern (lines 18 and 28). A standalone JavaScript example matched “Market Analysis” but not “Market analysis,” the visible CP-06 wording. The static scan also strips script content and the rendered calculator check covers only two calculator pages, not Recommendation. Both guards are listed in `test/ci-suite.txt:351,353`; neither full guard was run in this check. | implemented / repair | Medium | low: source and isolated pattern example only | Extend the existing checks to cover the rendered Recommendation wording and distinguish a retired tool name from an allowed descriptive common noun; test both cases. |
 
 The server attempt was denied as recorded above; the following is **source only**, not a rendered comparison. The exact live serving commit remains unconfirmed, so the current repository snapshot is not identified as the live build. A single unchanged source detail does not establish a direction for an entire goal.
 
