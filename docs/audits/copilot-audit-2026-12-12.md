@@ -94,6 +94,7 @@
 - At 13 Dec 06:16 UTC, 25 further profile URLs were requested individually. Each returned HTTP 200, the requested final URL and a place-specific housing-profile title; none was rendered.
 - At 13 Dec 06:16 UTC, 15 further profile URLs were requested individually. Each returned HTTP 200, the requested final URL and a place-specific housing-profile title; none was rendered.
 - At 13 Dec 06:17 UTC, 17 previously viewed or run-1 fixture profiles were individually checked for HTTP status, final URL and title. All returned HTTP 200 at their requested URL with a housing-profile title; their original visual evidence and limitations are retained.
+- At 06:17 UTC the recorded response/title checks covered all 482 profile rows. These checks do not establish rendering, accessibility, figures, sources or full-page compliance; earlier visual evidence remains partial.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -616,7 +617,7 @@ On 13 Dec 04:17 UTC the same script individually requested another 20 non-fixtur
 
 ### Remaining town-profile inventory
 
-These URLs come from the live sitemap inventory. 435 rows below were subsequently checked one at a time for status, final URL and title only, as marked; all visual cells remain not checked. Run 1 reported seeing the named fixture profiles once, but no page-level evidence was available to score their individual cells. Other rows are recorded here as sitemap-only or run-1-only; separate profile observations appear above and are not represented by these row labels. A sitemap URL alone is not evidence that a page loaded, that its claims are correct, or that it meets a visual standard.
+These URLs come from the live sitemap inventory. All 449 rows below were subsequently checked one at a time for status, final URL and title only; all visual cells remain not checked. Run 1 reported seeing the named fixture profiles once, but no page-level evidence was available to score their individual cells. Separate profile observations appear above and are not represented by these row labels. An HTTP response and title do not establish that claims are correct or that a page meets a visual standard.
 
 | ID | Page | Family | What it answers | Figures sourced and dated | Renter / owner basis | Clear to a newcomer | Standard 390 | Standard 1280 | Issues | How checked |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1331,7 +1332,7 @@ This is a working synthesis of the evidence above, not the finished whole-site a
 
 ### 0. Current handoff
 
-- At 13 Dec 2026 05:49 UTC, branch `copilot-audit-2026-12-12` was verified at `d1374b3b0af0def485b7e187306588ba23ffbc5d` after the latest saved increment; draft PR #3374 remained open and draft.
+- At 13 Dec 2026 06:17 UTC, branch `copilot-audit-2026-12-12` was verified at `6dcc32eb020ce2102d9bbdd474d9bfd1f2306bda` after the latest saved increment; draft PR #3374 remained open and draft.
 - Last new live-browser check remains Laird place hub, first screen and full-page screenshot at 390 × 844, 13 Dec 2026 04:50 UTC, context `audit-place-laird-0451`. All later additions in this segment are source, test, inventory or report synthesis; the previously known desktop Laird rendering was not rechecked.
 - Browser-tab listing was denied at 04:45 UTC because it could expose unrelated shared-session context. A later permitted resize output unexpectedly included the shared tab list; no further browser calls were made. This does not alter the earlier baseline-server and clipboard limitations.
 
