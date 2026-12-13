@@ -95,6 +95,7 @@
 - At 13 Dec 06:16 UTC, 15 further profile URLs were requested individually. Each returned HTTP 200, the requested final URL and a place-specific housing-profile title; none was rendered.
 - At 13 Dec 06:17 UTC, 17 previously viewed or run-1 fixture profiles were individually checked for HTTP status, final URL and title. All returned HTTP 200 at their requested URL with a housing-profile title; their original visual evidence and limitations are retained.
 - At 06:17 UTC the recorded response/title checks covered all 482 profile rows. These checks do not establish rendering, accessibility, figures, sources or full-page compliance; earlier visual evidence remains partial.
+- At 06:18 UTC the consolidated CP-11 row was reconciled with the already recorded visual evidence: unexplained HUD/AMI was observed on other place pages, but the original Pueblo phone claim remains unconfirmed.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -1361,7 +1362,7 @@ No implementation, workflow, deployment or merge was performed as part of this a
 
 ### 3. Findings register
 
-The table consolidates the 25 recorded IDs; the batch rows above retain the full observations. CP-10 and CP-11 remain unconfirmed carry-forwards, not verified current defects. Exact live commit remains unknown.
+The table consolidates the 25 recorded IDs; the batch rows above retain the full observations. CP-10 and the original Pueblo-phone instance of CP-11 remain unconfirmed carry-forwards; other CP-11 instances were observed in this run. Exact live commit remains unknown.
 
 | ID | Finding | Area / page | Evidence | Label | Severity | Confidence | Recommendation |
 |---|---|---|---|---|---|---|---|
@@ -1375,7 +1376,7 @@ The table consolidates the 25 recorded IDs; the batch rows above retain the full
 | CP-08 | Homebuyer guide has a renter-market glossary definition on a for-sale link and omits the member label. | Homebuyer guide | Confirmed carry-forward table; link, tooltip and shared-menu label recorded there. | implemented / repair | High | high: both widths | Reuse the glossary and label the existing destination as members-only. |
 | CP-09 | Phone menu’s visual order differs from its keyboard order. | Shared Home header | Confirmed carry-forward table; tab sequence recorded there. | implemented / repair | Medium | medium: one current-run observation | Align DOM and visual order, keeping Get help first. |
 | CP-10 | Gold/amber in place charts was carried forward, but the exact chart and color were not captured. | Place charts; exact page unknown | Run-1 carry-forward only; no exact current chart/color recheck. | implemented / repair (provisional) | not confirmed | low; not reverified | Reopen the exact chart and record its color value, or withdraw the claim. |
-| CP-11 | “HUD CHAS” and “AMI” were reported unexplained on Pueblo’s first phone screen. | Pueblo place page; exact route unclear | Run-1 carry-forward; the later Pueblo hub check did not show those terms on its first screen and does not resolve the profile claim. | implemented / repair (provisional) | not confirmed | low; exact page not reverified | Reopen the exact profile first screen and verify the terms before retaining the finding. |
+| CP-11 | Several place pages use HUD or AMI without a plain explanation on the first phone screen. | Fruita and other place hubs; Lake City profile | Batch 9 records separate phone observations including Fruita, Sawpit and Lake City; the original Pueblo-phone claim remains unconfirmed because its exact page was not established. | implemented / repair | Medium | high: observed on multiple pages | Explain the terms in the shared first-screen text; recheck Pueblo separately. |
 | CP-12 | Two Mesa County capture rates on one market check are not reconciled. | Fruita rental market check | Confirmed carry-forward table; both rates, bases and years recorded there. | implemented / repair | Medium | high: both widths | Reconcile the measures beside the comparison or use one basis. |
 | CP-13 | Buyer-market estimates present a lower-bound zero as if no households could afford the test price. | Fruita buyer market check | Confirmed carry-forward table; open-ended income band and $447,750 example recorded there. | implemented / repair | High | high: both widths | Label the counts as floors or unavailable where the open-ended band cannot be resolved. |
 | CP-14 | English section jump leaves the Spanish deep-link parameter in the address. | Renter guide | Batch 6 finding row; behavior reproduced at both widths. | implemented / repair | Medium | high: both widths | Synchronize the `at` parameter with the displayed section. |
