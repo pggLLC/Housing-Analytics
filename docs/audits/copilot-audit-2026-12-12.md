@@ -58,6 +58,7 @@
 - At 04:55 UTC the run-1 J4 and J8 observations were placed into step rows without upgrading them to passes.
 - At 04:56 UTC J9 was inventoried from the run-1 account; the separate, later guide observations do not prove this Home-start journey.
 - At 04:57 UTC the individually labeled journey rows were counted; a combined placeholder row was excluded to avoid counting the same unobserved work twice.
+- At 05:00 UTC a staged synthesis was added: provisional audience/area coverage, reuse candidates, a source-limited progress table, remediation roadmap and first-batch acceptance criteria. The audit remains incomplete; the summary is not a completion claim.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -1183,3 +1184,102 @@ Counts are **pass / fail / n/a / not checked** for individually labeled rows abo
 | J10 | 6 | 0 / 0 / 0 / 6 |
 | J11 | 2 | 0 / 0 / 0 / 2 |
 | **Total** | **74** | **0 / 3 / 0 / 71** |
+
+## Section 13 — staged synthesis (partial; not final)
+
+This is a working synthesis of the evidence above, not the finished whole-site assessment. The exact live serving commit remains unknown. Do not treat inventory rows, run-1 carry-forwards or source checks as independent visual passes.
+
+### 0. Current handoff
+
+- At 13 Dec 2026 04:58 UTC, branch `copilot-audit-2026-12-12` was verified at `d651dd405a4e3546280acda3783dd61766e20428`; draft PR #3374 remained open and draft.
+- Last new independent check in this segment: Laird place hub, first screen and full-page screenshot at 390 × 844, 13 Dec 2026 04:50 UTC, context `audit-place-laird-0451`. The previously known desktop Laird rendering was not rechecked in this segment.
+- Browser-tab listing was denied at 04:45 UTC because it could expose unrelated shared-session context. A later permitted resize output unexpectedly included the shared tab list; no further browser calls were made. This does not alter the earlier baseline-server and clipboard limitations.
+
+### 1. Executive assessment — provisional
+
+The site has a broad public toolkit and meaningful explanations of sources and thin-data limits.
+Some specific claims conflict with their own comparison basis or stated assumptions.
+The clearest reproduced stop is the Data and methods card that links back to itself.
+Town staff and residents have dedicated routes, but full task journeys were not verified.
+The current sample is not enough to rate overall readiness or improvement.
+No implementation, workflow, deployment or merge was performed as part of this audit.
+
+### 2. Coverage — evidence reached so far
+
+| Area | Pages checked | 390 | 1280 | Result | Why partial or not checked |
+|---|---|---|---|---|---|
+| Sitemap inventory | 544 exact URLs have unique rows | inventory only | inventory only | partial | Rows are not visits; 544-row inventory includes unchecked pages. |
+| Place hubs, fixture set | 18 fixture hubs have first-screen rows | 18 first screens reported; one fixture only at phone in the new run | 17 first screens reported | partial | Full pages, folds, source links and all figure bases were not reviewed. |
+| Town profiles | 30 individual HTTP/title checks; 482 exact URL rows | page rendering not established by these checks | page rendering not established by these checks | partial | Script checked response/title only for 30; 452 remaining sitemap profiles not requested. Earlier run-1 views lack sufficient row evidence. |
+| Home and header | Home and menu routes sampled | limited first-screen/menu evidence | limited Home/menu evidence | partial | Repeated task journeys, keyboard order, page content and full menu behavior remain incomplete. |
+| Step pages and deal tools | Quick/full J3 selected fields; default exports; market/recommendation samples | sampled | sampled | partial | J3 whole-stack reconciliation and J4–J8, sharing, state and complete exports remain unchecked. |
+| Housing help and guides | Renter and homebuyer routes sampled | limited; selected links | limited; selected links | partial | Full-page guidance, program verification and Home-start J9 journey remain unchecked. |
+| News and calendar | Two public routes | first screens and selected entries | first screens and selected entries | partial | External sources and all entries not independently verified. |
+| Research and Data | Research landing/result and Data landing sampled | limited | limited | partial | The remaining briefs and data routes have not been individually reviewed. |
+| Explore and legal | Commuting landing, terms and privacy | first screens | first screens | partial | Most Explore pages and full legal pages not checked. |
+
+### 3. Findings register
+
+The preceding batch tables are the authoritative finding register. Current unique IDs are CP-01–CP-16, CP-J01–CP-J02 and CP-P001–CP-P007. CP-01 through CP-11 include several run-1 carry-forwards; their earlier evidence is provisional until the exact observation is reopened. Other findings include a Washington story shown as statewide, unrelated news in the Colorado housing lead, an estimated calendar date shown without its caveat, a self-linking Data card, missing Explore breadcrumb, small place heading scale, and a calculator assumption sentence inconsistent with the imported bedroom mix. See the finding rows for exact evidence, dates and limits.
+
+### 4. Reuse register — provisional
+
+| Existing element | Decision | Reason |
+|---|---|---|
+| Shared five-step path, place banner and direct place URLs | keep | These provide a consistent workflow and explicit geography when present; test the full journey and stale-state precedence before relying on them. |
+| Source, methodology and uncertainty folds | reuse | Sampled place pages distinguish small samples from measured gaps; keep the caveat adjacent to a claim and do not let an uncertain count produce a categorical pressure label. |
+| Existing thin-data notes | extend | They explain limits on small samples, but do not by themselves validate pressure labels, count bases or headline bands. |
+| Calculator input registry, quick/full handoff and canonical engine | keep | The handoff preserved tested inputs and $650/month × 12 reconciled to $7,800/year. Correct the quick assumptions summary so it reflects the passed bedroom mix. |
+| CSV and PDF export paths | repair | Reuse the existing export paths, but include geography/provenance in calculator CSV and use consistent household bases in place outputs. |
+| Existing source-date and “Estimated date” labels | reuse | The calendar detail already identifies the date as estimated; surface that same state on its first-screen card. |
+| Shared palette and typography layers | consolidate | The current hub cascade differs from older `css/site-theme.css` documentation. Trace and align the existing system; do not stack another global override. |
+| Current test suite and content guards | extend | The CI manifest includes numerous relevant checks, but the retired-name regex is case-sensitive and does not catch the observed lowercase phrase in Recommendation. |
+| Existing header/member labels and menu | repair | Reuse the shared menu and member naming; align phone visual and keyboard order and disclose member-only transitions before tapping. |
+
+### 5. Progress against baselines — partial, source-only
+
+No whole-site direction is supportable. Historical builds were not rendered, and the live commit is unconfirmed. The narrow source comparison already recorded in Batch 10 shows the Finder's 150-row cap unchanged across all three baselines and the sampled current source; activity counts are context, not a measure of visitor benefit.
+
+| Goal | Baseline 1 | Baseline 2 | Baseline 3 | Live today | Direction | Evidence | Method |
+|---|---|---|---|---|---|---|---|
+| Accuracy | not checked | not checked | not checked | mixed evidence; sampled contradictions remain | not checked | no same-page historical comparison | source only; live sample is not a baseline comparison |
+| Owner's standard | not checked | not checked | not checked | sampled conflicts: retired wording, breadcrumb, heading scale, gold claim needs exact recheck | not checked | requirements restated in the brief, limited live pages and source checks | source only |
+| Phone use | not checked | not checked | not checked | sample shows specific first-screen and task issues; most pages not reviewed | not checked | sampled first screens only | source only |
+| Residents, towns, developers and lenders | not checked | not checked | not checked | distinct public routes exist; end-to-end task completion not established | not checked | partial live samples and repository audience routes | source only |
+| Tools | not checked | not checked | not checked | J3 preserves selected inputs but the full stack is not reconciled; export defects observed | not checked | selected live values plus source trace | source only |
+
+### 8. Proposed remediation sequence — for review, not implementation
+
+Effort labels are relative sizing only; no delivery estimate is implied.
+
+| Batch | Impact | Effort | Dependencies | Risks | Measurable acceptance criteria |
+|---|---|---|---|---|---|
+| 1. Repair misleading and broken first-screen claims | High | Small–medium | Confirm the intended Data and methods destination; confirm news geography and calendar date source | Rewording may hide uncertainty or make the destination less discoverable | Data card opens its promised content (not its current route); estimated status appears wherever the date is promoted; non-Colorado story is not labeled statewide Colorado; each claim's visible source/method and uncertainty agree with its detail. |
+| 2. Reconcile household bases, AMI bands and thin-data results | High | Medium | Trace canonical source and calculation for each affected metric | Changing labels without changing mismatched data may preserve a wrong answer | Headlines and accompanying figures use the same named band and population; unavailable/open-ended counts are not presented as measured zero; thin-sample pressure cannot contradict suppressed measures without an explained, independently supported basis. |
+| 3. Reconcile quick/full calculation assumptions and exports | High | Medium–large | Complete J3, share, download and independent calculation checks; identify export owners | User changes, hidden costs or source dates may be lost in serialization | At both widths every edited input, bedroom count, cost, funding source and result is compared across quick, full, saved/share state and each export; exported files identify geography and dated sources; independently recomputed examples match within stated rounding. |
+| 4. Align shared navigation, public/member transitions and standards | Medium–high | Medium | Confirm current shared templates and written owner standard | Shared-shell changes can alter many pages at once | Required step names, breadcrumbs, heading sizes, keyboard order and member labels pass on a route matrix at both widths; member sign-in remains out of scope. |
+| 5. Close page-family coverage and guard gaps | Medium | Large | Fresh isolated browser sessions, live commit identification, all fixtures | Large breadth can dilute claim-by-claim verification | Every sitemap and header route has a completed row; all 482 profiles get the declared script checks and all required fixtures get full visual checks; every guard is demonstrated both to catch a defect and allow correct wording. |
+
+### 9. First batch — review-ready scope
+
+**Scope:** the Data landing self-link, the CHFA calendar's omitted estimated status, and the two sampled news classification issues (CP-P001–CP-P004). This is a visitor-trust batch, not a site redesign.
+
+**Review questions:** identify the actual combined Data and methods destination before changing that card; verify the calendar's source and whether Dec 15 is truly estimated; for the Washington and unrelated local stories, distinguish Colorado-wide coverage from out-of-state or unverified geography and explain the housing relevance threshold. The audit has not verified those external sources.
+
+**Acceptance:** at 390 × 844 and 1280 × 900 the Data card navigates to a distinct resource that contains the promised content, or is removed if no such resource exists; the first calendar card carries the same estimate status as the corresponding event detail; the Washington story is not presented as statewide Colorado housing news; each story promoted as Colorado housing has an explicit supported local connection or is labeled as not established. Re-run the existing route/content guards and test the changed pages in a browser. Do not mark unrelated pages as covered.
+
+### 10. Not checked — current major limits
+
+- Exact live serving commit; the audit records an inability to confirm it from deployment and file evidence.
+- Historical rendered comparison of the three named baselines; local server was denied.
+- J5 exact copied-link round trip; clipboard read was denied and the copied URL was not independently opened in a fresh session.
+- Full J3 financing, utility, bedroom mix at all tiers, recommendation, sharing and exports; only selected inputs and summary arithmetic were checked.
+- J1–J11 complete journey coverage; 74 individually labeled rows currently contain 3 export failures and 71 not-checked results. Not all expected steps are yet represented.
+- Full-page visual/accessibility/source checks for the 544 sitemap URLs and header-only routes. The 30 profile checks were response/title only; 452 profile URLs remain unrequested.
+- External legal, program and news source accuracy where a host did not resolve or was not opened.
+- Claims from run 1 not independently reopened, including several carry-forward findings; the older gold/amber chart claim lacks an exact current chart/color observation.
+- Member-site content and sign-in; explicitly out of scope.
+
+### 11. Brief constraints and handling
+
+The brief asks to follow a member link to sign-in in J11 but also excludes the member site and sign-in page. The audit stops at the public member link and records the destination as not checked; it does not enter the member area. The requirement for rendered historical builds also could not be met after the local-server action was denied; no substitute build or environment was used. The output remains partial.
