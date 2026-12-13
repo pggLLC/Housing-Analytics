@@ -96,6 +96,7 @@
 - At 13 Dec 06:17 UTC, 17 previously viewed or run-1 fixture profiles were individually checked for HTTP status, final URL and title. All returned HTTP 200 at their requested URL with a housing-profile title; their original visual evidence and limitations are retained.
 - At 06:17 UTC the recorded response/title checks covered all 482 profile rows. These checks do not establish rendering, accessibility, figures, sources or full-page compliance; earlier visual evidence remains partial.
 - At 06:18 UTC the consolidated CP-11 row was reconciled with the already recorded visual evidence: unexplained HUD/AMI was observed on other place pages, but the original Pueblo phone claim remains unconfirmed.
+- On 13 Dec a local execution of the Finder strength-grading functions counted the checked-in place records; this supports the CP-05 mechanism but does not establish the live count.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -1104,6 +1105,10 @@ The current source explains the existing CP-01 and CP-02 live observations but d
 The checked records show the relevant edge cases. Sawpit (`data/hna/place-chas.json:8576–8669`) has zero renter households and zero renter-burden counts, null burden shares and `shares_unavailable_reason: {"renter":"no_households"}`; its observed live “Low” rating matches the zero-valued scoring path. Lakeside (`:3970–4063`) has eight renter households, eight counted as burdened at 30%, four at 50%, and numeric summary shares of 1.0 and 0.5, although the live profile disclosed both rates as “Too few households for a rate.” The pressure implementation does not read a suppression marker or check a minimum renter denominator before scoring those counts.
 
 The focused suite passed (`node --test test/hna-ownership-need.test.js`, 34 assertions). Its zero-household test checks only for non-finite output and the presence of a pressure object (`test/hna-ownership-need.test.js:162–170`); its missing-count cases use a 1,000-renter fixture (`:560–589`), and the pressure-tier fixture fixes the total at 10,000 (`:110–120`). No inspected test asserts the correct label for a zero or suppressed/small renter denominator. This supports a test-coverage gap and the source mechanism behind CP-01/CP-02, not a new independent live finding or a conclusion about the statistical validity of the source estimates.
+
+### Finder data-strength count — local source only
+
+For CP-05, the actual `tally` and `grade` functions in `hub/strength.js:35–50` were executed against the local `data/hna/acs-reliability.json` records for all 482 keys in `data/co_ami_gap_by_place.json`: 38 Strong, 101 Mixed and 343 Thin; no keys lacked a reliability record. `hub/finder.js:54–67,179–180,197–203,216` applies those grades, puts Thin rows after the others under the default sort and limits the table to 150. If the live build used exactly these inputs and included every key, those rules would put 11 Thin rows in the first 150 and leave 332 Thin rows outside the table. The independently observed live table also had 11 Thin rows, but neither the live data version nor every hidden row was checked; the run-1 claim of 343 live Thin places and 332 outside the table remains unconfirmed. Searching Sawpit returned its row, so “outside the initial table” does not mean inaccessible through search.
 
 ### J7 returning-visitor geography — source only
 
