@@ -69,6 +69,7 @@
 - At 05:09 UTC a source trace tied the existing Sawpit and Lakeside pressure findings to the current ownership-need calculation, data records and focused tests. `node --test test/hna-ownership-need.test.js` passed all 34 assertions; this is source/test evidence, not a live-version confirmation.
 - At 05:10 UTC provisional newcomer rankings were added from the scored page rows. The worst ten are sample-specific; only three pages earned a clarity pass, so a best ten cannot yet be ranked.
 - At 05:12 UTC a single table was added for all 25 recorded finding IDs. CP-10 and CP-11 remain explicitly unconfirmed carry-forwards; the audit is still incomplete.
+- At 05:13 UTC the J7 stored-place/URL-precedence path and its existing regression test were traced. The test could not start because `jsdom` is absent; the live returning-visitor journey remains not checked.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -1077,6 +1078,12 @@ The current source explains the existing CP-01 and CP-02 live observations but d
 The checked records show the relevant edge cases. Sawpit (`data/hna/place-chas.json:8576–8669`) has zero renter households and zero renter-burden counts, null burden shares and `shares_unavailable_reason: {"renter":"no_households"}`; its observed live “Low” rating matches the zero-valued scoring path. Lakeside (`:3970–4063`) has eight renter households, eight counted as burdened at 30%, four at 50%, and numeric summary shares of 1.0 and 0.5, although the live profile disclosed both rates as “Too few households for a rate.” The pressure implementation does not read a suppression marker or check a minimum renter denominator before scoring those counts.
 
 The focused suite passed (`node --test test/hna-ownership-need.test.js`, 34 assertions). Its zero-household test checks only for non-finite output and the presence of a pressure object (`test/hna-ownership-need.test.js:162–170`); its missing-count cases use a 1,000-renter fixture (`:560–589`), and the pressure-tier fixture fixes the total at 10,000 (`:110–120`). No inspected test asserts the correct label for a zero or suppressed/small renter denominator. This supports a test-coverage gap and the source mechanism behind CP-01/CP-02, not a new independent live finding or a conclusion about the statistical validity of the source estimates.
+
+### J7 returning-visitor geography — source only
+
+The source path gives an explicit valid place in the quick estimate's hash (`g`) precedence over its saved working place (`hub/deal-quick.js:520–525`); the full calculator uses that same resolved place for its heading and links (`hub/deal-tool.js:13–20`). When a result is saved under a URL geography different from the active workflow place, `js/workflow-state-api.js:282–294` stamps the result with the URL geography so it is not misattributed to the saved project. The relevant test asserts the save is stamped to the URL place and that a deal saved under another place no longer counts as complete after a jurisdiction change (`test/recommendation-leads-with-the-conclusion.test.mjs:318–343`).
+
+This is source evidence for precedence and result ownership, not a J7 visitor pass: no returning browser session or click on a link naming a different place was performed. Attempting the focused test failed before test execution because `jsdom` is absent from this worktree; dependencies were not installed, so this guard remains present but not run here. `hub/nav.js:263–270` also confirms menu links derive their carried place from the shared working-place API, but the live behavior with stale storage remains not checked.
 
 The server attempt was denied as recorded above; the following is **source only**, not a rendered comparison. The exact live serving commit remains unconfirmed, so the current repository snapshot is not identified as the live build. A single unchanged source detail does not establish a direction for an entire goal.
 
