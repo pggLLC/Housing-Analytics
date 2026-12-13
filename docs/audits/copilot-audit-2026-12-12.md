@@ -9,7 +9,7 @@
 | c. Start a fresh isolated browser session | yes | Named isolated Playwright contexts were created for batch 2; their storage could not be inspected before the first site load. |
 | d. Click, type and follow links as a visitor | yes, with limits | Live clicks and a live form type succeeded. |
 | e. Receive and open downloaded files | yes, with limits | CSV and deal JSON arrived and were read. PDFs arrived and opened in the browser viewer. Excel arrived, but an installed spreadsheet reader was not found. |
-| f. Check out and serve the three baseline commits | not yet checked | The brief explicitly permits local worktrees and servers for baseline comparisons; this has not been attempted. |
+| f. Check out and serve the three baseline commits | partially checked | All three commits were fetched and baseline 1 was checked out in a detached worktree. A local server attempt was denied by the runtime; no historical page was rendered. Source-only comparison is noted below. |
 | g. Take screenshots and attach or describe them | yes | Browser rendering and snapshots were available; screenshots are described in the results rather than attached by a Markdown image. |
 | h. Type into form fields, use clipboard, create results file and draft PR | not fully checked | Typing and results-file/PR creation succeeded. Copy link responded and a URL was visible in the address bar; clipboard contents were not read independently. |
 
@@ -25,6 +25,7 @@
 - The audit branch was subsequently pushed through `8da317c`. Later observations were committed locally in `0af6a85`, but a further push was denied on 12 Dec at 23:16 UTC.
 - On 13 Dec at 02:47 UTC the audit branch was successfully pushed through `3aed735`, including those later observations; subsequent work follows below.
 - A combined status/`npm run finish-line` command was denied because the script's effects were unknown, so the finish-line check was not run in this continuation.
+- On 13 Dec at 03:54 UTC the three named baseline commits were fetched and baseline 1 was checked out in a detached session worktree. The runtime denied the local HTTP server attempt: “Broad-interface file serving lacks specific authorization for network exposure.” Historical rendered comparisons remain not checked; source-only observations are recorded separately.
 
 ## Host tests
 
@@ -51,7 +52,7 @@
 | CSV, deal file, PDF and Excel downloads (J6) | allowed, with limits | CSV, deal JSON, PDFs and Excel arrived when clicked. CSV and JSON were read; PDFs opened in the browser; the Excel workbook could not be opened in an installed spreadsheet reader. |
 | Bulk sitemap request | not attempted | The brief forbids it. |
 | Saving snapshot/evaluation files | not performed as audit artifact | Snapshot tools rendered in memory and temporary tool output; the only repository write is this results file. |
-| Baseline worktrees | not checked | The brief permits git worktrees for baseline comparison; none was attempted. Archive unpacking is not needed. |
+| Baseline worktrees | allowed, with limits | The three commits were fetched and baseline 1 was checked out. A local HTTP server attempt was denied: “Broad-interface file serving lacks specific authorization for network exposure.” No historical rendered comparisons were performed. |
 
 ## Run 1, 11 December carry-forward
 
@@ -322,3 +323,14 @@ Direct browser attempts to open `https://doh.colorado.gov/emergency-rental-assis
 | CP-14 | The renter guide's English jump leaves the Spanish deep link in the address bar. | `https://cohoanalytics.com/#/guide/renter-help?at=g-si-necesita-vivienda-ahora` | 13 Dec 2026 03:49–03:53 UTC. At 390 × 844, following “en español” from Housing help opened the Spanish section in `audit-assist-phone-0347`. Clicking “English” moved focus to `g-start` and showed “In short”, but the address retained `?at=g-si-necesita-vivienda-ahora`. Direct entry of that address opened the Spanish section in independent contexts `audit-renter-deeplink-phone-0351` at 390 × 844 and `audit-renter-deeplink-desktop-0353` at 1280 × 900; clicking “English” at each width again focused `g-start` while the address still named the Spanish section. Exact live commit unconfirmed. Clipboard and actual sharing were not tested. | implemented / repair | Medium | high: same behavior reproduced at both widths | Keep the existing section-jump behavior and synchronize the `at` parameter with the selected section so an address revisited or shared points to the displayed section. |
 
 At 1280 × 900 in `audit-assist-desktop-0347`, the guide's Español and English links scrolled to and focused their respective sections. That session started without an `at` parameter; its address did not change on either jump. At 390 × 844 in `audit-assist-phone-0347`, following “Help for homebuyers” from the renter guide opened `#/guide/homebuyer-help`; the guide described its consumer focus and cautioned that terms, funding and eligibility can change. Program accuracy and the rest of that guide remain not checked.
+
+## Batch 10 — baseline comparison, partial
+
+The server attempt was denied as recorded above; the following is **source only**, not a rendered comparison. The exact live serving commit remains unconfirmed, so the current repository snapshot is not identified as the live build. A single unchanged source detail does not establish a direction for an entire goal.
+
+| Detail | Launch `8cd9b2c` | Release 2 `4ce122a` | 10 Dec `85ede54` | Current repository `2a5ff90` / observed live | How measured |
+|---|---|---|---|---|---|
+| Opportunity Finder table cap | `hub/finder.js:198` slices rows to 150 | `hub/finder.js:202` slices to 150 | `hub/finder.js:216` slices to 150 | Same slice at line 216; live initially displayed 150 of 482 (CP-05). | Source only for all four revisions; live separately viewed at both widths. Other controls and historical rendered behavior not established. |
+| Spanish renter-guide link from Housing help | `hub/home.js:655` names the Spanish section | `hub/home.js:906` names the same section | `hub/home.js:956` names the same section | Same link at line 956; live link reached the section at phone width. | Source only for all revisions; live separately viewed. Translation quality and historical behavior not established. |
+
+Progress direction for accuracy, the owner's standard, phone use, audiences and tools remains **not checked**: these narrow source comparisons do not support an overall improvement, flatness or regression claim. Merged pull request and issue counts, and the same-page historical visual measurements, remain not checked.
