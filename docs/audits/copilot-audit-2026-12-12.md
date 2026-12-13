@@ -56,6 +56,7 @@
 - At 04:53 UTC the run-1 J1 carry-forward was expanded into explicitly unchecked step rows. The earlier summary did not retain enough evidence to score individual steps.
 - At 04:54 UTC J2 received the same explicit per-place, per-width placeholders; the run-1 report did not retain individual step evidence.
 - At 04:55 UTC the run-1 J4 and J8 observations were placed into step rows without upgrading them to passes.
+- At 04:56 UTC J9 was inventoried from the run-1 account; the separate, later guide observations do not prove this Home-start journey.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -234,6 +235,17 @@ On 13 Dec 2026, the actual downloaded file `/tmp/playwright-mcp/housing-needs-as
 |---|---|---|---|---|---|---|---|
 | CP-J01 | Calculator CSV omits the place and source information. | Full calculator, `deal-calculator.html?geoid=0867280`, Export CSV | 12 Dec 2026 16:41–16:42 UTC; isolated contexts, direct entry at 390 and 1280; clicked Export CSV and opened both downloads. Each has 45 metric rows with columns `metric`, `value`, `display`, `unavailable_reason`; neither contains Salida, Chaffee, county or source. Both show a $1,597,204 gap. Exact live commit unconfirmed. | implemented / repair | Blocker | high: reproduced twice | Extend the existing calculator CSV export to include selected geography, inputs and dated sources alongside the outputs. |
 | CP-J02 | The place summary PDF compares rent with median household income rather than a renter-income basis. | Salida place summary PDF, downloaded from `places-hub.html#/place/0867280` | 12 Dec 2026 16:43 UTC; isolated desktop context, direct entry, 1280px; clicked Download the summary report, opened the PDF in a 1920px browser viewer. First page says “A median-income household can afford the median rent but not the median home,” compares $1,292 monthly rent with $70,045 “local median household income.” Exact live commit unconfirmed. | implemented / repair | High | medium: observed once | Use renter-household income for a rent comparison, or remove that comparison, in the existing HNA summary export. |
+
+## Run-1 J9 journey rows — not checked
+
+Run 1 reported that rent help and homebuyer help each took two taps from Home at both widths. Individual taps, session details and initial-screen next actions were not preserved.
+
+| Journey | Step | Width | Session | Result | Place shown | What carried over, what was lost | Where a visitor would get lost | Finding ID |
+|---|---|---:|---|---|---|---|---|---|
+| J9 | Find rent help from Home | 390 | run 1, session details not recorded | not checked | not applicable | two taps reported; intermediate steps not retained | not checked | none established |
+| J9 | Find homebuyer help from Home | 390 | run 1, session details not recorded | not checked | not applicable | two taps reported; intermediate steps not retained | not checked | none established |
+| J9 | Find rent help from Home | 1280 | run 1, session details not recorded | not checked | not applicable | two taps reported; intermediate steps not retained | not checked | none established |
+| J9 | Find homebuyer help from Home | 1280 | run 1, session details not recorded | not checked | not applicable | two taps reported; intermediate steps not retained | not checked | none established |
 
 ## Batch 4 — J10 and J11, partial
 
