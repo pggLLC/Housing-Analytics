@@ -107,6 +107,7 @@
 - At 13:13 UTC, Batch 7's four cited renderer paths were compared at launch, Release 2, 10 Dec and audited source. The location fallback, story-list/count renderer and estimated-date headline omission persist in source; the Data self-link appears by 10 Dec and remains in audited source. This does not establish historical rendering or data behavior.
 - At 13:51 UTC, the hub palette, shared heading rules and stylesheet links for Home and Place hub were compared across the same four snapshots. This confirms a source-level palette revision between launch and Release 2 and that those hub routes do not load the legacy site theme; it does not establish computed styles or visitor-visible historical changes.
 - At 13:52 UTC, public menu definitions were compared across the same snapshots. Explicit town, developer/lender, resident-help and member sections appear by Release 2 and persist in later source; successful journeys remain unverified.
+- At 13:53 UTC, the quick-to-full calculator handoff and quick-mode hydration rules were compared across the same snapshots. The parameter logic is unchanged in source; selected live fields matched, but a complete input and independent-result reconciliation remains open.
 
 ## Host tests
 
@@ -1174,6 +1175,12 @@ Across the same four source snapshots, the hub palette changes between launch an
 
 At launch, the public menu groups were “Places and need,” “Money and deals,” “Policy & research,” and “Data and methods” (`hub/nav.js:15,35,66,86`). By Release 2, the place section was explicitly for towns, counties and housing authorities; the deal section named developers, lenders and investors; and separate “Get help” and “Members” menus were present (`hub/nav.js:18,44,103,142–185`). That audience framing and menu structure remains in the 10 Dec and audited snapshots (`hub/nav.js:18,44,107,146–181`). This supports a source-level change toward clearer audience routes by Release 2, not a finding that those visitors could complete their tasks or that the public/member boundary worked end to end.
 
+### Quick-to-full calculator handoff — source only
+
+The `handoff()` implementation in `hub/deal-quick.js` is identical across the four snapshots. It serializes the selected geography and marks the URL `from=quick`; rental and for-sale states use their corresponding parameter builders, and invalid land inputs block the rental handoff. In all four snapshots, `hub/deal-file.js` recognizes that marker so fields omitted by the quick estimate keep the full calculator's starting assumptions rather than being cleared as if they were blank in a full-calculator share link.
+
+The live J3 check independently observed the changed cost, unit mix and operating-cost values at both widths, but not every utility, funding, cost-line and bedroom-mix assumption; the matching funding gap was not independently calculated. So the stable source path and partial live match do not establish full input preservation or a correct result. Between 10 Dec and audited source, the quick estimate's explanatory source text changes from CHAS 2018–2022 to 2019–2023, while the handoff code stays unchanged; the accuracy of that citation was not separately checked.
+
 ### Recommendation step label — source and guard check
 
 The CP-06 display path remains reproducible from local source: `js/workflow/recommendation-contract.js:521–525` assigns the market project step the label “Market analysis”; `hub/finder.js:425–430,450–455` prints that contract label and maps the same step to `#/market?g=...`. The public destination identifies itself as “Rental market check.” The existing `test/ownership-rental-separation.test.js:279–283` also expects the sentence-case label in its confidence text and `projectStepsNotRun` list, so it does not detect this navigation-name disagreement. The static guard `node test/retired-names.test.js` passed (554 served HTML pages scanned), but it reads static HTML rather than rendering the Recommendation hub. The focused contract test could not be run: `node test/ownership-rental-separation.test.js` stopped before execution because `jsdom` is not installed; dependencies were not installed. This source trace is consistent with the earlier two-width live observation, not a new live check or confirmation of the live-serving commit.
@@ -1452,10 +1459,10 @@ This is a working synthesis of the evidence above, not the finished whole-site a
 
 ### 0. Current handoff
 
-- At 13 Dec 2026 13:49 UTC, branch `copilot-audit-2026-12-12` was verified at `57b5af087e2ae7dfabedc555c634f6b14b533582`; draft PR #3374 remained open and draft.
+- At 13 Dec 2026 13:52 UTC, branch `copilot-audit-2026-12-12` was verified at `2fd4f1d368450e2964aec1c318671fd1cb2951c7`; draft PR #3374 remained open and draft.
 - Last new live-browser check remains Laird place hub, first screen and full-page screenshot at 390 × 844, 13 Dec 2026 04:50 UTC, context `audit-place-laird-0451`. All later additions in this segment are source, test, inventory or report synthesis; the previously known desktop Laird rendering was not rechecked.
 - Browser-tab listing was denied at 04:45 UTC because it could expose unrelated shared-session context. A later permitted resize output unexpectedly included the shared tab list; no further browser calls were made. This does not alter the earlier baseline-server and clipboard limitations.
-- The resumed source review added Home selected-place answer ordering, public-to-member URL-context traces, the browser-audit PR path-filter gap (CP-17), four-snapshot comparisons of CP-P001–CP-P004, hub/legacy-theme ownership, and audience-menu framing. `node test/audit-budgets.test.mjs` passed all 20 checks. No browser, baseline-serving or workflow action was repeated. A further `npm run finish-line` request after 06:55 UTC was denied and is recorded above; it was not retried.
+- The resumed source review added Home selected-place answer ordering, public-to-member URL-context traces, the browser-audit PR path-filter gap (CP-17), four-snapshot comparisons of CP-P001–CP-P004, hub/legacy-theme ownership, audience-menu framing, and calculator handoff logic. `node test/audit-budgets.test.mjs` passed all 20 checks. No browser, baseline-serving or workflow action was repeated. A further `npm run finish-line` request after 06:55 UTC was denied and is recorded above; it was not retried.
 
 ### 1. Executive assessment — provisional
 
@@ -1529,7 +1536,7 @@ The table consolidates the 26 recorded IDs; the batch rows above retain the full
 
 ### 5. Progress against baselines — partial, source-only
 
-No whole-site direction is supportable. Historical builds were not rendered, and the live commit is unconfirmed. Source-only comparisons now cover the Finder cap, CP-03 and CP-04, Home's answer order, four Batch 7 repair paths, hub palette/style ownership, and audience-menu framing. These show specific persistent logic, a Data self-link present by 10 Dec, a hub palette revision and clearer audience labels by Release 2, but not a historical visitor-visible direction. Activity counts are context, not a measure of visitor benefit.
+No whole-site direction is supportable. Historical builds were not rendered, and the live commit is unconfirmed. Source-only comparisons now cover the Finder cap, CP-03 and CP-04, Home's answer order, four Batch 7 repair paths, hub palette/style ownership, audience-menu framing, and calculator handoff logic. These show specific persistent logic, a Data self-link present by 10 Dec, a hub palette revision and clearer audience labels by Release 2, but not a historical visitor-visible direction. Activity counts are context, not a measure of visitor benefit.
 
 | Goal | Baseline 1 | Baseline 2 | Baseline 3 | Live today | Direction | Evidence | Method |
 |---|---|---|---|---|---|---|---|
@@ -1537,7 +1544,7 @@ No whole-site direction is supportable. Historical builds were not rendered, and
 | Owner's standard | Hub pine/gold palette; hub does not load `site-theme.css` | Slate/blue hub palette; Fraunces shell persists | Same palette and shell | Same in audited source; other page families load legacy theme | not checked | Token/link comparison above; no computed-style comparison across builds | source only |
 | Phone use | Home's short intro and search precede the selected-place answer | Longer explainer precedes search and answer | Same ordering and explainer | Same source order; whether answer is below fold remains not checked | not checked | Home source-order comparison above; no matched historical viewport measure | source only |
 | Residents, towns, developers and lenders | Topic menus for places, deals, policy and data; no distinct public Get help menu in inspected definitions | Explicit Town or county, Build a deal, Get help and Members sections | Same audience framing | Same in audited source; task completion not established | not checked | Menu definitions compared in `hub/nav.js`; public/member journeys remain partial | source only |
-| Tools | not checked | not checked | not checked | J3 preserves selected inputs but the full stack is not reconciled; export defects observed | not checked | selected live values plus source trace | source only |
+| Tools | J3 handoff and omitted-field defaults present | Same handoff/default behavior | Same behavior | Selected J3 inputs match at two widths; remaining assumptions and independent gap check open | not checked | Source path comparison above plus partial live J3 observations | source only for baselines; partial live check today |
 
 ### 8. Proposed remediation sequence — for review, not implementation
 
