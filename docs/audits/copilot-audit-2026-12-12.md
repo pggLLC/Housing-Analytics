@@ -49,6 +49,7 @@
 - At 04:46 UTC the same known desktop J3 page's visible bedroom-size inputs and assumptions text were inspected; the repository engine was read separately. No new session or tab was opened.
 - At 04:47 UTC comparison with the saved sitemap identified 50 non-profile URLs not named verbatim in the report. The first 25 have inventory-only rows below; no page was requested for that inventory.
 - At 04:49 UTC the remaining 25 exact URLs were added as inventory-only rows. This does not complete their page checks.
+- At 04:50 UTC an exact page-row comparison found eight additional sitemap addresses that appeared only in prose or as related hash routes, not as their own rows. They were added as not checked; no new page requests were made.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -997,7 +998,7 @@ Progress direction for accuracy, the owner's standard, phone use, audiences and 
 
 ## Additional sitemap inventory — not checked
 
-These are exact non-profile sitemap URLs not otherwise named in this report when compared on 13 Dec at 04:47 UTC. The saved sitemap is inventory only: no page request, visual inspection or substantive check was made for these rows. Family labels are provisional from the URL; an existing related hub or run-1 observation does not establish what the exact URL shows.
+These are sitemap URLs without their own exact page row when compared on 13 Dec at 04:47–04:50 UTC. The saved sitemap is inventory only: no page request, visual inspection or substantive check was made for these rows. Family labels are provisional from the URL; an existing related hub or run-1 observation does not establish what the exact URL shows.
 
 | ID | Page | Family | What it answers | Figures sourced and dated | Renter / owner basis | Clear to a newcomer | Standard 390 | Standard 1280 | Issues | How checked |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1051,3 +1052,11 @@ These are exact non-profile sitemap URLs not otherwise named in this report when
 | CP-R563 | `https://cohoanalytics.com/resident-services.html` | Housing help | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
 | CP-R564 | `https://cohoanalytics.com/sitemap.html` | Legal and other | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
 | CP-R565 | `https://cohoanalytics.com/working-paper.html` | Research brief | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R566 | `https://cohoanalytics.com/` | Home | unclear: exact entry not assessed separately from related routes | not checked | not checked | not checked | not checked | not checked | not checked | not checked: exact sitemap entry only |
+| CP-R567 | `https://cohoanalytics.com/data-hub.html` | Data | unclear: exact entry not assessed separately from related hash route | not checked | not checked | not checked | not checked | not checked | not checked | not checked: exact sitemap entry only |
+| CP-R568 | `https://cohoanalytics.com/deal-calculator.html` | Tool | unclear: exact entry not assessed separately from parameterized calculator | not checked | not checked | not checked | not checked | not checked | not checked | not checked: exact sitemap entry only |
+| CP-R569 | `https://cohoanalytics.com/deal-hub.html` | Tool | unclear: exact entry not assessed separately from related hash route | not checked | not checked | not checked | not checked | not checked | not checked | not checked: exact sitemap entry only |
+| CP-R570 | `https://cohoanalytics.com/opportunities-hub.html` | Tool | unclear: exact entry not assessed separately from related hash route | not checked | not checked | not checked | not checked | not checked | not checked | not checked: exact sitemap entry only |
+| CP-R571 | `https://cohoanalytics.com/places-hub.html` | Place | unclear: exact entry not assessed separately from related hash route | not checked | not checked | not checked | not checked | not checked | not checked | not checked: exact sitemap entry only |
+| CP-R572 | `https://cohoanalytics.com/places/` | Place | unclear: exact entry not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: exact sitemap entry only |
+| CP-R573 | `https://cohoanalytics.com/policy-hub.html` | News and calendar | unclear: exact entry not assessed separately from related hash route | not checked | not checked | not checked | not checked | not checked | not checked | not checked | not checked: exact sitemap entry only |
