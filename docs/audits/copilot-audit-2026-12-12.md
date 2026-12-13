@@ -104,6 +104,7 @@
 - At 06:44 UTC the homebuyer guide's for-sale-study link and global “market study” definition were checked in source; the canonical-link test checks routing, not member labeling or glossary fit.
 - At 06:45 UTC the shared HUD/AMI definitions were traced to their rendered routes; the place-directory picker includes them, but the per-place `placeView` template does not insert that terms block.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
+- At 13:13 UTC, Batch 7's four cited renderer paths were compared at launch, Release 2, 10 Dec and audited source. The location fallback, story-list/count renderer and estimated-date headline omission persist in source; the Data self-link appears by 10 Dec and remains in audited source. This does not establish historical rendering or data behavior.
 
 ## Host tests
 
@@ -1119,6 +1120,17 @@ The budget-logic tests run in `test:ci` (`test/ci-suite.txt:502`), but the brows
 |---|---|---|---|---|---|---|---|
 | CP-17 | Browser accessibility and phone-usability audits do not trigger for a PR that changes only `hub/**`. | UX/a11y workflow coverage | Both workflow `pull_request.paths` lists omit `hub/**`; the CI budget tests verify budget logic but not these path filters. The browser audits still run on their schedule or by manual dispatch. | implemented / repair | Medium | high: workflow source | Add `hub/**` to both PR path filters and guard the workflow coverage so renderer or stylesheet changes cannot skip browser checks. |
 
+### Batch 7 repair paths across the four source snapshots — source only
+
+The rows compare the three named baselines with audited source `2a5ff90`. They show implementation paths, not historical page output or the data each version displayed.
+
+| Finding | Launch (`8cd9b2c`) | Release 2 (`4ce122a`) | 10 Dec (`85ede54`) | Audited source (`2a5ff90`) | What this comparison establishes |
+|---|---|---|---|---|---|
+| CP-P001: unlocated story labelled “Statewide” | `hub/policy.js:239` falls back to `Statewide` when both places and regions are empty. | Same fallback at `:241`. | Same fallback at `:241`. | Same fallback at `:241`. | The location fallback persists in all four source snapshots. This does not show which stories each historical feed contained or whether they were rendered. |
+| CP-P002: story relevance and count | The lead uses `t.counts.stories`; rows render from `t.top` (`hub/policy.js:186–192`). | Same source-driven count and list at `:188–193`. | Same at `:188–193`. | Same at `:188–193`. | This renderer does not independently establish story relevance; any upstream screening and the contents of `t.top` may differ. The two observed stories were not checked against historical feed data. |
+| CP-P003: estimated CHFA date missing from lead card | Event conversion records `date_precision` in `flags` at `hub/calendar.js:71`; the lead fact uses only date and title at `:240–241`. | Same flag and lead fact at `:71,240–241`. | Same at `:71,240–241`. | Same at `:71,240–241`. | The detailed event has an estimate flag, while the lead fact does not consume it, in all four source snapshots. This does not verify the historical event data or display. |
+| CP-P004: Data landing card links to itself | No `Data and methods` item targeting `#/data` appears in the menu's `Research and data` items; the landing builds cards from those menu groups. | No self-route item appears in that group. | `hub/nav.js:93` adds the `Data and methods` item at `#/data`; `hub/data-hub.js:305` builds cards from that group. | The same item and card-generation path remain at `hub/nav.js:93` and `hub/data-hub.js:305`. | The source path is absent at the first two snapshots and present by 10 Dec. This places its introduction between Release 2 and 10 Dec source, not its production deployment or visitor impact. |
+
 ### Calculation trace, partial
 
 The following source references describe repository commit `2a5ff90`, not a confirmed live serving commit. The live observations are recorded separately in batches 2 and 3.
@@ -1428,10 +1440,10 @@ This is a working synthesis of the evidence above, not the finished whole-site a
 
 ### 0. Current handoff
 
-- At 13 Dec 2026 13:05 UTC, the resumed review verified branch `copilot-audit-2026-12-12` at `af91fb1eda4aa51cfc36809b68ba49e151ec32a7`; draft PR #3374 remained open and draft.
+- At 13 Dec 2026 13:12 UTC, branch `copilot-audit-2026-12-12` was verified at `b83bf8a0a4382c591f659a8ce10e4b9bdd2a7669`; draft PR #3374 remained open and draft.
 - Last new live-browser check remains Laird place hub, first screen and full-page screenshot at 390 × 844, 13 Dec 2026 04:50 UTC, context `audit-place-laird-0451`. All later additions in this segment are source, test, inventory or report synthesis; the previously known desktop Laird rendering was not rechecked.
 - Browser-tab listing was denied at 04:45 UTC because it could expose unrelated shared-session context. A later permitted resize output unexpectedly included the shared tab list; no further browser calls were made. This does not alter the earlier baseline-server and clipboard limitations.
-- The resumed source review added Home selected-place answer ordering, public-to-member URL-context traces and the browser-audit PR path-filter gap (CP-17). `node test/audit-budgets.test.mjs` passed all 20 checks. No browser, baseline-serving or workflow action was repeated. A further `npm run finish-line` request after 06:55 UTC was denied and is recorded above; it was not retried.
+- The resumed source review added Home selected-place answer ordering, public-to-member URL-context traces, the browser-audit PR path-filter gap (CP-17), and four-snapshot comparisons of CP-P001–CP-P004. `node test/audit-budgets.test.mjs` passed all 20 checks. No browser, baseline-serving or workflow action was repeated. A further `npm run finish-line` request after 06:55 UTC was denied and is recorded above; it was not retried.
 
 ### 1. Executive assessment — provisional
 
@@ -1505,7 +1517,7 @@ The table consolidates the 26 recorded IDs; the batch rows above retain the full
 
 ### 5. Progress against baselines — partial, source-only
 
-No whole-site direction is supportable. Historical builds were not rendered, and the live commit is unconfirmed. The narrow source comparison already recorded in Batch 10 shows the Finder's 150-row cap unchanged across all three baselines and the sampled current source; activity counts are context, not a measure of visitor benefit.
+No whole-site direction is supportable. Historical builds were not rendered, and the live commit is unconfirmed. Source-only comparisons now cover the Finder cap, CP-03 and CP-04, Home's answer order, and the four Batch 7 repair paths. These show specific persistent logic and a Data self-link present by 10 Dec, but not a historical visitor-visible direction. Activity counts are context, not a measure of visitor benefit.
 
 | Goal | Baseline 1 | Baseline 2 | Baseline 3 | Live today | Direction | Evidence | Method |
 |---|---|---|---|---|---|---|---|
