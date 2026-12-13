@@ -300,3 +300,15 @@ On 13 December 2026 at 02:47–02:48 UTC, the public renter-help guide was opene
 | Page | What it answers | Figures sourced and dated | Renter / owner basis | Clear to a newcomer | Standard 390 | Standard 1280 | How checked |
 |---|---|---|---|---|---|---|---|
 | `https://cohoanalytics.com/#/guide/renter-help` | Where renters can find housing, emergency assistance and legal help. | not checked: phone numbers and program sources not independently verified | n/a: renter-help guide | not checked: no first-time visitor tested | not checked: initial viewport and document width only | not checked: initial viewport only | direct entry; both first screens show 2-1-1, Colorado Housing Connects and the CARE Center, and link to their organizations. The phone document width was 390px. |
+
+### Housing help route-card check — partial
+
+On 13 December 2026 at 03:47–03:48 UTC, opened `https://cohoanalytics.com/#/assistance` in separate isolated contexts `audit-assist-phone-0347` (390 × 844) and `audit-assist-desktop-0347` (1280 × 900). The exact live serving commit remains unconfirmed. At each width, clicking each of the three route cards scrolled to and focused its corresponding heading without changing the route:
+
+| Card | Focused destination | 390 × 844 | 1280 × 900 |
+|---|---|---|---|
+| I need a place to rent | Renting (`#help-rent`) | pass | pass |
+| I want to buy a home | Buying a home (`#help-buy`) | pass | pass |
+| I own and need help | Keeping your home (`#help-own`) | pass | pass |
+
+These are passes for the card-to-section interaction only, not for the page or batch. External program links, current contact details, keyboard operation and the remaining guide checks remain not checked. Desktop initial-screen screenshot: `/tmp/playwright-mcp/page-2026-12-13T03-47-51-516Z.png`.
