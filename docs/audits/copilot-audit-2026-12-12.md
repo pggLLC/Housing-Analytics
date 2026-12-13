@@ -111,6 +111,7 @@
 - At 13:53 UTC, the quick-to-full calculator handoff and quick-mode hydration rules were compared across the same snapshots. The parameter logic is unchanged in source; selected live fields matched, but a complete input and independent-result reconciliation remains open.
 - At 13:54 UTC, the calculator CSV builder was compared across the same snapshots. It gains rental lender and middle-income output rows over time but never adds place or source metadata to the CSV; the live export review was partial.
 - This continuation added a final readiness judgment, a provisional ranked ten repair clusters, and updated Batch 1 acceptance criteria. No new live/browser checks were performed; page-family and journey coverage remain incomplete.
+- On 13 Dec after the release check, the saved deal file, both calculator PDFs and the place PDF were checked for Salida, selected inputs, headline results and dated sources. No browser visit or journey pass was added.
 
 ## Host tests
 
@@ -138,6 +139,7 @@
 | Bulk sitemap request | not attempted | The brief forbids it. |
 | Saving snapshot/evaluation files | not performed as audit artifact | Snapshot tools rendered in memory and temporary tool output; the only repository write is this results file. |
 | Baseline worktrees | allowed, with limits | The three commits were fetched and baseline 1 was checked out. A local HTTP server attempt was denied: “Broad-interface file serving lacks specific authorization for network exposure.” No historical rendered comparisons were performed. |
+| Installing a PDF reader for saved downloads | denied; not retried | “Installing an external package needs specific authority not established by the audit request.” The follow-up below examines embedded text in actual saved files using existing tools, not rendering or app validation. |
 | Further `npm run finish-line` check | denied; not run | The runtime did not grant the command because the script's effects were unknown and the audit is read-only. Do not retry without authorization. The earlier completed check at 04:09 UTC (12 pass, 2 open, 1 unmeasured) is recorded separately above. |
 
 ## Run 1, 11 December carry-forward
@@ -286,6 +288,16 @@ These are partial observations, not a complete journey. On 12 December at 16:40�
 | J7 | Follow a different place with `town=` | 1280 | Same returning context | not checked | Pueblo | Direct entry displayed Pueblo after Lake City. | Visible-link entry, inputs and next action not checked. | none |
 
 On 13 Dec 2026 04:02–04:08 UTC, fresh phone context `audit-j7-phone-0402` and fresh desktop context `audit-j7-desktop-0405` each began at Home. Searched for Salida, selected it, opened Needs assessment, then used the step bar (on phone, “All 5 steps”) to reach Market check, Deal calculator and Recommendation. Closed that page, then opened Home in a new tab of the same context. In each returning context, direct entry of `deal-hub.html#/market?g=0828745` displayed “Rental market check: Fruita”; `housing-needs-assessment.html?geoid=0842330` redirected to the Lake City place hub and displayed Lake City; and `#/?town=0862000` displayed Pueblo and “Working on: Pueblo.” The addresses were tested sequentially, so the latter two did not necessarily start with Salida as the stored place. These observations do not establish the full J7 pass criteria. Exact live commit unconfirmed.
+
+**J6 saved-file follow-up (actual downloads, one saved copy per filename):**
+
+| Saved export | Verified against the recorded Salida scenario | Still not checked |
+|---|---|---|
+| Download deal file (JSON, 12 Dec 16:42:45 UTC) | Its embedded link identifies Salida `0867280` and Chaffee County `08015`; county, $20 million cost, 60 homes, four 15-home income bands and 2027 credit year agree with the file's inputs. The output shows the recorded $1,597,204 gap. Three records name and link dated rent and limit sources: Salida Zillow/HUD/Census inputs, CHFA's 2026 county limits and HUD's FY2027 rents/FY2026 income limits. | Complete input-to-screen comparison, file reopen, and fresh-session share round trip. |
+| Download PDF and Export PDF (calculator) | The two files' extracted text matches on all nine pages. Both name Salida and Chaffee County, 60 rental homes, 9% credits, $20 million cost and a $1,597,204 gap. The appendix names rent and limit sources and dates. Its printed stack reconciles: $20,000,000 − ($13,431,600 + $4,211,196 + $760,000) = $1,597,204. | Layout, full line-by-line input and source verification, and comparison of separately retained files from both widths. |
+| Place-summary PDF | In the six-page saved file, the 260-home shortfall on page 2 matches the recorded place screen for renters up to 80% of area median income. The figure names HUD CHAS 2019–2023. Page 1 confirms the renter-cost/all-household-income mismatch in CP-J02. | Complete side-by-side comparison from both widths. |
+
+This follow-up cannot link each saved copy to a specific viewport. It is an export-content check, not a rendered or responsive check. The three recorded J6 failures and remaining not-checked scores are unchanged.
 
 On 13 Dec 2026, the actual downloaded file `/tmp/playwright-mcp/housing-needs-assessment-salida-city-0867280.xlsx` was inspected as its embedded XML, not opened in a spreadsheet viewer. Its About sheet names Salida, GEOID `0867280` and Chaffee County `08015`; Summary shows 260 homes short at up to 80% AMI and labels the figure HUD CHAS 2019–2023. The file's Sources sheet includes a HUD CHAS source URL and freshness information. The 260 matches the Salida headline previously observed on Home, but the complete workbook, all inputs, source links and formatting were not checked. Both downloads used the same file name; this saved copy cannot be confidently attributed to one viewport. J6 remains not checked for the workbook.
 
