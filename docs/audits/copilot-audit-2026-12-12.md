@@ -54,6 +54,7 @@
 - At 04:51 UTC the existing design document and retired-name guard were read as source; a small standalone regular-expression example was run without serving a site or running a workflow.
 - At 04:52 UTC the page rows were counted by their recorded judgments. Four malformed inventory rows were corrected before counting; these are provisional counts, not a finished audit.
 - At 04:53 UTC the run-1 J1 carry-forward was expanded into explicitly unchecked step rows. The earlier summary did not retain enough evidence to score individual steps.
+- At 04:54 UTC J2 received the same explicit per-place, per-width placeholders; the run-1 report did not retain individual step evidence.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -124,6 +125,33 @@ Run 1 reported that Salida carried through these steps at both widths. The earli
 | J1 | Market check | 1280 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
 | J1 | Deal calculator | 1280 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
 | J1 | Recommendation | 1280 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
+
+## Run-1 J2 journey rows — not checked
+
+Run 1 reported that Lake City and Hinsdale County carried through to Recommendation at both widths. Individual steps, next-action visibility and input preservation were not retained, so these rows are not passes.
+
+| Journey | Step | Width | Session | Result | Place shown | What carried over, what was lost | Where a visitor would get lost | Finding ID |
+|---|---|---:|---|---|---|---|---|---|
+| J2 | Pick Lake City | 390 | run 1, session details not recorded | not checked | Lake City reported | not checked: individual evidence not retained | not checked | none established |
+| J2 | Housing needs, Lake City | 390 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
+| J2 | Market check, Lake City | 390 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
+| J2 | Deal calculator, Lake City | 390 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
+| J2 | Recommendation, Lake City | 390 | run 1, session details not recorded | not checked | Lake City reported | not checked: individual evidence not retained | not checked | none established |
+| J2 | Pick Lake City | 1280 | run 1, session details not recorded | not checked | Lake City reported | not checked: individual evidence not retained | not checked | none established |
+| J2 | Housing needs, Lake City | 1280 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
+| J2 | Market check, Lake City | 1280 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
+| J2 | Deal calculator, Lake City | 1280 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
+| J2 | Recommendation, Lake City | 1280 | run 1, session details not recorded | not checked | Lake City reported | not checked: individual evidence not retained | not checked | none established |
+| J2 | Pick Hinsdale County | 390 | run 1, session details not recorded | not checked | Hinsdale County reported | not checked: individual evidence not retained | not checked | none established |
+| J2 | Housing needs, Hinsdale County | 390 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
+| J2 | Market check, Hinsdale County | 390 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
+| J2 | Deal calculator, Hinsdale County | 390 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
+| J2 | Recommendation, Hinsdale County | 390 | run 1, session details not recorded | not checked | Hinsdale County reported | not checked: individual evidence not retained | not checked | none established |
+| J2 | Pick Hinsdale County | 1280 | run 1, session details not recorded | not checked | Hinsdale County reported | not checked: individual evidence not retained | not checked | none established |
+| J2 | Housing needs, Hinsdale County | 1280 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
+| J2 | Market check, Hinsdale County | 1280 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
+| J2 | Deal calculator, Hinsdale County | 1280 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
+| J2 | Recommendation, Hinsdale County | 1280 | run 1, session details not recorded | not checked | Hinsdale County reported | not checked: individual evidence not retained | not checked | none established |
 
 ## Batch 2 — J3 quick-to-full calculator and J5 share link
 
