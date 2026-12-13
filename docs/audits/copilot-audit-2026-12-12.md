@@ -70,6 +70,7 @@
 - At 05:10 UTC provisional newcomer rankings were added from the scored page rows. The worst ten are sample-specific; only three pages earned a clarity pass, so a best ten cannot yet be ranked.
 - At 05:12 UTC a single table was added for all 25 recorded finding IDs. CP-10 and CP-11 remain explicitly unconfirmed carry-forwards; the audit is still incomplete.
 - At 05:13 UTC the J7 stored-place/URL-precedence path and its existing regression test were traced. The test could not start because `jsdom` is absent; the live returning-visitor journey remains not checked.
+- At 05:14 UTC the current handoff was refreshed to the verified pre-update branch head and draft-PR state; subsequent work in this segment remains source-only.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -1301,8 +1302,8 @@ This is a working synthesis of the evidence above, not the finished whole-site a
 
 ### 0. Current handoff
 
-- At 13 Dec 2026 04:58 UTC, branch `copilot-audit-2026-12-12` was verified at `d651dd405a4e3546280acda3783dd61766e20428`; draft PR #3374 remained open and draft.
-- Last new independent check in this segment: Laird place hub, first screen and full-page screenshot at 390 × 844, 13 Dec 2026 04:50 UTC, context `audit-place-laird-0451`. The previously known desktop Laird rendering was not rechecked in this segment.
+- At 13 Dec 2026 05:13 UTC, branch `copilot-audit-2026-12-12` was verified at `bf27757` after the latest saved increment; draft PR #3374 remained open and draft.
+- Last new live-browser check remains Laird place hub, first screen and full-page screenshot at 390 × 844, 13 Dec 2026 04:50 UTC, context `audit-place-laird-0451`. All later additions in this segment are source, test, inventory or report synthesis; the previously known desktop Laird rendering was not rechecked.
 - Browser-tab listing was denied at 04:45 UTC because it could expose unrelated shared-session context. A later permitted resize output unexpectedly included the shared tab list; no further browser calls were made. This does not alter the earlier baseline-server and clipboard limitations.
 
 ### 1. Executive assessment — provisional
