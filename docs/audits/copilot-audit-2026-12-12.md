@@ -57,6 +57,7 @@
 - At 04:54 UTC J2 received the same explicit per-place, per-width placeholders; the run-1 report did not retain individual step evidence.
 - At 04:55 UTC the run-1 J4 and J8 observations were placed into step rows without upgrading them to passes.
 - At 04:56 UTC J9 was inventoried from the run-1 account; the separate, later guide observations do not prove this Home-start journey.
+- At 04:57 UTC the individually labeled journey rows were counted; a combined placeholder row was excluded to avoid counting the same unobserved work twice.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -1163,3 +1164,22 @@ Counts are **pass / fail / n/a / not checked**, from the five scored columns of 
 | Step page | 3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 | 0/1/0/2 | 0/1/0/2 |
 | Tool | 11 | 0/0/0/11 | 0/0/0/11 | 1/2/0/8 | 0/0/0/11 | 0/0/0/11 |
 | **Total** | **573** | **0/0/2/571** | **0/1/5/567** | **3/15/0/555** | **0/4/0/569** | **0/3/0/570** |
+
+### Provisional journey-row counts
+
+Counts are **pass / fail / n/a / not checked** for individually labeled rows above. They are counts of the rows currently recorded, not proof that every required substep has a row or has been checked. The combined J1/J2/J4/J8/J9 placeholder in batch 4 is excluded to avoid double-counting.
+
+| Journey | Rows | Pass / fail / n/a / not checked |
+|---|---:|---|
+| J1 | 10 | 0 / 0 / 0 / 10 |
+| J2 | 20 | 0 / 0 / 0 / 20 |
+| J3 | 6 | 0 / 0 / 0 / 6 |
+| J4 | 4 | 0 / 0 / 0 / 4 |
+| J5 | 4 | 0 / 0 / 0 / 4 |
+| J6 | 10 | 0 / 3 / 0 / 7 |
+| J7 | 4 | 0 / 0 / 0 / 4 |
+| J8 | 4 | 0 / 0 / 0 / 4 |
+| J9 | 4 | 0 / 0 / 0 / 4 |
+| J10 | 6 | 0 / 0 / 0 / 6 |
+| J11 | 2 | 0 / 0 / 0 / 2 |
+| **Total** | **74** | **0 / 3 / 0 / 71** |
