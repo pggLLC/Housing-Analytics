@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T20:19:26.560782Z",
+  "generated": "2026-12-13T20:20:00.193325Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9964,12 +9964,12 @@
     "data/polymarket-data.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 19308
+      "bytes": 19298
     },
     "data/polymarket-history.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 285323
+      "bytes": 287392
     },
     "data/processed/co_county_housing_indicators.geojson": {
       "featureCount": 64,
