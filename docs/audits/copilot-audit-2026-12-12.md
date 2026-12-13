@@ -324,6 +324,14 @@ Direct browser attempts to open `https://doh.colorado.gov/emergency-rental-assis
 
 At 1280 × 900 in `audit-assist-desktop-0347`, the guide's Español and English links scrolled to and focused their respective sections. That session started without an `at` parameter; its address did not change on either jump. At 390 × 844 in `audit-assist-phone-0347`, following “Help for homebuyers” from the renter guide opened `#/guide/homebuyer-help`; the guide described its consumer focus and cautioned that terms, funding and eligibility can change. Program accuracy and the rest of that guide remain not checked.
 
+## Batch 9 — place hubs and town profiles, partial
+
+| ID | Page | Family | What it answers | Figures sourced and dated | Renter / owner basis | Clear to a newcomer | Standard 390 | Standard 1280 | Issues | How checked |
+|---|---|---|---|---|---|---|---|---|---|---|
+| CP-R009 | `https://cohoanalytics.com/places-hub.html#/place/0842000` | Place | Housing needs in Laird. | not checked: all figures and source folds not examined | not checked: all headline figures not examined | not checked: the complete first-screen standard was not assessed | not checked: initial viewport only | not checked: initial viewport only | CP-04 (High): headline and accompanying rental counts use different income bands | viewed initial screen at 390 + 1280; direct entry in separate isolated contexts; page and folds not fully checked |
+
+On 13 Dec 2026 at 03:56 UTC, in `audit-place-laird-phone-0355` (390 × 844) and `audit-place-laird-desktop-0357` (1280 × 900), the Laird headline said HUD counts no shortfall for renters earning “up to 80% of the area's median income.” Directly beneath it, both the homes and households bars read 4; the accompanying explanation said “4 rentals are priced for its 4 renter households earning up to half of the area's median income.” The Overview also stated the no-shortfall finding at 50% AMI. This is another instance of CP-04, not a separate finding. The current live commit and the underlying calculation were not independently verified. Screenshots: `/tmp/playwright-mcp/page-2026-12-13T03-56-39-862Z.png` and `/tmp/playwright-mcp/page-2026-12-13T03-56-55-148Z.png`.
+
 ## Batch 10 — baseline comparison, partial
 
 The server attempt was denied as recorded above; the following is **source only**, not a rendered comparison. The exact live serving commit remains unconfirmed, so the current repository snapshot is not identified as the live build. A single unchanged source detail does not establish a direction for an entire goal.
