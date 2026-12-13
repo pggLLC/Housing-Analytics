@@ -67,6 +67,7 @@
 - At 05:06 UTC the town-profile rows were counted by their individual “How checked” values: 30 status/title scripts, 16 run-1 carry-forwards, and 436 not requested in this run.
 - At 05:08 UTC the run-log batch status was refreshed to reflect the partial work saved for Batch 8 and the remaining unfinished checks.
 - At 05:09 UTC a source trace tied the existing Sawpit and Lakeside pressure findings to the current ownership-need calculation, data records and focused tests. `node --test test/hna-ownership-need.test.js` passed all 34 assertions; this is source/test evidence, not a live-version confirmation.
+- At 05:10 UTC provisional newcomer rankings were added from the scored page rows. The worst ten are sample-specific; only three pages earned a clarity pass, so a best ten cannot yet be ranked.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -1247,6 +1248,25 @@ Counts are **pass / fail / n/a / not checked**, from the five scored columns of 
 | Step page | 4 | 0/0/0/4 | 0/0/0/4 | 0/0/0/4 | 0/1/0/3 | 0/1/0/3 |
 | Tool | 20 | 0/0/0/20 | 0/0/0/20 | 1/2/0/17 | 0/0/0/20 | 0/0/0/20 |
 | **Total** | **632** | **0/0/2/630** | **0/1/5/626** | **3/15/0/614** | **0/4/0/628** | **0/3/0/629** |
+
+#### Worst and best for a newcomer — provisional, only among pages with clarity evidence
+
+The worst list ranks the ten observed clarity failures by how directly they mislead or stop a first-time visitor. This is a sample, not a whole-site ranking.
+
+| Rank | Page | Evidence |
+|---:|---|---|
+| 1 | Data landing (`CP-R014`) | First card promises a consolidated resource but links back to itself (`CP-P004`). |
+| 2 | Buyer market check (`CP-R005`) | Presents zero buyers despite an unresolved open-ended income band (`CP-13`). |
+| 3 | Opportunity Finder (`CP-R008`) | Initial 150-row cap buries thin-data places from visitors browsing without a known town (`CP-05`). |
+| 4 | News (`CP-R010`) | Feed includes unrelated headlines and a Washington story labeled statewide (`CP-P001`, `CP-P002`). |
+| 5 | Lake City town profile (`CP-R053`) | First screen uses unexplained HUD (`CP-11`). |
+| 6 | Acres Green place hub (`CP-R056`) | First screen uses unexplained HUD (`CP-11`). |
+| 7 | Sawpit place hub (`CP-R057`) | First screen uses unexplained AMI and HUD (`CP-11`). |
+| 8 | Lynn place hub (`CP-R058`) | First screen uses unexplained AMI and HUD (`CP-11`). |
+| 9 | Valdez place hub (`CP-R059`) | First screen uses unexplained AMI and HUD (`CP-11`). |
+| 10 | Bonanza place hub (`CP-R060`) | First screen uses unexplained AMI and HUD (`CP-11`). |
+
+Only three of 632 page rows currently have a clarity pass, so a defensible best-ten list is not available. The three observed positives are Home (`CP-R001`: purpose and “Find your town or county”), For-sale deal calculator (`CP-R006`: purpose and county prompt), and Commuting and jobs (`CP-R052`: subject and open button). Ranks 4–10: **not checked**; the remaining rows lack enough newcomer evidence to compare.
 
 ### Provisional journey-row counts
 
