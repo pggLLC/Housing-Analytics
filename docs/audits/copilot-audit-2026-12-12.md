@@ -47,6 +47,7 @@
 - At 04:42 UTC the remaining town-profile URLs from the saved sitemap were given explicit not-checked rows; no additional profile requests were made. Their presence is inventory, not evidence of inspection.
 - At 04:45 UTC the desktop J3 calculator's displayed funding and operating-cost summaries were revisited in the existing audit context. Browser-tab listing was denied: “Listing all browser tabs may expose unrelated shared-session context beyond the audit.” It was not retried. The arithmetic comparison below is limited and does not complete J3.
 - At 04:46 UTC the same known desktop J3 page's visible bedroom-size inputs and assumptions text were inspected; the repository engine was read separately. No new session or tab was opened.
+- At 04:47 UTC comparison with the saved sitemap identified 50 non-profile URLs not named verbatim in the report. The first 25 have inventory-only rows below; no page was requested for that inventory.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -992,3 +993,35 @@ GitHub Search API counts, read 13 Dec 2026 04:30–04:31 UTC, are contextual act
 Endpoints shared between intervals are inclusive and could count an event at the exact boundary twice. The last interval ends at the recorded repository snapshot, **not** a confirmed live serving commit. The count is of issues closed, not issues opened or all issues existing.
 
 Progress direction for accuracy, the owner's standard, phone use, audiences and tools remains **not checked**: these narrow source comparisons do not support an overall improvement, flatness or regression claim. The same-page historical visual measurements remain not checked.
+
+## Additional sitemap inventory — not checked
+
+These are exact non-profile sitemap URLs not otherwise named in this report when compared on 13 Dec at 04:47 UTC. The saved sitemap is inventory only: no page request, visual inspection or substantive check was made for these rows. Family labels are provisional from the URL; an existing related hub or run-1 observation does not establish what the exact URL shows.
+
+| ID | Page | Family | What it answers | Figures sourced and dated | Renter / owner basis | Clear to a newcomer | Standard 390 | Standard 1280 | Issues | How checked |
+|---|---|---|---|---|---|---|---|---|---|---|
+| CP-R516 | `https://cohoanalytics.com/about.html` | Legal and other | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R517 | `https://cohoanalytics.com/affordable-deal-team.html` | Legal and other | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R518 | `https://cohoanalytics.com/apa-white-paper.html` | Research brief | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R519 | `https://cohoanalytics.com/article-fair-housing-rollback.html` | News and calendar | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R520 | `https://cohoanalytics.com/article-federal-rule-changes.html` | News and calendar | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R521 | `https://cohoanalytics.com/cra-expansion-analysis.html` | Tool | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R522 | `https://cohoanalytics.com/deal-market-analysis.html` | Tool | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R523 | `https://cohoanalytics.com/deal-reference.html` | Data | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R524 | `https://cohoanalytics.com/explore/article-co-housing-costs.html` | Explore landing | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R525 | `https://cohoanalytics.com/explore/article-pricing.html` | Explore landing | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R526 | `https://cohoanalytics.com/explore/colorado-deep-dive.html` | Explore landing | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R527 | `https://cohoanalytics.com/explore/colorado-elections.html` | Explore landing | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R528 | `https://cohoanalytics.com/explore/economic-dashboard.html` | Explore landing | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R529 | `https://cohoanalytics.com/explore/housing-legislation-2026.html` | Explore landing | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R530 | `https://cohoanalytics.com/explore/land-banking-awards.html` | Explore landing | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R531 | `https://cohoanalytics.com/explore/land-value.html` | Explore landing | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R532 | `https://cohoanalytics.com/explore/local-incentives.html` | Explore landing | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R533 | `https://cohoanalytics.com/explore/preservation.html` | Explore landing | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R534 | `https://cohoanalytics.com/explore/where-housing-money-goes.html` | Explore landing | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R535 | `https://cohoanalytics.com/for-sale-market-study.html` | Tool | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R536 | `https://cohoanalytics.com/green-building-guide.html` | Guide | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R537 | `https://cohoanalytics.com/help-for-homebuyers.html` | Guide | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R538 | `https://cohoanalytics.com/housing-authority-guide.html` | Guide | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R539 | `https://cohoanalytics.com/housing-help.html` | Housing help | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
+| CP-R540 | `https://cohoanalytics.com/lihtc-enhancement-ahcia.html` | Guide | unclear: page not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: sitemap URL only |
