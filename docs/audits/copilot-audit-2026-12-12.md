@@ -59,6 +59,7 @@
 - At 04:56 UTC J9 was inventoried from the run-1 account; the separate, later guide observations do not prove this Home-start journey.
 - At 04:57 UTC the individually labeled journey rows were counted; a combined placeholder row was excluded to avoid counting the same unobserved work twice.
 - At 05:00 UTC a staged synthesis was added: provisional audience/area coverage, reuse candidates, a source-limited progress table, remediation roadmap and first-batch acceptance criteria. The audit remains incomplete; the summary is not a completion claim.
+- At 05:01 UTC 25 of the 59 public header destinations without exact page rows were added as not checked; no destination page was opened.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
@@ -1146,6 +1147,38 @@ These are sitemap URLs without their own exact page row when compared on 13 Dec 
 | CP-R571 | `https://cohoanalytics.com/places-hub.html` | Place | unclear: exact entry not assessed separately from related hash route | not checked | not checked | not checked | not checked | not checked | not checked | not checked: exact sitemap entry only |
 | CP-R572 | `https://cohoanalytics.com/places/` | Place | unclear: exact entry not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: exact sitemap entry only |
 | CP-R573 | `https://cohoanalytics.com/policy-hub.html` | News and calendar | unclear: exact entry not assessed separately from related hash route | not checked | not checked | not checked | not checked | not checked | not checked | not checked: exact sitemap entry only |
+
+## Additional public header routes — not checked
+
+The Home header inventory above lists 72 unique internal destinations. Thirteen already have exact page rows; these are the first 25 remaining destinations, added in inventory batches no larger than the brief's approximate 25-page limit. The route was read from the recorded menu inventory; no destination page was opened. Family labels are provisional.
+
+| ID | Page | Family | What it answers | Figures sourced and dated | Renter / owner basis | Clear to a newcomer | Standard 390 | Standard 1280 | Issues | How checked |
+|---|---|---|---|---|---|---|---|---|---|---|
+| CP-R574 | `https://cohoanalytics.com/places-hub.html#/places` | Step page | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R575 | `https://cohoanalytics.com/places-hub.html#/report` | Tool | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R576 | `https://cohoanalytics.com/places-hub.html#/places/scenario` | Place | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R577 | `https://cohoanalytics.com/places-hub.html#/places/walk-bike` | Explore landing | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R578 | `https://cohoanalytics.com/places-hub.html#/places/plan` | Place | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R579 | `https://cohoanalytics.com/places-hub.html#/places/attract-housing` | Place | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R580 | `https://cohoanalytics.com/places-hub.html#/places/incentives` | Place | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R581 | `https://cohoanalytics.com/policy-hub.html#/guide/housing-authority` | Guide | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R582 | `https://cohoanalytics.com/opportunities-hub.html#/opportunity/preservation` | Explore landing | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R583 | `https://cohoanalytics.com/places-hub.html#/places/ranking` | Place | unclear: destination not assessed; menu labels it Members | not checked | not checked | not checked | not checked | not checked | not checked | not checked: public menu target only; destination not opened |
+| CP-R584 | `https://cohoanalytics.com/places-hub.html#/places/compare` | Place | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R585 | `https://cohoanalytics.com/places-hub.html#/places/deep-dive` | Place | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R586 | `https://cohoanalytics.com/places-hub.html#/places/county-costs` | Place | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R587 | `https://cohoanalytics.com/places-hub.html#/places/multifamily` | Place | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R588 | `https://cohoanalytics.com/places-hub.html#/places/deep-dive?tab=history` | Place | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R589 | `https://cohoanalytics.com/places-hub.html#/places/then-and-now` | Place | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R590 | `https://cohoanalytics.com/places-hub.html#/places/economy` | Place | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R591 | `https://cohoanalytics.com/places-hub.html#/places/costs` | Place | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R592 | `https://cohoanalytics.com/deal-hub.html#/projects` | Tool | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R593 | `https://cohoanalytics.com/opportunities-hub.html#/opportunities` | Explore landing | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R594 | `https://cohoanalytics.com/opportunities-hub.html#/opportunity/land-value` | Explore landing | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R595 | `https://cohoanalytics.com/opportunities-hub.html#/opportunity/commuting` | Explore landing | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R596 | `https://cohoanalytics.com/deal-hub.html#/deals` | Tool | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R597 | `https://cohoanalytics.com/deal-hub.html#/deals?round=2026-2` | Tool | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R598 | `https://cohoanalytics.com/deal-hub.html#/deals?round=2026-1` | Tool | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
 
 ### Provisional page-row counts
 
