@@ -19,7 +19,7 @@
 - Main/working commit: `2a5ff903258c56870aad47f18d2e62a82cfb9a97` on `copilot-audit-2026-12-12`.
 - Latest successful GitHub Pages deployment: `05f8d4c41a69cce9e424367a621a9d4019444a46` (deployment `8486689375` succeeded).
 - Subsequent deployments `39d591cff48e110466540e5841a93fa2708f6cbc` and `2a5ff903258c56870aad47f18d2e62a82cfb9a97` reported failure. Live `index.html` SHA-256 was `1888355d…cf49ad`; the repository file at current main and at the latest successful deployment was `313cb306…c86beb`. The opening HTML and title match, but the file hashes do not, so the exact live commit cannot be confirmed.
-- Batch status: batches 1–7, 9 and 10 partial; batches 8 and 11 not done. Some carry-forward findings still need live reconfirmation; J5 needs a fresh-session round trip; J6, J7, J10 and J11 have unchecked steps.
+- Batch status: batches 1–10 are partial; final assembly in batch 11 is not complete. Carry-forward findings still need live reconfirmation; J5 needs an exact fresh-session round trip; J6, J7, J10 and J11 have unchecked steps; historical rendering remains blocked.
 - Commit `7a6c33b` contains batch 1. Draft PR #3374 is open, still draft, and must not be merged.
 - Batch 2 was saved in commit `f98f5b4`; batch 3 was saved locally in `a40de75`, batch 4 in `021880f`, the first Home check in `bd69c64`, and the menu inventory in `2aded71`. The runtime initially denied the push of batch 3 and a subsequent commit of batch 5 evidence.
 - The audit branch was subsequently pushed through `8da317c`. Later observations were committed locally in `0af6a85`, but a further push was denied on 12 Dec at 23:16 UTC.
@@ -65,6 +65,7 @@
 - At 05:04 UTC the provisional score table was recomputed against all 632 page rows; the sitemap and recorded internal menu targets were checked for unique exact rows.
 - At 05:05 UTC the operating-cost summary was cross-checked against the engine's per-home CHFA minimum formula; the previously noted $900 tax inclusion is defined in source, not a discrepancy.
 - At 05:06 UTC the town-profile rows were counted by their individual “How checked” values: 30 status/title scripts, 16 run-1 carry-forwards, and 436 not requested in this run.
+- At 05:08 UTC the run-log batch status was refreshed to reflect the partial work saved for Batch 8 and the remaining unfinished checks.
 - Research library, the selected research brief, and the data landing requested `https://static.cloudflareinsights.com/beacon.min.js`; the browser logged `net::ERR_NAME_NOT_RESOLVED`. This environment error does not establish that the pages or service are down.
 
 ## Host tests
