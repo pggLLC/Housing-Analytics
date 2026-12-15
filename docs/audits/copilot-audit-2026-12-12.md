@@ -15,6 +15,9 @@
 
 ## Run log
 
+- 2026-12-15 12:10 UTC — resumed on the existing audit branch and opened live `https://cohoanalytics.com` in fresh isolated Playwright contexts at 390×844 and 1280×900. Live build from `https://cohoanalytics.com/version.json`: commit `56dd1f8e43327f7411cea1a90a55e0958e2fc450`, built 2026-12-15 04:05:48 UTC.
+- 2026-12-15 12:10–12:11 UTC — J1 phone context selected Salida and reached its selected-place Home answer. The next required visible `Open Salida’s full needs assessment` link was blocked by the session permission boundary; no member or sign-in page was opened. J1, dependent journeys and later fresh-browser batches remain not checked rather than source-inferred.
+- Final resume state: the existing report remains partial. It was read top to bottom; 633 page rows and 80 journey rows are retained. The staged synthesis below is superseded by the final report appended to this file.
 - Time: 2026-12-12 16:07 UTC start; batch 1 initialization at 16:12 UTC.
 - Main/working commit: `2a5ff903258c56870aad47f18d2e62a82cfb9a97` on `copilot-audit-2026-12-12`.
 - Latest successful GitHub Pages deployment: `05f8d4c41a69cce9e424367a621a9d4019444a46` (deployment `8486689375` succeeded).
@@ -1494,7 +1497,9 @@ Counts are **pass / fail / n/a / not checked** for individually labeled rows abo
 | J11 | 2 | 0 / 0 / 0 / 2 |
 | **Total** | **80** | **0 / 3 / 0 / 77** |
 
-## Section 13 — staged synthesis (partial; not final)
+## Section 13 — staged synthesis (superseded below)
+
+<!-- The staged synthesis is retained as audit history. It is not the final report. -->
 
 This is a working synthesis of the evidence above, not the finished whole-site assessment. The release verified on 13 Dec at 16:50 UTC is `b929014`; earlier browser observations retain their original unverified serving commit. Do not treat inventory rows, run-1 carry-forwards or source checks as independent visual passes.
 
@@ -1658,3 +1663,178 @@ Each row below reconciles one ordered batch against the original brief. “Block
 ### 11. Brief constraints and handling
 
 The brief asks to follow a member link to sign-in in J11 but also excludes the member site and sign-in page. The audit stops at the public member link and records the destination as not checked; it does not enter the member area. The requirement for rendered historical builds also could not be met after the local-server action was denied; no substitute build or environment was used. The output remains partial.
+
+-->
+
+# Final report
+
+## Final report — 15 December 2026
+
+Live build: `56dd1f8e43327f7411cea1a90a55e0958e2fc450`
+
+## 0. Capability disclosure
+
+| Item | Result | Evidence |
+|---|---|---|
+| a. Open live pages in a real browser engine and see rendered content | yes | Playwright opened and rendered `cohoanalytics.com` at 390×844 and 1280×900 on the resume check. |
+| b. Set viewport exactly to 390 and 1280 px | yes | Both widths and the required heights were set. |
+| c. Start a fresh isolated browser session | yes, with limits | Named isolated contexts were created; the J1 visible-link click was then blocked by the session permission boundary. |
+| d. Click, type and follow links as a visitor | partial | Typing and many earlier clicks worked. J1's needed visible-link click was refused on resume. |
+| e. Receive and open downloaded files | partial | Earlier CSV, JSON and PDF downloads worked; spreadsheet reader and full file review limits remain recorded. |
+| f. Check out and serve the three baseline commits | partial | Commits were fetched and baseline 1 was checked out; local serving was denied. Historical comparisons remain source-only. |
+| g. Take screenshots and attach or describe them | yes | Browser snapshots and earlier screenshots are available or described. |
+| h. Type into form fields, use clipboard, create the results file and draft PR | partial | Typing and the results file/PR worked earlier. Clipboard, exact share round trip and the later J1 click were refused or not independently completed. |
+
+## 1. Executive assessment
+
+The audit has strong foundations for a professional housing-data site: a shared place workflow, dated statewide and local figures, downloadable outputs, public help routes and source traces. The record also identifies recurring priority defects: small-sample pressure tiers can contradict suppressed renter data; headline income bands can diverge from adjoining counts; exports can omit place or source context; public cards or feed labels can point to a misleading geography or a loop; and shared navigation can compete with the written standard.
+
+Readiness is **partial, not complete**. The live result for the resume check is `56dd1f8`; older browser observations are not retroactively verified against that build. The final report is conservative: inventory and source evidence do not earn rendered passes.
+
+## 2. Coverage
+
+| Area | Pages checked | 390 | 1280 | Result | Why partial or not checked |
+|---|---|---|---|---|---|
+| Page inventory | 633 rowed pages/routes | most inventory only | most inventory only | partial | 544 sitemap URLs and 72 header destinations have rows, but many were not rendered. |
+| Town profiles | 482 exact profile rows | partial | partial | partial | HTTP/title checked; most pages not rendered or reviewed. |
+| Place fixtures | 18 hubs inventoried; most fixture hubs partially observed | partial | partial | partial | Full folds, sources and bases remain incomplete; Arapahoe and Two Buttes desktop coverage is incomplete. |
+| Home and header | limited first-screen and menu evidence | partial | partial | partial | Full journey and keyboard review remain incomplete. |
+| Step pages and tools | limited J3, J4/J8, market and recommendation samples | partial | partial | partial | J3 sharing and exports, J4/J8, J5 and J6 comparison remain incomplete. |
+| Housing help and guides | renter and homebuyer samples | partial | partial | partial | Full page and external-program checks remain incomplete. |
+| News, calendar and research | limited live samples | partial | partial | partial | External sources and remaining pages remain incomplete. |
+| Data, Explore and legal | limited samples | partial | partial | partial | Remaining routes, folds and links remain incomplete. |
+| Journeys | 80 rows retained | 390: 3 fail/77 not checked across all widths | 1280: included in the same 80-row count | partial | 3 failures are in J6; 77 journey rows are not checked. |
+
+## 3. Findings
+
+The 26 IDs retained in this report are CP-01 to CP-17, CP-J01 and CP-J02, and CP-P001 to CP-P007. CP-10 and the original Pueblo-phone instance of CP-11 remain unconfirmed carry-forwards.
+
+| ID | Finding | Area / page | Evidence | Label | Severity | Confidence | Recommendation |
+|---|---|---|---|---|---|---|---|
+| CP-01 | Sawpit shows Low rental pressure with zero renter households and suppressed rates. | Sawpit profile | Live carry-forward at both widths; source reproduction | implemented / repair | Blocker | high | Show pressure unavailable for no renter denominator or suppressed rates. |
+| CP-02 | Lakeside shows Very High pressure beside suppressed renter rates. | Lakeside profile | Live carry-forward at both widths; source reproduction | implemented / repair | Blocker | high | Honor suppression before showing tenure pressure. |
+| CP-03 | Home compares owner home value with all-household income. | Home | Live first-screen observation | implemented / repair | High | medium | Use owner-household income or remove the ratio. |
+| CP-04 | Lake City headline and adjoining rental counts use different income bands. | Lake City place hub/profile | Live at both widths | implemented / repair | High | high | Bind headline and counts to one stated band. |
+| CP-05 | Finder hides thin-data places behind a 150-row cap. | Opportunity Finder | Live at both widths | implemented / repair | High | high | Add pagination or show-more and keep uncertainty separate from need. |
+| CP-06 | Recommendation uses retired “Market analysis” wording. | Fruita Recommendation | Live at both widths | implemented / repair | Medium | high | Use Rental market check everywhere. |
+| CP-07 | Hinsdale County is labelled a county proxy for its own county figures. | Hinsdale market check | Live at both widths | implemented / repair | Medium | high | Remove county proxy wording for the county itself. |
+| CP-08 | Homebuyer for-sale link uses a renter glossary and is not labelled members-only. | Homebuyer guide | Live at both widths | implemented / repair | High | high | Use a for-sale definition and label member access before the tap. |
+| CP-09 | Phone menu visual and keyboard order differ. | Shared phone header | Live phone observation | implemented / repair | Medium | medium | Align DOM and visual order; Get help first. |
+| CP-10 | Gold or amber may appear in place charts. | Exact page/chart unknown | Run-1 carry-forward only | implemented / repair (provisional) | not confirmed | low | Reopen exact chart and hex/CSS value, or withdraw. |
+| CP-11 | HUD or AMI is unexplained on first screens. | Several place hubs/profiles | Reproduced on multiple fixtures | implemented / repair | Medium | high | Add plain-language glossary text in shared place content. |
+| CP-12 | Two Mesa County capture measures are not reconciled. | Fruita market check | Live at both widths | implemented / repair | Medium | high | Reconcile vintages/bases or use one measure. |
+| CP-13 | Buyer counts present open-ended lower-bound zeros as measured zero. | Fruita buyer market check | Live at both widths | implemented / repair | High | high | Label counts as floors or unavailable. |
+| CP-14 | English jump leaves Spanish deep-link parameter in the address. | Renter guide | Live at both widths | implemented / repair | Medium | high | Synchronize the `at` parameter with the visible section. |
+| CP-15 | Design-system document conflicts with the owner standard. | `docs/DESIGN-SYSTEM.md` | Source-only comparison | implemented / repair | Medium | low | Reconcile the existing documentation and actual cascade. |
+| CP-16 | Retired-name guards miss lowercase sentence-case wording. | Existing test guards | Source-only pattern example | implemented / repair | Medium | low | Extend existing guards to rendered wording and allowed/descriptive uses. |
+| CP-17 | Hub-only PR changes skip browser/a11y workflows. | GitHub workflows | Workflow source-only | implemented / repair | Medium | high | Add `hub/**` to both browser workflow path filters. |
+| CP-J01 | Calculator CSV lacks place and source context. | Full calculator | Two live downloads | implemented / repair | Blocker | high | Extend CSV with geography, inputs and dated sources. |
+| CP-J02 | Place PDF compares rent with median household income instead of renter income. | Salida summary PDF | One live desktop export | implemented / repair | High | medium | Use renter-household income or remove the comparison. |
+| CP-P001 | Washington story is labeled Statewide in a Colorado feed. | News | Live at both widths | implemented / repair | High | high | Keep geography verified and distinguish out-of-state or unknown. |
+| CP-P002 | Housing lead includes unrelated healthcare and crime stories. | News | Live at both widths | implemented / repair | Medium | high | Apply and disclose a consistent housing relevance check. |
+| CP-P003 | Calendar card drops estimated-date status. | Calendar | Live at both widths | implemented / repair | High | high | Reuse Estimated date on lead and detail surfaces. |
+| CP-P004 | Data landing card links to itself. | Data landing | Live at both widths | implemented / repair | Blocker | high | Remove the self-card or point it to a real combined resource. |
+| CP-P005 | Commuting landing lacks breadcrumb. | Explore landing | Live at both widths | implemented / repair | Medium | high | Reuse the shared breadcrumb on non-step pages. |
+| CP-P006 | Place heading uses tool type scale. | Alamosa place hub | Live measured at both widths | implemented / repair | Medium | high | Use place-page shared heading tokens. |
+| CP-P007 | Assumptions say two-bedroom pricing despite a mixed-bedroom input. | Salida calculator | Live desktop plus source | implemented / repair | High | medium | Describe the active bedroom mix in the assumptions text. |
+
+## 4. Reuse
+
+| Existing element | Decision | Reason |
+|---|---|---|
+| Shared five-step path and place state | keep and repair | Reuse place retention and step naming, then verify stale-state precedence end to end. |
+| Source, method and uncertainty folds | reuse | Keep caveats beside the related figure. |
+| Thin-data notes | extend | Separate uncertainty from need and pressure. |
+| Canonical calculator engine and quick/full handoff | keep and repair | Reuse the handoff; reconcile assumptions and exported values. |
+| PDF, CSV and deal-file exporters | repair | Add place, inputs and dated source metadata where missing. |
+| Estimated-date and source-date labels | reuse | Surface certainty consistently in cards and details. |
+| Shared hub navigation and palette/type layers | consolidate | Trace and align existing shared parts; do not add a second system. |
+| Existing test suite | extend | Add guard scenarios for the live defects and source-household agreements. |
+
+## 5. Progress
+
+Historical pages could not be rendered locally. The following direction is **not checked**:
+
+| Goal | Baseline 1 | Baseline 2 | Baseline 3 | Live today | Direction | Evidence | Method |
+|---|---|---|---|---|---|---|---|
+| Accuracy | source paths sampled | source paths sampled | source paths sampled | sampled live contradictions | not checked | no matched historical render | source only/partial live |
+| Owner standard | older hub palette/doc conflicts | slate/blue hub palette | same shared hub direction | not retested as a whole | not checked | source cascade and partial live rows | source only/partial live |
+| Phone use | short intro | longer intro | same selected-place order | partial first screens | not checked | no full historical phone matrix | source only/partial live |
+| Audiences | topic menu emerged | explicit public audience menu | same structure | partial route evidence | not checked | source menu trace | source only/partial live |
+| Tools | handoff/CSV inspected | lender rows added | middle-income rows added | partial J3/J6 evidence | not checked | no independent full result trace | source only/partial live |
+
+## 6. Page results and counts
+
+The retained page table contains 633 rows. From the retained row counts:
+
+| Family | Rows | Sources pass/fail/n/a/not checked | Basis pass/fail/n/a/not checked | Newcomer pass/fail/n/a/not checked | 390 pass/fail/n/a/not checked | 1280 pass/fail/n/a/not checked |
+|---|---:|---|---|---|---|---|
+| Data | 9 | 0/0/1/8 | 0/0/1/8 | 0/1/0/8 | 0/0/0/9 | 0/0/0/9 |
+| Explore landing | 25 | 0/0/1/24 | 0/0/1/24 | 1/0/0/24 | 0/1/0/24 | 0/1/0/24 |
+| Guide | 21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 |
+| Home | 2 | 0/0/0/2 | 0/1/0/1 | 1/0/0/1 | 0/1/0/1 | 0/0/0/2 |
+| Housing help | 3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 |
+| Legal and other | 5 | 0/0/2/3 | 0/0/2/3 | 0/0/0/5 | 0/0/0/5 | 0/0/0/5 |
+| News and calendar | 6 | 0/0/0/6 | 0/0/0/6 | 0/1/0/5 | 0/0/0/6 | 0/0/0/6 |
+| Place | 515 | 0/0/0/515 | 0/0/0/515 | 0/11/0/504 | 0/1/0/514 | 0/1/0/514 |
+| Research brief | 23 | 0/0/1/22 | 0/0/1/22 | 0/0/0/23 | 0/0/0/23 | 0/0/0/23 |
+| Step page | 4 | 0/0/0/4 | 0/0/0/4 | 0/0/0/4 | 0/1/0/3 | 0/1/0/3 |
+| Tool | 20 | 0/0/0/20 | 0/0/0/20 | 1/2/0/17 | 0/0/0/20 | 0/0/0/20 |
+| **Total** | **633** | **0/0/5/628** | **0/1/5/627** | **3/15/0/615** | **0/4/0/629** | **0/3/0/630** |
+
+Worst observed newcomer samples: Data landing self-link, Buyer market check zero claim, Opportunity Finder cap, News misclassification, Lake City acronym, and rural place acronym/pressure presentations.
+
+A defensible ten-best list cannot be assembled; only three clarity passes are recorded.
+
+## 7. Journey results
+
+The 80 retained rows contain **0 pass / 3 fail / 0 n/a / 77 not checked**.
+
+The three failures are J6 exports: CP-J01 CSV missing place/source context appears at both widths, and CP-J02 place PDF rent-income basis appears at desktop. J1–J2, J3–J5, J7–J11 remain incomplete or not checked. J11 remains at the public link boundary.
+
+## 8. Roadmap
+
+| Batch | Impact | Effort | Dependencies | Risks | Measurable acceptance |
+|---|---|---|---|---|---|
+| 1. Misleading first-screen claims | High | Small–medium | Source owners for news, calendar and data routes | Rewording hides uncertainty | Statewide geography, estimated dates and self-links pass their route-specific checks. |
+| 2. Household basis and missing-data tiers | High | Medium | Canonical HUD/ACS/AMI definitions | Wrong denominator persists in exports | Same band/basis appears in headline, counts and sources; unavailable values never become zero. |
+| 3. Calculator and export reconciliation | High | Medium | Complete J3/J5/J6 matrix | State or rounding lost | Quick, full, share and exports agree at both widths and independent samples. |
+| 4. Shared navigation and standards | Medium–high | Medium | Shared shell owners | Many pages change at once | Breadcrumb, heading, keyboard, menu and member labels pass a route matrix. |
+| 5. Complete coverage | Medium | Large | Fresh browser capability | Breadth dilutes findings | Every sitemap/header route has a completed row and all fixtures receive the required visual/source checks. |
+
+## 9. First batch
+
+Start with CP-P001 to CP-P004:
+
+1. Remove the Data landing card that links to `#/data`.
+2. Add the existing Estimated date flag to the calendar's lead card.
+3. Exclude or explicitly distinguish unrelated and out-of-state news.
+4. Add route, geography and relevance guard tests that fail with sabotage fixtures and pass with corrected versions.
+
+Acceptance is two-width browser rendering plus the existing test suite. No implementation is authorized in this audit.
+
+## 10. Not checked
+
+- J1, J2, J4, J8 and J9 complete click-through evidence at both widths.
+- J3: the remaining utility, funding, cost-line and bedroom-mix assumptions, independent result and complete recommendation/share/export trace.
+- J5: exact copied URL reopened in a fresh context; clipboard read.
+- J6: remaining PDF pages, every Excel workbook input/source field and width-linked exports.
+- J7: visible links naming another place from a true returning session for `g=`, `geoid=` and `town=`.
+- J10/J11: complete per-step public journeys and public-boundary member context.
+- 18 fixture hubs: complete folds and source/basis reviews; Arapahoe at both widths and Two Buttes desktop.
+- Full render/source review of most of 633 page rows.
+- Remaining town profiles beyond fixture/template sampling.
+- Historical baseline browser rendering and independently verified live improvement direction.
+- Member and sign-in pages, which are out of scope.
+
+## 11. Contradictions and impossible instructions
+
+The brief allows one audit file and one draft PR, which this report preserves. It also asks J11 to follow a member link to sign-in while explicitly excluding the member site and sign-in page; the report stops at the public member link.
+
+It asks for fresh sessions and visible-link journeys, but the resume permission boundary blocked J1 and later browser traversal. Source evidence was not substituted for rendered journey checks.
+
+It asks for baseline rendering, but the runtime denied the local HTTP server. Historical comparisons remain labelled source-only.
+
+## 12. Final disposition
+
+No implementation, workflow run, issue, comment or merge was performed. The report remains incomplete only where live or historical evidence could not be gathered. This is a final partial audit report, not a whole-site pass.
