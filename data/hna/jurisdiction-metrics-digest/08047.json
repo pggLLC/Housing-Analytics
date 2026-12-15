@@ -1376,7 +1376,7 @@
       "households_basis": "SDO households 2026 (V2025 forecast)"
     },
     "estimate_2026_renter_cost_burdened_low": {
-      "value": 13,
+      "value": 14,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "coho-estimate-2026",

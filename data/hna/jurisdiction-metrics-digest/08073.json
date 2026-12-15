@@ -1328,7 +1328,7 @@
       "measure_type": "derived"
     },
     "estimate_2026_renter_households": {
-      "value": 600,
+      "value": 590,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "coho-estimate-2026",
@@ -1340,7 +1340,7 @@
       "households_basis": "SDO households 2026 (V2025 forecast)"
     },
     "estimate_2026_renter_households_low": {
-      "value": 490,
+      "value": 470,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "coho-estimate-2026",
@@ -1352,7 +1352,7 @@
       "households_basis": "SDO households 2026 (V2025 forecast)"
     },
     "estimate_2026_renter_households_high": {
-      "value": 760,
+      "value": 750,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "coho-estimate-2026",
@@ -1376,7 +1376,7 @@
       "households_basis": "SDO households 2026 (V2025 forecast)"
     },
     "estimate_2026_renter_cost_burdened_low": {
-      "value": 79,
+      "value": 76,
       "geography_level": "county",
       "confidence": "low",
       "source_id": "coho-estimate-2026",

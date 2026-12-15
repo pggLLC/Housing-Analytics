@@ -1328,7 +1328,7 @@
       "measure_type": "derived"
     },
     "estimate_2026_renter_households": {
-      "value": 1150,
+      "value": 1140,
       "geography_level": "place",
       "confidence": "low",
       "source_id": "coho-estimate-2026",
@@ -1352,7 +1352,7 @@
       "households_basis": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)"
     },
     "estimate_2026_renter_households_high": {
-      "value": 1340,
+      "value": 1330,
       "geography_level": "place",
       "confidence": "low",
       "source_id": "coho-estimate-2026",
@@ -1376,7 +1376,7 @@
       "households_basis": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)"
     },
     "estimate_2026_renter_cost_burdened_low": {
-      "value": 350,
+      "value": 340,
       "geography_level": "place",
       "confidence": "low",
       "source_id": "coho-estimate-2026",
