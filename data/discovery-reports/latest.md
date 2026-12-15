@@ -1,6 +1,6 @@
 # Data Source Discovery Report
 
-**Scan timestamp:** 2026-12-12T23:02:09.346Z
+**Scan timestamp:** 2026-12-15T03:32:02.170Z
 
 ## Summary
 
@@ -34,16 +34,16 @@
 - `data/affordable-housing/property-aliases.json` (1 KB)
 - `data/affordable-housing/property-websites.json` (31 KB)
 - `data/affordable-housing/regrid-parcels-by-place.json` (1 KB)
-- `data/alerts/alerts_archive.json` (4229 KB)
+- `data/alerts/alerts_archive.json` (4346 KB)
 - `data/alerts/outlet-decisions.json` (6 KB)
 - `data/alerts/outlet-register.json` (31 KB)
 - `data/alerts/outlet-review.json` (34 KB)
 - `data/alerts/owner-news.json` (0 KB)
 - `data/amenities/parks_co.geojson` (1247 KB)
 - `data/amenities/transit_stops_co.geojson` (2342 KB)
-- `data/amenities/transit_stops_statewide_co.geojson` (3871 KB)
+- `data/amenities/transit_stops_statewide_co.geojson` (3877 KB)
 - `data/audit/chfa-qap-watch.json` (3486 KB)
-- `data/audit/funding-watch.json` (716 KB)
+- `data/audit/funding-watch.json` (714 KB)
 - `data/audit/quarantine-candidates.json` (0 KB)
 - `data/audit/upstream-vintage-watch.json` (1 KB)
 - `data/benchmarks/str-license-counts.json` (6 KB)
@@ -225,9 +225,9 @@
 - `data/deals/willoughby-corner-phase-ib-family-lafayette.json` (15 KB)
 - `data/deals/windtrail-park-fort-collins.json` (20 KB)
 - `data/derived/funding-map.json` (1590 KB)
-- `data/derived/funding-vs-need.json` (135 KB)
+- `data/derived/funding-vs-need.json` (136 KB)
 - `data/derived/market-analysis/market_demand.json` (8 KB)
-- `data/derived/market-analysis/neighborhood_access.json` (3957 KB)
+- `data/derived/market-analysis/neighborhood_access.json` (3961 KB)
 - `data/derived/market-analysis/site_opportunities.json` (9 KB)
 - `data/derived/market-analysis/subsidy_layers.json` (2 KB)
 - `data/discovery-reports/latest.json` (304 KB)
@@ -865,7 +865,7 @@
 - `data/hna/jurisdiction-metrics-digest/0884440.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0884770.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0885045.json` (45 KB)
-- `data/hna/jurisdiction-metrics-digest/0885155.json` (45 KB)
+- `data/hna/jurisdiction-metrics-digest/0885155.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0885485.json` (46 KB)
 - `data/hna/jurisdiction-metrics-digest/0885705.json` (45 KB)
 - `data/hna/jurisdiction-metrics-digest/0885760.json` (44 KB)
@@ -1022,7 +1022,7 @@
 - `data/hna/projections/08001.json` (6 KB)
 - `data/hna/projections/08003.json` (5 KB)
 - `data/hna/projections/08005.json` (5 KB)
-- `data/hna/projections/08007.json` (5 KB)
+- `data/hna/projections/08007.json` (6 KB)
 - `data/hna/projections/08009.json` (5 KB)
 - `data/hna/projections/08011.json` (5 KB)
 - `data/hna/projections/08013.json` (6 KB)
@@ -1725,7 +1725,7 @@
 - `data/hna/summary/0886750.json` (4 KB)
 - `data/hna/tenure-income.json` (76 KB)
 - `data/hna/transit-zone-by-geography.json` (390 KB)
-- `data/hna/transit-zone-map.json` (439 KB)
+- `data/hna/transit-zone-map.json` (440 KB)
 - `data/hna/vacancy-status.json` (458 KB)
 - `data/hna/workforce-ami-crosswalk.json` (60 KB)
 - `data/hna/workforce-need.json` (350 KB)
@@ -1988,11 +1988,11 @@
 - `data/policy/unit-size-standards.json` (5 KB)
 - `data/policy/vacancy-tax.json` (46 KB)
 - `data/policy/where-to-build-context.json` (34 KB)
-- `data/policy_briefs.json` (975 KB)
+- `data/policy_briefs.json` (979 KB)
 - `data/policy_briefs_curated.json` (457 KB)
 - `data/polymarket-curated.json` (6 KB)
 - `data/polymarket-data.json` (19 KB)
-- `data/polymarket-history.json` (279 KB)
+- `data/polymarket-history.json` (283 KB)
 - `data/processed/co_county_housing_indicators.geojson` (447 KB)
 - `data/processed/rent_burden_crosscheck.json` (648 KB)
 - `data/provenance/deal-calculator.json` (3 KB)
@@ -2017,9 +2017,9 @@
 
 ## ⏳ Aging Sources
 
-- undefined — 281 days since last update
-- undefined — 281 days since last update
-- undefined — 314 days since last update
-- undefined — 288 days since last update
-- undefined — 286 days since last update
-- undefined — 292 days since last update
+- undefined — 283 days since last update
+- undefined — 283 days since last update
+- undefined — 317 days since last update
+- undefined — 291 days since last update
+- undefined — 289 days since last update
+- undefined — 294 days since last update
