@@ -15,6 +15,7 @@
 
 ## Run log
 
+- 2026-12-15 15:24 UTC — independently recounted the five judgments in the 633 saved page rows and corrected the final source-count table; no new pages were checked. Live build from `version.json`: `a082a72ec7743d54ad95f66679126c22cda9ac17`.
 - 2026-12-15 12:10 UTC — resumed on the existing audit branch and opened live `https://cohoanalytics.com` in fresh isolated Playwright contexts at 390×844 and 1280×900. Live build from `https://cohoanalytics.com/version.json`: commit `56dd1f8e43327f7411cea1a90a55e0958e2fc450`, built 2026-12-15 04:05:48 UTC.
 - 2026-12-15 12:10–12:11 UTC — J1 phone context selected Salida and reached its selected-place Home answer. The next required visible `Open Salida’s full needs assessment` link was blocked by the session permission boundary; no member or sign-in page was opened. J1, dependent journeys and later fresh-browser batches remain not checked rather than source-inferred.
 - Final resume state: the existing report remains partial. It was read top to bottom; 633 page rows and 80 journey rows are retained. The staged synthesis below is superseded by the final report appended to this file.
@@ -1774,13 +1775,13 @@ The retained page table contains 633 rows. From the retained row counts:
 | Guide | 21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 |
 | Home | 2 | 0/0/0/2 | 0/1/0/1 | 1/0/0/1 | 0/1/0/1 | 0/0/0/2 |
 | Housing help | 3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 |
-| Legal and other | 5 | 0/0/2/3 | 0/0/2/3 | 0/0/0/5 | 0/0/0/5 | 0/0/0/5 |
+| Legal and other | 5 | 0/0/0/5 | 0/0/2/3 | 0/0/0/5 | 0/0/0/5 | 0/0/0/5 |
 | News and calendar | 6 | 0/0/0/6 | 0/0/0/6 | 0/1/0/5 | 0/0/0/6 | 0/0/0/6 |
 | Place | 515 | 0/0/0/515 | 0/0/0/515 | 0/11/0/504 | 0/1/0/514 | 0/1/0/514 |
-| Research brief | 23 | 0/0/1/22 | 0/0/1/22 | 0/0/0/23 | 0/0/0/23 | 0/0/0/23 |
+| Research brief | 23 | 0/0/0/23 | 0/0/1/22 | 0/0/0/23 | 0/0/0/23 | 0/0/0/23 |
 | Step page | 4 | 0/0/0/4 | 0/0/0/4 | 0/0/0/4 | 0/1/0/3 | 0/1/0/3 |
 | Tool | 20 | 0/0/0/20 | 0/0/0/20 | 1/2/0/17 | 0/0/0/20 | 0/0/0/20 |
-| **Total** | **633** | **0/0/5/628** | **0/1/5/627** | **3/15/0/615** | **0/4/0/629** | **0/3/0/630** |
+| **Total** | **633** | **0/0/2/631** | **0/1/5/627** | **3/15/0/615** | **0/4/0/629** | **0/3/0/630** |
 
 Worst observed newcomer samples: Data landing self-link, Buyer market check zero claim, Opportunity Finder cap, News misclassification, Lake City acronym, and rural place acronym/pressure presentations.
 
