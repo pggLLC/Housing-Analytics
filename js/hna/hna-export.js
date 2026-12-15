@@ -1359,7 +1359,7 @@
           });
           return out;
         })(),
-        unitsNeededLabel:    'Net new units needed (negative = surplus)',
+        unitsNeededLabel:    'Net new units needed (negative = fewer than today)',
         unitsNeeded:         _elText('statUnitsNeed'),
         netMigration:        _elText('statNetMig'),
         // Structure-type composition (% of structures) + vacancy
@@ -1686,7 +1686,7 @@
       ['% Multifamily (5+ unit structures)',     fmtPct(d.housingStock.pctMultifamily)],
       ['% Single-Family Detached',               fmtPct(d.housingStock.pctSfDetached)],
       ['% 2-4 Unit Structures',                  fmtPct(d.housingStock.pct2to4Units)],
-      ['Net new units needed (negative = surplus)', stockText('unitsNeeded')],
+      ['Net new units needed (negative = fewer than today)', stockText('unitsNeeded')],
       ['Net Migration (20-year)',                stockText('netMigration')],
       ['Projected Population (20-year)',         fmtNum(d.housingStock.population20yr)],
       ['', ''],
@@ -2638,7 +2638,7 @@
       drawStatGrid([
         pdfStock('Baseline housing units', 'baselineUnits', 'DP04 total'),
         pdfStock('Target vacancy rate', 'targetVacancyRate', 'Policy target'),
-        pdfStock('Net new units needed', 'unitsNeeded', _elText('statUnitsNeedBasis') || 'Negative = surplus'),
+        pdfStock('Net new units needed', 'unitsNeeded', _elText('statUnitsNeedBasis') || 'Negative = fewer homes than today'),
         { label: '% multifamily',           value: data.housingStock.pctMultifamily != null ? data.housingStock.pctMultifamily + '%' : null, sub: 'DP04 structure' },
         { label: '% single-family detached', value: data.housingStock.pctSfDetached != null ? data.housingStock.pctSfDetached + '%' : null, sub: 'DP04 structure' },
         { label: 'Renters cost-burdened ≥30%', value: data.snapshot.rentBurden30Plus, sub: 'CHAS or DP04' },

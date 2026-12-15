@@ -1032,7 +1032,7 @@
     }
     const n = v => Math.abs(Math.round(v)).toLocaleString('en-US');
     const range = Math.round(end.low) < 0
-      ? 'from a surplus of ' + n(end.low) + ' homes to ' + n(end.high) + ' needed'
+      ? 'from ' + n(end.low) + ' fewer homes than today to ' + n(end.high) + ' needed'
       : n(end.low) + ' to ' + n(end.high) + ' homes needed';
     el.hidden = false;
     el.textContent = 'Shaded: where 2 in 3 past forecasts landed for Colorado counties of ' + _sizeText(end.sizeClass) +

@@ -417,7 +417,7 @@ async function render(selection, countyFips, headship) {
       'the retired jobs reading is still accepted as a basis');
   });
 
-  await test('where households fall, every county page says surplus in words, never with a minus sign', async () => {
+  await test('where households fall, every county page says the fall in words (fewer homes than today), never with a minus sign or as a surplus', async () => {
     // The scan is every county whose published figure is below zero; it must
     // find some, or this checks nothing. Las Animas County read "about -1,128
     // additional units" and "-1,030 in all" before this was held.
@@ -436,7 +436,9 @@ async function render(selection, countyFips, headship) {
         .map((id) => (document.getElementById(id) || {}).textContent || '').join(' ');
       const m = text.match(/(^|[\s(:])[-\u2212]\d[\d,]*/);
       if (m) bad.push(`${x.name}: "${text.slice(Math.max(0, m.index - 60), m.index + 20)}"`);
-      if (!/surplus/i.test(document.getElementById('statUnitsNeed').textContent)) bad.push(`${x.name}: the tile does not say surplus`);
+      const tile = document.getElementById('statUnitsNeed').textContent;
+      if (!/fewer homes than today/.test(tile)) bad.push(`${x.name}: the tile does not say fewer homes than today`);
+      if (/surplus/i.test(tile)) bad.push(`${x.name}: the tile calls a fall in households a surplus`);
       if (c.rec && c.rec.used.units >= 0) bad.push(`${x.name}: the page reads ${c.rec.used.units}, the index ${x.metrics.future_units_needed_20yr}`);
     }
     assert.deepStrictEqual(bad, [], bad.join('\n  '));

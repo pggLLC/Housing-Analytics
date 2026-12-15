@@ -2856,7 +2856,7 @@
     const total = num(incUnits);
     if (total === null) return 'Unavailable';
     if (total === 0) return 'At target';
-    if (total < 0) return 'Surplus';
+    if (total < 0) return 'No growth need';
     const growth = num(growthUnits);
     if (basis !== 'resident_growth_plus_incommuters' || growth === null || Math.round(growth) >= 0) return 'Gap remains';
     const g = Math.round(growth);
@@ -2961,11 +2961,12 @@
    */
   function buildNeedReconciliation(input) {
     const num = (v) => (v == null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
-    // A total below zero is a surplus, said in words, never a bare minus sign.
+    // A total below zero means fewer homes than today, said in words, never a
+    // bare minus sign. It is not a counted surplus: no stock is subtracted.
     const signedHomes = (v) => {
       const n = Math.round(v);
       const f = (x) => (window.HNAUtils && window.HNAUtils.fmtNum ? window.HNAUtils.fmtNum(x) : x.toLocaleString('en-US'));
-      return n < 0 ? 'a surplus of ' + f(Math.abs(n)) + ' homes' : f(n) + ' homes';
+      return n < 0 ? f(Math.abs(n)) + ' fewer homes than today' : f(n) + ' homes';
     };
     const endYear = input.endYear || null;
     const basis = (input.basis === 'resident_growth_plus_incommuters' || input.basis === 'resident_growth') ? input.basis : null;
@@ -3211,7 +3212,9 @@
     // A town's share of a county forecast is an estimate: shown to the nearest ten.
     const rounded = (basis === 'place_estimate' ? Math.round(Number(incUnits) / 10) * 10 : Math.round(Number(incUnits))) || 0;
     if (rounded < 0) {
-      return `Estimated surplus of ${window.HNAUtils.fmtNum(Math.abs(rounded))} units (households projected to fall)`;
+      // Falling households mean fewer homes needed than today, not a counted
+      // surplus: no housing stock is subtracted (see _productionNeed).
+      return `No growth need: ${window.HNAUtils.fmtNum(Math.abs(rounded))} fewer homes than today (households projected to fall)`;
     }
     return window.HNAUtils.fmtNum(rounded);
   }
@@ -3230,7 +3233,7 @@
     const part = plus ? Number(growthUnits) : Number(incUnits);
     const added = plus
       ? ` Plus ${window.HNAUtils.fmtNum(Math.round(Number(incommuterUnits)))} homes for a quarter of today\u2019s in-commuter households at or below 120% AMI, if they moved closer: `
-        + (Number(incUnits) < 0 ? `a surplus of ${window.HNAUtils.fmtNum(Math.abs(Math.round(Number(incUnits))))}` : window.HNAUtils.fmtNum(Math.round(Number(incUnits)))) + ' in all.'
+        + (Number(incUnits) < 0 ? `${window.HNAUtils.fmtNum(Math.abs(Math.round(Number(incUnits))))} fewer than today` : window.HNAUtils.fmtNum(Math.round(Number(incUnits)))) + ' in all.'
       : '';
     const display = formatIncrementalUnitsDisplay(part, placeEstimate && !plus ? 'place_estimate' : null);
     const vacancy = window.HNAUtils.fmtPct(targetVac * 100);

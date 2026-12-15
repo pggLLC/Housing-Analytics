@@ -842,7 +842,7 @@ async function exportAll(c) {
   });
 
   await test('a long stat value wraps above its note, never over it (Codex delta check F4: Hinsdale\u2019s estimated surplus)', async () => {
-    const VALUE = 'Estimated surplus of 1,234,567 units (households projected to fall)';
+    const VALUE = 'No growth need: 1,234,567 fewer homes than today (households projected to fall)';
     const NOTE = 'Households projected to fall over the forecast, so the stock exceeds the need';
     await exportAll(CASES.find((c) => c.geoid === '0828745'));
     const el = document.getElementById('statUnitsNeed'), basis = document.getElementById('statUnitsNeedBasis');
