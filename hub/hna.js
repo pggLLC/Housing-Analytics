@@ -598,8 +598,12 @@
       if (o.loading || !lf || !pj || !pp) return null;
       var rec = isCounty ? null : (pp.places || {})[geoid] || {};
       var rep = isCounty ? ((pj.housing_need || {}).replacement || {}).cumulative_units : rec.replacement_cumulative;
+      // A town in more than one county (Aurora, Westminster) reads CHFA's statewide list, so its properties in its other
+      // counties count too (Codex, HA #3391); every other place reads its own county's list.
+      var listFile = rec && rec.cross_county ? EXTRA.lihtc : EXTRA.lihtcCounty(o.countyFips), list = listFile === EXTRA.lihtc ? extraFile(listFile) : lf;
+      if (!list) return null;
       // A list that did not load is not "no rent limits ending": that part is left out and named as missing.
-      var credits = extraFailed(EXTRA.lihtcCounty(o.countyFips)) ? null : D.rentLimitsEnding(lf.features, isCounty ? null : placeShort, TEN_FROM, TEN_TO);
+      var credits = extraFailed(listFile) ? null : D.rentLimitsEnding(list.features, isCounty ? null : placeShort, TEN_FROM, TEN_TO);
       var t = D.tenYear({ series: o.series, baseYear: o.baseYear, replacement: rep, ownerShare: o.ownerShare, profile: o.profile, vac: o.vac, chas: o.chas, credits: credits, from: TEN_FROM, to: TEN_TO });
       return t && t.parts.growth ? t : null;
     }
