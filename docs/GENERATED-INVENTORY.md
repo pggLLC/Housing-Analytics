@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-14T23:31:36.403Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-15T13:09:44.906Z. Do not edit by hand.
 
 ---
 
@@ -2377,7 +2377,7 @@
 | `test/guided-path-product-routes.test.js` | 19.4 KB |
 | `test/guides-open-in-hub.test.mjs` | 22.6 KB |
 | `test/hamilton-perry-option.test.js` | 18.0 KB |
-| `test/headship-held-option.test.js` | 13.8 KB |
+| `test/headship-held-option.test.js` | 14.0 KB |
 | `test/helpers/ci-wiring.js` | 2.5 KB |
 | `test/helpers/deal-calculator-page.cjs` | 5.1 KB |
 | `test/helpers/deal-engine-b1-expected.cjs` | 3.7 KB |
@@ -2755,7 +2755,7 @@
 | `test/test_soft_funding_tracker.js` | 13.5 KB |
 | `test/through-commuters.test.mjs` | 6.2 KB |
 | `test/tigerweb-timeout.test.js` | 6.2 KB |
-| `test/tool-real-inputs.test.js` | 16.4 KB |
+| `test/tool-real-inputs.test.js` | 17.4 KB |
 | `test/tool-watch.test.js` | 4.6 KB |
 | `test/tract-drive-times.test.js` | 3.5 KB |
 | `test/tract-geometry-integrity.test.js` | 18.0 KB |
@@ -2805,7 +2805,7 @@
 | `test/workflow-push-dispatches-deploy.test.js` | 7.0 KB |
 | `test/workflow-rail-circles.test.mjs` | 4.5 KB |
 | `test/workflow-state-set-jurisdiction.test.js` | 8.9 KB |
-| `test/workflows-rebuild-derived-chain.test.mjs` | 11.6 KB |
+| `test/workflows-rebuild-derived-chain.test.mjs` | 13.0 KB |
 | `test/workforce-gap-is-job-based.test.mjs` | 16.5 KB |
 | `test/workforce-housing-brief.test.mjs` | 7.9 KB |
 | `test/working-paper-download.test.js` | 4.9 KB |
@@ -2858,7 +2858,7 @@
 | `tests/test_fmr_extractor.py` | 3.4 KB |
 | `tests/test_fmr_parsing.py` | 8.9 KB |
 | `tests/test_funding_awards_parser.py` | 9.4 KB |
-| `tests/test_funding_watch.py` | 75.6 KB |
+| `tests/test_funding_watch.py` | 79.8 KB |
 | `tests/test_governance_stress.py` | 30.7 KB |
 | `tests/test_gtfs_transit_carry_forward.py` | 11.2 KB |
 | `tests/test_gtfs_transit_fallback.py` | 2.7 KB |
@@ -2923,7 +2923,7 @@
 | `.github/workflows/backfill_housing_brief.yml` | 1.7 KB |
 | `.github/workflows/benchmark-freshness.yml` | 4.1 KB |
 | `.github/workflows/build-acs-reliability.yml` | 3.5 KB |
-| `.github/workflows/build-hna-data.yml` | 38.8 KB |
+| `.github/workflows/build-hna-data.yml` | 39.5 KB |
 | `.github/workflows/build-rent-burden-crosscheck.yml` | 3.7 KB |
 | `.github/workflows/cache-hud-gis-data.yml` | 16.5 KB |
 | `.github/workflows/car-data-update.yml` | 5.5 KB |
