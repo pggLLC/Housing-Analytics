@@ -1,15 +1,69 @@
 {
   "meta": {
-    "generated": "2026-12-14T19:47:17Z",
+    "generated": "2026-12-15T23:35:12Z",
     "method": "Housing News publishers not in data/alerts/outlet-register.json. Their stories show with an \"Unverified outlet\" tag until the outlet is ticked in the \"Outlets to review\" issue.",
     "week": {
-      "since": "2026-12-08",
-      "checked": 46,
-      "unverified": 6,
+      "since": "2026-12-09",
+      "checked": 50,
+      "unverified": 7,
       "weak": 2
     }
   },
   "outlets": [
+    {
+      "id": "a4e8c3ce26",
+      "name": "Legis1",
+      "domains": [
+        "legis1.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "headlines": [
+        {
+          "title": "Federal Housing Aid Reaches One in Four Eligible Families",
+          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5hLVEyRXE3bjJsclp0aWMycHd1VWVZeldpZVhaMDFfaklyVU9wc0xTZTBKaUZQTi1IcGVqOWVOYlBVclVWM01objQ4Q0VSODB3YklQSnlPUm5sNjlfRkJ1UGRfbnlhUnJKcnVoXzRZNUNRWDdSR0k4dw?oc=5",
+          "date": "2026-12-15"
+        }
+      ],
+      "first_listed": "2026-12-15"
+    },
+    {
+      "id": "2e10877746",
+      "name": "The Fort Morgan Times",
+      "domains": [
+        "fortmorgantimes.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "headlines": [
+        {
+          "title": "Wiggins trustees approve school district bus barn",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSFJHU2p1MGt1OFF5WUtWS3ZjZWV0RHpGeXFrcy0xMHc4ZmROMjJBeFpBVUhFQmd1Q1NpcVRoMTZvUFFfTi1xUXhTVUFDVGMtQmxqd1NnODJNUFFFSlZjRGlZMXdwdFdKQ2pfcXc1LVBxOVo1dWFvbDhPUFkyc0IxcFJzbGdtZFEwcm5mRkpuSGVnZi1raGhBbw?oc=5",
+          "date": "2026-12-14"
+        }
+      ],
+      "first_listed": "2026-12-15"
+    },
+    {
+      "id": "63188cba08",
+      "name": "Nevada Current",
+      "domains": [
+        "nevadacurrent.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "headlines": [
+        {
+          "title": "California urges Colorado River settlement for Arizona tribes",
+          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQUXVIdjRhX2ZGYjlCdGZpaGdEV25CVkxGSmczYlo4ZUU2SjAwd2ZrWXVabFdzVExZa1lIZzE2aG8xUW12MWVDWUx0S3VmbWh0NWhYRE5ZLVJMeThzckdHcTJGRnd0TVZqSHdpTWxzcTJ6REFQakV1eGtOVmRVVzFXR2JQWXhUWWpPdjR5RDlYdjdSa0JDUmNpMFotN3VZRjVR?oc=5",
+          "date": "2026-12-14"
+        }
+      ],
+      "first_listed": "2026-12-15"
+    },
     {
       "id": "5be7e113d9",
       "name": "The Detroit News",
