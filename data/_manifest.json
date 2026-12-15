@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-15T13:37:08.717Z",
+    "generated_at": "2026-12-15T14:48:54.857Z",
     "root": "data/",
     "file_count": 2027,
-    "total_size_bytes": 251505786,
+    "total_size_bytes": 251506303,
     "kinds": {
       "json": 1978,
       "geojson": 35,
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-15T13:37:03.807Z",
+      "mtime": "2026-12-15T14:48:49.848Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -1244,8 +1244,8 @@
     {
       "path": "chfa-qap-calendar.json",
       "kind": "json",
-      "size_bytes": 21280,
-      "mtime": "2026-11-18T16:50:07.883Z",
+      "size_bytes": 21689,
+      "mtime": "2026-12-15T14:47:52.392Z",
       "shape": "object",
       "keys": [
         "metadata",
@@ -1644,8 +1644,8 @@
     {
       "path": "deadlines.json",
       "kind": "json",
-      "size_bytes": 4540,
-      "mtime": "2026-11-02T12:29:30.623Z",
+      "size_bytes": 4648,
+      "mtime": "2026-12-15T14:47:52.404Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -39645,7 +39645,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-15T13:37:05.793Z",
+      "mtime": "2026-12-15T14:48:52.131Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39669,7 +39669,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-15T13:37:05.362Z",
+      "mtime": "2026-12-15T14:48:51.629Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",

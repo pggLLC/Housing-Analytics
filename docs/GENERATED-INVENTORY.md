@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-15T13:36:27.091Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-15T14:48:10.308Z. Do not edit by hand.
 
 ---
 
@@ -151,7 +151,7 @@
 | `data/census-multifamily-co.json` | 115.9 KB | ✅ | — |
 | `data/chfa-income-rent-limits-2026.json` | 499.7 KB | ✅ | — |
 | `data/chfa-lihtc.json` | 966.9 KB | ✅ | 926 features |
-| `data/chfa-qap-calendar.json` | 20.8 KB | ✅ | — |
+| `data/chfa-qap-calendar.json` | 21.2 KB | ✅ | — |
 | `data/co-county-boundaries.json` | 123.4 KB | ✅ | 64 features |
 | `data/co-county-demographics.json` | 47.9 KB | ✅ | — |
 | `data/co-county-economic-indicators.json` | 14.9 KB | ✅ | — |
@@ -168,7 +168,7 @@
 | `data/coverage-report.json` | 12.8 KB | ✅ | — |
 | `data/cra/co-bank-branches.json` | 223.3 KB | ✅ | — |
 | `data/dda-colorado.json` | 692.7 KB | ✅ | 44 features |
-| `data/deadlines.json` | 4.4 KB | ✅ | — |
+| `data/deadlines.json` | 4.5 KB | ✅ | — |
 | `data/deals/1001-lincoln-street-denver.json` | 20.2 KB | ✅ | — |
 | `data/deals/101-main-frisco.json` | 20.9 KB | ✅ | — |
 | `data/deals/10th-and-sheridan-denver.json` | 17.4 KB | ✅ | — |
@@ -2192,7 +2192,7 @@
 | `test/cross-county-disclosure.test.js` | 6.0 KB |
 | `test/cross-surface-vintage-labels.test.js` | 10.5 KB |
 | `test/daily-audit-check-noise.test.js` | 11.5 KB |
-| `test/daily-audit-operations.test.js` | 26.1 KB |
+| `test/daily-audit-operations.test.js` | 26.3 KB |
 | `test/daily-audit-pr-progress.test.js` | 15.0 KB |
 | `test/daily-audit-repo-health.test.js` | 37.7 KB |
 | `test/daily-audit-signal.test.js` | 18.2 KB |

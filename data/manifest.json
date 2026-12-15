@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15T13:37:12.576249Z",
+  "generated": "2026-12-15T14:48:59.456986Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -289,7 +289,7 @@
     "data/chfa-qap-calendar.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 21280
+      "bytes": 21689
     },
     "data/co-county-boundaries.json": {
       "featureCount": 64,
@@ -379,7 +379,7 @@
     "data/deadlines.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 4540
+      "bytes": 4648
     },
     "data/deals/1001-lincoln-street-denver.json": {
       "featureCount": 0,
