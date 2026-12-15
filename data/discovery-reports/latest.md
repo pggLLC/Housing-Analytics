@@ -1,6 +1,6 @@
 # Data Source Discovery Report
 
-**Scan timestamp:** 2026-12-13T22:48:00.397Z
+**Scan timestamp:** 2026-12-15T03:32:02.170Z
 
 ## Summary
 
@@ -34,7 +34,7 @@
 - `data/affordable-housing/property-aliases.json` (1 KB)
 - `data/affordable-housing/property-websites.json` (31 KB)
 - `data/affordable-housing/regrid-parcels-by-place.json` (1 KB)
-- `data/alerts/alerts_archive.json` (4280 KB)
+- `data/alerts/alerts_archive.json` (4346 KB)
 - `data/alerts/outlet-decisions.json` (6 KB)
 - `data/alerts/outlet-register.json` (31 KB)
 - `data/alerts/outlet-review.json` (34 KB)
@@ -43,7 +43,7 @@
 - `data/amenities/transit_stops_co.geojson` (2342 KB)
 - `data/amenities/transit_stops_statewide_co.geojson` (3877 KB)
 - `data/audit/chfa-qap-watch.json` (3486 KB)
-- `data/audit/funding-watch.json` (716 KB)
+- `data/audit/funding-watch.json` (714 KB)
 - `data/audit/quarantine-candidates.json` (0 KB)
 - `data/audit/upstream-vintage-watch.json` (1 KB)
 - `data/benchmarks/str-license-counts.json` (6 KB)
@@ -1988,11 +1988,11 @@
 - `data/policy/unit-size-standards.json` (5 KB)
 - `data/policy/vacancy-tax.json` (46 KB)
 - `data/policy/where-to-build-context.json` (34 KB)
-- `data/policy_briefs.json` (974 KB)
+- `data/policy_briefs.json` (979 KB)
 - `data/policy_briefs_curated.json` (457 KB)
 - `data/polymarket-curated.json` (6 KB)
 - `data/polymarket-data.json` (19 KB)
-- `data/polymarket-history.json` (281 KB)
+- `data/polymarket-history.json` (283 KB)
 - `data/processed/co_county_housing_indicators.geojson` (447 KB)
 - `data/processed/rent_burden_crosscheck.json` (648 KB)
 - `data/provenance/deal-calculator.json` (3 KB)
@@ -2017,9 +2017,9 @@
 
 ## ⏳ Aging Sources
 
-- undefined — 282 days since last update
-- undefined — 282 days since last update
-- undefined — 315 days since last update
+- undefined — 283 days since last update
+- undefined — 283 days since last update
+- undefined — 317 days since last update
+- undefined — 291 days since last update
 - undefined — 289 days since last update
-- undefined — 287 days since last update
-- undefined — 293 days since last update
+- undefined — 294 days since last update

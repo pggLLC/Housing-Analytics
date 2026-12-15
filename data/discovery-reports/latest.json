@@ -1,5 +1,5 @@
 {
-  "scanTimestamp": "2026-12-13T22:48:00.397Z",
+  "scanTimestamp": "2026-12-15T03:32:02.170Z",
   "totalScanned": 2032,
   "newSourceCount": 2000,
   "existingCount": 31,
@@ -8,7 +8,7 @@
   "newSources": [
     {
       "path": "data/_manifest.json",
-      "sizeBytes": 1024166,
+      "sizeBytes": 1024174,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -128,7 +128,7 @@
     },
     {
       "path": "data/alerts/alerts_archive.json",
-      "sizeBytes": 4382769,
+      "sizeBytes": 4450640,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -146,7 +146,7 @@
     },
     {
       "path": "data/alerts/outlet-review.json",
-      "sizeBytes": 35136,
+      "sizeBytes": 35277,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -182,7 +182,7 @@
     },
     {
       "path": "data/audit/funding-watch.json",
-      "sizeBytes": 732727,
+      "sizeBytes": 731124,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11588,7 +11588,7 @@
     },
     {
       "path": "data/policy/housing-events.json",
-      "sizeBytes": 150228,
+      "sizeBytes": 150557,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11852,7 +11852,7 @@
     },
     {
       "path": "data/policy_briefs.json",
-      "sizeBytes": 997844,
+      "sizeBytes": 1002486,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11870,13 +11870,13 @@
     },
     {
       "path": "data/polymarket-data.json",
-      "sizeBytes": 19298,
+      "sizeBytes": 19225,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/polymarket-history.json",
-      "sizeBytes": 287392,
+      "sizeBytes": 289465,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -12012,32 +12012,32 @@
     {
       "path": "data/boundaries/counties_co.geojson",
       "name": "US Census Bureau TIGERweb — Colorado County Boundaries",
-      "daysSince": 282
+      "daysSince": 283
     },
     {
       "path": "data/co-county-boundaries.json",
       "name": "US Census Bureau TIGERweb — Colorado County Boundaries (Primary Cache)",
-      "daysSince": 282
+      "daysSince": 283
     },
     {
       "path": "data/car-market.json",
       "name": "Colorado Association of Realtors (CAR) — Statewide Market Summary",
-      "daysSince": 315
+      "daysSince": 317
     },
     {
       "path": "data/car-market-report-2026-02.json",
       "name": "Colorado Association of Realtors (CAR) — Monthly Market Report (Feb 2026)",
-      "daysSince": 289
+      "daysSince": 291
     },
     {
       "path": "data/car-market-report-2026-03.json",
       "name": "Colorado Association of Realtors (CAR) — Monthly Market Report (Mar 2026)",
-      "daysSince": 287
+      "daysSince": 289
     },
     {
       "path": "data/states-10m.json",
       "name": "Natural Earth / US Atlas — US State Boundaries (10m)",
-      "daysSince": 293
+      "daysSince": 294
     }
   ]
 }
