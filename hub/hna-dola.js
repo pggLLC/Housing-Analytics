@@ -179,6 +179,63 @@
     return table(spread(ownTotal, oT), spread(rentTotal, rT), { total: total });
   }
 
+  // Tax credit rentals whose rent limits may end in a window (COHO's 10-year count, paul 15 Dec 2026 "fix coho").
+  // A tax credit rental keeps its limits for a 15-year compliance period and at least 15 more years of extended use
+  // (26 U.S.C. 42(h)(6)), so the earliest end is 30 years after it opened (YR_PIS, else HUD's placed-in-service year).
+  // Many Colorado agreements run longer, so this is the most that could end, not a forecast. Properties not yet in
+  // compliance are left out. features = CHFA's tax credit list for the county; town = the town's name, matched to the
+  // property's city as the Housing chapter matches it.
+  var LIMIT_YEARS = 30;
+  function rentLimitsEnding(features, town, from, to) {
+    if (!features) return null;
+    var nm = town ? String(town).toLowerCase() : null, units = 0, list = [];
+    features.forEach(function (f) {
+      var x = f && f.properties ? f.properties : f || {};
+      if (nm && String(x.PROJ_CTY || '').trim().toLowerCase() !== nm) return;
+      if (/^pre-compliance/i.test(String(x.ComplianceStatus || ''))) return;
+      var opened = n(x.YR_PIS) || n(x.HUD && x.HUD.year_placed_in_service), li = n(x.LI_UNITS);
+      if (opened == null || li == null) return;
+      var end = opened + LIMIT_YEARS;
+      if (end < from || end > to) return;
+      units += li; list.push({ name: String(x.PROJECT || '').trim(), units: li, opened: opened, end: end });
+    });
+    list.sort(function (a, b) { return a.end - b.end || b.units - a.units; });
+    return { units: units, list: list };
+  }
+
+  // COHO's complete 10-year count (paul 15 Dec 2026, "fix coho"; proposal of the same day): growth over the window
+  // (DOLA keep-up), today's shortage (DOLA catch-up), homes that wear out over the window and tax credit rentals whose
+  // limits may end in it. Each part keeps its own renter and owner split: keep-up and catch-up from their tables,
+  // homes that wear out by the owner share, and every expiring limit as a rental. o = { series (cumulative homes
+  // needed with the 5%/2% allowance, index 0 = baseYear), baseYear, replacement (cumulative, same years), ownerShare,
+  // profile, vac, chas, credits (rentLimitsEnding's answer), from, to }. A part whose file is missing is null and
+  // left out of the total, which names it as missing; it never reads as zero.
+  function tenYear(o) {
+    o = o || {};
+    var from = o.from || 2026, to = o.to || from + YEARS, base = n(o.baseYear), s = o.series;
+    if (base == null || !s) return null;
+    var k = from - base, os = n(o.ownerShare);
+    if (k < 0 || s.length <= k + YEARS || n(s[k]) == null || n(s[k + YEARS]) == null) return null;
+    var win = [0];
+    for (var i = 1; i <= YEARS; i++) win.push(n(s[k + i]) == null ? null : s[k + i] - s[k]);
+    var ku = keepUp(win, os, o.chas);
+    var cu = catchUp(o.profile, o.vac, o.chas);
+    var rp = o.replacement, lost = rp && n(rp[k]) != null && n(rp[k + YEARS]) != null ? Math.round(rp[k + YEARS] - rp[k]) : null;
+    if (lost != null && lost < 0) lost = 0;
+    var lostOwn = lost != null && os != null ? Math.round(lost * os) : null;
+    var ex = o.credits ? o.credits.units : null;
+    var parts = {
+      growth: ku ? { total: ku.total, owner: ku.owner, renter: ku.renter, decline: ku.parts.decline || 0 } : null,
+      shortToday: cu ? { total: cu.total, owner: cu.owner, renter: cu.renter, crowded: Math.round(cu.parts.crowdUnits), rentVacancy: Math.round(cu.parts.addRent), ownVacancy: Math.round(cu.parts.addOwn) } : null,
+      wearOut: lost != null && lostOwn != null ? { total: lost, owner: lostOwn, renter: lost - lostOwn } : null,
+      rentLimits: ex != null ? { total: ex, owner: 0, renter: ex, list: o.credits.list } : null
+    };
+    var have = Object.keys(parts).filter(function (p) { return parts[p]; });
+    var add = function (f) { return have.reduce(function (t, p) { return t + parts[p][f]; }, 0); };
+    return { from: from, to: to, parts: parts, total: add('total'), renter: add('renter'), owner: add('owner'),
+      missing: Object.keys(parts).filter(function (p) { return !parts[p]; }) };
+  }
+
   function table(own, rent, parts) {
     var o = roundTo(own), r = roundTo(rent);
     var rows = TIERS.map(function (t, i) { return { tier: t[0], label: t[1], dola: t[2], owner: o[i], renter: r[i], total: o[i] + r[i] }; });
@@ -251,7 +308,7 @@
         'plus rentals to bring vacancy to 5% (now ' + pctTxt(cu.parts.rentVacNow) + ', ' + fmt(cu.parts.forRent) + ' for rent' + moeTxt(cu.parts.moe && cu.parts.moe.for_rent) + ') and homes to bring owner vacancy to 2% (now ' + pctTxt(cu.parts.ownVacNow) + ', ' + fmt(cu.parts.forSale) + ' for sale' + moeTxt(cu.parts.moe && cu.parts.moe.for_sale_only) + '), seasonal homes left out ' +
         '(<a href="' + SRC.b25004 + '" rel="noopener">ACS B25004</a>; DOLA guide pp. 43–44). Crowding is split by tenure share of households, an assumption. ' +
         'Table 2: <a href="' + SRC.sdo + '" rel="noopener">State Demography Office</a> household forecast with a 5% rental and 2% owner allowance (guide p. 45)' +
-        (o.isCounty ? '' : ', ' + esc(short) + '’s share as the HNA sets it (households and permits, blended)') + '. Income tiers: <a href="' + SRC.chas + '" rel="noopener">HUD CHAS 2019–2023</a>; CHAS stops at “over 100% AMI”, so DOLA’s 81–120% and 120%+ rows are shown as 81–100% and over 100%.</p>';
+        (o.isCounty ? '' : ', ' + esc(short) + '’s share as the HNA sets it (households and permits, blended), split into renters and owners as ' + esc(short) + '’s own households are') + '. Income tiers: <a href="' + SRC.chas + '" rel="noopener">HUD CHAS 2019–2023</a>; CHAS stops at “over 100% AMI”, so DOLA’s 81–120% and 120%+ rows are shown as 81–100% and over 100%.</p>';
       h += allocationTable(cu, ku, short, st);
       h += '<section class="dola-t4" aria-labelledby="dola-t4-h"><h2 id="dola-t4-h">Table 4 · Supportive, accessible and visitable homes</h2><div class="dola-two">' +
         '<div class="dola-card"><h3>Accessible and visitable</h3>' + (ac && ku.parts.decline ? '<p class="dola-big">None needed for growth</p><p>The forecast shows no growth here, so no new homes are counted. ' + (ac.share * 100).toFixed(1) + '% of ' + ac.base + ' have a disability (' + esc(o.acsLabel || 'ACS') + ', DP02); DOLA’s guide applies that share to new homes (p. 52).</p>'
@@ -593,7 +650,7 @@
     return out.split('&amp;').join('&').replace(/\s+/g, ' ').replace(/ ([.,;:])/g, '$1').trim();
   }
 
-  var api = { AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo, DISP: DISP, displacement: displacement, displacementCategory: displacementCategory, KIT_PARTS: KIT_PARTS, kitBody: kitBody, kitProblem: kitProblem };
+  var api = { AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, tenYear: tenYear, rentLimitsEnding: rentLimitsEnding, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo, DISP: DISP, displacement: displacement, displacementCategory: displacementCategory, KIT_PARTS: KIT_PARTS, kitBody: kitBody, kitProblem: kitProblem };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.LabHnaDola = api;
 })(typeof window !== 'undefined' ? window : this);

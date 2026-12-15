@@ -339,6 +339,8 @@
     nlihc: 'data/affordable-housing/nlihc-out-of-reach-co.json', ura: 'data/market/co-urban-renewal-authorities.json', oz: 'data/market/opportunity_zones_co.geojson', stops: 'data/amenities/transit_stops_statewide_co.geojson', placeShapes: 'data/co-place-boundaries.geojson', countyShapes: 'data/boundaries/counties_co.geojson',
     placeCounty: 'data/hna/derived/place_county_lookup.json', reuse: 'data/market/co-adaptive-reuse-references.json', direction: 'data/market/market-direction.json', permits: 'data/hna/permits.json', forecastError: 'data/hna/forecast-error.json',
     projection: function (fips) { return 'data/hna/projections/' + fips + '.json'; },
+    // CHFA's tax credit list for one county (Housing-Analytics derives it from data/chfa-lihtc.json): the 10-year count's rent limits.
+    lihtcCounty: function (fips) { return 'data/hna/lihtc/' + fips + '.json'; },
     sya: function (fips) { return 'data/hna/dola_sya/' + fips + '.json'; },
     lihtc: 'data/chfa-lihtc.json', qct: 'data/qct-colorado.json', dda: 'data/dda-colorado.json', tracts: 'data/hna/place-tract-membership.json',
     second: 'data/hna/second-homes-str.json', context: 'data/core/neighborhood-context.json',
@@ -571,9 +573,58 @@
           acs + ', DP04 and B25004; DOLA Housing Needs Assessment Guide, December 2024, pp. 42\u201346', DOLA_GUIDE,
           { level: 'estimate', metric: 'Homes short today', from: 'Census crowding and vacancy counts, by DOLA\u2019s method' });
       }
-      return mc(title, 'future_units_needed_20yr', needNum, (x != null && x < 0 ? DECLINE : usual) +
+      var lead = x != null && x < 0 ? DECLINE : usual;
+      return mc(title, 'future_units_needed_20yr', needNum, lead + (cu && cu.total >= 1 && !/[.!?]$/.test(lead) ? '.' : '') +
         (cu && cu.total >= 1 ? ' Short today as well, by DOLA\u2019s method, and not in this figure: ' + num(Math.round(cu.total)) + ' homes (State check).' : ''));
     };
+    // A town's owner share from its own ACS profile (DP04 owner and renter households), or null where either is missing.
+    function townOwnerShare() {
+      var o = Number(p.DP04_0046E), r = Number(p.DP04_0047E);
+      return p.DP04_0046E == null || p.DP04_0047E == null || !isFinite(o) || !isFinite(r) || o + r <= 0 ? null : o / (o + r);
+    }
+    // COHO's complete 10-year count, 2026 to 2036 (paul 15 Dec 2026, "fix coho"; site/hna-dola.js tenYear): growth,
+    // today's shortage, homes that wear out and tax credit rentals whose rent limits may end. In-commuters stay in the
+    // 20-year figure and the lowest-income rent gap beside, so nothing is counted twice. Null until its files arrive,
+    // and for a town too small for a forecast of its own.
+    var TEN_FROM = 2026, TEN_TO = 2036;
+    function tenYearRun() {
+      var D = global.LabHnaDola;
+      if (!D || !D.tenYear || smallRec() || typeof dolaInputs !== 'function') return null;
+      var o = dolaInputs();
+      if (o.tooSmall || !o.countyFips) return null;
+      // Asked for alongside the State check's own files, not after them, so the page draws once rather than redrawing
+      // (and closing an open menu) a moment after it looks finished.
+      var lf = extraFile(EXTRA.lihtcCounty(o.countyFips)), pj = extraFile(EXTRA.projection(o.countyFips)), pp = isCounty ? {} : extraFile(EXTRA.projection('places'));
+      if (o.loading || !lf || !pj || !pp) return null;
+      var rec = isCounty ? null : (pp.places || {})[geoid] || {};
+      var rep = isCounty ? ((pj.housing_need || {}).replacement || {}).cumulative_units : rec.replacement_cumulative;
+      // A list that did not load is not "no rent limits ending": that part is left out and named as missing.
+      var credits = extraFailed(EXTRA.lihtcCounty(o.countyFips)) ? null : D.rentLimitsEnding(lf.features, isCounty ? null : placeShort, TEN_FROM, TEN_TO);
+      var t = D.tenYear({ series: o.series, baseYear: o.baseYear, replacement: rep, ownerShare: o.ownerShare, profile: o.profile, vac: o.vac, chas: o.chas, credits: credits, from: TEN_FROM, to: TEN_TO });
+      return t && t.parts.growth ? t : null;
+    }
+    var TEN_PART = { growth: 'growth', shortToday: 'today\u2019s shortage', wearOut: 'homes that wear out', rentLimits: 'tax credit rent limits that may end' };
+    function tenYearCard() {
+      var t = tenYearRun();
+      if (!t) return '';
+      // A town's figures are rounded to tens (the forecast's small-place rule); the parts are rounded so they still add
+      // to the rounded total (largest remainder), and the renter and owner split the same way.
+      var P = t.parts, bits = [], D = global.LabHnaDola, keys = ['growth', 'shortToday', 'wearOut', 'rentLimits'].filter(function (k) { return P[k]; });
+      var tens = function (xs) { return D.roundTo(xs.map(function (x) { return x / 10; })).map(function (x) { return x * 10; }); };
+      var vals = keys.map(function (k) { return P[k].total; }), shown = {}, r = isCounty ? vals : tens(vals);
+      keys.forEach(function (k, i) { shown[k] = r[i]; });
+      var total = r.reduce(function (a, x) { return a + x; }, 0), split = isCounty ? [t.renter, t.owner] : tens([t.renter, t.owner]);
+      bits.push(P.growth.decline ? 'Growth adds none: the forecast has about ' + needNum(P.growth.decline) + ' fewer homes\u2019 worth of households' : num(shown.growth) + ' for growth');
+      if (P.shortToday) bits.push(num(shown.shortToday) + ' short today');
+      if (P.wearOut) bits.push(num(shown.wearOut) + ' to replace homes that wear out');
+      if (P.rentLimits) bits.push(P.rentLimits.total > 0 ? num(shown.rentLimits) + ' tax credit rentals whose rent limits may end' : 'no tax credit rent limits reach 30 years');
+      var detail = bits.join('; ') + '. About ' + num(split[0]) + ' rentals and ' + num(split[1]) + ' owner homes.' +
+        (t.missing.length ? ' Not counted, because its file did not load: ' + t.missing.map(function (k) { return TEN_PART[k]; }).join(', ') + '.' : '') +
+        ' In-commuters are in the 20-year figure, not here.';
+      return Pl.card('Homes needed, ' + TEN_FROM + ' to ' + TEN_TO + ', rented and owned', num(total), detail,
+        [[dolaName(), LINKS.dola], [acs + ', DP04 and B25004', acsUrl('DP04')], ['DOLA Housing Needs Assessment Guide, pp. 42\u201346', DOLA_GUIDE], ['CHFA tax credit properties', 'https://www.chfainfo.com/rental-housing/housing-credit']], null,
+        { level: 'estimate', metric: 'Homes needed, ' + TEN_FROM + ' to ' + TEN_TO, from: 'COHO\u2019s 10-year count: growth, today\u2019s shortage, homes that wear out and rent limits that may end' });
+    }
     // The 20-year need as one bar (Gemini round 16, page 03; paul 11-06 "fix the gaps"). The solid parts are the
     // figure used, resident growth plus in-commuters who would move closer, as the live HNA adds them. Today's
     // shortfall and homes lost to age sit on the same scale, hatched, because the live model counts them apart;
@@ -2244,6 +2295,7 @@
         // Batch 2 (paul 15 Nov): the owner side, so the glance is not renters only.
         ownerGlance() +
         needCard('Homes needed over 20 years, rented and owned', 'Resident growth plus in-commuters, from the State Demography Office forecast') +
+        tenYearCard() +
         '</div>' +
         '<div class="metrics">' +
         mc('HNA priority score (need and opportunity)', 'overall_need_score', function (x) { return Number(x).toFixed(1); }, 'From 0 to 100: 55% need, 45% opportunity, so not need alone') +
@@ -2894,7 +2946,9 @@
       chas = chas[geoid];
       return { geoid: geoid, name: entry.label, isCounty: isCounty, countyFips: cf, countyName: countyName, profile: p, vac: vac, chas: chas,
         series: isCounty ? (ts && ts.incremental_units_needed_tenure_adjusted) : (pr && pr.incremental_tenure_adjusted),
-        ownerShare: ts ? ts.owner_share : null, tooSmall: !!(pr && pr.too_small), laws: lawsRaw || {},
+        // A town's renters and owners are its own (paul 15 Dec 2026, "fix coho": Durango rents 47%, La Plata County 29%);
+        // a town whose profile has no tenure count keeps the county's share.
+        ownerShare: !isCounty && townOwnerShare() != null ? townOwnerShare() : ts ? ts.owner_share : null, tooSmall: !!(pr && pr.too_small), laws: lawsRaw || {},
         loading: !cgRaw || !vfRaw || !lawsRaw || !cpj || (!isCounty && !pp),
         baseYear: isCounty ? (cpj && cpj.baseYear) : (pr && pr.years ? pr.years[0] : null), acsLabel: acs,
         dispBase: dispBase && dispBase.tracts ? dispBase : null, xwalk: xwalk && xwalk.places ? xwalk : null, tractGeom: tractGeom && tractGeom.features ? tractGeom : null,
