@@ -49,7 +49,7 @@ assert.equal(productionRead(2.4, -21.4, BASIS), 'Gap remains: 23 for in-commuter
 assert.equal(productionRead(85556, 80000, BASIS), 'Gap remains', 'growth: no parts named');
 assert.equal(productionRead(40, -10, 'resident_growth'), 'Gap remains', 'no in-commuter record: no parts named');
 assert.equal(productionRead(0, -23, BASIS), 'At target');
-assert.equal(productionRead(-65, -90, BASIS), 'Surplus');
+assert.equal(productionRead(-65, -90, BASIS), 'No growth need');
 assert.equal(productionRead(null, 5, BASIS), 'Unavailable');
 
 // Every jurisdiction: the parts named add up to the figure the tile shows.

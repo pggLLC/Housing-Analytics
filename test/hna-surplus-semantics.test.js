@@ -208,12 +208,13 @@ async function main() {
   assert.equal(window.__placeProjectionFetches, 1, 'place projection fixture should be fetched once');
   SURPLUS_TEXT = document.getElementById('statUnitsNeed').textContent;
   // A town headline is rounded to tens (-65 rounds to -60).
-  assert(/^Estimated surplus of 60 units\b/.test(SURPLUS_TEXT), 'statUnitsNeed should render surplus wording: ' + SURPLUS_TEXT);
+  assert(/^No growth need: 60 fewer homes than today\b/.test(SURPLUS_TEXT), 'statUnitsNeed should say the fall in words: ' + SURPLUS_TEXT);
+  assert(!/surplus/i.test(SURPLUS_TEXT), 'a fall in households is not a counted surplus: ' + SURPLUS_TEXT);
   // A figure falls below zero only where projected households fall
   // (test/production-need-counts-the-workforce.test.mjs), so that is the reason given.
   assert(/households projected to fall/.test(SURPLUS_TEXT), 'the surplus does not say why: ' + SURPLUS_TEXT);
   assert.equal(document.getElementById('decisionProductionValue').textContent, SURPLUS_TEXT, 'decision tile value should render surplus wording');
-  assert.equal(document.getElementById('decisionProductionRead').textContent, 'Surplus', 'decision tile read should remain Surplus');
+  assert.equal(document.getElementById('decisionProductionRead').textContent, 'No growth need', 'decision tile read should say No growth need');
   assert(document.getElementById('needNote').textContent.includes(SURPLUS_TEXT), 'need note should render surplus wording');
   // The note says what the figure subtracted, and that must agree with the
   // reading: the place ledger is the change in homes needed from today and
@@ -230,12 +231,12 @@ async function main() {
   assertNoRawSurplusNegative(document.body.textContent);
 
   const report = window.__HNA_buildReportData();
-  assert.equal(report.housingStock.unitsNeededLabel, 'Net new units needed (negative = surplus)', 'JSON report should carry neutral units-needed label');
+  assert.equal(report.housingStock.unitsNeededLabel, 'Net new units needed (negative = fewer than today)', 'JSON report should carry neutral units-needed label');
   assert.equal(report.housingStock.unitsNeeded, SURPLUS_TEXT, 'JSON report should export surplus wording');
 
   window.__HNA_exportCsv(report, 'akron.csv');
   const csv = await window.__capturedExportBlob.text();
-  assert(csv.includes('Net new units needed (negative = surplus)'), 'CSV should carry neutral label');
+  assert(csv.includes('Net new units needed (negative = fewer than today)'), 'CSV should carry neutral label');
   assert(csv.includes(SURPLUS_TEXT), 'CSV should export surplus wording');
   assert(!csv.includes('Estimated Units Needed (20-year)'), 'CSV should not use old needed-only label');
   assertNoRawSurplusNegative(csv);
@@ -244,7 +245,7 @@ async function main() {
   window.__pdfMock.assertSupported();
   const pdf = window.__pdfText.join('\n');
   assert(pdf.includes('Net new units needed'), 'PDF should carry neutral label');
-  assert(pdf.includes('Negative = surplus'), 'PDF should explain negative-surplus convention');
+  assert(pdf.includes('Negative = fewer homes than today'), 'PDF should explain negative-surplus convention');
   assert(pdf.includes(SURPLUS_TEXT), 'PDF should export surplus wording');
   assert(!pdf.includes('Units needed'), 'PDF should not use old needed-only label');
   assert(!pdf.includes('Gap to target'), 'PDF should not use old gap-only sublabel');
@@ -266,7 +267,7 @@ async function main() {
   assert.equal(document.getElementById('statUnitsNeed').textContent, '820', 'positive fixture should keep numeric stat card');
   assert.equal(document.getElementById('decisionProductionValue').textContent, '820', 'positive fixture should keep numeric decision value');
   assert(document.getElementById('needNote').textContent.includes('820 net new total units'), 'positive fixture should keep existing net-new wording');
-  assert(!document.getElementById('needNote').textContent.includes('Estimated surplus of'), 'positive fixture should not show surplus wording');
+  assert(!document.getElementById('needNote').textContent.includes('fewer homes than today'), 'positive fixture should not show surplus wording');
   assert(/rise in homes needed from today/.test(document.getElementById('needNote').textContent), 'a place-ledger note should say it is the rise from today');
   assert(!document.getElementById('needNote').textContent.includes('after subtracting the current housing stock'), 'a place-ledger note must not claim it subtracted the housing stock');
 
