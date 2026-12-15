@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-13T20:28:58.018Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-15T13:09:44.906Z. Do not edit by hand.
 
 ---
 
@@ -122,14 +122,14 @@
 | `data/affordable-housing/property-aliases.json` | 1.3 KB | ✅ | — |
 | `data/affordable-housing/property-websites.json` | 31.2 KB | ✅ | — |
 | `data/affordable-housing/regrid-parcels-by-place.json` | 957 B | ✅ | — |
-| `data/alerts/alerts_archive.json` | 4.18 MB | ✅ | — |
+| `data/alerts/alerts_archive.json` | 4.24 MB | ✅ | — |
 | `data/alerts/outlet-decisions.json` | 5.8 KB | ✅ | — |
 | `data/alerts/outlet-register.json` | 31.0 KB | ✅ | — |
-| `data/alerts/outlet-review.json` | 34.3 KB | ✅ | — |
+| `data/alerts/outlet-review.json` | 34.5 KB | ✅ | — |
 | `data/alerts/owner-news.json` | 324 B | ✅ | — |
 | `data/allocations.json` | 15.6 KB | ✅ | — |
 | `data/audit/chfa-qap-watch.json` | 3.40 MB | ✅ | — |
-| `data/audit/funding-watch.json` | 715.6 KB | ✅ | — |
+| `data/audit/funding-watch.json` | 714.0 KB | ✅ | — |
 | `data/audit/quarantine-candidates.json` | 483 B | ✅ | — |
 | `data/audit/upstream-vintage-watch.json` | 1.2 KB | ✅ | — |
 | `data/benchmarks/str-license-counts.json` | 5.8 KB | ✅ | — |
@@ -2016,7 +2016,7 @@
 | `data/policy/green-building.json` | 58.5 KB | ✅ | — |
 | `data/policy/homeownership-programs.json` | 33.2 KB | ✅ | — |
 | `data/policy/housing-events-curated.json` | 2.9 KB | ✅ | — |
-| `data/policy/housing-events.json` | 146.7 KB | ✅ | — |
+| `data/policy/housing-events.json` | 147.0 KB | ✅ | — |
 | `data/policy/housing-policy-scorecard.json` | 178.8 KB | ✅ | — |
 | `data/policy/housing-roll-calls.json` | 5.7 KB | ✅ | — |
 | `data/policy/hud-state-median-family-income.json` | 1.0 KB | ✅ | — |
@@ -2058,11 +2058,11 @@
 | `data/policy/unit-size-standards.json` | 4.9 KB | ✅ | — |
 | `data/policy/vacancy-tax.json` | 45.8 KB | ✅ | — |
 | `data/policy/where-to-build-context.json` | 34.0 KB | ✅ | — |
-| `data/policy_briefs.json` | 974.5 KB | ✅ | — |
+| `data/policy_briefs.json` | 979.0 KB | ✅ | — |
 | `data/policy_briefs_curated.json` | 457.5 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
 | `data/polymarket-data.json` | 18.8 KB | ✅ | — |
-| `data/polymarket-history.json` | 280.7 KB | ✅ | — |
+| `data/polymarket-history.json` | 282.7 KB | ✅ | — |
 | `data/processed/rent_burden_crosscheck.json` | 648.2 KB | ✅ | — |
 | `data/provenance/deal-calculator.json` | 3.0 KB | ✅ | — |
 | `data/provenance/hna-scenario-builder.json` | 4.1 KB | ✅ | — |
@@ -2377,7 +2377,7 @@
 | `test/guided-path-product-routes.test.js` | 19.4 KB |
 | `test/guides-open-in-hub.test.mjs` | 22.6 KB |
 | `test/hamilton-perry-option.test.js` | 18.0 KB |
-| `test/headship-held-option.test.js` | 13.8 KB |
+| `test/headship-held-option.test.js` | 14.0 KB |
 | `test/helpers/ci-wiring.js` | 2.5 KB |
 | `test/helpers/deal-calculator-page.cjs` | 5.1 KB |
 | `test/helpers/deal-engine-b1-expected.cjs` | 3.7 KB |
@@ -2755,7 +2755,7 @@
 | `test/test_soft_funding_tracker.js` | 13.5 KB |
 | `test/through-commuters.test.mjs` | 6.2 KB |
 | `test/tigerweb-timeout.test.js` | 6.2 KB |
-| `test/tool-real-inputs.test.js` | 16.4 KB |
+| `test/tool-real-inputs.test.js` | 17.4 KB |
 | `test/tool-watch.test.js` | 4.6 KB |
 | `test/tract-drive-times.test.js` | 3.5 KB |
 | `test/tract-geometry-integrity.test.js` | 18.0 KB |
@@ -2805,7 +2805,7 @@
 | `test/workflow-push-dispatches-deploy.test.js` | 7.0 KB |
 | `test/workflow-rail-circles.test.mjs` | 4.5 KB |
 | `test/workflow-state-set-jurisdiction.test.js` | 8.9 KB |
-| `test/workflows-rebuild-derived-chain.test.mjs` | 11.6 KB |
+| `test/workflows-rebuild-derived-chain.test.mjs` | 13.0 KB |
 | `test/workforce-gap-is-job-based.test.mjs` | 16.5 KB |
 | `test/workforce-housing-brief.test.mjs` | 7.9 KB |
 | `test/working-paper-download.test.js` | 4.9 KB |
@@ -2858,7 +2858,7 @@
 | `tests/test_fmr_extractor.py` | 3.4 KB |
 | `tests/test_fmr_parsing.py` | 8.9 KB |
 | `tests/test_funding_awards_parser.py` | 9.4 KB |
-| `tests/test_funding_watch.py` | 75.6 KB |
+| `tests/test_funding_watch.py` | 79.8 KB |
 | `tests/test_governance_stress.py` | 30.7 KB |
 | `tests/test_gtfs_transit_carry_forward.py` | 11.2 KB |
 | `tests/test_gtfs_transit_fallback.py` | 2.7 KB |
@@ -2923,7 +2923,7 @@
 | `.github/workflows/backfill_housing_brief.yml` | 1.7 KB |
 | `.github/workflows/benchmark-freshness.yml` | 4.1 KB |
 | `.github/workflows/build-acs-reliability.yml` | 3.5 KB |
-| `.github/workflows/build-hna-data.yml` | 38.8 KB |
+| `.github/workflows/build-hna-data.yml` | 39.5 KB |
 | `.github/workflows/build-rent-burden-crosscheck.yml` | 3.7 KB |
 | `.github/workflows/cache-hud-gis-data.yml` | 16.5 KB |
 | `.github/workflows/car-data-update.yml` | 5.5 KB |

@@ -1293,3 +1293,78 @@ def test_grants_gov_keeps_only_housing_and_community_development_notices():
                                          site(gg_hits=hits))
     assert not failures and len(notices) == len(housing)
     assert notices[0]["agency_code"] == "HUD"
+
+
+def _change(pid, url, added=(), removed=(), rounds=(), docs=()):
+    return {"id": pid, "url": url, "key_lines": {"added": list(added), "removed": list(removed)},
+            "new_documents": list(docs), "removed_documents": [], "renamed_documents": [],
+            "round_change": bool(rounds), "round_lines": list(rounds)}
+
+
+BANNER = "The State of Colorado's Emergency Rental Assistance pre-application is now open."
+
+
+def test_a_banner_on_three_pages_of_one_site_is_not_a_change_on_each():
+    # DOLA put one line on every DOH page on 7 Dec 2026 and took it down on 10 Dec;
+    # each time 14 issues opened for one banner.
+    changed = [_change(f"doh-{i}", f"https://doh.localhost/p{i}", added=[BANNER]) for i in range(3)]
+    changed.append(_change("doh-sched", "https://doh.localhost/schedule", added=[BANNER, "Letter of Intent Deadline: March 1, 2027"],
+                           rounds=["Letter of Intent Deadline: March 1, 2027"]))
+    kept, shared = watch.drop_shared_lines(changed)
+    assert [c["id"] for c in kept] == ["doh-sched"]
+    assert kept[0]["key_lines"]["added"] == ["Letter of Intent Deadline: March 1, 2027"]
+    [b] = shared
+    assert b["line"] == BANNER and b["side"] == "added" and b["host"] == "doh.localhost" and len(b["pages"]) == 4
+    # the same line taken down is a banner too
+    gone = [_change(f"doh-{i}", f"https://www.doh.localhost/p{i}", removed=[BANNER]) for i in range(3)]
+    assert watch.drop_shared_lines(gone)[0] == []
+
+
+def test_a_line_on_two_pages_or_on_two_sites_is_still_reported():
+    two = [_change(f"doh-{i}", f"https://doh.localhost/p{i}", added=[BANNER]) for i in range(2)]
+    assert len(watch.drop_shared_lines(two)[0]) == 2
+    split = [_change(f"x-{i}", f"https://site{i}.localhost/p", added=[BANNER]) for i in range(3)]
+    kept, shared = watch.drop_shared_lines(split)
+    assert len(kept) == 3 and shared == []
+
+
+def test_a_deadline_posted_on_several_pages_at_once_is_reported_on_each():
+    line = "Applications are due March 1, 2027."
+    changed = [_change(f"doh-{i}", f"https://doh.localhost/p{i}", added=[line], rounds=[line]) for i in range(4)]
+    kept, shared = watch.drop_shared_lines(changed)
+    assert len(kept) == 4 and all(c["key_lines"]["added"] == [line] for c in kept) and shared == []
+
+
+def test_a_page_with_a_new_document_keeps_its_change_after_the_banner_goes():
+    changed = [_change(f"doh-{i}", f"https://doh.localhost/p{i}", added=[BANNER]) for i in range(3)]
+    changed[0]["new_documents"] = [{"url": "https://doh.localhost/a.pdf", "title": "2027 guidelines"}]
+    kept, _ = watch.drop_shared_lines(changed)
+    assert [c["id"] for c in kept] == ["doh-0"] and kept[0]["key_lines"]["added"] == []
+
+
+def test_a_spacing_fix_inside_a_word_is_not_a_moved_deadline():
+    lines = {"added": ["Letter of Intent Deadline: March 16, 2027"], "removed": ["Letter of Intent Deadline: M arch 16, 2027"]}
+    assert watch.drop_cosmetic(lines) == {"added": [], "removed": []}
+    moved = {"added": ["Letter of Intent Deadline: March 17, 2027"], "removed": ["Letter of Intent Deadline: March 16, 2027"]}
+    assert watch.drop_cosmetic(moved) == moved
+
+
+def test_a_banner_only_page_keeps_its_last_changed_date_and_the_run_lists_the_banner():
+    pages = [f"https://doh.localhost/p{i}" for i in range(3)]
+    guide = {"programs": [{"id": f"g{i}", "name": f"G{i}", "official_url": u, "status": "rounds",
+                           "administrator": "DOH", "last_checked": "2026-10-10"} for i, u in enumerate(pages)]}
+    body = {u: "<title>DOH</title>\n<p>Round 2 opens March 2027.</p>" for u in pages}
+
+    def fetch(url, data=None, headers=None):
+        if url in body:
+            return 200, {}, body[url].encode()
+        raise HTTPError(f"unexpected url {url}")
+    kw = dict(guide=guide, soft={"programs": {}}, sources={"agency_pages": []})
+    base = watch.run(fetch=fetch, now="2026-12-06T05:00:00Z", **kw)
+    for u in pages:
+        body[u] = "<title>DOH</title>\n<p>" + BANNER + "</p>\n<p>Round 2 opens March 2027.</p>"
+    r = watch.run(fetch=fetch, previous=base, now="2026-12-07T05:00:00Z", **kw)
+    assert r["changes"]["changed_pages"] == [] and r["has_changes"] is False
+    assert [s["line"] for s in r["changes"]["shared_lines"]] == [BANNER]
+    assert all(p["last_changed_at"] is None for p in r["pages"])
+    assert all(BANNER in p["key_lines"] for p in r["pages"])

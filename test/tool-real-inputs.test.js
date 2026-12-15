@@ -26,6 +26,8 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/jav
 
 // Steps: fill (type into a box), pick (type, then tap the first matching place in the list), select (a dropdown option
 // whose label starts with the text), click (a button by its words).
+// A page still working: a loading line, or Land value's own "Looking up sales near the site…".
+const BUSY = /Loading|Looking up/;
 const MISS = /has this address\. Rural and county roads|did not answer|address lookup is not available/;
 const CASES = [
   ['home', 'index.html', [['pick', '#home-place', 'Bayfield']], /Bayfield[\s\S]*renter households/],
@@ -166,10 +168,20 @@ async function run(browser, c) {
       return new RegExp(w[0], w[1]).test(t) || (a && new RegExp(m[0], m[1]).test(t));
     }, [[want.source, want.flags], [MISS.source, MISS.flags], !!address], { timeout: 40000 }).catch(() => {});
     text = await page.evaluate(() => (document.querySelector('main') || document.body).innerText);
+    // A look-up still running at 40 s gets 40 s more: Land value's "Find sales" reads the state's parcel sales
+    // service page by page, and on a slow afternoon it ran past 40 s and failed the gate with no fault on the page
+    // (10 Dec 2026, CI on main). A page still busy after 80 s fails as "still loading".
+    if (!want.test(text) && BUSY.test(text)) {
+      await page.waitForFunction(([w, m, a, b]) => {
+        const t = (document.querySelector('main') || document.body).innerText;
+        return new RegExp(w[0], w[1]).test(t) || (a && new RegExp(m[0], m[1]).test(t)) || !new RegExp(b[0], b[1]).test(t);
+      }, [[want.source, want.flags], [MISS.source, MISS.flags], !!address, [BUSY.source, BUSY.flags]], { timeout: 40000 }).catch(() => {});
+      text = await page.evaluate(() => (document.querySelector('main') || document.body).innerText);
+    }
     const good = want.test(text);
     if (good) why = '';
     else if (address && MISS.test(text)) why = '';
-    else if (/Loading/.test(text)) why = 'still loading after 40 s';
+    else if (BUSY.test(text)) why = 'still loading after 80 s';
     else why = 'no useful answer: ' + text.replace(/\s+/g, ' ').slice(-160);
     if (!why && never && never.test(text)) why = 'answered for another street (' + text.match(never)[0] + ')';
     const bad = !why && good && (text.match(BAD) || [])[0];
