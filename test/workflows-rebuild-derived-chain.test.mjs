@@ -204,3 +204,20 @@ for (const file of fs.readdirSync(dir).filter((f) => /\.ya?ml$/.test(f)).sort())
 }
 assert(handLists.includes('fetch-parcel-zoning-data.yml'), 'the scan must find the parcel/zoning output list');
 console.log(`hand-kept output lists: ${handLists.length} checked (${[...new Set(handLists)].join(', ')})`);
+
+// A chain output's record count can change (data/market/development-activity.json, 800 to 801 records in the
+// 10 Dec 2026 award-ledger commit). The commit must carry the inventory's counts with it, or the inventory gate
+// fails on main until the hourly sync lands (test:table-export, red on main for half an hour that day).
+{
+  const sh = fs.readFileSync(path.join(ROOT, 'scripts', 'commit-with-derived-chain.sh'), 'utf8');
+  const tail = sh.match(/^TAIL=\(([\s\S]*?)^\)/m)[1], paths = sh.match(/^PATHS=\(([\s\S]*?)^\)/m)[1];
+  for (const f of ['DATA-MANIFEST.json', 'js/data-source-inventory.js']) {
+    assert(tail.includes(f) && paths.includes(f), `commit-with-derived-chain.sh must commit ${f} with the chain (TAIL and PATHS)`);
+  }
+  const fn = sh.match(/^sync_inventory\(\) \{([\s\S]*?)^\}/m);
+  assert(fn && /sync-manifest-mtimes\.mjs[\s\S]*refresh-inventory-mtimes\.mjs/.test(fn[1]), 'sync_inventory runs both inventory syncs, manifest first');
+  const rebuild = sh.match(/^rebuild_and_commit\(\) \{([\s\S]*?)^\}/m)[1];
+  assert(/npm run rebuild:derived\s*\n\s*sync_inventory/.test(rebuild), 'the first build syncs the inventory after the chain');
+  assert(/rebuild_manifest\.py\s*\n\s*sync_inventory\s*\n\s*git add -- "\$\{TAIL\[@\]\}"/.test(sh), 'the tail rebuild syncs the inventory after the manifests, before staging');
+  console.log('derived commit carries the inventory counts: PASS');
+}

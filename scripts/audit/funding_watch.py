@@ -206,12 +206,64 @@ def _norm(line: str) -> str:
     return re.sub(r'\s+', ' ', line.lower()).strip().rstrip('.,;:').strip()
 
 
+def _squash(line: str) -> str:
+    """_norm with every space taken out: DOH's "M arch 16, 2027" becoming "March 16, 2027"
+    is a spacing fix, not a moved deadline (funding watch, 10 Dec 2026)."""
+    return re.sub(r'\s+', '', _norm(line))
+
+
 def drop_cosmetic(lines: dict) -> dict:
     """Added and removed lines that differ only in case, spacing or punctuation cancel
-    out (Denver HOST's "early July 2027" becoming "Early July 2027")."""
-    gone, came = {_norm(x) for x in lines['removed']}, {_norm(x) for x in lines['added']}
-    return {'added': [x for x in lines['added'] if _norm(x) not in gone],
-            'removed': [x for x in lines['removed'] if _norm(x) not in came]}
+    out (Denver HOST's "early July 2027" becoming "Early July 2027", DOH's "M arch 16"
+    becoming "March 16")."""
+    gone, came = {_squash(x) for x in lines['removed']}, {_squash(x) for x in lines['added']}
+    return {'added': [x for x in lines['added'] if _squash(x) not in gone],
+            'removed': [x for x in lines['removed'] if _squash(x) not in came]}
+
+
+# A line added or removed on this many changed pages of one site in the same run is that
+# site's banner, not news for any one program: DOLA put one rental-assistance line on
+# every DOH page on 7 Dec 2026 and took it down on 10 Dec, and each time 14 issues opened.
+SHARED_LINE_MIN_PAGES = 3
+
+
+def _host(url: str) -> str:
+    return urllib.parse.urlsplit(url).netloc.lower().removeprefix('www.')
+
+
+def drop_shared_lines(changed: list, min_pages: int = SHARED_LINE_MIN_PAGES) -> tuple[list, list]:
+    """(changes left, banner lines dropped). A line counts as a banner when it was added
+    (or removed) on min_pages or more changed pages of one host in this run. It is never
+    dropped when it is a round line on that page, so a deadline posted on several pages at
+    once is still reported on each. A change left with nothing is not a change; its page's
+    snapshot already holds today's lines, so the banner is not new again tomorrow."""
+    counts: dict = {}
+    for c in changed:
+        host = _host(c['url'])
+        for side in ('added', 'removed'):
+            for x in {_squash(x) for x in c['key_lines'][side]}:
+                counts[(host, side, x)] = counts.get((host, side, x), 0) + 1
+    banners = {k for k, n in counts.items() if n >= min_pages}
+    if not banners:
+        return changed, []
+    kept, dropped = [], {}
+    for c in changed:
+        host, rounds = _host(c['url']), set(c.get('round_lines') or [])
+        lines = {}
+        for side in ('added', 'removed'):
+            lines[side] = []
+            for x in c['key_lines'][side]:
+                if (host, side, _squash(x)) in banners and x not in rounds:
+                    dropped.setdefault((host, side, x), []).append(c['id'])
+                else:
+                    lines[side].append(x)
+        c = dict(c, key_lines=lines)
+        if lines['added'] or lines['removed'] or c['new_documents'] or c['removed_documents'] \
+                or c.get('renamed_documents'):
+            kept.append(c)
+    report = [{'host': h, 'side': side, 'line': x, 'pages': sorted(ids)}
+              for (h, side, x), ids in sorted(dropped.items())]
+    return kept, report
 
 
 def round_change(lines: dict, new_docs: list, removed_docs: list, full: dict | None = None,
@@ -619,6 +671,16 @@ def run(fetch: Fetcher = http_fetch, previous: dict | None = None, now: str | No
             pages_capped.append({'id': entry['id'], 'url': entry['url'], 'key_lines': len(entry['key_lines']),
                                  'documents': len(entry['documents'])})
 
+    # One site-wide banner on many pages of one agency is reported once, in the result's
+    # shared_lines, not as a change on each page. A page whose only change was the banner
+    # keeps its earlier last-changed date.
+    before = {c['url'] for c in changed}
+    changed, shared_lines = drop_shared_lines(changed)
+    banner_only = before - {c['url'] for c in changed}
+    for p in pages:
+        if p['url'] in banner_only:
+            p['last_changed_at'] = prev_pages.get(p['url'], {}).get('last_changed_at')
+
     fed = sources.get('federal') or {}
     notices, fed_failures, fed_queries, answered_queries, fed_capped = [], [], 0, set(), []
     for fn, key, per, source in ((grants_gov, 'grants_gov', 'keywords', 'grants.gov'),
@@ -736,6 +798,9 @@ def run(fetch: Fetcher = http_fetch, previous: dict | None = None, now: str | No
         # Changed pages whose change is a round opening, closing, moving a date or posting a
         # round document (round_change() below the key-line patterns).
         'round_change_pages': [c['id'] for c in changed if c.get('round_change')],
+        # Lines found on SHARED_LINE_MIN_PAGES or more changed pages of one site (a banner),
+        # left out of each page's change and listed here once.
+        'shared_lines': shared_lines,
         'new_federal_notices': new_notices,
         # Reported once, on the day a page crosses UNREACHABLE_AFTER_DAYS, not daily after.
         'newly_unverifiable': newly_unverifiable,

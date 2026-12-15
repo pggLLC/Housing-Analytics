@@ -3,7 +3,7 @@
     "generator": "scripts/funding/build_land_banking_status.py",
     "generated_from": {
       "awards": "2026-12-10",
-      "ledger": "2026-12-10T20:40:30Z",
+      "ledger": "2026-12-13T20:42:06.394Z",
       "research_checked": "2026-10-22"
     },
     "labels": {
