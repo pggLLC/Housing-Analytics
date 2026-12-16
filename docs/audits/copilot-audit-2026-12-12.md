@@ -15,6 +15,7 @@
 
 ## Run log
 
+- 2026-12-16 23:12–23:22 UTC — J10 checked in fresh contexts `audit-j10-phone-20261217` (390×844) and `audit-j10-desktop-20261217` (1280×900), live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (verified from `/version.json` at 23:22 UTC; built 18:00:28 UTC). On Home, searching Salida returned one matching result; selecting it set `#/?town=0867280` and the Working on banner retained Salida. The phone's 260-home answer began at y=785 and was partly below the 844px fold; desktop showed it fully at y=724–768. Prop 123 status was visible after one PageDown at both widths: 2027–2029 commitment, filed 18 September 2026, Contingent Approval, goal 42 homes; the DOLA filing citation was shown, not opened. From Home's Town or county navigation, “What towns can do” opened the public five-move guide; the Local incentives directory also rendered at both widths, disclosing 69/334 places with verified records and 42 fee-waiver records, explicitly a floor. On phone the Local incentives submenu link began at y=824 (partly below viewport); the What towns can do link and guide were reachable. No private/member destination opened. J10: 6 pass, 0 fail.
 - 2026-12-16 23:04–23:08 UTC — J9 checked in fresh phone contexts `audit-j9-phone-20261216` and `audit-j9-phone-buy-20261216` (390×844) and desktop context `audit-j9-desktop-20261216` (1280×900), live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (built 18:00:28 UTC). The Home “Looking for a home?” assistance link begins at y=914 on phone (viewport ends 844) and y=908 on desktop (viewport ends 900), below the first viewport at both widths. Housing help rendered public renter assistance (211, Colorado Housing Connects and Emergency Rental Assistance) and homebuyer assistance (CHFA grant, second mortgage and FirstGeneration). Phone required the Renting / Buying a home section links; desktop showed Renting on arrival and required a PageDown to reach Buying a home. No external program or member/sign-in destination was opened. J9: 0 pass, 4 fail; CP-J06 records the clipped Home entry action.
 - 2026-12-16 23:01–23:03 UTC — J8 desktop completed in fresh `audit-j8-desktop-resume-20261216` (1280×900), live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (built 18:00:28 UTC). Home → Salida → public Housing needs → Market check → Buyer market check → free For-sale deal calculator. Buyer check showed Salida, Chaffee County, home price/test price $704,551, 0 planned homes, local tracts selected, and zero of 1,030 renter households / 2,215 owner households able to pay at that price; the renter figure is explicitly called a floor. Calculator retained Salida/Chaffee County and defaults of $20,000,000 TDC, 60 homes and 80% AMI; $333,333 cost/home, $302,902 affordable sale price, $30,431 gap/home. The For-sale calculator link was visible on Buyer market check at x=759–989, y=141–185. Its next-step Recommendation link is at y=10432, below the first viewport. No member content opened. J8 desktop rows: 1 pass, 1 fail.
 - 2026-12-16 22:56–22:58 UTC — J8 phone completed in fresh `audit-j8-phone-resume-20261216` (390×844) on live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`, built 18:00:28 UTC. Home search → Salida housing needs → public rental Market check → public Buyer market check → free For-sale deal calculator. Buyer check showed Salida, Chaffee County, local tracts selected, typical home value and test price $704,551, 0 planned homes, 0 of 1,030 renters and 0 of 2,215 owners able to pay at that price; the text labels renter figure a floor. Calculator retained Salida/Chaffee County, with $20,000,000 TDC, 60 total units, 80% AMI target, $333,333 development cost per home, $302,902 affordable sale price, and $30,431 subsidy gap per home. Step navigation to the next journey action was hidden behind All 5 steps on the Buyer market check; no member link opened. J8 phone rows: 0 pass, 2 fail.
@@ -361,16 +362,16 @@ Run 1 reported that rent help and homebuyer help each took two taps from Home at
 
 ## Batch 4 — J10 and J11, partial
 
-Observed live on 12 December 2026 at 16:53–16:55 UTC. Each J10 run started on Home in a newly named isolated browser context. The viewport was resized after the first page loaded; visibility of each next action without scrolling was not verified. The exact live commit remains unconfirmed. No private member page was opened.
+The 12 December observations below were partial and are superseded by the fresh 16 December J10 evidence and scores immediately following them. No private member page was opened.
 
 | Journey | Step | Width | Session | Result | Place shown | What carried over, what was lost | Where a visitor would get lost | Finding ID |
 |---|---|---:|---|---|---|---|---|---|
-| J10 | Search Home for Salida and select its figures | 390 | Fresh isolated context | not checked | Salida | Typed Salida and clicked “See Salida’s figures”; Home said it is short about 260 affordable rental homes. | Initial viewport and next-action visibility not fully checked. | none |
-| J10 | Find Prop 123 status | 390 | Same context | not checked | Salida | Home said: “Salida filed its 2027–2029 commitment on September 18, 2026 (Contingent Approval), a goal of 42 homes.” | Whether status is visible without scrolling not checked. | none |
-| J10 | Find what towns can do | 390 | Same context | not checked | Salida in working-place banner | Clicked “Town and county staff, councils”, then “What other Colorado towns offer builders”; reached Local incentives. | Whether each next action was visible without scrolling not checked. | none |
-| J10 | Search Home for Salida and select its figures | 1280 | Fresh isolated context | not checked | Salida | Typed Salida and clicked “See Salida’s figures”; Home said it is short about 260 affordable rental homes. | Initial viewport and next-action visibility not fully checked. | none |
-| J10 | Find Prop 123 status | 1280 | Same context | not checked | Salida | Home showed the 2027–2029 contingent approval and 42-home goal. | Whether status is visible without scrolling not checked. | none |
-| J10 | Find what towns can do | 1280 | Same context | not checked | Salida in working-place banner | Clicked “Town and county staff, councils”, then “What other Colorado towns offer builders”; reached Local incentives. | Whether each next action was visible without scrolling not checked. | none |
+| J10 | Search Home for Salida and select its figures | 390 | audit-j10-phone-20261217, 23:12–23:14 UTC | pass | Salida | Query returned one Salida result; selected link opened `#/?town=0867280` and the Home answer stated a 260-rental-home shortfall. | Answer begins y=785; the lower lines are clipped by the 844px viewport. Prop 123 status requires scrolling. | none |
+| J10 | Find Prop 123 status | 390 | Same phone context, 23:14 UTC | pass | Salida | After one PageDown, Home displayed the 2027–2029 commitment filed 18 September 2026, marked Contingent Approval, goal 42 homes; DOLA filing citation visible. | Reached by scrolling the same Home response; citation not opened. | none |
+| J10 | Find what towns can do | 390 | Same phone context, 23:16–23:20 UTC | pass | Salida in Working on banner | Public Town or county menu exposed “What towns can do”; its guide showed five ordered moves. The public Local incentives directory also loaded, stating 69/334 jurisdictions have verified records and 42 have fee waivers. | The What towns can do link was reachable; Local incentives menu sublink began at y=824 and was partly below the 844px viewport. | none |
+| J10 | Search Home for Salida and select its figures | 1280 | audit-j10-desktop-20261217, 23:20–23:21 UTC | pass | Salida | Query returned one Salida result; selected link opened `#/?town=0867280`. Home showed the 260-rental-home shortfall fully at y=724–768 and 58 of 100 renters paying at least 30% at y=818–901. | Prop 123 status requires scrolling. | none |
+| J10 | Find Prop 123 status | 1280 | Same desktop context, 23:21 UTC | pass | Salida | After one PageDown, Home displayed the 2027–2029 commitment filed 18 September 2026, marked Contingent Approval, goal 42 homes; DOLA filing citation visible. | Reached by scrolling the same Home response; citation not opened. | none |
+| J10 | Find what towns can do | 1280 | Same desktop context, 23:21–23:22 UTC | pass | Salida in Working on banner | Public Town or county menu exposed “What towns can do” and “Local incentives”; the latter loaded the directory, stating 69/334 jurisdictions have verified records and 42 have fee waivers, explicitly a floor. | Menu links visible at 1280×900; directory states its source and coverage limits. | none |
 | J11 | Follow a member-labelled link and preserve task/place | 390 | Fresh isolated context | not checked | No place selected | Home described deeper tools as for members; the “Member tools” link pointed to the member-site root. It was not opened. | Brief excludes the member site and sign-in page, while J11 also asks to follow the link to sign-in; destination context not checked. | none |
 | J11 | Follow a member-labelled link and preserve task/place | 1280 | Fresh session required | not checked | not checked | A desktop member transition was not attempted. | Destination context not checked. | none |
 | J1, J2, J4, J8, J9 | Steps not fully seen in run 1 | 390 and 1280 | Fresh sessions required | not checked | various | Missing step-level observations were not reconstructed in this batch. | Run-1 carry-forward remains incomplete. | none |
@@ -1522,9 +1523,9 @@ Counts are **pass / fail / n/a / not checked** for individually labeled rows abo
 | J7 | 8 | 0 / 0 / 0 / 8 |
 | J8 | 4 | 1 / 3 / 0 / 0 |
 | J9 | 4 | 0 / 4 / 0 / 0 |
-| J10 | 6 | 0 / 0 / 0 / 6 |
+| J10 | 6 | 6 / 0 / 0 / 0 |
 | J11 | 2 | 0 / 0 / 0 / 2 |
-| **Total** | **80** | **14 / 31 / 0 / 35** |
+| **Total** | **80** | **20 / 31 / 0 / 29** |
 
 ## Archived staged synthesis (superseded by the PARTIAL AUDIT below)
 
@@ -1693,7 +1694,7 @@ The brief asks to follow a member link to sign-in in J11 but also excludes the m
 
 # PARTIAL AUDIT
 
-16 December 2026 · live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (version check 23:08 UTC; built 18:00:28 UTC).
+16 December 2026 · live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (version check 23:22 UTC; built 18:00:28 UTC).
 
 ## 0. Capability disclosure
 
@@ -1726,7 +1727,7 @@ Readiness is **partial, not complete**. The latest J9 Home-to-help observations 
 | Housing help and guides | renter and homebuyer samples, plus J9 Home-start paths | partial | partial | partial | Full-page guidance, program verification and remaining guide checks remain incomplete. |
 | News, calendar and research | limited live samples | partial | partial | partial | External sources and remaining pages remain incomplete. |
 | Data, Explore and legal | limited samples | partial | partial | partial | Remaining routes, folds and links remain incomplete. |
-| Journeys | 80 rows retained | 0 pass / 22 fail / 0 n/a / 18 not checked | 14 pass / 9 fail / 0 n/a / 17 not checked | partial | J1/J2/J4/J8/J9 next-action or handoff failures and three J6 export failures; 35 rows remain not checked. |
+| Journeys | 80 rows retained | 3 pass / 22 fail / 0 n/a / 15 not checked | 17 pass / 9 fail / 0 n/a / 14 not checked | partial | J1/J2/J4/J8/J9 next-action or handoff failures and three J6 export failures; 29 rows remain not checked. |
 
 ## 3. Findings
 
@@ -1815,9 +1816,9 @@ A defensible ten-best list cannot be assembled; only three clarity passes are re
 
 ## 7. Journey results
 
-The 80 retained rows contain **14 pass / 31 fail / 0 n/a / 35 not checked** after the 16 December J1, J2, J8 and J9 resumes. Earlier synthesis counts are historical, not current totals. There are 30 finding IDs.
+The 80 retained rows contain **20 pass / 31 fail / 0 n/a / 29 not checked** after the 16 December J1, J2, J8, J9 and J10 resumes. Earlier synthesis counts are historical, not current totals. There are 30 finding IDs.
 
-Three failures are J6 exports: CP-J01 at both widths and CP-J02 at desktop. Six are J1 next-action visibility failures, 12 are J2 visibility failures, three are J4 scenario/next-action failures, three are J8 next-action failures, and four are J9 first-screen housing-help entry failures. J1 and J2 desktop transition passes are place-retention and visible-next-action checks, not full-page or financial-accuracy passes. The other 35 rows remain not checked. J11 stops at the public link boundary.
+Three failures are J6 exports: CP-J01 at both widths and CP-J02 at desktop. Six are J1 next-action visibility failures, 12 are J2 visibility failures, three are J4 scenario/next-action failures, three are J8 next-action failures, and four are J9 first-screen housing-help entry failures. J1 and J2 desktop transition passes are place-retention and visible-next-action checks, not full-page or financial-accuracy passes. The other 29 rows remain not checked. J10 is recorded as six task-completion passes, not a full-page review. J11 stops at the public link boundary.
 
 ## 8. Roadmap
 
@@ -1842,12 +1843,12 @@ Acceptance is two-width browser rendering plus the existing test suite. No imple
 
 ## 10. Not checked
 
-- J8 and J9 rows are checked at both widths; J10 complete click-through evidence remains unchecked. J1, J2, J4, J8 and J9 recorded rows have been scored, but they do not constitute full-page or financial-accuracy reviews.
+- J8, J9 and J10 rows are checked at both widths; J1, J2, J4, J8, J9 and J10 recorded rows have been scored, but they do not constitute full-page or financial-accuracy reviews.
 - J3: the remaining utility, funding, cost-line and bedroom-mix assumptions, independent result and complete recommendation/share/export trace.
 - J5: exact copied URL reopened in a fresh context; clipboard read.
 - J6: remaining PDF pages, every Excel workbook input/source field and width-linked exports.
 - J7: visible links naming another place from a true returning session for `g=`, `geoid=` and `town=`.
-- J10/J11: complete per-step public journeys and public-boundary member context.
+- J11: complete public-boundary member context at both widths. The audit stops before opening the member site or sign-in page.
 - 18 fixture hubs: complete folds and source/basis reviews; Arapahoe at both widths and Two Buttes desktop.
 - Full render/source review of most of 633 page rows.
 - Remaining town profiles beyond fixture/template sampling.
@@ -1864,4 +1865,4 @@ It asks for baseline rendering, but the runtime denied the local HTTP server. Hi
 
 ## 12. Final disposition
 
-No implementation, workflow run, issue, comment or merge was performed. This is a partial audit, not a whole-site pass. Recovery published the existing local commits through `e211a5b10e` to draft #3374; J1, J2, J8 and J9 continued afterward. The audit has 14 passes, 31 failures, and 35 not-checked journey rows; most fixture/page-family reviews also remain unchecked. Earlier public-click denials are historical: newly authorized public navigation succeeded. The Sitemap was only partially inspected out of order and retains its not-checked score. Member/sign-in pages were never opened.
+No implementation, workflow run, issue, comment or merge was performed. This is a partial audit, not a whole-site pass. Recovery published the existing local commits through `e211a5b10e` to draft #3374; J1, J2, J8, J9 and J10 continued afterward. The audit has 20 passes, 31 failures, and 29 not-checked journey rows; most fixture/page-family reviews also remain unchecked. Earlier public-click denials are historical: newly authorized public navigation succeeded. The Sitemap was only partially inspected out of order and retains its not-checked score. Member/sign-in pages were never opened.
