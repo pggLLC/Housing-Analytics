@@ -251,7 +251,14 @@ sabotage('materials read from the wrong series (off by more than a revision)',
 sabotage('a materials month that fred-data.json does not have',
   (d) => { d.materials.series[0].latestPeriod = '2099-01'; }, /disagrees with fred-data\.json/);
 sabotage('summary materials disagree with the headline card',
-  (d) => { d.summary.materialsYoyPct += 1; }, /disagrees with the headline materials card/);
+  // The check runs only when the headline card and the summary share a month; once fred-data.json carries a
+  // newer materials month than the labor series (16 Dec 2026: November vs October), line them up first.
+  (d) => {
+    const h = d.materials.series.find((m) => m.id === 'WPUIP231120');
+    h.latestPeriod = d.summary.period;
+    h.yoyPct = d.summary.materialsYoyPct;
+    d.summary.materialsYoyPct += 1;
+  }, /disagrees with the headline materials card/);
 test('fred-data.json moving on (a newer month and a revision) stays green', () => {
   const saved = JSON.stringify(FRED);
   try {

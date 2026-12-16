@@ -33,11 +33,15 @@
     // that fails leaves its part out, named as missing, and the summary still opens.
     var opt = function (f) { return getJson(f).catch(function () { return null; }); };
     Promise.all([hna, getJson('data/hna/projections/' + g + '.json'), getJson('data/co_ami_gap_by_county.json'),
-      opt('data/hna/vacancy-status.json'), opt('data/hna/chas_affordability_gap.json'), opt('data/hna/lihtc/' + g + '.json')]).then(function (r) {
+      opt('data/hna/vacancy-status.json'), opt('data/hna/chas_affordability_gap.json'), opt('data/hna/lihtc/' + g + '.json'),
+      opt('data/hna/workforce-need.json'), opt('data/market/co-construction-labor-cost.json')]).then(function (r) {
       c.digest = r[0][0]; c.summary = r[0][1]; c.proj = r[1];
       c.vac = r[3] && r[3].geographies ? r[3].geographies[g] || null : null;
       c.chas = r[4] && r[4].counties ? r[4].counties[g] || null : null;
       c.credits = r[5] && r[5].features ? r[5].features : null;
+      // Jobs beside the 10-year count (paul 15 Dec 2026): LODES jobs by worker age and BLS JOLTS's Colorado openings rate.
+      c.wf = r[6] && r[6].counties ? r[6].counties[g] || null : null;
+      c.labor = r[7] || null;
       var cs = r[2].counties; cs = Array.isArray(cs) ? cs : Object.keys(cs).map(function (k) { return cs[k]; });
       c.gap = cs.filter(function (x) { return x.fips === g; })[0] || null;
       c.ready = true; Shell.render();
@@ -137,6 +141,20 @@
     };
     var tenMissing = function () { return T.missing.length ? ' Not counted, because its file did not load: ' + T.missing.map(function (k) { return PART[k]; }).join(', ') + '.' : ''; };
     var tenDecline = !!(T && T.parts.growth.decline);
+    // Beside the count, never in it: jobs held by workers 55 and older here, and Colorado's job openings rate applied
+    // to the jobs here (JOLTS has no county figure). Each sentence is left out when its data is missing.
+    var B = D && D.jobsBeside ? D.jobsBeside(c.wf, c.labor) : null;
+    var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var monthName = function (p) { var m = /^(\d{4})-(\d{2})$/.exec(p || ''); return m ? MON[+m[2] - 1] + ' ' + m[1] : ''; };
+    var LODES_URL = 'https://lehd.ces.census.gov/data/#lodes', JOLTS_URL = 'https://www.bls.gov/jlt/';
+    var besideJobs = function () {
+      if (!T || !B || (B.older == null && B.rate == null)) return '';
+      var bits = [];
+      if (B.older != null) bits.push(num(B.older) + ' of the ' + num(B.jobs) + ' jobs in ' + esc(short) + ' (' + Math.round(B.olderShare * 100) + '%) are held by workers 55 and older, who may retire by 2036 (<a href="' + LODES_URL + '">Census LEHD LODES, 2024</a>).');
+      if (B.rate != null) bits.push('Colorado’s job openings averaged ' + B.rate.toFixed(1) + '% of jobs over the ' + (B.rateMonths === 12 ? '12 months' : B.rateMonths + (B.rateMonths === 1 ? ' month' : ' months')) + ' to ' + monthName(B.ratePeriod) +
+        (B.openingsHere != null ? '; at that statewide rate, about ' + about(B.openingsHere) + ' jobs here are open at a time' : '') + ' (<a href="' + JOLTS_URL + '">BLS JOLTS</a>; there is no county figure).');
+      return '<p><strong>Beside this count, not in it: jobs to fill.</strong> ' + bits.join(' ') + ' Many of the workers who fill these jobs already live here, so they are not added to the homes needed; those who commute in are in the 20-year figure.</p>';
+    };
 
     // 1. Five things to know: three for renters, two for owners, each a full sentence with its years.
     var f = [];
@@ -207,6 +225,7 @@
       (short30 > 0 ? (T
         ? '<p><strong>Separately, the lowest-income renters:</strong> at least ' + num(short30) + ' renter households at 30% of area median income or less have no rental priced for what they can pay (renters only). It is not added above, because rent help can close part of it. It is a minimum: it assumes every home priced for them goes to them.</p>'
         : '<p><strong>On top of that, today’s shortage:</strong> at least ' + num(short30) + ' rental homes for renter households at 30% of area median income or less (renters only). It is a minimum: it assumes every home priced for them goes to them.</p>') : '') +
+      besideJobs() +
       '<details class="pb-fold"><summary>How this works, and other ways to count</summary><ul>' +
         (T ? '<li>Four parts, added: the forecast’s new households with room for 5% of rentals and 2% of owner homes to stand empty; today’s shortage by DOLA’s method; homes lost to age (yearly loss rates by building age, from the Census year-built count); and tax credit rentals reaching 30 years (CHFA’s property list). Each part is split into rentals and owner homes its own way; expiring rent limits are all rentals.</li>' +
           '<li>Workers who commute in and might move closer are not in this count: they are in the 20-year figure. A worker counted here and in a neighboring county would be counted twice.</li>'
