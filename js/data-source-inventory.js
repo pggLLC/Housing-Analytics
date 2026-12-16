@@ -1718,6 +1718,9 @@
       features: 1447,
       description: 'Renter households in each Census income range (2024 dollars), with margins. The Market check sets them against CHFA’s 2026 limits for a second qualified-renter count, shown beside the count from HUD CHAS 2019–2023.',
       tags: ['acs', 'renters', 'income', 'capture-rate'],
+      apiEndpoint: null
+    },
+    {
       id: 'chfa-planned-tax-credit-co',
       name: 'Tax credit homes awarded or in CHFA’s 4% pipeline, not yet on CHFA’s property list',
       category: 'Market',
