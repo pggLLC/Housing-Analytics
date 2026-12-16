@@ -1,20 +1,20 @@
 {
-  "scanTimestamp": "2026-12-16T02:55:17.126Z",
-  "totalScanned": 2032,
-  "newSourceCount": 2000,
+  "scanTimestamp": "2026-12-16T17:55:16.863Z",
+  "totalScanned": 2036,
+  "newSourceCount": 2004,
   "existingCount": 31,
   "staleCount": 0,
   "agingCount": 6,
   "newSources": [
     {
       "path": "data/_manifest.json",
-      "sizeBytes": 1024193,
+      "sizeBytes": 1025890,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/_qa-status.json",
-      "sizeBytes": 7517,
+      "sizeBytes": 7518,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -176,13 +176,13 @@
     },
     {
       "path": "data/audit/chfa-qap-watch.json",
-      "sizeBytes": 3570067,
+      "sizeBytes": 3575343,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/audit/funding-watch.json",
-      "sizeBytes": 745899,
+      "sizeBytes": 733095,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10369,6 +10369,12 @@
       "inFilesManifest": true
     },
     {
+      "path": "data/market/acs_rent_by_bedrooms_co.json",
+      "sizeBytes": 427349,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
       "path": "data/market/acs_renter_bedrooms_co.json",
       "sizeBytes": 176360,
       "inDataManifest": false,
@@ -10377,6 +10383,12 @@
     {
       "path": "data/market/acs_renter_household_size_co.json",
       "sizeBytes": 162569,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/market/acs_tenant_utilities_co.json",
+      "sizeBytes": 14933,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10395,6 +10407,12 @@
     {
       "path": "data/market/acs_tract_renter_household_size_co.json",
       "sizeBytes": 49396,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/market/acs_tract_renter_income_co.json",
+      "sizeBytes": 150534,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10460,13 +10478,19 @@
     },
     {
       "path": "data/market/chfa_apartment_survey_co.json",
-      "sizeBytes": 20268,
+      "sizeBytes": 20585,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/market/chfa_older_renter_demand_co.json",
       "sizeBytes": 179623,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/market/chfa_planned_tax_credit_co.json",
+      "sizeBytes": 43309,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10730,7 +10754,7 @@
     },
     {
       "path": "data/market/lodes_tract_od_co.json",
-      "sizeBytes": 14769927,
+      "sizeBytes": 14887641,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11870,7 +11894,7 @@
     },
     {
       "path": "data/polymarket-data.json",
-      "sizeBytes": 19202,
+      "sizeBytes": 19192,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -12012,12 +12036,12 @@
     {
       "path": "data/boundaries/counties_co.geojson",
       "name": "US Census Bureau TIGERweb — Colorado County Boundaries",
-      "daysSince": 284
+      "daysSince": 285
     },
     {
       "path": "data/co-county-boundaries.json",
       "name": "US Census Bureau TIGERweb — Colorado County Boundaries (Primary Cache)",
-      "daysSince": 284
+      "daysSince": 285
     },
     {
       "path": "data/car-market.json",
@@ -12037,7 +12061,7 @@
     {
       "path": "data/states-10m.json",
       "name": "Natural Earth / US Atlas — US State Boundaries (10m)",
-      "daysSince": 295
+      "daysSince": 296
     }
   ]
 }

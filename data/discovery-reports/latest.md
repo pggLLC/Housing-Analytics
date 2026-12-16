@@ -1,20 +1,20 @@
 # Data Source Discovery Report
 
-**Scan timestamp:** 2026-12-16T02:55:17.126Z
+**Scan timestamp:** 2026-12-16T17:55:16.863Z
 
 ## Summary
 
 | Metric | Count |
 |---|---|
-| Files scanned | 2032 |
-| New (unregistered) | 2000 |
+| Files scanned | 2036 |
+| New (unregistered) | 2004 |
 | Registered | 31 |
 | Stale (overdue) | 0 |
 | Aging (due soon) | 6 |
 
 ## 🆕 New Unregistered Sources
 
-- `data/_manifest.json` (1000 KB)
+- `data/_manifest.json` (1002 KB)
 - `data/_qa-status.json` (7 KB)
 - `data/affordable-housing/chfa-awards/2026-round-one.json` (16 KB)
 - `data/affordable-housing/chfa-awards/2026-round-two.json` (29 KB)
@@ -42,8 +42,8 @@
 - `data/amenities/parks_co.geojson` (1247 KB)
 - `data/amenities/transit_stops_co.geojson` (2342 KB)
 - `data/amenities/transit_stops_statewide_co.geojson` (3877 KB)
-- `data/audit/chfa-qap-watch.json` (3486 KB)
-- `data/audit/funding-watch.json` (728 KB)
+- `data/audit/chfa-qap-watch.json` (3492 KB)
+- `data/audit/funding-watch.json` (716 KB)
 - `data/audit/quarantine-candidates.json` (0 KB)
 - `data/audit/upstream-vintage-watch.json` (1 KB)
 - `data/benchmarks/str-license-counts.json` (6 KB)
@@ -1741,11 +1741,14 @@
 - `data/market/aamd-denver-vacancy.json` (2 KB)
 - `data/market/acs_median_rent_co.json` (133 KB)
 - `data/market/acs_older_rentals_co.json` (836 KB)
+- `data/market/acs_rent_by_bedrooms_co.json` (417 KB)
 - `data/market/acs_renter_bedrooms_co.json` (172 KB)
 - `data/market/acs_renter_household_size_co.json` (159 KB)
+- `data/market/acs_tenant_utilities_co.json` (15 KB)
 - `data/market/acs_tract_movers_co.json` (51 KB)
 - `data/market/acs_tract_rental_vacancy_moe_co.json` (50 KB)
 - `data/market/acs_tract_renter_household_size_co.json` (48 KB)
+- `data/market/acs_tract_renter_income_co.json` (147 KB)
 - `data/market/acs_tract_year_built_co.json` (97 KB)
 - `data/market/affordable_vacancy_reports_co.json` (4 KB)
 - `data/market/apartment_list_co.json` (5 KB)
@@ -1758,6 +1761,7 @@
 - `data/market/chas_tract_co.json` (3514 KB)
 - `data/market/chfa_apartment_survey_co.json` (20 KB)
 - `data/market/chfa_older_renter_demand_co.json` (175 KB)
+- `data/market/chfa_planned_tax_credit_co.json` (42 KB)
 - `data/market/chfa_programs_co.json` (4 KB)
 - `data/market/chfa_renter_demand_co.json` (154 KB)
 - `data/market/childcare_co.geojson` (1899 KB)
@@ -1801,7 +1805,7 @@
 - `data/market/local-players.json` (555 KB)
 - `data/market/lodes_co.json` (664 KB)
 - `data/market/lodes_od_arcs_co.geojson` (1771 KB)
-- `data/market/lodes_tract_od_co.json` (14424 KB)
+- `data/market/lodes_tract_od_co.json` (14539 KB)
 - `data/market/market-direction.json` (770 KB)
 - `data/market/market-types.json` (427 KB)
 - `data/market/natural_barriers_co.geojson` (10546 KB)
@@ -2017,9 +2021,9 @@
 
 ## ⏳ Aging Sources
 
-- undefined — 284 days since last update
-- undefined — 284 days since last update
+- undefined — 285 days since last update
+- undefined — 285 days since last update
 - undefined — 318 days since last update
 - undefined — 292 days since last update
 - undefined — 290 days since last update
-- undefined — 295 days since last update
+- undefined — 296 days since last update
