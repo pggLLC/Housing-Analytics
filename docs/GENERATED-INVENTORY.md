@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-16T03:35:01.384Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-16T04:52:21.061Z. Do not edit by hand.
 
 ---
 
@@ -98,11 +98,11 @@
 
 ## Data Files (`data/**/*.json`)
 
-1979 JSON files found.
+1980 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 1000.2 KB | ✅ | — |
+| `data/_manifest.json` | 1000.6 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -1826,10 +1826,11 @@
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 438.6 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 11.3 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
-| `data/manifest.json` | 251.5 KB | ✅ | — |
+| `data/manifest.json` | 251.7 KB | ✅ | — |
 | `data/market/aamd-denver-vacancy.json` | 2.2 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_older_rentals_co.json` | 836.4 KB | ✅ | — |
+| `data/market/acs_rent_by_bedrooms_co.json` | 417.3 KB | ✅ | — |
 | `data/market/acs_renter_bedrooms_co.json` | 172.2 KB | ✅ | — |
 | `data/market/acs_renter_household_size_co.json` | 158.8 KB | ✅ | — |
 | `data/market/acs_tract_metrics_co.json` | 1.33 MB | ✅ | — |
@@ -1878,7 +1879,7 @@
 | `data/market/lihtc-equity-pricing-history.json` | 5.4 KB | ✅ | — |
 | `data/market/local-players.json` | 554.7 KB | ✅ | — |
 | `data/market/lodes_co.json` | 663.8 KB | ✅ | — |
-| `data/market/lodes_tract_od_co.json` | 14.09 MB | ✅ | — |
+| `data/market/lodes_tract_od_co.json` | 14.20 MB | ✅ | — |
 | `data/market/market-direction.json` | 770.0 KB | ✅ | — |
 | `data/market/market-types.json` | 427.3 KB | ✅ | — |
 | `data/market/novogradac-equity-pricing.json` | 17.5 KB | ✅ | — |
@@ -2086,7 +2087,7 @@
 
 ## Test Files
 
-814 test files found.
+815 test files found.
 
 | File | Size |
 |------|------|
@@ -2097,6 +2098,7 @@
 | `test/acs-fetch-retries.test.py` | 5.1 KB |
 | `test/acs-integration.test.js` | 14.8 KB |
 | `test/acs-older-rentals.test.js` | 3.7 KB |
+| `test/acs-rent-by-bedrooms.test.js` | 9.3 KB |
 | `test/acs-sentinel-absence.test.js` | 4.1 KB |
 | `test/acs-tract-year-built.test.js` | 3.0 KB |
 | `test/acs-vintage-label-integrity.test.js` | 3.9 KB |
@@ -2529,7 +2531,7 @@
 | `test/local-players.test.mjs` | 7.2 KB |
 | `test/local-resources-discovery.test.js` | 8.0 KB |
 | `test/local-resources-entry-completeness.test.js` | 3.3 KB |
-| `test/lodes-tract-od.test.js` | 5.9 KB |
+| `test/lodes-tract-od.test.js` | 8.9 KB |
 | `test/map-container-resize.test.js` | 3.1 KB |
 | `test/market-construction.test.js` | 6.5 KB |
 | `test/market-direction-tab.test.mjs` | 25.6 KB |
