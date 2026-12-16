@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T03:10:26.252Z",
+  "generated_at": "2026-12-16T18:22:12.783Z",
   "summary": {
     "schema": "pass",
     "sentinel": "pass",
@@ -28,7 +28,7 @@
       "files": [
         {
           "status": "OK",
-          "ageDays": 2.3,
+          "ageDays": 2.9,
           "slaDays": 9,
           "source": "field:metadata.generatedAt",
           "file": "data/hna/ranking-index.json"
@@ -42,35 +42,35 @@
         },
         {
           "status": "OK",
-          "ageDays": 37.5,
+          "ageDays": 38.1,
           "slaDays": 400,
           "source": "field:meta.generated",
           "file": "data/market/acs_tract_metrics_co.json"
         },
         {
           "status": "OK",
-          "ageDays": 4.1,
+          "ageDays": 4.8,
           "slaDays": 16,
           "source": "field:updated",
           "file": "data/co-county-economic-indicators.json"
         },
         {
           "status": "OK",
-          "ageDays": 10.6,
+          "ageDays": 11.2,
           "slaDays": 400,
           "source": "field:meta.generated",
           "file": "data/hud-fmr-income-limits.json"
         },
         {
           "status": "OK",
-          "ageDays": 5.6,
+          "ageDays": 6.2,
           "slaDays": 400,
           "source": "field:meta.generated",
           "file": "data/hna/chas_affordability_gap.json"
         },
         {
           "status": "OK",
-          "ageDays": 2.3,
+          "ageDays": 2.9,
           "slaDays": 95,
           "source": "field:fetchedAt",
           "file": "data/market/hud_lihtc_co.geojson"
@@ -91,49 +91,49 @@
         },
         {
           "status": "OK",
-          "ageDays": 14.2,
+          "ageDays": 14.9,
           "slaDays": 400,
           "source": "field:meta.generated",
           "file": "data/market/cdphe_county_boundaries_co.geojson"
         },
         {
           "status": "OK",
-          "ageDays": 2.3,
+          "ageDays": 2.9,
           "slaDays": 95,
           "source": "field:meta.generated",
           "file": "data/market/transit_routes_co.geojson"
         },
         {
           "status": "OK",
-          "ageDays": 2.3,
+          "ageDays": 2.9,
           "slaDays": 16,
           "source": "field:meta.generated",
           "file": "data/amenities/transit_stops_statewide_co.geojson"
         },
         {
           "status": "OK",
-          "ageDays": 2.3,
+          "ageDays": 2.9,
           "slaDays": 16,
           "source": "field:meta.generated",
           "file": "data/market/transit_stops_coverage_co.json"
         },
         {
           "status": "OK",
-          "ageDays": 2.3,
+          "ageDays": 2.9,
           "slaDays": 16,
           "source": "field:meta.generated",
           "file": "data/hna/transit-zone-by-geography.json"
         },
         {
           "status": "OK",
-          "ageDays": 2.3,
+          "ageDays": 2.9,
           "slaDays": 9,
           "source": "field:fetchedAt",
           "file": "data/chfa-lihtc.json"
         },
         {
           "status": "OK",
-          "ageDays": 30.1,
+          "ageDays": 30.8,
           "slaDays": 200,
           "source": "field:2026-round-two.json",
           "file": "announcement_date"
@@ -147,7 +147,7 @@
       "status": "pass",
       "passed": 21,
       "failed": 0,
-      "output_tail": ".....................                                                    [100%]\nWCAG COMPLIANCE SCORE: 100%\n21 passed, 1514 deselected in 2.12s\n"
+      "output_tail": ".....................                                                    [100%]\nWCAG COMPLIANCE SCORE: 100%\n21 passed, 1514 deselected in 2.25s\n"
     }
   },
   "qa_doc": "docs/CONTRIBUTING.md#qaqc-layers",
