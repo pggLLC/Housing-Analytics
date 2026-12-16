@@ -205,3 +205,14 @@ def test_jobs_held_by_workers_55_and_older():
                 age += n
     assert 0.15 < age / jobs < 0.35, 'statewide 55+ share %.3f is out of range' % (age / jobs)
     assert any('CA03' in f for f in AUX['wac_fields']), 'the 55+ field is not described'
+
+
+def test_jobs_here_absent_is_null_with_reason():
+    """A place with no LODES WAC record has null jobs figures and says why;
+    a place with figures carries no reason."""
+    for gid, rec in list(WN['counties'].items()) + list(WN['places'].items()):
+        if rec['jobs_here'] is None:
+            assert rec['jobs_here_age55plus'] is None and rec.get('jobs_here_unavailableReason'), gid
+        else:
+            assert rec['jobs_here_unavailableReason'] is None, gid
+            assert 0 <= rec['jobs_here_age55plus'] <= rec['jobs_here'], gid

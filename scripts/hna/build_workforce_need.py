@@ -369,10 +369,13 @@ def older_workers(wac):
     """Jobs located here (LODES WAC JT00 C000) and how many are held by
     workers aged 55 or older (CA03): the jobs that retirements may open over
     the next ten years. Context beside the need count, never added to it. A
-    place with no WAC record gets None for both, never zero."""
+    place with no WAC record gets None for both, never zero, and
+    jobs_here_unavailableReason says why (None when the figures are there)."""
     if not wac or wac.get('all_jobs_age55plus') is None:
-        return {'jobs_here': None, 'jobs_here_age55plus': None}
-    return {'jobs_here': int(wac['all_jobs']), 'jobs_here_age55plus': int(wac['all_jobs_age55plus'])}
+        return {'jobs_here': None, 'jobs_here_age55plus': None,
+                'jobs_here_unavailableReason': 'No LODES workplace (WAC) job record for this place in %s.' % LODES_YEAR}
+    return {'jobs_here': int(wac['all_jobs']), 'jobs_here_age55plus': int(wac['all_jobs_age55plus']),
+            'jobs_here_unavailableReason': None}
 
 
 def build():

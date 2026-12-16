@@ -13,6 +13,7 @@
    "jobs_base": 300391,
    "jobs_here": 252478,
    "jobs_here_age55plus": 54649,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 358752,
    "name": "Adams County",
    "present_incommuter_need": {
@@ -43,6 +44,7 @@
    "jobs_base": 10092,
    "jobs_here": 6640,
    "jobs_here_age55plus": 1605,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 10744,
    "name": "Alamosa County",
    "present_incommuter_need": {
@@ -73,6 +75,7 @@
    "jobs_base": 416948,
    "jobs_here": 338717,
    "jobs_here_age55plus": 77339,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 471667,
    "name": "Arapahoe County",
    "present_incommuter_need": {
@@ -103,6 +106,7 @@
    "jobs_base": 7664,
    "jobs_here": 4540,
    "jobs_here_age55plus": 1203,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 8317,
    "name": "Archuleta County",
    "present_incommuter_need": {
@@ -133,6 +137,7 @@
    "jobs_base": 2209,
    "jobs_here": 1228,
    "jobs_here_age55plus": 388,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 2161,
    "name": "Baca County",
    "present_incommuter_need": {
@@ -163,6 +168,7 @@
    "jobs_base": 1894,
    "jobs_here": 1037,
    "jobs_here_age55plus": 253,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 1842,
    "name": "Bent County",
    "present_incommuter_need": {
@@ -193,6 +199,7 @@
    "jobs_base": 236654,
    "jobs_here": 185049,
    "jobs_here_age55plus": 41105,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 247378,
    "name": "Boulder County",
    "present_incommuter_need": {
@@ -223,6 +230,7 @@
    "jobs_base": 49298,
    "jobs_here": 38349,
    "jobs_here_age55plus": 7918,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 61831,
    "name": "Broomfield County",
    "present_incommuter_need": {
@@ -253,6 +261,7 @@
    "jobs_base": 12769,
    "jobs_here": 8270,
    "jobs_here_age55plus": 2112,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 13189,
    "name": "Chaffee County",
    "present_incommuter_need": {
@@ -283,6 +292,7 @@
    "jobs_base": 1480,
    "jobs_here": 631,
    "jobs_here_age55plus": 213,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 1527,
    "name": "Cheyenne County",
    "present_incommuter_need": {
@@ -313,6 +323,7 @@
    "jobs_base": 4431,
    "jobs_here": 3394,
    "jobs_here_age55plus": 824,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 4812,
    "name": "Clear Creek County",
    "present_incommuter_need": {
@@ -343,6 +354,7 @@
    "jobs_base": 2883,
    "jobs_here": 1430,
    "jobs_here_age55plus": 432,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 3031,
    "name": "Conejos County",
    "present_incommuter_need": {
@@ -373,6 +385,7 @@
    "jobs_base": 1600,
    "jobs_here": 949,
    "jobs_here_age55plus": 303,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 1437,
    "name": "Costilla County",
    "present_incommuter_need": {
@@ -403,6 +416,7 @@
    "jobs_base": 1633,
    "jobs_here": 803,
    "jobs_here_age55plus": 194,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 1647,
    "name": "Crowley County",
    "present_incommuter_need": {
@@ -433,6 +447,7 @@
    "jobs_base": 2147,
    "jobs_here": 981,
    "jobs_here_age55plus": 305,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 2396,
    "name": "Custer County",
    "present_incommuter_need": {
@@ -463,6 +478,7 @@
    "jobs_base": 14143,
    "jobs_here": 7842,
    "jobs_here_age55plus": 2313,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 15139,
    "name": "Delta County",
    "present_incommuter_need": {
@@ -493,6 +509,7 @@
    "jobs_base": 651715,
    "jobs_here": 573014,
    "jobs_here_age55plus": 117132,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 713072,
    "name": "Denver County",
    "present_incommuter_need": {
@@ -523,6 +540,7 @@
    "jobs_base": 1079,
    "jobs_here": 449,
    "jobs_here_age55plus": 151,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 954,
    "name": "Dolores County",
    "present_incommuter_need": {
@@ -553,6 +571,7 @@
    "jobs_base": 189401,
    "jobs_here": 140689,
    "jobs_here_age55plus": 30418,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 247137,
    "name": "Douglas County",
    "present_incommuter_need": {
@@ -583,6 +602,7 @@
    "jobs_base": 43795,
    "jobs_here": 35281,
    "jobs_here_age55plus": 8664,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 51913,
    "name": "Eagle County",
    "present_incommuter_need": {
@@ -613,6 +633,7 @@
    "jobs_base": 9623,
    "jobs_here": 4780,
    "jobs_here_age55plus": 1336,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 13013,
    "name": "Elbert County",
    "present_incommuter_need": {
@@ -643,6 +664,7 @@
    "jobs_base": 378003,
    "jobs_here": 282790,
    "jobs_here_age55plus": 64746,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 447914,
    "name": "El Paso County",
    "present_incommuter_need": {
@@ -673,6 +695,7 @@
    "jobs_base": 18682,
    "jobs_here": 10646,
    "jobs_here_age55plus": 2852,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 18891,
    "name": "Fremont County",
    "present_incommuter_need": {
@@ -703,6 +726,7 @@
    "jobs_base": 35970,
    "jobs_here": 24220,
    "jobs_here_age55plus": 5725,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 42471,
    "name": "Garfield County",
    "present_incommuter_need": {
@@ -733,6 +757,7 @@
    "jobs_base": 5443,
    "jobs_here": 4536,
    "jobs_here_age55plus": 1299,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 6058,
    "name": "Gilpin County",
    "present_incommuter_need": {
@@ -763,6 +788,7 @@
    "jobs_base": 10605,
    "jobs_here": 7678,
    "jobs_here_age55plus": 1865,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 11908,
    "name": "Grand County",
    "present_incommuter_need": {
@@ -793,6 +819,7 @@
    "jobs_base": 12973,
    "jobs_here": 8955,
    "jobs_here_age55plus": 2075,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 13254,
    "name": "Gunnison County",
    "present_incommuter_need": {
@@ -823,6 +850,7 @@
    "jobs_base": 516,
    "jobs_here": 260,
    "jobs_here_age55plus": 85,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 451,
    "name": "Hinsdale County",
    "present_incommuter_need": {
@@ -853,6 +881,7 @@
    "jobs_base": 2761,
    "jobs_here": 1484,
    "jobs_here_age55plus": 531,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 2325,
    "name": "Huerfano County",
    "present_incommuter_need": {
@@ -883,6 +912,7 @@
    "jobs_base": 931,
    "jobs_here": 464,
    "jobs_here_age55plus": 177,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 780,
    "name": "Jackson County",
    "present_incommuter_need": {
@@ -913,6 +943,7 @@
    "jobs_base": 310236,
    "jobs_here": 256204,
    "jobs_here_age55plus": 59786,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 322021,
    "name": "Jefferson County",
    "present_incommuter_need": {
@@ -943,6 +974,7 @@
    "jobs_base": 1121,
    "jobs_here": 432,
    "jobs_here_age55plus": 145,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 1095,
    "name": "Kiowa County",
    "present_incommuter_need": {
@@ -973,6 +1005,7 @@
    "jobs_base": 4922,
    "jobs_here": 2788,
    "jobs_here_age55plus": 824,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 5506,
    "name": "Kit Carson County",
    "present_incommuter_need": {
@@ -1003,6 +1036,7 @@
    "jobs_base": 3787,
    "jobs_here": 2313,
    "jobs_here_age55plus": 472,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 3976,
    "name": "Lake County",
    "present_incommuter_need": {
@@ -1033,6 +1067,7 @@
    "jobs_base": 35672,
    "jobs_here": 26180,
    "jobs_here_age55plus": 6220,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 37361,
    "name": "La Plata County",
    "present_incommuter_need": {
@@ -1063,6 +1098,7 @@
    "jobs_base": 215979,
    "jobs_here": 158199,
    "jobs_here_age55plus": 34980,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 245911,
    "name": "Larimer County",
    "present_incommuter_need": {
@@ -1093,6 +1129,7 @@
    "jobs_base": 6347,
    "jobs_here": 4041,
    "jobs_here_age55plus": 1244,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 4958,
    "name": "Las Animas County",
    "present_incommuter_need": {
@@ -1123,6 +1160,7 @@
    "jobs_base": 3195,
    "jobs_here": 1616,
    "jobs_here_age55plus": 494,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 3550,
    "name": "Lincoln County",
    "present_incommuter_need": {
@@ -1153,6 +1191,7 @@
    "jobs_base": 10414,
    "jobs_here": 6358,
    "jobs_here_age55plus": 1845,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 10560,
    "name": "Logan County",
    "present_incommuter_need": {
@@ -1183,6 +1222,7 @@
    "jobs_base": 83629,
    "jobs_here": 62998,
    "jobs_here_age55plus": 15319,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 92886,
    "name": "Mesa County",
    "present_incommuter_need": {
@@ -1213,6 +1253,7 @@
    "jobs_base": 843,
    "jobs_here": 877,
    "jobs_here_age55plus": 228,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 765,
    "name": "Mineral County",
    "present_incommuter_need": {
@@ -1243,6 +1284,7 @@
    "jobs_base": 6287,
    "jobs_here": 3846,
    "jobs_here_age55plus": 965,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 5695,
    "name": "Moffat County",
    "present_incommuter_need": {
@@ -1273,6 +1315,7 @@
    "jobs_base": 13241,
    "jobs_here": 8860,
    "jobs_here_age55plus": 2444,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 12796,
    "name": "Montezuma County",
    "present_incommuter_need": {
@@ -1303,6 +1346,7 @@
    "jobs_base": 22923,
    "jobs_here": 15924,
    "jobs_here_age55plus": 4318,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 25174,
    "name": "Montrose County",
    "present_incommuter_need": {
@@ -1333,6 +1377,7 @@
    "jobs_base": 16811,
    "jobs_here": 12612,
    "jobs_here_age55plus": 3232,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 17993,
    "name": "Morgan County",
    "present_incommuter_need": {
@@ -1363,6 +1408,7 @@
    "jobs_base": 7849,
    "jobs_here": 5305,
    "jobs_here_age55plus": 1446,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 7205,
    "name": "Otero County",
    "present_incommuter_need": {
@@ -1393,6 +1439,7 @@
    "jobs_base": 3352,
    "jobs_here": 2077,
    "jobs_here_age55plus": 581,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 3532,
    "name": "Ouray County",
    "present_incommuter_need": {
@@ -1423,6 +1470,7 @@
    "jobs_base": 5462,
    "jobs_here": 2808,
    "jobs_here_age55plus": 864,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 5465,
    "name": "Park County",
    "present_incommuter_need": {
@@ -1453,6 +1501,7 @@
    "jobs_base": 2917,
    "jobs_here": 1870,
    "jobs_here_age55plus": 503,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 2934,
    "name": "Phillips County",
    "present_incommuter_need": {
@@ -1483,6 +1532,7 @@
    "jobs_base": 22210,
    "jobs_here": 19315,
    "jobs_here_age55plus": 4836,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 22247,
    "name": "Pitkin County",
    "present_incommuter_need": {
@@ -1513,6 +1563,7 @@
    "jobs_base": 6481,
    "jobs_here": 4180,
    "jobs_here_age55plus": 1120,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 6140,
    "name": "Prowers County",
    "present_incommuter_need": {
@@ -1543,6 +1594,7 @@
    "jobs_base": 74863,
    "jobs_here": 56074,
    "jobs_here_age55plus": 13886,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 71813,
    "name": "Pueblo County",
    "present_incommuter_need": {
@@ -1573,6 +1625,7 @@
    "jobs_base": 3829,
    "jobs_here": 2768,
    "jobs_here_age55plus": 693,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 3275,
    "name": "Rio Blanco County",
    "present_incommuter_need": {
@@ -1603,6 +1656,7 @@
    "jobs_base": 6359,
    "jobs_here": 3778,
    "jobs_here_age55plus": 1117,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 5815,
    "name": "Rio Grande County",
    "present_incommuter_need": {
@@ -1633,6 +1687,7 @@
    "jobs_base": 21976,
    "jobs_here": 15131,
    "jobs_here_age55plus": 3469,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 23301,
    "name": "Routt County",
    "present_incommuter_need": {
@@ -1663,6 +1718,7 @@
    "jobs_base": 3055,
    "jobs_here": 1595,
    "jobs_here_age55plus": 558,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 3020,
    "name": "Saguache County",
    "present_incommuter_need": {
@@ -1693,6 +1749,7 @@
    "jobs_base": 630,
    "jobs_here": 424,
    "jobs_here_age55plus": 94,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 593,
    "name": "San Juan County",
    "present_incommuter_need": {
@@ -1723,6 +1780,7 @@
    "jobs_base": 7945,
    "jobs_here": 6431,
    "jobs_here_age55plus": 1519,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 9235,
    "name": "San Miguel County",
    "present_incommuter_need": {
@@ -1753,6 +1811,7 @@
    "jobs_base": 1302,
    "jobs_here": 560,
    "jobs_here_age55plus": 192,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 1244,
    "name": "Sedgwick County",
    "present_incommuter_need": {
@@ -1783,6 +1842,7 @@
    "jobs_base": 27859,
    "jobs_here": 23727,
    "jobs_here_age55plus": 4990,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 30233,
    "name": "Summit County",
    "present_incommuter_need": {
@@ -1813,6 +1873,7 @@
    "jobs_base": 11541,
    "jobs_here": 7443,
    "jobs_here_age55plus": 2302,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 11646,
    "name": "Teller County",
    "present_incommuter_need": {
@@ -1843,6 +1904,7 @@
    "jobs_base": 2586,
    "jobs_here": 1093,
    "jobs_here_age55plus": 331,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 2551,
    "name": "Washington County",
    "present_incommuter_need": {
@@ -1873,6 +1935,7 @@
    "jobs_base": 157400,
    "jobs_here": 115147,
    "jobs_here_age55plus": 25281,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 207252,
    "name": "Weld County",
    "present_incommuter_need": {
@@ -1903,6 +1966,7 @@
    "jobs_base": 6769,
    "jobs_here": 3653,
    "jobs_here_age55plus": 1016,
+   "jobs_here_unavailableReason": null,
    "jobs_horizon": 6858,
    "name": "Yuma County",
    "present_incommuter_need": {
@@ -1923,7 +1987,7 @@
  },
  "meta": {
   "baseYear": 2024,
-  "generated_at": "2026-12-16T00:56:19Z",
+  "generated_at": "2026-12-16T01:14:29Z",
   "generated_by": "scripts/hna/build_workforce_need.py",
   "horizonYear": 2044,
   "income_cut": "le120",
@@ -1967,6 +2031,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 109,
    "jobs_here_age55plus": 28,
+   "jobs_here_unavailableReason": null,
    "name": "Acres Green (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 9,
@@ -1997,6 +2062,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 8,
    "jobs_here_age55plus": 4,
+   "jobs_here_unavailableReason": null,
    "name": "Aetna Estates (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -2027,6 +2093,7 @@
    "incommuters_out_of_state": 4,
    "jobs_here": 53,
    "jobs_here_age55plus": 16,
+   "jobs_here_unavailableReason": null,
    "name": "Aguilar (town)",
    "present_incommuter_need": {
     "move_closer_25": 6,
@@ -2057,6 +2124,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 868,
    "jobs_here_age55plus": 278,
+   "jobs_here_unavailableReason": null,
    "name": "Air Force Academy (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 69,
@@ -2087,6 +2155,7 @@
    "incommuters_out_of_state": 31,
    "jobs_here": 648,
    "jobs_here_age55plus": 197,
+   "jobs_here_unavailableReason": null,
    "name": "Akron (town)",
    "present_incommuter_need": {
     "move_closer_25": 32,
@@ -2117,6 +2186,7 @@
    "incommuters_out_of_state": 264,
    "jobs_here": 5231,
    "jobs_here_age55plus": 1214,
+   "jobs_here_unavailableReason": null,
    "name": "Alamosa (city)",
    "present_incommuter_need": {
     "move_closer_25": 378,
@@ -2147,6 +2217,7 @@
    "incommuters_out_of_state": 15,
    "jobs_here": 282,
    "jobs_here_age55plus": 80,
+   "jobs_here_unavailableReason": null,
    "name": "Alamosa East (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 25,
@@ -2177,6 +2248,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 72,
    "jobs_here_age55plus": 35,
+   "jobs_here_unavailableReason": null,
    "name": "Allenspark (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 4,
@@ -2207,6 +2279,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 108,
    "jobs_here_age55plus": 18,
+   "jobs_here_unavailableReason": null,
    "name": "Alma (town)",
    "present_incommuter_need": {
     "move_closer_25": 12,
@@ -2237,6 +2310,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 3,
    "jobs_here_age55plus": 1,
+   "jobs_here_unavailableReason": null,
    "name": "Alpine (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -2267,6 +2341,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 177,
    "jobs_here_age55plus": 52,
+   "jobs_here_unavailableReason": null,
    "name": "Altona (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 15,
@@ -2297,6 +2372,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Amherst (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -2327,6 +2403,7 @@
    "incommuters_out_of_state": 16,
    "jobs_here": 318,
    "jobs_here_age55plus": 108,
+   "jobs_here_unavailableReason": null,
    "name": "Antonito (town)",
    "present_incommuter_need": {
     "move_closer_25": 26,
@@ -2357,6 +2434,7 @@
    "incommuters_out_of_state": 32,
    "jobs_here": 4070,
    "jobs_here_age55plus": 801,
+   "jobs_here_unavailableReason": null,
    "name": "Applewood (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 318,
@@ -2387,6 +2465,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Arapahoe (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -2417,6 +2496,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 15,
    "jobs_here_age55plus": 6,
+   "jobs_here_unavailableReason": null,
    "name": "Arboles (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -2447,6 +2527,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 47,
    "jobs_here_age55plus": 12,
+   "jobs_here_unavailableReason": null,
    "name": "Aristocrat Ranchettes (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 4,
@@ -2477,6 +2558,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 6,
    "jobs_here_age55plus": 4,
+   "jobs_here_unavailableReason": null,
    "name": "Arriba (town)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -2507,6 +2589,7 @@
    "incommuters_out_of_state": 179,
    "jobs_here": 33828,
    "jobs_here_age55plus": 7494,
+   "jobs_here_unavailableReason": null,
    "name": "Arvada (city)",
    "present_incommuter_need": {
     "move_closer_25": 2392,
@@ -2537,6 +2620,7 @@
    "incommuters_out_of_state": 639,
    "jobs_here": 11290,
    "jobs_here_age55plus": 2645,
+   "jobs_here_unavailableReason": null,
    "name": "Aspen (city)",
    "present_incommuter_need": {
     "move_closer_25": 778,
@@ -2567,6 +2651,7 @@
    "incommuters_out_of_state": 3,
    "jobs_here": 878,
    "jobs_here_age55plus": 210,
+   "jobs_here_unavailableReason": null,
    "name": "Aspen Park (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 76,
@@ -2597,6 +2682,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 1,
    "jobs_here_age55plus": 0,
+   "jobs_here_unavailableReason": null,
    "name": "Atwood (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -2627,6 +2713,7 @@
    "incommuters_out_of_state": 17,
    "jobs_here": 631,
    "jobs_here_age55plus": 134,
+   "jobs_here_unavailableReason": null,
    "name": "Ault (town)",
    "present_incommuter_need": {
     "move_closer_25": 50,
@@ -2657,6 +2744,7 @@
    "incommuters_out_of_state": 1538,
    "jobs_here": 169967,
    "jobs_here_age55plus": 36179,
+   "jobs_here_unavailableReason": null,
    "name": "Aurora (city)",
    "present_incommuter_need": {
     "move_closer_25": 10566,
@@ -2687,6 +2775,7 @@
    "incommuters_out_of_state": 834,
    "jobs_here": 7754,
    "jobs_here_age55plus": 1958,
+   "jobs_here_unavailableReason": null,
    "name": "Avon (town)",
    "present_incommuter_need": {
     "move_closer_25": 643,
@@ -2717,6 +2806,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 26,
    "jobs_here_age55plus": 11,
+   "jobs_here_unavailableReason": null,
    "name": "Avondale (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -2747,6 +2837,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 14,
    "jobs_here_age55plus": 7,
+   "jobs_here_unavailableReason": null,
    "name": "Bark Ranch (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -2777,6 +2868,7 @@
    "incommuters_out_of_state": 87,
    "jobs_here": 3018,
    "jobs_here_age55plus": 841,
+   "jobs_here_unavailableReason": null,
    "name": "Basalt (town)",
    "present_incommuter_need": {
     "move_closer_25": 226,
@@ -2807,6 +2899,7 @@
    "incommuters_out_of_state": 13,
    "jobs_here": 353,
    "jobs_here_age55plus": 90,
+   "jobs_here_unavailableReason": null,
    "name": "Battlement Mesa (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 19,
@@ -2837,6 +2930,7 @@
    "incommuters_out_of_state": 74,
    "jobs_here": 1083,
    "jobs_here_age55plus": 326,
+   "jobs_here_unavailableReason": null,
    "name": "Bayfield (town)",
    "present_incommuter_need": {
     "move_closer_25": 80,
@@ -2867,6 +2961,7 @@
    "incommuters_out_of_state": 9,
    "jobs_here": 958,
    "jobs_here_age55plus": 217,
+   "jobs_here_unavailableReason": null,
    "name": "Bennett (town)",
    "present_incommuter_need": {
     "move_closer_25": 78,
@@ -2897,6 +2992,7 @@
    "incommuters_out_of_state": 17,
    "jobs_here": 3561,
    "jobs_here_age55plus": 863,
+   "jobs_here_unavailableReason": null,
    "name": "Berkley (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 285,
@@ -2927,6 +3023,7 @@
    "incommuters_out_of_state": 42,
    "jobs_here": 2821,
    "jobs_here_age55plus": 735,
+   "jobs_here_unavailableReason": null,
    "name": "Berthoud (town)",
    "present_incommuter_need": {
     "move_closer_25": 197,
@@ -2957,6 +3054,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 32,
    "jobs_here_age55plus": 17,
+   "jobs_here_unavailableReason": null,
    "name": "Bethune (town)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -2987,6 +3085,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 63,
    "jobs_here_age55plus": 18,
+   "jobs_here_unavailableReason": null,
    "name": "Beulah Valley (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 6,
@@ -3017,6 +3116,7 @@
    "incommuters_out_of_state": 9,
    "jobs_here": 2424,
    "jobs_here_age55plus": 541,
+   "jobs_here_unavailableReason": null,
    "name": "Black Forest (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 176,
@@ -3047,6 +3147,7 @@
    "incommuters_out_of_state": 9,
    "jobs_here": 3431,
    "jobs_here_age55plus": 947,
+   "jobs_here_unavailableReason": null,
    "name": "Black Hawk (city)",
    "present_incommuter_need": {
     "move_closer_25": 283,
@@ -3077,6 +3178,7 @@
    "incommuters_out_of_state": 10,
    "jobs_here": 152,
    "jobs_here_age55plus": 48,
+   "jobs_here_unavailableReason": null,
    "name": "Blanca (town)",
    "present_incommuter_need": {
     "move_closer_25": 14,
@@ -3107,6 +3209,7 @@
    "incommuters_out_of_state": 5,
    "jobs_here": 866,
    "jobs_here_age55plus": 200,
+   "jobs_here_unavailableReason": null,
    "name": "Blende (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 80,
@@ -3137,6 +3240,7 @@
    "incommuters_out_of_state": 3,
    "jobs_here": 75,
    "jobs_here_age55plus": 24,
+   "jobs_here_unavailableReason": null,
    "name": "Blue River (town)",
    "present_incommuter_need": {
     "move_closer_25": 7,
@@ -3167,6 +3271,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Blue Sky (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -3197,6 +3302,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 17,
    "jobs_here_age55plus": 6,
+   "jobs_here_unavailableReason": null,
    "name": "Blue Valley (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -3223,6 +3329,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Bonanza (town)",
    "present_incommuter_need": null,
    "present_incommuter_need_by_ami": null,
@@ -3245,6 +3352,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 30,
    "jobs_here_age55plus": 5,
+   "jobs_here_unavailableReason": null,
    "name": "Bonanza Mountain Estates (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -3275,6 +3383,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Boone (town)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -3305,6 +3414,7 @@
    "incommuters_out_of_state": 1002,
    "jobs_here": 91206,
    "jobs_here_age55plus": 19243,
+   "jobs_here_unavailableReason": null,
    "name": "Boulder (city)",
    "present_incommuter_need": {
     "move_closer_25": 6430,
@@ -3335,6 +3445,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 85,
    "jobs_here_age55plus": 27,
+   "jobs_here_unavailableReason": null,
    "name": "Bow Mar (town)",
    "present_incommuter_need": {
     "move_closer_25": 7,
@@ -3365,6 +3476,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Brandon (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -3395,6 +3507,7 @@
    "incommuters_out_of_state": 5,
    "jobs_here": 69,
    "jobs_here_age55plus": 12,
+   "jobs_here_unavailableReason": null,
    "name": "Branson (town)",
    "present_incommuter_need": {
     "move_closer_25": 6,
@@ -3425,6 +3538,7 @@
    "incommuters_out_of_state": 691,
    "jobs_here": 8767,
    "jobs_here_age55plus": 1816,
+   "jobs_here_unavailableReason": null,
    "name": "Breckenridge (town)",
    "present_incommuter_need": {
     "move_closer_25": 661,
@@ -3455,6 +3569,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 16,
    "jobs_here_age55plus": 6,
+   "jobs_here_unavailableReason": null,
    "name": "Brick Center (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -3485,6 +3600,7 @@
    "incommuters_out_of_state": 4,
    "jobs_here": 56,
    "jobs_here_age55plus": 18,
+   "jobs_here_unavailableReason": null,
    "name": "Briggsdale (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 5,
@@ -3515,6 +3631,7 @@
    "incommuters_out_of_state": 136,
    "jobs_here": 18582,
    "jobs_here_age55plus": 3756,
+   "jobs_here_unavailableReason": null,
    "name": "Brighton (city)",
    "present_incommuter_need": {
     "move_closer_25": 1308,
@@ -3545,6 +3662,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 21,
    "jobs_here_age55plus": 8,
+   "jobs_here_unavailableReason": null,
    "name": "Brook Forest (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -3575,6 +3693,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 9,
    "jobs_here_age55plus": 1,
+   "jobs_here_unavailableReason": null,
    "name": "Brookside (town)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -3605,6 +3724,7 @@
    "incommuters_out_of_state": 512,
    "jobs_here": 38349,
    "jobs_here_age55plus": 7918,
+   "jobs_here_unavailableReason": null,
    "name": "Broomfield (city)",
    "present_incommuter_need": {
     "move_closer_25": 2849,
@@ -3635,6 +3755,7 @@
    "incommuters_out_of_state": 72,
    "jobs_here": 1535,
    "jobs_here_age55plus": 378,
+   "jobs_here_unavailableReason": null,
    "name": "Brush (city)",
    "present_incommuter_need": {
     "move_closer_25": 90,
@@ -3665,6 +3786,7 @@
    "incommuters_out_of_state": 23,
    "jobs_here": 1579,
    "jobs_here_age55plus": 392,
+   "jobs_here_unavailableReason": null,
    "name": "Buena Vista (town)",
    "present_incommuter_need": {
     "move_closer_25": 122,
@@ -3695,6 +3817,7 @@
    "incommuters_out_of_state": 142,
    "jobs_here": 1631,
    "jobs_here_age55plus": 442,
+   "jobs_here_unavailableReason": null,
    "name": "Burlington (city)",
    "present_incommuter_need": {
     "move_closer_25": 78,
@@ -3725,6 +3848,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 316,
    "jobs_here_age55plus": 100,
+   "jobs_here_unavailableReason": null,
    "name": "Byers (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 25,
@@ -3755,6 +3879,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 330,
    "jobs_here_age55plus": 94,
+   "jobs_here_unavailableReason": null,
    "name": "Calhan (town)",
    "present_incommuter_need": {
     "move_closer_25": 27,
@@ -3785,6 +3910,7 @@
    "incommuters_out_of_state": 3,
    "jobs_here": 28,
    "jobs_here_age55plus": 6,
+   "jobs_here_unavailableReason": null,
    "name": "Campo (town)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -3815,6 +3941,7 @@
    "incommuters_out_of_state": 56,
    "jobs_here": 6724,
    "jobs_here_age55plus": 1824,
+   "jobs_here_unavailableReason": null,
    "name": "Ca\u00f1on City (city)",
    "present_incommuter_need": {
     "move_closer_25": 426,
@@ -3845,6 +3972,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Capulin (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -3871,6 +3999,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Carbonate (town)",
    "present_incommuter_need": null,
    "present_incommuter_need_by_ami": null,
@@ -3893,6 +4022,7 @@
    "incommuters_out_of_state": 113,
    "jobs_here": 3145,
    "jobs_here_age55plus": 663,
+   "jobs_here_unavailableReason": null,
    "name": "Carbondale (town)",
    "present_incommuter_need": {
     "move_closer_25": 195,
@@ -3923,6 +4053,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 114,
    "jobs_here_age55plus": 34,
+   "jobs_here_unavailableReason": null,
    "name": "Cascade-Chipita Park (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 8,
@@ -3953,6 +4084,7 @@
    "incommuters_out_of_state": 7,
    "jobs_here": 2193,
    "jobs_here_age55plus": 478,
+   "jobs_here_unavailableReason": null,
    "name": "Castle Pines (city)",
    "present_incommuter_need": {
     "move_closer_25": 168,
@@ -3983,6 +4115,7 @@
    "incommuters_out_of_state": 18,
    "jobs_here": 1848,
    "jobs_here_age55plus": 471,
+   "jobs_here_unavailableReason": null,
    "name": "Castle Pines Village (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 148,
@@ -4013,6 +4146,7 @@
    "incommuters_out_of_state": 169,
    "jobs_here": 27074,
    "jobs_here_age55plus": 6141,
+   "jobs_here_unavailableReason": null,
    "name": "Castle Rock (town)",
    "present_incommuter_need": {
     "move_closer_25": 1765,
@@ -4043,6 +4177,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Cathedral (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -4073,6 +4208,7 @@
    "incommuters_out_of_state": 6,
    "jobs_here": 181,
    "jobs_here_age55plus": 40,
+   "jobs_here_unavailableReason": null,
    "name": "Catherine (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 15,
@@ -4103,6 +4239,7 @@
    "incommuters_out_of_state": 21,
    "jobs_here": 485,
    "jobs_here_age55plus": 108,
+   "jobs_here_unavailableReason": null,
    "name": "Cattle Creek (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 35,
@@ -4133,6 +4270,7 @@
    "incommuters_out_of_state": 5,
    "jobs_here": 362,
    "jobs_here_age55plus": 114,
+   "jobs_here_unavailableReason": null,
    "name": "Cedaredge (town)",
    "present_incommuter_need": {
     "move_closer_25": 24,
@@ -4163,6 +4301,7 @@
    "incommuters_out_of_state": 722,
    "jobs_here": 72727,
    "jobs_here_age55plus": 16103,
+   "jobs_here_unavailableReason": null,
    "name": "Centennial (city)",
    "present_incommuter_need": {
     "move_closer_25": 5501,
@@ -4193,6 +4332,7 @@
    "incommuters_out_of_state": 20,
    "jobs_here": 595,
    "jobs_here_age55plus": 203,
+   "jobs_here_unavailableReason": null,
    "name": "Center (town)",
    "present_incommuter_need": {
     "move_closer_25": 43,
@@ -4223,6 +4363,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 513,
    "jobs_here_age55plus": 174,
+   "jobs_here_unavailableReason": null,
    "name": "Central City (city)",
    "present_incommuter_need": {
     "move_closer_25": 40,
@@ -4253,6 +4394,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 34,
    "jobs_here_age55plus": 14,
+   "jobs_here_unavailableReason": null,
    "name": "Chacra (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -4283,6 +4425,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 61,
    "jobs_here_age55plus": 23,
+   "jobs_here_unavailableReason": null,
    "name": "Cheraw (town)",
    "present_incommuter_need": {
     "move_closer_25": 5,
@@ -4313,6 +4456,7 @@
    "incommuters_out_of_state": 8,
    "jobs_here": 929,
    "jobs_here_age55plus": 227,
+   "jobs_here_unavailableReason": null,
    "name": "Cherry Creek (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 72,
@@ -4343,6 +4487,7 @@
    "incommuters_out_of_state": 6,
    "jobs_here": 1589,
    "jobs_here_age55plus": 397,
+   "jobs_here_unavailableReason": null,
    "name": "Cherry Hills Village (city)",
    "present_incommuter_need": {
     "move_closer_25": 117,
@@ -4373,6 +4518,7 @@
    "incommuters_out_of_state": 19,
    "jobs_here": 396,
    "jobs_here_age55plus": 132,
+   "jobs_here_unavailableReason": null,
    "name": "Cheyenne Wells (town)",
    "present_incommuter_need": {
     "move_closer_25": 23,
@@ -4403,6 +4549,7 @@
    "incommuters_out_of_state": 72,
    "jobs_here": 6049,
    "jobs_here_age55plus": 1451,
+   "jobs_here_unavailableReason": null,
    "name": "Cimarron Hills (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 478,
@@ -4433,6 +4580,7 @@
    "incommuters_out_of_state": 8,
    "jobs_here": 299,
    "jobs_here_age55plus": 83,
+   "jobs_here_unavailableReason": null,
    "name": "City of Creede (town)",
    "present_incommuter_need": {
     "move_closer_25": 26,
@@ -4463,6 +4611,7 @@
    "incommuters_out_of_state": 52,
    "jobs_here": 2076,
    "jobs_here_age55plus": 413,
+   "jobs_here_unavailableReason": null,
    "name": "Clifton (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 155,
@@ -4493,6 +4642,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 561,
    "jobs_here_age55plus": 138,
+   "jobs_here_unavailableReason": null,
    "name": "Coal Creek (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 46,
@@ -4523,6 +4673,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 37,
    "jobs_here_age55plus": 13,
+   "jobs_here_unavailableReason": null,
    "name": "Coal Creek (town)",
    "present_incommuter_need": {
     "move_closer_25": 4,
@@ -4553,6 +4704,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 7,
    "jobs_here_age55plus": 3,
+   "jobs_here_unavailableReason": null,
    "name": "Coaldale (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -4583,6 +4735,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 11,
    "jobs_here_age55plus": 9,
+   "jobs_here_unavailableReason": null,
    "name": "Cokedale (town)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -4613,6 +4766,7 @@
    "incommuters_out_of_state": 5,
    "jobs_here": 99,
    "jobs_here_age55plus": 39,
+   "jobs_here_unavailableReason": null,
    "name": "Collbran (town)",
    "present_incommuter_need": {
     "move_closer_25": 9,
@@ -4643,6 +4797,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 5,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "Colona (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -4673,6 +4828,7 @@
    "incommuters_out_of_state": 5,
    "jobs_here": 446,
    "jobs_here_age55plus": 147,
+   "jobs_here_unavailableReason": null,
    "name": "Colorado City (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 33,
@@ -4703,6 +4859,7 @@
    "incommuters_out_of_state": 3002,
    "jobs_here": 233322,
    "jobs_here_age55plus": 52870,
+   "jobs_here_unavailableReason": null,
    "name": "Colorado Springs (city)",
    "present_incommuter_need": {
     "move_closer_25": 9218,
@@ -4733,6 +4890,7 @@
    "incommuters_out_of_state": 12,
    "jobs_here": 4205,
    "jobs_here_age55plus": 1026,
+   "jobs_here_unavailableReason": null,
    "name": "Columbine (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 322,
@@ -4763,6 +4921,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 388,
    "jobs_here_age55plus": 119,
+   "jobs_here_unavailableReason": null,
    "name": "Columbine Valley (town)",
    "present_incommuter_need": {
     "move_closer_25": 32,
@@ -4793,6 +4952,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 47,
    "jobs_here_age55plus": 13,
+   "jobs_here_unavailableReason": null,
    "name": "Comanche Creek (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 4,
@@ -4823,6 +4983,7 @@
    "incommuters_out_of_state": 482,
    "jobs_here": 36189,
    "jobs_here_age55plus": 8649,
+   "jobs_here_unavailableReason": null,
    "name": "Commerce City (city)",
    "present_incommuter_need": {
     "move_closer_25": 2754,
@@ -4853,6 +5014,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Conejos (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -4883,6 +5045,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 7,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "Cope (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -4913,6 +5076,7 @@
    "incommuters_out_of_state": 95,
    "jobs_here": 1949,
    "jobs_here_age55plus": 309,
+   "jobs_here_unavailableReason": null,
    "name": "Copper Mountain (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 185,
@@ -4943,6 +5107,7 @@
    "incommuters_out_of_state": 341,
    "jobs_here": 5184,
    "jobs_here_age55plus": 1398,
+   "jobs_here_unavailableReason": null,
    "name": "Cortez (city)",
    "present_incommuter_need": {
     "move_closer_25": 285,
@@ -4973,6 +5138,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 11,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "Cotopaxi (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -5003,6 +5169,7 @@
    "incommuters_out_of_state": 107,
    "jobs_here": 3052,
    "jobs_here_age55plus": 762,
+   "jobs_here_unavailableReason": null,
    "name": "Craig (city)",
    "present_incommuter_need": {
     "move_closer_25": 94,
@@ -5033,6 +5200,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 29,
    "jobs_here_age55plus": 10,
+   "jobs_here_unavailableReason": null,
    "name": "Crawford (town)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -5063,6 +5231,7 @@
    "incommuters_out_of_state": 78,
    "jobs_here": 2009,
    "jobs_here_age55plus": 368,
+   "jobs_here_unavailableReason": null,
    "name": "Crested Butte (town)",
    "present_incommuter_need": {
     "move_closer_25": 165,
@@ -5093,6 +5262,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 64,
    "jobs_here_age55plus": 19,
+   "jobs_here_unavailableReason": null,
    "name": "Crestone (town)",
    "present_incommuter_need": {
     "move_closer_25": 8,
@@ -5123,6 +5293,7 @@
    "incommuters_out_of_state": 26,
    "jobs_here": 1528,
    "jobs_here_age55plus": 554,
+   "jobs_here_unavailableReason": null,
    "name": "Cripple Creek (city)",
    "present_incommuter_need": {
     "move_closer_25": 115,
@@ -5153,6 +5324,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 5,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "Crisman (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -5183,6 +5355,7 @@
    "incommuters_out_of_state": 3,
    "jobs_here": 19,
    "jobs_here_age55plus": 10,
+   "jobs_here_unavailableReason": null,
    "name": "Crook (town)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -5213,6 +5386,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 2,
    "jobs_here_age55plus": 0,
+   "jobs_here_unavailableReason": null,
    "name": "Crowley (town)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -5243,6 +5417,7 @@
    "incommuters_out_of_state": 5,
    "jobs_here": 958,
    "jobs_here_age55plus": 212,
+   "jobs_here_unavailableReason": null,
    "name": "Dacono (city)",
    "present_incommuter_need": {
     "move_closer_25": 71,
@@ -5273,6 +5448,7 @@
    "incommuters_out_of_state": 16,
    "jobs_here": 4239,
    "jobs_here_age55plus": 1070,
+   "jobs_here_unavailableReason": null,
    "name": "Dakota Ridge (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 305,
@@ -5303,6 +5479,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 126,
    "jobs_here_age55plus": 41,
+   "jobs_here_unavailableReason": null,
    "name": "De Beque (town)",
    "present_incommuter_need": {
     "move_closer_25": 10,
@@ -5333,6 +5510,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 140,
    "jobs_here_age55plus": 39,
+   "jobs_here_unavailableReason": null,
    "name": "Deer Trail (town)",
    "present_incommuter_need": {
     "move_closer_25": 12,
@@ -5363,6 +5541,7 @@
    "incommuters_out_of_state": 15,
    "jobs_here": 609,
    "jobs_here_age55plus": 152,
+   "jobs_here_unavailableReason": null,
    "name": "Del Norte (town)",
    "present_incommuter_need": {
     "move_closer_25": 43,
@@ -5393,6 +5572,7 @@
    "incommuters_out_of_state": 121,
    "jobs_here": 3794,
    "jobs_here_age55plus": 1085,
+   "jobs_here_unavailableReason": null,
    "name": "Delta (city)",
    "present_incommuter_need": {
     "move_closer_25": 249,
@@ -5423,6 +5603,7 @@
    "incommuters_out_of_state": 8319,
    "jobs_here": 573014,
    "jobs_here_age55plus": 117132,
+   "jobs_here_unavailableReason": null,
    "name": "Denver (city)",
    "present_incommuter_need": {
     "move_closer_25": 32716,
@@ -5453,6 +5634,7 @@
    "incommuters_out_of_state": 12,
    "jobs_here": 1492,
    "jobs_here_age55plus": 386,
+   "jobs_here_unavailableReason": null,
    "name": "Derby (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 119,
@@ -5483,6 +5665,7 @@
    "incommuters_out_of_state": 82,
    "jobs_here": 1486,
    "jobs_here_age55plus": 325,
+   "jobs_here_unavailableReason": null,
    "name": "Dillon (town)",
    "present_incommuter_need": {
     "move_closer_25": 130,
@@ -5513,6 +5696,7 @@
    "incommuters_out_of_state": 12,
    "jobs_here": 111,
    "jobs_here_age55plus": 17,
+   "jobs_here_unavailableReason": null,
    "name": "Dinosaur (town)",
    "present_incommuter_need": {
     "move_closer_25": 7,
@@ -5543,6 +5727,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 64,
    "jobs_here_age55plus": 21,
+   "jobs_here_unavailableReason": null,
    "name": "Divide (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 6,
@@ -5573,6 +5758,7 @@
    "incommuters_out_of_state": 20,
    "jobs_here": 396,
    "jobs_here_age55plus": 126,
+   "jobs_here_unavailableReason": null,
    "name": "Dolores (town)",
    "present_incommuter_need": {
     "move_closer_25": 32,
@@ -5603,6 +5789,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 127,
    "jobs_here_age55plus": 20,
+   "jobs_here_unavailableReason": null,
    "name": "Dotsero (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 11,
@@ -5633,6 +5820,7 @@
    "incommuters_out_of_state": 27,
    "jobs_here": 331,
    "jobs_here_age55plus": 119,
+   "jobs_here_unavailableReason": null,
    "name": "Dove Creek (town)",
    "present_incommuter_need": {
     "move_closer_25": 25,
@@ -5663,6 +5851,7 @@
    "incommuters_out_of_state": 92,
    "jobs_here": 4808,
    "jobs_here_age55plus": 1238,
+   "jobs_here_unavailableReason": null,
    "name": "Dove Valley (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 383,
@@ -5693,6 +5882,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 141,
    "jobs_here_age55plus": 22,
+   "jobs_here_unavailableReason": null,
    "name": "Downieville-Lawson-Dumont (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 10,
@@ -5723,6 +5913,7 @@
    "incommuters_out_of_state": 2062,
    "jobs_here": 18051,
    "jobs_here_age55plus": 4115,
+   "jobs_here_unavailableReason": null,
    "name": "Durango (city)",
    "present_incommuter_need": {
     "move_closer_25": 1140,
@@ -5753,6 +5944,7 @@
    "incommuters_out_of_state": 15,
    "jobs_here": 302,
    "jobs_here_age55plus": 100,
+   "jobs_here_unavailableReason": null,
    "name": "Eads (town)",
    "present_incommuter_need": {
     "move_closer_25": 17,
@@ -5783,6 +5975,7 @@
    "incommuters_out_of_state": 202,
    "jobs_here": 4430,
    "jobs_here_age55plus": 1102,
+   "jobs_here_unavailableReason": null,
    "name": "Eagle (town)",
    "present_incommuter_need": {
     "move_closer_25": 307,
@@ -5813,6 +6006,7 @@
    "incommuters_out_of_state": 3,
    "jobs_here": 212,
    "jobs_here_age55plus": 55,
+   "jobs_here_unavailableReason": null,
    "name": "East Pleasant View (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 13,
@@ -5843,6 +6037,7 @@
    "incommuters_out_of_state": 42,
    "jobs_here": 1642,
    "jobs_here_age55plus": 403,
+   "jobs_here_unavailableReason": null,
    "name": "Eaton (town)",
    "present_incommuter_need": {
     "move_closer_25": 111,
@@ -5873,6 +6068,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 37,
    "jobs_here_age55plus": 15,
+   "jobs_here_unavailableReason": null,
    "name": "Echo Hills (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -5903,6 +6099,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 11,
    "jobs_here_age55plus": 4,
+   "jobs_here_unavailableReason": null,
    "name": "Eckley (town)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -5933,6 +6130,7 @@
    "incommuters_out_of_state": 4,
    "jobs_here": 1840,
    "jobs_here_age55plus": 327,
+   "jobs_here_unavailableReason": null,
    "name": "Edgewater (city)",
    "present_incommuter_need": {
     "move_closer_25": 153,
@@ -5963,6 +6161,7 @@
    "incommuters_out_of_state": 178,
    "jobs_here": 3775,
    "jobs_here_age55plus": 904,
+   "jobs_here_unavailableReason": null,
    "name": "Edwards (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 247,
@@ -5993,6 +6192,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 89,
    "jobs_here_age55plus": 27,
+   "jobs_here_unavailableReason": null,
    "name": "Elbert (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 11,
@@ -6023,6 +6223,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 26,
    "jobs_here_age55plus": 13,
+   "jobs_here_unavailableReason": null,
    "name": "Eldora (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -6053,6 +6254,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 171,
    "jobs_here_age55plus": 41,
+   "jobs_here_unavailableReason": null,
    "name": "Eldorado Springs (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 13,
@@ -6083,6 +6285,7 @@
    "incommuters_out_of_state": 7,
    "jobs_here": 1282,
    "jobs_here_age55plus": 381,
+   "jobs_here_unavailableReason": null,
    "name": "Elizabeth (town)",
    "present_incommuter_need": {
     "move_closer_25": 142,
@@ -6113,6 +6316,7 @@
    "incommuters_out_of_state": 25,
    "jobs_here": 676,
    "jobs_here_age55plus": 190,
+   "jobs_here_unavailableReason": null,
    "name": "El Jebel (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 51,
@@ -6143,6 +6347,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 196,
    "jobs_here_age55plus": 50,
+   "jobs_here_unavailableReason": null,
    "name": "Ellicott (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 17,
@@ -6173,6 +6378,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 9,
    "jobs_here_age55plus": 3,
+   "jobs_here_unavailableReason": null,
    "name": "El Moro (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -6203,6 +6409,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 29,
    "jobs_here_age55plus": 9,
+   "jobs_here_unavailableReason": null,
    "name": "Empire (town)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -6233,6 +6440,7 @@
    "incommuters_out_of_state": 240,
    "jobs_here": 25430,
    "jobs_here_age55plus": 5973,
+   "jobs_here_unavailableReason": null,
    "name": "Englewood (city)",
    "present_incommuter_need": {
     "move_closer_25": 2011,
@@ -6263,6 +6471,7 @@
    "incommuters_out_of_state": 28,
    "jobs_here": 5308,
    "jobs_here_age55plus": 979,
+   "jobs_here_unavailableReason": null,
    "name": "Erie (town)",
    "present_incommuter_need": {
     "move_closer_25": 353,
@@ -6293,6 +6502,7 @@
    "incommuters_out_of_state": 105,
    "jobs_here": 3503,
    "jobs_here_age55plus": 1103,
+   "jobs_here_unavailableReason": null,
    "name": "Estes Park (town)",
    "present_incommuter_need": {
     "move_closer_25": 191,
@@ -6323,6 +6533,7 @@
    "incommuters_out_of_state": 54,
    "jobs_here": 3430,
    "jobs_here_age55plus": 686,
+   "jobs_here_unavailableReason": null,
    "name": "Evans (city)",
    "present_incommuter_need": {
     "move_closer_25": 262,
@@ -6353,6 +6564,7 @@
    "incommuters_out_of_state": 12,
    "jobs_here": 2864,
    "jobs_here_age55plus": 768,
+   "jobs_here_unavailableReason": null,
    "name": "Evergreen (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 207,
@@ -6383,6 +6595,7 @@
    "incommuters_out_of_state": 17,
    "jobs_here": 2818,
    "jobs_here_age55plus": 725,
+   "jobs_here_unavailableReason": null,
    "name": "Fairmount (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 219,
@@ -6413,6 +6626,7 @@
    "incommuters_out_of_state": 7,
    "jobs_here": 670,
    "jobs_here_age55plus": 242,
+   "jobs_here_unavailableReason": null,
    "name": "Fairplay (town)",
    "present_incommuter_need": {
     "move_closer_25": 75,
@@ -6443,6 +6657,7 @@
    "incommuters_out_of_state": 6,
    "jobs_here": 2614,
    "jobs_here_age55plus": 527,
+   "jobs_here_unavailableReason": null,
    "name": "Federal Heights (city)",
    "present_incommuter_need": {
     "move_closer_25": 225,
@@ -6473,6 +6688,7 @@
    "incommuters_out_of_state": 36,
    "jobs_here": 3511,
    "jobs_here_age55plus": 710,
+   "jobs_here_unavailableReason": null,
    "name": "Firestone (town)",
    "present_incommuter_need": {
     "move_closer_25": 273,
@@ -6503,6 +6719,7 @@
    "incommuters_out_of_state": 11,
    "jobs_here": 246,
    "jobs_here_age55plus": 82,
+   "jobs_here_unavailableReason": null,
    "name": "Flagler (town)",
    "present_incommuter_need": {
     "move_closer_25": 18,
@@ -6533,6 +6750,7 @@
    "incommuters_out_of_state": 3,
    "jobs_here": 100,
    "jobs_here_age55plus": 19,
+   "jobs_here_unavailableReason": null,
    "name": "Fleming (town)",
    "present_incommuter_need": {
     "move_closer_25": 9,
@@ -6563,6 +6781,7 @@
    "incommuters_out_of_state": 5,
    "jobs_here": 935,
    "jobs_here_age55plus": 287,
+   "jobs_here_unavailableReason": null,
    "name": "Florence (city)",
    "present_incommuter_need": {
     "move_closer_25": 69,
@@ -6593,6 +6812,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 62,
    "jobs_here_age55plus": 25,
+   "jobs_here_unavailableReason": null,
    "name": "Florissant (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 6,
@@ -6623,6 +6843,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 147,
    "jobs_here_age55plus": 37,
+   "jobs_here_unavailableReason": null,
    "name": "Floyd Hill (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 11,
@@ -6653,6 +6874,7 @@
    "incommuters_out_of_state": 12,
    "jobs_here": 2286,
    "jobs_here_age55plus": 598,
+   "jobs_here_unavailableReason": null,
    "name": "Fort Carson (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 186,
@@ -6683,6 +6905,7 @@
    "incommuters_out_of_state": 1509,
    "jobs_here": 84497,
    "jobs_here_age55plus": 17648,
+   "jobs_here_unavailableReason": null,
    "name": "Fort Collins (city)",
    "present_incommuter_need": {
     "move_closer_25": 4344,
@@ -6713,6 +6936,7 @@
    "incommuters_out_of_state": 5,
    "jobs_here": 77,
    "jobs_here_age55plus": 26,
+   "jobs_here_unavailableReason": null,
    "name": "Fort Garland (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 7,
@@ -6743,6 +6967,7 @@
    "incommuters_out_of_state": 48,
    "jobs_here": 4018,
    "jobs_here_age55plus": 868,
+   "jobs_here_unavailableReason": null,
    "name": "Fort Lupton (city)",
    "present_incommuter_need": {
     "move_closer_25": 288,
@@ -6773,6 +6998,7 @@
    "incommuters_out_of_state": 137,
    "jobs_here": 7608,
    "jobs_here_age55plus": 1876,
+   "jobs_here_unavailableReason": null,
    "name": "Fort Morgan (city)",
    "present_incommuter_need": {
     "move_closer_25": 378,
@@ -6803,6 +7029,7 @@
    "incommuters_out_of_state": 53,
    "jobs_here": 6868,
    "jobs_here_age55plus": 1393,
+   "jobs_here_unavailableReason": null,
    "name": "Fountain (city)",
    "present_incommuter_need": {
     "move_closer_25": 536,
@@ -6833,6 +7060,7 @@
    "incommuters_out_of_state": 8,
    "jobs_here": 6755,
    "jobs_here_age55plus": 1557,
+   "jobs_here_unavailableReason": null,
    "name": "Four Square Mile (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 523,
@@ -6863,6 +7091,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 207,
    "jobs_here_age55plus": 51,
+   "jobs_here_unavailableReason": null,
    "name": "Fowler (town)",
    "present_incommuter_need": {
     "move_closer_25": 16,
@@ -6893,6 +7122,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 377,
    "jobs_here_age55plus": 72,
+   "jobs_here_unavailableReason": null,
    "name": "Foxfield (town)",
    "present_incommuter_need": {
     "move_closer_25": 36,
@@ -6923,6 +7153,7 @@
    "incommuters_out_of_state": 18,
    "jobs_here": 990,
    "jobs_here_age55plus": 224,
+   "jobs_here_unavailableReason": null,
    "name": "Franktown (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 83,
@@ -6953,6 +7184,7 @@
    "incommuters_out_of_state": 59,
    "jobs_here": 793,
    "jobs_here_age55plus": 194,
+   "jobs_here_unavailableReason": null,
    "name": "Fraser (town)",
    "present_incommuter_need": {
     "move_closer_25": 58,
@@ -6983,6 +7215,7 @@
    "incommuters_out_of_state": 53,
    "jobs_here": 6638,
    "jobs_here_age55plus": 1449,
+   "jobs_here_unavailableReason": null,
    "name": "Frederick (town)",
    "present_incommuter_need": {
     "move_closer_25": 489,
@@ -7013,6 +7246,7 @@
    "incommuters_out_of_state": 60,
    "jobs_here": 2290,
    "jobs_here_age55plus": 445,
+   "jobs_here_unavailableReason": null,
    "name": "Frisco (town)",
    "present_incommuter_need": {
     "move_closer_25": 195,
@@ -7043,6 +7277,7 @@
    "incommuters_out_of_state": 116,
    "jobs_here": 3141,
    "jobs_here_age55plus": 687,
+   "jobs_here_unavailableReason": null,
    "name": "Fruita (city)",
    "present_incommuter_need": {
     "move_closer_25": 195,
@@ -7073,6 +7308,7 @@
    "incommuters_out_of_state": 23,
    "jobs_here": 902,
    "jobs_here_age55plus": 199,
+   "jobs_here_unavailableReason": null,
    "name": "Fruitvale (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 73,
@@ -7099,6 +7335,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Fulford (CDP)",
    "present_incommuter_need": null,
    "present_incommuter_need_by_ami": null,
@@ -7121,6 +7358,7 @@
    "incommuters_out_of_state": 5,
    "jobs_here": 332,
    "jobs_here_age55plus": 54,
+   "jobs_here_unavailableReason": null,
    "name": "Garden City (town)",
    "present_incommuter_need": {
     "move_closer_25": 30,
@@ -7151,6 +7389,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 5,
    "jobs_here_age55plus": 3,
+   "jobs_here_unavailableReason": null,
    "name": "Gardner (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -7181,6 +7420,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 3,
    "jobs_here_age55plus": 1,
+   "jobs_here_unavailableReason": null,
    "name": "Garfield (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -7211,6 +7451,7 @@
    "incommuters_out_of_state": 6,
    "jobs_here": 839,
    "jobs_here_age55plus": 209,
+   "jobs_here_unavailableReason": null,
    "name": "Genesee (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 60,
@@ -7241,6 +7482,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 4,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "Genoa (town)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -7271,6 +7513,7 @@
    "incommuters_out_of_state": 15,
    "jobs_here": 1185,
    "jobs_here_age55plus": 330,
+   "jobs_here_unavailableReason": null,
    "name": "Georgetown (town)",
    "present_incommuter_need": {
     "move_closer_25": 91,
@@ -7301,6 +7544,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 18,
    "jobs_here_age55plus": 9,
+   "jobs_here_unavailableReason": null,
    "name": "Gerrard (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -7331,6 +7575,7 @@
    "incommuters_out_of_state": 7,
    "jobs_here": 239,
    "jobs_here_age55plus": 53,
+   "jobs_here_unavailableReason": null,
    "name": "Gilcrest (town)",
    "present_incommuter_need": {
     "move_closer_25": 18,
@@ -7361,6 +7606,7 @@
    "incommuters_out_of_state": 88,
    "jobs_here": 8706,
    "jobs_here_age55plus": 1794,
+   "jobs_here_unavailableReason": null,
    "name": "Glendale (city)",
    "present_incommuter_need": {
     "move_closer_25": 727,
@@ -7391,6 +7637,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 2,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "Glendale (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -7421,6 +7668,7 @@
    "incommuters_out_of_state": 6,
    "jobs_here": 813,
    "jobs_here_age55plus": 231,
+   "jobs_here_unavailableReason": null,
    "name": "Gleneagle (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 63,
@@ -7451,6 +7699,7 @@
    "incommuters_out_of_state": 253,
    "jobs_here": 9832,
    "jobs_here_age55plus": 2310,
+   "jobs_here_unavailableReason": null,
    "name": "Glenwood Springs (city)",
    "present_incommuter_need": {
     "move_closer_25": 634,
@@ -7481,6 +7730,7 @@
    "incommuters_out_of_state": 190,
    "jobs_here": 23913,
    "jobs_here_age55plus": 4898,
+   "jobs_here_unavailableReason": null,
    "name": "Golden (city)",
    "present_incommuter_need": {
     "move_closer_25": 1872,
@@ -7511,6 +7761,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Goldfield (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -7541,6 +7792,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 57,
    "jobs_here_age55plus": 18,
+   "jobs_here_unavailableReason": null,
    "name": "Gold Hill (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 5,
@@ -7571,6 +7823,7 @@
    "incommuters_out_of_state": 3,
    "jobs_here": 103,
    "jobs_here_age55plus": 29,
+   "jobs_here_unavailableReason": null,
    "name": "Granada (town)",
    "present_incommuter_need": {
     "move_closer_25": 10,
@@ -7601,6 +7854,7 @@
    "incommuters_out_of_state": 42,
    "jobs_here": 945,
    "jobs_here_age55plus": 232,
+   "jobs_here_unavailableReason": null,
    "name": "Granby (town)",
    "present_incommuter_need": {
     "move_closer_25": 70,
@@ -7631,6 +7885,7 @@
    "incommuters_out_of_state": 1494,
    "jobs_here": 50456,
    "jobs_here_age55plus": 12302,
+   "jobs_here_unavailableReason": null,
    "name": "Grand Junction (city)",
    "present_incommuter_need": {
     "move_closer_25": 2892,
@@ -7661,6 +7916,7 @@
    "incommuters_out_of_state": 14,
    "jobs_here": 272,
    "jobs_here_age55plus": 87,
+   "jobs_here_unavailableReason": null,
    "name": "Grand Lake (town)",
    "present_incommuter_need": {
     "move_closer_25": 20,
@@ -7691,6 +7947,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 77,
    "jobs_here_age55plus": 28,
+   "jobs_here_unavailableReason": null,
    "name": "Grand View Estates (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 6,
@@ -7721,6 +7978,7 @@
    "incommuters_out_of_state": 916,
    "jobs_here": 47503,
    "jobs_here_age55plus": 10404,
+   "jobs_here_unavailableReason": null,
    "name": "Greeley (city)",
    "present_incommuter_need": {
     "move_closer_25": 2370,
@@ -7751,6 +8009,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 58,
    "jobs_here_age55plus": 14,
+   "jobs_here_unavailableReason": null,
    "name": "Green Mountain Falls (town)",
    "present_incommuter_need": {
     "move_closer_25": 5,
@@ -7781,6 +8040,7 @@
    "incommuters_out_of_state": 773,
    "jobs_here": 65132,
    "jobs_here_age55plus": 14900,
+   "jobs_here_unavailableReason": null,
    "name": "Greenwood Village (city)",
    "present_incommuter_need": {
     "move_closer_25": 5266,
@@ -7811,6 +8071,7 @@
    "incommuters_out_of_state": 4,
    "jobs_here": 54,
    "jobs_here_age55plus": 25,
+   "jobs_here_unavailableReason": null,
    "name": "Grover (town)",
    "present_incommuter_need": {
     "move_closer_25": 5,
@@ -7841,6 +8102,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 36,
    "jobs_here_age55plus": 15,
+   "jobs_here_unavailableReason": null,
    "name": "Guffey (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -7871,6 +8133,7 @@
    "incommuters_out_of_state": 7,
    "jobs_here": 1171,
    "jobs_here_age55plus": 264,
+   "jobs_here_unavailableReason": null,
    "name": "Gunbarrel (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 91,
@@ -7901,6 +8164,7 @@
    "incommuters_out_of_state": 76,
    "jobs_here": 3885,
    "jobs_here_age55plus": 992,
+   "jobs_here_unavailableReason": null,
    "name": "Gunnison (city)",
    "present_incommuter_need": {
     "move_closer_25": 221,
@@ -7931,6 +8195,7 @@
    "incommuters_out_of_state": 94,
    "jobs_here": 2105,
    "jobs_here_age55plus": 509,
+   "jobs_here_unavailableReason": null,
    "name": "Gypsum (town)",
    "present_incommuter_need": {
     "move_closer_25": 129,
@@ -7961,6 +8226,7 @@
    "incommuters_out_of_state": 4,
    "jobs_here": 43,
    "jobs_here_age55plus": 16,
+   "jobs_here_unavailableReason": null,
    "name": "Hartman (town)",
    "present_incommuter_need": {
     "move_closer_25": 5,
@@ -7991,6 +8257,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 107,
    "jobs_here_age55plus": 21,
+   "jobs_here_unavailableReason": null,
    "name": "Hartsel (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 14,
@@ -8021,6 +8288,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 11,
    "jobs_here_age55plus": 4,
+   "jobs_here_unavailableReason": null,
    "name": "Hasty (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -8051,6 +8319,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Haswell (town)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -8081,6 +8350,7 @@
    "incommuters_out_of_state": 24,
    "jobs_here": 459,
    "jobs_here_age55plus": 124,
+   "jobs_here_unavailableReason": null,
    "name": "Haxtun (town)",
    "present_incommuter_need": {
     "move_closer_25": 25,
@@ -8111,6 +8381,7 @@
    "incommuters_out_of_state": 16,
    "jobs_here": 542,
    "jobs_here_age55plus": 126,
+   "jobs_here_unavailableReason": null,
    "name": "Hayden (town)",
    "present_incommuter_need": {
     "move_closer_25": 40,
@@ -8141,6 +8412,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 30,
    "jobs_here_age55plus": 7,
+   "jobs_here_unavailableReason": null,
    "name": "Heeney (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 4,
@@ -8171,6 +8443,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 9,
    "jobs_here_age55plus": 1,
+   "jobs_here_unavailableReason": null,
    "name": "Hidden Lake (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -8201,6 +8474,7 @@
    "incommuters_out_of_state": 235,
    "jobs_here": 29303,
    "jobs_here_age55plus": 6305,
+   "jobs_here_unavailableReason": null,
    "name": "Highlands Ranch (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 2064,
@@ -8231,6 +8505,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 24,
    "jobs_here_age55plus": 8,
+   "jobs_here_unavailableReason": null,
    "name": "Hillrose (town)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -8261,6 +8536,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 2,
    "jobs_here_age55plus": 0,
+   "jobs_here_unavailableReason": null,
    "name": "Hoehne (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -8291,6 +8567,7 @@
    "incommuters_out_of_state": 17,
    "jobs_here": 232,
    "jobs_here_age55plus": 72,
+   "jobs_here_unavailableReason": null,
    "name": "Holly (town)",
    "present_incommuter_need": {
     "move_closer_25": 17,
@@ -8321,6 +8598,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 254,
    "jobs_here_age55plus": 54,
+   "jobs_here_unavailableReason": null,
    "name": "Holly Hills (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 16,
@@ -8351,6 +8629,7 @@
    "incommuters_out_of_state": 57,
    "jobs_here": 802,
    "jobs_here_age55plus": 248,
+   "jobs_here_unavailableReason": null,
    "name": "Holyoke (city)",
    "present_incommuter_need": {
     "move_closer_25": 35,
@@ -8381,6 +8660,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 31,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "Hooper (town)",
    "present_incommuter_need": {
     "move_closer_25": 4,
@@ -8411,6 +8691,7 @@
    "incommuters_out_of_state": 10,
    "jobs_here": 423,
    "jobs_here_age55plus": 139,
+   "jobs_here_unavailableReason": null,
    "name": "Hotchkiss (town)",
    "present_incommuter_need": {
     "move_closer_25": 35,
@@ -8441,6 +8722,7 @@
    "incommuters_out_of_state": 23,
    "jobs_here": 429,
    "jobs_here_age55plus": 156,
+   "jobs_here_unavailableReason": null,
    "name": "Hot Sulphur Springs (town)",
    "present_incommuter_need": {
     "move_closer_25": 31,
@@ -8471,6 +8753,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 53,
    "jobs_here_age55plus": 12,
+   "jobs_here_unavailableReason": null,
    "name": "Howard (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -8501,6 +8784,7 @@
    "incommuters_out_of_state": 19,
    "jobs_here": 690,
    "jobs_here_age55plus": 146,
+   "jobs_here_unavailableReason": null,
    "name": "Hudson (town)",
    "present_incommuter_need": {
     "move_closer_25": 57,
@@ -8531,6 +8815,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 415,
    "jobs_here_age55plus": 127,
+   "jobs_here_unavailableReason": null,
    "name": "Hugo (town)",
    "present_incommuter_need": {
     "move_closer_25": 27,
@@ -8561,6 +8846,7 @@
    "incommuters_out_of_state": 9,
    "jobs_here": 866,
    "jobs_here_age55plus": 201,
+   "jobs_here_unavailableReason": null,
    "name": "Idaho Springs (city)",
    "present_incommuter_need": {
     "move_closer_25": 61,
@@ -8591,6 +8877,7 @@
    "incommuters_out_of_state": 6,
    "jobs_here": 71,
    "jobs_here_age55plus": 20,
+   "jobs_here_unavailableReason": null,
    "name": "Idalia (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 7,
@@ -8621,6 +8908,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 20,
    "jobs_here_age55plus": 7,
+   "jobs_here_unavailableReason": null,
    "name": "Idledale (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -8651,6 +8939,7 @@
    "incommuters_out_of_state": 55,
    "jobs_here": 344,
    "jobs_here_age55plus": 114,
+   "jobs_here_unavailableReason": null,
    "name": "Ignacio (town)",
    "present_incommuter_need": {
     "move_closer_25": 31,
@@ -8681,6 +8970,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 18,
    "jobs_here_age55plus": 8,
+   "jobs_here_unavailableReason": null,
    "name": "Iliff (town)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -8711,6 +9001,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 157,
    "jobs_here_age55plus": 47,
+   "jobs_here_unavailableReason": null,
    "name": "Indian Hills (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 13,
@@ -8741,6 +9032,7 @@
    "incommuters_out_of_state": 261,
    "jobs_here": 13636,
    "jobs_here_age55plus": 3676,
+   "jobs_here_unavailableReason": null,
    "name": "Inverness (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1097,
@@ -8771,6 +9063,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Jackson Lake (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -8801,6 +9094,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 9,
    "jobs_here_age55plus": 6,
+   "jobs_here_unavailableReason": null,
    "name": "Jamestown (town)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -8831,6 +9125,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 8,
    "jobs_here_age55plus": 1,
+   "jobs_here_unavailableReason": null,
    "name": "Jansen (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -8861,6 +9156,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 18,
    "jobs_here_age55plus": 7,
+   "jobs_here_unavailableReason": null,
    "name": "Joes (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -8891,6 +9187,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 55,
    "jobs_here_age55plus": 13,
+   "jobs_here_unavailableReason": null,
    "name": "Johnson Village (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 5,
@@ -8921,6 +9218,7 @@
    "incommuters_out_of_state": 95,
    "jobs_here": 6853,
    "jobs_here_age55plus": 1322,
+   "jobs_here_unavailableReason": null,
    "name": "Johnstown (town)",
    "present_incommuter_need": {
     "move_closer_25": 518,
@@ -8951,6 +9249,7 @@
    "incommuters_out_of_state": 48,
    "jobs_here": 347,
    "jobs_here_age55plus": 136,
+   "jobs_here_unavailableReason": null,
    "name": "Julesburg (town)",
    "present_incommuter_need": {
     "move_closer_25": 20,
@@ -8981,6 +9280,7 @@
    "incommuters_out_of_state": 13,
    "jobs_here": 609,
    "jobs_here_age55plus": 145,
+   "jobs_here_unavailableReason": null,
    "name": "Keenesburg (town)",
    "present_incommuter_need": {
     "move_closer_25": 47,
@@ -9011,6 +9311,7 @@
    "incommuters_out_of_state": 76,
    "jobs_here": 10731,
    "jobs_here_age55plus": 2682,
+   "jobs_here_unavailableReason": null,
    "name": "Ken Caryl (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 801,
@@ -9041,6 +9342,7 @@
    "incommuters_out_of_state": 18,
    "jobs_here": 630,
    "jobs_here_age55plus": 168,
+   "jobs_here_unavailableReason": null,
    "name": "Kersey (town)",
    "present_incommuter_need": {
     "move_closer_25": 47,
@@ -9071,6 +9373,7 @@
    "incommuters_out_of_state": 298,
    "jobs_here": 2500,
    "jobs_here_age55plus": 554,
+   "jobs_here_unavailableReason": null,
    "name": "Keystone (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 235,
@@ -9101,6 +9404,7 @@
    "incommuters_out_of_state": 4,
    "jobs_here": 25,
    "jobs_here_age55plus": 5,
+   "jobs_here_unavailableReason": null,
    "name": "Kim (town)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -9131,6 +9435,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 498,
    "jobs_here_age55plus": 149,
+   "jobs_here_unavailableReason": null,
    "name": "Kiowa (town)",
    "present_incommuter_need": {
     "move_closer_25": 54,
@@ -9161,6 +9466,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 11,
    "jobs_here_age55plus": 4,
+   "jobs_here_unavailableReason": null,
    "name": "Kirk (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -9191,6 +9497,7 @@
    "incommuters_out_of_state": 4,
    "jobs_here": 67,
    "jobs_here_age55plus": 20,
+   "jobs_here_unavailableReason": null,
    "name": "Kit Carson (town)",
    "present_incommuter_need": {
     "move_closer_25": 5,
@@ -9221,6 +9528,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 188,
    "jobs_here_age55plus": 42,
+   "jobs_here_unavailableReason": null,
    "name": "Kittredge (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 15,
@@ -9251,6 +9559,7 @@
    "incommuters_out_of_state": 29,
    "jobs_here": 707,
    "jobs_here_age55plus": 166,
+   "jobs_here_unavailableReason": null,
    "name": "Kremmling (town)",
    "present_incommuter_need": {
     "move_closer_25": 47,
@@ -9281,6 +9590,7 @@
    "incommuters_out_of_state": 101,
    "jobs_here": 15289,
    "jobs_here_age55plus": 3388,
+   "jobs_here_unavailableReason": null,
    "name": "Lafayette (city)",
    "present_incommuter_need": {
     "move_closer_25": 1208,
@@ -9311,6 +9621,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Laird (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -9341,6 +9652,7 @@
    "incommuters_out_of_state": 11,
    "jobs_here": 318,
    "jobs_here_age55plus": 92,
+   "jobs_here_unavailableReason": null,
    "name": "La Jara (town)",
    "present_incommuter_need": {
     "move_closer_25": 31,
@@ -9371,6 +9683,7 @@
    "incommuters_out_of_state": 86,
    "jobs_here": 2771,
    "jobs_here_age55plus": 802,
+   "jobs_here_unavailableReason": null,
    "name": "La Junta (city)",
    "present_incommuter_need": {
     "move_closer_25": 193,
@@ -9401,6 +9714,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 1,
    "jobs_here_age55plus": 1,
+   "jobs_here_unavailableReason": null,
    "name": "La Junta Gardens (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -9431,6 +9745,7 @@
    "incommuters_out_of_state": 10,
    "jobs_here": 243,
    "jobs_here_age55plus": 77,
+   "jobs_here_unavailableReason": null,
    "name": "Lake City (town)",
    "present_incommuter_need": {
     "move_closer_25": 13,
@@ -9461,6 +9776,7 @@
    "incommuters_out_of_state": 5,
    "jobs_here": 1061,
    "jobs_here_age55plus": 300,
+   "jobs_here_unavailableReason": null,
    "name": "Lakeside (town)",
    "present_incommuter_need": {
     "move_closer_25": 91,
@@ -9491,6 +9807,7 @@
    "incommuters_out_of_state": 588,
    "jobs_here": 93421,
    "jobs_here_age55plus": 23116,
+   "jobs_here_unavailableReason": null,
    "name": "Lakewood (city)",
    "present_incommuter_need": {
     "move_closer_25": 6673,
@@ -9521,6 +9838,7 @@
    "incommuters_out_of_state": 124,
    "jobs_here": 2949,
    "jobs_here_age55plus": 774,
+   "jobs_here_unavailableReason": null,
    "name": "Lamar (city)",
    "present_incommuter_need": {
     "move_closer_25": 143,
@@ -9551,6 +9869,7 @@
    "incommuters_out_of_state": 8,
    "jobs_here": 467,
    "jobs_here_age55plus": 138,
+   "jobs_here_unavailableReason": null,
    "name": "Laporte (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 38,
@@ -9581,6 +9900,7 @@
    "incommuters_out_of_state": 8,
    "jobs_here": 164,
    "jobs_here_age55plus": 45,
+   "jobs_here_unavailableReason": null,
    "name": "Larkspur (town)",
    "present_incommuter_need": {
     "move_closer_25": 14,
@@ -9611,6 +9931,7 @@
    "incommuters_out_of_state": 12,
    "jobs_here": 450,
    "jobs_here_age55plus": 98,
+   "jobs_here_unavailableReason": null,
    "name": "La Salle (town)",
    "present_incommuter_need": {
     "move_closer_25": 35,
@@ -9641,6 +9962,7 @@
    "incommuters_out_of_state": 13,
    "jobs_here": 471,
    "jobs_here_age55plus": 113,
+   "jobs_here_unavailableReason": null,
    "name": "Las Animas (city)",
    "present_incommuter_need": {
     "move_closer_25": 34,
@@ -9671,6 +9993,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 187,
    "jobs_here_age55plus": 71,
+   "jobs_here_unavailableReason": null,
    "name": "La Veta (town)",
    "present_incommuter_need": {
     "move_closer_25": 16,
@@ -9701,6 +10024,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 30,
    "jobs_here_age55plus": 7,
+   "jobs_here_unavailableReason": null,
    "name": "Lazear (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -9731,6 +10055,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 69,
    "jobs_here_age55plus": 22,
+   "jobs_here_unavailableReason": null,
    "name": "Lazy Acres (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 6,
@@ -9761,6 +10086,7 @@
    "incommuters_out_of_state": 16,
    "jobs_here": 1475,
    "jobs_here_age55plus": 307,
+   "jobs_here_unavailableReason": null,
    "name": "Leadville (city)",
    "present_incommuter_need": {
     "move_closer_25": 103,
@@ -9791,6 +10117,7 @@
    "incommuters_out_of_state": 4,
    "jobs_here": 160,
    "jobs_here_age55plus": 37,
+   "jobs_here_unavailableReason": null,
    "name": "Leadville North (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 11,
@@ -9821,6 +10148,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 13,
    "jobs_here_age55plus": 0,
+   "jobs_here_unavailableReason": null,
    "name": "Lewis (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -9851,6 +10179,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 1,
    "jobs_here_age55plus": 0,
+   "jobs_here_unavailableReason": null,
    "name": "Leyner (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -9881,6 +10210,7 @@
    "incommuters_out_of_state": 27,
    "jobs_here": 959,
    "jobs_here_age55plus": 306,
+   "jobs_here_unavailableReason": null,
    "name": "Limon (town)",
    "present_incommuter_need": {
     "move_closer_25": 59,
@@ -9911,6 +10241,7 @@
    "incommuters_out_of_state": 4,
    "jobs_here": 366,
    "jobs_here_age55plus": 95,
+   "jobs_here_unavailableReason": null,
    "name": "Lincoln Park (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 27,
@@ -9941,6 +10272,7 @@
    "incommuters_out_of_state": 182,
    "jobs_here": 29812,
    "jobs_here_age55plus": 6813,
+   "jobs_here_unavailableReason": null,
    "name": "Littleton (city)",
    "present_incommuter_need": {
     "move_closer_25": 2291,
@@ -9971,6 +10303,7 @@
    "incommuters_out_of_state": 3,
    "jobs_here": 273,
    "jobs_here_age55plus": 49,
+   "jobs_here_unavailableReason": null,
    "name": "Lochbuie (town)",
    "present_incommuter_need": {
     "move_closer_25": 19,
@@ -10001,6 +10334,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 77,
    "jobs_here_age55plus": 20,
+   "jobs_here_unavailableReason": null,
    "name": "Loghill Village (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 5,
@@ -10031,6 +10365,7 @@
    "incommuters_out_of_state": 7,
    "jobs_here": 87,
    "jobs_here_age55plus": 18,
+   "jobs_here_unavailableReason": null,
    "name": "Log Lane Village (town)",
    "present_incommuter_need": {
     "move_closer_25": 6,
@@ -10061,6 +10396,7 @@
    "incommuters_out_of_state": 8,
    "jobs_here": 174,
    "jobs_here_age55plus": 42,
+   "jobs_here_unavailableReason": null,
    "name": "Loma (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 15,
@@ -10091,6 +10427,7 @@
    "incommuters_out_of_state": 212,
    "jobs_here": 24285,
    "jobs_here_age55plus": 4672,
+   "jobs_here_unavailableReason": null,
    "name": "Lone Tree (city)",
    "present_incommuter_need": {
     "move_closer_25": 1977,
@@ -10121,6 +10458,7 @@
    "incommuters_out_of_state": 266,
    "jobs_here": 39180,
    "jobs_here_age55plus": 9264,
+   "jobs_here_unavailableReason": null,
    "name": "Longmont (city)",
    "present_incommuter_need": {
     "move_closer_25": 2389,
@@ -10151,6 +10489,7 @@
    "incommuters_out_of_state": 150,
    "jobs_here": 20994,
    "jobs_here_age55plus": 4561,
+   "jobs_here_unavailableReason": null,
    "name": "Louisville (city)",
    "present_incommuter_need": {
     "move_closer_25": 1699,
@@ -10181,6 +10520,7 @@
    "incommuters_out_of_state": 7,
    "jobs_here": 296,
    "jobs_here_age55plus": 99,
+   "jobs_here_unavailableReason": null,
    "name": "Louviers (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 23,
@@ -10211,6 +10551,7 @@
    "incommuters_out_of_state": 673,
    "jobs_here": 40002,
    "jobs_here_age55plus": 9256,
+   "jobs_here_unavailableReason": null,
    "name": "Loveland (city)",
    "present_incommuter_need": {
     "move_closer_25": 2686,
@@ -10241,6 +10582,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Lynn (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -10271,6 +10613,7 @@
    "incommuters_out_of_state": 10,
    "jobs_here": 592,
    "jobs_here_age55plus": 126,
+   "jobs_here_unavailableReason": null,
    "name": "Lyons (town)",
    "present_incommuter_need": {
     "move_closer_25": 45,
@@ -10301,6 +10644,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 78,
    "jobs_here_age55plus": 19,
+   "jobs_here_unavailableReason": null,
    "name": "McClave (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 8,
@@ -10331,6 +10675,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 3,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "McCoy (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -10361,6 +10706,7 @@
    "incommuters_out_of_state": 4,
    "jobs_here": 49,
    "jobs_here_age55plus": 12,
+   "jobs_here_unavailableReason": null,
    "name": "Manassa (town)",
    "present_incommuter_need": {
     "move_closer_25": 5,
@@ -10391,6 +10737,7 @@
    "incommuters_out_of_state": 21,
    "jobs_here": 441,
    "jobs_here_age55plus": 101,
+   "jobs_here_unavailableReason": null,
    "name": "Mancos (town)",
    "present_incommuter_need": {
     "move_closer_25": 32,
@@ -10421,6 +10768,7 @@
    "incommuters_out_of_state": 14,
    "jobs_here": 1924,
    "jobs_here_age55plus": 462,
+   "jobs_here_unavailableReason": null,
    "name": "Manitou Springs (city)",
    "present_incommuter_need": {
     "move_closer_25": 146,
@@ -10451,6 +10799,7 @@
    "incommuters_out_of_state": 3,
    "jobs_here": 30,
    "jobs_here_age55plus": 10,
+   "jobs_here_unavailableReason": null,
    "name": "Manzanola (town)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -10481,6 +10830,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 18,
    "jobs_here_age55plus": 3,
+   "jobs_here_unavailableReason": null,
    "name": "Marble (town)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -10511,6 +10861,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Marvel (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -10541,6 +10892,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Matheson (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -10571,6 +10923,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 1,
    "jobs_here_age55plus": 0,
+   "jobs_here_unavailableReason": null,
    "name": "Maybell (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -10601,6 +10954,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 23,
    "jobs_here_age55plus": 3,
+   "jobs_here_unavailableReason": null,
    "name": "Maysville (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -10631,6 +10985,7 @@
    "incommuters_out_of_state": 26,
    "jobs_here": 2487,
    "jobs_here_age55plus": 501,
+   "jobs_here_unavailableReason": null,
    "name": "Mead (town)",
    "present_incommuter_need": {
     "move_closer_25": 186,
@@ -10661,6 +11016,7 @@
    "incommuters_out_of_state": 35,
    "jobs_here": 1141,
    "jobs_here_age55plus": 302,
+   "jobs_here_unavailableReason": null,
    "name": "Meeker (town)",
    "present_incommuter_need": {
     "move_closer_25": 48,
@@ -10691,6 +11047,7 @@
    "incommuters_out_of_state": 93,
    "jobs_here": 9260,
    "jobs_here_age55plus": 1948,
+   "jobs_here_unavailableReason": null,
    "name": "Meridian (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 748,
@@ -10721,6 +11078,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 286,
    "jobs_here_age55plus": 40,
+   "jobs_here_unavailableReason": null,
    "name": "Meridian Village (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 23,
@@ -10751,6 +11109,7 @@
    "incommuters_out_of_state": 5,
    "jobs_here": 82,
    "jobs_here_age55plus": 29,
+   "jobs_here_unavailableReason": null,
    "name": "Merino (town)",
    "present_incommuter_need": {
     "move_closer_25": 6,
@@ -10781,6 +11140,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 1,
    "jobs_here_age55plus": 0,
+   "jobs_here_unavailableReason": null,
    "name": "Midland (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -10811,6 +11171,7 @@
    "incommuters_out_of_state": 21,
    "jobs_here": 1290,
    "jobs_here_age55plus": 278,
+   "jobs_here_unavailableReason": null,
    "name": "Milliken (town)",
    "present_incommuter_need": {
     "move_closer_25": 95,
@@ -10841,6 +11202,7 @@
    "incommuters_out_of_state": 13,
    "jobs_here": 573,
    "jobs_here_age55plus": 161,
+   "jobs_here_unavailableReason": null,
    "name": "Minturn (town)",
    "present_incommuter_need": {
     "move_closer_25": 42,
@@ -10871,6 +11233,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 128,
    "jobs_here_age55plus": 36,
+   "jobs_here_unavailableReason": null,
    "name": "Moffat (town)",
    "present_incommuter_need": {
     "move_closer_25": 13,
@@ -10901,6 +11264,7 @@
    "incommuters_out_of_state": 41,
    "jobs_here": 1260,
    "jobs_here_age55plus": 326,
+   "jobs_here_unavailableReason": null,
    "name": "Monte Vista (city)",
    "present_incommuter_need": {
     "move_closer_25": 87,
@@ -10931,6 +11295,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 4,
    "jobs_here_age55plus": 0,
+   "jobs_here_unavailableReason": null,
    "name": "Montezuma (town)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -10961,6 +11326,7 @@
    "incommuters_out_of_state": 324,
    "jobs_here": 12555,
    "jobs_here_age55plus": 3390,
+   "jobs_here_unavailableReason": null,
    "name": "Montrose (city)",
    "present_incommuter_need": {
     "move_closer_25": 692,
@@ -10991,6 +11357,7 @@
    "incommuters_out_of_state": 26,
    "jobs_here": 4136,
    "jobs_here_age55plus": 935,
+   "jobs_here_unavailableReason": null,
    "name": "Monument (town)",
    "present_incommuter_need": {
     "move_closer_25": 323,
@@ -11021,6 +11388,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 22,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "Morgan Heights (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -11051,6 +11419,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 626,
    "jobs_here_age55plus": 146,
+   "jobs_here_unavailableReason": null,
    "name": "Morrison (town)",
    "present_incommuter_need": {
     "move_closer_25": 50,
@@ -11081,6 +11450,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 33,
    "jobs_here_age55plus": 3,
+   "jobs_here_unavailableReason": null,
    "name": "Mountain Meadows (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -11111,6 +11481,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 262,
    "jobs_here_age55plus": 23,
+   "jobs_here_unavailableReason": null,
    "name": "Mountain View (town)",
    "present_incommuter_need": {
     "move_closer_25": 23,
@@ -11141,6 +11512,7 @@
    "incommuters_out_of_state": 194,
    "jobs_here": 2109,
    "jobs_here_age55plus": 483,
+   "jobs_here_unavailableReason": null,
    "name": "Mountain Village (town)",
    "present_incommuter_need": {
     "move_closer_25": 178,
@@ -11171,6 +11543,7 @@
    "incommuters_out_of_state": 60,
    "jobs_here": 852,
    "jobs_here_age55plus": 151,
+   "jobs_here_unavailableReason": null,
    "name": "Mount Crested Butte (town)",
    "present_incommuter_need": {
     "move_closer_25": 79,
@@ -11201,6 +11574,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 30,
    "jobs_here_age55plus": 3,
+   "jobs_here_unavailableReason": null,
    "name": "Mulford (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -11231,6 +11605,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 17,
    "jobs_here_age55plus": 5,
+   "jobs_here_unavailableReason": null,
    "name": "Nathrop (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -11261,6 +11636,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 170,
    "jobs_here_age55plus": 48,
+   "jobs_here_unavailableReason": null,
    "name": "Naturita (town)",
    "present_incommuter_need": {
     "move_closer_25": 14,
@@ -11291,6 +11667,7 @@
    "incommuters_out_of_state": 8,
    "jobs_here": 738,
    "jobs_here_age55plus": 172,
+   "jobs_here_unavailableReason": null,
    "name": "Nederland (town)",
    "present_incommuter_need": {
     "move_closer_25": 57,
@@ -11321,6 +11698,7 @@
    "incommuters_out_of_state": 20,
    "jobs_here": 715,
    "jobs_here_age55plus": 173,
+   "jobs_here_unavailableReason": null,
    "name": "New Castle (town)",
    "present_incommuter_need": {
     "move_closer_25": 47,
@@ -11351,6 +11729,7 @@
    "incommuters_out_of_state": 13,
    "jobs_here": 2383,
    "jobs_here_age55plus": 548,
+   "jobs_here_unavailableReason": null,
    "name": "Niwot (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 192,
@@ -11381,6 +11760,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 3,
    "jobs_here_age55plus": 1,
+   "jobs_here_unavailableReason": null,
    "name": "No Name (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -11411,6 +11791,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Norrie (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -11441,6 +11822,7 @@
    "incommuters_out_of_state": 73,
    "jobs_here": 9358,
    "jobs_here_age55plus": 1983,
+   "jobs_here_unavailableReason": null,
    "name": "Northglenn (city)",
    "present_incommuter_need": {
     "move_closer_25": 744,
@@ -11471,6 +11853,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 44,
    "jobs_here_age55plus": 13,
+   "jobs_here_unavailableReason": null,
    "name": "North La Junta (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 5,
@@ -11501,6 +11884,7 @@
    "incommuters_out_of_state": 476,
    "jobs_here": 19652,
    "jobs_here_age55plus": 4886,
+   "jobs_here_unavailableReason": null,
    "name": "North Washington (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1624,
@@ -11531,6 +11915,7 @@
    "incommuters_out_of_state": 16,
    "jobs_here": 269,
    "jobs_here_age55plus": 76,
+   "jobs_here_unavailableReason": null,
    "name": "Norwood (town)",
    "present_incommuter_need": {
     "move_closer_25": 25,
@@ -11561,6 +11946,7 @@
    "incommuters_out_of_state": 4,
    "jobs_here": 151,
    "jobs_here_age55plus": 49,
+   "jobs_here_unavailableReason": null,
    "name": "Nucla (town)",
    "present_incommuter_need": {
     "move_closer_25": 11,
@@ -11591,6 +11977,7 @@
    "incommuters_out_of_state": 25,
    "jobs_here": 362,
    "jobs_here_age55plus": 46,
+   "jobs_here_unavailableReason": null,
    "name": "Nunn (town)",
    "present_incommuter_need": {
     "move_closer_25": 27,
@@ -11621,6 +12008,7 @@
    "incommuters_out_of_state": 7,
    "jobs_here": 196,
    "jobs_here_age55plus": 49,
+   "jobs_here_unavailableReason": null,
    "name": "Oak Creek (town)",
    "present_incommuter_need": {
     "move_closer_25": 17,
@@ -11651,6 +12039,7 @@
    "incommuters_out_of_state": 5,
    "jobs_here": 512,
    "jobs_here_age55plus": 106,
+   "jobs_here_unavailableReason": null,
    "name": "Olathe (town)",
    "present_incommuter_need": {
     "move_closer_25": 40,
@@ -11681,6 +12070,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Olney Springs (town)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -11711,6 +12101,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 23,
    "jobs_here_age55plus": 6,
+   "jobs_here_unavailableReason": null,
    "name": "Ophir (town)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -11741,6 +12132,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Orchard (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -11771,6 +12163,7 @@
    "incommuters_out_of_state": 12,
    "jobs_here": 455,
    "jobs_here_age55plus": 134,
+   "jobs_here_unavailableReason": null,
    "name": "Orchard City (town)",
    "present_incommuter_need": {
     "move_closer_25": 33,
@@ -11801,6 +12194,7 @@
    "incommuters_out_of_state": 5,
    "jobs_here": 469,
    "jobs_here_age55plus": 124,
+   "jobs_here_unavailableReason": null,
    "name": "Orchard Mesa (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 35,
@@ -11831,6 +12225,7 @@
    "incommuters_out_of_state": 4,
    "jobs_here": 319,
    "jobs_here_age55plus": 85,
+   "jobs_here_unavailableReason": null,
    "name": "Ordway (town)",
    "present_incommuter_need": {
     "move_closer_25": 25,
@@ -11861,6 +12256,7 @@
    "incommuters_out_of_state": 4,
    "jobs_here": 128,
    "jobs_here_age55plus": 44,
+   "jobs_here_unavailableReason": null,
    "name": "Otis (town)",
    "present_incommuter_need": {
     "move_closer_25": 10,
@@ -11891,6 +12287,7 @@
    "incommuters_out_of_state": 24,
    "jobs_here": 757,
    "jobs_here_age55plus": 189,
+   "jobs_here_unavailableReason": null,
    "name": "Ouray (city)",
    "present_incommuter_need": {
     "move_closer_25": 68,
@@ -11921,6 +12318,7 @@
    "incommuters_out_of_state": 9,
    "jobs_here": 66,
    "jobs_here_age55plus": 18,
+   "jobs_here_unavailableReason": null,
    "name": "Ovid (town)",
    "present_incommuter_need": {
     "move_closer_25": 5,
@@ -11951,6 +12349,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Padroni (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -11981,6 +12380,7 @@
    "incommuters_out_of_state": 179,
    "jobs_here": 3063,
    "jobs_here_age55plus": 806,
+   "jobs_here_unavailableReason": null,
    "name": "Pagosa Springs (town)",
    "present_incommuter_need": {
     "move_closer_25": 241,
@@ -12011,6 +12411,7 @@
    "incommuters_out_of_state": 26,
    "jobs_here": 915,
    "jobs_here_age55plus": 202,
+   "jobs_here_unavailableReason": null,
    "name": "Palisade (town)",
    "present_incommuter_need": {
     "move_closer_25": 78,
@@ -12041,6 +12442,7 @@
    "incommuters_out_of_state": 45,
    "jobs_here": 791,
    "jobs_here_age55plus": 180,
+   "jobs_here_unavailableReason": null,
    "name": "Palmer Lake (town)",
    "present_incommuter_need": {
     "move_closer_25": 63,
@@ -12071,6 +12473,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 15,
    "jobs_here_age55plus": 7,
+   "jobs_here_unavailableReason": null,
    "name": "Paoli (town)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -12101,6 +12504,7 @@
    "incommuters_out_of_state": 7,
    "jobs_here": 448,
    "jobs_here_age55plus": 133,
+   "jobs_here_unavailableReason": null,
    "name": "Paonia (town)",
    "present_incommuter_need": {
     "move_closer_25": 33,
@@ -12131,6 +12535,7 @@
    "incommuters_out_of_state": 13,
    "jobs_here": 795,
    "jobs_here_age55plus": 172,
+   "jobs_here_unavailableReason": null,
    "name": "Parachute (town)",
    "present_incommuter_need": {
     "move_closer_25": 57,
@@ -12161,6 +12566,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 166,
    "jobs_here_age55plus": 34,
+   "jobs_here_unavailableReason": null,
    "name": "Paragon Estates (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 15,
@@ -12191,6 +12597,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 204,
    "jobs_here_age55plus": 54,
+   "jobs_here_unavailableReason": null,
    "name": "Park Center (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 18,
@@ -12221,6 +12628,7 @@
    "incommuters_out_of_state": 182,
    "jobs_here": 24617,
    "jobs_here_age55plus": 5169,
+   "jobs_here_unavailableReason": null,
    "name": "Parker (town)",
    "present_incommuter_need": {
     "move_closer_25": 1828,
@@ -12251,6 +12659,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 11,
    "jobs_here_age55plus": 0,
+   "jobs_here_unavailableReason": null,
    "name": "Parshall (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -12281,6 +12690,7 @@
    "incommuters_out_of_state": 17,
    "jobs_here": 94,
    "jobs_here_age55plus": 38,
+   "jobs_here_unavailableReason": null,
    "name": "Peetz (town)",
    "present_incommuter_need": {
     "move_closer_25": 8,
@@ -12311,6 +12721,7 @@
    "incommuters_out_of_state": 3,
    "jobs_here": 452,
    "jobs_here_age55plus": 127,
+   "jobs_here_unavailableReason": null,
    "name": "Penrose (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 33,
@@ -12341,6 +12752,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 12,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "Peoria (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -12371,6 +12783,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 174,
    "jobs_here_age55plus": 40,
+   "jobs_here_unavailableReason": null,
    "name": "Perry Park (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 12,
@@ -12401,6 +12814,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 356,
    "jobs_here_age55plus": 100,
+   "jobs_here_unavailableReason": null,
    "name": "Peyton (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 30,
@@ -12431,6 +12845,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 24,
    "jobs_here_age55plus": 7,
+   "jobs_here_unavailableReason": null,
    "name": "Phippsburg (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -12461,6 +12876,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Piedra (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -12491,6 +12907,7 @@
    "incommuters_out_of_state": 13,
    "jobs_here": 279,
    "jobs_here_age55plus": 91,
+   "jobs_here_unavailableReason": null,
    "name": "Pierce (town)",
    "present_incommuter_need": {
     "move_closer_25": 21,
@@ -12521,6 +12938,7 @@
    "incommuters_out_of_state": 3,
    "jobs_here": 242,
    "jobs_here_age55plus": 46,
+   "jobs_here_unavailableReason": null,
    "name": "Pine Brook Hill (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 20,
@@ -12551,6 +12969,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 12,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "Pine Valley (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -12581,6 +13000,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 19,
    "jobs_here_age55plus": 6,
+   "jobs_here_unavailableReason": null,
    "name": "Pitkin (town)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -12611,6 +13031,7 @@
    "incommuters_out_of_state": 5,
    "jobs_here": 78,
    "jobs_here_age55plus": 13,
+   "jobs_here_unavailableReason": null,
    "name": "Placerville (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 7,
@@ -12641,6 +13062,7 @@
    "incommuters_out_of_state": 17,
    "jobs_here": 636,
    "jobs_here_age55plus": 138,
+   "jobs_here_unavailableReason": null,
    "name": "Platteville (town)",
    "present_incommuter_need": {
     "move_closer_25": 47,
@@ -12671,6 +13093,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 296,
    "jobs_here_age55plus": 66,
+   "jobs_here_unavailableReason": null,
    "name": "Poncha Springs (town)",
    "present_incommuter_need": {
     "move_closer_25": 28,
@@ -12701,6 +13124,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 269,
    "jobs_here_age55plus": 75,
+   "jobs_here_unavailableReason": null,
    "name": "Ponderosa Park (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 24,
@@ -12731,6 +13155,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 26,
    "jobs_here_age55plus": 4,
+   "jobs_here_unavailableReason": null,
    "name": "Portland (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -12761,6 +13186,7 @@
    "incommuters_out_of_state": 4,
    "jobs_here": 34,
    "jobs_here_age55plus": 18,
+   "jobs_here_unavailableReason": null,
    "name": "Pritchett (town)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -12791,6 +13217,7 @@
    "incommuters_out_of_state": 444,
    "jobs_here": 42342,
    "jobs_here_age55plus": 10421,
+   "jobs_here_unavailableReason": null,
    "name": "Pueblo (city)",
    "present_incommuter_need": {
     "move_closer_25": 1852,
@@ -12821,6 +13248,7 @@
    "incommuters_out_of_state": 27,
    "jobs_here": 4633,
    "jobs_here_age55plus": 1046,
+   "jobs_here_unavailableReason": null,
    "name": "Pueblo West (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 306,
@@ -12851,6 +13279,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 5,
    "jobs_here_age55plus": 5,
+   "jobs_here_unavailableReason": null,
    "name": "Ramah (town)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -12881,6 +13310,7 @@
    "incommuters_out_of_state": 102,
    "jobs_here": 895,
    "jobs_here_age55plus": 236,
+   "jobs_here_unavailableReason": null,
    "name": "Rangely (town)",
    "present_incommuter_need": {
     "move_closer_25": 27,
@@ -12911,6 +13341,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 30,
    "jobs_here_age55plus": 9,
+   "jobs_here_unavailableReason": null,
    "name": "Raymer (New Raymer) (town)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -12941,6 +13372,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 42,
    "jobs_here_age55plus": 8,
+   "jobs_here_unavailableReason": null,
    "name": "Red Cliff (town)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -12971,6 +13403,7 @@
    "incommuters_out_of_state": 3,
    "jobs_here": 88,
    "jobs_here_age55plus": 32,
+   "jobs_here_unavailableReason": null,
    "name": "Red Feather Lakes (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 7,
@@ -13001,6 +13434,7 @@
    "incommuters_out_of_state": 15,
    "jobs_here": 740,
    "jobs_here_age55plus": 182,
+   "jobs_here_unavailableReason": null,
    "name": "Redlands (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 53,
@@ -13031,6 +13465,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 52,
    "jobs_here_age55plus": 18,
+   "jobs_here_unavailableReason": null,
    "name": "Redstone (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 5,
@@ -13061,6 +13496,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 4,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "Redvale (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -13091,6 +13527,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 39,
    "jobs_here_age55plus": 7,
+   "jobs_here_unavailableReason": null,
    "name": "Rico (town)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -13121,6 +13558,7 @@
    "incommuters_out_of_state": 30,
    "jobs_here": 906,
    "jobs_here_age55plus": 280,
+   "jobs_here_unavailableReason": null,
    "name": "Ridgway (town)",
    "present_incommuter_need": {
     "move_closer_25": 75,
@@ -13151,6 +13589,7 @@
    "incommuters_out_of_state": 86,
    "jobs_here": 3547,
    "jobs_here_age55plus": 822,
+   "jobs_here_unavailableReason": null,
    "name": "Rifle (city)",
    "present_incommuter_need": {
     "move_closer_25": 197,
@@ -13181,6 +13620,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 12,
    "jobs_here_age55plus": 0,
+   "jobs_here_unavailableReason": null,
    "name": "Rock Creek Park (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -13211,6 +13651,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 4,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "Rockvale (town)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -13241,6 +13682,7 @@
    "incommuters_out_of_state": 14,
    "jobs_here": 667,
    "jobs_here_age55plus": 192,
+   "jobs_here_unavailableReason": null,
    "name": "Rocky Ford (city)",
    "present_incommuter_need": {
     "move_closer_25": 45,
@@ -13271,6 +13713,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 80,
    "jobs_here_age55plus": 14,
+   "jobs_here_unavailableReason": null,
    "name": "Rollinsville (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 7,
@@ -13301,6 +13744,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 20,
    "jobs_here_age55plus": 6,
+   "jobs_here_unavailableReason": null,
    "name": "Romeo (town)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -13331,6 +13775,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 887,
    "jobs_here_age55plus": 225,
+   "jobs_here_unavailableReason": null,
    "name": "Roxborough Park (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 57,
@@ -13361,6 +13806,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 27,
    "jobs_here_age55plus": 6,
+   "jobs_here_unavailableReason": null,
    "name": "Rye (town)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -13391,6 +13837,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 4,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "Saddle Ridge (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -13421,6 +13868,7 @@
    "incommuters_out_of_state": 4,
    "jobs_here": 242,
    "jobs_here_age55plus": 94,
+   "jobs_here_unavailableReason": null,
    "name": "Saguache (town)",
    "present_incommuter_need": {
     "move_closer_25": 21,
@@ -13451,6 +13899,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 65,
    "jobs_here_age55plus": 25,
+   "jobs_here_unavailableReason": null,
    "name": "St. Ann Highlands (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 5,
@@ -13481,6 +13930,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 73,
    "jobs_here_age55plus": 21,
+   "jobs_here_unavailableReason": null,
    "name": "St. Mary's (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 6,
@@ -13511,6 +13961,7 @@
    "incommuters_out_of_state": 68,
    "jobs_here": 3982,
    "jobs_here_age55plus": 1071,
+   "jobs_here_unavailableReason": null,
    "name": "Salida (city)",
    "present_incommuter_need": {
     "move_closer_25": 249,
@@ -13541,6 +13992,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 46,
    "jobs_here_age55plus": 12,
+   "jobs_here_unavailableReason": null,
    "name": "Salt Creek (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -13571,6 +14023,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "San Acacio (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -13601,6 +14054,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 117,
    "jobs_here_age55plus": 33,
+   "jobs_here_unavailableReason": null,
    "name": "Sanford (town)",
    "present_incommuter_need": {
     "move_closer_25": 10,
@@ -13631,6 +14085,7 @@
    "incommuters_out_of_state": 18,
    "jobs_here": 319,
    "jobs_here_age55plus": 109,
+   "jobs_here_unavailableReason": null,
    "name": "San Luis (town)",
    "present_incommuter_need": {
     "move_closer_25": 26,
@@ -13661,6 +14116,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 19,
    "jobs_here_age55plus": 4,
+   "jobs_here_unavailableReason": null,
    "name": "Sawpit (town)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -13691,6 +14147,7 @@
    "incommuters_out_of_state": 11,
    "jobs_here": 3323,
    "jobs_here_age55plus": 794,
+   "jobs_here_unavailableReason": null,
    "name": "Security-Widefield (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 203,
@@ -13721,6 +14178,7 @@
    "incommuters_out_of_state": 8,
    "jobs_here": 379,
    "jobs_here_age55plus": 107,
+   "jobs_here_unavailableReason": null,
    "name": "Sedalia (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 30,
@@ -13751,6 +14209,7 @@
    "incommuters_out_of_state": 5,
    "jobs_here": 60,
    "jobs_here_age55plus": 6,
+   "jobs_here_unavailableReason": null,
    "name": "Sedgwick (town)",
    "present_incommuter_need": {
     "move_closer_25": 5,
@@ -13781,6 +14240,7 @@
    "incommuters_out_of_state": 3,
    "jobs_here": 22,
    "jobs_here_age55plus": 10,
+   "jobs_here_unavailableReason": null,
    "name": "Segundo (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -13811,6 +14271,7 @@
    "incommuters_out_of_state": 4,
    "jobs_here": 38,
    "jobs_here_age55plus": 8,
+   "jobs_here_unavailableReason": null,
    "name": "Seibert (town)",
    "present_incommuter_need": {
     "move_closer_25": 4,
@@ -13841,6 +14302,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 33,
    "jobs_here_age55plus": 5,
+   "jobs_here_unavailableReason": null,
    "name": "Seven Hills (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -13871,6 +14333,7 @@
    "incommuters_out_of_state": 14,
    "jobs_here": 626,
    "jobs_here_age55plus": 113,
+   "jobs_here_unavailableReason": null,
    "name": "Severance (town)",
    "present_incommuter_need": {
     "move_closer_25": 40,
@@ -13901,6 +14364,7 @@
    "incommuters_out_of_state": 8,
    "jobs_here": 1591,
    "jobs_here_age55plus": 385,
+   "jobs_here_unavailableReason": null,
    "name": "Shaw Heights (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 127,
@@ -13931,6 +14395,7 @@
    "incommuters_out_of_state": 97,
    "jobs_here": 8032,
    "jobs_here_age55plus": 1931,
+   "jobs_here_unavailableReason": null,
    "name": "Sheridan (city)",
    "present_incommuter_need": {
     "move_closer_25": 669,
@@ -13961,6 +14426,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 11,
    "jobs_here_age55plus": 0,
+   "jobs_here_unavailableReason": null,
    "name": "Sheridan Lake (town)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -13991,6 +14457,7 @@
    "incommuters_out_of_state": 7,
    "jobs_here": 1922,
    "jobs_here_age55plus": 429,
+   "jobs_here_unavailableReason": null,
    "name": "Sherrelwood (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 154,
@@ -14021,6 +14488,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 204,
    "jobs_here_age55plus": 26,
+   "jobs_here_unavailableReason": null,
    "name": "Sierra Ridge (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 16,
@@ -14051,6 +14519,7 @@
    "incommuters_out_of_state": 17,
    "jobs_here": 608,
    "jobs_here_age55plus": 138,
+   "jobs_here_unavailableReason": null,
    "name": "Silt (town)",
    "present_incommuter_need": {
     "move_closer_25": 37,
@@ -14081,6 +14550,7 @@
    "incommuters_out_of_state": 3,
    "jobs_here": 169,
    "jobs_here_age55plus": 50,
+   "jobs_here_unavailableReason": null,
    "name": "Silver Cliff (town)",
    "present_incommuter_need": {
     "move_closer_25": 15,
@@ -14111,6 +14581,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 9,
    "jobs_here_age55plus": 1,
+   "jobs_here_unavailableReason": null,
    "name": "Silver Plume (town)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -14141,6 +14612,7 @@
    "incommuters_out_of_state": 122,
    "jobs_here": 2660,
    "jobs_here_age55plus": 626,
+   "jobs_here_unavailableReason": null,
    "name": "Silverthorne (town)",
    "present_incommuter_need": {
     "move_closer_25": 212,
@@ -14171,6 +14643,7 @@
    "incommuters_out_of_state": 16,
    "jobs_here": 313,
    "jobs_here_age55plus": 80,
+   "jobs_here_unavailableReason": null,
    "name": "Silverton (town)",
    "present_incommuter_need": {
     "move_closer_25": 11,
@@ -14201,6 +14674,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 148,
    "jobs_here_age55plus": 37,
+   "jobs_here_unavailableReason": null,
    "name": "Simla (town)",
    "present_incommuter_need": {
     "move_closer_25": 16,
@@ -14231,6 +14705,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 21,
    "jobs_here_age55plus": 7,
+   "jobs_here_unavailableReason": null,
    "name": "Smeltertown (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -14261,6 +14736,7 @@
    "incommuters_out_of_state": 192,
    "jobs_here": 3691,
    "jobs_here_age55plus": 908,
+   "jobs_here_unavailableReason": null,
    "name": "Snowmass Village (town)",
    "present_incommuter_need": {
     "move_closer_25": 294,
@@ -14291,6 +14767,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 2,
    "jobs_here_age55plus": 1,
+   "jobs_here_unavailableReason": null,
    "name": "Snyder (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -14321,6 +14798,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 8,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "Somerset (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -14351,6 +14829,7 @@
    "incommuters_out_of_state": 3,
    "jobs_here": 6,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "Southern Ute (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -14381,6 +14860,7 @@
    "incommuters_out_of_state": 10,
    "jobs_here": 184,
    "jobs_here_age55plus": 56,
+   "jobs_here_unavailableReason": null,
    "name": "South Fork (town)",
    "present_incommuter_need": {
     "move_closer_25": 16,
@@ -14411,6 +14891,7 @@
    "incommuters_out_of_state": 41,
    "jobs_here": 741,
    "jobs_here_age55plus": 239,
+   "jobs_here_unavailableReason": null,
    "name": "Springfield (town)",
    "present_incommuter_need": {
     "move_closer_25": 39,
@@ -14441,6 +14922,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 11,
    "jobs_here_age55plus": 1,
+   "jobs_here_unavailableReason": null,
    "name": "Starkville (town)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -14471,6 +14953,7 @@
    "incommuters_out_of_state": 688,
    "jobs_here": 12472,
    "jobs_here_age55plus": 2821,
+   "jobs_here_unavailableReason": null,
    "name": "Steamboat Springs (city)",
    "present_incommuter_need": {
     "move_closer_25": 696,
@@ -14501,6 +14984,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 174,
    "jobs_here_age55plus": 52,
+   "jobs_here_unavailableReason": null,
    "name": "Stepping Stone (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 11,
@@ -14531,6 +15015,7 @@
    "incommuters_out_of_state": 281,
    "jobs_here": 4617,
    "jobs_here_age55plus": 1382,
+   "jobs_here_unavailableReason": null,
    "name": "Sterling (city)",
    "present_incommuter_need": {
     "move_closer_25": 217,
@@ -14561,6 +15046,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 269,
    "jobs_here_age55plus": 50,
+   "jobs_here_unavailableReason": null,
    "name": "Sterling Ranch (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 19,
@@ -14591,6 +15077,7 @@
    "incommuters_out_of_state": 6,
    "jobs_here": 1269,
    "jobs_here_age55plus": 300,
+   "jobs_here_unavailableReason": null,
    "name": "Stonegate (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 99,
@@ -14621,6 +15108,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 27,
    "jobs_here_age55plus": 4,
+   "jobs_here_unavailableReason": null,
    "name": "Stonewall Gap (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -14651,6 +15139,7 @@
    "incommuters_out_of_state": 3,
    "jobs_here": 591,
    "jobs_here_age55plus": 170,
+   "jobs_here_unavailableReason": null,
    "name": "Strasburg (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 44,
@@ -14681,6 +15170,7 @@
    "incommuters_out_of_state": 8,
    "jobs_here": 696,
    "jobs_here_age55plus": 146,
+   "jobs_here_unavailableReason": null,
    "name": "Stratmoor (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 58,
@@ -14711,6 +15201,7 @@
    "incommuters_out_of_state": 8,
    "jobs_here": 191,
    "jobs_here_age55plus": 75,
+   "jobs_here_unavailableReason": null,
    "name": "Stratton (town)",
    "present_incommuter_need": {
     "move_closer_25": 14,
@@ -14741,6 +15232,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Sugar City (town)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -14771,6 +15263,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 17,
    "jobs_here_age55plus": 7,
+   "jobs_here_unavailableReason": null,
    "name": "Sugarloaf (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -14801,6 +15294,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 31,
    "jobs_here_age55plus": 10,
+   "jobs_here_unavailableReason": null,
    "name": "Sunshine (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -14831,6 +15325,7 @@
    "incommuters_out_of_state": 7,
    "jobs_here": 3211,
    "jobs_here_age55plus": 618,
+   "jobs_here_unavailableReason": null,
    "name": "Superior (town)",
    "present_incommuter_need": {
     "move_closer_25": 254,
@@ -14861,6 +15356,7 @@
    "incommuters_out_of_state": 5,
    "jobs_here": 136,
    "jobs_here_age55plus": 54,
+   "jobs_here_unavailableReason": null,
    "name": "Swink (town)",
    "present_incommuter_need": {
     "move_closer_25": 12,
@@ -14891,6 +15387,7 @@
    "incommuters_out_of_state": 6,
    "jobs_here": 193,
    "jobs_here_age55plus": 45,
+   "jobs_here_unavailableReason": null,
    "name": "Tabernash (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 14,
@@ -14921,6 +15418,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 3,
    "jobs_here_age55plus": 1,
+   "jobs_here_unavailableReason": null,
    "name": "Tall Timber (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -14951,6 +15449,7 @@
    "incommuters_out_of_state": 169,
    "jobs_here": 2777,
    "jobs_here_age55plus": 636,
+   "jobs_here_unavailableReason": null,
    "name": "Telluride (town)",
    "present_incommuter_need": {
     "move_closer_25": 229,
@@ -14981,6 +15480,7 @@
    "incommuters_out_of_state": 8,
    "jobs_here": 1207,
    "jobs_here_age55plus": 328,
+   "jobs_here_unavailableReason": null,
    "name": "The Pinery (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 87,
@@ -15011,6 +15511,7 @@
    "incommuters_out_of_state": 324,
    "jobs_here": 35140,
    "jobs_here_age55plus": 7293,
+   "jobs_here_unavailableReason": null,
    "name": "Thornton (city)",
    "present_incommuter_need": {
     "move_closer_25": 2465,
@@ -15041,6 +15542,7 @@
    "incommuters_out_of_state": 35,
    "jobs_here": 1643,
    "jobs_here_age55plus": 295,
+   "jobs_here_unavailableReason": null,
    "name": "Timnath (town)",
    "present_incommuter_need": {
     "move_closer_25": 138,
@@ -15071,6 +15573,7 @@
    "incommuters_out_of_state": 6,
    "jobs_here": 445,
    "jobs_here_age55plus": 99,
+   "jobs_here_unavailableReason": null,
    "name": "Todd Creek (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 29,
@@ -15101,6 +15604,7 @@
    "incommuters_out_of_state": 10,
    "jobs_here": 44,
    "jobs_here_age55plus": 11,
+   "jobs_here_unavailableReason": null,
    "name": "Towaoc (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -15131,6 +15635,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Towner (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -15161,6 +15666,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 6,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "Trail Side (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -15191,6 +15697,7 @@
    "incommuters_out_of_state": 225,
    "jobs_here": 3056,
    "jobs_here_age55plus": 928,
+   "jobs_here_unavailableReason": null,
    "name": "Trinidad (city)",
    "present_incommuter_need": {
     "move_closer_25": 161,
@@ -15221,6 +15728,7 @@
    "incommuters_out_of_state": 58,
    "jobs_here": 3651,
    "jobs_here_age55plus": 833,
+   "jobs_here_unavailableReason": null,
    "name": "Twin Lakes CDP (Adams County)",
    "present_incommuter_need": {
     "move_closer_25": 295,
@@ -15251,6 +15759,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 38,
    "jobs_here_age55plus": 7,
+   "jobs_here_unavailableReason": null,
    "name": "Twin Lakes CDP (Lake County)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -15281,6 +15790,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 10,
    "jobs_here_age55plus": 1,
+   "jobs_here_unavailableReason": null,
    "name": "Two Buttes (town)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -15311,6 +15821,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 91,
    "jobs_here_age55plus": 29,
+   "jobs_here_unavailableReason": null,
    "name": "Upper Bear Creek (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 7,
@@ -15341,6 +15852,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 11,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "Upper Witter Gulch (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -15371,6 +15883,7 @@
    "incommuters_out_of_state": 709,
    "jobs_here": 7930,
    "jobs_here_age55plus": 1697,
+   "jobs_here_unavailableReason": null,
    "name": "Vail (town)",
    "present_incommuter_need": {
     "move_closer_25": 467,
@@ -15401,6 +15914,7 @@
    "incommuters_out_of_state": 33,
    "jobs_here": 198,
    "jobs_here_age55plus": 53,
+   "jobs_here_unavailableReason": null,
    "name": "Valdez (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 16,
@@ -15431,6 +15945,7 @@
    "incommuters_out_of_state": 2,
    "jobs_here": 171,
    "jobs_here_age55plus": 63,
+   "jobs_here_unavailableReason": null,
    "name": "Valmont (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 15,
@@ -15461,6 +15976,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Vernon (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -15491,6 +16007,7 @@
    "incommuters_out_of_state": 20,
    "jobs_here": 592,
    "jobs_here_age55plus": 188,
+   "jobs_here_unavailableReason": null,
    "name": "Victor (city)",
    "present_incommuter_need": {
     "move_closer_25": 44,
@@ -15521,6 +16038,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Vilas (town)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -15551,6 +16069,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 20,
    "jobs_here_age55plus": 3,
+   "jobs_here_unavailableReason": null,
    "name": "Vineland (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -15581,6 +16100,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 35,
    "jobs_here_age55plus": 16,
+   "jobs_here_unavailableReason": null,
    "name": "Vona (town)",
    "present_incommuter_need": {
     "move_closer_25": 3,
@@ -15611,6 +16131,7 @@
    "incommuters_out_of_state": 22,
    "jobs_here": 319,
    "jobs_here_age55plus": 121,
+   "jobs_here_unavailableReason": null,
    "name": "Walden (town)",
    "present_incommuter_need": {
     "move_closer_25": 15,
@@ -15641,6 +16162,7 @@
    "incommuters_out_of_state": 33,
    "jobs_here": 674,
    "jobs_here_age55plus": 221,
+   "jobs_here_unavailableReason": null,
    "name": "Walsenburg (city)",
    "present_incommuter_need": {
     "move_closer_25": 38,
@@ -15671,6 +16193,7 @@
    "incommuters_out_of_state": 16,
    "jobs_here": 196,
    "jobs_here_age55plus": 67,
+   "jobs_here_unavailableReason": null,
    "name": "Walsh (town)",
    "present_incommuter_need": {
     "move_closer_25": 16,
@@ -15701,6 +16224,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 14,
    "jobs_here_age55plus": 3,
+   "jobs_here_unavailableReason": null,
    "name": "Ward (town)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -15731,6 +16255,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 265,
    "jobs_here_age55plus": 44,
+   "jobs_here_unavailableReason": null,
    "name": "Watkins (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 22,
@@ -15761,6 +16286,7 @@
    "incommuters_out_of_state": 106,
    "jobs_here": 4247,
    "jobs_here_age55plus": 1088,
+   "jobs_here_unavailableReason": null,
    "name": "Welby (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 348,
@@ -15791,6 +16317,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 11,
    "jobs_here_age55plus": 2,
+   "jobs_here_unavailableReason": null,
    "name": "Weldona (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -15821,6 +16348,7 @@
    "incommuters_out_of_state": 34,
    "jobs_here": 1355,
    "jobs_here_age55plus": 267,
+   "jobs_here_unavailableReason": null,
    "name": "Wellington (town)",
    "present_incommuter_need": {
     "move_closer_25": 84,
@@ -15851,6 +16379,7 @@
    "incommuters_out_of_state": 5,
    "jobs_here": 401,
    "jobs_here_age55plus": 134,
+   "jobs_here_unavailableReason": null,
    "name": "Westcliffe (town)",
    "present_incommuter_need": {
     "move_closer_25": 39,
@@ -15881,6 +16410,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 17,
    "jobs_here_age55plus": 3,
+   "jobs_here_unavailableReason": null,
    "name": "Westcreek (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 1,
@@ -15911,6 +16441,7 @@
    "incommuters_out_of_state": 353,
    "jobs_here": 47719,
    "jobs_here_age55plus": 10296,
+   "jobs_here_unavailableReason": null,
    "name": "Westminster (city)",
    "present_incommuter_need": {
     "move_closer_25": 3608,
@@ -15941,6 +16472,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": null,
    "jobs_here_age55plus": null,
+   "jobs_here_unavailableReason": "No LODES workplace (WAC) job record for this place in 2024.",
    "name": "Weston (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 0,
@@ -15971,6 +16503,7 @@
    "incommuters_out_of_state": 14,
    "jobs_here": 1466,
    "jobs_here_age55plus": 300,
+   "jobs_here_unavailableReason": null,
    "name": "West Pleasant View (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 119,
@@ -16001,6 +16534,7 @@
    "incommuters_out_of_state": 127,
    "jobs_here": 20543,
    "jobs_here_age55plus": 4694,
+   "jobs_here_unavailableReason": null,
    "name": "Wheat Ridge (city)",
    "present_incommuter_need": {
     "move_closer_25": 1628,
@@ -16031,6 +16565,7 @@
    "incommuters_out_of_state": 7,
    "jobs_here": 482,
    "jobs_here_age55plus": 135,
+   "jobs_here_unavailableReason": null,
    "name": "Wiggins (town)",
    "present_incommuter_need": {
     "move_closer_25": 32,
@@ -16061,6 +16596,7 @@
    "incommuters_out_of_state": 9,
    "jobs_here": 251,
    "jobs_here_age55plus": 61,
+   "jobs_here_unavailableReason": null,
    "name": "Wiley (town)",
    "present_incommuter_need": {
     "move_closer_25": 23,
@@ -16091,6 +16627,7 @@
    "incommuters_out_of_state": 1,
    "jobs_here": 22,
    "jobs_here_age55plus": 8,
+   "jobs_here_unavailableReason": null,
    "name": "Williamsburg (town)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -16121,6 +16658,7 @@
    "incommuters_out_of_state": 222,
    "jobs_here": 11720,
    "jobs_here_age55plus": 2275,
+   "jobs_here_unavailableReason": null,
    "name": "Windsor (town)",
    "present_incommuter_need": {
     "move_closer_25": 793,
@@ -16151,6 +16689,7 @@
    "incommuters_out_of_state": 227,
    "jobs_here": 2709,
    "jobs_here_age55plus": 528,
+   "jobs_here_unavailableReason": null,
    "name": "Winter Park (town)",
    "present_incommuter_need": {
     "move_closer_25": 219,
@@ -16181,6 +16720,7 @@
    "incommuters_out_of_state": 4,
    "jobs_here": 77,
    "jobs_here_age55plus": 27,
+   "jobs_here_unavailableReason": null,
    "name": "Wolcott (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 6,
@@ -16211,6 +16751,7 @@
    "incommuters_out_of_state": 42,
    "jobs_here": 3596,
    "jobs_here_age55plus": 1003,
+   "jobs_here_unavailableReason": null,
    "name": "Woodland Park (city)",
    "present_incommuter_need": {
     "move_closer_25": 248,
@@ -16241,6 +16782,7 @@
    "incommuters_out_of_state": 8,
    "jobs_here": 2248,
    "jobs_here_age55plus": 533,
+   "jobs_here_unavailableReason": null,
    "name": "Woodmoor (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 163,
@@ -16271,6 +16813,7 @@
    "incommuters_out_of_state": 7,
    "jobs_here": 105,
    "jobs_here_age55plus": 26,
+   "jobs_here_unavailableReason": null,
    "name": "Woody Creek (CDP)",
    "present_incommuter_need": {
     "move_closer_25": 8,
@@ -16301,6 +16844,7 @@
    "incommuters_out_of_state": 101,
    "jobs_here": 1246,
    "jobs_here_age55plus": 361,
+   "jobs_here_unavailableReason": null,
    "name": "Wray (city)",
    "present_incommuter_need": {
     "move_closer_25": 73,
@@ -16331,6 +16875,7 @@
    "incommuters_out_of_state": 0,
    "jobs_here": 28,
    "jobs_here_age55plus": 10,
+   "jobs_here_unavailableReason": null,
    "name": "Yampa (town)",
    "present_incommuter_need": {
     "move_closer_25": 2,
@@ -16361,6 +16906,7 @@
    "incommuters_out_of_state": 71,
    "jobs_here": 1354,
    "jobs_here_age55plus": 344,
+   "jobs_here_unavailableReason": null,
    "name": "Yuma (city)",
    "present_incommuter_need": {
     "move_closer_25": 70,
