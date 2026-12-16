@@ -341,6 +341,8 @@
     projection: function (fips) { return 'data/hna/projections/' + fips + '.json'; },
     // CHFA's tax credit list for one county (Housing-Analytics derives it from data/chfa-lihtc.json): the 10-year count's rent limits.
     lihtcCounty: function (fips) { return 'data/hna/lihtc/' + fips + '.json'; },
+    // Jobs beside the 10-year count: LODES jobs by worker age (in the workforce file) and BLS JOLTS's Colorado openings rate.
+    workforce: 'data/hna/workforce-need.json', labor: 'data/market/co-construction-labor-cost.json',
     sya: function (fips) { return 'data/hna/dola_sya/' + fips + '.json'; },
     lihtc: 'data/chfa-lihtc.json', qct: 'data/qct-colorado.json', dda: 'data/dda-colorado.json', tracts: 'data/hna/place-tract-membership.json',
     second: 'data/hna/second-homes-str.json', context: 'data/core/neighborhood-context.json',
@@ -595,7 +597,8 @@
       // Asked for alongside the State check's own files, not after them, so the page draws once rather than redrawing
       // (and closing an open menu) a moment after it looks finished.
       var lf = extraFile(EXTRA.lihtcCounty(o.countyFips)), pj = extraFile(EXTRA.projection(o.countyFips)), pp = isCounty ? {} : extraFile(EXTRA.projection('places'));
-      if (o.loading || !lf || !pj || !pp) return null;
+      var wf = extraFile(EXTRA.workforce), lb = extraFile(EXTRA.labor);
+      if (o.loading || !lf || !pj || !pp || !wf || !lb) return null;
       var rec = isCounty ? null : (pp.places || {})[geoid] || {};
       var rep = isCounty ? ((pj.housing_need || {}).replacement || {}).cumulative_units : rec.replacement_cumulative;
       // A town in more than one county (Aurora, Westminster) reads CHFA's statewide list, so its properties in its other
@@ -605,8 +608,24 @@
       // A list that did not load is not "no rent limits ending": that part is left out and named as missing.
       var credits = extraFailed(listFile) ? null : D.rentLimitsEnding(list.features, isCounty ? null : placeShort, TEN_FROM, TEN_TO);
       var t = D.tenYear({ series: o.series, baseYear: o.baseYear, replacement: rep, ownerShare: o.ownerShare, profile: o.profile, vac: o.vac, chas: o.chas, credits: credits, from: TEN_FROM, to: TEN_TO });
-      return t && t.parts.growth ? t : null;
+      if (!t || !t.parts.growth) return null;
+      t.beside = D.jobsBeside(((isCounty ? wf.counties : wf.places) || {})[geoid], lb);
+      return t;
     }
+    // "2026-10" -> "October 2026".
+    var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    function monthName(p) { var m = /^(\d{4})-(\d{2})$/.exec(p || ''); return m ? MONTHS[+m[2] - 1] + ' ' + m[1] : ''; }
+    var round10 = function (n) { var r = Math.abs(n) >= 1000 ? 100 : 10; return Math.round(n / r) * r; };
+    // The jobs lines beside the count: never added to it, each left out when its data is missing.
+    function besideText(b) {
+      if (!b) return '';
+      var s = '';
+      if (b.older != null) s += ' Beside this count, not in it: ' + num(b.older) + ' of the ' + num(b.jobs) + ' jobs here (' + Math.round(b.olderShare * 100) + '%) are held by workers 55 and older, who may retire by ' + TEN_TO + '.';
+      if (b.rate != null) s += (b.older != null ? ' ' : ' Beside this count, not in it: ') + 'Colorado\u2019s job openings averaged ' + b.rate.toFixed(1) + '% of jobs over the ' + (b.rateMonths === 12 ? '12 months' : b.rateMonths + (b.rateMonths === 1 ? ' month' : ' months')) + ' to ' + monthName(b.ratePeriod) +
+        (b.openingsHere != null ? '; at that statewide rate, about ' + num(round10(b.openingsHere)) + ' jobs here are open at a time' : '') + '. BLS has no county or town figure.';
+      return s;
+    }
+    var BESIDE_SRC = [['LEHD LODES 2024, jobs by worker age', 'https://lehd.ces.census.gov/data/#lodes'], ['BLS Job Openings and Labor Turnover Survey, Colorado', 'https://www.bls.gov/jlt/']];
     var TEN_PART = { growth: 'growth', shortToday: 'today\u2019s shortage', wearOut: 'homes that wear out', rentLimits: 'tax credit rent limits that may end' };
     function tenYearCard() {
       var t = tenYearRun();
@@ -625,9 +644,9 @@
       var detail = bits.join('; ') + '. About ' + num(split[0]) + ' rentals and ' + num(split[1]) + ' owner homes.' +
         (P.rentLimits && P.rentLimits.undatedUnits ? ' Not counted: ' + num(P.rentLimits.undatedUnits) + ' tax credit homes with no opening year on file.' : '') +
         (t.missing.length ? ' Not counted, because its file did not load: ' + t.missing.map(function (k) { return TEN_PART[k]; }).join(', ') + '.' : '') +
-        ' In-commuters are in the 20-year figure, not here.';
+        ' In-commuters are in the 20-year figure, not here.' + besideText(t.beside);
       return Pl.card('Homes needed, ' + TEN_FROM + ' to ' + TEN_TO + ', rented and owned', num(total), detail,
-        [[dolaName(), LINKS.dola], [acs + ', DP04 and B25004', acsUrl('DP04')], ['DOLA Housing Needs Assessment Guide, pp. 42\u201346', DOLA_GUIDE], ['CHFA tax credit properties', 'https://www.chfainfo.com/rental-housing/housing-credit']], null,
+        [[dolaName(), LINKS.dola], [acs + ', DP04 and B25004', acsUrl('DP04')], ['DOLA Housing Needs Assessment Guide, pp. 42\u201346', DOLA_GUIDE], ['CHFA tax credit properties', 'https://www.chfainfo.com/rental-housing/housing-credit']].concat(t.beside && (t.beside.older != null || t.beside.rate != null) ? BESIDE_SRC : []), null,
         { level: 'estimate', metric: 'Homes needed, ' + TEN_FROM + ' to ' + TEN_TO, from: 'COHO\u2019s 10-year count: growth, today\u2019s shortage, homes that wear out and rent limits that may end' });
     }
     // The 20-year need as one bar (Gemini round 16, page 03; paul 11-06 "fix the gaps"). The solid parts are the
