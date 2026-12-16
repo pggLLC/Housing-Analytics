@@ -685,7 +685,36 @@
     var c = compIn(b, list), compT = c.by[b.ctx.tier] || 0;
     return { qualified: q.value, pool: pool.value, existing: existing, projects: sup.lihtcCount || 0, supplyNotes: supplyNotes(sup),
       capture: q.value > 0 ? units / q.value : null, pen: pool.value > 0 ? (existing + units) / pool.value : null, reason: q.reason,
-      comparable: compT, chfa: q.value > 0 ? (units + compT) / q.value : null, compNotes: compNotes(c, b), largest: largestTract(b, list) };
+      comparable: compT, chfa: q.value > 0 ? (units + compT) / q.value : null, compNotes: compNotes(c, b), largest: largestTract(b, list),
+      lease: leaseUp(b, list, q.value, compT, units) };
+  }
+  // A lease-up estimate (COHO methods review, item 9): CHFA's Market Study Guide asks a market study for absorption;
+  // this is COHO's screen of it, never CHFA's figure. The renter households who qualify, times the share of people in
+  // rented homes here who moved in the past year (ACS 2020-2024, B07013: within the county, from another, another
+  // state or abroad), give the qualified movers a year. The project draws its fair share of them: its homes over its
+  // own and the comparable homes already there. Months = its homes over that draw a month. Not for older adults: the
+  // Census mover count is for all ages, and older renters move far less.
+  function leaseUp(b, list, qualified, comparable, units) {
+    if (isOlder(b)) return { reason: 'older' };
+    var mv = b.files && b.files.movers && b.files.movers.tracts, people = 0, moved = 0;
+    if (!mv) return { reason: 'no_file' };
+    list.forEach(function (g) { var m = mv[g]; if (!m || !(m[0] > 0)) return; people += m[0]; moved += (m[1] || 0) + (m[2] || 0) + (m[3] || 0) + (m[4] || 0); });
+    if (!(people > 0) || !(qualified > 0) || !(units > 0)) return { reason: 'no_file' };
+    var rate = moved / people, movers = qualified * rate, share = units / (units + (comparable || 0));
+    if (!(movers > 0)) return { reason: 'no_movers', rate: rate };
+    return { rate: rate, movers: movers, share: share, months: units / (movers * share / 12) };
+  }
+  function leaseHtml(m, ctx, b) {
+    var l = m.lease;
+    if (!l || l.reason === 'older') return '';
+    var lab = 'Lease-up, COHO’s estimate';
+    if (l.reason) return '<div class="cap-row tc-lease"><p class="cap-label">' + lab + ' <strong>not available</strong></p><p class="note">' +
+      (l.reason === 'no_movers' ? 'The Census counted no one in rented homes here who moved in the past year.' : 'The Census mover count did not load for these tracts.') + '</p></div>';
+    var n = Math.round(l.months), mo = l.months < 1 ? 'under a month' : 'about ' + num(n) + (n === 1 ? ' month' : ' months');
+    return '<div class="cap-row tc-lease"><p class="cap-label">' + lab + ' <strong>' + mo + '</strong></p><p class="note">' +
+      'About ' + num(l.movers) + ' of the ' + num(m.qualified) + ' ' + who(b) + ' who qualify move in a year (' + pc(l.rate) + ' of people in rented homes here moved in the past year, Census ACS 2020–2024). ' +
+      'If the project draws its fair share of them, its ' + num(ctx.units) + ' homes of the ' + num(ctx.units + (m.comparable || 0)) + ' comparable ones with it (' + pc(l.share) + '), it leases in ' + mo + '. ' +
+      'CHFA’s Market Study Guide asks a market study for absorption; this is a screen, not CHFA’s figure, and a new building often draws more than its share.</p></div>';
   }
   // The warning line under CHFA's rate when one tract holds more than half the renters who qualify (item 10).
   function oneTractWords(one, tier) {
@@ -861,7 +890,9 @@
     CAP_TIERS.forEach(function (t) { var n = 0; COMP_KEYS[t].forEach(function (k) { n += +a[k] || 0; }); all += n; by[t] = n * fam; });
     var none = all > 0 ? 0 : (+p.LI_UNITS || +p.N_UNITS || 0) * fam;
     if (none > 0) by[60] += none;
-    return (f[memo] = { by: by, fam: fam, none: none, name: p.PROJECT || p.PROJECT_NAME || '' });
+    // raw: the property's own homes before the population share, which a HUD contract's homes are a share of.
+    var raw = all > 0 ? all : (+p.LI_UNITS || +p.N_UNITS || 0);
+    return (f[memo] = { by: by, fam: fam, none: none, raw: raw, name: p.PROJECT || p.PROJECT_NAME || '' });
   }
   // HUD's Section 8 contract list has no map point, so a property is matched to it by street address and city. CHFA
   // leaves project-based Section 8 homes out of the comparable count, so a matched property's contract homes are taken
@@ -905,7 +936,7 @@
   // top: the highest level CHFA's all-levels rate counts (60% AMI, or the project's level if higher).
   function compIn(b, list, top) {
     top = top || chfaTiers(b.ctx.tier).top;
-    var by = {}, none = { n: 0, units: 0 }, s8 = { n: 0, byName: 0, units: 0, top: 0, by: {} }, props = 0;
+    var by = {}, none = { n: 0, units: 0, left: 0 }, s8 = { n: 0, byName: 0, units: 0, top: 0, by: {} }, props = 0;
     CAP_TIERS.forEach(function (t) { by[t] = 0; s8.by[t] = 0; });
     list.forEach(function (g) {
       (b.lihtc[g] || []).forEach(function (f) {
@@ -914,8 +945,10 @@
         if (c.none > 0) { none.n++; none.units += c.none; }
         if (low > 0) props++;
         var hit = s8At(b, f.properties || {});
-        // The contract's homes come out, spread over the property's levels in proportion, never more than it has.
-        var share = hit && any > 0 ? Math.min(1, hit.units / any) : 0;
+        // The contract's homes come out, spread over the property's levels in proportion, never more than it has. The
+        // share is of the property's own homes, so a family or senior share already applied is not taken out twice.
+        var share = hit && any > 0 && c.raw > 0 ? Math.min(1, hit.units / c.raw) : 0;
+        if (c.none > 0) none.left += c.none * (1 - share);
         if (share > 0) { s8.n++; if (hit.by === 'name') s8.byName++; }
         CAP_TIERS.forEach(function (t) {
           var out = c.by[t] * share;
@@ -1164,7 +1197,8 @@
     if (notes.length && rT != null && rA != null) {
       // Homes with no AMI split are counted at 60%; they could sit at the project's level instead (up) or above the
       // all-levels top (down). Section 8 homes are taken out on an address match; a wrong match puts them back (up).
-      var none = cr.comp.none.units, s8 = cr.comp.s8, qa = cr.qAll;
+      // Only the no-split homes left after the Section 8 exclusion can move.
+      var none = cr.comp.none.left != null ? cr.comp.none.left : cr.comp.none.units, s8 = cr.comp.s8, qa = cr.qAll;
       var upT = cr.qT > 0 ? (units + cr.existingT + (s8.by[tier] || 0) + (tier !== 60 ? none : 0)) / cr.qT : null;
       var upAll = qa > 0 ? (units + cr.existingAll + s8.top) / qa : null;
       var downT = cr.qT > 0 ? (units + Math.max(0, cr.existingT - (tier === 60 ? none : 0))) / cr.qT : null;
@@ -1512,7 +1546,8 @@
     b.el.querySelector('.tc-meters').innerHTML = m && m.capture != null
       ? meter('CHFA rate, ' + ctx.tier + '% AMI', m.chfa, '(' + num(ctx.units) + ' new homes + ' + num(m.comparable) + ' comparable ' + kind(b) + ' tax credit homes already at ' + ctx.tier + '% AMI) ÷ ' + num(m.qualified) + ' ' + who(b) + ' in these tracts who qualify' + migWords(b) + ', as CHFA’s Market Study Guide counts it.' + rangeWords(b, list, ctx.tier) + oneTractWords(m.largest, ctx.tier) + (m.compNotes.length ? ' Note: ' + m.compNotes.join(' ') : ''), line) +
         meter('Capture rate, the new homes alone', m.capture, num(ctx.units) + ' homes ÷ ' + num(m.qualified) + ' ' + who(b) + ' in these tracts who qualify for a ' + ctx.tier + '% AMI home' + migWords(b) + '.', line) +
-        (m.pen != null ? meter('Penetration, all tax credit homes', m.pen, '(' + num(m.existing) + ' existing in ' + num(m.projects) + (m.projects === 1 ? ' property' : ' properties') + ' + ' + num(ctx.units) + ' proposed) ÷ ' + num(m.pool) + ' renter households who qualify at 20 to 80% AMI.' + (m.supplyNotes.length ? ' Supply note: ' + m.supplyNotes.join(' ') : ''), line) : '')
+        (m.pen != null ? meter('Penetration, all tax credit homes', m.pen, '(' + num(m.existing) + ' existing in ' + num(m.projects) + (m.projects === 1 ? ' property' : ' properties') + ' + ' + num(ctx.units) + ' proposed) ÷ ' + num(m.pool) + ' renter households who qualify at 20 to 80% AMI.' + (m.supplyNotes.length ? ' Supply note: ' + m.supplyNotes.join(' ') : ''), line) : '') +
+        leaseHtml(m, ctx, b)
       : '';
     b.el.querySelector('.tc-vacancy').innerHTML = m && m.capture != null ? vacancyHtml(b, list) : '';
     b.el.querySelector('[data-tc-reset]').hidden = !b.picked;
@@ -1836,5 +1871,5 @@
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
   }
 
-  global.LabTractCapture = { vacancyOf: vacancyOf, vacancyHtml: vacancyHtml, hudIndex: hudIndex, reportsOf: reportsOf, reportsHtml: reportsHtml, section: section, suggest: suggest, current: current, now: now, keyOf: keyOf, record: record, pickedArea: pickedArea, needsReason: needsReason, parseList: parseList, RULES: RULES, FILES: FILES, mountAll: mountAll, analyse: analyse, compIn: compIn, s8Index: s8Index };
+  global.LabTractCapture = { leaseUp: leaseUp, vacancyOf: vacancyOf, vacancyHtml: vacancyHtml, hudIndex: hudIndex, reportsOf: reportsOf, reportsHtml: reportsHtml, section: section, suggest: suggest, current: current, now: now, keyOf: keyOf, record: record, pickedArea: pickedArea, needsReason: needsReason, parseList: parseList, RULES: RULES, FILES: FILES, mountAll: mountAll, analyse: analyse, compIn: compIn, s8Index: s8Index };
 })(window);
