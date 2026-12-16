@@ -623,6 +623,7 @@
       if (P.wearOut) bits.push(num(shown.wearOut) + ' to replace homes that wear out');
       if (P.rentLimits) bits.push(P.rentLimits.total > 0 ? num(shown.rentLimits) + ' tax credit rentals whose rent limits may end' : 'no tax credit rent limits reach 30 years');
       var detail = bits.join('; ') + '. About ' + num(split[0]) + ' rentals and ' + num(split[1]) + ' owner homes.' +
+        (P.rentLimits && P.rentLimits.undatedUnits ? ' Not counted: ' + num(P.rentLimits.undatedUnits) + ' tax credit homes with no opening year on file.' : '') +
         (t.missing.length ? ' Not counted, because its file did not load: ' + t.missing.map(function (k) { return TEN_PART[k]; }).join(', ') + '.' : '') +
         ' In-commuters are in the 20-year figure, not here.';
       return Pl.card('Homes needed, ' + TEN_FROM + ' to ' + TEN_TO + ', rented and owned', num(total), detail,

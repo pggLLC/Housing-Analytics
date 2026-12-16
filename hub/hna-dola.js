@@ -181,26 +181,36 @@
 
   // Tax credit rentals whose rent limits may end in a window (COHO's 10-year count, paul 15 Dec 2026 "fix coho").
   // A tax credit rental keeps its limits for a 15-year compliance period and at least 15 more years of extended use
-  // (26 U.S.C. 42(h)(6)), so the earliest end is 30 years after it opened (YR_PIS, else HUD's placed-in-service year).
+  // (26 U.S.C. 42(h)(6)), so the earliest end is 30 years after it opened: HUD's placed-in-service year. CHFA's YR_PIS
+  // is its award year, a proxy that comes 2-3 years before opening (scripts/fetch-chfa-lihtc.js; Codex, HA #3391), so it
+  // never dates the end. A property with no HUD year is left out when its award year puts year 30 after the window (it
+  // opened no earlier than its award) or more than 5 years before it (most open within two years of the award, 26
+  // U.S.C. 42(h)(1)(E); five allows for bond deals); otherwise it is undated and named apart, not counted.
   // Many Colorado agreements run longer, so this is the most that could end, not a forecast. Properties not yet in
   // compliance are left out. features = CHFA's tax credit list for the county; town = the town's name, matched to the
   // property's city as the Housing chapter matches it.
   var LIMIT_YEARS = 30;
   function rentLimitsEnding(features, town, from, to) {
     if (!features) return null;
-    var nm = town ? String(town).toLowerCase() : null, units = 0, list = [];
+    var nm = town ? String(town).toLowerCase() : null, units = 0, list = [], undated = [], undatedUnits = 0;
     features.forEach(function (f) {
       var x = f && f.properties ? f.properties : f || {};
       if (nm && String(x.PROJ_CTY || '').trim().toLowerCase() !== nm) return;
       if (/^pre-compliance/i.test(String(x.ComplianceStatus || ''))) return;
-      var opened = n(x.YR_PIS) || n(x.HUD && x.HUD.year_placed_in_service), li = n(x.LI_UNITS);
-      if (opened == null || li == null) return;
+      var opened = n(x.HUD && x.HUD.year_placed_in_service), li = n(x.LI_UNITS), name = String(x.PROJECT || '').trim();
+      if (li == null) return;
+      if (opened == null) {
+        var award = n(x.AwardYear) || n(x.YR_PIS);
+        if (award != null && (award + LIMIT_YEARS > to || award + LIMIT_YEARS + 5 < from)) return;
+        undatedUnits += li; undated.push({ name: name, units: li, award: award });
+        return;
+      }
       var end = opened + LIMIT_YEARS;
       if (end < from || end > to) return;
-      units += li; list.push({ name: String(x.PROJECT || '').trim(), units: li, opened: opened, end: end });
+      units += li; list.push({ name: name, units: li, opened: opened, end: end });
     });
     list.sort(function (a, b) { return a.end - b.end || b.units - a.units; });
-    return { units: units, list: list };
+    return { units: units, list: list, undated: undated, undatedUnits: undatedUnits };
   }
 
   // COHO's complete 10-year count (paul 15 Dec 2026, "fix coho"; proposal of the same day): growth over the window
@@ -228,7 +238,7 @@
       growth: ku ? { total: ku.total, owner: ku.owner, renter: ku.renter, decline: ku.parts.decline || 0 } : null,
       shortToday: cu ? { total: cu.total, owner: cu.owner, renter: cu.renter, crowded: Math.round(cu.parts.crowdUnits), rentVacancy: Math.round(cu.parts.addRent), ownVacancy: Math.round(cu.parts.addOwn) } : null,
       wearOut: lost != null && lostOwn != null ? { total: lost, owner: lostOwn, renter: lost - lostOwn } : null,
-      rentLimits: ex != null ? { total: ex, owner: 0, renter: ex, list: o.credits.list } : null
+      rentLimits: ex != null ? { total: ex, owner: 0, renter: ex, list: o.credits.list, undated: o.credits.undated || [], undatedUnits: o.credits.undatedUnits || 0 } : null
     };
     var have = Object.keys(parts).filter(function (p) { return parts[p]; });
     var add = function (f) { return have.reduce(function (t, p) { return t + parts[p][f]; }, 0); };

@@ -187,8 +187,9 @@
         ' to bring vacancy to 5% for rent and 2% for sale, seasonal homes left out. This is DOLA’s catch-up (' + S.dola + ').');
       if (P.wearOut) li.push(num(P.wearOut.total) + ' to replace homes that wear out or are torn down.');
       if (P.rentLimits) li.push(P.rentLimits.total > 0
-        ? num(P.rentLimits.total) + ' tax credit rentals whose rent limits may end. They reach 30 years between 2026 and 2036, the usual earliest end (15 years of compliance plus 15 of extended use). Many Colorado agreements run longer, so this is the most that could end. Keeping them affordable usually costs less than building new (' + S.chfa + ').'
+        ? num(P.rentLimits.total) + ' tax credit rentals whose rent limits may end. They reach 30 years after opening (HUD’s placed-in-service year) between 2026 and 2036, the usual earliest end (15 years of compliance plus 15 of extended use). Many Colorado agreements run longer, so this is the most that could end. Keeping them affordable usually costs less than building new (' + S.chfa + ').'
         : 'No tax credit rental here reaches 30 years, the usual earliest end of its rent limits, between 2026 and 2036 (' + S.chfa + ').');
+      if (P.rentLimits && P.rentLimits.undatedUnits) li.push('Not counted: ' + num(P.rentLimits.undatedUnits) + ' tax credit homes in ' + num(P.rentLimits.undated.length) + (P.rentLimits.undated.length === 1 ? ' property' : ' properties') + ' (' + P.rentLimits.undated.slice(0, 3).map(function (u) { return esc(u.name); }).join(', ') + (P.rentLimits.undated.length > 3 ? ' and others' : '') + ') have no opening year in HUD’s list, so whether their limits reach 30 years in this window is not known (' + S.chfa + ').');
       if (T.missing.length) li.push(tenMissing().trim());
       return '<ul>' + li.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
     };
