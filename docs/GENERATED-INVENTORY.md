@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-16T02:01:00.386Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-16T03:35:01.384Z. Do not edit by hand.
 
 ---
 
@@ -1851,7 +1851,7 @@
 | `data/market/chfa_renter_demand_co.json` | 153.5 KB | ✅ | — |
 | `data/market/climate_hazards_co.json` | 2.6 KB | ✅ | — |
 | `data/market/co-adaptive-reuse-references.json` | 13.7 KB | ✅ | — |
-| `data/market/co-construction-labor-cost.json` | 129.0 KB | ✅ | — |
+| `data/market/co-construction-labor-cost.json` | 153.1 KB | ✅ | — |
 | `data/market/co-urban-renewal-authorities.json` | 12.6 KB | ✅ | — |
 | `data/market/colorado-equity-pricing-factors.json` | 5.3 KB | ✅ | — |
 | `data/market/colorado-foreclosure-performance.json` | 48.4 KB | ✅ | — |
@@ -2165,7 +2165,7 @@
 | `test/ci-suite.txt` | 14.2 KB |
 | `test/ci-tools-are-declared.test.mjs` | 9.3 KB |
 | `test/ci-verifies-bot-commits.test.js` | 5.8 KB |
-| `test/co-construction-labor-cost.test.js` | 15.8 KB |
+| `test/co-construction-labor-cost.test.js` | 16.2 KB |
 | `test/co-developer-funding-guide.test.js` | 12.3 KB |
 | `test/co-historical-allocations.test.js` | 12.9 KB |
 | `test/co-lihtc-map.test.js` | 8.8 KB |
