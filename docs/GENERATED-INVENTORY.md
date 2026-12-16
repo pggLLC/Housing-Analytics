@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-16T05:55:01.562Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-16T06:16:38.535Z. Do not edit by hand.
 
 ---
 
@@ -98,11 +98,11 @@
 
 ## Data Files (`data/**/*.json`)
 
-1982 JSON files found.
+1983 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 1001.0 KB | ✅ | — |
+| `data/_manifest.json` | 1001.5 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -1826,7 +1826,7 @@
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 438.6 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 11.3 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
-| `data/manifest.json` | 251.8 KB | ✅ | — |
+| `data/manifest.json` | 251.9 KB | ✅ | — |
 | `data/market/aamd-denver-vacancy.json` | 2.2 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_older_rentals_co.json` | 836.4 KB | ✅ | — |
@@ -1838,6 +1838,7 @@
 | `data/market/acs_tract_movers_co.json` | 50.9 KB | ✅ | — |
 | `data/market/acs_tract_rental_vacancy_moe_co.json` | 50.2 KB | ✅ | — |
 | `data/market/acs_tract_renter_household_size_co.json` | 48.2 KB | ✅ | — |
+| `data/market/acs_tract_renter_income_co.json` | 147.0 KB | ✅ | — |
 | `data/market/acs_tract_year_built_co.json` | 96.9 KB | ✅ | — |
 | `data/market/affordable_vacancy_reports_co.json` | 4.0 KB | ✅ | — |
 | `data/market/apartment_list_co.json` | 5.3 KB | ✅ | — |
@@ -2089,7 +2090,7 @@
 
 ## Test Files
 
-817 test files found.
+818 test files found.
 
 | File | Size |
 |------|------|
@@ -2102,6 +2103,7 @@
 | `test/acs-older-rentals.test.js` | 3.7 KB |
 | `test/acs-rent-by-bedrooms.test.js` | 9.3 KB |
 | `test/acs-sentinel-absence.test.js` | 4.1 KB |
+| `test/acs-tract-renter-income.test.js` | 4.3 KB |
 | `test/acs-tract-year-built.test.js` | 3.0 KB |
 | `test/acs-vintage-label-integrity.test.js` | 3.9 KB |
 | `test/affordability-defaults-inventory.test.js` | 6.9 KB |

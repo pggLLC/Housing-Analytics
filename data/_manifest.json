@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-16T05:55:34.095Z",
+    "generated_at": "2026-12-16T06:17:08.913Z",
     "root": "data/",
-    "file_count": 2030,
-    "total_size_bytes": 252391645,
+    "file_count": 2031,
+    "total_size_bytes": 252542313,
     "kinds": {
-      "json": 1981,
+      "json": 1982,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-16T05:55:30.519Z",
+      "mtime": "2026-12-16T06:17:05.636Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -37414,8 +37414,8 @@
     {
       "path": "manifest.json",
       "kind": "json",
-      "size_bytes": 257824,
-      "mtime": "2026-12-16T05:55:01.520Z",
+      "size_bytes": 257958,
+      "mtime": "2026-12-16T06:16:38.497Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -37604,6 +37604,21 @@
       "kind": "json",
       "size_bytes": 49396,
       "mtime": "2026-11-08T22:12:42.905Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "tracts"
+      ],
+      "key_count": 2,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
+    },
+    {
+      "path": "market/acs_tract_renter_income_co.json",
+      "kind": "json",
+      "size_bytes": 150534,
+      "mtime": "2026-12-16T06:15:39.028Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -39702,7 +39717,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-16T05:55:32.280Z",
+      "mtime": "2026-12-16T06:17:07.256Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39726,7 +39741,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-16T05:55:31.841Z",
+      "mtime": "2026-12-16T06:17:06.882Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",

@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-16T05:55:37.278947Z",
+  "generated": "2026-12-16T06:17:12.054318Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1025515
+      "bytes": 1025890
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -8725,6 +8725,11 @@
       "featureCount": 0,
       "placeholder": false,
       "bytes": 49396
+    },
+    "data/market/acs_tract_renter_income_co.json": {
+      "featureCount": 0,
+      "placeholder": false,
+      "bytes": 150534
     },
     "data/market/acs_tract_year_built_co.json": {
       "featureCount": 0,
