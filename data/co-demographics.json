@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-15",
+  "updated": "2026-12-16",
   "source": "U.S. Census Bureau — American Community Survey 5-Year Estimates (2020-2024)",
   "source_url": "https://data.census.gov/",
   "generator": "scripts/build_co_demographics.py",
