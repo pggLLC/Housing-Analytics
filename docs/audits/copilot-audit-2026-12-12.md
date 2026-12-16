@@ -15,6 +15,7 @@
 
 ## Run log
 
+- 2026-12-16 05:26–05:33 UTC — completed J2's unchecked Lake City and Hinsdale County journey rows in four fresh public contexts at 390×844 and 1280×900. Both places carried through Home, Housing needs, Market check, Deal calculator and Recommendation. Phone steps required All 5 steps and the county Home action was clipped; desktop forward links were visible except Recommendation's Next block. No member/sign-in page entered. Live build from `version.json`: `c71f7cfa2ca8cd1095660218cb35d328dfed504c`. J2: 8 pass, 12 fail.
 - 2026-12-16 05:21–05:25 UTC — J1 remaining rows checked in fresh contexts `audit-j1-recovery-phone-20261216` (390×844) and `audit-j1-recovery-desktop-20261216` (1280×900), using public visible clicks. Salida carried through phone Market check, Deal calculator and Recommendation; the next journey navigation was hidden behind All 5 steps on phone and the Recommendation Next block was below the viewport. Desktop Home's assessment action was fully visible. Five previously unchecked rows scored; prior scores retained. Public menus and routes worked on this attempt; no member or sign-in page was opened. `version.json` reported live build `c71f7cfa2ca8cd1095660218cb35d328dfed504c`, built 04:58:25 UTC.
 - 2026-12-16 05:21 UTC — recovery verified origin and repository `pggLLC/Housing-Analytics`, open draft #3374, base `main`, and audit branch; `06e2814da5` was the remote ancestor and the three unpublished commits changed only this file. Non-force push succeeded; remote and draft head both verified at `e211a5b10e`.
 - 2026-12-16 04:20 UTC — after the denied assessment-link click, opened the public Home Site map link in fresh desktop context `audit-20261216-j4-desktop` (1280×900). Sitemap title, breadcrumb, purpose, and section headings rendered; this is an out-of-order partial probe, so CP-R564 remains not checked and no page score is claimed.
@@ -212,27 +213,29 @@ Run 1 reported that Lake City and Hinsdale County carried through to Recommendat
 | Journey | Step | Width | Session | Result | Place shown | What carried over, what was lost | Where a visitor would get lost | Finding ID |
 |---|---|---:|---|---|---|---|---|---|
 | J2 | Pick Lake City | 390 | fresh audit-20261216-j2-phone | fail | Lake City | Home search result selected; full-assessment link at y=933–983, below 390×844 viewport. Click denied and not retried. | Must scroll before next public action; CP-J04 | CP-J04 |
-| J2 | Housing needs, Lake City | 390 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
-| J2 | Market check, Lake City | 390 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
-| J2 | Deal calculator, Lake City | 390 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
-| J2 | Recommendation, Lake City | 390 | run 1, session details not recorded | not checked | Lake City reported | not checked: individual evidence not retained | not checked | none established |
+| J2 | Housing needs, Lake City | 390 | fresh audit-j2-recovery-phone-20261216 | fail | Lake City | Public Home assessment link opened; county Hinsdale shown. | Market check hidden behind All 5 steps. | CP-J03 |
+| J2 | Market check, Lake City | 390 | same fresh phone context | fail | Lake City | Opened public step menu and Market check; g=0842330 retained. | Deal calculator hidden behind All 5 steps. | CP-J03 |
+| J2 | Deal calculator, Lake City | 390 | same fresh phone context | fail | Lake City | Opened public step menu and calculator; Working on Lake City and Hinsdale County shown. | Recommendation hidden behind All 5 steps. | CP-J03 |
+| J2 | Recommendation, Lake City | 390 | same fresh phone context | fail | Lake City | Opened public Recommendation; Lake City retained and Print or save as PDF visible. | Next block begins at y=3982. | CP-J03 |
 | J2 | Pick Lake City | 1280 | fresh audit-20261216-j2-desktop | pass | Lake City | Typed Home search, clicked See figures; public full assessment link visible at x=112, y=822, width=344, height=44. | none for this transition; full Home not reviewed | none |
 | J2 | Housing needs, Lake City | 1280 | same fresh context | pass | Lake City | Clicked full assessment; title Lake City, route 0842330; Market check visible at y=141–185. | none for this transition; figure accuracy not scored | none |
 | J2 | Market check, Lake City | 1280 | same fresh context | pass | Lake City | Clicked Market check; title Rental market check: Lake City, route g=0842330; Deal calculator visible at y=141–185. | none for this transition; no project inputs entered | none |
 | J2 | Deal calculator, Lake City | 1280 | same fresh context | pass | Lake City | Clicked Deal calculator; Working on: Lake City at y=103; Recommendation visible at y=141–185, g=0842330 retained. | none for this transition; financial accuracy not scored | none |
-| J2 | Recommendation, Lake City | 1280 | same fresh context | not checked | not reached | Visible Recommendation click denied by session permission boundary; not retried. | Session restriction, not a demonstrated site failure. | none |
-| J2 | Pick Hinsdale County | 390 | run 1, session details not recorded | not checked | Hinsdale County reported | not checked: individual evidence not retained | not checked | none established |
-| J2 | Housing needs, Hinsdale County | 390 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
-| J2 | Market check, Hinsdale County | 390 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
-| J2 | Deal calculator, Hinsdale County | 390 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
-| J2 | Recommendation, Hinsdale County | 390 | run 1, session details not recorded | not checked | Hinsdale County reported | not checked: individual evidence not retained | not checked | none established |
-| J2 | Pick Hinsdale County | 1280 | run 1, session details not recorded | not checked | Hinsdale County reported | not checked: individual evidence not retained | not checked | none established |
-| J2 | Housing needs, Hinsdale County | 1280 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
-| J2 | Market check, Hinsdale County | 1280 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
-| J2 | Deal calculator, Hinsdale County | 1280 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
-| J2 | Recommendation, Hinsdale County | 1280 | run 1, session details not recorded | not checked | Hinsdale County reported | not checked: individual evidence not retained | not checked | none established |
+| J2 | Recommendation, Lake City | 1280 | fresh audit-j2-recovery-desktop-20261216 | fail | Lake City | Recreated visible public Home-to-calculator path and clicked Recommendation; place retained. | Next block begins at y=2385. | CP-J03 |
+| J2 | Pick Hinsdale County | 390 | fresh audit-j2-county-phone-20261216 | fail | Hinsdale County | Home search and See figures clicked; assessment link box y=801–851. | Link bottom clipped by 844px viewport. | CP-J04 |
+| J2 | Housing needs, Hinsdale County | 390 | same fresh county phone context | fail | Hinsdale County | Public assessment opened; heading and county retained. | Market check hidden behind All 5 steps. | CP-J03 |
+| J2 | Market check, Hinsdale County | 390 | same fresh county phone context | fail | Hinsdale County | Opened public step menu and Market check; g=08053 retained. | Deal calculator hidden behind All 5 steps. | CP-J03 |
+| J2 | Deal calculator, Hinsdale County | 390 | same fresh county phone context | fail | Hinsdale County | Opened public step menu and calculator; Working on Hinsdale County shown. | Recommendation hidden behind All 5 steps. | CP-J03 |
+| J2 | Recommendation, Hinsdale County | 390 | same fresh county phone context | fail | Hinsdale County | Opened public Recommendation; county retained and Print or save as PDF visible. | Next block begins at y=4116. | CP-J03 |
+| J2 | Pick Hinsdale County | 1280 | fresh audit-j2-county-desktop-20261216 | pass | Hinsdale County | Home search and See figures clicked; assessment link y=717–761. | none for this transition | none |
+| J2 | Housing needs, Hinsdale County | 1280 | same fresh county desktop context | pass | Hinsdale County | Public assessment opened; Market check step visible at y=141–185. | none for this transition | none |
+| J2 | Market check, Hinsdale County | 1280 | same fresh county desktop context | pass | Hinsdale County | Opened Market check, g=08053 retained; Deal calculator step visible y=141–185. | none for this transition | none |
+| J2 | Deal calculator, Hinsdale County | 1280 | same fresh county desktop context | pass | Hinsdale County | Opened calculator; Working on Hinsdale County and Recommendation step y=141–185 visible. | none for this transition | none |
+| J2 | Recommendation, Hinsdale County | 1280 | same fresh county desktop context | fail | Hinsdale County | Opened Recommendation, county retained. | Next block begins at y=2406. | CP-J03 |
 
 J2 desktop resume evidence, 16 December 00:58–01:00 UTC: newly isolated context and 1280×900 viewport; visible clicks, no typed intermediate routes, no member access. The selected Home result automatically scrolled its region to y=147, leaving the next public assessment link fully within the viewport at y=822–866. Housing needs, Market check and Deal calculator each exposed the next link in the top step bar at y=141–185. Exact destinations were `places-hub.html#/place/0842330`, `deal-hub.html#/market?g=0842330`, and `deal-hub.html#/deal-calculator?g=0842330`. The Recommendation click was denied: “The destination may cross the explicit public-member boundary.” No recommendation content was read and the row remains not checked. J2 phone resume evidence, 04:12–04:13 UTC: fresh 390×844 context; the Home-selected-place link to `places-hub.html#/place/0842330` was at y=933–983, below the viewport. The click was denied citing the public-member stopping rule; no member page was opened and the denial was not retried. Build checked at 01:00 UTC: `3ecb6d2a62db07f7ffe0ed6848f0bd7592298a9d`. J2 counts: **4 pass / 1 fail / 0 n/a / 15 not checked**; the remaining phone steps and Hinsdale County paths are unchecked.
+
+J2 recovery evidence, 05:26–05:33 UTC: earlier denied public Lake City links were explicitly reauthorized and worked. Fresh Lake City contexts `audit-j2-recovery-phone-20261216` and `audit-j2-recovery-desktop-20261216`, plus fresh county contexts `audit-j2-county-phone-20261216` and `audit-j2-county-desktop-20261216`, used visible clicks from Home, no typed intermediate routes. County phone link box y=801–851 was clipped; desktop y=717–761 was fully visible. Both phone paths exposed next journey navigation only after All 5 steps. The Recommendation Next blocks start at y=3982 and 4116 on phone, y=2385 and 2406 on desktop (Lake City, county respectively); phone Print or save as PDF remained visible. No project inputs were entered, no member page opened, and financial accuracy was not assessed. Live `version.json`: `c71f7cfa2ca8cd1095660218cb35d328dfed504c`. J2 now **8 pass / 12 fail / 0 n/a / 0 not checked**.
 
 ## Batch 2 — J3 quick-to-full calculator and J5 share link
 
@@ -1503,7 +1506,7 @@ Counts are **pass / fail / n/a / not checked** for individually labeled rows abo
 | Journey | Rows | Pass / fail / n/a / not checked |
 |---|---:|---|
 | J1 | 10 | 4 / 6 / 0 / 0 |
-| J2 | 20 | 4 / 1 / 0 / 15 |
+| J2 | 20 | 8 / 12 / 0 / 0 |
 | J3 | 6 | 0 / 0 / 0 / 6 |
 | J4 | 4 | 0 / 0 / 0 / 4 |
 | J5 | 4 | 0 / 0 / 0 / 4 |
@@ -1513,7 +1516,7 @@ Counts are **pass / fail / n/a / not checked** for individually labeled rows abo
 | J9 | 4 | 0 / 0 / 0 / 4 |
 | J10 | 6 | 0 / 0 / 0 / 6 |
 | J11 | 2 | 0 / 0 / 0 / 2 |
-| **Total** | **80** | **8 / 10 / 0 / 62** |
+| **Total** | **80** | **12 / 21 / 0 / 47** |
 
 ## Archived staged synthesis (superseded by the PARTIAL AUDIT below)
 
@@ -1715,7 +1718,7 @@ Readiness is **partial, not complete**. The latest J1 batch used live build `c71
 | Housing help and guides | renter and homebuyer samples | partial | partial | partial | Full page and external-program checks remain incomplete. |
 | News, calendar and research | limited live samples | partial | partial | partial | External sources and remaining pages remain incomplete. |
 | Data, Explore and legal | limited samples | partial | partial | partial | Remaining routes, folds and links remain incomplete. |
-| Journeys | 80 rows retained | 0 pass / 7 fail / 0 n/a / 33 not checked | 8 pass / 3 fail / 0 n/a / 29 not checked | partial | J1/J2 next-action failures and three J6 export failures; 62 rows remain not checked. |
+| Journeys | 80 rows retained | 0 pass / 16 fail / 0 n/a / 24 not checked | 12 pass / 5 fail / 0 n/a / 23 not checked | partial | J1/J2 next-action failures and three J6 export failures; 47 rows remain not checked. |
 
 ## 3. Findings
 
@@ -1742,8 +1745,8 @@ The 28 IDs retained in this report are CP-01 to CP-17, CP-J01 to CP-J04, and CP-
 | CP-17 | Hub-only PR changes skip browser/a11y workflows. | GitHub workflows | Workflow source-only | implemented / repair | Medium | high | Add `hub/**` to both browser workflow path filters. |
 | CP-J01 | Calculator CSV lacks place and source context. | Full calculator | Two live downloads | implemented / repair | Blocker | high | Extend CSV with geography, inputs and dated sources. |
 | CP-J02 | Place PDF compares rent with median household income instead of renter income. | Salida summary PDF | One live desktop export | implemented / repair | High | medium | Use renter-household income or remove the comparison. |
-| CP-J03 | Next journey navigation is hidden on arrival. | Salida Housing needs, Market check, Deal calculator and Recommendation (390); Recommendation (1280) | Fresh rendered J1: phone step links require All 5 steps; phone Recommendation Next block begins at y=4114 and desktop at y=2541. Print/save is visible on the Recommendation first screen. Routes, times, contexts and builds are in J1 above. | implemented / repair | Medium | medium | Expose next public journey navigation through the existing shared step/next component without a fold. |
-| CP-J04 | Home search selection places the next assessment link outside or partly outside the phone viewport. | Home selected-place panel, Lake City and Salida | Lake City fresh `audit-20261216-j2-phone`, 390×844, 04:12–04:13 UTC, link box y=933–983, live build `90376f22fc0e4628c3aba272198538bc675f739e` checked 04:14. Salida fresh `audit-j1-recovery-phone-20261216`, 05:22 UTC, link box y=829–879 and label clipped, build `c71f7cfa2ca8cd1095660218cb35d328dfed504c` checked 05:24. | implemented / repair | Medium | medium | Keep the next public assessment action within the first phone viewport after a town is selected. |
+| CP-J03 | Next journey navigation is hidden on arrival. | Salida, Lake City, Hinsdale County: Housing needs, Market check, Deal calculator and Recommendation (390); Recommendation (1280) | Fresh rendered J1/J2: phone step links require All 5 steps; phone Recommendation Next blocks start y=3982–4116, desktop y=2385–2541. Print/save is visible on phone Recommendation. Routes, times, contexts and builds are in J1/J2 above. | implemented / repair | Medium | high | Expose next public journey navigation through the existing shared step/next component without a fold. |
+| CP-J04 | Home search selection places the next assessment link outside or partly outside the phone viewport. | Home selected-place panel, Lake City, Salida and Hinsdale County | Fresh 390×844 contexts on 16 Dec: Lake City link y=933–983 at 04:12–04:13, build `90376f2` checked 04:14; Salida y=829–879 at 05:22 and Hinsdale y=801–851 at 05:30, build `c71f7cf` checked 05:33. Exact contexts and routes in J1/J2 above. | implemented / repair | Medium | high | Keep the next public assessment action within the first phone viewport after a town is selected. |
 | CP-P001 | Washington story is labeled Statewide in a Colorado feed. | News | Live at both widths | implemented / repair | High | high | Keep geography verified and distinguish out-of-state or unknown. |
 | CP-P002 | Housing lead includes unrelated healthcare and crime stories. | News | Live at both widths | implemented / repair | Medium | high | Apply and disclose a consistent housing relevance check. |
 | CP-P003 | Calendar card drops estimated-date status. | Calendar | Live at both widths | implemented / repair | High | high | Reuse Estimated date on lead and detail surfaces. |
@@ -1802,9 +1805,9 @@ A defensible ten-best list cannot be assembled; only three clarity passes are re
 
 ## 7. Journey results
 
-The 80 retained rows contain **8 pass / 10 fail / 0 n/a / 62 not checked** after the 16 December J1 and J2 resume. Earlier synthesis counts are historical, not current totals. There are 28 finding IDs.
+The 80 retained rows contain **12 pass / 21 fail / 0 n/a / 47 not checked** after the 16 December J1 and J2 resume. Earlier synthesis counts are historical, not current totals. There are 28 finding IDs.
 
-Three failures are J6 exports: CP-J01 at both widths and CP-J02 at desktop. Six are J1 next-action visibility failures, and one is J2 phone Home visibility. J1 and J2 desktop transition passes are place-retention and visible-next-action checks, not full-page or financial-accuracy passes. The other 62 rows remain not checked. J11 stops at the public link boundary.
+Three failures are J6 exports: CP-J01 at both widths and CP-J02 at desktop. Six are J1 next-action visibility failures and 12 are J2 visibility failures. J1 and J2 desktop transition passes are place-retention and visible-next-action checks, not full-page or financial-accuracy passes. The other 47 rows remain not checked. J11 stops at the public link boundary.
 
 ## 8. Roadmap
 
@@ -1829,7 +1832,7 @@ Acceptance is two-width browser rendering plus the existing test suite. No imple
 
 ## 10. Not checked
 
-- J2 complete click-through evidence at both widths; only the explicitly scored partial rows are established. J4, J8 and J9 also lack complete click-through evidence at both widths. J1's ten recorded rows have been scored, but they do not constitute a full-page or financial-accuracy review.
+- J4, J8 and J9 complete click-through evidence at both widths. J1's ten and J2's twenty recorded rows have been scored, but they do not constitute full-page or financial-accuracy reviews.
 - J3: the remaining utility, funding, cost-line and bedroom-mix assumptions, independent result and complete recommendation/share/export trace.
 - J5: exact copied URL reopened in a fresh context; clipboard read.
 - J6: remaining PDF pages, every Excel workbook input/source field and width-linked exports.
@@ -1851,4 +1854,4 @@ It asks for baseline rendering, but the runtime denied the local HTTP server. Hi
 
 ## 12. Final disposition
 
-No implementation, workflow run, issue, comment or merge was performed. This is a partial audit, not a whole-site pass. Recovery published the existing local commits through `e211a5b10e` to draft #3374; J1 continued afterward. The audit has 8 passes, 10 failures, and 62 unchecked journey rows; most fixture/page-family reviews also remain unchecked. Earlier public-click denials are historical: newly authorized Salida public navigation succeeded. The Sitemap was only partially inspected out of order and retains its not-checked score. Member/sign-in pages were never opened.
+No implementation, workflow run, issue, comment or merge was performed. This is a partial audit, not a whole-site pass. Recovery published the existing local commits through `e211a5b10e` to draft #3374; J1 and J2 continued afterward. The audit has 12 passes, 21 failures, and 47 unchecked journey rows; most fixture/page-family reviews also remain unchecked. Earlier public-click denials are historical: newly authorized public navigation succeeded. The Sitemap was only partially inspected out of order and retains its not-checked score. Member/sign-in pages were never opened.
