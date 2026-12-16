@@ -157,9 +157,9 @@ def test_one_release_posted_by_two_newsrooms_is_one_story():
     title = 'Governor Polis, Department of Local Affairs Announced Accessory Dwelling Unit Grants to Build More Housing'
     prior = {'items': [
         {'agency': 'DOLA', 'source': 'DOLA press releases', 'title': title, 'kind': 'release',
-         'link': 'https://cdola.colorado.gov/press-release/adu-grants', 'date': day, 'date_basis': 'first_seen'},
+         'link': 'https://example.com/dola/adu-grants', 'date': day, 'date_basis': 'first_seen'},
         {'agency': 'Governor', 'source': 'Governor news', 'title': title, 'kind': 'release',
-         'link': 'https://www.colorado.gov/governor/news/adu-grants', 'date': day, 'date_basis': 'first_seen'}]}
+         'link': 'https://example.com/governor/adu-grants', 'date': day, 'date_basis': 'first_seen'}]}
     os.environ['NEWS_AGENCY_OFFLINE'] = '1'
     try:
         out, _, _ = gpb.with_agency_releases([], gpb.load_geographies(), prior)
@@ -167,7 +167,7 @@ def test_one_release_posted_by_two_newsrooms_is_one_story():
         del os.environ['NEWS_AGENCY_OFFLINE']
     hits = [s for s in out if gpb.norm_title(s['title']) == gpb.norm_title(title)]
     assert len(hits) == 1
-    assert [a['link'] for a in hits[0]['also']] == ['https://www.colorado.gov/governor/news/adu-grants']
+    assert [a['link'] for a in hits[0]['also']] == ['https://example.com/governor/adu-grants']
 
 def test_today_top_needs_a_housing_headline_and_counts_one_story_once():
     now = dt.datetime(2026, 11, 17, 6, tzinfo=dt.timezone.utc)
