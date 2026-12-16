@@ -36,7 +36,7 @@ function assertClose(actual, expected, tolerance, message) {
 test('PROV-1 does not modify PMA scoring constants/helper', () => {
   const scoringPath = path.resolve(__dirname, '..', 'js', 'market-analysis-scoring.js');
   const hash = crypto.createHash('sha256').update(fs.readFileSync(scoringPath)).digest('hex');
-  assert(hash === '52d5d11761f42bab2bd8788cb1aa02c23522389bcd2929443faddc0725170bb3',
+  assert(hash === '812450d625a5a2fab2f4f79ac8bc257751b30cdce7be5226e268276a5e25b58c',
     'js/market-analysis-scoring.js remains byte-identical for provenance-only work');
 });
 

@@ -545,6 +545,71 @@
       } };
   }
 
+  // Rent check matched by bedrooms, gross to gross: the Census median gross
+  // rent for a size (ACS B25031, data/market/acs_rent_by_bedrooms_co.json)
+  // against CHFA's maximum gross rent for the same size at the tier
+  // (data/chfa-income-rent-limits-2026.json, regular_tiers). Both include
+  // utilities. The sizes scored are the ones family tax credit homes are
+  // mostly built as, each counted the same; the others are shown, not scored.
+  var RENT_MATCH_BEDROOMS = ['1br', '2br', '3br'];
+  var RENT_SHOWN_BEDROOMS = ['0br', '1br', '2br', '3br', '4br'];
+  // A size whose margin of error is more than this share of its median is
+  // flagged as a wide margin (small towns, few renters of that size).
+  var RENT_WIDE_MARGIN = 0.30;
+
+  // The area's median gross rent for each size: the mean of the published
+  // tract medians, as the all-size rent is, and the margin of that mean
+  // (root of the summed squared margins over the count). A tract with no
+  // published median for a size is left out of that size and counted.
+  function areaRentsByBedroom(rentIdx, tracts) {
+    var out = {};
+    RENT_SHOWN_BEDROOMS.forEach(function (br) {
+      var sum = 0, n = 0, sq = 0, moeKnown = true, missing = 0, above = 0;
+      (tracts || []).forEach(function (t) {
+        var g = typeof t === 'string' ? t : (t && (t.geoid || t.GEOID));
+        var rec = rentIdx && g ? rentIdx[g] : null;
+        var v = rec && rec.median_gross_rent ? Number(rec.median_gross_rent[br]) : NaN;
+        if (!(v > 0)) { missing++; return; }
+        sum += v; n++;
+        var m = rec.moe && rec.moe[br] != null ? Number(rec.moe[br]) : NaN;
+        if (m >= 0) sq += m * m; else moeKnown = false;
+        if (rec.open_ended && rec.open_ended[br] === 'above') above++;
+      });
+      out[br] = n ? { value: Math.round(sum / n), moe: moeKnown ? Math.round(Math.sqrt(sq) / n) : null,
+        tracts: n, missing: missing, openAbove: above } : { value: null, moe: null, tracts: 0, missing: missing, openAbove: 0 };
+    });
+    return out;
+  }
+
+  function scoreRentPressureByBedroom(areaRents, limitsRec, tier) {
+    tier = tier || 60;
+    var rec = limitsRec && limitsRec.regular_tiers && limitsRec.regular_tiers[String(tier)];
+    var maxRents = rec && rec.max_rents;
+    var base = { score: null, ratio: null, tier: tier, basis: 'bedroom_matched_gross', sizes: [], shown: [], unavailable: true };
+    if (!maxRents) { base.reason = 'no_chfa_limits'; return base; }
+    RENT_SHOWN_BEDROOMS.forEach(function (br) {
+      var r = areaRents && areaRents[br], limit = Number(maxRents[br]);
+      if (!(limit > 0)) return;
+      var market = r && r.value > 0 ? r.value : null;
+      var row = { br: br, market: market, moe: market != null ? r.moe : null, chfaMax: limit,
+        ratio: market != null ? market / limit : null,
+        // An unknown margin is wide too, unless it is unknown only because a
+        // tract's median is the Census's 3,500+ edge (flagged on its own).
+        wide: market != null && (r.moe != null ? r.moe / market > RENT_WIDE_MARGIN : !(r.openAbove > 0)),
+        openAbove: market != null && r.openAbove > 0,
+        scored: RENT_MATCH_BEDROOMS.indexOf(br) > -1 && market != null };
+      base.shown.push(row);
+      if (row.scored) base.sizes.push(row);
+    });
+    if (!base.sizes.length) { base.reason = 'no_bedroom_rents'; return base; }
+    var ratio = base.sizes.reduce(function (s, x) { return s + x.ratio; }, 0) / base.sizes.length;
+    base.ratio = ratio;
+    base.score = Math.round(Math.min(100, Math.max(0, (ratio - 0.70) / (1.50 - 0.70) * 100)));
+    base.wideMargin = base.sizes.some(function (x) { return x.wide; });
+    base.unavailable = false;
+    return base;
+  }
+
   function scoreRentPressure(acs, countyAmi) {
     acs = acs || {};
     if (!countyAmi || countyAmi <= 0) {
@@ -634,6 +699,10 @@
     areaSizeFit: areaSizeFit,
     TWO_PERSON_SMALL_SHARE_CO: TWO_PERSON_SMALL_SHARE_CO,
     scoreRentPressure: scoreRentPressure,
+    areaRentsByBedroom: areaRentsByBedroom,
+    scoreRentPressureByBedroom: scoreRentPressureByBedroom,
+    RENT_MATCH_BEDROOMS: RENT_MATCH_BEDROOMS,
+    RENT_WIDE_MARGIN: RENT_WIDE_MARGIN,
     scoreMarketTightness: scoreMarketTightness,
     scoreMarketTightnessDetail: scoreMarketTightnessDetail,
     STR_FLAG_RENTAL_VACANCY_MIN: STR_FLAG_RENTAL_VACANCY_MIN,
