@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated": "2026-12-15T23:35:12Z",
-    "as_of": "2026-12-15",
+    "generated": "2026-12-16T01:35:32Z",
+    "as_of": "2026-12-16",
     "horizon_days": 120,
     "past_days": 365,
     "categories": {
@@ -40,7 +40,7 @@
       "url": "https://cdola.colorado.gov/calendar",
       "status": "ok",
       "listed": 188,
-      "upcoming": 9
+      "upcoming": 8
     },
     {
       "id": "prop123",
@@ -92,18 +92,6 @@
     }
   ],
   "events": [
-    {
-      "title": "State Housing Board Meeting",
-      "start": "2026-12-15",
-      "end": null,
-      "time": "13:00",
-      "location": null,
-      "online": false,
-      "organizer": "Colorado Division of Housing",
-      "url": "https://cdola.colorado.gov/calendar",
-      "source": "doh",
-      "category": "board"
-    },
     {
       "title": "Proposition 123 Unit Goal and Commitment Office Hours",
       "start": "2026-12-16",
@@ -323,6 +311,18 @@
     }
   ],
   "past": [
+    {
+      "title": "State Housing Board Meeting",
+      "start": "2026-12-15",
+      "end": null,
+      "time": "13:00",
+      "location": null,
+      "online": false,
+      "organizer": "Colorado Division of Housing",
+      "url": "https://cdola.colorado.gov/calendar",
+      "source": "doh",
+      "category": "board"
+    },
     {
       "title": "Consumer Price Index (inflation) released",
       "start": "2026-12-10",

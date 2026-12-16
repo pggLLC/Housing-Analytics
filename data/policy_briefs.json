@@ -1,23 +1,23 @@
 {
   "meta": {
-    "generated": "2026-12-15T23:35:06Z",
+    "generated": "2026-12-16T01:35:25Z",
     "brief_count": 10,
-    "source_alerts": 6816,
+    "source_alerts": 6862,
     "methodology": "Policy briefs generated using GPT-4o-mini (LLM-assisted mode)."
   },
   "briefs": [
     {
-      "title": "Strengthening Housing and Care Policies in Colorado: A Call to Action",
+      "title": "Strengthening Housing Solutions in Colorado: A Call for Comprehensive Policy Review",
       "policy_topic": "General",
-      "summary": "Recent developments in Colorado highlight the urgent need for improved housing policies and care standards, particularly in light of federal housing aid reaching only one in four eligible families. The opening of new affordable housing initiatives, such as Habitat for Humanity's The Confluence, and state grants for accessory dwelling units signal progress, yet systemic issues in nursing home care remain a pressing concern. As Colorado celebrates its 150th anniversary, it is crucial to align housing and care policies to ensure equitable access and quality for all residents.",
-      "implications": "Policymakers should prioritize the expansion of affordable housing initiatives and increase funding for programs that support vulnerable populations, including nursing home residents. A comprehensive review of current housing policies at institutions like CU is necessary to address gaps and improve accessibility. Additionally, raising staffing minimums in nursing homes should be considered to enhance care quality and ensure that all residents receive the attention they deserve.",
+      "summary": "Recent developments in Colorado highlight the urgent need for enhanced housing policies, including the successful opening of new affordable housing units by Habitat for Humanity and the state's investment in accessory dwelling unit grants. However, concerns regarding nursing home care and the effectiveness of existing housing aid programs indicate systemic issues that require immediate attention. As Colorado celebrates its 150th anniversary, it is crucial to align housing initiatives with broader community needs and ensure equitable access for all residents.",
+      "implications": "Policymakers should conduct a comprehensive review of current housing policies, focusing on the effectiveness of federal aid distribution and the impact of accessory dwelling unit grants on affordability. Additionally, addressing the challenges faced by vulnerable populations, such as nursing home residents, is essential to create a more inclusive housing strategy. Collaborative efforts between state agencies, local governments, and community organizations can foster innovative solutions that prioritize sustainable and equitable housing for all Coloradans.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
-        "Colorado Newsline",
-        "Denver Gazette",
         "The Denver Post",
+        "The Fort Morgan Times",
         "Post Independent",
-        "Colorado Politics"
+        "Legis1",
+        "Colorado Newsline"
       ],
       "articles": [
         {
@@ -2441,24 +2441,24 @@
       ],
       "alert_count": 403,
       "regions": [
-        "Statewide",
         "Denver",
+        "Statewide",
         "Colorado"
       ],
-      "generated": "2026-12-15T23:27:36Z"
+      "generated": "2026-12-16T01:33:39Z"
     },
     {
       "title": "Addressing the Affordable Housing Crisis in Colorado: Recent Developments and Opportunities",
       "policy_topic": "Affordable Housing",
-      "summary": "Recent headlines highlight significant movements in Colorado's affordable housing landscape, including the launch of new programs in Boulder and potential federal rule changes that could unlock housing development in high-demand areas. Additionally, Colorado Proposition 123 aims to dedicate revenue for affordable housing initiatives, while local officials consider new proposals to increase housing stock. These developments present both challenges and opportunities for addressing the state's housing affordability crisis.",
-      "implications": "To effectively tackle the affordable housing shortage, policymakers should prioritize the implementation of Proposition 123 and explore partnerships with federal agencies to maximize the benefits of new housing regulations. Local governments must also actively engage with community stakeholders to ensure that proposed developments meet the needs of residents while maintaining affordability. Furthermore, incentives for landlords to keep rents manageable should be expanded to alleviate immediate pressure on renters.",
+      "summary": "Recent headlines highlight significant developments in Colorado's affordable housing landscape, including new programs in Boulder and potential federal rule changes that could unlock housing in expensive mountain towns. Additionally, Colorado Proposition 123 aims to dedicate revenue for affordable housing initiatives, while landlords are responding to rent pressures with incentives. These changes present both challenges and opportunities for addressing the state's housing needs.",
+      "implications": "Policymakers should prioritize the implementation of Proposition 123 to ensure sustainable funding for affordable housing projects. Furthermore, local governments should leverage new federal rules to facilitate the development of affordable housing on federal lands, particularly in high-demand areas. Engaging with landlords to encourage innovative solutions and incentives can also help mitigate rent pressures and improve housing accessibility.",
       "related_data": "data/market/hud_lihtc_co.geojson",
       "sources": [
-        "KGNU",
-        "Traders Union",
+        "Colorado Public Radio",
         "Hoodline",
-        "Cascadia Daily News",
-        "New York Post"
+        "Traders Union",
+        "KGNU",
+        "Ark Valley Voice"
       ],
       "articles": [
         {
@@ -3035,23 +3035,23 @@
       "alert_count": 95,
       "regions": [
         "Statewide",
-        "Colorado",
-        "Boulder"
+        "Boulder",
+        "Colorado"
       ],
-      "generated": "2026-12-15T23:27:38Z"
+      "generated": "2026-12-16T01:33:41Z"
     },
     {
       "title": "Colorado Springs Faces Declining Housing Market as 2027 Approaches",
       "policy_topic": "Housing Market",
-      "summary": "Recent reports indicate that Colorado Springs is experiencing a significant cooling in its housing market, with a notable decline in sales and an increase in inventory. The city has been ranked among the bottom 10 housing markets for 2027, with home prices falling by 7.1%. This downturn raises concerns about the long-term stability and affordability of housing in the region.",
-      "implications": "Local policymakers should consider implementing measures to stimulate housing demand, such as incentivizing first-time homebuyers or investing in affordable housing projects. Additionally, strategies to improve the overall economic conditions in Colorado Springs, including job creation and infrastructure development, could help revitalize the housing market. Engaging with community stakeholders to address the root causes of declining sales and rising inventory will be crucial for future recovery.",
+      "summary": "Recent reports indicate that Colorado Springs is experiencing a cooling housing market, with a notable decline in sales and a rise in inventory. The area has been ranked among the bottom 10 housing markets for 2027, with home prices falling by 7.1%. These trends suggest significant challenges ahead for both buyers and sellers in the region.",
+      "implications": "Policymakers should consider implementing measures to stimulate housing demand, such as incentives for first-time homebuyers or investment in affordable housing developments. Additionally, local governments may need to evaluate zoning regulations and streamline permitting processes to encourage new construction and alleviate inventory issues. Engaging with community stakeholders to address the underlying causes of the market decline will be crucial for fostering a more resilient housing landscape.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
-        "KOAA News 5",
-        "Norada Real Estate Investments",
-        "FOX21 News Colorado",
+        "The Detroit News",
+        "Yahoo",
         "NewsBreak: Local News & Alerts",
-        "Axios"
+        "KOAA News 5",
+        "FOX21 News Colorado"
       ],
       "articles": [
         {
@@ -3321,23 +3321,23 @@
       ],
       "alert_count": 44,
       "regions": [
-        "Statewide",
-        "Colorado Springs"
+        "Colorado Springs",
+        "Statewide"
       ],
-      "generated": "2026-12-15T23:27:41Z"
+      "generated": "2026-12-16T01:33:43Z"
     },
     {
-      "title": "Addressing Colorado's Housing Affordability Crisis: Opportunities and Challenges",
+      "title": "Navigating Colorado's Evolving Rental Landscape: Opportunities and Challenges for Tenants",
       "policy_topic": "Rent & Tenants",
-      "summary": "Recent trends in Colorado's rental market indicate a decline in rents to their lowest levels in four years, while initiatives like deed-restricted workforce housing in Mt. Crested Butte aim to address affordability. However, the ongoing discussions about short-term rentals and rental registration in cities like Aurora highlight the complexities of managing housing supply and demand. These developments suggest a critical need for targeted policies to ensure long-term housing stability for residents.",
-      "implications": "Policymakers should consider implementing stricter regulations on short-term rentals to protect the availability of long-term housing options. Additionally, expanding programs that convert affordable rentals into pathways for homeownership can empower families and stabilize communities. Collaboration between local governments and housing organizations is essential to develop comprehensive strategies that address the diverse needs of Colorado's residents.",
+      "summary": "Recent trends in Colorado's rental market indicate a significant decrease in rents, reaching the lowest levels in four years, while initiatives for affordable housing and rental registration are gaining momentum. Local governments are actively seeking solutions to address housing shortages, including deed-restricted units and regulations on short-term rentals. These developments highlight the need for a comprehensive approach to ensure housing stability and accessibility for all residents.",
+      "implications": "Policymakers should prioritize the expansion of affordable housing initiatives, such as deed-restricted units, to meet the needs of low- and moderate-income families. Additionally, implementing effective regulations on short-term rentals can help preserve long-term rental availability. Establishing a rental registration task force in Aurora and similar efforts across the state can enhance oversight and support tenant rights, ultimately fostering a more equitable housing environment.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
-        "CBS News",
         "Gunnison Country Times",
+        "Post Independent",
         "Westword",
-        "Nevada Current",
-        "Post Independent"
+        "Shopping Center Business",
+        "The Journal"
       ],
       "articles": [
         {
@@ -3487,25 +3487,25 @@
       ],
       "alert_count": 24,
       "regions": [
-        "Statewide",
-        "Colorado Springs",
         "Denver",
+        "Colorado Springs",
+        "Statewide",
         "Colorado"
       ],
-      "generated": "2026-12-15T23:27:43Z"
+      "generated": "2026-12-16T01:33:46Z"
     },
     {
       "title": "Addressing the Growing Homelessness Crisis in Colorado: Challenges and Opportunities",
       "policy_topic": "Homelessness",
-      "summary": "Recent developments in Colorado reveal a critical homelessness crisis, with shelters nearing full capacity and significant concerns about the conditions and funding of existing services. The closure of key shelters and protests from service workers highlight systemic issues that need urgent attention. Meanwhile, community initiatives demonstrate the potential for collaborative solutions to restore dignity and support for those experiencing homelessness.",
-      "implications": "Policymakers must prioritize increased funding and resources for homelessness services, ensuring that shelters meet health and safety standards. Additionally, fostering collaboration among local organizations can enhance service delivery and create sustainable pathways to stable housing. Immediate action is needed to address the impending shelter closures and improve conditions for both service providers and those they serve.",
+      "summary": "Recent developments in Colorado highlight the urgent need for effective homelessness policies, as shelters face closures and funding controversies arise. The situation is exacerbated by reports of inadequate living conditions in existing facilities and the struggle of service providers to meet the needs of vulnerable populations. Community initiatives are emerging, but systemic issues remain unaddressed.",
+      "implications": "Policymakers must prioritize increased funding for homelessness services and ensure that existing shelters meet health and safety standards. Collaborative efforts among local organizations should be strengthened to create a comprehensive support network for individuals experiencing homelessness. Additionally, innovative housing solutions and transitional programs must be developed to facilitate the movement of individuals from shelters to stable housing.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
-        "Denver7",
-        "KJCT News 8",
-        "Wisevoter",
         "The Grand Junction Daily Sentinel",
-        "9NEWS"
+        "Westword",
+        "KJCT",
+        "9NEWS",
+        "Denver7"
       ],
       "articles": [
         {
@@ -3625,26 +3625,26 @@
       ],
       "alert_count": 19,
       "regions": [
-        "Grand Junction",
+        "Colorado Springs",
         "Denver",
-        "Colorado",
+        "Grand Junction",
         "Statewide",
-        "Colorado Springs"
+        "Colorado"
       ],
-      "generated": "2026-12-15T23:27:45Z"
+      "generated": "2026-12-16T01:33:48Z"
     },
     {
-      "title": "Colorado's Housing Development Landscape: Opportunities and Challenges Ahead",
+      "title": "Navigating Colorado's Housing Development Landscape: Opportunities and Challenges Ahead",
       "policy_topic": "Construction & Permitting",
-      "summary": "Recent developments in Colorado's housing sector highlight both progress and challenges. The unveiling of a new affordable housing project in northwest Denver and significant state funding for Colorado Springs mark important steps toward meeting housing needs. However, a notable decline in single-family building permits raises concerns about future housing supply.",
-      "implications": "To sustain momentum in affordable housing initiatives, policymakers should prioritize streamlined permitting processes and explore innovative funding mechanisms. Additionally, addressing the impact of rising water fees on housing development will be crucial to ensure that new projects remain viable and affordable. Engaging local communities in development discussions can also enhance support and tailor solutions to specific regional needs.",
+      "summary": "Recent developments in Colorado highlight a significant push towards affordable housing, with new projects emerging in Denver and Colorado Springs supported by state funding. However, the decline in single-family building permits by nearly 43% since 2021 raises concerns about the overall housing supply and affordability. Additionally, rising water fees are influencing housing development decisions, complicating the landscape for future projects.",
+      "implications": "Policymakers should consider revising water fee structures to encourage more housing development while ensuring sustainability. Increased funding and support for affordable housing projects must continue to meet the growing demand, particularly in urban areas. Furthermore, strategies to stimulate single-family home construction should be prioritized to counteract the current decline in permits and enhance overall housing availability.",
       "related_data": "data/market/hud_lihtc_co.geojson",
       "sources": [
-        "The Business Journals",
-        "The Telluride Times",
-        "ColoradoBiz",
+        "Colorado Public Radio",
+        "Post Independent",
+        "Rocky Mountain Voice -",
         "Knoxville News Sentinel",
-        "Rocky Mountain Voice -"
+        "Denver Gazette"
       ],
       "articles": [
         {
@@ -3728,24 +3728,24 @@
       ],
       "alert_count": 13,
       "regions": [
-        "Statewide",
-        "Colorado Springs",
         "Denver",
+        "Colorado Springs",
+        "Statewide",
         "Colorado"
       ],
-      "generated": "2026-12-15T23:27:48Z"
+      "generated": "2026-12-16T01:33:51Z"
     },
     {
-      "title": "Navigating Zoning Overhauls in Colorado: Balancing Density and Community Concerns",
+      "title": "Navigating Zoning Overhauls: Balancing Housing Density and Community Concerns in Colorado",
       "policy_topic": "Zoning & Land Use",
-      "summary": "Recent discussions in Colorado highlight a growing tension between the need for increased housing density and community resistance to zoning changes. In Jefferson County, proposed zoning overhauls have sparked significant pushback from residents, while cities like Littleton and Colorado Springs grapple with the implications of anti-density measures and accessory dwelling unit (ADU) ordinances. As local governments seek to address housing shortages, the challenge remains to engage communities in meaningful dialogue about these changes.",
-      "implications": "Policymakers should prioritize transparent communication and community engagement to address resident concerns regarding zoning changes. Implementing pilot programs for ADUs and density increases could serve as a compromise to demonstrate the benefits of these policies. Additionally, local governments must consider legal frameworks that support innovative housing solutions while mitigating potential backlash from constituents.",
+      "summary": "Recent discussions in Colorado highlight a growing tension between the need for increased housing density and resident pushback against proposed zoning changes. In areas like Jefferson County and Littleton, local governments are grappling with the implications of anti-density measures while considering options such as accessory dwelling units (ADUs) to address housing shortages. As communities react to these proposals, the future of zoning regulations remains uncertain, impacting housing availability across the state.",
+      "implications": "Local governments should prioritize transparent communication with residents to address concerns regarding zoning changes and housing density. Policymakers must explore flexible zoning solutions, such as ADUs, that can accommodate community needs while promoting housing availability. Additionally, collaboration between municipalities and state-level agencies is essential to create cohesive strategies that balance development goals with community interests.",
       "related_data": "data/policy/prop123_jurisdictions.json",
       "sources": [
-        "Colorado Springs Gazette",
-        "CBS News",
-        "Arvada Press",
+        "AspenTimes.com",
+        "The Denver Post",
         "Denverite",
+        "Arvada Press",
         "PostIndependent.com"
       ],
       "articles": [
@@ -3812,12 +3812,12 @@
       ],
       "alert_count": 10,
       "regions": [
-        "Statewide",
-        "Colorado Springs",
         "Denver",
+        "Colorado Springs",
+        "Statewide",
         "Colorado"
       ],
-      "generated": "2026-12-15T23:27:51Z"
+      "generated": "2026-12-16T01:33:55Z"
     },
     {
       "title": "Affordable Housing Tool Evaluations \u2014 December 2026",
@@ -3866,13 +3866,13 @@
       "regions": [
         "National tool evaluation"
       ],
-      "generated": "2026-12-15T23:27:51Z"
+      "generated": "2026-12-16T01:33:55Z"
     },
     {
-      "title": "Infrastructure Funding Opportunities in Colorado: Balancing Sports and Environmental Needs",
+      "title": "Colorado's Infrastructure Funding: Balancing Public Investment and Environmental Needs",
       "policy_topic": "Infrastructure & Funding",
-      "summary": "Recent discussions in Colorado highlight a shift in infrastructure funding priorities, with Denver's mayor emphasizing that taxpayer money will not be allocated for a new Broncos stadium, while considering infrastructure investments. Additionally, La Junta has secured nearly $30 million in federal funding to address environmental concerns related to 'forever chemicals' in wastewater. These developments signal a potential reallocation of resources towards essential infrastructure projects that benefit public health and safety.",
-      "implications": "Policymakers should prioritize funding for critical infrastructure projects that address environmental issues and community needs over luxury developments. Stakeholders should explore public-private partnerships to enhance funding for sports facilities while ensuring that taxpayer dollars are directed towards sustainable and necessary infrastructure improvements. Furthermore, local governments should actively seek federal and state grants to support environmental remediation and infrastructure upgrades.",
+      "summary": "Recent statements from Denver's mayor indicate a shift towards prioritizing infrastructure funding over taxpayer money for a new Broncos stadium. Additionally, La Junta's receipt of nearly $30 million in federal funding highlights the state's commitment to addressing environmental concerns, specifically the filtration of 'forever chemicals' from wastewater. These developments suggest a growing focus on sustainable infrastructure investments in Colorado.",
+      "implications": "Policymakers should consider reallocating funds towards critical infrastructure projects that enhance public health and environmental safety, rather than luxury developments. Engaging with federal funding opportunities can further bolster local initiatives, ensuring communities receive necessary resources for sustainable growth. A strategic approach to infrastructure investment can foster long-term economic benefits while addressing pressing environmental issues.",
       "related_data": "data/policy/funding-watch-sources.json",
       "sources": [
         "CBS News",
@@ -3894,20 +3894,20 @@
       ],
       "alert_count": 2,
       "regions": [
-        "Statewide",
-        "Denver"
+        "Denver",
+        "Statewide"
       ],
-      "generated": "2026-12-15T23:27:53Z"
+      "generated": "2026-12-16T01:33:57Z"
     },
     {
-      "title": "Advancing Affordable Housing Initiatives in Colorado: Proposition 123 Progress",
+      "title": "Advancements in Affordable Housing Initiatives Under Proposition 123 in Colorado",
       "policy_topic": "Housing Policy",
-      "summary": "Recent developments in Colorado's housing policy highlight the opening of a 76-unit housing project in Fort Collins under Proposition 123, aimed at addressing the affordable housing crisis. Additionally, the Salida City Council's request for housing credits from Buena Vista underscores the collaborative efforts required to meet state commitments to affordable housing. These initiatives reflect a growing recognition of the need for innovative solutions to housing shortages across the state.",
-      "implications": "To further enhance the impact of Proposition 123, local governments should prioritize partnerships and resource-sharing agreements to maximize housing development across communities. Stakeholders must also advocate for additional funding and policy support at the state level to ensure sustainable growth in affordable housing projects. Continuous monitoring and evaluation of these initiatives will be essential to adapt strategies and meet the evolving needs of Colorado residents.",
+      "summary": "Recent developments in Colorado's housing policy include the opening of a 76-unit housing project in Fort Collins, funded by Proposition 123, aimed at addressing the affordable housing crisis. Additionally, the Salida City Council is actively seeking housing credits from Buena Vista to fulfill its commitments under the same proposition, highlighting collaborative efforts to enhance housing availability across municipalities.",
+      "implications": "These initiatives underscore the importance of inter-city collaboration in meeting housing demands and suggest a growing trend towards leveraging state-backed funding for local projects. Policymakers should consider expanding Proposition 123's framework to facilitate more partnerships and streamline the allocation of housing credits, ensuring that all communities can effectively contribute to and benefit from affordable housing solutions.",
       "related_data": "data/policy/prop123_jurisdictions.json",
       "sources": [
-        "ColoradoBiz",
-        "Ark Valley Voice"
+        "Ark Valley Voice",
+        "ColoradoBiz"
       ],
       "articles": [
         {
@@ -3925,10 +3925,10 @@
       ],
       "alert_count": 2,
       "regions": [
-        "Fort Collins",
-        "Colorado"
+        "Colorado",
+        "Fort Collins"
       ],
-      "generated": "2026-12-15T23:27:56Z"
+      "generated": "2026-12-16T01:33:59Z"
     }
   ],
   "stories": [
@@ -4286,8 +4286,14 @@
       "summary": {
         "text": "Navajo Nation President Buu Nygren grew up hauling groundwater home from a livestock windmill in Utah and digging holes in the frozen ground for outhouses in the winter, an experience shared by Native American communities throughout northern Arizona, where a third of homes lack running water.",
         "link": "https://nevadacurrent.com/2026/12/14/california-urges-colorado-river-settlement-for-arizona-tribes/",
-        "basis": "outlet"
-      }
+        "basis": "outlet",
+        "ai": {
+          "text": "California is urging a settlement regarding the Colorado River for tribes in Arizona.",
+          "from": "Navajo Nation President Buu Nygren grew up hauling groundwater home from a livestock windmill in Utah and digging holes in the frozen ground for outhouses in the winter, an experience shared by Native American communities throughout northern Arizona, where a third of homes lack running water.",
+          "model": "gpt-4o-mini"
+        }
+      },
+      "ai": "California is urging a settlement regarding the Colorado River for tribes in Arizona."
     },
     {
       "title": "The Thayer Group Releases Cooper Thayer\u2019s 2027 Colorado Housing Market Forecast",
@@ -17036,15 +17042,15 @@
     }
   ],
   "stories_meta": {
-    "generated": "2026-12-15T23:35:06Z",
-    "source_alerts": 6811,
-    "out_of_scope": 5989,
+    "generated": "2026-12-16T01:35:25Z",
+    "source_alerts": 6857,
+    "out_of_scope": 6035,
     "merged_duplicates": 93,
     "blocked_outlets": 1,
     "method": "One story per headline, newest first. Other-state news is left out. Places are matched against the 546 geographies in data/hna/geo-config.json; regions follow the county map in scripts/hna/build_ranking_index.py. Each publisher is looked up in data/alerts/outlet-register.json: checked outlets carry no tag, others are tagged \"Unverified outlet\" or \"Weak sourcing\", and documented imposter sites are left out."
   },
   "today": {
-    "as_of": "2026-12-15T16:27:58-0700",
+    "as_of": "2026-12-15T18:34:02-0700",
     "date": "2026-12-15",
     "since": "2026-12-14",
     "counts": {
@@ -17189,7 +17195,7 @@
     }
   },
   "agency": {
-    "checked": "2026-12-15T23:27:58Z",
+    "checked": "2026-12-16T01:34:02Z",
     "sources": [
       {
         "id": "chfa-news",
@@ -17464,20 +17470,6 @@
           "model": "gpt-4o-mini"
         }
       },
-      "https://news.google.com/rss/articles/CBMizgFBVV95cUxPU0o5d19Wemt1elpOUmcwcmRIWVZTZ21LV0pBVXhiVVFLRnNkSmh1eXJEWnd6V3pLYWlLUFo2TzRQeTI4VFZobU1ONVhvRlM0dmJ3SDhCTXlQLVNNRmNyTVpTeHRUNVJBME5OWnA0d1VObDY4N2E4Z3BDR1h0eHJmTVlGNklXaUl4Z1o1aHpVMHY2QW9HRnhrU3l2aTdMTTU2dkxoblpwN1huemJNdzdsM0RJdGN4aHVXR1llWElTY0ZPMlNOdE55N0VYSFpTdw?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMihwFBVV95cUxQYTVVbF9DQWV1RE1MVUtxUmRSdlBaM29vaklaelA3TU56dlAyNjM1dEJSdzlOOTk2WVcyT1R2aFRtTkh3NTVTbFF6LU4wSGNqQVpYckFkcF9WNUNteGNrQXRWU2RoZmZoeGwxYTZ2RXp2ak1vdWFmTEJpQ0VhSDdkVXdTc0dUOUU?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      },
       "https://news.google.com/rss/articles/CBMipAFBVV95cUxNbC1NVmNIMDJJUFU3cUhLNHBvT2tucDcyZ2hjRjNUazlEaG40R0hueWlaekpfZW9UcWRWelZlclBDVDdiU2ZhaVd1d0xJRDd1RVlMWkZUdXlBZ1RuUGtpemRDOTRkLXl5RWFaSEVkSk5ZemJxZFhIUjJwNHZ5dmtIXzdQY1JHRFo3NjFtMFBCMFNDMGpvRVVJTEJDUk9DT1lScEZtUQ?oc=5": {
         "text": "Single-family permitting activity continued to weaken through the first ten months of 2026, with all four regions recorded declines, reflecting ongoing challenges in the single-family housing marke\u2026",
         "link": "https://eyeonhousing.org/2026/12/single-family-permitting-declines-across-all-regions-through-october/",
@@ -17498,23 +17490,6 @@
           "model": "gpt-4o-mini"
         }
       },
-      "https://www.colorado.gov/governor/news/governor-polis-department-local-affairs-announced-accessory-dwelling-unit-grants-build-more": {
-        "text": "STATEWIDE \u2013 The Department of Local Affairs (DOLA)\u2019s Division of Local Government (DLG) awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program (ADUG), a program that will bring more affordable homes in existing neighborhoods with a smaller footprint.",
-        "link": "https://www.colorado.gov/governor/news/governor-polis-department-local-affairs-announced-accessory-dwelling-unit-grants-build-more",
-        "basis": "release",
-        "ai": {
-          "text": "The Department of Local Affairs awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program.",
-          "from": "STATEWIDE \u2013 The Department of Local Affairs (DOLA)\u2019s Division of Local Government (DLG) awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program (ADUG), a program that will bring more affordable homes in existing neighborhoods with a smaller footprint.",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQlluUk54X0lpZHlSZHlTVExlclhFd3RnZDhBMUFTOXVyR0pEMU9Ld3FfM2N4UTFqSDlGbU9YcmpwWmhJTG9WQW5xUjBpMmRKd2xUWDNSQlVkMnpUTW1XeEZnT1VsVXhMeFdUbFZ3bXcwSTlSM3hsUTNfY0VUWVl2UXlLVHFYelFNZUluTHlMRWlPWVlCaXBhejUwV3RQb2gxcVJoZDRJN2thaXMzcGM5Mmx2RTNvdw?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      },
       "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZnZsbVNQM2hxUjJXc1JITjZ6SWcxMmZhTm1aYk9nZkN6NEFGcTdFUG50Q2RybkQyOE1XbkFmYjladl9qR2VfVTcwbFNXdUJzNGZqMUg5ZXBQTWlDWGxtRV8tZzY4LUpjU25IRUp1UFdVaF9CaHIwQ1RHb3pIWWRzdW5oTWdEdzhUeDg2ZFpwb1ppekdYSEZtcXlELXFyUzR0TF9BRHUwSQ?oc=5": {
         "text": "Colorado's Department of Local Affairs is providing nearly $700,000 to fund construction of accessory dwelling units in six municipalities around the state.",
         "link": "https://www.coloradopolitics.com/2026/12/14/colorado-announces-700000-in-accessory-dwelling-unit-grants/",
@@ -17525,24 +17500,15 @@
           "model": "gpt-4o-mini"
         }
       },
-      "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSFJHU2p1MGt1OFF5WUtWS3ZjZWV0RHpGeXFrcy0xMHc4ZmROMjJBeFpBVUhFQmd1Q1NpcVRoMTZvUFFfTi1xUXhTVUFDVGMtQmxqd1NnODJNUFFFSlZjRGlZMXdwdFdKQ2pfcXc1LVBxOVo1dWFvbDhPUFkyc0IxcFJzbGdtZFEwcm5mRkpuSGVnZi1raGhBbw?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      },
       "https://news.google.com/rss/articles/CBMioAFBVV95cUxQUXVIdjRhX2ZGYjlCdGZpaGdEV25CVkxGSmczYlo4ZUU2SjAwd2ZrWXVabFdzVExZa1lIZzE2aG8xUW12MWVDWUx0S3VmbWh0NWhYRE5ZLVJMeThzckdHcTJGRnd0TVZqSHdpTWxzcTJ6REFQakV1eGtOVmRVVzFXR2JQWXhUWWpPdjR5RDlYdjdSa0JDUmNpMFotN3VZRjVR?oc=5": {
         "text": "Navajo Nation President Buu Nygren grew up hauling groundwater home from a livestock windmill in Utah and digging holes in the frozen ground for outhouses in the winter, an experience shared by Native American communities throughout northern Arizona, where a third of homes lack running water.",
         "link": "https://nevadacurrent.com/2026/12/14/california-urges-colorado-river-settlement-for-arizona-tribes/",
-        "basis": "outlet"
-      },
-      "https://news.google.com/rss/articles/CBMikwFBVV95cUxQdDNDZDZ1enVpcVdjeVNYY2x2dDE0YnRpOXBTTVdSenlvYU10RHJacE01YmEyWEpMMVh5VlJlb2ZzeWJRQURtQ3dpaTdnd1R6N2JCZ3dRNW50LUNybG5va09GUjJvTzlXckM2Ulp5WkZuSUlXZTRWYkR0TTdOQmt0YVRPejJFbU1IUnlaVzlneVJVbk0?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
+        "basis": "outlet",
+        "ai": {
+          "text": "California is urging a settlement regarding the Colorado River for tribes in Arizona.",
+          "from": "Navajo Nation President Buu Nygren grew up hauling groundwater home from a livestock windmill in Utah and digging holes in the frozen ground for outhouses in the winter, an experience shared by Native American communities throughout northern Arizona, where a third of homes lack running water.",
+          "model": "gpt-4o-mini"
+        }
       },
       "https://news.google.com/rss/articles/CBMijgFBVV95cUxPUWxWbkNZNThFSk9lb3owaW1RbFpZOGFkZVZuZTI3ajVWT0paWXFUQ3o4OWE0THVZeGVHNTVqZ0U0M3d5TW1HV2dGaGtlUU9BU29jOW8tZ2FsLTlWdW9IcHNyY2E2MlRDMUpSclZjVl9reXQyZ2tMUnItNkhhUDZrTDQzT2VLdDVxTzZZS2hR?oc=5": {
         "text": "The University of Colorado Boulder is facing scrutiny from the U.S. Department of Housing and Urban Development over alleged violations of the Fair Housing Act.",
@@ -17912,6 +17878,34 @@
           "model": "gpt-4o-mini"
         }
       },
+      "https://news.google.com/rss/articles/CBMizgFBVV95cUxPU0o5d19Wemt1elpOUmcwcmRIWVZTZ21LV0pBVXhiVVFLRnNkSmh1eXJEWnd6V3pLYWlLUFo2TzRQeTI4VFZobU1ONVhvRlM0dmJ3SDhCTXlQLVNNRmNyTVpTeHRUNVJBME5OWnA0d1VObDY4N2E4Z3BDR1h0eHJmTVlGNklXaUl4Z1o1aHpVMHY2QW9HRnhrU3l2aTdMTTU2dkxoblpwN1huemJNdzdsM0RJdGN4aHVXR1llWElTY0ZPMlNOdE55N0VYSFpTdw?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-15",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMihwFBVV95cUxQYTVVbF9DQWV1RE1MVUtxUmRSdlBaM29vaklaelA3TU56dlAyNjM1dEJSdzlOOTk2WVcyT1R2aFRtTkh3NTVTbFF6LU4wSGNqQVpYckFkcF9WNUNteGNrQXRWU2RoZmZoeGwxYTZ2RXp2ak1vdWFmTEJpQ0VhSDdkVXdTc0dUOUU?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-15",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQlluUk54X0lpZHlSZHlTVExlclhFd3RnZDhBMUFTOXVyR0pEMU9Ld3FfM2N4UTFqSDlGbU9YcmpwWmhJTG9WQW5xUjBpMmRKd2xUWDNSQlVkMnpUTW1XeEZnT1VsVXhMeFdUbFZ3bXcwSTlSM3hsUTNfY0VUWVl2UXlLVHFYelFNZUluTHlMRWlPWVlCaXBhejUwV3RQb2gxcVJoZDRJN2thaXMzcGM5Mmx2RTNvdw?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-15",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSFJHU2p1MGt1OFF5WUtWS3ZjZWV0RHpGeXFrcy0xMHc4ZmROMjJBeFpBVUhFQmd1Q1NpcVRoMTZvUFFfTi1xUXhTVUFDVGMtQmxqd1NnODJNUFFFSlZjRGlZMXdwdFdKQ2pfcXc1LVBxOVo1dWFvbDhPUFkyc0IxcFJzbGdtZFEwcm5mRkpuSGVnZi1raGhBbw?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-15",
+        "sure": true
+      },
       "https://news.google.com/rss/articles/CBMizwFBVV95cUxPcjl1RXJiaWZjRjVJdXRJdjBVUkFxNE9tVVY2RnBLdUY4eW9QU1pjTDNBSkxKRGdMXzFCT3loeTVFVjhkanJHVmNrSU1hYl9OMnNVcDBPa0hMbXBkeXpJRHhBcFdWS0M1c3lGQmotaDZCVm9TYXFBTHljZ3Y3bm9IdzY4clBjSldJQVpTQ2U4NEsxRlJBYTlRdmFTUE1DcE5mMUlJNnFoOXZKa2MyYzFaMFlmYmlZSmRpVVJGdklLaVd3YU9rUzVBTk5IakhEYWc?oc=5": {
         "text": "",
         "link": "",
@@ -17962,6 +17956,13 @@
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZHZ1b0VnT01LVlFkTFZPSXhRZjUtd0tOTDNSN3JYRU9MbFM4cUxyZWtFbzhLZVdES3QydEJfdEJoNWl2VjlUTEczbXgteXN1cUQ2S0ZLVEgtdTZFXzk0V1lPZG54bEZ1X29pMUFNZ2pvVXBabk1fMXJiY3JPdWd1XzlUcVktOW00LXo1bjEtbGRZVUZL?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-15",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMikwFBVV95cUxQdDNDZDZ1enVpcVdjeVNYY2x2dDE0YnRpOXBTTVdSenlvYU10RHJacE01YmEyWEpMMVh5VlJlb2ZzeWJRQURtQ3dpaTdnd1R6N2JCZ3dRNW50LUNybG5va09GUjJvTzlXckM2Ulp5WkZuSUlXZTRWYkR0TTdOQmt0YVRPejJFbU1IUnlaVzlneVJVbk0?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
@@ -18387,6 +18388,16 @@
         "basis": "not found",
         "checked": "2026-12-15",
         "sure": true
+      },
+      "https://www.colorado.gov/governor/news/governor-polis-department-local-affairs-announced-accessory-dwelling-unit-grants-build-more": {
+        "text": "STATEWIDE \u2013 The Department of Local Affairs (DOLA)\u2019s Division of Local Government (DLG) awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program (ADUG), a program that will bring more affordable homes in existing neighborhoods with a smaller footprint.",
+        "link": "https://www.colorado.gov/governor/news/governor-polis-department-local-affairs-announced-accessory-dwelling-unit-grants-build-more",
+        "basis": "release",
+        "ai": {
+          "text": "The Department of Local Affairs awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program.",
+          "from": "STATEWIDE \u2013 The Department of Local Affairs (DOLA)\u2019s Division of Local Government (DLG) awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program (ADUG), a program that will bring more affordable homes in existing neighborhoods with a smaller footprint.",
+          "model": "gpt-4o-mini"
+        }
       }
     }
   }
