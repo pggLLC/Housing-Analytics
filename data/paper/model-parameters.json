@@ -1,5 +1,5 @@
 {
-  "extracted_at_commit": "43e2d13be9",
+  "extracted_at_commit": "0ebc17c6fc",
   "ranking": {
     "source_file": "scripts/hna/build_ranking_index.py",
     "axis_weights": {

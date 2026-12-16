@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-16T01:38:38.820854Z",
+  "generated": "2026-12-16T02:01:32.967899Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1024167
+      "bytes": 1024193
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -5839,7 +5839,7 @@
     "data/hna/source/lodes_primary_jobs.json": {
       "featureCount": 64,
       "placeholder": false,
-      "bytes": 107886
+      "bytes": 123391
     },
     "data/hna/source/sdo_muni_households.json": {
       "featureCount": 0,
@@ -8614,7 +8614,7 @@
     "data/hna/workforce-need.json": {
       "featureCount": 64,
       "placeholder": false,
-      "bytes": 358727
+      "bytes": 410885
     },
     "data/hna/zhvi-place-crosswalk.json": {
       "featureCount": 0,

@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-16T01:37:48.252Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-16T02:01:00.386Z. Do not edit by hand.
 
 ---
 
@@ -1259,7 +1259,7 @@
 | `data/hna/source/census2020_tenure.json` | 55.0 KB | ✅ | — |
 | `data/hna/source/census_age_2010_2020.json` | 170.9 KB | ✅ | — |
 | `data/hna/source/colorado_vital_rates.json` | 4.6 KB | ✅ | — |
-| `data/hna/source/lodes_primary_jobs.json` | 105.4 KB | ✅ | — |
+| `data/hna/source/lodes_primary_jobs.json` | 120.5 KB | ✅ | — |
 | `data/hna/source/sdo_muni_households.json` | 123.2 KB | ✅ | — |
 | `data/hna/source/sdo_sources.json` | 504 B | ✅ | — |
 | `data/hna/summary/08.json` | 3.6 KB | ✅ | — |
@@ -1814,7 +1814,7 @@
 | `data/hna/transit-zone-map.json` | 439.9 KB | ✅ | — |
 | `data/hna/vacancy-status.json` | 458.0 KB | ✅ | — |
 | `data/hna/workforce-ami-crosswalk.json` | 59.6 KB | ✅ | — |
-| `data/hna/workforce-need.json` | 350.3 KB | ✅ | — |
+| `data/hna/workforce-need.json` | 401.3 KB | ✅ | — |
 | `data/hna/zhvi-place-crosswalk.json` | 48.0 KB | ✅ | — |
 | `data/home-snapshot.json` | 2.1 KB | ✅ | — |
 | `data/hud-fmr-income-limits.json` | 100.3 KB | ✅ | — |
@@ -2903,7 +2903,7 @@
 | `tests/test_transit_stop_selection.py` | 16.1 KB |
 | `tests/test_transit_stops_statewide.py` | 24.1 KB |
 | `tests/test_upstream_schema_check.py` | 7.7 KB |
-| `tests/test_workforce_need.py` | 8.7 KB |
+| `tests/test_workforce_need.py` | 10.1 KB |
 
 ---
 
