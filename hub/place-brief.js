@@ -29,8 +29,15 @@
     var c = cache[g] = { ready: false, err: null };
     var hna = global.LAB_HNA_LOAD ? global.LAB_HNA_LOAD(g)
       : Promise.all([getJson('data/hna/jurisdiction-metrics-digest/' + g + '.json'), getJson('data/hna/summary/' + g + '.json')]);
-    Promise.all([hna, getJson('data/hna/projections/' + g + '.json'), getJson('data/co_ami_gap_by_county.json')]).then(function (r) {
+    // The 10-year count's other files (vacancy by status, CHAS tiers, the county's tax credit list) are optional: one
+    // that fails leaves its part out, named as missing, and the summary still opens.
+    var opt = function (f) { return getJson(f).catch(function () { return null; }); };
+    Promise.all([hna, getJson('data/hna/projections/' + g + '.json'), getJson('data/co_ami_gap_by_county.json'),
+      opt('data/hna/vacancy-status.json'), opt('data/hna/chas_affordability_gap.json'), opt('data/hna/lihtc/' + g + '.json')]).then(function (r) {
       c.digest = r[0][0]; c.summary = r[0][1]; c.proj = r[1];
+      c.vac = r[3] && r[3].geographies ? r[3].geographies[g] || null : null;
+      c.chas = r[4] && r[4].counties ? r[4].counties[g] || null : null;
+      c.credits = r[5] && r[5].features ? r[5].features : null;
       var cs = r[2].counties; cs = Array.isArray(cs) ? cs : Object.keys(cs).map(function (k) { return cs[k]; });
       c.gap = cs.filter(function (x) { return x.fips === g; })[0] || null;
       c.ready = true; Shell.render();
@@ -72,6 +79,7 @@
       '<a href="#/place/' + esc(g) + '/dola">State check</a> tab.</p>';
   }
   var CHAS_URL = 'https://www.huduser.gov/portal/datasets/cp.html', SDO_URL = 'https://demography.dola.colorado.gov/', HUD_URL = 'https://www.huduser.gov/portal/datasets/il.html';
+  var DOLA_GUIDE = 'https://drive.google.com/file/d/1Q9-tcf1Yey6GGzvbwMROtrNYLjVG9-QY/view', CHFA_URL = 'https://www.chfainfo.com/rental-housing/housing-credit';
 
   function html(g, entryLabel) {
     var c = load(g);
@@ -107,9 +115,35 @@
       sdo: '<a href="' + SDO_URL + '">State Demography Office forecast, 2025</a>', hud: '<a href="' + HUD_URL + '">HUD FY2026 income limits</a>'
     };
 
+    // COHO's complete 10-year count (paul 15 Dec 2026, "fix coho"; site/hna-dola.js tenYear): growth, today's shortage,
+    // homes that wear out and tax credit rentals whose rent limits may end, each with its own renter and owner split.
+    // It needs the forecast's 2026 and 2036 values like the growth-only figure it replaces; without them, or without the
+    // CHAS tiers keep-up splits by, the summary falls back to that figure.
+    var D = global.LabHnaDola, ts = hn.tenure_split || {};
+    var T = D && D.tenYear && grow10 != null ? D.tenYear({ series: ts.incremental_units_needed_tenure_adjusted, baseYear: c.proj.baseYear,
+      replacement: (hn.replacement || {}).cumulative_units, ownerShare: ts.owner_share, profile: a, vac: c.vac, chas: c.chas,
+      credits: c.credits ? D.rentLimitsEnding(c.credits, null, 2026, 2036) : null, from: 2026, to: 2036 }) : null;
+    if (T && !T.parts.growth) T = null;
+    S.dola = '<a href="' + DOLA_GUIDE + '">DOLA Housing Needs Assessment Guide, pp. 42–46</a>';
+    S.chfa = '<a href="' + CHFA_URL + '">CHFA tax credit properties</a>';
+    var PART = { growth: 'growth', shortToday: 'today’s shortage', wearOut: 'homes that wear out', rentLimits: 'tax credit rent limits that may end' };
+    var tenParts = function () {
+      var P = T.parts, b = [];
+      if (!P.growth.decline) b.push(num(P.growth.total) + ' for new households');
+      if (P.shortToday) b.push(num(P.shortToday.total) + ' short today');
+      if (P.wearOut) b.push(num(P.wearOut.total) + ' to replace homes that wear out');
+      if (P.rentLimits && P.rentLimits.total > 0) b.push(num(P.rentLimits.total) + ' tax credit rentals whose rent limits may end');
+      return b.length > 1 ? b.slice(0, -1).join(', ') + ' and ' + b[b.length - 1] : b.join('');
+    };
+    var tenMissing = function () { return T.missing.length ? ' Not counted, because its file did not load: ' + T.missing.map(function (k) { return PART[k]; }).join(', ') + '.' : ''; };
+    var tenDecline = !!(T && T.parts.growth.decline);
+
     // 1. Five things to know: three for renters, two for owners, each a full sentence with its years.
     var f = [];
-    if (grow10 == null) f.push('<strong>The forecast file has no 2026 to 2036 homes-needed figure for ' + esc(short) + '</strong>, so this summary gives none. The <a href="#/place/' + esc(g) + '/future">Where it’s heading</a> chapter shows what the forecast has (' + S.sdo + ').');
+    if (T) f.push(tenDecline
+      ? '<strong>' + esc(short) + '’s forecast has fewer households in 2036 than today</strong>, so growth adds no homes. About ' + about(T.total) + ' are still needed from 2026 to 2036: ' + tenParts() + '.' + tenMissing() + ' (' + S.sdo + '; ' + S.acs + '; COHO estimate.)'
+      : '<strong>' + esc(short) + ' needs about ' + about(T.total) + ' more homes from 2026 to 2036</strong>: ' + tenParts() + '. About ' + about(T.renter) + ' are rentals and ' + about(T.owner) + ' owner homes.' + tenMissing() + ' (' + S.sdo + '; ' + S.acs + '; COHO estimate.)');
+    else if (grow10 == null) f.push('<strong>The forecast file has no 2026 to 2036 homes-needed figure for ' + esc(short) + '</strong>, so this summary gives none. The <a href="#/place/' + esc(g) + '/future">Where it’s heading</a> chapter shows what the forecast has (' + S.sdo + ').');
     else f.push(decline
       ? '<strong>' + esc(short) + '’s forecast has fewer households in 2036 than today</strong>, so growth adds no homes.' + (lost10 != null ? ' About ' + about(lost10) + ' homes will still need replacing as they wear out' : noRep) + ' (' + S.sdo + '; COHO estimate).'
       : '<strong>' + esc(short) + ' needs about ' + about(need10) + ' more homes from 2026 to 2036</strong>: ' + num(grow10) + ' for new households' + (lost10 != null ? ' and ' + num(lost10) + ' to replace homes that wear out.' : '.' + noRep) +
@@ -145,18 +179,39 @@
       '</div></div><p class="note">Renter and owner figures come from different surveys and years; each names its own.</p>';
 
     // 3. Homes needed: one headline, its parts, the other counts in a fold.
+    var hhTxt = fin(hh26) && fin(hh36) ? num(Math.abs(hh36 - hh26)) + ' ' : '';
+    var tenList = function () {
+      var P = T.parts, li = [];
+      if (!P.growth.decline) li.push(num(P.growth.total) + ' for ' + hhTxt + 'new households, with room for people to move: ' + num(P.growth.renter) + ' rentals and ' + num(P.growth.owner) + ' owner homes.');
+      if (P.shortToday) li.push(num(P.shortToday.total) + ' short today: one home for every two overcrowded homes (' + num(P.shortToday.crowded) + '), plus ' + num(P.shortToday.total - P.shortToday.crowded) +
+        ' to bring vacancy to 5% for rent and 2% for sale, seasonal homes left out. This is DOLA’s catch-up (' + S.dola + ').');
+      if (P.wearOut) li.push(num(P.wearOut.total) + ' to replace homes that wear out or are torn down.');
+      if (P.rentLimits) li.push(P.rentLimits.total > 0
+        ? num(P.rentLimits.total) + ' tax credit rentals whose rent limits may end. They reach 30 years after opening (HUD’s placed-in-service year) between 2026 and 2036, the usual earliest end (15 years of compliance plus 15 of extended use). Many Colorado agreements run longer, so this is the most that could end. Keeping them affordable usually costs less than building new (' + S.chfa + ').'
+        : 'No tax credit rental here reaches 30 years, the usual earliest end of its rent limits, between 2026 and 2036 (' + S.chfa + ').');
+      if (P.rentLimits && P.rentLimits.undatedUnits) li.push('Not counted: ' + num(P.rentLimits.undatedUnits) + ' tax credit homes in ' + num(P.rentLimits.undated.length) + (P.rentLimits.undated.length === 1 ? ' property' : ' properties') + ' (' + P.rentLimits.undated.slice(0, 3).map(function (u) { return esc(u.name); }).join(', ') + (P.rentLimits.undated.length > 3 ? ' and others' : '') + ') have no opening year in HUD’s list, so whether their limits reach 30 years in this window is not known (' + S.chfa + ').');
+      if (T.missing.length) li.push(tenMissing().trim());
+      return '<ul>' + li.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    };
     out += '<h2>Homes needed, 2026 to 2036</h2>' +
-      (grow10 == null ? '<p>The forecast file has no 2026 to 2036 figure for ' + esc(short) + '.</p>'
+      (T ? (tenDecline
+        ? '<p><strong>' + esc(short) + '’s forecast has ' + hhTxt + 'fewer households in 2036.</strong> Growth adds no homes, and a falling forecast does not ease today’s shortage. About ' + about(T.total) + ' homes are still needed, about ' + about(T.renter) + ' of them rentals.</p>'
+        : '<p><strong>About ' + about(T.total) + ' more homes</strong>, about ' + about(T.renter) + ' rentals and ' + about(T.owner) + ' owner homes.' + (grow20 > 0 ? ' Over 20 years, 2024 to 2044, the figure is about ' + about(grow20) + ', counting resident growth and workers who commute in and might move closer.' : '') + '</p>') + tenList()
+      : grow10 == null ? '<p>The forecast file has no 2026 to 2036 figure for ' + esc(short) + '.</p>'
       : decline ? '<p><strong>' + esc(short) + '’s forecast has ' + (fin(hh26) && fin(hh36) ? num(Math.abs(hh36 - hh26)) + ' ' : '') + 'fewer households in 2036.</strong> Growth adds no homes' + (lost10 != null ? '; about ' + about(lost10) + ' still need replacing as they wear out.' : '.' + noRep) + '</p>'
-        : '<p><strong>About ' + about(need10) + ' more homes</strong>' + (grow20 ? '. Over 20 years, 2024 to 2044, the figure is about ' + about(grow20) + ', counting workers who commute in and might move closer.' : '.') + '</p>' +
+        : '<p><strong>About ' + about(need10) + ' more homes</strong>' + (grow20 > 0 ? '. Over 20 years, 2024 to 2044, the figure is about ' + about(grow20) + ', counting workers who commute in and might move closer.' : '.') + '</p>' +
           '<ul><li>' + num(grow10) + ' for ' + (fin(hh26) && fin(hh36) ? num(hh36 - hh26) + ' ' : '') + 'new households, with room for people to move.</li>' +
           (lost10 != null ? '<li>' + num(lost10) + ' to replace homes that wear out or are torn down.</li>' : '<li>' + noRep.trim() + '</li>') +
           (ownShare != null ? '<li>About ' + about(need10 * ownShare) + ' owner homes and ' + about(need10 * (1 - ownShare)) + ' rental homes, if new households own and rent like today’s.</li>' : '') + '</ul>') +
       stateLine(short, g) +
-      (short30 > 0 ? '<p><strong>On top of that, today’s shortage:</strong> at least ' + num(short30) + ' rental homes for renter households at 30% of area median income or less (renters only). It is a minimum: it assumes every home priced for them goes to them.</p>' : '') +
+      (short30 > 0 ? (T
+        ? '<p><strong>Separately, the lowest-income renters:</strong> at least ' + num(short30) + ' renter households at 30% of area median income or less have no rental priced for what they can pay (renters only). It is not added above, because rent help can close part of it. It is a minimum: it assumes every home priced for them goes to them.</p>'
+        : '<p><strong>On top of that, today’s shortage:</strong> at least ' + num(short30) + ' rental homes for renter households at 30% of area median income or less (renters only). It is a minimum: it assumes every home priced for them goes to them.</p>') : '') +
       '<details class="pb-fold"><summary>How this works, and other ways to count</summary><ul>' +
-        '<li>We take the forecast’s new households and add enough homes to leave about 5 in every 100 empty so people can move, then add homes lost to age (yearly loss rates by building age, from the Census year-built count).</li>' +
-        (grow20 ? '<li>Over 20 years, 2024–2044: ' + num(grow20) + ' homes, resident growth plus workers who commute in and might move closer (the Overview’s headline).</li>' : '') +
+        (T ? '<li>Four parts, added: the forecast’s new households with room for 5% of rentals and 2% of owner homes to stand empty; today’s shortage by DOLA’s method; homes lost to age (yearly loss rates by building age, from the Census year-built count); and tax credit rentals reaching 30 years (CHFA’s property list). Each part is split into rentals and owner homes its own way; expiring rent limits are all rentals.</li>' +
+          '<li>Workers who commute in and might move closer are not in this count: they are in the 20-year figure. A worker counted here and in a neighboring county would be counted twice.</li>'
+        : '<li>We take the forecast’s new households and add enough homes to leave about 5 in every 100 empty so people can move, then add homes lost to age (yearly loss rates by building age, from the Census year-built count).</li>') +
+        (grow20 > 0 ? '<li>Over 20 years, 2024–2044: ' + num(grow20) + ' homes, resident growth plus workers who commute in and might move closer (the Overview’s headline).</li>' : '') +
         '<li>DOLA’s local-assessment method, 2024–2034: on the <a href="#/place/' + esc(g) + '/dola">State check</a> tab.</li>' +
         '<li>Low and high growth: the <a href="#/places/scenario?g=' + esc(g) + '">scenario builder</a>.</li>' +
       '</ul></details>';
