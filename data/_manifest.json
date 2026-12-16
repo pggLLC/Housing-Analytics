@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-16T03:35:47.752Z",
+    "generated_at": "2026-12-16T04:51:38.211Z",
     "root": "data/",
-    "file_count": 2027,
-    "total_size_bytes": 251787758,
+    "file_count": 2028,
+    "total_size_bytes": 252332821,
     "kinds": {
-      "json": 1978,
+      "json": 1979,
       "geojson": 35,
       "csv": 14
     }
@@ -22743,7 +22743,7 @@
       "path": "hna/place-od-flows.json",
       "kind": "json",
       "size_bytes": 82572,
-      "mtime": "2026-12-02T03:44:22.150Z",
+      "mtime": "2026-12-16T04:51:36.511Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -37476,6 +37476,23 @@
       "primary_array_first_keys": null
     },
     {
+      "path": "market/acs_rent_by_bedrooms_co.json",
+      "kind": "json",
+      "size_bytes": 427349,
+      "mtime": "2026-12-16T04:51:36.428Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "tracts",
+        "counties",
+        "places"
+      ],
+      "key_count": 4,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
+    },
+    {
       "path": "market/acs_renter_bedrooms_co.json",
       "kind": "json",
       "size_bytes": 176360,
@@ -38692,14 +38709,15 @@
     {
       "path": "market/lodes_tract_od_co.json",
       "kind": "json",
-      "size_bytes": 14769927,
-      "mtime": "2026-12-02T03:44:22.184Z",
+      "size_bytes": 14887641,
+      "mtime": "2026-12-16T04:51:36.545Z",
       "shape": "object",
       "keys": [
         "meta",
-        "pairs"
+        "pairs",
+        "out_of_state"
       ],
-      "key_count": 2,
+      "key_count": 3,
       "primary_array_key": "pairs",
       "primary_array_length": 459755,
       "primary_array_first_keys": [
