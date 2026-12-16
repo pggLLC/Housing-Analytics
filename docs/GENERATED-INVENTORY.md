@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-16T05:26:17.748Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-16T05:55:01.562Z. Do not edit by hand.
 
 ---
 
@@ -98,11 +98,11 @@
 
 ## Data Files (`data/**/*.json`)
 
-1981 JSON files found.
+1982 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 1000.6 KB | ✅ | — |
+| `data/_manifest.json` | 1001.0 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -1826,7 +1826,7 @@
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 438.6 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 11.3 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
-| `data/manifest.json` | 251.7 KB | ✅ | — |
+| `data/manifest.json` | 251.8 KB | ✅ | — |
 | `data/market/aamd-denver-vacancy.json` | 2.2 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_older_rentals_co.json` | 836.4 KB | ✅ | — |
@@ -1849,6 +1849,7 @@
 | `data/market/chas_tract_co.json` | 3.43 MB | ✅ | — |
 | `data/market/chfa_apartment_survey_co.json` | 20.1 KB | ✅ | — |
 | `data/market/chfa_older_renter_demand_co.json` | 175.4 KB | ✅ | — |
+| `data/market/chfa_planned_tax_credit_co.json` | 42.3 KB | ✅ | — |
 | `data/market/chfa_programs_co.json` | 3.8 KB | ✅ | — |
 | `data/market/chfa_renter_demand_co.json` | 153.5 KB | ✅ | — |
 | `data/market/climate_hazards_co.json` | 2.6 KB | ✅ | — |
@@ -2088,7 +2089,7 @@
 
 ## Test Files
 
-816 test files found.
+817 test files found.
 
 | File | Size |
 |------|------|
@@ -2608,6 +2609,7 @@
 | `test/place-profile-format.test.mjs` | 7.8 KB |
 | `test/places-hub-port.test.js` | 9.5 KB |
 | `test/planned-sources-are-not-unknown.test.js` | 8.1 KB |
+| `test/planned-tax-credit-homes.test.js` | 10.4 KB |
 | `test/pma-affordable-supply-label.test.js` | 3.2 KB |
 | `test/pma-affordable-supply-units.test.js` | 9.5 KB |
 | `test/pma-barrier-data.test.js` | 6.8 KB |

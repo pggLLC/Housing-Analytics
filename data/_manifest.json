@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-16T05:27:02.301Z",
+    "generated_at": "2026-12-16T05:55:34.095Z",
     "root": "data/",
-    "file_count": 2029,
-    "total_size_bytes": 252348204,
+    "file_count": 2030,
+    "total_size_bytes": 252391645,
     "kinds": {
-      "json": 1980,
+      "json": 1981,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-16T05:26:57.843Z",
+      "mtime": "2026-12-16T05:55:30.519Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -37414,8 +37414,8 @@
     {
       "path": "manifest.json",
       "kind": "json",
-      "size_bytes": 257692,
-      "mtime": "2026-12-16T04:52:20.964Z",
+      "size_bytes": 257824,
+      "mtime": "2026-12-16T05:55:01.520Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -37844,6 +37844,28 @@
       "primary_array_key": "size_values",
       "primary_array_length": 6,
       "primary_array_first_keys": null
+    },
+    {
+      "path": "market/chfa_planned_tax_credit_co.json",
+      "kind": "json",
+      "size_bytes": 43309,
+      "mtime": "2026-12-16T05:54:01.903Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "projects",
+        "already_on_list"
+      ],
+      "key_count": 3,
+      "primary_array_key": "already_on_list",
+      "primary_array_length": 68,
+      "primary_array_first_keys": [
+        "name",
+        "city",
+        "year",
+        "stage",
+        "why"
+      ]
     },
     {
       "path": "market/chfa_programs_co.json",
@@ -39680,7 +39702,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-16T05:27:00.123Z",
+      "mtime": "2026-12-16T05:55:32.280Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39704,7 +39726,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-16T05:26:59.595Z",
+      "mtime": "2026-12-16T05:55:31.841Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
