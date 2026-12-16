@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-16T02:25:44.510Z",
+    "generated_at": "2026-12-16T04:51:38.211Z",
     "root": "data/",
-    "file_count": 2027,
-    "total_size_bytes": 251787757,
+    "file_count": 2028,
+    "total_size_bytes": 252332821,
     "kinds": {
-      "json": 1978,
+      "json": 1979,
       "geojson": 35,
       "csv": 14
     }
@@ -14,8 +14,8 @@
     {
       "path": "_qa-status.json",
       "kind": "json",
-      "size_bytes": 7517,
-      "mtime": "2026-12-15T13:08:24.181Z",
+      "size_bytes": 7518,
+      "mtime": "2026-12-16T03:34:43.305Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-16T02:01:27.545Z",
+      "mtime": "2026-12-16T03:35:42.719Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -1328,7 +1328,7 @@
       "path": "co-demographics.json",
       "kind": "json",
       "size_bytes": 3085,
-      "mtime": "2026-11-15T14:54:10.122Z",
+      "mtime": "2026-12-16T03:34:43.393Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -6662,7 +6662,7 @@
       "path": "discovery-reports/latest.json",
       "kind": "json",
       "size_bytes": 311230,
-      "mtime": "2026-12-15T13:08:24.299Z",
+      "mtime": "2026-12-16T03:34:43.433Z",
       "shape": "object",
       "keys": [
         "scanTimestamp",
@@ -22743,7 +22743,7 @@
       "path": "hna/place-od-flows.json",
       "kind": "json",
       "size_bytes": 82572,
-      "mtime": "2026-12-02T03:44:22.150Z",
+      "mtime": "2026-12-16T04:51:36.511Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -37415,7 +37415,7 @@
       "path": "manifest.json",
       "kind": "json",
       "size_bytes": 257559,
-      "mtime": "2026-12-15T13:09:44.856Z",
+      "mtime": "2026-12-16T03:34:43.780Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -37469,6 +37469,23 @@
         "counties",
         "places",
         "tracts"
+      ],
+      "key_count": 4,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
+    },
+    {
+      "path": "market/acs_rent_by_bedrooms_co.json",
+      "kind": "json",
+      "size_bytes": 427349,
+      "mtime": "2026-12-16T04:51:36.428Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "tracts",
+        "counties",
+        "places"
       ],
       "key_count": 4,
       "primary_array_key": null,
@@ -38692,14 +38709,15 @@
     {
       "path": "market/lodes_tract_od_co.json",
       "kind": "json",
-      "size_bytes": 14769927,
-      "mtime": "2026-12-02T03:44:22.184Z",
+      "size_bytes": 14887641,
+      "mtime": "2026-12-16T04:51:36.545Z",
       "shape": "object",
       "keys": [
         "meta",
-        "pairs"
+        "pairs",
+        "out_of_state"
       ],
-      "key_count": 2,
+      "key_count": 3,
       "primary_array_key": "pairs",
       "primary_array_length": 459755,
       "primary_array_first_keys": [
@@ -39646,7 +39664,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-16T02:01:28.988Z",
+      "mtime": "2026-12-16T03:35:45.096Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39670,7 +39688,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-16T02:01:28.646Z",
+      "mtime": "2026-12-16T03:35:44.520Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",

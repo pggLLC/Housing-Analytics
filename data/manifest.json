@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-16T03:10:33.319303Z",
+  "generated": "2026-12-16T04:51:42.762311Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1024193
+      "bytes": 1024627
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -8686,6 +8686,11 @@
       "placeholder": false,
       "bytes": 856439
     },
+    "data/market/acs_rent_by_bedrooms_co.json": {
+      "featureCount": 64,
+      "placeholder": false,
+      "bytes": 427349
+    },
     "data/market/acs_renter_bedrooms_co.json": {
       "featureCount": 64,
       "placeholder": false,
@@ -8999,7 +9004,7 @@
     "data/market/lodes_tract_od_co.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 14769927
+      "bytes": 14887641
     },
     "data/market/market-direction.json": {
       "featureCount": 64,
