@@ -1711,7 +1711,7 @@
       lastUpdated: '2026-12-16',
       maintenance: 'curated',
       maintenanceNote: 'Built by scripts/market/build_acs_tract_renter_income.py from the Census table-based summary file; rebuild when the next 5-year release is out.',
-      updateFrequency: 'Annual (ACS 5-year release)',
+      updateFrequency: 'Rebuilt by hand when the Census publishes the next ACS 5-year release',
       maxAgeDays: null,
       geoUnit: 'Census tract',
       coverage: 'Colorado',
