@@ -1696,7 +1696,7 @@
       geoUnit: 'Survey market area',
       coverage: '18 Colorado market areas outside the seven-county Denver/Boulder metro',
       features: 18,
-      description: 'Vacancy, average and median rent and units surveyed at stabilized market-rate apartments in each of the survey’s 18 market areas, with eight quarters of vacancy and CHFA’s count of tax credit homes in each area. Market-rate only: the survey leaves out affordable, age-restricted and employee housing. The market area tool shows it, dated, beside CHFA’s capture rate.',
+      description: 'Vacancy, average and median asking rent (before concessions; utilities not tracked) and units surveyed at stabilized market-rate apartments in each of the survey’s 18 market areas, with eight quarters of vacancy and CHFA’s count of tax credit homes in each area. Market-rate only: the survey leaves out affordable, age-restricted and employee housing. The market area tool shows it, dated, beside CHFA’s capture rate.',
       tags: ['vacancy', 'rents', 'chfa', 'market-rate', 'hand-captured'],
       apiEndpoint: null
     },
