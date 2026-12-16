@@ -104,16 +104,27 @@ the per-tier breakdown for renderer disclosure.
 
 ### 3. Rent Pressure (15%)
 
-Measures the gap between market rent and the affordable rent threshold.
-If market rents substantially exceed affordable rents, demand is unmet.
+Measures the gap between market rent and the rent a 60% AMI tax credit home
+may charge, bedroom to bedroom and gross to gross (COHO methods review,
+item 3). Both sides include utilities.
 
 ```
-affordableRent = (AMI × 0.60 × 0.30) / 12     # 60% AMI, 30% rule, monthly
-rentRatio      = median_gross_rent / affordableRent
-rentScore      = max(0, min(100, (rentRatio − 0.70) / (1.50 − 0.70) × 100))
+market[br]  = mean of the published tract medians, ACS B25031 median gross rent by bedrooms
+              (data/market/acs_rent_by_bedrooms_co.json)
+chfaMax[br] = CHFA 2026 maximum gross rent for that size at 60% AMI, the area's main county
+              (data/chfa-income-rent-limits-2026.json, regular_tiers)
+rentRatio   = mean over 1BR, 2BR and 3BR of market[br] / chfaMax[br]   # sizes with a published rent
+rentScore   = max(0, min(100, (rentRatio − 0.70) / (1.50 − 0.70) × 100))
 ```
 
-Where `AMI` = Colorado statewide Area Median Income. See [HUD Income Limits](https://www.huduser.gov/portal/datasets/il.html) for the current AMI value and vintage year.
+`PMAMarketScoring.areaRentsByBedroom` and `scoreRentPressureByBedroom` in
+`js/market-analysis-scoring.js`. Studios and 4BR are shown, not scored. A
+size whose margin of error is over 30% of its median is flagged as a wide
+margin. With no 1BR, 2BR or 3BR median in the area the dimension is not
+available (no score), not a fallback to the all-size median.
+
+The older `scoreRentPressure` (all-size median against 30% of 60% of the
+county's four-person AMI) is kept for callers that have not moved.
 
 ### 4. Market Tightness (15%)
 
