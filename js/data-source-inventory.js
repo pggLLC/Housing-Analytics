@@ -1701,6 +1701,26 @@
       apiEndpoint: null
     },
     {
+      id: 'acs-tract-renter-income-co',
+      name: 'Renter households by household income, by tract (ACS B25118)',
+      category: 'Market',
+      format: 'JSON',
+      provider: 'U.S. Census Bureau, American Community Survey 2020–2024 5-year',
+      url: 'https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25118.dat',
+      localFile: 'data/market/acs_tract_renter_income_co.json',
+      lastUpdated: '2026-12-16',
+      maintenance: 'curated',
+      maintenanceNote: 'Built by scripts/market/build_acs_tract_renter_income.py from the Census table-based summary file; rebuild when the next 5-year release is out.',
+      updateFrequency: 'Annual (ACS 5-year release)',
+      maxAgeDays: null,
+      geoUnit: 'Census tract',
+      coverage: 'Colorado',
+      features: 1447,
+      description: 'Renter households in each Census income range (2024 dollars), with margins. The Market check sets them against CHFA’s 2026 limits for a second qualified-renter count, shown beside the count from HUD CHAS 2019–2023.',
+      tags: ['acs', 'renters', 'income', 'capture-rate'],
+      apiEndpoint: null
+    },
+    {
       id: 'affordable-vacancy-reports-co',
       name: 'Tax credit and income-restricted apartment vacancy reports, Colorado',
       category: 'Market',

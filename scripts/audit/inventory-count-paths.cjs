@@ -33,6 +33,7 @@ const JSON_COUNT_PATHS = {
   'hud-assisted-occupancy-co': 'properties',
   'acs-tract-rental-vacancy-moe-co': 'tracts',
   'chfa-apartment-survey-co': 'areas',
+  'acs-tract-renter-income-co': 'tracts',
   'affordable-vacancy-reports-co': 'reports',
   'treasury-opportunity-zones-2027': 'tracts',
   'lihtc-trends-county': 'counties',
