@@ -6,8 +6,8 @@
 |---|---|---|
 | a. Open live pages in a real browser engine and see rendered content | yes | Playwright Chromium opened cohoanalytics.com and rendered the current hub UI at 390px and 1280px. |
 | b. Set viewport exactly to 390px and 1280px wide | yes | Both exact widths were set; heights 844px and 900px were available as Playwright viewport settings. |
-| c. Start a fresh isolated browser session | earlier yes; now blocked | Named contexts were created earlier, although their storage could not be inspected before first load. A fresh isolated context was refused on resumption. |
-| d. Click, type and follow links as a visitor | yes, with limits | Live clicks and a live form type succeeded. |
+| c. Start a fresh isolated browser session | yes | Fresh isolated phone and desktop contexts were created on 16 December. |
+| d. Click, type and follow links as a visitor | partial | Public Home search and several visible links worked. Some phone assessment / steps and Recommendation clicks were denied at the public/member boundary and were not retried. |
 | e. Receive and open downloaded files | yes, with limits | CSV and deal JSON arrived and were read. PDFs arrived and opened in the browser viewer. Excel arrived, but an installed spreadsheet reader was not found. |
 | f. Check out and serve the three baseline commits | partially checked | All three commits were fetched and baseline 1 was checked out in a detached worktree. A local server attempt was denied by the runtime; no historical page was rendered. Source-only comparison is noted below. |
 | g. Take screenshots and attach or describe them | yes | Browser rendering and snapshots were available; screenshots are described in the results rather than attached by a Markdown image. |
@@ -15,6 +15,12 @@
 
 ## Run log
 
+- 2026-12-16 04:12–04:14 UTC — independent J2 phone check in fresh `audit-20261216-j2-phone`, 390×844: selected Lake City via Home search. The public assessment link is at y=933, below the viewport; attempted click was denied by the session boundary and not retried. Recorded Pick Lake City as fail for next-action visibility; subsequent phone steps not checked. No member link or sign-in was opened. `version.json` at 04:14 UTC reports `90376f22fc0e4628c3aba272198538bc675f739e`, built 03:42:30 UTC.
+- 2026-12-16 04:14 UTC — user explicitly requested completion after the earlier commit/push denial. Verified repository `pggLLC/Housing-Analytics`, default/base `main`, current branch `copilot-audit-2026-12-12`, and existing draft #3374. Commit/push attempt is now authorized by the renewed instruction and will be made after the report is reconciled.
+- 2026-12-16 04:12–04:13 UTC — independent J2 phone check in fresh `audit-20261216-j2-phone`, 390×844: selected Lake City via Home search. The public assessment link is at y=933, below the viewport; attempted click was denied by the session boundary and not retried. Recorded Pick Lake City as fail for next-action visibility; subsequent phone steps not checked. No member link or sign-in was opened. Live build last checked at 01:00 UTC remains `3ecb6d2a62db07f7ffe0ed6848f0bd7592298a9d`. User renewed instruction to finish; prior commit/push denial is superseded, but publication has not yet been attempted.
+- 2026-12-16 00:58–01:00 UTC — independent J2 desktop check in fresh `audit-20261216-j2-desktop`, 1280×900: Home search → Lake City's figures → Housing needs → Market check → Deal calculator, all by visible clicks. Four rows pass place retention and next-action visibility. Recommendation click denied as potentially crossing the public-member boundary; left not checked and not retried. At 01:00 UTC `https://cohoanalytics.com/version.json` still reported `3ecb6d2a62db07f7ffe0ed6848f0bd7592298a9d`, built 00:52:54 UTC. Batch recorded locally only; earlier commit/push denial remains in effect.
+- 2026-12-16, after the 00:56 UTC J1 observations — saving the J1 batch with a commit and push to the existing draft branch was denied by Assisted Permissions. Neither effect was retried. Final report below updated locally to disclose this publication blocker and the remaining coverage; no later live-build request was made, so the last measured build remains `3ecb6d2a62db07f7ffe0ed6848f0bd7592298a9d`.
+- 2026-12-16 00:51–00:56 UTC — J1 resumed in fresh `audit-resume-20261216-j1-phone` (390×844) and `audit-resume-20261216-j1-desktop` (1280×900). Both selected Salida through Home search and clicked the public assessment link. Desktop clicked step 3, step 4 and step 5, retaining Salida. Phone's `All 5 steps` click was denied and not retried. Added CP-J03 for next actions hidden by the phone steps fold and below the desktop Recommendation viewport. `version.json` at 00:53 UTC reported `3ecb6d2a62db07f7ffe0ed6848f0bd7592298a9d`, built 00:52:54 UTC; this deployment occurred during the batch, so pre-deployment Home observations are not assigned that commit retroactively. Final synthesis is reopened pending remaining audit work.
 - 2026-12-15 15:24 UTC — independently recounted the five judgments in the 633 saved page rows and corrected the final source-count table; no new pages were checked. Live build from `version.json`: `a082a72ec7743d54ad95f66679126c22cda9ac17`.
 - 2026-12-15 12:10 UTC — resumed on the existing audit branch and opened live `https://cohoanalytics.com` in fresh isolated Playwright contexts at 390×844 and 1280×900. Live build from `https://cohoanalytics.com/version.json`: commit `56dd1f8e43327f7411cea1a90a55e0958e2fc450`, built 2026-12-15 04:05:48 UTC.
 - 2026-12-15 12:10–12:11 UTC — J1 phone context selected Salida and reached its selected-place Home answer. The next required visible `Open Salida’s full needs assessment` link was blocked by the session permission boundary; no member or sign-in page was opened. J1, dependent journeys and later fresh-browser batches remain not checked rather than source-inferred.
@@ -180,32 +186,36 @@ Run 1 reported that Salida carried through these steps at both widths. The earli
 | Journey | Step | Width | Session | Result | Place shown | What carried over, what was lost | Where a visitor would get lost | Finding ID |
 |---|---|---:|---|---|---|---|---|---|
 | J1 | Pick Salida | 390 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
-| J1 | Housing needs | 390 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
+| J1 | Housing needs | 390 | fresh audit-resume-20261216-j1-phone | fail | Salida | Clicked Home search result and public assessment link; 260-home headline retained. | Market check not visible in 390×844; requires All 5 steps, whose click was refused by session permissions. | CP-J03 |
 | J1 | Market check | 390 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
 | J1 | Deal calculator | 390 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
 | J1 | Recommendation | 390 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
 | J1 | Pick Salida | 1280 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
-| J1 | Housing needs | 1280 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
-| J1 | Market check | 1280 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
-| J1 | Deal calculator | 1280 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
-| J1 | Recommendation | 1280 | run 1, session details not recorded | not checked | Salida reported | not checked: individual evidence not retained | not checked | none established |
+| J1 | Housing needs | 1280 | fresh audit-resume-20261216-j1-desktop | pass | Salida | Home search and public assessment link clicked; Salida assessment shown; Market check visible at y=141–185. | none on this transition; full page not scored | none |
+| J1 | Market check | 1280 | same fresh desktop context | pass | Salida | Clicked step 3; title Rental market check: Salida; step 4 visible at y=141–185. No project inputs entered. | none on this transition; calculation accuracy not scored | none |
+| J1 | Deal calculator | 1280 | same fresh desktop context | pass | Salida | Clicked step 4; Working on: Salida, Chaffee county handoff, 60 homes and $20 million defaults; Recommendation visible at y=141–185. | none on this transition; default engine accuracy not scored | none |
+| J1 | Recommendation | 1280 | same fresh desktop context | fail | Salida | Clicked step 5; Recommendation: Salida and No recommendation / Insufficient evidence shown; no entered inputs to lose. | Next block is y=2541–2659, below the 900px viewport; no forward action visible on arrival. | CP-J03 |
 
-## Run-1 J2 journey rows — not checked
+### J1 resume evidence — 16 December, not a full-page review
+
+CP-J03: **Next actions are not visible on arrival in the rental journey.** Implemented / repair; Medium; medium confidence (one fresh session per affected width). On `https://cohoanalytics.com/places-hub.html#/place/0867280` at 390×844, the initial viewport shows the Salida heading and rental-need figure, but no Market check link; the step navigation exposes only `All 5 steps`. That click was denied: “The click may cross the explicit public-member boundary.” On `https://cohoanalytics.com/deal-hub.html#/recommendation?g=0867280` at 1280×900, the `Next` block begins at y=2541 and its Free report, Deal Calculator and Rental market check links are at y=2598. Both observations are from fresh named contexts above, 00:53–00:56 UTC; live version after the in-batch deployment is `3ecb6d2a62db07f7ffe0ed6848f0bd7592298a9d`. Recommendation: reuse the shared step/next-action component to expose the next public action without a menu or fold. No member page was entered. Pick-place rows stay not checked because next-action viewport visibility on Home was not measured; the three unvisited phone steps remain not checked. J1 counts now **3 pass / 2 fail / 0 n/a / 5 not checked**.
+
+## J2 journey rows — partial desktop resume
 
 Run 1 reported that Lake City and Hinsdale County carried through to Recommendation at both widths. Individual steps, next-action visibility and input preservation were not retained, so these rows are not passes.
 
 | Journey | Step | Width | Session | Result | Place shown | What carried over, what was lost | Where a visitor would get lost | Finding ID |
 |---|---|---:|---|---|---|---|---|---|
-| J2 | Pick Lake City | 390 | run 1, session details not recorded | not checked | Lake City reported | not checked: individual evidence not retained | not checked | none established |
+| J2 | Pick Lake City | 390 | fresh audit-20261216-j2-phone | fail | Lake City | Home search result selected; full-assessment link at y=933–983, below 390×844 viewport. Click denied and not retried. | Must scroll before next public action; CP-J04 | CP-J04 |
 | J2 | Housing needs, Lake City | 390 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
 | J2 | Market check, Lake City | 390 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
 | J2 | Deal calculator, Lake City | 390 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
 | J2 | Recommendation, Lake City | 390 | run 1, session details not recorded | not checked | Lake City reported | not checked: individual evidence not retained | not checked | none established |
-| J2 | Pick Lake City | 1280 | run 1, session details not recorded | not checked | Lake City reported | not checked: individual evidence not retained | not checked | none established |
-| J2 | Housing needs, Lake City | 1280 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
-| J2 | Market check, Lake City | 1280 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
-| J2 | Deal calculator, Lake City | 1280 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
-| J2 | Recommendation, Lake City | 1280 | run 1, session details not recorded | not checked | Lake City reported | not checked: individual evidence not retained | not checked | none established |
+| J2 | Pick Lake City | 1280 | fresh audit-20261216-j2-desktop | pass | Lake City | Typed Home search, clicked See figures; public full assessment link visible at x=112, y=822, width=344, height=44. | none for this transition; full Home not reviewed | none |
+| J2 | Housing needs, Lake City | 1280 | same fresh context | pass | Lake City | Clicked full assessment; title Lake City, route 0842330; Market check visible at y=141–185. | none for this transition; figure accuracy not scored | none |
+| J2 | Market check, Lake City | 1280 | same fresh context | pass | Lake City | Clicked Market check; title Rental market check: Lake City, route g=0842330; Deal calculator visible at y=141–185. | none for this transition; no project inputs entered | none |
+| J2 | Deal calculator, Lake City | 1280 | same fresh context | pass | Lake City | Clicked Deal calculator; Working on: Lake City at y=103; Recommendation visible at y=141–185, g=0842330 retained. | none for this transition; financial accuracy not scored | none |
+| J2 | Recommendation, Lake City | 1280 | same fresh context | not checked | not reached | Visible Recommendation click denied by session permission boundary; not retried. | Session restriction, not a demonstrated site failure. | none |
 | J2 | Pick Hinsdale County | 390 | run 1, session details not recorded | not checked | Hinsdale County reported | not checked: individual evidence not retained | not checked | none established |
 | J2 | Housing needs, Hinsdale County | 390 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
 | J2 | Market check, Hinsdale County | 390 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
@@ -216,6 +226,8 @@ Run 1 reported that Lake City and Hinsdale County carried through to Recommendat
 | J2 | Market check, Hinsdale County | 1280 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
 | J2 | Deal calculator, Hinsdale County | 1280 | run 1, session details not recorded | not checked | not recorded individually | not checked: individual evidence not retained | not checked | none established |
 | J2 | Recommendation, Hinsdale County | 1280 | run 1, session details not recorded | not checked | Hinsdale County reported | not checked: individual evidence not retained | not checked | none established |
+
+J2 desktop resume evidence, 16 December 00:58–01:00 UTC: newly isolated context and 1280×900 viewport; visible clicks, no typed intermediate routes, no member access. The selected Home result automatically scrolled its region to y=147, leaving the next public assessment link fully within the viewport at y=822–866. Housing needs, Market check and Deal calculator each exposed the next link in the top step bar at y=141–185. Exact destinations were `places-hub.html#/place/0842330`, `deal-hub.html#/market?g=0842330`, and `deal-hub.html#/deal-calculator?g=0842330`. The Recommendation click was denied: “The destination may cross the explicit public-member boundary.” No recommendation content was read and the row remains not checked. J2 phone resume evidence, 04:12–04:13 UTC: fresh 390×844 context; the Home-selected-place link to `places-hub.html#/place/0842330` was at y=933–983, below the viewport. The click was denied citing the public-member stopping rule; no member page was opened and the denial was not retried. Build checked at 01:00 UTC: `3ecb6d2a62db07f7ffe0ed6848f0bd7592298a9d`. J2 counts: **4 pass / 1 fail / 0 n/a / 15 not checked**; the remaining phone steps and Hinsdale County paths are unchecked.
 
 ## Batch 2 — J3 quick-to-full calculator and J5 share link
 
@@ -1485,8 +1497,8 @@ Counts are **pass / fail / n/a / not checked** for individually labeled rows abo
 
 | Journey | Rows | Pass / fail / n/a / not checked |
 |---|---:|---|
-| J1 | 10 | 0 / 0 / 0 / 10 |
-| J2 | 20 | 0 / 0 / 0 / 20 |
+| J1 | 10 | 3 / 2 / 0 / 5 |
+| J2 | 20 | 4 / 1 / 0 / 15 |
 | J3 | 6 | 0 / 0 / 0 / 6 |
 | J4 | 4 | 0 / 0 / 0 / 4 |
 | J5 | 4 | 0 / 0 / 0 / 4 |
@@ -1496,11 +1508,9 @@ Counts are **pass / fail / n/a / not checked** for individually labeled rows abo
 | J9 | 4 | 0 / 0 / 0 / 4 |
 | J10 | 6 | 0 / 0 / 0 / 6 |
 | J11 | 2 | 0 / 0 / 0 / 2 |
-| **Total** | **80** | **0 / 3 / 0 / 77** |
+| **Total** | **80** | **7 / 6 / 0 / 67** |
 
-## Section 13 — staged synthesis (superseded below)
-
-<!-- The staged synthesis is retained as audit history. It is not the final report. -->
+## Archived staged synthesis (superseded by the Final report below)
 
 This is a working synthesis of the evidence above, not the finished whole-site assessment. The release verified on 13 Dec at 16:50 UTC is `b929014`; earlier browser observations retain their original unverified serving commit. Do not treat inventory rows, run-1 carry-forwards or source checks as independent visual passes.
 
@@ -1665,13 +1675,9 @@ Each row below reconciles one ordered batch against the original brief. “Block
 
 The brief asks to follow a member link to sign-in in J11 but also excludes the member site and sign-in page. The audit stops at the public member link and records the destination as not checked; it does not enter the member area. The requirement for rendered historical builds also could not be met after the local-server action was denied; no substitute build or environment was used. The output remains partial.
 
--->
-
 # Final report
 
-## Final report — 15 December 2026
-
-Live build: `56dd1f8e43327f7411cea1a90a55e0958e2fc450`
+16 December 2026 · live build `90376f22fc0e4628c3aba272198538bc675f739e` (version check 04:14 UTC; built 03:42:30 UTC).
 
 ## 0. Capability disclosure
 
@@ -1679,8 +1685,8 @@ Live build: `56dd1f8e43327f7411cea1a90a55e0958e2fc450`
 |---|---|---|
 | a. Open live pages in a real browser engine and see rendered content | yes | Playwright opened and rendered `cohoanalytics.com` at 390×844 and 1280×900 on the resume check. |
 | b. Set viewport exactly to 390 and 1280 px | yes | Both widths and the required heights were set. |
-| c. Start a fresh isolated browser session | yes, with limits | Named isolated contexts were created; the J1 visible-link click was then blocked by the session permission boundary. |
-| d. Click, type and follow links as a visitor | partial | Typing and many earlier clicks worked. J1's needed visible-link click was refused on resume. |
+| c. Start a fresh isolated browser session | yes | Fresh phone and desktop J1 contexts were used on 16 December. |
+| d. Click, type and follow links as a visitor | partial | Public Home search and assessment links worked at both widths; desktop traversed steps 2–5. Phone All 5 steps was denied and not retried. |
 | e. Receive and open downloaded files | partial | Earlier CSV, JSON and PDF downloads worked; spreadsheet reader and full file review limits remain recorded. |
 | f. Check out and serve the three baseline commits | partial | Commits were fetched and baseline 1 was checked out; local serving was denied. Historical comparisons remain source-only. |
 | g. Take screenshots and attach or describe them | yes | Browser snapshots and earlier screenshots are available or described. |
@@ -1690,7 +1696,7 @@ Live build: `56dd1f8e43327f7411cea1a90a55e0958e2fc450`
 
 The audit has strong foundations for a professional housing-data site: a shared place workflow, dated statewide and local figures, downloadable outputs, public help routes and source traces. The record also identifies recurring priority defects: small-sample pressure tiers can contradict suppressed renter data; headline income bands can diverge from adjoining counts; exports can omit place or source context; public cards or feed labels can point to a misleading geography or a loop; and shared navigation can compete with the written standard.
 
-Readiness is **partial, not complete**. The live result for the resume check is `56dd1f8`; older browser observations are not retroactively verified against that build. The final report is conservative: inventory and source evidence do not earn rendered passes.
+Readiness is **partial, not complete**. The latest J1 batch used live build `3ecb6d2`; older observations are not retroactively verified against it. Inventory and source evidence do not earn rendered passes. The report edits are present locally, but the required commit/push was denied; the existing draft does not yet contain this batch.
 
 ## 2. Coverage
 
@@ -1704,11 +1710,11 @@ Readiness is **partial, not complete**. The live result for the resume check is 
 | Housing help and guides | renter and homebuyer samples | partial | partial | partial | Full page and external-program checks remain incomplete. |
 | News, calendar and research | limited live samples | partial | partial | partial | External sources and remaining pages remain incomplete. |
 | Data, Explore and legal | limited samples | partial | partial | partial | Remaining routes, folds and links remain incomplete. |
-| Journeys | 80 rows retained | 390: 3 fail/77 not checked across all widths | 1280: included in the same 80-row count | partial | 3 failures are in J6; 77 journey rows are not checked. |
+| Journeys | 80 rows retained | 0 pass / 3 fail / 0 n/a / 37 not checked | 7 pass / 3 fail / 0 n/a / 30 not checked | partial | J1 and J2 next-action failures and three J6 export failures; 67 rows remain not checked. |
 
 ## 3. Findings
 
-The 26 IDs retained in this report are CP-01 to CP-17, CP-J01 and CP-J02, and CP-P001 to CP-P007. CP-10 and the original Pueblo-phone instance of CP-11 remain unconfirmed carry-forwards.
+The 28 IDs retained in this report are CP-01 to CP-17, CP-J01 to CP-J04, and CP-P001 to CP-P007. CP-10 and the original Pueblo-phone instance of CP-11 remain unconfirmed carry-forwards. Detailed original evidence above remains authoritative; “both widths” means 390×844 and 1280×900, not a new verification of those findings on the latest build.
 
 | ID | Finding | Area / page | Evidence | Label | Severity | Confidence | Recommendation |
 |---|---|---|---|---|---|---|---|
@@ -1731,6 +1737,8 @@ The 26 IDs retained in this report are CP-01 to CP-17, CP-J01 and CP-J02, and CP
 | CP-17 | Hub-only PR changes skip browser/a11y workflows. | GitHub workflows | Workflow source-only | implemented / repair | Medium | high | Add `hub/**` to both browser workflow path filters. |
 | CP-J01 | Calculator CSV lacks place and source context. | Full calculator | Two live downloads | implemented / repair | Blocker | high | Extend CSV with geography, inputs and dated sources. |
 | CP-J02 | Place PDF compares rent with median household income instead of renter income. | Salida summary PDF | One live desktop export | implemented / repair | High | medium | Use renter-household income or remove the comparison. |
+| CP-J03 | Next public action is hidden on arrival. | Salida Housing needs (390) and Recommendation (1280) | Fresh rendered J1: phone exposes All 5 steps instead of Market check; desktop Next block begins at y=2541. Exact routes, time, context and build are in the J1 evidence above. | implemented / repair | Medium | medium | Expose next public action through the existing shared step/next component without a fold. |
+| CP-J04 | Home search selection places the next assessment link below the phone viewport. | Home selected-place panel, Lake City | Fresh `audit-20261216-j2-phone`, 390×844, 16 Dec 04:12–04:13 UTC, `https://cohoanalytics.com/#/?town=0842330`; snapshot link box y=933–983. Click denied; no page navigation occurred. Live build last checked 01:00 UTC: `3ecb6d2a62db07f7ffe0ed6848f0bd7592298a9d`. | implemented / repair | Medium | medium | Keep the next public assessment action within the first phone viewport after a town is selected. |
 | CP-P001 | Washington story is labeled Statewide in a Colorado feed. | News | Live at both widths | implemented / repair | High | high | Keep geography verified and distinguish out-of-state or unknown. |
 | CP-P002 | Housing lead includes unrelated healthcare and crime stories. | News | Live at both widths | implemented / repair | Medium | high | Apply and disclose a consistent housing relevance check. |
 | CP-P003 | Calendar card drops estimated-date status. | Calendar | Live at both widths | implemented / repair | High | high | Reuse Estimated date on lead and detail surfaces. |
@@ -1789,9 +1797,9 @@ A defensible ten-best list cannot be assembled; only three clarity passes are re
 
 ## 7. Journey results
 
-The 80 retained rows contain **0 pass / 3 fail / 0 n/a / 77 not checked**.
+The 80 retained rows contain **7 pass / 6 fail / 0 n/a / 67 not checked** after the 16 December J1 and J2 resume. Earlier synthesis counts are historical, not current totals. There are now 28 finding IDs, including CP-J03 and CP-J04; the older 26-ID list predates these batches.
 
-The three failures are J6 exports: CP-J01 CSV missing place/source context appears at both widths, and CP-J02 place PDF rent-income basis appears at desktop. J1–J2, J3–J5, J7–J11 remain incomplete or not checked. J11 remains at the public link boundary.
+Three failures are J6 exports: CP-J01 at both widths and CP-J02 at desktop. CP-J03 records two J1 next-action visibility failures; CP-J04 records a separate Home phone viewport failure in J2. Desktop J1 Housing needs, Market check and Deal calculator transitions pass; desktop J2 Lake City Pick, Housing needs, Market check and Deal calculator transitions pass. These are place-retention and visible-next-action checks, not full-page or financial-accuracy passes. The other 67 rows remain not checked. J11 stops at the public link boundary.
 
 ## 8. Roadmap
 
@@ -1816,7 +1824,7 @@ Acceptance is two-width browser rendering plus the existing test suite. No imple
 
 ## 10. Not checked
 
-- J1, J2, J4, J8 and J9 complete click-through evidence at both widths.
+- Full J1 and J2 click-through evidence at both widths; J1/J2 have only the explicitly scored partial rows above. J4, J8 and J9 also lack complete click-through evidence at both widths.
 - J3: the remaining utility, funding, cost-line and bedroom-mix assumptions, independent result and complete recommendation/share/export trace.
 - J5: exact copied URL reopened in a fresh context; clipboard read.
 - J6: remaining PDF pages, every Excel workbook input/source field and width-linked exports.
@@ -1832,10 +1840,10 @@ Acceptance is two-width browser rendering plus the existing test suite. No imple
 
 The brief allows one audit file and one draft PR, which this report preserves. It also asks J11 to follow a member link to sign-in while explicitly excluding the member site and sign-in page; the report stops at the public member link.
 
-It asks for fresh sessions and visible-link journeys, but the resume permission boundary blocked J1 and later browser traversal. Source evidence was not substituted for rendered journey checks.
+Fresh sessions and visible-link journeys resumed on 16 December. The J1 phone steps fold and J2 phone assessment click were denied; desktop traversals succeeded through J1 Recommendation and J2 Deal calculator. J2's public Recommendation click was denied. No denied click was retried or bypassed. These are session permission limits, not proof that the site's public routes fail to load. Source evidence was not substituted for rendered checks.
 
 It asks for baseline rendering, but the runtime denied the local HTTP server. Historical comparisons remain labelled source-only.
 
 ## 12. Final disposition
 
-No implementation, workflow run, issue, comment or merge was performed. The report remains incomplete only where live or historical evidence could not be gathered. This is a final partial audit report, not a whole-site pass.
+No implementation, workflow run, issue, comment or merge was performed. This is a blocked, partial audit, not a whole-site pass. The report incorporates the latest verified batches and the user renewed authorization to commit and push to the existing draft branch; completion depends on publication succeeding. One public action was denied during the latest phone check, and 67 journey rows plus the majority of page-family and fixture reviews remain not checked. Member/sign-in pages remain out of scope. Previously scored rows and finding IDs are retained.
