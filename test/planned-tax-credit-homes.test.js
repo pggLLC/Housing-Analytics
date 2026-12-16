@@ -59,6 +59,9 @@ apps = [
     row('Mixed Support', address='8 Elm St', type='I/F, SH, N'),
     row('Supportive Homes', address='9 Elm St', type='N,PSH'),
     row('Family Older Mix', address='11 Elm St', type='I/F,OA'),
+    row('Typed Elsewhere', city='Othertown', address='1 Elm Street', type='F, N'),
+    row('Untyped Here', address='1 Elm St'),
+    row('Construction Only', address='12 Elm St', type='N'),
 ]
 def geo(rec):
     if 'Nowhere' in rec['address']:
@@ -91,6 +94,8 @@ if (out) {
   check(by['Hole Place'] && by['Hole Place'].tract_geoid === '08999000300', 'a point in a tract\u2019s hole is in the tract that fills it (' + (by['Hole Place'] || {}).tract_geoid + ')');
   check(['Mixed Support', 'Supportive Homes'].every(n => by[n] && by[n].population === 'supportive' && by[n].not_counted), 'a supportive code beside a family code is supportive, PSH included, and not counted');
   check(by['Family Older Mix'] && by['Family Older Mix'].population === 'older_adult' && by['Family Older Mix'].not_counted, 'an older-adult code beside a family code is not counted as family');
+  check(by['Untyped Here'] && by['Untyped Here'].type_printed === null && by['Untyped Here'].not_counted, 'a type is borrowed only from the same address in the same city');
+  check(by['Construction Only'] && by['Construction Only'].population === 'not_printed' && by['Construction Only'].not_counted, 'a mapped project whose population is not printed is not counted');
   check(by['Lost Address'] && by['Lost Address'].lat === null && /no mapped address/.test(by['Lost Address'].not_counted || ''), 'an address the geocoder cannot match is never placed, and not counted');
 }
 

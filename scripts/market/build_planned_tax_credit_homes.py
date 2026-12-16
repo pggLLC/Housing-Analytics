@@ -203,7 +203,7 @@ def build(apps, features, shapes, geocode, now_year):
         if a.get('type'):
             printed.setdefault((name_key(a['name']), tuple(cities(a))), a['type'])
             if a.get('address'):
-                printed.setdefault(('addr', addr_key(a['address'])), a['type'])
+                printed.setdefault(('addr', addr_key(a['address']), tuple(cities(a))), a['type'])
     best, same_addr = {}, {}
     for a in apps:
         st = stage_of(a)
@@ -227,7 +227,7 @@ def build(apps, features, shapes, geocode, now_year):
             left_out.append({'name': a['name'], 'city': a.get('city'), 'year': a.get('year'), 'stage': st,
                              'why': 'on CHFA\'s property list as ' + hit})
             continue
-        t = a.get('type') or printed.get(k) or (a.get('address') and printed.get(('addr', addr_key(a['address']))))
+        t = a.get('type') or printed.get(k) or (a.get('address') and printed.get(('addr', addr_key(a['address']), tuple(cities(a)))))
         c = codes(t)
         rec = {'name': a['name'], 'city': a.get('city'), 'county_fips': a.get('county_fips'),
                'place_geoids': a.get('place_geoids') or [], 'address': a.get('address'),
@@ -249,6 +249,8 @@ def build(apps, features, shapes, geocode, now_year):
             rec['not_counted'] = 'not family housing: counted only for a project of the same population'
         elif not rec['tract_geoid']:
             rec['not_counted'] = 'no mapped address (scattered sites, or the geocoder found no match): listed by town'
+        elif rec['population'] != 'family':
+            rec['not_counted'] = 'who it is for is not printed: counted only when it is confirmed family housing'
         else:
             rec['not_counted'] = None
         projects.append(rec)

@@ -13,7 +13,7 @@
    "letter_of_intent": "a letter of intent on CHFA's rolling federal 4% list"
   },
   "geocoder": "U.S. Census Bureau Geocoder, Public_AR_Current; tract from data/market/pma_tract_display_geometry.geojson",
-  "built": "2026-12-16T04:20:18Z",
+  "built": "2026-12-16T04:59:27Z",
   "builder": "scripts/market/build_planned_tax_credit_homes.py",
   "project_count": 39,
   "counted_count": 7,
