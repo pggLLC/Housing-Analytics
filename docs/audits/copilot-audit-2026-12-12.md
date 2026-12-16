@@ -15,6 +15,7 @@
 
 ## Run log
 
+- 2026-12-16 05:39–05:41 and 06:04–06:05 UTC — J4 Salida rental scenario in fresh `audit-j4-phone-20261216` (390×844), `audit-j4-desktop-20261216` and `audit-j4-desktop-recheck-20261216` (1280×900): 40 homes at 50% AMI on Market check; calculator retained Salida but displayed its disclosed 60-home starting mix. Phone next-step navigation was folded; desktop links were visible. `version.json` at 05:41 reported `2163db8a5e22c8993e71dbae200a1588bd5063bf` (built 05:33:20); at 06:04 and 06:05 it reported `ed7907ce120bdfd9623f822a6e5f394df812e86f` (built 06:03:50). The precise deployment instant during the earlier visit is not independently known. J4: 1 pass, 3 fail; no member page entered.
 - 2026-12-16 05:26–05:33 UTC — completed J2's unchecked Lake City and Hinsdale County journey rows in four fresh public contexts at 390×844 and 1280×900. Both places carried through Home, Housing needs, Market check, Deal calculator and Recommendation. Phone steps required All 5 steps and the county Home action was clipped; desktop forward links were visible except Recommendation's Next block. No member/sign-in page entered. Live build from `version.json`: `c71f7cfa2ca8cd1095660218cb35d328dfed504c`. J2: 8 pass, 12 fail.
 - 2026-12-16 05:21–05:25 UTC — J1 remaining rows checked in fresh contexts `audit-j1-recovery-phone-20261216` (390×844) and `audit-j1-recovery-desktop-20261216` (1280×900), using public visible clicks. Salida carried through phone Market check, Deal calculator and Recommendation; the next journey navigation was hidden behind All 5 steps on phone and the Recommendation Next block was below the viewport. Desktop Home's assessment action was fully visible. Five previously unchecked rows scored; prior scores retained. Public menus and routes worked on this attempt; no member or sign-in page was opened. `version.json` reported live build `c71f7cfa2ca8cd1095660218cb35d328dfed504c`, built 04:58:25 UTC.
 - 2026-12-16 05:21 UTC — recovery verified origin and repository `pggLLC/Housing-Analytics`, open draft #3374, base `main`, and audit branch; `06e2814da5` was the remote ancestor and the three unpublished commits changed only this file. Non-force push succeeded; remote and draft head both verified at `e211a5b10e`.
@@ -271,16 +272,16 @@ On 13 Dec 04:23–04:25 UTC, fresh `audit-j3-desktop-0423` at 1280 × 900 repeat
 |---|---|---|---|---|---|---|---|
 | CP-P007 | The calculator's standard-assumptions text describes two-bedroom pricing even when the imported mix contains other sizes. | `https://cohoanalytics.com/deal-calculator.html?geoid=0867280`, quick summary reached from Salida's quick estimate | 13 Dec 04:46 UTC, existing `audit-j3-desktop-0423`, 1280 × 900. After the Home-to-Salida handoff and the three changes above, without manually changing bedroom sizes, the visible 30%-income-band grid contained 10 one-bedroom, 6 two-bedroom and 4 three-bedroom homes; the visible assumptions text nevertheless said “each income limit is priced as 2-bedroom homes unless you change it.” The same page's underlying 30%-band grid contained those counts. Source only, unconfirmed live commit: repository `js/deal-engine.js:1187–1207` prices a nonempty split by each bedroom size. The exact live serving commit and actual unrounded rents were not independently established. | implemented / repair | High | medium: one live session plus repository source | Make the existing assumptions summary describe the active imported bedroom mix, including the two-bedroom default only when it actually applies. |
 
-## Run-1 J4 and J8 journey rows — not checked
+## J4 and run-1 J8 journey rows
 
-These are carry-forward observations, not new visits. The earlier account did not retain complete step-by-step session, input and next-action evidence.
+J4 records fresh visits below. J8 remains a carry-forward observation: the earlier account did not retain complete step-by-step session, input and next-action evidence.
 
 | Journey | Step | Width | Session | Result | Place shown | What carried over, what was lost | Where a visitor would get lost | Finding ID |
 |---|---|---:|---|---|---|---|---|---|
-| J4 | Run Salida rental market check | 390 | run 1, session details not recorded | not checked | Salida reported | market example details not retained | not checked | none established |
-| J4 | Go to deal calculator | 390 | run 1, session details not recorded | not checked | not recorded individually | calculator opened its default mix, not the market example | next-action visibility not retained | none established |
-| J4 | Run Salida rental market check | 1280 | run 1, session details not recorded | not checked | Salida reported | market example details not retained | not checked | none established |
-| J4 | Go to deal calculator | 1280 | run 1, session details not recorded | not checked | not recorded individually | calculator opened its default mix, not the market example | next-action visibility not retained | none established |
+| J4 | Run Salida rental market check | 390 | fresh audit-j4-phone-20261216, 05:39–05:40 UTC | fail | Salida | Entered 40 homes at 50% AMI; market URL `#/market?g=0867280&u=40&t=50`; result showed 18.4% of 217 qualifying local-tract households and 20.3% of 197 county-proxy households. | Deal calculator step hidden behind All 5 steps. | CP-J03 |
+| J4 | Go to deal calculator | 390 | same fresh phone session, 05:40 UTC | fail | Salida | Step link led to `#/deal-calculator?g=0867280`; calculator displayed “60 homes in all. Starting mix, not yours: 15 homes at each of 30, 40, 50 and 60%.” The 40-home/50% market scenario was not retained. | Recommendation navigation hidden behind All 5 steps; the starting mix is disclosed, not silently presented as the entered mix. | CP-J03, CP-J05 |
+| J4 | Run Salida rental market check | 1280 | fresh audit-j4-desktop-20261216, 05:40–05:41; fresh audit-j4-desktop-recheck-20261216, 06:04–06:05 UTC | pass | Salida | Entered 40 homes at 50% AMI; URL `#/market?g=0867280&u=40&t=50` and rendered result matched. Recheck repeated the same input. | Desktop Deal calculator step visible at x=759–989, y=141–185 on recheck. | none |
+| J4 | Go to deal calculator | 1280 | same desktop sessions, 05:41 and 06:05 UTC | fail | Salida | Both calculator visits displayed 60 homes, 15 at each of 30, 40, 50 and 60% AMI, explicitly labeled “Starting mix, not yours,” not the 40-home/50% input. | Recommendation step visible at x=994–1224, y=141–185; scenario still needs manual re-entry. | CP-J05 |
 | J8 | Run Salida buyer market check | 390 | run 1, session details not recorded | not checked | Salida reported | inputs and next-action visibility not retained | not checked | none established |
 | J8 | Go to for-sale deal calculator | 390 | run 1, session details not recorded | not checked | Salida and Chaffee County reported | full input comparison not retained | next step required “All 5 steps” | none established |
 | J8 | Run Salida buyer market check | 1280 | run 1, session details not recorded | not checked | Salida reported | inputs and next-action visibility not retained | not checked | none established |
@@ -1508,7 +1509,7 @@ Counts are **pass / fail / n/a / not checked** for individually labeled rows abo
 | J1 | 10 | 4 / 6 / 0 / 0 |
 | J2 | 20 | 8 / 12 / 0 / 0 |
 | J3 | 6 | 0 / 0 / 0 / 6 |
-| J4 | 4 | 0 / 0 / 0 / 4 |
+| J4 | 4 | 1 / 3 / 0 / 0 |
 | J5 | 4 | 0 / 0 / 0 / 4 |
 | J6 | 12 | 0 / 3 / 0 / 9 |
 | J7 | 8 | 0 / 0 / 0 / 8 |
@@ -1516,7 +1517,7 @@ Counts are **pass / fail / n/a / not checked** for individually labeled rows abo
 | J9 | 4 | 0 / 0 / 0 / 4 |
 | J10 | 6 | 0 / 0 / 0 / 6 |
 | J11 | 2 | 0 / 0 / 0 / 2 |
-| **Total** | **80** | **12 / 21 / 0 / 47** |
+| **Total** | **80** | **13 / 24 / 0 / 43** |
 
 ## Archived staged synthesis (superseded by the PARTIAL AUDIT below)
 
@@ -1685,7 +1686,7 @@ The brief asks to follow a member link to sign-in in J11 but also excludes the m
 
 # PARTIAL AUDIT
 
-16 December 2026 · live build `c71f7cfa2ca8cd1095660218cb35d328dfed504c` (version check 05:24 UTC; built 04:58:25 UTC).
+16 December 2026 · live build `ed7907ce120bdfd9623f822a6e5f394df812e86f` (version check 06:05 UTC; built 06:03:50 UTC).
 
 ## 0. Capability disclosure
 
@@ -1694,7 +1695,7 @@ The brief asks to follow a member link to sign-in in J11 but also excludes the m
 | a. Open live pages in a real browser engine and see rendered content | yes | Playwright opened and rendered `cohoanalytics.com` at 390×844 and 1280×900 on the resume check. |
 | b. Set viewport exactly to 390 and 1280 px | yes | Both widths and the required heights were set. |
 | c. Start a fresh isolated browser session | yes | Fresh phone and desktop J1 contexts were used on 16 December. |
-| d. Click, type and follow links as a visitor | partial | Public Home search and assessment links worked at both widths; desktop traversed steps 2–5. Phone All 5 steps was denied and not retried. |
+| d. Click, type and follow links as a visitor | yes, within public scope | Public Home search, assessment links, scenario controls and step links worked at both widths in later fresh sessions. Earlier phone denial is preserved in the run log. |
 | e. Receive and open downloaded files | partial | Earlier CSV, JSON and PDF downloads worked; spreadsheet reader and full file review limits remain recorded. |
 | f. Check out and serve the three baseline commits | partial | Commits were fetched and baseline 1 was checked out; local serving was denied. Historical comparisons remain source-only. |
 | g. Take screenshots and attach or describe them | yes | Browser snapshots and earlier screenshots are available or described. |
@@ -1704,7 +1705,7 @@ The brief asks to follow a member link to sign-in in J11 but also excludes the m
 
 The audit has strong foundations for a professional housing-data site: a shared place workflow, dated statewide and local figures, downloadable outputs, public help routes and source traces. The record also identifies recurring priority defects: small-sample pressure tiers can contradict suppressed renter data; headline income bands can diverge from adjoining counts; exports can omit place or source context; public cards or feed labels can point to a misleading geography or a loop; and shared navigation can compete with the written standard.
 
-Readiness is **partial, not complete**. The latest J1 batch used live build `c71f7cf`; older observations are not retroactively verified against it. Inventory and source evidence do not earn rendered passes. Recovery published the existing report commits to the draft; the newest J1 batch is being saved separately.
+Readiness is **partial, not complete**. The latest J4 desktop recheck used live build `ed7907c`; older observations are not retroactively verified against it. Inventory and source evidence do not earn rendered passes. Recovery published the preceding report commits to the existing draft.
 
 ## 2. Coverage
 
@@ -1714,15 +1715,15 @@ Readiness is **partial, not complete**. The latest J1 batch used live build `c71
 | Town profiles | 482 exact profile rows | partial | partial | partial | HTTP/title checked; most pages not rendered or reviewed. |
 | Place fixtures | 18 hubs inventoried; most fixture hubs partially observed | partial | partial | partial | Full folds, sources and bases remain incomplete; Arapahoe and Two Buttes desktop coverage is incomplete. |
 | Home and header | limited first-screen and menu evidence | partial | partial | partial | Full journey and keyboard review remain incomplete. |
-| Step pages and tools | limited J3, J4/J8, market and recommendation samples | partial | partial | partial | J3 sharing and exports, J4/J8, J5 and J6 comparison remain incomplete. |
+| Step pages and tools | limited J3, J4/J8, market and recommendation samples | partial | partial | partial | J3 sharing and exports, J8, J5 and J6 comparison remain incomplete; J4 scenario handoff scored. |
 | Housing help and guides | renter and homebuyer samples | partial | partial | partial | Full page and external-program checks remain incomplete. |
 | News, calendar and research | limited live samples | partial | partial | partial | External sources and remaining pages remain incomplete. |
 | Data, Explore and legal | limited samples | partial | partial | partial | Remaining routes, folds and links remain incomplete. |
-| Journeys | 80 rows retained | 0 pass / 16 fail / 0 n/a / 24 not checked | 12 pass / 5 fail / 0 n/a / 23 not checked | partial | J1/J2 next-action failures and three J6 export failures; 47 rows remain not checked. |
+| Journeys | 80 rows retained | 0 pass / 18 fail / 0 n/a / 22 not checked | 13 pass / 6 fail / 0 n/a / 21 not checked | partial | J1/J2/J4 next-action or handoff failures and three J6 export failures; 43 rows remain not checked. |
 
 ## 3. Findings
 
-The 28 IDs retained in this report are CP-01 to CP-17, CP-J01 to CP-J04, and CP-P001 to CP-P007. CP-10 and the original Pueblo-phone instance of CP-11 remain unconfirmed carry-forwards. Detailed original evidence above remains authoritative; “both widths” means 390×844 and 1280×900, not a new verification of those findings on the latest build.
+The 29 IDs retained in this report are CP-01 to CP-17, CP-J01 to CP-J05, and CP-P001 to CP-P007. CP-10 and the original Pueblo-phone instance of CP-11 remain unconfirmed carry-forwards. Detailed original evidence above remains authoritative; “both widths” means 390×844 and 1280×900, not a new verification of those findings on the latest build.
 
 | ID | Finding | Area / page | Evidence | Label | Severity | Confidence | Recommendation |
 |---|---|---|---|---|---|---|---|
@@ -1747,6 +1748,7 @@ The 28 IDs retained in this report are CP-01 to CP-17, CP-J01 to CP-J04, and CP-
 | CP-J02 | Place PDF compares rent with median household income instead of renter income. | Salida summary PDF | One live desktop export | implemented / repair | High | medium | Use renter-household income or remove the comparison. |
 | CP-J03 | Next journey navigation is hidden on arrival. | Salida, Lake City, Hinsdale County: Housing needs, Market check, Deal calculator and Recommendation (390); Recommendation (1280) | Fresh rendered J1/J2: phone step links require All 5 steps; phone Recommendation Next blocks start y=3982–4116, desktop y=2385–2541. Print/save is visible on phone Recommendation. Routes, times, contexts and builds are in J1/J2 above. | implemented / repair | Medium | high | Expose next public journey navigation through the existing shared step/next component without a fold. |
 | CP-J04 | Home search selection places the next assessment link outside or partly outside the phone viewport. | Home selected-place panel, Lake City, Salida and Hinsdale County | Fresh 390×844 contexts on 16 Dec: Lake City link y=933–983 at 04:12–04:13, build `90376f2` checked 04:14; Salida y=829–879 at 05:22 and Hinsdale y=801–851 at 05:30, build `c71f7cf` checked 05:33. Exact contexts and routes in J1/J2 above. | implemented / repair | Medium | high | Keep the next public assessment action within the first phone viewport after a town is selected. |
+| CP-J05 | Market scenario does not carry into the calculator's starting mix. | Salida rental Market check → Deal calculator, 390×844 and 1280×900 | 16 Dec 05:39–05:41 UTC and desktop recheck 06:04–06:05: 40 homes at 50% AMI led to a 60-home mix with 15 homes each at 30%, 40%, 50% and 60%. The calculator explicitly says “Starting mix, not yours”; place remains Salida. Earlier and recheck builds and fresh sessions are recorded in the J4 run log and rows. | implemented / repair | Medium | high | Carry the entered market scenario into the calculator through the existing step handoff, or make the need to re-enter it explicit at the handoff. |
 | CP-P001 | Washington story is labeled Statewide in a Colorado feed. | News | Live at both widths | implemented / repair | High | high | Keep geography verified and distinguish out-of-state or unknown. |
 | CP-P002 | Housing lead includes unrelated healthcare and crime stories. | News | Live at both widths | implemented / repair | Medium | high | Apply and disclose a consistent housing relevance check. |
 | CP-P003 | Calendar card drops estimated-date status. | Calendar | Live at both widths | implemented / repair | High | high | Reuse Estimated date on lead and detail surfaces. |
@@ -1832,7 +1834,7 @@ Acceptance is two-width browser rendering plus the existing test suite. No imple
 
 ## 10. Not checked
 
-- J4, J8 and J9 complete click-through evidence at both widths. J1's ten and J2's twenty recorded rows have been scored, but they do not constitute full-page or financial-accuracy reviews.
+- J8 and J9 complete click-through evidence at both widths. J1, J2 and J4 recorded rows have been scored, but they do not constitute full-page or financial-accuracy reviews.
 - J3: the remaining utility, funding, cost-line and bedroom-mix assumptions, independent result and complete recommendation/share/export trace.
 - J5: exact copied URL reopened in a fresh context; clipboard read.
 - J6: remaining PDF pages, every Excel workbook input/source field and width-linked exports.
