@@ -1,6 +1,6 @@
 # Data Source Discovery Report
 
-**Scan timestamp:** 2026-12-15T03:32:02.170Z
+**Scan timestamp:** 2026-12-16T02:55:17.126Z
 
 ## Summary
 
@@ -34,16 +34,16 @@
 - `data/affordable-housing/property-aliases.json` (1 KB)
 - `data/affordable-housing/property-websites.json` (31 KB)
 - `data/affordable-housing/regrid-parcels-by-place.json` (1 KB)
-- `data/alerts/alerts_archive.json` (4346 KB)
+- `data/alerts/alerts_archive.json` (4481 KB)
 - `data/alerts/outlet-decisions.json` (6 KB)
 - `data/alerts/outlet-register.json` (31 KB)
-- `data/alerts/outlet-review.json` (34 KB)
+- `data/alerts/outlet-review.json` (36 KB)
 - `data/alerts/owner-news.json` (0 KB)
 - `data/amenities/parks_co.geojson` (1247 KB)
 - `data/amenities/transit_stops_co.geojson` (2342 KB)
 - `data/amenities/transit_stops_statewide_co.geojson` (3877 KB)
 - `data/audit/chfa-qap-watch.json` (3486 KB)
-- `data/audit/funding-watch.json` (714 KB)
+- `data/audit/funding-watch.json` (728 KB)
 - `data/audit/quarantine-candidates.json` (0 KB)
 - `data/audit/upstream-vintage-watch.json` (1 KB)
 - `data/benchmarks/str-license-counts.json` (6 KB)
@@ -72,7 +72,7 @@
 - `data/core/neighborhood-context.json` (70 KB)
 - `data/coverage-report.json` (13 KB)
 - `data/cra/co-bank-branches.json` (223 KB)
-- `data/deadlines.json` (4 KB)
+- `data/deadlines.json` (5 KB)
 - `data/deals/1001-lincoln-street-denver.json` (20 KB)
 - `data/deals/101-main-frisco.json` (21 KB)
 - `data/deals/10th-and-sheridan-denver.json` (17 KB)
@@ -1173,7 +1173,7 @@
 - `data/hna/source/dola_jobs_county.csv` (122 KB)
 - `data/hna/source/dola_profiles_county.csv` (218 KB)
 - `data/hna/source/dola_sya_county.csv` (19993 KB)
-- `data/hna/source/lodes_primary_jobs.json` (105 KB)
+- `data/hna/source/lodes_primary_jobs.json` (120 KB)
 - `data/hna/source/sdo_muni_households.json` (123 KB)
 - `data/hna/source/sdo_sources.json` (0 KB)
 - `data/hna/summary/08.json` (4 KB)
@@ -1728,7 +1728,7 @@
 - `data/hna/transit-zone-map.json` (440 KB)
 - `data/hna/vacancy-status.json` (458 KB)
 - `data/hna/workforce-ami-crosswalk.json` (60 KB)
-- `data/hna/workforce-need.json` (350 KB)
+- `data/hna/workforce-need.json` (401 KB)
 - `data/hna/zhvi-place-crosswalk.json` (48 KB)
 - `data/home-snapshot.json` (2 KB)
 - `data/hud-home-rent-limits-co-2026.json` (60 KB)
@@ -1763,7 +1763,7 @@
 - `data/market/childcare_co.geojson` (1899 KB)
 - `data/market/climate_hazards_co.json` (3 KB)
 - `data/market/co-adaptive-reuse-references.json` (14 KB)
-- `data/market/co-construction-labor-cost.json` (129 KB)
+- `data/market/co-construction-labor-cost.json` (153 KB)
 - `data/market/co-urban-renewal-authorities.json` (13 KB)
 - `data/market/colorado-equity-pricing-factors.json` (5 KB)
 - `data/market/colorado-foreclosure-performance.json` (48 KB)
@@ -1988,11 +1988,11 @@
 - `data/policy/unit-size-standards.json` (5 KB)
 - `data/policy/vacancy-tax.json` (46 KB)
 - `data/policy/where-to-build-context.json` (34 KB)
-- `data/policy_briefs.json` (979 KB)
+- `data/policy_briefs.json` (1009 KB)
 - `data/policy_briefs_curated.json` (457 KB)
 - `data/polymarket-curated.json` (6 KB)
 - `data/polymarket-data.json` (19 KB)
-- `data/polymarket-history.json` (283 KB)
+- `data/polymarket-history.json` (285 KB)
 - `data/processed/co_county_housing_indicators.geojson` (447 KB)
 - `data/processed/rent_burden_crosscheck.json` (648 KB)
 - `data/provenance/deal-calculator.json` (3 KB)
@@ -2017,9 +2017,9 @@
 
 ## ⏳ Aging Sources
 
-- undefined — 283 days since last update
-- undefined — 283 days since last update
-- undefined — 317 days since last update
-- undefined — 291 days since last update
-- undefined — 289 days since last update
-- undefined — 294 days since last update
+- undefined — 284 days since last update
+- undefined — 284 days since last update
+- undefined — 318 days since last update
+- undefined — 292 days since last update
+- undefined — 290 days since last update
+- undefined — 295 days since last update

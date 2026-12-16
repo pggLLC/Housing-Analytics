@@ -1,5 +1,5 @@
 {
-  "scanTimestamp": "2026-12-15T03:32:02.170Z",
+  "scanTimestamp": "2026-12-16T02:55:17.126Z",
   "totalScanned": 2032,
   "newSourceCount": 2000,
   "existingCount": 31,
@@ -8,13 +8,13 @@
   "newSources": [
     {
       "path": "data/_manifest.json",
-      "sizeBytes": 1024174,
+      "sizeBytes": 1024193,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/_qa-status.json",
-      "sizeBytes": 7512,
+      "sizeBytes": 7517,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -128,7 +128,7 @@
     },
     {
       "path": "data/alerts/alerts_archive.json",
-      "sizeBytes": 4450640,
+      "sizeBytes": 4588871,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -146,7 +146,7 @@
     },
     {
       "path": "data/alerts/outlet-review.json",
-      "sizeBytes": 35277,
+      "sizeBytes": 37285,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -182,7 +182,7 @@
     },
     {
       "path": "data/audit/funding-watch.json",
-      "sizeBytes": 731124,
+      "sizeBytes": 745899,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -284,7 +284,7 @@
     },
     {
       "path": "data/chfa-qap-calendar.json",
-      "sizeBytes": 21280,
+      "sizeBytes": 21689,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -356,7 +356,7 @@
     },
     {
       "path": "data/deadlines.json",
-      "sizeBytes": 4540,
+      "sizeBytes": 4648,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -1304,7 +1304,7 @@
     },
     {
       "path": "data/discovery-reports/latest.json",
-      "sizeBytes": 311229,
+      "sizeBytes": 311230,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -1850,13 +1850,13 @@
     },
     {
       "path": "data/hna/estimate-2026-tracts.json",
-      "sizeBytes": 53355,
+      "sizeBytes": 53347,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/estimate-2026.json",
-      "sizeBytes": 1386907,
+      "sizeBytes": 1386863,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -1916,7 +1916,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/08005.json",
-      "sizeBytes": 45168,
+      "sizeBytes": 45167,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -2168,7 +2168,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/08041.json",
-      "sizeBytes": 45179,
+      "sizeBytes": 45178,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -2378,7 +2378,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/08075.json",
-      "sizeBytes": 45045,
+      "sizeBytes": 45044,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -2486,7 +2486,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/08089.json",
-      "sizeBytes": 45059,
+      "sizeBytes": 45058,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -2714,7 +2714,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/08125.json",
-      "sizeBytes": 45087,
+      "sizeBytes": 45086,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -3338,7 +3338,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0829625.json",
-      "sizeBytes": 45314,
+      "sizeBytes": 45313,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -4808,7 +4808,7 @@
     },
     {
       "path": "data/hna/jurisdiction-metrics-digest/0873943.json",
-      "sizeBytes": 45085,
+      "sizeBytes": 45084,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -6962,7 +6962,7 @@
     },
     {
       "path": "data/hna/source/lodes_primary_jobs.json",
-      "sizeBytes": 107886,
+      "sizeBytes": 123391,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10292,7 +10292,7 @@
     },
     {
       "path": "data/hna/workforce-need.json",
-      "sizeBytes": 358727,
+      "sizeBytes": 410885,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10502,7 +10502,7 @@
     },
     {
       "path": "data/market/co-construction-labor-cost.json",
-      "sizeBytes": 132127,
+      "sizeBytes": 156819,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10988,7 +10988,7 @@
     },
     {
       "path": "data/news-digest/index.json",
-      "sizeBytes": 4757,
+      "sizeBytes": 5594,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11852,7 +11852,7 @@
     },
     {
       "path": "data/policy_briefs.json",
-      "sizeBytes": 1002486,
+      "sizeBytes": 1033472,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11870,13 +11870,13 @@
     },
     {
       "path": "data/polymarket-data.json",
-      "sizeBytes": 19225,
+      "sizeBytes": 19202,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/polymarket-history.json",
-      "sizeBytes": 289465,
+      "sizeBytes": 291539,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -12012,32 +12012,32 @@
     {
       "path": "data/boundaries/counties_co.geojson",
       "name": "US Census Bureau TIGERweb — Colorado County Boundaries",
-      "daysSince": 283
+      "daysSince": 284
     },
     {
       "path": "data/co-county-boundaries.json",
       "name": "US Census Bureau TIGERweb — Colorado County Boundaries (Primary Cache)",
-      "daysSince": 283
+      "daysSince": 284
     },
     {
       "path": "data/car-market.json",
       "name": "Colorado Association of Realtors (CAR) — Statewide Market Summary",
-      "daysSince": 317
+      "daysSince": 318
     },
     {
       "path": "data/car-market-report-2026-02.json",
       "name": "Colorado Association of Realtors (CAR) — Monthly Market Report (Feb 2026)",
-      "daysSince": 291
+      "daysSince": 292
     },
     {
       "path": "data/car-market-report-2026-03.json",
       "name": "Colorado Association of Realtors (CAR) — Monthly Market Report (Mar 2026)",
-      "daysSince": 289
+      "daysSince": 290
     },
     {
       "path": "data/states-10m.json",
       "name": "Natural Earth / US Atlas — US State Boundaries (10m)",
-      "daysSince": 294
+      "daysSince": 295
     }
   ]
 }
