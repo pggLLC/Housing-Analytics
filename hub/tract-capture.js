@@ -685,7 +685,13 @@
     var c = compIn(b, list), compT = c.by[b.ctx.tier] || 0;
     return { qualified: q.value, pool: pool.value, existing: existing, projects: sup.lihtcCount || 0, supplyNotes: supplyNotes(sup),
       capture: q.value > 0 ? units / q.value : null, pen: pool.value > 0 ? (existing + units) / pool.value : null, reason: q.reason,
-      comparable: compT, chfa: q.value > 0 ? (units + compT) / q.value : null, compNotes: compNotes(c, b) };
+      comparable: compT, chfa: q.value > 0 ? (units + compT) / q.value : null, compNotes: compNotes(c, b), largest: largestTract(b, list) };
+  }
+  // The warning line under CHFA's rate when one tract holds more than half the renters who qualify (item 10).
+  function oneTractWords(one, tier) {
+    if (!one || !one.over) return '';
+    return ' Warning: one tract, ' + one.name + ', holds ' + Math.round(one.share * 100) + '% of the renters who qualify at ' + tier + '% AMI. Without it, CHFA’s rate here would be ' +
+      (one.rateT == null ? 'not available' : p1(one.rateT)) + '.';
   }
   // The supply engine's own caveats: a property counted at all its units because it reports no income-restricted
   // count (may overstate), or one with no unit count at all (left out, so understates). The full Market Analysis shows
@@ -839,8 +845,9 @@
   // homes + the proposed homes) ÷ renter households who qualify, reviewed against 85%. Comparable means family homes
   // for a family project: each property on CHFA's list counts its homes at each AMI level times its family share
   // (senior, homeless, veteran, supportive and special-needs homes are left out). A property with no population split
-  // counts as family. A property with no AMI split cannot be placed at a level and is left out, said so. Every property
-  // on the list counts, whatever its compliance status, so one under construction counts as planned.
+  // counts as family. A property with no AMI split is counted at 60% AMI, the common case, and flagged (COHO methods
+  // review, item 5; paul 16 Dec 2026). Every property on the list counts, whatever its compliance status, so one under
+  // construction counts as planned.
   var COMP_KEYS = { 30: ['lte20', 'ami30'], 40: ['ami40'], 50: ['ami50'], 60: ['ami60'], 70: ['ami70'], 80: ['ami80'] };
   // For older adults (CHFA, page 85) comparable means existing age-restricted homes: each property's homes times its
   // senior share, and a property with no population split counts as none. CHFA also leaves assisted living out; the
@@ -852,41 +859,69 @@
     Object.keys(pu).forEach(function (k) { tot += +pu[k] || 0; });
     var fam = older ? (tot > 0 ? (+pu.senior || 0) / tot : 0) : tot > 0 ? (+pu.family || 0) / tot : 1;
     CAP_TIERS.forEach(function (t) { var n = 0; COMP_KEYS[t].forEach(function (k) { n += +a[k] || 0; }); all += n; by[t] = n * fam; });
-    return (f[memo] = { by: by, fam: fam, none: all > 0 ? 0 : (+p.LI_UNITS || +p.N_UNITS || 0) * fam, name: p.PROJECT || p.PROJECT_NAME || '' });
+    var none = all > 0 ? 0 : (+p.LI_UNITS || +p.N_UNITS || 0) * fam;
+    if (none > 0) by[60] += none;
+    return (f[memo] = { by: by, fam: fam, none: none, name: p.PROJECT || p.PROJECT_NAME || '' });
   }
   // HUD's Section 8 contract list has no map point, so a property is matched to it by street address and city. CHFA
-  // leaves project-based Section 8 homes out of the comparable count; the CHFA list does not flag them, so a match is
-  // shown as a caveat (the rate may be overstated), never taken out.
+  // leaves project-based Section 8 homes out of the comparable count, so a matched property's contract homes are taken
+  // out, spread over its levels in proportion and never more than it has (COHO methods review, item 5). The match is by
+  // address, so it is said, and a result it could turn is marked not certain.
   function addrKey(addr, city) {
-    var w = { AVENUE: 'AVE', STREET: 'ST', ROAD: 'RD', DRIVE: 'DR', BOULEVARD: 'BLVD', COURT: 'CT', PLACE: 'PL', LANE: 'LN', CIRCLE: 'CIR', PARKWAY: 'PKWY', HIGHWAY: 'HWY', NORTH: 'N', SOUTH: 'S', EAST: 'E', WEST: 'W' };
+    var w = { AVENUE: 'AVE', STREET: 'ST', ROAD: 'RD', DRIVE: 'DR', BOULEVARD: 'BLVD', COURT: 'CT', PLACE: 'PL', LANE: 'LN', CIRCLE: 'CIR', PARKWAY: 'PKWY', HIGHWAY: 'HWY', NORTH: 'N', SOUTH: 'S', EAST: 'E', WEST: 'W',
+      FIRST: '1ST', SECOND: '2ND', THIRD: '3RD', FOURTH: '4TH', FIFTH: '5TH', SIXTH: '6TH', SEVENTH: '7TH', EIGHTH: '8TH', NINTH: '9TH', TENTH: '10TH' };
     var a = String(addr || '').toUpperCase().replace(/[.,#]/g, ' ').split(/\s+/).filter(Boolean).map(function (x) { return w[x] || x; }).join(' ');
     var c = String(city || '').toUpperCase().replace(/[^A-Z ]/g, '').trim();
     return a && c ? a + '|' + c : null;
   }
+  // A second match where the two lists give different street addresses for one property (Durango Housing: CHFA's
+  // 650 Valentine Drive, HUD's 240 East 4th Avenue): the same county, the same name and the same number of homes. It is
+  // weaker than an address, so the note says which properties matched this way.
+  function nameKey(name, county, units) {
+    var drop = { THE: 1, APTS: 1, APT: 1, APARTMENTS: 1, APARTMENT: 1, HOMES: 1, LLC: 1, LP: 1, LTD: 1 };
+    var n = String(name || '').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').split(/\s+/).filter(function (x) { return x && !drop[x]; }).join(' ');
+    var c = String(county || '').replace(/\D/g, '');
+    return n && c.length >= 5 && +units > 0 ? c.slice(-5) + '|' + n + '|' + (+units) : null;
+  }
   function s8Index(file) {
     if (!file || !Array.isArray(file.contracts)) return null;
-    var idx = {};
+    var addr = {}, name = {};
     file.contracts.forEach(function (c) {
       if (/expired|terminated/i.test(String(c.status || ''))) return;
-      var k = addrKey(c.address, c.city);
-      if (k) idx[k] = (idx[k] || 0) + (+c.assisted_units || 0);
+      var k = addrKey(c.address, c.city), nk = nameKey(c.property_name, c.county_fips, c.property_units), n = +c.assisted_units || 0;
+      if (k) addr[k] = (addr[k] || 0) + n;
+      if (nk) name[nk] = (name[nk] || 0) + n;
     });
-    return idx;
+    return { addr: addr, name: name };
+  }
+  // The contract homes at a property on CHFA's list: by its address, else by county, name and size. null for none.
+  function s8At(b, p) {
+    if (!b.s8) return null;
+    var k = addrKey(p.PROJ_ADD, p.PROJ_CTY);
+    if (k && b.s8.addr[k]) return { units: b.s8.addr[k], by: 'address' };
+    var nk = nameKey(p.PROJECT || p.PROJECT_NAME, p.CNTY_FIPS || ((p.STATEFP || '') + (p.COUNTYFP || '')), p.N_UNITS || p.TOTAL_UNITS);
+    return nk && b.s8.name[nk] ? { units: b.s8.name[nk], by: 'name' } : null;
   }
   // top: the highest level CHFA's all-levels rate counts (60% AMI, or the project's level if higher).
   function compIn(b, list, top) {
     top = top || chfaTiers(b.ctx.tier).top;
-    var by = {}, none = { n: 0, units: 0 }, s8 = { n: 0, units: 0, by: {} }, props = 0;
+    var by = {}, none = { n: 0, units: 0 }, s8 = { n: 0, byName: 0, units: 0, top: 0, by: {} }, props = 0;
     CAP_TIERS.forEach(function (t) { by[t] = 0; s8.by[t] = 0; });
     list.forEach(function (g) {
       (b.lihtc[g] || []).forEach(function (f) {
-        var c = compOf(f, isOlder(b)), low = 0;
-        CAP_TIERS.forEach(function (t) { by[t] += c.by[t]; if (t <= top) low += c.by[t]; });
+        var c = compOf(f, isOlder(b)), low = 0, any = 0;
+        CAP_TIERS.forEach(function (t) { any += c.by[t]; if (t <= top) low += c.by[t]; });
         if (c.none > 0) { none.n++; none.units += c.none; }
-        if (low > 0 || c.none > 0) props++;
-        var p = f.properties || {}, k = b.s8 && addrKey(p.PROJ_ADD, p.PROJ_CTY);
-        // Up to the contract's homes could be assisted, at each level no more than the property has there.
-        if (k && b.s8[k] && low > 0) { s8.n++; s8.units += Math.min(low, b.s8[k]); CAP_TIERS.forEach(function (t) { if (t <= top) s8.by[t] += Math.min(c.by[t], b.s8[k]); }); }
+        if (low > 0) props++;
+        var hit = s8At(b, f.properties || {});
+        // The contract's homes come out, spread over the property's levels in proportion, never more than it has.
+        var share = hit && any > 0 ? Math.min(1, hit.units / any) : 0;
+        if (share > 0) { s8.n++; if (hit.by === 'name') s8.byName++; }
+        CAP_TIERS.forEach(function (t) {
+          var out = c.by[t] * share;
+          by[t] += c.by[t] - out;
+          s8.by[t] += out; s8.units += out; if (t <= top) s8.top += out;
+        });
       });
     });
     return { by: by, none: none, s8: s8, props: props };
@@ -902,10 +937,25 @@
     return { comp: c, qT: qT, existingT: c.by[tier] || 0, rateT: qT > 0 ? (units + (c.by[tier] || 0)) / qT : null,
       qAll: qAll, existingAll: compAll, rateAll: qAll > 0 ? (units + compAll) / qAll : null, top: ct.top };
   }
+  // One tract can carry a market area (COHO methods review, item 10; paul 16 Dec 2026): the tract with the most renters
+  // who qualify at the project's level, its share of the area's, and, past half, CHFA's rate with it left out.
+  var ONE_TRACT = 0.5;
+  function largestTract(b, list) {
+    if (!list || list.length < 2) return null;
+    var tier = b.ctx.tier, per = list.map(function (g) { return { g: g, q: qual(b, [g], [tier]) }; });
+    if (per.some(function (x) { return x.q == null; })) return null;
+    var sum = per.reduce(function (n, x) { return n + x.q; }, 0);
+    if (!(sum > 0)) return null;
+    per.sort(function (x, y) { return y.q - x.q; });
+    var top = per[0], t = b.byId && b.byId[top.g];
+    var out = { geoid: top.g, name: (t && t.name) || 'tract ' + top.g.slice(5), share: top.q / sum, over: top.q / sum > ONE_TRACT };
+    if (out.over) { var rest = chfaRate(b, list.filter(function (g) { return g !== top.g; })); out.rateT = rest.rateT; out.rateAll = rest.rateAll; }
+    return out;
+  }
   function compNotes(c, b) {
     var out = [];
-    if (c.none.n) out.push(c.none.n + (c.none.n === 1 ? ' property' : ' properties') + ' (' + num(c.none.units) + ' ' + kind(b) + ' homes) on CHFA’s list give no AMI split, so ' + (c.none.n === 1 ? 'it is' : 'they are') + ' left out; the rate may be understated.');
-    if (c.s8.n) out.push(c.s8.n + (c.s8.n === 1 ? ' comparable property shares its address' : ' comparable properties share their address') + ' with a HUD Section 8 contract (up to ' + num(c.s8.units) + ' homes). CHFA leaves project-based Section 8 homes out, so the rate may be overstated.');
+    if (c.none.n) out.push(c.none.n + (c.none.n === 1 ? ' property' : ' properties') + ' (' + num(c.none.units) + ' ' + kind(b) + ' homes) on CHFA’s list give' + (c.none.n === 1 ? 's' : '') + ' no AMI split, so ' + (c.none.n === 1 ? 'it is' : 'they are') + ' counted at 60% AMI, the common case; the rate at other levels may be off.');
+    if (c.s8.n) out.push(c.s8.n + (c.s8.n === 1 ? ' comparable property matches' : ' comparable properties match') + ' a HUD project-based Section 8 contract' + (c.s8.byName ? ' (' + c.s8.byName + ' by name, county and size, as the two lists give different addresses)' : '') + ', so ' + num(c.s8.units) + ' of ' + (c.s8.n === 1 ? 'its' : 'their') + ' homes are taken out, as CHFA does. The match is not by HUD and CHFA record numbers; if one is wrong, the rate is understated.');
     return out;
   }
   // The reasons for an area, in the people they cover: its share of everyone within the drive band of the site; the
@@ -1057,6 +1107,7 @@
     // CHFA's own rate, with the comparable family tax credit homes already there, at each level and across all.
     var cr = chfaRate(b, area.list);
     cr.range = rateRange(b, area.list);
+    cr.largest = largestTract(b, area.list);
     CAP_TIERS.forEach(function (t) { var q = byTier[t].qualified; byTier[t].existing = cr.comp.by[t]; byTier[t].chfa = q > 0 ? (units + cr.comp.by[t]) / q : null; });
     var ev = evidence(b, area.list), withB = b.sug.withBands, band = b.sug.band;
     var mostOf = function (g) { var sh = b.sug.shares && b.sug.shares[g]; return !!sh && sh[BAND_AT[band]] >= BEST.draw; };
@@ -1111,13 +1162,25 @@
     var rangeCross = !!(rr && under && (rr.highT > line || (rr.highAll != null && rr.highAll > line)));
     if (rangeCross) { t4.uncertain = true; t4.rangeCross = true; }
     if (notes.length && rT != null && rA != null) {
-      var qa = cr.qAll, upAll = qa > 0 ? (units + cr.existingAll + cr.comp.none.units) / qa : null, downAll = qa > 0 ? (units + cr.existingAll - cr.comp.s8.units) / qa : null;
+      // Homes with no AMI split are counted at 60%; they could sit at the project's level instead (up) or above the
+      // all-levels top (down). Section 8 homes are taken out on an address match; a wrong match puts them back (up).
+      var none = cr.comp.none.units, s8 = cr.comp.s8, qa = cr.qAll;
+      var upT = cr.qT > 0 ? (units + cr.existingT + (s8.by[tier] || 0) + (tier !== 60 ? none : 0)) / cr.qT : null;
+      var upAll = qa > 0 ? (units + cr.existingAll + s8.top) / qa : null;
+      var downT = cr.qT > 0 ? (units + Math.max(0, cr.existingT - (tier === 60 ? none : 0))) / cr.qT : null;
+      var downAll = qa > 0 ? (units + Math.max(0, cr.existingAll - (cr.top < 80 ? none : 0))) / qa : null;
       t4.caveat = notes.join(' ');
-      var downT = cr.qT > 0 ? (units + Math.max(0, cr.existingT - (cr.comp.s8.by[tier] || 0))) / cr.qT : null;
-      var upT = cr.qT > 0 ? (units + cr.existingT + cr.comp.none.units) / cr.qT : null;
-      // Homes with no AMI split could sit at any level, so a pass is uncertain if they could lift either rate over the line.
-      t4.uncertain = rangeCross || (under ? (cr.comp.none.units > 0 && (upAll > line || upT > line)) : (cr.comp.s8.units > 0 && downT <= line && downAll <= line));
+      t4.uncertain = rangeCross || (under ? (upT > line || upAll > line) : (none > 0 && downT <= line && downAll <= line));
       t4.text += ' Note: ' + t4.caveat + (t4.uncertain ? (under ? ' So this pass is not certain.' : ' So this fail is not certain.') : '');
+    }
+    // One tract can carry a market area (COHO methods review, item 10): when one holds more than half the renters who
+    // qualify at the project's level, say so and give CHFA's rate without it. It never decides the test.
+    var one = cr.largest;
+    if (one && one.over && rT != null) {
+      t4.oneTract = true;
+      t4.text += ' One tract, ' + one.name + ', holds ' + Math.round(one.share * 100) + '% of the renters who qualify at ' + tier + '% AMI; without it CHFA’s rate would be ' +
+        (one.rateT == null ? 'not available' : p1(one.rateT)) + ' at ' + tier + '% AMI and ' + (one.rateAll == null ? 'not available' : p1(one.rateAll)) + ' across ' + lvl +
+        ((one.rateT != null && one.rateT > line) || (one.rateAll != null && one.rateAll > line) ? ', over the 85% line, so the area rests on that tract.' : '.');
     }
     return { byTier: byTier, pool: pool, existing: existing, projects: sup.lihtcCount || 0, pen: pen, supplyNotes: supplyNotes(sup), compNotes: notes, chfa: cr, ev: ev, tests: tests, passes: tests.filter(function (t) { return t.pass; }).length };
   }
@@ -1447,7 +1510,7 @@
       : head + ' A ' + num(ctx.units) + '-home ' + (isOlder(b) ? 'older-adult ' : '') + 'project at ' + ctx.tier + '% AMI would need ' + p1(m.capture) + ' of the ' + num(m.qualified) + ' ' + who(b) + ' there who qualify' + migWords(b) + '; with the ' + num(m.comparable) + ' comparable ' + kind(b) + ' tax credit homes already there, CHFA’s rate is ' + p1(m.chfa) + '.';
     b.el.querySelector('.tc-answer').textContent = ans;
     b.el.querySelector('.tc-meters').innerHTML = m && m.capture != null
-      ? meter('CHFA rate, ' + ctx.tier + '% AMI', m.chfa, '(' + num(ctx.units) + ' new homes + ' + num(m.comparable) + ' comparable ' + kind(b) + ' tax credit homes already at ' + ctx.tier + '% AMI) ÷ ' + num(m.qualified) + ' ' + who(b) + ' in these tracts who qualify' + migWords(b) + ', as CHFA’s Market Study Guide counts it.' + rangeWords(b, list, ctx.tier) + (m.compNotes.length ? ' Note: ' + m.compNotes.join(' ') : ''), line) +
+      ? meter('CHFA rate, ' + ctx.tier + '% AMI', m.chfa, '(' + num(ctx.units) + ' new homes + ' + num(m.comparable) + ' comparable ' + kind(b) + ' tax credit homes already at ' + ctx.tier + '% AMI) ÷ ' + num(m.qualified) + ' ' + who(b) + ' in these tracts who qualify' + migWords(b) + ', as CHFA’s Market Study Guide counts it.' + rangeWords(b, list, ctx.tier) + oneTractWords(m.largest, ctx.tier) + (m.compNotes.length ? ' Note: ' + m.compNotes.join(' ') : ''), line) +
         meter('Capture rate, the new homes alone', m.capture, num(ctx.units) + ' homes ÷ ' + num(m.qualified) + ' ' + who(b) + ' in these tracts who qualify for a ' + ctx.tier + '% AMI home' + migWords(b) + '.', line) +
         (m.pen != null ? meter('Penetration, all tax credit homes', m.pen, '(' + num(m.existing) + ' existing in ' + num(m.projects) + (m.projects === 1 ? ' property' : ' properties') + ' + ' + num(ctx.units) + ' proposed) ÷ ' + num(m.pool) + ' renter households who qualify at 20 to 80% AMI.' + (m.supplyNotes.length ? ' Supply note: ' + m.supplyNotes.join(' ') : ''), line) : '')
       : '';
@@ -1662,7 +1725,8 @@
         areas: areas.map(function (x) {
           var c = x.eval.chfa, ev = x.eval.ev;
           return { id: x.id, ids: x.ids.slice(), label: x.label, method: x.method, note: x.note, tracts: x.list.slice(), recommended: !!x.recommended, bestFit: !!x.best, tests: x.eval.tests.map(function (t) { return { id: t.id, pass: t.pass, text: t.text, caveat: t.caveat || null, uncertain: !!t.uncertain }; }), supplyNotes: x.eval.supplyNotes.slice(), line: x.line || null,
-            chfa: { tier: b.ctx.tier, population: kind(b), rate: c.rateT, comparable: c.existingT, qualified: c.qT, allLevelsTo: c.top, rateAll: c.rateAll, comparableAll: c.existingAll, qualifiedAll: c.qAll, notes: x.eval.compNotes.slice() },
+            chfa: { tier: b.ctx.tier, population: kind(b), rate: c.rateT, comparable: c.existingT, qualified: c.qT, allLevelsTo: c.top, rateAll: c.rateAll, comparableAll: c.existingAll, qualifiedAll: c.qAll, notes: x.eval.compNotes.slice(),
+              largestTract: c.largest ? { geoid: c.largest.geoid, share: c.largest.share, rateWithout: c.largest.over ? c.largest.rateT : null, rateAllWithout: c.largest.over ? c.largest.rateAll : null } : null },
             reasons: { drawShare: ev.draw, drawMinutes: b.sug.withBands ? b.sug.band : null, schoolDistrictShare: ev.school, jobsHeld: ev.jobs, renterMoverShare: ev.movers } };
         }),
         bestFit: b.best ? b.best.id : null,
@@ -1772,5 +1836,5 @@
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
   }
 
-  global.LabTractCapture = { vacancyOf: vacancyOf, vacancyHtml: vacancyHtml, hudIndex: hudIndex, reportsOf: reportsOf, reportsHtml: reportsHtml, section: section, suggest: suggest, current: current, now: now, keyOf: keyOf, record: record, pickedArea: pickedArea, needsReason: needsReason, parseList: parseList, RULES: RULES, FILES: FILES, mountAll: mountAll, analyse: analyse };
+  global.LabTractCapture = { vacancyOf: vacancyOf, vacancyHtml: vacancyHtml, hudIndex: hudIndex, reportsOf: reportsOf, reportsHtml: reportsHtml, section: section, suggest: suggest, current: current, now: now, keyOf: keyOf, record: record, pickedArea: pickedArea, needsReason: needsReason, parseList: parseList, RULES: RULES, FILES: FILES, mountAll: mountAll, analyse: analyse, compIn: compIn, s8Index: s8Index };
 })(window);

@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "17d08cb715036c8df7de491b628e1120c62c2320",
+  "commit": "d3fcc47bce11e7d0795a8fe656f752cf4a9f3133",
   "dirty": false
  },
  "files": {
@@ -133,7 +133,7 @@
   "hub/terms.js": "382446088e246d4aec607fd9e8e4978c6e888f81811cab9b12a0d964ee04e74c",
   "hub/text-fit.css": "2f9a594ab90789848a6c65c024c9490b05d731b17cf57a31bc57a2a02a67455a",
   "hub/text-fit.js": "583c08d1ce2e9c0b7fd7cd3baca0bee436da9f3741625d9aa7eb683276ea78f8",
-  "hub/tract-capture.js": "fd19bbf8ad91f874dd7f20d195cd5eec8356e9db87329eeb3093c7a8b9609a1f",
+  "hub/tract-capture.js": "1e0481583ce89238047020801890de8f4419c50b92c53cb136f5e5edc0ab5f8f",
   "hub/type-scale.css": "afb823f219e32e27fee53b721226d0d0917370a9d8fced693e02f83c9a1045c6",
   "hub/visual-pass.css": "c4ead044c619d3b38e1dfad1a52198b3825a1c770c0c46e5a8f684d03778df45",
   "hub/viz-data.js": "c55acfc811a39c7b3a72bae91735231a120fd97610885808ea295baab1b61ae1",
