@@ -15,6 +15,7 @@
 
 ## Run log
 
+- 2026-12-16 22:56–22:58 UTC — J8 phone completed in fresh `audit-j8-phone-resume-20261216` (390×844) on live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`, built 18:00:28 UTC. Home search → Salida housing needs → public rental Market check → public Buyer market check → free For-sale deal calculator. Buyer check showed Salida, Chaffee County, local tracts selected, typical home value and test price $704,551, 0 planned homes, 0 of 1,030 renters and 0 of 2,215 owners able to pay at that price; the text labels renter figure a floor. Calculator retained Salida/Chaffee County, with $20,000,000 TDC, 60 total units, 80% AMI target, $333,333 development cost per home, $302,902 affordable sale price, and $30,431 subsidy gap per home. Step navigation to the next journey action was hidden behind All 5 steps on the Buyer market check; no member link opened. J8 phone rows: 0 pass, 2 fail.
 - 2026-12-16 05:39–05:41 and 06:04–06:05 UTC — J4 Salida rental scenario in fresh `audit-j4-phone-20261216` (390×844), `audit-j4-desktop-20261216` and `audit-j4-desktop-recheck-20261216` (1280×900): 40 homes at 50% AMI on Market check; calculator retained Salida but displayed its disclosed 60-home starting mix. Phone next-step navigation was folded; desktop links were visible. `version.json` at 05:41 reported `2163db8a5e22c8993e71dbae200a1588bd5063bf` (built 05:33:20); at 06:04 and 06:05 it reported `ed7907ce120bdfd9623f822a6e5f394df812e86f` (built 06:03:50). The precise deployment instant during the earlier visit is not independently known. J4: 1 pass, 3 fail; no member page entered.
 - 2026-12-16 05:26–05:33 UTC — completed J2's unchecked Lake City and Hinsdale County journey rows in four fresh public contexts at 390×844 and 1280×900. Both places carried through Home, Housing needs, Market check, Deal calculator and Recommendation. Phone steps required All 5 steps and the county Home action was clipped; desktop forward links were visible except Recommendation's Next block. No member/sign-in page entered. Live build from `version.json`: `c71f7cfa2ca8cd1095660218cb35d328dfed504c`. J2: 8 pass, 12 fail.
 - 2026-12-16 05:21–05:25 UTC — J1 remaining rows checked in fresh contexts `audit-j1-recovery-phone-20261216` (390×844) and `audit-j1-recovery-desktop-20261216` (1280×900), using public visible clicks. Salida carried through phone Market check, Deal calculator and Recommendation; the next journey navigation was hidden behind All 5 steps on phone and the Recommendation Next block was below the viewport. Desktop Home's assessment action was fully visible. Five previously unchecked rows scored; prior scores retained. Public menus and routes worked on this attempt; no member or sign-in page was opened. `version.json` reported live build `c71f7cfa2ca8cd1095660218cb35d328dfed504c`, built 04:58:25 UTC.
@@ -282,8 +283,8 @@ J4 records fresh visits below. J8 remains a carry-forward observation: the earli
 | J4 | Go to deal calculator | 390 | same fresh phone session, 05:40 UTC | fail | Salida | Step link led to `#/deal-calculator?g=0867280`; calculator displayed “60 homes in all. Starting mix, not yours: 15 homes at each of 30, 40, 50 and 60%.” The 40-home/50% market scenario was not retained. | Recommendation navigation hidden behind All 5 steps; the starting mix is disclosed, not silently presented as the entered mix. | CP-J03, CP-J05 |
 | J4 | Run Salida rental market check | 1280 | fresh audit-j4-desktop-20261216, 05:40–05:41; fresh audit-j4-desktop-recheck-20261216, 06:04–06:05 UTC | pass | Salida | Entered 40 homes at 50% AMI; URL `#/market?g=0867280&u=40&t=50` and rendered result matched. Recheck repeated the same input. | Desktop Deal calculator step visible at x=759–989, y=141–185 on recheck. | none |
 | J4 | Go to deal calculator | 1280 | same desktop sessions, 05:41 and 06:05 UTC | fail | Salida | Both calculator visits displayed 60 homes, 15 at each of 30, 40, 50 and 60% AMI, explicitly labeled “Starting mix, not yours,” not the 40-home/50% input. | Recommendation step visible at x=994–1224, y=141–185; scenario still needs manual re-entry. | CP-J05 |
-| J8 | Run Salida buyer market check | 390 | run 1, session details not recorded | not checked | Salida reported | inputs and next-action visibility not retained | not checked | none established |
-| J8 | Go to for-sale deal calculator | 390 | run 1, session details not recorded | not checked | Salida and Chaffee County reported | full input comparison not retained | next step required “All 5 steps” | none established |
+| J8 | Run Salida buyer market check | 390 | fresh audit-j8-phone-resume-20261216, 22:56–22:58 UTC | fail | Salida; Chaffee County | Home price $704,551 (typical value); same test price; no planned homes. 0 of 1,030 renters and 0 of 2,215 owners could pay; renter figure explicitly called a floor. Buyer Market URL `#/for-sale?g=0867280`. | For-sale deal-calculator step is hidden until All 5 steps is opened. | CP-J03 |
+| J8 | Go to for-sale deal calculator | 390 | same fresh phone session, 22:58 UTC | fail | Salida; Chaffee County | Public free calculator URL `for-sale-calculator.html?geoid=0867280`; county context correct. Starts with $20,000,000 total development cost, 60 homes, 80% AMI target; shows $333,333 cost/home, $302,902 maximum affordable price and $30,431 gap/home. | Calculator is a long page; the next journey step is not in the first viewport. No member content opened. | CP-J03 |
 | J8 | Run Salida buyer market check | 1280 | run 1, session details not recorded | not checked | Salida reported | inputs and next-action visibility not retained | not checked | none established |
 | J8 | Go to for-sale deal calculator | 1280 | run 1, session details not recorded | not checked | Salida and Chaffee County reported | full input comparison not retained | next-action visibility not retained | none established |
 
@@ -1513,11 +1514,11 @@ Counts are **pass / fail / n/a / not checked** for individually labeled rows abo
 | J5 | 4 | 0 / 0 / 0 / 4 |
 | J6 | 12 | 0 / 3 / 0 / 9 |
 | J7 | 8 | 0 / 0 / 0 / 8 |
-| J8 | 4 | 0 / 0 / 0 / 4 |
+| J8 | 4 | 0 / 2 / 0 / 2 |
 | J9 | 4 | 0 / 0 / 0 / 4 |
 | J10 | 6 | 0 / 0 / 0 / 6 |
 | J11 | 2 | 0 / 0 / 0 / 2 |
-| **Total** | **80** | **13 / 24 / 0 / 43** |
+| **Total** | **80** | **13 / 26 / 0 / 41** |
 
 ## Archived staged synthesis (superseded by the PARTIAL AUDIT below)
 
@@ -1719,7 +1720,7 @@ Readiness is **partial, not complete**. The latest J4 desktop recheck used live 
 | Housing help and guides | renter and homebuyer samples | partial | partial | partial | Full page and external-program checks remain incomplete. |
 | News, calendar and research | limited live samples | partial | partial | partial | External sources and remaining pages remain incomplete. |
 | Data, Explore and legal | limited samples | partial | partial | partial | Remaining routes, folds and links remain incomplete. |
-| Journeys | 80 rows retained | 0 pass / 18 fail / 0 n/a / 22 not checked | 13 pass / 6 fail / 0 n/a / 21 not checked | partial | J1/J2/J4 next-action or handoff failures and three J6 export failures; 43 rows remain not checked. |
+| Journeys | 80 rows retained | 0 pass / 20 fail / 0 n/a / 20 not checked | 13 pass / 6 fail / 0 n/a / 21 not checked | partial | J1/J2/J4/J8 next-action or handoff failures and three J6 export failures; 41 rows remain not checked. |
 
 ## 3. Findings
 
@@ -1834,7 +1835,7 @@ Acceptance is two-width browser rendering plus the existing test suite. No imple
 
 ## 10. Not checked
 
-- J8 and J9 complete click-through evidence at both widths. J1, J2 and J4 recorded rows have been scored, but they do not constitute full-page or financial-accuracy reviews.
+- J8 phone checked; desktop, J9, and J10 complete click-through evidence remain unchecked. J1, J2 and J4 recorded rows have been scored, but they do not constitute full-page or financial-accuracy reviews.
 - J3: the remaining utility, funding, cost-line and bedroom-mix assumptions, independent result and complete recommendation/share/export trace.
 - J5: exact copied URL reopened in a fresh context; clipboard read.
 - J6: remaining PDF pages, every Excel workbook input/source field and width-linked exports.
