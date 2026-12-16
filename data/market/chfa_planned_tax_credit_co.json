@@ -1,0 +1,1533 @@
+{
+ "meta": {
+  "title": "Tax credit homes awarded or in CHFA's 4% pipeline, not yet on CHFA's property list",
+  "source": "CHFA award reports, Applicant Reports and the rolling federal 4% list, as read into data/jurisdiction-briefs/_lihtc-applications.json",
+  "source_landing": "https://www.chfainfo.com/rental-housing/housing-credit/awards",
+  "source_generated": "2026-12-10T20:40:30Z",
+  "property_list": "data/market/hud_lihtc_co.geojson (CHFA Housing Tax Credit property list)",
+  "rule": "Awarded 9% or 4% credits in the last 3 award years, or a letter of intent or application on CHFA's rolling federal 4% list; once per property, at its latest stage; left out when a property of the same name or street address in the same city is already on CHFA's list. MIHTC left out.",
+  "counting": "Counted as comparable family homes when new construction (or type not printed), family, and placed in a tract; no AMI split is printed, so counted at 60% AMI. Rehabilitation, older-adult and supportive projects, and projects with no mapped address, are listed with why.",
+  "stages": {
+   "awarded": "on a CHFA award report",
+   "application": "an application on CHFA's rolling federal 4% list, no award yet",
+   "letter_of_intent": "a letter of intent on CHFA's rolling federal 4% list"
+  },
+  "geocoder": "U.S. Census Bureau Geocoder, Public_AR_Current; tract from data/market/pma_tract_display_geometry.geojson",
+  "built": "2026-12-16T03:50:29Z",
+  "builder": "scripts/market/build_planned_tax_credit_homes.py",
+  "project_count": 42,
+  "counted_count": 11,
+  "counted_homes": 976
+ },
+ "projects": [
+  {
+   "name": "Holy Cross Village & Villa Sierra Madre (scattered site)",
+   "city": "Gypsum, Silverthorne",
+   "county_fips": null,
+   "place_geoids": [
+    "0833695",
+    "0870525"
+   ],
+   "address": null,
+   "year": 2026,
+   "stage": "application",
+   "credit_type": "4%",
+   "round_label": "Rolling federal 4% list",
+   "type_printed": "I/F A/R",
+   "construction": "rehab",
+   "population": "family",
+   "total_units": 122,
+   "restricted_units": 122,
+   "scattered_site": true,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/3aadf0e5-1030-4cc8-a72c-d963dc28f117/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/Federal-4-percent-Credit-LOI-and-Applicant-Report.pdf",
+   "not_counted": "rehabilitation of homes already there"
+  },
+  {
+   "name": "Dawson Square",
+   "city": "Denver",
+   "county_fips": "08001",
+   "place_geoids": [
+    "0820000"
+   ],
+   "address": null,
+   "year": 2025,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "Federal 4% award",
+   "type_printed": null,
+   "construction": "not_printed",
+   "population": "not_printed",
+   "total_units": 35,
+   "restricted_units": 35,
+   "scattered_site": false,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/34a30942-e08d-494a-8bc7-f236ebf01e98/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/federal-4-housing-tax-credit-award-report.pdf",
+   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+  },
+  {
+   "name": "Montview Heights",
+   "city": "Aurora",
+   "county_fips": "08001",
+   "place_geoids": [
+    "0804000"
+   ],
+   "address": null,
+   "year": 2025,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "Federal 4% award",
+   "type_printed": null,
+   "construction": "not_printed",
+   "population": "not_printed",
+   "total_units": 50,
+   "restricted_units": 50,
+   "scattered_site": false,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/34a30942-e08d-494a-8bc7-f236ebf01e98/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/federal-4-housing-tax-credit-award-report.pdf",
+   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+  },
+  {
+   "name": "Stanley 98",
+   "city": "Aurora",
+   "county_fips": "08001",
+   "place_geoids": [
+    "0804000"
+   ],
+   "address": "2520 N. Jamaica Street",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "2026 Round Two",
+   "type_printed": "I/F",
+   "construction": "not_printed",
+   "population": "family",
+   "total_units": 75,
+   "restricted_units": 75,
+   "scattered_site": false,
+   "lat": 39.753111,
+   "lon": -104.862171,
+   "tract_geoid": "08001008000",
+   "match": "Non_Exact",
+   "source_url": "https://www.chfainfo.com/getContentAsset/8211a644-1911-4044-a07f-5847fe1e283c/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2026-Round-Two-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": null
+  },
+  {
+   "name": "Grove at Pinewood",
+   "city": "Aurora",
+   "county_fips": "08005",
+   "place_geoids": [
+    "0804000"
+   ],
+   "address": "200 S Ironton Street",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "9%",
+   "round_label": "2026 Round One",
+   "type_printed": "N,I/F",
+   "construction": "new",
+   "population": "family",
+   "total_units": 49,
+   "restricted_units": 49,
+   "scattered_site": false,
+   "lat": 39.71365,
+   "lon": -104.86365,
+   "tract_geoid": "08005007703",
+   "match": "Non_Exact",
+   "source_url": "https://www.chfainfo.com/getContentAsset/307fc9f0-5255-4afa-a86d-301dd2be20fa/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-Round-One-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": null
+  },
+  {
+   "name": "Metro Center Apartments",
+   "city": "Aurora",
+   "county_fips": "08005",
+   "place_geoids": [
+    "0804000"
+   ],
+   "address": "Alameda Avenue at Sable Boulevard",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "9%",
+   "round_label": "2026 Round One",
+   "type_printed": "N,I/F",
+   "construction": "new",
+   "population": "family",
+   "total_units": 58,
+   "restricted_units": 58,
+   "scattered_site": false,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/307fc9f0-5255-4afa-a86d-301dd2be20fa/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-Round-One-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+  },
+  {
+   "name": "Reeve at Horizon",
+   "city": "Aurora",
+   "county_fips": "08005",
+   "place_geoids": [
+    "0804000"
+   ],
+   "address": "E 6th Avenue and Gun Club Road",
+   "year": 2026,
+   "stage": "application",
+   "credit_type": "4%",
+   "round_label": "Rolling federal 4% list",
+   "type_printed": "I/F, N",
+   "construction": "new",
+   "population": "family",
+   "total_units": 252,
+   "restricted_units": 252,
+   "scattered_site": false,
+   "lat": 39.725557,
+   "lon": -104.716025,
+   "tract_geoid": "08005007110",
+   "match": "Exact",
+   "source_url": "https://www.chfainfo.com/getContentAsset/3aadf0e5-1030-4cc8-a72c-d963dc28f117/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/Federal-4-percent-Credit-LOI-and-Applicant-Report.pdf",
+   "not_counted": null
+  },
+  {
+   "name": "Starlight",
+   "city": "Littleton",
+   "county_fips": "08005",
+   "place_geoids": [
+    "0845255"
+   ],
+   "address": "439 & 589 W Littleton Boulevard",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "2026 Round Two",
+   "type_printed": "I/F",
+   "construction": "not_printed",
+   "population": "family",
+   "total_units": 72,
+   "restricted_units": 72,
+   "scattered_site": false,
+   "lat": 39.613228,
+   "lon": -104.994905,
+   "tract_geoid": null,
+   "match": "Non_Exact",
+   "source_url": "https://www.chfainfo.com/getContentAsset/8211a644-1911-4044-a07f-5847fe1e283c/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2026-Round-Two-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+  },
+  {
+   "name": "Alpine Balsam",
+   "city": "Boulder",
+   "county_fips": "08013",
+   "place_geoids": [
+    "0807850"
+   ],
+   "address": "1055 Alpine Avenue",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "2026 Round Two",
+   "type_printed": "OA,SP",
+   "construction": "not_printed",
+   "population": "older_adult",
+   "total_units": 55,
+   "restricted_units": 55,
+   "scattered_site": false,
+   "lat": 40.025572,
+   "lon": -105.283943,
+   "tract_geoid": "08013012204",
+   "match": "Exact",
+   "source_url": "https://www.chfainfo.com/getContentAsset/8211a644-1911-4044-a07f-5847fe1e283c/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2026-Round-Two-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": "not family housing: counted only for a project of the same population"
+  },
+  {
+   "name": "Willoughby Corner Phase 2",
+   "city": "Lafayette",
+   "county_fips": "08013",
+   "place_geoids": [
+    "0841835"
+   ],
+   "address": "678 Willoughby Drive",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "9%",
+   "round_label": "2026 Round One",
+   "type_printed": "N,SP",
+   "construction": "new",
+   "population": "supportive",
+   "total_units": 32,
+   "restricted_units": 32,
+   "scattered_site": false,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/307fc9f0-5255-4afa-a86d-301dd2be20fa/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-Round-One-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": "not family housing: counted only for a project of the same population"
+  },
+  {
+   "name": "Baseline Family Apartments",
+   "city": "Broomfield",
+   "county_fips": "08014",
+   "place_geoids": [
+    "0809280"
+   ],
+   "address": "16453 Peak Street",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "2026 Round Two",
+   "type_printed": "I/F",
+   "construction": "not_printed",
+   "population": "family",
+   "total_units": 169,
+   "restricted_units": 169,
+   "scattered_site": false,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/8211a644-1911-4044-a07f-5847fe1e283c/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2026-Round-Two-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+  },
+  {
+   "name": "40th Avenue Apartments (scattered site)",
+   "city": "Denver",
+   "county_fips": "08031",
+   "place_geoids": [
+    "0820000"
+   ],
+   "address": null,
+   "year": 2026,
+   "stage": "letter_of_intent",
+   "credit_type": "4%",
+   "round_label": "Rolling federal 4% list",
+   "type_printed": "I/F, N, R",
+   "construction": "new",
+   "population": "family",
+   "total_units": 133,
+   "restricted_units": 133,
+   "scattered_site": true,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/3aadf0e5-1030-4cc8-a72c-d963dc28f117/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/Federal-4-percent-Credit-LOI-and-Applicant-Report.pdf",
+   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+  },
+  {
+   "name": "4745 N Federal Blvd",
+   "city": "Denver",
+   "county_fips": "08031",
+   "place_geoids": [
+    "0820000"
+   ],
+   "address": "4745 N Federal Boulevard",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "2026 Round Two",
+   "type_printed": "I/F,SH",
+   "construction": "not_printed",
+   "population": "family",
+   "total_units": 109,
+   "restricted_units": 109,
+   "scattered_site": false,
+   "lat": 39.782945,
+   "lon": -105.025324,
+   "tract_geoid": "08031000102",
+   "match": "Non_Exact",
+   "source_url": "https://www.chfainfo.com/getContentAsset/8211a644-1911-4044-a07f-5847fe1e283c/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2026-Round-Two-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": null
+  },
+  {
+   "name": "Barth Hotel",
+   "city": "Denver",
+   "county_fips": "08031",
+   "place_geoids": [
+    "0820000"
+   ],
+   "address": "1514 17th Street",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "9%",
+   "round_label": "2026 Round One",
+   "type_printed": "A/R,OA",
+   "construction": "rehab",
+   "population": "older_adult",
+   "total_units": 50,
+   "restricted_units": 50,
+   "scattered_site": false,
+   "lat": 39.751561,
+   "lon": -104.998182,
+   "tract_geoid": "08031001704",
+   "match": "Exact",
+   "source_url": "https://www.chfainfo.com/getContentAsset/307fc9f0-5255-4afa-a86d-301dd2be20fa/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-Round-One-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": "rehabilitation of homes already there"
+  },
+  {
+   "name": "Commons at Mosaic",
+   "city": "Denver",
+   "county_fips": "08031",
+   "place_geoids": [
+    "0820000"
+   ],
+   "address": "1740 & 1790 Pontiac Street",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "9%",
+   "round_label": "2026 Round One",
+   "type_printed": "A/R,I/F,SH",
+   "construction": "rehab",
+   "population": "family",
+   "total_units": 58,
+   "restricted_units": 58,
+   "scattered_site": false,
+   "lat": 39.744363,
+   "lon": -104.905742,
+   "tract_geoid": "08031004202",
+   "match": "Non_Exact",
+   "source_url": "https://www.chfainfo.com/getContentAsset/307fc9f0-5255-4afa-a86d-301dd2be20fa/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-Round-One-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": "rehabilitation of homes already there"
+  },
+  {
+   "name": "FloCrit at Decatur Place",
+   "city": "Denver",
+   "county_fips": "08031",
+   "place_geoids": [
+    "0820000"
+   ],
+   "address": null,
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "Federal 4% award",
+   "type_printed": null,
+   "construction": "not_printed",
+   "population": "not_printed",
+   "total_units": 106,
+   "restricted_units": 106,
+   "scattered_site": false,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/34a30942-e08d-494a-8bc7-f236ebf01e98/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/federal-4-housing-tax-credit-award-report.pdf",
+   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+  },
+  {
+   "name": "Green Valley Vistas",
+   "city": "Denver",
+   "county_fips": "08031",
+   "place_geoids": [
+    "0820000"
+   ],
+   "address": null,
+   "year": 2025,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "Federal 4% award",
+   "type_printed": null,
+   "construction": "not_printed",
+   "population": "not_printed",
+   "total_units": 156,
+   "restricted_units": 156,
+   "scattered_site": false,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/34a30942-e08d-494a-8bc7-f236ebf01e98/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/federal-4-housing-tax-credit-award-report.pdf",
+   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+  },
+  {
+   "name": "Iliff Senior Apartments",
+   "city": "Denver",
+   "county_fips": "08031",
+   "place_geoids": [
+    "0820000"
+   ],
+   "address": "4770 E. Iliff Avenue",
+   "year": 2024,
+   "stage": "awarded",
+   "credit_type": "9%",
+   "round_label": "2024 Round One",
+   "type_printed": "S, N",
+   "construction": "new",
+   "population": "older_adult",
+   "total_units": 50,
+   "restricted_units": 50,
+   "scattered_site": false,
+   "lat": 39.67476,
+   "lon": -104.932091,
+   "tract_geoid": "08031005300",
+   "match": "Exact",
+   "source_url": "https://www.chfainfo.com/getContentAsset/a87d0b61-b330-44f7-9a73-382779f7ef11/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2024-Round-One-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": "not family housing: counted only for a project of the same population"
+  },
+  {
+   "name": "Link and Pin",
+   "city": "Denver",
+   "county_fips": "08031",
+   "place_geoids": [
+    "0820000"
+   ],
+   "address": null,
+   "year": 2025,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "Federal 4% award",
+   "type_printed": "F,SP",
+   "construction": "not_printed",
+   "population": "family",
+   "total_units": 150,
+   "restricted_units": 150,
+   "scattered_site": false,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/34a30942-e08d-494a-8bc7-f236ebf01e98/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/federal-4-housing-tax-credit-award-report.pdf",
+   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+  },
+  {
+   "name": "Maiker Sherrelwood",
+   "city": "Denver",
+   "county_fips": "08031",
+   "place_geoids": [
+    "0820000"
+   ],
+   "address": "200 Bowie Court",
+   "year": 2026,
+   "stage": "letter_of_intent",
+   "credit_type": "4%",
+   "round_label": "Rolling federal 4% list",
+   "type_printed": "OA, N",
+   "construction": "new",
+   "population": "older_adult",
+   "total_units": 31,
+   "restricted_units": 31,
+   "scattered_site": false,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/3aadf0e5-1030-4cc8-a72c-d963dc28f117/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/Federal-4-percent-Credit-LOI-and-Applicant-Report.pdf",
+   "not_counted": "not family housing: counted only for a project of the same population"
+  },
+  {
+   "name": "Metro Caring Housing",
+   "city": "Denver",
+   "county_fips": "08031",
+   "place_geoids": [
+    "0820000"
+   ],
+   "address": "1100 E 18th Avenue",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "2026 Round Two",
+   "type_printed": "I/F",
+   "construction": "not_printed",
+   "population": "family",
+   "total_units": 139,
+   "restricted_units": 139,
+   "scattered_site": false,
+   "lat": 39.744776,
+   "lon": -104.973316,
+   "tract_geoid": "08031003102",
+   "match": "Exact",
+   "source_url": "https://www.chfainfo.com/getContentAsset/8211a644-1911-4044-a07f-5847fe1e283c/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2026-Round-Two-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": null
+  },
+  {
+   "name": "Montbello Townhomes",
+   "city": "Denver",
+   "county_fips": "08031",
+   "place_geoids": [
+    "0820000"
+   ],
+   "address": "14400 Andrews Drive",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "9%",
+   "round_label": "2026 Round One",
+   "type_printed": "N,I/F",
+   "construction": "new",
+   "population": "family",
+   "total_units": 39,
+   "restricted_units": 39,
+   "scattered_site": false,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/307fc9f0-5255-4afa-a86d-301dd2be20fa/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-Round-One-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+  },
+  {
+   "name": "Townview Phase I",
+   "city": "Denver",
+   "county_fips": "08031",
+   "place_geoids": [
+    "0820000"
+   ],
+   "address": null,
+   "year": 2025,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "Federal 4% award",
+   "type_printed": null,
+   "construction": "not_printed",
+   "population": "not_printed",
+   "total_units": 160,
+   "restricted_units": 160,
+   "scattered_site": false,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/34a30942-e08d-494a-8bc7-f236ebf01e98/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/federal-4-housing-tax-credit-award-report.pdf",
+   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+  },
+  {
+   "name": "Castleton Heights",
+   "city": "Castle Rock",
+   "county_fips": "08035",
+   "place_geoids": [
+    "0812415"
+   ],
+   "address": "3161 North Castleton Court",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "2026 Round Two",
+   "type_printed": "I/F",
+   "construction": "not_printed",
+   "population": "family",
+   "total_units": 80,
+   "restricted_units": 80,
+   "scattered_site": false,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/8211a644-1911-4044-a07f-5847fe1e283c/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2026-Round-Two-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+  },
+  {
+   "name": "Gregory",
+   "city": "Highlands Ranch",
+   "county_fips": "08035",
+   "place_geoids": [
+    "0836410"
+   ],
+   "address": null,
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "Federal 4% award",
+   "type_printed": null,
+   "construction": "not_printed",
+   "population": "not_printed",
+   "total_units": 165,
+   "restricted_units": 165,
+   "scattered_site": false,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/34a30942-e08d-494a-8bc7-f236ebf01e98/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/federal-4-housing-tax-credit-award-report.pdf",
+   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+  },
+  {
+   "name": "123 Manitou",
+   "city": "Manitou Springs",
+   "county_fips": "08041",
+   "place_geoids": [
+    "0848445"
+   ],
+   "address": "123 Manitou Avenue",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "9%",
+   "round_label": "2026 Round One",
+   "type_printed": "N,I/F",
+   "construction": "new",
+   "population": "family",
+   "total_units": 50,
+   "restricted_units": 50,
+   "scattered_site": false,
+   "lat": 38.857842,
+   "lon": -104.892535,
+   "tract_geoid": "08041006702",
+   "match": "Exact",
+   "source_url": "https://www.chfainfo.com/getContentAsset/307fc9f0-5255-4afa-a86d-301dd2be20fa/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-Round-One-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": null
+  },
+  {
+   "name": "Silver Key Apartments at North Weber",
+   "city": "Colorado Springs",
+   "county_fips": "08041",
+   "place_geoids": [
+    "0816000"
+   ],
+   "address": "2126 N Weber Street",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "9%",
+   "round_label": "2026 Round One",
+   "type_printed": "N,OA",
+   "construction": "new",
+   "population": "older_adult",
+   "total_units": 49,
+   "restricted_units": 49,
+   "scattered_site": false,
+   "lat": 38.863344,
+   "lon": -104.818372,
+   "tract_geoid": "08041000500",
+   "match": "Exact",
+   "source_url": "https://www.chfainfo.com/getContentAsset/307fc9f0-5255-4afa-a86d-301dd2be20fa/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-Round-One-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": "not family housing: counted only for a project of the same population"
+  },
+  {
+   "name": "GardenWalk of Cañon City",
+   "city": "Canon City",
+   "county_fips": "08043",
+   "place_geoids": [
+    "0811810"
+   ],
+   "address": "3232 Independence Road",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "9%",
+   "round_label": "2026 Round One",
+   "type_printed": "N,I/F",
+   "construction": "new",
+   "population": "family",
+   "total_units": 42,
+   "restricted_units": 42,
+   "scattered_site": false,
+   "lat": 38.444173,
+   "lon": -105.184383,
+   "tract_geoid": "08043978400",
+   "match": "Exact",
+   "source_url": "https://www.chfainfo.com/getContentAsset/307fc9f0-5255-4afa-a86d-301dd2be20fa/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-Round-One-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": null
+  },
+  {
+   "name": "Glenwood Gardens",
+   "city": "Glenwood Springs",
+   "county_fips": "08045",
+   "place_geoids": [
+    "0830780"
+   ],
+   "address": "51993 Highway 6",
+   "year": 2024,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "2024 Round Two",
+   "type_printed": "F",
+   "construction": "not_printed",
+   "population": "family",
+   "total_units": 80,
+   "restricted_units": 80,
+   "scattered_site": false,
+   "lat": 39.560342,
+   "lon": -107.344914,
+   "tract_geoid": "08045951600",
+   "match": "Exact",
+   "source_url": "https://www.chfainfo.com/getContentAsset/c579304d-6db4-4e17-90ab-727158c22d13/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2024-Round-Two-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": null
+  },
+  {
+   "name": "Cedar Gardens",
+   "city": "Lakewood",
+   "county_fips": "08059",
+   "place_geoids": [
+    "0843000"
+   ],
+   "address": "6990 W. Cedar Avenue",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "2026 Round Two",
+   "type_printed": "I/F",
+   "construction": "not_printed",
+   "population": "family",
+   "total_units": 84,
+   "restricted_units": 84,
+   "scattered_site": false,
+   "lat": 39.712966,
+   "lon": -105.074245,
+   "tract_geoid": "08059011602",
+   "match": "Exact",
+   "source_url": "https://www.chfainfo.com/getContentAsset/8211a644-1911-4044-a07f-5847fe1e283c/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2026-Round-Two-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": null
+  },
+  {
+   "name": "Greenbriar Apartments (scattered",
+   "city": "Fort Collins",
+   "county_fips": "08069",
+   "place_geoids": [
+    "0827425"
+   ],
+   "address": null,
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "Federal 4% award",
+   "type_printed": null,
+   "construction": "not_printed",
+   "population": "not_printed",
+   "total_units": 40,
+   "restricted_units": 40,
+   "scattered_site": true,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/34a30942-e08d-494a-8bc7-f236ebf01e98/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/federal-4-housing-tax-credit-award-report.pdf",
+   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+  },
+  {
+   "name": "Villages Preservation (scattered site)",
+   "city": "Fort Collins",
+   "county_fips": "08069",
+   "place_geoids": [
+    "0827425"
+   ],
+   "address": null,
+   "year": 2026,
+   "stage": "letter_of_intent",
+   "credit_type": "4%",
+   "round_label": "Rolling federal 4% list",
+   "type_printed": "I/F, A/R",
+   "construction": "rehab",
+   "population": "family",
+   "total_units": 115,
+   "restricted_units": 115,
+   "scattered_site": true,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/3aadf0e5-1030-4cc8-a72c-d963dc28f117/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/Federal-4-percent-Credit-LOI-and-Applicant-Report.pdf",
+   "not_counted": "rehabilitation of homes already there"
+  },
+  {
+   "name": "29 Mile Apartments",
+   "city": "Grand Junction",
+   "county_fips": "08077",
+   "place_geoids": [
+    "0831660"
+   ],
+   "address": "2915 Orchard Avenue",
+   "year": 2026,
+   "stage": "application",
+   "credit_type": "4%",
+   "round_label": "Rolling federal 4% list",
+   "type_printed": "I/F, A/R",
+   "construction": "rehab",
+   "population": "family",
+   "total_units": 144,
+   "restricted_units": 144,
+   "scattered_site": false,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/3aadf0e5-1030-4cc8-a72c-d963dc28f117/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/Federal-4-percent-Credit-LOI-and-Applicant-Report.pdf",
+   "not_counted": "rehabilitation of homes already there"
+  },
+  {
+   "name": "Ascent at Salt Flats",
+   "city": "Grand Junction",
+   "county_fips": "08077",
+   "place_geoids": [
+    "0831660"
+   ],
+   "address": null,
+   "year": 2025,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "Federal 4% award",
+   "type_printed": null,
+   "construction": "not_printed",
+   "population": "not_printed",
+   "total_units": 144,
+   "restricted_units": 144,
+   "scattered_site": false,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/34a30942-e08d-494a-8bc7-f236ebf01e98/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/federal-4-housing-tax-credit-award-report.pdf",
+   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+  },
+  {
+   "name": "Crawford Commons",
+   "city": "Clifton",
+   "county_fips": "08077",
+   "place_geoids": [
+    "0815165"
+   ],
+   "address": "32 1/2 Road and Friendship Drive",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "9%",
+   "round_label": "2026 Round One",
+   "type_printed": "N,I/F",
+   "construction": "new",
+   "population": "family",
+   "total_units": 60,
+   "restricted_units": 60,
+   "scattered_site": false,
+   "lat": 39.079079,
+   "lon": -108.450181,
+   "tract_geoid": "08077001705",
+   "match": "Exact",
+   "source_url": "https://www.chfainfo.com/getContentAsset/307fc9f0-5255-4afa-a86d-301dd2be20fa/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-Round-One-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": null
+  },
+  {
+   "name": "Haven at Salt Flats",
+   "city": "Grand Junction",
+   "county_fips": "08077",
+   "place_geoids": [
+    "0831660"
+   ],
+   "address": "450 28 Road",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "4%",
+   "round_label": "2026 Round Two",
+   "type_printed": "OA,V",
+   "construction": "not_printed",
+   "population": "older_adult",
+   "total_units": 62,
+   "restricted_units": 62,
+   "scattered_site": false,
+   "lat": 39.064972,
+   "lon": -108.533637,
+   "tract_geoid": "08077000801",
+   "match": "Exact",
+   "source_url": "https://www.chfainfo.com/getContentAsset/8211a644-1911-4044-a07f-5847fe1e283c/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2026-Round-Two-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": "not family housing: counted only for a project of the same population"
+  },
+  {
+   "name": "Ute Mountain Homes I",
+   "city": "Towaoc",
+   "county_fips": "08083",
+   "place_geoids": [
+    "0878280"
+   ],
+   "address": "E Rodeo Drive and future Road C",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "9%",
+   "round_label": "2026 Round One",
+   "type_printed": "N,I/F,SP",
+   "construction": "new",
+   "population": "family",
+   "total_units": 15,
+   "restricted_units": 15,
+   "scattered_site": false,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/307fc9f0-5255-4afa-a86d-301dd2be20fa/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-Round-One-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+  },
+  {
+   "name": "Cedar Creek Commons",
+   "city": "Montrose",
+   "county_fips": "08085",
+   "place_geoids": [
+    "0851745"
+   ],
+   "address": "65890 Ogden Road",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "9%",
+   "round_label": "2026 Round One",
+   "type_printed": "N,I/F,SP",
+   "construction": "new",
+   "population": "family",
+   "total_units": 36,
+   "restricted_units": 36,
+   "scattered_site": false,
+   "lat": 38.450755,
+   "lon": -107.858482,
+   "tract_geoid": "08085966501",
+   "match": "Exact",
+   "source_url": "https://www.chfainfo.com/getContentAsset/307fc9f0-5255-4afa-a86d-301dd2be20fa/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-Round-One-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": null
+  },
+  {
+   "name": "Crossroads at Divide",
+   "city": "Divide",
+   "county_fips": "08119",
+   "place_geoids": [
+    "0820605"
+   ],
+   "address": "Clark Ranch Road and Lone Ranger Road",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "9%",
+   "round_label": "2026 Round One",
+   "type_printed": "N,I/F",
+   "construction": "new",
+   "population": "family",
+   "total_units": 36,
+   "restricted_units": 36,
+   "scattered_site": false,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/307fc9f0-5255-4afa-a86d-301dd2be20fa/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-Round-One-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+  },
+  {
+   "name": "Island Grove Village & University Plaza (scattered site)",
+   "city": "Greeley",
+   "county_fips": "08123",
+   "place_geoids": [
+    "0832155"
+   ],
+   "address": null,
+   "year": 2026,
+   "stage": "application",
+   "credit_type": "4%",
+   "round_label": "Rolling federal 4% list",
+   "type_printed": "OA, A/R",
+   "construction": "rehab",
+   "population": "older_adult",
+   "total_units": 142,
+   "restricted_units": 142,
+   "scattered_site": true,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/3aadf0e5-1030-4cc8-a72c-d963dc28f117/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/Federal-4-percent-Credit-LOI-and-Applicant-Report.pdf",
+   "not_counted": "rehabilitation of homes already there"
+  },
+  {
+   "name": "Prairie Rose (scattered site)",
+   "city": "Dacono, Greeley",
+   "county_fips": "08123",
+   "place_geoids": [
+    "0819080",
+    "0832155"
+   ],
+   "address": null,
+   "year": 2026,
+   "stage": "letter_of_intent",
+   "credit_type": "4%",
+   "round_label": "Rolling federal 4% list",
+   "type_printed": "I/F, OA, A/R",
+   "construction": "rehab",
+   "population": "family",
+   "total_units": 64,
+   "restricted_units": 64,
+   "scattered_site": true,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/3aadf0e5-1030-4cc8-a72c-d963dc28f117/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/Federal-4-percent-Credit-LOI-and-Applicant-Report.pdf",
+   "not_counted": "rehabilitation of homes already there"
+  },
+  {
+   "name": "Wildflower Flats",
+   "city": "Fort Lupton",
+   "county_fips": "08123",
+   "place_geoids": [
+    "0827700"
+   ],
+   "address": "1501 2nd Street",
+   "year": 2026,
+   "stage": "awarded",
+   "credit_type": "9%",
+   "round_label": "2026 Round One",
+   "type_printed": "N,OA",
+   "construction": "new",
+   "population": "older_adult",
+   "total_units": 60,
+   "restricted_units": 60,
+   "scattered_site": false,
+   "lat": null,
+   "lon": null,
+   "tract_geoid": null,
+   "match": null,
+   "source_url": "https://www.chfainfo.com/getContentAsset/307fc9f0-5255-4afa-a86d-301dd2be20fa/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-Round-One-Housing-Tax-Credit-Award-Report.pdf",
+   "not_counted": "not family housing: counted only for a project of the same population"
+  }
+ ],
+ "already_on_list": [
+  {
+   "name": "Crossbar Commons",
+   "city": "Aurora",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Crossbar Commons"
+  },
+  {
+   "name": "Greens of Northglenn",
+   "city": "Northglenn",
+   "year": 2026,
+   "stage": "application",
+   "why": "on CHFA's property list as Greens of Northglenn"
+  },
+  {
+   "name": "Maiker Uplands",
+   "city": "Westminster",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Verrbena"
+  },
+  {
+   "name": "Ravenfield",
+   "city": "Brighton",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Ravenfield"
+  },
+  {
+   "name": "Squire Village",
+   "city": "Northglenn",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Squire Village"
+  },
+  {
+   "name": "Tiara Apartments",
+   "city": "Aurora",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Tiara Apartments"
+  },
+  {
+   "name": "Tierra Azul",
+   "city": "Alamosa",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Tierra Azul"
+  },
+  {
+   "name": "Arapahoe PSH",
+   "city": "Aurora",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Wagoner on the Creek"
+  },
+  {
+   "name": "Asbury Park",
+   "city": "Aurora",
+   "year": 2026,
+   "stage": "application",
+   "why": "on CHFA's property list as Asbury Park Apartments"
+  },
+  {
+   "name": "Montview Flats",
+   "city": "Littleton",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Montview Flats"
+  },
+  {
+   "name": "Reserve at South Creek",
+   "city": "Englewood",
+   "year": 2026,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Reserve at SouthCreek"
+  },
+  {
+   "name": "Sanctuary on Potomac",
+   "city": "Aurora",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Sanctuary on Potomac"
+  },
+  {
+   "name": "Stables",
+   "city": "Aurora",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Stables"
+  },
+  {
+   "name": "Weatherstone Apartments",
+   "city": "Aurora",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Weatherstone Apartments"
+  },
+  {
+   "name": "34th Street",
+   "city": "Boulder",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as 34th Street"
+  },
+  {
+   "name": "Atwood Commons",
+   "city": "Longmont",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Atwood Commons"
+  },
+  {
+   "name": "Helios Station",
+   "city": "Lafayette",
+   "year": 2026,
+   "stage": "application",
+   "why": "on CHFA's property list as Helios Station"
+  },
+  {
+   "name": "Kite Route Crossing",
+   "city": "Superior",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Kite Route Crossing"
+  },
+  {
+   "name": "Mountain View Plaza (scattered site)",
+   "city": "Longmont",
+   "year": 2026,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Mountain View Plaza"
+  },
+  {
+   "name": "Parkside Apartments (scattered site)",
+   "city": "Longmont",
+   "year": 2026,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Parkside Apartments Longmont"
+  },
+  {
+   "name": "Grove at Cottonwood",
+   "city": "Broomfield",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Grove at Cottonwood"
+  },
+  {
+   "name": "Harvest Hill",
+   "city": "Broomfield",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Harvest Hill"
+  },
+  {
+   "name": "Residences at Delta II",
+   "city": "Delta",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Residences at Delta"
+  },
+  {
+   "name": "1001 Lincoln Street",
+   "city": "Denver",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as 1001 Lincoln Street"
+  },
+  {
+   "name": "1139 Delaware Street",
+   "city": "Denver",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as 1139 Delaware Street"
+  },
+  {
+   "name": "4340 South Monaco",
+   "city": "Denver",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as 4340 South Monaco"
+  },
+  {
+   "name": "4965 Washington Street",
+   "city": "Denver",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as 4965 Washington Street"
+  },
+  {
+   "name": "Beeler Park Flats",
+   "city": "Denver",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Beeler Park Flats"
+  },
+  {
+   "name": "Central Park Station Phase I",
+   "city": "Denver",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Central Park Station Phase I"
+  },
+  {
+   "name": "Courthouse Square",
+   "city": "Denver",
+   "year": 2026,
+   "stage": "application",
+   "why": "on CHFA's property list as Couthouse Square"
+  },
+  {
+   "name": "Creekside Flats",
+   "city": "Denver",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Creekside Flats"
+  },
+  {
+   "name": "Halcyon House",
+   "city": "Denver",
+   "year": 2026,
+   "stage": "letter_of_intent",
+   "why": "on CHFA's property list as Halcyon House"
+  },
+  {
+   "name": "Juanita Nolasco Residences",
+   "city": "Denver",
+   "year": 2026,
+   "stage": "application",
+   "why": "on CHFA's property list as Juanita Nolasco Residences"
+  },
+  {
+   "name": "Kappa Tower III",
+   "city": "Denver",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Kappa Tower III"
+  },
+  {
+   "name": "Loretto Heights Family Apartments",
+   "city": "Denver",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Loretto Heights Family Apartments"
+  },
+  {
+   "name": "Park Avenue Apartments",
+   "city": "Denver",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Park Avenue Apartments"
+  },
+  {
+   "name": "Rita Bass Apartments",
+   "city": "Denver",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Ford Apartments"
+  },
+  {
+   "name": "Sunset Park Apartments",
+   "city": "Denver",
+   "year": 2026,
+   "stage": "application",
+   "why": "on CHFA's property list as Sunset Park Apartments"
+  },
+  {
+   "name": "Tapestry LIHTC",
+   "city": "Denver",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Tapestry LIHTC"
+  },
+  {
+   "name": "University Building Lofts",
+   "city": "Denver",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as University Building Lofts"
+  },
+  {
+   "name": "Viña Senior Residences",
+   "city": "Denver",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Vina Senior Residences 4"
+  },
+  {
+   "name": "Ponderosa Pines",
+   "city": "Parker",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Ponderosa Pines"
+  },
+  {
+   "name": "Eagle Villas",
+   "city": "Eagle",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Eagle Villas"
+  },
+  {
+   "name": "Bradley Ridge",
+   "city": "Colorado Springs",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Bradley Ridge"
+  },
+  {
+   "name": "Flats at Sand Creek",
+   "city": "Colorado Springs",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Flats at Sand Creek"
+  },
+  {
+   "name": "Jet Wing Flats",
+   "city": "Colorado Springs",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Jet Wing Flats"
+  },
+  {
+   "name": "Sunrise at Shiloh Mesa",
+   "city": "Colorado Springs",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Sunrise at Shiloh Mesa"
+  },
+  {
+   "name": "Aster Place",
+   "city": "Parachute",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Aster Place"
+  },
+  {
+   "name": "Summit at Granby Apartments",
+   "city": "Granby",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Summit at Granby Apartments"
+  },
+  {
+   "name": "Blossom Commons",
+   "city": "Westminster",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Blossom Commons"
+  },
+  {
+   "name": "Ives II",
+   "city": "Wheat Ridge",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Ives II 9"
+  },
+  {
+   "name": "Marshall Pointe Apartments",
+   "city": "Arvada",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Marshall Pointe Apartments"
+  },
+  {
+   "name": "Tiffany Square",
+   "city": "Lakewood",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Tiffany Square"
+  },
+  {
+   "name": "Fairbrooke Heights (scattered site)",
+   "city": "Fort Collins",
+   "year": 2026,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Fairbrooke Heights"
+  },
+  {
+   "name": "Grove in Bloom",
+   "city": "Fort Collins",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Grove in Bloom"
+  },
+  {
+   "name": "Rock Crest",
+   "city": "Loveland",
+   "year": 2026,
+   "stage": "application",
+   "why": "on CHFA's property list as Rock Crest Apartments"
+  },
+  {
+   "name": "Switchgrass Crossing",
+   "city": "Fort Collins",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Switchgrass Crossing"
+  },
+  {
+   "name": "Village on Eastbrook",
+   "city": "Fort Collins",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Village on Eastbrook"
+  },
+  {
+   "name": "Windtrail Park",
+   "city": "Fort Collins",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Windtrail Park"
+  },
+  {
+   "name": "Marq",
+   "city": "Trinidad",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Marq"
+  },
+  {
+   "name": "Sugar Commons",
+   "city": "Sterling",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Sugar Commons"
+  },
+  {
+   "name": "Current",
+   "city": "Grand Junction",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Current"
+  },
+  {
+   "name": "Compass Pointe",
+   "city": "Pueblo",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Compass Pointe"
+  },
+  {
+   "name": "Range View",
+   "city": "Saguache",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Range View"
+  },
+  {
+   "name": "101 Main Street",
+   "city": "Frisco",
+   "year": 2025,
+   "stage": "awarded",
+   "why": "on CHFA's property list as 101 Main"
+  }
+ ]
+}
