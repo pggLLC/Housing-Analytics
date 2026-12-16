@@ -11,7 +11,8 @@ What it is and is not:
     housing units". Each area page does print CHFA's count of tax credit (LIHTC) homes in the area, kept here.
   * the seven-county Denver/Boulder metro is not covered (the site uses the Apartment Association of Metro Denver
     report there, data/market/aamd-denver-vacancy.json).
-  * stabilized properties only; gross rents; rents collected in the last month of the quarter.
+  * stabilized properties only; asking rents before concessions (the survey's "gross"), utilities not tracked;
+    rents collected in the last month of the quarter.
   * CHFA's terms: material "may be quoted or reproduced without special permission so long as proper reference is
     given to credit both Colorado Housing and Finance Authority and 1876 Analytics". The file keeps that credit.
 
@@ -211,7 +212,11 @@ def main():
             'landing_url': LANDING,
             'next_expected': 'about 15 February, May, August and November (six weeks after each quarter)',
             'covers': 'Stabilized market-rate apartments in 18 Colorado market areas. The survey does not include affordable (tax credit), age-restricted or employee housing units, and does not cover the seven-county Denver/Boulder metro.',
-            'rents': 'Gross rents, unfurnished; concessions not tracked.',
+            # The survey's "gross" means before concessions (not net or effective rent), not CHFA's or the Census's
+            # gross rent with utilities. Its methods page: utilities included in rents are not tracked, so some
+            # properties' rents include some utilities and others none (COHO methods review, item 4).
+            'rents': 'Asking rents before concessions, unfurnished (the survey calls them gross rents: not net of concessions). Utilities are not tracked: some properties\' rents include some utilities, others none. Not the same basis as CHFA\'s maximum rents or the Census\'s gross rent, which include tenant-paid utilities.',
+            'rent_basis': 'asking_before_concessions_utilities_not_tracked',
             'counties_note': 'counties: the counties whose sites each area stands for, read from the survey\'s area names by this script; coverage says what the area surveys, in the survey\'s terms (a town-named area surveys apartments in and near that town, not its whole county). nearby_counties: counties the survey leaves out that sit next to the area (Pitkin County: Aspen and Snowmass are not surveyed); a site there gets the area as the nearest one surveyed, with nearby_note.',
             'lihtc_note': 'lihtc_units_chfa: the survey\'s own count of tax credit homes in the area, "per CHFA"; they are not in the vacancy or rent figures.',
             'built': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),

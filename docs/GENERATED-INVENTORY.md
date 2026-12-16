@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-16T04:52:21.061Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-16T05:26:17.748Z. Do not edit by hand.
 
 ---
 
@@ -98,7 +98,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1980 JSON files found.
+1981 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -1833,6 +1833,7 @@
 | `data/market/acs_rent_by_bedrooms_co.json` | 417.3 KB | ✅ | — |
 | `data/market/acs_renter_bedrooms_co.json` | 172.2 KB | ✅ | — |
 | `data/market/acs_renter_household_size_co.json` | 158.8 KB | ✅ | — |
+| `data/market/acs_tenant_utilities_co.json` | 14.6 KB | ✅ | — |
 | `data/market/acs_tract_metrics_co.json` | 1.33 MB | ✅ | — |
 | `data/market/acs_tract_movers_co.json` | 50.9 KB | ✅ | — |
 | `data/market/acs_tract_rental_vacancy_moe_co.json` | 50.2 KB | ✅ | — |
@@ -1846,7 +1847,7 @@
 | `data/market/census2020-place-tract-housing-co.json` | 350.3 KB | ✅ | — |
 | `data/market/chas_co.json` | 159.1 KB | ✅ | — |
 | `data/market/chas_tract_co.json` | 3.43 MB | ✅ | — |
-| `data/market/chfa_apartment_survey_co.json` | 19.8 KB | ✅ | — |
+| `data/market/chfa_apartment_survey_co.json` | 20.1 KB | ✅ | — |
 | `data/market/chfa_older_renter_demand_co.json` | 175.4 KB | ✅ | — |
 | `data/market/chfa_programs_co.json` | 3.8 KB | ✅ | — |
 | `data/market/chfa_renter_demand_co.json` | 153.5 KB | ✅ | — |
@@ -2087,7 +2088,7 @@
 
 ## Test Files
 
-815 test files found.
+816 test files found.
 
 | File | Size |
 |------|------|
@@ -2164,7 +2165,7 @@
 | `test/chfa-rent-limits.test.js` | 11.4 KB |
 | `test/chfa-round-two-brief.test.mjs` | 7.4 KB |
 | `test/chrome-working-place.test.mjs` | 5.3 KB |
-| `test/ci-suite.txt` | 14.2 KB |
+| `test/ci-suite.txt` | 14.3 KB |
 | `test/ci-tools-are-declared.test.mjs` | 9.3 KB |
 | `test/ci-verifies-bot-commits.test.js` | 5.8 KB |
 | `test/co-construction-labor-cost.test.js` | 16.2 KB |
@@ -2735,6 +2736,7 @@
 | `test/stewardship-providers.test.js` | 3.8 KB |
 | `test/subject-project-linked-place.test.js` | 4.0 KB |
 | `test/sunday-digest.test.mjs` | 3.3 KB |
+| `test/survey-rent-basis.test.js` | 3.7 KB |
 | `test/table-export-rendered.test.js` | 16.2 KB |
 | `test/table-export.test.js` | 27.3 KB |
 | `test/table-header-tips.test.js` | 9.2 KB |

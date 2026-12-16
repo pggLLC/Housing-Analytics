@@ -1294,7 +1294,7 @@
       maxAgeDays: 30,
       geoUnit: 'N/A',
       coverage: 'All data files',
-      features: 2014,
+      features: 2015,
       description: 'Auto-generated manifest listing all data files with feature counts and timestamps.',
       tags: ['manifest', 'system', 'metadata'],
       apiEndpoint: null
@@ -1688,7 +1688,7 @@
       provider: 'Colorado Housing and Finance Authority / 1876 Analytics',
       url: 'https://www.chfainfo.com/rental-housing/colorado-statewide-apartment-survey',
       localFile: 'data/market/chfa_apartment_survey_co.json',
-      lastUpdated: '2026-12-03',
+      lastUpdated: '2026-12-15',
       maintenance: 'curated',
       maintenanceNote: 'Built from CHFA’s quarterly PDF by scripts/market/build_chfa_apartment_survey.py; the PDF is fetched by hand from CHFA’s page (about 15 February, May, August and November).',
       updateFrequency: 'Hand capture when CHFA posts a new report',
@@ -1696,7 +1696,7 @@
       geoUnit: 'Survey market area',
       coverage: '18 Colorado market areas outside the seven-county Denver/Boulder metro',
       features: 18,
-      description: 'Vacancy, average and median rent and units surveyed at stabilized market-rate apartments in each of the survey’s 18 market areas, with eight quarters of vacancy and CHFA’s count of tax credit homes in each area. Market-rate only: the survey leaves out affordable, age-restricted and employee housing. The market area tool shows it, dated, beside CHFA’s capture rate.',
+      description: 'Vacancy, average and median asking rent (before concessions; utilities not tracked) and units surveyed at stabilized market-rate apartments in each of the survey’s 18 market areas, with eight quarters of vacancy and CHFA’s count of tax credit homes in each area. Market-rate only: the survey leaves out affordable, age-restricted and employee housing. The market area tool shows it, dated, beside CHFA’s capture rate.',
       tags: ['vacancy', 'rents', 'chfa', 'market-rate', 'hand-captured'],
       apiEndpoint: null
     },
