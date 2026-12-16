@@ -1715,7 +1715,7 @@
       maxAgeDays: null,
       geoUnit: 'Property (census tract)',
       coverage: 'Colorado',
-      features: 42,
+      features: 39,
       description: 'Projects CHFA has awarded 9% or 4% credits in the last three award years, or holds a 4% letter of intent or application for, that its property list does not show yet. Each says whether it is new construction, who it is for, its tract, and why it is not counted when it is not. The Market check counts the new family ones as comparable homes in CHFA’s rate.',
       tags: ['lihtc', 'chfa', 'pipeline', 'capture-rate'],
       apiEndpoint: null

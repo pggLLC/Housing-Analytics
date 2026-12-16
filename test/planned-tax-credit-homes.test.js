@@ -18,10 +18,19 @@ import json, sys
 sys.path.insert(0, 'scripts/market')
 import build_planned_tax_credit_homes as b
 sq = {'type': 'Polygon', 'coordinates': [[[-105.1, 39.9], [-104.9, 39.9], [-104.9, 40.1], [-105.1, 40.1], [-105.1, 39.9]]]}
-shapes = {'08999000100': ([-105.1, 39.9, -104.9, 40.1], sq)}
+# A tract with a hole, listed first, and the tract that fills the hole.
+donut = {'type': 'Polygon', 'coordinates': [[[-104.6, 39.4], [-104.4, 39.4], [-104.4, 39.6], [-104.6, 39.6], [-104.6, 39.4]],
+                                            [[-104.55, 39.45], [-104.45, 39.45], [-104.45, 39.55], [-104.55, 39.55], [-104.55, 39.45]]]}
+plug = {'type': 'Polygon', 'coordinates': [[[-104.55, 39.45], [-104.45, 39.45], [-104.45, 39.55], [-104.55, 39.55], [-104.55, 39.45]]]}
+shapes = {'08999000100': ([-105.1, 39.9, -104.9, 40.1], sq), '08999000200': ([-104.6, 39.4, -104.4, 39.6], donut),
+          '08999000300': ([-104.55, 39.45, -104.45, 39.55], plug)}
 feats = [{'properties': {'PROJECT': 'Aspen Court Apartments', 'PROJ_ADD': '10 Elm Street', 'PROJ_CTY': 'Testville'}},
          {'properties': {'PROJECT': 'Pine Ridge Testville', 'PROJ_ADD': '1 Oak St', 'PROJ_CTY': 'Testville'}},
-         {'properties': {'PROJECT': 'Willow Phase 1', 'PROJ_ADD': '5 Ash St', 'PROJ_CTY': 'Testville'}}]
+         {'properties': {'PROJECT': 'Willow Phase 1', 'PROJ_ADD': '5 Ash St', 'PROJ_CTY': 'Testville'}},
+         {'properties': {'PROJECT': 'Birch', 'PROJ_ADD': '100 Birch St', 'PROJ_CTY': 'Testville'}},
+         {'properties': {'PROJECT': 'Cedar', 'PROJ_ADD': '200 Cedar St', 'PROJ_CTY': 'Testville'}},
+         {'properties': {'PROJECT': 'Washington Arms', 'PROJ_ADD': '20 Washington Street', 'PROJ_CTY': 'Testville'}},
+         {'properties': {'PROJECT': 'Spruce', 'PROJ_ADD': '400 Spruce St', 'PROJ_CTY': 'Testville'}}]
 def row(name, **k):
     r = {'name': name, 'city': 'Testville', 'year': 2026, 'credit_type': '9%', 'outcome': 'awarded', 'address': None, 'type': None}
     r.update(k); return r
@@ -41,8 +50,20 @@ apps = [
     row('Award No Type', address='90 Elm St'),
     row('Award No Type', outcome='in_review', year=2025, type='F, N'),
     row('Lost Address', address='1 Nowhere Rd', type='F, N'),
+    row('Birch Phase 4', address='101 Birch St', type='F, N'),
+    row('Cedar 9', address='300 Other Ave', type='F, N'),
+    row('Court Homes', address='20 Washington Court', type='F, N'),
+    row('Spruce Testville', address='500 Far St', type='F, N'),
+    row('Renamed Family Place', outcome='in_review', year=2025, address='20 Elm Street', type='I/F, N'),
+    row('Hole Place', address='7 Hole St', type='F, N'),
+    row('Mixed Support', address='8 Elm St', type='I/F, SH, N'),
+    row('Supportive Homes', address='9 Elm St', type='N,PSH'),
+    row('Family Older Mix', address='11 Elm St', type='I/F,OA'),
 ]
-geo = lambda rec: None if 'Nowhere' in rec['address'] else ('Match', None, 40.0, -105.0)
+def geo(rec):
+    if 'Nowhere' in rec['address']:
+        return None
+    return ('Match', None, 39.5, -104.5) if rec['name'] == 'Hole Place' else ('Match', None, 40.0, -105.0)
 p, left = b.build(apps, feats, shapes, geo, 2026)
 print(json.dumps({'p': p, 'left': left}))
 `;
@@ -62,6 +83,14 @@ if (out) {
   check(by['Scattered Homes (scattered site)'] && by['Scattered Homes (scattered site)'].lat === null && by['Scattered Homes (scattered site)'].not_counted, 'scattered sites get no point and are not counted');
   check(by['Rolling LOI'] && by['Rolling LOI'].stage === 'letter_of_intent' && !by['Rolling LOI'].not_counted, 'a 4% letter of intent counts');
   check(by['Award No Type'] && by['Award No Type'].type_printed === 'F, N' && by['Award No Type'].construction === 'new', 'an award with no type borrows the type its application printed');
+  check(by['Birch Phase 4'] && !by['Birch Phase 4'].not_counted && !left.includes('Birch Phase 4'), 'a phase number 4 or 9 stays a phase, not a twin tag (' + left + ')');
+  check(left.includes('Cedar 9'), 'the 4/9 twin tag is dropped on a name match alone, at another address');
+  check(by['Court Homes'] && !left.includes('Court Homes'), 'a different street at the same house number is a different address');
+  check(left.includes('Spruce Testville'), 'a name with its city added matches the list name without it');
+  check(!by['Renamed Family Place'] && out.p.filter(r => r.address && /^20 Elm/.test(r.address)).length === 1, 'a property renamed between stages at the same address is kept once');
+  check(by['Hole Place'] && by['Hole Place'].tract_geoid === '08999000300', 'a point in a tract\u2019s hole is in the tract that fills it (' + (by['Hole Place'] || {}).tract_geoid + ')');
+  check(['Mixed Support', 'Supportive Homes'].every(n => by[n] && by[n].population === 'supportive' && by[n].not_counted), 'a supportive code beside a family code is supportive, PSH included, and not counted');
+  check(by['Family Older Mix'] && by['Family Older Mix'].population === 'older_adult' && by['Family Older Mix'].not_counted, 'an older-adult code beside a family code is not counted as family');
   check(by['Lost Address'] && by['Lost Address'].lat === null && /no mapped address/.test(by['Lost Address'].not_counted || ''), 'an address the geocoder cannot match is never placed, and not counted');
 }
 

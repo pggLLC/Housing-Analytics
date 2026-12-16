@@ -19,8 +19,10 @@ counts as comparable.
 
 Each kept property says whether it is new construction (CHFA's "N"), rehabilitation ("A/R": homes already
 there, so not counted as new), or not printed (an award report prints no type; a type printed on the same
-property's application is used). Its population is read the same way: family ("I/F", "F"), older adults
-("OA", "S"), or supportive / veterans only. Each printed street address is sent to the U.S. Census Bureau
+property's application is used). Its population is read the same way, special populations first: supportive,
+veterans or homeless ("SP", "SH", "PSH", "V", "H") in whole or part, then older adults ("OA", "S", "AL"), then family
+("I/F", "F"). Only family projects count. A property renamed between stages keeps its street address, so the same
+address and city (and phase) is one property; addresses compare whole, with suffixes and directions spelled one way. Each printed street address is sent to the U.S. Census Bureau
 Geocoder (Public_AR_Current) and placed in its 2020 tract; an address the geocoder cannot match, or a scattered-site
 project, gets no point and is listed by town, never placed at a town centre. CHFA prints no AMI split for these,
 so a consumer counts them at 60% AMI, as it counts list properties with no split.
@@ -63,21 +65,47 @@ def norm(s):
 def name_key(s, city=None):
     s = unicodedata.normalize('NFKD', s or '').encode('ascii', 'ignore').decode('ascii').lower()
     s = re.sub(r'\(.*', ' ', s)                      # "(scattered site)", even when the report cut it short
-    s = re.sub(r'\s+[49]\s*$', '', s.strip())        # the 4%/9% twin tag
+    if not re.search(r'\b(phase|ph)\.?\s*[49]\s*$', s.strip()):  # "Willow Phase 4" keeps its phase number
+        s = re.sub(r'\s+[49]\s*$', '', s.strip())    # the 4%/9% twin tag: "Ives II 9"
     if city:                                          # "Parkside Apartments Longmont" in Longmont
         s = re.sub(r'\b' + re.escape(city.lower()) + r'\s*$', '', s.strip())
     return re.sub(r'[^a-z0-9]', '', re.sub(FILLER, ' ', s))
 
 
-def addr_key(s):
+def phase_of(s):
+    """The phase a name states ("Phase 2", "Ph IB", a trailing "II"), or None."""
     s = unicodedata.normalize('NFKD', s or '').encode('ascii', 'ignore').decode('ascii').lower()
-    s = re.sub(r'\b(street|st)\b', 'st', re.sub(r'\b(avenue|ave)\b', 'ave', s))
+    s = re.sub(r'\(.*', ' ', s).strip()
+    m = re.search(r'\b(?:phase|ph)\.?\s*([a-z0-9]+)', s)
+    if m:
+        return m.group(1)
+    s = re.sub(r'\s+[49]\s*$', '', s)                # the twin tag is not a phase
+    m = re.search(r'\s([ivx]+|\d+[a-z]?)$', s)
+    return m.group(1) if m else None
+
+
+SUFFIX = {'street': 'st', 'avenue': 'ave', 'av': 'ave', 'boulevard': 'blvd', 'drive': 'dr', 'road': 'rd', 'court': 'ct',
+          'place': 'pl', 'lane': 'ln', 'parkway': 'pkwy', 'circle': 'cir', 'highway': 'hwy', 'terrace': 'ter',
+          'north': 'n', 'south': 's', 'east': 'e', 'west': 'w'}
+
+
+def addr_key(s):
+    """House number and the whole street, suffixes and directions spelled one way; unit numbers dropped."""
+    s = unicodedata.normalize('NFKD', s or '').encode('ascii', 'ignore').decode('ascii').lower()
+    s = re.split(r'\s(?:#|unit|suite|ste|apt|bldg)\b|#', s)[0]
     m = re.match(r'\s*(\d+)\s+(.*)', s)
-    return (m.group(1) + norm(m.group(2))[:8]) if m else None
+    if not m:
+        return None
+    words = [SUFFIX.get(w, w) for w in re.findall(r'[a-z0-9]+', m.group(2))]
+    return m.group(1) + ' ' + ' '.join(words) if words else None
+
+
+def city_names(a):
+    return [c.strip() for c in re.split(r',|&| and ', a.get('city') or '') if c.strip()]
 
 
 def cities(a):
-    return [norm(c) for c in re.split(r',|&| and ', a.get('city') or '') if c.strip()]
+    return [norm(c) for c in city_names(a)]
 
 
 def stage_of(a):
@@ -94,49 +122,60 @@ def codes(t):
     return {c.strip().upper() for c in re.split(r'[,\s]+', t or '') if c.strip()}
 
 
+# CHFA's population codes. A project that names a special population, in whole or part, is not plain family housing,
+# so those codes are read before the family ones: "I/F, SH" is supportive, "I/F, OA" older adults.
+SUPPORTIVE = {'SP', 'SH', 'PSH', 'V', 'H'}
+OLDER = {'OA', 'O/A', 'S', 'AL'}
+FAMILY = {'I/F', 'F'}
+
+
 def construction_of(c):
     if 'N' in c:
         return 'new'
-    if 'A/R' in c:
+    if c & {'A/R', 'A', 'R'}:
         return 'rehab'
     return 'not_printed'
 
 
 def population_of(c):
-    if c & {'I/F', 'F'}:
-        return 'family'
-    if c & {'OA', 'S'}:
-        return 'older_adult'
-    if c & {'SP', 'SH', 'V'}:
+    if c & SUPPORTIVE:
         return 'supportive'
+    if c & OLDER:
+        return 'older_adult'
+    if c & FAMILY:
+        return 'family'
     return 'not_printed'
 
 
 def on_list(a, listed):
-    nk, ak = name_key(a['name']), addr_key(a.get('address'))
-    for c in cities(a):
-        for p in listed.get(c, []):
-            if nk and nk in (p['name'], p['name_nocity']):
+    ak = addr_key(a.get('address'))
+    for raw in city_names(a):
+        # Either side may add its city to the name: "Willow Testville" and "Willow", both in Testville.
+        keys = {k for k in (name_key(a['name']), name_key(a['name'], raw)) if k}
+        for p in listed.get(norm(raw), []):
+            if keys & {p['name'], p['name_nocity']}:
                 return p['label']
             if ak and ak == p['addr']:
                 return p['label']
     return None
 
 
+def in_ring(lon, lat, ring):
+    inside = False
+    j = len(ring) - 1
+    for i in range(len(ring)):
+        xi, yi = ring[i][0], ring[i][1]
+        xj, yj = ring[j][0], ring[j][1]
+        if (yi > lat) != (yj > lat) and lon < (xj - xi) * (lat - yi) / ((yj - yi) or 1e-12) + xi:
+            inside = not inside
+        j = i
+    return inside
+
+
 def point_in(lon, lat, geom):
+    """Inside a polygon's outer ring and outside every hole, for any part of a MultiPolygon."""
     polys = geom['coordinates'] if geom['type'] == 'MultiPolygon' else [geom['coordinates']]
-    for poly in polys:
-        ring, inside = poly[0], False
-        j = len(ring) - 1
-        for i in range(len(ring)):
-            xi, yi = ring[i][0], ring[i][1]
-            xj, yj = ring[j][0], ring[j][1]
-            if (yi > lat) != (yj > lat) and lon < (xj - xi) * (lat - yi) / ((yj - yi) or 1e-12) + xi:
-                inside = not inside
-            j = i
-        if inside:
-            return True
-    return False
+    return any(in_ring(lon, lat, poly[0]) and not any(in_ring(lon, lat, h) for h in poly[1:]) for poly in polys)
 
 
 def tract_of(lat, lon, shapes):
@@ -165,7 +204,7 @@ def build(apps, features, shapes, geocode, now_year):
             printed.setdefault((name_key(a['name']), tuple(cities(a))), a['type'])
             if a.get('address'):
                 printed.setdefault(('addr', addr_key(a['address'])), a['type'])
-    best = {}
+    best, same_addr = {}, {}
     for a in apps:
         st = stage_of(a)
         if not st or a.get('credit_type') not in ('9%', '4%'):
@@ -173,6 +212,11 @@ def build(apps, features, shapes, geocode, now_year):
         if st == 'awarded' and (a.get('year') or 0) <= now_year - AWARD_YEARS:
             continue
         k = (name_key(a['name']), tuple(cities(a)))
+        # A property renamed between stages keeps its street address: the same address and city (and the same phase,
+        # if either name states one) is the same property, under the key it was first seen with.
+        ak = addr_key(a.get('address'))
+        if ak:
+            k = same_addr.setdefault((ak, tuple(cities(a)), phase_of(a['name'])), k)
         cur = best.get(k)
         if not cur or (STAGE_RANK[st], a.get('year') or 0, bool(a.get('address'))) > (STAGE_RANK[cur[0]], cur[1].get('year') or 0, bool(cur[1].get('address'))):
             best[k] = (st, a)

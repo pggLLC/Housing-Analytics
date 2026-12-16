@@ -13,11 +13,11 @@
    "letter_of_intent": "a letter of intent on CHFA's rolling federal 4% list"
   },
   "geocoder": "U.S. Census Bureau Geocoder, Public_AR_Current; tract from data/market/pma_tract_display_geometry.geojson",
-  "built": "2026-12-16T03:50:29Z",
+  "built": "2026-12-16T04:20:18Z",
   "builder": "scripts/market/build_planned_tax_credit_homes.py",
-  "project_count": 42,
-  "counted_count": 11,
-  "counted_homes": 976
+  "project_count": 39,
+  "counted_count": 7,
+  "counted_homes": 702
  },
  "projects": [
   {
@@ -122,31 +122,6 @@
    "not_counted": null
   },
   {
-   "name": "Grove at Pinewood",
-   "city": "Aurora",
-   "county_fips": "08005",
-   "place_geoids": [
-    "0804000"
-   ],
-   "address": "200 S Ironton Street",
-   "year": 2026,
-   "stage": "awarded",
-   "credit_type": "9%",
-   "round_label": "2026 Round One",
-   "type_printed": "N,I/F",
-   "construction": "new",
-   "population": "family",
-   "total_units": 49,
-   "restricted_units": 49,
-   "scattered_site": false,
-   "lat": 39.71365,
-   "lon": -104.86365,
-   "tract_geoid": "08005007703",
-   "match": "Non_Exact",
-   "source_url": "https://www.chfainfo.com/getContentAsset/307fc9f0-5255-4afa-a86d-301dd2be20fa/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-Round-One-Housing-Tax-Credit-Award-Report.pdf",
-   "not_counted": null
-  },
-  {
    "name": "Metro Center Apartments",
    "city": "Aurora",
    "county_fips": "08005",
@@ -235,7 +210,7 @@
    "round_label": "2026 Round Two",
    "type_printed": "OA,SP",
    "construction": "not_printed",
-   "population": "older_adult",
+   "population": "supportive",
    "total_units": 55,
    "restricted_units": 55,
    "scattered_site": false,
@@ -335,7 +310,7 @@
    "round_label": "2026 Round Two",
    "type_printed": "I/F,SH",
    "construction": "not_printed",
-   "population": "family",
+   "population": "supportive",
    "total_units": 109,
    "restricted_units": 109,
    "scattered_site": false,
@@ -344,7 +319,7 @@
    "tract_geoid": "08031000102",
    "match": "Non_Exact",
    "source_url": "https://www.chfainfo.com/getContentAsset/8211a644-1911-4044-a07f-5847fe1e283c/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2026-Round-Two-Housing-Tax-Credit-Award-Report.pdf",
-   "not_counted": null
+   "not_counted": "not family housing: counted only for a project of the same population"
   },
   {
    "name": "Barth Hotel",
@@ -385,7 +360,7 @@
    "round_label": "2026 Round One",
    "type_printed": "A/R,I/F,SH",
    "construction": "rehab",
-   "population": "family",
+   "population": "supportive",
    "total_units": 58,
    "restricted_units": 58,
    "scattered_site": false,
@@ -447,31 +422,6 @@
    "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
   },
   {
-   "name": "Iliff Senior Apartments",
-   "city": "Denver",
-   "county_fips": "08031",
-   "place_geoids": [
-    "0820000"
-   ],
-   "address": "4770 E. Iliff Avenue",
-   "year": 2024,
-   "stage": "awarded",
-   "credit_type": "9%",
-   "round_label": "2024 Round One",
-   "type_printed": "S, N",
-   "construction": "new",
-   "population": "older_adult",
-   "total_units": 50,
-   "restricted_units": 50,
-   "scattered_site": false,
-   "lat": 39.67476,
-   "lon": -104.932091,
-   "tract_geoid": "08031005300",
-   "match": "Exact",
-   "source_url": "https://www.chfainfo.com/getContentAsset/a87d0b61-b330-44f7-9a73-382779f7ef11/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2024-Round-One-Housing-Tax-Credit-Award-Report.pdf",
-   "not_counted": "not family housing: counted only for a project of the same population"
-  },
-  {
    "name": "Link and Pin",
    "city": "Denver",
    "county_fips": "08031",
@@ -485,7 +435,7 @@
    "round_label": "Federal 4% award",
    "type_printed": "F,SP",
    "construction": "not_printed",
-   "population": "family",
+   "population": "supportive",
    "total_units": 150,
    "restricted_units": 150,
    "scattered_site": false,
@@ -494,7 +444,7 @@
    "tract_geoid": null,
    "match": null,
    "source_url": "https://www.chfainfo.com/getContentAsset/34a30942-e08d-494a-8bc7-f236ebf01e98/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/federal-4-housing-tax-credit-award-report.pdf",
-   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+   "not_counted": "not family housing: counted only for a project of the same population"
   },
   {
    "name": "Maiker Sherrelwood",
@@ -722,31 +672,6 @@
    "not_counted": null
   },
   {
-   "name": "Glenwood Gardens",
-   "city": "Glenwood Springs",
-   "county_fips": "08045",
-   "place_geoids": [
-    "0830780"
-   ],
-   "address": "51993 Highway 6",
-   "year": 2024,
-   "stage": "awarded",
-   "credit_type": "4%",
-   "round_label": "2024 Round Two",
-   "type_printed": "F",
-   "construction": "not_printed",
-   "population": "family",
-   "total_units": 80,
-   "restricted_units": 80,
-   "scattered_site": false,
-   "lat": 39.560342,
-   "lon": -107.344914,
-   "tract_geoid": "08045951600",
-   "match": "Exact",
-   "source_url": "https://www.chfainfo.com/getContentAsset/c579304d-6db4-4e17-90ab-727158c22d13/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2024-Round-Two-Housing-Tax-Credit-Award-Report.pdf",
-   "not_counted": null
-  },
-  {
    "name": "Cedar Gardens",
    "city": "Lakewood",
    "county_fips": "08059",
@@ -910,7 +835,7 @@
    "round_label": "2026 Round Two",
    "type_printed": "OA,V",
    "construction": "not_printed",
-   "population": "older_adult",
+   "population": "supportive",
    "total_units": 62,
    "restricted_units": 62,
    "scattered_site": false,
@@ -935,7 +860,7 @@
    "round_label": "2026 Round One",
    "type_printed": "N,I/F,SP",
    "construction": "new",
-   "population": "family",
+   "population": "supportive",
    "total_units": 15,
    "restricted_units": 15,
    "scattered_site": false,
@@ -944,7 +869,7 @@
    "tract_geoid": null,
    "match": null,
    "source_url": "https://www.chfainfo.com/getContentAsset/307fc9f0-5255-4afa-a86d-301dd2be20fa/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-Round-One-Housing-Tax-Credit-Award-Report.pdf",
-   "not_counted": "no mapped address (scattered sites, or the geocoder found no match): listed by town"
+   "not_counted": "not family housing: counted only for a project of the same population"
   },
   {
    "name": "Cedar Creek Commons",
@@ -960,7 +885,7 @@
    "round_label": "2026 Round One",
    "type_printed": "N,I/F,SP",
    "construction": "new",
-   "population": "family",
+   "population": "supportive",
    "total_units": 36,
    "restricted_units": 36,
    "scattered_site": false,
@@ -969,7 +894,7 @@
    "tract_geoid": "08085966501",
    "match": "Exact",
    "source_url": "https://www.chfainfo.com/getContentAsset/307fc9f0-5255-4afa-a86d-301dd2be20fa/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/2026-Round-One-Housing-Tax-Credit-Award-Report.pdf",
-   "not_counted": null
+   "not_counted": "not family housing: counted only for a project of the same population"
   },
   {
    "name": "Crossroads at Divide",
@@ -1036,7 +961,7 @@
    "round_label": "Rolling federal 4% list",
    "type_printed": "I/F, OA, A/R",
    "construction": "rehab",
-   "population": "family",
+   "population": "older_adult",
    "total_units": 64,
    "restricted_units": 64,
    "scattered_site": true,
@@ -1136,6 +1061,13 @@
    "year": 2026,
    "stage": "application",
    "why": "on CHFA's property list as Asbury Park Apartments"
+  },
+  {
+   "name": "Grove at Pinewood",
+   "city": "Aurora",
+   "year": 2026,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Pinewood Lodge"
   },
   {
    "name": "Montview Flats",
@@ -1299,6 +1231,13 @@
    "why": "on CHFA's property list as Halcyon House"
   },
   {
+   "name": "Iliff Senior Apartments",
+   "city": "Denver",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Iliff Terrace"
+  },
+  {
    "name": "Juanita Nolasco Residences",
    "city": "Denver",
    "year": 2026,
@@ -1409,6 +1348,13 @@
    "year": 2024,
    "stage": "awarded",
    "why": "on CHFA's property list as Aster Place"
+  },
+  {
+   "name": "Glenwood Gardens",
+   "city": "Glenwood Springs",
+   "year": 2024,
+   "stage": "awarded",
+   "why": "on CHFA's property list as Canyon Vista"
   },
   {
    "name": "Summit at Granby Apartments",
