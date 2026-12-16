@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-16T06:17:08.913Z",
+    "generated_at": "2026-12-16T16:00:11.754Z",
     "root": "data/",
     "file_count": 2031,
-    "total_size_bytes": 252542313,
+    "total_size_bytes": 252547760,
     "kinds": {
       "json": 1982,
       "geojson": 35,
@@ -648,8 +648,8 @@
     {
       "path": "audit/chfa-qap-watch.json",
       "kind": "json",
-      "size_bytes": 3570067,
-      "mtime": "2026-12-09T18:59:47.102Z",
+      "size_bytes": 3575343,
+      "mtime": "2026-12-16T15:59:58.260Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -666,7 +666,7 @@
       ],
       "key_count": 11,
       "primary_array_key": "documents",
-      "primary_array_length": 119,
+      "primary_array_length": 118,
       "primary_array_first_keys": [
         "url",
         "title",
@@ -6877,8 +6877,8 @@
     {
       "path": "fred-data.json",
       "kind": "json",
-      "size_bytes": 1319095,
-      "mtime": "2026-12-16T01:28:23.263Z",
+      "size_bytes": 1319131,
+      "mtime": "2026-12-16T15:59:29.636Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -37414,8 +37414,8 @@
     {
       "path": "manifest.json",
       "kind": "json",
-      "size_bytes": 257958,
-      "mtime": "2026-12-16T06:16:38.497Z",
+      "size_bytes": 258093,
+      "mtime": "2026-12-16T15:59:29.869Z",
       "shape": "object",
       "keys": [
         "generated",
