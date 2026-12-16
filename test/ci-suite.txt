@@ -188,6 +188,7 @@ test:glossary-sync
 
 [part-4]
 test:acs-tract-renter-income
+test:survey-rent-basis
 test:acs-rent-by-bedrooms
 test:flood-zones-coverage
 test:pma-chfa-qualified-renters

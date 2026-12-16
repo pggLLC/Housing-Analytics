@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-16T04:53:10.875129Z",
+  "generated": "2026-12-16T05:27:06.351875Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1024627
+      "bytes": 1025017
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -8701,6 +8701,11 @@
       "placeholder": false,
       "bytes": 162569
     },
+    "data/market/acs_tenant_utilities_co.json": {
+      "featureCount": 64,
+      "placeholder": false,
+      "bytes": 14933
+    },
     "data/market/acs_tract_metrics_co.json": {
       "featureCount": 0,
       "placeholder": false,
@@ -8774,7 +8779,7 @@
     "data/market/chfa_apartment_survey_co.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 20268
+      "bytes": 20585
     },
     "data/market/chfa_older_renter_demand_co.json": {
       "featureCount": 0,

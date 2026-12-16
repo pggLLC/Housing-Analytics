@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-16T04:53:06.250Z",
+    "generated_at": "2026-12-16T05:27:02.301Z",
     "root": "data/",
-    "file_count": 2028,
-    "total_size_bytes": 252332954,
+    "file_count": 2029,
+    "total_size_bytes": 252348204,
     "kinds": {
-      "json": 1979,
+      "json": 1980,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-16T04:53:01.401Z",
+      "mtime": "2026-12-16T05:26:57.843Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -37526,6 +37526,22 @@
       "primary_array_first_keys": null
     },
     {
+      "path": "market/acs_tenant_utilities_co.json",
+      "kind": "json",
+      "size_bytes": 14933,
+      "mtime": "2026-12-16T05:25:00.375Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "state",
+        "counties"
+      ],
+      "key_count": 3,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
+    },
+    {
       "path": "market/acs_tract_metrics_co.json",
       "kind": "json",
       "size_bytes": 1398066,
@@ -37782,8 +37798,8 @@
     {
       "path": "market/chfa_apartment_survey_co.json",
       "kind": "json",
-      "size_bytes": 20268,
-      "mtime": "2026-12-03T19:22:05.445Z",
+      "size_bytes": 20585,
+      "mtime": "2026-12-16T05:25:00.393Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -39664,7 +39680,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-16T04:53:03.732Z",
+      "mtime": "2026-12-16T05:27:00.123Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39688,7 +39704,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-16T04:53:03.222Z",
+      "mtime": "2026-12-16T05:26:59.595Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
