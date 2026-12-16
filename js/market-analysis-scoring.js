@@ -564,7 +564,7 @@
   function areaRentsByBedroom(rentIdx, tracts) {
     var out = {};
     RENT_SHOWN_BEDROOMS.forEach(function (br) {
-      var sum = 0, n = 0, sq = 0, moeKnown = true, missing = 0, above = 0;
+      var sum = 0, n = 0, sq = 0, moeKnown = true, missing = 0, above = 0, below = 0;
       (tracts || []).forEach(function (t) {
         var g = typeof t === 'string' ? t : (t && (t.geoid || t.GEOID));
         var rec = rentIdx && g ? rentIdx[g] : null;
@@ -574,9 +574,10 @@
         var m = rec.moe && rec.moe[br] != null ? Number(rec.moe[br]) : NaN;
         if (m >= 0) sq += m * m; else moeKnown = false;
         if (rec.open_ended && rec.open_ended[br] === 'above') above++;
+        if (rec.open_ended && rec.open_ended[br] === 'below') below++;
       });
       out[br] = n ? { value: Math.round(sum / n), moe: moeKnown ? Math.round(Math.sqrt(sq) / n) : null,
-        tracts: n, missing: missing, openAbove: above } : { value: null, moe: null, tracts: 0, missing: missing, openAbove: 0 };
+        tracts: n, missing: missing, openAbove: above, openBelow: below } : { value: null, moe: null, tracts: 0, missing: missing, openAbove: 0, openBelow: 0 };
     });
     return out;
   }
@@ -594,9 +595,11 @@
       var row = { br: br, market: market, moe: market != null ? r.moe : null, chfaMax: limit,
         ratio: market != null ? market / limit : null,
         // An unknown margin is wide too, unless it is unknown only because a
-        // tract's median is the Census's 3,500+ edge (flagged on its own).
-        wide: market != null && (r.moe != null ? r.moe / market > RENT_WIDE_MARGIN : !(r.openAbove > 0)),
+        // tract's median is a Census edge, 3,500+ or 100- (flagged on its own:
+        // the area rent is then at least, or at most, this).
+        wide: market != null && (r.moe != null ? r.moe / market > RENT_WIDE_MARGIN : !(r.openAbove > 0 || r.openBelow > 0)),
         openAbove: market != null && r.openAbove > 0,
+        openBelow: market != null && r.openBelow > 0,
         scored: RENT_MATCH_BEDROOMS.indexOf(br) > -1 && market != null };
       base.shown.push(row);
       if (row.scored) base.sizes.push(row);

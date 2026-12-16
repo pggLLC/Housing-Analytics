@@ -39,6 +39,16 @@ for (const bucket of ['tracts', 'counties', 'places']) {
   }
 }
 ok(published > 5000 && open > 0, 'most sizes are published and top-coded medians are marked');
+// End to end on the committed file (Codex P2, HA #3398): a published 100- median keeps its flag through both helpers.
+const lowTract = Object.keys(data.tracts).find((g) => Object.values(data.tracts[g].open_ended || {}).includes('below'));
+if (lowTract) {
+  const br = Object.keys(data.tracts[lowTract].open_ended).find((k) => data.tracts[lowTract].open_ended[k] === 'below');
+  const area1 = E.areaRentsByBedroom(data.tracts, [lowTract]);
+  ok(area1[br].openBelow === 1, lowTract + ' ' + br + ' 100- flag survives the area mean');
+  const lim = limits.counties.find((c) => c.fips === lowTract.slice(0, 5));
+  const row = E.scoreRentPressureByBedroom(area1, lim, 60).shown.find((x) => x.br === br);
+  if (row) ok(row.openBelow, lowTract + ' ' + br + ' 100- flag survives the score');
+}
 
 // ---- 2. the builder reads the Census codes ----
 {
@@ -75,6 +85,8 @@ const idx = {
   ok(r['0br'].value === null && r['0br'].tracts === 0, 'a size no tract publishes has no rent');
   const top = E.areaRentsByBedroom(idx, ['a', 'c']);
   ok(top['1br'].openAbove === 1 && top['1br'].moe === null, 'a top-coded tract is counted and the margin is unknown');
+  const low = E.areaRentsByBedroom({ d: { median_gross_rent: { '2br': 99 }, moe: { '2br': null }, open_ended: { '2br': 'below' } } }, ['d']);
+  ok(low['2br'].openBelow === 1 && low['2br'].openAbove === 0, 'a bottom-coded tract is counted as below, not above');
 }
 
 // ---- 4. the check: each size against CHFA's limit for the same size ----
@@ -99,6 +111,8 @@ const area = { '0br': { value: 2000, moe: 50 }, '1br': { value: 1100, moe: 100 }
   ok(wide.wideMargin && wide.sizes.find((x) => x.br === '2br').wide, 'a margin over ' + E.RENT_WIDE_MARGIN * 100 + '% of the median is flagged');
   const topCoded = E.scoreRentPressureByBedroom(Object.assign({}, area, { '2br': { value: 1950, moe: null, openAbove: 2 } }), rec, 60);
   ok(!topCoded.wideMargin && topCoded.sizes.find((x) => x.br === '2br').openAbove, 'a margin unknown only from a 3,500+ tract is flagged as top-coded, not wide');
+  const bottom = E.scoreRentPressureByBedroom(Object.assign({}, area, { '2br': { value: 99, moe: null, openBelow: 1 } }), rec, 60);
+  ok(!bottom.wideMargin && bottom.sizes.find((x) => x.br === '2br').openBelow && !bottom.sizes.find((x) => x.br === '2br').openAbove, 'a margin unknown only from a 100- tract is flagged as bottom-coded, not wide');
   const unknown = E.scoreRentPressureByBedroom(Object.assign({}, area, { '2br': { value: 1950, moe: null, openAbove: 0 } }), rec, 60);
   ok(unknown.wideMargin, 'an otherwise unknown margin is wide');
   const some = E.scoreRentPressureByBedroom({ '2br': { value: 1300, moe: 100 } }, rec, 60);
