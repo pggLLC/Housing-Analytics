@@ -220,6 +220,34 @@
   // needed with the 5%/2% allowance, index 0 = baseYear), baseYear, replacement (cumulative, same years), ownerShare,
   // profile, vac, chas, credits (rentLimitsEnding's answer), from, to }. A part whose file is missing is null and
   // left out of the total, which names it as missing; it never reads as zero.
+  // Jobs beside the 10-year count, never in it (paul 15 Dec 2026: unfilled jobs and retiring workers go beside the
+  // total). rec is a county or place record of data/hna/workforce-need.json: jobs located here and those held by
+  // workers 55 and older (LODES WAC JT00 C000 and CA03). labor is data/market/co-construction-labor-cost.json, whose
+  // JTS000000080000000JOR is BLS JOLTS's Colorado job openings rate, all industries: JOLTS has no county or town
+  // figure, so a local count of openings is the statewide rate applied to the jobs here, and says so. Each part is
+  // null when its file or field is missing, never zero.
+  var JOLTS_CO = 'JTS000000080000000JOR';
+  function jobsBeside(rec, labor) {
+    var out = { jobs: null, older: null, olderShare: null, rate: null, ratePeriod: null, rateMonths: 0, openingsHere: null };
+    if (rec && typeof rec.jobs_here === 'number' && rec.jobs_here > 0 && typeof rec.jobs_here_age55plus === 'number') {
+      out.jobs = rec.jobs_here;
+      out.older = rec.jobs_here_age55plus;
+      out.olderShare = rec.jobs_here_age55plus / rec.jobs_here;
+    }
+    var obs = (((labor || {}).monthly || {})[JOLTS_CO] || {}).observations || [];
+    obs = obs.filter(function (o) { return o && typeof o.value === 'number' && o.value > 0; });
+    if (obs.length) {
+      // The last 12 months averaged, so one month's swing does not set the line; fewer months are averaged and counted.
+      var last = obs.slice(-12);
+      out.rate = last.reduce(function (a, o) { return a + o.value; }, 0) / last.length;
+      out.ratePeriod = last[last.length - 1].period;
+      out.rateMonths = last.length;
+      // JOLTS's rate is openings / (employment + openings), so openings = jobs x rate / (1 - rate).
+      if (out.jobs != null) out.openingsHere = out.jobs * (out.rate / 100) / (1 - out.rate / 100);
+    }
+    return out;
+  }
+
   function tenYear(o) {
     o = o || {};
     var from = o.from || 2026, to = o.to || from + YEARS, base = n(o.baseYear), s = o.series;
@@ -660,7 +688,7 @@
     return out.split('&amp;').join('&').replace(/\s+/g, ' ').replace(/ ([.,;:])/g, '$1').trim();
   }
 
-  var api = { AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, tenYear: tenYear, rentLimitsEnding: rentLimitsEnding, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo, DISP: DISP, displacement: displacement, displacementCategory: displacementCategory, KIT_PARTS: KIT_PARTS, kitBody: kitBody, kitProblem: kitProblem };
+  var api = { AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, tenYear: tenYear, jobsBeside: jobsBeside, JOLTS_CO: JOLTS_CO, rentLimitsEnding: rentLimitsEnding, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo, DISP: DISP, displacement: displacement, displacementCategory: displacementCategory, KIT_PARTS: KIT_PARTS, kitBody: kitBody, kitProblem: kitProblem };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.LabHnaDola = api;
 })(typeof window !== 'undefined' ? window : this);
