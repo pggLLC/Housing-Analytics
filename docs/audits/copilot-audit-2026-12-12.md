@@ -15,6 +15,7 @@
 
 ## Run log
 
+- 2026-12-16 23:01–23:03 UTC — J8 desktop completed in fresh `audit-j8-desktop-resume-20261216` (1280×900), live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (built 18:00:28 UTC). Home → Salida → public Housing needs → Market check → Buyer market check → free For-sale deal calculator. Buyer check showed Salida, Chaffee County, home price/test price $704,551, 0 planned homes, local tracts selected, and zero of 1,030 renter households / 2,215 owner households able to pay at that price; the renter figure is explicitly called a floor. Calculator retained Salida/Chaffee County and defaults of $20,000,000 TDC, 60 homes and 80% AMI; $333,333 cost/home, $302,902 affordable sale price, $30,431 gap/home. The For-sale calculator link was visible on Buyer market check at x=759–989, y=141–185. Its next-step Recommendation link is at y=10432, below the first viewport. No member content opened. J8 desktop rows: 1 pass, 1 fail.
 - 2026-12-16 22:56–22:58 UTC — J8 phone completed in fresh `audit-j8-phone-resume-20261216` (390×844) on live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`, built 18:00:28 UTC. Home search → Salida housing needs → public rental Market check → public Buyer market check → free For-sale deal calculator. Buyer check showed Salida, Chaffee County, local tracts selected, typical home value and test price $704,551, 0 planned homes, 0 of 1,030 renters and 0 of 2,215 owners able to pay at that price; the text labels renter figure a floor. Calculator retained Salida/Chaffee County, with $20,000,000 TDC, 60 total units, 80% AMI target, $333,333 development cost per home, $302,902 affordable sale price, and $30,431 subsidy gap per home. Step navigation to the next journey action was hidden behind All 5 steps on the Buyer market check; no member link opened. J8 phone rows: 0 pass, 2 fail.
 - 2026-12-16 05:39–05:41 and 06:04–06:05 UTC — J4 Salida rental scenario in fresh `audit-j4-phone-20261216` (390×844), `audit-j4-desktop-20261216` and `audit-j4-desktop-recheck-20261216` (1280×900): 40 homes at 50% AMI on Market check; calculator retained Salida but displayed its disclosed 60-home starting mix. Phone next-step navigation was folded; desktop links were visible. `version.json` at 05:41 reported `2163db8a5e22c8993e71dbae200a1588bd5063bf` (built 05:33:20); at 06:04 and 06:05 it reported `ed7907ce120bdfd9623f822a6e5f394df812e86f` (built 06:03:50). The precise deployment instant during the earlier visit is not independently known. J4: 1 pass, 3 fail; no member page entered.
 - 2026-12-16 05:26–05:33 UTC — completed J2's unchecked Lake City and Hinsdale County journey rows in four fresh public contexts at 390×844 and 1280×900. Both places carried through Home, Housing needs, Market check, Deal calculator and Recommendation. Phone steps required All 5 steps and the county Home action was clipped; desktop forward links were visible except Recommendation's Next block. No member/sign-in page entered. Live build from `version.json`: `c71f7cfa2ca8cd1095660218cb35d328dfed504c`. J2: 8 pass, 12 fail.
@@ -273,9 +274,9 @@ On 13 Dec 04:23–04:25 UTC, fresh `audit-j3-desktop-0423` at 1280 × 900 repeat
 |---|---|---|---|---|---|---|---|
 | CP-P007 | The calculator's standard-assumptions text describes two-bedroom pricing even when the imported mix contains other sizes. | `https://cohoanalytics.com/deal-calculator.html?geoid=0867280`, quick summary reached from Salida's quick estimate | 13 Dec 04:46 UTC, existing `audit-j3-desktop-0423`, 1280 × 900. After the Home-to-Salida handoff and the three changes above, without manually changing bedroom sizes, the visible 30%-income-band grid contained 10 one-bedroom, 6 two-bedroom and 4 three-bedroom homes; the visible assumptions text nevertheless said “each income limit is priced as 2-bedroom homes unless you change it.” The same page's underlying 30%-band grid contained those counts. Source only, unconfirmed live commit: repository `js/deal-engine.js:1187–1207` prices a nonempty split by each bedroom size. The exact live serving commit and actual unrounded rents were not independently established. | implemented / repair | High | medium: one live session plus repository source | Make the existing assumptions summary describe the active imported bedroom mix, including the two-bedroom default only when it actually applies. |
 
-## J4 and run-1 J8 journey rows
+## J4 and J8 journey rows
 
-J4 records fresh visits below. J8 remains a carry-forward observation: the earlier account did not retain complete step-by-step session, input and next-action evidence.
+J4 and J8 record fresh visits below. The earlier J8 account did not retain complete step-by-step session, input and next-action evidence.
 
 | Journey | Step | Width | Session | Result | Place shown | What carried over, what was lost | Where a visitor would get lost | Finding ID |
 |---|---|---:|---|---|---|---|---|---|
@@ -285,8 +286,8 @@ J4 records fresh visits below. J8 remains a carry-forward observation: the earli
 | J4 | Go to deal calculator | 1280 | same desktop sessions, 05:41 and 06:05 UTC | fail | Salida | Both calculator visits displayed 60 homes, 15 at each of 30, 40, 50 and 60% AMI, explicitly labeled “Starting mix, not yours,” not the 40-home/50% input. | Recommendation step visible at x=994–1224, y=141–185; scenario still needs manual re-entry. | CP-J05 |
 | J8 | Run Salida buyer market check | 390 | fresh audit-j8-phone-resume-20261216, 22:56–22:58 UTC | fail | Salida; Chaffee County | Home price $704,551 (typical value); same test price; no planned homes. 0 of 1,030 renters and 0 of 2,215 owners could pay; renter figure explicitly called a floor. Buyer Market URL `#/for-sale?g=0867280`. | For-sale deal-calculator step is hidden until All 5 steps is opened. | CP-J03 |
 | J8 | Go to for-sale deal calculator | 390 | same fresh phone session, 22:58 UTC | fail | Salida; Chaffee County | Public free calculator URL `for-sale-calculator.html?geoid=0867280`; county context correct. Starts with $20,000,000 total development cost, 60 homes, 80% AMI target; shows $333,333 cost/home, $302,902 maximum affordable price and $30,431 gap/home. | Calculator is a long page; the next journey step is not in the first viewport. No member content opened. | CP-J03 |
-| J8 | Run Salida buyer market check | 1280 | run 1, session details not recorded | not checked | Salida reported | inputs and next-action visibility not retained | not checked | none established |
-| J8 | Go to for-sale deal calculator | 1280 | run 1, session details not recorded | not checked | Salida and Chaffee County reported | full input comparison not retained | next-action visibility not retained | none established |
+| J8 | Run Salida buyer market check | 1280 | fresh audit-j8-desktop-resume-20261216, 23:02–23:03 UTC | pass | Salida; Chaffee County | Home price $704,551 (typical value); same test price; no planned homes; local tracts selected. 0 of 1,030 renters and 0 of 2,215 owners could pay at this price; renter figure explicitly called a floor. Buyer Market URL `#/for-sale?g=0867280`. | For-sale deal calculator link visible at x=759–989, y=141–185. | none |
+| J8 | Go to for-sale deal calculator | 1280 | same fresh desktop session, 23:03 UTC | fail | Salida; Chaffee County | Public free calculator URL `for-sale-calculator.html?geoid=0867280`; county context correct. Starts with $20,000,000 total development cost, 60 homes, 80% AMI target; shows $333,333 cost/home, $302,902 maximum affordable price and $30,431 gap/home. | Next-step Recommendation link starts y=10432, below 900px viewport. | CP-J03 |
 
 ## Batch 3 — J6 exports and J7 returning visitor
 
@@ -1514,11 +1515,11 @@ Counts are **pass / fail / n/a / not checked** for individually labeled rows abo
 | J5 | 4 | 0 / 0 / 0 / 4 |
 | J6 | 12 | 0 / 3 / 0 / 9 |
 | J7 | 8 | 0 / 0 / 0 / 8 |
-| J8 | 4 | 0 / 2 / 0 / 2 |
+| J8 | 4 | 1 / 3 / 0 / 0 |
 | J9 | 4 | 0 / 0 / 0 / 4 |
 | J10 | 6 | 0 / 0 / 0 / 6 |
 | J11 | 2 | 0 / 0 / 0 / 2 |
-| **Total** | **80** | **13 / 26 / 0 / 41** |
+| **Total** | **80** | **14 / 27 / 0 / 39** |
 
 ## Archived staged synthesis (superseded by the PARTIAL AUDIT below)
 
@@ -1720,7 +1721,7 @@ Readiness is **partial, not complete**. The latest J4 desktop recheck used live 
 | Housing help and guides | renter and homebuyer samples | partial | partial | partial | Full page and external-program checks remain incomplete. |
 | News, calendar and research | limited live samples | partial | partial | partial | External sources and remaining pages remain incomplete. |
 | Data, Explore and legal | limited samples | partial | partial | partial | Remaining routes, folds and links remain incomplete. |
-| Journeys | 80 rows retained | 0 pass / 20 fail / 0 n/a / 20 not checked | 13 pass / 6 fail / 0 n/a / 21 not checked | partial | J1/J2/J4/J8 next-action or handoff failures and three J6 export failures; 41 rows remain not checked. |
+| Journeys | 80 rows retained | 0 pass / 20 fail / 0 n/a / 20 not checked | 14 pass / 7 fail / 0 n/a / 19 not checked | partial | J1/J2/J4/J8 next-action or handoff failures and three J6 export failures; 39 rows remain not checked. |
 
 ## 3. Findings
 
@@ -1835,7 +1836,7 @@ Acceptance is two-width browser rendering plus the existing test suite. No imple
 
 ## 10. Not checked
 
-- J8 phone checked; desktop, J9, and J10 complete click-through evidence remain unchecked. J1, J2 and J4 recorded rows have been scored, but they do not constitute full-page or financial-accuracy reviews.
+- J8 rows are checked at both widths; J9 and J10 complete click-through evidence remain unchecked. J1, J2, J4 and J8 recorded rows have been scored, but they do not constitute full-page or financial-accuracy reviews.
 - J3: the remaining utility, funding, cost-line and bedroom-mix assumptions, independent result and complete recommendation/share/export trace.
 - J5: exact copied URL reopened in a fresh context; clipboard read.
 - J6: remaining PDF pages, every Excel workbook input/source field and width-linked exports.
