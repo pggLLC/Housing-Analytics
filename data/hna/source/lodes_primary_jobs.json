@@ -4609,324 +4609,394 @@
  },
  "source": "https://lehd.ces.census.gov/data/lodes/LODES8/co/od/co_od_aux_JT01_2024.csv.gz",
  "wac_all_source": "https://lehd.ces.census.gov/data/lodes/LODES8/co/wac/co_wac_S000_JT00_2024.csv.gz",
+ "wac_fields": [
+  "primary_jobs: JT01 C000",
+  "primary_low_middle_wage_jobs: JT01 CE01+CE02",
+  "all_jobs: JT00 C000",
+  "all_jobs_age55plus: JT00 CA03, jobs held by workers aged 55 or older"
+ ],
  "wac_primary_counties": {
   "08001": {
    "all_jobs": 252478,
+   "all_jobs_age55plus": 54649,
    "primary_jobs": 236531,
    "primary_low_middle_wage_jobs": 73195
   },
   "08003": {
    "all_jobs": 6640,
+   "all_jobs_age55plus": 1605,
    "primary_jobs": 6208,
    "primary_low_middle_wage_jobs": 3189
   },
   "08005": {
    "all_jobs": 338717,
+   "all_jobs_age55plus": 77339,
    "primary_jobs": 315926,
    "primary_low_middle_wage_jobs": 90558
   },
   "08007": {
    "all_jobs": 4540,
+   "all_jobs_age55plus": 1203,
    "primary_jobs": 4171,
    "primary_low_middle_wage_jobs": 2057
   },
   "08009": {
    "all_jobs": 1228,
+   "all_jobs_age55plus": 388,
    "primary_jobs": 1134,
    "primary_low_middle_wage_jobs": 605
   },
   "08011": {
    "all_jobs": 1037,
+   "all_jobs_age55plus": 253,
    "primary_jobs": 984,
    "primary_low_middle_wage_jobs": 418
   },
   "08013": {
    "all_jobs": 185049,
+   "all_jobs_age55plus": 41105,
    "primary_jobs": 175238,
    "primary_low_middle_wage_jobs": 46983
   },
   "08014": {
    "all_jobs": 38349,
+   "all_jobs_age55plus": 7918,
    "primary_jobs": 36160,
    "primary_low_middle_wage_jobs": 10501
   },
   "08015": {
    "all_jobs": 8270,
+   "all_jobs_age55plus": 2112,
    "primary_jobs": 7543,
    "primary_low_middle_wage_jobs": 3383
   },
   "08017": {
    "all_jobs": 631,
+   "all_jobs_age55plus": 213,
    "primary_jobs": 583,
    "primary_low_middle_wage_jobs": 266
   },
   "08019": {
    "all_jobs": 3394,
+   "all_jobs_age55plus": 824,
    "primary_jobs": 3025,
    "primary_low_middle_wage_jobs": 1275
   },
   "08021": {
    "all_jobs": 1430,
+   "all_jobs_age55plus": 432,
    "primary_jobs": 1287,
    "primary_low_middle_wage_jobs": 647
   },
   "08023": {
    "all_jobs": 949,
+   "all_jobs_age55plus": 303,
    "primary_jobs": 851,
    "primary_low_middle_wage_jobs": 461
   },
   "08025": {
    "all_jobs": 803,
+   "all_jobs_age55plus": 194,
    "primary_jobs": 769,
    "primary_low_middle_wage_jobs": 347
   },
   "08027": {
    "all_jobs": 981,
+   "all_jobs_age55plus": 305,
    "primary_jobs": 907,
    "primary_low_middle_wage_jobs": 572
   },
   "08029": {
    "all_jobs": 7842,
+   "all_jobs_age55plus": 2313,
    "primary_jobs": 7300,
    "primary_low_middle_wage_jobs": 3652
   },
   "08031": {
    "all_jobs": 573014,
+   "all_jobs_age55plus": 117132,
    "primary_jobs": 536475,
    "primary_low_middle_wage_jobs": 131822
   },
   "08033": {
    "all_jobs": 449,
+   "all_jobs_age55plus": 151,
    "primary_jobs": 405,
    "primary_low_middle_wage_jobs": 210
   },
   "08035": {
    "all_jobs": 140689,
+   "all_jobs_age55plus": 30418,
    "primary_jobs": 131518,
    "primary_low_middle_wage_jobs": 42020
   },
   "08037": {
    "all_jobs": 35281,
+   "all_jobs_age55plus": 8664,
    "primary_jobs": 30086,
    "primary_low_middle_wage_jobs": 12715
   },
   "08039": {
    "all_jobs": 4780,
+   "all_jobs_age55plus": 1336,
    "primary_jobs": 4436,
    "primary_low_middle_wage_jobs": 1646
   },
   "08041": {
    "all_jobs": 282790,
+   "all_jobs_age55plus": 64746,
    "primary_jobs": 265609,
    "primary_low_middle_wage_jobs": 98722
   },
   "08043": {
    "all_jobs": 10646,
+   "all_jobs_age55plus": 2852,
    "primary_jobs": 10067,
    "primary_low_middle_wage_jobs": 4806
   },
   "08045": {
    "all_jobs": 24220,
+   "all_jobs_age55plus": 5725,
    "primary_jobs": 22196,
    "primary_low_middle_wage_jobs": 8250
   },
   "08047": {
    "all_jobs": 4536,
+   "all_jobs_age55plus": 1299,
    "primary_jobs": 4289,
    "primary_low_middle_wage_jobs": 1088
   },
   "08049": {
    "all_jobs": 7678,
+   "all_jobs_age55plus": 1865,
    "primary_jobs": 6706,
    "primary_low_middle_wage_jobs": 3289
   },
   "08051": {
    "all_jobs": 8955,
+   "all_jobs_age55plus": 2075,
    "primary_jobs": 7870,
    "primary_low_middle_wage_jobs": 3697
   },
   "08053": {
    "all_jobs": 260,
+   "all_jobs_age55plus": 85,
    "primary_jobs": 235,
    "primary_low_middle_wage_jobs": 126
   },
   "08055": {
    "all_jobs": 1484,
+   "all_jobs_age55plus": 531,
    "primary_jobs": 1380,
    "primary_low_middle_wage_jobs": 782
   },
   "08057": {
    "all_jobs": 464,
+   "all_jobs_age55plus": 177,
    "primary_jobs": 413,
    "primary_low_middle_wage_jobs": 192
   },
   "08059": {
    "all_jobs": 256204,
+   "all_jobs_age55plus": 59786,
    "primary_jobs": 239875,
    "primary_low_middle_wage_jobs": 76937
   },
   "08061": {
    "all_jobs": 432,
+   "all_jobs_age55plus": 145,
    "primary_jobs": 391,
    "primary_low_middle_wage_jobs": 230
   },
   "08063": {
    "all_jobs": 2788,
+   "all_jobs_age55plus": 824,
    "primary_jobs": 2494,
    "primary_low_middle_wage_jobs": 1186
   },
   "08065": {
    "all_jobs": 2313,
+   "all_jobs_age55plus": 472,
    "primary_jobs": 2071,
    "primary_low_middle_wage_jobs": 923
   },
   "08067": {
    "all_jobs": 26180,
+   "all_jobs_age55plus": 6220,
    "primary_jobs": 23958,
    "primary_low_middle_wage_jobs": 9819
   },
   "08069": {
    "all_jobs": 158199,
+   "all_jobs_age55plus": 34980,
    "primary_jobs": 148170,
    "primary_low_middle_wage_jobs": 53541
   },
   "08071": {
    "all_jobs": 4041,
+   "all_jobs_age55plus": 1244,
    "primary_jobs": 3724,
    "primary_low_middle_wage_jobs": 2014
   },
   "08073": {
    "all_jobs": 1616,
+   "all_jobs_age55plus": 494,
    "primary_jobs": 1461,
    "primary_low_middle_wage_jobs": 709
   },
   "08075": {
    "all_jobs": 6358,
+   "all_jobs_age55plus": 1845,
    "primary_jobs": 5833,
    "primary_low_middle_wage_jobs": 2825
   },
   "08077": {
    "all_jobs": 62998,
+   "all_jobs_age55plus": 15319,
    "primary_jobs": 58728,
    "primary_low_middle_wage_jobs": 25653
   },
   "08079": {
    "all_jobs": 877,
+   "all_jobs_age55plus": 228,
    "primary_jobs": 758,
    "primary_low_middle_wage_jobs": 540
   },
   "08081": {
    "all_jobs": 3846,
+   "all_jobs_age55plus": 965,
    "primary_jobs": 3479,
    "primary_low_middle_wage_jobs": 1512
   },
   "08083": {
    "all_jobs": 8860,
+   "all_jobs_age55plus": 2444,
    "primary_jobs": 8183,
    "primary_low_middle_wage_jobs": 4311
   },
   "08085": {
    "all_jobs": 15924,
+   "all_jobs_age55plus": 4318,
    "primary_jobs": 14970,
    "primary_low_middle_wage_jobs": 6758
   },
   "08087": {
    "all_jobs": 12612,
+   "all_jobs_age55plus": 3232,
    "primary_jobs": 11887,
    "primary_low_middle_wage_jobs": 4008
   },
   "08089": {
    "all_jobs": 5305,
+   "all_jobs_age55plus": 1446,
    "primary_jobs": 4974,
    "primary_low_middle_wage_jobs": 2633
   },
   "08091": {
    "all_jobs": 2077,
+   "all_jobs_age55plus": 581,
    "primary_jobs": 1879,
    "primary_low_middle_wage_jobs": 868
   },
   "08093": {
    "all_jobs": 2808,
+   "all_jobs_age55plus": 864,
    "primary_jobs": 2610,
    "primary_low_middle_wage_jobs": 1035
   },
   "08095": {
    "all_jobs": 1870,
+   "all_jobs_age55plus": 503,
    "primary_jobs": 1766,
    "primary_low_middle_wage_jobs": 699
   },
   "08097": {
    "all_jobs": 19315,
+   "all_jobs_age55plus": 4836,
    "primary_jobs": 16664,
    "primary_low_middle_wage_jobs": 7158
   },
   "08099": {
    "all_jobs": 4180,
+   "all_jobs_age55plus": 1120,
    "primary_jobs": 3843,
    "primary_low_middle_wage_jobs": 1963
   },
   "08101": {
    "all_jobs": 56074,
+   "all_jobs_age55plus": 13886,
    "primary_jobs": 52422,
    "primary_low_middle_wage_jobs": 23430
   },
   "08103": {
    "all_jobs": 2768,
+   "all_jobs_age55plus": 693,
    "primary_jobs": 2530,
    "primary_low_middle_wage_jobs": 928
   },
   "08105": {
    "all_jobs": 3778,
+   "all_jobs_age55plus": 1117,
    "primary_jobs": 3478,
    "primary_low_middle_wage_jobs": 1843
   },
   "08107": {
    "all_jobs": 15131,
+   "all_jobs_age55plus": 3469,
    "primary_jobs": 13102,
    "primary_low_middle_wage_jobs": 5959
   },
   "08109": {
    "all_jobs": 1595,
+   "all_jobs_age55plus": 558,
    "primary_jobs": 1472,
    "primary_low_middle_wage_jobs": 719
   },
   "08111": {
    "all_jobs": 424,
+   "all_jobs_age55plus": 94,
    "primary_jobs": 326,
    "primary_low_middle_wage_jobs": 207
   },
   "08113": {
    "all_jobs": 6431,
+   "all_jobs_age55plus": 1519,
    "primary_jobs": 5469,
    "primary_low_middle_wage_jobs": 2841
   },
   "08115": {
    "all_jobs": 560,
+   "all_jobs_age55plus": 192,
    "primary_jobs": 511,
    "primary_low_middle_wage_jobs": 289
   },
   "08117": {
    "all_jobs": 23727,
+   "all_jobs_age55plus": 4990,
    "primary_jobs": 19904,
    "primary_low_middle_wage_jobs": 10114
   },
   "08119": {
    "all_jobs": 7443,
+   "all_jobs_age55plus": 2302,
    "primary_jobs": 7072,
    "primary_low_middle_wage_jobs": 3387
   },
   "08121": {
    "all_jobs": 1093,
+   "all_jobs_age55plus": 331,
    "primary_jobs": 1011,
    "primary_low_middle_wage_jobs": 492
   },
   "08123": {
    "all_jobs": 115147,
+   "all_jobs_age55plus": 25281,
    "primary_jobs": 108116,
    "primary_low_middle_wage_jobs": 35190
   },
   "08125": {
    "all_jobs": 3653,
+   "all_jobs_age55plus": 1016,
    "primary_jobs": 3436,
    "primary_low_middle_wage_jobs": 1446
   }
@@ -4934,2266 +5004,2719 @@
  "wac_primary_places": {
   "0800320": {
    "all_jobs": 109,
+   "all_jobs_age55plus": 28,
    "primary_jobs": 105,
    "primary_low_middle_wage_jobs": 24
   },
   "0800620": {
    "all_jobs": 8,
+   "all_jobs_age55plus": 4,
    "primary_jobs": 8,
    "primary_low_middle_wage_jobs": 0
   },
   "0800760": {
    "all_jobs": 53,
+   "all_jobs_age55plus": 16,
    "primary_jobs": 49,
    "primary_low_middle_wage_jobs": 37
   },
   "0800870": {
    "all_jobs": 868,
+   "all_jobs_age55plus": 278,
    "primary_jobs": 825,
    "primary_low_middle_wage_jobs": 185
   },
   "0800925": {
    "all_jobs": 648,
+   "all_jobs_age55plus": 197,
    "primary_jobs": 596,
    "primary_low_middle_wage_jobs": 273
   },
   "0801090": {
    "all_jobs": 5231,
+   "all_jobs_age55plus": 1214,
    "primary_jobs": 4877,
    "primary_low_middle_wage_jobs": 2603
   },
   "0801145": {
    "all_jobs": 282,
+   "all_jobs_age55plus": 80,
    "primary_jobs": 269,
    "primary_low_middle_wage_jobs": 90
   },
   "0801420": {
    "all_jobs": 72,
+   "all_jobs_age55plus": 35,
    "primary_jobs": 58,
    "primary_low_middle_wage_jobs": 34
   },
   "0801530": {
    "all_jobs": 108,
+   "all_jobs_age55plus": 18,
    "primary_jobs": 95,
    "primary_low_middle_wage_jobs": 51
   },
   "0801640": {
    "all_jobs": 3,
+   "all_jobs_age55plus": 1,
    "primary_jobs": 3,
    "primary_low_middle_wage_jobs": 1
   },
   "0801740": {
    "all_jobs": 177,
+   "all_jobs_age55plus": 52,
    "primary_jobs": 162,
    "primary_low_middle_wage_jobs": 55
   },
   "0802355": {
    "all_jobs": 318,
+   "all_jobs_age55plus": 108,
    "primary_jobs": 276,
    "primary_low_middle_wage_jobs": 125
   },
   "0802575": {
    "all_jobs": 4070,
+   "all_jobs_age55plus": 801,
    "primary_jobs": 3956,
    "primary_low_middle_wage_jobs": 459
   },
   "0802905": {
    "all_jobs": 15,
+   "all_jobs_age55plus": 6,
    "primary_jobs": 13,
    "primary_low_middle_wage_jobs": 8
   },
   "0803015": {
    "all_jobs": 47,
+   "all_jobs_age55plus": 12,
    "primary_jobs": 45,
    "primary_low_middle_wage_jobs": 10
   },
   "0803235": {
    "all_jobs": 6,
+   "all_jobs_age55plus": 4,
    "primary_jobs": 5,
    "primary_low_middle_wage_jobs": 3
   },
   "0803455": {
    "all_jobs": 33828,
+   "all_jobs_age55plus": 7494,
    "primary_jobs": 31541,
    "primary_low_middle_wage_jobs": 11761
   },
   "0803620": {
    "all_jobs": 11290,
+   "all_jobs_age55plus": 2645,
    "primary_jobs": 9698,
    "primary_low_middle_wage_jobs": 4206
   },
   "0803730": {
    "all_jobs": 878,
+   "all_jobs_age55plus": 210,
    "primary_jobs": 825,
    "primary_low_middle_wage_jobs": 346
   },
   "0803840": {
    "all_jobs": 1,
+   "all_jobs_age55plus": 0,
    "primary_jobs": 1,
    "primary_low_middle_wage_jobs": 1
   },
   "0803950": {
    "all_jobs": 631,
+   "all_jobs_age55plus": 134,
    "primary_jobs": 592,
    "primary_low_middle_wage_jobs": 230
   },
   "0804000": {
    "all_jobs": 169967,
+   "all_jobs_age55plus": 36179,
    "primary_jobs": 157578,
    "primary_low_middle_wage_jobs": 49334
   },
   "0804110": {
    "all_jobs": 7754,
+   "all_jobs_age55plus": 1958,
    "primary_jobs": 6417,
    "primary_low_middle_wage_jobs": 3439
   },
   "0804165": {
    "all_jobs": 26,
+   "all_jobs_age55plus": 11,
    "primary_jobs": 23,
    "primary_low_middle_wage_jobs": 22
   },
   "0804620": {
    "all_jobs": 14,
+   "all_jobs_age55plus": 7,
    "primary_jobs": 14,
    "primary_low_middle_wage_jobs": 5
   },
   "0804935": {
    "all_jobs": 3018,
+   "all_jobs_age55plus": 841,
    "primary_jobs": 2657,
    "primary_low_middle_wage_jobs": 813
   },
   "0805120": {
    "all_jobs": 353,
+   "all_jobs_age55plus": 90,
    "primary_jobs": 328,
    "primary_low_middle_wage_jobs": 146
   },
   "0805265": {
    "all_jobs": 1083,
+   "all_jobs_age55plus": 326,
    "primary_jobs": 1001,
    "primary_low_middle_wage_jobs": 441
   },
   "0806090": {
    "all_jobs": 958,
+   "all_jobs_age55plus": 217,
    "primary_jobs": 889,
    "primary_low_middle_wage_jobs": 435
   },
   "0806172": {
    "all_jobs": 3561,
+   "all_jobs_age55plus": 863,
    "primary_jobs": 3386,
    "primary_low_middle_wage_jobs": 717
   },
   "0806255": {
    "all_jobs": 2821,
+   "all_jobs_age55plus": 735,
    "primary_jobs": 2603,
    "primary_low_middle_wage_jobs": 910
   },
   "0806530": {
    "all_jobs": 32,
+   "all_jobs_age55plus": 17,
    "primary_jobs": 31,
    "primary_low_middle_wage_jobs": 20
   },
   "0806602": {
    "all_jobs": 63,
+   "all_jobs_age55plus": 18,
    "primary_jobs": 59,
    "primary_low_middle_wage_jobs": 27
   },
   "0806970": {
    "all_jobs": 2424,
+   "all_jobs_age55plus": 541,
    "primary_jobs": 2234,
    "primary_low_middle_wage_jobs": 762
   },
   "0807025": {
    "all_jobs": 3431,
+   "all_jobs_age55plus": 947,
    "primary_jobs": 3263,
    "primary_low_middle_wage_jobs": 749
   },
   "0807190": {
    "all_jobs": 152,
+   "all_jobs_age55plus": 48,
    "primary_jobs": 138,
    "primary_low_middle_wage_jobs": 67
   },
   "0807245": {
    "all_jobs": 866,
+   "all_jobs_age55plus": 200,
    "primary_jobs": 818,
    "primary_low_middle_wage_jobs": 411
   },
   "0807410": {
    "all_jobs": 75,
+   "all_jobs_age55plus": 24,
    "primary_jobs": 70,
    "primary_low_middle_wage_jobs": 13
   },
   "0807455": {
    "all_jobs": 17,
+   "all_jobs_age55plus": 6,
    "primary_jobs": 15,
    "primary_low_middle_wage_jobs": 10
   },
   "0807580": {
    "all_jobs": 30,
+   "all_jobs_age55plus": 5,
    "primary_jobs": 30,
    "primary_low_middle_wage_jobs": 14
   },
   "0807850": {
    "all_jobs": 91206,
+   "all_jobs_age55plus": 19243,
    "primary_jobs": 86868,
    "primary_low_middle_wage_jobs": 20107
   },
   "0808070": {
    "all_jobs": 85,
+   "all_jobs_age55plus": 27,
    "primary_jobs": 77,
    "primary_low_middle_wage_jobs": 25
   },
   "0808345": {
    "all_jobs": 69,
+   "all_jobs_age55plus": 12,
    "primary_jobs": 65,
    "primary_low_middle_wage_jobs": 24
   },
   "0808400": {
    "all_jobs": 8767,
+   "all_jobs_age55plus": 1816,
    "primary_jobs": 7132,
    "primary_low_middle_wage_jobs": 3697
   },
   "0808530": {
    "all_jobs": 16,
+   "all_jobs_age55plus": 6,
    "primary_jobs": 14,
    "primary_low_middle_wage_jobs": 6
   },
   "0808620": {
    "all_jobs": 56,
+   "all_jobs_age55plus": 18,
    "primary_jobs": 52,
    "primary_low_middle_wage_jobs": 25
   },
   "0808675": {
    "all_jobs": 18582,
+   "all_jobs_age55plus": 3756,
    "primary_jobs": 17329,
    "primary_low_middle_wage_jobs": 5881
   },
   "0808950": {
    "all_jobs": 21,
+   "all_jobs_age55plus": 8,
    "primary_jobs": 20,
    "primary_low_middle_wage_jobs": 8
   },
   "0809115": {
    "all_jobs": 9,
+   "all_jobs_age55plus": 1,
    "primary_jobs": 9,
    "primary_low_middle_wage_jobs": 4
   },
   "0809280": {
    "all_jobs": 38349,
+   "all_jobs_age55plus": 7918,
    "primary_jobs": 36160,
    "primary_low_middle_wage_jobs": 10501
   },
   "0809555": {
    "all_jobs": 1535,
+   "all_jobs_age55plus": 378,
    "primary_jobs": 1431,
    "primary_low_middle_wage_jobs": 739
   },
   "0810105": {
    "all_jobs": 1579,
+   "all_jobs_age55plus": 392,
    "primary_jobs": 1451,
    "primary_low_middle_wage_jobs": 693
   },
   "0810600": {
    "all_jobs": 1631,
+   "all_jobs_age55plus": 442,
    "primary_jobs": 1467,
    "primary_low_middle_wage_jobs": 715
   },
   "0810985": {
    "all_jobs": 316,
+   "all_jobs_age55plus": 100,
    "primary_jobs": 290,
    "primary_low_middle_wage_jobs": 144
   },
   "0811260": {
    "all_jobs": 330,
+   "all_jobs_age55plus": 94,
    "primary_jobs": 293,
    "primary_low_middle_wage_jobs": 144
   },
   "0811645": {
    "all_jobs": 28,
+   "all_jobs_age55plus": 6,
    "primary_jobs": 27,
    "primary_low_middle_wage_jobs": 13
   },
   "0811810": {
    "all_jobs": 6724,
+   "all_jobs_age55plus": 1824,
    "primary_jobs": 6354,
    "primary_low_middle_wage_jobs": 3188
   },
   "0812045": {
    "all_jobs": 3145,
+   "all_jobs_age55plus": 663,
    "primary_jobs": 2866,
    "primary_low_middle_wage_jobs": 911
   },
   "0812325": {
    "all_jobs": 114,
+   "all_jobs_age55plus": 34,
    "primary_jobs": 106,
    "primary_low_middle_wage_jobs": 42
   },
   "0812387": {
    "all_jobs": 2193,
+   "all_jobs_age55plus": 478,
    "primary_jobs": 2055,
    "primary_low_middle_wage_jobs": 759
   },
   "0812393": {
    "all_jobs": 1848,
+   "all_jobs_age55plus": 471,
    "primary_jobs": 1730,
    "primary_low_middle_wage_jobs": 529
   },
   "0812415": {
    "all_jobs": 27074,
+   "all_jobs_age55plus": 6141,
    "primary_jobs": 25101,
    "primary_low_middle_wage_jobs": 9633
   },
   "0812460": {
    "all_jobs": 181,
+   "all_jobs_age55plus": 40,
    "primary_jobs": 172,
    "primary_low_middle_wage_jobs": 59
   },
   "0812470": {
    "all_jobs": 485,
+   "all_jobs_age55plus": 108,
    "primary_jobs": 451,
    "primary_low_middle_wage_jobs": 119
   },
   "0812635": {
    "all_jobs": 362,
+   "all_jobs_age55plus": 114,
    "primary_jobs": 339,
    "primary_low_middle_wage_jobs": 244
   },
   "0812815": {
    "all_jobs": 72727,
+   "all_jobs_age55plus": 16103,
    "primary_jobs": 68666,
    "primary_low_middle_wage_jobs": 16626
   },
   "0812855": {
    "all_jobs": 595,
+   "all_jobs_age55plus": 203,
    "primary_jobs": 556,
    "primary_low_middle_wage_jobs": 289
   },
   "0812900": {
    "all_jobs": 513,
+   "all_jobs_age55plus": 174,
    "primary_jobs": 469,
    "primary_low_middle_wage_jobs": 124
   },
   "0812945": {
    "all_jobs": 34,
+   "all_jobs_age55plus": 14,
    "primary_jobs": 31,
    "primary_low_middle_wage_jobs": 10
   },
   "0813460": {
    "all_jobs": 61,
+   "all_jobs_age55plus": 23,
    "primary_jobs": 55,
    "primary_low_middle_wage_jobs": 21
   },
   "0813590": {
    "all_jobs": 929,
+   "all_jobs_age55plus": 227,
    "primary_jobs": 858,
    "primary_low_middle_wage_jobs": 237
   },
   "0813845": {
    "all_jobs": 1589,
+   "all_jobs_age55plus": 397,
    "primary_jobs": 1455,
    "primary_low_middle_wage_jobs": 442
   },
   "0814175": {
    "all_jobs": 396,
+   "all_jobs_age55plus": 132,
    "primary_jobs": 363,
    "primary_low_middle_wage_jobs": 168
   },
   "0814587": {
    "all_jobs": 6049,
+   "all_jobs_age55plus": 1451,
    "primary_jobs": 5782,
    "primary_low_middle_wage_jobs": 1642
   },
   "0814765": {
    "all_jobs": 299,
+   "all_jobs_age55plus": 83,
    "primary_jobs": 269,
    "primary_low_middle_wage_jobs": 147
   },
   "0815165": {
    "all_jobs": 2076,
+   "all_jobs_age55plus": 413,
    "primary_jobs": 1903,
    "primary_low_middle_wage_jobs": 1035
   },
   "0815302": {
    "all_jobs": 561,
+   "all_jobs_age55plus": 138,
    "primary_jobs": 531,
    "primary_low_middle_wage_jobs": 157
   },
   "0815330": {
    "all_jobs": 37,
+   "all_jobs_age55plus": 13,
    "primary_jobs": 34,
    "primary_low_middle_wage_jobs": 30
   },
   "0815440": {
    "all_jobs": 7,
+   "all_jobs_age55plus": 3,
    "primary_jobs": 6,
    "primary_low_middle_wage_jobs": 4
   },
   "0815550": {
    "all_jobs": 11,
+   "all_jobs_age55plus": 9,
    "primary_jobs": 7,
    "primary_low_middle_wage_jobs": 4
   },
   "0815605": {
    "all_jobs": 99,
+   "all_jobs_age55plus": 39,
    "primary_jobs": 93,
    "primary_low_middle_wage_jobs": 45
   },
   "0815825": {
    "all_jobs": 5,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 3,
    "primary_low_middle_wage_jobs": 3
   },
   "0815935": {
    "all_jobs": 446,
+   "all_jobs_age55plus": 147,
    "primary_jobs": 427,
    "primary_low_middle_wage_jobs": 186
   },
   "0816000": {
    "all_jobs": 233322,
+   "all_jobs_age55plus": 52870,
    "primary_jobs": 219341,
    "primary_low_middle_wage_jobs": 80773
   },
   "0816110": {
    "all_jobs": 4205,
+   "all_jobs_age55plus": 1026,
    "primary_jobs": 3884,
    "primary_low_middle_wage_jobs": 1777
   },
   "0816385": {
    "all_jobs": 388,
+   "all_jobs_age55plus": 119,
    "primary_jobs": 360,
    "primary_low_middle_wage_jobs": 111
   },
   "0816465": {
    "all_jobs": 47,
+   "all_jobs_age55plus": 13,
    "primary_jobs": 41,
    "primary_low_middle_wage_jobs": 8
   },
   "0816495": {
    "all_jobs": 36189,
+   "all_jobs_age55plus": 8649,
    "primary_jobs": 34325,
    "primary_low_middle_wage_jobs": 9217
   },
   "0817100": {
    "all_jobs": 7,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 5,
    "primary_low_middle_wage_jobs": 2
   },
   "0817150": {
    "all_jobs": 1949,
+   "all_jobs_age55plus": 309,
    "primary_jobs": 1654,
    "primary_low_middle_wage_jobs": 1068
   },
   "0817375": {
    "all_jobs": 5184,
+   "all_jobs_age55plus": 1398,
    "primary_jobs": 4735,
    "primary_low_middle_wage_jobs": 2483
   },
   "0817485": {
    "all_jobs": 11,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 11,
    "primary_low_middle_wage_jobs": 7
   },
   "0817760": {
    "all_jobs": 3052,
+   "all_jobs_age55plus": 762,
    "primary_jobs": 2761,
    "primary_low_middle_wage_jobs": 1253
   },
   "0817925": {
    "all_jobs": 29,
+   "all_jobs_age55plus": 10,
    "primary_jobs": 28,
    "primary_low_middle_wage_jobs": 22
   },
   "0818310": {
    "all_jobs": 2009,
+   "all_jobs_age55plus": 368,
    "primary_jobs": 1682,
    "primary_low_middle_wage_jobs": 958
   },
   "0818420": {
    "all_jobs": 64,
+   "all_jobs_age55plus": 19,
    "primary_jobs": 59,
    "primary_low_middle_wage_jobs": 47
   },
   "0818530": {
    "all_jobs": 1528,
+   "all_jobs_age55plus": 554,
    "primary_jobs": 1470,
    "primary_low_middle_wage_jobs": 614
   },
   "0818585": {
    "all_jobs": 5,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 5,
    "primary_low_middle_wage_jobs": 1
   },
   "0818640": {
    "all_jobs": 19,
+   "all_jobs_age55plus": 10,
    "primary_jobs": 19,
    "primary_low_middle_wage_jobs": 10
   },
   "0818750": {
    "all_jobs": 2,
+   "all_jobs_age55plus": 0,
    "primary_jobs": 2,
    "primary_low_middle_wage_jobs": 2
   },
   "0819080": {
    "all_jobs": 958,
+   "all_jobs_age55plus": 212,
    "primary_jobs": 928,
    "primary_low_middle_wage_jobs": 218
   },
   "0819150": {
    "all_jobs": 4239,
+   "all_jobs_age55plus": 1070,
    "primary_jobs": 3837,
    "primary_low_middle_wage_jobs": 1680
   },
   "0819355": {
    "all_jobs": 126,
+   "all_jobs_age55plus": 41,
    "primary_jobs": 115,
    "primary_low_middle_wage_jobs": 47
   },
   "0819630": {
    "all_jobs": 140,
+   "all_jobs_age55plus": 39,
    "primary_jobs": 132,
    "primary_low_middle_wage_jobs": 68
   },
   "0819795": {
    "all_jobs": 609,
+   "all_jobs_age55plus": 152,
    "primary_jobs": 555,
    "primary_low_middle_wage_jobs": 254
   },
   "0819850": {
    "all_jobs": 3794,
+   "all_jobs_age55plus": 1085,
    "primary_jobs": 3489,
    "primary_low_middle_wage_jobs": 1680
   },
   "0820000": {
    "all_jobs": 573014,
+   "all_jobs_age55plus": 117132,
    "primary_jobs": 536475,
    "primary_low_middle_wage_jobs": 131822
   },
   "0820275": {
    "all_jobs": 1492,
+   "all_jobs_age55plus": 386,
    "primary_jobs": 1421,
    "primary_low_middle_wage_jobs": 278
   },
   "0820440": {
    "all_jobs": 1486,
+   "all_jobs_age55plus": 325,
    "primary_jobs": 1216,
    "primary_low_middle_wage_jobs": 648
   },
   "0820495": {
    "all_jobs": 111,
+   "all_jobs_age55plus": 17,
    "primary_jobs": 88,
    "primary_low_middle_wage_jobs": 51
   },
   "0820605": {
    "all_jobs": 64,
+   "all_jobs_age55plus": 21,
    "primary_jobs": 63,
    "primary_low_middle_wage_jobs": 45
   },
   "0820770": {
    "all_jobs": 396,
+   "all_jobs_age55plus": 126,
    "primary_jobs": 367,
    "primary_low_middle_wage_jobs": 205
   },
   "0821155": {
    "all_jobs": 127,
+   "all_jobs_age55plus": 20,
    "primary_jobs": 120,
    "primary_low_middle_wage_jobs": 56
   },
   "0821265": {
    "all_jobs": 331,
+   "all_jobs_age55plus": 119,
    "primary_jobs": 304,
    "primary_low_middle_wage_jobs": 173
   },
   "0821330": {
    "all_jobs": 4808,
+   "all_jobs_age55plus": 1238,
    "primary_jobs": 4383,
    "primary_low_middle_wage_jobs": 1188
   },
   "0821390": {
    "all_jobs": 141,
+   "all_jobs_age55plus": 22,
    "primary_jobs": 103,
    "primary_low_middle_wage_jobs": 50
   },
   "0822035": {
    "all_jobs": 18051,
+   "all_jobs_age55plus": 4115,
    "primary_jobs": 16464,
    "primary_low_middle_wage_jobs": 6938
   },
   "0822145": {
    "all_jobs": 302,
+   "all_jobs_age55plus": 100,
    "primary_jobs": 270,
    "primary_low_middle_wage_jobs": 162
   },
   "0822200": {
    "all_jobs": 4430,
+   "all_jobs_age55plus": 1102,
    "primary_jobs": 3965,
    "primary_low_middle_wage_jobs": 1225
   },
   "0822575": {
    "all_jobs": 212,
+   "all_jobs_age55plus": 55,
    "primary_jobs": 162,
    "primary_low_middle_wage_jobs": 24
   },
   "0822860": {
    "all_jobs": 1642,
+   "all_jobs_age55plus": 403,
    "primary_jobs": 1496,
    "primary_low_middle_wage_jobs": 624
   },
   "0822882": {
    "all_jobs": 37,
+   "all_jobs_age55plus": 15,
    "primary_jobs": 37,
    "primary_low_middle_wage_jobs": 6
   },
   "0823025": {
    "all_jobs": 11,
+   "all_jobs_age55plus": 4,
    "primary_jobs": 7,
    "primary_low_middle_wage_jobs": 7
   },
   "0823135": {
    "all_jobs": 1840,
+   "all_jobs_age55plus": 327,
    "primary_jobs": 1596,
    "primary_low_middle_wage_jobs": 807
   },
   "0823300": {
    "all_jobs": 3775,
+   "all_jobs_age55plus": 904,
    "primary_jobs": 3302,
    "primary_low_middle_wage_jobs": 1239
   },
   "0823520": {
    "all_jobs": 89,
+   "all_jobs_age55plus": 27,
    "primary_jobs": 82,
    "primary_low_middle_wage_jobs": 51
   },
   "0823575": {
    "all_jobs": 26,
+   "all_jobs_age55plus": 13,
    "primary_jobs": 26,
    "primary_low_middle_wage_jobs": 4
   },
   "0823630": {
    "all_jobs": 171,
+   "all_jobs_age55plus": 41,
    "primary_jobs": 134,
    "primary_low_middle_wage_jobs": 74
   },
   "0823740": {
    "all_jobs": 1282,
+   "all_jobs_age55plus": 381,
    "primary_jobs": 1190,
    "primary_low_middle_wage_jobs": 590
   },
   "0823795": {
    "all_jobs": 676,
+   "all_jobs_age55plus": 190,
    "primary_jobs": 600,
    "primary_low_middle_wage_jobs": 220
   },
   "0824235": {
    "all_jobs": 196,
+   "all_jobs_age55plus": 50,
    "primary_jobs": 185,
    "primary_low_middle_wage_jobs": 80
   },
   "0824290": {
    "all_jobs": 9,
+   "all_jobs_age55plus": 3,
    "primary_jobs": 6,
    "primary_low_middle_wage_jobs": 4
   },
   "0824620": {
    "all_jobs": 29,
+   "all_jobs_age55plus": 9,
    "primary_jobs": 28,
    "primary_low_middle_wage_jobs": 16
   },
   "0824785": {
    "all_jobs": 25430,
+   "all_jobs_age55plus": 5973,
    "primary_jobs": 23746,
    "primary_low_middle_wage_jobs": 6944
   },
   "0824950": {
    "all_jobs": 5308,
+   "all_jobs_age55plus": 979,
    "primary_jobs": 4984,
    "primary_low_middle_wage_jobs": 1705
   },
   "0825115": {
    "all_jobs": 3503,
+   "all_jobs_age55plus": 1103,
    "primary_jobs": 3026,
    "primary_low_middle_wage_jobs": 1417
   },
   "0825280": {
    "all_jobs": 3430,
+   "all_jobs_age55plus": 686,
    "primary_jobs": 3291,
    "primary_low_middle_wage_jobs": 1056
   },
   "0825390": {
    "all_jobs": 2864,
+   "all_jobs_age55plus": 768,
    "primary_jobs": 2665,
    "primary_low_middle_wage_jobs": 944
   },
   "0825550": {
    "all_jobs": 2818,
+   "all_jobs_age55plus": 725,
    "primary_jobs": 2668,
    "primary_low_middle_wage_jobs": 527
   },
   "0825610": {
    "all_jobs": 670,
+   "all_jobs_age55plus": 242,
    "primary_jobs": 615,
    "primary_low_middle_wage_jobs": 252
   },
   "0826270": {
    "all_jobs": 2614,
+   "all_jobs_age55plus": 527,
    "primary_jobs": 2383,
    "primary_low_middle_wage_jobs": 1202
   },
   "0826600": {
    "all_jobs": 3511,
+   "all_jobs_age55plus": 710,
    "primary_jobs": 3299,
    "primary_low_middle_wage_jobs": 1322
   },
   "0826765": {
    "all_jobs": 246,
+   "all_jobs_age55plus": 82,
    "primary_jobs": 218,
    "primary_low_middle_wage_jobs": 115
   },
   "0826875": {
    "all_jobs": 100,
+   "all_jobs_age55plus": 19,
    "primary_jobs": 92,
    "primary_low_middle_wage_jobs": 58
   },
   "0827040": {
    "all_jobs": 935,
+   "all_jobs_age55plus": 287,
    "primary_jobs": 874,
    "primary_low_middle_wage_jobs": 515
   },
   "0827095": {
    "all_jobs": 62,
+   "all_jobs_age55plus": 25,
    "primary_jobs": 53,
    "primary_low_middle_wage_jobs": 44
   },
   "0827175": {
    "all_jobs": 147,
+   "all_jobs_age55plus": 37,
    "primary_jobs": 144,
    "primary_low_middle_wage_jobs": 35
   },
   "0827370": {
    "all_jobs": 2286,
+   "all_jobs_age55plus": 598,
    "primary_jobs": 2193,
    "primary_low_middle_wage_jobs": 713
   },
   "0827425": {
    "all_jobs": 84497,
+   "all_jobs_age55plus": 17648,
    "primary_jobs": 79345,
    "primary_low_middle_wage_jobs": 27483
   },
   "0827535": {
    "all_jobs": 77,
+   "all_jobs_age55plus": 26,
    "primary_jobs": 69,
    "primary_low_middle_wage_jobs": 57
   },
   "0827700": {
    "all_jobs": 4018,
+   "all_jobs_age55plus": 868,
    "primary_jobs": 3837,
    "primary_low_middle_wage_jobs": 1066
   },
   "0827810": {
    "all_jobs": 7608,
+   "all_jobs_age55plus": 1876,
    "primary_jobs": 7285,
    "primary_low_middle_wage_jobs": 2253
   },
   "0827865": {
    "all_jobs": 6868,
+   "all_jobs_age55plus": 1393,
    "primary_jobs": 6486,
    "primary_low_middle_wage_jobs": 3430
   },
   "0827950": {
    "all_jobs": 6755,
+   "all_jobs_age55plus": 1557,
    "primary_jobs": 5970,
    "primary_low_middle_wage_jobs": 2133
   },
   "0827975": {
    "all_jobs": 207,
+   "all_jobs_age55plus": 51,
    "primary_jobs": 195,
    "primary_low_middle_wage_jobs": 121
   },
   "0828105": {
    "all_jobs": 377,
+   "all_jobs_age55plus": 72,
    "primary_jobs": 348,
    "primary_low_middle_wage_jobs": 223
   },
   "0828250": {
    "all_jobs": 990,
+   "all_jobs_age55plus": 224,
    "primary_jobs": 939,
    "primary_low_middle_wage_jobs": 253
   },
   "0828305": {
    "all_jobs": 793,
+   "all_jobs_age55plus": 194,
    "primary_jobs": 668,
    "primary_low_middle_wage_jobs": 366
   },
   "0828360": {
    "all_jobs": 6638,
+   "all_jobs_age55plus": 1449,
    "primary_jobs": 6356,
    "primary_low_middle_wage_jobs": 1418
   },
   "0828690": {
    "all_jobs": 2290,
+   "all_jobs_age55plus": 445,
    "primary_jobs": 1992,
    "primary_low_middle_wage_jobs": 913
   },
   "0828745": {
    "all_jobs": 3141,
+   "all_jobs_age55plus": 687,
    "primary_jobs": 2884,
    "primary_low_middle_wage_jobs": 1268
   },
   "0828800": {
    "all_jobs": 902,
+   "all_jobs_age55plus": 199,
    "primary_jobs": 859,
    "primary_low_middle_wage_jobs": 353
   },
   "0829185": {
    "all_jobs": 332,
+   "all_jobs_age55plus": 54,
    "primary_jobs": 308,
    "primary_low_middle_wage_jobs": 186
   },
   "0829240": {
    "all_jobs": 5,
+   "all_jobs_age55plus": 3,
    "primary_jobs": 5,
    "primary_low_middle_wage_jobs": 2
   },
   "0829295": {
    "all_jobs": 3,
+   "all_jobs_age55plus": 1,
    "primary_jobs": 3,
    "primary_low_middle_wage_jobs": 0
   },
   "0829625": {
    "all_jobs": 839,
+   "all_jobs_age55plus": 209,
    "primary_jobs": 802,
    "primary_low_middle_wage_jobs": 122
   },
   "0829680": {
    "all_jobs": 4,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 3,
    "primary_low_middle_wage_jobs": 2
   },
   "0829735": {
    "all_jobs": 1185,
+   "all_jobs_age55plus": 330,
    "primary_jobs": 1011,
    "primary_low_middle_wage_jobs": 597
   },
   "0829845": {
    "all_jobs": 18,
+   "all_jobs_age55plus": 9,
    "primary_jobs": 18,
    "primary_low_middle_wage_jobs": 6
   },
   "0829955": {
    "all_jobs": 239,
+   "all_jobs_age55plus": 53,
    "primary_jobs": 216,
    "primary_low_middle_wage_jobs": 60
   },
   "0830340": {
    "all_jobs": 8706,
+   "all_jobs_age55plus": 1794,
    "primary_jobs": 8028,
    "primary_low_middle_wage_jobs": 2808
   },
   "0830350": {
    "all_jobs": 2,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 2,
    "primary_low_middle_wage_jobs": 2
   },
   "0830420": {
    "all_jobs": 813,
+   "all_jobs_age55plus": 231,
    "primary_jobs": 766,
    "primary_low_middle_wage_jobs": 255
   },
   "0830780": {
    "all_jobs": 9832,
+   "all_jobs_age55plus": 2310,
    "primary_jobs": 8975,
    "primary_low_middle_wage_jobs": 3875
   },
   "0830835": {
    "all_jobs": 23913,
+   "all_jobs_age55plus": 4898,
    "primary_jobs": 22737,
    "primary_low_middle_wage_jobs": 6785
   },
   "0830945": {
    "all_jobs": 57,
+   "all_jobs_age55plus": 18,
    "primary_jobs": 57,
    "primary_low_middle_wage_jobs": 5
   },
   "0831550": {
    "all_jobs": 103,
+   "all_jobs_age55plus": 29,
    "primary_jobs": 96,
    "primary_low_middle_wage_jobs": 63
   },
   "0831605": {
    "all_jobs": 945,
+   "all_jobs_age55plus": 232,
    "primary_jobs": 849,
    "primary_low_middle_wage_jobs": 418
   },
   "0831660": {
    "all_jobs": 50456,
+   "all_jobs_age55plus": 12302,
    "primary_jobs": 47199,
    "primary_low_middle_wage_jobs": 20374
   },
   "0831715": {
    "all_jobs": 272,
+   "all_jobs_age55plus": 87,
    "primary_jobs": 212,
    "primary_low_middle_wage_jobs": 125
   },
   "0831935": {
    "all_jobs": 77,
+   "all_jobs_age55plus": 28,
    "primary_jobs": 68,
    "primary_low_middle_wage_jobs": 20
   },
   "0832155": {
    "all_jobs": 47503,
+   "all_jobs_age55plus": 10404,
    "primary_jobs": 44487,
    "primary_low_middle_wage_jobs": 15576
   },
   "0832650": {
    "all_jobs": 58,
+   "all_jobs_age55plus": 14,
    "primary_jobs": 55,
    "primary_low_middle_wage_jobs": 33
   },
   "0833035": {
    "all_jobs": 65132,
+   "all_jobs_age55plus": 14900,
    "primary_jobs": 62307,
    "primary_low_middle_wage_jobs": 12765
   },
   "0833310": {
    "all_jobs": 54,
+   "all_jobs_age55plus": 25,
    "primary_jobs": 52,
    "primary_low_middle_wage_jobs": 26
   },
   "0833420": {
    "all_jobs": 36,
+   "all_jobs_age55plus": 15,
    "primary_jobs": 25,
    "primary_low_middle_wage_jobs": 16
   },
   "0833502": {
    "all_jobs": 1171,
+   "all_jobs_age55plus": 264,
    "primary_jobs": 1129,
    "primary_low_middle_wage_jobs": 324
   },
   "0833640": {
    "all_jobs": 3885,
+   "all_jobs_age55plus": 992,
    "primary_jobs": 3439,
    "primary_low_middle_wage_jobs": 1530
   },
   "0833695": {
    "all_jobs": 2105,
+   "all_jobs_age55plus": 509,
    "primary_jobs": 1931,
    "primary_low_middle_wage_jobs": 590
   },
   "0834520": {
    "all_jobs": 43,
+   "all_jobs_age55plus": 16,
    "primary_jobs": 40,
    "primary_low_middle_wage_jobs": 29
   },
   "0834630": {
    "all_jobs": 107,
+   "all_jobs_age55plus": 21,
    "primary_jobs": 107,
    "primary_low_middle_wage_jobs": 41
   },
   "0834685": {
    "all_jobs": 11,
+   "all_jobs_age55plus": 4,
    "primary_jobs": 11,
    "primary_low_middle_wage_jobs": 9
   },
   "0834960": {
    "all_jobs": 459,
+   "all_jobs_age55plus": 124,
    "primary_jobs": 412,
    "primary_low_middle_wage_jobs": 191
   },
   "0835070": {
    "all_jobs": 542,
+   "all_jobs_age55plus": 126,
    "primary_jobs": 476,
    "primary_low_middle_wage_jobs": 208
   },
   "0835400": {
    "all_jobs": 30,
+   "all_jobs_age55plus": 7,
    "primary_jobs": 29,
    "primary_low_middle_wage_jobs": 25
   },
   "0835860": {
    "all_jobs": 9,
+   "all_jobs_age55plus": 1,
    "primary_jobs": 9,
    "primary_low_middle_wage_jobs": 8
   },
   "0836410": {
    "all_jobs": 29303,
+   "all_jobs_age55plus": 6305,
    "primary_jobs": 27407,
    "primary_low_middle_wage_jobs": 9007
   },
   "0836610": {
    "all_jobs": 24,
+   "all_jobs_age55plus": 8,
    "primary_jobs": 18,
    "primary_low_middle_wage_jobs": 17
   },
   "0836940": {
    "all_jobs": 2,
+   "all_jobs_age55plus": 0,
    "primary_jobs": 2,
    "primary_low_middle_wage_jobs": 2
   },
   "0837215": {
    "all_jobs": 232,
+   "all_jobs_age55plus": 72,
    "primary_jobs": 210,
    "primary_low_middle_wage_jobs": 114
   },
   "0837220": {
    "all_jobs": 254,
+   "all_jobs_age55plus": 54,
    "primary_jobs": 228,
    "primary_low_middle_wage_jobs": 44
   },
   "0837270": {
    "all_jobs": 802,
+   "all_jobs_age55plus": 248,
    "primary_jobs": 764,
    "primary_low_middle_wage_jobs": 360
   },
   "0837380": {
    "all_jobs": 31,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 29,
    "primary_low_middle_wage_jobs": 26
   },
   "0837545": {
    "all_jobs": 423,
+   "all_jobs_age55plus": 139,
    "primary_jobs": 377,
    "primary_low_middle_wage_jobs": 236
   },
   "0837600": {
    "all_jobs": 429,
+   "all_jobs_age55plus": 156,
    "primary_jobs": 406,
    "primary_low_middle_wage_jobs": 74
   },
   "0837655": {
    "all_jobs": 53,
+   "all_jobs_age55plus": 12,
    "primary_jobs": 46,
    "primary_low_middle_wage_jobs": 23
   },
   "0837820": {
    "all_jobs": 690,
+   "all_jobs_age55plus": 146,
    "primary_jobs": 657,
    "primary_low_middle_wage_jobs": 269
   },
   "0837875": {
    "all_jobs": 415,
+   "all_jobs_age55plus": 127,
    "primary_jobs": 393,
    "primary_low_middle_wage_jobs": 124
   },
   "0838370": {
    "all_jobs": 866,
+   "all_jobs_age55plus": 201,
    "primary_jobs": 756,
    "primary_low_middle_wage_jobs": 440
   },
   "0838425": {
    "all_jobs": 71,
+   "all_jobs_age55plus": 20,
    "primary_jobs": 69,
    "primary_low_middle_wage_jobs": 42
   },
   "0838480": {
    "all_jobs": 20,
+   "all_jobs_age55plus": 7,
    "primary_jobs": 17,
    "primary_low_middle_wage_jobs": 5
   },
   "0838535": {
    "all_jobs": 344,
+   "all_jobs_age55plus": 114,
    "primary_jobs": 325,
    "primary_low_middle_wage_jobs": 133
   },
   "0838590": {
    "all_jobs": 18,
+   "all_jobs_age55plus": 8,
    "primary_jobs": 17,
    "primary_low_middle_wage_jobs": 15
   },
   "0838810": {
    "all_jobs": 157,
+   "all_jobs_age55plus": 47,
    "primary_jobs": 147,
    "primary_low_middle_wage_jobs": 64
   },
   "0838910": {
    "all_jobs": 13636,
+   "all_jobs_age55plus": 3676,
    "primary_jobs": 13231,
    "primary_low_middle_wage_jobs": 1872
   },
   "0839195": {
    "all_jobs": 9,
+   "all_jobs_age55plus": 6,
    "primary_jobs": 9,
    "primary_low_middle_wage_jobs": 6
   },
   "0839250": {
    "all_jobs": 8,
+   "all_jobs_age55plus": 1,
    "primary_jobs": 6,
    "primary_low_middle_wage_jobs": 2
   },
   "0839745": {
    "all_jobs": 18,
+   "all_jobs_age55plus": 7,
    "primary_jobs": 18,
    "primary_low_middle_wage_jobs": 3
   },
   "0839800": {
    "all_jobs": 55,
+   "all_jobs_age55plus": 13,
    "primary_jobs": 42,
    "primary_low_middle_wage_jobs": 34
   },
   "0839855": {
    "all_jobs": 6853,
+   "all_jobs_age55plus": 1322,
    "primary_jobs": 6315,
    "primary_low_middle_wage_jobs": 2677
   },
   "0839965": {
    "all_jobs": 347,
+   "all_jobs_age55plus": 136,
    "primary_jobs": 313,
    "primary_low_middle_wage_jobs": 195
   },
   "0840185": {
    "all_jobs": 609,
+   "all_jobs_age55plus": 145,
    "primary_jobs": 578,
    "primary_low_middle_wage_jobs": 175
   },
   "0840377": {
    "all_jobs": 10731,
+   "all_jobs_age55plus": 2682,
    "primary_jobs": 10047,
    "primary_low_middle_wage_jobs": 3078
   },
   "0840515": {
    "all_jobs": 630,
+   "all_jobs_age55plus": 168,
    "primary_jobs": 569,
    "primary_low_middle_wage_jobs": 226
   },
   "0840550": {
    "all_jobs": 2500,
+   "all_jobs_age55plus": 554,
    "primary_jobs": 2094,
    "primary_low_middle_wage_jobs": 1328
   },
   "0840570": {
    "all_jobs": 25,
+   "all_jobs_age55plus": 5,
    "primary_jobs": 23,
    "primary_low_middle_wage_jobs": 15
   },
   "0840790": {
    "all_jobs": 498,
+   "all_jobs_age55plus": 149,
    "primary_jobs": 468,
    "primary_low_middle_wage_jobs": 131
   },
   "0840900": {
    "all_jobs": 11,
+   "all_jobs_age55plus": 4,
    "primary_jobs": 10,
    "primary_low_middle_wage_jobs": 5
   },
   "0841010": {
    "all_jobs": 67,
+   "all_jobs_age55plus": 20,
    "primary_jobs": 58,
    "primary_low_middle_wage_jobs": 44
   },
   "0841065": {
    "all_jobs": 188,
+   "all_jobs_age55plus": 42,
    "primary_jobs": 175,
    "primary_low_middle_wage_jobs": 48
   },
   "0841560": {
    "all_jobs": 707,
+   "all_jobs_age55plus": 166,
    "primary_jobs": 646,
    "primary_low_middle_wage_jobs": 266
   },
   "0841835": {
    "all_jobs": 15289,
+   "all_jobs_age55plus": 3388,
    "primary_jobs": 14371,
    "primary_low_middle_wage_jobs": 4167
   },
   "0842055": {
    "all_jobs": 318,
+   "all_jobs_age55plus": 92,
    "primary_jobs": 303,
    "primary_low_middle_wage_jobs": 168
   },
   "0842110": {
    "all_jobs": 2771,
+   "all_jobs_age55plus": 802,
    "primary_jobs": 2609,
    "primary_low_middle_wage_jobs": 1461
   },
   "0842165": {
    "all_jobs": 1,
+   "all_jobs_age55plus": 1,
    "primary_jobs": 1,
    "primary_low_middle_wage_jobs": 0
   },
   "0842330": {
    "all_jobs": 243,
+   "all_jobs_age55plus": 77,
    "primary_jobs": 219,
    "primary_low_middle_wage_jobs": 117
   },
   "0842495": {
    "all_jobs": 1061,
+   "all_jobs_age55plus": 300,
    "primary_jobs": 910,
    "primary_low_middle_wage_jobs": 499
   },
   "0843000": {
    "all_jobs": 93421,
+   "all_jobs_age55plus": 23116,
    "primary_jobs": 87270,
    "primary_low_middle_wage_jobs": 28307
   },
   "0843110": {
    "all_jobs": 2949,
+   "all_jobs_age55plus": 774,
    "primary_jobs": 2722,
    "primary_low_middle_wage_jobs": 1444
   },
   "0843220": {
    "all_jobs": 467,
+   "all_jobs_age55plus": 138,
    "primary_jobs": 419,
    "primary_low_middle_wage_jobs": 253
   },
   "0843550": {
    "all_jobs": 164,
+   "all_jobs_age55plus": 45,
    "primary_jobs": 157,
    "primary_low_middle_wage_jobs": 45
   },
   "0843605": {
    "all_jobs": 450,
+   "all_jobs_age55plus": 98,
    "primary_jobs": 414,
    "primary_low_middle_wage_jobs": 183
   },
   "0843660": {
    "all_jobs": 471,
+   "all_jobs_age55plus": 113,
    "primary_jobs": 433,
    "primary_low_middle_wage_jobs": 210
   },
   "0844100": {
    "all_jobs": 187,
+   "all_jobs_age55plus": 71,
    "primary_jobs": 172,
    "primary_low_middle_wage_jobs": 131
   },
   "0844265": {
    "all_jobs": 30,
+   "all_jobs_age55plus": 7,
    "primary_jobs": 29,
    "primary_low_middle_wage_jobs": 12
   },
   "0844270": {
    "all_jobs": 69,
+   "all_jobs_age55plus": 22,
    "primary_jobs": 68,
    "primary_low_middle_wage_jobs": 20
   },
   "0844320": {
    "all_jobs": 1475,
+   "all_jobs_age55plus": 307,
    "primary_jobs": 1334,
    "primary_low_middle_wage_jobs": 615
   },
   "0844375": {
    "all_jobs": 160,
+   "all_jobs_age55plus": 37,
    "primary_jobs": 137,
    "primary_low_middle_wage_jobs": 69
   },
   "0844595": {
    "all_jobs": 13,
+   "all_jobs_age55plus": 0,
    "primary_jobs": 9,
    "primary_low_middle_wage_jobs": 4
   },
   "0844695": {
    "all_jobs": 1,
+   "all_jobs_age55plus": 0,
    "primary_jobs": 0,
    "primary_low_middle_wage_jobs": 0
   },
   "0844980": {
    "all_jobs": 959,
+   "all_jobs_age55plus": 306,
    "primary_jobs": 848,
    "primary_low_middle_wage_jobs": 485
   },
   "0845145": {
    "all_jobs": 366,
+   "all_jobs_age55plus": 95,
    "primary_jobs": 343,
    "primary_low_middle_wage_jobs": 173
   },
   "0845255": {
    "all_jobs": 29812,
+   "all_jobs_age55plus": 6813,
    "primary_jobs": 27679,
    "primary_low_middle_wage_jobs": 7959
   },
   "0845530": {
    "all_jobs": 273,
+   "all_jobs_age55plus": 49,
    "primary_jobs": 259,
    "primary_low_middle_wage_jobs": 83
   },
   "0845680": {
    "all_jobs": 77,
+   "all_jobs_age55plus": 20,
    "primary_jobs": 63,
    "primary_low_middle_wage_jobs": 15
   },
   "0845695": {
    "all_jobs": 87,
+   "all_jobs_age55plus": 18,
    "primary_jobs": 77,
    "primary_low_middle_wage_jobs": 27
   },
   "0845750": {
    "all_jobs": 174,
+   "all_jobs_age55plus": 42,
    "primary_jobs": 164,
    "primary_low_middle_wage_jobs": 61
   },
   "0845955": {
    "all_jobs": 24285,
+   "all_jobs_age55plus": 4672,
    "primary_jobs": 22625,
    "primary_low_middle_wage_jobs": 6850
   },
   "0845970": {
    "all_jobs": 39180,
+   "all_jobs_age55plus": 9264,
    "primary_jobs": 36856,
    "primary_low_middle_wage_jobs": 13112
   },
   "0846355": {
    "all_jobs": 20994,
+   "all_jobs_age55plus": 4561,
    "primary_jobs": 20136,
    "primary_low_middle_wage_jobs": 4167
   },
   "0846410": {
    "all_jobs": 296,
+   "all_jobs_age55plus": 99,
    "primary_jobs": 276,
    "primary_low_middle_wage_jobs": 33
   },
   "0846465": {
    "all_jobs": 40002,
+   "all_jobs_age55plus": 9256,
    "primary_jobs": 37479,
    "primary_low_middle_wage_jobs": 14466
   },
   "0847070": {
    "all_jobs": 592,
+   "all_jobs_age55plus": 126,
    "primary_jobs": 524,
    "primary_low_middle_wage_jobs": 250
   },
   "0847235": {
    "all_jobs": 78,
+   "all_jobs_age55plus": 19,
    "primary_jobs": 75,
    "primary_low_middle_wage_jobs": 36
   },
   "0847345": {
    "all_jobs": 3,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 3,
    "primary_low_middle_wage_jobs": 2
   },
   "0848060": {
    "all_jobs": 49,
+   "all_jobs_age55plus": 12,
    "primary_jobs": 38,
    "primary_low_middle_wage_jobs": 33
   },
   "0848115": {
    "all_jobs": 441,
+   "all_jobs_age55plus": 101,
    "primary_jobs": 407,
    "primary_low_middle_wage_jobs": 235
   },
   "0848445": {
    "all_jobs": 1924,
+   "all_jobs_age55plus": 462,
    "primary_jobs": 1770,
    "primary_low_middle_wage_jobs": 1028
   },
   "0848500": {
    "all_jobs": 30,
+   "all_jobs_age55plus": 10,
    "primary_jobs": 21,
    "primary_low_middle_wage_jobs": 14
   },
   "0848555": {
    "all_jobs": 18,
+   "all_jobs_age55plus": 3,
    "primary_jobs": 13,
    "primary_low_middle_wage_jobs": 8
   },
   "0849325": {
    "all_jobs": 1,
+   "all_jobs_age55plus": 0,
    "primary_jobs": 1,
    "primary_low_middle_wage_jobs": 1
   },
   "0849490": {
    "all_jobs": 23,
+   "all_jobs_age55plus": 3,
    "primary_jobs": 22,
    "primary_low_middle_wage_jobs": 18
   },
   "0849600": {
    "all_jobs": 2487,
+   "all_jobs_age55plus": 501,
    "primary_jobs": 2390,
    "primary_low_middle_wage_jobs": 465
   },
   "0849875": {
    "all_jobs": 1141,
+   "all_jobs_age55plus": 302,
    "primary_jobs": 1026,
    "primary_low_middle_wage_jobs": 443
   },
   "0850012": {
    "all_jobs": 9260,
+   "all_jobs_age55plus": 1948,
    "primary_jobs": 8912,
    "primary_low_middle_wage_jobs": 1641
   },
   "0850026": {
    "all_jobs": 286,
+   "all_jobs_age55plus": 40,
    "primary_jobs": 273,
    "primary_low_middle_wage_jobs": 52
   },
   "0850040": {
    "all_jobs": 82,
+   "all_jobs_age55plus": 29,
    "primary_jobs": 69,
    "primary_low_middle_wage_jobs": 34
   },
   "0850380": {
    "all_jobs": 1,
+   "all_jobs_age55plus": 0,
    "primary_jobs": 1,
    "primary_low_middle_wage_jobs": 0
   },
   "0850480": {
    "all_jobs": 1290,
+   "all_jobs_age55plus": 278,
    "primary_jobs": 1226,
    "primary_low_middle_wage_jobs": 327
   },
   "0850920": {
    "all_jobs": 573,
+   "all_jobs_age55plus": 161,
    "primary_jobs": 482,
    "primary_low_middle_wage_jobs": 198
   },
   "0851250": {
    "all_jobs": 128,
+   "all_jobs_age55plus": 36,
    "primary_jobs": 119,
    "primary_low_middle_wage_jobs": 66
   },
   "0851635": {
    "all_jobs": 1260,
+   "all_jobs_age55plus": 326,
    "primary_jobs": 1140,
    "primary_low_middle_wage_jobs": 657
   },
   "0851690": {
    "all_jobs": 4,
+   "all_jobs_age55plus": 0,
    "primary_jobs": 4,
    "primary_low_middle_wage_jobs": 3
   },
   "0851745": {
    "all_jobs": 12555,
+   "all_jobs_age55plus": 3390,
    "primary_jobs": 11765,
    "primary_low_middle_wage_jobs": 5564
   },
   "0851800": {
    "all_jobs": 4136,
+   "all_jobs_age55plus": 935,
    "primary_jobs": 3714,
    "primary_low_middle_wage_jobs": 1599
   },
   "0851975": {
    "all_jobs": 22,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 20,
    "primary_low_middle_wage_jobs": 3
   },
   "0852075": {
    "all_jobs": 626,
+   "all_jobs_age55plus": 146,
    "primary_jobs": 516,
    "primary_low_middle_wage_jobs": 254
   },
   "0852210": {
    "all_jobs": 33,
+   "all_jobs_age55plus": 3,
    "primary_jobs": 30,
    "primary_low_middle_wage_jobs": 9
   },
   "0852350": {
    "all_jobs": 262,
+   "all_jobs_age55plus": 23,
    "primary_jobs": 241,
    "primary_low_middle_wage_jobs": 107
   },
   "0852550": {
    "all_jobs": 2109,
+   "all_jobs_age55plus": 483,
    "primary_jobs": 1757,
    "primary_low_middle_wage_jobs": 1201
   },
   "0852570": {
    "all_jobs": 852,
+   "all_jobs_age55plus": 151,
    "primary_jobs": 725,
    "primary_low_middle_wage_jobs": 489
   },
   "0852820": {
    "all_jobs": 30,
+   "all_jobs_age55plus": 3,
    "primary_jobs": 26,
    "primary_low_middle_wage_jobs": 6
   },
   "0853010": {
    "all_jobs": 17,
+   "all_jobs_age55plus": 5,
    "primary_jobs": 15,
    "primary_low_middle_wage_jobs": 12
   },
   "0853120": {
    "all_jobs": 170,
+   "all_jobs_age55plus": 48,
    "primary_jobs": 159,
    "primary_low_middle_wage_jobs": 108
   },
   "0853175": {
    "all_jobs": 738,
+   "all_jobs_age55plus": 172,
    "primary_jobs": 637,
    "primary_low_middle_wage_jobs": 350
   },
   "0853395": {
    "all_jobs": 715,
+   "all_jobs_age55plus": 173,
    "primary_jobs": 646,
    "primary_low_middle_wage_jobs": 264
   },
   "0853780": {
    "all_jobs": 2383,
+   "all_jobs_age55plus": 548,
    "primary_jobs": 2270,
    "primary_low_middle_wage_jobs": 501
   },
   "0853875": {
    "all_jobs": 3,
+   "all_jobs_age55plus": 1,
    "primary_jobs": 2,
    "primary_low_middle_wage_jobs": 1
   },
   "0854330": {
    "all_jobs": 9358,
+   "all_jobs_age55plus": 1983,
    "primary_jobs": 8466,
    "primary_low_middle_wage_jobs": 3742
   },
   "0854495": {
    "all_jobs": 44,
+   "all_jobs_age55plus": 13,
    "primary_jobs": 40,
    "primary_low_middle_wage_jobs": 33
   },
   "0854750": {
    "all_jobs": 19652,
+   "all_jobs_age55plus": 4886,
    "primary_jobs": 18734,
    "primary_low_middle_wage_jobs": 4293
   },
   "0854880": {
    "all_jobs": 269,
+   "all_jobs_age55plus": 76,
    "primary_jobs": 235,
    "primary_low_middle_wage_jobs": 133
   },
   "0854935": {
    "all_jobs": 151,
+   "all_jobs_age55plus": 49,
    "primary_jobs": 134,
    "primary_low_middle_wage_jobs": 71
   },
   "0855045": {
    "all_jobs": 362,
+   "all_jobs_age55plus": 46,
    "primary_jobs": 337,
    "primary_low_middle_wage_jobs": 45
   },
   "0855155": {
    "all_jobs": 196,
+   "all_jobs_age55plus": 49,
    "primary_jobs": 175,
    "primary_low_middle_wage_jobs": 72
   },
   "0855540": {
    "all_jobs": 512,
+   "all_jobs_age55plus": 106,
    "primary_jobs": 485,
    "primary_low_middle_wage_jobs": 210
   },
   "0855870": {
    "all_jobs": 23,
+   "all_jobs_age55plus": 6,
    "primary_jobs": 22,
    "primary_low_middle_wage_jobs": 7
   },
   "0855980": {
    "all_jobs": 455,
+   "all_jobs_age55plus": 134,
    "primary_jobs": 441,
    "primary_low_middle_wage_jobs": 156
   },
   "0856035": {
    "all_jobs": 469,
+   "all_jobs_age55plus": 124,
    "primary_jobs": 427,
    "primary_low_middle_wage_jobs": 172
   },
   "0856145": {
    "all_jobs": 319,
+   "all_jobs_age55plus": 85,
    "primary_jobs": 301,
    "primary_low_middle_wage_jobs": 183
   },
   "0856365": {
    "all_jobs": 128,
+   "all_jobs_age55plus": 44,
    "primary_jobs": 118,
    "primary_low_middle_wage_jobs": 71
   },
   "0856420": {
    "all_jobs": 757,
+   "all_jobs_age55plus": 189,
    "primary_jobs": 677,
    "primary_low_middle_wage_jobs": 383
   },
   "0856475": {
    "all_jobs": 66,
+   "all_jobs_age55plus": 18,
    "primary_jobs": 57,
    "primary_low_middle_wage_jobs": 24
   },
   "0856860": {
    "all_jobs": 3063,
+   "all_jobs_age55plus": 806,
    "primary_jobs": 2793,
    "primary_low_middle_wage_jobs": 1418
   },
   "0856970": {
    "all_jobs": 915,
+   "all_jobs_age55plus": 202,
    "primary_jobs": 838,
    "primary_low_middle_wage_jobs": 524
   },
   "0857025": {
    "all_jobs": 791,
+   "all_jobs_age55plus": 180,
    "primary_jobs": 716,
    "primary_low_middle_wage_jobs": 277
   },
   "0857245": {
    "all_jobs": 15,
+   "all_jobs_age55plus": 7,
    "primary_jobs": 15,
    "primary_low_middle_wage_jobs": 12
   },
   "0857300": {
    "all_jobs": 448,
+   "all_jobs_age55plus": 133,
    "primary_jobs": 417,
    "primary_low_middle_wage_jobs": 231
   },
   "0857400": {
    "all_jobs": 795,
+   "all_jobs_age55plus": 172,
    "primary_jobs": 737,
    "primary_low_middle_wage_jobs": 267
   },
   "0857445": {
    "all_jobs": 166,
+   "all_jobs_age55plus": 34,
    "primary_jobs": 161,
    "primary_low_middle_wage_jobs": 45
   },
   "0857465": {
    "all_jobs": 204,
+   "all_jobs_age55plus": 54,
    "primary_jobs": 193,
    "primary_low_middle_wage_jobs": 99
   },
   "0857630": {
    "all_jobs": 24617,
+   "all_jobs_age55plus": 5169,
    "primary_jobs": 22780,
    "primary_low_middle_wage_jobs": 8814
   },
   "0857850": {
    "all_jobs": 11,
+   "all_jobs_age55plus": 0,
    "primary_jobs": 10,
    "primary_low_middle_wage_jobs": 9
   },
   "0858235": {
    "all_jobs": 94,
+   "all_jobs_age55plus": 38,
    "primary_jobs": 90,
    "primary_low_middle_wage_jobs": 41
   },
   "0858400": {
    "all_jobs": 452,
+   "all_jobs_age55plus": 127,
    "primary_jobs": 433,
    "primary_low_middle_wage_jobs": 226
   },
   "0858510": {
    "all_jobs": 12,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 12,
    "primary_low_middle_wage_jobs": 4
   },
   "0858592": {
    "all_jobs": 174,
+   "all_jobs_age55plus": 40,
    "primary_jobs": 163,
    "primary_low_middle_wage_jobs": 62
   },
   "0858675": {
    "all_jobs": 356,
+   "all_jobs_age55plus": 100,
    "primary_jobs": 333,
    "primary_low_middle_wage_jobs": 122
   },
   "0858785": {
    "all_jobs": 24,
+   "all_jobs_age55plus": 7,
    "primary_jobs": 19,
    "primary_low_middle_wage_jobs": 13
   },
   "0859005": {
    "all_jobs": 279,
+   "all_jobs_age55plus": 91,
    "primary_jobs": 239,
    "primary_low_middle_wage_jobs": 91
   },
   "0859240": {
    "all_jobs": 242,
+   "all_jobs_age55plus": 46,
    "primary_jobs": 236,
    "primary_low_middle_wage_jobs": 26
   },
   "0859520": {
    "all_jobs": 12,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 11,
    "primary_low_middle_wage_jobs": 0
   },
   "0859830": {
    "all_jobs": 19,
+   "all_jobs_age55plus": 6,
    "primary_jobs": 14,
    "primary_low_middle_wage_jobs": 3
   },
   "0859885": {
    "all_jobs": 78,
+   "all_jobs_age55plus": 13,
    "primary_jobs": 67,
    "primary_low_middle_wage_jobs": 18
   },
   "0860160": {
    "all_jobs": 636,
+   "all_jobs_age55plus": 138,
    "primary_jobs": 588,
    "primary_low_middle_wage_jobs": 153
   },
   "0860600": {
    "all_jobs": 296,
+   "all_jobs_age55plus": 66,
    "primary_jobs": 279,
    "primary_low_middle_wage_jobs": 119
   },
   "0860655": {
    "all_jobs": 269,
+   "all_jobs_age55plus": 75,
    "primary_jobs": 253,
    "primary_low_middle_wage_jobs": 68
   },
   "0860765": {
    "all_jobs": 26,
+   "all_jobs_age55plus": 4,
    "primary_jobs": 24,
    "primary_low_middle_wage_jobs": 8
   },
   "0861315": {
    "all_jobs": 34,
+   "all_jobs_age55plus": 18,
    "primary_jobs": 31,
    "primary_low_middle_wage_jobs": 14
   },
   "0862000": {
    "all_jobs": 42342,
+   "all_jobs_age55plus": 10421,
    "primary_jobs": 39246,
    "primary_low_middle_wage_jobs": 18607
   },
   "0862220": {
    "all_jobs": 4633,
+   "all_jobs_age55plus": 1046,
    "primary_jobs": 4362,
    "primary_low_middle_wage_jobs": 2266
   },
   "0862660": {
    "all_jobs": 5,
+   "all_jobs_age55plus": 5,
    "primary_jobs": 0,
    "primary_low_middle_wage_jobs": 0
   },
   "0862880": {
    "all_jobs": 895,
+   "all_jobs_age55plus": 236,
    "primary_jobs": 797,
    "primary_low_middle_wage_jobs": 374
   },
   "0863045": {
    "all_jobs": 30,
+   "all_jobs_age55plus": 9,
    "primary_jobs": 30,
    "primary_low_middle_wage_jobs": 1
   },
   "0863265": {
    "all_jobs": 42,
+   "all_jobs_age55plus": 8,
    "primary_jobs": 31,
    "primary_low_middle_wage_jobs": 19
   },
   "0863320": {
    "all_jobs": 88,
+   "all_jobs_age55plus": 32,
    "primary_jobs": 84,
    "primary_low_middle_wage_jobs": 48
   },
   "0863375": {
    "all_jobs": 740,
+   "all_jobs_age55plus": 182,
    "primary_jobs": 662,
    "primary_low_middle_wage_jobs": 313
   },
   "0863650": {
    "all_jobs": 52,
+   "all_jobs_age55plus": 18,
    "primary_jobs": 43,
    "primary_low_middle_wage_jobs": 29
   },
   "0863705": {
    "all_jobs": 4,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 4,
    "primary_low_middle_wage_jobs": 3
   },
   "0864090": {
    "all_jobs": 39,
+   "all_jobs_age55plus": 7,
    "primary_jobs": 34,
    "primary_low_middle_wage_jobs": 19
   },
   "0864200": {
    "all_jobs": 906,
+   "all_jobs_age55plus": 280,
    "primary_jobs": 823,
    "primary_low_middle_wage_jobs": 351
   },
   "0864255": {
    "all_jobs": 3547,
+   "all_jobs_age55plus": 822,
    "primary_jobs": 3262,
    "primary_low_middle_wage_jobs": 1227
   },
   "0864870": {
    "all_jobs": 12,
+   "all_jobs_age55plus": 0,
    "primary_jobs": 9,
    "primary_low_middle_wage_jobs": 4
   },
   "0864970": {
    "all_jobs": 4,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 4,
    "primary_low_middle_wage_jobs": 2
   },
   "0865190": {
    "all_jobs": 667,
+   "all_jobs_age55plus": 192,
    "primary_jobs": 618,
    "primary_low_middle_wage_jobs": 345
   },
   "0865685": {
    "all_jobs": 80,
+   "all_jobs_age55plus": 14,
    "primary_jobs": 75,
    "primary_low_middle_wage_jobs": 40
   },
   "0865740": {
    "all_jobs": 20,
+   "all_jobs_age55plus": 6,
    "primary_jobs": 15,
    "primary_low_middle_wage_jobs": 10
   },
   "0866197": {
    "all_jobs": 887,
+   "all_jobs_age55plus": 225,
    "primary_jobs": 813,
    "primary_low_middle_wage_jobs": 270
   },
   "0866895": {
    "all_jobs": 27,
+   "all_jobs_age55plus": 6,
    "primary_jobs": 26,
    "primary_low_middle_wage_jobs": 21
   },
   "0866995": {
    "all_jobs": 4,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 4,
    "primary_low_middle_wage_jobs": 2
   },
   "0867005": {
    "all_jobs": 242,
+   "all_jobs_age55plus": 94,
    "primary_jobs": 217,
    "primary_low_middle_wage_jobs": 97
   },
   "0867040": {
    "all_jobs": 65,
+   "all_jobs_age55plus": 25,
    "primary_jobs": 60,
    "primary_low_middle_wage_jobs": 0
   },
   "0867142": {
    "all_jobs": 73,
+   "all_jobs_age55plus": 21,
    "primary_jobs": 71,
    "primary_low_middle_wage_jobs": 22
   },
   "0867280": {
    "all_jobs": 3982,
+   "all_jobs_age55plus": 1071,
    "primary_jobs": 3642,
    "primary_low_middle_wage_jobs": 1459
   },
   "0867445": {
    "all_jobs": 46,
+   "all_jobs_age55plus": 12,
    "primary_jobs": 46,
    "primary_low_middle_wage_jobs": 9
   },
   "0867830": {
    "all_jobs": 117,
+   "all_jobs_age55plus": 33,
    "primary_jobs": 111,
    "primary_low_middle_wage_jobs": 50
   },
   "0868105": {
    "all_jobs": 319,
+   "all_jobs_age55plus": 109,
    "primary_jobs": 269,
    "primary_low_middle_wage_jobs": 183
   },
   "0868655": {
    "all_jobs": 19,
+   "all_jobs_age55plus": 4,
    "primary_jobs": 18,
    "primary_low_middle_wage_jobs": 6
   },
   "0868847": {
    "all_jobs": 3323,
+   "all_jobs_age55plus": 794,
    "primary_jobs": 3060,
    "primary_low_middle_wage_jobs": 1344
   },
   "0868875": {
    "all_jobs": 379,
+   "all_jobs_age55plus": 107,
    "primary_jobs": 326,
    "primary_low_middle_wage_jobs": 115
   },
   "0868930": {
    "all_jobs": 60,
+   "all_jobs_age55plus": 6,
    "primary_jobs": 55,
    "primary_low_middle_wage_jobs": 32
   },
   "0868985": {
    "all_jobs": 22,
+   "all_jobs_age55plus": 10,
    "primary_jobs": 16,
    "primary_low_middle_wage_jobs": 12
   },
   "0869040": {
    "all_jobs": 38,
+   "all_jobs_age55plus": 8,
    "primary_jobs": 37,
    "primary_low_middle_wage_jobs": 25
   },
   "0869110": {
    "all_jobs": 33,
+   "all_jobs_age55plus": 5,
    "primary_jobs": 33,
    "primary_low_middle_wage_jobs": 1
   },
   "0869150": {
    "all_jobs": 626,
+   "all_jobs_age55plus": 113,
    "primary_jobs": 569,
    "primary_low_middle_wage_jobs": 164
   },
   "0869480": {
    "all_jobs": 1591,
+   "all_jobs_age55plus": 385,
    "primary_jobs": 1472,
    "primary_low_middle_wage_jobs": 370
   },
   "0869645": {
    "all_jobs": 8032,
+   "all_jobs_age55plus": 1931,
    "primary_jobs": 7525,
    "primary_low_middle_wage_jobs": 2362
   },
   "0869700": {
    "all_jobs": 11,
+   "all_jobs_age55plus": 0,
    "primary_jobs": 10,
    "primary_low_middle_wage_jobs": 9
   },
   "0869810": {
    "all_jobs": 1922,
+   "all_jobs_age55plus": 429,
    "primary_jobs": 1759,
    "primary_low_middle_wage_jobs": 682
   },
   "0870112": {
    "all_jobs": 204,
+   "all_jobs_age55plus": 26,
    "primary_jobs": 190,
    "primary_low_middle_wage_jobs": 60
   },
   "0870195": {
    "all_jobs": 608,
+   "all_jobs_age55plus": 138,
    "primary_jobs": 535,
    "primary_low_middle_wage_jobs": 199
   },
   "0870250": {
    "all_jobs": 169,
+   "all_jobs_age55plus": 50,
    "primary_jobs": 146,
    "primary_low_middle_wage_jobs": 105
   },
   "0870360": {
    "all_jobs": 9,
+   "all_jobs_age55plus": 1,
    "primary_jobs": 9,
    "primary_low_middle_wage_jobs": 6
   },
   "0870525": {
    "all_jobs": 2660,
+   "all_jobs_age55plus": 626,
    "primary_jobs": 2334,
    "primary_low_middle_wage_jobs": 1002
   },
   "0870580": {
    "all_jobs": 313,
+   "all_jobs_age55plus": 80,
    "primary_jobs": 239,
    "primary_low_middle_wage_jobs": 138
   },
   "0870635": {
    "all_jobs": 148,
+   "all_jobs_age55plus": 37,
    "primary_jobs": 139,
    "primary_low_middle_wage_jobs": 55
   },
   "0871625": {
    "all_jobs": 21,
+   "all_jobs_age55plus": 7,
    "primary_jobs": 19,
    "primary_low_middle_wage_jobs": 14
   },
   "0871755": {
    "all_jobs": 3691,
+   "all_jobs_age55plus": 908,
    "primary_jobs": 3131,
    "primary_low_middle_wage_jobs": 1757
   },
   "0871790": {
    "all_jobs": 2,
+   "all_jobs_age55plus": 1,
    "primary_jobs": 1,
    "primary_low_middle_wage_jobs": 1
   },
   "0871845": {
    "all_jobs": 8,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 6,
    "primary_low_middle_wage_jobs": 2
   },
   "0872320": {
    "all_jobs": 6,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 6,
    "primary_low_middle_wage_jobs": 2
   },
   "0872395": {
    "all_jobs": 184,
+   "all_jobs_age55plus": 56,
    "primary_jobs": 167,
    "primary_low_middle_wage_jobs": 94
   },
   "0873330": {
    "all_jobs": 741,
+   "all_jobs_age55plus": 239,
    "primary_jobs": 679,
    "primary_low_middle_wage_jobs": 362
   },
   "0873715": {
    "all_jobs": 11,
+   "all_jobs_age55plus": 1,
    "primary_jobs": 10,
    "primary_low_middle_wage_jobs": 10
   },
   "0873825": {
    "all_jobs": 12472,
+   "all_jobs_age55plus": 2821,
    "primary_jobs": 10706,
    "primary_low_middle_wage_jobs": 5045
   },
   "0873925": {
    "all_jobs": 174,
+   "all_jobs_age55plus": 52,
    "primary_jobs": 143,
    "primary_low_middle_wage_jobs": 23
   },
   "0873935": {
    "all_jobs": 4617,
+   "all_jobs_age55plus": 1382,
    "primary_jobs": 4236,
    "primary_low_middle_wage_jobs": 2187
   },
   "0873943": {
    "all_jobs": 269,
+   "all_jobs_age55plus": 50,
    "primary_jobs": 254,
    "primary_low_middle_wage_jobs": 67
   },
   "0874080": {
    "all_jobs": 1269,
+   "all_jobs_age55plus": 300,
    "primary_jobs": 1176,
    "primary_low_middle_wage_jobs": 425
   },
   "0874275": {
    "all_jobs": 27,
+   "all_jobs_age55plus": 4,
    "primary_jobs": 27,
    "primary_low_middle_wage_jobs": 20
   },
   "0874375": {
    "all_jobs": 591,
+   "all_jobs_age55plus": 170,
    "primary_jobs": 551,
    "primary_low_middle_wage_jobs": 275
   },
   "0874430": {
    "all_jobs": 696,
+   "all_jobs_age55plus": 146,
    "primary_jobs": 661,
    "primary_low_middle_wage_jobs": 243
   },
   "0874485": {
    "all_jobs": 191,
+   "all_jobs_age55plus": 75,
    "primary_jobs": 180,
    "primary_low_middle_wage_jobs": 96
   },
   "0874980": {
    "all_jobs": 17,
+   "all_jobs_age55plus": 7,
    "primary_jobs": 17,
    "primary_low_middle_wage_jobs": 5
   },
   "0875585": {
    "all_jobs": 31,
+   "all_jobs_age55plus": 10,
    "primary_jobs": 31,
    "primary_low_middle_wage_jobs": 7
   },
   "0875640": {
    "all_jobs": 3211,
+   "all_jobs_age55plus": 618,
    "primary_jobs": 2985,
    "primary_low_middle_wage_jobs": 1004
   },
   "0875970": {
    "all_jobs": 136,
+   "all_jobs_age55plus": 54,
    "primary_jobs": 129,
    "primary_low_middle_wage_jobs": 50
   },
   "0876190": {
    "all_jobs": 193,
+   "all_jobs_age55plus": 45,
    "primary_jobs": 179,
    "primary_low_middle_wage_jobs": 39
   },
   "0876325": {
    "all_jobs": 3,
+   "all_jobs_age55plus": 1,
    "primary_jobs": 3,
    "primary_low_middle_wage_jobs": 2
   },
   "0876795": {
    "all_jobs": 2777,
+   "all_jobs_age55plus": 636,
    "primary_jobs": 2350,
    "primary_low_middle_wage_jobs": 1084
   },
   "0877235": {
    "all_jobs": 1207,
+   "all_jobs_age55plus": 328,
    "primary_jobs": 1141,
    "primary_low_middle_wage_jobs": 305
   },
   "0877290": {
    "all_jobs": 35140,
+   "all_jobs_age55plus": 7293,
    "primary_jobs": 32593,
    "primary_low_middle_wage_jobs": 13386
   },
   "0877510": {
    "all_jobs": 1643,
+   "all_jobs_age55plus": 295,
    "primary_jobs": 1554,
    "primary_low_middle_wage_jobs": 651
   },
   "0877757": {
    "all_jobs": 445,
+   "all_jobs_age55plus": 99,
    "primary_jobs": 411,
    "primary_low_middle_wage_jobs": 123
   },
   "0878280": {
    "all_jobs": 44,
+   "all_jobs_age55plus": 11,
    "primary_jobs": 44,
    "primary_low_middle_wage_jobs": 14
   },
   "0878345": {
    "all_jobs": 6,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 6,
    "primary_low_middle_wage_jobs": 2
   },
   "0878610": {
    "all_jobs": 3056,
+   "all_jobs_age55plus": 928,
    "primary_jobs": 2813,
    "primary_low_middle_wage_jobs": 1609
   },
   "0879100": {
    "all_jobs": 3651,
+   "all_jobs_age55plus": 833,
    "primary_jobs": 3254,
    "primary_low_middle_wage_jobs": 1258
   },
   "0879105": {
    "all_jobs": 38,
+   "all_jobs_age55plus": 7,
    "primary_jobs": 37,
    "primary_low_middle_wage_jobs": 2
   },
   "0879270": {
    "all_jobs": 10,
+   "all_jobs_age55plus": 1,
    "primary_jobs": 9,
    "primary_low_middle_wage_jobs": 9
   },
   "0879785": {
    "all_jobs": 91,
+   "all_jobs_age55plus": 29,
    "primary_jobs": 86,
    "primary_low_middle_wage_jobs": 13
   },
   "0879800": {
    "all_jobs": 11,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 11,
    "primary_low_middle_wage_jobs": 2
   },
   "0880040": {
    "all_jobs": 7930,
+   "all_jobs_age55plus": 1697,
    "primary_jobs": 6534,
    "primary_low_middle_wage_jobs": 2945
   },
   "0880095": {
    "all_jobs": 198,
+   "all_jobs_age55plus": 53,
    "primary_jobs": 194,
    "primary_low_middle_wage_jobs": 35
   },
   "0880370": {
    "all_jobs": 171,
+   "all_jobs_age55plus": 63,
    "primary_jobs": 165,
    "primary_low_middle_wage_jobs": 33
   },
   "0880865": {
    "all_jobs": 592,
+   "all_jobs_age55plus": 188,
    "primary_jobs": 580,
    "primary_low_middle_wage_jobs": 71
   },
   "0881305": {
    "all_jobs": 20,
+   "all_jobs_age55plus": 3,
    "primary_jobs": 18,
    "primary_low_middle_wage_jobs": 15
   },
   "0881690": {
    "all_jobs": 35,
+   "all_jobs_age55plus": 16,
    "primary_jobs": 32,
    "primary_low_middle_wage_jobs": 15
   },
   "0882130": {
    "all_jobs": 319,
+   "all_jobs_age55plus": 121,
    "primary_jobs": 278,
    "primary_low_middle_wage_jobs": 136
   },
   "0882350": {
    "all_jobs": 674,
+   "all_jobs_age55plus": 221,
    "primary_jobs": 626,
    "primary_low_middle_wage_jobs": 416
   },
   "0882460": {
    "all_jobs": 196,
+   "all_jobs_age55plus": 67,
    "primary_jobs": 178,
    "primary_low_middle_wage_jobs": 111
   },
   "0882735": {
    "all_jobs": 14,
+   "all_jobs_age55plus": 3,
    "primary_jobs": 12,
    "primary_low_middle_wage_jobs": 4
   },
   "0882900": {
    "all_jobs": 265,
+   "all_jobs_age55plus": 44,
    "primary_jobs": 248,
    "primary_low_middle_wage_jobs": 94
   },
   "0883120": {
    "all_jobs": 4247,
+   "all_jobs_age55plus": 1088,
    "primary_jobs": 4034,
    "primary_low_middle_wage_jobs": 1102
   },
   "0883175": {
    "all_jobs": 11,
+   "all_jobs_age55plus": 2,
    "primary_jobs": 9,
    "primary_low_middle_wage_jobs": 6
   },
   "0883230": {
    "all_jobs": 1355,
+   "all_jobs_age55plus": 267,
    "primary_jobs": 1240,
    "primary_low_middle_wage_jobs": 515
   },
   "0883450": {
    "all_jobs": 401,
+   "all_jobs_age55plus": 134,
    "primary_jobs": 372,
    "primary_low_middle_wage_jobs": 261
   },
   "0883500": {
    "all_jobs": 17,
+   "all_jobs_age55plus": 3,
    "primary_jobs": 16,
    "primary_low_middle_wage_jobs": 1
   },
   "0883835": {
    "all_jobs": 47719,
+   "all_jobs_age55plus": 10296,
    "primary_jobs": 43915,
    "primary_low_middle_wage_jobs": 16760
   },
   "0884042": {
    "all_jobs": 1466,
+   "all_jobs_age55plus": 300,
    "primary_jobs": 1380,
    "primary_low_middle_wage_jobs": 382
   },
   "0884440": {
    "all_jobs": 20543,
+   "all_jobs_age55plus": 4694,
    "primary_jobs": 19065,
    "primary_low_middle_wage_jobs": 6090
   },
   "0884770": {
    "all_jobs": 482,
+   "all_jobs_age55plus": 135,
    "primary_jobs": 452,
    "primary_low_middle_wage_jobs": 219
   },
   "0885045": {
    "all_jobs": 251,
+   "all_jobs_age55plus": 61,
    "primary_jobs": 234,
    "primary_low_middle_wage_jobs": 110
   },
   "0885155": {
    "all_jobs": 22,
+   "all_jobs_age55plus": 8,
    "primary_jobs": 22,
    "primary_low_middle_wage_jobs": 10
   },
   "0885485": {
    "all_jobs": 11720,
+   "all_jobs_age55plus": 2275,
    "primary_jobs": 10917,
    "primary_low_middle_wage_jobs": 3799
   },
   "0885705": {
    "all_jobs": 2709,
+   "all_jobs_age55plus": 528,
    "primary_jobs": 2240,
    "primary_low_middle_wage_jobs": 1540
   },
   "0885760": {
    "all_jobs": 77,
+   "all_jobs_age55plus": 27,
    "primary_jobs": 76,
    "primary_low_middle_wage_jobs": 9
   },
   "0886090": {
    "all_jobs": 3596,
+   "all_jobs_age55plus": 1003,
    "primary_jobs": 3420,
    "primary_low_middle_wage_jobs": 1900
   },
   "0886117": {
    "all_jobs": 2248,
+   "all_jobs_age55plus": 533,
    "primary_jobs": 2086,
    "primary_low_middle_wage_jobs": 715
   },
   "0886200": {
    "all_jobs": 105,
+   "all_jobs_age55plus": 26,
    "primary_jobs": 81,
    "primary_low_middle_wage_jobs": 40
   },
   "0886310": {
    "all_jobs": 1246,
+   "all_jobs_age55plus": 361,
    "primary_jobs": 1179,
    "primary_low_middle_wage_jobs": 556
   },
   "0886475": {
    "all_jobs": 28,
+   "all_jobs_age55plus": 10,
    "primary_jobs": 25,
    "primary_low_middle_wage_jobs": 5
   },
   "0886750": {
    "all_jobs": 1354,
+   "all_jobs_age55plus": 344,
    "primary_jobs": 1261,
    "primary_low_middle_wage_jobs": 578
   }

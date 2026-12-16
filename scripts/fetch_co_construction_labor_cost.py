@@ -12,6 +12,8 @@ Labor (BLS Public Data API v2):
   - CES state construction: employment, average hourly and weekly earnings (NSA)
   - LAUS Colorado unemployment rate (SA)
   - JOLTS US construction job openings and hires rates (national context)
+  - JOLTS Colorado job openings, all industries (rate and level, SA): the
+    Place pages show unfilled jobs beside the 10-year housing need, never in it
   - OEWS May-reference annual wages and employment for ten construction trades,
     statewide and seven Colorado metros
 
@@ -64,7 +66,7 @@ SOURCES = [
      "url": "https://www.bls.gov/sae/"},
     {"id": "bls-laus", "name": "BLS Local Area Unemployment Statistics (Colorado)",
      "url": "https://www.bls.gov/lau/"},
-    {"id": "bls-jolts", "name": "BLS Job Openings and Labor Turnover Survey (US construction)",
+    {"id": "bls-jolts", "name": "BLS Job Openings and Labor Turnover Survey (US construction; Colorado all industries)",
      "url": "https://www.bls.gov/jlt/"},
     {"id": "bls-oews", "name": "BLS Occupational Employment and Wage Statistics (Colorado and metros)",
      "url": "https://www.bls.gov/oes/"},
@@ -90,6 +92,12 @@ MONTHLY_SERIES: list[dict[str, str]] = [
      "geography": "United States", "panel": "labor-availability", "seasonalAdjustment": "NSA", "basis": "pts"},
     {"id": "JTU230000000000000HIR", "label": "US construction hires rate", "unit": "percent",
      "geography": "United States", "panel": "labor-availability", "seasonalAdjustment": "NSA", "basis": "pts"},
+    # JOLTS state estimates: JT + S (seasonally adjusted) + industry 000000
+    # (total nonfarm) + state 08 + area 00000 + size class 00 + JO + R|L.
+    {"id": "JTS000000080000000JOR", "label": "Colorado job openings rate (all industries)", "unit": "percent",
+     "geography": "Colorado", "panel": "labor-availability", "seasonalAdjustment": "SA", "basis": "pts"},
+    {"id": "JTS000000080000000JOL", "label": "Colorado job openings (all industries)", "unit": "thousands of jobs",
+     "geography": "Colorado", "panel": "labor-availability", "seasonalAdjustment": "SA", "basis": "pct"},
 ]
 WAGE_SERIES = "SMU08000002000000003"
 EMPLOYMENT_SERIES = "SMU08000002000000001"
