@@ -1708,7 +1708,7 @@
       provider: 'U.S. Census Bureau, American Community Survey 2020–2024 5-year',
       url: 'https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25118.dat',
       localFile: 'data/market/acs_tract_renter_income_co.json',
-      lastUpdated: '2026-12-16',
+      lastUpdated: '2026-12-15',
       maintenance: 'curated',
       maintenanceNote: 'Built by scripts/market/build_acs_tract_renter_income.py from the Census table-based summary file; rebuild when the next 5-year release is out.',
       updateFrequency: 'Rebuilt by hand when the Census publishes the next ACS 5-year release',
