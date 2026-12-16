@@ -1708,7 +1708,7 @@
       provider: 'Colorado Housing and Finance Authority (award reports, Applicant Reports, rolling federal 4% list)',
       url: 'https://www.chfainfo.com/rental-housing/housing-credit/awards',
       localFile: 'data/market/chfa_planned_tax_credit_co.json',
-      lastUpdated: '2026-12-16',
+      lastUpdated: '2026-12-15',
       maintenance: 'curated',
       maintenanceNote: 'Built by scripts/market/build_planned_tax_credit_homes.py from data/jurisdiction-briefs/_lihtc-applications.json and CHFA’s property list; addresses placed by the U.S. Census Bureau Geocoder. Rebuild after the applications file refreshes.',
       updateFrequency: 'After each CHFA award round or rolling 4% list update',
