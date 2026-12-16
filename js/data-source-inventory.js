@@ -1688,7 +1688,7 @@
       provider: 'Colorado Housing and Finance Authority / 1876 Analytics',
       url: 'https://www.chfainfo.com/rental-housing/colorado-statewide-apartment-survey',
       localFile: 'data/market/chfa_apartment_survey_co.json',
-      lastUpdated: '2026-12-03',
+      lastUpdated: '2026-12-15',
       maintenance: 'curated',
       maintenanceNote: 'Built from CHFA’s quarterly PDF by scripts/market/build_chfa_apartment_survey.py; the PDF is fetched by hand from CHFA’s page (about 15 February, May, August and November).',
       updateFrequency: 'Hand capture when CHFA posts a new report',
