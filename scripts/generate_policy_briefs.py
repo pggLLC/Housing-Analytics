@@ -1041,14 +1041,27 @@ def with_agency_releases(stories: list[dict], geos: dict, prior: dict | None) ->
     # a release an outlet story already carries as other coverage is that story
     by_link |= {_link_key(a['link']) for s in stories for a in s.get('also') or [] if a.get('link')}
     out = list(stories)
+    added: dict[str, dict] = {}
     since = date.fromordinal(today.toordinal() - AGENCY_DAYS).isoformat()
     for st in agency_releases.agency_stories(block, since):
-        if norm_title(st['title']) in by_key or _link_key(st['link']) in by_link:
+        key = norm_title(st['title'])
+        if key in by_key or _link_key(st['link']) in by_link:
+            continue
+        # Two newsrooms can post one release under one headline: on 2026-12-15 DOLA and the
+        # Governor's Office both ran the ADU grants release. The first is the story; the
+        # other is its other coverage, as build_stories() does for outlets.
+        if key in added:
+            first = added[key]
+            if st['source'] != first['source'] and all(x['source'] != st['source'] for x in first['also']):
+                first['also'].append({'source': st['source'], 'link': st['link'], 'date': st['date']})
+            by_link.add(_link_key(st['link']))
             continue
         places, _ = find_places(st['title'], geos, st['source'], True)
         st['places'] = [{'geoid': g['geoid'], 'name': g['name'], 'type': g['type']} for g in places]
         st['regions'] = list(dict.fromkeys(g['region'] for g in places if g.get('region')))
         st['programs'] = [name for name, rx in PROGRAMS if rx.search(st['title'])]
+        st.setdefault('also', [])
+        added[key] = st
         out.append(st)
     out.sort(key=lambda s: s['date'], reverse=True)
     for it in block.get('items', []):  # the first run (17 Nov) wrote summaries onto these records

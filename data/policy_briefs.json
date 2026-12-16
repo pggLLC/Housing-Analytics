@@ -4168,7 +4168,13 @@
       ],
       "places": [],
       "regions": [],
-      "also": [],
+      "also": [
+        {
+          "source": "Governor\u2019s Office",
+          "link": "https://www.colorado.gov/governor/news/governor-polis-department-local-affairs-announced-accessory-dwelling-unit-grants-build-more",
+          "date": "2026-12-15"
+        }
+      ],
       "agency": true,
       "date_basis": "first_seen",
       "summary": {
@@ -4178,34 +4184,6 @@
         "ai": {
           "text": "The Department of Local Affairs awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program.",
           "from": "The Department of Local Affairs (DOLA)\u2019s Division of Local Government (DLG) awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program (ADUG), a program that will bring more affordable homes in existing neighborhoods with a smaller footprint.",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "ai": "The Department of Local Affairs awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program."
-    },
-    {
-      "title": "Governor Polis, Department of Local Affairs Announced Accessory Dwelling Unit Grants to Build More Housing",
-      "source": "Governor\u2019s Office",
-      "sourcing": "checked",
-      "source_domain": "www.colorado.gov",
-      "link": "https://www.colorado.gov/governor/news/governor-polis-department-local-affairs-announced-accessory-dwelling-unit-grants-build-more",
-      "date": "2026-12-15",
-      "scope": "colorado",
-      "programs": [
-        "Division of Housing"
-      ],
-      "places": [],
-      "regions": [],
-      "also": [],
-      "agency": true,
-      "date_basis": "first_seen",
-      "summary": {
-        "text": "STATEWIDE \u2013 The Department of Local Affairs (DOLA)\u2019s Division of Local Government (DLG) awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program (ADUG), a program that will bring more affordable homes in existing neighborhoods with a smaller footprint.",
-        "link": "https://www.colorado.gov/governor/news/governor-polis-department-local-affairs-announced-accessory-dwelling-unit-grants-build-more",
-        "basis": "release",
-        "ai": {
-          "text": "The Department of Local Affairs awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program.",
-          "from": "STATEWIDE \u2013 The Department of Local Affairs (DOLA)\u2019s Division of Local Government (DLG) awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program (ADUG), a program that will bring more affordable homes in existing neighborhoods with a smaller footprint.",
           "model": "gpt-4o-mini"
         }
       },
