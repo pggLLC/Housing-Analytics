@@ -234,20 +234,29 @@ def fetch_aux():
                 for key, book in ((w[:5], wac_cty), (block_place.get(w), wac_plc)):
                     if not key:
                         continue
-                    t = book.setdefault(key, [0, 0, 0])
+                    t = book.setdefault(key, [0, 0, 0, 0])
                     if idx == 0:
                         t[0] += int(row['C000'])
                         t[1] += int(row['CE01']) + int(row['CE02'])
                     else:
                         t[2] += int(row['C000'])
+                        # CA03: jobs held by workers aged 55 or older. The
+                        # Place pages show it beside the 10-year need as the
+                        # jobs that retiring workers may leave open; it is
+                        # never added to the need count.
+                        t[3] += int(row['CA03'])
     out = {
         'source': AUX_URL, 'crosswalk': XWALK_URL, 'wac_source': WAC_PRIMARY_URL,
         'wac_all_source': WAC_ALL_URL, 'year': LODES_YEAR,
-        'wac_primary_counties': {k: {'primary_jobs': v[0], 'primary_low_middle_wage_jobs': v[1], 'all_jobs': v[2]}
+        'wac_primary_counties': {k: {'primary_jobs': v[0], 'primary_low_middle_wage_jobs': v[1], 'all_jobs': v[2],
+                                  'all_jobs_age55plus': v[3]}
                                  for k, v in sorted(wac_cty.items())},
-        'wac_primary_places': {k: {'primary_jobs': v[0], 'primary_low_middle_wage_jobs': v[1], 'all_jobs': v[2]}
+        'wac_primary_places': {k: {'primary_jobs': v[0], 'primary_low_middle_wage_jobs': v[1], 'all_jobs': v[2],
+                                  'all_jobs_age55plus': v[3]}
                                for k, v in sorted(wac_plc.items())},
         'fields': ['S000 primary jobs', 'SE01+SE02 primary jobs earning $3,333 a month or less'],
+        'wac_fields': ['primary_jobs: JT01 C000', 'primary_low_middle_wage_jobs: JT01 CE01+CE02',
+                       'all_jobs: JT00 C000', 'all_jobs_age55plus: JT00 CA03, jobs held by workers aged 55 or older'],
         'counties': {k: {'jobs': v[0], 'low_middle_wage_jobs': v[1]} for k, v in sorted(counties.items())},
         'places': {k: {'jobs': v[0], 'low_middle_wage_jobs': v[1]} for k, v in sorted(places.items())},
         'incommuters_by_tier': {
@@ -356,6 +365,16 @@ def need_from_tiers(by_tier, crosswalk):
     }
 
 
+def older_workers(wac):
+    """Jobs located here (LODES WAC JT00 C000) and how many are held by
+    workers aged 55 or older (CA03): the jobs that retirements may open over
+    the next ten years. Context beside the need count, never added to it. A
+    place with no WAC record gets None for both, never zero."""
+    if not wac or wac.get('all_jobs_age55plus') is None:
+        return {'jobs_here': None, 'jobs_here_age55plus': None}
+    return {'jobs_here': int(wac['all_jobs']), 'jobs_here_age55plus': int(wac['all_jobs_age55plus'])}
+
+
 def build():
     vintage, jobs = load_jobs()
     b08202 = read_json(os.path.join(SRC, 'acs_b08202.json')) or {}
@@ -403,6 +422,7 @@ def build():
             'jobs_horizon': int(j1) if j1 is not None else None,
             'job_growth_note': 'Context only: SDO sets county migration from this jobs forecast, so resident growth already houses it.',
         }
+        rec.update(older_workers((aux.get('wac_primary_counties') or {}).get(fips)))
         if with_need(rec, (tiers.get('counties') or {}).get(fips), fips) is None:
             rec['unavailableReason'] = 'Missing LODES in-commuters by pay tier or the households-per-job crosswalk for this county.'
         out_counties[fips] = rec
@@ -444,6 +464,7 @@ def build():
                 'share_of_county_jobs': round(place_jobs / c000, 4) if (place_jobs is not None and c000) else None,
                 'share_of_county_households': round(hh / chh, 4) if (hh is not None and chh) else None,
             }
+            rec.update(older_workers((aux.get('wac_primary_places') or {}).get(gid)))
             # A place in two counties takes its configured county's crosswalk:
             # the income limits are that county's, and both usually share one
             # place-of-work region.
@@ -485,7 +506,11 @@ def build():
                 'acs_release': b08202.get('release'),
                 'dola_jobs': JOBS_URL,
                 'dola_jobs_vintage': vintage,
+                'lodes_wac_all': aux.get('wac_all_source'),
             },
+            'older_workers_note': ('jobs_here = LODES WAC all jobs (JT00 C000) located here; jobs_here_age55plus = those '
+                                   'held by workers aged 55 or older (CA03), LODES %s. Shown beside the 10-year need as '
+                                   'jobs retirements may open; never added to it.' % aux.get('year')),
         },
         'state': state,
         'counties': out_counties,
