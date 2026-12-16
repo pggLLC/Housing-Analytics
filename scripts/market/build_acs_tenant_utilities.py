@@ -23,7 +23,11 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = 'https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-{}.dat'
+SUMMARY_DIR = 'https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/'
+
+
+def table_url(t):
+    return SUMMARY_DIR + 'acsdt5y2024-' + t + '.dat'
 TABLES = {'b25065': 'B25065_E001', 'b25060': 'B25060_E001', 'b25063': 'B25063_E002'}
 OUT = ROOT / 'data/market/acs_tenant_utilities_co.json'
 
@@ -45,7 +49,7 @@ def build(streams, config):
     result = {
         'meta': {
             'source': 'Census ACS 2020–2024 5-year: B25065 aggregate gross rent, B25060 aggregate contract rent, B25063 renter units paying cash rent',
-            'source_urls': [BASE.format(t) for t in TABLES],
+            'source_urls': [table_url(t) for t in TABLES],
             'vintage': '2020–2024',
             'acs_year': 2024,
             'formula': '(B25065_001E - B25060_001E) / B25063_002E, dollars a month',
@@ -77,7 +81,7 @@ def main():
     streams = {}
     for t in TABLES:
         raw = ((args.source_dir / f'acsdt5y2024-{t}.dat').read_bytes() if args.source_dir
-               else urllib.request.urlopen(BASE.format(t), timeout=180).read())
+               else urllib.request.urlopen(table_url(t), timeout=180).read())
         streams[t] = io.StringIO(raw.decode('utf-8-sig'))
     result = build(streams, config)
     OUT.write_text(json.dumps(result, indent=1) + '\n')
