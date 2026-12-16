@@ -1,0 +1,537 @@
+{
+ "meta": {
+  "source": "Census ACS 2020\u20132024 5-year: B25065 aggregate gross rent, B25060 aggregate contract rent, B25063 renter units paying cash rent",
+  "source_urls": [
+   "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25065.dat",
+   "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25060.dat",
+   "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25063.dat"
+  ],
+  "vintage": "2020\u20132024",
+  "acs_year": 2024,
+  "formula": "(B25065_001E - B25060_001E) / B25063_002E, dollars a month",
+  "meaning": "Mean utilities and fuels paid by renters paying cash rent, all sizes. An estimate to add to a rent quoted without utilities; not a PHA or CHFA utility allowance.",
+  "generator": "scripts/market/build_acs_tenant_utilities.py"
+ },
+ "state": {
+  "name": "Colorado",
+  "tenant_utilities_monthly": 160,
+  "aggregate_gross_rent": 1425000800,
+  "aggregate_contract_rent": 1300909300,
+  "units_cash_rent": 776071,
+  "unavailable_reason": null
+ },
+ "counties": {
+  "08001": {
+   "name": "Adams County",
+   "tenant_utilities_monthly": 181,
+   "aggregate_gross_rent": 105120300,
+   "aggregate_contract_rent": 94647400,
+   "units_cash_rent": 57722,
+   "unavailable_reason": null
+  },
+  "08003": {
+   "name": "Alamosa County",
+   "tenant_utilities_monthly": 155,
+   "aggregate_gross_rent": 2647500,
+   "aggregate_contract_rent": 2212200,
+   "units_cash_rent": 2810,
+   "unavailable_reason": null
+  },
+  "08005": {
+   "name": "Arapahoe County",
+   "tenant_utilities_monthly": 166,
+   "aggregate_gross_rent": 175659000,
+   "aggregate_contract_rent": 160989100,
+   "units_cash_rent": 88479,
+   "unavailable_reason": null
+  },
+  "08007": {
+   "name": "Archuleta County",
+   "tenant_utilities_monthly": 234,
+   "aggregate_gross_rent": 1649200,
+   "aggregate_contract_rent": 1401000,
+   "units_cash_rent": 1062,
+   "unavailable_reason": null
+  },
+  "08009": {
+   "name": "Baca County",
+   "tenant_utilities_monthly": 137,
+   "aggregate_gross_rent": 266900,
+   "aggregate_contract_rent": 209300,
+   "units_cash_rent": 419,
+   "unavailable_reason": null
+  },
+  "08011": {
+   "name": "Bent County",
+   "tenant_utilities_monthly": 390,
+   "aggregate_gross_rent": 600500,
+   "aggregate_contract_rent": 393400,
+   "units_cash_rent": 531,
+   "unavailable_reason": null
+  },
+  "08013": {
+   "name": "Boulder County",
+   "tenant_utilities_monthly": 161,
+   "aggregate_gross_rent": 112242700,
+   "aggregate_contract_rent": 104041200,
+   "units_cash_rent": 50846,
+   "unavailable_reason": null
+  },
+  "08014": {
+   "name": "Broomfield County",
+   "tenant_utilities_monthly": 148,
+   "aggregate_gross_rent": 25436200,
+   "aggregate_contract_rent": 23715900,
+   "units_cash_rent": 11587,
+   "unavailable_reason": null
+  },
+  "08015": {
+   "name": "Chaffee County",
+   "tenant_utilities_monthly": 206,
+   "aggregate_gross_rent": 5098600,
+   "aggregate_contract_rent": 4609600,
+   "units_cash_rent": 2377,
+   "unavailable_reason": null
+  },
+  "08017": {
+   "name": "Cheyenne County",
+   "tenant_utilities_monthly": 209,
+   "aggregate_gross_rent": 151300,
+   "aggregate_contract_rent": 117700,
+   "units_cash_rent": 161,
+   "unavailable_reason": null
+  },
+  "08019": {
+   "name": "Clear Creek County",
+   "tenant_utilities_monthly": 143,
+   "aggregate_gross_rent": 1235900,
+   "aggregate_contract_rent": 1122600,
+   "units_cash_rent": 791,
+   "unavailable_reason": null
+  },
+  "08021": {
+   "name": "Conejos County",
+   "tenant_utilities_monthly": 201,
+   "aggregate_gross_rent": 397500,
+   "aggregate_contract_rent": 297300,
+   "units_cash_rent": 499,
+   "unavailable_reason": null
+  },
+  "08023": {
+   "name": "Costilla County",
+   "tenant_utilities_monthly": 290,
+   "aggregate_gross_rent": 180600,
+   "aggregate_contract_rent": 121800,
+   "units_cash_rent": 203,
+   "unavailable_reason": null
+  },
+  "08025": {
+   "name": "Crowley County",
+   "tenant_utilities_monthly": 214,
+   "aggregate_gross_rent": 331300,
+   "aggregate_contract_rent": 264600,
+   "units_cash_rent": 312,
+   "unavailable_reason": null
+  },
+  "08027": {
+   "name": "Custer County",
+   "tenant_utilities_monthly": 255,
+   "aggregate_gross_rent": 382400,
+   "aggregate_contract_rent": 300600,
+   "units_cash_rent": 321,
+   "unavailable_reason": null
+  },
+  "08029": {
+   "name": "Delta County",
+   "tenant_utilities_monthly": 215,
+   "aggregate_gross_rent": 3087900,
+   "aggregate_contract_rent": 2531700,
+   "units_cash_rent": 2583,
+   "unavailable_reason": null
+  },
+  "08031": {
+   "name": "Denver County",
+   "tenant_utilities_monthly": 121,
+   "aggregate_gross_rent": 325664200,
+   "aggregate_contract_rent": 305095600,
+   "units_cash_rent": 169367,
+   "unavailable_reason": null
+  },
+  "08033": {
+   "name": "Dolores County",
+   "tenant_utilities_monthly": 202,
+   "aggregate_gross_rent": 222400,
+   "aggregate_contract_rent": 185900,
+   "units_cash_rent": 181,
+   "unavailable_reason": null
+  },
+  "08035": {
+   "name": "Douglas County",
+   "tenant_utilities_monthly": 174,
+   "aggregate_gross_rent": 72075100,
+   "aggregate_contract_rent": 66715900,
+   "units_cash_rent": 30834,
+   "unavailable_reason": null
+  },
+  "08037": {
+   "name": "Eagle County",
+   "tenant_utilities_monthly": 140,
+   "aggregate_gross_rent": 15066400,
+   "aggregate_contract_rent": 14077700,
+   "units_cash_rent": 7075,
+   "unavailable_reason": null
+  },
+  "08041": {
+   "name": "El Paso County",
+   "tenant_utilities_monthly": 175,
+   "aggregate_gross_rent": 166520000,
+   "aggregate_contract_rent": 149794300,
+   "units_cash_rent": 95392,
+   "unavailable_reason": null
+  },
+  "08039": {
+   "name": "Elbert County",
+   "tenant_utilities_monthly": 265,
+   "aggregate_gross_rent": 588100,
+   "aggregate_contract_rent": 494400,
+   "units_cash_rent": 353,
+   "unavailable_reason": null
+  },
+  "08043": {
+   "name": "Fremont County",
+   "tenant_utilities_monthly": 200,
+   "aggregate_gross_rent": 4541900,
+   "aggregate_contract_rent": 3715100,
+   "units_cash_rent": 4137,
+   "unavailable_reason": null
+  },
+  "08045": {
+   "name": "Garfield County",
+   "tenant_utilities_monthly": 175,
+   "aggregate_gross_rent": 11813000,
+   "aggregate_contract_rent": 10602000,
+   "units_cash_rent": 6928,
+   "unavailable_reason": null
+  },
+  "08047": {
+   "name": "Gilpin County",
+   "tenant_utilities_monthly": 167,
+   "aggregate_gross_rent": 440200,
+   "aggregate_contract_rent": 395900,
+   "units_cash_rent": 265,
+   "unavailable_reason": null
+  },
+  "08049": {
+   "name": "Grand County",
+   "tenant_utilities_monthly": 188,
+   "aggregate_gross_rent": 3081800,
+   "aggregate_contract_rent": 2727600,
+   "units_cash_rent": 1884,
+   "unavailable_reason": null
+  },
+  "08051": {
+   "name": "Gunnison County",
+   "tenant_utilities_monthly": 155,
+   "aggregate_gross_rent": 4125300,
+   "aggregate_contract_rent": 3697400,
+   "units_cash_rent": 2752,
+   "unavailable_reason": null
+  },
+  "08053": {
+   "name": "Hinsdale County",
+   "tenant_utilities_monthly": 149,
+   "aggregate_gross_rent": 133800,
+   "aggregate_contract_rent": 117000,
+   "units_cash_rent": 113,
+   "unavailable_reason": null
+  },
+  "08055": {
+   "name": "Huerfano County",
+   "tenant_utilities_monthly": 243,
+   "aggregate_gross_rent": 580400,
+   "aggregate_contract_rent": 424200,
+   "units_cash_rent": 644,
+   "unavailable_reason": null
+  },
+  "08057": {
+   "name": "Jackson County",
+   "tenant_utilities_monthly": 484,
+   "aggregate_gross_rent": 166900,
+   "aggregate_contract_rent": 120900,
+   "units_cash_rent": 95,
+   "unavailable_reason": null
+  },
+  "08059": {
+   "name": "Jefferson County",
+   "tenant_utilities_monthly": 145,
+   "aggregate_gross_rent": 132878600,
+   "aggregate_contract_rent": 122862500,
+   "units_cash_rent": 68874,
+   "unavailable_reason": null
+  },
+  "08061": {
+   "name": "Kiowa County",
+   "tenant_utilities_monthly": 123,
+   "aggregate_gross_rent": 103400,
+   "aggregate_contract_rent": 87600,
+   "units_cash_rent": 128,
+   "unavailable_reason": null
+  },
+  "08063": {
+   "name": "Kit Carson County",
+   "tenant_utilities_monthly": 249,
+   "aggregate_gross_rent": 685400,
+   "aggregate_contract_rent": 526900,
+   "units_cash_rent": 636,
+   "unavailable_reason": null
+  },
+  "08067": {
+   "name": "La Plata County",
+   "tenant_utilities_monthly": 182,
+   "aggregate_gross_rent": 10151300,
+   "aggregate_contract_rent": 8918900,
+   "units_cash_rent": 6753,
+   "unavailable_reason": null
+  },
+  "08065": {
+   "name": "Lake County",
+   "tenant_utilities_monthly": 183,
+   "aggregate_gross_rent": 1028500,
+   "aggregate_contract_rent": 902000,
+   "units_cash_rent": 692,
+   "unavailable_reason": null
+  },
+  "08069": {
+   "name": "Larimer County",
+   "tenant_utilities_monthly": 147,
+   "aggregate_gross_rent": 94703200,
+   "aggregate_contract_rent": 86809800,
+   "units_cash_rent": 53819,
+   "unavailable_reason": null
+  },
+  "08071": {
+   "name": "Las Animas County",
+   "tenant_utilities_monthly": 237,
+   "aggregate_gross_rent": 1598800,
+   "aggregate_contract_rent": 1183500,
+   "units_cash_rent": 1750,
+   "unavailable_reason": null
+  },
+  "08073": {
+   "name": "Lincoln County",
+   "tenant_utilities_monthly": 245,
+   "aggregate_gross_rent": 511400,
+   "aggregate_contract_rent": 396700,
+   "units_cash_rent": 469,
+   "unavailable_reason": null
+  },
+  "08075": {
+   "name": "Logan County",
+   "tenant_utilities_monthly": 209,
+   "aggregate_gross_rent": 2419100,
+   "aggregate_contract_rent": 1931900,
+   "units_cash_rent": 2330,
+   "unavailable_reason": null
+  },
+  "08077": {
+   "name": "Mesa County",
+   "tenant_utilities_monthly": 165,
+   "aggregate_gross_rent": 21648500,
+   "aggregate_contract_rent": 18879500,
+   "units_cash_rent": 16737,
+   "unavailable_reason": null
+  },
+  "08079": {
+   "name": "Mineral County",
+   "tenant_utilities_monthly": 206,
+   "aggregate_gross_rent": 109600,
+   "aggregate_contract_rent": 88400,
+   "units_cash_rent": 103,
+   "unavailable_reason": null
+  },
+  "08081": {
+   "name": "Moffat County",
+   "tenant_utilities_monthly": 183,
+   "aggregate_gross_rent": 1783400,
+   "aggregate_contract_rent": 1491600,
+   "units_cash_rent": 1594,
+   "unavailable_reason": null
+  },
+  "08083": {
+   "name": "Montezuma County",
+   "tenant_utilities_monthly": 176,
+   "aggregate_gross_rent": 2798000,
+   "aggregate_contract_rent": 2362100,
+   "units_cash_rent": 2480,
+   "unavailable_reason": null
+  },
+  "08085": {
+   "name": "Montrose County",
+   "tenant_utilities_monthly": 222,
+   "aggregate_gross_rent": 5456000,
+   "aggregate_contract_rent": 4511300,
+   "units_cash_rent": 4255,
+   "unavailable_reason": null
+  },
+  "08087": {
+   "name": "Morgan County",
+   "tenant_utilities_monthly": 183,
+   "aggregate_gross_rent": 3468700,
+   "aggregate_contract_rent": 2881700,
+   "units_cash_rent": 3207,
+   "unavailable_reason": null
+  },
+  "08089": {
+   "name": "Otero County",
+   "tenant_utilities_monthly": 291,
+   "aggregate_gross_rent": 2097300,
+   "aggregate_contract_rent": 1445500,
+   "units_cash_rent": 2237,
+   "unavailable_reason": null
+  },
+  "08091": {
+   "name": "Ouray County",
+   "tenant_utilities_monthly": 199,
+   "aggregate_gross_rent": 751300,
+   "aggregate_contract_rent": 666800,
+   "units_cash_rent": 425,
+   "unavailable_reason": null
+  },
+  "08093": {
+   "name": "Park County",
+   "tenant_utilities_monthly": 204,
+   "aggregate_gross_rent": 2305200,
+   "aggregate_contract_rent": 2075500,
+   "units_cash_rent": 1124,
+   "unavailable_reason": null
+  },
+  "08095": {
+   "name": "Phillips County",
+   "tenant_utilities_monthly": 191,
+   "aggregate_gross_rent": 592000,
+   "aggregate_contract_rent": 493000,
+   "units_cash_rent": 519,
+   "unavailable_reason": null
+  },
+  "08097": {
+   "name": "Pitkin County",
+   "tenant_utilities_monthly": 122,
+   "aggregate_gross_rent": 6136300,
+   "aggregate_contract_rent": 5759200,
+   "units_cash_rent": 3081,
+   "unavailable_reason": null
+  },
+  "08099": {
+   "name": "Prowers County",
+   "tenant_utilities_monthly": 388,
+   "aggregate_gross_rent": 1468100,
+   "aggregate_contract_rent": 904900,
+   "units_cash_rent": 1453,
+   "unavailable_reason": null
+  },
+  "08101": {
+   "name": "Pueblo County",
+   "tenant_utilities_monthly": 214,
+   "aggregate_gross_rent": 23573400,
+   "aggregate_contract_rent": 19252700,
+   "units_cash_rent": 20162,
+   "unavailable_reason": null
+  },
+  "08103": {
+   "name": "Rio Blanco County",
+   "tenant_utilities_monthly": 181,
+   "aggregate_gross_rent": 570800,
+   "aggregate_contract_rent": 470500,
+   "units_cash_rent": 555,
+   "unavailable_reason": null
+  },
+  "08105": {
+   "name": "Rio Grande County",
+   "tenant_utilities_monthly": 205,
+   "aggregate_gross_rent": 1438500,
+   "aggregate_contract_rent": 1132700,
+   "units_cash_rent": 1491,
+   "unavailable_reason": null
+  },
+  "08107": {
+   "name": "Routt County",
+   "tenant_utilities_monthly": 198,
+   "aggregate_gross_rent": 5849900,
+   "aggregate_contract_rent": 5360000,
+   "units_cash_rent": 2476,
+   "unavailable_reason": null
+  },
+  "08109": {
+   "name": "Saguache County",
+   "tenant_utilities_monthly": 214,
+   "aggregate_gross_rent": 648700,
+   "aggregate_contract_rent": 506400,
+   "units_cash_rent": 665,
+   "unavailable_reason": null
+  },
+  "08111": {
+   "name": "San Juan County",
+   "tenant_utilities_monthly": 206,
+   "aggregate_gross_rent": 188200,
+   "aggregate_contract_rent": 151600,
+   "units_cash_rent": 178,
+   "unavailable_reason": null
+  },
+  "08113": {
+   "name": "San Miguel County",
+   "tenant_utilities_monthly": 96,
+   "aggregate_gross_rent": 2326200,
+   "aggregate_contract_rent": 2169800,
+   "units_cash_rent": 1630,
+   "unavailable_reason": null
+  },
+  "08115": {
+   "name": "Sedgwick County",
+   "tenant_utilities_monthly": 174,
+   "aggregate_gross_rent": 213000,
+   "aggregate_contract_rent": 172700,
+   "units_cash_rent": 232,
+   "unavailable_reason": null
+  },
+  "08117": {
+   "name": "Summit County",
+   "tenant_utilities_monthly": 168,
+   "aggregate_gross_rent": 7286000,
+   "aggregate_contract_rent": 6718100,
+   "units_cash_rent": 3382,
+   "unavailable_reason": null
+  },
+  "08119": {
+   "name": "Teller County",
+   "tenant_utilities_monthly": 268,
+   "aggregate_gross_rent": 3767100,
+   "aggregate_contract_rent": 3215300,
+   "units_cash_rent": 2057,
+   "unavailable_reason": null
+  },
+  "08121": {
+   "name": "Washington County",
+   "tenant_utilities_monthly": 212,
+   "aggregate_gross_rent": 370800,
+   "aggregate_contract_rent": 294200,
+   "units_cash_rent": 362,
+   "unavailable_reason": null
+  },
+  "08123": {
+   "name": "Weld County",
+   "tenant_utilities_monthly": 181,
+   "aggregate_gross_rent": 45497800,
+   "aggregate_contract_rent": 40373200,
+   "units_cash_rent": 28340,
+   "unavailable_reason": null
+  },
+  "08125": {
+   "name": "Yuma County",
+   "tenant_utilities_monthly": 257,
+   "aggregate_gross_rent": 1069500,
+   "aggregate_contract_rent": 773500,
+   "units_cash_rent": 1152,
+   "unavailable_reason": null
+  }
+ }
+}
