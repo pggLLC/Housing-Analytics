@@ -329,3 +329,23 @@ def test_overcrowding_keeps_the_backfill_year_when_the_profile_moves_on(tmp_path
     assert "_acs5BackfillYear" not in merged({k: v for k, v in legacy.items() if k[:7] != "DP04_00"})
     assert "_acs5BackfillYear" not in merged({**legacy, "_acsSeries": "acs1"})
 
+
+
+def test_a_field_census_marks_unavailable_is_not_kept_from_another_year(tmp_path):
+    # Codex CX-54 (13 Dec 2026): four places kept a 2019-2023 median income under a
+    # 2020-2024 stamp because the 2024 fetch answered "not available" for it.
+    path = tmp_path / "0817100.json"
+
+    def merged(old_profile, fresh):
+        path.write_text(json.dumps({"acsProfile": old_profile}))
+        payload, _, _ = hna._merge_preserve_summary(str(path), {"acsProfile": dict(fresh)})
+        return payload["acsProfile"]
+
+    old = {"_acsYear": "2023", "_acsSeries": "acs5", "DP03_0062E": 58571, "DP04_0001E": 60, "DP04_0076E": 40}
+    fresh = {"_acsYear": "2024", "_acsSeries": "acs5", "DP03_0062E": None, "DP04_0001E": 62}
+    after = merged(old, fresh)
+    assert after["DP03_0062E"] is None
+    # A field the fresh fetch left out (a failed or never-asked batch) is still kept.
+    assert after["DP04_0076E"] == 40
+    # The same year keeps a field the fresh fetch lost, as before.
+    assert merged({**old, "_acsYear": "2024"}, fresh)["DP03_0062E"] == 58571
