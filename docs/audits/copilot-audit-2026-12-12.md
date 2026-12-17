@@ -2,7 +2,7 @@
 
 > **December 17 decision · [Final report](#final-report) · [Findings](#3-findings) · [Journey results](#7-journey-results)**
 >
-> **23 pass / 40 fail / 0 n/a / 17 not checked** across 80 journey steps. 33 findings tracked. The 27 unchecked rows at `18f7bdc` were an earlier checkpoint. Read the dated evidence below as run history. The final report supersedes older totals, original allegations and staged recommendations.
+> **25 pass / 40 fail / 0 n/a / 15 not checked** across 80 journey steps. 33 findings tracked. The 27 unchecked rows at `18f7bdc` were an earlier checkpoint. Read the dated evidence below as run history. The final report supersedes older totals, original allegations and staged recommendations.
 
 ## Capability disclosure
 
@@ -18,6 +18,10 @@
 | h. Type into form fields, use clipboard, create results file and draft PR | not fully checked | Typing and results-file/PR creation succeeded. Copy link responded and a URL was visible in the address bar; clipboard contents were not read independently. |
 
 ## Run log
+
+- 2026-12-17 18:14 UTC · Codex · J5 desktop · 18:13 UTC, build 6e132cb. Both browser widths reopened unchanged deal links in separate fresh contexts. Restored data and the next step are assessed separately.
+  - J5 at 1280 · Click Copy link and inspect the address bar. Earlier status not checked. Salida. Address changed to a serialized deal URL containing `tdc=18000000`, `units=65`, and `units-30=20`. Clipboard and complete round trip not verified. Round-trip result could not be verified.
+  - J5 at 1280 · Open the exact copied URL in a new fresh session. Earlier status not checked. Salida in source page. Copy action returned the URL in the address bar, but the exact long link was not transferred to a second isolated context. Round-trip result could not be verified.
 
 - 2026-12-17 18:11 UTC · Codex · J5 phone · Copilot’s fresh browser report at 18:09 UTC on 6e132cb. The real downloaded deal link restored all edits. The next workflow step was below the screen. No clipboard or PDF workaround.
   - J5 at 390 · Click Copy link and inspect the address bar. Earlier status not checked. Salida. Address changed to a serialized deal URL containing `tdc=18000000`, `units=65`, and `units-30=20`. Clipboard read was BLOCKED: tool returned “The user rejected this tool call. User feedback: Denied by user.” Clipboard contents and complete round trip were not verified.
@@ -385,8 +389,8 @@ The original observations below used isolated Playwright contexts at 390 × 844 
 | J3 | Open full calculator from its visible Next link | 1280 | j3-desktop-dec17, 03:30–03:45 UTC; earlier scenario in 13 Dec evidence below | fail | Salida, Chaffee County | On 13 Dec the changed $18,000,000, 65-home scenario showed matching $1,947,159 gaps; 17 Dec default scenario retained $450/month as $5,400/year. Quick selected owner-paid utilities, but full operating budget said utilities in rent were not set. | The full-pro-forma link began at y=2567 on arrival; the full screen directs the visitor to set utility responsibility elsewhere despite the quick selection. Other inputs and independent calculation remain unchecked. | CP-J07 |
 | J5 | Obtain the complete deal link from the downloaded deal file | 390 | Dec 17 at 18:09 UTC, fresh Salida source, 6e132cb | pass | Salida, Chaffee County | The permitted Download deal file route produced a JSON link with $18 million cost, 20 homes at 30% AMI, 65 homes total and $650 per home per month in operating costs. The source gap was $1,926,454. | Download deal file at y=481–517 when observed. Clipboard excluded. | none |
 | J5 | Open the unchanged deal-file URL in a second isolated session | 390 | Dec 17 at 18:09 UTC, separate fresh 390 × 844, 6e132cb | fail | Salida, Chaffee County | Same place, all three edits, 65 total homes and $1,926,454 gap. $7,800 annual operating cost per home before the separate $900 property tax. | Data restored. A help link at y=218–261 is visible, but the next workflow action Recommendation is at y=5,206–5,250, below 844. | CP-J03 |
-| J5 | Click Copy link and inspect the address bar | 1280 | Isolated context | not checked | Salida | Address changed to a serialized deal URL containing `tdc=18000000`, `units=65`, and `units-30=20`. Clipboard and complete round trip not verified. | Round-trip result could not be verified. | none |
-| J5 | Open the exact copied URL in a new fresh session | 1280 | Fresh isolated context | not checked | Salida in source page | Copy action returned the URL in the address bar, but the exact long link was not transferred to a second isolated context. | Round-trip result could not be verified. | none |
+| J5 | Obtain the complete deal link from the downloaded deal file | 1280 | Dec 17 at 18:13 UTC, fresh Salida source, 6e132cb | pass | Salida, Chaffee County | Download deal file produced the actual share link for the edited Salida scenario. Cost $18 million, 20 homes at 30% AMI, 65 total and $650 per home per month in operating costs. Source gap $1,926,454. | Download action used successfully. The exact source button position was not reported. Recommendation at the destination was visible. | none |
+| J5 | Open the unchanged deal-file URL in a second isolated session | 1280 | Dec 17 at 18:13 UTC, separate fresh 1280 × 900, 6e132cb | pass | Salida, Chaffee County | All edits, 65 homes and $1,926,454 gap retained. The operating cost travels in expense lines. | Recommendation step visible at y=141–185, despite a second next-step link at y=2,880–2,924. | none |
 
 ### Batch 2 evidence and limitations
 
@@ -2000,7 +2004,7 @@ The coverage unit is an entry URL. Redirects and aliases can share a destination
 | Other town profiles | 465 of 482 static profiles | not checked | not checked | not checked | Template sampled. Response and title history is preserved. These are outside the 168. |
 | Random route check | 46 of the other 80 URLs | 46 | 46 | verified for loading | All intended topics reached on the sampled build. Seven redirects, 42 distinct destinations. |
 | Other routes | Remaining 34 of those 80 | scoped observations | scoped observations | partial | Observations include shared destinations. No complete source or interaction audit. These rows do not enter the random sample. |
-| Journeys | 80 steps | 5 / 27 / 0 / 8 | 18 / 13 / 0 / 9 | partial | Counts are pass / fail / n/a / not checked. See §7 and §10. |
+| Journeys | 80 steps | 5 / 27 / 0 / 8 | 20 / 13 / 0 / 7 | partial | Counts are pass / fail / n/a / not checked. See §7 and §10. |
 
 ### What the statistical test establishes
 
@@ -2224,7 +2228,7 @@ All ten deliberately selected small places withheld the renter rates but showed 
 
 ## 7. Journey results
 
-**23 pass / 40 fail / 0 n/a / 17 not checked**. Each row represents one step at one screen size. The 80 steps are distinct from the 80 URLs in the route study. In the table, values run **pass / fail / n/a / not checked**. A pass requires the intended place, retained inputs and the next action visible without expanding a menu or panel. The required download comparisons also apply to J6. The same problem can fail several rows. These counts cannot be interpreted as a visitor failure rate.
+**25 pass / 40 fail / 0 n/a / 15 not checked**. Each row represents one step at one screen size. The 80 steps are distinct from the 80 URLs in the route study. In the table, values run **pass / fail / n/a / not checked**. A pass requires the intended place, retained inputs and the next action visible without expanding a menu or panel. The required download comparisons also apply to J6. The same problem can fail several rows. These counts cannot be interpreted as a visitor failure rate.
 
 | Journey | Phone | Desktop | Combined |
 |---|---|---|---|
@@ -2232,20 +2236,20 @@ All ten deliberately selected small places withheld the renter rates but showed 
 | **J2** Lake City and Hinsdale County | 0 / 10 / 0 / 0 | 8 / 2 / 0 / 0 | 8 / 12 / 0 / 0 |
 | **J3** Quick to full calculator | 0 / 3 / 0 / 0 | 0 / 3 / 0 / 0 | 0 / 6 / 0 / 0 |
 | **J4** Market assumptions to calculator | 0 / 2 / 0 / 0 | 1 / 1 / 0 / 0 | 1 / 3 / 0 / 0 |
-| **J5** Share a deal | 1 / 1 / 0 / 0 | 0 / 0 / 0 / 2 | 1 / 1 / 0 / 2 |
+| **J5** Share a deal | 1 / 1 / 0 / 0 | 2 / 0 / 0 / 0 | 3 / 1 / 0 / 0 |
 | **J6** Exports | 0 / 1 / 0 / 5 | 0 / 2 / 0 / 4 | 0 / 3 / 0 / 9 |
 | **J7** Return and switch place | 1 / 1 / 0 / 2 | 1 / 1 / 0 / 2 | 2 / 2 / 0 / 4 |
 | **J8** Buyer path | 0 / 2 / 0 / 0 | 1 / 1 / 0 / 0 | 1 / 3 / 0 / 0 |
 | **J9** Resident help | 0 / 2 / 0 / 0 | 0 / 2 / 0 / 0 | 0 / 4 / 0 / 0 |
 | **J10** Town staff | 3 / 0 / 0 / 0 | 3 / 0 / 0 / 0 | 6 / 0 / 0 / 0 |
 | **J11** Member handoff | 0 / 0 / 0 / 1 | 0 / 0 / 0 / 1 | 0 / 0 / 0 / 2 |
-| **Total** | 5 / 27 / 0 / 8 | 18 / 13 / 0 / 9 | 23 / 40 / 0 / 17 |
+| **Total** | 5 / 27 / 0 / 8 | 20 / 13 / 0 / 7 | 25 / 40 / 0 / 15 |
 
-At the initial handoff `18f7bdc` the counts were 20 / 33 / 0 / 27. Four J3 rows failed because Next was below the screen. J7 added two passes on return to Home and two visibility failures after switching to Fruita. This reduced the open count to 19. The individual J1–J11 tables above preserve what each observation established.
+At the initial handoff `18f7bdc` the counts were 20 / 33 / 0 / 27. Four J3 rows failed because Next was below the screen. J7 added two passes on return to Home and two visibility failures after switching to Fruita. This reduced the open count to 19. The J5 deal-file retest then resolved four more, with three passes and one visibility failure. The individual J1–J11 tables above preserve what each observation established.
 
-### Share-link verification on phone
+### Share-link verification on both screens
 
-V3 permits the downloaded deal-file link for J5. The phone export and exact URL reopening in a second isolated context preserved the edited values and funding gap. Obtaining the link passed. Reopening failed only the next-action visibility rule. The original Clipboard test remains unverified as a separate mechanism. The history above preserves those earlier limits.
+V3 permits the downloaded deal-file link for J5. The phone export and exact URL reopening in a second isolated context preserved the edited values and funding gap. Obtaining the link passed. Reopening failed only the next-action visibility rule. On desktop, both steps passed. The top Recommendation link was fully visible at y=141–185 even with a second continuation link below the screen. All four rows use the allowed deal-file route. The clipboard mechanism remains unverified. The history above preserves those earlier limits.
 
 ### Returning visitors
 
@@ -2287,7 +2291,6 @@ Keep this batch confined to household interpretation. Reuse the existing survey,
 
 ## 10. Not checked
 
-- **J5 · 2 desktop rows.** The phone deal link worked. The same isolated test on desktop remains to be scored.
 - **J6 · 9 rows.** Two JSON, four calculator PDF, one phone summary PDF and two workbook comparisons still lack full evidence linked to the specific width and action.
 - **J7 · 4 rows.** The g and geoid forms require visible links from a different current place on each screen. Direct entry and same-place travel do not qualify.
 - **J11 · 2 rows.** The original scope excludes the sign-in page. A link to the member root does not establish what is retained after navigation.
@@ -2304,4 +2307,4 @@ It asks for baseline rendering, but the runtime denied the local HTTP server. Hi
 
 ## 12. Final disposition
 
-**23 pass / 40 fail / 0 n/a / 17 not checked**. This draft contains the audit evidence and proposed tests only. Its findings warrant targeted repairs. No implementation, site change, issue, PR comment, manual workflow run or merge was made. The draft remains open. Earlier partial counts are preserved as history.
+**25 pass / 40 fail / 0 n/a / 15 not checked**. This draft contains the audit evidence and proposed tests only. Its findings warrant targeted repairs. No implementation, site change, issue, PR comment, manual workflow run or merge was made. The draft remains open. Earlier partial counts are preserved as history.
