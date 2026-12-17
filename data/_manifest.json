@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-17T11:38:56.213Z",
+    "generated_at": "2026-12-17T11:52:19.098Z",
     "root": "data/",
     "file_count": 2031,
-    "total_size_bytes": 252666004,
+    "total_size_bytes": 252668305,
     "kinds": {
       "json": 1982,
       "geojson": 35,
@@ -6877,8 +6877,8 @@
     {
       "path": "fred-data.json",
       "kind": "json",
-      "size_bytes": 1319131,
-      "mtime": "2026-12-16T15:59:29.636Z",
+      "size_bytes": 1319353,
+      "mtime": "2026-12-17T11:52:14.205Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -43352,8 +43352,8 @@
     {
       "path": "polymarket-data.json",
       "kind": "json",
-      "size_bytes": 19192,
-      "mtime": "2026-12-16T16:15:52.122Z",
+      "size_bytes": 19193,
+      "mtime": "2026-12-17T11:52:16.330Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -43372,8 +43372,8 @@
     {
       "path": "polymarket-history.json",
       "kind": "json",
-      "size_bytes": 291539,
-      "mtime": "2026-12-16T16:15:52.166Z",
+      "size_bytes": 293617,
+      "mtime": "2026-12-17T11:52:16.369Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -43381,7 +43381,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "rows",
-      "primary_array_length": 242,
+      "primary_array_length": 243,
       "primary_array_first_keys": [
         "date",
         "events"
