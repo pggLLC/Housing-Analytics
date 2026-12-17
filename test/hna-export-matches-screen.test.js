@@ -107,6 +107,8 @@ window.fetch = async function (url) {
   return { ok: false, status: 404, json: async () => null, text: async () => '' };
 };
 global.fetch = window.fetch;
+// The county PDF's ten-year lead shares the place page's engine (hub/hna-dola.js), as the place page loads it.
+window.LabHnaDola = require('../hub/hna-dola.js');
 window.fetchWithTimeout = (u) => window.fetch(u);
 global.fetchWithTimeout = window.fetchWithTimeout;
 
@@ -736,19 +738,25 @@ async function exportAll(c) {
     assert(!/METHODOLOGY-GAPS/.test(pdfText), 'the PDF still names an internal docs file');
   });
 
-  await test('a county PDF leads with the place page\'s ten-year headline; a town PDF does not (release check 2 Dec 2026, finding 3)', async () => {
-    // The county place page opens "Five things to know" with the homes needed 2026 to 2036 and the matched
-    // minimum short at 30% AMI (lab site/place-brief.js). Worked here from the same files, not from the export.
-    const proj = readJson('data/hna/projections/08077.json'), hn = proj.housing_need, ys = proj.years;
-    const d10 = (xs) => xs[ys.indexOf(2036)] - xs[ys.indexOf(2026)];
-    const need10 = d10(hn.incremental_units_needed_dola) + Math.max(0, d10(hn.replacement.cumulative_units));
+  await test('a county PDF leads with the place page\'s ten-year headline; a town PDF does not (release check 2 Dec 2026, finding 3; Codex P1, HA #3391)', async () => {
+    // The county place page opens "Five things to know" with the complete 10-year count (growth, short today, homes
+    // that wear out, rent limits that may end) and the matched minimum short at 30% AMI (lab site/place-brief.js).
+    // Worked here from the same files and the shared engine, not from the export.
+    const D = require('../hub/hna-dola.js');
+    const proj = readJson('data/hna/projections/08077.json'), hn = proj.housing_need;
+    const vs = readJson('data/hna/vacancy-status.json').geographies['08077'], ch = readJson('data/hna/chas_affordability_gap.json').counties['08077'];
+    const T = D.tenYear({ series: hn.tenure_split.incremental_units_needed_tenure_adjusted, baseYear: proj.baseYear, replacement: hn.replacement.cumulative_units,
+      ownerShare: hn.tenure_split.owner_share, profile: readJson('data/hna/summary/08077.json').acsProfile, vac: vs, chas: ch,
+      credits: D.rentLimitsEnding(readJson('data/hna/lihtc/08077.json').features, null, 2026, 2036), from: 2026, to: 2036 });
+    assert(T && T.parts.shortToday && T.parts.rentLimits && !T.missing.length, 'Mesa\'s 10-year count is incomplete on the committed files');
     const about = (n) => Number(Math.round(n / (Math.abs(n) >= 1000 ? 100 : 10)) * (Math.abs(n) >= 1000 ? 100 : 10)).toLocaleString('en-US');
     const cty = readJson('data/co_ami_gap_by_county.json').counties.find((x) => x.fips === '08077');
     const short30 = cty.min_shortfall_matched_le_ami_pct['30'];
     const mesa = (await exportAll(CASES.find((c) => c.geoid === '08077'))).pdf.map(String).join(' ').replace(/\s+/g, ' ');
-    const head = 'Mesa County needs about ' + about(need10) + ' more homes from 2026 to 2036.';
+    const head = 'Mesa County needs about ' + about(T.total) + ' more homes from 2026 to 2036.';
     const i = mesa.indexOf(head), j = mesa.indexOf('at least ' + Number(short30).toLocaleString('en-US') + ' would be short'), k = mesa.indexOf('1. Demographic snapshot');
     assert(i !== -1, 'the Mesa PDF has no ten-year headline: wanted "' + head + '"');
+    assert(mesa.indexOf(T.parts.shortToday.total.toLocaleString('en-US') + ' short today') > i, 'the Mesa PDF lead does not carry today\'s shortage');
     assert(j > i && j < k, 'the Mesa PDF does not give the 30% AMI matched minimum (' + short30 + ') before its first section');
     const town = (await exportAll(CASES.find((c) => c.geoid === '0828745'))).pdf.map(String).join(' ');
     assert(!/more homes from 2026 to 2036\./.test(town), 'a town PDF carries the county lead');
@@ -842,7 +850,7 @@ async function exportAll(c) {
   });
 
   await test('a long stat value wraps above its note, never over it (Codex delta check F4: Hinsdale\u2019s estimated surplus)', async () => {
-    const VALUE = 'Estimated surplus of 1,234,567 units (households projected to fall)';
+    const VALUE = 'No growth need: 1,234,567 fewer homes than today (households projected to fall)';
     const NOTE = 'Households projected to fall over the forecast, so the stock exceeds the need';
     await exportAll(CASES.find((c) => c.geoid === '0828745'));
     const el = document.getElementById('statUnitsNeed'), basis = document.getElementById('statUnitsNeedBasis');

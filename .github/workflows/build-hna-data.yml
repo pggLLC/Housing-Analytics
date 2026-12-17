@@ -472,6 +472,18 @@ jobs:
           echo "── Rebuilding ranking scenario overlays ──"
           python3 scripts/hna/build_ranking_scenarios.py 2>&1
 
+      - name: Phase 7.55 — Rebuild the 2026 estimate
+        if: ${{ inputs.statewide_only != true }}
+        # data/hna/estimate-2026.json carries ACS households to 2026 with the
+        # SDO county household forecast (data/hna/source/dola_household_county.csv),
+        # which this job refreshes. SDO revised that file on 12 Dec 2026 and the
+        # estimate was not rebuilt, so tests/test_estimate_2026.py (file is
+        # fresh) went red on main. Rebuild it here, before the digests that
+        # read it. BLOCKING, like the digest step.
+        run: |
+          echo "── Rebuilding the 2026 estimate ──"
+          python3 scripts/hna/build_estimate_2026.py
+
       - name: Phase 7.6 — Rebuild metric digests
         if: ${{ inputs.statewide_only != true }}
         # The jurisdiction metric digests embed ranking-index values, and CI's

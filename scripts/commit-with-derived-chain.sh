@@ -25,8 +25,8 @@
 #      cannot apply, or running out of tries, fails without pushing.
 #   6. rebuild the tail from the rebased tree, fold it into the commit, and push.
 #
-# The tail is the paper, methods and working-paper pages, the inventory line and
-# both manifests. They measure the whole repository, so nearly every commit to
+# The tail is the paper, methods and working-paper pages, the inventory line,
+# both manifests and the inventory's counts and mtimes. They measure the whole repository, so nearly every commit to
 # main rewrites them, and a commit that carries them into a rebase conflicts
 # whenever anything lands during the six-minute chain. On 2026-11-04 the BPS
 # rebuild conflicted on exactly these six files twice, on the first rebase and
@@ -94,6 +94,8 @@ PATHS=(
   README.md
   data/_manifest.json
   data/manifest.json
+  DATA-MANIFEST.json
+  js/data-source-inventory.js
 )
 
 # Outputs that measure the whole repository (see step 5). Rebuilt after every
@@ -106,6 +108,8 @@ TAIL=(
   README.md
   data/_manifest.json
   data/manifest.json
+  DATA-MANIFEST.json
+  js/data-source-inventory.js
 )
 
 # Capture the fetcher's changes before rebuilding; include newly created inputs.
@@ -115,8 +119,20 @@ trap 'rm -f "$input_patch"' EXIT
 git add -- "${INPUTS[@]}"
 git diff --cached --binary HEAD -- "${INPUTS[@]}" > "$input_patch"
 
+# The inventory's mtimes and record counts (js/data-source-inventory.js and
+# DATA-MANIFEST.json), synced after the manifests as sync-data-mtimes.yml does.
+# A chain output's record count can change (data/market/development-activity.json
+# went from 800 to 801 records in the 10 Dec 2026 award-ledger commit), and the
+# inventory gate checks main on the very next run; left to the hourly sync, main
+# was red for half an hour (test:table-export, 10 Dec 2026).
+sync_inventory() {
+  node scripts/audit/sync-manifest-mtimes.mjs
+  node scripts/audit/refresh-inventory-mtimes.mjs
+}
+
 rebuild_and_commit() {
   npm run rebuild:derived
+  sync_inventory
   node scripts/validate-schemas.js
   if [ "$validate_critical" = true ]; then
     node scripts/validate-critical-data.js
@@ -198,6 +214,7 @@ while :; do
     node scripts/compute-inventory.mjs --write
     npm run audit:file-manifest
     python3 scripts/rebuild_manifest.py
+    sync_inventory
     git add -- "${TAIL[@]}"
     if ! git diff --cached --quiet; then
       git commit -q --amend --no-edit

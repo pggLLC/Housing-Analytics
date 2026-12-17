@@ -187,6 +187,10 @@ test:deal-deferred-fee-order
 test:glossary-sync
 
 [part-4]
+test:acs-tract-renter-income
+test:planned-tax-credit-homes
+test:survey-rent-basis
+test:acs-rent-by-bedrooms
 test:flood-zones-coverage
 test:pma-chfa-qualified-renters
 test:pma-suppressed-acs-not-zero

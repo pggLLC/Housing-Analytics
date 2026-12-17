@@ -111,6 +111,8 @@ def test_the_published_file_carries_the_blocks():
     assert {'lines', 'counts', 'top', 'agency', 'method'} <= set(d['today'])
     assert {s['id'] for s in d['agency']['sources']} == {s['id'] for s in ar.SOURCES}
     links = {s['link'] for s in d['stories']}
+    # a release another newsroom also posted is in the list as that story's other coverage (2026-12-15)
+    links |= {a['link'] for s in d['stories'] for a in s.get('also') or [] if a.get('link')}
     for it in d['today']['agency']:
         assert it['link'] in links, 'an agency release in the summary is also in the list'
 
@@ -145,6 +147,27 @@ def test_a_release_already_carried_as_other_coverage_is_not_added_again():
         del os.environ['NEWS_AGENCY_OFFLINE']
     assert len(out) == 1
 
+
+def test_one_release_posted_by_two_newsrooms_is_one_story():
+    # 2026-12-15: DOLA and the Governor's Office both posted the ADU grants release under one
+    # headline, and both went into the story list, so main's "a headline appears twice" check failed.
+    import generate_policy_briefs as gpb
+    import os
+    day = dt.datetime.now(dt.timezone.utc).astimezone(ar.DENVER).date().isoformat()
+    title = 'Governor Polis, Department of Local Affairs Announced Accessory Dwelling Unit Grants to Build More Housing'
+    prior = {'items': [
+        {'agency': 'DOLA', 'source': 'DOLA press releases', 'title': title, 'kind': 'release',
+         'link': 'https://example.com/dola/adu-grants', 'date': day, 'date_basis': 'first_seen'},
+        {'agency': 'Governor', 'source': 'Governor news', 'title': title, 'kind': 'release',
+         'link': 'https://example.com/governor/adu-grants', 'date': day, 'date_basis': 'first_seen'}]}
+    os.environ['NEWS_AGENCY_OFFLINE'] = '1'
+    try:
+        out, _, _ = gpb.with_agency_releases([], gpb.load_geographies(), prior)
+    finally:
+        del os.environ['NEWS_AGENCY_OFFLINE']
+    hits = [s for s in out if gpb.norm_title(s['title']) == gpb.norm_title(title)]
+    assert len(hits) == 1
+    assert [a['link'] for a in hits[0]['also']] == ['https://example.com/governor/adu-grants']
 
 def test_today_top_needs_a_housing_headline_and_counts_one_story_once():
     now = dt.datetime(2026, 11, 17, 6, tzinfo=dt.timezone.utc)

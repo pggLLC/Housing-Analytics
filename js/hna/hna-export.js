@@ -1359,7 +1359,7 @@
           });
           return out;
         })(),
-        unitsNeededLabel:    'Net new units needed (negative = surplus)',
+        unitsNeededLabel:    'Net new units needed (negative = fewer than today)',
         unitsNeeded:         _elText('statUnitsNeed'),
         netMigration:        _elText('statNetMig'),
         // Structure-type composition (% of structures) + vacancy
@@ -1686,7 +1686,7 @@
       ['% Multifamily (5+ unit structures)',     fmtPct(d.housingStock.pctMultifamily)],
       ['% Single-Family Detached',               fmtPct(d.housingStock.pctSfDetached)],
       ['% 2-4 Unit Structures',                  fmtPct(d.housingStock.pct2to4Units)],
-      ['Net new units needed (negative = surplus)', stockText('unitsNeeded')],
+      ['Net new units needed (negative = fewer than today)', stockText('unitsNeeded')],
       ['Net Migration (20-year)',                stockText('netMigration')],
       ['Projected Population (20-year)',         fmtNum(d.housingStock.population20yr)],
       ['', ''],
@@ -2057,7 +2057,20 @@
     var get = function (u) {
       return fetch(u, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     };
-    var got = await Promise.all([get('data/hna/projections/' + g + '.json'), get('data/hna/summary/' + g + '.json'), _loadGapFiles()]);
+    // The complete 10-year count (Codex P1, HA #3391) needs the shared engine hub/hna-dola.js, which the place page
+    // loads; a page without it loads it here, so the PDF and the page count the same way.
+    var dola = function () {
+      if (typeof window === 'undefined') return Promise.resolve(null);
+      if (window.LabHnaDola && window.LabHnaDola.tenYear) return Promise.resolve(window.LabHnaDola);
+      return new Promise(function (res) {
+        var s = document.createElement('script'); s.src = 'hub/hna-dola.js';
+        s.onload = function () { res(window.LabHnaDola && window.LabHnaDola.tenYear ? window.LabHnaDola : null); };
+        s.onerror = function () { res(null); }; document.head.appendChild(s);
+        setTimeout(function () { res(window.LabHnaDola && window.LabHnaDola.tenYear ? window.LabHnaDola : null); }, 8000);
+      });
+    };
+    var got = await Promise.all([get('data/hna/projections/' + g + '.json'), get('data/hna/summary/' + g + '.json'), _loadGapFiles(),
+      get('data/hna/vacancy-status.json'), get('data/hna/chas_affordability_gap.json'), get('data/hna/lihtc/' + g + '.json'), dola()]);
     var proj = got[0], summ = got[1], gr = _gapRecordFor(g, got[2] || undefined);
     var fin = function (x) { return typeof x === 'number' && isFinite(x); };
     var num = function (n) { return fin(n) ? Math.round(n).toLocaleString('en-US') : '—'; };
@@ -2073,12 +2086,37 @@
     var acs = (summ && summ.acsProfile) || {};
     var ownShare = hn.tenure_split && fin(hn.tenure_split.owner_share) ? hn.tenure_split.owner_share : (acs.DP04_0046PE != null && fin(Number(acs.DP04_0046PE)) ? Number(acs.DP04_0046PE) / 100 : null);
     var noRep = lost10 == null ? ' The replacement estimate is not published for ' + short + ', so this counts growth only.' : '';
-    if (grow10 != null) {
+    // The same four-part count as the place page's summary (hub/place-brief.js): growth, today's shortage, homes that
+    // wear out and tax credit rent limits that may end, each split into rentals and owner homes its own way.
+    var D = got[6], ts = hn.tenure_split || {}, T = null;
+    if (D && grow10 != null) {
+      var vacF = got[3], chasF = got[4], lih = got[5];
+      T = D.tenYear({ series: ts.incremental_units_needed_tenure_adjusted, baseYear: proj && proj.baseYear, replacement: (hn.replacement || {}).cumulative_units,
+        ownerShare: ts.owner_share, profile: acs, vac: vacF && vacF.geographies ? vacF.geographies[g] || null : null,
+        chas: chasF && chasF.counties ? chasF.counties[g] || null : null,
+        credits: lih && lih.features ? D.rentLimitsEnding(lih.features, null, 2026, 2036) : null, from: 2026, to: 2036 });
+      if (T && !T.parts.growth) T = null;
+    }
+    if (T) {
+      var P = T.parts, bits = [];
+      if (!P.growth.decline) bits.push(num(P.growth.total) + ' for new households');
+      if (P.shortToday) bits.push(num(P.shortToday.total) + ' short today');
+      if (P.wearOut) bits.push(num(P.wearOut.total) + ' to replace homes that wear out');
+      if (P.rentLimits && P.rentLimits.total > 0) bits.push(num(P.rentLimits.total) + ' tax credit rentals whose rent limits may end');
+      var parts = bits.length > 1 ? bits.slice(0, -1).join(', ') + ' and ' + bits[bits.length - 1] : bits.join('');
+      var miss = { growth: 'growth', shortToday: 'today’s shortage', wearOut: 'homes that wear out', rentLimits: 'tax credit rent limits that may end' };
+      var missTxt = T.missing.length ? ' Not counted, because its file did not load: ' + T.missing.map(function (k) { return miss[k]; }).join(', ') + '.' : '';
+      out.push(P.growth.decline
+        ? { kind: '', head: short + '’s forecast has fewer households in 2036 than today, so growth adds no homes.',
+            body: 'About ' + about(T.total) + ' are still needed from 2026 to 2036: ' + parts + '.' + missTxt + ' (State Demography Office forecast, 2025; Census ACS 2020–2024; COHO estimate.)' }
+        : { kind: '', head: short + ' needs about ' + about(T.total) + ' more homes from 2026 to 2036.',
+            body: parts + '. About ' + about(T.renter) + ' are rentals and ' + about(T.owner) + ' owner homes.' + missTxt + ' (State Demography Office forecast, 2025; Census ACS 2020–2024; COHO estimate.)' });
+    } else if (grow10 != null) {
       out.push(grow10 < 0
         ? { kind: '', head: short + '’s forecast has fewer households in 2036 than today, so growth adds no homes.',
             body: (lost10 != null ? 'About ' + about(lost10) + ' homes will still need replacing as they wear out' : noRep.trim()) + ' (State Demography Office forecast, 2025; COHO estimate).' }
-        : { kind: '', head: short + ' needs about ' + about(need10) + ' more homes from 2026 to 2036.',
-            body: num(grow10) + ' for new households' + (lost10 != null ? ' and ' + num(lost10) + ' to replace homes that wear out.' : '.' + noRep) +
+        : { kind: '', head: short + ' needs about ' + about(need10) + ' more homes from 2026 to 2036 for growth and homes that wear out.',
+            body: 'Today’s shortage and tax credit rent limits that may end are not in this figure, because the counting file did not load; the place page adds them. ' + num(grow10) + ' for new households' + (lost10 != null ? ' and ' + num(lost10) + ' to replace homes that wear out.' : '.' + noRep) +
               (ownShare != null ? ' If new households own and rent as today’s do, that is about ' + about(need10 * ownShare) + ' owner homes and ' + about(need10 * (1 - ownShare)) + ' rental homes.' : '') +
               ' (State Demography Office forecast, 2025; COHO estimate.)' });
     }
@@ -2638,7 +2676,7 @@
       drawStatGrid([
         pdfStock('Baseline housing units', 'baselineUnits', 'DP04 total'),
         pdfStock('Target vacancy rate', 'targetVacancyRate', 'Policy target'),
-        pdfStock('Net new units needed', 'unitsNeeded', _elText('statUnitsNeedBasis') || 'Negative = surplus'),
+        pdfStock('Net new units needed', 'unitsNeeded', _elText('statUnitsNeedBasis') || 'Negative = fewer homes than today'),
         { label: '% multifamily',           value: data.housingStock.pctMultifamily != null ? data.housingStock.pctMultifamily + '%' : null, sub: 'DP04 structure' },
         { label: '% single-family detached', value: data.housingStock.pctSfDetached != null ? data.housingStock.pctSfDetached + '%' : null, sub: 'DP04 structure' },
         { label: 'Renters cost-burdened ≥30%', value: data.snapshot.rentBurden30Plus, sub: 'CHAS or DP04' },

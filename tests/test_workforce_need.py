@@ -188,3 +188,31 @@ def test_place_flows_share_the_lodes_year_of_the_other_inputs():
     od_year = load('data/hna/place-od-flows.json')['meta']['year']
     assert od_year == AUX['year'], f'place flows LODES {od_year}, aux/WAC {AUX["year"]}'
     assert any(p.get('present_incommuter_need') for p in WN['places'].values()), 'no place has a figure'
+
+
+def test_jobs_held_by_workers_55_and_older():
+    """CA03 from the all-jobs (JT00) WAC file: jobs held by workers aged 55
+    or older, shown beside the 10-year need and never added to it. Every
+    county and place carries a whole count no larger than its all-jobs
+    total, and the statewide share sits in the range LODES has reported."""
+    jobs = age = 0
+    for book in ('wac_primary_counties', 'wac_primary_places'):
+        for gid, w in AUX[book].items():
+            n = w.get('all_jobs_age55plus')
+            assert isinstance(n, int) and 0 <= n <= w['all_jobs'], gid + ': bad 55+ job count'
+            if book == 'wac_primary_counties':
+                jobs += w['all_jobs']
+                age += n
+    assert 0.15 < age / jobs < 0.35, 'statewide 55+ share %.3f is out of range' % (age / jobs)
+    assert any('CA03' in f for f in AUX['wac_fields']), 'the 55+ field is not described'
+
+
+def test_jobs_here_absent_is_null_with_reason():
+    """A place with no LODES WAC record has null jobs figures and says why;
+    a place with figures carries no reason."""
+    for gid, rec in list(WN['counties'].items()) + list(WN['places'].items()):
+        if rec['jobs_here'] is None:
+            assert rec['jobs_here_age55plus'] is None and rec.get('jobs_here_unavailableReason'), gid
+        else:
+            assert rec['jobs_here_unavailableReason'] is None, gid
+            assert 0 <= rec['jobs_here_age55plus'] <= rec['jobs_here'], gid
