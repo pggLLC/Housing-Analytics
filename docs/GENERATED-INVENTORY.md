@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-17T11:59:17.126Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-17T21:35:55.823Z. Do not edit by hand.
 
 ---
 
@@ -37,13 +37,13 @@
 | `data-map-browser.html` | Data Map · Geographic Datasets · COHO Analytics | 85.3 KB |
 | `data-review-hub.html` | Data Trust Center | COHO Analytics | 39.8 KB |
 | `data-status.html` | Data Status | COHO Analytics | 25.3 KB |
-| `deal-calculator.html` | Deal calculator | COHO Analytics | 83.3 KB |
+| `deal-calculator.html` | Deal calculator | COHO Analytics | 85.1 KB |
 | `deal-hub.html` | Build a deal · COHO Analytics | 13.8 KB |
 | `deal-market-analysis.html` | Full market study | COHO Analytics | 9.5 KB |
 | `deal-reference.html` | Deal reference | COHO Analytics | 17.1 KB |
 | `deal-summary.html` | Deal Summaries | COHO Analytics | 2.5 KB |
 | `economic-dashboard.html` | Economic Dashboard | COHO Analytics | 96.7 KB |
-| `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 83.3 KB |
+| `for-sale-calculator.html` | For-sale deal calculator | COHO Analytics | 85.1 KB |
 | `for-sale-market-study.html` | Full for-sale market study | COHO Analytics | 9.4 KB |
 | `green-building-guide.html` | Green Building in a Colorado Deal | COHO Analytics | 16.9 KB |
 | `help-for-homebuyers.html` | Help for homebuyers | COHO Analytics | 6.0 KB |
@@ -2261,7 +2261,7 @@
 | `test/deal-calculator-member-place.test.mjs` | 8.9 KB |
 | `test/deal-calculator-mode-first.test.mjs` | 6.0 KB |
 | `test/deal-calculator-page-forward.test.mjs` | 4.9 KB |
-| `test/deal-calculator-phone-quick.test.mjs` | 14.4 KB |
+| `test/deal-calculator-phone-quick.test.mjs` | 15.5 KB |
 | `test/deal-calculator-rent-link.test.js` | 5.8 KB |
 | `test/deal-calculator-shell.test.mjs` | 13.4 KB |
 | `test/deal-calculator-working-place.test.mjs` | 19.3 KB |
@@ -2272,7 +2272,7 @@
 | `test/deal-engine-golden.test.js` | 10.5 KB |
 | `test/deal-engine-rent-cut-floor.test.js` | 3.2 KB |
 | `test/deal-engine-signed-rent-growth.test.js` | 3.5 KB |
-| `test/deal-engine-surfaces.test.js` | 14.1 KB |
+| `test/deal-engine-surfaces.test.js` | 16.2 KB |
 | `test/deal-engine.test.js` | 8.4 KB |
 | `test/deal-file-lender-parity.test.js` | 16.5 KB |
 | `test/deal-file.test.mjs` | 16.4 KB |
