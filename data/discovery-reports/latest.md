@@ -1,6 +1,6 @@
 # Data Source Discovery Report
 
-**Scan timestamp:** 2026-12-16T17:55:16.863Z
+**Scan timestamp:** 2026-12-17T14:17:08.114Z
 
 ## Summary
 
@@ -34,16 +34,16 @@
 - `data/affordable-housing/property-aliases.json` (1 KB)
 - `data/affordable-housing/property-websites.json` (31 KB)
 - `data/affordable-housing/regrid-parcels-by-place.json` (1 KB)
-- `data/alerts/alerts_archive.json` (4481 KB)
+- `data/alerts/alerts_archive.json` (4615 KB)
 - `data/alerts/outlet-decisions.json` (6 KB)
 - `data/alerts/outlet-register.json` (31 KB)
-- `data/alerts/outlet-review.json` (36 KB)
+- `data/alerts/outlet-review.json` (38 KB)
 - `data/alerts/owner-news.json` (0 KB)
 - `data/amenities/parks_co.geojson` (1247 KB)
 - `data/amenities/transit_stops_co.geojson` (2342 KB)
 - `data/amenities/transit_stops_statewide_co.geojson` (3877 KB)
 - `data/audit/chfa-qap-watch.json` (3492 KB)
-- `data/audit/funding-watch.json` (716 KB)
+- `data/audit/funding-watch.json` (715 KB)
 - `data/audit/quarantine-candidates.json` (0 KB)
 - `data/audit/upstream-vintage-watch.json` (1 KB)
 - `data/benchmarks/str-license-counts.json` (6 KB)
@@ -230,7 +230,7 @@
 - `data/derived/market-analysis/neighborhood_access.json` (3961 KB)
 - `data/derived/market-analysis/site_opportunities.json` (9 KB)
 - `data/derived/market-analysis/subsidy_layers.json` (2 KB)
-- `data/discovery-reports/latest.json` (304 KB)
+- `data/discovery-reports/latest.json` (305 KB)
 - `data/entitled-land/findings.json` (2 KB)
 - `data/environmental/epa-superfund-co.json` (333 KB)
 - `data/environmental/fema-flood-co.geojson` (2 KB)
@@ -1948,7 +1948,7 @@
 - `data/policy/green-building.json` (58 KB)
 - `data/policy/homeownership-programs.json` (33 KB)
 - `data/policy/housing-events-curated.json` (3 KB)
-- `data/policy/housing-events.json` (147 KB)
+- `data/policy/housing-events.json` (146 KB)
 - `data/policy/housing-policy-scorecard.json` (179 KB)
 - `data/policy/housing-roll-calls.json` (6 KB)
 - `data/policy/hud-state-median-family-income.json` (1 KB)
@@ -1992,11 +1992,11 @@
 - `data/policy/unit-size-standards.json` (5 KB)
 - `data/policy/vacancy-tax.json` (46 KB)
 - `data/policy/where-to-build-context.json` (34 KB)
-- `data/policy_briefs.json` (1009 KB)
+- `data/policy_briefs.json` (1002 KB)
 - `data/policy_briefs_curated.json` (457 KB)
 - `data/polymarket-curated.json` (6 KB)
 - `data/polymarket-data.json` (19 KB)
-- `data/polymarket-history.json` (285 KB)
+- `data/polymarket-history.json` (287 KB)
 - `data/processed/co_county_housing_indicators.geojson` (447 KB)
 - `data/processed/rent_burden_crosscheck.json` (648 KB)
 - `data/provenance/deal-calculator.json` (3 KB)
@@ -2023,7 +2023,7 @@
 
 - undefined — 285 days since last update
 - undefined — 285 days since last update
-- undefined — 318 days since last update
-- undefined — 292 days since last update
-- undefined — 290 days since last update
-- undefined — 296 days since last update
+- undefined — 319 days since last update
+- undefined — 293 days since last update
+- undefined — 291 days since last update
+- undefined — 297 days since last update
