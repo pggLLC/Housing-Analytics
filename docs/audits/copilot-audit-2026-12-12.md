@@ -15,6 +15,7 @@
 
 ## Run log
 
+- 2026-12-17 08:04–08:06 UTC — CP-R602, `Where the money goes`, rendered in isolated phone and desktop contexts at 390×844 and 1280×900 on live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (version checked 08:06 UTC). Both showed the H1 and full page without document overflow. The page states awards from CHFA/OEDIT/DOLA for 2023–2026: 42,454 homes across 561 awards in 42 of 64 counties, $198 per resident in grants and loans, and 7.2 homes per 1,000 residents; it dates its source line 2026-11-17. Disclosures say DOLA lists are partial, land-banking counts are estimates, 67 awards without a home count are excluded, and projects funded by multiple agencies count under each. The visible CHFA agency filter worked on desktop and changed the figure to 11,467 homes. Publisher records and financial claims were not independently verified; newcomer clarity remains unscored. No finding assigned.
 - 2026-12-17 07:44–08:01 UTC — CP-R533, fresh landing contexts at 390×844 and 1280×900, live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`. Both previews displayed “Preservation inventory” and the public “Open Preservation inventory” action. On phone, clicking reached `/opportunities-hub.html#/opportunity/preservation` and one snapshot showed the “Homes at risk” H1, but the next snapshot timed out and the tab later appeared crashed. On desktop, the click timed out and the selected tab later showed `about:blank` with no `main`. The destination check is blocked by browser-context instability; do not infer a site defect or a successful route. No claim/source, interaction or page-quality score assigned.
 - 2026-12-17 07:42 UTC — CP-R594 reconciled to CP-R531’s existing same-build observation rather than reopening the same destination. CP-R531’s visible “Open Land value” action already loaded the exact `opportunities-hub.html#/opportunity/land-value` destination in fresh 390×844 and 1280×900 contexts on build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`; its live figure and source accuracy remain unverified. CP-R594 is marked partial for this identical final destination, not a second independent page observation.
 - 2026-12-17 07:38–07:42 UTC — CP-R601, fresh public contexts at 390×844 and 1280×900, live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`. “How Colorado’s tax credit deals have changed” rendered at both widths without document overflow. It says 926 properties in CHFA’s current monitoring list were allocated 1987–2025 and explicitly warns early periods omit properties no longer monitored; other claims include a median of 36 to 72 homes per property, 99 of 219 properties with state credit in 2020–25, and Novogradac’s combined Colorado credit price of $0.81 in 2026-Q2. The page itself gives CHFA/Novogradac context but source details are collapsed and no publisher records were checked. No full factual review, newcomer test, action-link test or finding score assigned. Desktop direct-navigation tool call timed out at 60 seconds; subsequent tab listing and rendered snapshot showed the expected page.
@@ -1615,7 +1616,7 @@ The Home header inventory above lists 72 unique internal destinations. Thirteen 
 | CP-R599 | `https://cohoanalytics.com/opportunities-hub.html#/opportunity/portfolio` | Explore landing | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
 | CP-R600 | `https://cohoanalytics.com/opportunities-hub.html#/opportunity/land-banking` | Explore landing | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
 | CP-R601 | `https://cohoanalytics.com/policy-hub.html#/tax-credit-history` | Explore landing | Partial: page explains how Colorado tax-credit properties changed by deal size, financing, preservation, population served, affordability and geography; it cautions that early years omit properties no longer monitored. | Partial: displays 926 monitored properties allocated 1987–2025, median deal size 36 to 72 homes, 99/219 state-credit properties in 2020–25, and a $0.81 combined 9%/4% Colorado price for 2026-Q2. CHFA and Novogradac context is visible, but source folds were not opened and publisher data not checked. | n/a: property allocations and AMI limits, not household renter/owner cost comparison | not checked: a first-time visitor was not asked | Partial: 390×844 rendered the title and content; document width matched viewport | Partial: 1280×900 rendered the title and content; document width matched viewport | none assigned; source details and all consequential figures require independent verification | 17 Dec 07:38–07:42 UTC; live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` at both widths; desktop direct-navigation call timed out at 60s but tab list and rendered snapshot showed intended route. No full claim/source or action review. |
-| CP-R602 | `https://cohoanalytics.com/policy-hub.html#/money` | Explore landing | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
+| CP-R602 | `https://cohoanalytics.com/policy-hub.html#/money` | Data | Partial: “Where the money goes” shows Colorado housing awards by agency and region for 2023–2026. | Partial: displays 42,454 homes across 561 awards in 42/64 counties, $198 per resident in grants and loans, and 7.2 homes per 1,000 residents; source line dated 2026-11-17. DOLA partiality, estimated land-banking counts, omitted 67 awards without home counts, and overlapping multi-agency project counts are disclosed. Publisher records and claim accuracy not checked. | n/a: award data, not a renter/owner household comparison | not checked: no first-time visitor asked | Partial: 390×844; heading and award summary rendered, document width 390px | Partial: 1280×900; heading and award summary rendered, document width 1280px; CHFA filter changed displayed homes to 11,467 | none assigned; source accuracy and financial claims remain unverified | 17 Dec 08:04–08:06 UTC; isolated contexts, live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`, verified 08:06 UTC. CHFA agency filter tested on desktop. |
 | CP-R603 | `https://cohoanalytics.com/deal-hub.html#/equity-pricing` | Tool | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
 | CP-R604 | `https://cohoanalytics.com/policy-hub.html#/guide/cra-pricing` | Guide | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
 | CP-R605 | `https://cohoanalytics.com/policy-hub.html#/guide/lihtc-basics` | Guide | unclear: destination not assessed | not checked | not checked | not checked | not checked | not checked | not checked | not checked: header target inventory only |
@@ -1653,8 +1654,8 @@ Counts are **pass / fail / n/a / not checked**, from the five scored columns of 
 
 | Family | Rows | Sources | Basis | Newcomer clarity | Standard 390 | Standard 1280 |
 |---|---:|---|---|---|---|---|
-| Data | 9 | 0/0/1/8 | 0/0/1/8 | 0/1/0/8 | 0/0/0/9 | 0/0/0/9 |
-| Explore landing | 25 | 0/0/1/24 | 0/0/1/24 | 1/0/0/24 | 0/1/0/24 | 0/1/0/24 |
+| Data | 10 | 0/0/1/9 | 0/0/2/8 | 0/1/0/9 | 0/0/0/10 | 0/0/0/10 |
+| Explore landing | 24 | 0/0/1/23 | 0/0/1/23 | 1/0/0/23 | 0/1/0/23 | 0/1/0/23 |
 | Guide | 21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 |
 | Home | 2 | 0/0/0/2 | 0/1/0/1 | 1/0/0/1 | 0/1/0/1 | 0/0/0/2 |
 | Housing help | 3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 |
@@ -1664,7 +1665,7 @@ Counts are **pass / fail / n/a / not checked**, from the five scored columns of 
 | Research brief | 23 | 0/0/0/23 | 0/0/1/22 | 0/0/0/23 | 0/0/0/23 | 0/0/0/23 |
 | Step page | 4 | 0/0/0/4 | 0/0/0/4 | 0/0/0/4 | 0/1/0/3 | 0/1/0/3 |
 | Tool | 20 | 0/0/0/20 | 0/0/0/20 | 1/2/0/17 | 0/0/0/20 | 0/0/0/20 |
-| **Total** | **633** | **0/0/2/631** | **0/1/5/627** | **3/15/0/615** | **0/4/0/629** | **0/3/0/630** |
+| **Total** | **633** | **0/0/2/631** | **0/1/6/626** | **3/15/0/615** | **0/4/0/629** | **0/3/0/630** |
 
 #### Worst and best for a newcomer — provisional, only among pages with clarity evidence
 
@@ -1871,7 +1872,7 @@ The brief asks to follow a member link to sign-in in J11 but also excludes the m
 
 # PARTIAL AUDIT
 
-17 December 2026 · live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (version check 06:58 UTC; built 16 December 18:00:28 UTC).
+17 December 2026 · live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (version check 08:06 UTC; built 16 December 18:00:28 UTC).
 
 ## 0. Capability disclosure
 
@@ -1903,7 +1904,7 @@ Readiness is **partial, not complete**. The latest J9 Home-to-help observations 
 | Step pages and tools | limited J3, J4/J8 journey and calculator samples | partial | partial | partial | J3 sharing and exports, J5/J6 comparison remain incomplete; J4/J8 scenario handoffs and next-action visibility were checked. |
 | Housing help and guides | renter and homebuyer samples, plus J9 Home-start paths | partial | partial | partial | Full-page guidance, program verification and remaining guide checks remain incomplete. |
 | News, calendar and research | limited live samples | partial | partial | partial | External sources and remaining pages remain incomplete. |
-| Data, Explore and legal | limited samples | partial | partial | partial | Remaining routes, folds and links remain incomplete. |
+| Data, Explore and legal | limited samples; CP-R602 rendered | partial | partial | partial | Remaining routes, source verification, folds and links remain incomplete. |
 | Journeys | 80 rows retained | 3 pass / 23 fail / 0 n/a / 14 not checked | 17 pass / 10 fail / 0 n/a / 13 not checked | partial | J1/J2/J4/J8/J9 next-action or handoff failures, two J3 utility-status discrepancies and three J6 export failures; 27 rows remain not checked. |
 
 Across the 80 unique journey rows (excluding the combined placeholder), the reconciled total is **20 pass / 33 fail / 0 n/a / 27 not checked**. The per-width counts above sum to these totals.
@@ -1979,8 +1980,8 @@ The retained page table contains 633 rows. From the retained row counts:
 
 | Family | Rows | Sources pass/fail/n/a/not checked | Basis pass/fail/n/a/not checked | Newcomer pass/fail/n/a/not checked | 390 pass/fail/n/a/not checked | 1280 pass/fail/n/a/not checked |
 |---|---:|---|---|---|---|---|
-| Data | 9 | 0/0/1/8 | 0/0/1/8 | 0/1/0/8 | 0/0/0/9 | 0/0/0/9 |
-| Explore landing | 25 | 0/0/1/24 | 0/0/1/24 | 1/0/0/24 | 0/1/0/24 | 0/1/0/24 |
+| Data | 10 | 0/0/1/9 | 0/0/2/8 | 0/1/0/9 | 0/0/0/10 | 0/0/0/10 |
+| Explore landing | 24 | 0/0/1/23 | 0/0/1/23 | 1/0/0/23 | 0/1/0/23 | 0/1/0/23 |
 | Guide | 21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 |
 | Home | 2 | 0/0/0/2 | 0/1/0/1 | 1/0/0/1 | 0/1/0/1 | 0/0/0/2 |
 | Housing help | 3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 |
@@ -1990,7 +1991,7 @@ The retained page table contains 633 rows. From the retained row counts:
 | Research brief | 23 | 0/0/0/23 | 0/0/1/22 | 0/0/0/23 | 0/0/0/23 | 0/0/0/23 |
 | Step page | 4 | 0/0/0/4 | 0/0/0/4 | 0/0/0/4 | 0/1/0/3 | 0/1/0/3 |
 | Tool | 20 | 0/0/0/20 | 0/0/0/20 | 1/2/0/17 | 0/0/0/20 | 0/0/0/20 |
-| **Total** | **633** | **0/0/2/631** | **0/1/5/627** | **3/15/0/615** | **0/4/0/629** | **0/3/0/630** |
+| **Total** | **633** | **0/0/2/631** | **0/1/6/626** | **3/15/0/615** | **0/4/0/629** | **0/3/0/630** |
 
 Worst observed newcomer samples: Data landing self-link, Buyer market check zero claim, Opportunity Finder cap, News misclassification, Lake City acronym, and rural place acronym/pressure presentations.
 
@@ -2033,6 +2034,7 @@ Acceptance is two-width browser rendering plus the existing test suite. No imple
 - J11: complete public-boundary member context at both widths. The audit stops before opening the member site or sign-in page.
 - 18 fixture hubs: complete folds and source/basis reviews; the previously missing Arapahoe and Two Buttes first screens are now sampled.
 - Full render/source review of most of 633 page rows.
+- CP-R602: publisher records and financial-claim accuracy remain unverified; newcomer clarity was not tested. Its visible route, dated source label and one agency filter were observed only.
 - Remaining town profiles beyond fixture/template sampling.
 - Historical baseline browser rendering and independently verified live improvement direction.
 - Member and sign-in pages, which are out of scope.
