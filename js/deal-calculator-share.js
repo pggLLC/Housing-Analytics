@@ -731,10 +731,38 @@
     });
   }
 
+  // The CSV's leading rows, in the same four columns (audit CP-J01, 17 Dec 2026: a saved CSV named no place, no
+  // input and no source, so it could not be tied to a deal or a date). The place, the deal type and when it was made;
+  // every input the deal file holds; and each dated source the inputs were read from. The output rows follow,
+  // unchanged, so a reader keyed on the metric column finds every one where it was.
+  function contextRows(snapshot) {
+    var sel = document.getElementById('dc-county-select');
+    var county = sel && sel.selectedIndex > 0 ? sel.value : '';
+    var rows = [
+      ['context.place', county, _reportPlace(), county ? '' : 'No county picked.'],
+      ['context.dealType', snapshot.dealMode, snapshot.dealMode === 'ownership' ? 'For-sale ownership deal' : 'Rental (LIHTC) deal', ''],
+      ['context.exportedAt', snapshot.exportedAt, new Date(snapshot.exportedAt).toLocaleString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }), ''],
+      ['context.link', snapshot.url, 'Opens this deal in the calculator', '']
+    ];
+    Object.keys(snapshot.inputs).forEach(function (key) {
+      var el = document.getElementById('dc-' + key), shown = '';
+      if (el && el.tagName === 'SELECT' && el.selectedIndex > -1 && el.options[el.selectedIndex]) shown = el.options[el.selectedIndex].text.replace(/\s+/g, ' ').trim();
+      rows.push(['input.' + key, snapshot.inputs[key], shown, '']);
+    });
+    var meta = snapshot.reportMeta || {};
+    (meta.sources || []).forEach(function (src, i) {
+      var dated = [src.vintage, src.effectiveDate ? 'effective ' + src.effectiveDate : '', src.geography].filter(Boolean).join(' · ');
+      rows.push(['source.' + (i + 1), src.sourceUrl || '', [src.source, dated].filter(Boolean).join(' · ') +
+        (src.fields && src.fields.length ? ' (used for: ' + src.fields.map(function (x) { return x.definition; }).join('; ') + ')' : ''),
+        src.vintage || src.effectiveDate ? '' : 'The source gives no date.']);
+    });
+    if (meta.unavailableReason) rows.push(['source.unavailable', '', '', meta.unavailableReason]);
+    return rows;
+  }
   function buildCsv(snapshot) {
     snapshot = snapshot || buildSnapshot();
     function cell(value) { return '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"'; }
-    var rows = [['metric', 'value', 'display', 'unavailable_reason']];
+    var rows = [['metric', 'value', 'display', 'unavailable_reason']].concat(contextRows(snapshot));
     Object.keys(snapshot.outputs).forEach(function (key) {
       var output = snapshot.outputs[key];
       rows.push([key, output.value, output.display, output.unavailableReason]);
