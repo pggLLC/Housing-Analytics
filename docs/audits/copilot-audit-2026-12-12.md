@@ -15,6 +15,7 @@
 
 ## Run log
 
+- 2026-12-17 03:48–03:50 UTC — J7 partial phone and desktop checks in returning `j3-phone-dec17` and `j3-desktop-dec17`, 390×844 and 1280×900, live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`. Returning Home from the Salida calculator retained Salida and displayed continuation links; the phone Pueblo sample began at y=853, the desktop link at y=765. Clicking each public `town=0862000` link changed both the header and Home heading to Pueblo. These contexts followed J3, not J1; J7's remaining visible-link and input checks remain unscored. The available browser tool exposes individual actions, not a multi-context batch runner; no external automation or permission bypass was used.
 - 2026-12-17 03:46–03:47 UTC — J5 phone checkpoint, `j3-phone-dec17` at 390×844, live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`: the public full-calculator Copy link button was clicked for the $18,000,000 / 65-home Salida scenario; the address bar changed to a serialized calculator URL. Reading the browser clipboard was **BLOCKED**: the tool returned “The user rejected this tool call. User feedback: Denied by user.” No clipboard read or exact copied-link round trip was performed, and neither J5 row is scored as checked.
 - 2026-12-17 03:44–03:45 UTC — J3 desktop `j3-desktop-dec17`, 1280×900, live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`: clicked the public quick estimate’s full-pro-forma link with its default Salida scenario and expanded the full input lines. Quick had “Owner pays all” selected; the full operating budget said “Utilities in rent: not set.” Its expense summary showed $5,400/home/year ($450/month). CP-J07 now observed at both widths, with different scenarios; no financial effect inferred. The J3 desktop handoff row is fail; other unchecked requirements remain open.
 - 2026-12-17 03:38–03:40 UTC — J3 phone, same `j3-phone-dec17` and 390×844, live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`: expanded the public full-calculator lines after the quick-to-full handoff. Quick showed “Owner pays all” selected; the full operating budget instead said “Utilities in rent: not set” and directed the visitor to set who pays utilities in the Full market study. Full operating expenses were $7,800/home/year, $9,050 including $900 tax and $350 reserve; the gap remained $1,931,085. CP-J07 records the conflicting handoff state, not a proven calculation error. J3 phone full-handoff row: fail; desktop and remaining assumptions remain unchecked.
@@ -340,6 +341,10 @@ These are partial observations, not a complete journey. On 12 December at 16:40�
 | J7 | Follow a different place with `town=` | 1280 | Same returning context | not checked | Pueblo | Direct entry displayed Pueblo after Lake City. | Visible-link entry, inputs and next action not checked. | none |
 
 On 13 Dec 2026 04:02–04:08 UTC, fresh phone context `audit-j7-phone-0402` and fresh desktop context `audit-j7-desktop-0405` each began at Home. Searched for Salida, selected it, opened Needs assessment, then used the step bar (on phone, “All 5 steps”) to reach Market check, Deal calculator and Recommendation. Closed that page, then opened Home in a new tab of the same context. In each returning context, direct entry of `deal-hub.html#/market?g=0828745` displayed “Rental market check: Fruita”; `housing-needs-assessment.html?geoid=0842330` redirected to the Lake City place hub and displayed Lake City; and `#/?town=0862000` displayed Pueblo and “Working on: Pueblo.” The addresses were tested sequentially, so the latter two did not necessarily start with Salida as the stored place. These observations do not establish the full J7 pass criteria. Exact live commit unconfirmed.
+
+On 17 Dec 03:48–03:49 UTC, returning phone context `j3-phone-dec17` returned from the public full calculator to Home at 390×844. The header retained “Working on: Salida” and Home showed the Salida continuation links at y=738–814; the public Pueblo sample link began at y=853, below the viewport. Clicking that link opened `#/?town=0862000`, with the header and heading both showing Pueblo. This context followed J3 rather than J1, and its `g=` and `geoid=` handoffs and input retention were not checked; J7 rows remain unscored.
+
+On 17 Dec 03:49–03:50 UTC, returning desktop context `j3-desktop-dec17` returned from the public full calculator to Home at 1280×900. The Salida continuation links appeared at y=674–739 and the Pueblo sample link at y=765–785. Clicking the latter opened `#/?town=0862000`, and both the header and Home heading showed Pueblo. As on phone, this followed J3 rather than J1 and does not complete the other J7 requirements.
 
 **J6 saved-file follow-up (actual downloads, one saved copy per filename):**
 
@@ -1706,7 +1711,7 @@ The brief asks to follow a member link to sign-in in J11 but also excludes the m
 
 # PARTIAL AUDIT
 
-17 December 2026 · live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (version check 03:47 UTC; built 16 December 18:00:28 UTC).
+17 December 2026 · live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (version check 03:50 UTC; built 16 December 18:00:28 UTC).
 
 ## 0. Capability disclosure
 
