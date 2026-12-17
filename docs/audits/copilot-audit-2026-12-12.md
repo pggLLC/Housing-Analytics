@@ -15,6 +15,7 @@
 
 ## Run log
 
+- 2026-12-17 06:46–06:48 UTC — J6 deal-file export follow-up at 390×844 and 1280×900, fresh isolated contexts; live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (version checked 06:47 UTC). At each width, selected inputs and headline outputs in the downloaded JSON matched the visible Salida scenario; its URL identifies GEOID `0867280` and Chaffee County `08015`. Three source records were present. Full input-by-input and source accuracy checks remain incomplete; no journey score changed.
 - 2026-12-17 06:40 UTC — CP-R479 Two Buttes static profile at 390×844 and 1280×900, fresh isolated contexts; last checked live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (06:36 UTC). Captured rendered household basis and source disclosure; independent sources, fold and full scoring remain unchecked.
 - 2026-12-17 06:38–06:39 UTC — CP-R066 Laird static profile review at 390×844 and 1280×900, fresh isolated contexts; last checked live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (06:36 UTC). Captured rendered household basis and AMI fold; independent sources and full scoring remain unchecked. Restored adjacent CP-R065/CP-R066 table rows after the previous checkpoint accidentally separated them.
 - 2026-12-17 06:36–06:37 UTC — CP-R065 Arapahoe static profile review at 390×844 and 1280×900, fresh isolated contexts; live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (checked 06:36 UTC). Captured rendered household bases, sources and AMI disclosure; full viewport standards and independent source verification remain unchecked.
@@ -350,8 +351,8 @@ These are partial observations, not a complete journey. On 12 December at 16:40�
 |---|---|---:|---|---|---|---|---|---|
 | J6 | Full calculator: export CSV | 390 | Isolated context, direct entry | fail | Salida on screen | Downloaded CSV has $20,000,000 cost and $1,597,204 gap, matching the screen; it contains no place or source information. | File cannot identify the geography or its sources. | CP-J01 |
 | J6 | Full calculator: export CSV | 1280 | Isolated context, direct entry | fail | Salida on screen | A second download has the same cost and gap; its 45 rows and four columns contain no Salida, Chaffee, county or source. | File cannot identify the geography or its sources. | CP-J01 |
-| J6 | Full calculator: download deal file | 390 | Isolated context, direct entry | not checked | Salida on screen | JSON arrived and was read: 60 homes, $20,000,000 cost, $1,597,204 gap and three source records; all inputs and source details were not compared. | Full comparison not performed. | none |
-| J6 | Full calculator: download deal file | 1280 | Isolated context, direct entry | not checked | Salida on screen | JSON arrived; full input, place and source comparison not performed for this second download. | Full comparison not performed. | none |
+| J6 | Full calculator: download deal file | 390 | Fresh isolated context, direct entry | not checked | Salida on screen | Fresh 17 Dec export: embedded link identifies GEOID `0867280` and Chaffee County `08015`; visible rental scenario settings include 60 homes, $20,000,000 cost and 9% credits. Displayed credit equity, first mortgage and $1,563,665 gap match the JSON. Three dated source records are included; not every input or source detail was checked. | Full input-by-input and source validation remain incomplete. | none |
+| J6 | Full calculator: download deal file | 1280 | Fresh isolated context, direct entry | not checked | Salida on screen | Fresh 17 Dec export repeats the selected geography, 60 homes, $20,000,000 cost, $1,563,665 gap and three source records; selected outputs match the desktop screen. | Full input-by-input and source validation remain incomplete. | none |
 | J6 | Full calculator: Download PDF | 390 | Isolated context, direct entry | not checked | Salida on screen | Download arrived; this width's file was not fully checked. | File content and sources not verified. | none |
 | J6 | Full calculator: Export PDF | 390 | Isolated context, direct entry | not checked | Salida on screen | Download arrived; this width's file was not fully checked. | File content and sources not verified. | none |
 | J6 | Full calculator: Download PDF | 1280 | Isolated context, direct entry | not checked | Salida on screen and first PDF page | First page shows Salida, 60 homes, $20,000,000 cost and $1,597,204 gap. | Remaining pages, inputs and sources not verified. | none |
@@ -384,6 +385,8 @@ On 17 Dec 03:49–03:50 UTC, returning desktop context `j3-desktop-dec17` return
 | Place-summary PDF | In the six-page saved file, the 260-home shortfall on page 2 matches the recorded place screen for renters up to 80% of area median income. The figure names HUD CHAS 2019–2023. Page 1 confirms the renter-cost/all-household-income mismatch in CP-J02. | Complete side-by-side comparison from both widths. |
 
 This follow-up cannot link each saved copy to a specific viewport. It is an export-content check, not a rendered or responsive check. The three recorded J6 failures and remaining not-checked scores are unchanged.
+
+On 17 Dec 06:46–06:48 UTC, fresh phone and desktop contexts at 390×844 and 1280×900 each downloaded the deal file from the public calculator. The visible scenario at both widths was Salida in Chaffee County, rental, 60 homes, $20,000,000 cost, 9% credits and 2-bedroom units split 0/15/15/15/15 across the 20/30/40/50/60% AMI tiers. The screen and each download agreed on annual credits of $1,638,000, credit equity of $13,431,600, first mortgage of $4,244,735 and a $1,563,665 gap. The phone export also showed three source records: Salida Zillow ZORI dated 2026-10-31, CHFA 2026 county limits and HUD FY2027 FMR / FY2026 income limits. The embedded URL carried GEOID `0867280` and county FIPS `08015`. The two downloads used the same local filename; the desktop download replaced the phone copy after the phone content was inspected. This is a selected-field reconciliation, not a complete input, calculation or source-accuracy review. The earlier 12 Dec JSON recorded a $1,597,204 gap; the reason for the difference has not been established, so no additional finding or pass is assigned.
 
 On 13 Dec 2026, the actual downloaded file `/tmp/playwright-mcp/housing-needs-assessment-salida-city-0867280.xlsx` was inspected as its embedded XML, not opened in a spreadsheet viewer. Its About sheet names Salida, GEOID `0867280` and Chaffee County `08015`; Summary shows 260 homes short at up to 80% AMI and labels the figure HUD CHAS 2019–2023. The file's Sources sheet includes a HUD CHAS source URL and freshness information. The 260 matches the Salida headline previously observed on Home, but the complete workbook, all inputs, source links and formatting were not checked. Both downloads used the same file name; this saved copy cannot be confidently attributed to one viewport. J6 remains not checked for the workbook.
 
@@ -1856,7 +1859,7 @@ The brief asks to follow a member link to sign-in in J11 but also excludes the m
 
 # PARTIAL AUDIT
 
-17 December 2026 · live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (version check 06:12 UTC; built 16 December 18:00:28 UTC).
+17 December 2026 · live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (version check 06:47 UTC; built 16 December 18:00:28 UTC).
 
 ## 0. Capability disclosure
 
