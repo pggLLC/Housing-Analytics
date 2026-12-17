@@ -756,7 +756,10 @@
         (src.fields && src.fields.length ? ' (used for: ' + src.fields.map(function (x) { return x.definition; }).join('; ') + ')' : ''),
         src.vintage || src.effectiveDate ? '' : 'The source gives no date.']);
     });
-    if (meta.unavailableReason) rows.push(['source.unavailable', '', '', meta.unavailableReason]);
+    // The PDF says so when no field has a confirmed source; the CSV must say the same, not go silent.
+    if (meta.unavailableReason || !(meta.sources && meta.sources.length)) {
+      rows.push(['source.unavailable', '', '', meta.unavailableReason || 'No source-confirmed fields are available.']);
+    }
     return rows;
   }
   function buildCsv(snapshot) {
