@@ -56,3 +56,13 @@ test('terms added for tooltips only are not auto-wrapped by the header glossary'
   assert.ok(quiet.length > 0);
   assert.match(read('js/glossary.js'), /t\.autolink !== false/);
 });
+
+test('AMI is defined as HUD median family income, not household income (Codex CX-31)', () => {
+  // HUD: "HUD calculates Income Limits as a function of the area's Median Family Income (MFI)."
+  // huduser.gov/portal/datasets/il.html, read 17 Dec 2026.
+  const ami = glossary.terms.find((t) => (t.inline_key || t.term) === 'AMI');
+  for (const text of [ami.definition, ami.short]) {
+    assert.match(text, /median family income/);
+    assert.doesNotMatch(text, /household income for/);
+  }
+});
