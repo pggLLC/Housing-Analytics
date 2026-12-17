@@ -15,6 +15,7 @@
 
 ## Run log
 
+- 2026-12-17 06:21–06:22 UTC — CP-R054 Alamosa source-comparison fold at 390×844 and 1280×900, fresh isolated contexts; last checked live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (06:12 UTC). Recorded renter and owner bases and source disclosures; independent source checks and remaining fixture review are not checked.
 - 2026-12-17 06:20–06:21 UTC — CP-R049 Lamar income-band and methodology folds at 390×844 and 1280×900, existing fresh fixture contexts; last checked live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (06:12 UTC). Displayed source bases and methodology recorded; source validation and remaining page review are not checked.
 - 2026-12-17 06:19 UTC — CP-R049 Lamar source-comparison fold at 390×844 and 1280×900, fresh isolated contexts; last checked live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (06:12 UTC). Recorded renter and owner bases and source disclosures; independent source checks and remaining fixture review are not checked.
 - 2026-12-17 06:18 UTC — CP-R048 Pueblo source-comparison fold at 390×844 and 1280×900, fresh isolated contexts; last checked live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (06:12 UTC). Recorded renter and owner bases and source disclosures; independent source checks and remaining fixture review are not checked.
@@ -736,6 +737,10 @@ CP-R049 Lamar desktop methodology fold, 17 Dec 06:20 UTC, same context and build
 CP-R049 Lamar phone income-band fold, 17 Dec 06:20 UTC, same fresh phone context and last checked build: the same 78-home price-only difference, occupied-home warning, ACS 2020–2024 and HUD FY2026 citations, and separate HUD 2019–2023 different-basis note appeared. This is not a source verification or a complete fixture review.
 
 CP-R049 Lamar phone methodology fold, 17 Dec 06:21 UTC, same context and build: the same Prowers County income-limit, blended forecast and CHFA backup disclosures appeared, with the publisher links. Their destinations and underlying claims remain unchecked.
+
+CP-R054 Alamosa phone source-comparison fold, 17 Dec 06:21 UTC, fresh `audit-alamosa-phone-20261217`, 390×844, last checked build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (06:12 UTC): renter burden is 35.9% (±11.3 points), ACS 2020–2024 renters reporting income, and 44.5%, HUD 2019–2023 all renter households. Owner burden is 36.3% for ACS owners with a mortgage and 21.3% for all HUD owner households; different bases and years are disclosed. The fold labels its ACS and Zillow home-value readings and county-forecast uncertainty. Underlying sources and the full page remain unchecked.
+
+CP-R054 Alamosa desktop source-comparison fold, 17 Dec 06:22 UTC, fresh `audit-alamosa-desktop-20261217`, 1280×900, last checked build as above: the same renter and owner figures and differing-basis explanations appeared. The home-value comparison showed $225,200 (±$36,648) ACS 2020–2024 owner estimates and $309,622 Zillow model October 2026, explaining they answer different questions. Source values were not independently validated.
 
 On 13 Dec 04:15–04:16 UTC, `audit-place-salida-phone-1414` and `audit-place-salida-desktop-1415` showed the Salida first screen at 390 × 844 and 1280 × 900. Its 80%-of-area-median-income example showed 605 priced rentals, 115 occupied by higher earners, 490 left for 750 renter households, and 260 short. The displayed components reconcile arithmetically: 605 − 115 = 490; 750 − 490 = 260. The workbook previously inspected also gives 260 for the ≤80% HUD CHAS shortage. This checks arithmetic and agreement, not the underlying HUD source or all exports. Screenshots: `/tmp/playwright-mcp/page-2026-12-13T04-15-33-038Z.png` and `/tmp/playwright-mcp/page-2026-12-13T04-15-48-573Z.png`.
 
