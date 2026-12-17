@@ -146,7 +146,7 @@ function takeaways() {
     assert(t.includes(money(sal.ten.renter)) && t.includes(money(sal.ten.renter_moe)) && /B25119/.test(t), 'Salida: renter income or margin missing: ' + t);
     assert.strictEqual(sal.kind, 'level', 'Salida source data should sit inside the margin');
     assert(/about level/i.test(t), 'Salida: inside the margin should read about level: ' + t);
-    assert(!/can afford the median rent/.test(t) && !(new RegExp(money(sal.p.DP03_0062E).replace('$', '\\$') + '[^.]*rent')).test(t), 'rent still paired with all-household income');
+    assert(!/can afford the median rent/.test(t) && !t.split(/\.\s/).some((x) => x.includes(money(sal.p.DP03_0062E)) && /\brent\b/.test(x.slice(x.indexOf(money(sal.p.DP03_0062E))))), 'rent still paired with all-household income');
     // The buy line names whose median it uses.
     assert(t.includes(money(sal.p.DP03_0062E)) && /all households[^.]*owners included|owners included/i.test(t), 'the home line names whose median it is: ' + t);
     // Every place with a renter median: the stated conclusion matches the source arithmetic.
