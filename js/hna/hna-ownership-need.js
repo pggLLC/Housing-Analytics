@@ -64,6 +64,11 @@
       moderateRenterHouseholds: [200, 500, 1400],
       moderateRenterShare: [0.30, 0.33, 0.36],
     },
+    // Fewest households in a tenure for a pressure tier: the floor under which the place profiles and the HNA
+    // scorecard print no rate ("Too few households for a rate", MIN_HH_FOR_RATE in scripts/hna/build_place_pages.py,
+    // SCORECARD_MIN_RENTER_HH in need-scorecard.js). paul, 17 Dec 2026 (audit CP-01/CP-02): one rule for rate and label,
+    // so a town with no renters, or 8, no longer reads "Low" or "Very High" rental pressure.
+    minTenureHouseholds: 50,
     deepAffordability: {
       lte30RenterCb50ShareHigh: 0.57,
       lte30RenterCb50CountMin: 150,
@@ -562,6 +567,11 @@
     };
   }
 
+  function fewText(count, tenure) {
+    var n = Math.round(count);
+    return (n === 0 ? 'no ' : n.toLocaleString('en-US') + ' ') + tenure + ' household' + (n === 1 ? '' : 's');
+  }
+
   function computeOwnershipNeed(input) {
     input = input || {};
     var caveats = [SCREENING_CAVEAT];
@@ -574,6 +584,9 @@
     var missing = chas.missing || [];
     var renterMissing = chas.renterHouseholds == null || missing.some(function (m) { return m.indexOf('renter cost burden') === 0; });
     var ownerMissing = chas.ownerHouseholds == null || missing.some(function (m) { return m.indexOf('owner cost burden') === 0; });
+    // Measured, but under the floor for a rate (0 included): the tier is "Not measured" and the count stays.
+    var renterTooFew = !renterMissing && chas.renterHouseholds < CONSTANTS.minTenureHouseholds;
+    var ownerTooFew = !ownerMissing && chas.ownerHouseholds < CONSTANTS.minTenureHouseholds;
     var renterShare = chas.renterHouseholds == null || chas.ownerHouseholds == null ? null
       : safeDiv(chas.renterHouseholds, chas.renterHouseholds + chas.ownerHouseholds);
     var crowd = overcrowdingRate(input.overcrowdingProfile || input.ownerValueSupplyProfile);
@@ -651,8 +664,8 @@
     caveats.push('Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.');
 
     // A side whose inputs are missing has no tier: "Not measured", never a low reading built from zeros.
-    var rentalTier = renterMissing ? NOT_MEASURED : tierFromScore(rentalScore);
-    var ownershipTier = ownerMissing ? NOT_MEASURED : tierFromScore(ownershipScore);
+    var rentalTier = renterMissing || renterTooFew ? NOT_MEASURED : tierFromScore(rentalScore);
+    var ownershipTier = ownerMissing || ownerTooFew ? NOT_MEASURED : tierFromScore(ownershipScore);
     // Each share is null only when its own count or base is missing; a measured share stays (Codex #3100).
     if (chas.renterHouseholds == null || chas.renterCostBurdened == null) rentalInputs.renterCostBurdenedShare = null;
     if (chas.renterHouseholds == null || chas.severeRenterCostBurdened == null) rentalInputs.severeRenterCostBurdenedShare = null;
@@ -679,7 +692,7 @@
     else if (ownershipHigh && fitModerateOrUp) recommendation = 'Ownership-supportive strategy';
 
     // With either side unmeasured the comparison could flip once the missing figures arrive, so no tenure conclusion is drawn.
-    if (renterMissing || ownerMissing) recommendation = 'Insufficient data - verify locally';
+    if (renterMissing || ownerMissing || renterTooFew || ownerTooFew) recommendation = 'Insufficient data - verify locally';
 
     var detail = 'Use this as a screening estimate and verify local sales prices, HOA costs, assistance programs, and deed-restriction policy.';
     if (recommendation === 'Rental + ownership mix') {
@@ -693,13 +706,19 @@
         (ownershipHigh && fitModerateOrUp ? ' Owner cost burden is also high, so ownership tools may complement rental after local price and assistance checks.' : '');
     }
 
-    if (recommendation === 'Insufficient data - verify locally') {
+    if (recommendation === 'Insufficient data - verify locally' && (renterMissing || ownerMissing)) {
       detail = 'The source does not report ' + missing.join(' or ') + ' here, so rental and ownership need cannot be compared. Missing figures are shown as not measured, not as zero.';
       caveats.push('Missing from the CHAS record: ' + missing.join(', ') + '. No tenure conclusion is drawn until those are measured.');
+    } else if (recommendation === 'Insufficient data - verify locally') {
+      var few = [];
+      if (renterTooFew) few.push(fewText(chas.renterHouseholds, 'renter'));
+      if (ownerTooFew) few.push(fewText(chas.ownerHouseholds, 'owner'));
+      detail = 'This place has ' + few.join(' and ') + ', too few for a stable rate, so that pressure is not measured and rental and ownership need are not compared. The counts are shown as reported.';
+      caveats.push('Under ' + CONSTANTS.minTenureHouseholds + ' households in a tenure no pressure tier is given (the same floor as the rates).');
     }
 
     var quality = dataQuality(chas, caveats);
-    if (renterMissing || ownerMissing) quality = 'Low';
+    if (renterMissing || ownerMissing || renterTooFew || ownerTooFew) quality = 'Low';
     if (!homeTest && quality === 'High') quality = 'Medium';
 
     return {

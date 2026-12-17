@@ -1226,7 +1226,7 @@
       "measure_type": "level"
     },
     "ownership_need_recommendation": {
-      "value": "Verify locally",
+      "value": "Insufficient data - verify locally",
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
@@ -1234,7 +1234,7 @@
       "measure_type": "derived"
     },
     "ownership_need_data_quality": {
-      "value": "Medium",
+      "value": "Low",
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
@@ -1290,7 +1290,7 @@
       "measure_type": "level"
     },
     "ownership_need_rental_pressure_tier": {
-      "value": "Low",
+      "value": "Not measured",
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
@@ -1298,7 +1298,7 @@
       "measure_type": "derived"
     },
     "ownership_need_ownership_pressure_tier": {
-      "value": "Low",
+      "value": "Not measured",
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
@@ -1354,7 +1354,7 @@
       "households_basis": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)"
     },
     "estimate_2026_renter_households_high": {
-      "value": 0,
+      "value": 4,
       "geography_level": "place",
       "confidence": "low",
       "source_id": "coho-estimate-2026",

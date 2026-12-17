@@ -1225,7 +1225,7 @@
       "measure_type": "level"
     },
     "ownership_need_recommendation": {
-      "value": "Rental + ownership mix",
+      "value": "Insufficient data - verify locally",
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
@@ -1233,7 +1233,7 @@
       "measure_type": "derived"
     },
     "ownership_need_data_quality": {
-      "value": "High",
+      "value": "Low",
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",
@@ -1289,7 +1289,7 @@
       "measure_type": "level"
     },
     "ownership_need_rental_pressure_tier": {
-      "value": "High",
+      "value": "Not measured",
       "geography_level": "place",
       "confidence": "medium",
       "source_id": "hna-affordable-ownership-need",

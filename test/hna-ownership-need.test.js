@@ -657,6 +657,41 @@ test('the detail panel shows a missing share as a dash, not 0.0%', () => {
   assert.strictEqual(fmt(0), '0.0%');
 });
 
+// Audit CP-01/CP-02 (paul 17 Dec 2026, decision 1): a tenure under 50 households gets no pressure tier, the same floor
+// the place profiles use for printing a rate. Zero renters read "Low" and 8 renters read "Very High" before this.
+function oneSided(renter, owner, extra) {
+  const e = fixtureEntry(Object.assign({ renter, owner, renterCb30: Math.round(renter * 0.6), renterCb50: Math.round(renter * 0.3), ownerCb30: Math.round(owner * 0.3), ownerCb50: Math.round(owner * 0.12) }, extra || {}));
+  return compute({ geographyName: 'Small', geoLevel: 'place', placeChasEntry: e, amiGapEntry: amiGap, homeValueEntry: { value: 300000, source: 'test' } });
+}
+test('no renters and 14 owners: rental pressure not measured, count stays 0', () => {
+  const out = oneSided(0, 14);
+  assert.strictEqual(out.rentalPressure.tier, 'Not measured');
+  assert.strictEqual(out.ownershipPressure.tier, 'Not measured');
+  assert.strictEqual(out.renterHouseholds, 0);
+  assert.strictEqual(out.tenureMixRecommendation, 'Insufficient data - verify locally');
+  assert.ok(/no renter households and 14 owner households/.test(out.recommendationDetail), out.recommendationDetail);
+  walkNoBadNumbers(out);
+});
+test('4 renters and no owners: neither side gets a tier, owner count stays 0', () => {
+  const out = oneSided(4, 0);
+  assert.strictEqual(out.ownershipPressure.tier, 'Not measured');
+  assert.strictEqual(out.rentalPressure.tier, 'Not measured');
+  assert.strictEqual(out.ownerHouseholds, 0);
+  walkNoBadNumbers(out);
+});
+test('8 heavily burdened renters (Lakeside) read not measured, not Very High', () => {
+  const out = oneSided(8, 400, { renterCb30: 8, renterCb50: 6 });
+  assert.strictEqual(out.rentalPressure.tier, 'Not measured');
+  assert.notStrictEqual(out.ownershipPressure.tier, 'Not measured');
+  assert.ok(/8 renter households, too few for a stable rate/.test(out.recommendationDetail), out.recommendationDetail);
+});
+test('at the floor (50 renters, 50 owners) both sides keep a tier', () => {
+  const out = oneSided(50, 50);
+  assert.notStrictEqual(out.rentalPressure.tier, 'Not measured');
+  assert.notStrictEqual(out.ownershipPressure.tier, 'Not measured');
+  assert.strictEqual(Ownership.CONSTANTS.minTenureHouseholds, 50);
+});
+
 if (failed) {
   console.error(`\nAffordable Ownership Need: ${passed} passed, ${failed} failed`);
   process.exit(1);
