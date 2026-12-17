@@ -15,6 +15,8 @@
 
 ## Run log
 
+- 2026-12-17 03:44–03:45 UTC — J3 desktop `j3-desktop-dec17`, 1280×900, live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`: clicked the public quick estimate’s full-pro-forma link with its default Salida scenario and expanded the full input lines. Quick had “Owner pays all” selected; the full operating budget said “Utilities in rent: not set.” Its expense summary showed $5,400/home/year ($450/month). CP-J07 now observed at both widths, with different scenarios; no financial effect inferred. The J3 desktop handoff row is fail; other unchecked requirements remain open.
+- 2026-12-17 03:38–03:40 UTC — J3 phone, same `j3-phone-dec17` and 390×844, live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`: expanded the public full-calculator lines after the quick-to-full handoff. Quick showed “Owner pays all” selected; the full operating budget instead said “Utilities in rent: not set” and directed the visitor to set who pays utilities in the Full market study. Full operating expenses were $7,800/home/year, $9,050 including $900 tax and $350 reserve; the gap remained $1,931,085. CP-J07 records the conflicting handoff state, not a proven calculation error. J3 phone full-handoff row: fail; desktop and remaining assumptions remain unchecked.
 - 2026-12-17 03:26–03:29 UTC — J3 phone checkpoint in fresh `j3-phone-dec17` at 390×844, live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (built 2026-12-16 18:00:28 UTC). Home search → Salida → public quick deal calculator → full pro forma. Initial quick state: Salida, Chaffee County, $20,000,000, 60 homes, 9%, $450/home/month; next full-pro-forma link began at y=4464. With $18,000,000, 20 homes at 30% AMI and $650/home/month, quick showed 65 homes and $1,931,085 gap. The full calculator showed Chaffee County, $18,000,000, 20 homes at 30% AMI, 65 homes and the same $1,931,085 gap; the imported 30% mix included 10 one-, 6 two- and 4 three-bedroom homes. A first fill of the 30% field temporarily displayed 2015; corrected to 20 and blurred before reading results. Remaining assumptions, independent calculation and recommendation/share/export trace remain unchecked; row scores unchanged.
 - 2026-12-17 03:30–03:31 UTC — J3 desktop checkpoint in fresh `j3-desktop-dec17`, 1280×900, same live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`. Public Home search → Salida → quick deal calculator retained Salida and Chaffee County; the initial $20,000,000, 60-home, $450/month example and owner-paid utilities were visible in the rendered form. The full-pro-forma link began at y=2567 on arrival, below the first viewport. The previously documented desktop scenario and its partial handoff were not repeated; remaining assumptions and independent result remain unchecked.
 - 2026-12-16 23:12–23:22 UTC — J10 checked in fresh contexts `audit-j10-phone-20261217` (390×844) and `audit-j10-desktop-20261217` (1280×900), live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (verified from `/version.json` at 23:22 UTC; built 18:00:28 UTC). On Home, searching Salida returned one matching result; selecting it set `#/?town=0867280` and the Working on banner retained Salida. The phone's 260-home answer began at y=785 and was partly below the 844px fold; desktop showed it fully at y=724–768. Prop 123 status was visible after one PageDown at both widths: 2027–2029 commitment, filed 18 September 2026, Contingent Approval, goal 42 homes; the DOLA filing citation was shown, not opened. From Home's Town or county navigation, “What towns can do” opened the public five-move guide; the Local incentives directory also rendered at both widths, disclosing 69/334 places with verified records and 42 fee-waiver records, explicitly a floor. On phone the Local incentives submenu link began at y=824 (partly below viewport); the What towns can do link and guide were reachable. No private/member destination opened. J10: 6 pass, 0 fail.
@@ -252,10 +254,10 @@ The observations below used isolated Playwright contexts at 390 × 844 and 1280 
 |---|---|---:|---|---|---|---|---|---|
 | J3 | Open quick estimate on Salida with default inputs | 390 | Isolated context | not checked | Salida, Chaffee County | Defaults observed: $20,000,000 cost, 60 homes, 9% competitive, $450/home/month. Opened directly, not by click. | Next-action visibility not checked. | none |
 | J3 | Change cost, 30% AMI homes and running costs | 390 | Same isolated context | not checked | Salida, Chaffee County | $18,000,000; 20 homes at 30% AMI (65 total); $650/home/month. Quick funding gap $1,947,159. | Next-action visibility not checked. | none |
-| J3 | Open full calculator from its visible Next link | 390 | Same isolated context | not checked | Salida, Chaffee County | $18,000,000, 65 homes, 20 at 30% AMI; expense lines total $7,800/home/year ($650/month); full funding gap $1,947,159. Other inputs not compared. | Next-action visibility not checked. | none |
+| J3 | Open full calculator from its visible Next link | 390 | j3-phone-dec17, 03:26–03:40 UTC | fail | Salida, Chaffee County | $18,000,000, 65 homes, 20 at 30% AMI; quick and full gaps both $1,931,085; full expense lines total $7,800/home/year ($650/month). Quick selected owner-paid utilities, but full operating budget said utilities in rent were not set. Other inputs and independent calculation remain unchecked. | Full-pro-forma link began at y=4464 on arrival; the full screen directs the visitor to set utility responsibility elsewhere despite the quick selection. | CP-J07 |
 | J3 | Open quick estimate on Salida with default inputs | 1280 | Isolated context | not checked | Salida, Chaffee County | Defaults observed: $20,000,000 cost, 60 homes, 9% competitive, $450/home/month. Opened directly, not by click. | Next-action visibility not checked. | none |
 | J3 | Change cost, 30% AMI homes and running costs | 1280 | Same isolated context | not checked | Salida, Chaffee County | $18,000,000; 20 homes at 30% AMI (65 total); $650/home/month. Quick funding gap $1,947,159 after the 30% field was blurred. | Next-action visibility not checked. | none |
-| J3 | Open full calculator from its visible Next link | 1280 | Same isolated context | not checked | Salida, Chaffee County | $18,000,000, 65 homes, 20 at 30% AMI; expense lines total $7,800/home/year ($650/month); full funding gap $1,947,159. Other inputs not compared. | Next-action visibility not checked. | none |
+| J3 | Open full calculator from its visible Next link | 1280 | j3-desktop-dec17, 03:30–03:45 UTC; earlier scenario in 13 Dec evidence below | fail | Salida, Chaffee County | On 13 Dec the changed $18,000,000, 65-home scenario showed matching $1,947,159 gaps; 17 Dec default scenario retained $450/month as $5,400/year. Quick selected owner-paid utilities, but full operating budget said utilities in rent were not set. | The full-pro-forma link began at y=2567 on arrival; the full screen directs the visitor to set utility responsibility elsewhere despite the quick selection. Other inputs and independent calculation remain unchecked. | CP-J07 |
 | J5 | Click Copy link and inspect the address bar | 390 | Isolated context | not checked | Salida | Address changed to a serialized deal URL containing `tdc=18000000`, `units=65`, and `units-30=20`. Clipboard and complete round trip not verified. | Round-trip result could not be verified. | none |
 | J5 | Open the exact copied URL in a new fresh session | 390 | Fresh isolated context | not checked | Salida in source page | Copy action returned the URL in the address bar, but the exact long link was not transferred to a second isolated context. | Round-trip result could not be verified. | none |
 | J5 | Click Copy link and inspect the address bar | 1280 | Isolated context | not checked | Salida | Address changed to a serialized deal URL containing `tdc=18000000`, `units=65`, and `units-30=20`. Clipboard and complete round trip not verified. | Round-trip result could not be verified. | none |
@@ -277,6 +279,14 @@ On 13 Dec 04:23–04:25 UTC, fresh `audit-j3-desktop-0423` at 1280 × 900 repeat
 On 17 Dec 03:26–03:29 UTC, phone context `j3-phone-dec17` repeated the visible public Home-to-quick-to-full path on build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`. The $18,000,000, 65-home, $650/month scenario showed a $1,931,085 gap in both quick and full views; the rate in the handoff was 6.51%, so this is not a same-input comparison to the earlier 6.58% run. The next full-pro-forma link was below the initial viewport, at y=4464 on arrival. The full calculator retained Chaffee County, total cost, 20 homes at 30% AMI and the 10/6/4 bedroom split for that band. Other inputs and an independent calculation were not fully checked; the rows retain their existing not-checked scores.
 
 On 17 Dec 03:30–03:31 UTC, fresh desktop context `j3-desktop-dec17` followed Home → Salida → quick deal calculator at 1280×900. Salida and Chaffee County were retained, with initial $20,000,000, 60 homes, $450/month and owner-paid utilities; the full-pro-forma link began at y=2567, below the initial viewport. The previously documented desktop scenario was not repeated, and the remaining assumptions and independent result remain unchecked.
+
+On 17 Dec 03:38–03:40 UTC, the same phone full calculator was expanded. Its operating budget reports $7,800 per home per year, $9,050 including $900 property tax and $350 replacement reserve, and “Utilities in rent: not set”; the quick form had “Owner pays all” selected. The screen says to set who pays utilities in the Full market study. This conflicting status does not establish that the calculated rent or gap is wrong.
+
+On 17 Dec 03:44–03:45 UTC, the desktop default quick scenario was handed to the full calculator. Its full operating budget showed $5,400 per home per year, matching the quick $450 monthly input, but again said “Utilities in rent: not set” after the quick form selected “Owner pays all.” This confirms the displayed discrepancy for a second width and scenario, not an effect on the financial result.
+
+| ID | Finding | Area / page | Evidence | Label | Severity | Confidence | Recommendation |
+|---|---|---|---|---|---|---|---|
+| CP-J07 | Utility responsibility selected in the quick estimate is not confirmed by the full calculator. | Salida quick estimate → full deal calculator, 390×844 and 1280×900 | 17 Dec, build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`: quick displayed “Owner pays all” selected; after the full-pro-forma handoff the operating budget displayed “Utilities in rent: not set” and directed the visitor to the Full market study. | implemented / repair | Medium | high for conflicting status; financial effect not checked | Carry the selection into the full calculator or explain clearly why its utility status requires separate input. |
 
 | ID | Finding | Area / page | Evidence | Label | Severity | Confidence | Recommendation |
 |---|---|---|---|---|---|---|---|
@@ -1517,7 +1527,7 @@ Counts are **pass / fail / n/a / not checked** for individually labeled rows abo
 |---|---:|---|
 | J1 | 10 | 4 / 6 / 0 / 0 |
 | J2 | 20 | 8 / 12 / 0 / 0 |
-| J3 | 6 | 0 / 0 / 0 / 6 |
+| J3 | 6 | 0 / 2 / 0 / 4 |
 | J4 | 4 | 1 / 3 / 0 / 0 |
 | J5 | 4 | 0 / 0 / 0 / 4 |
 | J6 | 12 | 0 / 3 / 0 / 9 |
@@ -1526,7 +1536,7 @@ Counts are **pass / fail / n/a / not checked** for individually labeled rows abo
 | J9 | 4 | 0 / 4 / 0 / 0 |
 | J10 | 6 | 6 / 0 / 0 / 0 |
 | J11 | 2 | 0 / 0 / 0 / 2 |
-| **Total** | **80** | **20 / 31 / 0 / 29** |
+| **Total** | **80** | **20 / 33 / 0 / 27** |
 
 ## Archived staged synthesis (superseded by the PARTIAL AUDIT below)
 
@@ -1695,7 +1705,7 @@ The brief asks to follow a member link to sign-in in J11 but also excludes the m
 
 # PARTIAL AUDIT
 
-17 December 2026 · live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (version check 03:29 UTC; built 16 December 18:00:28 UTC).
+17 December 2026 · live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (version check 03:45 UTC; built 16 December 18:00:28 UTC).
 
 ## 0. Capability disclosure
 
@@ -1728,11 +1738,11 @@ Readiness is **partial, not complete**. The latest J9 Home-to-help observations 
 | Housing help and guides | renter and homebuyer samples, plus J9 Home-start paths | partial | partial | partial | Full-page guidance, program verification and remaining guide checks remain incomplete. |
 | News, calendar and research | limited live samples | partial | partial | partial | External sources and remaining pages remain incomplete. |
 | Data, Explore and legal | limited samples | partial | partial | partial | Remaining routes, folds and links remain incomplete. |
-| Journeys | 80 rows retained | 3 pass / 22 fail / 0 n/a / 15 not checked | 17 pass / 9 fail / 0 n/a / 14 not checked | partial | J1/J2/J4/J8/J9 next-action or handoff failures and three J6 export failures; 29 rows remain not checked. |
+| Journeys | 80 rows retained | 3 pass / 23 fail / 0 n/a / 14 not checked | 17 pass / 10 fail / 0 n/a / 13 not checked | partial | J1/J2/J4/J8/J9 next-action or handoff failures, two J3 utility-status discrepancies and three J6 export failures; 27 rows remain not checked. |
 
 ## 3. Findings
 
-The 30 IDs retained in this report are CP-01 to CP-17, CP-J01 to CP-J06, and CP-P001 to CP-P007. CP-10 and the original Pueblo-phone instance of CP-11 remain unconfirmed carry-forwards. Detailed original evidence above remains authoritative; “both widths” means 390×844 and 1280×900, not a new verification of those findings on the latest build.
+The 31 IDs retained in this report are CP-01 to CP-17, CP-J01 to CP-J07, and CP-P001 to CP-P007. CP-10 and the original Pueblo-phone instance of CP-11 remain unconfirmed carry-forwards. Detailed original evidence above remains authoritative; “both widths” means 390×844 and 1280×900, not a new verification of those findings on the latest build.
 
 | ID | Finding | Area / page | Evidence | Label | Severity | Confidence | Recommendation |
 |---|---|---|---|---|---|---|---|
@@ -1759,6 +1769,7 @@ The 30 IDs retained in this report are CP-01 to CP-17, CP-J01 to CP-J06, and CP-
 | CP-J04 | Home search selection places the next assessment link outside or partly outside the phone viewport. | Home selected-place panel, Lake City, Salida and Hinsdale County | Fresh 390×844 contexts on 16 Dec: Lake City link y=933–983 at 04:12–04:13, build `90376f2` checked 04:14; Salida y=829–879 at 05:22 and Hinsdale y=801–851 at 05:30, build `c71f7cf` checked 05:33. Exact contexts and routes in J1/J2 above. | implemented / repair | Medium | high | Keep the next public assessment action within the first phone viewport after a town is selected. |
 | CP-J05 | Market scenario does not carry into the calculator's starting mix. | Salida rental Market check → Deal calculator, 390×844 and 1280×900 | 16 Dec 05:39–05:41 UTC and desktop recheck 06:04–06:05: 40 homes at 50% AMI led to a 60-home mix with 15 homes each at 30%, 40%, 50% and 60%. The calculator explicitly says “Starting mix, not yours”; place remains Salida. Earlier and recheck builds and fresh sessions are recorded in the J4 run log and rows. | implemented / repair | Medium | high | Carry the entered market scenario into the calculator through the existing step handoff, or make the need to re-enter it explicit at the handoff. |
 | CP-J06 | Home’s housing-help entry is below the first viewport at both audited widths. | Home → Housing help, 390×844 and 1280×900 | Fresh 16 Dec Home snapshots: link box y=914–999 on phone and y=908–972 on desktop. Both start below the respective viewport. Once opened, the public page lists rent and homebuyer support; J9 routes and sessions are in its rows and run log. | implemented / repair | Medium | high | Surface the “Looking for a home?” housing-help entry within the first viewport on phone and desktop. |
+| CP-J07 | Quick and full calculators give conflicting utility-responsibility status. | Salida quick estimate → full calculator, 390×844 and 1280×900 | 17 Dec: “Owner pays all” selected in quick at both widths; full operating budget says “Utilities in rent: not set.” Financial effect not checked. | implemented / repair | Medium | high for displayed discrepancy | Carry or clearly reconcile the selected responsibility in the full calculator. |
 | CP-P001 | Washington story is labeled Statewide in a Colorado feed. | News | Live at both widths | implemented / repair | High | high | Keep geography verified and distinguish out-of-state or unknown. |
 | CP-P002 | Housing lead includes unrelated healthcare and crime stories. | News | Live at both widths | implemented / repair | Medium | high | Apply and disclose a consistent housing relevance check. |
 | CP-P003 | Calendar card drops estimated-date status. | Calendar | Live at both widths | implemented / repair | High | high | Reuse Estimated date on lead and detail surfaces. |
@@ -1817,9 +1828,9 @@ A defensible ten-best list cannot be assembled; only three clarity passes are re
 
 ## 7. Journey results
 
-The 80 retained rows contain **20 pass / 31 fail / 0 n/a / 29 not checked** after the 16 December J1, J2, J8, J9 and J10 resumes. Earlier synthesis counts are historical, not current totals. There are 30 finding IDs.
+The 80 retained rows contain **20 pass / 33 fail / 0 n/a / 27 not checked** after the J3 checkpoints and 16 December journey resumes. Earlier synthesis counts are historical, not current totals. There are 31 finding IDs.
 
-Three failures are J6 exports: CP-J01 at both widths and CP-J02 at desktop. Six are J1 next-action visibility failures, 12 are J2 visibility failures, three are J4 scenario/next-action failures, three are J8 next-action failures, and four are J9 first-screen housing-help entry failures. J1 and J2 desktop transition passes are place-retention and visible-next-action checks, not full-page or financial-accuracy passes. The other 29 rows remain not checked. J10 is recorded as six task-completion passes, not a full-page review. J11 stops at the public link boundary.
+Three failures are J6 exports: CP-J01 at both widths and CP-J02 at desktop. Six are J1 next-action visibility failures, 12 are J2 visibility failures, two are the J3 utility-status discrepancy, three are J4 scenario/next-action failures, three are J8 next-action failures, and four are J9 first-screen housing-help entry failures. J1 and J2 desktop transition passes are place-retention and visible-next-action checks, not full-page or financial-accuracy passes. The other 27 rows remain not checked. J10 is recorded as six task-completion passes, not a full-page review. J11 stops at the public link boundary.
 
 ## 8. Roadmap
 
@@ -1866,4 +1877,4 @@ It asks for baseline rendering, but the runtime denied the local HTTP server. Hi
 
 ## 12. Final disposition
 
-No implementation, workflow run, issue, comment or merge was performed. This is a partial audit, not a whole-site pass. Recovery published the existing local commits through `e211a5b10e` to draft #3374; J1, J2, J8, J9 and J10 continued afterward. The audit has 20 passes, 31 failures, and 29 not-checked journey rows; most fixture/page-family reviews also remain unchecked. Earlier public-click denials are historical: newly authorized public navigation succeeded. The Sitemap was only partially inspected out of order and retains its not-checked score. Member/sign-in pages were never opened.
+No implementation, workflow run, issue, comment or merge was performed. This is a partial audit, not a whole-site pass. Recovery published the existing local commits through `e211a5b10e` to draft #3374; J1, J2, J8, J9, J10 and partial J3 checks continued afterward. The audit has 20 passes, 33 failures, and 27 not-checked journey rows; most fixture/page-family reviews also remain unchecked. Earlier public-click denials are historical: newly authorized public navigation succeeded. The Sitemap was only partially inspected out of order and retains its not-checked score. Member/sign-in pages were never opened.
