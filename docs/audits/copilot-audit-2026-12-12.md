@@ -15,6 +15,7 @@
 
 ## Run log
 
+- 2026-12-17 15:32 UTC — Final report saved for this incomplete session. Recounted 80 individual journey rows and 633 distinct page URL rows; partial evidence is not promoted to a full pass. Latest observed live build `6e132cbcf5b6132b19eb2749d05fb76da1b1c172`; no new live page check in this synthesis. Remaining journeys, full fixture reviews, sources, member boundaries and template-sampled profiles are listed in sections 2, 6, 7 and 10 below.
 - 2026-12-17 15:29 UTC — Recounted all 633 unique URL rows and 80 individual journey rows after CP-R591/CP-R600. Corrected stale active page-family and cell totals in both summaries; partial cells remain not checked, and duplicate destinations remain separate URL inventory rows, not independent reviews. Journey totals remain 20 pass / 33 fail / 0 n/a / 27 not checked. Latest observed live build remains `6e132cbcf5b6132b19eb2749d05fb76da1b1c172`; no new live page check in this reconciliation.
 - 2026-12-17 15:25–15:27 UTC — CP-R600 “Proposition 123 land banking” in fresh public phone and desktop contexts at 390×844 and 1280×900, build `6e132cbcf5b6132b19eb2749d05fb76da1b1c172`. H1 28px/36px; document widths 390/1280px. The page displays 63 awards, $119.9 million and about 5,262 planned homes in 43 towns; it explicitly says homes are grantee estimates, not homes built, and dates its CHFA award-list source 17 Dec. “How to apply” appeared at y=749.9/470.8 and clicked to the “Next round” section at y=185.8/193.6; that section links a CHFA program page checked 2 Dec and says the next statewide round starts January 2027, with the day not posted. Counts, dates, eligibility and publisher records were not independently checked, nor were filters and map controls. No score or finding changed.
 - 2026-12-17 15:21–15:23 UTC — CP-R591 “Construction costs” in fresh public phone and desktop contexts at 390×844 and 1280×900, build `6e132cbcf5b6132b19eb2749d05fb76da1b1c172`. H1 28px/36px; document widths 390/1280px. The page labels material prices national and cites BLS via FRED, with November 2026 index 153 relative to January 2020 = 100 and +53% since then; underlying publisher data and year-over-year claim were not checked. At both widths the visible “Policy timeline” link pointed to the current route; clicking left scrollY=0 and the “What happened along the way” timeline heading below the viewport (y=2310.9 phone, y=1585.9 desktop). New finding CP-P008; other page criteria remain partial.
@@ -1753,7 +1754,7 @@ Counts are **pass / fail / n/a / not checked** for individually labeled rows abo
 | J11 | 2 | 0 / 0 / 0 / 2 |
 | **Total** | **80** | **20 / 33 / 0 / 27** |
 
-## Archived staged synthesis (superseded by the PARTIAL AUDIT below)
+## Archived staged synthesis (superseded by the Final report below)
 
 This is a working synthesis of the evidence above, not the finished whole-site assessment. The release verified on 13 Dec at 16:50 UTC is `b929014`; earlier browser observations retain their original unverified serving commit. Do not treat inventory rows, run-1 carry-forwards or source checks as independent visual passes.
 
@@ -1918,9 +1919,11 @@ Each row below reconciles one ordered batch against the original brief. “Block
 
 The brief asks to follow a member link to sign-in in J11 but also excludes the member site and sign-in page. The audit stops at the public member link and records the destination as not checked; it does not enter the member area. The requirement for rendered historical builds also could not be met after the local-server action was denied; no substitute build or environment was used. The output remains partial.
 
-# PARTIAL AUDIT
+# Final report
 
 17 December 2026 · latest observed live build `6e132cbcf5b6132b19eb2749d05fb76da1b1c172` (J3 version check 15:12 UTC). Earlier observations retain their own recorded builds.
+
+**Incomplete audit:** this is the final handoff for the present session, not a whole-site pass. The unfinished checks and their reasons are recorded below.
 
 ## 0. Capability disclosure
 
@@ -1964,6 +1967,8 @@ Across the 80 unique journey rows (excluding the combined placeholder), the reco
 ## 3. Findings
 
 The 32 IDs retained in this report are CP-01 to CP-17, CP-J01 to CP-J07, and CP-P001 to CP-P008. CP-10 and the original Pueblo-phone instance of CP-11 remain unconfirmed carry-forwards. Detailed original evidence above remains authoritative; “both widths” means 390×844 and 1280×900, not a new verification of those findings on the latest build.
+
+Width key: both widths for CP-01–CP-08, CP-12–CP-14, CP-J01, CP-J05–CP-J07 and CP-P001–CP-P006; CP-03's earlier two-width report is carry-forward, with a later first-screen observation. CP-09, CP-11 and CP-J04: 390; CP-J02 and CP-P007: 1280. CP-J03 covers phone steps and Recommendation at both widths as specified in its row. CP-10's exact chart and width-specific evidence are unconfirmed. CP-15–CP-17 are source-only, so viewport is not applicable. CP-P008 was reproduced at both widths.
 
 | ID | Finding | Area / page | Evidence | Label | Severity | Confidence | Recommendation |
 |---|---|---|---|---|---|---|---|
@@ -2044,6 +2049,8 @@ The retained page table contains 633 distinct URL rows. This recount includes du
 | Tool | 20 | 0/0/0/20 | 0/0/8/12 | 1/2/0/17 | 0/0/0/20 | 0/0/0/20 |
 | **Total** | **633** | **0/0/2/631** | **0/1/38/594** | **3/15/0/615** | **11/6/0/616** | **11/5/0/617** |
 
+The 465 unselected static town profiles remain **not checked (template sampled)** as a group; their individual rows retain their historical HTTP/title-only wording and must not be interpreted as visual passes. The 17 named profiles and 18 hubs have partial evidence, not completed fixture reviews. The frozen 46/80 route-load study above is supplemental ChatGPT/Codex evidence only, not Copilot scores; the other 34 routes remain in scope. Blocked member-labelled routes and browser timeouts are identified individually in their rows; no population conclusion follows from partial checks.
+
 Worst observed newcomer samples: Data landing self-link, Buyer market check zero claim, Opportunity Finder cap, News misclassification, Lake City acronym, and rural place acronym/pressure presentations.
 
 A defensible ten-best list cannot be assembled; only three clarity passes are recorded.
@@ -2101,4 +2108,4 @@ It asks for baseline rendering, but the runtime denied the local HTTP server. Hi
 
 ## 12. Final disposition
 
-No implementation, workflow run, issue, comment or merge was performed. This is a partial audit, not a whole-site pass. Recovery published the existing local commits through `e211a5b10e` to draft #3374; J1, J2, J8, J9, J10 and partial J3 checks continued afterward. The audit has 20 passes, 33 failures, and 27 not-checked journey rows; most fixture/page-family reviews also remain unchecked. Earlier public-click denials are historical: newly authorized public navigation succeeded. The Sitemap was only partially inspected out of order and retains its not-checked score. Member/sign-in pages were never opened.
+No implementation, workflow run, issue, comment or merge was performed. This report is an incomplete audit, not a whole-site pass: 20 journey passes, 33 failures and 27 not-checked rows, with full fixture and most page-family/source checks still outstanding. Clipboard inspection was denied; historical rendering was blocked by the denied local server; CP-R590 desktop timed out. Earlier public-click denials were not retried without explicit later authorization. Member/sign-in pages were never opened. The exact outstanding checks and partial evidence are retained in the rows and run log.
