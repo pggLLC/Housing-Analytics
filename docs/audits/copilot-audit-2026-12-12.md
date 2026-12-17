@@ -15,6 +15,7 @@
 
 ## Run log
 
+- 2026-12-17 03:51–03:54 UTC — J5 independent share-URL attempt and J11 desktop public boundary, live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`. Browser Back recovered the phone calculator address, which was 32,402 characters; it was not transferred to a fresh context. No clipboard access was attempted. In a fresh 1280×900 context, Home → Fruita showed the public member link to the member-site root without a place parameter; the link was not opened. Both J5 and J11 destination checks remain not checked.
 - 2026-12-17 03:48–03:50 UTC — J7 partial phone and desktop checks in returning `j3-phone-dec17` and `j3-desktop-dec17`, 390×844 and 1280×900, live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`. Returning Home from the Salida calculator retained Salida and displayed continuation links; the phone Pueblo sample began at y=853, the desktop link at y=765. Clicking each public `town=0862000` link changed both the header and Home heading to Pueblo. These contexts followed J3, not J1; J7's remaining visible-link and input checks remain unscored. The available browser tool exposes individual actions, not a multi-context batch runner; no external automation or permission bypass was used.
 - 2026-12-17 03:46–03:47 UTC — J5 phone checkpoint, `j3-phone-dec17` at 390×844, live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`: the public full-calculator Copy link button was clicked for the $18,000,000 / 65-home Salida scenario; the address bar changed to a serialized calculator URL. Reading the browser clipboard was **BLOCKED**: the tool returned “The user rejected this tool call. User feedback: Denied by user.” No clipboard read or exact copied-link round trip was performed, and neither J5 row is scored as checked.
 - 2026-12-17 03:44–03:45 UTC — J3 desktop `j3-desktop-dec17`, 1280×900, live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b`: clicked the public quick estimate’s full-pro-forma link with its default Salida scenario and expanded the full input lines. Quick had “Owner pays all” selected; the full operating budget said “Utilities in rent: not set.” Its expense summary showed $5,400/home/year ($450/month). CP-J07 now observed at both widths, with different scenarios; no financial effect inferred. The J3 desktop handoff row is fail; other unchecked requirements remain open.
@@ -270,6 +271,7 @@ The observations below used isolated Playwright contexts at 390 × 844 and 1280 
 - At each width, the visible full-calculator link carried the changed total cost, total home count, AMI mix and operating expense inputs. The two screens displayed the same funding gap, `$1,947,159`.
 - Editing 30% AMI homes displayed the changed value before the calculated summary updated. After moving focus away with Tab, the quick result and link state reflected 20 homes at 30% AMI and 65 homes total. The handoff itself was then opened by clicking the visible Next link.
 - Clicking Copy link changed the address bar to a long serialized calculator URL; its visible parameters retained the changed cost and mix. Clipboard contents were not inspected, and the exact URL was not reopened in a separate context, so J5 round-trip remains not checked.
+- On 17 Dec 03:51–03:52 UTC, browser Back returned the phone context to that public calculator address. Its displayed address was 32,402 characters long, and was not transferred into an independent fresh context. This is not a clipboard read or a test of what was copied.
 - No baseline work or source-only comparison was done in this batch.
 
 On 13 Dec 04:21–04:23 UTC, fresh phone context `audit-j3-phone-0421` started at Home, searched Salida, clicked “See Salida’s figures,” then clicked “Deal calculator.” After entering $18,000,000 cost, 20 homes at 30% AMI and $650 per home per month, the quick result showed a $1,947,159 gap. Clicking its “Next: full pro forma, every line” link opened the full calculator with “Working on: Salida.”
@@ -390,7 +392,7 @@ The 12 December observations below were partial and are superseded by the fresh 
 | J10 | Find Prop 123 status | 1280 | Same desktop context, 23:21 UTC | pass | Salida | After one PageDown, Home displayed the 2027–2029 commitment filed 18 September 2026, marked Contingent Approval, goal 42 homes; DOLA filing citation visible. | Reached by scrolling the same Home response; citation not opened. | none |
 | J10 | Find what towns can do | 1280 | Same desktop context, 23:21–23:22 UTC | pass | Salida in Working on banner | Public Town or county menu exposed “What towns can do” and “Local incentives”; the latter loaded the directory, stating 69/334 jurisdictions have verified records and 42 have fee waivers, explicitly a floor. | Menu links visible at 1280×900; directory states its source and coverage limits. | none |
 | J11 | Follow a member-labelled link and preserve task/place | 390 | Fresh isolated context | not checked | No place selected | Home described deeper tools as for members; the “Member tools” link pointed to the member-site root. It was not opened. | Brief excludes the member site and sign-in page, while J11 also asks to follow the link to sign-in; destination context not checked. | none |
-| J11 | Follow a member-labelled link and preserve task/place | 1280 | Fresh session required | not checked | not checked | A desktop member transition was not attempted. | Destination context not checked. | none |
+| J11 | Follow a member-labelled link and preserve task/place | 1280 | Fresh `audit-j11-desktop-20261217`, 03:53 UTC | not checked | Fruita | Clicked Home's Fruita sample; Home displayed Fruita. Its public “Member tools” link was `https://members.cohoanalytics.com/`, with no place parameter; free rental and buyer checks were distinguished from member tools. | Link began at y=4525 on the selected-place page. It was not opened; destination context and any other transfer mechanism are not checked. | none |
 | J1, J2, J4, J8, J9 | Steps not fully seen in run 1 | 390 and 1280 | Fresh sessions required | not checked | various | Missing step-level observations were not reconstructed in this batch. | Run-1 carry-forward remains incomplete. | none |
 
 ## Batch 5 — Home and header, partial
@@ -1711,7 +1713,7 @@ The brief asks to follow a member link to sign-in in J11 but also excludes the m
 
 # PARTIAL AUDIT
 
-17 December 2026 · live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (version check 03:50 UTC; built 16 December 18:00:28 UTC).
+17 December 2026 · live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (version check 03:54 UTC; built 16 December 18:00:28 UTC).
 
 ## 0. Capability disclosure
 
