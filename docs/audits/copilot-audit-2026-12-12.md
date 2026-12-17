@@ -15,6 +15,7 @@
 
 ## Run log
 
+- 2026-12-17 06:35 UTC — CP-R063 Padroni public methodology fold at 390×844 and 1280×900, same fresh isolated contexts; last checked live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (06:12 UTC). Recorded disclosures only; source verification and full fixture remain not checked.
 - 2026-12-17 06:34 UTC — CP-R063 Padroni source-comparison fold at 390×844 and 1280×900, fresh isolated contexts; last checked live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (06:12 UTC). Captured rendered source years and uncertainty; independent sources and full fixture remain not checked.
 - 2026-12-17 06:32–06:33 UTC — CP-R062 Lakeside source-comparison fold at 390×844 and 1280×900, fresh isolated contexts; last checked live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (06:12 UTC). Captured rendered source years, uncertainty and renter bases; independent sources and full fixture remain not checked.
 - 2026-12-17 06:30–06:31 UTC — CP-R061 Brandon source-comparison fold at 390×844 and 1280×900, fresh isolated contexts; last checked live build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (06:12 UTC). Captured rendered source years and uncertainty; independent sources and full fixture remain not checked. Updated CP-R057–CP-R061 row notes to reference their partial fold observations without changing scores.
@@ -792,6 +793,10 @@ CP-R062 Lakeside desktop source-comparison fold, 17 Dec 06:33 UTC, fresh `audit-
 CP-R063 Padroni phone source-comparison fold, 17 Dec 06:34 UTC, fresh `audit-padroni-phone-20261217`, 390×844, last checked build `810ffba74deaef312ec1d54e628ca9fe6d9ed13b` (06:12 UTC): households show 7 (±16) ACS 2020–2024, 24 Census 2020, 7 (likely 0–24) COHO survey-grown estimate, and 12 HUD 2019–2023. Renter share is 0% (±100 points) ACS, 33.3% Census and 33.3% HUD. HUD's all-household renter burden is 0% and owner burden 50%. Independent source accuracy and full fixture review remain unchecked.
 
 CP-R063 Padroni desktop source-comparison fold, 17 Dec 06:34 UTC, fresh `audit-padroni-desktop-20261217`, 1280×900, last checked build as above: the same household, renter-share and renter- and owner-burden readings appeared. Independent source accuracy and the full fixture review remain unchecked.
+
+CP-R063 Padroni desktop methodology fold, 17 Dec 06:35 UTC, same fresh desktop context and last checked build: the fold says the place uses Logan County HUD income limits, explains town forecasts as a blend of county shares of households and permits, and identifies the CHFA backup as the same records rather than a separate HUD count. Publisher links are shown; their contents and claims were not independently checked. The full fixture remains unchecked.
+
+CP-R063 Padroni phone methodology fold, 17 Dec 06:35 UTC, same fresh phone context and last checked build: the same Logan County, forecast and CHFA-backup disclosures appeared. The publisher claims and complete fixture remain unchecked.
 
 On 13 Dec 04:15–04:16 UTC, `audit-place-salida-phone-1414` and `audit-place-salida-desktop-1415` showed the Salida first screen at 390 × 844 and 1280 × 900. Its 80%-of-area-median-income example showed 605 priced rentals, 115 occupied by higher earners, 490 left for 750 renter households, and 260 short. The displayed components reconcile arithmetically: 605 − 115 = 490; 750 − 490 = 260. The workbook previously inspected also gives 260 for the ≤80% HUD CHAS shortage. This checks arithmetic and agreement, not the underlying HUD source or all exports. Screenshots: `/tmp/playwright-mcp/page-2026-12-13T04-15-33-038Z.png` and `/tmp/playwright-mcp/page-2026-12-13T04-15-48-573Z.png`.
 
