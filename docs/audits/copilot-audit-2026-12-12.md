@@ -15,6 +15,7 @@
 
 ## Run log
 
+- 2026-12-17 15:29 UTC — Recounted all 633 unique URL rows and 80 individual journey rows after CP-R591/CP-R600. Corrected stale active page-family and cell totals in both summaries; partial cells remain not checked, and duplicate destinations remain separate URL inventory rows, not independent reviews. Journey totals remain 20 pass / 33 fail / 0 n/a / 27 not checked. Latest observed live build remains `6e132cbcf5b6132b19eb2749d05fb76da1b1c172`; no new live page check in this reconciliation.
 - 2026-12-17 15:25–15:27 UTC — CP-R600 “Proposition 123 land banking” in fresh public phone and desktop contexts at 390×844 and 1280×900, build `6e132cbcf5b6132b19eb2749d05fb76da1b1c172`. H1 28px/36px; document widths 390/1280px. The page displays 63 awards, $119.9 million and about 5,262 planned homes in 43 towns; it explicitly says homes are grantee estimates, not homes built, and dates its CHFA award-list source 17 Dec. “How to apply” appeared at y=749.9/470.8 and clicked to the “Next round” section at y=185.8/193.6; that section links a CHFA program page checked 2 Dec and says the next statewide round starts January 2027, with the day not posted. Counts, dates, eligibility and publisher records were not independently checked, nor were filters and map controls. No score or finding changed.
 - 2026-12-17 15:21–15:23 UTC — CP-R591 “Construction costs” in fresh public phone and desktop contexts at 390×844 and 1280×900, build `6e132cbcf5b6132b19eb2749d05fb76da1b1c172`. H1 28px/36px; document widths 390/1280px. The page labels material prices national and cites BLS via FRED, with November 2026 index 153 relative to January 2020 = 100 and +53% since then; underlying publisher data and year-over-year claim were not checked. At both widths the visible “Policy timeline” link pointed to the current route; clicking left scrollY=0 and the “What happened along the way” timeline heading below the viewport (y=2310.9 phone, y=1585.9 desktop). New finding CP-P008; other page criteria remain partial.
 - 2026-12-17 15:20 UTC — Reconciled CP-R590's earlier phone observation and desktop timeout, and CP-R599 to the previously reviewed CP-R570 destination. CP-R590's 390×844 “Economy and building costs” screen had H1 28px and document width 390px on build `1f56ffba2bc50974d23765de62ee0fa9f80ed754`; it displayed dated economic indicators and source names but these were not verified. Desktop navigation timed out at 60 seconds; no desktop result was established and a timeout is not a site failure. The original observation time was not preserved in this checkpoint. CP-R599 names the same public CHFA portfolio destination opened at both widths from CP-R570; it is not a second independent review. Both remain partial; no score or finding changed.
@@ -1697,22 +1698,22 @@ The Home header inventory above lists 72 unique internal destinations. Thirteen 
 
 ### Provisional page-row counts
 
-Counts are **pass / fail / n/a / not checked**, from the five scored columns of the 633 current page rows, including sitemap and exact header destinations. The 544 sitemap addresses and 72 unique internal header destinations have unique exact rows, but having a row does not mean a page was visited. Families on unchecked rows are provisional. These figures describe the present partial file, not the finished audit.
+Counts are **pass / fail / n/a / not checked**, from the five scored columns of the 633 current page rows, including sitemap and exact header destinations. “Partial” cells are included in not checked, not promoted to passes. Exact URL rows, including duplicate rendered destinations, are counted once each in this inventory recount; they are not independent page reviews. Families on unchecked rows are provisional. These figures describe the present partial file, not the finished audit.
 
 | Family | Rows | Sources | Basis | Newcomer clarity | Standard 390 | Standard 1280 |
 |---|---:|---|---|---|---|---|
-| Data | 10 | 0/0/1/9 | 0/0/2/8 | 0/1/0/9 | 0/0/0/10 | 0/0/0/10 |
-| Explore landing | 24 | 0/0/1/23 | 0/0/2/22 | 1/0/0/23 | 0/1/0/23 | 0/1/0/23 |
-| Guide | 21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 |
+| Data | 14 | 0/0/1/13 | 0/0/6/8 | 0/1/0/13 | 3/0/0/11 | 3/0/0/11 |
+| Explore landing | 24 | 0/0/1/23 | 0/0/11/13 | 1/0/0/23 | 2/1/0/21 | 2/1/0/21 |
+| Guide | 21 | 0/0/0/21 | 0/0/5/16 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 |
 | Home | 2 | 0/0/0/2 | 0/1/0/1 | 1/0/0/1 | 0/1/0/1 | 0/0/0/2 |
-| Housing help | 3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 |
+| Housing help | 3 | 0/0/0/3 | 0/0/1/2 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 |
 | Legal and other | 5 | 0/0/0/5 | 0/0/2/3 | 0/0/0/5 | 0/0/0/5 | 0/0/0/5 |
-| News and calendar | 6 | 0/0/0/6 | 0/0/0/6 | 0/1/0/5 | 0/0/0/6 | 0/0/0/6 |
-| Place | 515 | 0/0/0/515 | 0/0/0/515 | 0/11/0/504 | 0/1/0/514 | 0/1/0/514 |
-| Research brief | 23 | 0/0/0/23 | 0/0/1/22 | 0/0/0/23 | 0/0/0/23 | 0/0/0/23 |
-| Step page | 4 | 0/0/0/4 | 0/0/0/4 | 0/0/0/4 | 0/1/0/3 | 0/1/0/3 |
-| Tool | 20 | 0/0/0/20 | 0/0/3/17 | 1/2/0/17 | 0/0/0/20 | 0/0/0/20 |
-| **Total** | **633** | **0/0/2/631** | **0/1/10/622** | **3/15/0/615** | **0/4/0/629** | **0/3/0/630** |
+| News and calendar | 6 | 0/0/0/6 | 0/0/1/5 | 0/1/0/5 | 1/0/0/5 | 1/0/0/5 |
+| Place | 510 | 0/0/0/510 | 0/0/2/508 | 0/11/0/499 | 4/2/0/504 | 4/2/0/504 |
+| Research brief | 24 | 0/0/0/24 | 0/0/2/22 | 0/0/0/24 | 1/0/0/23 | 1/0/0/23 |
+| Step page | 4 | 0/0/0/4 | 0/0/0/4 | 0/0/0/4 | 0/2/0/2 | 0/2/0/2 |
+| Tool | 20 | 0/0/0/20 | 0/0/8/12 | 1/2/0/17 | 0/0/0/20 | 0/0/0/20 |
+| **Total** | **633** | **0/0/2/631** | **0/1/38/594** | **3/15/0/615** | **11/6/0/616** | **11/5/0/617** |
 
 #### Worst and best for a newcomer — provisional, only among pages with clarity evidence
 
@@ -2026,22 +2027,22 @@ Historical pages could not be rendered locally. The following direction is **not
 
 ## 6. Page results and counts
 
-The retained page table contains 633 rows. From the retained row counts:
+The retained page table contains 633 distinct URL rows. This recount includes duplicate destinations as separate inventory rows; “Partial” cells remain not checked and the narrower recorded passes are not full-page reviews.
 
 | Family | Rows | Sources pass/fail/n/a/not checked | Basis pass/fail/n/a/not checked | Newcomer pass/fail/n/a/not checked | 390 pass/fail/n/a/not checked | 1280 pass/fail/n/a/not checked |
 |---|---:|---|---|---|---|---|
-| Data | 10 | 0/0/1/9 | 0/0/2/8 | 0/1/0/9 | 0/0/0/10 | 0/0/0/10 |
-| Explore landing | 24 | 0/0/1/23 | 0/0/2/22 | 1/0/0/23 | 0/1/0/23 | 0/1/0/23 |
-| Guide | 21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 |
+| Data | 14 | 0/0/1/13 | 0/0/6/8 | 0/1/0/13 | 3/0/0/11 | 3/0/0/11 |
+| Explore landing | 24 | 0/0/1/23 | 0/0/11/13 | 1/0/0/23 | 2/1/0/21 | 2/1/0/21 |
+| Guide | 21 | 0/0/0/21 | 0/0/5/16 | 0/0/0/21 | 0/0/0/21 | 0/0/0/21 |
 | Home | 2 | 0/0/0/2 | 0/1/0/1 | 1/0/0/1 | 0/1/0/1 | 0/0/0/2 |
-| Housing help | 3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 |
+| Housing help | 3 | 0/0/0/3 | 0/0/1/2 | 0/0/0/3 | 0/0/0/3 | 0/0/0/3 |
 | Legal and other | 5 | 0/0/0/5 | 0/0/2/3 | 0/0/0/5 | 0/0/0/5 | 0/0/0/5 |
-| News and calendar | 6 | 0/0/0/6 | 0/0/0/6 | 0/1/0/5 | 0/0/0/6 | 0/0/0/6 |
-| Place | 515 | 0/0/0/515 | 0/0/0/515 | 0/11/0/504 | 0/1/0/514 | 0/1/0/514 |
-| Research brief | 23 | 0/0/0/23 | 0/0/1/22 | 0/0/0/23 | 0/0/0/23 | 0/0/0/23 |
-| Step page | 4 | 0/0/0/4 | 0/0/0/4 | 0/0/0/4 | 0/1/0/3 | 0/1/0/3 |
-| Tool | 20 | 0/0/0/20 | 0/0/3/17 | 1/2/0/17 | 0/0/0/20 | 0/0/0/20 |
-| **Total** | **633** | **0/0/2/631** | **0/1/10/622** | **3/15/0/615** | **0/4/0/629** | **0/3/0/630** |
+| News and calendar | 6 | 0/0/0/6 | 0/0/1/5 | 0/1/0/5 | 1/0/0/5 | 1/0/0/5 |
+| Place | 510 | 0/0/0/510 | 0/0/2/508 | 0/11/0/499 | 4/2/0/504 | 4/2/0/504 |
+| Research brief | 24 | 0/0/0/24 | 0/0/2/22 | 0/0/0/24 | 1/0/0/23 | 1/0/0/23 |
+| Step page | 4 | 0/0/0/4 | 0/0/0/4 | 0/0/0/4 | 0/2/0/2 | 0/2/0/2 |
+| Tool | 20 | 0/0/0/20 | 0/0/8/12 | 1/2/0/17 | 0/0/0/20 | 0/0/0/20 |
+| **Total** | **633** | **0/0/2/631** | **0/1/38/594** | **3/15/0/615** | **11/6/0/616** | **11/5/0/617** |
 
 Worst observed newcomer samples: Data landing self-link, Buyer market check zero claim, Opportunity Finder cap, News misclassification, Lake City acronym, and rural place acronym/pressure presentations.
 
