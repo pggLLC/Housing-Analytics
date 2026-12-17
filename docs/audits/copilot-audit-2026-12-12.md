@@ -2,7 +2,7 @@
 
 > **December 17 decision · [Final report](#final-report) · [Findings](#3-findings) · [Journey results](#7-journey-results)**
 >
-> **25 pass / 40 fail / 0 n/a / 15 not checked** across 80 journey steps. 33 findings tracked. The 27 unchecked rows at `18f7bdc` were an earlier checkpoint. Read the dated evidence below as run history. The final report supersedes older totals, original allegations and staged recommendations.
+> **31 pass / 40 fail / 0 n/a / 9 not checked** across 80 journey steps. 33 findings tracked. The 27 unchecked rows at `18f7bdc` were an earlier checkpoint. Read the dated evidence below as run history. The final report supersedes older totals, original allegations and staged recommendations.
 
 ## Capability disclosure
 
@@ -18,6 +18,14 @@
 | h. Type into form fields, use clipboard, create results file and draft PR | not fully checked | Typing and results-file/PR creation succeeded. Copy link responded and a URL was visible in the address bar; clipboard contents were not read independently. |
 
 ## Run log
+
+- 2026-12-17 18:15 UTC · Codex · J6 · 18:14 UTC on 6e132cb · Copilot opened each of the six edited Salida outputs and compared it to its own source screen. All six agree on the required edits, place and headline result, and name dated sources. Other earlier observations retain their original scope.
+  - J6 at 390 · Full calculator: download deal file. Earlier status not checked. Salida on screen. Fresh 17 Dec export: embedded link identifies GEOID `0867280` and Chaffee County `08015`; visible rental scenario settings include 60 homes, $20,000,000 cost and 9% credits. Displayed credit equity, first mortgage and $1,563,665 gap match the JSON. Three dated source records are included; not every input or source detail was checked. Full input-by-input and source validation remain incomplete.
+  - J6 at 1280 · Full calculator: download deal file. Earlier status not checked. Salida on screen. Fresh 17 Dec export repeats the selected geography, 60 homes, $20,000,000 cost, $1,563,665 gap and three source records; selected outputs match the desktop screen. Full input-by-input and source validation remain incomplete.
+  - J6 at 390 · Full calculator: Download PDF. Earlier status not checked. Salida on screen. Fresh 17 Dec download is a nine-page report. Page 1 shows Salida, Chaffee County, 60 rental homes, $20,000,000 cost, $1,638,000 annual credit, $13,431,600 credit equity, $4,244,735 first mortgage and $1,563,665 gap; the 30–60% AMI mix matches the screen. Only page 1 was reviewed. Remaining pages, complete inputs and sources not verified.
+  - J6 at 390 · Full calculator: Export PDF. Earlier status not checked. Salida on screen. Download arrived; this width's file was not fully checked. File content and sources not verified.
+  - J6 at 1280 · Full calculator: Download PDF. Earlier status not checked. Salida on screen and first PDF page. Fresh 17 Dec nine-page download: page 1 shows Salida, Chaffee County, 60 rental homes, $20,000,000 cost and a $1,563,665 gap, matching the desktop screen. The 30–60% AMI mix matches; only page 1 was reviewed. Remaining pages, complete inputs and sources not verified.
+  - J6 at 1280 · Full calculator: Export PDF. Earlier status not checked. Salida on screen and first PDF page. First page shows Salida, 60 homes, $20,000,000 cost and $1,597,204 gap. Remaining pages, inputs and sources not verified.
 
 - 2026-12-17 18:14 UTC · Codex · J5 desktop · 18:13 UTC, build 6e132cb. Both browser widths reopened unchanged deal links in separate fresh contexts. Restored data and the next step are assessed separately.
   - J5 at 1280 · Click Copy link and inspect the address bar. Earlier status not checked. Salida. Address changed to a serialized deal URL containing `tdc=18000000`, `units=65`, and `units-30=20`. Clipboard and complete round trip not verified. Round-trip result could not be verified.
@@ -451,12 +459,12 @@ These are partial observations, not a complete journey. On 12 December at 16:40�
 |---|---|---:|---|---|---|---|---|---|
 | J6 | Full calculator: export CSV | 390 | Isolated context, direct entry | fail | Salida on screen | Downloaded CSV has $20,000,000 cost and $1,597,204 gap, matching the screen; it contains no place or source information. | File cannot identify the geography or its sources. | CP-J01 |
 | J6 | Full calculator: export CSV | 1280 | Isolated context, direct entry | fail | Salida on screen | A second download has the same cost and gap; its 45 rows and four columns contain no Salida, Chaffee, county or source. | File cannot identify the geography or its sources. | CP-J01 |
-| J6 | Full calculator: download deal file | 390 | Fresh isolated context, direct entry | not checked | Salida on screen | Fresh 17 Dec export: embedded link identifies GEOID `0867280` and Chaffee County `08015`; visible rental scenario settings include 60 homes, $20,000,000 cost and 9% credits. Displayed credit equity, first mortgage and $1,563,665 gap match the JSON. Three dated source records are included; not every input or source detail was checked. | Full input-by-input and source validation remain incomplete. | none |
-| J6 | Full calculator: download deal file | 1280 | Fresh isolated context, direct entry | not checked | Salida on screen | Fresh 17 Dec export repeats the selected geography, 60 homes, $20,000,000 cost, $1,563,665 gap and three source records; selected outputs match the desktop screen. | Full input-by-input and source validation remain incomplete. | none |
-| J6 | Full calculator: Download PDF | 390 | Fresh isolated context, direct entry | not checked | Salida on screen | Fresh 17 Dec download is a nine-page report. Page 1 shows Salida, Chaffee County, 60 rental homes, $20,000,000 cost, $1,638,000 annual credit, $13,431,600 credit equity, $4,244,735 first mortgage and $1,563,665 gap; the 30–60% AMI mix matches the screen. Only page 1 was reviewed. | Remaining pages, complete inputs and sources not verified. | none |
-| J6 | Full calculator: Export PDF | 390 | Isolated context, direct entry | not checked | Salida on screen | Download arrived; this width's file was not fully checked. | File content and sources not verified. | none |
-| J6 | Full calculator: Download PDF | 1280 | Fresh isolated context, direct entry | not checked | Salida on screen and first PDF page | Fresh 17 Dec nine-page download: page 1 shows Salida, Chaffee County, 60 rental homes, $20,000,000 cost and a $1,563,665 gap, matching the desktop screen. The 30–60% AMI mix matches; only page 1 was reviewed. | Remaining pages, complete inputs and sources not verified. | none |
-| J6 | Full calculator: Export PDF | 1280 | Isolated context, direct entry | not checked | Salida on screen and first PDF page | First page shows Salida, 60 homes, $20,000,000 cost and $1,597,204 gap. | Remaining pages, inputs and sources not verified. | none |
+| J6 | Full calculator: download deal file | 390 | Dec 17 18:14 UTC, Salida 390 × 844, isolated public run, 6e132cb | pass | Salida in source and file | Actual JSON agrees with this screen on $18,000,000, 65 homes including 20 at 30% AMI and the $1,926,454 gap. Edited $650 monthly cost carried by expense lines. Names CHFA 2026 effective May 1 and Salida Zillow rent index for Oct 31, 2026. | Download deal file at y=481–517. File content check only. | none |
+| J6 | Full calculator: download deal file | 1280 | Dec 17 18:14 UTC, Salida 1280 × 900, isolated public run, 6e132cb | pass | Salida in source and file | Actual JSON agrees with this screen on $18,000,000, 65 homes including 20 at 30% AMI and the $1,926,454 gap. Edited $650 monthly cost carried by expense lines. Names CHFA 2026 effective May 1 and Salida Zillow rent index for Oct 31, 2026. | Download deal file at y=533–577 after scrolling. File content check only. | none |
+| J6 | Full calculator: Download PDF | 390 | Dec 17 18:14 UTC, Salida 390 × 844, isolated public run, 6e132cb | pass | Salida in source and file | Actual Download PDF file agrees with this screen on $18,000,000, 65 homes including 20 at 30% AMI and the $1,926,454 gap. Page 2 shows $650 per home per month. Page 4 gives dated sources. Unapplied allowance disclosed. | Download PDF at y=437–473. File content check only. | none |
+| J6 | Full calculator: Export PDF | 390 | Dec 17 18:14 UTC, Salida 390 × 844, isolated public run, 6e132cb | pass | Salida in source and file | Actual Export PDF file agrees with this screen on $18,000,000, 65 homes including 20 at 30% AMI and the $1,926,454 gap. Page 2 shows $650 per home per month. Page 4 gives dated sources. Unapplied allowance disclosed. | Export PDF at y=501–545 after scrolling. File content check only. | none |
+| J6 | Full calculator: Download PDF | 1280 | Dec 17 18:14 UTC, Salida 1280 × 900, isolated public run, 6e132cb | pass | Salida in source and file | Actual Download PDF file agrees with this screen on $18,000,000, 65 homes including 20 at 30% AMI and the $1,926,454 gap. Page 2 shows $650 per home per month. Page 4 gives dated sources. Unapplied allowance disclosed. | Download PDF was used successfully. Its separate bounds were not logged. File content check only. | none |
+| J6 | Full calculator: Export PDF | 1280 | Dec 17 18:14 UTC, Salida 1280 × 900, isolated public run, 6e132cb | pass | Salida in source and file | Actual Export PDF file agrees with this screen on $18,000,000, 65 homes including 20 at 30% AMI and the $1,926,454 gap. Page 2 shows $650 per home per month. Page 4 gives dated sources. Unapplied allowance disclosed. | Export PDF at y=533–577 after scrolling. File content check only. | none |
 | J6 | Place page: summary PDF | 390 | Isolated context, direct entry | not checked | Salida on screen | Earlier PDF arrived; its six-page file was only partially checked. On 17 Dec at 09:09, clicking the visible control left the page at “Building the summary report for Salida…” with the download buttons disabled; the 25-second wait timed out and no new file was observed. | Full comparison remains incomplete; the later generation attempt did not finish during the observed wait. | none |
 | J6 | Place page: summary PDF | 1280 | Isolated context, direct entry | fail | Salida on screen and PDF | PDF arrived and opened. Its first page compares median rent with median household income, contrary to the same-basis rule. | The comparison does not describe renter income. | CP-J02 |
 | J6 | Place page: summary workbook | 390 | Isolated context, direct entry | not checked | Salida on screen | Excel file arrived; no spreadsheet reader was available to open it. One saved copy's XML was partially inspected as described below, but cannot be attributed to either width. | Workbook application rendering and full comparison not checked. | none |
@@ -2004,7 +2012,7 @@ The coverage unit is an entry URL. Redirects and aliases can share a destination
 | Other town profiles | 465 of 482 static profiles | not checked | not checked | not checked | Template sampled. Response and title history is preserved. These are outside the 168. |
 | Random route check | 46 of the other 80 URLs | 46 | 46 | verified for loading | All intended topics reached on the sampled build. Seven redirects, 42 distinct destinations. |
 | Other routes | Remaining 34 of those 80 | scoped observations | scoped observations | partial | Observations include shared destinations. No complete source or interaction audit. These rows do not enter the random sample. |
-| Journeys | 80 steps | 5 / 27 / 0 / 8 | 20 / 13 / 0 / 7 | partial | Counts are pass / fail / n/a / not checked. See §7 and §10. |
+| Journeys | 80 steps | 8 / 27 / 0 / 5 | 23 / 13 / 0 / 4 | partial | Counts are pass / fail / n/a / not checked. See §7 and §10. |
 
 ### What the statistical test establishes
 
@@ -2228,7 +2236,7 @@ All ten deliberately selected small places withheld the renter rates but showed 
 
 ## 7. Journey results
 
-**25 pass / 40 fail / 0 n/a / 15 not checked**. Each row represents one step at one screen size. The 80 steps are distinct from the 80 URLs in the route study. In the table, values run **pass / fail / n/a / not checked**. A pass requires the intended place, retained inputs and the next action visible without expanding a menu or panel. The required download comparisons also apply to J6. The same problem can fail several rows. These counts cannot be interpreted as a visitor failure rate.
+**31 pass / 40 fail / 0 n/a / 9 not checked**. Each row represents one step at one screen size. The 80 steps are distinct from the 80 URLs in the route study. In the table, values run **pass / fail / n/a / not checked**. A pass requires the intended place, retained inputs and the next action visible without expanding a menu or panel. The required download comparisons also apply to J6. The same problem can fail several rows. These counts cannot be interpreted as a visitor failure rate.
 
 | Journey | Phone | Desktop | Combined |
 |---|---|---|---|
@@ -2237,19 +2245,23 @@ All ten deliberately selected small places withheld the renter rates but showed 
 | **J3** Quick to full calculator | 0 / 3 / 0 / 0 | 0 / 3 / 0 / 0 | 0 / 6 / 0 / 0 |
 | **J4** Market assumptions to calculator | 0 / 2 / 0 / 0 | 1 / 1 / 0 / 0 | 1 / 3 / 0 / 0 |
 | **J5** Share a deal | 1 / 1 / 0 / 0 | 2 / 0 / 0 / 0 | 3 / 1 / 0 / 0 |
-| **J6** Exports | 0 / 1 / 0 / 5 | 0 / 2 / 0 / 4 | 0 / 3 / 0 / 9 |
+| **J6** Exports | 3 / 1 / 0 / 2 | 3 / 2 / 0 / 1 | 6 / 3 / 0 / 3 |
 | **J7** Return and switch place | 1 / 1 / 0 / 2 | 1 / 1 / 0 / 2 | 2 / 2 / 0 / 4 |
 | **J8** Buyer path | 0 / 2 / 0 / 0 | 1 / 1 / 0 / 0 | 1 / 3 / 0 / 0 |
 | **J9** Resident help | 0 / 2 / 0 / 0 | 0 / 2 / 0 / 0 | 0 / 4 / 0 / 0 |
 | **J10** Town staff | 3 / 0 / 0 / 0 | 3 / 0 / 0 / 0 | 6 / 0 / 0 / 0 |
 | **J11** Member handoff | 0 / 0 / 0 / 1 | 0 / 0 / 0 / 1 | 0 / 0 / 0 / 2 |
-| **Total** | 5 / 27 / 0 / 8 | 20 / 13 / 0 / 7 | 25 / 40 / 0 / 15 |
+| **Total** | 8 / 27 / 0 / 5 | 23 / 13 / 0 / 4 | 31 / 40 / 0 / 9 |
 
-At the initial handoff `18f7bdc` the counts were 20 / 33 / 0 / 27. Four J3 rows failed because Next was below the screen. J7 added two passes on return to Home and two visibility failures after switching to Fruita. This reduced the open count to 19. The J5 deal-file retest then resolved four more, with three passes and one visibility failure. The individual J1–J11 tables above preserve what each observation established.
+At the initial handoff `18f7bdc` the counts were 20 / 33 / 0 / 27. Four J3 rows failed because Next was below the screen. J7 added two passes on return to Home and two visibility failures after switching to Fruita. This reduced the open count to 19. The J5 deal-file retest then resolved four more, with three passes and one visibility failure. Six J6 calculator files matched their screens, leaving nine open at that checkpoint. The individual J1–J11 tables above preserve what each observation established.
 
 ### Share-link verification on both screens
 
 V3 permits the downloaded deal-file link for J5. The phone export and exact URL reopening in a second isolated context preserved the edited values and funding gap. Obtaining the link passed. Reopening failed only the next-action visibility rule. On desktop, both steps passed. The top Recommendation link was fully visible at y=141–185 even with a second continuation link below the screen. All four rows use the allowed deal-file route. The clipboard mechanism remains unverified. The history above preserves those earlier limits.
+
+### Six calculator files checked against the edited deal
+
+At 18:14 UTC on Dec 17 the actual deal file and both PDF actions were tested at each width. All six matched their respective Salida screens. The test covers place, the three entered values, 65 homes, the $1,926,454 gap and source disclosure. The allowance was disclosed as unapplied. Neither a different deal nor the current source code was substituted for a downloaded file. For terminal download rows the action is opening and comparing the file. Scrolling to the controls is disclosed and earns no first-screen navigation credit. The earlier two CSV failures still apply. File agreement cannot establish correctness of underlying models.
 
 ### Returning visitors
 
@@ -2291,7 +2303,7 @@ Keep this batch confined to household interpretation. Reuse the existing survey,
 
 ## 10. Not checked
 
-- **J6 · 9 rows.** Two JSON, four calculator PDF, one phone summary PDF and two workbook comparisons still lack full evidence linked to the specific width and action.
+- **J6 · 3 rows.** The phone place summary PDF and both Salida summary workbooks still lack a complete width-specific comparison.
 - **J7 · 4 rows.** The g and geoid forms require visible links from a different current place on each screen. Direct entry and same-place travel do not qualify.
 - **J11 · 2 rows.** The original scope excludes the sign-in page. A link to the member root does not establish what is retained after navigation.
 - **Page-level checks.** Test omitted controls, full disclosures, all original figures, publication dates and income definitions where indicated in the rows. The 465 unselected profiles remain outside visual review. Selected screen checks used a shared browser. A fresh-context review and genuine unfamiliar-user walkthrough remain open.
@@ -2307,4 +2319,4 @@ It asks for baseline rendering, but the runtime denied the local HTTP server. Hi
 
 ## 12. Final disposition
 
-**25 pass / 40 fail / 0 n/a / 15 not checked**. This draft contains the audit evidence and proposed tests only. Its findings warrant targeted repairs. No implementation, site change, issue, PR comment, manual workflow run or merge was made. The draft remains open. Earlier partial counts are preserved as history.
+**31 pass / 40 fail / 0 n/a / 9 not checked**. This draft contains the audit evidence and proposed tests only. Its findings warrant targeted repairs. No implementation, site change, issue, PR comment, manual workflow run or merge was made. The draft remains open. Earlier partial counts are preserved as history.
