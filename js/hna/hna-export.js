@@ -709,6 +709,9 @@
   function _rentBurdenBase() {
     try {
       var st = window.HNAState && window.HNAState.state, prof = st && st.lastProfile;
+      // Only the geography being exported: a combined area, or a stale profile from an earlier pick, has no base here (Codex #3411).
+      var cur = st && st.current;
+      if (!cur || cur.geoType === 'combined' || st.lastProfileGeoid == null || String(st.lastProfileGeoid) !== String(cur.geoid)) return null;
       var bc = prof && window.HNAUtils && window.HNAUtils.rentBurdenCounts ? window.HNAUtils.rentBurdenCounts(prof) : null;
       var all = prof ? Number(prof.B25070_001E) : NaN;
       if (!bc || !Number.isFinite(all)) return null;
@@ -2880,6 +2883,7 @@
     buildReportData: function () {
       return buildReportData();
     },
+    _internals: { rentBurdenBase: _rentBurdenBase },
   };
 
   /* ─────────────────────────────────────────────────────────────────

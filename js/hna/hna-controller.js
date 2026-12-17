@@ -5108,6 +5108,7 @@
     // historical-section delegation, etc.) that need them without
     // re-fetching. Idempotent — overwritten on every render cycle.
     window.HNAState.state.lastProfile = profile;
+    window.HNAState.state.lastProfileGeoid = geoid;
     window.HNAState.state.contextCounty = contextCounty;
 
     // Housing Policy Commitment scorecard (loads scorecard JSON, non-blocking)
