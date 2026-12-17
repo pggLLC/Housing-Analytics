@@ -2,7 +2,7 @@
 
 > **December 17 decision · [Final report](#final-report) · [Findings](#3-findings) · [Journey results](#7-journey-results)**
 >
-> **32 pass / 41 fail / 0 n/a / 7 not checked** across 80 journey steps. 33 findings tracked. The 27 unchecked rows at `18f7bdc` were an earlier checkpoint. Read the dated evidence below as run history. The final report supersedes older totals, original allegations and staged recommendations.
+> **34 pass / 41 fail / 0 n/a / 5 not checked** across 80 journey steps. 33 findings tracked. The 27 unchecked rows at `18f7bdc` were an earlier checkpoint. Read the dated evidence below as run history. The final report supersedes older totals, original allegations and staged recommendations.
 
 ## Capability disclosure
 
@@ -18,6 +18,10 @@
 | h. Type into form fields, use clipboard, create results file and draft PR | not fully checked | Typing and results-file/PR creation succeeded. Copy link responded and a URL was visible in the address bar; clipboard contents were not read independently. |
 
 ## Run log
+
+- 2026-12-17 18:21 UTC · Codex · J7 desktop · Dec 17 18:20 UTC, build 6e132cb. Copilot recreated J1 and returned. Salida search at y=585–633 and assessment and market links at y=674–692. Different-place links were clicked. No active project was changed.
+  - J7 at 1280 · Follow a different place with `g=`. Earlier status not checked. Fruita. After Salida J3, public Home Fruita example then visible Rental market check link opened `g=0828745` and Fruita; Deal calculator step at y=141–185. Complete stale-state and input precedence unchecked.
+  - J7 at 1280 · Follow a different place with `geoid=`. Earlier status not checked. Lake City. Direct entry redirected to Lake City after Fruita. Earlier direct entry only. Dec 17 Fruita project link identified Fruita but followed Fruita, so no change of place on that click was established.
 
 - 2026-12-17 18:18 UTC · Codex · J6 · 18:15–18:17 UTC, build 6e132cb. Checked the actual six-page Salida report by phone and desktop workbook independently. The earlier phone workbook confirmed place and shortfall only. The desktop download replaced that copy before its burden row could be rechecked. Desktop PDF control visibility confirmed from the log.
   - J6 at 390 · Place page: summary PDF. Earlier status not checked. Salida on screen. Earlier PDF arrived; its six-page file was only partially checked. On 17 Dec at 09:09, clicking the visible control left the page at “Building the summary report for Salida…” with the download buttons disabled; the 25-second wait timed out and no new file was observed. Full comparison remains incomplete; the later generation attempt did not finish during the observed wait.
@@ -478,8 +482,8 @@ These are partial observations, not a complete journey. On 12 December at 16:40�
 | J7 | Follow a different place with `geoid=` | 390 | Dec 13 `audit-j7-phone-0402` | not checked | Lake City | Direct entry redirected to Lake City after Fruita. | Earlier direct entry only. Dec 17 Fruita project link identified Fruita but followed Fruita, so no change of place on that click was established. | none |
 | J7 | Follow a different place with `town=` | 390 | Dec 17 17:47 UTC, isolated post-J1 return, `6e132cb` | fail | Fruita | Click the visible Fruita town link on Home after the Salida return. Fruita replaced Salida. The earlier direct Pueblo entry remains separate below. | “Open Fruita’s full needs assessment” at y=1541–1591, outside the initial screen. | CP-J03 |
 | J7 | Return Home after J1 in the same session | 1280 | Dec 17 17:42 UTC, isolated post-J1 return, `6e132cb` | pass | Salida | Close Recommendation and reopen Home. “Working on: Salida” visible at y=56–93. J1 had a place selection and no edited scenario. | Search visible at y=585–633. This verifies the J1 place only. No saved deal inputs tested. | none |
-| J7 | Follow a different place with `g=` | 1280 | returning `audit-j3-checkpoint-desktop-20261217` | not checked | Fruita | After Salida J3, public Home Fruita example then visible Rental market check link opened `g=0828745` and Fruita; Deal calculator step at y=141–185. | Complete stale-state and input precedence unchecked. | none |
-| J7 | Follow a different place with `geoid=` | 1280 | Dec 13 `audit-j7-desktop-0405` | not checked | Lake City | Direct entry redirected to Lake City after Fruita. | Earlier direct entry only. Dec 17 Fruita project link identified Fruita but followed Fruita, so no change of place on that click was established. | none |
+| J7 | Follow a different place with `g=` | 1280 | Dec 17 at 18:20 UTC, post-J1 returning desktop, 6e132cb | pass | Salida → Carbondale, Garfield County | Closed Recommendation and reopened Home. Salida retained. Followed the actual Carbondale example from the rental market check. No edited financial inputs on this path. | Deal calculator visible at y=141–185. | none |
+| J7 | Follow a different place with `geoid=` | 1280 | Dec 17 at 18:20 UTC, same post-J1 desktop session, 6e132cb | pass | Working place Fruita, linked reference Carbondale | Changed the working place to Fruita in another tab, then followed Save to a project from the retained Carbondale page. The public preview named the requested Carbondale reference. Fruita remained the active working place. | Back without adding visible at y=126–170. Two different names can confuse. Pass covers the requested reference and the visible exit. No project was created or changed. | none |
 | J7 | Follow a different place with `town=` | 1280 | Dec 17 17:42 UTC, isolated post-J1 return, `6e132cb` | fail | Fruita | Click the visible Fruita town link on Home after the Salida return. Fruita replaced Salida. The earlier direct Pueblo entry remains separate below. | “Open Fruita’s full needs assessment” at y=1313–1357, outside the initial screen. | CP-J03 |
 
 On 13 Dec 2026 04:02–04:08 UTC, fresh phone context `audit-j7-phone-0402` and fresh desktop context `audit-j7-desktop-0405` each began at Home. Searched for Salida, selected it, opened Needs assessment, then used the step bar (on phone, “All 5 steps”) to reach Market check, Deal calculator and Recommendation. Closed that page, then opened Home in a new tab of the same context. In each returning context, direct entry of `deal-hub.html#/market?g=0828745` displayed “Rental market check: Fruita”; `housing-needs-assessment.html?geoid=0842330` redirected to the Lake City place hub and displayed Lake City; and `#/?town=0862000` displayed Pueblo and “Working on: Pueblo.” The addresses were tested sequentially, so the latter two did not necessarily start with Salida as the stored place. These observations do not establish the full J7 pass criteria. Exact live commit unconfirmed.
@@ -2016,7 +2020,7 @@ The coverage unit is an entry URL. Redirects and aliases can share a destination
 | Other town profiles | 465 of 482 static profiles | not checked | not checked | not checked | Template sampled. Response and title history is preserved. These are outside the 168. |
 | Random route check | 46 of the other 80 URLs | 46 | 46 | verified for loading | All intended topics reached on the sampled build. Seven redirects, 42 distinct destinations. |
 | Other routes | Remaining 34 of those 80 | scoped observations | scoped observations | partial | Observations include shared destinations. No complete source or interaction audit. These rows do not enter the random sample. |
-| Journeys | 80 steps | 8 / 28 / 0 / 4 | 24 / 13 / 0 / 3 | partial | Counts are pass / fail / n/a / not checked. See §7 and §10. |
+| Journeys | 80 steps | 8 / 28 / 0 / 4 | 26 / 13 / 0 / 1 | partial | Counts are pass / fail / n/a / not checked. See §7 and §10. |
 
 ### What the statistical test establishes
 
@@ -2240,7 +2244,7 @@ All ten deliberately selected small places withheld the renter rates but showed 
 
 ## 7. Journey results
 
-**32 pass / 41 fail / 0 n/a / 7 not checked**. Each row represents one step at one screen size. The 80 steps are distinct from the 80 URLs in the route study. In the table, values run **pass / fail / n/a / not checked**. A pass requires the intended place, retained inputs and the next action visible without expanding a menu or panel. The required download comparisons also apply to J6. The same problem can fail several rows. These counts cannot be interpreted as a visitor failure rate.
+**34 pass / 41 fail / 0 n/a / 5 not checked**. Each row represents one step at one screen size. The 80 steps are distinct from the 80 URLs in the route study. In the table, values run **pass / fail / n/a / not checked**. A pass requires the intended place, retained inputs and the next action visible without expanding a menu or panel. The required download comparisons also apply to J6. The same problem can fail several rows. These counts cannot be interpreted as a visitor failure rate.
 
 | Journey | Phone | Desktop | Combined |
 |---|---|---|---|
@@ -2250,12 +2254,12 @@ All ten deliberately selected small places withheld the renter rates but showed 
 | **J4** Market assumptions to calculator | 0 / 2 / 0 / 0 | 1 / 1 / 0 / 0 | 1 / 3 / 0 / 0 |
 | **J5** Share a deal | 1 / 1 / 0 / 0 | 2 / 0 / 0 / 0 | 3 / 1 / 0 / 0 |
 | **J6** Exports | 3 / 2 / 0 / 1 | 4 / 2 / 0 / 0 | 7 / 4 / 0 / 1 |
-| **J7** Return and switch place | 1 / 1 / 0 / 2 | 1 / 1 / 0 / 2 | 2 / 2 / 0 / 4 |
+| **J7** Return and switch place | 1 / 1 / 0 / 2 | 3 / 1 / 0 / 0 | 4 / 2 / 0 / 2 |
 | **J8** Buyer path | 0 / 2 / 0 / 0 | 1 / 1 / 0 / 0 | 1 / 3 / 0 / 0 |
 | **J9** Resident help | 0 / 2 / 0 / 0 | 0 / 2 / 0 / 0 | 0 / 4 / 0 / 0 |
 | **J10** Town staff | 3 / 0 / 0 / 0 | 3 / 0 / 0 / 0 | 6 / 0 / 0 / 0 |
 | **J11** Member handoff | 0 / 0 / 0 / 1 | 0 / 0 / 0 / 1 | 0 / 0 / 0 / 2 |
-| **Total** | 8 / 28 / 0 / 4 | 24 / 13 / 0 / 3 | 32 / 41 / 0 / 7 |
+| **Total** | 8 / 28 / 0 / 4 | 26 / 13 / 0 / 1 | 34 / 41 / 0 / 5 |
 
 At the initial handoff `18f7bdc` the counts were 20 / 33 / 0 / 27. Four J3 rows failed because Next was below the screen. J7 added two passes on return to Home and two visibility failures after switching to Fruita. This reduced the open count to 19. The J5 deal-file retest then resolved four more, with three passes and one visibility failure. Six J6 calculator files matched their screens, leaving nine open at that checkpoint. The individual J1–J11 tables above preserve what each observation established.
 
@@ -2274,6 +2278,8 @@ The phone PDF repeated the desktop income comparison. At $1,292 monthly rent, $1
 ### Returning visitors
 
 J7 required closing the last J1 page, opening Home in the same context and choosing another place. Copilot reported this sequence using the public steps and an isolated browser at each size on 17 Dec. The place selection was the only user input carried through J1. The two passes apply to this return alone. The tested alternate place for the visible `town=` link was Fruita. Earlier direct entries to Pueblo were not scored as clicks. A Fruita project link using `geoid=` then showed Fruita and a mobile Start project control at y=754–798. No project was started. That transition did not establish precedence over a *different* current place. The earlier `g=` path to Salida kept the same place. The direct entry results in the historical notes are retained with their original dates.
+
+On the subsequent desktop test, the Carbondale example used `g=` to reach Carbondale from Salida. With Fruita selected in a second tab, the original Carbondale page’s `geoid=` action displayed the correct Carbondale reference and the existing Fruita working place. The task tested a preview. `hub/shell.js` lines 391–415 distinguish a reference from the receiving project and require user confirmation. The score covers the named target and a visible safe exit. Make the two place roles explicit. No edit or cross-project data loss was demonstrated.
 
 ### Codex review of the four previously unscored Quick calculator steps
 
@@ -2312,7 +2318,7 @@ Keep this batch confined to household interpretation. Reuse the existing survey,
 ## 10. Not checked
 
 - **J6 · 1 row.** The first Salida phone workbook was replaced by the desktop download. Salida, Chaffee, 260 and dated sources were recorded before that happened. Its 58% renter-burden cell still needs confirmation.
-- **J7 · 4 rows.** The g and geoid forms require visible links from a different current place on each screen. Direct entry and same-place travel do not qualify.
+- **J7 · 2 rows.** The phone g and geoid forms need actual visible links from another place after J1.
 - **J11 · 2 rows.** The original scope excludes the sign-in page. A link to the member root does not establish what is retained after navigation.
 - **Page-level checks.** Test omitted controls, full disclosures, all original figures, publication dates and income definitions where indicated in the rows. The 465 unselected profiles remain outside visual review. Selected screen checks used a shared browser. A fresh-context review and genuine unfamiliar-user walkthrough remain open.
 - **Methods and access.** Historical rendering was unavailable. External publisher records, financial assumptions, print fidelity, assistive technology performance, actual-device timing and all unmatched export fields remain unverified unless evidenced individually above. Member content is excluded. The earlier dashboard and homebuyer-guide timeouts no longer block the public page check.
@@ -2327,4 +2333,4 @@ It asks for baseline rendering, but the runtime denied the local HTTP server. Hi
 
 ## 12. Final disposition
 
-**32 pass / 41 fail / 0 n/a / 7 not checked**. This draft contains the audit evidence and proposed tests only. Its findings warrant targeted repairs. No implementation, site change, issue, PR comment, manual workflow run or merge was made. The draft remains open. Earlier partial counts are preserved as history.
+**34 pass / 41 fail / 0 n/a / 5 not checked**. This draft contains the audit evidence and proposed tests only. Its findings warrant targeted repairs. No implementation, site change, issue, PR comment, manual workflow run or merge was made. The draft remains open. Earlier partial counts are preserved as history.
