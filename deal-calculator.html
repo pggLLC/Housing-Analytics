@@ -1136,13 +1136,14 @@
       if (!total || (chk && !chk.checked)) return;
       var split = Array.prototype.map.call(grid.querySelectorAll('input[id^="dc-units-' + pct + '-"]'), function (el) {
         var n = Number(el.value), br = el.id.slice(('dc-units-' + pct + '-').length);
-        return n > 0 && BR_NAME[br] ? n + ' ' + BR_NAME[br] : '';
+        return n > 0 && BR_NAME[br] ? Math.round(n) + ' ' + BR_NAME[br] : '';
       }).filter(Boolean);
-      var n = Number(total.value);
-      if (split.length) parts.push(pct + '%: ' + split.join(', '));
-      else if (n > 0) parts.push(pct + '%: ' + n + ' ' + (BR_NAME[sel.value] || sel.value));
+      var n = Math.round(Number(total.value));
+      // Each tier's sizes stay on one line on a phone; every part is a number or a fixed size name.
+      if (split.length) parts.push('<span style="white-space:nowrap">' + pct + '%: ' + split.join(', ') + '</span>');
+      else if (n > 0 && BR_NAME[sel.value]) parts.push('<span style="white-space:nowrap">' + pct + '%: ' + n + ' ' + BR_NAME[sel.value] + '</span>');
     });
-    out.textContent = parts.length ? ' (' + parts.join('; ') + ')' : '';
+    out.innerHTML = parts.length ? ' (' + parts.join('; ') + ')' : '';
   }
   // What sits behind the gap: the full calculator's own sources, deal checks and notes. No figure is worked out here.
   function drawBehind() {
