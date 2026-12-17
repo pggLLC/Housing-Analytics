@@ -83,7 +83,8 @@ function takeaways() {
       if (typeof pcb !== 'number' || !profile) continue;
       const html = w.HNANarratives.buildExecutiveSummary(Object.assign({}, profile, { _geoid: row.geoid, _geoType: row.type }), row.name);
       const t = text(html);
-      const m = t.match(/Of all renter households, ([\d.]+)% spend 30% or more[^(]*?the Colorado average of ([\d.]+)% \(both ([^)]+)\)/);
+      const m = t.match(/Of (?:the [\d,]+ )?renter households whose rent share can be worked out(?: \(out of [\d,]+\))?, ([\d.]+)% spend 30% or more[^(]*?the Colorado average of ([\d.]+)% on the same basis \(both ([^)]+)\)/);
+      assert(!/Of all renter households, [\d.]+% spend 30% or more of their income on rent/.test(t), `${row.geoid}: the ACS share still says "Of all renter households"`);
       if (!m) continue;
       assert.equal(Number(m[1]), pcb, `${row.geoid}: overall share is not the ranking index's ACS figure`);
       // The state figure from the same ACS period as the local share.
@@ -109,11 +110,36 @@ function takeaways() {
     ];
     for (const [g, name, type, word] of expected) {
       const t = text(w.HNANarratives.buildExecutiveSummary(Object.assign({}, summaryFor(g), { _geoid: g, _geoType: type }), name));
-      assert(new RegExp('Of all renter households, [\\d.]+% spend 30% or more of their income on housing, ' + word + ' the Colorado average').test(t), `${name}: expected "${word}": ${t.match(/Of all renter households[^.]*\.\d[^.]*/)}`);
+      assert(new RegExp('renter households whose rent share can be worked out(?: \\(out of [\\d,]+\\))?, [\\d.]+% spend 30% or more of their income on rent, ' + word + ' the Colorado average').test(t), `${name}: expected "${word}": ${t.match(/renter households whose rent share[^.]*\.\d[^.]*/)}`);
     }
     // A period with no state figure on file is stated, not compared.
     const odd = text(w.HNANarratives.buildExecutiveSummary(Object.assign({}, summaryFor('08077'), { _geoid: '08077', _geoType: 'county', _acsSeries: 'acs1', _acsYear: 2019 }), 'Mesa County'));
     assert(/\(ACS 1-year 2019\)/.test(odd) && /No Colorado renter figure for ACS 1-year 2019 is on file/.test(odd) && !/Colorado average of/.test(odd), odd);
+  });
+
+  // Codex CX-55 and audit CP-J02 (paul 17 Dec 2026): with the utilities and tenure file loaded, Salida names the base
+  // of its renter share (941 of 1,030) and sets the rent against renter income, about level inside the margin.
+  await test('Salida: the renter share names its base and the rent is set against renter income', async () => {
+    const TEN = json('data/hna/tenure-income.json');
+    const w = new JSDOM('', { runScripts: 'outside-only', url: 'https://cohoanalytics.com/housing-needs-assessment.html' }).window;
+    w.fetch = (u) => Promise.resolve({ ok: true, json: () => Promise.resolve(/tenure-income/.test(u) ? TEN : RANKING) });
+    for (const f of ['js/utils/format-money.js', 'js/hna/ownership-finance.js', 'js/hna/hna-ownership-need.js', 'js/hna/hna-utils.js', 'js/hna/hna-narratives.js']) w.eval(read(f));
+    await w.HNANarratives._internals.loadRanking();
+    await w.HNANarratives._internals.loadTenure();
+    const t = text(w.HNANarratives.buildExecutiveSummary(Object.assign({}, summaryFor('0867280'), { _geoid: '0867280', _geoType: 'place' }), 'Salida'));
+    assert(/Of the 941 renter households whose rent share can be worked out \(out of 1,030\), 58\.0% spend 30% or more of their income on rent, higher than the Colorado average of 52\.9% on the same basis \(both ACS 5-year 2020.2024\)\./.test(t), t);
+    assert(!/Of all renter households/.test(t), 'Salida still says "Of all renter households"');
+    assert(/The median renter household is about level with the median rent\./.test(t), 'headline: ' + t.slice(0, 400));
+    assert(/The median renter household earns \$49,688, give or take \$12,721 \(ACS 5-year 2020.2024, B25119\), so renters are about level with the median rent\./.test(t), t);
+    assert(!/can afford the median rent/.test(t) && !/\$70,045[^.]*rent/.test(t), 'rent still paired with all-household income');
+    assert(/more than the \$70,045 median income of all households here, owners included \(ACS 5-year 2020.2024\)\./.test(t), 'the home line names whose median it is: ' + t);
+    assert(/The median renter household is about level with the median rent\. The median home is out of reach of a median-income household\./.test(t), 'two-sentence headline');
+    // No renter median published: no rent comparison, and it says so.
+    const none = Object.keys(TEN.geos).find((g) => !(TEN.geos[g].renter > 0) && summaryFor(g) && summaryFor(g).DP04_0134E > 0);
+    if (none) {
+      const tn = text(w.HNANarratives.buildExecutiveSummary(Object.assign({}, summaryFor(none), { _geoid: none, _geoType: 'place' }), 'X'));
+      assert(/Census does not publish a median renter household income here/.test(tn) && !/median rent\./.test(tn.split('Census does not publish')[0].replace(/Median gross rent[^.]*\./, '')), none + ': ' + tn.slice(0, 300));
+    }
   });
 
   await test('the rent-burden takeaway uses the same overall share and names each source', () => {
