@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated": "2026-12-16T01:35:32Z",
-    "as_of": "2026-12-16",
+    "generated": "2026-12-17T10:14:21Z",
+    "as_of": "2026-12-17",
     "horizon_days": 120,
     "past_days": 365,
     "categories": {
@@ -31,8 +31,8 @@
       "name": "Housing Colorado upcoming events",
       "url": "https://housingcolorado.org/events/",
       "status": "ok",
-      "listed": 1,
-      "upcoming": 1
+      "listed": 0,
+      "upcoming": 0
     },
     {
       "id": "doh",
@@ -48,7 +48,7 @@
       "url": "https://cdola.colorado.gov/calendar",
       "status": "ok",
       "listed": 47,
-      "upcoming": 3
+      "upcoming": 2
     },
     {
       "id": "apa_colorado",
@@ -92,30 +92,6 @@
     }
   ],
   "events": [
-    {
-      "title": "Proposition 123 Unit Goal and Commitment Office Hours",
-      "start": "2026-12-16",
-      "end": null,
-      "time": "13:00",
-      "location": null,
-      "online": false,
-      "organizer": "DOLA Proposition 123",
-      "url": "https://cdola.colorado.gov/calendar",
-      "source": "prop123",
-      "category": "developer"
-    },
-    {
-      "title": "2026 Annual Holiday Member Luncheon",
-      "start": "2026-12-17",
-      "end": null,
-      "time": null,
-      "location": null,
-      "online": false,
-      "organizer": "Housing Colorado",
-      "url": "https://members.housingcolorado.org/event-details?id=301c9a70-0214-f111-83da-7c1e52cbe791",
-      "source": "housing_colorado",
-      "category": "networking"
-    },
     {
       "title": "Housing starts and permits (New Residential Construction) released",
       "start": "2026-12-17",
@@ -311,6 +287,18 @@
     }
   ],
   "past": [
+    {
+      "title": "Proposition 123 Unit Goal and Commitment Office Hours",
+      "start": "2026-12-16",
+      "end": null,
+      "time": "13:00",
+      "location": null,
+      "online": false,
+      "organizer": "DOLA Proposition 123",
+      "url": "https://cdola.colorado.gov/calendar",
+      "source": "prop123",
+      "category": "developer"
+    },
     {
       "title": "State Housing Board Meeting",
       "start": "2026-12-15",
@@ -4261,18 +4249,6 @@
       "url": "https://www.chfainfo.com/rental-housing/chfareach/chfareach-calendar/chfareach-ai-and-housing-transforming-operations-for-efficiency-webinar-12-03-2025",
       "source": "chfa",
       "category": "compliance"
-    },
-    {
-      "title": "Training Webinar: CHFA HomeAccess Training for Operations Staff",
-      "start": "2025-12-16",
-      "end": null,
-      "time": "10:00",
-      "location": "Online",
-      "online": true,
-      "organizer": "CHFA",
-      "url": "https://attendee.gotowebinar.com/register/1423891098303333208",
-      "source": "chfa",
-      "category": "other"
     }
   ]
 }
