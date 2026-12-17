@@ -968,8 +968,8 @@
     {
       "term": "for-sale market study",
       "label": "For-sale market study",
-      "definition": "A study of whether enough households in the area can afford to buy the homes a for-sale project plans, at its prices: how many buyers qualify, the share of them the project needs (capture), and any resale limits. COHO's full for-sale market study is a member tool; the free Buyer market check is on the public site.",
-      "short": "A study of whether enough local households can afford to buy a for-sale project's homes at its prices: qualified buyers, capture and resale limits. COHO's full study is a member tool.",
+      "definition": "A study of whether enough households in the area can afford to buy the homes a for-sale project plans, at its prices: how many buyers qualify, the share of them the project needs (capture), and any resale limits. The full for-sale market study on this site is a member tool; the free Buyer market check is open to everyone.",
+      "short": "A study of whether enough local households can afford to buy a for-sale project's homes at its prices: qualified buyers, capture and resale limits. The full study on this site is a member tool.",
       "autolink": false
     },
     {
