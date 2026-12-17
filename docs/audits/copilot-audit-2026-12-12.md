@@ -2,7 +2,7 @@
 
 > **December 17 decision · [Final report](#final-report) · [Findings](#3-findings) · [Journey results](#7-journey-results)**
 >
-> **35 pass / 42 fail / 0 n/a / 3 not checked** across 80 journey steps. 33 findings tracked. The 27 unchecked rows at `18f7bdc` were an earlier checkpoint. Read the dated evidence below as run history. The final report supersedes older totals, original allegations and staged recommendations.
+> **36 pass / 42 fail / 0 n/a / 2 not checked** across 80 journey steps. 33 findings tracked. The 27 unchecked rows at `18f7bdc` were an earlier checkpoint. Read the dated evidence below as run history. The final report supersedes older totals, original allegations and staged recommendations.
 
 ## Capability disclosure
 
@@ -18,6 +18,9 @@
 | h. Type into form fields, use clipboard, create results file and draft PR | not fully checked | Typing and results-file/PR creation succeeded. Copy link responded and a URL was visible in the address bar; clipboard contents were not read independently. |
 
 ## Run log
+
+- 2026-12-17 18:24 UTC · Codex · J6 phone · 18:23 UTC, build 6e132cb. A fresh workbook matched the same Salida screen on all four designated figures, location and sources, with the desktop copy kept separate. Last public site version check at 18:24 UTC remained 6e132cb.
+  - J6 at 390 · Place page: summary workbook. Earlier status not checked. Salida on screen. Excel file arrived; no spreadsheet reader was available to open it. One saved copy's XML was partially inspected as described below, but cannot be attributed to either width. Workbook application rendering and full comparison not checked.
 
 - 2026-12-17 18:23 UTC · Codex · J7 phone · 18:23 UTC, build 6e132cb. Post-J1 return and visible links in a fresh context recorded by Copilot. Separate Codex phone check using Change area and Carbondale confirmed that both Deal calculator targets have zero rendered width before All 5 steps opens. After expansion, the Next link was at y=482–526.
   - J7 at 390 · Follow a different place with `g=`. Earlier status not checked. Fruita. After Salida J3, public Home Fruita example then visible Rental market check link opened `g=0828745` and Fruita. Phone next step behind All 5 steps; complete stale-state and input precedence unchecked.
@@ -479,7 +482,7 @@ These are partial observations, not a complete journey. On 12 December at 16:40�
 | J6 | Full calculator: Export PDF | 1280 | Dec 17 18:14 UTC, Salida 1280 × 900, isolated public run, 6e132cb | pass | Salida in source and file | Actual Export PDF file agrees with this screen on $18,000,000, 65 homes including 20 at 30% AMI and the $1,926,454 gap. Page 2 shows $650 per home per month. Page 4 gives dated sources. Unapplied allowance disclosed. | Export PDF at y=533–577 after scrolling. File content check only. | none |
 | J6 | Place page: summary PDF | 390 | Dec 17 at 18:15 UTC, file reread 18:17 UTC, 390 × 844, 6e132cb | fail | Salida, Chaffee County | Actual six-page summary matches 260 homes short at ≤80% AMI and 58.0% renter burden. HUD CHAS 2019–23 and ACS 2020–24 are identified. Page 1 compares $51,680 required for rent with $70,045 median household income. | Download at y=435–479 after scrolling. Same income-basis failure as the desktop PDF. Other fields unverified. | CP-J02 |
 | J6 | Place page: summary PDF | 1280 | Isolated context, direct entry | fail | Salida on screen and PDF | PDF arrived and opened. Its first page compares median rent with median household income, contrary to the same-basis rule. | The comparison does not describe renter income. | CP-J02 |
-| J6 | Place page: summary workbook | 390 | Isolated context, direct entry | not checked | Salida on screen | Excel file arrived; no spreadsheet reader was available to open it. One saved copy's XML was partially inspected as described below, but cannot be attributed to either width. | Workbook application rendering and full comparison not checked. | none |
+| J6 | Place page: summary workbook | 390 | Dec 17 at 18:23 UTC, fresh 390 × 844 Salida run on 6e132cb | pass | Salida, Chaffee County | A separate download matches this screen on 260 homes short at ≤80% AMI, 58% renter burden, $1,292 rent and $70,045 household income. Names HUD CHAS 2019–23 and ACS 2020–24. | Download visible at y=432–482. Desktop copy retained separately. Comparison covers the selected place, key figures and named sources. No full cell or styling review. | none |
 | J6 | Place page: summary workbook | 1280 | Dec 17 at 18:16 UTC, file reread 18:17 UTC, 1280 × 900, 6e132cb | pass | Salida, Chaffee County | Actual downloaded workbook and screen agree on 260 homes short at ≤80% AMI and renter cost burden of 58%. HUD CHAS 2019–23 and ACS 2020–24 named. Workbook also lists $1,292 rent and $70,045 household income. | Workbook action at y=465–509 after scrolling. Place input, headlines and source attribution checked. Remaining cells and spreadsheet layout unscored. | none |
 | J7 | Return Home after J1 in the same session | 390 | Dec 17 17:47 UTC, isolated post-J1 return, `6e132cb` | pass | Salida | Close Recommendation and reopen Home. “Working on: Salida” visible at y=54–86. J1 had a place selection and no edited scenario. | Search visible at y=649–697. This verifies the J1 place only. No saved deal inputs tested. | none |
 | J7 | Follow a different place with `g=` | 390 | Dec 17 at 18:23 UTC, returning 390 × 844 after J1, 6e132cb | fail | Salida → Carbondale, Garfield County | Home retained Salida after Recommendation closed. Search y=649–697, Rental market check y=762–780. The visible Carbondale example selected the correct town. No edited deal inputs on this journey. | All 5 steps at y=73–117. Deal calculator concealed until expansion. The separate shared-session check confirmed both calculator links initially hidden. | CP-J03 |
@@ -1989,7 +1992,7 @@ The brief asks to follow a member link to sign-in in J11 but also excludes the m
 
 December 17, 2026 · COHO Analytics · Public website and read-only source review
 
-**Hold sign-off for decision use.** The priority issues affect what the figures mean, which assumptions transfer and whether a downloaded result identifies its place. Four issues meet the audit’s blocker threshold. The public journey retest is in progress. The live build at 18:00 UTC was `6e132cbcf5b6132b19eb2749d05fb76da1b1c172`. Earlier records keep their own timestamps and builds.
+**Hold sign-off for decision use.** The priority issues affect what the figures mean, which assumptions transfer and whether a downloaded result identifies its place. Four issues meet the audit’s blocker threshold. All 78 public journey steps have a result. The two member handoffs remain outside the approved public scope. The live build at 18:24 UTC was `6e132cbcf5b6132b19eb2749d05fb76da1b1c172`. Earlier records keep their own timestamps and builds.
 
 ## 0. Capability disclosure
 
@@ -2024,7 +2027,7 @@ The coverage unit is an entry URL. Redirects and aliases can share a destination
 | Other town profiles | 465 of 482 static profiles | not checked | not checked | not checked | Template sampled. Response and title history is preserved. These are outside the 168. |
 | Random route check | 46 of the other 80 URLs | 46 | 46 | verified for loading | All intended topics reached on the sampled build. Seven redirects, 42 distinct destinations. |
 | Other routes | Remaining 34 of those 80 | scoped observations | scoped observations | partial | Observations include shared destinations. No complete source or interaction audit. These rows do not enter the random sample. |
-| Journeys | 80 steps | 9 / 29 / 0 / 2 | 26 / 13 / 0 / 1 | partial | Counts are pass / fail / n/a / not checked. See §7 and §10. |
+| Journeys | 80 steps | 10 / 29 / 0 / 1 | 26 / 13 / 0 / 1 | partial | Counts are pass / fail / n/a / not checked. See §7 and §10. |
 
 ### What the statistical test establishes
 
@@ -2248,7 +2251,7 @@ All ten deliberately selected small places withheld the renter rates but showed 
 
 ## 7. Journey results
 
-**35 pass / 42 fail / 0 n/a / 3 not checked**. Each row represents one step at one screen size. The 80 steps are distinct from the 80 URLs in the route study. In the table, values run **pass / fail / n/a / not checked**. A pass requires the intended place, retained inputs and the next action visible without expanding a menu or panel. The required download comparisons also apply to J6. The same problem can fail several rows. These counts cannot be interpreted as a visitor failure rate.
+**36 pass / 42 fail / 0 n/a / 2 not checked**. Each row represents one step at one screen size. The 80 steps are distinct from the 80 URLs in the route study. In the table, values run **pass / fail / n/a / not checked**. A pass requires the intended place, retained inputs and the next action visible without expanding a menu or panel. The required download comparisons also apply to J6. The same problem can fail several rows. These counts cannot be interpreted as a visitor failure rate.
 
 | Journey | Phone | Desktop | Combined |
 |---|---|---|---|
@@ -2257,15 +2260,15 @@ All ten deliberately selected small places withheld the renter rates but showed 
 | **J3** Quick to full calculator | 0 / 3 / 0 / 0 | 0 / 3 / 0 / 0 | 0 / 6 / 0 / 0 |
 | **J4** Market assumptions to calculator | 0 / 2 / 0 / 0 | 1 / 1 / 0 / 0 | 1 / 3 / 0 / 0 |
 | **J5** Share a deal | 1 / 1 / 0 / 0 | 2 / 0 / 0 / 0 | 3 / 1 / 0 / 0 |
-| **J6** Exports | 3 / 2 / 0 / 1 | 4 / 2 / 0 / 0 | 7 / 4 / 0 / 1 |
+| **J6** Exports | 4 / 2 / 0 / 0 | 4 / 2 / 0 / 0 | 8 / 4 / 0 / 0 |
 | **J7** Return and switch place | 2 / 2 / 0 / 0 | 3 / 1 / 0 / 0 | 5 / 3 / 0 / 0 |
 | **J8** Buyer path | 0 / 2 / 0 / 0 | 1 / 1 / 0 / 0 | 1 / 3 / 0 / 0 |
 | **J9** Resident help | 0 / 2 / 0 / 0 | 0 / 2 / 0 / 0 | 0 / 4 / 0 / 0 |
 | **J10** Town staff | 3 / 0 / 0 / 0 | 3 / 0 / 0 / 0 | 6 / 0 / 0 / 0 |
 | **J11** Member handoff | 0 / 0 / 0 / 1 | 0 / 0 / 0 / 1 | 0 / 0 / 0 / 2 |
-| **Total** | 9 / 29 / 0 / 2 | 26 / 13 / 0 / 1 | 35 / 42 / 0 / 3 |
+| **Total** | 10 / 29 / 0 / 1 | 26 / 13 / 0 / 1 | 36 / 42 / 0 / 2 |
 
-At the initial handoff `18f7bdc` the counts were 20 / 33 / 0 / 27. Four J3 rows failed because Next was below the screen. J7 added two passes on return to Home and two visibility failures after switching to Fruita. This reduced the open count to 19. The J5 deal-file retest then resolved four more, with three passes and one visibility failure. Six J6 calculator files matched their screens, leaving nine open at that checkpoint. The individual J1–J11 tables above preserve what each observation established.
+At the initial handoff `18f7bdc` the counts were 20 / 33 / 0 / 27. Four J3 rows failed because Next was below the screen. J7 added two passes on return to Home and two visibility failures after switching to Fruita. This reduced the open count to 19. The J5 deal-file retest then resolved four more, with three passes and one visibility failure. Six J6 calculator files matched their screens, leaving nine open at that checkpoint. The phone PDF repeated the desktop comparison error. Both workbooks passed the specified file checks. The four remaining J7 links yielded three passes and one hidden continuation. Only J11 remains outside scope. The individual J1–J11 tables above preserve what each observation established.
 
 ### Share-link verification on both screens
 
@@ -2277,7 +2280,7 @@ At 18:14 UTC on Dec 17 the actual deal file and both PDF actions were tested at 
 
 ### Salida place reports
 
-The phone PDF repeated the desktop income comparison. At $1,292 monthly rent, $1,292 × 12 ÷ 0.30 gives $51,680 required annual income. Comparing that requirement with $70,045 for all households does not establish affordability for the median renter. This is a comparison problem even though the arithmetic works. The desktop workbook identifies the place, the 260-home shortfall and 58% renter burden. Showing separate measures in a workbook is different from drawing an affordability conclusion in the PDF.
+The phone PDF repeated the desktop income comparison. At $1,292 monthly rent, $1,292 × 12 ÷ 0.30 gives $51,680 required annual income. Comparing that requirement with $70,045 for all households does not establish affordability for the median renter. This is a comparison problem even though the arithmetic works. Both workbooks identify Salida, Chaffee County, the 260-home shortfall and 58% renter burden. The separately saved fresh phone copy also matched rent and household income on its own screen. Showing separate measures in a workbook is different from drawing an affordability conclusion in the PDF.
 
 ### Returning visitors
 
@@ -2321,7 +2324,6 @@ Keep this batch confined to household interpretation. Reuse the existing survey,
 
 ## 10. Not checked
 
-- **J6 · 1 row.** The first Salida phone workbook was replaced by the desktop download. Salida, Chaffee, 260 and dated sources were recorded before that happened. Its 58% renter-burden cell still needs confirmation.
 - **J11 · 2 rows.** The original scope excludes the sign-in page. A link to the member root does not establish what is retained after navigation.
 - **Page-level checks.** Test omitted controls, full disclosures, all original figures, publication dates and income definitions where indicated in the rows. The 465 unselected profiles remain outside visual review. Selected screen checks used a shared browser. A fresh-context review and genuine unfamiliar-user walkthrough remain open.
 - **Methods and access.** Historical rendering was unavailable. External publisher records, financial assumptions, print fidelity, assistive technology performance, actual-device timing and all unmatched export fields remain unverified unless evidenced individually above. Member content is excluded. The earlier dashboard and homebuyer-guide timeouts no longer block the public page check.
@@ -2336,4 +2338,4 @@ It asks for baseline rendering, but the runtime denied the local HTTP server. Hi
 
 ## 12. Final disposition
 
-**35 pass / 42 fail / 0 n/a / 3 not checked**. This draft contains the audit evidence and proposed tests only. Its findings warrant targeted repairs. No implementation, site change, issue, PR comment, manual workflow run or merge was made. The draft remains open. Earlier partial counts are preserved as history.
+**36 pass / 42 fail / 0 n/a / 2 not checked**. This draft contains the audit evidence and proposed tests only. Its findings warrant targeted repairs. No implementation, site change, issue, PR comment, manual workflow run or merge was made. The draft remains open. Earlier partial counts are preserved as history.
