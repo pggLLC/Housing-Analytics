@@ -2,7 +2,7 @@
 
 > **December 17 decision · [Final report](#final-report) · [Findings](#3-findings) · [Journey results](#7-journey-results)**
 >
-> **31 pass / 40 fail / 0 n/a / 9 not checked** across 80 journey steps. 33 findings tracked. The 27 unchecked rows at `18f7bdc` were an earlier checkpoint. Read the dated evidence below as run history. The final report supersedes older totals, original allegations and staged recommendations.
+> **32 pass / 41 fail / 0 n/a / 7 not checked** across 80 journey steps. 33 findings tracked. The 27 unchecked rows at `18f7bdc` were an earlier checkpoint. Read the dated evidence below as run history. The final report supersedes older totals, original allegations and staged recommendations.
 
 ## Capability disclosure
 
@@ -18,6 +18,10 @@
 | h. Type into form fields, use clipboard, create results file and draft PR | not fully checked | Typing and results-file/PR creation succeeded. Copy link responded and a URL was visible in the address bar; clipboard contents were not read independently. |
 
 ## Run log
+
+- 2026-12-17 18:18 UTC · Codex · J6 · 18:15–18:17 UTC, build 6e132cb. Checked the actual six-page Salida report by phone and desktop workbook independently. The earlier phone workbook confirmed place and shortfall only. The desktop download replaced that copy before its burden row could be rechecked. Desktop PDF control visibility confirmed from the log.
+  - J6 at 390 · Place page: summary PDF. Earlier status not checked. Salida on screen. Earlier PDF arrived; its six-page file was only partially checked. On 17 Dec at 09:09, clicking the visible control left the page at “Building the summary report for Salida…” with the download buttons disabled; the 25-second wait timed out and no new file was observed. Full comparison remains incomplete; the later generation attempt did not finish during the observed wait.
+  - J6 at 1280 · Place page: summary workbook. Earlier status not checked. Salida on screen. Excel file arrived; no spreadsheet reader was available to open it. One saved copy's XML was partially inspected as described below, but cannot be attributed to either width. Workbook application rendering and full comparison not checked.
 
 - 2026-12-17 18:15 UTC · Codex · J6 · 18:14 UTC on 6e132cb · Copilot opened each of the six edited Salida outputs and compared it to its own source screen. All six agree on the required edits, place and headline result, and name dated sources. Other earlier observations retain their original scope.
   - J6 at 390 · Full calculator: download deal file. Earlier status not checked. Salida on screen. Fresh 17 Dec export: embedded link identifies GEOID `0867280` and Chaffee County `08015`; visible rental scenario settings include 60 homes, $20,000,000 cost and 9% credits. Displayed credit equity, first mortgage and $1,563,665 gap match the JSON. Three dated source records are included; not every input or source detail was checked. Full input-by-input and source validation remain incomplete.
@@ -465,10 +469,10 @@ These are partial observations, not a complete journey. On 12 December at 16:40�
 | J6 | Full calculator: Export PDF | 390 | Dec 17 18:14 UTC, Salida 390 × 844, isolated public run, 6e132cb | pass | Salida in source and file | Actual Export PDF file agrees with this screen on $18,000,000, 65 homes including 20 at 30% AMI and the $1,926,454 gap. Page 2 shows $650 per home per month. Page 4 gives dated sources. Unapplied allowance disclosed. | Export PDF at y=501–545 after scrolling. File content check only. | none |
 | J6 | Full calculator: Download PDF | 1280 | Dec 17 18:14 UTC, Salida 1280 × 900, isolated public run, 6e132cb | pass | Salida in source and file | Actual Download PDF file agrees with this screen on $18,000,000, 65 homes including 20 at 30% AMI and the $1,926,454 gap. Page 2 shows $650 per home per month. Page 4 gives dated sources. Unapplied allowance disclosed. | Download PDF was used successfully. Its separate bounds were not logged. File content check only. | none |
 | J6 | Full calculator: Export PDF | 1280 | Dec 17 18:14 UTC, Salida 1280 × 900, isolated public run, 6e132cb | pass | Salida in source and file | Actual Export PDF file agrees with this screen on $18,000,000, 65 homes including 20 at 30% AMI and the $1,926,454 gap. Page 2 shows $650 per home per month. Page 4 gives dated sources. Unapplied allowance disclosed. | Export PDF at y=533–577 after scrolling. File content check only. | none |
-| J6 | Place page: summary PDF | 390 | Isolated context, direct entry | not checked | Salida on screen | Earlier PDF arrived; its six-page file was only partially checked. On 17 Dec at 09:09, clicking the visible control left the page at “Building the summary report for Salida…” with the download buttons disabled; the 25-second wait timed out and no new file was observed. | Full comparison remains incomplete; the later generation attempt did not finish during the observed wait. | none |
+| J6 | Place page: summary PDF | 390 | Dec 17 at 18:15 UTC, file reread 18:17 UTC, 390 × 844, 6e132cb | fail | Salida, Chaffee County | Actual six-page summary matches 260 homes short at ≤80% AMI and 58.0% renter burden. HUD CHAS 2019–23 and ACS 2020–24 are identified. Page 1 compares $51,680 required for rent with $70,045 median household income. | Download at y=435–479 after scrolling. Same income-basis failure as the desktop PDF. Other fields unverified. | CP-J02 |
 | J6 | Place page: summary PDF | 1280 | Isolated context, direct entry | fail | Salida on screen and PDF | PDF arrived and opened. Its first page compares median rent with median household income, contrary to the same-basis rule. | The comparison does not describe renter income. | CP-J02 |
 | J6 | Place page: summary workbook | 390 | Isolated context, direct entry | not checked | Salida on screen | Excel file arrived; no spreadsheet reader was available to open it. One saved copy's XML was partially inspected as described below, but cannot be attributed to either width. | Workbook application rendering and full comparison not checked. | none |
-| J6 | Place page: summary workbook | 1280 | Isolated context, direct entry | not checked | Salida on screen | Excel file arrived; no spreadsheet reader was available to open it. One saved copy's XML was partially inspected as described below, but cannot be attributed to either width. | Workbook application rendering and full comparison not checked. | none |
+| J6 | Place page: summary workbook | 1280 | Dec 17 at 18:16 UTC, file reread 18:17 UTC, 1280 × 900, 6e132cb | pass | Salida, Chaffee County | Actual downloaded workbook and screen agree on 260 homes short at ≤80% AMI and renter cost burden of 58%. HUD CHAS 2019–23 and ACS 2020–24 named. Workbook also lists $1,292 rent and $70,045 household income. | Workbook action at y=465–509 after scrolling. Place input, headlines and source attribution checked. Remaining cells and spreadsheet layout unscored. | none |
 | J7 | Return Home after J1 in the same session | 390 | Dec 17 17:47 UTC, isolated post-J1 return, `6e132cb` | pass | Salida | Close Recommendation and reopen Home. “Working on: Salida” visible at y=54–86. J1 had a place selection and no edited scenario. | Search visible at y=649–697. This verifies the J1 place only. No saved deal inputs tested. | none |
 | J7 | Follow a different place with `g=` | 390 | returning `audit-j3-checkpoint-phone-20261217` | not checked | Fruita | After Salida J3, public Home Fruita example then visible Rental market check link opened `g=0828745` and Fruita. | Phone next step behind All 5 steps; complete stale-state and input precedence unchecked. | none |
 | J7 | Follow a different place with `geoid=` | 390 | Dec 13 `audit-j7-phone-0402` | not checked | Lake City | Direct entry redirected to Lake City after Fruita. | Earlier direct entry only. Dec 17 Fruita project link identified Fruita but followed Fruita, so no change of place on that click was established. | none |
@@ -2012,7 +2016,7 @@ The coverage unit is an entry URL. Redirects and aliases can share a destination
 | Other town profiles | 465 of 482 static profiles | not checked | not checked | not checked | Template sampled. Response and title history is preserved. These are outside the 168. |
 | Random route check | 46 of the other 80 URLs | 46 | 46 | verified for loading | All intended topics reached on the sampled build. Seven redirects, 42 distinct destinations. |
 | Other routes | Remaining 34 of those 80 | scoped observations | scoped observations | partial | Observations include shared destinations. No complete source or interaction audit. These rows do not enter the random sample. |
-| Journeys | 80 steps | 8 / 27 / 0 / 5 | 23 / 13 / 0 / 4 | partial | Counts are pass / fail / n/a / not checked. See §7 and §10. |
+| Journeys | 80 steps | 8 / 28 / 0 / 4 | 24 / 13 / 0 / 3 | partial | Counts are pass / fail / n/a / not checked. See §7 and §10. |
 
 ### What the statistical test establishes
 
@@ -2037,7 +2041,7 @@ The following are the numeric suffixes of the 46 sampled CP-R identifiers, froze
 
 The check used [main at 91c743a](https://github.com/pggLLC/Housing-Analytics/tree/91c743ae92d14c8dba08990317596eae8940535a) and [public build 6e132cb](https://github.com/pggLLC/Housing-Analytics/tree/6e132cbcf5b6132b19eb2749d05fb76da1b1c172). [The one-commit difference](https://github.com/pggLLC/Housing-Analytics/compare/6e132cbcf5b6132b19eb2749d05fb76da1b1c172...91c743ae92d14c8dba08990317596eae8940535a) touched only `data/_qa-status.json` and `data/manifest.json`. File references below refer to the pinned main revision. Some recorded tests predate both builds. Source review can explain a result but cannot replace a current browser test.
 
-Both widths means 390 × 844 and 1280 × 900. The phone menu and newcomer findings are phone-specific. The earlier summary PDF income comparison and the two-bedroom wording were observed on desktop. CP-15 through CP-17 are document and code checks. The row evidence and run log specify the other widths and builds.
+Both widths means 390 × 844 and 1280 × 900. The phone menu and newcomer findings are phone-specific. The summary PDF income comparison was verified on both screens. The two-bedroom wording was observed on desktop. CP-15 through CP-17 are document and code checks. The row evidence and run log specify the other widths and builds.
 
 | ID | Finding | Area / page | Evidence | Label | Severity | Confidence | Recommendation |
 |---|---|---|---|---|---|---|---|
@@ -2059,7 +2063,7 @@ Both widths means 390 × 844 and 1280 × 900. The phone menu and newcomer findin
 | CP-16 | Retired-name guards miss lowercase sentence-case wording. | Existing test guards | Verified in test text. Case-sensitive patterns and stripped scripts miss some variants. Two calculator files have separate coverage. `test/retired-names.test.js` lines 18, 26, 36–37 and `test/calc-page-names.test.js` lines 26–28. No test suite was run. | implemented / repair | Medium | high for pattern limits | Extend existing guards to rendered wording and allowed/descriptive uses. |
 | CP-17 | Two accessibility and browser checks omit hub-only changes from their PR path filters. | GitHub workflows | Verified in workflow paths. Neither pull-request path list includes hub-only edits. `.github/workflows/a11y-audit.yml` lines 24–36 and `.github/workflows/ux-pass.yml` lines 14–27. Other workflow triggers are outside this claim. | implemented / repair | Medium | high | Add `hub/**` to both browser workflow path filters. |
 | CP-J01 | Calculator CSV lacks place and source context. | Full calculator | Supported by both retained CSVs and `js/deal-calculator-share.js` lines 734–755. The four-column output includes lender and credit rows but omits explicit place, scenario inputs and dated sources. A matching funding gap does not identify the place. | implemented / repair | Blocker | high | Extend CSV with geography, inputs and dated sources. |
-| CP-J02 | Place PDF compares rent with median household income instead of renter income. | Salida summary PDF | Supported by the desktop Salida PDF. The narrative still combines rent with all-household income. `js/hna/hna-narratives.js` lines 112 and 513–531 and `js/hna/hna-export.js` lines 1438–1439 and 2582–2588. The separate phone copy remains unchecked. | implemented / repair | High | medium | Use renter-household income or remove the comparison. |
+| CP-J02 | Place PDF compares rent with median household income instead of renter income. | Salida summary PDF | Confirmed in the desktop Salida PDF and the new 390 × 844 PDF on Dec 17, page 1, $51,680 versus $70,045. The narrative still combines rent with all-household income. `js/hna/hna-narratives.js` lines 112 and 513–531 and `js/hna/hna-export.js` lines 1438–1439 and 2582–2588. | implemented / repair | High | medium | Use renter-household income or remove the comparison. |
 | CP-J03 | Next journey navigation is hidden on arrival. | Salida, Lake City, Hinsdale County: Housing needs, Market check, Deal calculator and Recommendation (390); Recommendation (1280) | Fresh rendered J1/J2: phone step links require All 5 steps; phone Recommendation Next blocks start y=3982–4116, desktop y=2385–2541. Print/save is visible on phone Recommendation. J3 Quick calculator on 17 Dec at 15:06–15:12 UTC, fresh Salida sessions, build `6e132cb`. Next started at 4,463.7 and 2,567.2 px on entry, then 2,193.1 and 915.2 px after editing, outside 844 and 900 px screens. J7 continued to Fruita but its next action began at 1541/1313 px. See J1–J3 and J7. Supported by measured positions in J1–J5, J7 and J8. `hub/step-bar.js` lines 248–255 builds Next. `hub/templates.css` lines 2450–2456 hide the phone continuation until expansion. Desktop measurements come from rendered pages. | implemented / repair | Medium | high | Expose next public journey navigation through the existing shared step/next component without a fold. |
 | CP-J04 | Home search selection places the next assessment link outside or partly outside the phone viewport. | Home selected-place panel, Lake City, Salida and Hinsdale County | Fresh 390×844 contexts on 16 Dec: Lake City link y=933–983 at 04:12–04:13, build `90376f2` checked 04:14; Salida y=829–879 at 05:22 and Hinsdale y=801–851 at 05:30, build `c71f7cf` checked 05:33. Exact contexts and routes in J1/J2 above. Supported by dated phone measurements. The assessment action still follows a variable-length local summary in `hub/home.js` lines 414–421. Partly visible counts as a failure under the stated rule. | implemented / repair | Medium | high | Keep the next public assessment action within the first phone viewport after a town is selected. |
 | CP-J05 | Market scenario does not carry into the calculator's starting mix. | Salida rental Market check → Deal calculator, 390×844 and 1280×900 | 16 Dec 05:39–05:41 UTC and desktop recheck 06:04–06:05: 40 homes at 50% AMI led to a 60-home mix with 15 homes each at 30%, 40%, 50% and 60%. The calculator explicitly says “Starting mix, not yours”; place remains Salida. Earlier and recheck builds and fresh sessions are recorded in the J4 run log and rows. Supported. The user entered 40 at 50% of median income. The next tool discloses a default of 60, 15 per tier. `hub/market.js` lines 225–230 saves place, units and tier. `hub/step-bar.js` line 117 forwards place alone. `hub/deal-quick.js` lines 24 and 1067 sets the mix. | implemented / repair | Medium | high | Carry the entered market scenario into the calculator through the existing step handoff, or make the need to re-enter it explicit at the handoff. |
@@ -2236,7 +2240,7 @@ All ten deliberately selected small places withheld the renter rates but showed 
 
 ## 7. Journey results
 
-**31 pass / 40 fail / 0 n/a / 9 not checked**. Each row represents one step at one screen size. The 80 steps are distinct from the 80 URLs in the route study. In the table, values run **pass / fail / n/a / not checked**. A pass requires the intended place, retained inputs and the next action visible without expanding a menu or panel. The required download comparisons also apply to J6. The same problem can fail several rows. These counts cannot be interpreted as a visitor failure rate.
+**32 pass / 41 fail / 0 n/a / 7 not checked**. Each row represents one step at one screen size. The 80 steps are distinct from the 80 URLs in the route study. In the table, values run **pass / fail / n/a / not checked**. A pass requires the intended place, retained inputs and the next action visible without expanding a menu or panel. The required download comparisons also apply to J6. The same problem can fail several rows. These counts cannot be interpreted as a visitor failure rate.
 
 | Journey | Phone | Desktop | Combined |
 |---|---|---|---|
@@ -2245,13 +2249,13 @@ All ten deliberately selected small places withheld the renter rates but showed 
 | **J3** Quick to full calculator | 0 / 3 / 0 / 0 | 0 / 3 / 0 / 0 | 0 / 6 / 0 / 0 |
 | **J4** Market assumptions to calculator | 0 / 2 / 0 / 0 | 1 / 1 / 0 / 0 | 1 / 3 / 0 / 0 |
 | **J5** Share a deal | 1 / 1 / 0 / 0 | 2 / 0 / 0 / 0 | 3 / 1 / 0 / 0 |
-| **J6** Exports | 3 / 1 / 0 / 2 | 3 / 2 / 0 / 1 | 6 / 3 / 0 / 3 |
+| **J6** Exports | 3 / 2 / 0 / 1 | 4 / 2 / 0 / 0 | 7 / 4 / 0 / 1 |
 | **J7** Return and switch place | 1 / 1 / 0 / 2 | 1 / 1 / 0 / 2 | 2 / 2 / 0 / 4 |
 | **J8** Buyer path | 0 / 2 / 0 / 0 | 1 / 1 / 0 / 0 | 1 / 3 / 0 / 0 |
 | **J9** Resident help | 0 / 2 / 0 / 0 | 0 / 2 / 0 / 0 | 0 / 4 / 0 / 0 |
 | **J10** Town staff | 3 / 0 / 0 / 0 | 3 / 0 / 0 / 0 | 6 / 0 / 0 / 0 |
 | **J11** Member handoff | 0 / 0 / 0 / 1 | 0 / 0 / 0 / 1 | 0 / 0 / 0 / 2 |
-| **Total** | 8 / 27 / 0 / 5 | 23 / 13 / 0 / 4 | 31 / 40 / 0 / 9 |
+| **Total** | 8 / 28 / 0 / 4 | 24 / 13 / 0 / 3 | 32 / 41 / 0 / 7 |
 
 At the initial handoff `18f7bdc` the counts were 20 / 33 / 0 / 27. Four J3 rows failed because Next was below the screen. J7 added two passes on return to Home and two visibility failures after switching to Fruita. This reduced the open count to 19. The J5 deal-file retest then resolved four more, with three passes and one visibility failure. Six J6 calculator files matched their screens, leaving nine open at that checkpoint. The individual J1–J11 tables above preserve what each observation established.
 
@@ -2262,6 +2266,10 @@ V3 permits the downloaded deal-file link for J5. The phone export and exact URL 
 ### Six calculator files checked against the edited deal
 
 At 18:14 UTC on Dec 17 the actual deal file and both PDF actions were tested at each width. All six matched their respective Salida screens. The test covers place, the three entered values, 65 homes, the $1,926,454 gap and source disclosure. The allowance was disclosed as unapplied. Neither a different deal nor the current source code was substituted for a downloaded file. For terminal download rows the action is opening and comparing the file. Scrolling to the controls is disclosed and earns no first-screen navigation credit. The earlier two CSV failures still apply. File agreement cannot establish correctness of underlying models.
+
+### Salida place reports
+
+The phone PDF repeated the desktop income comparison. At $1,292 monthly rent, $1,292 × 12 ÷ 0.30 gives $51,680 required annual income. Comparing that requirement with $70,045 for all households does not establish affordability for the median renter. This is a comparison problem even though the arithmetic works. The desktop workbook identifies the place, the 260-home shortfall and 58% renter burden. Showing separate measures in a workbook is different from drawing an affordability conclusion in the PDF.
 
 ### Returning visitors
 
@@ -2303,7 +2311,7 @@ Keep this batch confined to household interpretation. Reuse the existing survey,
 
 ## 10. Not checked
 
-- **J6 · 3 rows.** The phone place summary PDF and both Salida summary workbooks still lack a complete width-specific comparison.
+- **J6 · 1 row.** The first Salida phone workbook was replaced by the desktop download. Salida, Chaffee, 260 and dated sources were recorded before that happened. Its 58% renter-burden cell still needs confirmation.
 - **J7 · 4 rows.** The g and geoid forms require visible links from a different current place on each screen. Direct entry and same-place travel do not qualify.
 - **J11 · 2 rows.** The original scope excludes the sign-in page. A link to the member root does not establish what is retained after navigation.
 - **Page-level checks.** Test omitted controls, full disclosures, all original figures, publication dates and income definitions where indicated in the rows. The 465 unselected profiles remain outside visual review. Selected screen checks used a shared browser. A fresh-context review and genuine unfamiliar-user walkthrough remain open.
@@ -2319,4 +2327,4 @@ It asks for baseline rendering, but the runtime denied the local HTTP server. Hi
 
 ## 12. Final disposition
 
-**31 pass / 40 fail / 0 n/a / 9 not checked**. This draft contains the audit evidence and proposed tests only. Its findings warrant targeted repairs. No implementation, site change, issue, PR comment, manual workflow run or merge was made. The draft remains open. Earlier partial counts are preserved as history.
+**32 pass / 41 fail / 0 n/a / 7 not checked**. This draft contains the audit evidence and proposed tests only. Its findings warrant targeted repairs. No implementation, site change, issue, PR comment, manual workflow run or merge was made. The draft remains open. Earlier partial counts are preserved as history.
