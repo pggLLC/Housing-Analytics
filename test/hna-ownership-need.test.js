@@ -685,6 +685,14 @@ test('8 heavily burdened renters (Lakeside) read not measured, not Very High', (
   assert.notStrictEqual(out.ownershipPressure.tier, 'Not measured');
   assert.ok(/8 renter households, too few for a stable rate/.test(out.recommendationDetail), out.recommendationDetail);
 });
+test('a withheld rental tier claims no crowding uplift (Dinosaur, 12 renters; Codex #3411)', () => {
+  const out = oneSided(12, 100, { renterCb30: 1, renterCb50: 0 });
+  const e = fixtureEntry({ renter: 12, owner: 100, renterCb30: 1, renterCb50: 0, ownerCb30: 30, ownerCb50: 12 });
+  const c = compute({ geographyName: 'Small', geoLevel: 'place', placeChasEntry: e, amiGapEntry: amiGap, homeValueEntry: { value: 300000, source: 'test' }, overcrowdingProfile: { DP04_0076E: 1000, DP04_0078E: 600, DP04_0079E: 77 } });
+  assert.strictEqual(out.rentalPressure.tier, 'Not measured');
+  assert.strictEqual(c.rentalPressure.tier, 'Not measured');
+  assert.strictEqual(c.rentalPressure.inputs.raisedByCrowding, false);
+});
 test('at the floor (50 renters, 50 owners) both sides keep a tier', () => {
   const out = oneSided(50, 50);
   assert.notStrictEqual(out.rentalPressure.tier, 'Not measured');

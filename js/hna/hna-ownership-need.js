@@ -666,6 +666,8 @@
     // A side whose inputs are missing has no tier: "Not measured", never a low reading built from zeros.
     var rentalTier = renterMissing || renterTooFew ? NOT_MEASURED : tierFromScore(rentalScore);
     var ownershipTier = ownerMissing || ownerTooFew ? NOT_MEASURED : tierFromScore(ownershipScore);
+    // A withheld rental tier carries no crowding uplift either (Codex #3411).
+    if (rentalTier === NOT_MEASURED) rentalInputs.raisedByCrowding = false;
     // Each share is null only when its own count or base is missing; a measured share stays (Codex #3100).
     if (chas.renterHouseholds == null || chas.renterCostBurdened == null) rentalInputs.renterCostBurdenedShare = null;
     if (chas.renterHouseholds == null || chas.severeRenterCostBurdened == null) rentalInputs.severeRenterCostBurdenedShare = null;
