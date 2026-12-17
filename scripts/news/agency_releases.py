@@ -229,7 +229,10 @@ def summarize_today(stories: list[dict], agency: dict, now: dt.datetime | None =
     end = today.isoformat()
     inside = lambda d: bool(d) and since <= d <= end  # today and yesterday, never a future date
     co = [s for s in stories if s.get('scope') != 'national' and s.get('title') and inside(s.get('date'))]
-    news = [s for s in co if not s.get('agency')]
+    # One relevance rule for the count, the places and the top stories: a story counts as a new housing story only
+    # when its headline says housing (`about`), the same bar the top stories meet (audit CP-P002, 17 Dec 2026: the
+    # lead said four new housing stories when two were about committee assignments and workplace misconduct).
+    news = [s for s in co if not s.get('agency') and (not about or about(s['title']))]
     ag = [it for it in agency.get('items', []) if inside(it.get('date'))]
     rank = sorted(news, key=lambda s: (s.get('sourcing', 'checked') == 'checked', len(s.get('also') or []), s.get('date') or ''), reverse=True)
     # Top stories must say housing in the headline (`about`), and one story told by two outlets

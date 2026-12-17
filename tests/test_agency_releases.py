@@ -218,3 +218,25 @@ def test_title_case_headlines_still_match_with_the_corpus():
     assert ar.same_story(a, b, ordinary)
     assert not ar.same_story('Denver Approves Affordable Rental Homes', 'Boulder Approves Affordable Rental Homes',
                              ar.ordinary_words(['council approves affordable rental homes']))
+
+
+def test_today_counts_only_stories_whose_headline_says_housing():
+    # Audit CP-P002 (17 Dec 2026): the lead counted every new Colorado story, so "4 new housing stories" included
+    # committee assignments and a workplace misconduct story the top list (rightly) left out.
+    now = dt.datetime(2026, 12, 17, 10, tzinfo=dt.timezone.utc)
+    stories = [
+        {'title': 'Jet Wing Flats affordable housing interest list opens', 'source': 'A', 'date': '2026-12-17', 'scope': 'colorado',
+         'places': [{'name': 'Colorado Springs', 'type': 'place'}]},
+        {'title': 'Jefferson County removes duplex housing provision from zoning overhaul', 'source': 'B', 'date': '2026-12-16', 'scope': 'colorado',
+         'places': [{'name': 'Jefferson County', 'type': 'county'}]},
+        {'title': 'Colorado Democrats announce House committee assignments', 'source': 'C', 'date': '2026-12-16', 'scope': 'colorado',
+         'places': [{'name': 'Denver', 'type': 'place'}]},
+        {'title': 'Lawmaker’s actions amounted to sexual harassment, report finds', 'source': 'D', 'date': '2026-12-16', 'scope': 'colorado'},
+    ]
+    t = ar.summarize_today(stories, {'items': []}, now, about=lambda title: 'housing' in title.lower())
+    assert t['counts']['stories'] == 2
+    assert t['lines'][0].startswith('2 new Colorado housing stories')
+    assert [p['name'] for p in t['places']] == ['Colorado Springs', 'Jefferson County']
+    assert len(t['top']) == 2
+    # Without a relevance rule (older callers), every new story still counts.
+    assert ar.summarize_today(stories, {'items': []}, now)['counts']['stories'] == 4
