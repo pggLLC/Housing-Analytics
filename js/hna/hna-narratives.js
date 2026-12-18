@@ -224,6 +224,16 @@
         : null;
     ctx.chasSourceIsPlace = chasSourceIsPlace;        // F222
     ctx.chasFallbackCountyName = chasFallbackCountyName; // F222
+    // Renter burden counts (B25070) for naming the base of the ACS renter share (Codex CX-55).
+    ctx.burdenComputed = bcSevere && bcSevere.computedHouseholds != null ? bcSevere.computedHouseholds : null;
+    ctx.burdenAtLeast30Pct = bcSevere && bcSevere.atLeast30Pct != null ? +bcSevere.atLeast30Pct : null;
+    ctx.burdenAll = bcSevere ? safeNum(profile.B25070_001E) : null;
+    // Median renter household income and its 90% margin (B25119), when the file has loaded.
+    ctx.tenureLoaded = !!_tenureCache;
+    var ten = _tenureCache && _tenureCache.geos && ctx.geoid ? _tenureCache.geos[ctx.geoid] : null;
+    ctx.renterIncome = ten && ten.renter > 0 ? +ten.renter : null;
+    ctx.renterIncomeMoe = ten && ten.renter_moe > 0 ? +ten.renter_moe : 0;
+    ctx.tenureVintage = _tenureCache && _tenureCache.meta && _tenureCache.meta.vintage ? String(_tenureCache.meta.vintage) : '2020-2024';
 
     // FHFA HPI 10-yr change + 20-yr projection from the ranking-index cache
     ctx.hpiChange10y = null;
@@ -299,6 +309,26 @@
     return _rankingCache ? _rankingCache[geoid] : null;
   }
   try { _loadRanking(); } catch (_) { /* non-fatal */ }
+
+  // ── Median income by tenure (Census B25119, data/hna/tenure-income.json) ──
+  // Rent is set against what renters earn, never the all-household median,
+  // which counts owners (audit CP-J02, paul 17 Dec 2026, decision 3).
+  var _tenureCache = null;
+  var _tenurePromise = null;
+  function _loadTenure() {
+    if (_tenureCache || _tenurePromise) return _tenurePromise;
+    var _fetcher = (typeof window.safeFetchJSON === 'function')
+      ? window.safeFetchJSON
+      : function (u) { return fetch(u, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }); };
+    _tenurePromise = _fetcher('data/hna/tenure-income.json', { cache: 'no-store' })
+      .then(function (j) {
+        _tenureCache = j && j.geos && typeof j.geos === 'object' ? j : { geos: {}, meta: {} };
+        return _tenureCache;
+      })
+      .catch(function () { _tenureCache = { geos: {}, meta: {} }; return _tenureCache; });
+    return _tenurePromise;
+  }
+  try { _loadTenure(); } catch (_) { /* non-fatal */ }
 
   // ── Phrasing helpers ─────────────────────────────────────────────
   function _sizeBand(pop) {
@@ -472,9 +502,20 @@
           : d > 4
             ? 'More renters are cost burdened here than statewide.'
             : 'Renter cost burden is in line with the state.';
-        sentences.push('Of all renter households, ' + _fmtPct(ctx.renterCb30) +
-          ' spend 30% or more of their income on housing, ' + word + ' the Colorado average of ' +
-          _fmtPct(basis.co) + ' (both ' + basis.label + ').');
+        if (ctx.renterCb30FromRanking) {
+          // The ACS share leaves out renters whose rent share Census cannot work out (no income, or no cash rent),
+          // and the Colorado figure does too, so the comparison stands; the words name that base (Codex CX-55).
+          var counted = ctx.burdenComputed != null && ctx.burdenAll != null && ctx.burdenAtLeast30Pct != null &&
+            Math.abs(ctx.burdenAtLeast30Pct - ctx.renterCb30) <= 0.15;
+          sentences.push('Of ' + (counted ? 'the ' + _fmtInt(ctx.burdenComputed) + ' ' : '') + 'renter households whose rent share can be worked out' +
+            (counted ? ' (out of ' + _fmtInt(ctx.burdenAll) + ')' : '') + ', ' + _fmtPct(ctx.renterCb30) +
+            ' spend 30% or more of their income on rent, ' + word + ' the Colorado average of ' +
+            _fmtPct(basis.co) + ' on the same basis (both ' + basis.label + ').');
+        } else {
+          sentences.push('Of all renter households, ' + _fmtPct(ctx.renterCb30) +
+            ' spend 30% or more of their income on housing, ' + word + ' the Colorado average of ' +
+            _fmtPct(basis.co) + ' (both ' + basis.label + ').');
+        }
       }
     }
     // The old lead said the lower income tiers carry more of the burden; say
@@ -518,15 +559,18 @@
     if (ctx.medianRent != null) {
       var incomeNeededRent = Math.round(ctx.medianRent * 12 / 0.30);
       sentences.push('Median gross rent is ' + _fmtMoney(ctx.medianRent) + ' a month' + _cite(acs) + '.');
-      var rentLine = 'To keep that rent under 30% of income, a renter household needs ' + _fmtMoney(incomeNeededRent) + ' a year';
-      if (ctx.medianIncome != null) {
-        var diff = ctx.medianIncome - incomeNeededRent;
-        rentOk = diff > 0;
-        rentLine += rentOk
-          ? ', less than the local median household income of ' + _fmtMoney(ctx.medianIncome) + _cite(acs) + '.'
-          : ', ' + _fmtMoney(Math.abs(diff)) + ' more than the local median household income of ' + _fmtMoney(ctx.medianIncome) + _cite(acs) + '.';
-      } else {
-        rentLine += '.';
+      var rentLine = 'To keep that rent under 30% of income, a renter household needs ' + _fmtMoney(incomeNeededRent) + ' a year.';
+      // Rent against the median renter household's income (B25119), not the all-household median, which counts
+      // owners. Inside the published margin the two are about level (audit CP-J02, paul 17 Dec 2026, decision 3).
+      var b25119 = 'ACS 5-year ' + _esc(String(ctx.tenureVintage).replace('-', '\u2013')) + ', B25119';
+      if (ctx.renterIncome != null) {
+        var diff = ctx.renterIncome - incomeNeededRent, moe = ctx.renterIncomeMoe || 0;
+        rentOk = Math.abs(diff) <= moe ? 'level' : diff > 0;
+        rentLine += ' The median renter household earns ' + _fmtMoney(ctx.renterIncome) + (moe ? ', give or take ' + _fmtMoney(moe) : '') + _cite(b25119) +
+          (rentOk === 'level' ? ', so renters are about level with the median rent.'
+            : rentOk ? ', more than that.' : ', ' + _fmtMoney(Math.abs(diff)) + ' less.');
+      } else if (ctx.tenureLoaded) {
+        rentLine += ' Census does not publish a median renter household income here, so the rent is not set against an income.';
       }
       sentences.push(rentLine);
     }
@@ -543,9 +587,8 @@
           var diff2 = incomeNeededHome - ctx.medianIncome;
           buyOk = diff2 <= 0;
           // With no rent sentence, the median income has not been stated yet.
-          var medianWords = ctx.medianRent == null
-            ? 'the local median household income of ' + _fmtMoney(ctx.medianIncome) + _cite(acs)
-            : 'the local median';
+          // The rent line no longer states the all-household median, so this line names it and whose it is.
+          var medianWords = 'the ' + _fmtMoney(ctx.medianIncome) + ' median income of all households here, owners included' + _cite(acs);
           buyLine += buyOk ? ', within reach of ' + medianWords + '.' : ', ' + _fmtMoney(diff2) + ' more than ' + medianWords + '.';
         } else {
           buyLine += '.';
@@ -562,16 +605,14 @@
     }
     if (!sentences.length) return null;
     var headline = null;
-    if (rentOk != null && buyOk != null) {
-      headline = rentOk && !buyOk ? 'A median-income household can afford the median rent but not the median home.'
-        : !rentOk && !buyOk ? 'A median-income household can afford neither the median rent nor the median home.'
-        : rentOk && buyOk ? 'A median-income household can afford both the median rent and the median home.'
-        : 'A median-income household can afford the median home but not the median rent.';
-    } else if (rentOk != null) {
-      headline = rentOk ? 'A median-income household can afford the median rent.' : 'The median rent is out of reach of a median-income household.';
-    } else if (buyOk != null) {
-      headline = buyOk ? 'A median-income household can afford the median home.' : 'The median home is out of reach of a median-income household.';
-    }
+    // Two groups, two sentences: renters against the rent, all households against the home.
+    var rentHead = rentOk == null ? null
+      : rentOk === 'level' ? 'The median renter household is about level with the median rent.'
+      : rentOk ? 'The median renter household can afford the median rent.'
+      : 'The median rent is out of reach of the median renter household.';
+    var buyHead = buyOk == null ? null
+      : buyOk ? 'A median-income household can afford the median home.' : 'The median home is out of reach of a median-income household.';
+    headline = [rentHead, buyHead].filter(Boolean).join(' ') || null;
     return _finding(headline, sentences.join(' '));
   }
 
@@ -684,7 +725,7 @@
   window.HNANarratives = {
     buildExecutiveSummary: buildExecutiveSummary,
     // F215 — also expose context + ranking cache for debug/testing.
-    _internals: { gatherContext: _gatherContext, loadRanking: _loadRanking, rankingEntryFor: _rankingEntryFor, homeValueCitation: _homeValueCitation },
+    _internals: { gatherContext: _gatherContext, loadRanking: _loadRanking, loadTenure: _loadTenure, rankingEntryFor: _rankingEntryFor, homeValueCitation: _homeValueCitation },
     // Legacy passthroughs (preserved from earlier stub) — keep so any
     // code that imported window.HNANarratives.* didn't break.
     lihtcSourceInfo: function(source) { return window.HNAUtils && window.HNAUtils.lihtcSourceInfo ? window.HNAUtils.lihtcSourceInfo(source) : null; },

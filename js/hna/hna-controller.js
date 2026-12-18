@@ -5019,6 +5019,11 @@
        (renter cost burden vs CO/US) and the deep-need (≤30% AMI burden
        concentration) require CHAS. Re-running here promotes those two
        missing paragraphs into the live DOM. Idempotent. */
+    // The rent finding sets rent against renter income (B25119), which loads on its own (audit CP-J02).
+    try {
+      var _nInt = window.HNANarratives && window.HNANarratives._internals;
+      if (_nInt && _nInt.loadTenure) await _nInt.loadTenure();
+    } catch (_) { /* the finding says no comparison is made */ }
     try {
       var n = document.getElementById('execNarrative');
       var built = window.HNANarratives && window.HNANarratives.buildExecutiveSummary
@@ -5103,6 +5108,7 @@
     // historical-section delegation, etc.) that need them without
     // re-fetching. Idempotent — overwritten on every render cycle.
     window.HNAState.state.lastProfile = profile;
+    window.HNAState.state.lastProfileGeoid = geoid;
     window.HNAState.state.contextCounty = contextCounty;
 
     // Housing Policy Commitment scorecard (loads scorecard JSON, non-blocking)

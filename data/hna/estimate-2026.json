@@ -19166,7 +19166,7 @@
    "households": {
     "est": 0,
     "low": 0,
-    "high": 0
+    "high": 20
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
    "households_census_2020": 25,
@@ -19182,7 +19182,7 @@
     "households": {
      "est": 0,
      "low": 0,
-     "high": 0
+     "high": 2
     },
     "note": "HUD CHAS has no households in this tenure here"
    },
@@ -19190,7 +19190,7 @@
     "households": {
      "est": 0,
      "low": 0,
-     "high": 0
+     "high": 18
     },
     "note": "HUD CHAS has no households in this tenure here"
    },
@@ -28183,7 +28183,7 @@
    "households": {
     "est": 0,
     "low": 0,
-    "high": 0
+    "high": 20
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
    "households_census_2020": 1,
@@ -28207,7 +28207,7 @@
     "households": {
      "est": 0,
      "low": 0,
-     "high": 0
+     "high": 20
     },
     "note": "HUD CHAS has no households in this tenure here"
    },
@@ -31643,7 +31643,7 @@
    "households": {
     "est": 0,
     "low": 0,
-    "high": 0
+    "high": 20
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
    "households_census_2020": 4,
@@ -31659,7 +31659,7 @@
     "households": {
      "est": 0,
      "low": 0,
-     "high": 0
+     "high": 5
     },
     "note": "HUD CHAS has no households in this tenure here"
    },
@@ -31667,7 +31667,7 @@
     "households": {
      "est": 0,
      "low": 0,
-     "high": 0
+     "high": 15
     },
     "note": "HUD CHAS has no households in this tenure here"
    },
@@ -38960,7 +38960,7 @@
    "households": {
     "est": 0,
     "low": 0,
-    "high": 0
+    "high": 20
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
    "households_census_2020": 13,
@@ -38984,7 +38984,7 @@
     "households": {
      "est": 0,
      "low": 0,
-     "high": 0
+     "high": 20
     },
     "note": "HUD CHAS has no households in this tenure here"
    },
@@ -40452,7 +40452,7 @@
    "households": {
     "est": 0,
     "low": 0,
-    "high": 0
+    "high": 21
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
    "households_census_2020": 5,
@@ -40468,7 +40468,7 @@
     "households": {
      "est": 0,
      "low": 0,
-     "high": 0
+     "high": 4
     },
     "note": "HUD CHAS has no households in this tenure here"
    },
@@ -40476,7 +40476,7 @@
     "households": {
      "est": 0,
      "low": 0,
-     "high": 0
+     "high": 21
     },
     "burden_rate_moe_90": 22.981,
     "cost_burdened_30pct": {
@@ -40787,7 +40787,7 @@
    "households": {
     "est": 0,
     "low": 0,
-    "high": 0
+    "high": 20
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
    "households_census_2020": 13,
@@ -40803,7 +40803,7 @@
     "households": {
      "est": 0,
      "low": 0,
-     "high": 0
+     "high": 11
     },
     "note": "HUD CHAS has no households in this tenure here"
    },
@@ -40811,7 +40811,7 @@
     "households": {
      "est": 0,
      "low": 0,
-     "high": 0
+     "high": 9
     },
     "note": "HUD CHAS has no households in this tenure here"
    },
@@ -45007,7 +45007,7 @@
    "households": {
     "est": 0,
     "low": 0,
-    "high": 0
+    "high": 20
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
    "households_census_2020": 1,
@@ -45023,7 +45023,7 @@
     "households": {
      "est": 0,
      "low": 0,
-     "high": 0
+     "high": 20
     },
     "note": "HUD CHAS has no households in this tenure here"
    },
@@ -60847,7 +60847,7 @@
    "households": {
     "est": 0,
     "low": 0,
-    "high": 0
+    "high": 20
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
    "households_census_2020": 10,
@@ -60863,7 +60863,7 @@
     "households": {
      "est": 0,
      "low": 0,
-     "high": 0
+     "high": 8
     },
     "note": "HUD CHAS has no households in this tenure here"
    },
@@ -60871,7 +60871,7 @@
     "households": {
      "est": 0,
      "low": 0,
-     "high": 0
+     "high": 12
     },
     "note": "HUD CHAS has no households in this tenure here"
    },
@@ -63768,7 +63768,7 @@
    "households": {
     "est": 0,
     "low": 0,
-    "high": 0
+    "high": 20
    },
    "households_source": "ACS 2020-2024 households x county SDO growth 2022-2026 (no SDO town estimate)",
    "households_census_2020": 10,
@@ -63792,7 +63792,7 @@
     "households": {
      "est": 0,
      "low": 0,
-     "high": 0
+     "high": 20
     },
     "note": "HUD CHAS has no households in this tenure here"
    },

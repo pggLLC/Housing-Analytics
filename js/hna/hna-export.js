@@ -704,6 +704,27 @@
     return out.join(' ');
   }
 
+  // Renter households whose rent share Census can work out, all renter households, and those not computed
+  // (B25070_001E less B25070_011E), from the profile the page loaded; null when the counts do not match it.
+  function _rentBurdenBase() {
+    try {
+      var st = window.HNAState && window.HNAState.state, prof = st && st.lastProfile;
+      // Only the geography being exported: a combined area, or a stale profile from an earlier pick, has no base here (Codex #3411).
+      var cur = st && st.current;
+      if (!cur || cur.geoType === 'combined' || st.lastProfileGeoid == null || String(st.lastProfileGeoid) !== String(cur.geoid)) return null;
+      var bc = prof && window.HNAUtils && window.HNAUtils.rentBurdenCounts ? window.HNAUtils.rentBurdenCounts(prof) : null;
+      var all = prof ? Number(prof.B25070_001E) : NaN;
+      if (!bc || !Number.isFinite(all)) return null;
+      return { computed: bc.computedHouseholds, all: all, notComputed: all - bc.computedHouseholds };
+    } catch (_) { return null; }
+  }
+  function _rentBurdenBaseNote(s) {
+    var b = s && s.rentBurdenBase;
+    var f = function (n) { return Math.round(n).toLocaleString('en-US'); };
+    return b ? 'ACS DP04 GRAPI: share of the ' + f(b.computed) + ' renter households with a computable rent share (of ' + f(b.all) + '; ' + f(b.notComputed) + ' not computed: no income or no cash rent)'
+      : 'ACS DP04 GRAPI: share of renter households with a computable rent share (Census leaves out renters with no income or no cash rent)';
+  }
+
   /** Executive-snapshot rows, labelled as the page's stat cards are. */
   function _snapshotRows(d) {
     var s = (d && d.snapshot) || {};
@@ -714,7 +735,7 @@
       { key: 'medianHomeValue',       label: _homeValueKind().label,                                      value: s.medianHomeValue,       sub: _srcOf('statHomeValueSrc', 'Source not shown on the page when exported') },
       { key: 'medianGrossRent',       label: _cardLabel('statRent', 'Median gross rent'),                 value: s.medianGrossRent,       sub: 'Renter-occupied DP04' },
       { key: 'ownerRenterTenure',     label: _cardLabel('statTenure', 'Renter-occupied (tenure)'),        value: s.ownerRenterTenure,     sub: 'DP04 tenure' },
-      { key: 'rentBurden30Plus',      label: _cardLabel('statRentBurden', 'Rent burdened (30% or more)'),   value: s.rentBurden30Plus,      sub: 'ACS DP04 GRAPI' },
+      { key: 'rentBurden30Plus',      label: _cardLabel('statRentBurden', 'Rent burdened (30% or more)'),   value: s.rentBurden30Plus,      sub: _rentBurdenBaseNote(s) },
       { key: 'incomeNeededToBuy',     label: _cardLabel('statIncomeNeed', 'Income needed to buy (est.)'), value: s.incomeNeededToBuy,     sub: 'Implied 30% PITI' },
       { key: 'meanCommute',           label: _cardLabel('statCommute', 'Mean commute time'),              value: s.meanCommute,           sub: 'ACS S0801' },
       { key: 'baselineUnits',         label: _cardLabel('statBaseUnits', 'Current housing units'),        value: hs.baselineUnits,        sub: 'DP04 total' },
@@ -1346,6 +1367,8 @@
         grossRentMedianNumeric:   _numOrNull(m.gross_rent_median),
         pctRenters:               _numOrNull(m.pct_renters),
         pctCostBurdenedRenters:   _numOrNull(m.pct_cost_burdened),
+        // The base of that share (Codex CX-55): renters whose rent share Census can work out, of all renters.
+        rentBurdenBase:           _rentBurdenBase(),
       },
       housingStock: {
         baselineUnits:       _elText('statBaseUnits'),
@@ -1674,7 +1697,8 @@
       ['Median HH Income ($)',                   fmtNum(d.snapshot.medianHhIncomeNumeric)],
       ['Median Gross Rent ($)',                  fmtNum(d.snapshot.grossRentMedianNumeric)],
       ['% Renter-Occupied',                      fmtPct(d.snapshot.pctRenters)],
-      ['% Renters Cost-Burdened (ACS GRAPI \u226530%)', fmtPct(d.snapshot.pctCostBurdenedRenters)],
+      ['% Renters Cost-Burdened (ACS GRAPI \u226530%), of renters with a computable rent share', fmtPct(d.snapshot.pctCostBurdenedRenters)],
+      ['Renter households with a computable rent share (of all renter households)', d.snapshot.rentBurdenBase ? fmtNum(d.snapshot.rentBurdenBase.computed) + ' of ' + fmtNum(d.snapshot.rentBurdenBase.all) + '; ' + fmtNum(d.snapshot.rentBurdenBase.notComputed) + ' not computed' : ''],
       ['', ''],
 
       // \u2500\u2500 Housing stock composition \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
@@ -2859,6 +2883,7 @@
     buildReportData: function () {
       return buildReportData();
     },
+    _internals: { rentBurdenBase: _rentBurdenBase },
   };
 
   /* ─────────────────────────────────────────────────────────────────

@@ -43,8 +43,8 @@
     {
       "term": "AMI",
       "full": "Area Median Income",
-      "definition": "The middle household income for a county or metro area, published each year by HUD. Programs set income eligibility and maximum rents as a percentage of it, such as 30%, 50%, 60% or 80% of AMI.",
-      "short": "Area Median Income — the middle household income for a county or metro, published yearly by HUD. Programs use percentages of AMI (like 60% AMI) to set who qualifies and the maximum rents.",
+      "definition": "The median family income for a county or metro area, estimated each year by HUD. Programs set income eligibility and maximum rents as a percentage of it, adjusted for household size, such as 30%, 50%, 60% or 80% of AMI. It is not the Census median household income, which counts all households and is usually lower.",
+      "short": "Area Median Income — the median family income for a county or metro, estimated yearly by HUD. Programs use percentages of it (like 60% AMI) to set who qualifies and the maximum rents.",
       "source": {
         "name": "HUD Income Limits",
         "url": "https://www.huduser.gov/portal/datasets/il.html"

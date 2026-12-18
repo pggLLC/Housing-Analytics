@@ -1739,8 +1739,21 @@ def _merge_preserve_summary(out_path: str, payload: dict) -> tuple[dict, int, bo
                     if k in CORE_FIELDS:
                         core_regression = True
 
+        # A profile field the fresh fetch answered with Census's "not available"
+        # code (key present, value None) is the answer for this year, not a lost
+        # batch: a value from another year is not kept under this year's stamp,
+        # the rule the 5-year twin already follows. A failed batch leaves its
+        # keys out and is still kept. Until 17 Dec 2026 Cope, Copper Mountain,
+        # Comanche Creek and Echo Hills showed their 2019-2023 median income as
+        # 2020-2024 (Codex CX-54); twenty places in the same position already
+        # read unavailable.
+        other_year = section == 'acsProfile' and (
+            str(old_sec.get('_acsYear')), old_sec.get('_acsSeries')) != (
+            str(new_sec.get('_acsYear')), new_sec.get('_acsSeries'))
         for k, v in old_sec.items():
             if v is None:
+                continue
+            if other_year and k in new_sec and new_sec[k] is None and not k.startswith('_'):
                 continue
             if new_sec.get(k) is None:
                 new_sec[k] = v

@@ -178,7 +178,8 @@ def product_moe(a: float, ma: float, b: float, mb: float) -> float:
 
 def build_one(geoid: str, name: str, chas: dict, margins: dict | None, acs: dict,
               hh_base: float, hh_base_source: str, hh_rel: float, census: dict | None = None,
-              county_trend: float | None = None, is_county: bool = False) -> dict | None:
+              county_trend: float | None = None, is_county: bool = False,
+              hh_abs_moe: float | None = None) -> dict | None:
     renter_pct, renter_pct_moe = acs_val(acs, 'DP04_0047PE')
     if hh_base is None or (renter_pct is None and not census):
         return None
@@ -222,7 +223,10 @@ def build_one(geoid: str, name: str, chas: dict, margins: dict | None, acs: dict
     renter_share = shares[lead]
 
     hh = hh_base
-    hh_m = hh * hh_rel
+    # A relative error has nothing to scale when the survey counts zero homes, so the
+    # survey's own absolute margin is carried instead (Lynn: ACS 0 +/-20 read "0 (likely
+    # 0-0)" beside a 2020 Census count of 5; audit CP-P009, 17 Dec 2026).
+    hh_m = hh * hh_rel if hh else (hh_abs_moe or 0.0)
     out = {
         'name': name,
         'households': arng(hh, hh_m),
@@ -361,6 +365,7 @@ def main() -> int:
         cs = blended_series(cty, by_county)
         town = towns.get(geoid)
         occ25 = ((town or {}).get('occupiedhousingunits') or {}).get('2025')
+        hh_abs = None
         if occ25 and cs.get(2025) and cs.get(TARGET_YEAR):
             hh = occ25 * cs[TARGET_YEAR] / cs[2025]
             pop = ((town.get('householdpopulation') or {}).get('2025'))
@@ -375,9 +380,11 @@ def main() -> int:
             hh = base * cs[TARGET_YEAR] / cs[ACS_CENTER_YEAR]
             acs_rel = math.hypot(m46 or 0, m47 or 0) / base if base else 0
             rel = math.hypot(acs_rel, forecast_rel_error(fe, base * 2.4, TARGET_YEAR - ACS_CENTER_YEAR))
+            hh_abs = None if base else math.hypot(m46 or 0, m47 or 0) * cs[TARGET_YEAR] / cs[ACS_CENTER_YEAR]
             src = f'ACS 2020-2024 households x county SDO growth {ACS_CENTER_YEAR}-{TARGET_YEAR} (no SDO town estimate)'
         rec = build_one(geoid, ch.get('name'), ch, pm.get(geoid), acs[geoid], hh, src, rel,
-                        census=c20['places'].get(geoid), county_trend=trend.get(county))
+                        census=c20['places'].get(geoid), county_trend=trend.get(county),
+                        hh_abs_moe=hh_abs)
         if rec:
             rec['county'] = county
             if not occ25:

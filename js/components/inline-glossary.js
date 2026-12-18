@@ -46,7 +46,7 @@
     'QCT': 'Qualified Census Tract — a HUD-designated tract where at least 50% of households earn under 60% of AMI, or the poverty rate is at least 25%. LIHTC projects here qualify for a 30% basis boost.',
     'DDA': 'Difficult Development Area — a HUD-designated place where construction, land and utility costs are high relative to local incomes. LIHTC projects here qualify for a 30% basis boost.',
     'CHFA': 'Colorado Housing and Finance Authority — the state agency that allocates federal LIHTC credits, issues bonds, makes first-mortgage loans, and funds affordable housing in Colorado.',
-    'AMI': 'Area Median Income — the middle household income for a county or metro, published yearly by HUD. Programs use percentages of AMI (like 60% AMI) to set who qualifies and the maximum rents.',
+    'AMI': 'Area Median Income — the median family income for a county or metro, estimated yearly by HUD. Programs use percentages of it (like 60% AMI) to set who qualifies and the maximum rents.',
     'PMA': 'Primary Market Area — the area a proposed project will draw most renters from, usually defined by drive time, school district, or natural boundaries. The market study measures supply and demand inside it.',
     'HUD': 'Department of Housing and Urban Development — the federal agency that runs Section 8, CDBG and HOME, and publishes the income limits, Fair Market Rents and tax credit designations other programs rely on.',
     'FRED': 'Federal Reserve Economic Data — the St. Louis Fed\'s free public time-series database covering housing, prices, employment, and rates.',

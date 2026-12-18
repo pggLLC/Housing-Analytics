@@ -100,3 +100,22 @@ def test_tract_factors_hold_their_range_and_stay_plausible():
         assert 0 < lo <= f <= hi, g
         # Four years of household growth: a tract outside 0.8-1.5 means a broken input, not a fast town.
         assert 0.8 < f < 1.5, (g, f)
+
+
+ZERO_SURVEY_PLACES = ('0816715', '0828830', '0834630', '0844695', '0847015',
+                      '0847345', '0853945', '0880755', '0885760')
+
+
+def test_zero_survey_count_keeps_its_margin():
+    # Nine places carried on the ACS fallback with a survey count of 0 read "0 (likely
+    # 0-0)" because a relative error times zero is zero (Lynn: ACS 0 +/-20, 2020 Census 5).
+    # The survey's absolute margin now gives the range a top (audit CP-P009, 17 Dec 2026).
+    places = load(EST)['places']
+    for geoid in ZERO_SURVEY_PLACES:
+        h = places[geoid]['households']
+        assert h['est'] == 0 and h['high'] > 0, (geoid, h)
+    # No place's household range collapses to a point.
+    assert not [g for g, r in places.items() if r['households']['low'] == r['households']['high']]
+    # Control: a place with a measured count keeps its relative range (Salida).
+    salida = places['0867280']['households']
+    assert salida['low'] < salida['est'] < salida['high']

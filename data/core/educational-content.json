@@ -140,7 +140,7 @@
     "ami": {
       "term": "Area Median Income (AMI)",
       "glossary": "AMI",
-      "short": "Area Median Income — the middle household income for a county or metro, published yearly by HUD. Programs use percentages of AMI (like 60% AMI) to set who qualifies and the maximum rents.",
+      "short": "Area Median Income — the median family income for a county or metro, estimated yearly by HUD. Programs use percentages of it (like 60% AMI) to set who qualifies and the maximum rents.",
       "elected": "AMI is the benchmark for everything in affordable housing. When a project serves households at '60% AMI,' it means renters earning no more than 60% of the area's median income. In Denver, the 2026 income limit at 60% AMI for a 4-person household is $86,400 (CHFA 2026 income and rent limits, effective May 1, 2026). Deeper affordability means lower AMI percentages and lower rents.",
       "developer": "HUD publishes AMI limits annually, typically in April. LIHTC income limits are based on HUD's 'MTSP' (Multifamily Tax Subsidy Project) income limits, which differ slightly from the Section 8 limits used for vouchers. Key AMI tiers: 30%, 40%, 50%, 60%, 80%, 120%. Rents are set at 30% of gross income at the applicable AMI — a 60% AMI unit for a 2-bedroom has a max rent of approximately (60% AMI for 3-person household × 30%) ÷ 12.",
       "financier": "AMI sets the binding constraint on maximum rents under §42. Changes in HUD's AMI calculation can materially affect project cash flows. The 'hold harmless' provision prevents AMI from declining year-over-year for existing LIHTC projects — important for underwriting long-term cash flow projections. Model AMI growth at 1–3% annually in your 30-year pro forma, consistent with historical HUD adjustments.",

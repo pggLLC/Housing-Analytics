@@ -83,7 +83,8 @@ function takeaways() {
       if (typeof pcb !== 'number' || !profile) continue;
       const html = w.HNANarratives.buildExecutiveSummary(Object.assign({}, profile, { _geoid: row.geoid, _geoType: row.type }), row.name);
       const t = text(html);
-      const m = t.match(/Of all renter households, ([\d.]+)% spend 30% or more[^(]*?the Colorado average of ([\d.]+)% \(both ([^)]+)\)/);
+      const m = t.match(/Of (?:the [\d,]+ )?renter households whose rent share can be worked out(?: \(out of [\d,]+\))?, ([\d.]+)% spend 30% or more[^(]*?the Colorado average of ([\d.]+)% on the same basis \(both ([^)]+)\)/);
+      assert(!/Of all renter households, [\d.]+% spend 30% or more of their income on rent/.test(t), `${row.geoid}: the ACS share still says "Of all renter households"`);
       if (!m) continue;
       assert.equal(Number(m[1]), pcb, `${row.geoid}: overall share is not the ranking index's ACS figure`);
       // The state figure from the same ACS period as the local share.
@@ -109,11 +110,65 @@ function takeaways() {
     ];
     for (const [g, name, type, word] of expected) {
       const t = text(w.HNANarratives.buildExecutiveSummary(Object.assign({}, summaryFor(g), { _geoid: g, _geoType: type }), name));
-      assert(new RegExp('Of all renter households, [\\d.]+% spend 30% or more of their income on housing, ' + word + ' the Colorado average').test(t), `${name}: expected "${word}": ${t.match(/Of all renter households[^.]*\.\d[^.]*/)}`);
+      assert(new RegExp('renter households whose rent share can be worked out(?: \\(out of [\\d,]+\\))?, [\\d.]+% spend 30% or more of their income on rent, ' + word + ' the Colorado average').test(t), `${name}: expected "${word}": ${t.match(/renter households whose rent share[^.]*\.\d[^.]*/)}`);
     }
     // A period with no state figure on file is stated, not compared.
     const odd = text(w.HNANarratives.buildExecutiveSummary(Object.assign({}, summaryFor('08077'), { _geoid: '08077', _geoType: 'county', _acsSeries: 'acs1', _acsYear: 2019 }), 'Mesa County'));
     assert(/\(ACS 1-year 2019\)/.test(odd) && /No Colorado renter figure for ACS 1-year 2019 is on file/.test(odd) && !/Colorado average of/.test(odd), odd);
+  });
+
+  // Codex CX-55 and audit CP-J02 (paul 17 Dec 2026): with the utilities and tenure file loaded, Salida names the base
+  // of its renter share (941 of 1,030) and sets the rent against renter income, about level inside the margin.
+  await test('Salida: the renter share names its base and the rent is set against renter income', async () => {
+    const TEN = json('data/hna/tenure-income.json');
+    const w = new JSDOM('', { runScripts: 'outside-only', url: 'https://cohoanalytics.com/housing-needs-assessment.html' }).window;
+    w.fetch = (u) => Promise.resolve({ ok: true, json: () => Promise.resolve(/tenure-income/.test(u) ? TEN : RANKING) });
+    for (const f of ['js/utils/format-money.js', 'js/hna/ownership-finance.js', 'js/hna/hna-ownership-need.js', 'js/hna/hna-utils.js', 'js/hna/hna-narratives.js']) w.eval(read(f));
+    await w.HNANarratives._internals.loadRanking();
+    await w.HNANarratives._internals.loadTenure();
+    // Expected values come from the source records, not fixed copy: the base from B25070, the renter median and
+    // margin from B25119 (tenure-income.json), and the rent need from DP04 median gross rent at 30% of income.
+    const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
+    const classify = (g) => {
+      const p = summaryFor(g), ten = TEN.geos[g];
+      if (!p || !(p.DP04_0134E > 0) || !ten || !(ten.renter > 0)) return null;
+      const need = Math.round(p.DP04_0134E * 12 / 0.30), diff = ten.renter - need;
+      return { p, ten, need, diff, kind: Math.abs(diff) <= (ten.renter_moe || 0) ? 'level' : diff > 0 ? 'more' : 'less' };
+    };
+    const summaryText = (g, name) => text(w.HNANarratives.buildExecutiveSummary(Object.assign({}, summaryFor(g), { _geoid: g, _geoType: 'place' }), name));
+    const sal = classify('0867280');
+    const t = summaryText('0867280', 'Salida');
+    const all = Number(sal.p.B25070_001E), computed = all - Number(sal.p.B25070_011E);
+    // Base: the renter share names how many renters it covers, out of all renters.
+    assert(t.includes(computed.toLocaleString('en-US')) && t.includes(all.toLocaleString('en-US')), `Salida: base ${computed} of ${all} not named: ` + t);
+    assert(!/Of all renter households/.test(t), 'Salida still says "Of all renter households"');
+    // Rent is set against renter income and its margin, and the conclusion follows from them.
+    assert(t.includes(money(sal.ten.renter)) && t.includes(money(sal.ten.renter_moe)) && /B25119/.test(t), 'Salida: renter income or margin missing: ' + t);
+    assert.strictEqual(sal.kind, 'level', 'Salida source data should sit inside the margin');
+    assert(/about level/i.test(t), 'Salida: inside the margin should read about level: ' + t);
+    assert(!/can afford the median rent/.test(t) && !t.split(/\.\s/).some((x) => x.includes(money(sal.p.DP03_0062E)) && /\brent\b/.test(x.slice(x.indexOf(money(sal.p.DP03_0062E))))), 'rent still paired with all-household income');
+    // The buy line names whose median it uses.
+    assert(t.includes(money(sal.p.DP03_0062E)) && /all households[^.]*owners included|owners included/i.test(t), 'the home line names whose median it is: ' + t);
+    // Every place with a renter median: the stated conclusion matches the source arithmetic.
+    let seen = { level: 0, more: 0, less: 0 };
+    for (const g of Object.keys(TEN.geos)) {
+      const c = classify(g);
+      if (!c || !String(g).startsWith('08') || g.length !== 7) continue;
+      const tg = summaryText(g, 'X');
+      if (!tg.includes(money(c.need))) continue; // the narrative used another rent source for this place
+      assert(tg.includes(money(c.ten.renter)), g + ': renter income missing');
+      if (c.kind === 'level') assert(/about level/i.test(tg), g + ': expected about level');
+      else assert(!/about level/i.test(tg), g + ': not inside the margin, yet reads about level');
+      if (c.kind === 'less') assert(tg.includes(money(-c.diff)), g + ': shortfall ' + money(-c.diff) + ' not stated');
+      seen[c.kind] += 1;
+    }
+    assert(seen.level > 0 && seen.more > 0 && seen.less > 0, 'each case checked at least once: ' + JSON.stringify(seen));
+    // No renter median published: no rent comparison, and it says so.
+    const none = Object.keys(TEN.geos).find((g) => !(TEN.geos[g].renter > 0) && summaryFor(g) && summaryFor(g).DP04_0134E > 0);
+    if (none) {
+      const tn = text(w.HNANarratives.buildExecutiveSummary(Object.assign({}, summaryFor(none), { _geoid: none, _geoType: 'place' }), 'X'));
+      assert(/Census does not publish a median renter household income here/.test(tn) && !/median rent\./.test(tn.split('Census does not publish')[0].replace(/Median gross rent[^.]*\./, '')), none + ': ' + tn.slice(0, 300));
+    }
   });
 
   await test('the rent-burden takeaway uses the same overall share and names each source', () => {

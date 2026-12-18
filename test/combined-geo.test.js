@@ -901,6 +901,22 @@ test('combined export reads current combined result instead of stale single-geog
   assert(src.includes("_ami_gap_source: result.availability && result.availability.amiGap"), 'combined AMI gap source honors availability');
 });
 
+test('the exported renter-share base belongs to the geography being exported (Codex #3411)', () => {
+  const { JSDOM } = require('jsdom');
+  const w = new JSDOM('', { runScripts: 'outside-only', url: 'https://cohoanalytics.com/housing-needs-assessment.html' }).window;
+  w.eval(fs.readFileSync(path.join(ROOT, 'js/hna/hna-utils.js'), 'utf8'));
+  w.eval(fs.readFileSync(path.join(ROOT, 'js/hna/hna-export.js'), 'utf8'));
+  const prof = { B25070_001E: 1030, B25070_002E: 50, B25070_003E: 60, B25070_004E: 80, B25070_005E: 100, B25070_006E: 105, B25070_007E: 90, B25070_008E: 80, B25070_009E: 90, B25070_010E: 286, B25070_011E: 89, _b25070Year: 2024, _b25070Series: 'acs5' };
+  const base = () => w.HNAExport._internals.rentBurdenBase();
+  w.HNAState = { state: { lastProfile: prof, lastProfileGeoid: '0867280', current: { geoType: 'place', geoid: '0867280' } } };
+  const single = base();
+  assert(single && single.all === 1030, 'single place keeps its base: ' + JSON.stringify(single));
+  w.HNAState.state.current = { geoType: 'combined', geoid: 'combined' };
+  assert.strictEqual(base(), null, 'a combined area must not reuse the last place\'s base');
+  w.HNAState.state.current = { geoType: 'place', geoid: '0828745' };
+  assert.strictEqual(base(), null, 'a different place must not reuse the last place\'s base');
+});
+
 test('ownership need labels combined areas as combined CHAS', () => {
   const out = Combined.aggregate([
     { geoType: 'place', geoid: '0800001' },
