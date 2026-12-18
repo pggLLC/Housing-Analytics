@@ -218,7 +218,7 @@ const PLACE_ENTRIES = {
     ]
   },
   // Steamboat Springs
-  'place:0874090': {
+  'place:0873825': {
     prop123: { status: 'Committed', link: 'https://cdola.colorado.gov/commitment-filings', fast_track: true },
     housingLead: { name: 'Yampa Valley Housing Authority', url: 'https://yvha.org/' },
     housingAuthority: [

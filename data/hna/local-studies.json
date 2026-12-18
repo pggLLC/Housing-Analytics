@@ -1,0 +1,2511 @@
+{
+  "meta": {
+    "title": "Housing studies, plans and housing groups by Colorado place",
+    "as_of": "2026-12-18",
+    "built_by": "scripts/policy/build_local_studies.py",
+    "sources": {
+      "dola": {
+        "label": "DOLA SB24-174 approved housing needs assessments (copy of 2026-12-02)",
+        "url": "https://dlg.colorado.gov/housing-plans",
+        "sheet": "https://docs.google.com/spreadsheets/d/1ea3SU0IQSw6CYARg-YblGj9Iy2y8LUefT-NCCoWtzR4",
+        "as_of": "2026-12-02"
+      },
+      "research": {
+        "label": "Town and county documents read for the top-ranked places (research.jsonl)",
+        "url": "data/policy/local-commitment/research.jsonl",
+        "as_of": "2026-10-22"
+      },
+      "local_resources": "data/hna/local-resources.json",
+      "additions": "data/hna/local-studies-additions.json"
+    },
+    "rules": [
+      "A regional study lists its counties in covers; it applies to every town in them.",
+      "status: final, draft, in_progress, or older (more than 5 years old on 2026-12-18).",
+      "No search-engine links, no person names, emails or phone numbers.",
+      "checked is the day the link was last opened and read; null means carried over and not yet re-read.",
+      "Group role is read from the name by fixed rules (build script ROLE_RULES); unlabelled means no rule matched."
+    ],
+    "counts": {
+      "documents": 59,
+      "organizations": 153,
+      "geographies_with_a_document": 82
+    }
+  },
+  "documents": [
+    {
+      "kind": "state_plan",
+      "status": "final",
+      "title": "CHFA 2027–28 Qualified Allocation Plan",
+      "date": "2027",
+      "url": "https://www.chfainfo.com/rental-housing/housing-credit/qualified-allocation-plan",
+      "source": "town_page",
+      "covers": [
+        "08"
+      ],
+      "id": "chfa-2027-28-qualified-allocation-plan-2027",
+      "checked": null,
+      "checked_note": "Link carried over from the local resources file; page not re-read yet."
+    },
+    {
+      "kind": "state_plan",
+      "status": "final",
+      "title": "Colorado Housing Strategy (DOH / Prop 123 framework)",
+      "date": "2024",
+      "url": "https://cdola.colorado.gov/prop123",
+      "source": "town_page",
+      "covers": [
+        "08"
+      ],
+      "id": "colorado-housing-strategy-doh-prop-123-framework-2024",
+      "checked": null,
+      "checked_note": "Link carried over from the local resources file; page not re-read yet."
+    },
+    {
+      "kind": "hna",
+      "status": "in_progress",
+      "title": "Housing Needs Assessment and Balanced Housing Plan (draft, public input stage)",
+      "url": "https://publicinput.com/r11366",
+      "source": "town_page",
+      "checked": "2026-10-22",
+      "covers": [
+        "08001"
+      ],
+      "id": "housing-needs-assessment-and-balanced-housing-plan-draft-public-input-"
+    },
+    {
+      "kind": "regional_hna",
+      "status": "final",
+      "title": "DRCOG HNA",
+      "date": "2025-05-21",
+      "url": "https://www.drcog.org/growth-development/regional-housing-needs-assessment",
+      "dola_approved": "2025-05-21",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "08001",
+        "08005",
+        "08013",
+        "08014",
+        "08019",
+        "08031",
+        "08035",
+        "0804000",
+        "08047",
+        "08059",
+        "0807850",
+        "0809280",
+        "0824785",
+        "0869645"
+      ],
+      "id": "drcog-hna-2025"
+    },
+    {
+      "kind": "regional_hna",
+      "status": "final",
+      "title": "Archuleta County Regional HNA - Final  04 15 2025",
+      "date": "2025-05-07",
+      "url": "https://www.archuletacounty.org/886/Archuleta-County-Housing-Needs-Assessmen",
+      "dola_approved": "2025-05-07",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "08007",
+        "0856860"
+      ],
+      "id": "archuleta-county-regional-hna-final-04-15-2025-2025"
+    },
+    {
+      "kind": "regional_hna",
+      "status": "final",
+      "title": "Region 9 Housing Needs Assessment (data platform and county reports)",
+      "author": "Western Spaces",
+      "client": "Southwest Colorado Council of Governments and Region 9 Economic Development District",
+      "date": "2026-09-22",
+      "date_note": "La Plata County report dated 22 September 2026. Covers 20 jurisdictions in five counties. Not on DOLA's approved list as of 18 December 2026.",
+      "url": "https://hna-platform.vercel.app/",
+      "covers": [
+        "08007",
+        "08033",
+        "08067",
+        "08083",
+        "08111"
+      ],
+      "source": "cog",
+      "checked": "2026-12-18",
+      "id": "region-9-housing-needs-assessment-data-platform-and-county-reports-202"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Chaffee Housing Authority 2022 Housing Needs Assessment and Strategic Plan",
+      "date": "2022",
+      "url": "https://www.chaffeehousingauthority.org/",
+      "source": "town_page",
+      "checked": "2026-10-22",
+      "covers": [
+        "08015"
+      ],
+      "id": "chaffee-housing-authority-2022-housing-needs-assessment-and-strategic-"
+    },
+    {
+      "kind": "regional_hna",
+      "status": "final",
+      "title": "East Central Council of Local Governments Regional Housing Needs Assessment Study",
+      "date": "2025-12-23",
+      "url": "https://www.eccog.com/wp-content/uploads/2025/10/ECCOG-RHNA-Phase-I-and-Phase-II-FINAL-10012025-awaiting-DOLA-approval.pdf",
+      "dola_approved": "2025-12-23",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "08017",
+        "08039",
+        "08063",
+        "08073"
+      ],
+      "id": "east-central-council-of-local-governments-regional-housing-needs-asses"
+    },
+    {
+      "kind": "comprehensive_plan",
+      "status": "older",
+      "title": "Douglas County Comprehensive Master Plan (Housing)",
+      "date": "2019",
+      "url": "https://www.douglas.co.us/planning/comprehensive-master-plan/",
+      "source": "town_page",
+      "covers": [
+        "08035"
+      ],
+      "id": "douglas-county-comprehensive-master-plan-housing-2019",
+      "checked": null,
+      "checked_note": "Link carried over from the local resources file; page not re-read yet."
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Douglas County Housing Needs Assessment",
+      "date": "2022",
+      "url": "https://www.douglas.co.us/community-development/housing/",
+      "source": "town_page",
+      "covers": [
+        "08035"
+      ],
+      "id": "douglas-county-housing-needs-assessment-2022",
+      "checked": null,
+      "checked_note": "Link carried over from the local resources file; page not re-read yet."
+    },
+    {
+      "kind": "housing_plan",
+      "status": "final",
+      "title": "Joint APCHA Strategic Plan",
+      "date": "2024",
+      "url": "https://apcha.org/27/About",
+      "source": "town_page",
+      "covers": [
+        "0803620"
+      ],
+      "id": "joint-apcha-strategic-plan-2024",
+      "checked": null,
+      "checked_note": "Link carried over from the local resources file; page not re-read yet."
+    },
+    {
+      "kind": "regional_hna",
+      "status": "final",
+      "title": "Roaring Fork Valley and Colorado River Valley Regional Housing Needs Assessment",
+      "date": "2026-10-07",
+      "url": "https://aspen.gov/1815/Regional-Housing-Needs-Assessment",
+      "dola_approved": "2026-10-07",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0803620",
+        "08097",
+        "0871755"
+      ],
+      "id": "roaring-fork-valley-and-colorado-river-valley-regional-housing-needs-a"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Eagle County Regional HNA, DOLA-approved 2026-01-14",
+      "date": "2026",
+      "url": "https://dlg.colorado.gov/housing-plans",
+      "dola_approved": "2026-05-05",
+      "source": "town_page",
+      "checked": "2026-12-02",
+      "covers": [
+        "08037",
+        "08051",
+        "08113",
+        "0816495",
+        "0830835",
+        "0833640",
+        "0849875",
+        "0852550",
+        "0870195"
+      ],
+      "id": "eagle-county-regional-hna-dola-approved-2026-01-14-2026"
+    },
+    {
+      "kind": "regional_hna",
+      "status": "final",
+      "title": "Eagle County Regional Housing Needs Analysis",
+      "date": "2026-01-14",
+      "url": "https://www.avon.org/2382/Housing#docaccess-a177663a8c2d3f397eca9b1979036831907e6ef41ccb4ea5aa15f403cfbd4e4b",
+      "dola_approved": "2026-01-14",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "08037"
+      ],
+      "id": "eagle-county-regional-housing-needs-analysis-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Ault 2026 Housing Needs Assessment",
+      "date": "2026-10-07",
+      "url": "https://www.aultcolorado.gov/planningandzoning",
+      "dola_approved": "2026-10-07",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0803950"
+      ],
+      "id": "ault-2026-housing-needs-assessment-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "City of Colorado Springs and El Paso County Regional Housing Needs Assessment",
+      "date": "2026-04-02",
+      "url": "https://coloradosprings.gov/HousingNeedsAssessment",
+      "dola_approved": "2026-04-02",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "08041",
+        "0816000"
+      ],
+      "id": "city-of-colorado-springs-and-el-paso-county-regional-housing-needs-ass"
+    },
+    {
+      "kind": "regional_hna",
+      "status": "final",
+      "title": "Eagle County Regional Housing Needs Assessment (EPS; covers Avon, Eagle, Gypsum, Minturn, Red Cliff, Vail, Eagle County; DOLA-approved 2026-01-14)",
+      "date": "2026",
+      "url": "https://www.townofeagle.org/1197/2025-Eagle-County-Regional-Housing-Needs",
+      "source": "town_page",
+      "checked": "2026-10-22",
+      "covers": [
+        "0804110",
+        "0822200",
+        "0833695"
+      ],
+      "id": "eagle-county-regional-housing-needs-assessment-eps-covers-avon-eagle-g"
+    },
+    {
+      "kind": "hna",
+      "status": "older",
+      "title": "Huerfano County Housing Needs Assessment",
+      "date": "2019-07",
+      "url": "https://www.walsenburg.org/media/7061",
+      "source": "town_page",
+      "checked": "2026-10-22",
+      "covers": [
+        "08055",
+        "0882350"
+      ],
+      "id": "huerfano-county-housing-needs-assessment-2019"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Jeffco Housing Needs Assessment (2024)",
+      "date": "2024",
+      "url": "https://www.jeffco.us/DocumentCenter/View/50062/Jeffco-Housing-Needs-Assessment-PDF",
+      "source": "town_page",
+      "checked": "2026-10-22",
+      "covers": [
+        "08059"
+      ],
+      "id": "jeffco-housing-needs-assessment-2024-2024"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "2024.11.12 Bennett Housing Needs Assessment",
+      "date": "2025-05-30",
+      "url": "https://www.bennettco.gov/media/6826",
+      "dola_approved": "2025-05-30",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0806090"
+      ],
+      "id": "2024-11-12-bennett-housing-needs-assessment-2025"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Berthoud Housing Diversity Plan 2025",
+      "date": "2025-08-05",
+      "url": "https://www.ayresassociates.com/wp-content/ayres_images/DS_Housing%20Assessment_8_25/Berthoud%20Housing%20Diversity%20Plan_FINAL.pdf",
+      "dola_approved": "2025-08-05",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0806255"
+      ],
+      "id": "berthoud-housing-diversity-plan-2025-2025"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "La Plata County Housing Needs Assessment",
+      "author": "Root Policy Research",
+      "client": "Regional Housing Alliance of La Plata County",
+      "date": "2025-02-28",
+      "url": "https://laplatahousing.colorado.gov/sites/g/files/lrnvjt2161/files/documents/La%20Plata%20County%20Housing%20Needs%20Assessment.pdf",
+      "covers": [
+        "08067"
+      ],
+      "source": "town_page",
+      "checked": "2026-12-18",
+      "id": "la-plata-county-housing-needs-assessment-2025"
+    },
+    {
+      "kind": "hna",
+      "status": "older",
+      "title": "Larimer County Housing Needs Assessment",
+      "date": "2020",
+      "url": "https://www.larimer.org/planning/community-development/housing",
+      "source": "town_page",
+      "covers": [
+        "08069"
+      ],
+      "id": "larimer-county-housing-needs-assessment-2020",
+      "checked": null,
+      "checked_note": "Link carried over from the local resources file; page not re-read yet."
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Larimer County Regional Housing Needs Assessment (Final Report)",
+      "date": "2026-04-17",
+      "url": "https://www.larimer.gov/sites/default/files/larimer-rhna-final-4-17-26.pdf",
+      "source": "town_page",
+      "checked": "2026-10-22",
+      "covers": [
+        "08069",
+        "0825115"
+      ],
+      "id": "larimer-county-regional-housing-needs-assessment-final-report-2026"
+    },
+    {
+      "kind": "regional_hna",
+      "status": "final",
+      "title": "Larimer County Regional Housing Needs Assessment April 2026",
+      "date": "2026-06-08",
+      "url": "https://www.larimer.gov/housing/partners/housing-assessment",
+      "dola_approved": "2026-06-08",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "08069"
+      ],
+      "id": "larimer-county-regional-housing-needs-assessment-april-2026-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "older",
+      "title": "City of Grand Junction Housing Needs Assessment",
+      "date": "2020",
+      "url": "https://www.gjcity.org/353/Housing",
+      "source": "town_page",
+      "covers": [
+        "08077"
+      ],
+      "id": "city-of-grand-junction-housing-needs-assessment-2020",
+      "checked": null,
+      "checked_note": "Link carried over from the local resources file; page not re-read yet."
+    },
+    {
+      "kind": "regional_hna",
+      "status": "draft",
+      "title": "Mesa County Regional Housing Needs Assessment (draft)",
+      "client": "City of Grand Junction and Mesa County",
+      "date": "2026-05-18",
+      "date_note": "Results presented at the 18 May 2026 City Council workshop; the project page still lists the assessment as a draft PDF.",
+      "url": "https://engagegj.org/housing-needs-assessment",
+      "covers": [
+        "08077"
+      ],
+      "source": "town_page",
+      "checked": "2026-12-18",
+      "id": "mesa-county-regional-housing-needs-assessment-draft-2026"
+    },
+    {
+      "kind": "regional_hna",
+      "status": "final",
+      "title": "2023 Summit County Housing Needs Assessment",
+      "date": "2023",
+      "url": "https://cms3.revize.com/revize/summitcoco/Documents/Services/Housing/Housing%20Needs%20Assessment/Housing%20Projects/Lake%20Hill/2023%20Summit%20County%20Housing%20Needs%20Assessment%20Final.pdf",
+      "source": "town_page",
+      "checked": "2026-10-22",
+      "covers": [
+        "0808400",
+        "08117",
+        "0828690",
+        "0870525"
+      ],
+      "id": "2023-summit-county-housing-needs-assessment-2023"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Brighton Housing Needs and Incentive Strategies Assessment",
+      "date": "2023",
+      "url": "https://brightonco.gov/DocumentCenter/View/35499",
+      "source": "town_page",
+      "checked": "2026-10-22",
+      "covers": [
+        "0808675"
+      ],
+      "id": "brighton-housing-needs-and-incentive-strategies-assessment-2023"
+    },
+    {
+      "kind": "regional_hna",
+      "status": "final",
+      "title": "Town of Ridgway & Ouray County Housing Needs Assessment",
+      "date": "2026-04-02",
+      "url": "https://townofridgway.colorado.gov/sites/g/files/lrnvjt1246/files/documents/Ridgway_Ouray%20County_HNA_Final_120425.pdf",
+      "dola_approved": "2026-04-02",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "08091",
+        "0864200"
+      ],
+      "id": "town-of-ridgway-ouray-county-housing-needs-assessment-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "2024 Pueblo Housing Assessment & Strategy Update (covers Pueblo West and unincorporated county)",
+      "date": "2024-11",
+      "url": "https://www.pueblo.us/DocumentCenter/View/38865/Final-2024-Pueblo-Housing-Assessment-Update",
+      "source": "town_page",
+      "checked": "2026-10-22",
+      "covers": [
+        "08101",
+        "0862000"
+      ],
+      "id": "2024-pueblo-housing-assessment-strategy-update-covers-pueblo-west-and-"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Rio Blanco County Housing Needs Assessment 2026",
+      "date": "2026-10-07",
+      "url": "https://www.rbc.us/departments/community_development/planning.php",
+      "dola_approved": "2026-10-07",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "08103"
+      ],
+      "id": "rio-blanco-county-housing-needs-assessment-2026-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "San Miguel County/Telluride Housing Needs Assessment",
+      "date": "2021",
+      "url": "https://www.sanmiguelcountyco.gov/196/Housing",
+      "source": "town_page",
+      "covers": [
+        "08113"
+      ],
+      "id": "san-miguel-county-telluride-housing-needs-assessment-2021",
+      "checked": null,
+      "checked_note": "Link carried over from the local resources file; page not re-read yet."
+    },
+    {
+      "kind": "regional_hna",
+      "status": "final",
+      "title": "San Miguel County Housing Needs Analysis",
+      "date": "2026-05-07",
+      "url": "https://smrha.org/needs-assessment/",
+      "dola_approved": "2026-05-07",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "08113"
+      ],
+      "id": "san-miguel-county-housing-needs-analysis-2026"
+    },
+    {
+      "kind": "comprehensive_plan",
+      "status": "older",
+      "title": "Weld County Comprehensive Plan (Housing)",
+      "date": "2020",
+      "url": "https://www.weldgov.com/departments/planning_and_zoning/comprehensive_plan",
+      "source": "town_page",
+      "covers": [
+        "08123"
+      ],
+      "id": "weld-county-comprehensive-plan-housing-2020",
+      "checked": null,
+      "checked_note": "Link carried over from the local resources file; page not re-read yet."
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Weld County HNA",
+      "date": "2026-01-21",
+      "url": "https://www.weld.gov/files/sharedassets/public/v/1/departments/planning-and-zoning/documents/long-range/hna-housing-needs-assessment.pdf",
+      "dola_approved": "2026-01-21",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "08123"
+      ],
+      "id": "weld-county-hna-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Town of Cedaredge Housing Needs Assessment 2026",
+      "date": "2026-11-04",
+      "url": "https://www.cedaredgecolorado.com/323/Planning-Documents",
+      "dola_approved": "2026-11-04",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0812635"
+      ],
+      "id": "town-of-cedaredge-housing-needs-assessment-2026-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Community Housing Needs Assessment (Root Policy Research)",
+      "date": "2022",
+      "url": "https://www.centennialco.gov/files/sharedassets/public/v/2/documents/housing/centennial-housing-strategy-summary-report.pdf",
+      "source": "town_page",
+      "checked": "2026-10-22",
+      "covers": [
+        "0812815"
+      ],
+      "id": "community-housing-needs-assessment-root-policy-research-2022"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "2025 Commerce City Housing Needs Assessment",
+      "date": "2026-02-04",
+      "url": "https://www.c3gov.com/Government/City-Charter-Master-Plans/Housing-Needs-Assessment",
+      "dola_approved": "2026-02-04",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0816495"
+      ],
+      "id": "2025-commerce-city-housing-needs-assessment-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "February 2026 City of Delta Housing Needs Assessment",
+      "date": "2026-09-08",
+      "url": "https://www.cityofdelta.net/AgendaCenter/ViewFile/Agenda/_06162026-118",
+      "dola_approved": "2026-09-08",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0819850"
+      ],
+      "id": "february-2026-city-of-delta-housing-needs-assessment-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Town of Eaton Housing Needs Assessment",
+      "date": "2026-01-14",
+      "url": "https://www.eatonco.org/home-page/page/housing-needs-assessment-approved-board",
+      "dola_approved": "2026-01-14",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0822860"
+      ],
+      "id": "town-of-eaton-housing-needs-assessment-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "2026 Fort Lupton Housing Needs Assessment",
+      "date": "2026-07-23",
+      "url": "https://www.fortluptonco.gov/1324/Comprehensive-Plan-Updates",
+      "dola_approved": "2026-07-23",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0827700"
+      ],
+      "id": "2026-fort-lupton-housing-needs-assessment-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "At Home in Fruita Housing Needs Assessment & Housing Action Plan_December 2025",
+      "date": "2026-03-11",
+      "url": "https://www.fruita.org/DocumentCenter/View/4185/",
+      "dola_approved": "2026-03-11",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0828745"
+      ],
+      "id": "at-home-in-fruita-housing-needs-assessment-housing-action-plan-decembe"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "City of Golden Housing Needs and Strategies Assessment",
+      "date": "2026-04-02",
+      "url": "https://www.guidinggolden.com/housing-needs-and-strategies-assessment",
+      "dola_approved": "2026-04-02",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0830835"
+      ],
+      "id": "city-of-golden-housing-needs-and-strategies-assessment-2026"
+    },
+    {
+      "kind": "housing_action_plan",
+      "status": "draft",
+      "title": "Grand Junction Housing Action Plan (draft, open for comment)",
+      "client": "City of Grand Junction",
+      "date": "2026-07-13",
+      "date_note": "City Council workshop on the draft listed for 13 July 2026; adoption not shown on the page.",
+      "url": "https://engagegj.org/housing-needs-assessment",
+      "covers": [
+        "0831660"
+      ],
+      "source": "town_page",
+      "checked": "2026-12-18",
+      "id": "grand-junction-housing-action-plan-draft-open-for-comment-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "in_progress",
+      "title": "Updated housing needs assessment (community input Aug 2026)",
+      "date": "2026",
+      "url": "https://greeleyco.gov/news/2026/20260811-city-of-greeley-seeks-community-input-for-updated-housing-needs-assessment",
+      "source": "town_page",
+      "checked": "2026-10-22",
+      "covers": [
+        "0832155"
+      ],
+      "id": "updated-housing-needs-assessment-community-input-aug-2026-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Town of Ignacio Housing Needs Study",
+      "author": "Short Elliott Hendrickson Inc. (SEH)",
+      "client": "Town of Ignacio",
+      "date": "2021-04-12",
+      "url": "https://townofignacio.colorado.gov/sites/townofignacio/files/documents/Town%20of%20Ignacio%20Housing%20Study.pdf",
+      "covers": [
+        "0838535"
+      ],
+      "source": "town_page",
+      "checked": "2026-12-18",
+      "id": "town-of-ignacio-housing-needs-study-2021"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Kersey Housing Assessment",
+      "date": "2026-03-11",
+      "url": "https://www.kerseygov.com/living_visiting/community_housing_information.php",
+      "dola_approved": "2026-03-11",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0840515"
+      ],
+      "id": "kersey-housing-assessment-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Strategic Housing Plan (adopted 2024; includes needs findings)",
+      "date": "2024",
+      "url": "https://compplan.lakewoodco.gov/goal/19",
+      "source": "town_page",
+      "checked": "2026-10-22",
+      "covers": [
+        "0843000"
+      ],
+      "id": "strategic-housing-plan-adopted-2024-includes-needs-findings-2024"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Housing Affordability Needs Assessment (Executive Summary)",
+      "date": "2023-07-11",
+      "url": "https://longmontcolorado.gov/showpublisheddocument-36303",
+      "source": "town_page",
+      "checked": "2026-10-22",
+      "covers": [
+        "0845970"
+      ],
+      "id": "housing-affordability-needs-assessment-executive-summary-2023"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Milliken Housing Needs Assessment",
+      "date": "2026-04-02",
+      "url": "https://www.millikenco.gov/297/2025-Milliken-Housing-Needs-Assessment#docaccess-53786341205ecb07e36eb06728fa60cc8eaf4b6e769cc74a720c8489b83c3183",
+      "dola_approved": "2026-04-02",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0850480"
+      ],
+      "id": "milliken-housing-needs-assessment-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Montrose HNA - 062023",
+      "date": "2025-06-04",
+      "url": "https://www.cityofmontrose.org/documentcenter/view/50585",
+      "dola_approved": "2025-06-04",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0851745"
+      ],
+      "id": "montrose-hna-062023-2025"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Town of Severance Housing Assessment",
+      "date": "2026-03-11",
+      "url": "https://www.ayresassociates.com/wp-content/ayres_images/DS_Housing%20Assessment_8_25/Severance%20Housing%20Assessment.pdf",
+      "dola_approved": "2026-03-11",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0869150"
+      ],
+      "id": "town-of-severance-housing-assessment-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "City of Steamboat Springs 2026 Housing Needs Assessment",
+      "date": "2026-10-07",
+      "url": "https://www.steamboatsprings.net/1535/Housing",
+      "dola_approved": "2026-10-07",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0873825"
+      ],
+      "id": "city-of-steamboat-springs-2026-housing-needs-assessment-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "2024 City of Thornton Housing Needs Assessment (public comment draft)",
+      "date": "2024-10-16",
+      "url": "https://www.thorntonco.gov/sites/default/files/2024-10/Thornton.-%20HNA%20FULL%20%28Sections%201-11%29%2010.16.2024.pdf",
+      "source": "town_page",
+      "checked": "2026-10-22",
+      "covers": [
+        "0877290"
+      ],
+      "id": "2024-city-of-thornton-housing-needs-assessment-public-comment-draft-20"
+    },
+    {
+      "kind": "housing_plan",
+      "status": "older",
+      "title": "Vail Housing 2027 strategic plan",
+      "date": "2018",
+      "url": "https://www.vail.gov/government/departments/housing",
+      "source": "town_page",
+      "covers": [
+        "0880040"
+      ],
+      "id": "vail-housing-2027-strategic-plan-2018",
+      "checked": null,
+      "checked_note": "Link carried over from the local resources file; page not re-read yet."
+    },
+    {
+      "kind": "regional_hna",
+      "status": "final",
+      "title": "Eagle County Regional Housing Needs Analysis, DOLA-approved 2026-01-14 (posted on avon.org; town list not verified)",
+      "date": "2026",
+      "url": "https://www.avon.org/2382/Housing",
+      "source": "town_page",
+      "checked": "2026-10-22",
+      "covers": [
+        "0880040"
+      ],
+      "id": "eagle-county-regional-housing-needs-analysis-dola-approved-2026-01-14-"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Wellington Housing Needs & Affordability Assessment",
+      "date": "2026-02-04",
+      "url": "https://www.wellingtoncolorado.gov/633/Housing-Needs-Assessment",
+      "dola_approved": "2026-02-04",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0883230"
+      ],
+      "id": "wellington-housing-needs-affordability-assessment-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "2026 Town of Windsor Housing Needs Assessment",
+      "date": "2026-09-08",
+      "url": "https://windsorprojectconnect.com/housingactionplan",
+      "dola_approved": "2026-09-08",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0885485"
+      ],
+      "id": "2026-town-of-windsor-housing-needs-assessment-2026"
+    }
+  ],
+  "organizations": [
+    {
+      "name": "Action Center (Jefferson County)",
+      "kind": "group",
+      "serves": [
+        "08059"
+      ],
+      "role": "services",
+      "url": "https://www.actioncenter.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Arapahoe/Douglas Works!",
+      "kind": "group",
+      "serves": [
+        "08005",
+        "08035",
+        "08039"
+      ],
+      "role": "workforce",
+      "url": "https://www.adworks.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Aspen Hope Center",
+      "kind": "group",
+      "serves": [
+        "08097"
+      ],
+      "role": "services",
+      "url": "https://aspenhopecenter.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Aurora Mental Health & Recovery",
+      "kind": "group",
+      "serves": [
+        "0804000"
+      ],
+      "role": "health_services",
+      "url": "https://www.aumhc.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Boulder County Housing Coalition",
+      "kind": "group",
+      "serves": [
+        "0807850"
+      ],
+      "role": "advocacy",
+      "url": "https://bouldercountyhousing.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Boulder Shelter for the Homeless",
+      "kind": "group",
+      "serves": [
+        "08013"
+      ],
+      "role": "services",
+      "url": "https://bouldershelter.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Brothers Redevelopment",
+      "kind": "group",
+      "serves": [
+        "0820000"
+      ],
+      "role": "nonprofit_developer",
+      "url": "https://brothersredevelopment.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Brothers Redevelopment (Denver Metro)",
+      "kind": "group",
+      "serves": [
+        "08001"
+      ],
+      "role": "nonprofit_developer",
+      "url": "https://brothersredevelopment.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Catholic Charities of Central Colorado",
+      "kind": "group",
+      "serves": [
+        "08041",
+        "08119"
+      ],
+      "role": "services",
+      "url": "https://www.ccharitiescc.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Catholic Charities of Denver",
+      "kind": "group",
+      "serves": [
+        "08001",
+        "08005",
+        "08031",
+        "08059"
+      ],
+      "role": "services",
+      "url": "https://ccdenver.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Catholic Charities of Northern Colorado",
+      "kind": "group",
+      "serves": [
+        "08123"
+      ],
+      "role": "services",
+      "url": "https://ccdenver.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Catholic Charities of Southern Colorado",
+      "kind": "group",
+      "serves": [
+        "08009",
+        "08011",
+        "08017",
+        "08025",
+        "08027",
+        "08033",
+        "08043",
+        "08055",
+        "08061",
+        "08063",
+        "08071",
+        "08073",
+        "08083",
+        "08089",
+        "08099",
+        "08101"
+      ],
+      "role": "services",
+      "url": "https://ccsoco.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Chaffee Housing Trust",
+      "kind": "group",
+      "serves": [
+        "08015"
+      ],
+      "role": "nonprofit_developer",
+      "url": "https://www.chaffeehousing.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Colorado Coalition for the Homeless",
+      "kind": "group",
+      "serves": [
+        "08",
+        "08031"
+      ],
+      "role": "services",
+      "url": "https://www.coloradocoalition.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Colorado Rural Housing Development Corp (CRHDC)",
+      "kind": "group",
+      "serves": [
+        "08"
+      ],
+      "role": "nonprofit_developer",
+      "url": "https://www.crhdc.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "EFAA (Emergency Family Assistance Association)",
+      "kind": "group",
+      "serves": [
+        "08013"
+      ],
+      "role": "services",
+      "url": "https://efaa.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Foothills United Way",
+      "kind": "group",
+      "serves": [
+        "08019",
+        "08047",
+        "08059",
+        "08093"
+      ],
+      "role": "funder",
+      "url": "https://www.foothillsunitedway.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Grand Valley Catholic Outreach",
+      "kind": "group",
+      "serves": [
+        "08077",
+        "0831660"
+      ],
+      "role": "services",
+      "url": "https://gvch.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Greccio Housing",
+      "kind": "group",
+      "serves": [
+        "0816000"
+      ],
+      "role": "nonprofit_developer",
+      "url": "https://greccio.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Habitat for Humanity of La Plata County",
+      "kind": "group",
+      "serves": [
+        "08067"
+      ],
+      "role": "builder",
+      "url": "https://www.habitatlaplata.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Habitat for Humanity of Metro Denver",
+      "kind": "group",
+      "serves": [
+        "08001",
+        "08005",
+        "08031",
+        "0820000"
+      ],
+      "role": "builder",
+      "url": "https://habitatmetrodenver.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Habitat for Humanity of the Roaring Fork Valley",
+      "kind": "group",
+      "serves": [
+        "08045",
+        "0853395"
+      ],
+      "role": "builder",
+      "url": "https://www.habitatroaringfork.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Habitat for Humanity of the St. Vrain Valley",
+      "kind": "group",
+      "serves": [
+        "0807850"
+      ],
+      "role": "builder",
+      "url": "https://www.stvrainhabitat.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Homeward Alliance",
+      "kind": "group",
+      "serves": [
+        "0827425"
+      ],
+      "role": "nonprofit_developer",
+      "url": "https://www.homewardalliance.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Homeward Alliance (Fort Collins)",
+      "kind": "group",
+      "serves": [
+        "08069"
+      ],
+      "role": "nonprofit_developer",
+      "url": "https://homewardalliance.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "HomewardBound of the Grand Valley",
+      "kind": "group",
+      "serves": [
+        "08077",
+        "0815165",
+        "0828745",
+        "0831660"
+      ],
+      "role": "nonprofit_developer",
+      "url": "https://homewardboundgv.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "House of Neighborly Service",
+      "kind": "group",
+      "serves": [
+        "0846465"
+      ],
+      "role": "services",
+      "url": "https://www.honservice.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Housing Colorado",
+      "kind": "group",
+      "serves": [
+        "08"
+      ],
+      "role": "advocacy",
+      "url": "https://www.housingcolorado.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Housing Resources of Western Colorado",
+      "kind": "group",
+      "serves": [
+        "08029",
+        "08085",
+        "08091"
+      ],
+      "role": "nonprofit_developer",
+      "url": "https://hrwc.net/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Housing Solutions for the Southwest",
+      "kind": "group",
+      "serves": [
+        "0822035"
+      ],
+      "role": "nonprofit_developer",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Jefferson Center for Mental Health",
+      "kind": "group",
+      "serves": [
+        "0843000"
+      ],
+      "role": "health_services",
+      "url": "https://www.jcmh.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Lake County Build a Generation",
+      "kind": "group",
+      "serves": [
+        "08065"
+      ],
+      "role": "advocacy",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Larimer County Housing Authority",
+      "kind": "group",
+      "serves": [
+        "08069"
+      ],
+      "role": "housing_authority",
+      "url": "https://www.larimer.org/housing",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Lift-Up (Roaring Fork Valley)",
+      "kind": "group",
+      "serves": [
+        "08097"
+      ],
+      "role": "services",
+      "url": "https://www.lift-up.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Lift-Up of Northwest Colorado",
+      "kind": "group",
+      "serves": [
+        "08045",
+        "08097",
+        "0853395"
+      ],
+      "role": "services",
+      "url": "https://www.lift-up.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Manna Soup Kitchen / Volunteers of America",
+      "kind": "group",
+      "serves": [
+        "0822035"
+      ],
+      "role": "services",
+      "url": "https://www.mannasoupkitchen.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Marillac Clinic / Catholic Outreach (MCCUH)",
+      "kind": "group",
+      "serves": [
+        "08077"
+      ],
+      "role": "health_services",
+      "url": "https://www.mccuh.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Mental Health Partners",
+      "kind": "group",
+      "serves": [
+        "08013",
+        "08014"
+      ],
+      "role": "health_services",
+      "url": "https://www.mhpcolorado.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Mercy Housing Mountain Plains",
+      "kind": "group",
+      "serves": [
+        "08"
+      ],
+      "role": "nonprofit_developer",
+      "url": "https://www.mercyhousing.org/mountain-plains/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Mile High Continuum of Care (CoC)",
+      "kind": "group",
+      "serves": [
+        "0820000"
+      ],
+      "role": "coordination",
+      "url": "https://www.mdhi.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Mile High United Way",
+      "kind": "group",
+      "serves": [
+        "08031"
+      ],
+      "role": "funder",
+      "url": "https://www.unitedwaydenver.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Mountain Family Center",
+      "kind": "group",
+      "serves": [
+        "08049"
+      ],
+      "role": "services",
+      "url": "https://mountainfamilycenter.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Neighbor to Neighbor",
+      "kind": "group",
+      "serves": [
+        "0827425"
+      ],
+      "role": "services",
+      "url": "https://n2n.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "OUR Center",
+      "kind": "group",
+      "serves": [
+        "0845970"
+      ],
+      "role": "services",
+      "url": "https://www.ourcenter.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Partners In Housing",
+      "kind": "group",
+      "serves": [
+        "0816000"
+      ],
+      "role": "nonprofit_developer",
+      "url": "https://partnersinhousing.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Pikes Peak United Way",
+      "kind": "group",
+      "serves": [
+        "08041",
+        "08119"
+      ],
+      "role": "funder",
+      "url": "https://ppunitedway.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Posada (homeless services)",
+      "kind": "group",
+      "serves": [
+        "0862000"
+      ],
+      "role": "services",
+      "url": "https://posadapueblo.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Southeast Colorado Housing (SECHA)",
+      "kind": "group",
+      "serves": [
+        "08071"
+      ],
+      "role": "nonprofit_developer",
+      "url": "https://www.secha.net/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Springs Rescue Mission",
+      "kind": "group",
+      "serves": [
+        "08041"
+      ],
+      "role": "services",
+      "url": "https://www.springsrescuemission.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Vail Health Behavioral Health",
+      "kind": "group",
+      "serves": [
+        "08037"
+      ],
+      "role": "health_services",
+      "url": "https://www.vailhealthbh.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Volunteers of America Colorado",
+      "kind": "group",
+      "serves": [
+        "08031",
+        "08035"
+      ],
+      "role": "services",
+      "url": "https://www.voacolorado.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Weld Food Bank (housing stability programs)",
+      "kind": "group",
+      "serves": [
+        "08123"
+      ],
+      "role": "services",
+      "url": "https://www.weldfoodbank.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "YouthZone",
+      "kind": "group",
+      "serves": [
+        "08045",
+        "0853395"
+      ],
+      "role": "services",
+      "url": "https://youthzone.com/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Adams County Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08001"
+      ],
+      "hudCode": "CO058",
+      "stateAuditorId": "7200",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Akron Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08121"
+      ],
+      "stateAuditorId": "7204",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Arriba Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08073"
+      ],
+      "stateAuditorId": "7214",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Arvada Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08059"
+      ],
+      "hudCode": "CO050",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Aspen-Pitkin County Housing Authority (APCHA)",
+      "kind": "housing_authority",
+      "serves": [
+        "0803620"
+      ],
+      "stateAuditorId": "7216",
+      "url": "https://apcha.org/",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Aspen/Pitkin County Housing Authority (APCHA)",
+      "kind": "housing_authority",
+      "serves": [
+        "08097"
+      ],
+      "stateAuditorId": "7216",
+      "url": "https://www.apcha.org/",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Aurora Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08001",
+        "08005",
+        "0804000"
+      ],
+      "hudCode": "CO052",
+      "url": "https://www.auroragov.org/city_hall/authorities",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Boulder County Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08013"
+      ],
+      "hudCode": "CO061",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Boulder Housing Partners",
+      "kind": "housing_authority",
+      "serves": [
+        "08013",
+        "0807850"
+      ],
+      "hudCode": "CO016",
+      "stateAuditorId": "7224",
+      "url": "https://boulderhousing.org/",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Burlington Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08063"
+      ],
+      "hudCode": "CO030",
+      "stateAuditorId": "7228",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Center Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08109"
+      ],
+      "hudCode": "CO043",
+      "stateAuditorId": "7232",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Chaffee Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08015"
+      ],
+      "stateAuditorId": "7229",
+      "url": "https://www.chaffeehousingauthority.org/",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "City of Black Hawk Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08047"
+      ],
+      "stateAuditorId": "7227",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Clear Creek Regional Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08019"
+      ],
+      "stateAuditorId": "7231",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Colorado Division of Housing (DOH) — DOLA",
+      "kind": "housing_authority",
+      "serves": [
+        "08"
+      ],
+      "url": "https://cdola.colorado.gov/housing",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Colorado Housing and Finance Authority (CHFA)",
+      "kind": "housing_authority",
+      "serves": [
+        "08"
+      ],
+      "url": "https://www.chfainfo.com/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Colorado Springs Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08041",
+        "0816000"
+      ],
+      "hudCode": "CO028",
+      "stateAuditorId": "7236",
+      "url": "https://coloradospringshousing.com/",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Commerce City Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08001"
+      ],
+      "stateAuditorId": "7237",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Conejos County Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08021"
+      ],
+      "hudCode": "CO038",
+      "stateAuditorId": "7238",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Costilla County Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08023"
+      ],
+      "hudCode": "CO037",
+      "stateAuditorId": "7240",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Deer Trail Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08005"
+      ],
+      "stateAuditorId": "7244",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Delta Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08029"
+      ],
+      "hudCode": "CO040",
+      "stateAuditorId": "7246",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Denver Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08031",
+        "0820000"
+      ],
+      "hudCode": "CO001",
+      "stateAuditorId": "7248",
+      "url": "https://www.denverhousing.org/",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Douglas County Housing Partnership",
+      "kind": "housing_authority",
+      "serves": [
+        "08035"
+      ],
+      "stateAuditorId": "7251",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Eads Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08061"
+      ],
+      "stateAuditorId": "7252",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Eaton Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08123"
+      ],
+      "stateAuditorId": "7254",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Englewood Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08005"
+      ],
+      "hudCode": "CO048",
+      "stateAuditorId": "7260",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Estes Park Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08069"
+      ],
+      "stateAuditorId": "7263",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Flagler Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08063"
+      ],
+      "stateAuditorId": "7264",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Fort Morgan Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08087"
+      ],
+      "hudCode": "CO011",
+      "stateAuditorId": "7270",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Fraser River Valley Housing Partnership",
+      "kind": "housing_authority",
+      "serves": [
+        "08049"
+      ],
+      "stateAuditorId": "7261",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Fruita Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08077",
+        "0828745"
+      ],
+      "url": "https://www.fruita.org/694/Fruita-Housing-Authority",
+      "checked": "2026-08-04"
+    },
+    {
+      "name": "Garfield County Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08045",
+        "0853395"
+      ],
+      "hudCode": "CO095",
+      "stateAuditorId": "7274",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Granada Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08099"
+      ],
+      "stateAuditorId": "7276",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Grand Junction Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08077",
+        "0831660"
+      ],
+      "hudCode": "CO051",
+      "stateAuditorId": "7280",
+      "url": "https://www.gjha.org/",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Greeley Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08123",
+        "0832155"
+      ],
+      "hudCode": "CO035",
+      "stateAuditorId": "7282",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Grover Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08123"
+      ],
+      "stateAuditorId": "7284",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Gunnison Valley Regional Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08051"
+      ],
+      "stateAuditorId": "7285",
+      "url": "https://gunnisoncounty.org/1163/Housing-Authority",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Hayden Municipal Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08107"
+      ],
+      "stateAuditorId": "7319",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Holyoke Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08095"
+      ],
+      "hudCode": "CO023",
+      "stateAuditorId": "7290",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority for the Town of Cheyenne Wells",
+      "kind": "housing_authority",
+      "serves": [
+        "08017"
+      ],
+      "hudCode": "CO026",
+      "stateAuditorId": "7234",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of Antonito",
+      "kind": "housing_authority",
+      "serves": [
+        "08021"
+      ],
+      "hudCode": "CO008",
+      "stateAuditorId": "7208",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of the City of Alamosa",
+      "kind": "housing_authority",
+      "serves": [
+        "08003"
+      ],
+      "hudCode": "CO004",
+      "stateAuditorId": "7206",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of the City of Brighton",
+      "kind": "housing_authority",
+      "serves": [
+        "08001"
+      ],
+      "hudCode": "CO019",
+      "stateAuditorId": "7225",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of the City of Brush",
+      "kind": "housing_authority",
+      "serves": [
+        "08087"
+      ],
+      "hudCode": "CO044",
+      "stateAuditorId": "7226",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of the City of Fort Lupton",
+      "kind": "housing_authority",
+      "serves": [
+        "08123"
+      ],
+      "hudCode": "CO029",
+      "stateAuditorId": "7268",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of the City of Fountain",
+      "kind": "housing_authority",
+      "serves": [
+        "08041",
+        "0827865"
+      ],
+      "hudCode": "CO071",
+      "stateAuditorId": "7272",
+      "checked": "2026-10-22",
+      "url": "https://fountainhousingauthority.colorado.gov/"
+    },
+    {
+      "name": "Housing Authority of the City of Lamar",
+      "kind": "housing_authority",
+      "serves": [
+        "08099",
+        "0843110"
+      ],
+      "hudCode": "CO006",
+      "stateAuditorId": "7310",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of the City of Salida",
+      "kind": "housing_authority",
+      "serves": [
+        "08015"
+      ],
+      "hudCode": "CO013",
+      "stateAuditorId": "7342",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of the City of Sterling",
+      "kind": "housing_authority",
+      "serves": [
+        "08075",
+        "0873935"
+      ],
+      "hudCode": "CO025",
+      "stateAuditorId": "7348",
+      "url": "http://sterlinghousing.org/",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of the City of Walsenburg",
+      "kind": "housing_authority",
+      "serves": [
+        "08055"
+      ],
+      "hudCode": "CO003",
+      "stateAuditorId": "7354",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of the City of Wray",
+      "kind": "housing_authority",
+      "serves": [
+        "08125"
+      ],
+      "hudCode": "CO022",
+      "stateAuditorId": "7362",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of the County of Montezuma",
+      "kind": "housing_authority",
+      "serves": [
+        "08083"
+      ],
+      "hudCode": "CO079",
+      "stateAuditorId": "7328",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of the Town of Aguilar",
+      "kind": "housing_authority",
+      "serves": [
+        "08071"
+      ],
+      "hudCode": "CO015",
+      "stateAuditorId": "7202",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of the Town of Haxtun",
+      "kind": "housing_authority",
+      "serves": [
+        "08095"
+      ],
+      "hudCode": "CO017",
+      "stateAuditorId": "7286",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of the Town of Holly",
+      "kind": "housing_authority",
+      "serves": [
+        "08099"
+      ],
+      "hudCode": "CO007",
+      "stateAuditorId": "7288",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of the Town of Keenesburg",
+      "kind": "housing_authority",
+      "serves": [
+        "08123"
+      ],
+      "hudCode": "CO020",
+      "stateAuditorId": "7302",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of the Town of Kersey",
+      "kind": "housing_authority",
+      "serves": [
+        "08123"
+      ],
+      "hudCode": "CO018",
+      "stateAuditorId": "7304",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of the Town of Limon",
+      "kind": "housing_authority",
+      "serves": [
+        "08073"
+      ],
+      "hudCode": "CO012",
+      "stateAuditorId": "7314",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of the Town of Yuma",
+      "kind": "housing_authority",
+      "serves": [
+        "08125"
+      ],
+      "hudCode": "CO009",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Authority of Weld County",
+      "kind": "housing_authority",
+      "serves": [
+        "08123"
+      ],
+      "hudCode": "CO090",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Housing Catalyst (Fort Collins)",
+      "kind": "housing_authority",
+      "serves": [
+        "08069",
+        "0827425"
+      ],
+      "hudCode": "CO041",
+      "stateAuditorId": "7265",
+      "url": "https://housingcatalyst.com/",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Hudson Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08123"
+      ],
+      "stateAuditorId": "7292",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Hugo Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08073"
+      ],
+      "stateAuditorId": "7294",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Ignacio Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08067"
+      ],
+      "stateAuditorId": "7295",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Jefferson County Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08059"
+      ],
+      "hudCode": "CO072",
+      "stateAuditorId": "7296",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Johnstown Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08123"
+      ],
+      "stateAuditorId": "7298",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Julesburg Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08115"
+      ],
+      "hudCode": "CO021",
+      "stateAuditorId": "7300",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "La Junta Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08089"
+      ],
+      "hudCode": "CO031",
+      "stateAuditorId": "7306",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Lakewood Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08059",
+        "0843000"
+      ],
+      "hudCode": "CO049",
+      "stateAuditorId": "7308",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Larimer County Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08069"
+      ],
+      "hudCode": "CO103",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Las Animas Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08011"
+      ],
+      "hudCode": "CO024",
+      "stateAuditorId": "7312",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Leadville Lake County Regional Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08065"
+      ],
+      "stateAuditorId": "7313",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Littleton Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08005"
+      ],
+      "hudCode": "CO036",
+      "stateAuditorId": "7316",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Longmont Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08013",
+        "0845970"
+      ],
+      "hudCode": "CO070",
+      "stateAuditorId": "7318",
+      "url": "https://www.longmontcolorado.gov/departments/departments-e-m/housing-and-community-investment/housing-authority",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Loveland Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08069",
+        "0846465"
+      ],
+      "hudCode": "CO034",
+      "stateAuditorId": "7322",
+      "checked": "2026-10-22",
+      "url": "https://lovelandhousing.org/"
+    },
+    {
+      "name": "Meeker Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08103"
+      ],
+      "stateAuditorId": "7326",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Montrose County Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08085"
+      ],
+      "hudCode": "CO087",
+      "stateAuditorId": "7330",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Otero County Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08089"
+      ],
+      "hudCode": "CO101",
+      "stateAuditorId": "7334",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Pueblo Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08101",
+        "0862000"
+      ],
+      "hudCode": "CO002",
+      "stateAuditorId": "7336",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Regional Housing Alliance of La Plata County",
+      "kind": "housing_authority",
+      "serves": [
+        "08067",
+        "0822035"
+      ],
+      "stateAuditorId": "7307",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Rifle Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08045"
+      ],
+      "stateAuditorId": "7337",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Rocky Ford Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08089"
+      ],
+      "hudCode": "CO045",
+      "stateAuditorId": "7338",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "San Miguel Regional Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08113"
+      ],
+      "stateAuditorId": "7349",
+      "url": "https://smrha.org/",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Sheridan Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08005"
+      ],
+      "hudCode": "CO057",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Silverton Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08111"
+      ],
+      "stateAuditorId": "7329",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "South Routt Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08107"
+      ],
+      "stateAuditorId": "7351",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Southeast Colorado Regional Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08009",
+        "08011",
+        "08025",
+        "08061",
+        "08089",
+        "08099"
+      ],
+      "stateAuditorId": "7315",
+      "url": "https://secrha.net/",
+      "checked": "2026-10-23"
+    },
+    {
+      "name": "Springfield Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08009"
+      ],
+      "stateAuditorId": "7346",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Summit Combined Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08117"
+      ],
+      "stateAuditorId": "7350",
+      "url": "https://www.summithousing.us/",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Trinidad Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08071"
+      ],
+      "hudCode": "CO005",
+      "stateAuditorId": "7352",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Vail Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08037"
+      ],
+      "stateAuditorId": "7363",
+      "url": "https://www.vail.gov/government/boards-commissions-authority-district/vail-local-housing-authority-vlha",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Vail Local Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "0880040"
+      ],
+      "stateAuditorId": "7363",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Walsh Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08009"
+      ],
+      "stateAuditorId": "7356",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Washington County Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08121"
+      ],
+      "stateAuditorId": "7357",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Wellington Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08069"
+      ],
+      "hudCode": "CO014",
+      "stateAuditorId": "7358",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Wheat Ridge Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08059"
+      ],
+      "stateAuditorId": "7353",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Windsor Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08123"
+      ],
+      "stateAuditorId": "7360",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Yampa Valley Housing Authority",
+      "kind": "housing_authority",
+      "serves": [
+        "08107"
+      ],
+      "stateAuditorId": "7355",
+      "url": "https://yvha.org/",
+      "checked": "2026-10-22"
+    },
+    {
+      "name": "Yampa Valley Housing Authority (YVHA)",
+      "kind": "housing_authority",
+      "serves": [
+        "0873825"
+      ],
+      "stateAuditorId": "7355",
+      "url": "https://yvha.org/",
+      "checked": "2026-10-22"
+    }
+  ]
+}

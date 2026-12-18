@@ -23,8 +23,8 @@
       },
       {
         "type": "QAP",
-        "year": 2026,
-        "name": "CHFA 2026 Qualified Allocation Plan",
+        "year": 2027,
+        "name": "CHFA 2027–28 Qualified Allocation Plan",
         "url": "https://www.chfainfo.com/rental-housing/housing-credit/qualified-allocation-plan"
       }
     ],
@@ -127,10 +127,6 @@
         "url": "https://homewardboundgv.org/"
       },
       {
-        "name": "Mesa County Community Services (Homeless Resources)",
-        "url": "https://www.google.com/search?q=%22Mesa%20County%20Community%20Services%20(Homeless%20Resources)%22%20Colorado"
-      },
-      {
         "name": "Marillac Clinic / Catholic Outreach (MCCUH)",
         "url": "https://www.mccuh.org/"
       }
@@ -140,12 +136,6 @@
       "url": "https://www.gjcity.org/353/Housing"
     },
     "housingPlans": [
-      {
-        "name": "Mesa County Master Plan (Housing Chapter)",
-        "type": "Comprehensive Plan",
-        "year": 2021,
-        "url": "https://www.google.com/search?q=%22Mesa%20County%20Master%20Plan%20(Housing%20Chapter)%22%20Colorado"
-      },
       {
         "name": "City of Grand Junction Housing Needs Assessment",
         "type": "HNA",
@@ -159,12 +149,6 @@
         "title": "Planning Director",
         "jurisdiction": "Mesa County",
         "url": "https://www.mesacounty.us/planning/"
-      },
-      {
-        "name": "City of Grand Junction Community Development Director",
-        "title": "Community Development Director",
-        "jurisdiction": "City of Grand Junction",
-        "url": "https://www.google.com/search?q=%22City%20of%20Grand%20Junction%20Community%20Development%20Director%22%20Colorado"
       }
     ],
     "majorEmployers": [
@@ -376,20 +360,18 @@
     "housingAuthority": [
       {
         "name": "Adams County Housing Authority",
-        "url": "https://www.adamscounty.us/Dept/CSS/Pages/Housing.aspx",
         "hudCode": "CO058",
         "stateAuditorId": "7200",
         "legalCheck": "2026-10-22"
       },
       {
         "name": "Aurora Housing Authority",
-        "url": "https://www.aurora-housing.com/",
+        "url": "https://www.auroragov.org/city_hall/authorities",
         "hudCode": "CO052",
         "legalCheck": "2026-10-22"
       },
       {
         "name": "Housing Authority of the City of Brighton",
-        "contact": "adall@brightonhousing.org",
         "totalUnits": 255,
         "hudCode": "CO019",
         "stateAuditorId": "7225",
@@ -416,21 +398,18 @@
       }
     ],
     "housingLead": {
-      "name": "Adams County Community & Support Services — Housing",
-      "url": "https://www.adamscounty.us/Dept/CSS/Pages/Housing.aspx"
+      "name": "Adams County Community & Support Services — Housing"
     },
     "housingPlans": [
       {
         "name": "Adams County Housing Needs Assessment",
         "type": "HNA",
-        "year": 2022,
-        "url": "https://www.adcogov.org/housing-needs-assessment"
+        "year": 2022
       },
       {
         "name": "Adams County Comprehensive Plan (Housing Element)",
         "type": "Comprehensive Plan",
-        "year": 2020,
-        "url": "https://www.adcogov.org/comprehensive-plan"
+        "year": 2020
       }
     ],
     "contacts": [
@@ -448,7 +427,7 @@
       },
       {
         "name": "Adams County Government",
-        "url": "https://www.adcogov.org/"
+        "url": "https://adamscountyco.gov/"
       },
       {
         "name": "Vestas Blades America (Brighton)",
@@ -464,8 +443,7 @@
       }
     ],
     "_employers_source": {
-      "label": "Adams County EDC",
-      "url": "https://www.adamscountyedc.org/"
+      "label": "Adams County EDC"
     }
   },
   "county:08003": {
@@ -476,31 +454,19 @@
     "housingAuthority": [
       {
         "name": "Housing Authority of the City of Alamosa",
-        "contact": "pha@gojade.org",
         "totalUnits": 199,
         "hudCode": "CO004",
         "stateAuditorId": "7206",
         "legalCheck": "2026-10-22"
       }
     ],
-    "advocacy": [
-      {
-        "name": "San Luis Valley Housing Coalition",
-        "url": "https://www.google.com/search?q=%22San%20Luis%20Valley%20Housing%20Coalition%22%20Colorado"
-      },
-      {
-        "name": "Habitat for Humanity of the San Luis Valley",
-        "url": "https://www.google.com/search?q=%22Habitat%20for%20Humanity%20of%20the%20San%20Luis%20Valley%22%20Colorado"
-      }
-    ],
     "housingLead": {
-      "name": "City of Alamosa Community Development",
-      "url": "https://www.google.com/search?q=%22City%20of%20Alamosa%20Community%20Development%22%20Colorado"
+      "name": "City of Alamosa Community Development"
     },
     "majorEmployers": [
       {
         "name": "San Luis Valley Health",
-        "url": "https://slvrmc.org/",
+        "url": "https://www.sanluisvalleyhealth.org/",
         "note": "Largest SLV employer"
       },
       {
@@ -529,7 +495,7 @@
     "housingAuthority": [
       {
         "name": "Aurora Housing Authority",
-        "url": "https://www.aurora-housing.com/",
+        "url": "https://www.auroragov.org/city_hall/authorities",
         "hudCode": "CO052",
         "legalCheck": "2026-10-22"
       },
@@ -541,14 +507,12 @@
       },
       {
         "name": "Sheridan Housing Authority",
-        "contact": "jlambert@innovativehousingconcepts.org",
         "totalUnits": 181,
         "hudCode": "CO057",
         "legalCheck": "2026-10-22"
       },
       {
         "name": "Littleton Housing Authority",
-        "contact": "creitz@smho.co",
         "totalUnits": 624,
         "hudCode": "CO036",
         "stateAuditorId": "7316",
@@ -575,31 +539,8 @@
       }
     ],
     "housingLead": {
-      "name": "Arapahoe County Housing & Community Development",
-      "url": "https://www.google.com/search?q=%22Arapahoe%20County%20Housing%20%26%20Community%20Development%22%20Colorado"
+      "name": "Arapahoe County Housing & Community Development"
     },
-    "housingPlans": [
-      {
-        "name": "Arapahoe County Housing Needs Assessment",
-        "type": "HNA",
-        "year": 2022,
-        "url": "https://www.google.com/search?q=%22Arapahoe%20County%20Housing%20Needs%20Assessment%22%20Colorado"
-      },
-      {
-        "name": "Arapahoe County Comprehensive Plan (Housing Chapter)",
-        "type": "Comprehensive Plan",
-        "year": 2019,
-        "url": "https://www.google.com/search?q=%22Arapahoe%20County%20Comprehensive%20Plan%20(Housing%20Chapter)%22%20Colorado"
-      }
-    ],
-    "contacts": [
-      {
-        "name": "Community Development Director",
-        "title": "Community Development Director",
-        "jurisdiction": "Arapahoe County",
-        "url": "https://www.google.com/search?q=%22Community%20Development%20Director%22%20Colorado"
-      }
-    ],
     "majorEmployers": [
       {
         "name": "Children's Hospital Colorado (Anschutz)",
@@ -632,16 +573,8 @@
       "status": "Committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
     },
-    "housingAuthority": [],
-    "advocacy": [
-      {
-        "name": "Community Connections (Southwest Colorado)",
-        "url": "https://www.google.com/search?q=%22Community%20Connections%20(Southwest%20Colorado)%22%20Colorado"
-      }
-    ],
     "housingLead": {
-      "name": "Archuleta County Community Development",
-      "url": "https://www.google.com/search?q=%22Archuleta%20County%20Community%20Development%22%20Colorado"
+      "name": "Archuleta County Community Development"
     },
     "majorEmployers": [
       {
@@ -749,17 +682,12 @@
       },
       {
         "name": "Boulder County Housing Authority",
-        "contact": "hofrontdesk@bouldercounty.org",
         "totalUnits": 984,
         "hudCode": "CO061",
         "legalCheck": "2026-10-22"
       }
     ],
     "advocacy": [
-      {
-        "name": "Habitat for Humanity of the St. Vrain Valley",
-        "url": "https://www.google.com/search?q=%22Habitat%20for%20Humanity%20of%20the%20St.%20Vrain%20Valley%22%20Colorado"
-      },
       {
         "name": "Mental Health Partners",
         "url": "https://www.mhpcolorado.org/"
@@ -777,20 +705,6 @@
       "name": "City of Boulder Housing & Human Services",
       "url": "https://bouldercolorado.gov/housing"
     },
-    "housingPlans": [
-      {
-        "name": "Boulder County Housing Needs Assessment",
-        "type": "HNA",
-        "year": 2022,
-        "url": "https://www.google.com/search?q=%22Boulder%20County%20Housing%20Needs%20Assessment%22%20Colorado"
-      },
-      {
-        "name": "Boulder County Comprehensive Plan (Housing Element)",
-        "type": "Comprehensive Plan",
-        "year": 2020,
-        "url": "https://www.google.com/search?q=%22Boulder%20County%20Comprehensive%20Plan%20(Housing%20Element)%22%20Colorado"
-      }
-    ],
     "contacts": [
       {
         "name": "Community Planning & Permitting Director",
@@ -837,8 +751,7 @@
         "url": "https://www.bch.org/"
       },
       {
-        "name": "NIST + NOAA + NCAR (federal labs)",
-        "url": "https://www.boulderlabs.org/"
+        "name": "NIST + NOAA + NCAR (federal labs)"
       }
     ],
     "_employers_source": {
@@ -851,43 +764,15 @@
       "status": "Committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
     },
-    "housingAuthority": [],
     "advocacy": [
       {
         "name": "Mental Health Partners",
         "url": "https://www.mhpcolorado.org/"
-      },
-      {
-        "name": "Habitat for Humanity of the St. Vrain Valley",
-        "url": "https://www.google.com/search?q=%22Habitat%20for%20Humanity%20of%20the%20St.%20Vrain%20Valley%22%20Colorado"
       }
     ],
     "housingLead": {
-      "name": "City & County of Broomfield — Housing Services",
-      "url": "https://www.google.com/search?q=%22City%20%26%20County%20of%20Broomfield%20%E2%80%94%20Housing%20Services%22%20Colorado"
-    },
-    "housingPlans": [
-      {
-        "name": "Broomfield Comprehensive Plan (Housing Chapter)",
-        "type": "Comprehensive Plan",
-        "year": 2021,
-        "url": "https://www.google.com/search?q=%22Broomfield%20Comprehensive%20Plan%20(Housing%20Chapter)%22%20Colorado"
-      },
-      {
-        "name": "Broomfield Housing Needs Assessment",
-        "type": "HNA",
-        "year": 2022,
-        "url": "https://www.google.com/search?q=%22Broomfield%20Housing%20Needs%20Assessment%22%20Colorado"
-      }
-    ],
-    "contacts": [
-      {
-        "name": "Broomfield Community Development Director",
-        "title": "Community Development Director",
-        "jurisdiction": "City & County of Broomfield",
-        "url": "https://www.google.com/search?q=%22Broomfield%20Community%20Development%20Director%22%20Colorado"
-      }
-    ]
+      "name": "City & County of Broomfield — Housing Services"
+    }
   },
   "county:08015": {
     "prop123": {
@@ -917,39 +802,15 @@
       }
     ],
     "housingLead": {
-      "name": "Chaffee County Community Development",
-      "url": "https://www.google.com/search?q=%22Chaffee%20County%20Community%20Development%22%20Colorado"
+      "name": "Chaffee County Community Development"
     },
-    "housingPlans": [
-      {
-        "name": "Chaffee County Housing Needs Assessment",
-        "type": "HNA",
-        "year": 2022,
-        "url": "https://www.google.com/search?q=%22Chaffee%20County%20Housing%20Needs%20Assessment%22%20Colorado"
-      },
-      {
-        "name": "Chaffee County Comprehensive Plan (Housing)",
-        "type": "Comprehensive Plan",
-        "year": 2019,
-        "url": "https://www.google.com/search?q=%22Chaffee%20County%20Comprehensive%20Plan%20(Housing)%22%20Colorado"
-      }
-    ],
-    "contacts": [
-      {
-        "name": "Chaffee County Planning Director",
-        "title": "Planning Director",
-        "jurisdiction": "Chaffee County",
-        "url": "https://www.google.com/search?q=%22Chaffee%20County%20Planning%20Director%22%20Colorado"
-      }
-    ],
     "majorEmployers": [
       {
         "name": "Heart of the Rockies Regional Medical Center",
         "url": "https://www.hrrmc.com/"
       },
       {
-        "name": "Salida School District",
-        "url": "https://www.salidaschools.org/"
+        "name": "Salida School District"
       },
       {
         "name": "Buena Vista School District",
@@ -965,8 +826,7 @@
       }
     ],
     "_employers_source": {
-      "label": "Chaffee County EDC",
-      "url": "https://chaffeeedc.org/"
+      "label": "Chaffee County EDC"
     }
   },
   "county:08017": {
@@ -1009,25 +869,8 @@
       }
     ],
     "housingLead": {
-      "name": "Clear Creek County Community Development",
-      "url": "https://www.google.com/search?q=%22Clear%20Creek%20County%20Community%20Development%22%20Colorado"
-    },
-    "housingPlans": [
-      {
-        "name": "Clear Creek County Master Plan (Housing Chapter)",
-        "type": "Comprehensive Plan",
-        "year": 2019,
-        "url": "https://www.google.com/search?q=%22Clear%20Creek%20County%20Master%20Plan%20(Housing%20Chapter)%22%20Colorado"
-      }
-    ],
-    "contacts": [
-      {
-        "name": "Clear Creek County Community Development Director",
-        "title": "Community Development Director",
-        "jurisdiction": "Clear Creek County",
-        "url": "https://www.google.com/search?q=%22Clear%20Creek%20County%20Community%20Development%20Director%22%20Colorado"
-      }
-    ]
+      "name": "Clear Creek County Community Development"
+    }
   },
   "county:08021": {
     "prop123": {
@@ -1037,24 +880,16 @@
     "housingAuthority": [
       {
         "name": "Conejos County Housing Authority",
-        "contact": "karen@conejoshousing.org",
         "hudCode": "CO038",
         "stateAuditorId": "7238",
         "legalCheck": "2026-10-22"
       },
       {
         "name": "Housing Authority of Antonito",
-        "contact": "pchavez@antonitohousingauthority.com",
         "totalUnits": 29,
         "hudCode": "CO008",
         "stateAuditorId": "7208",
         "legalCheck": "2026-10-22"
-      }
-    ],
-    "advocacy": [
-      {
-        "name": "San Luis Valley Housing Coalition",
-        "url": "https://www.google.com/search?q=%22San%20Luis%20Valley%20Housing%20Coalition%22%20Colorado"
       }
     ]
   },
@@ -1066,17 +901,10 @@
     "housingAuthority": [
       {
         "name": "Costilla County Housing Authority",
-        "contact": "costcohousingjg@gojade.org",
         "totalUnits": 57,
         "hudCode": "CO037",
         "stateAuditorId": "7240",
         "legalCheck": "2026-10-22"
-      }
-    ],
-    "advocacy": [
-      {
-        "name": "San Luis Valley Housing Coalition",
-        "url": "https://www.google.com/search?q=%22San%20Luis%20Valley%20Housing%20Coalition%22%20Colorado"
       }
     ]
   },
@@ -1105,7 +933,6 @@
       "status": "Not committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
     },
-    "housingAuthority": [],
     "advocacy": [
       {
         "name": "Catholic Charities of Southern Colorado",
@@ -1121,7 +948,6 @@
     "housingAuthority": [
       {
         "name": "Delta Housing Authority",
-        "contact": "director@deltahousingauthority.org",
         "totalUnits": 75,
         "hudCode": "CO040",
         "stateAuditorId": "7246",
@@ -1132,32 +958,11 @@
       {
         "name": "Housing Resources of Western Colorado",
         "url": "https://hrwc.net/"
-      },
-      {
-        "name": "Delta County Human Services",
-        "url": "https://www.google.com/search?q=%22Delta%20County%20Human%20Services%22%20Colorado"
       }
     ],
     "housingLead": {
-      "name": "Delta County Housing",
-      "url": "https://www.google.com/search?q=%22Delta%20County%20Housing%22%20Colorado"
+      "name": "Delta County Housing"
     },
-    "housingPlans": [
-      {
-        "name": "Delta County Comprehensive Plan (Housing)",
-        "type": "Comprehensive Plan",
-        "year": 2020,
-        "url": "https://www.google.com/search?q=%22Delta%20County%20Comprehensive%20Plan%20(Housing)%22%20Colorado"
-      }
-    ],
-    "contacts": [
-      {
-        "name": "Delta County Planning Director",
-        "title": "Planning Director",
-        "jurisdiction": "Delta County",
-        "url": "https://www.google.com/search?q=%22Delta%20County%20Planning%20Director%22%20Colorado"
-      }
-    ],
     "majorEmployers": [
       {
         "name": "Delta Health",
@@ -1192,7 +997,6 @@
         "url": "https://www.denverhousing.org/",
         "hudCode": "CO001",
         "stateAuditorId": "7248",
-        "contact": "officials@denverhousing.org",
         "totalUnits": 3700,
         "legalCheck": "2026-10-22"
       }
@@ -1220,35 +1024,14 @@
       }
     ],
     "housingLead": {
-      "name": "City & County of Denver — Housing Stability",
-      "url": "https://www.google.com/search?q=%22City%20%26%20County%20of%20Denver%20%E2%80%94%20Housing%20Stability%22%20Colorado"
+      "name": "City & County of Denver — Housing Stability"
     },
-    "housingPlans": [
-      {
-        "name": "Housing an Inclusive Denver — 5-Year Action Plan",
-        "type": "Housing Action Plan",
-        "year": 2021,
-        "url": "https://www.google.com/search?q=%22Housing%20an%20Inclusive%20Denver%20%E2%80%94%205-Year%20Action%20Plan%22%20Colorado"
-      },
-      {
-        "name": "Denver Comprehensive Plan 2040 (Housing Element)",
-        "type": "Comprehensive Plan",
-        "year": 2019,
-        "url": "https://www.google.com/search?q=%22Denver%20Comprehensive%20Plan%202040%20(Housing%20Element)%22%20Colorado"
-      }
-    ],
     "contacts": [
       {
         "name": "Director of Housing Stability",
         "title": "Housing Director",
         "jurisdiction": "City & County of Denver",
         "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Housing-Stability"
-      },
-      {
-        "name": "Director of Community Planning and Development",
-        "title": "Planning Director",
-        "jurisdiction": "City & County of Denver",
-        "url": "https://www.google.com/search?q=%22Director%20of%20Community%20Planning%20and%20Development%22%20Colorado"
       }
     ],
     "majorEmployers": [
@@ -1296,7 +1079,6 @@
       "status": "Not committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
     },
-    "housingAuthority": [],
     "advocacy": [
       {
         "name": "Catholic Charities of Southern Colorado",
@@ -1327,8 +1109,7 @@
       }
     ],
     "housingLead": {
-      "name": "Douglas County Housing Services",
-      "url": "https://www.douglas.co.us/departments/community-development/housing-services/"
+      "name": "Douglas County Housing Services"
     },
     "housingPlans": [
       {
@@ -1386,8 +1167,8 @@
     }
   },
   "county:08037": {
-    "council_agenda_url": "https://www.eaglecounty.us/agendacenter",
-    "planning_commission_url": "https://www.eaglecounty.us/agendacenter",
+    "council_agenda_url": "https://www.eaglecounty.us/government/county_commissioners/agendas___minutes.php",
+    "planning_commission_url": "https://www.eaglecounty.us/government/county_commissioners/agendas___minutes.php",
     "planning_commission_note": "Planning Commission items appear in the same Civic Plus AgendaCenter — filter by board/category",
     "prop123": {
       "status": "Committed",
@@ -1411,20 +1192,6 @@
       "name": "Eagle County Housing Department",
       "url": "https://www.eaglecounty.us/housing/"
     },
-    "housingPlans": [
-      {
-        "name": "Eagle County Housing Needs Assessment",
-        "type": "HNA",
-        "year": 2022,
-        "url": "https://www.google.com/search?q=%22Eagle%20County%20Housing%20Needs%20Assessment%22%20Colorado"
-      },
-      {
-        "name": "Eagle County Comprehensive Plan (Housing)",
-        "type": "Comprehensive Plan",
-        "year": 2019,
-        "url": "https://www.google.com/search?q=%22Eagle%20County%20Comprehensive%20Plan%20(Housing)%22%20Colorado"
-      }
-    ],
     "contacts": [
       {
         "name": "Eagle County Housing Director",
@@ -1479,7 +1246,6 @@
       "status": "Not committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
     },
-    "housingAuthority": [],
     "advocacy": [
       {
         "name": "Arapahoe/Douglas Works!",
@@ -1498,13 +1264,11 @@
         "url": "https://coloradospringshousing.com/",
         "hudCode": "CO028",
         "stateAuditorId": "7236",
-        "contact": "info@csha.us",
         "totalUnits": 706,
         "legalCheck": "2026-10-22"
       },
       {
         "name": "Housing Authority of the City of Fountain",
-        "contact": "areeder@fountaincohousing.org",
         "totalUnits": 40,
         "hudCode": "CO071",
         "stateAuditorId": "7272",
@@ -1521,46 +1285,13 @@
         "url": "https://www.springsrescuemission.org/"
       },
       {
-        "name": "Habitat for Humanity of Colorado Springs",
-        "url": "https://www.google.com/search?q=%22Habitat%20for%20Humanity%20of%20Colorado%20Springs%22%20Colorado"
-      },
-      {
         "name": "Catholic Charities of Central Colorado",
         "url": "https://www.ccharitiescc.org/"
       }
     ],
     "housingLead": {
-      "name": "City of Colorado Springs — Neighborhood Services",
-      "url": "https://www.google.com/search?q=%22City%20of%20Colorado%20Springs%20%E2%80%94%20Neighborhood%20Services%22%20Colorado"
+      "name": "City of Colorado Springs — Neighborhood Services"
     },
-    "housingPlans": [
-      {
-        "name": "Colorado Springs Housing Master Plan",
-        "type": "Housing Action Plan",
-        "year": 2021,
-        "url": "https://www.google.com/search?q=%22Colorado%20Springs%20Housing%20Master%20Plan%22%20Colorado"
-      },
-      {
-        "name": "El Paso County Master Plan (Housing Chapter)",
-        "type": "Comprehensive Plan",
-        "year": 2022,
-        "url": "https://www.google.com/search?q=%22El%20Paso%20County%20Master%20Plan%20(Housing%20Chapter)%22%20Colorado"
-      }
-    ],
-    "contacts": [
-      {
-        "name": "Planning & Community Development Director",
-        "title": "Community Development Director",
-        "jurisdiction": "El Paso County",
-        "url": "https://www.google.com/search?q=%22Planning%20%26%20Community%20Development%20Director%22%20Colorado"
-      },
-      {
-        "name": "Colorado Springs Housing & Community Vitality",
-        "title": "Housing Director",
-        "jurisdiction": "City of Colorado Springs",
-        "url": "https://www.google.com/search?q=%22Colorado%20Springs%20Housing%20%26%20Community%20Vitality%22%20Colorado"
-      }
-    ],
     "majorEmployers": [
       {
         "name": "Fort Carson (US Army)",
@@ -1572,8 +1303,7 @@
         "url": "https://www.usafa.edu/"
       },
       {
-        "name": "Peterson + Schriever Space Force Bases",
-        "url": "https://www.peterson-schriever.spaceforce.mil/"
+        "name": "Peterson + Schriever Space Force Bases"
       },
       {
         "name": "UCHealth Memorial Hospital",
@@ -1610,37 +1340,15 @@
       "status": "Committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
     },
-    "housingAuthority": [],
     "advocacy": [
-      {
-        "name": "Arkansas Valley Resource Center",
-        "url": "https://www.google.com/search?q=%22Arkansas%20Valley%20Resource%20Center%22%20Colorado"
-      },
       {
         "name": "Catholic Charities of Southern Colorado",
         "url": "https://ccsoco.org/"
       }
     ],
     "housingLead": {
-      "name": "Fremont County Housing Authority",
-      "url": "https://www.google.com/search?q=%22Fremont%20County%20Housing%20Authority%22%20Colorado"
-    },
-    "housingPlans": [
-      {
-        "name": "Fremont County Comprehensive Plan (Housing Chapter)",
-        "type": "Comprehensive Plan",
-        "year": 2019,
-        "url": "https://www.google.com/search?q=%22Fremont%20County%20Comprehensive%20Plan%20(Housing%20Chapter)%22%20Colorado"
-      }
-    ],
-    "contacts": [
-      {
-        "name": "Fremont County Planning Director",
-        "title": "Planning Director",
-        "jurisdiction": "Fremont County",
-        "url": "https://www.google.com/search?q=%22Fremont%20County%20Planning%20Director%22%20Colorado"
-      }
-    ]
+      "name": "Fremont County Housing Authority"
+    }
   },
   "county:08045": {
     "council_agenda_url": "https://www.garfield-county.com/agendas-minutes",
@@ -1676,31 +1384,8 @@
       }
     ],
     "housingLead": {
-      "name": "Garfield County Housing",
-      "url": "https://www.google.com/search?q=%22Garfield%20County%20Housing%22%20Colorado"
+      "name": "Garfield County Housing"
     },
-    "housingPlans": [
-      {
-        "name": "Garfield County Housing Needs Assessment",
-        "type": "HNA",
-        "year": 2021,
-        "url": "https://www.google.com/search?q=%22Garfield%20County%20Housing%20Needs%20Assessment%22%20Colorado"
-      },
-      {
-        "name": "Garfield County Comprehensive Plan (Housing Chapter)",
-        "type": "Comprehensive Plan",
-        "year": 2020,
-        "url": "https://www.google.com/search?q=%22Garfield%20County%20Comprehensive%20Plan%20(Housing%20Chapter)%22%20Colorado"
-      }
-    ],
-    "contacts": [
-      {
-        "name": "Garfield County Community Development Director",
-        "title": "Community Development Director",
-        "jurisdiction": "Garfield County",
-        "url": "https://www.google.com/search?q=%22Garfield%20County%20Community%20Development%20Director%22%20Colorado"
-      }
-    ],
     "majorEmployers": [
       {
         "name": "Valley View Hospital",
@@ -1775,16 +1460,14 @@
       {
         "name": "Gilpin County Comprehensive Plan (Housing Chapter)",
         "type": "Comprehensive Plan",
-        "year": 2020,
-        "url": "https://www.gilpincounty.org/planning-zoning/comprehensive-plan"
+        "year": 2020
       }
     ],
     "contacts": [
       {
         "name": "Gilpin County Planning Director",
         "title": "Planning Director",
-        "jurisdiction": "Gilpin County",
-        "url": "https://www.gilpincounty.org/planning-zoning"
+        "jurisdiction": "Gilpin County"
       }
     ]
   },
@@ -1807,25 +1490,8 @@
       }
     ],
     "housingLead": {
-      "name": "Grand County Housing Authority",
-      "url": "https://www.google.com/search?q=%22Grand%20County%20Housing%20Authority%22%20Colorado"
-    },
-    "housingPlans": [
-      {
-        "name": "Grand County Housing Needs Assessment",
-        "type": "HNA",
-        "year": 2022,
-        "url": "https://www.google.com/search?q=%22Grand%20County%20Housing%20Needs%20Assessment%22%20Colorado"
-      }
-    ],
-    "contacts": [
-      {
-        "name": "Grand County Community Development Director",
-        "title": "Community Development Director",
-        "jurisdiction": "Grand County",
-        "url": "https://www.google.com/search?q=%22Grand%20County%20Community%20Development%20Director%22%20Colorado"
-      }
-    ]
+      "name": "Grand County Housing Authority"
+    }
   },
   "county:08051": {
     "prop123": {
@@ -1840,45 +1506,16 @@
         "legalCheck": "2026-10-22"
       }
     ],
-    "advocacy": [
-      {
-        "name": "Manna Inc. (Gunnison Valley)",
-        "url": "https://www.google.com/search?q=%22Manna%20Inc.%20(Gunnison%20Valley)%22%20Colorado"
-      }
-    ],
     "housingLead": {
       "name": "Gunnison County Housing Department",
       "url": "https://www.gunnisoncounty.org/housing"
-    },
-    "housingPlans": [
-      {
-        "name": "Gunnison Valley Housing Needs Assessment",
-        "type": "HNA",
-        "year": 2021,
-        "url": "https://www.google.com/search?q=%22Gunnison%20Valley%20Housing%20Needs%20Assessment%22%20Colorado"
-      }
-    ],
-    "contacts": [
-      {
-        "name": "Gunnison County Planning Director",
-        "title": "Planning Director",
-        "jurisdiction": "Gunnison County",
-        "url": "https://www.google.com/search?q=%22Gunnison%20County%20Planning%20Director%22%20Colorado"
-      }
-    ]
+    }
   },
   "county:08053": {
     "prop123": {
       "status": "Not committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
-    },
-    "housingAuthority": [],
-    "advocacy": [
-      {
-        "name": "Manna Inc. (Gunnison Valley region)",
-        "url": "https://www.google.com/search?q=%22Manna%20Inc.%20(Gunnison%20Valley%20region)%22%20Colorado"
-      }
-    ]
+    }
   },
   "county:08055": {
     "prop123": {
@@ -1888,7 +1525,6 @@
     "housingAuthority": [
       {
         "name": "Housing Authority of the City of Walsenburg",
-        "contact": "jacque@walsenburghousing.org",
         "totalUnits": 115,
         "hudCode": "CO003",
         "stateAuditorId": "7354",
@@ -1906,9 +1542,7 @@
     "prop123": {
       "status": "Not committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
-    },
-    "housingAuthority": [],
-    "advocacy": []
+    }
   },
   "county:08059": {
     "prop123": {
@@ -1930,7 +1564,6 @@
       },
       {
         "name": "Arvada Housing Authority",
-        "contact": "housing@arvada.org",
         "totalUnits": 562,
         "hudCode": "CO050",
         "legalCheck": "2026-10-22"
@@ -1956,37 +1589,8 @@
       }
     ],
     "housingLead": {
-      "name": "Jefferson County Housing Authority",
-      "url": "https://www.google.com/search?q=%22Jefferson%20County%20Housing%20Authority%22%20Colorado"
+      "name": "Jefferson County Housing Authority"
     },
-    "housingPlans": [
-      {
-        "name": "Jefferson County Housing Needs Assessment",
-        "type": "HNA",
-        "year": 2021,
-        "url": "https://www.google.com/search?q=%22Jefferson%20County%20Housing%20Needs%20Assessment%22%20Colorado"
-      },
-      {
-        "name": "Jeffco Comprehensive Master Plan (Housing)",
-        "type": "Comprehensive Plan",
-        "year": 2019,
-        "url": "https://www.google.com/search?q=%22Jeffco%20Comprehensive%20Master%20Plan%20(Housing)%22%20Colorado"
-      }
-    ],
-    "contacts": [
-      {
-        "name": "Planning & Zoning Director",
-        "title": "Planning Director",
-        "jurisdiction": "Jefferson County",
-        "url": "https://www.google.com/search?q=%22Planning%20%26%20Zoning%20Director%22%20Colorado"
-      },
-      {
-        "name": "Community Assistance Division Director",
-        "title": "Community Development Director",
-        "jurisdiction": "Jefferson County",
-        "url": "https://www.google.com/search?q=%22Community%20Assistance%20Division%20Director%22%20Colorado"
-      }
-    ],
     "majorEmployers": [
       {
         "name": "Jefferson County Public Schools",
@@ -2001,8 +1605,7 @@
         "url": "https://www.mines.edu/"
       },
       {
-        "name": "National Renewable Energy Laboratory (NREL)",
-        "url": "https://www.nrel.gov/"
+        "name": "National Renewable Energy Laboratory (NREL)"
       },
       {
         "name": "Lockheed Martin (Waterton)",
@@ -2055,7 +1658,6 @@
     "housingAuthority": [
       {
         "name": "Burlington Housing Authority",
-        "contact": "kstevens@citybha.com",
         "totalUnits": 31,
         "hudCode": "CO030",
         "stateAuditorId": "7228",
@@ -2088,13 +1690,11 @@
     ],
     "advocacy": [
       {
-        "name": "Lake County Build a Generation",
-        "url": "https://www.buildageneration.org/"
+        "name": "Lake County Build a Generation"
       }
     ],
     "housingLead": {
-      "name": "Lake County Housing Authority",
-      "url": "https://www.google.com/search?q=%22Lake%20County%20Housing%20Authority%22%20Colorado"
+      "name": "Lake County Housing Authority"
     },
     "majorEmployers": [
       {
@@ -2103,8 +1703,7 @@
         "note": "Largest single employer in Lake County"
       },
       {
-        "name": "St. Vincent General Hospital",
-        "url": "https://stvincentgrants.org/"
+        "name": "St. Vincent General Hospital"
       },
       {
         "name": "Colorado Mountain College (Leadville campus)",
@@ -2125,8 +1724,8 @@
     }
   },
   "county:08067": {
-    "council_agenda_url": "https://www.co.laplata.co.us/agendacenter",
-    "planning_commission_url": "https://www.co.laplata.co.us/agendacenter",
+    "council_agenda_url": "https://www.lpcgov.org/connect_with_us/meetings_and_agendas/index.php",
+    "planning_commission_url": "https://www.lpcgov.org/connect_with_us/meetings_and_agendas/index.php",
     "planning_commission_note": "Planning Commission items appear in the same Civic Plus AgendaCenter — filter by board/category",
     "prop123": {
       "status": "Committed",
@@ -2146,21 +1745,12 @@
     ],
     "advocacy": [
       {
-        "name": "Manna Inc. (La Plata region)",
-        "url": "https://www.google.com/search?q=%22Manna%20Inc.%20(La%20Plata%20region)%22%20Colorado"
-      },
-      {
-        "name": "La Plata County Human Services",
-        "url": "https://www.google.com/search?q=%22La%20Plata%20County%20Human%20Services%22%20Colorado"
-      },
-      {
         "name": "Habitat for Humanity of La Plata County",
         "url": "https://www.habitatlaplata.org/"
       }
     ],
     "housingLead": {
-      "name": "City of Durango Housing",
-      "url": "https://www.google.com/search?q=%22City%20of%20Durango%20Housing%22%20Colorado"
+      "name": "City of Durango Housing"
     },
     "housingPlans": [
       {
@@ -2168,26 +1758,6 @@
         "type": "HNA",
         "year": 2025,
         "url": "https://laplatahousing.colorado.gov/community-resources/housing-needs-assessment"
-      },
-      {
-        "name": "La Plata County Comprehensive Plan (Housing)",
-        "type": "Comprehensive Plan",
-        "year": 2020,
-        "url": "https://www.google.com/search?q=%22La%20Plata%20County%20Comprehensive%20Plan%20(Housing)%22%20Colorado"
-      }
-    ],
-    "contacts": [
-      {
-        "name": "La Plata County Community Development Director",
-        "title": "Community Development Director",
-        "jurisdiction": "La Plata County",
-        "url": "https://www.google.com/search?q=%22La%20Plata%20County%20Community%20Development%20Director%22%20Colorado"
-      },
-      {
-        "name": "City of Durango Community Development Director",
-        "title": "Community Development Director",
-        "jurisdiction": "City of Durango",
-        "url": "https://www.google.com/search?q=%22City%20of%20Durango%20Community%20Development%20Director%22%20Colorado"
       }
     ],
     "majorEmployers": [
@@ -2241,7 +1811,6 @@
         "url": "https://housingcatalyst.com/",
         "hudCode": "CO041",
         "stateAuditorId": "7265",
-        "contact": "jbrewen@housingcatalyst.com",
         "totalUnits": 1627,
         "legalCheck": "2026-10-22"
       },
@@ -2253,14 +1822,12 @@
       },
       {
         "name": "Larimer County Housing Authority",
-        "contact": "jbrewen@housingcatalyst.com",
         "totalUnits": 104,
         "hudCode": "CO103",
         "legalCheck": "2026-10-22"
       },
       {
         "name": "Wellington Housing Authority",
-        "contact": "jbrewen@housingcatalyst.com",
         "hudCode": "CO014",
         "stateAuditorId": "7358",
         "legalCheck": "2026-10-22"
@@ -2277,36 +1844,19 @@
         "url": "https://homewardalliance.org/"
       },
       {
-        "name": "Neighbor to Neighbor (Larimer/Boulder)",
-        "url": "https://www.google.com/search?q=%22Neighbor%20to%20Neighbor%20(Larimer%2FBoulder)%22%20Colorado"
-      },
-      {
         "name": "Larimer County Housing Authority",
         "url": "https://www.larimer.org/housing"
       }
     ],
     "housingLead": {
-      "name": "Fort Collins Community Development — Housing",
-      "url": "https://www.google.com/search?q=%22Fort%20Collins%20Community%20Development%20%E2%80%94%20Housing%22%20Colorado"
+      "name": "Fort Collins Community Development — Housing"
     },
     "housingPlans": [
-      {
-        "name": "City of Fort Collins Housing Strategic Plan",
-        "type": "Housing Action Plan",
-        "year": 2021,
-        "url": "https://www.google.com/search?q=%22City%20of%20Fort%20Collins%20Housing%20Strategic%20Plan%22%20Colorado"
-      },
       {
         "name": "Larimer County Housing Needs Assessment",
         "type": "HNA",
         "year": 2020,
         "url": "https://www.larimer.org/planning/community-development/housing"
-      },
-      {
-        "name": "City of Loveland Comprehensive Plan (Housing Element)",
-        "type": "Comprehensive Plan",
-        "year": 2022,
-        "url": "https://www.google.com/search?q=%22City%20of%20Loveland%20Comprehensive%20Plan%20(Housing%20Element)%22%20Colorado"
       }
     ],
     "contacts": [
@@ -2342,8 +1892,7 @@
         "url": "https://www.larimer.org/"
       },
       {
-        "name": "Otter Products (Fort Collins)",
-        "url": "https://www.otterproducts.com/"
+        "name": "Otter Products (Fort Collins)"
       },
       {
         "name": "Woodward Inc. (Fort Collins)",
@@ -2359,8 +1908,7 @@
       }
     ],
     "_employers_source": {
-      "label": "NoCo Economic Development + CSU",
-      "url": "https://www.nocorea.com/"
+      "label": "NoCo Economic Development + CSU"
     }
   },
   "county:08071": {
@@ -2371,7 +1919,6 @@
     "housingAuthority": [
       {
         "name": "Trinidad Housing Authority",
-        "contact": "kadams@trinidadhousing.gov",
         "totalUnits": 198,
         "hudCode": "CO005",
         "stateAuditorId": "7352",
@@ -2396,8 +1943,7 @@
       }
     ],
     "housingLead": {
-      "name": "City of Trinidad Community Development",
-      "url": "https://www.trinidadco.com/community-development"
+      "name": "City of Trinidad Community Development"
     }
   },
   "county:08073": {
@@ -2447,40 +1993,23 @@
         "legalCheck": "2026-10-22"
       }
     ],
-    "advocacy": [
-      {
-        "name": "NE Colorado Health (housing-adjacent services)",
-        "url": "https://www.google.com/search?q=%22NE%20Colorado%20Health%20(housing-adjacent%20services)%22%20Colorado"
-      }
-    ],
     "housingLead": {
-      "name": "City of Sterling Community Development",
-      "url": "https://www.google.com/search?q=%22City%20of%20Sterling%20Community%20Development%22%20Colorado"
+      "name": "City of Sterling Community Development"
     }
   },
   "county:08079": {
     "prop123": {
       "status": "Not committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
-    },
-    "housingAuthority": [],
-    "advocacy": [
-      {
-        "name": "San Luis Valley Housing Coalition",
-        "url": "https://www.google.com/search?q=%22San%20Luis%20Valley%20Housing%20Coalition%22%20Colorado"
-      }
-    ]
+    }
   },
   "county:08081": {
     "prop123": {
       "status": "Not committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
     },
-    "housingAuthority": [],
-    "advocacy": [],
     "housingLead": {
-      "name": "Moffat County Housing",
-      "url": "https://www.moffatcounty.net/departments/housing/"
+      "name": "Moffat County Housing"
     }
   },
   "county:08083": {
@@ -2491,7 +2020,6 @@
     "housingAuthority": [
       {
         "name": "Housing Authority of the County of Montezuma",
-        "contact": "accounting@mc-ha.org",
         "totalUnits": 31,
         "hudCode": "CO079",
         "stateAuditorId": "7328",
@@ -2522,8 +2050,7 @@
         "url": "https://www.cortez.k12.co.us/"
       },
       {
-        "name": "Montezuma County Government",
-        "url": "https://www.co.montezuma.co.us/"
+        "name": "Montezuma County Government"
       },
       {
         "name": "City of Cortez",
@@ -2556,32 +2083,11 @@
       {
         "name": "Housing Resources of Western Colorado",
         "url": "https://hrwc.net/"
-      },
-      {
-        "name": "Montrose County Human Services",
-        "url": "https://www.google.com/search?q=%22Montrose%20County%20Human%20Services%22%20Colorado"
       }
     ],
     "housingLead": {
-      "name": "Montrose County Housing Authority",
-      "url": "https://www.google.com/search?q=%22Montrose%20County%20Housing%20Authority%22%20Colorado"
+      "name": "Montrose County Housing Authority"
     },
-    "housingPlans": [
-      {
-        "name": "Montrose County Comprehensive Plan (Housing)",
-        "type": "Comprehensive Plan",
-        "year": 2020,
-        "url": "https://www.google.com/search?q=%22Montrose%20County%20Comprehensive%20Plan%20(Housing)%22%20Colorado"
-      }
-    ],
-    "contacts": [
-      {
-        "name": "Montrose County Planning & Development Director",
-        "title": "Planning Director",
-        "jurisdiction": "Montrose County",
-        "url": "https://www.google.com/search?q=%22Montrose%20County%20Planning%20%26%20Development%20Director%22%20Colorado"
-      }
-    ],
     "majorEmployers": [
       {
         "name": "Montrose Regional Health",
@@ -2613,7 +2119,6 @@
     "housingAuthority": [
       {
         "name": "Fort Morgan Housing Authority",
-        "contact": "nancy@fmhousing.net",
         "totalUnits": 86,
         "hudCode": "CO011",
         "stateAuditorId": "7270",
@@ -2621,22 +2126,14 @@
       },
       {
         "name": "Housing Authority of the City of Brush",
-        "contact": "brushhousing@brushhousing.com",
         "totalUnits": 30,
         "hudCode": "CO044",
         "stateAuditorId": "7226",
         "legalCheck": "2026-10-22"
       }
     ],
-    "advocacy": [
-      {
-        "name": "NE Colorado Health (housing services)",
-        "url": "https://www.google.com/search?q=%22NE%20Colorado%20Health%20(housing%20services)%22%20Colorado"
-      }
-    ],
     "housingLead": {
-      "name": "Morgan County Housing Authority",
-      "url": "https://www.morgancounty.com/housing-authority"
+      "name": "Morgan County Housing Authority"
     }
   },
   "county:08089": {
@@ -2677,10 +2174,6 @@
       {
         "name": "Catholic Charities of Southern Colorado",
         "url": "https://ccsoco.org/"
-      },
-      {
-        "name": "Arkansas Valley Resource Center",
-        "url": "https://www.google.com/search?q=%22Arkansas%20Valley%20Resource%20Center%22%20Colorado"
       }
     ]
   },
@@ -2689,7 +2182,6 @@
       "status": "Not committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
     },
-    "housingAuthority": [],
     "advocacy": [
       {
         "name": "Housing Resources of Western Colorado",
@@ -2702,27 +2194,10 @@
       "status": "Not committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
     },
-    "housingAuthority": [],
     "advocacy": [
       {
         "name": "Foothills United Way",
         "url": "https://www.foothillsunitedway.org/"
-      }
-    ],
-    "housingPlans": [
-      {
-        "name": "Park County Comprehensive Plan (Housing Chapter)",
-        "type": "Comprehensive Plan",
-        "year": 2020,
-        "url": "https://www.google.com/search?q=%22Park%20County%20Comprehensive%20Plan%20(Housing%20Chapter)%22%20Colorado"
-      }
-    ],
-    "contacts": [
-      {
-        "name": "Park County Planning Director",
-        "title": "Planning Director",
-        "jurisdiction": "Park County",
-        "url": "https://www.google.com/search?q=%22Park%20County%20Planning%20Director%22%20Colorado"
       }
     ]
   },
@@ -2734,7 +2209,6 @@
     "housingAuthority": [
       {
         "name": "Housing Authority of the Town of Haxtun",
-        "contact": "haxtunha@haxtuntel.net",
         "totalUnits": 22,
         "hudCode": "CO017",
         "stateAuditorId": "7286",
@@ -2746,12 +2220,6 @@
         "hudCode": "CO023",
         "stateAuditorId": "7290",
         "legalCheck": "2026-10-22"
-      }
-    ],
-    "advocacy": [
-      {
-        "name": "NE Colorado Health",
-        "url": "https://www.google.com/search?q=%22NE%20Colorado%20Health%22%20Colorado"
       }
     ]
   },
@@ -2786,38 +2254,17 @@
       "name": "Aspen/Pitkin County Housing Authority",
       "url": "https://www.apcha.org/"
     },
-    "housingPlans": [
-      {
-        "name": "Aspen/Pitkin County Housing Needs Assessment",
-        "type": "HNA",
-        "year": 2022,
-        "url": "https://www.google.com/search?q=%22Aspen%2FPitkin%20County%20Housing%20Needs%20Assessment%22%20Colorado"
-      },
-      {
-        "name": "Pitkin County Comprehensive Plan (Housing)",
-        "type": "Comprehensive Plan",
-        "year": 2019,
-        "url": "https://www.google.com/search?q=%22Pitkin%20County%20Comprehensive%20Plan%20(Housing)%22%20Colorado"
-      }
-    ],
     "contacts": [
       {
         "name": "Aspen/Pitkin County Housing Authority Director",
         "title": "Housing Director",
         "jurisdiction": "Aspen/Pitkin County",
         "url": "https://www.apcha.org/"
-      },
-      {
-        "name": "Pitkin County Community Development Director",
-        "title": "Community Development Director",
-        "jurisdiction": "Pitkin County",
-        "url": "https://www.google.com/search?q=%22Pitkin%20County%20Community%20Development%20Director%22%20Colorado"
       }
     ],
     "majorEmployers": [
       {
         "name": "Aspen Skiing Company",
-        "url": "https://www.aspensnowmass.com/about-aspen-snowmass/jobs",
         "note": "Largest single employer in Pitkin (~3,500 seasonal, ~1,200 year-round)",
         "workforce_housing_url": "https://www.aspensnowmass.com/about-aspen-snowmass/jobs/employee-housing"
       },
@@ -2857,7 +2304,6 @@
     "housingAuthority": [
       {
         "name": "Housing Authority of the City of Lamar",
-        "contact": "executivedirector@lamarhousing.org",
         "totalUnits": 30,
         "hudCode": "CO006",
         "stateAuditorId": "7310",
@@ -2900,7 +2346,6 @@
         "name": "Pueblo Housing Authority",
         "hudCode": "CO002",
         "stateAuditorId": "7336",
-        "contact": "steven.trujillo@hapueblo.org",
         "totalUnits": 729,
         "legalCheck": "2026-10-22"
       }
@@ -2909,60 +2354,31 @@
       {
         "name": "Catholic Charities of Southern Colorado",
         "url": "https://ccsoco.org/"
-      },
-      {
-        "name": "Pueblo Rescue Mission",
-        "url": "https://www.google.com/search?q=%22Pueblo%20Rescue%20Mission%22%20Colorado"
-      },
-      {
-        "name": "Habitat for Humanity Pueblo",
-        "url": "https://www.google.com/search?q=%22Habitat%20for%20Humanity%20Pueblo%22%20Colorado"
-      },
-      {
-        "name": "Arkansas Valley Resource Center (AVRC)",
-        "url": "https://www.google.com/search?q=%22Arkansas%20Valley%20Resource%20Center%20(AVRC)%22%20Colorado"
       }
     ],
     "housingLead": {
-      "name": "City of Pueblo — Development Services",
-      "url": "https://www.google.com/search?q=%22City%20of%20Pueblo%20%E2%80%94%20Development%20Services%22%20Colorado"
+      "name": "City of Pueblo — Development Services"
     },
     "housingPlans": [
       {
         "name": "Pueblo County Comprehensive Development Plan (Housing)",
         "type": "Comprehensive Plan",
-        "year": 2021,
-        "url": "https://www.pueblocounty.us/departments/planning-and-zoning/comprehensive-development-plan"
-      },
-      {
-        "name": "City of Pueblo Housing Needs Assessment",
-        "type": "HNA",
-        "year": 2022,
-        "url": "https://www.google.com/search?q=%22City%20of%20Pueblo%20Housing%20Needs%20Assessment%22%20Colorado"
+        "year": 2021
       }
     ],
     "contacts": [
       {
         "name": "Pueblo County Planning Director",
         "title": "Planning Director",
-        "jurisdiction": "Pueblo County",
-        "url": "https://www.pueblocounty.us/departments/planning-and-zoning"
-      },
-      {
-        "name": "City of Pueblo Community Development Director",
-        "title": "Community Development Director",
-        "jurisdiction": "City of Pueblo",
-        "url": "https://www.google.com/search?q=%22City%20of%20Pueblo%20Community%20Development%20Director%22%20Colorado"
+        "jurisdiction": "Pueblo County"
       }
     ],
     "majorEmployers": [
       {
-        "name": "EVRAZ Rocky Mountain Steel",
-        "url": "https://www.evrazna.com/"
+        "name": "EVRAZ Rocky Mountain Steel"
       },
       {
-        "name": "Parkview Medical Center",
-        "url": "https://www.parkviewmc.com/"
+        "name": "Parkview Medical Center"
       },
       {
         "name": "Centura St. Mary-Corwin",
@@ -3001,24 +2417,15 @@
         "stateAuditorId": "7326",
         "legalCheck": "2026-10-22"
       }
-    ],
-    "advocacy": []
+    ]
   },
   "county:08105": {
     "prop123": {
       "status": "Committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
     },
-    "housingAuthority": [],
-    "advocacy": [
-      {
-        "name": "San Luis Valley Housing Coalition",
-        "url": "https://www.google.com/search?q=%22San%20Luis%20Valley%20Housing%20Coalition%22%20Colorado"
-      }
-    ],
     "housingLead": {
-      "name": "Rio Grande County Housing Authority",
-      "url": "https://www.riograndecounty.org/departments/housing-authority"
+      "name": "Rio Grande County Housing Authority"
     }
   },
   "county:08107": {
@@ -3044,44 +2451,9 @@
         "legalCheck": "2026-10-22"
       }
     ],
-    "advocacy": [
-      {
-        "name": "Yampa Valley Housing Authority",
-        "url": "https://www.google.com/search?q=%22Yampa%20Valley%20Housing%20Authority%22%20Colorado"
-      }
-    ],
     "housingLead": {
-      "name": "Routt County Housing Authority",
-      "url": "https://www.google.com/search?q=%22Routt%20County%20Housing%20Authority%22%20Colorado"
+      "name": "Routt County Housing Authority"
     },
-    "housingPlans": [
-      {
-        "name": "Routt County Regional Housing Needs Assessment",
-        "type": "HNA",
-        "year": 2021,
-        "url": "https://www.google.com/search?q=%22Routt%20County%20Regional%20Housing%20Needs%20Assessment%22%20Colorado"
-      },
-      {
-        "name": "Steamboat Springs Housing Action Plan",
-        "type": "Housing Action Plan",
-        "year": 2022,
-        "url": "https://www.google.com/search?q=%22Steamboat%20Springs%20Housing%20Action%20Plan%22%20Colorado"
-      }
-    ],
-    "contacts": [
-      {
-        "name": "Routt County Community Development Director",
-        "title": "Community Development Director",
-        "jurisdiction": "Routt County",
-        "url": "https://www.google.com/search?q=%22Routt%20County%20Community%20Development%20Director%22%20Colorado"
-      },
-      {
-        "name": "Steamboat Springs Planning Director",
-        "title": "Planning Director",
-        "jurisdiction": "City of Steamboat Springs",
-        "url": "https://www.google.com/search?q=%22Steamboat%20Springs%20Planning%20Director%22%20Colorado"
-      }
-    ],
     "majorEmployers": [
       {
         "name": "Steamboat Ski & Resort Corp (Alterra Mountain Co)",
@@ -3093,8 +2465,7 @@
         "url": "https://www.uchealth.org/"
       },
       {
-        "name": "Steamboat Springs School District",
-        "url": "https://www.ssrsd.org/"
+        "name": "Steamboat Springs School District"
       },
       {
         "name": "City of Steamboat Springs",
@@ -3106,8 +2477,7 @@
       }
     ],
     "_employers_source": {
-      "label": "Yampa Valley Economic Development + Steamboat Ski Resort",
-      "url": "https://www.yampavalley.info/"
+      "label": "Yampa Valley Economic Development + Steamboat Ski Resort"
     }
   },
   "county:08109": {
@@ -3123,12 +2493,6 @@
         "stateAuditorId": "7232",
         "legalCheck": "2026-10-22"
       }
-    ],
-    "advocacy": [
-      {
-        "name": "San Luis Valley Housing Coalition",
-        "url": "https://www.google.com/search?q=%22San%20Luis%20Valley%20Housing%20Coalition%22%20Colorado"
-      }
     ]
   },
   "county:08111": {
@@ -3141,12 +2505,6 @@
         "name": "Silverton Housing Authority",
         "stateAuditorId": "7329",
         "legalCheck": "2026-10-22"
-      }
-    ],
-    "advocacy": [
-      {
-        "name": "Manna Inc. (SW Colorado region)",
-        "url": "https://www.google.com/search?q=%22Manna%20Inc.%20(SW%20Colorado%20region)%22%20Colorado"
       }
     ]
   },
@@ -3163,15 +2521,8 @@
         "legalCheck": "2026-10-22"
       }
     ],
-    "advocacy": [
-      {
-        "name": "Manna Inc. (SW Colorado)",
-        "url": "https://www.google.com/search?q=%22Manna%20Inc.%20(SW%20Colorado)%22%20Colorado"
-      }
-    ],
     "housingLead": {
-      "name": "Telluride Housing Authority",
-      "url": "https://www.google.com/search?q=%22Telluride%20Housing%20Authority%22%20Colorado"
+      "name": "Telluride Housing Authority"
     },
     "housingPlans": [
       {
@@ -3181,22 +2532,13 @@
         "url": "https://www.sanmiguelcountyco.gov/196/Housing"
       }
     ],
-    "contacts": [
-      {
-        "name": "San Miguel County Community Development Director",
-        "title": "Community Development Director",
-        "jurisdiction": "San Miguel County",
-        "url": "https://www.google.com/search?q=%22San%20Miguel%20County%20Community%20Development%20Director%22%20Colorado"
-      }
-    ],
     "majorEmployers": [
       {
         "name": "Telluride Ski Resort",
         "url": "https://www.tellurideskiresort.com/"
       },
       {
-        "name": "Town of Telluride",
-        "url": "https://www.telluride-co.gov/"
+        "name": "Town of Telluride"
       },
       {
         "name": "Mountain Village (resort + town gov)",
@@ -3224,17 +2566,10 @@
     "housingAuthority": [
       {
         "name": "Julesburg Housing Authority",
-        "contact": "julehous@julesburgha.com",
         "totalUnits": 52,
         "hudCode": "CO021",
         "stateAuditorId": "7300",
         "legalCheck": "2026-10-22"
-      }
-    ],
-    "advocacy": [
-      {
-        "name": "NE Colorado Health",
-        "url": "https://www.google.com/search?q=%22NE%20Colorado%20Health%22%20Colorado"
       }
     ]
   },
@@ -3251,44 +2586,9 @@
         "legalCheck": "2026-10-22"
       }
     ],
-    "advocacy": [
-      {
-        "name": "Summit County Human Services",
-        "url": "https://www.google.com/search?q=%22Summit%20County%20Human%20Services%22%20Colorado"
-      }
-    ],
     "housingLead": {
-      "name": "Summit County Housing Authority",
-      "url": "https://www.google.com/search?q=%22Summit%20County%20Housing%20Authority%22%20Colorado"
+      "name": "Summit County Housing Authority"
     },
-    "housingPlans": [
-      {
-        "name": "Summit County Housing Needs Assessment",
-        "type": "HNA",
-        "year": 2023,
-        "url": "https://www.google.com/search?q=%22Summit%20County%20Housing%20Needs%20Assessment%22%20Colorado"
-      },
-      {
-        "name": "Summit County Master Plan (Housing Chapter)",
-        "type": "Comprehensive Plan",
-        "year": 2021,
-        "url": "https://www.google.com/search?q=%22Summit%20County%20Master%20Plan%20(Housing%20Chapter)%22%20Colorado"
-      }
-    ],
-    "contacts": [
-      {
-        "name": "Summit County Housing Director",
-        "title": "Housing Director",
-        "jurisdiction": "Summit County",
-        "url": "https://www.google.com/search?q=%22Summit%20County%20Housing%20Director%22%20Colorado"
-      },
-      {
-        "name": "Summit County Planning Director",
-        "title": "Planning Director",
-        "jurisdiction": "Summit County",
-        "url": "https://www.google.com/search?q=%22Summit%20County%20Planning%20Director%22%20Colorado"
-      }
-    ],
     "majorEmployers": [
       {
         "name": "Vail Resorts (Breckenridge + Keystone)",
@@ -3326,7 +2626,6 @@
       "status": "Committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
     },
-    "housingAuthority": [],
     "advocacy": [
       {
         "name": "Pikes Peak United Way",
@@ -3338,25 +2637,8 @@
       }
     ],
     "housingLead": {
-      "name": "Teller County Housing Authority",
-      "url": "https://www.google.com/search?q=%22Teller%20County%20Housing%20Authority%22%20Colorado"
-    },
-    "housingPlans": [
-      {
-        "name": "Teller County Comprehensive Plan (Housing Chapter)",
-        "type": "Comprehensive Plan",
-        "year": 2019,
-        "url": "https://www.google.com/search?q=%22Teller%20County%20Comprehensive%20Plan%20(Housing%20Chapter)%22%20Colorado"
-      }
-    ],
-    "contacts": [
-      {
-        "name": "Teller County Planning Director",
-        "title": "Planning Director",
-        "jurisdiction": "Teller County",
-        "url": "https://www.google.com/search?q=%22Teller%20County%20Planning%20Director%22%20Colorado"
-      }
-    ]
+      "name": "Teller County Housing Authority"
+    }
   },
   "county:08121": {
     "prop123": {
@@ -3374,12 +2656,6 @@
         "stateAuditorId": "7204",
         "legalCheck": "2026-10-22"
       }
-    ],
-    "advocacy": [
-      {
-        "name": "NE Colorado Health",
-        "url": "https://www.google.com/search?q=%22NE%20Colorado%20Health%22%20Colorado"
-      }
     ]
   },
   "county:08123": {
@@ -3392,13 +2668,11 @@
         "name": "Greeley Housing Authority",
         "hudCode": "CO035",
         "stateAuditorId": "7282",
-        "contact": "Vincent@Greeley-WeldHA.org",
         "totalUnits": 86,
         "legalCheck": "2026-10-22"
       },
       {
         "name": "Housing Authority of Weld County",
-        "contact": "Vincent@Greeley-WeldHA.org",
         "totalUnits": 433,
         "hudCode": "CO090",
         "legalCheck": "2026-10-22"
@@ -3413,7 +2687,6 @@
       },
       {
         "name": "Housing Authority of the City of Fort Lupton",
-        "contact": "info@FTLhousing.org",
         "totalUnits": 50,
         "hudCode": "CO029",
         "stateAuditorId": "7268",
@@ -3454,10 +2727,6 @@
     ],
     "advocacy": [
       {
-        "name": "Neighbor to Neighbor (Larimer/Weld)",
-        "url": "https://www.google.com/search?q=%22Neighbor%20to%20Neighbor%20(Larimer%2FWeld)%22%20Colorado"
-      },
-      {
         "name": "Weld Food Bank (housing stability programs)",
         "url": "https://www.weldfoodbank.org/"
       },
@@ -3467,8 +2736,7 @@
       }
     ],
     "housingLead": {
-      "name": "Weld County Housing Services",
-      "url": "https://www.google.com/search?q=%22Weld%20County%20Housing%20Services%22%20Colorado"
+      "name": "Weld County Housing Services"
     },
     "housingPlans": [
       {
@@ -3476,12 +2744,6 @@
         "type": "Comprehensive Plan",
         "year": 2020,
         "url": "https://www.weldgov.com/departments/planning_and_zoning/comprehensive_plan"
-      },
-      {
-        "name": "City of Greeley Housing Action Plan",
-        "type": "Housing Action Plan",
-        "year": 2022,
-        "url": "https://www.google.com/search?q=%22City%20of%20Greeley%20Housing%20Action%20Plan%22%20Colorado"
       }
     ],
     "contacts": [
@@ -3490,12 +2752,6 @@
         "title": "Planning Director",
         "jurisdiction": "Weld County",
         "url": "https://www.weldgov.com/departments/planning_and_zoning"
-      },
-      {
-        "name": "Greeley Community Development Director",
-        "title": "Community Development Director",
-        "jurisdiction": "City of Greeley",
-        "url": "https://www.google.com/search?q=%22Greeley%20Community%20Development%20Director%22%20Colorado"
       }
     ],
     "majorEmployers": [
@@ -3546,7 +2802,6 @@
     "housingAuthority": [
       {
         "name": "Housing Authority of the City of Wray",
-        "contact": "wrayven@vistabeam.com",
         "totalUnits": 41,
         "hudCode": "CO022",
         "stateAuditorId": "7362",
@@ -3557,12 +2812,6 @@
         "totalUnits": 50,
         "hudCode": "CO009",
         "legalCheck": "2026-10-22"
-      }
-    ],
-    "advocacy": [
-      {
-        "name": "NE Colorado Health",
-        "url": "https://www.google.com/search?q=%22NE%20Colorado%20Health%22%20Colorado"
       }
     ]
   },
@@ -3575,8 +2824,7 @@
       "link": "https://cdola.colorado.gov/commitment-filings"
     },
     "housingLead": {
-      "name": "Denver Department of Housing Stability (HOST)",
-      "url": "https://www.google.com/search?q=%22Denver%20Department%20of%20Housing%20Stability%20(HOST)%22%20Colorado"
+      "name": "Denver Department of Housing Stability (HOST)"
     },
     "housingAuthority": [
       {
@@ -3586,20 +2834,6 @@
         "hudCode": "CO001",
         "stateAuditorId": "7248",
         "legalCheck": "2026-10-22"
-      }
-    ],
-    "housingPlans": [
-      {
-        "type": "Housing Plan",
-        "year": 2022,
-        "name": "Housing An Inclusive Denver 5-year strategic plan",
-        "url": "https://www.google.com/search?q=%22Housing%20An%20Inclusive%20Denver%205-year%20strategic%20plan%22%20Colorado"
-      },
-      {
-        "type": "Comprehensive Plan",
-        "year": 2040,
-        "name": "Comprehensive Plan 2040 + Housing Element",
-        "url": "https://www.google.com/search?q=%22Comprehensive%20Plan%202040%20%2B%20Housing%20Element%22%20Colorado"
       }
     ],
     "advocacy": [
@@ -3653,14 +2887,12 @@
   },
   "place:0807850": {
     "council_agenda_url": "https://bouldercolorado.gov/government/city-council",
-    "planning_commission_url": "https://bouldercolorado.gov/government/planning-board",
     "prop123": {
       "status": "Committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
     },
     "housingLead": {
-      "name": "City of Boulder Housing & Human Services",
-      "url": "https://www.google.com/search?q=%22City%20of%20Boulder%20Housing%20%26%20Human%20Services%22%20Colorado"
+      "name": "City of Boulder Housing & Human Services"
     },
     "housingAuthority": [
       {
@@ -3670,20 +2902,6 @@
         "hudCode": "CO016",
         "stateAuditorId": "7224",
         "legalCheck": "2026-10-22"
-      }
-    ],
-    "housingPlans": [
-      {
-        "type": "Comprehensive Plan",
-        "year": 2020,
-        "name": "Boulder Valley Comprehensive Plan",
-        "url": "https://www.google.com/search?q=%22Boulder%20Valley%20Comprehensive%20Plan%22%20Colorado"
-      },
-      {
-        "type": "Housing Strategy",
-        "year": 2017,
-        "name": "Middle Income Housing Strategy",
-        "url": "https://www.google.com/search?q=%22Middle%20Income%20Housing%20Strategy%22%20Colorado"
       }
     ],
     "advocacy": [
@@ -3736,19 +2954,19 @@
     ]
   },
   "place:0804000": {
-    "council_agenda_url": "https://www.auroragov.org/AgendaCenter",
+    "council_agenda_url": "https://www.auroragov.org/city_hall/mayor___city_council/council_meetings",
     "prop123": {
       "status": "Committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
     },
     "housingLead": {
       "name": "Aurora Housing Authority",
-      "url": "https://www.aurora-housing.com/"
+      "url": "https://www.auroragov.org/city_hall/authorities"
     },
     "housingAuthority": [
       {
         "name": "Aurora Housing Authority",
-        "url": "https://www.aurora-housing.com/",
+        "url": "https://www.auroragov.org/city_hall/authorities",
         "hudCode": "CO052",
         "legalCheck": "2026-10-22"
       }
@@ -3813,14 +3031,6 @@
         "legalCheck": "2026-10-22"
       }
     ],
-    "housingPlans": [
-      {
-        "type": "Housing Strategy",
-        "year": 2021,
-        "name": "Housing Strategic Plan",
-        "url": "https://www.google.com/search?q=%22Housing%20Strategic%20Plan%22%20Colorado"
-      }
-    ],
     "advocacy": [
       {
         "name": "Neighbor to Neighbor",
@@ -3850,8 +3060,7 @@
         "url": "https://www.uchealth.org/"
       },
       {
-        "name": "Otter Products",
-        "url": "https://www.otterproducts.com/"
+        "name": "Otter Products"
       },
       {
         "name": "Anheuser-Busch (Fort Collins)",
@@ -3913,8 +3122,7 @@
         "url": "https://www.usafa.edu/"
       },
       {
-        "name": "Peterson + Schriever Space Force Bases",
-        "url": "https://www.peterson-schriever.spaceforce.mil/"
+        "name": "Peterson + Schriever Space Force Bases"
       },
       {
         "name": "UCHealth Memorial Hospital",
@@ -3969,18 +3177,15 @@
       "url": "https://www.pueblod60.org/"
     },
     "hospital": {
-      "name": "Parkview Medical Center · Centura St. Mary-Corwin",
-      "url": "https://www.parkviewmc.com/"
+      "name": "Parkview Medical Center · Centura St. Mary-Corwin"
     },
     "majorEmployers": [
       {
         "name": "EVRAZ Rocky Mountain Steel",
-        "url": "https://www.evrazna.com/",
         "note": "Historic steel mill; still one of the largest manufacturers in CO"
       },
       {
-        "name": "Parkview Medical Center",
-        "url": "https://www.parkviewmc.com/"
+        "name": "Parkview Medical Center"
       },
       {
         "name": "Centura St. Mary-Corwin",
@@ -4001,16 +3206,15 @@
     ]
   },
   "place:0832155": {
-    "council_agenda_url": "https://greeleygov.com/services/agendas-and-minutes",
-    "planning_commission_url": "https://greeleygov.com/services/agendas-and-minutes",
+    "council_agenda_url": "https://greeleyco.portal.civicclerk.com/",
+    "planning_commission_url": "https://greeleyco.portal.civicclerk.com/",
     "planning_commission_note": "Planning Commission agendas are listed on the same City of Greeley Agendas & Minutes page — filter by board",
     "prop123": {
       "status": "Committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
     },
     "housingLead": {
-      "name": "City of Greeley Community Development",
-      "url": "https://www.google.com/search?q=%22City%20of%20Greeley%20Community%20Development%22%20Colorado"
+      "name": "City of Greeley Community Development"
     },
     "housingAuthority": [
       {
@@ -4018,12 +3222,6 @@
         "hudCode": "CO035",
         "stateAuditorId": "7282",
         "legalCheck": "2026-10-22"
-      }
-    ],
-    "advocacy": [
-      {
-        "name": "Catholic Charities of Northern Colorado",
-        "url": "https://www.google.com/search?q=%22Catholic%20Charities%20of%20Northern%20Colorado%22%20Colorado"
       }
     ],
     "schoolDistrict": {
@@ -4059,7 +3257,7 @@
     ]
   },
   "place:0845970": {
-    "council_agenda_url": "https://www.longmontcolorado.gov/AgendaCenter",
+    "council_agenda_url": "https://longmont.primegov.com/public/portal",
     "prop123": {
       "status": "Committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
@@ -4115,8 +3313,7 @@
     ]
   },
   "place:0846465": {
-    "council_agenda_url": "https://www.lovgov.org/AgendaCenter",
-    "planning_commission_url": "https://www.lovgov.org/AgendaCenter",
+    "council_agenda_url": "https://www.lovgov.org/city-government/city-council/city-council-meetings",
     "planning_commission_note": "Planning Commission items appear in the same Civic Plus AgendaCenter — filter by board/category",
     "prop123": {
       "status": "Committed",
@@ -4170,19 +3367,16 @@
     ]
   },
   "place:0843000": {
-    "council_agenda_url": "https://www.lakewood.org/AgendaCenter",
     "prop123": {
       "status": "Committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
     },
     "housingLead": {
-      "name": "Lakewood Community Resources",
-      "url": "https://www.lakewood.org/Government/Departments/Community-Resources"
+      "name": "Lakewood Community Resources"
     },
     "housingAuthority": [
       {
         "name": "Metro West Housing Solutions",
-        "url": "https://mwhsolutions.org/",
         "hudCode": "CO049",
         "stateAuditorId": "7308",
         "legalCheck": "2026-10-22"
@@ -4213,7 +3407,6 @@
       },
       {
         "name": "Federal Center (CO)",
-        "url": "https://www.gsa.gov/property/property-and-real-estate-policy/federal-property-disposal/buildings-and-real-estate/federal-buildings/denver-federal-center",
         "note": "Major federal civilian employer (USGS, BLM, etc.)"
       },
       {
@@ -4223,16 +3416,15 @@
     ]
   },
   "place:0822035": {
-    "council_agenda_url": "https://www.durangoco.gov/AgendaCenter",
-    "planning_commission_url": "https://www.durangoco.gov/AgendaCenter",
+    "council_agenda_url": "https://www.durangoco.gov/146/Agendas-Minutes",
+    "planning_commission_url": "https://www.durangoco.gov/146/Agendas-Minutes",
     "planning_commission_note": "Planning Commission items appear in the same Civic Plus AgendaCenter — filter by board/category",
     "prop123": {
       "status": "Committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
     },
     "housingLead": {
-      "name": "City of Durango Community Development",
-      "url": "https://www.google.com/search?q=%22City%20of%20Durango%20Community%20Development%22%20Colorado"
+      "name": "City of Durango Community Development"
     },
     "housingAuthority": [
       {
@@ -4283,26 +3475,6 @@
       }
     ]
   },
-  "place:0874090": {
-    "prop123": {
-      "status": "Committed",
-      "link": "https://cdola.colorado.gov/commitment-filings",
-      "fast_track": true
-    },
-    "housingLead": {
-      "name": "Yampa Valley Housing Authority",
-      "url": "https://yvha.org/"
-    },
-    "housingAuthority": [
-      {
-        "name": "Yampa Valley Housing Authority (YVHA)",
-        "url": "https://yvha.org/",
-        "stateAuditorId": "7355",
-        "legalCheck": "2026-10-22"
-      }
-    ],
-    "notes": "Resort/workforce market. YVHA is a multi-jurisdiction authority covering Steamboat + Routt County. Strong commitment to deed-restricted workforce housing."
-  },
   "place:0853395": {
     "council_agenda_url": "https://www.newcastlecolorado.org/AgendaCenter",
     "prop123": {
@@ -4319,14 +3491,6 @@
         "hudCode": "CO095",
         "stateAuditorId": "7274",
         "legalCheck": "2026-10-22"
-      }
-    ],
-    "housingPlans": [
-      {
-        "type": "Comprehensive Plan",
-        "year": 2019,
-        "name": "Town of New Castle Comprehensive Plan",
-        "url": "https://www.google.com/search?q=%22Town+of+New+Castle%22+Colorado+%22comprehensive+plan%22"
       }
     ],
     "advocacy": [
@@ -4375,8 +3539,7 @@
       "link": "https://cdola.colorado.gov/commitment-filings"
     },
     "housingLead": {
-      "name": "Arvada Housing Authority",
-      "url": "https://www.google.com/search?q=%22Arvada%20Housing%20Authority%22%20Colorado"
+      "name": "Arvada Housing Authority"
     },
     "schoolDistrict": {
       "name": "Jefferson County Public Schools",
@@ -4393,8 +3556,7 @@
         "url": "https://www.molsoncoors.com/"
       },
       {
-        "name": "Olde Town Arvada employers",
-        "url": "https://www.google.com/search?q=Olde%20Town%20Arvada%20Colorado%20employers"
+        "name": "Olde Town Arvada employers"
       }
     ]
   },
@@ -4418,7 +3580,6 @@
     "majorEmployers": [
       {
         "name": "Aspen Skiing Company",
-        "url": "https://www.aspensnowmass.com/about-aspen-snowmass/jobs",
         "note": "Headline resort employer; runs employee housing program",
         "workforce_housing_url": "https://www.aspensnowmass.com/about-aspen-snowmass/jobs/employee-housing"
       },
@@ -4462,8 +3623,7 @@
   "place:0871755": {
     "name": "Snowmass Village",
     "housingLead": {
-      "name": "Snowmass Village Community Development / Housing",
-      "url": "https://www.google.com/search?q=Snowmass%20Village%20Colorado%20community%20development%20OR%20housing"
+      "name": "Snowmass Village Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Aspen School District (RE-1)",
@@ -4484,8 +3644,7 @@
         "url": "https://www.tosv.com/"
       },
       {
-        "name": "Snowmass Village Resort hotels",
-        "url": "https://www.google.com/search?q=Snowmass%20Village%20hotels%20resort%20jobs"
+        "name": "Snowmass Village Resort hotels"
       }
     ]
   },
@@ -4493,8 +3652,7 @@
     "name": "Basalt",
     "council_agenda_url": "https://www.basalt.net/AgendaCenter",
     "housingLead": {
-      "name": "Basalt Community Development / Housing",
-      "url": "https://www.google.com/search?q=Basalt%20Colorado%20community%20development%20OR%20housing"
+      "name": "Basalt Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Roaring Fork RE-1 School District",
@@ -4525,8 +3683,8 @@
   },
   "place:0812045": {
     "name": "Carbondale",
-    "council_agenda_url": "https://www.carbondalegov.org/AgendaCenter",
-    "planning_commission_url": "https://www.carbondalegov.org/AgendaCenter",
+    "council_agenda_url": "https://carbondalegov.diligent.community/Portal/MeetingTypeList.aspx",
+    "planning_commission_url": "https://www.carbondalegov.org/government/boards_&_commissions/planning_and_zoning_commission/index.php",
     "planning_commission_note": "Planning & Zoning Commission items appear in the same Civic Plus AgendaCenter — filter by board/category",
     "housingLead": {
       "name": "Carbondale Community Development / Housing",
@@ -4565,8 +3723,7 @@
     "planning_commission_url": "https://www.gwsco.gov/AgendaCenter",
     "planning_commission_note": "Planning & Zoning Commission items appear in the same Civic Plus AgendaCenter — filter by board/category",
     "housingLead": {
-      "name": "Glenwood Springs Community Development / Housing",
-      "url": "https://www.google.com/search?q=%22Glenwood%20Springs%20Community%20Development%20%2F%20Housing%22%20Colorado"
+      "name": "Glenwood Springs Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Roaring Fork RE-1 School District",
@@ -4601,8 +3758,7 @@
     "name": "Rifle",
     "council_agenda_url": "https://www.rifleco.org/AgendaCenter",
     "housingLead": {
-      "name": "Rifle Community Development / Housing",
-      "url": "https://www.google.com/search?q=Rifle%20Colorado%20community%20development%20OR%20housing"
+      "name": "Rifle Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Garfield Re-2 School District",
@@ -4638,8 +3794,7 @@
   "place:0870195": {
     "name": "Silt",
     "housingLead": {
-      "name": "Silt Community Development / Housing",
-      "url": "https://www.google.com/search?q=Silt%20Colorado%20community%20development%20OR%20housing"
+      "name": "Silt Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Garfield Re-2 School District",
@@ -4667,8 +3822,7 @@
   "place:0857400": {
     "name": "Parachute",
     "housingLead": {
-      "name": "Parachute Community Development / Housing",
-      "url": "https://www.google.com/search?q=Parachute%20Colorado%20community%20development%20OR%20housing"
+      "name": "Parachute Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Garfield 16 School District",
@@ -4696,8 +3850,7 @@
   "place:0805120": {
     "name": "Battlement Mesa",
     "housingLead": {
-      "name": "Battlement Mesa Community Development / Housing",
-      "url": "https://www.google.com/search?q=Battlement%20Mesa%20Colorado%20community%20development%20OR%20housing"
+      "name": "Battlement Mesa Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Garfield 16 School District",
@@ -4766,8 +3919,7 @@
     "name": "Eagle",
     "council_agenda_url": "https://www.townofeagle.org/AgendaCenter",
     "housingLead": {
-      "name": "Eagle Community Development / Housing",
-      "url": "https://www.google.com/search?q=Eagle%20Colorado%20community%20development%20OR%20housing"
+      "name": "Eagle Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Eagle County School District",
@@ -4796,8 +3948,7 @@
     "name": "Avon",
     "council_agenda_url": "https://www.avon.org/AgendaCenter",
     "housingLead": {
-      "name": "Avon Community Development / Housing",
-      "url": "https://www.google.com/search?q=Avon%20Colorado%20community%20development%20OR%20housing"
+      "name": "Avon Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Eagle County School District",
@@ -4824,10 +3975,9 @@
   },
   "place:0870525": {
     "name": "Silverthorne",
-    "council_agenda_url": "https://www.silverthorne.org/AgendaCenter",
+    "council_agenda_url": "https://www.silverthorne.org/town-government/town-council/agenda-minutes",
     "housingLead": {
-      "name": "Silverthorne Community Development / Housing",
-      "url": "https://www.google.com/search?q=Silverthorne%20Colorado%20community%20development%20OR%20housing"
+      "name": "Silverthorne Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Summit School District",
@@ -4855,8 +4005,7 @@
   "place:0808400": {
     "name": "Breckenridge",
     "housingLead": {
-      "name": "Breckenridge Community Development / Housing",
-      "url": "https://www.google.com/search?q=Breckenridge%20Colorado%20community%20development%20OR%20housing"
+      "name": "Breckenridge Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Summit School District",
@@ -4880,10 +4029,9 @@
   },
   "place:0828690": {
     "name": "Frisco",
-    "council_agenda_url": "https://www.friscogov.com/AgendaCenter",
+    "council_agenda_url": "https://www.friscogov.com/my-government/meeting-calendar/",
     "housingLead": {
-      "name": "Frisco Community Development / Housing",
-      "url": "https://www.google.com/search?q=Frisco%20Colorado%20community%20development%20OR%20housing"
+      "name": "Frisco Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Summit School District",
@@ -4896,10 +4044,9 @@
   },
   "place:0820440": {
     "name": "Dillon",
-    "council_agenda_url": "https://www.townofdillon.com/AgendaCenter",
+    "council_agenda_url": "https://www.townofdillon.com/town-government/meeting-agendas-packets-minutes",
     "housingLead": {
-      "name": "Dillon Community Development / Housing",
-      "url": "https://www.google.com/search?q=Dillon%20Colorado%20community%20development%20OR%20housing"
+      "name": "Dillon Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Summit School District",
@@ -4920,8 +4067,7 @@
       "url": "https://steamboatsprings.net/"
     },
     "schoolDistrict": {
-      "name": "Steamboat Springs School District",
-      "url": "https://www.ssrsd.org/"
+      "name": "Steamboat Springs School District"
     },
     "hospital": {
       "name": "UCHealth Yampa Valley Medical Center",
@@ -4937,20 +4083,32 @@
         "url": "https://www.uchealth.org/"
       },
       {
-        "name": "Steamboat Springs School District",
-        "url": "https://www.ssrsd.org/"
+        "name": "Steamboat Springs School District"
       },
       {
         "name": "City of Steamboat Springs",
         "url": "https://steamboatsprings.net/"
       }
-    ]
+    ],
+    "prop123": {
+      "status": "Committed",
+      "link": "https://cdola.colorado.gov/commitment-filings",
+      "fast_track": true
+    },
+    "housingAuthority": [
+      {
+        "name": "Yampa Valley Housing Authority (YVHA)",
+        "url": "https://yvha.org/",
+        "stateAuditorId": "7355",
+        "legalCheck": "2026-10-22"
+      }
+    ],
+    "notes": "Resort/workforce market. YVHA is a multi-jurisdiction authority covering Steamboat + Routt County. Strong commitment to deed-restricted workforce housing."
   },
   "place:0817760": {
     "name": "Craig",
     "housingLead": {
-      "name": "Craig Community Development / Housing",
-      "url": "https://www.google.com/search?q=Craig%20Colorado%20community%20development%20OR%20housing"
+      "name": "Craig Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Moffat County School District RE-1",
@@ -4977,16 +4135,12 @@
   },
   "place:0876795": {
     "name": "Telluride",
-    "council_agenda_url": "https://www.telluride-co.gov/AgendaCenter",
-    "planning_commission_url": "https://www.telluride-co.gov/AgendaCenter",
     "planning_commission_note": "Planning & Zoning Commission items appear in the same Civic Plus AgendaCenter — filter by board/category",
     "housingLead": {
-      "name": "Telluride Community Development / Housing",
-      "url": "https://www.google.com/search?q=%22Telluride%20Community%20Development%20%2F%20Housing%22%20Colorado"
+      "name": "Telluride Community Development / Housing"
     },
     "schoolDistrict": {
-      "name": "Telluride School District R-1",
-      "url": "https://www.telluride.k12.co.us/"
+      "name": "Telluride School District R-1"
     },
     "hospital": {
       "name": "Telluride Regional Medical Center",
@@ -4998,24 +4152,20 @@
         "url": "https://www.tellurideskiresort.com/"
       },
       {
-        "name": "Town of Telluride",
-        "url": "https://www.telluride-co.gov/"
+        "name": "Town of Telluride"
       },
       {
-        "name": "Telluride School District",
-        "url": "https://www.telluride.k12.co.us/"
+        "name": "Telluride School District"
       }
     ]
   },
   "place:0852550": {
     "name": "Mountain Village",
     "housingLead": {
-      "name": "Mountain Village Community Development / Housing",
-      "url": "https://www.google.com/search?q=Mountain%20Village%20Colorado%20community%20development%20OR%20housing"
+      "name": "Mountain Village Community Development / Housing"
     },
     "schoolDistrict": {
-      "name": "Telluride School District R-1",
-      "url": "https://www.telluride.k12.co.us/"
+      "name": "Telluride School District R-1"
     },
     "hospital": {
       "name": "Telluride Regional Medical Center",
@@ -5026,8 +4176,7 @@
     "name": "Pagosa Springs",
     "council_agenda_url": "https://pagosasprings.co.gov/AgendaCenter",
     "housingLead": {
-      "name": "Pagosa Springs Community Development / Housing",
-      "url": "https://www.google.com/search?q=Pagosa%20Springs%20Colorado%20community%20development%20OR%20housing"
+      "name": "Pagosa Springs Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Archuleta School District",
@@ -5060,8 +4209,7 @@
     "name": "Cortez",
     "council_agenda_url": "https://www.cityofcortez.com/AgendaCenter",
     "housingLead": {
-      "name": "Cortez Community Development / Housing",
-      "url": "https://www.google.com/search?q=Cortez%20Colorado%20community%20development%20OR%20housing"
+      "name": "Cortez Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Montezuma-Cortez School District RE-1",
@@ -5094,8 +4242,7 @@
     "name": "Montrose",
     "council_agenda_url": "https://www.cityofmontrose.org/AgendaCenter",
     "housingLead": {
-      "name": "Montrose Community Development / Housing",
-      "url": "https://www.google.com/search?q=Montrose%20Colorado%20community%20development%20OR%20housing"
+      "name": "Montrose Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Montrose County School District",
@@ -5128,8 +4275,7 @@
     "name": "Delta",
     "council_agenda_url": "https://www.cityofdelta.net/AgendaCenter",
     "housingLead": {
-      "name": "Delta Community Development / Housing",
-      "url": "https://www.google.com/search?q=Delta%20Colorado%20community%20development%20OR%20housing"
+      "name": "Delta Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Delta County Joint School District",
@@ -5154,8 +4300,7 @@
     "name": "Alamosa",
     "council_agenda_url": "https://www.cityofalamosa.org/AgendaCenter",
     "housingLead": {
-      "name": "Alamosa Community Development / Housing",
-      "url": "https://www.google.com/search?q=Alamosa%20Colorado%20community%20development%20OR%20housing"
+      "name": "Alamosa Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Alamosa School District RE-11J",
@@ -5163,12 +4308,12 @@
     },
     "hospital": {
       "name": "San Luis Valley Health",
-      "url": "https://slvrmc.org/"
+      "url": "https://www.sanluisvalleyhealth.org/"
     },
     "majorEmployers": [
       {
         "name": "San Luis Valley Health",
-        "url": "https://slvrmc.org/"
+        "url": "https://www.sanluisvalleyhealth.org/"
       },
       {
         "name": "Adams State University",
@@ -5183,16 +4328,14 @@
   "place:0883835": {
     "name": "Westminster",
     "housingLead": {
-      "name": "Westminster Community Development / Housing",
-      "url": "https://www.google.com/search?q=Westminster%20Colorado%20community%20development%20OR%20housing"
+      "name": "Westminster Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Westminster Public Schools",
       "url": "https://www.westminsterpublicschools.org/"
     },
     "hospital": {
-      "name": "St. Anthony North Hospital",
-      "url": "https://www.centura.org/locations/st-anthony-north-hospital"
+      "name": "St. Anthony North Hospital"
     },
     "majorEmployers": [
       {
@@ -5215,10 +4358,9 @@
   },
   "place:0877290": {
     "name": "Thornton",
-    "council_agenda_url": "https://www.thorntonco.gov/AgendaCenter",
+    "council_agenda_url": "https://www.thorntonco.gov/government/mayor-council/upcoming-meetings",
     "housingLead": {
-      "name": "Thornton Community Development / Housing",
-      "url": "https://www.google.com/search?q=Thornton%20Colorado%20community%20development%20OR%20housing"
+      "name": "Thornton Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Adams 12 Five Star Schools",
@@ -5245,10 +4387,9 @@
   },
   "place:0854330": {
     "name": "Northglenn",
-    "council_agenda_url": "https://www.northglenn.org/AgendaCenter",
+    "council_agenda_url": "https://www.northglenn.org/government/public_meetings.php",
     "housingLead": {
-      "name": "Northglenn Community Development / Housing",
-      "url": "https://www.google.com/search?q=Northglenn%20Colorado%20community%20development%20OR%20housing"
+      "name": "Northglenn Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Adams 12 Five Star Schools",
@@ -5263,8 +4404,7 @@
     "name": "Brighton",
     "council_agenda_url": "https://www.brightonco.gov/AgendaCenter",
     "housingLead": {
-      "name": "Brighton Community Development / Housing",
-      "url": "https://www.google.com/search?q=Brighton%20Colorado%20community%20development%20OR%20housing"
+      "name": "Brighton Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "School District 27J (Brighton)",
@@ -5295,10 +4435,8 @@
   },
   "place:0816495": {
     "name": "Commerce City",
-    "council_agenda_url": "https://www.c3gov.com/AgendaCenter",
     "housingLead": {
-      "name": "Commerce City Community Development / Housing",
-      "url": "https://www.google.com/search?q=Commerce%20City%20Colorado%20community%20development%20OR%20housing"
+      "name": "Commerce City Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Adams County School District 14",
@@ -5323,8 +4461,7 @@
     "name": "Wheat Ridge",
     "council_agenda_url": "https://www.ci.wheatridge.co.us/AgendaCenter",
     "housingLead": {
-      "name": "Wheat Ridge Community Development / Housing",
-      "url": "https://www.google.com/search?q=Wheat%20Ridge%20Colorado%20community%20development%20OR%20housing"
+      "name": "Wheat Ridge Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Jefferson County Public Schools",
@@ -5347,10 +4484,9 @@
   },
   "place:0824785": {
     "name": "Englewood",
-    "council_agenda_url": "https://www.englewoodco.gov/AgendaCenter",
+    "council_agenda_url": "https://englewoodgov.civicweb.net/Portal/MeetingSchedule.aspx",
     "housingLead": {
-      "name": "Englewood Community Development / Housing",
-      "url": "https://www.google.com/search?q=Englewood%20Colorado%20community%20development%20OR%20housing"
+      "name": "Englewood Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Englewood Schools",
@@ -5377,10 +4513,8 @@
   },
   "place:0845255": {
     "name": "Littleton",
-    "council_agenda_url": "https://www.littletonco.gov/AgendaCenter",
     "housingLead": {
-      "name": "Littleton Community Development / Housing",
-      "url": "https://www.google.com/search?q=Littleton%20Colorado%20community%20development%20OR%20housing"
+      "name": "Littleton Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Littleton Public Schools",
@@ -5407,10 +4541,9 @@
   },
   "place:0830835": {
     "name": "Golden",
-    "council_agenda_url": "https://www.cityofgolden.net/AgendaCenter",
+    "council_agenda_url": "https://www.cityofgolden.gov/government/public_meetings.php",
     "housingLead": {
-      "name": "Golden Community Development / Housing",
-      "url": "https://www.google.com/search?q=Golden%20Colorado%20community%20development%20OR%20housing"
+      "name": "Golden Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Jefferson County Public Schools",
@@ -5426,8 +4559,7 @@
         "url": "https://www.mines.edu/"
       },
       {
-        "name": "National Renewable Energy Laboratory (NREL)",
-        "url": "https://www.nrel.gov/"
+        "name": "National Renewable Energy Laboratory (NREL)"
       },
       {
         "name": "City of Golden",
@@ -5437,10 +4569,9 @@
   },
   "place:0824950": {
     "name": "Erie",
-    "council_agenda_url": "https://www.erieco.gov/AgendaCenter",
+    "council_agenda_url": "https://www.erieco.gov/324/Agenda-Center",
     "housingLead": {
-      "name": "Erie Community Development / Housing",
-      "url": "https://www.google.com/search?q=Erie%20Colorado%20community%20development%20OR%20housing"
+      "name": "Erie Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "St. Vrain Valley Schools",
@@ -5459,10 +4590,8 @@
   },
   "place:0841835": {
     "name": "Lafayette",
-    "council_agenda_url": "https://www.cityoflafayette.com/AgendaCenter",
     "housingLead": {
-      "name": "Lafayette Community Development / Housing",
-      "url": "https://www.google.com/search?q=Lafayette%20Colorado%20community%20development%20OR%20housing"
+      "name": "Lafayette Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Boulder Valley School District (RE-2)",
@@ -5474,17 +4603,14 @@
         "url": "https://www.bvsd.org/"
       },
       {
-        "name": "Cannon Mine area employers",
-        "url": "https://www.google.com/search?q=Lafayette%20Colorado%20employers"
+        "name": "Cannon Mine area employers"
       }
     ]
   },
   "place:0846355": {
     "name": "Louisville",
-    "council_agenda_url": "https://www.louisvilleco.gov/AgendaCenter",
     "housingLead": {
-      "name": "Louisville Community Development / Housing",
-      "url": "https://www.google.com/search?q=Louisville%20Colorado%20community%20development%20OR%20housing"
+      "name": "Louisville Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Boulder Valley School District (RE-2)",
@@ -5493,10 +4619,9 @@
   },
   "place:0875640": {
     "name": "Superior",
-    "council_agenda_url": "https://www.superiorcolorado.gov/AgendaCenter",
+    "council_agenda_url": "https://www.superiorcolorado.gov/Government/Meeting-Agendas-Minutes-Videos",
     "housingLead": {
-      "name": "Superior Community Development / Housing",
-      "url": "https://www.google.com/search?q=Superior%20Colorado%20community%20development%20OR%20housing"
+      "name": "Superior Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Boulder Valley School District (RE-2)",
@@ -5507,8 +4632,7 @@
     "name": "Castle Rock",
     "council_agenda_url": "https://www.crgov.com/AgendaCenter",
     "housingLead": {
-      "name": "Castle Rock Community Development / Housing",
-      "url": "https://www.google.com/search?q=Castle%20Rock%20Colorado%20community%20development%20OR%20housing"
+      "name": "Castle Rock Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Douglas County School District",
@@ -5532,8 +4656,7 @@
   "place:0836410": {
     "name": "Highlands Ranch",
     "housingLead": {
-      "name": "Highlands Ranch Community Development / Housing",
-      "url": "https://www.google.com/search?q=Highlands%20Ranch%20Colorado%20community%20development%20OR%20housing"
+      "name": "Highlands Ranch Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Douglas County School District",
@@ -5542,10 +4665,9 @@
   },
   "place:0857630": {
     "name": "Parker",
-    "council_agenda_url": "https://www.parkeronline.org/AgendaCenter",
+    "council_agenda_url": "https://parkerco.portal.civicclerk.com/",
     "housingLead": {
-      "name": "Parker Community Development / Housing",
-      "url": "https://www.google.com/search?q=Parker%20Colorado%20community%20development%20OR%20housing"
+      "name": "Parker Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Douglas County School District",
@@ -5572,7 +4694,7 @@
   },
   "place:0845955": {
     "name": "Lone Tree",
-    "council_agenda_url": "https://www.cityoflonetree.com/AgendaCenter",
+    "council_agenda_url": "https://cityoflonetree.community.diligentoneplatform.com/Portal/",
     "housingLead": {
       "name": "City of Lone Tree Community Development",
       "url": "https://cityoflonetree.com/community-development/"
@@ -5584,10 +4706,9 @@
   },
   "place:0812815": {
     "name": "Centennial",
-    "council_agenda_url": "https://www.centennialco.gov/AgendaCenter",
+    "council_agenda_url": "https://www.centennialco.gov/Government/Mayor-Council/City-Council-Meetings",
     "housingLead": {
-      "name": "Centennial Community Development / Housing",
-      "url": "https://www.google.com/search?q=Centennial%20Colorado%20community%20development%20OR%20housing"
+      "name": "Centennial Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Cherry Creek School District 5",
@@ -5611,8 +4732,7 @@
         "url": "https://www.vailresorts.com/"
       },
       {
-        "name": "WhiteWave / Danone HQ",
-        "url": "https://www.whitewave.com/"
+        "name": "WhiteWave / Danone HQ"
       },
       {
         "name": "Boulder Valley + St. Vrain Valley Schools",
@@ -5626,8 +4746,6 @@
   },
   "place:0825115": {
     "name": "Estes Park",
-    "council_agenda_url": "https://estes.org/AgendaCenter",
-    "planning_commission_url": "https://estes.org/AgendaCenter",
     "planning_commission_note": "Planning Commission items appear in the same Civic Plus AgendaCenter — filter by board/category",
     "housingLead": {
       "name": "Estes Park Community Development / Housing",
@@ -5670,8 +4788,7 @@
       "url": "https://www.cityofsalida.com/"
     },
     "schoolDistrict": {
-      "name": "Salida School District",
-      "url": "https://www.salidaschools.org/"
+      "name": "Salida School District"
     },
     "hospital": {
       "name": "Heart of the Rockies Regional Medical Center",
@@ -5683,8 +4800,7 @@
         "url": "https://www.hrrmc.com/"
       },
       {
-        "name": "Salida School District",
-        "url": "https://www.salidaschools.org/"
+        "name": "Salida School District"
       },
       {
         "name": "City of Salida",
@@ -5696,8 +4812,7 @@
     "name": "Buena Vista",
     "council_agenda_url": "https://www.buenavistaco.gov/AgendaCenter",
     "housingLead": {
-      "name": "Buena Vista Community Development / Housing",
-      "url": "https://www.google.com/search?q=Buena%20Vista%20Colorado%20community%20development%20OR%20housing"
+      "name": "Buena Vista Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Buena Vista School District",
@@ -5713,8 +4828,7 @@
         "url": "https://www.hrrmc.com/"
       },
       {
-        "name": "Buena Vista Correctional Complex",
-        "url": "https://www.google.com/search?q=Buena%20Vista%20Correctional%20Complex%20Colorado"
+        "name": "Buena Vista Correctional Complex"
       },
       {
         "name": "Town of Buena Vista",
@@ -5725,16 +4839,14 @@
   "place:0844320": {
     "name": "Leadville",
     "housingLead": {
-      "name": "Leadville Community Development / Housing",
-      "url": "https://www.google.com/search?q=Leadville%20Colorado%20community%20development%20OR%20housing"
+      "name": "Leadville Community Development / Housing"
     },
     "schoolDistrict": {
       "name": "Lake County School District",
       "url": "https://www.lakecountyschools.net/"
     },
     "hospital": {
-      "name": "St. Vincent General Hospital",
-      "url": "https://stvincentgrants.org/"
+      "name": "St. Vincent General Hospital"
     },
     "majorEmployers": [
       {
@@ -5742,8 +4854,7 @@
         "url": "https://www.fcx.com/"
       },
       {
-        "name": "St. Vincent General Hospital",
-        "url": "https://stvincentgrants.org/"
+        "name": "St. Vincent General Hospital"
       },
       {
         "name": "Colorado Mountain College (Leadville)",
@@ -5754,12 +4865,10 @@
   "place:0878610": {
     "name": "Trinidad",
     "housingLead": {
-      "name": "Trinidad Community Development / Housing",
-      "url": "https://www.google.com/search?q=Trinidad%20Colorado%20community%20development%20OR%20housing"
+      "name": "Trinidad Community Development / Housing"
     },
     "schoolDistrict": {
-      "name": "Trinidad School District 1",
-      "url": "https://www.trinidad1.org/"
+      "name": "Trinidad School District 1"
     },
     "hospital": {
       "name": "Mount San Rafael Hospital (Trinidad)",
@@ -5775,20 +4884,17 @@
         "url": "https://www.trinidadstate.edu/"
       },
       {
-        "name": "Trinidad School District",
-        "url": "https://www.trinidad1.org/"
+        "name": "Trinidad School District"
       }
     ]
   },
   "place:0842110": {
     "name": "La Junta",
     "housingLead": {
-      "name": "La Junta Community Development / Housing",
-      "url": "https://www.google.com/search?q=La%20Junta%20Colorado%20community%20development%20OR%20housing"
+      "name": "La Junta Community Development / Housing"
     },
     "schoolDistrict": {
-      "name": "East Otero School District R-1 (La Junta)",
-      "url": "https://www.eastotero.k12.co.us/"
+      "name": "East Otero School District R-1 (La Junta)"
     },
     "hospital": {
       "name": "Arkansas Valley Regional Medical Center (La Junta)",
@@ -5800,8 +4906,7 @@
         "url": "https://www.avrmc.org/"
       },
       {
-        "name": "East Otero School District",
-        "url": "https://www.eastotero.k12.co.us/"
+        "name": "East Otero School District"
       },
       {
         "name": "Otero College",

@@ -452,6 +452,8 @@
     "test:qct-dda-same-origin": "node test/qct-dda-same-origin.test.js",
     "test:discover-local-resources-cdp": "node test/discover-local-resources-cdp.test.js",
     "test:local-resources-entry-completeness": "node test/local-resources-entry-completeness.test.js",
+    "test:local-studies": "node test/local-studies.test.mjs",
+    "test:url-health-rolling": "node test/url-health-rolling.test.mjs",
     "test:input-provenance": "node test/input-provenance.test.js",
     "test:sweep-retry": "node test/source-url-sweep-retry.test.js",
     "test:pma-real-schools": "node test/pma-real-schools.test.js",

@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "purpose": "Studies and plans added or corrected by hand after reading the source page. scripts/policy/build_local_studies.py merges these into data/hna/local-studies.json. Each row carries the date it was read and what the page says.",
+    "rule": "Public documents only: no person names, phone numbers or emails. A row that replaces an older one names it in replaces_url."
+  },
+  "documents": [
+    {
+      "id": "mesa-county-regional-hna-draft-2026",
+      "kind": "regional_hna",
+      "status": "draft",
+      "title": "Mesa County Regional Housing Needs Assessment (draft)",
+      "client": "City of Grand Junction and Mesa County",
+      "date": "2026-05-18",
+      "date_note": "Results presented at the 18 May 2026 City Council workshop; the project page still lists the assessment as a draft PDF.",
+      "url": "https://engagegj.org/housing-needs-assessment",
+      "covers": [
+        "08077"
+      ],
+      "source": "town_page",
+      "checked": "2026-12-18",
+      "replaces_url": [
+        "https://www.mesacounty.us/news/county-wide/strong-community-turnout-kicks-housing-needs-assessment"
+      ]
+    },
+    {
+      "id": "grand-junction-housing-action-plan-draft-2026",
+      "kind": "housing_action_plan",
+      "status": "draft",
+      "title": "Grand Junction Housing Action Plan (draft, open for comment)",
+      "client": "City of Grand Junction",
+      "date": "2026-07-13",
+      "date_note": "City Council workshop on the draft listed for 13 July 2026; adoption not shown on the page.",
+      "url": "https://engagegj.org/housing-needs-assessment",
+      "covers": [
+        "0831660"
+      ],
+      "source": "town_page",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "region-9-hna-platform-2026",
+      "kind": "regional_hna",
+      "status": "final",
+      "title": "Region 9 Housing Needs Assessment (data platform and county reports)",
+      "author": "Western Spaces",
+      "client": "Southwest Colorado Council of Governments and Region 9 Economic Development District",
+      "date": "2026-09-22",
+      "date_note": "La Plata County report dated 22 September 2026. Covers 20 jurisdictions in five counties. Not on DOLA's approved list as of 18 December 2026.",
+      "url": "https://hna-platform.vercel.app/",
+      "covers": [
+        "08007",
+        "08033",
+        "08067",
+        "08083",
+        "08111"
+      ],
+      "source": "cog",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ignacio-housing-needs-study-2021",
+      "kind": "hna",
+      "status": "final",
+      "title": "Town of Ignacio Housing Needs Study",
+      "author": "Short Elliott Hendrickson Inc. (SEH)",
+      "client": "Town of Ignacio",
+      "date": "2021-04-12",
+      "url": "https://townofignacio.colorado.gov/sites/townofignacio/files/documents/Town%20of%20Ignacio%20Housing%20Study.pdf",
+      "covers": [
+        "0838535"
+      ],
+      "source": "town_page",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "la-plata-county-hna-root-2025",
+      "kind": "hna",
+      "status": "final",
+      "title": "La Plata County Housing Needs Assessment",
+      "author": "Root Policy Research",
+      "client": "Regional Housing Alliance of La Plata County",
+      "date": "2025-02-28",
+      "url": "https://laplatahousing.colorado.gov/sites/g/files/lrnvjt2161/files/documents/La%20Plata%20County%20Housing%20Needs%20Assessment.pdf",
+      "covers": [
+        "08067"
+      ],
+      "source": "town_page",
+      "checked": "2026-12-18",
+      "replaces_url": [
+        "https://laplatahousing.colorado.gov/",
+        "https://laplatahousing.colorado.gov/community-resources/housing-needs-assessment"
+      ]
+    }
+  ]
+}
