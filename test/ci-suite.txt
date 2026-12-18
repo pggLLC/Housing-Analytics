@@ -187,6 +187,8 @@ test:deal-deferred-fee-order
 test:glossary-sync
 
 [part-4]
+test:local-studies
+test:url-health-rolling
 test:acs-tract-renter-income
 test:planned-tax-credit-homes
 test:survey-rent-basis

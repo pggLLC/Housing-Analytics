@@ -184,6 +184,16 @@ const ALLOW_LIST = new Set([
   'https://lehd.ces.census.gov/data/lodes/LODES8/co/co_xwalk.csv.gz',
   'https://www.fema.gov/flood-maps',
   'https://www.rd.usda.gov/data-sets/multi-family-housing-rentals',
+  // Employer, school and hospital home pages in local-resources.json that
+  // block CI probes but opened in a real browser on 2026-12-18.
+  'https://craighospital.org/',
+  'https://www.bannerhealth.com/',
+  'https://www.bannerhealth.com/locations/greeley/north-colorado-medical-center',
+  'https://www.hpe.com/',
+  'https://www.ibm.com/',
+  'https://www.cortez.k12.co.us/',
+  'https://www.moffatsd.org/',
+  'https://home.army.mil/carson/',
   // Public data/news/program sources that are live in browsers but regularly
   // hit Census session handling or publisher/agency WAFs from CI probes.
   'https://data.census.gov/',
@@ -293,6 +303,12 @@ async function collectAllUrls() {
   try {
     const lr = JSON.parse(await fs.readFile(path.join(ROOT, 'data/hna/local-resources.json'), 'utf8'));
     for (const u of collectUrlsFromObject(lr)) addUrl(urls, u);
+  } catch (_) {}
+
+  // 1b. data/hna/local-studies-additions.json (hand-checked studies and plans)
+  try {
+    const la = JSON.parse(await fs.readFile(path.join(ROOT, 'data/hna/local-studies-additions.json'), 'utf8'));
+    for (const u of collectUrlsFromObject(la)) addUrl(urls, u);
   } catch (_) {}
 
   // 2. data/policy/*.json
