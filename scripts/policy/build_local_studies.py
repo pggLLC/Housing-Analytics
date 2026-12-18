@@ -31,6 +31,10 @@ import os
 import re
 import sys
 
+LANDING_PAGES = {
+    'https://dlg.colorado.gov/housing-plans',
+    'https://cdola.colorado.gov/housing-plans',
+}
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
@@ -107,10 +111,17 @@ def build():
     add = read_json(ADD)
     geos = {g['geoid'] for g in read_json(REG)['geographies']}
 
-    docs = {}   # key url -> doc
+    docs = {}   # key url (or landing page#place) -> doc
 
     def put(doc, geoid):
+        # A url names one document, except DOLA's housing-plans landing page,
+        # which several DOLA rows share (Eagle, Gunnison, Meeker, Silt, ...).
+        # There the place name at the start of the title tells them apart;
+        # rows for the same place at that page are the same document.
         key = doc['url']
+        if key.rstrip('/') in LANDING_PAGES:
+            stem = re.split(r'\s+(?:Regional|Housing|HNA)\b', doc.get('title') or '', maxsplit=1)[0]
+            key = key + '#' + stem.strip().lower()
         cur = docs.get(key)
         if cur:
             if geoid not in cur['covers']:
@@ -167,14 +178,14 @@ def build():
                 replaced.setdefault(u, set()).add(g)
     # A hand row that replaces an older link removes that link from the places it covers.
     for u, gs in replaced.items():
-        d = docs.get(u)
-        if d:
+        for k in [k for k, d in docs.items() if d['url'] == u]:
+            d = docs[k]
             d['covers'] = [g for g in d['covers'] if g not in gs]
             if not d['covers']:
-                del docs[u]
+                del docs[k]
     for a in add['documents']:
         row = {k: v for k, v in a.items() if k not in ('replaces_url', 'id')}
-        key = a['url'] + '#' + a['id']   # two documents can share a project page
+        key = a['url'] + '##' + a['id']   # two documents can share a project page
         row['covers'] = list(a['covers'])
         docs[key] = row
 

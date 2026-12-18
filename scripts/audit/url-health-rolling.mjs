@@ -18,6 +18,7 @@
  * Usage:
  *   node scripts/audit/url-health-rolling.mjs            # markdown to stdout
  *   node scripts/audit/url-health-rolling.mjs --json     # JSON to stdout
+ *   ... --health <file>   read another health cache (tests use a fixture)
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -36,6 +37,18 @@ async function listFiles(dir, ext) {
     const names = await fs.readdir(path.join(ROOT, dir));
     return names.filter((n) => n.endsWith(ext)).map((n) => path.posix.join(dir, n));
   } catch (_) { return []; }
+}
+
+async function listMarkdown(dir) {
+  const out = [];
+  let entries = [];
+  try { entries = await fs.readdir(path.join(ROOT, dir), { withFileTypes: true }); } catch (_) { return out; }
+  for (const e of entries) {
+    const rel = path.posix.join(dir, e.name);
+    if (e.isDirectory()) out.push(...(await listMarkdown(rel)));
+    else if (e.isFile() && e.name.toLowerCase().endsWith('.md')) out.push(rel);
+  }
+  return out;
 }
 
 // Which files (and top-level JSON keys) hold each url.
@@ -61,7 +74,8 @@ async function whereUsed() {
       for (const u of text.match(urlRx) || []) add(u, rel + ' → ' + key);
     }
   }
-  const textFiles = [...(await listFiles('.', '.html'))];
+  // The same scope url-health-sweep.mjs monitors: root HTML and docs/**/*.md.
+  const textFiles = [...(await listFiles('.', '.html')), ...(await listMarkdown('docs'))];
   for (const rel of textFiles) {
     const text = await fs.readFile(path.join(ROOT, rel), 'utf8').catch(() => '');
     for (const u of text.match(urlRx) || []) add(u, rel);
@@ -70,8 +84,11 @@ async function whereUsed() {
 }
 
 async function main() {
-  const health = await readJson('data/url-health.json');
-  if (!health || !health.byUrl) throw new Error('data/url-health.json has no byUrl');
+  const hi = process.argv.indexOf('--health');
+  const healthPath = hi > 0 ? path.resolve(process.argv[hi + 1]) : path.join(ROOT, 'data/url-health.json');
+  let health = null;
+  try { health = JSON.parse(await fs.readFile(healthPath, 'utf8')); } catch (_) {}
+  if (!health || !health.byUrl) throw new Error(healthPath + ' has no byUrl');
   const where = await whereUsed();
   const rows = [];
   for (const [url, r] of Object.entries(health.byUrl)) {
@@ -90,7 +107,13 @@ async function main() {
   rows.sort((a, b) => b.weeksFailing - a.weeksFailing || a.url.localeCompare(b.url));
 
   if (process.argv.includes('--json')) {
-    process.stdout.write(JSON.stringify({ sweptAt: health.lastSweepAt, count: rows.length, rows }, null, 2) + '\n');
+    process.stdout.write(JSON.stringify({
+      sweptAt: health.lastSweepAt,
+      inspected: Object.keys(health.byUrl).length,
+      urlsInFiles: where.size,
+      count: rows.length,
+      rows,
+    }, null, 2) + '\n');
     return;
   }
   const date = String(health.lastSweepAt || '').slice(0, 10);

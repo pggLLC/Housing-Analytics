@@ -1,43 +1,75 @@
 // The running list of links broken two weeks or more
 // (scripts/audit/url-health-rolling.mjs, posted weekly by url-health-weekly.yml).
-// It must agree with data/url-health.json: every row it lists failed 2+ sweeps
+// It must agree with the health cache: every row it lists failed 2+ sweeps
 // with status broken or timeout and is still used by a file, and every such
 // link is listed. Bot blocks (auth, ratelimit) never appear.
+//
+// Non-vacuity is on the scan (health records and file urls inspected), never on
+// broken links existing: an empty list is the goal. Failing-link behaviour is
+// tested on a fixture cache built from urls the repo really uses.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 
-const health = JSON.parse(fs.readFileSync('data/url-health.json', 'utf8')).byUrl;
-const out = JSON.parse(execFileSync('node', ['scripts/audit/url-health-rolling.mjs', '--json'], { encoding: 'utf8' }));
+const run = (...args) => execFileSync('node', ['scripts/audit/url-health-rolling.mjs', ...args], { encoding: 'utf8' });
 let pass = 0;
 const ok = (name, fn) => { fn(); pass++; console.log('  ✓ ' + name); };
 
-ok('the scan found failing links to check', () => assert.ok(out.rows.length > 0));
+// Live cache: agreement with data/url-health.json.
+const health = JSON.parse(fs.readFileSync('data/url-health.json', 'utf8')).byUrl;
+const live = JSON.parse(run('--json'));
+ok('the scan inspected health records and file urls', () => {
+  assert.equal(live.inspected, Object.keys(health).length);
+  assert.ok(live.inspected > 100, 'only ' + live.inspected + ' health records');
+  assert.ok(live.urlsInFiles > 100, 'only ' + live.urlsInFiles + ' urls found in files');
+});
 ok('every listed link failed two sweeps or more, broken or timeout, per url-health.json', () => {
-  for (const r of out.rows) {
+  for (const r of live.rows) {
     const h = health[r.url];
-    assert.ok(h, r.url + ' not in url-health.json');
-    assert.ok(['broken', 'timeout'].includes(h.status), r.url + ' is ' + h.status);
-    assert.ok(h.consecutiveFailures >= 2, r.url + ' failed only ' + h.consecutiveFailures);
+    assert.ok(h && ['broken', 'timeout'].includes(h.status) && h.consecutiveFailures >= 2, r.url);
     assert.equal(r.weeksFailing, h.consecutiveFailures);
     assert.ok(r.usedIn.length > 0, r.url + ' names no file');
   }
 });
-ok('a link listed in local-resources.json names its place key', () => {
-  const lr = out.rows.flatMap((r) => r.usedIn).filter((u) => u.startsWith('data/hna/local-resources.json'));
-  for (const u of lr) assert.match(u, / → (place|county|state):\d+$/, u);
+
+// Fixture cache: one url from each scanned scope, in every state.
+const lr = fs.readFileSync('data/hna/local-resources.json', 'utf8');
+const lrUrl = JSON.parse(lr)['place:0873825'].housingLead.url;
+const docsMd = fs.readFileSync('docs/DATA-SOURCES.md', 'utf8');
+const docUrl = (docsMd.match(/https:\/\/[^\s)\]>"']+/) || [])[0];
+assert.ok(lrUrl && docUrl, 'fixture urls not found');
+const fixture = {
+  lastSweepAt: '2026-12-18T00:00:00Z',
+  byUrl: {
+    [lrUrl]: { status: 'broken', httpStatus: 404, consecutiveFailures: 3, lastOkAt: null },
+    [docUrl]: { status: 'timeout', httpStatus: null, consecutiveFailures: 2, lastOkAt: '2026-11-01T00:00:00Z' },
+    'https://example.invalid/not-used-anywhere': { status: 'broken', httpStatus: 404, consecutiveFailures: 9 },
+    'https://example.invalid/one-week': { status: 'broken', httpStatus: 404, consecutiveFailures: 1 },
+    'https://www.ibm.com/': { status: 'auth', httpStatus: 403, consecutiveFailures: 9 },
+  },
+};
+const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'uhr-')), 'health.json');
+fs.writeFileSync(tmp, JSON.stringify(fixture));
+const fx = JSON.parse(run('--json', '--health', tmp));
+ok('a long-failing link in local-resources.json is listed with its place key', () => {
+  const r = fx.rows.find((x) => x.url === lrUrl);
+  assert.ok(r, lrUrl + ' not listed');
+  assert.ok(r.usedIn.includes('data/hna/local-resources.json → place:0873825'), r.usedIn.join(', '));
+  assert.equal(r.lastOkAt, 'never');
 });
-ok('every long-failing link still used in local-resources.json is listed', () => {
-  const text = fs.readFileSync('data/hna/local-resources.json', 'utf8');
-  const listed = new Set(out.rows.map((r) => r.url));
-  for (const [url, h] of Object.entries(health)) {
-    if (!['broken', 'timeout'].includes(h.status) || h.consecutiveFailures < 2) continue;
-    if (!text.includes(JSON.stringify(url))) continue;
-    assert.ok(listed.has(url), url + ' is failing but not listed');
-  }
+ok('a long-failing link in docs/ is listed', () => {
+  const r = fx.rows.find((x) => x.url === docUrl);
+  assert.ok(r, docUrl + ' not listed');
+  assert.ok(r.usedIn.some((u) => u.startsWith('docs/')), r.usedIn.join(', '));
+});
+ok('unused, one-week and bot-blocked links are left out', () => {
+  assert.deepEqual(fx.rows.map((r) => r.url).sort(), [lrUrl, docUrl].sort());
 });
 ok('the count in the issue text matches the rows', () => {
-  const md = execFileSync('node', ['scripts/audit/url-health-rolling.mjs'], { encoding: 'utf8' });
-  assert.ok(md.startsWith('**' + out.rows.length + '**'), md.slice(0, 40));
+  const md = run('--health', tmp);
+  assert.ok(md.startsWith('**2** link(s)'), md.slice(0, 40));
+  assert.ok(md.includes('1 of them have never opened'), md.slice(0, 200));
 });
-console.log('url-health-rolling: PASS (' + pass + ' checks, ' + out.rows.length + ' links)');
+console.log('url-health-rolling: PASS (' + pass + ' checks; live list ' + live.rows.length + ' links)');

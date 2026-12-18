@@ -366,7 +366,7 @@
       },
       {
         "name": "Aurora Housing Authority",
-        "url": "https://www.auroragov.org/city_hall/authorities",
+        "url": "https://www.aurorahousing.org/",
         "hudCode": "CO052",
         "legalCheck": "2026-10-22"
       },
@@ -495,7 +495,7 @@
     "housingAuthority": [
       {
         "name": "Aurora Housing Authority",
-        "url": "https://www.auroragov.org/city_hall/authorities",
+        "url": "https://www.aurorahousing.org/",
         "hudCode": "CO052",
         "legalCheck": "2026-10-22"
       },
@@ -2961,12 +2961,12 @@
     },
     "housingLead": {
       "name": "Aurora Housing Authority",
-      "url": "https://www.auroragov.org/city_hall/authorities"
+      "url": "https://www.aurorahousing.org/"
     },
     "housingAuthority": [
       {
         "name": "Aurora Housing Authority",
-        "url": "https://www.auroragov.org/city_hall/authorities",
+        "url": "https://www.aurorahousing.org/",
         "hudCode": "CO052",
         "legalCheck": "2026-10-22"
       }

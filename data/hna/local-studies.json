@@ -26,7 +26,7 @@
       "Group role is read from the name by fixed rules (build script ROLE_RULES); unlabelled means no rule matched."
     ],
     "counts": {
-      "documents": 59,
+      "documents": 65,
       "organizations": 153,
       "geographies_with_a_document": 82
     }
@@ -228,19 +228,10 @@
       "title": "Eagle County Regional HNA, DOLA-approved 2026-01-14",
       "date": "2026",
       "url": "https://dlg.colorado.gov/housing-plans",
-      "dola_approved": "2026-05-05",
       "source": "town_page",
-      "checked": "2026-12-02",
+      "checked": "2026-10-22",
       "covers": [
-        "08037",
-        "08051",
-        "08113",
-        "0816495",
-        "0830835",
-        "0833640",
-        "0849875",
-        "0852550",
-        "0870195"
+        "08037"
       ],
       "id": "eagle-county-regional-hna-dola-approved-2026-01-14-2026"
     },
@@ -301,6 +292,21 @@
         "0833695"
       ],
       "id": "eagle-county-regional-housing-needs-assessment-eps-covers-avon-eagle-g"
+    },
+    {
+      "kind": "regional_hna",
+      "status": "final",
+      "title": "Gunnison Valley Housing Needs Assesement September 2024",
+      "date": "2026-05-05",
+      "url": "https://dlg.colorado.gov/housing-plans",
+      "dola_approved": "2026-05-05",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "08051",
+        "0833640"
+      ],
+      "id": "gunnison-valley-housing-needs-assesement-september-2024-2026"
     },
     {
       "kind": "hna",
@@ -518,6 +524,20 @@
     {
       "kind": "hna",
       "status": "final",
+      "title": "San Miguel County Regional HNA, DOLA-approved 2026-05-07",
+      "date": "2026",
+      "url": "https://dlg.colorado.gov/housing-plans",
+      "source": "town_page",
+      "checked": "2026-10-22",
+      "covers": [
+        "08113",
+        "0852550"
+      ],
+      "id": "san-miguel-county-regional-hna-dola-approved-2026-05-07-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
       "title": "San Miguel County/Telluride Housing Needs Assessment",
       "date": "2021",
       "url": "https://www.sanmiguelcountyco.gov/196/Housing",
@@ -615,6 +635,19 @@
     {
       "kind": "hna",
       "status": "final",
+      "title": "Commerce City HNA, DOLA-approved 2026-02-04",
+      "date": "2026",
+      "url": "https://dlg.colorado.gov/housing-plans",
+      "source": "town_page",
+      "checked": "2026-10-22",
+      "covers": [
+        "0816495"
+      ],
+      "id": "commerce-city-hna-dola-approved-2026-02-04-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
       "title": "February 2026 City of Delta Housing Needs Assessment",
       "date": "2026-09-08",
       "url": "https://www.cityofdelta.net/AgendaCenter/ViewFile/Agenda/_06162026-118",
@@ -667,6 +700,19 @@
         "0828745"
       ],
       "id": "at-home-in-fruita-housing-needs-assessment-housing-action-plan-decembe"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "City of Golden HNA (DOLA-approved 2026-04-02)",
+      "date": "2026",
+      "url": "https://dlg.colorado.gov/housing-plans",
+      "source": "town_page",
+      "checked": "2026-10-22",
+      "covers": [
+        "0830835"
+      ],
+      "id": "city-of-golden-hna-dola-approved-2026-04-02-2026"
     },
     {
       "kind": "hna",
@@ -768,6 +814,20 @@
     {
       "kind": "hna",
       "status": "final",
+      "title": "Meeker Housing Assessment",
+      "date": "2026-04-02",
+      "url": "https://dlg.colorado.gov/housing-plans",
+      "dola_approved": "2026-04-02",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0849875"
+      ],
+      "id": "meeker-housing-assessment-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
       "title": "Milliken Housing Needs Assessment",
       "date": "2026-04-02",
       "url": "https://www.millikenco.gov/297/2025-Milliken-Housing-Needs-Assessment#docaccess-53786341205ecb07e36eb06728fa60cc8eaf4b6e769cc74a720c8489b83c3183",
@@ -806,6 +866,20 @@
         "0869150"
       ],
       "id": "town-of-severance-housing-assessment-2026"
+    },
+    {
+      "kind": "hna",
+      "status": "final",
+      "title": "Silt Housing Needs Assessment April 2025",
+      "date": "2026-06-08",
+      "url": "https://dlg.colorado.gov/housing-plans",
+      "dola_approved": "2026-06-08",
+      "source": "dola",
+      "checked": "2026-12-02",
+      "covers": [
+        "0870195"
+      ],
+      "id": "silt-housing-needs-assessment-april-2025-2026"
     },
     {
       "kind": "hna",
@@ -1579,7 +1653,7 @@
         "0804000"
       ],
       "hudCode": "CO052",
-      "url": "https://www.auroragov.org/city_hall/authorities",
+      "url": "https://www.aurorahousing.org/",
       "checked": "2026-10-22"
     },
     {

@@ -69,6 +69,37 @@ check('documents: known kind, status, source; https link; covers real places', (
   assert.deepEqual(bad, []);
 });
 
+// Codex P2 on #3417: several DOLA rows share one landing page
+// (dlg.colorado.gov/housing-plans). Keyed by url alone they merged, so nine
+// places carried the Eagle County title with Gunnison's approval date.
+// Agreement with the source: each DOLA/local-commitment HNA row with a real
+// link reaches a document that covers its place, has its url, and, where the
+// url is that shared page, starts with the same place name as the row.
+check('every local-commitment HNA row reaches its own document', () => {
+  const lc = read('data/policy/local-commitment.json');
+  const replaced = new Map();
+  for (const a of additions.documents) {
+    for (const u of [].concat(a.replaces_url || [])) for (const g of a.covers) replaced.set(u + ' ' + g, true);
+  }
+  const stem = (t) => String(t || '').split(/\s+(?:Regional|Housing|HNA)\b/)[0].trim().toLowerCase();
+  let n = 0, shared = 0;
+  for (const [geoid, rows] of Object.entries(lc.hna)) {
+    if (!geos.has(geoid)) continue;
+    for (const r of rows) {
+      if (!r.url || SEARCH.test(r.url) || replaced.has(r.url + ' ' + geoid)) continue;
+      n++;
+      const hits = studies.documents.filter((d) => d.url === r.url && d.covers.includes(geoid));
+      assert.ok(hits.length, geoid + ': no document for ' + r.title);
+      if (/housing-plans\/?$/.test(r.url)) {
+        shared++;
+        assert.ok(hits.some((d) => stem(d.title) === stem(r.title)), geoid + ': ' + r.title + ' shown as ' + hits.map((d) => d.title).join(' / '));
+      }
+    }
+  }
+  assert.ok(n > 40, 'only ' + n + ' rows checked');
+  assert.ok(shared >= 5, 'only ' + shared + ' shared-page rows checked');
+});
+
 check('ids are unique', () => {
   const ids = studies.documents.map((d) => d.id);
   assert.equal(new Set(ids).size, ids.length);
