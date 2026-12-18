@@ -439,6 +439,8 @@ async function render(selection, countyFips, headship) {
       const tile = document.getElementById('statUnitsNeed').textContent;
       if (!/fewer homes than today/.test(tile)) bad.push(`${x.name}: the tile does not say fewer homes than today`);
       if (/surplus/i.test(tile)) bad.push(`${x.name}: the tile calls a fall in households a surplus`);
+      // The reconciliation list too ("Surplus of 977 homes" survived #3390 there; member deploy check 18 Dec 2026).
+      if (/surplus/i.test(text)) bad.push(`${x.name}: the page calls a fall in households a surplus`);
       if (c.rec && c.rec.used.units >= 0) bad.push(`${x.name}: the page reads ${c.rec.used.units}, the index ${x.metrics.future_units_needed_20yr}`);
     }
     assert.deepStrictEqual(bad, [], bad.join('\n  '));
