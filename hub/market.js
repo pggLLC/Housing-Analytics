@@ -246,7 +246,7 @@
       '<p class="note">Or start with an example: <a href="#/market?g=0828745">Fruita</a>, <a href="#/market?g=08077">Mesa County</a>, <a href="#/market?g=0812045">Carbondale</a>.</p>';
     var s = gather(g, 'Rental market check');
     if (s.html) return s.html;
-    if (global.LabHna && global.LabHna.setWorking) global.LabHna.setWorking(g); // the market check's place becomes the working place
+    if (global.LabStep && global.LabStep.viewing) global.LabStep.viewing(g); // the market check's place becomes the working place (a kept member site stays)
     var b60 = s.place ? s.place.bands[3] : null;
     var vac = metric(s.c, 'active_market_vacancy_rate_pct');
     var rent = rentPart(s), supply = supplyPart(s);
@@ -355,13 +355,16 @@
     var rate = OF.MORTGAGE_RATE || null;
     // Count and denominator together: every renter household here, from the same record (Codex P1, HA #3168).
     var all = +rec.renter_households_total;
+    // Renters over 100% AMI sit outside every band, so the count is a floor; they are named (audit CP-13, paul 17 Dec 2026).
+    var above = all > 0 && isFinite(+hh['100']) ? Math.max(0, Math.round(all - hh['100'])) : 0;
     return '<h2 id="fs-buyers">How many local households could buy</h2>' +
       '<form class="lv-form fs-buy-form" data-fs-buy="' + esc(s.entry.geoid || '') + '" onsubmit="return false"><label for="fs-price">Home price to test</label>' +
       '<input id="fs-price" name="p" type="number" data-money inputmode="numeric" min="50000" max="2000000" step="5000" value="' + esc(Math.round(price)) + '"></form>' +
       '<p class="note">' + (sold ? 'It starts at the recorded sales median, what ' + esc(num(sold.n)) + ' ' + esc(sold.what) + 's here actually sold for, ' + esc(sold.window) + (sold.part ? ': sales in ' + esc(sold.part) + ', so not a town-wide figure' : '') + '.' : 'It starts at the typical home value above.') + ' Change it to test any price.</p>' +
-      '<p class="metric-value fs-buy-n">' + esc(num(total)) + (all > 0 ? ' <span class="fs-buy-of">of ' + esc(num(all)) + '</span>' : '') + '</p><p>renter households in ' + esc(s.name) + ' could pay $' + esc(num(price)) + ' or more' +
+      '<p class="metric-value fs-buy-n">' + (above > 0 ? '<span class="fs-buy-of">at least</span> ' : '') + esc(num(total)) + (all > 0 ? ' <span class="fs-buy-of">of ' + esc(num(all)) + '</span>' : '') + '</p><p>renter households in ' + esc(s.name) + ' could pay $' + esc(num(price)) + ' or more' +
         (all > 0 ? ' (' + esc(Math.round(total / all * 100)) + '% of all renter households here)' : '') +
-        (can.length ? ', all at ' + esc(can[0].band.split('–')[0]) + '% AMI and up' : '') + '. Households above 100% AMI are not counted, so this is a floor.</p>' +
+        (can.length ? ', all at ' + esc(can[0].band.split('–')[0]) + '% AMI and up' : '') + '. ' +
+        (above > 0 ? 'The ' + esc(num(above)) + ' renter households earning over 100% AMI are not counted, and some of them could pay it, so this is a floor.</p>' : 'Households above 100% AMI are not counted, so this is a floor.</p>') +
       '<table class="data-table fs-buy-table"><caption>Renter households by income band (% AMI), and the least each band can pay</caption><thead><tr><th scope="col">Band</th><th scope="col" class="num">Renters</th><th scope="col" class="num">Can pay</th><th scope="col">Reaches it</th></tr></thead><tbody>' +
         rows.map(function (x) { return '<tr><td>' + esc(x.band.replace(' AMI', '')) + '</td><td class="num">' + esc(x.n == null ? '—' : num(x.n)) + '</td><td class="num">' + esc(x.pay == null ? '—' : '$' + num(x.pay)) + '</td><td>' + (x.pay != null && x.pay >= price ? 'Yes' : 'No') + '</td></tr>'; }).join('') + '</tbody></table>' +
       '<p class="note"><strong>Assumed.</strong> Each household is counted at the bottom of its band. What a band can pay comes from the site’s ownership engine for a four-person household: HUD’s area median income, a 30-year loan, 10% down, 30% of income for the payment, taxes, insurance and mortgage insurance' +
@@ -516,6 +519,13 @@
     var share = function (n, d) { return d > 0 ? ' (' + Math.round(n / d * 100) + '% of ' + num(d) + ')' : ''; };
     var opt = function (v, label, ok) { return ok ? '<label class="rent-own-opt"><input type="radio" name="a" value="' + v + '"' + (a === v ? ' checked' : '') + '><span>' + esc(label) + '</span></label>' : ''; };
     var topNote = bands.some(function (b) { return b.top && b.reach; });
+    // The over-100% band is priced at its 100% edge, so above what 100% of area income can pay it counts nobody, yet
+    // some of those households could pay. Each count then reads "at least" and names them (audit CP-13, paul 17 Dec
+    // 2026, decision 5: Salida at $704,551 read "0 of 2,215 owners could pay").
+    var topB = bands.filter(function (b) { return b.top; })[0];
+    var uncR = topB && !topB.reach ? hh.renter[topB.key] || 0 : 0, uncO = topB && !topB.reach ? hh.owner[topB.key] || 0 : 0;
+    var atLeast = function (u) { return u > 0 ? '<span class="fs-buy-of">at least</span> ' : ''; };
+    var uncText = function (u, who) { return u > 0 ? ' The ' + num(u) + ' ' + who + ' households earning over 100% of area median income are not counted: that band is priced at 100%, so some of them could pay it.' : ''; };
     // Every county the area reaches whose sales are not built yet, named with the file's own reason. Picked tracts can
     // span two counties, one built and one not, so each county is checked, not only the page's own (Codex P2 on HA #3267).
     var byCounty = {}; area.list.forEach(function (g) { var c = String(g).slice(0, 5); byCounty[c] = (byCounty[c] || 0) + 1; });
@@ -540,14 +550,15 @@
       '<p class="note">This area: ' + esc(area.what) + (hh.found < area.list.length ? ' (' + (area.list.length - hh.found) + ' with no household counts)' : '') + '. ' +
         (tr.length ? '' : 'To use the tracts you picked for a site, open the <a href="#/market?g=' + encodeURIComponent(s.entry.geoid) + '">Rental market check</a>, place the site, and follow its link back here. ') + '</p>' +
       '<div class="fs-area-figs">' +
-        '<p class="metric-value">' + esc(num(reachR)) + '</p><p><strong>Renter households</strong> in this area could pay $' + esc(num(price)) + ' or more' + share(reachR, hh.renterAll) + ': likely first-time buyers.</p>' +
-        '<p class="metric-value">' + esc(num(reachO)) + '</p><p><strong>Owner households</strong> could pay it from income alone' + share(reachO, hh.ownerAll) + ': possible move-up buyers. Counted separately, never added to renters; an owner who sells also brings equity, so can often pay more.</p>' +
+        '<p class="metric-value">' + atLeast(uncR) + esc(num(reachR)) + '</p><p><strong>Renter households</strong> in this area could pay $' + esc(num(price)) + ' or more' + share(reachR, hh.renterAll) + ': likely first-time buyers.' + esc(uncText(uncR, 'renter')) + '</p>' +
+        '<p class="metric-value">' + atLeast(uncO) + esc(num(reachO)) + '</p><p><strong>Owner households</strong> could pay it from income alone' + share(reachO, hh.ownerAll) + ': possible move-up buyers.' + esc(uncText(uncO, 'owner')) + ' Counted separately, never added to renters; an owner who sells also brings equity, so can often pay more.</p>' +
         (sold.tracts ? '<p class="metric-value">' + esc(num(sold.n)) + '</p><p><strong>Homes sold</strong> in this area' + (winText ? ', ' + esc(winText) : '') + (sold.mid ? '. The middle sale was between $' + esc(num(sold.mid[0])) + ' and ' + (sold.mid[1] ? '$' + esc(num(sold.mid[1])) : 'more') : '') + '.' + esc(partText) + '</p>' +
           (sold.edge != null ? '<p class="metric-value">' + esc(num(perYear)) + '</p><p><strong>Homes sold a year</strong> at or under $' + esc(num(sold.edge)) + (sold.edge !== price ? ' (the nearest price step at or below your test price)' : '') + '.' + (sold.small ? ' Leaves out ' + esc(num(sold.small)) + ' sales in ' + sold.smallTracts + ' tract' + (sold.smallTracts === 1 ? '' : 's') + ' with fewer than 20 sales, which the file does not split by price.' : '') + '</p>' : '<p class="note">Your test price is under the lowest price step ($' + esc(num((sm.price_edges || [])[0])) + '), so no sales count is shown at it.</p>') : '') +
       '</div>' +
       (notBuilt.length ? '<p class="note">' + esc(notBuilt.join(' ')) + (partial ? ' So the sales, the sales a year and the pace count only the rest of this area, while the households count all of it.' : ' So this area shows households but no sales.') + '</p>' : '') +
       (planned ? '<h3>Against ' + esc(num(planned)) + ' homes planned</h3><ul>' +
-        '<li>Buyer capture: ' + (reachR > 0 ? esc(String(Math.round(planned / reachR * 1000) / 10)) + '% of the renter households who could buy would have to buy here.' : 'no renter household here can pay the test price.') + '</li>' +
+        '<li>Buyer capture: ' + (reachR > 0 ? (uncR > 0 ? 'at most ' : '') + esc(String(Math.round(planned / reachR * 1000) / 10)) + '% of the renter households who could buy would have to buy here' + (uncR > 0 ? ', since the ' + esc(num(uncR)) + ' earning over 100% of area median income are not counted' : '') + '.'
+          : uncR > 0 ? 'not worked out: none of the counted renter households can pay the test price, and the ' + esc(num(uncR)) + ' earning over 100% of area median income are not counted.' : 'no renter household here can pay the test price.') + '</li>' +
         (perYear ? '<li>Pace: the homes planned equal ' + esc(paceText(planned / perYear)) + ' of the area’s sales at or under $' + esc(num(sold.edge)) + (partial ? ', counting only the tracts with sales built' : '') + '.</li>' : '') +
         '</ul><p class="note">No pass or fail line: no CHFA or state standard for for-sale capture exists. The full for-sale market study (members) adds absorption and resale.</p>' : '') +
       '<div class="table-scroll" tabindex="0" role="region" aria-label="Households in this area by income band"><table class="data-table fs-buy-table"><caption>Households by income band (% of area median), and the least each band can pay</caption><thead><tr><th scope="col">Band</th><th scope="col" class="num">Renters</th><th scope="col" class="num">Owners</th><th scope="col" class="num">Can pay</th></tr></thead><tbody>' +

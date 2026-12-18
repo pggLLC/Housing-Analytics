@@ -238,7 +238,8 @@
       answer: 'Tax credit rounds, state housing deadlines, law dates, board meetings, trainings, conferences, Fed rate decisions and data releases in one dated list. Each entry links the page the date came from.',
       meta: '<span class="scope-tag">Scope: Colorado</span> CHFA dates checked ' + esc(meta.generated) + '; events calendar as of ' + esc(em.as_of) + '.',
       facts: [
-        nextChfa ? { value: nice(nextChfa.date), label: 'Next CHFA round date: ' + nextChfa.title, source: 'CHFA', href: nextChfa.url } : null,
+        // The lead card keeps the entry's flags, so an estimated date says so here too (audit CP-P003, 17 Dec 2026).
+        nextChfa ? { value: nice(nextChfa.date), label: 'Next CHFA round date' + (nextChfa.flags.indexOf('Estimated date') > -1 ? ', estimated' : '') + (nextChfa.flags.indexOf('Draft QAP, not adopted') > -1 ? ', from a draft QAP' : '') + ': ' + nextChfa.title, source: 'CHFA', href: nextChfa.url } : null,
         { value: String(upcoming.length), label: 'Upcoming entries' + (kind ? ' (' + KIND_LABEL[kind] + ')' : ''), source: 'CHFA and the calendars listed below', href: s.data.events.sources[0].url }
       ].filter(Boolean)
     }) +

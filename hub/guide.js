@@ -534,6 +534,8 @@
     }, 0);
     // An anchor from the guide's own page (its address before the move) lands on the part that holds it.
     // Once the guide is drawn, its glossary terms and column headings get their definitions (see hoverHelp).
+    // Phone numbers in the guide can be tapped to call (audit CL-J09).
+    setTimeout(function () { T.telLinks(document.querySelector('.guide-body')); }, 0);
     setTimeout(function () { helpFiles(function (F) { hoverHelp(document.querySelector('.guide-body'), F, !!g.termsOnce); }); }, 0);
     function land(at) {
       var held = g.sections.filter(function (x) { return x.id === at || (x.ids || []).indexOf(at) > -1; })[0];

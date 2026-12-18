@@ -980,10 +980,12 @@
       facts: [
         { value: '+' + Math.round(rise) + '%', label: 'Since January 2020', source: 'BLS via FRED', href: fredUrl },
         { value: String(Math.round(pts[pts.length - 1][1])), label: 'Price index (January 2020 = 100), ' + when, source: 'BLS via FRED', href: fredUrl },
-        { value: String(events.length), label: 'Events marked', source: 'Policy timeline', href: COST_SRC }
+        // The timeline is on this page: the source link jumps to its heading (audit CP-P008, 17 Dec 2026; it pointed at
+        // the old cost page, which now opens this one).
+        { value: String(events.length), label: 'Events marked', source: 'Policy timeline', jump: 'cc-events' }
       ]
     }) + chart + means + tariffs +
-      '<h2>What happened along the way</h2>' + list +
+      '<h2 id="cc-events" tabindex="-1">What happened along the way</h2>' + list +
       '<p class="note">' + esc(tl.meta.note) + ' Events checked ' + esc(tl.meta.as_of) + '. A marker shows when an event happened, not that it moved prices.</p>' +
       materials(s.data.fred) + labor(s.data) +
       T.next('What to do next', [{ href: '#/deal-calculator', label: 'Test costs in the Deal Calculator →' }, { href: '#/places/incentives', label: 'See which towns offer fee relief', secondary: true }, { href: '#/places/economy', label: 'Rates, permits and jobs', secondary: true }]);

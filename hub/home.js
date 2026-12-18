@@ -72,7 +72,6 @@
     // household income).
     f.value = d.sum && d.sum.acsProfile ? Number(d.sum.acsProfile.DP04_0089E) : NaN;
     f.income = d.sum && d.sum.acsProfile ? Number(d.sum.acsProfile.DP03_0062E) : NaN;
-    f.priceRatio = f.value > 0 && f.income > 0 ? f.value / f.income : NaN;
     var need = d.proj && d.proj.housing_need && d.proj.housing_need.incremental_units_needed_dola;
     var raw = Array.isArray(need) && need.length ? need[need.length - 1] : null;
     f.need = raw == null || raw === '' ? NaN : Math.round(Number(raw));
@@ -93,6 +92,9 @@
     // The owner gap: what it takes to buy the typical home, against what owners and renters earn (ACS B25119).
     var ti = d.tenure && d.tenure.geos && d.tenure.geos['08'];
     f.incOwner = ti && ti.owner > 0 ? ti.owner : NaN; f.incRenter = ti && ti.renter > 0 ? ti.renter : NaN;
+    // The owner's home value over the owner household's income, one group on both sides (audit CP-03, paul 17 Dec
+    // 2026, decision 2: 4.6, $539,400 / $117,732 B25119). Over all households, renters included, it read 5.6.
+    f.priceRatio = f.value > 0 && f.incOwner > 0 ? f.value / f.incOwner : NaN;
     f.tenureYears = d.tenure && d.tenure.meta ? d.tenure.meta.vintage : '';
     f.rentMed = d.sum && d.sum.acsProfile ? Number(d.sum.acsProfile.DP04_0134E) : NaN;
     f.og = global.LabTpl.ownerGap(f.value, f.rentMed);
@@ -719,8 +721,8 @@
         'These households are the likeliest to fall behind or lose their home, and rents this low rarely get built without public money.', 'HUD CHAS ' + f.chasVintage, HSRC.chas] : null,
       // Each number says what it is (paul, 25 Nov: "$539,400 against $95,470 a year" was unclear). DP04_0089 is the
       // median value of owner-occupied homes; DP03_0062 is the median income of all households.
-      fin(f.priceRatio) ? ['Owners', 'A typical home costs <strong class="hh-n">' + f.priceRatio.toFixed(1) + ' years</strong> of a typical household’s income' + (fin(f.value) && fin(f.income) ? ': the typical owner’s home is valued at $' + num(f.value) + ', and the typical household earns $' + num(f.income) + ' a year' : '') + '.',
-        'First-time buyers need a far bigger income or down payment, so more households keep renting.', 'ACS 2020–2024, DP04 and DP03', HSRC.dp04] : null,
+      fin(f.priceRatio) ? ['Owners', 'A typical home costs <strong class="hh-n">' + f.priceRatio.toFixed(1) + ' years</strong> of a typical owner household’s income: the typical owner’s home is valued at $' + num(f.value) + ', and the typical owner household earns $' + num(f.incOwner) + ' a year.',
+        'First-time buyers need a far bigger income or down payment, so more households keep renting.', 'ACS ' + (f.tenureYears || '2020–2024') + ', DP04 and B25119', HSRC.b25119] : null,
       g.buy && fin(f.incRenter) ? ['Owners', 'Buying the typical home takes about <strong class="hh-n">$' + num(g.buy) + '</strong> a year in income. Renter households, the would-be first-time buyers, earn <strong>$' + num(f.incRenter) + '</strong>.',
         'At 30% of income, ' + Math.round((g.down || 0.1) * 100) + '% down and ' + (g.rate ? (g.rate * 100).toFixed(2) + '%' : 'today’s rate') + ' for 30 years, with taxes and insurance.', 'ACS ' + (f.tenureYears || '2020–2024') + ', B25119; Freddie Mac' + (g.week ? ', week of ' + g.week : ''), HSRC.b25119] : null
     ].filter(Boolean);
@@ -757,12 +759,12 @@
     if (!f || !fin(f.priceRatio)) return '';
     var r = f.priceRatio, gap = ownGap(f);
     return '<section class="ri-card hw-own" aria-label="Home prices against income in Colorado"><div class="ri-text"><p class="ri-kick">Colorado · Owners</p>' +
-      '<h3 class="ri-h">A typical home costs ' + r.toFixed(1) + ' years of a typical income</h3>' +
-      '<p>The typical owner’s home in Colorado is valued at <strong>$' + num(f.value) + '</strong>. The typical household earns <strong>$' + num(f.income) + '</strong> a year. Home values are what owners told the Census Bureau their home is worth, not a sale price.</p>' +
+      '<h3 class="ri-h">A typical home costs ' + r.toFixed(1) + ' years of a typical owner household’s income</h3>' +
+      '<p>The typical owner’s home in Colorado is valued at <strong>$' + num(f.value) + '</strong>. The typical owner household earns <strong>$' + num(f.incOwner) + '</strong> a year. Home values are what owners told the Census Bureau their home is worth, not a sale price.</p>' +
       '<div class="ri-take"><p class="ri-big">' + r.toFixed(1) + '×</p><p>income, for the typical home. Buyers also need a down payment, and the monthly cost moves with mortgage rates.</p></div>' +
       gap + '</div>' +
       // One source line per card: with the income gap shown, its source names DP03 too.
-      '<div class="ri-foot">' + (gap ? '' : '<p class="metric-source">Source: <a href="' + HSRC.dp04 + '">ACS 2020–2024 5-year, DP04</a> (median value, owner-occupied homes) and <a href="' + HSRC.dp03 + '">DP03</a> (median household income), Colorado.</p>') +
+      '<div class="ri-foot">' + (gap ? '' : '<p class="metric-source">Source: <a href="' + HSRC.dp04 + '">ACS 2020–2024 5-year, DP04</a> (median value, owner-occupied homes) and <a href="' + HSRC.b25119 + '">B25119</a> (median income of owner households), Colorado.</p>') +
       '<p class="ri-more-link"><a href="#/for-sale">What each income can pay for a home, town by town →</a></p></div></section>';
   }
 
@@ -775,7 +777,7 @@
       '<li><span class="hh-tag hh-tag-owners">Buying</span> The typical home takes about <strong>$' + num(g.buy) + '</strong> a year. Renter households, the would-be first-time buyers, earn <strong>$' + num(f.incRenter) + '</strong>: <strong>$' + num(global.LabTpl.short(g.buy, f.incRenter)) + '</strong> short. Owner households earn $' + num(f.incOwner) + '.</li>' +
       (g.rent ? '<li><span class="hh-tag hh-tag-renters">Renting</span> The typical rent ($' + num(f.rentMed) + ' a month) takes about <strong>$' + num(g.rent) + '</strong> a year. Renter households earn $' + num(f.incRenter) + (global.LabTpl.short(g.rent, f.incRenter) ? ': <strong>$' + num(global.LabTpl.short(g.rent, f.incRenter)) + '</strong> short.' : ', enough.') + '</li>' : '') + '</ul>' +
       '<p class="ri-lnote">Buying at ' + (g.rate ? (g.rate * 100).toFixed(2) + '%' : 'today’s rate') + ' for 30 years (Freddie Mac, week of ' + esc(g.week || '') + '), ' + Math.round((g.down || 0.1) * 100) + '% down, with taxes, insurance and mortgage insurance, at 30% of income. Renting at 30% of income. Typical means the median. These are two prices against two incomes, not a count of homes.</p>' +
-      '<p class="metric-source">Source: <a href="' + HSRC.b25119 + '">ACS ' + esc(f.tenureYears || '2020–2024') + ' 5-year, B25119</a> (median income of renter and owner households), <a href="' + HSRC.dp04 + '">DP04</a> (median value and rent), <a href="' + HSRC.dp03 + '">DP03</a> (median household income), <a href="https://www.freddiemac.com/pmms">Freddie Mac PMMS</a>, week of ' + esc(g.week || '') + '.</p></div>';
+      '<p class="metric-source">Source: <a href="' + HSRC.b25119 + '">ACS ' + esc(f.tenureYears || '2020–2024') + ' 5-year, B25119</a> (median income of renter and owner households), <a href="' + HSRC.dp04 + '">DP04</a> (median value and rent), <a href="https://www.freddiemac.com/pmms">Freddie Mac PMMS</a>, week of ' + esc(g.week || '') + '.</p></div>';
   }
 
   // Every hub and tool, read from the menus so it never drifts from them (paul, 15 Nov: an inventory on Home).
@@ -901,10 +903,10 @@
   function callBar(c) {
     var I = global.LabIcon;
     return '<aside class="help-call" aria-label="' + esc(c.title) + '">' + (I ? I.svg('phone', 'help-call-ic') : '') + '<div><p class="help-call-t">' + esc(c.title) + '</p>' +
-      '<p class="help-call-n">' + esc(c.phone) + '</p><p>' + esc(c.text) + ' <a href="' + esc(c.link[1]) + '">' + esc(c.link[0]) + ' ↗</a></p></div></aside>';
+      '<p class="help-call-n">' + T.tel(esc(c.phone)) + '</p><p>' + esc(c.text) + ' <a href="' + esc(c.link[1]) + '">' + esc(c.link[0]) + ' ↗</a></p></div></aside>';
   }
   function helpCard(c) {
-    return '<article class="help-card"><h3>' + esc(c.title) + '</h3>' + (c.phone ? '<p class="help-phone">' + esc(c.phone) + '</p>' : '') +
+    return '<article class="help-card"><h3>' + esc(c.title) + '</h3>' + (c.phone ? '<p class="help-phone">' + T.tel(esc(c.phone)) + '</p>' : '') +
       '<p>' + esc(c.text) + '</p><p><a href="' + esc(c.link[1]) + '">' + esc(c.link[0]) + ' ↗</a></p></article>';
   }
   function worth(p) { return /^VERIFY/.test(p.what_its_worth || '') ? 'Amount: see the program page.' : p.what_its_worth; }
@@ -936,7 +938,7 @@
       '<div class="table-scroll"><table><thead><tr><th scope="col">Provider</th><th scope="col">Area</th><th scope="col">What they offer</th><th scope="col">Phone</th></tr></thead><tbody>' +
       classes.map(function (h) {
         // Where a listing comes from a page other than the provider's own (a city or county list), that page is linked too, as on the old page.
-        return '<tr><th scope="row"><a href="' + esc(h.url) + '">' + esc(h.name) + '</a></th><td>' + esc(h.area || '') + '</td><td>' + esc(h.offers || '') + (h.source_url && h.source_url !== h.url ? ' <a class="help-src" href="' + esc(h.source_url) + '">Source</a>' : '') + '</td><td>' + esc(h.phone || '') + '</td></tr>';
+        return '<tr><th scope="row"><a href="' + esc(h.url) + '">' + esc(h.name) + '</a></th><td>' + esc(h.area || '') + '</td><td>' + esc(h.offers || '') + (h.source_url && h.source_url !== h.url ? ' <a class="help-src" href="' + esc(h.source_url) + '">Source</a>' : '') + '</td><td>' + T.tel(esc(h.phone || '')) + '</td></tr>';
       }).join('') + '</tbody></table></div></details>' +
       '<p class="metric-source"><a href="' + esc(w.local_help_meta.source_url) + '">CHFA homebuyer education provider list</a> · COHO program watchlist, checked ' + esc(w.meta.last_verified) + '</p>';
   }

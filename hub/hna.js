@@ -352,7 +352,7 @@
     laws: 'data/policy/state-housing-laws.json', vacancy: 'data/hna/vacancy-status.json', sales: 'data/hna/assessor-sales.json',
     // DOLA Output VI (paul, 2 Dec 2026): four baseline indicators by tract, the place-to-tract homes file and tract shapes.
     dispBase: 'data/market/displacement-baseline-tracts.json', tractHomes: 'data/market/census2020-place-tract-housing-co.json', tractGeom: 'data/market/pma_tract_display_geometry.geojson',
-    acsRel: 'data/hna/acs-reliability.json' };
+    acsRel: 'data/hna/acs-reliability.json', tenureInc: 'data/hna/tenure-income.json' };
   // Prop 123's steps, as the live chapter's compliance checklist sets them out, with the statute for each.
   var P123_STEPS = [
     ['Set the baseline (2024–2026)', 'Homes affordable to renters at or below 60% AMI and to buyers at or below 100% AMI, counted from 2017–2021 ACS, HUD CHAS or DOLA’s baseline tool (C.R.S. 29-32-101(2), 29-32-105(1)(c)). From 2027 the baseline no longer sets the goal (HB26-1313).'],
@@ -1323,8 +1323,9 @@
       })();
       var dolaSrc = [dolaName(), LINKS.dola], bps = ['Census Building Permits Survey' + (permits ? ', ' + permits.window : ''), 'https://www.census.gov/construction/bps/'];
       var growWord = isCounty ? 'the State Demography Office’s county household forecast' : 'this town’s share of the ' + (countyName || 'county') + ' forecast';
-      var lead = pop != null && now ? 'The forecast adds ' + num(pop - now) + ' residents over ' + hz + ' years (' + pct((pop - now) / now * 100) + ')' +
-        (size ? ', about ' + num((pop - now) / size) + ' households at today’s household size.' : '.') : null;
+      var lead = pop != null && now ? (pop >= now
+        ? 'The forecast adds ' + num(pop - now) + ' residents over ' + hz + ' years (' + pct((pop - now) / now * 100) + ')' + (size ? ', about ' + num((pop - now) / size) + ' households at today’s household size.' : '.')
+        : 'The forecast has ' + num(now - pop) + ' fewer residents in ' + hz + ' years (' + pct((now - pop) / now * 100) + ' fewer)' + (size ? ', about ' + num((now - pop) / size) + ' fewer households at today’s household size.' : '.')) : null;
       var steps = [
         ['Renters at or below 30% AMI without a home they can afford, today', v('housing_gap_units'), false, 'A shortfall now, not a projection, so it is counted apart.', [sourceOf(m('housing_gap_units'), ctx), sourceUrl(m('housing_gap_units'), ctx)]],
         ['Resident growth by ' + end, grow, true, 'Homes for the growth in households, from ' + growWord + ', at a ' + (vac == null ? 'healthy' : pct(vac)) + ' vacancy.', dolaSrc],
@@ -1333,27 +1334,29 @@
         ['Homes lost to age and demolition by ' + end, lost, false, 'Yearly loss rates by building age, from 0.02% for homes built since 2010 to 0.6% for homes built before 1940, applied to the ACS year-built count' + (isCounty ? '.' : ', shared out to the town like its projection.'), [acs + ', DP04 year built', acsUrl('DP04')]]
       ];
       var rows = steps.map(function (s) {
-        return '<li class="need-step' + (s[2] ? ' need-step-used' : '') + '"><p class="need-step-v">' + (s[1] == null ? 'Not published' : num(s[1]) + ' homes') + '</p>' +
+        return '<li class="need-step' + (s[2] ? ' need-step-used' : '') + '"><p class="need-step-v">' + (s[1] == null ? 'Not published' : homesSigned(s[1])) + '</p>' +
           '<p class="need-step-l"><strong>' + esc(s[0]) + '</strong> <span class="need-tag">' + (s[2] ? 'In the figure used' : 'Shown apart') + '</span></p>' +
           '<p class="note">' + esc(s[3]) + '</p><p class="metric-source">' + Pl.srcLine(s[4][0], s[4][1]) + '</p></li>';
       }).join('');
       var dp = function (x) { return x == null ? null : x.toFixed(2) + '×'; };
+      // A figure below zero means fewer homes than today, said in words, never a bare minus sign (HA #3390).
+      function homesSigned(x, f) { f = f || num; return x < 0 ? f(-x) + ' fewer homes than today' : f(x) + ' homes'; }
       return '<h2>Housing need over ' + hz + ' years</h2>' + '<p class="note"><span class="cn-ten cn-ten-all-homes">All homes</span> Rented and owned: the forecast counts new households, not whether they will rent or buy.</p>' +
         '<p>The State Demography Office’s forecast turned into homes: households divided by one minus a healthy vacancy rate, less the homes needed today.' + (isCounty ? '' : ' The office forecasts counties only, so a town reads its share of the county.') + '</p>' +
         (lead ? '<p class="callout">' + esc(lead) + '</p>' : '') + assume +
         '<div class="metrics">' +
         Pl.card('Homes today', units == null ? null : num(units), null, isCounty ? dolaName() : acs + ', DP04', isCounty ? LINKS.dola : acsUrl('DP04'), here) +
         Pl.card('Target vacancy', vac == null ? null : pct(vac), 'The HNA’s planning default, between HUD’s 5% healthy-market mark and a 7% cap', 'COHO methods', LINKS.methods, { level: 'index', metric: 'Target vacancy', title: 'A planning assumption the HNA sets, not a measurement.' }) +
-        (custom ? Pl.card('Homes needed by ' + end, needNum(used), used < 0 ? 'A net decrease: the forecast has fewer households here by ' + end + '.' : 'Resident growth plus in-commuters who would move closer, at the assumptions picked', dolaName(), LINKS.dola, { level: 'estimate', metric: 'Homes needed by ' + end, from: 'the ' + (isCounty ? entry.label : countyName) + ' forecast' })
-          : mc('Homes needed by ' + end, 'future_units_needed_20yr', needNum, needWhy('Resident growth plus in-commuters who would move closer'))) +
-        Pl.card('Net migration over 20 years', mig == null ? null : num(mig), isCounty ? null : 'The county’s, times the town’s blended share (' + pct(share * 100) + ')', dolaName(), LINKS.dola, isCounty ? here : { level: 'estimate', metric: 'Net migration', from: 'the ' + countyName + ' forecast' }) +
+        (custom ? Pl.card('Homes needed by ' + end, used < 0 ? needNum(-used) + ' fewer' : needNum(used), used < 0 ? 'Fewer homes than today: the forecast has fewer households here by ' + end + '. No homes are subtracted.' : 'Resident growth plus in-commuters who would move closer, at the assumptions picked', dolaName(), LINKS.dola, { level: 'estimate', metric: 'Homes needed by ' + end, from: 'the ' + (isCounty ? entry.label : countyName) + ' forecast' })
+          : mc('Homes needed by ' + end, 'future_units_needed_20yr', function (x) { return x < 0 ? needNum(-x) + ' fewer' : needNum(x); }, needWhy('Resident growth plus in-commuters who would move closer'))) +
+        Pl.card('Net migration over 20 years', mig == null ? null : mig < 0 ? num(-mig) + ' more leave' : num(mig), isCounty ? null : 'The county’s, times the town’s blended share (' + pct(share * 100) + ')', dolaName(), LINKS.dola, isCounty ? here : { level: 'estimate', metric: 'Net migration', from: 'the ' + countyName + ' forecast' }) +
         Pl.card('Homes permitted a year', permits ? num(permits.value) : null, permits && prm.avg_annual_sf_5yr && prm.avg_annual_mf_5yr ? num(prm.avg_annual_sf_5yr.value) + ' single-family, ' + num(prm.avg_annual_mf_5yr.value) + ' multifamily' : null, bps[0], bps[1], here) +
-        Pl.card('Permits against need', dp(ratio), num(perYear) + ' homes a year reach the ' + end + ' figure', bps[0], bps[1], here) +
+        Pl.card('Permits against need', perYear < 0 ? 'No growth need' : dp(ratio), perYear > 0 ? num(perYear) + ' homes a year reach the ' + end + ' figure' : perYear < 0 ? 'The ' + end + ' figure is fewer homes than today, so permits are not measured against it' : null, bps[0], bps[1], here) +
         '</div>' +
         (gap30 != null ? '<p>Homes short today for renters with the lowest incomes: ' + num(gap30) + ' at or below 30% AMI' + (gap50 != null ? ', ' + num(gap50) + ' at or below 50%' : '') + '. These are the counts a project, a voucher allocation or a preservation deal sizes against.</p>' : '') +
         '<h3>How the need figures fit together</h3><ol class="need-steps">' + rows + '</ol>' +
-        '<p><strong>Figure used for ' + end + ': ' + needNum(used) + ' homes.</strong>' + (!isCounty && needNum(used) !== num(used) ? ' The parts above add to ' + num(used) + '; a town estimate is not precise to the single home.' : '') + (incHi != null ? ' If half the in-commuters moved closer it would be ' + num(grow + incHi) + '.' : '') +
-        (lost != null ? ' Adding the homes lost to age gives ' + num(usedRaw + lost) + '; the figure used assumes every home standing today still stands.' : '') + '</p>' +
+        '<p><strong>Figure used for ' + end + ': ' + homesSigned(used, needNum) + '.</strong>' + (!isCounty && needNum(used) !== num(used) ? ' The parts above add to ' + homesSigned(used) + '; a town estimate is not precise to the single home.' : '') + (incHi != null ? ' If half the in-commuters moved closer it would be ' + homesSigned(grow + incHi) + '.' : '') +
+        (lost != null ? ' Adding the homes lost to age gives ' + homesSigned(usedRaw + lost) + '; the figure used assumes every home standing today still stands.' : '') + '</p>' +
         (ratio != null ? '<p>Permits run ' + num(permits.value) + ' homes a year (' + permits.window + ', all prices) against the ' + num(perYear) + ' a year the figure needs, ' + (ratio >= 1 ? dp(ratio) + ' the pace needed.' : 'about ' + Math.round(ratio * 100) + '% of it. Existing shortfalls are on top.') + '</p>' : '') +
         '<p class="note">The forecast by scenario is in <a href="#/place/' + esc(geoid) + '/future">Where it’s heading</a>.</p>';
     }
@@ -2267,7 +2270,19 @@
       var a = pv('DP02_0002E'), mn = pv('DP02_0006E'), ma = pv('DP02_0008E'), fn = pv('DP02_0010E'), fa = pv('DP02_0012E');
       var fam = a == null && mn == null && fn == null ? null : (a || 0) + Math.max(0, (mn || 0) - (ma || 0)) + Math.max(0, (fn || 0) - (fa || 0));
       // Income to rent the median rent at 30% of income, as the report's opening finding works it.
-      var rent = v('gross_rent_median'), inc = v('median_hh_income'), rentNeed = rent != null ? Math.round(rent * 12 / 0.3) : null;
+      var rent = v('gross_rent_median'), rentNeed = rent != null ? Math.round(rent * 12 / 0.3) : null;
+      // Rent against what renters earn (Census B25119), never the all-household median, which counts owners (audit
+      // CP-J02, paul 17 Dec 2026, decision 3). Inside the published margin the two are "about level", not "enough" or
+      // "short": Salida's renters earn $49,688 +/- $12,721 against $51,680 needed. No renter median, no comparison.
+      var renterLine = function (need) {
+        var ti = extraFile(EXTRA.tenureInc);
+        if (!ti) return '';
+        var tg = ti.geos && ti.geos[geoid], ri = tg && tg.renter > 0 ? tg.renter : null, rm = tg && tg.renter_moe > 0 ? tg.renter_moe : 0;
+        if (ri == null) return ' Census does not publish a median renter household income here, so no comparison is made.';
+        var said = ' The median renter household earns ' + money(ri) + (rm ? ', give or take ' + money(rm) : '');
+        var d = ri - need;
+        return Math.abs(d) <= rm ? said + ', so renters are about level with this rent.' : d < 0 ? said + ', ' + money(-d) + ' less.' : said + ', enough for this rent.';
+      };
       // Colorado's renter burden from the same margins file and the same Census period as this place's, or none.
       var rel = extraFile(EXTRA.acsRel), hr = rel && rel.geos && rel.geos[geoid] && rel.geos[geoid].rent_burden_30plus,
         co = rel && rel.geos && rel.geos['08'] && rel.geos['08'].rent_burden_30plus;
@@ -2280,8 +2295,8 @@
         pv('DP02_0015E') == null ? '' : Pl.card('Households with someone 65 or older', num(pv('DP02_0015E')), null, acs + ', DP02', acsUrl('DP02'), here),
         pv('DP02_0072E') == null ? '' : Pl.card('Residents with a disability', num(pv('DP02_0072E')), 'Civilians outside institutions such as nursing homes', acs + ', DP02', acsUrl('DP02'), here),
         mc('Single-family detached homes', 'pct_sf_detached', function (x) { return pct(x); }, 'Share of all homes'),
-        rentNeed == null ? '' : Pl.card('Income needed to rent the median rent', money(rentNeed), 'Keeps ' + money(rent) + ' a month at 30% of income.' +
-          (inc != null ? (rentNeed > inc ? ' The median household earns ' + money(rentNeed - inc) + ' less.' : ' The median household earns enough.') : ''), acs + ', DP04 and DP03', acsUrl('DP04'), here),
+        rentNeed == null ? '' : Pl.card('Income needed to rent the median rent', money(rentNeed), 'Keeps ' + money(rent) + ' a month at 30% of income.' + renterLine(rentNeed),
+          acs + ', DP04 and B25119', acsUrl('DP04'), here),
         mc('Renters at or below 30% AMI paying over 30% of income', 'pct_burdened_lte30', function (x) { return pct(x, 0); }),
         // Whole percents: this file sums DP04's two rounded shares (Colorado 52.8%), the report quotes Census's
         // count-based rate (52.9%); both are 53%, so the page and the report never disagree on Colorado.
@@ -3289,7 +3304,7 @@
         })().concat([
           need == null ? null : [money(need), 'income needed to buy the typical home', [sourceOf(hm, ctx), sourceUrl(hm, ctx)]]]),
         future: [kept.jobs, kept.jobsGrowth, kept.outflow],
-        action: [[needNum(v('future_units_needed_20yr')), v('future_units_needed_20yr') < 0 ? 'net change in homes needed over 20 years (a forecast decline, not homes to remove)' : 'homes needed over 20 years', [sourceOf(m('future_units_needed_20yr'), ctx), sourceUrl(m('future_units_needed_20yr'), ctx)]], kept.base, kept.permits]
+        action: [[v('future_units_needed_20yr') < 0 ? needNum(-v('future_units_needed_20yr')) : needNum(v('future_units_needed_20yr')), v('future_units_needed_20yr') < 0 ? 'fewer homes than today over 20 years (households projected to fall; no homes are subtracted)' : 'homes needed over 20 years', [sourceOf(m('future_units_needed_20yr'), ctx), sourceUrl(m('future_units_needed_20yr'), ctx)]], kept.base, kept.permits]
       }[tab] || [];
       var rows = items.filter(function (x) { return x && x[0] != null && /\d/.test(String(x[0])); });
       if (!rows.length) return '';
@@ -3334,7 +3349,8 @@
       return back + '<h1>Loading…</h1><p role="status" class="note">Loading the Housing Needs Assessment…</p>';
     }
     if (!entry) return back + '<h1>Place not found</h1><p class="lede">No Colorado place profile has the ID ' + esc(geoid) + '.</p>';
-    setWorking(geoid, entry.label); // every chapter of a place's assessment makes it the working place
+    // Every chapter of a place's assessment makes it the working place, unless a member site is kept elsewhere.
+    Step.viewing(geoid, entry.label);
     var shared = Pl.data();
     var c = loadPlace(geoid);
     var title = '<h1>' + esc(entry.label) + '</h1>';

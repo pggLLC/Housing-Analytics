@@ -559,6 +559,12 @@
     // ChfaRentLimits.unavailableMessage): owner-paid means no allowance method was chosen, and a renter-paid estimate
     // missing a size's amount is a missing bedroom amount. An unknown code would read "Rent unavailable" there.
     // The reason never changes a figure: the engine reads it only when an allowance is applied.
+    // "Owner pays all" goes over as the full calculator's own owner-pays-all method, a $0 allowance for every size
+    // (js/chfa-rent-limits.js), so it reads "Utilities in rent" as set, not "not set" (audit CP-J07, 17 Dec 2026).
+    // Rents are the same either way: the limit less nothing.
+    else if (ua && ua.reason === 'allowance_reference_missing' && f['dc-county-select']) ps.set('utilityAllowance', JSON.stringify({ applied: true, reason: null,
+      countyFips: String(f['dc-county-select']), method: 'owner_pays_all', reference: 'Owner pays all utilities (from the quick estimate)', effectiveDate: null,
+      perBedroom: { efficiency: 0, '1BR': 0, '2BR': 0, '3BR': 0, '4BR': 0 }, feesPerBedroom: { efficiency: 0, '1BR': 0, '2BR': 0, '3BR': 0, '4BR': 0 } }));
     else if (ua) ps.set('utilityAllowance', JSON.stringify({ applied: false,
       reason: ua.reason === 'allowance_entered_incomplete' ? 'allowance_bedroom_missing' : 'allowance_method_missing' }));
     return ps;
@@ -856,7 +862,10 @@
     var used = SIZES.filter(function (b) { return sizes[b] > 0; });
     var opex = q.opexMonth > 0 ? q.opexMonth : 450;
     var pupa = rule('pupa_minimum');
-    var tdcPer = units > 0 ? '<span class="hint">That is ' + esc(money(q.tdc / units)) + ' a home.</span>' : '';
+    // Under Land cost, the land a home: what was typed divided by the homes (Codex CX-59, 13 Dec 2026: this hint printed
+    // the total development cost a home, $300,000, under a $3,000,000 land cost for 60 homes). The total a home is
+    // under Total development cost.
+    var landPer = units > 0 && q.land != null && isFinite(q.land) ? '<span class="hint">That is ' + esc(money(q.land / units)) + ' of land a home.</span>' : '';
     return '<fieldset class="quick-extra quick-basic"><legend>The building</legend><div class="field-grid">' +
       '<div class="field-wrap"><label class="field">Home sizes<select name="quick:mix">' + opt('market', 'Suggested for this market', q.mix) + opt('1br', 'All 1-bedroom', q.mix) + opt('2br', 'All 2-bedroom', q.mix) + opt('3br', 'All 3-bedroom', q.mix) + '</select>' +
         '<span class="hint">' + esc(sizeNote) + (q.mix === 'market' && !mix && units > 0 ? ' The market mix is not available here, so every home is priced as a 2-bedroom.' : '') + '</span></label>' +
@@ -864,7 +873,7 @@
           '“Suggested for this market” sizes the homes to the renters in this county, or in the town you picked when its figures are reliable enough, who qualify at your income limits and can pay each size’s rent, the way CHFA’s market study rules count them. Change it if a market study for the site says otherwise.',
           'Census ACS 2020-2024 and HUD CHAS 2019-2023 renter households; <a href="' + esc(data.rules && data.rules.sources && data.rules.sources.S5 ? data.rules.sources.S5.url : '') + '">CHFA 2027-2028 Qualified Allocation Plan</a>, Appendix A, Market Study Guide; rents assume 1.5 people a bedroom, <a href="' + IRC + '">26 U.S.C. 42(g)(2)(C)</a>. The full market study is a member tool.') + '</div>' +
       '<div class="field-wrap"><label class="field">Land cost ($)<input name="quick:land" type="number" data-money min="0" step="50000" inputmode="numeric" placeholder="example: 5% of cost" value="' + (q.land != null && isFinite(q.land) ? esc(String(q.land)) : '') + '"' + (landProblem(q.land, q.tdc) ? ' aria-invalid="true" aria-describedby="quick-land-why"' : '') + '>' +
-        (landProblem(q.land, q.tdc) ? '<span class="hint warn" id="quick-land-why">' + esc(landProblem(q.land, q.tdc)) + '</span>' : tdcPer) + '</label>' +
+        (landProblem(q.land, q.tdc) ? '<span class="hint warn" id="quick-land-why">' + esc(landProblem(q.land, q.tdc)) + '</span>' : landPer) + '</label>' +
         help('land', 'What the land costs, inside the total development cost. Enter 0 if it is donated. Land never earns tax credits, so the more of the cost that is land, the smaller the credit. Leave it blank to use the example budget’s 5%.',
           '<a href="' + IRC + '">26 U.S.C. 42(d)(1)</a>: eligible basis is the building’s adjusted basis, not the land.') + '</div>' +
       '<div class="field-wrap"><label class="field">Running costs, $ a home a month<input name="quick:opex" type="number" data-money min="0" step="10" inputmode="numeric" value="' + esc(String(opex)) + '">' +
@@ -1052,7 +1061,8 @@
       (global.LabDealTown ? global.LabDealTown.field({ esc: esc, county: q.county, countyName: countyName(q.county), place: q.place, help: help, render: function () { Shell.render(); } }) : '') +
       '<div class="field-wrap"><label class="field">Total development cost ($)<input name="quick:tdc" type="number" data-money min="0" step="100000" inputmode="numeric" value="' + esc(String(q.tdc)) + '">' +
         // A starting value says it is one, with its reason (tool page pattern rule 4, Release 3, 6 Dec 2026).
-        (q.tdc === START.tdc ? '<span class="hint">Starting value, not yours: replace it with your budget.</span>' : '') + '</label>' +
+        (q.tdc === START.tdc ? '<span class="hint">Starting value, not yours: replace it with your budget.</span>' : '') +
+        (units > 0 ? '<span class="hint">That is ' + esc(money(q.tdc / units)) + ' a home, all costs.</span>' : '') + '</label>' +
         (q.tdc === START.tdc ? '<details class="quick-help" data-quick-fold="tdc-why"' + (folds['tdc-why'] ? ' open' : '') + '><summary>Why $20,000,000?</summary><p>It is the full Deal Calculator’s own starting figure, about $333,000 a home for the 60 starting homes, so the two calculators open on the same deal. It is a round example, not a published Colorado cost. Compare with a similar project in Deal summaries.</p></details>' : '') +
         help('tdc', 'Everything it takes to build the homes and open the doors: land, construction, design and permits, financing, the developer fee and reserves. Compare with a similar project in Deal summaries. CHFA caps the developer fee inside this total; the cap is quoted below.',
           (rule('developer_fee_limit') ? rule('developer_fee_limit').html : '')) + '</div>' +
@@ -1131,6 +1141,6 @@
     place: pagePlace, fullTool: fullTool, handoff: handoff, rentalParams: rentalParams, saleParams: saleParams, landProblem: landProblem, adopt: adopt,
     kind: function () { return kind; }, committedGapCard: committedGapCard,
     _inputs: function () { return data && q.county ? build(q, data, mods()) : null; },
-    _state: function () { return q; }, _follow: follow, _data: function (d) { data = d; asked = true; },
+    _state: function () { return q; }, _basicFields: function (units) { return basicFields(units); }, _follow: follow, _data: function (d) { data = d; asked = true; },
     _set: function (o) { q = Object.assign(JSON.parse(JSON.stringify(START)), o); } };
 })(window);

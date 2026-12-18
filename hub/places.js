@@ -467,8 +467,10 @@
     var n = function (v) { return esc(num(v)); }, at = function (band) { return 'at or below ' + band + '% AMI'; };
     var top = Math.max.apply(null, rows.map(function (r) { return r.short; }));
     // The story band: the lowest band whose shortfall is the largest, where the band's own count is that shortfall, so
-    // renters = homes left for them + short holds on its face. With no shortfall anywhere, the lowest band.
-    var st = rows.filter(function (r) { return r.short === top && r.own === r.short; })[0] || rows[0];
+    // renters = homes left for them + short holds on its face. With no shortfall anywhere, the widest band, the one the
+    // headline names, so the headline, the bars and the story all describe the same renters (audit CP-04, 17 Dec 2026:
+    // Lake City's headline named the 80% band while its counts were the 30% band's).
+    var st = top <= 0 ? rows[rows.length - 1] : rows.filter(function (r) { return r.short === top && r.own === r.short; })[0] || rows[0];
     // paul, 3 Dec 2026 (decision card, "Build B as mocked"): the fairer line. The headline is HUD's count of homes
     // short in plain words; it no longer says "enough low-rent homes on paper" (in 102 of the 106 towns that read it,
     // homes and households were closer than HUD's margin), "low-rent" (80% of a resort county's median is not low)
@@ -480,7 +482,7 @@
     var lo = st.moe != null ? Math.max(0, r10(st.short - st.moe)) : null, hi = st.moe != null ? r10(st.short + st.moe) : null;
     var small = st.short > 0 && lo === 0;
     var homes = num(st.short) + ' rental home' + (st.short === 1 ? '' : 's');
-    var head = st.short <= 0 ? name + ': HUD counts no shortfall of rental homes its renters ' + upto(rows[rows.length - 1].band) + ' can afford and get.'
+    var head = st.short <= 0 ? name + ': HUD counts no shortfall of rental homes its renters ' + upto(st.band) + ' can afford and get.'
       : small ? name + ' may be short about ' + homes + ' its ' + who + ' can afford and get, but HUD\u2019s sample here is small.'
       : name + ' is short about ' + homes + ' its ' + who + ' can afford and get.';
     // HUD's own cost burden for the same renters (Table 7, the place file the Afford tab's burden chart reads), only
@@ -619,7 +621,7 @@
   var TERMS = '<span class="terms"><b>Terms:</b> <abbr title="census-designated place">CDP</abbr>, a community the Census counts that has no town government. ' +
     '<abbr title="American Community Survey">ACS</abbr>, the Census Bureau\u2019s yearly household survey. ' +
     '<abbr title="U.S. Department of Housing and Urban Development">HUD</abbr>, the federal housing department, which sets income limits. ' +
-    '<abbr title="area median income">AMI</abbr>, the middle household income for the area; 30% AMI is 30% of it.</span>';
+    '<abbr title="area median income">AMI</abbr>, the median family income for the area, set by HUD; 30% AMI is 30% of it.</span>';
   // For a visitor who has no place in mind yet: the live picker's three ways in, pointing at their lab pages.
   function notSure() {
     return '<h2>Don\u2019t know your jurisdiction yet?</h2>' +
