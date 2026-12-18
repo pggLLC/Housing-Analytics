@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-18T11:41:07.899Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-18T13:17:54.517Z. Do not edit by hand.
 
 ---
 
@@ -2076,7 +2076,7 @@
 | `data/qct-colorado.json` | 436.2 KB | ✅ | 224 features |
 | `data/reports/a11y-baseline.json` | 15.4 KB | ✅ | — |
 | `data/reports/data-source-health.json` | 7.6 KB | ✅ | — |
-| `data/reports/developer-url-health.json` | 31.0 KB | ✅ | — |
+| `data/reports/developer-url-health.json` | 27.6 KB | ✅ | — |
 | `data/reports/repo-link-audit.json` | 1.92 MB | ✅ | — |
 | `data/research-journal.json` | 83.9 KB | ✅ | — |
 | `data/resort-workforce-housing-programs.json` | 158.8 KB | ✅ | — |
@@ -2421,7 +2421,7 @@
 | `test/hna-dev-context-collision.test.js` | 4.6 KB |
 | `test/hna-dp04-codes.test.js` | 6.9 KB |
 | `test/hna-export-binding-browser.test.js` | 12.7 KB |
-| `test/hna-export-matches-screen.test.js` | 77.0 KB |
+| `test/hna-export-matches-screen.test.js` | 77.3 KB |
 | `test/hna-extended-fetch-tenure.test.js` | 2.5 KB |
 | `test/hna-functionality-check.js` | 65.1 KB |
 | `test/hna-gap-summary-sources.test.js` | 5.1 KB |
@@ -2438,7 +2438,7 @@
 | `test/hna-live-region-and-load-order.test.js` | 3.7 KB |
 | `test/hna-market-call.test.js` | 8.9 KB |
 | `test/hna-mode-share.test.js` | 3.6 KB |
-| `test/hna-need-reconciliation.test.js` | 29.3 KB |
+| `test/hna-need-reconciliation.test.js` | 29.5 KB |
 | `test/hna-one-next-and-scope-words.test.js` | 10.4 KB |
 | `test/hna-orphan-charts-wired.test.js` | 5.4 KB |
 | `test/hna-ownership-need.test.js` | 36.6 KB |
