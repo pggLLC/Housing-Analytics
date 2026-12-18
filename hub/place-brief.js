@@ -34,7 +34,8 @@
     var opt = function (f) { return getJson(f).catch(function () { return null; }); };
     Promise.all([hna, getJson('data/hna/projections/' + g + '.json'), getJson('data/co_ami_gap_by_county.json'),
       opt('data/hna/vacancy-status.json'), opt('data/hna/chas_affordability_gap.json'), opt('data/hna/lihtc/' + g + '.json'),
-      opt('data/hna/workforce-need.json'), opt('data/market/co-construction-labor-cost.json'), opt('data/hna/permits.json')]).then(function (r) {
+      opt('data/hna/workforce-need.json'), opt('data/market/co-construction-labor-cost.json'), opt('data/hna/permits.json'),
+      opt('data/hna/sdo-household-check.json'), opt('data/hna/forecast-error.json')]).then(function (r) {
       c.digest = r[0][0]; c.summary = r[0][1]; c.proj = r[1];
       c.vac = r[3] && r[3].geographies ? r[3].geographies[g] || null : null;
       c.chas = r[4] && r[4].counties ? r[4].counties[g] || null : null;
@@ -44,6 +45,9 @@
       c.labor = r[7] || null;
       // Homes permitted since the survey, to carry today's shortage to 2026 (methods doc item 1).
       c.permits = r[8] && r[8].years && r[8].counties && r[8].counties[g] ? { years: r[8].years, units: r[8].counties[g].units_total } : null;
+      // SDO's own counts: where new homes went and where its forecast starts; and how far past forecasts missed (paul 18 Dec 2026).
+      c.sdo = r[9] && r[9].counties ? r[9].counties[g] || null : null;
+      c.fe = r[10] || null;
       var cs = r[2].counties; cs = Array.isArray(cs) ? cs : Object.keys(cs).map(function (k) { return cs[k]; });
       c.gap = cs.filter(function (x) { return x.fips === g; })[0] || null;
       c.ready = true; Shell.render();
@@ -128,8 +132,28 @@
     var D = global.LabHnaDola, ts = hn.tenure_split || {};
     var T = D && D.tenYear && grow10 != null ? D.tenYear({ series: ts.incremental_units_needed_tenure_adjusted, baseYear: c.proj.baseYear,
       replacement: (hn.replacement || {}).cumulative_units, ownerShare: ts.owner_share, profile: a, vac: c.vac, chas: c.chas,
-      credits: c.credits ? D.rentLimitsEnding(c.credits, null, 2026, 2036) : null, permits: c.permits, from: 2026, to: 2036 }) : null;
+      credits: c.credits ? D.rentLimitsEnding(c.credits, null, 2026, 2036) : null, permits: c.permits,
+      check: c.sdo ? { residentShare: c.sdo.new_homes ? c.sdo.new_homes.resident_share : null, lastEstimate: c.sdo.households ? c.sdo.households.last_estimate_year : null } : null, from: 2026, to: 2036 }) : null;
     if (T && !T.parts.growth) T = null;
+    var path = T && D.forecastPath && c.sdo ? D.forecastPath(c.sdo, 2026, 2036) : null;
+    var miss = T && D.forecastMiss && c.proj.population_dola ? D.forecastMiss(c.fe, c.proj.population_dola[0], 10) : null;
+    var SDO_HH = '<a href="' + SDO_URL + '">State Demography Office household counts and forecast</a>';
+    // Growth is a forecast, never a count; where it falls, SDO's last count, the forecast's start and its end side by side.
+    var forecastLine = function () {
+      var out = '';
+      if (T && T.parts.growth.decline && path) out += ' The State Demography Office counted ' + num(path.counted) + ' households here in ' + path.lastEstimateYear + '; its forecast starts at ' + num(path.first) + ' in 2026 and reaches ' + num(path.end) + ' by 2036' +
+        (Math.abs(path.jump) >= 25 ? ', about ' + num(Math.abs(path.fromCount)) + (path.fromCount < 0 ? ' fewer' : ' more') + ' than it counted' : '') + ' (' + SDO_HH + ').';
+      if (miss) out += ' This is a forecast, not a count: two in three past trend forecasts for Colorado counties this size missed by up to ' + Math.round(miss.pct) + '% at ten years (<a href="' + SDO_URL + '">SDO estimates, 1970–2025</a>).';
+      return out;
+    };
+    var incLine = function () {
+      var st = T && T.parts.shortToday ? T.parts.shortToday.total : null;
+      if (!wfInc || !(wfInc.homes > 0) || st == null || wfInc.homes <= st) return '';
+      var times = st >= 1 ? wfInc.homes / st : null;
+      return '<p><strong>Beside this count, not in it: workers who commute in.</strong> About ' + about(wfInc.homes) + ' homes if a quarter of the ' + about(wfInc.people) + ' people who commute in to work moved closer' +
+        (times != null && times >= 1.5 ? ', ' + (times >= 10 ? 'more than 10' : Math.round(times)) + ' times today’s shortage' : '') + ' (<a href="' + LODES_URL + '">Census LEHD LODES, 2024</a>). They are in the 20-year figure.</p>';
+    };
+    var wfInc = c.wf && c.wf.present_incommuter_need && typeof c.wf.present_incommuter_need.move_closer_25 === 'number' ? { homes: c.wf.present_incommuter_need.move_closer_25, people: c.wf.incommuters } : null;
     S.dola = '<a href="' + DOLA_GUIDE + '">DOLA Housing Needs Assessment Guide, pp. 42–46</a>';
     S.chfa = '<a href="' + CHFA_URL + '">CHFA tax credit properties</a>';
     var PART = { growth: 'growth', shortToday: 'today’s shortage', wearOut: 'homes that wear out', rentLimits: 'tax credit rent limits that may end' };
@@ -161,7 +185,7 @@
     // 1. Five things to know: three for renters, two for owners, each a full sentence with its years.
     var f = [];
     if (T) f.push(tenDecline
-      ? '<strong>' + esc(short) + '’s forecast has fewer households in 2036 than today</strong>, so growth adds no homes. About ' + about(T.total) + ' are still needed from 2026 to 2036: ' + tenParts() + '.' + tenMissing() + ' (' + S.sdo + '; ' + S.acs + '; COHO estimate.)'
+      ? '<strong>The State Demography Office’s forecast has fewer households in ' + esc(short) + ' in 2036 than today</strong>, so growth adds no homes. That is a forecast, not a count. About ' + about(T.total) + ' homes are still needed from 2026 to 2036: ' + tenParts() + '.' + tenMissing() + ' (' + S.sdo + '; ' + S.acs + '; COHO estimate.)'
       : '<strong>' + esc(short) + ' needs about ' + about(T.total) + ' more homes from 2026 to 2036</strong>: ' + tenParts() + '. About ' + about(T.renter) + ' are rentals and ' + about(T.owner) + ' owner homes.' + tenMissing() + ' (' + S.sdo + '; ' + S.acs + '; COHO estimate.)');
     else if (grow10 == null) f.push('<strong>The forecast file has no 2026 to 2036 homes-needed figure for ' + esc(short) + '</strong>, so this summary gives none. The <a href="#/place/' + esc(g) + '/future">Where it’s heading</a> chapter shows what the forecast has (' + S.sdo + ').');
     else f.push(decline
@@ -208,7 +232,10 @@
         li.push(num(st.total) + ' short today' + (cr ? ', carried to ' + cr.to : '') + ': the 2020–2024 survey finds ' + num(st.survey.total) + ', one home for every two overcrowded homes (' + num(st.crowded) + '), plus ' + num(vacN) +
           ' to bring vacancy to 5% for rent and 2% for sale, seasonal homes left out. This is DOLA’s catch-up (' + S.dola + ').' +
           (st.ownVacancyRange ? ' The for-sale part, ' + num(Math.min(st.ownVacancy, vacN)) + ', could be ' + num(st.ownVacancyRange[0]) + ' to ' + num(st.ownVacancyRange[1]) + ': the Census count of homes for sale has a wide margin (' + S.acs + ').' : '') +
-          (cr ? ' Carried to ' + cr.to + ': ' + (cr.fell ? 'the forecast loses households in ' + cr.surveyYear + '–' + cr.to + ', which frees no homes for those short today' : num(cr.grew) + ' more homes the forecast needs for ' + cr.surveyYear + '–' + cr.to) + ', less ' + num(cr.built) + ' permitted in ' + cr.surveyYear + '–' + (cr.to - 1) + ' (<a href="https://www.census.gov/construction/bps/">Census Building Permits Survey</a>)' + (cr.lost ? ', of which ' + num(cr.lost) + ' only replace homes lost to age and ease nothing' : '') + '.'
+          (cr ? ' Carried to ' + cr.to + ': ' + (cr.fell ? 'the forecast loses households in ' + cr.surveyYear + '–' + cr.to + ', which frees no homes for those short today' : num(cr.grew) + ' more homes the forecast needs for ' + cr.surveyYear + '–' + cr.to) + (cr.residentShare != null && cr.residentShare < 0.995
+              ? ', less ' + num(cr.built) + ' of the ' + num(cr.permitted) + ' homes permitted in ' + cr.surveyYear + '–' + (cr.to - 1) + ' (<a href="https://www.census.gov/construction/bps/">Census Building Permits Survey</a>): only ' + Math.round(cr.residentShare * 100) + '% of the homes added here from 2014 to 2024 went to people who live here, and the rest became second, seasonal or other empty homes (' + SDO_HH + ')'
+              : ', less ' + num(cr.permitted) + ' permitted in ' + cr.surveyYear + '–' + (cr.to - 1) + ' (<a href="https://www.census.gov/construction/bps/">Census Building Permits Survey</a>)') + (cr.lost ? ', and ' + num(cr.lost) + ' homes lost to age in those years are added back' : '') + '.' +
+            (cr.seam && Math.abs(cr.seam.step - cr.seam.used) >= 5 ? ' The forecast moves ' + (cr.seam.step < 0 ? 'down ' : 'up ') + num(Math.abs(cr.seam.step)) + ' homes in ' + cr.seam.year + ', the year it takes over from SDO’s counts; that step is a join between two files, so the carry uses the forecast’s next year (' + (cr.seam.used < 0 ? 'down ' : 'up ') + num(Math.abs(cr.seam.used)) + ') instead.' : '')
             : ' It stands for the survey years: no permit count here carries it to 2026.'));
       }
       if (P.wearOut) li.push(num(P.wearOut.total) + ' to replace homes that wear out or are torn down.');
@@ -221,10 +248,10 @@
     };
     out += '<h2>Homes needed, 2026 to 2036</h2>' +
       (T ? (tenDecline
-        ? '<p><strong>' + esc(short) + '’s forecast has ' + hhTxt + 'fewer households in 2036.</strong> Growth adds no homes, and a falling forecast does not ease today’s shortage. About ' + about(T.total) + ' homes are still needed, about ' + about(T.renter) + ' of them rentals.</p>'
-        : '<p><strong>About ' + about(T.total) + ' more homes</strong>, about ' + about(T.renter) + ' rentals and ' + about(T.owner) + ' owner homes.' + (grow20 > 0 ? ' Over 20 years, 2024 to 2044, the figure is about ' + about(grow20) + ', counting resident growth and workers who commute in and might move closer.' : '') + '</p>') + tenList()
+        ? '<p><strong>The State Demography Office’s forecast has ' + hhTxt + 'fewer households in ' + esc(short) + ' in 2036 than at its 2026 start.</strong> Growth adds no homes, and a falling forecast does not ease today’s shortage. About ' + about(T.total) + ' homes are still needed, about ' + about(T.renter) + ' of them rentals.' + forecastLine() + '</p>'
+        : '<p><strong>About ' + about(T.total) + ' more homes</strong>, about ' + about(T.renter) + ' rentals and ' + about(T.owner) + ' owner homes.' + (grow20 > 0 ? ' Over 20 years, 2024 to 2044, the figure is about ' + about(grow20) + ', counting resident growth and workers who commute in and might move closer.' : '') + forecastLine() + '</p>') + incLine() + tenList()
       : grow10 == null ? '<p>The forecast file has no 2026 to 2036 figure for ' + esc(short) + '.</p>'
-      : decline ? '<p><strong>' + esc(short) + '’s forecast has ' + (fin(hh26) && fin(hh36) ? num(Math.abs(hh36 - hh26)) + ' ' : '') + 'fewer households in 2036.</strong> Growth adds no homes' + (lost10 != null ? '; about ' + about(lost10) + ' still need replacing as they wear out.' : '.' + noRep) + '</p>'
+      : decline ? '<p><strong>' + esc(short) + '’s forecast has ' + (fin(hh26) && fin(hh36) ? num(Math.abs(hh36 - hh26)) + ' ' : '') + 'fewer households in 2036 than at its 2026 start.</strong> Growth adds no homes' + (lost10 != null ? '; about ' + about(lost10) + ' still need replacing as they wear out.' : '.' + noRep) + '</p>'
         : '<p><strong>About ' + about(need10) + ' more homes</strong>' + (grow20 > 0 ? '. Over 20 years, 2024 to 2044, the figure is about ' + about(grow20) + ', counting workers who commute in and might move closer.' : '.') + '</p>' +
           '<ul><li>' + num(grow10) + ' for ' + (fin(hh26) && fin(hh36) ? num(hh36 - hh26) + ' ' : '') + 'new households, with room for people to move.</li>' +
           (lost10 != null ? '<li>' + num(lost10) + ' to replace homes that wear out or are torn down.</li>' : '<li>' + noRep.trim() + '</li>') +
