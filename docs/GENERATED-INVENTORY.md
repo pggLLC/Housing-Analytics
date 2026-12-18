@@ -1,12 +1,12 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-17T21:35:55.823Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-18T01:32:29.480Z. Do not edit by hand.
 
 ---
 
 ## Root HTML Pages
 
-83 pages found.
+84 pages found.
 
 | File | Title | Size |
 |------|-------|------|
@@ -61,7 +61,7 @@
 | `housing-needs-assessment.html` | Housing Needs Assessment | COHO Analytics | 271.0 KB |
 | `ic-summary.html` | IC Summary — COHO Analytics | 18.5 KB |
 | `index.html` | COHO Analytics · Colorado affordable housing data | 12.8 KB |
-| `insights.html` | Research &amp; Analysis | COHO Analytics | 20.3 KB |
+| `insights.html` | Research &amp; Analysis | COHO Analytics | 20.4 KB |
 | `land-banking-awards.html` | Prop 123 Land Banking Awards | COHO Analytics | 13.3 KB |
 | `land-value.html` | Land Value &amp; Negotiation | COHO Analytics | 20.4 KB |
 | `lihtc-allocations.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
@@ -79,6 +79,7 @@
 | `places-hub.html` | Places and need · COHO Analytics | 14.8 KB |
 | `policy-briefs.html` | Housing News | COHO Analytics | 54.1 KB |
 | `policy-hub.html` | Policy and research · COHO Analytics | 19.1 KB |
+| `preservation-guide.html` | Preservation in Colorado | COHO Analytics | 12.5 KB |
 | `preservation.html` | Preservation Inventory | COHO Analytics | 16.8 KB |
 | `privacy-policy.html` | Privacy Policy | COHO Analytics | 14.3 KB |
 | `recommendation.html` | Recommendation | COHO Analytics | 15.0 KB |
@@ -87,7 +88,7 @@
 | `resident-services.html` | Services in affordable housing | COHO Analytics | 27.9 KB |
 | `search.html` | Search · COHO Analytics | 8.6 KB |
 | `select-jurisdiction.html` | Select Jurisdiction | COHO Analytics | 24.6 KB |
-| `sitemap.html` | Sitemap | COHO Analytics | 23.6 KB |
+| `sitemap.html` | Sitemap | COHO Analytics | 23.9 KB |
 | `state-allocation-map.html` | Colorado Snapshot | COHO Analytics | 1.2 KB |
 | `sunday-digest.html` | Sunday Digest | COHO Analytics | 4.2 KB |
 | `terms-of-use.html` | Terms of Use | COHO Analytics | 9.9 KB |
@@ -1821,7 +1822,7 @@
 | `data/hud-home-rent-limits-co-2026.json` | 60.4 KB | ✅ | — |
 | `data/hud-lihtc-co-match.json` | 225.7 KB | ✅ | — |
 | `data/insights-meta.json` | 970 B | ✅ | — |
-| `data/insights/catalog.json` | 13.3 KB | ✅ | — |
+| `data/insights/catalog.json` | 14.0 KB | ✅ | — |
 | `data/jurisdiction-briefs/_lihtc-applications-excluded.json` | 465 B | ✅ | — |
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 438.6 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 11.3 KB | ✅ | — |
@@ -2077,7 +2078,7 @@
 | `data/reports/data-source-health.json` | 7.6 KB | ✅ | — |
 | `data/reports/developer-url-health.json` | 31.0 KB | ✅ | — |
 | `data/reports/repo-link-audit.json` | 1.92 MB | ✅ | — |
-| `data/research-journal.json` | 83.4 KB | ✅ | — |
+| `data/research-journal.json` | 83.9 KB | ✅ | — |
 | `data/resort-workforce-housing-programs.json` | 158.8 KB | ✅ | — |
 | `data/schema/semantic-label-evidence.json` | 6.0 KB | ✅ | — |
 | `data/source-registry.json` | 6.2 KB | ✅ | — |

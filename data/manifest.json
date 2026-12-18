@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T21:36:39.916566Z",
+  "generated": "2026-12-18T01:33:03.564714Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -8649,7 +8649,7 @@
     "data/insights/catalog.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 13582
+      "bytes": 14344
     },
     "data/jurisdiction-briefs/_lihtc-applications-excluded.json": {
       "featureCount": 0,
@@ -10049,7 +10049,7 @@
     "data/research-journal.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 85445
+      "bytes": 85942
     },
     "data/resort-workforce-housing-programs.json": {
       "featureCount": 0,
