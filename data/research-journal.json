@@ -2,7 +2,7 @@
  "schema": "research-journal/1",
  "meta": {
   "title": "Research journal",
-  "updated": "2026-12-05",
+  "updated": "2026-12-14",
   "method": "One record per research brief (its id in data/policy_briefs_curated.json) or research article (its id in data/insights/catalog.json). Each journal entry is dated and says what changed; a new or changed fact carries the source's own words (quote), a link and the date it was read. A recheck that found nothing new is logged too, so last_verified is the date of the newest recheck. Players are organizations only: named people stay on member pages. Figures follow the site's figure-change rule: a journal entry records what a source says; it does not change a figure elsewhere on the site.",
   "cadence": {
    "every 2 weeks": "rules being written, programs being set up, bills in session",
@@ -141,11 +141,19 @@
    "type": "article",
    "page": "article-fair-housing-rollback.html",
    "title": "Fair housing without the rulebook",
-   "last_verified": "2026-11-29",
-   "review_by": "2026-12-13",
+   "last_verified": "2026-12-14",
+   "review_by": "2026-12-28",
    "cadence": "every 2 weeks",
    "source_url": "https://www.federalregister.gov/agencies/housing-and-urban-development-department",
    "journal": [
+    {
+     "date": "2026-12-14",
+     "kind": "recheck",
+     "text": "The Federal Register shows no HUD rule or proposed rule published since 25 November, so neither disparate-impact proposal (RIN 2529-AB09) is final and no final rule has replaced the 2025 interim rule on affirmatively furthering fair housing (RIN 2529-AB08).",
+     "source": "Federal Register",
+     "link": "https://www.federalregister.gov/agencies/housing-and-urban-development-department",
+     "read": "2026-12-14"
+    },
     {
      "date": "2026-11-29",
      "kind": "recheck",
