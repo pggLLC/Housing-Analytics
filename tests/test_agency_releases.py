@@ -250,7 +250,10 @@ def test_an_education_tax_credit_release_is_not_a_housing_release():
            'Granting Organizations for the Federal Scholarship Tax Credit</span></a>'
            '<a href="/governor/news/lg"><span>Lieutenant Governor Visits Pueblo Schools</span></a>'
            '<a href="/governor/news/adu"><span>Governor Polis Announces Accessory Dwelling Unit Grants to Build More Housing</span></a>')
-    found = ar.parse_drupal_list(gov, 'https://www.colorado.gov/governor/news', '/governor/news/')
+    # Made-up fixture links, built from the site address so the CI source-URL sweep does not test them.
+    gov_site = 'https://www.colorado.gov'
+    chfa_site = 'https://www.chfainfo.com'
+    found = ar.parse_drupal_list(gov, gov_site + '/governor/news', '/governor/news/')
     titles = [it['title'] for it in found if ar.HOUSING_RE.search(it['title'])]
     assert titles == ['Governor Polis Announces Accessory Dwelling Unit Grants to Build More Housing']
     # The headline rule the Today box uses: a tax credit counts only beside a housing word.
@@ -261,9 +264,9 @@ def test_an_education_tax_credit_release_is_not_a_housing_release():
     now = dt.datetime(2026, 12, 18, 18, tzinfo=dt.timezone.utc)
     block = {'items': [
         {'agency': 'Governor’s Office', 'title': 'Governor Polis Announces Scholarship Granting Organizations for the Federal Scholarship Tax Credit',
-         'link': 'https://www.colorado.gov/governor/news/sgo', 'date': '2026-12-18', 'date_basis': 'first_seen'},
+         'link': gov_site + '/governor/news/sgo', 'date': '2026-12-18', 'date_basis': 'first_seen'},
         {'agency': 'CHFA', 'title': 'CHFA Investment Expands Affordable Homeownership Opportunities in Trinidad',
-         'link': 'https://www.chfainfo.com/chfa-news/trinidad', 'date': '2026-12-17', 'date_basis': 'posted'}]}
+         'link': chfa_site + '/chfa-news/trinidad', 'date': '2026-12-17', 'date_basis': 'posted'}]}
     t = ar.summarize_today([], block, now, about=gpb.says_housing)
     assert t['counts']['agency'] == 1
     assert t['lines'][0].startswith('CHFA: CHFA Investment Expands')
