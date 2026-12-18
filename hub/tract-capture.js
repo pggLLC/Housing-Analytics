@@ -1541,6 +1541,13 @@
     b.farKey = key; b.far = { far: n + oos, outside: all + oos, outOfState: oos };
     return b.far;
   }
+  // Where the regional view's in-commuters live. Out-of-state workers have only a home state on file, not a distance, so
+  // when any are counted the line says so rather than calling them all 15+ miles away (Codex, HA #3418).
+  function farWords(fw) {
+    var oos = fw && fw.outOfState > 0 ? fw.outOfState : 0;
+    if (!oos) return 'from ' + VIEW.farMiles + '+ miles away';
+    return 'from ' + VIEW.farMiles + '+ miles away or another state' + (fw.far > 0 ? ' (' + pc(oos / fw.far) + ' of those workers live in another state, where only the state is on file, not the distance)' : '');
+  }
   function views(b) {
     var ctx = b.ctx, units = ctx.units, tier = ctx.tier, town = siteTown(b), out = [];
     b.viewWhy = [];
@@ -1575,7 +1582,7 @@
         var per = function (k) { return (wf.by[k] || 0) / wf.incommuters; };
         var rt = band ? fw.far * per(band) : null, ra = fw.far * ANY_BANDS.reduce(function (s, k) { return s + per(k); }, 0);
         out.push({ id: 'regional-ic', label: 'Regional plus in-commuters', tag: 'regional', ic: true, far: fw,
-          who: function (q, mode) { return mode !== 'any' && rt == null ? noBand() : num(mode === 'any' ? R.qA : R.qT) + ' renter households + ' + num(mode === 'any' ? ra : rt) + ' workers’ households from 15+ miles away' + (fw.outOfState > 0 && fw.far > 0 ? ' (' + pc(fw.outOfState / fw.far) + ' of those workers live in another state)' : '') + ' who could move in'; },
+          who: function (q, mode) { return mode !== 'any' && rt == null ? noBand() : num(mode === 'any' ? R.qA : R.qT) + ' renter households + ' + num(mode === 'any' ? ra : rt) + ' workers’ households ' + farWords(fw) + ' who could move in'; },
           rT: R.qT, rA: R.qA, qT: plus(R.qT, rt), qA: plus(R.qA, ra), pool: plus(R.pool, ra), existing: R.existing, supplyNotes: R.supplyNotes });
       }
     }
@@ -1619,7 +1626,7 @@
       '<ul class="tc-vlist">' + cards + '</ul>' +
       '<p class="note">Black mark: CHFA’s 85% line (<a href="' + MSG + '" rel="noopener">2027–28 QAP</a>). Capture = homes ÷ households who qualify. ' + (isOlder(b) ? 'Penetration is not shown for older adults. ' : 'Penetration = (tax credit homes already there + these) ÷ renter households who qualify at 20 to 80% AMI, plus in-commuters’ households at 30 to 80%. ') +
         (isOlder(b) ? 'In-commuters are left out for older adults. ' : 'In-commuters: ' + (V.wf ? 'a quarter of the people who work in ' + (V.wf.from === 'town' && V.town ? V.town.name : 'the county') + ' but live elsewhere, as households, by pay (LEHD LODES 2024; the needs assessment’s move-closer share)' : 'the workforce file did not load') +
-        '; for the regional view, a quarter of those whose job is in its tracts and who live more than ' + VIEW.farMiles + ' miles from the site, at the same rate per worker. Out-of-state homes are not in the tract flows. ') +
+        '; for the regional view, a quarter of those whose job is in its tracts and who live more than ' + VIEW.farMiles + ' miles from the site or in another state (LODES gives an out-of-state worker’s home state only, not how far away it is), at the same rate per worker. ') +
         (b.ctx.s.x._est26 ? 'Renters who qualify are counted as of 2026: each tract’s ACS 2020–2024 renters grown with the State Demography Office’s household estimates (towns to July 2025, county forecast to 2026); the CHFA test gives the likely range. ' : 'Renters who qualify are counted from ACS 2020–2024; the 2026 estimate did not load. ') +
         'Town residents: the needs assessment’s share of each tract in the town, scaled to the town’s ACS renter count (HUD CHAS 2019–2023, Census ACS 5-year). The local and regional areas are COHO screening views, not CHFA market areas.</p>' +
       '<p class="metric-source">' + [
@@ -2005,5 +2012,5 @@
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
   }
 
-  global.LabTractCapture = { incomeTiers: incomeTiers, farWorkers: farWorkers, outOfState: outOfState, plannedIn: plannedIn, utilitiesFor: utilitiesFor, surveyRentWords: surveyRentWords, leaseUp: leaseUp, vacancyOf: vacancyOf, vacancyHtml: vacancyHtml, hudIndex: hudIndex, reportsOf: reportsOf, reportsHtml: reportsHtml, section: section, suggest: suggest, current: current, now: now, keyOf: keyOf, record: record, pickedArea: pickedArea, needsReason: needsReason, parseList: parseList, RULES: RULES, FILES: FILES, mountAll: mountAll, analyse: analyse, compIn: compIn, s8Index: s8Index };
+  global.LabTractCapture = { incomeTiers: incomeTiers, farWorkers: farWorkers, farWords: farWords, outOfState: outOfState, plannedIn: plannedIn, utilitiesFor: utilitiesFor, surveyRentWords: surveyRentWords, leaseUp: leaseUp, vacancyOf: vacancyOf, vacancyHtml: vacancyHtml, hudIndex: hudIndex, reportsOf: reportsOf, reportsHtml: reportsHtml, section: section, suggest: suggest, current: current, now: now, keyOf: keyOf, record: record, pickedArea: pickedArea, needsReason: needsReason, parseList: parseList, RULES: RULES, FILES: FILES, mountAll: mountAll, analyse: analyse, compIn: compIn, s8Index: s8Index };
 })(window);
