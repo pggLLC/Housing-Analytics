@@ -71,9 +71,10 @@ def test_every_county_moves_with_the_sdo_household_forecast(forecast, county_fil
         assert cf in forecast, f'{cf}: not in the household forecast'
         f = forecast[cf]
         bi = years.index(base_year)
-        base_hh = d['base']['households']
-        assert base_hh is not None and abs(hh[bi] - base_hh) < 0.01, (
-            f'{cf}: the series starts at {hh[bi]}, the profile base year says {base_hh}')
+        # The series is SDO's household file itself (paul 18 Dec 2026): it starts at that file's own
+        # base-year estimate, which can differ from the county profile's base.households.
+        assert base_year in f and abs(hh[bi] - f[base_year]) < 0.01, (
+            f'{cf}: the series starts at {hh[bi]}, the SDO household file says {f.get(base_year)}')
         for i, y in enumerate(years):
             if y not in f or base_year not in f:
                 continue
@@ -131,12 +132,14 @@ def test_method_labels_are_only_the_known_values(county_files):
 
 # ── the builder's own functions ──────────────────────────────────────────────
 
-def test_project_households_prefers_the_forecast_change_over_the_profile_base():
+def test_project_households_uses_the_forecast_files_own_counts_not_the_profile_base():
+    # The county profile can be an older vintage than the household file; starting from it put two
+    # different 2026 household figures on the site (paul 18 Dec 2026). Every year is SDO's own count.
     years = [2024, 2025, 2026]
     hh, method = hna.project_households(
         years, 2024, base_households=100.0, pop_dola=[1000.0, 1100.0, 1200.0], headship=0.1,
         forecast_by_year={2024: 50.0, 2025: 60.0, 2026: 75.0})
-    assert hh == [100.0, 110.0, 125.0], 'each year moves by the forecast change from its base year, from the profile base'
+    assert hh == [50.0, 60.0, 75.0], "each year is the household file's own estimate or forecast"
     assert method == [FORECAST] * 3
 
 
@@ -145,7 +148,7 @@ def test_project_households_falls_back_to_the_headship_rate_only_where_the_forec
     hh, method = hna.project_households(
         years, 2024, base_households=100.0, pop_dola=[1000.0, 1100.0, 1200.0], headship=0.1,
         forecast_by_year={2024: 50.0, 2025: 60.0})
-    assert hh == [100.0, 110.0, 120.0]
+    assert hh == [50.0, 60.0, 120.0]
     assert method == [FORECAST, FORECAST, HEADSHIP]
     hh, method = hna.project_households(years, 2024, 100.0, [1000.0, 1100.0, 1200.0], 0.1, None)
     assert hh == [100.0, 110.0, 120.0] and method == [HEADSHIP] * 3, 'no forecast at all: the pre-#2260 method, labelled'

@@ -210,6 +210,14 @@ jobs:
           SKIP_GEO_CONFIG: 'true'
         run: python3 scripts/hna/build_hna_data.py 2>&1
 
+      - name: SDO household check (forecast start, where new homes went)
+        # Reads the SDO household and profile files the projection phase just
+        # cached in data/hna/source/ and writes data/hna/sdo-household-check.json
+        # (committed with the rest of data/hna). test:sdo-household-check
+        # re-derives it and checks it agrees with data/hna/projections.
+        if: ${{ inputs.statewide_only != true }}
+        run: python3 scripts/hna/build_sdo_household_check.py
+
       - name: Phase 2.5 — Refresh statewide summary (data/hna/summary/08.json)
         # The statewide file has its own generator because it aggregates at
         # state:08 rather than looping counties. It sat hand-seeded from

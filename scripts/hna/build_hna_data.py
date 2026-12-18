@@ -2664,11 +2664,14 @@ def project_households(out_years: list[int], base_year: int, base_households: fl
                        forecast_by_year: dict[int, float] | None) -> tuple[list, list]:
     """Household series for one county, and the method that produced each year.
 
-    Preferred: the SDO household forecast's change from the base year, added
-    to the profile's base-year households. The profile count stays the base
-    (it is what housing_units and vacancy_rate describe), and every later
-    year moves by exactly what the SDO forecast moves, which already carries
-    changing household size and age structure. Fallback, for a year or county
+    Preferred: the SDO household file's own count for every year, its base-year
+    estimate included. The county profile can be an older vintage than the
+    household file (profiles-county.csv was still Vintage 2024 when the
+    household file was Vintage 2025), and starting from the profile's count
+    put two different 2026 household figures on the site (Pitkin 8,312 here
+    vs 8,034 in the 2026 estimate; paul 18 Dec 2026, "Build all five"). The
+    change from year to year is the forecast's either way, so need figures,
+    which count change, do not move. Fallback, for a year or county
     the forecast does not cover: population x the constant base-year headship
     rate, the method every county used before 2026-10 (#2260). A year with
     neither is None, never 0.
@@ -2681,7 +2684,7 @@ def project_households(out_years: list[int], base_year: int, base_households: fl
         f_y = f.get(y)
         p = pop_dola[i] if i < len(pop_dola) else None
         if base_households is not None and f_base is not None and f_y is not None:
-            hh.append(base_households + (f_y - f_base))
+            hh.append(f_y)
             method.append(HOUSEHOLD_METHOD_FORECAST)
         elif p is not None and headship is not None:
             hh.append(p * headship)
@@ -3026,6 +3029,8 @@ def build_dola_projections_by_county():
             'net_migration_20y': netmig_20y,
             'base': {
                 'population': popb,
+                # The county profile's count, the one its housing_units and vacancy_rate describe;
+                # households_dola[0] is SDO's household file for the same year and can differ from it.
                 'households': base_households,
                 'housing_units': base_units,
                 'vacancy_rate': base_vac,
@@ -3079,10 +3084,10 @@ def build_dola_projections_by_county():
                 'components_vintage': comp_vintage,
                 'households_vintage': hh_vintage,
                 'notes': ('Population and net migration from county components-of-change; '
-                          'base-year households/units/vacancy from county profiles; '
-                          'households after the base year move by the SDO county household '
-                          'forecast\'s change from its base-year value (household_method '
-                          '"sdo_household_forecast"), falling back to population x the constant '
+                          'base-year households/units/vacancy from county profiles; households_dola '
+                          'is the SDO county household file\'s own estimate or forecast for every year '
+                          '(household_method "sdo_household_forecast"), which can differ from the '
+                          'profile\'s base count, falling back to population x the constant '
                           'base-year headship rate ("constant_headship") where the forecast has no value.')
             }
         }
@@ -3197,12 +3202,13 @@ def _build_state_projection_aggregate():
     # Compute from the rounded aggregate base totals used in payload, and keep
     # 5 decimal places so housing_units ~= households / (1 - vacancy_rate/100)
     # remains within tolerance after serialization/rounding.
+    profile_hh = rounded_total_base_hh
     state_vacancy_rate = round(
-        (1 - rounded_total_base_hh / rounded_total_base_units) * 100, 5
+        (1 - profile_hh / rounded_total_base_units) * 100, 5
     ) if rounded_total_base_units else 0.0
     vacancy_denominator = 1.0 - (state_vacancy_rate / 100.0)
     statewide_housing_units = round(
-        rounded_total_base_hh / vacancy_denominator, 2
+        profile_hh / vacancy_denominator, 2
     ) if vacancy_denominator > 0 else 0.0
 
     households_dola = _sum_housing_series('households_dola')

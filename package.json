@@ -509,6 +509,7 @@
     "test:production-figure-names-its-reading": "node test/production-figure-names-its-reading.test.js && node test/production-read-names-both-parts.test.js",
     "test:hna-need-reconciliation": "node test/hna-need-reconciliation.test.js",
     "test:growth-figure-agrees": "node test/growth-figure-agrees.test.js",
+    "test:sdo-household-check": "node test/sdo-household-check.test.js",
     "test:hna-assumption-defaults": "node test/hna-assumption-defaults.test.js",
     "test:need-severity-place-level": "node --test test/need-severity-is-place-level.test.mjs",
     "test:workforce-gap": "node --test test/workforce-gap-is-job-based.test.mjs",
