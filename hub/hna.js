@@ -597,8 +597,11 @@
       // Asked for alongside the State check's own files, not after them, so the page draws once rather than redrawing
       // (and closing an open menu) a moment after it looks finished.
       var lf = extraFile(EXTRA.lihtcCounty(o.countyFips)), pj = extraFile(EXTRA.projection(o.countyFips)), pp = isCounty ? {} : extraFile(EXTRA.projection('places'));
-      var wf = extraFile(EXTRA.workforce), lb = extraFile(EXTRA.labor);
-      if (o.loading || !lf || !pj || !pp || !wf || !lb) return null;
+      var wf = extraFile(EXTRA.workforce), lb = extraFile(EXTRA.labor), pm = extraFile(EXTRA.permits);
+      if (o.loading || !lf || !pj || !pp || !wf || !lb || !pm) return null;
+      // Homes permitted since the survey, to carry today's shortage to 2026 (Census Building Permits Survey).
+      var prm = (isCounty ? pm.counties : pm.places) || {}, pr0 = prm[geoid];
+      var permits = pr0 && pm.years ? { years: pm.years, units: pr0.units_total } : null;
       var rec = isCounty ? null : (pp.places || {})[geoid] || {};
       var rep = isCounty ? ((pj.housing_need || {}).replacement || {}).cumulative_units : rec.replacement_cumulative;
       // A town in more than one county (Aurora, Westminster) reads CHFA's statewide list, so its properties in its other
@@ -607,7 +610,7 @@
       if (!list) return null;
       // A list that did not load is not "no rent limits ending": that part is left out and named as missing.
       var credits = extraFailed(listFile) ? null : D.rentLimitsEnding(list.features, isCounty ? null : placeShort, TEN_FROM, TEN_TO);
-      var t = D.tenYear({ series: o.series, baseYear: o.baseYear, replacement: rep, ownerShare: o.ownerShare, profile: o.profile, vac: o.vac, chas: o.chas, credits: credits, from: TEN_FROM, to: TEN_TO });
+      var t = D.tenYear({ series: o.series, baseYear: o.baseYear, replacement: rep, ownerShare: o.ownerShare, profile: o.profile, vac: o.vac, chas: o.chas, credits: credits, permits: permits, from: TEN_FROM, to: TEN_TO });
       if (!t || !t.parts.growth) return null;
       t.beside = D.jobsBeside(((isCounty ? wf.counties : wf.places) || {})[geoid], lb);
       return t;
@@ -624,6 +627,15 @@
       if (b.rate != null) s += (b.older != null ? ' ' : ' Beside this count, not in it: ') + 'Colorado\u2019s job openings averaged ' + b.rate.toFixed(1) + '% of jobs over the ' + (b.rateMonths === 12 ? '12 months' : b.rateMonths + (b.rateMonths === 1 ? ' month' : ' months')) + ' to ' + monthName(b.ratePeriod) +
         (b.openingsHere != null ? '; at that statewide rate, about ' + num(round10(b.openingsHere)) + ' jobs here are open at a time' : '') + '. BLS has no county or town figure.';
       return s;
+    }
+    // How today's shortage was carried from the survey to 2026, or that it was not (methods doc items 1 and 2).
+    function carriedText(st, county) {
+      if (!st) return '';
+      var c = st.carried, r = county ? num : function (x) { return num(round10(x)); }, out;
+      if (c) out = ' Short today is the 2020\u20132024 survey\u2019s shortage' + (st.survey && st.survey.total != null ? ', ' + r(st.survey.total) + ',' : '') + ' carried to ' + c.to + ': ' + (c.fell ? 'no homes added for ' + c.surveyYear + '\u2013' + c.to + ', when the forecast falls' : r(c.grew) + ' more homes the forecast needs for ' + c.surveyYear + '\u2013' + c.to) + (c.built ? ', less ' + num(c.built) + ' permitted in ' + c.surveyYear + '\u2013' + (c.to - 1) : '') + '.';
+      else out = ' Short today stands for the 2020\u20132024 survey; no permit count here carries it to ' + TEN_FROM + '.';
+      if (st.ownVacancyRange) out += ' Its for-sale part, ' + r(st.ownVacancy) + ', could be ' + r(st.ownVacancyRange[0]) + ' to ' + r(st.ownVacancyRange[1]) + ' within the Census margin.';
+      return out;
     }
     var BESIDE_SRC = [['LEHD LODES 2024, jobs by worker age', 'https://lehd.ces.census.gov/data/#lodes'], ['BLS Job Openings and Labor Turnover Survey, Colorado', 'https://www.bls.gov/jlt/']];
     var TEN_PART = { growth: 'growth', shortToday: 'today\u2019s shortage', wearOut: 'homes that wear out', rentLimits: 'tax credit rent limits that may end' };
@@ -642,11 +654,12 @@
       if (P.wearOut) bits.push(num(shown.wearOut) + ' to replace homes that wear out');
       if (P.rentLimits) bits.push(P.rentLimits.total > 0 ? num(shown.rentLimits) + ' tax credit rentals whose rent limits may end' : 'no tax credit rent limits reach 30 years');
       var detail = bits.join('; ') + '. About ' + num(split[0]) + ' rentals and ' + num(split[1]) + ' owner homes.' +
+        carriedText(P.shortToday, isCounty) +
         (P.rentLimits && P.rentLimits.undatedUnits ? ' Not counted: ' + num(P.rentLimits.undatedUnits) + ' tax credit homes with no opening year on file.' : '') +
         (t.missing.length ? ' Not counted, because its file did not load: ' + t.missing.map(function (k) { return TEN_PART[k]; }).join(', ') + '.' : '') +
         ' In-commuters are in the 20-year figure, not here.' + besideText(t.beside);
       return Pl.card('Homes needed, ' + TEN_FROM + ' to ' + TEN_TO + ', rented and owned', num(total), detail,
-        [[dolaName(), LINKS.dola], [acs + ', DP04 and B25004', acsUrl('DP04')], ['DOLA Housing Needs Assessment Guide, pp. 42\u201346', DOLA_GUIDE], ['CHFA tax credit properties', 'https://www.chfainfo.com/rental-housing/housing-credit']].concat(t.beside && (t.beside.older != null || t.beside.rate != null) ? BESIDE_SRC : []), null,
+        [[dolaName(), LINKS.dola], [acs + ', DP04 and B25004', acsUrl('DP04')], ['DOLA Housing Needs Assessment Guide, pp. 42\u201346', DOLA_GUIDE], ['CHFA tax credit properties', 'https://www.chfainfo.com/rental-housing/housing-credit'], ['Census Building Permits Survey', 'https://www.census.gov/construction/bps/']].concat(t.beside && (t.beside.older != null || t.beside.rate != null) ? BESIDE_SRC : []), null,
         { level: 'estimate', metric: 'Homes needed, ' + TEN_FROM + ' to ' + TEN_TO, from: 'COHO\u2019s 10-year count: growth, today\u2019s shortage, homes that wear out and rent limits that may end' });
     }
     // The 20-year need as one bar (Gemini round 16, page 03; paul 11-06 "fix the gaps"). The solid parts are the

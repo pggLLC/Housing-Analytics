@@ -745,10 +745,12 @@ async function exportAll(c) {
     const D = require('../hub/hna-dola.js');
     const proj = readJson('data/hna/projections/08077.json'), hn = proj.housing_need;
     const vs = readJson('data/hna/vacancy-status.json').geographies['08077'], ch = readJson('data/hna/chas_affordability_gap.json').counties['08077'];
+    // Today's shortage is carried to 2026 with the county's 2024–2025 permits, as on the page (methods review item 1).
+    const pf = readJson('data/hna/permits.json'), permits = { years: pf.years, units: pf.counties['08077'].units_total };
     const T = D.tenYear({ series: hn.tenure_split.incremental_units_needed_tenure_adjusted, baseYear: proj.baseYear, replacement: hn.replacement.cumulative_units,
       ownerShare: hn.tenure_split.owner_share, profile: readJson('data/hna/summary/08077.json').acsProfile, vac: vs, chas: ch,
-      credits: D.rentLimitsEnding(readJson('data/hna/lihtc/08077.json').features, null, 2026, 2036), from: 2026, to: 2036 });
-    assert(T && T.parts.shortToday && T.parts.rentLimits && !T.missing.length, 'Mesa\'s 10-year count is incomplete on the committed files');
+      credits: D.rentLimitsEnding(readJson('data/hna/lihtc/08077.json').features, null, 2026, 2036), permits, from: 2026, to: 2036 });
+    assert(T && T.parts.shortToday && T.parts.shortToday.carried && T.parts.rentLimits && !T.missing.length, 'Mesa\'s 10-year count is incomplete on the committed files');
     const about = (n) => Number(Math.round(n / (Math.abs(n) >= 1000 ? 100 : 10)) * (Math.abs(n) >= 1000 ? 100 : 10)).toLocaleString('en-US');
     const cty = readJson('data/co_ami_gap_by_county.json').counties.find((x) => x.fips === '08077');
     const short30 = cty.min_shortfall_matched_le_ami_pct['30'];

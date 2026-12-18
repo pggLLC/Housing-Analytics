@@ -156,7 +156,12 @@
     return table(own, rent, {
       crowded: crowded, crowdUnits: crowdUnits, addRent: addRent, addOwn: addOwn,
       rentVacNow: rentVacNow, ownVacNow: ownVacNow, forRent: forRent, forSale: forSale,
-      moe: vac && vac.moe ? { for_rent: n(vac.moe.for_rent), for_sale_only: n(vac.moe.for_sale_only) } : null
+      moe: vac && vac.moe ? { for_rent: n(vac.moe.for_rent), for_sale_only: n(vac.moe.for_sale_only) } : null,
+      // The Census count of homes for sale is small and its margin wide (La Plata 144 +/- 128), so the homes that would
+      // lift owner vacancy to 2% are also given at both ends of that margin (90% confidence). The point figure is used.
+      addOwnRange: vac && vac.moe && n(vac.moe.for_sale_only) != null ? [
+        Math.max(0, OWN_VAC * ownerBase / (1 - OWN_VAC) - (forSale + n(vac.moe.for_sale_only))),
+        Math.max(0, OWN_VAC * ownerBase / (1 - OWN_VAC) - Math.max(0, forSale - n(vac.moe.for_sale_only)))] : null
     });
   }
 
@@ -248,6 +253,33 @@
     return out;
   }
 
+  // Today's shortage stands for the survey (ACS 2020-2024, ending surveyYear), while growth is counted from the start of
+  // the window, so the years between fall in neither part (methods doc item 1, paul 16 Dec 2026). Carry it forward:
+  // add the forecast's homes needed from the survey year to the window (its cumulative series, index 0 = baseYear,
+  // with room for 5% of rentals and 2% of owner homes to stand empty) and subtract the homes permitted in those years
+  // (Census Building Permits Survey). A forecast fall frees nothing. A net gain is split like growth; a net fall shrinks both tenures alike. Never
+  // below zero. permits: { years: [...], units: [...] }. Null (shortage left at the survey) when a year is missing.
+  function carryShort(cu, ku, series, base, from, surveyYear, permits) {
+    var sy = n(surveyYear) != null ? surveyYear : 2024;
+    if (!cu || !ku || !series || base == null || !permits || !permits.years || !permits.units || sy >= from || sy < base) return null;
+    var a = n(series[sy - base]), b = n(series[from - base]);
+    if (a == null || b == null) return null;
+    var built = 0;
+    for (var y = sy; y < from; y++) {
+      var i = permits.years.indexOf(y), u = i === -1 ? null : n(permits.units[i]);
+      if (u == null) return null;
+      built += u;
+    }
+    // A falling forecast frees no homes for today's shortage (the same rule as keep-up), so a fall counts as zero.
+    var fell = b - a < 0 ? Math.round(a - b) : 0, grew = Math.max(0, b - a), net = grew - built, total = Math.max(0, Math.round(cu.total + net)), owner, renter;
+    if (net >= 0) {
+      var os = ku.total > 0 ? ku.owner / ku.total : (cu.total > 0 ? cu.owner / cu.total : 0);
+      owner = Math.round(cu.owner + net * os);
+    } else owner = cu.total > 0 ? Math.round(total * cu.owner / cu.total) : 0;
+    owner = Math.min(total, Math.max(0, owner)); renter = total - owner;
+    return { total: total, owner: owner, renter: renter, surveyYear: sy, to: from, grew: Math.round(grew), fell: fell, built: built, net: Math.round(net) };
+  }
+
   function tenYear(o) {
     o = o || {};
     var from = o.from || 2026, to = o.to || from + YEARS, base = n(o.baseYear), s = o.series;
@@ -258,13 +290,18 @@
     for (var i = 1; i <= YEARS; i++) win.push(n(s[k + i]) == null ? null : s[k + i] - s[k]);
     var ku = keepUp(win, os, o.chas);
     var cu = catchUp(o.profile, o.vac, o.chas);
+    var carry = carryShort(cu, ku, s, base, from, o.surveyYear, o.permits);
     var rp = o.replacement, lost = rp && n(rp[k]) != null && n(rp[k + YEARS]) != null ? Math.round(rp[k + YEARS] - rp[k]) : null;
     if (lost != null && lost < 0) lost = 0;
     var lostOwn = lost != null && os != null ? Math.round(lost * os) : null;
     var ex = o.credits ? o.credits.units : null;
     var parts = {
       growth: ku ? { total: ku.total, owner: ku.owner, renter: ku.renter, decline: ku.parts.decline || 0 } : null,
-      shortToday: cu ? { total: cu.total, owner: cu.owner, renter: cu.renter, crowded: Math.round(cu.parts.crowdUnits), rentVacancy: Math.round(cu.parts.addRent), ownVacancy: Math.round(cu.parts.addOwn) } : null,
+      shortToday: cu ? { total: carry ? carry.total : cu.total, owner: carry ? carry.owner : cu.owner, renter: carry ? carry.renter : cu.renter,
+        crowded: Math.round(cu.parts.crowdUnits), rentVacancy: Math.round(cu.parts.addRent), ownVacancy: Math.round(cu.parts.addOwn),
+        ownVacancyRange: cu.parts.addOwnRange ? cu.parts.addOwnRange.map(Math.round) : null,
+        survey: { total: cu.total, owner: cu.owner, renter: cu.renter, year: carry ? carry.surveyYear : null },
+        carried: carry } : null,
       wearOut: lost != null && lostOwn != null ? { total: lost, owner: lostOwn, renter: lost - lostOwn } : null,
       rentLimits: ex != null ? { total: ex, owner: 0, renter: ex, list: o.credits.list, undated: o.credits.undated || [], undatedUnits: o.credits.undatedUnits || 0 } : null
     };
@@ -688,7 +725,7 @@
     return out.split('&amp;').join('&').replace(/\s+/g, ' ').replace(/ ([.,;:])/g, '$1').trim();
   }
 
-  var api = { AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, tenYear: tenYear, jobsBeside: jobsBeside, JOLTS_CO: JOLTS_CO, rentLimitsEnding: rentLimitsEnding, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo, DISP: DISP, displacement: displacement, displacementCategory: displacementCategory, KIT_PARTS: KIT_PARTS, kitBody: kitBody, kitProblem: kitProblem };
+  var api = { AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, tenYear: tenYear, carryShort: carryShort, jobsBeside: jobsBeside, JOLTS_CO: JOLTS_CO, rentLimitsEnding: rentLimitsEnding, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo, DISP: DISP, displacement: displacement, displacementCategory: displacementCategory, KIT_PARTS: KIT_PARTS, kitBody: kitBody, kitProblem: kitProblem };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.LabHnaDola = api;
 })(typeof window !== 'undefined' ? window : this);
