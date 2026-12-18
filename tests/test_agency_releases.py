@@ -240,3 +240,30 @@ def test_today_counts_only_stories_whose_headline_says_housing():
     assert len(t['top']) == 2
     # Without a relevance rule (older callers), every new story still counts.
     assert ar.summarize_today(stories, {'items': []}, now)['counts']['stories'] == 4
+
+
+def test_an_education_tax_credit_release_is_not_a_housing_release():
+    # Audit CP-P002 (18 Dec 2026): the Governor's newsroom posted two releases on the education (scholarship)
+    # tax credit; "tax credit" and "Lieutenant" (tenant) passed the agency filter and the Today box led with them.
+    import generate_policy_briefs as gpb
+    gov = ('<a href="/governor/news/sgo"><span>Governor Polis Announces the First Wave of Colorado’s Approved Scholarship '
+           'Granting Organizations for the Federal Scholarship Tax Credit</span></a>'
+           '<a href="/governor/news/lg"><span>Lieutenant Governor Visits Pueblo Schools</span></a>'
+           '<a href="/governor/news/adu"><span>Governor Polis Announces Accessory Dwelling Unit Grants to Build More Housing</span></a>')
+    found = ar.parse_drupal_list(gov, 'https://www.colorado.gov/governor/news', '/governor/news/')
+    titles = [it['title'] for it in found if ar.HOUSING_RE.search(it['title'])]
+    assert titles == ['Governor Polis Announces Accessory Dwelling Unit Grants to Build More Housing']
+    # The headline rule the Today box uses: a tax credit counts only beside a housing word.
+    assert not gpb.says_housing('What They’re Saying About Colorado’s Growing List of Scholarship Granting Organizations for new Education Tax Credit')
+    assert gpb.says_housing('CHFA Announces 2026 Round Two Housing Tax Credit Awards')
+    assert gpb.says_housing('Low-income tax credit apartments open in Pueblo')
+    # Agency lines and counts in the Today box meet the same rule as outlet stories.
+    now = dt.datetime(2026, 12, 18, 18, tzinfo=dt.timezone.utc)
+    block = {'items': [
+        {'agency': 'Governor’s Office', 'title': 'Governor Polis Announces Scholarship Granting Organizations for the Federal Scholarship Tax Credit',
+         'link': 'https://www.colorado.gov/governor/news/sgo', 'date': '2026-12-18', 'date_basis': 'first_seen'},
+        {'agency': 'CHFA', 'title': 'CHFA Investment Expands Affordable Homeownership Opportunities in Trinidad',
+         'link': 'https://www.chfainfo.com/chfa-news/trinidad', 'date': '2026-12-17', 'date_basis': 'posted'}]}
+    t = ar.summarize_today([], block, now, about=gpb.says_housing)
+    assert t['counts']['agency'] == 1
+    assert t['lines'][0].startswith('CHFA: CHFA Investment Expands')
