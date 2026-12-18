@@ -213,6 +213,17 @@
       "published": "2026-10-18"
     },
     {
+      "id": "preservation-guide",
+      "section": "reference",
+      "type": "Guide",
+      "title": "Preservation in Colorado",
+      "url": "preservation-guide.html",
+      "summary": "How a Colorado affordable rental stays affordable when its restrictions end or it goes up for sale: acquisition and rehab, local governments' right of first refusal and first offer (HB24-1175), mobile home park residents' chance to buy, Prop 123's count of unsubsidized affordable homes, CHFA's CAHP fund, and tax credit buildings after year 15. Sources checked 10 December 2026.",
+      "sources": ["C.R.S. 29-4-1201 to 1208", "CHFA", "Colorado Division of Housing", "DOLA", "CHFA 2027-2028 QAP"],
+      "maintenance": "dated",
+      "published": "2026-12-10"
+    },
+    {
       "id": "colorado-deep-dive",
       "section": "data",
       "type": "Data exploration",
