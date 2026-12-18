@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated": "2026-12-17T10:14:21Z",
-    "as_of": "2026-12-17",
+    "generated": "2026-12-18T09:58:52Z",
+    "as_of": "2026-12-18",
     "horizon_days": 120,
     "past_days": 365,
     "categories": {
@@ -30,8 +30,8 @@
       "id": "housing_colorado",
       "name": "Housing Colorado upcoming events",
       "url": "https://housingcolorado.org/events/",
-      "status": "ok",
-      "listed": 0,
+      "status": "unreachable",
+      "note": "ValueError: Housing Colorado events list not found on the page",
       "upcoming": 0
     },
     {
@@ -56,7 +56,7 @@
       "url": "https://colorado.planning.org/conferences-and-meetings/event-calendar",
       "status": "ok",
       "listed": 31,
-      "upcoming": 1
+      "upcoming": 0
     },
     {
       "id": "fomc",
@@ -79,8 +79,8 @@
       "name": "FRED release calendar: CPI, jobs report, housing starts",
       "url": "https://fred.stlouisfed.org/",
       "status": "ok",
-      "listed": 2,
-      "upcoming": 2
+      "listed": 1,
+      "upcoming": 1
     },
     {
       "id": "curated",
@@ -92,30 +92,6 @@
     }
   ],
   "events": [
-    {
-      "title": "Housing starts and permits (New Residential Construction) released",
-      "start": "2026-12-17",
-      "end": null,
-      "time": null,
-      "location": null,
-      "online": true,
-      "organizer": "U.S. Census Bureau",
-      "url": "http://www.census.gov/construction/nrc/",
-      "source": "fred",
-      "category": "release"
-    },
-    {
-      "title": "Housing Strategies Peer Exchange",
-      "start": "2026-12-17",
-      "end": null,
-      "time": "09:00",
-      "location": null,
-      "online": false,
-      "organizer": "APA Colorado",
-      "url": "https://us06web.zoom.us/meeting/register/tZEtceqrqTIjH9drTSNNcvphcB4Norn6OMbU",
-      "source": "apa_colorado",
-      "category": "other"
-    },
     {
       "title": "Housing starts and permits (New Residential Construction) released",
       "start": "2026-12-23",
@@ -287,6 +263,30 @@
     }
   ],
   "past": [
+    {
+      "title": "Housing Strategies Peer Exchange",
+      "start": "2026-12-17",
+      "end": null,
+      "time": "09:00",
+      "location": null,
+      "online": false,
+      "organizer": "APA Colorado",
+      "url": null,
+      "source": "apa_colorado",
+      "category": "other"
+    },
+    {
+      "title": "Housing starts and permits (New Residential Construction) released",
+      "start": "2026-12-17",
+      "end": null,
+      "time": null,
+      "location": null,
+      "online": true,
+      "organizer": "U.S. Census Bureau",
+      "url": "http://www.census.gov/construction/nrc/",
+      "source": "fred",
+      "category": "release"
+    },
     {
       "title": "Proposition 123 Unit Goal and Commitment Office Hours",
       "start": "2026-12-16",
@@ -4213,42 +4213,6 @@
       "url": "https://www.chfainfo.com/about-chfa/leadership/board/december-2025-chfa-board-of-directors-meeting",
       "source": "chfa",
       "category": "board"
-    },
-    {
-      "title": "Training Webinar: CHFA FHA Streamline Refinance Training for Operations Staff",
-      "start": "2025-12-17",
-      "end": null,
-      "time": "13:30",
-      "location": "Online",
-      "online": true,
-      "organizer": "CHFA",
-      "url": "https://attendee.gotowebinar.com/register/7899121782461961309",
-      "source": "chfa",
-      "category": "developer"
-    },
-    {
-      "title": "Proposition 123 Community Support Team Office Hours: Southeastern Region",
-      "start": "2025-12-17",
-      "end": null,
-      "time": "13:00",
-      "location": null,
-      "online": false,
-      "organizer": "DOLA Proposition 123",
-      "url": "https://dlg.colorado.gov/regional-managers-and-regional-assistants",
-      "source": "prop123",
-      "category": "developer"
-    },
-    {
-      "title": "chfareach: AI and Housing: Transforming Operations for Efficiency, Webinar",
-      "start": "2025-12-17",
-      "end": null,
-      "time": "12:55",
-      "location": "Online",
-      "online": true,
-      "organizer": "CHFA",
-      "url": "https://www.chfainfo.com/rental-housing/chfareach/chfareach-calendar/chfareach-ai-and-housing-transforming-operations-for-efficiency-webinar-12-03-2025",
-      "source": "chfa",
-      "category": "compliance"
     }
   ]
 }
