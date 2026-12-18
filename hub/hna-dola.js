@@ -259,7 +259,7 @@
   // with room for 5% of rentals and 2% of owner homes to stand empty) and subtract the homes permitted in those years
   // (Census Building Permits Survey). A forecast fall frees nothing. A net gain is split like growth; a net fall shrinks both tenures alike. Never
   // below zero. permits: { years: [...], units: [...] }. Null (shortage left at the survey) when a year is missing.
-  function carryShort(cu, ku, series, base, from, surveyYear, permits) {
+  function carryShort(cu, ku, series, base, from, surveyYear, permits, replacement) {
     var sy = n(surveyYear) != null ? surveyYear : 2024;
     if (!cu || !ku || !series || base == null || !permits || !permits.years || !permits.units || sy >= from || sy < base) return null;
     var a = n(series[sy - base]), b = n(series[from - base]);
@@ -270,14 +270,19 @@
       if (u == null) return null;
       built += u;
     }
+    // Permits are gross: some replace homes that wore out or came down in the same years. Only the net gain eases
+    // today's shortage, so the homes lost to age (the wear-out series, cumulative from baseYear) come off the permits
+    // first (methods check, paul 18 Dec 2026 "Fix it, then merge"). No loss series here: none taken off, and lost is null.
+    var ra = replacement ? n(replacement[sy - base]) : null, rb = replacement ? n(replacement[from - base]) : null;
+    var lost = ra != null && rb != null ? Math.max(0, rb - ra) : null, added = built - (lost || 0);
     // A falling forecast frees no homes for today's shortage (the same rule as keep-up), so a fall counts as zero.
-    var fell = b - a < 0 ? Math.round(a - b) : 0, grew = Math.max(0, b - a), net = grew - built, total = Math.max(0, Math.round(cu.total + net)), owner, renter;
+    var fell = b - a < 0 ? Math.round(a - b) : 0, grew = Math.max(0, b - a), net = grew - added, total = Math.max(0, Math.round(cu.total + net)), owner, renter;
     if (net >= 0) {
       var os = ku.total > 0 ? ku.owner / ku.total : (cu.total > 0 ? cu.owner / cu.total : 0);
       owner = Math.round(cu.owner + net * os);
     } else owner = cu.total > 0 ? Math.round(total * cu.owner / cu.total) : 0;
     owner = Math.min(total, Math.max(0, owner)); renter = total - owner;
-    return { total: total, owner: owner, renter: renter, surveyYear: sy, to: from, grew: Math.round(grew), fell: fell, built: built, net: Math.round(net) };
+    return { total: total, owner: owner, renter: renter, surveyYear: sy, to: from, grew: Math.round(grew), fell: fell, built: built, lost: lost == null ? null : Math.round(lost), net: Math.round(net) };
   }
 
   function tenYear(o) {
@@ -290,7 +295,7 @@
     for (var i = 1; i <= YEARS; i++) win.push(n(s[k + i]) == null ? null : s[k + i] - s[k]);
     var ku = keepUp(win, os, o.chas);
     var cu = catchUp(o.profile, o.vac, o.chas);
-    var carry = carryShort(cu, ku, s, base, from, o.surveyYear, o.permits);
+    var carry = carryShort(cu, ku, s, base, from, o.surveyYear, o.permits, o.replacement);
     var rp = o.replacement, lost = rp && n(rp[k]) != null && n(rp[k + YEARS]) != null ? Math.round(rp[k + YEARS] - rp[k]) : null;
     if (lost != null && lost < 0) lost = 0;
     var lostOwn = lost != null && os != null ? Math.round(lost * os) : null;

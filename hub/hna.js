@@ -632,7 +632,7 @@
     function carriedText(st, county) {
       if (!st) return '';
       var c = st.carried, r = county ? num : function (x) { return num(round10(x)); }, out;
-      if (c) out = ' Short today is the 2020\u20132024 survey\u2019s shortage' + (st.survey && st.survey.total != null ? ', ' + r(st.survey.total) + ',' : '') + ' carried to ' + c.to + ': ' + (c.fell ? 'no homes added for ' + c.surveyYear + '\u2013' + c.to + ', when the forecast falls' : r(c.grew) + ' more homes the forecast needs for ' + c.surveyYear + '\u2013' + c.to) + (c.built ? ', less ' + num(c.built) + ' permitted in ' + c.surveyYear + '\u2013' + (c.to - 1) : '') + '.';
+      if (c) out = ' Short today is the 2020\u20132024 survey\u2019s shortage' + (st.survey && st.survey.total != null ? ', ' + r(st.survey.total) + ',' : '') + ' carried to ' + c.to + ': ' + (c.fell ? 'no homes added for ' + c.surveyYear + '\u2013' + c.to + ', when the forecast falls' : r(c.grew) + ' more homes the forecast needs for ' + c.surveyYear + '\u2013' + c.to) + (c.built ? ', less ' + num(c.built) + ' permitted in ' + c.surveyYear + '\u2013' + (c.to - 1) + (c.lost && r(c.lost) !== '0' ? ' (' + r(c.lost) + ' of them replace homes lost to age, so they ease nothing)' : '') : '') + '.';
       else out = ' Short today stands for the 2020\u20132024 survey; no permit count here carries it to ' + TEN_FROM + '.';
       if (st.ownVacancyRange) out += ' Its for-sale part, ' + r(st.ownVacancy) + ', could be ' + r(st.ownVacancyRange[0]) + ' to ' + r(st.ownVacancyRange[1]) + ' within the Census margin.';
       return out;
