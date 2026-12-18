@@ -30,13 +30,15 @@
     return [{ label: 'Home', href: '#/' }, { label: m.title, href: m.hub }].concat(sub ? [sub[1]] : [], extra || [], page ? [{ label: page }] : []);
   }
 
-  // facts: [{ value, label, source, href }]. Each fact names its source; a fact without one is not shown.
+  // facts: [{ value, label, source, href, jump }]. Each fact names its source; a fact without one is not shown. jump: the
+  // id of the section on this page that is the source, linked the way "On this page" links are (route kept, ?at=).
   function factStrip(facts) {
     var shown = (facts || []).filter(function (f) { return f.value != null && f.source; });
     if (!shown.length) return '';
     return '<ul class="fact-strip">' + shown.map(function (f) {
-      return '<li><span class="fact-value">' + esc(f.value) + '</span><span class="fact-label">' + esc(f.label) + '</span>' +
-        '<span class="fact-source">' + (f.href ? '<a href="' + esc(f.href) + '">' + esc(f.source) + '</a>' : esc(f.source)) + '</span></li>';
+      return '<li><span class="fact-value">' + tel(esc(f.value)) + '</span><span class="fact-label">' + esc(f.label) + '</span>' +
+        '<span class="fact-source">' + (f.jump ? '<a href="#/' + esc(location.hash.slice(2).split('?')[0]) + '?at=' + esc(f.jump) + '" data-jump="' + esc(f.jump) + '">' + esc(f.source) + '</a>'
+          : f.href ? '<a href="' + esc(f.href) + '">' + esc(f.source) + '</a>' : esc(f.source)) + '</span></li>';
     }).join('') + '</ul>';
   }
 
@@ -816,6 +818,35 @@
           (s.src ? '<a class="kit-flow-src" href="' + esc(s.src[1]) + '" target="_blank" rel="noopener">' + esc(s.src[0]) + '</a>' : '') + '</div></li>';
       }).join('') + '</ol>' + (o.source ? '<figcaption class="metric-source">' + o.source + '</figcaption>' : '') + '</figure>';
   }
+  // Phone numbers a phone can call (audit CL-J09, 11 Dec 2026: none on Housing help or the renter guide could be tapped).
+  // tel(text): escaped text with each US number, or 2-1-1, made a tel: link; telLinks(root): the same over a drawn page's
+  // words, outside any link, button or form field. The words shown stay exactly as written.
+  var TEL = /(?:\b1[-. ])?(?:\(\d{3}\) ?|\b\d{3}[-. ])\d{3}[-. ]\d{4}\b|\b2-1-1\b/g;
+  function telHref(n) {
+    var d = n.replace(/\D/g, '');
+    return 'tel:' + (d === '211' ? '211' : '+1' + d.slice(-10));
+  }
+  function tel(text) {
+    return String(text || '').replace(TEL, function (n) { return '<a class="tel" href="' + telHref(n) + '">' + n + '</a>'; });
+  }
+  function telLinks(root) {
+    if (!root || !root.ownerDocument) return;
+    var doc = root.ownerDocument, w = doc.createTreeWalker(root, 4), nodes = [], n;
+    while ((n = w.nextNode())) { TEL.lastIndex = 0; if (TEL.test(n.nodeValue)) nodes.push(n); }
+    nodes.forEach(function (node) {
+      var par = node.parentNode;
+      if (!par || (par.closest && par.closest('a, button, code, pre, textarea, select, option, script, style'))) return;
+      var text = node.nodeValue, last = 0, frag = doc.createDocumentFragment(), m;
+      TEL.lastIndex = 0;
+      while ((m = TEL.exec(text))) {
+        if (m.index > last) frag.appendChild(doc.createTextNode(text.slice(last, m.index)));
+        var a = doc.createElement('a'); a.className = 'tel'; a.href = telHref(m[0]); a.textContent = m[0];
+        frag.appendChild(a); last = m.index + m[0].length;
+      }
+      if (last < text.length) frag.appendChild(doc.createTextNode(text.slice(last)));
+      par.replaceChild(frag, node);
+    });
+  }
   // A drawn count: one dot per item, the first `on` filled, with the count in words beside it for screen readers.
   function dots(n, on, label) {
     var out = '<span class="kit-dots" role="img" aria-label="' + esc(label || (on + ' of ' + n)) + '">';
@@ -831,5 +862,5 @@
     }).join('') + '</ul>';
   }
 
-  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, seg: seg, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, loadBrand: loadBrand, brandCsv: brandCsv, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices };
+  global.LabTpl = { TEMPLATES: TEMPLATES, summary: summary, ownerGap: ownerGap, short: short, B25119_URL: B25119_URL, newest: newest, stamp: stamp, means: means, terms: terms, firstTerms: firstTerms, alt: alt, ALT_MAX: ALT_MAX, gapTone: gapTone, toneBadge: toneBadge, crumbs: crumbs, trail: trail, head: head, factStrip: factStrip, onThisPage: onThisPage, pageTabs: pageTabs, next: next, seg: seg, source: source, fold: fold, foldHtml: foldHtml, openAround: openAround, printBar: printBar, loadPdfTools: loadPdfTools, loadBrand: loadBrand, brandCsv: brandCsv, foldSources: foldSources, sortable: sortable, flow: flow, dots: dots, choices: choices, tel: tel, telLinks: telLinks };
 })(window);

@@ -2217,6 +2217,8 @@ details.type-more > summary { min-height: 44px; display: flex; align-items: cent
 .help-call a { color: var(--on-dark); }
 .help-call-t { font-weight: 600; color: var(--on-dark-soft); }
 .help-call-n { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+/* A phone number made a tel: link (LabTpl.tel) keeps its digits on one line. */
+a.tel { white-space: nowrap; }
 .help-call .help-call-ic { width: 3rem; height: 3rem; padding: .6rem; border-radius: 50%; background: var(--slate); color: var(--on-fill); }
 .help-more > summary { font-size: .93rem; }
 .kit-flow-b > b a { color: inherit; }
@@ -2502,3 +2504,7 @@ nav.step-path ol > li.sp-current > .sp-box::before { margin: 0 0 8px; height: 6p
 :root:not(#_) nav.step-path .sp-title .live-tag { display: inline; line-height: 1; padding-block: 0; vertical-align: baseline; }
 /* Three states only (paul, 8 Dec 2026, the USWDS step indicator): done = green line + check, this step = thick line +
    bold name, not done = grey. No "visited" fill. */
+
+/* Viewing a place while a member site is kept elsewhere: one tap to make it the site (18 Dec 2026). */
+.sp-where .sp-place .sp-keep { margin-left: .4rem; padding: 0; border: 0; background: none; color: var(--pine); font: inherit; text-decoration: underline; cursor: pointer; }
+.sp-where .sp-place .sp-keep:focus-visible { outline: 3px solid var(--pine); outline-offset: 2px; }

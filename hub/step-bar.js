@@ -102,6 +102,33 @@
     } catch (err) { /* storage off: the address still carries it */ }
     return w;
   }
+  // The member site keeps one site, an address or a town (coho-backend gated/js/whitepaper/member-place.js, under
+  // SITE_KEY), and a link never replaces it by itself (paul, 1 Dec 2026). A hub page opened on a place from its
+  // address used to make that place the working place, newer than the site, so just opening Las Animas County
+  // replaced a member's kept K 4/10 Road, Fruita (member deploy check, 18 Dec 2026). So while a site is kept and is
+  // still the current one (no place picked after it), a page opened on another place shows it without keeping it,
+  // and the bar offers one tap to make it the site. A pick (a search, the map, a page's own picker) still keeps it.
+  // The public site keeps no site, so there every page opened on a place still makes it the working place.
+  var SITE_KEY = 'coho-member-site';
+  function keptSite() {
+    var x;
+    try { x = JSON.parse(global.localStorage.getItem(SITE_KEY) || 'null'); } catch (e) { return null; }
+    if (!x || typeof x !== 'object') return null;
+    var geoid = GEO.test(String(x.geoid || '')) ? String(x.geoid) : '', at = Number(x.at);
+    var label = String(x.label || x.name || '').slice(0, 120);
+    if (!geoid && !label) return null;
+    var s = { geoid: geoid, label: label || nameFor(geoid) || geoid, at: isFinite(at) && at > 0 ? at : 0 };
+    // As member-place.js reads it: a town or county picked after the site, somewhere else, replaces it.
+    var a = kept(MEMBER_KEY), b = kept(WORK_KEY), p = a && b ? (b.at > a.at ? b : a) : (a || b);
+    return p && p.at > s.at && p.geoid !== s.geoid ? null : s;
+  }
+  // The place a page opened on from its address: kept as the working place, unless a member site is kept elsewhere.
+  function viewing(geoid, label) {
+    if (!GEO.test(String(geoid || ''))) return null;
+    var site = keptSite();
+    if (site && site.geoid !== geoid) return { geoid: geoid, label: label || nameFor(geoid) || geoid, viewing: true, site: site };
+    return setWorking(geoid, label);
+  }
   function clearWorking() {
     try { global.localStorage.removeItem(WORK_KEY); global.localStorage.removeItem(MEMBER_KEY); } catch (e) { /* nothing kept */ }
   }
@@ -184,7 +211,7 @@
   // "do we really need fruita twice?"); it keeps the step and a Change place link. The slim bar that shows once the
   // title has scrolled away still names the place.
   function stepPath(away, at, geoid, title) {
-    var w = geoid ? setWorking(geoid) || { geoid: geoid, label: geoid } : working();
+    var w = geoid ? viewing(geoid) || { geoid: geoid, label: geoid } : working();
     var g = w ? encodeURIComponent(w.geoid) : '';
     // The Buyer market check and the Quick for-sale estimate are for-sale steps whatever product was picked, so their
     // bar walks the for-sale path (one page top, 6 Dec 2026). A mixed project keeps its rental path and "also" line.
@@ -240,11 +267,13 @@
     // One line says where you are: the step, and the place, with a way to change or clear it. The same line rides
     // at the top of the screen once the bar scrolls away (bindStepBar).
     var step = hereAt > -1 ? '<span class="sp-of">Step ' + (hereAt + 1) + ' of ' + PATH.length + ' · <strong>' + esc(hereName || PATH[hereAt][0]) + '</strong></span>' : '';
-    var place = '<span class="sp-place">' + (w ? 'Working on: <strong>' + esc(w.label) + '</strong> · <a href="' + esc(go('#/places')) + '">Change</a>'
+    // Viewing a place while the member's site is kept elsewhere: both are named, with one tap to switch.
+    var keep = w && w.viewing ? ' · Your site: <strong>' + esc(w.site.label) + '</strong> <button type="button" class="sp-keep" data-sp-keep="' + esc(w.geoid) + '" data-sp-label="' + esc(w.label) + '">Make ' + esc(w.label) + ' my site</button>' : '';
+    var place = '<span class="sp-place">' + (w && w.viewing ? 'Viewing: <strong>' + esc(w.label) + '</strong>' + keep : w ? 'Working on: <strong>' + esc(w.label) + '</strong> · <a href="' + esc(go('#/places')) + '">Change</a>'
       : '<span class="sp-none">No place picked yet.</span> <a class="sp-need" data-sp-need="1" href="' + esc(go('#/places')) + '">' + NEED + '</a>') + '</span>';
     var where = step + place;
     var named = w && title && String(title).indexOf(w.label) > -1;
-    var top = named ? step + '<span class="sp-place"><a class="sp-change" href="' + esc(go('#/places')) + '">Change place</a></span>' : where;
+    var top = named ? step + '<span class="sp-place">' + (keep ? keep.slice(3) : '<a class="sp-change" href="' + esc(go('#/places')) + '">Change place</a>') + '</span>' : where;
     // The next step as a button on a phone (UX review, 6 Dec 2026): the step after this one, or the first step not
     // done when no step is marked here.
     var ni = hereAt > -1 ? hereAt + 1 : PATH.map(function (x, i) { return i; }).filter(function (i) { return done.indexOf(i) < 0; })[0];
@@ -263,8 +292,14 @@
     if (bindStepBar.done || !global.document) return;
     bindStepBar.done = true;
     document.addEventListener('click', function (ev) {
-      var t = ev.target.closest && ev.target.closest('[data-sp-clear], [data-sp-all], [data-sp-up], [data-sp-fold], [data-sp-need]');
+      var t = ev.target.closest && ev.target.closest('[data-sp-clear], [data-sp-all], [data-sp-up], [data-sp-fold], [data-sp-need], [data-sp-keep]');
       if (!t) return;
+      if (t.hasAttribute('data-sp-keep')) {
+        // The member's own choice: this place becomes the working place and, on the member site, the site.
+        setWorking(t.getAttribute('data-sp-keep'), t.getAttribute('data-sp-label') || undefined);
+        if (global.LabShell && global.LabShell.render) global.LabShell.render(); else if (mount.el) mount(mount.el, mount.at);
+        headerPlace(); return;
+      }
       if (t.hasAttribute('data-sp-need')) {
         var p = pagePicker();
         if (p) { ev.preventDefault(); toPicker(p); return; }
@@ -377,13 +412,13 @@
   function mount(el, at, geoid, label) {
     if (!el) return;
     mount.el = el; mount.at = at;
-    if (geoid && label) setWorking(geoid, label);
+    if (geoid && label) viewing(geoid, label);
     el.innerHTML = stepPath(true, at, geoid);
     bindStepBar();
     headerPlace();
   }
   if (global.LabShell) bindStepBar();
 
-  global.LabStep = { PATH: PATH, OWN: OWN, product: product, placed: placed, withPlace: withPlace, WORK_KEY: WORK_KEY, MEMBER_KEY: MEMBER_KEY, working: working, setWorking: setWorking, nameFor: nameFor, headerPlace: headerPlace, clearWorking: clearWorking, path: stepPath, mount: mount, bind: bindStepBar,
+  global.LabStep = { PATH: PATH, OWN: OWN, product: product, placed: placed, withPlace: withPlace, WORK_KEY: WORK_KEY, MEMBER_KEY: MEMBER_KEY, working: working, setWorking: setWorking, viewing: viewing, keptSite: keptSite, nameFor: nameFor, headerPlace: headerPlace, clearWorking: clearWorking, path: stepPath, mount: mount, bind: bindStepBar,
     refresh: function () { if (bindStepBar.check) bindStepBar.check(); } };
 })(window);

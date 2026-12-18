@@ -302,7 +302,9 @@
     // The data pages of Learn (one menu, 4 Dec 2026): Research and data's entries but the research library, and the pages
     // each folds in.
     var m = { title: 'Data and methods', question: 'Where does each number come from, and can I trust it?', groups: [] };
-    global.LabNav.pages().filter(function (p) { return p.menu === 'policy' && p.group === 'Research and data' && p.item.lab !== '#/research' && !(p.under && p.under.lab === '#/research'); }).forEach(function (p) {
+    global.LabNav.pages().filter(function (p) { return p.menu === 'policy' && p.group === 'Research and data' && p.item.lab !== '#/research' && !(p.under && p.under.lab === '#/research') &&
+      // This page is the menu's 'Data and methods' entry: a card for it would open the page it is on (audit CP-P004, 17 Dec 2026).
+      p.item.lab !== '#/data' && !(p.under && p.under.lab === '#/data'); }).forEach(function (p) {
       var g = m.groups[m.groups.length - 1];
       if (!p.under) m.groups.push(g = { title: p.item.label, items: [] });
       g.items.push(p.item);
