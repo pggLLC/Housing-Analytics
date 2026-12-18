@@ -50,8 +50,8 @@ const fixture = {
     [lrUrl]: { status: 'broken', httpStatus: 404, consecutiveFailures: 3, lastOkAt: null },
     [docUrl]: { status: 'timeout', httpStatus: null, consecutiveFailures: 2, lastOkAt: '2026-11-01T00:00:00Z' },
     [tickUrl]: { status: 'broken', httpStatus: 404, consecutiveFailures: 4, lastOkAt: null },
-    'https://example.invalid/not-used-anywhere': { status: 'broken', httpStatus: 404, consecutiveFailures: 9 },
-    'https://example.invalid/one-week': { status: 'broken', httpStatus: 404, consecutiveFailures: 1 },
+    'https://example.com/not-used-anywhere': { status: 'broken', httpStatus: 404, consecutiveFailures: 9 },
+    'https://example.com/one-week': { status: 'broken', httpStatus: 404, consecutiveFailures: 1 },
     'https://www.ibm.com/': { status: 'auth', httpStatus: 403, consecutiveFailures: 9 },
   },
 };
