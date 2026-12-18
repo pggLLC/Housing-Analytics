@@ -23,6 +23,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sanitizeExtractedUrl } from './url-health-policy.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const MIN_FAILS = 2;
@@ -54,7 +55,14 @@ async function listMarkdown(dir) {
 // Which files (and top-level JSON keys) hold each url.
 async function whereUsed() {
   const where = new Map();
-  const add = (url, label) => {
+  // Same key the sweep stores: sanitizeExtractedUrl, then drop the #hash
+  // (normalizeUrl in url-health-sweep.mjs). A url in backticks or followed by
+  // punctuation would otherwise never match its health record.
+  const add = (raw, label) => {
+    const cleaned = sanitizeExtractedUrl(raw);
+    if (!cleaned) return;
+    let url = cleaned;
+    try { const u = new URL(cleaned); u.hash = ''; url = u.toString(); } catch (_) {}
     if (!where.has(url)) where.set(url, new Set());
     where.get(url).add(label);
   };

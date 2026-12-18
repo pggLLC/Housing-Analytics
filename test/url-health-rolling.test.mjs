@@ -39,12 +39,17 @@ const lr = fs.readFileSync('data/hna/local-resources.json', 'utf8');
 const lrUrl = JSON.parse(lr)['place:0873825'].housingLead.url;
 const docsMd = fs.readFileSync('docs/DATA-SOURCES.md', 'utf8');
 const docUrl = (docsMd.match(/https:\/\/[^\s)\]>"']+/) || [])[0];
-assert.ok(lrUrl && docUrl, 'fixture urls not found');
+// A url written in backticks in docs/ (Codex P2 on #3417): the sweep stores it
+// sanitized, so the usage map must use the same key.
+const tickMd = fs.readFileSync('docs/MARKET-RENT-AND-KALSHI.md', 'utf8');
+const tickUrl = ((tickMd.match(/`(https:\/\/drive\.google\.com\/[^`]+)`/) || [])[1]);
+assert.ok(lrUrl && docUrl && tickUrl, 'fixture urls not found');
 const fixture = {
   lastSweepAt: '2026-12-18T00:00:00Z',
   byUrl: {
     [lrUrl]: { status: 'broken', httpStatus: 404, consecutiveFailures: 3, lastOkAt: null },
     [docUrl]: { status: 'timeout', httpStatus: null, consecutiveFailures: 2, lastOkAt: '2026-11-01T00:00:00Z' },
+    [tickUrl]: { status: 'broken', httpStatus: 404, consecutiveFailures: 4, lastOkAt: null },
     'https://example.invalid/not-used-anywhere': { status: 'broken', httpStatus: 404, consecutiveFailures: 9 },
     'https://example.invalid/one-week': { status: 'broken', httpStatus: 404, consecutiveFailures: 1 },
     'https://www.ibm.com/': { status: 'auth', httpStatus: 403, consecutiveFailures: 9 },
@@ -64,12 +69,15 @@ ok('a long-failing link in docs/ is listed', () => {
   assert.ok(r, docUrl + ' not listed');
   assert.ok(r.usedIn.some((u) => u.startsWith('docs/')), r.usedIn.join(', '));
 });
+ok('a long-failing link written in backticks in docs/ is listed', () => {
+  assert.ok(fx.rows.some((x) => x.url === tickUrl), tickUrl + ' not listed');
+});
 ok('unused, one-week and bot-blocked links are left out', () => {
-  assert.deepEqual(fx.rows.map((r) => r.url).sort(), [lrUrl, docUrl].sort());
+  assert.deepEqual(fx.rows.map((r) => r.url).sort(), [lrUrl, docUrl, tickUrl].sort());
 });
 ok('the count in the issue text matches the rows', () => {
   const md = run('--health', tmp);
-  assert.ok(md.startsWith('**2** link(s)'), md.slice(0, 40));
-  assert.ok(md.includes('1 of them have never opened'), md.slice(0, 200));
+  assert.ok(md.startsWith('**3** link(s)'), md.slice(0, 40));
+  assert.ok(md.includes('2 of them have never opened'), md.slice(0, 200));
 });
 console.log('url-health-rolling: PASS (' + pass + ' checks; live list ' + live.rows.length + ' links)');
