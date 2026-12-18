@@ -1104,7 +1104,7 @@
       provider: 'Census ACS / Internal',
       url: null,
       localFile: 'data/hna/summary/',
-      lastUpdated: '2026-12-12',
+      lastUpdated: '2026-12-18',
       updateFrequency: 'Annual',
       maxAgeDays: 400,
       geoUnit: 'County',
