@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-18T14:49:09.550196Z",
+  "generated": "2026-12-18T15:25:14.564444Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1027005
+      "bytes": 1027371
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -5129,327 +5129,327 @@
     "data/hna/projections/08.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 3776
+      "bytes": 3774
     },
     "data/hna/projections/08001.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5638
+      "bytes": 5666
     },
     "data/hna/projections/08003.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5603
+      "bytes": 5525
     },
     "data/hna/projections/08005.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5591
+      "bytes": 5621
     },
     "data/hna/projections/08007.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5653
+      "bytes": 5585
     },
     "data/hna/projections/08009.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5451
+      "bytes": 5501
     },
     "data/hna/projections/08011.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5375
+      "bytes": 5419
     },
     "data/hna/projections/08013.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5719
+      "bytes": 5606
     },
     "data/hna/projections/08014.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5477
+      "bytes": 5498
     },
     "data/hna/projections/08015.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5465
+      "bytes": 5489
     },
     "data/hna/projections/08017.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5470
+      "bytes": 5487
     },
     "data/hna/projections/08019.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5455
+      "bytes": 5608
     },
     "data/hna/projections/08021.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5359
+      "bytes": 5415
     },
     "data/hna/projections/08023.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5461
+      "bytes": 5488
     },
     "data/hna/projections/08025.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5503
+      "bytes": 5587
     },
     "data/hna/projections/08027.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5401
+      "bytes": 5454
     },
     "data/hna/projections/08029.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5560
+      "bytes": 5610
     },
     "data/hna/projections/08031.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5563
+      "bytes": 5598
     },
     "data/hna/projections/08033.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5537
+      "bytes": 5409
     },
     "data/hna/projections/08035.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5690
+      "bytes": 5650
     },
     "data/hna/projections/08037.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5527
+      "bytes": 5568
     },
     "data/hna/projections/08039.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5487
+      "bytes": 5509
     },
     "data/hna/projections/08041.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5525
+      "bytes": 5558
     },
     "data/hna/projections/08043.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5465
+      "bytes": 5522
     },
     "data/hna/projections/08045.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5586
+      "bytes": 5592
     },
     "data/hna/projections/08047.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5582
+      "bytes": 5442
     },
     "data/hna/projections/08049.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5567
+      "bytes": 5525
     },
     "data/hna/projections/08051.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5449
+      "bytes": 5493
     },
     "data/hna/projections/08053.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5416
+      "bytes": 5436
     },
     "data/hna/projections/08055.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5381
+      "bytes": 5453
     },
     "data/hna/projections/08057.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5423
+      "bytes": 5624
     },
     "data/hna/projections/08059.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5594
+      "bytes": 5628
     },
     "data/hna/projections/08061.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5431
+      "bytes": 5458
     },
     "data/hna/projections/08063.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5608
+      "bytes": 5630
     },
     "data/hna/projections/08065.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5407
+      "bytes": 5446
     },
     "data/hna/projections/08067.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5575
+      "bytes": 5607
     },
     "data/hna/projections/08069.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5579
+      "bytes": 5611
     },
     "data/hna/projections/08071.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5428
+      "bytes": 5512
     },
     "data/hna/projections/08073.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5448
+      "bytes": 5473
     },
     "data/hna/projections/08075.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5630
+      "bytes": 5484
     },
     "data/hna/projections/08077.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5549
+      "bytes": 5565
     },
     "data/hna/projections/08079.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5603
+      "bytes": 5422
     },
     "data/hna/projections/08081.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5501
+      "bytes": 5531
     },
     "data/hna/projections/08083.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5656
+      "bytes": 5610
     },
     "data/hna/projections/08085.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5511
+      "bytes": 5544
     },
     "data/hna/projections/08087.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5648
+      "bytes": 5545
     },
     "data/hna/projections/08089.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5501
+      "bytes": 5547
     },
     "data/hna/projections/08091.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5368
+      "bytes": 5433
     },
     "data/hna/projections/08093.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5531
+      "bytes": 5569
     },
     "data/hna/projections/08095.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5471
+      "bytes": 5510
     },
     "data/hna/projections/08097.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5490
+      "bytes": 5526
     },
     "data/hna/projections/08099.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5476
+      "bytes": 5506
     },
     "data/hna/projections/08101.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5638
+      "bytes": 5668
     },
     "data/hna/projections/08103.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5534
+      "bytes": 5530
     },
     "data/hna/projections/08105.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5668
+      "bytes": 5576
     },
     "data/hna/projections/08107.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5711
+      "bytes": 5537
     },
     "data/hna/projections/08109.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5537
+      "bytes": 5462
     },
     "data/hna/projections/08111.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5378
+      "bytes": 5421
     },
     "data/hna/projections/08113.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5588
+      "bytes": 5489
     },
     "data/hna/projections/08115.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5554
+      "bytes": 5583
     },
     "data/hna/projections/08117.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5692
+      "bytes": 5563
     },
     "data/hna/projections/08119.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5438
+      "bytes": 5469
     },
     "data/hna/projections/08121.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5559
+      "bytes": 5574
     },
     "data/hna/projections/08123.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5645
+      "bytes": 5672
     },
     "data/hna/projections/08125.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 5524
+      "bytes": 5566
     },
     "data/hna/projections/places.json": {
       "featureCount": 0,
@@ -5820,6 +5820,11 @@
       "featureCount": 0,
       "placeholder": false,
       "bytes": 1282
+    },
+    "data/hna/sdo-household-check.json": {
+      "featureCount": 64,
+      "placeholder": false,
+      "bytes": 34398
     },
     "data/hna/second-homes-str.json": {
       "featureCount": 0,

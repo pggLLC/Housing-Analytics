@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-18T14:48:33.909Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-18T15:24:24.453Z. Do not edit by hand.
 
 ---
 
@@ -99,7 +99,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1985 JSON files found.
+1986 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -1120,65 +1120,65 @@
 | `data/hna/place-tract-membership.json` | 416.1 KB | ✅ | — |
 | `data/hna/projections/08.json` | 3.7 KB | ✅ | — |
 | `data/hna/projections/08001.json` | 5.5 KB | ✅ | — |
-| `data/hna/projections/08003.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08003.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08005.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08007.json` | 5.5 KB | ✅ | — |
-| `data/hna/projections/08009.json` | 5.3 KB | ✅ | — |
-| `data/hna/projections/08011.json` | 5.2 KB | ✅ | — |
-| `data/hna/projections/08013.json` | 5.6 KB | ✅ | — |
-| `data/hna/projections/08014.json` | 5.3 KB | ✅ | — |
-| `data/hna/projections/08015.json` | 5.3 KB | ✅ | — |
-| `data/hna/projections/08017.json` | 5.3 KB | ✅ | — |
-| `data/hna/projections/08019.json` | 5.3 KB | ✅ | — |
-| `data/hna/projections/08021.json` | 5.2 KB | ✅ | — |
-| `data/hna/projections/08023.json` | 5.3 KB | ✅ | — |
-| `data/hna/projections/08025.json` | 5.4 KB | ✅ | — |
+| `data/hna/projections/08009.json` | 5.4 KB | ✅ | — |
+| `data/hna/projections/08011.json` | 5.3 KB | ✅ | — |
+| `data/hna/projections/08013.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08014.json` | 5.4 KB | ✅ | — |
+| `data/hna/projections/08015.json` | 5.4 KB | ✅ | — |
+| `data/hna/projections/08017.json` | 5.4 KB | ✅ | — |
+| `data/hna/projections/08019.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08021.json` | 5.3 KB | ✅ | — |
+| `data/hna/projections/08023.json` | 5.4 KB | ✅ | — |
+| `data/hna/projections/08025.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08027.json` | 5.3 KB | ✅ | — |
-| `data/hna/projections/08029.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08031.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08033.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08035.json` | 5.6 KB | ✅ | — |
+| `data/hna/projections/08029.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08031.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08033.json` | 5.3 KB | ✅ | — |
+| `data/hna/projections/08035.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08037.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08039.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08041.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08043.json` | 5.3 KB | ✅ | — |
+| `data/hna/projections/08043.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08045.json` | 5.5 KB | ✅ | — |
-| `data/hna/projections/08047.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08047.json` | 5.3 KB | ✅ | — |
 | `data/hna/projections/08049.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08051.json` | 5.3 KB | ✅ | — |
+| `data/hna/projections/08051.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08053.json` | 5.3 KB | ✅ | — |
 | `data/hna/projections/08055.json` | 5.3 KB | ✅ | — |
-| `data/hna/projections/08057.json` | 5.3 KB | ✅ | — |
+| `data/hna/projections/08057.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08059.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08061.json` | 5.3 KB | ✅ | — |
 | `data/hna/projections/08063.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08065.json` | 5.3 KB | ✅ | — |
-| `data/hna/projections/08067.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08069.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08071.json` | 5.3 KB | ✅ | — |
+| `data/hna/projections/08067.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08069.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08071.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08073.json` | 5.3 KB | ✅ | — |
-| `data/hna/projections/08075.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08075.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08077.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08079.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08079.json` | 5.3 KB | ✅ | — |
 | `data/hna/projections/08081.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08083.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08085.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08087.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08087.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08089.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08091.json` | 5.2 KB | ✅ | — |
+| `data/hna/projections/08091.json` | 5.3 KB | ✅ | — |
 | `data/hna/projections/08093.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08095.json` | 5.3 KB | ✅ | — |
+| `data/hna/projections/08095.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08097.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08099.json` | 5.3 KB | ✅ | — |
+| `data/hna/projections/08099.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08101.json` | 5.5 KB | ✅ | — |
 | `data/hna/projections/08103.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08105.json` | 5.5 KB | ✅ | — |
-| `data/hna/projections/08107.json` | 5.6 KB | ✅ | — |
-| `data/hna/projections/08109.json` | 5.4 KB | ✅ | — |
+| `data/hna/projections/08105.json` | 5.4 KB | ✅ | — |
+| `data/hna/projections/08107.json` | 5.4 KB | ✅ | — |
+| `data/hna/projections/08109.json` | 5.3 KB | ✅ | — |
 | `data/hna/projections/08111.json` | 5.3 KB | ✅ | — |
-| `data/hna/projections/08113.json` | 5.5 KB | ✅ | — |
-| `data/hna/projections/08115.json` | 5.4 KB | ✅ | — |
-| `data/hna/projections/08117.json` | 5.6 KB | ✅ | — |
+| `data/hna/projections/08113.json` | 5.4 KB | ✅ | — |
+| `data/hna/projections/08115.json` | 5.5 KB | ✅ | — |
+| `data/hna/projections/08117.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08119.json` | 5.3 KB | ✅ | — |
 | `data/hna/projections/08121.json` | 5.4 KB | ✅ | — |
 | `data/hna/projections/08123.json` | 5.5 KB | ✅ | — |
@@ -1257,6 +1257,7 @@
 | `data/hna/scenarios/baseline.json` | 1.3 KB | ✅ | — |
 | `data/hna/scenarios/high-growth.json` | 1.3 KB | ✅ | — |
 | `data/hna/scenarios/low-growth.json` | 1.3 KB | ✅ | — |
+| `data/hna/sdo-household-check.json` | 33.6 KB | ✅ | — |
 | `data/hna/second-homes-str.json` | 257.8 KB | ✅ | — |
 | `data/hna/source/acs_b08202.json` | 423.0 KB | ✅ | — |
 | `data/hna/source/census2020_tenure.json` | 55.0 KB | ✅ | — |
@@ -2093,7 +2094,7 @@
 
 ## Test Files
 
-820 test files found.
+821 test files found.
 
 | File | Size |
 |------|------|
@@ -2706,6 +2707,7 @@
 | `test/scenario-baseline-reproduces-sdo.test.js` | 12.8 KB |
 | `test/scenario-builder-loaded-geography.test.js` | 11.8 KB |
 | `test/scenario-presets-shared.test.js` | 6.0 KB |
+| `test/sdo-household-check.test.js` | 4.3 KB |
 | `test/second-homes-str.test.mjs` | 9.5 KB |
 | `test/semantic-label-guard.test.js` | 5.4 KB |
 | `test/send-test-email.js` | 6.2 KB |
@@ -2902,7 +2904,7 @@
 | `tests/test_policy_timeline.py` | 2.4 KB |
 | `tests/test_policy_watch.py` | 5.7 KB |
 | `tests/test_polymarket_history.py` | 2.6 KB |
-| `tests/test_projection_household_series.py` | 13.0 KB |
+| `tests/test_projection_household_series.py` | 13.4 KB |
 | `tests/test_ranking_index_sentinels.py` | 3.8 KB |
 | `tests/test_ranking_index_transit_zone.py` | 11.8 KB |
 | `tests/test_school_transport_exclusion.py` | 9.6 KB |
@@ -2936,7 +2938,7 @@
 | `.github/workflows/backfill_housing_brief.yml` | 1.7 KB |
 | `.github/workflows/benchmark-freshness.yml` | 4.1 KB |
 | `.github/workflows/build-acs-reliability.yml` | 3.5 KB |
-| `.github/workflows/build-hna-data.yml` | 39.5 KB |
+| `.github/workflows/build-hna-data.yml` | 39.9 KB |
 | `.github/workflows/build-rent-burden-crosscheck.yml` | 3.7 KB |
 | `.github/workflows/cache-hud-gis-data.yml` | 16.5 KB |
 | `.github/workflows/car-data-update.yml` | 5.5 KB |

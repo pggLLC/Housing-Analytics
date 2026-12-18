@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-18T14:49:06.397Z",
+    "generated_at": "2026-12-18T15:25:10.015Z",
     "root": "data/",
-    "file_count": 2033,
-    "total_size_bytes": 252870207,
+    "file_count": 2034,
+    "total_size_bytes": 252904958,
     "kinds": {
-      "json": 1984,
+      "json": 1985,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-18T14:49:02.825Z",
+      "mtime": "2026-12-18T15:25:05.242Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -22839,8 +22839,8 @@
     {
       "path": "hna/projections/08.json",
       "kind": "json",
-      "size_bytes": 3776,
-      "mtime": "2026-12-12T23:40:39.907Z",
+      "size_bytes": 3774,
+      "mtime": "2026-12-18T15:23:03.611Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -22866,8 +22866,8 @@
     {
       "path": "hna/projections/08001.json",
       "kind": "json",
-      "size_bytes": 5638,
-      "mtime": "2026-12-12T23:40:39.907Z",
+      "size_bytes": 5666,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -22891,8 +22891,8 @@
     {
       "path": "hna/projections/08003.json",
       "kind": "json",
-      "size_bytes": 5603,
-      "mtime": "2026-12-12T23:40:39.907Z",
+      "size_bytes": 5525,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -22916,8 +22916,8 @@
     {
       "path": "hna/projections/08005.json",
       "kind": "json",
-      "size_bytes": 5591,
-      "mtime": "2026-12-12T23:40:39.907Z",
+      "size_bytes": 5621,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -22941,8 +22941,8 @@
     {
       "path": "hna/projections/08007.json",
       "kind": "json",
-      "size_bytes": 5653,
-      "mtime": "2026-12-12T23:40:39.907Z",
+      "size_bytes": 5585,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -22966,8 +22966,8 @@
     {
       "path": "hna/projections/08009.json",
       "kind": "json",
-      "size_bytes": 5451,
-      "mtime": "2026-12-12T23:40:39.907Z",
+      "size_bytes": 5501,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -22991,8 +22991,8 @@
     {
       "path": "hna/projections/08011.json",
       "kind": "json",
-      "size_bytes": 5375,
-      "mtime": "2026-12-12T23:40:39.907Z",
+      "size_bytes": 5419,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23016,8 +23016,8 @@
     {
       "path": "hna/projections/08013.json",
       "kind": "json",
-      "size_bytes": 5719,
-      "mtime": "2026-12-12T23:40:39.907Z",
+      "size_bytes": 5606,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23041,8 +23041,8 @@
     {
       "path": "hna/projections/08014.json",
       "kind": "json",
-      "size_bytes": 5477,
-      "mtime": "2026-12-12T23:40:39.907Z",
+      "size_bytes": 5498,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23066,8 +23066,8 @@
     {
       "path": "hna/projections/08015.json",
       "kind": "json",
-      "size_bytes": 5465,
-      "mtime": "2026-12-12T23:40:39.907Z",
+      "size_bytes": 5489,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23091,8 +23091,8 @@
     {
       "path": "hna/projections/08017.json",
       "kind": "json",
-      "size_bytes": 5470,
-      "mtime": "2026-12-12T23:40:39.908Z",
+      "size_bytes": 5487,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23116,8 +23116,8 @@
     {
       "path": "hna/projections/08019.json",
       "kind": "json",
-      "size_bytes": 5455,
-      "mtime": "2026-12-12T23:40:39.908Z",
+      "size_bytes": 5608,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23141,8 +23141,8 @@
     {
       "path": "hna/projections/08021.json",
       "kind": "json",
-      "size_bytes": 5359,
-      "mtime": "2026-12-12T23:40:39.908Z",
+      "size_bytes": 5415,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23166,8 +23166,8 @@
     {
       "path": "hna/projections/08023.json",
       "kind": "json",
-      "size_bytes": 5461,
-      "mtime": "2026-12-12T23:40:39.908Z",
+      "size_bytes": 5488,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23191,8 +23191,8 @@
     {
       "path": "hna/projections/08025.json",
       "kind": "json",
-      "size_bytes": 5503,
-      "mtime": "2026-12-12T23:40:39.908Z",
+      "size_bytes": 5587,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23216,8 +23216,8 @@
     {
       "path": "hna/projections/08027.json",
       "kind": "json",
-      "size_bytes": 5401,
-      "mtime": "2026-12-12T23:40:39.908Z",
+      "size_bytes": 5454,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23241,8 +23241,8 @@
     {
       "path": "hna/projections/08029.json",
       "kind": "json",
-      "size_bytes": 5560,
-      "mtime": "2026-12-12T23:40:39.908Z",
+      "size_bytes": 5610,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23266,8 +23266,8 @@
     {
       "path": "hna/projections/08031.json",
       "kind": "json",
-      "size_bytes": 5563,
-      "mtime": "2026-12-12T23:40:39.908Z",
+      "size_bytes": 5598,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23291,8 +23291,8 @@
     {
       "path": "hna/projections/08033.json",
       "kind": "json",
-      "size_bytes": 5537,
-      "mtime": "2026-12-12T23:40:39.908Z",
+      "size_bytes": 5409,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23316,8 +23316,8 @@
     {
       "path": "hna/projections/08035.json",
       "kind": "json",
-      "size_bytes": 5690,
-      "mtime": "2026-12-12T23:40:39.908Z",
+      "size_bytes": 5650,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23341,8 +23341,8 @@
     {
       "path": "hna/projections/08037.json",
       "kind": "json",
-      "size_bytes": 5527,
-      "mtime": "2026-12-12T23:40:39.909Z",
+      "size_bytes": 5568,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23366,8 +23366,8 @@
     {
       "path": "hna/projections/08039.json",
       "kind": "json",
-      "size_bytes": 5487,
-      "mtime": "2026-12-12T23:40:39.909Z",
+      "size_bytes": 5509,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23391,8 +23391,8 @@
     {
       "path": "hna/projections/08041.json",
       "kind": "json",
-      "size_bytes": 5525,
-      "mtime": "2026-12-12T23:40:39.909Z",
+      "size_bytes": 5558,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23416,8 +23416,8 @@
     {
       "path": "hna/projections/08043.json",
       "kind": "json",
-      "size_bytes": 5465,
-      "mtime": "2026-12-12T23:40:39.909Z",
+      "size_bytes": 5522,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23441,8 +23441,8 @@
     {
       "path": "hna/projections/08045.json",
       "kind": "json",
-      "size_bytes": 5586,
-      "mtime": "2026-12-12T23:40:39.909Z",
+      "size_bytes": 5592,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23466,8 +23466,8 @@
     {
       "path": "hna/projections/08047.json",
       "kind": "json",
-      "size_bytes": 5582,
-      "mtime": "2026-12-12T23:40:39.909Z",
+      "size_bytes": 5442,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23491,8 +23491,8 @@
     {
       "path": "hna/projections/08049.json",
       "kind": "json",
-      "size_bytes": 5567,
-      "mtime": "2026-12-12T23:40:39.909Z",
+      "size_bytes": 5525,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23516,8 +23516,8 @@
     {
       "path": "hna/projections/08051.json",
       "kind": "json",
-      "size_bytes": 5449,
-      "mtime": "2026-12-12T23:40:39.909Z",
+      "size_bytes": 5493,
+      "mtime": "2026-12-18T15:23:03.612Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23541,8 +23541,8 @@
     {
       "path": "hna/projections/08053.json",
       "kind": "json",
-      "size_bytes": 5416,
-      "mtime": "2026-12-12T23:40:39.909Z",
+      "size_bytes": 5436,
+      "mtime": "2026-12-18T15:23:03.613Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23566,8 +23566,8 @@
     {
       "path": "hna/projections/08055.json",
       "kind": "json",
-      "size_bytes": 5381,
-      "mtime": "2026-12-12T23:40:39.909Z",
+      "size_bytes": 5453,
+      "mtime": "2026-12-18T15:23:03.613Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23591,8 +23591,8 @@
     {
       "path": "hna/projections/08057.json",
       "kind": "json",
-      "size_bytes": 5423,
-      "mtime": "2026-12-12T23:40:39.910Z",
+      "size_bytes": 5624,
+      "mtime": "2026-12-18T15:23:03.613Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23616,8 +23616,8 @@
     {
       "path": "hna/projections/08059.json",
       "kind": "json",
-      "size_bytes": 5594,
-      "mtime": "2026-12-12T23:40:39.910Z",
+      "size_bytes": 5628,
+      "mtime": "2026-12-18T15:23:03.613Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23641,8 +23641,8 @@
     {
       "path": "hna/projections/08061.json",
       "kind": "json",
-      "size_bytes": 5431,
-      "mtime": "2026-12-12T23:40:39.910Z",
+      "size_bytes": 5458,
+      "mtime": "2026-12-18T15:23:03.613Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23666,8 +23666,8 @@
     {
       "path": "hna/projections/08063.json",
       "kind": "json",
-      "size_bytes": 5608,
-      "mtime": "2026-12-12T23:40:39.910Z",
+      "size_bytes": 5630,
+      "mtime": "2026-12-18T15:23:03.613Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23691,8 +23691,8 @@
     {
       "path": "hna/projections/08065.json",
       "kind": "json",
-      "size_bytes": 5407,
-      "mtime": "2026-12-12T23:40:39.910Z",
+      "size_bytes": 5446,
+      "mtime": "2026-12-18T15:23:03.613Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23716,8 +23716,8 @@
     {
       "path": "hna/projections/08067.json",
       "kind": "json",
-      "size_bytes": 5575,
-      "mtime": "2026-12-12T23:40:39.910Z",
+      "size_bytes": 5607,
+      "mtime": "2026-12-18T15:23:03.613Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23741,8 +23741,8 @@
     {
       "path": "hna/projections/08069.json",
       "kind": "json",
-      "size_bytes": 5579,
-      "mtime": "2026-12-12T23:40:39.910Z",
+      "size_bytes": 5611,
+      "mtime": "2026-12-18T15:23:03.613Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23766,8 +23766,8 @@
     {
       "path": "hna/projections/08071.json",
       "kind": "json",
-      "size_bytes": 5428,
-      "mtime": "2026-12-12T23:40:39.910Z",
+      "size_bytes": 5512,
+      "mtime": "2026-12-18T15:23:03.613Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23791,8 +23791,8 @@
     {
       "path": "hna/projections/08073.json",
       "kind": "json",
-      "size_bytes": 5448,
-      "mtime": "2026-12-12T23:40:39.910Z",
+      "size_bytes": 5473,
+      "mtime": "2026-12-18T15:23:03.613Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23816,8 +23816,8 @@
     {
       "path": "hna/projections/08075.json",
       "kind": "json",
-      "size_bytes": 5630,
-      "mtime": "2026-12-12T23:40:39.910Z",
+      "size_bytes": 5484,
+      "mtime": "2026-12-18T15:23:03.613Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23841,8 +23841,8 @@
     {
       "path": "hna/projections/08077.json",
       "kind": "json",
-      "size_bytes": 5549,
-      "mtime": "2026-12-12T23:40:39.911Z",
+      "size_bytes": 5565,
+      "mtime": "2026-12-18T15:23:03.613Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23866,8 +23866,8 @@
     {
       "path": "hna/projections/08079.json",
       "kind": "json",
-      "size_bytes": 5603,
-      "mtime": "2026-12-12T23:40:39.911Z",
+      "size_bytes": 5422,
+      "mtime": "2026-12-18T15:23:03.613Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23891,8 +23891,8 @@
     {
       "path": "hna/projections/08081.json",
       "kind": "json",
-      "size_bytes": 5501,
-      "mtime": "2026-12-12T23:40:39.911Z",
+      "size_bytes": 5531,
+      "mtime": "2026-12-18T15:23:03.613Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23916,8 +23916,8 @@
     {
       "path": "hna/projections/08083.json",
       "kind": "json",
-      "size_bytes": 5656,
-      "mtime": "2026-12-12T23:40:39.911Z",
+      "size_bytes": 5610,
+      "mtime": "2026-12-18T15:23:03.613Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23941,8 +23941,8 @@
     {
       "path": "hna/projections/08085.json",
       "kind": "json",
-      "size_bytes": 5511,
-      "mtime": "2026-12-12T23:40:39.911Z",
+      "size_bytes": 5544,
+      "mtime": "2026-12-18T15:23:03.614Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23966,8 +23966,8 @@
     {
       "path": "hna/projections/08087.json",
       "kind": "json",
-      "size_bytes": 5648,
-      "mtime": "2026-12-12T23:40:39.911Z",
+      "size_bytes": 5545,
+      "mtime": "2026-12-18T15:23:03.614Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -23991,8 +23991,8 @@
     {
       "path": "hna/projections/08089.json",
       "kind": "json",
-      "size_bytes": 5501,
-      "mtime": "2026-12-12T23:40:39.911Z",
+      "size_bytes": 5547,
+      "mtime": "2026-12-18T15:23:03.614Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -24016,8 +24016,8 @@
     {
       "path": "hna/projections/08091.json",
       "kind": "json",
-      "size_bytes": 5368,
-      "mtime": "2026-12-12T23:40:39.911Z",
+      "size_bytes": 5433,
+      "mtime": "2026-12-18T15:23:03.614Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -24041,8 +24041,8 @@
     {
       "path": "hna/projections/08093.json",
       "kind": "json",
-      "size_bytes": 5531,
-      "mtime": "2026-12-12T23:40:39.911Z",
+      "size_bytes": 5569,
+      "mtime": "2026-12-18T15:23:03.614Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -24066,8 +24066,8 @@
     {
       "path": "hna/projections/08095.json",
       "kind": "json",
-      "size_bytes": 5471,
-      "mtime": "2026-12-12T23:40:39.911Z",
+      "size_bytes": 5510,
+      "mtime": "2026-12-18T15:23:03.614Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -24091,8 +24091,8 @@
     {
       "path": "hna/projections/08097.json",
       "kind": "json",
-      "size_bytes": 5490,
-      "mtime": "2026-12-12T23:40:39.912Z",
+      "size_bytes": 5526,
+      "mtime": "2026-12-18T15:23:03.614Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -24116,8 +24116,8 @@
     {
       "path": "hna/projections/08099.json",
       "kind": "json",
-      "size_bytes": 5476,
-      "mtime": "2026-12-12T23:40:39.912Z",
+      "size_bytes": 5506,
+      "mtime": "2026-12-18T15:23:03.614Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -24141,8 +24141,8 @@
     {
       "path": "hna/projections/08101.json",
       "kind": "json",
-      "size_bytes": 5638,
-      "mtime": "2026-12-12T23:40:39.912Z",
+      "size_bytes": 5668,
+      "mtime": "2026-12-18T15:23:03.614Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -24166,8 +24166,8 @@
     {
       "path": "hna/projections/08103.json",
       "kind": "json",
-      "size_bytes": 5534,
-      "mtime": "2026-12-12T23:40:39.912Z",
+      "size_bytes": 5530,
+      "mtime": "2026-12-18T15:23:03.614Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -24191,8 +24191,8 @@
     {
       "path": "hna/projections/08105.json",
       "kind": "json",
-      "size_bytes": 5668,
-      "mtime": "2026-12-12T23:40:39.912Z",
+      "size_bytes": 5576,
+      "mtime": "2026-12-18T15:23:03.614Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -24216,8 +24216,8 @@
     {
       "path": "hna/projections/08107.json",
       "kind": "json",
-      "size_bytes": 5711,
-      "mtime": "2026-12-12T23:40:39.912Z",
+      "size_bytes": 5537,
+      "mtime": "2026-12-18T15:23:03.614Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -24241,8 +24241,8 @@
     {
       "path": "hna/projections/08109.json",
       "kind": "json",
-      "size_bytes": 5537,
-      "mtime": "2026-12-12T23:40:39.912Z",
+      "size_bytes": 5462,
+      "mtime": "2026-12-18T15:23:03.614Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -24266,8 +24266,8 @@
     {
       "path": "hna/projections/08111.json",
       "kind": "json",
-      "size_bytes": 5378,
-      "mtime": "2026-12-12T23:40:39.912Z",
+      "size_bytes": 5421,
+      "mtime": "2026-12-18T15:23:03.614Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -24291,8 +24291,8 @@
     {
       "path": "hna/projections/08113.json",
       "kind": "json",
-      "size_bytes": 5588,
-      "mtime": "2026-12-12T23:40:39.912Z",
+      "size_bytes": 5489,
+      "mtime": "2026-12-18T15:23:03.614Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -24316,8 +24316,8 @@
     {
       "path": "hna/projections/08115.json",
       "kind": "json",
-      "size_bytes": 5554,
-      "mtime": "2026-12-12T23:40:39.912Z",
+      "size_bytes": 5583,
+      "mtime": "2026-12-18T15:23:03.614Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -24341,8 +24341,8 @@
     {
       "path": "hna/projections/08117.json",
       "kind": "json",
-      "size_bytes": 5692,
-      "mtime": "2026-12-12T23:40:39.913Z",
+      "size_bytes": 5563,
+      "mtime": "2026-12-18T15:23:03.614Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -24366,8 +24366,8 @@
     {
       "path": "hna/projections/08119.json",
       "kind": "json",
-      "size_bytes": 5438,
-      "mtime": "2026-12-12T23:40:39.913Z",
+      "size_bytes": 5469,
+      "mtime": "2026-12-18T15:23:03.615Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -24391,8 +24391,8 @@
     {
       "path": "hna/projections/08121.json",
       "kind": "json",
-      "size_bytes": 5559,
-      "mtime": "2026-12-12T23:40:39.913Z",
+      "size_bytes": 5574,
+      "mtime": "2026-12-18T15:23:03.615Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -24416,8 +24416,8 @@
     {
       "path": "hna/projections/08123.json",
       "kind": "json",
-      "size_bytes": 5645,
-      "mtime": "2026-12-12T23:40:39.913Z",
+      "size_bytes": 5672,
+      "mtime": "2026-12-18T15:23:03.615Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -24441,8 +24441,8 @@
     {
       "path": "hna/projections/08125.json",
       "kind": "json",
-      "size_bytes": 5524,
-      "mtime": "2026-12-12T23:40:39.913Z",
+      "size_bytes": 5566,
+      "mtime": "2026-12-18T15:23:03.615Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -26340,6 +26340,21 @@
         "methodologyRef"
       ],
       "key_count": 13,
+      "primary_array_key": null,
+      "primary_array_length": null,
+      "primary_array_first_keys": null
+    },
+    {
+      "path": "hna/sdo-household-check.json",
+      "kind": "json",
+      "size_bytes": 34398,
+      "mtime": "2026-12-18T15:23:03.637Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "counties"
+      ],
+      "key_count": 2,
       "primary_array_key": null,
       "primary_array_length": null,
       "primary_array_first_keys": null
@@ -37260,7 +37275,7 @@
       "path": "home-snapshot.json",
       "kind": "json",
       "size_bytes": 2173,
-      "mtime": "2026-12-18T06:10:45.440Z",
+      "mtime": "2026-12-18T15:23:03.802Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39769,7 +39784,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-18T14:49:04.570Z",
+      "mtime": "2026-12-18T15:25:07.555Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39793,7 +39808,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-18T14:49:04.177Z",
+      "mtime": "2026-12-18T15:25:07.046Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
