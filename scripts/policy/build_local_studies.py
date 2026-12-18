@@ -30,9 +30,13 @@ import json
 import os
 import re
 import sys
-from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def read_json(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
 OUT = os.path.join(ROOT, 'data', 'hna', 'local-studies.json')
 LC = os.path.join(ROOT, 'data', 'policy', 'local-commitment.json')
 LR = os.path.join(ROOT, 'data', 'hna', 'local-resources.json')
@@ -98,10 +102,10 @@ def is_search(u):
 
 
 def build():
-    lc = json.load(open(LC))
-    lr = json.load(open(LR))
-    add = json.load(open(ADD))
-    geos = {g['geoid'] for g in json.load(open(REG))['geographies']}
+    lc = read_json(LC)
+    lr = read_json(LR)
+    add = read_json(ADD)
+    geos = {g['geoid'] for g in read_json(REG)['geographies']}
 
     docs = {}   # key url -> doc
 
@@ -274,13 +278,17 @@ def main():
     data = build()
     text = json.dumps(data, indent=2, ensure_ascii=False) + '\n'
     if a.check:
-        cur = open(OUT).read() if os.path.exists(OUT) else ''
+        cur = ''
+        if os.path.exists(OUT):
+            with open(OUT, encoding='utf-8') as f:
+                cur = f.read()
         if cur != text:
             print('data/hna/local-studies.json is out of date: run python3 scripts/policy/build_local_studies.py')
             sys.exit(1)
         print('local-studies: up to date')
         return
-    open(OUT, 'w').write(text)
+    with open(OUT, 'w', encoding='utf-8') as f:
+        f.write(text)
     print('wrote %s: %s' % (os.path.relpath(OUT, ROOT), data['meta']['counts']))
 
 
