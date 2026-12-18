@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-18T14:05:46.445Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-18T14:48:33.909Z. Do not edit by hand.
 
 ---
 
@@ -103,7 +103,7 @@
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
-| `data/_manifest.json` | 1001.8 KB | ✅ | — |
+| `data/_manifest.json` | 1002.9 KB | ✅ | — |
 | `data/_qa-status.json` | 7.3 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-one.json` | 15.8 KB | ✅ | — |
 | `data/affordable-housing/chfa-awards/2026-round-two.json` | 29.2 KB | ✅ | — |
@@ -335,7 +335,7 @@
 | `data/fixtures/example-for-sale-family.scenario.json` | 6.6 KB | ✅ | — |
 | `data/fixtures/example-for-sale.scenario.json` | 6.5 KB | ✅ | — |
 | `data/fred-data.json` | 1.26 MB | ✅ | — |
-| `data/glossary.json` | 84.2 KB | ✅ | — |
+| `data/glossary.json` | 84.9 KB | ✅ | — |
 | `data/history/colorado-before-1940.json` | 15.7 KB | ✅ | — |
 | `data/history/colorado-decades.json` | 89.2 KB | ✅ | — |
 | `data/history/hud-subsidized-co.json` | 336.1 KB | ✅ | — |
@@ -1829,7 +1829,7 @@
 | `data/jurisdiction-briefs/_lihtc-applications.json` | 438.6 KB | ✅ | — |
 | `data/kalshi/prediction-market.json` | 11.3 KB | ✅ | — |
 | `data/lihtc-trends-by-county.json` | 13.9 KB | ✅ | — |
-| `data/manifest.json` | 252.0 KB | ✅ | — |
+| `data/manifest.json` | 252.3 KB | ✅ | — |
 | `data/market/aamd-denver-vacancy.json` | 2.2 KB | ✅ | — |
 | `data/market/acs_median_rent_co.json` | 133.0 KB | ✅ | — |
 | `data/market/acs_older_rentals_co.json` | 836.4 KB | ✅ | — |
@@ -2841,7 +2841,7 @@
 | `tests/policy_schema.py` | 13.8 KB |
 | `tests/test_acs_reliability.py` | 19.0 KB |
 | `tests/test_acs_vintage_var_aliases.py` | 4.2 KB |
-| `tests/test_agency_releases.py` | 12.9 KB |
+| `tests/test_agency_releases.py` | 14.5 KB |
 | `tests/test_award_rows.py` | 4.3 KB |
 | `tests/test_bps_monthly.py` | 6.4 KB |
 | `tests/test_build_chfa_apartment_survey.py` | 7.0 KB |

@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-18T14:06:17.180Z",
+    "generated_at": "2026-12-18T14:49:06.397Z",
     "root": "data/",
     "file_count": 2033,
-    "total_size_bytes": 252869287,
+    "total_size_bytes": 252870207,
     "kinds": {
       "json": 1984,
       "geojson": 35,
@@ -15,7 +15,7 @@
       "path": "_qa-status.json",
       "kind": "json",
       "size_bytes": 7512,
-      "mtime": "2026-12-17T21:35:34.208Z",
+      "mtime": "2026-12-18T14:47:33.190Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-18T14:06:13.952Z",
+      "mtime": "2026-12-18T14:49:02.825Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6892,8 +6892,8 @@
     {
       "path": "glossary.json",
       "kind": "json",
-      "size_bytes": 86243,
-      "mtime": "2026-12-18T06:10:45.151Z",
+      "size_bytes": 86918,
+      "mtime": "2026-12-18T14:47:33.299Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -6901,7 +6901,7 @@
       ],
       "key_count": 2,
       "primary_array_key": "terms",
-      "primary_array_length": 191,
+      "primary_array_length": 192,
       "primary_array_first_keys": [
         "term",
         "full",
@@ -37466,8 +37466,8 @@
     {
       "path": "manifest.json",
       "kind": "json",
-      "size_bytes": 258093,
-      "mtime": "2026-12-18T14:05:46.404Z",
+      "size_bytes": 258338,
+      "mtime": "2026-12-18T14:48:33.868Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39769,7 +39769,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-18T14:06:15.576Z",
+      "mtime": "2026-12-18T14:49:04.570Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39793,7 +39793,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-18T14:06:15.213Z",
+      "mtime": "2026-12-18T14:49:04.177Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",
