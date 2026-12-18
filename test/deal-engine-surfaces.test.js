@@ -69,6 +69,22 @@ async function run() {
       assert(r.totalLoanPrincipal > 0 && r.totalSoftDebtService > 0, 'soft source and service are non-zero');
       assert(r.projection && r.waterfall, 'all downstream views have engine records');
       const csv = csvRecords(view.csv);
+      // Audit CP-J01: the CSV leads with the place, the deal type, when it was made, every input and the dated
+      // sources, in the same four columns; every output row follows as before.
+      const lines = view.csv.trim().split('\r\n');
+      assert.match(lines[1], /^"context\.place","08001","[^"]*Adams[^"]*"/, 'CSV row 2 names the place: ' + lines[1]);
+      assert.ok(csv['context.dealType'] && csv['context.exportedAt'] && csv['context.link'], 'CSV names the deal type, the date and the link');
+      assert.ok(Object.keys(view.snapshot.inputs).length > 20, 'the deal file has its inputs: ' + Object.keys(view.snapshot.inputs).slice(0, 8).join(', '));
+      for (const k of Object.keys(view.snapshot.inputs)) assert.ok(('input.' + k) in csv, k + ': input missing from the CSV');
+      const srcRows = lines.filter(l => /^"source\.\d/.test(l));
+      assert.equal(srcRows.length, view.snapshot.reportMeta.sources.length, 'one CSV row per dated source');
+      view.snapshot.reportMeta.sources.forEach((x, i) => assert.ok(srcRows[i].includes(x.source) && (!x.vintage || srcRows[i].includes(String(x.vintage))), 'source ' + (i + 1) + ' named with its date'));
+      assert.equal(lines.some(l => l.startsWith('"source.unavailable"')), view.snapshot.reportMeta.sources.length === 0, 'source.unavailable only when no source is listed');
+      // Codex P2 on #3410: an empty source list still says why, as the PDF does.
+      const emptyCsv = await page.evaluate(() => { const s = window.__DealCalcShare.buildSnapshot(); s.reportMeta = Object.assign({}, s.reportMeta, { sources: [], unavailableReason: undefined }); return window.__DealCalcShare.buildCsv(s); });
+      assert.match(emptyCsv, /"source\.unavailable","","","No source-confirmed fields are available\."/, 'empty source list gives a source.unavailable row');
+      const firstOutput = lines.findIndex(l => !/^"(metric|context\.|input\.|source\.)/.test(l));
+      assert.ok(firstOutput > 4 && lines.slice(firstOutput).every(l => !/^"(context|input|source)\./.test(l)), 'context rows lead, outputs follow');
       for (const [name, [key, id]] of Object.entries(outputMap)) {
         assert.equal(view.text[id], money(r[key]), id + ': summary reads result');
         assert.equal(view.snapshot.outputs[name].value, r[key], name + ': JSON unrounded value');

@@ -1,25 +1,43 @@
 {
   "meta": {
-    "generated": "2026-12-16T01:35:25Z",
+    "generated": "2026-12-17T10:14:13Z",
     "brief_count": 10,
-    "source_alerts": 6862,
+    "source_alerts": 7063,
     "methodology": "Policy briefs generated using GPT-4o-mini (LLM-assisted mode)."
   },
   "briefs": [
     {
-      "title": "Strengthening Housing Solutions in Colorado: A Call for Comprehensive Policy Review",
+      "title": "Addressing Colorado's Housing Challenges Amidst Legislative Changes and Market Trends",
       "policy_topic": "General",
-      "summary": "Recent developments in Colorado highlight the urgent need for enhanced housing policies, including the successful opening of new affordable housing units by Habitat for Humanity and the state's investment in accessory dwelling unit grants. However, concerns regarding nursing home care and the effectiveness of existing housing aid programs indicate systemic issues that require immediate attention. As Colorado celebrates its 150th anniversary, it is crucial to align housing initiatives with broader community needs and ensure equitable access for all residents.",
-      "implications": "Policymakers should conduct a comprehensive review of current housing policies, focusing on the effectiveness of federal aid distribution and the impact of accessory dwelling unit grants on affordability. Additionally, addressing the challenges faced by vulnerable populations, such as nursing home residents, is essential to create a more inclusive housing strategy. Collaborative efforts between state agencies, local governments, and community organizations can foster innovative solutions that prioritize sustainable and equitable housing for all Coloradans.",
+      "summary": "Recent developments in Colorado highlight significant housing challenges, including a decline in home sales and increasing inventory. Concurrently, the state has announced new funding initiatives for accessory dwelling units and celebrated the opening of affordable housing projects like The Confluence in Glenwood Springs. These trends underscore the need for a comprehensive review of housing policies and practices to ensure equitable access and support for residents.",
+      "implications": "Policymakers should prioritize the evaluation of current housing policies, particularly in light of the recent editorial calling for a review of CU's housing policy. Additionally, increasing funding for affordable housing initiatives and supporting innovative solutions like accessory dwelling units can help alleviate inventory issues and improve access for low-income families. Engaging with community stakeholders will be crucial in crafting effective housing strategies moving forward.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
+        "Hoodline",
+        "Colorado Politics",
         "The Denver Post",
-        "The Fort Morgan Times",
-        "Post Independent",
         "Legis1",
-        "Colorado Newsline"
+        "Post Independent"
       ],
       "articles": [
+        {
+          "title": "Colorado Democrats announce House committee assignments - Colorado Politics",
+          "source": "Colorado Politics",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSWFjbktNQWFuZVdmcHlxMEtidnVaM09yZF9RYl9zTHN2NHVKci1JWFdBTVF2bWMtNHQ4ZGdvMDFDNHR5YU9mVTJpM3RvOFBkR29qdEQzNDlNSjVFamtDUFM3WnNTRVg4MlQyRmZDVGZVcXh5M3lzTVBOLUhveVJaUHh5bXlubVpQZGVYbHBPdUVWbDZBNWlkTlRVZ2R2RFB5bWc?oc=5",
+          "date": "2026-12-17"
+        },
+        {
+          "title": "Colorado lawmaker\u2019s actions amounted to sexual harassment, created \u2018offensive\u2019 work environment, report finds - The Denver Post",
+          "source": "The Denver Post",
+          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNY19xaTQ3UThjLVBodmF4cDZ6MWxHZDdkcG9JMTB3OE5NQ2dPTGZMci1LT0w1U3BMdUh1amdia1pFN280SzZGR2poeGNiZjhIeGFlTFc3Q0FKX1I0S2M5QVhhU0g5YW4yZUF5blNGNGE4UnNnN1NERU5hb1Z3MFpocE5rTkI1eXprdHVLOQ?oc=5",
+          "date": "2026-12-16"
+        },
+        {
+          "title": "Colorado Springs Home Sales Sink as Inventory Piles Up Heading Into 2027 - Hoodline",
+          "source": "Hoodline",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNzl4c01fM0Q3N2J3MUp4T3BMazllbDd0bnVFa1QzZUdhYmp6MmZfd2hxYUFaVEdNWExNekJpa1BXZGRsSDN4LWRFZUp0VS1PUWpuTm9reDRnczF4ckh6YTZoTERmRXVtX2F4dGp6bEw2eVFSQVJPcXlJaEZHek02ZVJpLUZRaUh2NjlkRzByZU1Ub2VDWGhNRTdUMng2VnhWNlJObA?oc=5",
+          "date": "2026-12-15"
+        },
         {
           "title": "Commentary: Let's honor Colorado\u2019s 150th by funding our national parks - Colorado Newsline",
           "source": "Colorado Newsline",
@@ -639,6 +657,12 @@
           "date": "2026-11-18"
         },
         {
+          "title": "MOLLIE Aspen breaks ground on 23-bedroom employee housing project - Post Independent",
+          "source": "Post Independent",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxON2VscVZiWXBNRGZfOU1kdEFjSmhWVV9YN1kxR2h5eU9wZldiUVdrd3ludko4TnJQcmZUU243RVRpNkFXNkJJNHlZeEhhQTN4djRxak8zSjFheTFDUEhMWU55ajYyd3d3V1A3Q0pxaXhjVTJIWU14cnJQVlVjN1dZYTB1blBZMXNzZEtQdnpfUEhxM1B1RVhScjFWdzFNdw?oc=5",
+          "date": "2026-11-18"
+        },
+        {
           "title": "Colorado Rep. Neguse elected as assistant speaker of US House - SummitDaily.com",
           "source": "SummitDaily.com",
           "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQajFVTTlJMkhoV0FQbWJzbDJQd0JtSGEwRHRvUEZ3aVhSakxzaFQ4LWlnY3ZRRUNLVXBrZi1EXzJCX2gtbDF1bVkzWm9PcG9nQTRsdUZrX19iV1FRbFh4MWtwczRRNWNHUXNUWF9hSUtaTzl3QjEySFRoNThEc3hPdjkxTmdVLVFNOTIybGNxLVdtRU0?oc=5",
@@ -888,6 +912,12 @@
           "title": "Wendy's Village Teacher Housing Breaks Ground in Colorado Springs - Hoodline",
           "source": "Hoodline",
           "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeTllM2NBVFJ0R0NXeTdLbUNub082bUt3dDBMMTFzZkx4QmNWYXdaWmdjcXpsTHR0RG9jc0I5REtMTHYtUmFKVUdJZkI3ZGRaaTd4MVpMZVlROWRfaHN3eFdoNXB1Q0lpZ3NTTzlDWUJoUjA1NEo5Rmx4VkE5akVPakFnc25pVnRTYXE3bG5BaTRZaUJzNWRyQ3VXdEZ3dmJ1MmtBUmw2b0o?oc=5",
+          "date": "2026-11-13"
+        },
+        {
+          "title": "Three Springs to add 194 homes with new Vero Ridge subdivision - Durango Herald",
+          "source": "Durango Herald",
+          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPeXFodVdCUTBFMW1FSGMzanpZU3A3Zll2U1NNbmh2aEZtOVNfSDJ5U2g2THlxamNkUE9NZldOekhocGhvaWlFX1d0U0ZobmRpMnJmTnVJQzR3OEpMN0ZTUktZUjlpVjVBdEl0cUt1N25QR2lXR0R6dWtqdG9wbnI5VUc5MTFtSXhvMm9rQS1EUnk4NWwzbU9VZVRibllIZ0pyTU9uczd4SDFwZFk?oc=5",
           "date": "2026-11-13"
         },
         {
@@ -1689,6 +1719,12 @@
           "date": "2026-10-28"
         },
         {
+          "title": "Employers invited to apply for employee housing master leases - The Telluride Times",
+          "source": "The Telluride Times",
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZFBNanczQW5qNDVEX19BQjA5ZmdOM1VYSWdMbUR0cWJVWHQ0UzNHUGZYT0dvWnNoZGNlUk1wbTJGYUNtUUwxY0pLRGRmUTRNUVNpZHlwNVcyZHQ5b3FNRWFGNFpza3dZcWRHcW1Ed3czaGxEcjBVRkw4eXdKY2IwMkNFM05Id09CVklkbGY3VXdhQXFuQlRn?oc=5",
+          "date": "2026-10-28"
+        },
+        {
           "title": "New documentary tries to identify Colorado Springs Mad Pooper - Colorado Springs Gazette",
           "source": "Colorado Springs Gazette",
           "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObDNpTVBsbmVOdmxVYjJlbG9RM2dKTHZVRWwzR1pyU1MyQUp3NFpLMU9qR1lZbjlhQzA1SThjcFlDYTNtWFdCWXBzTGpaZUt4NkkyaTJubGFZSkdoVHFYQjFhUFJhcl9weUtWSm1DaTM0SWZIQURyd1pqVHhYUHZGTi01Q1dzT1haU1lTbUJqNWxtdjNueWM1VA?oc=5",
@@ -1833,6 +1869,12 @@
           "date": "2026-10-23"
         },
         {
+          "title": "Want to buy a house with friends? This Colorado group did it - Wyoming Public Media",
+          "source": "Wyoming Public Media",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPMjc3SkcwcjZNd2hkNXJZY0xwOHZMbkF2UnRoSmx4RU15V04tbzN1ZTIyRF9XRkJBekFSbUdySS1IRjQyaWxWQnJlVG5vVkxpSzlXSWVLSks2UEEzNWJTby1uV0J6aHNOYi1rLW5qYzFtV1JGR1Q2X0FWS1lJeG1DRTVTY2hUSWswTkFCamRYVTBqbkY0Z1JrZ0plZXRUWVFzUGx6cDRyWUFjZEJNTy0waURzNm9TX0Zl?oc=5",
+          "date": "2026-10-23"
+        },
+        {
           "title": "RedPeak Acquires 101-Unit Manchester Apartments in Denver - REBusinessOnline",
           "source": "REBusinessOnline",
           "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUmZwWXh1MnFETmswV0dzNGFxQ25LcmtmblNHRXlFdXlfRXBWTFR1cmo3MDVFRzBJOWVQakZtQ1RuNS1UTF9DUWZNV1c2YmFncWJuWmE4ck1NOXJHbW94QWdPYVZqemYzaHpEOGI4SFdYZU8xQkJIbmtCdmhRWV9sRjVGX1BsRWF5cUVENG9ZX2E?oc=5",
@@ -1842,6 +1884,12 @@
           "title": "Dozens of orphaned bear cubs are bunking at this Colorado rescue. Last year they only had 3. - The Colorado Sun",
           "source": "The Colorado Sun",
           "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE54cjRJLUVRUTBpS1BmREQySjVtZmJzaHFEOG05Z1JFYWtnZGdQcE9JMS1FcklSOWFJNUVqa0R2OUh4UkFCeUdLbk5fVDAzbTVUNzhwZEpCMGpzeGx3VVA3SlZub2JuczRQZDdiNExoNkJRNjFYR2tRX09idnNEa0k?oc=5",
+          "date": "2026-10-22"
+        },
+        {
+          "title": "GarCo greenlights 98-home plan west of Glenwood - Aspen Daily News",
+          "source": "Aspen Daily News",
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZksyNGljRUttREZtTjZqYnJ4QTBLdlVKME0zVUV0ZjdwMURzYzNmaVpqVlh3TmplN05zNk1JbHZRUlBRei1wSUhRWFY4R3AtRFZpdjZWdVN4QXBQSVRacy1STng5RFhGX2g3OXFOZWRiVjVqWlgxeHNSRGhkZnJLR1pKb3llUURHUUdqYm9YZ0V3UnhEZmtF?oc=5",
           "date": "2026-10-22"
         },
         {
@@ -2047,6 +2095,12 @@
           "source": "Post Independent",
           "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNbGFub3BoeWhlMFQ3b1dQYWswYWxLTkoza1NNdk1XYTFsVW50MWl1LWEyVXM5MWtLMS1HV2pUQTR1UnNHUF83RkJDUHdIYS14WUdGTUdRWkxSbVI3SFd0Xzl3ZEFVN2pJM1Z2UFRpZE9wRlhpQ2F6blM1U0JvTzVsMFloOFlOZXFPRzFn?oc=5",
           "date": "2026-10-12"
+        },
+        {
+          "title": "Where Phil Weiser, Victor Marx stand on the big issues in Colorado\u2019s race for governor - The Colorado Sun",
+          "source": "The Colorado Sun",
+          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQWXhoUTFWeVhVdU9uT1hKdk5jV3NBY0laVUNQcS1XdXYyQ0s1aXVQY0xIMFNka2o5WnJTUEdBeDBpeHp3Ry1iSmFuc1M4X1hQNVZiU0JUR3R0M1c1MlphQUpDNHFZTEtnbTFBUFhWMXNtNGJmb3ZVMXlTVXRfMkVxVTJIal9HOWlJMlVnWkdwRGZDbkU?oc=5",
+          "date": "2026-10-10"
         },
         {
           "title": "Durango School District expands workforce housing - Durango Herald",
@@ -2401,66 +2455,49 @@
           "source": "9news.com",
           "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNc1pYODNuZFAtMXFPb0pOMnNXYlRqbzdxYXhZN2Nhd0tTNVFKUTU4a0V6S1FJNmdHOXZKSE9JMURUNnM4dklPNnZPUlphUlhLRmF1blN5VGg1YUlmaUdtTlRadXhvNGhHMFJ5MnBPSDZPcUkzRDhTNERSUGRxRE9PMTJJSGVXRUNweE5jd3lBRkZrS3pJbUczUmhGdDY3eE94Qnl3VnlaOTJyOE8yUjNoVWNTdVhEUFRhUnJHblZwcVNGMnBQWVRlWk9jZw?oc=5",
           "date": "2026-09-18"
-        },
-        {
-          "title": "Thompson Thrift Opens 276-Unit Switch Apartments in Colorado Springs - citybiz",
-          "source": "citybiz",
-          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPOG9nclRUMlhCVjNtZ3k0Uk04OGxaaTVvQXU3cUxBNTl3SVlmWHMxWXRwU0czT3M0ZTlFcFBjQk0wT3k4OTgxU2xld09tYzNXbDFERmQ5ajNhM040R3VSdUpUVEl4MHNrYVdFQlp4MS1Cd3MwYk51NUNiQ1Z3UGVuQU5kOGdyTjhJcFdLWk9pUVFSMjRFRS1aRG0wQ2VZdjk0U0Y4dmVKUUV0Nms?oc=5",
-          "date": "2026-09-17"
-        },
-        {
-          "title": "Attorney General Weiser announces settlement with Sares Regis Group over housing discrimination against voucher holders - Colorado Attorney General (.gov)",
-          "source": "Colorado Attorney General (.gov)",
-          "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPcHZjNkNHUWFyWHB0OGZaY3pyc3FZQTFPOXlTc3VyRE0xc2pMd291d21xWFRrWVhGb1lncEZzMjByUlc1WkFMZjhqaENoaUIwaUxiY3BrNk11VmJHVk0tV2dWVGY0UVNmdE9FRVFsTHNpbVUwY0J1SmRFZVdULXNQNGRNX1RfQ0F5UTNLV2t2eUN3cmFCVnFWWUcyOEFuOHd2SG1QbWtVMHhIZEY3VVJ4NnRfOHpqdTNfSF8zRlhENW40cWdva0I0UTNsckpmaXVCTzRPM25fbE55UGI4QTFLb1p5NEpBX2c?oc=5",
-          "date": "2026-09-17"
-        },
-        {
-          "title": "House passes water package with $208 million for Colorado \u2014 plus latest attempt to revive vetoed pipeline bill - The Denver Post",
-          "source": "The Denver Post",
-          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNd004WTk2VHJJalJ3c09vMGlyTU9MSG01R3JmbEVHWGwydmhUdnExV0c0NFBsMGJpVW1jb0U2ZVc5UDhYUXlhWlZjZlg1UjJvZ192M2g5UXl4ZEVYYmh6OGp4eEhRNG11S2M1TzRNNnpaek5SLXVFRm5ENUYxbTk1OFZuYVlEMld3?oc=5",
-          "date": "2026-09-17"
-        },
-        {
-          "title": "Water bill with funding for Colorado projects passes the House - Colorado Public Radio",
-          "source": "Colorado Public Radio",
-          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBrZ3pkRDZpSEN6SFllTEJrM3dPZWswdTZUa0s1RDlUYl82QnBDSTJWQ2REdlJIdkt0VVdTc3JObnNrUEZHMk5FdlRTeXpWYUk3WU9xT2g5eDNjY041VHRVdi14dUVZSW9HX1I5R3lwOVU5dGI0QWc?oc=5",
-          "date": "2026-09-17"
-        },
-        {
-          "title": "'This is a great solution for now' \u2014 inside Colorado's new program to help teachers buy homes - 9News",
-          "source": "9News",
-          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQVXk3TmxlTlp0R19zbTRYdG05ZkJxd19zOEd0SUJMQjBRM0Y1LTIyNFpSWGVsV1htWTJhSzI2YWZGVnQ4SWlraTY0R0FsMFp3NHVQSC04ZTJfSDdyU1dfcmFXcTlzZF9jYURldGlqak8wN0VYT2VOM1IwVGdmWGNiaTJLX3ZoNldvU0VWMkJxT0pNMHRFR0tnQ0lBMU5IazhTUWM5MjhuRk92a1pUQ2FJUi1DbWpkR0J5X21PLVJfWnZ5Z21KaUN2elB3dDZJT1kxR0wyVElqbw?oc=5",
-          "date": "2026-09-17"
-        },
-        {
-          "title": "Cities with the most expensive homes in Colorado - Stacker",
-          "source": "Stacker",
-          "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1TcEF1WFpENmRMZE9jNzdwb2IxeERIc0s2SkZxRWVnTlQ4UVlTMl9XMkg0WTFOSVZwR0hsZUs5Z3hPZmRHVU9USEs2Q3hKNGdBUEh0ZUtJZGRmOEZLMFBGZ1p0V1dsSkowcllrVHd2Zy1OR3BaX1hDanhic3ppQQ?oc=5",
-          "date": "2026-09-17"
         }
       ],
-      "alert_count": 403,
+      "alert_count": 406,
       "regions": [
-        "Denver",
+        "Colorado Springs",
         "Statewide",
-        "Colorado"
+        "Colorado",
+        "Denver"
       ],
-      "generated": "2026-12-16T01:33:39Z"
+      "generated": "2026-12-17T10:06:50Z"
     },
     {
-      "title": "Addressing the Affordable Housing Crisis in Colorado: Recent Developments and Opportunities",
+      "title": "Advancing Affordable Housing Initiatives in Colorado: Recent Developments and Opportunities",
       "policy_topic": "Affordable Housing",
-      "summary": "Recent headlines highlight significant developments in Colorado's affordable housing landscape, including new programs in Boulder and potential federal rule changes that could unlock housing in expensive mountain towns. Additionally, Colorado Proposition 123 aims to dedicate revenue for affordable housing initiatives, while landlords are responding to rent pressures with incentives. These changes present both challenges and opportunities for addressing the state's housing needs.",
-      "implications": "Policymakers should prioritize the implementation of Proposition 123 to ensure sustainable funding for affordable housing projects. Furthermore, local governments should leverage new federal rules to facilitate the development of affordable housing on federal lands, particularly in high-demand areas. Engaging with landlords to encourage innovative solutions and incentives can also help mitigate rent pressures and improve housing accessibility.",
+      "summary": "Recent headlines highlight significant strides in affordable housing across Colorado, with new projects like Jet Wing Flats in Colorado Springs and funding boosts in Grand Junction. Additionally, federal initiatives, such as the LIHTC Express Lane, aim to streamline affordable housing construction, while local programs in Boulder are set to enhance housing accessibility. These developments reflect a growing commitment to addressing the housing crisis in the state.",
+      "implications": "To capitalize on these advancements, policymakers should prioritize the allocation of resources to support emerging projects and ensure that funding mechanisms like Proposition 123 are effectively implemented. Collaboration between state and local governments, alongside leveraging federal programs, will be crucial in expanding affordable housing options. Stakeholders should also consider incentives for landlords to maintain affordability amidst rising rent pressures.",
       "related_data": "data/market/hud_lihtc_co.geojson",
       "sources": [
-        "Colorado Public Radio",
+        "Cascadia Daily News",
+        "KOAA News 5",
         "Hoodline",
-        "Traders Union",
-        "KGNU",
-        "Ark Valley Voice"
+        "MultiState",
+        "Tax Credit Advisor"
       ],
       "articles": [
+        {
+          "title": "Jet Wing Flats interest list now open for new affordable housing in southeast Colorado Springs - KOAA News 5",
+          "source": "KOAA News 5",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxObkZvbVF3bGhEb0E4SWhQTjVmdHNTUnFHLWNncFR0Tkt4UXd6aXVBZFBjbU1CZDJpOUpBOU9jWm5zVXdjNVRncWJURHNOVXd2RWtKRi11dTZJT2hJcHQ3MTZ1dWlWR1hiYmlCazhXdlZoaUpYb2NjM0tfVFQ3ZXJYRmtyQUZYempYN3AwSTZYMUp5enp3d3JIdVdGVENBZDZQWmxkT3IzS2JTRlhnMGJLM2hGcFJacm9mWWlFeDhLSzM4cXNZVEc4WkFwOA?oc=5",
+          "date": "2026-12-17"
+        },
+        {
+          "title": "Grand Junction gets funds for affordable housing push - WesternSlopeNow.com",
+          "source": "WesternSlopeNow.com",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZ0VtLU9NUkY2a2NmbHAyRkhsWXJreGJ0SEtINEp0YXVRREZRWDl2ZGdyUXBzbTNVWjBoY3ZRUmZnRHBZNWZkMXBEakZJdURQbGtiZV9NVEhuZ3N3U0lSel9TbjJpMW92WkNVMlE5WVhsd2dObDFHd0xFbDViUFNpeGFKZFNmZXliTEFSdGhEV09hTklvLVHSAZsBQVVfeXFMT1o0LVkyV2pPT19UVkNacDlIa3EzZXBGTmxhVnFXU0w0NEhqeEc5Z1NZMnRCS0RCRnJpUXFKOFV0a045OUROcjZHbTZMZXh5V0FLME9FOWp6X3FycEtRbUwyeThqazRiTzBoakpKOGRuR3ZXN0p3Rm1CNEpQRmZtUzBPcEpEa1ZuYVV6aWtSMndPR09xNzFsSTFLMFk?oc=5",
+          "date": "2026-12-14"
+        },
+        {
+          "title": "Can HUD\u2019s New LIHTC Express Lane Supercharge Affordable Housing Construction? - Tax Credit Advisor",
+          "source": "Tax Credit Advisor",
+          "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPVWpJWHM0eFBjR3hTczY4c3RqWV9mZTFIbUtVbXRVSTUwUG5LSTJPNnZGeTduc3psal9VRkUyanBLd19TR2pOUHFuYm9rdU43UUZWU0JKVHI0aFp5LXF4Tmhtb2RxYWNGSHI4eERlemU3XzgzR0Z4VHczZ18wclplbGJDQk9yc3M?oc=5",
+          "date": "2026-12-14"
+        },
         {
           "title": "Affordable housing in WA is aging out of federal program. Bellingham units are safe \u2014 for now - Cascadia Daily News",
           "source": "Cascadia Daily News",
@@ -2768,6 +2805,12 @@
           "date": "2026-11-06"
         },
         {
+          "title": "Denver\u2019s Affordable Housing Fund Celebrates 10-Year Anniversary - City and County of Denver",
+          "source": "City and County of Denver",
+          "link": "https://news.google.com/rss/articles/CBMixgJBVV95cUxNbVRiM1J6NkQ0QnhPdV94RjB4OExjVEpWQTVaSC1WTV9qVEJBRm9LSzVjazd2bjhTVzBfc1FCMFlseERMQm4wcEtTd0hsLTVCbmlUbkVoR3BYOGdfM0p2VXQxRWxRZzNqTElqRGlKZ3B6c0VZUjNFQVlmc1FmYUtaWXhKWV96YklWbnFteDh0UTNRZ1ZVS1VKbWtzay1xSEUxc09ubEYzQ05Dc0Q3YWwzZkt1ZTRMRW00UFRTUXBUOVlRN1NDSlNqU2tyVXVPZVZ2LTdkVVZaTEI2YWZjb1pBaEJYVUZ3dUFGbXBoZGl3ZHlkQTRGbnpSbW92SmFnRURMaUtLd0dvVFVVbi1mUnU1dUtEZko5c0dkVjNsbHp0NzlPUmExSHpYZlRPUTJ3bEEwSEJ0RHdoSFlmQUNfRXRJdWJFaUhTZw?oc=5",
+          "date": "2026-11-05"
+        },
+        {
           "title": "HUD fast-tracks FHA financing for experienced LIHTC developers - Nixon Peabody",
           "source": "Nixon Peabody",
           "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxObFFKS0hRZjBXd0VmSE16c3hQcHI3aEJZWHI1T3lwSExEMWpBdlRaZ2ptTEtwTVdkZGhudlM1dGdZZlA1SXNPSHFTMGhodkFFVFRXbjRoOTRrTGM3UUhSd1dDN0wtZTJ0SXBMZlA2eE1lMFhxcVUtbVd2S3FKbFdkMFVuR3RScC16LVBXM1VZd252WjhBLUFZU0xGV2Q4YS01S1FsOXlKT1RnTUhuN1RsQzRILTVlWHJULUE?oc=5",
@@ -2843,6 +2886,12 @@
           "title": "Colorado has new plan to make it easier for developers to build affordable housing - CBS News",
           "source": "CBS News",
           "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOWjR3bTBWWUZvVDlqZWZqQ0oyblVaSHlyTnRtcU10WXE0NFVka0lWcDYwU05MZkphcjlKX3FZZVc3R0lUTHNKOTdqNExPa3Bnenhsa1l5Z0tmOWtKc2h3WHNmV3pPSTJCNG9ESUNkNExZTHVtYmtyb1h4SEFPY0dMVXY0V0xtTjYzOFBVMHU0Q2VSaXZnRnJPQ1Z6cw?oc=5",
+          "date": "2026-10-26"
+        },
+        {
+          "title": "New Colorado affordable housing funding portal could save developers $20,000 per home, state says - Longmont Times-Call",
+          "source": "Longmont Times-Call",
+          "link": "https://news.google.com/rss/articles/CBMisgJBVV95cUxOZ1dZTktCZnJHUFMtREczZHFPTWp1blIwdXpaOHNKY2RHQlV6M1p5SDBZZVhiSlpXQVg4anR6Ym82R1ptNVFMNXd2REZ5Nko5RWF6bXIxY3I0N0FPZktYSTFHRTViZTJSNHZKZWN2cEZCRDNkanVXTkxhbE5ieGZtcVIwazRITVEyUGQ3SGVVeEhEVFZxdENvV3UtMWlnYm5SWHV3S2Y5SWpBc1B2Sk5nSFR2bVI1bFUySmdFUHNHMFcyZ3RUX3hTdTZJNF9heS1LbDRWNDBUT09wSzdkdWxLQWF6YWlOUV9BMFhlZlNMU1NBZTk1SXVtcXpFQ3NGY0J3NUlvSUNwWFVCMVhxUHJtTFF4bjduWHRGbjZla1NMY3FmSERFeEQwV1Vlbm14X3ZpSFE?oc=5",
           "date": "2026-10-26"
         },
         {
@@ -3024,34 +3073,30 @@
           "source": "KOAA News 5",
           "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPMVI0bHRpSktKVjhRT2ptZVNGeTM0UmpVSjNGbWhfRUJXQm1GQTVjMUhyS3FBYk1QcC1PQVY2bVlDTS1zXzc2UW9WSkRHenBJRndqWXFqa0FOSU04YjdkTFlGcUhaVGVycFBYd2o2SWJlQUFESW54cng4NjB1U1owRzFrV0Y2ZjJGQVRfeEVfaTNOWDMza2pPeTRLbWNrUmhsOHQybk11YjYwcGVfRnFQemVMa2pybzFkSlRDbXZUSGxLZ0ozWjRXOQ?oc=5",
           "date": "2026-09-22"
-        },
-        {
-          "title": "Colorado mother, daughter homeless following eviction from low-income housing after both became students - CBS News",
-          "source": "CBS News",
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdFhFM200bzVwbkd2MUlyYUJjRlBVSHB6RktWSDlGdjdwM0FSdHVOeXlRcHdlUnRZWVo4eFpCRFp5VmV6QjEtOEJQSlRvMTNnNzJrYVlKYW9uMFJzTjcyMlhsNEZZYkd6MF9QaENHOW9BNzNIZUctT1VmaEpQYkdQMXlzamlhdEFZTlh4Vl9mdC0wVEdYdnpPUWtpa19JdFVlTXJxWkJUNEFSdG1P?oc=5",
-          "date": "2026-09-17"
         }
       ],
-      "alert_count": 95,
+      "alert_count": 99,
       "regions": [
-        "Statewide",
+        "Colorado",
+        "Grand Junction",
         "Boulder",
-        "Colorado"
+        "Colorado Springs",
+        "Statewide"
       ],
-      "generated": "2026-12-16T01:33:41Z"
+      "generated": "2026-12-17T10:06:54Z"
     },
     {
-      "title": "Colorado Springs Faces Declining Housing Market as 2027 Approaches",
+      "title": "Colorado Springs Housing Market Faces Decline Heading into 2027",
       "policy_topic": "Housing Market",
-      "summary": "Recent reports indicate that Colorado Springs is experiencing a cooling housing market, with a notable decline in sales and a rise in inventory. The area has been ranked among the bottom 10 housing markets for 2027, with home prices falling by 7.1%. These trends suggest significant challenges ahead for both buyers and sellers in the region.",
-      "implications": "Policymakers should consider implementing measures to stimulate housing demand, such as incentives for first-time homebuyers or investment in affordable housing developments. Additionally, local governments may need to evaluate zoning regulations and streamline permitting processes to encourage new construction and alleviate inventory issues. Engaging with community stakeholders to address the underlying causes of the market decline will be crucial for fostering a more resilient housing landscape.",
+      "summary": "Recent forecasts indicate that the Colorado Springs housing market is cooling, with a notable decline in sales and an increase in inventory as we approach 2027. Home prices have fallen by 7.1%, positioning Colorado Springs among the bottom 10 housing markets for the upcoming year. This trend raises concerns about affordability and economic stability in the region.",
+      "implications": "Policymakers should consider implementing measures to stimulate demand, such as incentives for first-time homebuyers or support for affordable housing developments. Additionally, addressing the rising inventory through targeted zoning reforms could help balance the market and prevent further price declines. Engaging with local stakeholders to create a comprehensive housing strategy will be crucial for revitalizing the Colorado Springs housing market.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
-        "The Detroit News",
-        "Yahoo",
         "NewsBreak: Local News & Alerts",
+        "Axios",
+        "Norada Real Estate Investments",
         "KOAA News 5",
-        "FOX21 News Colorado"
+        "Milwaukee Journal Sentinel"
       ],
       "articles": [
         {
@@ -3071,6 +3116,12 @@
           "source": "Yahoo",
           "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNc3drMDIzTTViRVdMdi15THVvNXY0b0VFUnRJeWZhT1MtYlIzejk5czhUb0FvN2FFbEp3cTRpRVktLWhicjliT3dtUE91TU9tUHdjYWFYSEFBVEVnT0Yyc1A0bWJXZXVPM2ozWlByeUFob21kMU04ZFRzR0hDbmRZa2l5dEV0Vm9IazZmT0R3?oc=5",
           "date": "2026-12-15"
+        },
+        {
+          "title": "The Thayer Group Releases Cooper Thayer\u2019s 2027 Colorado Housing Market Forecast - Milwaukee Journal Sentinel",
+          "source": "Milwaukee Journal Sentinel",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSndGamV1dFp3aXdCeVBLM1lfMU5uMEZldWxObjNSZVJlcEc2WGxBOHQ2WnRDcUd2aFRUOEh3WFptVWZZbFdycE9yNTctMktDa2xmdWROdWVMWWIzZjg2OUMwa0ZFQjh3dTc5SVVDc1FFSVpSU09LLXo5UFY0MEZXbU5MN2FnTzZ1NGZJY2dwSEk5Q3cyaDk2dnpSYVdRZ2dxOVJxM2RZWWxQRFQ4Nkg4YWdvMlJhSXg5MnRXZVVvSTREQ2dJeDExejNFWQ?oc=5",
+          "date": "2026-12-14"
         },
         {
           "title": "The Thayer Group Releases Cooper Thayer\u2019s 2027 Colorado Housing Market Forecast - The Detroit News",
@@ -3106,6 +3157,12 @@
           "title": "Colorado Springs ranks near bottom among report's top 100 housing markets for 2027 - KOAA News 5",
           "source": "KOAA News 5",
           "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNX200Q0NVMEZHaTlwVmd1QllqdVJoQnItVmFPYy1sYVNUZ2hjQmhSelRVZHQ5Ukc5cEpYeG91U2NieTBDdEVOVlRubXlkLS1YQUdGSGliX3VPREJFLURSbjFsRFY5cWdpcDF3WEQ2V05tWXNnMGdwa2pFY2JtOGhLV3AzZTFBeHUwX0VmZXN5dDVraTVMWVA3WUVrUmZIYWllT2daOUM5OEZDSWdfRWxnM3ZReFNxWVFkWGc?oc=5",
+          "date": "2026-12-09"
+        },
+        {
+          "title": "Colorado Springs ranks in bottom 10 housing markets for 2027 - AOL.com",
+          "source": "AOL.com",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQV2xid1hNMzlkdE5xNW1JMjRrUHdTLTBtdy15YURReEVDQjlRV3NnaWU2ZEFHcUo2MlBtT3hfZlNjTHhLMl83R1hubjJkVDdHZ0xBbkRoOE5EOGV0emtjWjlIbHB2bjF2YzRTWms3X1k4V1JSd3J4aFlsbjJESjNRQzNn?oc=5",
           "date": "2026-12-09"
         },
         {
@@ -3293,51 +3350,27 @@
           "source": "AspenTimes.com",
           "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQa0xkUUhQaGkzOFQ0SjVITjAwZzBkWDdIU2dXN1oyckRxbkhVNWttLUlPOWRSWnR5Y0VPTkNxOHVBNTVLR3BkZTFvczhNSFR6cHp4ZGVwX2FOa1NuM0NFdm0wRTA2bTFwSE5rdGFHd2ZydGFCby1KQ2xQRnhzdEZQbnJ3eUpHbjRqYWhYTnMyRkVlSkI1cEVIelhtdTZNWjl5OWdj?oc=5",
           "date": "2026-09-20"
-        },
-        {
-          "title": "Colorado housing market faces falling buyer demand as mortgage rates hit two-year high - Post Independent",
-          "source": "Post Independent",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOQ3hmLWdNQmpWLU1hQmpSTTROa3FpcGcyc1dGbVN1NmM2RVdaM2gtbTlLdjZHT25vcmlrRkVseHJ4Y0dyOEpXZUFOczlEb2Jwc09sbHZQdlNwZHl0WHZwMXBwNXRnVTlkVy1vZHhHQXVWX1FIamhFVHRNbGFleVVseks1cVdDbUVkZDdiUHFNVkthVGxIUE12c3V0QTRubDNhOXdUZXg1bWE?oc=5",
-          "date": "2026-09-18"
-        },
-        {
-          "title": "Colorado Housing Market: Prices, Trends, Forecast 2026 - Norada Real Estate Investments",
-          "source": "Norada Real Estate Investments",
-          "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0zR09MQnNRenZ2MmFMMFJyTGV6V2VHVS1iUjZ0eEthdFQ2SU1WY3pRMHMwY1Z1cUdCb1ZIM3VuTnFmV0tvMGVCLXl6RkdEMDlvTXFfd0owWVVQY2I5M1NxOUNDZVRoRnBQS0RzY0ZENA?oc=5",
-          "date": "2026-09-18"
-        },
-        {
-          "title": "Real Estate Report: Colorado housing market shifts further toward buyers - ColoradoBiz",
-          "source": "ColoradoBiz",
-          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQazdWbGpOa0h0V0lrcVc2eDNEUGhqSEVLTHVtUnRyRnBoTGpSaWJvWXJRNlJPUzduMmlLZHpoTmtfUnRLajVTcHpzSzhla1loaXF1Sk80Mnk3eGw3WVdHdnBMakI4WEFKYmMxU1VMajdpeUN1Z0xwVVY5MkJfSUpQanRJbw?oc=5",
-          "date": "2026-09-17"
-        },
-        {
-          "title": "How the Federal Reserve rate hike could impact Denver housing market - CBS News",
-          "source": "CBS News",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOMHVtMHJ0WWgtVlhVZ3BiQ1hxdG14OUVaemdELVNrSFIyY0g1bHVOb3VHRWxpbGdqMTBGMVhLT29RVGtFQm81cmNtNVQySXkyNEVGN3BuSFl6d0NkQ3g5eHhZVlZ2YWtUUXpOMFlhZ2I3NlM3dXlCY2J5aF9HX1Zud0F2RW9QZmtSYkFQYWhwYUtjU2Y5NmFWaw?oc=5",
-          "date": "2026-09-17"
         }
       ],
-      "alert_count": 44,
+      "alert_count": 42,
       "regions": [
         "Colorado Springs",
         "Statewide"
       ],
-      "generated": "2026-12-16T01:33:43Z"
+      "generated": "2026-12-17T10:06:57Z"
     },
     {
       "title": "Navigating Colorado's Evolving Rental Landscape: Opportunities and Challenges for Tenants",
       "policy_topic": "Rent & Tenants",
-      "summary": "Recent trends in Colorado's rental market indicate a significant decrease in rents, reaching the lowest levels in four years, while initiatives for affordable housing and rental registration are gaining momentum. Local governments are actively seeking solutions to address housing shortages, including deed-restricted units and regulations on short-term rentals. These developments highlight the need for a comprehensive approach to ensure housing stability and accessibility for all residents.",
-      "implications": "Policymakers should prioritize the expansion of affordable housing initiatives, such as deed-restricted units, to meet the needs of low- and moderate-income families. Additionally, implementing effective regulations on short-term rentals can help preserve long-term rental availability. Establishing a rental registration task force in Aurora and similar efforts across the state can enhance oversight and support tenant rights, ultimately fostering a more equitable housing environment.",
+      "summary": "Recent trends in Colorado's rental market indicate a significant drop in rent prices, reaching their lowest levels in four years, while initiatives for affordable housing and rental registration are gaining traction. Local governments are actively seeking solutions to address housing shortages, including deed-restricted units and regulations on short-term rentals. These developments highlight a critical moment for tenants and policymakers to engage in shaping a more equitable housing environment.",
+      "implications": "Policymakers should prioritize the expansion of affordable housing initiatives and consider implementing stricter regulations on short-term rentals to protect long-term housing availability. Additionally, fostering partnerships with organizations like Archway Communities can enhance pathways to homeownership for low-income families. Engaging tenants in the rental registration task force can ensure that their voices are heard in shaping future housing policies.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
         "Gunnison Country Times",
-        "Post Independent",
-        "Westword",
+        "The Journal",
         "Shopping Center Business",
-        "The Journal"
+        "Colorado Politics",
+        "Nevada Current"
       ],
       "articles": [
         {
@@ -3413,6 +3446,12 @@
           "date": "2026-11-02"
         },
         {
+          "title": "Why a Colorado Supreme Court case could have \u2018far-reaching consequence\u2019 for short-term rental regulations on the Western Slope - Post Independent",
+          "source": "Post Independent",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPR3RwM3Vzd0dkMzM0bTBSZWlHalpnS2xTTHN6LXVsbzl2VFhFSi1EdzZLRDdBaHo1djluX05uUDdwWTg1MEVHZW43emhiMVNYWnFlNENXT05kbkp2alNsOTh3M1hkX0x3VUlCZGdyWVptMS1vQWlPYnNPNm9hMHZpbDh4TkxxSC03SjluZno1Qm5RVWhOWmpDNXQtRWpRZw?oc=5",
+          "date": "2026-11-02"
+        },
+        {
           "title": "Pitkin County approves rent increases at Phillips Mobile Home Park - AspenTimes.com",
           "source": "AspenTimes.com",
           "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPYkluMEFfYVcxbXJhS1JOb2pPQ3NxMTBrNVVoTXVGRVB4aDk1THVnRG9LQkx6Y1BDdUpCRGY5d2NIaC1sOGNVZFRVQTExUjJvNlljY1hwQThlemR3MWNVNkt1cFZITzJFYnpvbHNvY1Azd0NDdkdDVVEzd281c2lqRTJUaGRDbkNnZE9velZJSG1lSWhJdUE?oc=5",
@@ -3461,6 +3500,12 @@
           "date": "2026-10-22"
         },
         {
+          "title": "GWS affordable rental project moves forward after delays - Aspen Daily News",
+          "source": "Aspen Daily News",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNam9RcWwxV013eWxSWU9YYmJvTGFCVnFRMFl1MEtveVF0VGxVUWVNc2pTUHdSdjdpWG1yaExMSHJTTmtldTRfdkZ5TXREVGEzYzZKX1h0dE9UNmhBcjFPZ2liaWs1N0ZJdElUM0JOVGo0anRmRjRkQm0wVXZJTXpqX1ZGTzA4a2ZjSjljREpBTllCMWV3VUhMMkFOTlJUcFZESlE0?oc=5",
+          "date": "2026-10-10"
+        },
+        {
           "title": "Apartment vacancies decrease, rents rise slightly in Colorado Springs - Colorado Springs Gazette",
           "source": "Colorado Springs Gazette",
           "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOODlMOFgtQ3FRRFE4WkNiWFJnLWxjX0JHYVFwOE1oRU00ZTFYdy1Rc29RbHd5N1R3OWd6ZmpXc1dEVlJfcFlBb01qaHRYbXc3YTVOVV9nR0pCMTlMMXRpdVFaWlB4VGdNZDE4ckJqanozblEwXzZHRFpTT1NPTkNSR3kzMld5c2FPc2xOb3FnRXF0MjZzbzk2U20wSDJlc0NYN0VoTQ?oc=5",
@@ -3485,27 +3530,27 @@
           "date": "2026-09-30"
         }
       ],
-      "alert_count": 24,
+      "alert_count": 26,
       "regions": [
-        "Denver",
         "Colorado Springs",
         "Statewide",
-        "Colorado"
+        "Colorado",
+        "Denver"
       ],
-      "generated": "2026-12-16T01:33:46Z"
+      "generated": "2026-12-17T10:07:00Z"
     },
     {
       "title": "Addressing the Growing Homelessness Crisis in Colorado: Challenges and Opportunities",
       "policy_topic": "Homelessness",
-      "summary": "Recent developments in Colorado highlight the urgent need for effective homelessness policies, as shelters face closures and funding controversies arise. The situation is exacerbated by reports of inadequate living conditions in existing facilities and the struggle of service providers to meet the needs of vulnerable populations. Community initiatives are emerging, but systemic issues remain unaddressed.",
-      "implications": "Policymakers must prioritize increased funding for homelessness services and ensure that existing shelters meet health and safety standards. Collaborative efforts among local organizations should be strengthened to create a comprehensive support network for individuals experiencing homelessness. Additionally, innovative housing solutions and transitional programs must be developed to facilitate the movement of individuals from shelters to stable housing.",
+      "summary": "Recent developments in Colorado highlight the ongoing challenges of homelessness, including shelter closures, funding concerns, and the need for improved living conditions. Local organizations are actively engaging in discussions to address these issues, yet systemic problems persist, as evidenced by high shelter occupancy rates and protests from service workers. The situation calls for a comprehensive reevaluation of current policies and funding mechanisms to better support vulnerable populations.",
+      "implications": "Policymakers should prioritize increased funding for homeless services and ensure that shelters meet health and safety standards to provide dignified living conditions. Additionally, collaboration among local service providers, as demonstrated by initiatives like the Fruita Hope Initiative, should be expanded to create a more integrated approach to homelessness. Finally, addressing the root causes of homelessness, such as affordable housing shortages and mental health support, is essential for long-term solutions.",
       "related_data": "data/market/acs_tract_metrics_co.json",
       "sources": [
+        "Denver7",
         "The Grand Junction Daily Sentinel",
-        "Westword",
         "KJCT",
-        "9NEWS",
-        "Denver7"
+        "Wisevoter",
+        "KJCT News 8"
       ],
       "articles": [
         {
@@ -3625,26 +3670,26 @@
       ],
       "alert_count": 19,
       "regions": [
+        "Colorado",
+        "Grand Junction",
         "Colorado Springs",
         "Denver",
-        "Grand Junction",
-        "Statewide",
-        "Colorado"
+        "Statewide"
       ],
-      "generated": "2026-12-16T01:33:48Z"
+      "generated": "2026-12-17T10:07:03Z"
     },
     {
-      "title": "Navigating Colorado's Housing Development Landscape: Opportunities and Challenges Ahead",
+      "title": "Colorado's Housing Development Landscape: Balancing Affordability and Regulatory Challenges",
       "policy_topic": "Construction & Permitting",
-      "summary": "Recent developments in Colorado highlight a significant push towards affordable housing, with new projects emerging in Denver and Colorado Springs supported by state funding. However, the decline in single-family building permits by nearly 43% since 2021 raises concerns about the overall housing supply and affordability. Additionally, rising water fees are influencing housing development decisions, complicating the landscape for future projects.",
-      "implications": "Policymakers should consider revising water fee structures to encourage more housing development while ensuring sustainability. Increased funding and support for affordable housing projects must continue to meet the growing demand, particularly in urban areas. Furthermore, strategies to stimulate single-family home construction should be prioritized to counteract the current decline in permits and enhance overall housing availability.",
+      "summary": "Recent developments in Colorado highlight a significant push towards affordable housing, particularly in Denver and Colorado Springs, where state funding is facilitating new projects. However, the decline in single-family building permits by nearly 43% since 2021 raises concerns about the sustainability of housing supply amidst increasing demand. Additionally, rising water fees are influencing housing development decisions, potentially complicating affordability efforts.",
+      "implications": "Policymakers should prioritize streamlining permitting processes and addressing regulatory barriers to encourage more single-family home construction. Furthermore, it is essential to evaluate the impact of water fees on housing affordability and explore alternative funding mechanisms to support infrastructure without hindering development. Engaging local communities in the planning process can also ensure that new developments meet the needs of residents while maintaining affordability.",
       "related_data": "data/market/hud_lihtc_co.geojson",
       "sources": [
-        "Colorado Public Radio",
-        "Post Independent",
-        "Rocky Mountain Voice -",
+        "KKTV",
         "Knoxville News Sentinel",
-        "Denver Gazette"
+        "ColoradoBiz",
+        "The Business Journals",
+        "Post Independent"
       ],
       "articles": [
         {
@@ -3728,27 +3773,33 @@
       ],
       "alert_count": 13,
       "regions": [
-        "Denver",
         "Colorado Springs",
         "Statewide",
-        "Colorado"
+        "Colorado",
+        "Denver"
       ],
-      "generated": "2026-12-16T01:33:51Z"
+      "generated": "2026-12-17T10:07:06Z"
     },
     {
-      "title": "Navigating Zoning Overhauls: Balancing Housing Density and Community Concerns in Colorado",
+      "title": "Navigating Zoning Reforms in Colorado: Balancing Housing Density and Community Concerns",
       "policy_topic": "Zoning & Land Use",
-      "summary": "Recent discussions in Colorado highlight a growing tension between the need for increased housing density and resident pushback against proposed zoning changes. In areas like Jefferson County and Littleton, local governments are grappling with the implications of anti-density measures while considering options such as accessory dwelling units (ADUs) to address housing shortages. As communities react to these proposals, the future of zoning regulations remains uncertain, impacting housing availability across the state.",
-      "implications": "Local governments should prioritize transparent communication with residents to address concerns regarding zoning changes and housing density. Policymakers must explore flexible zoning solutions, such as ADUs, that can accommodate community needs while promoting housing availability. Additionally, collaboration between municipalities and state-level agencies is essential to create cohesive strategies that balance development goals with community interests.",
+      "summary": "Recent zoning reforms in Colorado, particularly in Jefferson County, have sparked significant debate among residents regarding proposed increases in housing density. The removal of a controversial duplex provision highlights the tension between the need for more housing options and community resistance to rapid changes in land use. As municipalities grapple with these challenges, the push for alternative housing solutions, such as accessory dwelling units (ADUs), continues amidst legal uncertainties.",
+      "implications": "Local governments should engage in transparent dialogues with residents to address concerns about zoning changes while emphasizing the benefits of increased housing density. Policymakers must consider adaptive strategies that incorporate community feedback into zoning reforms, potentially exploring pilot programs for ADUs to mitigate opposition. Additionally, collaboration with state agencies can help navigate legal challenges and promote sustainable housing solutions that align with both community needs and broader housing goals.",
       "related_data": "data/policy/prop123_jurisdictions.json",
       "sources": [
-        "AspenTimes.com",
+        "The Korea Daily",
         "The Denver Post",
-        "Denverite",
-        "Arvada Press",
-        "PostIndependent.com"
+        "CBS News",
+        "Colorado Springs Gazette",
+        "AspenTimes.com"
       ],
       "articles": [
+        {
+          "title": "Jefferson County commissioners remove controversial duplex provision from sweeping zoning overhaul in Colorado - CBS News",
+          "source": "CBS News",
+          "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNVlJGaHdSLTZNaU9YZHVFZmFWMGxWM1Y2eDVzV09ZQWRXMkQycjRJZm10dUZ0amtRVEpZTWphdjNVZ3VVcGt0M25ZWWpJVWdUVklJNGNLRHM4VU1XMVYzNE5zZ1JDUEYtdlNrUmRLNDBxX0FkLWgxanZuaGlBZ3hlRUpNZTR6YnBEbTdqaXZlLTVOektDVFhjNWhDTkczOFRSQklmaU9HZ2xkTE41SWVxNkwyX1NEbXVsZkxuOUdENkZNTnp1a0NKZDJOTHpoanRMcnR3bnd0QXQ?oc=5",
+          "date": "2026-12-16"
+        },
         {
           "title": "Residents in Colorado foothills question proposed zoning overhaul in unincorporated Jefferson County - CBS News",
           "source": "CBS News",
@@ -3810,14 +3861,14 @@
           "date": "2026-09-28"
         }
       ],
-      "alert_count": 10,
+      "alert_count": 11,
       "regions": [
-        "Denver",
         "Colorado Springs",
         "Statewide",
-        "Colorado"
+        "Colorado",
+        "Denver"
       ],
-      "generated": "2026-12-16T01:33:55Z"
+      "generated": "2026-12-17T10:07:09Z"
     },
     {
       "title": "Affordable Housing Tool Evaluations \u2014 December 2026",
@@ -3866,13 +3917,13 @@
       "regions": [
         "National tool evaluation"
       ],
-      "generated": "2026-12-16T01:33:55Z"
+      "generated": "2026-12-17T10:07:09Z"
     },
     {
-      "title": "Colorado's Infrastructure Funding: Balancing Public Investment and Environmental Needs",
+      "title": "Infrastructure Funding Opportunities in Colorado Amidst Stadium Discussions",
       "policy_topic": "Infrastructure & Funding",
-      "summary": "Recent statements from Denver's mayor indicate a shift towards prioritizing infrastructure funding over taxpayer money for a new Broncos stadium. Additionally, La Junta's receipt of nearly $30 million in federal funding highlights the state's commitment to addressing environmental concerns, specifically the filtration of 'forever chemicals' from wastewater. These developments suggest a growing focus on sustainable infrastructure investments in Colorado.",
-      "implications": "Policymakers should consider reallocating funds towards critical infrastructure projects that enhance public health and environmental safety, rather than luxury developments. Engaging with federal funding opportunities can further bolster local initiatives, ensuring communities receive necessary resources for sustainable growth. A strategic approach to infrastructure investment can foster long-term economic benefits while addressing pressing environmental issues.",
+      "summary": "Recent statements from Denver's mayor indicate a shift away from using taxpayer money for a new Broncos stadium, suggesting a focus on infrastructure funding instead. Additionally, La Junta has secured nearly $30 million in federal funds to address environmental concerns related to wastewater management. These developments highlight a growing emphasis on prioritizing essential infrastructure projects over recreational facilities.",
+      "implications": "Policymakers should consider reallocating resources towards critical infrastructure improvements that enhance public health and safety, such as water filtration systems. Engaging with federal funding opportunities can further support local initiatives, ensuring sustainable community development. Stakeholders should advocate for transparent discussions on infrastructure priorities to align public investment with community needs.",
       "related_data": "data/policy/funding-watch-sources.json",
       "sources": [
         "CBS News",
@@ -3894,16 +3945,16 @@
       ],
       "alert_count": 2,
       "regions": [
-        "Denver",
-        "Statewide"
+        "Statewide",
+        "Denver"
       ],
-      "generated": "2026-12-16T01:33:57Z"
+      "generated": "2026-12-17T10:07:12Z"
     },
     {
-      "title": "Advancements in Affordable Housing Initiatives Under Proposition 123 in Colorado",
+      "title": "Advancing Affordable Housing Initiatives in Colorado: Proposition 123 Implementation",
       "policy_topic": "Housing Policy",
-      "summary": "Recent developments in Colorado's housing policy include the opening of a 76-unit housing project in Fort Collins, funded by Proposition 123, aimed at addressing the affordable housing crisis. Additionally, the Salida City Council is actively seeking housing credits from Buena Vista to fulfill its commitments under the same proposition, highlighting collaborative efforts to enhance housing availability across municipalities.",
-      "implications": "These initiatives underscore the importance of inter-city collaboration in meeting housing demands and suggest a growing trend towards leveraging state-backed funding for local projects. Policymakers should consider expanding Proposition 123's framework to facilitate more partnerships and streamline the allocation of housing credits, ensuring that all communities can effectively contribute to and benefit from affordable housing solutions.",
+      "summary": "Recent developments in Colorado highlight the ongoing efforts to address housing shortages through Proposition 123, with the opening of a 76-unit project in Fort Collins and Salida's initiative to secure housing credits from Buena Vista. These projects reflect a commitment to increasing affordable housing availability in the region. As local governments navigate these initiatives, the focus remains on meeting community needs and enhancing housing accessibility.",
+      "implications": "Local governments should prioritize collaboration and resource-sharing to maximize the impact of Proposition 123, ensuring that housing projects are not only built but also effectively integrated into community planning. Policymakers must consider innovative funding mechanisms and partnerships to sustain these initiatives long-term. Additionally, ongoing community engagement is essential to align housing developments with the needs and preferences of residents.",
       "related_data": "data/policy/prop123_jurisdictions.json",
       "sources": [
         "Ark Valley Voice",
@@ -3925,13 +3976,237 @@
       ],
       "alert_count": 2,
       "regions": [
-        "Colorado",
-        "Fort Collins"
+        "Fort Collins",
+        "Colorado"
       ],
-      "generated": "2026-12-16T01:33:59Z"
+      "generated": "2026-12-17T10:07:16Z"
     }
   ],
   "stories": [
+    {
+      "title": "Jet Wing Flats interest list now open for new affordable housing in southeast Colorado Springs",
+      "source": "KOAA News 5",
+      "sourcing": "checked",
+      "source_domain": "koaa.com",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxObkZvbVF3bGhEb0E4SWhQTjVmdHNTUnFHLWNncFR0Tkt4UXd6aXVBZFBjbU1CZDJpOUpBOU9jWm5zVXdjNVRncWJURHNOVXd2RWtKRi11dTZJT2hJcHQ3MTZ1dWlWR1hiYmlCazhXdlZoaUpYb2NjM0tfVFQ3ZXJYRmtyQUZYempYN3AwSTZYMUp5enp3d3JIdVdGVENBZDZQWmxkT3IzS2JTRlhnMGJLM2hGcFJacm9mWWlFeDhLSzM4cXNZVEc4WkFwOA?oc=5",
+      "date": "2026-12-17",
+      "scope": "colorado",
+      "programs": [],
+      "places": [
+        {
+          "geoid": "0816000",
+          "name": "Colorado Springs",
+          "type": "place"
+        }
+      ],
+      "regions": [
+        "Front Range"
+      ],
+      "also": [],
+      "summary": {
+        "text": "The interest list for Jet Wing Flats, a new 68-unit affordable housing development in southeast Colorado Springs, is now open.",
+        "link": "https://www.koaa.com/news/local-news/jet-wing-flats-interest-list-now-open-for-new-affordable-housing-in-southeast-colorado-springs",
+        "basis": "outlet",
+        "ai": {
+          "text": "The interest list for Jet Wing Flats, a new 68-unit affordable housing development in southeast Colorado Springs, is now open.",
+          "from": "The interest list for Jet Wing Flats, a new 68-unit affordable housing development in southeast Colorado Springs, is now open.",
+          "model": "gpt-4o-mini"
+        }
+      },
+      "ai": "The interest list for Jet Wing Flats, a new 68-unit affordable housing development in southeast Colorado Springs, is now open."
+    },
+    {
+      "title": "Colorado Democrats announce House committee assignments",
+      "source": "Colorado Politics",
+      "sourcing": "checked",
+      "source_domain": "coloradopolitics.com",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSWFjbktNQWFuZVdmcHlxMEtidnVaM09yZF9RYl9zTHN2NHVKci1JWFdBTVF2bWMtNHQ4ZGdvMDFDNHR5YU9mVTJpM3RvOFBkR29qdEQzNDlNSjVFamtDUFM3WnNTRVg4MlQyRmZDVGZVcXh5M3lzTVBOLUhveVJaUHh5bXlubVpQZGVYbHBPdUVWbDZBNWlkTlRVZ2R2RFB5bWc?oc=5",
+      "date": "2026-12-17",
+      "scope": "colorado",
+      "programs": [],
+      "places": [],
+      "regions": [],
+      "also": [],
+      "summary": {
+        "text": "Democratic leaders in the Colorado House of Representatives have announced committee assignments for the 2027 legislative session, which starts Jan. 11.",
+        "link": "https://www.coloradopolitics.com/2026/12/16/colorado-democrats-announce-house-committee-assignments/",
+        "basis": "outlet",
+        "ai": {
+          "text": "Democratic leaders in the Colorado House of Representatives have announced committee assignments for the 2027 legislative session, which starts Jan. 11.",
+          "from": "Democratic leaders in the Colorado House of Representatives have announced committee assignments for the 2027 legislative session, which starts Jan. 11.",
+          "model": "gpt-4o-mini"
+        }
+      },
+      "ai": "Democratic leaders in the Colorado House of Representatives have announced committee assignments for the 2027 legislative session, which starts Jan. 11."
+    },
+    {
+      "title": "Jefferson County commissioners remove controversial duplex provision from sweeping zoning overhaul in Colorado",
+      "source": "CBS News",
+      "sourcing": "checked",
+      "source_domain": "cbsnews.com",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNVlJGaHdSLTZNaU9YZHVFZmFWMGxWM1Y2eDVzV09ZQWRXMkQycjRJZm10dUZ0amtRVEpZTWphdjNVZ3VVcGt0M25ZWWpJVWdUVklJNGNLRHM4VU1XMVYzNE5zZ1JDUEYtdlNrUmRLNDBxX0FkLWgxanZuaGlBZ3hlRUpNZTR6YnBEbTdqaXZlLTVOektDVFhjNWhDTkczOFRSQklmaU9HZ2xkTE41SWVxNkwyX1NEbXVsZkxuOUdENkZNTnp1a0NKZDJOTHpoanRMcnR3bnd0QXQ?oc=5",
+      "date": "2026-12-16",
+      "scope": "colorado",
+      "programs": [],
+      "places": [
+        {
+          "geoid": "08059",
+          "name": "Jefferson County",
+          "type": "county"
+        }
+      ],
+      "regions": [
+        "Front Range"
+      ],
+      "also": [],
+      "summary": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
+        "sure": true
+      }
+    },
+    {
+      "title": "Colorado lawmaker\u2019s actions amounted to sexual harassment, created \u2018offensive\u2019 work environment, report finds",
+      "source": "The Denver Post",
+      "sourcing": "checked",
+      "source_domain": "denverpost.com",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNY19xaTQ3UThjLVBodmF4cDZ6MWxHZDdkcG9JMTB3OE5NQ2dPTGZMci1LT0w1U3BMdUh1amdia1pFN280SzZGR2poeGNiZjhIeGFlTFc3Q0FKX1I0S2M5QVhhU0g5YW4yZUF5blNGNGE4UnNnN1NERU5hb1Z3MFpocE5rTkI1eXprdHVLOQ?oc=5",
+      "date": "2026-12-16",
+      "scope": "colorado",
+      "programs": [],
+      "places": [],
+      "regions": [],
+      "also": [],
+      "summary": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
+        "sure": true
+      }
+    },
+    {
+      "title": "Lennar Fourth-Quarter Profit, Revenue Fall on Weak Housing Market",
+      "source": "WSJ",
+      "sourcing": "checked",
+      "source_domain": "wsj.com",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbGxtLXFKOHBRNmxTUTRiMmoyNDE1d1ZoYkc0MWIzZDY0SWl1Y0xNU0pscENUU1Y4aHlkNHQ3Y3UyS1djdktTV2pIUnRMZWNLbWY1bm16U1FORWhwVUx2V2c4WHExSTlwZVJmdHg5VVJwbDA5S3dLdTRrV203YnVZSmhBMXdod3VjUE1TSk9RWXA0NDRMUjVLbWtIdTk3T2tLS0YwRzZndy1GUEwtOVluWQ?oc=5",
+      "date": "2026-12-16",
+      "scope": "national",
+      "programs": [],
+      "places": [],
+      "regions": [],
+      "also": [],
+      "summary": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
+        "sure": true
+      }
+    },
+    {
+      "title": "The US Housing Recession Takes Hold Amid High Mortgage Rates and Uncertainty",
+      "source": "Bloomberg.com",
+      "sourcing": "checked",
+      "source_domain": "bloomberg.com",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVWNPaktYNGZWNlVLaFRDN3pUc0xkMkRqUkdTdko5Vm5uRm5zV3ViQnY0bW0tcUdqdjJNQkk3TzZNalhIQXVNS0ZtRjV2TlpCLWNXbnBPYm0wZ0N4V3NtYWVmR0xzZXJCVEM4clNhZlh6SV9CcXhDYXFUMW5zczRab3FyS3IzT0hIWTNvLUhhVFU2QlN5amVzWmxKTHQ5YW9YSGVJckt1ZEhOZjZjRFQzRmFvcU0yZw?oc=5",
+      "date": "2026-12-16",
+      "scope": "national",
+      "programs": [],
+      "places": [],
+      "regions": [],
+      "also": [],
+      "summary": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
+        "sure": true
+      }
+    },
+    {
+      "title": "US Homebuilders Sentiment Falls to Match Lowest in 15 Years",
+      "source": "Bloomberg.com",
+      "sourcing": "checked",
+      "source_domain": "bloomberg.com",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxObzR4clpmdmdVZGJ1VnFjYzBTb3VMTzJCLU5UdWN6UmU1WW5PVUdrY2Zta0NLMUhvczc2MVpIVVFBdVJ5MkdQT09TN095blNIUnZTZmdVUnpubmM3Qmp6VXk2cGRUM0RpQnhHelpaVGxfeHBRMVZlTFRUNU1EcEhQU2hFdXJ3cGxOOWpUSE4tY2dabE11N0JzbjViNW9qTGZZZDlGZ3NyQlhjV3VrSFJN?oc=5",
+      "date": "2026-12-16",
+      "scope": "national",
+      "programs": [],
+      "places": [],
+      "regions": [],
+      "also": [
+        {
+          "source": "Reuters",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOWndUbE9pbkMwX0JnS1d1ckNOcEdDT2FaVkZGeHZjcU56ZlRYV0EzZk9uczBmd2xsSEFzNGJMU0JpUWI3c2dlWjJQNmRldjJ3TDlRVU16cFdhMlE5QjgyWFB5c3dfSldvOHZiMlVlUzllQ1YyOVdLOVlHMFFKc28tYjRXbnhyWldMVkdkejc4MUtpbXQ2SEdnNnJFQ0Q?oc=5",
+          "date": "2026-12-16"
+        }
+      ],
+      "summary": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
+        "sure": true
+      }
+    },
+    {
+      "title": "Housing Market in Deep Freeze as 2027 Approaches",
+      "source": "Eye On Housing",
+      "sourcing": "checked",
+      "source_domain": "eyeonhousing.org",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNUHJ3eHJMZlNocmlIVlZwaGRUenRjck1ZbzU4ZXhqRy1zdGMzUWxRWWJBbXcxRElSWGVsWjIteHY3RzBWUmFRNUJzbWk0Z0pXcktXcUhrb2YtX2ZpbjZocDEwTHg0Qld4bEZIeTh1U2pPWkprZ1UwZFI1Y19KQWRNYkZITGlqN0tFLWc?oc=5",
+      "date": "2026-12-16",
+      "scope": "national",
+      "programs": [],
+      "places": [],
+      "regions": [],
+      "also": [],
+      "summary": {
+        "text": "Builder sentiment has dropped to a near 15-year low as a stalled market, mortgage rates above 7%, rising costs and economic uncertainty keep buyers on the sidelines. Builder confidence in the marke\u2026",
+        "link": "https://eyeonhousing.org/2026/12/housing-market-in-deep-freeze-as-2027-approaches/",
+        "basis": "outlet",
+        "ai": {
+          "text": "Builder sentiment has dropped to a near 15-year low as a stalled market, mortgage rates above 7%, rising costs and economic uncertainty keep buyers on the sidelines.",
+          "from": "Builder sentiment has dropped to a near 15-year low as a stalled market, mortgage rates above 7%, rising costs and economic uncertainty keep buyers on the sidelines. Builder confidence in the marke\u2026",
+          "model": "gpt-4o-mini"
+        }
+      },
+      "ai": "Builder sentiment has dropped to a near 15-year low as a stalled market, mortgage rates above 7%, rising costs and economic uncertainty keep buyers on the sidelines."
+    },
+    {
+      "title": "Colorado Springs Home Sales Sink as Inventory Piles Up Heading Into 2027",
+      "source": "Hoodline",
+      "sourcing": "weak",
+      "sourcing_label": "AI-written outlet",
+      "source_domain": "hoodline.com",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNzl4c01fM0Q3N2J3MUp4T3BMazllbDd0bnVFa1QzZUdhYmp6MmZfd2hxYUFaVEdNWExNekJpa1BXZGRsSDN4LWRFZUp0VS1PUWpuTm9reDRnczF4ckh6YTZoTERmRXVtX2F4dGp6bEw2eVFSQVJPcXlJaEZHek02ZVJpLUZRaUh2NjlkRzByZU1Ub2VDWGhNRTdUMng2VnhWNlJObA?oc=5",
+      "date": "2026-12-15",
+      "scope": "colorado",
+      "programs": [],
+      "places": [
+        {
+          "geoid": "0816000",
+          "name": "Colorado Springs",
+          "type": "place"
+        }
+      ],
+      "regions": [
+        "Front Range"
+      ],
+      "also": [],
+      "summary": {
+        "text": "The Colorado Springs housing market continued to cool in November, with fewer homes sold, more properties available and declining prices...",
+        "link": "",
+        "basis": "same story",
+        "via": "KOAA News 5",
+        "via_link": "https://www.koaa.com/news/local-news/colorado-springs-housing-market-cools-as-sales-decline-inventory-rises-heading-into-2027"
+      },
+      "ai": "The Colorado Springs housing market continued to cool in November, with fewer homes sold, more properties available and declining prices."
+    },
     {
       "title": "Commentary: Let's honor Colorado\u2019s 150th by funding our national parks",
       "source": "Colorado Newsline",
@@ -4107,7 +4382,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4127,7 +4402,27 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
+        "sure": true
+      }
+    },
+    {
+      "title": "Why Buyers and Sellers Are Stuck in a Housing Rut",
+      "source": "Bloomberg",
+      "sourcing": "checked",
+      "source_domain": "bloomberg.com",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOTENDNTRMUGs1YzBjSnI5X2huanRjYlN2cTlwTlhSdEpZNHNwSmp5Yndxb1pMMFBfdjZwaVBQY1Q5NHdzeE85RWhtR3ZQUnF1N1hpMEVtRGpKb1VScU9Mc01ITm9uQ2p4aXNiVmN6VUtWQ25PRENFMEVIT01BdGF6N2x1MkJNZVluY3FJMVpUTVZSaElYUkFJZ0didjBveUZDUTdBQXJ3?oc=5",
+      "date": "2026-12-15",
+      "scope": "national",
+      "programs": [],
+      "places": [],
+      "regions": [],
+      "also": [],
+      "summary": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4210,12 +4505,16 @@
       ],
       "also": [],
       "summary": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      }
+        "text": "Dozens of Glenwood Springs community members gathered at the corner of Eighth Street and Midland Avenue on Monday to celebrate the culmination of nearly five years of work and thousands of volunteer hours. Habitat for...",
+        "link": "https://www.postindependent.com/news/habitat-for-humanity-celebrates-opening-of-the-confluence-in-glenwood-springs/",
+        "basis": "outlet",
+        "ai": {
+          "text": "Dozens of Glenwood Springs community members gathered at the corner of Eighth Street and Midland Avenue on Monday to celebrate the opening of The Confluence.",
+          "from": "Dozens of Glenwood Springs community members gathered at the corner of Eighth Street and Midland Avenue on Monday to celebrate the culmination of nearly five years of work and thousands of volunteer hours. Habitat for...",
+          "model": "gpt-4o-mini"
+        }
+      },
+      "ai": "Dozens of Glenwood Springs community members gathered at the corner of Eighth Street and Midland Avenue on Monday to celebrate the opening of The Confluence."
     },
     {
       "title": "Colorado announces $700,000 in accessory dwelling unit grants",
@@ -4266,7 +4565,35 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
+        "sure": true
+      }
+    },
+    {
+      "title": "Grand Junction gets funds for affordable housing push",
+      "source": "WesternSlopeNow.com",
+      "sourcing": "checked",
+      "source_domain": "westernslopenow.com",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZ0VtLU9NUkY2a2NmbHAyRkhsWXJreGJ0SEtINEp0YXVRREZRWDl2ZGdyUXBzbTNVWjBoY3ZRUmZnRHBZNWZkMXBEakZJdURQbGtiZV9NVEhuZ3N3U0lSel9TbjJpMW92WkNVMlE5WVhsd2dObDFHd0xFbDViUFNpeGFKZFNmZXliTEFSdGhEV09hTklvLVHSAZsBQVVfeXFMT1o0LVkyV2pPT19UVkNacDlIa3EzZXBGTmxhVnFXU0w0NEhqeEc5Z1NZMnRCS0RCRnJpUXFKOFV0a045OUROcjZHbTZMZXh5V0FLME9FOWp6X3FycEtRbUwyeThqazRiTzBoakpKOGRuR3ZXN0p3Rm1CNEpQRmZtUzBPcEpEa1ZuYVV6aWtSMndPR09xNzFsSTFLMFk?oc=5",
+      "date": "2026-12-14",
+      "scope": "colorado",
+      "programs": [],
+      "places": [
+        {
+          "geoid": "0831660",
+          "name": "Grand Junction",
+          "type": "place"
+        }
+      ],
+      "regions": [
+        "Western Slope"
+      ],
+      "also": [],
+      "summary": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4296,15 +4623,17 @@
       "ai": "California is urging a settlement regarding the Colorado River for tribes in Arizona."
     },
     {
-      "title": "The Thayer Group Releases Cooper Thayer\u2019s 2027 Colorado Housing Market Forecast",
-      "source": "The Detroit News",
-      "sourcing": "unverified",
-      "sourcing_label": "Unverified outlet",
-      "source_domain": "detroitnews.com",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPcjl1RXJiaWZjRjVJdXRJdjBVUkFxNE9tVVY2RnBLdUY4eW9QU1pjTDNBSkxKRGdMXzFCT3loeTVFVjhkanJHVmNrSU1hYl9OMnNVcDBPa0hMbXBkeXpJRHhBcFdWS0M1c3lGQmotaDZCVm9TYXFBTHljZ3Y3bm9IdzY4clBjSldJQVpTQ2U4NEsxRlJBYTlRdmFTUE1DcE5mMUlJNnFoOXZKa2MyYzFaMFlmYmlZSmRpVVJGdklLaVd3YU9rUzVBTk5IakhEYWc?oc=5",
+      "title": "Can HUD\u2019s New LIHTC Express Lane Supercharge Affordable Housing Construction?",
+      "source": "Tax Credit Advisor",
+      "sourcing": "checked",
+      "source_domain": "taxcreditadvisor.com",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPVWpJWHM0eFBjR3hTczY4c3RqWV9mZTFIbUtVbXRVSTUwUG5LSTJPNnZGeTduc3psal9VRkUyanBLd19TR2pOUHFuYm9rdU43UUZWU0JKVHI0aFp5LXF4Tmhtb2RxYWNGSHI4eERlemU3XzgzR0Z4VHczZ18wclplbGJDQk9yc3M?oc=5",
       "date": "2026-12-14",
-      "scope": "colorado",
-      "programs": [],
+      "scope": "federal",
+      "programs": [
+        "LIHTC",
+        "HUD"
+      ],
       "places": [],
       "regions": [],
       "also": [],
@@ -4312,7 +4641,34 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
+        "sure": true
+      }
+    },
+    {
+      "title": "The Thayer Group Releases Cooper Thayer\u2019s 2027 Colorado Housing Market Forecast",
+      "source": "Milwaukee Journal Sentinel",
+      "sourcing": "unverified",
+      "sourcing_label": "Unverified outlet",
+      "source_domain": "jsonline.com",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSndGamV1dFp3aXdCeVBLM1lfMU5uMEZldWxObjNSZVJlcEc2WGxBOHQ2WnRDcUd2aFRUOEh3WFptVWZZbFdycE9yNTctMktDa2xmdWROdWVMWWIzZjg2OUMwa0ZFQjh3dTc5SVVDc1FFSVpSU09LLXo5UFY0MEZXbU5MN2FnTzZ1NGZJY2dwSEk5Q3cyaDk2dnpSYVdRZ2dxOVJxM2RZWWxQRFQ4Nkg4YWdvMlJhSXg5MnRXZVVvSTREQ2dJeDExejNFWQ?oc=5",
+      "date": "2026-12-14",
+      "scope": "colorado",
+      "programs": [],
+      "places": [],
+      "regions": [],
+      "also": [
+        {
+          "source": "The Detroit News",
+          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPcjl1RXJiaWZjRjVJdXRJdjBVUkFxNE9tVVY2RnBLdUY4eW9QU1pjTDNBSkxKRGdMXzFCT3loeTVFVjhkanJHVmNrSU1hYl9OMnNVcDBPa0hMbXBkeXpJRHhBcFdWS0M1c3lGQmotaDZCVm9TYXFBTHljZ3Y3bm9IdzY4clBjSldJQVpTQ2U4NEsxRlJBYTlRdmFTUE1DcE5mMUlJNnFoOXZKa2MyYzFaMFlmYmlZSmRpVVJGdklLaVd3YU9rUzVBTk5IakhEYWc?oc=5",
+          "date": "2026-12-14"
+        }
+      ],
+      "summary": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4409,7 +4765,27 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
+        "sure": true
+      }
+    },
+    {
+      "title": "Watch The Big Problem With the US Housing Market",
+      "source": "Bloomberg.com",
+      "sourcing": "checked",
+      "source_domain": "bloomberg.com",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQYTBCaTJvaWFWLXc3djJEMzRTdEttWmdUSHVzTGtKNFNhd3pZRXh3dVZkTTQya3V2UlRjNnVUT3FFX0IyNWRocDVJdkIxTnN0eWxpWGJGR09BX3p1NWMtRzY2SmpvMlV2VGlOVEJqMGMyR2JIMWNWY2dseS1GU1NJU0M3THpONTIweWZQU1pBSC1ISjgxZjQ4eE1EM0ZHZw?oc=5",
+      "date": "2026-12-14",
+      "scope": "national",
+      "programs": [],
+      "places": [],
+      "regions": [],
+      "also": [],
+      "summary": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4429,7 +4805,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4449,7 +4825,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4469,7 +4845,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4497,7 +4873,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4517,7 +4893,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4537,7 +4913,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4557,7 +4933,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4609,7 +4985,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4719,7 +5095,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4797,7 +5173,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4817,7 +5193,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4837,7 +5213,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4859,7 +5235,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4879,7 +5255,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4899,7 +5275,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4919,7 +5295,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -4954,7 +5330,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5018,6 +5394,11 @@
           "date": "2026-12-10"
         },
         {
+          "source": "AOL.com",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQV2xid1hNMzlkdE5xNW1JMjRrUHdTLTBtdy15YURReEVDQjlRV3NnaWU2ZEFHcUo2MlBtT3hfZlNjTHhLMl83R1hubjJkVDdHZ0xBbkRoOE5EOGV0emtjWjlIbHB2bjF2YzRTWms3X1k4V1JSd3J4aFlsbjJESjNRQzNn?oc=5",
+          "date": "2026-12-09"
+        },
+        {
           "source": "FOX21 News Colorado",
           "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOdVdSQ0VPMG1JN2NycVI2Si14MHQtZExHdmJ1bFdQZkhYNHNBQ01iZVd6YnpTOXNXLTdCWFVRQlNaV2lFaHVJWFJLUlhramxrUDBmNVdXWVd0YkZSNm9sVnFoeTBkbzBUMy00bTF6d1dfYnhxUDVpRWpjNUxlR1dtSlhfQ3NzU1V6RC1yaG1vRUFiN2vSAZgBQVVfeXFMTkp0dVNuSzdxVFRoNDNYNHp5Qkl4Y09aeEtGUEpGOWpyT0V4Q1JJVGNIMlRvZGQyTjJVeldUX0pNZHlpSFhHOEtRUnY3UVhIUGRPUmhPSWVONTdqTTNkU2otT1BZU1FFTzhmNmdZZ1ZaSi16ajlWcVV4a0ZoT1R2dUtocWp2cWNnc0ZOX1prVzdOZ0taeHhUbDA?oc=5",
           "date": "2026-12-09"
@@ -5056,7 +5437,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5082,7 +5463,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5102,7 +5483,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5122,35 +5503,9 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
-    },
-    {
-      "title": "Polis Administration Launches New Home Energy Rebate Programs",
-      "source": "Governor\u2019s Office",
-      "sourcing": "checked",
-      "source_domain": "www.colorado.gov",
-      "link": "https://www.colorado.gov/governor/news/polis-administration-launches-new-home-energy-rebate-programs",
-      "date": "2026-12-10",
-      "scope": "colorado",
-      "programs": [],
-      "places": [],
-      "regions": [],
-      "also": [],
-      "agency": true,
-      "date_basis": "first_seen",
-      "summary": {
-        "text": "Rebates will make energy and cost-saving upgrades more affordable for homeowners and multifamily building owners and tenants",
-        "link": "https://www.colorado.gov/governor/news/polis-administration-launches-new-home-energy-rebate-programs",
-        "basis": "release",
-        "ai": {
-          "text": "The Polis Administration launched new rebate programs to make energy upgrades more affordable for homeowners and tenants.",
-          "from": "Rebates will make energy and cost-saving upgrades more affordable for homeowners and multifamily building owners and tenants",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "ai": "The Polis Administration launched new rebate programs to make energy upgrades more affordable for homeowners and tenants."
     },
     {
       "title": "10 homes evacuated after worker hits Colorado Springs gas line",
@@ -5232,7 +5587,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5371,7 +5726,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5391,7 +5746,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5411,7 +5766,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5431,7 +5786,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5562,7 +5917,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5606,7 +5961,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5626,7 +5981,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5653,40 +6008,6 @@
         }
       },
       "ai": "In the third quarter of 2026, the national median price for a new single-family home was $393,300."
-    },
-    {
-      "title": "Financing Supports 27 New Affordable For-sale Homes in Grand Junction",
-      "source": "CHFA",
-      "sourcing": "checked",
-      "source_domain": "www.chfainfo.com",
-      "link": "https://www.chfainfo.com/chfa-news/12082026-drive-it-home-financing",
-      "date": "2026-12-08",
-      "scope": "colorado",
-      "programs": [],
-      "places": [
-        {
-          "geoid": "0831660",
-          "name": "Grand Junction",
-          "type": "place"
-        }
-      ],
-      "regions": [
-        "Western Slope"
-      ],
-      "also": [],
-      "agency": true,
-      "date_basis": "posted",
-      "summary": {
-        "text": "CHFA announced today the closing of a $6 million construction loan to support Juniper Grove at Salt Flats, a forthcoming affordable homeownership development in Grand Junction.",
-        "link": "https://www.chfainfo.com/chfa-news/12082026-drive-it-home-financing",
-        "basis": "release",
-        "ai": {
-          "text": "CHFA announced the closing of a $6 million construction loan to support an affordable homeownership development in Grand Junction.",
-          "from": "CHFA announced today the closing of a $6 million construction loan to support Juniper Grove at Salt Flats, a forthcoming affordable homeownership development in Grand Junction.",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "ai": "CHFA announced the closing of a $6 million construction loan to support an affordable homeownership development in Grand Junction."
     },
     {
       "title": "Federal agency investigates CU over race-based housing communities",
@@ -5729,7 +6050,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5752,7 +6073,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5772,7 +6093,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5792,7 +6113,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5812,7 +6133,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5856,7 +6177,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5877,7 +6198,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5897,7 +6218,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5917,7 +6238,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5938,7 +6259,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5959,7 +6280,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -5987,7 +6308,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -6015,7 +6336,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -6035,7 +6356,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -6055,7 +6376,7 @@
         "text": "",
         "link": "",
         "basis": "unavailable",
-        "checked": "2026-12-15"
+        "checked": "2026-12-17"
       }
     },
     {
@@ -6098,7 +6419,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -6119,7 +6440,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -6147,7 +6468,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -6176,7 +6497,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -6196,7 +6517,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -6222,7 +6543,7 @@
         "text": "",
         "link": "",
         "basis": "unavailable",
-        "checked": "2026-12-15"
+        "checked": "2026-12-17"
       }
     },
     {
@@ -6275,7 +6596,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -6295,7 +6616,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -6323,7 +6644,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -6351,7 +6672,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -6403,7 +6724,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -6447,7 +6768,7 @@
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       }
     },
@@ -6475,18 +6796,7 @@
       "regions": [
         "Mountains"
       ],
-      "also": [],
-      "summary": {
-        "text": "The Aspen School District is planning to add three employee housing units to its West Ranch housing development in Woody Creek, part of its larger goal to house 100% of its staff.",
-        "link": "https://www.aspentimes.com/news/aspen-school-district-to-build-3-employee-housing-units-in-woody-creek/",
-        "basis": "outlet",
-        "ai": {
-          "text": "The Aspen School District plans to build three employee housing units in Woody Creek.",
-          "from": "The Aspen School District is planning to add three employee housing units to its West Ranch housing development in Woody Creek, part of its larger goal to house 100% of its staff.",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "ai": "The Aspen School District plans to build three employee housing units in Woody Creek."
+      "also": []
     },
     {
       "title": "Salida Officials Consider 120-unit Affordable Housing Proposal at Vandaveer Ranch",
@@ -6507,18 +6817,7 @@
       "regions": [
         "Mountains"
       ],
-      "also": [],
-      "summary": {
-        "text": "Salida officials are considering changes to the Vandaveer Ranch development plan that could allow a developer to build 120 affordable apartments near U.S.",
-        "link": "https://arkvalleyvoice.com/salida-officials-consider-120-unit-affordable-housing-proposal-at-vandaveer-ranch/",
-        "basis": "outlet",
-        "ai": {
-          "text": "Salida officials are considering a proposal for 120 affordable apartments at Vandaveer Ranch.",
-          "from": "Salida officials are considering changes to the Vandaveer Ranch development plan that could allow a developer to build 120 affordable apartments near U.S.",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "ai": "Salida officials are considering a proposal for 120 affordable apartments at Vandaveer Ranch."
+      "also": []
     },
     {
       "title": "FHA loosens LIHTC",
@@ -6534,14 +6833,7 @@
       ],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      }
+      "also": []
     },
     {
       "title": "U.S. House clears bill to streamline federal environmental permitting",
@@ -6555,14 +6847,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      }
+      "also": []
     },
     {
       "title": "Bank of America awards $400,000 to Colorado affordable housing nonprofits",
@@ -6575,18 +6860,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "Bank of America awards $400,000 to Pikes Peak Habitat for Humanity and The Inn Between of Longmont to support affordable housing in Colorado.",
-        "link": "https://coloradobiz.com/bank-of-america-awards-400000-colorado-affordable-housing-nonprofits/",
-        "basis": "outlet",
-        "ai": {
-          "text": "Bank of America has awarded $400,000 to two Colorado nonprofits to support affordable housing.",
-          "from": "Bank of America awards $400,000 to Pikes Peak Habitat for Humanity and The Inn Between of Longmont to support affordable housing in Colorado.",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "ai": "Bank of America has awarded $400,000 to two Colorado nonprofits to support affordable housing."
+      "also": []
     },
     {
       "title": "Affordable housing top of mind for ski towns ahead of next year\u2019s legislative session",
@@ -6599,13 +6873,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "",
-        "link": "",
-        "basis": "unavailable",
-        "checked": "2026-12-15"
-      }
+      "also": []
     },
     {
       "title": "Manitou Springs renews formal commitment to affordable housing",
@@ -6626,18 +6894,7 @@
       "regions": [
         "Front Range"
       ],
-      "also": [],
-      "summary": {
-        "text": "Coming off the successful approval of a 50-unit affordable housing project last month, the city of Manitou renewed its commitment on Tuesday to a state program that directs money towards affordable housing.",
-        "link": "https://gazette.com/2026/12/01/manitou-springs-renews-formal-commitment-to-affordable-housing/",
-        "basis": "outlet",
-        "ai": {
-          "text": "Manitou Springs renewed its commitment to a state program for affordable housing.",
-          "from": "Coming off the successful approval of a 50-unit affordable housing project last month, the city of Manitou renewed its commitment on Tuesday to a state program that directs money towards affordable housing.",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "ai": "Manitou Springs renewed its commitment to a state program for affordable housing."
+      "also": []
     },
     {
       "title": "Prolonged NZ Housing Downturn Pushes Auckland Values Below NZ$1m",
@@ -6650,14 +6907,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      }
+      "also": []
     },
     {
       "title": "Private Residential Construction Increases as Remodeling Rebounds",
@@ -6670,18 +6920,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "Private residential construction spending increased in October 2026 as improvement (remodeling) spending rebounded following a steep decline last month. According to the latest construction spending data from the U.S.",
-        "link": "https://eyeonhousing.org/2026/12/private-residential-construction-increases-as-remodeling-rebounds/",
-        "basis": "outlet",
-        "ai": {
-          "text": "Private residential construction spending increased in October 2026 as remodeling spending rebounded.",
-          "from": "Private residential construction spending increased in October 2026 as improvement (remodeling) spending rebounded following a steep decline last month. According to the latest construction spending data from the U.S.",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "ai": "Private residential construction spending increased in October 2026 as remodeling spending rebounded."
+      "also": []
     },
     {
       "title": "Low-Cost and Speedy Affordable Housing Production: A Case Study of 1633 Valencia Street, San Francisco",
@@ -6694,18 +6933,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "Author: Nat Decker, Principal, Hudson Street Housing Analytics Given dramatic increases in the cost to build affordable housing, a Terner Center case study examines 1633 Valencia Street in San Francisco as a model for financing and development strategies that can reduce costs and the development timeline.",
-        "link": "https://ternercenter.berkeley.edu/blog/low-cost-and-speedy-affordable-housing-production-a-case-study-of-1633-valencia-street-san-francisco/?utm_source=rss&utm_medium=rss&utm_campaign=low-cost-and-speedy-affordable-housing-production-a-case-study-of-1633-valencia-street-san-francisco",
-        "basis": "outlet",
-        "ai": {
-          "text": "A case study examines 1633 Valencia Street in San Francisco as a model for reducing costs and timelines in affordable housing production.",
-          "from": "Author: Nat Decker, Principal, Hudson Street Housing Analytics Given dramatic increases in the cost to build affordable housing, a Terner Center case study examines 1633 Valencia Street in San Francisco as a model for financing and development strategies that can reduce costs and the development timeline.",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "ai": "A case study examines 1633 Valencia Street in San Francisco as a model for reducing costs and timelines in affordable housing production."
+      "also": []
     },
     {
       "title": "Denver rents hit lowest levels in four years",
@@ -6727,18 +6955,7 @@
       "regions": [
         "Front Range"
       ],
-      "also": [],
-      "summary": {
-        "text": "Renters across the Denver metropolitan area are seeing some relief as apartment prices continue to decline, with average monthly costs reaching their lowest",
-        "link": "https://rollingout.com/2026/12/01/denver-rents-hit-lowest-in-four-years/",
-        "basis": "outlet",
-        "ai": {
-          "text": "Denver renters are experiencing lower apartment prices, reaching the lowest levels in four years.",
-          "from": "Renters across the Denver metropolitan area are seeing some relief as apartment prices continue to decline, with average monthly costs reaching their lowest",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "ai": "Denver renters are experiencing lower apartment prices, reaching the lowest levels in four years."
+      "also": []
     },
     {
       "title": "Colorado Springs Housing Market Shows a Divide in Demand",
@@ -6766,14 +6983,7 @@
         "Front Range",
         "Mountains"
       ],
-      "also": [],
-      "summary": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      }
+      "also": []
     },
     {
       "title": "\u201cThis is the worst I\u2019ve ever seen\u201d: Colorado prison staffing crisis is leaving employees unable to do their jobs",
@@ -6786,18 +6996,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "The state is investing $10.9M to hire more correctional officers at six Ca\u00f1on City prisons, where employees say the effort is starting to make a difference",
-        "link": "https://coloradosun.com/2026/12/01/staffing-shortages-colorado-department-of-corrections/",
-        "basis": "outlet",
-        "ai": {
-          "text": "Colorado is investing $10.9M to hire more correctional officers at six Ca\u00f1on City prisons, where employees say the effort is starting to make a difference.",
-          "from": "The state is investing $10.9M to hire more correctional officers at six Ca\u00f1on City prisons, where employees say the effort is starting to make a difference",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "ai": "Colorado is investing $10.9M to hire more correctional officers at six Ca\u00f1on City prisons, where employees say the effort is starting to make a difference."
+      "also": []
     },
     {
       "title": "Three young people shot and killed Sunday in Cortez",
@@ -6818,14 +7017,7 @@
       "regions": [
         "Southwest"
       ],
-      "also": [],
-      "summary": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      }
+      "also": []
     },
     {
       "title": "NYC Approves Bonds to Raze and Rebuild Chelsea Public Housing",
@@ -6838,14 +7030,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      }
+      "also": []
     },
     {
       "title": "HBGI Q3 2026: Single-Family Construction Remains Weak While Multifamily Expands",
@@ -6858,18 +7043,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "Home building trends diverged across geographic markets in the third quarter of 2026.",
-        "link": "https://eyeonhousing.org/2026/12/hbgi-q3-2026-single-family-construction-remains-weak-while-multifamily-expands/",
-        "basis": "outlet",
-        "ai": {
-          "text": "Home building trends diverged across geographic markets in the third quarter of 2026.",
-          "from": "Home building trends diverged across geographic markets in the third quarter of 2026.",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "ai": "Home building trends diverged across geographic markets in the third quarter of 2026."
+      "also": []
     },
     {
       "title": "Investors Seek Shelter in Housing Stocks",
@@ -6882,14 +7056,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      }
+      "also": []
     },
     {
       "title": "Student housing faces a university challenge",
@@ -6902,14 +7069,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      }
+      "also": []
     },
     {
       "title": "Investment influx reshapes Cyprus housing market",
@@ -6922,14 +7082,7 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": [],
-      "summary": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      }
+      "also": []
     },
     {
       "title": "Colorado congresswoman introduces bill to boost water security",
@@ -8824,6 +8977,33 @@
       "also": []
     },
     {
+      "title": "MOLLIE Aspen breaks ground on 23-bedroom employee housing project",
+      "source": "Post Independent",
+      "sourcing": "checked",
+      "source_domain": "postindependent.com",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxON2VscVZiWXBNRGZfOU1kdEFjSmhWVV9YN1kxR2h5eU9wZldiUVdrd3ludko4TnJQcmZUU243RVRpNkFXNkJJNHlZeEhhQTN4djRxak8zSjFheTFDUEhMWU55ajYyd3d3V1A3Q0pxaXhjVTJIWU14cnJQVlVjN1dZYTB1blBZMXNzZEtQdnpfUEhxM1B1RVhScjFWdzFNdw?oc=5",
+      "date": "2026-11-18",
+      "scope": "colorado",
+      "programs": [],
+      "places": [
+        {
+          "geoid": "0803620",
+          "name": "Aspen",
+          "type": "place"
+        }
+      ],
+      "regions": [
+        "Mountains"
+      ],
+      "also": [
+        {
+          "source": "AspenTimes.com",
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPVzdmTXhTTVZLOWhTWlRKNFBrS1paX2Vnd09oSDdPVklSTVd6UG1UbmZZcTVCTndJNFpHWE1IZlVad24yTDVzMEdISjVDek4xMDViU3JTSEp0NWN5eHUtbDROVjFpY0huUjlhdUVTUEdrNWtsNWswdVF3Qm1kbGVkTDN6MmFYWmhZdGIzWWtON2tyNXEyenIw?oc=5",
+          "date": "2026-11-18"
+        }
+      ]
+    },
+    {
       "title": "Colorado Rep. Neguse elected as assistant speaker of US House",
       "source": "SummitDaily.com",
       "sourcing": "checked",
@@ -8916,27 +9096,6 @@
         {
           "geoid": "0808400",
           "name": "Breckenridge",
-          "type": "place"
-        }
-      ],
-      "regions": [
-        "Mountains"
-      ],
-      "also": []
-    },
-    {
-      "title": "MOLLIE Aspen breaks ground on 23-bedroom employee housing project",
-      "source": "AspenTimes.com",
-      "sourcing": "checked",
-      "source_domain": "aspentimes.com",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPVzdmTXhTTVZLOWhTWlRKNFBrS1paX2Vnd09oSDdPVklSTVd6UG1UbmZZcTVCTndJNFpHWE1IZlVad24yTDVzMEdISjVDek4xMDViU3JTSEp0NWN5eHUtbDROVjFpY0huUjlhdUVTUEdrNWtsNWswdVF3Qm1kbGVkTDN6MmFYWmhZdGIzWWtON2tyNXEyenIw?oc=5",
-      "date": "2026-11-18",
-      "scope": "colorado",
-      "programs": [],
-      "places": [
-        {
-          "geoid": "0803620",
-          "name": "Aspen",
           "type": "place"
         }
       ],
@@ -9833,6 +9992,19 @@
       "regions": [
         "Front Range"
       ],
+      "also": []
+    },
+    {
+      "title": "Three Springs to add 194 homes with new Vero Ridge subdivision",
+      "source": "Durango Herald",
+      "sourcing": "checked",
+      "source_domain": "durangoherald.com",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPeXFodVdCUTBFMW1FSGMzanpZU3A3Zll2U1NNbmh2aEZtOVNfSDJ5U2g2THlxamNkUE9NZldOekhocGhvaWlFX1d0U0ZobmRpMnJmTnVJQzR3OEpMN0ZTUktZUjlpVjVBdEl0cUt1N25QR2lXR0R6dWtqdG9wbnI5VUc5MTFtSXhvMm9rQS1EUnk4NWwzbU9VZVRibllIZ0pyTU9uczd4SDFwZFk?oc=5",
+      "date": "2026-11-13",
+      "scope": "colorado",
+      "programs": [],
+      "places": [],
+      "regions": [],
       "also": []
     },
     {
@@ -11336,7 +11508,13 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": []
+      "also": [
+        {
+          "source": "Wyoming Public Media",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPMjc3SkcwcjZNd2hkNXJZY0xwOHZMbkF2UnRoSmx4RU15V04tbzN1ZTIyRF9XRkJBekFSbUdySS1IRjQyaWxWQnJlVG5vVkxpSzlXSWVLSks2UEEzNWJTby1uV0J6aHNOYi1rLW5qYzFtV1JGR1Q2X0FWS1lJeG1DRTVTY2hUSWswTkFCamRYVTBqbkY0Z1JrZ0plZXRUWVFzUGx6cDRyWUFjZEJNTy0waURzNm9TX0Zl?oc=5",
+          "date": "2026-10-23"
+        }
+      ]
     },
     {
       "title": "In a historic first, Rep. Jennifer Bacon will serve as speaker of the Colorado House",
@@ -11684,6 +11862,28 @@
       "sourcing": "checked",
       "source_domain": "denverpost.com",
       "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9FUi1lUERvSVpITm5WcHlTcjBCRkV2djJLRGFtM000UEs5anBqYW9xU0J3eGVfUWNxSjdJaFlLdFZsNm1DZExReGg2VEpWRTZOV1ZKTkFkbjdubFJ0MmFZMDB5ZEl6bnpFZ3JCVWxTNXViMWpCUG9F?oc=5",
+      "date": "2026-11-05",
+      "scope": "colorado",
+      "programs": [],
+      "places": [
+        {
+          "geoid": "0820000",
+          "name": "Denver",
+          "type": "place"
+        }
+      ],
+      "regions": [
+        "Front Range"
+      ],
+      "also": []
+    },
+    {
+      "title": "Denver\u2019s Affordable Housing Fund Celebrates 10-Year Anniversary",
+      "source": "City and County of Denver",
+      "sourcing": "unverified",
+      "sourcing_label": "Unverified outlet",
+      "source_domain": "denvergov.org",
+      "link": "https://news.google.com/rss/articles/CBMixgJBVV95cUxNbVRiM1J6NkQ0QnhPdV94RjB4OExjVEpWQTVaSC1WTV9qVEJBRm9LSzVjazd2bjhTVzBfc1FCMFlseERMQm4wcEtTd0hsLTVCbmlUbkVoR3BYOGdfM0p2VXQxRWxRZzNqTElqRGlKZ3B6c0VZUjNFQVlmc1FmYUtaWXhKWV96YklWbnFteDh0UTNRZ1ZVS1VKbWtzay1xSEUxc09ubEYzQ05Dc0Q3YWwzZkt1ZTRMRW00UFRTUXBUOVlRN1NDSlNqU2tyVXVPZVZ2LTdkVVZaTEI2YWZjb1pBaEJYVUZ3dUFGbXBoZGl3ZHlkQTRGbnpSbW92SmFnRURMaUtLd0dvVFVVbi1mUnU1dUtEZko5c0dkVjNsbHp0NzlPUmExSHpYZlRPUTJ3bEEwSEJ0RHdoSFlmQUNfRXRJdWJFaUhTZw?oc=5",
       "date": "2026-11-05",
       "scope": "colorado",
       "programs": [],
@@ -12363,7 +12563,13 @@
       "programs": [],
       "places": [],
       "regions": [],
-      "also": []
+      "also": [
+        {
+          "source": "Post Independent",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPR3RwM3Vzd0dkMzM0bTBSZWlHalpnS2xTTHN6LXVsbzl2VFhFSi1EdzZLRDdBaHo1djluX05uUDdwWTg1MEVHZW43emhiMVNYWnFlNENXT05kbkp2alNsOTh3M1hkX0x3VUlCZGdyWVptMS1vQWlPYnNPNm9hMHZpbDh4TkxxSC03SjluZno1Qm5RVWhOWmpDNXQtRWpRZw?oc=5",
+          "date": "2026-11-02"
+        }
+      ]
     },
     {
       "title": "Salida City Council Double Header, Regular Session Starts at 6:00 p.m. Tonight - by Merrell Bergin",
@@ -13170,6 +13376,19 @@
       "also": []
     },
     {
+      "title": "Employers invited to apply for employee housing master leases",
+      "source": "The Telluride Times",
+      "sourcing": "checked",
+      "source_domain": "telluridenews.com",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZFBNanczQW5qNDVEX19BQjA5ZmdOM1VYSWdMbUR0cWJVWHQ0UzNHUGZYT0dvWnNoZGNlUk1wbTJGYUNtUUwxY0pLRGRmUTRNUVNpZHlwNVcyZHQ5b3FNRWFGNFpza3dZcWRHcW1Ed3czaGxEcjBVRkw4eXdKY2IwMkNFM05Id09CVklkbGY3VXdhQXFuQlRn?oc=5",
+      "date": "2026-10-28",
+      "scope": "colorado",
+      "programs": [],
+      "places": [],
+      "regions": [],
+      "also": []
+    },
+    {
       "title": "A Punishing Housing Market Is Squeezing Renters",
       "source": "The New York Times",
       "sourcing": "checked",
@@ -13450,6 +13669,11 @@
         {
           "source": "The Denver Post",
           "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNc1plS3BWRTAycHgxMnNyaWViZGl4ek5BU1hVSU5mUXpVOTR2MFFfLURWTEFiSHFqbXoxUXdCOHQyNHdZcThkVzE1aXMwX1VSN01nM2pWWlRlOHNnTDZJVDRzTHlyOUllT3I5MXVhOUl2ckpwcTYzUHFKSFBwMDhKQVVhMXltMXB3bDhBVU85Y3hmZ2JtN2ZLUA?oc=5",
+          "date": "2026-10-26"
+        },
+        {
+          "source": "Longmont Times-Call",
+          "link": "https://news.google.com/rss/articles/CBMisgJBVV95cUxOZ1dZTktCZnJHUFMtREczZHFPTWp1blIwdXpaOHNKY2RHQlV6M1p5SDBZZVhiSlpXQVg4anR6Ym82R1ptNVFMNXd2REZ5Nko5RWF6bXIxY3I0N0FPZktYSTFHRTViZTJSNHZKZWN2cEZCRDNkanVXTkxhbE5ieGZtcVIwazRITVEyUGQ3SGVVeEhEVFZxdENvV3UtMWlnYm5SWHV3S2Y5SWpBc1B2Sk5nSFR2bVI1bFUySmdFUHNHMFcyZ3RUX3hTdTZJNF9heS1LbDRWNDBUT09wSzdkdWxLQWF6YWlOUV9BMFhlZlNMU1NBZTk1SXVtcXpFQ3NGY0J3NUlvSUNwWFVCMVhxUHJtTFF4bjduWHRGbjZla1NMY3FmSERFeEQwV1Vlbm14X3ZpSFE?oc=5",
           "date": "2026-10-26"
         },
         {
@@ -14032,6 +14256,19 @@
       "sourcing": "checked",
       "source_domain": "coloradosun.com",
       "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE54cjRJLUVRUTBpS1BmREQySjVtZmJzaHFEOG05Z1JFYWtnZGdQcE9JMS1FcklSOWFJNUVqa0R2OUh4UkFCeUdLbk5fVDAzbTVUNzhwZEpCMGpzeGx3VVA3SlZub2JuczRQZDdiNExoNkJRNjFYR2tRX09idnNEa0k?oc=5",
+      "date": "2026-10-22",
+      "scope": "colorado",
+      "programs": [],
+      "places": [],
+      "regions": [],
+      "also": []
+    },
+    {
+      "title": "GarCo greenlights 98-home plan west of Glenwood",
+      "source": "Aspen Daily News",
+      "sourcing": "checked",
+      "source_domain": "aspendailynews.com",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZksyNGljRUttREZtTjZqYnJ4QTBLdlVKME0zVUV0ZjdwMURzYzNmaVpqVlh3TmplN05zNk1JbHZRUlBRei1wSUhRWFY4R3AtRFZpdjZWdVN4QXBQSVRacy1STng5RFhGX2g3OXFOZWRiVjVqWlgxeHNSRGhkZnJLR1pKb3llUURHUUdqYm9YZ0V3UnhEZmtF?oc=5",
       "date": "2026-10-22",
       "scope": "colorado",
       "programs": [],
@@ -15239,6 +15476,40 @@
       "also": []
     },
     {
+      "title": "Where Phil Weiser, Victor Marx stand on the big issues in Colorado\u2019s race for governor",
+      "source": "The Colorado Sun",
+      "sourcing": "checked",
+      "source_domain": "coloradosun.com",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQWXhoUTFWeVhVdU9uT1hKdk5jV3NBY0laVUNQcS1XdXYyQ0s1aXVQY0xIMFNka2o5WnJTUEdBeDBpeHp3Ry1iSmFuc1M4X1hQNVZiU0JUR3R0M1c1MlphQUpDNHFZTEtnbTFBUFhWMXNtNGJmb3ZVMXlTVXRfMkVxVTJIal9HOWlJMlVnWkdwRGZDbkU?oc=5",
+      "date": "2026-10-10",
+      "scope": "colorado",
+      "programs": [],
+      "places": [
+        {
+          "geoid": "0880865",
+          "name": "Victor",
+          "type": "place"
+        }
+      ],
+      "regions": [
+        "Mountains"
+      ],
+      "also": []
+    },
+    {
+      "title": "GWS affordable rental project moves forward after delays",
+      "source": "Aspen Daily News",
+      "sourcing": "checked",
+      "source_domain": "aspendailynews.com",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNam9RcWwxV013eWxSWU9YYmJvTGFCVnFRMFl1MEtveVF0VGxVUWVNc2pTUHdSdjdpWG1yaExMSHJTTmtldTRfdkZ5TXREVGEzYzZKX1h0dE9UNmhBcjFPZ2liaWs1N0ZJdElUM0JOVGo0anRmRjRkQm0wVXZJTXpqX1ZGTzA4a2ZjSjljREpBTllCMWV3VUhMMkFOTlJUcFZESlE0?oc=5",
+      "date": "2026-10-10",
+      "scope": "colorado",
+      "programs": [],
+      "places": [],
+      "regions": [],
+      "also": []
+    },
+    {
       "title": "Durango School District expands workforce housing",
       "source": "Durango Herald",
       "sourcing": "checked",
@@ -16136,7 +16407,9 @@
     {
       "title": "An Investor\u2019s Ski-in, Ski-out Retreat in Steamboat Springs, Colorado, Lists for $20 Million",
       "source": "Mansion Global",
-      "sourcing": "checked",
+      "sourcing": "unverified",
+      "sourcing_label": "Unverified outlet",
+      "source_domain": "mansionglobal.com",
       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNS2wtcU9DNnQwckl5SW1JQ1dtekx2RUNVUHVWd2tZeUViN0Z0dnRYYXNnLXNVRm0wR3c4elhSZlZ6NTBWY3o1RGo0ZkRaX3hkSi1FMkFGd3d6UlRjUkRrWUhoT3JGcWdncWVsVjhCX1dqNW5Ua0JsNkw0eGtFOWJoOHVmT1ZuTkk4WXpJWTB5eEJ4MEJnQmplTTBBcHpYOURJSnk2WExpWUd6LW5tLW5hMTZIT09sR3ZHdnd4R0NSd0tXMVUwakNvU2pKQzRYVE3SAdQBQVVfeXFMT2ZOeGpyeV9hZjNwUkRoSUFlMGJMazNCWkdwYmtOaHhWdld6a1Ixd0V2LUFpWXhTWmNuOGJtR2lhVVIzVlV5ZTA0RDNLd2tkWGY0VFNMNmh1dXIxcGFPdE1HOEVhNGEtRlFSZ1dNRUdFeU10SzZzWXhGNnI4UWZMc3hrd2V1dmFxai14RUxydXJvQnJWaXFnLWx2S2xhZl9oV3VJMUxNRV9SaVFUNVFDSHd1UHRXdVhRbkkwMnV4Nll4ODZjVGZFMUZWNDloeG92MmhTQzc?oc=5",
       "date": "2026-09-29",
       "scope": "colorado",
@@ -16762,11 +17035,6 @@
           "source": "AspenTimes.com",
           "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQa0xkUUhQaGkzOFQ0SjVITjAwZzBkWDdIU2dXN1oyckRxbkhVNWttLUlPOWRSWnR5Y0VPTkNxOHVBNTVLR3BkZTFvczhNSFR6cHp4ZGVwX2FOa1NuM0NFdm0wRTA2bTFwSE5rdGFHd2ZydGFCby1KQ2xQRnhzdEZQbnJ3eUpHbjRqYWhYTnMyRkVlSkI1cEVIelhtdTZNWjl5OWdj?oc=5",
           "date": "2026-09-20"
-        },
-        {
-          "source": "Post Independent",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOQ3hmLWdNQmpWLU1hQmpSTTROa3FpcGcyc1dGbVN1NmM2RVdaM2gtbTlLdjZHT25vcmlrRkVseHJ4Y0dyOEpXZUFOczlEb2Jwc09sbHZQdlNwZHl0WHZwMXBwNXRnVTlkVy1vZHhHQXVWX1FIamhFVHRNbGFleVVseks1cVdDbUVkZDdiUHFNVkthVGxIUE12c3V0QTRubDNhOXdUZXg1bWE?oc=5",
-          "date": "2026-09-18"
         }
       ]
     },
@@ -16892,279 +17160,64 @@
         "Mountains"
       ],
       "also": []
-    },
-    {
-      "title": "Colorado Housing Market: Prices, Trends, Forecast 2026",
-      "source": "Norada Real Estate Investments",
-      "sourcing": "weak",
-      "sourcing_label": "Marketing",
-      "source_domain": "noradarealestate.com",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0zR09MQnNRenZ2MmFMMFJyTGV6V2VHVS1iUjZ0eEthdFQ2SU1WY3pRMHMwY1Z1cUdCb1ZIM3VuTnFmV0tvMGVCLXl6RkdEMDlvTXFfd0owWVVQY2I5M1NxOUNDZVRoRnBQS0RzY0ZENA?oc=5",
-      "date": "2026-09-18",
-      "scope": "colorado",
-      "programs": [],
-      "places": [],
-      "regions": [],
-      "also": []
-    },
-    {
-      "title": "Real Estate Report: Colorado housing market shifts further toward buyers",
-      "source": "ColoradoBiz",
-      "sourcing": "checked",
-      "source_domain": "coloradobiz.com",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQazdWbGpOa0h0V0lrcVc2eDNEUGhqSEVLTHVtUnRyRnBoTGpSaWJvWXJRNlJPUzduMmlLZHpoTmtfUnRLajVTcHpzSzhla1loaXF1Sk80Mnk3eGw3WVdHdnBMakI4WEFKYmMxU1VMajdpeUN1Z0xwVVY5MkJfSUpQanRJbw?oc=5",
-      "date": "2026-09-17",
-      "scope": "colorado",
-      "programs": [],
-      "places": [],
-      "regions": [],
-      "also": []
-    },
-    {
-      "title": "Thompson Thrift Opens 276-Unit Switch Apartments in Colorado Springs",
-      "source": "citybiz",
-      "sourcing": "checked",
-      "source_domain": "citybiz.co",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPOG9nclRUMlhCVjNtZ3k0Uk04OGxaaTVvQXU3cUxBNTl3SVlmWHMxWXRwU0czT3M0ZTlFcFBjQk0wT3k4OTgxU2xld09tYzNXbDFERmQ5ajNhM040R3VSdUpUVEl4MHNrYVdFQlp4MS1Cd3MwYk51NUNiQ1Z3UGVuQU5kOGdyTjhJcFdLWk9pUVFSMjRFRS1aRG0wQ2VZdjk0U0Y4dmVKUUV0Nms?oc=5",
-      "date": "2026-09-17",
-      "scope": "colorado",
-      "programs": [],
-      "places": [
-        {
-          "geoid": "0816000",
-          "name": "Colorado Springs",
-          "type": "place"
-        }
-      ],
-      "regions": [
-        "Front Range"
-      ],
-      "also": []
-    },
-    {
-      "title": "Attorney General Weiser announces settlement with Sares Regis Group over housing discrimination against voucher holders",
-      "source": "Colorado Attorney General (.gov)",
-      "sourcing": "checked",
-      "source_domain": "coag.gov",
-      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPcHZjNkNHUWFyWHB0OGZaY3pyc3FZQTFPOXlTc3VyRE0xc2pMd291d21xWFRrWVhGb1lncEZzMjByUlc1WkFMZjhqaENoaUIwaUxiY3BrNk11VmJHVk0tV2dWVGY0UVNmdE9FRVFsTHNpbVUwY0J1SmRFZVdULXNQNGRNX1RfQ0F5UTNLV2t2eUN3cmFCVnFWWUcyOEFuOHd2SG1QbWtVMHhIZEY3VVJ4NnRfOHpqdTNfSF8zRlhENW40cWdva0I0UTNsckpmaXVCTzRPM25fbE55UGI4QTFLb1p5NEpBX2c?oc=5",
-      "date": "2026-09-17",
-      "scope": "colorado",
-      "programs": [],
-      "places": [],
-      "regions": [],
-      "also": []
-    },
-    {
-      "title": "House passes water package with $208 million for Colorado \u2014 plus latest attempt to revive vetoed pipeline bill",
-      "source": "The Denver Post",
-      "sourcing": "checked",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNd004WTk2VHJJalJ3c09vMGlyTU9MSG01R3JmbEVHWGwydmhUdnExV0c0NFBsMGJpVW1jb0U2ZVc5UDhYUXlhWlZjZlg1UjJvZ192M2g5UXl4ZEVYYmh6OGp4eEhRNG11S2M1TzRNNnpaek5SLXVFRm5ENUYxbTk1OFZuYVlEMld3?oc=5",
-      "date": "2026-09-17",
-      "scope": "colorado",
-      "programs": [],
-      "places": [],
-      "regions": [],
-      "also": []
-    },
-    {
-      "title": "Water bill with funding for Colorado projects passes the House",
-      "source": "Colorado Public Radio",
-      "sourcing": "checked",
-      "source_domain": "cpr.org",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBrZ3pkRDZpSEN6SFllTEJrM3dPZWswdTZUa0s1RDlUYl82QnBDSTJWQ2REdlJIdkt0VVdTc3JObnNrUEZHMk5FdlRTeXpWYUk3WU9xT2g5eDNjY041VHRVdi14dUVZSW9HX1I5R3lwOVU5dGI0QWc?oc=5",
-      "date": "2026-09-17",
-      "scope": "colorado",
-      "programs": [],
-      "places": [],
-      "regions": [],
-      "also": []
-    },
-    {
-      "title": "How the Federal Reserve rate hike could impact Denver housing market",
-      "source": "CBS News",
-      "sourcing": "checked",
-      "source_domain": "cbsnews.com",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOMHVtMHJ0WWgtVlhVZ3BiQ1hxdG14OUVaemdELVNrSFIyY0g1bHVOb3VHRWxpbGdqMTBGMVhLT29RVGtFQm81cmNtNVQySXkyNEVGN3BuSFl6d0NkQ3g5eHhZVlZ2YWtUUXpOMFlhZ2I3NlM3dXlCY2J5aF9HX1Zud0F2RW9QZmtSYkFQYWhwYUtjU2Y5NmFWaw?oc=5",
-      "date": "2026-09-17",
-      "scope": "colorado",
-      "programs": [],
-      "places": [
-        {
-          "geoid": "0820000",
-          "name": "Denver",
-          "type": "place"
-        }
-      ],
-      "regions": [
-        "Front Range"
-      ],
-      "also": []
-    },
-    {
-      "title": "'This is a great solution for now' \u2014 inside Colorado's new program to help teachers buy homes",
-      "source": "9News",
-      "sourcing": "checked",
-      "source_domain": "9news.com",
-      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQVXk3TmxlTlp0R19zbTRYdG05ZkJxd19zOEd0SUJMQjBRM0Y1LTIyNFpSWGVsV1htWTJhSzI2YWZGVnQ4SWlraTY0R0FsMFp3NHVQSC04ZTJfSDdyU1dfcmFXcTlzZF9jYURldGlqak8wN0VYT2VOM1IwVGdmWGNiaTJLX3ZoNldvU0VWMkJxT0pNMHRFR0tnQ0lBMU5IazhTUWM5MjhuRk92a1pUQ2FJUi1DbWpkR0J5X21PLVJfWnZ5Z21KaUN2elB3dDZJT1kxR0wyVElqbw?oc=5",
-      "date": "2026-09-17",
-      "scope": "colorado",
-      "programs": [],
-      "places": [],
-      "regions": [],
-      "also": []
-    },
-    {
-      "title": "Cities with the most expensive homes in Colorado",
-      "source": "Stacker",
-      "sourcing": "weak",
-      "sourcing_label": "Ranking list",
-      "source_domain": "stacker.com",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1TcEF1WFpENmRMZE9jNzdwb2IxeERIc0s2SkZxRWVnTlQ4UVlTMl9XMkg0WTFOSVZwR0hsZUs5Z3hPZmRHVU9USEs2Q3hKNGdBUEh0ZUtJZGRmOEZLMFBGZ1p0V1dsSkowcllrVHd2Zy1OR3BaX1hDanhic3ppQQ?oc=5",
-      "date": "2026-09-17",
-      "scope": "colorado",
-      "programs": [],
-      "places": [],
-      "regions": [],
-      "also": []
-    },
-    {
-      "title": "Colorado mother, daughter homeless following eviction from low-income housing after both became students",
-      "source": "CBS News",
-      "sourcing": "checked",
-      "source_domain": "cbsnews.com",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdFhFM200bzVwbkd2MUlyYUJjRlBVSHB6RktWSDlGdjdwM0FSdHVOeXlRcHdlUnRZWVo4eFpCRFp5VmV6QjEtOEJQSlRvMTNnNzJrYVlKYW9uMFJzTjcyMlhsNEZZYkd6MF9QaENHOW9BNzNIZUctT1VmaEpQYkdQMXlzamlhdEFZTlh4Vl9mdC0wVEdYdnpPUWtpa19JdFVlTXJxWkJUNEFSdG1P?oc=5",
-      "date": "2026-09-17",
-      "scope": "colorado",
-      "programs": [],
-      "places": [],
-      "regions": [],
-      "also": []
     }
   ],
   "stories_meta": {
-    "generated": "2026-12-16T01:35:25Z",
-    "source_alerts": 6857,
-    "out_of_scope": 6035,
-    "merged_duplicates": 93,
+    "generated": "2026-12-17T10:14:13Z",
+    "source_alerts": 7058,
+    "out_of_scope": 6221,
+    "merged_duplicates": 99,
     "blocked_outlets": 1,
     "method": "One story per headline, newest first. Other-state news is left out. Places are matched against the 546 geographies in data/hna/geo-config.json; regions follow the county map in scripts/hna/build_ranking_index.py. Each publisher is looked up in data/alerts/outlet-register.json: checked outlets carry no tag, others are tagged \"Unverified outlet\" or \"Weak sourcing\", and documented imposter sites are left out."
   },
   "today": {
-    "as_of": "2026-12-15T18:34:02-0700",
-    "date": "2026-12-15",
-    "since": "2026-12-14",
+    "as_of": "2026-12-17T03:07:18-0700",
+    "date": "2026-12-17",
+    "since": "2026-12-16",
     "counts": {
-      "stories": 13,
-      "agency": 2
+      "stories": 4,
+      "agency": 0
     },
-    "agency": [
-      {
-        "agency": "DOLA",
-        "source": "DOLA press releases",
-        "title": "Governor Polis, Department of Local Affairs Announced Accessory Dwelling Unit Grants to Build More Housing",
-        "link": "https://cdola.colorado.gov/press-release/governor-polis-department-of-local-affairs-announced-accessory-dwelling-unit-grants",
-        "date": "2026-12-15",
-        "date_basis": "first_seen",
-        "kind": "release",
-        "summary": {
-          "text": "The Department of Local Affairs (DOLA)\u2019s Division of Local Government (DLG) awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program (ADUG), a program that will bring more affordable homes in existing neighborhoods with a smaller footprint.",
-          "link": "https://cdola.colorado.gov/press-release/governor-polis-department-of-local-affairs-announced-accessory-dwelling-unit-grants",
-          "basis": "release",
-          "ai": {
-            "text": "The Department of Local Affairs awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program.",
-            "from": "The Department of Local Affairs (DOLA)\u2019s Division of Local Government (DLG) awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program (ADUG), a program that will bring more affordable homes in existing neighborhoods with a smaller footprint.",
-            "model": "gpt-4o-mini"
-          }
-        },
-        "ai": "The Department of Local Affairs awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program."
-      },
-      {
-        "agency": "Governor\u2019s Office",
-        "source": "Governor\u2019s newsroom",
-        "title": "Governor Polis, Department of Local Affairs Announced Accessory Dwelling Unit Grants to Build More Housing",
-        "link": "https://www.colorado.gov/governor/news/governor-polis-department-local-affairs-announced-accessory-dwelling-unit-grants-build-more",
-        "date": "2026-12-15",
-        "date_basis": "first_seen",
-        "kind": "release",
-        "summary": {
-          "text": "STATEWIDE \u2013 The Department of Local Affairs (DOLA)\u2019s Division of Local Government (DLG) awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program (ADUG), a program that will bring more affordable homes in existing neighborhoods with a smaller footprint.",
-          "link": "https://www.colorado.gov/governor/news/governor-polis-department-local-affairs-announced-accessory-dwelling-unit-grants-build-more",
-          "basis": "release",
-          "ai": {
-            "text": "The Department of Local Affairs awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program.",
-            "from": "STATEWIDE \u2013 The Department of Local Affairs (DOLA)\u2019s Division of Local Government (DLG) awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program (ADUG), a program that will bring more affordable homes in existing neighborhoods with a smaller footprint.",
-            "model": "gpt-4o-mini"
-          }
-        },
-        "ai": "The Department of Local Affairs awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program."
-      }
-    ],
+    "agency": [],
     "top": [
       {
-        "title": "Colorado Springs 2027 housing market outlook",
-        "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPREhyM2tKWFRjRi1ZOXNGM01kZ19jaElyTDUyQUpSOVcxS3dPMnd2T0UwOWFDN25Qci1fcG4wY2FpWmMzM3JQN0lia0RtVTlPcFA2UEFOMkoyNktJOF9WNVJNNldIVzE0Z3d0amRHbUNubm9YYW1QdlFqSjdWX3A1NXNTYXg0NmdacTdEX3pWbFpMdw?oc=5",
+        "title": "Jet Wing Flats interest list now open for new affordable housing in southeast Colorado Springs",
+        "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxObkZvbVF3bGhEb0E4SWhQTjVmdHNTUnFHLWNncFR0Tkt4UXd6aXVBZFBjbU1CZDJpOUpBOU9jWm5zVXdjNVRncWJURHNOVXd2RWtKRi11dTZJT2hJcHQ3MTZ1dWlWR1hiYmlCazhXdlZoaUpYb2NjM0tfVFQ3ZXJYRmtyQUZYempYN3AwSTZYMUp5enp3d3JIdVdGVENBZDZQWmxkT3IzS2JTRlhnMGJLM2hGcFJacm9mWWlFeDhLSzM4cXNZVEc4WkFwOA?oc=5",
         "source": "KOAA News 5",
         "source_domain": "koaa.com",
-        "outlets": 3,
-        "date": "2026-12-15",
+        "outlets": 1,
+        "date": "2026-12-17",
         "summary": {
-          "text": "The Colorado Springs housing market continued to cool in November, with fewer homes sold, more properties available and declining prices...",
-          "link": "https://www.koaa.com/news/local-news/colorado-springs-housing-market-cools-as-sales-decline-inventory-rises-heading-into-2027",
+          "text": "The interest list for Jet Wing Flats, a new 68-unit affordable housing development in southeast Colorado Springs, is now open.",
+          "link": "https://www.koaa.com/news/local-news/jet-wing-flats-interest-list-now-open-for-new-affordable-housing-in-southeast-colorado-springs",
           "basis": "outlet",
           "ai": {
-            "text": "The Colorado Springs housing market continued to cool in November, with fewer homes sold, more properties available and declining prices.",
-            "from": "The Colorado Springs housing market continued to cool in November, with fewer homes sold, more properties available and declining prices...",
+            "text": "The interest list for Jet Wing Flats, a new 68-unit affordable housing development in southeast Colorado Springs, is now open.",
+            "from": "The interest list for Jet Wing Flats, a new 68-unit affordable housing development in southeast Colorado Springs, is now open.",
             "model": "gpt-4o-mini"
           }
         },
-        "ai": "The Colorado Springs housing market continued to cool in November, with fewer homes sold, more properties available and declining prices."
+        "ai": "The interest list for Jet Wing Flats, a new 68-unit affordable housing development in southeast Colorado Springs, is now open."
       },
       {
-        "title": "Residents in Colorado foothills question proposed zoning overhaul in unincorporated Jefferson County",
-        "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPU0o5d19Wemt1elpOUmcwcmRIWVZTZ21LV0pBVXhiVVFLRnNkSmh1eXJEWnd6V3pLYWlLUFo2TzRQeTI4VFZobU1ONVhvRlM0dmJ3SDhCTXlQLVNNRmNyTVpTeHRUNVJBME5OWnA0d1VObDY4N2E4Z3BDR1h0eHJmTVlGNklXaUl4Z1o1aHpVMHY2QW9HRnhrU3l2aTdMTTU2dkxoblpwN1huemJNdzdsM0RJdGN4aHVXR1llWElTY0ZPMlNOdE55N0VYSFpTdw?oc=5",
+        "title": "Jefferson County commissioners remove controversial duplex provision from sweeping zoning overhaul in Colorado",
+        "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNVlJGaHdSLTZNaU9YZHVFZmFWMGxWM1Y2eDVzV09ZQWRXMkQycjRJZm10dUZ0amtRVEpZTWphdjNVZ3VVcGt0M25ZWWpJVWdUVklJNGNLRHM4VU1XMVYzNE5zZ1JDUEYtdlNrUmRLNDBxX0FkLWgxanZuaGlBZ3hlRUpNZTR6YnBEbTdqaXZlLTVOektDVFhjNWhDTkczOFRSQklmaU9HZ2xkTE41SWVxNkwyX1NEbXVsZkxuOUdENkZNTnp1a0NKZDJOTHpoanRMcnR3bnd0QXQ?oc=5",
         "source": "CBS News",
         "source_domain": "cbsnews.com",
         "outlets": 1,
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "summary": {
           "text": "",
           "link": "",
           "basis": "not found",
-          "checked": "2026-12-15",
+          "checked": "2026-12-17",
           "sure": true
         }
-      },
-      {
-        "title": "Colorado announces $700,000 in accessory dwelling unit grants",
-        "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZnZsbVNQM2hxUjJXc1JITjZ6SWcxMmZhTm1aYk9nZkN6NEFGcTdFUG50Q2RybkQyOE1XbkFmYjladl9qR2VfVTcwbFNXdUJzNGZqMUg5ZXBQTWlDWGxtRV8tZzY4LUpjU25IRUp1UFdVaF9CaHIwQ1RHb3pIWWRzdW5oTWdEdzhUeDg2ZFpwb1ppekdYSEZtcXlELXFyUzR0TF9BRHUwSQ?oc=5",
-        "source": "Colorado Politics",
-        "source_domain": "coloradopolitics.com",
-        "outlets": 1,
-        "date": "2026-12-14",
-        "summary": {
-          "text": "Colorado's Department of Local Affairs is providing nearly $700,000 to fund construction of accessory dwelling units in six municipalities around the state.",
-          "link": "https://www.coloradopolitics.com/2026/12/14/colorado-announces-700000-in-accessory-dwelling-unit-grants/",
-          "basis": "outlet",
-          "ai": {
-            "text": "Colorado's Department of Local Affairs is providing nearly $700,000 to fund construction of accessory dwelling units in six municipalities around the state.",
-            "from": "Colorado's Department of Local Affairs is providing nearly $700,000 to fund construction of accessory dwelling units in six municipalities around the state.",
-            "model": "gpt-4o-mini"
-          }
-        },
-        "ai": "Colorado's Department of Local Affairs is providing nearly $700,000 to fund construction of accessory dwelling units in six municipalities around the state."
       }
     ],
     "places": [
       {
         "name": "Colorado Springs",
-        "stories": 3
-      },
-      {
-        "name": "Denver",
-        "stories": 1
-      },
-      {
-        "name": "Glenwood Springs",
         "stories": 1
       },
       {
@@ -17173,29 +17226,23 @@
       }
     ],
     "lines": [
-      "DOLA: Governor Polis, Department of Local Affairs Announced Accessory Dwelling Unit Grants to Build More Housing (first seen 2026-12-15).",
-      "Governor\u2019s Office: Governor Polis, Department of Local Affairs Announced Accessory Dwelling Unit Grants to Build More Housing (first seen 2026-12-15).",
-      "13 new Colorado housing stories since Monday, December 14.",
-      "Colorado Springs 2027 housing market outlook (KOAA News 5, and 2 more outlets).",
-      "Residents in Colorado foothills question proposed zoning overhaul in unincorporated Jefferson County (CBS News).",
-      "Colorado announces $700,000 in accessory dwelling unit grants (Colorado Politics).",
-      "Places in the news: Colorado Springs (3), Denver (1), Glenwood Springs (1), Jefferson County (1)."
+      "4 new Colorado housing stories since Wednesday, December 16.",
+      "Jet Wing Flats interest list now open for new affordable housing in southeast Colorado Springs (KOAA News 5).",
+      "Jefferson County commissioners remove controversial duplex provision from sweeping zoning overhaul in Colorado (CBS News).",
+      "Places in the news: Colorado Springs (1), Jefferson County (1)."
     ],
     "method": "The one-line summaries marked AI are written by AI (gpt-4o-mini) from only each story's headline and its own description; check the source before relying on them. A story the news script could not read shows its headline only. Window: today and yesterday, Mountain Time. Top stories are the ones the most outlets ran.",
     "summary_lines": [
-      "DOLA: Governor Polis, Department of Local Affairs Announced Accessory Dwelling Unit Grants to Build More Housing. \u201cThe Department of Local Affairs (DOLA)\u2019s Division of Local Government (DLG) awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program (ADUG), a program that will bring more affordable homes in existing neighborhoods with a smaller footprint.\u201d",
-      "Governor\u2019s Office: Governor Polis, Department of Local Affairs Announced Accessory Dwelling Unit Grants to Build More Housing. \u201cSTATEWIDE \u2013 The Department of Local Affairs (DOLA)\u2019s Division of Local Government (DLG) awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program (ADUG), a program that will bring more affordable homes in existing neighborhoods with a smaller footprint.\u201d",
-      "KOAA News 5: Colorado Springs 2027 housing market outlook. \u201cThe Colorado Springs housing market continued to cool in November, with fewer homes sold, more properties available and declining prices...\u201d",
-      "CBS News: Residents in Colorado foothills question proposed zoning overhaul in unincorporated Jefferson County.",
-      "Colorado Politics: Colorado announces $700,000 in accessory dwelling unit grants. \u201cColorado's Department of Local Affairs is providing nearly $700,000 to fund construction of accessory dwelling units in six municipalities around the state.\u201d"
+      "KOAA News 5: Jet Wing Flats interest list now open for new affordable housing in southeast Colorado Springs. \u201cThe interest list for Jet Wing Flats, a new 68-unit affordable housing development in southeast Colorado Springs, is now open.\u201d",
+      "CBS News: Jefferson County commissioners remove controversial duplex provision from sweeping zoning overhaul in Colorado."
     ],
     "ai": {
       "model": "gpt-4o-mini",
-      "count": 4
+      "count": 1
     }
   },
   "agency": {
-    "checked": "2026-12-16T01:34:02Z",
+    "checked": "2026-12-17T10:07:18Z",
     "sources": [
       {
         "id": "chfa-news",
@@ -17264,15 +17311,6 @@
         "title": "Governor Polis Highlights Accomplishments to Lower Cost of Healthcare, Rescinds Executive Order Creating the Office of Saving People Money on Health Care in the Lieutenant Governor\u2019s Office",
         "link": "https://www.colorado.gov/governor/news/governor-polis-highlights-accomplishments-lower-cost-healthcare-rescinds-executive-order",
         "date": "2026-12-12",
-        "date_basis": "first_seen",
-        "kind": "release"
-      },
-      {
-        "agency": "Governor\u2019s Office",
-        "source": "Governor\u2019s newsroom",
-        "title": "Polis Administration Launches New Home Energy Rebate Programs",
-        "link": "https://www.colorado.gov/governor/news/polis-administration-launches-new-home-energy-rebate-programs",
-        "date": "2026-12-10",
         "date_basis": "first_seen",
         "kind": "release"
       },
@@ -17420,6 +17458,113 @@
       "https://www.colorado.gov/governor/news/governor-polis-department-local-affairs-announced-accessory-dwelling-unit-grants-build-more": "2026-12-15"
     },
     "summaries": {
+      "https://news.google.com/rss/articles/CBMiywFBVV95cUxObkZvbVF3bGhEb0E4SWhQTjVmdHNTUnFHLWNncFR0Tkt4UXd6aXVBZFBjbU1CZDJpOUpBOU9jWm5zVXdjNVRncWJURHNOVXd2RWtKRi11dTZJT2hJcHQ3MTZ1dWlWR1hiYmlCazhXdlZoaUpYb2NjM0tfVFQ3ZXJYRmtyQUZYempYN3AwSTZYMUp5enp3d3JIdVdGVENBZDZQWmxkT3IzS2JTRlhnMGJLM2hGcFJacm9mWWlFeDhLSzM4cXNZVEc4WkFwOA?oc=5": {
+        "text": "The interest list for Jet Wing Flats, a new 68-unit affordable housing development in southeast Colorado Springs, is now open.",
+        "link": "https://www.koaa.com/news/local-news/jet-wing-flats-interest-list-now-open-for-new-affordable-housing-in-southeast-colorado-springs",
+        "basis": "outlet",
+        "ai": {
+          "text": "The interest list for Jet Wing Flats, a new 68-unit affordable housing development in southeast Colorado Springs, is now open.",
+          "from": "The interest list for Jet Wing Flats, a new 68-unit affordable housing development in southeast Colorado Springs, is now open.",
+          "model": "gpt-4o-mini"
+        }
+      },
+      "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSWFjbktNQWFuZVdmcHlxMEtidnVaM09yZF9RYl9zTHN2NHVKci1JWFdBTVF2bWMtNHQ4ZGdvMDFDNHR5YU9mVTJpM3RvOFBkR29qdEQzNDlNSjVFamtDUFM3WnNTRVg4MlQyRmZDVGZVcXh5M3lzTVBOLUhveVJaUHh5bXlubVpQZGVYbHBPdUVWbDZBNWlkTlRVZ2R2RFB5bWc?oc=5": {
+        "text": "Democratic leaders in the Colorado House of Representatives have announced committee assignments for the 2027 legislative session, which starts Jan. 11.",
+        "link": "https://www.coloradopolitics.com/2026/12/16/colorado-democrats-announce-house-committee-assignments/",
+        "basis": "outlet",
+        "ai": {
+          "text": "Democratic leaders in the Colorado House of Representatives have announced committee assignments for the 2027 legislative session, which starts Jan. 11.",
+          "from": "Democratic leaders in the Colorado House of Representatives have announced committee assignments for the 2027 legislative session, which starts Jan. 11.",
+          "model": "gpt-4o-mini"
+        }
+      },
+      "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNVlJGaHdSLTZNaU9YZHVFZmFWMGxWM1Y2eDVzV09ZQWRXMkQycjRJZm10dUZ0amtRVEpZTWphdjNVZ3VVcGt0M25ZWWpJVWdUVklJNGNLRHM4VU1XMVYzNE5zZ1JDUEYtdlNrUmRLNDBxX0FkLWgxanZuaGlBZ3hlRUpNZTR6YnBEbTdqaXZlLTVOektDVFhjNWhDTkczOFRSQklmaU9HZ2xkTE41SWVxNkwyX1NEbXVsZkxuOUdENkZNTnp1a0NKZDJOTHpoanRMcnR3bnd0QXQ?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMijAFBVV95cUxNY19xaTQ3UThjLVBodmF4cDZ6MWxHZDdkcG9JMTB3OE5NQ2dPTGZMci1LT0w1U3BMdUh1amdia1pFN280SzZGR2poeGNiZjhIeGFlTFc3Q0FKX1I0S2M5QVhhU0g5YW4yZUF5blNGNGE4UnNnN1NERU5hb1Z3MFpocE5rTkI1eXprdHVLOQ?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbGxtLXFKOHBRNmxTUTRiMmoyNDE1d1ZoYkc0MWIzZDY0SWl1Y0xNU0pscENUU1Y4aHlkNHQ3Y3UyS1djdktTV2pIUnRMZWNLbWY1bm16U1FORWhwVUx2V2c4WHExSTlwZVJmdHg5VVJwbDA5S3dLdTRrV203YnVZSmhBMXdod3VjUE1TSk9RWXA0NDRMUjVLbWtIdTk3T2tLS0YwRzZndy1GUEwtOVluWQ?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVWNPaktYNGZWNlVLaFRDN3pUc0xkMkRqUkdTdko5Vm5uRm5zV3ViQnY0bW0tcUdqdjJNQkk3TzZNalhIQXVNS0ZtRjV2TlpCLWNXbnBPYm0wZ0N4V3NtYWVmR0xzZXJCVEM4clNhZlh6SV9CcXhDYXFUMW5zczRab3FyS3IzT0hIWTNvLUhhVFU2QlN5amVzWmxKTHQ5YW9YSGVJckt1ZEhOZjZjRFQzRmFvcU0yZw?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMirwFBVV95cUxObzR4clpmdmdVZGJ1VnFjYzBTb3VMTzJCLU5UdWN6UmU1WW5PVUdrY2Zta0NLMUhvczc2MVpIVVFBdVJ5MkdQT09TN095blNIUnZTZmdVUnpubmM3Qmp6VXk2cGRUM0RpQnhHelpaVGxfeHBRMVZlTFRUNU1EcEhQU2hFdXJ3cGxOOWpUSE4tY2dabE11N0JzbjViNW9qTGZZZDlGZ3NyQlhjV3VrSFJN?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMiigFBVV95cUxNUHJ3eHJMZlNocmlIVlZwaGRUenRjck1ZbzU4ZXhqRy1zdGMzUWxRWWJBbXcxRElSWGVsWjIteHY3RzBWUmFRNUJzbWk0Z0pXcktXcUhrb2YtX2ZpbjZocDEwTHg0Qld4bEZIeTh1U2pPWkprZ1UwZFI1Y19KQWRNYkZITGlqN0tFLWc?oc=5": {
+        "text": "Builder sentiment has dropped to a near 15-year low as a stalled market, mortgage rates above 7%, rising costs and economic uncertainty keep buyers on the sidelines. Builder confidence in the marke\u2026",
+        "link": "https://eyeonhousing.org/2026/12/housing-market-in-deep-freeze-as-2027-approaches/",
+        "basis": "outlet",
+        "ai": {
+          "text": "Builder sentiment has dropped to a near 15-year low as a stalled market, mortgage rates above 7%, rising costs and economic uncertainty keep buyers on the sidelines.",
+          "from": "Builder sentiment has dropped to a near 15-year low as a stalled market, mortgage rates above 7%, rising costs and economic uncertainty keep buyers on the sidelines. Builder confidence in the marke\u2026",
+          "model": "gpt-4o-mini"
+        }
+      },
+      "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNzl4c01fM0Q3N2J3MUp4T3BMazllbDd0bnVFa1QzZUdhYmp6MmZfd2hxYUFaVEdNWExNekJpa1BXZGRsSDN4LWRFZUp0VS1PUWpuTm9reDRnczF4ckh6YTZoTERmRXVtX2F4dGp6bEw2eVFSQVJPcXlJaEZHek02ZVJpLUZRaUh2NjlkRzByZU1Ub2VDWGhNRTdUMng2VnhWNlJObA?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMipgFBVV95cUxOTENDNTRMUGs1YzBjSnI5X2huanRjYlN2cTlwTlhSdEpZNHNwSmp5Yndxb1pMMFBfdjZwaVBQY1Q5NHdzeE85RWhtR3ZQUnF1N1hpMEVtRGpKb1VScU9Mc01ITm9uQ2p4aXNiVmN6VUtWQ25PRENFMEVIT01BdGF6N2x1MkJNZVluY3FJMVpUTVZSaElYUkFJZ0didjBveUZDUTdBQXJ3?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMilgFBVV95cUxPZ0VtLU9NUkY2a2NmbHAyRkhsWXJreGJ0SEtINEp0YXVRREZRWDl2ZGdyUXBzbTNVWjBoY3ZRUmZnRHBZNWZkMXBEakZJdURQbGtiZV9NVEhuZ3N3U0lSel9TbjJpMW92WkNVMlE5WVhsd2dObDFHd0xFbDViUFNpeGFKZFNmZXliTEFSdGhEV09hTklvLVHSAZsBQVVfeXFMT1o0LVkyV2pPT19UVkNacDlIa3EzZXBGTmxhVnFXU0w0NEhqeEc5Z1NZMnRCS0RCRnJpUXFKOFV0a045OUROcjZHbTZMZXh5V0FLME9FOWp6X3FycEtRbUwyeThqazRiTzBoakpKOGRuR3ZXN0p3Rm1CNEpQRmZtUzBPcEpEa1ZuYVV6aWtSMndPR09xNzFsSTFLMFk?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMihwFBVV95cUxPVWpJWHM0eFBjR3hTczY4c3RqWV9mZTFIbUtVbXRVSTUwUG5LSTJPNnZGeTduc3psal9VRkUyanBLd19TR2pOUHFuYm9rdU43UUZWU0JKVHI0aFp5LXF4Tmhtb2RxYWNGSHI4eERlemU3XzgzR0Z4VHczZ18wclplbGJDQk9yc3M?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSndGamV1dFp3aXdCeVBLM1lfMU5uMEZldWxObjNSZVJlcEc2WGxBOHQ2WnRDcUd2aFRUOEh3WFptVWZZbFdycE9yNTctMktDa2xmdWROdWVMWWIzZjg2OUMwa0ZFQjh3dTc5SVVDc1FFSVpSU09LLXo5UFY0MEZXbU5MN2FnTzZ1NGZJY2dwSEk5Q3cyaDk2dnpSYVdRZ2dxOVJxM2RZWWxQRFQ4Nkg4YWdvMlJhSXg5MnRXZVVvSTREQ2dJeDExejNFWQ?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
+        "sure": true
+      },
+      "https://news.google.com/rss/articles/CBMingFBVV95cUxQYTBCaTJvaWFWLXc3djJEMzRTdEttWmdUSHVzTGtKNFNhd3pZRXh3dVZkTTQya3V2UlRjNnVUT3FFX0IyNWRocDVJdkIxTnN0eWxpWGJGR09BX3p1NWMtRzY2SmpvMlV2VGlOVEJqMGMyR2JIMWNWY2dseS1GU1NJU0M3THpONTIweWZQU1pBSC1ISjgxZjQ4eE1EM0ZHZw?oc=5": {
+        "text": "",
+        "link": "",
+        "basis": "not found",
+        "checked": "2026-12-17",
+        "sure": true
+      },
       "https://news.google.com/rss/articles/CBMiekFVX3lxTE9KWjNQS3dYOWlJNVhnbWZXMmw2N29vWE01Z3JEbURSNDJpUXo5VktSRmNHblhCZ0d4LWtxQUJKTDViR2YySEJuNUwxUTFURFIyUTJvcW9hZ1d4LURqWnl3cTFOaVNsUlpJeU1nbnpqTnFGb2ZUODdfcGNR?oc=5": {
         "text": "This year marks Colorado\u2019s 150th birthday, a reminder of why we must invest in the places that preserve and tell our shared history.",
         "link": "https://coloradonewsline.com/2026/12/15/honor-colorado-national-parks/",
@@ -17600,16 +17745,6 @@
           "model": "gpt-4o-mini"
         }
       },
-      "https://www.colorado.gov/governor/news/polis-administration-launches-new-home-energy-rebate-programs": {
-        "text": "Rebates will make energy and cost-saving upgrades more affordable for homeowners and multifamily building owners and tenants",
-        "link": "https://www.colorado.gov/governor/news/polis-administration-launches-new-home-energy-rebate-programs",
-        "basis": "release",
-        "ai": {
-          "text": "The Polis Administration launched new rebate programs to make energy upgrades more affordable for homeowners and tenants.",
-          "from": "Rebates will make energy and cost-saving upgrades more affordable for homeowners and multifamily building owners and tenants",
-          "model": "gpt-4o-mini"
-        }
-      },
       "https://news.google.com/rss/articles/CBMinAFBVV95cUxOODQ0NzFvTElOT3pPZlVDbkcyMUs2Rkp6QVBFSVo0dDZFcm4tSThBcGg0eTJpcVdCUFNJSmZ3MmRaQl9udWpkQTZ1NnFXVGJvU2JjUnJSZk1ENjVEbzl6VWs4TDBaS1BqWmFVb3puYVlYZnVlZXkxbG1xZDdHUE1wVE0zZWptM1JkNjBuQ1NMSzAxWjlXWjdqYnVsb3Y?oc=5": {
         "text": "A hazmat situation in the 5100 block of Bitterweed Lane forced 10 homes to be evacuated on Wednesday after a construction worker hit a main gas line, according to the Colorado Springs Fire Department.",
         "link": "https://gazette.com/2026/12/09/some-homes-evacuated-after-worker-hits-colorado-springs-gas-line/",
@@ -17700,16 +17835,6 @@
           "model": "gpt-4o-mini"
         }
       },
-      "https://www.chfainfo.com/chfa-news/12082026-drive-it-home-financing": {
-        "text": "CHFA announced today the closing of a $6 million construction loan to support Juniper Grove at Salt Flats, a forthcoming affordable homeownership development in Grand Junction.",
-        "link": "https://www.chfainfo.com/chfa-news/12082026-drive-it-home-financing",
-        "basis": "release",
-        "ai": {
-          "text": "CHFA announced the closing of a $6 million construction loan to support an affordable homeownership development in Grand Junction.",
-          "from": "CHFA announced today the closing of a $6 million construction loan to support Juniper Grove at Salt Flats, a forthcoming affordable homeownership development in Grand Junction.",
-          "model": "gpt-4o-mini"
-        }
-      },
       "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQS2NsbnVQa3pWaUc3bHJFdkJlS1ZXaWF3QUhVN1B3cFBzLW9ncE9KWWpiUDRYRVNTZlBYR29weFVnX1QtbWJva2oxdy1TYnZydE42TTh1clBTTjBTcHIwMkg0Mjkyc19UY0tyeDAwWFMyX0FjN0RQM2FlTFdMbTNLVWctR1FQaWlhenRBbndBV3Jtcmk4V0RiQ000RlczQmRoZVJKVnRSOTI?oc=5": {
         "text": "The U.S. Department of Housing and Urban Development is investigating the University of Colorado Boulder, claiming the school may have violated the Fair Housing Act due to \u201crace-based student policies.\u201d",
         "link": "https://www.denvergazette.com/2026/12/07/federal-agency-probes-cu-boulder-race-based-housing-communities/",
@@ -17734,7 +17859,7 @@
         "text": "",
         "link": "",
         "basis": "unavailable",
-        "checked": "2026-12-15"
+        "checked": "2026-12-17"
       },
       "https://news.google.com/rss/articles/CBMibkFVX3lxTE1xUUdlRndxLWVDUXZWa0p4S0tzUUxlY0RFZ1BqWDd0TmxsTkxpZHhuQXMyYUpIcXBzeGY2ZFNJdDFTWmZUS096R0FZbGZWOHRBbERGaEVsZjgzSjMyLU95YTkyZUgwNllRRXgwRl9n?oc=5": {
         "text": "Homes Act would create a HUD housing authority with $30 billion annual funding for FY 2027\u20132037 and rents set at 25% of AMI",
@@ -17750,7 +17875,7 @@
         "text": "",
         "link": "",
         "basis": "unavailable",
-        "checked": "2026-12-15"
+        "checked": "2026-12-17"
       },
       "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQmVqM3kxOU1QR2x0YmhTWXRnVkZZU3ZOR3BxemQ0b0RqbVpMZC1wU3NmbDJ5NWE1c2tFZGp3bjN1U0tPNzFnTTR4eDd1b2xYLVMyVXNkRnZLWExaUklZUlRDMTI4TEtXeHdsSjI0emkwRlBzUzhOT3VmbTdHdlgyUF9DamRQdTNDUDIxOUkwZkszTGhtTDJkdEhSR3dEMi1TN3VJQ0pUcUtkTThMaUh0Ng?oc=5": {
         "text": "The Colorado Housing and Finance Authority has launched a homeownership program intended to help first responders and law enforcement officers afford homes in the communities they serve. The program, CHFA Colorado Champions, launched Nov. 2...",
@@ -17782,622 +17907,449 @@
           "model": "gpt-4o-mini"
         }
       },
-      "https://news.google.com/rss/articles/CBMipgFBVV95cUxOc3BIYVc1dklPYTctbkFMRy1VUUF4UzI2MS16WnI3ZDJfeWtlNGJfRmNGSEtJLTk5UGdMMkV1dUhmS0VRZ3ZVenQtRVJLeFFmTzNiS1FGbjVFY2JNbTY1a1kyMUIzYVRISUt5TXlkcEtKOVFsQ19BR2xOTnY0M1l0UHQ1SzN0T3lTLWhUZzBycW15RThYMkV5RHBpLXpwNEtGMWJQY2ZB?oc=5": {
-        "text": "The Aspen School District is planning to add three employee housing units to its West Ranch housing development in Woody Creek, part of its larger goal to house 100% of its staff.",
-        "link": "https://www.aspentimes.com/news/aspen-school-district-to-build-3-employee-housing-units-in-woody-creek/",
-        "basis": "outlet",
-        "ai": {
-          "text": "The Aspen School District plans to build three employee housing units in Woody Creek.",
-          "from": "The Aspen School District is planning to add three employee housing units to its West Ranch housing development in Woody Creek, part of its larger goal to house 100% of its staff.",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "https://news.google.com/rss/articles/CBMirgFBVV95cUxPdmtJYzdIb1RfQXc1MzNHT1pXZFhIMWoxdUdaT2JsOGRWdDJMaHV4Tk5SR0NkR1BwbTRXWlFMUTllazA2VHRkcjJuRHdxWWR2cFVwNEtsN2Zjb0RPbWU2QkZoVDlqQlp5bTdBS1BqZ1RmMURHalBmZDFYWklObjN3S3NOaExmUDJSZ2ZoZXhhWDNOTERGMnNrNDdIeDFOM0U3UElFeGdiU3pwdW01TWc?oc=5": {
-        "text": "Salida officials are considering changes to the Vandaveer Ranch development plan that could allow a developer to build 120 affordable apartments near U.S.",
-        "link": "https://arkvalleyvoice.com/salida-officials-consider-120-unit-affordable-housing-proposal-at-vandaveer-ranch/",
-        "basis": "outlet",
-        "ai": {
-          "text": "Salida officials are considering a proposal for 120 affordable apartments at Vandaveer Ranch.",
-          "from": "Salida officials are considering changes to the Vandaveer Ranch development plan that could allow a developer to build 120 affordable apartments near U.S.",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "https://news.google.com/rss/articles/CBMimAFBVV95cUxNdy1uZVdKT25jN1lWaU5zeGhGczNfelBneFlZSHFLcVJoLXRKeDZHMmU0ZERjeDNvMG5MUFFMQmp3d1Q2aWRoRDFabW54TVpnTE15c2lYWk9qbGh6R0ZRQjFhTTdRUDBjdVVXTXREeHN5bGU0Z3RjcjlZRUo5UUpQam8xZzI3cVZIREh2OFpoNElwTkNYeXlOYw?oc=5": {
-        "text": "Bank of America awards $400,000 to Pikes Peak Habitat for Humanity and The Inn Between of Longmont to support affordable housing in Colorado.",
-        "link": "https://coloradobiz.com/bank-of-america-awards-400000-colorado-affordable-housing-nonprofits/",
-        "basis": "outlet",
-        "ai": {
-          "text": "Bank of America has awarded $400,000 to two Colorado nonprofits to support affordable housing.",
-          "from": "Bank of America awards $400,000 to Pikes Peak Habitat for Humanity and The Inn Between of Longmont to support affordable housing in Colorado.",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQSlROT0YtVVp4Mm5BanBVNlJRU0VqeHoza1ZiMXZyZXZ2S0xUTzRXS0YtODhtRlh4b2xTcF9FeTVQWGE4QzFmNGhXNEdETWxHWEdMaEc1QS1ZUTJzUmNQMWpOX3dPZ00xM0VtY2t1aG5UU3hpdFlDcTc3UkxfakpjZk51VHRMOHBjQ1lJT21WVmdFWjZDX2stNDJOZy00anRCc0VwNkp3ZmJMakVIdWlDVzM5Y09CcE80UTdhMks2WHU5dUNlY09JNGkzaHc3R1RJWGlMVDB3?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "unavailable",
-        "checked": "2026-12-15"
-      },
-      "https://news.google.com/rss/articles/CBMimgFBVV95cUxQZkNHaHgwSS03QzkxYVRWVDd4SW50UjVPU2J1X1ZONlRDOVJsdzNTU05vMW1FSDM5MkVNdXZGRGZzVlFMc1VpOFBrdm9DT0Y0R3Utd3NYM3ljbVBuamo0bC1JTG5qOURwX0RKVGZidmY4eUoyNzNreGR3US1PZ0hyNEwzNjNuVE9OZ3FTcVo3SExyTHc2d1lCOHFR?oc=5": {
-        "text": "Coming off the successful approval of a 50-unit affordable housing project last month, the city of Manitou renewed its commitment on Tuesday to a state program that directs money towards affordable housing.",
-        "link": "https://gazette.com/2026/12/01/manitou-springs-renews-formal-commitment-to-affordable-housing/",
-        "basis": "outlet",
-        "ai": {
-          "text": "Manitou Springs renewed its commitment to a state program for affordable housing.",
-          "from": "Coming off the successful approval of a 50-unit affordable housing project last month, the city of Manitou renewed its commitment on Tuesday to a state program that directs money towards affordable housing.",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "https://news.google.com/rss/articles/CBMioAFBVV95cUxPQUVXMUtVbENnZXVvZUlMSmlWbXozOXNJZjVSbWxZazFESGpWdks4ZnVmS1k1Q0FkVVV3U0ZOTUUxbUNrcFc3RWxIVzAzV3hEQzVHc3dRT1JoU3htUDdkZFVYeC1oY1BxN0FjNHA1VzBtYjV5WGJYdzRzNzZiLWtMVC1MeW9yVEljMHg4RE5QUVBleXAzLWNyX3ZjQnlUcmEy?oc=5": {
-        "text": "Private residential construction spending increased in October 2026 as improvement (remodeling) spending rebounded following a steep decline last month. According to the latest construction spending data from the U.S.",
-        "link": "https://eyeonhousing.org/2026/12/private-residential-construction-increases-as-remodeling-rebounds/",
-        "basis": "outlet",
-        "ai": {
-          "text": "Private residential construction spending increased in October 2026 as remodeling spending rebounded.",
-          "from": "Private residential construction spending increased in October 2026 as improvement (remodeling) spending rebounded following a steep decline last month. According to the latest construction spending data from the U.S.",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNX253aENDeVBldThxek9OeERlMlkyNzl4eXg4N0Z4TTQ3WlJqUUR1QVgycjVtZjlKTGVzWEZGaFZ5eE5ybkU0ZVdmZTdtSnlMWTZ3V0Zjc0luTkZUWjl3eTNLdFVlb3d0cGo0THJlVll2SkJBZ1RQaDZ5RDR0MnNZY0J4RDZoam13dGNOazJIR0RWRWVJVDBOM3ViN25IdmRUQkFNWEN3SzJmUFFYUDFKZ2ZzYTlFRm85QVRyeUg4NnYyRF8xZUxDeHVXUnM3Ny1mdjBwUnVrZw?oc=5": {
-        "text": "Author: Nat Decker, Principal, Hudson Street Housing Analytics Given dramatic increases in the cost to build affordable housing, a Terner Center case study examines 1633 Valencia Street in San Francisco as a model for financing and development strategies that can reduce costs and the development timeline.",
-        "link": "https://ternercenter.berkeley.edu/blog/low-cost-and-speedy-affordable-housing-production-a-case-study-of-1633-valencia-street-san-francisco/?utm_source=rss&utm_medium=rss&utm_campaign=low-cost-and-speedy-affordable-housing-production-a-case-study-of-1633-valencia-street-san-francisco",
-        "basis": "outlet",
-        "ai": {
-          "text": "A case study examines 1633 Valencia Street in San Francisco as a model for reducing costs and timelines in affordable housing production.",
-          "from": "Author: Nat Decker, Principal, Hudson Street Housing Analytics Given dramatic increases in the cost to build affordable housing, a Terner Center case study examines 1633 Valencia Street in San Francisco as a model for financing and development strategies that can reduce costs and the development timeline.",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "https://news.google.com/rss/articles/CBMifEFVX3lxTE5RU3ptN1B4YnR5Q1hZYk51R05BbWQwOFBiSnZRcDZHUmZUNS1kd29mc0JUUW1EU2ZtUHpIbW5uNHFsR3FKX3dSUVpidWFndFZuR1Vyb2E3NmgwN1Vnd1lsTk1RNXROTWU0R2ZRQk5YU2MzZjE0QnVjX0Nuakw?oc=5": {
-        "text": "Renters across the Denver metropolitan area are seeing some relief as apartment prices continue to decline, with average monthly costs reaching their lowest",
-        "link": "https://rollingout.com/2026/12/01/denver-rents-hit-lowest-in-four-years/",
-        "basis": "outlet",
-        "ai": {
-          "text": "Denver renters are experiencing lower apartment prices, reaching the lowest levels in four years.",
-          "from": "Renters across the Denver metropolitan area are seeing some relief as apartment prices continue to decline, with average monthly costs reaching their lowest",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "https://news.google.com/rss/articles/CBMikwFBVV95cUxOM2xacVJ5eDVYOWxpZEdUTEdKTEZXMk15ZEgyaDY4WHluLVZqd0FMN011NmZ4UnpITF9HaUNaa18taG5SQ3A0Y1RsOTVJRDJnQzdvM0xBSjR5eHFXSTF0cEowRDVWcmxtODk0ZTZrcU15MFNtUEYtME9JdVNUY09kLXZLeU1YRmNTdjkyQkpGS0hPR2c?oc=5": {
-        "text": "The state is investing $10.9M to hire more correctional officers at six Ca\u00f1on City prisons, where employees say the effort is starting to make a difference",
-        "link": "https://coloradosun.com/2026/12/01/staffing-shortages-colorado-department-of-corrections/",
-        "basis": "outlet",
-        "ai": {
-          "text": "Colorado is investing $10.9M to hire more correctional officers at six Ca\u00f1on City prisons, where employees say the effort is starting to make a difference.",
-          "from": "The state is investing $10.9M to hire more correctional officers at six Ca\u00f1on City prisons, where employees say the effort is starting to make a difference",
-          "model": "gpt-4o-mini"
-        }
-      },
-      "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSEp3VWxmZVlOMHNvbnoteUZubURraUtheUVmYlRNSm1IM1hwZ0VVelp4b0RMRlh5b0VFNjBnMDF4cThFVldlcTZZMHBHYnUxU0NGQ0FzQjFMRW1aUzhFVVhDNTFqZmRqLWNxd0pwd1c4ell2VVVNalpPMkJfd2NnSnFrM2xJRkNvNjFiOTVtQW1VdHFCV2psdWNlRWZUQm96ZkVZblQ4N3F6Ri1femttRi1n?oc=5": {
-        "text": "Home building trends diverged across geographic markets in the third quarter of 2026.",
-        "link": "https://eyeonhousing.org/2026/12/hbgi-q3-2026-single-family-construction-remains-weak-while-multifamily-expands/",
-        "basis": "outlet",
-        "ai": {
-          "text": "Home building trends diverged across geographic markets in the third quarter of 2026.",
-          "from": "Home building trends diverged across geographic markets in the third quarter of 2026.",
-          "model": "gpt-4o-mini"
-        }
-      },
       "https://news.google.com/rss/articles/CBMizgFBVV95cUxPU0o5d19Wemt1elpOUmcwcmRIWVZTZ21LV0pBVXhiVVFLRnNkSmh1eXJEWnd6V3pLYWlLUFo2TzRQeTI4VFZobU1ONVhvRlM0dmJ3SDhCTXlQLVNNRmNyTVpTeHRUNVJBME5OWnA0d1VObDY4N2E4Z3BDR1h0eHJmTVlGNklXaUl4Z1o1aHpVMHY2QW9HRnhrU3l2aTdMTTU2dkxoblpwN1huemJNdzdsM0RJdGN4aHVXR1llWElTY0ZPMlNOdE55N0VYSFpTdw?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMihwFBVV95cUxQYTVVbF9DQWV1RE1MVUtxUmRSdlBaM29vaklaelA3TU56dlAyNjM1dEJSdzlOOTk2WVcyT1R2aFRtTkh3NTVTbFF6LU4wSGNqQVpYckFkcF9WNUNteGNrQXRWU2RoZmZoeGwxYTZ2RXp2ak1vdWFmTEJpQ0VhSDdkVXdTc0dUOUU?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQlluUk54X0lpZHlSZHlTVExlclhFd3RnZDhBMUFTOXVyR0pEMU9Ld3FfM2N4UTFqSDlGbU9YcmpwWmhJTG9WQW5xUjBpMmRKd2xUWDNSQlVkMnpUTW1XeEZnT1VsVXhMeFdUbFZ3bXcwSTlSM3hsUTNfY0VUWVl2UXlLVHFYelFNZUluTHlMRWlPWVlCaXBhejUwV3RQb2gxcVJoZDRJN2thaXMzcGM5Mmx2RTNvdw?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
+        "text": "Dozens of Glenwood Springs community members gathered at the corner of Eighth Street and Midland Avenue on Monday to celebrate the culmination of nearly five years of work and thousands of volunteer hours. Habitat for...",
+        "link": "https://www.postindependent.com/news/habitat-for-humanity-celebrates-opening-of-the-confluence-in-glenwood-springs/",
+        "basis": "outlet",
+        "ai": {
+          "text": "Dozens of Glenwood Springs community members gathered at the corner of Eighth Street and Midland Avenue on Monday to celebrate the opening of The Confluence.",
+          "from": "Dozens of Glenwood Springs community members gathered at the corner of Eighth Street and Midland Avenue on Monday to celebrate the culmination of nearly five years of work and thousands of volunteer hours. Habitat for...",
+          "model": "gpt-4o-mini"
+        }
       },
       "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSFJHU2p1MGt1OFF5WUtWS3ZjZWV0RHpGeXFrcy0xMHc4ZmROMjJBeFpBVUhFQmd1Q1NpcVRoMTZvUFFfTi1xUXhTVUFDVGMtQmxqd1NnODJNUFFFSlZjRGlZMXdwdFdKQ2pfcXc1LVBxOVo1dWFvbDhPUFkyc0IxcFJzbGdtZFEwcm5mRkpuSGVnZi1raGhBbw?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMizwFBVV95cUxPcjl1RXJiaWZjRjVJdXRJdjBVUkFxNE9tVVY2RnBLdUY4eW9QU1pjTDNBSkxKRGdMXzFCT3loeTVFVjhkanJHVmNrSU1hYl9OMnNVcDBPa0hMbXBkeXpJRHhBcFdWS0M1c3lGQmotaDZCVm9TYXFBTHljZ3Y3bm9IdzY4clBjSldJQVpTQ2U4NEsxRlJBYTlRdmFTUE1DcE5mMUlJNnFoOXZKa2MyYzFaMFlmYmlZSmRpVVJGdklLaVd3YU9rUzVBTk5IakhEYWc?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiugFBVV95cUxQd3ZSaUV0blo1bGUwVnRvcjFmaFp4YlY0Wmt3dVhHTlktT2d2bG9mX3ZTbEN6X1lHVzlVMnNVZkVlNHREaUc1TjFIYlJvYTl2cnBIYkNMZGNYOW14WFlFYy1rZUpWSFdVSTVyYVJaYWlNeVFuQ3dsWWZLZGd2dWZNaXlyQnkxOGVRN0RXa3pEQ0JPc0RmWGVXS3RmWUhkVWNZanRnbno5YjZxUy1vazdncDZqWXFCU3FiS0E?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMisgFBVV95cUxNbmEta0xnSVlHQVdBaDBjQ2VicVRSVDY2TGNWeng1emRhdGpPSS03WVl5azQyS0NxdHU4aEZxcEU3VTE3eWM0eVpwRlVxTWl6OVEyX1UzUHVOTEdHUk9LaU1iUHU3OVVURHdzbVVlYkIxbE9OSlJMS2xDdFd3b0NWTmcxUi15aG01VmVRRU9jM0EyQ3AzYlU1LUlxSEN3c2JhNEdibm1ab2dQaXl0X1NtS0Jn?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMimgFBVV95cUxOTTBmUU9tMWdFbV9hd21Lb3JBY0dPUmtmdEFOMnUwYXBZY2dfRHU5cnoyYllUSWxndW96T2k2dGNxckFKb3JQRU1OMkJtbzR3aUI5eW4waUpEVjQ5dEIzMFVLbjZIQ284QmI4Yy0xNWN0ZTJCRGVIcTF6eXZrTDFwNkg5NGVabW1RZ2VNcl84OWstSWxGeUdobkFR?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMigwFBVV95cUxPQlNNTk9MaktlclcxQ1RZUGtadFVLTEhDNHJIeVFkcmxWbVI2aDNmcXc1ejlnSXhHQjhzbTc0YTNnM19mcjVpM2V3RWFKcTgyaW9ZaXlUaVVQNkstZHNqbEdUbGtuc3pHUlNCeU5Wc1B4Q09xaUJXTmVlcEtLRUJVUGN2OA?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMihgFBVV95cUxPcHZ3a2twNEgxd0pfUWZGcXo1T0dhUXlrOTdLbjNXaXJTRDBwcXZKVkFNdmpWRHMxREJrdzVTNDVfZTZvYmFuYk04UlhndTZOWGUxVnZDbXNhS1JKbGhyeUhtWGxSb3hZUXV5aWVnWGotd1kwY1FvdmUyQnhzRzNVbnIxbDdQUQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMijwFBVV95cUxNWjJ0YnRoOVJtN0RELXphc01WMTR1X09UcS1vclZVUDA1WmNzUmVnWGVjX3pDZHRRWVZZWUNLYlp1TTRQU214MXpfNFB0WnRXc3plenJtbUlZSF9zWjJBS0QwejROZW55YTctdGNPMEFwMG03QzFKMG8wWTE5a280dzdsc3VrR1dqdWNkdndxOA?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZHZ1b0VnT01LVlFkTFZPSXhRZjUtd0tOTDNSN3JYRU9MbFM4cUxyZWtFbzhLZVdES3QydEJfdEJoNWl2VjlUTEczbXgteXN1cUQ2S0ZLVEgtdTZFXzk0V1lPZG54bEZ1X29pMUFNZ2pvVXBabk1fMXJiY3JPdWd1XzlUcVktOW00LXo1bjEtbGRZVUZL?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMikwFBVV95cUxQdDNDZDZ1enVpcVdjeVNYY2x2dDE0YnRpOXBTTVdSenlvYU10RHJacE01YmEyWEpMMVh5VlJlb2ZzeWJRQURtQ3dpaTdnd1R6N2JCZ3dRNW50LUNybG5va09GUjJvTzlXckM2Ulp5WkZuSUlXZTRWYkR0TTdOQmt0YVRPejJFbU1IUnlaVzlneVJVbk0?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiigFBVV95cUxNWHpvRmxUaTJkZ0tja0NPVGJtR2Zzc2h1V2lmN01leDhCRE5VUGVXSzhGSlByQUdlcXRidy1CdDV5Y2pUSHVfSTMzZ0RoeVN5YmVYaDdTY0RURUt1VzVjMURSNXJXYjc0RDJoZVBMSTR6UUxmZGVkSVJLNjRMc1BEN0tuUFg5S2Q2U1E?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMivgFBVV95cUxOX1JLemhVanpSb1dnZ1pIdHVPbDV4QWVLS3JlcC1fVWV5N3J5VVdaSWV3Q0ZZX0JtTHVrbjk3eU8yZUstcnRtV0RmZFh6RVhuNWlHOF9oSDU1a2oyN0c5QmU1cnlWb1BWMUYwUnNjWG1nQXRhbjgzRFU0bTZxdlNvbWhMUHhvSXRYRzBzcjVvLUpybjFNaHJYemJueTRTRWJuRHA0SDZtbldKMnpRaGdrR0N4RmZWUEw2RVgzV3lR?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMipwFBVV95cUxNOXNoV2JtYmtGeW1FTHh0dkx1WDVwOGVrcjVIZ2FTTzJfZndZTTd2OGxFaUJaU1o2RVNpQ0tpSmtmZko2NzBOMDFkS1JOektSLXZ2UERoUjk2dkhnLVE5THBOcUtmR01BV3lTbzl3RzJuYzBDOFMwR09mQklyb3E5UVNPZ0FWdUhDMENQYlRRcHQxSUgydUJma29wSFM3QzdqOGVrRWhzZw?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMipAFBVV95cUxPLTFwcFJuVkNRTnFUbHpTOVh5SmxoRXFKRUhmVFg4WTRqcGd4Vlp6NG1JRkRIUlRTb1pfektRZlFWM2ZZQ0Q0TGRmYzdpaTU3TWNEQXVDai05TVh0UVZKWmc5cjlMeklmdkVMT1JnYk8td2dEXzBDMkZORHpwN0xGaWpfdFJfT1YyYWVyLXZPcURoRmVVY0txbVlUU3ZQSzJFc3dRMg?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMisgFBVV95cUxNUUNhTFBDLTJ4YTR4SmM0ajNuRk9FVl9zX2Y0bFdjS0ZVaDBELVF3N2VYa1IwRW5fSkRfVk5hdFpuam9tM3hhY1Q5UkFCN3BaSTNReldaUTF4U2taRFMyWERlXzdfOThDbkxaS0NiYm5mbEtLVlJidTgyWTJmNWUxN2p2MHR1V1R3N25UbnE1VS1tTkU3NXBpQ1pDaDEweUx6NXBMalFvb3g2UGYteE9qMTBB?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSHhMMTZOUFUwblZfcF93RmRFclBwMDZ2MmFna0N4bWZxUVpWN0c2TXpNdzFWTU1LWXRGZmhmZFo1emhBRVl3ei1ta01uSlpaeV9QUUFhWlV2dmljcUtKUzFrYk1vNlpjYzdlYm1qaHJWeWR5bW82ajNwQnc0RTNHUnlfbHgwOEV4TFMyY2hxS3FYZlJ4U1M3Vk5oUlYtVmswQ2U3UndrME5oQQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVUEwbi1iVmdYaHBVZTdENWxUM0hBSENKcndaZUxvY3BHOVE4eEpIbnBMYjUwZnJCVWxyblpDeE5hWlFnLVlTWTRhRGZhMU1ZRHh0Q00zRG8tV0xmXzV2ckw0LTJZWHpObjdPMEVHcEpzM1JVSktVQTR1MzdhRkZxMFNTcktsOXJQQ016VFdVSWtzcVduZXNDclVHNHd2Q1o0UHJMZTZiWQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNTWtHR1I1bEpxaFdsR3lLVjRTdVpKZWl4TzJYald1REpHYnFValBXTERSdXNoeUJHaHpSOHFQTGpnVlhMdDZJWHBsMHJvLWU4TUd4SG04UFppQW5YSkt3U0JZdDMwMmw2SEFLSjA2NUlXOTVPNXBmOG5IVzB3V1Y0ekRvay14VThnZ3VUSFhNOVBXRDJsa0FtWlNsSW1USkc0S0VqZW43NU1RZw?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMivwFBVV95cUxORXZCOTFZNXRLVVJRVHU4eHlDRFpkdUpOS3lhaFlCM2NndFFTYm0yUlhWdDhWQXpIcGc3WFZtbGhDTHRsb2N4WDFRMldkYmw4aXlkLS15ckpMVWJQbUVnUVd3aGExWGJ0d09HeEVjQnpqanJxWUhBZ3kzWFRMS1pPeDI4b3g3R3ExTGdJMlpXZWUyVWU3UmR2YTE0Sk5mSmhhYnQtMTFSTlVub3JZcnN2ZGlsSzdkMmxVMTZXeHdlaw?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMihAFBVV95cUxNVWF2M1R3eVhvWk9fcm9iNFppV1UtazZQQ0dPZ09ya1JuQXdERXdnUzQtZ0RhbGx3UlF6TkdRbFcyYS0xcTVpV25LXzd1aDExbnl6OUVKOWdEaGN4R1FmeVhrY1FiV3V4ZHFyMFRjME5FcWp6X19HVGNKQjIzWm9WVy1Sekg?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMihwJBVV95cUxQaTVUOWc4d0ZOeVR4V0xFcWpLUVROLW9PQUV1dVV3TF9lMG5GdWdCNjMxMmZ3RGhIQzNwbkdHSnlYWlVhWUthU21vY0oyTlEwaFZ2aUpvMGIwWWVzVUJiQ1Y2ZlQ2QUo3SWF2N0xjYTNqcWxsREFMenE5WFZuTDAtaTd2RlJTWXVIUG5DVDE0eHJST3NUcE1XRVN4SEtIeGdDWTMzUWRra0xwa2NOZ1F0eXc1UFprVWN4S21hMVdSYWJTV3JUdFk3NXBsckdIdUxONkdtaUVDc0pIZ3U5MDVCeVVoV2kxanZNa2ExWVVHRzMwbEN5ZUpGZ0F0M29aN2JXdUhOa2k2NA?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiswFBVV95cUxNNjViY3RDeER6STN3MExESlZKOER6T05YUUVwalZXVi1oblgwSEJkQkYyejZsUjJKSTVFdjV6UDEwMndkN3Z1WEZOQng0V1hLb0o1VnFHR0hjZi1UdUdLRHctM3JKRFBHN0pDQlNpVWwyaGhnZHgyMlJYYmlvV29WYUJET0dJTkxoTVYtdEtuWFFiazlDVGd2di0ydEpPcWtfZmNVSjF0TDZJekVFbEU1VUFZdw?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMixAFBVV95cUxNdVVuY3VGcWxES2VQNWl6aGJyU09jaU82OVlJR3RIREhxV1gtOXd2S2VBTnA2ci03UnpCVWFFT1FBTVZ3LXp1NFdUUlRGX1dLUjBNWWxfYW1nV0pXTDlTYk5lV2ZCQXdXanRhRy04YTZWT0lKTVlvaHhyMW1ad0dUc040WC0yQU95MUsyaXRYcFFPSEF5aFl5eW1rTUt1c2YxVUp6WlFjVmdPclVOcjhxOEhydDRkaE50bjQ2bkpwRlJuMTJ5?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMingFBVV95cUxQWU9LVE9IbENwQ3E1b21vLTNXOHZTcDFBejN3LUVoenU2YkNFNmxTZmdTdkg4TUJETDRETUNyWU41OFpjdGI1UGxVQ01iVmdpRkxDN25hcGhYUGhPRWtBb0FnSXlpeldpTWU2ZGw1VnE2SWhOVjJrUXV0UDF0MXppRW5NMXlqQUFzejBDazNhZHZvbXhQaEtVSWhOQTJIQQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMisgFBVV95cUxOM0lReVhvN3g1Vm9YOElEQU5wQmVNSWZpemlYZjhibTJaZzI2TGxMMVdKc0pUNW9obGxaVFE3aFZtSW9icHZjTTh3MFV4Y0ROMm1yR3o4aVN0U0JDZVBDNVVMbEFzb1daWlpKc29EcnNuV2ZkSk4zdW9USWlkc0wwZnM3bHFhMldnSWg4amdnOVh0Qk4tUFNvaDBYeTBoR3dHMldQQWVmdXdySmxTV3ptUnNn?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiugFBVV95cUxNR2NXNTNvd2VmcEphcUdBb00wRDZSb2U4RWFLZFFmZ29tMUJxbW5uMjI5STJmWVdkYWdhQnllZ0sybk1GZndpU0JGc3dNOGZMUDR6WkJGSGdPVWpwdUVJR0hnRWRBdVpfRnZXd3JJVHpycXd3OVJUa29kck0wMlpPa3VfRnJPSVRBa21jdjlCajhtVzZzTTRLQUY4QXVjblFqR21IVE5rRVdWSUp4cEVGNlNPM3ZZTW9INnc?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMikAFBVV95cUxOTUZ6cXRIcXlfdDNGYXhFMHlRaTB0YTdlY1dKMXJIZzAyeDJBek1KM2k1R1pCelJfU1RkZ1ZWeXlxbC0xYVJJRnRkX05tQ1VoenphZ0NzRUFwS2lETDFmYnVuWHVGRmhQcjJ5c0V5TVNycUpSeE9xZFFwdkRES2hGT2ZQNGNiWkI0S1FIR280anQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMimAFBVV95cUxOSnR1U25LN3FUVGg0M1g0enlCSXhjT1p4S0ZQSkY5anJPRXhDUklUY0gyVG9kZDJOMlV6V1RfSk1keWlIWEc4S1FSdjdRWEhQZE9SaE9JZU41N2pNM2RTai1PUFlTUUVPOGY2Z1lnVlpKLXpqOVZxVXhrRmhPVHZ1S2hxanZxY2dzRk5fWmtXN05nS1p4eFRsMNIBmAFBVV95cUxOSnR1U25LN3FUVGg0M1g0enlCSXhjT1p4S0ZQSkY5anJPRXhDUklUY0gyVG9kZDJOMlV6V1RfSk1keWlIWEc4S1FSdjdRWEhQZE9SaE9JZU41N2pNM2RTai1PUFlTUUVPOGY2Z1lnVlpKLXpqOVZxVXhrRmhPVHZ1S2hxanZxY2dzRk5fWmtXN05nS1p4eFRsMA?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiigFBVV95cUxQSjdsWmIwQmc5MFRGaFlPX2U5RE1pU3EyWkJ3SkxtakoxR3FKV3ZyMUQ5c2dmTU5rcl9qMDh4UmhrMnJ5SXc4dnJzVmJRQjcwbUlLR2h2cGt6Rm15WUJwRkdOcGZYQVpyQWw2bjBNcjhCVHA4elJQaGxUSmJZZlN1RVZDaU56QXhscHc?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMinwFBVV95cUxNS2FOMDBJbUgydl9NTHlldERTNy1WVlJ6SEZZcGxXaWFGTEFKd3NOa3IxcVVMd0dmc1pOMEE0UVFCMk8zemtwdHFaaUVfZk9Cem10VUNtdTZ1U0VXZVBYVV9HRzM1TkloMlVIYlcwZnBMWG9ha1c2NWg1MEJwTU82dTRlamt4VHlTX25xdnJ3WlFPMUVJd3lzTGhHaDgxaEE?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMimAFBVV95cUxQM0w2NTl2XzJlUjFxcFRoNzlDOHQyel9iQUxDci1VSV9uU2kzNWwtMk1uaksxQklpS0d5V2twME0xMW5aeG5ZTTZCeDFnamh6VW56UDBwcG9aN3Q0RHpia3BFby1lb3J0aDhrYVRhaDBDOVhVRjlaUVktbWR0Vm00TVJzRTdFMzBwMnlsMkp5N0dPU1kydlI0SQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVkl3YTRKMVNpVWR3aDFXc2phYVpPTDB4b0hhLUFuUy1PR1BlRkRrbGVTZmh4TEl4TmpqV0JXZlotbnhSTGdWOGFKUXBRT1JsT29qS25pTGlISW1mRUU0eFJqQjVkQnBzY3BlQXJoYS1aUFFMX2pFWW9DTmJZM01TY1BSVXEwUEZZN2lMTWJxaTU0d0R5MUNES0p0RXpqMmRFSXllQ2EzWi1pTzk4b2NkdmkzRXEwSFV6WElTLQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZXNwTjM3OFJsN21qbFZRZ3NQTUFjaklucTJOLUI1bWswd0NyLVN0dGlwTjRlcGZuVzl0bGotRXRFaGEwQVJadVpoMU05Q2Z4ZnNBYlI5em5hY0dBWENQRzI1c3gwdmVSdnNtT3dQS3NXREF0ZlhIaEtYWWYzYXk4em5UZ2RrUGZJVHV0QVg5U3JpLVlESnBxUGI2dGFGdVE?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMivAFBVV95cUxNTy1BeldULWZRcC1xczczWHRYTkNCZkI1ekg2dWtEYndZYmtwTjFoQ0FqSTJFNkNLWGt5Q2kwWTdLZDdCVVVLeC12dm9hSFhwbjFPdWhrNENfd1RRTEZUZm9la0g4TTVaOW5DaUZfa20taHg3LUY2dFhrdUpvT1o0QllUSUxZZnU2Vi1yU1Y2X3VIdFFqUzg1b21yRnNidEpCT3YzNTJYdnNIUnc5RHZFc3ZacTlCb3hpVUprZg?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMitAFBVV95cUxPYWJnNzRORjZIRURteHRYMS1zUThlOVg3aFFVVTFiUmtSWW1faHJWNC1HbFVndW9CelVJVTFPeW10Nk9LQV9wb1pmWXh2TjQ4aFFlbEg2X21mcW9WeXB4VWtRcmNDTlptNHlIdk02UzdXSTVlUTRrUlNwcGVPTWJXMHA3cGF0V2Y3M2VGYjhESS1oUWUzc2FRT3JYM1FxalNmMjNiTXNQUUh6VDlhSGhZSXZSNGI?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZ3hOM0s3N1l0dnNwRXQ2VkJhR1ZIYjNlWWpxdGFQNmh2eG5NZGV5eWh1a0VvVFNyNXBJbmxhSXl1T1pLX1otSVV3T1o4ZTFBX0dqa3J2WjNGX3lob2lzQV9kWjNNY2VuN2JZV1doN0cyZmJnSGlpM2dsakt3c285U3p3Z2Z6SC1Sd2VGakF2dy1jT2RaaG5RSnpRZGlROVlFdzNPdnJBZ2IzMWxVTE1fQ0gyNWNYbzQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNjFZTVRtTUV1bWU0LWVCaGN4MDN5RDFYZWpnMUlWZHRmSll2QnhVLTkzaDdWYWpmNmpiU2tUa2h6ZHo2OHFjb3FIdDNPbWQwQUh3TWdYSHpmcFZtN1AzX1ZFNnlCZkxvMEhEc00zRGJWWm9qZElNb2ZyeklOaEtYS3NnNGZGeTdicVdfSmc1VHlEZw?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNDkwQ1JrWjA4SklKNEN3cVYtOGEwMWFLcmJOa0wwbW9yWVZLM2EtRXZZdkp2c0U4ZzFQVkpleGZsM2VZR2d2bmRfVnJTWVF5eFJ4QzFfSU1fUldMZ29LWmNTMHJPeGJhcTVmV3ZqMk04enF5SjlPU05vYUtNN0JEcWhKUjRxVzk1X241ZFJ3?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMijgFBVV95cUxNbHRUdWFxNUlxZWJmRGdEUy1IcWdPaVNIYk9EWUx1ZWplVUk5d0lzNm02V3pYMlRTNFlITXgyLVduUXpDWElzOHdzek14YnMtRkktSFU2LWQzQkVlWnlFTzJ6WDVQUWI1SGRZUGdUM3NfcXpwbzY5U0JJZXdOYkhvNFN6RklZRzBjOGJ2T1JR?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMizAFBVV95cUxQR3dGUW5Wbm4tZzFxSzBNWGxzRk1xamR3UWZZbWhkZXYzWWo0MEgwcFFIbldnMFJhVldULW1kZnMyRGNjLVNnWm90bGpCME8zYl9NNkdzazJacXdlcjNOM0NFTUlmNjdlcUQ3c05sTjk1RFFud2pkbTBpQm5pSTYtNVY5VlJCeVV0cGpyS0hoZHFQYl9GcHBhbDBVZkpmMkJJcXl0eXJiS3I4anBxUnFtX0VMMUxsX1AzQU12eC1URWZMZ19xXzVGTHdwMHI?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMirAFBVV95cUxNRUw4R21sb1hsYUZ3YVN5SlhOYmd3Q2NnMUlSVWk5TVpucUdhZWVvZkdvUnpYaDFYY1UtWGUxR3FJWS1hNkRuRl9VUGRBNlkycUUwTGpJRTE4dFhFOHBreXViN0V3cWxnM1RpdkZmUmJXeWpibHl6ZHB0b05vTTJpTWRISHJxMzM3Q1RpZDByLS1Ca2ZYR2l4SXBrTlQ0cWUyN0Q0RHo0WlJCa2Vw?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMixgFBVV95cUxQQUNiQVo2V1hJTTNWc19uWnZ2TW5tT1o3anB0eDZ0b1lOd0t4YmZOQnNTLV9TSTJwNGllRWpmZ00tYmo2b3NzVzZnNzlXN055WC1oUWRjV3QzUVcxSzI1OXJoNzdvS2Niam1HU0JIbm9DV0VTbDc2Zm41QURITmJldjVqUWFuMmhSRHBMZzlZV3hNSmthc00xb2J5SUVOTGIzWkpwRnB3WlFsNlJCZ3hjUXItXzNNRWwyY25BX2plWnFHbEswaXc?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMisgFBVV95cUxQWklqQ3drZ0JTeHZna1dueE1WajJmR1Z0aEdpSy1UT1ZIUE5SczVZbWI0WXpuVEFQa1pLTFNwNG1vTWp1Y3JJSG1iNmRFd0I2YWNlUjhGZENtUlkwekpyaEpseUNGZUdYTUpNLWZZM0VOa05UbE05V1F3elRDVVQ0X0hCbkhSREpMZXlRdDhCTzF6a3FJWEtXd2F0NmlIRjdXSC14QmVIZVNxcVF5QUw5SEVn?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMinAFBVV95cUxNdnhkanVjdW9BaWZPUFhlQWdKQlVLTU9oYmFlSWNHbWVBVnZDV29LNzkxSDg0bHczdF9wMlBxVmdBRmtsRzZXUUlCSmZ0em10T01VenhMdjhpdHJ2NWhYSEs2WHoyRnAzWUlCenMyemhFQy1ZTVRWSTFLbTlyTHhpZEZZSGpHWW9NbFA2UHNvM25mNHRJbUtRTGR1Wm8?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMilgFBVV95cUxPcWlPMFVnbTZ4NXNHb3dxUkxaWlVzdjZjRExSRDJxUE8yUlpSUlJWREItVENzVGEwUVkzQzRWM29WUG8zeVE3eS1PQ2xkanZ2VWEyZWM2V3JZQ0NwWUMxaTFwTDZXYTJPWnpTNVZBZk9fRkZIa09UT0JtWHVUVlA1d0F1NUVKdm1vR3lybjA1NExuTGg2X2c?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMivwFBVV95cUxPMVNmbnpuNS1pRkxHNm1FbkxMR00yZFNaRHZrVXlvUkhBSXg2SUVJX0hkeEF3Y2JZUXg4Qk53WkFMeDZXRXpZX3E2bm1pT3JEY3REZmJUN1U2VVRqSm54Y2R0ZDEwYkZlRjQwV0F0a3JUMjBDMXVKTUc2X25rN2l2RG52VVh2YXotNll3YnRTYTBtMWJIQzFxX2l1U0h4V0xJNkJEU3pVbTVMUGR3b3hTRFNjQXVKM2k2TFNmQ2NpTQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMipgFBVV95cUxPYzI5dEEtVEdjZGlVaXpuVWRLZEl2NkxuSXAyZDNkZkt5T2V2cERmSllYOUVZMmxrT2N6cWRtN1ZmYTl4MlUwTjF0VVE3U3J5Q2tnOEhCTFhmcURvOWdnQU15YVY5a1ItSGhpWnBwRTdBQkIxV1JmVnQxaGtjV1lmQ3BwMXZfTW1PQjZPNDRKUEJDS2dLWFJsY29aOGZqdi1scUstTlpR?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMie0FVX3lxTFBXWjVTM05JbU8wNXJpU0FQM2FjS00zUlUtVmgwVWpqZk42cVI2NC1BN0I1dENZSG9qT2hrYnpTRE1iM3hKUGRWbm51QjE0bi0yOU9tYUpoMndZdElad2tOOElWbnFNc3lXZGdFbFNqSVZIajdQVEdaX3c0UQ?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMirAFBVV95cUxQN1pMa1JwU1V2M0ljandDNHg5TVFQbkhJQ3E0Q2wycnFXOVE1X2tBdWdMMkNsWkdnNFdTWEhqN204Y01TRWcxWi05NnplREJhYU1XNG9VZzBURmdhcnEzM2U2OFB2SzlRTG5zLUtvRHoyZG44SDBValBrMlhaNTg3YWdBMzg1WTN1Q3R1OWFqRlJlRVByWXB1MDJoeTRkTlh0cmFQYVJPZlk1OFQ1?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMicEFVX3lxTFAwNWoxU0doekFqWk5ieUEtTzQyZjBTTW92Y1p6X1hIU1g0VDBlQzJrQ2tkOVBBVFNNeXFBbkoxamNjOWdVdFcyZ0E1U0hRSksyQlZNbmJGaGZwem1Ea0R1bmNQUGNsMERZSXZSc0t2U0Y?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMllITWV6bnhLTjdsNHQ4bXJRcmtaUnJick10eTlDWEF5bEV4UFE3QVNtb0R4aksyLUFVc1FuUHh3SW0xb05JaHdydHZPUkFzWXdFUWc5c2dOV3BVb2lUUXhJclNyUGlVQ25OajhrYUNRTzRSX2hYa0kxTTNIcDRjNFpwaVlteUY4cHVyWEt3ZUZxZw?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVTNkRW5nTGxQcUh5MUtNTG9TWjJIOG93MU5yQ2VfbTdmMXdoY0ZnMFBaTGVtQklNS2xSUXdnZjIzZGQ1ODlsRVVnVEp0R0tJZFZfcGNRdEk3TGFIcjBQSnFRT2dFdkZOMHllcm5DTFVJall5Rm8yZEdRek5NQmM4bjhPbnJEcmN3UVJTaEotWG5xcXgyVjJR?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiggFBVV95cUxOc1pvVkNJSzdSRlZzR3gwcFRwaUEzY3VGQVNMZTRhWHpFWHBvT1hYNVpPNlFDWS1mX18yNTFtSmJHLTFEa2ttMHFQc0RrQzY1ZG51SFVDVGpfTHhsem1WVXZaNExZekpNUWxGMkpwWUFmcWU2NXlLOENZZXBQQlJIcktR?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNc0VjVUY5emlQTFJhNG5RMjViMTZNTVpodFZEY1pTZWU2VTNaTC0yMWJ0b0R5T2o3cWdxUnNsc290UGtxYjczT1FsaTAzS1EwMjRFN2RqV3BOS1BLZXhlMC1Bb3lBQS05UmFUdHVwWHZDcWNGaWpEXzA5WE4yTDJsUWpTQzlNeERISHVF?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMikgFBVV95cUxQUEVfZTJlclVUSF9BM3JndWFzTTd6cGZXU2laaUlJQlJZcUFtaHNyLVNPcy04bGZSbWFXQko0SXNUUWIwcWNxZVd6NWVUQndLVGR0ZDNGVmlhcmRhVHdhN3dkUVhYZlNoMDlXcWw5NDRmTksyMnBqYktEbXJNelNGWGI3cmp1X0R5S1RzM3ljb0txZw?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMipgFBVV95cUxOZFp3MThMMVpjazBraW1za01PRGJ3TXZUUlBVTFdLQ2lkTHdCNGoxTkxVZlo3bEU5ZFAybXNPQ2l4aUhfNFc5OU5YMTg5Xzl4QVBuLVVwcG0zTGhoY0tUTEw2ZDVpampSQ1hwQUw3OGQ1Q0E3WFNCNFV6Nms3OV91cWVSOGlLUmczU2JlRVhrNm9iRk5ia1ozVElZR1pvdUp4WjhvQi1n?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMisAFBVV95cUxOdGJXVS1kQTE2aW8xVWdyaXFGcXBmUENsSU13N2RlSzEtdlpHX2RpSWZ1Ums1ZlhiRFBkSmJjSnhNa3ZRSEVYTlpzMzZNRFh5SEROX0oxN0dNWnZBc0dHUEFOWmdJVTBqU3RsYTdZUGJUMm9zOHBCal9wcU1SVm9BNHdzc0NBZmE3WEliOGZEYkQwMzVWRHlNRzNnQTNUamtjLVpHYjlwTnRQRzNuRkVzcg?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMisAFBVV95cUxPM3N2bUpEVGl4V3NGUHV2ZnBCSjZHM0t0X3AtR3FaUE1MQXp6Z0RrOVp2am1RZml6bU5xZ09wTXZLcU1XNEJheTJqaWYzdnRIaDBTTlhxMk4wd2hIRkZ2eFdhUEhMcHp1UjBfNWhFNU1KSUJob1NXM0U2b2NVcFdtN0sxZ3ltcFlJc2thaHAzejhmTEhMY1Q0cHZMY1BheE9JWGxETExJM3BnenZCRmwxcg?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQVl92V1ZtYktVVVFhZG54ZW1BdnpqejZhWE54ZkxnYUFKTnlnQWdOY09aYlR6THBpVWRzaWFzOGxfN2ZUSmdIR1c3ZDNTRm9lZmtacDEwSVFoWXF5Tk9mT2JBU3hPN3ZXbzdJbVZrZkZVdjBjLW9HeVRKV0dvOHZpaWIwc3VtRVFDOTNYRVptVThVZ3YyVjd3NllvVWNGaGFvTkRoUUtIczdndXRSaGsyMS1vNGZJaktRZkZ4UlIzZkE3U2dTSWJBenBKM3lLeXVKRjU0RmZlQllvU0g4RlNxWFZ0UTJfWlFhaXc?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMilwFBVV95cUxNeE41U2paelhkSTk0Ql82T0tzX0Q0NUJySDBTOWo4ZS1EQ0tyTWhvcDFIV05WQWlndE1DV3JKYUJrcHRYcU9TVzQyZXpsOC1ObnFBaHhwVUNWbm16T2NrSVhuSDZWQ3czMUs4RGZGZnQ2TVlLa1FVMml4UmU3SXFKaU5qYVR4RGM2MG9URXBhOVlhVnBNVWtF?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
       },
       "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQMFViY1RPQ3ozMEozaVlXbHQ2ZlNzekZZcDFIU2tvM1BnY0JOeTI5V1o2ZDhQN0huQkg5TXlFTHVIc1F1NVlzcm5hb05KVWtNdHpJUTQtWFZfLTUwVmk1NGF3ejZlT243cVpTMk1wc21TZ01LTTRDQ3dNMHZoaW1DZGdIaFY5LTJjVGRLMUNiRThZck95WkZtR2x5WWY0bFQtU0F6ei1FMEVmQURVWkJMNzgzNjZHcFI0bFZHUmxQNmVYdw?oc=5": {
         "text": "",
         "link": "",
         "basis": "not found",
-        "checked": "2026-12-15",
+        "checked": "2026-12-17",
         "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9lSHpRWHRLUGxvb0JNdU1UNG5xTW9fZ1FfS3k5QmFLb2pHTUZXQkp0MVVodl9ncnBRanAzMDhqWjMyVkZ5Y2UyQ3VXWWNGX3dBOXU2SzdmLV94OXJ5?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNZlRYd1dQRlFXWk9scFFwQjJNWTBDeERxb3ktd2h3WmVjdEJDWWp5eV93SGtRaFJXcXZ2d0VWdno2eU9nYzJCWWxxbGl3SDRzNHFPOXhmR1hScnp4VXdPSHA5SHhlMlBodHhGSGpzTkM5NnVRMXpVRGhUbDdsTEVvYmJqUmZkS3drT004NlhBRlZYY0RMVjhHcDlmMFVMMXFGRk95SndLaGM5WXlReHo5VVRwQUJHd2Z1aUNCWWl1RHNsbkR4Z003Qm9ORVRhY2h1dHBj?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMitgFBVV95cUxObXExMG8tMkVtUXJ1eWRYelZ4RG9ZVUNDZVZLdk9lWmFtenJPWUg3LVUwa096c1VoVkRxNXN0VFVLVnU5YjJ5MGNUdnFsR1NTbVFnMGJ6bTVReFhiTThfemZLRnBSMVR6ME1QN1RXVThPcWdlQnlkdi13bTlnRXJpanZHN2Npa3I0bHRlNTJWTVNxcm5sc3dycmExOXBmVGFydnZodXVoUWVwSGFJbzZYaDdGMjh0Zw?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPTlY4S201aDJtVUJPVW8wRU12bFhiLWU2LTZCUkotRzd1Zi1IcGpUNTF6emJ6V1M0U3ZubS1mRXpLTDRXTTVPNVFHUGNxbHlIZWZoVEpwMlZBQkJUTURIdGhaN1MxNUJ2MHNPYVYzTTdqcFVBamFIanRmMndKX0d5MDVLVFBnZ2oxWWctbjZtRnFKYnVvY2xtalpyc1lIMlhDZlZ0d1BKSDExZw?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMickFVX3lxTE11ai1XX3VMTG1za2pycHNMeGw1SnBka3FUMFRzWEo3ZjhrTTZUcktxX2FibkVJZDlSZzBhc0dtM1ZTMXNSUm1FVEpnMDFlSmpOS2wxUFJRRkFaSEozWTIxV09TeUt4NVRwYW1RTXNKODlRUQ?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMisgFBVV95cUxNVFV3dTc5cnFFbVRUa2FaNHEzTl9kS1loUzlpaGFfb090UGl3X3lhUlY4M1gzUkwwbFZvWFhKRTBVQjBOZGI3SWJweTJCSWxsOGp2MVpPdXBIbU9RdmZaMWlvczFjelZpN29rQ3haejdOYlgxSk02T0xrVDNuc3d1MkdJcEVEeHV1Tnh4MXVhU2YyeDdBZ2dxaFJ2YkVHb1pKQlJ6Q183Q2FpVGpqbXVTY0Z3?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMikAFBVV95cUxNS2FzeU96SUdWRFBFcklBc1BLOU1jRjBCZGxnb0RZblNjYnZHOFY2QkdXTmt1WTVvN0Z3YUtESXBINDVNQ1BmbDhMa1V5QjMzeEh3VFdyTkhYVUZ4MTVRRktKdHlYcHNPLUVzTmJmdURRRHFFVUgwUzJ6dWE5YW9BQUw2MGtMWkxBR2hSNDdVUzQ?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMihAFBVV95cUxPdTY0cHVSaGRuYllZZEtTQWZ3U2pJUjhtUWFrQlpPX0dMbjl4amtVN3ZTYnN1dnMwbERuTHVCUzNRcGdLSXd0Vk1WM2ZLQUFFU2tXTkJhVDVYQS0yS20xcEF4bnFuR3lraUZhWElVR0w1Y1RYQkFsb1ZQcHVhZWNLOGgydmM?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      },
-      "https://news.google.com/rss/articles/CBMicEFVX3lxTE1hQXRDUnNiYmVVX29BS2lyTnJTUjVMVWZld24xZEl5Y2VWMUp4MmhBT2Ixc2xwLVdEcDNwc1Q1V0ItamFEMzFxenZjUmNnS3k1VHFFRmVrMzRQRkhZOXhnNzhxRHh0Y0NEc3Ewc0RpNlI?oc=5": {
-        "text": "",
-        "link": "",
-        "basis": "not found",
-        "checked": "2026-12-15",
-        "sure": true
-      },
-      "https://www.colorado.gov/governor/news/governor-polis-department-local-affairs-announced-accessory-dwelling-unit-grants-build-more": {
-        "text": "STATEWIDE \u2013 The Department of Local Affairs (DOLA)\u2019s Division of Local Government (DLG) awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program (ADUG), a program that will bring more affordable homes in existing neighborhoods with a smaller footprint.",
-        "link": "https://www.colorado.gov/governor/news/governor-polis-department-local-affairs-announced-accessory-dwelling-unit-grants-build-more",
-        "basis": "release",
-        "ai": {
-          "text": "The Department of Local Affairs awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program.",
-          "from": "STATEWIDE \u2013 The Department of Local Affairs (DOLA)\u2019s Division of Local Government (DLG) awarded nearly $700,000 to six Colorado jurisdictions in the third round of the Accessory Dwelling Unit Grant Program (ADUG), a program that will bring more affordable homes in existing neighborhoods with a smaller footprint.",
-          "model": "gpt-4o-mini"
-        }
       }
     }
   }

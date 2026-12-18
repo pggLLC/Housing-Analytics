@@ -403,7 +403,7 @@
       '<p class="note">A public-data reference. Check a figure against its source before relying on it.</p></section>' +
       T.source('U.S. Census Bureau, LEHD LODES ' + meta.lodes_year + ' origin-destination file', meta.source, 'built ' + meta.generated) +
       T.source('Principal employers from local government audit filings', d.employers.meta.library, 'checked ' + d.employers.meta.as_of) +
-      T.next('Next', [{ href: '#/market', label: 'Check a market →' }, { href: '#/guide/commuters-capture', label: 'Commuters and capture rates', secondary: true }, { href: '#/places', label: 'Find a place', secondary: true }, { href: '#/opportunities', label: 'Back to Opportunities', secondary: true }]);
+      T.next('Next', [{ href: '#/market', label: 'Check a market →' }, { href: 'https://members.cohoanalytics.com/developer-research-brief.html?id=co-commuters-capture-2026', label: 'Commuters and capture rates (members) ↗', secondary: true }, { href: '#/places', label: 'Find a place', secondary: true }, { href: '#/opportunities', label: 'Back to Opportunities', secondary: true }]);
   }
 
   global.LabCommuting = { view: view, balanceCard: balanceCard, FILES: FILES, TIME_FILES: TIME_FILES, RUN_RATE: RUN_RATE, MIN_WAGE: MIN_WAGE, MIN_YEAR: MIN_YEAR, DAILY_MAX_MIN: DAILY_MAX_MIN, yearCost: yearCost, answer: answer, cost: cost, binFor: binFor, BINS: BINS, IRS_RATE: IRS_RATE, WORKDAYS: WORKDAYS };

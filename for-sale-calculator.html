@@ -1119,6 +1119,31 @@
       return !!m;
     });
     list.innerHTML = items.join('');
+    drawMix();
+  }
+  // The bedroom sizes the engine is pricing, as the full calculator's unit mix holds them (audit CP-P007, 17 Dec 2026:
+  // the note said every income limit was priced as 2-bedroom homes whatever the mix). A rent schedule from the
+  // market study replaces the grid; a tier's bedroom split replaces its one size.
+  var BR_NAME = { studio: 'studio', '1br': '1-bedroom', '2br': '2-bedroom', '3br': '3-bedroom', '4br': '4-bedroom' };
+  function drawMix() {
+    var out = document.getElementById('dcq-mix');
+    if (!out) return;
+    var grid = document.getElementById('dc-ami-rows');
+    if (!grid || grid.closest('[hidden]')) { out.textContent = ', which come from your rent schedule'; return; }
+    var parts = [];
+    Array.prototype.forEach.call(grid.querySelectorAll('select[id^="dc-br-"]'), function (sel) {
+      var pct = sel.id.slice(6), chk = document.getElementById('dc-chk-' + pct), total = document.getElementById('dc-units-' + pct);
+      if (!total || (chk && !chk.checked)) return;
+      var split = Array.prototype.map.call(grid.querySelectorAll('input[id^="dc-units-' + pct + '-"]'), function (el) {
+        var n = Number(el.value), br = el.id.slice(('dc-units-' + pct + '-').length);
+        return n > 0 && BR_NAME[br] ? Math.round(n) + ' ' + BR_NAME[br] : '';
+      }).filter(Boolean);
+      var n = Math.round(Number(total.value));
+      // Each tier's sizes stay on one line on a phone; every part is a number or a fixed size name.
+      if (split.length) parts.push('<span style="white-space:nowrap">' + pct + '%: ' + split.join(', ') + '</span>');
+      else if (n > 0 && BR_NAME[sel.value]) parts.push('<span style="white-space:nowrap">' + pct + '%: ' + n + ' ' + BR_NAME[sel.value] + '</span>');
+    });
+    out.innerHTML = parts.length ? ' (' + parts.join('; ') + ')' : '';
   }
   // What sits behind the gap: the full calculator's own sources, deal checks and notes. No figure is worked out here.
   function drawBehind() {
@@ -1179,7 +1204,7 @@
       '<div id="dcq-notes-wrap" hidden><p class="dcq-sum">Worth knowing</p><ul id="dcq-notes"></ul></div></div>' +
       '<h3>Standard assumptions in this quick estimate</h3>' +
       '<ul id="dcq-list"></ul>' +
-      '<p>Costs follow the example budget’s split, operating costs use the calculator’s standard lines, and each income limit is priced as 2-bedroom homes unless you change it. Change any of these in the full calculator.</p>' +
+      '<p>Costs follow the example budget’s split, operating costs use the calculator’s standard lines, and each income limit is priced at the bedroom sizes set above<span id="dcq-mix"></span>. Change any of these in the full calculator.</p>' +
       '<button type="button" class="dcq-btn" aria-controls="dealCalcMount"></button>';
     quick.parentNode.insertBefore(box, quick.nextSibling);
     list = box.querySelector('#dcq-list');

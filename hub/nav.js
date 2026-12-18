@@ -27,7 +27,7 @@
           { label: 'Local incentives', lab: '#/places/incentives', desc: 'Which housing tools each county and town has adopted.' }] },
         { label: 'Starting a housing authority', lab: '#/guide/housing-authority', desc: 'How a Colorado town or county creates one.' },
         { label: 'Homes at risk', lab: '#/opportunity/preservation', desc: 'Affordable homes whose restrictions end, and when.', also: [
-          { draft: true, label: 'Preservation in Colorado', lab: '#/guide/preservation', desc: 'Right to buy, park sales and money to keep homes affordable.' }] }] },
+          { held: true, label: 'Preservation in Colorado', lab: '#/guide/preservation', desc: 'Right to buy, park sales and money to keep homes affordable.' }] }] },
       { title: 'Across Colorado', about: 'How places compare, and the state picture.', items: [
         { members: true, label: 'Compare places', lab: '#/places/ranking', desc: 'Places ranked on need, or two to six side by side.', also: [
           { label: 'Compare 2–6 places', lab: '#/places/compare', desc: 'Two to six places side by side, figure by figure.' }] },
@@ -92,7 +92,6 @@
       { title: 'Research and data', about: 'Briefs and papers, methods, and every data file.', items: [
         { label: 'Data and methods', lab: '#/data', desc: 'Every data file, method and check, on one page.' },
         { label: 'Research library', lab: '#/research', desc: 'Every paper, brief and guide in one list: search, sort and filter.', also: [
-          { draft: true, label: 'Commuters and capture rates', lab: '#/guide/commuters-capture', desc: 'How workers who drive in can widen a rental’s market, and the proof CHFA asks for.' },
           { label: 'Middle-income rental', lab: '#/middle-income', desc: 'The middle-income credit, Prop 123 Equity and town deed restrictions: who each serves.' },
           { label: 'White paper', lab: '#/guide/white-paper', desc: 'Deciding about housing with public data.' },
           { label: 'Working paper', lab: '#/guide/working-paper', desc: 'What building a public housing-data system taught.' }] },
@@ -180,8 +179,11 @@
       { label: 'Filing kit requests', mem: 'developer-kit-requests.html', desc: 'Towns that asked for the filing kit' }] }];
   var MEMBERS_MENU = { id: 'members', title: 'Members', question: 'Your member tools', summary: 'Site and deal checks, CHFA applications, rounds, town work and research.', views: [], groups: MEMBER_GROUPS };
   // A guide still in draft (site/guides/<slug>.json has no public page yet) shows in the lab only. The public site has
-  // no page for it, so its link opened nothing there (paul's site sweep, 15 Nov 2026).
-  if (global.LAB_PORT) MENUS.forEach(function (m) { m.groups.forEach(function (g) { g.items = g.items.filter(function (it) { return !it.draft; }); g.items.forEach(function (it) { if (it.also) it.also = it.also.filter(function (x) { return !x.draft; }); }); }); });
+  // no page for it, so its link opened nothing there (paul's site sweep, 15 Nov 2026). A held item has its public page
+  // but stays out of the public menu while the menus are frozen (paul, 6 Dec 2026: no menu changes until a new
+  // visitor tests five tasks); the page is reached from its links and the guides list until then.
+  var hidden = function (it) { return it.draft || it.held; };
+  if (global.LAB_PORT) MENUS.forEach(function (m) { m.groups.forEach(function (g) { g.items = g.items.filter(function (it) { return !hidden(it); }); g.items.forEach(function (it) { if (it.also) it.also = it.also.filter(function (x) { return !hidden(x); }); }); }); });
 
   var esc = function (s) { return global.LabShell.esc(s); };
   // One quiet cue for a member tool (paul, 4 Dec 2026, "gentle ... subtle, but clear"; he picked the quiet word tag):

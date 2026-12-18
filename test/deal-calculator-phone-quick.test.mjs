@@ -74,6 +74,12 @@ const state = (tab) => tab.evaluate(() => {
       const e = document.getElementById(id); return [id, e.options[e.selectedIndex].textContent.replace(/\s+/g, ' ').trim()];
     })),
     opex: ([...document.querySelectorAll('#dc-checks-list li[data-check]')].map((li) => /Operating cost per home/i.test(li.textContent) && /This deal: (\$[\d,]+)/.exec(li.textContent)).find(Boolean) || [])[1] || null,
+    mix: t('dcq-mix'),
+    // The tiers in use and each one's bedroom size, as the full calculator's unit mix holds them.
+    tiers: [...document.querySelectorAll('#dc-ami-rows select[id^="dc-br-"]')].map((sel) => {
+      const pct = sel.id.slice(6), chk = document.getElementById('dc-chk-' + pct), n = Number((document.getElementById('dc-units-' + pct) || {}).value);
+      return (!chk || chk.checked) && n > 0 ? [pct, n, sel.value] : null;
+    }).filter(Boolean),
     sources: t('dcq-sources'), checksSum: t('dcq-checks-sum'), summary: t('dc-checks-summary'),
     listed: document.querySelectorAll('#dcq-checks li').length,
     notPass: document.querySelectorAll('#dc-checks-list li[data-status]:not([data-status="pass"])').length,
@@ -108,6 +114,9 @@ try {
   ok(s.checksSum === s.summary && /^Deal checks:/.test(s.summary), `deal-check summary ${s.checksSum} is not the calculator's ${s.summary}`);
   ok(s.listed === s.notPass && s.listed > 0, `${s.listed} checks listed, the calculator has ${s.notPass} that do not pass`);
   ok(!s.kept.length, 'quick mode hides save, share or export: ' + s.kept.join(', '));
+  // Audit CP-P007: the assumptions name the bedroom sizes the engine prices, not "2-bedroom" whatever the mix.
+  const BR = { studio: 'studio', '1br': '1-bedroom', '2br': '2-bedroom', '3br': '3-bedroom', '4br': '4-bedroom' };
+  ok(s.tiers.length > 0 && s.tiers.every(([pct, n, br]) => s.mix.includes(pct + '%: ' + n + ' ' + BR[br])), `the mix line ${s.mix} does not match the unit mix ${JSON.stringify(s.tiers)}`);
   ok(s.sw <= 390, 'the quick estimate scrolls sideways (' + s.sw + ')');
 
   // An edit in the quick answers moves both gaps together.
@@ -123,6 +132,8 @@ try {
   ok(s.hiddenFull === 0 && s.inert === 0, `after one tap ${s.hiddenFull} blocks stay hidden and ${s.inert} inert`);
   // An edit made there shows in the assumptions on the way back.
   await setInput(tab, 'dc-rate', '7.25'); await setInput(tab, 'dc-equity-price', '0.88');
+  const firstTier = s.tiers[0][0];
+  await setInput(tab, 'dc-br-' + firstTier, '3br');
   await setInput(tab, 'dc-boost-designation', 'qct'); await setInput(tab, 'dc-tax-exempt', '50'); await setInput(tab, 'dc-op-utilities', '1600');
   await tab.waitForTimeout(1500);
   await tab.click('.dcq-btn'); await tab.waitForTimeout(600);
@@ -130,6 +141,7 @@ try {
   ok(s.quick && s.list.some((l) => /First mortgage rate: 7\.25%/.test(l)) && s.list.some((l) => /Credit price: \$0\.88/.test(l)),
     'the assumptions do not follow an edit in the full calculator: ' + s.list.join(' | '));
   ok(s.quickGap === s.gap, `after full-calculator edits the gaps differ (${s.quickGap}, ${s.gap})`);
+  ok(s.mix.includes(firstTier + '%: ') && s.mix.includes('3-bedroom'), 'the mix line does not follow a bedroom change: ' + s.mix);
   ok(s.chosen['dc-boost-designation'] !== 'No boost' && s.chosen['dc-tax-exempt'] !== 'None (0%)' && s.opex !== '$6,300', 'the edits did not reach the calculator');
   derived(s).forEach(([k, v]) => ok(s.list.some((l) => l.startsWith(k) && l.endsWith(': ' + v) || l.startsWith(k) && l.includes(': ' + v + ' ')),
     `after an edit, assumption "${k}" does not show the calculator's ${v}: ${s.list.join(' | ')}`));

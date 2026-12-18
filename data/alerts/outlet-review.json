@@ -1,12 +1,12 @@
 {
   "meta": {
-    "generated": "2026-12-16T01:35:32Z",
+    "generated": "2026-12-17T10:14:21Z",
     "method": "Housing News publishers not in data/alerts/outlet-register.json. Their stories show with an \"Unverified outlet\" tag until the outlet is ticked in the \"Outlets to review\" issue.",
     "week": {
-      "since": "2026-12-10",
-      "checked": 39,
-      "unverified": 7,
-      "weak": 2
+      "since": "2026-12-11",
+      "checked": 46,
+      "unverified": 6,
+      "weak": 1
     }
   },
   "outlets": [
@@ -65,10 +65,10 @@
       "first_listed": "2026-12-15"
     },
     {
-      "id": "5be7e113d9",
-      "name": "The Detroit News",
+      "id": "28a62bf804",
+      "name": "Milwaukee Journal Sentinel",
       "domains": [
-        "detroitnews.com"
+        "jsonline.com"
       ],
       "stories": 1,
       "first_seen": "2026-12-14",
@@ -76,11 +76,11 @@
       "headlines": [
         {
           "title": "The Thayer Group Releases Cooper Thayer’s 2027 Colorado Housing Market Forecast",
-          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPcjl1RXJiaWZjRjVJdXRJdjBVUkFxNE9tVVY2RnBLdUY4eW9QU1pjTDNBSkxKRGdMXzFCT3loeTVFVjhkanJHVmNrSU1hYl9OMnNVcDBPa0hMbXBkeXpJRHhBcFdWS0M1c3lGQmotaDZCVm9TYXFBTHljZ3Y3bm9IdzY4clBjSldJQVpTQ2U4NEsxRlJBYTlRdmFTUE1DcE5mMUlJNnFoOXZKa2MyYzFaMFlmYmlZSmRpVVJGdklLaVd3YU9rUzVBTk5IakhEYWc?oc=5",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSndGamV1dFp3aXdCeVBLM1lfMU5uMEZldWxObjNSZVJlcEc2WGxBOHQ2WnRDcUd2aFRUOEh3WFptVWZZbFdycE9yNTctMktDa2xmdWROdWVMWWIzZjg2OUMwa0ZFQjh3dTc5SVVDc1FFSVpSU09LLXo5UFY0MEZXbU5MN2FnTzZ1NGZJY2dwSEk5Q3cyaDk2dnpSYVdRZ2dxOVJxM2RZWWxQRFQ4Nkg4YWdvMlJhSXg5MnRXZVVvSTREQ2dJeDExejNFWQ?oc=5",
           "date": "2026-12-14"
         }
       ],
-      "first_listed": "2026-12-14"
+      "first_listed": "2026-12-17"
     },
     {
       "id": "5efa3bdbd9",
@@ -725,6 +725,24 @@
       "first_listed": "2026-11-20"
     },
     {
+      "id": "dfe07acf99",
+      "name": "City and County of Denver",
+      "domains": [
+        "denvergov.org"
+      ],
+      "stories": 1,
+      "first_seen": "2026-11-05",
+      "last_seen": "2026-11-05",
+      "headlines": [
+        {
+          "title": "Denver’s Affordable Housing Fund Celebrates 10-Year Anniversary",
+          "link": "https://news.google.com/rss/articles/CBMixgJBVV95cUxNbVRiM1J6NkQ0QnhPdV94RjB4OExjVEpWQTVaSC1WTV9qVEJBRm9LSzVjazd2bjhTVzBfc1FCMFlseERMQm4wcEtTd0hsLTVCbmlUbkVoR3BYOGdfM0p2VXQxRWxRZzNqTElqRGlKZ3B6c0VZUjNFQVlmc1FmYUtaWXhKWV96YklWbnFteDh0UTNRZ1ZVS1VKbWtzay1xSEUxc09ubEYzQ05Dc0Q3YWwzZkt1ZTRMRW00UFRTUXBUOVlRN1NDSlNqU2tyVXVPZVZ2LTdkVVZaTEI2YWZjb1pBaEJYVUZ3dUFGbXBoZGl3ZHlkQTRGbnpSbW92SmFnRURMaUtLd0dvVFVVbi1mUnU1dUtEZko5c0dkVjNsbHp0NzlPUmExSHpYZlRPUTJ3bEEwSEJ0RHdoSFlmQUNfRXRJdWJFaUhTZw?oc=5",
+          "date": "2026-11-05"
+        }
+      ],
+      "first_listed": "2026-12-17"
+    },
+    {
       "id": "1eb9801a47",
       "name": "Nixon Peabody",
       "domains": [
@@ -849,6 +867,24 @@
         }
       ],
       "first_listed": "2026-11-20"
+    },
+    {
+      "id": "ac244dd674",
+      "name": "Mansion Global",
+      "domains": [
+        "mansionglobal.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-09-29",
+      "last_seen": "2026-09-29",
+      "headlines": [
+        {
+          "title": "An Investor’s Ski-in, Ski-out Retreat in Steamboat Springs, Colorado, Lists for $20 Million",
+          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNS2wtcU9DNnQwckl5SW1JQ1dtekx2RUNVUHVWd2tZeUViN0Z0dnRYYXNnLXNVRm0wR3c4elhSZlZ6NTBWY3o1RGo0ZkRaX3hkSi1FMkFGd3d6UlRjUkRrWUhoT3JGcWdncWVsVjhCX1dqNW5Ua0JsNkw0eGtFOWJoOHVmT1ZuTkk4WXpJWTB5eEJ4MEJnQmplTTBBcHpYOURJSnk2WExpWUd6LW5tLW5hMTZIT09sR3ZHdnd4R0NSd0tXMVUwakNvU2pKQzRYVE3SAdQBQVVfeXFMT2ZOeGpyeV9hZjNwUkRoSUFlMGJMazNCWkdwYmtOaHhWdld6a1Ixd0V2LUFpWXhTWmNuOGJtR2lhVVIzVlV5ZTA0RDNLd2tkWGY0VFNMNmh1dXIxcGFPdE1HOEVhNGEtRlFSZ1dNRUdFeU10SzZzWXhGNnI4UWZMc3hrd2V1dmFxai14RUxydXJvQnJWaXFnLWx2S2xhZl9oV3VJMUxNRV9SaVFUNVFDSHd1UHRXdVhRbkkwMnV4Nll4ODZjVGZFMUZWNDloeG92MmhTQzc?oc=5",
+          "date": "2026-09-29"
+        }
+      ],
+      "first_listed": "2026-12-17"
     },
     {
       "id": "ef9814d69f",
