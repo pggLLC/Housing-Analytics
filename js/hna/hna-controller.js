@@ -3140,7 +3140,7 @@
     if (!rec) { host.hidden = true; return; }
     const fmt = (v) => window.HNAUtils.fmtNum(Math.round(v));
     const homes = (v) => (v === null ? 'Not available'
-      : v < 0 ? 'Surplus of ' + fmt(Math.abs(v)) + ' homes' : fmt(v) + ' homes');
+      : v < 0 ? fmt(Math.abs(v)) + ' fewer homes than today' : fmt(v) + ' homes');
     const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
 
     host.appendChild(el('h3', 'How the need figures fit together', 'hna-recon-title'));

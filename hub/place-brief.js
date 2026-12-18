@@ -34,7 +34,7 @@
     var opt = function (f) { return getJson(f).catch(function () { return null; }); };
     Promise.all([hna, getJson('data/hna/projections/' + g + '.json'), getJson('data/co_ami_gap_by_county.json'),
       opt('data/hna/vacancy-status.json'), opt('data/hna/chas_affordability_gap.json'), opt('data/hna/lihtc/' + g + '.json'),
-      opt('data/hna/workforce-need.json'), opt('data/market/co-construction-labor-cost.json')]).then(function (r) {
+      opt('data/hna/workforce-need.json'), opt('data/market/co-construction-labor-cost.json'), opt('data/hna/permits.json')]).then(function (r) {
       c.digest = r[0][0]; c.summary = r[0][1]; c.proj = r[1];
       c.vac = r[3] && r[3].geographies ? r[3].geographies[g] || null : null;
       c.chas = r[4] && r[4].counties ? r[4].counties[g] || null : null;
@@ -42,6 +42,8 @@
       // Jobs beside the 10-year count (paul 15 Dec 2026): LODES jobs by worker age and BLS JOLTS's Colorado openings rate.
       c.wf = r[6] && r[6].counties ? r[6].counties[g] || null : null;
       c.labor = r[7] || null;
+      // Homes permitted since the survey, to carry today's shortage to 2026 (methods doc item 1).
+      c.permits = r[8] && r[8].years && r[8].counties && r[8].counties[g] ? { years: r[8].years, units: r[8].counties[g].units_total } : null;
       var cs = r[2].counties; cs = Array.isArray(cs) ? cs : Object.keys(cs).map(function (k) { return cs[k]; });
       c.gap = cs.filter(function (x) { return x.fips === g; })[0] || null;
       c.ready = true; Shell.render();
@@ -126,7 +128,7 @@
     var D = global.LabHnaDola, ts = hn.tenure_split || {};
     var T = D && D.tenYear && grow10 != null ? D.tenYear({ series: ts.incremental_units_needed_tenure_adjusted, baseYear: c.proj.baseYear,
       replacement: (hn.replacement || {}).cumulative_units, ownerShare: ts.owner_share, profile: a, vac: c.vac, chas: c.chas,
-      credits: c.credits ? D.rentLimitsEnding(c.credits, null, 2026, 2036) : null, from: 2026, to: 2036 }) : null;
+      credits: c.credits ? D.rentLimitsEnding(c.credits, null, 2026, 2036) : null, permits: c.permits, from: 2026, to: 2036 }) : null;
     if (T && !T.parts.growth) T = null;
     S.dola = '<a href="' + DOLA_GUIDE + '">DOLA Housing Needs Assessment Guide, pp. 42–46</a>';
     S.chfa = '<a href="' + CHFA_URL + '">CHFA tax credit properties</a>';
@@ -201,8 +203,14 @@
     var tenList = function () {
       var P = T.parts, li = [];
       if (!P.growth.decline) li.push(num(P.growth.total) + ' for ' + hhTxt + 'new households, with room for people to move: ' + num(P.growth.renter) + ' rentals and ' + num(P.growth.owner) + ' owner homes.');
-      if (P.shortToday) li.push(num(P.shortToday.total) + ' short today: one home for every two overcrowded homes (' + num(P.shortToday.crowded) + '), plus ' + num(P.shortToday.total - P.shortToday.crowded) +
-        ' to bring vacancy to 5% for rent and 2% for sale, seasonal homes left out. This is DOLA’s catch-up (' + S.dola + ').');
+      if (P.shortToday) {
+        var st = P.shortToday, cr = st.carried, vacN = st.survey.total - st.crowded;
+        li.push(num(st.total) + ' short today' + (cr ? ', carried to ' + cr.to : '') + ': the 2020–2024 survey finds ' + num(st.survey.total) + ', one home for every two overcrowded homes (' + num(st.crowded) + '), plus ' + num(vacN) +
+          ' to bring vacancy to 5% for rent and 2% for sale, seasonal homes left out. This is DOLA’s catch-up (' + S.dola + ').' +
+          (st.ownVacancyRange ? ' The for-sale part, ' + num(Math.min(st.ownVacancy, vacN)) + ', could be ' + num(st.ownVacancyRange[0]) + ' to ' + num(st.ownVacancyRange[1]) + ': the Census count of homes for sale has a wide margin (' + S.acs + ').' : '') +
+          (cr ? ' Carried to ' + cr.to + ': ' + (cr.fell ? 'the forecast loses households in ' + cr.surveyYear + '–' + cr.to + ', which frees no homes for those short today' : num(cr.grew) + ' more homes the forecast needs for ' + cr.surveyYear + '–' + cr.to) + ', less ' + num(cr.built) + ' permitted in ' + cr.surveyYear + '–' + (cr.to - 1) + ' (<a href="https://www.census.gov/construction/bps/">Census Building Permits Survey</a>)' + (cr.lost ? ', of which ' + num(cr.lost) + ' only replace homes lost to age and ease nothing' : '') + '.'
+            : ' It stands for the survey years: no permit count here carries it to 2026.'));
+      }
       if (P.wearOut) li.push(num(P.wearOut.total) + ' to replace homes that wear out or are torn down.');
       if (P.rentLimits) li.push(P.rentLimits.total > 0
         ? num(P.rentLimits.total) + ' tax credit rentals whose rent limits may end. They reach 30 years after opening (HUD’s placed-in-service year) between 2026 and 2036, the usual earliest end (15 years of compliance plus 15 of extended use). Many Colorado agreements run longer, so this is the most that could end. Keeping them affordable usually costs less than building new (' + S.chfa + ').'

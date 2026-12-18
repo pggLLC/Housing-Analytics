@@ -2094,7 +2094,7 @@
       });
     };
     var got = await Promise.all([get('data/hna/projections/' + g + '.json'), get('data/hna/summary/' + g + '.json'), _loadGapFiles(),
-      get('data/hna/vacancy-status.json'), get('data/hna/chas_affordability_gap.json'), get('data/hna/lihtc/' + g + '.json'), dola()]);
+      get('data/hna/vacancy-status.json'), get('data/hna/chas_affordability_gap.json'), get('data/hna/lihtc/' + g + '.json'), dola(), get('data/hna/permits.json')]);
     var proj = got[0], summ = got[1], gr = _gapRecordFor(g, got[2] || undefined);
     var fin = function (x) { return typeof x === 'number' && isFinite(x); };
     var num = function (n) { return fin(n) ? Math.round(n).toLocaleString('en-US') : '—'; };
@@ -2115,10 +2115,12 @@
     var D = got[6], ts = hn.tenure_split || {}, T = null;
     if (D && grow10 != null) {
       var vacF = got[3], chasF = got[4], lih = got[5];
+      // Today's shortage is carried to 2026 with the county's 2024–2025 permits, as on the page (hub/place-brief.js).
+      var pf = got[7], permits = pf && pf.years && pf.counties && pf.counties[g] ? { years: pf.years, units: pf.counties[g].units_total } : null;
       T = D.tenYear({ series: ts.incremental_units_needed_tenure_adjusted, baseYear: proj && proj.baseYear, replacement: (hn.replacement || {}).cumulative_units,
         ownerShare: ts.owner_share, profile: acs, vac: vacF && vacF.geographies ? vacF.geographies[g] || null : null,
         chas: chasF && chasF.counties ? chasF.counties[g] || null : null,
-        credits: lih && lih.features ? D.rentLimitsEnding(lih.features, null, 2026, 2036) : null, from: 2026, to: 2036 });
+        credits: lih && lih.features ? D.rentLimitsEnding(lih.features, null, 2026, 2036) : null, permits: permits, from: 2026, to: 2036 });
       if (T && !T.parts.growth) T = null;
     }
     if (T) {
