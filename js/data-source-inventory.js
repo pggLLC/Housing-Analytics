@@ -1000,7 +1000,7 @@
       provider: 'Internal / DOLA',
       url: null,
       localFile: 'data/hna/projections/',
-      lastUpdated: '2026-12-13',
+      lastUpdated: '2026-12-18',
       updateFrequency: 'Annual',
       maxAgeDays: 400,
       geoUnit: 'County / Municipality',
