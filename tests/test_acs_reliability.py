@@ -365,3 +365,23 @@ def test_a_fresh_one_year_vintage_does_not_wait_on_its_five_year():
     with pytest.raises(SystemExit):
         mod.build(sums, 2025, key="",
                   getter=fake_getter(tables, missing={(2025, "acs5"), (2025, "acs1")}))
+
+
+def test_committed_file_has_no_margin_for_a_figure_the_summary_does_not_store():
+    """Codex CX-54 (audit, 17 Dec 2026): Cope's income read "Not published" on the card while the margins fold
+    still showed a 2023 figure, because this file was not rebuilt after the summaries dropped it."""
+    out = ROOT / "data" / "hna" / "acs-reliability.json"
+    if not out.exists():
+        return
+    doc = json.loads(out.read_text())
+    stale = []
+    for p in (ROOT / "data" / "hna" / "summary").glob("*.json"):
+        if not p.stem.isdigit() or p.stem not in doc["geos"]:
+            continue
+        prof = json.loads(p.read_text()).get("acsProfile") or {}
+        for var in mod.PROFILE_VARS:
+            if var in prof and prof[var] is None:
+                e = doc["geos"][p.stem].get(var)
+                if e and e.get("e") is not None:
+                    stale.append(f"{p.stem} {var}")
+    assert not stale, f"margins kept for figures the summary does not store: {stale[:10]}"
