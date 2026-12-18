@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-18T13:48:00.434161Z",
+  "generated": "2026-12-18T14:06:20.331097Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 1025889
+      "bytes": 1027005
     },
     "data/_qa-status.json": {
       "featureCount": 0,
@@ -5064,7 +5064,17 @@
     "data/hna/local-resources.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 186194
+      "bytes": 145667
+    },
+    "data/hna/local-studies-additions.json": {
+      "featureCount": 0,
+      "placeholder": false,
+      "bytes": 3685
+    },
+    "data/hna/local-studies.json": {
+      "featureCount": 0,
+      "placeholder": false,
+      "bytes": 71976
     },
     "data/hna/ownership-need.json": {
       "featureCount": 0,

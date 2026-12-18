@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-18T13:18:40.979Z",
+    "generated_at": "2026-12-18T14:06:17.180Z",
     "root": "data/",
-    "file_count": 2031,
-    "total_size_bytes": 252834153,
+    "file_count": 2033,
+    "total_size_bytes": 252869287,
     "kinds": {
-      "json": 1982,
+      "json": 1984,
       "geojson": 35,
       "csv": 14
     }
@@ -724,7 +724,7 @@
       "path": "audit/quarantine-candidates.json",
       "kind": "json",
       "size_bytes": 483,
-      "mtime": "2026-12-18T13:18:35.818Z",
+      "mtime": "2026-12-18T14:06:13.952Z",
       "shape": "object",
       "keys": [
         "generated_at",
@@ -6662,7 +6662,7 @@
       "path": "discovery-reports/latest.json",
       "kind": "json",
       "size_bytes": 311870,
-      "mtime": "2026-12-17T21:35:34.309Z",
+      "mtime": "2026-12-18T14:04:47.501Z",
       "shape": "object",
       "keys": [
         "scanTimestamp",
@@ -22576,7 +22576,7 @@
       "path": "hna/local-resources-candidates.json",
       "kind": "json",
       "size_bytes": 6703,
-      "mtime": "2026-12-12T18:32:54.217Z",
+      "mtime": "2026-12-18T14:04:47.571Z",
       "shape": "object",
       "keys": [
         "generatedAt",
@@ -22599,8 +22599,8 @@
     {
       "path": "hna/local-resources.json",
       "kind": "json",
-      "size_bytes": 186194,
-      "mtime": "2026-11-09T04:52:25.821Z",
+      "size_bytes": 145667,
+      "mtime": "2026-12-18T14:04:47.571Z",
       "shape": "object",
       "keys": [
         "state:08",
@@ -22618,10 +22618,62 @@
         "county:08014",
         "county:08015"
       ],
-      "key_count": 150,
+      "key_count": 149,
       "primary_array_key": null,
       "primary_array_length": null,
       "primary_array_first_keys": null
+    },
+    {
+      "path": "hna/local-studies-additions.json",
+      "kind": "json",
+      "size_bytes": 3685,
+      "mtime": "2026-12-18T14:04:47.571Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "documents"
+      ],
+      "key_count": 2,
+      "primary_array_key": "documents",
+      "primary_array_length": 5,
+      "primary_array_first_keys": [
+        "id",
+        "kind",
+        "status",
+        "title",
+        "client",
+        "date",
+        "date_note",
+        "url",
+        "covers",
+        "source",
+        "checked",
+        "replaces_url"
+      ]
+    },
+    {
+      "path": "hna/local-studies.json",
+      "kind": "json",
+      "size_bytes": 71976,
+      "mtime": "2026-12-18T14:04:47.571Z",
+      "shape": "object",
+      "keys": [
+        "meta",
+        "documents",
+        "organizations"
+      ],
+      "key_count": 3,
+      "primary_array_key": "organizations",
+      "primary_array_length": 153,
+      "primary_array_first_keys": [
+        "name",
+        "kind",
+        "serves",
+        "role",
+        "url",
+        "checked",
+        "checked_note"
+      ]
     },
     {
       "path": "hna/ownership-need.json",
@@ -37415,7 +37467,7 @@
       "path": "manifest.json",
       "kind": "json",
       "size_bytes": 258093,
-      "mtime": "2026-12-18T13:17:34.642Z",
+      "mtime": "2026-12-18T14:05:46.404Z",
       "shape": "object",
       "keys": [
         "generated",
@@ -39717,7 +39769,7 @@
       "path": "paper/figures.json",
       "kind": "json",
       "size_bytes": 16275,
-      "mtime": "2026-12-18T13:18:38.244Z",
+      "mtime": "2026-12-18T14:06:15.576Z",
       "shape": "object",
       "keys": [
         "generated_from_commit",
@@ -39741,7 +39793,7 @@
       "path": "paper/model-parameters.json",
       "kind": "json",
       "size_bytes": 6275,
-      "mtime": "2026-12-18T13:18:37.695Z",
+      "mtime": "2026-12-18T14:06:15.213Z",
       "shape": "object",
       "keys": [
         "extracted_at_commit",

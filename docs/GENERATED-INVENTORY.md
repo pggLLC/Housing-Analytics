@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-18T13:17:54.517Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-18T14:05:46.445Z. Do not edit by hand.
 
 ---
 
@@ -99,7 +99,7 @@
 
 ## Data Files (`data/**/*.json`)
 
-1983 JSON files found.
+1985 JSON files found.
 
 | File | Size | Valid JSON | Notes |
 |------|------|-----------|-------|
@@ -1105,7 +1105,9 @@
 | `data/hna/local-hna-comparisons.json` | 6.6 KB | ✅ | — |
 | `data/hna/local-notes.json` | 751 B | ✅ | — |
 | `data/hna/local-resources-candidates.json` | 6.5 KB | ✅ | — |
-| `data/hna/local-resources.json` | 181.8 KB | ✅ | — |
+| `data/hna/local-resources.json` | 142.3 KB | ✅ | — |
+| `data/hna/local-studies-additions.json` | 3.6 KB | ✅ | — |
+| `data/hna/local-studies.json` | 70.3 KB | ✅ | — |
 | `data/hna/ownership-need.json` | 798.6 KB | ✅ | — |
 | `data/hna/permits.json` | 270.2 KB | ✅ | — |
 | `data/hna/place-chas-coverage-stats.json` | 11.7 KB | ✅ | — |
@@ -2091,7 +2093,7 @@
 
 ## Test Files
 
-818 test files found.
+820 test files found.
 
 | File | Size |
 |------|------|
@@ -2169,7 +2171,7 @@
 | `test/chfa-rent-limits.test.js` | 11.4 KB |
 | `test/chfa-round-two-brief.test.mjs` | 7.4 KB |
 | `test/chrome-working-place.test.mjs` | 5.3 KB |
-| `test/ci-suite.txt` | 14.3 KB |
+| `test/ci-suite.txt` | 14.4 KB |
 | `test/ci-tools-are-declared.test.mjs` | 9.3 KB |
 | `test/ci-verifies-bot-commits.test.js` | 5.8 KB |
 | `test/co-construction-labor-cost.test.js` | 16.2 KB |
@@ -2536,6 +2538,7 @@
 | `test/local-players.test.mjs` | 7.2 KB |
 | `test/local-resources-discovery.test.js` | 8.0 KB |
 | `test/local-resources-entry-completeness.test.js` | 3.3 KB |
+| `test/local-studies.test.mjs` | 7.4 KB |
 | `test/lodes-tract-od.test.js` | 8.9 KB |
 | `test/map-container-resize.test.js` | 3.1 KB |
 | `test/market-construction.test.js` | 6.5 KB |
@@ -2794,6 +2797,7 @@
 | `test/unwired-suite.test.js` | 10.7 KB |
 | `test/upstream-vintage-watch.test.mjs` | 14.2 KB |
 | `test/url-health-policy.test.mjs` | 13.9 KB |
+| `test/url-health-rolling.test.mjs` | 4.5 KB |
 | `test/utility-allowance-absence.test.mjs` | 11.2 KB |
 | `test/utility-allowance-basis.test.js` | 19.3 KB |
 | `test/vacancy-tax-brief.test.mjs` | 9.1 KB |
@@ -3003,7 +3007,7 @@
 | `.github/workflows/triage-open-issues.yml` | 21.9 KB |
 | `.github/workflows/update-co-housing-costs.yml` | 7.4 KB |
 | `.github/workflows/upstream-vintage-watch.yml` | 8.8 KB |
-| `.github/workflows/url-health-weekly.yml` | 5.1 KB |
+| `.github/workflows/url-health-weekly.yml` | 6.9 KB |
 | `.github/workflows/ux-pass.yml` | 2.2 KB |
 | `.github/workflows/weekly_housing_brief.yml` | 15.5 KB |
 | `.github/workflows/workflow-comment-trigger.yml` | 3.4 KB |
