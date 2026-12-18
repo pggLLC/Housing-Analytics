@@ -641,7 +641,7 @@
       fold('fc-likely', 'Most-likely case and the loan rate', X.mostLikely(d, inputs, r) + X.rateGrid(inputs, r)) +
       fold('fc-su', 'Sources and uses', X.sourcesUses(r)) +
       fold('fc-loans', 'Loans', X.loanTable(r)) +
-      fold('fc-doh', 'Division of Housing sections', DOH ? DOH.sections(r, d.fields) : '') +
+      fold('fc-doh', 'Division of Housing sections', DOH ? DOH.sections(r, d.fields, inputs.fields, p.jurisdiction && p.jurisdiction.name) : '') +
       fold('fc-stress', 'Stress cases and sliders: ' + X.combinedLabel(inputs.constants),
         '<h2>Stress case settings</h2><p class="note">How far each stress case moves rent, vacancy and operating cost. These are screening settings, not a lender’s or CHFA’s required cases.</p>' +
         c.fieldGrid(d, 'stressconst') + '<div class="actions"><button type="button" class="button-link secondary" data-action="reset-stress-settings">Reset to the Deal Calculator’s defaults</button></div>' +

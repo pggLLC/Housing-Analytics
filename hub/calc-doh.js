@@ -207,11 +207,12 @@
 
   // The three views for one result, and what they were drawn from (for the checks).
   var last = null;
-  function sections(r, fields) {
+  // engineFields: what the engine ran on (the deal file's inputs); placeName: the deal's place, for the CSV.
+  function sections(r, fields, engineFields, placeName) {
     var s = financing(r, fields);
     if (!s) return '';
     var d = schedules(r, s);
-    last = { result: r, financing: s, schedules: d };
+    last = { result: r, financing: s, schedules: d, fields: engineFields || fields || {}, placeName: placeName || '' };
     return financingSection(s) + activitySection(d.sourcesByActivity) + fifteenSection(d.fifteenYear) + exportButton();
   }
 
@@ -292,11 +293,47 @@
     }
     return records;
   }
+  // The live page's contextRows (HA #3410, audit CP-J01): before the results, the place, the deal type, when the file
+  // was made, the link, every input, then the dated sources. This page does not build the live page's source list
+  // (that reads the live page's provenance registry), so the file says so in a source.unavailable row.
+  var SOURCES_NOT_IN_FILE = 'This page does not list its sources in the file yet; each source is shown beside its input on the page.';
+  function reportPlace(doc) {
+    var sel = doc && doc.getElementById && doc.getElementById('dc-county-select');
+    var t = sel && sel.selectedIndex > 0 && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
+    var county = t ? t.split(/\s+[-\u2013\u2014]\s+/)[0] : '';
+    return county || 'the selected county';
+  }
+  function contextRows(ctx) {
+    var doc = ctx.document || (global.document || null);
+    var sel = doc && doc.getElementById && doc.getElementById('dc-county-select');
+    // The live page reads its county select; this page has none, so it carries the deal's county and place name.
+    var county = sel && sel.selectedIndex > 0 ? sel.value : (sel ? '' : String(ctx.inputs['county-select'] || ''));
+    var place = sel ? reportPlace(doc) : (county ? ctx.placeName || county : 'the selected county');
+    var rows = [
+      ['context.place', county, place, county ? '' : 'No county picked.'],
+      ['context.dealType', ctx.dealMode, ctx.dealMode === 'ownership' ? 'For-sale ownership deal' : 'Rental (LIHTC) deal', ''],
+      ['context.exportedAt', ctx.exportedAt, new Date(ctx.exportedAt).toLocaleString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }), ''],
+      ['context.link', ctx.url, 'Opens this deal in the calculator', '']
+    ];
+    Object.keys(ctx.inputs).forEach(function (key) {
+      var el = doc && doc.getElementById && doc.getElementById('dc-' + key), shown = '';
+      if (el && el.tagName === 'SELECT' && el.selectedIndex > -1 && el.options[el.selectedIndex]) shown = el.options[el.selectedIndex].text.replace(/\s+/g, ' ').trim();
+      rows.push(['input.' + key, ctx.inputs[key], shown, '']);
+    });
+    rows.push(['source.unavailable', '', '', SOURCES_NOT_IN_FILE]);
+    return rows;
+  }
+  // The page's inputs as the live deal file keys them (the field id without "dc-").
+  function contextFor(fields, placeName) {
+    var inputs = {};
+    Object.keys(fields || {}).forEach(function (id) { if (/^dc-/.test(id) && fields[id] != null) inputs[id.slice(3)] = fields[id]; });
+    return { dealMode: 'rental', exportedAt: new Date().toISOString(), url: global.location ? String(global.location.href) : '', inputs: inputs, placeName: placeName || '' };
+  }
   // The live page's buildCsv: metric, value, display, unavailable_reason, then its lender rows.
-  function csv(result) {
+  function csv(result, ctx) {
     function cell(value) { return '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"'; }
     var out = outputRecords(result);
-    var rows = [['metric', 'value', 'display', 'unavailable_reason']];
+    var rows = [['metric', 'value', 'display', 'unavailable_reason']].concat(contextRows(ctx || contextFor({})));
     Object.keys(out).forEach(function (key) { rows.push([key, out[key].value, out[key].display, out[key].unavailableReason]); });
     // The live page's lenderRows on the public site: one row, the member-tool reason in place of the figures.
     rows.push(['lender.schedules', '', 'Unavailable — ' + LENDER_MEMBER_ONLY, LENDER_MEMBER_ONLY]);
@@ -309,7 +346,7 @@
   document.addEventListener('click', function (ev) {
     var b = ev.target && ev.target.closest && ev.target.closest('button[data-action="outputs-csv"]');
     if (!b || !last) return;
-    var url = URL.createObjectURL(new Blob([csv(last.result)], { type: 'text/csv;charset=utf-8' }));
+    var url = URL.createObjectURL(new Blob([csv(last.result, contextFor(last.fields, last.placeName))], { type: 'text/csv;charset=utf-8' }));
     var a = document.createElement('a');
     a.href = url; a.download = 'deal-calculator-outputs.csv';
     document.body.appendChild(a); a.click();
@@ -319,6 +356,6 @@
   global.LabCalcDoh = { INPUTS: INPUTS, KEYS: KEYS, LENDER_TYPE_OPTIONS: LENDER_TYPE_OPTIONS, defaults: defaults, fill: fill, programChanged: programChanged, engine: engine,
     trancheFields: trancheFields, read: read, financing: financing, schedules: schedules, sections: sections,
     // The 15-year pro forma alone, for the Operations chapter (site/fin-chapters.js).
-    fifteen: function (r, fields) { var f = financing(r, fields); return f ? fifteenSection(schedules(r, f).fifteenYear) : ''; }, outputRecords: outputRecords, csv: csv,
+    fifteen: function (r, fields) { var f = financing(r, fields); return f ? fifteenSection(schedules(r, f).fifteenYear) : ''; }, outputRecords: outputRecords, csv: csv, contextRows: contextRows, contextFor: contextFor, SOURCES_NOT_IN_FILE: SOURCES_NOT_IN_FILE,
     last: function () { return last; } };
 })(typeof window !== 'undefined' ? window : globalThis);

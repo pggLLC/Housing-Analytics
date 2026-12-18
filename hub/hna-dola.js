@@ -223,7 +223,7 @@
   // limits may end in it. Each part keeps its own renter and owner split: keep-up and catch-up from their tables,
   // homes that wear out by the owner share, and every expiring limit as a rental. o = { series (cumulative homes
   // needed with the 5%/2% allowance, index 0 = baseYear), baseYear, replacement (cumulative, same years), ownerShare,
-  // profile, vac, chas, credits (rentLimitsEnding's answer), from, to }. A part whose file is missing is null and
+  // profile, vac, chas, credits (rentLimitsEnding's answer), permits, check ({ residentShare, lastEstimate }: carryShort), from, to }. A part whose file is missing is null and
   // left out of the total, which names it as missing; it never reads as zero.
   // Jobs beside the 10-year count, never in it (paul 15 Dec 2026: unfilled jobs and retiring workers go beside the
   // total). rec is a county or place record of data/hna/workforce-need.json: jobs located here and those held by
@@ -259,17 +259,35 @@
   // with room for 5% of rentals and 2% of owner homes to stand empty) and subtract the homes permitted in those years
   // (Census Building Permits Survey). A forecast fall frees nothing. A net gain is split like growth; a net fall shrinks both tenures alike. Never
   // below zero. permits: { years: [...], units: [...] }. Null (shortage left at the survey) when a year is missing.
-  function carryShort(cu, ku, series, base, from, surveyYear, permits, replacement) {
+  //
+  // Two more corrections (QA of Pitkin and the falling forecasts, paul 18 Dec 2026, "Build all five"):
+  // - check.residentShare: the share of homes added over SDO's last ten profile years that went to resident households
+  //   (data/hna/sdo-household-check.json new_homes.resident_share; Pitkin 69 of 897, 8%). The rest became vacant homes,
+  //   most of them second and seasonal homes, which house no one short today, so each permit counts at this share.
+  //   Null or missing: permits count in full, as before.
+  // - check.lastEstimate: SDO's last estimate year (2025). In some counties the first forecast year jumps away from it
+  //   (Las Animas +271 households in one year, then falling). The step across that seam is a splice between two files,
+  //   not growth, so the carry takes the forecast's next step in its place.
+  function carryShort(cu, ku, series, base, from, surveyYear, permits, replacement, check) {
     var sy = n(surveyYear) != null ? surveyYear : 2024;
     if (!cu || !ku || !series || base == null || !permits || !permits.years || !permits.units || sy >= from || sy < base) return null;
     var a = n(series[sy - base]), b = n(series[from - base]);
     if (a == null || b == null) return null;
-    var built = 0;
+    check = check || {};
+    var le = n(check.lastEstimate), seam = null;
+    if (le != null && le >= sy && le < from) {
+      var s0 = n(series[le - base]), s1 = n(series[le + 1 - base]), s2 = n(series[le + 2 - base]);
+      if (s0 != null && s1 != null && s2 != null) { seam = { year: le + 1, step: Math.round(s1 - s0), used: Math.round(s2 - s1) }; b = b - (s1 - s0) + (s2 - s1); }
+    }
+    var share = n(check.residentShare);
+    if (share != null) share = Math.max(0, Math.min(1, share));
+    var gross = 0;
     for (var y = sy; y < from; y++) {
       var i = permits.years.indexOf(y), u = i === -1 ? null : n(permits.units[i]);
       if (u == null) return null;
-      built += u;
+      gross += u;
     }
+    var built = share == null ? gross : gross * share;
     // Permits are gross: some replace homes that wore out or came down in the same years. Only the net gain eases
     // today's shortage, so the homes lost to age (the wear-out series, cumulative from baseYear) come off the permits
     // first (methods check, paul 18 Dec 2026 "Fix it, then merge"). No loss series here: none taken off, and lost is null.
@@ -282,7 +300,8 @@
       owner = Math.round(cu.owner + net * os);
     } else owner = cu.total > 0 ? Math.round(total * cu.owner / cu.total) : 0;
     owner = Math.min(total, Math.max(0, owner)); renter = total - owner;
-    return { total: total, owner: owner, renter: renter, surveyYear: sy, to: from, grew: Math.round(grew), fell: fell, built: built, lost: lost == null ? null : Math.round(lost), net: Math.round(net) };
+    return { total: total, owner: owner, renter: renter, surveyYear: sy, to: from, grew: Math.round(grew), fell: fell, built: Math.round(built), permitted: gross,
+      residentShare: share, seam: seam, lost: lost == null ? null : Math.round(lost), net: Math.round(net) };
   }
 
   function tenYear(o) {
@@ -295,7 +314,7 @@
     for (var i = 1; i <= YEARS; i++) win.push(n(s[k + i]) == null ? null : s[k + i] - s[k]);
     var ku = keepUp(win, os, o.chas);
     var cu = catchUp(o.profile, o.vac, o.chas);
-    var carry = carryShort(cu, ku, s, base, from, o.surveyYear, o.permits, o.replacement);
+    var carry = carryShort(cu, ku, s, base, from, o.surveyYear, o.permits, o.replacement, o.check);
     var rp = o.replacement, lost = rp && n(rp[k]) != null && n(rp[k + YEARS]) != null ? Math.round(rp[k + YEARS] - rp[k]) : null;
     if (lost != null && lost < 0) lost = 0;
     var lostOwn = lost != null && os != null ? Math.round(lost * os) : null;
@@ -730,7 +749,27 @@
     return out.split('&amp;').join('&').replace(/\s+/g, ' ').replace(/ ([.,;:])/g, '$1').trim();
   }
 
-  var api = { AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, tenYear: tenYear, carryShort: carryShort, jobsBeside: jobsBeside, JOLTS_CO: JOLTS_CO, rentLimitsEnding: rentLimitsEnding, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo, DISP: DISP, displacement: displacement, displacementCategory: displacementCategory, KIT_PARTS: KIT_PARTS, kitBody: kitBody, kitProblem: kitProblem };
+  // SDO's forecast path for a county, from data/hna/sdo-household-check.json: its last count, the first forecast year
+  // and the end year, so a page shows a falling forecast as one path with its seam, never as a measurement (paul
+  // 18 Dec 2026: "I don't like the drop prediction as factual"). Null when the county or a year is missing.
+  function forecastPath(rec, from, to) {
+    var h = rec && rec.households;
+    if (!h || !h.years || !h.values || n(h.last_estimate_year) == null) return null;
+    var at = function (y) { var i = h.years.indexOf(y); return i === -1 ? null : n(h.values[i]); };
+    var le = h.last_estimate_year, counted = at(le), first = at(from), end = at(to);
+    if (counted == null || first == null || end == null) return null;
+    return { lastEstimateYear: le, counted: counted, from: from, first: first, to: to, end: end, change: end - first, fromCount: end - counted, jump: first - counted };
+  }
+  // How far two in three past trend forecasts for Colorado counties this size missed, years out
+  // (data/hna/forecast-error.json, SDO estimates 1970-2025). Null when the file or the size class is missing.
+  function forecastMiss(fe, population, yearsOut) {
+    if (!fe || !fe.errorPct || !fe.sizeClasses || n(population) == null || !(yearsOut >= 1)) return null;
+    var k = fe.sizeClasses.map(function (sc) { return population >= sc.min && (sc.max == null || population < sc.max); }).indexOf(true);
+    var row = k === -1 ? null : fe.errorPct[k], e = row ? n(row[Math.min(row.length, yearsOut) - 1]) : null;
+    return e == null ? null : { pct: e, yearsOut: yearsOut, share: fe.percentile != null ? fe.percentile : 2 / 3 };
+  }
+
+  var api = { forecastPath: forecastPath, forecastMiss: forecastMiss, AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, tenYear: tenYear, carryShort: carryShort, jobsBeside: jobsBeside, JOLTS_CO: JOLTS_CO, rentLimitsEnding: rentLimitsEnding, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo, DISP: DISP, displacement: displacement, displacementCategory: displacementCategory, KIT_PARTS: KIT_PARTS, kitBody: kitBody, kitProblem: kitProblem };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.LabHnaDola = api;
 })(typeof window !== 'undefined' ? window : this);
