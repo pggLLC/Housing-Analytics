@@ -48,10 +48,10 @@
   // test/mortgage-rate-one-source.test.js checks it against the FRED
   // MORTGAGE30US reading for the same week in data/fred-data.json.
   var MORTGAGE_RATE = {
-    rateAnnual: 0.0723,
-    week: '2026-12-10',
+    rateAnnual: 0.0715,
+    week: '2026-12-17',
     series: 'MORTGAGE30US',
-    source: 'Freddie Mac PMMS 30-year fixed average, week of December 10, 2026',
+    source: 'Freddie Mac PMMS 30-year fixed average, week of December 17, 2026',
   };
   // methods-spec:begin affordability-defaults  (methods.html §05; see
   // test/methods-spec-sources.test.mjs). MORTGAGE_RATE sits above this

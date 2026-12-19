@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T13:34:47.484Z",
+  "generated": "2026-12-19T13:52:41.269Z",
   "values": {
     "renter_cost_burden_pct": 52.9,
     "lihtc_property_count": 926,
@@ -35,7 +35,7 @@
   },
   "source_vintages": {
     "data/hna/ranking-index.json": {
-      "updated": "2026-12-17T20:15:02Z",
+      "updated": "2026-12-19T13:48:32Z",
       "source": "metadata.generatedAt"
     },
     "data/market/acs_tract_metrics_co.json": {
@@ -47,7 +47,7 @@
       "source": "fetchedAt"
     },
     "data/hna/projections/08.json": {
-      "updated": "2026-12-18T13:34:13Z",
+      "updated": "2026-12-19T13:28:46Z",
       "source": "updated"
     },
     "data/co_ami_gap_by_county.json": {
@@ -55,7 +55,7 @@
       "source": "meta.generated_at"
     },
     "data/hna/summary/08.json": {
-      "updated": "2026-12-12T23:18:01Z",
+      "updated": "2026-12-19T13:28:50Z",
       "source": "updated"
     }
   }
