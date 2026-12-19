@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-19T11:05:02.332Z",
+    "generated_at": "2026-12-19T12:22:37.219Z",
     "root": "data/",
     "file_count": 2034,
-    "total_size_bytes": 252992342,
+    "total_size_bytes": 252992923,
     "kinds": {
       "json": 1985,
       "geojson": 35,
@@ -1175,7 +1175,7 @@
       "path": "census-multifamily-co.json",
       "kind": "json",
       "size_bytes": 118702,
-      "mtime": "2026-12-18T12:55:05.605Z",
+      "mtime": "2026-12-19T12:22:34.298Z",
       "shape": "object",
       "keys": [
         "meta",
@@ -1291,7 +1291,7 @@
       "path": "co-county-demographics.json",
       "kind": "json",
       "size_bytes": 49065,
-      "mtime": "2026-12-18T12:55:03.534Z",
+      "mtime": "2026-12-19T12:22:32.178Z",
       "shape": "object",
       "keys": [
         "updated",
@@ -39623,16 +39623,16 @@
     {
       "path": "market/zillow_co_metros.json",
       "kind": "json",
-      "size_bytes": 109754,
-      "mtime": "2026-12-12T22:20:17.594Z",
+      "size_bytes": 110335,
+      "mtime": "2026-12-19T12:22:30.348Z",
       "shape": "object",
       "keys": [
+        "median_list_price_metro",
         "zori_metro",
-        "zhvi_metro",
-        "median_list_price_metro"
+        "zhvi_metro"
       ],
       "key_count": 3,
-      "primary_array_key": "zori_metro",
+      "primary_array_key": "median_list_price_metro",
       "primary_array_length": 6,
       "primary_array_first_keys": [
         "RegionID",
@@ -39640,13 +39640,13 @@
         "RegionName",
         "RegionType",
         "StateName",
-        "2015-01-31",
-        "2015-02-28",
-        "2015-03-31",
-        "2015-04-30",
-        "2015-05-31",
-        "2015-06-30",
-        "2015-07-31"
+        "2018-03-31",
+        "2018-04-30",
+        "2018-05-31",
+        "2018-06-30",
+        "2018-07-31",
+        "2018-08-31",
+        "2018-09-30"
       ]
     },
     {
@@ -39726,7 +39726,7 @@
       "path": "multifamily-inventory-co.json",
       "kind": "json",
       "size_bytes": 102932,
-      "mtime": "2026-12-18T12:55:05.695Z",
+      "mtime": "2026-12-19T12:22:34.375Z",
       "shape": "object",
       "keys": [
         "meta",
