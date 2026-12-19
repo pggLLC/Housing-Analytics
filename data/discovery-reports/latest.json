@@ -1,14 +1,14 @@
 {
-  "scanTimestamp": "2026-12-18T13:47:56.156Z",
-  "totalScanned": 2036,
-  "newSourceCount": 2004,
+  "scanTimestamp": "2026-12-19T13:11:26.885Z",
+  "totalScanned": 2039,
+  "newSourceCount": 2007,
   "existingCount": 31,
   "staleCount": 0,
-  "agingCount": 6,
+  "agingCount": 7,
   "newSources": [
     {
       "path": "data/_manifest.json",
-      "sizeBytes": 1025889,
+      "sizeBytes": 1027385,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -128,7 +128,7 @@
     },
     {
       "path": "data/alerts/alerts_archive.json",
-      "sizeBytes": 4800035,
+      "sizeBytes": 4875436,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -146,7 +146,7 @@
     },
     {
       "path": "data/alerts/outlet-review.json",
-      "sizeBytes": 40137,
+      "sizeBytes": 40716,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -182,7 +182,7 @@
     },
     {
       "path": "data/audit/funding-watch.json",
-      "sizeBytes": 736461,
+      "sizeBytes": 743290,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -1352,7 +1352,7 @@
     },
     {
       "path": "data/glossary.json",
-      "sizeBytes": 86243,
+      "sizeBytes": 86918,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -5966,7 +5966,19 @@
     },
     {
       "path": "data/hna/local-resources.json",
-      "sizeBytes": 186194,
+      "sizeBytes": 145667,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/local-studies-additions.json",
+      "sizeBytes": 3685,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/local-studies.json",
+      "sizeBytes": 71976,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -6032,391 +6044,391 @@
     },
     {
       "path": "data/hna/projections/08.json",
-      "sizeBytes": 3776,
+      "sizeBytes": 3774,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/projections/08001.json",
-      "sizeBytes": 5638,
+      "sizeBytes": 5666,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/projections/08003.json",
-      "sizeBytes": 5603,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08005.json",
-      "sizeBytes": 5591,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08007.json",
-      "sizeBytes": 5653,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08009.json",
-      "sizeBytes": 5451,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08011.json",
-      "sizeBytes": 5375,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08013.json",
-      "sizeBytes": 5719,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08014.json",
-      "sizeBytes": 5477,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08015.json",
-      "sizeBytes": 5465,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08017.json",
-      "sizeBytes": 5470,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08019.json",
-      "sizeBytes": 5455,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08021.json",
-      "sizeBytes": 5359,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08023.json",
-      "sizeBytes": 5461,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08025.json",
-      "sizeBytes": 5503,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08027.json",
-      "sizeBytes": 5401,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08029.json",
-      "sizeBytes": 5560,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08031.json",
-      "sizeBytes": 5563,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08033.json",
-      "sizeBytes": 5537,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08035.json",
-      "sizeBytes": 5690,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08037.json",
-      "sizeBytes": 5527,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08039.json",
-      "sizeBytes": 5487,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08041.json",
       "sizeBytes": 5525,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/hna/projections/08043.json",
-      "sizeBytes": 5465,
+      "path": "data/hna/projections/08005.json",
+      "sizeBytes": 5621,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/hna/projections/08045.json",
-      "sizeBytes": 5586,
+      "path": "data/hna/projections/08007.json",
+      "sizeBytes": 5585,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/hna/projections/08047.json",
-      "sizeBytes": 5582,
+      "path": "data/hna/projections/08009.json",
+      "sizeBytes": 5501,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/hna/projections/08049.json",
-      "sizeBytes": 5567,
+      "path": "data/hna/projections/08011.json",
+      "sizeBytes": 5419,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/hna/projections/08051.json",
-      "sizeBytes": 5449,
+      "path": "data/hna/projections/08013.json",
+      "sizeBytes": 5606,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/hna/projections/08053.json",
-      "sizeBytes": 5416,
+      "path": "data/hna/projections/08014.json",
+      "sizeBytes": 5498,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/hna/projections/08055.json",
-      "sizeBytes": 5381,
+      "path": "data/hna/projections/08015.json",
+      "sizeBytes": 5489,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/hna/projections/08057.json",
-      "sizeBytes": 5423,
+      "path": "data/hna/projections/08017.json",
+      "sizeBytes": 5487,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/hna/projections/08059.json",
-      "sizeBytes": 5594,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08061.json",
-      "sizeBytes": 5431,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08063.json",
+      "path": "data/hna/projections/08019.json",
       "sizeBytes": 5608,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/hna/projections/08065.json",
-      "sizeBytes": 5407,
+      "path": "data/hna/projections/08021.json",
+      "sizeBytes": 5415,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/hna/projections/08067.json",
-      "sizeBytes": 5575,
+      "path": "data/hna/projections/08023.json",
+      "sizeBytes": 5488,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/hna/projections/08069.json",
-      "sizeBytes": 5579,
+      "path": "data/hna/projections/08025.json",
+      "sizeBytes": 5587,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/hna/projections/08071.json",
-      "sizeBytes": 5428,
+      "path": "data/hna/projections/08027.json",
+      "sizeBytes": 5454,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/hna/projections/08073.json",
-      "sizeBytes": 5448,
+      "path": "data/hna/projections/08029.json",
+      "sizeBytes": 5610,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/hna/projections/08075.json",
+      "path": "data/hna/projections/08031.json",
+      "sizeBytes": 5598,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08033.json",
+      "sizeBytes": 5409,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08035.json",
+      "sizeBytes": 5650,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08037.json",
+      "sizeBytes": 5568,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08039.json",
+      "sizeBytes": 5509,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08041.json",
+      "sizeBytes": 5558,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08043.json",
+      "sizeBytes": 5522,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08045.json",
+      "sizeBytes": 5592,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08047.json",
+      "sizeBytes": 5442,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08049.json",
+      "sizeBytes": 5525,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08051.json",
+      "sizeBytes": 5493,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08053.json",
+      "sizeBytes": 5436,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08055.json",
+      "sizeBytes": 5453,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08057.json",
+      "sizeBytes": 5624,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08059.json",
+      "sizeBytes": 5628,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08061.json",
+      "sizeBytes": 5458,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08063.json",
       "sizeBytes": 5630,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
+      "path": "data/hna/projections/08065.json",
+      "sizeBytes": 5446,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08067.json",
+      "sizeBytes": 5607,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08069.json",
+      "sizeBytes": 5611,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08071.json",
+      "sizeBytes": 5512,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08073.json",
+      "sizeBytes": 5473,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08075.json",
+      "sizeBytes": 5484,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
       "path": "data/hna/projections/08077.json",
-      "sizeBytes": 5549,
+      "sizeBytes": 5565,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/projections/08079.json",
-      "sizeBytes": 5603,
+      "sizeBytes": 5422,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/projections/08081.json",
-      "sizeBytes": 5501,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08083.json",
-      "sizeBytes": 5656,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08085.json",
-      "sizeBytes": 5511,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08087.json",
-      "sizeBytes": 5648,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08089.json",
-      "sizeBytes": 5501,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08091.json",
-      "sizeBytes": 5368,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08093.json",
       "sizeBytes": 5531,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
+      "path": "data/hna/projections/08083.json",
+      "sizeBytes": 5610,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08085.json",
+      "sizeBytes": 5544,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08087.json",
+      "sizeBytes": 5545,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08089.json",
+      "sizeBytes": 5547,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08091.json",
+      "sizeBytes": 5433,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08093.json",
+      "sizeBytes": 5569,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
       "path": "data/hna/projections/08095.json",
-      "sizeBytes": 5471,
+      "sizeBytes": 5510,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/projections/08097.json",
-      "sizeBytes": 5490,
+      "sizeBytes": 5526,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/projections/08099.json",
-      "sizeBytes": 5476,
+      "sizeBytes": 5506,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/projections/08101.json",
-      "sizeBytes": 5638,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08103.json",
-      "sizeBytes": 5534,
-      "inDataManifest": false,
-      "inFilesManifest": true
-    },
-    {
-      "path": "data/hna/projections/08105.json",
       "sizeBytes": 5668,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/hna/projections/08107.json",
-      "sizeBytes": 5711,
+      "path": "data/hna/projections/08103.json",
+      "sizeBytes": 5530,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
-      "path": "data/hna/projections/08109.json",
+      "path": "data/hna/projections/08105.json",
+      "sizeBytes": 5576,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/projections/08107.json",
       "sizeBytes": 5537,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
+      "path": "data/hna/projections/08109.json",
+      "sizeBytes": 5462,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
       "path": "data/hna/projections/08111.json",
-      "sizeBytes": 5378,
+      "sizeBytes": 5421,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/projections/08113.json",
-      "sizeBytes": 5588,
+      "sizeBytes": 5489,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/projections/08115.json",
-      "sizeBytes": 5554,
+      "sizeBytes": 5583,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/projections/08117.json",
-      "sizeBytes": 5692,
+      "sizeBytes": 5563,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/projections/08119.json",
-      "sizeBytes": 5438,
+      "sizeBytes": 5469,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/projections/08121.json",
-      "sizeBytes": 5559,
+      "sizeBytes": 5574,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/projections/08123.json",
-      "sizeBytes": 5645,
+      "sizeBytes": 5672,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/hna/projections/08125.json",
-      "sizeBytes": 5524,
+      "sizeBytes": 5566,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -6861,6 +6873,12 @@
     {
       "path": "data/hna/scenarios/low-growth.json",
       "sizeBytes": 1282,
+      "inDataManifest": false,
+      "inFilesManifest": true
+    },
+    {
+      "path": "data/hna/sdo-household-check.json",
+      "sizeBytes": 34398,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -10982,7 +11000,7 @@
     },
     {
       "path": "data/market/zillow_co_metros.json",
-      "sizeBytes": 109754,
+      "sizeBytes": 110335,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11612,7 +11630,7 @@
     },
     {
       "path": "data/policy/housing-events.json",
-      "sizeBytes": 148516,
+      "sizeBytes": 147067,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11876,7 +11894,7 @@
     },
     {
       "path": "data/policy_briefs.json",
-      "sizeBytes": 1074617,
+      "sizeBytes": 1078142,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -11894,13 +11912,13 @@
     },
     {
       "path": "data/polymarket-data.json",
-      "sizeBytes": 19192,
+      "sizeBytes": 19159,
       "inDataManifest": false,
       "inFilesManifest": true
     },
     {
       "path": "data/polymarket-history.json",
-      "sizeBytes": 295695,
+      "sizeBytes": 297769,
       "inDataManifest": false,
       "inFilesManifest": true
     },
@@ -12008,19 +12026,19 @@
     },
     {
       "path": "data/zillow/median_list_price_metro.csv",
-      "sizeBytes": 883805,
+      "sizeBytes": 892166,
       "inDataManifest": false,
       "inFilesManifest": false
     },
     {
       "path": "data/zillow/zhvi_metro.csv",
-      "sizeBytes": 4474324,
+      "sizeBytes": 4490615,
       "inDataManifest": false,
       "inFilesManifest": false
     },
     {
       "path": "data/zillow/zori_metro.csv",
-      "sizeBytes": 1091287,
+      "sizeBytes": 1093949,
       "inDataManifest": false,
       "inFilesManifest": false
     },
@@ -12036,32 +12054,37 @@
     {
       "path": "data/boundaries/counties_co.geojson",
       "name": "US Census Bureau TIGERweb — Colorado County Boundaries",
-      "daysSince": 286
+      "daysSince": 287
     },
     {
       "path": "data/co-county-boundaries.json",
       "name": "US Census Bureau TIGERweb — Colorado County Boundaries (Primary Cache)",
-      "daysSince": 286
+      "daysSince": 287
     },
     {
       "path": "data/car-market.json",
       "name": "Colorado Association of Realtors (CAR) — Statewide Market Summary",
-      "daysSince": 320
+      "daysSince": 321
     },
     {
       "path": "data/car-market-report-2026-02.json",
       "name": "Colorado Association of Realtors (CAR) — Monthly Market Report (Feb 2026)",
-      "daysSince": 294
+      "daysSince": 295
     },
     {
       "path": "data/car-market-report-2026-03.json",
       "name": "Colorado Association of Realtors (CAR) — Monthly Market Report (Mar 2026)",
-      "daysSince": 292
+      "daysSince": 293
     },
     {
       "path": "data/states-10m.json",
       "name": "Natural Earth / US Atlas — US State Boundaries (10m)",
-      "daysSince": 298
+      "daysSince": 299
+    },
+    {
+      "path": "data/market/nhpd_co.geojson",
+      "name": "National Housing Preservation Database (NHPD) — Colorado Assisted Housing",
+      "daysSince": 281
     }
   ]
 }
