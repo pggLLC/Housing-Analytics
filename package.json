@@ -673,7 +673,7 @@
     "@playwright/test": "^1.65.2",
     "chrome-launcher": "^1.2.3",
     "color": "^5.0.3",
-    "glob": "^14.0.6",
+    "glob": "^15.0.3",
     "htmlhint": "^1.9.2",
     "http-server": "^14.1.1",
     "lighthouse": "^13.7.0",
