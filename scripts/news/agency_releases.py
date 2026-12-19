@@ -30,9 +30,13 @@ from zoneinfo import ZoneInfo
 UA = 'Mozilla/5.0 (compatible; cohoanalytics-news/1.0; +https://cohoanalytics.com)'
 DENVER = ZoneInfo('America/Denver')
 KEEP_DAYS = 45
+# Words at the start of a word only: "tenant" is inside "Lieutenant". A bare "tax credit"
+# is not housing either: on 2026-12-18 the Governor's newsroom posted two releases on the
+# education (scholarship) tax credit and the Today box led with them (audit CP-P002).
+# "Housing tax credit" and "LIHTC" still match through "hous" and "lihtc".
 HOUSING_RE = re.compile(
-    r'hous|home|rent|afford|apartment|tax credit|lihtc|proposition 123|prop 123|homeless|shelter|'
-    r'land bank|zoning|mortgage|down payment|eviction|tenant|landlord|dwelling|units?\b', re.I)
+    r'\b(?:hous|homes?\b|homeown|homebuy|homeless|rent|afford|apartment|lihtc|proposition 123|prop 123|shelter|'
+    r'land bank|zoning|mortgage|down payment|eviction|tenant|landlord|dwelling|units?\b)', re.I)
 # CHFA's newsroom also lists meeting notices (dated by the meeting, often in the
 # future), public hearing notices and its newsletters, which repeat a release.
 NOT_NEWS_RE = re.compile(r'\bmeeting\b|\bcommittee\b|\bTEFRA\b|notice of public hearing|\beNews\b', re.I)
@@ -233,7 +237,9 @@ def summarize_today(stories: list[dict], agency: dict, now: dt.datetime | None =
     # when its headline says housing (`about`), the same bar the top stories meet (audit CP-P002, 17 Dec 2026: the
     # lead said four new housing stories when two were about committee assignments and workplace misconduct).
     news = [s for s in co if not s.get('agency') and (not about or about(s['title']))]
-    ag = [it for it in agency.get('items', []) if inside(it.get('date'))]
+    # Agency releases meet the same headline rule (audit CP-P002, 18 Dec 2026: two releases on the
+    # education tax credit led the box as housing releases).
+    ag = [it for it in agency.get('items', []) if inside(it.get('date')) and (not about or about(it.get('title', '')))]
     rank = sorted(news, key=lambda s: (s.get('sourcing', 'checked') == 'checked', len(s.get('also') or []), s.get('date') or ''), reverse=True)
     # Top stories must say housing in the headline (`about`), and one story told by two outlets
     # under different headlines counts once (17 Nov: a state study led twice, and a court case
