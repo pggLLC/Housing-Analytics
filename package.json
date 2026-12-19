@@ -683,7 +683,7 @@
     "nodemailer": "^10.6.3",
     "playwright": "^1.58.2",
     "proxy-agent": "^8.0.3",
-    "puppeteer": "^25.17.0",
+    "puppeteer": "^26.1.0",
     "stylelint": "^18.2.0",
     "stylelint-config-recommended": "^19.1.0",
     "wait-on": "^9.5.1",
