@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated": "2026-12-18T09:58:52Z",
+    "generated": "2026-12-19T09:32:01Z",
     "method": "Housing News publishers not in data/alerts/outlet-register.json. Their stories show with an \"Unverified outlet\" tag until the outlet is ticked in the \"Outlets to review\" issue.",
     "week": {
-      "since": "2026-12-12",
+      "since": "2026-12-13",
       "checked": 52,
-      "unverified": 5,
+      "unverified": 6,
       "weak": 2
     }
   },
@@ -99,6 +99,24 @@
         }
       ],
       "first_listed": "2026-12-17"
+    },
+    {
+      "id": "4ae0414c04",
+      "name": "Veteran.com",
+      "domains": [
+        "veteran.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "headlines": [
+        {
+          "title": "Colorado Home Loan Programs for Veterans",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9GOThCbzgxQ3o2T0JzUG9uVzBGU25JdGNzajNnb0xVSFFnU00zSTVqNlA2aEpLV0ZTN0MzMmtkREhZQ2NGVmV6eXFyYmxCQTUxRV9MQWZYcUl4dGhDNEE?oc=5",
+          "date": "2026-12-14"
+        }
+      ],
+      "first_listed": "2026-12-19"
     },
     {
       "id": "5efa3bdbd9",
