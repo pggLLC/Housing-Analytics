@@ -2,8 +2,8 @@
   "meta": {
     "source": "EPA Envirofacts SEMS and FRS/ACRES",
     "state": "Colorado",
-    "retrieved_at": "2026-11-28T14:28:23Z",
-    "generated": "2026-11-28T14:28:23Z",
+    "retrieved_at": "2026-12-19T10:59:42Z",
+    "generated": "2026-12-19T10:59:42Z",
     "coverage_status": "full_statewide",
     "coverage_reason": "Statewide Colorado queries of EPA SEMS NPL sites and FRS-linked ACRES brownfield program records.",
     "query_urls": {
@@ -11,9 +11,9 @@
       "brownfields": "https://data.epa.gov/dmapservice/lookups.mv_new_geo_best_picks/state_code/equals/CO/join/frs.frs_program_facility/registry_id/equals/registry_id/and/pgm_sys_acrnm/equals/ACRES/1:10000/json"
     },
     "superfund_source_records": 24,
-    "brownfield_source_records": 1130,
+    "brownfield_source_records": 1133,
     "superfund_records": 24,
-    "brownfield_records": 1130,
+    "brownfield_records": 1133,
     "superfund_omitted_missing_coordinates": 0,
     "brownfield_omitted_missing_coordinates": 0,
     "note": "NPL query includes final, deleted, and proposed sites; ACRES records use EPA FRS representative coordinates. Where EPA leaves an ACRES county code blank, or gives one that disagrees with its county name and the point, county_fips comes from the county name (Census GEOID, data/co-county-boundaries.json) and county_fips_from says so. coordinate_note marks a point checked against a second source."
@@ -1872,6 +1872,18 @@
       "lon": -105.42562,
       "status": "EPA ACRES program record",
       "riskLevel": "moderate"
+    },
+    {
+      "id": "272364",
+      "registry_id": "110072340065",
+      "name": "611 MAIN STREET",
+      "county_fips": "08043",
+      "county": "Fremont",
+      "lat": 38.441227,
+      "lon": -105.239291,
+      "status": "EPA ACRES program record",
+      "riskLevel": "moderate",
+      "county_fips_from": "county name (EPA fips_code blank)"
     },
     {
       "id": "256718",
@@ -8125,6 +8137,17 @@
       "riskLevel": "moderate"
     },
     {
+      "id": "258628",
+      "registry_id": "110072252464",
+      "name": "LYONS TOWN HALL",
+      "county_fips": "08013",
+      "county": "Boulder",
+      "lat": 40.22328,
+      "lon": -105.27166,
+      "status": "EPA ACRES program record",
+      "riskLevel": "moderate"
+    },
+    {
       "id": "37307",
       "registry_id": "110038706102",
       "name": "MADISON",
@@ -9915,6 +9938,17 @@
       "county": "Eagle",
       "lat": 39.51043,
       "lon": -106.36864,
+      "status": "EPA ACRES program record",
+      "riskLevel": "moderate"
+    },
+    {
+      "id": "270995",
+      "registry_id": "110072252547",
+      "name": "RED CLIFF OLD TOWN HALL AND FIREHOUSE",
+      "county_fips": "08037",
+      "county": "Eagle",
+      "lat": 39.511441,
+      "lon": -106.367244,
       "status": "EPA ACRES program record",
       "riskLevel": "moderate"
     },
