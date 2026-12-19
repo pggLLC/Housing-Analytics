@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T11:05:06.829523Z",
+  "generated": "2026-12-19T11:10:28.917981Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9244,7 +9244,7 @@
     "data/market/zillow_co_metros.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 109754
+      "bytes": 110335
     },
     "data/market/zoning_compat_index_co.json": {
       "featureCount": 0,
