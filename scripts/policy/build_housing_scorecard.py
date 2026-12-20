@@ -126,14 +126,17 @@ def build_studies_lookup(studies):
         if not d.get('url') or d.get('status') in ('draft', 'in_progress'):
             continue
         for g in d.get('covers', []):
-            docs[g].add(d.get('kind'))
+            # A consolidated city and county (Denver, Broomfield) is one jurisdiction: key both ids.
+            for k in {g, CONSOLIDATED.get(g, g), *(c for c, p in CONSOLIDATED.items() if p == g)}:
+                docs[k].add(d.get('kind'))
     for o in (studies or {}).get('organizations', []):
         # Only groups with a qualifying role: housing authorities (kind housing_authority, no role) count
         # under has_housing_authority, never twice.
         if not o.get('url') or o.get('kind') != 'group' or o.get('role') not in NONPROFIT_ROLES:
             continue
         for g in o.get('serves', []):
-            groups[g] += 1
+            for k in {g, CONSOLIDATED.get(g, g), *(c for c, p in CONSOLIDATED.items() if p == g)}:
+                groups[k] += 1
     return docs, groups
 
 

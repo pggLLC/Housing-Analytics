@@ -14,14 +14,16 @@ let checks = 0;
 const ok = (c, m) => { assert.ok(c, m); checks++; };
 
 const NONPROFIT_ROLES = new Set(['nonprofit_developer', 'builder', 'advocacy', 'services', 'coordination', 'funder']);
+const CONSOLIDATED = { '08031': '0820000', '08014': '0809280' };
+const alias = (g) => [g, CONSOLIDATED[g], ...Object.keys(CONSOLIDATED).filter((c) => CONSOLIDATED[c] === g)].filter(Boolean);
 const docKinds = {}, groups = {};
 for (const d of ls.documents) {
   if (!d.url || d.status === 'draft' || d.status === 'in_progress') continue;
-  for (const g of d.covers) (docKinds[g] = docKinds[g] || new Set()).add(d.kind);
+  for (const g of d.covers) for (const k of alias(g)) (docKinds[k] = docKinds[k] || new Set()).add(d.kind);
 }
 for (const o of ls.organizations) {
   if (!o.url || o.kind !== 'group' || !NONPROFIT_ROLES.has(o.role)) continue;
-  for (const g of o.serves) groups[g] = (groups[g] || 0) + 1;
+  for (const g of o.serves) for (const k of alias(g)) groups[k] = (groups[k] || 0) + 1;
 }
 const real = (u) => /^https?:\/\//.test(u || '') && !/google\.com\/search/.test(u);
 for (const v of Object.values(lr)) for (const f of ['advocacy', 'housingPlans']) for (const x of v[f] || []) ok(!x.url || real(x.url), `${f} ${x.name}: no search stand-in`);
@@ -46,6 +48,8 @@ for (const [g, s] of Object.entries(sc.scores)) {
   ok(s.totalScore === Object.values(d).filter((v) => v === true).length && s.knownDimensions === Object.values(d).filter((v) => v !== null).length, `${s.name}: totals match its dimensions`);
 }
 ok(!Object.values(ls.organizations).some((o) => o.kind === 'housing_authority' && NONPROFIT_ROLES.has(o.role)), 'no housing authority carries a nonprofit role');
+for (const [c, p] of Object.entries(CONSOLIDATED)) for (const k of ['has_hna', 'has_comp_plan', 'has_housing_nonprofits'])
+  ok(!(sc.scores[c].dimensions[k] === true && sc.scores[p].dimensions[k] === false) && !(sc.scores[p].dimensions[k] === true && sc.scores[c].dimensions[k] === false), `${sc.scores[p].name}: city and county agree on ${k}`);
 const den = sc.scores['0820000'];
 ok(den && den.dimensions.has_comp_plan === true && den.dimensions.has_housing_nonprofits === true, 'Denver keeps its comprehensive plan and nonprofits');
 ok(den.totalScore >= 6, `Denver scores ${den.totalScore}`);
