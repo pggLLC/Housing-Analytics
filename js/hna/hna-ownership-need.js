@@ -708,6 +708,14 @@
         (ownershipHigh && fitModerateOrUp ? ' Owner cost burden is also high, so ownership tools may complement rental after local price and assistance checks.' : '');
     }
 
+    // Deep need everywhere (paul, 20 Dec 2026): the reading names only its first match, so a place that also passes the
+    // deep test (Mesa: 61.5% of renters at 30% AMI or less paying over half their income, 2,338 households) said so
+    // nowhere. Any reading but the deep one, or no reading, now carries the deep finding in its detail.
+    if (deepAffordabilityHigh && recommendation !== 'Deep affordability priority' && recommendation !== 'Insufficient data - verify locally') {
+      detail += ' Deep need too: ' + Math.round(deepRenterSevereShare * 1000) / 10 + '% of renter households at or below 30% AMI (' +
+        Math.round(lte30SevereCount).toLocaleString('en-US') + ' households) pay more than half their income on housing, so deep rental subsidy belongs in the mix.';
+    }
+
     if (recommendation === 'Insufficient data - verify locally' && (renterMissing || ownerMissing)) {
       detail = 'The source does not report ' + missing.join(' or ') + ' here, so rental and ownership need cannot be compared. Missing figures are shown as not measured, not as zero.';
       caveats.push('Missing from the CHAS record: ' + missing.join(', ') + '. No tenure conclusion is drawn until those are measured.');
@@ -750,6 +758,7 @@
       ownerValueSupply: ownerValueSupply,
       priceBandScreen: priceBandScreen,
       tenureMixRecommendation: recommendation,
+      deepAffordability: { high: !!deepAffordabilityHigh, lte30SevereShare: deepRenterSevereShare == null ? null : round(deepRenterSevereShare, 4), lte30SevereCount: lte30SevereCount == null ? null : round(lte30SevereCount, 1) },
       recommendationDetail: detail,
       existingRentalGap: rentalGap(input.amiGapEntry),
       dataQuality: quality,
