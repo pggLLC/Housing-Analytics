@@ -237,6 +237,7 @@ test:transit-zone-funding-line
 test:recommendation-transit-zone
 test:transit-zone-absence
 test:messaging-need-not-erased
+test:chfa-award-history-scope
 
 [part-5]
 test:ui-audit-clean

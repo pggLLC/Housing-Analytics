@@ -585,6 +585,7 @@
     "test:equity-pricing-watch": "node --test test/equity-pricing-watch.test.mjs",
     "test:rent-formula-single-source": "node test/rent-formula-single-source.test.js",
     "test:ami-gap-contract": "node test/ami-gap-contract.test.js",
+    "test:chfa-award-history-scope": "node test/chfa-award-history-scope.test.js",
     "test:region-membership": "node test/region-membership.test.js",
     "test:finder-and-narrative-agree": "node test/finder-and-narrative-agree.test.js",
     "build:finder-demand": "node scripts/market/build_finder_demand.mjs",
