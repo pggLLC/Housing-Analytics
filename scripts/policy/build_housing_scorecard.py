@@ -9,6 +9,7 @@ Output: data/policy/housing-policy-scorecard.json
 
 import json
 import os
+from collections import defaultdict
 import re
 import sys
 import unicodedata
@@ -21,6 +22,7 @@ INPUTS = {
     'geo_config': os.path.join(ROOT, 'data', 'hna', 'geo-config.json'),
     'prop123': os.path.join(ROOT, 'data', 'policy', 'prop123_jurisdictions.json'),
     'local_resources': os.path.join(ROOT, 'data', 'hna', 'local-resources.json'),
+    'local_studies': os.path.join(ROOT, 'data', 'hna', 'local-studies.json'),
     'iz': os.path.join(ROOT, 'data', 'market', 'inclusionary_zoning_co.json'),
     'soft_funding': os.path.join(ROOT, 'data', 'policy', 'soft-funding-status.json'),
     'local_funds': os.path.join(ROOT, 'data', 'policy', 'local-housing-funds.json'),
@@ -112,11 +114,33 @@ def build_funds_none_found(coverage_data):
     }
 
 
+# Group roles in data/hna/local-studies.json that count as a housing nonprofit or advocate.
+NONPROFIT_ROLES = {'nonprofit_developer', 'builder', 'advocacy', 'services', 'coordination', 'funder'}
+
+
+def build_studies_lookup(studies):
+    """Per geoid (state '08', county 5-digit, place 7-digit): document kinds and group count from
+    local-studies.json. Each document names the places it covers; each group the places it serves."""
+    docs, groups = defaultdict(set), defaultdict(int)
+    for d in (studies or {}).get('documents', []):
+        if not d.get('url') or d.get('status') in ('draft', 'in_progress'):
+            continue
+        for g in d.get('covers', []):
+            docs[g].add(d.get('kind'))
+    for o in (studies or {}).get('organizations', []):
+        if not o.get('url') or (o.get('role') and o['role'] not in NONPROFIT_ROLES):
+            continue
+        for g in o.get('serves', []):
+            groups[g] += 1
+    return docs, groups
+
+
 def main():
     print('Loading data sources...')
     geo_config = load_json(INPUTS['geo_config'])
     prop123 = load_json(INPUTS['prop123'])
     local_res = load_json(INPUTS['local_resources'])
+    studies_docs, studies_groups = build_studies_lookup(load_json(INPUTS['local_studies']))
     iz = load_json(INPUTS['iz'])
     soft_funding = load_json(INPUTS['soft_funding'])
     local_funds = load_json(INPUTS['local_funds'])
@@ -174,8 +198,13 @@ def main():
 
         dims = {}
 
-        # 1. has_hna — check local-resources housingPlans for type "HNA"
-        if lr and lr.get('housingPlans'):
+        # 1. has_hna — local-resources housingPlans of type HNA, or a finished needs assessment in
+        #    local-studies.json that names this place or county among those it covers (drafts do not count).
+        #    A housingPlans list with no HNA is "no"; no list at all is unknown.
+        own_kinds = studies_docs.get(geoid, set())
+        if own_kinds & {'hna', 'regional_hna'}:
+            dims['has_hna'] = True
+        elif lr and lr.get('housingPlans'):
             dims['has_hna'] = any(
                 p.get('type', '').upper() in ('HNA', 'HOUSING NEEDS ASSESSMENT')
                 for p in lr['housingPlans']
@@ -208,19 +237,22 @@ def main():
         else:
             dims['has_housing_authority'] = None
 
-        # 4. has_housing_nonprofits — check place entry, then fall back to county
+        # 4. has_housing_nonprofits — a listed group with its own page: local-resources advocacy for the place
+        #    (else its county), or a nonprofit, builder, service or advocacy group in local-studies.json serving
+        #    the place or its county. None listed is unknown, not "no" (lists are partial).
         adv = (lr or {}).get('advocacy', []) or (lr_county or {}).get('advocacy', [])
-        if adv:
+        if adv or studies_groups.get(geoid) or (containing_county and studies_groups.get(containing_county)):
             dims['has_housing_nonprofits'] = True
-        elif lr or lr_county:
-            dims['has_housing_nonprofits'] = False
         else:
             dims['has_housing_nonprofits'] = None
 
-        # 5. has_comp_plan — check local-resources housingPlans for comp plan type
+        # 5. has_comp_plan — local-resources housingPlans for comp plan type, or a comprehensive plan in
+        #    local-studies.json covering this place.
         #    Colorado counties are required to have master plans (C.R.S. § 30-28-106).
         #    Incorporated places > 2,000 population typically have comprehensive plans.
-        if lr and lr.get('housingPlans'):
+        if 'comprehensive_plan' in own_kinds or geo_type == 'county':
+            dims['has_comp_plan'] = True
+        elif lr and lr.get('housingPlans'):
             dims['has_comp_plan'] = any(
                 p.get('type', '').lower() in ('comprehensive plan', 'master plan', 'comp plan')
                 for p in lr['housingPlans']
@@ -296,6 +328,7 @@ def main():
             'dataSources': {
                 'prop123': 'data/policy/prop123_jurisdictions.json',
                 'localResources': 'data/hna/local-resources.json',
+                'localStudies': 'data/hna/local-studies.json',
                 'inclusionaryZoning': 'data/market/inclusionary_zoning_co.json',
                 'softFunding': 'data/policy/soft-funding-status.json',
                 'localFunds': 'data/policy/local-housing-funds.json',

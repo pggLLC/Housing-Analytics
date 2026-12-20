@@ -485,7 +485,19 @@
     "_employers_source": {
       "label": "SLV Development Resources Group",
       "url": "https://www.slvdrg.org/"
-    }
+    },
+    "advocacy": [
+      {
+        "name": "San Luis Valley Housing Coalition",
+        "url": "https://sites.google.com/slvhc.com/slvhc/about-us",
+        "checked": "2026-12-20"
+      },
+      {
+        "name": "Habitat for Humanity of the San Luis Valley",
+        "url": "https://www.slvhabitat.org/",
+        "checked": "2026-12-20"
+      }
+    ]
   },
   "county:08005": {
     "prop123": {
@@ -699,6 +711,11 @@
       {
         "name": "EFAA (Emergency Family Assistance Association)",
         "url": "https://efaa.org/"
+      },
+      {
+        "name": "Habitat for Humanity of the St. Vrain Valley",
+        "url": "https://stvrainhabitat.org/",
+        "checked": "2026-12-20"
       }
     ],
     "housingLead": {
@@ -891,6 +908,13 @@
         "stateAuditorId": "7208",
         "legalCheck": "2026-10-22"
       }
+    ],
+    "advocacy": [
+      {
+        "name": "San Luis Valley Housing Coalition",
+        "url": "https://sites.google.com/slvhc.com/slvhc/about-us",
+        "checked": "2026-12-20"
+      }
     ]
   },
   "county:08023": {
@@ -905,6 +929,13 @@
         "hudCode": "CO037",
         "stateAuditorId": "7240",
         "legalCheck": "2026-10-22"
+      }
+    ],
+    "advocacy": [
+      {
+        "name": "San Luis Valley Housing Coalition",
+        "url": "https://sites.google.com/slvhc.com/slvhc/about-us",
+        "checked": "2026-12-20"
       }
     ]
   },
@@ -1072,7 +1103,23 @@
     "_employers_source": {
       "label": "Denver Metro Chamber + Denver Public Schools annual report",
       "url": "https://www.denverchamber.org/"
-    }
+    },
+    "housingPlans": [
+      {
+        "name": "Denver Comprehensive Plan 2040",
+        "type": "Comprehensive Plan",
+        "year": 2019,
+        "url": "https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Community-Planning-and-Development/Planning/Comprehensive-Plan-2040",
+        "checked": "2026-12-20"
+      },
+      {
+        "name": "Housing an Inclusive Denver (five-year strategic plans)",
+        "type": "Housing Action Plan",
+        "year": 2021,
+        "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Housing-Stability/About-Housing-Stability/Plans-and-Reports/Five-Year-Strategic-Planning-Efforts",
+        "checked": "2026-12-20"
+      }
+    ]
   },
   "county:08033": {
     "prop123": {
@@ -1287,6 +1334,11 @@
       {
         "name": "Catholic Charities of Central Colorado",
         "url": "https://www.ccharitiescc.org/"
+      },
+      {
+        "name": "Pikes Peak Habitat for Humanity",
+        "url": "https://pikespeakhabitat.org/",
+        "checked": "2026-12-20"
       }
     ],
     "housingLead": {
@@ -1846,6 +1898,11 @@
       {
         "name": "Larimer County Housing Authority",
         "url": "https://www.larimer.org/housing"
+      },
+      {
+        "name": "Neighbor to Neighbor (Larimer County)",
+        "url": "https://www.n2n.org/about-us/",
+        "checked": "2026-12-20"
       }
     ],
     "housingLead": {
@@ -2001,7 +2058,14 @@
     "prop123": {
       "status": "Not committed",
       "link": "https://cdola.colorado.gov/commitment-filings"
-    }
+    },
+    "advocacy": [
+      {
+        "name": "San Luis Valley Housing Coalition",
+        "url": "https://sites.google.com/slvhc.com/slvhc/about-us",
+        "checked": "2026-12-20"
+      }
+    ]
   },
   "county:08081": {
     "prop123": {
@@ -2426,7 +2490,14 @@
     },
     "housingLead": {
       "name": "Rio Grande County Housing Authority"
-    }
+    },
+    "advocacy": [
+      {
+        "name": "San Luis Valley Housing Coalition",
+        "url": "https://sites.google.com/slvhc.com/slvhc/about-us",
+        "checked": "2026-12-20"
+      }
+    ]
   },
   "county:08107": {
     "prop123": {
@@ -2492,6 +2563,13 @@
         "hudCode": "CO043",
         "stateAuditorId": "7232",
         "legalCheck": "2026-10-22"
+      }
+    ],
+    "advocacy": [
+      {
+        "name": "San Luis Valley Housing Coalition",
+        "url": "https://sites.google.com/slvhc.com/slvhc/about-us",
+        "checked": "2026-12-20"
       }
     ]
   },
@@ -2883,6 +2961,22 @@
         "name": "CU Denver / Anschutz Medical Campus",
         "url": "https://www.ucdenver.edu/"
       }
+    ],
+    "housingPlans": [
+      {
+        "name": "Denver Comprehensive Plan 2040",
+        "type": "Comprehensive Plan",
+        "year": 2019,
+        "url": "https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Community-Planning-and-Development/Planning/Comprehensive-Plan-2040",
+        "checked": "2026-12-20"
+      },
+      {
+        "name": "Housing an Inclusive Denver (five-year strategic plans)",
+        "type": "Housing Action Plan",
+        "year": 2021,
+        "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Housing-Stability/About-Housing-Stability/Plans-and-Reports/Five-Year-Strategic-Planning-Efforts",
+        "checked": "2026-12-20"
+      }
     ]
   },
   "place:0807850": {
@@ -2950,6 +3044,14 @@
       {
         "name": "Boulder Valley School District",
         "url": "https://www.bvsd.org/"
+      }
+    ],
+    "housingPlans": [
+      {
+        "name": "Boulder Valley Comprehensive Plan",
+        "type": "Comprehensive Plan",
+        "url": "https://bouldercolorado.gov/projects/boulder-valley-comprehensive-plan",
+        "checked": "2026-12-20"
       }
     ]
   },
