@@ -331,10 +331,10 @@
 
   <main id="main-content" class="profile">
     <header class="page-head page-place">
-      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../places-hub.html#/places">Places and need</a></li><li><a href="index.html">Place profiles</a></li><li><span aria-current="page">Fruita</span></li></ol></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../places-hub.html#/places">Town or county</a></li><li><a href="index.html">Place profiles</a></li><li><span aria-current="page">Fruita</span></li></ol></nav>
       <p class="profile-county">Colorado · Mesa County</p>
       <h1>Fruita</h1>
-      <p class="place-sub">Fruita: about 5,150 households live here, and 35.6% of renters pay 30% or more of their income for housing (HUD’s count of households by income and housing cost, 2019 to 2023).</p>
+      <p class="place-sub">Fruita: about 5,150 households live here, and 35.6% of renters pay 30% or more of their income for housing (the U.S. Department of Housing and Urban Development’s count of households by income and housing cost, 2019 to 2023).</p>
       <p class="profile-open"><a class="button-link" href="../places-hub.html#/place/0828745">Housing needs assessment</a> <span class="note">Six chapters on Fruita, with charts and sources.</span></p>
     </header>
 
@@ -342,16 +342,16 @@
 
     <div class="place-grid">
       <div class="place-card">
-        <h2>Housing burden (HUD CHAS 2019-23)</h2>
+        <h2>Housing burden, 2019 to 2023</h2>
         <div class="place-stat"><span class="label">Renters paying 30%+ of income</span><span class="value" id="psRenterCb30">—</span></div>
         <div class="place-stat"><span class="label">Renters paying 50%+ of income</span><span class="value" id="psRenterCb50">—</span></div>
         <div class="place-stat"><span class="label">Owners paying 30%+ of income</span><span class="value" id="psOwnerCb30">—</span></div>
         <div class="place-stat"><span class="label">Renter households</span><span class="value" id="psRenterTotal">—</span></div>
         <div class="place-stat"><span class="label">Owner households</span><span class="value" id="psOwnerTotal">—</span></div>
-        <p class="place-src">Source: <a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS 2019-2023</a>, HUD's own figures for this place (split from census tracts only where HUD publishes no place row) (<a href="../data/hna/place-chas.json">site copy</a>).</p>
+        <p class="place-src">Source: <a href="https://www.huduser.gov/portal/datasets/cp.html">HUD CHAS 2019-2023</a> (CHAS is the U.S. Department of Housing and Urban Development’s count of households by income and housing cost), HUD's own figures for this place (split from census tracts only where HUD publishes no place row) (<a href="../data/hna/place-chas.json">site copy</a>).</p>
       </div>
       <div class="place-card">
-        <h2>AMI tier breakdown (renters)</h2>
+        <h2>Renters by income band (AMI, area median income)</h2>
         <div class="place-stat"><span class="label">≤30% AMI</span><span class="value" id="psTierLte30">—</span></div>
         <div class="place-stat"><span class="label">31-50% AMI</span><span class="value" id="psTier3150">—</span></div>
         <div class="place-stat"><span class="label">51-80% AMI</span><span class="value" id="psTier5180">—</span></div>
@@ -619,7 +619,8 @@
         var box = document.getElementById('psPlLand');
         var note = document.getElementById('psPlNote');
         if (land && land.groups && land.groups.length) {
-          var colors = { public: '#2f6f9f', companies: '#d68910', nonprofits: '#9b59b6', people: '#c9b79c', unsorted: '#d5d8dc' };
+          // Shared palette tokens (hub/palette.css), never page colours: no gold (owner rule, 3 Dec 2026; audit CP-10 and CX-30, 17 Dec).
+          var colors = { public: 'var(--c-blue)', companies: 'var(--c-amber)', nonprofits: 'var(--c-purple)', people: 'var(--slate)', unsorted: 'var(--grey)' };
           var bar = '<div class="pl-stack" role="img" aria-label="Who holds the land: ' + land.groups.map(function (g) { return g.label + ' ' + g.share + '%'; }).join(', ') + '">' +
             land.groups.map(function (g) { return '<span style="width:' + g.share + '%;background:' + colors[g.key] + '"></span>'; }).join('') + '</div>';
           var leg = '<ul class="pl-legend">' + land.groups.map(function (g) { return '<li><i style="background:' + colors[g.key] + '"></i>' + g.label + ' ' + g.share + '%</li>'; }).join('') + '</ul>';

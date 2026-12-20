@@ -161,7 +161,7 @@ DEFAULT_TEMPLATE = '''<!DOCTYPE html>
         <div class="place-stat"><span class="label">Owner households</span><span class="value" id="psOwnerTotal">—</span></div>
       </div>
       <div class="place-card">
-        <h2>AMI tier breakdown (renters)</h2>
+        <h2>Renters by income band (AMI, area median income)</h2>
         <div class="place-stat"><span class="label">≤30% AMI</span><span class="value" id="psTierLte30">—</span></div>
         <div class="place-stat"><span class="label">31-50% AMI</span><span class="value" id="psTier3150">—</span></div>
         <div class="place-stat"><span class="label">51-80% AMI</span><span class="value" id="psTier5180">—</span></div>
@@ -396,7 +396,7 @@ def build_subtitle(place_chas: dict, cross_county: dict | None, place_name: str 
         bits.append(f"about {int(round(total)):,} households live here")
     if cb30 > 0 and renters >= MIN_HH_FOR_RATE:
         bits.append(f"{cb30*100:.1f}% of renters pay 30% or more of their income for housing "
-                    "(HUD\u2019s count of households by income and housing cost, 2019 to 2023)")
+                    "(the U.S. Department of Housing and Urban Development\u2019s count of households by income and housing cost, 2019 to 2023)")
     line = f"{name}: " + ', and '.join(bits) + '.' if bits else f"Housing need in {name}, Colorado."
     if cross_county and len(cross_county.get('all_counties', [])) > 1:
         line += ' This place spans more than one county.'

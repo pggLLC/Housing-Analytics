@@ -26,6 +26,9 @@ on:
       - 'css/**'
       - '*.html'
       - 'js/**'
+      # The step pages, hubs and place pages draw from hub/ (built from the lab and ported), so a
+      # hub-only port changed what visitors see without either browser check running (audit CP-17, 17 Dec 2026).
+      - 'hub/**'
       # Audited pages draw from data files and an unrendered page is now
       # unaudited, so a data-only PR can break this check.
       - 'data/**'

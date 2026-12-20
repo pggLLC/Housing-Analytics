@@ -276,11 +276,17 @@ test('the confidence claim names the project steps it does not cover', () => {
   const conf = jurisdictionOnly.conclusions.find((c) => c.id === 'confidence');
   assert(conf && conf.verdict, 'Larimer County has no confidence verdict; pick a digest that has one');
   assert(/public-data confidence/.test(conf.verdict), 'the verdict does not say it is about public data: ' + conf.verdict);
-  ['Market analysis', 'Scenarios', 'Deal test'].forEach((label) => {
+  // The unrun steps are named in the contract's own step words (Codex P1 on #3429: pin the agreement, not the copy), and
+  // the market step's word is the tool the site's menu names, so a rename on one side alone fails here.
+  const unrun = Contract.PROJECT_STEPS.map((k) => Contract.STEPS.find((s) => s.key === k).label);
+  const market = Contract.STEPS.find((s) => s.key === 'market').label;
+  assert(fs.readFileSync(path.join(__dirname, '..', 'hub/nav.js'), 'utf8').includes("'" + market + "'"),
+    'the Recommendation names the market step "' + market + '", which the site menu (hub/nav.js) does not');
+  unrun.forEach((label) => {
     assert(conf.plain.includes(label), 'confidence text does not name the unrun "' + label + '": ' + conf.plain);
     assert(jurisdictionOnly.headline.plain.includes(label), 'headline does not name the unrun "' + label + '"');
   });
-  assert.deepStrictEqual(jurisdictionOnly.projectStepsNotRun, ['Market analysis', 'Scenarios', 'Deal test']);
+  assert.deepStrictEqual(jurisdictionOnly.projectStepsNotRun, unrun);
 
   const done = (extra) => Object.assign({ completedAt: '2026-09-24T00:00:00Z' }, extra);
   const complete = Contract.build({ digest, generatedAt: 'x', project: {

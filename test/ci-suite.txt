@@ -357,6 +357,7 @@ test:chrome-working-place
 test:minify-scripts
 test:shared-parts
 test:retired-names
+test:place-profile-no-gold
 test:sentence-case
 test:calc-page-names
 test:chas-range-label
