@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T14:19:11.258128Z",
+  "generated": "2026-12-20T15:17:00.664350Z",
   "files": {
     "data/_manifest.json": {
       "featureCount": 0,
@@ -9279,7 +9279,7 @@
     "data/paper/figures.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 16273
+      "bytes": 16275
     },
     "data/paper/model-parameters.json": {
       "featureCount": 0,
@@ -9989,7 +9989,7 @@
     "data/policy_briefs_curated.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 469060
+      "bytes": 469069
     },
     "data/polymarket-curated.json": {
       "featureCount": 0,
@@ -10064,7 +10064,7 @@
     "data/research-journal.json": {
       "featureCount": 0,
       "placeholder": false,
-      "bytes": 88406
+      "bytes": 88931
     },
     "data/resort-workforce-housing-programs.json": {
       "featureCount": 0,
