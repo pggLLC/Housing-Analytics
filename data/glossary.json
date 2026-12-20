@@ -1467,7 +1467,7 @@
     {
       "term": "qualified renters",
       "label": "Qualified renters",
-      "definition": "Renter households a tax credit home could serve, by CHFA's rule: income at or under the home's AMI limit, rent no more than 40% of income, and a household size that fits. A capture rate divides a project's homes by them. They are today's renters at one income level, far fewer than a place's homes needed.",
+      "definition": "Renter households a tax credit home could serve, by CHFA's rule: income at or under the home's AMI limit, rent no more than 40% of income, and a household size that fits. A capture rate divides a project's homes by them. They are today's renters at one income level, a different count from a place's homes needed.",
       "autolink": false,
       "source": {
         "name": "CHFA 2027-2028 Qualified Allocation Plan, Appendix A (Market Study Guide)",
