@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-20T11:13:27.204Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-20T14:18:26.874Z. Do not edit by hand.
 
 ---
 
@@ -2070,7 +2070,7 @@
 | `data/policy_briefs_curated.json` | 458.1 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
 | `data/polymarket-data.json` | 18.7 KB | ✅ | — |
-| `data/polymarket-history.json` | 290.8 KB | ✅ | — |
+| `data/polymarket-history.json` | 292.8 KB | ✅ | — |
 | `data/processed/rent_burden_crosscheck.json` | 648.2 KB | ✅ | — |
 | `data/provenance/deal-calculator.json` | 3.0 KB | ✅ | — |
 | `data/provenance/hna-scenario-builder.json` | 4.1 KB | ✅ | — |
@@ -2847,7 +2847,7 @@
 | `tests/policy_schema.py` | 13.8 KB |
 | `tests/test_acs_reliability.py` | 19.0 KB |
 | `tests/test_acs_vintage_var_aliases.py` | 4.2 KB |
-| `tests/test_agency_releases.py` | 14.5 KB |
+| `tests/test_agency_releases.py` | 16.9 KB |
 | `tests/test_award_rows.py` | 4.3 KB |
 | `tests/test_bps_monthly.py` | 6.4 KB |
 | `tests/test_build_chfa_apartment_survey.py` | 7.0 KB |
