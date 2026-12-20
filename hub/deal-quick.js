@@ -622,7 +622,7 @@
       // another place's page (which does not redraw the estimate), the boxes still hold the old place (Codex, #2949).
       if (followed === null) return; // the boxes were never set from a place: nothing to bring back
       var S = global.LabDealQuickSale;
-      global.sessionStorage.setItem(KEEP, JSON.stringify({ v: 1, place: followed || '', kind: kind, q: q, sale: S && S.state ? S.state() : null, at: Date.now() }));
+      global.sessionStorage.setItem(KEEP, JSON.stringify({ v: 1, place: followed || '', kind: kind, q: q, sale: S && S.state ? S.state() : null, at: keptAt }));
     } catch (e) { /* storage off or full: Back shows the example, as before */ }
   }
   function unkeep() {
@@ -645,6 +645,9 @@
   // address). It replaces only the starting mix: a mix the reader typed, or an estimate brought back from the full
   // calculator after the market check was run, is never overwritten. Use the starting mix puts the example back and
   // marks that market check as set aside, so it does not come back on the next visit.
+  // keptAt is when the reader last changed the estimate (a box, or the undo), not when the page saved it: the save on
+  // pagehide also runs while the reader is on the market check, and an untouched estimate must not outdate a market
+  // check run after it (Codex, HA #3433).
   var MARKET_KEY = 'coho-market-scenario-v1', keptAt = 0, fromMk = null;
   function marketScenario(g) {
     try {
@@ -659,7 +662,9 @@
   function fromMarket() {
     var g = pagePlace();
     var m = g ? marketScenario(g) : null;
-    if (m && m.at > keptAt && (!fromMk || m.at > fromMk.at) && (sameMix(START.tiers) || (fromMk && sameMix(mixOf(fromMk))))) {
+    // After a reload the estimate brought back still holds the market check's mix: keep its line and undo.
+    if (m && !fromMk && !sameMix(START.tiers) && sameMix(mixOf(m))) fromMk = m;
+    else if (m && m.at > keptAt && (!fromMk || m.at > fromMk.at) && (sameMix(START.tiers) || (fromMk && sameMix(mixOf(fromMk))))) {
       q.tiers = mixOf(m); fromMk = m;
     }
     // The line shows while the mix is still the market check's, on its place.
@@ -670,7 +675,7 @@
       var o = JSON.parse(global.sessionStorage.getItem(MARKET_KEY) || 'null');
       if (o && fromMk && o.g === fromMk.g) { o.undone = true; global.sessionStorage.setItem(MARKET_KEY, JSON.stringify(o)); }
     } catch (e) { /* storage off: the starting mix still comes back for this visit */ }
-    q.tiers = JSON.parse(JSON.stringify(START.tiers)); fromMk = null;
+    q.tiers = JSON.parse(JSON.stringify(START.tiers)); fromMk = null; keptAt = Date.now();
   }
   if (typeof global.addEventListener === 'function') global.addEventListener('pagehide', function () { if (kept) keep(); });
   function follow() {
@@ -1129,6 +1134,7 @@
   document.addEventListener('change', function (ev) {
     var t = ev.target, n = t && t.name;
     if (!n || n.indexOf('quick:') !== 0) return;
+    keptAt = Date.now(); // the reader changed the estimate (see MARKET_KEY)
     if (n === 'quick:county') { setCounty(t.value); adopt(q.county, placeLabel()); }
     else if (n === 'quick:place') { q.place = /^08\d{5}$/.test(t.value) ? t.value : ''; adopt(q.place || q.county, placeLabel()); }
     else if (n === 'quick:tdc') { var v = Number(t.value); if (v > 0) q.tdc = Math.round(v); }
