@@ -122,7 +122,11 @@ export function landingPage(file, domain) {
 <meta property="og:type" content="website">
 <meta property="og:url" content="${esc(url)}">
 <style>
-  main.landing { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 2.5rem; }
+  /* The top padding is the one the shared page top cancels (hub/templates.css .page-head margin-top: -1rem on phones,
+     -1.5rem wider), so the breadcrumb sits where it does on the hub pages (audit 20 Dec: it was 8-16px lower). */
+  main.landing { max-width: 44rem; margin: 0 auto; padding: 1rem 1.25rem 2.5rem; }
+  @media (min-width: 768px) { main.landing { padding-top: 1.5rem; } }
+  main.landing .page-head .crumbs { line-height: 1.5; }
   main.landing .open { display: inline-block; background: var(--pine, #1B4D3E); color: var(--on-fill, #FFFFFF); padding: .8rem 1.3rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
   main.landing h2 { font-size: 1.05rem; margin: 2rem 0 .5rem; }
   main.landing ul { padding-left: 1.2rem; margin: 0; }
