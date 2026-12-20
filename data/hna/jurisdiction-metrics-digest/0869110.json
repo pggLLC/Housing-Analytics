@@ -239,14 +239,14 @@
     "pct_owner_burdened_30plus": {
       "value": null,
       "geography_level": "place",
-      "confidence": "low",
+      "confidence": "missing",
       "source_id": "hud-chas-place",
       "as_of": "HUD CHAS 2019-2023",
       "measure_type": "level",
       "denominator_key": "owner_households",
       "denominator": 0,
       "min_denominator": 50,
-      "denominator_floor_applied": true
+      "denominator_floor_applied": false
     },
     "in_commuters": {
       "value": 33,
@@ -998,38 +998,38 @@
     "pct_owner_stock_affordable_80ami": {
       "value": null,
       "geography_level": "place",
-      "confidence": "low",
+      "confidence": "missing",
       "source_id": "acs-b25075",
       "as_of": "ACS 2020-2024 5-year",
       "measure_type": "level",
       "denominator_key": "owner_occupied_housing_units",
       "denominator": 0,
       "min_denominator": 50,
-      "denominator_floor_applied": true
+      "denominator_floor_applied": false
     },
     "pct_owner_stock_affordable_100ami": {
       "value": null,
       "geography_level": "place",
-      "confidence": "low",
+      "confidence": "missing",
       "source_id": "acs-b25075",
       "as_of": "ACS 2020-2024 5-year",
       "measure_type": "level",
       "denominator_key": "owner_occupied_housing_units",
       "denominator": 0,
       "min_denominator": 50,
-      "denominator_floor_applied": true
+      "denominator_floor_applied": false
     },
     "pct_owner_stock_affordable_120ami": {
       "value": null,
       "geography_level": "place",
-      "confidence": "low",
+      "confidence": "missing",
       "source_id": "acs-b25075",
       "as_of": "ACS 2020-2024 5-year",
       "measure_type": "level",
       "denominator_key": "owner_occupied_housing_units",
       "denominator": 0,
       "min_denominator": 50,
-      "denominator_floor_applied": true
+      "denominator_floor_applied": false
     },
     "pct_housing_built_pre1970": {
       "value": 24.1,
