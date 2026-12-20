@@ -90,6 +90,34 @@
         "https://laplatahousing.colorado.gov/",
         "https://laplatahousing.colorado.gov/community-resources/housing-needs-assessment"
       ]
+    },
+    {
+      "id": "eagle-county-regional-hna-eps-2026",
+      "kind": "regional_hna",
+      "status": "final",
+      "title": "Eagle County Regional Housing Needs Assessment (Economic & Planning Systems)",
+      "client": "Eagle County Housing Partners",
+      "date": "2026-01-14",
+      "date_note": "DOLA approved it on 14 Jan 2026 (DOLA approved-assessments sheet). The project page says it covers the Eagle River Valley: Avon, Eagle, Gypsum, Minturn, Red Cliff, Vail and unincorporated Eagle County, not Basalt or the Roaring Fork Valley.",
+      "dola_approved": "2026-01-14",
+      "url": "https://www.townofeagle.org/1197/2025-Eagle-County-Regional-Housing-Needs",
+      "covers": [
+        "08037",
+        "0804110",
+        "0822200",
+        "0833695",
+        "0850920",
+        "0863265",
+        "0880040"
+      ],
+      "source": "town_page",
+      "checked": "2026-12-20",
+      "replaces_url": [
+        "https://www.townofeagle.org/1197/2025-Eagle-County-Regional-Housing-Needs",
+        "https://www.avon.org/2382/Housing",
+        "https://www.avon.org/2382/Housing#docaccess-a177663a8c2d3f397eca9b1979036831907e6ef41ccb4ea5aa15f403cfbd4e4b",
+        "https://dlg.colorado.gov/housing-plans"
+      ]
     }
   ]
 }
