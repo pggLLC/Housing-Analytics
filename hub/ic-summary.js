@@ -226,30 +226,35 @@
     ], rows, { noun: 'places', placeholder: 'Place' }) + T.source('LEHD LODES, Census ACS and CHFA', 'https://lehd.ces.census.gov/data/', String(M.lehd.meta && (M.lehd.meta.generated_at || M.lehd.meta.generated || M.lehd.meta.generatedAt) || '').slice(0, 10) || null);
   }
 
-  // Every CHFA tax credit award in the town or its county, newest first (the live page's award history).
+  // Every CHFA tax credit award in the town, or in the county for a county, newest first (the live page's award history).
+  // A town lists only its own awards; the county's total follows as context, labelled, so a town never reads its
+  // county's awards as its own (audit CX-53: Salida showed Chaffee County's 6 awards and 210 homes as its history).
   function awardHistory(P, name, fips, isCounty, cname) {
-    var city = name.toLowerCase(), rows = (P.properties || []).filter(function (p) {
-      if (!(p.program_type || []).some(function (t) { return t.indexOf('lihtc-') === 0; })) return false;
-      return (!isCounty && String(p.city || '').toLowerCase().trim() === city) || p.county_fips === fips;
-    }).filter(function (p) { return p.award_year || p.year_placed_in_service || p.latest_year; }).map(function (p) {
+    var city = name.toLowerCase(), lihtc = (P.properties || []).filter(function (p) {
+      return (p.program_type || []).some(function (t) { return t.indexOf('lihtc-') === 0; }) && (p.award_year || p.year_placed_in_service || p.latest_year);
+    }), row = function (p) {
       return { year: p.award_year || p.year_placed_in_service || p.latest_year, name: p.property_name || 'Unnamed', city: p.city, units: p.total_units || p.assisted_units || 0,
         credit: p.type_of_credits, nine: (p.program_type || []).indexOf('lihtc-9pct') !== -1, four: (p.program_type || []).indexOf('lihtc-4pct') !== -1 };
-    }).sort(function (a, b) { return b.year - a.year; });
+    }, newest = function (a, b) { return b.year - a.year; };
+    var inCounty = lihtc.filter(function (p) { return p.county_fips === fips; }).map(row);
+    var rows = (isCounty ? inCounty : lihtc.filter(function (p) { return String(p.city || '').toLowerCase().trim() === city; }).map(row)).sort(newest);
+    var countyUnits = inCounty.reduce(function (t, x) { return t + x.units; }, 0);
+    var context = !isCounty && inCounty.length ? '<p class="note">' + esc(cname) + ' as a whole, for context: ' + num(inCounty.length) + ' award' + (inCounty.length === 1 ? '' : 's') + ' · ' + num(countyUnits) + ' homes.</p>' : '';
     var h = '<h2>CHFA tax credit award history</h2>';
-    if (!rows.length) return h + '<p class="note">No CHFA tax credit awards on file for ' + esc(isCounty ? name : name + ' or ' + cname) + '.</p>';
+    if (!rows.length) return h + '<p class="note">No CHFA tax credit awards on file in ' + esc(name) + '.</p>' + context;
     var units = rows.reduce(function (t, x) { return t + x.units; }, 0);
     // A property opens COHO's sourced deal summary where one is written for that award.
     rows.forEach(function (x) { x.deal = global.LabDeals ? global.LabDeals.summaryHref({ agency: 'CHFA', year: x.year, name: x.name }) : null; });
-    return fold(h + '<div class="metrics">' + metric('Awards', num(rows.length), isCounty ? 'In ' + name : 'In ' + name + ' and the rest of ' + cname) + metric('Homes', num(units)) +
+    return fold(h + '<div class="metrics">' + metric('Awards', num(rows.length), 'In ' + name) + metric('Homes', num(units)) +
       metric('9% awards', num(rows.filter(function (x) { return x.nine; }).length)) + metric('4% awards', num(rows.filter(function (x) { return x.four; }).length)) + '</div>' +
-      awardsByYear(rows, isCounty ? name : name + ' and ' + cname) +
+      context + awardsByYear(rows, name) +
       UI.table('ic-awards', 'CHFA tax credit awards, newest first', [
         { key: 'year', label: 'Year', num: true }, { key: 'name', label: 'Property', href: function (r) { return r.deal; }, tip: 'A linked name opens COHO’s sourced deal summary' }, { key: 'city', label: 'Town' },
         { key: 'units', label: 'Homes', num: true, fmt: num }, { key: 'credit', label: 'Credit' }
       ], rows, { noun: 'awards', placeholder: 'Property or town' }) +
       '<p><a href="#/deals?county=' + esc(encodeURIComponent(String(isCounty ? name : cname).replace(/ County$/, ''))) + '">Deal summaries for ' + esc(String(isCounty ? name : cname).replace(/ County$/, '')) + ' County →</a> Each written-up award, with its sources.</p>' +
       T.source('CHFA tax credit properties, merged with HUD and USDA records', 'https://www.chfainfo.com/rental-housing/housing-credit', String(P.metadata && (P.metadata.generated || P.metadata.generatedAt) || '').slice(0, 10) || null),
-      num(rows.length) + ' awards and ' + num(units) + ' homes. Latest: ' + rows[0].name + (rows[0].city ? ', ' + rows[0].city : '') + ', ' + rows[0].year + '.');
+      num(rows.length) + (rows.length === 1 ? ' award and ' : ' awards and ') + num(units) + ' homes in ' + name + '. Latest: ' + rows[0].name + (rows[0].city ? ', ' + rows[0].city : '') + ', ' + rows[0].year + '.');
   }
 
   // Homes in CHFA tax credit awards, by year, for the most recent twelve years with an award.

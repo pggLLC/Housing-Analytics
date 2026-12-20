@@ -21,7 +21,7 @@
   "policy-hub.html"
  ],
  "lab": {
-  "commit": "c2d6e33e019a5de02a475a0e8f7db1dd684b64b5",
+  "commit": "5a6cc9f99b43119dac6dd436f5298c778f4ae702",
   "dirty": false
  },
  "files": {
@@ -81,7 +81,7 @@
   "hub/home.css": "6f6249b9166478731a8b60292b197842863184f64a2c3fed41b1a07c14e36aad",
   "hub/home.js": "24091e1f25d156a856b63a13020d59d7b32525bff238bcb76c89b000bc2d7227",
   "hub/homes.js": "048cc62e0cfd9789252368d9aecf8e951c96500f207d94bb41f54dc7e6684d2b",
-  "hub/ic-summary.js": "efbdb923ed0d9c7ca710b1f21b6be4fae07f46842a58c371c4a3e99497db3207",
+  "hub/ic-summary.js": "6ca80276e710d4936454c150727db1d34c5d8a8aafbc22419bd35e5ccd495773",
   "hub/icons.js": "cf322a685b5dc9a9f7bdcb79bc3a75306aff3a2c3931ff329b65307937532c62",
   "hub/lab-config.js": "3f85eb01ee4e3abfbc287bd067b50141e513e0757e7cd8d226f23ff86d87d97a",
   "hub/lab-wave2.css": "ab1303c77232cd775f5a19296fafd69aaa59cadc4c8da99d6ff869004fb28a76",
