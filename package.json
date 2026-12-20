@@ -424,6 +424,7 @@
     "test:project-teams": "node test/project-teams.test.mjs",
     "test:repo-private-data": "node test/repo-private-data.test.mjs",
     "test:policy-briefs-curated": "node test/policy-briefs-curated.test.js",
+    "test:design-brief-seniors": "node test/design-brief-seniors.test.js",
     "test:colorado-decades": "node --test test/colorado-decades.test.mjs",
     "test:colorado-before-1940": "node --test test/colorado-before-1940.test.mjs",
     "test:hud-subsidized-history": "node --test test/hud-subsidized-history.test.mjs",
