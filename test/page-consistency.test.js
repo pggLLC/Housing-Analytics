@@ -30,6 +30,7 @@ const drawsHeader = (html) => /<header class="site-header">|src="\/?js\/navigati
 (async () => {
   console.log('\nPage consistency: one header, menu and type on every free page');
 
+  const MENU_TITLES = [...fs.readFileSync(path.join(ROOT, 'hub/nav.js'), 'utf8').matchAll(/\{ id: '[a-z]+', title: '([^']+)'/g)].map((m) => m[1]);
   const { LANDING_PAGES, landingPage } = await import(path.join(ROOT, 'scripts/lib/tool-landing-pages.mjs'));
   for (const name of LANDING_PAGES.keys()) {
     const html = landingPage(name, 'cohoanalytics.com');
@@ -40,6 +41,15 @@ const drawsHeader = (html) => /<header class="site-header">|src="\/?js\/navigati
       /<body[^>]*class="[^"]*\bchrome-page\b/.test(html) &&
       !/(^|[\s,}])body\s*\{[^}]*font/.test(style) && !/h1\s*\{[^}]*font-(family|size)/.test(style),
     `explore/${name}: site header, menu, footer and shared type`);
+    // A breadcrumb, not a step bar (audit CP-P005): the hub's own markup, its menu named in hub/nav.js's words, its last
+    // item the page's own title, and every link a page the build serves.
+    const crumbs = (/<nav class="crumbs" aria-label="Breadcrumb">([\s\S]*?)<\/nav>/.exec(html) || [])[1];
+    const items = crumbs ? [...crumbs.matchAll(/<li>(?:<a [^>]*>|<span [^>]*>)([^<]*)<\/(?:a|span)><\/li>/g)].map((m) => m[1]) : [];
+    const links = crumbs ? [...crumbs.matchAll(/href="\/([^"#]*)/g)].map((m) => m[1] || 'index.html') : [];
+    const h1 = (/<h1>([^<]*)<\/h1>/.exec(html) || [])[1];
+    ok(crumbs && one(/class="crumbs"/g) && !/<[a-z]+[^>]*class="[^"]*\b(ma-step-bar|step-bar)\b/.test(html) && items[0] === 'Home' &&
+      MENU_TITLES.indexOf(items[1]) > -1 && items[items.length - 1] === h1 && links.every((f) => fs.existsSync(path.join(ROOT, f))),
+    `explore/${name}: breadcrumb ${items.join(' / ')} (menu from hub/nav.js, ends on the title, links served)`);
   }
 
   const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html') && !f.startsWith('developer'));
@@ -82,6 +92,17 @@ const drawsHeader = (html) => /<header class="site-header">|src="\/?js\/navigati
   const look = path.join(ROOT, 'hub/look.css');
   const hub = fs.existsSync(look) ? tok(fs.readFileSync(look, 'utf8')) : {};
   ok(Object.keys(hub).every((k) => !(k in want) || hub[k] === want[k]), `hub/look.css tokens agree where present (${Object.keys(hub).length} found)`);
+
+  // The shared page top sits at one height everywhere (audit 20 Dec 2026: town profiles and /explore/ landings had
+  // the breadcrumb 8-16px lower than the hub pages). Profiles load the one type scale; a landing's top padding is
+  // the one the shared page top cancels (-1rem on phones, -1.5rem wider, hub/templates.css).
+  const placeDir = path.join(ROOT, 'places');
+  const profiles = fs.readdirSync(placeDir).filter((f) => f.endsWith('.html'));
+  const noScale = profiles.filter((f) => !/<link rel="stylesheet" href="\.\.\/hub\/type-scale\.css">/.test(fs.readFileSync(path.join(placeDir, f), 'utf8')));
+  ok(noScale.length === 0, `every places/ page loads hub/type-scale.css (${profiles.length - noScale.length} of ${profiles.length}${noScale.length ? '; missing: ' + noScale.slice(0, 5).join(', ') : ''})`);
+  const landSrc = fs.readFileSync(path.join(ROOT, 'scripts/lib/tool-landing-pages.mjs'), 'utf8');
+  ok(/main\.landing \{[^}]*padding: 1rem /.test(landSrc) && /@media \(min-width: 768px\) \{ main\.landing \{ padding-top: 1\.5rem; \} \}/.test(landSrc),
+    'the /explore/ landings pad their top by what the shared page top cancels (1rem, 1.5rem from 768px)');
 
   console.log(failed ? `\nPage consistency: ${failed} failed` : '\nPage consistency: PASS');
   process.exit(failed ? 1 : 0);

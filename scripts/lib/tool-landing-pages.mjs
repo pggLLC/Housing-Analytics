@@ -3,7 +3,8 @@
 // So the public build writes a short, real page for each at explore/<old file name>: what the tool answers, what
 // is in it, and one button into the view. No figures, so nothing here can go stale or disagree with the tool.
 // The old addresses keep forwarding as before (js/path-resolver.js), including ?classic=1 and carried places.
-// Each page wears the site's header, menu and footer (scripts/build-member-chrome.mjs, as the other free pages do),
+// Each page wears the site's header, menu and footer, and the shared page top (breadcrumb, kicker, title, first line:
+// hub/templates.js head(), audit CP-P005 17 Dec 2026) (scripts/build-member-chrome.mjs, as the other free pages do),
 // so a visitor who lands here from search can reach the rest of the site (visual consistency check, 6 Dec 2026:
 // these 12 pages had a bare "COHO Analytics" link and no menu). Served at /explore/, so addresses start at the root.
 
@@ -81,6 +82,29 @@ export const LANDING_PAGES = new Map(Object.entries({
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// The breadcrumb every non-step page wears (audit CP-P005, 17 Dec 2026: these landings had none). Same markup and class
+// as the hub's own (hub/templates.js crumbs(), styled by hub/templates.css, which these pages load), and the menu's
+// words are read from hub/nav.js, so a renamed menu renames the trail here too. Opportunities sits inside Build a deal.
+const NAV = fs.readFileSync(path.join(ROOT, 'hub/nav.js'), 'utf8');
+const menuTitle = (id) => {
+  const m = new RegExp("\\{ id: '" + id + "', title: '([^']+)'").exec(NAV);
+  if (!m) throw new Error('tool-landing-pages: hub/nav.js has no menu ' + id);
+  return m[1];
+};
+const HUB_MENU = {
+  'places-hub.html': [{ id: 'places', href: 'places-hub.html#/places' }],
+  'deal-hub.html': [{ id: 'deal', href: 'deal-hub.html#/projects' }],
+  'policy-hub.html': [{ id: 'policy', href: 'policy-hub.html#/guides' }],
+  'opportunities-hub.html': [{ id: 'deal', href: 'deal-hub.html#/projects' }, { label: 'Opportunities', href: 'opportunities-hub.html#/opportunities' }]
+};
+export function landingCrumbs(p) {
+  const hub = HUB_MENU[p.href.split('#')[0]];
+  if (!hub) throw new Error('tool-landing-pages: no menu for ' + p.href);
+  const list = [{ label: 'Home', href: '' }].concat(hub.map((h) => ({ label: h.label || menuTitle(h.id), href: h.href })), [{ label: p.title }]);
+  return '<nav class="crumbs" aria-label="Breadcrumb"><ol>' + list.map((c, i) =>
+    '<li>' + (i < list.length - 1 ? '<a href="/' + esc(c.href) + '">' + esc(c.label) + '</a>' : '<span aria-current="page">' + esc(c.label) + '</span>') + '</li>').join('') + '</ol></nav>';
+}
+
 export function landingPage(file, domain) {
   const p = LANDING_PAGES.get(file);
   if (!p) throw new Error('no landing page for ' + file);
@@ -98,10 +122,11 @@ export function landingPage(file, domain) {
 <meta property="og:type" content="website">
 <meta property="og:url" content="${esc(url)}">
 <style>
-  main.landing { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 2.5rem; }
-  main.landing .kicker { color: var(--muted, #64748B); font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 .4rem; }
-  main.landing h1 { margin: 0 0 .75rem; }
-  main.landing .lede { font-size: 1.15rem; margin: 0 0 1.5rem; }
+  /* The top padding is the one the shared page top cancels (hub/templates.css .page-head margin-top: -1rem on phones,
+     -1.5rem wider), so the breadcrumb sits where it does on the hub pages (audit 20 Dec: it was 8-16px lower). */
+  main.landing { max-width: 44rem; margin: 0 auto; padding: 1rem 1.25rem 2.5rem; }
+  @media (min-width: 768px) { main.landing { padding-top: 1.5rem; } }
+  main.landing .page-head .crumbs { line-height: 1.5; }
   main.landing .open { display: inline-block; background: var(--pine, #1B4D3E); color: var(--on-fill, #FFFFFF); padding: .8rem 1.3rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
   main.landing h2 { font-size: 1.05rem; margin: 2rem 0 .5rem; }
   main.landing ul { padding-left: 1.2rem; margin: 0; }
@@ -112,9 +137,7 @@ export function landingPage(file, domain) {
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <main id="main-content" class="landing">
-<p class="kicker">Colorado housing</p>
-<h1>${esc(p.title)}</h1>
-<p class="lede">${esc(p.lede)}</p>
+<header class="page-head page-hub" data-template="prose">${landingCrumbs(p)}<p class="page-kind">Colorado housing</p><h1>${esc(p.title)}</h1><p class="page-answer">${esc(p.lede)}</p></header>
 <p><a class="open" href="/${esc(p.href)}">Open ${esc(p.title)} →</a></p>
 <h2>What is in it</h2>
 <ul>

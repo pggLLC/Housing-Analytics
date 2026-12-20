@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated": "2026-12-18T09:58:52Z",
+    "generated": "2026-12-20T09:40:06Z",
     "method": "Housing News publishers not in data/alerts/outlet-register.json. Their stories show with an \"Unverified outlet\" tag until the outlet is ticked in the \"Outlets to review\" issue.",
     "week": {
-      "since": "2026-12-12",
-      "checked": 52,
-      "unverified": 5,
+      "since": "2026-12-14",
+      "checked": 49,
+      "unverified": 6,
       "weak": 2
     }
   },
@@ -99,6 +99,24 @@
         }
       ],
       "first_listed": "2026-12-17"
+    },
+    {
+      "id": "4ae0414c04",
+      "name": "Veteran.com",
+      "domains": [
+        "veteran.com"
+      ],
+      "stories": 1,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "headlines": [
+        {
+          "title": "Colorado Home Loan Programs for Veterans",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9GOThCbzgxQ3o2T0JzUG9uVzBGU25JdGNzajNnb0xVSFFnU00zSTVqNlA2aEpLV0ZTN0MzMmtkREhZQ2NGVmV6eXFyYmxCQTUxRV9MQWZYcUl4dGhDNEE?oc=5",
+          "date": "2026-12-14"
+        }
+      ],
+      "first_listed": "2026-12-19"
     },
     {
       "id": "5efa3bdbd9",
@@ -903,24 +921,6 @@
         }
       ],
       "first_listed": "2026-12-17"
-    },
-    {
-      "id": "ef9814d69f",
-      "name": "CraigDailyPress.com",
-      "domains": [
-        "craigdailypress.com"
-      ],
-      "stories": 1,
-      "first_seen": "2026-09-21",
-      "last_seen": "2026-09-21",
-      "headlines": [
-        {
-          "title": "Colorado housing market faces falling buyer demand as mortgage rates hit two-year high",
-          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPc2UtSEUxTlY1dHVzaklGZ0FSM1JqSEJMUDUtMFFHZTluZVFjbTRDTjgyUmZaem1IOE0wTlhuMkpabmVLd3c5RXF3cndJcjFZcG9TdG02dnMzVG9lYjl3Q1RyZnlTTVp3cmFOZ3UwQ2N0VzdsMl9wUXNlb0pPRGJBa1c4Z3ZZU0t5cXV1NWJ0QThKUGtjVWZOY1N5SldqeWRhSXVaaFpXdWFiQQ?oc=5",
-          "date": "2026-09-21"
-        }
-      ],
-      "first_listed": "2026-12-09"
     }
   ]
 }

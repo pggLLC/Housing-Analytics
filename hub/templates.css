@@ -438,6 +438,8 @@ html { overflow-x: clip; }
   .fact-value { font-size: 22px; }
   .guide-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .fact-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* A phone number does not fit half a phone row (Housing help scrolled 14px sideways): give that fact the full row. */
+  .fact-strip li:has(a.tel) { grid-column: 1 / -1; }
   .on-this-page { position: static; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .75rem 1rem; }
   .guide-body h2 { font-size: 22px; }
   .panel { padding: 1rem; }
@@ -1306,6 +1308,11 @@ html { scroll-padding-top: calc(var(--hdr-h, 0px) + var(--sp-top, 0px) + var(--t
 .quick-live-k { font-weight: 700; }
 .quick-live .linklike, .quick-back .linklike { min-height: 44px; font-weight: 600; }
 .quick-live .linklike { margin-left: auto; }
+/* The way on to the full pro forma rides in the strip while the reader edits (audit CP-J03, 20 Dec 2026). */
+.quick-live-next { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.quick-res-next { display: none; margin: 0 0 .75rem; }
+@media (min-width: 1100px) { .quick-res-next { display: block; } }
+@media print { .quick-res-next { display: none; } }
 .quick-back { margin: 0; }
 @media print { .quick-live, .quick-back { display: none; } }
 .quick fieldset.field { display: flex; flex-wrap: wrap; gap: 0 1.25rem; align-items: center; padding: .25rem .75rem; }
@@ -2450,12 +2457,14 @@ nav.step-path ol > li.sp-done > .sp-box::before { background: var(--good); }
 }
 
 /* Compact phone bar (new-visitor test, 6 Dec 2026: the page title started 38% down a 390x844 screen). Closed, the bar
-   is "Step 3 of 5 · Market check" and "All 5 steps", with the place line small under it; the five steps and the next
-   step open with it. A page that is no step keeps its place line, since that is all the bar says there. Desktop is unchanged. */
+   is "Step 3 of 5 · Market check" and "All 5 steps", with the place line small under it, and the one "Next: …" button
+   (audit CP-J03, paul's pick 17 Dec 2026: a phone visitor went on only by opening All 5 steps first; the button costs
+   one row, and the title still starts well above 38% down the screen). The five steps open with All 5 steps. A page
+   that is no step keeps its place line, since that is all the bar says there. Desktop is unchanged. */
 @media (max-width: 767px) {
   nav.step-path.sp-has-here:not(.sp-open) ol,
-  nav.step-path.sp-has-here:not(.sp-open) .sp-next,
   nav.step-path.sp-has-here:not(.sp-open) .sp-also { display: none; }
+  nav.step-path.sp-has-here:not(.sp-open) .sp-next { margin: 2px 0 4px; }
   /* The place line stays, small, under the step (paul, 6 Dec 2026): "Change place" when the title names the place,
      "Working on: X · Change" when it doesn't. Either way one short line, so the bar is the same height on every step. */
   nav.step-path.sp-has-here:not(.sp-open) .sp-where .sp-place { font-size: 15px; line-height: 1.4; }

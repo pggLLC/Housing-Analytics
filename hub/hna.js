@@ -335,7 +335,7 @@
     var rec = String(geoid).length === 5 ? (aa.counties || {})[geoid] : (aa.places || {})[geoid];
     return rec && rec.tiers ? { tiers: rec.tiers, vintage: (aa.meta && aa.meta.vintage) || '', source: 'HUD CHAS, affordable and available', url: 'https://www.huduser.gov/portal/datasets/cp.html' } : null;
   }
-  var EXTRA = { homeValues: 'data/hna/home-value-cascade.json', econ: 'data/co-county-economic-indicators.json', chasGap: 'data/hna/chas_affordability_gap.json', ranking: 'data/hna/ranking-index.json', demog: 'data/co-county-demographics.json', renterSize: 'data/market/acs_renter_household_size_co.json', renterBeds: 'data/market/acs_renter_bedrooms_co.json', flows: 'data/hna/place-od-flows.json', lehdPlace: 'data/hna/place-lehd.json', lehd: function (fips) { return 'data/hna/lehd/' + fips + '.json'; },
+  var EXTRA = { studies: 'data/hna/local-studies.json', homeValues: 'data/hna/home-value-cascade.json', econ: 'data/co-county-economic-indicators.json', chasGap: 'data/hna/chas_affordability_gap.json', ranking: 'data/hna/ranking-index.json', demog: 'data/co-county-demographics.json', renterSize: 'data/market/acs_renter_household_size_co.json', renterBeds: 'data/market/acs_renter_bedrooms_co.json', flows: 'data/hna/place-od-flows.json', lehdPlace: 'data/hna/place-lehd.json', lehd: function (fips) { return 'data/hna/lehd/' + fips + '.json'; },
     nlihc: 'data/affordable-housing/nlihc-out-of-reach-co.json', ura: 'data/market/co-urban-renewal-authorities.json', oz: 'data/market/opportunity_zones_co.geojson', stops: 'data/amenities/transit_stops_statewide_co.geojson', placeShapes: 'data/co-place-boundaries.geojson', countyShapes: 'data/boundaries/counties_co.geojson',
     placeCounty: 'data/hna/derived/place_county_lookup.json', reuse: 'data/market/co-adaptive-reuse-references.json', direction: 'data/market/market-direction.json', permits: 'data/hna/permits.json', forecastError: 'data/hna/forecast-error.json',
     // SDO's own household counts with the year its forecast starts, and where new homes went (paul 18 Dec 2026).
@@ -650,7 +650,7 @@
       if (c) out = ' Short today is the 2020\u20132024 survey\u2019s ' + (st.survey && st.survey.total != null ? r(st.survey.total) : 'shortage') + ', carried to ' + c.to + ' with the forecast\u2019s growth' + (c.fell ? ' (none: it falls)' : '') + ', less homes permitted since' + (c.lost ? ', net of homes lost to age' : '') +
         (part ? '. Permits count only at the ' + Math.round(c.residentShare * 100) + '% of new homes ' + (county ? 'here' : 'in the county') + ' that went to residents in 2014\u20132024; the rest became second, seasonal or other empty homes (State Demography Office)' : '') + '.';
       else out = ' Short today stands for the 2020\u20132024 survey; no permit count here carries it to ' + TEN_FROM + '.';
-      if (st.ownVacancyRange) out += ' Its for-sale part, ' + r(st.ownVacancy) + ', could be ' + r(st.ownVacancyRange[0]) + ' to ' + r(st.ownVacancyRange[1]) + ' within the Census margin.';
+      if (st.ownVacancyRange) out += ' Its for-sale part, ' + (st.ownVacancy < 0 ? 'less ' + r(-st.ownVacancy) : r(st.ownVacancy)) + ', could be ' + r(st.ownVacancyRange[0]) + ' to ' + r(st.ownVacancyRange[1]) + ' within the Census margin.';
       return out;
     }
     // Growth is a forecast, never a count (paul 18 Dec 2026: "I don't like the drop prediction as factual"): say how far
@@ -1044,7 +1044,10 @@
       var ans = pace ? 'Recent permits, ' + num(pace.permits) + ' a year, run ' + (pace.permits >= pace.need ? 'above' : 'below') + ' the ' + num(pace.need) + ' a year the forecast needs. These are homes at any price; they do not show whether renters at 30% to 60% AMI can afford them.' : null;
       return Viz.outlook({ title: 'Homes needed over 20 years', scope: Pl.scope(scopeOf(d.future_units_needed_20yr, 'future_units_needed_20yr', sctx) || here), years: 20,
         parts: [['Resident growth', g, Viz.COLORS.homes], ['In-commuters who would live here', inc, Viz.COLORS.blue]], pace: pace, answer: ans,
-        note: used ? 'Permits are the yearly average of ' + used.years_used + ' year' + (used.years_used === 1 ? '' : 's') + ' with data, ' + used.window + '. Need a year is the forecast\u2019s first 10 years.' : null,
+        // The card beside this chart rounds a town's figure to the nearest 10 (needNum); say so where the parts add to
+        // another number (audit: Salida's free report showed 787 and 790, now 719 and 720, with no word why).
+        note: [used ? 'Permits are the yearly average of ' + used.years_used + ' year' + (used.years_used === 1 ? '' : 's') + ' with data, ' + used.window + '. Need a year is the forecast\u2019s first 10 years.' : '',
+          (function () { var t = v('future_units_needed_20yr'); return !isCounty && t != null && t > 0 && needNum(t) !== num(t) ? 'The parts add to ' + num(t) + ' homes; the card rounds to ' + needNum(t) + ', since a town estimate is not precise to the single home.' : ''; })()].filter(Boolean).join(' ') || null,
         source: Pl.srcLine([[sourceOf(m('future_units_needed_20yr'), ctx), sourceUrl(m('future_units_needed_20yr'), ctx)], ['Census Building Permits Survey', 'https://www.census.gov/construction/bps/']]) });
     }
 
@@ -3038,8 +3041,18 @@
         loading: !cgRaw || !vfRaw || !lawsRaw || !cpj || (!isCounty && !pp),
         baseYear: isCounty ? (cpj && cpj.baseYear) : (pr && pr.years ? pr.years[0] : null), acsLabel: acs,
         dispBase: dispBase && dispBase.tracts ? dispBase : null, xwalk: xwalk && xwalk.places ? xwalk : null, tractGeom: tractGeom && tractGeom.features ? tractGeom : null,
-        dispLoading: !dispBase || !xwalk };
+        dispLoading: !dispBase || !xwalk, studies: studiesRec() };
     };
+    // Studies, plans and housing groups on file for this place (Housing-Analytics data/hna/local-studies.json, built
+    // 18 Dec 2026 by scripts/policy/build_local_studies.py; paul 18 Dec "build the studies file"). A town gets its own
+    // rows and its county's, the county's marked as such; statewide rows (the QAP) are left out. Links only: named
+    // contacts stay on the member site.
+    function studiesRec() {
+      var f = extraFile(EXTRA.studies), D = global.LabHnaDola;
+      if (!f) return { loading: true };
+      if (extraFailed(EXTRA.studies) || !f.documents || !D || !D.studiesFor) return { failed: true };
+      return D.studiesFor(f, geoid, isCounty ? null : fips, Pl.LIVE + EXTRA.studies);
+    }
     t.dola = function () {
       return global.LabHnaDola ? global.LabHnaDola.chapter(dolaInputs()) : '<p class="callout">The SB24-174 check did not load.</p>';
     };

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated": "2026-12-18T09:58:52Z",
-    "as_of": "2026-12-18",
+    "generated": "2026-12-20T09:40:05Z",
+    "as_of": "2026-12-20",
     "horizon_days": 120,
     "past_days": 365,
     "categories": {
@@ -4165,54 +4165,6 @@
       "url": "https://dlg.colorado.gov/regional-managers-and-regional-assistants",
       "source": "prop123",
       "category": "developer"
-    },
-    {
-      "title": "Training Webinar: Final Documents",
-      "start": "2025-12-18",
-      "end": null,
-      "time": "10:00",
-      "location": "Online",
-      "online": true,
-      "organizer": "CHFA",
-      "url": "https://attendee.gotowebinar.com/register/6751891350040789344",
-      "source": "chfa",
-      "category": "homebuyer"
-    },
-    {
-      "title": "Housing Strategies Peer Exchange",
-      "start": "2025-12-18",
-      "end": null,
-      "time": "09:00",
-      "location": null,
-      "online": false,
-      "organizer": "APA Colorado",
-      "url": null,
-      "source": "apa_colorado",
-      "category": "other"
-    },
-    {
-      "title": "chfareach: Fair Housing 101, Webinar",
-      "start": "2025-12-18",
-      "end": null,
-      "time": "08:55",
-      "location": "Online",
-      "online": true,
-      "organizer": "CHFA",
-      "url": "https://www.chfainfo.com/rental-housing/chfareach/chfareach-calendar/chfareach-fair-housing-101-webinar-12-11-2025",
-      "source": "chfa",
-      "category": "compliance"
-    },
-    {
-      "title": "December 2025 CHFA Board of Directors Meeting",
-      "start": "2025-12-18",
-      "end": null,
-      "time": null,
-      "location": "CHFA Board Room and Virtual",
-      "online": true,
-      "organizer": "CHFA",
-      "url": "https://www.chfainfo.com/about-chfa/leadership/board/december-2025-chfa-board-of-directors-meeting",
-      "source": "chfa",
-      "category": "board"
     }
   ]
 }

@@ -389,6 +389,7 @@
 
     // 1. Where this government stands.
     h += '<section class="dola-status" aria-labelledby="dola-st-h"><h2 id="dola-st-h">Where ' + esc(short) + ' stands</h2>' + statusHtml(st, short, o) + '</section>';
+    h += studiesHtml(o.studies, short, o);
 
     if (o.loading) {
       return h + '<p class="note">Reading the HNA\u2019s forecast, CHAS and vacancy files\u2026</p><p class="metric-source">Sources: <a href="' + SRC.act + '" rel="noopener">SB24-174, signed act</a>; <a href="' + SRC.guide + '" rel="noopener">DOLA, Housing Needs Assessment Guide for Colorado Communities</a>, December 2024.</p>';
@@ -509,7 +510,83 @@
     else if (st.group === 'regional-partner') lead = '<p class="dola-flag dola-ok">Covered by the <a href="' + esc(st.regional.url) + '" rel="noopener">' + esc(st.regional.title) + '</a>, approved by DOLA on ' + esc(longDate(st.regional.approved)) + ', which names ' + esc(st.name) + ' as a partner.</p>';
     else if (st.group === 'regional-check') lead = '<p class="dola-flag dola-maybe">Likely covered, but check. ' + esc(st.name) + ' is in the area of the <a href="' + esc(st.regional.url) + '" rel="noopener">' + esc(st.regional.title) + '</a> (approved by DOLA ' + esc(longDate(st.regional.approved)) + '; ' + esc(st.regional.who) + '). It is exempt from its own assessment only if its governing body reviewed the regional one at a public meeting and sent comments (C.R.S. 24-32-3703(4)(a), 24-32-3704(2)).</p>';
     else lead = '<p class="dola-flag dola-due"><strong>Needs an assessment by ' + DEADLINE + '.</strong> DOLA lists ' + esc(st.name) + ' as “' + esc(st.hnaRule) + '” and its approved list has no assessment for it' + (st.asOf ? ' (copied ' + esc(longDate(st.asOf)) + ')' : '') + '. A study under DOLA review would not show here yet.</p>';
-    return lead + lawLine(st.isCounty, hapLine());
+    return lead + underWay(o && o.studies, st) + lawLine(st.isCounty, hapLine());
+  }
+
+  // Where DOLA's approved list has nothing yet but the studies file holds a draft or a study under way for this
+  // place (its own, not the county's), say so beside the deadline: DOLA's list shows only approved assessments.
+  function underWay(sr, st) {
+    if (!sr || !sr.docs || !st || st.group === 'approved' || st.group === 'regional-partner' || !st.required) return '';
+    // A town's own draft, or a regional draft for its county (Mesa County's regional HNA covers Grand Junction).
+    var w = sr.docs.filter(function (x) {
+      return (x.d.status === 'draft' || x.d.status === 'in_progress') && (x.where === 'own' ? /hna$/.test(x.d.kind) : x.d.kind === 'regional_hna');
+    });
+    if (!w.length) return '';
+    return '<p class="dola-flag dola-maybe">' + (w[0].d.status === 'draft' ? (w[0].where === 'own' ? 'A draft is under way: ' : 'A regional draft that covers it is under way: ') : 'An assessment is under way: ') +
+      w.map(function (x) { return '<a href="' + esc(x.d.url) + '" rel="noopener">' + esc(x.d.title) + '</a>' + (x.d.checked ? ' (link checked ' + esc(longDate(x.d.checked)) + ')' : ''); }).join('; ') +
+      '. It counts once DOLA approves it.</p>';
+  }
+
+  // This place's rows of the studies file (Housing-Analytics data/hna/local-studies.json): its own, tagged 'own', and
+  // its county's, tagged 'county'. Statewide rows (covers '08', the QAP) are left out.
+  function studiesFor(f, geoid, countyFips, src) {
+    var tag = function (covers) { return covers.indexOf(geoid) > -1 ? 'own' : countyFips && covers.indexOf(countyFips) > -1 ? 'county' : null; };
+    var pick = function (rows, key) { return (rows || []).map(function (d) { return { d: d, where: tag(d[key] || []) }; }).filter(function (x) { return x.where; }); };
+    var m = f.meta || {};
+    return { docs: pick(f.documents, 'covers'), groups: pick(f.organizations, 'serves'), asOf: m.as_of, dolaAsOf: m.sources && m.sources.dola && m.sources.dola.as_of, src: src };
+  }
+
+  var STUDY_KIND = { hna: 'Housing needs assessment', regional_hna: 'Regional housing needs assessment', housing_action_plan: 'Housing action plan',
+    housing_plan: 'Housing plan', comprehensive_plan: 'Master plan', economic_study: 'Economic study' };
+  var STUDY_STATUS = { final: 'Final', draft: 'Draft', in_progress: 'Under way', older: 'More than 5 years old' };
+  var GROUP_ROLE = { housing_authority: 'Housing authority', nonprofit_developer: 'Nonprofit builder', builder: 'Builder', advocacy: 'Advocacy',
+    services: 'Services', health_services: 'Health services', funder: 'Funder', coordination: 'Coordination', workforce: 'Workforce', unlabelled: 'Other' };
+  function yearOf(d) { var y = /^(\d{4})/.exec(String(d || '')); return y ? y[1] : null; }
+
+  // Studies, plans and housing groups on file (data/hna/local-studies.json), one fold under Where it stands. Each
+  // line says what it is, whose it is, its status and year, and when its link was last opened; nothing is guessed,
+  // and a place with none on file says so.
+  function studiesHtml(sr, short, o) {
+    if (!sr || sr.loading) return '<p class="note">Reading the studies and plans on file\u2026</p>';
+    if (sr.failed) return '<p class="note">The studies and plans file did not load.</p>';
+    var cn = esc(o.countyName || 'the county');
+    // DOLA's housing-plans landing page stands in for a study where the file has no direct link; where the same
+    // place's study is also listed with its own link (Eagle County), the landing-page line is the same study twice.
+    var LANDING = /^https:\/\/(dlg|cdola)\.colorado\.gov\/housing-plans\/?$/;
+    // The place part of a title, without a leading year or "City/Town of": "2025 Commerce City Housing Needs
+    // Assessment" and DOLA's "Commerce City HNA, DOLA-approved 2026-02-04" are one study.
+    var stem = function (t) {
+      return String(t || '').split(/\s+(?:Regional|Housing|HNA)\b/)[0].trim().toLowerCase()
+        .replace(/^(?:\d{4}\s+)+/, '').replace(/^(?:the\s+)?(?:city|town|county)\s+of\s+/, '').trim();
+    };
+    var direct = sr.docs.filter(function (x) { return !LANDING.test(x.d.url); }).map(function (x) { return stem(x.d.title); });
+    var docs = sr.docs.filter(function (x) { return STUDY_KIND[x.d.kind] && !(LANDING.test(x.d.url) && direct.indexOf(stem(x.d.title)) > -1); }).sort(function (a, b) {
+      return (a.where === 'own' ? 0 : 1) - (b.where === 'own' ? 0 : 1) || String(b.d.date || '').localeCompare(String(a.d.date || ''));
+    });
+    var whose = function (x) { return x.where === 'county' ? ' · listed for ' + cn : ''; };
+    var checked = function (d) { return d.checked ? 'link checked ' + esc(longDate(d.checked)) : 'link not re-checked yet'; };
+    var docLi = docs.map(function (x) {
+      var d = x.d, y = yearOf(d.date);
+      return '<li><a href="' + esc(d.url) + '" rel="noopener">' + esc(d.title) + '</a><span class="pl-def">' + esc(STUDY_KIND[d.kind]) + whose(x) + ' · ' +
+        esc(STUDY_STATUS[d.status] || d.status) + (y ? ', ' + y : '') + (d.dola_approved ? ' · DOLA approved ' + esc(longDate(d.dola_approved)) : '') + ' · ' + checked(d) + '</span></li>';
+    }).join('');
+    var groups = sr.groups.slice().sort(function (a, b) {
+      return (a.d.kind === 'housing_authority' ? 0 : 1) - (b.d.kind === 'housing_authority' ? 0 : 1) || (a.where === 'own' ? 0 : 1) - (b.where === 'own' ? 0 : 1) || a.d.name.localeCompare(b.d.name);
+    });
+    var grpLi = groups.map(function (x) {
+      var g = x.d, role = g.kind === 'housing_authority' ? 'Housing authority' : GROUP_ROLE[g.role] || 'Other';
+      return '<li>' + (g.url ? '<a href="' + esc(g.url) + '" rel="noopener">' + esc(g.name) + '</a>' : esc(g.name)) + '<span class="pl-def">' + esc(role) + whose(x) + '</span></li>';
+    }).join('');
+    var nDocs = docs.length, nGrp = groups.length;
+    var take = (nDocs ? nDocs + (nDocs === 1 ? ' study or plan' : ' studies and plans') : 'No study or plan') + ' and ' + (nGrp ? nGrp + (nGrp === 1 ? ' housing group' : ' housing groups') : 'no housing group') + ' on file.';
+    var body = '<div class="chart-pair"><div><h3>Studies and plans</h3>' + (docLi ? '<ul class="lp-inst">' + docLi + '</ul>' : '<p class="note">None on file for ' + esc(short) + '.</p>') + '</div>' +
+      '<div><h3>Housing authorities and groups</h3>' + (grpLi ? '<ul class="lp-inst">' + grpLi + '</ul>' : '<p class="note">None on file for ' + esc(short) + '.</p>') + '</div></div>' +
+      '<p class="metric-source">Source: <a href="' + esc(sr.src) + '" rel="noopener">COHO studies and groups file</a>, built ' + esc(longDate(sr.asOf)) +
+      ' from DOLA’s approved list (copied ' + esc(longDate(sr.dolaAsOf)) + '), town and county pages, and the HUD and State Auditor housing authority lists. ' +
+      'A study missing here may still exist; DOLA’s list shows only approved assessments.</p>';
+    var Tf = global.LabTpl;
+    return Tf && Tf.fold ? Tf.fold('Studies, plans and housing groups for ' + esc(short), esc(take), body, { id: 'dola-studies' })
+      : '<section class="dola-studies"><h2>Studies, plans and housing groups for ' + esc(short) + '</h2><p class="note">' + esc(take) + '</p>' + body + '</section>';
   }
 
   // DOLA Output VI, areas at elevated risk of displacement (paul, 2 Dec 2026: "build free displacement risk").
@@ -769,7 +846,7 @@
     return e == null ? null : { pct: e, yearsOut: yearsOut, share: fe.percentile != null ? fe.percentile : 2 / 3 };
   }
 
-  var api = { forecastPath: forecastPath, forecastMiss: forecastMiss, AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, tenYear: tenYear, carryShort: carryShort, jobsBeside: jobsBeside, JOLTS_CO: JOLTS_CO, rentLimitsEnding: rentLimitsEnding, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo, DISP: DISP, displacement: displacement, displacementCategory: displacementCategory, KIT_PARTS: KIT_PARTS, kitBody: kitBody, kitProblem: kitProblem };
+  var api = { forecastPath: forecastPath, forecastMiss: forecastMiss, studiesFor: studiesFor, studiesHtml: studiesHtml, underWay: underWay, AS_OF: AS_OF, statusText: statusText, TIERS: TIERS, REGIONAL: REGIONAL, status: status, catchUp: catchUp, keepUp: keepUp, tenYear: tenYear, carryShort: carryShort, jobsBeside: jobsBeside, JOLTS_CO: JOLTS_CO, rentLimitsEnding: rentLimitsEnding, accessible: accessible, checklist: checklist, chapter: chapter, roundTo: roundTo, DISP: DISP, displacement: displacement, displacementCategory: displacementCategory, KIT_PARTS: KIT_PARTS, kitBody: kitBody, kitProblem: kitProblem };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.LabHnaDola = api;
 })(typeof window !== 'undefined' ? window : this);

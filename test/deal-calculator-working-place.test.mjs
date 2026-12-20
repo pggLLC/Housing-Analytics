@@ -256,7 +256,9 @@ try {
     const ctx = await browser.newContext({ viewport: { width, height: 900 } });
     const tab = await open(ctx);
     await tab.goto(`${ORIGIN}/deal-hub.html#/deal-calculator?g=${BAYFIELD}`, { waitUntil: 'load' });
-    const full = tab.locator('a', { hasText: 'full pro forma' }).first();
+    // The visible one: since audit batch 3 (CP-J03, 20 Dec 2026) the hub also has a "Next: full pro forma" link at the
+    // top of the result column, shown only at 1100px and wider, so at phone width the first match in the page is hidden.
+    const full = tab.locator('a:visible', { hasText: 'full pro forma' }).first();
     await full.waitFor({ timeout: 60000 });
     await full.click();
     await tab.waitForURL(/deal-calculator\.html/, { timeout: 60000 });

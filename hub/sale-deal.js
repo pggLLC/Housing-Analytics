@@ -291,6 +291,24 @@
       '</div>';
   }
 
+  // The full calculator, opened on this screen's case as it stands (audit CX-50: the link was the bare page, so a cost
+  // edited here came back as the calculator's $20m default). The calculator reads the same "#v=1&..." link it sends
+  // (js/deal-calculator-share.js); boxes a link from the calculator carried and this screen does not show go back
+  // unchanged, and the boxes this screen shows go back as edited.
+  function fullLink(s) {
+    var p = new URLSearchParams();
+    p.set('v', '1'); p.set('mode-rental', 'ownership');
+    if (opened) new URLSearchParams(opened.key).forEach(function (v, k) { if (k !== 'v' && k !== 'mode-rental' && k !== 'from') p.set(k, v); });
+    var put = function (k, v) { if (v == null || v === '') p.delete(k); else p.set(k, String(v)); };
+    put('county-select', s.county); put('tdc', s.tdc); put('units', s.units); put('sale-target-ami', s.target);
+    put('gross-sf', x.grossSf);
+    RESALE.forEach(function (i) { put(i.id.replace(/^dc-/, ''), x[i.id]); });
+    put('resale-subsidy', x.subsidyType === 'none' ? '' : x.subsidyType);
+    put('resale-mechanism', x.conventionId);
+    var g = pagePlace(); if (g) p.set('geoid', g);
+    return LIVE_TOOL.split('?')[0] + '#' + p.toString();
+  }
+
   function view(params) {
     var head = T.head({ kind: 'tool', crumbs: T.trail('deal', 'Quick for-sale estimate', [{ label: 'Deal calculator', href: '#/deal-calculator' }]), title: 'Quick for-sale estimate', step: { at: '#/sale-deal', geoid: inAddress() || undefined },
       // The for-sale path's step 4 (Codex P2 on HA #3205): the shared step bar, so the path and its next step stay in view.
@@ -337,7 +355,7 @@
       '<section class="tool-section" aria-labelledby="sale-resale-h"><h2 id="sale-resale-h">When the home resells</h2><p>How each resale rule keeps the home affordable for the next buyer, after ' + esc(x['dc-own-resale-years'] || '5') + ' years, in a falling, steady and rising market.</p>' + resaleTable(r) + '</section>' +
       '<p class="note">Calculated by the COHO Deal Engine for homes for sale. Funding programs checked ' + esc(data.programs.meta && data.programs.meta.last_verified || '') + '. Screening only, not underwriting.</p>' +
       // Step 5 is next on the for-sale path, as on the rental one (Codex P2 on HA #3205).
-      T.next('Next', [{ href: '#/recommendation', label: 'Recommendation →' }, { href: '#/for-sale', label: 'Buyer market check', secondary: true }, { href: LIVE_TOOL, label: 'Every for-sale input in the For-sale deal calculator ↗', secondary: true }, { href: '#/deal-calculator', label: 'Back to the Deal Calculator', secondary: true }]);
+      T.next('Next', [{ href: '#/recommendation', label: 'Recommendation →' }, { href: '#/for-sale', label: 'Buyer market check', secondary: true }, { href: fullLink(s), label: 'Every for-sale input in the For-sale deal calculator ↗', secondary: true }, { href: '#/deal-calculator', label: 'Back to the Deal Calculator', secondary: true }]);
   }
 
   document.addEventListener('change', function (ev) {

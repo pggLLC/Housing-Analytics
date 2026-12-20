@@ -213,9 +213,7 @@ def build_pha_entry(props: dict) -> dict:
     entry = {
         'name': props.get('FORMAL_PARTICIPANT_NAME', ''),
     }
-    email = props.get('HA_EMAIL_ADDR_TEXT')
-    if email:
-        entry['contact'] = email
+    # No email: contacts stay off the public site (paul, 18 Dec 2026); the member site keeps them.
     total = props.get('TOTAL_UNITS', 0)
     s8 = props.get('SECTION8_UNITS_CNT', 0)
     combined = (total or 0) + (s8 or 0)

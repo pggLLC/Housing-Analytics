@@ -27,8 +27,8 @@
     ],
     "counts": {
       "documents": 65,
-      "organizations": 153,
-      "geographies_with_a_document": 82
+      "organizations": 159,
+      "geographies_with_a_document": 85
     }
   },
   "documents": [
@@ -167,6 +167,36 @@
     {
       "kind": "comprehensive_plan",
       "status": "older",
+      "title": "Denver Comprehensive Plan 2040",
+      "date": "2019",
+      "url": "https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Community-Planning-and-Development/Planning/Comprehensive-Plan-2040",
+      "source": "town_page",
+      "covers": [
+        "08031",
+        "0820000"
+      ],
+      "id": "denver-comprehensive-plan-2040-2019",
+      "checked": null,
+      "checked_note": "Link carried over from the local resources file; page not re-read yet."
+    },
+    {
+      "kind": "housing_action_plan",
+      "status": "final",
+      "title": "Housing an Inclusive Denver (five-year strategic plans)",
+      "date": "2021",
+      "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Housing-Stability/About-Housing-Stability/Plans-and-Reports/Five-Year-Strategic-Planning-Efforts",
+      "source": "town_page",
+      "covers": [
+        "08031",
+        "0820000"
+      ],
+      "id": "housing-an-inclusive-denver-five-year-strategic-plans-2021",
+      "checked": null,
+      "checked_note": "Link carried over from the local resources file; page not re-read yet."
+    },
+    {
+      "kind": "comprehensive_plan",
+      "status": "older",
       "title": "Douglas County Comprehensive Master Plan (Housing)",
       "date": "2019",
       "url": "https://www.douglas.co.us/planning/comprehensive-master-plan/",
@@ -223,31 +253,26 @@
       "id": "roaring-fork-valley-and-colorado-river-valley-regional-housing-needs-a"
     },
     {
-      "kind": "hna",
-      "status": "final",
-      "title": "Eagle County Regional HNA, DOLA-approved 2026-01-14",
-      "date": "2026",
-      "url": "https://dlg.colorado.gov/housing-plans",
-      "source": "town_page",
-      "checked": "2026-10-22",
-      "covers": [
-        "08037"
-      ],
-      "id": "eagle-county-regional-hna-dola-approved-2026-01-14-2026"
-    },
-    {
       "kind": "regional_hna",
       "status": "final",
-      "title": "Eagle County Regional Housing Needs Analysis",
+      "title": "Eagle County Regional Housing Needs Assessment (Economic & Planning Systems)",
+      "client": "Eagle County Housing Partners",
       "date": "2026-01-14",
-      "url": "https://www.avon.org/2382/Housing#docaccess-a177663a8c2d3f397eca9b1979036831907e6ef41ccb4ea5aa15f403cfbd4e4b",
+      "date_note": "DOLA approved it on 14 Jan 2026 (DOLA approved-assessments sheet). The project page says it covers the Eagle River Valley: Avon, Eagle, Gypsum, Minturn, Red Cliff, Vail and unincorporated Eagle County, not Basalt or the Roaring Fork Valley.",
       "dola_approved": "2026-01-14",
-      "source": "dola",
-      "checked": "2026-12-02",
+      "url": "https://www.townofeagle.org/1197/2025-Eagle-County-Regional-Housing-Needs",
       "covers": [
-        "08037"
+        "08037",
+        "0804110",
+        "0822200",
+        "0833695",
+        "0850920",
+        "0863265",
+        "0880040"
       ],
-      "id": "eagle-county-regional-housing-needs-analysis-2026"
+      "source": "town_page",
+      "checked": "2026-12-20",
+      "id": "eagle-county-regional-housing-needs-assessment-economic-planning-syste"
     },
     {
       "kind": "hna",
@@ -277,21 +302,6 @@
         "0816000"
       ],
       "id": "city-of-colorado-springs-and-el-paso-county-regional-housing-needs-ass"
-    },
-    {
-      "kind": "regional_hna",
-      "status": "final",
-      "title": "Eagle County Regional Housing Needs Assessment (EPS; covers Avon, Eagle, Gypsum, Minturn, Red Cliff, Vail, Eagle County; DOLA-approved 2026-01-14)",
-      "date": "2026",
-      "url": "https://www.townofeagle.org/1197/2025-Eagle-County-Regional-Housing-Needs",
-      "source": "town_page",
-      "checked": "2026-10-22",
-      "covers": [
-        "0804110",
-        "0822200",
-        "0833695"
-      ],
-      "id": "eagle-county-regional-housing-needs-assessment-eps-covers-avon-eagle-g"
     },
     {
       "kind": "regional_hna",
@@ -448,6 +458,19 @@
       "source": "town_page",
       "checked": "2026-12-18",
       "id": "mesa-county-regional-housing-needs-assessment-draft-2026"
+    },
+    {
+      "kind": "comprehensive_plan",
+      "status": "final",
+      "title": "Boulder Valley Comprehensive Plan",
+      "url": "https://bouldercolorado.gov/projects/boulder-valley-comprehensive-plan",
+      "source": "town_page",
+      "covers": [
+        "0807850"
+      ],
+      "id": "boulder-valley-comprehensive-plan",
+      "checked": null,
+      "checked_note": "Link carried over from the local resources file; page not re-read yet."
     },
     {
       "kind": "regional_hna",
@@ -923,19 +946,6 @@
       "checked_note": "Link carried over from the local resources file; page not re-read yet."
     },
     {
-      "kind": "regional_hna",
-      "status": "final",
-      "title": "Eagle County Regional Housing Needs Analysis, DOLA-approved 2026-01-14 (posted on avon.org; town list not verified)",
-      "date": "2026",
-      "url": "https://www.avon.org/2382/Housing",
-      "source": "town_page",
-      "checked": "2026-10-22",
-      "covers": [
-        "0880040"
-      ],
-      "id": "eagle-county-regional-housing-needs-analysis-dola-approved-2026-01-14-"
-    },
-    {
       "kind": "hna",
       "status": "final",
       "title": "Wellington Housing Needs & Affordability Assessment",
@@ -1201,6 +1211,17 @@
       "checked_note": "Carried over from the local resources file; not re-read yet."
     },
     {
+      "name": "Habitat for Humanity of Archuleta County",
+      "kind": "group",
+      "serves": [
+        "08007"
+      ],
+      "role": "builder",
+      "url": "https://www.habitatarchuleta.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
       "name": "Habitat for Humanity of La Plata County",
       "kind": "group",
       "serves": [
@@ -1238,13 +1259,25 @@
       "checked_note": "Carried over from the local resources file; not re-read yet."
     },
     {
+      "name": "Habitat for Humanity of the San Luis Valley",
+      "kind": "group",
+      "serves": [
+        "08003"
+      ],
+      "role": "builder",
+      "url": "https://www.slvhabitat.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
       "name": "Habitat for Humanity of the St. Vrain Valley",
       "kind": "group",
       "serves": [
+        "08013",
         "0807850"
       ],
       "role": "builder",
-      "url": "https://www.stvrainhabitat.org/",
+      "url": "https://stvrainhabitat.org/",
       "checked": null,
       "checked_note": "Carried over from the local resources file; not re-read yet."
     },
@@ -1475,6 +1508,17 @@
       "checked_note": "Carried over from the local resources file; not re-read yet."
     },
     {
+      "name": "Neighbor to Neighbor (Larimer County)",
+      "kind": "group",
+      "serves": [
+        "08069"
+      ],
+      "role": "services",
+      "url": "https://www.n2n.org/about-us/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
       "name": "OUR Center",
       "kind": "group",
       "serves": [
@@ -1493,6 +1537,17 @@
       ],
       "role": "nonprofit_developer",
       "url": "https://partnersinhousing.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Pikes Peak Habitat for Humanity",
+      "kind": "group",
+      "serves": [
+        "08041"
+      ],
+      "role": "builder",
+      "url": "https://pikespeakhabitat.org/",
       "checked": null,
       "checked_note": "Carried over from the local resources file; not re-read yet."
     },
@@ -1520,6 +1575,22 @@
       "checked_note": "Carried over from the local resources file; not re-read yet."
     },
     {
+      "name": "San Luis Valley Housing Coalition",
+      "kind": "group",
+      "serves": [
+        "08003",
+        "08021",
+        "08023",
+        "08079",
+        "08105",
+        "08109"
+      ],
+      "role": "advocacy",
+      "url": "https://sites.google.com/slvhc.com/slvhc/about-us",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
       "name": "Southeast Colorado Housing (SECHA)",
       "kind": "group",
       "serves": [
@@ -1538,6 +1609,17 @@
       ],
       "role": "services",
       "url": "https://www.springsrescuemission.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Summit Habitat for Humanity",
+      "kind": "group",
+      "serves": [
+        "08117"
+      ],
+      "role": "builder",
+      "url": "https://www.summithabitat.org/",
       "checked": null,
       "checked_note": "Carried over from the local resources file; not re-read yet."
     },

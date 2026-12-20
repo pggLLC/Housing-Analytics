@@ -122,6 +122,7 @@ test:ami-mix-income-average
 test:deal-gap-committed
 test:deal-perm-tax-exempt
 test:deal-ha-partner
+test:design-brief-seniors
 
 [part-3]
 test:deal-calc-page-forward
@@ -190,6 +191,7 @@ test:glossary-sync
 [part-4]
 test:local-studies
 test:url-health-rolling
+test:housing-scorecard-evidence
 test:acs-tract-renter-income
 test:planned-tax-credit-homes
 test:survey-rent-basis
@@ -237,6 +239,7 @@ test:transit-zone-funding-line
 test:recommendation-transit-zone
 test:transit-zone-absence
 test:messaging-need-not-erased
+test:chfa-award-history-scope
 
 [part-5]
 test:ui-audit-clean
@@ -356,6 +359,7 @@ test:chrome-working-place
 test:minify-scripts
 test:shared-parts
 test:retired-names
+test:place-profile-no-gold
 test:sentence-case
 test:calc-page-names
 test:chas-range-label

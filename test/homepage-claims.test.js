@@ -240,8 +240,10 @@ for (const rec of [amiGapData.statewide, ...amiGapData.counties]) {
   // are held: the opening names people who work on housing before anything else, and the audience statement
   // names each persona field before it welcomes learners.
   // 3 Dec 2026 (paul, "build the Home purpose line", lab #451): the opening now says what the site does, in two steps,
-  // and the "Who it's for" list right under the search names who it works for. The people working on housing (town
-  // and county staff, developers and lenders, housing authorities and nonprofits) come before the public's row.
+  // and the "Who it's for" list right under the search names who it works for. 20 Dec 2026 (audit CP-J06, batch 3 of
+  // the final audit plan paul approved 17 Dec and started 20 Dec): the public's row ("Looking for a home?") now
+  // comes first, so someone looking for help finds it without reading the professional roles; each role of people
+  // working on housing still has its own row.
   const opening = home.text((/<ol class="hh-steps">([\s\S]*?)<\/ol>/.exec(index) || [])[1] || '') + ' ' + home.text((/<p class="lede">([\s\S]*?)<\/p>/.exec(index) || [])[1] || '');
   // The steps' wording is a choice (AGENTS.md "pin the agreement, not the copy"), so the guard checks what each
   // step promises against what the site delivers: (a) there are steps, each a short heading over a sentence;
@@ -260,8 +262,8 @@ for (const rec of [amiGapData.statewide, ...amiGapData.counties]) {
   const nav = fs.readFileSync(path.join(ROOT, 'hub/nav.js'), 'utf8');
   if (steps.some((s) => /funding|money/i.test(s.body))) assert(/lab: '#\/money'/.test(nav), 'the opening promises funding sources, but the menu opens no money page');
   // Who it's for: the order is checked by the roles' stable ids (DOORS in js/home-jurisdiction-search.js, carried
-  // as ?door= on each row's link), not by their wording. The roles of people who work on housing (council, build,
-  // operate) each have a row, and every one comes before the public's row, which opens #/assistance.
+  // as ?door= on each row's link), not by their wording. The public's row, which opens #/assistance, comes first
+  // (CP-J06), and the roles of people who work on housing (council, build, operate) each have a row after it.
   const whoHtml = (/<div class="home-doors[^"]*">([\s\S]*?)<\/details>/.exec(index) || [])[1] || '';
   const hrefs = [...whoHtml.matchAll(/href="([^"]*)"/g)].map((m) => m[1].replace(/&amp;/g, '&'));
   const doorAt = (id) => hrefs.findIndex((h) => new RegExp('[?&]door=' + id + '(&|$)').test(h));
@@ -270,7 +272,7 @@ for (const rec of [amiGapData.statewide, ...amiGapData.counties]) {
   for (const id of ['council', 'build', 'operate']) {
     assert(new RegExp('\\b' + id + ':').test(doorsSrc), `role "${id}" is a door the code knows (DOORS)`);
     const i = doorAt(id);
-    assert(i >= 0 && publicAt >= 0 && i < publicAt, `Who it's for offers the "${id}" role (row ${i}) before the public's #/assistance row (row ${publicAt})`);
+    assert(i >= 0 && publicAt >= 0 && publicAt < i, `Who it's for offers the public's #/assistance row (row ${publicAt}) first, then the "${id}" role (row ${i})`);
   }
   assert(!/anyone can read/i.test(opening), 'the opening does not lead with a general-public audience');
   const sentences = text.split(/(?<=[.!?:])\s+/);

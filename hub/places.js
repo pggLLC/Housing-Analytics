@@ -371,6 +371,14 @@
   // over 100 is not drawn green: priced is not available.
   // want 'story': return the HUD story band the headline tells (ladderWho's st), or null when the page has no HUD
   // story, so the place page can drop the Census shortfall it would otherwise repeat.
+  // The price-only count leaves out homes rented for no cash rent; the matched minimum counts them, as the HNA summary
+  // does (audit CX-58: Hinsdale County read "8 short" here and "no minimum shortfall" on its Housing needs page, with
+  // the 9 no-cash-rent homes named only there). Said beside the price-only count when the two differ.
+  function matchedNote(f, first, short) {
+    var m = first && first.matched, nc = f && f.noCash;
+    if (!(short > 0) || m == null || !(m < short) || !(nc > 0)) return '';
+    return '. Counting the ' + num(nc) + ' homes rented for no cash rent, ' + (m === 0 ? 'the count finds no minimum shortfall, which does not mean no need' : 'at least ' + num(m) + ' short');
+  }
   function ladder(f, hud, want) {
     var steps = (f.bands || []).filter(function (b) { return ['30', '50', '80', '100'].indexOf(String(b.band)) > -1 && b.households > 0 && b.homes != null; });
     if (steps.length < 2) return '';
@@ -388,7 +396,7 @@
     var priced = per(first) + ' homes for every 100 renter households at or below 30% AMI' + (short > 0 ? ', ' + num(short) + ' short' : '');
     var finding = worst ? name + ': about ' + num(worst.short) + ' rental homes short for renters up to ' + worst.band + '% AMI, counting only homes these renters can get (HUD). On price alone, ' + priced + '.'
       : hudRows.length ? name + ': ' + priced + ' on price; HUD finds no shortfall of homes these renters can get, up to ' + hudRows[hudRows.length - 1].band + '% AMI.'
-      : name + ': ' + priced;
+      : name + ': ' + priced + (short > 0 ? ' on price alone' : '') + matchedNote(f, first, short);
     var hv = hud && hud.vintage ? hud.vintage : '';
     var srcs = [['Census ACS 2020–2024', SRC.acsGap], ['HUD FY2026 income limits', SRC.hudIl]].concat(hudRows.length ? [['HUD CHAS ' + hv, SRC.chas]] : []);
     var who = hudRows.length ? ladderWho(steps, hud, hudRows, ok, per, name, f.bands) : null;
@@ -397,7 +405,9 @@
     // 6 Dec 2026: the card showed rent and income but not how many homes the place is short).
     if (want === 'head') return who ? { text: who.head, st: who.st, vintage: hv } : null;
     if (who) return '<figure class="ladder has-hud ladder-who" aria-label="' + esc((global.LabTpl && global.LabTpl.alt || function (f, s) { return f + '. Source: ' + s + '.'; })(who.head + ' ' + who.story, 'HUD CHAS, Census ACS')) + '">' +
-      '<figcaption><strong>' + esc(who.head) + '</strong></figcaption>' + who.body + '<p class="metric-source">HUD CHAS counts of renter households, of rentals by rent and who rents them, and of homes vacant for rent. ' +
+      // Plain words on first use (audit CP-11, 17 Dec 2026): the headline is the first thing a phone shows, so the
+      // acronyms in it are spelled out under it, by the shared list every page head uses.
+      '<figcaption><strong>' + esc(who.head) + '</strong>' + (global.LabTpl && global.LabTpl.firstTerms ? global.LabTpl.firstTerms(who.head) : '') + '</figcaption>' + who.body + '<p class="metric-source">HUD CHAS counts of renter households, of rentals by rent and who rents them, and of homes vacant for rent. ' +
       'Each band includes every lower income, and its shortfall never falls as the band widens. The price-only column is Census. Small places carry wide margins. ' +
       srcLine(srcs) + '</p></figure>';
     // Homes short never falls as the band widens (paul, 25 Nov 2026: one rule on every page; Codex whole-site review W1,
@@ -482,7 +492,7 @@
     var lo = st.moe != null ? Math.max(0, r10(st.short - st.moe)) : null, hi = st.moe != null ? r10(st.short + st.moe) : null;
     var small = st.short > 0 && lo === 0;
     var homes = num(st.short) + ' rental home' + (st.short === 1 ? '' : 's');
-    var head = st.short <= 0 ? name + ': HUD counts no shortfall of rental homes its renters ' + upto(st.band) + ' can afford and get.'
+    var head = st.short <= 0 ? name + ': HUD counts no shortfall of rental homes its renters ' + upto(st.band) + ' (AMI) can afford and get.'
       : small ? name + ' may be short about ' + homes + ' its ' + who + ' can afford and get, but HUD\u2019s sample here is small.'
       : name + ' is short about ' + homes + ' its ' + who + ' can afford and get.';
     // HUD's own cost burden for the same renters (Table 7, the place file the Afford tab's burden chart reads), only

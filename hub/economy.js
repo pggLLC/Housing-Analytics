@@ -402,6 +402,14 @@
       return '<li' + (r.settled ? ' class="econ-settled"' : '') + '><span class="econ-odds-l">' + esc(r.label) + '</span><span class="econ-odds-bar"><span style="width:' + (r.settled ? 0 : Math.max(0, Math.min(100, Math.round((r.prob || 0) * 100)))) + '%"></span></span><span class="econ-odds-p">' + (r.settled ? 'Settled' : Math.round(r.prob * 100) + '%') + '</span></li>';
     }).join('') + '</ul>';
   }
+  // Kalshi's market title is the question for one line of the ladder, often not the headline line. Ask the
+  // question for the line the card leads with, so the headline and the question name the same figure (audit
+  // CX-42: "Above 28,000 91%" over "be above 30,000?"). A title with no "above X" to restate is left off.
+  function oddsQuestion(title, line) {
+    var t = String(title || ''), k = String((line && line.name) || '').replace(/^\s*above\s+/i, '');
+    if (!k || !/above\s+\$?[\d.,]+\s*[MK%]?/i.test(t)) return '';
+    return t.replace(/above\s+\$?[\d.,]+\s*[MK%]?/i, 'above ' + k);
+  }
   function kalshi(k) {
     if (!k || !Array.isArray(k.items) || !k.items.length) return '<p class="note">Kalshi odds are not in the data yet. They are saved weekly.</p>';
     var quiet = [];
@@ -417,7 +425,7 @@
       return '<li class="econ-odds-card"><p class="econ-odds-where">' + (co ? 'Colorado' : 'U.S.') + '</p><h4>' + esc(it.label || it.metric) + '</h4>' +
         '<p class="econ-v">' + esc(top.name) + ' <span class="econ-odds-top">' + Math.round(top.prob * 100) + '%</span></p>' +
         bars(priced.map(function (o) { return { label: o.name, prob: o.prob }; })) +
-        '<div class="econ-odds-foot">' + (mk.title ? '<p class="econ-what">' + esc(mk.title) + '</p>' : '') +
+        '<div class="econ-odds-foot">' + (oddsQuestion(mk.title, top) ? '<p class="econ-what">' + esc(oddsQuestion(mk.title, top)) + '</p>' : '') +
         (it.note ? '<p class="econ-what">' + esc(it.note) + '</p>' : '') +
         (un ? '<p class="econ-what">' + (un === 1 ? '1 more line is' : un + ' more lines are') + ' not shown: buyers and sellers are more than 10 points apart, or the prices contradict each other.</p>' : '') +
         '<p class="econ-what">' + (mk.closes ? 'Trading closes ' + esc(when(mk.closes.slice(0, 10), 'daily')) + '. ' : '') + link('View on Kalshi', mk.url) + '</p></div></li>';

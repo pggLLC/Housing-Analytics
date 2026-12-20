@@ -16,6 +16,9 @@ on:
       - 'css/**'
       - '*.html'
       - 'js/**'
+      # The step pages, hubs and place pages draw from hub/ (built from the lab and ported), so a
+      # hub-only port changed what visitors see without either browser check running (audit CP-17, 17 Dec 2026).
+      - 'hub/**'
       # The measured pages draw from data files (the Scenario Builder from
       # data/hna/ranking-index.json, About from data/policy/tool-watch.json),
       # so a data-only PR can leave one unloaded or over budget.

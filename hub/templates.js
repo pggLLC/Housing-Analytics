@@ -138,6 +138,8 @@
     ['QAP', 'the qualified allocation plan, the state\u2019s rules for awarding housing tax credits', /qualified allocation plan/i],
     ['HUD', 'the U.S. Department of Housing and Urban Development', /Department of Housing and Urban Development/i],
     ['CHAS', 'HUD\u2019s count of households by income and housing cost', /Comprehensive Housing Affordability Strategy/i],
+    // AMI (audit CP-11): written in full where a page says "area median income" or "area's median income".
+    ['AMI', 'area median income, the middle income for the area, which HUD publishes each year; housing programs set who qualifies as a share of it', /area(\u2019s|'s)? median income/i],
     ['CRA', 'the Community Reinvestment Act, the rules that credit banks for lending and investing locally', /Community Reinvestment Act/i],
     ['OEDIT', 'the Colorado Office of Economic Development and International Trade', /Office of Economic Development/i],
     ['DOLA', 'the Colorado Department of Local Affairs, home of the Division of Housing', /Department of Local Affairs/i]
@@ -226,6 +228,17 @@
     if (clipped) unclipList(clipped);
     el.scrollIntoView({ block: 'start' });
     el.focus({ preventScroll: true });
+    // The address follows the jump (audit CP-14, 17 Dec 2026: after "English" on the renter guide the address still
+    // named the Spanish part, so a reload or a shared link opened Spanish). replaceState fires no hashchange, so the
+    // router does not draw the page again, and Back still leaves the page, as before. Only "at" changes: the place and
+    // anything else the address carries stay.
+    var split = function (h) { var q = h.indexOf('?'); return [q < 0 ? h : h.slice(0, q), new URLSearchParams(q < 0 ? '' : h.slice(q + 1))]; };
+    var link = split(a.getAttribute('href') || ''), now = split(location.hash || '');
+    if (link[0] === now[0] && /^#\//.test(now[0]) && link[1].get('at') && global.history && global.history.replaceState) {
+      now[1].set('at', link[1].get('at'));
+      var next = now[0] + '?' + now[1].toString();
+      if (next !== location.hash) try { global.history.replaceState(global.history.state, '', next); } catch (e) { /* a sandboxed frame may refuse; the jump still worked */ }
+    }
   });
 
   // Long lists on the reading pages show their first few items and a "Show all" button; the rest are on the page,

@@ -26,7 +26,10 @@ assert.match(hpop.summary, /adults under 35, HPOP was about 22%/);
 assert.doesNotMatch(hpop.summary, /13\.9% of adults/, 'unverifiable 13.9% figure removed');
 // Colorado detail (verified against Minneapolis Fed hpop_current.xlsx, 2024).
 assert.match(hpop.summary, /Colorado, 2024 HPOP was 57\.2%/);
-assert.match(hpop.summary, /Pueblo \(41\.5%\)/);
+// Metro values from hpop_current.xlsx sheet hpop_oown_cbsa, year 2024 (audit CX-44:
+// the brief had owner-style values 68.9/68.5/63.2/41.5 and left out Greeley).
+assert.match(hpop.summary, /five metros \(2024 HPOP\): Greeley \(61\.8%\), Pueblo \(57\.6%\), Colorado Springs \(56\.7%\), Fort Collins \(56\.0%\) and Denver-Aurora-Lakewood \(54\.7%\)/);
+['68.9%', '68.5%', '63.2%', '41.5%'].forEach((v) => assert.ok(!hpop.summary.includes(v), 'wrong HPOP metro value removed: ' + v));
 assert.match(hpop.summary, /not published for counties or places/);
 assert.ok(
   hpop.articles.some((article) =>

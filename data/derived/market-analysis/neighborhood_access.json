@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-13T20:14:35.446130+00:00",
+    "generated": "2026-12-20T11:12:18.994205+00:00",
     "source": "OpenStreetMap Overpass API + seed fallback; statewide transit stops (CDOT + agency GTFS; OpenStreetMap-only as a flagged fallback); HIFLD/CDPHE hospitals; CDHS licensed child care facilities; HRSA community health center sites",
     "sources_detail": [
       "grocery_co.geojson: 717 features",
@@ -32,7 +32,7 @@
       "source": "data/amenities/transit_stops_statewide_co.geojson",
       "selection": "scripts/lib/transit_stops.py",
       "rule": "Records: confirmed public scheduled stops (reliability confirmed; not private_shuttle; not demand_response) with transit_stop_basis 'confirmed', and OpenStreetMap-only public stops (not private_shuttle; not demand_response) with transit_stop_basis 'openstreetmap_unconfirmed'. Scoring (js/data-connectors/osm-amenities.js), per analyzed site: the nearest confirmed stop when one is within fallback_radius_miles; otherwise the nearest OpenStreetMap-only stop when one is, flagged as unconfirmed; otherwise the nearest confirmed stop, out of range. School-bus names and school-service tags are excluded from both classes by the shared selection rule.",
-      "stops_content_sha256": "0262ed0adafb85bcda3cd12ead2700199776f294f8ebe58b523ab2621ff81378",
+      "stops_content_sha256": "1a466c1af5a0dc7ad02fdb2e92d8d8eb6e6461ecae3c94360bd575fcd2a3d9f8",
       "fallback_radius_miles": 2.0,
       "records_by_basis": {
         "confirmed": 12987,

@@ -1,7 +1,7 @@
 {
   "schema": "hna-ownership-need/v1",
   "generated_from": {
-    "ranking_index_generated_at": "2026-12-17T20:15:02Z",
+    "ranking_index_generated_at": "2026-12-20T12:09:31Z",
     "engine": "js/hna/hna-ownership-need.js",
     "builder": "scripts/hna/build_jurisdiction_metrics_digest.mjs"
   },
@@ -651,8 +651,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 490750,
-        "pct": -1.6,
+        "linePrice": 494031,
+        "pct": -2.3,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -916,8 +916,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 490750,
-        "pct": -1.1,
+        "linePrice": 494031,
+        "pct": -1.8,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -1155,8 +1155,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 490750,
-        "pct": -0.3,
+        "linePrice": 494031,
+        "pct": -0.9,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -1314,12 +1314,7 @@
       "ownership_pressure_tier": "Very High",
       "ownership_fit_tier": "Very High",
       "affordability_classification": "stretch",
-      "affordability_near_line": {
-        "amiPct": 100,
-        "linePrice": 490750,
-        "pct": -2.4,
-        "becomes": "priced-out"
-      },
+      "affordability_near_line": null,
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
@@ -1556,8 +1551,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 392600,
-        "pct": -1.9,
+        "linePrice": 395225,
+        "pct": -2.6,
         "becomes": "stretch"
       },
       "caveats": [
@@ -1927,8 +1922,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 490750,
-        "pct": 0.8,
+        "linePrice": 494031,
+        "pct": 0.1,
         "becomes": "stretch"
       },
       "caveats": [
@@ -2532,7 +2527,12 @@
       "ownership_pressure_tier": "Very High",
       "ownership_fit_tier": "Moderate",
       "affordability_classification": "priced-out",
-      "affordability_near_line": null,
+      "affordability_near_line": {
+        "amiPct": 100,
+        "linePrice": 447372,
+        "pct": 2.9,
+        "becomes": "stretch"
+      },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
@@ -2665,8 +2665,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 490750,
-        "pct": -1,
+        "linePrice": 494031,
+        "pct": -1.7,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -2750,8 +2750,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 490750,
-        "pct": -1.3,
+        "linePrice": 494031,
+        "pct": -1.9,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -2883,12 +2883,7 @@
       "ownership_pressure_tier": "Low",
       "ownership_fit_tier": "Low",
       "affordability_classification": "stretch",
-      "affordability_near_line": {
-        "amiPct": 100,
-        "linePrice": 342843,
-        "pct": -3,
-        "becomes": "priced-out"
-      },
+      "affordability_near_line": null,
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
@@ -3886,8 +3881,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 331938,
-        "pct": 1.6,
+        "linePrice": 334157,
+        "pct": 1,
         "becomes": "stretch"
       },
       "caveats": [
@@ -4361,8 +4356,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 511198,
-        "pct": -2.2,
+        "linePrice": 514615,
+        "pct": -2.8,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -4598,12 +4593,7 @@
       "ownership_pressure_tier": "Moderate",
       "ownership_fit_tier": "Moderate",
       "affordability_classification": "stretch",
-      "affordability_near_line": {
-        "amiPct": 100,
-        "linePrice": 342843,
-        "pct": -2.8,
-        "becomes": "priced-out"
-      },
+      "affordability_near_line": null,
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
@@ -4631,8 +4621,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 265550,
-        "pct": -0.9,
+        "linePrice": 267326,
+        "pct": -1.6,
         "becomes": "stretch"
       },
       "caveats": [
@@ -4925,8 +4915,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 331938,
-        "pct": 2.8,
+        "linePrice": 334157,
+        "pct": 2.1,
         "becomes": "stretch"
       },
       "caveats": [
@@ -5085,7 +5075,12 @@
       "ownership_pressure_tier": "Very High",
       "ownership_fit_tier": "Low",
       "affordability_classification": "stretch",
-      "affordability_near_line": null,
+      "affordability_near_line": {
+        "amiPct": 80,
+        "linePrice": 309044,
+        "pct": 2.6,
+        "becomes": "market-attainable"
+      },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
@@ -5140,8 +5135,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 265550,
-        "pct": -0.4,
+        "linePrice": 267326,
+        "pct": -1.1,
         "becomes": "stretch"
       },
       "caveats": [
@@ -5171,8 +5166,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 317351,
-        "pct": -0.9,
+        "linePrice": 319473,
+        "pct": -1.5,
         "becomes": "stretch"
       },
       "caveats": [
@@ -5254,8 +5249,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 265550,
-        "pct": -2,
+        "linePrice": 267326,
+        "pct": -2.6,
         "becomes": "stretch"
       },
       "caveats": [
@@ -5625,17 +5620,17 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0029,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "High",
-      "affordability_classification": "priced-out",
+      "ownership_fit_tier": "Moderate",
+      "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 425657,
-        "pct": 0.4,
-        "becomes": "stretch"
+        "linePrice": 428503,
+        "pct": -0.2,
+        "becomes": "priced-out"
       },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
@@ -6051,12 +6046,7 @@
       "ownership_pressure_tier": "High",
       "ownership_fit_tier": "Moderate",
       "affordability_classification": "market-attainable",
-      "affordability_near_line": {
-        "amiPct": 80,
-        "linePrice": 392600,
-        "pct": -2.5,
-        "becomes": "stretch"
-      },
+      "affordability_near_line": null,
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
@@ -6111,8 +6101,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 446787,
-        "pct": 2.2,
+        "linePrice": 449774,
+        "pct": 1.5,
         "becomes": "stretch"
       },
       "caveats": [
@@ -6194,12 +6184,7 @@
       "ownership_pressure_tier": "Very High",
       "ownership_fit_tier": "Very High",
       "affordability_classification": "stretch",
-      "affordability_near_line": {
-        "amiPct": 100,
-        "linePrice": 331938,
-        "pct": -2.4,
-        "becomes": "priced-out"
-      },
+      "affordability_near_line": null,
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
@@ -6436,17 +6421,17 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0678,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "High",
-      "affordability_classification": "stretch",
+      "ownership_fit_tier": "Moderate",
+      "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 311081,
-        "pct": 0.5,
-        "becomes": "market-attainable"
+        "linePrice": 313161,
+        "pct": -0.1,
+        "becomes": "stretch"
       },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
+        "Market home values screen near modeled attainability; emphasize down-payment assistance and owner stabilization before below-market construction assumptions.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
@@ -6498,8 +6483,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 425657,
-        "pct": 0.8,
+        "linePrice": 428503,
+        "pct": 0.2,
         "becomes": "stretch"
       },
       "caveats": [
@@ -6553,7 +6538,12 @@
       "ownership_pressure_tier": "Very High",
       "ownership_fit_tier": "Very High",
       "affordability_classification": "priced-out",
-      "affordability_near_line": null,
+      "affordability_near_line": {
+        "amiPct": 100,
+        "linePrice": 428503,
+        "pct": 3,
+        "becomes": "stretch"
+      },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
@@ -7085,8 +7075,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 392600,
-        "pct": 2.4,
+        "linePrice": 395225,
+        "pct": 1.7,
         "becomes": "market-attainable"
       },
       "caveats": [
@@ -7143,8 +7133,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 511198,
-        "pct": 2.1,
+        "linePrice": 514615,
+        "pct": 1.4,
         "becomes": "stretch"
       },
       "caveats": [
@@ -7175,8 +7165,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 331938,
-        "pct": 1.9,
+        "linePrice": 334157,
+        "pct": 1.2,
         "becomes": "stretch"
       },
       "caveats": [
@@ -7311,8 +7301,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 265550,
-        "pct": 1.2,
+        "linePrice": 267326,
+        "pct": 0.6,
         "becomes": "market-attainable"
       },
       "caveats": [
@@ -7369,8 +7359,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 265550,
-        "pct": -2.3,
+        "linePrice": 267326,
+        "pct": -3,
         "becomes": "stretch"
       },
       "caveats": [
@@ -7480,8 +7470,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 265550,
-        "pct": 2.5,
+        "linePrice": 267326,
+        "pct": 1.8,
         "becomes": "market-attainable"
       },
       "caveats": [
@@ -7533,17 +7523,17 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0.0215,
       "ownership_pressure_tier": "Low",
-      "ownership_fit_tier": "High",
-      "affordability_classification": "priced-out",
+      "ownership_fit_tier": "Moderate",
+      "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 331938,
-        "pct": 0.5,
-        "becomes": "stretch"
+        "linePrice": 334157,
+        "pct": -0.2,
+        "becomes": "priced-out"
       },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist."
       ]
     },
@@ -7645,7 +7635,12 @@
       "ownership_pressure_tier": "Moderate",
       "ownership_fit_tier": "High",
       "affordability_classification": "priced-out",
-      "affordability_near_line": null,
+      "affordability_near_line": {
+        "amiPct": 100,
+        "linePrice": 494031,
+        "pct": 2.7,
+        "becomes": "stretch"
+      },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
@@ -7911,8 +7906,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 472687,
-        "pct": 1.9,
+        "linePrice": 475848,
+        "pct": 1.2,
         "becomes": "stretch"
       },
       "caveats": [
@@ -8020,8 +8015,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 425657,
-        "pct": -2,
+        "linePrice": 428503,
+        "pct": -2.6,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -8104,8 +8099,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 392600,
-        "pct": -0.2,
+        "linePrice": 395225,
+        "pct": -0.9,
         "becomes": "stretch"
       },
       "caveats": [
@@ -8161,8 +8156,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 335005,
-        "pct": 2.7,
+        "linePrice": 337245,
+        "pct": 2,
         "becomes": "stretch"
       },
       "caveats": [
@@ -8193,8 +8188,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 490750,
-        "pct": 2.5,
+        "linePrice": 494031,
+        "pct": 1.8,
         "becomes": "stretch"
       },
       "caveats": [
@@ -8330,8 +8325,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 331938,
-        "pct": 2.3,
+        "linePrice": 334157,
+        "pct": 1.7,
         "becomes": "stretch"
       },
       "caveats": [
@@ -8414,8 +8409,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 331938,
-        "pct": -0.6,
+        "linePrice": 334157,
+        "pct": -1.2,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -8765,8 +8760,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 331938,
-        "pct": -1.2,
+        "linePrice": 334157,
+        "pct": -1.9,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -8954,8 +8949,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 331938,
-        "pct": 2.4,
+        "linePrice": 334157,
+        "pct": 1.7,
         "becomes": "stretch"
       },
       "caveats": [
@@ -9065,8 +9060,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 331938,
-        "pct": -0.2,
+        "linePrice": 334157,
+        "pct": -0.8,
         "becomes": "priced-out"
       },
       "caveats": [
@@ -9493,8 +9488,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 396689,
-        "pct": 1.9,
+        "linePrice": 399342,
+        "pct": 1.2,
         "becomes": "stretch"
       },
       "caveats": [
@@ -9842,8 +9837,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 265550,
-        "pct": -0.8,
+        "linePrice": 267326,
+        "pct": -1.5,
         "becomes": "stretch"
       },
       "caveats": [
@@ -10056,8 +10051,8 @@
       "affordability_classification": "priced-out",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 490750,
-        "pct": 1.1,
+        "linePrice": 494031,
+        "pct": 0.4,
         "becomes": "stretch"
       },
       "caveats": [
@@ -10612,12 +10607,7 @@
       "ownership_pressure_tier": "Moderate",
       "ownership_fit_tier": "Low",
       "affordability_classification": "stretch",
-      "affordability_near_line": {
-        "amiPct": 100,
-        "linePrice": 331938,
-        "pct": -2.6,
-        "becomes": "priced-out"
-      },
+      "affordability_near_line": null,
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
         "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
@@ -10726,8 +10716,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 265550,
-        "pct": 1.9,
+        "linePrice": 267326,
+        "pct": 1.2,
         "becomes": "market-attainable"
       },
       "caveats": [
@@ -11018,17 +11008,17 @@
       "rental_pressure_raised_by_crowding": false,
       "overcrowding_rate": 0,
       "ownership_pressure_tier": "Moderate",
-      "ownership_fit_tier": "Moderate",
-      "affordability_classification": "priced-out",
+      "ownership_fit_tier": "Low",
+      "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 100,
-        "linePrice": 331938,
-        "pct": 0.6,
-        "becomes": "stretch"
+        "linePrice": 334157,
+        "pct": 0,
+        "becomes": "priced-out"
       },
       "caveats": [
         "Screening estimate only; verify local prices, financing assumptions, assistance programs, household size, and local deed-restriction policy before using this for a project decision.",
-        "Modeled prices are above the 100% AMI purchase threshold; any ownership strategy would likely need deed restrictions, subsidy, or shared-equity design.",
+        "Modeled home value falls between the 80% and 100% AMI purchase thresholds; verify current listings and carrying costs locally.",
         "Moderate-income renter households are not evidence of purchase readiness; they only screen for whether an ownership-oriented base may exist.",
         "Under 50 households in a tenure no pressure tier is given (the same floor as the rates)."
       ]
@@ -12191,8 +12181,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 265550,
-        "pct": 1.5,
+        "linePrice": 267326,
+        "pct": 0.9,
         "becomes": "market-attainable"
       },
       "caveats": [
@@ -12513,8 +12503,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 312717,
-        "pct": -1,
+        "linePrice": 314807,
+        "pct": -1.7,
         "becomes": "stretch"
       },
       "caveats": [
@@ -12545,8 +12535,8 @@
       "affordability_classification": "stretch",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 265550,
-        "pct": 2.7,
+        "linePrice": 267326,
+        "pct": 2,
         "becomes": "market-attainable"
       },
       "caveats": [
@@ -12842,8 +12832,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 265550,
-        "pct": -1.7,
+        "linePrice": 267326,
+        "pct": -2.4,
         "becomes": "stretch"
       },
       "caveats": [
@@ -13433,8 +13423,8 @@
       "affordability_classification": "market-attainable",
       "affordability_near_line": {
         "amiPct": 80,
-        "linePrice": 392600,
-        "pct": -2.3,
+        "linePrice": 395225,
+        "pct": -3,
         "becomes": "stretch"
       },
       "caveats": [

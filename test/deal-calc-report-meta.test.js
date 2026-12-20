@@ -225,6 +225,33 @@ async function test(name,fn){try{await fn();console.log('  PASS '+name);}catch(e
     const at=text.indexOf('\nDevelopment cost\n'),sec=text.slice(at,text.indexOf('Total development cost',at));
     assert(/Not yet itemized/.test(sec),'the unitemized cost has its own row: '+sec);
   });
+  await test('a for-sale report names how the buyer price is figured and the budget lines it does not use (audit CX-49)',async()=>{
+    const p=await openPage('',subject,{jurisdiction:fruta});assert.deepEqual(p.errors,[]);
+    setField(p,'dc-mode-ownership',true);
+    const OF=p.w.OwnershipFinance,d=OF.DEFAULTS;
+    const read=async()=>{const pdf=mockPdf(p);await p.w.__DealCalcShare.exportPdf();pdf.assertSupported();assert(pdf.saved);
+      return {snap:plain(p.w.__DealCalcShare.buildSnapshot()),text:pdf.calls.filter(c=>c.method==='text').map(c=>[].concat(c.args[0]).join(' ')).join('\n')};};
+    let {snap,text}=await read();
+    const op=snap.reportMeta.ownershipPrice;assert(op,'the deal file carries the price terms');
+    assert.equal(op.mortgageRate,d.rateAnnual);assert.equal(op.termYears,d.termYears);assert.equal(op.downPaymentRate,d.downPaymentRate);
+    assert.equal(op.propertyTaxRate,d.propertyTaxRate);assert.equal(op.insuranceRate,d.insuranceRate);assert.equal(op.pmiRate,d.pmiRate);
+    assert.equal(op.housingCostShare,d.frontEndRatio);assert.equal(op.mortgageRateSource,OF.MORTGAGE_RATE.source);
+    const r=p.w.__DealCalc.getResult();assert.equal(op.maxAffordablePrice,r.forSale.maxAffordableSalePrice);assert(op.buyerIncome4Person>0);
+    // The price reproduces from the terms named: the kernel at the named income and terms gives the named price.
+    assert.equal(Math.round(OF.maxAffordablePrice(op.buyerIncome4Person/op.targetAmiPct,op.targetAmiPct)),Math.round(op.maxAffordablePrice),'the named terms reproduce the price');
+    const rate=(d.rateAnnual*100).toFixed(2).replace(/\.?0+$/,'')+'%';
+    assert(/How the buyer’s price is figured|How the buyer's price is figured/.test(text),'the report body shows the terms');
+    assert(text.includes(rate),'the report shows the mortgage rate '+rate);
+    assert(text.includes(OF.MORTGAGE_RATE.source),'the report names the rate source');
+    assert(!snap.reportMeta.budgetNotUsed,'a total above the itemized lines uses them');
+    // A total below the itemized lines: the lines are not used, and the report says so in the body and appendix.
+    setField(p,'dc-tdc','1000000');
+    ({snap,text}=await read());
+    const rb=p.w.__DealCalc.getResult().budget;assert(rb&&rb.reason,'non-vacuous: the itemized lines are above the total ('+JSON.stringify(rb)+')');
+    assert(snap.reportMeta.budgetNotUsed&&/not used/.test(snap.reportMeta.budgetNotUsed),'the deal file says the lines are not used');
+    assert(/Budget lines not used/.test(text),'the appendix says the lines are not used');
+    assert(/The itemized lines in the appendix are not used/.test(text),'the body says the lines are not used');
+  });
   await test('a resale price that leaves out selling costs keeps its note in the report (Codex P2, #3072)',async()=>{
     const p=await openPage('',subject,{jurisdiction:fruta});assert.deepEqual(p.errors,[]);setField(p,'dc-mode-ownership',true);
     const pdf=mockPdf(p);await p.w.__DealCalcShare.exportPdf();pdf.assertSupported();assert(pdf.saved);

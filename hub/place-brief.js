@@ -229,9 +229,12 @@
       if (!P.growth.decline) li.push(num(P.growth.total) + ' for ' + hhTxt + 'new households, with room for people to move: ' + num(P.growth.renter) + ' rentals and ' + num(P.growth.owner) + ' owner homes.');
       if (P.shortToday) {
         var st = P.shortToday, cr = st.carried, vacN = st.survey.total - st.crowded;
-        li.push(num(st.total) + ' short today' + (cr ? ', carried to ' + cr.to : '') + ': the 2020–2024 survey finds ' + num(st.survey.total) + ', one home for every two overcrowded homes (' + num(st.crowded) + '), plus ' + num(vacN) +
-          ' to bring vacancy to 5% for rent and 2% for sale, seasonal homes left out. This is DOLA’s catch-up (' + S.dola + ').' +
-          (st.ownVacancyRange ? ' The for-sale part, ' + num(Math.min(st.ownVacancy, vacN)) + ', could be ' + num(st.ownVacancyRange[0]) + ' to ' + num(st.ownVacancyRange[1]) + ': the Census count of homes for sale has a wide margin (' + S.acs + ').' : '') +
+        li.push(num(st.total) + ' short today' + (cr ? ', carried to ' + cr.to : '') + ': the 2020–2024 survey finds ' + num(st.survey.total) + ', one home for every two overcrowded homes (' + num(st.crowded) + '), ' +
+          // Vacancy above DOLA's 5% and 2% targets takes homes off the count: say "less 1", never "plus -1" (audit
+          // batch 5, Hinsdale County).
+          (vacN < 0 ? 'less ' + num(-vacN) + ' for homes vacant above the 5% for rent and 2% for sale DOLA aims for' : 'plus ' + num(vacN) + ' to bring vacancy to 5% for rent and 2% for sale') +
+          ', seasonal homes left out. This is DOLA’s catch-up (' + S.dola + ').' +
+          (st.ownVacancyRange ? ' The for-sale part, ' + (Math.min(st.ownVacancy, vacN) < 0 ? 'less ' + num(-Math.min(st.ownVacancy, vacN)) : num(Math.min(st.ownVacancy, vacN))) + ', could be ' + num(st.ownVacancyRange[0]) + ' to ' + num(st.ownVacancyRange[1]) + ': the Census count of homes for sale has a wide margin (' + S.acs + ').' : '') +
           (cr ? ' Carried to ' + cr.to + ': ' + (cr.fell ? 'the forecast loses households in ' + cr.surveyYear + '–' + cr.to + ', which frees no homes for those short today' : num(cr.grew) + ' more homes the forecast needs for ' + cr.surveyYear + '–' + cr.to) + (cr.residentShare != null && cr.residentShare < 0.995
               ? ', less ' + num(cr.built) + ' of the ' + num(cr.permitted) + ' homes permitted in ' + cr.surveyYear + '–' + (cr.to - 1) + ' (<a href="https://www.census.gov/construction/bps/">Census Building Permits Survey</a>): only ' + Math.round(cr.residentShare * 100) + '% of the homes added here from 2014 to 2024 went to people who live here, and the rest became second, seasonal or other empty homes (' + SDO_HH + ')'
               : ', less ' + num(cr.permitted) + ' permitted in ' + cr.surveyYear + '–' + (cr.to - 1) + ' (<a href="https://www.census.gov/construction/bps/">Census Building Permits Survey</a>)') + (cr.lost ? ', and ' + num(cr.lost) + ' homes lost to age in those years are added back' : '') + '.' +
