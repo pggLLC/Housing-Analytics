@@ -12,6 +12,15 @@ const ok = (c, m) => { if (!c) { console.error('FAIL: ' + m); process.exit(1); }
 
 const res = T.computeResidual({ tdc: 20000000, equityAndDebt: 18000000, softSources: 2500000, deferredFee: 500000, offSiteCosts: 200000 });
 ok(res.adjustedResidual === 800000, 'residual is sources less cost less off-site work');
+// A blank homes or acres box gives no per-home or per-acre figure, and sales give no site value without acres (paul 20 Dec: was 1 acre).
+ok(res.perUnit === null && res.perAcre === null, 'no homes or acres entered, no per-home or per-acre figure');
+const r2 = T.computeResidual({ tdc: 20000000, equityAndDebt: 18000000, softSources: 2500000, deferredFee: 500000, offSiteCosts: 200000, totalUnits: 40, siteAcres: 2 });
+ok(r2.perUnit === 20000 && r2.perAcre === 400000, 'with homes and acres, per home and per acre');
+const sales = [{ pricePerAcre: 300000 }, { pricePerAcre: 400000 }, { pricePerAcre: 500000 }];
+const noAcres = T.analyzeComps(sales, '');
+ok(noAcres.medianPerAcre === 400000 && noAcres.estimatedValue === null && noAcres.rangeValue.low === null, 'sales with no site acres: a price an acre, no site value');
+ok(T.analyzeComps(sales, 2).estimatedValue === 800000, 'sales times the site acres');
+ok(T.computeNegotiationBand(noAcres, res, 50).market === 0 && T.computeNegotiationBand(noAcres, res, 50).publicPartner === 0, 'band with no site value reads 0, never NaN');
 ok(T.evaluateAsk(0, res, 0, 40) === null && T.evaluateAsk('', res, 0, 40) === null, 'no price entered, no check');
 const fits = T.evaluateAsk(600000, res, 0, 40);
 ok(fits.verdict === 'fits' && fits.room === 200000 && fits.perUnit === 5000, 'a price under the most the deal can pay fits, with the room per home');

@@ -27,9 +27,10 @@
 
   /* ── Helpers ─────────────────────────────────────────────────────── */
   function _n(v, fb) { var n = parseFloat(v); return isFinite(n) ? n : (fb || 0); }
-  function _fmt(n) { return n >= 1000000 ? '$' + (n / 1000000).toFixed(2) + 'M' : '$' + Math.round(n).toLocaleString(); }
-  function _fmtAcre(n) { return '$' + Math.round(n).toLocaleString() + '/acre'; }
-  function _fmtUnit(n) { return '$' + Math.round(n).toLocaleString() + '/unit'; }
+  // A value that cannot be worked out (no site acres or no homes entered) shows a dash, never a number.
+  function _fmt(n) { if (n == null || !isFinite(n)) return '—'; return n >= 1000000 ? '$' + (n / 1000000).toFixed(2) + 'M' : '$' + Math.round(n).toLocaleString(); }
+  function _fmtAcre(n) { if (n == null || !isFinite(n)) return '—'; return '$' + Math.round(n).toLocaleString() + '/acre'; }
+  function _fmtUnit(n) { if (n == null || !isFinite(n)) return '—'; return '$' + Math.round(n).toLocaleString() + '/unit'; }
   function _pct(n) { return (n * 100).toFixed(1) + '%'; }
   function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
@@ -83,14 +84,15 @@
     var remediationCosts = _n(state.remediationCosts);
     var adjustedResidual = Math.max(0, residual - offSiteCosts - remediationCosts);
 
-    var totalUnits = _n(state.totalUnits) || 1;
-    var siteAcres = _n(state.siteAcres) || 1;
+    // A blank homes or acres box gives no per-home or per-acre figure (it used to divide by 1).
+    var totalUnits = _n(state.totalUnits);
+    var siteAcres = _n(state.siteAcres);
 
     return {
       grossResidual:    Math.max(0, residual),
       adjustedResidual: adjustedResidual,
-      perUnit:          Math.round(adjustedResidual / totalUnits),
-      perAcre:          Math.round(adjustedResidual / siteAcres),
+      perUnit:          totalUnits > 0 ? Math.round(adjustedResidual / totalUnits) : null,
+      perAcre:          siteAcres > 0 ? Math.round(adjustedResidual / siteAcres) : null,
       offSiteCosts:     offSiteCosts,
       remediationCosts: remediationCosts
     };
@@ -111,15 +113,17 @@
       : prices[Math.floor(prices.length / 2)];
     var mean = prices.reduce(function (s, p) { return s + p; }, 0) / prices.length;
 
-    var acres = _n(siteAcres) || 1;
+    // With no site acres there is a price an acre but no value for the site (it used to price 1 acre).
+    var acres = _n(siteAcres);
+    var has = acres > 0;
     return {
       count:       prices.length,
       minPerAcre:  Math.round(min),
       maxPerAcre:  Math.round(max),
       medianPerAcre: Math.round(median),
       meanPerAcre: Math.round(mean),
-      estimatedValue: Math.round(median * acres),
-      rangeValue: { low: Math.round(min * acres), high: Math.round(max * acres) }
+      estimatedValue: has ? Math.round(median * acres) : null,
+      rangeValue: { low: has ? Math.round(min * acres) : null, high: has ? Math.round(max * acres) : null }
     };
   }
 
@@ -128,10 +132,10 @@
     var band = { seller: 0, market: 0, developer: 0, publicPartner: 0 };
 
     // Seller's ask: high end of comps (or market if no comps)
-    band.seller = compAnalysis ? compAnalysis.rangeValue.high : 0;
+    band.seller = compAnalysis ? compAnalysis.rangeValue.high || 0 : 0;
 
     // Market value: median of comps
-    band.market = compAnalysis ? compAnalysis.estimatedValue : 0;
+    band.market = compAnalysis ? compAnalysis.estimatedValue || 0 : 0;
 
     // Developer's max bid: adjusted residual
     band.developer = residual ? residual.adjustedResidual : 0;
