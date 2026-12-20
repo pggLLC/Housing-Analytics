@@ -89,8 +89,11 @@ jobs:
           n=$(grep -c . ../routes.txt || true)
           if [ "$n" = "0" ]; then echo "No routes for this shard."; exit 0; fi
           node scripts/audit/nothing-lost/inventory.cjs http://127.0.0.1:8081 ../base.json --routes ../routes.txt --max "$n" --par 4 &
+          base_pid=$!
           node scripts/audit/nothing-lost/inventory.cjs http://127.0.0.1:8082 ../head.json --routes ../routes.txt --max "$n" --par 4
-          wait
+          wait "$base_pid"
+          # a shard with routes must end with both inventories, or the compare steps below would skip
+          for f in ../base.json ../head.json; do [ -s "$f" ] || { echo "::error::$f was not written"; exit 1; }; done
 
       - name: Self-test the score on this shard's base
         if: hashFiles('base.json') != ''

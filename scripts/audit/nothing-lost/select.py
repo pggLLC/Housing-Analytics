@@ -23,8 +23,8 @@ def pick(changed, routes):
     return out
 
 if __name__ == '__main__':
-    changed = [l.strip() for l in open(sys.argv[1]) if l.strip()]
-    routes = [l.strip() for l in open(sys.argv[2]) if l.strip()]
+    with open(sys.argv[1]) as f: changed = [l.strip() for l in f if l.strip()]
+    with open(sys.argv[2]) as f: routes = [l.strip() for l in f if l.strip()]
     i, n = 0, 1
     if '--shard' in sys.argv:
         i, n = map(int, sys.argv[sys.argv.index('--shard') + 1].split('/'))

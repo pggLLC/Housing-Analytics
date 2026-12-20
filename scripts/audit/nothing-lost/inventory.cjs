@@ -44,7 +44,15 @@ const collect = () => {
   const ctxOf = el => { const th = el.closest('th'); if (th) { const t = th.closest('table'); return 'col:' + T(th.textContent).slice(0, 40) + '@' + T((t && t.caption && t.caption.textContent) || '').slice(0, 40); }
     let p = el; for (let i = 0; i < 400 && p; i++) { p = p.previousElementSibling || p.parentElement; if (p && /^H[1-6]$/.test(p.tagName)) return 'h:' + T(p.textContent).slice(0, 50); } return ''; };
   const inFold = el => { let p = el.parentElement, d = 0; while (p) { if (p.tagName === 'DETAILS' && p.getAttribute('data-was-open') !== '1') d++; p = p.parentElement; } return d; };
-  const out = []; const push = (kind, el, name, extra) => { out.push(Object.assign({ kind, name: T(name).slice(0, 140), chrome: chrome(el), fold: inFold(el), shown: el.getClientRects().length > 0 }, extra || {})); };
+  // shown = laid out AND not hidden by visibility, opacity or content-visibility on it or an ancestor
+  const seen = el => el.getClientRects().length > 0 && (typeof el.checkVisibility !== 'function' || el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true, contentVisibilityAuto: true }));
+  // a canvas chart's marks: data points of a Chart.js chart, otherwise painted cells on a 32x32 sample of the canvas
+  const canvasMarks = cv => { try { const C = window.Chart; const ch = C && C.getChart && C.getChart(cv);
+      if (ch && ch.data) return (ch.data.datasets || []).reduce((n, d) => n + ((d && d.data) || []).filter(v => v !== null && v !== undefined).length, 0);
+      if (!cv.width || !cv.height) return 0; const g = document.createElement('canvas'); g.width = g.height = 32; const x = g.getContext('2d');
+      x.drawImage(cv, 0, 0, 32, 32); const px = x.getImageData(0, 0, 32, 32).data; let n = 0; for (let i = 3; i < px.length; i += 4) if (px[i] > 0) n++; return n;
+    } catch (e) { return 0; } };
+  const out = []; const push = (kind, el, name, extra) => { out.push(Object.assign({ kind, name: T(name).slice(0, 140), chrome: chrome(el), fold: inFold(el), shown: seen(el) }, extra || {})); };
   const isDl = (a, href) => a.hasAttribute('download') || /^data:|^blob:/.test(href) || /\.(csv|pdf|xlsx|json|md|zip|geojson)(\?|#|$)/i.test(href);
   for (const a of document.querySelectorAll('a[href]')) { const href = a.getAttribute('href') || ''; const nm = T(a.innerText || a.textContent) || a.getAttribute('aria-label') || a.title || '';
     push(isDl(a, href) ? 'download' : 'link', a, nm, { dest: href.startsWith('data:') ? '(data)' : href.slice(0, 220), aria: a.getAttribute('aria-label') || '', ctx: nm ? '' : ctxOf(a) }); }
@@ -67,7 +75,7 @@ const collect = () => {
   for (const s of document.querySelectorAll('svg,canvas,.leaflet-container,iframe,img,[role=img]')) { if (s.tagName === 'svg' && s.parentElement && s.parentElement.closest('svg')) continue; if (s.closest('.leaflet-container,.leaflet-pane,.leaflet-tile-container,.maplibregl-map,.mapboxgl-map') && !(s.classList && s.classList.contains('leaflet-container'))) continue; if (s.classList && (s.classList.contains('leaflet-tile') || s.classList.contains('leaflet-zoom-animated'))) continue; if (s.closest('button,a') && s.tagName === 'svg') continue;
     const r = s.getBoundingClientRect(); if (r.width < 120 || r.height < 80) continue;
     push(s.classList && s.classList.contains('leaflet-container') ? 'map' : s.tagName === 'IMG' ? 'image' : s.tagName === 'IFRAME' ? 'frame' : 'chart', s,
-      s.getAttribute('aria-label') || (s.querySelector && s.querySelector('title') && s.querySelector('title').textContent) || s.getAttribute('alt') || s.title || (s.tagName === 'IMG' ? 'img:' + (s.getAttribute('src') || '').split('?')[0].split('/').pop().slice(0, 60) : ''), { w: Math.round(r.width), h: Math.round(r.height), marks: s.tagName === 'svg' ? s.querySelectorAll('path,rect,circle,line,polyline,polygon,text').length : s.classList.contains('leaflet-container') ? s.querySelectorAll('.leaflet-interactive,.leaflet-marker-icon').length : 0 }); }
+      s.getAttribute('aria-label') || (s.querySelector && s.querySelector('title') && s.querySelector('title').textContent) || s.getAttribute('alt') || s.title || (s.tagName === 'IMG' ? 'img:' + (s.getAttribute('src') || '').split('?')[0].split('/').pop().slice(0, 60) : ''), { w: Math.round(r.width), h: Math.round(r.height), marks: s.tagName === 'svg' ? s.querySelectorAll('path,rect,circle,line,polyline,polygon,text').length : s.classList.contains('leaflet-container') ? s.querySelectorAll('.leaflet-interactive,.leaflet-marker-icon').length : s.tagName === 'CANVAS' ? canvasMarks(s) : 0 }); }
   return out;
 };
 async function openAll(p) {

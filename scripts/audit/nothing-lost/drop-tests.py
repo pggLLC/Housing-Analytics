@@ -3,7 +3,7 @@
 Mirrors the audit thread's 19 drops (gate-drop-test.py) plus 3 more. Usage: drop5.py base.json"""
 import json, copy, sys, collections, re, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from score import score, nm
-B = json.load(open(sys.argv[1]))
+with open(sys.argv[1]) as f: B = json.load(f)
 def keys(pfx): return [k for k in B if k.startswith(pfx)]
 def views(route, widths=(390, 1280)): return [k for k in B if k.split('|')[0] == route and int(k.split('|')[1]) in widths and len(k.split('|')) == 2]
 # a view key is route|width or route|width|state
@@ -67,6 +67,9 @@ T = [
  ('T31 table rows cut in half', MK, lambda x: x['kind'] == 'table' and (x.get('rows') or 0) >= 4, 'rows', (390, 1280), 0),
  ('T32 chart kept by name but emptied', None, lambda x: x['kind'] == 'chart' and (x.get('marks') or 0) > 10, 'empty', (390, 1280), 0),
  ('T33 Show all button removed', None, lambda x: x['kind'] == 'expander', 'del', (390, 1280), 0),
+ ('T34 table hidden with CSS, rows kept', MK, lambda x: x['kind'] == 'table' and x.get('shown'), 'hide', (390, 1280), 0),
+ ('T35 chart hidden with CSS, marks kept', None, lambda x: x['kind'] == 'chart' and x.get('shown') and (x.get('marks') or 0) > 10, 'hide', (390, 1280), 0),
+ ('T36 input field hidden with CSS', FU, lambda x: x['kind'] == 'field' and x.get('shown'), 'hide', (390, 1280), 0),
  ('T23 group label removed', FU, lambda x: x['kind'] == 'group', 'del', (390, 1280), 0),
  ('T24 map pop-up item removed', MK, lambda x: x['kind'] == 'popup', 'del', (390, 1280), 0),
  ('T25 message removed', FU, lambda x: x['kind'] == 'message', 'del', (390, 1280), 0),

@@ -28,6 +28,8 @@ def dest(route, d):
     for g in own: u = re.sub(r'(?<!\d)' + g + r'(?!\d)', 'GEO', u)  # only the view's own place is blanked; a link to another town keeps its id
     u = u.replace('https://cohoanalytics.com/', SITE).replace('index.html', '').rstrip('/')
     return u
+def load_json(p):
+    with open(p) as f: return json.load(f)
 def sig(route, it):
     k = it['kind']; n = nm(it.get('name'))
     if k == 'image' and re.fullmatch(r'img # (png|jpg|jpeg|webp)', n): return None  # map tiles named only by number load as the map pans
@@ -36,16 +38,16 @@ def sig(route, it):
     if k in ('button', 'download', 'expander'): return (k, n or nm(it.get('aria')) or 'ctx:' + nm(it.get('ctx')), vis)
     if k == 'field': return (k, n or 'ctx:' + nm(it.get('ctx')), it.get('type', ''), vis)
     if k in ('heading', 'fold', 'message', 'popup'): return (k, n, vis)
-    if k in ('option', 'colhead'): return (k, nm(it.get('of')), n)
-    if k == 'table': return (k, n, nm(it.get('cols')))
-    return (k, n)
+    if k in ('option', 'colhead'): return (k, nm(it.get('of')), n, vis)
+    if k == 'table': return (k, n, nm(it.get('cols')), vis)
+    return (k, n, vis)
 def bag(route, view):
     return collections.Counter(x for x in (sig(route, it) for it in view['items']) if x)
 def load_allow(path):
     A = set()
     if not path: return A
-    for line in open(path):
-        line = line.rstrip('\n')
+    with open(path) as f: lines = f.read().splitlines()
+    for line in lines:
         if not line or line.startswith('#'): continue
         A.add(tuple(line.split('\t')))  # view-key \t kind \t name  (any destination)
     return A
@@ -82,7 +84,7 @@ def score(B, C, allow=set()):
     return checked, views_lost, losses
 if __name__ == '__main__':
     a = sys.argv[1:]; opt = lambda k: a[a.index(k) + 1] if k in a else None
-    B = json.load(open(a[0])); C = json.load(open(a[1])); allow = load_allow(opt('--allow'))
+    B, C = load_json(a[0]), load_json(a[1]); allow = load_allow(opt('--allow'))
     checked, vl, L = score(B, C, allow)
     n = sum(c for v in L.values() for _, c in v)
     lines = [f'# score5: {len(B)} baseline views, {checked} compared, {len(vl)} views missing, {n} items lost on {len(L)} views', '']
@@ -93,6 +95,7 @@ if __name__ == '__main__':
         lines.append(f'## {k}')
         for s, c in v[:60]: lines.append(f'- {c} x {s}')
     out = '\n'.join(lines) + '\n'
-    if opt('--report'): open(opt('--report'), 'w').write(out)
+    if opt('--report'):
+        with open(opt('--report'), 'w') as f: f.write(out)
     print(out[:4000])
     sys.exit(1 if (vl or L) else 0)
