@@ -64,23 +64,65 @@ ok((pageText(fine).match(NAME) || []).length === 0 && EXPLAINED.test(pageText(fi
 // Words drawn after load (audit CP-16): the page scan above strips scripts, so a label a script writes, like the
 // Recommendation step list's "Market analysis" (js/workflow/recommendation-contract.js), never reached it. Every string
 // in the site's own scripts that IS a retired name, the whole string, is a label or link text and fails here.
-// Comments are taken out first, so a note that says why a name changed is fine.
+// The scripts are read token by token (strings, template text, comments and regex literals told apart), so a "//"
+// inside a URL string never hides the label after it (Codex P2 on #3429), and a comment saying why a name changed is fine.
 console.log('\nRetired names in scripts: no label or link a script writes is "Market analysis" or "Market study"');
-const LABEL = /(['"`])(Market [Aa]nalysis|Market [Ss]tudy)\1/g;
-const stripComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:'"`\\])\/\/[^\n]*/g, '$1');
+const RETIRED_LABEL = /^(Market [Aa]nalysis|Market [Ss]tudy)$/;
+// Every string literal and template-literal text chunk in src, comments skipped.
+function scriptStrings(src) {
+  const out = [];
+  let i = 0, prev = '';  // prev: the last significant character outside strings and comments, to tell a regex from a division
+  const regexCan = (c) => c === '' || /[(,=:[!&|?{};+\-*%<>~^]/.test(c);
+  while (i < src.length) {
+    const c = src[i], d = src[i + 1];
+    if (c === '/' && d === '/') { const n = src.indexOf('\n', i); i = n < 0 ? src.length : n; continue; }
+    if (c === '/' && d === '*') { const n = src.indexOf('*/', i + 2); i = n < 0 ? src.length : n + 2; continue; }
+    if (c === "'" || c === '"') {
+      let j = i + 1, v = '';
+      while (j < src.length && src[j] !== c && src[j] !== '\n') { if (src[j] === '\\') { v += src[j + 1] || ''; j += 2; } else v += src[j++]; }
+      out.push(v); i = j + 1; prev = 'a'; continue;
+    }
+    if (c === '`') {
+      let j = i + 1, v = '';
+      while (j < src.length && src[j] !== '`') {
+        if (src[j] === '\\') { v += src[j + 1] || ''; j += 2; continue; }
+        if (src[j] === '$' && src[j + 1] === '{') {  // close the chunk, skip the expression (nested braces counted)
+          out.push(v); v = ''; let depth = 1; const from = j += 2;
+          while (j < src.length && depth) { if (src[j] === '{') depth++; else if (src[j] === '}') depth--; j++; }
+          out.push(...scriptStrings(src.slice(from, j - 1)));  // the expression's own strings
+          continue;
+        }
+        v += src[j++];
+      }
+      out.push(v); i = j + 1; prev = 'a'; continue;
+    }
+    if (c === '/' && regexCan(prev)) {  // a regex literal: skip to its closing slash, minding classes and escapes
+      let j = i + 1, cls = false;
+      while (j < src.length && src[j] !== '\n') { if (src[j] === '\\') { j += 2; continue; } if (src[j] === '[') cls = true; else if (src[j] === ']') cls = false; else if (src[j] === '/' && !cls) break; j++; }
+      i = j + 1; prev = 'a'; continue;
+    }
+    if (!/\s/.test(c)) prev = /[A-Za-z0-9_$)\]]/.test(c) ? (/[A-Za-z]/.test(c) && /\b(return|typeof|case|in|of)$/.test(src.slice(Math.max(0, i - 7), i + 1)) ? '' : 'a') : c;
+    i++;
+  }
+  return out;
+}
 const scriptDirs = ['js', 'hub'];
 const walk = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? (e.name === 'vendor' ? [] : walk(path.join(dir, e.name))) : (e.name.endsWith('.js') ? [path.join(dir, e.name)] : []));
 const scripts = scriptDirs.flatMap(walk);
 const labelled = [];
 for (const f of scripts) {
-  const hits = stripComments(fs.readFileSync(path.join(ROOT, f), 'utf8')).match(LABEL);
-  if (hits) labelled.push(f + ' (' + [...new Set(hits)].join(', ') + ')');
+  const hits = scriptStrings(fs.readFileSync(path.join(ROOT, f), 'utf8')).filter((v) => RETIRED_LABEL.test(v.trim()));
+  if (hits.length) labelled.push(f + ' (' + [...new Set(hits)].join(', ') + ')');
 }
+const caught = (src) => scriptStrings(src).filter((v) => RETIRED_LABEL.test(v.trim())).length;
 ok(scripts.length > 100, 'the scan read ' + scripts.length + ' scripts in js/ and hub/');
 ok(labelled.length === 0, 'no script writes a retired name as a label' + (labelled.length ? ': ' + labelled.join('; ') : ''));
-ok((stripComments("{ key: 'market', label: 'Market analysis' }").match(LABEL) || []).length === 1, 'a sentence-case label in a script is caught');
-ok((stripComments("// was 'Market analysis'\n{ label: 'Rental market check', note: 'run the market analysis' }").match(LABEL) || []).length === 0,
+ok(caught("{ key: 'market', label: 'Market analysis' }") === 1, 'a sentence-case label in a script is caught');
+ok(caught("const url = 'https://example.org/a//b'; const label = 'Market analysis';") === 1, 'a "//" inside a string does not hide the label after it');
+ok(caught("const u = \"a/*b\"; const l = \"Market study\"; /* 'Market analysis' */") === 1, 'a "/*" inside a string does not hide a label; a real block comment is skipped');
+ok(caught("var re = /'/; var l = `Market analysis`; var t = `x ${'Market study'} y`;") === 2, 'a quote inside a regex literal is skipped; template text and the strings in its expressions are read');
+ok(caught("// was 'Market analysis'\n{ label: 'Rental market check', note: 'run the market analysis' }") === 0,
   'a comment and a common noun inside a longer string pass');
 ok((pageText('<body><a href="#">Market analysis</a></body>').match(NAME) || []).length === 1, 'sentence-case "Market analysis" as link text is caught');
 
