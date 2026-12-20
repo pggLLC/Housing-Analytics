@@ -1,6 +1,6 @@
 # GENERATED-INVENTORY.md
 
-> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-20T04:18:26.840Z. Do not edit by hand.
+> **Auto-generated** by `scripts/sync-docs.mjs` on 2026-12-20T10:16:49.530Z. Do not edit by hand.
 
 ---
 
@@ -123,10 +123,10 @@
 | `data/affordable-housing/property-aliases.json` | 1.3 KB | ✅ | — |
 | `data/affordable-housing/property-websites.json` | 31.2 KB | ✅ | — |
 | `data/affordable-housing/regrid-parcels-by-place.json` | 957 B | ✅ | — |
-| `data/alerts/alerts_archive.json` | 4.65 MB | ✅ | — |
+| `data/alerts/alerts_archive.json` | 4.70 MB | ✅ | — |
 | `data/alerts/outlet-decisions.json` | 5.8 KB | ✅ | — |
 | `data/alerts/outlet-register.json` | 31.0 KB | ✅ | — |
-| `data/alerts/outlet-review.json` | 39.8 KB | ✅ | — |
+| `data/alerts/outlet-review.json` | 39.0 KB | ✅ | — |
 | `data/alerts/owner-news.json` | 324 B | ✅ | — |
 | `data/allocations.json` | 15.6 KB | ✅ | — |
 | `data/audit/chfa-qap-watch.json` | 3.41 MB | ✅ | — |
@@ -2066,8 +2066,8 @@
 | `data/policy/unit-size-standards.json` | 4.9 KB | ✅ | — |
 | `data/policy/vacancy-tax.json` | 45.8 KB | ✅ | — |
 | `data/policy/where-to-build-context.json` | 34.0 KB | ✅ | — |
-| `data/policy_briefs.json` | 1.03 MB | ✅ | — |
-| `data/policy_briefs_curated.json` | 457.5 KB | ✅ | — |
+| `data/policy_briefs.json` | 1.02 MB | ✅ | — |
+| `data/policy_briefs_curated.json` | 458.1 KB | ✅ | — |
 | `data/polymarket-curated.json` | 6.1 KB | ✅ | — |
 | `data/polymarket-data.json` | 18.7 KB | ✅ | — |
 | `data/polymarket-history.json` | 290.8 KB | ✅ | — |
@@ -2081,7 +2081,7 @@
 | `data/reports/data-source-health.json` | 7.6 KB | ✅ | — |
 | `data/reports/developer-url-health.json` | 27.6 KB | ✅ | — |
 | `data/reports/repo-link-audit.json` | 1.92 MB | ✅ | — |
-| `data/research-journal.json` | 83.9 KB | ✅ | — |
+| `data/research-journal.json` | 86.3 KB | ✅ | — |
 | `data/resort-workforce-housing-programs.json` | 158.8 KB | ✅ | — |
 | `data/schema/semantic-label-evidence.json` | 6.0 KB | ✅ | — |
 | `data/source-registry.json` | 6.2 KB | ✅ | — |
@@ -2269,7 +2269,7 @@
 | `test/deal-calculator-phone-quick.test.mjs` | 15.5 KB |
 | `test/deal-calculator-rent-link.test.js` | 5.8 KB |
 | `test/deal-calculator-shell.test.mjs` | 13.4 KB |
-| `test/deal-calculator-working-place.test.mjs` | 19.3 KB |
+| `test/deal-calculator-working-place.test.mjs` | 19.6 KB |
 | `test/deal-cost-basis.test.js` | 60.5 KB |
 | `test/deal-credit-stack.test.js` | 8.5 KB |
 | `test/deal-deferred-fee-order.test.js` | 6.8 KB |
@@ -2481,7 +2481,7 @@
 | `test/home-step-cards-match-destinations.test.js` | 5.7 KB |
 | `test/home-value-integrity.test.mjs` | 19.4 KB |
 | `test/homeownership-programs.test.js` | 9.0 KB |
-| `test/homepage-claims.test.js` | 24.4 KB |
+| `test/homepage-claims.test.js` | 24.6 KB |
 | `test/homepage-job-routing.test.js` | 15.0 KB |
 | `test/homepage-snapshot.test.js` | 16.8 KB |
 | `test/homes-short-agreement.test.js` | 4.4 KB |
@@ -2590,7 +2590,7 @@
 | `test/ownership-rental-separation.test.js` | 17.1 KB |
 | `test/ownership-resale.test.js` | 20.3 KB |
 | `test/package-4-user-visible.test.js` | 7.8 KB |
-| `test/page-consistency.test.js` | 7.8 KB |
+| `test/page-consistency.test.js` | 8.9 KB |
 | `test/page-dates.test.mjs` | 11.3 KB |
 | `test/page-pdf.test.mjs` | 10.9 KB |
 | `test/pages-availability-check.js` | 19.5 KB |
