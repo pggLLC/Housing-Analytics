@@ -43,6 +43,21 @@
         reason: mi.reason || null, limits: (mi.limits || []).slice() };
       report.limitations = LIMITATIONS + ' ' + mihtcLine(report.mihtc);
     }
+    // A for-sale deal names how the buyer's price was worked out, so the price can be reproduced from the report
+    // alone (audit CX-49): the income used, the share of it for housing and each loan term, with the mortgage rate's
+    // dated source. These are OwnershipFinance's defaults, the ones the calculator passes to its price kernel.
+    var modeEl = doc.querySelector('input[name="dc-deal-mode"]:checked');
+    var fsale = result && result.forSale;
+    var OF = root.OwnershipFinance;
+    if (modeEl && modeEl.value === 'ownership' && fsale && OF && OF.DEFAULTS) {
+      var d = OF.DEFAULTS, mr = OF.MORTGAGE_RATE || {};
+      report.ownershipPrice = { targetAmiPct: fsale.targetAmiPct, buyerIncome4Person: fsale.buyerIncome4Person, buyerIncomeSource: fsale.buyerIncomeSource,
+        housingCostShare: d.frontEndRatio, mortgageRate: d.rateAnnual, mortgageRateSource: mr.source || null, mortgageRateWeek: mr.week || null,
+        termYears: d.termYears, downPaymentRate: d.downPaymentRate, propertyTaxRate: d.propertyTaxRate, insuranceRate: d.insuranceRate,
+        pmiRate: d.pmiRate, hoaMonthly: d.hoaMonthly, maxAffordablePrice: fsale.maxAffordableSalePrice };
+    }
+    // Itemized lines that add to more than the total are not used: every result uses the total (audit CX-49).
+    if (modeEl && modeEl.value === 'ownership' && result && result.budget && result.budget.reason) report.budgetNotUsed = result.budget.reason + ' Every result uses the total development cost; the itemized budget lines are listed as entered and are not used.';
     report.outputs = root.__DealCalc && root.__DealCalc.getOutputRecords
       ? root.__DealCalc.getOutputRecords(result) : {};
     var sourceIndex = new Map();
@@ -103,6 +118,8 @@
           ' · Geography: ' + text(source.geography) + (source.effectiveDate ? ' · Effective: ' + source.effectiveDate : '') +
           ' · Fields: ' + source.fields.map(function (field) { return field.definition; }).filter(function (definition, index, all) { return all.indexOf(definition) === index; }).join('; '), source.fields);
       }), empty: 'No source-confirmed fields are available.' },
+      report.ownershipPrice ? { key: 'ownershipPrice', heading: 'How the buyer’s price is figured', entries: ownershipPriceLines(report.ownershipPrice).map(function (line) { return item(line); }) } : null,
+      report.budgetNotUsed ? { key: 'budgetNotUsed', heading: 'Budget lines not used', entries: [item(report.budgetNotUsed)] } : null,
       { key: 'assumptions', heading: 'Assumptions you should review', entries: Array.from(assumptions.values()).map(function (field) {
         return item(fieldLine(field) + (shared.has(field.id) ? ' · ' + field.notice + ' Sender claimed source: ' + text(field.senderClaim) +
           (field.senderOriginalValue != null ? ' · Sender original value: ' + field.senderOriginalValue : '') : ''), [field]);
@@ -117,7 +134,20 @@
           (figure.caveats ? '\nCaveats: ' + figure.caveats : ''), [figure]);
       }), empty: 'No figures with methodology are visible in this view.' },
       { key: 'limitations', heading: 'Limitations', entries: [item(report.limitations)] }
+    ].filter(Boolean);
+  }
+  function ownershipPriceLines(o) {
+    var pct = function (v, dp) { if (v == null || !isFinite(v)) return 'unavailable'; var t = (v * 100).toFixed(dp == null ? 2 : dp); return (t.indexOf('.') > -1 ? t.replace(/\.?0+$/, '') : t) + '%'; };
+    var money = function (v) { return v == null || !isFinite(v) ? 'unavailable' : '$' + Math.round(v).toLocaleString('en-US'); };
+    return [
+      'Buyer income: ' + money(o.buyerIncome4Person) + ' a year, household of four at ' + pct(o.targetAmiPct, 0) + ' of area median income (' +
+        (o.buyerIncomeSource === 'chfa-published-limit' ? 'CHFA published income limit' : o.buyerIncomeSource === 'hud-median-times-target' ? 'HUD median times the target' : 'source unavailable') + ')',
+      'Share of income for housing: ' + pct(o.housingCostShare, 0) + ' (principal, interest, taxes, insurance and mortgage insurance)',
+      'Mortgage rate: ' + pct(o.mortgageRate) + (o.mortgageRateSource ? ', ' + o.mortgageRateSource : ''),
+      'Loan term: ' + (o.termYears == null ? 'unavailable' : o.termYears + ' years') + '; down payment ' + pct(o.downPaymentRate, 0) + ' of the price',
+      'Taxes and insurance: property tax ' + pct(o.propertyTaxRate) + ' and homeowner insurance ' + pct(o.insuranceRate) + ' of the price a year; mortgage insurance ' + pct(o.pmiRate) + ' of the loan a year; HOA ' + money(o.hoaMonthly) + ' a month',
+      'Price that buyer can pay: ' + money(o.maxAffordablePrice)
     ];
   }
-  root.DealCalculatorReportMeta = { buildReportMeta: buildReportMeta, sections: sections, mihtcLine: mihtcLine, rentalOnly: rentalOnly };
+  root.DealCalculatorReportMeta = { buildReportMeta: buildReportMeta, sections: sections, ownershipPriceLines: ownershipPriceLines, mihtcLine: mihtcLine, rentalOnly: rentalOnly };
 }(window));

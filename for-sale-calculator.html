@@ -297,11 +297,13 @@
         <!-- F214 — Open IC Summary with the active jurisdiction's geoid
              (from WorkflowState) + a deep-link param pointing back to
              this Deal Calc scenario URL so the reader can drill back in. -->
-        <button id="dc-share-ic" type="button"
+        <button id="dc-share-ic" type="button" data-dc-mode="rental"
                 style="padding:6px 12px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:600;font-size:.84rem;cursor:pointer;min-height:36px;">
           📑 Open IC Summary →
         </button>
       </div>
+      <!-- Audit CX-52: the IC Summary is the place's rental tax credit report and does not show a for-sale case, so the button
+           shows in rental mode only (PC-2: ownership mode shows no tax credit text). -->
       <p data-dc-mode="ownership" hidden><a href="for-sale-market-study.html">Full for-sale market study (members)</a> &middot; <a id="dc-shared-equity-brief" href="research-brief.html?id=shared-equity-for-sale-rental-2026">Shared equity brief</a></p>
       <div id="dealCalcMount"></div>
       <!-- The market test (workbook piece 7): capture by tier and bedroom from the saved market check for this place.
