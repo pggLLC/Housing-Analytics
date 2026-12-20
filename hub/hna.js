@@ -650,7 +650,7 @@
       if (c) out = ' Short today is the 2020\u20132024 survey\u2019s ' + (st.survey && st.survey.total != null ? r(st.survey.total) : 'shortage') + ', carried to ' + c.to + ' with the forecast\u2019s growth' + (c.fell ? ' (none: it falls)' : '') + ', less homes permitted since' + (c.lost ? ', net of homes lost to age' : '') +
         (part ? '. Permits count only at the ' + Math.round(c.residentShare * 100) + '% of new homes ' + (county ? 'here' : 'in the county') + ' that went to residents in 2014\u20132024; the rest became second, seasonal or other empty homes (State Demography Office)' : '') + '.';
       else out = ' Short today stands for the 2020\u20132024 survey; no permit count here carries it to ' + TEN_FROM + '.';
-      if (st.ownVacancyRange) out += ' Its for-sale part, ' + r(st.ownVacancy) + ', could be ' + r(st.ownVacancyRange[0]) + ' to ' + r(st.ownVacancyRange[1]) + ' within the Census margin.';
+      if (st.ownVacancyRange) out += ' Its for-sale part, ' + (st.ownVacancy < 0 ? 'less ' + r(-st.ownVacancy) : r(st.ownVacancy)) + ', could be ' + r(st.ownVacancyRange[0]) + ' to ' + r(st.ownVacancyRange[1]) + ' within the Census margin.';
       return out;
     }
     // Growth is a forecast, never a count (paul 18 Dec 2026: "I don't like the drop prediction as factual"): say how far
@@ -1044,7 +1044,10 @@
       var ans = pace ? 'Recent permits, ' + num(pace.permits) + ' a year, run ' + (pace.permits >= pace.need ? 'above' : 'below') + ' the ' + num(pace.need) + ' a year the forecast needs. These are homes at any price; they do not show whether renters at 30% to 60% AMI can afford them.' : null;
       return Viz.outlook({ title: 'Homes needed over 20 years', scope: Pl.scope(scopeOf(d.future_units_needed_20yr, 'future_units_needed_20yr', sctx) || here), years: 20,
         parts: [['Resident growth', g, Viz.COLORS.homes], ['In-commuters who would live here', inc, Viz.COLORS.blue]], pace: pace, answer: ans,
-        note: used ? 'Permits are the yearly average of ' + used.years_used + ' year' + (used.years_used === 1 ? '' : 's') + ' with data, ' + used.window + '. Need a year is the forecast\u2019s first 10 years.' : null,
+        // The card beside this chart rounds a town's figure to the nearest 10 (needNum); say so where the parts add to
+        // another number (audit: Salida's free report showed 787 and 790, now 719 and 720, with no word why).
+        note: [used ? 'Permits are the yearly average of ' + used.years_used + ' year' + (used.years_used === 1 ? '' : 's') + ' with data, ' + used.window + '. Need a year is the forecast\u2019s first 10 years.' : '',
+          (function () { var t = v('future_units_needed_20yr'); return !isCounty && t != null && t > 0 && needNum(t) !== num(t) ? 'The parts add to ' + num(t) + ' homes; the card rounds to ' + needNum(t) + ', since a town estimate is not precise to the single home.' : ''; })()].filter(Boolean).join(' ') || null,
         source: Pl.srcLine([[sourceOf(m('future_units_needed_20yr'), ctx), sourceUrl(m('future_units_needed_20yr'), ctx)], ['Census Building Permits Survey', 'https://www.census.gov/construction/bps/']]) });
     }
 
