@@ -843,9 +843,13 @@
     if (src) src.textContent = now.older ? 'HUD CHAS, Census ACS PUMS, CHFA older-adult rules' + (now.est26 ? ', grown to 2026 (estimate)' : '')
       : now.est26 ? 'Census ACS 2020–2024 grown to 2026 (estimate), CHFA rules' : 'Census ACS 2020–2024, CHFA rules';
     // Need-vs-market audit F17 (paul card 20 Dec 2026): the all-levels rate beside the one-level rate, on the first screen.
-    var all = now.all ? 'all levels to ' + now.all.top + '% AMI: ' + shareBox(now.all.rate) : null;
-    set('capture', m && m.capture != null ? shareBox(m.capture) : '—', 'Capture rate, ' + num(units) + ' homes at ' + tier + '% AMI' +
-      (all || cc ? ' (' + [all, cc ? ul.getAttribute('data-county') + ': ' + cc : null].filter(Boolean).join('; ') + ')' : ''));
+    // Codex on HA #3443: the CHFA all-levels rate is a different count (adds the comparable homes, counts renters at
+    // every level up to the top one), so it is named as CHFA's and given its own homes and renters, never as a lower
+    // rate for the same renters.
+    var all = now.all ? 'CHFA’s all-levels rate: ' + shareBox(now.all.rate) + ', ' + num(now.all.homes) + ' homes (this project plus ' +
+      num(now.all.existing) + ' comparable) over ' + num(now.all.qualified) + ' renters who qualify at any level to ' + now.all.top + '% AMI' : null;
+    set('capture', m && m.capture != null ? shareBox(m.capture) : '—', 'Capture rate, ' + num(units) + ' homes over renters who qualify at ' + tier + '% AMI' +
+      (cc ? ' (' + ul.getAttribute('data-county') + ': ' + cc + ')' : '') + (all ? '. ' + all : ''));
     set('existing', m ? num(m.existing) : '—', 'Tax credit homes in the market area' + (m ? ', ' + num(m.projects) + (m.projects === 1 ? ' property' : ' properties') : ''));
     set('pen', m && m.pen != null ? shareBox(m.pen) : '—');
     var sc = document.querySelector('[data-mk-area-scope]'); if (sc) sc.textContent = areaScope(now, !!site.centre);

@@ -1676,7 +1676,7 @@
     // Need-vs-market audit F17 (paul card 20 Dec 2026): the first screen also carries CHFA's all-levels rate for the
     // same tracts, so a small town's one-level rate (Bayfield 81.1% for 60 homes all at 60% AMI) is not read alone.
     var cAll = isOlder(b) ? null : chfaRate(b, list);
-    b.now = m; b.nowAll = cAll && cAll.rateAll != null ? { rate: cAll.rateAll, top: cAll.top } : null; b.count = list.length; b.nowLabel = pa ? (pa.best ? 'the best fit for CHFA (' + pa.label + ')' : 'the picked area (' + pa.label + ')') : null;
+    b.now = m; b.nowAll = cAll && cAll.rateAll != null ? { rate: cAll.rateAll, top: cAll.top, homes: b.ctx.units + cAll.existingAll, existing: cAll.existingAll, qualified: cAll.qAll } : null; b.count = list.length; b.nowLabel = pa ? (pa.best ? 'the best fit for CHFA (' + pa.label + ')' : 'the picked area (' + pa.label + ')') : null;
     var nSug = b.sug.tracts.filter(function (t) { return t.suggested; }).length;
     var head = pa ? (pa.best ? 'Best fit for CHFA: ' : 'Picked area: ') + pa.label + ', ' + list.length + (list.length === 1 ? ' whole census tract' : ' whole census tracts') + '. The map shows ' + (b.picked ? 'your edited tracts' : 'the local market area (' + nSug + (nSug === 1 ? ' tract' : ' tracts') + ')') + '; the comparison below has every area.'
       : b.picked ? 'Your market area: ' + list.length + (list.length === 1 ? ' tract' : ' tracts') + ' (the suggestion had ' + nSug + ').'
