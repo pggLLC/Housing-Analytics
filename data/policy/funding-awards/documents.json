@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-11-17T04:20:50Z",
+  "generated_at": "2026-12-20T16:39:56Z",
   "discovery": [
    {
     "index_url": "https://www.chfainfo.com/rental-housing/housing-credit/awards",
@@ -1263,6 +1263,29 @@
     }
    ],
    "rows_checked": 1
+  },
+  {
+   "file": "2026-MIHTC-YE-Report-Letter.pdf",
+   "url": "https://www.chfainfo.com/getContentAsset/6bd47a48-0400-487b-a218-252fefba52de/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2026-MIHTC-YE-Report-Letter.pdf",
+   "agency": "CHFA",
+   "program_family": "annual-report",
+   "program": "MIHTC",
+   "year": 2026,
+   "sha256": "37e00870246b11fb0d8bb503423be29b4f4285dde877d1b3baa7b2d326f242c5",
+   "rows": 1,
+   "stated_total": {
+    "mihtc_credit": 4540000,
+    "awards": 2
+   },
+   "ledger_total": 4540000,
+   "ledger_count": 2,
+   "status": "ok",
+   "review": {
+    "reviewed_by": "pggLLC COHO data review",
+    "reviewed_at": "2026-12-20",
+    "reason": "CHFA's 2026 MIHTC award report (2026-MIHTC-Award-Report.pdf) lists Lumberyard Apartments only; the annual report lists Ingraham Wright as the second 2026 award.",
+    "method": "awards read from the annual report and checked against the total it states"
+   }
   },
   {
    "file": "2026-Round-One-Housing-Tax-Credit-Award-Report.pdf",

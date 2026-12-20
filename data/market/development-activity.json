@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-20T11:59:35.139Z",
+  "generated_at": "2026-12-20T16:42:14Z",
   "generated_at_note": "the newest of the input files' own stamps, not the time this ran",
   "generator": "scripts/market/build_development_activity.py",
   "title": "Significant affordable-housing development activity in Colorado",
@@ -25,8 +25,8 @@
    "chfa_property_list": "data/chfa-lihtc.json"
   },
   "events_read": {
-   "chfa_applications": 151,
-   "award_ledger": 467,
+   "chfa_applications": 150,
+   "award_ledger": 468,
    "chfa_2026_round_one": 14,
    "dola_awards": 388,
    "chfa_property_list": 404
@@ -6624,7 +6624,7 @@
   },
   {
    "id": "ingraham-wright-08101",
-   "name": "Ingraham Wright Apartments",
+   "name": "Ingraham Wright",
    "city": "Pueblo",
    "county_fips": "08101",
    "county_fips_all": null,
@@ -6649,16 +6649,14 @@
      "quote": "Project Name: Ingraham Wright Apartments; Location: Pueblo; Proposition 123 Funds Requested: $10,036,571; Projected Units: 41; Equity Option Election: Affordability-Driven Investment"
     },
     {
-     "stage": "letter_of_intent",
+     "stage": "funded",
      "year": 2026,
      "agency": "CHFA",
-     "program": "Housing tax credit MIHTC application",
+     "program": "MIHTC",
      "amount": 1650000,
-     "amount_label": "annual credit requested",
-     "source_url": "https://www.chfainfo.com/getContentAsset/86a9169d-7951-4ffc-a9aa-b984d7833805/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/CHFA-Rolling-MIHTC-LOI-and-Applicant-Report.pdf",
-     "quote": "Stage: LOI; Type: N, I/F; Name: Ingraham Wright Apartments; Address: 1003 Liberty Lane; City: Pueblo; Total Units: 53; MIHTC Units: 53; MIHTC Amount Requested: $1,650,000",
-     "round": "Rolling MIHTC list",
-     "as_of": "2026-10-13"
+     "amount_label": "annual middle-income credit",
+     "source_url": "https://www.chfainfo.com/getContentAsset/6bd47a48-0400-487b-a218-252fefba52de/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2026-MIHTC-YE-Report-Letter.pdf",
+     "quote": "As printed in the annual report: Ingraham Wright, Pueblo, Pueblo County; Developer | Archway Investment Corporation; 53 units: 39 One-bedroom; 14 Two-bedroom; 53 @ 80% AMI; MIHTC Amount Awarded: $1,650,000"
     }
    ]
   },

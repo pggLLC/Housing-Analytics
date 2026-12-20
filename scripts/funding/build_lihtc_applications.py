@@ -601,7 +601,8 @@ def outcome(app: dict, ledger: list[dict], statuses: list[dict]) -> None:
         return
     if aw:
         app['outcome'] = 'awarded'
-        app['outcome_detail'] = (f"On CHFA's award report {aw['source_file']}"
+        report = "annual report" if 'county printed in the annual report' == aw.get('county_method') else "award report"
+        app['outcome_detail'] = (f"On CHFA's {report} {aw['source_file']}"
                                  + (f" ({aw['year']})" if aw.get('year') else ''))
         app['award'] = {'name': aw['name'], 'year': aw.get('year'), 'round': aw.get('round'),
                         'program': aw['program'], 'source_url': aw['source_url']}

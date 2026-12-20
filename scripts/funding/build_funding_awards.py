@@ -48,6 +48,9 @@ OVERRIDES = os.path.join(OUT_DIR, 'reviewed-documents.json')
 # Text the public build refuses (scripts/audit/public-artifact-guard.mjs). The
 # list lives in one place, so read it from there rather than copy it.
 SENSITIVE_SRC = os.path.join(ROOT, 'scripts', 'lib', 'public-sensitive-patterns.mjs')
+# Awards an annual report prints before the award report lists them, read by a
+# person and pinned to the report's sha256 (see annual_report_awards).
+ANNUAL_REPORTS = os.path.join(OUT_DIR, 'annual-report-awards.json')
 
 
 def read_json(path: str):
@@ -928,6 +931,82 @@ def build(docs: list[dict], cache: str) -> tuple[list[dict], list[dict]]:
     return ledger, statuses
 
 
+def project_key(name: str | None) -> str:
+    """A project name without the words reports add or drop ("Apartments")."""
+    words = [w for w in norm(name or '').split() if w not in ('apartments', 'apartment', 'apts')]
+    return ' '.join(words)
+
+
+def annual_report_awards(ledger: list[dict], cache: str) -> tuple[list[dict], list[dict]]:
+    """Awards from annual-report-awards.json that no parsed award report carries.
+
+    A report's awards are added only if its file still has the sha256 a person
+    read, and only if the parsed awards for that program and year plus the
+    added ones match the total and count the report states. An award already
+    in the ledger (same program, year and project) is not added again, so the
+    entry falls away by itself once the award report lists it.
+    """
+    try:
+        reports = read_json(ANNUAL_REPORTS).get('reports', [])
+    except (OSError, ValueError):
+        return [], []
+    added, statuses = [], []
+    for rep in reports:
+        status = {'file': rep['file'], 'url': rep['url'], 'agency': rep['agency'],
+                  'program_family': 'annual-report', 'program': rep['program'], 'year': rep['year']}
+        path = os.path.join(cache, rep['file'])
+        try:
+            if not os.path.exists(path):
+                with open(path, 'wb') as fh:
+                    fh.write(http_get(rep['url']))
+            with open(path, 'rb') as fh:
+                status['sha256'] = hashlib.sha256(fh.read()).hexdigest()
+        except Exception as exc:
+            status.update(status='error', error=f'{exc.__class__.__name__}: {exc}')
+            statuses.append(status)
+            continue
+        if status['sha256'] != rep['sha256']:
+            status['status'] = 'changed_since_review'
+            statuses.append(status)
+            continue
+        same = [r for r in ledger if r['program'] == rep['program'] and r['year'] == rep['year']]
+        have = {project_key(r['name']) for r in same}
+        new = [a for a in rep['awards'] if project_key(a['name']) not in have]
+        field = next(iter(k for k in rep['stated_total'] if k != 'awards'))
+        total = sum(r.get(field) or 0 for r in same) + sum(a.get(field) or 0 for a in new)
+        count = len(same) + len(new)
+        status.update(rows=len(new), stated_total=rep['stated_total'], ledger_total=total, ledger_count=count)
+        if total != rep['stated_total'][field] or count != rep['stated_total'].get('awards', count):
+            status['status'] = 'mismatch'
+            statuses.append(status)
+            continue
+        status['status'] = 'ok'
+        status['review'] = {'reviewed_by': read_json(ANNUAL_REPORTS)['meta'].get('reviewed_by'),
+                            'reviewed_at': rep.get('reviewed_at'), 'reason': rep.get('why'),
+                            'method': 'awards read from the annual report and checked against the total it states'}
+        statuses.append(status)
+        for a in new:
+            row = {
+                'agency': rep['agency'], 'program': rep['program'], 'year': rep['year'],
+                'round': None, 'fiscal_year': None,
+                'name': a['name'], 'sponsor': a.get('sponsor'), 'location': a.get('location'),
+                'county_fips': a.get('county_fips'),
+                'total_units': a.get('total_units'), 'restricted_units': a.get('restricted_units'),
+                'detail': a.get('detail'),
+                'source_file': rep['file'], 'source_url': rep['url'],
+                'reconciled': True,
+            }
+            for f in AMOUNT_FIELDS:
+                row[f] = a.get(f)
+            if rep['program'] == 'MIHTC':
+                row['federal_credit_type'] = 'MIHTC'
+            row['county_method'] = 'county printed in the annual report'
+            row['source_note'] = (f"{rep['title']}. The award report does not list this award yet; "
+                                  f"the annual report states {rep['stated_quote']}.")
+            added.append(row)
+    return added, statuses
+
+
 ISSUE_LABEL = 'funding-awards'
 
 
@@ -957,6 +1036,14 @@ def issue_body(s: dict) -> str:
             lines.append(f"- `{c['field']}`: the PDF's total is {c['pdf_total']:,}, the parsed rows add up to {c['parsed_total']:,}")
     if s.get('unnamed_rows'):
         lines.append(f"- {s['unnamed_rows']} rows carry an amount but no project or sponsor name")
+    if s.get('program_family') == 'annual-report':
+        lines += ['', ('Its awards are left out of `data/policy/funding-awards/ledger.json`. '
+                       + ('The report was re-published since a person read it: read it again and update '
+                          if s['status'] == 'changed_since_review' else
+                          'The parsed and added awards no longer match the total it states: check ')
+                       + 'its entry in `data/policy/funding-awards/annual-report-awards.json`.'), '',
+                  f"sha256: `{s.get('sha256', 'not downloaded')}`"]
+        return '\n'.join(lines)
     kept = ("Its awards and dollars are in `data/policy/funding-awards/ledger.json`, but their unit counts are "
             "null until this is resolved. Either:" if units_only else
             'Its rows are left out of `data/policy/funding-awards/ledger.json` until this is resolved. Either:')
@@ -1003,7 +1090,9 @@ def missing_documents(prior_path: str, docs: list[dict]) -> list[str]:
     if not os.path.exists(prior_path):
         return []
     try:
-        prior = [d['file'] for d in read_json(prior_path).get('documents', [])]
+        # annual reports come from annual-report-awards.json, not a list page
+        prior = [d['file'] for d in read_json(prior_path).get('documents', [])
+                 if d.get('program_family') != 'annual-report']
     except ValueError:
         return []
     found = {d['file'] for d in docs}
@@ -1036,6 +1125,9 @@ def main() -> int:
         return 1
 
     ledger, statuses = build(docs, cache)
+    extra, extra_status = annual_report_awards(ledger, cache)
+    ledger += extra
+    statuses += extra_status
     ledger.sort(key=lambda r: (r['year'] or 0, r['agency'], r['program'], r['name'] or ''))
     statuses.sort(key=lambda s: (s['agency'], s.get('year') or 0, s['file']))
     for s in statuses:
