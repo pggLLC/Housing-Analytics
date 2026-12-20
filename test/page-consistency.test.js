@@ -93,6 +93,17 @@ const drawsHeader = (html) => /<header class="site-header">|src="\/?js\/navigati
   const hub = fs.existsSync(look) ? tok(fs.readFileSync(look, 'utf8')) : {};
   ok(Object.keys(hub).every((k) => !(k in want) || hub[k] === want[k]), `hub/look.css tokens agree where present (${Object.keys(hub).length} found)`);
 
+  // The shared page top sits at one height everywhere (audit 20 Dec 2026: town profiles and /explore/ landings had
+  // the breadcrumb 8-16px lower than the hub pages). Profiles load the one type scale; a landing's top padding is
+  // the one the shared page top cancels (-1rem on phones, -1.5rem wider, hub/templates.css).
+  const placeDir = path.join(ROOT, 'places');
+  const profiles = fs.readdirSync(placeDir).filter((f) => f.endsWith('.html'));
+  const noScale = profiles.filter((f) => !/<link rel="stylesheet" href="\.\.\/hub\/type-scale\.css">/.test(fs.readFileSync(path.join(placeDir, f), 'utf8')));
+  ok(noScale.length === 0, `every places/ page loads hub/type-scale.css (${profiles.length - noScale.length} of ${profiles.length}${noScale.length ? '; missing: ' + noScale.slice(0, 5).join(', ') : ''})`);
+  const landSrc = fs.readFileSync(path.join(ROOT, 'scripts/lib/tool-landing-pages.mjs'), 'utf8');
+  ok(/main\.landing \{[^}]*padding: 1rem /.test(landSrc) && /@media \(min-width: 768px\) \{ main\.landing \{ padding-top: 1\.5rem; \} \}/.test(landSrc),
+    'the /explore/ landings pad their top by what the shared page top cancels (1rem, 1.5rem from 768px)');
+
   console.log(failed ? `\nPage consistency: ${failed} failed` : '\nPage consistency: PASS');
   process.exit(failed ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

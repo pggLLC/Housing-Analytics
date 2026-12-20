@@ -645,6 +645,7 @@ def build_index(places: list[tuple[str, str, str]], template_dir: str) -> str:
   <link rel="stylesheet" href="../hub/templates.css">
   <link rel="stylesheet" href="../hub/look.css">
   <link rel="stylesheet" href="../hub/profile.css">
+  <link rel="stylesheet" href="../hub/type-scale.css">
   <script src="../js/path-resolver.js"></script>
   <script src="../js/config.js"></script>
   <script defer src="../js/glossary.js"></script>
