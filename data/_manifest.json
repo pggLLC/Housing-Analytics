@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at": "2026-12-20T10:17:29.034Z",
+    "generated_at": "2026-12-20T11:05:32.798Z",
     "root": "data/",
     "file_count": 2034,
-    "total_size_bytes": 253054432,
+    "total_size_bytes": 253040026,
     "kinds": {
       "json": 1985,
       "geojson": 35,
@@ -685,8 +685,8 @@
     {
       "path": "audit/funding-watch.json",
       "kind": "json",
-      "size_bytes": 743290,
-      "mtime": "2026-12-19T10:59:41.549Z",
+      "size_bytes": 728830,
+      "mtime": "2026-12-20T11:05:28.127Z",
       "shape": "object",
       "keys": [
         "schema",
@@ -6877,8 +6877,8 @@
     {
       "path": "fred-data.json",
       "kind": "json",
-      "size_bytes": 1320311,
-      "mtime": "2026-12-19T10:57:53.043Z",
+      "size_bytes": 1320365,
+      "mtime": "2026-12-20T11:04:12.354Z",
       "shape": "object",
       "keys": [
         "updated",
