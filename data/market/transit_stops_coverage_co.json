@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated": "2026-12-13T20:10:04Z",
+    "generated": "2026-12-20T11:07:45Z",
     "source": "scripts/market/build_transit_stops_co.py",
     "note": "Counts of stops found per source. A county with no stop in any source is listed under counties_without_fixed_stops: that means no fixed-route stop was found, not that the county has no transit (several run demand-response service, which has no stops).",
     "feed_match_m": 30.0,
     "osm_match_m": 60.0,
-    "agency_feeds_used": 69,
+    "agency_feeds_used": 67,
     "agency_feeds_failed": [],
     "dropped_osm_school_transport": {
       "count": 0,
@@ -1013,8 +1013,8 @@
       "unconfirmed": 0,
       "service": {
         "demand_response": 1,
-        "unknown": 40,
-        "fixed_route": 41
+        "unknown": 49,
+        "fixed_route": 32
       }
     },
     {
