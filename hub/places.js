@@ -546,7 +546,11 @@
     // One answer, one next step (paul 2 Dec 2026, "build 1 to 3"): the story band, its bars and how we know stay open;
     // every band and the Census count beside HUD's fold under one summary, so the first screen holds one answer.
     var more = '<details class="lw-bands"><summary>Every income band' + (hasCensus ? ', with the Census count beside HUD\u2019s' : '') + '</summary>' + table + census + '</details>';
-    return { st: st, head: head, story: story, body: bars + '<p class="lw-story">' + esc(story) + '</p>' + range + how + more }; // picture first, then the words (4 Dec 2026)
+    // Need-vs-market audit F1 (paul card 20 Dec 2026, "Fixes now, new parts in redesign"): three different "short"
+    // counts sit on a place's pages (this HUD price gap, the 10-year count's DOLA crowding-and-vacancy test, the market
+    // check's Census price-only gap). Say once, beside this one, that it is a price gap today, not homes to build.
+    var notCount = st.short > 0 ? '<p class="note lw-not">This is a gap in price today, for renters already here. It is not the number of homes to build: the 10-year count of homes needed answers that.</p>' : '';
+    return { st: st, head: head, story: story, body: bars + '<p class="lw-story">' + esc(story) + '</p>' + notCount + range + how + more }; // picture first, then the words (4 Dec 2026)
   }
 
   function useHref(entry) {

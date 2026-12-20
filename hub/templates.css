@@ -1156,7 +1156,7 @@ th[aria-sort="descending"] > button.th-sort::after { content: "\2193"; color: va
 .ms-title { font-weight: 700; color: var(--ink) !important; }
 .election-list { display: grid; gap: .75rem; margin: 0 0 1.5rem; }
 .election-list h3 { margin: 1rem 0 .25rem; font-size: 17px; }
-.election-card { padding: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; display: grid; gap: .35rem; }
+.election-card { padding: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; overflow-wrap: anywhere; }
 .election-card h3, .election-card h4 { margin: 0; font-size: 16px; color: var(--ink); }
 .election-card p, .election-card dl { margin: 0; font-size: 15px; }
 .election-card dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .2rem .75rem; }
