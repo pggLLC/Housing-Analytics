@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-13T00:00:00Z",
+  "updated": "2026-12-20",
   "terms": [
     {
       "term": "LIHTC",
@@ -1342,7 +1342,7 @@
     },
     {
       "term": "Demand score",
-      "definition": "A part of this site's PMA score, 30% of the total, shown there as Demand. It blends four measures of need for affordable rentals: renters who are cost burdened (45%), renters severely cost burdened (20%), the poverty rate (10%) and the renter share of households (25%). Where severe burden or poverty is suppressed, the others carry its weight.",
+      "definition": "A part of this site's PMA score, 30% of the total, shown there as Demand. It blends four measures of renter pressure, not a count of homes needed: renters who are cost burdened (45%), renters severely cost burdened (20%), the poverty rate (10%) and the renter share of households (25%). Where one is suppressed, the others carry its weight.",
       "autolink": false,
       "source": {
         "name": "This site's Market Analysis scoring code",
@@ -1452,6 +1452,39 @@
         "url": "https://cohoanalytics.com/data/policy/housing-policy-scorecard.json"
       },
       "checked": "2026-11-13"
+    },
+    {
+      "term": "homes needed (10-year count)",
+      "label": "Homes needed (10-year count)",
+      "definition": "This site's count of homes a place should add from 2026 to 2036, rented and owned, at every income: household growth (State Demography Office forecast), homes short today by DOLA's crowding and vacancy test, homes that wear out, and tax credit rentals whose rent limits may end. It is need, not market demand or what can be built.",
+      "autolink": false,
+      "source": {
+        "name": "DOLA Housing Needs Assessment Guide (December 2024); Colorado State Demography Office forecasts",
+        "url": "https://cdola.colorado.gov/housing-plans"
+      },
+      "checked": "2026-12-20"
+    },
+    {
+      "term": "qualified renters",
+      "label": "Qualified renters",
+      "definition": "Renter households a tax credit home could serve, by CHFA's rule: income at or under the home's AMI limit, rent no more than 40% of income, and a household size that fits. A capture rate divides a project's homes by them. They are today's renters at one income level, far fewer than a place's homes needed.",
+      "autolink": false,
+      "source": {
+        "name": "CHFA 2027-2028 Qualified Allocation Plan, Appendix A (Market Study Guide)",
+        "url": "https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US"
+      },
+      "checked": "2026-12-20"
+    },
+    {
+      "term": "market demand",
+      "label": "Market demand",
+      "definition": "Whether one project could fill its homes now: the qualified renters in its market area, against its homes and the comparable homes already there. It is not housing need. A place can need many homes while few renters qualify for one project at one rent level, and a market study counts in-migration only where comparable properties show it.",
+      "autolink": false,
+      "source": {
+        "name": "CHFA 2027-2028 Qualified Allocation Plan, p. 9 and Appendix A",
+        "url": "https://www.chfainfo.com/getContentAsset/fc0028b4-7a54-457d-9a68-050da03ffb89/141d77fc-2e06-49eb-b14c-2ff58f5ce730/2027-2028-QAP.pdf?language=en-US"
+      },
+      "checked": "2026-12-20"
     }
   ]
 }

@@ -316,6 +316,13 @@
       "reviewed": "2026-11-24"
     },
     {
+      "section": "m-need-demand",
+      "title": "Homes needed, market demand and what gets built",
+      "sources": [],
+      "no_sources": "Plain-language guide added 20 Dec 2026 (need-vs-market audit F8): it says which figure answers which question and names the parts of the 10-year count, whose code (hub/hna-dola.js) is specified in the member Methods; no formula is stated here.",
+      "reviewed": "2026-12-20"
+    },
+    {
       "section": "m-site-score",
       "title": "Site score: feasibility and the site's environment",
       "sources": [
