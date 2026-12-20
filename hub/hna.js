@@ -578,7 +578,9 @@
           { level: 'estimate', metric: 'Homes short today', from: 'Census crowding and vacancy counts, by DOLA\u2019s method' });
       }
       var lead = x != null && x < 0 ? DECLINE : usual;
-      return mc(title, 'future_units_needed_20yr', needNum, lead + (cu && cu.total >= 1 && !/[.!?]$/.test(lead) ? '.' : '') +
+      // Audit F4: what this figure counts and leaves out, so it reads beside the 10-year count without being confused for it.
+      var scope = x != null && x < 0 ? '' : 'Includes resident growth and workers who commute in and might move closer, 2024 to 2044; leaves out today\u2019s shortage and homes that wear out. ';
+      return mc(title, 'future_units_needed_20yr', needNum, scope + lead + (cu && cu.total >= 1 && !/[.!?]$/.test(lead) ? '.' : '') +
         (cu && cu.total >= 1 ? ' Short today as well, by DOLA\u2019s method, and not in this figure: ' + num(Math.round(cu.total)) + ' homes in the 2020\u20132024 survey, before it is carried to ' + TEN_FROM + ' (State check).' : ''));
     };
     // A town's owner share from its own ACS profile (DP04 owner and renter households), or null where either is missing.
@@ -684,10 +686,12 @@
       keys.forEach(function (k, i) { shown[k] = r[i]; });
       var total = r.reduce(function (a, x) { return a + x; }, 0), split = isCounty ? [t.renter, t.owner] : tens([t.renter, t.owner]);
       bits.push(P.growth.decline ? 'Growth adds none: the State Demography Office\u2019s forecast has about ' + needNum(P.growth.decline) + ' fewer homes\u2019 worth of households by ' + TEN_TO : num(shown.growth) + ' for growth');
-      if (P.shortToday) bits.push(num(shown.shortToday) + ' short today');
+      if (P.shortToday) bits.push(num(shown.shortToday) + ' short today by DOLA\u2019s crowding and vacancy test');
       if (P.wearOut) bits.push(num(shown.wearOut) + ' to replace homes that wear out');
       if (P.rentLimits) bits.push(P.rentLimits.total > 0 ? num(shown.rentLimits) + ' tax credit rentals whose rent limits may end' : 'no tax credit rent limits reach 30 years');
-      var detail = bits.join('; ') + '. About ' + num(split[0]) + ' rentals and ' + num(split[1]) + ' owner homes.' +
+      // Audit F4 (paul 20 Dec, "fixes now"): each need card says what it counts and what it leaves out.
+      var detail = 'Includes growth, today\u2019s shortage, homes that wear out and rent limits that may end; leaves out workers who commute in. ' +
+        bits.join('; ') + '. About ' + num(split[0]) + ' rentals and ' + num(split[1]) + ' owner homes.' +
         carriedText(P.shortToday, isCounty) +
         (P.rentLimits && P.rentLimits.undatedUnits ? ' Not counted: ' + num(P.rentLimits.undatedUnits) + ' tax credit homes with no opening year on file.' : '') +
         (t.missing.length ? ' Not counted, because its file did not load: ' + t.missing.map(function (k) { return TEN_PART[k]; }).join(', ') + '.' : '') +
@@ -2383,8 +2387,9 @@
         burdenGlance() +
         // Batch 2 (paul 15 Nov): the owner side, so the glance is not renters only.
         ownerGlance() +
-        needCard('Homes needed over 20 years, rented and owned', 'Resident growth plus in-commuters, from the State Demography Office forecast') +
+        // Audit F4: the 10-year count first, the 20-year figure after it.
         tenYearCard() +
+        needCard('Homes needed over 20 years, rented and owned', 'Resident growth plus in-commuters, from the State Demography Office forecast') +
         '</div>' +
         '<div class="metrics">' +
         mc('HNA priority score (need and opportunity)', 'overall_need_score', function (x) { return Number(x).toFixed(1); }, 'From 0 to 100: 55% need, 45% opportunity, so not need alone') +
@@ -2447,6 +2452,17 @@
             : mz ? 'The headline typical value on the Overview (' + money(mv.value) + ') is Zillow\u2019s current index for all homes; these bars are the 2020\u20132024 survey of owners, a different measure and period, so they sit lower.' : null,
           source: Pl.srcLine(acs + ', DP04', acsUrl('DP04')) });
     }
+    // permits.json places[].partial_years / months_reported (build_permits.py): a year the town reported under 12 months is partly
+    // Census's estimate. Only years shown on the page are named.
+    function partialNote(pr, yrs) {
+      var shown = {}; yrs.forEach(function (r) { shown[r[0]] = 1; });
+      var py = (pr.partial_years || []).filter(function (y) { return shown[String(y)]; });
+      if (!py.length) return '';
+      var none = py.filter(function (y, i) { var k = (pr.months_reported || [])[(extraFile(EXTRA.permits).years || []).indexOf(y)]; return k === 0; });
+      return '<p class="note"><strong>Partly estimated:</strong> in ' + py.join(', ') + ' the town reported fewer than 12 months of permits, and Census filled in the rest' +
+        (none.length ? (none.length === py.length ? ' (no months reported, so those years are Census\u2019s estimate)' : ' (' + none.join(', ') + ': no months reported, so Census\u2019s estimate)') : '') + '.</p>';
+    }
+
     // New homes permitted each year, single-family and apartments, against what the forecast needs a year.
     function permitPace() {
       var pm = extraFile(EXTRA.permits), pr = pm && (isCounty ? (pm.counties || {})[geoid] : (pm.places || {})[geoid]);
@@ -2459,6 +2475,8 @@
         Pl.card('Average a year', num(tot / yrs.length), null, 'Census Building Permits Survey', 'https://www.census.gov/construction/bps/', here) +
         Pl.card('Most recent year (' + last[0] + ')', num(last[1]), yrs.length > 1 ? 'Against ' + num(first[1]) + ' in ' + first[0] : null, 'Census Building Permits Survey', 'https://www.census.gov/construction/bps/', here) +
         (pvn && pvn.annual_need_10yr_dola ? Pl.card('Homes needed a year', num(pvn.annual_need_10yr_dola), 'First 10 years of the State Demography Office forecast; recent permits run ' + Number(pvn.ratio_recent_production_to_10yr_need).toFixed(2) + ' times that', 'State Demography Office forecast', LINKS.dola, scopeOf(d.future_units_needed_20yr, 'future_units_needed_20yr', sctx) || here) : '') + '</div>' +
+        // Partial permit years (paul, 20 Dec 2026): years the town reported under 12 months, which Census filled in.
+        partialNote(pr, yrs) +
         (!Viz ? '' : Viz.cumulative({
           title: 'Homes permitted each year, ' + first[0] + '\u2013' + last[0], scope: Pl.scope(here), color: Viz.COLORS.homes,
           rows: yrs.map(function (r) { return [r[0], r[1]]; }),
@@ -2868,7 +2886,7 @@
       return '<h2>How affordable has housing become since ' + a.year + '?</h2><p>Rent and income in ' + esc(placeShort) + ' across three Census surveys: whether rents kept pace with incomes, or outran them.</p><div class="metrics">' +
         Pl.card('Median rent change', ch(a.median_gross_rent, z.median_gross_rent), money(a.median_gross_rent) + ' → ' + money(z.median_gross_rent) + ' a month (' + a.year + '–' + z.year + ')', vint(a) + ' to ' + vint(z) + ', DP04', acsUrl('DP04'), calc) +
         Pl.card('Median income change', ch(a.median_hh_income, z.median_hh_income), money(a.median_hh_income) + ' → ' + money(z.median_hh_income), vint(a) + ' to ' + vint(z) + ', DP03', acsUrl('DP03'), calc) +
-        (a.rent_burden_30_plus != null && z.rent_burden_30_plus != null ? Pl.card('Renters paying 30% or more', Math.round(a.rent_burden_30_plus * 100) + '% → ' + Math.round(z.rent_burden_30_plus * 100) + '%', 'Change ' + ch(a.rent_burden_30_plus, z.rent_burden_30_plus), vint(a) + ' to ' + vint(z) + ', DP04', acsUrl('DP04'), here) : '') + '</div>' +
+        (a.rent_burden_30_plus != null && z.rent_burden_30_plus != null ? Pl.card('Renters paying 30% or more', Math.round(a.rent_burden_30_plus * 100) + '% → ' + Math.round(z.rent_burden_30_plus * 100) + '%', (a.rent_burden_30_plus > 0 ? 'Change ' + ch(a.rent_burden_30_plus, z.rent_burden_30_plus) : (z.rent_burden_30_plus > 0 ? 'Up ' + Math.round(z.rent_burden_30_plus * 100) + ' points from none' : 'None in either survey')) /* a share that starts at 0 has no % change (Cokedale, Crook, Peetz read +Infinity%) */, vint(a) + ' to ' + vint(z) + ', DP04', acsUrl('DP04'), here) : '') + '</div>' +
         (!Viz ? '' : Viz.timeLines({
           title: 'Rent against income, ' + a.year + ' to ' + z.year, scope: Pl.scope(calc), zero: true, fmt: function (x) { return Math.round(x) + '%'; },
           answer: 'A year of median rent took ' + (a.median_gross_rent * 12 / a.median_hh_income * 100).toFixed(1) + '% of the median household income in ' + a.year + ' and ' + (z.median_gross_rent * 12 / z.median_hh_income * 100).toFixed(1) + '% in ' + z.year + '.',

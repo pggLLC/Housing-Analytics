@@ -821,7 +821,9 @@
       li('qualified', (older ? 'Older-adult renter households (62+) who qualify' : 'Renter households who qualify') + ' for a ' + tier + '% AMI home, market area', older ? 'HUD CHAS, Census ACS PUMS, CHFA older-adult rules' : 'Census ACS 2020–2024, CHFA rules') +
       li('capture', 'Capture rate, ' + num(units) + (older ? ' older-adult' : '') + ' homes at ' + tier + '% AMI', 'COHO capture engine') +
       li('existing', 'Tax credit homes in the market area', 'HUD tax credit property list') +
-      li('pen', older ? 'Penetration: shown for family projects only' : 'Penetration, all tax credit homes (CHFA line: 85%)', 'COHO capture engine') + '</ul>';
+      li('pen', older ? 'Penetration: shown for family projects only' : 'Penetration, all tax credit homes (CHFA line: 85%)', 'COHO capture engine') + '</ul>' +
+      // Need-vs-market audit F17 (paul card 20 Dec 2026): what the rate leaves out, and that it is not the place's need.
+      '<p class="note mk-not-counted">Not in this rate: in-commuters (the readings below add a quarter), renters priced out of nearby towns, and growth after 2026; CHFA counts those only where comparable properties show them. This is demand for one project today, not the place\u2019s 10-year housing need.</p>';
   }
   function fillSiteFacts() {
     var TC = global.LabTractCapture, ul = document.querySelector && document.querySelector('[data-mk-area-for]');
@@ -840,7 +842,10 @@
     var src = ul.querySelector('[data-mk-area-src="qualified"]');
     if (src) src.textContent = now.older ? 'HUD CHAS, Census ACS PUMS, CHFA older-adult rules' + (now.est26 ? ', grown to 2026 (estimate)' : '')
       : now.est26 ? 'Census ACS 2020–2024 grown to 2026 (estimate), CHFA rules' : 'Census ACS 2020–2024, CHFA rules';
-    set('capture', m && m.capture != null ? shareBox(m.capture) : '—', 'Capture rate, ' + num(units) + ' homes at ' + tier + '% AMI' + (cc ? ' (' + ul.getAttribute('data-county') + ': ' + cc + ')' : ''));
+    // Need-vs-market audit F17 (paul card 20 Dec 2026): the all-levels rate beside the one-level rate, on the first screen.
+    var all = now.all ? 'all levels to ' + now.all.top + '% AMI: ' + shareBox(now.all.rate) : null;
+    set('capture', m && m.capture != null ? shareBox(m.capture) : '—', 'Capture rate, ' + num(units) + ' homes at ' + tier + '% AMI' +
+      (all || cc ? ' (' + [all, cc ? ul.getAttribute('data-county') + ': ' + cc : null].filter(Boolean).join('; ') + ')' : ''));
     set('existing', m ? num(m.existing) : '—', 'Tax credit homes in the market area' + (m ? ', ' + num(m.projects) + (m.projects === 1 ? ' property' : ' properties') : ''));
     set('pen', m && m.pen != null ? shareBox(m.pen) : '—');
     var sc = document.querySelector('[data-mk-area-scope]'); if (sc) sc.textContent = areaScope(now, !!site.centre);

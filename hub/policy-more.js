@@ -61,7 +61,7 @@
     ['#/places/economy', 'Economic dashboard', 'Housing costs next to the wider economy that elections respond to.'],
     ['#/news', 'Housing news', 'Colorado housing headlines, newest first.'],
     ['#/legislation', 'Policy and legislation', 'The federal and Colorado laws, rules and CHFA plan changes COHO tracks.'],
-    ['#/research/brief/federal-midterms-2026-housing', '2026 midterms and housing', 'What the unofficial November 2026 congressional results could mean for federal housing money in Colorado.'],
+    ['#/research/brief/federal-midterms-2026-housing', '2026 midterms and housing', 'What the certified November 2026 results could mean for federal housing money in Colorado.'],
     ['#/research/brief/co-vacancy-tax-2026', 'Vacancy taxes in Colorado', 'Who can tax empty homes, and what Boulder’s 2J, passed November 3, 2026, could raise.']
   ];
   function denverToday() {

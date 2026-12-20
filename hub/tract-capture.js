@@ -1673,7 +1673,10 @@
   function drawHead(b) {
     var ctx = b.ctx, pa = headArea(b), list = pa ? pa.list.slice() : chosen(b), m = measure(b, list), E = global.PMAMarketScoring;
     var line = (E && E.CHFA_CAPTURE_LIMIT) || 0.85;
-    b.now = m; b.count = list.length; b.nowLabel = pa ? (pa.best ? 'the best fit for CHFA (' + pa.label + ')' : 'the picked area (' + pa.label + ')') : null;
+    // Need-vs-market audit F17 (paul card 20 Dec 2026): the first screen also carries CHFA's all-levels rate for the
+    // same tracts, so a small town's one-level rate (Bayfield 81.1% for 60 homes all at 60% AMI) is not read alone.
+    var cAll = isOlder(b) ? null : chfaRate(b, list);
+    b.now = m; b.nowAll = cAll && cAll.rateAll != null ? { rate: cAll.rateAll, top: cAll.top } : null; b.count = list.length; b.nowLabel = pa ? (pa.best ? 'the best fit for CHFA (' + pa.label + ')' : 'the picked area (' + pa.label + ')') : null;
     var nSug = b.sug.tracts.filter(function (t) { return t.suggested; }).length;
     var head = pa ? (pa.best ? 'Best fit for CHFA: ' : 'Picked area: ') + pa.label + ', ' + list.length + (list.length === 1 ? ' whole census tract' : ' whole census tracts') + '. The map shows ' + (b.picked ? 'your edited tracts' : 'the local market area (' + nSug + (nSug === 1 ? ' tract' : ' tracts') + ')') + '; the comparison below has every area.'
       : b.picked ? 'Your market area: ' + list.length + (list.length === 1 ? ' tract' : ' tracts') + ' (the suggestion had ' + nSug + ').'
@@ -1871,7 +1874,7 @@
   // before the box has worked out its suggestion. The Market check's head reads these, so it never counts on its own.
   function now(site) {
     var b = site && boxes[keyOf(site)];
-    return b && b.sug && b.count != null ? { m: b.now || null, tracts: b.count, edited: !!b.picked, key: b.key, label: b.nowLabel || null, older: isOlder(b), migration: migOf(b), est26: !!b.ctx.s.x._est26 } : null;
+    return b && b.sug && b.count != null ? { m: b.now || null, tracts: b.count, edited: !!b.picked, key: b.key, label: b.nowLabel || null, older: isOlder(b), migration: migOf(b), est26: !!b.ctx.s.x._est26, all: b.nowAll || null } : null;
   }
   // The tract list the "Use in project" form stores: the edited list from the address, else the suggestion once
   // it has been worked out; null while it is still loading.
