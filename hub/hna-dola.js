@@ -553,7 +553,12 @@
     // DOLA's housing-plans landing page stands in for a study where the file has no direct link; where the same
     // place's study is also listed with its own link (Eagle County), the landing-page line is the same study twice.
     var LANDING = /^https:\/\/(dlg|cdola)\.colorado\.gov\/housing-plans\/?$/;
-    var stem = function (t) { return String(t || '').split(/\s+(?:Regional|Housing|HNA)\b/)[0].trim().toLowerCase(); };
+    // The place part of a title, without a leading year or "City/Town of": "2025 Commerce City Housing Needs
+    // Assessment" and DOLA's "Commerce City HNA, DOLA-approved 2026-02-04" are one study.
+    var stem = function (t) {
+      return String(t || '').split(/\s+(?:Regional|Housing|HNA)\b/)[0].trim().toLowerCase()
+        .replace(/^(?:\d{4}\s+)+/, '').replace(/^(?:the\s+)?(?:city|town|county)\s+of\s+/, '').trim();
+    };
     var direct = sr.docs.filter(function (x) { return !LANDING.test(x.d.url); }).map(function (x) { return stem(x.d.title); });
     var docs = sr.docs.filter(function (x) { return STUDY_KIND[x.d.kind] && !(LANDING.test(x.d.url) && direct.indexOf(stem(x.d.title)) > -1); }).sort(function (a, b) {
       return (a.where === 'own' ? 0 : 1) - (b.where === 'own' ? 0 : 1) || String(b.d.date || '').localeCompare(String(a.d.date || ''));
