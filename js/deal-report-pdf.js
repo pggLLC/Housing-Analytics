@@ -558,7 +558,7 @@
     var opLines = op && global.DealCalculatorReportMeta && global.DealCalculatorReportMeta.ownershipPriceLines ? global.DealCalculatorReportMeta.ownershipPriceLines(op) : [];
     if (opLines.length) {
       w.heading('How the buyer’s price is figured', 2);
-      w.kv(opLines.map(function (l) { var i = l.indexOf(': '); return i > 0 ? [clean(l.slice(0, i)), clean(l.slice(i + 2))] : [clean(l), '']; }));
+      w.table(T(['Term', 'Used'], opLines.map(function (l) { var i = l.indexOf(': '); return i > 0 ? [clean(l.slice(0, i)), clean(l.slice(i + 2))] : [clean(l), '']; })));
     }
 
     var groups = (r.budget && r.budget.groups) || {};
