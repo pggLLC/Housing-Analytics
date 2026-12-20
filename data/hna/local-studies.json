@@ -26,9 +26,9 @@
       "Group role is read from the name by fixed rules (build script ROLE_RULES); unlabelled means no rule matched."
     ],
     "counts": {
-      "documents": 65,
-      "organizations": 153,
-      "geographies_with_a_document": 82
+      "documents": 68,
+      "organizations": 159,
+      "geographies_with_a_document": 83
     }
   },
   "documents": [
@@ -163,6 +163,36 @@
         "08073"
       ],
       "id": "east-central-council-of-local-governments-regional-housing-needs-asses"
+    },
+    {
+      "kind": "comprehensive_plan",
+      "status": "older",
+      "title": "Denver Comprehensive Plan 2040",
+      "date": "2019",
+      "url": "https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Community-Planning-and-Development/Planning/Comprehensive-Plan-2040",
+      "source": "town_page",
+      "covers": [
+        "08031",
+        "0820000"
+      ],
+      "id": "denver-comprehensive-plan-2040-2019",
+      "checked": null,
+      "checked_note": "Link carried over from the local resources file; page not re-read yet."
+    },
+    {
+      "kind": "housing_action_plan",
+      "status": "final",
+      "title": "Housing an Inclusive Denver (five-year strategic plans)",
+      "date": "2021",
+      "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Housing-Stability/About-Housing-Stability/Plans-and-Reports/Five-Year-Strategic-Planning-Efforts",
+      "source": "town_page",
+      "covers": [
+        "08031",
+        "0820000"
+      ],
+      "id": "housing-an-inclusive-denver-five-year-strategic-plans-2021",
+      "checked": null,
+      "checked_note": "Link carried over from the local resources file; page not re-read yet."
     },
     {
       "kind": "comprehensive_plan",
@@ -448,6 +478,19 @@
       "source": "town_page",
       "checked": "2026-12-18",
       "id": "mesa-county-regional-housing-needs-assessment-draft-2026"
+    },
+    {
+      "kind": "comprehensive_plan",
+      "status": "final",
+      "title": "Boulder Valley Comprehensive Plan",
+      "url": "https://bouldercolorado.gov/projects/boulder-valley-comprehensive-plan",
+      "source": "town_page",
+      "covers": [
+        "0807850"
+      ],
+      "id": "boulder-valley-comprehensive-plan",
+      "checked": null,
+      "checked_note": "Link carried over from the local resources file; page not re-read yet."
     },
     {
       "kind": "regional_hna",
@@ -1201,6 +1244,17 @@
       "checked_note": "Carried over from the local resources file; not re-read yet."
     },
     {
+      "name": "Habitat for Humanity of Archuleta County",
+      "kind": "group",
+      "serves": [
+        "08007"
+      ],
+      "role": "builder",
+      "url": "https://www.habitatarchuleta.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
       "name": "Habitat for Humanity of La Plata County",
       "kind": "group",
       "serves": [
@@ -1238,13 +1292,25 @@
       "checked_note": "Carried over from the local resources file; not re-read yet."
     },
     {
+      "name": "Habitat for Humanity of the San Luis Valley",
+      "kind": "group",
+      "serves": [
+        "08003"
+      ],
+      "role": "builder",
+      "url": "https://www.slvhabitat.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
       "name": "Habitat for Humanity of the St. Vrain Valley",
       "kind": "group",
       "serves": [
+        "08013",
         "0807850"
       ],
       "role": "builder",
-      "url": "https://www.stvrainhabitat.org/",
+      "url": "https://stvrainhabitat.org/",
       "checked": null,
       "checked_note": "Carried over from the local resources file; not re-read yet."
     },
@@ -1475,6 +1541,17 @@
       "checked_note": "Carried over from the local resources file; not re-read yet."
     },
     {
+      "name": "Neighbor to Neighbor (Larimer County)",
+      "kind": "group",
+      "serves": [
+        "08069"
+      ],
+      "role": "services",
+      "url": "https://www.n2n.org/about-us/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
       "name": "OUR Center",
       "kind": "group",
       "serves": [
@@ -1493,6 +1570,17 @@
       ],
       "role": "nonprofit_developer",
       "url": "https://partnersinhousing.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Pikes Peak Habitat for Humanity",
+      "kind": "group",
+      "serves": [
+        "08041"
+      ],
+      "role": "builder",
+      "url": "https://pikespeakhabitat.org/",
       "checked": null,
       "checked_note": "Carried over from the local resources file; not re-read yet."
     },
@@ -1520,6 +1608,22 @@
       "checked_note": "Carried over from the local resources file; not re-read yet."
     },
     {
+      "name": "San Luis Valley Housing Coalition",
+      "kind": "group",
+      "serves": [
+        "08003",
+        "08021",
+        "08023",
+        "08079",
+        "08105",
+        "08109"
+      ],
+      "role": "advocacy",
+      "url": "https://sites.google.com/slvhc.com/slvhc/about-us",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
       "name": "Southeast Colorado Housing (SECHA)",
       "kind": "group",
       "serves": [
@@ -1538,6 +1642,17 @@
       ],
       "role": "services",
       "url": "https://www.springsrescuemission.org/",
+      "checked": null,
+      "checked_note": "Carried over from the local resources file; not re-read yet."
+    },
+    {
+      "name": "Summit Habitat for Humanity",
+      "kind": "group",
+      "serves": [
+        "08117"
+      ],
+      "role": "builder",
+      "url": "https://www.summithabitat.org/",
       "checked": null,
       "checked_note": "Carried over from the local resources file; not re-read yet."
     },

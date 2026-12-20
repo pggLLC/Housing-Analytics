@@ -77,6 +77,10 @@ const LIST_URLS = process.argv.includes('--list-urls');
 // Re-use the allow-list from source-url-sweep — these are known-good URLs
 // that block CI user-agents (DOL, BLS, CHFA QAP, etc.). Keep in sync.
 const ALLOW_LIST = new Set([
+  // St. Vrain Habitat for Humanity (data/hna/local-resources.json, Boulder County group): CI's fetch fails on the
+  // host, but the page loads with its own title ("St. Vrain Habitat, affordable homes in Longmont") to a client
+  // outside CI, read 2026-12-20 (HA #3427).
+  'https://stvrainhabitat.org/',
   // Preservation in Colorado (preservation-guide.html): colorado.gov answers scripted clients with 403; all three
   // read through a web reader 2026-12-10 (DOH Sell a Park; DOLA Prop 123 unit counting; CHFA Prop 123 slides on OEDIT).
   'https://doh.colorado.gov/sell-a-park',
