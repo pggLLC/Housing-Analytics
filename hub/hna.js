@@ -335,7 +335,7 @@
     var rec = String(geoid).length === 5 ? (aa.counties || {})[geoid] : (aa.places || {})[geoid];
     return rec && rec.tiers ? { tiers: rec.tiers, vintage: (aa.meta && aa.meta.vintage) || '', source: 'HUD CHAS, affordable and available', url: 'https://www.huduser.gov/portal/datasets/cp.html' } : null;
   }
-  var EXTRA = { homeValues: 'data/hna/home-value-cascade.json', econ: 'data/co-county-economic-indicators.json', chasGap: 'data/hna/chas_affordability_gap.json', ranking: 'data/hna/ranking-index.json', demog: 'data/co-county-demographics.json', renterSize: 'data/market/acs_renter_household_size_co.json', renterBeds: 'data/market/acs_renter_bedrooms_co.json', flows: 'data/hna/place-od-flows.json', lehdPlace: 'data/hna/place-lehd.json', lehd: function (fips) { return 'data/hna/lehd/' + fips + '.json'; },
+  var EXTRA = { studies: 'data/hna/local-studies.json', homeValues: 'data/hna/home-value-cascade.json', econ: 'data/co-county-economic-indicators.json', chasGap: 'data/hna/chas_affordability_gap.json', ranking: 'data/hna/ranking-index.json', demog: 'data/co-county-demographics.json', renterSize: 'data/market/acs_renter_household_size_co.json', renterBeds: 'data/market/acs_renter_bedrooms_co.json', flows: 'data/hna/place-od-flows.json', lehdPlace: 'data/hna/place-lehd.json', lehd: function (fips) { return 'data/hna/lehd/' + fips + '.json'; },
     nlihc: 'data/affordable-housing/nlihc-out-of-reach-co.json', ura: 'data/market/co-urban-renewal-authorities.json', oz: 'data/market/opportunity_zones_co.geojson', stops: 'data/amenities/transit_stops_statewide_co.geojson', placeShapes: 'data/co-place-boundaries.geojson', countyShapes: 'data/boundaries/counties_co.geojson',
     placeCounty: 'data/hna/derived/place_county_lookup.json', reuse: 'data/market/co-adaptive-reuse-references.json', direction: 'data/market/market-direction.json', permits: 'data/hna/permits.json', forecastError: 'data/hna/forecast-error.json',
     // SDO's own household counts with the year its forecast starts, and where new homes went (paul 18 Dec 2026).
@@ -3038,8 +3038,18 @@
         loading: !cgRaw || !vfRaw || !lawsRaw || !cpj || (!isCounty && !pp),
         baseYear: isCounty ? (cpj && cpj.baseYear) : (pr && pr.years ? pr.years[0] : null), acsLabel: acs,
         dispBase: dispBase && dispBase.tracts ? dispBase : null, xwalk: xwalk && xwalk.places ? xwalk : null, tractGeom: tractGeom && tractGeom.features ? tractGeom : null,
-        dispLoading: !dispBase || !xwalk };
+        dispLoading: !dispBase || !xwalk, studies: studiesRec() };
     };
+    // Studies, plans and housing groups on file for this place (Housing-Analytics data/hna/local-studies.json, built
+    // 18 Dec 2026 by scripts/policy/build_local_studies.py; paul 18 Dec "build the studies file"). A town gets its own
+    // rows and its county's, the county's marked as such; statewide rows (the QAP) are left out. Links only: named
+    // contacts stay on the member site.
+    function studiesRec() {
+      var f = extraFile(EXTRA.studies), D = global.LabHnaDola;
+      if (!f) return { loading: true };
+      if (extraFailed(EXTRA.studies) || !f.documents || !D || !D.studiesFor) return { failed: true };
+      return D.studiesFor(f, geoid, isCounty ? null : fips, Pl.LIVE + EXTRA.studies);
+    }
     t.dola = function () {
       return global.LabHnaDola ? global.LabHnaDola.chapter(dolaInputs()) : '<p class="callout">The SB24-174 check did not load.</p>';
     };
