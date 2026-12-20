@@ -438,6 +438,8 @@ html { overflow-x: clip; }
   .fact-value { font-size: 22px; }
   .guide-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .fact-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* A phone number does not fit half a phone row (Housing help scrolled 14px sideways): give that fact the full row. */
+  .fact-strip li:has(a.tel) { grid-column: 1 / -1; }
   .on-this-page { position: static; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .75rem 1rem; }
   .guide-body h2 { font-size: 22px; }
   .panel { padding: 1rem; }
